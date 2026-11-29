@@ -79,7 +79,7 @@ private theorem genericPointResidueSpectrum_hom_ext {T : Scheme.{u}} (q : T ⟶ 
     (f g : X.genericPointResidueSpectrum ⟶ T)
     (hf : f ≫ q = X.fromGenericPointResidueFields)
     (hg : g ≫ q = X.fromGenericPointResidueFields) : f = g := by
-  let D := fun η : genericPoints X => Spec (.of (X.residueField η.1))
+  let D := fun η : genericPoints X => Spec (.of (X.residueField η.val))
   let f' : (∐ D) ⟶ T := f
   let g' : (∐ D) ⟶ T := g
   let v : (∐ D) ⟶ X := X.fromGenericPointResidueFields
@@ -90,11 +90,11 @@ private theorem genericPointResidueSpectrum_hom_ext {T : Scheme.{u}} (q : T ⟶ 
   change f' = g'
   apply Sigma.hom_ext
   intro η
-  have key : ∀ h : (∐ D) ⟶ T, h ≫ q = v → (Sigma.ι D η ≫ h) ≫ q = X.fromSpecResidueField η.1 :=
+  have key : ∀ h : (∐ D) ⟶ T, h ≫ q = v → (Sigma.ι D η ≫ h) ≫ q = X.fromSpecResidueField η.val :=
     fun h hh => by
       rw [Category.assoc, hh]
       exact X.genericPointResidueSpectrum_ι_fromGenericPointResidueFields η
-  exact specResidueField_hom_ext q hq η.1 _ _ (key f' hf') (key g' hg')
+  exact specResidueField_hom_ext q hq η.val _ _ (key f' hf') (key g' hg')
 
 /-- The lift of the spectrum of the residue field at `x` through a universal homeomorphism onto
 `X` inducing isomorphisms on residue fields. -/
@@ -122,20 +122,20 @@ inducing isomorphisms on residue fields. -/
 private def genericPointResidueSpectrumLift {T : Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (hres : ∀ z : T, IsIso (q.residueFieldMap z)) :
     X.genericPointResidueSpectrum ⟶ T :=
-  Sigma.desc fun η : genericPoints X => specResidueFieldLift q hq hres η.1
+  Sigma.desc fun η : genericPoints X => specResidueFieldLift q hq hres η.val
 
 private theorem genericPointResidueSpectrumLift_comp {T : Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (hres : ∀ z : T, IsIso (q.residueFieldMap z)) :
     genericPointResidueSpectrumLift q hq hres ≫ q = X.fromGenericPointResidueFields := by
-  let D := fun η : genericPoints X => Spec (.of (X.residueField η.1))
+  let D := fun η : genericPoints X => Spec (.of (X.residueField η.val))
   let l : (∐ D) ⟶ T := genericPointResidueSpectrumLift q hq hres
   let v : (∐ D) ⟶ X := X.fromGenericPointResidueFields
   change l ≫ q = v
   apply Sigma.hom_ext
   intro η
-  rw [← Category.assoc, show Sigma.ι D η ≫ l = specResidueFieldLift q hq hres η.1 by
+  rw [← Category.assoc, show Sigma.ι D η ≫ l = specResidueFieldLift q hq hres η.val by
     simp [l, genericPointResidueSpectrumLift, D]]
-  exact (specResidueFieldLift_comp q hq hres η.1).trans
+  exact (specResidueFieldLift_comp q hq hres η.val).trans
     (X.genericPointResidueSpectrum_ι_fromGenericPointResidueFields η).symm
 
 /-- Two morphisms out of the normalization of `X` into a universal homeomorphism over `X`

@@ -172,8 +172,8 @@ theorem smooth_subschemeι_ker_stratum {A B Z₁ Z₂ : Scheme.{u}} (q : A ⟶ B
     rw [Scheme.Opens.range_ι]
     refine Set.ext fun y ↦ ⟨?_, fun hy ↦ ?_⟩
     · rintro ⟨x, rfl⟩
-      change j₁.toImage x.1 ∈ V
-      exact (hmem x.1).mpr x.2
+      change j₁.toImage x.val ∈ V
+      exact (hmem x.val).mpr x.property
     · obtain ⟨x, rfl⟩ := (ConcreteCategory.bijective_of_isIso j₁.toImage.base).2 y
       exact ⟨⟨x, (hmem x).mp hy⟩, rfl⟩
   let ε : W.toScheme ≅ V.toScheme := IsOpenImmersion.isoOfRangeEq (W.ι ≫ j₁.toImage) V.ι hr
@@ -296,7 +296,7 @@ private theorem hasSmoothStratificationAfterFiniteLocallyFreeCover_of_isNoetheri
   have : IsNoetherian J.subscheme := ⟨⟩
   have hne : Nonempty J.subscheme := by
     have hCne : (C : Set S).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr fun h ↦ hC (SetLike.coe_injective h)
+      Set.ne_empty_iff_nonempty.mp fun h ↦ hC (SetLike.coe_injective h)
     have hr : Set.range J.subschemeι.base = (C : Set S) :=
       (Scheme.IdealSheafData.range_subschemeι J).trans
         (Scheme.IdealSheafData.coe_support_vanishingIdeal C)

@@ -27,6 +27,15 @@ arbitrary fibred category over a site with fibre products.
   sheafification of `V ↦ H_n(F(A_{•,V}))`.
 -/
 
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.abelianInverseImage_isRightAdjoint
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.abelianLowerShriek_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
+attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyTopology
+attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.isContinuous
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
@@ -35,6 +44,8 @@ open StacksDraft.TotalComplexQuasiIso
 universe uD vD uC vC w
 
 namespace Stacks.Sites.FibredCategory.FibredCategorySituation
+
+attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
 
 variable (s : FibredCategorySituation.{uD, vD, uC, vC, w})
   (A : s.base.C ⥤ CosimplicialObject s.C)

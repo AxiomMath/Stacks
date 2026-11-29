@@ -208,7 +208,8 @@ theorem isInvertible_thickeningIdealSheaf_tensor_blowupTwist (q : ℕ) :
       ⟨(((blowupScheme I).toRingedSpace)).presheaf,
         (((blowupScheme I).toRingedSpace)).IsSheaf⟩).obj
       ((thickeningIdealSheaf I 1))).obj ((blowupTwist I q))))
-  exact Stacks.SheafOfModules.isInvertible_tensorSheaf _ _ _ _
+  exact Stacks.SheafOfModules.isInvertible_tensorSheaf (blowupScheme I).toRingedSpace.presheaf
+    (structureSheafRing (blowupScheme I).toRingedSpace).property _ _
 
 /-! ### The image of the twist on sections -/
 
@@ -246,7 +247,7 @@ theorem exists_app_ambientTwistMap_eq_smul_of_mem_map (q : ℕ) (V : (blowupSche
     (Finset.univ : Finset (Fin n))
     (fun i => (f i • (g i : Γ(blowupScheme I, V))) • c)
     (fun i _ => by
-      obtain ⟨b, hbI, hb⟩ := (g i).2
+      obtain ⟨b, hbI, hb⟩ := (g i).property
       obtain ⟨s, hs⟩ := exists_app_ambientTwistMap_eq_globalSmul I q hbI V (f i • c)
       refine ⟨s, hs.trans ?_⟩
       rw [app_globalSmulCenter_blowupTwist, map_leTop_pullbackCoeff, ← hb, smul_eq_mul,
@@ -304,11 +305,11 @@ private theorem app_eq_of_eq {M N : (blowupScheme I).Modules} {f g : M ⟶ N} (h
 `Stacks.LocalCohomology.UniformityIII.mem_map_pullbackCoeffLE_of_app_thickeningProj_one_eq_zero`
 read on a section of the kernel, which the kernel inclusion kills by `kernel.condition`. -/
 theorem mem_map_pullbackCoeffLE_sectionOfUnit_thickeningIdealι
-    (V : (blowupScheme I).affineOpens) (a : (thickeningIdealSheaf I 1).val.obj (op V.1)) :
-    sectionOfUnit I V.1 ((thickeningIdealι I 1).val.app (op V.1) a) ∈
-      Ideal.map (pullbackCoeffLE I V.1).hom I :=
+    (V : (blowupScheme I).affineOpens) (a : (thickeningIdealSheaf I 1).val.obj (op V.val)) :
+    sectionOfUnit I V.val ((thickeningIdealι I 1).val.app (op V.val) a) ∈
+      Ideal.map (pullbackCoeffLE I V.val).hom I :=
   mem_map_pullbackCoeffLE_of_app_thickeningProj_one_eq_zero I V _
-    (app_eq_of_eq I (kernel.condition (thickeningProj I 1)) V.1 a)
+    (app_eq_of_eq I (kernel.condition (thickeningProj I 1)) V.val a)
 
 /-! ### Surjectivity of the canonical lift, for every twist -/
 

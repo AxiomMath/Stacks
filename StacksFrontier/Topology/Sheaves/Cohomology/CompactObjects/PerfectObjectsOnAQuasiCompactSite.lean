@@ -201,12 +201,12 @@ derivation Stacks 0739 performs inside the module proving Stacks 0G22; the hypot
 094D consumes is read off it here. -/
 theorem preservesCoproducts_rightDerived_evaluation_of_covers
     (B : Set X.C) (Cov : ∀ U : X.C, Set (PreZeroHypercover.{c} U))
-    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F → F.sieve₀ ∈ X.J U)
-    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F →
+    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U → F.sieve₀ ∈ X.J U)
+    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U →
       Stacks.Cohomology.HasIntersectionsIn B F)
-    (hcofinal : ∀ (U : X.C), B U → ∀ S ∈ X.J U,
-      ∃ F : PreZeroHypercover.{c} U, Cov U F ∧ F.sieve₀ ≤ S)
-    (X₀ : X.C) (hX₀ : B X₀) (p : ℕ) (I : Type u) :
+    (hcofinal : ∀ (U : X.C), U ∈ B → ∀ S ∈ X.J U,
+      ∃ F : PreZeroHypercover.{c} U, F ∈ Cov U ∧ F.sieve₀ ≤ S)
+    (X₀ : X.C) (hX₀ : X₀ ∈ B) (p : ℕ) (I : Type u) :
     PreservesColimitsOfShape (Discrete I)
       ((_root_.SheafOfModules.evaluation.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op X₀)).rightDerived p) :=
@@ -239,12 +239,12 @@ cohomology functors over `X₀` with direct sums, which is
 `preservesCoproducts_rightDerived_evaluation_of_covers`. -/
 theorem hom_coproduct_bijective_and_isCompactObject_of_isPerfect
     (B : Set X.C) (Cov : ∀ U : X.C, Set (PreZeroHypercover.{c} U))
-    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F → F.sieve₀ ∈ X.J U)
-    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F →
+    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U → F.sieve₀ ∈ X.J U)
+    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U →
       Stacks.Cohomology.HasIntersectionsIn B F)
-    (hcofinal : ∀ (U : X.C), B U → ∀ S ∈ X.J U,
-      ∃ F : PreZeroHypercover.{c} U, Cov U F ∧ F.sieve₀ ≤ S)
-    (X₀ : X.C) (hterm : IsTerminal X₀) (hqc : X.J.IsQuasiCompactObject X₀) (hX₀ : B X₀)
+    (hcofinal : ∀ (U : X.C), U ∈ B → ∀ S ∈ X.J U,
+      ∃ F : PreZeroHypercover.{c} U, F ∈ Cov U ∧ F.sieve₀ ≤ S)
+    (X₀ : X.C) (hterm : IsTerminal X₀) (hqc : X.J.IsQuasiCompactObject X₀) (hX₀ : X₀ ∈ B)
     (K : DerivedCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (hK : X.IsPerfect K) :
     (∀ {I : Type u} [DecidableEq I]
@@ -323,8 +323,8 @@ theorem hom_coproduct_bijective_and_isCompactObject_of_isPerfect_of_isQuasiCompa
         IsCompactObject.{u} K) :=
   hom_coproduct_bijective_and_isCompactObject_of_isPerfect X
     {U | X.J.IsQuasiCompactObject U}
-    (fun U F => F.sieve₀ ∈ X.J U ∧ Finite F.I₀ ∧ X.J.IsQuasiCompactObject U ∧
-      ∀ i, X.J.IsQuasiCompactObject (F.X i))
+    (fun U => {F | F.sieve₀ ∈ X.J U ∧ Finite F.I₀ ∧ X.J.IsQuasiCompactObject U ∧
+      ∀ i, X.J.IsQuasiCompactObject (F.X i)})
     (fun _ _ h => h.1)
     (fun _ F h => Stacks.Cohomology.hasIntersectionsIn_of_exists_pullback X.J
       {U | X.J.IsQuasiCompactObject U}

@@ -190,19 +190,19 @@ theorem descent_of_quasiCompact_opens
     exact ⟨j, V, hVo, hVc, hxS, hSU⟩
   choose jx Vx hVxo hVxc hxVx hVxU using hU_basis
   obtain ⟨fin_cover, hfin_sub⟩ := hUcpt.elim_finite_subcover
-    (fun (x : U) ↦ (limit.π F (jx x x.2)) ⁻¹' (Vx x x.2))
-    (fun x ↦ (ConcreteCategory.hom (limit.π F (jx x x.2))).continuous.isOpen_preimage _
-      (hVxo x x.2))
+    (fun (x : U) ↦ (limit.π F (jx x x.property)) ⁻¹' (Vx x x.property))
+    (fun x ↦ (ConcreteCategory.hom (limit.π F (jx x x.property))).continuous.isOpen_preimage _
+      (hVxo x x.property))
     fun x hxU ↦ Set.mem_iUnion.mpr ⟨⟨x, hxU⟩, hxVx x hxU⟩
   let enum := fin_cover.equivFin.symm
   obtain ⟨k, W, hWo, hWc, hWeq⟩ := pull_to_common_stage F hF fin_cover.card
-    (fun m ↦ jx (enum m) (enum m).1.2)
-    (fun m ↦ Vx (enum m) (enum m).1.2)
-    (fun m ↦ ⟨hVxo (enum m) (enum m).1.2, hVxc (enum m) (enum m).1.2⟩)
+    (fun m ↦ jx (enum m) (enum m).val.property)
+    (fun m ↦ Vx (enum m) (enum m).val.property)
+    (fun m ↦ ⟨hVxo (enum m) (enum m).val.property, hVxc (enum m) (enum m).val.property⟩)
   refine ⟨k, W, hWo, hWc, ?_⟩
   apply Set.Subset.antisymm
   · rw [hWeq]
-    exact Set.iUnion_subset fun m ↦ hVxU (enum m) (enum m).1.2
+    exact Set.iUnion_subset fun m ↦ hVxU (enum m) (enum m).val.property
   · intro x hxU
     rw [hWeq, Set.mem_iUnion]
     obtain ⟨p, hp_mem, hxp⟩ := Set.mem_iUnion₂.mp (hfin_sub hxU)
@@ -291,8 +291,8 @@ private lemma exists_section_in_Ui_not_Uj
       @Continuous (F.obj s) (F.obj t) (constructibleTopology (F.obj s))
         (constructibleTopology (F.obj t)) (F.map f) :=
     fun {_ _} f ↦ (hF f).continuous_constructibleTopology
-  have hUi_clopen := hUi_cpt.isClopen_constructibleTopology hUi_open
-  have hUj_clopen := hUj_cpt.isClopen_constructibleTopology hUj_open
+  have hUi_clopen := hUi_cpt.isClopen_constructibleTopology_of_isOpen hUi_open
+  have hUj_clopen := hUj_cpt.isClopen_constructibleTopology_of_isOpen hUj_open
   let : ∀ t : J, TopologicalSpace (F.obj t) := fun t ↦ constructibleTopology (F.obj t)
   have hcpt : ∀ t : J, CompactSpace (F.obj t) := hcpt_all
   have ht2 : ∀ t : J, T2Space (F.obj t) := ht2_all

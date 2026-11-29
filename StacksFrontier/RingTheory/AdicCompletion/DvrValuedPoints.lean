@@ -82,8 +82,7 @@ theorem of_flat_adic_reductions {A C : Type*} [CommRing A] [CommRing C] [Algebra
     (fun P _ => LocalizedModule.mkLinearMap P.primeCompl C)
   intro P hP
   have hIP : I.map (algebraMap A C) ≤ P :=
-    (IsAdicComplete.le_jacobson_bot (I.map (algebraMap A C))).trans
-      (sInf_le ⟨bot_le, hP⟩)
+    (IsAdicComplete.le_jacobson (I.map (algebraMap A C))).trans (Ring.jacobson_le_of_isMaximal P)
   exact Module.Flat.of_flat_quotient_pow I C hquot P hIP
     (LocalizedModule P.primeCompl C) (LocalizedModule.mkLinearMap P.primeCompl C)
 
@@ -392,7 +391,8 @@ theorem exists_isAdicComplete_isDiscreteValuationRing_ringHom
     Module.FaithfullyFlat.of_linearEquiv _ _
       (Algebra.TensorProduct.commRight A R C).symm.toLinearEquiv
   have hQff : Module.FaithfullyFlat R Q :=
-    Module.FaithfullyFlat.of_adicCompletion_map m (IsAdicComplete.le_jacobson_bot m)
+    Module.FaithfullyFlat.of_adicCompletion_map m
+      ((IsAdicComplete.le_jacobson m).trans Ideal.jacobson_bot.ge)
   have hQcard : #Q < kappa := AdicCompletion.mk_lt_of_isStrongPrelimit _ hk hsl
     (Cardinal.mk_tensorProduct_lt kappa hk hC hR)
   obtain ⟨W, hWring, hWdomain, hWdvr, hRW, hWext, hWcomplete, ⟨g⟩, hWcard⟩ :=

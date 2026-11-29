@@ -221,7 +221,7 @@ namespace AlgebraicGeometry.Space.SquareZeroExtension
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
-variable {U V : SmallEtale B S hS X.1} (g : V ⟶ U)
+variable {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
 
 /-- The restriction maps of `𝒜` along a morphism of étale charts `g : V ⟶ U`, as a map
 `𝒜|_{U_Zar} ⟶ g_*(𝒜|_{V_Zar})`. -/

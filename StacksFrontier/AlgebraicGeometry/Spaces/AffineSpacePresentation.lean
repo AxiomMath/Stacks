@@ -146,7 +146,7 @@ theorem exists_specSite_iso_of_isAffineSpace
       (Spec (.of Γ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj T, ⊤))) := by
     change (Spec Γ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj T, ⊤)).size < B.cutoff
     rw [← Scheme.size_congr ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj T).isoSpec]
-    exact T.left.2
+    exact T.left.property
   refine ⟨Γ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj T, ⊤), inferInstance, algT, hA,
     ⟨e ≪≫ yoneda.mapIso (Over.isoMk (ObjectProperty.isoMk _
       ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj T).isoSpec) ?_)⟩⟩

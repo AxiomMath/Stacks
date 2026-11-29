@@ -144,7 +144,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 variable {A C D : AlgebraicSpaces B S hS}
 variable (h : D ⟶ A) (g : A ⟶ C) (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
     (hhg : IsEtale B S hS (h ≫ g).hom)
-variable (M : Modules.{u, u} B S hS C.1 C.2)
+variable (M : Modules.{u, u} B S hS C.obj C.property)
 
 /-! ### The absorption of the fourth factor -/
 
@@ -218,9 +218,6 @@ theorem innerUnit_comp_modulePushforward_map_eq_self :
            (etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
              (modulePushforwardCompIso B S hS h g)).unit.app M)) :)
 
-set_option maxHeartbeats 400000 in
--- The statement is the type of the proof term (`type_of%`), so the term is elaborated twice,
--- once in the statement and once as the proof, which exceeds the default limit.
 /-- **The unit of `etaleModulePullbackCompAdjunction` at a module is the inner unit at that
 module.**  The four-factor decomposition of the composite unit, with the fourth factor
 absorbed. -/
@@ -232,7 +229,7 @@ theorem etaleModulePullbackCompAdjunction_unit_app_eq_inner :
 
 /-! ### The inner unit on a section -/
 
-variable (W : (SmallEtale B S hS C.1)ᵒᵖ)
+variable (W : (SmallEtale B S hS C.obj)ᵒᵖ)
 
 /-- The inner unit on a section, decomposed into its three factors in one step.  This is the join
 of `innerUnitVal₁₂` with `innerUnitVal₃₄` that the predecessor file records as unavailable: the

@@ -96,7 +96,7 @@ public def mapDegreeIso (i j : ℤ) (hij : i + -1 = j) :
   hom := biprod.lift (G.map ((mappingCocone.fst φ).f i))
     (G.map ((mappingCocone.snd φ).v i j hij))
   inv := biprod.desc (G.map ((mappingCocone.inl φ).v i i (add_zero i)))
-    (G.map ((mappingCocone.inr φ).1.v j i (by omega)))
+    (G.map ((mappingCocone.inr φ).val.v j i (by omega)))
   hom_inv_id := by
     rw [biprod.lift_desc, ← G.map_comp, ← G.map_comp, ← G.map_add,
       mappingCocone.id_X φ i j hij, CategoryTheory.Functor.map_id]

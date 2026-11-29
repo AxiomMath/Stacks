@@ -72,7 +72,7 @@ def henselianLocalRingEquivOfIsIso (e : F ⟶ G) [IsIso e] (x : points B S hS F)
   subst hy
   let E := (exists_affine_elementaryEtaleNeighborhood' B S hS hF hFdec x).choose
   let E' := E.compIso B S hS hF hG e
-  let A := E.scheme.left.1.presheaf.stalk E.point
+  let A := E.scheme.left.obj.presheaf.stalk E.point
   letI := henselianLocalRing_isLocalRing B S hS F hF x hFdec
   letI := henselianLocalRing_isLocalRing B S hS G hG (pointsMap B S hS F e x) hGdec
   letI : Algebra A (henselianLocalRing B S hS F hF x hFdec : Type (u + 1)) :=

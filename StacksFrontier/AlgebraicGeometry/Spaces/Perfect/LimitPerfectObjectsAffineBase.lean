@@ -139,14 +139,18 @@ separate data with a compatibility hypothesis.
 * [Stacks Project, Lemma 75.10.8 (Tag 08HB)](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 namespace AlgebraicGeometry.Space
 
@@ -170,8 +174,6 @@ abbrev coconeProjection {J : Type v} [Category.{v} J] {V : J ⥤ (BigFppfOver B 
   (c.ι.app j).unop
 
 section AffineBase
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

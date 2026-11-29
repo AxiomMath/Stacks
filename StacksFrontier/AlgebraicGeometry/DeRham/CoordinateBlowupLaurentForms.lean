@@ -1100,6 +1100,7 @@ theorem ιMulti_slotVec {a : ℕ} (t : Fin a → Fin m ⊕ Fin n) (β : Fin a �
   refine (congrArg (exteriorPower.ιMulti (Lau R m n) a) h).trans ?_
   refine ((exteriorPower.ιMulti (Lau R m n) a).toMultilinearMap.map_smul_univ _ _).trans ?_
   congr 1
+  simp only [RingHom.id_apply]
   rw [AddMonoidAlgebra.prod_single, Finset.prod_const_one, ← Finset.sum_neg_distrib]
 
 /-- The frame coordinate supported at `(S, v)` with value `r` is the frame coordinate vector of

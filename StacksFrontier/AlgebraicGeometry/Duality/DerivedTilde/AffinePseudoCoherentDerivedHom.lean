@@ -218,7 +218,7 @@ private noncomputable def piIsoFiniteSupport {C : Type*} [Category C]
     (A : ι → C) (s : Finset ι) (hzero : ∀ i, i ∉ s → IsZero (A i)) :
     (∏ᶜ A) ≅ ∏ᶜ (fun i : {i // i ∈ s} => A i) := by
   classical
-  refine ⟨Pi.lift (fun i => Pi.π A i.1),
+  refine ⟨Pi.lift (fun i => Pi.π A i.val),
     Pi.lift (fun i => if hi : i ∈ s then
       Pi.π (fun j : {j // j ∈ s} => A j) ⟨i, hi⟩ else
       (hzero i hi).from_ _), ?_, ?_⟩

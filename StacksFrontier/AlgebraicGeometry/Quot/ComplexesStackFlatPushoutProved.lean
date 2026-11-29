@@ -101,7 +101,7 @@ theorem isPushout_of_isFlat_of_isPushout_schemeSpace
       (schemeSpaceMap b) :=
     isPushout_algebraicSpaces_of_isThickening_of_isAffineHom' B S hS i f a b hi hpush
   let e : E ≅ schemeSpace Y' := hEpush.isoIsPushout _ _ hY'push
-  let eP : E.1 ≅ (schemeSpace Y').1 :=
+  let eP : E.obj ≅ (schemeSpace Y').obj :=
     { hom := e.hom.hom
       inv := e.inv.hom
       hom_inv_id := congrArg (fun φ => φ.hom) e.hom_inv_id

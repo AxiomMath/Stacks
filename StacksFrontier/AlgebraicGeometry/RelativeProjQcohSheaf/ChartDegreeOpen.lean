@@ -119,9 +119,9 @@ public theorem map_preimage_degreeOpen (f : 𝒜 →+*ᵍ ℬ) (hf : ℬ₊ ≤ 
     rw [degreeOpen, Scheme.Hom.preimage_iSup]
     simp only [map_preimage_basicOpen]
   rw [h1]
-  refine le_antisymm (iSup_le fun s => basicOpen_le_degreeOpen ℬ (f.map_mem s.2)) ?_
+  refine le_antisymm (iSup_le fun s => basicOpen_le_degreeOpen ℬ (f.map_mem s.property)) ?_
   rw [degreeOpen]
-  exact iSup_le fun b => basicOpen_le_iSup_of_mem_span 𝒜 ℬ f (hspan b b.2)
+  exact iSup_le fun b => basicOpen_le_iSup_of_mem_span 𝒜 ℬ f (hspan b b.property)
 
 end AlgebraicGeometry.Proj
 

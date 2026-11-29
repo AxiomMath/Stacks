@@ -33,6 +33,8 @@ change of injectives over a Noetherian ring) and `J(V)` is K-injective.
 * `AlgebraicGeometry.AffineEtaleDuality.quasiIso_compMap`.
 -/
 
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex TensorProduct

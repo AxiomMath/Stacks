@@ -1414,11 +1414,11 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
     (p : F ⥤ Deformation.ArtinianLocalAlgCat.{u, max v w, v} S.Λ S.k)
     (hp : Deformation.IsDeformationCategory p)
     (x₀ : p.Fiber (residueFieldObject.{u, w, v} S.Λ S.k))
-    (P : ChosenPushforwardsAt p x₀.1)
+    (P : ChosenPushforwardsAt p x₀.val)
     (xₗ : (Deformation.changeOfFieldsProjection S p).Fiber
       (residueFieldObject.{u, v, w} S.Λ S.l))
     (Q : ChosenPushforwardsAt
-      (Deformation.changeOfFieldsProjection S p) xₗ.1) :
+      (Deformation.changeOfFieldsProjection S p) xₗ.val) :
     let hq := changeOfFieldsProjection_satisfiesRS
       S p hp.satisfiesRS
     letI : AddCommGroup (localizedAutomorphismFunctorTangent P) :=
@@ -1429,17 +1429,18 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
       naturalLocalizedTangentAddCommGroup Q hq
     letI : Module S.l (localizedAutomorphismFunctorTangent Q) :=
       naturalLocalizedTangentModule Q hq
-    let Uε := dualNumbersUnder (p := p) (x := x₀.1)
+    let Uε := dualNumbersUnder (p := p) (x := x₀.val)
     let Vε := dualNumbersUnder
-      (p := Deformation.changeOfFieldsProjection S p) (x := xₗ.1)
+      (p := Deformation.changeOfFieldsProjection S p) (x := xₗ.val)
     ∀ E₁ E₂ : TensorProduct S.k S.l
         (localizedAutomorphismFunctorTangent P) ≃ₗ[S.l]
         localizedAutomorphismFunctorTangent Q,
-      (∃ (j : x₀.1 ⟶ xₗ.1.fst) (h : (P.obj Uε).1 ⟶ (Q.obj Vε).1.fst),
+      (∃ (j : x₀.val ⟶ xₗ.val.fst) (h : (P.obj Uε).val ⟶ (Q.obj Vε).val.fst),
         let b : Uε.right ⟶
             (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.obj Vε.right :=
-          eqToHom (P.obj Uε).2.symm ≫ p.map h ≫ (Q.obj Vε).1.iso.hom ≫
-            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom (Q.obj Vε).2)
+          eqToHom (P.obj Uε).property.symm ≫ p.map h ≫ (Q.obj Vε).val.iso.hom ≫
+            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map
+              (eqToHom (Q.obj Vε).property)
         (P.inclusion Uε ≫ h = j ≫ (Q.inclusion Vε).fst) ∧
         (∀ a : Uε.right,
           ((((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
@@ -1450,14 +1451,15 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
           (((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
               Vε.right) (b.hom a)).val.2 = a.fst) ∧
         (∀ t : localizedAutomorphismFunctorTangent P,
-          (localizedTangentEquivKernel P t).1.asIso.hom.val ≫ h =
+          (localizedTangentEquivKernel P t).val.asIso.hom.val ≫ h =
             h ≫ (localizedTangentEquivKernel Q
-              (E₁ (1 ⊗ₜ[S.k] t))).1.asIso.hom.val.fst)) →
-      (∃ (j : x₀.1 ⟶ xₗ.1.fst) (h : (P.obj Uε).1 ⟶ (Q.obj Vε).1.fst),
+              (E₁ (1 ⊗ₜ[S.k] t))).val.asIso.hom.val.fst)) →
+      (∃ (j : x₀.val ⟶ xₗ.val.fst) (h : (P.obj Uε).val ⟶ (Q.obj Vε).val.fst),
         let b : Uε.right ⟶
             (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.obj Vε.right :=
-          eqToHom (P.obj Uε).2.symm ≫ p.map h ≫ (Q.obj Vε).1.iso.hom ≫
-            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom (Q.obj Vε).2)
+          eqToHom (P.obj Uε).property.symm ≫ p.map h ≫ (Q.obj Vε).val.iso.hom ≫
+            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map
+              (eqToHom (Q.obj Vε).property)
         (P.inclusion Uε ≫ h = j ≫ (Q.inclusion Vε).fst) ∧
         (∀ a : Uε.right,
           ((((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
@@ -1468,9 +1470,9 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
           (((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
               Vε.right) (b.hom a)).val.2 = a.fst) ∧
         (∀ t : localizedAutomorphismFunctorTangent P,
-          (localizedTangentEquivKernel P t).1.asIso.hom.val ≫ h =
+          (localizedTangentEquivKernel P t).val.asIso.hom.val ≫ h =
             h ≫ (localizedTangentEquivKernel Q
-              (E₂ (1 ⊗ₜ[S.k] t))).1.asIso.hom.val.fst)) →
+              (E₂ (1 ⊗ₜ[S.k] t))).val.asIso.hom.val.fst)) →
       E₁ = E₂ := by
   classical
   extract_lets hq Uε Vε
@@ -1484,12 +1486,12 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
   let : Unique (x₀.val ⟶ xₗ.val.fst) :=
     (unique_hom_changeOfFields_point S p hp.predeformation x₀ xₗ).some
   have hj : j₁ = j₂ := Subsingleton.elim _ _
-  have hb : eqToHom (P.obj Uε).2.symm ≫ p.map h₁ ≫ (Q.obj Vε).1.iso.hom ≫
+  have hb : eqToHom (P.obj Uε).property.symm ≫ p.map h₁ ≫ (Q.obj Vε).val.iso.hom ≫
       (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map
-        (eqToHom (Q.obj Vε).2) =
-      eqToHom (P.obj Uε).2.symm ≫ p.map h₂ ≫ (Q.obj Vε).1.iso.hom ≫
+        (eqToHom (Q.obj Vε).property) =
+      eqToHom (P.obj Uε).property.symm ≫ p.map h₂ ≫ (Q.obj Vε).val.iso.hom ≫
       (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map
-        (eqToHom (Q.obj Vε).2) := by
+        (eqToHom (Q.obj Vε).property) := by
     apply Deformation.ArtinianLocalAlgCat.hom_ext
     apply AlgHom.ext
     intro a
@@ -1502,9 +1504,10 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
       · exact (hb₁ a).2.1.trans (hb₂ a).2.1.symm
     · exact (hb₁ a).2.2.trans (hb₂ a).2.2.symm
   have hmap : p.map h₁ = p.map h₂ := by
-    apply (cancel_epi (eqToHom (P.obj Uε).2.symm)).mp
-    apply (cancel_mono ((Q.obj Vε).1.iso.hom ≫
-      (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom (Q.obj Vε).2))).mp
+    apply (cancel_epi (eqToHom (P.obj Uε).property.symm)).mp
+    apply (cancel_mono ((Q.obj Vε).val.iso.hom ≫
+      (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map
+          (eqToHom (Q.obj Vε).property))).mp
     rw [Category.assoc, Category.assoc]
     exact hb
   have hh : h₁ = h₂ :=
@@ -1515,8 +1518,8 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
     apply Subtype.ext
     apply pullbackAut_fst_injective p
       (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor (Q.obj Vε)
-    let a₁ := (localizedTangentEquivKernel Q (E₁ (1 ⊗ₜ[S.k] t))).1
-    let a₂ := (localizedTangentEquivKernel Q (E₂ (1 ⊗ₜ[S.k] t))).1
+    let a₁ := (localizedTangentEquivKernel Q (E₁ (1 ⊗ₜ[S.k] t))).val
+    let a₂ := (localizedTangentEquivKernel Q (E₂ (1 ⊗ₜ[S.k] t))).val
     have hfst : a₁.asIso.hom.val.fst = a₂.asIso.hom.val.fst := by
       let : p.IsStronglyCocartesian (p.map h₁) h₁ :=
         isStronglyCocartesian_of_isCofiberedInGroupoids hp.predeformation.cofibered _ _
@@ -1526,7 +1529,7 @@ private theorem unique_infinitesimalAutomorphismsChangeOfFields
       let := pullbackAut_fst_isHomLift p
         (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor (Q.obj Vε) a₂
       apply Functor.IsStronglyCocartesian.ext p (p.map h₁) h₁
-        (𝟙 (p.obj (Q.obj Vε).1.fst))
+        (𝟙 (p.obj (Q.obj Vε).val.fst))
       exact (ha₁ t).symm.trans (by rw [hh]; exact ha₂ t)
     exact hfst
   apply LinearEquiv.toLinearMap_injective
@@ -1548,11 +1551,11 @@ private theorem exists_infinitesimalAutomorphismsChangeOfFields
     (p : F ⥤ Deformation.ArtinianLocalAlgCat.{u, max v w, v} S.Λ S.k)
     (hp : Deformation.IsDeformationCategory p)
     (x₀ : p.Fiber (residueFieldObject.{u, w, v} S.Λ S.k))
-    (P : ChosenPushforwardsAt p x₀.1)
+    (P : ChosenPushforwardsAt p x₀.val)
     (xₗ : (Deformation.changeOfFieldsProjection S p).Fiber
       (residueFieldObject.{u, v, w} S.Λ S.l))
     (Q : ChosenPushforwardsAt
-      (Deformation.changeOfFieldsProjection S p) xₗ.1) :
+      (Deformation.changeOfFieldsProjection S p) xₗ.val) :
     let hq := changeOfFieldsProjection_satisfiesRS
       S p hp.satisfiesRS
     letI : AddCommGroup (localizedAutomorphismFunctorTangent P) :=
@@ -1563,17 +1566,18 @@ private theorem exists_infinitesimalAutomorphismsChangeOfFields
       naturalLocalizedTangentAddCommGroup Q hq
     letI : Module S.l (localizedAutomorphismFunctorTangent Q) :=
       naturalLocalizedTangentModule Q hq
-    let Uε := dualNumbersUnder (p := p) (x := x₀.1)
+    let Uε := dualNumbersUnder (p := p) (x := x₀.val)
     let Vε := dualNumbersUnder
-      (p := Deformation.changeOfFieldsProjection S p) (x := xₗ.1)
+      (p := Deformation.changeOfFieldsProjection S p) (x := xₗ.val)
     ∃ E : TensorProduct S.k S.l
         (localizedAutomorphismFunctorTangent P) ≃ₗ[S.l]
         localizedAutomorphismFunctorTangent Q,
-      ∃ (j : x₀.1 ⟶ xₗ.1.fst) (h : (P.obj Uε).1 ⟶ (Q.obj Vε).1.fst),
+      ∃ (j : x₀.val ⟶ xₗ.val.fst) (h : (P.obj Uε).val ⟶ (Q.obj Vε).val.fst),
         let b : Uε.right ⟶
             (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.obj Vε.right :=
-          eqToHom (P.obj Uε).2.symm ≫ p.map h ≫ (Q.obj Vε).1.iso.hom ≫
-            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom (Q.obj Vε).2)
+          eqToHom (P.obj Uε).property.symm ≫ p.map h ≫ (Q.obj Vε).val.iso.hom ≫
+            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom
+                (Q.obj Vε).property)
         (P.inclusion Uε ≫ h = j ≫ (Q.inclusion Vε).fst) ∧
         (∀ a : Uε.right,
           ((((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
@@ -1584,9 +1588,9 @@ private theorem exists_infinitesimalAutomorphismsChangeOfFields
           (((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
               Vε.right) (b.hom a)).val.2 = a.fst) ∧
         (∀ t : localizedAutomorphismFunctorTangent P,
-          (localizedTangentEquivKernel P t).1.asIso.hom.val ≫ h =
+          (localizedTangentEquivKernel P t).val.asIso.hom.val ≫ h =
             h ≫ (localizedTangentEquivKernel Q
-              (E (1 ⊗ₜ[S.k] t))).1.asIso.hom.val.fst) := by
+              (E (1 ⊗ₜ[S.k] t))).val.asIso.hom.val.fst) := by
   classical
   extract_lets hq Uε Vε
   let := naturalLocalizedTangentAddCommGroup P hp.satisfiesRS
@@ -1765,11 +1769,11 @@ public theorem existsUnique_infinitesimalAutomorphismsChangeOfFields
     (p : F ⥤ Deformation.ArtinianLocalAlgCat.{u, max v w, v} S.Λ S.k)
     (hp : Deformation.IsDeformationCategory p)
     (x₀ : p.Fiber (residueFieldObject.{u, w, v} S.Λ S.k))
-    (P : ChosenPushforwardsAt p x₀.1)
+    (P : ChosenPushforwardsAt p x₀.val)
     (xₗ : (Deformation.changeOfFieldsProjection S p).Fiber
       (residueFieldObject.{u, v, w} S.Λ S.l))
     (Q : ChosenPushforwardsAt
-      (Deformation.changeOfFieldsProjection S p) xₗ.1) :
+      (Deformation.changeOfFieldsProjection S p) xₗ.val) :
     let hq := changeOfFieldsProjection_satisfiesRS
       S p hp.satisfiesRS
     letI : AddCommGroup (localizedAutomorphismFunctorTangent P) :=
@@ -1780,17 +1784,18 @@ public theorem existsUnique_infinitesimalAutomorphismsChangeOfFields
       naturalLocalizedTangentAddCommGroup Q hq
     letI : Module S.l (localizedAutomorphismFunctorTangent Q) :=
       naturalLocalizedTangentModule Q hq
-    let Uε := dualNumbersUnder (p := p) (x := x₀.1)
+    let Uε := dualNumbersUnder (p := p) (x := x₀.val)
     let Vε := dualNumbersUnder
-      (p := Deformation.changeOfFieldsProjection S p) (x := xₗ.1)
+      (p := Deformation.changeOfFieldsProjection S p) (x := xₗ.val)
     ∃! E : TensorProduct S.k S.l
         (localizedAutomorphismFunctorTangent P) ≃ₗ[S.l]
         localizedAutomorphismFunctorTangent Q,
-      ∃ (j : x₀.1 ⟶ xₗ.1.fst) (h : (P.obj Uε).1 ⟶ (Q.obj Vε).1.fst),
+      ∃ (j : x₀.val ⟶ xₗ.val.fst) (h : (P.obj Uε).val ⟶ (Q.obj Vε).val.fst),
         let b : Uε.right ⟶
             (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.obj Vε.right :=
-          eqToHom (P.obj Uε).2.symm ≫ p.map h ≫ (Q.obj Vε).1.iso.hom ≫
-            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom (Q.obj Vε).2)
+          eqToHom (P.obj Uε).property.symm ≫ p.map h ≫ (Q.obj Vε).val.iso.hom ≫
+            (Deformation.comparisonFunctor.{u, v, w, max v w} S).functor.map (eqToHom
+                (Q.obj Vε).property)
         (P.inclusion Uε ≫ h = j ≫ (Q.inclusion Vε).fst) ∧
         (∀ a : Uε.right,
           ((((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
@@ -1801,9 +1806,9 @@ public theorem existsUnique_infinitesimalAutomorphismsChangeOfFields
           (((Deformation.comparisonFunctor.{u, v, w, max v w} S).pullbackEquiv
               Vε.right) (b.hom a)).val.2 = a.fst) ∧
         (∀ t : localizedAutomorphismFunctorTangent P,
-          (localizedTangentEquivKernel P t).1.asIso.hom.val ≫ h =
+          (localizedTangentEquivKernel P t).val.asIso.hom.val ≫ h =
             h ≫ (localizedTangentEquivKernel Q
-              (E (1 ⊗ₜ[S.k] t))).1.asIso.hom.val.fst) :=
+              (E (1 ⊗ₜ[S.k] t))).val.asIso.hom.val.fst) :=
   existsUnique_of_exists_of_unique
     (exists_infinitesimalAutomorphismsChangeOfFields S p hp x₀ P xₗ Q)
     (unique_infinitesimalAutomorphismsChangeOfFields S p hp x₀ P xₗ Q)

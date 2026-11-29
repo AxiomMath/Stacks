@@ -198,8 +198,6 @@ universe ringLevel moduleLevel
 
 namespace ModuleInverseLimit
 
-set_option backward.isDefEq.respectTransparency false
-
 private instance prefixComponentModule
     (rings : ℕᵒᵖ ⥤ RingCat.{ringLevel}) (system : PresheafOfModules.{moduleLevel} rings)
     (stage : ℕ) (index : Fin (stage + 1)) :

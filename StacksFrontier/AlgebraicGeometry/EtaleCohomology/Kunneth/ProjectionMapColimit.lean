@@ -39,6 +39,15 @@ arguments (Tag 0F1I for `S = Spec K`).
 * [Stacks Project, Tag 09Z1](https://stacks.math.columbia.edu/tag/09Z1)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.etaleToSheaf_zmod_full
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.hasLeftDerivedFunctor_ringedToposHom
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.hasMapBifunctor_sheafTensor
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackTopos_uliftZMod_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

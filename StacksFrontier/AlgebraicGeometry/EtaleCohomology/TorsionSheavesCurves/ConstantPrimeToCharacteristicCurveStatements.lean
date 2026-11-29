@@ -30,6 +30,10 @@ restriction to `X_{k'}` in positive degrees. It is a reduction, recorded so that
 to be proved are explicit; nothing is registered.
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme

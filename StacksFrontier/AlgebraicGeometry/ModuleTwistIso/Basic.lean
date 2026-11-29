@@ -92,10 +92,6 @@ variable {S M : Type u} {σ : Type w} {τ : Type t} [CommRing S] [AddCommGroup M
   [SetLike τ M] [AddSubgroupClass τ M] (𝒨 : ℤ → τ) [DirectSum.Decomposition 𝒨]
   [SetLike.GradedSMul 𝒮 𝒨]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 /-! ### A rank-one free right factor recognizes isomorphisms out of a tensor product -/
 
 section Abstract
@@ -151,8 +147,8 @@ lemma moduleTwistMap_tmul (a : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮))
     ((((moduleTwistMap 𝒮 𝒨 a).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))).1 x)
-      = ϑ.1 x • ς.1 x := by
+        (associatedModuleSheaf 𝒮 𝒨) (twistingSheaf 𝒮 a) (op W) (ς ⊗ₜ[_] ϑ))).val x)
+      = ϑ.val x • ς.val x := by
   let _ := tensorGrading_decomposition (S := S) 𝒮 𝒨 (twistGrading (S := S) 𝒮 a)
   let _ := tensorGrading_gradedSMul (S := S) 𝒮 𝒨 (twistGrading (S := S) 𝒮 a)
   have hcomp : ((moduleTwistMap 𝒮 𝒨 a).val.app (op W)).hom
@@ -200,18 +196,18 @@ lemma shift_index_eq {n c : ℤ} (hc : (n : ℤ) * d = c) (k : ℕ) :
 every point of `W` and `a` carries `𝒩₁ k` into `𝒩₂ (j + k)`, gives a section of `𝒩₂~`. -/
 private lemma smul_mk_mem_moduleSections (𝒩₁ 𝒩₂ : ℤ → τ) [SetLike.GradedSMul 𝒮 𝒩₁]
     [SetLike.GradedSMul 𝒮 𝒩₂] {W : Opens (ProjectiveSpectrum.top 𝒮)} {a b : S} {j : ℕ}
-    (hb : b ∈ 𝒮 j) (hbW : ∀ x : W, b ∈ x.1.asHomogeneousIdeal.toIdeal.primeCompl)
+    (hb : b ∈ 𝒮 j) (hbW : ∀ x : W, b ∈ x.val.asHomogeneousIdeal.toIdeal.primeCompl)
     (ha : ∀ (k : ℕ) (m : M), m ∈ 𝒩₁ k → a • m ∈ 𝒩₂ ((j + k : ℕ) : ℤ))
-    (f : ∀ x : W, Localization x.1.asHomogeneousIdeal.toIdeal.primeCompl)
+    (f : ∀ x : W, Localization x.val.asHomogeneousIdeal.toIdeal.primeCompl)
     (hf : ∀ x, f x = Localization.mk a ⟨b, hbW x⟩)
     (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒩₁ W) :
-    (fun x => f x • ς.1 x) ∈ ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒩₂ W := by
+    (fun x => f x • ς.val x) ∈ ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒩₂ W := by
   intro x
-  obtain ⟨V, hxV, i, k, m, s, hm, hs, hn, hy⟩ := ς.2 x
+  obtain ⟨V, hxV, i, k, m, s, hm, hs, hn, hy⟩ := ς.property x
   refine ⟨V, hxV, i, j + k, a • m, b * s, ha k m hm, SetLike.mul_mem_graded hb hs,
-    fun y => y.1.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem (hbW (i y)) (hn y), fun y => ?_⟩
-  have hy' : ς.1 (i y) = LocalizedModule.mk m ⟨s, hn y⟩ := hy y
-  change f (i y) • ς.1 (i y) = _
+    fun y => y.val.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem (hbW (i y)) (hn y), fun y => ?_⟩
+  have hy' : ς.val (i y) = LocalizedModule.mk m ⟨s, hn y⟩ := hy y
+  change f (i y) • ς.val (i y) = _
   rw [hy', hf]
   exact LocalizedModule.mk_smul_mk _ _ _ _
 
@@ -222,10 +218,10 @@ lemma ratioSMul_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ} (h
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
     (ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒨 W) :
-    (fun x => ratioFun 𝒮 n hW x • ς.1 x) ∈
+    (fun x => ratioFun 𝒮 n hW x • ς.val x) ∈
       ProjectiveSpectrum.Proj.moduleSections 𝒮 (shiftedGrading 𝒨 c) W :=
   smul_mk_mem_moduleSections 𝒮 𝒨 _ (ratioDen_mem 𝒮 hp hq n)
-    (fun x => denMonomial_mem_primeCompl 𝒮 (hW x.2) n.toNat (-n).toNat) (fun k m hm => by
+    (fun x => denMonomial_mem_primeCompl 𝒮 (hW x.property) n.toNat (-n).toNat) (fun k m hm => by
       have hsm := SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) (ratioNum_mem 𝒮 hp hq n) hm
       change _ ∈ 𝒨 (((denDeg e d n + k : ℕ) : ℤ) + c)
       rw [shift_index_eq (d := d) hc k]
@@ -237,10 +233,10 @@ lemma ratioInvSMul_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
     (ϑ : ProjectiveSpectrum.Proj.moduleSections 𝒮 (shiftedGrading 𝒨 c) W) :
-    (fun x => ratioFunInv 𝒮 n hW x • ϑ.1 x) ∈
+    (fun x => ratioFunInv 𝒮 n hW x • ϑ.val x) ∈
       ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒨 W :=
   smul_mk_mem_moduleSections 𝒮 _ 𝒨 (ratioNum_mem 𝒮 hp hq n)
-    (fun x => numMonomial_mem_primeCompl 𝒮 (hW x.2) n.toNat (-n).toNat) (fun k m hm => by
+    (fun x => numMonomial_mem_primeCompl 𝒮 (hW x.property) n.toNat (-n).toNat) (fun k m hm => by
       have hm' : m ∈ 𝒨 ((k : ℤ) + c) := hm
       have hsm := SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) (ratioDen_mem 𝒮 hp hq n) hm'
       change _ ∈ 𝒨 ((numDeg e d n + k : ℕ) : ℤ)
@@ -260,16 +256,16 @@ lemma bijective_ratioModuleHom (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n 
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q)) :
     Function.Bijective
       (fun ς : ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒨 W =>
-        (⟨fun x => ratioFun 𝒮 n hW x • ς.1 x, ratioSMul_mem 𝒮 𝒨 hp hq hc hW ς⟩ :
+        (⟨fun x => ratioFun 𝒮 n hW x • ς.val x, ratioSMul_mem 𝒮 𝒨 hp hq hc hW ς⟩ :
           ProjectiveSpectrum.Proj.moduleSections 𝒮 (shiftedGrading 𝒨 c) W)) := by
   refine Function.bijective_iff_has_inverse.mpr
-    ⟨fun ϑ => ⟨fun x => ratioFunInv 𝒮 n hW x • ϑ.1 x,
+    ⟨fun ϑ => ⟨fun x => ratioFunInv 𝒮 n hW x • ϑ.val x,
       ratioInvSMul_mem 𝒮 𝒨 hp hq hc hW ϑ⟩, fun ς => ?_, fun ϑ => ?_⟩
   · refine Subtype.ext (funext fun x => ?_)
-    change ratioFunInv 𝒮 n hW x • ratioFun 𝒮 n hW x • ς.1 x = ς.1 x
+    change ratioFunInv 𝒮 n hW x • ratioFun 𝒮 n hW x • ς.val x = ς.val x
     rw [smul_smul, mul_comm, ratioFun_mul_inv, one_smul]
   · refine Subtype.ext (funext fun x => ?_)
-    change ratioFun 𝒮 n hW x • ratioFunInv 𝒮 n hW x • ϑ.1 x = ϑ.1 x
+    change ratioFun 𝒮 n hW x • ratioFunInv 𝒮 n hW x • ϑ.val x = ϑ.val x
     rw [smul_smul, ratioFun_mul_inv, one_smul]
 
 /-! ### Bijectivity on the sections of the presheaf tensor product -/
@@ -288,7 +284,7 @@ lemma bijective_moduleTwistMap_toTensorSheafSection
     TwistTensor.ratioEquiv_one 𝒮 hp hq hc hW
   refine bijective_of_tmul_right_generator
     (A := ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒨 W) (ratioEquiv 𝒮 hp hq hc hW) _
-    (fun ς => ⟨fun x => ratioFun 𝒮 n hW x • ς.1 x, ratioSMul_mem 𝒮 𝒨 hp hq hc hW ς⟩)
+    (fun ς => ⟨fun x => ratioFun 𝒮 n hW x • ς.val x, ratioSMul_mem 𝒮 𝒨 hp hq hc hW ς⟩)
     (fun ς => ?_) (bijective_ratioModuleHom 𝒮 𝒨 hp hq hc hW)
   rw [hgen]
   exact Subtype.ext (funext fun x =>

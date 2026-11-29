@@ -224,7 +224,7 @@ private theorem elementsPointMap_surjective {C : Type u₁} [Category.{v₁} C]
 /-- Objects of a fibre joined by an arrow lifting the identity have the same class. -/
 private theorem classOf_eq_of_homLift {C : Type*} [Category C]
     {F : Type*} [Category F] (p : F ⥤ C) (hp : IsCofiberedInGroupoids p) {A : C}
-    (x y : p.Fiber A) (f : x.1 ⟶ y.1) (hf : p.IsHomLift (𝟙 A) f) :
+    (x y : p.Fiber A) (f : x.val ⟶ y.val) (hf : p.IsHomLift (𝟙 A) f) :
     classOf (BasedCategory.ofFunctor p) hp x =
       classOf (BasedCategory.ofFunctor p) hp y := by
   let : (BasedCategory.ofFunctor p).p.IsHomLift (𝟙 A) f := hf
@@ -587,7 +587,7 @@ private theorem exists_associatedMorphism_presentation
           Functor.Elements.π U) ∧
         Nonempty { i : e.functor ⋙ α.toFunctor ≅ e'.functor ⋙
           (associatedMorphism hp ξ P).toBasedFunctor.toFunctor //
-            ∀ X : U.Elements, p.IsHomLift (𝟙 X.1) (i.hom.app X) } := by
+            ∀ X : U.Elements, p.IsHomLift (𝟙 X.obj) (i.hom.app X) } := by
   let E := representableMorphismFormalObjectEquivalence p hp R
   generalize hX : E.equivalence.functor.obj α = X
   obtain ⟨ξ, hbase⟩ := X
@@ -815,7 +815,7 @@ private theorem quotientClass_eq_associatedPointClass
     (i : quotientMorphism G ≅ φ.toFunctor ⋙
       (associatedMorphism hp.cofibered ξ P).toBasedFunctor.toFunctor)
     (hi : ∀ X : G.objects.Elements,
-      (Grothendieck.forget (evaluationFunctor G)).IsHomLift (𝟙 X.1) (i.hom.app X))
+      (Grothendieck.forget (evaluationFunctor G)).IsHomLift (𝟙 X.obj) (i.hom.app X))
     (A : ArtinianLocalAlgCat.{u, max v w, w} Λ k) (x : G.objects.obj A) :
     classOf (BasedCategory.ofFunctor (Grothendieck.forget (evaluationFunctor G)))
         hp.cofibered (quotientFiberObject G A x) =
@@ -925,9 +925,9 @@ public theorem isMinimal_iff_quotientDifferential_ker_le_derivationRange
     have heU : eU.functor ⋙ Functor.Elements.π (restrictedCoyoneda R) =
         Functor.Elements.π G.objects := rfl
     have hunit : ∀ X : G.objects.Elements,
-        (Functor.Elements.π G.objects).IsHomLift (𝟙 X.1) (eU.unitIso.hom.app X) := by
+        (Functor.Elements.π G.objects).IsHomLift (𝟙 X.obj) (eU.unitIso.hom.app X) := by
       intro X
-      refine IsHomLift.of_fac' (Functor.Elements.π G.objects) (𝟙 X.1)
+      refine IsHomLift.of_fac' (Functor.Elements.π G.objects) (𝟙 X.obj)
         (eU.unitIso.hom.app X) rfl rfl ?_
       simp [eU, elementsEquivOfNatIso, Functor.Elements.π,
         Functor.Elements.isoMk]
@@ -956,24 +956,24 @@ public theorem isMinimal_iff_quotientDifferential_ker_le_derivationRange
       (Functor.leftUnitor _).symm ≪≫
         Functor.isoWhiskerRight eU.unitIso (quotientMorphism G) ≪≫
           Functor.associator _ _ _
-    have hj₀ : ∀ X : G.objects.Elements, p.IsHomLift (𝟙 X.1) (j₀.hom.app X) := by
+    have hj₀ : ∀ X : G.objects.Elements, p.IsHomLift (𝟙 X.obj) (j₀.hom.app X) := by
       intro X
       let : (BasedCategory.ofFunctor
-        (Functor.Elements.π G.objects)).p.IsHomLift (𝟙 X.1)
+        (Functor.Elements.π G.objects)).p.IsHomLift (𝟙 X.obj)
           (eU.unitIso.hom.app X) := hunit X
-      have hmap : p.IsHomLift (𝟙 X.1)
+      have hmap : p.IsHomLift (𝟙 X.obj)
           ((quotientMorphism G).map (eU.unitIso.hom.app X)) :=
-        BasedFunctor.preserves_isHomLift (quotientBasedFunctor G) (𝟙 X.1)
+        BasedFunctor.preserves_isHomLift (quotientBasedFunctor G) (𝟙 X.obj)
           (eU.unitIso.hom.app X)
       simpa [j₀, Functor.isoWhiskerRight, quotientBasedFunctor, p,
         BasedCategory.ofFunctor] using hmap
     let j := j₀ ≪≫ i
-    have hj : ∀ X : G.objects.Elements, p.IsHomLift (𝟙 X.1) (j.hom.app X) := by
+    have hj : ∀ X : G.objects.Elements, p.IsHomLift (𝟙 X.obj) (j.hom.app X) := by
       intro X
       let := hj₀ X
       let := hi X
-      have h : p.IsHomLift (𝟙 X.1) (j₀.hom.app X ≫ i.hom.app X) := by
-        simpa using IsHomLift.comp p (𝟙 X.1) (𝟙 X.1) (j₀.hom.app X) (i.hom.app X)
+      have h : p.IsHomLift (𝟙 X.obj) (j₀.hom.app X ≫ i.hom.app X) := by
+        simpa using IsHomLift.comp p (𝟙 X.obj) (𝟙 X.obj) (j₀.hom.app X) (i.hom.app X)
       exact h
     let jbased : quotientBasedFunctor G ≅ φ.comp ψ := BasedNatIso.mkNatIso j hj
     have hcomp : Deformation.IsSmooth (φ.comp ψ) :=

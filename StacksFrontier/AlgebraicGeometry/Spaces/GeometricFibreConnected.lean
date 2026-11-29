@@ -141,7 +141,7 @@ private theorem smallerBasePresheafEquivalence_hom_app_forgetIso_inv_app
     (s : ((OverShriek.relocalizePresheafFunctor g).obj F).obj W) :
     (((smallerBasePresheafEquivalence B T S hT hS g).functor.obj F).hom.app W)
         (((smallerBasePresheafForgetIso B T S hT hS g).inv.app F).app W s) =
-      Over.homMk s.1.1 s.2 :=
+      Over.homMk s.val.1 s.property :=
   Over.OverMorphism.ext rfl
 
 /-- **The converse of Stacks 03I5 part (2).** If the lower-shriek extension of `F` along

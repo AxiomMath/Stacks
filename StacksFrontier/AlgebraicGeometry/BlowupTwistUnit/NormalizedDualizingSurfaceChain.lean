@@ -200,7 +200,8 @@ def normalizedIsoOfPointBlowupChain (hS : IsIntegralRegularSurface S) {T : Set S
   haveI := quasiSeparatedSpace_of_pointBlowupChain hc
   haveI := (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hc hS).2
   haveI := hS.isIntegral
-  haveI := (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hc hS).1.1
+  haveI := (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hc
+      hS).1.isIntegral
   normalizedIsoOfIsNormalSurface (isNormal_of_isRegular S hS.isRegular)
     hS.topologicalKrullDim_eq h
     (isNormal_of_isRegular W

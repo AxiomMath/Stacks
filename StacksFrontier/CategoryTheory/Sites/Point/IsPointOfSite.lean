@@ -8,6 +8,7 @@ public import StacksFrontier.CategoryTheory.Sites.Point.OfPreservesFiniteLimits
 public import StacksFrontier.CategoryTheory.Sites.Point.StalkExact
 public import StacksFrontier.CategoryTheory.Sites.Point.StalkFunctor
 public import StacksCore.Tactic.StacksAttribute
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Points of a site in the sense of the Stacks project
@@ -131,9 +132,9 @@ theorem exists_pullback {U : C} (S : Sieve U) (hS : S ∈ J U) {V W : C} {f : V 
     ∃ t : u.obj (pullback f g),
       u.map (pullback.fst f g) t = y ∧ u.map (pullback.snd f g) t = z := by
   let I := Σ V : C, {f : V ⟶ U // S f}
-  have hle : S ≤ Sieve.ofArrows (fun i : I => i.1) (fun i => i.2.1) := fun V f hf =>
-    Sieve.ofArrows_mk _ (fun i : I => i.2.1) ⟨V, f, hf⟩
-  obtain ⟨t, ht⟩ := (h.bijective (fun i : I => i.2.1) (J.superset_covering hle hS) g
+  have hle : S ≤ Sieve.ofArrows (fun i : I => i.1) (fun i => i.2.val) := fun V f hf =>
+    Sieve.ofArrows_mk _ (fun i : I => i.2.val) ⟨V, f, hf⟩
+  obtain ⟨t, ht⟩ := (h.bijective (fun i : I => i.2.val) (J.superset_covering hle hS) g
     ⟨V, f, hf⟩).2 ((Types.pullbackIsoPullback (u.map f) (u.map g)).inv ⟨(y, z), hyz⟩)
   refine ⟨t, ?_, ?_⟩
   · have h₁ := ConcreteCategory.congr_hom (pullbackComparison_comp_fst u f g) t
@@ -214,7 +215,7 @@ theorem isCofiltered_elements : IsCofiltered u.Elements := by
       ∃ (Z : C) (z : u.obj Z) (s : P.obj (op Z)), stalkMk u P Z z s = t := by
     intro P t
     obtain ⟨⟨j⟩, s, rfl⟩ := Types.jointly_surjective' (F := (Functor.Elements.π u).op ⋙ P) t
-    exact ⟨j.1, j.2, s, rfl⟩
+    exact ⟨j.obj, j.val, s, rfl⟩
   have hmap : ∀ {P : Cᵒᵖ ⥤ Type w} {X : C} (φ : P ⟶ yoneda.obj X) (Z : C) (z : u.obj Z)
       (s : P.obj (op Z)),
       thetaInv u X ((presheafStalk u).map φ (stalkMk u P Z z s)) = u.map (φ.app (op Z) s) z := by
@@ -238,32 +239,32 @@ theorem isCofiltered_elements : IsCofiltered u.Elements := by
     obtain ⟨W, φ, ψ, -⟩ := IsCofilteredOrEmpty.cone_objs
       ((presheafStalk u).elementsMk (yoneda.obj Xa) (theta u Xa xa))
       ((presheafStalk u).elementsMk (yoneda.obj Xb) (theta u Xb xb))
-    obtain ⟨Z, z, s, hs, ha⟩ := hel φ.1 xa W.2 φ.2
-    have hb : u.map (ψ.1.app (op Z) s) z = xb := by
-      have := congrArg (thetaInv u Xb) ψ.2
-      rw [← hmap ψ.1 Z z s, hs]
+    obtain ⟨Z, z, s, hs, ha⟩ := hel φ.hom xa W.val φ.map_val
+    have hb : u.map (ψ.hom.app (op Z) s) z = xb := by
+      have := congrArg (thetaInv u Xb) ψ.map_val
+      rw [← hmap ψ.hom Z z s, hs]
       exact this.trans (thetaInv_theta u Xb xb)
-    exact ⟨u.elementsMk Z z, ⟨φ.1.app (op Z) s, ha⟩, ⟨ψ.1.app (op Z) s, hb⟩, trivial⟩
+    exact ⟨u.elementsMk Z z, ⟨φ.hom.app (op Z) s, ha⟩, ⟨ψ.hom.app (op Z) s, hb⟩, trivial⟩
   · rintro @⟨Xa, xa⟩ @⟨Xb, xb⟩ α β
     let α' : (presheafStalk u).elementsMk (yoneda.obj Xa) (theta u Xa xa) ⟶
         (presheafStalk u).elementsMk (yoneda.obj Xb) (theta u Xb xb) :=
-      ⟨yoneda.map α.1, by
-        change (presheafStalk u).map (yoneda.map α.1) (theta u Xa xa) = theta u Xb xb
-        rw [← Phi_naturality u α.1 xa, α.2]⟩
+      ⟨yoneda.map α.hom, by
+        change (presheafStalk u).map (yoneda.map α.hom) (theta u Xa xa) = theta u Xb xb
+        rw [← Phi_naturality u α.hom xa, α.map_val]⟩
     let β' : (presheafStalk u).elementsMk (yoneda.obj Xa) (theta u Xa xa) ⟶
         (presheafStalk u).elementsMk (yoneda.obj Xb) (theta u Xb xb) :=
-      ⟨yoneda.map β.1, by
-        change (presheafStalk u).map (yoneda.map β.1) (theta u Xa xa) = theta u Xb xb
-        rw [← Phi_naturality u β.1 xa, β.2]⟩
+      ⟨yoneda.map β.hom, by
+        change (presheafStalk u).map (yoneda.map β.hom) (theta u Xa xa) = theta u Xb xb
+        rw [← Phi_naturality u β.hom xa, β.map_val]⟩
     obtain ⟨W, k, hk⟩ := IsCofilteredOrEmpty.cone_maps α' β'
-    obtain ⟨Z, z, s, -, ha⟩ := hel k.1 xa W.2 k.2
-    refine ⟨u.elementsMk Z z, ⟨k.1.app (op Z) s, ha⟩, ?_⟩
+    obtain ⟨Z, z, s, -, ha⟩ := hel k.hom xa W.val k.map_val
+    refine ⟨u.elementsMk Z z, ⟨k.hom.app (op Z) s, ha⟩, ?_⟩
     apply Functor.Elements.hom_ext
-    change k.1.app (op Z) s ≫ α.1 = k.1.app (op Z) s ≫ β.1
+    change k.hom.app (op Z) s ≫ α.hom = k.hom.app (op Z) s ≫ β.hom
     have hk' := congrArg (fun m => m.hom.app (op Z) s) hk
     simpa [α', β'] using hk'
   · obtain ⟨W⟩ := hcof.nonempty
-    obtain ⟨Z, z, -, -⟩ := key W.1 W.2
+    obtain ⟨Z, z, -, -⟩ := key W.obj W.val
     exact ⟨u.elementsMk Z z⟩
 
 /-- The point of the site `(C, J)` in Mathlib's sense whose fiber functor is a given Stacks
@@ -303,7 +304,7 @@ theorem Functor.isPointOfSite_iff_exists_point [HasPullbacks C] {J : Grothendiec
 of Mathlib: the bijection sends a Stacks point `u` to the Mathlib point with fiber functor `u`. -/
 noncomputable def Functor.pointOfSiteEquiv [HasPullbacks C] (J : GrothendieckTopology C) :
     {u : C ⥤ Type w // u.IsPointOfSite J} ≃ J.Point.{w} where
-  toFun u := u.2.toPoint
+  toFun u := u.property.toPoint
   invFun Φ := ⟨Φ.fiber, Φ.isPointOfSite⟩
   left_inv _ := rfl
   right_inv _ := GrothendieckTopology.Point.eq_of_fiber_eq rfl

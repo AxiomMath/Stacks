@@ -202,7 +202,7 @@ private theorem planePolynomial_irreducible (p : ℕ) [Fact p.Prime] :
           field
     exact (transcendentalGenerator_one_not_pth_power p (-z⁻¹)) hpow
   have hcore : Irreducible (Polynomial.X ^ p - Polynomial.C (-1 / t : k)) :=
-    X_pow_sub_C_irreducible_of_prime (Fact.out : Nat.Prime p) hroot
+    irreducible_X_pow_sub_C_of_prime (Fact.out : Nat.Prime p) hroot
   have htunit : IsUnit (Polynomial.C t : Polynomial k) :=
     Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr ht)
   have hmul : Polynomial.C t * Polynomial.C (-1 / t : k) = -1 := by

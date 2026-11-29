@@ -75,9 +75,8 @@ attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDeri
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
   AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
-  AlgebraicGeometry.SheafedSpace.sheaf AlgebraicGeometry.SheafOfModules.baseRingedSpace
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- The unit of derived global sections over the base ring, read in abelian groups, commutes
 with the shift. -/

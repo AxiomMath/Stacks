@@ -171,7 +171,6 @@ universe u
 
 namespace Stacks.RingedSpace
 
-attribute [local implicit_reducible] TopCat.Sheaf
 
 open RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf
 

@@ -90,6 +90,9 @@ triangulatedness of the restricted `R` as instance arguments.
 * [Stacks Project, Tag 06ZQ](https://stacks.math.columbia.edu/tag/06ZQ)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat_self
+attribute [local instance] Stacks.Adequate.BigSite.wEqualsLocallyBijective_addCommGrpCat_self
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

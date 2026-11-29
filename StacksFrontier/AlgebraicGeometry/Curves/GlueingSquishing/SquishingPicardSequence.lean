@@ -283,8 +283,7 @@ private theorem units_map_surjective_of_ker_le_jacobson {R S : Type u} [CommRing
     rw [map_sub, map_mul, hx, hy]
     simp)
   have hxyUnit : IsUnit (x * y) :=
-    Ideal.isUnit_of_sub_one_mem_jacobson_bot (x * y) (by
-      simpa only [← Ideal.jacobson_bot] using hxy)
+    Ideal.isUnit_of_sub_one_mem_jacobson (x * y) hxy
   exact ⟨(IsUnit.mul_iff.mp hxyUnit).1.unit, Units.ext hx⟩
 
 /-- **The image of the maximal ideal of a local ring under an integral ring homomorphism lies in

@@ -240,7 +240,7 @@ theorem toQuotientSheaf_eq_iff_locally_related (T : BigFppfOver site S hS)
       (U.left.map (E.f i).op a) (U.left.map (E.f i).op b) (by
         rw [NatTrans.naturality_apply, NatTrans.naturality_apply]
         exact hEref _ _ ⟨i⟩)
-    exact ⟨yonedaEquiv r.1, by simpa [yonedaEquiv_comp] using (congrArg yonedaEquiv hrS).symm,
+    exact ⟨yonedaEquiv r.val, by simpa [yonedaEquiv_comp] using (congrArg yonedaEquiv hrS).symm,
       by simpa [yonedaEquiv_comp] using (congrArg yonedaEquiv hrT).symm⟩
   · rintro ⟨E, hE, hrel⟩
     let q := toQuotientSheaf j

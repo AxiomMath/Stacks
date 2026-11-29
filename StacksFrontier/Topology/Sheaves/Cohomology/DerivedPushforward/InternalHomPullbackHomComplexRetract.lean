@@ -70,7 +70,6 @@ namespace Stacks.Cohomology.DerivedInternalHomPullback
 universe u
 
 attribute [local instance_reducible] StacksDraft.KFlat.modulePullback
-  CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
 
 /-! ### Tag 08J8 in its internal-hom variable, at the cochain level -/
 
@@ -107,7 +106,7 @@ theorem curryHomEquivPair_dinaturality
         AlgebraicGeometry.RingedSite.curryHomEquivPair
           (AlgebraicGeometry.RingedSpace.ringedSite Z) A B C ψ := by
   rw [uncurry_map_id_mkHom
-    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z).sheaf).map₂HomologicalComplexReg
+    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (Z).sheaf).map₂HomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) A φ]
   exact AlgebraicGeometry.RingedSite.curryHomEquiv_dinaturality
     (AlgebraicGeometry.RingedSpace.ringedSite Z) A C φ ψ

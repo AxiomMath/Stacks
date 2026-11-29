@@ -287,7 +287,7 @@ theorem range_restrictOpenHom_comp_fst_subset :
     Set.range (c.pt.restrictOpenHom (restrictOpenProductOpen c U V) ≫ c.fst).targetHom.hom.base ⊆
       (U : Set A.thickening.target.scheme) := by
   rintro _ ⟨x, rfl⟩
-  exact x.2.1
+  exact x.property.1
 
 /-- Over `Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenProductOpen` the second
 projection lands in `V`. -/
@@ -295,7 +295,7 @@ theorem range_restrictOpenHom_comp_snd_subset :
     Set.range (c.pt.restrictOpenHom (restrictOpenProductOpen c U V) ≫ c.snd).targetHom.hom.base ⊆
       (V : Set B.thickening.target.scheme) := by
   rintro _ ⟨x, rfl⟩
-  exact x.2.2
+  exact x.property.2
 
 /-- **The first projection of the restricted fan**, the factorization of the first projection of
 `c` through the restriction of `A` to `U`. -/
@@ -361,10 +361,10 @@ theorem range_restrictOpenFanLift_subset (hc : IsLimit c)
   constructor
   · change (restrictOpenFanLift c U V hc s ≫ c.fst).targetHom.hom.base x ∈ U
     rw [restrictOpenFanLift_fst]
-    exact (s.fst.targetHom.hom.base x).2
+    exact (s.fst.targetHom.hom.base x).property
   · change (restrictOpenFanLift c U V hc s ≫ c.snd).targetHom.hom.base x ∈ V
     rw [restrictOpenFanLift_snd]
-    exact (s.snd.targetHom.hom.base x).2
+    exact (s.snd.targetHom.hom.base x).property
 
 /-- The morphism from a fan over the two restrictions into the restricted vertex, obtained by
 factoring `Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenFanLift` through the

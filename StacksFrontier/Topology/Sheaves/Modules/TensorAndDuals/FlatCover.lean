@@ -6,6 +6,7 @@ public import Mathlib.Topology.Sheaves.LocallySurjective
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.EpiLocallySurjective
 public import StacksFrontier.Topology.Sheaves.OpenImmersion.ModuleExtensionByZero
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
 # Covering a sheaf of modules by extensions by zero of the structure sheaf

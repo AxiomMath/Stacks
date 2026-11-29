@@ -76,7 +76,6 @@ noncomputable section
 open CategoryTheory.MonoidalCategory CochainComplex CochainComplex.HomComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
 open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R : Type u} [CommRing R]
 /-- `P ◁ g` corresponds, under `tensorLeftIso`, to tensoring `Q.map g` with `Q.obj P`. -/
@@ -220,7 +219,7 @@ private lemma modelComparison_linear_on_injective
     let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
     let JA := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
     let e := modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
-    let act := projectionAction (scalarAdjunctionWithUnitComparison f F α).1
+    let act := projectionAction (scalarAdjunctionWithUnitComparison f F α).val
       (derivedExtensionRestrictionIso f F α)
     G.map (e.hom.app (DerivedCategory.Q.obj J)) ≫ act.app (JA.obj (DerivedCategory.Q.obj J)) =
       diagonal B (U.obj (DerivedCategory.Q.obj J)) (DerivedCategory.Q.obj K) ≫
@@ -235,7 +234,7 @@ private lemma modelComparison_linear_on_injective
   let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
   let JA := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
   let e := modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
-  let act := projectionAction (scalarAdjunctionWithUnitComparison f F α).1
+  let act := projectionAction (scalarAdjunctionWithUnitComparison f F α).val
     (derivedExtensionRestrictionIso f F α)
   let δ : H ⋙ G ⟶ G ⋙ H :=
     { app L := diagonal B L (DerivedCategory.Q.obj K)
@@ -360,7 +359,6 @@ noncomputable section
 open CategoryTheory.MonoidalCategory CategoryTheory.Limits
 universe u
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
 private lemma kFlat_restrictScalars_ringEquiv
     {R S : Type u} [CommRing R] [CommRing S] (e : S ≃+* R)
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
@@ -412,27 +410,25 @@ end
 
 noncomputable section
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
-set_option linter.checkUnivs false in
 private def ringLiftSingleIso {R : Type uR} [CommRing R]
-    (B : ModuleCat.{max uR uA uM} R) :
-    let e₀ := ModuleCat.restrictScalars.{max uR uA uM} (ULift.ringEquiv : ULift.{max uA uM} R ≃+*
+    (B : ModuleCat.{max uR uM} R) :
+    let e₀ := ModuleCat.restrictScalars.{max uR uM} (ULift.ringEquiv : ULift.{uM} R ≃+*
       R).toRingHom
-    let e₁ := ModuleCat.restrictScalars.{max uR uA uM} (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+*
+    let e₁ := ModuleCat.restrictScalars.{max uR uM} (ULift.ringEquiv : ULift.{max uR uM} R ≃+*
       R).toRingHom
-    let r : ULift.{max uR uA uM} R ≃+* ULift.{max uA uM} R :=
+    let r : ULift.{max uR uM} R ≃+* ULift.{uM} R :=
       ULift.ringEquiv.trans ULift.ringEquiv.symm
     let G := ModuleCat.restrictScalars r.toRingHom
     G.mapDerivedCategory.obj (e₀.mapDerivedCategory.obj
-      ((DerivedCategory.singleFunctor (ModuleCat.{max uR uA uM} R) 0).obj B)) ≅
+      ((DerivedCategory.singleFunctor (ModuleCat.{max uR uM} R) 0).obj B)) ≅
     e₁.mapDerivedCategory.obj
-      ((DerivedCategory.singleFunctor (ModuleCat.{max uR uA uM} R) 0).obj B) := by
+      ((DerivedCategory.singleFunctor (ModuleCat.{max uR uM} R) 0).obj B) := by
   dsimp only
-  let e₀ := ModuleCat.restrictScalars.{max uR uA uM} (ULift.ringEquiv : ULift.{max uA uM} R ≃+*
+  let e₀ := ModuleCat.restrictScalars.{max uR uM} (ULift.ringEquiv : ULift.{uM} R ≃+*
     R).toRingHom
-  let e₁ := ModuleCat.restrictScalars.{max uR uA uM} (ULift.ringEquiv : ULift.{max uR uA uM} R ≃+*
+  let e₁ := ModuleCat.restrictScalars.{max uR uM} (ULift.ringEquiv : ULift.{max uR uM} R ≃+*
     R).toRingHom
-  let r : ULift.{max uR uA uM} R ≃+* ULift.{max uA uM} R :=
+  let r : ULift.{max uR uM} R ≃+* ULift.{uM} R :=
     ULift.ringEquiv.trans ULift.ringEquiv.symm
   let G := ModuleCat.restrictScalars r.toRingHom
   exact G.mapDerivedCategory.mapIso ((e₀.mapDerivedCategorySingleFunctor 0).app B) ≪≫
@@ -442,7 +438,6 @@ end
 
 noncomputable section
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
 private def modelScalarCoefficientIso {R : Type uR} {A : Type uA}
     [CommRing R] [CommRing A] (f : R →+* A) :
     let E := Stacks.DerivedHom.ScalarTransportedInternalHom.scalarEquivalence.{uR,max uR uA uM} R
@@ -477,7 +472,6 @@ noncomputable section
 open CategoryTheory.MonoidalCategory CochainComplex
 universe u
 attribute [local instance] HasDerivedCategory.standard
-set_option backward.isDefEq.respectTransparency false
 open _root_.StacksDraft.DerivedHom.DerivedInternalHom.Model
 variable {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A)
 /-- Extension of scalars along `f` is a left adjoint, with right adjoint restriction of scalars. -/
@@ -518,7 +512,7 @@ private lemma isIso_modelUnitComparison_of_kFlat
   let H := (Functor.curry.obj (hom R)).obj (Opposite.op (DerivedCategory.Q.obj K))
   let J := (Functor.curry.obj (hom A)).obj (Opposite.op (F.obj (DerivedCategory.Q.obj K)))
   let e := modelRestrictionHomIso f F α (DerivedCategory.Q.obj K)
-  let b := (scalarAdjunctionWithUnitComparison f F α).1
+  let b := (scalarAdjunctionWithUnitComparison f F α).val
   let proj := derivedExtensionRestrictionIso f F α
   let δ : H ⋙ G ⟶ G ⋙ H :=
     { app L := diagonal B L (DerivedCategory.Q.obj K)
@@ -715,7 +709,7 @@ public theorem isIso_derivedHomBaseChange
       intro N i hi
       exact (ht' N i hi).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso
         ((canonTensorMod N).mapIso
-          (ringLiftSingleIso.{uR,uA,uM} B).symm))
+          (ringLiftSingleIso.{uR, max uA uM} B).symm))
   apply (@isIso_derivedHomBaseChange_iff_model.{uR,uA,uM} R A _ _ f
     F comparison hF K M).mpr
   let f' : ULift.{max uR uA uM} R →+* ULift.{max uR uA uM} A :=

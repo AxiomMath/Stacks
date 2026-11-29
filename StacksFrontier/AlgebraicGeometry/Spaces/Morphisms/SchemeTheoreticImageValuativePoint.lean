@@ -166,8 +166,6 @@ private theorem pointsToScheme_mem_closure_range_iff {U V : BigFppfOver B S hS} 
 
 /-! ### Stacks 089B -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_SchemeTheoreticImageValuativePoint :

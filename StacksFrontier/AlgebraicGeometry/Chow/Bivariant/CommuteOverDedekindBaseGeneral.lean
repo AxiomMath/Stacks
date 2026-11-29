@@ -194,7 +194,7 @@ theorem subsingleton_chowGroup_of_schemeDeltaDimension_le (C : ChowSituation.{u}
     intro a
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
     by_contra hx
-    have h1 := (mem_cyclesOfDimension_iff_forall_point C sT k a.1).1 a.2 x hx
+    have h1 := (mem_cyclesOfDimension_iff_forall_point C sT k a.val).1 a.property x hx
     have h2 := relativeDimension_le_of_schemeDeltaDimension_le C sT (𝟙 T)
       ((schemeDeltaDimension_congr C (Category.id_comp sT)).le.trans hdim) x
     change relativeDimension C.dimensionFunction sT x ≤ n at h2
@@ -225,14 +225,14 @@ private theorem schemeDeltaDimension_opens_ι_le_zero {C : ChowSituation.{u}}
     schemeDeltaDimension C (U.ι ≫ 𝟙 C.S) ≤ ((0 : ℤ) : EInt) :=
   hS.schemeDeltaDimension_le_zero _ fun t ↦ by
     rw [Category.comp_id]
-    exact hU t.2
+    exact hU t.property
 
 /-- Every point of `X ×_S S₀` lies over the zero-dimensional locus. -/
 private theorem fst_comp_base_mem_zeroDimensionalLocus {C : ChowSituation.{u}} {X : Scheme.{u}}
     (sX : X ⟶ C.S) (x : (pullback sX (zeroDimensionalLocus C).ι : Scheme.{u})) :
     (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX).base x ∈ zeroDimensionalLocus C := by
   rw [pullback.condition, Scheme.Hom.comp_apply]
-  exact ((pullback.snd sX (zeroDimensionalLocus C).ι).base x).2
+  exact ((pullback.snd sX (zeroDimensionalLocus C).ι).base x).property
 
 /-! ### Injectivity -/
 
@@ -296,7 +296,7 @@ theorem cap_fundamentalChowClass_eq_zero_of_mem_zeroDimensionalLocus (hS : IsDed
     eq_of_specializes_of_mem_zeroDimensionalLocus hg
       (((genericPoint_spec T).specializes (Set.mem_univ w)).map g.continuous)
   have _ : Subsingleton (U : Scheme.{u}) :=
-    ⟨fun a b ↦ Subtype.ext ((hmemU.1 a.2).trans (hmemU.1 b.2).symm)⟩
+    ⟨fun a b ↦ Subtype.ext ((hmemU.1 a.property).trans (hmemU.1 b.property).symm)⟩
   have hUdim := schemeDeltaDimension_opens_ι_le_zero hS hUle
   have hU1 := cap_fundamentalChowClass_opens_eq_zero_of_le_zeroDimensionalLocus G sX p hS c hc hUle
   have hsub : Set.range g.base ⊆ Set.range U.ι.base := by
@@ -366,7 +366,7 @@ theorem chowGroupRestrict_bivariantCapBaseFundamentalClass_eq_zero (hS : IsDedek
       (((zeroDimensionalLocus C).ι ≫ 𝟙 C.S) ≫ 𝟙 C.S) (n := 0) (k := 1)
       (hS.schemeDeltaDimension_le_zero _ fun t ↦ by
         rw [Category.comp_id, Category.comp_id]
-        exact t.2) (by norm_num)
+        exact t.property) (by norm_num)
     exact Subsingleton.elim _ _
   rw [hres, map_zero] at hcap
   refine (chowGroupRestrict_eq_of_opensRange_le C _ _ _
@@ -381,7 +381,7 @@ theorem chowGroupRestrict_bivariantCapBaseFundamentalClass_eq_zero (hS : IsDedek
       (zeroDimensionalLocus C).ι.opensRange
     rw [← Scheme.Hom.comp_apply, Category.assoc, he', pullback.lift_snd,
       Scheme.Opens.opensRange_ι, Scheme.Hom.comp_apply]
-    exact z.2
+    exact z.property
   refine ⟨sq.flip.isoPullback.inv.base y, ?_⟩
   rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hy]
 
@@ -428,40 +428,40 @@ theorem mem_of_forall_cycle_generators_of_partition (K : AddSubgroup (chowGroup 
       (∀ j, relativeDimension C.dimensionFunction sX (y j) = 1 - p) → (∀ j, Q₁ (y j)) →
       ∃ P : CycleGroup C sX (1 - p),
         QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) P ∈ K ∧
-          ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ))
+          ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ))
     (h₂ : ∀ {J : Type u} (y : J → X),
       LocallyFinite (fun j ↦ Set.range (integralComponentAt (y j)).subschemeι) →
       (∀ j, relativeDimension C.dimensionFunction sX (y j) = 1 - p) → (∀ j, Q₂ (y j)) →
       ∃ P : CycleGroup C sX (1 - p),
         QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) P ∈ K ∧
-          ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ))
+          ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ))
     (h₃ : ∀ {J : Type u} (y : J → X),
       LocallyFinite (fun j ↦ Set.range (integralComponentAt (y j)).subschemeι) →
       (∀ j, relativeDimension C.dimensionFunction sX (y j) = 1 - p) → (∀ j, Q₃ (y j)) →
       ∃ P : CycleGroup C sX (1 - p),
         QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) P ∈ K ∧
-          ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ))
+          ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ))
     (α : chowGroup C sX (1 - p)) : α ∈ K := by
   classical
   induction α using QuotientAddGroup.induction_on with
   | H a =>
   obtain ⟨P₁, hP₁, hP₁y⟩ := exists_cycle_mem_of_multiplicity C sX p K a Q₁
-    (fun y hlf hδ hQ ↦ h₁ y hlf hδ hQ) fun i ↦ (a.1 i).toNat
+    (fun y hlf hδ hQ ↦ h₁ y hlf hδ hQ) fun i ↦ (a.val i).toNat
   obtain ⟨N₁, hN₁, hN₁y⟩ := exists_cycle_mem_of_multiplicity C sX p K a Q₁
-    (fun y hlf hδ hQ ↦ h₁ y hlf hδ hQ) fun i ↦ (-a.1 i).toNat
+    (fun y hlf hδ hQ ↦ h₁ y hlf hδ hQ) fun i ↦ (-a.val i).toNat
   obtain ⟨P₂, hP₂, hP₂y⟩ := exists_cycle_mem_of_multiplicity C sX p K a Q₂
-    (fun y hlf hδ hQ ↦ h₂ y hlf hδ hQ) fun i ↦ (a.1 i).toNat
+    (fun y hlf hδ hQ ↦ h₂ y hlf hδ hQ) fun i ↦ (a.val i).toNat
   obtain ⟨N₂, hN₂, hN₂y⟩ := exists_cycle_mem_of_multiplicity C sX p K a Q₂
-    (fun y hlf hδ hQ ↦ h₂ y hlf hδ hQ) fun i ↦ (-a.1 i).toNat
+    (fun y hlf hδ hQ ↦ h₂ y hlf hδ hQ) fun i ↦ (-a.val i).toNat
   obtain ⟨P₃, hP₃, hP₃y⟩ := exists_cycle_mem_of_multiplicity C sX p K a Q₃
-    (fun y hlf hδ hQ ↦ h₃ y hlf hδ hQ) fun i ↦ (a.1 i).toNat
+    (fun y hlf hδ hQ ↦ h₃ y hlf hδ hQ) fun i ↦ (a.val i).toNat
   obtain ⟨N₃, hN₃, hN₃y⟩ := exists_cycle_mem_of_multiplicity C sX p K a Q₃
-    (fun y hlf hδ hQ ↦ h₃ y hlf hδ hQ) fun i ↦ (-a.1 i).toNat
+    (fun y hlf hδ hQ ↦ h₃ y hlf hδ hQ) fun i ↦ (-a.val i).toNat
   have hsub : a = P₁ - N₁ + (P₂ - N₂) + (P₃ - N₃) := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
-    change a.1 x = P₁.1 x - N₁.1 x + (P₂.1 x - N₂.1 x) + (P₃.1 x - N₃.1 x)
+    change a.val x = P₁.val x - N₁.val x + (P₂.val x - N₂.val x) + (P₃.val x - N₃.val x)
     rw [hP₁y, hN₁y, hP₂y, hN₂y, hP₃y, hN₃y]
-    by_cases hx : x ∈ Function.support (a.1 : X → ℤ)
+    by_cases hx : x ∈ Function.support (a.val : X → ℤ)
     · rcases hQ x with ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
       · rw [dite_eq_left ⟨hx, h1⟩, dite_eq_left ⟨hx, h1⟩, dite_eq_right (fun h ↦ h2 h.2),
           dite_eq_right (fun h ↦ h2 h.2), dite_eq_right (fun h ↦ h3 h.2),
@@ -540,7 +540,7 @@ theorem exists_mem_centralOverBaseSubgroup_restrict_eq (hS : IsDedekindChowBase 
           fun _ _ ↦ rfl).trans finsum_mem_empty
         have hj' : y j = (sX ⁻¹ᵁ hS.positiveDimensionalLocus).ι.base x := hj
         have hx : sX.base ((sX ⁻¹ᵁ hS.positiveDimensionalLocus).ι.base x) ∉
-            zeroDimensionalLocus C := x.2
+            zeroDimensionalLocus C := x.property
         exact hx (by rw [← hj']; exact hQ j)
       rw [h0, map_zero]
     · obtain ⟨P, hP, hPy⟩ :=
@@ -572,7 +572,7 @@ theorem exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma (hS : IsDedek
               (bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C) sX
                 (-(r : ℤ))).ker).map
             (bivariantCapZeroDimensionalLocus C (gysinSystemOfInvertible C) sX (-(r : ℤ))) ∧
-        ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
+        ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
   have _ := hS.isClosedImmersion_zeroDimensionalLocus_ι
   set Zs := fun j ↦ (integralComponentAt (y j)).subscheme with hZs
   set v : ∀ j, Zs j ⟶ pullback sX (zeroDimensionalLocus C).ι :=
@@ -710,43 +710,44 @@ theorem exists_mem_centralOverBaseSubgroup_bivariantCapZeroDimensionalLocus_eq
   · have ha : a = 0 := by
       refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
       by_contra hx
-      have h1 := (mem_cyclesOfDimension_iff_forall_point C _ (0 - p) a.1).1 a.2 x hx
+      have h1 := (mem_cyclesOfDimension_iff_forall_point C _ (0 - p) a.val).1 a.property x hx
       have h2 := relativeDimension_nonneg_of_mem_zeroDimensionalLocus hS _ x (hpt x)
       omega
     rw [ha]
     exact zero_mem _
   obtain ⟨r, rfl⟩ : ∃ r : ℕ, p = -(r : ℤ) := ⟨(-p).toNat, by omega⟩
-  have hgen : ∀ M : ↥(Function.support (a.1 : _ → ℤ)) → ℕ,
+  have hgen : ∀ M : ↥(Function.support (a.val : _ → ℤ)) → ℕ,
       ∃ P : CycleGroup C (pullback.fst sX (zeroDimensionalLocus C).ι ≫ sX) (0 - -(r : ℤ)),
         QuotientAddGroup.mk' (rationalEquivalences C _ (0 - -(r : ℤ))) P ∈
             ((centralOverBaseSubgroup C (gysinSystemOfInvertible C) sX (-(r : ℤ))) ⊓
                 (bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C) sX
                   (-(r : ℤ))).ker).map
               (bivariantCapZeroDimensionalLocus C (gysinSystemOfInvertible C) sX (-(r : ℤ))) ∧
-          ∀ x, P.1 x = if h : x ∈ Function.support (a.1 : _ → ℤ) then (M ⟨x, h⟩ : ℤ) else 0 := by
+          ∀ x, P.val x = if h : x ∈ Function.support (a.val : _ →
+              ℤ) then (M ⟨x, h⟩ : ℤ) else 0 := by
     intro M
-    let y : (Σ i : ↥(Function.support (a.1 : _ → ℤ)), Fin (M i)) →
-        (pullback sX (zeroDimensionalLocus C).ι : Scheme.{u}) := fun j ↦ j.1.1
+    let y : (Σ i : ↥(Function.support (a.val : _ → ℤ)), Fin (M i)) →
+        (pullback sX (zeroDimensionalLocus C).ι : Scheme.{u}) := fun j ↦ j.1.val
     have hlf : LocallyFinite fun j ↦ Set.range (integralComponentAt (y j)).subschemeι :=
       locallyFinite_sigma_fst (locallyFinite_range_subschemeι_support C _ _ a)
     obtain ⟨P, hP, hPy⟩ := exists_cycle_mem_bivariantCapZeroDimensionalLocus_of_sigma C sX hS y hlf
-      r fun j ↦ (mem_cyclesOfDimension_iff_forall_point C _ _ a.1).1 a.2 _ j.1.2
+      r fun j ↦ (mem_cyclesOfDimension_iff_forall_point C _ _ a.val).1 a.property _ j.1.property
     refine ⟨P, hP, fun x ↦ ?_⟩
     rw [hPy]
-    by_cases hx : x ∈ Function.support (a.1 : _ → ℤ)
+    by_cases hx : x ∈ Function.support (a.val : _ → ℤ)
     · rw [dite_eq_left hx]
       exact (finsum_mem_preimage_sigma_fst_one
-        (fun i : ↥(Function.support (a.1 : _ → ℤ)) ↦ i.1) Subtype.val_injective
+        (fun i : ↥(Function.support (a.val : _ → ℤ)) ↦ i.val) Subtype.val_injective
         ⟨x, hx⟩).trans (by simp)
     · rw [dite_eq_right hx]
       refine (finsum_mem_congr (Set.eq_empty_of_forall_notMem fun j hj ↦ hx ?_)
         fun _ _ ↦ rfl).trans finsum_mem_empty
-      exact (show j.1.1 = x from hj) ▸ j.1.2
-  obtain ⟨P, hP, hPy⟩ := hgen fun i ↦ (a.1 i).toNat
-  obtain ⟨N, hN, hNy⟩ := hgen fun i ↦ (-a.1 i).toNat
+      exact (show j.1.val = x from hj) ▸ j.1.property
+  obtain ⟨P, hP, hPy⟩ := hgen fun i ↦ (a.val i).toNat
+  obtain ⟨N, hN, hNy⟩ := hgen fun i ↦ (-a.val i).toNat
   have hsub : a = P - N := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
-    change a.1 x = P.1 x - N.1 x
+    change a.val x = P.val x - N.val x
     rw [hPy, hNy]
     split_ifs with h
     · simp only

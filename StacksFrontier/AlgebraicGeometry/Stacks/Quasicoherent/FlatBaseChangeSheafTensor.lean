@@ -114,7 +114,7 @@ universe w w' v u v' u'
 
 section TransposeOfComparison
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -194,7 +194,7 @@ theorem eq_pullbackTensorIso_hom_comp_of_pairing
   rw [pullbackTensorBilinEquiv_symm_apply_coe_eq_prodMap_unit, pullbackTensorStep2_apply_coe]
   have hT : ((pullbackTensorStepTarget f F G N).symm
       ((Stacks.SheafOfModules.Tensor.sheafification X.O).map
-        (_root_.PresheafOfModules.tensorHom c₁.val c₂.val) ≫ g)).1 =
+        (_root_.PresheafOfModules.tensorHom c₁.val c₂.val) ≫ g)).val =
       prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₁)
           ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₂) ≫
         pairingOfTensorHom (hO := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property)
@@ -469,7 +469,7 @@ noncomputable def restrictSheafTensorIso (z : 𝒳)
     (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.1
+      (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
         (contains_base B E h S hS p z))).O).obj
         ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)).obj
         ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) ≅
@@ -479,21 +479,21 @@ noncomputable def restrictSheafTensorIso (z : 𝒳)
   haveI := (isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp z).1
   haveI := (isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp z).2
   Stacks.SheafOfModules.Tensor.sheafTensorObjIso
-      (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.1
+      (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
         (contains_base B E h S hS p z))).O
       ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
       ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) ≪≫
   (PresheafOfModules.sheafification
-      (R := SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z))
+      (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
       (𝟙 _)).mapIso
       ((PresheafOfModules.uliftObjSelfIso _).symm ≪≫
         restrictModuleTensorObjIso B S hS p hp E h z F.val G.val) ≪≫
     Stacks.SheafOfModules.sheafificationRestrictScalarsPushforwardIso
-      (SmallEtale.topology E (p.obj z).left.1 (contains_base B E h S hS p z))
+      (SmallEtale.topology E (p.obj z).left.obj (contains_base B E h S hS p z))
       (associatedTopology B S hS p (etaleTopology B))
-      (smallEtaleInclusion B E h (p.obj z).left.1 (contains_base B E h S hS p z) ⋙
+      (smallEtaleInclusion B E h (p.obj z).left.obj (contains_base B E h S hS p z) ⋙
         (Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.forget z)
-      (SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z))
+      (SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))
       (localStructurePresheafIso B E h S hS p hp z (etaleTopology B)
         (etaleTopology_le_topology B)).hom
@@ -509,17 +509,17 @@ theorem restrictSheafTensorIso_hom_eq (z : 𝒳)
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))) :
     (restrictSheafTensorIso B E h S hS p hp z F G).hom =
       (Stacks.SheafOfModules.Tensor.sheafTensorObjIso
-          (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.1
+          (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
             (contains_base B E h S hS p z))).O
           ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
           ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G)).hom ≫
       (PresheafOfModules.sheafification
-          (R := SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z))
+          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
           (𝟙 _)).map
         ((PresheafOfModules.uliftObjSelfIso _).inv ≫
           (restrictModuleTensorObjIso B S hS p hp E h z F.val G.val).hom) ≫
       (PresheafOfModules.sheafification
-          (R := SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z))
+          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
           (𝟙 _)).map
           ((restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp (etaleTopology B)
               (etaleTopology_le_topology B) z).map
@@ -530,7 +530,7 @@ theorem restrictSheafTensorIso_hom_eq (z : 𝒳)
                 (R := (structureSheaf B S hS p hp (etaleTopology B)
                   (etaleTopology_le_topology B)).obj) F.val G.val))) ≫
         (PresheafOfModules.sheafificationAdjunction
-          (R := SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z))
+          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
           (𝟙 _)).counit.app
           ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
             (etaleTensorSheaf B S hS p hp F G)) :=
@@ -549,12 +549,12 @@ noncomputable abbrev sheafifiedPullbackSiteAdjunction :
         (etaleTopology_le_topology B) φ :
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (RingedSite.toRingedTopos (smallEtaleRingedSite E
-          (E.obj (p.obj y).left.1 (contains_base B E h S hS p y)).obj
-          (E.obj (p.obj y).left.1 (contains_base B E h S hS p y)).property)).O) ⥤
+          (E.obj (p.obj y).left.obj (contains_base B E h S hS p y)).obj
+          (E.obj (p.obj y).left.obj (contains_base B E h S hS p y)).property)).O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (RingedSite.toRingedTopos (smallEtaleRingedSite E
-          (E.obj (p.obj x).left.1 (contains_base B E h S hS p x)).obj
-          (E.obj (p.obj x).left.1 (contains_base B E h S hS p x)).property)).O)) ⊣
+          (E.obj (p.obj x).left.obj (contains_base B E h S hS p x)).obj
+          (E.obj (p.obj x).left.obj (contains_base B E h S hS p x)).property)).O)) ⊣
       (smallEtaleRingedSiteHom E
         (smallEtaleBaseMorphism B E h S hS p φ)).toRingedToposSiteHom.pushforwardTopos :=
   sheafifiedPullbackComparisonAdjunction B E h S hS p hp (etaleTopology B)
@@ -567,12 +567,12 @@ theorem restrictSheafPullbackComparison_eq
       (etaleTopology_le_topology B))) :
     restrictSheafPullbackComparison B E h S hS p hp φ M =
       ((PresheafOfModules.sheafificationAdjunction
-          (𝟙 (SmallEtale.structureSheaf E (p.obj x).left.1
+          (𝟙 (SmallEtale.structureSheaf E (p.obj x).left.obj
             (contains_base B E h S hS p x)).obj)).homEquiv
           ((PresheafOfModules.pullback.{u}
             (smallEtaleStructureComparison B E h S hS p hp φ (etaleTopology B)
               (etaleTopology_le_topology B))).obj
-            ((SheafOfModules.forget (SmallEtale.structureSheaf E (p.obj y).left.1
+            ((SheafOfModules.forget (SmallEtale.structureSheaf E (p.obj y).left.obj
               (contains_base B E h S hS p y))).obj
               ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)))
           ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)).symm
@@ -590,7 +590,7 @@ the sheafified Stacks 06WC pullback with the pushforward along `ε_a`, the compa
 theorem homEquiv_restrictSheafPullbackComparison_val_app
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)))
-    (U : (SmallEtale E (p.obj y).left.1 (contains_base B E h S hS p y))ᵒᵖ)
+    (U : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
     (z : ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val.obj U) :
     (((sheafifiedPullbackComparisonAdjunction B E h S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B) φ).homEquiv _ _
@@ -637,7 +637,7 @@ read through `AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction`. -/
 theorem sheafifiedPullbackSiteAdjunction_homEquiv_val_app
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)))
-    (U : (SmallEtale E (p.obj y).left.1 (contains_base B E h S hS p y))ᵒᵖ)
+    (U : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
     (z : ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val.obj U) :
     (((sheafifiedPullbackSiteAdjunction B E h S hS p hp φ).homEquiv
         ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)
@@ -652,10 +652,10 @@ theorem sheafifiedPullbackSiteAdjunction_homEquiv_val_app
 the source of the cartesian lift to `z` of the structure morphism of `W`. The restriction of a
 presheaf on `𝒳` to that small étale site has, over `W`, the sections over this object. -/
 noncomputable abbrev smallEtaleCartesianLift (z : 𝒳)
-    (W : (SmallEtale E (p.obj z).left.1 (contains_base B E h S hS p z))ᵒᵖ) : 𝒳ᵒᵖ :=
+    (W : (SmallEtale E (p.obj z).left.obj (contains_base B E h S hS p z))ᵒᵖ) : 𝒳ᵒᵖ :=
   letI := isEquivalence_overPost B S hS p hp z
   Opposite.op ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv.obj
-    ((smallEtaleInclusion B E h (p.obj z).left.1 (contains_base B E h S hS p z)).obj
+    ((smallEtaleInclusion B E h (p.obj z).left.obj (contains_base B E h S hS p z)).obj
       W.unop)).left
 
 /-- **The comparison of Stacks 06W2 on the image of a pure tensor in the tensor product.** On the
@@ -668,7 +668,7 @@ theorem restrictionPushforwardComparison_etaleTensorSheaf_unit_tmul
     [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (U : (SmallEtale E (p.obj y).left.1 (contains_base B E h S hS p y))ᵒᵖ)
+    (U : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
     (a : F.val.obj (smallEtaleCartesianLift B E h S hS p hp y U))
     (b : G.val.obj (smallEtaleCartesianLift B E h S hS p hp y U)) :
     (restrictionPushforwardComparison B E h S hS p hp φ
@@ -745,12 +745,12 @@ theorem restrictSheafTensorIso_hom_val_app_unit_tmul
     [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (z : 𝒳) (F G : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (V : (SmallEtale E (p.obj z).left.1 (contains_base B E h S hS p z))ᵒᵖ)
+    (V : (SmallEtale E (p.obj z).left.obj (contains_base B E h S hS p z))ᵒᵖ)
     (a : F.val.obj (smallEtaleCartesianLift B E h S hS p hp z V))
     (b : G.val.obj (smallEtaleCartesianLift B E h S hS p hp z V)) :
     (restrictSheafTensorIso B E h S hS p hp z F G).hom.val.app V
       (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-          (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.1
+          (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
             (contains_base B E h S hS p z))).O).unit.app
           (PresheafOfModules.tensorObj
             (O := localCommStructurePresheaf B S hS p E h z)
@@ -765,7 +765,7 @@ theorem restrictSheafTensorIso_hom_val_app_unit_tmul
               (etaleTopology_le_topology B)).obj) F.val G.val)).app
         (smallEtaleCartesianLift B E h S hS p hp z V) (a ⊗ₜ b) := by
   have hGA := unit_comp_map_map_comp_counit (PresheafOfModules.sheafificationAdjunction
-          (R := SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z))
+          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
           (𝟙 _)) (N := (restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
             (etaleTensorSheaf B S hS p hp F G))
     ((PresheafOfModules.uliftObjSelfIso _).inv ≫
@@ -780,7 +780,7 @@ theorem restrictSheafTensorIso_hom_val_app_unit_tmul
                   (etaleTopology_le_topology B)).obj) F.val G.val)))
   rw [restrictSheafTensorIso_hom_eq]
   refine (sheafTensorObjIso_hom_comp_val_app_unit_apply
-    (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.1
+    (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
       (contains_base B E h S hS p z))).O
     ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
     ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) _ V (a ⊗ₜ b)).trans ?_

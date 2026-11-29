@@ -109,25 +109,25 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.1] [Fact ℓ.Prime]
+variable [IsNoetherian X.obj] [Fact ℓ.Prime]
 
-variable {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- `Hⁱ_c(X_k̄, -|_{X_k̄})` with `ℤ_[ℓ]`-coefficients is additive. -/
 public instance additive_geometricCompactSupportPadicCohomology (i : ℤ) :
     (geometricCompactSupportPadicCohomology B X ℓ f j kbar i).Additive := by
   have := Equivalence.additive_functor'
-    (SmallEtale.sheafEquiv B X.1 X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
-  have := additive_liftSingle ℤ_[ℓ] X.1 (fun _ => ⟨0, inferInstance⟩)
+    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ]))
+  have := additive_liftSingle ℤ_[ℓ] X.obj (fun _ => ⟨0, inferInstance⟩)
   have : (padicCoefficientComplex B X ℓ).Additive := by
     dsimp only [padicCoefficientComplex]
     infer_instance
@@ -140,13 +140,13 @@ variable {B X ℓ}
 `ℤ_[ℓ]`-modules. -/
 public def LAdicSheaf.padicLevelMap {F G : LAdicSheaf B X ℓ} (φ : F ⟶ G) (n : ℕ) :
     LAdicSheaf.padicLevel B X ℓ F n ⟶ LAdicSheaf.padicLevel B X ℓ G n :=
-  (sheafCompose (SmallEtale.topology B X.1 X.property)
+  (sheafCompose (SmallEtale.topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (n + 1)))).map (φ.app n)
 
 /-- On sections, `padicLevelMap φ n` acts as the level-`n` component of `φ`. -/
 @[simp]
 public theorem LAdicSheaf.padicLevelMap_hom_app_apply {F G : LAdicSheaf B X ℓ} (φ : F ⟶ G)
-    (n : ℕ) (V : (SmallEtale B X.1 X.property)ᵒᵖ) (x : (F.level n).obj.obj V) :
+    (n : ℕ) (V : (SmallEtale B X.obj X.property)ᵒᵖ) (x : (F.level n).obj.obj V) :
     ((LAdicSheaf.padicLevelMap φ n).hom.app V).hom x = ((φ.app n).hom.app V).hom x :=
   rfl
 

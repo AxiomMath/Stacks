@@ -107,7 +107,7 @@ theorem mem_fppfTopology_iff {X : BigHOver B S hS} {R : Sieve X} :
 site. -/
 theorem size_lt_cutoff_of_isAffine_of_locallyOfFiniteType {X Y : Scheme.{u}} [IsAffine X]
     (f : X ⟶ Y) [LocallyOfFiniteType f] (hY : Y.size < B.cutoff) : X.size < B.cutoff := by
-  have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, isAffineOpen_top X⟩ : X.affineOpens).1) = ⊤ := by
+  have hcov : (⨆ _ : ULift.{u} Unit, (⟨⊤, isAffineOpen_top X⟩ : X.affineOpens).val) = ⊤ := by
     ext x; simp
   have hI : Cardinal.mk (ULift.{u} Unit) ≤ Y.size ^ Cardinal.aleph0 :=
     calc

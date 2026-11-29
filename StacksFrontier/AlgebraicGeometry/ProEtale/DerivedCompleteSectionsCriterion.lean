@@ -142,7 +142,7 @@ theorem idealPowerProduct_eq_top_of_isZero_extendScalars [IsNoetherianRing Λ]
   have e : (N.ι.val.app U) ((inv N.ι).val.app U x) = x :=
     congrArg (fun g => (PresheafOfModules.Hom.app g.val U) x) (IsIso.inv_hom_id N.ι)
   rw [← e]
-  exact ((inv N.ι).val.app U x).2
+  exact ((inv N.ι).val.app U x).property
 
 /-- **Derived completeness of a sheaf of `Λ`-modules from its sections.** Let `Λ` be Noetherian.
 If the sections of a sheaf `P` of `Λ`-modules on `X_proét` over every affine w-contractible

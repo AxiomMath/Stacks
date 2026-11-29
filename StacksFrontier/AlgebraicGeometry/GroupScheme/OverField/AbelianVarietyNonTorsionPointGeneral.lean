@@ -270,7 +270,7 @@ theorem exists_not_isOfFinAddOrder {k : Type u} [Field k] [IsAlgClosed k]
       have := congrArg φ hab
       simpa [ht₀] using this
     refine ⟨Polynomial.X ^ a - Polynomial.X ^ b, fun h => ?_, by simp [h']⟩
-    have := congrArg (fun q => Polynomial.coeff q a) h
+    have := congr(($h).coeff a)
     simp [Polynomial.coeff_X_pow, hne] at this
   let : Algebra R k := φ.toAlgebra
   have : LocallyOfFiniteType 𝒜.X.hom := inferInstance
@@ -288,10 +288,10 @@ theorem exists_not_isOfFinAddOrder {k : Type u} [Field k] [IsAlgClosed k]
     have hfin := finite_torsionBy_of_ne_zero A N hN
     refine Set.finite_coe_iff.mp (Finite.of_injective
       (fun x : {x : Additive (specOver R k ⟶ 𝒜.X) | N • x = 0} =>
-        (⟨Additive.ofMul (ψ x.1.toMul), ?_⟩ : Submodule.torsionBy ℤ
+        (⟨Additive.ofMul (ψ x.val.toMul), ?_⟩ : Submodule.torsionBy ℤ
           (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (N : ℤ))) ?_)
     · rw [Submodule.mem_torsionBy_iff, natCast_zsmul]
-      have := congrArg (fun y => Additive.ofMul (ψ y.toMul)) x.2
+      have := congrArg (fun y => Additive.ofMul (ψ y.toMul)) x.property
       simpa [toMul_nsmul, map_pow] using this
     · intro x y h
       exact Subtype.ext (Additive.toMul.injective (hψi (Additive.ofMul.injective

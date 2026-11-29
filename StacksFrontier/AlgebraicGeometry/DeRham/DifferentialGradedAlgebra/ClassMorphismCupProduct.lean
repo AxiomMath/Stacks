@@ -44,10 +44,12 @@ Everything is first done for an arbitrary sheaf of differential graded algebras 
 * [Stacks Project, Section 0FU3](https://stacks.math.columbia.edu/tag/0FU3)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 open CategoryTheory CategoryTheory.MonoidalCategory Opposite TopologicalSpace
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
@@ -99,12 +101,14 @@ theorem exists_derivedForgetShiftedHom_comp_eq (n : ℤ)
       (toDerivedCategoryIso b hb).inv := by
     rw [hx, ← derivedHomEquivHomotopyHomOfKInjective_symm_apply hKI hGI hb]
     exact (e.symm_apply_apply g').symm
-  have hhom : ((derivedForget A).mapIso (toDerivedCategoryIso b hb)).hom =
-      DerivedCategory.Q.map b.toHomologicalComplex :=
-    derivedForget_map_toDerivedCategory_map A _
+  have hhom : ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).hom =
+      DerivedCategory.Q.map b.toHomologicalComplex := by
+    rw [Functor.mapIso_hom]
+    exact derivedForget_map_toDerivedCategory_map A _
   have hF : (derivedForget A).map g' = DerivedCategory.Q.map x.toHomologicalComplex ≫
-      ((derivedForget A).mapIso (toDerivedCategoryIso b hb)).inv := by
-    rw [hg', Functor.map_comp, derivedForget_map_toDerivedCategory_map, homotopyForget_quotient_map]
+      ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).inv := by
+    rw [hg', Functor.map_comp, derivedForget_map_toDerivedCategory_map,
+      homotopyForget_quotient_map A]
     rfl
   unfold derivedForgetShiftedHom
   refine (roof_paste (C := DerivedCategory (_root_.SheafOfModules.{u}

@@ -70,7 +70,7 @@ lemma comp_of_three_factors {DY DX : Type*} [Category DY] [Category DX] (Lf : DY
   simp only [reassoc_of% hnat, reassoc_of% hfac, hb, Functor.map_comp, Category.assoc,
     reassoc_of% hcancel']
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -150,7 +150,7 @@ theorem pullbackOnHomotopyCompIso_hom_app_comp_quotientCompQhIso
 
 /-- The value of `Stacks.Sheaves.DerivedPullback.pullbackComparisonQ` at a cochain complex, written
 out as a composite of three maps. -/
-private lemma pullbackComparisonQ_eq {X Y : RingedTopos.{u, u, u}}
+private lemma pullbackComparisonQ_eq {X Y : RingedSite.{u, u, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

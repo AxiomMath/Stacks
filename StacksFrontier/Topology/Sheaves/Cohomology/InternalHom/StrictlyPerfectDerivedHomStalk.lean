@@ -183,7 +183,6 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry CochainComplex.HomComplex
 open Stacks.SheafOfModules.SheafHomStalk
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
 
 universe u
 

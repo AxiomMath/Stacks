@@ -62,7 +62,7 @@ theorem Space.toYonedaId_eq_terminal_from_comp (F : (BigFppfOver B S hS)ᵒᵖ �
 variable (B) in
 /-- The unique morphism `S ⟶ Spec ℤ` of the big fppf site. -/
 def integerBaseMap : B.obj hS ⟶ B.obj hZ :=
-  B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+  B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
 
 /-- An algebraic space over `S` read over `Spec ℤ` by the forward functor of Stacks 04SG: an
 algebraic space over `Spec ℤ` together with a morphism to the representable algebraic space of
@@ -74,8 +74,8 @@ abbrev spaceOverIntegers (F : AlgebraicSpaces B S hS) :
 /-- Properness of an algebraic space over `S` is properness of its morphism to `S` read over
 `Spec ℤ`. -/
 theorem isProper_spaceOverIntegers_hom_iff (F : AlgebraicSpaces B S hS) :
-    Space.IsProper B integerBase hZ (spaceOverIntegers hS hZ F).1.hom ↔
-      Space.IsProper B S hS (terminal.from F.1) := by
+    Space.IsProper B integerBase hZ (spaceOverIntegers hS hZ F).obj.hom ↔
+      Space.IsProper B S hS (terminal.from F.obj) := by
   rw [Space.isProper_spacesOverSmallerBaseFunctor_obj_hom_iff,
     Space.toYonedaId_eq_terminal_from_comp, Space.isProper_comp_isIso_iff]
 
@@ -83,16 +83,16 @@ theorem isProper_spaceOverIntegers_hom_iff (F : AlgebraicSpaces B S hS) :
 morphism to `S` read over `Spec ℤ`; in particular flatness. -/
 theorem holdsOnEveryEtaleChart_spaceOverIntegers_hom_iff (P : MorphismProperty Scheme.{u})
     (F : AlgebraicSpaces B S hS) :
-    Space.HoldsOnEveryEtaleChart B integerBase hZ P (spaceOverIntegers hS hZ F).1.hom ↔
-      Space.HoldsOnEveryEtaleChart B S hS P (terminal.from F.1) := by
+    Space.HoldsOnEveryEtaleChart B integerBase hZ P (spaceOverIntegers hS hZ F).obj.hom ↔
+      Space.HoldsOnEveryEtaleChart B S hS P (terminal.from F.obj) := by
   rw [Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_obj_hom_iff,
     Space.toYonedaId_eq_terminal_from_comp, Space.holdsOnEveryEtaleChart_comp_iso_iff]
 
 /-- Finite presentation of an algebraic space over `S` is finite presentation of its morphism to
 `S` read over `Spec ℤ`. -/
 theorem isFinitePresentation_spaceOverIntegers_hom_iff (F : AlgebraicSpaces B S hS) :
-    Space.IsFinitePresentation B integerBase hZ (spaceOverIntegers hS hZ F).1.hom ↔
-      Space.IsFinitePresentation B S hS (terminal.from F.1) := by
+    Space.IsFinitePresentation B integerBase hZ (spaceOverIntegers hS hZ F).obj.hom ↔
+      Space.IsFinitePresentation B S hS (terminal.from F.obj) := by
   rw [Space.isFinitePresentation_spacesOverSmallerBaseFunctor_obj_hom_iff,
     Space.toYonedaId_eq_terminal_from_comp]
   refine and_congr (Space.holdsOnEveryEtaleChart_comp_iso_iff B S hS _ _ _)
@@ -104,9 +104,9 @@ read over `Spec ℤ`, is isomorphic to the representable presheaf of a scheme `V
 `F` is isomorphic to the representable presheaf of a scheme over `S`. -/
 theorem nonempty_iso_yoneda_of_spaceOverIntegers_iso (F : AlgebraicSpaces B S hS)
     {V : BigFppfOver B integerBase hZ}
-    (e : (spaceOverIntegers hS hZ F).1.left ≅ yoneda.obj V) :
-    ∃ U : BigFppfOver B S hS, Nonempty (F.1 ≅ yoneda.obj U) :=
-  ⟨_, OverShriek.nonempty_iso_yoneda_of_relocalize (integerBaseMap B hS hZ) F.1
+    (e : (spaceOverIntegers hS hZ F).obj.left ≅ yoneda.obj V) :
+    ∃ U : BigFppfOver B S hS, Nonempty (F.obj ≅ yoneda.obj U) :=
+  ⟨_, OverShriek.nonempty_iso_yoneda_of_relocalize (integerBaseMap B hS hZ) F.obj
     (((spacesOverSmallerBaseFunctorForgetIso B S integerBase hS hZ
       (integerBaseMap B hS hZ)).app F).symm ≪≫ e)⟩
 

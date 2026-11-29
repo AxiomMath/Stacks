@@ -140,7 +140,7 @@ abbrev CycleLiftIndex : Type t :=
 /-- **The cycle lifts of the homology sections**, as generators. -/
 def cycleLifts : Gens c K :=
   Set.range fun x : CycleLiftIndex c K => (⟨x.1, x.2.2.2.1, (K.iCycles x.1).val.app _
-    (cycleLift c K x.1 x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2.1 x.2.2.2.2.2)⟩ : GenType c K)
+    (cycleLift c K x.1 x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2.val x.2.2.2.2.property)⟩ : GenType c K)
 
 /-- The cycle lifts are bounded by `ν` when the family, its arrows and the sections of the
 homology sheaves over it are. -/

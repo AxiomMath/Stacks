@@ -270,7 +270,9 @@ theorem preservesLimitsOfShape_sections_extensionByZero_of_proetalePostcompose
     (V : X.ProEt) (W : U.ProEt) (e : V ≅ (proetalePostcompose j).obj W) :
     PreservesLimitsOfShape I
       ((Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) ⋙
-        (sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V)) := by
+        (sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj (op V)) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   have hiso : ∀ F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
       IsIso (((Abelian.extensionByZero_adjunction.{u, v} j).counit.app F).hom.app (op V)) := by
     intro F
@@ -337,7 +339,9 @@ theorem preservesLimits_proetaleRestriction_comp_extensionByZero [WeaklyEtale j]
       (openClosedShortComplex.{u, v} i j hij F).ShortExact)
     (hlim : PreservesLimits (Abelian.proetaleInverseImage.{u, v} i)) :
     PreservesLimits
-      (Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) := by
+      (Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   have _ : (Abelian.proetaleDirectImage.{u, v} i).IsRightAdjoint :=
     (Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).isRightAdjoint
   exact ⟨fun {J} _ ↦ preservesLimitsOfShape_of_isKernel_of_detectsZero
@@ -367,7 +371,9 @@ covering family it gives are handled by
 theorem preservesLimits_proetaleRestriction_comp_extensionByZero_of_quasiCompact
     [IsOpenImmersion j] [QuasiCompact j] :
     PreservesLimits
-      (Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) := by
+      (Abelian.proetaleRestriction.{u, v} j ⋙ Abelian.extensionByZero.{u, v} j) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   obtain ⟨Z, i, _, hij⟩ := exists_closedComplement j
   refine ⟨fun {I} _ ↦ preservesLimitsOfShape_of_hasEnoughObjects
     (hasEnoughObjects_openPart_or_closedFibre i j hij) _ ?_⟩

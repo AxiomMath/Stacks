@@ -933,7 +933,7 @@ theorem homology_map_twistedInverseImageRestrictionMap_eq_trace [IsProper h]
       ((Scheme.Modules.restrictFunctor i₁).mapDerivedCategoryHomologyIso 0).hom.app K.obj =
     (restrictPushforwardIsoApp sq (FiniteTrace.zeroTwisted h K)).inv ≫
       (Scheme.Modules.restrictFunctor i₁).map (FiniteTrace.trace K) := by
-  have : (FiniteTrace.zeroTwisted h K).IsQuasicoherent := ((FiniteTrace.twisted h).obj K).2 0
+  have : (FiniteTrace.zeroTwisted h K).IsQuasicoherent := ((FiniteTrace.twisted h).obj K).property 0
   rw [Iso.eq_inv_comp]
   have hSH := restrict_map_singleDerivedPushforwardHomologyIso_inv_comp sq
     (FiniteTrace.zeroTwisted h K)

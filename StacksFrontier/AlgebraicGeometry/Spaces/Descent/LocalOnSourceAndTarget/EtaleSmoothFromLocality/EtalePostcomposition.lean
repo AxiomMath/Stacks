@@ -97,7 +97,7 @@ private theorem card_compl_nonempty_le {α : Type u} [Fintype α]
 complement of the diagonal maps to the diagonal point of the full fibre. -/
 private lemma pullback_diagonal_compl_fiber_ne
     {Y Z : Scheme.{u}} (g : Y ⟶ Z) (U : (Limits.pullback.diagonalObj g).Opens)
-    (hU : U.1 = (Set.range (Limits.pullback.diagonal g).base)ᶜ)
+    (hU : U.carrier = (Set.range (Limits.pullback.diagonal g).base)ᶜ)
     (K : Type u) [Field K] (z : Spec (.of K) ⟶ Y)
     (x : (Limits.pullback z (U.ι ≫ Limits.pullback.snd g g) : Scheme.{u})) :
     ((pullbackLeftPullbackSndIso z (Limits.pullback.snd g g) U.ι).inv ≫
@@ -115,7 +115,7 @@ private lemma pullback_diagonal_compl_fiber_ne
     (IsLocalRing.closedPoint K)
   intro hx
   change j.base x = x₀ at hx
-  have hUmem : U.ι.base (Limits.pullback.snd z q x) ∈ U.1 := by
+  have hUmem : U.ι.base (Limits.pullback.snd z q x) ∈ U.carrier := by
     change U.ι.base (Limits.pullback.snd z q x) ∈ U
     exact (Limits.pullback.snd z q x).property
   have heq : U.ι.base (Limits.pullback.snd z q x) =
@@ -161,7 +161,7 @@ private theorem etale_diagonal_complement_bounds
     [IsAffine (Limits.pullback g g)] [Etale g]
     (n : ℕ) (h : BoundsFiberDegrees g (n : ℤ)) :
     ∃ U : (Limits.pullback.diagonalObj g).Opens,
-      U.1 = (Set.range (Limits.pullback.diagonal g).base)ᶜ ∧ IsAffine U.toScheme ∧
+      U.carrier = (Set.range (Limits.pullback.diagonal g).base)ᶜ ∧ IsAffine U.toScheme ∧
       BoundsFiberDegrees (U.ι ≫ Limits.pullback.snd g g) ((n - 1 : ℕ) : ℤ) := by
   classical
   have : Unramified g := unramified_of_etale g
@@ -218,7 +218,7 @@ attribute [local instance] bounded_openCover
 covers the fibre product. -/
 private noncomputable def diagonalComplementCover {Y Z : Scheme.{u}} (g : Y ⟶ Z)
     [IsOpenImmersion (Limits.pullback.diagonal g)] (U : (Limits.pullback.diagonalObj g).Opens)
-    (hU : U.1 = (Set.range (Limits.pullback.diagonal g).base)ᶜ) :
+    (hU : U.carrier = (Set.range (Limits.pullback.diagonal g).base)ᶜ) :
     (Limits.pullback.diagonalObj g).OpenCover :=
   Scheme.Cover.mkOfCovers Bool
     (fun b => match b with | false => Y | true => U.toScheme)
@@ -228,7 +228,7 @@ private noncomputable def diagonalComplementCover {Y Z : Scheme.{u}} (g : Y ⟶ 
       by_cases ht : t ∈ Set.range (Limits.pullback.diagonal g).base
       · obtain ⟨y, hy⟩ := ht
         exact ⟨false, y, hy⟩
-      · have htu : t ∈ U.1 := by
+      · have htu : t ∈ U.carrier := by
           rw [hU]
           simpa using ht
         exact ⟨true, ⟨t, htu⟩, rfl⟩)
@@ -279,7 +279,7 @@ private theorem relative_of_pullback_snd_comp_etale
     exact (relative_cancel_left_iso B S hS P e.hom _).mp (heq ▸ hpull)
   have : Surjective gO := ⟨by
     intro z
-    obtain ⟨y, hy⟩ := z.2
+    obtain ⟨y, hy⟩ := z.property
     exact ⟨y, O.ι.isOpenEmbedding.injective
       ((congrArg (fun a : Y ⟶ Z => a y) hgOι).trans hy)⟩⟩
   simpa only [hrOι] using
@@ -294,7 +294,7 @@ private theorem relative_postcomp_etale_affine_bound
     (f : X ⟶ Y) (hf : R f) (g : Y ⟶ Z) [g.IsOver S] [Etale g]
     (n : ℕ) (hn : BoundsFiberDegrees g (n : ℤ)) : R (f ≫ g) := by
   induction n using Nat.strong_induction_on generalizing X Y Z f g with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn0 : n = 0
     · subst n
       have hEmpty : IsEmpty Y := etale_bounds_zero_source_isEmpty g (by simpa using hn)

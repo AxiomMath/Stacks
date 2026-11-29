@@ -41,6 +41,16 @@ coordinates on it.
 * [Stacks Project, Tag 07MV](https://stacks.math.columbia.edu/tag/07MV)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -224,8 +234,8 @@ theorem exists_finite_smoothLift_etaleCoordinates [IsAffine S.S.scheme] [Compact
   choose U j hj hU hx hL using exists_smoothLift_etaleCoordinates S hsm
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x ↦ Set.range (j x).base)
     (fun x ↦ (hj x).base_open.isOpen_range) fun x _ ↦ Set.mem_iUnion.2 ⟨x, hx x⟩
-  refine ⟨s, inferInstance, fun i ↦ U i.1, fun i ↦ j i.1, fun i ↦ hj i.1, fun i ↦ hU i.1,
-    Set.eq_univ_of_forall fun x ↦ ?_, fun i ↦ hL i.1⟩
+  refine ⟨s, inferInstance, fun i ↦ U i.val, fun i ↦ j i.val, fun i ↦ hj i.val, fun i ↦ hU i.val,
+    Set.eq_univ_of_forall fun x ↦ ?_, fun i ↦ hL i.val⟩
   obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ x))
   exact Set.mem_iUnion.2 ⟨⟨y, hy⟩, hxy⟩
 

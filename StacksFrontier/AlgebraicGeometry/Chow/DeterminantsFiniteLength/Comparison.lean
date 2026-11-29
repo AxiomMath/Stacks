@@ -488,7 +488,7 @@ private lemma determinantComparison_unique {R : Type u} [CommRing R] [IsLocalRin
   funext L
   generalize hn : moduleLength R L.of.obj = n
   induction n using Nat.strong_induction_on generalizing L with
-  | h n ih =>
+  | ind n ih =>
     by_cases hL : ∀ r ∈ IsLocalRing.maximalIdeal R, ∀ x : L.of.obj, r • x = 0
     · exact (hη.2.2 L hL).trans (comparison_eq_residueComparison D _ hL).symm
     · let S := socleSubmodule R L.of.obj
@@ -724,7 +724,7 @@ private lemma comparison_natural {R : Type u} [CommRing R] [IsLocalRing R]
     NaturalComparison (comparison D L) (comparison D N) f := by
   generalize hn : moduleLength R L.of.obj = n
   induction n using Nat.strong_induction_on generalizing L N with
-  | h n ih =>
+  | ind n ih =>
     let e := underlyingLinearEquiv f
     by_cases hL : ∀ r ∈ IsLocalRing.maximalIdeal R, ∀ x : L.of.obj, r • x = 0
     · have hN := killed_of_surjective e.surjective hL
@@ -848,7 +848,7 @@ private lemma comparison_exact {R : Type u} [CommRing R] [IsLocalRing R]
     s.Compatible (comparison D K) (comparison D L) (comparison D M) := by
   generalize hn : moduleLength R L.of.obj = n
   induction n using Nat.strong_induction_on generalizing K L M with
-  | h n ih =>
+  | ind n ih =>
     by_cases hL : ∀ r ∈ IsLocalRing.maximalIdeal R, ∀ x : L.of.obj, r • x = 0
     · exact comparison_of_killed D s hL
     · let g := inducedGrid s

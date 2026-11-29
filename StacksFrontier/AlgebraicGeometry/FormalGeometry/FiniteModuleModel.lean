@@ -152,15 +152,15 @@ private theorem iPowerTorsion_tilde_restrict_isZero
   let V := Stacks.LocalCohomology.complementZeroLocus R I
   let G := ((tilde.functor (CommRingCat.of R)).obj M).restrict V.ι
   have hstalk (x : V) : Subsingleton (G.presheaf.stalk x) := by
-    have hxI : ¬ I ≤ x.1.asIdeal := by
-      have hxout : (x.1 : PrimeSpectrum R) ∉ PrimeSpectrum.zeroLocus (I : Set R) := by
-        change (x.1 : PrimeSpectrum R) ∈ (PrimeSpectrum.zeroLocus (I : Set R))ᶜ
-        exact x.2
+    have hxI : ¬ I ≤ x.val.asIdeal := by
+      have hxout : (x.val : PrimeSpectrum R) ∉ PrimeSpectrum.zeroLocus (I : Set R) := by
+        change (x.val : PrimeSpectrum R) ∈ (PrimeSpectrum.zeroLocus (I : Set R))ᶜ
+        exact x.property
       intro hle
-      exact hxout ((PrimeSpectrum.mem_zeroLocus x.1 (I : Set R)).mpr hle)
+      exact hxout ((PrimeSpectrum.mem_zeroLocus x.val (I : Set R)).mpr hle)
     have hloc := (isIPowerTorsion_iff_localization_eq_zero R M I hI).mp hM
-      x.1 hxI
-    have hsub := torsion_tilde_stalk_subsingleton M x.1 hloc
+      x.val hxI
+    have hsub := torsion_tilde_stalk_subsingleton M x.val hloc
     let e := (Scheme.Modules.restrictStalkNatIso V.ι x).app
       ((tilde.functor (CommRingCat.of R)).obj M)
     exact (AddCommGrpCat.isZero_iff_subsingleton.mp
@@ -332,19 +332,19 @@ private lemma idealPowerMultiple_comp_eq_zero_iff {X : Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) {M N : X.Modules} (f : M ⟶ N) :
     (Stacks.Algebraization.idealPowerMultiple I n M).ιModules ≫ f = 0 ↔
       ∀ U : X.affineOpens, ∀ a ∈ I.ideal U ^ n, ∀ x : Γ(M, U),
-        appHom f U.1 (a • x) = 0 := by
+        appHom f U.val (a • x) = 0 := by
   rw [submodule_comp_eq_zero_iff, Stacks.Algebraization.idealPowerMultiple_le_iff]
   refine forall_congr' fun U => ?_
   constructor
   · exact fun h a ha x ↦ (mem_kernelSubmodule_obj f _).mp
       (h (Submodule.smul_mem_smul ha Submodule.mem_top))
   · intro h y hy
-    have hle : I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) Γ(M, U.1)) ≤ (appHom f U.1).ker :=
+    have hle : I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)) ≤ (appHom f U.val).ker :=
       Submodule.smul_le.mpr fun a ha x _ ↦ LinearMap.mem_ker.mpr (h a ha x)
     exact (mem_kernelSubmodule_obj f y).mpr (LinearMap.mem_ker.mp (hle hy))
 
 private lemma hom_eq_zero_of_affine {X : Scheme.{u}} {M N : X.Modules}
-    (f : M ⟶ N) (h : ∀ U : X.affineOpens, appHom f U.1 = 0) : f = 0 := by
+    (f : M ⟶ N) (h : ∀ U : X.affineOpens, appHom f U.val = 0) : f = 0 := by
   ext U x
   apply TopCat.Presheaf.IsSheaf.section_ext (Scheme.Modules.isSheaf N)
   intro p hp
@@ -534,14 +534,14 @@ private lemma idealPowerMultiple_restricted_comp_zero_iff
     idealPowerMultiple_comp_eq_zero_iff]
   have hlocal (U : S.U.toScheme.affineOpens) :
       (∀ a ∈ (Stacks.Algebraization.idealOnOpen S).ideal U ^ n,
-          ∀ x : Γ((restrictedTildeFunctor S).obj M, U.1), appHom f U.1 (a • x) = 0) ↔
-      ∀ a ∈ S.I ^ n, ∀ x : Γ((restrictedTildeFunctor S).obj M, U.1),
-        appHom f U.1 (scalarMapOn S U a • x) = 0 := by
+          ∀ x : Γ((restrictedTildeFunctor S).obj M, U.val), appHom f U.val (a • x) = 0) ↔
+      ∀ a ∈ S.I ^ n, ∀ x : Γ((restrictedTildeFunctor S).obj M, U.val),
+        appHom f U.val (scalarMapOn S U a • x) = 0 := by
     have hh : (Stacks.Algebraization.idealOnOpen S).ideal U ^ n •
           (⊤ : Submodule Γ(S.U.toScheme, U) Γ((restrictedTildeFunctor S).obj M, U)) ≤
-          (appHom f U.1).ker ↔
+          (appHom f U.val).ker ↔
         ∀ a ∈ (Stacks.Algebraization.idealOnOpen S).ideal U ^ n,
-          ∀ x : Γ((restrictedTildeFunctor S).obj M, U.1), appHom f U.1 (a • x) = 0 := by
+          ∀ x : Γ((restrictedTildeFunctor S).obj M, U.val), appHom f U.val (a • x) = 0 := by
       simp only [Submodule.smul_le, Submodule.mem_top, forall_true_left, LinearMap.mem_ker]
     rw [← hh, idealOnOpen_ideal, ← Ideal.map_pow, ← Ideal.map_pow, Ideal.map_map]
     exact smul_top_le_ker_iff _ _ _
@@ -549,22 +549,22 @@ private lemma idealPowerMultiple_restricted_comp_zero_iff
   · intro h a ha
     refine hom_eq_zero_of_affine _ fun U ↦ ?_
     ext x
-    change appHom f U.1
+    change appHom f U.val
       (((restrictedTildeFunctor S).map (ModuleCat.ofHom (a • LinearMap.id))).val.app
-        (op U.1) x) = 0
-    exact (congrArg (fun y ↦ appHom f U.1 y)
-      (restrict_tilde_map_smul_apply S M a U.1 x)).trans ((hlocal U).mp (h U) a ha x)
+        (op U.val) x) = 0
+    exact (congrArg (fun y ↦ appHom f U.val y)
+      (restrict_tilde_map_smul_apply S M a U.val x)).trans ((hlocal U).mp (h U) a ha x)
   · intro h U
     apply (hlocal U).mpr
     intro a ha x
     have he := congrArg (fun g : (restrictedTildeFunctor S).obj M ⟶ F ↦
-      g.val.app (op U.1)) (h a ha)
+      g.val.app (op U.val)) (h a ha)
     have hh := ConcreteCategory.congr_hom he x
-    change appHom f U.1
+    change appHom f U.val
       (((restrictedTildeFunctor S).map (ModuleCat.ofHom (a • LinearMap.id))).val.app
-        (op U.1) x) = 0 at hh
-    exact (congrArg (fun y ↦ appHom f U.1 y)
-      (restrict_tilde_map_smul_apply S M a U.1 x)).symm.trans hh
+        (op U.val) x) = 0 at hh
+    exact (congrArg (fun y ↦ appHom f U.val y)
+      (restrict_tilde_map_smul_apply S M a U.val x)).symm.trans hh
 
 private def moduleQuotientIsCokernel {A : Type u} [CommRing A]
     (M : ModuleCat.{u} A) (P : Submodule A M) :
@@ -651,7 +651,7 @@ private lemma idealPowerMultiple_comp_iso_iff {X : Scheme.{u}} (I : X.IdealSheaf
   simp only [idealPowerMultiple_comp_eq_zero_iff, appHom_comp]
   constructor
   · intro h U a ha x
-    have hh := h U a ha (appHom e.inv U.1 x)
+    have hh := h U a ha (appHom e.inv U.val x)
     rwa [map_smul, appHom_inv_hom] at hh
   · intro h U a ha x
     rw [map_smul]

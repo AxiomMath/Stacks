@@ -72,7 +72,7 @@ theorem cycleClassRing_apply (X : (SmoothProjectiveScheme k).FullSubcategory) (i
 /-- The cycle class of a codimension `i` cycle is homogeneous of degree `2i`. -/
 theorem cycleClassRing_mem (X : (SmoothProjectiveScheme k).FullSubcategory) (i : ℤ)
     (α : codimensionChowGroup k X.obj.hom i) : W.cycleClassRing X i α ∈ W.grade X (2 * i) :=
-  (W.twCoord X (2 * i) i (W.cycleClass X i α)).2
+  (W.twCoord X (2 * i) i (W.cycleClass X i α)).property
 
 variable {W}
 

@@ -305,12 +305,11 @@ noncomputable def relativeBaseChangeCotangentRestriction {U V : Cᵒᵖ} (k : U 
     (fun n x => ConcreteCategory.congr_hom (relativeBaseChangeRestriction_augmentation J g h k n) x)
     (fun m x => ConcreteCategory.congr_hom (relativeBaseChangeRestriction_naturality J g h k m) x)
 
-set_option linter.checkUnivs false in
 /-- The complex `Ω[P_•⁄R] ⊗ D` of an augmented simplicial algebra vanishes in positive
 degrees. -/
-theorem augmentedCotangentCochainComplex_isZero_pos {R : Type (max u v w)} [CommRing R]
-    {E : CommAlgCat.{max u v w} R} {P : SimplicialObject (CommAlgCat.{max u v w} R)}
-    (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{max u v w} R)).obj E) (j : ℤ) (hj : 0 < j) :
+theorem augmentedCotangentCochainComplex_isZero_pos {R : Type u} [CommRing R]
+    {E : CommAlgCat.{u} R} {P : SimplicialObject (CommAlgCat.{u} R)}
+    (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} R)).obj E) (j : ℤ) (hj : 0 < j) :
     IsZero ((CommAlgCat.augmentedCotangentCochainComplex ε).X j) := by
   apply HomologicalComplex.isZero_extend_X
   intro n
@@ -341,7 +340,7 @@ noncomputable def sectionwiseRelativeBaseChangeTerm (j : ℤ) :
   map k := (relativeBaseChangeCotangentRestriction J g h k).f j
   map_id U := by
     by_cases hj : 0 < j
-    · exact (augmentedCotangentCochainComplex_isZero_pos.{u, v, w}
+    · exact (augmentedCotangentCochainComplex_isZero_pos.{max u v w}
         (relativeBaseChangeAug J g h U) j hj).eq_of_src _ _
     · obtain ⟨n, rfl⟩ : ∃ n : ℕ, j = -(n : ℤ) := ⟨(-j).toNat, by lia⟩
       refine CommAlgCat.augmentedCotangent_hom_ext (relativeBaseChangeAug J g h U) n _ _
@@ -354,7 +353,7 @@ noncomputable def sectionwiseRelativeBaseChangeTerm (j : ℤ) :
           (ConcreteCategory.congr_hom (relativeBaseChangeRestriction_id J g h U (op ⦋n⦌)) p))
   map_comp {U V W} k k' := by
     by_cases hj : 0 < j
-    · exact (augmentedCotangentCochainComplex_isZero_pos.{u, v, w}
+    · exact (augmentedCotangentCochainComplex_isZero_pos.{max u v w}
         (relativeBaseChangeAug J g h U) j hj).eq_of_src _ _
     · obtain ⟨n, rfl⟩ : ∃ n : ℕ, j = -(n : ℤ) := ⟨(-j).toNat, by lia⟩
       refine CommAlgCat.augmentedCotangent_hom_ext (relativeBaseChangeAug J g h U) n _ _

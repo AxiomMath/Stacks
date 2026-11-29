@@ -51,11 +51,11 @@ theorem etaleAt_of_mem_smoothLocus_of_fiberDimensionAt_eq_zero {Y S : Scheme.{u}
     isOpen_setOf_mem_smoothLocus_fiberDimensionAt_eq f 0⟩
   have : Smooth (G₀.ι ≫ f) := by
     rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq]
-    exact eq_top_iff.2 fun x _ => x.2.1
+    exact eq_top_iff.2 fun x _ => x.property.1
   have : SmoothOfRelativeDimension 0 (G₀.ι ≫ f) :=
     Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ 0 fun x => by
       rw [fiberDimensionAt_comp_openImmersion]
-      exact x.2.2
+      exact x.property.2
   have : Etale (G₀.ι ≫ f) := (Etale.iff_smoothOfRelativeDimension_zero _).2 inferInstance
   exact Stacks.FundamentalGroup.ExtendedEtaleFold.etaleAt_of_etaleAt_isOpenImmersion_comp G₀.ι f
     ⟨y, h₁, h₂⟩ ((etale_iff_forall_etaleAt _).1 inferInstance _)
@@ -379,7 +379,7 @@ theorem incidenceFromGoodSections (k : Type u) [Field k] [IsAlgClosed k] :
     have hej : e ∈ ((zeroScheme X L (v j)).support : Set X) :=
       Scheme.IdealSheafData.support_antitone
         (le_iSup₂_of_le (f := fun (j : Fin (d - 1)) (_ : j.val < d - 1) => zeroScheme X L (v j))
-          j j.2 le_rfl) heC
+          j j.isLt le_rfl) heC
     rw [incidenceSection, map_sub, SectionsEqualizer.pullbackGlobalSections_smul, hσ₀z _ hej,
       hσ₀z _ hew, smul_zero, sub_zero]
   let σ' : T ⟶ I.subscheme :=
@@ -427,7 +427,7 @@ theorem incidenceFromGoodSections (k : Type u) [Field k] [IsAlgClosed k] :
   refine ⟨(e₀ ≫ V.ι).opensRange, S₀.toScheme, S₀.ι ≫ τ, φ.inv ≫ f₀, ?_, ?_,
     hf₀.precomp_iso φ.symm, hq, inferInstance, inferInstance, ?_⟩
   · rintro _ ⟨u, rfl⟩
-    exact (e₀ u).2.1
+    exact (e₀ u).property.1
   · have hv : (⟨x, hxV⟩ : V.toScheme) ∈ Set.range e₀.base := by
       rw [hrange']
       change π (j ⟨x, hxV⟩) ∈ (S₀ : Set T)

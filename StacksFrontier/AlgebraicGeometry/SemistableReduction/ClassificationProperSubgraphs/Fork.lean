@@ -169,7 +169,7 @@ public theorem fork_quadratic_value (T : NumericalType) {t : ℕ} (ht : 3 ≤ t)
         (if s.val < t - 1 then 2 else 1)) = -4 * w := by
   classical
   induction t using Nat.strong_induction_on with
-  | h t ih =>
+  | ind t ih =>
       by_cases htbase : t = 3
       · subst t
         have hdiag (j : Fin 4) : T.intersection (i j) (i j) = -2 * w := by
@@ -440,7 +440,7 @@ public theorem exists_forkShape_of_isMinusTwoIndex
     ∃ w : ℤ, ForkShape T t i w := by
   revert ht hn i hi hminus hchain hbranch
   induction t using Nat.strong_induction_on with
-  | h t ih =>
+  | ind t ih =>
       intro ht hn i hi hminus hchain hbranch
       by_cases htbase : t = 4
       · subst t

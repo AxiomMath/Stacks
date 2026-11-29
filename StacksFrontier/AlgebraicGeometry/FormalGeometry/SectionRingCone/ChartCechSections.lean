@@ -68,7 +68,7 @@ theorem kerCechDOne_powerQuotient_zero_eq_zero {R : Type u} [CommRing R] {r : �
     intro t w
     induction w using LocalizedModule.induction_on with
     | h m u => rw [Subsingleton.elim m 0, LocalizedModule.zero_mk]
-  exact Subtype.ext (DFinsupp.ext fun t ↦ hloc t.1 _)
+  exact Subtype.ext (DFinsupp.ext fun t ↦ hloc t.val _)
 
 variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 

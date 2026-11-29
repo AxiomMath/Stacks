@@ -201,7 +201,7 @@ def F.sectionEquiv (T : BigFppfOver B S hS)
     (fun q => ⟨F.projMorphism alg T hT f q, F.projMorphism_comp_toBase alg T hT f q⟩)
     ⟨fun _ _ h => F.injective_projMorphism alg T hT f (congrArg Subtype.val h),
       fun k => by
-        obtain ⟨q, hq⟩ := F.surjective_projMorphism_sections alg T hT f k.1 k.2
+        obtain ⟨q, hq⟩ := F.surjective_projMorphism_sections alg T hT f k.val k.property
         exact ⟨q, Subtype.ext hq⟩⟩
 
 /-- The section of `Proj_T(f^*𝒜) ⟶ T` attached by `F.sectionEquiv` to a point `q` of the fibre is
@@ -209,7 +209,7 @@ def F.sectionEquiv (T : BigFppfOver B S hS)
 @[simp] theorem F.sectionEquiv_apply (T : BigFppfOver B S hS)
     (hT : CompactSpace ((BigFppfOver.toScheme B S hS).obj T)) (f : yoneda.obj T ⟶ X)
     (q : F.fibre (ofQuasicoherentFamily alg) T f) :
-    (F.sectionEquiv alg T hT f q).1 = F.projMorphism alg T hT f q :=
+    (F.sectionEquiv alg T hT f q).val = F.projMorphism alg T hT f q :=
   rfl
 
 /-- **Compatibility with further base change.**  For `g : X' ⟶ X` the bijection for the restricted

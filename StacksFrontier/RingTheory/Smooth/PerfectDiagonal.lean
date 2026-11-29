@@ -184,7 +184,7 @@ private theorem one_tmul_sub_tmul_one_mem_maximalIdeal_mul_add_sq
       fun y z hy hz => (mR * H).add_mem hy hz
     have hmul : algebraMap P (TensorProduct A P P) a * (y : TensorProduct A P P) ∈ mR * H := by
       rw [show algebraMap P (TensorProduct A P P) = l.toRingHom from rfl]
-      exact Ideal.mul_mem_mul (Ideal.mem_map_of_mem l.toRingHom ha) y.2
+      exact Ideal.mul_mem_mul (Ideal.mem_map_of_mem l.toRingHom ha) y.property
     simpa only [Submodule.coe_smul_of_tower, Algebra.smul_def] using hmul
   change δ ∈ (mR * H : Submodule (TensorProduct A P P) (TensorProduct A P P)) ⊔
     (H ^ 2 : Submodule (TensorProduct A P P) (TensorProduct A P P))
@@ -256,20 +256,20 @@ private theorem exists_kerMap_of_comp
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     (f : R →+* S) (g : S →+* T) (h : R →+* T)
     (hcomp : g.comp f = h) [Module R (RingHom.ker g)]
-    (hsmul : ∀ (r : R) (x : RingHom.ker g), (r • x : RingHom.ker g).1 = f r * x.1) :
-    ∃ l : RingHom.ker h →ₗ[R] RingHom.ker g, ∀ x, (l x).1 = f x.1 := by
-  have hmem : ∀ x : RingHom.ker h, f x.1 ∈ RingHom.ker g := fun x => by
+    (hsmul : ∀ (r : R) (x : RingHom.ker g), (r • x : RingHom.ker g).val = f r * x.val) :
+    ∃ l : RingHom.ker h →ₗ[R] RingHom.ker g, ∀ x, (l x).val = f x.val := by
+  have hmem : ∀ x : RingHom.ker h, f x.val ∈ RingHom.ker g := fun x => by
     apply RingHom.mem_ker.mpr
-    have hx := congrArg (fun k : R →+* T => k x.1) hcomp
-    change g (f x.1) = h x.1 at hx
+    have hx := congrArg (fun k : R →+* T => k x.val) hcomp
+    change g (f x.val) = h x.val at hx
     rw [RingHom.mem_ker.mp x.property] at hx
     exact hx
-  refine ⟨{ toFun x := ⟨f x.1, hmem x⟩
-            map_add' x y := Subtype.ext (map_add f x.1 y.1)
+  refine ⟨{ toFun x := ⟨f x.val, hmem x⟩
+            map_add' x y := Subtype.ext (map_add f x.val y.val)
             map_smul' r x := Subtype.ext ?_ }, fun x => rfl⟩
-  calc f (r • x.1) = f (r * x.1) := rfl
-    _ = f r * f x.1 := map_mul f r x.1
-    _ = (r • (⟨f x.1, hmem x⟩ : RingHom.ker g)).1 := (hsmul r ⟨f x.1, hmem x⟩).symm
+  calc f (r • x.val) = f (r * x.val) := rfl
+    _ = f r * f x.val := map_mul f r x.val
+    _ = (r • (⟨f x.val, hmem x⟩ : RingHom.ker g)).val := (hsmul r ⟨f x.val, hmem x⟩).symm
 
 /-- A module of finite projective dimension stays of finite projective dimension after
 localization. -/
@@ -396,15 +396,15 @@ private theorem exists_hasProjectiveDimensionLT_diagonal_localization
     letI : Algebra (Localization q.primeCompl) B :=
       (IsLocalization.lift (M := q.primeCompl)
         (g := (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom)
-        fun x => IsLocalRing.notMem_maximalIdeal.mp x.2).toAlgebra
+        fun x => IsLocalRing.notMem_maximalIdeal.mp x.property).toAlgebra
     ∃ n : ℕ, HasProjectiveDimensionLT (ModuleCat.of (Localization q.primeCompl) B) n := by
   let T := TensorProduct A B B
   let : Algebra T B := (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom.toAlgebra
   let q : Ideal T := (IsLocalRing.maximalIdeal B).comap
     (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom
   let S := q.primeCompl
-  have hunit : ∀ x : S, IsUnit ((Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom x.1) :=
-    fun x => IsLocalRing.notMem_maximalIdeal.mp x.2
+  have hunit : ∀ x : S, IsUnit ((Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom x.val) :=
+    fun x => IsLocalRing.notMem_maximalIdeal.mp x.property
   let liftRing : Localization S →+* B := IsLocalization.lift (M := S)
     (g := (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom) hunit
   let : Algebra (Localization S) B := liftRing.toAlgebra
@@ -415,8 +415,8 @@ private theorem exists_hasProjectiveDimensionLT_diagonal_localization
   have hf : IsLocalizedModule S incl := by
     refine ⟨?_, ?_, ?_⟩
     · intro x
-      have heq : algebraMap T (Module.End T B) x.1 =
-          (Algebra.lsmul T T B) (algebraMap T B x.1) := by
+      have heq : algebraMap T (Module.End T B) x.val =
+          (Algebra.lsmul T T B) (algebraMap T B x.val) := by
         ext b
         simp
       rw [heq]
@@ -469,7 +469,7 @@ local ring `B`, so the multiplication map factors through the localization. -/
 private noncomputable def diagonalMultiplication : DiagonalLocalization A B →ₐ[A] B :=
   IsLocalization.liftAlgHom (M := (diagonalPrime A B).primeCompl)
     (f := Algebra.TensorProduct.lmul' (R := A) (S := B))
-    fun x => IsLocalRing.notMem_maximalIdeal.mp x.2
+    fun x => IsLocalRing.notMem_maximalIdeal.mp x.property
 
 /-- The localized presentation map `(P ⊗[A] P)_𝔪 → (B ⊗[A] B)_𝔮`. -/
 private noncomputable def presentationDiagonalLocalized :
@@ -597,7 +597,7 @@ private theorem diagonalMultiplication_comp_algebraMap
       (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom :=
   IsLocalization.lift_comp (M := (diagonalPrime A B).primeCompl)
     (g := (Algebra.TensorProduct.lmul' (R := A) (S := B)).toRingHom)
-    fun x => IsLocalRing.notMem_maximalIdeal.mp x.2
+    fun x => IsLocalRing.notMem_maximalIdeal.mp x.property
 
 /-- **Rodicio's theorem at a local presentation.** Let `P → B` be a surjection onto a local ring
 `B`, with `P` essentially of finite type over the Noetherian ring `A`. If `B` has finite
@@ -643,8 +643,8 @@ private theorem conormalInjective_of_hasProjectiveDimensionLT_diagonal
     refine ⟨b ⊗ₜ[A] (1 : B), ?_⟩
     change Algebra.TensorProduct.lmul' (R := A) (S := B) (b ⊗ₜ[A] (1 : B)) = b
     simp
-  have hunitq : ∀ x : q.primeCompl, IsUnit (μ x.1) := fun x =>
-    IsLocalRing.notMem_maximalIdeal.mp x.2
+  have hunitq : ∀ x : q.primeCompl, IsUnit (μ x.val) := fun x =>
+    IsLocalRing.notMem_maximalIdeal.mp x.property
   let μq : Tq →ₐ[A] B := diagonalMultiplication A B
   let : Algebra Tq B := μq.toRingHom.toAlgebra
   have hμq_comp : μq.toRingHom.comp (algebraMap T Tq) = μ.toRingHom :=
@@ -929,7 +929,7 @@ private theorem exists_residueConormalComparison
     IsScalarTower.of_algebraMap_smul (R := R) (A := U)
       (M := RingHom.ker ψ.toRingHom) fun x z => rfl
   obtain ⟨kerMap, hkerMap⟩ :
-      ∃ l : RingHom.ker f.toRingHom →ₗ[R] RingHom.ker ψ.toRingHom, ∀ x, (l x).1 = φ x.1 :=
+      ∃ l : RingHom.ker f.toRingHom →ₗ[R] RingHom.ker ψ.toRingHom, ∀ x, (l x).val = φ x.val :=
     @exists_kerMap_of_comp R U T _ _ _ φ.toRingHom ψ.toRingHom f.toRingHom hφψ
       inferInstance fun r x => rfl
   refine ⟨(l0.restrictScalars R).comp kerMap, fun k y hy => ?_⟩
@@ -1000,8 +1000,8 @@ private theorem one_tmul_eq_zero_of_relationMemConormal
   let : Module R M := residueConormalModule A B P
   let : SMul R M := (Module.toDistribMulAction (R := R) (M := M)).toSMul
   let w : R →+* kB := residueDiagonalRingHom A B P
-  have hwunit : ∀ x : m.primeCompl, IsUnit (w x.1) := fun x =>
-    isUnit_residueDiagonalRingHom A B P x.2
+  have hwunit : ∀ x : m.primeCompl, IsUnit (w x.val) := fun x =>
+    isUnit_residueDiagonalRingHom A B P x.property
   let wQ : Q →+* kB := IsLocalization.lift (M := m.primeCompl) (g := w) hwunit
   have hwQ_comp : wQ.comp (algebraMap R Q) = w :=
     IsLocalization.lift_comp (M := m.primeCompl) (g := w) hwunit
@@ -1046,8 +1046,8 @@ private theorem one_tmul_eq_zero_of_relationMemConormal
     IsLocalizedModule.lift m.primeCompl
       (RingHom.toKerIsLocalization Q Tq f.toRingHom
         (hmap.symm ▸ Submonoid.le_comap_map m.primeCompl)) η₀ fun s => by
-        rw [show algebraMap R (Module.End R M) s.1 =
-            (Algebra.lsmul R R M : kB →ₐ[R] Module.End R M) (w s.1) from
+        rw [show algebraMap R (Module.End R M) s.val =
+            (Algebra.lsmul R R M : kB →ₐ[R] Module.End R M) (w s.val) from
           LinearMap.ext fun z => rfl]
         exact (hwunit s).map (Algebra.lsmul R R M : kB →ₐ[R] Module.End R M)
   let η : I →ₗ[Q] M :=

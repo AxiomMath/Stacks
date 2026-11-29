@@ -42,13 +42,22 @@ object of `D(𝒪_X)` supported on `g⁻¹T₀`.
 * [Stacks Project, Tag 08II](https://stacks.math.columbia.edu/tag/08II)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
+attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
+attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_cohomologySupportedOn
+attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
+attribute [local instance]
+  AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -67,10 +76,11 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 derived direct image `Rg_*E` is supported on `T₀`. -/
 theorem cohomologySupportedOn_derivedModulePushforward_of_isAffineHom
     {X X₀ : AlgebraicSpaces B S hS} (g : X ⟶ X₀) (hg : IsAffineHom B S hS g.hom)
-    (T₀ : Set (points B S hS X₀.1)) (hT₀ : IsClosed T₀)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2)) (hE : QcohDerived B S hS X E)
-    (hs : CohomologySupportedOn B S hS X.1 X.2 (pointsMap B S hS X.1 g.hom ⁻¹' T₀) E) :
-    CohomologySupportedOn B S hS X₀.1 X₀.2 T₀ ((derivedModulePushforward B S hS g).obj E) := by
+    (T₀ : Set (points B S hS X₀.obj)) (hT₀ : IsClosed T₀)
+    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (hE : QcohDerived B S hS X E)
+    (hs : CohomologySupportedOn B S hS X.obj X.property (pointsMap B S hS X.obj g.hom ⁻¹' T₀) E) :
+    CohomologySupportedOn B S hS X₀.obj X₀.property T₀ ((derivedModulePushforward B S hS
+        g).obj E) := by
   intro i
   refine (supportOfSheaf_eq_of_iso B S hS X₀ (homologyDerivedModulePushforwardIsoOfIsAffineHom B S
     hS g hg (derivedModulePushforward B S hS g) (derivedModulePushforwardUnit B S hS g) E
@@ -84,22 +94,25 @@ object of `D_QCoh(𝒪_{X₀})` supported on `T₀` receiving no nonzero morphis
 `g⁻¹T₀`. -/
 theorem isZero_of_forall_quasicoherentDerivedModulePullback_hom_eq_zero
     {X X₀ : AlgebraicSpaces B S hS} (g : X ⟶ X₀) (hg : IsAffineHom B S hS g.hom)
-    (T₀ : Set (points B S hS X₀.1)) (hT₀ : IsClosed T₀)
-    (G₀ : QuasicoherentDerivedCategory.{u, u} B S hS X₀.1 X₀.2)
-    (hgen : ∀ E : QuasicoherentDerivedCategory.{u, u} B S hS X₀.1 X₀.2,
-      CohomologySupportedOn B S hS X₀.1 X₀.2 T₀ E.obj →
+    (T₀ : Set (points B S hS X₀.obj)) (hT₀ : IsClosed T₀)
+    (G₀ : QuasicoherentDerivedCategory.{u, u} B S hS X₀.obj X₀.property)
+    (hgen : ∀ E : QuasicoherentDerivedCategory.{u, u} B S hS X₀.obj X₀.property,
+      CohomologySupportedOn B S hS X₀.obj X₀.property T₀ E.obj →
         (∀ (n : ℤ) (h : G₀.obj⟦n⟧ ⟶ E.obj), h = 0) → IsZero E.obj)
-    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2)
-    (hEs : CohomologySupportedOn B S hS X.1 X.2 (pointsMap B S hS X.1 g.hom ⁻¹' T₀) E.obj)
+    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
+    (hEs : CohomologySupportedOn B S hS X.obj X.property
+        (pointsMap B S hS X.obj g.hom ⁻¹' T₀) E.obj)
     (h0 : ∀ (n : ℤ) (h : ((quasicoherentDerivedModulePullback g).obj G₀).obj⟦n⟧ ⟶ E.obj),
       h = 0) :
     IsZero E.obj := by
-  have hqc := isQuasiCompact_of_isAffineHom' B S hS g.hom X.2 X₀.2 hg
-  have hqs := isQuasiSeparated_of_isAffineHom B S hS g.hom X.2 X₀.2 hg
-  let L : DerivedCategory (Modules.{u, u} B S hS X₀.1 X₀.2) ⥤
-      DerivedCategory (Modules.{u, u} B S hS X.1 X.2) := smallEtaleDerivedModulePullback B S hS g
-  let R : DerivedCategory (Modules.{u, u} B S hS X.1 X.2) ⥤
-      DerivedCategory (Modules.{u, u} B S hS X₀.1 X₀.2) := derivedModulePushforward B S hS g
+  have hqc := isQuasiCompact_of_isAffineHom' B S hS g.hom X.property X₀.property hg
+  have hqs := isQuasiSeparated_of_isAffineHom B S hS g.hom X.property X₀.property hg
+  let L : DerivedCategory (Modules.{u, u} B S hS X₀.obj X₀.property) ⥤
+      DerivedCategory (Modules.{u, u} B S hS X.obj
+          X.property) := smallEtaleDerivedModulePullback B S hS g
+  let R : DerivedCategory (Modules.{u, u} B S hS X.obj X.property) ⥤
+      DerivedCategory (Modules.{u, u} B S hS X₀.obj
+          X₀.property) := derivedModulePushforward B S hS g
   let adj : L ⊣ R := smallEtaleDerivedModuleAdjunction B S hS g
   let : L.CommShift ℤ := commShift_smallEtaleDerivedModulePullback B S hS g
   refine isZero_of_isZero_derivedModulePushforward_of_isAffineHom B S hS g hg E.obj E.property ?_
@@ -117,27 +130,29 @@ theorem isZero_of_forall_quasicoherentDerivedModulePullback_hom_eq_zero
 quasi-compact morphism into a quasi-separated space, inside a quasi-compact space, is
 quasi-compact. -/
 theorem isCompact_compl_preimage_of_isQuasiCompact {X X₀ : AlgebraicSpaces B S hS} (g : X ⟶ X₀)
-    (hXqc : IsQuasiCompactSpace B S hS X.1)
-    (hX₀qs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X₀.1)
-    (T₀ : Set (points B S hS X₀.1)) (hT₀ : IsClosed T₀) (hT₀c : IsCompact T₀ᶜ) :
-    IsCompact (pointsMap B S hS X.1 g.hom ⁻¹' T₀)ᶜ := by
-  have hT : IsClosed (pointsMap B S hS X.1 g.hom ⁻¹' T₀) :=
+    (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hX₀qs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X₀.obj)
+    (T₀ : Set (points B S hS X₀.obj)) (hT₀ : IsClosed T₀) (hT₀c : IsCompact T₀ᶜ) :
+    IsCompact (pointsMap B S hS X.obj g.hom ⁻¹' T₀)ᶜ := by
+  have hT : IsClosed (pointsMap B S hS X.obj g.hom ⁻¹' T₀) :=
     hT₀.preimage (continuous_pointsMap B S hS g.hom)
-  let G₀ := (openSubspacesOrderIso B S hS X₀.1 X₀.2).symm ⟨T₀ᶜ, hT₀.isOpen_compl⟩
-  have hG₀qc : IsQuasiCompactSpace B S hS G₀.1.toFunctor :=
-    isQuasiCompactSpace_of_isCompact_range B S hS X₀.2 G₀.2 (by
-      rw [range_openSubspacesOrderIso_symm B S hS X₀.1 X₀.2 T₀ hT₀]
+  let G₀ := (openSubspacesOrderIso B S hS X₀.obj X₀.property).symm ⟨T₀ᶜ, hT₀.isOpen_compl⟩
+  have hG₀qc : IsQuasiCompactSpace B S hS G₀.val.toFunctor :=
+    isQuasiCompactSpace_of_isCompact_range B S hS X₀.property G₀.property (by
+      rw [range_openSubspacesOrderIso_symm B S hS X₀.obj X₀.property T₀ hT₀]
       exact hT₀c)
-  have hι₀ : IsQuasiCompact B S hS G₀.1.ι :=
-    isQuasiCompact_of_isQuasiCompactSpace B S hS B.contains_terminal X₀.2 hX₀qs hG₀qc G₀.1.ι
-  have hι := isQuasiCompact_openSubspacesOrderIso_symm_preimage B S hS X₀.2 X.2 g.hom T₀ hT₀ hι₀
+  have hι₀ : IsQuasiCompact B S hS G₀.val.ι :=
+    isQuasiCompact_of_isQuasiCompactSpace B S hS B.contains_terminal X₀.property hX₀qs
+      hG₀qc G₀.val.ι
+  have hι := isQuasiCompact_openSubspacesOrderIso_symm_preimage B S hS X₀.property X.property g.hom
+    T₀ hT₀ hι₀
     hT
-  let G := (openSubspacesOrderIso B S hS X.1 X.2).symm
-    ⟨(pointsMap B S hS X.1 g.hom ⁻¹' T₀)ᶜ, hT.isOpen_compl⟩
-  have hGqc : IsQuasiCompactSpace B S hS G.1.toFunctor :=
-    isQuasiCompactSpace_source_of_isQuasiCompact B S hS X.2 hXqc hι
-  have := isCompact_range_of_isQuasiCompactSpace B S hS G.2 hGqc
-  rwa [range_openSubspacesOrderIso_symm B S hS X.1 X.2 _ hT] at this
+  let G := (openSubspacesOrderIso B S hS X.obj X.property).symm
+    ⟨(pointsMap B S hS X.obj g.hom ⁻¹' T₀)ᶜ, hT.isOpen_compl⟩
+  have hGqc : IsQuasiCompactSpace B S hS G.val.toFunctor :=
+    isQuasiCompactSpace_source_of_isQuasiCompact B S hS X.property hXqc hι
+  have := isCompact_range_of_isQuasiCompactSpace B S hS G.property hGqc
+  rwa [range_openSubspacesOrderIso_symm B S hS X.obj X.property _ hT] at this
 
 /-- **Generation of the supported perfect objects by pullbacks along an affine morphism.** Let
 `g : X ⟶ X₀` be an affine morphism of quasi-compact and quasi-separated algebraic spaces and
@@ -149,34 +164,34 @@ on `T₀`. Then `Φ` holds for every perfect object of `D(𝒪_X)` supported on 
 This is Stacks 0AEC on `X₀`, the pullback of the generator along `g`, and Stacks 0GFD on `X`. -/
 theorem prop_of_isPerfect_of_cohomologySupportedOn_preimage {X X₀ : AlgebraicSpaces B S hS}
     (g : X ⟶ X₀) (hg : IsAffineHom B S hS g.hom)
-    (hXqc : IsQuasiCompactSpace B S hS X.1)
-    (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.1)
-    (hX₀qc : IsQuasiCompactSpace B S hS X₀.1)
-    (hX₀qs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X₀.1)
-    (T₀ : Set (points B S hS X₀.1)) (hT₀ : IsClosed T₀) (hT₀c : IsCompact T₀ᶜ)
-    (Φ : ObjectProperty (DerivedCategory (Modules.{u, u} B S hS X.1 X.2)))
+    (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
+    (hX₀qc : IsQuasiCompactSpace B S hS X₀.obj)
+    (hX₀qs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X₀.obj)
+    (T₀ : Set (points B S hS X₀.obj)) (hT₀ : IsClosed T₀) (hT₀c : IsCompact T₀ᶜ)
+    (Φ : ObjectProperty (DerivedCategory (Modules.{u, u} B S hS X.obj X.property)))
     [Φ.IsTriangulated] [Φ.IsStableUnderRetracts] [Φ.IsClosedUnderIsomorphisms]
-    (hΦ : ∀ G₀ : DerivedCategory (Modules.{u, u} B S hS X₀.1 X₀.2),
-      (smallEtaleRingedSite B S hS X₀.1 X₀.2).IsPerfect G₀ → QcohDerived B S hS X₀ G₀ →
-        CohomologySupportedOn B S hS X₀.1 X₀.2 T₀ G₀ →
+    (hΦ : ∀ G₀ : DerivedCategory (Modules.{u, u} B S hS X₀.obj X₀.property),
+      (smallEtaleRingedSite B S hS X₀.obj X₀.property).IsPerfect G₀ → QcohDerived B S hS X₀ G₀ →
+        CohomologySupportedOn B S hS X₀.obj X₀.property T₀ G₀ →
           Φ ((smallEtaleDerivedModulePullback B S hS g).obj G₀))
-    (P : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hP : (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B S hS X.1 X.2 (pointsMap B S hS X.1 g.hom ⁻¹' T₀) P) :
+    (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hP : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B S hS X.obj X.property (pointsMap B S hS X.obj g.hom ⁻¹' T₀) P) :
     Φ P := by
   obtain ⟨G₀, hG₀p, hG₀q, hG₀s, hG₀g⟩ :=
     exists_isPerfect_generator_of_supported B S hS X₀ hX₀qc hX₀qs T₀ hT₀ hT₀c
-  let T := pointsMap B S hS X.1 g.hom ⁻¹' T₀
+  let T := pointsMap B S hS X.obj g.hom ⁻¹' T₀
   have hT : IsClosed T := hT₀.preimage (continuous_pointsMap B S hS g.hom)
   have hTc := isCompact_compl_preimage_of_isQuasiCompact g hXqc hX₀qs T₀ hT₀ hT₀c
   let G := ((quasicoherentDerivedModulePullback g).obj ⟨G₀, hG₀q⟩).obj
-  have hGp : (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect G :=
+  have hGp : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect G :=
     isPerfect_smallEtaleDerivedModulePullback g G₀ hG₀p
   have hGq : QcohDerived B S hS X G :=
-    derivedCategoryB_of_isPseudoCoherent_unconditional B S hS X.1 X.2 G
+    derivedCategoryB_of_isPseudoCoherent_unconditional B S hS X.obj X.property G
       (RingedSite.isPseudoCoherent_of_isPerfect_general
-        (X := smallEtaleRingedSite B S hS X.1 X.2) (E := G) hGp)
-  have hGs : CohomologySupportedOn B S hS X.1 X.2 T G :=
+        (X := smallEtaleRingedSite B S hS X.obj X.property) (E := G) hGp)
+  have hGs : CohomologySupportedOn B S hS X.obj X.property T G :=
     cohomologySupportedOn_smallEtaleDerivedModulePullback g G₀ hG₀s
   have henv := triangEnvelope_singleton_eq_isPerfect_of_supported X hXqc hXqs T hT hTc G hGp hGq
     hGs fun E hEs h0 => isZero_of_forall_quasicoherentDerivedModulePullback_hom_eq_zero g hg T₀
@@ -197,9 +212,9 @@ theorem prop_of_isPerfect_of_cohomologySupportedOn_preimage {X X₀ : AlgebraicS
     rw [ObjectProperty.triangEnvelope_le_iff, ObjectProperty.singleton_le_iff]
     exact hΦ G₀ hG₀p hG₀q hG₀s
   have hPq : QcohDerived B S hS X P :=
-    derivedCategoryB_of_isPseudoCoherent_unconditional B S hS X.1 X.2 P
+    derivedCategoryB_of_isPseudoCoherent_unconditional B S hS X.obj X.property P
       (RingedSite.isPseudoCoherent_of_isPerfect_general
-        (X := smallEtaleRingedSite B S hS X.1 X.2) (E := P) hP)
+        (X := smallEtaleRingedSite B S hS X.obj X.property) (E := P) hP)
   exact hle ⟨⟨P, hPq⟩, hPs⟩ (henv ▸ hP)
 
 end AlgebraicGeometry.Space

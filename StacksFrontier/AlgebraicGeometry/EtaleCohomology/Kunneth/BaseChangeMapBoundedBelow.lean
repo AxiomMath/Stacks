@@ -62,6 +62,16 @@ category (`AdjunctionForRingedTopoi.lean:394` in
 `Stacks.EtaleCohomology.smallEtaleDerivedBaseChangeAb`; that fixes the model here.
 -/
 
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.additive_ringedToposHom_pushforwardTopos
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.enoughInjectives_ringedTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.hasLeftDerivedFunctor_ringedToposHom
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteColimits_pullbackTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteLimits_pullbackTopos
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

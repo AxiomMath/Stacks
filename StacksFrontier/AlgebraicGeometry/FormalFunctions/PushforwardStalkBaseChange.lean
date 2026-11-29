@@ -326,7 +326,7 @@ public theorem exists_linearEquiv_pushforwardStalk_appTop_pullback
       (Algebra.algebraMapSubmonoid Γ(X, f ⁻¹ᵁ U₀)
         (hU₀.primeIdealOf ⟨y, hy₀⟩).asIdeal.primeCompl)
       (pushforwardStalkGerm f y W hyW t)
-    obtain ⟨r, hrS, hrm⟩ := m.2
+    obtain ⟨r, hrS, hrm⟩ := m.property
     -- the identity `hbm`, read on `W`
     have hgW : pushforwardStalkGerm f y W hyW
           (t * X.presheaf.map (homOfLE (Scheme.Hom.preimage_mono f hWU₀)).op

@@ -67,8 +67,6 @@ universe u v w
 
 attribute [local instance] HasDerivedCategory.standard
 
-set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R]
 
 /-! ### Tensoring with a K-flat complex, descended to the derived category -/

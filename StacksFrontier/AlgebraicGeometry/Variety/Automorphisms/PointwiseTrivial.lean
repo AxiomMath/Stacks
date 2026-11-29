@@ -524,7 +524,7 @@ lemma resLE_apply_eq_of_apply_eq {X : Scheme.{u}} (f : X ⟶ X)
 affine open subset is. -/
 lemma eq_id_of_resLE_eq_id {X : Scheme.{u}} (f : X ⟶ X) (hpoints : ∀ x : X, f x = x)
     (hlocal : ∀ U : X.affineOpens,
-      f.resLE U.1 U.1 (by rw [preimage_eq_of_apply_eq f hpoints]) = 𝟙 U.1.toScheme) :
+      f.resLE U.val U.val (by rw [preimage_eq_of_apply_eq f hpoints]) = 𝟙 U.val.toScheme) :
     f = 𝟙 X := by
   apply Scheme.hom_ext_of_forall
   intro x
@@ -717,23 +717,23 @@ theorem eq_id_of_eq_on_points {k : Type u} [Field k] {X : Scheme.{u}} [IsReduced
     (hk : Infinite k ∨ ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X) :
     f = 𝟙 X := by
   refine eq_id_of_resLE_eq_id f hpoints fun U ↦ ?_
-  have : IsAffine U.1.toScheme := U.2
-  have : IsReduced U.1.toScheme := isReduced_of_isOpenImmersion U.1.ι
-  have hdimU : ∀ y : U.1.toScheme, 0 < topologicalKrullDimAt U.1.toScheme y := by
+  have : IsAffine U.val.toScheme := U.property
+  have : IsReduced U.val.toScheme := isReduced_of_isOpenImmersion U.val.ι
+  have hdimU : ∀ y : U.val.toScheme, 0 < topologicalKrullDimAt U.val.toScheme y := by
     intro y
-    have h := pos_topologicalKrullDimAt k X p hdim y.1
-    rwa [U.1.isOpen.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq y] at h
+    have h := pos_topologicalKrullDimAt k X p hdim y.val
+    rwa [U.val.isOpen.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq y] at h
   have hkU : Infinite k ∨ ∃ n, 0 < n ∧
-      (fun g : U.1.toScheme ⟶ U.1.toScheme ↦
-        g ≫ f.resLE U.1 U.1 (preimage_eq_of_apply_eq f hpoints U.1).ge)^[n] (𝟙 U.1.toScheme)
-        = 𝟙 U.1.toScheme := by
+      (fun g : U.val.toScheme ⟶ U.val.toScheme ↦
+        g ≫ f.resLE U.val U.val (preimage_eq_of_apply_eq f hpoints U.val).ge)^[n] (𝟙 U.val.toScheme)
+        = 𝟙 U.val.toScheme := by
     rcases hk with hinf | ⟨n, hn, hfn⟩
     · exact Or.inl hinf
     · refine Or.inr ⟨n, hn, ?_⟩
-      rw [iterate_resLE f hpoints U.1 n (𝟙 X) hfn (le_of_eq (by simp))]
-      exact resLE_id_eq_id U.1 _
-  refine eq_id_of_isAffine_core (U.1.ι ≫ p) _ ?_
-    (resLE_apply_eq_of_apply_eq f hpoints U.1) hdimU hkU
+      rw [iterate_resLE f hpoints U.val n (𝟙 X) hfn (le_of_eq (by simp))]
+      exact resLE_id_eq_id U.val _
+  refine eq_id_of_isAffine_core (U.val.ι ≫ p) _ ?_
+    (resLE_apply_eq_of_apply_eq f hpoints U.val) hdimU hkU
   rw [Scheme.Hom.resLE_comp_ι_assoc, hf]
 
 /-- An endomorphism over `k` of an integral scheme of positive dimension, locally of finite type

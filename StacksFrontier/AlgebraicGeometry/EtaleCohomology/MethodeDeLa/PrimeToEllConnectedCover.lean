@@ -44,7 +44,7 @@ theorem exists_connected_primeToEll_finiteEtale_relSeries_constantRankOneStep {�
   obtain ⟨s⟩ : Nonempty (GeometricPoint S) := ⟨S.algClosedPoint p⟩
   let B := BigEtaleSite.containing S
   let XS : B.Scheme := ⟨S, BigEtaleSite.contains_containing S⟩
-  have : ConnectedSpace XS.1 := inferInstanceAs (ConnectedSpace S)
+  have : ConnectedSpace XS.obj := inferInstanceAs (ConnectedSpace S)
   let Xc : FiniteEtaleOver S := (representingCover B XS).obj (zmodFibreSetSheaf ℓ B XS ⟨F, hF⟩)
   have : Finite ((finiteEtaleFiberFunctor s).obj Xc) := finite_finiteEtaleFiber s Xc
   let := etaleFundamentalGroupMulAction S s Xc
@@ -108,23 +108,23 @@ theorem exists_connected_primeToEll_finiteEtale_relSeries_constantRankOneStep {�
   have hfixs : ∀ τ : EtaleFundamentalGroup S s, (τ.asIso.app T).hom y₀ = y₀ → ∃ k : ℕ,
       ∀ q : (finiteEtaleFiberFunctor s).obj Xc, ((τ ^ (ℓ ^ k)).asIso.app Xc).hom q = q := by
     intro τ hτ
-    obtain ⟨k, hk⟩ := H.isPGroup' ⟨rb τ, hstab τ hτ⟩
+    obtain ⟨k, hk⟩ := H.isPGroup ⟨rb τ, hstab τ hτ⟩
     refine ⟨k, fun q ↦ ?_⟩
     have h1 : rb (τ ^ (ℓ ^ k)) = 1 := by
       rw [map_pow]
       exact congrArg Subtype.val hk
     exact congrArg (fun g : Equiv.Perm _ ↦ g q) (congrArg Subtype.val h1 : ρ (τ ^ (ℓ ^ k)) = 1)
-  let t : GeometricPoint T.left := { residueField := s.residueField, hom := y₀.1 }
+  let t : GeometricPoint T.left := { residueField := s.residueField, hom := y₀.val }
   have hts : s = t.map T.hom := by
-    change s = GeometricPoint.mk s.residueField (y₀.1 ≫ T.hom)
-    rw [y₀.2]
+    change s = GeometricPoint.mk s.residueField (y₀.val ≫ T.hom)
+    rw [y₀.property]
     rfl
   have key : ∀ (s' : GeometricPoint S) (h : s = s') (τ : EtaleFundamentalGroup S s'),
       (τ.asIso.app T).hom (h ▸ y₀) = h ▸ y₀ → ∃ k : ℕ,
         ∀ q : (finiteEtaleFiberFunctor s').obj Xc, ((τ ^ (ℓ ^ k)).asIso.app Xc).hom q = q :=
     fun s' h ↦ by subst h; exact hfixs
   have hval : ∀ (s₁ s₂ : GeometricPoint S) (h : s₁ = s₂) (y : (finiteEtaleFiberFunctor s₁).obj T),
-      HEq (h ▸ y : (finiteEtaleFiberFunctor s₂).obj T).1 y.1 :=
+      HEq (h ▸ y : (finiteEtaleFiberFunctor s₂).obj T).val y.val :=
     fun s₁ s₂ h y ↦ by subst h; rfl
   have hy : (hts ▸ y₀ : (finiteEtaleFiberFunctor (t.map T.hom)).obj T) = ⟨t.hom, rfl⟩ :=
     Subtype.ext (eq_of_heq (hval _ _ hts y₀))

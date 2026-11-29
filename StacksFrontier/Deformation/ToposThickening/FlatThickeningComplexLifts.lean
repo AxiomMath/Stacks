@@ -38,7 +38,7 @@ identity.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -64,8 +64,8 @@ noncomputable def yonedaExtensionOfIso {A B : 𝒜} (E : Abelian.YonedaExtension
 
 end Transport
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v₂, u₂, w}}
-  {B : RingedTopos.{vB, uB, wB}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, w}}
+  {B : RingedSite.{uB, vB, wB}} {B' : RingedSite.{uB', vB', wB'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -103,7 +103,7 @@ theorem extensionActionMap_yonedaExtensionOfIso
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)} (κ : M ≅ E.Z.left) :
-    (extensionActionMap hi (yonedaExtensionOfIso E κ)).1 = (extensionActionMap hi E).1 :=
+    (extensionActionMap hi (yonedaExtensionOfIso E κ)).val = (extensionActionMap hi E).val :=
   (extensionActionMap_comp_of_hom hi E (yonedaExtensionOfIso E κ)
     (𝟙 _) κ.inv ((Category.id_comp _).symm.trans (congrArg (· ≫ (E.f ≫ κ.inv))
       (CategoryTheory.Functor.map_id (structureRestrict i) _).symm))
@@ -119,7 +119,7 @@ noncomputable def flatLiftOfIso
     (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
-    (hE : (extensionActionMap hi E).1 = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
+    (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
         i)).flip.obj F).obj hi.I))
     {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)} (κ : M ≅ E.Z.left) :
     FlatLift i f' hi F :=
@@ -134,7 +134,7 @@ theorem flatLiftOfIso_module'
     (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
-    (hE : (extensionActionMap hi E).1 = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
+    (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
         i)).flip.obj F).obj hi.I))
     {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)} (κ : M ≅ E.Z.left) :
     (flatLiftOfIso i t f f' hi ht comm F hstrict hF hcff E hE κ).module' = M := rfl
@@ -147,7 +147,7 @@ theorem flatLiftOfIso_π
     (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
-    (hE : (extensionActionMap hi E).1 = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
+    (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
         i)).flip.obj F).obj hi.I))
     {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)} (κ : M ≅ E.Z.left) :
     (flatLiftOfIso i t f f' hi ht comm F hstrict hF hcff E hE κ).π = κ.hom ≫ E.g := rfl
@@ -162,11 +162,11 @@ theorem fixedActionExtensionClass_flatLiftOfIso
     (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
-    (hE : (extensionActionMap hi E).1 = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
+    (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
         i)).flip.obj F).obj hi.I))
     {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)} (κ : M ≅ E.Z.left) :
     ((flatLiftOfIso i t f f' hi ht comm F hstrict hF hcff E hE κ).fixedActionExtensionClass
-        i t f f' hi ht comm F hstrict hF).1 =
+        i t f f' hi ht comm F hstrict hF).val =
       extensionClass F (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).obj
           hi.I) E := by
   have h := (extensionActionMap_yonedaExtensionOfIso i hi F E κ).trans hE
@@ -237,7 +237,7 @@ theorem fixedActionExtensionClass_pulledLift
     [HasExt.{e} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))] :
     (D.pulledLift.fixedActionExtensionClass i t D.f D.f₁
         D.upper.lower.first D.lower.lower.first D.restrict₁ D.F D.isStrictPullbackIdealMap₁
-        D.isFlat_reducedBaseModule₁).1 =
+        D.isFlat_reducedBaseModule₁).val =
       extensionClass D.F (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj D.F).obj
           D.upper.lower.first.I) D.pushoutDescent :=
   fixedActionExtensionClass_flatLiftOfIso i t D.f D.f₁ D.upper.lower.first D.lower.lower.first

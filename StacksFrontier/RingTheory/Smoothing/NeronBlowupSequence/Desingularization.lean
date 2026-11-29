@@ -173,8 +173,8 @@ noncomputable def NeronStage.blowup
     (Localization.Away (algebraMap S.R X.A π))
   let φ : {f : B →+* S.Λ // f.comp (algebraMap X.A B) = algebraMap X.A S.Λ} :=
     canonicalNeronBlowupMap SX π hπ
-  letI : Algebra B S.Λ := φ.1.toAlgebra
-  have hcomp : (algebraMap B S.Λ).comp (algebraMap X.A B) = algebraMap X.A S.Λ := φ.2
+  letI : Algebra B S.Λ := φ.val.toAlgebra
+  have hcomp : (algebraMap B S.Λ).comp (algebraMap X.A B) = algebraMap X.A S.Λ := φ.property
   letI : IsScalarTower S.R B S.Λ := IsScalarTower.of_algebraMap_eq fun r => by
     rw [IsScalarTower.algebraMap_apply S.R X.A S.Λ,
       IsScalarTower.algebraMap_apply S.R X.A B]
@@ -189,7 +189,7 @@ private lemma isAffineNeronBlowup_blowup
     IsAffineNeronBlowup S X (NeronStage.blowup S X π hπ) := by
   let SX := NeronStage.toNeronSituation S X
   let φ := canonicalNeronBlowupMap SX π hπ
-  exact ⟨π, hπ, φ.1, AlgEquiv.refl, φ.2, fun _ => rfl⟩
+  exact ⟨π, hπ, φ.val, AlgEquiv.refl, φ.property, fun _ => rfl⟩
 
 /-- Flatness over `R` is inherited by the blowup of a stage. -/
 private lemma flat_neronStage_blowup
@@ -237,15 +237,15 @@ private lemma smoothAt_kernelIdeal_neronStage_blowup
   let B := affineBlowupAlgebra X.maximalIdealPreimage a (Localization.Away a)
   let φ : {f : B →+* S.Λ // f.comp (algebraMap X.A B) = algebraMap X.A S.Λ} :=
     canonicalNeronBlowupMap SX π hπ
-  have : (RingHom.ker φ.1).IsPrime := RingHom.ker_isPrime _
-  change Algebra.SmoothAt S.R B (RingHom.ker φ.1)
-  have hker : (RingHom.ker φ.1).comap (algebraMap X.A B) =
+  have : (RingHom.ker φ.val).IsPrime := RingHom.ker_isPrime _
+  change Algebra.SmoothAt S.R B (RingHom.ker φ.val)
+  have hker : (RingHom.ker φ.val).comap (algebraMap X.A B) =
       RingHom.ker (algebraMap X.A S.Λ) := by
-    rw [RingHom.comap_ker, φ.2]
-  apply smoothAt_subalgebra_localization a B (RingHom.ker φ.1)
+    rw [RingHom.comap_ker, φ.property]
+  apply smoothAt_subalgebra_localization a B (RingHom.ker φ.val)
   · intro h
-    have he : φ.1 (algebraMap X.A B a) = algebraMap X.A S.Λ a :=
-      RingHom.congr_fun φ.2 a
+    have he : φ.val (algebraMap X.A B a) = algebraMap X.A S.Λ a :=
+      RingHom.congr_fun φ.property a
     refine algebraMap_uniformizer_ne_zero S hπ ?_
     rw [IsScalarTower.algebraMap_apply S.R X.A S.Λ, ← he]
     exact h
@@ -371,7 +371,7 @@ local ring at `𝔭` a natural number, namely the number of local parameters. -/
 private lemma exists_closedFibre_ringKrullDim_eq
     (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage) :
@@ -395,12 +395,12 @@ a free module over `L/πL` of rank the dimension `c` of the closed fibre (Stacks
 private lemma exists_exact_differentials_localization
     (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage)
     (q : Ideal (neronChart S π)) [q.IsPrime]
-    (hq : q = Ideal.comap (canonicalNeronBlowupMap S π hπ).1 (IsLocalRing.maximalIdeal S.Λ))
+    (hq : q = Ideal.comap (canonicalNeronBlowupMap S π hπ).val (IsLocalRing.maximalIdeal S.Λ))
     (L : Type w) [CommRing L] [Algebra (neronChart S π) L]
     [IsLocalization.AtPrime L q] [Algebra S.A L]
     [IsScalarTower S.A (neronChart S π) L] :
@@ -430,14 +430,14 @@ private lemma eq_canonicalNeronBlowupMap (S : NeronSituation.{u, v, w}) (π : S.
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
     (ξ : neronChart S π →+* S.Λ)
     (hξ : ∀ x : S.A, ξ (algebraMap S.A (neronChart S π) x) = algebraMap S.A S.Λ x) :
-    ξ = (canonicalNeronBlowupMap S π hπ).1 := by
+    ξ = (canonicalNeronBlowupMap S π hπ).val := by
   have hcanon (x : S.A) :
-      (canonicalNeronBlowupMap S π hπ).1 (algebraMap S.A (neronChart S π) x) =
+      (canonicalNeronBlowupMap S π hπ).val (algebraMap S.A (neronChart S π) x) =
         algebraMap S.A S.Λ x :=
-    congrArg (fun h : S.A →+* S.Λ => h x) (canonicalNeronBlowupMap S π hπ).2
+    congrArg (fun h : S.A →+* S.Λ => h x) (canonicalNeronBlowupMap S π hπ).property
   symm
   apply ringHom_ext_subalgebra_localization (algebraMap S.R S.A π) _
-    (canonicalNeronBlowupMap S π hπ).1 ξ
+    (canonicalNeronBlowupMap S π hπ).val ξ
   · apply IsRegular.of_ne_zero
     rw [hcanon, ← IsScalarTower.algebraMap_apply S.R S.A S.Λ]
     exact algebraMap_uniformizer_ne_zero S hπ
@@ -452,7 +452,7 @@ to the factor `π`, because the differential sequence over `L` has cokernel kill
 private lemma exists_differential_section_of_lift
     (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage)
@@ -460,7 +460,7 @@ private lemma exists_differential_section_of_lift
     [Algebra (neronChart S π) S.Λ] [IsScalarTower S.A (neronChart S π) S.Λ]
     [IsScalarTower S.R (neronChart S π) S.Λ]
     (q : Ideal (neronChart S π)) [q.IsPrime]
-    (hq : q = Ideal.comap (canonicalNeronBlowupMap S π hπ).1 (IsLocalRing.maximalIdeal S.Λ))
+    (hq : q = Ideal.comap (canonicalNeronBlowupMap S π hπ).val (IsLocalRing.maximalIdeal S.Λ))
     (L : Type w) [CommRing L] [Algebra (neronChart S π) L]
     [IsLocalization.AtPrime L q] [Algebra S.A L] [Algebra S.R L] [Algebra L S.Λ]
     [IsScalarTower S.A (neronChart S π) L] [IsScalarTower S.R (neronChart S π) L]
@@ -494,21 +494,21 @@ injective and admits a section up to the factor `π`. -/
 private lemma exists_differential_section_affineBlowup
     (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage)
     [Module.Free S.A Ω[S.A⁄S.R]]
     [Algebra (neronChart S π) S.Λ] [IsScalarTower S.A (neronChart S π) S.Λ]
     [IsScalarTower S.R (neronChart S π) S.Λ]
-    (halg : algebraMap (neronChart S π) S.Λ = (canonicalNeronBlowupMap S π hπ).1) :
+    (halg : algebraMap (neronChart S π) S.Λ = (canonicalNeronBlowupMap S π hπ).val) :
     Function.Injective (differentialBaseChangeMap S.R S.A (neronChart S π) S.Λ) ∧
       ∃ v : (S.Λ ⊗[neronChart S π] Ω[neronChart S π⁄S.R]) →ₗ[S.Λ]
           (S.Λ ⊗[S.A] Ω[S.A⁄S.R]),
         ∀ x, differentialBaseChangeMap S.R S.A (neronChart S π) S.Λ (v x) =
           algebraMap S.R S.Λ π • x := by
   let A' := neronChart S π
-  let ψ : A' →+* S.Λ := (canonicalNeronBlowupMap S π hπ).1
+  let ψ : A' →+* S.Λ := (canonicalNeronBlowupMap S π hπ).val
   let q : Ideal A' := Ideal.comap ψ (IsLocalRing.maximalIdeal S.Λ)
   have hq : q.IsPrime := Ideal.comap_isPrime _ _
   obtain ⟨ψloc, hψloc⟩ := exists_map_localizationAtPrime_to_local ψ
@@ -528,12 +528,12 @@ element witnessing that smoothness is a unit in `Λ`. -/
 private lemma free_baseChange_differentials_affineBlowup
     (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage)
     [Algebra (neronChart S π) S.Λ]
-    (halg : algebraMap (neronChart S π) S.Λ = (canonicalNeronBlowupMap S π hπ).1) :
+    (halg : algebraMap (neronChart S π) S.Λ = (canonicalNeronBlowupMap S π hπ).val) :
     Module.Free S.Λ (S.Λ ⊗[neronChart S π] Ω[neronChart S π⁄S.R]) := by
   have : FaithfulSMul S.R S.Λ :=
     (faithfulSMul_iff_algebraMap_injective S.R S.Λ).mpr S.extension.1
@@ -554,7 +554,7 @@ the image under `v` of the differential relations of `Ker φ`. -/
 private lemma exists_relation_of_smul_mem_differentialRelations
     (S : NeronSituation.{u, v, w}) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage)
@@ -614,7 +614,7 @@ and one for its blowup, are compared through the short exact sequence of Stacks 
 private lemma torsion_length_blowup_lt
     (S : NeronSituation.{u, v, w}) (X : NeronStage S)
     [Module.Flat S.R X.A] [Algebra.FiniteType S.R X.A]
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (π : S.R) (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
@@ -668,7 +668,7 @@ private lemma torsion_length_blowup_lt
   let : IsScalarTower P' Y.A S.Λ := IsScalarTower.of_algebraMap_eq' rfl
   let φ := canonicalNeronBlowupMap (NeronStage.toNeronSituation S X) π hπ
   have hjΛ (z : X.A) : algebraMap Y.A S.Λ (j z) = algebraMap X.A S.Λ z :=
-    congrArg (fun q : X.A →+* S.Λ => q z) φ.2
+    congrArg (fun q : X.A →+* S.Λ => q z) φ.property
   let : IsScalarTower P P' S.Λ := IsScalarTower.of_algebraMap_eq fun z => by
     change algebraMap X.A S.Λ (f z) = algebraMap Y.A S.Λ (F (algebraMap P P' z))
     rw [show F (algebraMap P P' z) = j (f z) from hFcomp z, hjΛ]
@@ -691,10 +691,10 @@ private lemma torsion_length_blowup_lt
   have hsmP : Algebra.SmoothAt S.R P SP.maximalIdealPreimage := by
     have : Algebra.Smooth S.R P := ⟨inferInstance, inferInstance⟩
     exact smoothAt_maximalIdealPreimage_of_smooth SP
-  have hsepSP : @Algebra.IsSeparableExtension
+  have hsepSP : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ SP.residueFieldExtension := hsep
-  have hψeq : algebraMap P' S.Λ = (canonicalNeronBlowupMap SP π hπ).1 :=
+  have hψeq : algebraMap P' S.Λ = (canonicalNeronBlowupMap SP π hπ).val :=
     eq_canonicalNeronBlowupMap SP π hπ (algebraMap P' S.Λ)
       fun z => (IsScalarTower.algebraMap_apply P P' S.Λ z).symm
   obtain ⟨huinj, v, huv⟩ :=
@@ -740,7 +740,7 @@ affine Néron blowups produce a stage that is smooth over `R` at its distinguish
 theorem exists_finite_affineNeronBlowup_smoothAt
     (S : NeronSituation.{u, v, w})
     (hsm : Algebra.SmoothAt S.R S.A S.kernelIdeal)
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension) :
     ∃ T : NeronStage S,
@@ -754,7 +754,7 @@ theorem exists_finite_affineNeronBlowup_smoothAt
       ∃ T : NeronStage S, Relation.ReflTransGen (IsAffineNeronBlowup S) X T ∧
         Algebra.SmoothAt S.R T.A T.maximalIdealPreimage := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro X hn hflat hft hgeneric
       by_cases hz : defect X = 0
       · have : Module.Finite S.Λ (S.Λ ⊗[X.A] Ω[X.A⁄S.R]) := inferInstance

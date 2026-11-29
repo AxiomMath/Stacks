@@ -369,7 +369,7 @@ theorem hasLeadingTermOnIntegral_coherentChowCharacter :
     exact hι w
   let E : supportedPerfectDerivedCategory (integralComponentAt (i x)).subschemeι :=
     ⟨(singlePushforwardSupportedPerfectGeneral i hY F).obj,
-      (singlePushforwardSupportedPerfectGeneral i hY F).2.1, hsupp⟩
+      (singlePushforwardSupportedPerfectGeneral i hY F).property.1, hsupp⟩
   let K : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory Y :=
     ⟨E.obj, E.property.1⟩
   let eK : K.obj ≅

@@ -455,7 +455,7 @@ is invertible. -/
 theorem isIso_projectionFormulaMap [IsAffineHom h] (hG : G.IsQuasicoherent)
     (hH : H.IsQuasicoherent) : IsIso (projectionFormulaMap h G H) :=
   isIso_projectionFormulaMap_of_restrict_affineOpens h G H
-    fun V => isIso_projectionFormulaMap_restrict h (V : S.Opens) G H hG hH V.2
+    fun V => isIso_projectionFormulaMap_restrict h (V : S.Opens) G H hG hH V.property
 
 /-- `isIso_projectionFormulaMap` as an isomorphism: for an affine morphism of schemes and
 quasi-coherent modules, `h_*G ⊗_{𝒪_S} H ≅ h_*(G ⊗_{𝒪_T} h^*H)`, the forward map being the

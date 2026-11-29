@@ -407,9 +407,13 @@ theorem homotopyHomZero_d_apply (z : (cotangentComplexULift.{u, v, max u' w} A B
       ((c.homotopyHomZero c' ≫ (𝓡).map ((lichtenbaumSchlessingerComplex P').complex.d (-1) 0)) z) =
       relationDifferentialB P'
         (c.homotopyZero c' ((cotangentDegreeIsoZero (A := A) (B := B)).hom z.down)) := by
-  rw [ConcreteCategory.comp_apply, ModuleCat.restrictScalars.map_apply]
-  exact lsComplex_d_negOne_inv_apply P'
-    (c.homotopyZero c' ((cotangentDegreeIsoZero (A := A) (B := B)).hom z.down))
+  have hz : (lichtenbaumSchlessingerComplex P').freeIso.inv
+      (c.homotopyZero c' ((cotangentDegreeIsoZero (A := A) (B := B)).hom z.down)) =
+        c.homotopyHomZero c' z :=
+    (congrArg (fun x => (lichtenbaumSchlessingerComplex P').freeIso.inv x)
+      (c.homotopyHomZero_apply c' z)).symm.trans (Iso.hom_inv_id_apply _ _)
+  rw [ConcreteCategory.comp_apply, ModuleCat.restrictScalars.map_apply, ← hz]
+  exact lsComplex_d_negOne_inv_apply P' _
 
 /-- The homotopy `L_{B/A}^{-1} → L'^{-2}`. -/
 def homotopyHomOne : (cotangentComplexULift.{u, v, max u' w} A B).X (-1) ⟶
@@ -438,9 +442,13 @@ theorem homotopyHomOne_d_apply (z : (cotangentComplexULift.{u, v, max u' w} A B)
       relationBoundary P'
         (c.homotopyOne c' ((cotangentDegreeIsoOne (A := A) (B := B)).hom z.down)) := by
   let := relationModule P'
-  rw [ConcreteCategory.comp_apply, ModuleCat.restrictScalars.map_apply]
-  exact lsComplex_d_negTwo_inv_apply P'
-    (c.homotopyOne c' ((cotangentDegreeIsoOne (A := A) (B := B)).hom z.down))
+  have hz : (lichtenbaumSchlessingerComplex P').relationIso.inv
+      (c.homotopyOne c' ((cotangentDegreeIsoOne (A := A) (B := B)).hom z.down)) =
+        c.homotopyHomOne c' z :=
+    (congrArg (fun x => (lichtenbaumSchlessingerComplex P').relationIso.inv x)
+      (c.homotopyHomOne_apply c' z)).symm.trans (Iso.hom_inv_id_apply _ _)
+  rw [ConcreteCategory.comp_apply, ModuleCat.restrictScalars.map_apply, ← hz]
+  exact lsComplex_d_negTwo_inv_apply P' _
 
 /-- The homotopy, as a family of maps `L_{B/A}^i → L'^{i-1}`. -/
 def homotopyHom (i j : ℤ) (hij : (ComplexShape.up ℤ).Rel j i) :

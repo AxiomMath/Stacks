@@ -132,18 +132,18 @@ variable {B : Type u} [CommRing B] {ι : Type}
 finitely many that may not. -/
 private def coprodIsoOfIsZero (F : ι → ModuleCat.{u} B) [HasCoproduct F]
     (s : Finset ι) (hs : ∀ j, j ∉ s → IsZero (F j)) :
-    (∐ fun j : {j : ι // j ∈ s} => F j.1) ≅ (∐ F : ModuleCat.{u} B) := by
+    (∐ fun j : {j : ι // j ∈ s} => F j.val) ≅ (∐ F : ModuleCat.{u} B) := by
   classical
   refine
-    { hom := Sigma.desc fun j => Sigma.ι F j.1
+    { hom := Sigma.desc fun j => Sigma.ι F j.val
       inv := Sigma.desc fun j =>
-        if h : j ∈ s then Sigma.ι (fun k : {j : ι // j ∈ s} => F k.1) ⟨j, h⟩ else 0
+        if h : j ∈ s then Sigma.ι (fun k : {j : ι // j ∈ s} => F k.val) ⟨j, h⟩ else 0
       hom_inv_id := ?_
       inv_hom_id := ?_ }
   · apply Sigma.hom_ext
     intro j
     simp only [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.comp_id]
-    rw [dite_eq_left j.2]
+    rw [dite_eq_left j.property]
   · apply Sigma.hom_ext
     intro j
     simp only [Sigma.ι_comp_desc_assoc, Category.comp_id]
@@ -159,7 +159,7 @@ private lemma finitePresentation_coproduct_of_isZero (F : ι → ModuleCat.{u} B
     (hs : ∀ j, j ∉ s → IsZero (F j)) :
     Module.FinitePresentation B (∐ F : ModuleCat.{u} B) := by
   classical
-  let G : {j : ι // j ∈ s} → ModuleCat.{u} B := fun j => F j.1
+  let G : {j : ι // j ∈ s} → ModuleCat.{u} B := fun j => F j.val
   have hG : Module.FinitePresentation B (∐ G : ModuleCat.{u} B) := by
     have : Module.FinitePresentation B (∀ j : {j : ι // j ∈ s}, (G j : Type u)) :=
       Module.FinitePresentation.pi _
@@ -184,24 +184,24 @@ private lemma tensorLeftLarge_finitePresentation {B : Type u} [CommRing B]
   let _ := ModuleCat.liftedModuleMonoidalStruct.{u, u} (R := B)
   let _ := ModuleCat.liftedModuleMonoidal.{u, u} (R := B)
   let F : {pq : ℤ × ℤ // pq.1 + pq.2 = i} → ModuleCat.{u} B :=
-    fun pq => E.X pq.1.1 ⊗ X.X pq.1.2
-  have hF : ∀ j, Module.FinitePresentation B (F j) := fun j => hEX j.1.1 j.1.2
+    fun pq => E.X pq.val.1 ⊗ X.X pq.val.2
+  have hF : ∀ j, Module.FinitePresentation B (F j) := fun j => hEX j.val.1 j.val.2
   change Module.FinitePresentation B (∐ F : ModuleCat.{u} B)
   let s : Finset {pq : ℤ × ℤ // pq.1 + pq.2 = i} :=
     (Finset.Icc (i - b) a).map
-      ⟨fun p => ⟨(p, i - p), by omega⟩, fun p q h => by exact congrArg (fun z => z.1.1) h⟩
+      ⟨fun p => ⟨(p, i - p), by omega⟩, fun p q h => by exact congrArg (fun z => z.val.1) h⟩
   apply finitePresentation_coproduct_of_isZero F s
   intro j hj
-  have hj' : ¬(i - b ≤ j.1.1 ∧ j.1.1 ≤ a) := by
+  have hj' : ¬(i - b ≤ j.val.1 ∧ j.val.1 ≤ a) := by
     intro h
     apply hj
     apply Finset.mem_map.mpr
-    refine ⟨j.1.1, Finset.mem_Icc.mpr h, ?_⟩
+    refine ⟨j.val.1, Finset.mem_Icc.mpr h, ?_⟩
     apply Subtype.ext
-    exact Prod.ext rfl (show i - j.1.1 = j.1.2 from by have := j.2; omega)
-  by_cases hp : a < j.1.1
+    exact Prod.ext rfl (show i - j.val.1 = j.val.2 from by have := j.property; omega)
+  by_cases hp : a < j.val.1
   · exact (tensorRight _).map_isZero (E.isZero_of_isStrictlyLE a _ hp)
-  · exact (tensorLeft _).map_isZero (X.isZero_of_isStrictlyLE b _ (by have := j.2; omega))
+  · exact (tensorLeft _).map_isZero (X.isZero_of_isStrictlyLE b _ (by have := j.property; omega))
 
 /-! ### Transitivity -/
 

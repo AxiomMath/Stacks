@@ -101,7 +101,7 @@ theorem eq_of_comp_pointBlowUpToBase_eq {A Z : Scheme.{u}} [IsIntegral Z] {a : A
     exact hy this
   let V : Z.Opens := (g₁ ≫ b) ⁻¹ᵁ Vc
   have hVne : (V : Set Z).Nonempty := ⟨genericPoint Z, hmemVc _ hgen⟩
-  have hVd : Dense (V : Set Z) := V.2.dense hVne
+  have hVd : Dense (V : Set Z) := V.is_open'.dense hVne
   have := AlgebraicGeometry.Opens.isDominant_ι hVd
   have : IsSeparated b := Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
   refine ext_of_isDominant_of_isSeparated b h V.ι ?_
@@ -111,7 +111,7 @@ theorem eq_of_comp_pointBlowUpToBase_eq {A Z : Scheme.{u}} [IsIntegral Z] {a : A
     rintro _ ⟨v, rfl⟩
     rw [Scheme.Opens.range_ι]
     change b (g (V.ι v)) ∈ Vc
-    have hv : (g₁ ≫ b) (V.ι v) ∈ Vc := v.2
+    have hv : (g₁ ≫ b) (V.ι v) ∈ Vc := v.property
     rw [← hg] at hv
     simpa using hv
   let h₁ := IsOpenImmersion.lift (b ⁻¹ᵁ Vc).ι (V.ι ≫ g₁) (hrange g₁ rfl)
@@ -304,7 +304,7 @@ theorem eq_maximalIdeal_of_map_eq_maximalIdeal {B O : Type*} [CommRing B] [IsDom
 /-- If `f` restricts to an isomorphism over `U`, its stalk maps at points over `U` are
 isomorphisms. -/
 private theorem isIso_stalkMap_of_isIso_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
-    [IsIso (f ∣_ U)] (x : f ⁻¹ᵁ U) : IsIso (f.stalkMap x.1) :=
+    [IsIso (f ∣_ U)] (x : f ⁻¹ᵁ U) : IsIso (f.stalkMap x.val) :=
   (MorphismProperty.isomorphisms CommRingCat).arrow_mk_iso_iff
     (morphismRestrictStalkMap f U x) |>.mp
     ((AlgebraicGeometry.isIso_iff_isIso_stalkMap (f ∣_ U)).mp ‹_› |>.2 x)
@@ -545,21 +545,22 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
         exact hxw'
       have hisoU : IsIso (π ∣_ Uw) := isIso_blowUp_restrict_compl_support Mw
       obtain ⟨z, hz⟩ := (Scheme.homeoOfIso (asIso (π ∣_ Uw))).surjective ⟨x, hxU⟩
-      have hπz : π z.1 = x :=
+      have hπz : π z.val = x :=
         (morphismRestrict_base_coe π Uw z).symm.trans (congrArg Subtype.val hz)
-      have hst : IsIso (π.stalkMap z.1) := isIso_stalkMap_of_isIso_restrict π Uw z
+      have hst : IsIso (π.stalkMap z.val) := isIso_stalkMap_of_isIso_restrict π Uw z
       obtain ⟨g', hg', hgs⟩ :=
-        AlgebraicGeometry.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor _ hIZcart z.1
+        AlgebraicGeometry.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor _ hIZcart
+          z.val
       rw [AlgebraicGeometry.stalk_comap] at hgs
       rw [← hπz]
-      let eR := (asIso (π.stalkMap z.1)).commRingCatIsoToRingEquiv
+      let eR := (asIso (π.stalkMap z.val)).commRingCatIsoToRingEquiv
       refine ⟨eR.symm g', mem_nonZeroDivisors_of_ne_zero fun h0 => hg'.ne_zero ?_, ?_⟩
       · have := congrArg eR h0
         simpa using this
-      · have hbij : Function.Bijective (π.stalkMap z.1).hom := eR.bijective
-        calc AlgebraicGeometry.IdealSheafData.stalk IW (π z.1)
-            = ((AlgebraicGeometry.IdealSheafData.stalk IW (π z.1)).map
-                (π.stalkMap z.1).hom).comap (π.stalkMap z.1).hom :=
+      · have hbij : Function.Bijective (π.stalkMap z.val).hom := eR.bijective
+        calc AlgebraicGeometry.IdealSheafData.stalk IW (π z.val)
+            = ((AlgebraicGeometry.IdealSheafData.stalk IW (π z.val)).map
+                (π.stalkMap z.val).hom).comap (π.stalkMap z.val).hom :=
               (Ideal.comap_map_of_bijective _ hbij).symm
           _ = (Ideal.span {g'}).comap (eR : _ →+* _) := by rw [hgs]; rfl
           _ = (Ideal.span {g'}).map (eR.symm : _ →+* _) := (Ideal.map_symm eR).symm
@@ -687,7 +688,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_not_mem_isomorphismLocus {A B : Sche
   have : IsProper (pointBlowUp ha ↘ A) := (inferInstance : IsProper (pointBlowUpToBase ha))
   have hgen : g (genericPoint B) = genericPoint A := hbg.genericPoint_eq
   have hdense : Dense ((g ⁻¹ᵁ Vc : B.Opens) : Set B) := by
-    refine (g ⁻¹ᵁ Vc : B.Opens).2.dense ⟨genericPoint B, ?_⟩
+    refine (g ⁻¹ᵁ Vc : B.Opens).is_open'.dense ⟨genericPoint B, ?_⟩
     change g (genericPoint B) ∈ Vc
     rw [hgen]
     exact genericPoint_notMem_supportSet _ hMbot
@@ -696,7 +697,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_not_mem_isomorphismLocus {A B : Sche
       dense_domain := hdense
       hom := (g ∣_ Vc) ≫ (asIso (pointBlowUpToBase ha ∣_ Vc)).inv ≫
         (pointBlowUpToBase ha ⁻¹ᵁ Vc).ι }
-  have : fpm.IsOver A := by
+  have : fpm.IsOver (B ↘ A) (pointBlowUp ha ↘ A) := by
     refine ⟨?_⟩
     change ((g ∣_ Vc) ≫ (asIso (pointBlowUpToBase ha ∣_ Vc)).inv ≫
       (pointBlowUpToBase ha ⁻¹ᵁ Vc).ι) ≫ pointBlowUpToBase ha = (g ⁻¹ᵁ Vc).ι ≫ g
@@ -920,7 +921,7 @@ theorem birationalOver_iff_exists_factorsAsPointBlowups_of_isIntegralRegularSurf
     AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hX.isRegular x
   set pIso := hbirational.partialIso (X ↘ S) (Y ↘ S)
   have hover := hbirational.partialIso_isOver (X ↘ S) (Y ↘ S)
-  have hpmOver : pIso.toPartialMap.IsOver S := by
+  have hpmOver : pIso.toPartialMap.IsOver (X ↘ S) (Y ↘ S) := by
     refine ⟨?_⟩
     change (pIso.iso.hom ≫ pIso.target.ι) ≫ (Y ↘ S) = pIso.source.ι ≫ (X ↘ S)
     rw [Category.assoc]

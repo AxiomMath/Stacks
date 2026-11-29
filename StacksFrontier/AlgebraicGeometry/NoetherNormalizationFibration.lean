@@ -123,7 +123,7 @@ theorem exists_eval₂RingHom_isIntegral (k : Type*) [Field k] (S : Type*) [Comm
     · by_cases hj : (j : ℕ) < d
       · simp [θ, hj, a]
       · have hjd : (j : ℕ) = d := by omega
-        have hdr : d < r := hjd ▸ j.2
+        have hdr : d < r := hjd ▸ j.isLt
         have hj' : j = ⟨d, hdr⟩ := Fin.ext hjd
         subst hj'
         simp [θ, b, hdr]
@@ -153,15 +153,15 @@ theorem exists_dense_isOpenImmersion_fiber_le_one {k : Type u} [Field k] {X : Sc
   have : Finite (irreducibleComponents X) :=
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
   obtain ⟨V, hV, hdense⟩ : ∃ V : X.Opens, IsAffineOpen V ∧ Dense (V : Set X) := by
-    let η : irreducibleComponents X → X := fun Z => Z.2.1.genericPoint
-    have hη (Z : irreducibleComponents X) : IsGenericPoint (η Z) Z.1 :=
-      Z.2.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ Z.2)
+    let η : irreducibleComponents X → X := fun Z => Z.property.1.genericPoint
+    have hη (Z : irreducibleComponents X) : IsGenericPoint (η Z) Z.val :=
+      Z.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ Z.property)
     obtain ⟨V, hV, hηV⟩ := exists_affine_open_containing_generic_points
-      (fun Z : irreducibleComponents X => Z.1) (fun Z => Z.2) Subtype.val_injective η hη
+      (fun Z : irreducibleComponents X => Z.val) (fun Z => Z.property) Subtype.val_injective η hη
     refine ⟨V, hV, fun x => ?_⟩
     let Z : irreducibleComponents X :=
       ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
-    have hZ : Z.1 ⊆ closure (V : Set X) := by
+    have hZ : Z.val ⊆ closure (V : Set X) := by
       rw [← (hη Z).def]
       exact closure_mono (Set.singleton_subset_iff.mpr (hηV Z))
     exact hZ mem_irreducibleComponent

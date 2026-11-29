@@ -51,8 +51,6 @@ attribute [local instance] Space.pointTopology
 
 variable (c : ContractionSituation B S hS)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `HasPullbacks` search on fppf sheaves times out at the default
 /-- Pullbacks of fppf sheaves (instance search times out without this shortcut). -/
 local instance hasPullbacks_fppfSheaf_ContractionFormalObjectCompatibility :
     HasPullbacks (FormalSpace.FppfSheaf B S hS) := inferInstance

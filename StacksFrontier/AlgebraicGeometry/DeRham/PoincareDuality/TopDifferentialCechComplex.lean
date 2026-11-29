@@ -89,9 +89,9 @@ def alternatingCechModulePush :
     rintro p q (rfl : p + 1 = q)
     rw [alternatingCechModuleComplex_d, alternatingCechModuleComplex_d]
     refine ModuleCat.hom_ext (LinearMap.ext fun s => Subtype.ext ?_)
-    change CechCochains.cechD U G.presheaf p (Stacks.Cohomology.CechOne.push U ψ p s.1) =
-      Stacks.Cohomology.CechOne.push U ψ (p + 1) (CechCochains.cechD U F.presheaf p s.1)
-    exact (Stacks.Cohomology.CechOne.push_cechD U ψ p s.1).symm
+    change CechCochains.cechD U G.presheaf p (Stacks.Cohomology.CechOne.push U ψ p s.val) =
+      Stacks.Cohomology.CechOne.push U ψ (p + 1) (CechCochains.cechD U F.presheaf p s.val)
+    exact (Stacks.Cohomology.CechOne.push_cechD U ψ p s.val).symm
 
 /-- The push commutes with the inclusion of the alternating complex. -/
 theorem alternatingCechModulePush_inclusion :

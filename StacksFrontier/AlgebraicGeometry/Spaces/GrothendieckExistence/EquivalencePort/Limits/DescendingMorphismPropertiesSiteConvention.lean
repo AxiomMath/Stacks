@@ -132,8 +132,6 @@ section SituationChartData
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_descendingMorphismPropertiesSiteConvention :
@@ -646,8 +644,6 @@ private theorem exists_isSurjective_mapAt_of_limitBridges
     exact exists_surjective_baseChange_of_surjective_limitBaseChange C.diagram C.cone
       C.isLimit_cone j₀ X₀ Y₀ f₀
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the statement takes pullbacks of presheaves and modules on the big fppf site
 /-- **Stacks 08K0**, flatness of a module. In the situation of Stacks 084W, let `F₀` be a
 quasi-coherent `𝒪_{X₀}`-module, with pullbacks `F_i` to `X_i` and `F` to `X`. If `F` is flat over
 `Y`, `F₀` is of finite presentation and `f₀` is locally of finite presentation, then `F_i` is

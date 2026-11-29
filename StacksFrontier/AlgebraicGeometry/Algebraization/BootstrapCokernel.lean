@@ -104,7 +104,7 @@ theorem cokernelToPi_comp_cokernelOfPi :
     cokernelToPi (M := M) f j ∘ₗ cokernelOfPi f j = f j • LinearMap.id := by
   refine LinearMap.ext fun z => funext fun i => ?_
   simp [cokernelToPi, cokernelOfPi, piExtendAt_apply_self (A := A),
-    piExtendAt_apply_ne (A := A) j z i.2]
+    piExtendAt_apply_ne (A := A) j z i.property]
 
 /-- `cokernelOfPi ∘ cokernelToPi` is multiplication by `f_j`. -/
 theorem cokernelOfPi_comp_cokernelToPi :

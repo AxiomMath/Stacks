@@ -140,7 +140,6 @@ end Module.Basis
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {Y : Scheme.{u}} (ℰ : Y.Modules) (φ : ℰ ⟶ SheafOfModules.unit Y.ringCatSheaf)
 

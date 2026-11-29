@@ -143,7 +143,7 @@ theorem range_chartIncl :
       have h2 := congrArg (fun φ => φ w) (rp.chart_isPullback V hV).w
       simp only [Scheme.Hom.comp_apply] at h1 h2
       rw [← h1, ← hwy, h2]
-      exact (projInclusionToOpen A V hV w).2
+      exact (projInclusionToOpen A V hV w).property
     let y₀ : (P.toBase ⁻¹ᵁ V).toScheme := ⟨y, hyV⟩
     let y' := (P.pieceIso V hV).hom y₀
     have hy' : P.affineDatumInclusion ⟨V, hV⟩ y' = y :=
@@ -186,7 +186,7 @@ theorem coveringOpen_eq_top_of_chartsAreImmersions (h : ChartsAreImmersions P) :
   refine eq_top_iff.mpr fun x _ => ?_
   obtain ⟨V, hV, g, hg, x', hx', -⟩ := h x
   have h1 : (chartOpen P hg).ι x' ∈ (P.affineDatum V).coveringOpen :=
-    (P.affineDatum V).nonvanishingOpenAt_le_coveringOpen_of_pos hg one_pos x'.2
+    (P.affineDatum V).nonvanishingOpenAt_le_coveringOpen_of_pos hg one_pos x'.property
   have h2 : x ∈ (f ⁻¹ᵁ V).ι ''ᵁ (P.affineDatum V).coveringOpen := ⟨_, h1, hx'⟩
   rw [P.image_coveringOpen_affineDatum V, ← P.coveringOpen_inf_preimage_eq hV] at h2
   exact h2.1

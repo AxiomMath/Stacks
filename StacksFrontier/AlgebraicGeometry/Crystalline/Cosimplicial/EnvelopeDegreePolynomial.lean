@@ -81,6 +81,13 @@ No tag attribute is placed: this is the form of [Stacks, Tag 07L2] the proof of
 * [Stacks Project, Tag 07H6](https://stacks.math.columbia.edu/tag/07H6)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 universe u v w
@@ -347,8 +354,8 @@ coprojection `Crystalline.envelopePolynomialCoprojection` and the codiagonal
 public def envelopeZeroPolynomialEquiv (W : Type w) :
     setIndexedDividedPowerPolynomialAlgebra (polynomialDividedPowerEnvelope s f).object W ≃+*
       setIndexedDividedPowerPolynomialAlgebra (tensorPowerEnvelope s f 0).object W :=
-  setIndexedDividedPowerPolynomialBaseChangeEquiv W (envelopePolynomialCoprojection s f 0 0).1
-    (envelopeCodiagonal s f 0).1 (envelopeCodiagonal_comp_coprojection s f 0 0)
+  setIndexedDividedPowerPolynomialBaseChangeEquiv W (envelopePolynomialCoprojection s f 0 0).val
+    (envelopeCodiagonal s f 0).val (envelopeCodiagonal_comp_coprojection s f 0 0)
     (envelopePolynomialCoprojection_comp_envelopeCodiagonal_zero s f)
 
 /-- **The cosimplicial degree `b` of the cosimplicial envelope is the divided power polynomial
@@ -382,7 +389,7 @@ public theorem envelopeDegreePolynomialEquiv_isDPMorphism (b : ℕ) :
     (setIndexedDividedPowerPolynomialDividedPowers (tensorPowerEnvelope s f 0).object
       (ι × Fin b))
     (setIndexedDividedPowerPolynomialBaseChange (ι × Fin b)
-      (envelopePolynomialCoprojection s f 0 0).1).isDPMorphism
+      (envelopePolynomialCoprojection s f 0 0).val).isDPMorphism
     (tensorEnvelopeDPEquiv_isDPMorphism s f b)
 
 /-- **The inverse of the identification of the degree `b` is a divided power morphism.** -/
@@ -395,7 +402,7 @@ public theorem envelopeDegreePolynomialEquiv_symm_isDPMorphism (b : ℕ) :
   DividedPowers.IsDPMorphism.comp ((envelopeDPAlgebra s f).dividedPowers b)
     (tensorEnvelopeDPEquiv_symm_isDPMorphism s f b)
     (setIndexedDividedPowerPolynomialBaseChange (ι × Fin b)
-      (envelopeCodiagonal s f 0).1).isDPMorphism
+      (envelopeCodiagonal s f 0).val).isDPMorphism
 
 /-- **The identification of the degree `b` commutes with the structure maps from `A`.** -/
 public theorem envelopeDegreePolynomialEquiv_algebraMap (b : ℕ) (a : s.A) :
@@ -404,14 +411,14 @@ public theorem envelopeDegreePolynomialEquiv_algebraMap (b : ℕ) (a : s.A) :
         (setIndexedDividedPowerPolynomialAlgebra (tensorPowerEnvelope s f 0).object
           (ι × Fin b)) a := by
   change setIndexedDividedPowerPolynomialBaseChange (ι × Fin b)
-      (envelopePolynomialCoprojection s f 0 0).1
+      (envelopePolynomialCoprojection s f 0 0).val
       (tensorEnvelopeDPEquiv s f b ((polynomialDividedPowerEnvelope s
         (tensorPowerPresentation s f b)).structureMap.toRingHom a)) = _
   rw [tensorEnvelopeDPEquiv_structureMap, setIndexedDividedPowerPolynomialBaseChange_algebraMap,
     IsScalarTower.algebraMap_apply s.A (tensorPowerEnvelope s f 0).object
       (setIndexedDividedPowerPolynomialAlgebra (tensorPowerEnvelope s f 0).object (ι × Fin b))]
   exact congrArg _ (congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q.toRingHom a)
-    (envelopePolynomialCoprojection s f 0 0).2)
+    (envelopePolynomialCoprojection s f 0 0).property)
 
 /-- **The identification of the degree `b` as an isomorphism of `A`-algebras.** -/
 public def envelopeDegreePolynomialAlgEquiv (b : ℕ) :
@@ -437,18 +444,19 @@ power morphisms out of the envelope of `J(0)`, and on the polynomial algebra the
 `σ_b` places every variable in the factor `0`. -/
 private theorem tensorEnvelopeDPEquiv_reindex_const (b : ℕ)
     (x : (tensorPowerEnvelope s f 0).object) :
-    tensorEnvelopeDPEquiv s f b ((envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).1 x) =
+    tensorEnvelopeDPEquiv s f b ((envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).val x) =
       algebraMap (polynomialDividedPowerEnvelope s f).object
         (setIndexedDividedPowerPolynomialAlgebra (polynomialDividedPowerEnvelope s f).object
           (ι × Fin b))
-        ((envelopeCodiagonal s f 0).1 x) := by
+        ((envelopeCodiagonal s f 0).val x) := by
   have hpoly : ∀ y : MvPolynomial (Fin 1 × ι) s.A,
-      tensorEnvelopeDPEquiv s f b ((envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).1
+      tensorEnvelopeDPEquiv s f b ((envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).val
           ((tensorPowerEnvelope s f 0).algebraMap.toRingHom y)) =
         algebraMap (polynomialDividedPowerEnvelope s f).object
           (setIndexedDividedPowerPolynomialAlgebra (polynomialDividedPowerEnvelope s f).object
             (ι × Fin b))
-          ((envelopeCodiagonal s f 0).1 ((tensorPowerEnvelope s f 0).algebraMap.toRingHom y)) := by
+          ((envelopeCodiagonal s f 0).val
+              ((tensorPowerEnvelope s f 0).algebraMap.toRingHom y)) := by
     intro y
     have hr : MvPolynomial.rename (simplexVariableMap (ι := ι)
         (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)) y =
@@ -461,9 +469,9 @@ private theorem tensorEnvelopeDPEquiv_reindex_const (b : ℕ)
     (setIndexedDividedPowerPolynomialDividedPowerRing (polynomialDividedPowerEnvelope s f).object
       (ι × Fin b))
     ((DividedPowers.DPMorphism.mk' (tensorEnvelopeDPEquiv_isDPMorphism s f b)).comp
-      (envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).1)
+      (envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).val)
     ((setIndexedDividedPowerPolynomialCoefficientDPMorphism
-      (polynomialDividedPowerEnvelope s f).object (ι × Fin b)).comp (envelopeCodiagonal s f 0).1)
+      (polynomialDividedPowerEnvelope s f).object (ι × Fin b)).comp (envelopeCodiagonal s f 0).val)
     hpoly
   exact congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q x) h
 
@@ -479,9 +487,9 @@ public theorem envelopeDegreePolynomialEquiv_map_const (b : ℕ)
         (setIndexedDividedPowerPolynomialAlgebra (tensorPowerEnvelope s f 0).object (ι × Fin b))
         x := by
   change setIndexedDividedPowerPolynomialBaseChange (ι × Fin b)
-      (envelopePolynomialCoprojection s f 0 0).1
+      (envelopePolynomialCoprojection s f 0 0).val
       (tensorEnvelopeDPEquiv s f b
-        ((envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).1 x)) = _
+        ((envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋b⦌ 0)).val x)) = _
   exact (congrArg _ (tensorEnvelopeDPEquiv_reindex_const s f b x)).trans
     ((setIndexedDividedPowerPolynomialBaseChange_algebraMap _ _ _).trans
       (congrArg _ (envelopePolynomialCoprojection_comp_envelopeCodiagonal_zero s f x)))
@@ -494,7 +502,7 @@ public theorem envelopeDegreePolynomialEquiv_coprojectionDifference (b : ℕ) (q
         ((tensorPowerEnvelope s f b).algebraMap.toRingHom (coprojectionDifference s b q)) =
       dividedPowerPolynomialVariable (tensorPowerEnvelope s f 0).object q := by
   change setIndexedDividedPowerPolynomialBaseChange (ι × Fin b)
-      (envelopePolynomialCoprojection s f 0 0).1
+      (envelopePolynomialCoprojection s f 0 0).val
       (tensorEnvelopeDPEquiv s f b ((polynomialDividedPowerEnvelope s
         (tensorPowerPresentation s f b)).algebraMap.toRingHom (coprojectionDifference s b q))) = _
   rw [tensorEnvelopeDPEquiv_coprojectionDifference,

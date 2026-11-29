@@ -156,7 +156,7 @@ theorem mem_smul_top_of_flat_quotient_cokernel {A : Type u} [CommRing A] {J I : 
       obtain ⟨a, ha, rfl⟩ :=
         (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hb
       obtain ⟨z, hz⟩ :=
-        (hexq (y' : M ⧸ (J • ⊤ : Submodule A M))).mp (LinearMap.mem_ker.mp y'.2)
+        (hexq (y' : M ⧸ (J • ⊤ : Submodule A M))).mp (LinearMap.mem_ker.mp y'.property)
       obtain ⟨p₁, rfl⟩ := Submodule.Quotient.mk_surjective _ z
       refine ⟨a • p₁, Submodule.smul_mem_smul ha Submodule.mem_top, ?_⟩
       rw [Submodule.coe_smul, ← hz, Submodule.Quotient.mk_smul, map_smul,

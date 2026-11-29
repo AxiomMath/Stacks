@@ -66,6 +66,16 @@ power envelope `D`; and a quasi-coherent module on `CRIS(X/S)` has no higher coh
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -125,18 +135,18 @@ variable {A : DividedPowerRing.{u}} {B : Type u} [CommRing B] {f : A →+* B} {J
 `(B, J)` over `A`, by the universal property of the envelope. -/
 def envLift : DividedPowers.DPMorphism D.object.dividedPowers C.dividedPowers :=
   ((D.homEquiv C a).symm ⟨IdealPair.Hom.ofRingHom φ hφ,
-    IdealPair.Hom.ext_toRingHom _ _ hφa⟩).1
+    IdealPair.Hom.ext_toRingHom _ _ hφa⟩).val
 
 /-- `envLift` is a morphism over `A`. -/
 theorem envLift_comp_structureMap : (envLift D C a φ hφ hφa).comp D.structureMap = a :=
-  ((D.homEquiv C a).symm _).2
+  ((D.homEquiv C a).symm _).property
 
 /-- `envLift` restricts along `B → D` to the given ring map. -/
 theorem envLift_comp_algebraMap :
     (envLift D C a φ hφ hφa).toRingHom.comp D.algebraMap.toRingHom = φ := by
   have h := D.homEquiv_apply C a ((D.homEquiv C a).symm ⟨IdealPair.Hom.ofRingHom φ hφ,
     IdealPair.Hom.ext_toRingHom _ _ hφa⟩)
-  have h2 := congrArg (fun x ↦ (x.1 : IdealPair.Hom J C.ideal).toRingHom)
+  have h2 := congrArg (fun x ↦ (x.val : IdealPair.Hom J C.ideal).toRingHom)
     ((D.homEquiv C a).apply_symm_apply ⟨IdealPair.Hom.ofRingHom φ hφ,
       IdealPair.Hom.ext_toRingHom _ _ hφa⟩)
   exact (congrArg IdealPair.Hom.toRingHom h).symm.trans h2

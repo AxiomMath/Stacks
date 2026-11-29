@@ -82,7 +82,7 @@ only under the additional hypothesis `u.IsMorphismOfSites Y.J X.J`, in which cas
 `RingedToposSiteHom.toToposHom` gives the underlying morphism of topoi (Stacks 00XC). The
 notion of Stacks 01D3 itself is `AlgebraicGeometry.RingedToposHom`. This is the generality in
 which Mathlib's pullback of sheaves of modules, used for Stacks 03D6, is available. -/
-structure RingedToposSiteHom (X : RingedTopos.{v, u, w}) (Y : RingedTopos.{v', u', w}) where
+structure RingedToposSiteHom (X : RingedSite.{u, v, w}) (Y : RingedSite.{u', v', w}) where
   /-- The continuous functor between the underlying sites, in the opposite direction. -/
   u : Y.C ⥤ X.C
   /-- The functor `u` is continuous, so that it induces a pushforward on sheaves. -/
@@ -94,8 +94,8 @@ attribute [instance] RingedToposSiteHom.isContinuous
 
 namespace RingedToposSiteHom
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w}}
-  {Z : RingedTopos.{v'', u'', w}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+  {Z : RingedSite.{u'', v'', w}}
 
 /-- Composition of site-level morphisms of ringed topoi, following the rule of Stacks 01D3 (3):
 the underlying continuous functors compose, and the structure map is
@@ -152,7 +152,7 @@ end
 
 section Pullback
 
-variable {X Y : RingedTopos.{w, w, w}}
+variable {X Y : RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}]

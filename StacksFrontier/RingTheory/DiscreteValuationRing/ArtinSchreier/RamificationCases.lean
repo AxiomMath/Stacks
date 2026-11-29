@@ -253,7 +253,7 @@ private theorem purely_inseparable_of_prime_power_root
   let f : F[X] := X ^ p - C a
   have hf : Irreducible f := by
     dsimp [f]
-    exact X_pow_sub_C_irreducible_of_prime hp (by
+    exact irreducible_X_pow_sub_C_of_prime hp (by
       intro b hb
       exact ha ⟨b, hb.symm⟩)
   have hroot : Polynomial.aeval x f = 0 := by
@@ -475,7 +475,8 @@ private theorem residually_inseparable_of_divisible_pole
     let : m'.LiesOver mA := ho'
     have hr' := purely_inseparable_residue_of_scaled_artin_schreier
       A K L p hp k hk π a hπ z hz ha hle m' hm'
-    exact (hp.ne_one (hr'.1.symm.trans (by simpa using hf'))).elim
+    exact (hp.ne_one (hr'.1.symm.trans
+      (by simpa [Ideal.inertiaDeg_eq_of_isMaximal mA] using hf'))).elim
   · exact hrescase
 
 /-- A polynomial with coefficients of valuation at most one, evaluated at an element of

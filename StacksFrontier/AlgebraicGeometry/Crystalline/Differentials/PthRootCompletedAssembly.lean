@@ -32,6 +32,13 @@ is a map of complexes, `ê ∘ ĉ = p`, `ĥ ∘ ĉ = 0`, `ĥ d = p - ĉ ê` in d
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open DividedPowers Stacks.DeRham.DifferentialDescent

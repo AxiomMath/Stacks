@@ -114,8 +114,6 @@ variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
 
 variable {U U' U'' : BigFppfOver 𝒞 S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` instance search on presheaves over the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_TrivialTorsorRightTranslation :

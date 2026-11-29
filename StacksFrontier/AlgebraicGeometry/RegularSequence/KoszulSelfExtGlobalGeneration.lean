@@ -146,7 +146,7 @@ theorem mem_of_mem_presheafRangeSubmodule_overFunctor_ι (W : (Over U)ᵒᵖ)
       ((_root_.SheafOfModules.overFunctor.{u} (structureSheafRing X) U).map J.ι).val).obj W) :
     x ∈ J.obj (op W.unop.left) := by
   obtain ⟨m, rfl⟩ := hx
-  exact m.2
+  exact m.property
 
 /-- **The restrictions of `f₁, …, f_r` to a slice object are sections of `𝓘` there.**  Each `fᵢ`
 is a section of `𝓘` over `U` — that is the generation hypothesis read at `U` itself — and a sheaf

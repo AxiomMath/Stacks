@@ -140,11 +140,11 @@ theorem isLocalizedModule_toGenericStalkₗ [IsIntegral X] (F : X.Modules) [F.Is
     refine mem_nonZeroDivisors_iff_ne_zero.mpr fun h0 => ?_
     exact (mem_nonZeroDivisors_iff_ne_zero.mp ht) (hinj (by rw [h0, map_zero]))
   have hmul : ∀ z : nonZeroDivisors (X.presheaf.stalk x), ∃ m : X.presheaf.stalk x,
-      m * z.1 ∈ Algebra.algebraMapSubmonoid (X.presheaf.stalk x) (nonZeroDivisors Γ(X, U)) := by
+      m * z.val ∈ Algebra.algebraMapSubmonoid (X.presheaf.stalk x) (nonZeroDivisors Γ(X, U)) := by
     intro z
-    obtain ⟨⟨b, s⟩, hbs⟩ := IsLocalization.surj p.primeCompl z.1
-    refine ⟨algebraMap Γ(X, U) (X.presheaf.stalk x) s.1, ?_⟩
-    have hb : b ≠ 0 := fun hb0 => mem_nonZeroDivisors_iff_ne_zero.mp z.2
+    obtain ⟨⟨b, s⟩, hbs⟩ := IsLocalization.surj p.primeCompl z.val
+    refine ⟨algebraMap Γ(X, U) (X.presheaf.stalk x) s.val, ?_⟩
+    have hb : b ≠ 0 := fun hb0 => mem_nonZeroDivisors_iff_ne_zero.mp z.property
       ((IsLocalization.map_units (M := p.primeCompl) (X.presheaf.stalk x) s).mul_right_eq_zero.mp
         (by rw [mul_comm, hbs, hb0, map_zero]))
     exact ⟨b, mem_nonZeroDivisors_iff_ne_zero.mpr hb, by rw [← hbs, mul_comm]⟩

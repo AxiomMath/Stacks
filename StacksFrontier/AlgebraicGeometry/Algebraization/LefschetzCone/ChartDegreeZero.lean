@@ -79,7 +79,7 @@ theorem idealPowerMultiple_obj_consecutiveChart (N : GradedModuleCat.{u, u, u} (
   rw [show (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
       (restrictedTilde L hL N)).obj (op ch.nv) =
       (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
-        (restrictedTilde L hL N)).toSubmodule.obj (op (ch.affineOpen hL).1) from rfl,
+        (restrictedTilde L hL N)).toSubmodule.obj (op (ch.affineOpen hL).val) from rfl,
     Stacks.Algebraization.idealPowerMultiple_toSubmodule_obj_affine,
     zeroScheme_ideal_consecutiveChart L hL s ch, Ideal.span_singleton_pow, map_pow]
 

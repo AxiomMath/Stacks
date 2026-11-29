@@ -314,10 +314,10 @@ theorem limitPreserving_homFunctor_of_charts
         a)).homFunctor (modulePushforwardCoherence B S hS))) :
     LimitPreserving.{u, u + 1, u, u} s.testSchemeFunctor
       (s.homFunctor (modulePushforwardCoherence B S hS)) := by
-  have hcovU : IsFppfCovering B S hS (fun _ : PUnit.{1} ↦ U.1) fun _ ↦ a.hom :=
+  have hcovU : IsFppfCovering B S hS (fun _ : PUnit.{1} ↦ U.obj) fun _ ↦ a.hom :=
     isFppfCovering_singleton.{u, 0} B S hS a ha' (isFlat_of_isEtale B S hS ha)
       (isLocallyOfFinitePresentation_of_isEtale B S hS ha)
-  have hcovV : ∀ i j : PUnit.{1}, IsFppfCovering B S hS (fun _ : PUnit.{1} ↦ V.1)
+  have hcovV : ∀ i j : PUnit.{1}, IsFppfCovering B S hS (fun _ : PUnit.{1} ↦ V.obj)
       fun _ ↦ b.hom := fun _ _ ↦
     isFppfCovering_singleton.{u, 0} B S hS b hb' (isFlat_of_isEtale B S hS hb)
       (isLocallyOfFinitePresentation_of_isEtale B S hS hb)

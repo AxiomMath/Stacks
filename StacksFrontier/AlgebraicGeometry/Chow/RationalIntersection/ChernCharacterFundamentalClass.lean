@@ -250,7 +250,7 @@ theorem powerSumKHom_eulerCharComplex {E : CochainComplex X.Modules ℤ}
     (p : ℕ) :
     powerSumKHom C sX p (eulerCharComplex X E) = powerSumComplex C sX hP p := by
   obtain ⟨a, ha⟩ := (CochainComplex.plus_iff X.Modules E).mp hE.1.1
-  obtain ⟨b, hb⟩ := (CochainComplex.minus_iff E).mp hE.1.2
+  obtain ⟨b, hb⟩ := (CochainComplex.minus_iff _ E).mp hE.1.2
   rw [eulerCharComplex_eq_sum X E a b ha hb, map_sum,
     powerSumComplex_eq_sum_Icc C sX hP a b
       (fun n hn => hn.elim (E.isZero_of_isStrictlyGE a n ·) (E.isZero_of_isStrictlyLE b n ·)) p]

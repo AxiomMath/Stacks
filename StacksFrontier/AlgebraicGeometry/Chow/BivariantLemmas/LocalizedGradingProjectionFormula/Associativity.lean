@@ -487,23 +487,26 @@ theorem localizedBivariantGradingMul_assoc (p q s r₁ r₂ r : ℕ) (h₁ : p +
         (localizedBivariantGradingMul C G sX f hRG hgysP hgys hgysc q s r₂ b c) := by
   refine Prod.ext (funext fun n ↦ ?_) (funext fun n ↦ ?_)
   · rw [localizedBivariantGradingMul_fst_left C G sX f hRG hgysP hgys hgysc p q s r₁ r h₁ a b c
-      n.1 n.2, localizedBivariantGradingMul_fst_right C G sX f hRG hgysP hgys hgysc p q s r₂ r h₃
-      a b c n.1 n.2]
-    refine Eq.trans ?_ (sum_Icc_diag_flip n.1 fun m j ↦
-      localizedGradingMulAssocAmbientTerm C G sX f hRG hgysP hgys hgysc p q s a b c n.1 m j
-        (n.1 - m - j) (by ring))
+      n.val n.property,
+          localizedBivariantGradingMul_fst_right C G sX f hRG hgysP hgys hgysc p q s r₂ r h₃
+      a b c n.val n.property]
+    refine Eq.trans ?_ (sum_Icc_diag_flip n.val fun m j ↦
+      localizedGradingMulAssocAmbientTerm C G sX f hRG hgysP hgys hgysc p q s a b c n.val m j
+        (n.val - m - j) (by ring))
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun m _ ↦
-      localizedGradingMulAssocAmbientTerm_congr C G sX f hRG hgysP hgys hgysc p q s a b c n.1 m
-        (i - m) (n.1 - i) (n.1 - m - (i - m)) (by ring) _ _
+      localizedGradingMulAssocAmbientTerm_congr C G sX f hRG hgysP hgys hgysc p q s a b c n.val m
+        (i - m) (n.val - i) (n.val - m - (i - m)) (by ring) _ _
   · rw [localizedBivariantGradingMul_snd_left C G sX f hRG hgysP hgys hgysc p q s r₁ r h₁ h₂ a b c
-      n.1 n.2, localizedBivariantGradingMul_snd_right C G sX f hRG hgysP hgys hgysc p q s r₂ r h₃
-      h₄ a b c n.1 n.2]
-    refine Eq.trans ?_ (sum_Icc_diag_flip n.1 fun m j ↦
-      localizedGradingMulAssocTerm C G sX f hRG hgysP hgys hgysc p q s r (by omega) a b c n.1 n.2
-        m j (n.1 - m - j) (by ring))
+      n.val n.property,
+          localizedBivariantGradingMul_snd_right C G sX f hRG hgysP hgys hgysc p q s r₂ r h₃
+      h₄ a b c n.val n.property]
+    refine Eq.trans ?_ (sum_Icc_diag_flip n.val fun m j ↦
+      localizedGradingMulAssocTerm C G sX f hRG hgysP hgys hgysc p q s r (by omega) a b c n.val
+          n.property
+        m j (n.val - m - j) (by ring))
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun m _ ↦
       localizedGradingMulAssocTerm_congr C G sX f hRG hgysP hgys hgysc p q s r (by omega) a b c
-        n.1 n.2 m (i - m) (n.1 - i) (n.1 - m - (i - m)) (by ring) _ _
+        n.val n.property m (i - m) (n.val - i) (n.val - m - (i - m)) (by ring) _ _
 
 /-- **Stacks 0FA0, associativity of the multiplication internal to `A⁽ᵖ⁾(Z ⟶ X)`**, which is the
 associativity the source's "`A⁽ᵖ⁾(Z ⟶ X)` canonically comes equipped with the structure of a

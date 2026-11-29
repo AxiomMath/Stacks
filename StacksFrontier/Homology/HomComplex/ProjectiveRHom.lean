@@ -277,7 +277,6 @@ private lemma homIso_naturality {R : Type u} [CommRing R]
   rw [homCxMap_eq_precomp_postcomp]
   exact (derivedHomAdjunction (R := R)).homIso_naturality f g
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma comparisonIso_eq_homIso {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (P I : Cx R)
     [P.IsKProjective] [I.IsKInjective] :
@@ -291,7 +290,6 @@ private lemma comparisonIso_eq_homIso {R : Type u} [CommRing R]
   simpa only [DerivedCategory.Q.map_id P, op_id] using
     homIso_naturality (𝟙 P) (injectiveResolution I).ι
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma comparisonIso_naturality {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (P P' L L' : Cx R)
     [P.IsKProjective] [P'.IsKProjective] (f : P' ⟶ P) (g : L ⟶ L') :

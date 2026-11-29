@@ -3,6 +3,7 @@ module
 public import StacksFrontier.AlgebraicTopology.SimplicialSet.BoundaryColimits
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.Construction.PresheafObjects
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.JoinCovering
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Filling the boundary of a simplex of a hypercovering of the final presheaf

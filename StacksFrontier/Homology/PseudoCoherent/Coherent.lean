@@ -42,10 +42,6 @@ Stacks 0EWZ, following the convention of Stacks 05CX.
 
 @[expose] public section
 
--- Needed so that the `singleFunctor` and `HomologicalComplex.sc` normalisations below close
--- by `rfl`.
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits
 
 -- We use the standard construction of the derived category of an abelian category, which

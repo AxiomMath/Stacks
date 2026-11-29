@@ -66,8 +66,6 @@ namespace AlgebraicGeometry.Artin.ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site needs more heartbeats
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ContractionWitnessOfProper
@@ -80,8 +78,6 @@ local instance (priority := high) hasPullback_presheaf_ContractionWitnessOfPrope
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of fppf sheaves on the big fppf site needs more heartbeats
 /-- Pullbacks of fppf sheaves (instance search times out without this shortcut). -/
 local instance hasPullbacks_fppfSheaf_ContractionWitnessOfProper
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :

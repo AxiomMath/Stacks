@@ -1031,8 +1031,6 @@ theorem universallyClosed_iff_valuativeCriterion_existence_of_isQuasiCompact_of_
 
 /-! ### Separatedness from the uniqueness part -/
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for the pullbacks `pullback f f` of presheaves on the big fppf site
 /-- The relative diagonal of a morphism satisfying the uniqueness part of the valuative
 criterion satisfies the existence part.
 
@@ -1220,7 +1218,7 @@ theorem exists_valuationRing_extension_lift_of_isFlat
   obtain ⟨U, a, hSurj, hEtale⟩ :=
     (AlgebraicSpaces.fiberProduct B S hS fsp gsp).property.exists_atlas
   obtain ⟨z, hz⟩ :=
-    (surjective_iff_surjective_pointsMap B S hS (AlgebraicSpaces.fiberProduct B S hS fsp gsp).1
+    (surjective_iff_surjective_pointsMap B S hS (AlgebraicSpaces.fiberProduct B S hS fsp gsp).obj
       (AlgebraicSpaces.fiberProduct B S hS fsp gsp).property U a).mp hSurj w
   obtain ⟨q, hq⟩ := Quot.exists_rep z
   have hqW : pointsMap B S hS (yoneda.obj U) a (q.class B S hS (yoneda.obj U)) = w := by
@@ -1341,7 +1339,7 @@ theorem exists_valuationRing_extension_lift_of_isFlat
       (max_le ((BigFppfOver.toScheme B S hS).obj U).aleph0_le_size hDsize)
   have hSpecK : B.Contains (Spec (.of K)) :=
     Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
-      (CommRingCat.of K) U.left.2
+      (CommRingCat.of K) U.left.property
       (hKsize.trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
   have hSpecV : B.Contains (Spec (.of Vring)) :=
     Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit

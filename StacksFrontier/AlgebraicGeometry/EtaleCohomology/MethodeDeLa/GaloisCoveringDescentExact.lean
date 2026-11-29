@@ -87,20 +87,20 @@ theorem shortExact_descentSheafMap {N₁ N₂ N₃ : Type (max (u + 1) r)} [AddC
       rw [descentSheafMap_comp]
       ext W f
       refine Subtype.ext (LocallyConstant.ext fun z ↦ ?_)
-      change ψ (φ (f.1 z)) = 0
-      exact (LinearMap.mem_ker.1 (hex ▸ LinearMap.mem_range_self φ (f.1 z))))).ShortExact := by
+      change ψ (φ (f.val z)) = 0
+      exact (LinearMap.mem_ker.1 (hex ▸ LinearMap.mem_range_self φ (f.val z))))).ShortExact := by
   refine .mk' (Stacks.Sheaf.exact_of_sections_exact _ _ fun W ↦ ?_)
     (G.mono_descentSheafMap φ hφ hinj) (G.epi_descentSheafMap ψ hψ hsurj)
   refine (ShortComplex.moduleCat_exact_iff _).2 fun f hf ↦ ?_
-  have hval : ∀ z, f.1 z ∈ LinearMap.range φ := fun z ↦ by
+  have hval : ∀ z, f.val z ∈ LinearMap.range φ := fun z ↦ by
     rw [hex, LinearMap.mem_ker]
-    exact congrArg (fun k : (G.descentPresheaf Λ N₃ ρ₃).obj W ↦ k.1 z) hf
+    exact congrArg (fun k : (G.descentPresheaf Λ N₃ ρ₃).obj W ↦ k.val z) hf
   let e : N₂ → N₁ := Function.invFun φ
-  have he : ∀ z, φ (e (f.1 z)) = f.1 z := fun z ↦ Function.invFun_eq (hval z)
-  refine ⟨⟨f.1.map e, fun h z ↦ hinj ?_⟩, Subtype.ext (LocallyConstant.ext fun z ↦ he z)⟩
-  change φ (e (f.1 _)) = φ (ρ₁ h (e (f.1 z)))
+  have he : ∀ z, φ (e (f.val z)) = f.val z := fun z ↦ Function.invFun_eq (hval z)
+  refine ⟨⟨f.val.map e, fun h z ↦ hinj ?_⟩, Subtype.ext (LocallyConstant.ext fun z ↦ he z)⟩
+  change φ (e (f.val _)) = φ (ρ₁ h (e (f.val z)))
   rw [he, hφ, he]
-  exact f.2 h z
+  exact f.property h z
 
 end Map
 

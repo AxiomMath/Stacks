@@ -173,32 +173,32 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- Restriction of scalars along the quotient of consecutive coefficient rings, as a functor. -/
 public abbrev restrictScalarsFunctor (n : ℕ) :
     FiniteLevelSheaf B X ℓ n ⥤ FiniteLevelSheaf B X ℓ (n + 1) :=
-  sheafCompose (SmallEtale.topology B X.1 X.property)
+  sheafCompose (SmallEtale.topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (finiteLevelRingHom ℓ n))
 
 /-- Sheafified extension of scalars along the quotient of consecutive coefficient rings, as a
 functor; it is left adjoint to restriction of scalars. -/
 public abbrev scalarReductionFunctor (n : ℕ) :
     FiniteLevelSheaf B X ℓ (n + 1) ⥤ FiniteLevelSheaf B X ℓ n :=
-  Sheaf.composeAndSheafify (SmallEtale.topology B X.1 X.property)
+  Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.extendScalars.{0, 0, u + 1} (finiteLevelRingHom ℓ n))
 
 /-- The adjunction between scalar reduction and restriction of scalars on sheaves. -/
 public abbrev scalarAdjunction (n : ℕ) :
     scalarReductionFunctor B X ℓ n ⊣ restrictScalarsFunctor B X ℓ n :=
-  Sheaf.adjunction (SmallEtale.topology B X.1 X.property)
+  Sheaf.adjunction (SmallEtale.topology B X.obj X.property)
     (ModuleCat.extendRestrictScalarsAdj.{u + 1, 0, 0} (finiteLevelRingHom ℓ n))
 
 /-- Restriction of scalars between consecutive coefficient rings is additive on sheaves, being
@@ -229,7 +229,7 @@ public instance preservesBinaryBiproduct_scalarReductionFunctor (n : ℕ)
 variable [Fact ℓ.Prime]
 
 omit [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **Stacks 03RZ (3)** at the finite-level coefficients: the constructible sheaves of
 `ℤ/ℓⁿ⁺¹ℤ`-modules form a weak Serre class inside all such sheaves. -/
@@ -240,7 +240,7 @@ public theorem isWeakSerreClass_constructible (n : ℕ) :
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, 0} B X
     (ZMod (ℓ ^ (n + 1)))
 
-variable [IsNoetherian X.1]
+variable [IsNoetherian X.obj]
 
 @[simp]
 public theorem LAdicSheaf.comp_app {F G H : LAdicSheaf B X ℓ} (f : F ⟶ G) (g : G ⟶ H) (n : ℕ) :

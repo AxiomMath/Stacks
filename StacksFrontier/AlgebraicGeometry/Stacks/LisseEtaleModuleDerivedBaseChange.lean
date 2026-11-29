@@ -156,8 +156,6 @@ theorem isIso_moduleSquareComparison :
 section Derived
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 /-- **Restricted K-injective complexes of modules compute the derived direct image along a
 cocontinuous functor out of a full subsite.** Let `P` cut out a full subsite of a site `(C, J)`
@@ -245,7 +243,7 @@ theorem _root_.Stacks.SheafOfModules.isIso_derivedPushforwardUnit_inverseImage
   have hJc : Jc.IsKInjective :=
     inferInstanceAs ((Stacks.Injectives.kInjectiveResolutionFunctor
     (_root_.SheafOfModules.{u + 1} (inverseImageRing J' J P.ι R))).obj M).IsKInjective
-  have key : ∀ X : Type (u + 1), Module.IsTorsionFree ℤ (FreeAbelianGroup X) :=
+  have key : ∀ X : Type (u + 1), Module.IsTorsionFree ℤ (FreeAddCommGroup X) :=
     fun _ => Module.Flat.isTorsionFree
   have hqi : QuasiIso (((pushforwardCocontinuous.{u + 1} u' φ).mapHomologicalComplex
       (ComplexShape.up ℤ)).map q) := by

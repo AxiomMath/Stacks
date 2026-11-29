@@ -173,7 +173,7 @@ private noncomputable def representedFibreToGlobal
     {𝒵 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (a : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒵.val.val)
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴)
-    (F : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
+    (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p
         (Over.iteratedSliceBackward U ⋙ a.toFunctor ⋙
@@ -288,7 +288,7 @@ private theorem representedFibreToGlobal_surjective
       (isDeligneMumfordStack_schemeFibredCategory.{u, w}
         B S hS U).1⟩ : AlgebraicStacks.{u, w} B S hS) 𝒵)
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴)
-    (F : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
+    (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p
         (Over.iteratedSliceBackward U ⋙ a.hom.hom.toFunctor ⋙
@@ -473,7 +473,7 @@ private theorem relocalize_elementSection_eq
     {C : Type*} [Category C] {S : C} (U : Over S)
     (F : (Over U.left)ᵒᵖ ⥤ Type u)
     (q : (OverShriek.relocalizePresheafFunctor U.hom).obj F ⟶ yoneda.obj U)
-    (hq : ∀ T s, q.app T s = Over.homMk s.1.1 s.2)
+    (hq : ∀ T s, q.app T s = Over.homMk s.val.1 s.property)
     (x : (presheafOfCategories (F ⋙ typeToCat)).obj)
     (V : Over U.left) (hx : x.base = V)
     (T : Over S) (hV : (Over.map U.hom).obj V = T) :
@@ -568,7 +568,7 @@ private theorem representedPullback_sections_agree
       (presheafOfCategories (F ⋙ typeToCat)).p)
     {H : (Over S)ᵒᵖ ⥤ Type u} (k : H ⟶ yoneda.obj U)
     (q : (OverShriek.relocalizePresheafFunctor U.hom).obj F ⟶ yoneda.obj U)
-    (hq : ∀ T s, q.app T s = Over.homMk s.1.1 s.2)
+    (hq : ∀ T s, q.app T s = Over.homMk s.val.1 s.property)
     (x : TwoFibreProductOver (presheafOfCategories (H ⋙ typeToCat)).p X.p Y.p
       (elementsToLocalSite U k ⋙ y) f.toFunctor) :
     k.app (Opposite.op x.base) (elementSection H x.x x.base x.hx) =
@@ -609,7 +609,7 @@ private noncomputable def representedPullbackFunctor
       (presheafOfCategories (F ⋙ typeToCat)).p)
     {H : (Over S)ᵒᵖ ⥤ Type u} (k : H ⟶ yoneda.obj U)
     (q : (OverShriek.relocalizePresheafFunctor U.hom).obj F ⟶ yoneda.obj U)
-    (hq : ∀ T s, q.app T s = Over.homMk s.1.1 s.2) :
+    (hq : ∀ T s, q.app T s = Over.homMk s.val.1 s.property) :
     BasedCategory.ofFunctor
       (TwoFibreProductOver.structureFunctor (presheafOfCategories (H ⋙ typeToCat)).p
         X.p Y.p (elementsToLocalSite U k ⋙ y) f.toFunctor) ⥤ᵇ
@@ -645,7 +645,7 @@ private theorem representedPullbackFunctor_lift
       (presheafOfCategories (F ⋙ typeToCat)).p)
     {H : (Over S)ᵒᵖ ⥤ Type u} (k : H ⟶ yoneda.obj U)
     (q : (OverShriek.relocalizePresheafFunctor U.hom).obj F ⟶ yoneda.obj U)
-    (hq : ∀ T s, q.app T s = Over.homMk s.1.1 s.2)
+    (hq : ∀ T s, q.app T s = Over.homMk s.val.1 s.property)
     (T : Over S) (s : (pullback k q).obj (Opposite.op T)) :
     ∃ x : TwoFibreProductOver (presheafOfCategories (H ⋙ typeToCat)).p X.p Y.p
         (elementsToLocalSite U k ⋙ y) f.toFunctor,
@@ -660,7 +660,7 @@ private theorem representedPullbackFunctor_lift
   have hab : k.app _ a = q.app _ b :=
     ConcreteCategory.congr_hom (NatTrans.congr_app (pullback.condition (f := k) (g := q)) _) s
   let v : (presheafOfCategories (F ⋙ typeToCat)).obj :=
-    ⟨Over.mk b.1.1, Discrete.mk b.1.2⟩
+    ⟨Over.mk b.val.1, Discrete.mk b.val.2⟩
   let l := e.inv.functor.obj v
   have hl : l.x = v.base := Functor.congr_obj e.inv.w v
   let z : (presheafOfCategories (H ⋙ typeToCat)).obj := ⟨T, Discrete.mk a⟩
@@ -668,8 +668,8 @@ private theorem representedPullbackFunctor_lift
   have hz : ψ.obj z = v.base := congrArg Over.mk (congrArg Over.Hom.left (hab.trans (hq _ b)))
   have hV : (Over.map U.hom).obj v.base = T :=
     CostructuredArrow.obj_ext _ _ rfl (by
-      change (𝟙 _) ≫ T.hom = b.1.1 ≫ U.hom
-      exact (Category.id_comp _).trans b.2.symm)
+      change (𝟙 _) ≫ T.hom = b.val.1 ≫ U.hom
+      exact (Category.id_comp _).trans b.property.symm)
   have hlbase : l.base = T := l.hx.symm.trans ((congrArg (Over.map U.hom).obj hl).trans hV)
   let az : BasedCategory.ofFunctor (Over.map U.hom) ⥤ᵇ Y := ⟨y, hy⟩
   let jx : ψ.obj z ⟶ l.x := eqToHom (hz.trans hl.symm)
@@ -824,23 +824,23 @@ public theorem isQuasiCompact_iff_baseChange_quasiCompact
     obtain ⟨F, hF, hEquiv⟩ := hf U y hy
     have hFiberQC := h U y hy F hF hEquiv
     let Fy := (spacesOverSmallerBaseFunctor
-      B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩
+      B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩
     let q := algebraicSpaceMap B S hS U Fy
     have hTargetQC : Space.IsQuasiCompactSpace B S hS
         (yoneda.obj (Over.mk U.hom)) :=
       Space.isQuasiCompact_yoneda_of_compact B S hS (Over.mk U.hom) (by simpa using hUqc)
-    have hFiberSourceQC : Space.IsQuasiCompactSpace B S hS Fy.1.left :=
+    have hFiberSourceQC : Space.IsQuasiCompactSpace B S hS Fy.obj.left :=
       isQuasiCompact_source_of_isQuasiCompact B S hS
         (isAlgebraicSpace_yoneda B S hS (Over.mk U.hom))
         hTargetQC q.hom hFiberQC
     obtain ⟨e⟩ := hEquiv
     let F' := (OverShriek.relocalizePresheafFunctor U.hom).obj F
     have hF' : IsAlgebraicSpace B S hS F' :=
-      isAlgebraicSpace_viewOver B U.left.1 S U.left.2 hS U.hom F hF
+      isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF
     have hF'qc : Space.IsQuasiCompactSpace B S hS F' :=
       Space.isQuasiCompactSpace_of_iso B S hS
         ((spacesOverSmallerBaseFunctorForgetIso
-          B U.left.1 S U.left.2 hS U.hom).app ⟨F, hF⟩) hFiberSourceQC
+          B U.left.obj S U.left.property hS U.hom).app ⟨F, hF⟩) hFiberSourceQC
     let 𝒜 : AlgebraicStacks.{u, w} B S hS :=
       ⟨fibredCategory B S hS F',
         (isDeligneMumfordStack_fibredCategory.{u, w} B S hS F' hF').1⟩
@@ -854,17 +854,17 @@ public theorem isQuasiCompact_iff_baseChange_quasiCompact
     have : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
     obtain ⟨e⟩ := he
     let Fy := (spacesOverSmallerBaseFunctor
-      B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩
+      B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩
     let F' := (OverShriek.relocalizePresheafFunctor U.hom).obj F
-    let i : Fy.1.left ≅ F' :=
+    let i : Fy.obj.left ≅ F' :=
       (spacesOverSmallerBaseFunctorForgetIso
-        B U.left.1 S U.left.2 hS U.hom).app ⟨F, hF⟩
-    let q : F' ⟶ yoneda.obj U := i.inv ≫ Fy.1.hom
-    have hq : ∀ T s, q.app T s = Over.homMk s.1.1 s.2 :=
+        B U.left.obj S U.left.property hS U.hom).app ⟨F, hF⟩
+    let q : F' ⟶ yoneda.obj U := i.inv ≫ Fy.obj.hom
+    have hq : ∀ T s, q.app T s = Over.homMk s.val.1 s.property :=
       spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app
-        B U.left.1 S U.left.2 hS U.hom ⟨F, hF⟩
+        B U.left.obj S U.left.property hS U.hom ⟨F, hF⟩
     have hF' : IsAlgebraicSpace B S hS F' :=
-      isAlgebraicSpace_viewOver B U.left.1 S U.left.2 hS U.hom F hF
+      isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF
     have hqc : Space.IsQuasiCompact B S hS q := by
       intro H hH hHqc k
       have : HasPullback k q := HasLimitsOfShape.has_limit _
@@ -914,10 +914,10 @@ public theorem isQuasiCompact_iff_baseChange_quasiCompact
         (isQuasiCompactStack_of_isSurjective B S hS t hP ht)
     intro H hH hHqc k
     have : HasPullback k q := HasLimitsOfShape.has_limit _
-    have : HasPullback k Fy.1.hom := HasLimitsOfShape.has_limit _
+    have : HasPullback k Fy.obj.hom := HasLimitsOfShape.has_limit _
     have h₁ := IsPullback.of_hasPullback k q
-    have h₂ := IsPullback.of_hasPullback k Fy.1.hom
-    have hp : IsPullback (pullback.fst k q) (pullback.snd k q ≫ i.inv) k Fy.1.hom := by
+    have h₂ := IsPullback.of_hasPullback k Fy.obj.hom
+    have hp : IsPullback (pullback.fst k q) (pullback.snd k q ≫ i.inv) k Fy.obj.hom := by
       refine h₁.of_iso (Iso.refl _) (Iso.refl _) i.symm (Iso.refl _) ?_ ?_ ?_ ?_
       all_goals simp [q]
     exact Space.isQuasiCompactSpace_of_iso B S hS (hp.isoIsPullback _ _ h₂) (hqc H hH hHqc k)

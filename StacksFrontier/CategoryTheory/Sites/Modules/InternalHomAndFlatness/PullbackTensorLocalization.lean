@@ -78,6 +78,9 @@ the transformation itself, which is where the cost of the computation went.
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.isIso_fSharpInverseImage_localizationMorphism
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
@@ -95,7 +98,7 @@ section TensorTranspose
 
 universe w w' v₁ u₁ v₂ u₂
 
-variable {X' : RingedTopos.{v₁, u₁, w}} {Y' : RingedTopos.{v₂, u₂, w'}}
+variable {X' : RingedSite.{u₁, v₁, w}} {Y' : RingedSite.{u₂, v₂, w'}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X'.J.HasSheafCompose (forget RingCat.{w})] [Y'.J.HasSheafCompose (forget RingCat.{w'})]

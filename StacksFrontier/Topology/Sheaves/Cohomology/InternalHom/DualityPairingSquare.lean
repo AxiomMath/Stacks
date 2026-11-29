@@ -74,7 +74,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 -- declaration, for the same reason as in the neighbour that defines `ringedSite`,
 -- `StacksDraft.Topology.Sheaves.Cohomology.HomComplexAndStrictPerfection`
 -- `.InternalHomComplexQuasiIso`.
-attribute [local implicit_reducible] CategoryTheory.sheafCompose Tensor.ringSheaf
+attribute [local implicit_reducible] Tensor.ringSheaf
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 
@@ -100,8 +100,9 @@ section RingedSpace
 
 variable (X : RingedSpace.{u, u}) (K E : DerivedCategory (StructureSheafModules X.sheaf))
 
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.hasSheafifyOverOpen
-  Stacks.Topology.RingedSpaceSheafifyOpens.wEqualsLocallyBijectiveOverOpen
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 /-- **The square of Stacks 0FVB with the top arrow the tensor product of the morphisms out of the
 structure sheaf.** Let `(X, O_X)` be a ringed space and let `K` and `E` be objects of `D(O_X)`

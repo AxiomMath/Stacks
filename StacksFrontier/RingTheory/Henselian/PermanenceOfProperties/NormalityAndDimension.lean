@@ -302,18 +302,18 @@ public lemma ringKrullDim_le_of_ind_etale
     change (CommAlgCat.Hom.hom (ψ ≫ pres.ι.app j)) Polynomial.X = x
     rw [hψ]
     exact Polynomial.aeval_X x
-  let Q : Ideal (pres.diag.obj j) := q.1.asIdeal.comap (pres.ι.app j).hom
-  let Q' : Ideal (pres.diag.obj j) := q'.1.asIdeal.comap (pres.ι.app j).hom
+  let Q : Ideal (pres.diag.obj j) := q.val.asIdeal.comap (pres.ι.app j).hom
+  let Q' : Ideal (pres.diag.obj j) := q'.val.asIdeal.comap (pres.ι.app j).hom
   have : Q.IsPrime := Ideal.comap_isPrime _ _
   have : Q'.IsPrime := Ideal.comap_isPrime _ _
   have hQle : Q ≤ Q' := Ideal.comap_mono hqq'
   have hunder : Q.under R = Q'.under R := by
-    change q.1.asIdeal.comap ((pres.ι.app j).hom.toRingHom.comp
-      (algebraMap R (pres.diag.obj j))) = q'.1.asIdeal.comap
+    change q.val.asIdeal.comap ((pres.ι.app j).hom.toRingHom.comp
+      (algebraMap R (pres.diag.obj j))) = q'.val.asIdeal.comap
       ((pres.ι.app j).hom.toRingHom.comp (algebraMap R (pres.diag.obj j)))
     rw [show (pres.ι.app j).hom.toRingHom.comp (algebraMap R (pres.diag.obj j)) =
       algebraMap R H by ext r; exact (pres.ι.app j).hom.commutes r]
-    exact congrArg PrimeSpectrum.asIdeal (q.2.trans q'.2.symm)
+    exact congrArg PrimeSpectrum.asIdeal (q.property.trans q'.property.symm)
   have hQQ' : Q = Q' := Algebra.QuasiFinite.eq_of_le_of_under_eq Q Q' hQle hunder
   apply hxq
   rw [← hy]
@@ -322,17 +322,8 @@ public lemma ringKrullDim_le_of_ind_etale
 
 public lemma ringKrullDim_le_of_faithfullyFlat
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
-    [Module.FaithfullyFlat A B] : ringKrullDim A ≤ ringKrullDim B := by
-  apply ringKrullDim_le_of_goingDown (algebraMap A B) ?_
-    PrimeSpectrum.comap_surjective_of_faithfullyFlat
-  intro p p' hp hp' hle q' hq' hqover
-  let : p.IsPrime := hp
-  let : p'.IsPrime := hp'
-  let : q'.IsPrime := hq'
-  let : q'.LiesOver p' := ⟨hqover.symm⟩
-  obtain ⟨q, hqle, hqprime, hqover⟩ :=
-    Ideal.exists_ideal_le_liesOver_of_le (p := p) (q := p') q' hle
-  exact ⟨q, hqprime, hqle, hqover.over.symm⟩
+    [Module.FaithfullyFlat A B] : ringKrullDim A ≤ ringKrullDim B :=
+  ringKrullDim_le_of_hasGoingDown PrimeSpectrum.comap_surjective_of_faithfullyFlat
 
 /-- A local ring and any of its henselizations have the same Krull dimension. -/
 private theorem ringKrullDim_eq_of_isHenselization

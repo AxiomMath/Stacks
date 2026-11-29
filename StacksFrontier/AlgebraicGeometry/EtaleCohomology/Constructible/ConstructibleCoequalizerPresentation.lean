@@ -287,12 +287,12 @@ private theorem smallEtale_isQuasiCompactObject
     (fun point : points => Set.range (T.map (arrows point))) hopen hcoverage
   let refinement : PreZeroHypercover.{u + 1} U :=
     { I₀ := selected
-      X point := V point.1
-      f point := arrows point.1 }
+      X point := V point.val
+      f point := arrows point.val }
   let comparison : refinement.Hom cover :=
-    { s₀ point := indices point.1
-      h₀ point := factors point.1
-      w₀ point := (hfactor point.1).symm }
+    { s₀ point := indices point.val
+      h₀ point := factors point.val
+      w₀ point := (hfactor point.val).symm }
   refine ⟨refinement, comparison, ?_, Set.finite_range _⟩
   apply smallEtale_sieve_mem_of_jointlySurjective B X U
   intro point
@@ -343,11 +343,11 @@ private theorem exists_affineRepresentable_epi
   let J := SmallEtale.topology B X.obj X.property
   let affineObjects := {U : SmallEtale B X.obj X.property //
     IsAffine ((SmallEtale.toScheme B X.obj X.property).obj U)}
-  let I := Σ U : affineObjects, F.obj.obj (Opposite.op U.1)
-  let U : I → SmallEtale B X.obj X.property := fun index => index.1.1
+  let I := Σ U : affineObjects, F.obj.obj (Opposite.op U.val)
+  let U : I → SmallEtale B X.obj X.property := fun index => index.1.val
   let sections : ∀ index, (Sheaf.sheafifiedYoneda J).obj (U index) ⟶ F :=
     fun index => (Sheaf.sectionEquiv J).symm index.2
-  refine ⟨I, U, sections, fun index => index.1.2, ?_⟩
+  refine ⟨I, U, sections, fun index => index.1.property, ?_⟩
   constructor
   intro G first second hequal
   apply Sheaf.hom_ext
@@ -401,11 +401,11 @@ private theorem exists_finite_epi_of_isQuasiCompact
     ((Sheaf.isLocallySurjective_iff_epi (Limits.Sigma.desc sections)).mpr hsections)
   have := hfinite.fintype
   let enumeration := (Fintype.equivFin selection).symm
-  let selectedRepresentatives := fun index : selection => representatives index.1
-  let augmentation := Limits.Sigma.desc fun index : selection => sections index.1
+  let selectedRepresentatives := fun index : selection => representatives index.val
+  let augmentation := Limits.Sigma.desc fun index : selection => sections index.val
   have : Epi augmentation := Sheaf.epi_of_isLocallySurjective augmentation
-  refine ⟨Fintype.card selection, fun index => U (enumeration index).1,
-    fun index => hU (enumeration index).1,
+  refine ⟨Fintype.card selection, fun index => U (enumeration index).val,
+    fun index => hU (enumeration index).val,
     (Limits.Sigma.reindex enumeration selectedRepresentatives).hom ≫ augmentation, ?_⟩
   infer_instance
 
@@ -438,24 +438,24 @@ private theorem exists_finite_epi_of_jointlyFaithful
     {I : Type (u + 1)} (G : I → C) (F : C) (sections : ∀ index, G index ⟶ F)
     (hselection : ∀ index, ∃ selection : Set I, selection.Finite ∧
       Epi ((restriction index).map (Limits.Sigma.desc fun selected : selection =>
-        sections selected.1))) :
+        sections selected.val))) :
     ∃ selection : Set I, selection.Finite ∧
-      Epi (Limits.Sigma.desc fun selected : selection => sections selected.1) := by
+      Epi (Limits.Sigma.desc fun selected : selection => sections selected.val) := by
   classical
   choose selection hfinite hepi using hselection
   let total : Set I := ⋃ index, selection index
   have htotal : total.Finite := Set.finite_iUnion hfinite
   refine ⟨total, htotal, ?_⟩
   have hrepi : ∀ index, Epi ((restriction index).map
-      (Limits.Sigma.desc fun selected : total => sections selected.1)) := by
+      (Limits.Sigma.desc fun selected : total => sections selected.val)) := by
     intro index
-    let inclusion : (∐ fun selected : selection index => G selected.1) ⟶
-        (∐ fun selected : total => G selected.1) :=
-      Limits.Sigma.desc fun selected => Limits.Sigma.ι (fun selected : total => G selected.1)
-        ⟨selected.1, Set.mem_iUnion.mpr ⟨index, selected.2⟩⟩
+    let inclusion : (∐ fun selected : selection index => G selected.val) ⟶
+        (∐ fun selected : total => G selected.val) :=
+      Limits.Sigma.desc fun selected => Limits.Sigma.ι (fun selected : total => G selected.val)
+        ⟨selected.val, Set.mem_iUnion.mpr ⟨index, selected.property⟩⟩
     have hfactor : inclusion ≫ (Limits.Sigma.desc fun selected : total =>
-        sections selected.1) =
-        Limits.Sigma.desc fun selected : selection index => sections selected.1 := by
+        sections selected.val) =
+        Limits.Sigma.desc fun selected : selection index => sections selected.val := by
       apply Limits.Sigma.hom_ext
       intro selected
       simp only [inclusion, Limits.Sigma.ι_comp_desc, Limits.Sigma.ι_comp_desc_assoc]
@@ -481,7 +481,7 @@ private theorem isQuasiCompact_of_jointlyFaithful_restrictions
     (Sheaf.isLocallySurjective_iff_epi _).mp hsurjective
   have hselection : ∀ index, ∃ selection : Set I, selection.Finite ∧
       Epi ((restriction index).map (Limits.Sigma.desc fun selected : selection =>
-        sections selected.1)) := by
+        sections selected.val)) := by
     intro index
     let P := restriction index
     have := hepi
@@ -492,13 +492,13 @@ private theorem isQuasiCompact_of_jointlyFaithful_restrictions
       (fun selected => P.obj (G selected)) (fun selected => P.map (sections selected))
       ((Sheaf.isLocallySurjective_iff_epi _).mpr hepiA)
     have hepiB : Epi (Limits.Sigma.desc fun selected : selection =>
-        P.map (sections selected.1)) :=
+        P.map (sections selected.val)) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp hsurjectiveA
     refine ⟨selection, hfinite, ?_⟩
     have := hepiB
     exact epi_of_epi_fac (Limits.sigmaComparison_map_desc P
-      (fun selected : selection => G selected.1) F
-      (fun selected : selection => sections selected.1))
+      (fun selected : selection => G selected.val) F
+      (fun selected : selection => sections selected.val))
   obtain ⟨selection, hfinite, hepiC⟩ :=
     exists_finite_epi_of_jointlyFaithful restriction hfaithful G F sections hselection
   exact ⟨selection, hfinite, (Sheaf.isLocallySurjective_iff_epi _).mpr hepiC⟩
@@ -527,12 +527,12 @@ private theorem isQuasiCompact_of_iso
   refine ⟨selection, hfinite, ?_⟩
   apply (Sheaf.isLocallySurjective_iff_epi _).mpr
   have hepiB : Epi (Limits.Sigma.desc fun index : selection =>
-      sections index.1 ≫ iso.inv) :=
+      sections index.val ≫ iso.inv) :=
     (Sheaf.isLocallySurjective_iff_epi _).mp hsurjectiveA
   rw [hdesc] at hepiB
   have := hepiB
   have hepiC : Epi
-      (((Limits.Sigma.desc fun index : selection => sections index.1) ≫ iso.inv) ≫ iso.hom) :=
+      (((Limits.Sigma.desc fun index : selection => sections index.val) ≫ iso.inv) ≫ iso.hom) :=
     inferInstance
   simpa using hepiC
 

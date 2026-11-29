@@ -76,7 +76,7 @@ def IsCohomologicalChernCharacter
         𝔇.pullTw f n (ch Y α n)) ∧
       ∀ X (L : ((toScheme k).obj X).Modules)
         (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-          ((toScheme k).obj X).ringCatSheaf.2 L),
+          ((toScheme k).obj X).ringCatSheaf.property L),
         ch X (VectorBundleKZero.classOf _ L) = 𝔇.expTw X (𝔇.c₁ X (picardClassOf _ L hL))
 
 variable [CharZero F]
@@ -151,7 +151,7 @@ theorem map_lift (h : 𝔇.IsCohomologicalChernCharacter ch) {X Y} (f : X ⟶ Y)
 theorem lift_classOf (h : 𝔇.IsCohomologicalChernCharacter ch) (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (X) (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     h.lift X (VectorBundleKZero.classOf _ L) =
       Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X (picardClassOf _ L hL) :=
   𝔇.twistRule_injective _ (by rw [twistRule_lift, h.2.2.2.2.2 X L hL, twistRule_exp])

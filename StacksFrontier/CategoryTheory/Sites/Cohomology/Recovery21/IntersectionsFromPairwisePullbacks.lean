@@ -44,10 +44,10 @@ fibre product over `X_{a₀}` of the base change `{Xᵢ ×_U X_{a₀} ⟶ X_{a�
 covering of an object of `B` by objects of `B`. -/
 theorem hasIntersectionsIn_of_exists_pullback {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) (B : Set C)
-    (hpb : ∀ (U : C) (E : PreZeroHypercover.{w} U), Finite E.I₀ → B U → (∀ i, B (E.X i)) →
-      E.sieve₀ ∈ J U → ∀ i j, ∃ t : PullbackCone (E.f i) (E.f j), Nonempty (IsLimit t) ∧ B t.pt)
-    {U : C} (E : PreZeroHypercover.{w} U) (hfin : Finite E.I₀) (hU : B U)
-    (hX : ∀ i, B (E.X i)) (hE : E.sieve₀ ∈ J U) : HasIntersectionsIn B E := by
+    (hpb : ∀ (U : C) (E : PreZeroHypercover.{w} U), Finite E.I₀ → U ∈ B → (∀ i, E.X i ∈ B) →
+      E.sieve₀ ∈ J U → ∀ i j, ∃ t : PullbackCone (E.f i) (E.f j), Nonempty (IsLimit t) ∧ t.pt ∈ B)
+    {U : C} (E : PreZeroHypercover.{w} U) (hfin : Finite E.I₀) (hU : U ∈ B)
+    (hX : ∀ i, E.X i ∈ B) (hE : E.sieve₀ ∈ J U) : HasIntersectionsIn B E := by
   refine ⟨hfin, hU, hX, fun n ↦ ?_⟩
   induction n generalizing U E with
   | zero =>

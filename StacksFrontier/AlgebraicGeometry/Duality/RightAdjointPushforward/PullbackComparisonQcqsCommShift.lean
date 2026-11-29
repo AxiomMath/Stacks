@@ -65,9 +65,8 @@ universe u
 
 namespace Stacks.Duality
 
-attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 

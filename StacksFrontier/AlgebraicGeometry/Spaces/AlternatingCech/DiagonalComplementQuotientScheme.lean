@@ -91,10 +91,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The canonical point of the presheaf represented by the residue-field point of a scheme in
 the big fppf site: the identity of that object, read as a field-valued point. -/
-def residueFieldObjectPoint (V : BigFppfOver B S hS) (w : V.left.1)
-    (hw : B.Contains (Spec (.of (V.left.1.residueField w)))) :
+def residueFieldObjectPoint (V : BigFppfOver B S hS) (w : V.left.obj)
+    (hw : B.Contains (Spec (.of (V.left.obj.residueField w)))) :
     points B S hS (yoneda.obj (residueFieldObject B S hS V w hw)) :=
-  (⟨V.left.1.residueField w, hw, V.left.1.fromSpecResidueField w ≫ V.hom.1,
+  (⟨V.left.obj.residueField w, hw, V.left.obj.fromSpecResidueField w ≫ V.hom.hom,
       𝟙 (residueFieldObject B S hS V w hw)⟩ :
     FieldValuedPoint B S hS
       (yoneda.obj (residueFieldObject B S hS V w hw))).class B S hS _
@@ -105,7 +105,7 @@ namespace SpacesEtale
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
-    (hsep : IsSeparated B S hS U.1.hom.hom) (V : BigFppfOver B S hS)
+    (hsep : IsSeparated B S hS U.obj.hom.hom) (V : BigFppfOver B S hS)
     (e : yoneda.obj V ≅
       (underlying B S hS X (diagonalComplement B S hS X U n hsep)).obj)
 
@@ -174,12 +174,12 @@ theorem eq_one_of_yoneda_comp_diagonalComplementAut (T : BigFppfOver B S hS)
 
 /-- If the automorphism of `V` given by `σ` fixes the canonical morphism `Spec κ(w) ⟶ V` of
 underlying schemes, then it fixes the corresponding morphism `residueFieldMap` in the site. -/
-theorem residueFieldMap_comp_schemeAut_eq (w : V.left.1)
-    (hw : B.Contains (Spec (.of (V.left.1.residueField w)))) (σ : Equiv.Perm (Fin n))
-    (h : V.left.1.fromSpecResidueField w ≫
+theorem residueFieldMap_comp_schemeAut_eq (w : V.left.obj)
+    (hw : B.Contains (Spec (.of (V.left.obj.residueField w)))) (σ : Equiv.Perm (Fin n))
+    (h : V.left.obj.fromSpecResidueField w ≫
       ((Functor.mapAut V (Over.post B.inclusion)).comp
         (diagonalComplementSchemeAut B S hS X U n hsep V e) σ).asIso.hom.left =
-      V.left.1.fromSpecResidueField w) :
+      V.left.obj.fromSpecResidueField w) :
     residueFieldMap B S hS V w hw ≫
         (diagonalComplementSchemeAut B S hS X U n hsep V e σ).asIso.hom =
       residueFieldMap B S hS V w hw :=
@@ -194,8 +194,8 @@ theorem actsNontriviallyOnFixedResidueFields_diagonalComplementSchemeAut :
       ((Functor.mapAut V (Over.post B.inclusion)).comp
         (diagonalComplementSchemeAut B S hS X U n hsep V e)) := by
   intro σ w hw hσ hres
-  have hcon : B.Contains (Spec (.of (V.left.1.residueField w))) :=
-    B.residueField_spec_contains V.left.2 w
+  have hcon : B.Contains (Spec (.of (V.left.obj.residueField w))) :=
+    B.residueField_spec_contains V.left.property w
   have hbase := fromSpecResidueField_comp_of_residueFieldMap_eq
     (((Functor.mapAut V (Over.post B.inclusion)).comp
       (diagonalComplementSchemeAut B S hS X U n hsep V e) σ).asIso.hom.left) w hw hres
@@ -285,7 +285,7 @@ namespace SpacesEtale
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
-    (hsep : IsSeparated B S hS U.1.hom.hom) (V : BigFppfOver B S hS)
+    (hsep : IsSeparated B S hS U.obj.hom.hom) (V : BigFppfOver B S hS)
     (e : yoneda.obj V ≅
       (underlying B S hS X (diagonalComplement B S hS X U n hsep)).obj)
 

@@ -76,7 +76,7 @@ lemma ringKrullDim_stalk_eq_dimensionFunction_sub_genericPoint
     rw [hη]
     exact Set.subset_univ _
   have hcod := codim_closure_singleton_eq_delta_diff
-    (scheme_stacksSober T) d (TopologicalSpace.DimensionFunction.isDimensionFunctionForCatenary d)
+    d (TopologicalSpace.DimensionFunction.isDimensionFunctionForCatenary d)
     η y (genericPoint_specializes y)
   have hcod' : IrreducibleClosedsCodim.topCodim
       (closureSingleton y) (closureSingleton η) = Order.coheight y := by
@@ -112,8 +112,8 @@ lemma genericPoint_subscheme_vanishingIdeal_closure_singleton {X : Scheme.{u}} (
   set tx : I.subscheme := ⟨x, subset_closure (Set.mem_singleton x)⟩ with htx
   have htxgen : IsGenericPoint tx (Set.univ : Set I.subscheme) := by
     refine isGenericPoint_iff_specializes.mpr fun z => ?_
-    have hzsupport : z.1 ∈ (I.support : Set X) := z.property
-    have hzmem : z.1 ∈ Closeds.closure ({x} : Set X) := by
+    have hzsupport : z.val ∈ (I.support : Set X) := z.property
+    have hzmem : z.val ∈ Closeds.closure ({x} : Set X) := by
       simpa [hI, Scheme.IdealSheafData.coe_support_vanishingIdeal] using hzsupport
     exact iff_of_true ((subtype_specializes_iff _ _).mpr (specializes_iff_mem_closure.mpr hzmem))
       (Set.mem_univ z)

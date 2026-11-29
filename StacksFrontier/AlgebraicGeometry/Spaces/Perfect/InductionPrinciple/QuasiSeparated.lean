@@ -38,11 +38,11 @@ noncomputable def yonedaRelocalizedRepresentableBy
       { toFun := fun g => ⟨⟨g.left ≫ U.hom, Over.homMk g.left rfl⟩, by
           change g.left ≫ U.hom ≫ f = W.hom
           simpa [Category.assoc] using g.w⟩
-        invFun := fun x => Over.homMk x.1.2.left (by
+        invFun := fun x => Over.homMk x.val.2.left (by
           calc
-            x.1.2.left ≫ U.hom ≫ f = x.1.1 ≫ f :=
-              congrArg (fun t => t ≫ f) x.1.2.w
-            _ = W.hom := x.2)
+            x.val.2.left ≫ U.hom ≫ f = x.val.1 ≫ f :=
+              congrArg (fun t => t ≫ f) x.val.2.w
+            _ = W.hom := x.property)
         left_inv := fun g => by ext; rfl
         right_inv := by
           rintro ⟨⟨ψ, g⟩, hψ⟩

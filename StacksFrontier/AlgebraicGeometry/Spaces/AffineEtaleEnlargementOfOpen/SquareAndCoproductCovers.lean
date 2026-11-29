@@ -108,7 +108,7 @@ theorem elementaryDistinguishedSquare_of_etale_neighborhood
     rw [← AlgebraicGeometry.Space.openSubspacesOrderIso_apply
       B S hS W.toFunctor hW.1 ⟨C, hC⟩]
     exact (AlgebraicGeometry.Space.openSubspacesOrderIso
-      B S hS W.toFunctor hW.1 ⟨C, hC⟩).2
+      B S hS W.toFunctor hW.1 ⟨C, hC⟩).is_open'
   let Z := AlgebraicGeometry.Space.reducedClosedSubspace B S hS W.toFunctor hW.1 _ hclosed
   have hZclosed := AlgebraicGeometry.Space.isClosedSubspace_reducedClosedSubspace
     B S hS W.toFunctor hW.1 _ hclosed

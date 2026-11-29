@@ -122,7 +122,7 @@ private theorem exists_nonclosed_prime_over_prime
   have hqNotClosed : q ≠ IsLocalRing.closedPoint T := by
     intro hq
     have hrle : r ≤ IsLocalRing.closedPoint T :=
-      (PrimeSpectrum.asIdeal_le_asIdeal r _).mp (IsLocalRing.le_maximalIdeal r.2.1)
+      (PrimeSpectrum.asIdeal_le_asIdeal r _).mp (IsLocalRing.le_maximalIdeal r.isPrime.ne_top')
     exact (not_lt_of_ge hrle) (by simpa [hq] using hqr)
   have hqaNotClosed : qa ≠ IsLocalRing.closedPoint R := by
     intro h
@@ -293,11 +293,11 @@ theorem faithful_finiteEtaleBaseChange_of_hasLargeMissingComponents
   apply Stacks.FundamentalGroup.faithful_finiteEtaleRestriction_of_components_meet r
   intro c
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-  obtain ⟨p, y, hpne, hpx, hpy⟩ := exists_specializes_point_over_U₀ S (hW x.2)
-    fun p hp hsp hf => hdim p hp (hsp.mem_open W.isOpen x.2) hf
+  obtain ⟨p, y, hpne, hpx, hpy⟩ := exists_specializes_point_over_U₀ S (hW x.property)
+    fun p hp hsp hf => hdim p hp (hsp.mem_open W.isOpen x.property) hf
   have himage : W.ι (r y) = S.UOpen.ι (S.U₀ToU y) :=
     congrArg (fun g : S.U₀ ⟶ S.X => g y) hr
-  let pW : W.toScheme := ⟨p, hpx.mem_open W.isOpen x.2⟩
+  let pW : W.toScheme := ⟨p, hpx.mem_open W.isOpen x.property⟩
   exact ⟨y, (connectedComponents_eq_of_specializes
       (specializes_subtype_of_eq (x := pW) (y := r y) himage hpy)).symm.trans
     (connectedComponents_eq_of_specializes (specializes_subtype (x := pW) hpx))⟩

@@ -162,10 +162,10 @@ public theorem decompose_apply_gradedMap
   | @homogeneous i s =>
       by_cases hid : i = d
       · subst hid
-        rw [DirectSum.decompose_of_mem_same 𝒮 s.2,
-          DirectSum.decompose_of_mem_same 𝒬 (hf i s.1 s.2)]
-      · rw [DirectSum.decompose_of_mem_ne 𝒮 s.2 hid,
-          DirectSum.decompose_of_mem_ne 𝒬 (hf i s.1 s.2) hid]
+        rw [DirectSum.decompose_of_mem_same 𝒮 s.property,
+          DirectSum.decompose_of_mem_same 𝒬 (hf i s.val s.property)]
+      · rw [DirectSum.decompose_of_mem_ne 𝒮 s.property hid,
+          DirectSum.decompose_of_mem_ne 𝒬 (hf i s.val s.property) hid]
         simp
   | add x y hx hy =>
       rw [map_add, DirectSum.decompose_add, DirectSum.decompose_add]
@@ -179,7 +179,7 @@ public theorem bijective_of_bijective_gradedPieces
     (𝒮 : ℕ → Submodule R S) (𝒬 : ℕ → Submodule R' Q)
     [DirectSum.Decomposition 𝒮] [DirectSum.Decomposition 𝒬]
     (f : S →+ Q) (hf : ∀ (d : ℕ) (x : S), x ∈ 𝒮 d → f x ∈ 𝒬 d)
-    (hbij : ∀ d : ℕ, Function.Bijective fun s : 𝒮 d ↦ (⟨f s, hf d s.1 s.2⟩ : 𝒬 d)) :
+    (hbij : ∀ d : ℕ, Function.Bijective fun s : 𝒮 d ↦ (⟨f s, hf d s.val s.property⟩ : 𝒬 d)) :
     Function.Bijective f := by
   constructor
   · intro x y hxy
@@ -200,7 +200,7 @@ public theorem bijective_of_bijective_gradedPieces
     | zero => exact ⟨0, map_zero f⟩
     | @homogeneous i t =>
         obtain ⟨s, hs⟩ := (hbij i).surjective t
-        exact ⟨s.1, congrArg Subtype.val hs⟩
+        exact ⟨s.val, congrArg Subtype.val hs⟩
     | add q q' hq hq' =>
         obtain ⟨s, hs⟩ := hq
         obtain ⟨s', hs'⟩ := hq'
@@ -233,7 +233,7 @@ public theorem mem_gradedPiece_of_injective
     rw [Equiv.symm_apply_apply, DirectSum.decompose_symm_of] at h
     exact h
   rw [hxeq]
-  exact (DirectSum.decompose 𝒮 x d).2
+  exact (DirectSum.decompose 𝒮 x d).property
 
 /-- The inverse of a graded additive equivalence sends the `d`-th piece of the target into the
 `d`-th piece of the source. -/
@@ -476,25 +476,25 @@ public theorem bijective_of_gradedPresentation
     (hsurj : ∀ (d : ℕ) (p : P), p ∈ grading d → ∃ s ∈ 𝒮 d, H.map (φ s) = p)
     (hker : ∀ (d : ℕ) (s : S), s ∈ 𝒮 d → H.map (φ s) = 0 →
       s ∈ IsLocalRing.maximalIdeal (↑X.base) • 𝒮 d) :
-    (∀ d : ℕ, Function.Bijective fun s : 𝒮 d ↦ (⟨φ s, hmem d s.1 s.2⟩ : X.grading d)) ∧
+    (∀ d : ℕ, Function.Bijective fun s : 𝒮 d ↦ (⟨φ s, hmem d s.val s.property⟩ : X.grading d)) ∧
       Function.Bijective φ := by
   have hnil : IsNilpotent (IsLocalRing.maximalIdeal (↑X.base)) :=
     (isArtinianRing_iff_isNilpotent_maximalIdeal (↑X.base)).mp inferInstance
   have hpiece : ∀ d : ℕ,
-      Function.Bijective fun s : 𝒮 d ↦ (⟨φ s, hmem d s.1 s.2⟩ : X.grading d) := by
+      Function.Bijective fun s : 𝒮 d ↦ (⟨φ s, hmem d s.val s.property⟩ : X.grading d) := by
     intro d
     let fd : (𝒮 d) →ₗ[↑X.base] (X.grading d) :=
-      { toFun := fun s ↦ ⟨φ s, hmem d s.1 s.2⟩
-        map_add' := fun a b ↦ Subtype.ext (map_add φ a.1 b.1)
-        map_smul' := fun r a ↦ Subtype.ext (map_smul φ r a.1) }
+      { toFun := fun s ↦ ⟨φ s, hmem d s.val s.property⟩
+        map_add' := fun a b ↦ Subtype.ext (map_add φ a.val b.val)
+        map_smul' := fun r a ↦ Subtype.ext (map_smul φ r a.val) }
     have hbij : Function.Bijective fd := by
       refine LinearMap.bijective_of_isNilpotent_of_comp_bijective hnil fd (homPieceMap H d)
         (ker_homPieceMap H d) ?_ ?_
       · intro y
-        obtain ⟨s, hs, hsy⟩ := hsurj d y.1 y.2
+        obtain ⟨s, hs, hsy⟩ := hsurj d y.val y.property
         exact ⟨⟨s, hs⟩, Subtype.ext hsy⟩
       · intro x hx
-        refine (Submodule.mem_smul_top_iff _ _ x).mpr (hker d x.1 x.2 ?_)
+        refine (Submodule.mem_smul_top_iff _ _ x).mpr (hker d x.val x.property ?_)
         exact congrArg Subtype.val (LinearMap.mem_ker.mp hx)
     exact hbij
   exact ⟨hpiece, bijective_of_bijective_gradedPieces 𝒮 X.grading φ hmem hpiece⟩

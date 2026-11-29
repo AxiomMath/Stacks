@@ -105,23 +105,24 @@ theorem finiteTrace_app_one (e : ℕ)
     (show Γ(P, U) from (f.finiteTrace).app U (1 : Γ(X, f ⁻¹ᵁ U))) = (e : Γ(P, U)) := by
   obtain ⟨q, hq, hr⟩ := h.exists_isFiniteLocallyFreeOfRankData
   let ι := {p : P.affineOpens × q.I // (p.1 : P.Opens) ≤ U ∧ (p.1 : P.Opens) ≤ q.X p.2}
-  refine TopCat.Sheaf.eq_of_locally_eq' P.sheaf (fun j : ι => (j.1.1 : P.Opens)) U
-    (fun j => homOfLE j.2.1) ?_ _ _ fun j => ?_
+  refine TopCat.Sheaf.eq_of_locally_eq' P.sheaf (fun j : ι => (j.val.1 : P.Opens)) U
+    (fun j => homOfLE j.property.1) ?_ _ _ fun j => ?_
   · intro x hx
     obtain ⟨V, g, ⟨i, ⟨g'⟩⟩, hxV⟩ := q.coversTop U x hx
     obtain ⟨W, hW, hxW, hWV⟩ :=
       (TopologicalSpace.Opens.isBasis_iff_nbhd.mp P.isBasis_affineOpens) hxV
     exact TopologicalSpace.Opens.mem_iSup.mpr
       ⟨⟨(⟨W, hW⟩, i), hWV.trans g.le, hWV.trans g'.le⟩, hxW⟩
-  · have hnat := PresheafOfModules.naturality_apply (f.finiteTrace).val (homOfLE j.2.1).op
+  · have hnat := PresheafOfModules.naturality_apply (f.finiteTrace).val (homOfLE j.property.1).op
       (1 : Γ(X, f ⁻¹ᵁ U))
     have h1 : ((Scheme.Modules.pushforward f).obj
-        (_root_.SheafOfModules.unit X.ringCatSheaf)).val.map (homOfLE j.2.1).op
-          (1 : Γ(X, f ⁻¹ᵁ U)) = (1 : Γ(X, f ⁻¹ᵁ (j.1.1 : P.Opens))) :=
-      map_one (X.presheaf.map (homOfLE (f.preimage_mono j.2.1)).op).hom
+        (_root_.SheafOfModules.unit X.ringCatSheaf)).val.map (homOfLE j.property.1).op
+          (1 : Γ(X, f ⁻¹ᵁ U)) = (1 : Γ(X, f ⁻¹ᵁ (j.val.1 : P.Opens))) :=
+      map_one (X.presheaf.map (homOfLE (f.preimage_mono j.property.1)).op).hom
     refine hnat.symm.trans ((congrArg _ h1).trans ?_)
-    refine (finiteTrace_app_one_of_le f e q j.1.2 (hr j.1.2).some j.1.1 j.1.1.2 j.2.2).trans ?_
-    exact (map_natCast (P.presheaf.map (homOfLE j.2.1).op).hom e).symm
+    refine (finiteTrace_app_one_of_le f e q j.val.2 (hr j.val.2).some j.val.1 j.val.1.property
+        j.property.2).trans ?_
+    exact (map_natCast (P.presheaf.map (homOfLE j.property.1).op).hom e).symm
 
 end Stacks.WeilDeRham
 

@@ -440,7 +440,7 @@ def completedBivariantGroupEquiv :
     ⟨fun _ _ h ↦ completedBivariantSequence_injective C G sX sY f hf hgysO hgysR hgysC
         (congrArg Subtype.val h),
       fun x ↦ (exists_completedBivariantSequence_eq C G sX sY f hf hgysO hgysR hgysC
-        x.1 x.2).imp fun _ hb ↦ Subtype.ext hb⟩
+        x.val x.property).imp fun _ hb ↦ Subtype.ext hb⟩
 
 /-- **Stacks 0FE0.** The identification is the map taking a family of graded classes on the
 connected components to the tuple of its degreewise assemblies. -/

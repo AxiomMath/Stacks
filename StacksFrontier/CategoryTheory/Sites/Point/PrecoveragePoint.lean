@@ -130,8 +130,8 @@ theorem compatible_apply_eq_of_map_eq {X : C} (R : Presieve X) (hR : R ∈ K X) 
   have := K.hasPullbacks_of_mem f' hR
   have := Presieve.hasPullback f' hf
   obtain ⟨w, hw⟩ := (p.pullback_bijective R hR f hf f').2 ⟨(y, y'), h⟩
-  have h₁ : p.fiber.map (pullback.fst f f') w = y := congrArg (fun q => q.1.1) hw
-  have h₂ : p.fiber.map (pullback.snd f f') w = y' := congrArg (fun q => q.1.2) hw
+  have h₁ : p.fiber.map (pullback.fst f f') w = y := congrArg (fun q => q.val.1) hw
+  have h₂ : p.fiber.map (pullback.snd f f') w = y' := congrArg (fun q => q.val.2) hw
   have := congrFun (hs (pullback.fst f f') (pullback.snd f f') hf hf' pullback.condition) w
   rw [PresheafPushforwardStalkAdjunction.presheafPushforward_obj_map_apply,
     PresheafPushforwardStalkAdjunction.presheafPushforward_obj_map_apply] at this

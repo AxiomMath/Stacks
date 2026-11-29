@@ -106,9 +106,7 @@ universe u
 
 namespace AlgebraicGeometry.IntegralTransformQcoh
 
-attribute [local implicit_reducible] TopCat.Sheaf
-  AlgebraicGeometry.Scheme.Modules CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 open Stacks.AlgebraicGeometry.AffineQcohPushforward
 open scoped IsMulCommutative
@@ -431,7 +429,7 @@ private lemma integralTransformFormula_preservesColimits
   let ten : P.Modules ⥤ P.Modules :=
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
       ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-        (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K.obj))
+        (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K.obj))
   let T := (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).ι ⋙
     Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙ ten
   have hT : ∀ M, Q (T.obj M) := by
@@ -1204,19 +1202,19 @@ noncomputable def integralTransformUnitIso (R : Type u) [CommRing R]
   let e₁ := Scheme.Modules.pullbackUnitIso p₁
   let e₂ : (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
       ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-        (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K))).obj
+        (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K))).obj
       ((Scheme.Modules.pullback p₁).obj (SheafOfModules.unit X.left.ringCatSheaf)) ≅ K := by
     change (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-        (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K)).obj
+        (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K)).obj
       (((Scheme.Modules.pullback p₁).obj (SheafOfModules.unit X.left.ringCatSheaf)))) ≅ K
-    exact (Stacks.SheafOfModules.Invertible.tensorProductIso P.presheaf P.ringCatSheaf.2
+    exact (Stacks.SheafOfModules.Invertible.tensorProductIso P.presheaf P.ringCatSheaf.property
         (Iso.refl K) e₁) ≪≫
-      Stacks.SheafOfModules.Invertible.tensorProductRightUnitor P.presheaf P.ringCatSheaf.2 K
+      Stacks.SheafOfModules.Invertible.tensorProductRightUnitor P.presheaf P.ringCatSheaf.property K
   change (Scheme.Modules.pushforward p₂).obj
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-          (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K))).obj
+          (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K))).obj
         ((Scheme.Modules.pullback p₁).obj (SheafOfModules.unit X.left.ringCatSheaf))) ≅ _
   exact (Scheme.Modules.pushforward p₂).mapIso e₂
 
@@ -1233,17 +1231,18 @@ lemma tensorRightUnitor_sectionScalar (X : Scheme.{u}) (a : Γ(X, ⊤))
     (M : X.Modules) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
       ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
-        (forget₂ CommRingCat RingCat) (X.ringCatSheaf.2)⟩).obj (M))).map
+        (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (M))).map
         (sectionScalar X a (SheafOfModules.unit X.ringCatSheaf)) ≫
         (Stacks.SheafOfModules.Invertible.tensorProductRightUnitor X.presheaf
-          X.ringCatSheaf.2 M).hom =
+          X.ringCatSheaf.property M).hom =
       (Stacks.SheafOfModules.Invertible.tensorProductRightUnitor X.presheaf
-          X.ringCatSheaf.2 M).hom ≫ sectionScalar X a M := by
+          X.ringCatSheaf.property M).hom ≫ sectionScalar X a M := by
   let _ : MonoidalCategory (PresheafOfModules.{u} X.ringCatSheaf.obj) :=
     PresheafOfModulesOfCommRing.monoidalCategory (R := X.presheaf)
-  let L := Stacks.SheafOfModules.Invertible.structureSheafification X.presheaf X.ringCatSheaf.2
+  let L :=
+    Stacks.SheafOfModules.Invertible.structureSheafification X.presheaf X.ringCatSheaf.property
   let ε := (Stacks.SheafOfModules.Invertible.structureSheafificationAdjunction X.presheaf
-    X.ringCatSheaf.2).counit
+    X.ringCatSheaf.property).counit
   have ht : (M.val ◁ (sectionScalar X a (SheafOfModules.unit X.ringCatSheaf)).val) ≫
         (ρ_ M.val).hom = (ρ_ M.val).hom ≫ (sectionScalar X a M).val := by
     apply PresheafOfModules.hom_ext
@@ -1282,9 +1281,9 @@ lemma integralTransformUnitIso_sectionScalar
   let q := pullback.snd X.hom Y.hom
   let T := ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
     ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-      (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K))
+      (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K))
   let rho := (Stacks.SheafOfModules.Invertible.tensorProductRightUnitor P.presheaf
-    P.ringCatSheaf.2 K).hom
+    P.ringCatSheaf.property K).hom
   have ht := congrArg T.map (pullbackUnitIso_sectionScalar p a)
   have key : T.map ((Scheme.Modules.pullback p).map
         (sectionScalar X.left a (SheafOfModules.unit X.left.ringCatSheaf))) ≫
@@ -1387,7 +1386,7 @@ private noncomputable def formulaFunctorUnitIso
       Scheme.Modules.pushforward (pullback.snd X.hom Y.hom) := by
   let e := Functor.isoWhiskerRight
     (tensorRightUnitIso (pullback X.hom Y.hom).presheaf
-      (pullback X.hom Y.hom).ringCatSheaf.2 _
+      (pullback X.hom Y.hom).ringCatSheaf.property _
       (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)))
     (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)) ≪≫
       Functor.leftUnitor _
@@ -1406,17 +1405,18 @@ private lemma formulaFunctorUnitIso_hom_app
   have h1 : (formulaFunctorUnitIso R X Y).hom.app K =
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
           ((tensorRightUnitIso (pullback X.hom Y.hom).presheaf
-            (pullback X.hom Y.hom).ringCatSheaf.2 _
+            (pullback X.hom Y.hom).ringCatSheaf.property _
             (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom))).hom.app K) ≫ 𝟙 _ := rfl
   have h2 : (integralTransformUnitIso R X Y K).hom =
       (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)).map
         (Stacks.SheafOfModules.Invertible.tensorProductIso (pullback X.hom Y.hom).presheaf
-            (pullback X.hom Y.hom).ringCatSheaf.2 (Iso.refl K)
+            (pullback X.hom Y.hom).ringCatSheaf.property (Iso.refl K)
             (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)) ≪≫
           Stacks.SheafOfModules.Invertible.tensorProductRightUnitor
-            (pullback X.hom Y.hom).presheaf (pullback X.hom Y.hom).ringCatSheaf.2 K).hom := rfl
+            (pullback X.hom Y.hom).presheaf (pullback X.hom Y.hom).ringCatSheaf.property
+                K).hom := rfl
   have h3 := tensorRightUnitIso_hom_app (pullback X.hom Y.hom).presheaf
-    (pullback X.hom Y.hom).ringCatSheaf.2
+    (pullback X.hom Y.hom).ringCatSheaf.property
     ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj (Scheme.unitModule X.left))
     (Scheme.Modules.pullbackUnitIso (pullback.fst X.hom Y.hom)) K
   rw [h1, h3, h2]

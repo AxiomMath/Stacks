@@ -311,10 +311,10 @@ public lemma map_limMap_eq
 /-- **A morphism of sheaves of modules on a scheme is an isomorphism as soon as it is one on the
 sections over every affine open**, the affine opens forming a basis of the topology. -/
 public lemma isIso_of_isIso_affineSections {X : Scheme.{u}} {M N : X.Modules}
-    (a : M ⟶ N) (ha : ∀ U : X.affineOpens, IsIso (a.val.app (op U.1))) :
+    (a : M ⟶ N) (ha : ∀ U : X.affineOpens, IsIso (a.val.app (op U.val))) :
     IsIso a := by
-  have hb : Opens.IsBasis (Set.range (fun A : X.affineOpens => A.1)) := by
-    have heq : Set.range (fun A : X.affineOpens => A.1) = X.affineOpens := by
+  have hb : Opens.IsBasis (Set.range (fun A : X.affineOpens => A.val)) := by
+    have heq : Set.range (fun A : X.affineOpens => A.val) = X.affineOpens := by
       ext W
       exact ⟨by rintro ⟨A, rfl⟩; exact A.property, fun hW => ⟨⟨W, hW⟩, rfl⟩⟩
     rw [heq]

@@ -152,8 +152,8 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 an affine open `U`: the spectrum of the affine blowup algebra `Γ(X, U)[I/a]`, mapped into the
 blowup through the chart of the relative `Proj` of the Rees algebra. -/
 private def affineBlowupChart (U : X.affineOpens) (a : I.ideal U) :
-    Spec (.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.1))
-      (Localization.Away (a : X.presheaf.obj (op U.1))))) ⟶ blowUp I :=
+    Spec (.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+      (Localization.Away (a : X.presheaf.obj (op U.val))))) ⟶ blowUp I :=
   (affineBlowupStandardOpenIso I U a).hom ≫
     Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp I U a
 
@@ -161,11 +161,11 @@ private def affineBlowupChart (U : X.affineOpens) (a : I.ideal U) :
 private theorem affineBlowupChart_blowUpToBase (U : X.affineOpens) (a : I.ideal U) :
     affineBlowupChart I U a ≫ blowUpToBase I =
       Spec.map (CommRingCat.ofHom
-        (algebraMap (X.presheaf.obj (op U.1))
-          (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.1))
-            (Localization.Away (a : X.presheaf.obj (op U.1)))))) ≫
-        U.2.isoSpec.inv ≫ U.1.ι := by
-  have hover := congrArg (fun t => t ≫ U.1.ι) (affineBlowupStandardOpenIso_over I U a)
+        (algebraMap (X.presheaf.obj (op U.val))
+          (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+            (Localization.Away (a : X.presheaf.obj (op U.val)))))) ≫
+        U.property.isoSpec.inv ≫ U.val.ι := by
+  have hover := congrArg (fun t => t ≫ U.val.ι) (affineBlowupStandardOpenIso_over I U a)
   simp only [Category.assoc] at hover
   simp only [affineBlowupChart, Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp,
     Category.assoc,
@@ -178,7 +178,7 @@ private theorem exists_affineBlowupChart_preimage (x : blowUp I) :
   obtain ⟨V, hV, hx, -⟩ := exists_isAffineOpen_mem_and_subset
     (X := X) (x := blowUpToBase I x) (U := ⊤) trivial
   let U : X.affineOpens := ⟨V, hV⟩
-  have hx' : x ∈ (blowUpToBase I ⁻¹ᵁ U.1).carrier := hx
+  have hx' : x ∈ (blowUpToBase I ⁻¹ᵁ U.val).carrier := hx
   rw [← blownUpAffine_chart_cover I U] at hx'
   obtain ⟨a, z, hz⟩ := Set.mem_iUnion.mp hx'
   refine ⟨U, a, (affineBlowupStandardOpenIso I U a).inv z, ?_⟩
@@ -458,9 +458,9 @@ private theorem lTensor_stalkMapLinear_injective_of_chart
 canonical morphism from the spectrum of the sections on the affine open. -/
 private theorem affineBlowupChart_comp_eq_fromSpec (U : X.affineOpens) (a : I.ideal U) :
     affineBlowupChart I U a ≫ blowUpToBase I =
-      Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (op U.1))
-        (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.1))
-          (Localization.Away (a : X.presheaf.obj (op U.1)))))) ≫ U.2.fromSpec := by
+      Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (op U.val))
+        (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+          (Localization.Away (a : X.presheaf.obj (op U.val)))))) ≫ U.property.fromSpec := by
   simpa only [IsAffineOpen.fromSpec, Category.assoc] using affineBlowupChart_blowUpToBase I U a
 
 /-- **Pullback to a blowup keeps an injection with flat source injective.** On the standard
@@ -477,12 +477,12 @@ private theorem mono_modulePullback_blowUpToBase
   intro x
   obtain ⟨U, a, y, rfl⟩ := exists_affineBlowupChart_preimage I x
   refine stalk_pullback_injective_of_tensor (blowUpToBase I).toLRSHom.toShHom φ _ ?_
-  exact lTensor_stalkMapLinear_injective_of_chart (blowUpToBase I) U.2
-    (CommRingCat.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.1))
-      (Localization.Away (a : X.presheaf.obj (op U.1)))))
+  exact lTensor_stalkMapLinear_injective_of_chart (blowUpToBase I) U.property
+    (CommRingCat.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+      (Localization.Away (a : X.presheaf.obj (op U.val)))))
     (affineBlowupChart I U a) (affineBlowupChart_comp_eq_fromSpec I U a)
     (fun ψ hψ => lTensor_injective_affineBlowupAlgebra (I.ideal U)
-      (a : X.presheaf.obj (op U.1)) ψ hψ) y φ
+      (a : X.presheaf.obj (op U.val)) ψ hψ) y φ
     ((AlgebraicGeometry.SheafOfModules.isFlat_iff_stalk_flat X.toRingedSpace.sheaf M).mp hM _)
     (by exact @OXModule.stalkMapAdd_injective_of_mono _ M N φ hφ _)
 

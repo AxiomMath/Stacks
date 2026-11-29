@@ -192,23 +192,23 @@ theorem exists_eq_smul_of_forall_mem [ValuationRing A] (L : X.Modules)
   classical
   have := valuationRing_Γ_Spec (A := A)
   choose! W hxW r hrP t ht using H
-  obtain ⟨T, hT⟩ := hC.elim_finite_subcover (fun c : C => (W c : Set X)) (fun c => (W c).2)
+  obtain ⟨T, hT⟩ := hC.elim_finite_subcover (fun c : C => (W c : Set X)) (fun c => (W c).is_open')
     (fun c hc => Set.mem_iUnion.2 ⟨⟨c, hc⟩, hxW c hc⟩)
   have hcov : ∀ y : X, ∃ c ∈ T, y ∈ W c := by
     intro y
     obtain ⟨c, hc, hyc⟩ := hspec y
     obtain ⟨c', hc'T, hc'⟩ := Set.mem_iUnion₂.1 (hT hc)
-    exact ⟨c', hc'T, hyc.mem_open (W c').2 hc'⟩
+    exact ⟨c', hc'T, hyc.mem_open (W c').is_open' hc'⟩
   obtain ⟨π, hπP, hdvd⟩ : ∃ π ∈ P, ∀ c ∈ T, π ∣ r c :=
-    exists_mem_forall_dvd T _ fun c _ => hrP c c.2
+    exists_mem_forall_dvd T _ fun c _ => hrP c c.property
   choose! d hd using hdvd
   let ι := {c : C // c ∈ T}
-  let U : ι → X.Opens := fun c => W c.1
+  let U : ι → X.Opens := fun c => W c.val
   let u : ∀ c : ι, Γ(L, U c) := fun c =>
-    (f.appLE ⊤ (U c) (le_preimage_top f (U c)) (d c.1)) • t c.1
+    (f.appLE ⊤ (U c) (le_preimage_top f (U c)) (d c.val)) • t c.val
   have hsu : ∀ c : ι, resF L le_top s = (f.appLE ⊤ (U c) (le_preimage_top f (U c)) π) • u c := by
     intro c
-    rw [ht c.1 c.1.2, hd c.1 c.2, map_mul, mul_smul]
+    rw [ht c.val c.val.property, hd c.val c.property, map_mul, mul_smul]
   have hcovU : (⊤ : X.Opens) ≤ ⨆ c : ι, U c := fun y _ => by
     obtain ⟨c, hc, hyc⟩ := hcov y
     exact Opens.mem_iSup.2 ⟨⟨c, hc⟩, hyc⟩
@@ -340,13 +340,14 @@ theorem Γgerm_mem_smul_top_iff [ValuationRing A] (L : X.Modules) (s : Γ(L, ⊤
 /-- Every point of the support of an invertible module has an affine neighbourhood inside a
 trivializing open. -/
 private theorem exists_affineOpen_trivialization (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (x : X) :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (x : X) :
     ∃ (U V : X.Opens), IsAffineOpen U ∧ x ∈ U ∧ U ≤ V ∧
       Nonempty (Stacks.SheafDescent.Trivialization X.presheaf L.val V) := by
   obtain ⟨V, hV, htriv⟩ := Stacks.SheafRankOne.exists_cover_trivialization_of_isInvertible
-    (X := X.toRingedSpace) X.ringCatSheaf.2 L
+    (X := X.toRingedSpace) X.ringCatSheaf.property L
   obtain ⟨z, hxz⟩ : ∃ z : X, x ∈ V z := Opens.mem_iSup.mp (hV ▸ Opens.mem_top x)
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hxz (V z).2
+  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hxz (V
+      z).is_open'
   exact ⟨U, V z, hU, hxU, hUV, htriv z⟩
 
 /-- A function on an affine open vanishing at `x` lies in the vanishing ideal of the closure of
@@ -360,10 +361,10 @@ private theorem mem_vanishingIdeal_closure_of_notMem_basicOpen {Y : Scheme.{u}} 
   have hspec : x ⤳ hU.fromSpec p := specializes_iff_mem_closure.2 hp
   by_contra hcp
   have hpb : hU.fromSpec p ∈ Y.basicOpen c := by
-    rw [hU.mem_basicOpen_iff_notMem_primeIdealOf c (hU.fromSpec_mem p),
+    rw [hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨_, hU.fromSpec_mem p⟩ c,
       hU.primeIdealOf_fromSpec]
     exact hcp
-  exact hxb (hspec.mem_open (Y.basicOpen c).2 hpb)
+  exact hxb (hspec.mem_open (Y.basicOpen c).is_open' hpb)
 
 /-- **Going down along a flat quotient.** If `Γ(X, V') ⧸ (a)` is flat over `Γ(S, W)` and `a`
 vanishes at `x ∈ V'`, then `a` vanishes at a point of `V'` over every generization of `f x`. -/
@@ -391,7 +392,7 @@ private theorem exists_mem_primeIdealOf_of_flat_quotient {X S : Scheme.{u}} (f :
       sup_eq_left.2 hker]
     exact congrArg PrimeSpectrum.asIdeal
       (IsAffineOpen.comap_primeIdealOf_appLE W hW V' hV' hV'W hxV')
-  have hηW : η ∈ W := hηx.mem_open W.2 (hV'W hxV')
+  have hηW : η ∈ W := hηx.mem_open W.is_open' (hV'W hxV')
   have hle : (hW.primeIdealOf ⟨η, hηW⟩).asIdeal ≤ (hW.primeIdealOf ⟨f x, hV'W hxV'⟩).asIdeal := by
     refine (PrimeSpectrum.le_iff_specializes _ _).2 ?_
     refine Specializes.map ?_ (hW.isoSpec.hom.continuous)
@@ -464,13 +465,13 @@ theorem mem_nonvanishingLocus_of_not_mem [ValuationRing A] [Flat f] [LocallyOfFi
     exact fun h => hxb h.2
   have haq : a ∈ (hV'.primeIdealOf ⟨x, hxV'⟩).asIdeal := by
     by_contra h
-    exact hxa ((hV'.mem_basicOpen_iff_notMem_primeIdealOf a hxV').2 h)
+    exact hxa ((hV'.mem_basicOpen_iff_notMem_primeIdealOf ⟨x, hxV'⟩ a).2 h)
   have hηx : genericPoint (Spec (.of A)) ⤳ f x :=
     (genericPoint_spec (Spec (.of A))).specializes (Set.mem_univ _)
   obtain ⟨y, hyV', hfy, hya⟩ :=
     exists_mem_primeIdealOf_of_flat_quotient f hW hV' hV'W hflat hxV' haq hηx
   -- `s` does not vanish at `y`, yet `a` lies in the prime of `y`
-  refine (hV'.mem_basicOpen_iff_notMem_primeIdealOf a hyV').1 ?_ hya
+  refine (hV'.mem_basicOpen_iff_notMem_primeIdealOf ⟨y, hyV'⟩ a).1 ?_ hya
   rw [ha, Scheme.basicOpen_res]
   exact ⟨hyV', (Set.ext_iff.1 (Stacks.NonvanishingOpen.nonvanishingLocus_inter t s) y).1
     ⟨hgen y hfy, hV'U hyV'⟩⟩
@@ -698,7 +699,7 @@ omit [IsDomain A] in
 /-- An invertible module on a scheme is finite locally free of rank one, quasi-coherent, of
 finite presentation and, over a flat base, flat over the base. -/
 theorem isFlatOver_and_isFinitePresentation_of_isInvertible [Flat f] (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     L.IsQuasicoherent ∧ L.IsFinitePresentation ∧ IsFlatOver f.toLRSHom.toShHom L := by
   have hL1 := Stacks.SheafOfModules.isFiniteLocallyFreeOfRank_one_of_isInvertible
     (X := X.toRingedSpace) L
@@ -715,7 +716,7 @@ over a valuation ring form a finite module**, by [Stacks, Tag 0A1H]: `RΓ(X, L)`
 perfect ([Stacks, Tag 0B91]), so its cohomology is coherent ([Stacks, Tag 0EX6]). -/
 theorem finite_sections_of_isInvertible
     [ValuationRing A] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
-    (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     letI : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
     Module.Finite A Γ(L, ⊤) := by
   obtain ⟨hqc, hfpL, hflat⟩ := isFlatOver_and_isFinitePresentation_of_isInvertible f L
@@ -757,7 +758,7 @@ private theorem exists_specializes_closedPoint_of_isProper [ValuationRing A] [Is
 point.** For points `x` and `ξ ⤳ x` of an integral fibre, the germ of `s` lies in the submodule
 generated by the maximal ideal of the base at `x` exactly when it does at `ξ`. -/
 private theorem Γgerm_mem_smul_top_iff_of_isIntegral [ValuationRing A] (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (s : Γ(L, ⊤))
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (s : Γ(L, ⊤))
     (m : Spec (.of A)) [IsIntegral (f.fiber m)] {x ξ : X} (hx : f x = m) (hξm : f ξ = m)
     (hξx : ξ ⤳ x) :
     (L.presheaf.Γgerm x).hom s ∈ (Ideal.map (f.stalkMap x).hom
@@ -768,7 +769,7 @@ private theorem Γgerm_mem_smul_top_iff_of_isIntegral [ValuationRing A] (L : X.M
         (⊤ : Submodule (X.presheaf.stalk ξ)
           (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf ξ)) := by
   obtain ⟨U, V, -, hxU, hUV, ⟨t⟩⟩ := exists_affineOpen_trivialization L x
-  have hξU : ξ ∈ U := hξx.mem_open U.2 hxU
+  have hξU : ξ ∈ U := hξx.mem_open U.is_open' hxU
   rw [Γgerm_mem_smul_top_iff f L s t hUV hxU, Γgerm_mem_smul_top_iff f L s t hUV hξU]
   exact germ_mem_map_maximalIdeal_iff_of_isIntegral f m hx hξm hxU hξU _
 
@@ -825,16 +826,16 @@ fibre is integral, and that `K = H⁰(X_K, 𝒪_{X_K})`. Then `L` is trivial. -/
 theorem isTrivial_of_isTrivial_genericFiber
     [ValuationRing A] (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
     [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
-    (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgen : SheafOfModules.IsTrivial
       (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).presheaf
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).ringCatSheaf.2
+      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).ringCatSheaf.property
       ((modulePullback (pullback.fst f
         (Spec.map (CommRingCat.ofHom (algebraMap A K)))).toLRSHom.toShHom).obj L))
     [IsIntegral (f.fiber (IsLocalRing.closedPoint A))]
     (hΓ : Function.Bijective
       (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).appTop.hom) :
-    SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.2 L := by
+    SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
   obtain ⟨hqc, hfpL, hflat⟩ := isFlatOver_and_isFinitePresentation_of_isInvertible f L
   let : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
   have hfin := finite_sections_of_isInvertible f L

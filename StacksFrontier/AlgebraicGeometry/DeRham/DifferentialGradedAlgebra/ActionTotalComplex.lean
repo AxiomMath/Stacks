@@ -6,8 +6,6 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedForgetColimi
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 open CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct

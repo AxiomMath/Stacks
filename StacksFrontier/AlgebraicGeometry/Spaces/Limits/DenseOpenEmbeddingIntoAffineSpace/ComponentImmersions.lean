@@ -64,8 +64,6 @@ namespace AlgebraicGeometry.Space
 attribute [local instance]
   AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ComponentImmersions
@@ -353,12 +351,12 @@ private theorem exists_dense_open_factor_through_scheme_of_genericPoint
   let l' : L' ⟶ W' := ObjectProperty.homMk L.ι
   let P := AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS g' l'
   have sq := AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS g' l'
-  let j : P.1 ⟶ Y := pullback.fst g L.ι
-  let k : P.1 ⟶ L.toFunctor := pullback.snd g L.ι
+  let j : P.obj ⟶ Y := pullback.fst g L.ι
+  let k : P.obj ⟶ L.toFunctor := pullback.snd g L.ι
   have hj : AlgebraicGeometry.Space.IsOpenImmersion B S hS j :=
     AlgebraicGeometry.Space.isOpenImmersion_of_isPullback B S hS sq.flip hL.2
   obtain ⟨p, hp, _⟩ := AlgebraicGeometry.Space.exists_point_of_isPullback B S hS sq η ξ hξ.symm
-  have hjdense : DenseRange (AlgebraicGeometry.Space.pointsMap B S hS P.1 j) :=
+  have hjdense : DenseRange (AlgebraicGeometry.Space.pointsMap B S hS P.obj j) :=
     denseRange_of_isGenericPoint_mem_range hη ⟨p, hp⟩
   let :=
     (isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hW.1).2
@@ -374,7 +372,7 @@ private theorem exists_dense_open_factor_through_scheme_of_genericPoint
     exact MorphismProperty.RespectsIso.precomp Q.presheaf e.hom (L.ι ≫ W.ι)
       (immersion_comp B S hS L.ι W.ι hLI
         (closedSubspace_immersion B S hS W.ι hW.2))
-  refine ⟨P.1, P.2, j, hj, by change Mono (pullback.fst g L.ι); infer_instance,
+  refine ⟨P.obj, P.property, j, hj, by change Mono (pullback.fst g L.ι); infer_instance,
     ⟨p, hp⟩, hjdense, U, a, b, hb, ?_⟩
   dsimp only [a, b]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -436,7 +434,7 @@ private theorem exists_affine_open_scheme_neighborhood
     obtain ⟨V, hV, hxV, _⟩ := exists_isAffineOpen_mem_and_subset
       (X := X) (x := δ (IsLocalRing.closedPoint p.carrier))
       (U := ⊤) (by trivial)
-    let A₀ : B.Schemes := ⟨V.toScheme, (Scheme.size_coe_opens_le _ V).trans_lt T.left.2⟩
+    let A₀ : B.Schemes := ⟨V.toScheme, (Scheme.size_coe_opens_le _ V).trans_lt T.left.property⟩
     let i₀ : A₀ ⟶ T.left := ObjectProperty.homMk V.ι
     let A : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (i₀ ≫ T.hom)
     let i : A ⟶ T := Over.homMk i₀
@@ -515,34 +513,34 @@ private theorem exists_component_open_factor_through_scheme
   obtain ⟨η, hη⟩ := genericPoint_of_irreducibleComponent C hC
   let E := AlgebraicGeometry.Space.openSubspacesOrderIso B S hS Y hY
   let D := E.symm ⟨componentGenericOpen C, componentGenericOpen_isOpen C⟩
-  have hD : AlgebraicGeometry.Space.IsOpenSubspace B S hS D.1 := D.2
-  let := AlgebraicGeometry.Space.pointTopology B S hS D.1.toFunctor
-  let e := AlgebraicGeometry.Space.pointsMap B S hS D.1.toFunctor D.1.ι
+  have hD : AlgebraicGeometry.Space.IsOpenSubspace B S hS D.val := D.property
+  let := AlgebraicGeometry.Space.pointTopology B S hS D.val.toFunctor
+  let e := AlgebraicGeometry.Space.pointsMap B S hS D.val.toFunctor D.val.ι
   have hE : Set.range e = componentGenericOpen C := by
     rw [← AlgebraicGeometry.Space.openSubspacesOrderIso_apply B S hS Y hY D]
-    exact congrArg (fun U : Opens (AlgebraicGeometry.Space.points B S hS Y) => U.1)
+    exact congrArg (fun U : Opens (AlgebraicGeometry.Space.points B S hS Y) => U.carrier)
       (E.apply_symm_apply _)
   have he : Topology.IsEmbedding e :=
-    AlgebraicGeometry.Space.isEmbedding_pointsMap_of_isImmersion B S hS hY D.1.ι
-      (immersion_of_openImmersion B S hS D.1.ι hD.2)
+    AlgebraicGeometry.Space.isEmbedding_pointsMap_of_isImmersion B S hS hY D.val.ι
+      (immersion_of_openImmersion B S hS D.val.ι hD.2)
   obtain ⟨η', hη'⟩ : η ∈ Set.range e := hE ▸ genericPoint_mem_componentGenericOpen C hC hη
   have hηgeneric : IsGenericPoint η'
-      (Set.univ : Set (AlgebraicGeometry.Space.points B S hS D.1.toFunctor)) := by
+      (Set.univ : Set (AlgebraicGeometry.Space.points B S hS D.val.toFunctor)) := by
     rw [isGenericPoint_def, he.closure_eq_preimage_closure_image, Set.image_singleton,
       hη', hη.def]
     exact Set.eq_univ_of_forall fun x =>
       componentGenericOpen_subset C (hE ▸ Set.mem_range_self x)
-  let : TopologicalSpace.NoetherianSpace (AlgebraicGeometry.Space.points B S hS D.1.toFunctor) :=
+  let : TopologicalSpace.NoetherianSpace (AlgebraicGeometry.Space.points B S hS D.val.toFunctor) :=
     he.isInducing.noetherianSpace
-  have hDqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS D.1.toFunctor :=
+  have hDqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS D.val.toFunctor :=
     (AlgebraicGeometry.Space.isQuasiCompactSpace_iff_compactSpace_points
-      B S hS D.1.toFunctor hD.1).2
+      B S hS D.val.toFunctor hD.1).2
       inferInstance
   have hq := AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace
-    B S hS hZ hX hXqs hDqc (D.1.ι ≫ f)
+    B S hS hZ hX hXqs hDqc (D.val.ι ≫ f)
   obtain ⟨P, hP, j, hj, hjmono, hηP, hjdense, U, a, b, hb, hfac⟩ :=
     exists_dense_open_factor_through_scheme_of_genericPoint B S hS hZ
-      (D.1.ι ≫ f) hD.1 hX hXqs hq η' hηgeneric
+      (D.val.ι ≫ f) hD.1 hX hXqs hq η' hηgeneric
   let := AlgebraicGeometry.Space.pointTopology B S hS P
   let : Mono j := hjmono
   obtain ⟨p, hp⟩ := hηP
@@ -552,9 +550,9 @@ private theorem exists_component_open_factor_through_scheme
     rw [isGenericPoint_def, hjEmb.closure_eq_preimage_closure_image, Set.image_singleton,
       hp, hηgeneric.def, Set.preimage_univ]
   let q := AlgebraicGeometry.Space.pointsMap B S hS P j
-  have hcomp : AlgebraicGeometry.Space.pointsMap B S hS P (j ≫ D.1.ι) = e ∘ q :=
-    funext (pointsMap_comp_point B S hS j D.1.ι)
-  refine ⟨P, hP, j ≫ D.1.ι, openImmersion_comp B S hS j D.1.ι hj hD.2, inferInstance,
+  have hcomp : AlgebraicGeometry.Space.pointsMap B S hS P (j ≫ D.val.ι) = e ∘ q :=
+    funext (pointsMap_comp_point B S hS j D.val.ι)
+  refine ⟨P, hP, j ≫ D.val.ι, openImmersion_comp B S hS j D.val.ι hj hD.2, inferInstance,
     ⟨p, hpgen⟩, ⟨?_, ?_⟩, U, a, b, hb, ?_⟩
   · rw [hcomp, ← hE]
     exact Set.range_comp_subset_range q e

@@ -231,12 +231,12 @@ abbrev thickeningExtensionOf : SquareZeroAlgebraExtension k G :=
 theorem thickeningExtensionOf_incl_ideal (U : (Opens X.carrier)ᵒᵖ)
     (y : Stacks.Sites.Conormal.kernelIdeal P.reduction.hom U) :
     P.thickeningExtensionOf.incl U (P.ideal.app U y) =
-      (inverseImageUnit P.thickening).hom.app U y.1 := by
+      (inverseImageUnit P.thickening).hom.app U y.val := by
   have h1 : P.thickeningKernelIso.hom.val.app U (P.thickeningKernelIso.inv.val.app U
       (P.ideal.app U y)) = P.ideal.app U y :=
     ConcreteCategory.congr_hom (congrArg (fun φ => φ.val.app U) P.thickeningKernelIso.inv_hom_id) _
   have h2 : (kernel.ι (structureSheafModuleHom P.thickening)).val.app U
-      (P.thickeningKernelIso.inv.val.app U (P.ideal.app U y)) = y.1 :=
+      (P.thickeningKernelIso.inv.val.app U (P.ideal.app U y)) = y.val :=
     (congrArg (fun φ => φ.val.app U (P.ideal.app U y)) P.thickeningKernelIso_inv_ι).trans
       (P.incl_ideal U y)
   have h3 := thickeningExtension_incl_kernelIso P.isFirstOrderThickening_thickening P.over k

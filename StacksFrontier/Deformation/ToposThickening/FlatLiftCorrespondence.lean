@@ -89,7 +89,7 @@ consumes, and condition (1) supplies the remaining comparison.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -97,8 +97,8 @@ universe v u w v' u' vS uS wS vS' uS' wS' e
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v', u', w}}
-  {S : RingedTopos.{vS, uS, wS}} {S' : RingedTopos.{vS', uS', wS'}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
+  {S : RingedSite.{uS, vS, wS}} {S' : RingedSite.{uS', vS', wS'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [S.J.HasSheafCompose (forget RingCat.{wS})] [S'.J.HasSheafCompose (forget RingCat.{wS'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -142,7 +142,7 @@ theorem isFlat_baseModule_of_fixedActionIdentity
     (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
-    (hE : (extensionActionMap hi E).1 = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
+    (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
         i)).flip.obj F).obj hi.I)) :
     AlgebraicGeometry.SheafOfModules.IsFlat (baseModule f' E.Z.left) := by
   refine ((isFlat_iff_isIso_canonicalMap i t f f' hi ht comm F E.Z.left E.g

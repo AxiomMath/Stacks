@@ -106,7 +106,7 @@ theorem isOpen_range_pointsMap_ι_of_isOpenSubspace (hY : IsAlgebraicSpace B S h
     (V : Subfunctor Y) (hV : IsOpenSubspace B S hS V) :
     IsOpen (Set.range (pointsMap B S hS V.toFunctor V.ι)) :=
   openSubspacesOrderIso_apply B S hS Y hY ⟨V, hV⟩ ▸
-    (openSubspacesOrderIso B S hS Y hY ⟨V, hV⟩).2
+    (openSubspacesOrderIso B S hS Y hY ⟨V, hV⟩).is_open'
 
 /-- The preimage of an open subspace of the target under a chart of it is cut out by an open
 subset of the representing scheme: the preimage is open in the points of the chart, and on a
@@ -333,7 +333,7 @@ private theorem exists_chart_fiberDimension_le (hX : IsAlgebraicSpace B S hS X)
         (BigFppfOver.toScheme B S hS).obj Z ↦ k q)
       (pullback.condition (f := (BigFppfOver.toScheme B S hS).map h) (g := W.ι))
   obtain ⟨yV, hyV⟩ := exists_pointsMap_eq_of_map_mem_chartOpen B S hS hW h _
-    (by rw [hq']; exact (pullback.snd ((BigFppfOver.toScheme B S hS).map h) W.ι q).2)
+    (by rw [hq']; exact (pullback.snd ((BigFppfOver.toScheme B S hS).map h) W.ι q).property)
   have hcompat : pointsMap B S hS X f
       (pointsMap B S hS (yoneda.obj U) a
         ((schemePointRepresentative B S hS U
@@ -385,8 +385,6 @@ private theorem exists_chart_fiberDimension_le (hX : IsAlgebraicSpace B S hS X)
 
 /-! ### The theorem -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the pullbacks of presheaves on the big fppf site (`pullback.snd`)
 /-- **Stacks 0878.** A flat morphism of algebraic spaces over `S` locally of finite type has
 relative dimension at most `d` if its restriction over a dense open subspace of the target does,
 provided the morphism is locally of finite presentation or the open immersion is quasi-compact. -/

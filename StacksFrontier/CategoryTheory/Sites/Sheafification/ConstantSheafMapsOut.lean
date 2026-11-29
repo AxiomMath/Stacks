@@ -51,10 +51,10 @@ def constHomEquiv (E : Type w) (G : Cᵒᵖ ⥤ Type w) :
   toFun τ e := ⟨fun U ↦ τ.app U e, fun {U V} f ↦
     (ConcreteCategory.congr_hom (τ.naturality f) e).symm⟩
   invFun s :=
-    { app U := ↾fun e ↦ (s e).1 U
+    { app U := ↾fun e ↦ (s e).val U
       naturality U V f := by
         ext e
-        exact ((s e).2 f).symm }
+        exact ((s e).property f).symm }
   left_inv _ := rfl
   right_inv _ := rfl
 

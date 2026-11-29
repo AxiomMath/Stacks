@@ -260,7 +260,7 @@ noncomputable def sectionLift {T : BigFppfOver B U hU} {w : W ⟶ yoneda.obj Z}
     (σ : SectionsOver B U hU Z T W w) :
     yoneda.obj T ⨯ yoneda.obj Z ⟶
       pullback (terminal.from (yoneda.obj T)) (terminal.from W) :=
-  pullback.lift prod.fst σ.1 (terminal.hom_ext _ _)
+  pullback.lift prod.fst σ.val (terminal.hom_ext _ _)
 
 /-- The first component of `sectionLift` is the first projection. -/
 theorem sectionLift_comp_fst {T : BigFppfOver B U hU} {w : W ⟶ yoneda.obj Z}
@@ -272,7 +272,7 @@ theorem sectionLift_comp_fst {T : BigFppfOver B U hU} {w : W ⟶ yoneda.obj Z}
 /-- The second component of `sectionLift` is the section. -/
 theorem sectionLift_comp_snd {T : BigFppfOver B U hU} {w : W ⟶ yoneda.obj Z}
     (σ : SectionsOver B U hU Z T W w) :
-    sectionLift σ ≫ pullback.snd (terminal.from (yoneda.obj T)) (terminal.from W) = σ.1 :=
+    sectionLift σ ≫ pullback.snd (terminal.from (yoneda.obj T)) (terminal.from W) = σ.val :=
   pullback.lift_snd _ _ _
 
 /-- `sectionLift σ` is a section of the base change of `w`. -/
@@ -282,7 +282,7 @@ theorem sectionLift_comp_sectionAmbientProjection {T : BigFppfOver B U hU} {w : 
   refine prod.hom_ext ?_ ?_
   · rw [Category.assoc, sectionAmbientProjection_comp_fst, sectionLift_comp_fst, Category.id_comp]
   · rw [Category.assoc, sectionAmbientProjection_comp_snd, ← Category.assoc, sectionLift_comp_snd,
-      σ.2, Category.id_comp]
+      σ.property, Category.id_comp]
 
 /-- `sectionLift σ` is a monomorphism, being a section. -/
 theorem mono_sectionLift {T : BigFppfOver B U hU} {w : W ⟶ yoneda.obj Z}
@@ -329,7 +329,7 @@ is the section. -/
 private theorem sectionLiftRangeIso_hom_comp_ι_comp_snd {T : BigFppfOver B U hU}
     {w : W ⟶ yoneda.obj Z} (σ : SectionsOver B U hU Z T W w) :
     (sectionLiftRangeIso σ).hom ≫ (Subfunctor.range (sectionLift σ)).ι ≫
-      pullback.snd (terminal.from (yoneda.obj T)) (terminal.from W) = σ.1 := by
+      pullback.snd (terminal.from (yoneda.obj T)) (terminal.from W) = σ.val := by
   rw [← Category.assoc, sectionLiftRangeIso_hom_comp_ι, sectionLift_comp_snd]
 
 /-- The image of `sectionLift σ` is an algebraic space, being isomorphic to `T × Z`. -/

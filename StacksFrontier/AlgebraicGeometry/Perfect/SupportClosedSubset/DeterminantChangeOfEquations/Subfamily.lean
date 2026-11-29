@@ -85,7 +85,7 @@ variable {m n : ℕ} (e : Fin n → Γ(X, ⊤)) (φ : Fin m ↪o Fin n) (F : X.M
 the whole family. -/
 public def subfamilyIndex {p : ℕ} (q : CechCochains.OrdIndex (I := Fin m) p) :
     CechCochains.OrdIndex (I := Fin n) p :=
-  ⟨φ ∘ q.1, φ.strictMono.comp q.2⟩
+  ⟨φ ∘ q.val, φ.strictMono.comp q.property⟩
 
 /-- The projection of a positive-degree term of the extended alternating Čech complex of a
 family of equations onto the corresponding term for a subfamily: it keeps the components

@@ -47,6 +47,13 @@ of scheme sources (`AlgebraicGeometry.Space.isPseudoCoherentFrom_of_isFpqcCoveri
 * [Stacks Project, Lemma 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -67,10 +74,10 @@ pullback along every morphism of algebraic spaces carries an `m`-pseudo-coherent
 def DerivedPullbackPreservesPseudoCoherence
     (hL : BottomRankStratum.HasDerivedModulePullbacks B S hS) : Prop :=
   ∀ {Z W : AlgebraicSpaces B S hS} (g : Z ⟶ W)
-      (E : DerivedCategory (Modules.{u, u} B S hS W.1 W.2)) (m : ℤ),
-    (smallEtaleRingedSite B S hS W.1 W.2).IsPseudoCoherentFrom E m →
+      (E : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) (m : ℤ),
+    (smallEtaleRingedSite B S hS W.obj W.property).IsPseudoCoherentFrom E m →
       haveI := hL g
-      (smallEtaleRingedSite B S hS Z.1 Z.2).IsPseudoCoherentFrom
+      (smallEtaleRingedSite B S hS Z.obj Z.property).IsPseudoCoherentFrom
         ((smallEtaleDerivedModulePullback B S hS g).obj E) m
 
 /-- **The composition isomorphism of Stacks 0D6D** for the derived pullbacks `hL`: the derived
@@ -79,7 +86,7 @@ pullbacks along `b` and along `a`. -/
 def HasDerivedModulePullbackCompIso
     (hL : BottomRankStratum.HasDerivedModulePullbacks B S hS) : Prop :=
   ∀ {Z W V : AlgebraicSpaces B S hS} (a : Z ⟶ W) (b : W ⟶ V)
-      (E : DerivedCategory (Modules.{u, u} B S hS V.1 V.2)),
+      (E : DerivedCategory (Modules.{u, u} B S hS V.obj V.property)),
     haveI := hL (a ≫ b)
     haveI := hL a
     haveI := hL b
@@ -98,13 +105,13 @@ def FpqcDescentOfPseudoCoherenceOnSchemes
       (g : ∀ i, T i ⟶ X),
     (∀ i, ∃ Z : BigFppfOver B S hS, Nonempty ((T i).obj ≅ yoneda.obj Z)) →
       IsFpqcCovering B S hS (fun i => (g i).hom) →
-      ∀ (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2)) (m : ℤ),
+      ∀ (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (m : ℤ),
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor
-          (Modules.{u, u} B S hS X.1 X.2) n).obj E).IsQuasicoherentOnSite) →
+          (Modules.{u, u} B S hS X.obj X.property) n).obj E).IsQuasicoherentOnSite) →
         (∀ i, haveI := hL (g i)
-          (smallEtaleRingedSite B S hS (T i).1 (T i).2).IsPseudoCoherentFrom
+          (smallEtaleRingedSite B S hS (T i).obj (T i).property).IsPseudoCoherentFrom
             ((smallEtaleDerivedModulePullback B S hS (g i)).obj E) m) →
-        (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherentFrom E m
+        (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E m
 
 /-! ### Stacks 0DL1 -/
 
@@ -112,9 +119,9 @@ def FpqcDescentOfPseudoCoherenceOnSchemes
 an isomorphism of `D(𝒪_X)`: the witnessing `m`-pseudo-coherent complex is unchanged and its
 comparison isomorphism is composed with the given one. -/
 private theorem isPseudoCoherentFrom_transport {X : AlgebraicSpaces B S hS}
-    {E E' : DerivedCategory (Modules.{u, u} B S hS X.1 X.2)} (m : ℤ)
-    (h : (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherentFrom E m) (ε : E ≅ E') :
-    (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherentFrom E' m := by
+    {E E' : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)} (m : ℤ)
+    (h : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E m) (ε : E ≅ E') :
+    (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E' m := by
   obtain ⟨K, hK, ⟨eK⟩⟩ := h
   exact ⟨K, hK, ⟨eK ≪≫ ε⟩⟩
 
@@ -138,16 +145,17 @@ theorem isPseudoCoherentFrom_iff_forall_fpqcCovering
     (hschemes : FpqcDescentOfPseudoCoherenceOnSchemes.{u, v} B S hS hL)
     {I : Type v} {X : AlgebraicSpaces B S hS} {Xi : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Xi i ⟶ X) (hf : IsFpqcCovering B S hS fun i => (f i).hom)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
+    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS X.1 X.2) n).obj E).IsQuasicoherentOnSite)
+      (Modules.{u, u} B S hS X.obj X.property) n).obj E).IsQuasicoherentOnSite)
     (m : ℤ) :
-    (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherentFrom E m ↔
+    (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherentFrom E m ↔
       ∀ i, haveI := hL (f i)
-        (smallEtaleRingedSite B S hS (Xi i).1 (Xi i).2).IsPseudoCoherentFrom
+        (smallEtaleRingedSite B S hS (Xi i).obj (Xi i).property).IsPseudoCoherentFrom
           ((smallEtaleDerivedModulePullback B S hS (f i)).obj E) m := by
   refine ⟨fun h i => hpull (f i) E m h, fun h => ?_⟩
-  obtain ⟨Z, e, -, hcov⟩ := exists_fpqc_scheme_refinement B S hS X.2 (fun i => (Xi i).2)
+  obtain ⟨Z, e, -, hcov⟩ := exists_fpqc_scheme_refinement B S hS X.property (fun i =>
+      (Xi i).property)
     (fun i => (f i).hom) hf
   set T : I → AlgebraicSpaces B S hS :=
     fun i => ⟨yoneda.obj (Z i), isAlgebraicSpace_yoneda B S hS (Z i)⟩

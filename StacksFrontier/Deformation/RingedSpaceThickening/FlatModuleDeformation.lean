@@ -353,7 +353,7 @@ theorem existsUnique_identityLiftDifference (hi : IsFirstOrderThickening D.i) (h
     ∃! δ : F ⟶ baseIdealTensor D F,
       infinitesimalHomEquiv D.i hi A.module' A.module'
             ((liftHomEquiv D A).symm δ ≫ (infinitesimalTensorIso D hs A.module' A.flat).hom) ≫
-          infinitesimalι D.i A.module' + φ₁.1 = φ₂.1 := by
+          infinitesimalι D.i A.module' + φ₁.val = φ₂.val := by
   obtain ⟨δ₀, hδ₀, huniq⟩ := mapLift_isPrincipalHomogeneous_tensor D hi hs A.module' A.module'
     A.flat (𝟙 ((modulePullback D.i).obj A.module'))
     ⟨⟨𝟙 A.module', (modulePullback D.i).map_id A.module'⟩⟩ φ₁ φ₂
@@ -433,10 +433,12 @@ noncomputable def identityLiftAutEquiv (hi : IsFirstOrderThickening D.i) (hs : D
     { φ : A.module' ≅ A.module' //
         (modulePullback D.i).map φ.hom = 𝟙 ((modulePullback D.i).obj A.module') } ≃
       (F ⟶ baseIdealTensor D F) where
-  toFun φ := (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A φ.1.hom φ.2).exists.choose
+  toFun φ := (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A φ.val.hom
+      φ.property).exists.choose
   invFun δ := ⟨identityLiftAut D hi hs A δ, modulePullback_map_identityLiftAut_hom D hi hs A δ⟩
   left_inv φ := Subtype.ext (Iso.ext
-    (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A φ.1.hom φ.2).exists.choose_spec.symm)
+    (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A φ.val.hom
+        φ.property).exists.choose_spec.symm)
   right_inv δ :=
     (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A _
       (modulePullback_map_identityLiftAut_hom D hi hs A δ)).unique
@@ -448,8 +450,8 @@ theorem identityLiftAutEquiv_spec (hi : IsFirstOrderThickening D.i) (hs : D.IsSt
     {F : SheafOfModules.{u} (structureSheafRing D.X)} (A : FlatLift D F)
     (φ : { φ : A.module' ≅ A.module' //
       (modulePullback D.i).map φ.hom = 𝟙 ((modulePullback D.i).obj A.module') }) :
-    φ.1.hom = 𝟙 A.module' + liftInfinitesimalEndo D hi hs A (identityLiftAutEquiv D hi hs A φ) :=
-  (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A φ.1.hom φ.2).exists.choose_spec
+    φ.val.hom = 𝟙 A.module' + liftInfinitesimalEndo D hi hs A (identityLiftAutEquiv D hi hs A φ) :=
+  (existsUnique_eq_one_add_liftInfinitesimalEndo D hi hs A φ.val.hom φ.property).exists.choose_spec
 
 /-- **Stacks Project, Tag 08VR**, clause (3). Given a lift `ℱ'` of `ℱ` to an `𝒪_{X'}`-module
 flat over `S'`, the set of automorphisms of `ℱ'` which pull back to the identity of `ℱ` is
@@ -464,7 +466,7 @@ theorem exists_identityLiftAut_equiv_ext_zero [CategoryTheory.HasExt.{w}
     ∃ e : { φ : A.module' ≅ A.module' //
           (modulePullback D.i).map φ.hom = 𝟙 ((modulePullback D.i).obj A.module') } ≃
         CategoryTheory.Abelian.Ext.{w} F (baseIdealTensor D F) 0,
-      ∀ φ, φ.1.hom = 𝟙 A.module' +
+      ∀ φ, φ.val.hom = 𝟙 A.module' +
         liftInfinitesimalEndo D hi hs A (CategoryTheory.Abelian.Ext.homEquiv₀ (e φ)) :=
   ⟨(identityLiftAutEquiv D hi hs A).trans CategoryTheory.Abelian.Ext.homEquiv₀.symm, fun φ => by
     rw [Equiv.trans_apply, Equiv.apply_symm_apply]

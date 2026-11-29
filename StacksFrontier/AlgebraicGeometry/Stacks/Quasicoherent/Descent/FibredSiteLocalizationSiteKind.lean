@@ -119,7 +119,7 @@ public instance isDenseSubsite_localizationEquivalence_functor_kind (τ : SiteKi
     have hd : (Over.iteratedSliceForward (p.obj x)).IsDenseSubsite
         ((BigFppfOver.baseOverTopology B S hS τ).over (p.obj x))
         (BigFppfOver.baseOverTopology B ((BigFppfOver.toScheme B S hS).obj (p.obj x))
-          (p.obj x).left.2 τ) :=
+          (p.obj x).left.property τ) :=
       inferInstanceAs ((Over.iteratedSliceEquiv (p.obj x)).functor.IsDenseSubsite
         (((B.baseTopology τ).over (B.obj hS)).over (p.obj x))
         ((B.baseTopology τ).over (p.obj x).left))

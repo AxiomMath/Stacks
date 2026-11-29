@@ -81,8 +81,6 @@ universe u v w
 
 attribute [local instance] HasDerivedCategory.standard
 
-set_option backward.isDefEq.respectTransparency false
-
 open StacksDraft.PseudoCoherence StacksDraft.TorAmplitude
 
 /-! ### Relatively flat finite free presentations -/

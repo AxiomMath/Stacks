@@ -246,7 +246,7 @@ theorem immersionConormalSheafMap_derivationActionSheaf :
   refine Stacks.Immersion.isInducedConormalSheafMap_immersionConormalSheafMap i j a a' ca
     U hU V hV hUV I J eZ heZ eW heW x b ?_
   have hJ : (j.app V).hom (x : Γ(Y', V)) = 0 :=
-    Stacks.Immersion.app_eq_zero_of_mem j V hV J eW heW (x : Γ(Y', V)) x.2
+    Stacks.Immersion.app_eq_zero_of_mem j V hV J eW heW (x : Γ(Y', V)) x.property
   have hD : derivationSectionι hi q ca θ V ((j.app V).hom (x : Γ(Y', V))) = 0 :=
     (congrArg (fun z ↦ derivationSectionι hi q ca θ V z) hJ).trans
       (derivationSectionι_zero hi q ca θ V)

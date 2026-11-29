@@ -136,11 +136,11 @@ theorem isIso_plusPlusSheaf_map_homOfLe_of_isAffine
         ((BigAffineFppf.inclusion B S hS).obj W₀)) :=
       BigAffineFppf.isAffine_toScheme_obj B S hS W₀
     set t₀ := Q.toFunctor.map map₀.op s
-    have hmem : t₀.1 ∈ P.obj (op ((BigAffineFppf.inclusion B S hS).obj W₀)) :=
-      H _ hW t₀.1 t₀.2
+    have hmem : t₀.val ∈ P.obj (op ((BigAffineFppf.inclusion B S hS).obj W₀)) :=
+      H _ hW t₀.val t₀.property
     refine ⟨⟨_, P.map lift.op hmem⟩, ?_⟩
     apply Subtype.ext
-    change F.map lift.op (F.map map₀.op s.1) = _
+    change F.map lift.op (F.map map₀.op s.val) = _
     rw [← Functor.map_comp_apply, ← op_comp, hfac]
     rfl
   have hinj : Presheaf.IsLocallyInjective (BigFppfOver.topology B S hS)
@@ -372,18 +372,18 @@ variable {Y : ℕ → BigFppfOver B S hS} {t : ∀ n, Y n ⟶ Y (n + 1)} {X X' :
 
 /-- A chosen stage through which a section of the tower subfunctor factors. -/
 def towerIndex {U : (BigFppfOver B S hS)ᵒᵖ} (f : (towerSubfunctor ι).toFunctor.obj U) : ℕ :=
-  f.2.choose
+  f.property.choose
 
 /-- A chosen factorization of a section of the tower subfunctor through the stage
 `towerIndex f`. -/
 def towerLift {U : (BigFppfOver B S hS)ᵒᵖ} (f : (towerSubfunctor ι).toFunctor.obj U) :
     U.unop ⟶ Y (towerIndex f) :=
-  f.2.choose_spec.choose
+  f.property.choose_spec.choose
 
 /-- The chosen factorization is a factorization. -/
 theorem towerLift_comp {U : (BigFppfOver B S hS)ᵒᵖ} (f : (towerSubfunctor ι).toFunctor.obj U) :
-    towerLift f ≫ ι (towerIndex f) = f.1.down :=
-  f.2.choose_spec.choose_spec
+    towerLift f ≫ ι (towerIndex f) = f.val.down :=
+  f.property.choose_spec.choose_spec
 
 /-- The morphism of tower subfunctors sending a section `h ≫ ι n` of `X` to the section
 `h ≫ ι' n` of `X'`; it is well defined by `tower_comp_eq_of_comp_eq`. -/
@@ -405,8 +405,8 @@ def towerSubfunctorMap (hmono : ∀ n, Mono (ι n)) (hι : ∀ n, t n ≫ ι (n 
 theorem towerSubfunctorMap_app_down (hmono : ∀ n, Mono (ι n)) (hι : ∀ n, t n ≫ ι (n + 1) = ι n)
     (hι' : ∀ n, t n ≫ ι' (n + 1) = ι' n) {U : (BigFppfOver B S hS)ᵒᵖ}
     (f : (towerSubfunctor ι).toFunctor.obj U) {n : ℕ} (h : U.unop ⟶ Y n)
-    (hh : h ≫ ι n = f.1.down) :
-    ((towerSubfunctorMap hmono hι hι').app U f).1.down = h ≫ ι' n :=
+    (hh : h ≫ ι n = f.val.down) :
+    ((towerSubfunctorMap hmono hι hι').app U f).val.down = h ≫ ι' n :=
   tower_comp_eq_of_comp_eq t hmono hι hι' _ _ ((towerLift_comp f).trans hh.symm)
 
 /-- **One tower, two embeddings.** For two families of monomorphisms out of the stages of one
@@ -421,14 +421,14 @@ def towerSubfunctorIso (hmono : ∀ n, Mono (ι n)) (hmono' : ∀ n, Mono (ι' n
     ext U f
     apply Subtype.ext
     apply ULift.ext
-    obtain ⟨n, h, hh⟩ := f.2
+    obtain ⟨n, h, hh⟩ := f.property
     have h₁ := towerSubfunctorMap_app_down hmono hι hι' f h hh
     exact (towerSubfunctorMap_app_down hmono' hι' hι _ h h₁.symm).trans hh
   inv_hom_id := by
     ext U f
     apply Subtype.ext
     apply ULift.ext
-    obtain ⟨n, h, hh⟩ := f.2
+    obtain ⟨n, h, hh⟩ := f.property
     have h₁ := towerSubfunctorMap_app_down hmono' hι' hι f h hh
     exact (towerSubfunctorMap_app_down hmono hι hι' _ h h₁.symm).trans hh
 

@@ -320,17 +320,17 @@ private theorem locallyQuasiFinite_morphismRestrict_of_isPullback
 over a point of `U` is discrete. -/
 private theorem isDiscrete_preimage_singleton_of_morphismRestrict
     {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) [LocallyQuasiFinite (f ∣_ U)]
-    (x : U) : _root_.IsDiscrete (f ⁻¹' {x.1}) := by
+    (x : U) : _root_.IsDiscrete (f ⁻¹' {x.val}) := by
   have hs := ((f ∣_ U).isDiscrete_preimage_singleton x).image
     (f ⁻¹ᵁ U).ι.isEmbedding.toIsInducing
-  have he : (f ⁻¹ᵁ U).ι '' ((f ∣_ U) ⁻¹' {x}) = f ⁻¹' {x.1} := by
+  have he : (f ⁻¹ᵁ U).ι '' ((f ∣_ U) ⁻¹' {x}) = f ⁻¹' {x.val} := by
     apply Set.eq_of_subset_of_subset
     · rintro _ ⟨z, hz, rfl⟩
       exact (morphismRestrict_base_coe f U z).symm.trans (congrArg Subtype.val hz)
     · intro y hy
       have hyU : f y ∈ U := by
-        rw [show f y = x.1 from hy]
-        exact x.2
+        rw [show f y = x.val from hy]
+        exact x.property
       exact ⟨⟨y, hyU⟩, Subtype.ext ((morphismRestrict_base_coe f U ⟨y, hyU⟩).trans hy), rfl⟩
   exact he ▸ hs
 

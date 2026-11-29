@@ -204,7 +204,7 @@ theorem isEmpty_of_comp_involutionLeft_eq (hchar : (2 : k) ≠ 0) {T : Scheme.{u
   have ht : t ∈ U := ⟨y, hy⟩
   have hrange : Set.range (U.ι ≫ φ) ⊆ Set.range ((doubledLineData k).chart b) := by
     rintro _ ⟨u, rfl⟩
-    exact u.2
+    exact u.property
   let c : (U : Scheme.{u}) ⟶ (affineLine k).left :=
     IsOpenImmersion.lift ((doubledLineData k).chart b) (U.ι ≫ φ) hrange
   have hc : c ≫ (doubledLineData k).chart b = U.ι ≫ φ := IsOpenImmersion.lift_fac _ _ _
@@ -353,7 +353,7 @@ theorem ofArrows_relationSummand_mem_topology :
       (PreservesCoproduct.iso (Over.forget (Spec (.of k)))
         (fun _ : ℤˣ => Space.underlyingOver B hk (doubledLineSite k B hk))).inv =
     (Sigma.ι (fun _ : ℤˣ => Space.underlyingOver B hk (doubledLineSite k B hk)) g).left
-  rw [PreservesCoproduct.inv_hom]
+  rw [PreservesCoproduct.iso_inv]
   exact ι_comp_sigmaComparison (Over.forget (Spec (.of k)))
     (fun _ : ℤˣ => Space.underlyingOver B hk (doubledLineSite k B hk)) g
 

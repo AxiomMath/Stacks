@@ -2,8 +2,10 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
 public import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 public import StacksFrontier.CategoryTheory.Limits.SystemColimitMono
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The four lemmas for colimits of systems in an abelian category

@@ -69,7 +69,8 @@ theorem Scheme.Opens.dense_of_isSchemeTheoreticallyDense {X : Scheme.{u}} (U : X
   by_contra hne
   let W : X.Opens := ⟨V, hVopen⟩
   have := hU W
-  have hempty : IsEmpty ↥(W.ι ⁻¹ᵁ U).toScheme := ⟨fun y ↦ hne ⟨y.1.1, y.1.2, y.2⟩⟩
+  have hempty : IsEmpty ↥(W.ι ⁻¹ᵁ U).toScheme := ⟨fun y ↦
+      hne ⟨y.val.val, y.val.property, y.property⟩⟩
   exact (isEmpty_of_isSchemeTheoreticallyDominant (W.ι ⁻¹ᵁ U).ι hempty).elim
     (⟨x, hx⟩ : ↥W.toScheme)
 
@@ -225,8 +226,6 @@ theorem isOpenSubspace_openSubspace :
   isOpenSubspace_range_of_isOpenImmersion _ _
     (isOpenImmersion_yoneda_siteOpenInclusion B (exampleScheme k) hS _ _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site in the `rw` chain
 /-- The morphism of the site representing the inverse image of `U` along a scheme chart of `X`
 has that inverse image as its image subfunctor. -/
 private lemma range_yoneda_snd
@@ -237,8 +236,6 @@ private lemma range_yoneda_snd
     (isOpenSubspace_openSubspace k B hS).2.rep φ, Subfunctor.range_comp, Subfunctor.range_eq_top,
     Subfunctor.image_top, Subfunctor.range_ι]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `infer_instance` of `Mono` for a map of presheaves on the big fppf site
 /-- The presheaf map of the morphism representing `U ×_X V` is a monomorphism. -/
 private lemma mono_yoneda_snd
     {V : BigFppfOver B (exampleScheme k) hS} (φ : yoneda.obj V ⟶ space k B hS) :
@@ -289,7 +286,7 @@ theorem not_isSchemeTheoreticallyDense :
       ← siteOpenInclusion_map B (exampleScheme k) hS (baseObject k B hS) (xFibre k),
       ← Functor.map_comp, ← Functor.map_comp, hl]
   have hmem_open : ∀ {W : (exampleScheme k).Opens} {Y : Scheme.{u}} (g : Y ⟶ W.toScheme) (p : Y),
-      (g ≫ W.ι).base p ∈ (W : Set (exampleScheme k)) := fun g p => (g.base p).2
+      (g ≫ W.ι).base p ∈ (W : Set (exampleScheme k)) := fun g p => (g.base p).property
   have hempty : IsEmpty ((BigFppfOver.toScheme B (exampleScheme k) hS).obj
       (hU.2.rep.pullback (yoneda.map jD))) := by
     refine ⟨fun p => ?_⟩

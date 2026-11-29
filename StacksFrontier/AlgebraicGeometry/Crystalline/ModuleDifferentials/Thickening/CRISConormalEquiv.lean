@@ -124,16 +124,16 @@ private noncomputable def diagonalDifferenceKaehlerDerivation
   letI : IsScalarTower S.A X.ring (diagonalConormal h) :=
     IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   let d := diagonalDifferenceDerivation h
-  { toFun := d.1
-    map_add' := d.1.map_add
+  { toFun := d.toDerivation
+    map_add' := d.toDerivation.map_add
     map_smul' := by
       intro a b
-      change d.1 (X.fromBase.toRingHom a * b) =
-        X.fromBase.toRingHom a • d.1 b
-      rw [d.1.leibniz, d.map_ringHom]
+      change d.toDerivation (X.fromBase.toRingHom a * b) =
+        X.fromBase.toRingHom a • d.toDerivation b
+      rw [d.toDerivation.leibniz, d.map_ringHom]
       simp
-    map_one_eq_zero' := d.1.map_one_eq_zero
-    leibniz' := d.1.leibniz }
+    map_one_eq_zero' := d.toDerivation.map_one_eq_zero
+    leibniz' := d.toDerivation.leibniz }
 
 /-- The linear map from divided power differentials to the diagonal conormal module, induced by
 the divided power derivation `b ↦ [s₁ b - s₀ b]`. -/
@@ -168,10 +168,10 @@ private noncomputable def dividedPowerDifferentialsToDiagonalConormal
     dsimp only [L]
     rw [map_sub, map_smul, Derivation.liftKaehlerDifferential_comp_D,
       Derivation.liftKaehlerDifferential_comp_D]
-    change d.1 (X.ring.dividedPowers.dpow (n + 1) x) -
-      X.ring.dividedPowers.dpow n x • d.1 x = 0
-    have hx : x.1 ∈ X.ring.ideal := x.2
-    exact sub_eq_zero.mpr (d.map_dpow (n + 1) (by omega) x.1 hx)
+    change d.toDerivation (X.ring.dividedPowers.dpow (n + 1) x) -
+      X.ring.dividedPowers.dpow n x • d.toDerivation x = 0
+    have hx : x.val ∈ X.ring.ideal := x.property
+    exact sub_eq_zero.mpr (d.map_dpow (n + 1) (by omega) x.val hx)
   exact R.liftQ L hR
 
 private theorem diagonalConormalToDividedPowerDifferentials_difference
@@ -590,15 +590,15 @@ private theorem diagonalClass_kernel
     {X Y : DividedPowerThickening.{u, v, w} S}
     {s₀ s₁ : X ⟶ Y} (h : IsColimit (BinaryCofan.mk s₀ s₁))
     (k : diagonalKernel h) :
-    diagonalClass h k.1 = Submodule.Quotient.mk k := by
-  change Submodule.Quotient.mk (diagonalClassRep h k.1) =
+    diagonalClass h k.val = Submodule.Quotient.mk k := by
+  change Submodule.Quotient.mk (diagonalClassRep h k.val) =
     Submodule.Quotient.mk k
   apply congrArg Submodule.Quotient.mk
   apply Subtype.ext
-  change k.1 - s₀.hom.toRingHom
-    ((diagonalMap h).hom.toRingHom k.1) = k.1
-  have hkq : (diagonalMap h).hom.toRingHom k.1 = 0 :=
-    RingHom.mem_ker.mp k.2
+  change k.val - s₀.hom.toRingHom
+    ((diagonalMap h).hom.toRingHom k.val) = k.val
+  have hkq : (diagonalMap h).hom.toRingHom k.val = 0 :=
+    RingHom.mem_ker.mp k.property
   rw [hkq, map_zero, sub_zero]
 
 /-- The map back to differentials is a right inverse. -/
@@ -622,26 +622,26 @@ private theorem diagonalConormalMaps_rightInverse
   let α := diagonalConormalToDividedPowerDifferentials h
   have hc : diagonalRelations h ≤ LinearMap.ker c :=
     diagonalKernelCoordinateMap_killsRelations h Ω d
-  have hcoord (k : diagonalKernel h) : β (c k) = diagonalClass h k.1 := by
+  have hcoord (k : diagonalKernel h) : β (c k) = diagonalClass h k.val := by
     let z : TrivSqZeroExt X.ring Ω :=
-      (diagonalExtensionCoproductMap h Ω d).hom.toRingHom k.1
+      (diagonalExtensionCoproductMap h Ω d).hom.toRingHom k.val
     have hfac := diagonalClassGraphMap_factorization h
     have hval := congrArg (fun g : Y ⟶ firstOrderExtensionThickening X M =>
-      g.hom.toRingHom k.1) hfac
+      g.hom.toRingHom k.val) hfac
     have hval' : TrivSqZeroExt.map β z =
-        (diagonalClassGraphMap h).hom.toRingHom k.1 := by
+        (diagonalClassGraphMap h).hom.toRingHom k.val := by
       change TrivSqZeroExt.map β
-        ((diagonalExtensionCoproductMap h Ω d).hom.toRingHom k.1) =
-        (diagonalClassGraphMap h).hom.toRingHom k.1 at hval
+        ((diagonalExtensionCoproductMap h Ω d).hom.toRingHom k.val) =
+        (diagonalClassGraphMap h).hom.toRingHom k.val at hval
       exact hval
     have hsnd := congrArg TrivSqZeroExt.snd hval'
     have hsnd' : β
         z.snd =
-        diagonalClass h k.1 := by
+        diagonalClass h k.val := by
       rw [TrivSqZeroExt.snd_map] at hsnd
-      change β (c k) = diagonalClass h k.1 at hsnd
+      change β (c k) = diagonalClass h k.val at hsnd
       exact hsnd
-    change β (c k) = diagonalClass h k.1 at hsnd'
+    change β (c k) = diagonalClass h k.val at hsnd'
     exact hsnd'
   apply LinearMap.ext
   intro m

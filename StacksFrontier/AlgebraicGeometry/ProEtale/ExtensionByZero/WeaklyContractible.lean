@@ -84,12 +84,12 @@ private instance isLocallySurjective_toPlus (P : Cᵒᵖ ⥤ Type t) :
     Presheaf.IsLocallySurjective J (J.toPlus P) where
   imageSieve_mem x := by
     obtain ⟨S, x, rfl⟩ := exists_rep x
-    refine J.superset_covering (fun Y f hf => ⟨x.1 ⟨Y, f, hf⟩, ?_⟩) S.2
+    refine J.superset_covering (fun Y f hf => ⟨x.val ⟨Y, f, hf⟩, ?_⟩) S.property
     rw [toPlus_eq_mk, res_mk_eq_mk_pullback, eq_mk_iff_exists]
     refine ⟨S.pullback f, homOfLE le_top, 𝟙 _, ?_⟩
     ext ⟨Z, g, hg⟩
     simpa using!
-      x.2 { fst.hf := hf, snd.hf := S.1.downward_closed hf g, r.g₁ := g, r.g₂ := 𝟙 Z, .. }
+      x.property { fst.hf := hf, snd.hf := S.val.downward_closed hf g, r.g₁ := g, r.g₂ := 𝟙 Z, .. }
 
 /-- The plus construction is locally injective: two sections of `P` with the same image in
 `P⁺` agree on a covering. -/
@@ -98,7 +98,8 @@ private instance isLocallyInjective_toPlus (P : Cᵒᵖ ⥤ Type t) :
   equalizerSieve_mem {X} x y h := by
     rw [toPlus_eq_mk, toPlus_eq_mk, eq_mk_iff_exists] at h
     obtain ⟨W, h₁, h₂, eq⟩ := h
-    exact J.superset_covering (fun Y f hf => congr_fun (congr_arg Subtype.val eq) ⟨Y, f, hf⟩) W.2
+    exact J.superset_covering (fun Y f hf =>
+        congr_fun (congr_arg Subtype.val eq) ⟨Y, f, hf⟩) W.property
 
 /-- The map to the double plus construction is the composite of the two plus maps. -/
 private lemma toSheafify_eq_toPlus_comp (P : Cᵒᵖ ⥤ Type t) :

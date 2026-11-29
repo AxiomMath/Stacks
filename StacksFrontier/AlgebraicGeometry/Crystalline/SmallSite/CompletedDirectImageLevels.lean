@@ -141,6 +141,13 @@ unfolding `CategoryTheory.Functor.comp`, which the tactic framework will not do.
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

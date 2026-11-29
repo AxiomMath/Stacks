@@ -148,13 +148,13 @@ theorem adjoin_ratio_eq_top_of_basis [IsProper f] [IsIntegral X]
     have hnonempty : ∀ σ τ : Γ(L, ⊤), nvOpen L σ ⊔ nvOpen L τ = ⊤ →
         (nvOpen L σ : Set X).Nonempty := by
       intro σ τ hστ
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro h
       apply hvan τ
       rw [← hστ, show nvOpen L σ = ⊥ from SetLike.coe_injective h, bot_sup_eq]
     have hUne := hnonempty _ _ ht
     have hVne := hnonempty _ _ (by rwa [sup_comm])
-    exact nonempty_preirreducible_inter (nvCover s i).2 (nvOpen L t).2 hUne hVne
+    exact nonempty_preirreducible_inter (nvCover s i).is_open' (nvOpen L t).is_open' hUne hVne
   have hfin := finiteDimensional_quotient_span_ratio f hdim L (s i) t hsi ht hV
   have hle := finrank_quotient_span_ratio_le f hdim L (s i) t hsi ht hV
   rw [hdeg] at hle
@@ -225,7 +225,7 @@ theorem isIso_toPolynomialModel_of_invertibleCurveDegree_eq_one [IsProper f] [Is
     have hnd : IsNowhereDense (Set.range φ) := by
       rw [hclosed.isNowhereDense_iff]
       by_contra hint
-      have hdense := (isOpen_interior).dense (Set.nonempty_iff_ne_empty.mpr hint)
+      have hdense := (isOpen_interior).dense (Set.ne_empty_iff_nonempty.mp hint)
       exact hns (Set.range_eq_univ.mp (Set.eq_univ_of_univ_subset
         (hdense.closure_eq ▸ closure_minimal interior_subset hclosed)))
     have hlt := hnd.topologicalKrullDim_lt hclosed inferInstance (by rw [hP]; decide)

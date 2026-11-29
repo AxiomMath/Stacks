@@ -59,23 +59,23 @@ theorem stalkToFiber_isLocallyConstantLocal_injective :
     Function.Injective (stalkToFiber (isLocallyConstantLocal X A) x) := by
   apply stalkToFiber_injective
   intro U V fU hU fV hV e
-  let S : Set X := Subtype.val '' {y | fU y = fU ⟨x, U.2⟩} ∩
-    Subtype.val '' {y | fV y = fV ⟨x, V.2⟩}
+  let S : Set X := Subtype.val '' {y | fU y = fU ⟨x, U.property⟩} ∩
+    Subtype.val '' {y | fV y = fV ⟨x, V.property⟩}
   have hS : IsOpen S :=
-    (U.1.isOpen.isOpenMap_subtype_val _ ((hU : IsLocallyConstant fU).isOpen_fiber _)).inter
-      (V.1.isOpen.isOpenMap_subtype_val _ ((hV : IsLocallyConstant fV).isOpen_fiber _))
-  have hxS : x ∈ S := ⟨⟨⟨x, U.2⟩, rfl, rfl⟩, ⟨⟨x, V.2⟩, rfl, rfl⟩⟩
-  have hSU : S ⊆ U.1 := fun y hy => by
+    (U.val.isOpen.isOpenMap_subtypeVal _ ((hU : IsLocallyConstant fU).isOpen_fiber _)).inter
+      (V.val.isOpen.isOpenMap_subtypeVal _ ((hV : IsLocallyConstant fV).isOpen_fiber _))
+  have hxS : x ∈ S := ⟨⟨⟨x, U.property⟩, rfl, rfl⟩, ⟨⟨x, V.property⟩, rfl, rfl⟩⟩
+  have hSU : S ⊆ U.val := fun y hy => by
     obtain ⟨z, -, rfl⟩ := hy.1
-    exact z.2
-  have hSV : S ⊆ V.1 := fun y hy => by
+    exact z.property
+  have hSV : S ⊆ V.val := fun y hy => by
     obtain ⟨z, -, rfl⟩ := hy.2
-    exact z.2
+    exact z.property
   refine ⟨⟨⟨S, hS⟩, hxS⟩, homOfLE hSU, homOfLE hSV, fun w => ?_⟩
-  obtain ⟨⟨z₁, hz₁, hz₁w⟩, ⟨z₂, hz₂, hz₂w⟩⟩ := w.2
-  change fU ⟨w.1, hSU w.2⟩ = fV ⟨w.1, hSV w.2⟩
-  have h₁ : (⟨w.1, hSU w.2⟩ : U.1) = z₁ := Subtype.ext hz₁w.symm
-  have h₂ : (⟨w.1, hSV w.2⟩ : V.1) = z₂ := Subtype.ext hz₂w.symm
+  obtain ⟨⟨z₁, hz₁, hz₁w⟩, ⟨z₂, hz₂, hz₂w⟩⟩ := w.property
+  change fU ⟨w.val, hSU w.property⟩ = fV ⟨w.val, hSV w.property⟩
+  have h₁ : (⟨w.val, hSU w.property⟩ : U.val) = z₁ := Subtype.ext hz₁w.symm
+  have h₂ : (⟨w.val, hSV w.property⟩ : V.val) = z₂ := Subtype.ext hz₂w.symm
   rw [h₁, h₂]
   exact (hz₁ : fU z₁ = _).trans (e.trans (hz₂ : fV z₂ = _).symm)
 

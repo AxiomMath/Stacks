@@ -42,12 +42,12 @@ abbrev AffineOpenNhds.opens {s : S} (W : AffineOpenNhds S s) : S.Opens :=
   (OpenNhds.inclusion s).obj W.obj
 
 /-- The underlying open of an affine open neighbourhood `W` is the open of `W.obj`. -/
-lemma AffineOpenNhds.opens_eq {s : S} (W : AffineOpenNhds S s) : W.opens = W.obj.1 :=
+lemma AffineOpenNhds.opens_eq {s : S} (W : AffineOpenNhds S s) : W.opens = W.obj.val :=
   rfl
 
 /-- The point `s` lies in the underlying open of each of its affine open neighbourhoods. -/
 lemma AffineOpenNhds.mem_opens {s : S} (W : AffineOpenNhds S s) : s ∈ W.opens :=
-  W.obj.2
+  W.obj.property
 
 /-- A morphism of affine open neighbourhoods is an inclusion of their underlying opens. -/
 lemma AffineOpenNhds.opens_le {s : S} {W W' : AffineOpenNhds S s} (g : W ⟶ W') :

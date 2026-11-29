@@ -10,6 +10,7 @@ public import StacksFrontier.CategoryTheory.Sites.Simplicial.AugmentationCechCom
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.AugmentationResolution
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.SimplicialSemiRepresentableSite
 public import StacksFrontier.Homology.Injectives.Sheaf.InternalHomExact
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The Čech complex of a simplicial semi-representable object is a sheaf-Hom complex

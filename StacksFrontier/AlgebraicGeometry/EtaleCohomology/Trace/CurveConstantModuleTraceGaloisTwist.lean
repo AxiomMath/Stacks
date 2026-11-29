@@ -38,6 +38,9 @@ trace on the smooth projective model.
 * [Stacks Project, Tag 03VK](https://stacks.math.columbia.edu/tag/03VK).
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

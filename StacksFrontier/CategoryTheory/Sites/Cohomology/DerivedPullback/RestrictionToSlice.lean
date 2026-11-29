@@ -137,7 +137,7 @@ local instance localizedOverFunctorColimits' :
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits (f.u.obj W)
 
 /-- On a K-flat complex with flat terms, the derived pullback is the degreewise one. -/
-private def derivedPullbackObjIsoOfKFlat {A B : RingedTopos.{u, u, u}}
+private def derivedPullbackObjIsoOfKFlat {A B : RingedSite.{u, u, u}}
     [A.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [B.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [HasSheafify A.J AddCommGrpCat.{u}] [A.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

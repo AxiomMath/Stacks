@@ -53,7 +53,6 @@ private theorem algebraMap_reduction_eq_includeRight
   exact IsScalarTower.algebraMap_apply K (L ⊗[K] E) _ _
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
 set_option maxHeartbeats 8000000 in
 -- The proof elaborates many compatible algebra and scalar-tower instances on tensor products.
 set_option synthInstance.maxHeartbeats 200000 in

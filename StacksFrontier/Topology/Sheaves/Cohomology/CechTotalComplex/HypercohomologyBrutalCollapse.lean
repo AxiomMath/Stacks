@@ -207,13 +207,11 @@ theorem truncSC_f (p : ℤ) : (truncSC O L p).f = truncPlusMap O L (show p ≤ p
 /-- The comparisons of the tower compose. -/
 theorem stupidTruncGEMapLE_comp {a b c : ℤ} (hab : a ≤ b) (hbc : b ≤ c) :
     stupidTruncGEMapLE L hbc ≫ stupidTruncGEMapLE L hab = stupidTruncGEMapLE L (hab.trans hbc) := by
-  have := mono_ιStupidTrunc L (embeddingUpIntGE a)
   apply (cancel_mono (HomologicalComplex.ιStupidTrunc L (embeddingUpIntGE a))).1
   rw [Category.assoc, stupidTruncGEMapLE_ι, stupidTruncGEMapLE_ι, stupidTruncGEMapLE_ι]
 
 /-- The comparison of the tower from a truncation to itself is the identity. -/
 theorem stupidTruncGEMapLE_refl (a : ℤ) : stupidTruncGEMapLE L (le_refl a) = 𝟙 _ := by
-  have := mono_ιStupidTrunc L (embeddingUpIntGE a)
   apply (cancel_mono (HomologicalComplex.ιStupidTrunc L (embeddingUpIntGE a))).1
   rw [stupidTruncGEMapLE_ι, Category.id_comp]
 

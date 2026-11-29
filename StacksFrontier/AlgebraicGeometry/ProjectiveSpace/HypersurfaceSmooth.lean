@@ -154,7 +154,7 @@ theorem ker_app_basicOpen_X_of_ker_eq_zeroScheme (F : polyGrading R n d) {Z : Sc
   have hF : (F : MvPolynomial (Fin (n + 1)) R) ∈
       MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R (d • 1) := by
     rw [smul_eq_mul, mul_one]
-    exact F.2
+    exact F.property
   rw [sectionsChartEquiv_dehomCoeff R j d _ hF]
   have h := ProjectiveSpectrum.Proj.zeroScheme_degreeSection_ideal_basicOpen_of_degree_eq
     (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (X_mem_degree_one R j) Nat.one_pos d
@@ -178,7 +178,7 @@ theorem smooth_of_ker_eq_zeroScheme {k : Type u} [Field k] {n d : ℕ} (F : poly
         (Set.range fun l => pderiv l (F : MvPolynomial (Fin (n + 1)) k)))) :
     Smooth (i ≫ projToSpecCoeff k n) := by
   have hFh : (F : MvPolynomial (Fin (n + 1)) k).IsHomogeneous d :=
-    (mem_homogeneousSubmodule _ _).1 F.2
+    (mem_homogeneousSubmodule _ _).1 F.property
   refine HasRingHomProperty.of_iSup_eq_top (P := @Smooth) (Q := RingHom.Smooth)
     (fun l : Fin (n + 1) => ⟨subschemeChart i l, isAffineOpen_subschemeChart i l⟩)
     (iSup_subschemeChart_eq_top i) fun l => ?_

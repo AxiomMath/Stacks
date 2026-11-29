@@ -75,13 +75,13 @@ def submoduleHom {F G : X.Modules} (f : F ⟶ G) (N : F.Submodule) (P : G.Submod
     N.toSheafOfModules ⟶ P.toSheafOfModules where
   val :=
     { app := fun U ↦ ModuleCat.ofHom <| LinearMap.codRestrict _
-        ((f.val.app U).hom.domRestrict (N.toSubmodule.obj U)) fun s ↦ hf (unop U) s.1 s.2
+        ((f.val.app U).hom.domRestrict (N.toSubmodule.obj U)) fun s ↦ hf (unop U) s.val s.property
       naturality := by
         intro U V i
         ext s
         refine Subtype.ext ?_
-        change f.app (unop V) ((F.val.map i) s.1) = (G.val.map i) (f.app (unop U) s.1)
-        exact congrArg (fun t ↦ t s.1) (f.val.naturality i) }
+        change f.app (unop V) ((F.val.map i) s.val) = (G.val.map i) (f.app (unop U) s.val)
+        exact congrArg (fun t ↦ t s.val) (f.val.naturality i) }
 
 /-- An isomorphism `e : F ≅ G` of sheaves of modules which matches a submodule `N` of `F` with a
 submodule `P` of `G` section by section induces an isomorphism of `N` and `P` as sheaves of
@@ -96,13 +96,13 @@ def submoduleIso {F G : X.Modules} (e : F ≅ G) (N : F.Submodule) (P : G.Submod
   · refine Scheme.Modules.hom_ext _ _ fun U ↦ ?_
     ext s
     refine Subtype.ext ?_
-    change e.inv.app U (e.hom.app U s.1) = s.1
-    exact congrArg (fun k : F ⟶ F ↦ k.app U s.1) e.hom_inv_id
+    change e.inv.app U (e.hom.app U s.val) = s.val
+    exact congrArg (fun k : F ⟶ F ↦ k.app U s.val) e.hom_inv_id
   · refine Scheme.Modules.hom_ext _ _ fun U ↦ ?_
     ext s
     refine Subtype.ext ?_
-    change e.hom.app U (e.inv.app U s.1) = s.1
-    exact congrArg (fun k : G ⟶ G ↦ k.app U s.1) e.inv_hom_id
+    change e.hom.app U (e.inv.app U s.val) = s.val
+    exact congrArg (fun k : G ⟶ G ↦ k.app U s.val) e.inv_hom_id
 
 /-- An isomorphism of sheaves of modules identifies their submodules of sections supported in a
 fixed subset. -/

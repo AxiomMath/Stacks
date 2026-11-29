@@ -96,7 +96,7 @@ theorem exists_etale_divisor_pullback_of_smoothOfRelativeDimension_one {U W : Sc
   obtain ⟨W₀, -, a, t, h, ha, hmon, hdeg, hint, hEt⟩ :=
     exists_etale_divisor_of_smoothOfRelativeDimension_one g k p fW u
   let : Algebra Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀) := (g.appLE W₀ (g ⁻¹ᵁ W₀) le_rfl).hom.toAlgebra
-  have hW₀ : IsAffineOpen (W₀ : W.Opens) := W₀.2
+  have hW₀ : IsAffineOpen (W₀ : W.Opens) := W₀.property
   have hU₀ : IsAffineOpen (g ⁻¹ᵁ W₀) := hW₀.preimage g
   have : Algebra.FiniteType Γ(W, W₀) Γ(U, g ⁻¹ᵁ W₀) :=
     HasRingHomProperty.appLE (P := @LocallyOfFiniteType) g inferInstance W₀
@@ -163,7 +163,7 @@ theorem exists_etale_divisor_pullback_of_smoothOfRelativeDimension_one {U W : Sc
   let S : Set U := hUa.fromSpec.base '' PrimeSpectrum.zeroLocus {tq}
   refine ⟨Wa, S, ?_, ?_, ?_⟩
   · -- `W_a` is nonempty since `a ≠ 0` and `W` is integral
-    exact Set.nonempty_iff_ne_empty.mpr fun hne =>
+    exact Set.ne_empty_iff_nonempty.mp fun hne =>
       ha ((basicOpen_eq_bot_iff a).mp (SetLike.coe_injective hne))
   · -- finite fibres
     intro w
@@ -204,7 +204,7 @@ theorem exists_etale_divisor_pullback_of_smoothOfRelativeDimension_one {U W : Sc
     rw [Scheme.Pullback.range_snd, hZ0, ← hjUs]
     ext y
     simp only [Set.mem_preimage, S, Scheme.Hom.comp_apply]
-    exact (hUa.fromSpec.isOpenEmbedding.injective.mem_set_image).symm
+    exact Set.mem_preimage.trans hUa.fromSpec.isOpenEmbedding.injective.mem_set_image.symm
   -- the function `f'`, the restriction of `h(t)` to `U'`
   have hleU : (⊤ : U'.Opens) ≤ jU ⁻¹ᵁ Ua := fun y _ => hrangeU ⟨y, rfl⟩
   let f : Γ(U', ⊤) := (jU.appLE Ua ⊤ hleU).hom tq

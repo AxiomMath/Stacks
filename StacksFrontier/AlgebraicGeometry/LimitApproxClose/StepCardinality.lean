@@ -80,7 +80,7 @@ lemma mk_idx_le [∀ a, LocallyOfFiniteType (terminal.from (Dv.obj a))] [IsAffin
   have hsub : ∀ k, Cardinal.mk {A : Subalgebra ℤ ((rng pv W hW hT).obj k) //
       pred pv W hW hT g f hf k A} ≤ S.size := by
     intro k
-    refine (Cardinal.mk_le_of_injective (f := fun A => (⟨A.1, A.2.fg⟩ :
+    refine (Cardinal.mk_le_of_injective (f := fun A => (⟨A.val, A.property.fg⟩ :
       {A : Subalgebra ℤ ((rng pv W hW hT).obj k) // A.FG})) ?_).trans ?_
     · intro A B h
       exact Subtype.ext (Subtype.mk.inj h)

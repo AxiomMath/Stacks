@@ -149,7 +149,7 @@ public noncomputable def transportChosenPushforwardsAt
     let i : p.obj w₀ ⟶ r.obj (a.obj w₀) := eqToHom heq0.symm
     let τA : Under (p.obj w₀) := Under.mk (i ≫ A.hom)
     let X := PW.obj τA
-    ⟨a.obj X.1, (Functor.congr_obj ha X.1).trans X.2⟩
+    ⟨a.obj X.val, (Functor.congr_obj ha X.val).trans X.property⟩
   inclusion A :=
     let heq0 : r.obj (a.obj w₀) = p.obj w₀ := Functor.congr_obj ha w₀
     let i : p.obj w₀ ⟶ r.obj (a.obj w₀) := eqToHom heq0.symm
@@ -160,13 +160,13 @@ public noncomputable def transportChosenPushforwardsAt
     set i : p.obj w₀ ⟶ r.obj (a.obj w₀) := eqToHom heq0.symm with hi
     set τA : Under (p.obj w₀) := Under.mk (i ≫ A.hom) with hτA
     set X := PW.obj τA with hX
-    set φ : a.obj w₀ ⟶ a.obj X.1 := a.map (PW.inclusion τA) with hφdef
+    set φ : a.obj w₀ ⟶ a.obj X.val := a.map (PW.inclusion τA) with hφdef
     have hφf : r.IsStronglyCocartesian (i ≫ A.hom) φ :=
       transport_cocartesian a ha (i ≫ A.hom) (PW.inclusion τA) (PW.inclusion_cocartesian τA)
     have hi0 : r.IsHomLift i (𝟙 (a.obj w₀)) := by
       refine IsHomLift.of_fac' r i (𝟙 (a.obj w₀)) heq0 rfl ?_
       simp [hi]
-    have hcodA : r.obj (a.obj X.1) = A.right := (Functor.congr_obj ha X.1).trans X.2
+    have hcodA : r.obj (a.obj X.val) = A.right := (Functor.congr_obj ha X.val).trans X.property
     have hfacc : i ≫ A.hom = eqToHom heq0.symm ≫ r.map φ ≫ eqToHom hcodA := by
       have := hφf.toIsHomLift
       exact IsHomLift.fac r (i ≫ A.hom) φ

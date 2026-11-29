@@ -50,6 +50,13 @@ divided power morphism `ψ : E(1) → E(0) ⊕ Ω_{E(0)}` with `ψ ∘ p₀ = (i
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Simplicial DividedPowers
@@ -67,7 +74,7 @@ variable (s : AffineCrystallineSituation.{u, v}) {ι : Type w}
 homomorphism. -/
 abbrev envReindex {m n : SimplexCategory} (φ : m ⟶ n) :
     (tensorPowerEnvelope s f m.len).object →+* (tensorPowerEnvelope s f n.len).object :=
-  (envelopeReindex s f φ).1.toRingHom
+  (envelopeReindex s f φ).val.toRingHom
 
 /-! ### The divided powers of the degree-one elements of a divided power polynomial algebra -/
 
@@ -229,14 +236,14 @@ private theorem envReindex_dpow {m n : SimplexCategory} (φ : m ⟶ n) (k : ℕ)
     (hx : x ∈ (tensorPowerEnvelope s f m.len).object.ideal) :
     envReindex s f φ ((tensorPowerEnvelope s f m.len).object.dividedPowers.dpow k x) =
       (tensorPowerEnvelope s f n.len).object.dividedPowers.dpow k (envReindex s f φ x) :=
-  (envelopeReindex s f φ).1.isDPMorphism.map_dpow hx
+  (envelopeReindex s f φ).val.isDPMorphism.map_dpow hx
 
 /-- A reindexing map `E(1) → E(n)` renames `ξ_i = x_i(0) - x_i(1)`. -/
 private theorem envReindex_envDiff_one {n : SimplexCategory} (φ : ⦋1⦌ ⟶ n) (i : ι) :
     envReindex s f φ (envDiff s f 1 (i, 0)) =
       (tensorPowerEnvelope s f n.len).algebraMap.toRingHom
         (MvPolynomial.X (φ.toOrderHom 0, i) - MvPolynomial.X (φ.toOrderHom 1, i)) := by
-  change (envelopeReindex s f φ).1 ((tensorPowerEnvelope s f (⦋1⦌ : SimplexCategory).len
+  change (envelopeReindex s f φ).val ((tensorPowerEnvelope s f (⦋1⦌ : SimplexCategory).len
     ).algebraMap.toRingHom (coprojectionDifference s 1 (i, 0))) = _
   rw [envelopeReindex_polynomial]
   congr 1
@@ -311,7 +318,7 @@ private theorem tensorEnvelopeDPEquiv_envReindex_base {m : SimplexCategory} (φ 
       ((envReindex s f φ).comp ((tensorEnvelopeDPEquiv s f 0).symm.toRingHom.comp
         (algebraMap E (setIndexedDividedPowerPolynomialAlgebra E (ι × Fin 0))))))
       (DividedPowers.IsDPMorphism.comp _ (tensorEnvelopeDPEquiv_isDPMorphism s f m.len)
-        (DividedPowers.IsDPMorphism.comp _ (envelopeReindex s f φ).1.isDPMorphism
+        (DividedPowers.IsDPMorphism.comp _ (envelopeReindex s f φ).val.isDPMorphism
           (DividedPowers.IsDPMorphism.comp _ (tensorEnvelopeDPEquiv_symm_isDPMorphism s f 0)
             (setIndexedDividedPowerPolynomialCoefficient_isDPMorphism E (ι × Fin 0)))))
   have h := envelopeHom_ext (polynomialDividedPowerEnvelope s f) R θ₁
@@ -326,7 +333,8 @@ private theorem tensorEnvelopeDPEquiv_envReindex_base {m : SimplexCategory} (φ 
     rw [← tensorEnvelopeDPEquiv_structureMap s f 0 a, RingEquiv.symm_apply_apply,
       ← tensorEnvelopeDPEquiv_structureMap s f m.len a]
     congr 1
-    exact congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q.toRingHom a) (envelopeReindex s f φ).2
+    exact congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q.toRingHom a)
+        (envelopeReindex s f φ).property
   · refine RingHom.ext fun x ↦ ?_
     change tensorEnvelopeDPEquiv s f m.len (envReindex s f φ ((tensorEnvelopeDPEquiv s f 0).symm
       (algebraMap E (setIndexedDividedPowerPolynomialAlgebra E (ι × Fin 0))
@@ -336,7 +344,7 @@ private theorem tensorEnvelopeDPEquiv_envReindex_base {m : SimplexCategory} (φ 
     rw [← tensorEnvelopeDPEquiv_coprojection s f 0 x, RingEquiv.symm_apply_apply,
       ← tensorEnvelopeDPEquiv_coprojection s f m.len x]
     congr 1
-    change (envelopeReindex s f φ).1 ((tensorPowerEnvelope s f (⦋0⦌ : SimplexCategory).len
+    change (envelopeReindex s f φ).val ((tensorPowerEnvelope s f (⦋0⦌ : SimplexCategory).len
       ).algebraMap.toRingHom _) = _
     rw [envelopeReindex_polynomial]
     congr 1
@@ -398,7 +406,7 @@ private theorem shiftEnd_single (q : ι × Fin 2) :
 /-- `shiftEnd` squares to zero. -/
 private theorem shiftEnd_mul_self : shiftEnd (R := R) (ι := ι) * shiftEnd = 0 := by
   refine Finsupp.lhom_ext fun q c ↦ ?_
-  rw [Module.End.mul_apply, shiftEnd, Finsupp.linearCombination_single]
+  rw [mul_apply_eq_comp, shiftEnd, Finsupp.linearCombination_single]
   split_ifs with h
   · simp
   · simp
@@ -418,7 +426,7 @@ private noncomputable def shiftEquiv : (ι × Fin 2 →₀ R) ≃ₗ[R] (ι × F
 private theorem shiftEquiv_single (q : ι × Fin 2) :
     shiftEquiv (R := R) (Finsupp.single q 1) =
       Finsupp.single q 1 - if q.2 = 1 then Finsupp.single (q.1, 0) 1 else 0 := by
-  rw [shiftEquiv, LinearEquiv.coe_ofLinearMap, LinearMap.sub_apply, Module.End.one_apply,
+  rw [shiftEquiv, LinearEquiv.coe_ofLinearMap, LinearMap.sub_apply, one_apply_eq_self,
     shiftEnd_single]
 
 /-- `ι ⊕ ι ≃ ι × {0, 1}`, the left summand going to `1` and the right one to `0`. -/
@@ -572,9 +580,9 @@ private theorem envReindex_delta_zero_X (i : ι) :
       envReindex s f (SimplexCategory.δ (n := 0) 1)
           ((tensorPowerEnvelope s f 0).algebraMap.toRingHom (MvPolynomial.X ((0 : Fin 1), i))) -
         envDiff s f 1 (i, 0) := by
-  change (envelopeReindex s f _).1 ((tensorPowerEnvelope s f (⦋0⦌ : SimplexCategory).len
+  change (envelopeReindex s f _).val ((tensorPowerEnvelope s f (⦋0⦌ : SimplexCategory).len
       ).algebraMap.toRingHom _) =
-    (envelopeReindex s f _).1 ((tensorPowerEnvelope s f (⦋0⦌ : SimplexCategory).len
+    (envelopeReindex s f _).val ((tensorPowerEnvelope s f (⦋0⦌ : SimplexCategory).len
       ).algebraMap.toRingHom _) - _
   rw [envelopeReindex_polynomial, envelopeReindex_polynomial, envDiff, ← map_sub]
   congr 1
@@ -590,9 +598,9 @@ private theorem envReindex_delta_structureMap (a : s.A) :
       envReindex s f (SimplexCategory.δ (n := 0) 1)
         ((tensorPowerEnvelope s f 0).structureMap.toRingHom a) :=
   (congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q.toRingHom a)
-    (envelopeReindex s f (SimplexCategory.δ (n := 0) 0)).2).trans
+    (envelopeReindex s f (SimplexCategory.δ (n := 0) 0)).property).trans
     (congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q.toRingHom a)
-      (envelopeReindex s f (SimplexCategory.δ (n := 0) 1)).2).symm
+      (envelopeReindex s f (SimplexCategory.δ (n := 0) 1)).property).symm
 
 /-- `Ω` lies in the divided power ideal `J ⊕ Ω` of a first-order thickening `D ⊕ Ω`. -/
 private theorem inr_mem_firstOrderExtensionIdeal (D : DividedPowerRing.{u}) (Ω : Type v)
@@ -719,7 +727,7 @@ private theorem firstOrderPsi_p₁ (y : (tensorPowerEnvelope s f 0).object) :
         (envelopeDifferentials s f 0) (envD s f) y := by
   let θ₁ : DividedPowers.DPMorphism (tensorPowerEnvelope s f 0).object.dividedPowers
       (firstOrderRing s f).dividedPowers :=
-    (firstOrderPsi s f).comp (envelopeReindex s f (SimplexCategory.δ (n := 0) 0)).1
+    (firstOrderPsi s f).comp (envelopeReindex s f (SimplexCategory.δ (n := 0) 0)).val
   let θ₂ : DividedPowers.DPMorphism (tensorPowerEnvelope s f 0).object.dividedPowers
       (firstOrderRing s f).dividedPowers :=
     DividedPowers.DPMorphism.mk' (firstOrderP₁_isDPMorphism _ _ _ _ (envD s f))

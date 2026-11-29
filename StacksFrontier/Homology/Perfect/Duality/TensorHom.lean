@@ -111,7 +111,6 @@ private theorem homEquiv_tensorDualHom
             ((derivedHomData (R := R)).tensorUnitLeft L).hom :=
   AddEquiv.apply_symm_apply _ _
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHom_natural
     (K : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R)))
     {L L' : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))} (f : L ⟶ L') :
@@ -132,7 +131,6 @@ private theorem tensorHom_natural
   simp only [Category.assoc]
   rw [DerivedHomAdjunction.tensorSwap_naturality_assoc, DerivedHomData.tensorUnitLeft_naturality]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem isPerfect_derivedDual
     (K : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R)))
     (hK : IsPerfect K) : IsPerfect (derivedDual K) := by
@@ -154,11 +152,7 @@ private theorem isPerfect_derivedDual
 
 section ModelComparison
 
-set_option backward.isDefEq.respectTransparency.types false
-
 variable {S : Type u} [CommRing S]
-
-set_option backward.isDefEq.respectTransparency false
 
 private theorem tensorHomEquiv_eq_uncurry
     (A P M : CochainComplex (ModuleCat S) ℤ) (f : A ⟶ HomComplexR S P M) :
@@ -167,7 +161,6 @@ private theorem tensorHomEquiv_eq_uncurry
 end ModelComparison
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 private theorem tensorHom_natural_left
     {K K' : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))} (f : K ⟶ K')
@@ -370,7 +363,6 @@ private theorem evaluation_projective_model
     data.homEquiv _ _ _ (𝟙 _)
   rw [Iso.hom_inv_id]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHom_projective_model_flat
     (representative target : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     (upper : ℤ) [representative.IsStrictlyLE upper]
@@ -423,7 +415,6 @@ private theorem tensorHom_projective_model_flat
       evaluation
 
 omit [HasDerivedCategory.{w} (ModuleCat.{max u v} (ULift.{v} R))] in
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHomComplex_naturality_target
     (representative : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     {target target' : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ}
@@ -451,7 +442,6 @@ private theorem tensorHomComplex_naturality_target
   simp only [Category.assoc]
   rw [← whisker_exchange_assoc, rightUnitor_naturality]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHom_projective_model
     (representative target : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
     (upper : ℤ) [representative.IsStrictlyLE upper]
@@ -522,7 +512,6 @@ private theorem tensorHom_projective_model
   rw [← modelComparison]
   simp only [data, model, dual, Category.assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHom_representation
     (object : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R)))
     (representative target : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
@@ -570,7 +559,6 @@ private theorem tensorHom_representation
     tensorDualHom object (DerivedCategory.Q.obj target) = _
   rw [Iso.hom_inv_id, Category.id_comp, data.tensor_map_id, Category.id_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorHom_isIso
     (object target : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R)))
     (perfect : IsPerfect object) : IsIso (tensorDualHom object target) := by

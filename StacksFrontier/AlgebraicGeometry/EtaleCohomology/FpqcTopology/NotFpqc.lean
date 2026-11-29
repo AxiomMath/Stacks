@@ -132,11 +132,11 @@ private theorem infinite_primeSpectrum_polynomial :
   rw [← not_finite_iff_infinite]
   intro hfin
   have : Finite {m : Ideal (Polynomial k) // m.IsMaximal} :=
-    .of_injective (fun m ↦ (⟨m.1, m.2.isPrime⟩ : PrimeSpectrum (Polynomial k)))
+    .of_injective (fun m ↦ (⟨m.val, m.property.isPrime⟩ : PrimeSpectrum (Polynomial k)))
       fun _ _ h ↦ Subtype.ext (congrArg PrimeSpectrum.asIdeal h)
   let _ : Fintype {m : Ideal (Polynomial k) // m.IsMaximal} := Fintype.ofFinite _
   choose F hFmem hFdeg using fun m : {m : Ideal (Polynomial k) // m.IsMaximal} ↦
-    exists_mem_natDegree_pos_of_isMaximal m.2
+    exists_mem_natDegree_pos_of_isMaximal m.property
   obtain ⟨m₀, hm₀⟩ := Ideal.exists_maximal (Polynomial k)
   have hgpos : 0 < (∏ m, F m).natDegree := by
     rw [Polynomial.natDegree_prod _ _ fun m _ ↦

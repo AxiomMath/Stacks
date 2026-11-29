@@ -86,13 +86,13 @@ theorem isFiniteLocallyFree_morphismRestrict_puncturedSpectrum [IsNoetherianRing
   intro x
   refine (RingHom.Flat.respectsIso.arrow_mk_iso_iff
     ((morphismRestrictStalkMap _ _ x).trans
-      (Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom φ) x.1))).mpr ?_
-  have : x.1.asIdeal.IsPrime := x.1.isPrime
-  have hx : x.1.asIdeal.comap φ ≠ maximalIdeal A := fun h =>
-    x.2 (PrimeSpectrum.ext h)
+      (Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom φ) x.val))).mpr ?_
+  have : x.val.asIdeal.IsPrime := x.val.isPrime
+  have hx : x.val.asIdeal.comap φ ≠ maximalIdeal A := fun h =>
+    x.property (PrimeSpectrum.ext h)
   have := Stacks.Flat.isDedekindDomain_localization_atPrime _
     (Stacks.Flat.height_le_one_of_ne_maximalIdeal hdim _ hx)
-  exact Stacks.Flat.flat_localRingHom_of_isDedekindDomain φ hφ x.1.asIdeal
+  exact Stacks.Flat.flat_localRingHom_of_isDedekindDomain φ hφ x.val.asIdeal
 
 /-- A point of the source of a birational morphism of integral schemes mapping to the generic
 point of the target is the generic point. -/

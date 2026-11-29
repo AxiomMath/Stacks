@@ -145,7 +145,7 @@ def fibreDegreeZeroMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
     fibreDegreeZeroAddSubgroup B hX hk f σ hσ T →+ fibreDegreeZeroAddSubgroup B hX hk f σ hσ T' :=
   ((picardMapAddHom B hX hk f g).comp
     (fibreDegreeZeroAddSubgroup B hX hk f σ hσ T).subtype).codRestrict _
-      fun ξ => picardFunctor_map_mem_degreeZeroAddSubgroup B hX hk f σ hσ g ξ.2
+      fun ξ => picardFunctor_map_mem_degreeZeroAddSubgroup B hX hk f σ hσ g ξ.property
 
 /-- **The presheaf of degree-zero subgroups of the Picard functor**, read multiplicatively. -/
 def fibreDegreeZeroGrpFunctor : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ GrpCat.{u + 1} where
@@ -167,7 +167,7 @@ def degreeZeroGrpFunctorι :
   naturality {T T'} g := by
     ext ξ
     exact (ConcreteCategory.congr_hom
-      ((picardFunctorIsoPicardAddFunctor B hX hk f).hom.naturality g) ξ.toAdd.1)
+      ((picardFunctorIsoPicardAddFunctor B hX hk f).hom.naturality g) ξ.toAdd.val)
 
 /-! ### `Pic⁰_{X/k}` represents the degree-zero subgroups -/
 
@@ -211,7 +211,7 @@ def degreeZeroRepresentableBy :
     { toFun := fun ψ => Multiplicative.ofAdd
         ⟨picardHomEquiv B hX hk f (ψ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ 0),
           curveFibreDegree_picardHomEquiv_comp_ι B hX hk f σ hσ ψ⟩
-      invFun := fun ξ => degreeZeroLift B hX hk f σ hσ ξ.toAdd.1 ξ.toAdd.2
+      invFun := fun ξ => degreeZeroLift B hX hk f σ hσ ξ.toAdd.val ξ.toAdd.property
       left_inv := fun ψ => by
         rw [← cancel_mono (picardSchemeDegreeComponentι B hX hk f σ hσ 0)]
         refine (degreeZeroLift_ι B hX hk f σ hσ _ _).trans ?_
@@ -219,9 +219,10 @@ def degreeZeroRepresentableBy :
       right_inv := fun ξ => by
         apply Multiplicative.toAdd.injective
         apply Subtype.ext
-        change picardHomEquiv B hX hk f (degreeZeroLift B hX hk f σ hσ ξ.toAdd.1 ξ.toAdd.2 ≫ _) = _
+        change picardHomEquiv B hX hk f
+          (degreeZeroLift B hX hk f σ hσ ξ.toAdd.val ξ.toAdd.property ≫ _) = _
         exact (congrArg (picardHomEquiv B hX hk f)
-          (degreeZeroLift_ι B hX hk f σ hσ _ ξ.toAdd.2)).trans (Equiv.apply_symm_apply _ _) }
+          (degreeZeroLift_ι B hX hk f σ hσ _ ξ.toAdd.property)).trans (Equiv.apply_symm_apply _ _) }
   homEquiv_comp {T T'} g ψ := by
     apply Multiplicative.toAdd.injective
     apply Subtype.ext

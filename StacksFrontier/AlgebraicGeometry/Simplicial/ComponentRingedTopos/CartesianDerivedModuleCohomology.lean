@@ -35,6 +35,17 @@ cohomology module `H^q(K)` is a cartesian `O`-module.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.isLeftDerivedFunctor_derivedTransitionPullback
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

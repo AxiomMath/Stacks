@@ -230,7 +230,7 @@ public theorem _root_.AlgebraicGeometry.IsClosedImmersion.topologicalKrullDim_lt
     rw [IsNowhereDense, hclosed.closure_eq]
     by_contra hint
     refine hne (Set.eq_univ_of_univ_subset ?_)
-    rw [← (isOpen_interior.dense (Set.nonempty_iff_ne_empty.mpr hint)).closure_eq]
+    rw [← (isOpen_interior.dense (Set.ne_empty_iff_nonempty.mp hint)).closure_eq]
     exact (closure_mono interior_subset).trans hclosed.closure_subset
   rw [IsHomeomorph.topologicalKrullDim_eq _
     f.isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph]
@@ -323,7 +323,7 @@ private theorem exists_fac_unramifiedAt {X : Scheme.{u}}
     IsOpenImmersion.lift_fac _ _ _
   have hfin : IsFinite (j ≫ projection k V (pointSubmodule k V p)) :=
     isFinite_projection_of_isClosedImmersion i _ j hj
-  have hbase : ∀ y : X, (j.base y).1 = i.base y := by intro y; rw [← hj]; rfl
+  have hbase : ∀ y : X, (j.base y).val = i.base y := by intro y; rw [← hj]; rfl
   have hNtW : Nontrivial ↥(pointSubmodule k V p) := nontrivial_pointSubmodule p hpc hV2
   have hlft : LocallyOfFiniteType ((j ≫ projection k V (pointSubmodule k V p)) ≫
       projectiveSpaceOfModuleToSpec k ↥(pointSubmodule k V p)) := by
@@ -440,7 +440,7 @@ private theorem exists_isOpen_isClosedImmersion_projection_restrict_of_isClosed 
     obtain ⟨j, hj, hfin, hun⟩ :=
       exists_fac_unramifiedAt i x hxc hv₀ hg hv₀g hV2 p hpc hpX hpN
     refine ⟨j, hj, ?_⟩
-    have hbase : ∀ y : X, (j.base y).1 = i.base y := by intro y; rw [← hj]; rfl
+    have hbase : ∀ y : X, (j.base y).val = i.base y := by intro y; rw [← hj]; rfl
     have hfibeq : (j ≫ projection k V (pointSubmodule k V p)).base ⁻¹'
         {(j ≫ projection k V (pointSubmodule k V p)).base x} = {x} := by
       ext y
@@ -524,8 +524,8 @@ private theorem exists_isOpen_etaleAt_projection_restrict_of_isClosed (n : ℕ)
     refine (IsHomeomorph.topologicalKrullDim_eq (Set.rangeFactorization i.base) ?_).symm
     rw [isHomeomorph_iff_isEmbedding_surjective]
     exact ⟨Topology.IsEmbedding.of_comp (Continuous.subtype_mk i.base.hom.continuous _)
-      continuous_subtype_val i.isClosedEmbedding.isEmbedding,
-      fun y => by obtain ⟨a, ha⟩ := y.2; exact ⟨a, Subtype.ext ha⟩⟩
+      continuous_subtypeVal i.isClosedEmbedding.isEmbedding,
+      fun y => by obtain ⟨a, ha⟩ := y.property; exact ⟨a, Subtype.ext ha⟩⟩
   have hXne : (Set.range i.base)ᶜ.Nonempty := by
     rw [Set.nonempty_compl]
     intro h

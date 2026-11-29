@@ -67,7 +67,7 @@ algebraic spaces is an étale covering in the sense of Stacks 041E. -/
 def IsEtaleSheafOver : Prop :=
   ∀ (U : BigPHSpaceOver T X) (E : PreZeroHypercover.{u + 2} U),
     IsEtaleCovering T.fppfSite S T.fppf_mem
-      (fun i ↦ (E.X i).left.1) (fun i ↦ (E.f i).left.hom) →
+      (fun i ↦ (E.X i).left.obj) (fun i ↦ (E.f i).left.hom) →
     Presieve.IsSheafFor F E.presieve₀
 
 /-- Descent along a proper surjective morphism of the big ph site of the algebraic space `X`:
@@ -173,7 +173,7 @@ sheaf. -/
 private theorem etale_mem_finestTopology (h₁ : IsEtaleSheafOver T X F)
     {U : BigPHSpaceOver T X} {I : Type (u + 2)} {V : I → BigPHSpaceOver T X} {f : ∀ i, V i ⟶ U}
     (hf : IsEtaleCovering T.fppfSite S T.fppf_mem
-      (fun i ↦ (V i).left.1) (fun i ↦ (f i).left.hom)) :
+      (fun i ↦ (V i).left.obj) (fun i ↦ (f i).left.hom)) :
     Sieve.ofArrows V f ∈ Sheaf.finestTopologySingle F U := by
   intro W g
   rw [← Sieve.ofArrows_eq_pullback_of_isPullback f
@@ -181,14 +181,14 @@ private theorem etale_mem_finestTopology (h₁ : IsEtaleSheafOver T X F)
   refine (Presieve.isSheafFor_iff_generate _).mp (h₁ W
     ⟨I, fun i ↦ slicePullback T X g (f i), fun i ↦ slicePullbackFst T X g (f i)⟩ ?_)
   exact isEtaleCovering_pullback T.fppfSite S T.fppf_mem g.left.hom W.left.property
-    (fun i ↦ (V i).left.1) (fun i ↦ (f i).left.hom) hf
+    (fun i ↦ (V i).left.obj) (fun i ↦ (f i).left.hom) hf
 
 /-- Granted étale descent, an étale covering family of the big ph site of `X` indexed in
 `Type u` is a covering family for the finest topology for which `F` is a sheaf. -/
 private theorem etale_mem_finestTopology_small (h₁ : IsEtaleSheafOver T X F)
     {U : BigPHSpaceOver T X} {I : Type u} {V : I → BigPHSpaceOver T X} {f : ∀ i, V i ⟶ U}
     (hf : IsEtaleCovering T.fppfSite S T.fppf_mem
-      (fun i ↦ (V i).left.1) (fun i ↦ (f i).left.hom)) :
+      (fun i ↦ (V i).left.obj) (fun i ↦ (f i).left.hom)) :
     Sieve.ofArrows V f ∈ Sheaf.finestTopologySingle F U := by
   change Sieve.generate (Presieve.ofArrows V f) ∈ _
   rw [← ofArrows_uliftIndex.{u} f]
@@ -252,7 +252,7 @@ private theorem standardPH_mem_finestTopology (h₁ : IsEtaleSheafOver T X F)
       change A.map (j' i) ≫ A.map g' ≫ a = A.map (E.f i) ≫ a
       rw [← Category.assoc, ← A.map_comp, hjcomp i])
   have hk : IsEtaleCovering B S T.fppf_mem
-      (fun i ↦ (Over.mk (A.map (E.f i) ≫ a)).left.1) (fun i ↦ (k i).left.hom) :=
+      (fun i ↦ (Over.mk (A.map (E.f i) ≫ a)).left.obj) (fun i ↦ (k i).left.hom) :=
     isEtaleCovering_yoneda_of_etale B S T.fppf_mem E.X j'
       (fun i ↦ by
         have _ : _root_.AlgebraicGeometry.IsOpenImmersion (j i) := hj i
@@ -289,12 +289,12 @@ private theorem covering_of_affine_pullbacks (h₁ : IsEtaleSheafOver T X F)
   let a' : A.obj V ⟶ U.left := ObjectProperty.homMk a
   let f : Over.mk (a' ≫ U.hom) ⟶ U := Over.homMk a' rfl
   have hf : IsEtaleCovering B S T.fppf_mem
-      (fun _ : ULift.{u + 2} Unit ↦ (A.obj V).1) (fun _ ↦ a) := by
+      (fun _ : ULift.{u + 2} Unit ↦ (A.obj V).obj) (fun _ ↦ a) := by
     refine ⟨U.left.property, fun _ ↦ (A.obj V).property,
       fun _ ↦ (isEtale_iff_presheaf_of_yoneda B S T.fppf_mem a).2 haEtale, ?_⟩
     rw [Set.iUnion_const]
     exact Set.range_eq_univ.mpr ((presheafSurjective_iff_isSurjective_yoneda B S T.fppf_mem
-      U.left.1 U.left.property V a).mp haSurj)
+      U.left.obj U.left.property V a).mp haSurj)
   refine covering_of_pullbacks _
     (etale_mem_finestTopology T X F h₁ (f := fun _ : ULift.{u + 2} Unit ↦ f) hf) R fun _ ↦ ?_
   obtain ⟨I, V', c, hV'affine, hV'cover⟩ :=
@@ -305,7 +305,7 @@ private theorem covering_of_affine_pullbacks (h₁ : IsEtaleSheafOver T X F)
       change A.map (c i) ≫ a' ≫ U.hom = (A.map (c i) ≫ a') ≫ U.hom
       rw [Category.assoc])
   have hk : IsEtaleCovering B S T.fppf_mem
-      (fun i ↦ (Over.mk (b i ≫ U.hom) : BigPHSpaceOver T X).left.1)
+      (fun i ↦ (Over.mk (b i ≫ U.hom) : BigPHSpaceOver T X).left.obj)
       (fun i ↦ (k i).left.hom) := hV'cover
   refine covering_of_pullbacks _
     (etale_mem_finestTopology_small T X F h₁ (f := k) hk) _ fun i ↦ ?_
@@ -319,7 +319,7 @@ private theorem ph_mem_finestTopology (h₁ : IsEtaleSheafOver T X F)
     (h₂ : IsProperSurjectiveSheafOver T X F)
     (U : BigPHSpaceOver T X) (E : PreZeroHypercover.{u + 2} U)
     (hE : IsPHCovering T.fppfSite S T.fppf_mem
-      (fun i ↦ (E.X i).left.1) (fun i ↦ (E.f i).left.hom)) :
+      (fun i ↦ (E.X i).left.obj) (fun i ↦ (E.f i).left.hom)) :
     Sieve.ofArrows E.X E.f ∈ Sheaf.finestTopologySingle F U := by
   refine covering_of_affine_pullbacks T X F h₁ U _ fun V hV a ↦ ?_
   obtain ⟨D, hD, ⟨r⟩⟩ := hE.affine_refinement V a.hom
@@ -403,7 +403,7 @@ spaces is a ph covering generates a covering sieve.** -/
 theorem generate_presieve₀_mem_topology {U : BigPHSpaceOver T X}
     (E : PreZeroHypercover.{u + 2} U)
     (hE : IsPHCovering T.fppfSite S T.fppf_mem
-      (fun i ↦ (E.X i).left.1) (fun i ↦ (E.f i).left.hom)) :
+      (fun i ↦ (E.X i).left.obj) (fun i ↦ (E.f i).left.hom)) :
     Sieve.generate E.presieve₀ ∈ BigPHSpaceOver.topology T X U := by
   obtain ⟨⟨V, G⟩, hG, hbase, hcomb⟩ :=
     T.covering_representative ⟨U.left, E.map (Over.forget X)⟩ hE
@@ -423,7 +423,7 @@ whose singleton family is a ph covering.** -/
 theorem isSheafFor_singleton_of_isSheaf (h : Presieve.IsSheaf (BigPHSpaceOver.topology T X) F)
     {U V : BigPHSpaceOver T X} (f : V ⟶ U)
     (hf : IsPHCovering T.fppfSite S T.fppf_mem
-      (fun _ : Unit ↦ V.left.1) (fun _ ↦ f.left.hom)) :
+      (fun _ : Unit ↦ V.left.obj) (fun _ ↦ f.left.hom)) :
     Presieve.IsSheafFor F (Presieve.ofArrows (fun _ : Unit ↦ V) (fun _ ↦ f)) := by
   rw [← ofArrows_uliftIndex.{u} (fun _ : Unit ↦ f)]
   exact (Presieve.isSheafFor_iff_generate _).2

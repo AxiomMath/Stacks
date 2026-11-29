@@ -137,7 +137,7 @@ theorem irreducibleConstantModel_isSheaf (X : TopCat.{u}) [PreirreducibleSpace X
       by_cases hW : ∃ z : X, z ∈ W
       · let T : Opens X := V ⊓ W
         let hTpl : PLift (∃ z : X, z ∈ T) :=
-          ⟨nonempty_preirreducible_inter (X := X) V.2 W.2 ⟨xU, hxV⟩ hW⟩
+          ⟨nonempty_preirreducible_inter (X := X) V.is_open' W.is_open' ⟨xU, hxV⟩ hW⟩
         let iV : T ⟶ V := homOfLE (show T ≤ V by dsimp [T]; exact inf_le_left)
         let iW : T ⟶ W := homOfLE (show T ≤ W by dsimp [T]; exact inf_le_right)
         have hcomm := @hx V W T iV iW f g hf hg (Subsingleton.elim _ _)
@@ -315,14 +315,15 @@ private abbrev NonemptyOpens (X : Type u) [TopologicalSpace X] :=
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
   [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
 private lemma nonemptyOpens_isCofiltered : IsCofiltered (NonemptyOpens X) where
-  cone_objs U V := ⟨⟨U.1 ⊓ V.1, nonempty_preirreducible_inter U.1.2 V.1.2 U.2 V.2⟩,
-    homOfLE (show U.1 ⊓ V.1 ≤ U.1 from inf_le_left),
-    homOfLE (show U.1 ⊓ V.1 ≤ V.1 from inf_le_right), trivial⟩
+  cone_objs U V := ⟨⟨U.val ⊓ V.val,
+      nonempty_preirreducible_inter U.val.is_open' V.val.is_open' U.property V.property⟩,
+    homOfLE (show U.val ⊓ V.val ≤ U.val from inf_le_left),
+    homOfLE (show U.val ⊓ V.val ≤ V.val from inf_le_right), trivial⟩
   cone_maps _ _ _ _ := ⟨_, 𝟙 _, Subsingleton.elim _ _⟩
   nonempty := ⟨⟨⊤, Set.univ_nonempty⟩⟩
 
 private def nonemptyOpensInclusion : NonemptyOpens X ⥤ Opens X :=
-  (show Monotone (fun U : NonemptyOpens X => U.1) from fun _ _ h => h).functor
+  (show Monotone (fun U : NonemptyOpens X => U.val) from fun _ _ h => h).functor
 
 omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
   [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})] in
@@ -369,13 +370,13 @@ private lemma irreducibleConstantModel_injective (A : AddCommGrpCat.{v})
   constructor
   intro F G g f hf
   let g' : e ⋙ F ⋙ L ⟶ (Functor.const _).obj (L.obj A) := {
-    app U := L.map (g.app (op U.unop.1) ≫
-      irreducibleConstantModelEval (TopCat.of X) A U.unop.1 U.unop.2)
+    app U := L.map (g.app (op U.unop.val) ≫
+      irreducibleConstantModelEval (TopCat.of X) A U.unop.val U.unop.property)
     naturality := by
       intro U V i
       ext x
       apply ULift.ext
-      exact congrFun (NatTrans.naturality_apply g (e.map i) x.down) ⟨V.unop.2⟩ }
+      exact congrFun (NatTrans.naturality_apply g (e.map i) x.down) ⟨V.unop.property⟩ }
   let f' := Functor.whiskerLeft e (Functor.whiskerRight f L)
   have : Mono f' := by
     apply (NatTrans.mono_iff_mono_app _).2

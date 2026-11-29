@@ -66,7 +66,7 @@ theorem exists_polynomial_localizedModule_linearEquiv {A : Type u} {B : Type v} 
     · intro hb
       exact ⟨s.equivFin ⟨b, hb⟩, by simp⟩
     · rintro ⟨i, rfl⟩
-      exact (s.equivFin.symm i).2
+      exact (s.equivFin.symm i).property
   let : Algebra R B := g.toRingHom.toAlgebra
   have : IsScalarTower A R B := IsScalarTower.of_algebraMap_eq fun a => (g.commutes a).symm
   let : Module R N := Module.compHom N (algebraMap R B)
@@ -103,7 +103,7 @@ theorem exists_polynomial_localizedModule_linearEquiv {A : Type u} {B : Type v} 
     ⟨Finsupp.single i 1, by simp [κ]⟩
   have hfN : IsLocalizedModule q.primeCompl fN := by
     refine ⟨fun t => ?_, fun y => ?_, fun {m₁ m₂} h => ⟨1, ?_⟩⟩
-    · obtain ⟨u, hu⟩ := IsLocalRing.notMem_maximalIdeal.mp t.2
+    · obtain ⟨u, hu⟩ := IsLocalRing.notMem_maximalIdeal.mp t.property
       rw [Module.End.isUnit_iff]
       refine ⟨fun y₁ y₂ h => ?_, fun y => ⟨(↑u⁻¹ : B) • y, ?_⟩⟩
       · have h' : (algebraMap R B t) • y₁ = (algebraMap R B t) • y₂ := h

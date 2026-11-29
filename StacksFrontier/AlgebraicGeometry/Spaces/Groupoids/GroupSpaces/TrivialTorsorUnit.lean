@@ -51,8 +51,6 @@ variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} (hB : IsAlgebraicSpace 𝒞 S hS B)
   (G : GroupAlgebraicSpace 𝒞 S hS B hB)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site over `S` is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_TrivialTorsorUnit :
@@ -63,10 +61,6 @@ local instance (priority := high) hasPullback_presheaf_TrivialTorsorUnit
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 1000000 in
--- synthesizing the `LaxMonoidal` instance of the slice pullback functor is slow
-set_option maxHeartbeats 1000000 in
--- elaborating the `LaxMonoidal` instance of the slice pullback functor is slow
 /-- The lax monoidal structure of base change along a morphism into `B` (instance search times
 out without this shortcut). -/
 local instance (priority := high) overPullbackLaxMonoidal_TrivialTorsorUnit

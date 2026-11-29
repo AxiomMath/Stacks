@@ -115,7 +115,7 @@ public abbrev degTwo : Submodule k (MvPolynomial (Fin 2) k) :=
 
 /-- The product of two degree-one homogeneous polynomials is homogeneous of degree two. -/
 public theorem mul_mem_degTwo (a b : degOne k) : (a : MvPolynomial (Fin 2) k) * b ∈ degTwo k :=
-  homogeneousSubmodule_mul (σ := Fin 2) (R := k) 1 1 (Submodule.mul_mem_mul a.2 b.2)
+  homogeneousSubmodule_mul (σ := Fin 2) (R := k) 1 1 (Submodule.mul_mem_mul a.property b.property)
 
 /-- **The multiplication `S₁ ⊗_k S₁ ⟶ S₂`** for `S = k[x, y]`: the degree-zero component of the
 canonical map `M' ⊗_{S'} N' ⟶ (M ⊗_S N)'` of [Stacks, Tag 0B5J]'s proof at `d = 2` and
@@ -257,7 +257,7 @@ public theorem coeff_single_one_eq_zero_of_mem_veroneseSubring (i : Fin 2)
     omega
   | zero => simp
   | add x y _ _ hx hy => simp [hx, hy]
-  | neg x _ hx => rw [coeff_neg, hx, neg_zero]
+  | neg x _ hx => simp [hx]
 
 /-- The variables of `k[x, y]` lie in degree zero of `S(1)`. -/
 public theorem X_mem_twistOneGrading_zero (i : Fin 2) :
@@ -294,7 +294,8 @@ public def veroneseCoeff (i : Fin 2) :
         (Finsupp.single i 1) =
       constantCoeff (s : MvPolynomial (Fin 2) k) *
         (m : MvPolynomial (Fin 2) k).coeff (Finsupp.single i 1)
-    rw [coeff_single_one_mul, coeff_single_one_eq_zero_of_mem_veroneseSubring k i s.2, zero_mul,
+    rw [coeff_single_one_mul, coeff_single_one_eq_zero_of_mem_veroneseSubring k i s.property,
+        zero_mul,
       add_zero, constantCoeff_eq]
 
 /-- `veroneseCoeff k i m` is the coefficient of the variable `i` in `m`. -/

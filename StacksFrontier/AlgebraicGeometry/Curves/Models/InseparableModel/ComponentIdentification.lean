@@ -151,7 +151,7 @@ theorem specialFiber_components :
   refine ⟨ZC, ZE, fun h => hCE ?_, fun Z => ?_, ?_, ?_⟩
   · exact Set.preimage_subset_preimage_iff (hr ▸ Set.subset_union_left) |>.mp
       (congrArg Subtype.val h).le
-  · rcases eq_or_eq_of_range_eq_union hemb hCi hCc hEi hEc hr Z.2 with h | h
+  · rcases eq_or_eq_of_range_eq_union hemb hCi hCc hEi hEc hr Z.property with h | h
     · exact .inl (Subtype.ext h)
     · exact .inr (Subtype.ext h)
   · exact @specialFiberComponentIdeal_eq_ker situation _ _ jC₁ isClosedImmersion_jC₁

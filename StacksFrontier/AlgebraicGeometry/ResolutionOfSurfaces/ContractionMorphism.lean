@@ -400,7 +400,7 @@ theorem injective_ι_comp_liftOver (j : Fin (N + 1)) :
     (terminal.from (projectiveSpaceAtUniverse.{u} (N + 1)))) ⁻¹ᵁ chartOpen j
   have hW : W = g ⁻¹ᵁ chartOpen j := nvCover_transportedCoords g β j.castSucc
   obtain ⟨hS, hSfac⟩ : ∃ h : W.toScheme ⟶ DS.toScheme, h ≫ DS.ι = W.ι ≫ liftOver f g :=
-    exists_lift_liftOver_preimage f g W.ι _ fun w => hW.le w.2
+    exists_lift_liftOver_preimage f g W.ι _ fun w => hW.le w.property
   set h' := hS ≫ ((pullback.snd (terminal.from (Spec (.of R)))
     (terminal.from (projectiveSpaceAtUniverse.{u} (N + 1)))) ∣_ chartOpen j)
   have hh' : h' ≫ (chartOpen j).ι = W.ι ≫ g := by

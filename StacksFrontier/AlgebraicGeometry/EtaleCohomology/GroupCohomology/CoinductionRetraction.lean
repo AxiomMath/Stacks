@@ -167,12 +167,12 @@ section Average
 variable (H) in
 /-- The underlying group of the module coinduced from the restriction of `M`. -/
 abbrev CoindRes (M : ContinuousGModule.{v, w} G) :=
-  coinductionCarrier H ((restriction.{v, v, w} H.subtype continuous_subtype_val).obj M)
+  coinductionCarrier H ((restriction.{v, v, w} H.subtype continuous_subtypeVal).obj M)
 
 variable {M : ContinuousGModule.{v, w} G}
 
 /-- A function in the coinduced module, with values read in `M`. -/
-abbrev coindVal (f : CoindRes H M) : G → M.obj.obj.V := f.1
+abbrev coindVal (f : CoindRes H M) : G → M.obj.obj.V := f.val
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] in
 /-- A function `f` in the coinduced module satisfies `f (h * x) = h • f x` for `h ∈ H`. -/
@@ -200,7 +200,7 @@ lemma exists_isAdapted (f : CoindRes H M) : ∃ N : OpenNormalSubgroup G, IsAdap
     ⟨Set.mem_iInter₂.mpr fun s _ ↦ (elementStabilizer G M s).one_mem,
       Subgroup.one_mem _⟩
   exact ⟨N, fun n hn ↦ (hN hn).2, fun x n hn ↦
-    Set.mem_iInter₂.mp (hN hn).1 (f.1 x) ⟨x, rfl⟩⟩
+    Set.mem_iInter₂.mp (hN hn).1 (f.val x) ⟨x, rfl⟩⟩
 
 /-- The averaged function `y ↦ y • f (y⁻¹)`. -/
 def averagedFunction (f : CoindRes H M) (y : G) : M.obj.obj.V :=
@@ -429,7 +429,7 @@ lemma average_unit (m : M.obj.obj.V) :
 for an `ℓ`-power torsion discrete `G`-module `M` and a subgroup `H` all of whose open overgroups
 have index prime to `ℓ`. -/
 def coinductionRetraction :
-    (coinduction.{v, w} H).obj ((restriction H.subtype continuous_subtype_val).obj M) ⟶ M :=
+    (coinduction.{v, w} H).obj ((restriction H.subtype continuous_subtypeVal).obj M) ⟶ M :=
   (gModuleHomEquiv G _ _).symm
     ⟨{ toFun := average hH hM
        map_zero' := average_zero hH hM
@@ -468,12 +468,12 @@ cohomology of `G`.** Here `M` is an `ℓ`-power torsion discrete `G`-module and 
 of `G` containing `H` has index prime to `ℓ`. -/
 theorem subsingleton_ext_of_subsingleton_ext_restriction (n : ℕ)
     [Subsingleton (Abelian.Ext (trivialGModule.{v, max v w} H (ULift.{max v w} ℤ))
-      ((restriction H.subtype continuous_subtype_val).obj M) n)] :
+      ((restriction H.subtype continuous_subtypeVal).obj M) n)] :
     Subsingleton (Abelian.Ext (trivialGModule.{v, max v w} G (ULift.{max v w} ℤ)) M n) :=
   ⟨fun e e' ↦ by
     apply injective_ext_comp_unit hH hM _ n
     apply (shapiroAddEquiv.{v, w} H
-      ((restriction H.subtype continuous_subtype_val).obj M) n).symm.injective
+      ((restriction H.subtype continuous_subtypeVal).obj M) n).symm.injective
     exact Subsingleton.elim _ _⟩
 
 end Retraction

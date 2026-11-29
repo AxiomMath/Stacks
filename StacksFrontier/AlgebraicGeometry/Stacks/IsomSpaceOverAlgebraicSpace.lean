@@ -298,7 +298,7 @@ point. -/
 noncomputable def isomSectionRestrict (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
     {W₁ W₂ : (BigFppfOver B S hS)ᵒᵖ} (g : W₁ ⟶ W₂) (s : isomSection B S hS Z hZ x₁ x₂ W₁)
     (z' : Z.obj W₂) (hz : z' = Z.map g s.1) : isomSection B S hS Z hZ x₁ x₂ W₂ :=
-  ⟨z', ⟨pointRestrict B S hS Z hZ x₁ x₂ g s.1 z' hz s.2.1, isIso_fiberHom B S hS 𝒳 _⟩⟩
+  ⟨z', ⟨pointRestrict B S hS Z hZ x₁ x₂ g s.1 z' hz s.2.val, isIso_fiberHom B S hS 𝒳 _⟩⟩
 
 /-- The named point of `AlgebraicGeometry.Stack.isomSectionRestrict` may be taken to be the
 restriction of the given one. -/
@@ -339,7 +339,7 @@ noncomputable def isomSpaceOverSpace (x₁ x₂ : algebraicSpaceStack.{u, w} B S
     refine (isomSectionRestrict_self B S hS Z hZ x₁ x₂ (g ≫ h) s
       (Z.map h (Z.map g s.1)) (by simp)).symm.trans ?_
     exact isomSection_mk_eq B S hS Z hZ x₁ x₂ (Z.map h (Z.map g s.1)) _ _
-      (pointRestrict_comp B S hS Z hZ x₁ x₂ g h s.1 (Z.map g s.1) rfl _ rfl _ s.2.1)
+      (pointRestrict_comp B S hS Z hZ x₁ x₂ g h s.1 (Z.map g s.1) rfl _ rfl _ s.2.val)
 
 /-- Restricting a section of `Isom_𝒳(x₁, x₂)` restricts its point of `Z`. -/
 @[simp] lemma isomSpaceOverSpace_map_fst (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
@@ -399,12 +399,12 @@ noncomputable def isomSpaceOverSpaceMap (f : 𝒳 ⟶ 𝒴)
     isomSpaceOverSpace B S hS Z hZ x₁ x₂ ⟶
       isomSpaceOverSpace B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) where
   app W := ↾fun s =>
-    ⟨s.1, ⟨pointFiberMap B S hS Z hZ f x₁ x₂ W.unop s.1 s.2.1, isIso_fiberHom B S hS 𝒴 _⟩⟩
+    ⟨s.1, ⟨pointFiberMap B S hS Z hZ f x₁ x₂ W.unop s.1 s.2.val, isIso_fiberHom B S hS 𝒴 _⟩⟩
   naturality {W₁ W₂} g := by
     refine ConcreteCategory.hom_ext _ _ fun s => ?_
     rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
     exact isomSection_mk_eq B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) (Z.map g s.1) _ _
-      (pointFiberMap_pointRestrict B S hS Z hZ f x₁ x₂ g s.1 _ rfl s.2.1)
+      (pointFiberMap_pointRestrict B S hS Z hZ f x₁ x₂ g s.1 _ rfl s.2.val)
 
 /-- The map induced by `f` keeps the point of `Z`. -/
 @[simp] lemma isomSpaceOverSpaceMap_app_fst (f : 𝒳 ⟶ 𝒴)
@@ -508,8 +508,8 @@ noncomputable def relativeIsomSectionRestrict (f : 𝒳 ⟶ 𝒴)
     {W₁ W₂ : (BigFppfOver B S hS)ᵒᵖ} (g : W₁ ⟶ W₂)
     (s : relativeIsomSection B S hS Z hZ f x₁ x₂ α W₁) (z' : Z.obj W₂) (hz : z' = Z.map g s.1) :
     relativeIsomSection B S hS Z hZ f x₁ x₂ α W₂ :=
-  ⟨z', ⟨pointRestrict B S hS Z hZ x₁ x₂ g s.1 z' hz s.2.1, isIso_fiberHom B S hS 𝒳 _, by
-    rw [pointFiberMap_pointRestrict B S hS Z hZ f x₁ x₂ g s.1 z' hz, s.2.2.2,
+  ⟨z', ⟨pointRestrict B S hS Z hZ x₁ x₂ g s.1 z' hz s.2.val, isIso_fiberHom B S hS 𝒳 _, by
+    rw [pointFiberMap_pointRestrict B S hS Z hZ f x₁ x₂ g s.1 z' hz, s.2.property.2,
       pointRestrict_twistedComponent B S hS Z hZ f x₁ x₂ α g s.1 z' hz]⟩⟩
 
 /-- The named point of `AlgebraicGeometry.Stack.relativeIsomSectionRestrict` may be taken to be
@@ -549,14 +549,14 @@ noncomputable def relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
     refine (relativeIsomSectionRestrict_self B S hS Z hZ f x₁ x₂ α (g ≫ h) s
       (Z.map h (Z.map g s.1)) (by simp)).symm.trans ?_
     exact relativeIsomSection_mk_eq B S hS Z hZ f x₁ x₂ α (Z.map h (Z.map g s.1)) _ _
-      (pointRestrict_comp B S hS Z hZ x₁ x₂ g h s.1 (Z.map g s.1) rfl _ rfl _ s.2.1)
+      (pointRestrict_comp B S hS Z hZ x₁ x₂ g h s.1 (Z.map g s.1) rfl _ rfl _ s.2.val)
 
 /-- The inclusion of `Isom^α_{𝒳/𝒴}(x₁, x₂)` into `Isom_𝒳(x₁, x₂)`: it forgets the condition on
 the image of the isomorphism under `f`. -/
 noncomputable def relativeIsomSpaceOverSpaceι (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     relativeIsomSpaceOverSpace B S hS Z hZ f x₁ x₂ α ⟶ isomSpaceOverSpace B S hS Z hZ x₁ x₂ where
-  app _ := ↾fun s => ⟨s.1, ⟨s.2.1, s.2.2.1⟩⟩
+  app _ := ↾fun s => ⟨s.1, ⟨s.2.val, s.2.property.1⟩⟩
   naturality _ _ _ := rfl
 
 /-- The structure morphism of `Isom^α_{𝒳/𝒴}(x₁, x₂)` to `Z`. -/
@@ -613,7 +613,7 @@ theorem isPullback_relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
     fun c W t => congrArg Sigma.fst (key c W t)
   have hcond : ∀ (c : Limits.PullbackCone (isomSpaceOverSpaceMap B S hS Z hZ f x₁ x₂)
       (twistedSection B S hS Z hZ f x₁ x₂ α)) (W : (BigFppfOver B S hS)ᵒᵖ) (t : c.pt.obj W),
-      pointFiberMap B S hS Z hZ f x₁ x₂ W.unop (c.fst.app W t).1 (c.fst.app W t).2.1 =
+      pointFiberMap B S hS Z hZ f x₁ x₂ W.unop (c.fst.app W t).1 (c.fst.app W t).2.val =
         twistedComponent B S hS Z hZ f x₁ x₂ α W.unop (c.fst.app W t).1 := by
     intro c W t
     have h := key c W t
@@ -622,10 +622,10 @@ theorem isPullback_relativeIsomSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
   refine IsPullback.of_isLimit (Limits.PullbackCone.IsLimit.mk ?_ (fun c => ?_) (fun c => ?_)
     (fun c => ?_) (fun c l h₁ _ => ?_))
   · refine Functor.presheafHom_ext fun W s => ?_
-    exact isomSection_mk_eq B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) s.1 _ _ s.2.2.2
+    exact isomSection_mk_eq B S hS Z hZ (x₁ ≫ f) (x₂ ≫ f) s.1 _ _ s.2.property.2
   · exact
       { app := fun W => ↾fun t =>
-          ⟨(c.fst.app W t).1, ⟨(c.fst.app W t).2.1, (c.fst.app W t).2.2, hcond c W t⟩⟩
+          ⟨(c.fst.app W t).1, ⟨(c.fst.app W t).2.val, (c.fst.app W t).2.property, hcond c W t⟩⟩
         naturality := fun {W₁ W₂} g => by
           refine ConcreteCategory.hom_ext _ _ fun t => ?_
           rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]

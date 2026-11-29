@@ -74,7 +74,7 @@ public noncomputable def imageAction
     [PreservesFiniteColimits F] (M : ModuleCat.{u} A) :
     A →+* Module.End B (F.obj M) := by
   letI : F.Additive :=
-    rightExactFunctor_le_additiveFunctor (ModuleCat.{u} A) (ModuleCat.{u} B)
+    preservesFiniteColimits_le_additiveFunctor (ModuleCat.{u} A) (ModuleCat.{u} B)
       F (show PreservesFiniteColimits F from inferInstance)
   refine {
     toFun := fun a => (F.map (scalarMul A M a)).hom

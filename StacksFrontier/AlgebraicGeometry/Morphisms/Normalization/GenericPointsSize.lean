@@ -76,26 +76,26 @@ theorem mk_genericPoints_le_size (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     #(genericPoints X) ≤ X.size := by
   classical
-  have hcov : ∀ η : genericPoints X, ∃ V : X.affineOpens, η.1 ∈ V.1 := by
+  have hcov : ∀ η : genericPoints X, ∃ V : X.affineOpens, η.val ∈ V.val := by
     intro η
     obtain ⟨V, hVaff, hyV, -⟩ :=
       (Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens X))
-        (show η.1 ∈ (⊤ : X.Opens) from trivial)
+        (show η.val ∈ (⊤ : X.Opens) from trivial)
     exact ⟨⟨V, hVaff⟩, hyV⟩
   have hinj : Function.Injective
       (fun η : genericPoints X => (⟨(hcov η).choose, ⟨η, (hcov η).choose_spec⟩⟩ :
-        (V : X.affineOpens) × {η : genericPoints X // η.1 ∈ V.1})) := by
+        (V : X.affineOpens) × {η : genericPoints X // η.val ∈ V.val})) := by
     intro a b hab
-    simpa using congrArg (fun p => p.2.1) hab
+    simpa using congrArg (fun p => p.2.val) hab
   refine (Cardinal.mk_le_of_injective hinj).trans ?_
   rw [Cardinal.mk_sigma]
   refine (Cardinal.sum_le_sum _ (fun _ => ℵ₀) ?_).trans ?_
   · intro V
-    have _ : Finite (genericPoints (V.1 : Set X)) :=
-      (genericPoints.finite (hX V.1 V.2.isCompact)).to_subtype
-    have _ : Finite {η : genericPoints X // η.1 ∈ V.1} :=
-      Finite.of_injective (Scheme.genericPointsInOpenEquiv X V.1)
-        (Scheme.genericPointsInOpenEquiv X V.1).injective
+    have _ : Finite (genericPoints (V.val : Set X)) :=
+      (genericPoints.finite (hX V.val V.property.isCompact)).to_subtype
+    have _ : Finite {η : genericPoints X // η.val ∈ V.val} :=
+      Finite.of_injective (Scheme.genericPointsInOpenEquiv X V.val)
+        (Scheme.genericPointsInOpenEquiv X V.val).injective
     exact Cardinal.mk_le_aleph0
   · rw [Cardinal.sum_const']
     exact Cardinal.mul_le_of_le X.aleph0_le_size X.mk_affineOpens_le_size X.aleph0_le_size
@@ -111,9 +111,9 @@ theorem size_genericPointResidueSpectrum_le (X : Scheme.{u})
   rw [Scheme.size_of_isAffine]
   refine max_le X.aleph0_le_size ?_
   refine le_trans (le_of_eq (Cardinal.mk_congr
-    (Scheme.ΓSpecIso (.of (X.residueField η.1))).commRingCatIsoToRingEquiv.toEquiv)) ?_
-  exact (Cardinal.mk_le_of_surjective (X.residue_surjective η.1)).trans
-    (X.mk_stalk_le_size η.1)
+    (Scheme.ΓSpecIso (.of (X.residueField η.val))).commRingCatIsoToRingEquiv.toEquiv)) ?_
+  exact (Cardinal.mk_le_of_surjective (X.residue_surjective η.val)).trans
+    (X.mk_stalk_le_size η.val)
 
 /-- **The normalization of a scheme has size at most that of the scheme.** The normalization is
 the relative normalization of the quasi-compact quasi-separated morphism `X^0 ⟶ X`, so

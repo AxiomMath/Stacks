@@ -323,7 +323,7 @@ private theorem affineOpenSubsets_cover (V : Scheme.{u}) (U : V.Opens) :
   · intro x hx
     rw [Opens.mem_iSup]
     obtain ⟨_, ⟨W, hWaff, rfl⟩, hxW, hWU⟩ :=
-      V.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+      V.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
     exact ⟨⟨W, hWaff, hWU⟩, hxW⟩
 
 /-- Restricting a section in two steps is restricting it in one. -/
@@ -346,40 +346,40 @@ private theorem affineSectionsDerivation_compatible
     {A : Type u} [CommRing A] {V : Scheme.{u}} (f : V ⟶ Spec (.of A))
     [Etale f] (θ : Derivation ℤ A A) {U : V.Opens}
     (i j : AffineOpenSubsets V U) (s : Γ(V, U)) :
-    V.presheaf.map (homOfLE (inf_le_left : i.1 ⊓ j.1 ≤ i.1)).op
-        (affineSectionsDerivation f θ i.1 i.2.1
-          (V.presheaf.map (homOfLE i.2.2).op s)) =
-      V.presheaf.map (homOfLE (inf_le_right : i.1 ⊓ j.1 ≤ j.1)).op
-        (affineSectionsDerivation f θ j.1 j.2.1
-          (V.presheaf.map (homOfLE j.2.2).op s)) := by
+    V.presheaf.map (homOfLE (inf_le_left : i.val ⊓ j.val ≤ i.val)).op
+        (affineSectionsDerivation f θ i.val i.property.1
+          (V.presheaf.map (homOfLE i.property.2).op s)) =
+      V.presheaf.map (homOfLE (inf_le_right : i.val ⊓ j.val ≤ j.val)).op
+        (affineSectionsDerivation f θ j.val j.property.1
+          (V.presheaf.map (homOfLE j.property.2).op s)) := by
   apply V.IsSheaf.section_ext
   intro x hx
   obtain ⟨_, ⟨T, hTaff, rfl⟩, hxT, hTij⟩ :=
-    V.isBasis_affineOpens.exists_subset_of_mem_open hx (i.1 ⊓ j.1).2
-  have hTij' : T ≤ i.1 ⊓ j.1 := by simpa using hTij
+    V.isBasis_affineOpens.exists_subset_of_mem_open hx (i.val ⊓ j.val).is_open'
+  have hTij' : T ≤ i.val ⊓ j.val := by simpa using hTij
   refine ⟨T, hTij', hxT, ?_⟩
-  have hTi : T ≤ i.1 := hTij'.trans inf_le_left
-  have hTj : T ≤ j.1 := hTij'.trans inf_le_right
-  have hTU : T ≤ U := hTi.trans i.2.2
-  have hleft := affineSectionsDerivation_naturality f θ hTi i.2.1 hTaff
-    (V.presheaf.map (homOfLE i.2.2).op s)
-  have hright := affineSectionsDerivation_naturality f θ hTj j.2.1 hTaff
-    (V.presheaf.map (homOfLE j.2.2).op s)
+  have hTi : T ≤ i.val := hTij'.trans inf_le_left
+  have hTj : T ≤ j.val := hTij'.trans inf_le_right
+  have hTU : T ≤ U := hTi.trans i.property.2
+  have hleft := affineSectionsDerivation_naturality f θ hTi i.property.1 hTaff
+    (V.presheaf.map (homOfLE i.property.2).op s)
+  have hright := affineSectionsDerivation_naturality f θ hTj j.property.1 hTaff
+    (V.presheaf.map (homOfLE j.property.2).op s)
   calc
     _ = V.presheaf.map (homOfLE hTi).op
-        (affineSectionsDerivation f θ i.1 i.2.1
-          (V.presheaf.map (homOfLE i.2.2).op s)) :=
+        (affineSectionsDerivation f θ i.val i.property.1
+          (V.presheaf.map (homOfLE i.property.2).op s)) :=
       presheaf_restrict_comp_apply _ _ _
     _ = affineSectionsDerivation f θ T hTaff
         (V.presheaf.map (homOfLE hTi).op
-          (V.presheaf.map (homOfLE i.2.2).op s)) := hleft.symm
+          (V.presheaf.map (homOfLE i.property.2).op s)) := hleft.symm
     _ = affineSectionsDerivation f θ T hTaff
         (V.presheaf.map (homOfLE hTj).op
-          (V.presheaf.map (homOfLE j.2.2).op s)) := by
+          (V.presheaf.map (homOfLE j.property.2).op s)) := by
       rw [presheaf_restrict_comp_apply, presheaf_restrict_comp_apply]
     _ = V.presheaf.map (homOfLE hTj).op
-        (affineSectionsDerivation f θ j.1 j.2.1
-          (V.presheaf.map (homOfLE j.2.2).op s)) := hright
+        (affineSectionsDerivation f θ j.val j.property.1
+          (V.presheaf.map (homOfLE j.property.2).op s)) := hright
     _ = _ := (presheaf_restrict_comp_apply _ _ _).symm
 
 /-- The extensions on the affine opens contained in `U`, applied to the restrictions of a
@@ -388,26 +388,26 @@ private theorem existsUnique_gluedAffineSections
     {A : Type u} [CommRing A] {V : Scheme.{u}} (f : V ⟶ Spec (.of A))
     [Etale f] (θ : Derivation ℤ A A) (U : V.Opens) (s : Γ(V, U)) :
     ∃! t : Γ(V, U), ∀ i : AffineOpenSubsets V U,
-      V.presheaf.map (homOfLE i.2.2).op t =
-        affineSectionsDerivation f θ i.1 i.2.1
-          (V.presheaf.map (homOfLE i.2.2).op s) := by
+      V.presheaf.map (homOfLE i.property.2).op t =
+        affineSectionsDerivation f θ i.val i.property.1
+          (V.presheaf.map (homOfLE i.property.2).op s) := by
   let I := AffineOpenSubsets V U
-  let W : I → V.Opens := fun i ↦ i.1
+  let W : I → V.Opens := fun i ↦ i.val
   let sections : ∀ i, Γ(V, W i) := fun i ↦
-    affineSectionsDerivation f θ i.1 i.2.1
-      (V.presheaf.map (homOfLE i.2.2).op s)
+    affineSectionsDerivation f θ i.val i.property.1
+      (V.presheaf.map (homOfLE i.property.2).op s)
   have hcover : U ≤ iSup W := by
     rw [← affineOpenSubsets_cover V U]
   have hcompat : TopCat.Presheaf.IsCompatible V.presheaf W sections := by
     intro i j
     simpa only [I, W, sections,
-      show Opens.infLELeft i.1 j.1 = homOfLE (inf_le_left : i.1 ⊓ j.1 ≤ i.1)
+      show Opens.infLELeft i.val j.val = homOfLE (inf_le_left : i.val ⊓ j.val ≤ i.val)
         from Subsingleton.elim _ _,
-      show Opens.infLERight i.1 j.1 = homOfLE (inf_le_right : i.1 ⊓ j.1 ≤ j.1)
+      show Opens.infLERight i.val j.val = homOfLE (inf_le_right : i.val ⊓ j.val ≤ j.val)
         from Subsingleton.elim _ _] using affineSectionsDerivation_compatible f θ i j s
   simpa only [I, W, sections] using
     TopCat.Sheaf.existsUnique_gluing' ⟨V.presheaf, V.IsSheaf⟩ W U
-      (fun i ↦ homOfLE i.2.2) hcover sections hcompat
+      (fun i ↦ homOfLE i.property.2) hcover sections hcompat
 
 /-- The section over `U` glued from the extensions on the affine opens contained in `U`. -/
 private noncomputable def gluedAffineSectionsOp
@@ -420,9 +420,9 @@ private theorem gluedAffineSectionsOp_restrict
     {A : Type u} [CommRing A] {V : Scheme.{u}} (f : V ⟶ Spec (.of A))
     [Etale f] (θ : Derivation ℤ A A) (U : V.Opens) (s : Γ(V, U))
     (i : AffineOpenSubsets V U) :
-    V.presheaf.map (homOfLE i.2.2).op (gluedAffineSectionsOp f θ U s) =
-      affineSectionsDerivation f θ i.1 i.2.1
-        (V.presheaf.map (homOfLE i.2.2).op s) :=
+    V.presheaf.map (homOfLE i.property.2).op (gluedAffineSectionsOp f θ U s) =
+      affineSectionsDerivation f θ i.val i.property.1
+        (V.presheaf.map (homOfLE i.property.2).op s) :=
   (existsUnique_gluedAffineSections f θ U s).choose_spec.1 i
 
 /-- The glued operator is additive. -/
@@ -502,14 +502,14 @@ private theorem gluedAffineSectionsOp_base
     (baseSection f U a)).choose_eq_iff.mpr
   intro i
   calc
-    V.presheaf.map (homOfLE i.2.2).op (baseSection f U (θ a)) =
-      baseSection f i.1 (θ a) := baseSection_restrict f i.2.2 (θ a)
-    _ = affineSectionsDerivation f θ i.1 i.2.1 (baseSection f i.1 a) := by
+    V.presheaf.map (homOfLE i.property.2).op (baseSection f U (θ a)) =
+      baseSection f i.val (θ a) := baseSection_restrict f i.property.2 (θ a)
+    _ = affineSectionsDerivation f θ i.val i.property.1 (baseSection f i.val a) := by
       symm
       simpa [baseSection] using
-        affineSectionsDerivation_extends_base f θ i.1 i.2.1 a
-    _ = affineSectionsDerivation f θ i.1 i.2.1
-        (V.presheaf.map (homOfLE i.2.2).op (baseSection f U a)) := by
+        affineSectionsDerivation_extends_base f θ i.val i.property.1 a
+    _ = affineSectionsDerivation f θ i.val i.property.1
+        (V.presheaf.map (homOfLE i.property.2).op (baseSection f U a)) := by
       rw [baseSection_restrict]
 
 /-- The glued operator commutes with restriction. -/
@@ -525,18 +525,18 @@ private theorem gluedAffineSectionsOp_naturality
       (y₂ := V.presheaf.map (homOfLE hUW).op (gluedAffineSectionsOp f θ W s)) ?_ ?_
   · exact gluedAffineSectionsOp_restrict f θ U _
   · intro i
-    let j : AffineOpenSubsets V W := ⟨i.1, i.2.1, i.2.2.trans hUW⟩
+    let j : AffineOpenSubsets V W := ⟨i.val, i.property.1, i.property.2.trans hUW⟩
     calc
-      V.presheaf.map (homOfLE i.2.2).op
+      V.presheaf.map (homOfLE i.property.2).op
           (V.presheaf.map (homOfLE hUW).op
             (gluedAffineSectionsOp f θ W s)) =
-        V.presheaf.map (homOfLE j.2.2).op (gluedAffineSectionsOp f θ W s) :=
-          presheaf_restrict_comp_apply i.2.2 hUW _
-      _ = affineSectionsDerivation f θ i.1 i.2.1
-          (V.presheaf.map (homOfLE j.2.2).op s) :=
+        V.presheaf.map (homOfLE j.property.2).op (gluedAffineSectionsOp f θ W s) :=
+          presheaf_restrict_comp_apply i.property.2 hUW _
+      _ = affineSectionsDerivation f θ i.val i.property.1
+          (V.presheaf.map (homOfLE j.property.2).op s) :=
             gluedAffineSectionsOp_restrict f θ W s j
-      _ = affineSectionsDerivation f θ i.1 i.2.1
-          (V.presheaf.map (homOfLE i.2.2).op
+      _ = affineSectionsDerivation f θ i.val i.property.1
+          (V.presheaf.map (homOfLE i.property.2).op
             (V.presheaf.map (homOfLE hUW).op s)) := by
               rw [presheaf_restrict_comp_apply]
 
@@ -896,7 +896,7 @@ theorem subsingleton_sheafDerivation {A : Type u} [CommRing A] {V : Scheme.{u}}
       apply V.IsSheaf.section_ext
       intro x hx
       obtain ⟨_, ⟨W : V.Opens, hWaff, rfl⟩, hxW, hWU⟩ :=
-        V.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+        V.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
       have hWU' : W ≤ U := hWU
       refine ⟨W, hWU', hxW, ?_⟩
       have hWE : dD W = dE W :=

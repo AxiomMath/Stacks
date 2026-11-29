@@ -286,28 +286,48 @@ theorem isWeaklyContractible_of_isWContractible (U : SmallProetale B S hS)
   exact surjective_sections_of_isWContractible B S hS U hW F G φ hφ
 
 /-- Abelian sheaves on the small pro-étale site of `S`, with sections in the universe of its
-objects, admit sheafification. -/
-instance hasSheafify_smallProetale :
+objects, admit sheafification.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem hasSheafify_smallProetale :
     HasSheafify (topology B S hS) AddCommGrpCat.{u + 1} :=
   smallProetale_hasSheafify B ⟨S, hS⟩
 
 /-- Sheafification of abelian sheaves on the small pro-étale site of `S`, with sections in the
-universe of its objects, inverts exactly the locally bijective morphisms. -/
-instance wEqualsLocallyBijective_smallProetale :
+universe of its objects, inverts exactly the locally bijective morphisms.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem wEqualsLocallyBijective_smallProetale :
     (topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
   Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, 0}
 
 end SmallProetale
 
 /-- Abelian sheaves on the big pro-étale site of `S`, with sections in the universe of its
-objects, admit sheafification. -/
-instance hasSheafify_bigProetaleOver :
+objects, admit sheafification.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem hasSheafify_bigProetaleOver :
     HasSheafify (BigProetaleOver.topology B S hS) AddCommGrpCat.{u + 1} :=
   bigProetaleOver_hasSheafify B ⟨S, hS⟩
 
 /-- Sheafification of abelian sheaves on the big pro-étale site of `S`, with sections in the
-universe of its objects, inverts exactly the locally bijective morphisms. -/
-instance wEqualsLocallyBijective_bigProetaleOver :
+universe of its objects, inverts exactly the locally bijective morphisms.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem wEqualsLocallyBijective_bigProetaleOver :
     (BigProetaleOver.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
   Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, 0}
 

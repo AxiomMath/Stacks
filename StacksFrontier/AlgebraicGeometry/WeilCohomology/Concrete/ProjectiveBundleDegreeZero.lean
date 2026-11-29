@@ -61,7 +61,7 @@ theorem IsLocallyProjectiveSpace.isIso_c (hf : IsLocallyProjectiveSpace f m) : I
     intro y
     obtain ⟨V, hyV, e, he⟩ := hf y
     obtain ⟨_, ⟨W, hW, rfl⟩, hyW, hWV⟩ :=
-      P.isBasis_affineOpens.exists_subset_of_mem_open hyV V.2
+      P.isBasis_affineOpens.exists_subset_of_mem_open hyV V.is_open'
     exact ⟨W, V, hW, hyW, hWV, e, he⟩
   choose W V hW hyW hWV e he using hloc
   refine Stacks.AlgebraicGeometry.isIso_c_of_isIso_app_basicOpen f W hW ?_ fun y r => ?_
@@ -172,7 +172,7 @@ theorem exists_pull_grade_zero_of_isIso_appTop (hA8 : 𝔇.GlobalSectionsAxiom)
   obtain ⟨a, ha⟩ := (hA8 X).2 ⟨y, hy⟩
   have ha' : 𝔇.pull (toSpecGlobalSections X) a = y := congrArg Subtype.val ha
   let b := 𝔇.pull (specMap e.symm.toAlgHom) a
-  have hb : b ∈ 𝔇.grade _ 0 := 𝔇.pull_grade _ 0 a.1 a.2
+  have hb : b ∈ 𝔇.grade _ 0 := 𝔇.pull_grade _ 0 a.val a.property
   refine ⟨𝔇.pull (toSpecGlobalSections Y) b, 𝔇.pull_grade _ 0 b hb, ?_⟩
   rw [← AlgHom.comp_apply, ← 𝔇.pull_comp, ← toSpecGlobalSections_comp_specMap_appTopAlgHom,
     𝔇.pull_comp, AlgHom.comp_apply]

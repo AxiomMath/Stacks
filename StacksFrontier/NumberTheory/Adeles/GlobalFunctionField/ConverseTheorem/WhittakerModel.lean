@@ -101,7 +101,8 @@ public theorem mapO_mul_upperGL_eq {g : GL (Fin 2) (integralAdeles K)} {α δ α
       ((δ' * δ⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) := by
     rw [Units.val_mul, ← e11, mul_assoc, Units.mul_inv, mul_one]
   have hα' := hα _ e00
-  refine ⟨hα' ▸ (M 0 0).2, hδ ▸ (M 1 1).2, (M 0 1 : AdeleRing K), (M 0 1).2, ?_⟩
+  refine ⟨hα' ▸ (M 0 0).property, hδ ▸ (M 1 1).property, (M 0 1 : AdeleRing K),
+      (M 0 1).property, ?_⟩
   rw [← e01, hα']
 
 end Matrices

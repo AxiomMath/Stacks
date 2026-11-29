@@ -53,9 +53,6 @@ cohomologically bounded-above object whose degree-`i` cohomology is `(m - i)`-ps
 
 @[expose] public section
 
--- The syzygy construction and the truncation comparisons below elaborate deep instance
--- problems.
-set_option maxRecDepth 8192
 -- Needed so that the `singleFunctor`, mapping-cone and stupid-truncation normalisations below
 -- close by `rfl`.
 set_option backward.isDefEq.respectTransparency false
@@ -208,10 +205,10 @@ degree. -/
 private theorem quasiIso_toSingle_iff {C : Type*} [Category* C] [Abelian C]
     (F : ChainComplex C ℕ) (N : C) (π : F ⟶ (ChainComplex.single₀ C).obj N) :
     QuasiIso π ↔
-      (ShortComplex.mk (F.d 1 0) (π.f 0) ((F.toSingle₀Equiv N) π).2).Exact ∧
+      (ShortComplex.mk (F.d 1 0) (π.f 0) ((F.toSingle₀Equiv N) π).property).Exact ∧
         Epi (π.f 0) ∧ ∀ n : ℕ, F.ExactAt (n + 1) := by
   have h0 : QuasiIsoAt π 0 ↔
-      (ShortComplex.mk (F.d 1 0) (π.f 0) ((F.toSingle₀Equiv N) π).2).Exact ∧
+      (ShortComplex.mk (F.d 1 0) (π.f 0) ((F.toSingle₀Equiv N) π).property).Exact ∧
         Epi (π.f 0) := by
     rw [ChainComplex.quasiIsoAt₀_iff,
       ShortComplex.quasiIso_iff_of_zeros' _ (by simp) (by simp) (by simp)]
@@ -368,7 +365,7 @@ private theorem exists_kernel_resolution (N : ModuleCat.{v} R) (F : ModuleResolu
       ∀ n : ℕ, G.complex.X n = F.complex.X (n + 1) := by
   let p : F.complex.X 0 ⟶ N := F.π.f 0
   have hF := (quasiIso_toSingle_iff F.complex N F.π).mp F.quasiIso
-  have hz : F.complex.d 1 0 ≫ p = 0 := ((F.complex.toSingle₀Equiv N) F.π).2
+  have hz : F.complex.d 1 0 ≫ p = 0 := ((F.complex.toSingle₀Equiv N) F.π).property
   let q : F.complex.X 1 ⟶ kernel p := kernel.lift p (F.complex.d 1 0) hz
   have hq : Epi q := hF.1.epi_kernelLift
   have hqz : F.complex.d 2 1 ≫ q = 0 := by

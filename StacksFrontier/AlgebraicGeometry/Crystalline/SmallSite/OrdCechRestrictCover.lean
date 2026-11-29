@@ -95,6 +95,13 @@ still unavailable at a general crystal: the complex `F ⊗ Ω^*_{X/S}` is constr
 * [Stacks Project, Tag 07MN](https://stacks.math.columbia.edu/tag/07MN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -162,8 +169,8 @@ variable {ι : Type w} [LinearOrder ι] (V : ι → A.obj.thickening.target.sche
 
 /-- The products indexed by `Type w` in `AddCommGrpCat.{max w w'}`, supplied directly: instance
 search for them times out. -/
-local instance : HasProducts.{w} AddCommGrpCat.{max w w'} := fun _ =>
-  AddCommGrpCat.hasLimitsOfSize.{w, max w w', w}.has_limits_of_shape _
+local instance : HasProducts.{w} AddCommGrpCat.{max w w'} := ⟨fun _ =>
+  AddCommGrpCat.hasLimitsOfSize.{w, max w w', w}.has_limits_of_shape _⟩
 
 /-- **The full Čech cochain complex of a restriction cover of an object of `Cris(X/S)`**: in
 degree `p` the product, over all `(p+1)`-tuples `t` of indices, of the sections of `F` over

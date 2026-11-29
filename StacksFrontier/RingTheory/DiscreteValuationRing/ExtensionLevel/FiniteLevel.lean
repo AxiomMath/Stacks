@@ -752,7 +752,7 @@ private lemma isTotallyRamifiedWithRespectTo_self
     exact (Ideal.Quotient.algebraMap_mk_of_liesOver m
       (IsLocalRing.maximalIdeal A) a).trans
         (congrArg (Ideal.Quotient.mk m) (by simp))
-  simpa using hone
+  simpa [Ideal.inertiaDeg_eq_of_isMaximal (IsLocalRing.maximalIdeal A)] using hone
 
 private lemma exists_isWeakSolution_of_reduced_tensorProduct
     (A C K M E A₁ R : Type u)

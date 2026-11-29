@@ -148,7 +148,7 @@ private def multicrossMinimalPrimesEquiv (k : Type u) [Field k]
       · intro i j hij
         exact multicrossProjectionKernel_injective k n (congrArg Subtype.val hij)
       · intro p
-        obtain ⟨i, hi⟩ := (minimalPrimes_multicross_eq_range_projectionKernel k n).le p.2
+        obtain ⟨i, hi⟩ := (minimalPrimes_multicross_eq_range_projectionKernel k n).le p.property
         exact ⟨i, Subtype.ext hi⟩)
 
 /-- Each branch quotient of the multicross ring is `k[[t]]`. -/
@@ -217,7 +217,7 @@ private theorem multicrossNormalizationEquiv_apply_algebraMap
     multicrossNormalizationEquiv k n
         (algebraMap ↥(multicross k n)
           ↥(integralClosure ↥(multicross k n)
-            (FractionRing ↥(multicross k n))) m) = m.1 := by
+            (FractionRing ↥(multicross k n))) m) = m.val := by
   funext i
   simp only [multicrossNormalizationEquiv, Set.mem_ofPred_eq,
     multicrossMinimalPrimeIntegralClosureEquiv, multicrossMinimalPrimeQuotientEquiv,
@@ -235,16 +235,16 @@ private theorem multicrossNormalizationEquiv_apply_algebraMap
     ((algebraMap Q T).comp (Ideal.Quotient.mk (p : Ideal ↥M))).toAlgebra
   let eQ := multicrossMinimalPrimeQuotientEquiv k n p
   let eC := IsIntegralClosure.equiv Q T (FractionRing Q) Q
-  change eQ (eC (algebraMap ↥M T m)) = m.1 i
+  change eQ (eC (algebraMap ↥M T m)) = m.val i
   have hmap : algebraMap ↥M T m =
       algebraMap Q T (Ideal.Quotient.mk (p : Ideal ↥M) m) := rfl
   rw [hmap, eC.commutes]
-  change eQ ((Ideal.Quotient.mk (p : Ideal ↥M)) m) = m.1 i
+  change eQ ((Ideal.Quotient.mk (p : Ideal ↥M)) m) = m.val i
   let j := (multicrossMinimalPrimesEquiv k n).symm p
   have hi : (p : Ideal ↥M) = RingHom.ker (multicrossProjection k n j) :=
     (congrArg Subtype.val ((multicrossMinimalPrimesEquiv k n).apply_symm_apply p)).symm
   change (multicrossQuotientEquiv k n j)
-    ((Ideal.quotEquivOfEq hi) ((Ideal.Quotient.mk (p : Ideal ↥M)) m)) = m.1 i
+    ((Ideal.quotEquivOfEq hi) ((Ideal.Quotient.mk (p : Ideal ↥M)) m)) = m.val i
   rw [Ideal.quotEquivOfEq_mk]
   rw [show (multicrossQuotientEquiv k n j)
       ((Ideal.Quotient.mk (RingHom.ker (multicrossProjection k n j))) m) =
@@ -252,7 +252,7 @@ private theorem multicrossNormalizationEquiv_apply_algebraMap
     RingHom.quotientKerEquivOfSurjective_apply_mk
       (multicrossProjection_surjective k n j) m]
   have hj : j = i := by simp [j, p]
-  change multicrossProjection k n j m = m.1 i
+  change multicrossProjection k n j m = m.val i
   rw [hj]
   rfl
 
@@ -312,9 +312,9 @@ private theorem multicrossConstantCoeff_surjective (k : Type u) [Field k]
 /-- Every branch of an element of the multicross ring has the same constant coefficient. -/
 private theorem constantCoeff_apply_eq_multicrossConstantCoeff (k : Type u) [Field k] (n : ℕ)
     (a : ↥(multicross k (n + 1))) (i : Fin (n + 1)) :
-    PowerSeries.constantCoeff (a.1 i) = multicrossConstantCoeff k n a := by
+    PowerSeries.constantCoeff (a.val i) = multicrossConstantCoeff k n a := by
   simpa [multicrossConstantCoeff, multicrossProjection] using
-    (mem_multicross a.1).mp a.2 i (Fin.last n)
+    (mem_multicross a.val).mp a.property i (Fin.last n)
 
 /-- Taking the constant coefficient in every branch, as a map of modules over the multicross
 ring. -/
@@ -347,7 +347,7 @@ private def multicrossProductConstantCoeffLinear (k : Type u) [Field k]
         intro a p
         funext i
         simp only [Algebra.smul_def, Pi.mul_apply]
-        change PowerSeries.constantCoeff (a.1 i * p i) =
+        change PowerSeries.constantCoeff (a.val i * p i) =
           multicrossConstantCoeff k n a * PowerSeries.constantCoeff (p i)
         rw [map_mul, constantCoeff_apply_eq_multicrossConstantCoeff] }
 

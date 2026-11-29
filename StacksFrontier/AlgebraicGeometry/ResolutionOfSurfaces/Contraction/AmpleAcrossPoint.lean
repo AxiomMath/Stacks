@@ -107,7 +107,7 @@ theorem isIso_unit_of_isInvertible_of_depth (X : Scheme.{u}) [IsLocallyNoetheria
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) := by
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 F :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property F :=
     ‹Stacks.Ample.IsInvertibleModule X F›
   have : F.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X F
   have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
@@ -169,7 +169,7 @@ theorem false_of_isIso_c_of_isAffine {Z T : Scheme.{u}} [IsAffine T] (q : Z ⟶ 
   have hv' : (r ≫ U.ι).base v = v := congrArg (fun φ => φ.left.base v) heq
   apply hv
   rw [← hv']
-  exact (r.base v).2
+  exact (r.base v).property
 
 /-! ### Ampleness across the point -/
 

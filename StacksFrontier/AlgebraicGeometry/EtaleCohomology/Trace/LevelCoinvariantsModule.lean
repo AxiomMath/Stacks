@@ -93,7 +93,7 @@ theorem isContinuous_levelCoinvariantsRepresentation (k : ℕ) :
           ULift.up (Coinvariants.mk _ v)} := by
       rintro _ ⟨h, hh, rfl⟩
       change levelCoinvariantsRepresentation H ρ k (g * h) _ = _
-      rw [map_mul, Module.End.mul_apply, hfix h hh]
+      rw [map_mul, mul_apply_eq_comp, hfix h hh]
       exact hg
     have hmem : (g * ·) '' {h : G | levelRepresentation ρ k h v = v} ∈ nhds g :=
       (isOpenMap_mul_left g _ hopen).mem_nhds ⟨1, by simp, by simp⟩

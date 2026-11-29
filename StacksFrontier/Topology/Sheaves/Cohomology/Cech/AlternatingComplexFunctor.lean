@@ -126,7 +126,7 @@ def alternatingCochainMap (a : F ⟶ G) (p : ℕ) :
       AddCommGrpCat.of (alternatingSubgroup U G p) :=
   AddCommGrpCat.ofHom <|
     ((cochainMap U a p).comp (alternatingSubgroup U F p).subtype).codRestrict
-      (alternatingSubgroup U G p) (fun s ↦ cochainMap_isAlternating U a p s.2)
+      (alternatingSubgroup U G p) (fun s ↦ cochainMap_isAlternating U a p s.property)
 
 /-- The morphism of alternating Čech complexes induced by a morphism of abelian presheaves. -/
 noncomputable def alternatingCechMap (a : F ⟶ G) :
@@ -137,7 +137,7 @@ noncomputable def alternatingCechMap (a : F ⟶ G) :
     apply AddMonoidHom.ext
     intro s
     apply Subtype.ext
-    exact (cochainMap_cechD U a p s.1).symm)
+    exact (cochainMap_cechD U a p s.val).symm)
 
 /-- The degree `p` component of `alternatingCechMap U a` is `alternatingCochainMap U a p`. -/
 @[simp]

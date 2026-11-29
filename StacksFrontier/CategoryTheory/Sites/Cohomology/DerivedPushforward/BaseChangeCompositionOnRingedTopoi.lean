@@ -173,7 +173,7 @@ theorem leftDerived_comparison_assoc
 
 section Cocycle
 
-variable {X Y Z W : RingedTopos.{u, u, u}}
+variable {X Y Z W : RingedSite.{u, u, u}}
   (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z) (h : RingedToposSiteHom Z W)
 
 /-- **The cocycle identity for the direct-image composition isomorphism.**  The two ways of

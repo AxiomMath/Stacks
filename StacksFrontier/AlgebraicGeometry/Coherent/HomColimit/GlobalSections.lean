@@ -179,10 +179,10 @@ theorem le_of_subobjectOfSubmodule_le {M : X.Modules} {N₁ N₂ : M.Submodule}
   intro W s hs
   set g := Subobject.ofMkLEMk (submoduleι N₁) (submoduleι N₂) h with hgdef
   set z : N₁.toSubmodule.obj W := ⟨s, hs⟩ with hz
-  have key : (((g.val.app W) z).1 : M.val.obj W) = s :=
+  have key : (((g.val.app W) z).val : M.val.obj W) = s :=
     congrArg (fun φ : subMod N₁ ⟶ M => (φ.val.app W) z) hg
   rw [← key]
-  exact ((g.val.app W) z).2
+  exact ((g.val.app W) z).property
 
 /-- Distinct subsheaves determine distinct subobjects. -/
 theorem subobjectOfSubmodule_injective {M : X.Modules} :
@@ -230,8 +230,8 @@ one. -/
 theorem exists_idealPow_smul_inf_forall_idealPowerAnnihilator_eq_bot
     [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
     ∃ m : ℕ, ∀ (N : ℕ) (U : X.affineOpens),
-      (I.ideal U ^ m • (⊤ : Submodule Γ(X, U.1) Γ(F, U.1))) ⊓
-        (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op U.1) = ⊥ := by
+      (I.ideal U ^ m • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val))) ⊓
+        (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op U.val) = ⊥ := by
   obtain ⟨n, hn⟩ := exists_idealPowerAnnihilator_eventually_constant I F
   obtain ⟨m, _, hm⟩ := exists_idealPow_smul_inf_idealPowerAnnihilator_eq_bot F I n
   refine ⟨m, fun N U => le_antisymm ?_ bot_le⟩
@@ -253,18 +253,18 @@ theorem exists_noIdealTorsion_idealPowerMultiple [AlgebraicGeometry.IsNoetherian
   have hqc : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
   obtain ⟨m, hm⟩ := exists_idealPow_smul_inf_forall_idealPowerAnnihilator_eq_bot I F
   refine ⟨m, fun N V s hs => eq_zero_of_ιModules_app_eq_zero _ _ s ?_⟩
-  set t := (submoduleι (idealPowerMultiple I m F)).app V.1 s with ht
-  have hval : ∀ a ∈ (I.ideal V ^ N : Ideal Γ(X, V.1)), a • t = 0 := by
+  set t := (submoduleι (idealPowerMultiple I m F)).app V.val s with ht
+  have hval : ∀ a ∈ (I.ideal V ^ N : Ideal Γ(X, V.val)), a • t = 0 := by
     intro a ha
     rw [ht, ← Scheme.Modules.Hom.app_smul, hs a ha]
     exact map_zero (ConcreteCategory.hom
-      ((submoduleι (idealPowerMultiple I m F)).app V.1))
+      ((submoduleι (idealPowerMultiple I m F)).app V.val))
   have hann := (mem_idealPowerAnnihilator_affineOpen I F N V t).mpr hval
-  have hmul : t ∈ (I.ideal V ^ m • (⊤ : Submodule Γ(X, V.1) Γ(F, V.1))) := by
-    have h2 := mem_of_ιModules_app (idealPowerMultiple I m F) V.1 s
+  have hmul : t ∈ (I.ideal V ^ m • (⊤ : Submodule Γ(X, V.val) Γ(F, V.val))) := by
+    have h2 := mem_of_ιModules_app (idealPowerMultiple I m F) V.val s
     rwa [idealPowerMultiple_obj_affineOpen I m F V] at h2
-  have hinf : t ∈ (I.ideal V ^ m • (⊤ : Submodule Γ(X, V.1) Γ(F, V.1))) ⊓
-      (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op V.1) := ⟨hmul, hann⟩
+  have hinf : t ∈ (I.ideal V ^ m • (⊤ : Submodule Γ(X, V.val) Γ(F, V.val))) ⊓
+      (idealPowerAnnihilator I.unitSubmodule F N).toSubmodule.obj (op V.val) := ⟨hmul, hann⟩
   rw [hm N V, Submodule.mem_bot] at hinf
   exact hinf
 
@@ -339,7 +339,7 @@ theorem submoduleι_app_bijective_of_disjoint_support (I : X.IdealSheafData) (m 
 generated on each affine open. -/
 theorem idealSheafData_ideal_fg [AlgebraicGeometry.IsLocallyNoetherian X] (I : X.IdealSheafData)
     (V : X.affineOpens) : (I.ideal V).FG :=
-  let : IsNoetherianRing Γ(X, V.1) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian V
+  let : IsNoetherianRing Γ(X, V.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian V
   IsNoetherian.noetherian _
 
 /-! ### Reduction of a quasi-coherent module to a coherent one -/

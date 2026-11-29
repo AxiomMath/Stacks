@@ -210,10 +210,10 @@ theorem pointSubspace_eq_range (i : Fin n) :
 field-valued point of that neighborhood. -/
 private def residualPoint (i : Fin n) :
     FieldValuedPoint B S hS (yoneda.obj (D.neighborhood i).scheme) :=
-  ⟨(D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point,
+  ⟨(D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point,
     (D.neighborhood i).residueField_contained,
-    (D.neighborhood i).scheme.left.1.fromSpecResidueField (D.neighborhood i).point ≫
-      (D.neighborhood i).scheme.hom.1,
+    (D.neighborhood i).scheme.left.obj.fromSpecResidueField (D.neighborhood i).point ≫
+      (D.neighborhood i).scheme.hom.hom,
     residueFieldMap B S hS (D.neighborhood i).scheme (D.neighborhood i).point
       (D.neighborhood i).residueField_contained⟩
 
@@ -284,9 +284,9 @@ theorem isIso_fromPreimage_pointSubspace (i : Fin n) :
     (D.subsingleton_points_residualObject i) (D.nonempty_points_residualObject i)
     (D.residualToNeighborhood i) hmono ?_
   · exact inferInstanceAs (IsReduced
-      (Spec (.of ((D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point))))
+      (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))
   · exact inferInstanceAs (IsLocallyNoetherian
-      (Spec (.of ((D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point))))
+      (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))
   · intro w z hw
     rw [D.pointsMap_residualToSpace i z] at hw
     rw [D.pointsMap_residualToNeighborhood i z]

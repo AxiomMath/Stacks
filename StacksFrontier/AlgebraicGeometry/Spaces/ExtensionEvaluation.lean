@@ -75,7 +75,7 @@ private def relocalizeCoproductEquiv
     {p : Σ ψ : A.left ⟶ S, F.obj.obj (op (Over.mk ψ)) // p.1 ≫ g = A.hom}
   exact {
     toFun := fun x => ⟨⟨x.1.left, x.2⟩, x.1.w⟩
-    invFun := fun x => ⟨Over.homMk x.1.1 x.2, x.1.2⟩
+    invFun := fun x => ⟨Over.homMk x.val.1 x.property, x.val.2⟩
     left_inv := by
       rintro ⟨φ, s⟩
       congr 1

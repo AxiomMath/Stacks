@@ -29,6 +29,10 @@ generator of `D_QCoh(𝒪_X)`.
   `D_QCoh(𝒪_X)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
@@ -54,8 +58,6 @@ namespace Stacks.AlgebraicGeometry.ExampleGenerator
 universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable (A : Type u) [CommRing A] (n : ℕ)
 

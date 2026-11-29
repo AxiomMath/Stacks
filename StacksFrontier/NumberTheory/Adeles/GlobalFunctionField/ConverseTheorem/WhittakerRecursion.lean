@@ -238,7 +238,7 @@ public theorem ordC_neg_inv_mul_mul {v : Place K} {π : v.integers}
   refine ordC_eq_of_valued_eq (isDiscrete k v)
     (neg_ne_zero.2 (mul_ne_zero (mul_ne_zero (inv_ne_zero hπ0) hl0) hl0)) ?_
   rw [Valuation.map_neg, map_mul, map_mul, map_inv₀, valued_eq_one_of_isUnit hl,
-    valued_eq_unifVal_of_isUniformizer (isDiscrete k v) hπ, mul_one, mul_one, zpow_neg_one]
+    valued_eq_unifVal_of_isUniformizer (isDiscrete k v) hπ, mul_one, mul_one, _root_.zpow_neg_one]
 
 end Valuations
 
@@ -560,14 +560,14 @@ public theorem IsEigenform.whittakerDiv_recursion [NeZero (ringChar k : Λ)] {t 
       change Valued.v ((lam i : v.completion)⁻¹) ≤ 1
       rw [map_inv₀, hval, inv_one]
     obtain ⟨κ, hκ⟩ := exists_mapO_eq_localGL (swapGL (π : v.completion) hl0)
-      (isIntMat_swapGL hl0 π.2 hlinv) (isIntMat_swapGL_inv hl0 π.2 (lam i).2)
+      (isIntMat_swapGL hl0 π.property hlinv) (isIntMat_swapGL_inv hl0 π.property (lam i).property)
     have hz : singleAdele v (-((lam i : v.completion) * (y : AdeleRing K) v)⁻¹) ∈
         adeleLattice K D := by
       intro w
       rcases eq_or_ne w v with rfl | hw
       · rw [singleAdele_apply_self, Place.mem_ball, Valuation.map_neg, map_inv₀, map_mul, hval,
           one_mul, Place.valued_eq_unifVal_zpow_ordC hv (idele_apply_ne_zero y w),
-          ← idelDiv_apply k y w, hyD, zpow_neg]
+          ← idelDiv_apply k y w, hyD, _root_.zpow_neg]
       · rw [singleAdele_apply_ne hw]
         exact (w.ball _).zero_mem
     rw [mul_diagGL_of_isLocalMatrixAt_coset_of_ne_zero hπ0 hl0 (hd.coset i) y, ← hκ,
@@ -669,9 +669,9 @@ public theorem mem_of_mem_integralUnits_of_mem_unifInvIdele {Z : Subgroup (Adele
     intro a m
     induction m using Int.induction_on with
     | zero => simp [idelDiv_one]
-    | succ m ih' => rw [zpow_add_one, idelDiv_mul, ih', idelDiv_unifInvIdele,
+    | succ m ih' => rw [_root_.zpow_add_one, idelDiv_mul, ih', idelDiv_unifInvIdele,
         Finsupp.single_add]; abel
-    | pred m ih' => rw [zpow_sub_one, idelDiv_mul, ih', idelDiv_inv, idelDiv_unifInvIdele,
+    | pred m ih' => rw [_root_.zpow_sub_one, idelDiv_mul, ih', idelDiv_inv, idelDiv_unifInvIdele,
         Finsupp.single_sub]; abel
   have hhom : ∀ (s : Finset (Place K)) (n : Place K → ℤ),
       idelDiv k K (∏ v ∈ s, unifInvIdele k v ^ n v) = -∑ v ∈ s, Finsupp.single v (n v) := by

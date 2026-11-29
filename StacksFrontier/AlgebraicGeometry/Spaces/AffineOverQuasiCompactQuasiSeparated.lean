@@ -66,10 +66,10 @@ theorem isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_source_of_isAffineHom
 space is quasi-compact and quasi-separated. -/
 theorem isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_of_isAffineHom_of_isNoetherian
     (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W) (hg : IsAffineHom B S hS g.hom)
-    (hW : IsNoetherian B S hS hZ W.1) :
-    IsQuasiCompactSpace B S hS Z.1 ∧ IsAbsolutelyQuasiSeparated B S hS hZ Z.1 :=
-  isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_source_of_isAffineHom B S hS hZ Z.2 W.2 g.hom
-    hg hW.1 hW.2.1
+    (hW : IsNoetherian B S hS hZ W.obj) :
+    IsQuasiCompactSpace B S hS Z.obj ∧ IsAbsolutelyQuasiSeparated B S hS hZ Z.obj :=
+  isQuasiCompactSpace_and_isAbsolutelyQuasiSeparated_source_of_isAffineHom B S hS hZ Z.property
+    W.property g.hom hg hW.1 hW.2.1
 
 /-- A quasi-separated algebraic space whose view over `Spec ℤ` is of finite type over `Spec ℤ` is
 Noetherian. -/

@@ -56,7 +56,7 @@ All in the namespace `CategoryTheory.SimplicialSiteSituation`.
 *Why the proofs are written in term mode.* The type of
 `…componentModuleLowerShriekUnitRestrictionSum` mixes the two spellings of a component's modules:
 its left-hand object is stated through `…componentModulesRestriction`, so the ambient category is
-`AlgebraicGeometry.RingedTopos.Modules` of `…componentRingedTopos`, while the family summed over on
+`AlgebraicGeometry.RingedSite.Modules` of `…componentRingedTopos`, while the family summed over on
 the right is spelled with `SheafOfModules` over `…componentRingSheaf`. The two agree by a delta
 step, which the elaborator takes, but not at `implicit` transparency, so the coproduct object in
 that type is not type-correct at the transparency `simp` and `rw` build their motives at: every
@@ -86,6 +86,15 @@ functors by name leaves nothing to synthesize against.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
+
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.preservesFiniteLimits_componentModuleLowerShriekUnitTensor
 
 @[expose] public noncomputable section
 

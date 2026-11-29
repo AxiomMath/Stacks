@@ -67,7 +67,7 @@ public theorem smallEtaleBaseChangeProj_naturality {V V' : SmallEtale B X hX} (g
 
 /-- The graph of an étale object `W` over `U` is a section of the projection. -/
 public theorem map_smallEtaleGraph_comp_smallEtaleBaseChangeProj
-    (W : SmallEtale B U.obj.left.1 U.obj.left.property) :
+    (W : SmallEtale B U.obj.left.obj U.obj.left.property) :
     (smallEtalePostcompose B X hX U).map (smallEtaleGraph B X hX U W) ≫
         smallEtaleBaseChangeProj B X hX U ((smallEtalePostcompose B X hX U).obj W) = 𝟙 _ := by
   let := hasPullbacks_bigEtaleSite B
@@ -95,7 +95,7 @@ public def moduleRestrictionUnit :
         (smallEtaleBaseChange B U.obj.hom).sheafPushforwardContinuous
           (ModuleCat.{max (u + 1) v} Λ)
           (SmallEtale.topology B X hX)
-          (SmallEtale.topology B U.obj.left.1 U.obj.left.property) where
+          (SmallEtale.topology B U.obj.left.obj U.obj.left.property) where
   app F := ObjectProperty.homMk
     { app V := F.obj.map (smallEtaleBaseChangeProj B X hX U V.unop).op
       naturality V V' g := by
@@ -182,7 +182,7 @@ over `Q` is `a` multiplied by the number of the `φ_i`. -/
 public theorem moduleTrace_app_moduleRestrictionUnit_app_eq_natCard_smul
     (F : Sheaf (SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) v} Λ))
     (Q : SmallEtale B X hX) {ι : Type u} [Finite ι] (φ : ι → (Q ⟶ U))
-    (hcov : ∀ z : ((smallEtaleBaseChange B U.obj.hom).obj Q).obj.left.1,
+    (hcov : ∀ z : ((smallEtaleBaseChange B U.obj.hom).obj Q).obj.left.obj,
       ∃ i, z ∈ Set.range (B.inclusion.map
         (smallEtaleLiftGraph B X hX U Q (φ i)).hom.left))
     (hd : Pairwise (fun i j => smallEtaleArrowsDisjoint B X hX U Q (φ i) (φ j)))
@@ -195,13 +195,13 @@ public theorem moduleTrace_app_moduleRestrictionUnit_app_eq_natCard_smul
   have : IsSeparated (B.inclusion.map U.obj.hom) := IsSeparated.of_isAffineHom _
   let G := (moduleRestriction B X hX U Λ).obj F
   let A := forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}
-  let G' := (sheafCompose (SmallEtale.topology B U.obj.left.1 U.obj.left.property) A).obj G
+  let G' := (sheafCompose (SmallEtale.topology B U.obj.left.obj U.obj.left.property) A).obj G
   let θ := (moduleExtensionByZeroToPushforward B X hX U Λ).app G
   let s := ((moduleRestrictionUnit B X hX U Λ).app F).hom.app (Opposite.op Q) a
   have hy := Presheaf.app_sum_eq_of_graphCover
     (smallEtalePostcompose B X hX U)
     (smallEtaleBaseChange B U.obj.hom)
-    (SmallEtale.topology B U.obj.left.1 U.obj.left.property) G'.obj G'.isSeparated
+    (SmallEtale.topology B U.obj.left.obj U.obj.left.property) G'.obj G'.isSeparated
     (((moduleExtensionByZero B X hX U Λ).obj G).obj ⋙ A)
     (Functor.whiskerRight θ.hom A)
     (fun W => A.map (((moduleExtensionByZeroAdjunction B X hX U Λ).unit.app G).hom.app
@@ -211,7 +211,7 @@ public theorem moduleTrace_app_moduleRestrictionUnit_app_eq_natCard_smul
     (fun i => smallEtaleLift B X hX U Q (φ i))
     (fun i => smallEtaleLiftPostIso B X hX U Q (φ i))
     (SmallEtale.generate_ofArrows_mem_topology_of_jointlySurjective
-      B U.obj.left.1 U.obj.left.property _ _ hcov)
+      B U.obj.left.obj U.obj.left.property _ _ hcov)
     (fun i j hij =>
       moduleExtensionByZeroToPushforward_graph_compl B X hX U Λ G _ _ _
         (disjointFromSmallEtaleGraph_smallEtaleLiftGraph B X hX U Q (φ i) (φ j) (hd hij)))

@@ -111,7 +111,7 @@ theorem agreeSet_succ_subset (σ : tameFundamentalGroup k) (m : ℕ) :
 theorem agreeSet_nonempty (σ : tameFundamentalGroup k) (m : ℕ) : (agreeSet σ m).Nonempty := by
   set y' := autApply σ _ (basePoint k m)
   let χ : Ring (towerField k m) →+* Omega k :=
-    ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv ≫ pointRingHom y'.1).hom
+    ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv ≫ pointRingHom y'.val).hom
   have hs : ∀ z, (strHom (towerCover k m).obj).hom z =
       (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
         (kummerMap k (towerField k m) (towerN k m) z) :=

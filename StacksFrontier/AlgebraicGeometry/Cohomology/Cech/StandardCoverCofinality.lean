@@ -112,10 +112,10 @@ theorem exists_isStandardOpenCoverOfSpectrum_refinement {U : X.Opens} (hU : IsAf
   have hlocal : ∀ y : U, ∃ (i : ι) (f : Γ(X, U)),
       X.basicOpen f ≤ W i ∧ (y : X) ∈ X.basicOpen f := by
     intro y
-    obtain ⟨i, hyi⟩ := Opens.mem_iSup.mp (hW y.2)
+    obtain ⟨i, hyi⟩ := Opens.mem_iSup.mp (hW y.property)
     obtain ⟨A, hA, hyA, hAW⟩ :=
       Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens (U := W i) (x := (y : X)) hyi
-    obtain ⟨f, s, hfs, hyf⟩ := exists_basicOpen_le_affine_inter hU hA (y : X) ⟨y.2, hyA⟩
+    obtain ⟨f, s, hfs, hyf⟩ := exists_basicOpen_le_affine_inter hU hA (y : X) ⟨y.property, hyA⟩
     exact ⟨i, f, hfs ▸ (X.basicOpen_le s).trans hAW, hyf⟩
   choose i₀ f₀ hle₀ hmem₀ using hlocal
   -- `U` is quasi-compact, so finitely many of those basic opens already cover it.

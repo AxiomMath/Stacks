@@ -116,13 +116,23 @@ variable {S₀ : Set LocallyQuasiCompactHausdorff.{u}} {Bound : Cardinal.{u} →
 
 /-- Presheaves of abelian groups on the localized quasi-compact site can be sheafified, at the
 coefficient universe of this development, because the slice of the site is essentially small
-there. -/
-instance hasSheafify_qcTopology_over_abelian
+there.
+
+Not an instance: instance search takes sheafification from Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover`)
+where it applies, and it does not reach this coefficient universe here: above the universe of the
+site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered colimits of a smaller
+size, which Mathlib does not provide. Use this theorem explicitly, with its universes written. -/
+theorem hasSheafify_qcTopology_over_abelian
     (S : LocallyQuasiCompactZariskiSituation.{u, w} S₀ Bound) (X : S.category) :
     HasSheafify (S.qcSite.grothendieckTopology.over X) AddCommGrpCat.{max (u + 1) v} :=
   have : EssentiallySmall.{max (u + 1) v} (Over X) :=
     EssentiallySmall.mk' (AsSmall.equiv.{u, u + 1, max (u + 1) v} (C := Over X))
   hasSheafifyEssentiallySmallSite.{_, _, _, _, max (u + 1) v} _ _
+
+/- The coefficients of this file sit at `max (u + 1) v`, where Mathlib's plus construction does not
+reach, so the theorem above is installed as a local instance for the rest of the file. -/
+attribute [local instance high] hasSheafify_qcTopology_over_abelian
 
 /-- Restriction of presheaves of abelian groups along `Over.map f` has pointwise right Kan
 extensions, the site having fibre products. -/

@@ -63,11 +63,11 @@ private instance : Subsingleton (SimplexCategory.Truncated 0) := ⟨trunc0_eq⟩
 /-- The unique object of the zero-truncated simplex category. -/
 private def zeroObj : SimplexCategory.Truncated 0 := ⟨SimplexCategory.mk 0, by simp⟩
 
-private instance (x y : SimplexCategory.Truncated 0) : Subsingleton (x.1 ⟶ y.1) := ⟨by
+private instance (x y : SimplexCategory.Truncated 0) : Subsingleton (x.obj ⟶ y.obj) := ⟨by
   intro f g
   apply SimplexCategory.Hom.ext
   ext k
-  have hy : y.1.len = 0 := by have := y.2; omega
+  have hy : y.obj.len = 0 := by have := y.property; omega
   have hf := (f.toOrderHom k).isLt
   have hg := (g.toOrderHom k).isLt
   omega⟩

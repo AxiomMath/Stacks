@@ -298,7 +298,7 @@ private theorem difSucc_π (F : X.Modules) (p : ℕ) (t : CechCochains.OrdIndex 
         restrictedModule f F (p + 1) u) t =
       ∑ j : Fin (p + 2), ((-1 : ℤ) ^ (j : ℕ)) •
         (Pi.π (fun u : CechCochains.OrdIndex (I := Fin c) p => restrictedModule f F p u)
-            ⟨t.1 ∘ j.succAbove, CechCochains.strictMono_omit t.2 j⟩ ≫
+            ⟨t.val ∘ j.succAbove, CechCochains.strictMono_omit t.property j⟩ ≫
           canR f F _ t (omitLe f t j)) :=
   Limits.Pi.lift_comp_π _ t
 

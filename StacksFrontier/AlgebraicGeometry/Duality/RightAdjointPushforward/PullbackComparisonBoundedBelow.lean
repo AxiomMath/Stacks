@@ -232,6 +232,7 @@ theorem isIso_comparisonMap_of_isGE (J K : quasiCoherentDerivedCategory Y) (a b 
   obtain ⟨ι, E, hEc, hE⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory X
   refine hE.isIso_of_bijective_comp_shiftClosure _ fun P hP => ?_
   obtain ⟨E', n, e, ⟨i⟩⟩ := hP
+  have := DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory X
   have hPc : IsCompactObject.{u} P :=
     isCompactObject_of_iso e (isCompactObject_shift (hEc i) n)
   have hPp := isPerfect_of_isCompactObject P hPc

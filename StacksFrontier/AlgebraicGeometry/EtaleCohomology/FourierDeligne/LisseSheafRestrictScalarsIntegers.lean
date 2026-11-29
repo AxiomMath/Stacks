@@ -229,40 +229,40 @@ end Algebra
 
 section Sheaves
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {m : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
+  [IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {D : ℕ} (β : Module.Basis (Fin D) ℤ_[ℓ] O)
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [AlgebraicGeometry.IsNoetherian X.1] in
+  [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **`Res_β τ` is continuous as soon as the reductions of `τ` modulo every `ℓⁿ` have open
 kernel**: the reduction of `Res_β τ(g)` modulo `ℓⁿ` is constant on the cosets of the kernel of
 `τ` modulo `ℓⁿ` (`Stacks.EtaleCohomology.map_toZModPow_coefficientMatrixRingHom_eq`). -/
 theorem continuous_restrictScalarsRepresentation_of_isOpen
-    (τO : EtaleFundamentalGroup X.1 x →* GL (Fin m) O)
+    (τO : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
     (hτ : ∀ n : ℕ, IsOpen (((GeneralLinearGroup.map
       (Ideal.Quotient.mk (Ideal.span {(ℓ : O) ^ n}))).comp τO).ker :
-        Set (EtaleFundamentalGroup X.1 x))) :
+        Set (EtaleFundamentalGroup X.obj x))) :
     Continuous (restrictScalarsRepresentation B X x β τO) := by
   have hval : Continuous fun g => (restrictScalarsRepresentation B X x β τO g).val := by
     refine continuous_pi fun i => continuous_pi fun j =>
@@ -291,12 +291,12 @@ theorem continuous_restrictScalarsRepresentation_of_isOpen
   rw [this]
   exact hval.comp continuous_inv
 
-variable (τO : EtaleFundamentalGroup X.1 x →* GL (Fin m) O)
+variable (τO : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
   (hRes : Continuous (restrictScalarsRepresentation B X x β τO)) (n : ℕ)
   [CharP (O ⧸ Ideal.span {(ℓ : O) ^ n}) (ℓ ^ n)] [Finite (O ⧸ Ideal.span {(ℓ : O) ^ n})]
   (h : IsOpen (((GeneralLinearGroup.map
       (Ideal.Quotient.mk (Ideal.span {(ℓ : O) ^ n}))).comp τO).ker :
-        Set (EtaleFundamentalGroup X.1 x)))
+        Set (EtaleFundamentalGroup X.obj x)))
 
 /-- The forgetful functor from finite continuous modules to finite discrete modules. -/
 local notation "φ" => finiteTypeContinuousModuleForgetAbelian
@@ -305,10 +305,10 @@ local notation "φ" => finiteTypeContinuousModuleForgetAbelian
 `τ` modulo `ℓⁿ`) and of the level module `(ℤ/ℓⁿ)^{mD}` of `Res_β τ`: the inverse of
 `Stacks.EtaleCohomology.coefficientLevelAddEquiv`. -/
 def coefficientLevelAbelianIso :
-    (φ (O ⧸ Ideal.span {(ℓ : O) ^ n}) (EtaleFundamentalGroup X.1 x)).obj
+    (φ (O ⧸ Ideal.span {(ℓ : O) ^ n}) (EtaleFundamentalGroup X.obj x)).obj
         (matrixContinuousModule.{u + 1, u + 1} (O ⧸ Ideal.span {(ℓ : O) ^ n})
           ((GeneralLinearGroup.map (Ideal.Quotient.mk (Ideal.span {(ℓ : O) ^ n}))).comp τO) h) ≅
-      (φ (ZMod (ℓ ^ n)) (EtaleFundamentalGroup X.1 x)).obj
+      (φ (ZMod (ℓ ^ n)) (EtaleFundamentalGroup X.obj x)).obj
         (levelModule.{u + 1, u + 1} (restrictScalarsRepresentation B X x β τO) hRes n) where
   hom := ObjectProperty.homMk (ObjectProperty.homMk (ObjectProperty.homMk
     { hom := AddCommGrpCat.ofHom
@@ -340,14 +340,14 @@ def coefficientLevelAbelianIso :
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [AlgebraicGeometry.IsNoetherian X.1] in
+  [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- The identification is compatible with the scalars of `ℤ/ℓⁿ`. -/
 theorem coefficientLevelAbelianIso_smul (a : ZMod (ℓ ^ n)) :
     (φ _ _).map (finiteTypeContinuousModuleSMul _ _
@@ -362,7 +362,7 @@ theorem coefficientLevelAbelianIso_smul (a : ZMod (ℓ ^ n)) :
 /-- **The lisse sheaf of `(O/ℓⁿ)^m`, with `π₁` acting through `τ` modulo `ℓⁿ`, read as a sheaf
 of `ℤ/ℓⁿ`-modules, is the lisse sheaf of the level module `(ℤ/ℓⁿ)^{mD}` of `Res_β τ`.** -/
 def lisseEtaleSheafRestrictScalarsIntegersIso :
-    (etaleModuleRestrictScalars (ZMod.castHom dvd_rfl (O ⧸ Ideal.span {(ℓ : O) ^ n})) X.1).obj
+    (etaleModuleRestrictScalars (ZMod.castHom dvd_rfl (O ⧸ Ideal.span {(ℓ : O) ^ n})) X.obj).obj
         ((lisseEtaleSheaf B X x (O ⧸ Ideal.span {(ℓ : O) ^ n})).obj
           (matrixContinuousModule.{u + 1, u + 1} (O ⧸ Ideal.span {(ℓ : O) ^ n})
             ((GeneralLinearGroup.map (Ideal.Quotient.mk (Ideal.span {(ℓ : O) ^ n}))).comp τO) h)) ≅
@@ -375,21 +375,21 @@ def lisseEtaleSheafRestrictScalarsIntegersIso :
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [AlgebraicGeometry.IsNoetherian X.1] in
+  [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **Multiplication by `o ∈ O` on the lisse sheaf of `(O/ℓⁿ)^m` is the lisse sheaf of
 multiplication by the matrix of `o` on the level module of `Res_β τ`**, under
 `Stacks.EtaleCohomology.lisseEtaleSheafRestrictScalarsIntegersIso` (multiplication by a scalar is
 also `Stacks.EtaleCohomology.etaleModuleSMul`, by
 `Stacks.EtaleCohomology.etaleModuleSMul_app_eq_smul_id`). -/
 theorem lisseEtaleSheafRestrictScalarsIntegersIso_smul (o : O) :
-    (etaleModuleRestrictScalars (ZMod.castHom dvd_rfl (O ⧸ Ideal.span {(ℓ : O) ^ n})) X.1).map
+    (etaleModuleRestrictScalars (ZMod.castHom dvd_rfl (O ⧸ Ideal.span {(ℓ : O) ^ n})) X.obj).map
         (Ideal.Quotient.mk (Ideal.span {(ℓ : O) ^ n}) o •
           𝟙 ((lisseEtaleSheaf B X x (O ⧸ Ideal.span {(ℓ : O) ^ n})).obj
             (matrixContinuousModule.{u + 1, u + 1} (O ⧸ Ideal.span {(ℓ : O) ^ n})

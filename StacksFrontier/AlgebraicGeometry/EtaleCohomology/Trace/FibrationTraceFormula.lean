@@ -260,26 +260,26 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
     hD hbase ?_
   intro y
   -- the fibre `X̄'_y` and the fibre `U_y = U ×_{X̄'} X̄'_y` of `g`, a curve
-  let fy := pullback.fst π.left y.1
+  let fy := pullback.fst π.left y.val
   have : QuasiCompact J'.immersion :=
     inferInstanceAs (QuasiCompact (jA ≫ pullback.fst πl JA.immersion))
   let hUm := pullback.fst J'.immersion fy
   let pY := pullback.snd J'.immersion fy
-  let fyk := pY ≫ pullback.snd π.left y.1
+  let fyk := pY ≫ pullback.snd π.left y.val
   let Jy : CompactificationOf (Over.mk fyk) :=
-    ⟨StructuredArrow.mk (Y := Over.mk (pullback.snd π.left y.1))
+    ⟨StructuredArrow.mk (Y := Over.mk (pullback.snd π.left y.val))
       (Over.homMk (U := Over.mk fyk) pY rfl),
       ⟨inferInstanceAs (IsOpenImmersion pY),
-        inferInstanceAs (IsProper (pullback.snd π.left y.1))⟩⟩
+        inferInstanceAs (IsProper (pullback.snd π.left y.val))⟩⟩
   have h₁ := IsPullback.of_hasPullback J'.immersion fy
   have heq : J'.immersion ≫ π.left = g ≫ JA.immersion := by
     change (jA ≫ pullback.fst πl JA.immersion) ≫ πl = g ≫ JA.immersion
     rw [Category.assoc, pullback.condition, pullback.lift_snd_assoc]
-  have hpb : IsPullback hUm fyk (g ≫ JA.immersion) y.1 :=
-    heq ▸ h₁.paste_vert (IsPullback.of_hasPullback π.left y.1)
-  have : IsProper (pullback.snd π.left y.1) := inferInstance
-  have : LocallyOfFiniteType (pullback.snd π.left y.1) :=
-    ‹IsProper (pullback.snd π.left y.1)›.toLocallyOfFiniteType
+  have hpb : IsPullback hUm fyk (g ≫ JA.immersion) y.val :=
+    heq ▸ h₁.paste_vert (IsPullback.of_hasPullback π.left y.val)
+  have : IsProper (pullback.snd π.left y.val) := inferInstance
+  have : LocallyOfFiniteType (pullback.snd π.left y.val) :=
+    ‹IsProper (pullback.snd π.left y.val)›.toLocallyOfFiniteType
   have : IsOpenImmersion pY := inferInstanceAs (IsOpenImmersion (pullback.snd J'.immersion fy))
   have : LocallyOfFiniteType pY := inferInstance
   have : LocallyOfFiniteType fyk :=
@@ -290,7 +290,7 @@ theorem cohomologicalTraceFormula_extensionByZero_of_fibration (hΛ : (Nat.card 
   have hKys : HasPerfectStalks Λ Ky := isPerfect_stalk_inverseImage Λ hUm K hKs
   have hcurve := cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_isCtf Λ kbar p q
     hcard (hΛ := hΛ) (curveTraceCore Λ k hΛ kbar p q hcard) B fyk
-    (hdim y.1 y.2 hUm fyk hpb) Jy Ky hUy (isCtf_inverseImage B Λ hUm hUy hU K hK) hKys
+    (hdim y.val y.property hUm fyk hpb) Jy Ky hUy (isCtf_inverseImage B Λ hUm hUy hU K hK) hKys
   let e₂ : (etaleModuleInverseImage.{u, 0} Λ fy).mapCochainComplexPlus.obj
         ((etaleModuleExtensionByZero.{u, 0} Λ J'.immersion).mapCochainComplexPlus.obj K) ≅
       (etaleModuleExtensionByZero.{u, 0} Λ pY).mapCochainComplexPlus.obj Ky :=

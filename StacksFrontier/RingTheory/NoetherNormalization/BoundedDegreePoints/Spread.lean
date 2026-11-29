@@ -81,7 +81,7 @@ theorem exists_smul_mem_of_forall_X {n : ℕ}
   induction p using MvPolynomial.induction_on with
   | C a =>
     obtain ⟨⟨r, t⟩, ht⟩ := IsLocalization.surj (nonZeroDivisors R) a
-    refine ⟨t, nonZeroDivisors.ne_zero t.2, ?_⟩
+    refine ⟨t, nonZeroDivisors.ne_zero t.property, ?_⟩
     rw [← MvPolynomial.algebraMap_eq, ψ.commutes, Algebra.smul_def,
       IsScalarTower.algebraMap_apply R (FractionRing R) T, ← map_mul, mul_comm, ht,
       ← IsScalarTower.algebraMap_apply]

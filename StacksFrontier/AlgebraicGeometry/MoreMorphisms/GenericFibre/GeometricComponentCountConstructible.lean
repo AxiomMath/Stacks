@@ -149,12 +149,12 @@ public theorem isLocallyConstructible_geometricIrreducibleComponentCount_fiber
   have h' := h.preimage_of_isOpenEmbedding (Y.affineCover.f i).isoOpensRange.inv.isOpenEmbedding
   convert! h' using 1
   ext y
-  change (geometricIrreducibleComponentCount f y.1 = n) ↔
+  change (geometricIrreducibleComponentCount f y.val = n) ↔
     (geometricIrreducibleComponentCount f
       ((Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y)) = n)
   have he := congrArg (fun k : (Y.affineCover.f i).opensRange.toScheme ⟶ Y => k y)
     (Scheme.Hom.isoOpensRange_inv_comp (Y.affineCover.f i))
-  rw [show (Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y) = y.1 from he]
+  rw [show (Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y) = y.val from he]
 
 end
 

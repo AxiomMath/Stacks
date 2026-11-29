@@ -106,13 +106,13 @@ noncomputable instance : HasClosedSubobjects (TopModuleCat.{w} R) where
   isClosedSub_sUnion 𝒮 hne hd h := ⟨_, isClosedSub_sUnion_aux 𝒮 hne hd h⟩
   sub X _ hS := subObj X hS.choose
   subι X _ hS := ConcreteCategory.ofHom (C := TopModuleCat.{w} R) (X := subObj X hS.choose)
-    (Y := X) ⟨hS.choose.subtype, continuous_subtype_val⟩
+    (Y := X) ⟨hS.choose.subtype, continuous_subtypeVal⟩
   injective_subι _ _ _ := Subtype.val_injective
   range_subι X S hS := by
     ext x
     constructor
     · rintro ⟨y, rfl⟩
-      exact hS.choose_spec.subset y.2
+      exact hS.choose_spec.subset y.property
     · intro hx
       exact ⟨⟨x, hS.choose_spec.symm.subset hx⟩, rfl⟩
   subLift {E X} S hS f h := ConcreteCategory.ofHom (C := TopModuleCat.{w} R) (X := E)
@@ -247,26 +247,26 @@ lemma isClosedSub_sUnion_aux {X : Type*} [CommRing X]
 
 noncomputable instance : HasClosedSubobjects TopCommRingCat.{w} where
   IsClosedSub X S := ∃ M : Subring X, (M : Set X) = S
-  isClosedSub_range f := ⟨f.1.range, RingHom.coe_range _⟩
+  isClosedSub_range f := ⟨f.val.range, RingHom.coe_range _⟩
   isClosedSub_preimage f := by
     rintro _ ⟨M, rfl⟩
-    exact ⟨M.comap f.1, Subring.coe_comap _ _⟩
+    exact ⟨M.comap f.val, Subring.coe_comap _ _⟩
   isClosedSub_sInter 𝒮 h := ⟨_, isClosedSub_sInter_aux 𝒮 h⟩
   isClosedSub_sUnion 𝒮 hne hd h := ⟨_, isClosedSub_sUnion_aux 𝒮 hne hd h⟩
   sub X _ hS := subObj X hS.choose
-  subι X _ hS := ⟨hS.choose.subtype, continuous_subtype_val⟩
+  subι X _ hS := ⟨hS.choose.subtype, continuous_subtypeVal⟩
   injective_subι _ _ _ := Subtype.val_injective
   range_subι X S hS := by
     ext x
     constructor
     · rintro ⟨y, rfl⟩
-      exact hS.choose_spec.subset y.2
+      exact hS.choose_spec.subset y.property
     · intro hx
       exact ⟨⟨x, hS.choose_spec.symm.subset hx⟩, rfl⟩
   subLift {E X} S hS f h :=
-    ⟨f.1.codRestrict hS.choose fun x =>
+    ⟨f.val.codRestrict hS.choose fun x =>
       hS.choose_spec.symm.subset (h ⟨x, rfl⟩),
-      f.2.subtype_mk _⟩
+      f.property.subtype_mk _⟩
   subLift_subι _ _ _ _ := rfl
 
 /-- The structure of a topological commutative ring on a type. -/

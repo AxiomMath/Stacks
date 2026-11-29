@@ -57,6 +57,10 @@ same argument with Stacks 03SA (3), Stacks 03RZ (3) and Stacks 09YS (3).
 * [Stacks Project, Tag 005K](https://stacks.math.columbia.edu/tag/005K)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

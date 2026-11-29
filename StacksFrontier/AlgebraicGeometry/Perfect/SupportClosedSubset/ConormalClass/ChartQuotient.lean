@@ -72,9 +72,9 @@ def annihilatorIdeal : (structureSheafModule X.toRingedSpace).Submodule where
   isSheaf {V} b hsieve V' h m := by
     classical
     have hcov : ∀ x : V', ∃ (W' : X.Opens) (g : W' ⟶ V.unop),
-        X.presheaf.map g.op b ∈ annihilatorObj N W' ∧ x.1 ∈ W' := by
+        X.presheaf.map g.op b ∈ annihilatorObj N W' ∧ x.val ∈ W' := by
       intro x
-      obtain ⟨W', g, hg, hx⟩ := (Opens.mem_grothendieckTopology _).mp hsieve x.1 (h x.2)
+      obtain ⟨W', g, hg, hx⟩ := (Opens.mem_grothendieckTopology _).mp hsieve x.val (h x.property)
       exact ⟨W', g, hg, hx⟩
     choose W' g hg hx using hcov
     refine TopCat.Sheaf.eq_of_locally_eq' (F := (⟨N.presheaf, N.isSheaf⟩ : TopCat.Sheaf Ab.{u} X))
@@ -141,7 +141,7 @@ theorem modules_map_map_self {Y : Scheme.{u}} (M : Y.Modules) {A B : Y.Opens} (a
 theorem injective_push_map_inf (Q : W.toScheme.Modules) (U : X.Opens) :
     Function.Injective ((push W).obj Q |>.presheaf.map (homOfLE (inf_le_left : U ⊓ W ≤ U)).op) := by
   intro y y' h
-  have hle : W.ι ⁻¹ᵁ U ≤ W.ι ⁻¹ᵁ (U ⊓ W) := fun x hx => ⟨hx, x.2⟩
+  have hle : W.ι ⁻¹ᵁ U ≤ W.ι ⁻¹ᵁ (U ⊓ W) := fun x hx => ⟨hx, x.property⟩
   have e : ∀ z : Γ(Q, W.ι ⁻¹ᵁ U), Q.presheaf.map (homOfLE hle).op
       (((push W).obj Q).presheaf.map (homOfLE (inf_le_left : U ⊓ W ≤ U)).op z) = z :=
     fun z => modules_map_map_self Q _ _ z

@@ -58,8 +58,6 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace Stacks.ProjectiveSpace.Cohomology
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 /-! ### Laurent monomials regular on every one-variable chart -/
 
@@ -347,7 +345,7 @@ theorem exists_degreeSection_eq_of_commRing (R : Type u) [CommRing R] (n d : ℕ
       u ∈ twistChart R n (d : ℤ) (↑({i} : Finset (Fin (n + 1))) : Set (Fin (n + 1))) := by
     intro i
     exact hall i ▸ (chartSectionsAddEquivTwistChart R n (d : ℤ) {i} (hs i)
-      (chartRestrict R n (d : ℤ) {i} σ)).2
+      (chartRestrict R n (d : ℤ) {i} σ)).property
   have hu : u ∈ twistChart R n (d : ℤ) (∅ : Set (Fin (n + 1))) := by
     rw [← twistChart_iInf_singleton_of_nonneg R n (Int.natCast_nonneg d), Submodule.mem_iInf]
     intro i
@@ -376,12 +374,12 @@ theorem exists_degreeSection_eq_of_commRing (R : Type u) [CommRing R] (n d : ℕ
       ((coe_chartSectionsAddEquiv_chartRestrict_degreeSection R n d {i} (hs i) a).trans
         hσ'.symm))
   refine Subtype.ext (funext fun x => ?_)
-  obtain ⟨i, hxi⟩ := exists_mem_basicOpen_X R n x.1
-  have hxi' : x.1 ∈ ProjectiveSpectrum.basicOpen
+  obtain ⟨i, hxi⟩ := exists_mem_basicOpen_X R n x.val
+  have hxi' : x.val ∈ ProjectiveSpectrum.basicOpen
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) (chartDenom R n {i}) := by
     rwa [chartDenom, Finset.prod_singleton]
   exact congrArg
-    (fun y : chartSheafSections R n (d : ℤ) {i} => y.1 ⟨x.1, hxi'⟩) (hrest i)
+    (fun y : chartSheafSections R n (d : ℤ) {i} => y.val ⟨x.val, hxi'⟩) (hrest i)
 
 end Stacks.ProjectiveSpace.Cohomology
 

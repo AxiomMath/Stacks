@@ -32,7 +32,7 @@ noncomputable abbrev cotangentKerModule : Module S (RingHom.ker φ).Cotangent :=
 
 /-- An element of the first power of the kernel lies in the kernel. -/
 theorem mem_ker_of_mem_pow_one (x : ↥(RingHom.ker φ ^ 1)) : (x : R) ∈ RingHom.ker φ := by
-  simpa using x.2
+  simpa using x.property
 
 /-- The class in the conormal module of a section of the first power of the kernel. -/
 noncomputable def kerCotangentHom : ↥(RingHom.ker φ ^ 1) →ₗ[R] (RingHom.ker φ).Cotangent :=
@@ -56,7 +56,7 @@ theorem kerCotangentHom_smul (r : R) (x : ↥(RingHom.ker φ ^ 1)) :
 /-- The map `kerCotangentHom` is surjective. -/
 theorem kerCotangentHom_surjective : Function.Surjective (kerCotangentHom φ) := fun y =>
   let ⟨x, hx⟩ := (RingHom.ker φ).toCotangent_surjective y
-  ⟨⟨x, (pow_one (RingHom.ker φ)).symm ▸ x.2⟩, hx⟩
+  ⟨⟨x, (pow_one (RingHom.ker φ)).symm ▸ x.property⟩, hx⟩
 
 /-- An element of the first power of the kernel has zero class in the conormal module if and only
 if it lies in the square of the kernel. -/

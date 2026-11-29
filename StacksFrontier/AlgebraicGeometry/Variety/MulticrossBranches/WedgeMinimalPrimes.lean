@@ -48,7 +48,7 @@ def wedgeProjection {n : ℕ} (B : Fin (n + 1) → Type v)
     (e : ∀ i : Fin n, ResidueField (B i.castSucc) ≃+*
       ResidueField (B (Fin.last n))) (i : Fin (n + 1)) :
     wedgeSubring B e →+* B i :=
-  { toFun := fun x => x.1 i
+  { toFun := fun x => x.val i
     map_one' := rfl
     map_mul' := fun _ _ => rfl
     map_zero' := rfl

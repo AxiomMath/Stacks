@@ -61,13 +61,14 @@ variable {V : BigFppfOver B S hS} (φ : U ⟶ V)
 property holds on the charts of the affine opens of `A'`. -/
 private theorem pullback_generate_mem_of_openChart {A A' : SmallEtale B S hS (yoneda.obj U)}
     (g : A' ⟶ A) (P : SmallEtale B S hS (yoneda.obj U) → Prop)
-    (hP : ∀ O : (chartScheme A').affineOpens, P (openChart B S hS _ A' O.1)) :
+    (hP : ∀ O : (chartScheme A').affineOpens, P (openChart B S hS _ A' O.val)) :
     (Sieve.generate (fun (Y : SmallEtale B S hS (yoneda.obj U)) (_ : Y ⟶ A) => P Y)).pullback g ∈
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J A' := by
   refine GrothendieckTopology.superset_covering _ ?_
     (SmallEtale.ofArrows_openChart_affineOpens_mem B S hS _ A')
   rintro Y k ⟨Y', h, k', ⟨O⟩, rfl⟩
-  exact ⟨_, h, openChartInclusion B S hS _ A' O.down.1 ≫ g, hP O.down, (Category.assoc _ _ _).symm⟩
+  exact ⟨_, h, openChartInclusion B S hS _ A' O.down.val ≫ g, hP O.down,
+      (Category.assoc _ _ _).symm⟩
 
 include φ in
 /-- **The affine charts over affine opens of `X₀` cover every object** of the small étale site
@@ -81,8 +82,8 @@ theorem generate_representedEpsilonAffineChart_mem (A : SmallEtale B S hS (yoned
     (coversTop_representedEpsilonFunctor_affineSquare B S hS φ A) _ ?_
   rintro A' g ⟨i, ⟨j⟩⟩
   exact pullback_generate_mem_of_openChart B S hS U g _ fun O =>
-    ⟨isAffine_chartScheme_openChart B S hS _ A' O, i.1.1, i.2.1,
-      ⟨openChartInclusion B S hS _ A' O.1 ≫ j⟩⟩
+    ⟨isAffine_chartScheme_openChart B S hS _ A' O, i.val.1, i.property.1,
+      ⟨openChartInclusion B S hS _ A' O.val ≫ j⟩⟩
 
 /-- **The restriction `𝒪_X(ε Z) ⟶ 𝒪_X(A)` along a morphism from an affine chart is étale**, for
 `Z` an affine open of `X₀`: the structure morphism of `A` is étale and factors through the étale
@@ -94,15 +95,15 @@ theorem etale_representedStructureSheaf_map
       A)) :
     ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map
       j.op).hom.Etale := by
-  have hetA : Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv A.1.hom)) :=
+  have hetA : Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom)) :=
     etale_toScheme_representedChartBase B S hS U A
   have hetZ : Etale ((BigFppfOver.toScheme B S hS).map
-      (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).1.hom)) :=
+      (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom)) :=
     etale_toScheme_representedChartBase B S hS U ((representedEpsilonFunctor B S hS U).obj Z)
   have hfac : (BigFppfOver.toScheme B S hS).map j.hom.left ≫
       (BigFppfOver.toScheme B S hS).map
-        (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).1.hom) =
-      (BigFppfOver.toScheme B S hS).map (yonedaEquiv A.1.hom) := by
+        (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom) =
+      (BigFppfOver.toScheme B S hS).map (yonedaEquiv A.obj.hom) := by
     rw [← Functor.map_comp]
     congr 1
     apply yoneda.map_injective
@@ -110,16 +111,16 @@ theorem etale_representedStructureSheaf_map
     exact j.hom.w
   have h1 : Etale ((BigFppfOver.toScheme B S hS).map j.hom.left ≫
       (BigFppfOver.toScheme B S hS).map
-        (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).1.hom)) := by
+        (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom)) := by
     rw [hfac]
     infer_instance
   have h2 : Etale ((BigFppfOver.toScheme B S hS).map j.hom.left) :=
     Etale.of_comp _ ((BigFppfOver.toScheme B S hS).map
-      (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).1.hom))
+      (yonedaEquiv ((representedEpsilonFunctor B S hS U).obj Z).obj.hom))
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((representedEpsilonFunctor B S hS U).obj Z).1.left) :=
+      ((representedEpsilonFunctor B S hS U).obj Z).obj.left) :=
     isAffine_representedEpsilonFunctor_obj B S hS U hZ
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.1.left) := hA
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   have he : (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.map j.op
       = ((BigFppfOver.toScheme B S hS).map j.hom.left).appLE ⊤ ⊤ le_rfl :=
     (Scheme.Γ_map_op _).trans (Scheme.Hom.appLE_eq_app _).symm
@@ -261,7 +262,7 @@ theorem generate_affineChart_le_mem {A : SmallEtale B S hS (yoneda.obj U)}
   rintro A' g ⟨Z', q, h, ⟨Z₂, a, b, hZ₂, -⟩, -⟩
   exact pullback_generate_mem_of_openChart B S hS U g _ fun O =>
     ⟨isAffine_chartScheme_openChart B S hS _ A' O, Z₂, hZ₂, leOfHom b,
-      ⟨openChartInclusion B S hS _ A' O.1 ≫ h ≫ (representedEpsilonFunctor B S hS U).map a⟩⟩
+      ⟨openChartInclusion B S hS _ A' O.val ≫ h ≫ (representedEpsilonFunctor B S hS U).map a⟩⟩
 
 /-- The local extension of `D₀` over an affine chart with a morphism to the chart of an affine
 open, chosen by `AlgebraicGeometry.Space.exists_representedEpsilonLocalDerivation`. -/

@@ -64,8 +64,8 @@ local instance (priority := high) hasPullback_presheaf_IntegralLimitFinitePresen
 to the constant diagram on the base. -/
 @[simps]
 def relativeSpecPointsπNatTrans {Y : AlgebraicSpaces B S hS} {I : Type*} [Category I]
-    (E : I ⥤ AlgebraSheaf.{u, u} B S hS Y.1 Y.2) :
-    E.op ⋙ relativeSpecPointsFunctor B S hS Y ⟶ (Functor.const Iᵒᵖ).obj Y.1 where
+    (E : I ⥤ AlgebraSheaf.{u, u} B S hS Y.obj Y.property) :
+    E.op ⋙ relativeSpecPointsFunctor B S hS Y ⟶ (Functor.const Iᵒᵖ).obj Y.obj where
   app i := relativeSpecPointsπ B S hS (E.obj i.unop)
   naturality i j g := by
     change relativeSpecPointsMap B S hS (E.map g.unop) ≫ relativeSpecPointsπ B S hS _ =

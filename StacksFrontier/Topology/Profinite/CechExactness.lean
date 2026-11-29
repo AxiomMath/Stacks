@@ -77,40 +77,40 @@ abbrev FibrePower (p : ℕ) : Type _ := {x : Fin (p + 1) → T' // ∀ a b, π (
 
 /-- The `j`-th face map, forgetting the `j`-th coordinate. -/
 def face {p : ℕ} (j : Fin (p + 2)) (x : FibrePower π (p + 1)) : FibrePower π p :=
-  ⟨x.1 ∘ j.succAbove, fun _ _ ↦ x.2 _ _⟩
+  ⟨x.val ∘ j.succAbove, fun _ _ ↦ x.property _ _⟩
 
 /-- The coordinates of the `j`-th face of `x` are those of `x` with the `j`-th one removed. -/
 @[simp]
 lemma face_coe {p : ℕ} (j : Fin (p + 2)) (x : FibrePower π (p + 1)) :
-    (face π j x).1 = x.1 ∘ j.succAbove := rfl
+    (face π j x).val = x.val ∘ j.succAbove := rfl
 
 /-- The face maps are continuous. -/
 lemma continuous_face {p : ℕ} (j : Fin (p + 2)) : Continuous (face π (p := p) j) := by
   refine Continuous.subtype_mk ?_ _
-  exact continuous_pi fun a ↦ (continuous_apply (j.succAbove a)).comp continuous_subtype_val
+  exact continuous_pi fun a ↦ (continuous_apply (j.succAbove a)).comp continuous_subtypeVal
 
 /-- The common image in `T` of the coordinates of a tuple. -/
-def basePt {p : ℕ} (x : FibrePower π p) : T := π (x.1 0)
+def basePt {p : ℕ} (x : FibrePower π p) : T := π (x.val 0)
 
 /-- Every coordinate of a tuple lies over its base point. -/
-lemma basePt_eq {p : ℕ} (x : FibrePower π p) (a : Fin (p + 1)) : basePt π x = π (x.1 a) :=
-  x.2 0 a
+lemma basePt_eq {p : ℕ} (x : FibrePower π p) (a : Fin (p + 1)) : basePt π x = π (x.val a) :=
+  x.property 0 a
 
 /-- A face of a tuple has the same base point as the tuple. -/
 @[simp]
 lemma basePt_face {p : ℕ} (j : Fin (p + 2)) (x : FibrePower π (p + 1)) :
     basePt π (face π j x) = basePt π x :=
-  x.2 _ _
+  x.property _ _
 
 /-- The base point of a tuple depends continuously on the tuple. -/
 lemma continuous_basePt {p : ℕ} : Continuous (basePt π (p := p)) :=
-  π.continuous.comp ((continuous_apply _).comp continuous_subtype_val)
+  π.continuous.comp ((continuous_apply _).comp continuous_subtypeVal)
 
 /-- The tuple `(y, x₀, …, xₚ)`, for `y` in the fibre containing the `xᵢ`. -/
 def consPt {p : ℕ} (y : T') (x : FibrePower π p) (h : basePt π x = π y) :
     FibrePower π (p + 1) :=
-  ⟨Fin.cons y x.1, by
-    have key : ∀ a : Fin (p + 2), π (Fin.cons (α := fun _ ↦ T') y x.1 a) = π y := by
+  ⟨Fin.cons y x.val, by
+    have key : ∀ a : Fin (p + 2), π (Fin.cons (α := fun _ ↦ T') y x.val a) = π y := by
       intro a
       refine Fin.cases ?_ (fun a ↦ ?_) a
       · simp
@@ -163,7 +163,7 @@ variable {T' T : Type*} [TopologicalSpace T'] [TopologicalSpace T] (π : C(T', T
 /-- The structure map of the Čech nerve along a morphism of the simplex category. -/
 def nerveMap {m n : SimplexCategory} (θ : m ⟶ n) (x : FibrePower π n.len) :
     FibrePower π m.len :=
-  ⟨x.1 ∘ θ.toOrderHom, fun _ _ ↦ x.2 _ _⟩
+  ⟨x.val ∘ θ.toOrderHom, fun _ _ ↦ x.property _ _⟩
 
 /-- The structure map of the Čech nerve along the coface map `δ j` is the face map `face π j`. -/
 lemma nerveMap_δ {p : ℕ} (j : Fin (p + 2)) (x : FibrePower π (p + 1)) :
@@ -286,9 +286,9 @@ theorem exists_isLocallyConstant_extend {Z B : Type*} [TopologicalSpace Z] [Comp
   have : CompactSpace S := isCompact_iff_compactSpace.mp hS.isCompact
   let I := Set.range f
   have : Finite I := hf.range_finite.to_subtype
-  let Zs : I → Set Z := fun i ↦ Subtype.val '' (f ⁻¹' {i.1})
+  let Zs : I → Set Z := fun i ↦ Subtype.val '' (f ⁻¹' {i.val})
   have hZ : ∀ i, IsClosed (Zs i) := fun i ↦
-    hS.isClosedMap_subtype_val _ (hf.isClopen_fiber _).isClosed
+    hS.isClosedMap_subtypeVal _ (hf.isClopen_fiber _).isClosed
   have hdisj : Set.univ.PairwiseDisjoint Zs := by
     intro i _ j _ hij
     rw [Function.onFun, Set.disjoint_left]
@@ -308,13 +308,13 @@ theorem exists_isLocallyConstant_extend {Z B : Type*} [TopologicalSpace Z] [Comp
   have hidx_eq : ∀ z i, z ∈ C i → idx z = i := fun z i hz ↦ by
     by_contra h
     exact Set.disjoint_left.1 (hCdisj (Set.mem_univ _) (Set.mem_univ _) h) (hidx z) hz
-  refine ⟨fun z ↦ (idx z).1, ?_, fun s ↦ ?_⟩
+  refine ⟨fun z ↦ (idx z).val, ?_, fun s ↦ ?_⟩
   · rw [IsLocallyConstant.iff_exists_open]
     intro z
     refine ⟨C (idx z), (hCcl _).isOpen, hidx z, fun z' hz' ↦ ?_⟩
     rw [hidx_eq z' _ hz']
   · have : (s : Z) ∈ C ⟨f s, s, rfl⟩ := hZC _ ⟨s, rfl, rfl⟩
-    change (idx s).1 = f s
+    change (idx s).val = f s
     rw [hidx_eq _ _ this]
 
 end Extension
@@ -337,14 +337,14 @@ lemma exists_local_primitive {q : ℕ} (c : FibrePower π (q + 1) → A)
   obtain ⟨y, rfl⟩ := hπ t
   obtain ⟨cbar, hcbar, hcbar_eq⟩ :=
     exists_isLocallyConstant_extend (isClosed_fibrePower π (q + 1)) c hc
-  let btil : FibrePower π q → A := fun w ↦ cbar (Fin.cons y w.1)
-  have hcons : Continuous fun w : FibrePower π q ↦ (Fin.cons y w.1 : Fin (q + 2) → T') := by
+  let btil : FibrePower π q → A := fun w ↦ cbar (Fin.cons y w.val)
+  have hcons : Continuous fun w : FibrePower π q ↦ (Fin.cons y w.val : Fin (q + 2) → T') := by
     refine continuous_pi fun a ↦ ?_
     refine Fin.cases ?_ (fun a ↦ ?_) a
     · simp only [Fin.cons_zero]
       exact continuous_const
     · simp only [Fin.cons_succ]
-      exact (continuous_apply a).comp continuous_subtype_val
+      exact (continuous_apply a).comp continuous_subtypeVal
   have hbtil : IsLocallyConstant btil := hcbar.comp_continuous hcons
   have key : ∀ x : FibrePower π (q + 1), basePt π x = π y → cechD π q btil x = c x := by
     intro x hx
@@ -353,7 +353,7 @@ lemma exists_local_primitive {q : ℕ} (c : FibrePower π (q + 1) → A)
     rw [cechD_apply, h1]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     congr 1
-    exact hcbar_eq ⟨_, (consPt π y (face π k x) ((basePt_face π k x).trans hx)).2⟩
+    exact hcbar_eq ⟨_, (consPt π y (face π k x) ((basePt_face π k x).trans hx)).property⟩
   let e : FibrePower π (q + 1) → A := c - cechD π q btil
   have he : IsLocallyConstant e := hc.sub (isLocallyConstant_cechD π q hbtil)
   let bad : Set (FibrePower π (q + 1)) := (e ⁻¹' {0})ᶜ
@@ -380,8 +380,8 @@ theorem exists_isLocallyConstant_cechD_eq {q : ℕ} (c : FibrePower π (q + 1) �
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover U (fun t ↦ (hU t).isOpen)
     (fun t _ ↦ Set.mem_iUnion.2 ⟨t, htU t⟩)
   obtain ⟨C, hCcl, -, hCU, hcov, hCdisj⟩ := exists_clopen_partition_of_clopen_cover
-    (I := s) (Z := fun _ ↦ ∅) (D := fun i ↦ U i.1) (fun _ ↦ isClosed_empty)
-    (fun i ↦ hU i.1) (fun _ ↦ Set.empty_subset _) (fun _ _ _ _ _ ↦ disjoint_bot_left)
+    (I := s) (Z := fun _ ↦ ∅) (D := fun i ↦ U i.val) (fun _ ↦ isClosed_empty)
+    (fun i ↦ hU i.val) (fun _ ↦ Set.empty_subset _) (fun _ _ _ _ _ ↦ disjoint_bot_left)
   have hmem : ∀ t : T, ∃ i : s, t ∈ C i := fun t ↦ by
     obtain ⟨t', ht', htt'⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ t))
     exact Set.mem_iUnion.1 (hcov (Set.mem_iUnion.2 ⟨⟨t', ht'⟩, htt'⟩))
@@ -389,10 +389,11 @@ theorem exists_isLocallyConstant_cechD_eq {q : ℕ} (c : FibrePower π (q + 1) �
   have hidx_eq : ∀ t i, t ∈ C i → idx t = i := fun t i ht ↦ by
     by_contra h
     exact Set.disjoint_left.1 (hCdisj (Set.mem_univ _) (Set.mem_univ _) h) (hidx t) ht
-  refine ⟨fun w ↦ b (idx (basePt π w)).1 w, ?_, ?_⟩
+  refine ⟨fun w ↦ b (idx (basePt π w)).val w, ?_, ?_⟩
   · rw [IsLocallyConstant.iff_exists_open]
     intro w
-    obtain ⟨V, hV, hwV, hVc⟩ := (IsLocallyConstant.iff_exists_open _).1 (hb (idx (basePt π w)).1) w
+    obtain ⟨V, hV, hwV, hVc⟩ := (IsLocallyConstant.iff_exists_open _).1 (hb
+        (idx (basePt π w)).val) w
     refine ⟨basePt π ⁻¹' C (idx (basePt π w)) ∩ V,
       ((hCcl _).isOpen.preimage (continuous_basePt π)).inter hV, ⟨hidx _, hwV⟩, ?_⟩
     rintro w' ⟨hw'C, hw'V⟩
@@ -980,7 +981,7 @@ variable {T' T : Type u} [TopologicalSpace T'] [TopologicalSpace T] (π : C(T', 
 lemma continuous_nerveMap {m n : SimplexCategory} (θ : m ⟶ n) :
     Continuous (nerveMap π θ) := by
   refine Continuous.subtype_mk ?_ _
-  exact continuous_pi fun a ↦ (continuous_apply _).comp continuous_subtype_val
+  exact continuous_pi fun a ↦ (continuous_apply _).comp continuous_subtypeVal
 
 /-- The cosimplicial abelian group of continuous `Y`-valued functions on the Čech nerve of `π`,
 lifted to the universe `max u v w`. -/

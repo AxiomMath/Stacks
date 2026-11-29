@@ -492,7 +492,6 @@ private lemma curriedTensor_map_singleObjXSelf_comp {A : Type*} [Category* A] [M
       ((curriedTensor A).obj X).map
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 Y).hom = 𝟙 _ := by
   simp [HomologicalComplex.singleObjXSelf, HomologicalComplex.singleObjXIsoOfEq]
-  rfl
 
 omit [Projective P] [Projective Q] in
 /-- Composing with the image of an endomorphism which is the identity. -/

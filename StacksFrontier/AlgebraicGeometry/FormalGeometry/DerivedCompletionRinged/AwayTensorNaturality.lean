@@ -133,7 +133,7 @@ shape `IsLocalization.lift` asks for. -/
 theorem isUnit_toAwayPresheaf_powers (U : X.Cᵒᵖ)
     (s : (awayMultiplicativeSubpresheaf h).obj U) :
     IsUnit (((toAwayPresheaf h').app U).hom (s : X.O.obj.obj U)) := by
-  obtain ⟨n, hn⟩ := s.2
+  obtain ⟨n, hn⟩ := s.property
   exact hn ▸ hu U n
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in

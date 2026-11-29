@@ -120,7 +120,7 @@ theorem FreeOnSurjectiveOpen.map {Y T Y₂ T₂ : Scheme.{u}} {g : Y ⟶ T} {g�
     have hmem : eY.hom.base (V.ι.base v) ∈ (eY.inv ⁻¹ᵁ V : Y₂.Opens) := by
       change eY.inv.base (eY.hom.base (V.ι.base v)) ∈ V
       rw [hinv]
-      exact v.2
+      exact v.property
     refine ⟨⟨eY.hom.base (V.ι.base v), hmem⟩, ?_⟩
     change g₂.base (eY.hom.base (V.ι.base v)) = t₂
     rw [hsq, hv']
@@ -187,7 +187,7 @@ theorem freeOnSurjectiveOpen_of_cover {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Mo
     have hv' : (pullback.snd g (W i).ι).base ((V i).ι.base v) = ⟨t, hti⟩ := hv
     have hmem : (pullback.fst g (W i).ι).base ((V i).ι.base v) ∈
         (⨆ j, pullback.fst g (W j).ι ''ᵁ V j : Y.Opens) :=
-      TopologicalSpace.Opens.mem_iSup.mpr ⟨i, ⟨(V i).ι.base v, v.2, rfl⟩⟩
+      TopologicalSpace.Opens.mem_iSup.mpr ⟨i, ⟨(V i).ι.base v, v.property, rfl⟩⟩
     refine ⟨⟨(pullback.fst g (W i).ι).base ((V i).ι.base v), hmem⟩, ?_⟩
     change g.base ((pullback.fst g (W i).ι).base ((V i).ι.base v)) = t
     have hcond : ∀ z : ↥(Limits.pullback g (W i).ι),
@@ -223,7 +223,7 @@ theorem freeOnSurjectiveOpen_sheaf {Y T : Scheme.{u}} (g : Y ⟶ T) (G : Y.Modul
         (Limits.pullback g (blowUpToBase I)).Opens) := by
       change (pullback.fst g (blowUpToBase I)).base z ∈ V
       rw [hz₁]
-      exact v.2
+      exact v.property
     refine ⟨⟨z, hmem⟩, ?_⟩
     change (pullback.snd g (blowUpToBase I)).base z = t'
     exact hz₂

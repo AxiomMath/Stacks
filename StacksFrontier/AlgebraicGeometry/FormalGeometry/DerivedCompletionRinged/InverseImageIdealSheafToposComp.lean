@@ -123,8 +123,8 @@ namespace AlgebraicGeometry.RingedToposHom
 
 section UnitComparison
 
-variable {X : RingedTopos.{v₁, u₁, w₁}} {Y : RingedTopos.{v₂, u₂, w₂}}
-  {Z : RingedTopos.{v₃, u₃, w₃}}
+variable {X : RingedSite.{u₁, v₁, w₁}} {Y : RingedSite.{u₂, v₂, w₂}}
+  {Z : RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget RingCat.{w₁})]
   [Y.J.HasSheafCompose (forget RingCat.{w₂})]
   [Z.J.HasSheafCompose (forget RingCat.{w₃})]
@@ -190,7 +190,7 @@ section Composition
 
 open Stacks.SheafOfModules.ImageSubsheaf
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

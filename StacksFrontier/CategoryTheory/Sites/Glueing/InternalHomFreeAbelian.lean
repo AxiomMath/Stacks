@@ -5,6 +5,7 @@ public import StacksFrontier.CategoryTheory.Sites.CechNerveHomology
 public import StacksFrontier.CategoryTheory.Sites.Glueing.SheafHomContravariant
 public import StacksFrontier.CategoryTheory.Sites.SemiRepresentable.AbelianPushPull
 public import StacksFrontier.Homology.Injectives.Sheaf.InternalHomExact
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The abelian internal hom out of a free abelian sheaf is the primed internal hom

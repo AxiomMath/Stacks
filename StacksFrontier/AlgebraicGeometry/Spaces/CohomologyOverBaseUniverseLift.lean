@@ -36,6 +36,9 @@ cohomology over the base ring of its universe lift is the universe lift of its c
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory Limits Stacks.Cohomology.SiteModules
@@ -43,8 +46,6 @@ open CategoryTheory Limits Stacks.Cohomology.SiteModules
 universe u w
 
 namespace AlgebraicGeometry.Space
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 /-- The `𝒪_F`-modules on the small étale ringed site of an algebraic space, at the universe of
 the structure rings, have a separator: they form a Grothendieck abelian category, the site being

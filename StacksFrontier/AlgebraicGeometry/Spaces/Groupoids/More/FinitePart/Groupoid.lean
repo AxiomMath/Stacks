@@ -130,7 +130,7 @@ private theorem identityArrow_source_target
       H.target.app T ((identityArrow H).app T x) = x := by
   let : Groupoid (H.objects.obj T) := H.evaluationGroupoid T
   rw [identityArrow_spec H T x]
-  exact (H.evaluationArrowEquiv T x x (𝟙 x)).2
+  exact (H.evaluationArrowEquiv T x x (𝟙 x)).property
 
 private theorem identitySection_source
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
@@ -179,7 +179,7 @@ private theorem groupoidCompose_source_target
     (H.evaluationArrowEquiv T _ _).symm ⟨b, rfl, rfl⟩
   let aHom : EvalHom H T (H.target.app T b) (H.target.app T a) :=
     (H.evaluationArrowEquiv T _ _).symm ⟨a, h, rfl⟩
-  have hmem := (H.evaluationArrowEquiv T _ _ (bHom ≫ aHom)).2
+  have hmem := (H.evaluationArrowEquiv T _ _ (bHom ≫ aHom)).property
   rw [H.evaluationArrowEquiv_comp] at hmem
   simpa only [aHom, bHom, Equiv.apply_symm_apply] using hmem
 
@@ -214,7 +214,7 @@ private theorem groupoidCompose_identity_left
   let f : EvalHom H T x y :=
     (H.evaluationArrowEquiv T x y).symm ⟨a, rfl, rfl⟩
   have h := congrArg
-    (fun g : EvalHom H T x y => (H.evaluationArrowEquiv T x y g).1)
+    (fun g : EvalHom H T x y => (H.evaluationArrowEquiv T x y g).val)
     (Category.comp_id f)
   rw [H.evaluationArrowEquiv_comp] at h
   simpa only [f, H.evaluationArrowEquiv_id, Equiv.apply_symm_apply] using h
@@ -229,7 +229,7 @@ private theorem inverseArrow_source_target_functor
   let := H.evaluationGroupoid T
   exact (H.evaluationArrowEquiv T (H.target.app T a) (H.source.app T a)
     (Groupoid.inv ((H.evaluationArrowEquiv T (H.source.app T a)
-      (H.target.app T a)).symm ⟨a, rfl, rfl⟩))).2
+      (H.target.app T a)).symm ⟨a, rfl, rfl⟩))).property
 
 private theorem inverseArrow_source_functor
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
@@ -401,7 +401,7 @@ private theorem translateArrow_self
   let f : EvalHom H T x y :=
     (H.evaluationArrowEquiv T x y).symm ⟨a, rfl, rfl⟩
   have h := congrArg
-    (fun g : EvalHom H T y y => (H.evaluationArrowEquiv T y y g).1)
+    (fun g : EvalHom H T y y => (H.evaluationArrowEquiv T y y g).val)
     (Groupoid.inv_comp f)
   change H.compose T a (Deformation.inverseArrow H T a) _ = H.identity T y
   simpa only [H.evaluationArrowEquiv_comp,
@@ -431,11 +431,11 @@ private theorem translateArrow_cancel
     apply (H.evaluationArrowEquiv T y z).injective
     apply Subtype.ext
     simp only [cHom, Equiv.apply_symm_apply]
-    change c = (H.evaluationArrowEquiv T y z (Groupoid.inv f ≫ g)).1
+    change c = (H.evaluationArrowEquiv T y z (Groupoid.inv f ≫ g)).val
     rw [H.evaluationArrowEquiv_comp]
     simp only [g, Equiv.apply_symm_apply]
     change H.compose T b (Deformation.inverseArrow H T a) _ =
-      H.compose T b (H.evaluationArrowEquiv T y x (Groupoid.inv f)).1 _
+      H.compose T b (H.evaluationArrowEquiv T y x (Groupoid.inv f)).val _
     exact groupoidCompose_congr_second H T b _ _ _ _ (by rfl)
   have hfc : f ≫ cHom = g := by
     rw [hc, ← Category.assoc, Groupoid.comp_inv, Category.id_comp]
@@ -456,7 +456,7 @@ private theorem translateArrow_cancel
       (H.evaluationArrowEquiv_comp T f cHom).symm
   have hcat := hdc.trans hfc
   have hval := congrArg
-    (fun k : EvalHom H T x z => (H.evaluationArrowEquiv T x z k).1) hcat
+    (fun k : EvalHom H T x z => (H.evaluationArrowEquiv T x z k).val) hcat
   simpa only [Equiv.apply_symm_apply, g] using hval
 
 private noncomputable def translateBackArrow
@@ -507,7 +507,7 @@ private theorem translateArrow_back_cancel
     apply (H.evaluationArrowEquiv T x z).injective
     apply Subtype.ext
     simp only [dHom, Equiv.apply_symm_apply]
-    change d = (H.evaluationArrowEquiv T x z (f ≫ g)).1
+    change d = (H.evaluationArrowEquiv T x z (f ≫ g)).val
     rw [H.evaluationArrowEquiv_comp]
     simp only [g, f, Equiv.apply_symm_apply]
     rfl
@@ -524,14 +524,14 @@ private theorem translateArrow_back_cancel
     apply (H.evaluationArrowEquiv T y z).injective
     apply Subtype.ext
     simp only [Equiv.apply_symm_apply]
-    change e = (H.evaluationArrowEquiv T y z (Groupoid.inv f ≫ dHom)).1
+    change e = (H.evaluationArrowEquiv T y z (Groupoid.inv f ≫ dHom)).val
     rw [H.evaluationArrowEquiv_comp]
     simp only [dHom, Equiv.apply_symm_apply]
     dsimp [e, translateArrow]
     exact groupoidCompose_congr_second H T d _ _ _ _ (by rfl)
   have hcat := heHom.trans hcancel
   have hval := congrArg
-    (fun k : EvalHom H T y z => (H.evaluationArrowEquiv T y z k).1) hcat
+    (fun k : EvalHom H T y z => (H.evaluationArrowEquiv T y z k).val) hcat
   simpa only [Equiv.apply_symm_apply, g] using hval
 
 private noncomputable def fiberTranslatePair
@@ -727,7 +727,7 @@ private theorem fiberTranslateBack_unit_comp
   let y := H.target.app T (z.app T x)
   have hunitSource : H.source.app T (unit.app T y) = y := by
     rw [hunit_spec]
-    exact (H.evaluationArrowEquiv T y y (𝟙 y)).2.1
+    exact (H.evaluationArrowEquiv T y y (𝟙 y)).property.1
   have hpair : (fiberTranslateBackPair H z).app T (targetPair.app T x) =
       ⟨(unit.app T y, z.app T x), hunitSource⟩ := by
     apply Subtype.ext
@@ -745,7 +745,7 @@ private theorem fiberTranslateBack_unit_comp
       groupoidCompose_congr_first H T (unit.app T y) (H.identity T y) (z.app T x)
         _ _ (hunit_spec T y)
     _ = z.app T x := groupoidCompose_identity_left H T (z.app T x)
-      ((H.evaluationArrowEquiv T y y (𝟙 y)).2.1)
+      ((H.evaluationArrowEquiv T y y (𝟙 y)).property.1)
 
 private theorem fiberTranslate_snd
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
@@ -1348,12 +1348,12 @@ private theorem finiteOpenSubspaceEquiv_base
     {X Y : AlgebraicGeometry.AlgebraicSpaces C S hS} (f : X ⟶ Y)
     (T : AlgebraicGeometry.AlgebraicSpaces C S hS)
     (v : T.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor) :
-    ((finiteOpenSubspaceEquiv C S hS f T).1 v).toBase.hom =
+    ((finiteOpenSubspaceEquiv C S hS f T).val v).toBase.hom =
       v ≫ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).baseMap := by
   let P := AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f
   ext V x
   let g : yoneda.obj V.unop ⟶ T.obj := yonedaEquiv.symm x
-  have hs := (finiteOpenSubspaceEquiv C S hS f T).2 v V.unop g
+  have hs := (finiteOpenSubspaceEquiv C S hS f T).property v V.unop g
   have hb := congrArg yonedaEquiv hs.1
   rw [yonedaEquiv_comp] at hb
   have hg : yonedaEquiv g = x := Equiv.apply_symm_apply _ _
@@ -1368,13 +1368,13 @@ private theorem finiteOpenSubspaceEquiv_containsSection
     (T : AlgebraicGeometry.AlgebraicSpaces C S hS)
     (v : T.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor)
     (hp : AlgebraicGeometry.Space.ContainsSection C S hS f σ hσ
-      ((finiteOpenSubspaceEquiv C S hS f T).1 v)) :
+      ((finiteOpenSubspaceEquiv C S hS f T).val v)) :
     Subfunctor.range v ≤ (finitePartWithSection C S hS f σ hσ).toSubfunctor := by
   intro V x hx
   obtain ⟨y, rfl⟩ := hx
   let g : yoneda.obj V.unop ⟶ T.obj := yonedaEquiv.symm y
   have hg : yonedaEquiv g = y := Equiv.apply_symm_apply _ _
-  have hs := (finiteOpenSubspaceEquiv C S hS f T).2 v V.unop g
+  have hs := (finiteOpenSubspaceEquiv C S hS f T).property v V.unop g
   rw [hg] at hs
   obtain ⟨hb, j, hj, hX⟩ := hs
   exact ((finitePartWithSection C S hS f σ hσ).mem_iff V.unop _).mpr
@@ -1440,12 +1440,12 @@ private theorem finitePairFiber_classified
     {X Y T : AlgebraicGeometry.AlgebraicSpaces C S hS} (f : X ⟶ Y)
     (v : T.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor)
     (V : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (x : T.obj.obj V) (z : X.obj.obj V) :
-    finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T).1 v) V x z ↔
+    finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T).val v) V x z ↔
       finitePairFiber ((AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).sections V.unop
         (v.app V x)) V (𝟙 V.unop) z := by
   let g : yoneda.obj V.unop ⟶ T.obj := yonedaEquiv.symm x
   have hg : yonedaEquiv g = x := Equiv.apply_symm_apply _ _
-  have hs := (finiteOpenSubspaceEquiv C S hS f T).2 v V.unop g
+  have hs := (finiteOpenSubspaceEquiv C S hS f T).property v V.unop g
   rw [hg] at hs
   obtain ⟨_, j, hj, hX⟩ := hs
   have h := finitePairFiber_baseChange _ _ g j hj hX V (𝟙 V.unop) z
@@ -1460,9 +1460,9 @@ private theorem finitePairFiber_classified_comp
     (w : T'.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor)
     (g : T'.obj ⟶ T.obj) (h : g ≫ v = w)
     (V : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (x : T'.obj.obj V) (z : X.obj.obj V) :
-    finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T).1 v)
+    finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T).val v)
         V (g.app V x) z ↔
-      finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T').1 w) V x z := by
+      finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T').val w) V x z := by
   rw [finitePairFiber_classified, finitePairFiber_classified]
   have hx := congrArg (fun k => k.app V x) h
   change v.app V (g.app V x) = w.app V x at hx
@@ -1518,11 +1518,11 @@ private theorem finitePairFiber_section
     (k : W.unop ⟶ V.unop) (z : X.obj.obj W) :
     finitePairFiber ((AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).sections V.unop
         (v.app V x)) W k z ↔
-      finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T).1 v)
+      finitePairFiber ((finiteOpenSubspaceEquiv C S hS f T).val v)
         W (T.obj.map k.op x) z := by
   let g : yoneda.obj V.unop ⟶ T.obj := yonedaEquiv.symm x
   have hg : yonedaEquiv g = x := Equiv.apply_symm_apply _ _
-  have hs := (finiteOpenSubspaceEquiv C S hS f T).2 v V.unop g
+  have hs := (finiteOpenSubspaceEquiv C S hS f T).property v V.unop g
   rw [hg] at hs
   obtain ⟨_, j, hj, hX⟩ := hs
   exact finitePairFiber_baseChange _ _ g j hj hX W k z
@@ -1734,8 +1734,8 @@ private theorem containsSection_of_range_le
     (v : T.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor)
     (hv : Subfunctor.range v ≤ (finitePartWithSection C S hS f σ hσ).toSubfunctor) :
     AlgebraicGeometry.Space.ContainsSection C S hS f σ hσ
-      ((finiteOpenSubspaceEquiv C S hS f T).1 v) := by
-  set pair := (finiteOpenSubspaceEquiv C S hS f T).1 v
+      ((finiteOpenSubspaceEquiv C S hS f T).val v) := by
+  set pair := (finiteOpenSubspaceEquiv C S hS f T).val v
   let iUnit : T.obj ⟶ pullback pair.toBase.hom f.hom :=
     pullback.lift (𝟙 T.obj) (pair.toBase.hom ≫ σ.hom)
       (by simp only [Category.id_comp, Category.assoc, hσ, Category.comp_id])
@@ -1752,12 +1752,12 @@ private theorem containsSection_of_range_le
     have hxP : xP ∈ (finitePartWithSection C S hS f σ hσ).toSubfunctor.obj V :=
       hv V ⟨xg, rfl⟩
     rcases ((finitePartWithSection C S hS f σ hσ).mem_iff U xP).1 hxP with ⟨w, hw⟩
-    have hspec := (finiteOpenSubspaceEquiv C S hS f T).2 v U g.hom
+    have hspec := (finiteOpenSubspaceEquiv C S hS f T).property v U g.hom
     have hbaseV : p.toBase.hom = g.hom ≫ pair.toBase.hom := by
       change ((AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).sections U
           (v.app V (yonedaEquiv g.hom))).toBase.hom =
         g.hom ≫
-          ((finiteOpenSubspaceEquiv C S hS f T).1 v).toBase.hom
+          ((finiteOpenSubspaceEquiv C S hS f T).val v).toBase.hom
       exact hspec.1
     have hspec2 : ∃ j : p.subspace.toFunctor ⟶ pair.subspace.toFunctor,
           IsPullback (p.subspace.ι ≫ pullback.fst p.toBase.hom f.hom) j g.hom
@@ -1872,7 +1872,7 @@ public structure FinitePartUniversalOpen
   universalOpen_base : universalOpen.toBase = objectProjection
   /-- It is the pair classified by the inclusion of the new space of objects. -/
   universalOpen_spec :
-    (finiteOpenSubspaceEquiv C S hS G.source objects).1
+    (finiteOpenSubspaceEquiv C S hS G.source objects).val
       (objectsEquiv.hom ≫
         (finitePartWithSection C S hS G.source unit unit_source).toSubfunctor.ι) =
       universalOpen
@@ -1911,7 +1911,7 @@ public noncomputable def finitePartUniversalOpen
   let objectProjection : objects ⟶ G.objects :=
     ObjectProperty.homMk (q.toSubfunctor.ι ≫ P.baseMap)
   let universalOpen : AlgebraicGeometry.Space.FiniteOpenSubspace C S hS G.source objects :=
-    (finiteOpenSubspaceEquiv C S hS G.source objects).1 q.toSubfunctor.ι
+    (finiteOpenSubspaceEquiv C S hS G.source objects).val q.toSubfunctor.ι
   have hbase : universalOpen.toBase = objectProjection := by
     apply ObjectProperty.hom_ext
     exact finiteOpenSubspaceEquiv_base G.source objects q.toSubfunctor.ι
@@ -1980,7 +1980,7 @@ public structure FinitePartGroupoid
   universalOpen_base : universalOpen.toBase = objectProjection
   /-- It is the pair classified by the inclusion of the new space of objects. -/
   universalOpen_spec :
-    (finiteOpenSubspaceEquiv C S hS G.source groupoid.objects).1
+    (finiteOpenSubspaceEquiv C S hS G.source groupoid.objects).val
       (objectsEquiv.hom ≫
         (finitePartWithSection C S hS G.source unit unit_source).toSubfunctor.ι) =
       universalOpen
@@ -2029,7 +2029,7 @@ public theorem nonempty_finitePartGroupoid
   let objectProjection : objects ⟶ G.objects :=
     ObjectProperty.homMk (q.toSubfunctor.ι ≫ P.baseMap)
   let universalOpen : AlgebraicGeometry.Space.FiniteOpenSubspace C S hS G.source objects :=
-    (finiteOpenSubspaceEquiv C S hS G.source objects).1
+    (finiteOpenSubspaceEquiv C S hS G.source objects).val
       q.toSubfunctor.ι
   have hbase : universalOpen.toBase = objectProjection := by
     apply ObjectProperty.hom_ext
@@ -2150,9 +2150,9 @@ public theorem nonempty_finitePartGroupoid
   let translatedPair := translateFiniteOpenPair H G.objects.property G.arrows.property
     arrows arrowProjection.hom sourcePair hsourcePairBase
   let targetClassifier : arrows.obj ⟶ P.toFunctor :=
-    (finiteOpenSubspaceEquiv C S hS G.source arrows).1.symm translatedPair
+    (finiteOpenSubspaceEquiv C S hS G.source arrows).val.symm translatedPair
   have htargetPair :
-      (finiteOpenSubspaceEquiv C S hS G.source arrows).1 targetClassifier =
+      (finiteOpenSubspaceEquiv C S hS G.source arrows).val targetClassifier =
         translatedPair := Equiv.apply_symm_apply _ _
   have htargetRange : Subfunctor.range targetClassifier ≤ q.toSubfunctor := by
     apply finiteOpenSubspaceEquiv_containsSection G.source (identitySection G)
@@ -2808,7 +2808,7 @@ makes it the universal such subspace. -/
 @[stacks 04RU "clause (2), Z_univ is the universal finite open subspace of R ×_{s, U, g} U'"]
 public theorem finitePartGroupoidUniversalOpen_spec :
     (finiteOpenSubspaceEquiv C S hS G.source
-        (finitePartGroupoid G hs_sep ht_sep hs_lft ht_lft).objects).1
+        (finitePartGroupoid G hs_sep ht_sep hs_lft ht_lft).objects).val
       ((finitePartGroupoidObjectsEquiv G hs_sep ht_sep hs_lft ht_lft).hom ≫
         (finitePartWithSection C S hS G.source
           (finitePartGroupoidUnit G hs_sep ht_sep hs_lft ht_lft)

@@ -12,6 +12,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.OpenCoverAlgebraic
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsMono
 public import StacksFrontier.AlgebraicGeometry.Spaces.SchematicLocusRelative
 public import StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Monomorphisms of algebraic spaces

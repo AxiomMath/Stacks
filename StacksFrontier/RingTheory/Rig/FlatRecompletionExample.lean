@@ -192,7 +192,7 @@ private theorem flat_away_of_comap_eq_bot
     exact hr (Ideal.mem_bot.mp hrbot)
   let e : FractionRing A →+* T := IsLocalization.lift
     (M := nonZeroDivisors A) (S := FractionRing A) (P := T) (g := ψ)
-    (fun s => hunit s.1 (nonZeroDivisors.coe_ne_zero s))
+    (fun s => hunit s.val (nonZeroDivisors.coe_ne_zero s))
   have hAflat : RingHom.Flat (algebraMap A (FractionRing A)) := by
     rw [RingHom.flat_algebraMap_iff]
     exact IsLocalization.flat (p := nonZeroDivisors A) (S := FractionRing A)
@@ -655,8 +655,8 @@ public theorem exists_isNaivelyRigFlat_not_isNaivelyRigFlat_completedAwayMap :
     ((IsLocalization.Away.algebraMap_isUnit (S := Af) f).map (algebraMap Af C)).map π
   have hprime : ∀ q : Ideal B, q.IsPrime → φ a ∉ q → q.comap φ = ⊥ :=
     comap_eq_bot_of_ringKrullDim_eq_two φ a f hdim hfm hunit
-      ((IsAdicComplete.le_jacobson_bot (I.map φ))
-        (Ideal.mem_map_of_mem φ (Ideal.subset_span rfl)))
+      (Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson (I.map φ)
+        (Ideal.mem_map_of_mem φ (Ideal.subset_span rfl))))
   exact ⟨hClocnr, exists_restrictedPowerSeries_presentation I f, hprime,
     isNaivelyRigFlat_reduction a f hprime,
     not_isNaivelyRigFlat_completedAwayMap a f hunit hClocnr⟩

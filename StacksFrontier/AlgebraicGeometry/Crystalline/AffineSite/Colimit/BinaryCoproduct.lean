@@ -406,7 +406,7 @@ private noncomputable def envelopeLift
     (a : A ⟶ C) (ha : J.map a.toRingHom ≤ C.ideal) :
     E.object ⟶ C :=
   ((E.homEquiv C a).symm
-    ⟨IdealPair.Hom.ofRingHom a.toRingHom ha, IdealPair.Hom.ext_toRingHom _ _ rfl⟩).1
+    ⟨IdealPair.Hom.ofRingHom a.toRingHom ha, IdealPair.Hom.ext_toRingHom _ _ rfl⟩).val
 
 private lemma envelopeLift_comp_structureMap
     (A C : DividedPowerRing.{w}) (J : Ideal A)
@@ -415,7 +415,7 @@ private lemma envelopeLift_comp_structureMap
     (a : A ⟶ C) (ha : J.map a.toRingHom ≤ C.ideal) :
     (envelopeLift A C J hJ E a ha).comp E.structureMap = a :=
   ((E.homEquiv C a).symm
-    ⟨IdealPair.Hom.ofRingHom a.toRingHom ha, IdealPair.Hom.ext_toRingHom _ _ rfl⟩).2
+    ⟨IdealPair.Hom.ofRingHom a.toRingHom ha, IdealPair.Hom.ext_toRingHom _ _ rfl⟩).property
 
 /-- The augmentation ideal of `imagePushout X Y` lies in the kernel of `imagePushoutToTensor`. -/
 private lemma imagePushout_ideal_le_ker

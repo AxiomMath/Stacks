@@ -45,6 +45,9 @@ the unit of `f^* ⊣ f_*` to `T` gives the unit of `f_T^* ⊣ f_{T,*}`, up to th
 * [Stacks Project, Tag 070W](https://stacks.math.columbia.edu/tag/070W)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat
+attribute [local instance] Stacks.Adequate.BigSite.wEqualsLocallyBijective_addCommGrpCat_self
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -304,16 +307,20 @@ def zariskiOpenPushforwardIso :
   g.zariskiRingedSiteHom.pushforwardToposIsoGeneral
 
 /-- The direct image of modules along an open immersion `g` is full. -/
-instance full_zariskiOpenPushforward : (zariskiOpenHom g).pushforwardModules.Full :=
+theorem full_zariskiOpenPushforward : (zariskiOpenHom g).pushforwardModules.Full :=
   @Functor.Full.of_iso _ _ _ _ _ _
     (Scheme.Modules.restrictAdjunction g).fullyFaithfulROfIsIsoCounit.full
     (zariskiOpenPushforwardIso g).symm
 
+attribute [local instance] Stacks.Adequate.full_zariskiOpenPushforward
+
 /-- The direct image of modules along an open immersion `g` is faithful. -/
-instance faithful_zariskiOpenPushforward : (zariskiOpenHom g).pushforwardModules.Faithful :=
+theorem faithful_zariskiOpenPushforward : (zariskiOpenHom g).pushforwardModules.Faithful :=
   @Functor.Faithful.of_iso _ _ _ _ _ _
     (Scheme.Modules.restrictAdjunction g).fullyFaithfulROfIsIsoCounit.faithful
     (zariskiOpenPushforwardIso g).symm
+
+attribute [local instance] Stacks.Adequate.faithful_zariskiOpenPushforward
 
 /-- Restriction of `𝒪_S`-modules to the open subscheme `T`, read on the categories of modules of
 the two small Zariski ringed topoi. -/

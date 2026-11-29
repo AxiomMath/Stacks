@@ -267,9 +267,9 @@ private noncomputable def cocycleModulePresheaf (c : UnitCocycle X V) :
   apply Subtype.ext
   funext i
   change chartRes (inf_le_inf_right (V i) f.unop.le)
-      (cocycleScalarRes V i W.unop r * s.1 i) =
+      (cocycleScalarRes V i W.unop r * s.val i) =
     cocycleScalarRes V i Z.unop ((X.ringCatSheaf.obj.map f).hom r) *
-      chartRes (inf_le_inf_right (V i) f.unop.le) (s.1 i)
+      chartRes (inf_le_inf_right (V i) f.unop.le) (s.val i)
   rw [map_mul]
   congr 1
   change chartRes (inf_le_inf_right (V i) f.unop.le) (chartRes inf_le_left r) =
@@ -292,12 +292,12 @@ private noncomputable def cocycleSectionsLinearEquiv (c : UnitCocycle X V) (i : 
            map_add' := ?_
            map_smul' := ?_ }
   · intro s t
-    change chartRes (le_inf le_rfl hW) (s.1 i + t.1 i) = _
+    change chartRes (le_inf le_rfl hW) (s.val i + t.val i) = _
     exact map_add _ _ _
   · intro r s
     change cocycleSectionsSubmodule c W at s
-    change chartRes (le_inf le_rfl hW) (cocycleScalarRes V i W r * s.1 i) =
-      r * chartRes (le_inf le_rfl hW) (s.1 i)
+    change chartRes (le_inf le_rfl hW) (cocycleScalarRes V i W r * s.val i) =
+      r * chartRes (le_inf le_rfl hW) (s.val i)
     rw [map_mul]
     congr 1
     change chartRes (le_inf le_rfl hW) (chartRes inf_le_left r) = r
@@ -375,16 +375,16 @@ private noncomputable def cocycleStalkCocone (c : UnitCocycle X V) (i : ι) (x :
     pt := AddCommGrpCat.of (X.presheaf.stalk x)
     ι := {
       app W := AddCommGrpCat.ofHom {
-        toFun s := X.presheaf.germ (W.unop.1 ⊓ V i) x ⟨W.unop.2, hx⟩ (s.1 i)
+        toFun s := X.presheaf.germ (W.unop.val ⊓ V i) x ⟨W.unop.property, hx⟩ (s.val i)
         map_zero' := by
-          change X.presheaf.germ (W.unop.1 ⊓ V i) x _ 0 = 0
+          change X.presheaf.germ (W.unop.val ⊓ V i) x _ 0 = 0
           exact map_zero _
         map_add' _ _ := map_add _ _ _ }
       naturality W Z f := by
         apply AddCommGrpCat.hom_ext
         ext s
-        change X.presheaf.germ (Z.unop.1 ⊓ V i) x _
-            (X.presheaf.map (homOfLE (inf_le_inf_right (V i) f.unop.le)).op (s.1 i)) = _
+        change X.presheaf.germ (Z.unop.val ⊓ V i) x _
+            (X.presheaf.map (homOfLE (inf_le_inf_right (V i) f.unop.le)).op (s.val i)) = _
         exact X.presheaf.germ_res_apply _ _ _ _ } }
 
 /-- The projection of the stalk of the glued module to the stalk of the structure sheaf, read in
@@ -400,7 +400,7 @@ private lemma cocycleStalkProjection_germ (c : UnitCocycle X V) (i : ι) (x : X)
     (s : (cocycleModule c).val.obj (op W)) :
     cocycleStalkProjection c i x hx
         (TopCat.Presheaf.germ (cocycleModule c).val.presheaf W x hxW s) =
-      X.presheaf.germ (W ⊓ V i) x ⟨hxW, hx⟩ (s.1 i) :=
+      X.presheaf.germ (W ⊓ V i) x ⟨hxW, hx⟩ (s.val i) :=
   congrArg (fun q : (cocycleModule c).val.presheaf.obj (op W) ⟶
       AddCommGrpCat.of (X.presheaf.stalk x) => q.hom s)
     (CategoryTheory.Limits.colimit.ι_desc (cocycleStalkCocone c i x hx)
@@ -426,7 +426,7 @@ private noncomputable def cocycleStalkProjectionLinearMap (c : UnitCocycle X V) 
   change X.presheaf.germ (Z ⊓ V i) x _
       (X.presheaf.map (homOfLE (show Z ⊓ V i ≤ Z from inf_le_left)).op
         (X.presheaf.map (homOfLE hZW).op r) *
-          (show Γ(X, Z ⊓ V i) from s.1 i)) = _
+          (show Γ(X, Z ⊓ V i) from s.val i)) = _
   rw [cocycleStalkProjection_germ c i x hx Z hxZ s, map_mul,
     ← X.presheaf.germ_res_apply (homOfLE (show Z ⊓ V i ≤ Z from inf_le_left)) x
       (show x ∈ Z ⊓ V i from ⟨hxZ, hx⟩) _]
@@ -779,7 +779,7 @@ private abbrev ChartIndex : Type u := Option (ComplementPoint X U)
 complement. -/
 private noncomputable def chartOpen : ChartIndex X U → X.Opens
   | none => U
-  | some y => (pointChartOf X U hU h_noetherian h_dimension y.1 y.2).V
+  | some y => (pointChartOf X U hU h_noetherian h_dimension y.val y.property).V
 
 /-- The chart equations: `1` on `U`, and the isolating function on the chart of a point of the
 complement. -/
@@ -787,12 +787,12 @@ private noncomputable def chartEquation (i : ChartIndex X U) :
     Γ(X, chartOpen X U hU h_noetherian h_dimension i) :=
   match i with
   | none => 1
-  | some y => (pointChartOf X U hU h_noetherian h_dimension y.1 y.2).f
+  | some y => (pointChartOf X U hU h_noetherian h_dimension y.val y.property).f
 
 private lemma chartOpen_isOpenCover :
     TopologicalSpace.IsOpenCover (chartOpen X U hU h_noetherian h_dimension) := by
   apply TopologicalSpace.IsOpenCover.of_sets
-    (fun i => (chartOpen X U hU h_noetherian h_dimension i).2)
+    (fun i => (chartOpen X U hU h_noetherian h_dimension i).is_open')
   ext x
   simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
   by_cases hx : x ∈ U
@@ -815,13 +815,13 @@ private lemma chartOpen_inter_le (i j : ChartIndex X U) (hij : i ≠ j) :
       intro w hw
       by_contra hwU
       have hwC : w ∈ (U : Set X)ᶜ := by simpa using hwU
-      have hwy : w = y.1 := by
+      have hwy : w = y.val := by
         apply Set.mem_singleton_iff.mp
-        rw [← (pointChartOf X U hU h_noetherian h_dimension y.1 y.2).complement]
+        rw [← (pointChartOf X U hU h_noetherian h_dimension y.val y.property).complement]
         exact ⟨hw.1, hwC⟩
-      have hwz : w = z.1 := by
+      have hwz : w = z.val := by
         apply Set.mem_singleton_iff.mp
-        rw [← (pointChartOf X U hU h_noetherian h_dimension z.1 z.2).complement]
+        rw [← (pointChartOf X U hU h_noetherian h_dimension z.val z.property).complement]
         exact ⟨hw.2, hwC⟩
       exact hij (congrArg some (Subtype.ext (hwy.symm.trans hwz)))
 

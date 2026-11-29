@@ -170,8 +170,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `HasLimitsOfSize` search on presheaves over the big fppf site times out at the default
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimits_presheaf_etalePushoutAlgebraic :
@@ -184,8 +182,6 @@ local instance (priority := high) hasPullback_presheaf_etalePushoutAlgebraic
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `HasLimitsOfSize` search on sheaves over the big fppf site times out at the default
 /-- Limits of sheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimits_sheaf_etalePushoutAlgebraic :
@@ -198,8 +194,6 @@ local instance (priority := high) hasPullback_sheaf_etalePushoutAlgebraic
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `HasLimit` search in slices of sheaves over the big fppf site times out at the default
 /-- Pullbacks in slices of sheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_overSheaf_etalePushoutAlgebraic

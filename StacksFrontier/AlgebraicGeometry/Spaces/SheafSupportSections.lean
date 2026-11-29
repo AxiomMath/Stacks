@@ -200,13 +200,13 @@ theorem germ_eq_zero_iff
         (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{v})).ιColimitType (op N)
           (0 : F.obj.obj (op N.chart)) ↔
       (neighborhoodPoint B S hS X N).image ∈
-        (largestOpenZeroLocus B S hS X F N.chart σ).1 := by
+        (largestOpenZeroLocus B S hS X F N.chart σ).carrier := by
   have := isCofiltered_smallEtaleNeighborhood B S hS X hX p
   set D := SmallEtaleNeighborhood.sections (x := p)
     (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{v})
   have key (M : SmallEtale B S hS X) (f : M ⟶ N.chart) :
       F.obj.map f.op σ = F.obj.map f.op 0 ↔
-        ImageInOpen B S hS X (largestOpenZeroLocus B S hS X F N.chart σ).1 f := by
+        ImageInOpen B S hS X (largestOpenZeroLocus B S hS X F N.chart σ).carrier f := by
     rw [map_zero]
     exact largestOpenZeroLocus_restrict_iff B S hS X F N.chart σ M f
   refine (Functor.ιColimitType_eq_iff_of_isFiltered' (F := D) σ
@@ -215,7 +215,7 @@ theorem germ_eq_zero_iff
   · have hm := (key M.unop.chart f.unop.hom).mp hf (neighborhoodPoint B S hS X M.unop).image
     rwa [neighborhoodPoint_image_map] at hm
   · obtain ⟨M, f, hf⟩ := exists_neighborhood_imageInOpen B S hS X N _
-      (largestOpenZeroLocus B S hS X F N.chart σ).2 hp
+      (largestOpenZeroLocus B S hS X F N.chart σ).is_open' hp
     exact ⟨op M, f.op, (key M.chart f.hom).mpr hf⟩
 
 /-- A geometric stalk of an abelian sheaf vanishes exactly when every section on every small
@@ -226,7 +226,7 @@ theorem subsingleton_stalkSet_iff
     Subsingleton (stalkSet p (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{v})) ↔
       ∀ (N : SmallEtaleNeighborhood p) (σ : F.obj.obj (op N.chart)),
         (neighborhoodPoint B S hS X N).image ∈
-          (largestOpenZeroLocus B S hS X F N.chart σ).1 := by
+          (largestOpenZeroLocus B S hS X F N.chart σ).carrier := by
   have := isCofiltered_smallEtaleNeighborhood B S hS X hX p
   set D := SmallEtaleNeighborhood.sections (x := p)
     (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{v})
@@ -266,7 +266,7 @@ theorem supportOfSheaf_eq_iUnion_image_supportOfSection
   · rintro ⟨p, hp, hn⟩
     obtain ⟨N, σ, hσ⟩ : ∃ (N : SmallEtaleNeighborhood p) (σ : F.obj.obj (op N.chart)),
         (neighborhoodPoint B S hS X N).image ∉
-          (largestOpenZeroLocus B S hS X F N.chart σ).1 := by
+          (largestOpenZeroLocus B S hS X F N.chart σ).carrier := by
       by_contra! h
       exact hn ((subsingleton_stalkSet_iff B S hS X hX F p).mpr h)
     exact ⟨N.chart, σ, (neighborhoodPoint B S hS X N).image, hσ,
@@ -284,7 +284,7 @@ theorem supportOfSheaf_eq_iUnion_image_supportOfSection
       exact (pointsMap_class B S hS _ U.obj.hom r.val).symm
     · intro hn
       have hz := (subsingleton_stalkSet_iff B S hS X hX F p).mp hn N σ
-      change r.image ∈ (largestOpenZeroLocus B S hS X F U σ).1 at hz
+      change r.image ∈ (largestOpenZeroLocus B S hS X F U σ).carrier at hz
       exact hy (hr ▸ hz)
 
 /-! ### The support of a sheaf under a surjection -/

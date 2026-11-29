@@ -42,15 +42,13 @@ quotients whose fibres have Hilbert polynomial `P`.
 * [Stacks Project, Tag 0DPB](https://stacks.math.columbia.edu/tag/0DPB)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
--- The ambient-universe abelian structure of site modules cannot describe the `𝒪_{X_T}`-modules
--- here, whose sections live in the universe of the schemes; left in place it is selected ahead
--- of `SheafOfModules.instAbelian` and leaves the module universe of every subobject unsolved (as
--- in `StacksFrontier/AlgebraicGeometry/Quot/ProjectiveQuot/SiteBridge.lean`).
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
 
@@ -80,10 +78,11 @@ include E in
 /-- **Every quotient of finite presentation has support proper over the test scheme**: the
 support is closed (Stacks 07TZ) and `X_T ⟶ T` is proper. -/
 theorem isProperlySupportedOver_of_isFinitePresentationOnSite (T : Space.SchemesOver D.Y)
-    (G : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).1 (D.space T).2)
+    (G : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).obj
+        (D.space T).property)
     [G.IsFinitePresentationOnSite] : D.IsProperlySupportedOver T G := by
   have hcl := Space.isClosed_supportOfSheaf_of_isFiniteTypeOnSite B integerBase
-    B.contains_integerBase (D.space T).1 (D.space T).2 G
+    B.contains_integerBase (D.space T).obj (D.space T).property G
   exact ⟨hcl, Space.isProperOver_of_isProper B integerBase B.contains_integerBase _ _ _ _
     (isProper_projection E T) _ hcl⟩
 
@@ -148,13 +147,11 @@ def qcohQuotientEquiv :
   (quotientCorrespondence_isoReadingAdjunction (spaceIso E T)).subobjectEquiv
     (isQuasicoherentOnSite_baseChangeModule T) (Iso.refl _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search through the `Subobject` and `cokernel` API on sheaves of modules is deep
 /-- The correspondence `qcohQuotientEquiv` sends a submodule `K` of `F_T` to
 `readingSubobject E T K`. -/
 theorem qcohQuotientEquiv_apply_coe
     (K : {K : Subobject (D.baseChangeModule T) // (cokernel K.arrow).IsQuasicoherentOnSite}) :
-    (qcohQuotientEquiv E T K).1 = readingSubobject E T K.1 := by
+    (qcohQuotientEquiv E T K).val = readingSubobject E T K.val := by
   change kernelSubobject _ = kernelSubobject _
   congr 1
 
@@ -172,7 +169,7 @@ theorem mem_properlySupportedQuotients_iff (K : Subobject (D.baseChangeModule T)
     (isFinitePresentationOnSite_iff_isoReading (spaceIso E T) _ hK).trans
       ⟨fun h => SheafOfModules.IsFinitePresentation.of_iso h e.symm,
         fun h => SheafOfModules.IsFinitePresentation.of_iso h e⟩
-  have hfl : Space.IsFlatOver B integerBase B.contains_integerBase (D.space T).2
+  have hfl : Space.IsFlatOver B integerBase B.contains_integerBase (D.space T).property
         (D.projection T).hom (cokernel K.arrow) ↔
       AlgebraicGeometry.IsFlatOver
         (projectiveSpaceOver n ((𝒯).obj T.left) ↘ (𝒯).obj T.left).toLRSHom.toShHom
@@ -216,21 +213,23 @@ def qcohQuotientEquivRestrict (S : Set (Subobject (D.baseChangeModule T)))
     (hS' : ∀ K' ∈ S', SheafOfModules.IsQuasicoherent (cokernel K'.arrow))
     (h : ∀ K, (cokernel K.arrow).IsQuasicoherentOnSite →
       (K ∈ S ↔ readingSubobject E T K ∈ S')) : S ≃ S' where
-  toFun K := ⟨readingSubobject E T K.1, (h K.1 (hS _ K.2)).1 K.2⟩
-  invFun K' := ⟨((qcohQuotientEquiv E T).symm ⟨K'.1, hS' _ K'.2⟩).1, by
-    set K := (qcohQuotientEquiv E T).symm ⟨K'.1, hS' _ K'.2⟩
-    have hK : readingSubobject E T K.1 = K'.1 :=
+  toFun K := ⟨readingSubobject E T K.val, (h K.val (hS _ K.property)).1 K.property⟩
+  invFun K' := ⟨((qcohQuotientEquiv E T).symm ⟨K'.val, hS' _ K'.property⟩).val, by
+    set K := (qcohQuotientEquiv E T).symm ⟨K'.val, hS' _ K'.property⟩
+    have hK : readingSubobject E T K.val = K'.val :=
       (qcohQuotientEquiv_apply_coe E T K).symm.trans
         (congrArg Subtype.val ((qcohQuotientEquiv E T).apply_symm_apply _))
-    exact (h K.1 K.2).2 ((congrArg (· ∈ S') hK).mpr K'.2)⟩
+    exact (h K.val K.property).2 ((congrArg (· ∈ S') hK).mpr K'.property)⟩
   left_inv K := Subtype.ext (by
-    have h1 := congrArg Subtype.val ((qcohQuotientEquiv E T).symm_apply_apply ⟨K.1, hS _ K.2⟩)
-    have h2 : qcohQuotientEquiv E T ⟨K.1, hS _ K.2⟩ =
-        ⟨readingSubobject E T K.1, hS' _ ((h K.1 (hS _ K.2)).1 K.2)⟩ :=
+    have h1 :=
+      congrArg Subtype.val ((qcohQuotientEquiv E T).symm_apply_apply ⟨K.val, hS _ K.property⟩)
+    have h2 : qcohQuotientEquiv E T ⟨K.val, hS _ K.property⟩ =
+        ⟨readingSubobject E T K.val, hS' _ ((h K.val (hS _ K.property)).1 K.property)⟩ :=
       Subtype.ext (qcohQuotientEquiv_apply_coe E T _)
     rwa [h2] at h1)
   right_inv K' := Subtype.ext (by
-    have h1 := congrArg Subtype.val ((qcohQuotientEquiv E T).apply_symm_apply ⟨K'.1, hS' _ K'.2⟩)
+    have h1 :=
+      congrArg Subtype.val ((qcohQuotientEquiv E T).apply_symm_apply ⟨K'.val, hS' _ K'.property⟩)
     rwa [qcohQuotientEquiv_apply_coe] at h1)
 
 /-- **`Quot_{F/X/B}(T)` of Stacks 09TR is read on `ℙⁿ_T`**: its members correspond to the
@@ -247,7 +246,7 @@ def properlySupportedQuotientsEquiv :
 /-- The correspondence `properlySupportedQuotientsEquiv` sends a submodule `K` of `F_T` to
 `readingSubobject E T K`. -/
 theorem properlySupportedQuotientsEquiv_apply_coe (K : D.properlySupportedQuotients T) :
-    (properlySupportedQuotientsEquiv E T K).1 = readingSubobject E T K.1 :=
+    (properlySupportedQuotientsEquiv E T K).val = readingSubobject E T K.val :=
   rfl
 
 /-- **`Quot^P_{F/X/B}(T)` is read on `ℙⁿ_T`**: its members correspond to the quotients of the
@@ -267,7 +266,7 @@ def hilbertQuotientsEquiv (P : Polynomial ℚ) :
 /-- The correspondence `hilbertQuotientsEquiv` sends a submodule `K` of `F_T` to
 `readingSubobject E T K`. -/
 theorem hilbertQuotientsEquiv_apply_coe (P : Polynomial ℚ) (K : hilbertQuotients E P T) :
-    (hilbertQuotientsEquiv E T P K).1 = readingSubobject E T K.1 :=
+    (hilbertQuotientsEquiv E T P K).val = readingSubobject E T K.val :=
   rfl
 
 end TestScheme

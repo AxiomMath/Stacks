@@ -43,10 +43,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
 attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology

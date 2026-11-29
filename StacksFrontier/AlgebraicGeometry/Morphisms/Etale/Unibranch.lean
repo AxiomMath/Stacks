@@ -45,7 +45,7 @@ theorem etaleAt_of_unramifiedAt_of_specializes_genericPoint
     (hunramified : UnramifiedAt f x) :
     EtaleAt f x := by
   obtain ⟨U, hUaff, hxU, V, hVaff, hVU, hUnram⟩ := hunramified
-  have hx'U : x' ∈ U := (specializes_iff_forall_open.mp hxx') U U.2 hxU
+  have hx'U : x' ∈ U := (specializes_iff_forall_open.mp hxx') U U.is_open' hxU
   have hfxV : f x ∈ V := hVU hxU
   have hfx'V : f x' ∈ V := hVU hx'U
   let A := Γ(Y, V)

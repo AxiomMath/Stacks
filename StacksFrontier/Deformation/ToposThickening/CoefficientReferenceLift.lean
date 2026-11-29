@@ -33,8 +33,6 @@ Derived restriction and derived base change along the identity are the identity
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 universe d d₀ v' u u'
 
 namespace Deformation.ComplexLift

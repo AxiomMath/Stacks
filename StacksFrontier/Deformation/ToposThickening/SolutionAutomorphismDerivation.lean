@@ -52,7 +52,7 @@ are in the universe of the site the lift is trivial up to `ULift`.
 @[expose] public noncomputable section
 
 open CategoryTheory
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
@@ -125,7 +125,7 @@ end Generic
 
 namespace RingedToposExtensionProblem.CompatibleFirstOrderThickening
 
-variable {X : RingedTopos.{v, u, w}} {B : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

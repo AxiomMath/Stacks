@@ -382,13 +382,13 @@ variable {A R : Type u} [CommRing A] [CommRing R] (f : A →+* R) (J K : Ideal A
 
 /-- `J ⟶ f(J)`, the map `f` induces on an ideal. -/
 private def toMapIdeal (x : (J : Ideal A)) : (Ideal.map f J : Ideal R) :=
-  ⟨f (x : A), Ideal.mem_map_of_mem f x.2⟩
+  ⟨f (x : A), Ideal.mem_map_of_mem f x.property⟩
 
 /-- `J ⟶ f(J)` is surjective when `f` is bijective. -/
 private theorem surjective_toMapIdeal (hf : Function.Bijective f) :
     Function.Surjective (toMapIdeal f J) := fun z => by
   obtain ⟨a, ha⟩ := hf.2 (z : R)
-  exact ⟨⟨a, (mem_map_iff_of_bijective f hf J a).1 (ha ▸ z.2)⟩, Subtype.ext ha⟩
+  exact ⟨⟨a, (mem_map_iff_of_bijective f hf J a).1 (ha ▸ z.property)⟩, Subtype.ext ha⟩
 
 /-- **`J ⟶ f(J)/f(K)`**, the map `f` induces on graded pieces, read `A`-linearly: the scalars on
 the target are restricted along `f`. -/

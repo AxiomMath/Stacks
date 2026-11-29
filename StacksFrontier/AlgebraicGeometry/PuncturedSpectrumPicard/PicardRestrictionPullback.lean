@@ -105,7 +105,6 @@ open Stacks.Thickenings (IsFirstOrderThickening picardRestriction unitsToSubCoho
   unitsCohomologyPicardEquiv bijective_abelianEdgeMap_of_isClosedEmbedding sectionsCoyonedaIso
   idealAddSheafOnSub pushforwardUnitsSheaf)
 
-attribute [local implicit_reducible] TopCat.Sheaf
 
 /-- `Ext`-groups of abelian sheaves on a topological space are computed in the universe of the
 sections, because the category of abelian sheaves has enough injectives. This repeats the local

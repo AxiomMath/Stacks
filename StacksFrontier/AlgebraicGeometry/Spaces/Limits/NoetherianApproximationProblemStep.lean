@@ -110,13 +110,13 @@ variable {α : Type u} [Preorder α]
 /-- In a directed preorder, the elements above `a` form a directed preorder. -/
 instance isDirected_Ici [IsDirected α (· ≤ ·)] (a : α) : IsDirected (Set.Ici a) (· ≤ ·) :=
   ⟨fun b c => by
-    obtain ⟨d, hbd, hcd⟩ := directed_of (· ≤ ·) b.1 c.1
-    exact ⟨⟨d, b.2.trans hbd⟩, hbd, hcd⟩⟩
+    obtain ⟨d, hbd, hcd⟩ := directed_of (· ≤ ·) b.val c.val
+    exact ⟨⟨d, b.property.trans hbd⟩, hbd, hcd⟩⟩
 
 /-- The slice of the opposite of a preorder over `j`, indexed by the order dual of the elements
 above `j.unop`. -/
 noncomputable def iciDualToOver (j : αᵒᵖ) : (Set.Ici j.unop)ᵒᵈ ⥤ Over j where
-  obj b := Over.mk (homOfLE (OrderDual.ofDual b).2).op
+  obj b := Over.mk (homOfLE (OrderDual.ofDual b).property).op
   map {b c} h := Over.homMk (homOfLE (show ((OrderDual.ofDual c : Set.Ici j.unop) : α) ≤
     (OrderDual.ofDual b : Set.Ici j.unop) from leOfHom h)).op
     (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
@@ -130,7 +130,7 @@ instance [IsDirected α (· ≤ ·)] (j : αᵒᵖ) : (iciDualToOver j).Initial 
 
 /-- The opposite of the elements above `a`, mapped to the order dual. -/
 noncomputable def iciOpToDual (a : α) : (Set.Ici a)ᵒᵖ ⥤ αᵒᵈ where
-  obj k := OrderDual.toDual k.unop.1
+  obj k := OrderDual.toDual k.unop.val
   map {k l} h := homOfLE (show (l.unop : α) ≤ k.unop from leOfHom h.unop)
 
 /-- For a directed preorder `α`, the functor `iciOpToDual a` is initial. -/

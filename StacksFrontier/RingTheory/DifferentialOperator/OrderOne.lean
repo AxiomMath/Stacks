@@ -139,7 +139,7 @@ def sigmaDerivation (D : Diff1 R S N) : Derivation R S N :=
 
 /-- The derivation `σ_D` sends `g` to `D g - g · D 1`. -/
 @[simp] theorem sigmaDerivation_apply (D : Diff1 R S N) (g : S) :
-    sigmaDerivation D g = D.1 g - g • D.1 1 := by
+    sigmaDerivation D g = D.val g - g • D.val 1 := by
   simp [sigmaDerivation]
 
 /-- The forward `S`-linear map of the decomposition: `D ↦ (σ_D, D 1)`. -/
@@ -161,7 +161,7 @@ def derProdToDiff1 (p : Derivation R S N × N) : Diff1 R S N :=
 
 /-- The operator associated to `(σ, x)` sends `g` to `σ g + g · x`. -/
 @[simp] theorem derProdToDiff1_apply (p : Derivation R S N × N) (g : S) :
-    (derProdToDiff1 p).1 g = p.1 g + g • p.2 := by
+    (derProdToDiff1 p).val g = p.1 g + g • p.2 := by
   simp [derProdToDiff1]
 
 /-- The inverse `S`-linear map of the decomposition: `(σ, x) ↦ σ + λ_x`. -/
@@ -170,11 +170,11 @@ def derProdToDiff1Linear : (Derivation R S N × N) →ₗ[S] Diff1 R S N where
   map_add' p q := by
     ext g
     simp only [derProdToDiff1_apply, Submodule.coe_add, LinearMap.add_apply, Prod.fst_add,
-      Prod.snd_add, Derivation.add_apply, smul_add]; abel
+      Prod.snd_add, add_apply, smul_add]; abel
   map_smul' c p := by
     ext g
     simp only [derProdToDiff1_apply, SetLike.val_smul, LinearMap.smul_apply, Prod.smul_fst,
-      Prod.smul_snd, Derivation.smul_apply, RingHom.id_apply, smul_add, smul_smul, mul_comm]
+      Prod.smul_snd, smul_apply, RingHom.id_apply, smul_add, smul_smul, mul_comm]
 
 /-- The `S`-module isomorphism `Diff¹(S, N) ≃ₗ[S] Der_R(S, N) × N` given by `D ↦ (σ_D, D 1)`, where
 `σ_D g = D g - g · D 1`, with inverse `(σ, x) ↦ σ + λ_x`. -/
@@ -204,7 +204,7 @@ def diff1EquivDerProd : Diff1 R S N ≃ₗ[S] (Derivation R S N × N) :=
 
 /-- The forward map of the decomposition is `D ↦ (σ_D, D 1)`. -/
 @[simp] theorem diff1EquivDerProd_apply (D : Diff1 R S N) :
-    diff1EquivDerProd D = (sigmaDerivation D, D.1 1) := rfl
+    diff1EquivDerProd D = (sigmaDerivation D, D.val 1) := rfl
 
 /-- The inverse map of the decomposition is `(σ, x) ↦ σ + λ_x`. -/
 @[simp] theorem diff1EquivDerProd_symm_apply (p : Derivation R S N × N) :
@@ -224,7 +224,7 @@ def diff1Map {N' : Type*} [AddCommGroup N'] [Module S N'] [Module R N']
 /-- The operator `diff1Map f D` sends `g` to `f (D g)`. -/
 @[simp] theorem diff1Map_apply {N' : Type*} [AddCommGroup N'] [Module S N'] [Module R N']
     [IsScalarTower R S N'] (f : N →ₗ[S] N') (D : Diff1 R S N)
-    (g : S) : (diff1Map f D).1 g = f (D.1 g) := rfl
+    (g : S) : (diff1Map f D).val g = f (D.val g) := rfl
 
 /-- The derivation `σ_D` is compatible with postcomposition by an `S`-linear map. -/
 private theorem sigmaDerivation_diff1Map {N' : Type*} [AddCommGroup N'] [Module S N']
@@ -239,7 +239,7 @@ theorem diff1EquivDerProd_naturality {N' : Type*} [AddCommGroup N'] [Module S N'
     [Module R N'] [IsScalarTower R S N'] (f : N →ₗ[S] N')
     (D : Diff1 R S N) :
     diff1EquivDerProd (diff1Map f D)
-      = (f.compDer (sigmaDerivation D), f (D.1 1)) := by
+      = (f.compDer (sigmaDerivation D), f (D.val 1)) := by
   apply Prod.ext
   · exact Derivation.ext (sigmaDerivation_diff1Map f D)
   · simp [diff1Map]
@@ -275,13 +275,13 @@ theorem principalPartsEquiv_naturality {N' : Type*} [AddCommGroup N'] [Module S 
       LinearMap.coprod_inl, Derivation.coe_comp, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
       Derivation.coeFn_coe, Function.comp_apply, Derivation.liftKaehlerDifferential_comp_D,
       LinearMap.restrictScalars_comp, LinearMap.coe_inl, LinearMap.coprod_apply,
-      LinearMap.coe_smulRight, Module.End.one_apply, zero_smul, add_zero]
+      LinearMap.coe_smulRight, one_apply_eq_self, zero_smul, add_zero]
     exact sigmaDerivation_diff1Map f D x
   · simp only [principalPartsEquiv, LinearEquiv.trans_apply]
     simp only [LinearMap.coprodEquiv, LinearMap.ringLmapEquivSelf, LinearEquiv.symm_mk,
       LinearMap.coe_mk, AddHom.coe_mk, diff1EquivDerProd, LinearEquiv.coe_ofLinearMap,
       LinearEquiv.prodCongr_apply, KaehlerDifferential.linearMapEquivDerivation_symm_apply,
-      LinearEquiv.coe_mk, LinearMap.coprod_inr, LinearMap.coe_smulRight, Module.End.one_apply,
+      LinearEquiv.coe_mk, LinearMap.coprod_inr, LinearMap.coe_smulRight, one_apply_eq_self,
       one_smul, LinearMap.coe_comp, LinearMap.coe_inr, Function.comp_apply, LinearMap.coprod_apply,
       map_zero, zero_add]
     change (diff1Map f D).val 1 = f (D.val 1)
@@ -290,7 +290,7 @@ theorem principalPartsEquiv_naturality {N' : Type*} [AddCommGroup N'] [Module S 
 /-- The value of `principalPartsEquiv N D` at `(η, s)` is `σ̃_D η + s · D 1`, where
 `σ̃_D : Ω[S⁄R] → N` is the `S`-linear map induced by the derivation `σ_D`. -/
 theorem principalPartsEquiv_apply (D : Diff1 R S N) (η : Ω[S⁄R]) (s : S) :
-    principalPartsEquiv N D (η, s) = (sigmaDerivation D).liftKaehlerDifferential η + s • D.1 1 :=
+    principalPartsEquiv N D (η, s) = (sigmaDerivation D).liftKaehlerDifferential η + s • D.val 1 :=
   rfl
 
 /-- An `R`-linear map `E : S → N` is a differential operator of order at most `1` in the sense of

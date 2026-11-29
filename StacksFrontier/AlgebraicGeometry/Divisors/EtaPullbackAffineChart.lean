@@ -51,8 +51,7 @@ affine scheme which is bijective on global sections is an isomorphism.
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
+attribute [local instance_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 attribute [local instance] Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback
 

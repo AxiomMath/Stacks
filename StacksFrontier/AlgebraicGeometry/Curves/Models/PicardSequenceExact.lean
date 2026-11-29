@@ -360,12 +360,12 @@ theorem mem_supportSet_specialFiberComponentIdeal_iff
   · have h' : componentGenericPoint S Z ∈
         ((S.toRegularModelSituation.specialFiberComponentIdeal W).support : Set S.X) := h
     rw [S.toRegularModelSituation.coe_support_specialFiberComponentIdeal W] at h'
-    have hsub : S.specialFiberι.base '' (Z.1 : Set S.specialFiber) ⊆
-        S.specialFiberι.base '' (W.1 : Set S.specialFiber) := by
+    have hsub : S.specialFiberι.base '' (Z.val : Set S.specialFiber) ⊆
+        S.specialFiberι.base '' (W.val : Set S.specialFiber) := by
       rw [← S.toRegularModelSituation.closure_singleton_genericPoint_specialFiberComponent Z]
       exact closure_minimal (Set.singleton_subset_iff.mpr h')
         (S.toRegularModelSituation.isClosed_image_specialFiberComponent W)
-    exact Subtype.ext (Z.2.eq_of_subset W.2.1
+    exact Subtype.ext (Z.property.eq_of_subset W.property.1
       ((Set.image_subset_image_iff S.specialFiberι.isClosedEmbedding.injective).mp hsub))
   · rintro rfl
     change componentGenericPoint S Z ∈
@@ -548,7 +548,7 @@ private theorem exists_eq_specialFiberIdeal_pow_of_ideal_eq_span_chartHom
 containing the generic point.** -/
 private theorem ideal_ne_bot_of_isEffectiveCartierDivisor_of_genericPoint_mem {X : Scheme.{u}}
     [IsIntegral X] (E : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor E]
-    (V : X.affineOpens) (hV : genericPoint X ∈ V.1) : E.ideal V ≠ ⊥ := by
+    (V : X.affineOpens) (hV : genericPoint X ∈ V.val) : E.ideal V ≠ ⊥ := by
   intro hid
   refine AlgebraicGeometry.genericPoint_notMem_supportSet_of_isEffectiveCartierDivisor
     (D := E) inferInstance ?_

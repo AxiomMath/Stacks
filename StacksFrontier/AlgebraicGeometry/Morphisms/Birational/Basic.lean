@@ -11,12 +11,12 @@ A morphism of schemes is *birational* when it induces a bijection between the ge
 of the irreducible components of its source and those of its target, and an isomorphism on the
 local ring at each of those points of the source.
 
-Birationality of two *schemes*, rather than of a morphism, is the subject of
-`StacksFrontier.AlgebraicGeometry.Birational.IrreducibleDominantRat`, which defines it as Stacks
-does (Tag 0A20), by isomorphism in the category of irreducible schemes and dominant rational
-maps, and proves it equivalent to the library's `AlgebraicGeometry.Scheme.Birational` and
-`AlgebraicGeometry.Scheme.BirationalOver` (an isomorphism between dense open subschemes,
-compatible with the structure morphisms over a base).
+Birationality of two *schemes*, rather than of a morphism, is the library's
+`AlgebraicGeometry.Scheme.Birational` and `AlgebraicGeometry.Scheme.BirationalOver` (an
+isomorphism between dense open subschemes, compatible with the structure morphisms over a base).
+`StacksFrontier.AlgebraicGeometry.Birational.IrreducibleDominantRat` proves them equivalent to the
+definition of Stacks Tag 0A20, by isomorphism in the category of irreducible schemes and dominant
+rational maps.
 
 ## Main definitions
 

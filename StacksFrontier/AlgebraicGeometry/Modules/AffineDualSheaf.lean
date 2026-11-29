@@ -101,7 +101,7 @@ noncomputable def tensorSheafComparison (X : Scheme.{u}) (F G : X.Modules) :
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (G)) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
-          (forget₂ CommRingCat RingCat) (X.ringCatSheaf.2)⟩).obj (F)).obj (G)) :=
+          (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (F)).obj (G)) :=
   Iso.refl _
 
 /-- The tensor product of `𝒪_X`-modules over `X.presheaf` is functorial in both arguments. -/
@@ -109,10 +109,10 @@ noncomputable def tensorSheafificationIso (X : Scheme.{u}) {F F' G G' : X.Module
     (e : F ≅ F') (e' : G ≅ G') :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
-          (forget₂ CommRingCat RingCat) (X.ringCatSheaf.2)⟩).obj (F)).obj (G)) ≅
+          (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (F)).obj (G)) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
-          (forget₂ CommRingCat RingCat) (X.ringCatSheaf.2)⟩).obj (F')).obj (G')) :=
+          (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (F')).obj (G')) :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor _).mapIso e).app G) ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor _).obj F').mapIso e'
 

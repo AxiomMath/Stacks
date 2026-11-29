@@ -69,8 +69,8 @@ theorem subsingleton_unit_hom_of_isZero_sections {X : Scheme.{u}} (M : X.Modules
   have hs : Subsingleton ((Stacks.Cohomology.sectionsFunctor X ⊤).obj M) :=
     ModuleCat.subsingleton_of_isZero h
   refine ⟨fun φ ψ => M.unitHomEquiv.injective (Subtype.ext (funext fun U => ?_))⟩
-  rw [← (M.unitHomEquiv φ).2 (homOfLE (le_top : U.unop ≤ ⊤)).op,
-    ← (M.unitHomEquiv ψ).2 (homOfLE (le_top : U.unop ≤ ⊤)).op]
+  rw [← (M.unitHomEquiv φ).property (homOfLE (le_top : U.unop ≤ ⊤)).op,
+    ← (M.unitHomEquiv ψ).property (homOfLE (le_top : U.unop ≤ ⊤)).op]
   exact congrArg _ (@Subsingleton.elim _ hs _ _)
 
 end AlgebraicGeometry.Scheme.Modules

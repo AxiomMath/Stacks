@@ -128,11 +128,11 @@ private noncomputable def componentIndexEquiv
 private def nondegSummand (K : SimplicialObject (FormalCoproduct.{w} C)) (n : ℕ) :
     FormalCoproduct.{w} C :=
   ⟨(componentIndexSSet K).nonDegenerate n,
-    fun i => (K.obj (op (SimplexCategory.mk n))).obj i.1⟩
+    fun i => (K.obj (op (SimplexCategory.mk n))).obj i.val⟩
 
 private def nondegInclusion (K : SimplicialObject (FormalCoproduct.{w} C)) (n : ℕ) :
     nondegSummand K n ⟶ K.obj (op (SimplexCategory.mk n)) :=
-  ⟨fun i => i.1, fun _ => 𝟙 _⟩
+  ⟨fun i => i.val, fun _ => 𝟙 _⟩
 
 private def splittingDecompositionCofan {X : SimplicialObject (FormalCoproduct.{w} C)}
     (s : X.Splitting) (Δ : SimplexCategoryᵒᵖ) :
@@ -238,12 +238,12 @@ private lemma truncated_epi_hom_surjective {r : ℕ}
       (fun x => if x < j then 0 else 1), by
         intro x y hxy
         by_cases hx : x < j <;> by_cases hy : y < j <;> simp [hx, hy]
-        all_goals omega⟩
+        omega⟩
     let h : b.obj ⟶ SimplexCategory.mk 1 := SimplexCategory.Hom.mk ⟨
       (fun x => if x ≤ j then 0 else 1), by
         intro x y hxy
         by_cases hx : x ≤ j <;> by_cases hy : y ≤ j <;> simp [hx, hy]
-        all_goals omega⟩
+        omega⟩
     let c : SimplexCategory.Truncated r := ⟨SimplexCategory.mk 1, hr⟩
     let g' : b ⟶ c := ObjectProperty.homMk g
     let h' : b ⟶ c := ObjectProperty.homMk h
@@ -362,13 +362,13 @@ private noncomputable def truncatedNondegSummand {r : ℕ}
     FormalCoproduct.{w} C where
   I := (truncatedComponentIndexExtension K).nonDegenerate n
   obj x := (K.obj (op (⟨SimplexCategory.mk n, hn⟩ : SimplexCategory.Truncated r))).obj
-    ((truncatedComponentIndexEquiv K n hn).symm x.1)
+    ((truncatedComponentIndexEquiv K n hn).symm x.val)
 
 private noncomputable def truncatedNondegInclusion {r : ℕ}
     (K : SimplicialObject.Truncated (FormalCoproduct.{w} C) r) (n : ℕ) (hn : n ≤ r) :
     truncatedNondegSummand K n hn ⟶
       K.obj (op (⟨SimplexCategory.mk n, hn⟩ : SimplexCategory.Truncated r)) :=
-  ⟨fun x => (truncatedComponentIndexEquiv K n hn).symm x.1, fun _ => 𝟙 _⟩
+  ⟨fun x => (truncatedComponentIndexEquiv K n hn).symm x.val, fun _ => 𝟙 _⟩
 
 private noncomputable def truncatedComponentDecompositionEquiv {r : ℕ}
     (K : SimplicialObject.Truncated (FormalCoproduct.{w} C) r) (n : ℕ) (_hn : n ≤ r) :
@@ -383,13 +383,13 @@ private lemma truncatedComponentDecompositionEquiv_apply {r : ℕ}
     (A : SimplicialObject.Splitting.IndexSet (op (SimplexCategory.mk n)))
     (x : (truncatedComponentIndexExtension K).nonDegenerate A.1.unop.len) :
     truncatedComponentDecompositionEquiv K n hn ⟨A, x⟩ =
-      (truncatedComponentIndexExtension K).map A.e.op x.1 := by
+      (truncatedComponentIndexExtension K).map A.e.op x.val := by
   classical
   unfold truncatedComponentDecompositionEquiv
   dsimp only [Equiv.ofBijective]
   let J := truncatedComponentIndexExtension K
   change (J.splitting.cofan (op (SimplexCategory.mk n))).inj A x = _
-  change (J.map A.e.op) x.1 = (J.map A.e.op) x.1
+  change (J.map A.e.op) x.val = (J.map A.e.op) x.val
   rfl
 
 private noncomputable def truncatedDecompositionIndexEquiv {r : ℕ}
@@ -405,7 +405,7 @@ private lemma truncatedDecompositionIndexEquiv_apply {r : ℕ}
     (x : (truncatedComponentIndexExtension K).nonDegenerate A.1.unop.len) :
     truncatedDecompositionIndexEquiv K n hn ⟨A, x⟩ =
       (truncatedComponentIndexEquiv K n hn).symm
-        ((truncatedComponentIndexExtension K).map A.e.op x.1) := by
+        ((truncatedComponentIndexExtension K).map A.e.op x.val) := by
   simp [truncatedDecompositionIndexEquiv, Equiv.trans_apply,
     truncatedComponentDecompositionEquiv_apply]
 
@@ -755,7 +755,7 @@ private lemma extensionLowIndexEquiv_apply {r : ℕ}
     (SimplicialObject.Splitting.IndexSet.mk A.arrow) x]
   apply (truncatedComponentIndexEquiv K a.obj.len a.property).injective
   rw [Equiv.apply_symm_apply]
-  let i := (truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.1
+  let i := (truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.val
   have hn := truncatedComponentIndexEquiv_naturality K A.vertex.property a.property
     (ObjectProperty.homMk A.arrow : a ⟶ A.vertex).op i
   simp only [i, Equiv.apply_symm_apply] at hn
@@ -778,11 +778,11 @@ private noncomputable def truncatedExtensionData {r : ℕ}
         have : Epi (ObjectProperty.homMk A.arrow : a ⟶ A.vertex) :=
           truncatedHomMkEpi A.arrow
         have hx := h (ObjectProperty.homMk A.arrow : a ⟶ A.vertex)
-          ((truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.1)
+          ((truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.val)
         rwa [show (extensionLowHom K a).φ (⟨⟨A⟩, x⟩ :
             (extensionObject (truncatedSummands K) a.obj).I) =
             𝟙 _ ≫ (K.map (ObjectProperty.homMk A.arrow : a ⟶ A.vertex).op).φ
-              ((truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.1)
+              ((truncatedComponentIndexEquiv K A.vertex.obj.len A.vertex.property).symm x.val)
           from rfl, Category.id_comp]
     exact asIso (extensionLowHom K a)
   fac a A := extensionInclusion_desc _ _ _
@@ -810,8 +810,8 @@ private noncomputable def splittingOfIsIsoComponents
   let e := eDown.trans (componentIndexEquiv K Δ)
   let componentIso : ∀ p : c.pt.I, c.pt.obj p ≅ (K.obj Δ).obj (e p) := fun p =>
     isoOfIsIso
-      ((K.map (SimplicialObject.Splitting.IndexSet.e p.1.down).op).φ p.2.1)
-      (h (SimplicialObject.Splitting.IndexSet.e p.1.down) p.2.1)
+      ((K.map (SimplicialObject.Splitting.IndexSet.e p.1.down).op).φ p.2.val)
+      (h (SimplicialObject.Splitting.IndexSet.e p.1.down) p.2.val)
   let β : c.pt ≅ K.obj Δ := FormalCoproduct.isoOfComponents e componentIso
   let α : c.pt ⟶ K.obj Δ := β.hom
   let q := FormalCoproduct.coproductIsoCofanPt

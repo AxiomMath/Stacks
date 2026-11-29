@@ -20,7 +20,7 @@ when `X` is moreover locally Noetherian it is a spectral and a Jacobson topologi
 
 ## Main results
 
-* `AlgebraicGeometry.Space.stacksSober_properGeneralizations` is the sobriety half of
+* `AlgebraicGeometry.Space.t0Space_and_quasiSober_properGeneralizations` is the sobriety half of
   **Stacks 0ED2**.
 * `AlgebraicGeometry.Space.spectralSpace_properGeneralizations` is the spectral half of
   **Stacks 0ED2**.
@@ -221,13 +221,13 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 algebraic space over `S` form a sober topological space, sobriety being that of Stacks 004X:
 every irreducible closed subset has a unique generic point. -/
 @[stacks 0ED2 "sobriety"]
-theorem stacksSober_properGeneralizations (hX : IsAlgebraicSpace B S hS X)
+theorem t0Space_and_quasiSober_properGeneralizations (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (x : points B S hS X) :
-    StacksSober {x' : points B S hS X // x' ⤳ x ∧ x' ≠ x} :=
+    T0Space {x' : points B S hS X // x' ⤳ x ∧ x' ≠ x} ∧
+      QuasiSober {x' : points B S hS X // x' ⤳ x ∧ x' ≠ x} :=
   have _ : T0Space (points B S hS X) := t0Space_points_of_isDecentSpace B S hS hX hdec
   have _ : QuasiSober (points B S hS X) := quasiSober_points_of_isDecentSpace B S hS hX hdec
-  stacksSober_iff_t0_and_quasiSober.mpr
-    ⟨Subtype.t0Space, quasiSober_properGeneralizations x⟩
+  ⟨Subtype.t0Space, quasiSober_properGeneralizations x⟩
 
 /-- **Stacks 0ED2, spectrality.** The proper generalizations of a point `x` of a decent
 locally Noetherian algebraic space over `S` form a spectral topological space. -/
@@ -300,9 +300,9 @@ theorem jacobsonSpace_properGeneralizations (hX : IsAlgebraicSpace B S hS X)
     · exact Set.mem_singleton_iff.mpr hwy
     · exact absurd ⟨w, hw, hwy⟩ hcon
   have hyz : (y : points B S hS X) ⤳ (z : points B S hS X) :=
-    (specializes_iff_mem_closure.mpr hzy).map continuous_subtype_val
+    (specializes_iff_mem_closure.mpr hzy).map continuous_subtypeVal
   -- Lift the chain `y ⤳ z ⤳ x` to the chart twice, by Stacks 03K2.
-  obtain ⟨pz, hpzp, hpzmap⟩ := exists_specializes_pointsMap_eq_of_isEtale B S hS hX z.2.1
+  obtain ⟨pz, hpzp, hpzmap⟩ := exists_specializes_pointsMap_eq_of_isEtale B S hS hX z.property.1
     (fun V hV ψ hψ ↦ (hγ (z : points B S hS X) V hV ψ hψ).1) U φ hφ p hp
   obtain ⟨py, hpypz, hpymap⟩ := exists_specializes_pointsMap_eq_of_isEtale B S hS hX hyz
     (fun V hV ψ hψ ↦ (hγ (y : points B S hS X) V hV ψ hψ).1) U φ hφ pz hpzmap
@@ -331,7 +331,7 @@ theorem jacobsonSpace_properGeneralizations (hX : IsAlgebraicSpace B S hS X)
     ((hvalue py).trans hpymap) ((hvalue p).trans hp) y rfl hyLC (hfibre _) (hfibre _)
   · exact hzne (Subtype.ext (by
       rw [← hpzmap, ← (schemePointsHomeomorph B S hS U).injective h, hpymap]))
-  · exact z.2.2 (by rw [← hpzmap, (schemePointsHomeomorph B S hS U).injective h, hp])
+  · exact z.property.2 (by rw [← hpzmap, (schemePointsHomeomorph B S hS U).injective h, hp])
 
 end AlgebraicGeometry.Space
 

@@ -61,10 +61,10 @@ def finiteGModuleCommGrpMap {M M' : (ContinuousGAddCommGrp.isFinite.{u', w} G).F
 /-- The counit `finiteGModuleCommGrpCounit` is natural. -/
 theorem finiteGModuleCommGrpCounit_map
     {M M' : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory} (f : M ⟶ M')
-    (t : (finiteGSetForget.{w, w} G).obj (finiteGModuleCommGrp G M).X) :
-    (finiteGSetForget.{w, w} G).map (finiteGModuleCommGrpCounit M')
-        ((finiteGSetForget.{w, w} G).map (finiteGModuleCommGrpMap f).hom.hom.hom t) =
-      f.hom.hom.hom.hom.hom ((finiteGSetForget.{w, w} G).map (finiteGModuleCommGrpCounit M) t) :=
+    (t : (finiteGSetForget.{w} G).obj (finiteGModuleCommGrp G M).X) :
+    (finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit M')
+        ((finiteGSetForget.{w} G).map (finiteGModuleCommGrpMap f).hom.hom.hom t) =
+      f.hom.hom.hom.hom.hom ((finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit M) t) :=
   congrArg (fun k : (commGrpContinuousGSetEquivalence.{u', w} (G := G)).functor.obj
         ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M.obj) ⟶ M'.obj =>
       (AlgebraicGeometry.ContinuousGSet.forget G).map
@@ -78,10 +78,10 @@ counit. -/
 theorem finiteGSetHom_ext_of_counit
     {X : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory}
     {φ ψ : X ⟶ (finiteGModuleCommGrp G L).X}
-    (h : ∀ w, (finiteGSetForget.{w, w} G).map (finiteGModuleCommGrpCounit L)
-        ((finiteGSetForget.{w, w} G).map φ w) =
-      (finiteGSetForget.{w, w} G).map (finiteGModuleCommGrpCounit L)
-        ((finiteGSetForget.{w, w} G).map ψ w)) : φ = ψ := by
+    (h : ∀ w, (finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit L)
+        ((finiteGSetForget.{w} G).map φ w) =
+      (finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit L)
+        ((finiteGSetForget.{w} G).map ψ w)) : φ = ψ := by
   iterate 3 apply ObjectProperty.hom_ext
   ext w
   exact (finiteGModuleCommGrpCounit_bijective L).1 (h w)
@@ -104,10 +104,10 @@ theorem whiskerRight_finiteGModulePairing (f : M' ⟶ M)
     finiteGModuleCommGrpCounit_finiteGModulePairing]
   refine Eq.trans ?_ (hPP' _ _).symm
   rw [← types_comp_apply
-      ((finiteGSetForget.{w, w} G).map _) ((finiteGSetForget.{w, w} G).map (fst _ _)),
+      ((finiteGSetForget.{w} G).map _) ((finiteGSetForget.{w} G).map (fst _ _)),
     ← Functor.map_comp, whiskerRight_fst, Functor.map_comp, types_comp_apply,
-    finiteGModuleCommGrpCounit_map, ← types_comp_apply ((finiteGSetForget.{w, w} G).map _)
-      ((finiteGSetForget.{w, w} G).map (snd _ _)), ← Functor.map_comp, whiskerRight_snd]
+    finiteGModuleCommGrpCounit_map, ← types_comp_apply ((finiteGSetForget.{w} G).map _)
+      ((finiteGSetForget.{w} G).map (snd _ _)), ← Functor.map_comp, whiskerRight_snd]
 
 /-- **The pairing of group objects is natural in the second module.** -/
 theorem whiskerLeft_finiteGModulePairing (f : N' ⟶ N)
@@ -127,10 +127,10 @@ theorem whiskerLeft_finiteGModulePairing (f : N' ⟶ N)
     finiteGModuleCommGrpCounit_finiteGModulePairing]
   refine Eq.trans ?_ (hPP' _ _).symm
   rw [← types_comp_apply
-      ((finiteGSetForget.{w, w} G).map _) ((finiteGSetForget.{w, w} G).map (snd _ _)),
+      ((finiteGSetForget.{w} G).map _) ((finiteGSetForget.{w} G).map (snd _ _)),
     ← Functor.map_comp, whiskerLeft_snd, Functor.map_comp, types_comp_apply,
-    finiteGModuleCommGrpCounit_map, ← types_comp_apply ((finiteGSetForget.{w, w} G).map _)
-      ((finiteGSetForget.{w, w} G).map (fst _ _)), ← Functor.map_comp, whiskerLeft_fst]
+    finiteGModuleCommGrpCounit_map, ← types_comp_apply ((finiteGSetForget.{w} G).map _)
+      ((finiteGSetForget.{w} G).map (fst _ _)), ← Functor.map_comp, whiskerLeft_fst]
 
 /-- **The pairing of group objects is natural in the target module.** -/
 theorem finiteGModulePairing_comp_map (f : L ⟶ L')

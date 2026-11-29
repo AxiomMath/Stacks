@@ -134,8 +134,6 @@ section
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 private lemma compositumFrobenius_zmod
     {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p] [Algebra (ZMod p) k] :
     compositumFrobenius (ZMod p) k p = (frobenius k p).fieldRange := by
@@ -158,7 +156,7 @@ private theorem compositumFrobenius_eq_intermediateField
       (((algebraMap (↥S) K).range : Set K) ∪ {a : K | ∃ b : K, a = b ^ p}) ≤ _
     apply Subfield.closure_le.mpr
     rintro z (⟨s, rfl⟩ | ⟨b, rfl⟩)
-    · exact s.2
+    · exact s.property
     · exact hpow ⟨b, by simp [frobenius_def]⟩
   · exact fun z hz => Subfield.subset_closure (Or.inl ⟨⟨z, hz⟩, rfl⟩)
 
@@ -170,9 +168,9 @@ private theorem coefficients_eq_zero_of_linearIndependent
     (c : Fin n → S)
     (hc : ∑ j : Fin n, algebraMap S K (c j) * m j = 0) : c = 0 := by
   have hsum : ∑ j : Fin n,
-      ((⟨algebraMap S K (c j), hST (c j).2⟩ : T) : K) • m j = 0 := by
+      ((⟨algebraMap S K (c j), hST (c j).property⟩ : T) : K) • m j = 0 := by
     simpa using hc
-  have hzero : ∀ j, (⟨algebraMap S K (c j), hST (c j).2⟩ : T) = 0 :=
+  have hzero : ∀ j, (⟨algebraMap S K (c j), hST (c j).property⟩ : T) = 0 :=
     (Fintype.linearIndependent_iff.mp hli) _ hsum
   funext j
   apply (algebraMap S K).injective
@@ -204,7 +202,7 @@ private theorem exists_intermediateField_frobenius_bot
     ∃ G : A → IntermediateField ↥((frobenius K p).fieldRange) K,
       (∀ a, (G a).toSubfield = (Kα a).toSubfield) ∧ (⨅ a, G a) = ⊥ ∧
         ∀ a b, ∃ c, G c ≤ G a ⊓ G b := by
-  refine ⟨fun a => (Kα a).toSubfield.toIntermediateField (fun x => hpow a x.2),
+  refine ⟨fun a => (Kα a).toSubfield.toIntermediateField (fun x => hpow a x.property),
     fun a => rfl, ?_, fun a b => ?_⟩
   · apply IntermediateField.toSubfield_injective
     rw [IntermediateField.iInf_toSubfield, IntermediateField.bot_toSubfield]
@@ -215,17 +213,17 @@ private theorem exists_intermediateField_frobenius_bot
     · intro hz
       exact ⟨⟨z, hz⟩, rfl⟩
     · rintro ⟨x, rfl⟩
-      exact x.2
+      exact x.property
   · obtain ⟨c, hc⟩ := hdir a b
     exact ⟨c, fun z hz => ⟨(hc hz).1, (hc hz).2⟩⟩
 
 /-- Extend a bounded exponent along an embedding of index types by zero. -/
 private noncomputable def embDomainExp {I J : Type*} {p : ℕ} (hp : 0 < p) (emb : I ↪ J)
     (e : _root_.BoundedExp I p) : _root_.BoundedExp J p :=
-  ⟨Finsupp.embDomain emb e.1, fun j => by
+  ⟨Finsupp.embDomain emb e.val, fun j => by
     rw [Finsupp.embDomain_apply]
     split
-    · exact e.2 _
+    · exact e.property _
     · exact hp⟩
 
 private theorem embDomainExp_injective {I J : Type*} {p : ℕ} (hp : 0 < p) (emb : I ↪ J) :
@@ -252,7 +250,7 @@ private theorem differential_intersection
   let : Algebra F K := inferInstance
   obtain ⟨G, hGeq, hinfG, hdirG⟩ := exists_intermediateField_frobenius_bot Kα hpow hiInf hdir
   obtain ⟨S, hPB⟩ := _root_.exists_pBasis (k := ZMod p) (K := K) p
-  let x : S → K := fun i => i.1
+  let x : S → K := fun i => i.val
   let d : S → KaehlerDifferential (ZMod p) K :=
     fun i => KaehlerDifferential.D (ZMod p) K (x i)
   let b : Module.Basis S K (KaehlerDifferential (ZMod p) K) := differentialBasis x hPB
@@ -266,7 +264,7 @@ private theorem differential_intersection
       exact hηne (by simp [heta0])
     let I : Type _ := ↥(coeff.support : Set S)
     let : Fintype I := Finset.fintypeCoeSort coeff.support
-    let xI : I → K := fun i => x i.1
+    let xI : I → K := fun i => x i.val
     have hrepr : Finsupp.linearCombination K d coeff = η := by
       have hd : d = b := by
         funext i
@@ -283,7 +281,7 @@ private theorem differential_intersection
     have hFle : (frobenius K p).fieldRange ≤ _root_.compositumFrobenius (ZMod p) K p :=
       compositumFrobenius_zmod.ge
     let E := _root_.BoundedExp I p
-    let expAsFun : E → (I → Fin p) := fun e i => ⟨e.1 i, e.2 i⟩
+    let expAsFun : E → (I → Fin p) := fun e i => ⟨e.val i, e.property i⟩
     have hexpAsFun : Function.Injective expAsFun := by
       intro e e' he
       apply Subtype.ext
@@ -318,17 +316,17 @@ private theorem differential_intersection
           rw [hmap] at hh
           simpa [d, x, Finsupp.linearCombination_apply, Finsupp.sum,
             KaehlerDifferential.map_D] using hh
-        have hsumI : (∑ i : I, coeff i.1 •
+        have hsumI : (∑ i : I, coeff i.val •
             KaehlerDifferential.D (Kα a) K (xI i)) = 0 := by
           have hs : (∑ i ∈ coeff.support, coeff i •
               KaehlerDifferential.D (Kα a) K (x i)) = 0 := by
             simpa [Finsupp.linearCombination_apply, Finsupp.sum] using hcombMap
-          change (∑ i : I, coeff i.1 •
-            KaehlerDifferential.D (Kα a) K (x i.1)) = 0
+          change (∑ i : I, coeff i.val •
+            KaehlerDifferential.D (Kα a) K (x i.val)) = 0
           exact (Finset.sum_coe_sort coeff.support
             (fun i => coeff i • KaehlerDifferential.D (Kα a) K (x i))).trans hs
-        have hz : ∀ i : I, coeff i.1 = 0 :=
-          (Fintype.linearIndependent_iff.mp hli) (fun i => coeff i.1) hsumI
+        have hz : ∀ i : I, coeff i.val = 0 :=
+          (Fintype.linearIndependent_iff.mp hli) (fun i => coeff i.val) hsumI
         apply hcoeffne
         ext i
         by_cases hi : i ∈ coeff.support
@@ -353,7 +351,7 @@ private theorem differential_intersection
       · intro j
         change (g (e j) : K) ∈ (G a).toSubfield
         rw [hGeq, ← hcomp]
-        exact (g (e j)).2
+        exact (g (e j)).property
       · rw [← e.apply_symm_apply j₀]
         exact congrFun hz (e.symm j₀)
     obtain ⟨q, ⟨hqker, hqcoord⟩, hqne⟩ := (_root_.intersection_subfields_07P3 G hinfG hdirG n
@@ -532,7 +530,7 @@ private theorem finite_compositum_intersection
     obtain ⟨c, hc⟩ := affine_solution_over_intersection G hinf hdir φ hker x hsol
     change x ∈ E
     rw [← hc, ← heq]
-    exact (∑ i : Fin n, c i • b i).2
+    exact (∑ i : Fin n, c i • b i).property
 
 universe u v w
 
@@ -566,7 +564,7 @@ private theorem finiteDimensional_frobeniusFieldRange
         exact frobenius_def p a |>.symm }
   have hf : Function.Surjective f := by
     intro a
-    obtain ⟨b, hb⟩ := a.2
+    obtain ⟨b, hb⟩ := a.property
     exact ⟨b, Subtype.ext hb⟩
   exact Module.Finite.of_surjective f hf
 
@@ -591,7 +589,7 @@ private theorem frobenius_fieldRange_iInf_of_nonempty
   let S := (frobenius L p).fieldRange
   have hr : ∀ x : F, algebraMap F L x ∈ S := by
     intro x
-    obtain ⟨a, ha⟩ : (x : K) ∈ (frobenius K p).fieldRange := x.2
+    obtain ⟨a, ha⟩ : (x : K) ∈ (frobenius K p).fieldRange := x.property
     have h : algebraMap F L x = (algebraMap K L a) ^ p := by
       have hx : (x : K) = a ^ p := by simpa [frobenius_def] using ha.symm
       rw [← map_pow, ← hx]
@@ -932,7 +930,7 @@ private lemma finite_field_of_pbasis_complement
     | add a b _ _ ha hb => exact T.add_mem ha hb
     | smul c a _ ha =>
       change (c : k) * a ∈ T
-      exact T.mul_mem (T.algebraMap_mem ⟨c, hbase c.2⟩) ha
+      exact T.mul_mem (T.algebraMap_mem ⟨c, hbase c.property⟩) ha
   have hint : ∀ a ∈ x '' (J : Set I), IsIntegral S a := by
     intro a _
     apply IsIntegral.of_pow (n := p) (Nat.Prime.pos Fact.out)

@@ -38,6 +38,14 @@ adjoint identified with the exact direct image through `rightDerivedIsoOfFactors
 * [Stacks Project, Tag 0DIM](https://stacks.math.columbia.edu/tag/0DIM)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
+attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -46,9 +54,6 @@ open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -66,7 +71,8 @@ abbrev stageToposDerivedPushforward (n : ℕ) :
     derivedCategoryAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n ⥤
       D.limitDerivedCategory :=
   haveI : IsGrothendieckAbelian.{u} (D.toposModules (D.stage n)) :=
-    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage n).2
+    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage
+        n).property
   Stacks.Cohomology.DerivedPushforward.derivedPushforward.{u, u, u, u + 1, u, u + 1}
     (smallEtaleRingedToposHom D.B (limitBase D.system) D.containsLimitBase
       (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
@@ -75,7 +81,8 @@ abbrev stageToposDerivedPushforward (n : ℕ) :
 def stageToposDerivedAdjunction (n : ℕ) :
     D.stageDerivedPullback n ⊣ D.stageToposDerivedPushforward n :=
   haveI : IsGrothendieckAbelian.{u} (D.toposModules (D.stage n)) :=
-    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage n).2
+    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage
+        n).property
   Stacks.Cohomology.DerivedPullbackOfToposHom.derivedAdjunction
     (smallEtaleRingedToposHom D.B (limitBase D.system) D.containsLimitBase
       (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))
@@ -93,7 +100,8 @@ def stageToposUnit (n : ℕ) :
   letI := HasDerivedCategory.standard (D.toposModules (D.stage n))
   letI := HasDerivedCategory.standard (D.toposModules D.X.left)
   haveI : IsGrothendieckAbelian.{u} (D.toposModules (D.stage n)) :=
-    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage n).2
+    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage
+        n).property
   (Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy
     (smallEtaleRingedToposHom D.B (limitBase D.system) D.containsLimitBase
       (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt
@@ -108,7 +116,8 @@ instance isRightDerivedFunctor_stageToposUnit (n : ℕ) :
   let := HasDerivedCategory.standard (D.toposModules (D.stage n))
   let := HasDerivedCategory.standard (D.toposModules D.X.left)
   have : IsGrothendieckAbelian.{u} (D.toposModules (D.stage n)) :=
-    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage n).2
+    isGrothendieckAbelian_modules D.B (limitBase D.system) D.containsLimitBase _ (D.stage
+        n).property
   have := Stacks.Cohomology.DerivedPushforward.pushforwardOnHomotopy_hasRightDerivedFunctor
     (smallEtaleRingedToposHom D.B (limitBase D.system) D.containsLimitBase
       (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n))

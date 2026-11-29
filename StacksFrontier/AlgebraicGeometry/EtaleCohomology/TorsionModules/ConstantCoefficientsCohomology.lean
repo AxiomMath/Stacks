@@ -49,6 +49,10 @@ dimensional subspace of `M` (Stacks 03Q5). These give the finiteness of `H^q(X, 
 * [Stacks Project, Tag 03Q5](https://stacks.math.columbia.edu/tag/03Q5)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -348,7 +352,7 @@ theorem module_finite_constantCohomology_of_prime [CompactSpace X] [QuasiSeparat
   have : Module.Finite ℤ W :=
     Module.Finite.iff_addGroup_fg.2 ((AddGroup.fg_iff_addSubgroup_fg W).2
       ((AddSubgroup.fg_iff W).2 ⟨S, rfl, S.finite_toSet⟩))
-  obtain ⟨d, e, v, hv⟩ := exists_zmod_coordinates ℓ W fun w => Subtype.ext (hM w.1)
+  obtain ⟨d, e, v, hv⟩ := exists_zmod_coordinates ℓ W fun w => Subtype.ext (hM w.val)
   have hc : ∀ k, ∃ c : Fin n → Λ, ((v k : W) : M) = ∑ j, c j • s j := fun k => by
     obtain ⟨c, hc⟩ := hf ((v k : W) : M)
     exact ⟨c, by rw [← hc, LinearMap.pi_apply_eq_sum_univ]⟩
@@ -365,7 +369,7 @@ theorem module_finite_constantCohomology_of_prime [CompactSpace X] [QuasiSeparat
           (c k j • 𝟙 M) := by
     refine AddCommGrpCat.ext fun w => ?_
     simp_rw [addCommGrpCat_sum_apply]
-    change (w.1 : M) = ∑ k, ∑ j, c k j • (show M from ιm (s j) (ULift.up (e k w)))
+    change (w.val : M) = ∑ k, ∑ j, c k j • (show M from ιm (s j) (ULift.up (e k w)))
     simp_rw [hιm, smul_comm (c _ _) ((e _ w).val), ← Finset.smul_sum, ← hc]
     conv_lhs => rw [hv w]
     rw [AddSubgroup.val_finsetSum]
@@ -454,7 +458,7 @@ theorem module_finite_constantCohomology_of_nsmul_eq_zero [IsNoetherianRing Λ] 
       have : Module.Finite Λ S.X₁ := inferInstanceAs (Module.Finite Λ (LinearMap.ker g))
       refine module_finite_constantCohomology_of_prime ℓ q (hfin ℓ hℓ ⟨n', hn'⟩ q) S.X₁
         fun x => Subtype.ext ?_
-      have hx : (x : M) ∈ K := (Submodule.Quotient.mk_eq_zero K).1 (show g x = 0 from x.2)
+      have hx : (x : M) ∈ K := (Submodule.Quotient.mk_eq_zero K).1 (show g x = 0 from x.property)
       change ℓ • (x : M) = 0
       simpa [K] using hx
     have h₃ : Module.Finite Λ (((etaleModuleGlobalSections.{u, r} Λ X).rightDerived q).obj

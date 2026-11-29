@@ -80,7 +80,6 @@ open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 namespace Stacks.AlgebraicGeometry.ProjTwistCompare
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 universe u v w w'
 
@@ -184,7 +183,7 @@ public theorem stalkIso_inv_comp_stalkMap (ψ : 𝒜 →+*ᵍ ℬ) (y : (mapDoma
       CommRingCat.ofHom (fibreHom 𝒜 ℬ ψ y) ≫
         (Proj.stalkIso ℬ (ambientPoint 𝒜 ℬ ψ y)).inv ≫
           (mapDomain 𝒜 ℬ ψ).ι.stalkMap y := by
-  obtain ⟨d, f, hd, hf, hfy0⟩ := (mem_mapDomain_iff 𝒜 ℬ ψ y.1).mp y.2
+  obtain ⟨d, f, hd, hf, hfy0⟩ := (mem_mapDomain_iff 𝒜 ℬ ψ y.val).mp y.property
   have hfy : ψ f ∈ (ambientPoint 𝒜 ℬ ψ y).asHomogeneousIdeal.toIdeal.primeCompl := hfy0
   have hfx : f ∈ (basePoint 𝒜 ℬ ψ y).asHomogeneousIdeal.toIdeal.primeCompl :=
     (notMem_mapHom_base_iff 𝒜 ℬ ψ y hf).mpr hfy0
@@ -237,7 +236,7 @@ the projection away from the linear subspace cut out by `W`, the local ring of `
 image of `x` maps to the local ring of `𝐏(V)` at `x`, a homogeneous fraction of forms on `W`
 going to the same fraction read on `V`. -/
 public abbrev projectionLocalRingHom (x : (projectionDomain k V W).toScheme) :
-    localRing ((projection k V W).base x) →+* localRing x.1 :=
+    localRing ((projection k V W).base x) →+* localRing x.val :=
   fibreHom (fun n => SymPow.symmetricPower n k ↥W) (fun n => SymPow.symmetricPower n k V)
     (SymPow.gradedSymAlgMap W.subtype) x
 
@@ -247,9 +246,9 @@ the image point to the affine coordinate `w / w₀` at the point, for degree-one
 `W` read as degree-one forms on `V`. -/
 public theorem projectionLocalRingHom_chartGerm (x : (projectionDomain k V W).toScheme)
     {w₀ : ↥W} (hw₀ : w₀ ∉ pointSubmodule k ↥W ((projection k V W).base x))
-    (hv₀ : (w₀ : V) ∉ pointSubmodule k V x.1) (w : ↥W) :
+    (hv₀ : (w₀ : V) ∉ pointSubmodule k V x.val) (w : ↥W) :
     projectionLocalRingHom x (chartGerm ((projection k V W).base x) hw₀ w) =
-      chartGerm x.1 hv₀ (w : V) := by
+      chartGerm x.val hv₀ (w : V) := by
   apply HomogeneousLocalization.val_injective
   have h1 : (projectionLocalRingHom x (chartGerm ((projection k V W).base x) hw₀ w)).val =
       Localization.mk (SymPow.gradedSymAlgMap W.subtype (SymmetricAlgebra.ι k ↥W w))
@@ -273,7 +272,7 @@ public theorem stalkMap_projection_apply (x : (projectionDomain k V W).toScheme)
     (z : localRing ((projection k V W).base x)) :
     (projection k V W).stalkMap x ((stalkRingEquiv ((projection k V W).base x)).symm z) =
       (projectionDomain k V W).ι.stalkMap x
-        ((stalkRingEquiv x.1).symm (projectionLocalRingHom x z)) :=
+        ((stalkRingEquiv x.val).symm (projectionLocalRingHom x z)) :=
   stalkMap_stalkIso_inv_apply (fun n => SymPow.symmetricPower n k ↥W)
     (fun n => SymPow.symmetricPower n k V) (SymPow.gradedSymAlgMap W.subtype) x z
 
@@ -283,12 +282,12 @@ coordinate `w / w₀` at the image point to the germ of the affine coordinate `w
 point. -/
 public theorem stalkMap_projection_chartGerm (x : (projectionDomain k V W).toScheme)
     {w₀ : ↥W} (hw₀ : w₀ ∉ pointSubmodule k ↥W ((projection k V W).base x))
-    (hv₀ : (w₀ : V) ∉ pointSubmodule k V x.1) (w : ↥W) :
+    (hv₀ : (w₀ : V) ∉ pointSubmodule k V x.val) (w : ↥W) :
     (projection k V W).stalkMap x
         ((stalkRingEquiv ((projection k V W).base x)).symm
           (chartGerm ((projection k V W).base x) hw₀ w)) =
       (projectionDomain k V W).ι.stalkMap x
-        ((stalkRingEquiv x.1).symm (chartGerm x.1 hv₀ (w : V))) := by
+        ((stalkRingEquiv x.val).symm (chartGerm x.val hv₀ (w : V))) := by
   rw [stalkMap_projection_apply, projectionLocalRingHom_chartGerm x hw₀ hv₀ w]
 
 end AlgebraicGeometry.ProjectiveSpaceOfModule

@@ -32,6 +32,16 @@ The small étale site of the algebraic space `yoneda.obj T` is the small étale 
   amplitude in `[a, b]` exactly when `E_x` has it over `𝒪_{Y, y}`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_representedZariskiModulePullback
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteLimits_representedZariskiModulePullback
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
@@ -39,9 +49,6 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 open CategoryTheory CategoryTheory.Limits Opposite StacksDraft.TorAmplitude
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 namespace AlgebraicGeometry.Space
 
@@ -316,18 +323,18 @@ def representedChartToIdentity (V : SmallEtale B S hS (yoneda.obj T)) : V ⟶ id
 chart to the defining section of the geometric point. -/
 theorem geometricFiber_comp_representedChartMap {V : SmallEtale B S hS (yoneda.obj T)}
     (p : GeometricFiber B S hS (yoneda.obj T) x V) :
-    p.1 ≫ representedChartMap V = x.val.value := by
-  calc p.1 ≫ representedChartMap V
-      = (yoneda.map (representedChartMap V)).app (op x.val.siteObject) p.1 := rfl
-    _ = V.obj.hom.app (op x.val.siteObject) p.1 := by rw [Functor.map_preimage]
-    _ = x.val.value := p.2
+    p.val ≫ representedChartMap V = x.val.value := by
+  calc p.val ≫ representedChartMap V
+      = (yoneda.map (representedChartMap V)).app (op x.val.siteObject) p.val := rfl
+    _ = V.obj.hom.app (op x.val.siteObject) p.val := by rw [Functor.map_preimage]
+    _ = x.val.value := p.property
 
 /-- The point under a geometric point lifting to an étale chart is the image of the point of the
 chart. -/
 theorem representedPoint_eq_of_geometricFiber {V : SmallEtale B S hS (yoneda.obj T)}
     (p : GeometricFiber B S hS (yoneda.obj T) x V) :
     representedPoint x = (representedChartSchemeMap V).base
-      (chartPoint B S hS (yoneda.obj T) (⟨V, p.1, p.2⟩ : SmallEtaleNeighborhood x)) := by
+      (chartPoint B S hS (yoneda.obj T) (⟨V, p.val, p.property⟩ : SmallEtaleNeighborhood x)) := by
   have h := congrArg (fun k : x.val.siteObject ⟶ T => ((BigFppfOver.toScheme B S hS).map k).base
     (IsLocalRing.closedPoint (chartGeometricPoint (yonedaIdentityNeighborhood T x)).residueField))
     (geometricFiber_comp_representedChartMap x p)
@@ -335,14 +342,14 @@ theorem representedPoint_eq_of_geometricFiber {V : SmallEtale B S hS (yoneda.obj
       representedSchemeRepresentedZariskiRingedToposHom B S hS T => k.base
         (IsLocalRing.closedPoint
           (chartGeometricPoint (yonedaIdentityNeighborhood T x)).residueField))
-    ((BigFppfOver.toScheme B S hS).map_comp p.1 (representedChartMap V))
+    ((BigFppfOver.toScheme B S hS).map_comp p.val (representedChartMap V))
 
 /-- Every point of an étale chart of `yoneda.obj T` is the point of the chart under a lift of a
 geometric point. -/
 theorem exists_geometricFiber_chartPoint_eq (V : SmallEtale B S hS (yoneda.obj T))
     (v : chartScheme V) :
     ∃ (x : GeometricPoint B S hS (yoneda.obj T)) (p : GeometricFiber B S hS (yoneda.obj T) x V),
-      chartPoint B S hS (yoneda.obj T) (⟨V, p.1, p.2⟩ : SmallEtaleNeighborhood x) = v := by
+      chartPoint B S hS (yoneda.obj T) (⟨V, p.val, p.property⟩ : SmallEtaleNeighborhood x) = v := by
   let κ := (chartScheme V).residueField v
   have hΩ : B.Contains (Spec (.of (AlgebraicClosure κ))) :=
     B.contains_spec_algebraicClosure (B.residueField_spec_contains V.obj.left.left.property v)

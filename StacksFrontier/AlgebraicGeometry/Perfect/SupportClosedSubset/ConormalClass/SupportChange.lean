@@ -57,7 +57,7 @@ def supportedSectionsInclusion (M : _root_.SheafOfModules.{u} (structureSheafRin
     (supportedSectionsFunctor X T).obj M ⟶ (supportedSectionsFunctor X T').obj M :=
   ⟨PresheafOfModules.homMk
     { app := fun _ => AddCommGrpCat.ofHom <| AddMonoidHom.mk'
-        (fun s => ⟨s.1, fun _ hx => ⟨hTT' (s.2 hx).1, (s.2 hx).2⟩⟩) (fun _ _ => rfl)
+        (fun s => ⟨s.val, fun _ hx => ⟨hTT' (s.property hx).1, (s.property hx).2⟩⟩) (fun _ _ => rfl)
       naturality := fun _ _ _ => rfl }
     (fun _ _ _ => rfl)⟩
 
@@ -155,8 +155,8 @@ theorem isIso_res_supportedSectionsInclusion (M : X.Modules) :
     IsIso ((res U).map (supportedSectionsInclusion X.toRingedSpace hTT' M)) := by
   obtain ⟨e, he⟩ := Stacks.Perfect.SupportedSectionsRestriction.exists_iso_of_injective_same_range
     ((res U).map (supportedSectionsSheafι T M)) ((res U).map (supportedSectionsSheafι T' M))
-    (fun V => (supportedSectionsSheaf T M).2.2.1 (op (U.ι ''ᵁ unop V)))
-    (fun V => (supportedSectionsSheaf T' M).2.2.1 (op (U.ι ''ᵁ unop V)))
+    (fun V => (supportedSectionsSheaf T M).2.property.1 (op (U.ι ''ᵁ unop V)))
+    (fun V => (supportedSectionsSheaf T' M).2.property.1 (op (U.ι ''ᵁ unop V)))
     (fun V => by
       ext s
       refine (mem_supportedSectionsSheafι_range_iff T M (op (U.ι ''ᵁ unop V)) s).trans ?_
@@ -165,11 +165,11 @@ theorem isIso_res_supportedSectionsInclusion (M : X.Modules) :
       refine ⟨fun h x hx => ⟨hTT' (h hx).1, (h hx).2⟩,
         fun h x hx => ⟨hU x ?_ (h hx).1, (h hx).2⟩⟩
       obtain ⟨y, -, rfl⟩ := (h hx).2
-      exact y.2)
+      exact y.property)
   have heq : (res U).map (supportedSectionsInclusion X.toRingedSpace hTT' M) = e.hom := by
     refine Scheme.Modules.hom_ext _ _ fun V => ?_
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun s => ?_)
-    refine (supportedSectionsSheaf T' M).2.2.1 (op (U.ι ''ᵁ V)) ?_
+    refine (supportedSectionsSheaf T' M).2.property.1 (op (U.ι ''ᵁ V)) ?_
     exact (congrArg (fun φ => (φ.app V : _ → _) s) he).symm
   rw [heq]
   exact e.isIso_hom

@@ -174,7 +174,7 @@ theorem exists_dominatingExtension_lift_of_isFlat_of_isSurjective
   have hA : B.Contains (Spec (.of A)) := by
     change (Spec (.of A)).size < B.cutoff
     rw [← Scheme.size_congr eV]
-    exact V.left.2
+    exact V.left.property
   let L := FractionRing A
   have hL : B.Contains (Spec (.of L)) := spec_fractionRing_mem B hA
   let kmap : q.K →+* L := IsFractionRing.lift (A := q.R) (K := q.K)

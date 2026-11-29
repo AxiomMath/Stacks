@@ -477,7 +477,7 @@ lemma sectionsEquiv_naturality (J : GrothendieckTopology C)
 object is the product of its values on the members. -/
 noncomputable def evalOpProductIso (J : GrothendieckTopology C)
     (T : FormalCoproduct.{w} C) (F : Sheaf J AddCommGrpCat.{max (max u v) (max q w)}) :
-    ((FormalCoproduct.evalOp C AddCommGrpCat.{max (max u v) (max q w)}).obj
+    ((FormalCoproduct.evalOp.{w} C AddCommGrpCat.{max (max u v) (max q w)}).obj
       ((sheafToPresheaf J AddCommGrpCat.{max (max u v) (max q w)}).obj F)).obj (op T) ≅
       (∏ᶜ fun i => F.obj.obj (op (T.obj i)) : AddCommGrpCat.{max (max u v) (max q w)}) :=
   eqToIso (FormalCoproduct.evalOp_obj_obj C AddCommGrpCat.{max (max u v) (max q w)}

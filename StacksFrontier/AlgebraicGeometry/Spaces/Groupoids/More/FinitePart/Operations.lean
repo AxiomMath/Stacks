@@ -118,8 +118,6 @@ theorem isOpenImmersion_homOfLe (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicSpaces B S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves over the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_finitePartOperations :
@@ -172,7 +170,7 @@ pair of elements of `FinitePartFibre`. -/
 def equivFiniteOpenSubspace (a : T ⟶ Y) :
     FinitePartFibre B S hS f a ≃ {p : FiniteOpenSubspace B S hS f T // p.toBase = a} where
   toFun Z := ⟨Z.toPair, rfl⟩
-  invFun p := ofPair p.2
+  invFun p := ofPair p.property
   left_inv Z := rfl
   right_inv := by
     rintro ⟨⟨b, Z, hO, hF⟩, rfl⟩

@@ -39,6 +39,10 @@ those of the eight that apply to it are true. This file defines that conjunction
 * [Stacks Project, Tag 03SC](https://stacks.math.columbia.edu/tag/03SC)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -225,7 +229,10 @@ theorem curveStatements_iff :
       S.BaseChangePrimeToCharacteristic.{u, v, w} ∧
       S.ProperBaseChangeStatement.{u, v, w} ∧
       IsDegreeTwoOpenRestrictionSurjective.{u, v, w} S.F :=
-  ⟨fun h ↦ ⟨h.1, h.2, h.3, h.4, h.5, h.6, h.7, h.8⟩,
+  ⟨fun h ↦
+      ⟨h.vanishing, h.affineVanishing, h.primePowerVanishing,
+      h.finite_of_isPrimeToCharacteristicTorsion, h.finite_of_isProper,
+      h.bijective_of_isPrimeToCharacteristicTorsion, h.bijective_of_isProper, h.surjective⟩,
     fun ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ ↦ ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩⟩
 
 end TorsionSheafSituation

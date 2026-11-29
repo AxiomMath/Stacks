@@ -128,7 +128,7 @@ private theorem one_tmul_mkQ_eq_zero_of_restrict_mem_span {M : Modules.{u, m} B 
       Submodule.span (chartRing B S hS F hF z)
         (chartRestrictLinear M φ '' (N : Set (M.val.obj (op A)))) := by
     rw [Submodule.baseChange_eq_span, Submodule.map_span, Submodule.map_coe, Set.image_image]
-    exact congrArg _ (Set.image_congr' fun n ↦ chartBaseChange_one_tmul M φ n)
+    exact congrArg _ (Set.image_congr' rfl fun n ↦ chartBaseChange_one_tmul M φ n)
   have h1 : (1 : chartRing B S hS F hF z) ⊗ₜ[chartRing B S hS F hF A] t ∈
       N.baseChange (chartRing B S hS F hF z) := by
     have hmem : sectionsBaseChange M φ

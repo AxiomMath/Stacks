@@ -105,7 +105,7 @@ For an invertible module this is the zero scheme of [Stacks, Tag 02OQ],
 `Stacks.Divisors.zeroScheme`; see `Stacks.Chow.zeroSchemeOfSection_eq_zeroScheme`. -/
 def zeroSchemeOfSection (X : Scheme.{u}) (E : X.Modules) (s : Γ(E, ⊤)) : X.IdealSheafData :=
   Scheme.IdealSheafData.ofIdeals (fun U =>
-    Ideal.span {a : Γ(X, U.1) | ∃ φ : Γ(E, U.1) →ₗ[Γ(X, U.1)] Γ(X, U.1),
+    Ideal.span {a : Γ(X, U.val) | ∃ φ : Γ(E, U.val) →ₗ[Γ(X, U.val)] Γ(X, U.val),
       a = φ (E.presheaf.map (homOfLE le_top).op s)})
 
 /-- For an invertible module the zero scheme of a section is the one of [Stacks, Tag 02OQ]: the
@@ -127,13 +127,13 @@ The ideal cut out in the local ring is the kernel of the stalk map of the closed
 def IsRegularZeroSchemeSequence (C : ChowSituation.{u}) {X' : Scheme.{u}} (q : X' ⟶ C.S)
     [LocallyOfFiniteType q] (E : X'.Modules) (s : Γ(E, ⊤)) (r : ℕ) (m : ℤ) : Prop :=
   ∀ ξ : genericPoints (zeroSchemeOfSection X' E s).subscheme,
-    relativeDimension C.dimensionFunction q ((zeroSchemeOfSection X' E s).subschemeι ξ.1) = m →
-      ∃ rs : List (X'.presheaf.stalk ((zeroSchemeOfSection X' E s).subschemeι ξ.1)),
+    relativeDimension C.dimensionFunction q ((zeroSchemeOfSection X' E s).subschemeι ξ.val) = m →
+      ∃ rs : List (X'.presheaf.stalk ((zeroSchemeOfSection X' E s).subschemeι ξ.val)),
         rs.length = r ∧
         RingTheory.Sequence.IsRegular
-          (X'.presheaf.stalk ((zeroSchemeOfSection X' E s).subschemeι ξ.1)) rs ∧
+          (X'.presheaf.stalk ((zeroSchemeOfSection X' E s).subschemeι ξ.val)) rs ∧
         Ideal.span {a | a ∈ rs} =
-          RingHom.ker ((zeroSchemeOfSection X' E s).subschemeι.stalkMap ξ.1).hom
+          RingHom.ker ((zeroSchemeOfSection X' E s).subschemeι.stalkMap ξ.val).hom
 
 /-- **The statement of [Stacks, Tag 0FA9] in the case `X = X'`, for a cap product rule `cap`**,
 the case the source reduces to with Stacks 0B7H: if `dim_δ(X') = n`, `dim_δ(Z(s)) ≤ n - r` and the
@@ -312,11 +312,11 @@ theorem topChernCapEqZeroScheme_rank_one
         ((Scheme.Modules.pullback (𝟙 X')).obj F) (t.eval (Opposite.op ⊤))).subscheme,
       relativeDimension C.dimensionFunction (𝟙 X' ≫ q)
           ((Stacks.Divisors.zeroScheme X' ((Scheme.Modules.pullback (𝟙 X')).obj F)
-            (t.eval (Opposite.op ⊤))).subschemeι ξ.1) = k →
+            (t.eval (Opposite.op ⊤))).subschemeι ξ.val) = k →
         Function.Injective (ConcreteCategory.hom
           ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
             ((Stacks.Divisors.zeroScheme X' ((Scheme.Modules.pullback (𝟙 X')).obj F)
-              (t.eval (Opposite.op ⊤))).subschemeι ξ.1)).map
+              (t.eval (Opposite.op ⊤))).subschemeι ξ.val)).map
             ((Scheme.Modules.toPresheaf X').map
               (((Scheme.Modules.pullback (𝟙 X')).obj F).unitHomEquiv.symm t)))))
     (hcap : IsFirstChernCapAtRankOne C q cap F hF hinv k) :
@@ -378,12 +378,12 @@ theorem cap_fundamentalCycle_eq_zeroSchemeCycle_rank_one
       relativeDimension C.dimensionFunction (𝟙 X' ≫ (f ≫ sX))
           ((Stacks.Divisors.zeroScheme X'
             ((Scheme.Modules.pullback (𝟙 X')).obj ((Scheme.Modules.pullback f).obj E))
-            (t.eval (Opposite.op ⊤))).subschemeι ξ.1) = k →
+            (t.eval (Opposite.op ⊤))).subschemeι ξ.val) = k →
         Function.Injective (ConcreteCategory.hom
           ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u}
             ((Stacks.Divisors.zeroScheme X'
               ((Scheme.Modules.pullback (𝟙 X')).obj ((Scheme.Modules.pullback f).obj E))
-              (t.eval (Opposite.op ⊤))).subschemeι ξ.1)).map
+              (t.eval (Opposite.op ⊤))).subschemeι ξ.val)).map
             ((Scheme.Modules.toPresheaf X').map
               (((Scheme.Modules.pullback (𝟙 X')).obj
                 ((Scheme.Modules.pullback f).obj E)).unitHomEquiv.symm t)))))

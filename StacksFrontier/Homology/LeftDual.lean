@@ -325,7 +325,7 @@ private theorem left_snake_summand_eq_zero (M N : CochainComplex (ModuleCat R) �
 /-- Projection of a total complex onto the summand `M^i ⊗ N^j`. -/
 private noncomputable def tensorProjection (M N : CochainComplex (ModuleCat R) ℤ)
     (i j k : ℤ) (h : i + j = k) : (M ⊗ N).X k ⟶ M.X i ⊗ N.X j :=
-  Sigma.π (fun a : {a : ℤ × ℤ // a.1 + a.2 = k} => M.X a.1.1 ⊗ N.X a.1.2)
+  Sigma.π (fun a : {a : ℤ × ℤ // a.1 + a.2 = k} => M.X a.val.1 ⊗ N.X a.val.2)
     ⟨(i, j), h⟩
 
 /-- A morphism from the unit into degree `0` of a total complex has finitely many nonzero
@@ -337,7 +337,7 @@ private theorem finite_support_of_hom_to_tensor (M N : CochainComplex (ModuleCat
         ιTensorObj M N n (-n) 0 (by omega) ∧
       ∀ n ∉ s, f ≫ tensorProjection M N n (-n) 0 (by omega) = 0 := by
   classical
-  let Z := fun a : {a : ℤ × ℤ // a.1 + a.2 = 0} => M.X a.1.1 ⊗ N.X a.1.2
+  let Z := fun a : {a : ℤ × ℤ // a.1 + a.2 = 0} => M.X a.val.1 ⊗ N.X a.val.2
   obtain ⟨t, ht, hz⟩ := finite_support_of_coproduct_element Z (f.hom 1)
   have hinj : Function.Injective (fun a : {a : ℤ × ℤ // a.1 + a.2 = 0} => a.val.1) := by
     rintro ⟨⟨i, j⟩, h⟩ ⟨⟨i', j'⟩, h'⟩ he
@@ -829,7 +829,7 @@ private noncomputable def dualEvaluation
     (hM : ∀ i : ℤ, Module.Finite R (M.X i) ∧ Module.Projective R (M.X i)) :
     ((signedDual M) ⊗ M).X 0 ⟶ 𝟙_ (ModuleCat R) :=
   Sigma.desc (fun a : {a : ℤ × ℤ // a.1 + a.2 = 0} =>
-    @ExactPairing.evaluation _ _ _ _ _ (dualPairing M hM a.1.2 a.1.1 (by omega)))
+    @ExactPairing.evaluation _ _ _ _ _ (dualPairing M hM a.val.2 a.val.1 (by omega)))
 
 /-- Evaluation of the signed linear dual restricts on each summand to the canonical evaluation. -/
 private theorem ι_dualEvaluation

@@ -85,7 +85,8 @@ theorem irreducibleSpace_of_geometricallyIrreducible_restrict {X Y : Scheme.{u}}
   have hfac : IsOpenImmersion.lift V.ι y hrange ≫ V.ι = y :=
     IsOpenImmersion.lift_fac _ _ _
   rw [← hfac] at h
-  exact hV.1 _ _ snd (IsPullback.of_right' h (isPullback_morphismRestrict f V).flip)
+  exact hV.geometrically_irreducibleSpace _ _ snd (IsPullback.of_right' h
+      (isPullback_morphismRestrict f V).flip)
 
 namespace FamilyDivisors
 

@@ -63,14 +63,14 @@ here is stated at strictly greater generality than that transcription.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom ClosedRingedImmersion)
+open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u v' u' w
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

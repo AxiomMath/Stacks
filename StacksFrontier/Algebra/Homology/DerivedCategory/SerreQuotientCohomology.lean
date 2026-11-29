@@ -59,7 +59,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w�
 `𝒜`, as an object of `𝒜`. -/
 def derivedCategoryBHomology (n : ℤ) :
     (derivedCategoryB 𝒜).FullSubcategory ⥤ 𝒜.FullSubcategory :=
-  𝒜.lift ((derivedCategoryB 𝒜).ι ⋙ homologyFunctor A n) fun K => K.2 n
+  𝒜.lift ((derivedCategoryB 𝒜).ι ⋙ homologyFunctor A n) fun K => K.property n
 
 /-- `Hⁿ : D_𝒜(A) ⥤ 𝒜` followed by the inclusion is the `n`-th cohomology of `D(A)`. -/
 def derivedCategoryBHomologyCompιIso (n : ℤ) :

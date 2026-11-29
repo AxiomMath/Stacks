@@ -264,7 +264,7 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 `∏_{i ∈ s} fᵢ` and take the direct sum over the index sets `s` of cardinality `p`. -/
 def cechTermLinearMap {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
     (g : N →ₗ[R] P) (p : ℕ) : Cech.cechTerm f N p →ₗ[R] Cech.cechTerm f P p :=
-  DirectSum.lmap fun s => localizedModuleMap (Cech.cechSub f s.1) g
+  DirectSum.lmap fun s => localizedModuleMap (Cech.cechSub f s.val) g
 
 /-- The transition maps of the Čech complex are natural in the module. -/
 theorem localizedModuleMap_cechι {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P]
@@ -298,9 +298,9 @@ theorem cechTermLinearMap_cechD {N P : Type*} [AddCommGroup N] [Module R N] [Add
       (Cech.cechD f P p).comp (cechTermLinearMap f g p) := by
     refine DirectSum.linearMap_ext R fun s => LinearMap.ext fun y => ?_
     change cechTermLinearMap f g (p + 1)
-        (Cech.cechD f N p (DirectSum.lof R _ (fun t => Cech.cechMod f N t.1) s y)) =
+        (Cech.cechD f N p (DirectSum.lof R _ (fun t => Cech.cechMod f N t.val) s y)) =
       Cech.cechD f P p (cechTermLinearMap f g p
-        (DirectSum.lof R _ (fun t => Cech.cechMod f N t.1) s y))
+        (DirectSum.lof R _ (fun t => Cech.cechMod f N t.val) s y))
     simp only [cechTermLinearMap, Cech.cechD_lof, map_sum, map_zsmul, DirectSum.lmap_lof,
       localizedModuleMap_cechι]
   exact LinearMap.congr_fun key x
@@ -314,9 +314,9 @@ two direct sums — over the index sets `s` and over the family — may be inter
 def cechTermDirectSumEquiv (p : ℕ) :
     Cech.cechTerm f (DirectSum J M) p ≃ₗ[R] DirectSum J fun j => Cech.cechTerm f (M j) p :=
   (DirectSum.congrLinearEquiv fun s : {s : Finset (Fin r) // s.card = p} =>
-      localizedModuleDirectSumEquiv (Cech.cechSub f s.1) M).trans
+      localizedModuleDirectSumEquiv (Cech.cechSub f s.val) M).trans
     (directSumCommEquiv (R := R) fun (s : {s : Finset (Fin r) // s.card = p}) (j : J) =>
-      LocalizedModule (Cech.cechSub f s.1) (M j))
+      LocalizedModule (Cech.cechSub f s.val) (M j))
 
 /-- The inverse of `cechTermDirectSumEquiv` is, on the `j`-th summand, the map of Čech terms
 induced by the inclusion of `M j` into the direct sum. -/
@@ -329,7 +329,7 @@ theorem cechTermDirectSumEquiv_symm_lof (p : ℕ) (j : J) (y : Cech.cechTerm f (
       DirectSum.lof R J (fun k => Cech.cechTerm f (M k) p) j := by
     refine DirectSum.linearMap_ext R fun s => LinearMap.ext fun x => ?_
     change cechTermDirectSumEquiv f M p (cechTermLinearMap f (DirectSum.lof R J M j) p
-        (DirectSum.lof R _ (fun t => Cech.cechMod f (M j) t.1) s x)) = _
+        (DirectSum.lof R _ (fun t => Cech.cechMod f (M j) t.val) s x)) = _
     simp only [cechTermDirectSumEquiv, cechTermLinearMap, LinearEquiv.trans_apply,
       DirectSum.coe_congrLinearEquiv, DirectSum.lmap_lof, LinearEquiv.coe_coe,
       LinearMap.comp_apply, localizedModuleDirectSumEquiv_localizedModuleMap_lof,
@@ -427,7 +427,7 @@ theorem exactAt_directSumCechComplex (n : ℕ)
       exact ⟨v, hv⟩
     choose w hw using hex
     set W : DirectSum J fun k => Cech.cechTerm f (M k) ((ComplexShape.up ℕ).prev n) :=
-      DFinsupp.mk (DFinsupp.support u) fun j => w j.1 with hW
+      DFinsupp.mk (DFinsupp.support u) fun j => w j.val with hW
     refine ⟨W, ?_⟩
     have step : (DirectSum.lmap fun k =>
         ((Cech.cechComplex f (M k)).d ((ComplexShape.up ℕ).prev n) n).hom) W = u := by

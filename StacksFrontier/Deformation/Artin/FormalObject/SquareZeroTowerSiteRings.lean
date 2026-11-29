@@ -166,7 +166,7 @@ public theorem isSiteModule_kernelProduct : IsSiteModule (R 0) B (kernelProduct 
     refine TrivSqZeroExt.ext ?_ (funext fun n => Subtype.ext ?_)
     · simpa [ι] using congrFun hzw 0
     · rcases n with _ | n
-      · have h0 : ∀ m : RingHom.ker (toBase f 0), (m : R 0) = 0 := fun m => m.2
+      · have h0 : ∀ m : RingHom.ker (toBase f 0), (m : R 0) = 0 := fun m => m.property
         rw [h0, h0]
       · have h := congrFun hzw (n + 1)
         simp only [ι, Nat.add_one_ne_zero, dite_false] at h
@@ -265,7 +265,7 @@ public def component (m : kernelProduct f hf hsq) (n : ℕ) : RingHom.ker (toBas
 @[implicit_reducible]
 public def productIncl : kernelProduct f hf hsq →+ sameBase f where
   toFun m := ⟨fun n => (component f hf hsq m n : R n), fun n =>
-    ((component f hf hsq m n).2).trans (component f hf hsq m 0).2.symm⟩
+    ((component f hf hsq m n).property).trans (component f hf hsq m 0).property.symm⟩
   map_zero' := rfl
   map_add' _ _ := rfl
 
@@ -274,7 +274,7 @@ public theorem proj_productIncl (m : kernelProduct f hf hsq) (n : ℕ) :
 
 public theorem base_productIncl (m : kernelProduct f hf hsq) :
     base f (productIncl f hf hsq m) = 0 :=
-  (component f hf hsq m 0).2
+  (component f hf hsq m 0).property
 
 public theorem productIncl_smul (d : sameBase f) (m : kernelProduct f hf hsq) :
     productIncl f hf hsq (base f d • m) = d * productIncl f hf hsq m := by
@@ -283,13 +283,14 @@ public theorem productIncl_smul (d : sameBase f) (m : kernelProduct f hf hsq) :
   change (component f hf hsq (base f d • m) n : R n) = proj f n d * component f hf hsq m n
   have h := Stacks.Smooth.kerModule_smul (toBase_surjective f hf n) (hsq n)
     (proj f n d) (component f hf hsq m n)
-  rw [proj_apply, d.2 n] at h
+  rw [proj_apply, d.property n] at h
   exact congrArg Subtype.val h
 
 public theorem productIncl_mul (m m' : kernelProduct f hf hsq) :
     productIncl f hf hsq m * productIncl f hf hsq m' = 0 := by
   refine Subtype.ext (funext fun n => ?_)
-  exact mul_eq_zero_of_sq (hsq n) (component f hf hsq m n).2 (component f hf hsq m' n).2
+  exact mul_eq_zero_of_sq (hsq n) (component f hf hsq m n).property (component f hf hsq m'
+      n).property
 
 /-- The twisting map `R̃ ×_A A[∏ Mₙ] → R̃`, `(r, (a, m)) ↦ r + m`. -/
 public def sameBaseTwist :

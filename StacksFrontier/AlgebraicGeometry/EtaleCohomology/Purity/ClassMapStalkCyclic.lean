@@ -59,7 +59,7 @@ variable (U) in
 /-- `μ_n` as a sheaf of `ℤ/N`-modules, for `N = ℓ n`. -/
 @[sga "4 IX 3.0"]
 abbrev restrictRootsOfUnityModule : Sheaf U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N)) :=
-  (sheafCompose U.smallEtaleTopology (zmodRestrict.{u, 0} ℓ n N hn)).obj
+  (sheafCompose U.smallEtaleTopology (zmodRestrict.{u + 1} ℓ n N hn)).obj
     (rootsOfUnityModule.{u, 0} U n)
 
 /-- The image of the class under the `ℓ`-th power map `μ_N ⟶ μ_n`. -/

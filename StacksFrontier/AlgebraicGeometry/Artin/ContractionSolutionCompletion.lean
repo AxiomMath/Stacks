@@ -156,10 +156,10 @@ def completionIdSubfunctorHom (V : BigFppfOver B S hS)
     (Z : Set (Space.points B S hS (yoneda.obj V)))
     {Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (y : Y.obj.obj (op V)) :
     (Space.completionSubfunctor B S hS (yoneda.obj V) Z).toFunctor ⟶ Y.obj where
-  app U := ↾fun s => Y.obj.map s.1.down.op y
+  app U := ↾fun s => Y.obj.map s.val.down.op y
   naturality U U' i := by
     ext s
-    change Y.obj.map (i.unop ≫ s.1.down).op y = Y.obj.map i (Y.obj.map s.1.down.op y)
+    change Y.obj.map (i.unop ≫ s.val.down).op y = Y.obj.map i (Y.obj.map s.val.down.op y)
     rw [op_comp, Y.obj.map_comp]
     rfl
 
@@ -361,11 +361,11 @@ noncomputable def completionToW :
         (Space.completionSubfunctor B S hS X (contractedLocus c α)).toFunctor ⟶
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
         IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.W.obj where
-  app V := ↾fun s => completionSectionToW c α V.unop s.1.down s.2
+  app V := ↾fun s => completionSectionToW c α V.unop s.val.down s.property
   naturality V₁ V₂ φ := by
     ext s
-    exact completionSectionToW_map c α φ.unop s.1.down s.2
-      ((Space.completionSubfunctor B S hS X (contractedLocus c α)).map φ.unop.hom.op s.2 :)
+    exact completionSectionToW_map c α φ.unop s.val.down s.property
+      ((Space.completionSubfunctor B S hS X (contractedLocus c α)).map φ.unop.hom.op s.property :)
 
 end Artin.ContractionSituation
 

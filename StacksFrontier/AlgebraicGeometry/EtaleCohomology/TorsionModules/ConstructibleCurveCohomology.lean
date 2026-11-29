@@ -50,6 +50,11 @@ imposes no condition, for part (2), where `X` is proper.
 * [Stacks Project, Tag 03SC](https://stacks.math.columbia.edu/tag/03SC)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -92,7 +97,7 @@ theorem section_eq_zero_of_forall_sieve_map_eq_zero
     (x : G.obj.obj (op V)) (R : Sieve V) (hR : R ∈ X.smallEtaleTopology V)
     (hx : ∀ (W : X.Etale) (f : W ⟶ V), R f → G.obj.map f.op x = 0) : x = 0 := by
   have hG := (isSheaf_iff_isSheaf_of_type X.smallEtaleTopology _).mp
-    (GrothendieckTopology.HasSheafCompose.isSheaf G.obj G.2
+    (GrothendieckTopology.HasSheafCompose.isSheaf G.obj G.property
       (F := forget AddCommGrpCat.{max (u + 1) r}))
   refine (hG.isSeparated _ hR).ext fun W f hf => ?_
   change G.obj.map f.op x = G.obj.map f.op 0
@@ -160,21 +165,21 @@ def etaleModuleShriekConstantSheafEquivIso (U : SmallEtale B X.obj X.property) :
   let A := ModuleCat.{max (u + 1) r} Λ
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, r} B U.obj.left Λ
-  let eW := SmallEtale.sheafEquiv B U.obj.left.1 U.obj.left.property A
+  let eW := SmallEtale.sheafEquiv B U.obj.left.obj U.obj.left.property A
   let T := SmallEtale.sheafEquivExtensionByZeroIso B X.obj X.property U A
     (etaleModuleExtensionByZeroAdj.{u, r} Λ (B.inclusion.map U.obj.hom))
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (smallEtalePostcompose B X.obj X.property U) A
-      (SmallEtale.topology B U.obj.left.1 U.obj.left.property)
+      (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
       (SmallEtale.topology B X.obj X.property))
   let rc := (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    (SmallEtale.topology B U.obj.left.1 U.obj.left.property)
-    U.obj.left.1.smallEtaleTopology
-    (SmallEtale.toEtaleSite B U.obj.left.1 U.obj.left.property) A).app
+    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    U.obj.left.obj.smallEtaleTopology
+    (SmallEtale.toEtaleSite B U.obj.left.obj U.obj.left.property) A).app
       (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))
-  let d : eW.functor.obj ((constantSheaf (SmallEtale.topology B U.obj.left.1
+  let d : eW.functor.obj ((constantSheaf (SmallEtale.topology B U.obj.left.obj
         U.obj.left.property) A).obj (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ))) ≅
-      (constantSheaf U.obj.left.1.smallEtaleTopology A).obj
+      (constantSheaf U.obj.left.obj.smallEtaleTopology A).obj
         (ModuleCat.of Λ (ULift.{max (u + 1) r} Λ)) :=
     eW.functor.mapIso rc.symm ≪≫ eW.counitIso.app _
   exact (etaleModuleExtensionByZero.{u, r} Λ _).mapIso d.symm ≪≫ T.app _
@@ -294,7 +299,8 @@ theorem exists_epi_sigma_smallEtaleShriekGenerator [CompactSpace X.obj]
   let e₂ : E.functor.obj (∐ fun i => moduleShriekConstant.{u, r, r} B X Λ (V i)) ≅
       ∐ fun i => E.functor.obj (moduleShriekConstant.{u, r, r} B X Λ (V i)) :=
     PreservesCoproduct.iso E.functor _
-  have : Epi (E.functor.map f) := E.functor.map_epi f
+  have : Epi (E.functor.map f) :=
+    (Functor.preservesEpimorphisms_of_adjunction E.toAdjunction).preserves f
   exact ⟨n, V, hV, e₁.hom ≫ e₂.inv ≫ E.functor.map f ≫ E.counitIso.hom.app F,
     epi_comp' inferInstance (epi_comp' inferInstance (epi_comp' inferInstance inferInstance))⟩
 

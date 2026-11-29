@@ -565,13 +565,13 @@ theorem exists_rep_tangentPullbackHom {A C : Type u} [CommRing A] [CommRing C] (
       Quotient.mk _ a = F.liftEquiv M t ∧
       Quotient.mk _ c =
         G.liftEquiv N (tangentPullbackHom f' hf 𝒳.isFiberedInGroupoids φ hφ F G ψ t) ∧
-      ∃ ρ : c.1.right ⟶ a.1.right,
+      ∃ ρ : c.val.right ⟶ a.val.right,
         𝒳.val.p.IsStronglyCartesian (tangentPullbackBase f' hf ψ) ρ ∧
-          c.1.hom ≫ ρ = φ ≫ a.1.hom := by
+          c.val.hom ≫ ρ = φ ≫ a.val.hom := by
   obtain ⟨u, hu⟩ := Quotient.exists_rep (F.liftEquiv M t)
   exact ⟨u, _, hu, (liftEquiv_tangentPullbackFun_of_rep f' hf 𝒳.isFiberedInGroupoids φ hφ F G ψ t
     u hu).symm, (underFiberPullback 𝒳.val.p 𝒳.isFiberedInGroupoids
-    (tangentPullbackBase f' hf ψ) (tangentPullbackBase_square f' hf ψ) φ hφ (hy := hy) u).2⟩
+    (tangentPullbackBase f' hf ψ) (tangentPullbackBase_square f' hf ψ) φ hφ (hy := hy) u).property⟩
 
 /-- **Stacks 0DNT: tangent modules of an algebraic stack commute with flat base change.** Let `𝒳`
 be an algebraic stack over `S` with `𝒳 → S` locally of finite presentation, `A → C` a flat
@@ -613,8 +613,8 @@ theorem exists_tangentFlatBaseChange
             (Under.mk (eqToHom hy ≫ squareZeroArrow C B S hS toS' hC N))),
           Quotient.mk _ a = Tx.liftEquiv M t ∧
           Quotient.mk _ c = Ty.liftEquiv N (e ((1 : C) ⊗ₜ[A] t)) ∧
-          ∃ φ : c.1.right ⟶ a.1.right,
-            𝒳.val.p.IsStronglyCartesian g φ ∧ c.1.hom ≫ φ = β ≫ a.1.hom) := by
+          ∃ φ : c.val.right ⟶ a.val.right,
+            𝒳.val.p.IsStronglyCartesian g φ ∧ c.val.hom ≫ φ = β ≫ a.val.hom) := by
   intro N
   have hfC : Spec.map (CommRingCat.ofHom (algebraMap A C)) ≫ toS = toS' := by
     rw [← hb]

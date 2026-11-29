@@ -621,15 +621,15 @@ private def changePullbackToElements
     {C : Type u} [Category.{v} C] {D : Type z} [Category.{w} D]
     (F : C ⥤ Type y) (G : D ⥤ C) :
     CategoricalPullback (Functor.Elements.π F) G ⥤ (G ⋙ F).Elements where
-  obj x := (G ⋙ F).elementsMk x.snd (F.map x.iso.hom x.fst.2)
+  obj x := (G ⋙ F).elementsMk x.snd (F.map x.iso.hom x.fst.val)
   map {x x'} f := Functor.Elements.homMk f.snd (by
-    change F.map (G.map f.snd) (F.map x.iso.hom x.fst.2) =
-      F.map x'.iso.hom x'.fst.2
-    calc F.map (G.map f.snd) (F.map x.iso.hom x.fst.2)
-        = F.map (x.iso.hom ≫ G.map f.snd) x.fst.2 := by rw [F.map_comp]; rfl
-      _ = F.map ((Functor.Elements.π F).map f.fst ≫ x'.iso.hom) x.fst.2 :=
-          congrArg (fun φ => F.map φ x.fst.2) f.w.symm
-      _ = F.map x'.iso.hom x'.fst.2 := by
+    change F.map (G.map f.snd) (F.map x.iso.hom x.fst.val) =
+      F.map x'.iso.hom x'.fst.val
+    calc F.map (G.map f.snd) (F.map x.iso.hom x.fst.val)
+        = F.map (x.iso.hom ≫ G.map f.snd) x.fst.val := by rw [F.map_comp]; rfl
+      _ = F.map ((Functor.Elements.π F).map f.fst ≫ x'.iso.hom) x.fst.val :=
+          congrArg (fun φ => F.map φ x.fst.val) f.w.symm
+      _ = F.map x'.iso.hom x'.fst.val := by
           rw [F.map_comp]
           exact congrArg (F.map x'.iso.hom) f.fst.map_val)
   map_id x := by apply Functor.Elements.hom_ext; rfl
@@ -639,7 +639,7 @@ private def elementsToChangePullback
     {C : Type u} [Category.{v} C] {D : Type z} [Category.{w} D]
     (F : C ⥤ Type y) (G : D ⥤ C) :
     (G ⋙ F).Elements ⥤ CategoricalPullback (Functor.Elements.π F) G where
-  obj x := ⟨F.elementsMk (G.obj x.1) x.2, x.1, Iso.refl _⟩
+  obj x := ⟨F.elementsMk (G.obj x.obj) x.val, x.obj, Iso.refl _⟩
   map {x x'} f :=
     { fst := Functor.Elements.homMk (G.map f.hom) (by simpa using f.map_val)
       snd := f.hom
@@ -681,7 +681,7 @@ private def changePullbackElementsEquivalence
   counitIso := NatIso.ofComponents (fun x =>
     Functor.Elements.isoMk (Iso.refl _)
       (by
-        change F.map (G.map (𝟙 x.1)) (F.map (𝟙 (G.obj x.1)) x.2) = x.2
+        change F.map (G.map (𝟙 x.obj)) (F.map (𝟙 (G.obj x.obj)) x.val) = x.val
         simp)) (by
     intro x y f
     apply Functor.Elements.hom_ext
@@ -773,23 +773,23 @@ private def elementsEquivalenceOfPointwiseEquiv
       e B (F.map f x) = G.map f (e A x)) :
     F.Elements ≌ G.Elements where
   functor := {
-    obj := fun x => G.elementsMk x.1 (e x.1 x.2)
+    obj := fun x => G.elementsMk x.obj (e x.obj x.val)
     map := fun {x x'} f => Functor.Elements.homMk f.hom (by
       calc
-        G.map f.hom (e x.1 x.2) = e x'.1 (F.map f.hom x.2) := (hnat f.hom x.2).symm
-        _ = e x'.1 x'.2 := congrArg (e x'.1) f.map_val)
+        G.map f.hom (e x.obj x.val) = e x'.obj (F.map f.hom x.val) := (hnat f.hom x.val).symm
+        _ = e x'.obj x'.val := congrArg (e x'.obj) f.map_val)
     map_id := by intros; apply Functor.Elements.hom_ext; rfl
     map_comp := by intros; apply Functor.Elements.hom_ext; rfl }
   inverse := {
-    obj := fun x => F.elementsMk x.1 ((e x.1).symm x.2)
+    obj := fun x => F.elementsMk x.obj ((e x.obj).symm x.val)
     map := fun {x x'} f => Functor.Elements.homMk f.hom (by
-      apply (e x'.1).injective
+      apply (e x'.obj).injective
       calc
-        e x'.1 (F.map f.hom ((e x.1).symm x.2)) =
-            G.map f.hom (e x.1 ((e x.1).symm x.2)) := hnat f.hom _
-        _ = G.map f.hom x.2 := by simp
-        _ = x'.2 := f.map_val
-        _ = e x'.1 ((e x'.1).symm x'.2) := by simp)
+        e x'.obj (F.map f.hom ((e x.obj).symm x.val)) =
+            G.map f.hom (e x.obj ((e x.obj).symm x.val)) := hnat f.hom _
+        _ = G.map f.hom x.val := by simp
+        _ = x'.val := f.map_val
+        _ = e x'.obj ((e x'.obj).symm x'.val) := by simp)
     map_id := by intros; apply Functor.Elements.hom_ext; rfl
     map_comp := by intros; apply Functor.Elements.hom_ext; rfl }
   unitIso := NatIso.ofComponents (fun x =>
@@ -904,18 +904,18 @@ private theorem associatedClassesChangeOfFields_naturality
   let : 𝓕.p.op.IsFibered := hp.cofibered.isFibered
   let incB := (changeOfFieldsFiberInclusion S 𝓕.p B).obj a
   let oldFiberOp : 𝓕.p.op.Fiber (Opposite.op (comp.obj B)) :=
-    ⟨Opposite.op a.1, congrArg Opposite.op a.2⟩
+    ⟨Opposite.op a.val, congrArg Opposite.op a.property⟩
   let oldPBop := 𝓕.p.op.pullbackFiber oldFiberOp (comp.map f).op
   let a' : 𝓕.p.Fiber (comp.obj C) :=
-    ⟨Opposite.unop oldPBop.1, congrArg Opposite.unop oldPBop.2⟩
-  let oldArrow := (Functor.IsPreFibered.pullbackMap oldFiberOp.2
+    ⟨Opposite.unop oldPBop.val, congrArg Opposite.unop oldPBop.property⟩
+  let oldArrow := (Functor.IsPreFibered.pullbackMap oldFiberOp.property
     (comp.map f).op).unop
   have hOldLift : 𝓕.p.IsHomLift (comp.map f) oldArrow := by
-    refine IsHomLift.of_fac 𝓕.p (comp.map f) oldArrow a.2 a'.2 ?_
+    refine IsHomLift.of_fac 𝓕.p (comp.map f) oldArrow a.property a'.property ?_
     simpa [oldArrow, oldPBop, oldFiberOp, Functor.op, op_comp] using
       congrArg Quiver.Hom.unop
         (IsHomLift.fac 𝓕.p.op (comp.map f).op
-          (Functor.IsPreFibered.pullbackMap oldFiberOp.2 (comp.map f).op))
+          (Functor.IsPreFibered.pullbackMap oldFiberOp.property (comp.map f).op))
   have hOldMap : oldClasses.map (comp.map f)
       (classOf 𝓕 hp.cofibered a) =
       classOf 𝓕 hp.cofibered a' := by
@@ -958,17 +958,17 @@ private theorem associatedClassesChangeOfFields_naturality
       _ = _ := e.symm_apply_apply _
   let : q.op.IsFibered := hq.cofibered.isFibered
   let newFiberOp : q.op.Fiber (Opposite.op B) :=
-    ⟨Opposite.op incB.1, congrArg Opposite.op incB.2⟩
+    ⟨Opposite.op incB.val, congrArg Opposite.op incB.property⟩
   let newPBop := q.op.pullbackFiber newFiberOp f.op
   let b : q.Fiber C :=
-    ⟨Opposite.unop newPBop.1, congrArg Opposite.unop newPBop.2⟩
-  let newArrow := (Functor.IsPreFibered.pullbackMap newFiberOp.2 f.op).unop
+    ⟨Opposite.unop newPBop.val, congrArg Opposite.unop newPBop.property⟩
+  let newArrow := (Functor.IsPreFibered.pullbackMap newFiberOp.property f.op).unop
   have hNewLift : q.IsHomLift f newArrow := by
-    refine IsHomLift.of_fac q f newArrow incB.2 b.2 ?_
+    refine IsHomLift.of_fac q f newArrow incB.property b.property ?_
     simpa [newArrow, newPBop, newFiberOp, Functor.op, op_comp] using
       congrArg Quiver.Hom.unop
         (IsHomLift.fac q.op f.op
-          (Functor.IsPreFibered.pullbackMap newFiberOp.2 f.op))
+          (Functor.IsPreFibered.pullbackMap newFiberOp.property f.op))
   have hNewMap : newClasses.map f
       (classOf 𝓖 hq.cofibered incB) =
       classOf 𝓖 hq.cofibered b := by
@@ -989,13 +989,13 @@ private theorem associatedClassesChangeOfFields_naturality
         q.op.isoClassMk newPBop :=
       Functor.isoClassPresheaf_map_isoClassMk (p := q.op) f.op newFiberOp
     have hWA' : q.op.isoClassMk newPBop = q.op.isoClassMk
-        (⟨Opposite.op incC.1, congrArg Opposite.op incC.2⟩ :
+        (⟨Opposite.op incC.val, congrArg Opposite.op incC.property⟩ :
           q.op.Fiber (Opposite.op C)) := by
       exact hPB.symm.trans hWA
     have hClassRep : Quotient.mk (isIsomorphicSetoid (q.Fiber C)) b =
         Quotient.mk (isIsomorphicSetoid (q.Fiber C)) incC := by
       obtain ⟨i⟩ := Quotient.exact hWA'
-      let i' : b.1 ≅ incC.1 := {
+      let i' : b.val ≅ incC.val := {
         hom := by simpa [b, incC] using i.inv.val.unop
         inv := by simpa [b, incC] using i.hom.val.unop
         hom_inv_id := by

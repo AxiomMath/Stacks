@@ -63,9 +63,9 @@ private theorem leftAction_action_v_apply (L : LeftModule A)
     (a : A.grading n) (y : M.X p) :
     ((leftAction A L M i).action n a).v p (p + n) rfl y =
       i.hom.f (p + n)
-        (⟨(a : A.A) • (show L.grading p from i.inv.f p y).1, by
+        (⟨(a : A.A) • (show L.grading p from i.inv.f p y).val, by
           simpa only [add_comm] using
-            L.smul_mem n p (a : A.A) _ a.property (show L.grading p from i.inv.f p y).2⟩ :
+            L.smul_mem n p (a : A.A) _ a.property (show L.grading p from i.inv.f p y).property⟩ :
           L.grading (p + n)) :=
   rfl
 
@@ -103,14 +103,16 @@ theorem toEndomorphismHom_spec_surjective_eq_iff (M : CochainComplex (ModuleCat.
       toEndomorphismHom A L M i = toEndomorphismHom A L' M i' ↔
         ∀ (n p : ℤ) (a : A.grading n) (y : M.X p),
           i.hom.f (p + n)
-              (⟨(a : A.A) • (show L.grading p from i.inv.f p y).1, by
+              (⟨(a : A.A) • (show L.grading p from i.inv.f p y).val, by
                 simpa only [add_comm] using
-                  L.smul_mem n p (a : A.A) _ a.property (show L.grading p from i.inv.f p y).2⟩ :
+                  L.smul_mem n p (a : A.A) _ a.property
+                      (show L.grading p from i.inv.f p y).property⟩ :
                 L.grading (p + n)) =
             i'.hom.f (p + n)
-              (⟨(a : A.A) • (show L'.grading p from i'.inv.f p y).1, by
+              (⟨(a : A.A) • (show L'.grading p from i'.inv.f p y).val, by
                 simpa only [add_comm] using
-                  L'.smul_mem n p (a : A.A) _ a.property (show L'.grading p from i'.inv.f p y).2⟩ :
+                  L'.smul_mem n p (a : A.A) _ a.property
+                      (show L'.grading p from i'.inv.f p y).property⟩ :
                 L'.grading (p + n))) := by
   refine ⟨?_, ?_, ?_⟩
   · intro L i n p a x

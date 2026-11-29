@@ -111,12 +111,22 @@ variable (X : RingedSiteOverBase.{u})
 instance : X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u}) :=
   Stacks.hasSheafCompose_forget₂_commRingCat X.J
 
-/-- Sheafification of abelian presheaves exists on the small site of `X`. -/
-instance : HasSheafify X.J AddCommGrpCat.{u} :=
+/-- Sheafification of abelian presheaves exists on the small site of `X`.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem hasSheafify_addCommGrpCat : HasSheafify X.J AddCommGrpCat.{u} :=
   AlgebraicGeometry.SheafOfModules.siteHasSheafify
 
-/-- On the small site of `X`, sheafification inverts exactly the locally bijective maps. -/
-instance : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
+/-- On the small site of `X`, sheafification inverts exactly the locally bijective maps.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem wEqualsLocallyBijective_addCommGrpCat : X.J.WEqualsLocallyBijective AddCommGrpCat.{u} :=
   AlgebraicGeometry.SheafOfModules.siteWEqualsLocallyBijective
 
 /-- The sheaf of differentials `Ω_{X/Y} = Ω_{O_X/g⁻¹O_Y}`: the sheaf of `O_X`-modules

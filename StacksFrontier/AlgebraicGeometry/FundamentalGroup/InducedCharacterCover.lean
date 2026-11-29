@@ -262,7 +262,7 @@ theorem isOpen_stabilizer_inducedTorsor (hV : IsOpen (V : Set (EtaleFundamentalG
       Set (EtaleFundamentalGroup X x)) := by
   obtain ⟨g, a, rfl⟩ := InducedTorsor.surjective_mk s
   set W : Set (EtaleFundamentalGroup X x) := Subtype.val '' {v : V | χ v = 0}
-  have hW : IsOpen W := hV.isOpenMap_subtype_val _ (hχc.isOpen_fiber 0)
+  have hW : IsOpen W := hV.isOpenMap_subtypeVal _ (hχc.isOpen_fiber 0)
   have : (MulAction.stabilizer (EtaleFundamentalGroup X x) (InducedTorsor.mk g a :
       InducedTorsor V χ hadd) : Set (EtaleFundamentalGroup X x)) =
       (fun g₀ => (g₀ * g)⁻¹ * g) ⁻¹' W := by
@@ -273,8 +273,8 @@ theorem isOpen_stabilizer_inducedTorsor (hV : IsOpen (V : Set (EtaleFundamentalG
     · rintro ⟨h, ha⟩
       exact ⟨⟨_, h⟩, by simpa using (left_eq_add.1 ha), rfl⟩
     · rintro ⟨v, hv, hv'⟩
-      refine ⟨hv' ▸ v.2, ?_⟩
-      have : (⟨(g₀ * g)⁻¹ * g, hv' ▸ v.2⟩ : V) = v := Subtype.ext hv'.symm
+      refine ⟨hv' ▸ v.property, ?_⟩
+      have : (⟨(g₀ * g)⁻¹ * g, hv' ▸ v.property⟩ : V) = v := Subtype.ext hv'.symm
       rw [this, hv, add_zero]
   rw [this]
   exact hW.preimage ((continuous_id.mul continuous_const).inv.mul continuous_const)

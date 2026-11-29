@@ -73,7 +73,7 @@ variable {W : Subgroup G} {σ : G}
 /-- If some `σ ^ j * x` lies in `W`, then so does `σ ^ shiftIndex W σ x * x`. -/
 lemma pow_shiftIndex_mul_mem {x : G} (h : ∃ j : ℕ, σ ^ j * x ∈ W) :
     σ ^ shiftIndex W σ x * x ∈ W :=
-  Nat.sInf_mem h
+  Nat.sInf_mem (s := {j : ℕ | σ ^ j * x ∈ W}) h
 
 /-- `shiftIndex W σ x ≤ j` whenever `σ ^ j * x ∈ W`. -/
 lemma shiftIndex_le {x : G} {j : ℕ} (hj : σ ^ j * x ∈ W) : shiftIndex W σ x ≤ j :=
@@ -222,7 +222,7 @@ variable {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
 def coindLeftTranslate (σ : G) (f : CoindRes N M) : CoindRes N M :=
   ⟨fun x ↦ (M.obj.obj.ρ σ).asHom.hom (coindVal f (σ⁻¹ * x)), fun h x ↦ by
       have hc : σ⁻¹ * (h : G) * σ ∈ N := by
-        simpa using hN.conj_mem h h.2 σ⁻¹
+        simpa using hN.conj_mem h h.property σ⁻¹
       change (M.obj.obj.ρ σ).asHom.hom (coindVal f (σ⁻¹ * ((h : G) * x))) =
         (M.obj.obj.ρ h).asHom.hom ((M.obj.obj.ρ σ).asHom.hom (coindVal f (σ⁻¹ * x)))
       rw [show σ⁻¹ * ((h : G) * x) = (σ⁻¹ * h * σ) * (σ⁻¹ * x) by group,
@@ -264,8 +264,8 @@ lemma coindShiftSubHom_apply (σ : G) (f : CoindRes N M) (x : G) :
 /-- **The morphism `f ↦ σ • f(σ⁻¹ · -) - f` of `Coind_N^G M`.** It commutes with the action of
 `G` by right translation because left and right translations commute. -/
 def coindShiftSub (σ : G) :
-    (coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtype_val).obj M) ⟶
-      (coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtype_val).obj M) :=
+    (coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtypeVal).obj M) ⟶
+      (coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtypeVal).obj M) :=
   (gModuleHomEquiv G _ _).symm ⟨coindShiftSubHom N σ, fun g f ↦ Subtype.ext (funext fun x ↦ by
     change (M.obj.obj.ρ σ).asHom.hom (coindVal f (σ⁻¹ * x * g)) - coindVal f (x * g) =
       (M.obj.obj.ρ σ).asHom.hom (coindVal f (σ⁻¹ * (x * g))) - coindVal f (x * g)
@@ -297,7 +297,7 @@ lemma coindConstFun_apply (m : M.obj.obj.V) (x : G) :
 /-- **The inclusion `M → Coind_N^G M`**, `m ↦ (x ↦ x • m)`: the unit of restriction and
 coinduction, written out. -/
 def coindConst :
-    M ⟶ (coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtype_val).obj M) :=
+    M ⟶ (coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtypeVal).obj M) :=
   (gModuleHomEquiv G _ _).symm
     ⟨{ toFun := coindConstFun N
        map_zero' := Subtype.ext (funext fun x ↦ by
@@ -451,7 +451,7 @@ theorem coindShiftSub_surjective (hM : ∀ x : M.obj.obj.V, ∃ k : ℕ, ℓ ^ k
     Function.Surjective (coindShiftSub (M := M) N σ).hom.hom.hom.hom := by
   intro f
   obtain ⟨b, hb⟩ := exists_pow_smul_coinduction_eq_zero
-    (N := (restriction N.subtype continuous_subtype_val).obj M) hM f
+    (N := (restriction N.subtype continuous_subtypeVal).obj M) hM f
   have hbx : ∀ x, ℓ ^ b • coindVal f x = 0 := fun x ↦
     congrFun (congrArg Subtype.val hb) x
   obtain ⟨V, hV⟩ := exists_isAdapted f
@@ -480,7 +480,7 @@ theorem coindShiftSub_surjective (hM : ∀ x : M.obj.obj.V, ∃ k : ℕ, ℓ ^ k
   let g : CoindRes N M := ⟨fun x ↦ (M.obj.obj.ρ x).asHom.hom (ψ x), fun h x ↦ by
       change (M.obj.obj.ρ ((h : G) * x)).asHom.hom (ψ ((h : G) * x)) =
         (M.obj.obj.ρ h).asHom.hom ((M.obj.obj.ρ x).asHom.hom (ψ x))
-      rw [ρ_mul_apply, hψl _ h.2],
+      rw [ρ_mul_apply, hψl _ h.property],
     Subgroup.isOpen_mono (H₁ := V.toSubgroup ⊓ W'.toSubgroup)
       (fun u hu x ↦ by
         change (M.obj.obj.ρ (x * u)).asHom.hom (ψ (x * u)) = (M.obj.obj.ρ x).asHom.hom (ψ x)
@@ -530,11 +530,11 @@ theorem subsingleton_ext_of_procyclic_quotient {d : ℕ}
     Subsingleton (Abelian.Ext (trivialGModule.{v, max v w} G (ULift.{max v w} ℤ)) M q) := by
   obtain ⟨q, rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
   have hS := coindShiftShortComplex_shortExact (M := M) hgen hdeep hM
-  have hR : ∀ x : ((restriction N.subtype continuous_subtype_val).obj M).obj.obj.V,
+  have hR : ∀ x : ((restriction N.subtype continuous_subtypeVal).obj M).obj.obj.V,
       ∃ k : ℕ, ℓ ^ k • x = 0 := hM
   have hcoind : ∀ n, d < n → Subsingleton (Abelian.Ext
       (trivialGModule.{v, max v w} G (ULift.{max v w} ℤ))
-      ((coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtype_val).obj M)) n) :=
+      ((coinduction.{v, w} N).obj ((restriction N.subtype continuous_subtypeVal).obj M)) n) :=
     fun n hn ↦ by
       have := hNd _ hR n hn
       exact (shapiroAddEquiv.{v, w} N _ n).symm.injective.subsingleton

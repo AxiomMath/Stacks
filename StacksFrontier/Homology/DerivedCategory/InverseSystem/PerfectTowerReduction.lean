@@ -166,10 +166,10 @@ theorem exists_eq_pow_smul_of_limitCohomologyProjection_eq_zero_and_pow_smul_mem
       Category.assoc, ShortComplex.homologyFunctorIso, Functor.isoWhiskerLeft,
       Functor.isoWhiskerRight, Iso.trans, Iso.symm, Functor.associator,
       NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
-    all_goals dsimp only [HomologicalComplex.homologyFunctor,
+    dsimp only [HomologicalComplex.homologyFunctor,
       HomologicalComplex.shortComplexFunctor, ShortComplex.homologyFunctor]
-    all_goals simp
-    all_goals rfl
+    simp
+    rfl
   have restrictHomologyIsoOfHom_comp_Q : ∀ {R S A : Type} [CommRing R] [CommRing S]
       [CommRing A] (f : R →+* S) (g : S →+* A) (i : ℤ)
       (P : CochainComplex (ModuleCat.{v} A) ℤ),

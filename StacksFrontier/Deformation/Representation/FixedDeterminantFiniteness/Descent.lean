@@ -131,9 +131,8 @@ theorem span_range_eq_top_of_congr [Finite n] (σ ρ₀ : N → Matrix n n S)
     (hcong : ∀ h i j, σ h i j - ρ₀ h i j ∈ maximalIdeal S) :
     Submodule.span S (Set.range σ) = ⊤ := by
   classical
-  refine top_le_iff.1 (Submodule.le_of_le_smul_of_le_jacobson_bot (I := maximalIdeal S)
-    (Module.Finite.fg_top) ?_ ?_)
-  · rw [jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+  refine top_le_iff.1 (Submodule.le_of_le_smul_of_le_jacobson (I := maximalIdeal S)
+    (Module.Finite.fg_top) (ringJacobson_eq_maximalIdeal S).ge ?_)
   intro X _
   choose c hc using fun x : S => hres (residue S x)
   let X₀ : Matrix n n (ZMod ℓ) := Matrix.of fun i j => c (X i j)
@@ -187,7 +186,7 @@ theorem eq_zero_of_trace_mul_eq_zero {ι : Type*} (v : ι → Matrix n n S)
 theorem mul_single_one_eq_sum {R : Type*} [CommRing R] (M : Matrix n n R) (b i₀ : n) :
     M * single b i₀ (1 : R) = ∑ k, M k b • single k i₀ (1 : R) := by
   ext a c
-  simp only [mul_apply, single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.mul_apply, single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
   by_cases hc : i₀ = c <;> simp [hc, eq_comm]
 
 /-- Entrywise congruence modulo the maximal ideal is equality of residue matrices. -/
@@ -288,7 +287,7 @@ theorem exists_conj_of_trace_eq (σ : N →* Matrix n n S) (ρ₀ : N →* Matri
     intro a b
     have h2 : alg ((single b i₀ (1 : ZMod ℓ)) a i₀) = (1 : Matrix n n S) a b := by
       by_cases hab : a = b
-      · simp [one_apply, hab]
+      · simp [Matrix.one_apply, hab]
       · simp [hab, Ne.symm hab]
     simpa [P, h2] using hΦcong (single b i₀ 1) a i₀
   have hPres : P.map (residue S) = 1 :=
@@ -305,9 +304,9 @@ theorem exists_conj_of_trace_eq (σ : N →* Matrix n n S) (ρ₀ : N →* Matri
   refine ⟨P, hPunit, hP1, fun g => ?_⟩
   ext a b
   have hl : (σ g * P) a b = (σ g * Φ (single b i₀ 1)) a i₀ := by
-    simp only [mul_apply, P, of_apply]
+    simp only [Matrix.mul_apply, P, of_apply]
   have hr : (P * (ρ₀ g).map alg) a b = (∑ k, (ρ₀ g k b) • Φ (single k i₀ 1)) a i₀ := by
-    simp only [mul_apply, P, of_apply, Matrix.sum_apply, Matrix.map_apply, hsmul,
+    simp only [Matrix.mul_apply, P, of_apply, Matrix.sum_apply, Matrix.map_apply, hsmul,
       Matrix.smul_apply, smul_eq_mul, mul_comm]
   rw [hl, hr, ← hequiv, mul_single_one_eq_sum, map_sum]
   simp only [map_smul]
@@ -342,7 +341,7 @@ theorem eq_map_of_eq_map_of_mem_normal {π : Type*} [Group π] (N : Subgroup π)
   set M : Matrix n n S := ((A⁻¹ * σ g : GL n S) : Matrix n n S)
   have hcomm : ∀ h : N, Commute ((ρ₀ h : Matrix n n (ZMod ℓ)).map alg) M := by
     intro ⟨h, hh⟩
-    have hk : g * h * g⁻¹ ∈ N := Subgroup.Normal.conj_mem ‹_› h hh g
+    have hk : g * h * g⁻¹ ∈ N := Subgroup.Normal.conj_mem h hh g
     have e1 := hN _ hk
     simp only [map_mul, map_inv, hN h hh] at e1
     have e2 : A⁻¹ * σ g * map alg (ρ₀ h) = map alg (ρ₀ h) * (A⁻¹ * σ g) := by

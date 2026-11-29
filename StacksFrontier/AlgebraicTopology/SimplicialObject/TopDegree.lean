@@ -112,11 +112,11 @@ def topInj (k : ℕ) : {β : ⦋k⦌ ⟶ ⦋k⦌ // Function.Injective β.toOrde
 
 private lemma eq_topSurj {k : ℕ} (α : {α : ⦋k⦌ ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom}) :
     α = topSurj k :=
-  Subtype.ext (eq_id_of_surjective α.1 α.2)
+  Subtype.ext (eq_id_of_surjective α.val α.property)
 
 private lemma eq_topInj {k : ℕ} (β : {β : ⦋k⦌ ⟶ ⦋k⦌ // Function.Injective β.toOrderHom}) :
     β = topInj k :=
-  Subtype.ext (eq_id_of_injective β.1 β.2)
+  Subtype.ext (eq_id_of_injective β.val β.property)
 
 end SimplexCategory
 
@@ -247,7 +247,7 @@ with `β = φ ∘ β'` if it does. -/
 @[implicit_reducible]
 noncomputable def injSum (A : 𝒜) (k : ℕ) : SimplicialObject 𝒜 where
   obj n := ⨁ fun _ : {β : ⦋k⦌ ⟶ n.unop // Function.Injective β.toOrderHom} => A
-  map {a b} φ := biproduct.matrix fun β β' => if β.1 = β'.1 ≫ φ.unop then 𝟙 A else 0
+  map {a b} φ := biproduct.matrix fun β β' => if β.val = β'.val ≫ φ.unop then 𝟙 A else 0
   map_id X := by
     refine biproduct.hom_ext' _ _ fun β => biproduct.hom_ext _ _ fun β' => ?_
     rw [Category.assoc, biproduct_ι_matrix_π, Category.comp_id]
@@ -261,7 +261,7 @@ noncomputable def injSum (A : 𝒜) (k : ℕ) : SimplicialObject 𝒜 where
     rw [Category.assoc, biproduct_ι_matrix_π, Category.assoc, biproduct_ι_matrix_π]
     have hs : ∀ (x : ⦋k⦌ ⟶ Y.unop) (mor : {β' : ⦋k⦌ ⟶ Y.unop //
         Function.Injective β'.toOrderHom} → (A ⟶ A)),
-        (∑ β', mor β' ≫ (if β'.1 = x then 𝟙 A else 0)) =
+        (∑ β', mor β' ≫ (if β'.val = x then 𝟙 A else 0)) =
           if h : Function.Injective x.toOrderHom then mor ⟨x, h⟩ else 0 := by
       intro x mor
       by_cases hx : Function.Injective x.toOrderHom
@@ -273,30 +273,30 @@ noncomputable def injSum (A : 𝒜) (k : ℕ) : SimplicialObject 𝒜 where
         · simp
       · rw [dite_eq_right hx]
         refine Finset.sum_eq_zero fun β' _ => ?_
-        rw [ite_eq_right (fun (e : β'.1 = x) => hx (e ▸ β'.2)), comp_zero]
-    try dsimp only
-    rw [hs (β''.1 ≫ g.unop) fun β' => if β.1 = β'.1 ≫ f.unop then 𝟙 A else 0]
-    by_cases hx : Function.Injective (β''.1 ≫ g.unop).toOrderHom
+        rw [ite_eq_right (fun (e : β'.val = x) => hx (e ▸ β'.property)), comp_zero]
+    dsimp only
+    rw [hs (β''.val ≫ g.unop) fun β' => if β.val = β'.val ≫ f.unop then 𝟙 A else 0]
+    by_cases hx : Function.Injective (β''.val ≫ g.unop).toOrderHom
     · simp only [dite_eq_left hx, unop_comp, Category.assoc]
     · rw [dite_eq_right hx, ite_eq_right]
       intro e
       refine hx (injective_of_comp _ f.unop ?_)
       rw [unop_comp] at e
       rw [Category.assoc, ← e]
-      exact β.2
+      exact β.property
 
 lemma injSum_map (A : 𝒜) (k : ℕ) {a b : SimplexCategoryᵒᵖ} (φ : a ⟶ b) :
     (injSum A k).map φ =
       biproduct.matrix fun (β : {β : ⦋k⦌ ⟶ a.unop // Function.Injective β.toOrderHom})
         (β' : {β : ⦋k⦌ ⟶ b.unop // Function.Injective β.toOrderHom}) =>
-          if β.1 = β'.1 ≫ φ.unop then 𝟙 A else 0 :=
+          if β.val = β'.val ≫ φ.unop then 𝟙 A else 0 :=
   rfl
 
 lemma surjSum_map (A : 𝒜) (k : ℕ) {a b : SimplexCategoryᵒᵖ} (φ : a ⟶ b) :
     (surjSum A k).map φ =
       biproduct.matrix fun (α : {α : a.unop ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom})
         (α' : {α : b.unop ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom}) =>
-          if α'.1 = φ.unop ≫ α.1 then 𝟙 A else 0 :=
+          if α'.val = φ.unop ≫ α.val then 𝟙 A else 0 :=
   rfl
 
 variable {k : ℕ}
@@ -307,8 +307,8 @@ degree `k` term: the summand `α` of the degree `n` term is the image of that on
 private lemma ι_comp_app_surjSum {A : 𝒜} {G : SimplicialObject 𝒜} (γ : surjSum A k ⟶ G)
     (n : SimplexCategory) (α : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom}) :
     biproduct.ι (fun _ => A) α ≫ γ.app (op n) =
-      (biproduct.ι (fun _ => A) (topSurj k) ≫ γ.app (op ⦋k⦌)) ≫ G.map α.1.op := by
-  have h : biproduct.ι (fun _ => A) (topSurj k) ≫ (surjSum A k).map α.1.op =
+      (biproduct.ι (fun _ => A) (topSurj k) ≫ γ.app (op ⦋k⦌)) ≫ G.map α.val.op := by
+  have h : biproduct.ι (fun _ => A) (topSurj k) ≫ (surjSum A k).map α.val.op =
       biproduct.ι (fun _ => A) α := by
     refine biproduct.hom_ext _ _ fun β => ?_
     rw [Category.assoc]
@@ -319,7 +319,7 @@ private lemma ι_comp_app_surjSum {A : 𝒜} {G : SimplicialObject 𝒜} (γ : s
     · rw [ite_eq_right (fun e => hβ (Subtype.ext (by simpa [topSurj] using e))),
         biproduct.ι_π_ne _ (Ne.symm hβ)]
   calc biproduct.ι (fun _ => A) α ≫ γ.app (op n)
-      = (biproduct.ι (fun _ => A) (topSurj k) ≫ (surjSum A k).map α.1.op) ≫ γ.app (op n) := by
+      = (biproduct.ι (fun _ => A) (topSurj k) ≫ (surjSum A k).map α.val.op) ≫ γ.app (op n) := by
         rw [h]
     _ = _ := by rw [Category.assoc, γ.naturality, Category.assoc]
 
@@ -328,8 +328,8 @@ summand `id` of the degree `k` term. -/
 private lemma app_comp_π_injSum {A : 𝒜} {G : SimplicialObject 𝒜} (γ : G ⟶ injSum A k)
     (n : SimplexCategory) (β : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom}) :
     γ.app (op n) ≫ biproduct.π (fun _ => A) β =
-      G.map β.1.op ≫ γ.app (op ⦋k⦌) ≫ biproduct.π (fun _ => A) (topInj k) := by
-  have h : (injSum A k).map β.1.op ≫ biproduct.π (fun _ => A) (topInj k) =
+      G.map β.val.op ≫ γ.app (op ⦋k⦌) ≫ biproduct.π (fun _ => A) (topInj k) := by
+  have h : (injSum A k).map β.val.op ≫ biproduct.π (fun _ => A) (topInj k) =
       biproduct.π (fun _ => A) β := by
     refine biproduct.hom_ext' _ _ fun β'' => ?_
     refine (biproduct_ι_matrix_π _ _ _).trans ?_
@@ -339,7 +339,7 @@ private lemma app_comp_π_injSum {A : 𝒜} {G : SimplicialObject 𝒜} (γ : G 
     · rw [ite_eq_right (fun e => hβ (Subtype.ext (by simpa [topInj] using e))),
         biproduct.ι_π_ne _ hβ]
   calc γ.app (op n) ≫ biproduct.π (fun _ => A) β
-      = γ.app (op n) ≫ (injSum A k).map β.1.op ≫ biproduct.π (fun _ => A) (topInj k) := by
+      = γ.app (op n) ≫ (injSum A k).map β.val.op ≫ biproduct.π (fun _ => A) (topInj k) := by
         rw [h]
     _ = _ := by rw [← Category.assoc, ← γ.naturality, Category.assoc]
 
@@ -385,16 +385,16 @@ private noncomputable def surjDesc {A : 𝒜} {G : SimplicialObject 𝒜} (f : A
     (hf : ∀ (n : SimplexCategory) (ψ : n ⟶ ⦋k⦌), ¬ Function.Surjective ψ.toOrderHom →
       f ≫ G.map ψ.op = 0) :
     surjSum A k ⟶ G where
-  app n := biproduct.desc fun α => f ≫ G.map α.1.op
+  app n := biproduct.desc fun α => f ≫ G.map α.val.op
   naturality a b φ := by
     refine biproduct.hom_ext' _ _ fun α => ?_
     rw [surjSum_map]
     simp only [biproduct.ι_matrix_assoc, biproduct.lift_desc, biproduct.ι_desc_assoc]
     rw [subtype_indicator_sum (fun β : b.unop ⟶ ⦋k⦌ => Function.Surjective β.toOrderHom) A
-      (G.obj b) (φ.unop ≫ α.1) fun β => f ≫ G.map β.1.op]
-    by_cases hs : Function.Surjective (φ.unop ≫ α.1).toOrderHom
+      (G.obj b) (φ.unop ≫ α.val) fun β => f ≫ G.map β.val.op]
+    by_cases hs : Function.Surjective (φ.unop ≫ α.val).toOrderHom
     · simp only [dite_eq_left hs, op_comp, Quiver.Hom.op_unop, Functor.map_comp, Category.assoc]
-    · have e : α.1.op ≫ φ = (φ.unop ≫ α.1).op := by simp
+    · have e : α.val.op ≫ φ = (φ.unop ≫ α.val).op := by simp
       rw [dite_eq_right hs, Category.assoc, ← G.map_comp, e, hf _ _ hs]
 
 /-- The morphism `G ⟶ injSum A k` given on the summand `β` of the degree `n` term by
@@ -403,14 +403,14 @@ private noncomputable def injLift {A : 𝒜} {G : SimplicialObject 𝒜} (f : G 
     (hf : ∀ (n : SimplexCategory) (ψ : ⦋k⦌ ⟶ n), ¬ Function.Injective ψ.toOrderHom →
       G.map ψ.op ≫ f = 0) :
     G ⟶ injSum A k where
-  app n := biproduct.lift fun β => G.map β.1.op ≫ f
+  app n := biproduct.lift fun β => G.map β.val.op ≫ f
   naturality a b φ := by
     refine biproduct.hom_ext _ _ fun β' => ?_
     simp only [Category.assoc, biproduct.lift_π, injSum_map, biproduct.matrix_π,
       biproduct.lift_desc]
     have hs : ∀ (x : ⦋k⦌ ⟶ a.unop) (mor : {β : ⦋k⦌ ⟶ a.unop //
         Function.Injective β.toOrderHom} → (G.obj a ⟶ G _⦋k⦌)),
-        (∑ β, mor β ≫ f ≫ (if β.1 = x then 𝟙 A else 0)) =
+        (∑ β, mor β ≫ f ≫ (if β.val = x then 𝟙 A else 0)) =
           if h : Function.Injective x.toOrderHom then mor ⟨x, h⟩ ≫ f else 0 := by
       intro x mor
       by_cases hx : Function.Injective x.toOrderHom
@@ -422,10 +422,10 @@ private noncomputable def injLift {A : 𝒜} {G : SimplicialObject 𝒜} (f : G 
         · simp
       · rw [dite_eq_right hx]
         refine Finset.sum_eq_zero fun β _ => ?_
-        rw [ite_eq_right (fun (e : β.1 = x) => hx (e ▸ β.2)), comp_zero, comp_zero]
-    rw [hs (β'.1 ≫ φ.unop) fun β => G.map β.1.op]
-    have e : φ ≫ β'.1.op = (β'.1 ≫ φ.unop).op := by simp
-    by_cases hi : Function.Injective (β'.1 ≫ φ.unop).toOrderHom
+        rw [ite_eq_right (fun (e : β.val = x) => hx (e ▸ β.property)), comp_zero, comp_zero]
+    rw [hs (β'.val ≫ φ.unop) fun β => G.map β.val.op]
+    have e : φ ≫ β'.val.op = (β'.val ≫ φ.unop).op := by simp
+    by_cases hi : Function.Injective (β'.val ≫ φ.unop).toOrderHom
     · simp only [dite_eq_left hi, op_comp, Quiver.Hom.op_unop, Functor.map_comp, Category.assoc]
     · rw [dite_eq_right hi, ← Category.assoc, ← G.map_comp, e, hf _ _ hi]
 
@@ -441,7 +441,7 @@ private lemma ι_topSurj_comp_map_eq_zero (m : SimplexCategory.Truncated k) (φ 
   refine biproduct.hom_ext _ _ fun α => ?_
   rw [Category.assoc, zero_comp]
   refine (biproduct_ι_matrix_π _ _ _).trans (ite_eq_right fun h => hφ ?_)
-  have := α.2
+  have := α.property
   rw [h] at this
   simp only [topSurj] at this
   exact this
@@ -455,7 +455,7 @@ private lemma map_comp_π_topInj_eq_zero (m : SimplexCategory.Truncated k) (ψ :
   refine biproduct.hom_ext' _ _ fun β => ?_
   rw [comp_zero]
   refine (biproduct_ι_matrix_π _ _ _).trans (ite_eq_right fun h => hψ ?_)
-  have := β.2
+  have := β.property
   rw [h] at this
   simp only [topInj, Category.id_comp] at this
   exact this
@@ -509,7 +509,7 @@ private lemma isLeftKanExtension_surjSum :
     refine biproduct.hom_ext' _ _ fun α => ?_
     rw [ι_comp_app_surjSum γ n α, htop]
     exact (biproduct.ι_desc (fun α' : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom} =>
-      β.app (op ⦋k⦌ₖ) ≫ G.map α'.1.op) α).symm
+      β.app (op ⦋k⦌ₖ) ≫ G.map α'.val.op) α).symm
 
 /-- `injSum A k` is the right Kan extension `cosk_k U` of `U`. -/
 private lemma isRightKanExtension_injSum :
@@ -532,7 +532,7 @@ private lemma isRightKanExtension_injSum :
     refine biproduct.hom_ext _ _ fun β' => ?_
     rw [app_comp_π_injSum γ n β', htop]
     exact (biproduct.lift_π (fun β'' : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom} =>
-      G.map β''.1.op ≫ β.app (op ⦋k⦌ₖ)) β').symm
+      G.map β''.val.op ≫ β.app (op ⦋k⦌ₖ)) β').symm
 
 omit hU
 
@@ -587,11 +587,11 @@ monomorphism. -/
 private lemma mono_matrix (A : 𝒜) (n : SimplexCategory) (k : ℕ) :
     Mono (biproduct.matrix fun (α : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom})
       (β : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom}) =>
-        if β.1 ≫ α.1 = 𝟙 _ then 𝟙 A else 0) := by
+        if β.val ≫ α.val = 𝟙 _ then 𝟙 A else 0) := by
   refine Preadditive.mono_of_cancel_zero _ fun {P} g hg => ?_
   have hcomp : ∀ β : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom},
       ∑ α : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom},
-        (g ≫ biproduct.π (fun _ => A) α) ≫ (if β.1 ≫ α.1 = 𝟙 _ then 𝟙 A else 0) = 0 := by
+        (g ≫ biproduct.π (fun _ => A) α) ≫ (if β.val ≫ α.val = 𝟙 _ then 𝟙 A else 0) = 0 := by
     intro β
     have h1 := congrArg (· ≫ biproduct.π (fun _ => A) β) hg
     simp only [Category.assoc, biproduct.matrix_π, zero_comp] at h1
@@ -607,23 +607,23 @@ private lemma mono_matrix (A : 𝒜) (n : SimplexCategory) (k : ℕ) :
     refine WellFounded.induction
       (C := fun α'' => g ≫ biproduct.π (fun _ => A) α'' = 0)
       (measure fun α'' : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom} =>
-        N - weight α''.1).wf α' fun α' ih => ?_
-    have h := hcomp ⟨sec α'.1 α'.2, sec_injective α'.1 α'.2⟩
+        N - weight α''.val).wf α' fun α' ih => ?_
+    have h := hcomp ⟨sec α'.val α'.property, sec_injective α'.val α'.property⟩
     rw [Finset.sum_eq_single α'] at h
-    · rwa [ite_eq_left (sec_comp α'.1 α'.2), Category.comp_id] at h
+    · rwa [ite_eq_left (sec_comp α'.val α'.property), Category.comp_id] at h
     · intro α _ hne
-      by_cases hα : sec α'.1 α'.2 ≫ α.1 = 𝟙 _
-      · have hle := le_of_sec_comp α.1 α'.1 α'.2 hα
-        have hex : ∃ i ∈ Finset.univ, ((α'.1.toOrderHom i : Fin (k + 1)) : ℕ) <
-            ((α.1.toOrderHom i : Fin (k + 1)) : ℕ) := by
+      by_cases hα : sec α'.val α'.property ≫ α.val = 𝟙 _
+      · have hle := le_of_sec_comp α.val α'.val α'.property hα
+        have hex : ∃ i ∈ Finset.univ, ((α'.val.toOrderHom i : Fin (k + 1)) : ℕ) <
+            ((α.val.toOrderHom i : Fin (k + 1)) : ℕ) := by
           by_contra hcon
           push Not at hcon
           exact hne (Subtype.ext (SimplexCategory.Hom.ext _ _ (OrderHom.ext _ _ (funext fun i =>
             le_antisymm (Fin.le_iff_val_le_val.mpr (hcon i (Finset.mem_univ _))) (hle i)))))
-        have hlt : weight α'.1 < weight α.1 :=
+        have hlt : weight α'.val < weight α.val :=
           Finset.sum_lt_sum (fun i _ => Fin.le_iff_val_le_val.mp (hle i)) hex
-        have := hN α.1
-        rw [ih α (show N - weight α.1 < N - weight α'.1 by omega), zero_comp]
+        have := hN α.val
+        rw [ih α (show N - weight α.val < N - weight α'.val by omega), zero_comp]
       · rw [ite_eq_right hα, comp_zero]
     · intro h
       exact absurd (Finset.mem_univ _) h
@@ -683,7 +683,7 @@ private lemma app_eq_matrix {A : 𝒜} (c : surjSum A k ⟶ injSum A k)
     c.app (op n) =
       biproduct.matrix fun (α : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom})
         (β : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom}) =>
-          if β.1 ≫ α.1 = 𝟙 _ then 𝟙 A else 0 := by
+          if β.val ≫ α.val = 𝟙 _ then 𝟙 A else 0 := by
   have h' : c.app (op ⦋k⦌) ≫ biproduct.π (fun _ => A) (topInj k) =
       biproduct.π (fun _ => A) (topSurj k) := by
     refine biproduct.hom_ext' _ _ fun α₀ => ?_
@@ -738,7 +738,7 @@ theorem exists_iso_sk_surjSum_cosk_injSum {U : SimplicialObject.Truncated 𝒜 k
       (∀ n : SimplexCategory, (e₁.inv ≫ skToCosk U ≫ e₂.hom).app (op n) =
         biproduct.matrix fun (α : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom})
           (β : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom}) =>
-            if β.1 ≫ α.1 = 𝟙 _ then 𝟙 (U _⦋k⦌ₖ) else 0) ∧
+            if β.val ≫ α.val = 𝟙 _ then 𝟙 (U _⦋k⦌ₖ) else 0) ∧
       Mono (skToCosk U) := by
   refine ⟨app_top_injective_and_exists_iff hU, ?_⟩
   have := isLeftKanExtension_surjSum hU

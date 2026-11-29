@@ -156,8 +156,8 @@ public abbrev IsOpenVersality {S : Scheme.{u}} {X : Type vX} [Category.{wX} X]
     ∀ (x : X) (hx : q.obj x = U) (u₀ : U.left),
       IsFiniteTypePoint u₀ →
       IsVersalAt U q u₀ x hx →
-      ∃ V : U.left.Opens, u₀ ∈ V.1 ∧
-        ∀ (u : U.left), u ∈ V.1 →
+      ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
+        ∀ (u : U.left), u ∈ V.carrier →
           IsFiniteTypePoint u →
           IsVersalAt U q u x hx
 
@@ -214,8 +214,8 @@ public abbrev IsOpenVersalityOverSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS
     ∀ (x : X) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
       IsFiniteTypePoint u₀ →
       IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
-      ∃ V : U.left.Opens, u₀ ∈ V.1 ∧
-        ∀ (u : U.left), u ∈ V.1 →
+      ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
+        ∀ (u : U.left), u ∈ V.carrier →
           IsFiniteTypePoint u →
           IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx
 
@@ -240,15 +240,15 @@ public abbrev IsOpenVersalityMorphismOverSite (B : BigFppfSite.{u}) (S : Scheme.
     (_hpX : pX.IsFiberedInGroupoids) (_hpY : pY.IsFiberedInGroupoids)
     (_hF : F ⋙ pY = pX) : Prop :=
   ∀ (V : BigFppfOver B S hS), LocallyOfFiniteType (B.inclusion.map V.hom) →
-    ∀ (y : BigFppfOver B V.left.1 V.left.2 ⥤ Y), y ⋙ pY = Over.map V.hom →
+    ∀ (y : BigFppfOver B V.left.obj V.left.property ⥤ Y), y ⋙ pY = Over.map V.hom →
       let q := TwoFibreProductOver.fst (Over.map V.hom) pX pY y F ⋙ Over.post B.inclusion
-      ∀ (U : Over V.left.1), LocallyOfFiniteType U.hom →
+      ∀ (U : Over V.left.obj), LocallyOfFiniteType U.hom →
         ∀ (x : TwoFibreProductOver (Over.map V.hom) pX pY y F) (hx : q.obj x = U)
           (u₀ : U.left),
           IsFiniteTypePoint u₀ →
           IsVersalAt U q u₀ x hx →
-          ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-            ∀ u ∈ W.1, IsFiniteTypePoint u → IsVersalAt U q u x hx
+          ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+            ∀ u ∈ W.carrier, IsFiniteTypePoint u → IsVersalAt U q u x hx
 
 end
 
@@ -277,7 +277,7 @@ private lemma exists_pow_mul_eq_zero_of_localization_eq_zero
       rw [show J = (Submodule.span R ({s} : Set R)).annihilator from rfl,
         Submodule.mem_annihilator_span_singleton]
       simpa [smul_eq_mul, mul_comm] using hm
-    exact m.2 (hx hmem)
+    exact m.property (hx hmem)
   have hrad : f ∈ J.radical := by
     apply (PrimeSpectrum.zeroLocus_subset_zeroLocus_iff J (Ideal.span ({f} : Set R))).mp
       (by simpa only [PrimeSpectrum.zeroLocus_span] using hzero)
@@ -325,7 +325,7 @@ public theorem nonempty_artinAxiomsFunctor_iff_exists_isCompact_open
           (x.asIdeal.mul_mem_right b hst.2))
           (Submodule.sum_mem x.asIdeal fun i _ => x.asIdeal.mul_mem_right (g i) (hfi i))
       have hgen' : s * a + t * b + ∑ i, f i * g i = 1 := by simpa [s, t] using hgen
-      exact x.2.ne_top ((Ideal.eq_top_iff_one x.asIdeal).mpr (hgen' ▸ hsum))
+      exact x.isPrime.ne_top ((Ideal.eq_top_iff_one x.asIdeal).mpr (hgen' ▸ hsum))
     · intro x hx
       rcases Set.mem_iUnion.mp (show x ∈ W from hx) with ⟨i, hi⟩
       have hloc : algebraMap A (Localization.AtPrime x.asIdeal) s = 0 := by
@@ -337,24 +337,24 @@ public theorem nonempty_artinAxiomsFunctor_iff_exists_isCompact_open
       simpa [s] using hloc
   · rintro ⟨W, hWopen, hWcompact, hV, hvanish⟩
     let B : Type v := {f : A // (PrimeSpectrum.basicOpen f : Set _) ⊆ W}
-    have hcoverW : W ⊆ ⋃ f : B, (PrimeSpectrum.basicOpen f.1 : Set _) := by
+    have hcoverW : W ⊆ ⋃ f : B, (PrimeSpectrum.basicOpen f.val : Set _) := by
       intro x hx
       obtain ⟨U, ⟨f, rfl⟩, hxf, hUW⟩ :=
         PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx hWopen
       exact Set.mem_iUnion.mpr ⟨⟨f, hUW⟩, hxf⟩
     obtain ⟨T, hT⟩ := hWcompact.elim_finite_subcover
-      (fun f : B => (PrimeSpectrum.basicOpen f.1 : Set _))
+      (fun f : B => (PrimeSpectrum.basicOpen f.val : Set _))
       (fun f => PrimeSpectrum.isOpen_basicOpen) hcoverW
     let ι := Fin T.card
-    let pick : ι → B := fun i => (T.equivFin.symm i).1
-    let f : ι → A := fun i => (pick i).1
+    let pick : ι → B := fun i => (T.equivFin.symm i).val
+    let f : ι → A := fun i => (pick i).val
     have hT' : W ⊆ ⋃ i : ι, (PrimeSpectrum.basicOpen (f i) : Set _) := by
       intro x hx
       rcases Set.mem_iUnion₂.mp (hT hx) with ⟨j, hj, hjx⟩
       exact Set.mem_iUnion.mpr ⟨T.equivFin ⟨j, hj⟩, by simpa [f, pick] using hjx⟩
     have hfin : ∀ i : ι, ∃ n : ℕ, f i ^ n * s = 0 := fun i =>
       exists_pow_mul_eq_zero_of_localization_eq_zero (f i) s
-        (fun x hx => hvanish x ((pick i).2 hx))
+        (fun x hx => hvanish x ((pick i).property hx))
     choose e he using hfin
     let g : ι → A := fun i => f i ^ e i
     have hVcover : ∀ x : PrimeSpectrum A,

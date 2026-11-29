@@ -537,8 +537,8 @@ theorem exists_sectionModuleAction_eq_zero_of_locally [CompactSpace X] (s : L.se
           ((sectionSiteSheaf X))⟩).obj (H)).obj ((TensorPower.tensorPower (sectionSiteRing X)
           (sectionSiteSheaf X) L
           (((σ.sup ee : ℕ) : ℤ) + j))))).isSheaf⟩ : TopCat.Sheaf Ab X)
-    (fun i : (σ : Set X) => UU i.1) (⊤_ (Opens X.toRingedSpace.toPresheafedSpace))
-    (fun i => terminal.from (UU i.1)) ?_ _ 0 ?_
+    (fun i : (σ : Set X) => UU i.val) (⊤_ (Opens X.toRingedSpace.toPresheafedSpace))
+    (fun i => terminal.from (UU i.val)) ?_ _ 0 ?_
   · intro z _
     obtain ⟨y, hyσ, hzy⟩ : ∃ y ∈ σ, z ∈ UU y := by
       have h := hσ (Set.mem_univ z)
@@ -546,8 +546,8 @@ theorem exists_sectionModuleAction_eq_zero_of_locally [CompactSpace X] (s : L.se
     exact Opens.mem_iSup.2 ⟨⟨y, hyσ⟩, hzy⟩
   · intro i
     refine Eq.trans ?_ (map_zero _).symm
-    exact sectionModuleAction_restrict_eq_zero_of_le X L H s (ee i.1) (σ.sup ee)
-      (Finset.le_sup i.2) j t (UU i.1) (hzero i.1)
+    exact sectionModuleAction_restrict_eq_zero_of_le X L H s (ee i.val) (σ.sup ee)
+      (Finset.le_sup i.property) j t (UU i.val) (hzero i.val)
 
 end GradedAction
 

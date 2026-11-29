@@ -338,7 +338,7 @@ theorem isContinuous_of_isQuasiContinuous
   -- `G` is a sheaf for the `PD`-cover `𝒰` (since `𝒰.toPresieve ∈ PD (u.obj X)`).
   have hGsheaf : Presieve.IsSheafFor G.obj 𝒰.toPresieve := by
     have hGtype : Presieve.IsSheaf PD.toGrothendieck G.obj :=
-      (isSheaf_iff_isSheaf_of_type _ _).1 G.2
+      (isSheaf_iff_isSheaf_of_type _ _).1 G.property
     exact (Presieve.isSheaf_pretopology PD).1 hGtype 𝒰.toPresieve h𝒰PD
   -- Čech invariance under tautological equivalence: `G` is a sheaf for `u(𝒱)`.
   have hGimage : Presieve.IsSheafFor G.obj (𝒱.map u).toPresieve :=
@@ -463,7 +463,7 @@ theorem isContinuous_of_isQuasiContinuousPrecoverage
   change Presieve.IsSheafFor _ 𝒱.toPresieve
   obtain ⟨⟨𝒰, h𝒰, htaut⟩, hpb⟩ := hu 𝒱 hR
   have hGtype : Presieve.IsSheaf JD.toGrothendieck G.obj :=
-    (isSheaf_iff_isSheaf_of_type _ _).1 G.2
+    (isSheaf_iff_isSheaf_of_type _ _).1 G.property
   have hG𝒰 : Presieve.IsSheafFor G.obj 𝒰.toPresieve :=
     (Presieve.isSheafFor_iff_generate _).2
       (hGtype _ (Precoverage.generate_mem_toGrothendieck h𝒰))

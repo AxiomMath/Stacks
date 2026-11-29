@@ -272,7 +272,7 @@ theorem quotientModule_isLocalization :
     IsLocalization.AtPrime QuotientModule vanishAtZero where
   map_units y := by
     rw [Ideal.Quotient.algebraMap_eq]
-    exact isUnit_mk_of_notMem_vanishAtZero y.2
+    exact isUnit_mk_of_notMem_vanishAtZero y.property
   surj z := by
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective z
     exact ⟨⟨r, 1⟩, by simp [Ideal.Quotient.algebraMap_eq]⟩

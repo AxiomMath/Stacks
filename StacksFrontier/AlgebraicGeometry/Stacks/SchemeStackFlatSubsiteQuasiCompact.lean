@@ -65,7 +65,7 @@ theorem isQuasiCompactObject_of_isCocontinuous (hG : CoverPreserving J K G)
   obtain ⟨𝒱, φ, h𝒱, hfin⟩ := hx _ h₁
   let T : Set 𝒰.I₀ := Set.range φ.s₀
   let 𝒲 : PreZeroHypercover.{max u v} x :=
-    { I₀ := T, X := fun i => 𝒰.X i.1, f := fun i => 𝒰.f i.1 }
+    { I₀ := T, X := fun i => 𝒰.X i.val, f := fun i => 𝒰.f i.val }
   refine ⟨𝒲, { s₀ := Subtype.val, h₀ := fun _ => 𝟙 _, w₀ := fun _ => by simp [𝒲] }, ?_, ?_⟩
   · have h₂ : (𝒲.map G).sieve₀ ∈ K (G.obj x) := by
       refine K.superset_covering ?_ h𝒱
@@ -184,9 +184,6 @@ theorem flat_structureSheaf_map_schemeStack
     (f := (BigFppfOver.toScheme B S hS).map Z.obj.hom)).1 hflat
 
 section FreeResolution
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat

@@ -548,7 +548,7 @@ theorem exists_blowupEtaleChart [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ 
       rw [Category.assoc, hπS, ← Category.assoc]
     rw [Scheme.Hom.comp_apply] at hx
     rw [hx, Scheme.homOfLE_ι]
-    exact x.2.2
+    exact x.property.2
   let l : U'.toScheme ⟶ V.toScheme := IsOpenImmersion.lift V.ι (j ≫ π) hrange
   have hl : l ≫ V.ι = j ≫ π := IsOpenImmersion.lift_fac _ _ _
   have : Etale (l ≫ V.ι) := by

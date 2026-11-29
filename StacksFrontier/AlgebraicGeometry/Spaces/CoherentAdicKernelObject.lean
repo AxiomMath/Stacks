@@ -81,6 +81,11 @@ The system is indexed by `ℕᵒᵖ` and is zero-indexed: the term at `n` is the
 * [Stacks Project, Tag 08B4](https://stacks.math.columbia.edu/tag/08B4)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.mono_stableKernelImageIncl
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

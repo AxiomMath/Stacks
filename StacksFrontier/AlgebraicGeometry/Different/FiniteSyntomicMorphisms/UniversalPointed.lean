@@ -682,7 +682,7 @@ def openImmersionHomEquiv {X : Scheme.{u}} (U : X.Opens) (T : Scheme.{u}) :
   toFun g := ⟨g ≫ U.ι, by
     rintro _ ⟨t, rfl⟩
     exact ⟨g.base t, by simp⟩⟩
-  invFun a := IsOpenImmersion.lift U.ι a.1 a.2
+  invFun a := IsOpenImmersion.lift U.ι a.val a.property
   left_inv g := (cancel_mono U.ι).1 (IsOpenImmersion.lift_fac _ _ _)
   right_inv a := Subtype.ext (IsOpenImmersion.lift_fac _ _ _)
 

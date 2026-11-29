@@ -127,7 +127,7 @@ theorem h0FibreRank_eq_toENat_rank_globalFunctions_fibreOverFieldValuedPoint :
   let F := fiberOverField B S hS g.hom p
   let β : yoneda.obj (p.siteObject B S hS _) ⟶ yoneda.obj U := yonedaEquiv.symm p.value
   have hQ : IsAlgebraicSpace B S hS (pullback g.hom β) :=
-    isAlgebraicSpace_pullback B S hS g.hom β P.2 (isAlgebraicSpace_yoneda B S hS _)
+    isAlgebraicSpace_pullback B S hS g.hom β P.property (isAlgebraicSpace_yoneda B S hS _)
       (isAlgebraicSpace_yoneda B S hS U)
   let Q : AlgebraicSpaces B S hS := ⟨_, hQ⟩
   let E := extendFiberOverFieldIso B S hS g.hom p
@@ -217,16 +217,16 @@ theorem isLocallyConstant_numberGeometricConnectedComponents
     have hredq : HasEtaleLocalProperty B (Spec (.of q.val.carrier)) q.val.contained
         (fibreOverFieldValuedPoint B S hS g.hom q.val)
         (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := by
-      have hw : IsGeometricallyReducedFibreAt B S hS (pullback.snd f V.obj.hom) P.2 hW
+      have hw : IsGeometricallyReducedFibreAt B S hS (pullback.snd f V.obj.hom) P.property hW
           q.image := by
         change q.image ∈ geometricallyReducedFibreLocus B S hS _ _ _
         rw [geometricallyReducedFibreLocus_pullback B S hS f V.obj.hom hX hY hW]
         exact hred _
-      exact (isGeometricallyReducedFibreAt_iff_forall_isReduced B S hS _ P.2 hW q.image).1 hw
+      exact (isGeometricallyReducedFibreAt_iff_forall_isReduced B S hS _ P.property hW q.image).1 hw
         q.val rfl
-    have hz := isProper_toYonedaId_fibreOverFieldValuedPoint B S hS g.hom P.2 hW hg q.val
+    have hz := isProper_toYonedaId_fibreOverFieldValuedPoint B S hS g.hom P.property hW hg q.val
     have := module_finite_globalFunctions_of_isProper B q.val.carrier q.val.contained
-      ⟨_, isAlgebraicSpace_fibreOverFieldValuedPoint B S hS g.hom P.2 hW q.val⟩ _ hz hredq
+      ⟨_, isAlgebraicSpace_fibreOverFieldValuedPoint B S hS g.hom P.property hW q.val⟩ _ hz hredq
     have hr := h0FibreRank_eq_toENat_rank_globalFunctions_fibreOverFieldValuedPoint B S hS g q.val
     rw [← Module.finrank_eq_rank, Cardinal.toENat_nat] at hr
     have hv : schemePoint B S hS W q.val = v := by
@@ -236,7 +236,8 @@ theorem isLocallyConstant_numberGeometricConnectedComponents
     rw [← hv, ← hbq q.val, hr]
     refine ⟨?_, ENat.natCast_ne_top _⟩
     rw [hv, ← hq]
-    exact numberGeometricConnectedComponents_class_eq_finrank B S hS P.2 hW g.hom q.val _ hz hredq
+    exact numberGeometricConnectedComponents_class_eq_finrank B S hS P.property hW g.hom q.val _ hz
+      hredq
   refine ⟨fun v => (b v).toNat, ?_, fun v => ?_⟩
   · intro v n hn
     have hbv : b v < n := by

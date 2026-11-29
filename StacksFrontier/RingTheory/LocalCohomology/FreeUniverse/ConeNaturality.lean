@@ -59,7 +59,7 @@ the underlying element under `Cech.cechTermShrinkMap`. -/
 @[simp]
 theorem kerCechDShrinkOneMap_coe (g : M ⟶ N)
     (x : LinearMap.ker (Cech.cechDShrink.{v} f (M : Type v) 1)) :
-    (kerCechDShrinkOneMap.{v} f g x).1 = Cech.cechTermShrinkMap.{v} f g.hom 1 x.1 :=
+    (kerCechDShrinkOneMap.{v} f g x).val = Cech.cechTermShrinkMap.{v} f g.hom 1 x.val :=
   LinearMap.coe_restrict_apply _ _
 
 /-- **The passage from the cocycles of the small model to those of `Cech.cechComplex` is
@@ -72,7 +72,7 @@ theorem kerCechDShrinkOneEquivKer_naturality (g : M ⟶ N)
   refine Subtype.ext ?_
   rw [kerCechDOneMap_coe, kerCechDShrinkOneEquivKer_coe, kerCechDShrinkOneEquivKer_coe,
     kerCechDShrinkOneMap_coe]
-  exact Cech.cechTermShrinkEquiv_cechTermShrinkMap.{v} f g.hom 1 x.1
+  exact Cech.cechTermShrinkEquiv_cechTermShrinkMap.{v} f g.hom 1 x.val
 
 /-! ### Naturality of the comparison of the cycles with the kernel -/
 

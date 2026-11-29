@@ -215,8 +215,9 @@ theorem subsingleton_hom_cone_blowUpForms_of_homology [IsClosedImmersion i] [Smo
   -- local freeness of `Ω^a_{X/S}`
   have hΩ : Ω.IsLocallyFree := by
     have := AlgebraicGeometry.ProperSmoothDeRham.isFiniteLocallyFree_relativeDifferentialForms f a
-    exact (Stacks.Modules.isLocallyFree_iff_localGenerators Ω).mpr
-      (this.exists_isFiniteLocallyFreeData.elim fun q hq => ⟨q, hq.1⟩)
+    obtain ⟨q, hq⟩ := this.exists_isFiniteLocallyFreeData
+    have := hq.1
+    exact (Stacks.Modules.isLocallyFree_iff_localGenerators Ω).mpr q.isLocallyFree
   let P : X.Opens → Prop := fun V => IsAffineOpen V ∧
     (∃ ι : Type u, Nonempty (Ω.restrict V.ι ≅ SheafOfModules.free.{u} ι)) ∧
     ((∃ c : BlowupEtaleChart f i, V ≤ c.U) ∨ i ⁻¹ᵁ V = ⊥)

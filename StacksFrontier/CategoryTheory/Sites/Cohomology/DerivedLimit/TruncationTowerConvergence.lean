@@ -1233,12 +1233,12 @@ private lemma isIso_of_basis_evaluation
     [HasSheafify J AddCommGrpCat.{wModule}] [J.WEqualsLocallyBijective AddCommGrpCat.{wModule}]
     {M N : SheafOfModules.{wModule} O} (f : M ⟶ N) (B : Set C)
     (basisCover : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{max u v} U,
-      𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i))
-    (hf : ∀ V, B V → IsIso ((SheafOfModules.evaluation O (.op V)).map f)) :
+      𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
+    (hf : ∀ V, V ∈ B → IsIso ((SheafOfModules.evaluation O (.op V)).map f)) :
     IsIso f := by
   let F := SheafOfModules.toSheaf O
   let g := F.map f
-  have hbij (V : C) (hV : B V) : Function.Bijective (g.hom.app (.op V)) := by
+  have hbij (V : C) (hV : V ∈ B) : Function.Bijective (g.hom.app (.op V)) := by
     have := hf V hV
     exact (ConcreteCategory.bijective_of_isIso ((SheafOfModules.evaluation O (.op V)).map f))
   have : Presheaf.IsLocallyInjective J g.hom := by
@@ -1274,10 +1274,10 @@ private lemma isIso_of_mono_truncation_projections
     [HasSheafify J AddCommGrpCat.{wModule}] [J.WEqualsLocallyBijective AddCommGrpCat.{wModule}]
     {E L : DerivedCategory (SheafOfModules.{wModule} O)} (c : E ⟶ L) (B : Set C)
     (basisCover : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{max u v} U,
-      𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i))
+      𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
     (p : ∀ n : ℕ, L ⟶ (DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj E)
     (hc : ∀ n, c ≫ p n = (DerivedCategory.TStructure.t.truncGEπ (-(n : ℤ))).app E)
-    (hp : ∀ (m : ℤ) (V : C), B V → ∃ n : ℕ, -(n : ℤ) ≤ m ∧
+    (hp : ∀ (m : ℤ) (V : C), V ∈ B → ∃ n : ℕ, -(n : ℤ) ≤ m ∧
       Mono ((SheafOfModules.evaluation O (.op V)).map
         ((DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O) m).map (p n)))) :
     IsIso c := by
@@ -1311,16 +1311,16 @@ theorem isIso_to_isDerivedLimit_truncationGETower
     (E : DerivedCategory (SheafOfModules.{wModule} O))
     (B : Set C)
     (basisCover : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{max u v} U,
-      𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i))
-    (degreeBound : ∀ V : C, B V → ℤ → ℤ)
-    (Cov : ∀ V : C, B V → Set (PreZeroHypercover.{max u v} V))
-    (Cov_isCover : ∀ (V : C) (hV : B V) (𝒰 : PreZeroHypercover.{max u v} V),
-      Cov V hV 𝒰 → 𝒰.sieve₀ ∈ J V)
-    (Cov_cofinal : ∀ (V : C) (hV : B V) (𝒰 : PreZeroHypercover.{max u v} V),
+      𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
+    (degreeBound : ∀ V : C, V ∈ B → ℤ → ℤ)
+    (Cov : ∀ V : C, V ∈ B → Set (PreZeroHypercover.{max u v} V))
+    (Cov_isCover : ∀ (V : C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{max u v} V),
+      𝒰 ∈ Cov V hV → 𝒰.sieve₀ ∈ J V)
+    (Cov_cofinal : ∀ (V : C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{max u v} V),
       𝒰.sieve₀ ∈ J V →
-        ∃ 𝒱 : PreZeroHypercover.{max u v} V, Cov V hV 𝒱 ∧ Nonempty (𝒱.Hom 𝒰))
-    (vanishing : ∀ (V : C) (hV : B V) (𝒰 : PreZeroHypercover.{max u v} V),
-      Cov V hV 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ) (m : ℤ),
+        ∃ 𝒱 : PreZeroHypercover.{max u v} V, 𝒱 ∈ Cov V hV ∧ Nonempty (𝒱.Hom 𝒰))
+    (vanishing : ∀ (V : C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{max u v} V),
+      𝒰 ∈ Cov V hV → ∀ (i : 𝒰.I₀) (p : ℕ) (m : ℤ),
         degreeBound V hV m < (p : ℤ) →
           IsZero (moduleCohomology O (𝒰.X i) p
             ((DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O)
@@ -1354,7 +1354,7 @@ theorem isIso_to_isDerivedLimit_truncationGETower
     (max (b m - m) (b (m + 1) - m)))).toNat + 1
   have hN : -(N : ℤ) ≤ m := by dsimp [N]; omega
   refine ⟨N, hN, ?_⟩
-  have hv : ∀ (𝒰 : PreZeroHypercover.{max u v} V), Cov V hV 𝒰 →
+  have hv : ∀ (𝒰 : PreZeroHypercover.{max u v} V), 𝒰 ∈ Cov V hV →
       ∀ (i : 𝒰.I₀) (n : ℕ), N ≤ n → ∀ k : ℤ, 0 ≤ k → k ≤ 2 →
         IsZero (moduleCohomology O (𝒰.X i) (m + n + k).toNat
           ((DerivedCategory.homologyFunctor (SheafOfModules.{wModule} O)
@@ -1375,8 +1375,8 @@ theorem isIso_to_isDerivedLimit_truncationGETower
       (by simpa only [Int.toNat_of_nonneg hp] using hb)
     convert h using 2
     congr 2
-    all_goals omega
-  have hhyper : ∀ (𝒰 : PreZeroHypercover.{max u v} V), Cov V hV 𝒰 →
+    omega
+  have hhyper : ∀ (𝒰 : PreZeroHypercover.{max u v} V), 𝒰 ∈ Cov V hV →
       ∀ (i : 𝒰.I₀) (n : ℕ), N ≤ n → ∀ k : ℤ, 0 ≤ k → k ≤ 2 →
         IsZero ((DerivedCategory.Plus.homologyFunctor
           (ModuleCat.{wModule} (O.obj.obj (.op (𝒰.X i)))) (m + k - 1)).obj
@@ -1389,7 +1389,7 @@ theorem isIso_to_isDerivedLimit_truncationGETower
     exact (hv 𝒰 h𝒰 i n hn k hk₀ hk₂).of_iso
       (rightDerivedFunctorPlusSingleShiftIso (moduleEvaluation O (𝒰.X i)) _
         (-(n : ℤ) - 1) (m + k - 1) (m + n + k).toNat (by omega))
-  have hstep : ∀ (𝒰 : PreZeroHypercover.{max u v} V), Cov V hV 𝒰 →
+  have hstep : ∀ (𝒰 : PreZeroHypercover.{max u v} V), 𝒰 ∈ Cov V hV →
       ∀ (i : 𝒰.I₀) (n : ℕ), N ≤ n → ∀ r : ℤ, m - 1 ≤ r → r ≤ m →
         IsIso (((moduleEvaluation O (𝒰.X i)).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor _ r).map
@@ -1425,7 +1425,7 @@ theorem isIso_to_isDerivedLimit_truncationGETower
   let R := moduleHomotopySectionsPresheaf O
   let H (r : ℤ) := DerivedCategory.homologyFunctor P r
   let ev (U : C) := PresheafOfModules.evaluation O.obj (.op U)
-  have hloc : ∀ (𝒰 : PreZeroHypercover.{max u v} V), Cov V hV 𝒰 →
+  have hloc : ∀ (𝒰 : PreZeroHypercover.{max u v} V), 𝒰 ∈ Cov V hV →
       ∀ i : 𝒰.I₀, Mono (((R ⋙ H m).map (p ≫ Pi.π _ N)).app (.op (𝒰.X i))) := by
     intro 𝒰 h𝒰 i
     let U := 𝒰.X i

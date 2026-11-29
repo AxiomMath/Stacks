@@ -49,22 +49,22 @@ theorem topologicalKrullDim_fiber_pullbackSnd_le {X S W : Scheme.{u}} (f : X ⟶
     [IsOpenImmersion ι] {n : WithBot ℕ∞} (h : ∀ s, topologicalKrullDim (f.fiber s) ≤ n)
     (w : W) : topologicalKrullDim ((pullback.snd f ι).fiber w) ≤ n := by
   let φ : (pullback.snd f ι).base ⁻¹' {w} → f.base ⁻¹' {ι.base w} := fun x =>
-    ⟨(pullback.fst f ι).base x.1, by
-      change (pullback.fst f ι ≫ f).base x.1 = ι.base w
-      rw [pullback.condition, Scheme.Hom.comp_apply, x.2]⟩
+    ⟨(pullback.fst f ι).base x.val, by
+      change (pullback.fst f ι ≫ f).base x.val = ι.base w
+      rw [pullback.condition, Scheme.Hom.comp_apply, x.property]⟩
   have hφ : IsHomeomorph φ := by
     rw [isHomeomorph_iff_isEmbedding_surjective]
     refine ⟨(pullback.fst f ι).isOpenEmbedding.isEmbedding.restrict
-      (fun x hx => (φ ⟨x, hx⟩).2), fun y => ?_⟩
-    obtain ⟨x, hx⟩ : y.1 ∈ Set.range (pullback.fst f ι).base := by
+      (fun x hx => (φ ⟨x, hx⟩).property), fun y => ?_⟩
+    obtain ⟨x, hx⟩ : y.val ∈ Set.range (pullback.fst f ι).base := by
       rw [IsOpenImmersion.range_pullbackFst]
-      change f.base y.1 ∈ Set.range ι.base
-      rw [show f.base y.1 = ι.base w from y.2]
+      change f.base y.val ∈ Set.range ι.base
+      rw [show f.base y.val = ι.base w from y.property]
       exact Set.mem_range_self _
     have hxw : (pullback.snd f ι).base x = w := by
       apply ι.isOpenEmbedding.injective
       rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, hx]
-      exact y.2
+      exact y.property
     exact ⟨⟨x, hxw⟩, Subtype.ext hx⟩
   rw [((pullback.snd f ι).fiberHomeo w).isHomeomorph.topologicalKrullDim_eq,
     hφ.topologicalKrullDim_eq, ← (f.fiberHomeo (ι.base w)).isHomeomorph.topologicalKrullDim_eq]
@@ -81,7 +81,7 @@ theorem exists_fin_affine_cover (X : Scheme.{u}) [CompactSpace X] :
     (fun x _ => by
       obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
       exact Set.mem_iUnion.2 ⟨⟨V, hV⟩, hxV⟩)
-  refine ⟨t.card, fun i => (t.equivFin.symm i).1.1, fun i => (t.equivFin.symm i).1.2,
+  refine ⟨t.card, fun i => (t.equivFin.symm i).val.val, fun i => (t.equivFin.symm i).val.property,
     top_unique fun x _ => ?_⟩
   obtain ⟨V, hV, hxV⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
   exact Opens.mem_iSup.2 ⟨t.equivFin ⟨V, hV⟩, by simpa using hxV⟩

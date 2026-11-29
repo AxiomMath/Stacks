@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoproductScheme
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.BigFppfSite
 public import StacksFrontier.AlgebraicGeometry.Spaces.SiteGluing
 public import StacksFrontier.AlgebraicGeometry.Spaces.ZariskiGluingInSite
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Glueing algebraic spaces along an open covering

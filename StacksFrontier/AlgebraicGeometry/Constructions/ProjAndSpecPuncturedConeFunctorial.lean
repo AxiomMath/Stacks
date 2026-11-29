@@ -54,6 +54,10 @@ first restated for abstract modules in the spelling in which it is consumed.
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -61,7 +65,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 universe w u u' v'
 
 attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules TopCat.Sheaf sheafCompose
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.AlgebraicGeometry.ProjAndSpec.Glue
 
@@ -479,7 +483,7 @@ theorem preservesCoproductIso_hom_naturality (α : L ⟶ L') (f : ℤ → C) [Ha
     α.app (∐ f) ≫ (PreservesCoproduct.iso L' f).hom =
       (PreservesCoproduct.iso L f).hom ≫ Limits.Sigma.map (fun m => α.app (f m)) := by
   refine Glue.hom_square (PreservesCoproduct.iso L' f) (PreservesCoproduct.iso L f) ?_
-  rw [PreservesCoproduct.inv_hom, PreservesCoproduct.inv_hom]
+  rw [PreservesCoproduct.iso_inv, PreservesCoproduct.iso_inv]
   refine Sigma.hom_ext _ _ fun m => ?_
   rw [Sigma.ι_map_assoc, ι_comp_sigmaComparison, ι_comp_sigmaComparison_assoc]
   exact (α.naturality (Sigma.ι f m)).symm

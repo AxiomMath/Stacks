@@ -61,13 +61,13 @@ theorem exists_hom_of_trivial_of_degreeOne
     eqToIso (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives_functor _ 0) ≪≫
       (continuousModuleRingInvariants.{u, v, max u v w} R G).rightDerivedZeroIsoSelf
   let q0 := e0.hom.app _ q
-  obtain ⟨f, hf⟩ := (epi_iff_surjective R S.g).1 hS.epi_g q0.1
+  obtain ⟨f, hf⟩ := (epi_iff_surjective R S.g).1 hS.epi_g q0.val
   let ι := (coindUnit.{u, v, w} R V A).hom.hom.hom.hom
   have hι : Function.Injective ι := (mono_iff_injective R _).1 inferInstance
   have hgf : ∀ g : G, S.g.hom.hom.hom.hom ((S.X₂.obj.obj.ρ g).asHom.hom f - f) = 0 := by
     intro g
-    rw [map_sub, hequiv, show S.g.hom.hom.hom.hom f = q0.1 from hf]
-    exact sub_eq_zero.2 (q0.2 g)
+    rw [map_sub, hequiv, show S.g.hom.hom.hom.hom f = q0.val from hf]
+    exact sub_eq_zero.2 (q0.property g)
   have hex := (exact_iff_underlying R S).1 hS.exact
   choose c hc using fun g : G ↦ hex _ (hgf g)
   have hcι : ∀ g, ι (c g) = (S.X₂.obj.obj.ρ g).asHom.hom f - f := hc
@@ -96,8 +96,8 @@ theorem exists_hom_of_trivial_of_degreeOne
     let f0 : (continuousModuleRingInvariants.{u, v, max u v w} R G).obj S.X₂ := ⟨m • f, hinv⟩
     have hmap : (continuousModuleRingInvariants.{u, v, max u v w} R G).map S.g f0 = m • q0 := by
       apply Subtype.ext
-      change S.g.hom.hom.hom.hom (m • f) = m • q0.1
-      rw [map_nsmul, show S.g.hom.hom.hom.hom f = q0.1 from hf]
+      change S.g.hom.hom.hom.hom (m • f) = m • q0.val
+      rw [map_nsmul, show S.g.hom.hom.hom.hom f = q0.val from hf]
     have hq : m • q =
         ((invariantsDelta.{u, v, w} R (G := G)).functor 0).map S.g (e0.inv.app _ f0) := by
       have n1 := ConcreteCategory.congr_hom (e0.inv.naturality S.g) f0

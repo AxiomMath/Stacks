@@ -26,8 +26,7 @@ morphism `g : V ⟶ Spec R` from an affine scheme and every effective Cartier di
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
+attribute [local instance_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open scoped TensorProduct ChangeOfRings

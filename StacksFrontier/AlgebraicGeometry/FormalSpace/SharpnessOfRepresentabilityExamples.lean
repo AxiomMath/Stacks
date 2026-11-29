@@ -144,9 +144,9 @@ theorem exists_formalSpectrumMap_constants_not_representable
   let φ := TopologicalRing.constantsToTAdicPowerSeries k
   let S₀ : Set Scheme.{u} := {Spec (.of k), Spec (.of T),
     ∐ (fun J : { I : Ideal k // TopologicalRing.IsWeakIdealOfDefinition I } ↦
-      Spec (.of (k ⧸ J.1))),
+      Spec (.of (k ⧸ J.val))),
     ∐ (fun J : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I } ↦
-      Spec (.of (T ⧸ J.1)))}
+      Spec (.of (T ⧸ J.val)))}
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing S₀
   have hk : B.Contains (Spec (.of k)) := hB _ (Set.mem_insert _ _)
   have hT : B.Contains (Spec (.of T)) := hB _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _))

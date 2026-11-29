@@ -53,8 +53,7 @@ The colimit statement itself, Stacks 09YP, is in
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [local instance_reducible] HomologicalComplex.single HomologicalComplex.homologyFunctor
-  CategoryTheory.Functor.sheafPushforwardContinuous
+attribute [local instance_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
 universe v u w t s
 
@@ -2498,14 +2497,14 @@ private theorem isSheaf_of_isColimit_finiteCoverings
   intro X R hR
   let E : PreZeroHypercover.{max u v} X := {
     I₀ := R.uncurry
-    X r := r.1.1
-    f r := r.1.2 }
+    X r := r.val.1
+    f r := r.val.2 }
   have he : E.presieve₀ = R := by
     funext Y f
     apply propext
     constructor
     · rintro ⟨r⟩
-      exact r.2
+      exact r.property
     · intro hf
       exact Presieve.ofArrows.mk (show E.I₀ from ⟨⟨Y, f⟩, hf⟩)
   let : Fintype E.I₀ := hR.2.fintype

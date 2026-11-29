@@ -566,9 +566,9 @@ public theorem canonicalDescent_cosimplicialModule
         a ⊗ₜ[R] (show restrictModule R A D.module from
           e (b ⊗ₜ[R] m))) :
     Nonempty (((descentCosimplicialModuleFunctor R A).obj D) ≅
-      (cechTensorModule R A M).1) := by
+      (cechTensorModule R A M).val) := by
   classical
-  let T := (cechTensorModule R A M).1
+  let T := (cechTensorModule R A M).val
   let S := (descentCosimplicialModuleFunctor R A).obj D
   let components : ∀ X : SimplexCategoryᵒᵖᵒᵖ, S.obj X ≅ T.obj X := fun X =>
     eqToIso (descentCosimplicialModuleFunctor_obj R A D (unop (unop X))) ≪≫

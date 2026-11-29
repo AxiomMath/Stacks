@@ -55,7 +55,7 @@ public theorem appLE_factor {X Y : Scheme.{u}} (f : X ⟶ Y) {V V₀ : Y.Opens} 
 `𝒪_X ⟶ (ι'_n)_* 𝒪_{V((ℐ𝒪_X)ⁿ)}`. -/
 public theorem comap_ambient_quotient_eq_zero {X Y : Scheme.{u}} (f : X ⟶ Y)
     (I : Y.IdealSheafData) (n : ℕ) (V : Y.Opens) (a : Γ(Y, V))
-    (ha : ∀ (V₀ : Y.affineOpens) (h : V₀.1 ≤ V),
+    (ha : ∀ (V₀ : Y.affineOpens) (h : V₀.val ≤ V),
       Y.presheaf.map (homOfLE h).op a ∈ I.ideal V₀ ^ n) :
     (((SheafOfModules.unitToPushforwardObjUnit
       ((I.comap f) ^ n).subschemeι.toRingCatSheafHom).val.app (op (f ⁻¹ᵁ V))).hom
@@ -67,10 +67,10 @@ public theorem comap_ambient_quotient_eq_zero {X Y : Scheme.{u}} (f : X ⟶ Y)
   apply TopCat.Presheaf.IsSheaf.section_ext (U := op (f ⁻¹ᵁ V)) Q.isSheaf
   intro z hz
   obtain ⟨-, ⟨V₀, hV₀aff, rfl⟩, hzV₀, hV₀V⟩ :=
-    Y.isBasis_affineOpens.exists_subset_of_mem_open (show f.base z ∈ V from hz) V.2
+    Y.isBasis_affineOpens.exists_subset_of_mem_open (show f.base z ∈ V from hz) V.is_open'
   obtain ⟨-, ⟨W, hWaff, rfl⟩, hzW, hWV₀⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open
-      (show z ∈ f ⁻¹ᵁ V₀ from hzV₀) (f ⁻¹ᵁ V₀).2
+      (show z ∈ f ⁻¹ᵁ V₀ from hzV₀) (f ⁻¹ᵁ V₀).is_open'
   have hV₀V' : V₀ ≤ V := hV₀V
   have hWV₀' : W ≤ f ⁻¹ᵁ V₀ := hWV₀
   have hWV : W ≤ f ⁻¹ᵁ V := le_trans hWV₀' fun _ hx => hV₀V hx
@@ -106,12 +106,12 @@ public theorem comap_quotient_eq_zero_hom :
         (SheafOfModules.unitToPushforwardObjUnit
           ((I.comap f) ^ n).subschemeι.toRingCatSheafHom) = 0 := by
   ext V x
-  have ha : ∀ (V₀ : Y.affineOpens) (h : V₀.1 ≤ V.unop),
+  have ha : ∀ (V₀ : Y.affineOpens) (h : V₀.val ≤ V.unop),
       Y.presheaf.map (homOfLE h).op (reesPieceAmbient I (n : ℤ) V.unop x) ∈ I.ideal V₀ ^ n := by
     intro V₀ h
     have hmem := reesPieceAmbient_mem_affine I (n : ℤ) (Int.natCast_nonneg n) V₀
       (ConcreteCategory.hom ((reesPiece I (n : ℤ)).val.map (homOfLE h).op) x)
-    rw [reesPieceAmbient_restrict I (n : ℤ) V₀.1 V.unop h x] at hmem
+    rw [reesPieceAmbient_restrict I (n : ℤ) V₀.val V.unop h x] at hmem
     simpa using hmem
   exact comap_ambient_quotient_eq_zero f I n V.unop (reesPieceAmbient I (n : ℤ) V.unop x) ha
 

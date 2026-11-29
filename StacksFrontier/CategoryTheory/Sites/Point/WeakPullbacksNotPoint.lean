@@ -61,7 +61,7 @@ abbrev NonemptySubsets (X : Type w) : Type w := {A : Set X // A.Nonempty}
 /-- The direct image `f(A)` of a nonempty subset `A`, a nonempty subset. -/
 def NonemptySubsets.map {X Y : Type w} (f : X → Y) (A : NonemptySubsets X) :
     NonemptySubsets Y :=
-  ⟨f '' A.1, A.2.image f⟩
+  ⟨f '' A.val, A.property.image f⟩
 
 /-- The covariant nonempty-subsets functor `Set ⥤ Set`: a set `X` goes to the set of its
 nonempty subsets, and a map `f` acts by direct image. -/
@@ -78,7 +78,7 @@ def nonemptySubsets : Type w ⥤ Type w where
 
 @[simp]
 lemma nonemptySubsets_map_apply_coe {X Y : Type w} (f : X ⟶ Y) (A : nonemptySubsets.obj X) :
-    (nonemptySubsets.map f A).1 = f '' A.1 :=
+    (nonemptySubsets.map f A).val = f '' A.val :=
   rfl
 
 /-- The point of the pullback `X ×_Z Y` of sets with coordinates `x` and `y`. -/
@@ -111,8 +111,8 @@ its two projections. -/
 lemma nonemptySubsets_pullbackComparison_eq_iff {X Y Z : Type w} (f : X ⟶ Z) (g : Y ⟶ Z)
     (C C' : nonemptySubsets.obj (pullback f g)) :
     pullbackComparison nonemptySubsets f g C = pullbackComparison nonemptySubsets f g C' ↔
-      pullback.fst f g '' C.1 = pullback.fst f g '' C'.1 ∧
-        pullback.snd f g '' C.1 = pullback.snd f g '' C'.1 := by
+      pullback.fst f g '' C.val = pullback.fst f g '' C'.val ∧
+        pullback.snd f g '' C.val = pullback.snd f g '' C'.val := by
   constructor
   · intro h
     have e₁ := ConcreteCategory.congr_arg (pullback.fst (nonemptySubsets.map f)
@@ -145,19 +145,19 @@ theorem nonemptySubsets_pullbackComparison_surjective {X Y Z : Type w} (f : X �
   intro q
   set A : NonemptySubsets X := pullback.fst (nonemptySubsets.map f) (nonemptySubsets.map g) q
   set B : NonemptySubsets Y := pullback.snd (nonemptySubsets.map f) (nonemptySubsets.map g) q
-  have hAB : f '' A.1 = g '' B.1 := by
+  have hAB : f '' A.val = g '' B.val := by
     simpa using congrArg Subtype.val
       (ConcreteCategory.congr_hom (pullback.condition (f := nonemptySubsets.map f)
         (g := nonemptySubsets.map g)) q)
   -- every `a ∈ A` has a partner `b ∈ B` over the same point of `Z`, and conversely
-  have hA : ∀ a ∈ A.1, ∃ b ∈ B.1, f a = g b := fun a ha => by
-    obtain ⟨b, hb, e⟩ : f a ∈ g '' B.1 := hAB ▸ Set.mem_image_of_mem f ha
+  have hA : ∀ a ∈ A.val, ∃ b ∈ B.val, f a = g b := fun a ha => by
+    obtain ⟨b, hb, e⟩ : f a ∈ g '' B.val := hAB ▸ Set.mem_image_of_mem f ha
     exact ⟨b, hb, e.symm⟩
-  have hB : ∀ b ∈ B.1, ∃ a ∈ A.1, f a = g b := fun b hb => by
-    obtain ⟨a, ha, e⟩ : g b ∈ f '' A.1 := hAB ▸ Set.mem_image_of_mem g hb
+  have hB : ∀ b ∈ B.val, ∃ a ∈ A.val, f a = g b := fun b hb => by
+    obtain ⟨a, ha, e⟩ : g b ∈ f '' A.val := hAB ▸ Set.mem_image_of_mem g hb
     exact ⟨a, ha, e⟩
-  let S : Set (pullback f g) := {p | pullback.fst f g p ∈ A.1 ∧ pullback.snd f g p ∈ B.1}
-  obtain ⟨a₀, ha₀⟩ := A.2
+  let S : Set (pullback f g) := {p | pullback.fst f g p ∈ A.val ∧ pullback.snd f g p ∈ B.val}
+  obtain ⟨a₀, ha₀⟩ := A.property
   obtain ⟨b₀, hb₀, e₀⟩ := hA a₀ ha₀
   have hS : S.Nonempty := ⟨pullbackMk f g a₀ b₀ e₀, by simpa [S] using ⟨ha₀, hb₀⟩⟩
   refine ⟨(⟨S, hS⟩ : NonemptySubsets (pullback f g)), ?_⟩
@@ -257,7 +257,7 @@ noncomputable def uniqueUTerminal : Unique (u.obj (⊤_ Site)) := by
   have : Unique (forget.obj (⊤_ Site)) :=
     Types.isTerminalEquivUnique _ (terminalIsTerminal.isTerminalObj forget)
   refine ⟨⟨⟨Set.univ, Set.univ_nonempty⟩⟩, fun A => Subtype.ext ?_⟩
-  obtain ⟨a, ha⟩ := A.2
+  obtain ⟨a, ha⟩ := A.property
   exact Set.eq_univ_of_forall fun b => Subsingleton.elim a b ▸ ha
 
 /-- The object `{0, 1}` of the site. -/

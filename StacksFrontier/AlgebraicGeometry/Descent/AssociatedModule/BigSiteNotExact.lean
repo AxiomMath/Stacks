@@ -180,7 +180,7 @@ public theorem injective_two_sections (U : specInt.{u}.Opens) :
       infer_instance
     exact fun a b _ => Subsingleton.elim a b
   · intro a b hab
-    refine mul_left_cancel₀ (two_ne_zero_sections.{u} U hU.some.1 hU.some.2) ?_
+    refine mul_left_cancel₀ (two_ne_zero_sections.{u} U hU.some.val hU.some.property) ?_
     rw [two_mul, two_mul]
     exact hab
 

@@ -59,7 +59,7 @@ theorem chowGroup_eq_zero {k : ℤ}
     (hk : ∀ x : X, relativeDimension C.dimensionFunction f x ≠ k)
     (α : chowGroup C f k) : α = 0 := by
   obtain ⟨c, rfl⟩ := QuotientAddGroup.mk_surjective α
-  obtain rfl : c = 0 := Subtype.ext (by simpa [cyclesOfDimension_eq_bot C f hk] using c.2)
+  obtain rfl : c = 0 := Subtype.ext (by simpa [cyclesOfDimension_eq_bot C f hk] using c.property)
   simp
 
 /-- The filtration of `K'₀(X)` by dimension of supports is exhaustive at any bound for the
@@ -79,7 +79,7 @@ theorem coherentKZeroFiltration_eq_top {hi : ℤ}
       exact schemeDeltaDimension_reducedSupport_le C f G.obj fun y _ => hhi y
     exact ⟨⟨_, mk_mem_coherentKZeroFiltration C f hi ⟨G, hG⟩⟩, rfl⟩
   obtain ⟨y, rfl⟩ := KZero.surjective_of_mk_mem_range _ hmem x
-  exact y.2
+  exact y.property
 
 end Stacks.Chow
 

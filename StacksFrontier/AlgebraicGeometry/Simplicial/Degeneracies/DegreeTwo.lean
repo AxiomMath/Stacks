@@ -894,7 +894,7 @@ noncomputable def matchingEquiv :
       exact matchingFace_injective p a b (congrArg Subtype.val hab)
     · intro g
       obtain ⟨a, ha⟩ := matchingTriple_exists p
-        (DegreeOne.degreeOneCoskeleton p) g.1 g.2
+        (DegreeOne.degreeOneCoskeleton p) g.val g.property
       refine ⟨a, ?_⟩
       apply Subtype.ext
       simpa [F, coskeletonFace, coskeletonFaceOf] using ha

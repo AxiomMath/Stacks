@@ -165,7 +165,7 @@ public def gradedSymbol (n : ℕ) :
     (((formalNeighborhoodProjection D (n + 1)).toAddMonoidHom.comp
       (formalNeighborhoodFiltration D (n + 1)).toAddSubgroup.subtype).codRestrict _
       fun a => (gradedSectionsHom_eq_iff D n _).1
-        (thickeningRestriction_projection_eq_zero D n a.2))
+        (thickeningRestriction_projection_eq_zero D n a.property))
 
 /-- The image of the symbol of `a` under `gradedSectionsHom` is the `(n + 1)`-st component of
 `a`. -/
@@ -174,7 +174,7 @@ public theorem gradedSectionsHom_gradedSymbol (n : ℕ)
     gradedSectionsHom D n (gradedSymbol D n a) = formalNeighborhoodProjection D (n + 1) a := by
   have := (AddMonoidHom.ofInjective (gradedSectionsHom_injective D n)).apply_symm_apply
     ⟨formalNeighborhoodProjection D (n + 1) a, (gradedSectionsHom_eq_iff D n _).1
-      (thickeningRestriction_projection_eq_zero D n a.2)⟩
+      (thickeningRestriction_projection_eq_zero D n a.property)⟩
   exact congrArg Subtype.val this
 
 /-- The symbol of `a` is characterized by its image under `gradedSectionsHom`. -/
@@ -207,7 +207,7 @@ public theorem surjective_gradedSymbol
 times the symbol of `a`. -/
 public theorem gradedSymbol_mul (n : ℕ) (b : formalNeighborhoodRing D)
     (a : (formalNeighborhoodFiltration D (n + 1)).toAddSubgroup) :
-    gradedSymbol D n ⟨b * a, Ideal.mul_mem_left _ b a.2⟩ =
+    gradedSymbol D n ⟨b * a, Ideal.mul_mem_left _ b a.property⟩ =
       formalNeighborhoodResidueMap D b • gradedSymbol D n a := by
   rw [gradedSymbol_eq_iff, ← inclusion_appTop_formalNeighborhoodProjection D (n + 1) b,
     gradedSectionsHom_smul, gradedSectionsHom_gradedSymbol]
@@ -304,8 +304,8 @@ public theorem exists_le_mul_sup_of_gradedSectionsProducts
     exists_projection_eq_of_thickeningRestriction_eq_zero D m hsurj
       ((gradedSectionsHom_eq_iff D m _).2 ⟨x, rfl⟩)
   choose lift hliftF hliftP using hlift
-  let ι : Type u := Σ m : Fin c, {x // x ∈ t m.1 m.2}
-  let g : ι → formalNeighborhoodRing D := fun k => lift k.1.1 k.2.1
+  let ι : Type u := Σ m : Fin c, {x // x ∈ t m.val m.isLt}
+  let g : ι → formalNeighborhoodRing D := fun k => lift k.1.val k.2.val
   have : Fintype ι := inferInstance
   set J := Ideal.span (Set.range g)
   have hgF : ∀ k, g k ∈ formalNeighborhoodFiltration D 1 := fun k =>

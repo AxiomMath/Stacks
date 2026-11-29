@@ -64,9 +64,9 @@ theorem isFiniteTypePoint_of_locallyOfFiniteType_fieldPoint {l : Type u} [Field 
   refine ⟨W, ?_, w, ?_, hwc, ?_⟩
   · intro y _
     have h : g' y = x := Scheme.fromSpecResidueField_apply x y
-    change g' y ∈ W.1
+    change g' y ∈ W.val
     rw [h, hxdef, ← hw]
-    exact w.2
+    exact w.property
   · rwa [hres]
   · rw [hres]
     change Module.Finite k' k'

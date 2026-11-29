@@ -3,6 +3,7 @@ module
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleFieldAtlas
 public import StacksFrontier.AlgebraicGeometry.Spaces.RelationFibers
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Monomorphic field-valued representatives of points
@@ -209,7 +210,7 @@ theorem hasMonomorphicFieldRepresentative_of_hasEtaleQuasiCompactFieldRepresenta
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S (H.map t) (H.map s)
   have hk' : B.Contains (Spec (CommRingCat.of A)) :=
-    lt_of_le_of_lt hsize p.siteObject.left.2
+    lt_of_le_of_lt hsize p.siteObject.left.property
   obtain ⟨m, d, hmπ, hmono, hfd⟩ :=
     exists_mono_yoneda_of_isPullback B S hS hF.isSheaf f t s hR
       (U' := Over.mk (⟨g⟩ : B.obj hk' ⟶ B.obj hS)) π

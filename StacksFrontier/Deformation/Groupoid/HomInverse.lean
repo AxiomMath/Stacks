@@ -52,7 +52,7 @@ theorem inverseArrow_eq_of_endpoints {C : Type u} [Category.{v} C]
     {x y : G.Evaluation T} (hs : G.source.app T a = x) (ht : G.target.app T a = y) :
     inverseArrow G T a =
       (G.evaluationArrowEquiv T y x
-        (Groupoid.inv ((G.evaluationArrowEquiv T x y).symm ⟨a, hs, ht⟩))).1 := by
+        (Groupoid.inv ((G.evaluationArrowEquiv T x y).symm ⟨a, hs, ht⟩))).val := by
   subst x
   subst y
   rfl

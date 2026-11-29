@@ -51,6 +51,8 @@ affine open with `f(U) ⊂ V`, and `y` a point of `Spec B`, with image `x` in `U
 * [Stacks Project, Tag 008H](https://stacks.math.columbia.edu/tag/008H)
 -/
 
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.additive_sectionsOver
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite

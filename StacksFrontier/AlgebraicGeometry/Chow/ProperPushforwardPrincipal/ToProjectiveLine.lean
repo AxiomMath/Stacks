@@ -187,7 +187,8 @@ theorem exists_isProper_isDominant_to_projectiveLine (k : Type u) [Field k] (X :
       (le_of_eq hdim.symm)
   let pm : Scheme.PartialMap X (projectiveLine k) := ⟨U, hdense, ψ⟩
   have _ : IsDominant pm.hom := hψdom
-  have _ : pm.IsOver (AlgebraicGeometry.Spec (.of k)) := by
+  have _ : pm.IsOver (X ↘ AlgebraicGeometry.Spec (.of k))
+      (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) := by
     rwa [Scheme.PartialMap.isOver_iff]
   set XO : CategoryTheory.Over (AlgebraicGeometry.Spec (.of k)) :=
     CategoryTheory.Over.mk (X ↘ AlgebraicGeometry.Spec (.of k))

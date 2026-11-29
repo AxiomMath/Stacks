@@ -261,13 +261,13 @@ theorem exists_tensorPairing_eq_one_of_forall_germ_notMem_maximalIdeal_smul_top
     ∃ b : N.val.obj (op V), tensorPairing ψ V t b = unitSection X V := by
   classical
   have hpt : ∀ z : {y : X.carrier // y ∈ V},
-      ∃ (W : Opens X.carrier) (_ : z.1 ∈ W) (hWV : W ≤ V) (b : N.val.obj (op W)),
+      ∃ (W : Opens X.carrier) (_ : z.val ∈ W) (hWV : W ≤ V) (b : N.val.obj (op W)),
         tensorPairing ψ W (L.val.map (homOfLE hWV).op t) b = unitSection X W :=
-    fun z => exists_le_tensorPairing_eq_unitSection ψ t z.1 z.2 (ht z.1 z.2)
+    fun z => exists_le_tensorPairing_eq_unitSection ψ t z.val z.property (ht z.val z.property)
   choose W hzW hWV b hb using hpt
   have hcover : V ≤ iSup W := fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hzW ⟨y, hy⟩⟩
   have hcompat : TopCat.Presheaf.IsCompatible
-      ((SheafOfModules.toSheaf (structureSheafRing X)).obj N).1 W b := by
+      ((SheafOfModules.toSheaf (structureSheafRing X)).obj N).obj W b := by
     intro i j
     have hle : W i ⊓ W j ≤ V := le_trans inf_le_left (hWV i)
     have hgerm : ∀ (y : X.carrier) (hy : y ∈ W i ⊓ W j),

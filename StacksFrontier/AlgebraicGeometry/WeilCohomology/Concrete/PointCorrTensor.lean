@@ -293,7 +293,7 @@ theorem codimensionToCodimChow_single [CompactSpace X] (i : ℤ) (d : ℕ)
       rw [Pi.single_eq_of_ne hd', TensorProduct.tmul_zero, map_zero]) (fun h ↦ absurd hd h),
       Pi.single_eq_same]
   · have : IsEmpty (dimPart sX d).toScheme :=
-      ⟨fun y ↦ hd ((mem_nonemptyDimParts k sX).2 ⟨_, y.2⟩)⟩
+      ⟨fun y ↦ hd ((mem_nonemptyDimParts k sX).2 ⟨_, y.property⟩)⟩
     have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k) (partBase sX d) ((d : ℤ) - i)
     rw [Subsingleton.elim a 0, Pi.single_zero, TensorProduct.tmul_zero, map_zero]
     exact Finset.sum_eq_zero fun d' _ ↦ by rw [Pi.zero_apply, TensorProduct.tmul_zero, map_zero]

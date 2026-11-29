@@ -140,9 +140,9 @@ attribute [local instance] AlgebraicGeometry.moduleCat_preservesColimits_tensorL
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀) (k : ℕ)
+  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀) (k : ℕ)
   [NeZero (ℓ ^ k)]
 
 /-- The pairing `ℱ_{ρ₀,k} ⊗ ℱ_{ρ₀^∨,k} ⟶ ℱ_{ℤ/ℓᵏ}` of lisse sheaves on Mathlib's small étale
@@ -154,15 +154,15 @@ abbrev levelLisseTensorHom :=
 /-- **On the stalk at a geometric point, the pairing of the levels is perfect.** Along a path
 from `s̄` to `x̄` the stalks are the level modules and the pairing is the dot product, which is
 nondegenerate; the source and the dual of the second factor have `ℓ^{kr}` elements. -/
-theorem bijective_levelLisseTensorHom_sheafFiber (s : GeometricPoint X.1) :
+theorem bijective_levelLisseTensorHom_sheafFiber (s : GeometricPoint X.obj) :
     Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
       ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))) _ _ ≫
         ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).map
           (levelLisseTensorHom B X x ρ₀ hρ₀ k)).hom) := by
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (X := X.1) (x := s) (x' := x)
+  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (X := X.obj) (x := s) (x' := x)
   let P := levelModule.{u + 1, u + 1} ρ₀ hρ₀ k
   let Q := levelModule.{u + 1, u + 1} (contragredient ρ₀) (continuous_contragredient hρ₀) k
-  let R := trivialContinuousModule (G := EtaleFundamentalGroup X.1 x) (ℓ ^ k)
+  let R := trivialContinuousModule (G := EtaleFundamentalGroup X.obj x) (ℓ ^ k)
   let φ := TensorProduct.curry (Functor.LaxMonoidal.μ
       ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))) _ _ ≫
         ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).map
@@ -200,7 +200,7 @@ def levelTensorHom :
     (lisseEtaleSheaf B X x (ZMod (ℓ ^ k))).obj (levelModule.{u + 1, u + 1} ρ₀ hρ₀ k) ⊗
         (lisseEtaleSheaf B X x (ZMod (ℓ ^ k))).obj
           (levelModule.{u + 1, u + 1} (contragredient ρ₀) (continuous_contragredient hρ₀) k) ⟶
-      𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ k)) X.1) :=
+      𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ k)) X.obj) :=
   levelLisseTensorHom B X x ρ₀ hρ₀ k ≫
     (nonempty_lisseEtaleSheaf_trivialContinuousModule_iso B X x (ℓ ^ k)).some.hom
 
@@ -208,7 +208,7 @@ def levelTensorHom :
 points**: the fibre at `Φ.ulift` is the fibre at `Φ`
 (`Stacks.SheafDuality.ulift_μ_map_tensorDesc`), perfect by
 `Stacks.EtaleCohomology.bijective_levelLisseTensorHom_sheafFiber`. -/
-theorem bijective_levelTensorHom_ulift (s : GeometricPoint X.1) :
+theorem bijective_levelTensorHom_ulift (s : GeometricPoint X.obj) :
     Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
       (((Scheme.pointSmallEtale s.hom).ulift.{u + 1}).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))) _ _ ≫
@@ -272,10 +272,10 @@ attribute [local instance] AlgebraicGeometry.moduleCat_preservesColimits_tensorL
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorLeft
   CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.moduleCat_preservesColimits_tensorRight
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
-  {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k)) [IsProper f] (n : ℕ)
+  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) [IsProper f] (n : ℕ)
 
 /-- Every power of the prime `ℓ` is nonzero. -/
 local instance neZero_prime_pow_representationLevelPairing (n : ℕ) : NeZero (ℓ ^ n) :=
@@ -293,14 +293,14 @@ def representationLevelPairingOfProper :
         ((lisseEtaleSheaf B X x (ZMod (ℓ ^ (n + 1)))).obj
           (levelModule.{u + 1, u + 1} (contragredient ρ₀) (continuous_contragredient hρ₀)
             (n + 1))) ⟶
-      𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) X.1) :=
-  ((etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.1).hom.app _ ⊗ₘ
-    (etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.1).hom.app _) ≫
+      𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) X.obj) :=
+  ((etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.obj).hom.app _ ⊗ₘ
+    (etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.obj).hom.app _) ≫
     levelTensorHom B X x ρ₀ hρ₀ (n + 1)
 
 /-- The pairing of the levels on the identity compactification is perfect on the fibres at the
 universe lifts of the geometric points. -/
-theorem bijective_representationLevelPairing_ulift (s : GeometricPoint X.1) :
+theorem bijective_representationLevelPairing_ulift (s : GeometricPoint X.obj) :
     Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
       (((Scheme.pointSmallEtale s.hom).ulift.{u + 1}).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))) _ _ ≫
@@ -309,7 +309,7 @@ theorem bijective_representationLevelPairing_ulift (s : GeometricPoint X.1) :
           (representationLevelPairingOfProper B X x ρ₀ hρ₀ f n)).hom) := by
   let Ψ := ((Scheme.pointSmallEtale s.hom).ulift.{u + 1}).sheafFiber
     (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-  let e := etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.1
+  let e := etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.obj
   have key :
       Functor.LaxMonoidal.μ Ψ _ _ ≫ Ψ.map (representationLevelPairingOfProper B X x ρ₀ hρ₀ f n) =
       ((Ψ.mapIso (e.app _)).hom ⊗ₘ (Ψ.mapIso (e.app _)).hom) ≫
@@ -327,24 +327,25 @@ theorem bijective_representationLevelPairing_ulift (s : GeometricPoint X.1) :
 /-- The geometric points of `X`, as points of its small étale site relative to the coefficient
 universe. -/
 abbrev geometricPointsAt :
-    ObjectProperty (GrothendieckTopology.Point.{u + 1} X.1.smallEtaleTopology) :=
+    ObjectProperty (GrothendieckTopology.Point.{u + 1} X.obj.smallEtaleTopology) :=
   ObjectProperty.ofObj
-    (fun y : X.1 ↦ (Scheme.pointSmallEtale (geometricPointAt X.1 y).hom).ulift.{u + 1})
+    (fun y : X.obj ↦ (Scheme.pointSmallEtale (geometricPointAt X.obj y).hom).ulift.{u + 1})
 
-omit [ConnectedSpace X.1] in
+omit [ConnectedSpace X.obj] in
 /-- The geometric points of `X` form a conservative family of points of its small étale site. -/
 theorem isConservativeFamilyOfPoints_geometricPointsAt :
     (geometricPointsAt B X).IsConservativeFamilyOfPoints :=
-  Scheme.isConservative_pointSmallEtale_ulift.{0, u} (fun y : X.1 ↦ (geometricPointAt X.1 y).hom)
+  Scheme.isConservative_pointSmallEtale_ulift.{0, u}
+    (fun y : X.obj ↦ (geometricPointAt X.obj y).hom)
     (Set.eq_univ_of_forall fun y ↦ Set.mem_iUnion.2
-      ⟨y, default, geometricPointAt_liesOver X.1 y⟩)
+      ⟨y, default, geometricPointAt_liesOver X.obj y⟩)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [IsNoetherian X.1]
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [IsNoetherian X.obj]
 
 /-- **The pairing of the levels is the evaluation of an exact pairing**
 (`Stacks.SheafDuality.exactPairingOfPerfect` at the geometric points). -/
@@ -358,19 +359,19 @@ def representationLevelExactPairing :
         (CompactificationOf.ofProper f).immersion).obj
         ((lisseEtaleSheaf B X x (ZMod (ℓ ^ (n + 1)))).obj
           (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (n + 1)))) := by
-  haveI : ∀ V : X.1.Etale,
-      (X.1.smallEtaleTopology.over V).WEqualsLocallyBijective
+  haveI : ∀ V : X.obj.Etale,
+      (X.obj.smallEtaleTopology.over V).WEqualsLocallyBijective
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
     fun V ↦ Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat.{u, u + 1, u + 1, 0} _ _
   refine Stacks.SheafDuality.exactPairingOfPerfect
     (isConservativeFamilyOfPoints_geometricPointsAt B X)
     (representationLevelPairingOfProper B X x ρ₀ hρ₀ f n) ?_ ?_ ?_
   · exact Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ (ZMod (ℓ ^ (n + 1)))
-      ((etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.1).app _).symm
+      ((etaleModuleExtensionByZeroIdIso (ZMod (ℓ ^ (n + 1))) X.obj).app _).symm
       (isFiniteTypeLocallyConstant_etaleLevel_representationLAdicSheaf B X x _ _ n)
   · rintro ⟨_, ⟨y⟩⟩
     exact flat_sheafFiber_ulift_of_flat _ _ _ (flat_sheafFiber_extensionByZero (ZMod (ℓ ^ (n + 1)))
-      (CompactificationOf.ofProper f).immersion (geometricPointAt X.1 y).hom
+      (CompactificationOf.ofProper f).immersion (geometricPointAt X.obj y).hom
       ((lisseEtaleSheaf B X x (ZMod (ℓ ^ (n + 1)))).obj
         (levelModule.{u + 1, u + 1} (contragredient ρ₀) (continuous_contragredient hρ₀) (n + 1)))
       fun t _ ↦ flat_sheafFiber_of_powExact _
@@ -378,8 +379,8 @@ def representationLevelExactPairing :
           (continuous_contragredient hρ₀) n) t)
   · rintro ⟨_, ⟨y⟩⟩
     convert Function.Bijective.comp (LinearEquiv.congrRight (Stacks.SheafDuality.unitEquiv
-      ((Scheme.pointSmallEtale (geometricPointAt X.1 y).hom).ulift.{u + 1}).sheafFiber)).bijective
-        (bijective_representationLevelPairing_ulift B X x ρ₀ hρ₀ f n (geometricPointAt X.1 y))
+      ((Scheme.pointSmallEtale (geometricPointAt X.obj y).hom).ulift.{u + 1}).sheafFiber)).bijective
+        (bijective_representationLevelPairing_ulift B X x ρ₀ hρ₀ f n (geometricPointAt X.obj y))
       using 1
     funext b
     ext g
@@ -394,7 +395,7 @@ functors `g⁻¹` and `(-)_s` to an exact pairing of modules
 (`Stacks.SheafDuality.bijective_curry_evaluation_of_exactPairing`); the identifications of the
 units only change the target by an isomorphism. -/
 theorem bijective_inverseImage_representationLevelPairingOfProper {T : Scheme.{u}}
-    (g : T ⟶ X.1) (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ T) :
+    (g : T ⟶ X.obj) (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ T) :
     Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
       (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
@@ -441,9 +442,6 @@ theorem bijective_inverseImage_representationLevelPairingOfProper {T : Scheme.{u
           Functor.OplaxMonoidal.η G) ≫ Functor.OplaxMonoidal.η Ψ) ≫
         (Functor.LaxMonoidal.ε Ψ ≫ Ψ.map (Functor.LaxMonoidal.ε G ≫ c.hom))
     simp only [Category.assoc, Functor.Monoidal.η_ε_assoc, ← Functor.map_comp]
-    exact congrArg (fun t ↦ Functor.LaxMonoidal.μ Ψ _ _ ≫ Ψ.map (Functor.LaxMonoidal.μ G K K' ≫
-        G.map (representationLevelPairingOfProper B X x ρ₀ hρ₀ f n) ≫ t))
-      (Functor.Monoidal.η_ε_assoc G c.hom).symm
   rw [key]
   exact Stacks.SheafDuality.bijective_curry_comp_iso _ iT
     (Stacks.SheafDuality.bijective_curry_evaluation_of_exactPairing (Ψ.obj (G.obj K))
@@ -468,18 +466,18 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **The pairing of the levels of `ℱ_ρ` and `ℱ_{ρ₀^∨}`, perfect on the geometric fibres over
 `X_k̄`** (`Stacks.EtaleCohomology.LAdicSheaf.RepresentationLevelPairingInput`): the pairing of the
@@ -488,7 +486,7 @@ levels on the identity compactification
 theorem LAdicSheaf.representationLevelPairingInput :
     LAdicSheaf.RepresentationLevelPairingInput B ℓ := by
   intro k _ kbar _ _ X _ _ f _ x r ρ hρ
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   exact ⟨fun n ↦ representationLevelPairingOfProper B X x (integralModel ρ hρ)
       (continuous_integralModel ρ hρ) f n,
     fun n Ω _ _ s ↦ bijective_inverseImage_representationLevelPairingOfProper B X x

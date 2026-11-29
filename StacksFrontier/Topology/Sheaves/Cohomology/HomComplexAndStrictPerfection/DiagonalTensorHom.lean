@@ -172,7 +172,7 @@ private theorem localTensorTotalSummand_d
             (((underlyingComplex Rc K).X n ◁ (underlyingComplex Rc L).d p (p + 1)) ≫
               HomologicalComplex.ιTensorObj (underlyingComplex Rc K)
                 (underlyingComplex Rc L) n (p + 1) (n + p + 1) (by omega)) := by
-    dsimp [P, presheafTotalComplex]
+    dsimp only [P, presheafTotalComplex]
     rw [HomologicalComplex.mapBifunctor.d_eq, Preadditive.comp_add,
       HomologicalComplex.mapBifunctor.ι_D₁, HomologicalComplex.mapBifunctor.ι_D₂,
       HomologicalComplex.mapBifunctor.d₁_eq _ _ _ _

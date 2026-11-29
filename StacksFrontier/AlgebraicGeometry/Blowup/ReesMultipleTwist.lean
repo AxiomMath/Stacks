@@ -306,7 +306,7 @@ public theorem ofHom_reesMultipleTensorHom_le (I : X.IdealSheafData) (n : ℤ) (
   refine Submodule.sum_mem _ fun j _ ↦ ?_
   refine mem_of_eq_of_mem
     (reesMultipleTensorHom_app_toTensorSheafSection I n F G V' (a j) (b j)).symm ?_
-  exact toTensorSheafSection_mem_reesMultiple I n F G V' _ (a j).2
+  exact toTensorSheafSection_mem_reesMultiple I n F G V' _ (a j).property
 
 /-- **`ℐⁿ(F ⊗ G)` is contained in the image of `(ℐⁿF) ⊗ G`.** By the universal property of
 `ℐⁿ(F ⊗ G)` it is enough to treat a product `r · m` of a section `r` of `ℐⁿ` with a section `m`

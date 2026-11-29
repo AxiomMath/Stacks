@@ -228,7 +228,7 @@ theorem eq_of_etale_of_comp_eq {U G E : BigFppfOver B (Spec (.of (ULift.{u} ℤ)
   let ℓ : (O : Scheme.{u}) ⟶ (BigFppfOver.toScheme B _ hZ).obj (hr.pullback (yonedaEquiv.symm y)) :=
     IsOpenImmersion.lift (pullback.diagonal π) (O.ι ≫ t) (by
       rintro _ ⟨x, rfl⟩
-      exact x.2)
+      exact x.property)
   have hℓ : ℓ ≫ pullback.diagonal π = O.ι ≫ t := IsOpenImmersion.lift_fac _ _ _
   have h₁ : O.ι ≫ (BigFppfOver.toScheme B _ hZ).map s = ℓ := by
     have := congrArg (· ≫ pullback.fst π π) hℓ
@@ -300,7 +300,7 @@ theorem exists_finset_forall_exists_lift {U : BigFppfOver B (Spec (.of (ULift.{u
   have hx₀ : wbar x₀ ∈ ρ ⁻¹ᵁ U₁ := by
     have key : (wbar ≫ ρ) x₀ ∈ U₁ := by
       rw [show wbar ≫ ρ = u₀ ≫ U₁.ι from hw₀f, Scheme.Hom.comp_apply]
-      exact (u₀ x₀).2
+      exact (u₀ x₀).property
     exact key
   obtain ⟨W₁, hW₁, hxW₁, hW₁N⟩ := exists_isAffineOpen_mem_and_subset hx₀
   have : IsAffine W₁ := hW₁
@@ -339,7 +339,7 @@ theorem exists_finset_forall_exists_lift {U : BigFppfOver B (Spec (.of (ULift.{u
     IsOpenImmersion.lift U₁.ι (l' ≫ W₁.ι ≫ ρ) (by
       rintro _ ⟨x, rfl⟩
       rw [Scheme.Opens.range_ι]
-      exact hW₁N (l' x).2)
+      exact hW₁N (l' x).property)
   have hl : l ≫ U₁.ι = l' ≫ W₁.ι ≫ ρ := IsOpenImmersion.lift_fac _ _ _
   have hev : Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : K))) ≫
       Spec.map (CommRingCat.ofHom σ) = Spec.map χ := by

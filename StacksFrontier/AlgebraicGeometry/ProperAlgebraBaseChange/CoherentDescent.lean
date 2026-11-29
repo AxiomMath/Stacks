@@ -224,10 +224,10 @@ theorem isFiniteType_descendedModule_of_finite_sections
     (fun V : X.affineOpens => proj A B f ⁻¹ᵁ (V : X.Opens))
     (Stacks.AlgebraicGeometry.FinitePushforwardCoherent.isOpenCover_preimage_affineOpens
       (proj A B f))
-    (fun V => V.2.preimage (proj A B f)) fun V =>
+    (fun V => V.property.preimage (proj A B f)) fun V =>
       have := hsec V
-      isFiniteTildeOn_of_finite_specModule _ _ (V.2.preimage (proj A B f))
-        (Module.Finite.equiv (specSectionsEquiv _ (V.2.preimage (proj A B f))).symm)
+      isFiniteTildeOn_of_finite_specModule _ _ (V.property.preimage (proj A B f))
+        (Module.Finite.equiv (specSectionsEquiv _ (V.property.preimage (proj A B f))).symm)
 
 /-- **`F'` is coherent as soon as it is of finite type.**
 

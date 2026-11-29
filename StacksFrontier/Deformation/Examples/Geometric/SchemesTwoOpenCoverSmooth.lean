@@ -219,7 +219,7 @@ private theorem surjective_mapRelativeInfinitesimalAutomorphisms_baseProjection
     (h𝓖 : IsCofiberedInGroupoids 𝓖.p)
     (h𝓕 : IsCofiberedInGroupoids (𝟭 (ArtinianLocalAlgCat.{u, u, u} Λ k)))
     {B A : ArtinianLocalAlgCat.{u, u, u} Λ k} (f : B ⟶ A)
-    {z : 𝓖.p.Fiber B} {t : 𝓖.p.Fiber A} (r : z.1 ⟶ t.1) (hr : 𝓖.p.IsHomLift f r) :
+    {z : 𝓖.p.Fiber B} {t : 𝓖.p.Fiber A} (r : z.val ⟶ t.val) (hr : 𝓖.p.IsHomLift f r) :
     Function.Surjective
       (mapRelativeInfinitesimalAutomorphisms (baseProjection 𝓖.p) h𝓖 h𝓕 f r hr) := by
   intro y

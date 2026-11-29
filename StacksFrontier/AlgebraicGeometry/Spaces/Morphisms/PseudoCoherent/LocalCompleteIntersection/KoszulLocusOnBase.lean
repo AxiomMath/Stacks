@@ -120,8 +120,6 @@ public theorem isLocalCompleteIntersection_iff_forall_koszulAt
 
 /-! ### The base-change assertion of Stacks 06CA, carried as a hypothesis -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the statement synthesizes pullbacks of presheaves on the big fppf site
 /-- **The base-change assertion of Stacks 06CA.** For a commutative triangle of algebraic
 spaces over `S` given by `f : X ⟶ Y`, `p : X ⟶ Z` and `q : Y ⟶ Z` with `f ≫ q = p`, with `p`
 and `q` both flat and locally of finite presentation, the formation of the Koszul locus of `f`
@@ -150,7 +148,7 @@ over `S` whose source is given over `Z` by `p : X ⟶ Z`: the subspace of the ba
 the complement of the image under `p` of the set of points at which `f` is not Koszul, so that
 a point of `|Z|` lies in `W` exactly when `f` is Koszul at every point of `|X|` above it. -/
 @[stacks 06CE "the open subspace of the base"]
-public def koszulLocusOnBase (f : X ⟶ Y) (p : X ⟶ Z) : Subfunctor Z :=
+public noncomputable def koszulLocusOnBase (f : X ⟶ Y) (p : X ⟶ Z) : Subfunctor Z :=
   openSubspaceOfPoints B S hS Z
     (pointsMap B S hS X p '' {x : points B S hS X | KoszulAt B S hS f x}ᶜ)ᶜ
 

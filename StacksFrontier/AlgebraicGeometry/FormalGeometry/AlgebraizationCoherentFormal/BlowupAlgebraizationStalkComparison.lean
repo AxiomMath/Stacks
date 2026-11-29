@@ -122,7 +122,7 @@ theorem isTorsionBySet_tensor_quotient_pow (k : ℕ) :
         (Submodule.Quotient.mk_eq_zero _).mpr (Submodule.smul_mem_smul hj Submodule.mem_top),
         TensorProduct.tmul_zero]
     | add y z hy hz => rw [smul_add, hy, hz, add_zero]
-  exact (Module.mem_annihilator.mp (hle a.2)) x
+  exact (Module.mem_annihilator.mp (hle a.property)) x
 
 variable {J'} in
 /-- The map `M → Ô' ⊗_Ô M`, `m ↦ 1 ⊗ m`, as an `O`-linear map. -/

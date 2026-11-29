@@ -76,13 +76,13 @@ classifies a morphism to the chart of relative Proj over `U`, hence one into rel
 public def toRelativeProj (hr : r ∈ A.grading U d) (hd : 0 < d)
     (ρ : CommRingCat.of (HomogeneousLocalization.Away (A.grading U) r) ⟶ Γ(X, ⊤)) :
     X ⟶ (relativeProj A).scheme :=
-  ((chartHomEquiv (A.grading U) hr hd X).symm ρ).1 ≫ (relativeProj A).chart U hU
+  ((chartHomEquiv (A.grading U) hr hd X).symm ρ).val ≫ (relativeProj A).chart U hU
 
 /-- The morphism of `toRelativeProj` lies over the affine open it was built on. -/
 public theorem toRelativeProj_comp_toBase (hr : r ∈ A.grading U d) (hd : 0 < d)
     (ρ : CommRingCat.of (HomogeneousLocalization.Away (A.grading U) r) ⟶ Γ(X, ⊤)) :
     toRelativeProj A U hU hr hd ρ ≫ (relativeProj A).toBase =
-      ((chartHomEquiv (A.grading U) hr hd X).symm ρ).1 ≫
+      ((chartHomEquiv (A.grading U) hr hd X).symm ρ).val ≫
         projInclusionToOpen A U hU ≫ U.ι := by
   rw [toRelativeProj, Category.assoc, ((relativeProj A).chart_isPullback U hU).w]
 

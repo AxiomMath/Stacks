@@ -53,10 +53,10 @@ theorem continuousAdd_pseudoDiscreteTopologySet (F : X.Presheaf (ModuleCat.{u} R
     (U : Opens X) :
     @ContinuousAdd (F.obj (op U)) (pseudoDiscreteTopologySet (moduleSets F) U) _ := by
   refine continuousAdd_iInf fun V => ?_
-  let : TopologicalSpace (F.obj (op V.1)) := ⊥
-  have : DiscreteTopology (F.obj (op V.1)) := ⟨rfl⟩
-  have : ContinuousAdd (F.obj (op V.1)) := ⟨continuous_of_discreteTopology⟩
-  exact continuousAdd_induced (F.map (homOfLE V.2.2).op).hom
+  let : TopologicalSpace (F.obj (op V.val)) := ⊥
+  have : DiscreteTopology (F.obj (op V.val)) := ⟨rfl⟩
+  have : ContinuousAdd (F.obj (op V.val)) := ⟨continuous_of_discreteTopology⟩
+  exact continuousAdd_induced (F.map (homOfLE V.property.2).op).hom
 
 /-- The pseudo-discrete topology makes scalar multiplication by the discrete ring `R`
 continuous. -/
@@ -64,10 +64,10 @@ theorem continuousSMul_pseudoDiscreteTopologySet (F : X.Presheaf (ModuleCat.{u} 
     (U : Opens X) :
     @ContinuousSMul R (F.obj (op U)) _ _ (pseudoDiscreteTopologySet (moduleSets F) U) := by
   refine continuousSMul_iInf fun V => ?_
-  let : TopologicalSpace (F.obj (op V.1)) := ⊥
-  have : DiscreteTopology (F.obj (op V.1)) := ⟨rfl⟩
-  have : ContinuousSMul R (F.obj (op V.1)) := ⟨continuous_of_discreteTopology⟩
-  exact continuousSMul_induced (F.map (homOfLE V.2.2).op).hom
+  let : TopologicalSpace (F.obj (op V.val)) := ⊥
+  have : DiscreteTopology (F.obj (op V.val)) := ⟨rfl⟩
+  have : ContinuousSMul R (F.obj (op V.val)) := ⟨continuous_of_discreteTopology⟩
+  exact continuousSMul_induced (F.map (homOfLE V.property.2).op).hom
 
 /-- The sections of a presheaf of modules over `U`, as a topological module with the
 pseudo-discrete topology. -/

@@ -156,11 +156,11 @@ canonical inclusion is an affine morphism.
 
 See [Stacks, Tag 0F2S]. -/
 theorem isAffine_reducedInduced_of_isClosed {X : Scheme.{u}} [IsAffine X] (C : Closeds X) :
-    IsAffine (reducedInducedScheme (C : Set X) C.2.isLocallyClosed) ∧
-      IsAffineHom (reducedInducedInclusion (C : Set X) C.2.isLocallyClosed) := by
+    IsAffine (reducedInducedScheme (C : Set X) C.isClosed'.isLocallyClosed) ∧
+      IsAffineHom (reducedInducedInclusion (C : Set X) C.isClosed'.isLocallyClosed) := by
   let J := Scheme.IdealSheafData.vanishingIdeal C
   have := isAffine_subscheme_vanishingIdeal C
-  exact isAffine_reducedInduced_of_range_eq (C : Set X) C.2.isLocallyClosed J.subschemeι
+  exact isAffine_reducedInduced_of_range_eq (C : Set X) C.isClosed'.isLocallyClosed J.subschemeι
     (Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C)
 
 /-- The reduced induced scheme on an affine open whose inclusion is an affine morphism is

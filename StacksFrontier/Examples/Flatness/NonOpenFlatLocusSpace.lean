@@ -470,20 +470,20 @@ theorem fibreHomeo_coe (x : fibreSet B hS) :
 /-- If membership of the flat locus on the fibre is flatness of `F` at the corresponding prime of
 `A`, then the flat locus is not open in the fibre. -/
 theorem not_isOpen_setOf_mem_of_bridge
-    (Fm : Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).1 (Xsp B hS).2)
+    (Fm : Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).obj (Xsp B hS).property)
     (hbridge : ∀ x : fibreSet B hS,
       ((x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-          Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom Fm) ↔
+          Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm) ↔
         IsFlatAt (Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) (x : _))) :
     ¬ IsOpen {x : fibreSet B hS |
       (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom Fm} := by
+        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm} := by
   intro hopen
   refine not_isOpen_flatLocus ?_
   have hset : {x : fibreSet B hS |
       (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom Fm} =
-      (fibreHomeo B hS) ⁻¹' {z : ptSet | IsFlatAt z.1} := by
+        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom Fm} =
+      (fibreHomeo B hS) ⁻¹' {z : ptSet | IsFlatAt z.val} := by
     ext x
     exact (hbridge x).trans (by rw [← fibreHomeo_coe B hS x]; exact Iff.rfl)
   exact (fibreHomeo B hS).isOpen_preimage.mp (hset ▸ hopen)
@@ -491,17 +491,18 @@ theorem not_isOpen_setOf_mem_of_bridge
 
 /-- `f : X ⟶ Y` is an étale chart of `Y`. -/
 theorem isEtaleChart_fmap :
-    Space.IsEtaleChart B (Spec (.of ℚ)) hS (Ysp B hS).1
+    Space.IsEtaleChart B (Spec (.of ℚ)) hS (Ysp B hS).obj
       (CostructuredArrow.mk (fmap B hS).hom) :=
   presheaf_etale_fmap B hS
 
 /-- `Spec A ⟶ Y` as an object of the small étale site of `Y`. -/
-abbrev targetChart : Space.SmallEtale B (Spec (.of ℚ)) hS (Ysp B hS).1 :=
+abbrev targetChart : Space.SmallEtale B (Spec (.of ℚ)) hS (Ysp B hS).obj :=
   ⟨CostructuredArrow.mk (fmap B hS).hom, isEtaleChart_fmap B hS⟩
 
 /-- The commuting square of étale scheme charts with both charts `Spec A` and the identity
 as its vertical map. -/
-def diag : Space.ChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).1 (Ysp B hS).1 (fmap B hS).hom where
+def diag : Space.ChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).obj (Ysp B hS).obj (fmap B
+    hS).hom where
   U := Space.selfChart B (Spec (.of ℚ)) hS (chart B hS)
   V := targetChart B hS
   g := 𝟙 (chart B hS)
@@ -515,18 +516,20 @@ abbrev Mt : SheafOfModules.{0} (Spec (CommRingCat.of A)).ringCatSheaf :=
   AlgebraicGeometry.tilde (R := CommRingCat.of A) (ModuleCat.of A F)
 
 /-- `F = A ⧸ I` as a quasi-coherent module of finite type on the small étale site of `X`. -/
-def Fm : Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).1 (Xsp B hS).2 :=
+def Fm : Space.Modules.{0, 0} B (Spec (.of ℚ)) hS (Xsp B hS).obj (Xsp B hS).property :=
   ((Space.representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS (chart B hS)).functor.obj
     ⟨Mt, inferInstanceAs (SheafOfModules.IsQuasicoherent Mt)⟩).obj
 
 /-- `Fm` is quasi-coherent on the small étale site. -/
-instance isQuasicoherentOnSite_Fm : (Fm B hS).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_Fm : (Fm B hS).IsQuasicoherentOnSite :=
   ((Space.representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
     (chart B hS)).functor.obj ⟨Mt, inferInstanceAs (SheafOfModules.IsQuasicoherent Mt)⟩).property
 
+attribute [local instance] Stacks.Examples.NonOpenFlatLocusSpace.isQuasicoherentOnSite_Fm
+
 /-- **`Fm` is of finite type on charts.** -/
 theorem isFiniteTypeOnCharts_Fm :
-    Space.IsFiniteTypeOnCharts B (Spec (.of ℚ)) hS (Xsp B hS).2 (Fm B hS) :=
+    Space.IsFiniteTypeOnCharts B (Spec (.of ℚ)) hS (Xsp B hS).property (Fm B hS) :=
   Space.isFiniteTypeOnCharts_representedQuasicoherentSchemeEquivalence B (Spec (.of ℚ)) hS
     (chart B hS) Mt (inferInstanceAs (SheafOfModules.IsQuasicoherent Mt))
     (inferInstanceAs (SheafOfModules.IsFiniteType Mt))
@@ -544,11 +547,11 @@ of `A`.** -/
 theorem mem_flatLocus_iff_isFlatAt (u : PrimeSpectrum A) :
     Space.pointOfEtaleChart B (Spec (.of ℚ)) hS
         (Space.selfChart B (Spec (.of ℚ)) hS (chart B hS)) u ∈
-      Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom (Fm B hS) ↔
+      Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
     IsFlatAt u := by
   refine (Space.isFlatOverAtOnChartDiagram_iff_mem_flatLocus B (Spec (.of ℚ)) hS
     (fmap B hS) (Fm B hS) (diag B hS) u).symm.trans ?_
-  have h1 : Space.IsFlatOverAtOnChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).2 (Fm B hS)
+  have h1 : Space.IsFlatOverAtOnChartDiagram B (Spec (.of ℚ)) hS (Xsp B hS).property (Fm B hS)
       (diag B hS) u ↔
       AlgebraicGeometry.IsFlatOverAt
         (LocallyRingedSpace.forgetToSheafedSpace.map
@@ -567,7 +570,7 @@ theorem mem_flatLocus_iff_isFlatAt (u : PrimeSpectrum A) :
 over `Y` exactly when `F` is flat at the corresponding prime of `A`. -/
 theorem mem_flatLocus_iff_isFlatAt_pointsToScheme
     (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) :
-    x ∈ Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom (Fm B hS) ↔
+    x ∈ Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
       IsFlatAt (Space.pointsToScheme B (Spec (.of ℚ)) hS (chart B hS) x) := by
   have hx : Space.pointOfEtaleChart B (Spec (.of ℚ)) hS
       (Space.selfChart B (Spec (.of ℚ)) hS (chart B hS))
@@ -582,7 +585,7 @@ theorem mem_flatLocus_iff_isFlatAt_pointsToScheme
 the prime `p_m` of `A`. -/
 theorem mem_flatLocus_ptPoint_iff (m : ℤ) :
     ptPoint B hS m ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom (Fm B hS) ↔
+        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS) ↔
       IsFlatAt (pt m) := by
   rw [mem_flatLocus_iff_isFlatAt_pointsToScheme, pointsToScheme_ptPoint]
 
@@ -590,14 +593,14 @@ theorem mem_flatLocus_ptPoint_iff (m : ℤ) :
 theorem not_isOpen_setOf_mem_flatLocus :
     ¬ IsOpen {x : fibreSet B hS |
       (x : Space.points B (Spec (.of ℚ)) hS (yoneda.obj (chart B hS))) ∈
-        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom (Fm B hS)} :=
+        Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS)} :=
   not_isOpen_setOf_mem_of_bridge B hS (Fm B hS) fun x ↦
     mem_flatLocus_iff_isFlatAt_pointsToScheme B hS (x : _)
 
 /-- **The point `y` has no quasi-compact field-valued representative**, which is the hypothesis
 of `AlgebraicGeometry.Space.isOpen_flatLocus_setFibre` that the counterexample violates. -/
 theorem not_hasQuasiCompactFieldRepresentative_ybase :
-    ¬ Space.HasQuasiCompactFieldRepresentative B (Spec (.of ℚ)) hS (Ysp B hS).1
+    ¬ Space.HasQuasiCompactFieldRepresentative B (Spec (.of ℚ)) hS (Ysp B hS).obj
       (ybase B hS) := fun hy ↦
   not_isOpen_setOf_mem_flatLocus B hS
     (Space.isOpen_flatLocus_setFibre B (Spec (.of ℚ)) hS (fmap B hS) (Fm B hS)
@@ -607,13 +610,13 @@ theorem not_hasQuasiCompactFieldRepresentative_ybase :
 theorem not_isOpen_flatLocus_setFibre_of_free_shift :
     ∃ (B : BigFppfSite.{0}) (S : Scheme.{0}) (hS : B.Contains S)
       (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y)
-      (Fm : Space.Modules.{0, 0} B S hS X.1 X.2) (_ : Fm.IsQuasicoherentOnSite)
+      (Fm : Space.Modules.{0, 0} B S hS X.obj X.property) (_ : Fm.IsQuasicoherentOnSite)
       (_ : Space.IsLocallyOfFiniteType B S hS f.hom)
-      (_ : Space.IsFiniteTypeOnCharts B S hS X.2 Fm)
-      (y : Space.points B S hS Y.1),
-      ¬ IsOpen {x : (Space.pointsMap B S hS X.1 f.hom ⁻¹' {y} :
-          Set (Space.points B S hS X.1)) |
-        (x : Space.points B S hS X.1) ∈ Space.flatLocus B S hS X.2 f.hom Fm} := by
+      (_ : Space.IsFiniteTypeOnCharts B S hS X.property Fm)
+      (y : Space.points B S hS Y.obj),
+      ¬ IsOpen {x : (Space.pointsMap B S hS X.obj f.hom ⁻¹' {y} :
+          Set (Space.points B S hS X.obj)) |
+        (x : Space.points B S hS X.obj) ∈ Space.flatLocus B S hS X.property f.hom Fm} := by
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({Spec (CommRingCat.of ℚ)} : Set Scheme.{0})
   have hS : B.Contains (Spec (.of ℚ)) := hB _ (by simp)
   exact ⟨B, Spec (.of ℚ), hS, Xsp B hS, Ysp B hS, fmap B hS, Fm B hS, inferInstance,

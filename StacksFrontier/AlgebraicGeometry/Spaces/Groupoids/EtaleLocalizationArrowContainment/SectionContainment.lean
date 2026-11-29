@@ -160,7 +160,7 @@ theorem objectsPair_isBaseChange (F : FinitePartUniversalOpen G)
             pullback.snd F.universalOpen.toBase.hom G.source.hom =
           (F.objectsPair V m).subspace.ι ≫
             pullback.snd (F.objectsPair V m).toBase.hom G.source.hom := by
-  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.objects).2 F.objectsInclusion V m
+  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.objects).property F.objectsInclusion V m
   rwa [F.objectsInclusion_spec] at spec
 
 /-- The base of the pair named at a section of the object space. -/
@@ -357,8 +357,8 @@ theorem targetPairAt_isBaseChange (F : FinitePartUniversalOpen G)
             pullback.snd F.targetPair.toBase.hom G.source.hom =
           (F.targetPairAt V a).subspace.ι ≫
             pullback.snd (F.targetPairAt V a).toBase.hom G.source.hom := by
-  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.arrows).2 F.targetClassify V a
-  rwa [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).1 F.targetClassify =
+  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.arrows).property F.targetClassify V a
+  rwa [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).val F.targetClassify =
     F.targetPair from Equiv.apply_symm_apply _ _] at spec
 
 /-- **The target of a lift to `Z_univ` is the prescribed target section.**  Let `P` be a

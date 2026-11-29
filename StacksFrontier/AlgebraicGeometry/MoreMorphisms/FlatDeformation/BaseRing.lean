@@ -78,7 +78,7 @@ theorem exists_comorphism_eq_zero_of_germ (W₀ : Opens S') (j₀ : S'.presheaf.
   obtain ⟨N, hyN, i₁, i₂, hN⟩ := TopCat.Presheaf.germ_eq S.presheaf y hy hy
     (comorphism t W₀ j₀) 0 (h.trans (map_zero _).symm)
   rw [map_zero] at hN
-  obtain ⟨W₁, hW₁, hW₁N⟩ := ht.isOpen_iff.mp N.2
+  obtain ⟨W₁, hW₁, hW₁N⟩ := ht.isOpen_iff.mp N.is_open'
   have hle : (Opens.map t.hom.base).obj (W₀ ⊓ ⟨W₁, hW₁⟩) ≤ N := fun z hz => by
     have : z ∈ t.hom.base ⁻¹' W₁ := hz.2
     rw [hW₁N] at this

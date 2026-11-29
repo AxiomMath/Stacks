@@ -359,10 +359,10 @@ theorem exists_etaleNeighborhood_decomposition
     ⟨(V i : Set Y) \ ⋃ k : {k : Fin n // k.val < i.val}, (V k : Set Y), by
       have hclosedUnion : IsClosed (⋃ k : {k : Fin n // k.val < i.val}, (V k : Set Y)) :=
         isClosed_iUnion_of_finite fun k => hVclosed k.val
-      simpa [Set.sdiff_eq] using (V i).2.inter hclosedUnion.isOpen_compl⟩
+      simpa [Set.sdiff_eq] using (V i).is_open'.inter hclosedUnion.isOpen_compl⟩
   have hQclosed (i : Fin n) : IsClosed (Q i : Set Y) := by
     have hopenUnion : IsOpen (⋃ k : {k : Fin n // k.val < i.val}, (V k : Set Y)) :=
-      isOpen_iUnion fun k => (V k).2
+      isOpen_iUnion fun k => (V k).is_open'
     simpa [Q, Set.sdiff_eq] using (hVclosed i).inter hopenUnion.isClosed_compl
   have hQle (i : Fin n) : Q i ≤ V i := Set.sdiff_subset
   have hQdisj : Pairwise fun i k : Fin n => Disjoint (Q i : Set Y) (Q k : Set Y) := by
@@ -387,7 +387,7 @@ theorem exists_etaleNeighborhood_decomposition
     cases a with
     | none =>
         simpa [j, P, T, Scheme.Opens.range_ι] using
-          (isOpen_iUnion fun i => (Q i).2).isClosed_compl
+          (isOpen_iUnion fun i => (Q i).is_open').isClosed_compl
     | some i => simpa [j, P, T, Scheme.Opens.range_ι] using hQclosed i
   have hcover : ⨆ a : Option (Fin n), (j a).opensRange = ⊤ := by
     apply TopologicalSpace.Opens.ext

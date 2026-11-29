@@ -68,10 +68,10 @@ instance [Finite F] : Finite (AdZero ρ) :=
 variable {ρ}
 
 /-- The underlying matrix. -/
-def val (X : AdZero ρ) : Matrix (Fin n) (Fin n) F := (X : LinearMap.ker _).1
+def val (X : AdZero ρ) : Matrix (Fin n) (Fin n) F := Subtype.val (X : LinearMap.ker _)
 
 /-- The underlying matrix of an element of `ad⁰ ρ` has trace zero. -/
-lemma trace_val (X : AdZero ρ) : X.val.trace = 0 := (X : LinearMap.ker _).2
+lemma trace_val (X : AdZero ρ) : X.val.trace = 0 := (X : LinearMap.ker _).property
 
 /-- A trace-zero matrix as an element of `ad⁰`. -/
 def mk (X : Matrix (Fin n) (Fin n) F) (hX : X.trace = 0) : AdZero ρ :=
@@ -172,7 +172,7 @@ theorem eq_zero_of_forall_smul_eq {ℓ : ℕ} [Fact ℓ.Prime]
   have hcomm : ∀ g : N, Commute (((ρ g : Matrix (Fin n) (Fin n) (ZMod ℓ))).map
       (algebraMap (ZMod ℓ) (ZMod ℓ))) X.val := by
     intro g
-    have h1 := congrArg AdZero.val (hX g g.2)
+    have h1 := congrArg AdZero.val (hX g g.property)
     rw [val_smul_group] at h1
     have hid : ((ρ g : Matrix (Fin n) (Fin n) (ZMod ℓ))).map (algebraMap (ZMod ℓ) (ZMod ℓ)) =
         (ρ g : Matrix (Fin n) (Fin n) (ZMod ℓ)) := by ext; simp

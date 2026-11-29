@@ -130,7 +130,7 @@ theorem vanishesTwo_of_isPGroup (K : Subgroup H) [K.Normal] {p : ℕ} (hp : p.Pr
           intro h x
           refine Subtype.ext ?_
           rw [subDistribMulAction_smul_coe N hNstable]
-          exact hNfix h x x.2
+          exact hNfix h x x.property
         have hsubzero : (⟨a₀, ha₀N⟩ : N) ≠ 0 :=
           fun hc ↦ ha₀ (by simpa using congrArg Subtype.val hc)
         have hsubkill : p • (⟨a₀, ha₀N⟩ : N) = 0 := by
@@ -138,7 +138,7 @@ theorem vanishesTwo_of_isPGroup (K : Subgroup H) [K.Normal] {p : ℕ} (hp : p.Pr
           simpa using hkill a₀
         have hsubgen : ∀ x : N, ∃ k : ℕ, x = k • (⟨a₀, ha₀N⟩ : N) := by
           intro x
-          obtain ⟨k, hk⟩ := exists_nsmul_eq_of_mem_closure_singleton hp.pos (hkill a₀) x.2
+          obtain ⟨k, hk⟩ := exists_nsmul_eq_of_mem_closure_singleton hp.pos (hkill a₀) x.property
           refine ⟨k, Subtype.ext ?_⟩
           simpa using hk
         have hNvan : VanishesTwo H N := by
@@ -233,7 +233,7 @@ theorem vanishesTwo_of_killed_by_prime {p : ℕ} (hp : p.Prime)
   set U₀ : OpenSubgroup G := ⟨U, hUopen⟩ with hU₀def
   have hpowK : ∀ u ∈ U, ∃ n : ℕ, u ^ (p ^ n) ∈ K := by
     intro u hu
-    obtain ⟨n, hn⟩ := P.isPGroup' ⟨QuotientGroup.mk' K u, Subgroup.mem_comap.1 hu⟩
+    obtain ⟨n, hn⟩ := P.isPGroup ⟨QuotientGroup.mk' K u, Subgroup.mem_comap.1 hu⟩
     exact ⟨n, (QuotientGroup.eq_one_iff _).1 (by simpa using congrArg Subtype.val hn)⟩
   have hUV : (U₀ : Subgroup G) ≤ V := by
     intro u hu
@@ -276,15 +276,15 @@ theorem vanishesTwo_of_killed_by_prime {p : ℕ} (hp : p.Prime)
     · intro q
       induction q using QuotientGroup.induction_on with
       | H u =>
-          obtain ⟨n, h2⟩ := hpowK (u : G) u.2
+          obtain ⟨n, h2⟩ := hpowK (u : G) u.property
           refine ⟨n, (QuotientGroup.eq_one_iff _).2 (Subgroup.mem_comap.2 ?_)⟩
           simpa using h2
-    · exact fun a ↦ (hA a).preimage continuous_subtype_val
+    · exact fun a ↦ (hA a).preimage continuous_subtypeVal
     · exact fun u hu a ↦ hKtriv (u : G) (Subgroup.mem_comap.1 hu) a
   intro F hFlc hF
   have hFres : IsLocallyConstant fun q : ↥U₀ × ↥U₀ ↦ F ((q.1 : G), (q.2 : G)) :=
-    hFlc.comp_continuous ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd))
+    hFlc.comp_continuous ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd))
   have hFrescoc : IsCocycle₂ fun q : ↥U₀ × ↥U₀ ↦ F ((q.1 : G), (q.2 : G)) :=
     fun g h j ↦ hF (g : G) (h : G) (j : G)
   obtain ⟨y, hylc, hy⟩ := hUvan _ hFres hFrescoc

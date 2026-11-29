@@ -305,18 +305,18 @@ theorem injective_of_separatesClosedPoints {k : Type u} [Field k] [IsAlgClosed k
   by_contra hne
   set ea := (pointEquivClosedPoint p) ⟨a, ha⟩ with hea'
   set eb := (pointEquivClosedPoint p) ⟨b, hb⟩ with heb'
-  have hea : pointOfClosedPoint p ea.1 ea.2 = a :=
+  have hea : pointOfClosedPoint p ea.val ea.property = a :=
     congrArg Subtype.val ((pointEquivClosedPoint p).symm_apply_apply ⟨a, ha⟩)
-  have heb : pointOfClosedPoint p eb.1 eb.2 = b :=
+  have heb : pointOfClosedPoint p eb.val eb.property = b :=
     congrArg Subtype.val ((pointEquivClosedPoint p).symm_apply_apply ⟨b, hb⟩)
-  have hxy : ea.1 ≠ eb.1 := fun h => hne (congrArg Subtype.val
+  have hxy : ea.val ≠ eb.val := fun h => hne (congrArg Subtype.val
     ((pointEquivClosedPoint p).injective (Subtype.ext h)))
-  obtain ⟨v, hv, hw⟩ := hsep ea.1 eb.1 ea.2 eb.2 hxy
+  obtain ⟨v, hv, hw⟩ := hsep ea.val eb.val ea.property eb.property hxy
   refine hw ?_
-  rw [← vanishesAlong_pointOfClosedPoint_iff p eb.1 eb.2, heb,
+  rw [← vanishesAlong_pointOfClosedPoint_iff p eb.val eb.property, heb,
     ← vanishesAlong_comp_iff_of_pullbackIso f θ (htψ v) b, ← vanishesAlong_congr_iff hab,
     vanishesAlong_comp_iff_of_pullbackIso f θ (htψ v) a, ← hea,
-    vanishesAlong_pointOfClosedPoint_iff p ea.1 ea.2]
+    vanishesAlong_pointOfClosedPoint_iff p ea.val ea.property]
   exact hv
 
 end Points

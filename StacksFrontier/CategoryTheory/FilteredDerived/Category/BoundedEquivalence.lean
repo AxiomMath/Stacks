@@ -220,7 +220,7 @@ private theorem dualComplex_filteredInjective
     (hK : ∀ n, IsFilteredProjective (K.X n)) :
     ∀ n p : ℤ, Injective ((FiniteFilteredObject.grP (𝒜 := Aᵒᵖ) p).obj
       ((dualComplex A K).X n)) :=
-  fun n p ↦ (dualFinite_filteredInjective A (K.X (-n)) (hK (-n))).2 p
+  fun n p ↦ (dualFinite_filteredInjective A (K.X (-n)) (hK (-n))).injective_gr p
 
 /-- A bounded-above filtered-projective complex dualizes to a bounded-below complex of
 filtered-injective objects. -/

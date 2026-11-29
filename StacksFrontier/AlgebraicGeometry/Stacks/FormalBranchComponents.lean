@@ -195,9 +195,9 @@ theorem closure_singleton_mem_irreducibleComponents_of_isOpen {X : Type*} [Topol
     (hT : T ∈ irreducibleComponents W) {z : X} (hz : closure {z} = closure (Subtype.val '' T)) :
     closure {z} ∈ irreducibleComponents X := by
   obtain ⟨w, hw⟩ := hT.1.nonempty
-  have hzw : z ⤳ w.1 := specializes_iff_mem_closure.mpr (hz ▸ subset_closure ⟨w, hw, rfl⟩)
+  have hzw : z ⤳ w.val := specializes_iff_mem_closure.mpr (hz ▸ subset_closure ⟨w, hw, rfl⟩)
   obtain ⟨z', hz'z, hz'⟩ := exists_specializes_closure_mem_irreducibleComponents z
-  have hz'W : z' ∈ W := (hz'z.trans hzw).mem_open hW w.2
+  have hz'W : z' ∈ W := (hz'z.trans hzw).mem_open hW w.property
   have hpre : IsIrreducible ((Subtype.val : W → X) ⁻¹' closure {z'}) :=
     ⟨⟨⟨z', hz'W⟩, subset_closure rfl⟩, hz'.1.2.preimage hW.isOpenEmbedding_subtypeVal⟩
   have hTsub : T ⊆ (Subtype.val : W → X) ⁻¹' closure {z'} := fun v hv =>
@@ -253,7 +253,7 @@ theorem exists_specializes_closure_image_eq_of_isOpenMap {X Y : Type*} [Topologi
         rw [sUnion_irreducibleComponents]
         trivial
       have hTC : T ∈ C := ⟨hT, by_contra fun hu'T => hvV ⟨T, ⟨hT, hu'T⟩, hvT⟩⟩
-      refine ⟨g T, ?_, subset_closure ⟨v.1, ⟨v, hvT, rfl⟩, rfl⟩⟩
+      refine ⟨g T, ?_, subset_closure ⟨v.val, ⟨v, hvT, rfl⟩, rfl⟩⟩
       simp only [t, Finset.coe_insert, Set.Finite.coe_toFinset]
       exact Or.inr ⟨T, hTC, rfl⟩
     · exact ⟨Oᶜ, by simp [t], hyO⟩
@@ -266,7 +266,7 @@ theorem exists_specializes_closure_image_eq_of_isOpenMap {X Y : Type*} [Topologi
   simp only [t, Finset.mem_insert, Set.Finite.mem_toFinset] at hKt
   rcases hKt with rfl | ⟨T, hTC, rfl⟩
   · exact absurd huO (hZK hu)
-  have hTx : IsIrreducible (Subtype.val '' T) := hTC.1.1.image _ continuous_subtype_val.continuousOn
+  have hTx : IsIrreducible (Subtype.val '' T) := hTC.1.1.image _ continuous_subtypeVal.continuousOn
   have hK : IsIrreducible (g T) := (hTx.image f hf.continuousOn).closure
   have hZeq : Z = g T := subset_antisymm hZK (hZ.2 hK hZK)
   let z := hTx.genericPoint
@@ -936,18 +936,18 @@ def formalBranchComponent
   letI := Stack.pointTopology D.B D.S D.hS D.𝒳.val
   ⟨closure {AlgebraicStacks.basePointMap D.B D.S D.hS D.𝒳
               (Deformation.Artin.completeLocalAlgFormalBase iΛ hfinite ξ.base)
-                hA y hy ⟨P.1, P.2.1.1⟩},
-    closure_basePointMap_mem_irreducibleComponents D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P.2⟩
+                hA y hy ⟨P.val, P.property.1.1⟩},
+    closure_basePointMap_mem_irreducibleComponents D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P.property⟩
 
 /-- The value of the map of Stacks 0DRB at a branch is the closure of the image of its generic
 point. -/
 theorem coe_formalBranchComponent
     (P : formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩) :
     letI := Stack.pointTopology D.B D.S D.hS D.𝒳.val
-    (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).1 =
+    (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).val =
       closure {AlgebraicStacks.basePointMap D.B D.S D.hS D.𝒳
                  (Deformation.Artin.completeLocalAlgFormalBase iΛ hfinite ξ.base) hA y hy
-                 ⟨P.1, P.2.1.1⟩} :=
+                 ⟨P.val, P.property.1.1⟩} :=
   rfl
 
 /-- **Stacks 0DRB, surjectivity.** Every irreducible component of `|𝒳|` through `x₀` is the image
@@ -1006,10 +1006,10 @@ theorem formalBranchComponent_comparison
       Spec.map (CommRingCat.ofHom φ))
     (hflat : Flat (Spec.map (CommRingCat.ofHom φ)))
     (P' : formalBranches D iΛ' hiΛ' x₁ hx₁ hfinite' ξ'.base ⟨ξ', rfl, hξ'⟩) :
-    ∃ hP : P'.1.comap φ ∈ formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩,
-      (formalBranchComponent D iΛ' hiΛ' x₁ hx₁ hfinite' ξ' hξ' Ry' P').1 =
-        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry ⟨_, hP⟩).1 := by
-  refine ⟨comap_mem_minimalPrimes_of_flat φ hflat P'.2, ?_⟩
+    ∃ hP : P'.val.comap φ ∈ formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩,
+      (formalBranchComponent D iΛ' hiΛ' x₁ hx₁ hfinite' ξ' hξ' Ry' P').val =
+        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry ⟨_, hP⟩).val := by
+  refine ⟨comap_mem_minimalPrimes_of_flat φ hflat P'.property, ?_⟩
   rw [coe_formalBranchComponent, coe_formalBranchComponent]
   congr 2
   exact AlgebraicStacks.basePointMap_comap D.B D.S D.hS D.𝒳
@@ -1041,14 +1041,14 @@ theorem formalBranchComponent_independent
       hfinite' ξ').Realization hA' y' hy') :
     (∃ φ : (ξ'.base : Type u) →+* ξ.base, Flat (Spec.map (CommRingCat.ofHom φ)) ∧
       Surjective (Spec.map (CommRingCat.ofHom φ)) ∧
-      ∀ P, ∃ hP : P.1.comap φ ∈ formalBranches D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base ⟨ξ', rfl, hξ'⟩,
-        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).1 =
-          (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' ⟨_, hP⟩).1) ∨
+      ∀ P, ∃ hP : P.val.comap φ ∈ formalBranches D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base ⟨ξ', rfl, hξ'⟩,
+        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).val =
+          (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' ⟨_, hP⟩).val) ∨
     (∃ φ : (ξ.base : Type u) →+* ξ'.base, Flat (Spec.map (CommRingCat.ofHom φ)) ∧
       Surjective (Spec.map (CommRingCat.ofHom φ)) ∧
-      ∀ P', ∃ hP : P'.1.comap φ ∈ formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩,
-        (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' P').1 =
-          (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry ⟨_, hP⟩).1) := by
+      ∀ P', ∃ hP : P'.val.comap φ ∈ formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩,
+        (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' P').val =
+          (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry ⟨_, hP⟩).val) := by
   rcases exists_powerSeries_comparison_realization D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite
       hfinite' ξ hξ ξ' hξ' Ry Ry' with ⟨r, e, -, m, hm⟩ | ⟨r, e, -, m, hm⟩
   · obtain ⟨hfl, hsu⟩ := flat_and_surjective_specMap_symm_comp_C r e
@@ -1094,15 +1094,15 @@ theorem formalBranchComponent_surjective_and_canonical :
         x₀ hx₀' hfinite' ξ').Realization hA' y' hy'),
       (∃ φ : (ξ'.base : Type u) →+* ξ.base, Flat (Spec.map (CommRingCat.ofHom φ)) ∧
         Surjective (Spec.map (CommRingCat.ofHom φ)) ∧
-        ∀ P, ∃ hP : P.1.comap φ ∈ formalBranches D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base
+        ∀ P, ∃ hP : P.val.comap φ ∈ formalBranches D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base
             ⟨ξ', rfl, hξ'⟩,
-          (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).1 =
-            (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' ⟨_, hP⟩).1) ∨
+          (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).val =
+            (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' ⟨_, hP⟩).val) ∨
       (∃ φ : (ξ.base : Type u) →+* ξ'.base, Flat (Spec.map (CommRingCat.ofHom φ)) ∧
         Surjective (Spec.map (CommRingCat.ofHom φ)) ∧
-        ∀ P', ∃ hP : P'.1.comap φ ∈ formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩,
-          (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' P').1 =
-            (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry ⟨_, hP⟩).1) :=
+        ∀ P', ∃ hP : P'.val.comap φ ∈ formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩,
+          (formalBranchComponent D iΛ' hiΛ' x₀ hx₀' hfinite' ξ' hξ' Ry' P').val =
+            (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry ⟨_, hP⟩).val) :=
   ⟨formalBranchComponent_surjective D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry,
     fun _ _ _ iΛ' hiΛ' hx₀' hfinite' ξ' hξ' _ _ _ Ry' =>
       formalBranchComponent_independent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry iΛ' hiΛ' hx₀' hfinite'

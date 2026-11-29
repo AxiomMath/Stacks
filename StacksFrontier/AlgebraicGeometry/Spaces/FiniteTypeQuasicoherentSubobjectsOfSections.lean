@@ -33,6 +33,15 @@ The declarations below lie in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
@@ -119,7 +128,7 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_forall_isAf
     obtain ⟨O, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
     refine (Presheaf.imageSieve _ s).downward_closed ?_ a
     obtain ⟨t, ht⟩ := hgen _ (isAffine_chartScheme_openChart B S hS X W O.down)
-      (H.val.map (openChartInclusion B S hS X W O.down.1).op s)
+      (H.val.map (openChartInclusion B S hS X W O.down.val).op s)
     exact ⟨t, ht⟩
   have : IsIso T.arrow := isIso_of_mono_of_epi T.arrow
   have htop : T = ⊤ := by

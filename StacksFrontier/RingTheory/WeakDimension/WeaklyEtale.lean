@@ -553,7 +553,7 @@ theorem hasWeakDimensionLE_of_weaklyEtale
     have hlast : (ModuleCat.shortComplexOfCompEqZero
         (LinearMap.range (E.d (-1) 0).hom).subtype
         (LinearMap.range (E.d (-1) 0).hom).mkQ
-        (LinearMap.ext fun x => (Submodule.Quotient.mk_eq_zero _).2 x.2)).ShortExact :=
+        (LinearMap.ext fun x => (Submodule.Quotient.mk_eq_zero _).2 x.property)).ShortExact :=
       ModuleCat.shortComplex_shortExact _ (LinearMap.exact_subtype_mkQ _)
         Subtype.val_injective (Submodule.mkQ_surjective _)
     have hmapl := shortExact_tensorSmallComplex.{u, v} K hKflat _ hlast

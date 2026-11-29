@@ -244,7 +244,7 @@ theorem smul_top_eq_bot_of_hasTermsForm {P : ModuleCat.{v} R → Prop}
 theorem isTorsionBySet_of_smul_top_eq_bot (A : Type v) [AddCommGroup A] [Module R A]
     (h : (I • (⊤ : Submodule R A)) = ⊥) : Module.IsTorsionBySet R A (I : Set R) := fun x r => by
   have hmem : (r : R) • (x : A) ∈ (I • (⊤ : Submodule R A)) :=
-    Submodule.smul_mem_smul r.2 Submodule.mem_top
+    Submodule.smul_mem_smul r.property Submodule.mem_top
   simpa [h] using hmem
 
 /-- If `E` has terms of the form `M/IM` with `P M`, then every term of `E` has the lifting

@@ -131,7 +131,7 @@ theorem zeroDivisorIdealOfNonempty_eq_span_num (h : X.functionField) {U : X.Open
     zeroDivisorIdealOfNonempty h U = Ideal.span {IsFractionRing.num Γ(X, U) h} := by
   let := functionField_isFractionRing_of_isAffineOpen X U hU
   have hb : algebraMap Γ(X, U) X.functionField (IsFractionRing.den Γ(X, U) h : Γ(X, U)) ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (IsFractionRing.den Γ(X, U) h).2
+    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (IsFractionRing.den Γ(X, U) h).property
   have hab : algebraMap Γ(X, U) X.functionField (IsFractionRing.num Γ(X, U) h) =
       h * algebraMap Γ(X, U) X.functionField (IsFractionRing.den Γ(X, U) h : Γ(X, U)) := by
     rw [eq_comm, ← eq_div_iff hb]
@@ -170,11 +170,11 @@ theorem map_zeroDivisorIdeal_basicOpen (h : X.functionField) (U : X.affineOpens)
     (zeroDivisorIdeal h U).map (X.presheaf.map (homOfLE <| X.basicOpen_le f).op).hom =
       zeroDivisorIdeal h (X.affineBasicOpen f) := by
   by_cases hD : Nonempty (X.basicOpen f)
-  · have hU : Nonempty (U : X.Opens) := ⟨⟨hD.some.1, X.basicOpen_le f hD.some.2⟩⟩
+  · have hU : Nonempty (U : X.Opens) := ⟨⟨hD.some.val, X.basicOpen_le f hD.some.property⟩⟩
     change _ = zeroDivisorIdeal h (X.basicOpen f)
     rw [zeroDivisorIdeal_of_nonempty h (U : X.Opens),
       zeroDivisorIdeal_of_nonempty h (X.basicOpen f)]
-    let := U.2.isLocalization_basicOpen f
+    let := U.property.isLocalization_basicOpen f
     have halg : algebraMap Γ(X, U) Γ(X, X.basicOpen f) =
         (X.presheaf.map (homOfLE <| X.basicOpen_le f).op).hom := rfl
     have hgerm : ∀ t : Γ(X, U), X.germToFunctionField (X.basicOpen f)
@@ -240,15 +240,15 @@ theorem isEffectiveCartierDivisor_zeroDivisor
   refine isEffectiveCartierDivisor_of_forall_exists_affineOpen _ fun x => ?_
   obtain ⟨U, hxU, hU⟩ := hufd x
   have : Nonempty (U : X.Opens) := ⟨⟨x, hxU⟩⟩
-  let := functionField_isFractionRing_of_isAffineOpen X U U.2
-  refine ⟨U, U.2, hxU, IsFractionRing.num Γ(X, U) h, IsRegular.of_ne_zero ?_, ?_⟩
+  let := functionField_isFractionRing_of_isAffineOpen X U U.property
+  refine ⟨U, U.property, hxU, IsFractionRing.num Γ(X, U) h, IsRegular.of_ne_zero ?_, ?_⟩
   · intro h0
     apply hh
     rw [← IsFractionRing.mk'_num_den' Γ(X, U) h, h0, map_zero, zero_div]
   · rw [zeroDivisor_ideal]
     change zeroDivisorIdeal h (U : X.Opens) = _
     rw [zeroDivisorIdeal_of_nonempty]
-    exact zeroDivisorIdealOfNonempty_eq_span_num h U.2
+    exact zeroDivisorIdealOfNonempty_eq_span_num h U.property
 
 /-- **Where `h` is regular, its divisor of zeros is the zero locus of a representative.** If `h`
 is the image of a section `r` over a nonempty open `U`, then a point of `U` lies on the divisor
@@ -283,7 +283,7 @@ variable [IsEffectiveCartierDivisor D]
 
 /-- **`𝒪_X(D)` is invertible**, at the index `X.presheaf`, `X.ringCatSheaf.2`. -/
 instance isInvertible_modulesInvertibleSheaf :
-    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (modulesInvertibleSheaf D) :=
   stacksIsInvertible_invertibleSheaf D
 

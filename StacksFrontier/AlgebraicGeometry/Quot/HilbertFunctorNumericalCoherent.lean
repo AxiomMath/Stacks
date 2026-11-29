@@ -44,8 +44,6 @@ the fibre product `Quot_{𝒪_X/X/B} ×_{Coh_{X/B}} Coh^P_{X/B}`.  This is how S
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 universe v u
 
 namespace AlgebraicGeometry.Space

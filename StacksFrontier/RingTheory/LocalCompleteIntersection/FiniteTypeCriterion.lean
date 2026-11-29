@@ -87,11 +87,11 @@ private theorem polynomial_atPrime_goodFactorization
     intro y
     obtain ⟨⟨b, s⟩, rfl⟩ := IsLocalization.mk'_surjective q.primeCompl y
     obtain ⟨x, rfl⟩ := hπ b
-    obtain ⟨t, ht⟩ := hπ s.1
+    obtain ⟨t, ht⟩ := hπ s.val
     have htQ : t ∉ Q := by
       change π t ∉ q
       rw [ht]
-      exact s.2
+      exact s.property
     refine ⟨IsLocalization.mk' (Localization.AtPrime Q) x
       (⟨t, htQ⟩ : Q.primeCompl), ?_⟩
     simp [g', Localization.localRingHom_mk', ht]

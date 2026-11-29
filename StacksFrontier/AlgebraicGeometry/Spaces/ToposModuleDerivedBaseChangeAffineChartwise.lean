@@ -110,6 +110,13 @@ untouched.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
+attribute [local instance] AlgebraicGeometry.Space.additive_toposModulePushforward
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -118,7 +125,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [local instance] enoughInjectives_modules
 
 -- The standard derived category of the `𝒪`-modules of an algebraic space, pinned so that it is
@@ -231,7 +237,7 @@ theorem isIso_toposModuleDerivedBaseChangeMap_app_of_forall_chart_of_hasEnoughOb
     (comm : g' ≫ f = f' ≫ g)
     {P : ObjectProperty (SmallEtale B S hS Y'.obj)}
     (hP : (SmallEtale.topology B S hS Y'.obj).HasEnoughObjects P)
-    (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.1 X.2))
+    (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.obj X.property))
     (hchart : ∀ V : SmallEtale B S hS Y'.obj, P V →
       ∃ (X'' : AlgebraicSpaces B S hS) (f'' : X'' ⟶ chartSpace B S hS Y' V) (g'' : X'' ⟶ X')
         (comm' : g'' ≫ f' = f'' ≫ chartToSpace B S hS Y' V)
@@ -262,7 +268,7 @@ affine schemes.
 It is still not part (1):  the hypothesis is part (1)'s conclusion over the affine charts. -/
 theorem isIso_toposModuleDerivedBaseChangeMap_app_of_forall_affine_chart
     (comm : g' ≫ f = f' ≫ g)
-    (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.1 X.2))
+    (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.obj X.property))
     (hchart : ∀ V : SmallEtale B S hS Y'.obj, IsAffineChart B S hS Y'.obj V →
       ∃ (X'' : AlgebraicSpaces B S hS) (f'' : X'' ⟶ chartSpace B S hS Y' V) (g'' : X'' ⟶ X')
         (comm' : g'' ≫ f' = f'' ≫ chartToSpace B S hS Y' V)
@@ -319,7 +325,7 @@ a rectangle over a chart of `Y'` is a composite, and the two squares it factors 
 of the three maps is invertible. -/
 theorem isIso_toposModuleDerivedBaseChangeMap_app_paste (comm : g' ≫ f = f' ≫ g)
     (comm' : g'' ≫ f' = f'' ≫ h)
-    (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.1 X.2))
+    (M : DerivedCategory.Plus (Modules.{u, u} B S hS X.obj X.property))
     (hsquare : IsIso ((toposModuleDerivedBaseChangeMap f g f' g' comm).app M))
     (hright : IsIso ((toposModuleDerivedBaseChangeMap f' h f'' g'' comm').app
       ((modulePullback B S hS g').rightDerivedFunctorPlus.obj M))) :

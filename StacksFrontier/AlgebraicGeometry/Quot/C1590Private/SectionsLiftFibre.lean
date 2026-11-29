@@ -36,14 +36,16 @@ space of dimension at most one.
   section of `q^* F` over `W` is the restriction of a global section of `F`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.Cohomology.SiteModules
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -65,15 +67,15 @@ quasi-coherent module `K` on the small étale site of `W`, `Hⁿ(W, K) = 0` for 
 theorem isZero_rightDerived_schemeSpace_of_topologicalKrullDim_le_one (W : BigFppfOver B S hS)
     [NoetherianSpace ((BigFppfOver.toScheme B S hS).obj W)]
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj W) ≤ 1)
-    (K : Space.Modules.{u, u} B S hS (schemeSpace W).1 (schemeSpace W).2)
+    (K : Space.Modules.{u, u} B S hS (schemeSpace W).obj (schemeSpace W).property)
     (hK : K.IsQuasicoherentOnSite) (n : ℕ) (hn : 1 < n) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).1
-        (schemeSpace W).2).O)).rightDerived n).obj K) := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).obj
+        (schemeSpace W).property).O)).rightDerived n).obj K) := by
   let O := Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS
-    (schemeSpace W).1 (schemeSpace W).2).O
+    (schemeSpace W).obj (schemeSpace W).property).O
   let A := Space.idEtaleChart B S hS W
-  let X : (Space.SmallEtale B S hS (schemeSpace W).1)ᵒᵖ := op A
+  let X : (Space.SmallEtale B S hS (schemeSpace W).obj)ᵒᵖ := op A
   have : NoetherianSpace (Space.chartScheme A) :=
     inferInstanceAs (NoetherianSpace ((BigFppfOver.toScheme B S hS).obj W))
   have := Space.isContinuous_chartComparisonFunctor B S hS (schemeSpace W) A
@@ -121,17 +123,17 @@ quasi-coherent `N₀`. -/
 theorem isZero_cohomology_one_of_isFiniteQuotient (W : BigFppfOver B S hS)
     [NoetherianSpace ((BigFppfOver.toScheme B S hS).obj W)]
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj W) ≤ 1)
-    (N₀ G : Space.Modules.{u, u} B S hS (schemeSpace W).1 (schemeSpace W).2)
+    (N₀ G : Space.Modules.{u, u} B S hS (schemeSpace W).obj (schemeSpace W).property)
     (hN₀ : N₀.IsQuasicoherentOnSite) (hG : G.IsQuasicoherentOnSite)
     (h₀ : IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).1
-        (schemeSpace W).2).O)).rightDerived 1).obj N₀))
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).obj
+        (schemeSpace W).property).O)).rightDerived 1).obj N₀))
     (hq : IsFiniteQuotient N₀ G) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).1
-        (schemeSpace W).2).O)).rightDerived 1).obj G) := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).obj
+        (schemeSpace W).property).O)).rightDerived 1).obj G) := by
   obtain ⟨ι, hι, π, hπ⟩ := hq
-  have := Space.enoughInjectives_modules B S hS (schemeSpace W).1 (schemeSpace W).2
+  have := Space.enoughInjectives_modules B S hS (schemeSpace W).obj (schemeSpace W).property
   have : (∐ fun _ : ι => N₀).IsQuasicoherentOnSite :=
     Space.isQuasicoherentOnSite_of_isColimit_cofan B S hS _ _ _
       (coproductIsCoproduct fun _ : ι => N₀) fun _ => hN₀
@@ -150,7 +152,7 @@ section Fibre
 
 variable (Vb : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj Vb)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace Vb)
-  {T W : BigFppfOver B S hS} (p : T ⟶ Vb) (v : W ⟶ T) (q : yoneda.obj W ⟶ X.1)
+  {T W : BigFppfOver B S hS} (p : T ⟶ Vb) (v : W ⟶ T) (q : yoneda.obj W ⟶ X.obj)
   (hpb : IsPullback q (yoneda.map v) f.hom (yoneda.map p))
 
 include hpb in
@@ -158,7 +160,7 @@ include hpb in
 `G ⟶ q_* q^* G` is an isomorphism. -/
 theorem isIso_unit_of_isKilledBy
     (hp : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p))
-    (G : Space.Modules.{u, u} B S hS X.1 X.2)
+    (G : Space.Modules.{u, u} B S hS X.obj X.property)
     (hG : IsKilledBy (Space.pullbackRingHom B Vb f) (fibreIdeal Vb p) G) :
     IsIso ((Space.modulePullbackAdjunction B S hS (fibrePresentationMap q)).unit.app G) :=
   have hq := isClosedImmersion_fibre Vb f p v q hpb hp
@@ -167,8 +169,6 @@ theorem isIso_unit_of_isKilledBy
       ((Space.essImage_modulePushforward_iff B S hS (fibrePresentationMap q) hq G).2
         (annihilatedByKerIdeal_of_isKilledBy Vb f p v q hpb hp G hG))
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search through module sheaves on the small étale ringed site of a space is heavy
 include hpb in
 /-- **`H¹` of a module killed by the ideal of the point.**  Let `F` be quasi-coherent with
 `H¹(W, q^* F) = 0`, the fibre `W` having Noetherian underlying space of dimension at most one.
@@ -178,17 +178,17 @@ theorem isZero_cohomology_one_of_isKilledBy_fibreIdeal
     (hp : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p))
     [NoetherianSpace ((BigFppfOver.toScheme B S hS).obj W)]
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj W) ≤ 1)
-    (F : Space.Modules.{u, u} B S hS X.1 X.2) (hF : F.IsQuasicoherentOnSite)
+    (F : Space.Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
     (hF₁ : IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).1
-        (schemeSpace W).2).O)).rightDerived 1).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).obj
+        (schemeSpace W).property).O)).rightDerived 1).obj
           ((Space.modulePullback B S hS (fibrePresentationMap q)).obj F)))
-    (G : Space.Modules.{u, u} B S hS X.1 X.2) (hG : G.IsQuasicoherentOnSite)
+    (G : Space.Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
     (hGq : IsFiniteQuotient F G)
     (hGk : IsKilledBy (Space.pullbackRingHom B Vb f) (fibreIdeal Vb p) G) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS X.1
-        X.2).O)).rightDerived 1).obj G) := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS X.obj
+        X.property).O)).rightDerived 1).obj G) := by
   have hq := isClosedImmersion_fibre Vb f p v q hpb hp
   let adj := Space.modulePullbackAdjunction B S hS (fibrePresentationMap q)
   have := isIso_unit_of_isKilledBy Vb f p v q hpb hp G hGk
@@ -207,22 +207,21 @@ theorem isZero_cohomology_one_of_isKilledBy_fibreIdeal
   have h1 := (Functor.map_isZero (forget₂ _ AddCommGrpCat.{u + 1}) hN).of_iso e.symm
   exact IsZero.of_iso (isZero_of_isZero_forget₂ _ h1) (Functor.mapIso _ (asIso (adj.unit.app G)))
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search through module sheaves on the small étale ringed site of a space is heavy
 include hpb in
 /-- **Sections over the fibre are sections of `F / 𝔪 F`.**  If `H⁰(X, F) ⟶ H⁰(X, F / 𝔪 F)` is
 onto, so is restriction of global sections `Γ(X, F) ⟶ Γ(W, q^* F)`. -/
 theorem surjective_globalSectionsPullbackMap_of_epi
     (hp : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p))
-    (F : Space.Modules.{u, u} B S hS X.1 X.2)
+    (F : Space.Modules.{u, u} B S hS X.obj X.property)
     (hepi : Epi (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS X.1
-        X.2).O)).rightDerived 0).map
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS X.obj
+        X.property).O)).rightDerived 0).map
           (Space.idealQuotientπ (Space.pullbackRingHom B Vb f) F (fibreIdeal Vb p ^ 1)))) :
     Function.Surjective
       (Space.globalSectionsPullbackMap B S hS (fibrePresentationMap q) F).hom := by
   let φ := Space.pullbackRingHom B Vb f
-  let O := Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS X.1 X.2).O
+  let O :=
+    Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS X.obj X.property).O
   let Γ := globalSectionsFunctor.{u + 1, u, u, u} O
   let m := fibreIdeal Vb p
   let πm := Space.idealQuotientπ φ F (m ^ 1)
@@ -280,14 +279,15 @@ section of `F`. -/
 theorem surjective_globalSectionsPullbackMap_of_isZero_fibre
     [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Vb)]
     (hf : Space.IsProper B S hS f.hom)
-    [Fact (Space.HasEtaleLocalProperty B S hS X.1 (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (Space.HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
     (hp : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map p))
     [NoetherianSpace ((BigFppfOver.toScheme B S hS).obj W)]
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B S hS).obj W) ≤ 1)
-    (F : Space.Modules.{u, u} B S hS X.1 X.2) [hF : Space.IsCoherent B S hS X.1 X.2 F]
+    (F : Space.Modules.{u, u} B S hS X.obj X.property) [hF : Space.IsCoherent B S hS X.obj
+        X.property F]
     (hF₁ : IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).1
-        (schemeSpace W).2).O)).rightDerived 1).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B S hS (schemeSpace W).obj
+        (schemeSpace W).property).O)).rightDerived 1).obj
           ((Space.modulePullback B S hS (fibrePresentationMap q)).obj F))) :
     Function.Surjective
       (Space.globalSectionsPullbackMap B S hS (fibrePresentationMap q) F).hom := by
@@ -297,7 +297,7 @@ theorem surjective_globalSectionsPullbackMap_of_isZero_fibre
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
   have hFqc : F.IsQuasicoherentOnSite := hF.toIsQuasicoherentOnSite
   have hm : m.FG := IsNoetherian.noetherian m
-  have : Space.IsCoherent B S hS X.1 X.2 (Space.idealMultiple φ F (m ^ 1)) :=
+  have : Space.IsCoherent B S hS X.obj X.property (Space.idealMultiple φ F (m ^ 1)) :=
     Space.isCoherent_idealMultiple φ F (m ^ 1) hF
   have hfin : Module.Finite Γ((BigFppfOver.toScheme B S hS).obj Vb, ⊤)
       (Space.cohomologyRes φ 1 (Space.idealMultiple φ F (m ^ 1))) :=

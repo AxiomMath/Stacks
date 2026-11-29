@@ -1,9 +1,9 @@
 module
 
+public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 public import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
-public import Mathlib.CategoryTheory.Limits.Presheaf
 public import Mathlib.CategoryTheory.Limits.Types.Coproducts
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 public import Mathlib.CategoryTheory.Sites.Equivalence
@@ -14,6 +14,7 @@ public import StacksFrontier.CategoryTheory.Sites.Hypercovering.Basic
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.Map
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.Presheaf
 public import StacksFrontier.CategoryTheory.Sites.MorphismOfSites.MorphismDefs
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Hypercoverings and morphisms of sites
@@ -65,12 +66,6 @@ namespace Stacks.CategoryTheory.Hypercovering
 
 variable {C : Type uC} [Category.{vC} C]
 variable {D : Type uD} [Category.{vD} D]
-
-/-- Coproducts of presheaves of types indexed by `Type w`, stated directly: instance search for
-it times out on Lean v4.35.0 (through `UnivLE`). -/
-private instance hasCoproducts_functor_type (K : Type uA) [Category.{vA} K] :
-    HasCoproducts.{w} (K ⥤ Type (max w r)) :=
-  fun _ => functorCategoryHasColimitsOfShape
 
 /-- Local surjectivity is unchanged when all values are lifted to a larger universe. -/
 private lemma locallySurjective_ulift
@@ -230,7 +225,7 @@ private noncomputable def associatedHomIso (V : C) :
         ((Sigma.ι (fun i : X.I => uliftYoneda.{w}.obj (X.obj i)) (f.f PUnit.unit)).app
           (op V) (ULift.up (f.φ PUnit.unit))) := by
     change ULift.up ((e X).inv ⟨f.f PUnit.unit, ULift.up (f.φ PUnit.unit)⟩) = _
-    simp [e, PreservesCoproduct.inv_hom, sigmaComparison, -types_comp_apply]
+    simp [e, PreservesCoproduct.iso_inv, sigmaComparison, -types_comp_apply]
   refine NatIso.ofComponents d ?_
   intro X Y f
   ext s

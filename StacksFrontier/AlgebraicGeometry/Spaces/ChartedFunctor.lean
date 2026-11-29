@@ -69,7 +69,7 @@ lemma contains_spec_of_boundedAlg (P : BoundedAlg (sectionsRing T') B.cutoff) :
     B.Contains (Spec (CommRingCat.of P.obj)) := by
   change (Spec (CommRingCat.of P.obj)).size < B.cutoff
   rw [Scheme.size_Spec]
-  exact max_lt B.aleph0_lt_cutoff P.2
+  exact max_lt B.aleph0_lt_cutoff P.property
 
 variable [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
@@ -147,18 +147,18 @@ variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (p : X ⟶ yoneda.obj T')
 the set of sections of `X` over `Spec P` lying over the structure morphism `Spec P ⟶ T'`. -/
 noncomputable def chartedFunctor : BoundedAlg (sectionsRing T') B.cutoff ⥤ Type u where
   obj P := {ξ : X.obj (op (specOver T' P)) // p.app _ ξ = specOverToBase T' P}
-  map {P Q} f := TypeCat.ofHom fun ξ => ⟨X.map (specOverMap T' f).op ξ.1, by
-    rw [NatTrans.naturality_apply, ξ.2]
+  map {P Q} f := TypeCat.ofHom fun ξ => ⟨X.map (specOverMap T' f).op ξ.val, by
+    rw [NatTrans.naturality_apply, ξ.property]
     exact specOverMap_comp_specOverToBase T' f⟩
   map_id P := by
     ext ξ
-    change X.map (specOverMap T' (𝟙 P)).op ξ.1 = ξ.1
+    change X.map (specOverMap T' (𝟙 P)).op ξ.val = ξ.val
     rw [specOverMap_id]
     simp
   map_comp f g := by
     ext ξ
-    change X.map (specOverMap T' (f ≫ g)).op ξ.1 = X.map (specOverMap T' g).op
-      (X.map (specOverMap T' f).op ξ.1)
+    change X.map (specOverMap T' (f ≫ g)).op ξ.val = X.map (specOverMap T' g).op
+      (X.map (specOverMap T' f).op ξ.val)
     rw [specOverMap_comp]
     simp
 
@@ -234,8 +234,8 @@ theorem chartedFunctor_existsUnique_of_isPushout
     obtain ⟨l, hl₁, hl₂⟩ := hpb.exists_lift p₁ p₂ h
     rw [← hl₁, ← hl₂, op_comp, op_comp, Y.map_comp, Y.map_comp, types_comp_apply,
       types_comp_apply, hy]
-  obtain ⟨η, hη, hηu⟩ := (Presieve.isSheafFor_singleton.1 (hsheaf X hX)) ξ.1
-    (hcompat X ξ.1 (congrArg Subtype.val hξ))
+  obtain ⟨η, hη, hηu⟩ := (Presieve.isSheafFor_singleton.1 (hsheaf X hX)) ξ.val
+    (hcompat X ξ.val (congrArg Subtype.val hξ))
   have hηT : p.app _ η = specOverToBase T' P := by
     have hY := (isAlgebraicSpace_yoneda B S hS T').isSheaf
     obtain ⟨t, -, htu⟩ := (Presieve.isSheafFor_singleton.1 (hsheaf _ hY))
@@ -245,7 +245,7 @@ theorem chartedFunctor_existsUnique_of_isPushout
         rw [specOverMap_comp_specOverToBase, specOverMap_comp_specOverToBase]))
     have e₁ : (yoneda.obj T').map f.op (p.app _ η) = specOverToBase T' P'' := by
       rw [← NatTrans.naturality_apply, hη]
-      exact ξ.2
+      exact ξ.property
     have e₂ : (yoneda.obj T').map f.op (specOverToBase T' P) = specOverToBase T' P'' :=
       specOverMap_comp_specOverToBase T' φ
     exact (htu _ e₁).trans (htu _ e₂).symm
@@ -412,7 +412,7 @@ noncomputable def chartTrans (a : yoneda.obj U₀ ⟶ X) (haq : a ≫ p = yoneda
 `chartHom U₀ q ρ`. -/
 lemma chartTrans_app_val (a : yoneda.obj U₀ ⟶ X) (haq : a ≫ p = yoneda.map q)
     {P : BoundedAlg (sectionsRing T') B.cutoff} (ρ : chartAlgebra U₀ q ⟶ P.obj) :
-    ((chartTrans U₀ q a haq).app P ρ).1 = a.app _ (chartHom U₀ q ρ) := rfl
+    ((chartTrans U₀ q a haq).app P ρ).val = a.app _ (chartHom U₀ q ρ) := rfl
 
 /-- The spectrum of a surjection of bounded algebras with square-zero kernel is a square-zero
 closed immersion of the site. -/
@@ -435,18 +435,18 @@ theorem chartTrans_formallyEtale (a : yoneda.obj U₀ ⟶ X) (haq : a ≫ p = yo
     (hξ : (chartedFunctor T' X p).map π ξ = (chartTrans U₀ q a haq).app P ρ₀) :
     ∃! ρ : chartAlgebra U₀ q ⟶ Q.obj, ρ ≫ π.hom = ρ₀ ∧ (chartTrans U₀ q a haq).app Q ρ = ξ := by
   have hE := formallyEtale_of_etale B S hS a ha
-  have hξ' : a.app _ (chartHom U₀ q ρ₀) = X.map (specOverMap T' π).op ξ.1 :=
+  have hξ' : a.app _ (chartHom U₀ q ρ₀) = X.map (specOverMap T' π).op ξ.val :=
     (congrArg Subtype.val hξ).symm
   have hAff : ∀ R : BoundedAlg (sectionsRing T') B.cutoff,
       IsAffine ((BigFppfOver.toScheme B S hS).obj (specOver T' R)) := fun R =>
     inferInstanceAs (IsAffine (Spec (CommRingCat.of R.obj)))
   obtain ⟨z, ⟨hz₁, hz₂⟩, hzu⟩ := hE _ _ (hAff P) (hAff Q) (specOverMap T' π)
-    (isSquareZeroClosedImmersion_specOverMap π hπ hker) (chartHom U₀ q ρ₀) ξ.1 hξ'
+    (isSquareZeroClosedImmersion_specOverMap π hπ hker) (chartHom U₀ q ρ₀) ξ.val hξ'
   have hzq : z ≫ q = specOverToBase T' Q := by
     have h1 : p.app _ (a.app (op (specOver T' Q)) z) = z ≫ q :=
       congrArg (fun t => t.app (op (specOver T' Q)) z) haq
     rw [← h1, hz₂]
-    exact ξ.2
+    exact ξ.property
   obtain ⟨ρ, hρ⟩ := exists_chartHom_eq U₀ q z hzq
   have key : ∀ ρ' : chartAlgebra U₀ q ⟶ Q.obj,
       (ρ' ≫ π.hom = ρ₀ ∧ (chartTrans U₀ q a haq).app Q ρ' = ξ) ↔ chartHom U₀ q ρ' = z := by

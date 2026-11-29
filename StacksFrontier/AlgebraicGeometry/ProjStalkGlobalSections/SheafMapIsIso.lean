@@ -62,8 +62,6 @@ namespace Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 universe u w
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {S M N : Type u} {σ : Type w}
   [CommRing S] [AddCommGroup M] [Module S M] [AddCommGroup N] [Module S N]
@@ -139,7 +137,7 @@ theorem isIso_associatedModuleSheafMap_of_eventually_bijective
     rw [hz] at h1
     exact hbij.injOn (Subtype.mem _) (Subtype.mem _) (h1.symm.trans h2)
   · intro w
-    obtain ⟨wM, hwM, hgw⟩ := hbij.surjOn (associatedModuleSheafStalkEval 𝒮 𝒩 x w).2
+    obtain ⟨wM, hwM, hgw⟩ := hbij.surjOn (associatedModuleSheafStalkEval 𝒮 𝒩 x w).property
     obtain ⟨zM, hzM⟩ := (associatedModuleSheafStalkEquiv 𝒮 𝒨 x).surjective ⟨wM, hwM⟩
     refine ⟨zM, ?_⟩
     apply (associatedModuleSheafStalkEquiv 𝒮 𝒩 x).injective

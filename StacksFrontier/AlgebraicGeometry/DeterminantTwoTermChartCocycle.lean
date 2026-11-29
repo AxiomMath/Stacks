@@ -497,9 +497,9 @@ smaller chart with the derived extension of scalars of the chart complex of the 
 theorem chartDetModuleIso_eq (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens} (h : V ≤ W) :
     chartDetModuleIso L h =
       TwoTermDeterminant.detBaseChangeIso (affineRestriction X h).hom
-        (V.2.moduleFlat_presheaf_map W.2 (AffineOpensGlue.coe_le_coe h))
+        (V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h))
         (chartComplex L W) (chartComplex L V)
-        (sourceComplexRestrictionIso V.2 W.2 (AffineOpensGlue.coe_le_coe h) L) :=
+        (sourceComplexRestrictionIso V.property W.property (AffineOpensGlue.coe_le_coe h) L) :=
   rfl
 
 end AlgebraicGeometry.DeterminantTwoTerm

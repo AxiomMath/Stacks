@@ -57,7 +57,8 @@ variable {X T T₂ : RingedSpace.{u, u}} {g : X ⟶ T} {g₂ : X ⟶ T₂}
   {P₂ : AlgebraSquareZeroExtension g₂ G₂} (hP₂ : P₂.IdealBijective)
   (θ : P.sheaf ⟶ P₂.sheaf) (hred : θ ≫ P₂.reduction = P.reduction)
   (hideal : ∀ (V : (Opens X.carrier)ᵒᵖ) (y : ↥(kernelIdeal P.reduction.hom V)),
-    P₂.ideal.app V ⟨θ.hom.app V y, kernelIdeal_le_comap _ _ θ.hom (hom_of_comp_eq hred) V y.2⟩ =
+    P₂.ideal.app V
+        ⟨θ.hom.app V y, kernelIdeal_le_comap _ _ θ.hom (hom_of_comp_eq hred) V y.property⟩ =
       ν.val.app V (P.ideal.app V y))
 
 /-- The ring component `r` of a section `(r, n)` of `𝒪_{X'} ⋉ 𝒢₂`. -/
@@ -237,7 +238,7 @@ theorem pushCoeffDesc_ideal (V : (Opens X.carrier)ᵒᵖ)
     (y : ↥(kernelIdeal (P.pushCoeff ν).reduction.hom V)) :
     P₂.ideal.app V ⟨(pushCoeffDesc P ν hP₂ θ hred hideal).hom.app V y,
         kernelIdeal_le_comap _ _ _
-          (hom_of_comp_eq (pushCoeffDesc_comp_reduction P ν hP₂ θ hred hideal)) V y.2⟩ =
+          (hom_of_comp_eq (pushCoeffDesc_comp_reduction P ν hP₂ θ hred hideal)) V y.property⟩ =
       (P.pushCoeff ν).ideal.app V y := by
   have hy := P.pushCoeff_ideal_app_eq ν V y
   have h1 : (pushCoeffDesc P ν hP₂ θ hred hideal).hom.app V y =
@@ -267,7 +268,7 @@ variable {ht₁ : IsFirstOrderThickening (t₂ ≫ h')}
   (hred : θ₂ ≫ Q₂.toAlgebraExtension.reduction = Q.toAlgebraExtension.reduction)
   (hideal : ∀ (V : (Opens X.carrier)ᵒᵖ) (y : ↥(kernelIdeal Q.toAlgebraExtension.reduction.hom V)),
     Q₂.toAlgebraExtension.ideal.app V
-        ⟨θ₂.hom.app V y, kernelIdeal_le_comap _ _ θ₂.hom (hom_of_comp_eq hred) V y.2⟩ =
+        ⟨θ₂.hom.app V y, kernelIdeal_le_comap _ _ θ₂.hom (hom_of_comp_eq hred) V y.property⟩ =
       ν.val.app V (Q.toAlgebraExtension.ideal.app V y))
   (hbase : Q.toAlgebraExtension.adjointBase ≫ (TopCat.Sheaf.pushforward CommRingCat.{u}
       (f ≫ (t₂ ≫ h')).hom.base).map θ₂ =
@@ -394,7 +395,7 @@ theorem isomorphic_baseChange_of_hom (Q : DeformationSolution t₁ ht₁ f G₁ 
     (hideal : ∀ (V : (Opens X.carrier)ᵒᵖ)
       (y : ↥(kernelIdeal Q.toAlgebraExtension.reduction.hom V)),
       Q₂.toAlgebraExtension.ideal.app V
-          ⟨θ₂.hom.app V y, kernelIdeal_le_comap _ _ θ₂.hom (hom_of_comp_eq hred) V y.2⟩ =
+          ⟨θ₂.hom.app V y, kernelIdeal_le_comap _ _ θ₂.hom (hom_of_comp_eq hred) V y.property⟩ =
         ν.val.app V (Q.toAlgebraExtension.ideal.app V y))
     (hbase : Q.toAlgebraExtension.adjointBase ≫ (TopCat.Sheaf.pushforward CommRingCat.{u}
         (f ≫ t₁).hom.base).map θ₂ =

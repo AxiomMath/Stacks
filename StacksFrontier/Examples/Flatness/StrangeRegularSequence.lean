@@ -811,8 +811,8 @@ private theorem ext_main :
     have hcoeffZero : p00Coeff (((c : StrangeExt) * u.2).fst • pBasis 0) = 0 := by
       rw [hcoeff, opZ_p00Coeff]
     have hconstant := p00Coeff_smul_basis0 (((c : StrangeExt) * u.2).fst)
-    have hauC : aug c ≠ 0 := fun hzero => c.2 hzero
-    have hauU : aug u.2 ≠ 0 := fun hzero => u.2.2 hzero
+    have hauC : aug c ≠ 0 := fun hzero => c.property hzero
+    have hauU : aug u.2 ≠ 0 := fun hzero => u.2.property hzero
     have hprod : aug ((c : StrangeExt) * u.2) =
         aug ((c : StrangeExt)) * aug (u.2 : StrangeExt) :=
       map_mul aug (c : StrangeExt) (u.2 : StrangeExt)

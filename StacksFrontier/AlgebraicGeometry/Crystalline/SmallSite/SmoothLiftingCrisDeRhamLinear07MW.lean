@@ -62,6 +62,16 @@ itself is not proved here, and no tag attribute is placed.
 * [Stacks Project, Tag 07LM](https://stacks.math.columbia.edu/tag/07LM)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 -- The same derived-category models as `SmallSite/SmoothLiftingComparison.lean`, so that the
 -- statements below are the ones of `Situation07MW.DeRhamComparison07MW`.
 attribute [local instance] SheafOfModules.hasDerivedCategory
@@ -125,9 +135,12 @@ theorem nonempty_iso_derivedBaseGlobalSections_of_isIso
     [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
     [HasDerivedCategory (TwistedModules T.toBase)]
     [HasDerivedCategory (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat S;
+      HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory AddCommGrpCat.{u + 1}]
-    [HasDerivedCategory (Sheaf (Opens.grothendieckTopology
+    [haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+         T.crystallineThickening.obj.thickening.target.scheme;
+      HasDerivedCategory (Sheaf (Opens.grothendieckTopology
       T.crystallineThickening.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
     (h : IsIso (crystallineToAmbientDeRham hF T.crystallineThickening)) :
     Nonempty (moduleULiftDerivedGlobalSections S F ≅
@@ -154,9 +167,12 @@ theorem deRhamComparison07MW_of_isIso
     [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
     [HasDerivedCategory (TwistedModules T.toBase)]
     [HasDerivedCategory (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat S;
+      HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory AddCommGrpCat.{u + 1}]
-    [HasDerivedCategory (Sheaf (Opens.grothendieckTopology
+    [haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+         T.crystallineThickening.obj.thickening.target.scheme;
+      HasDerivedCategory (Sheaf (Opens.grothendieckTopology
       T.crystallineThickening.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
     (h : ∀ (F : SheafOfModules.{u} (structureSheaf S)) (hF : F.IsQuasicoherentOnSite),
       IsIso (crystallineToAmbientDeRham hF T.crystallineThickening)) :

@@ -104,10 +104,10 @@ private lemma completedTensorProduct_coe_tensorProductSubmodule_le
     (map_tensorProduct_mem f.toAddMonoidHom L.toAddSubgroup _ _ (fun b c => ?_) z₂)
   · change f ((b : B) ⊗ₜ[A] c) ∈ L
     rw [hmul]
-    exact L.mul_mem_right _ (hJmap b b.2)
+    exact L.mul_mem_right _ (hJmap b b.property)
   · change f (b ⊗ₜ[A] (c : C)) ∈ L
     rw [hmul, ← hφ]
-    exact L.mul_mem_left _ (hKL (Ideal.mem_map_of_mem φ c.2))
+    exact L.mul_mem_left _ (hKL (Ideal.mem_map_of_mem φ c.property))
 
 /-- Completed tensor-product base change preserves a taut homomorphism. -/
 @[stacks 0GX5]

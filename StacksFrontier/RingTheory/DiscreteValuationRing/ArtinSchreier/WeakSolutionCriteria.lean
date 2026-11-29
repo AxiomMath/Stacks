@@ -91,7 +91,7 @@ private theorem isExtension_of_injective_of_under_eq {A B : Type*}
     (hmax : (IsLocalRing.maximalIdeal B).under A = IsLocalRing.maximalIdeal A) :
     IsExtension A B where
   toFaithfulSMul := (faithfulSMul_iff_algebraMap_injective A B).mpr hinj
-  toIsLocalHom := ((IsLocalRing.local_hom_TFAE _).out 5 1).mp hmax
+  toIsLocalHom := ((IsLocalRing.local_hom_tfae _).out 5 1).mp hmax
 
 private theorem ramificationIndex_eq_prime_of_artinSchreier_pole
     (B C L M : Type*) [CommRing B] [CommRing C] [IsDomain B] [IsDomain C]
@@ -126,7 +126,6 @@ private theorem ramificationIndex_eq_prime_of_artinSchreier_pole
       (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := B) m)).symm⟩
   exact hind m hm inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem adjoin_range_eq_adjoin_singleton_of_adjoin_eq_top
     {K M E F : Type*} [CommRing K] [CommRing M] [CommRing E] [CommRing F]
     [Algebra K M] [Algebra K E] [Algebra K F] [Algebra M F] [IsScalarTower K M F]
@@ -141,7 +140,6 @@ set_option maxHeartbeats 2000000 in
 -- The base-change, Artin--Schreier and Laurent-expansion constructions assembled here
 -- elaborate far more terms than the default budget allows.
 set_option synthInstance.maxHeartbeats 200000 in
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **A weak solution from a ramification statement at every field factor.**
 
 Reduces `∃ D : IntegralClosureBaseChange A C K M E, D.IsWeakSolution` to: for every localization
@@ -233,7 +231,7 @@ theorem exists_isWeakSolution_of_fieldFactor_ramification
       apply hu.mul_right_cancel
       simpa only [map_mul, map_zero, zero_mul, ← IsScalarTower.algebraMap_apply] using
         congrArg (algebraMap S R) hs
-    exact s.2 (hs0 ▸ q.zero_mem)
+    exact s.property (hs0 ▸ q.zero_mem)
   have hcontr : (IsLocalRing.maximalIdeal Q).under C = IsLocalRing.maximalIdeal C := by
     rw [← Ideal.under_under (B := S), IsLocalization.AtPrime.under_maximalIdeal Q q]
     exact IsLocalRing.eq_maximalIdeal
@@ -589,7 +587,7 @@ private theorem exists_integralClosure_embedding_into_dvr
     rw [hcomp, IsLocalRing.maximalIdeal_comap]
     infer_instance
   have hlocal : IsLocalHom f.toRingHom :=
-    ((IsLocalRing.local_hom_TFAE _).out 5 1).mp (IsLocalRing.eq_maximalIdeal hc)
+    ((IsLocalRing.local_hom_tfae _).out 5 1).mp (IsLocalRing.eq_maximalIdeal hc)
   exact ⟨f, hinj, hlocal, hf⟩
 
 private theorem adjoin_singleton_eq_top_of_adjoin_range_eq_top

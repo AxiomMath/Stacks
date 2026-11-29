@@ -163,18 +163,18 @@ private lemma exists_isOpen_isAffineOpen_of_preimage_eq {P X : Scheme.{u}} (h : 
     refine ((IsClosedMap.isQuotientMap (Scheme.Hom.isClosedMap h) h.continuous
       h.surjective).isCoinducing.isOpen_preimage).mp ?_
     rw [hT]
-    exact V.2
+    exact V.is_open'
   refine ⟨hTo, ?_⟩
   let W : X.Opens := ⟨T, hTo⟩
   have : IsAffine (h ⁻¹ᵁ W) := show IsAffineOpen (h ⁻¹ᵁ W) by
     convert hV using 1
     exact TopologicalSpace.Opens.ext hT
   have : Surjective (h ∣_ W) := ⟨fun y => by
-    obtain ⟨x, hx⟩ := h.surjective y.1
+    obtain ⟨x, hx⟩ := h.surjective y.val
     have hmem : x ∈ h ⁻¹ᵁ W := by
       change h.base x ∈ W
       rw [hx]
-      exact y.2
+      exact y.property
     exact ⟨⟨x, hmem⟩, Subtype.ext ((morphismRestrict_base_coe h W ⟨x, hmem⟩).trans hx)⟩⟩
   exact Stacks.AffineFromUniversallyClosed.isAffine_of_surjective_universallyClosed (h ∣_ W)
 

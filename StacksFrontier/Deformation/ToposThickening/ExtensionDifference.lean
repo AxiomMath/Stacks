@@ -70,7 +70,7 @@ local sections; that is the displayed commutative square of the source.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -454,8 +454,8 @@ lemma extClass_comp_mk₀_eq_zero_iff
 
 end Ext
 
-variable {X : RingedTopos.{v, u, w}}
-  {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}}
+  {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -482,12 +482,12 @@ action square evaluated on local pure tensors. -/
 def CompatibleActions (D : TwoExtensions i) : Prop :=
   ∀ (U : Y.Cᵒᵖ) (a : D.thickening.I.val.obj U) (x : D.F.val.obj U),
     D.kernelMap.val.app U
-        (D.firstActionMap.1.val.app U
+        (D.firstActionMap.val.val.app U
           (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
             ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).unit.app
             (PresheafOfModules.tensorObj D.thickening.I.val D.F.val)).app U
             (a ⊗ₜ[((pushforwardCommRingFunctor i.toToposHom).obj X.O).obj.obj U] x))) =
-      D.secondActionMap.1.val.app U
+      D.secondActionMap.val.val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).unit.app
           (PresheafOfModules.tensorObj D.thickening.I.val D.G.val)).app U

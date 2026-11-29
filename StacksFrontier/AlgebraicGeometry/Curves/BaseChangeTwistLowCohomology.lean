@@ -96,7 +96,7 @@ theorem exists_ne_zero_of_generatingSections {X : Scheme.{u}} [Nonempty X] (M : 
   -- an invertible module is locally the structure sheaf, whose sections near a point are nonzero
   have := hMinv
   obtain ⟨V, hV, htriv⟩ := Stacks.SheafRankOne.exists_cover_trivialization_of_isInvertible
-    (X := X.toRingedSpace) X.ringCatSheaf.2 M
+    (X := X.toRingedSpace) X.ringCatSheaf.property M
   obtain ⟨x⟩ := (inferInstance : Nonempty X)
   obtain ⟨y, hxy⟩ : ∃ y, x ∈ V y := by
     have hx : x ∈ (⨆ y, V y) := by rw [hV]; trivial
@@ -316,7 +316,7 @@ theorem pointIdealTwistStep (k K : Type u) [Field k] [IsSepClosed k] [Field K] [
     Scheme.IdealSheafData.vanishingIdeal (⟨{p.base y}, hxc⟩ : TopologicalSpace.Closeds X) with hI
   have hIeff : Stacks.Divisors.IsEffectiveCartierDivisor I := by
     let := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (p.base y)).hom.toAlgebra
-    have hsep := Stacks.Curves.isSeparableExtension_of_bijective_algebraMap k
+    have hsep := Stacks.Curves.isTranscendentalSeparable_of_bijective_algebraMap k
       (X.residueField (p.base y)) hbij
     have h := smoothAt_closedPoint_tfae_of_isCurve_of_isSeparable k f hxc hsep
     exact (h (InfinitesimalLifting.SmoothAt f (p.base y)) (by simp)

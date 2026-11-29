@@ -169,7 +169,7 @@ theorem C1573.exists_closedSubspace_preimage_eq_centreSheaf (hX : IsAlgebraicSpa
         (eqToHom hpq.symm).op
         (((BigFppfOver.toScheme B S hS).map (atlasRelationTarget B S hS hs)).app U₀ (g₀ l)) =
       ((BigFppfOver.toScheme B S hS).map (atlasRelationSource B S hS hs)).app U₀ (g₀ l)) :
-    ∃ Z : ClosedSubspaces B S hS X, Z.1.preimage φ =
+    ∃ Z : ClosedSubspaces B S hS X, Z.val.preimage φ =
       subschemePoints B S hS
         (Subobject.mk (Stacks.ProjectiveExtension.C1573.centreSheaf U₀ I₀ g₀).subschemeι) := by
   have hinv := isInvariantSubscheme_centreSheaf hs he U₀ I₀ g₀ hU hU' hpq hI hg

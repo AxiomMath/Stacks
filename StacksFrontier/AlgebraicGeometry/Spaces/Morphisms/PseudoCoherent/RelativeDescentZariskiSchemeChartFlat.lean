@@ -101,7 +101,7 @@ variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type*} [Preorder I] [IsDirecte
 on underlying schemes. -/
 theorem exists_affineChart_of_etale_factorization {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (g : U₀ ⟶ D.X₀) (hg : IsEtale B S hS g) {V : AlgebraicSpaces B S hS}
-    (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.1) (hV : IsAffineSpace B S hS V.1)
+    (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.obj) (hV : IsAffineSpace B S hS V.obj)
     (hw : IsEtale B S hS w.hom) (ht : t ≫ w.hom = g ≫ D.p₀) {Z' : BigAffineFppf B S hS}
     (e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z') ≅ U₀) :
     ∃ (V' : BigAffineFppf B S hS)
@@ -142,10 +142,10 @@ holds. -/
 theorem zariskiModelHomDescent_of_etale_factorization (hD : D.IsSchemeLimit)
     {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU₀ : IsAlgebraicSpace B S hS U₀) (g : U₀ ⟶ D.X₀)
     (hg : IsEtale B S hS g) (hgflat : IsFlat B S hS g) (hgfp : IsFinitePresentation B S hS g)
-    {V : AlgebraicSpaces B S hS} (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.1)
+    {V : AlgebraicSpaces B S hS} (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.obj)
     (hw : IsEtale B S hS w.hom) (ht : t ≫ w.hom = g ≫ D.p₀) {Z' V' : BigAffineFppf B S hS}
     (e₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj Z') ≅ U₀)
-    (eV : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V') ≅ V.1)
+    (eV : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V') ≅ V.obj)
     (t' : (BigAffineFppf.inclusion B S hS).obj Z' ⟶ (BigAffineFppf.inclusion B S hS).obj V')
     (ht' : yoneda.map t' ≫ eV.hom = e₀.hom ≫ t)
     (R : (D.restrict hU₀ g hgflat hgfp).AffineBaseChangeRepresentation Z'
@@ -162,7 +162,11 @@ theorem zariskiModelHomDescent_of_etale_factorization (hD : D.IsSchemeLimit)
       (AlgebraicGeometry.RingedSpace.inverseImage
         ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj V')).toRingedSpace
         ((BigFppfOver.toScheme B S hS).map t').base)
-      (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
+      (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (AlgebraicGeometry.RingedSpace.inverseImage
+          ((BigFppfOver.toScheme B S hS).obj
+            ((BigAffineFppf.inclusion B S hS).obj V')).toRingedSpace
+          ((BigFppfOver.toScheme B S hS).map t').base))
       ((Scheme.Hom.derivedScalarRestriction ((BigFppfOver.toScheme B S hS).map t')).obj L)) :
     ZariskiModelHomDescent R K L :=
   zariskiModelHomDescent_of_affineChart (D.isSchemeLimit_restrict hD hU₀ g hgflat hgfp)

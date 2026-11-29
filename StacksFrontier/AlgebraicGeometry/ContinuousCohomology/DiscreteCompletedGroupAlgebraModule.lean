@@ -167,9 +167,9 @@ lemma rho_mem_fixedSubmodule (U : Subgroup Q) [U.Normal] (q : Q) {x : N.obj.obj.
 /-- The residual action of `Q` on the invariants under a normal subgroup. -/
 instance fixedSubmodule.distribMulAction (U : Subgroup Q) [U.Normal] :
     DistribMulAction Q (fixedSubmodule R N U) where
-  smul q x := ⟨(N.obj.obj.ρ q).asHom.hom x, rho_mem_fixedSubmodule R N U q x.2⟩
-  one_smul x := Subtype.ext (continuousModuleRho_one_apply R N x.1)
-  mul_smul g h x := Subtype.ext (continuousModuleRho_mul_apply R N g h x.1)
+  smul q x := ⟨(N.obj.obj.ρ q).asHom.hom x, rho_mem_fixedSubmodule R N U q x.property⟩
+  one_smul x := Subtype.ext (continuousModuleRho_one_apply R N x.val)
+  mul_smul g h x := Subtype.ext (continuousModuleRho_mul_apply R N g h x.val)
   smul_zero _q := Subtype.ext (map_zero _)
   smul_add _q _x _y := Subtype.ext (map_add _ _ _)
 
@@ -181,12 +181,12 @@ lemma fixedSubmodule.coe_smul (U : Subgroup Q) [U.Normal] (q : Q) (x : fixedSubm
 /-- The residual action of `Q` on the invariants commutes with the action of `R`. -/
 instance fixedSubmodule.smulCommClass (U : Subgroup Q) [U.Normal] :
     SMulCommClass Q R (fixedSubmodule R N U) where
-  smul_comm q a x := Subtype.ext (map_smul (N.obj.obj.ρ q).asHom.hom a x.1)
+  smul_comm q a x := Subtype.ext (map_smul (N.obj.obj.ρ q).asHom.hom a x.val)
 
 /-- The subgroup `U` acts trivially on the `U`-invariants. -/
 lemma fixedSubmodule.smul_eq_self (U : Subgroup Q) [U.Normal] :
     ∀ g ∈ U, ∀ m : fixedSubmodule R N U, g • m = m :=
-  fun g hg m ↦ Subtype.ext (m.2 g hg)
+  fun g hg m ↦ Subtype.ext (m.property g hg)
 
 /-- The inclusion of the invariants under a smaller normal subgroup. -/
 lemma fixedSubmodule_mono {U U' : Subgroup Q} (h : U' ≤ U) :
@@ -230,7 +230,8 @@ omit [IsTopologicalGroup Q] in
 /-- `smulAt` does not depend on the open normal subgroup. -/
 lemma smulAt_of_le {U U' : OpenNormalSubgroup Q} (h : U' ≤ U) (x : CompletedGroupAlgebra R Q)
     (m : fixedSubmodule R N (U : Subgroup Q)) :
-    (smulAt R N U' x ⟨m.1, fixedSubmodule_mono R N h m.2⟩ : N.obj.obj.V) = smulAt R N U x m := by
+    (smulAt R N U' x ⟨m.val, fixedSubmodule_mono R N h m.property⟩ : N.obj.obj.V) =
+        smulAt R N U x m := by
   let ι : fixedSubmodule R N (U : Subgroup Q) →ₗ[R] fixedSubmodule R N (U' : Subgroup Q) :=
     Submodule.inclusion (fixedSubmodule_mono R N h)
   have hU'm : ∀ g ∈ U', ∀ m : fixedSubmodule R N (U : Subgroup Q), g • m = m :=
@@ -284,7 +285,7 @@ def discreteCompletedGroupAlgebraModule :
     let U := fixingSubgroup R N v
     have hv := mem_fixedSubmodule_fixingSubgroup R N v
     have hyv : discreteSMul R N y v ∈ fixedSubmodule R N (U : Subgroup Q) :=
-      (smulAt R N U y ⟨v, hv⟩).2
+      (smulAt R N U y ⟨v, hv⟩).property
     rw [discreteSMul_eq R N U x _ hyv]
     change (smulAt R N U (x * y) ⟨v, hv⟩ : N.obj.obj.V) = _
     rw [smulAt, map_mul, map_mul]
@@ -400,11 +401,11 @@ theorem discreteSMul_map_semilinear {R' : Type u'} [Ring R'] (φ : R →+* R')
     rw [← hf g v, hv g hg]
   rw [discreteSMul_eq R' N' U _ _ hfv]
   let fU : fixedSubmodule R N (U : Subgroup Q) →ₛₗ[φ] fixedSubmodule R' N' (U : Subgroup Q) :=
-    { toFun m := ⟨f m.1, fun g hg ↦ by rw [← hf g m.1, m.2 g hg]⟩
+    { toFun m := ⟨f m.val, fun g hg ↦ by rw [← hf g m.val, m.property g hg]⟩
       map_add' _ _ := Subtype.ext (map_add f _ _)
       map_smul' _ _ := Subtype.ext (map_smulₛₗ f _ _) }
   exact congrArg Subtype.val (map_quotientAlgebraAction_semilinear φ fU
-    (fun g m ↦ Subtype.ext (hf g m.1)) U (fixedSubmodule.smul_eq_self R N (U : Subgroup Q))
+    (fun g m ↦ Subtype.ext (hf g m.val)) U (fixedSubmodule.smul_eq_self R N (U : Subgroup Q))
     (fixedSubmodule.smul_eq_self R' N' (U : Subgroup Q)) (CompletedGroupAlgebra.eval U x) ⟨v, hv⟩)
 
 /-- **An `R`-linear `Q`-equivariant map of discrete modules is `R[[Q]]`-linear**, for modules in

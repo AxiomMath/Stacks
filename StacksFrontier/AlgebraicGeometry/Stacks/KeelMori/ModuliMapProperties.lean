@@ -96,7 +96,7 @@ theorem liftsLocally_diagonalMapDiag
               (twoFibreProductSquareAlgebraicStacks B S hS f
                 (pieceMap hE v j)).snd.hom.hom).val.obj)
             (φ : (CatFiberedInGroupoids.homFunctor
-              (diagonalMapDiag B S hS f (pieceMap hE v j))).obj z ⟶ y.1),
+              (diagonalMapDiag B S hS f (pieceMap hE v j))).obj z ⟶ y.val),
             (twoFibreProduct B S hS (algebraicSpaceStack.{u, w} B S hS E hE).val 𝒳.val 𝒳.val
               f.hom.hom f.hom.hom).val.p.IsHomLift k φ := by
   rintro U ⟨y, rfl⟩

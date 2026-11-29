@@ -137,8 +137,13 @@ open Stacks.Torsion
 variable (B : BigEtaleSite.{u})
 
 /-- Sheafification equivalences are the local bijections on a localized small étale site, at the
-coefficient universe of the site. -/
-private instance wEqualsLocallyBijective_smallEtale_over (T : B.Scheme)
+coefficient universe of the site.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+private theorem wEqualsLocallyBijective_smallEtale_over (T : B.Scheme)
     (V : SmallEtale B T.obj T.property) :
     ((SmallEtale.topology B T.obj T.property).over V).WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
@@ -189,7 +194,7 @@ public theorem exists_nsmul_eq_zero_etaleStalk_of_isConstructibleAbelianSheaf (X
     (hF : IsConstructibleAbelianSheaf B X F) (t : GeometricPoint X.obj)
     (g : ↑(etaleStalk B X.obj X.property t F.obj)) :
     ∃ n : ℕ, 0 < n ∧ n • g = 0 := by
-  obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.1 : Set X.obj) := by
+  obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.val : Set X.obj) := by
     have h : t.hom default ∈ (⊤ : X.obj.Opens) := trivial
     rw [← iSup_affineOpens_eq_top X.obj] at h
     exact TopologicalSpace.Opens.mem_iSup.mp h

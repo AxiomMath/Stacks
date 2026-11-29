@@ -79,7 +79,7 @@ private theorem isGenericPoint_val_of_isGenericPoint_univ {α : Type*} [Topologi
     {T : Set α} (hT : IsClosed T) {x : T} (hx : IsGenericPoint x (Set.univ : Set T)) :
     IsGenericPoint (x : α) T := by
   simpa only [Set.image_univ, Subtype.range_coe, hT.closure_eq] using
-    hx.image continuous_subtype_val
+    hx.image continuous_subtypeVal
 
 namespace AlgebraicGeometry.Space
 
@@ -116,7 +116,7 @@ noncomputable def deltaDimensionClosed (f : X ⟶ D.space) (hf : D.IsGood f)
     quasiSober_points_of_isGood D f hf
   have _hTsober : QuasiSober T := hT.isClosedEmbedding_subtypeVal.quasiSober
   ⨆ Z : irreducibleComponents T,
-    (inducedDimensionValue D.site D.base D.base_mem D.delta f Z.2.1.genericPoint.1 : EInt)
+    (inducedDimensionValue D.site D.base D.base_mem D.delta f Z.property.1.genericPoint.val : EInt)
 
 /-- **Stacks 0EDX.** The `δ`-dimension of a closed subspace of a good algebraic space: the
 `δ`-dimension of its set of points. -/
@@ -162,19 +162,21 @@ theorem deltaDimensionClosed_eq_deltaDimensionIrreducible (f : X ⟶ D.space) (h
   have hne : Nonempty (irreducibleComponents (T : Set (points D.site D.base D.base_mem X))) :=
     ⟨⟨Set.univ, by rw [hcomp]; rfl⟩⟩
   have key : ∀ W : irreducibleComponents (T : Set (points D.site D.base D.base_mem X)),
-      (inducedDimensionValue D.site D.base D.base_mem D.delta f W.2.1.genericPoint.1 : EInt) =
+      (inducedDimensionValue D.site D.base D.base_mem D.delta f
+          W.property.1.genericPoint.val : EInt) =
         (deltaDimensionIrreducible D f hf T : EInt) := by
     intro W
-    have hWuniv : W.1 = (Set.univ : Set (T : Set (points D.site D.base D.base_mem X))) :=
-      hcomp.subset W.2
-    have hgen : IsGenericPoint W.2.1.genericPoint
+    have hWuniv : W.val = (Set.univ : Set (T : Set (points D.site D.base D.base_mem X))) :=
+      hcomp.subset W.property
+    have hgen : IsGenericPoint W.property.1.genericPoint
         (Set.univ : Set (T : Set (points D.site D.base D.base_mem X))) :=
-      (W.2.1.isGenericPoint_genericPoint
-        (isClosed_of_mem_irreducibleComponents _ W.2)).def.trans hWuniv
+      (W.property.1.isGenericPoint_genericPoint
+        (isClosed_of_mem_irreducibleComponents _ W.property)).def.trans hWuniv
     rw [deltaDimensionIrreducible_eq_of_isGenericPoint D f hf T
       (isGenericPoint_val_of_isGenericPoint_univ T.isClosed hgen)]
   change (⨆ W : irreducibleComponents (T : Set (points D.site D.base D.base_mem X)),
-    (inducedDimensionValue D.site D.base D.base_mem D.delta f W.2.1.genericPoint.1 : EInt)) = _
+    (inducedDimensionValue D.site D.base D.base_mem D.delta f
+        W.property.1.genericPoint.val : EInt)) = _
   exact (iSup_congr key).trans iSup_const
 
 end AlgebraicGeometry.Space

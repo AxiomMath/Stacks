@@ -213,22 +213,22 @@ theorem irreducibleSpace_of_smooth_of_connectedSpace {k : Type u} [Field k] {Y :
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
   refine Topology.irreducibleSpace_of_connectedSpace_of_forall_exists_isIrreducible fun z ↦ ?_
-  obtain ⟨V, hzV⟩ : ∃ V : Y.affineOpens, z ∈ V.1 := by
+  obtain ⟨V, hzV⟩ : ∃ V : Y.affineOpens, z ∈ V.val := by
     rw [← TopologicalSpace.Opens.mem_iSup, iSup_affineOpens_eq_top]
     trivial
-  have : IsAffine V.1.toScheme := V.2
-  have : IsNoetherian V.1.toScheme := ⟨⟩
-  have : IsNormal V.1.toScheme := isNormal_of_smooth (V.1.ι ≫ g)
+  have : IsAffine V.val.toScheme := V.property
+  have : IsNoetherian V.val.toScheme := ⟨⟩
+  have : IsNormal V.val.toScheme := isNormal_of_smooth (V.val.ι ≫ g)
   obtain ⟨ι, _, W, _, hint, ⟨e⟩⟩ :=
-    (isNormal_iff_exists_iso_finite_coproduct_integral_normal V.1.toScheme).mp inferInstance
+    (isNormal_iff_exists_iso_finite_coproduct_integral_normal V.val.toScheme).mp inferInstance
   obtain ⟨⟨i, w⟩, hw⟩ := (sigmaMk W).surjective (e.hom ⟨z, hzV⟩)
   rw [sigmaMk_mk] at hw
-  let j : W i ⟶ Y := Sigma.ι W i ≫ e.inv ≫ V.1.ι
+  let j : W i ⟶ Y := Sigma.ι W i ≫ e.inv ≫ V.val.ι
   have := hint i
   refine ⟨Set.range j, j.isOpenEmbedding.isOpen_range, ⟨w, ?_⟩, ?_⟩
-  · change V.1.ι (e.inv (Sigma.ι W i w)) = z
+  · change V.val.ι (e.inv (Sigma.ι W i w)) = z
     rw [hw]
-    change (e.hom ≫ e.inv ≫ V.1.ι) ⟨z, hzV⟩ = z
+    change (e.hom ≫ e.inv ≫ V.val.ι) ⟨z, hzV⟩ = z
     rw [e.hom_inv_id_assoc]
     rfl
   · rw [← Set.image_univ]
@@ -251,7 +251,7 @@ with geometrically connected fibres, every prime divisor of `X` whose generic po
 closed fibre has its generic point in every open meeting the closed fibre. -/
 theorem genericPoint_mem_of_mem_closedFibre [Smooth f] [GeometricallyConnected f] (V : X.Opens)
     (hV : ∃ x ∈ V, f x = closedPoint R)
-    (Z : StacksDraft.AlgebraicGeometry.Divisors.PrimeDivisorWeilGroup.PrimeDivisor X)
+    (Z : AlgebraicGeometry.PrimeDivisor X)
     (hZ : f Z.genericPoint = closedPoint R) : Z.genericPoint ∈ V := by
   have hirr := isIrreducible_preimage_of_smooth f (closedPoint R : Spec (.of R))
   have hcl : IsClosed (f ⁻¹' {closedPoint R}) :=
@@ -275,9 +275,7 @@ theorem genericPoint_mem_of_mem_closedFibre [Smooth f] [GeometricallyConnected f
     fun h ↦ hne (hspec.antisymm (Scheme.le_iff_specializes.mp h)).eq.symm⟩
   have hlt2 : ξs < x' := lt_iff_le_not_ge.mpr ⟨Scheme.le_iff_specializes.mpr hx'ξs,
     fun h ↦ hne' (hx'ξs.antisymm (Scheme.le_iff_specializes.mp h)).eq⟩
-  have hco : Order.coheight ξ = 1 :=
-    AlgebraicGeometry.PrimeDivisor.coheight_genericPoint
-      (⟨Z.idealSheaf, Z.integral, Z.codimension_one⟩ : AlgebraicGeometry.PrimeDivisor X)
+  have hco : Order.coheight ξ = 1 := Z.coheight_genericPoint
   have h1 : Order.coheight ξs + 1 ≤ Order.coheight ξ := Order.coheight_add_one_le hlt1
   have h2 : Order.coheight x' + 1 ≤ Order.coheight ξs := Order.coheight_add_one_le hlt2
   have h3 : (2 : ℕ∞) ≤ 1 := by
@@ -438,9 +436,11 @@ theorem exists_isPullback_finiteEtale_of_genericFiber
   let hle : IsZariskiLocalAtTarget (@Etale : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
   have hUfin : IsFinite (ν ∣_ U) :=
-    (@MorphismProperty.arrow_mk_iso_iff _ _ @IsFinite hlf.1 _ _ _ _ _ _ eArr).mpr inferInstance
+    (@MorphismProperty.arrow_mk_iso_iff _ _ @IsFinite hlf.toRespects _ _ _ _ _ _
+        eArr).mpr inferInstance
   have hUet : Etale (ν ∣_ U) :=
-    (@MorphismProperty.arrow_mk_iso_iff _ _ @Etale hle.1 _ _ _ _ _ _ eArr).mpr inferInstance
+    (@MorphismProperty.arrow_mk_iso_iff _ _ @Etale hle.toRespects _ _ _ _ _ _
+        eArr).mpr inferInstance
   let W : X.Opens := U ⊔ V
   have hWfin : IsFinite (ν ∣_ W) := morphismRestrict_sup @IsFinite ν U V hUfin hVfin
   have hWet : Etale (ν ∣_ W) := morphismRestrict_sup @Etale ν U V hUet hVet

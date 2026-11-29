@@ -477,8 +477,7 @@ end CategoryTheory.Sites.InverseSystem
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [local instance_reducible] HomologicalComplex.single HomologicalComplex.homologyFunctor
-  CategoryTheory.Functor.sheafPushforwardContinuous
+attribute [local instance_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
 universe v u w t s
 
@@ -580,13 +579,6 @@ variable (D : InverseSystemOfFiniteSites.{v, u, w}) {C : Type w} [SmallCategory 
         S ∈ (D.J i).toPrecoverage Z ∧ S ∈ Precoverage.finite (D.C i) Z ∧
           R = h ▸ S.map (uC i))
 
-section SectionsFac
-
-attribute [local implicit_reducible] sectionsDiagram sectionsCocone
-
-
-end SectionsFac
-
 end SystemColimits
 
 section CanonicalDiagram
@@ -595,13 +587,6 @@ variable (D : InverseSystemOfFiniteSites.{v, u, w})
   (F : InverseSystemOfFiniteSites.AbelianSheafSystem.{v, u, w, t} D)
   [htrans : ∀ {j k : D.I} (a : j ⟶ k),
     (InverseSystemOfFiniteSites.abelianSheafPushforward.{v, u, w, t} D a).PreservesInjectiveObjects]
-
-section
-
-attribute [local instance_reducible] sectionsDiagram canonicalCohomologyDiagram
-
-
-end
 
 variable {C : Type w} [SmallCategory C]
   (uC : ∀ i, D.C i ⥤ C)

@@ -105,10 +105,10 @@ theorem chernCap_one_mk_fundamental_eq (C : ChowSituation.{u}) {X : Scheme.{u}} 
       ((n - 1 : ℤ) : EInt))
     (hnzd : ∀ ξ : genericPoints (zeroSchemeOfSection X F s).subscheme,
       relativeDimension C.dimensionFunction q
-          ((zeroSchemeOfSection X F s).subschemeι ξ.1) = n - 1 →
+          ((zeroSchemeOfSection X F s).subschemeι ξ.val) = n - 1 →
         ∃ a ∈ nonZeroDivisors
-            (X.presheaf.stalk ((zeroSchemeOfSection X F s).subschemeι ξ.1)),
-          a ∈ RingHom.ker ((zeroSchemeOfSection X F s).subschemeι.stalkMap ξ.1).hom) :
+            (X.presheaf.stalk ((zeroSchemeOfSection X F s).subschemeι ξ.val)),
+          a ∈ RingHom.ker ((zeroSchemeOfSection X F s).subschemeι.stalkMap ξ.val).hom) :
     GenuineChern.chernCap C 1 q F n (Fin.last 1)
         (QuotientAddGroup.mk' (rationalEquivalences C q n)
           (cycleAssociatedToClosedSubscheme C q (𝟙 X) n)) =

@@ -154,7 +154,7 @@ theorem exists_forall_encard_invariant_zmod_le :
         χ ∈ S e → ∃ (χ' : ↥(H ⊓ U ⊔ (Subgroup.zpowers (φ ^ U.index)).topologicalClosure) →
             ZMod (ℓ ^ e)) (hadd : ∀ a b, χ' (a * b) = χ' a + χ' b)
           (D : CharacterTorsorData x χ' hadd Y eY),
-          (∀ n : ↥(H ⊓ U), χ' ⟨n, Subgroup.mem_sup_left n.2⟩ = χ n) ∧
+          (∀ n : ↥(H ⊓ U), χ' ⟨n, Subgroup.mem_sup_left n.property⟩ = χ n) ∧
           c = torsorIsoClassesEquivH1 _ (Quotient.mk _ (D.baseTorsor (hζ e)
             (pullback.snd r' (spectrumMap K₀ K)) (pullback.fst r' (spectrumMap K₀ K)))) := by
     intro e χ
@@ -173,7 +173,7 @@ theorem exists_forall_encard_invariant_zmod_le :
     funext n
     rw [← hres₁ n, ← hres₂ n]
     refine CharacterTorsorData.eq_of_baseTorsor_eq f heY r' hr' (hζ e) D₁ D₂ h _ ?_
-    exact (MonoidHom.mem_ker).1 n.2.1
+    exact (MonoidHom.mem_ker).1 n.property.1
   have heig : ∀ e, ∀ χ ∈ S e, rootsOfUnityPullbackMap.{u, 0, u + 1}
       (Stacks.Picard.galoisTwist K₀ K (Over.mk r')
         (FiniteField.frobeniusAlgEquivOfAlgebraic K₀ K ^ m)) (ℓ ^ e) 1 (c e χ) =

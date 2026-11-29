@@ -426,7 +426,7 @@ theorem topologicalKrullDim_compl_lt_nat {X : Type u} [TopologicalSpace X]
   intro p
   let incl : (Uᶜ : Set X) → X := Subtype.val
   have hind : Topology.IsInducing incl := Topology.IsEmbedding.subtypeVal.isInducing
-  have hcont : Continuous incl := continuous_subtype_val
+  have hcont : Continuous incl := continuous_subtypeVal
   let φ : TopologicalSpace.IrreducibleCloseds (Uᶜ : Set X) →
       TopologicalSpace.IrreducibleCloseds X :=
     TopologicalSpace.IrreducibleCloseds.map incl hcont
@@ -437,10 +437,10 @@ theorem topologicalKrullDim_compl_lt_nat {X : Type u} [TopologicalSpace X]
     rw [TopologicalSpace.IrreducibleCloseds.coe_map]
     refine closure_minimal ?_ hU.isClosed_compl
     rintro x ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   obtain ⟨C, hC, hCcontains⟩ :=
     exists_mem_irreducibleComponents_subset_of_isIrreducible
-      (φ p.last : Set X) (φ p.last).2
+      (φ p.last : Set X) (φ p.last).isIrreducible'
   have hCnot : ¬ (C : Set X) ⊆ Uᶜ := by
     intro hCF
     obtain ⟨O, hOopen, hOnonempty, hOC⟩ :=
@@ -557,7 +557,7 @@ private theorem exists_smoothStratification_of_dim_le :
       topologicalKrullDim X ≤ n → SmoothStratificationResult f := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro k _ X f _ _ hdim
     let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -604,7 +604,7 @@ private theorem exists_smoothStratification_of_dim_le :
     have hdimI₁ : topologicalKrullDim I₁.subscheme ≤ n :=
       I₁.subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le |>.trans hdimY₁
     let R : I₁.subscheme.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
-      ⟨U₁ᶜ, U₁.2.isClosed_compl⟩
+      ⟨U₁ᶜ, U₁.is_open'.isClosed_compl⟩
     have hdimR : topologicalKrullDim R.subscheme < n :=
       topologicalKrullDim_vanishingIdeal_compl_lt_nat U₁.isOpen hU₁dense hdimI₁
     let J₁ : Y₁.IdealSheafData := R.map I₁.subschemeι

@@ -87,8 +87,8 @@ private noncomputable def relationMap {C : Type u} [Category C] [Abelian C]
   let ec : cokernel (S.v₁₂.τ₃) ≅ cokernel f :=
     by
       change cokernel (Abelian.factorThruCoimage f) ≅ cokernel f
-      exact (cokernelEpiComp (cokernel.π (kernel.ι f))
-        (Abelian.factorThruCoimage f)).symm ≪≫ cokernelIsoOfEq (Abelian.coimage.fac f)
+      exact (cokernelEpiComp (Abelian.factorThruCoimage f)
+        (cokernel.π (kernel.ι f))).symm ≪≫ cokernelIsoOfEq (Abelian.coimage.fac f)
   exact e₂.hom ≫ S.L₃.g ≫ e₃.inv ≫ ec.hom
 
 /-- The cokernel of a map from a kernel is the kernel of the relation map between the two
@@ -104,8 +104,8 @@ private theorem relationMap_kernel {C : Type u} [Category C] [Abelian C]
   let ec : cokernel (S.v₁₂.τ₃) ≅ cokernel f :=
     by
       change cokernel (Abelian.factorThruCoimage f) ≅ cokernel f
-      exact (cokernelEpiComp (cokernel.π (kernel.ι f))
-        (Abelian.factorThruCoimage f)).symm ≪≫ cokernelIsoOfEq (Abelian.coimage.fac f)
+      exact (cokernelEpiComp (Abelian.factorThruCoimage f)
+        (cokernel.π (kernel.ι f))).symm ≪≫ cokernelIsoOfEq (Abelian.coimage.fac f)
   let : Mono S.v₁₂.τ₃ := by
     change Mono (Abelian.factorThruCoimage f)
     infer_instance
@@ -218,7 +218,7 @@ is adequate. -/
 @[stacks 06V1]
 public theorem isAdequate_cokernel_to_moduleExtension
     (A : Type u) [CommRing A]
-    (F : ModuleValuedFunctor.{max u v w, v} A)
+    (F : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))
     (M : ModuleCat.{w} A)
     (φ : F ⟶ moduleExtension.{w, v} A M)
     (hF : IsAdequate (𝟭 _) F) : IsAdequate (𝟭 _) (cokernel φ) := by
@@ -243,12 +243,8 @@ public theorem isAdequate_cokernel_to_moduleExtension
   let φ' : F ⟶ E.obj M' := φ ≫ eM.hom
   let : (PresheafOfModules.toPresheaf R).ReflectsIsomorphisms :=
     toPresheaf_reflectsIsomorphisms
-  have : HasCoproducts.{max u v w} ((CommAlgCat.{max u v} A)ᵒᵖᵒᵖ ⥤ AddCommGrpCat.{max u v w}) :=
-    fun _ => functorCategoryHasColimitsOfShape
-  have : HasCoproducts.{max u v w} (ModuleValuedFunctor.{max u v w, v} A) :=
-    fun _ => PresheafOfModules.hasColimitsOfShape _ _
   let : HasExactColimitsOfShape (Discrete ι)
-      (ModuleValuedFunctor.{max u v w, v} A) :=
+      (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) :=
     HasExactColimitsOfShape.domain_of_functor (Discrete ι)
       (PresheafOfModules.toPresheaf R)
   choose n m f hpres using fun i =>
@@ -273,7 +269,7 @@ public theorem isAdequate_cokernel_to_moduleExtension
   let g₀ (i : ι) : ModuleCat.of A (finiteFreeModule.{max u v w} A (n i)) ⟶ M' :=
     moduleHomOfExtensionNatTrans.{max u v w, v, u} (ψ i)
   let g : P ⟶ M' := Sigma.desc fun i => g₀ i
-  let C := ModuleValuedFunctor.{max u v w, v} A
+  let C := PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)
   let D := Discrete.functor (fun i => finiteFreeModule.{max u v w} A (n i)) ⋙ E
   let G := Discrete.functor (fun i => finiteFreeModule.{max u v w} A (m i)) ⋙ E
   let α : D ⟶ G := Discrete.natTrans fun i => E.map (f i.as)
@@ -379,7 +375,7 @@ public theorem isAdequate_cokernel_to_moduleExtension
           _ = colimit.ι (Discrete.functor L) i ≫ eK.hom ≫ kernel.ι (E.map δ) ≫ E.map g := by
             simp only [Category.assoc]
   have hEpi : Epi cover' := hcoverEpi
-  let eCover := cokernelEpiComp cover' φ'
+  let eCover := cokernelEpiComp φ' cover'
   let eTarget := cokernel.mapIso φ φ' (Iso.refl _) eM (by simp [φ'])
   have eC : cokernel (cover' ≫ φ') ≅ cokernel φ := eCover ≪≫ eTarget.symm
   let v := kernel.ι (E.map δ) ≫ E.map g

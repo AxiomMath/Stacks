@@ -74,7 +74,7 @@ theorem determinantAutomorphism_eq_det (e : M ≃ₗ[R] M) (hM : IsFiniteLength 
   have hFs : L (Cmp.equiv (F (symbol s))) = LinearMap.det eK := by
     rw [DF.map_symbol eMor s, Cmp.equiv_symbol, hL]
     have hv : (fun i : Fin n ↦ eMor.iso.hom.hom.hom
-        (s.1 (Fin.cast (DF.map_length eMor).symm
+        (s.val (Fin.cast (DF.map_length eMor).symm
           (Fin.cast Cmp.length_eq_finrank.symm i)))) = eK ∘ b := by
       funext i
       change e (b (Fin.cast hLen (Fin.cast _ (Fin.cast _ i)))) = eK (b i)

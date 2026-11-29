@@ -209,10 +209,10 @@ def torsionByProdEquiv {A B : Type u} [AddCommGroup A] [Module R A] [AddCommGrou
       Submodule.torsionBy R A a × Submodule.torsionBy R B a where
   toFun x :=
     (⟨(x : A × B).1, by
-        have h := (Submodule.mem_torsionBy_iff a (x : A × B)).mp x.2
+        have h := (Submodule.mem_torsionBy_iff a (x : A × B)).mp x.property
         rw [Submodule.mem_torsionBy_iff, ← Prod.smul_fst, h, Prod.fst_zero]⟩,
       ⟨(x : A × B).2, by
-        have h := (Submodule.mem_torsionBy_iff a (x : A × B)).mp x.2
+        have h := (Submodule.mem_torsionBy_iff a (x : A × B)).mp x.property
         rw [Submodule.mem_torsionBy_iff, ← Prod.smul_snd, h, Prod.snd_zero]⟩)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -229,7 +229,7 @@ def torsionByPiEquiv {ι : Type*} (N : ι → Type u) [∀ i, AddCommGroup (N i)
     Submodule.torsionBy R (∀ i, N i) a ≃ₗ[R] ∀ i, Submodule.torsionBy R (N i) a where
   toFun x i :=
     ⟨(x : ∀ j, N j) i, by
-      have h := (Submodule.mem_torsionBy_iff a _).mp x.2
+      have h := (Submodule.mem_torsionBy_iff a _).mp x.property
       simpa using congrFun h i⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -313,7 +313,7 @@ def quotSpanEquivTorsionBy {π : R} (hπ0 : π ≠ 0) (d : ℕ) :
     intro t
     obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective (Ideal.span {π ^ (d + 1)}) (t : _)
     have ht : (π : R) • (t : R ⧸ Ideal.span {π ^ (d + 1)}) = 0 :=
-      (Submodule.mem_torsionBy_iff π _).mp t.2
+      (Submodule.mem_torsionBy_iff π _).mp t.property
     rw [← hx, ← Submodule.Quotient.mk_smul, smul_eq_mul, Submodule.Quotient.mk_eq_zero,
       Ideal.mem_span_singleton] at ht
     obtain ⟨y, hy⟩ := ht
@@ -701,14 +701,14 @@ private theorem isFractionRing_of_ringEquivs {R K A B : Type u} [CommRing R] [Co
     exact (IsLocalization.map_units (M := nonZeroDivisors R) K ⟨x, hx⟩).map eK
   · intro z
     obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.surj (M := nonZeroDivisors R) (S := K) (eK.symm z)
-    refine ⟨⟨eR a, eR s, hR ▸ Submonoid.mem_map_of_mem _ s.2⟩, ?_⟩
+    refine ⟨⟨eR a, eR s, hR ▸ Submonoid.mem_map_of_mem _ s.property⟩, ?_⟩
     have h2 := congrArg eK hs
     rw [map_mul, eK.apply_symm_apply] at h2
     simpa [hmap, h] using h2
   · intro x y hxy
     rw [hmap, hmap, ← eR.apply_symm_apply x, ← eR.apply_symm_apply y, h, h] at hxy
     obtain ⟨c, hc⟩ := IsLocalization.exists_of_eq (M := nonZeroDivisors R) (eK.injective hxy)
-    refine ⟨⟨eR c, hR ▸ Submonoid.mem_map_of_mem _ c.2⟩, ?_⟩
+    refine ⟨⟨eR c, hR ▸ Submonoid.mem_map_of_mem _ c.property⟩, ?_⟩
     have h3 := congrArg eR hc
     rwa [map_mul, map_mul, eR.apply_symm_apply, eR.apply_symm_apply] at h3
 

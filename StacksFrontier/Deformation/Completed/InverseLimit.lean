@@ -241,7 +241,7 @@ private theorem inverseLimitProj_surjective
   have ht : ∀ n, Function.Surjective (t n) := hsurj
   intro y
   obtain ⟨x, hx⟩ := invLimit.proj_surjective (fun n => A n) t ht n y
-  exact ⟨⟨x.1, x.2⟩, hx⟩
+  exact ⟨⟨x.val, x.property⟩, hx⟩
 
 private theorem cotangent_finrank_le_of_surjective
     (A B : ArtinianLocalAlgCat.{u, v, w} Λ k) (g : A ⟶ B)
@@ -310,9 +310,9 @@ private theorem maximalIdeal_eq_span_of_equal_cotangent_finrank
       _ ≤ J ⊔ maximalIdeal R ^ 2 := sup_le_sup_left hker _
   have hle' : maximalIdeal R ≤ J ⊔ maximalIdeal R • maximalIdeal R := by
     simpa only [Ideal.smul_eq_mul, pow_two] using hle
-  exact le_antisymm (Submodule.le_of_le_smul_of_le_jacobson_bot
+  exact le_antisymm (Submodule.le_of_le_smul_of_le_jacobson
     (IsNoetherian.noetherian (maximalIdeal R))
-    (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) hle') hJ
+    (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge hle') hJ
 
 private theorem inverseLimitProj_compatible
     (A : ℕ → ArtinianLocalAlgCat.{u, v, w} Λ k)
@@ -924,11 +924,11 @@ private theorem mem_span_of_projected_span
   have hML : S.IsMittagLeffler :=
     coefficientFiberSystem_isMittagLeffler A f hsurj t y hne
   obtain ⟨c, hc⟩ := S.nonempty_limit_of_isMittagLeffler hML hne
-  let x (a : t) : inverseLimit A f := ⟨fun n => (c n).1 a, by
+  let x (a : t) : inverseLimit A f := ⟨fun n => (c n).val a, by
     intro n
     have hstep := congrArg (fun z : coefficientFiber A f t y n => (z : t → A n) a)
       (hc (Nat.le_succ n))
-    change towerMap A f (Nat.le_succ n) ((c (n + 1)).1 a) = (c n).1 a at hstep
+    change towerMap A f (Nat.le_succ n) ((c (n + 1)).val a) = (c n).val a at hstep
     simpa [towerMap_succ A f (le_refl n) (Nat.le_succ n), towerMap_self] using hstep⟩
   have hsum : (∑ a : t, x a * (a : inverseLimit A f)) = y := by
     apply Subtype.ext
@@ -936,12 +936,13 @@ private theorem mem_span_of_projected_span
     change inverseLimitProj A f n (∑ a : t, x a * (a : inverseLimit A f)) =
       inverseLimitProj A f n y
     have hn := (c n).property
-    change (∑ a : t, (c n).1 a * inverseLimitProj A f n a) =
+    change (∑ a : t, (c n).val a * inverseLimitProj A f n a) =
       inverseLimitProj A f n y at hn
     calc
       inverseLimitProj A f n (∑ a : t, x a * (a : inverseLimit A f)) =
-          ∑ a : t, inverseLimitProj A f n (x a) * inverseLimitProj A f n a := by simp
-      _ = ∑ a : t, (c n).1 a * inverseLimitProj A f n a := rfl
+          ∑ a : t, inverseLimitProj A f n (x a) * inverseLimitProj A f n a := by
+        simp only [map_sum, map_mul]
+      _ = ∑ a : t, (c n).val a * inverseLimitProj A f n a := rfl
       _ = inverseLimitProj A f n y := hn
   have hrange : Set.range (fun a : t => (a : inverseLimit A f)) =
       (↑t : Set (inverseLimit A f)) :=

@@ -109,7 +109,7 @@ theorem eqToHom_toSheafOfModules_comp_ι {C : Type*} [Category C] {J : Grothendi
   simp
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.1)
+    (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The defining ideal sheaf of a closed subspace is the kernel of the structure projection.**
 The ideal sheaf `𝓘_Z ⊆ 𝒪_X` of Stacks 03MB, read as an `𝒪_X`-module on the small étale site of

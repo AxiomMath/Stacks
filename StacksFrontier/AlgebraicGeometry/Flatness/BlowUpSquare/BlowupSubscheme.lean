@@ -390,11 +390,11 @@ theorem locallyOfFinitePresentation_and_comap_eq_bot_of_isGoodOver
       hb.isGoodTriple T hT, Scheme.IdealSheafData.ext (funext fun V => ?_)⟩
   rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
     ideal_eq_bot_of_le_preimage_locallyFreeLocus _ hb.isGoodTriple T hT _
-      (le_trans (Scheme.Opens.ι_image_le _ V.1) hle),
+      (le_trans (Scheme.Opens.ι_image_le _ V.val) hle),
     ← RingHom.ker_eq_comap_bot]
   exact RingHom.ker_coe_equiv
     ((((S.pullback b hb.pullbackDefined).D.subschemeι ⁻¹ᵁ
-      (b ⁻¹ᵁ S.locallyFreeLocus)).ι.appIso V.1).symm).commRingCatIsoToRingEquiv
+      (b ⁻¹ᵁ S.locallyFreeLocus)).ι.appIso V.val).symm).commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
 

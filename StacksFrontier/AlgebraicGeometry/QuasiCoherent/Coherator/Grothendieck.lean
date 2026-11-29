@@ -83,7 +83,7 @@ theorem quasicoherent_hasSeparator (X : Scheme.{u}) :
   obtain ⟨Q, hQsmall, hQP, hPQ⟩ := ObjectProperty.EssentiallySmall.exists_small_le.{u} P
   let Qc : ObjectProperty C := fun M ↦ Q M.obj
   have hQcSmall : ObjectProperty.Small.{u} Qc := by
-    apply small_of_injective (f := fun M : Subtype Qc ↦ (⟨M.1.obj, M.2⟩ : Subtype Q))
+    apply small_of_injective (f := fun M : Subtype Qc ↦ (⟨M.val.obj, M.property⟩ : Subtype Q))
     intro M N h
     apply Subtype.ext
     apply ObjectProperty.FullSubcategory.ext
@@ -107,7 +107,7 @@ theorem quasicoherent_hasSeparator (X : Scheme.{u}) :
       exact ⟨⟨Y, (hQP Y hY).1⟩, hY,
         ⟨(SheafOfModules.isQuasicoherent X.ringCatSheaf).isoMk e⟩⟩)
   let β := Shrink.{u} (Subtype Qc)
-  let f : β → C := fun b ↦ ((equivShrink.{u} (Subtype Qc)).symm b).1
+  let f : β → C := fun b ↦ ((equivShrink.{u} (Subtype Qc)).symm b).val
   have hQcSep : Qc.IsSeparating := by
     intro A B f g hfg
     apply hRsep f g

@@ -447,7 +447,7 @@ theorem isIso_to_rightDerived_of_termwise_acyclic
     (fun V : S.affineOpens => (V : S.Opens)) (IsOpenCover.mk (iSup_affineOpens_eq_top S))
     fun V => ?_
   let j : (V : S.Opens).toScheme ⟶ S := (V : S.Opens).ι
-  have : IsAffine (V : S.Opens).toScheme := V.2
+  have : IsAffine (V : S.Opens).toScheme := V.property
   have : CompactSpace (V : S.Opens).toScheme :=
     Scheme.compactSpace_of_isAffine (V : S.Opens).toScheme
   have : PreservesFiniteLimits (Scheme.Modules.pullback j) :=

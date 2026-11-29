@@ -46,8 +46,8 @@ theorem bijective_sections_eval_of_isTerminal (M : PresheafOfModules.{u} R) :
   constructor
   · intro s t hst
     refine PresheafOfModules.sections_ext s t fun Y => ?_
-    have hs := s.2 (hx.from Y.unop).op
-    have ht := t.2 (hx.from Y.unop).op
+    have hs := s.property (hx.from Y.unop).op
+    have ht := t.property (hx.from Y.unop).op
     refine hs.symm.trans (Eq.trans ?_ ht)
     exact congrArg _ hst
   · intro x

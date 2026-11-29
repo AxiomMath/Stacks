@@ -193,7 +193,7 @@ private theorem exists_of_eq_levelProj (n k : ℕ) (b : (T.tow d₀ hd₀).limGr
     ∃ w : Γ((T.alg d₀ hd₀ n).piece (k : ℤ), ⊤),
       DirectSum.of ((T.alg d₀ hd₀ n).sectionPieces ⊤) k w =
         T.levelProj d₀ hd₀ n (b : (T.tow d₀ hd₀).Lim) :=
-  (T.levelProj d₀ hd₀ n).map_mem b.2
+  (T.levelProj d₀ hd₀ n).map_mem b.property
 
 /-- **On global sections, `ψ_n` is the projection `B ⟶ A_n`**: the transition of graded rings
 of global sections of `ψ_n`, after `B ≅ Γ(S, B̃)`, is `PolarizedTower.levelProj`. -/

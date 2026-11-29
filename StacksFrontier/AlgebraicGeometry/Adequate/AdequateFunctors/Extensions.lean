@@ -60,7 +60,7 @@ namespace AdequateFunctor
 /-- A linearly adequate functor is adequate: a presentation by a map of finite free modules is in
 particular a presentation by a map of modules. -/
 public lemma IsLinearlyAdequate.isAdequate {A : Type u} [CommRing A]
-    {F : ModuleValuedFunctor.{w, v} A} (hF : IsLinearlyAdequate (𝟭 _) F) :
+    {F : PresheafOfModules.{w} (algebraRingDiagram.{v} A)} (hF : IsLinearlyAdequate (𝟭 _) F) :
     IsAdequate (𝟭 _) F := by
   obtain ⟨n, m, f, h⟩ := (isLinearlyAdequate_iff_exists_module_map F).mp hF
   exact ⟨_, _, f, h⟩
@@ -105,7 +105,7 @@ public lemma exists_shortExact_pullback {C : Type u₁} [Category.{v₁} C] [Abe
 sequence of module-valued functors on `Alg_A`. If `F` and `H` are adequate, so is `G`. -/
 @[stacks 06V8]
 public lemma isAdequate_of_shortExact {A : Type u} [CommRing A]
-    (S : ShortComplex (ModuleValuedFunctor.{u, u} A)) (hS : S.ShortExact)
+    (S : ShortComplex (PresheafOfModules.{u} (algebraRingDiagram.{u} A))) (hS : S.ShortExact)
     (h₁ : IsAdequate (𝟭 _) S.X₁) (h₃ : IsAdequate (𝟭 _) S.X₃) :
     IsAdequate (𝟭 _) S.X₂ := by
   have := hS.mono_f

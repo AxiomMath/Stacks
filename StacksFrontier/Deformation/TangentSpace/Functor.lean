@@ -210,7 +210,7 @@ theorem trivSqZeroExtFunctor_preservesFiniteProducts :
           convert congrArg (TrivSqZeroExt.snd (R := R) (M := Z i)) h using 1
           simp only [TrivSqZeroExt.snd, Functor.const_obj_obj, Functor.comp_obj,
             Discrete.functor_obj_eq_as, Z, f]
-          try { rw [← hx, ← hy]; rfl }
+          rw [← hx, ← hy]; rfl
       map_zero' := by
         apply Prod.ext
         · exact s.pt.hom.hom.map_zero

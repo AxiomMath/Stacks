@@ -258,7 +258,7 @@ omit [IsProper f] in
 /-- A curve over an algebraically closed field has a rational point. -/
 theorem exists_section_of_isAlgClosed : ∃ p : Spec (.of k) ⟶ X, p ≫ f = 𝟙 _ := by
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
-  obtain ⟨y, hy⟩ : (closedPoints X).Nonempty := Set.nonempty_iff_ne_empty.2 fun h ↦
+  obtain ⟨y, hy⟩ : (closedPoints X).Nonempty := Set.ne_empty_iff_nonempty.1 fun h ↦
     Set.empty_ne_univ (by rw [← closure_empty (X := X), ← h, closure_closedPoints])
   exact ⟨pointOfClosedPoint f y hy, pointOfClosedPoint_comp f y hy⟩
 

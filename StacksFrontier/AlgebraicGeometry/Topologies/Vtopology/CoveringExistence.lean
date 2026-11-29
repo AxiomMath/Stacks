@@ -458,7 +458,7 @@ private lemma relativeGlobalCompleteIntersection_isStableUnderCobaseChange :
   constructor
   intro R S R' S' f g f' g' hsq hf
   algebraize [f.hom, g.hom, f'.hom, g'.hom, f'.hom.comp g.hom]
-  have : IsScalarTower R S S' := .of_algebraMap_eq fun x => congr($(hsq.1.1).hom x)
+  have : IsScalarTower R S S' := .of_algebraMap_eq fun x => congr($(hsq.toCommSq.w).hom x)
   have : Algebra.IsPushout R S R' S' := (CommRingCat.isPushout_iff_isPushout.mp hsq).symm
   let : Algebra.IsRelativeGlobalCompleteIntersection R S := hf
   exact Algebra.IsRelativeGlobalCompleteIntersection.baseChange R S R' S'
@@ -603,7 +603,7 @@ private lemma iSup_basicOpen_eq_top_iff_span
     {X : Scheme.{u}} [IsAffine X] {J : Type w} (t : J → Γ(X, ⊤)) :
     (⨆ j, X.basicOpen (t j)) = ⊤ ↔ Ideal.span (Set.range t) = ⊤ := by
   have heq : (⨆ j, X.basicOpen (t j)) =
-      ⨆ j : Set.range t, X.basicOpen j.1 := by
+      ⨆ j : Set.range t, X.basicOpen j.val := by
     apply le_antisymm
     · apply iSup_le
       intro j
@@ -625,15 +625,15 @@ private lemma exists_stage_preimage_eq_top
   obtain ⟨s, hs, hsW⟩ :=
     isCompact_and_isOpen_iff_finite_and_eq_biUnion_basicOpen.mp ⟨hW, W.isOpen⟩
   let : Finite s := hs
-  have heq : W = ⨆ j : s, (D.obj i).basicOpen j.1 := by
+  have heq : W = ⨆ j : s, (D.obj i).basicOpen j.val := by
     apply TopologicalSpace.Opens.ext
     simpa only [TopologicalSpace.Opens.coe_iSup, Set.iUnion_subtype] using hsW
   have key {Y : Scheme.{u}} [IsAffine Y] (p : Y ⟶ D.obj i) :
-      p ⁻¹ᵁ W = ⊤ ↔ Ideal.span (Set.range fun j : s => p.appTop j.1) = ⊤ := by
+      p ⁻¹ᵁ W = ⊤ ↔ Ideal.span (Set.range fun j : s => p.appTop j.val) = ⊤ := by
     rw [heq, Scheme.Hom.preimage_iSup]
     simp only [Scheme.preimage_basicOpen_top]
     exact iSup_basicOpen_eq_top_iff_span _
-  obtain ⟨k, g, hg⟩ := exists_stage_span_eq_top D c hc i (fun j : s => j.1)
+  obtain ⟨k, g, hg⟩ := exists_stage_span_eq_top D c hc i (fun j : s => j.val)
     ((key (Y := c.pt) (c.π.app i)).mp h)
   exact ⟨k, g, (key (D.map g)).mpr hg⟩
 

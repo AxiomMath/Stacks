@@ -43,6 +43,10 @@ modules are exact. No perfectness of `K` is needed.
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
@@ -114,8 +118,8 @@ theorem subsingleton_derivedCohomology_obj_of_subsingleton_self {k : Type u} [Fi
   have hk : IsZero (((tensorComplexLeft k P).obj (ModuleCat.of k k)).homology n) :=
     IsZero.of_iso (ModuleCat.isZero_iff_subsingleton.mpr h) (hiso _).symm
   have h1 := tensorComplexLeft_preservesColimitsOfShape k ι P
-  have h2 := Stacks.DerivedTensor.homologyFunctor_preservesColimitsOfShape
-    (𝒜 := ModuleCat.{u} k) (J := Discrete ι) (ComplexShape.up ℤ) n
+  have h2 := Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor
+    (A := ModuleCat.{u} k) (J := Discrete ι) (ComplexShape.up ℤ) n
   let G := tensorComplexLeft k P ⋙
     HomologicalComplex.homologyFunctor (ModuleCat.{u} k) (ComplexShape.up ℤ) n
   have hcop : IsZero (G.obj (∐ E)) :=
@@ -130,7 +134,6 @@ namespace AlgebraicGeometry.Space.ProperFlatLift
 
 open Deformation.Artin
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] pointTopology
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}

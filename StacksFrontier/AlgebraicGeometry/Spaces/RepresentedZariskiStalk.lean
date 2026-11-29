@@ -29,6 +29,8 @@ geometric point `x̄` of `X` lying over the point `x` of `X_0`, the stalk of `ε
   the comparison of fibre functors along a continuous functor of sites, on germs.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
+
 @[expose] public noncomputable section
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
@@ -119,8 +121,8 @@ private theorem geometricFiber_comp_chartOpenOverι
     (V : (representedSchemeRepresentedZariskiRingedToposHom B S hS T).Opens)
     (p : GeometricFiber B S hS (yoneda.obj T) x
       ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom B S hS T).obj V)) :
-    p.1 ≫ chartOpenOverι B S hS ((yonedaIdentityNeighborhood T x).chart) V =
-      x.val.value := p.2
+    p.val ≫ chartOpenOverι B S hS ((yonedaIdentityNeighborhood T x).chart) V =
+      x.val.value := p.property
 
 /-- A lift of `x̄` into the étale chart given by an open `V` of the scheme underlying `T`
 exists only if the point under `x̄` lies in `V`. -/
@@ -131,16 +133,16 @@ theorem representedPoint_mem_of_geometricFiber
     representedPoint x ∈ V := by
   have h := geometricFiber_comp_chartOpenOverι x V p
   have hx : representedPoint x = V.ι.base
-      (((BigFppfOver.toScheme B S hS).map p.1).base (closedPoint _)) := by
+      (((BigFppfOver.toScheme B S hS).map p.val).base (closedPoint _)) := by
     have h' := congrArg (fun k : x.val.siteObject ⟶ T => ((BigFppfOver.toScheme B S hS).map k).base
       (closedPoint (chartGeometricPoint (yonedaIdentityNeighborhood T x)).residueField)) h
     exact h'.symm.trans <| congrArg (fun k : (BigFppfOver.toScheme B S hS).obj x.val.siteObject ⟶
         representedSchemeRepresentedZariskiRingedToposHom B S hS T => k.base
           (closedPoint (chartGeometricPoint (yonedaIdentityNeighborhood T x)).residueField))
-      ((BigFppfOver.toScheme B S hS).map_comp p.1
+      ((BigFppfOver.toScheme B S hS).map_comp p.val
         (chartOpenOverι B S hS ((yonedaIdentityNeighborhood T x).chart) V))
   rw [hx]
-  exact (((BigFppfOver.toScheme B S hS).map p.1).base (closedPoint _)).2
+  exact (((BigFppfOver.toScheme B S hS).map p.val).base (closedPoint _)).property
 
 /-- Lifts of `x̄` into the étale chart given by an open of the scheme underlying `T` are
 unique. -/

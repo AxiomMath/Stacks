@@ -3,6 +3,7 @@ module
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.InvariantMorphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.Quotients.InvariantBaseChange
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Base change of the pre-relation of a group action

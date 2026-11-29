@@ -52,7 +52,7 @@ private lemma topologicalKrullDim_le_of_isClosedEmbedding_of_genericPoint_notMem
     {A B : Type*} [TopologicalSpace A] [TopologicalSpace B] [QuasiSober B]
     {f : A → B} (hf : Topology.IsClosedEmbedding f) (d : ℕ)
     (hdim : topologicalKrullDim B ≤ ((d + 1 : ℕ) : WithBot ℕ∞))
-    (hAvoid : ∀ C : irreducibleComponents B, C.2.1.genericPoint ∉ Set.range f) :
+    (hAvoid : ∀ C : irreducibleComponents B, C.property.1.genericPoint ∉ Set.range f) :
     topologicalKrullDim A ≤ (d : WithBot ℕ∞) := by
   classical
   unfold topologicalKrullDim Order.krullDim
@@ -105,30 +105,31 @@ points of all its irreducible components.** The covering of the source construct
 [Stacks, Tag 0F2X]. -/
 theorem exists_affineOpen_isAffineHom_mem_genericPoints (X : Scheme.{u}) [IsNoetherian X] :
     ∃ U : X.Opens, IsAffineOpen U ∧ IsAffineHom U.ι ∧
-      ∀ C : irreducibleComponents X, C.2.1.genericPoint ∈ U := by
+      ∀ C : irreducibleComponents X, C.property.1.genericPoint ∈ U := by
   classical
   have : Finite (irreducibleComponents X) := finite_irreducibleComponents_of_isNoetherian
   have : Fintype (irreducibleComponents X) := Fintype.ofFinite _
   let e : Fin (Fintype.card (irreducibleComponents X)) ≃ irreducibleComponents X :=
     (Fintype.equivFin _).symm
   let Z : Fin (Fintype.card (irreducibleComponents X)) → Set X := fun i => (e i : Set X)
-  let η : Fin (Fintype.card (irreducibleComponents X)) → X := fun i => (e i).2.1.genericPoint
-  have hZ : ∀ i, Z i ∈ irreducibleComponents X := fun i => (e i).2
+  let η : Fin (Fintype.card (irreducibleComponents X)) → X := fun i => (e i).property.1.genericPoint
+  have hZ : ∀ i, Z i ∈ irreducibleComponents X := fun i => (e i).property
   have hZinj : Function.Injective Z := fun i j hij => e.injective (Subtype.ext hij)
   have hη : ∀ i, IsGenericPoint (η i) (Z i) := fun i =>
-    (e i).2.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ (e i).2)
+    (e i).property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _
+        (e i).property)
   choose V hVaff hxV hVη using
     exists_affineOpen_mem_of_genericPoints_irreducibleComponents X Z hZ hZinj η hη
   obtain ⟨s, hs⟩ := (isCompact_univ : IsCompact (Set.univ : Set X)).elim_finite_subcover
-    (fun x : X => (V x : Set X)) (fun x => (V x).2)
+    (fun x : X => (V x : Set X)) (fun x => (V x).is_open')
     (fun x _ => Set.mem_iUnion.mpr ⟨x, hxV x⟩)
   let eS : Fin s.card ≃ s := s.equivFin.symm
-  let W : Fin s.card → X.Opens := fun i => V (eS i).1
+  let W : Fin s.card → X.Opens := fun i => V (eS i).val
   let O : X.Opens := Finset.univ.inf W
   have hOη (i : Fin (Fintype.card (irreducibleComponents X))) : η i ∈ O := by
     change η i ∈ ((Finset.univ.inf W : X.Opens) : Set X)
     simp only [Opens.coe_finset_inf, Finset.inf_set_eq_iInter, Set.mem_iInter]
-    exact fun j _ => hVη (eS j).1 i
+    exact fun j _ => hVη (eS j).val i
   obtain ⟨U, hUaff, hUO, hUη⟩ := exists_affineOpen_le_mem_genericPoints Z hZ hZinj η hη O hOη
   have hUaffHom : IsAffineHom U.ι := by
     apply isAffineHom_of_forall_exists_isAffineOpen
@@ -136,7 +137,7 @@ theorem exists_affineOpen_isAffineHom_mem_genericPoints (X : Scheme.{u}) [IsNoet
     obtain ⟨i, his, hx⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
     let j := eS.symm ⟨i, his⟩
     have hle : U ≤ W j := hUO.trans (Finset.inf_le (Finset.mem_univ j))
-    refine ⟨W j, by simpa [W, j] using hx, hVaff (eS j).1, ?_⟩
+    refine ⟨W j, by simpa [W, j] using hx, hVaff (eS j).val, ?_⟩
     have hpre : U.ι ⁻¹ᵁ W j = ⊤ := by
       ext y
       exact ⟨fun _ => Set.mem_univ y, fun _ => hle y.property⟩

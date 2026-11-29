@@ -31,7 +31,7 @@ maps `g⁻¹𝒪_{𝒞'} ⟶ 𝒪'₁` and `𝒪'₂ ⟶ 𝒪_{𝒟'}`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Deformation.ToposThickening.InverseImageExtension
 open Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
@@ -47,7 +47,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Deformation.ToposThickening.LiftingMorphismDerived
 
-variable {Y X : RingedTopos.{u, u, u}} {B : RingedTopos.{v', u', w'}}
+variable {Y X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
@@ -90,10 +90,14 @@ theorem baseMap_comp_pullbackFst :
       ((baseIso f g).hom ≫ QD.baseMap) _ (Data.ofSolutions g QC QD c).toData.base_comm)).trans
     (Iso.inv_hom_id_assoc (baseIso f g) QD.baseMap))
 
+omit [HasWeakSheafify Y.J CommRingCat.{u}] [Y.J.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- The reduction map `𝒪'₂ ⟶ g⁻¹𝒪_𝒞` of the pullback solution is locally surjective. -/
-instance isLocallySurjective_pullbackSolution_reduction :
+theorem isLocallySurjective_pullbackSolution_reduction :
     Presheaf.IsLocallySurjective Y.J (pullbackSolution g QC QD c).reduction.hom :=
   (pullbackSolution g QC QD c).locallySurjective
+
+attribute [local instance]
+  Deformation.ToposThickening.LiftingMorphismDerived.isLocallySurjective_pullbackSolution_reduction
 
 /-- The reduction map `𝒪_{𝒟'} ⟶ 𝒪_𝒟` is locally surjective. -/
 instance isLocallySurjective_QD_reduction :
@@ -109,7 +113,7 @@ theorem pullbackFst_incl {U : Y.Cᵒᵖ} (n : G.val.obj U) :
 
 /-- The map of conormal sheaves along a square over `Q.reduction`, followed by the identification
 `Ker/Ker² ⟶ 𝒢` of `Q`, sends a conormal class to the preimage under `Q.incl` of its image. -/
-private theorem incl_kernelConormalToModule_conormalMap {S : RingedTopos.{u, u, u}}
+private theorem incl_kernelConormalToModule_conormalMap {S : RingedSite.{u, u, u}}
     [S.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     {f' : RingedToposHom S B}
     {G' : SheafOfModules.{u} ((sheafCompose S.J (forget₂ CommRingCat.{u} RingCat.{u})).obj S.O)}
@@ -118,13 +122,13 @@ private theorem incl_kernelConormalToModule_conormalMap {S : RingedTopos.{u, u, 
     (hsq : ψ ≫ Q.reduction = φ ≫ β) (U : S.Cᵒᵖ) (x : kernelIdeal φ.hom U) :
     Q.incl (Q.kernelConormalToModule.val.app U
       ((conormalSheafMapOfSquare.{u, u, u, u} S.J _ _ _ _ φ Q.reduction ψ β hsq).val.app U
-        (Stacks.Sites.Conormal.conormalClass S.J _ _ _ (𝟙 _) φ U x))) = ψ.hom.app U x.1 := by
+        (Stacks.Sites.Conormal.conormalClass S.J _ _ _ (𝟙 _) φ U x))) = ψ.hom.app U x.val := by
   have e₁ := Stacks.Sites.Conormal.conormalSheafMapOfSquare_conormalClass.{u, u, u, u} S.J _ _
     _ _ _ _ (𝟙 _) (𝟙 _) φ Q.reduction ψ β hsq U x
   have e₂ := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule Q.reduction
     (ofTrivialBase f' G').G Q.kernelIdentification U
-    ⟨ψ.hom.app U x.1, Stacks.Sites.Conormal.kernelIdeal_le_comap_square _ _ _ _
-      (Stacks.Sites.Conormal.hom_of_square hsq) U x.2⟩
+    ⟨ψ.hom.app U x.val, Stacks.Sites.Conormal.kernelIdeal_le_comap_square _ _ _ _
+      (Stacks.Sites.Conormal.hom_of_square hsq) U x.property⟩
   exact (congrArg Q.incl ((congrArg (fun t ↦ Q.kernelConormalToModule.val.app U t) e₁).trans
     e₂)).trans (Q.incl_kernelPreimage _)
 
@@ -369,6 +373,9 @@ theorem pullbackSolution_class :
 
 end Pullback
 
+attribute [local instance]
+  Deformation.ToposThickening.LiftingMorphismDerived.isLocallySurjective_pullbackSolution_reduction
+
 /-! ### The pushout `𝒪'₁` of `g⁻¹𝒪_{𝒞'}` along `c` -/
 
 section Pushout
@@ -388,9 +395,12 @@ instance isLocallySurjective_invImage_reduction :
   isLocallySurjective_invImage_map g QC.reduction QC.locallySurjective
 
 /-- The reduction map `𝒪'₁ ⟶ g⁻¹𝒪_𝒞` of the pushout solution is locally surjective. -/
-instance isLocallySurjective_pushoutSolution_reduction :
+theorem isLocallySurjective_pushoutSolution_reduction :
     Presheaf.IsLocallySurjective Y.J (pushoutSolution g QC QD c).reduction.hom :=
   (pushoutSolution g QC QD c).locallySurjective
+
+attribute [local instance]
+  Deformation.ToposThickening.LiftingMorphismDerived.isLocallySurjective_pushoutSolution_reduction
 
 /-- The map `Ker/Ker² ⟶ 𝒢` of the pushout datum: a local section of the kernel of
 `g⁻¹`(reduction) is a section of `g⁻¹ℱ`, to which the adjoint of `c` is applied. -/
@@ -422,6 +432,9 @@ theorem conormalMapOfFac_comp_kernelConormalToModule :
   exact (Data.ofSolutions g QC QD c).toData.pushoutMap_app_kernel U x
 
 end Pushout
+
+attribute [local instance]
+  Deformation.ToposThickening.LiftingMorphismDerived.isLocallySurjective_pushoutSolution_reduction
 
 /-- `g⁻¹` of the structure map `f⁻¹𝒪_ℬ ⟶ 𝒪_{𝒞'}` of the extension `𝒪_{𝒞'}`. -/
 abbrev invBaseMap :

@@ -36,7 +36,7 @@ private theorem freeDifferentialLift_square_smul_zero
   change (L.d (n + 1) (n + 2)).hom
       ((L.d n (n + 1)).hom ((a : R') • x)) = 0
   rw [map_smul, map_smul]
-  apply squareZeroIdeal_smul_mem (RingHom.ker f) hzero a.2
+  apply squareZeroIdeal_smul_mem (RingHom.ker f) hzero a.property
   rw [← L.reduction_ker]
   exact freeDifferentialLift_square_mem_ker L n x
 
@@ -169,7 +169,7 @@ private theorem isTorsionBySet_ker_smul_top {f : R' →+* R}
     Module.IsTorsionBySet R' ↥(RingHom.ker f • (⊤ : Submodule R' V)) (RingHom.ker f) := by
   intro x a
   apply Subtype.ext
-  exact squareZeroIdeal_smul_mem (RingHom.ker f) hzero a.2 x.2
+  exact squareZeroIdeal_smul_mem (RingHom.ker f) hzero a.property x.property
 
 @[instance_reducible]
 private noncomputable def freeDifferentialLift_curvatureKernelModule
@@ -478,9 +478,9 @@ private lemma kernelTensorInclusion_eq (f : R' →+* R) (hf : Function.Surjectiv
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
     kernelTensorInclusion f hf P n =
       (tensorSingleInclusion (squareZeroKernelModule f hf) P).f n := by
-  simp [kernelTensorInclusion, tensorSingleInclusion, HomologicalComplex.ιTensorObj,
-    singleObjXSelf, singleObjXIsoOfEq]
-  rfl
+  simp only [kernelTensorInclusion, singleObjXSelf, singleObjXIsoOfEq, eqToIso_refl, Iso.refl_inv,
+    id_tensorHom, Functor.flip_obj_obj, curriedTensor_obj_obj, tensorSingleInclusion, ιTensorObj]
+  exact MonoidalCategory.whiskerLeft_id_assoc _ _ _
 
 /-- Every antidiagonal summand other than `(n, 0)` vanishes, so the degree-`(n, 0)` inclusion is
 surjective in each degree. -/

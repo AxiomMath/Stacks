@@ -54,7 +54,7 @@ structure ArcBlowupSequence (A R : Type u) [CommRing A] [CommRing R]
         step i
 
 /-- The underlying open of an element of `AlgebraicGeometry.Scheme.affineOpens` is affine. -/
-theorem isAffineOpen_coe {X : Scheme.{u}} (U : X.affineOpens) : IsAffineOpen U.1 := U.2
+theorem isAffineOpen_coe {X : Scheme.{u}} (U : X.affineOpens) : IsAffineOpen U.val := U.property
 
 /-- Regularity of a scheme stalk transfers along an isomorphism of schemes. -/
 theorem regular_stalk_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) (x : X)
@@ -227,9 +227,9 @@ private theorem exists_span_singleton_eq_of_isPrincipal
     apply Ideal.mul_mem_mul (hmem i)
     rw [hz, hb]
     exact Ideal.subset_span rfl
-  exact (hbot (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+  exact (hbot (Submodule.eq_bot_of_le_smul_of_le_jacobson
     (maximalIdeal S) I (hb ▸ Submodule.fg_span_singleton b) hle
-      (maximalIdeal_le_jacobson ⊥))).elim
+      (ringJacobson_eq_maximalIdeal S).ge)).elim
 
 /-- A generating family of the arc kernel contains a generator at the generic
 point, where the kernel ideal is principal. -/
@@ -338,7 +338,7 @@ private theorem exists_power_relation_from_generic_generator
     ∃ (n : ℕ) (a : A), x₁ ^ n * xᵢ - a * x₂ ∈ p ^ 2 := by
   obtain ⟨s, a, hs⟩ := exists_denominator_relation_of_localized_generator p xᵢ x₂ hxi hgen
   obtain ⟨n, u, hden⟩ :=
-    denominator_eq_unit_mul_uniformizer_power_mod_kernel f hf p hp x₁ (s : A) s.2 hπ
+    denominator_eq_unit_mul_uniformizer_power_mod_kernel f hf p hp x₁ (s : A) s.property hπ
   have hrel : (s : A) * xᵢ - a * x₂ ∈ p ^ 2 := by
     rw [hs]
     simp

@@ -268,9 +268,6 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_appTop_homOfLE_add_eq (X : Scheme
 
 section MayerVietoris
 
--- See `StacksFrontier.AlgebraicGeometry.EtaleCohomology.HStructureSheaf.AffineAcyclic`.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 -- `Stacks.MayerVietoris.CanonicalMapOfComplexes.derivedCSquareData`, through which Stacks 0EVY is
 -- stated, is built over the standard model of the derived category.
 attribute [local instance] HasDerivedCategory.standard

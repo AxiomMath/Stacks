@@ -458,7 +458,7 @@ abbrev ringHomSquareComparison (f : R →+* A) (g : R →+* R') (h : A →+* A')
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} h).comparison
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} g).isLeftDerived
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-      h).isLeftDerived).2.1
+      h).isLeftDerived).2.val
 
 /-- The adjunction of Stacks 0GMT for the chosen model of derived extension of scalars. -/
 abbrev totalDerivedExtensionScalarsAdjunction (f : A →+* P) :

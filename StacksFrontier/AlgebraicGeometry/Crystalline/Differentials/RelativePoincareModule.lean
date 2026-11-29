@@ -52,6 +52,13 @@ becomes `1_M ⊗ ψ` (`Crystalline.DividedPowerPolynomial.polyTermEquiv_polyComp
 * [Stacks Project, Tag 07PY](https://stacks.math.columbia.edu/tag/07PY)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory

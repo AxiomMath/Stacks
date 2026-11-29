@@ -268,16 +268,17 @@ theorem quasiFiniteAt_prod_top (q : Ideal R) [q.IsPrime] [Algebra.QuasiFiniteAt 
     · intro s
       rw [hmap]
       exact IsLocalization.map_units (M := q.primeCompl) _
-        ⟨(s : R × S).1, (hcompl (s : R × S)).mp s.2⟩
+        ⟨(s : R × S).1, (hcompl (s : R × S)).mp s.property⟩
     · intro z
       obtain ⟨⟨x, s⟩, hs⟩ := IsLocalization.surj (M := q.primeCompl) z
-      refine ⟨⟨(x, 0), ⟨((s : R), (1 : S)), (hcompl ((s : R), (1 : S))).mpr s.2⟩⟩, ?_⟩
+      refine ⟨⟨(x, 0), ⟨((s : R), (1 : S)), (hcompl ((s : R), (1 : S))).mpr s.property⟩⟩, ?_⟩
       rw [hmap, hmap]
       exact hs
     · intro x y h
       rw [hmap, hmap] at h
       obtain ⟨c, hc⟩ := (IsLocalization.eq_iff_exists q.primeCompl _).mp h
-      exact ⟨⟨((c : R), (0 : S)), (hcompl ((c : R), (0 : S))).mpr c.2⟩, Prod.ext hc (by simp)⟩
+      exact ⟨⟨((c : R), (0 : S)), (hcompl ((c : R), (0 : S))).mpr c.property⟩,
+          Prod.ext hc (by simp)⟩
   let : IsScalarTower A (R × S) (Localization.AtPrime q) :=
     IsScalarTower.of_algebraMap_eq fun a => by
       rw [hmap]
@@ -773,7 +774,7 @@ theorem completeOrthogonalIdempotents_comp_of_eq_zero
     (h : ∀ i, i ∉ Set.range f → e i = 0) :
     CompleteOrthogonalIdempotents (e ∘ f) := by
   classical
-  refine ⟨he.1.embedding f, ?_⟩
+  refine ⟨he.toOrthogonalIdempotents.embedding f, ?_⟩
   have h₁ : ∑ i ∈ Finset.univ.image f, e i = ∑ i : I, e i :=
     Finset.sum_subset (Finset.subset_univ _)
       fun i _ hi => h i (by simpa [Finset.mem_image, Set.mem_range] using hi)
@@ -803,8 +804,8 @@ theorem exists_notMem_forall_dvd_completeOrthogonalIdempotents_comp
       (fun j : J => algebraMap R (Localization.Away (algebraMap A R a')) (e (f j))) := by
   classical
   obtain ⟨a, hap, ha⟩ := exists_notMem_forall_dvd_forall_mul_algebraMap_eq_zero p
-    (ι := {i : Fin n // i ∉ Set.range f}) (fun i => e i.1) (fun i => he.idem i.1)
-    (fun i => hout i.1 i.2)
+    (ι := {i : Fin n // i ∉ Set.range f}) (fun i => e i.val) (fun i => he.idem i.val)
+    (fun i => hout i.val i.property)
   refine ⟨a, hap, fun a' hdvd => ?_⟩
   exact completeOrthogonalIdempotents_comp_of_eq_zero
     (he.map (algebraMap R (Localization.Away (algebraMap A R a')))) f
@@ -873,7 +874,7 @@ theorem exists_notMem_forall_dvd_completeOrthogonalIdempotents_liesOver
       ¬ Algebra.QuasiFiniteAt A' q) :
     ∃ a ∉ p', ∀ a' : A', a ∣ a' → CompleteOrthogonalIdempotents
       (fun l : {i : Fin n // ∃ q : Ideal P, ∃ _ : q.IsPrime, q.LiesOver p' ∧ b i.castSucc ∉ q} =>
-        algebraMap P (Localization.Away (algebraMap A' P a')) (b l.1.castSucc)) := by
+        algebraMap P (Localization.Away (algebraMap A' P a')) (b l.val.castSucc)) := by
   refine exists_notMem_forall_dvd_completeOrthogonalIdempotents_comp p' hb
     ((Function.Embedding.subtype _).trans Fin.castSuccEmb) ?_
   intro i
@@ -899,7 +900,7 @@ theorem exists_notMem_completeOrthogonalIdempotents_liesOver
       ¬ Algebra.QuasiFiniteAt A' q) :
     ∃ a ∉ p', CompleteOrthogonalIdempotents
       (fun l : {i : Fin n // ∃ q : Ideal P, ∃ _ : q.IsPrime, q.LiesOver p' ∧ b i.castSucc ∉ q} =>
-        algebraMap P (Localization.Away (algebraMap A' P a)) (b l.1.castSucc)) :=
+        algebraMap P (Localization.Away (algebraMap A' P a)) (b l.val.castSucc)) :=
   let ⟨a, hap, ha⟩ :=
     exists_notMem_forall_dvd_completeOrthogonalIdempotents_liesOver p' hb hlast
   ⟨a, hap, ha a dvd_rfl⟩
@@ -926,7 +927,7 @@ theorem exists_liesOver_notMem_castSucc
     (t : Ideal P) [t.IsPrime] [t.LiesOver p'] :
     ∃ (s : Ideal E) (_ : s.IsPrime), s.LiesOver t ∧ ∃ i : Fin n, c i.castSucc ∉ s := by
   obtain ⟨s, hs⟩ := hsurj ⟨t, ‹t.IsPrime›⟩
-  have hsp : s.asIdeal.IsPrime := s.2
+  have hsp : s.asIdeal.IsPrime := s.isPrime
   have hover : s.asIdeal.LiesOver t :=
     ⟨show t = Ideal.comap (algebraMap P E) s.asIdeal from (congrArg PrimeSpectrum.asIdeal hs).symm⟩
   have : Algebra.QuasiFinite A' E := Algebra.QuasiFinite.trans A' P E
@@ -965,8 +966,10 @@ theorem exists_notMem_forall_dvd_algebraMap_eq_one
       algebraMap D (Localization.Away (algebraMap A' D a')) (b l₀) = 1 := by
   classical
   obtain ⟨a, hap, ha⟩ := exists_notMem_forall_dvd_forall_mul_algebraMap_eq_zero p'
-    (ι := {l : L // l ≠ l₀}) (fun l => b l.1) (fun l => hb.idem l.1)
-    (fun l q hq hqo => forall_ne_mem_of_forall_eq p' hb.1 huniq s hl₀ l.1 l.2 q hq hqo)
+    (ι := {l : L // l ≠ l₀}) (fun l => b l.val) (fun l => hb.idem l.val)
+    (fun l q hq hqo =>
+        forall_ne_mem_of_forall_eq p' hb.toOrthogonalIdempotents huniq s hl₀ l.val l.property
+        q hq hqo)
   refine ⟨a, hap, fun a' hdvd => ?_⟩
   have hzero : ∀ l : L, l ≠ l₀ →
       algebraMap D (Localization.Away (algebraMap A' D a')) (b l) = 0 := fun l hl =>

@@ -189,10 +189,10 @@ private lemma exists_section_of_le {X : Scheme.{u}} {F : X.Modules} {A C : Subob
 lemma iSup_finiteTypeQuasicoherentSubobject_eq_top
     {X : Scheme.{u}} (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent] :
-    (⨆ G : FiniteTypeQuasicoherentSubobject F, G.1) = ⊤ := by
+    (⨆ G : FiniteTypeQuasicoherentSubobject F, G.obj) = ⊤ := by
   classical
   let J := FiniteTypeQuasicoherentSubobject F
-  let S : Subobject F := ⨆ G : J, G.1
+  let S : Subobject F := ⨆ G : J, G.obj
   let q : (S : X.Modules) ⟶ F := S.arrow
   let T := SheafOfModules.toSheaf X.ringCatSheaf
   let qSheaf := T.map q
@@ -206,7 +206,7 @@ lemma iSup_finiteTypeQuasicoherentSubobject_eq_top
     obtain ⟨G, hGqc, hGft, tG, htG⟩ :=
       exists_finiteTypeQuasicoherentSubobject_section F W hW.isCompact sW
     let GJ : J := ⟨G, hGqc, hGft⟩
-    obtain ⟨v, hv⟩ := exists_section_of_le (le_iSup (fun G : J => G.1) GJ) W tG
+    obtain ⟨v, hv⟩ := exists_section_of_le (le_iSup (fun G : J => G.obj) GJ) W tG
     exact ⟨W, hWle, ⟨v, hv.trans htG⟩, hxW⟩
   have : Epi q := T.epi_of_epi_map hqSheaf
   have : IsIso q := isIso_of_mono_of_epi q
@@ -244,15 +244,15 @@ noncomputable def isColimit_finiteTypeQuasicoherentSubobjectCocone
       change Subobject.underlying.map f.hom ≫ H.obj.arrow = G.obj.arrow
       exact Subobject.underlying_arrow f.hom
   }
-  have hsup : (⨆ G : J, G.1) = ⊤ := iSup_finiteTypeQuasicoherentSubobject_eq_top F
-  have hsupSmall : (⨆ G : SmallModel.{u} J, (eJ.inverse.obj G).1) = ⊤ := by
+  have hsup : (⨆ G : J, G.obj) = ⊤ := iSup_finiteTypeQuasicoherentSubobject_eq_top F
+  have hsupSmall : (⨆ G : SmallModel.{u} J, (eJ.inverse.obj G).obj) = ⊤ := by
     apply top_unique
     rw [← hsup]
     refine iSup_le fun G => ?_
-    have hG : G.1 = (eJ.inverse.obj (eJ.functor.obj G)).1 :=
+    have hG : G.obj = (eJ.inverse.obj (eJ.functor.obj G)).obj :=
       Subobject.skeletal F ⟨P.ι.mapIso (eJ.unitIso.app G)⟩
     rw [hG]
-    exact le_iSup (fun G : SmallModel.{u} J => (eJ.inverse.obj G).1) _
+    exact le_iSup (fun G : SmallModel.{u} J => (eJ.inverse.obj G).obj) _
   have htopSmall : Subobject.mk (𝟙 F) =
       ⨆ G : SmallModel.{u} J, Subobject.mk (Dsmall.obj G).obj.hom := by
     rw [← Subobject.top_eq_id]
@@ -279,7 +279,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_sup {X : Scheme.{u}} {F : X.Modu
   let P := finiteTypeQuasicoherentSubobjectProperty F
   let a : FiniteTypeQuasicoherentSubobject F := ⟨A, hAqc, hAft⟩
   let b : FiniteTypeQuasicoherentSubobject F := ⟨B, hBqc, hBft⟩
-  exact ⟨(IsFiltered.max a b).1, (IsFiltered.max a b).2.1, (IsFiltered.max a b).2.2,
+  exact ⟨(IsFiltered.max a b).obj, (IsFiltered.max a b).property.1, (IsFiltered.max a b).property.2,
     leOfHom (P.ι.map (IsFiltered.leftToMax a b)), leOfHom (P.ι.map (IsFiltered.rightToMax a b))⟩
 
 /-- **Finitely many sections over quasi-compact opens come from a single quasi-coherent submodule
@@ -302,7 +302,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_finset_sections {X : Scheme.{u}}
   induction t using Finset.induction_on with
   | empty =>
       obtain ⟨z⟩ := IsFiltered.nonempty (C := FiniteTypeQuasicoherentSubobject F)
-      exact ⟨z.1, z.2.1, z.2.2, by simp⟩
+      exact ⟨z.obj, z.property.1, z.property.2, by simp⟩
   | @insert j t _ ih =>
       obtain ⟨G, hGqc, hGft, hG⟩ := ih
       obtain ⟨H, hHqc, hHft, v, hv⟩ :=

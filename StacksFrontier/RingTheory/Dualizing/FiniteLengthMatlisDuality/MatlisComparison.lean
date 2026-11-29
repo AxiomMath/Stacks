@@ -59,7 +59,7 @@ private lemma finiteLength_factors_through_maximalIdeal_power
   let hT : Module.IsTorsionBySet A M
       ((IsLocalRing.maximalIdeal A ^ (n + 1) : Ideal A) : Set A) := by
     intro x a
-    exact Module.mem_annihilator.mp (hI a.2) x
+    exact Module.mem_annihilator.mp (hI a.property) x
   refine ⟨n, hT, ?_⟩
   let := hT.module
   exact finiteLength_over_artinian_quotient A _ M hM hI
@@ -309,7 +309,7 @@ private lemma matlisDual_isTorsionBySet
   have hI : I ≤ Module.annihilator A M := fun r hr =>
     Module.mem_annihilator.mpr fun x => hM (x := x) (a := ⟨r, hr⟩)
   exact Module.mem_annihilator.mp
-    ((hI.trans (annihilator_le_linearMap_annihilator A M E)) a.2) f
+    ((hI.trans (annihilator_le_linearMap_annihilator A M E)) a.property) f
 
 private def matlisDualQuotientLinearEquivOverQuotient
     (A : Type u) [CommRing A] (I : Ideal A)

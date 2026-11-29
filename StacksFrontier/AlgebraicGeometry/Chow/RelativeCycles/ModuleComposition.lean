@@ -261,8 +261,8 @@ theorem cycleAssociatedToCoherentSheaf_eq_of_source_iso (C : ChowSituation.{u})
     (hMk : schemeDeltaDimension C ((reducedSupport M).subschemeι ≫ sA) ≤ (k : EInt))
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sB) ≤ (k : EInt))
     (h : M ≅ (Scheme.Modules.pullback e.hom).obj F) (x : A) :
-    (cycleAssociatedToCoherentSheaf C sA M k hMk).1 x =
-      (cycleAssociatedToCoherentSheaf C sB F k hFk).1 (e.hom x) := by
+    (cycleAssociatedToCoherentSheaf C sA M k hMk).val x =
+      (cycleAssociatedToCoherentSheaf C sB F k hFk).val (e.hom x) := by
   classical
   have : F.IsFiniteType := isFiniteType_of_isCoherent F
   rw [cycleAssociatedToCoherentSheaf_apply, cycleAssociatedToCoherentSheaf_apply,
@@ -463,13 +463,13 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
     (fibreTensorPullbackIso f g s F G).symm ((compFiberIso f g s).inv x)
   rw [hhom] at hsource
   calc (compFamily f g r e (familyAssociatedToModule f F r hF)
-        (familyAssociatedToModule g G e hG) s).1 x
+        (familyAssociatedToModule g G e hG) s).val x
       = (cap (fieldChowSituation (S.residueField s)) (g.fiberToSpecResidueField s)
             (pullback.snd f (g.fiberι s))
             (baseChangeFamilyOfResidueIso f (g.fiberι s)
               (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) r
               (familyAssociatedToModule f F r hF))
-            (familyAssociatedToModule g G e hG s)).1 ((compFiberIso f g s).inv x) := rfl
+            (familyAssociatedToModule g G e hG s)).val ((compFiberIso f g s).inv x) := rfl
     _ = (cycleAssociatedToCoherentSheaf (fieldChowSituation (S.residueField s))
             (pullback.snd f (g.fiberι s) ≫ g.fiberToSpecResidueField s)
             (tensorPullback (pullback.snd f (g.fiberι s))
@@ -479,7 +479,7 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
               (g.fiberToSpecResidueField s) (pullback.snd f (g.fiberι s)) r (e : ℤ) _
               (supportDimension_le_of_baseChange f (g.fiberι s)
                 (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF) _
-              (fiberModule_schemeDeltaDimension_le g G e hG s))).1
+              (fiberModule_schemeDeltaDimension_le g G e hG s))).val
           ((compFiberIso f g s).inv x) := by
           rw [familyAssociatedToModule_baseChange f (g.fiberι s)
               (fun t => isIso_residueFieldMap_of_isPreimmersion (g.fiberι s) t) F r hF,
@@ -487,7 +487,7 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
           exact congrArg
             (fun z : CycleGroup (fieldChowSituation (S.residueField s))
                 (pullback.snd f (g.fiberι s) ≫ g.fiberToSpecResidueField s)
-                ((r : ℤ) + (e : ℤ)) => z.1 ((compFiberIso f g s).inv x))
+                ((r : ℤ) + (e : ℤ)) => z.val ((compFiberIso f g s).inv x))
             (cap_familyAssociatedToModule (fieldChowSituation (S.residueField s))
               (g.fiberToSpecResidueField s) (pullback.snd f (g.fiberι s)) r (e : ℤ)
               ((Scheme.Modules.pullback (pullback.fst f (g.fiberι s))).obj F)
@@ -497,7 +497,7 @@ theorem compFamily_familyAssociatedToModule {X Y S : Scheme.{u}} (f : X ⟶ Y)
               ((Scheme.Modules.pullback (g.fiberι s)).obj G)
               (fiberModule_schemeDeltaDimension_le g G e hG s))
     _ = (familyAssociatedToModule (f ≫ g) (tensorPullback f F G) (r + e)
-          (fibreDim_tensorPullback_le f g r e F hF G hG) s).1 x := hsource
+          (fibreDim_tensorPullback_le f g r e F hF G hG) s).val x := hsource
 
 end Stacks.Chow
 

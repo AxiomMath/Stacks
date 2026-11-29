@@ -97,7 +97,7 @@ private lemma exists_fg_submodule_baseChange
       z ∈ Submodule.span S (ι '' (K : Set P)) := hspan ▸ (ht ▸ Submodule.subset_span hz)
   choose V hVsub hVspan using fun z :
       {z : TensorProduct R S P // z ∈ (t : Set (TensorProduct R S P))} =>
-    Submodule.mem_span_finite_of_mem_span (hmem z.1 z.2)
+    Submodule.mem_span_finite_of_mem_span (hmem z.val z.property)
   let Vtot : Finset (TensorProduct R S P) := t.attach.biUnion V
   have hVtot : (Vtot : Set (TensorProduct R S P)) ⊆ ι '' (K : Set P) := by
     intro z hz

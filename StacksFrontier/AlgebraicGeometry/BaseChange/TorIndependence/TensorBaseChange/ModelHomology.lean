@@ -357,7 +357,7 @@ theorem squareDerivedComparison_app_Q (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R R')).comparison
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).comparison
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R R')).isLeftDerived
-    (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).isLeftDerived).2.2.2 M
+    (totalDerivedExtensionScalars.{u, u, u} (algebraMap A A')).isLeftDerived).2.property.2 M
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
     mapHomologicalComplexCompIso_refl_hom_app, CategoryTheory.Functor.map_id,

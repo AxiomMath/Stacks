@@ -167,7 +167,7 @@ public noncomputable def sourceNormalizedArrow {S : Scheme.{u}} (G : GroupoidSch
     (k : Type u) [Field k] (hU : G.objects.left = Spec (.of k))
     (r : G.arrows.left) [IsIso (G.source.left.residueFieldMap r)] :
     G.objects ⟶ G.arrows :=
-  (sourceNormalizedArrowData G k hU r).1
+  (sourceNormalizedArrowData G k hU r).val
 
 /-- The source-normalized family of arrows at `r` is a section of the source map. -/
 @[reassoc]
@@ -175,14 +175,14 @@ public lemma sourceNormalizedArrow_source {S : Scheme.{u}} (G : GroupoidScheme S
     (k : Type u) [Field k] (hU : G.objects.left = Spec (.of k))
     (r : G.arrows.left) [IsIso (G.source.left.residueFieldMap r)] :
     sourceNormalizedArrow G k hU r ≫ G.source = 𝟙 G.objects :=
-  (sourceNormalizedArrowData G k hU r).2.1
+  (sourceNormalizedArrowData G k hU r).property.1
 
 /-- The source-normalized family of arrows at `r` sends the source of `r` to `r`. -/
 public lemma sourceNormalizedArrow_apply {S : Scheme.{u}} (G : GroupoidScheme S)
     (k : Type u) [Field k] (hU : G.objects.left = Spec (.of k))
     (r : G.arrows.left) [IsIso (G.source.left.residueFieldMap r)] :
     (sourceNormalizedArrow G k hU r).left (G.source.left r) = r :=
-  (sourceNormalizedArrowData G k hU r).2.2
+  (sourceNormalizedArrowData G k hU r).property.2
 
 /-- An endomorphism of the spectrum of a field which induces an isomorphism on the residue
 field at the unique point is an isomorphism. -/

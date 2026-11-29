@@ -760,8 +760,8 @@ theorem canonicalLiftAlgHom_eq_aeval :
 
 /-- The value of a relation at the lifts lies in `I = Ker(A' → A)`. -/
 theorem canonicalLiftAlgHom_mem_ker (f : P.toExtension.ker) :
-    canonicalLiftAlgHom Λ R A A' P hq f.1 ∈ RingHom.ker (algebraMap A' A) := by
-  rw [RingHom.mem_ker, algebraMap_canonicalLiftAlgHom, RingHom.mem_ker.1 f.2, map_zero]
+    canonicalLiftAlgHom Λ R A A' P hq f.val ∈ RingHom.ker (algebraMap A' A) := by
+  rw [RingHom.mem_ker, algebraMap_canonicalLiftAlgHom, RingHom.mem_ker.1 f.property, map_zero]
 
 /-- **The functional computing the composite is evaluation of relations at the lifts.** On
 `1 ⊗ (class of f)` it is `f(a'_1, …, a'_n)`, the value of `f ∈ J` at the lifts. -/
@@ -769,7 +769,7 @@ theorem compositeObsFunctional_one_tmul_mk (f : P.toExtension.ker) :
     letI := Stacks.Smooth.kerModule hq hsq
     compositeObsFunctional Λ R A A' P hq hsq
         (1 ⊗ₜ[R] Algebra.Extension.Cotangent.mk f) =
-      ⟨canonicalLiftAlgHom Λ R A A' P hq f.1,
+      ⟨canonicalLiftAlgHom Λ R A A' P hq f.val,
         canonicalLiftAlgHom_mem_ker Λ R A A' P hq f⟩ := by
   let := Stacks.Smooth.kerModule hq hsq
   have hmk : nlBaseChangeCotangent Λ R A P (1 ⊗ₜ[R] Algebra.Extension.Cotangent.mk f) =
@@ -787,7 +787,7 @@ theorem compositeObsFunctional_one_tmul_mk (f : P.toExtension.ker) :
         (Algebra.Extension.Cotangent.map (toSelfHom Λ R A P)
           (Algebra.Extension.Cotangent.mk f))) =
     Algebra.Extension.Cotangent.mk
-      (⟨canonicalLiftAlgHom Λ R A A' P hq f.1,
+      (⟨canonicalLiftAlgHom Λ R A A' P hq f.val,
         canonicalLiftAlgHom_mem_ker Λ R A A' P hq f⟩ : RingHom.ker (algebraMap A' A))
   rw [Algebra.Extension.Cotangent.map_mk, Algebra.Extension.Cotangent.map_mk,
     Algebra.Extension.Cotangent.map_mk]
@@ -800,9 +800,9 @@ of Stacks 07YI. -/
 theorem coe_compositeObsFunctional_one_tmul_mk (f : P.toExtension.ker) :
     letI := Stacks.Smooth.kerModule hq hsq
     ((compositeObsFunctional Λ R A A' P hq hsq
-          (1 ⊗ₜ[R] Algebra.Extension.Cotangent.mk f)).1 : A') =
+          (1 ⊗ₜ[R] Algebra.Extension.Cotangent.mk f)).val : A') =
       (MvPolynomial.aeval (canonicalLift Λ R A A' P hq) :
-        P.toExtension.Ring →ₐ[Λ] A') f.1 := by
+        P.toExtension.Ring →ₐ[Λ] A') f.val := by
   let := Stacks.Smooth.kerModule hq hsq
   rw [compositeObsFunctional_one_tmul_mk, ← canonicalLiftAlgHom_eq_aeval]
   rfl

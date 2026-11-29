@@ -309,7 +309,6 @@ theorem exists_rank_eq_and_over_iso_free [IsIntegral X] (F : X.Modules) [F.IsQua
       Fintype.linearIndependent_iff.mp b.linearIndependent _ hsum i
     have : a i = 0 := germ_injective_of_isIntegral X η hηV (hai.trans (map_zero _).symm)
     rw [this]
-    rfl
   refine Stacks.SheafOfModules.nonempty_over_iso_free_of_inj_of_surj F t
     (fun V f a a' haa ↦ ?_) (fun V f t' y hy ↦ ?_)
   · refine sub_eq_zero.mp (hzero f (a - a') ?_)

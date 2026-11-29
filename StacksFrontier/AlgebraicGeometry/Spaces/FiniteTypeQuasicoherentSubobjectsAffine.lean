@@ -37,6 +37,15 @@ an isomorphism.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -134,8 +143,6 @@ theorem isoChartSectionHom_app_one (n : H.val.obj (op (invIsoChart B S hS e)))
   rw [h'] at h
   exact h.symm
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis (image, `Epi`) for sheaves of modules on the small étale site
 /-- The image of a morphism out of the structure sheaf is a finite type quasi-coherent
 subobject. -/
 theorem imageSubobject_unit_mem [H.IsQuasicoherentOnSite]
@@ -199,11 +206,11 @@ theorem nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_isAffineSpa
     obtain ⟨O, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
     refine (Presheaf.imageSieve _ s).downward_closed ?_ a
     have hW'aff := isAffine_chartScheme_openChart B S hS V W O.down
-    let f := toIsoChart B S hS e (openChart B S hS V W O.down.1)
+    let f := toIsoChart B S hS e (openChart B S hS V W O.down.val)
     have hsurj := (hcart _ _ (isAffine_isoChart B S hS e hT₀) hW'aff f).2
-    obtain ⟨x, hx⟩ := hsurj (H.val.map (openChartInclusion B S hS V W O.down.1).op s)
+    obtain ⟨x, hx⟩ := hsurj (H.val.map (openChartInclusion B S hS V W O.down.val).op s)
     have key : ∀ y, sectionsBaseChange H f y ∈
-        LinearMap.range (T.arrow.val.app (op (openChart B S hS V W O.down.1))).hom := by
+        LinearMap.range (T.arrow.val.app (op (openChart B S hS V W O.down.val))).hom := by
       intro y
       induction y using TensorProduct.inductionOn with
       | tmul b n =>

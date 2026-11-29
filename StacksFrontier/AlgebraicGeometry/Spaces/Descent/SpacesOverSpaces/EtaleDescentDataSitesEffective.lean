@@ -45,8 +45,6 @@ namespace AlgebraicGeometry.Space.Descent
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits in this presheaf category exceeds the default synthesis budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_EtaleDescentDataSitesEffective :
@@ -57,8 +55,6 @@ local instance (priority := high) hasPullback_presheaf_EtaleDescentDataSitesEffe
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits in this presheaf category exceeds the default synthesis budget
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasLimitsOfShape_discrete_presheaf_EtaleDescentDataSitesEffective (J : Type) :
@@ -550,7 +546,7 @@ theorem exists_isEtale_nonempty_iso_of_toDescentData_iso (W : SpacesEtale B S hS
         ((SpacesEtale.topology B S hS Y).yoneda.obj W) ≅
       ((spacesEtaleYonedaStrongTrans B S hS).descentDataFunctor (fun _ : Unit ↦ f)).obj
         (D.toSpacesEtaleDescentData hD).uliftObj.{u + 2}) :
-    ∃ V : AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.1,
+    ∃ V : AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.obj,
       IsEtale B S hS V.obj.hom ∧
         Nonempty ((canonicalDescentFunctor.{u, 0} f.hom Y.property X.property).obj V ≅ D) := by
   let τ := spacesEtaleYonedaStrongTrans B S hS

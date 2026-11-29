@@ -182,9 +182,9 @@ public lemma moduleExtension_range_weightSpace_large (A : Type u) (B : Type v)
   induction w using TensorProduct.inductionOn with
   | tmul x m =>
       change (LaurentPolynomial.T (d : ℤ) : LaurentPolynomial B) •
-          (constantLaurentMapLarge A B x.1 ⊗ₜ[A] m) =
-        gradedLaurentMapLarge A B 𝒜 x.1 ⊗ₜ[A] m
-      rw [hg x.1 x.2, TensorProduct.smul_tmul', mul_comm, smul_eq_mul]
+          (constantLaurentMapLarge A B x.val ⊗ₜ[A] m) =
+        gradedLaurentMapLarge A B 𝒜 x.val ⊗ₜ[A] m
+      rw [hg x.val x.property, TensorProduct.smul_tmul', mul_comm, smul_eq_mul]
       rfl
   | add w w' hw hw' =>
       simp only [map_add, smul_add]

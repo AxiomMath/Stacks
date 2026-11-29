@@ -97,19 +97,19 @@ in which a constructible set stable under generalization is open. -/
 theorem isOpen_of_isLocallyConstructible_of_stableUnderGeneralization
     {T : Scheme.{u}} {E : Set T} (hE : Topology.IsLocallyConstructible E)
     (hgen : StableUnderGeneralization E) : IsOpen E := by
-  have hcover : TopologicalSpace.IsOpenCover (fun U : T.affineOpens ↦ U.1) :=
+  have hcover : TopologicalSpace.IsOpenCover (fun U : T.affineOpens ↦ U.val) :=
     iSup_affineOpens_eq_top T
   apply hcover.isOpen_iff_coe_preimage.mpr
   intro U
-  let : PrespectralSpace (U.1 : Set T) :=
-    U.1.2.isOpenEmbedding_subtypeVal.prespectralSpace
-  let : QuasiSober (U.1 : Set T) := U.1.2.isOpenEmbedding_subtypeVal.quasiSober
-  let : CompactSpace (U.1 : Set T) := isCompact_iff_compactSpace.mp U.2.isCompact
-  let : QuasiSeparatedSpace (U.1 : Set T) := @quasiSeparatedSpace_of_isAffine _ U.2
-  let : SpectralSpace (U.1 : Set T) := ⟨⟩
+  let : PrespectralSpace (U.val : Set T) :=
+    U.val.is_open'.isOpenEmbedding_subtypeVal.prespectralSpace
+  let : QuasiSober (U.val : Set T) := U.val.is_open'.isOpenEmbedding_subtypeVal.quasiSober
+  let : CompactSpace (U.val : Set T) := isCompact_iff_compactSpace.mp U.property.isCompact
+  let : QuasiSeparatedSpace (U.val : Set T) := @quasiSeparatedSpace_of_isAffine _ U.property
+  let : SpectralSpace (U.val : Set T) := ⟨⟩
   have hcon := (AlgebraicGeometry.isLocallyConstructible_iff_forall_affineOpens E).mp hE U
   exact hcon.isOpen_of_stableUnderGeneralization
-    (hgen.preimage U.1.2.isOpenEmbedding_subtypeVal.continuous)
+    (hgen.preimage U.val.is_open'.isOpenEmbedding_subtypeVal.continuous)
 
 namespace Space
 
@@ -229,7 +229,7 @@ theorem stableUnderGeneralization_preimage_geometricallyReducedFibreLocus
   rw [geometricallyReduced_iff_forall_isGeometricallyReducedAt]
   intro z
   set a' := g.fiberι v' z with ha'
-  have hga' : g a' = v' := (g.fiberHomeo v' z).2
+  have hga' : g a' = v' := (g.fiberHomeo v' z).property
   set x' := pointsMap B S hS (yoneda.obj A) i (eA.symm a') with hx'
   -- `x'` specializes to a point over `v`
   obtain ⟨p, hpcl, hpv⟩ : ∃ p ∈ closure {x'}, eU (pointsMap B S hS _ f' p) = v := by

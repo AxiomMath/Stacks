@@ -420,11 +420,12 @@ private theorem mono_fSharp_of_etale_surjective
   rw [mono_fSharp_iff_injective_structureMapApp B S hS f]
   intro V
   rw [injective_structureMapApp_iff B S hS f he.rep V]
-  have hEt : Etale ((BigFppfOver.toScheme B S hS).map (he.rep.snd V.1.hom)) :=
-    he.property_snd V.1.hom
-  have hSur : Surjective ((BigFppfOver.toScheme B S hS).map (he.rep.snd V.1.hom)) :=
-    hs.property V.1.hom (he.rep.fst V.1.hom) (he.rep.snd V.1.hom) (he.rep.isPullback V.1.hom)
-  have : Mono (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (he.rep.snd V.1.hom)).op) :=
+  have hEt : Etale ((BigFppfOver.toScheme B S hS).map (he.rep.snd V.obj.hom)) :=
+    he.property_snd V.obj.hom
+  have hSur : Surjective ((BigFppfOver.toScheme B S hS).map (he.rep.snd V.obj.hom)) :=
+    hs.property V.obj.hom (he.rep.fst V.obj.hom) (he.rep.snd V.obj.hom) (he.rep.isPullback
+        V.obj.hom)
+  have : Mono (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (he.rep.snd V.obj.hom)).op) :=
     mono_globalSections_of_flat_surjective _
   exact (ConcreteCategory.mono_iff_injective_of_preservesPullback _).mp this
 
@@ -444,19 +445,19 @@ private theorem mono_globalSections_of_mono_fSharp
   have hinj := (mono_fSharp_iff_injective_structureMapApp B S hS f).mp h V₀
   rw [injective_structureMapApp_iff B S hS f hf V₀] at hinj
   let W := (smallBaseChange B S hS f hf).obj V₀
-  let u : W.1.left ⟶ U := yoneda.preimage W.1.hom
-  have hpre : yoneda.map u = W.1.hom := yoneda.map_preimage _
+  let u : W.obj.left ⟶ U := yoneda.preimage W.obj.hom
+  have hpre : yoneda.map u = W.obj.hom := yoneda.map_preimage _
   have hcomm := chartBaseChangeMap_comm B S hS f W V₀
     (smallBaseChangeComparisonIso B S hS f hf V₀).hom
   rw [chartBaseChangeMap_chartBaseChangeArrow B S hS f hf V₀] at hcomm
-  have hu : u ≫ g = hf.snd V₀.1.hom := by
+  have hu : u ≫ g = hf.snd V₀.obj.hom := by
     apply yoneda.map_injective
     refine (yoneda.map_comp u g).trans ?_
-    refine Eq.trans ?_ (Category.comp_id (yoneda.map (hf.snd V₀.1.hom)))
+    refine Eq.trans ?_ (Category.comp_id (yoneda.map (hf.snd V₀.obj.hom)))
     refine Eq.trans ?_ hcomm
     exact congrArg (fun t => t ≫ yoneda.map g) hpre
   have hmono : Mono (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (u ≫ g)).op) := by
-    have h0 : ∀ k : W.1.left ⟶ V, k = hf.snd V₀.1.hom →
+    have h0 : ∀ k : W.obj.left ⟶ V, k = hf.snd V₀.obj.hom →
         Mono (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op) := by
       rintro k rfl
       exact (ConcreteCategory.mono_iff_injective_of_preservesPullback _).mpr hinj

@@ -112,7 +112,7 @@ identification — has the transported comparison as its oplax tensorator
 (`delta_pullbackComplex`), and the coherence for it is again a clause of
 `CategoryTheory.Functor.OplaxMonoidal`.  No naturality square of the comparison is chased.
 
-**Universes.**  Both statements are at `AlgebraicGeometry.RingedTopos.{u, u, u}`.  That is the
+**Universes.**  Both statements are at `AlgebraicGeometry.RingedSite.{u, u, u}`.  That is the
 layer `Stacks.Sheaves.DerivedPullback.pullbackToposTensorTotalIso` lives at, and it is also what
 the monoidal structures force: `SheafOfModules.monoidalClosedSheafTensor`, which the total tensor
 product of complexes needs in order to exist, is stated for a sheaf of rings in the universe
@@ -215,7 +215,7 @@ end Reseat
 `Stacks.SheafOfModules.coefficientSheafification`. It is made a local instance of high priority
 so that the declarations below find it rather than the section variable
 `[HasSheafify X.J AddCommGrpCat.{u}]`, and so do not depend on that variable. -/
-private abbrev hasWeakSheafifyAddCommGrpCatAssociator (X : RingedTopos.{u, u, u}) :
+private abbrev hasWeakSheafifyAddCommGrpCatAssociator (X : RingedSite.{u, u, u}) :
     HasWeakSheafify X.J AddCommGrpCat.{u} :=
   inferInstance
 
@@ -231,7 +231,7 @@ attribute [-instance] instHasWeakSheafifyOfHasSheafify
 
 section Seating
 
-variable (Z : RingedTopos.{u, u, u})
+variable (Z : RingedSite.{u, u, u})
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -324,7 +324,7 @@ section ToposHom
 attribute [local instance] monoidalModules symmetricModules
   monoidalPreadditiveModules monoidalClosedModules hasTensorModules monoidalComplexes
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -529,7 +529,7 @@ attribute [local instance] monoidalModules symmetricModules
 
 open Stacks.Sheaves.DerivedPullback.KFlatPullback
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

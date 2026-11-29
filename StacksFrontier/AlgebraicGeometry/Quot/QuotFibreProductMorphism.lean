@@ -29,14 +29,15 @@ epimorphisms.  This is the injectivity of the classifying map in the proof of St
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
@@ -66,7 +67,7 @@ variable (D : QuotSituation B S hS)
 quotient.** -/
 theorem kernelSubobject_pullMapOf_quotientProjection {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T))
-    {M' : Modules.{u, u} B S hS (D.space T').1 (D.space T').2}
+    {M' : Modules.{u, u} B S hS (D.space T').obj (D.space T').property}
     (α : (modulePullback B S hS (D.relativeMap h)).obj (D.quotientModule T K) ⟶ M')
     (hα : IsIso α) :
     kernelSubobject (D.pullMapOf h α (D.quotientProjection T K)) = D.quotientPullback h K := by
@@ -76,8 +77,8 @@ theorem kernelSubobject_pullMapOf_quotientProjection {T' T : SchemesOver D.Y} (h
 
 /-- **The kernel of the pullback of a surjection is the pullback of its kernel.** -/
 theorem kernelSubobject_pullMapOf_of_epi {T' T : SchemesOver D.Y} (h : T' ⟶ T)
-    {M : Modules.{u, u} B S hS (D.space T).1 (D.space T).2}
-    {M' : Modules.{u, u} B S hS (D.space T').1 (D.space T').2}
+    {M : Modules.{u, u} B S hS (D.space T).obj (D.space T).property}
+    {M' : Modules.{u, u} B S hS (D.space T').obj (D.space T').property}
     (α : (modulePullback B S hS (D.relativeMap h)).obj M ⟶ M') (hα : IsIso α)
     (v : D.baseChangeModule T ⟶ M) (hv : Epi v) :
     kernelSubobject (D.pullMapOf h α v) = D.quotientPullback h (kernelSubobject v) := by
@@ -102,7 +103,7 @@ theorem kernelSubobject_pullMapOf_of_epi {T' T : SchemesOver D.Y} (h : T' ⟶ T)
 isomorphism**: the projection is an epimorphism, and so is its inverse image. -/
 theorem pullMapOf_quotientProjection_injective {T' T : SchemesOver D.Y} (h : T' ⟶ T)
     (K : Subobject (D.baseChangeModule T))
-    {M' : Modules.{u, u} B S hS (D.space T').1 (D.space T').2}
+    {M' : Modules.{u, u} B S hS (D.space T').obj (D.space T').property}
     (α β : (modulePullback B S hS (D.relativeMap h)).obj (D.quotientModule T K) ⟶ M')
     (hαβ : D.pullMapOf h α (D.quotientProjection T K) =
       D.pullMapOf h β (D.quotientProjection T K)) : α = β := by
@@ -152,8 +153,8 @@ theorem pullMapOf_family_quotientProjection {U' U : BigFppfOver B S hS}
 
 /-- Pulling back with a comparison followed by `γ` is pulling back and then applying `γ`. -/
 theorem pullMapOf_comp_right {T' T : SchemesOver D.Y} (h : T' ⟶ T)
-    {M : Modules.{u, u} B S hS (D.space T).1 (D.space T).2}
-    {M' M'' : Modules.{u, u} B S hS (D.space T').1 (D.space T').2}
+    {M : Modules.{u, u} B S hS (D.space T).obj (D.space T).property}
+    {M' M'' : Modules.{u, u} B S hS (D.space T').obj (D.space T').property}
     (α : (modulePullback B S hS (D.relativeMap h)).obj M ⟶ M') (γ : M' ⟶ M'')
     (v : D.baseChangeModule T ⟶ M) :
     D.pullMapOf h (α ≫ γ) v = D.pullMapOf h α v ≫ γ := by

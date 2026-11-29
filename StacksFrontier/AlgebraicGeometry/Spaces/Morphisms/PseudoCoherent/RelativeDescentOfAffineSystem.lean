@@ -153,18 +153,18 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
   set D' := ofAffineSystem hd hT a₀ hX₀ p₀ hflat hfp hX toInitial toLimit hpb hZ
   let toS := BigFppfOver.toScheme B S hS
   have : ∀ i, IsAffine ((T ⋙ toS).obj i) := hT
-  have hpt : IsAffine (toS.obj d.pt) := EventualLimit.isAffine_of_isLimit (T ⋙ toS) _ hd
+  have hpt : IsAffine (toS.obj d.pt) := Scheme.isAffine_of_isLimit _ hd
   refine ⟨?_, fun Z z R => ⟨?_⟩⟩
   · have : IsAffine (toS.obj (T.obj (op a₀))) := hT _
     exact isAffineHom_yoneda_map B S hS (U := d.pt) (V := T.obj (op a₀)) (d.π.app (op a₀))
   -- the index of the stages beyond `a₀`, and its initial inclusion
   let K := D'.LaterIndex
   let k₀ : K := ⟨a₀, le_rfl⟩
-  have hk₀ : ∀ k : K, k₀ ≤ k := fun k => k.2
+  have hk₀ : ∀ k : K, k₀ ≤ k := fun k => k.property
   have : Nonempty K := ⟨k₀⟩
   have : IsDirected K (· ≤ ·) := ⟨fun x y => by
-    obtain ⟨c, hxc, hyc⟩ := directed_of (· ≤ ·) x.1 y.1
-    exact ⟨⟨c, x.2.trans hxc⟩, hxc, hyc⟩⟩
+    obtain ⟨c, hxc, hyc⟩ := directed_of (· ≤ ·) x.val y.val
+    exact ⟨⟨c, x.property.trans hxc⟩, hxc, hyc⟩⟩
   let incl : K ⥤ α := (Subtype.mono_coe (fun a : α => a₀ ≤ a)).functor
   have : incl.Final := Functor.final_of_exists_of_isFiltered _
     (fun a => by
@@ -176,7 +176,7 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
   have hL : IsLimit L :=
     (Functor.Initial.isLimitWhiskerEquiv incl.op _).symm hd
   -- the maps of the representation, as morphisms of the site
-  let P : ∀ k : K, R.W.obj (op k) ⟶ T.obj (op k.1) := fun k =>
+  let P : ∀ k : K, R.W.obj (op k) ⟶ T.obj (op k.val) := fun k =>
     Yoneda.fullyFaithful.preimage (R.p k)
   have hP : ∀ k, yoneda.map (P k) = R.p k := fun k => Yoneda.fullyFaithful.map_preimage _
   let Pc : R.c.pt ⟶ d.pt := Yoneda.fullyFaithful.preimage R.pc
@@ -199,11 +199,11 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
       rw [hPc, hz₀]
       exact R.isPullback_pt)
   have hp : ∀ (i j : K) (h : i ≤ j), R.W.map (homOfLE h).op ≫ P i =
-      P j ≫ T.map (homOfLE (show i.1 ≤ j.1 from h)).op := fun i j h =>
+      P j ≫ T.map (homOfLE (show i.val ≤ j.val from h)).op := fun i j h =>
     yoneda.map_injective (by
       rw [Functor.map_comp, Functor.map_comp, hP, hP]
       exact R.map_p i j h)
-  have hπp : ∀ k : K, R.c.π.app (op k) ≫ P k = Pc ≫ d.π.app (op k.1) :=
+  have hπp : ∀ k : K, R.c.π.app (op k) ≫ P k = Pc ≫ d.π.app (op k.val) :=
     fun k => yoneda.map_injective (by
       rw [Functor.map_comp, Functor.map_comp, hP, hPc]
       exact R.π_p k)
@@ -239,7 +239,7 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
     (hsqc.map toS)
     (fun k => by
       change toS.map (R.c.π.app (op k.unop)) ≫ toS.map (P k.unop) =
-        toS.map Pc ≫ toS.map (d.π.app (op k.unop.1))
+        toS.map Pc ≫ toS.map (d.π.app (op k.unop.val))
       rw [← toS.map_comp, ← toS.map_comp, hπp])
     (fun k => by
       change toS.map (R.c.π.app (op k.unop)) ≫ toS.map (R.q k.unop) = toS.map R.qc ≫ 𝟙 _

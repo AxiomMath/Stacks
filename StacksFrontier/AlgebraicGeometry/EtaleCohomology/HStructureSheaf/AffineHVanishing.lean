@@ -72,14 +72,6 @@ universe u
 
 namespace AlgebraicGeometry.BigHOver
 
--- The global instances `Stacks.Cohomology.SiteModules.moduleSheavesAbelian`, `…Grothendieck` and
--- `…EnoughInjectives` are stated at a module universe that is a `max` of four universes, against
--- which `SheafOfModules.{u + 1} _` leaves a stuck universe constraint; the instances used here are
--- Mathlib's and the ones below.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The h sheaf of rings `𝒪^h`**, `X ↦ Γ(Xᵃʷⁿ, 𝒪)`, as a sheaf of rings for the h topology. -/

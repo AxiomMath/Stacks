@@ -168,7 +168,7 @@ theorem imageProductSubmodule_ι_comp_eq_zero
     rfl
   have hle : imageProductSubmodule i G ≤ kernelSub g := imageProductSubmodule_le i hgen
   exact SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
-    ModuleCat.hom_ext (LinearMap.ext fun s ↦ hle U s.2))
+    ModuleCat.hom_ext (LinearMap.ext fun s ↦ hle U s.property))
 
 omit [J.HasSheafCompose (forget AddCommGrpCat)] in
 /-- **A morphism out of `G` that kills the ideal product `I·G` kills the multiplication map.**

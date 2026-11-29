@@ -525,8 +525,10 @@ coefficient sheaf. -/
 @[sga "4 V 7.4.0" "partial"]
 abbrev globalSpectralSequenceAtMap {K L : HypercoveringOfTerminal.{w} J} (ψ : L.Hom K) :
     globalSpectralSequenceAt.{w} J F K ⟶ globalSpectralSequenceAt.{w} J F L :=
-  (hypercoverPresheafSpectralSequenceFunctorMap.{v, w, v, u} J
-    (⊤_ (Cᵒᵖ ⥤ Type v)) ψ.simplicialHom).app F
+  -- The presheaf is `_`, read off the type of `ψ`: a `⊤_ (Cᵒᵖ ⥤ Type v)` written here is not
+  -- syntactically the final presheaf of `HypercoveringOfTerminal`, and as `terminal` is
+  -- reducible, matching the two spellings unfolds the spectral sequence.
+  (hypercoverPresheafSpectralSequenceFunctorMap.{v, w, v, u} J _ ψ.simplicialHom).app F
 
 omit [HasBinaryProducts C] in
 /-- The identity refinement induces the identity morphism of spectral sequences. -/
@@ -535,8 +537,7 @@ lemma globalSpectralSequenceAtMap_id (K : HypercoveringOfTerminal.{w} J) :
     globalSpectralSequenceAtMap.{w} J F (homOfSimplicialHom.{w} (𝟙 _) : K.Hom K) =
       𝟙 _ :=
   congrArg (fun t ↦ NatTrans.app t F)
-    (hypercoverPresheafSpectralSequenceFunctorMap_id.{v, w, v, u} J
-      (⊤_ (Cᵒᵖ ⥤ Type v)) K)
+    (hypercoverPresheafSpectralSequenceFunctorMap_id.{v, w, v, u} J _ K)
 
 omit [HasBinaryProducts C] in
 /-- **Composing two refinements composes the induced morphisms of spectral sequences**, in the
@@ -547,8 +548,8 @@ lemma globalSpectralSequenceAtMap_comp {K L M : HypercoveringOfTerminal.{w} J}
     globalSpectralSequenceAtMap.{w} J F (χ.comp ψ) =
       globalSpectralSequenceAtMap.{w} J F ψ ≫ globalSpectralSequenceAtMap.{w} J F χ :=
   congrArg (fun t ↦ NatTrans.app t F)
-    (hypercoverPresheafSpectralSequenceFunctorMap_comp.{v, w, v, u} J
-      (⊤_ (Cᵒᵖ ⥤ Type v)) χ.simplicialHom ψ.simplicialHom)
+    (hypercoverPresheafSpectralSequenceFunctorMap_comp.{v, w, v, u} J _
+      χ.simplicialHom ψ.simplicialHom)
 
 /-- **The second page of the hypercovering spectral sequence at the final presheaf and `(p, q')`
 is `Ȟ^p(K, H̲^{q'}(F))`**: the component at `F` of `hypercoverPresheafPageTwoIso`. -/
@@ -569,7 +570,7 @@ lemma globalPageTwoIso_naturality (p q' : ℕ) {K L : HypercoveringOfTerminal.{w
         (presheafCechCohomologyFunctorMap J (⊤_ (Cᵒᵖ ⥤ Type v)) ψ p).app
           (((sheafToPresheaf J.toGrothendieck
             AddCommGrpCat.{max (max u v) (max v w)}).rightDerived q').obj F) :=
-  ψ.hypercoverPresheafPageTwoIso_naturality J (⊤_ (Cᵒᵖ ⥤ Type v)) p q' F
+  ψ.hypercoverPresheafPageTwoIso_naturality J _ p q' F
 
 /-- **Every element of the second page `E₂^{p,q'}` of the spectral sequence of a hypercovering of
 the final presheaf dies after a refinement**, for `q' > 0`.  The coefficient presheaf is locally
@@ -719,7 +720,6 @@ lemma cechToPageTwoZero_comp_edgeEpi_comp (K : HypercoveringOfTerminal.{w} J) (i
     (globalAbutment J K).bottomRowEdge_app_eq' i F]
   dsimp only [Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo.bottomRowGrHom,
     globalSpectralSequenceAt]
-  rfl
 
 /-! ### The canonical comparison with its source written as the Čech cohomology group -/
 

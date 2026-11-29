@@ -152,8 +152,10 @@ def unitTop (M : ModuleCat.{u} A) :
 
 /-- The unit `M ⟶ Γ(ε^* M̃)`, read as an `A`-linear map into the sections over `⊤`, is an
 isomorphism. -/
-instance isIso_unitTop (M : ModuleCat.{u} A) : IsIso (unitTop A B hX M) :=
+theorem isIso_unitTop (M : ModuleCat.{u} A) : IsIso (unitTop A B hX M) :=
   isIso_epsTAdj_unit_app A B hX M
+
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.isIso_unitTop
 
 /-- **The cartesian map is an isomorphism over an affine object.** For `V` with affine
 underlying scheme, `𝒪(V) ⊗_A M ⟶ (ε^* M̃)(V)` is bijective. -/

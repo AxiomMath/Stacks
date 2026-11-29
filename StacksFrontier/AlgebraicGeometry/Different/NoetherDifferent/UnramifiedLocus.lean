@@ -119,7 +119,7 @@ theorem zeroLocus_noetherDifferent
         (noetherDifferent A B)).2 hd) htop
     obtain ⟨x, hxpow, hxD⟩ := Set.not_disjoint_iff.mp hnot
     obtain ⟨n, rfl⟩ := (Submonoid.mem_powers_iff x f).mp hxpow
-    exact hfq (q.2.mem_of_pow_mem n (hD hxD))
+    exact hfq (q.isPrime.mem_of_pow_mem n (hD hxD))
   · intro hq
     by_contra hD
     obtain ⟨d, hdD, hdq⟩ := Set.not_subset.mp hD

@@ -173,7 +173,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
       (∃ u : Stack.schemeFibredCategory B integerBase hZ
           (siteObject B integerBase hZ q.field_mem
             (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶
-            (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).toAlgebraicStack.1,
+            (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).toAlgebraicStack.val,
         q.x = u ≫ (Stack.OpenSubstack.ofIsOpen B integerBase hZ T hTo).inclusion.hom) →
       ∀ {η : W.toAlgebraicStack.val.val.obj}
         (r : η ⟶ q.x.hom.toFunctor.obj (Over.mk (𝟙 (siteObject B integerBase hZ q.field_mem
@@ -191,7 +191,7 @@ theorem isSeparated_moduliStableCurvesOfGenus_of (g : ℕ) (_hg : 2 ≤ g)
         (Stack.OpenSubstack.property_of_pointsInProperty_preimage B integerBase hZ W V hx))
   set E := (curvesSmallEquivalence B hZ h).inverse
   have hlift : ∀ {U U' : BigFppfOver B integerBase hZ} {f : U ⟶ U'}
-      {ξ η : W.property.FullSubcategory} (c : ξ ⟶ η), W.toAlgebraicStack.1.1.p.IsHomLift f c →
+      {ξ η : W.property.FullSubcategory} (c : ξ ⟶ η), W.toAlgebraicStack.val.val.p.IsHomLift f c →
       (curvesProjectionOver B hZ).IsHomLift f (E.map c.hom) :=
     fun c hc => (isHomLift_curvesSmallEquivalence_inverse_map_iff _ c.hom).1
       ((Functor.isHomLift_comp_iff W.property.ι _ _ _).1 hc)

@@ -55,7 +55,7 @@ abbrev residueFieldModule {R : Type u} [CommRing R] [IsLocalRing R]
     Module (IsLocalRing.ResidueField R) M :=
   Module.IsTorsionBySet.module (I := IsLocalRing.maximalIdeal R) (by
     intro x a
-    exact hM a a.2 x)
+    exact hM a a.property x)
 
 /-- The residue-field structure of a module annihilated by the maximal ideal is compatible
 with its `R`-module structure. -/

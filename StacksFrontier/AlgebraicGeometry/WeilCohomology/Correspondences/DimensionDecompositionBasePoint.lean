@@ -172,7 +172,7 @@ omit [IsSeparated sX] in
 schemes. -/
 theorem isEmpty_dimPart_of_ne_zero (h : RelativeDimension sX 0) {e : ℕ} (he : e ≠ 0) :
     IsEmpty (dimPart sX e).toScheme :=
-  ⟨fun y ↦ he (eq_zero_of_mem_dimPart sX h y.2)⟩
+  ⟨fun y ↦ he (eq_zero_of_mem_dimPart sX h y.property)⟩
 
 omit [IsSeparated sX] in
 /-- For a smooth morphism of relative dimension `0`, the inclusion of the part of dimension `0`
@@ -186,7 +186,7 @@ omit [IsSeparated sX] in
 locally finite family, being disjoint and open. -/
 theorem finite_setOf_nonempty_dimPart [CompactSpace X] :
     {d | (dimPart sX d : Set X).Nonempty}.Finite :=
-  (Stacks.Topology.locallyFinite_of_disjoint_open_cover _ (fun d ↦ (dimPart sX d).2)
+  (Stacks.Topology.locallyFinite_of_disjoint_open_cover _ (fun d ↦ (dimPart sX d).is_open')
     (isClopenDecomposition_dimPart sX).exists_mem fun _ _ hij ↦
       TopologicalSpace.Opens.coe_disjoint.2
         ((isClopenDecomposition_dimPart sX).disjoint _ _ hij)).finite_nonempty_of_compact
@@ -521,7 +521,7 @@ private theorem subsingleton_chowGroup_part {X : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] {d : ℕ}
     (hd : ¬ (dimPart sX d : Set X).Nonempty) (m : ℤ) :
     Subsingleton (chowGroup (fieldChowSituation k) (partBase sX d) m) :=
-  have : IsEmpty (dimPart sX d).toScheme := ⟨fun y ↦ hd ⟨y.1, y.2⟩⟩
+  have : IsEmpty (dimPart sX d).toScheme := ⟨fun y ↦ hd ⟨y.val, y.property⟩⟩
   subsingleton_chowGroup_of_isEmpty (fieldChowSituation k) (partBase sX d) m
 
 /-! ### Rational Chow groups of the parts -/

@@ -26,11 +26,6 @@ of an invertible sheaf.
 
 namespace Stacks.SheafOfModules
 
-attribute [local implicit_reducible] _root_.SheafOfModules.forget PresheafOfModules.restrictScalars
-  TopCat.Presheaf.IsSheaf TopCat.Sheaf AlgebraicGeometry.SheafedSpace.sheaf
-
-attribute [local instance_reducible] TensorSheafification.structureSheaf
-
 open CategoryTheory Limits Opposite AlgebraicGeometry TopologicalSpace DirectSum
 open scoped _root_.Stacks.SheafOfModules.TensorProduct
 

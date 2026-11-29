@@ -189,7 +189,7 @@ noncomputable def submoduleModules {M : X.Modules} (H : M.Submodule) : X.Modules
 /-- The underlying section of `M` of a section of a submodule subsheaf. -/
 noncomputable def submoduleVal {M : X.Modules} (H : M.Submodule) {W : X.Opens}
     (z : Γ(submoduleModules H, W)) : Γ(M, W) :=
-  z.1
+  z.val
 
 /-- A section of `M` lying in a submodule subsheaf, viewed as a section of that subsheaf. -/
 noncomputable def submoduleMk {M : X.Modules} (H : M.Submodule) {W : X.Opens} (t : Γ(M, W))
@@ -199,7 +199,7 @@ noncomputable def submoduleMk {M : X.Modules} (H : M.Submodule) {W : X.Opens} (t
 /-- The underlying section of a section of a submodule subsheaf lies in that subsheaf. -/
 theorem submoduleVal_mem {M : X.Modules} (H : M.Submodule) {W : X.Opens}
     (z : Γ(submoduleModules H, W)) : submoduleVal H z ∈ H.toSubmodule.obj (op W) :=
-  z.2
+  z.property
 
 /-- Sections of a submodule subsheaf are determined by their underlying sections of `M`. -/
 theorem submoduleVal_injective {M : X.Modules} (H : M.Submodule) {W : X.Opens}
@@ -482,13 +482,13 @@ theorem isLocalizedModule_idealPowerAnnihilator
       change a ^ k • (X.presheaf.map (homOfLE (X.basicOpen_le a)).op t • submoduleVal H y) = 0
       rw [hann y _ (map_mem_pow_sections I n (X.basicOpen_le a) (hTmem t ht)), smul_zero]
     choose mt hmt using hkill
-    set m := T.attach.sup (fun t ↦ mt t.1 t.2) with hm
+    set m := T.attach.sup (fun t ↦ mt t.val t.property) with hm
     have hmem : a ^ m • x₀ ∈ H.toSubmodule.obj (op U) := by
       refine (mem_idealPowerAnnihilator_affine_iff I F n hU _).mpr ?_
       have hgen : ∀ t ∈ T, t • (a ^ m • x₀) = 0 := by
         intro t ht
         have hle : mt t ht ≤ m :=
-          Finset.le_sup (f := fun t : { x // x ∈ T } ↦ mt t.1 t.2)
+          Finset.le_sup (f := fun t : { x // x ∈ T } ↦ mt t.val t.property)
             (Finset.mem_attach T ⟨t, ht⟩)
         have hsplit : t * a ^ m = a ^ (m - mt t ht) * (a ^ mt t ht * t) := by
           rw [show (a : Γ(X, U)) ^ m = a ^ (m - mt t ht) * a ^ mt t ht from by

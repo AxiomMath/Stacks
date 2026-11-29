@@ -201,7 +201,7 @@ theorem exists_section_union {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hdisj : ∀ (k l : K), k ≠ l → ∀ (V : BigFppfOver B S hS) (a : (T' k).obj.obj (op V))
       (b : (T' l).obj.obj (op V)), (e k).hom.app _ a = (e l).hom.app _ b →
         IsEmpty ((BigFppfOver.toScheme B S hS).obj V) := fun k l hkl V a b h =>
-    Space.isEmpty_of_cofan_inj_app_eq ι hc hkl a.1 b.1 (congrArg Subtype.val h)
+    Space.isEmpty_of_cofan_inj_app_eq ι hc hkl a.val b.val (congrArg Subtype.val h)
   obtain ⟨Gx, ψ, -⟩ := exists_hom_of_isEtaleCovering he (disjointGluing e hinj hdisj xk)
   have hGx : Gx ≫ f = algebraicSpaceStackMap.{u, w} B S hS hWp.1 hY (Wp.ι ≫ PS.hom) := by
     let r := representingMap B S hS _ _ Wp.toFunctor Y

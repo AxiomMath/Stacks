@@ -130,50 +130,50 @@ private def isLimit_stalkSpecCone (Y : Scheme.{u}) (y : Y) :
 /-- Every open neighbourhood contains an affine neighbourhood of the point. -/
 private theorem exists_affine_neighborhood_below
     (Y : Scheme.{u}) (y : Y) (i : TopologicalSpace.OpenNhds y) :
-    ∃ U : Y.affineOpens, y ∈ U.1 ∧ U.1 ≤ i.1 := by
+    ∃ U : Y.affineOpens, y ∈ U.val ∧ U.val ≤ i.val := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, hUi⟩ :=
-    Y.isBasis_affineOpens.exists_subset_of_mem_open i.property i.1.2
+    Y.isBasis_affineOpens.exists_subset_of_mem_open i.property i.val.is_open'
   exact ⟨⟨U, hU⟩, hyU, hUi⟩
 
 /-- At an affine neighbourhood, the stage of the diagram is the neighbourhood itself. -/
 private def affineStageIso
-    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.1) :
-    (openNeighborhoodRingDiagram Y y).obj ⟨U.1, hy⟩ ≅ U.1.toScheme :=
-  U.2.isoSpec.symm
+    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.val) :
+    (openNeighborhoodRingDiagram Y y).obj ⟨U.val, hy⟩ ≅ U.val.toScheme :=
+  U.property.isoSpec.symm
 
 /-- At an affine stage the limiting projection, followed by the open immersion into the original
 scheme, is the canonical morphism from the spectrum of the stalk. -/
 private theorem affineStage_projection_toBase
-    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.1) :
-    (stalkSpecCone Y y).π.app ⟨U.1, hy⟩ ≫ (affineStageIso Y y U hy).hom ≫ U.1.ι =
+    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.val) :
+    (stalkSpecCone Y y).π.app ⟨U.val, hy⟩ ≫ (affineStageIso Y y U hy).hom ≫ U.val.ι =
       Y.fromSpecStalk y :=
-  U.2.fromSpecStalk_eq_fromSpecStalk hy
+  U.property.fromSpecStalk_eq_fromSpecStalk hy
 
 /-- The closed point of the spectrum of the stalk projects to the original point in an affine
 neighbourhood. -/
 private theorem affineStage_closedPoint
-    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.1) :
-    ((stalkSpecCone Y y).π.app ⟨U.1, hy⟩ ≫ (affineStageIso Y y U hy).hom)
+    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.val) :
+    ((stalkSpecCone Y y).π.app ⟨U.val, hy⟩ ≫ (affineStageIso Y y U hy).hom)
         (IsLocalRing.closedPoint (Y.presheaf.stalk y)) = ⟨y, hy⟩ := by
-  change U.2.isoSpec.inv
-    (Spec.map (Y.presheaf.germ U.1 y hy)
+  change U.property.isoSpec.inv
+    (Spec.map (Y.presheaf.germ U.val y hy)
       (IsLocalRing.closedPoint (Y.presheaf.stalk y))) = ⟨y, hy⟩
-  have hU : IsAffineOpen U.1 := U.2
+  have hU : IsAffineOpen U.val := U.property
   rw [← hU.isoSpec_hom_apply ⟨y, hy⟩]
-  exact congrArg (fun f : U.1.toScheme ⟶ U.1.toScheme => f ⟨y, hy⟩) hU.isoSpec.hom_inv_id
+  exact congrArg (fun f : U.val.toScheme ⟶ U.val.toScheme => f ⟨y, hy⟩) hU.isoSpec.hom_inv_id
 
 /-- The projection from the spectrum of a stalk to an affine stage is a preimmersion. -/
 private theorem affineStage_projection_isPreimmersion
-    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.1) :
-    IsPreimmersion ((stalkSpecCone Y y).π.app ⟨U.1, hy⟩) := by
-  let b := (stalkSpecCone Y y).π.app ⟨U.1, hy⟩
-  let k := (affineStageIso Y y U hy).hom ≫ U.1.ι
+    (Y : Scheme.{u}) (y : Y) (U : Y.affineOpens) (hy : y ∈ U.val) :
+    IsPreimmersion ((stalkSpecCone Y y).π.app ⟨U.val, hy⟩) := by
+  let b := (stalkSpecCone Y y).π.app ⟨U.val, hy⟩
+  let k := (affineStageIso Y y U hy).hom ≫ U.val.ι
   have : IsOpenImmersion k := by
     dsimp [k]
     infer_instance
   have : IsPreimmersion (b ≫ k) := by
-    change IsPreimmersion ((stalkSpecCone Y y).π.app ⟨U.1, hy⟩ ≫
-      (affineStageIso Y y U hy).hom ≫ U.1.ι)
+    change IsPreimmersion ((stalkSpecCone Y y).π.app ⟨U.val, hy⟩ ≫
+      (affineStageIso Y y U hy).hom ≫ U.val.ι)
     rw [affineStage_projection_toBase Y y U hy]
     exact (inferInstance : IsPreimmersion (Y.fromSpecStalk y))
   exact @IsPreimmersion.of_comp _ _ _ b k inferInstance inferInstance
@@ -385,7 +385,7 @@ private theorem free_globalSections_pullback_of_projective
   have hPush : IsPushout h₁.appTop ρ.appTop p₁.appTop q.appTop :=
     isPushout_appTop_of_isPullback (IsPullback.of_hasPullback h₁ ρ)
   have : IsScalarTower R B T := .of_algebraMap_eq' rfl
-  have : IsScalarTower R I T := .of_algebraMap_eq' <| congr($(hPush.1.1).hom)
+  have : IsScalarTower R I T := .of_algebraMap_eq' <| congr($(hPush.toCommSq.w).hom)
   have : Algebra.IsPushout R I B T := (CommRingCat.isPushout_iff_isPushout.mp hPush).symm
   let : Module R Γ(M₁, ⊤) := Module.compHom _ h₁.appTop.hom
   have : IsScalarTower R B Γ(M₁, ⊤) := ⟨fun r b m => mul_smul (h₁.appTop.hom r) b m⟩
@@ -492,7 +492,7 @@ private theorem exists_elementaryNeighborhood_stalkDescent
   have hWⱼ : Etale Wⱼ.hom := etale_pullback_obj_of_etale_map (D.map j₁.hom) Wᵢ hWⱼEtale
   obtain ⟨A, hApoint, hAle⟩ :=
     exists_affine_neighborhood_below U.scheme U.point j₁.left
-  let a : TopologicalSpace.OpenNhds U.point := ⟨A.1, hApoint⟩
+  let a : TopologicalSpace.OpenNhds U.point := ⟨A.val, hApoint⟩
   let α : a ⟶ j₁.left := homOfLE hAle
   let Wₐ : Over (D.obj a) := (Over.pullback (D.map α)).obj Wⱼ
   have hWₐ : Etale Wₐ.hom := by
@@ -553,14 +553,14 @@ private theorem exists_elementaryNeighborhood_stalkDescent
   have hAclosed :
       (affineStageIso U.scheme U.point A hApoint).hom
         ((c.π.app a) (IsLocalRing.closedPoint (U.scheme.presheaf.stalk U.point))) =
-      (⟨U.point, hApoint⟩ : A.1.toScheme) :=
+      (⟨U.point, hApoint⟩ : A.val.toScheme) :=
     affineStage_closedPoint U.scheme U.point A hApoint
   let k : D.obj a ⟶ U.scheme :=
-    (affineStageIso U.scheme U.point A hApoint).hom ≫ A.1.ι
+    (affineStageIso U.scheme U.point A hApoint).hom ≫ A.val.ι
   have hkOpen : IsOpenImmersion k := by dsimp [k]; infer_instance
   let m : Wₐ.left ⟶ U.scheme := Wₐ.hom ≫ k
   have hmpoint : m (γₐ V.point) = U.point := by
-    change A.1.ι ((affineStageIso U.scheme U.point A hApoint).hom
+    change A.val.ι ((affineStageIso U.scheme U.point A hApoint).hom
       (Wₐ.hom (γₐ V.point))) = U.point
     rw [hγₐpoint, hVpoint, hAclosed]
     rfl

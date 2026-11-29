@@ -189,7 +189,7 @@ of Tag 0BD2 along the symmetric power map `π : Xⁿ ⟶ Hₙ`. -/
 def symmetricPowerNorm (n : ℕ) (i₀ : Fin n) (L : X.left.Modules) : (H n).left.Modules :=
   Stacks.Divisors.normInvertible (symmetricPowerMap hH n).left
     (Stacks.Divisors.finiteLocallyFreeNormOfRank (symmetricPowerMap hH n).left n !
-      (factorial_pos n)).1.toMorphismNormMap
+      (factorial_pos n)).val.toMorphismNormMap
     ((Scheme.Modules.pullback (Pi.π (fun _ : Fin n => X) i₀).left).obj L)
 
 /-- The norm sheaf is invertible. -/

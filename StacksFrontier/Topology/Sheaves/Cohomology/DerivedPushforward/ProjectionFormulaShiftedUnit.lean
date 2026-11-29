@@ -115,8 +115,7 @@ namespace Stacks.Cohomology.ProjectionFormulaShiftedUnit
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
-  StrictlyPerfect.structureSheafOfRings CategoryTheory.sheafCompose
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
+  StrictlyPerfect.structureSheafOfRings
 
 /-! ### Tensoring by a shift of the unit, in an arbitrary monoidal category -/
 

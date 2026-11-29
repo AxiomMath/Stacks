@@ -102,8 +102,8 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
         (har.trans hbr.symm) (by rw [hbr]; exact hclosed))
   have := hιmono
   have := hjmono
-  have hZc : B.Contains Zs := BigFppfSite.contains_of_mono B ιZ U.left.2
-  have hTc : B.Contains Ts := BigFppfSite.contains_of_mono B jj R.left.2
+  have hZc : B.Contains Zs := BigFppfSite.contains_of_mono B ιZ U.left.property
+  have hTc : B.Contains Ts := BigFppfSite.contains_of_mono B jj R.left.property
   set Zsite : BigFppfOver B S hS :=
     siteObject B S hS hZc (ιZ ≫ B.inclusion.map U.hom) with hZsite
   set Tsite : BigFppfOver B S hS :=
@@ -122,7 +122,7 @@ theorem exists_flat_isLocallyOfFinitePresentation_isLocallyQuasiFinite_chart_at_
     rw [← B.inclusion.map_comp, Over.w]
   set ksite : Tsite ⟶ Zsite := Over.homMk (ObjectProperty.homMk kk) hwk with hksite
   have := hjWs
-  have hWc : B.Contains Ws := BigFppfSite.contains_of_mono B jWs R.left.2
+  have hWc : B.Contains Ws := BigFppfSite.contains_of_mono B jWs R.left.property
   set Wsite : BigFppfOver B S hS :=
     siteObject B S hS hWc (jWs ≫ B.inclusion.map R.hom) with hWsite
   set jWsite : Wsite ⟶ R := Over.homMk (ObjectProperty.homMk jWs) rfl with hjWsite

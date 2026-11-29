@@ -217,7 +217,6 @@ theorem kFlatComplex_extensionRestriction
     (Stacks.SheafOfModules.KFlatStalkCriterion.kFlat_iff_stalkwise Y.sheaf K).1 hK
   refine (Stacks.SheafOfModules.KFlatStalkCriterion.kFlat_iff_stalkwise Y.sheaf _).2 ?_
   intro x
-  let := StacksDraft.StalkTensor.commRing_stalk_ringSheaf Y.sheaf x
   by_cases hx : x ∈ W
   · exact CochainComplex.KFlat.of_iso (stalkComplexExtensionRestrictionIso W K x hx).symm (hst x)
   · exact kFlat_of_forall_isZero _ fun i => isZero_stalkObj_extensionRestriction W K x hx i

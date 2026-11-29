@@ -337,14 +337,14 @@ def smallEtaleHigherDirectImageStalkIsoSectionsOfIsInitial
     (smallEtaleStalkAb x).obj (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived n).obj F) ≅
       ((sheafToPresheaf X.smallEtaleTopology Ab.{u + 1} ⋙
         (evaluation X.Etaleᵒᵖ Ab.{u + 1}).obj
-          (op ((smallEtaleBaseChange f).obj V.1))).rightDerived n).obj F :=
+          (op ((smallEtaleBaseChange f).obj V.obj))).rightDerived n).obj F :=
   smallEtaleHigherDirectImageStalkIsoOfIsColimit f x F n _
       (isColimitSmallEtaleHigherDirectImageCohomologyCoconeOfIsInitial f x F n hV) ≪≫
     letI : (etaleAbelianDirectImage.{u, u + 1} f ⋙
         sheafToPresheaf Y.smallEtaleTopology Ab.{u + 1}).Additive := ⟨by intros; rfl⟩
     DerivedFunctor.rightDerivedEvaluationIso
       (etaleAbelianDirectImage.{u, u + 1} f ⋙ sheafToPresheaf Y.smallEtaleTopology Ab.{u + 1})
-      ((evaluation Y.Etaleᵒᵖ Ab.{u + 1}).obj (op V.1)) F n
+      ((evaluation Y.Etaleᵒᵖ Ab.{u + 1}).obj (op V.obj)) F n
 
 /-- **[Stacks, Tag 03Q9] where the initial étale neighbourhood of `x` is the final object of
 `Y_étale`: the stalk `(R^n f_* F)_x` is the étale cohomology `H^n(X_étale, F)`.** The base change
@@ -360,7 +360,7 @@ The hypotheses hold when `Y` is strictly henselian local at the image of `x` and
 the closed point; that instance is
 `Stacks.EtaleCohomology.smallEtaleHigherDirectImageStalkIsoCohomologyClosedPoint`. -/
 def smallEtaleHigherDirectImageStalkIsoCohomologyOfIsInitial
-    {V : (Scheme.pointSmallEtale x).fiber.Elements} (hV : IsInitial V) (hV' : IsTerminal V.1) :
+    {V : (Scheme.pointSmallEtale x).fiber.Elements} (hV : IsInitial V) (hV' : IsTerminal V.obj) :
     (smallEtaleStalkAb x).obj (((etaleAbelianDirectImage.{u, u + 1} f).rightDerived n).obj F) ≅
       ((Sheaf.Γ X.smallEtaleTopology Ab.{u + 1}).rightDerived n).obj F :=
   smallEtaleHigherDirectImageStalkIsoSectionsOfIsInitial f x F n hV ≪≫

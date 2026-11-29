@@ -267,7 +267,7 @@ public theorem isPullback_of_carrier
     · obtain ⟨z, hz₁, hz₂⟩ := hsur
         (show ↥(AlgHom.pullback f₁.hom f₂.hom) from y).val.1
         (show ↥(AlgHom.pullback f₁.hom f₂.hom) from y).val.2
-        (show ↥(AlgHom.pullback f₁.hom f₂.hom) from y).2
+        (show ↥(AlgHom.pullback f₁.hom f₂.hom) from y).property
       exact ⟨z, Subtype.ext (Prod.ext ((hv₁ z).trans hz₁) ((hv₂ z).trans hz₂))⟩
   have _ : IsIso e := ArtinianLocalAlgCat.isIso_of_bijective_hom e hbij
   refine hpb.of_iso' (asIso e) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
@@ -344,22 +344,22 @@ public theorem mem_ker_transportAutHom_iff {A B : Under (p.obj x)}
     a ∈ MonoidHom.ker (P.transportAutHom f) ↔ a.asIso.hom.val ≫ P.map f = P.map f := by
   constructor
   · intro ha
-    have h' : P.transportHom f a = 𝟙 (P.obj B).1 :=
+    have h' : P.transportHom f a = 𝟙 (P.obj B).val :=
       congrArg (fun b : Aut (P.obj B) => b.asIso.hom.val) (MonoidHom.mem_ker.mp ha)
     calc a.asIso.hom.val ≫ P.map f = P.map f ≫ P.transportHom f a :=
           (P.map_transportHom f a).symm
-      _ = P.map f ≫ 𝟙 (P.obj B).1 := by rw [h']
+      _ = P.map f ≫ 𝟙 (P.obj B).val := by rw [h']
       _ = P.map f := Category.comp_id _
   · intro ha
     refine MonoidHom.mem_ker.mpr ?_
     apply Aut.ext
     apply Iso.ext
     apply Functor.Fiber.hom_ext
-    change P.transportHom f a = 𝟙 (P.obj B).1
+    change P.transportHom f a = 𝟙 (P.obj B).val
     let _ := P.map_cocartesian f
     let _ := P.transportHom_isHomLift f a
-    let _ : p.IsHomLift (𝟙 B.right) (𝟙 (P.obj B).1) :=
-      CategoryTheory.IsHomLift.id (P.obj B).2
+    let _ : p.IsHomLift (𝟙 B.right) (𝟙 (P.obj B).val) :=
+      CategoryTheory.IsHomLift.id (P.obj B).property
     apply Functor.IsStronglyCocartesian.ext p f.right (P.map f) (𝟙 B.right)
     rw [P.map_transportHom f a, ha, Category.comp_id]
 
@@ -414,21 +414,21 @@ public theorem transportAut_eq_iff {A B : Under (p.obj x)} (f : A ⟶ B)
     change P.transportHom f γ = δ.asIso.hom.val
     let _ := P.map_cocartesian f
     let _ := P.transportHom_isHomLift f γ
-    let _ : p.IsHomLift (𝟙 B.right) δ.asIso.hom.val := δ.asIso.hom.2
+    let _ : p.IsHomLift (𝟙 B.right) δ.asIso.hom.val := δ.asIso.hom.property
     apply Functor.IsStronglyCocartesian.ext p f.right (P.map f) (𝟙 B.right)
     rw [P.map_transportHom f γ, h]
 
 /-- A fibre automorphism lies over the identity of the base. -/
 public theorem p_map_aut {A : Under (p.obj x)} (α : Aut (P.obj A)) :
-    p.map α.asIso.hom.val = 𝟙 (p.obj (P.obj A).1) := by
-  let _ : p.IsHomLift (𝟙 A.right) α.asIso.hom.val := α.asIso.hom.2
+    p.map α.asIso.hom.val = 𝟙 (p.obj (P.obj A).val) := by
+  let _ : p.IsHomLift (𝟙 A.right) α.asIso.hom.val := α.asIso.hom.property
   rw [IsHomLift.fac' p (𝟙 A.right) α.asIso.hom.val]
   simp
 
 /-- The base of the canonical arrow between two chosen pushforwards. -/
 public theorem p_map_P_map {A B : Under (p.obj x)} (f : A ⟶ B) :
     p.map (P.map f) =
-      eqToHom (P.obj A).2 ≫ f.right ≫ eqToHom (P.obj B).2.symm :=
+      eqToHom (P.obj A).property ≫ f.right ≫ eqToHom (P.obj B).property.symm :=
   IsHomLift.fac' p f.right (P.map f)
 
 /-- The two coordinate projections of the plane pushforward agree after reduction. -/
@@ -456,10 +456,10 @@ private theorem isPullback_pushforward_base :
       (p.map (P.map (squareZeroUnderRed p x (tgtLine.{v, w} k))))
       (p.map (P.map (squareZeroUnderRed p x (tgtLine.{v, w} k)))) := by
   refine (isPullback_planeUnder (p := p) (x := x)).of_iso
-    (eqToIso (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).2.symm)
-    (eqToIso (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).2.symm)
-    (eqToIso (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).2.symm)
-    (eqToIso (P.obj (specialFibreUnder (p := p) (x := x))).2.symm) ?_ ?_ ?_ ?_
+    (eqToIso (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).property.symm)
+    (eqToIso (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).property.symm)
+    (eqToIso (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).property.symm)
+    (eqToIso (P.obj (specialFibreUnder (p := p) (x := x))).property.symm) ?_ ?_ ?_ ?_
   · rw [p_map_P_map P (squareZeroUnderMap p x (lineFst.{v, w} k))]; simp
   · rw [p_map_P_map P (squareZeroUnderMap p x (lineSnd.{v, w} k))]; simp
   · rw [p_map_P_map P (squareZeroUnderRed p x (tgtLine.{v, w} k))]; simp
@@ -493,34 +493,34 @@ private theorem existsUnique_planeAut (hp : SatisfiesRS p)
         P.transportAut (squareZeroUnderMap p x (lineSnd.{v, w} k)) γ = β := by
   classical
   obtain ⟨hlim⟩ := isLimit_planeCone P hp
-  have huniq : ∀ h h' : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 ⟶
-        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1,
+  have huniq : ∀ h h' : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val ⟶
+        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val,
       h ≫ P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) =
         h' ≫ P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) →
       h ≫ P.map (squareZeroUnderMap p x (lineSnd.{v, w} k)) =
         h' ≫ P.map (squareZeroUnderMap p x (lineSnd.{v, w} k)) → h = h' :=
     fun h h' e1 e2 => PullbackCone.IsLimit.hom_ext hlim e1 e2
-  have hbase : ∀ g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 ⟶
-        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1,
+  have hbase : ∀ g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val ⟶
+        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val,
       p.map g ≫ p.map (P.map (squareZeroUnderMap p x (lineFst.{v, w} k))) =
         p.map (P.map (squareZeroUnderMap p x (lineFst.{v, w} k))) →
       p.map g ≫ p.map (P.map (squareZeroUnderMap p x (lineSnd.{v, w} k))) =
         p.map (P.map (squareZeroUnderMap p x (lineSnd.{v, w} k))) →
       p.IsHomLift (𝟙 (squareZeroUnder p x (tgtPlane.{v, w} k)).right) g := by
     intro g h1 h2
-    have hid : p.map g = 𝟙 (p.obj (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1) := by
+    have hid : p.map g = 𝟙 (p.obj (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val) := by
       refine PullbackCone.IsLimit.hom_ext (isPullback_pushforward_base P).isLimit ?_ ?_
       · exact h1.trans (Category.id_comp _).symm
       · exact h2.trans (Category.id_comp _).symm
     refine IsHomLift.of_fac' p (𝟙 (squareZeroUnder p x (tgtPlane.{v, w} k)).right) g
-      (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).2
-      (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).2 ?_
+      (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).property
+      (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).property ?_
     rw [hid]
     simp
   have hlift : ∀ (f : tgtPlane.{v, w} k ⟶ tgtLine.{v, w} k)
       (c : Aut (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))))
-      (g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 ⟶
-        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1),
+      (g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val ⟶
+        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val),
       g ≫ P.map (squareZeroUnderMap p x f) = P.map (squareZeroUnderMap p x f) ≫ c.asIso.hom.val →
       p.map g ≫ p.map (P.map (squareZeroUnderMap p x f)) =
         p.map (P.map (squareZeroUnderMap p x f)) := by
@@ -531,8 +531,8 @@ private theorem existsUnique_planeAut (hp : SatisfiesRS p)
         P.map (squareZeroUnderRed p x (tgtLine.{v, w} k)) →
       b.asIso.hom.val ≫ P.map (squareZeroUnderRed p x (tgtLine.{v, w} k)) =
         P.map (squareZeroUnderRed p x (tgtLine.{v, w} k)) →
-      ∃ g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 ⟶
-          (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1,
+      ∃ g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val ⟶
+          (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val,
         p.IsHomLift (𝟙 (squareZeroUnder p x (tgtPlane.{v, w} k)).right) g ∧
         g ≫ P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) =
           P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) ≫ a.asIso.hom.val ∧
@@ -545,8 +545,8 @@ private theorem existsUnique_planeAut (hp : SatisfiesRS p)
           P.map (squareZeroUnderRed p x (tgtLine.{v, w} k)) := by
       rw [Category.assoc, ha, Category.assoc, hb]
       exact planeCone_condition P
-    obtain ⟨g, hl1, hl2⟩ : ∃ g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 ⟶
-          (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1,
+    obtain ⟨g, hl1, hl2⟩ : ∃ g : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val ⟶
+          (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val,
         g ≫ P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) =
             P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) ≫ a.asIso.hom.val ∧
           g ≫ P.map (squareZeroUnderMap p x (lineSnd.{v, w} k)) =
@@ -564,8 +564,8 @@ private theorem existsUnique_planeAut (hp : SatisfiesRS p)
       (inv_mem ((mem_ker_transportAutHom_iff P _ a).mpr ha))
   -- two compatible pairs of lifts are inverse to each other
   have hmul : ∀ (a b : Aut (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))))
-      (g g' : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 ⟶
-        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1),
+      (g g' : (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val ⟶
+        (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val),
       g ≫ P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) =
         P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) ≫ a.asIso.hom.val →
       g ≫ P.map (squareZeroUnderMap p x (lineSnd.{v, w} k)) =
@@ -574,13 +574,13 @@ private theorem existsUnique_planeAut (hp : SatisfiesRS p)
         P.map (squareZeroUnderMap p x (lineFst.{v, w} k)) ≫ (a⁻¹).asIso.hom.val →
       g' ≫ P.map (squareZeroUnderMap p x (lineSnd.{v, w} k)) =
         P.map (squareZeroUnderMap p x (lineSnd.{v, w} k)) ≫ (b⁻¹).asIso.hom.val →
-      g ≫ g' = 𝟙 (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).1 := by
+      g ≫ g' = 𝟙 (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))).val := by
     intro a b g g' h1 h2 h1' h2'
     have ha : a.asIso.hom.val ≫ (a⁻¹).asIso.hom.val =
-        𝟙 (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).1 :=
+        𝟙 (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).val :=
       congrArg Subtype.val a.asIso.hom_inv_id
     have hb : b.asIso.hom.val ≫ (b⁻¹).asIso.hom.val =
-        𝟙 (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).1 :=
+        𝟙 (P.obj (squareZeroUnder p x (tgtLine.{v, w} k))).val :=
       congrArg Subtype.val b.asIso.hom_inv_id
     refine huniq _ _ ?_ ?_
     · rw [Category.assoc, h1', ← Category.assoc, h1, Category.assoc, ha, Category.comp_id,
@@ -676,13 +676,13 @@ private theorem transportAut_lineZero (a : Aut (P.obj (squareZeroUnder p x (tgtL
 /-- The scalar action preserves the kernel. -/
 private theorem scale_mem_ker (c : k)
     (a : infinitesimalAutomorphismKernel P (squareZeroUnderRed p x (tgtLine.{v, w} k))) :
-    P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1 ∈
+    P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.val ∈
       MonoidHom.ker (P.transportAutHom (squareZeroUnderRed p x (tgtLine.{v, w} k))) := by
   refine MonoidHom.mem_ker.mpr ?_
   change P.transportAut (squareZeroUnderRed p x (tgtLine.{v, w} k))
-    (P.transportAut (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1) = 1
+    (P.transportAut (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.val) = 1
   rw [transportAut_red_map]
-  exact MonoidHom.mem_ker.mp a.2
+  exact MonoidHom.mem_ker.mp a.property
 
 /-- The Rim-Schlessinger vector-space structure, in coordinate form. -/
 private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
@@ -692,19 +692,20 @@ private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
       ∃ _ : Module k (infinitesimalAutomorphismKernel P
           (squareZeroUnderRed p x (tgtLine.{v, w} k))),
         (∀ a b : infinitesimalAutomorphismKernel P (squareZeroUnderRed p x (tgtLine.{v, w} k)),
-            (a + b).1 = a.1 * b.1) ∧
+            (a + b).val = a.val * b.val) ∧
           ∀ (c : k) (a : infinitesimalAutomorphismKernel P
               (squareZeroUnderRed p x (tgtLine.{v, w} k))),
-            (c • a).1 = P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1 := by
+            (c • a).val = P.transportAutHom (squareZeroUnderMap p x
+                (lineScale.{v, w} k c)) a.val := by
   classical
   -- the Rim-Schlessinger comparison, as a choice of plane automorphism
   have key : ∀ a b : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k)),
       ∃! γ : Aut (P.obj (squareZeroUnder p x (tgtPlane.{v, w} k))),
-        P.transportAut (squareZeroUnderMap p x (lineFst.{v, w} k)) γ = a.1 ∧
-          P.transportAut (squareZeroUnderMap p x (lineSnd.{v, w} k)) γ = b.1 := fun a b =>
-    existsUnique_planeAut P hp a.1 b.1 ((mem_ker_transportAutHom_iff P _ a.1).mp a.2)
-      ((mem_ker_transportAutHom_iff P _ b.1).mp b.2)
+        P.transportAut (squareZeroUnderMap p x (lineFst.{v, w} k)) γ = a.val ∧
+          P.transportAut (squareZeroUnderMap p x (lineSnd.{v, w} k)) γ = b.val := fun a b =>
+    existsUnique_planeAut P hp a.val b.val ((mem_ker_transportAutHom_iff P _ a.val).mp a.property)
+      ((mem_ker_transportAutHom_iff P _ b.val).mp b.property)
   choose Γ hΓ using key
   -- the sum of two infinitesimal automorphisms
   have hsum_mem : ∀ a b : infinitesimalAutomorphismKernel P
@@ -718,7 +719,7 @@ private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
     rw [transportAut_red_map]
     have h2 : P.transportAut (squareZeroUnderRed p x (tgtLine.{v, w} k))
         (P.transportAut (squareZeroUnderMap p x (lineFst.{v, w} k)) (Γ a b)) = 1 := by
-      rw [(hΓ a b).1.1]; exact MonoidHom.mem_ker.mp a.2
+      rw [(hΓ a b).1.1]; exact MonoidHom.mem_ker.mp a.property
     rwa [transportAut_red_map] at h2
   -- additivity of the comparison
   have hΓmul : ∀ a b a' b' : infinitesimalAutomorphismKernel P
@@ -733,60 +734,61 @@ private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
   -- unit laws for the comparison
   have hΓone_right : ∀ a : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k)),
-      Γ a 1 = P.transportAut (squareZeroUnderMap p x (lineInl.{v, w} k)) a.1 := by
+      Γ a 1 = P.transportAut (squareZeroUnderMap p x (lineInl.{v, w} k)) a.val := by
     intro a
     refine ((hΓ a 1).2 _ ⟨?_, ?_⟩).symm
     · rw [transportAut_map_map, lineInl_fst, squareZeroUnderMap_id,
         P.transportAut_id]
     · rw [transportAut_map_map, lineInl_snd]
-      exact transportAut_lineZero P a.1 (MonoidHom.mem_ker.mp a.2)
+      exact transportAut_lineZero P a.val (MonoidHom.mem_ker.mp a.property)
   have hΓone_left : ∀ b : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k)),
-      Γ 1 b = P.transportAut (squareZeroUnderMap p x (lineInr.{v, w} k)) b.1 := by
+      Γ 1 b = P.transportAut (squareZeroUnderMap p x (lineInr.{v, w} k)) b.val := by
     intro b
     refine ((hΓ 1 b).2 _ ⟨?_, ?_⟩).symm
     · rw [transportAut_map_map, lineInr_fst]
-      exact transportAut_lineZero P b.1 (MonoidHom.mem_ker.mp b.2)
+      exact transportAut_lineZero P b.val (MonoidHom.mem_ker.mp b.property)
     · rw [transportAut_map_map, lineInr_snd, squareZeroUnderMap_id,
         P.transportAut_id]
   have hsum_one_right : ∀ a : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k)),
-      P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ a 1) = a.1 := by
+      P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ a 1) = a.val := by
     intro a
     rw [hΓone_right a, transportAut_map_map, lineInl_add,
       squareZeroUnderMap_id, P.transportAut_id]
   have hsum_one_left : ∀ b : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k)),
-      P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ 1 b) = b.1 := by
+      P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ 1 b) = b.val := by
     intro b
     rw [hΓone_left b, transportAut_map_map, lineInr_add,
       squareZeroUnderMap_id, P.transportAut_id]
   -- the Eckmann-Hilton step: the sum is the composition, which is therefore commutative
   have hsum_mul : ∀ a b : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k)),
-      P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ a b) = a.1 * b.1 := by
+      P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ a b) = a.val * b.val := by
     intro a b
     have h : Γ a b = Γ a 1 * Γ 1 b := by
       have := hΓmul a 1 1 b
       rwa [mul_one, one_mul] at this
     rw [h, transportAut_mul, hsum_one_right a, hsum_one_left b]
   have hcomm : ∀ a b : infinitesimalAutomorphismKernel P
-      (squareZeroUnderRed p x (tgtLine.{v, w} k)), a.1 * b.1 = b.1 * a.1 := by
+      (squareZeroUnderRed p x (tgtLine.{v, w} k)), a.val * b.val = b.val * a.val := by
     intro a b
     have h : Γ a b = Γ 1 b * Γ a 1 := by
       have := hΓmul 1 b a 1
       rwa [one_mul, mul_one] at this
-    have h2 : P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ a b) = b.1 * a.1 := by
+    have h2 : P.transportAut (squareZeroUnderMap p x (lineAdd.{v, w} k)) (Γ a b) =
+        b.val * a.val := by
       rw [h, transportAut_mul, hsum_one_left b, hsum_one_right a]
     exact (hsum_mul a b).symm.trans h2
   -- the scalar action
   have hpair : ∀ (c d : k) (a : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k))),
-      Γ ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1,
+      Γ ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.val,
           scale_mem_ker P c a⟩
-        ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k d)) a.1,
+        ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k d)) a.val,
           scale_mem_ker P d a⟩ =
-      P.transportAut (squareZeroUnderMap p x (linePair.{v, w} k c d)) a.1 := by
+      P.transportAut (squareZeroUnderMap p x (linePair.{v, w} k c d)) a.val := by
     intro c d a
     refine ((hΓ _ _).2 _ ⟨?_, ?_⟩).symm
     · rw [transportAut_map_map, linePair_fst]
@@ -803,15 +805,15 @@ private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
     Equiv.addCommGroup (Additive.ofMul (α := infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k))))
   have hadd : ∀ a b : infinitesimalAutomorphismKernel P
-      (squareZeroUnderRed p x (tgtLine.{v, w} k)), (a + b).1 = a.1 * b.1 := fun a b => rfl
+      (squareZeroUnderRed p x (tgtLine.{v, w} k)), (a + b).val = a.val * b.val := fun a b => rfl
   refine ⟨G, ?_⟩
   let SM : SMul k (infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k))) :=
-    ⟨fun c a => ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1,
+    ⟨fun c a => ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.val,
       scale_mem_ker P c a⟩⟩
   have hsmul : ∀ (c : k) (a : infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k))),
-      (c • a).1 = P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1 :=
+      (c • a).val = P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.val :=
     fun c a => rfl
   let MA : MulAction k (infinitesimalAutomorphismKernel P
       (squareZeroUnderRed p x (tgtLine.{v, w} k))) :=
@@ -820,7 +822,7 @@ private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
         exact P.transportAut_id _ _)
       mul_smul := fun c d a => Subtype.ext (by
         rw [hsmul, hsmul, hsmul]
-        change P.transportAut (squareZeroUnderMap p x (lineScale.{v, w} k (c * d))) a.1 = _
+        change P.transportAut (squareZeroUnderMap p x (lineScale.{v, w} k (c * d))) a.val = _
         rw [← lineScale_comp, squareZeroUnderMap_comp, P.transportAut_comp]
         rfl) }
   let DMA : DistribMulAction k (infinitesimalAutomorphismKernel P
@@ -834,15 +836,15 @@ private theorem kernel_vectorSpace_aux (hp : SatisfiesRS p) :
   refine ⟨{ add_smul := fun c d a => Subtype.ext ?_, zero_smul := fun a => Subtype.ext ?_ },
     hadd, hsmul⟩
   · rw [hsmul, hadd, hsmul, hsmul]
-    have h := hsum_mul ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.1,
-      scale_mem_ker P c a⟩ ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k d)) a.1,
+    have h := hsum_mul ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k c)) a.val,
+      scale_mem_ker P c a⟩ ⟨P.transportAutHom (squareZeroUnderMap p x (lineScale.{v, w} k d)) a.val,
       scale_mem_ker P d a⟩
     rw [hpair c d a, transportAut_map_map, linePair_add] at h
     exact h
   · rw [hsmul]
-    change P.transportAut (squareZeroUnderMap p x (lineScale.{v, w} k 0)) a.1 = _
+    change P.transportAut (squareZeroUnderMap p x (lineScale.{v, w} k 0)) a.val = _
     rw [lineScale_zero]
-    exact transportAut_lineZero P a.1 (MonoidHom.mem_ker.mp a.2)
+    exact transportAut_lineZero P a.val (MonoidHom.mem_ker.mp a.property)
 
 /-- **The Rim-Schlessinger vector-space structure.** On the infinitesimal automorphisms of a
 chosen pushforward, composition is commutative, and it is the addition of a `k`-vector space
@@ -854,10 +856,10 @@ private theorem kernel_vectorSpace (hp : SatisfiesRS p) :
       ∃ _ : Module k (infinitesimalAutomorphismKernel P
           (tangentReduction (p := p) (x := x))),
         (∀ a b : infinitesimalAutomorphismKernel P (tangentReduction (p := p) (x := x)),
-            (a + b).1 = a.1 * b.1) ∧
+            (a + b).val = a.val * b.val) ∧
           ∀ (c : k) (a : infinitesimalAutomorphismKernel P
               (tangentReduction (p := p) (x := x))),
-            (c • a).1 = P.transportAutHom (tangentScaling (p := p) (x := x) c) a.1 :=
+            (c • a).val = P.transportAutHom (tangentScaling (p := p) (x := x) c) a.val :=
   kernel_vectorSpace_aux P hp
 
 end Pushforward
@@ -886,8 +888,8 @@ public theorem exists_naturalLocalizedAutomorphismTangentVectorSpace
         letI := M
         (∀ a b, localizedTangentEquivKernel P (a + b) =
           localizedTangentEquivKernel P a * localizedTangentEquivKernel P b) ∧
-        (∀ (c : k) a, (localizedTangentEquivKernel P (c • a)).1 =
-          P.transportAutHom (tangentScaling c) (localizedTangentEquivKernel P a).1) := by
+        (∀ (c : k) a, (localizedTangentEquivKernel P (c • a)).val =
+          P.transportAutHom (tangentScaling c) (localizedTangentEquivKernel P a).val) := by
   classical
   obtain ⟨G, M, hadd, hsmulK⟩ := kernel_vectorSpace P hp
   let _ := G
@@ -934,8 +936,8 @@ public theorem naturalLocalizedTangentModule_spec (hp : SatisfiesRS p) :
     letI := naturalLocalizedTangentModule P hp
     (∀ a b, localizedTangentEquivKernel P (a + b) =
       localizedTangentEquivKernel P a * localizedTangentEquivKernel P b) ∧
-    (∀ (c : k) a, (localizedTangentEquivKernel P (c • a)).1 =
-      P.transportAutHom (tangentScaling c) (localizedTangentEquivKernel P a).1) :=
+    (∀ (c : k) a, (localizedTangentEquivKernel P (c • a)).val =
+      P.transportAutHom (tangentScaling c) (localizedTangentEquivKernel P a).val) :=
   Classical.choose_spec (Classical.choose_spec
     (exists_naturalLocalizedAutomorphismTangentVectorSpace P hp))
 
@@ -1033,15 +1035,15 @@ public theorem existsUnique_localizedTangentAutomorphismLinearEquiv
     let Vε := dualNumbersUnder (p := p) (x := x₀)
     ∃! E : localizedAutomorphismFunctorTangent P ≃ₗ[k]
         localizedAutomorphismFunctorTangent Q,
-      ∃ (H₀ : (P.obj U₀).1 ≅ (Q.obj V₀).1)
-          (Hε : (P.obj Uε).1 ≅ (Q.obj Vε).1),
+      ∃ (H₀ : (P.obj U₀).val ≅ (Q.obj V₀).val)
+          (Hε : (P.obj Uε).val ≅ (Q.obj Vε).val),
         (P.inclusion U₀ ≫ H₀.hom = j ≫ Q.inclusion V₀) ∧
         (P.inclusion Uε ≫ Hε.hom = j ≫ Q.inclusion Vε) ∧
         (∀ t : Uε.right,
-          (eqToHom (P.obj Uε).2.symm ≫ p.map Hε.hom ≫
-            eqToHom (Q.obj Vε).2).hom t = t) ∧
-        (∀ a, (localizedTangentEquivKernel P a).1.asIso.hom.val ≫ Hε.hom =
-          Hε.hom ≫ (localizedTangentEquivKernel Q (E a)).1.asIso.hom.val) := by
+          (eqToHom (P.obj Uε).property.symm ≫ p.map Hε.hom ≫
+            eqToHom (Q.obj Vε).property).hom t = t) ∧
+        (∀ a, (localizedTangentEquivKernel P a).val.asIso.hom.val ≫ Hε.hom =
+          Hε.hom ≫ (localizedTangentEquivKernel Q (E a)).val.asIso.hom.val) := by
   classical
   dsimp only
   let mE := dualCompare (p := p) x x₀
@@ -1128,127 +1130,128 @@ public theorem existsUnique_localizedTangentAutomorphismLinearEquiv
       Q.inclusion_map]
   -- explicit inverses, so that no opaque `inv` appears
   obtain ⟨HEi, hHE1, hHE2⟩ :
-      ∃ g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ⟶
-        (P.obj (dualNumbersUnder (p := p) (x := x))).1,
-      HE ≫ g = 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 ∧
-        g ≫ HE = 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 :=
+      ∃ g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ⟶
+        (P.obj (dualNumbersUnder (p := p) (x := x))).val,
+      HE ≫ g = 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val ∧
+        g ≫ HE = 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val :=
     ⟨inv HE, IsIso.hom_inv_id HE, IsIso.inv_hom_id HE⟩
-  obtain ⟨HZi, hHZ1, hHZ2⟩ : ∃ g : (Q.obj (specialFibreUnder (p := p) (x := x₀))).1 ⟶
-        (P.obj (specialFibreUnder (p := p) (x := x))).1,
-      HZ ≫ g = 𝟙 (P.obj (specialFibreUnder (p := p) (x := x))).1 ∧
-        g ≫ HZ = 𝟙 (Q.obj (specialFibreUnder (p := p) (x := x₀))).1 :=
+  obtain ⟨HZi, hHZ1, hHZ2⟩ : ∃ g : (Q.obj (specialFibreUnder (p := p) (x := x₀))).val ⟶
+        (P.obj (specialFibreUnder (p := p) (x := x))).val,
+      HZ ≫ g = 𝟙 (P.obj (specialFibreUnder (p := p) (x := x))).val ∧
+        g ≫ HZ = 𝟙 (Q.obj (specialFibreUnder (p := p) (x := x₀))).val :=
     ⟨inv HZ, IsIso.hom_inv_id HZ, IsIso.inv_hom_id HZ⟩
   -- conjugation by the comparison isomorphism
   have hconjlift :
-      ∀ g : (P.obj (dualNumbersUnder (p := p) (x := x))).1 ⟶
-        (P.obj (dualNumbersUnder (p := p) (x := x))).1,
+      ∀ g : (P.obj (dualNumbersUnder (p := p) (x := x))).val ⟶
+        (P.obj (dualNumbersUnder (p := p) (x := x))).val,
       p.IsHomLift (𝟙 (dualNumbersUnder (p := p) (x := x)).right) g →
       p.IsHomLift (𝟙 (dualNumbersUnder (p := p) (x := x₀)).right) (HEi ≫ g ≫ HE) := by
     intro g hg
     let _ := hg
     refine IsHomLift.of_fac' p (𝟙 (dualNumbersUnder (p := p) (x := x₀)).right) (HEi ≫ g ≫ HE)
-      (Q.obj (dualNumbersUnder (p := p) (x := x₀))).2
-      (Q.obj (dualNumbersUnder (p := p) (x := x₀))).2 ?_
-    have hpg : p.map g = 𝟙 (p.obj (P.obj (dualNumbersUnder (p := p) (x := x))).1) := by
+      (Q.obj (dualNumbersUnder (p := p) (x := x₀))).property
+      (Q.obj (dualNumbersUnder (p := p) (x := x₀))).property ?_
+    have hpg : p.map g = 𝟙 (p.obj (P.obj (dualNumbersUnder (p := p) (x := x))).val) := by
       rw [IsHomLift.fac' p (𝟙 (dualNumbersUnder (p := p) (x := x)).right) g]
       simp
-    have h : p.map (HEi ≫ g ≫ HE) = 𝟙 (p.obj (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1) := by
+    have h : p.map (HEi ≫ g ≫ HE) =
+        𝟙 (p.obj (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val) := by
       rw [p.map_comp, p.map_comp, hpg, Category.id_comp, ← p.map_comp, hHE2, p.map_id]
     rw [h]
     simp
   have hconjliftQ :
-      ∀ g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ⟶
-        (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1,
+      ∀ g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ⟶
+        (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val,
       p.IsHomLift (𝟙 (dualNumbersUnder (p := p) (x := x₀)).right) g →
       p.IsHomLift (𝟙 (dualNumbersUnder (p := p) (x := x)).right) (HE ≫ g ≫ HEi) := by
     intro g hg
     let _ := hg
     refine IsHomLift.of_fac' p (𝟙 (dualNumbersUnder (p := p) (x := x)).right) (HE ≫ g ≫ HEi)
-      (P.obj (dualNumbersUnder (p := p) (x := x))).2
-      (P.obj (dualNumbersUnder (p := p) (x := x))).2 ?_
-    have hpg : p.map g = 𝟙 (p.obj (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1) := by
+      (P.obj (dualNumbersUnder (p := p) (x := x))).property
+      (P.obj (dualNumbersUnder (p := p) (x := x))).property ?_
+    have hpg : p.map g = 𝟙 (p.obj (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val) := by
       rw [IsHomLift.fac' p (𝟙 (dualNumbersUnder (p := p) (x := x₀)).right) g]
       simp
-    have h : p.map (HE ≫ g ≫ HEi) = 𝟙 (p.obj (P.obj (dualNumbersUnder (p := p) (x := x))).1) := by
+    have h : p.map (HE ≫ g ≫ HEi) = 𝟙 (p.obj (P.obj (dualNumbersUnder (p := p) (x := x))).val) := by
       rw [p.map_comp, p.map_comp, hpg, Category.id_comp, ← p.map_comp, hHE1, p.map_id]
     rw [h]
     simp
-  have hcancelP : ∀ f g : (P.obj (dualNumbersUnder (p := p) (x := x))).1 ⟶
-      (P.obj (dualNumbersUnder (p := p) (x := x))).1,
+  have hcancelP : ∀ f g : (P.obj (dualNumbersUnder (p := p) (x := x))).val ⟶
+      (P.obj (dualNumbersUnder (p := p) (x := x))).val,
       (HEi ≫ f ≫ HE) ≫ (HEi ≫ g ≫ HE) = HEi ≫ (f ≫ g) ≫ HE := by
     intro f g
     calc (HEi ≫ f ≫ HE) ≫ (HEi ≫ g ≫ HE)
         = HEi ≫ f ≫ (HE ≫ HEi) ≫ g ≫ HE := by simp only [Category.assoc]
-      _ = HEi ≫ f ≫ 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 ≫ g ≫ HE := by rw [hHE1]
+      _ = HEi ≫ f ≫ 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val ≫ g ≫ HE := by rw [hHE1]
       _ = HEi ≫ (f ≫ g) ≫ HE := by simp only [Category.id_comp, Category.assoc]
-  have hcancelQ : ∀ f g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ⟶
-      (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1,
+  have hcancelQ : ∀ f g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ⟶
+      (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val,
       (HE ≫ f ≫ HEi) ≫ (HE ≫ g ≫ HEi) = HE ≫ (f ≫ g) ≫ HEi := by
     intro f g
     calc (HE ≫ f ≫ HEi) ≫ (HE ≫ g ≫ HEi)
         = HE ≫ f ≫ (HEi ≫ HE) ≫ g ≫ HEi := by simp only [Category.assoc]
-      _ = HE ≫ f ≫ 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ≫ g ≫ HEi := by rw [hHE2]
+      _ = HE ≫ f ≫ 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ≫ g ≫ HEi := by rw [hHE2]
       _ = HE ≫ (f ≫ g) ≫ HEi := by simp only [Category.id_comp, Category.assoc]
-  have hidP : HEi ≫ 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 ≫ HE =
-      𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 := by
+  have hidP : HEi ≫ 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val ≫ HE =
+      𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val := by
     rw [Category.id_comp, hHE2]
-  have hidQ : HE ≫ 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ≫ HEi =
-      𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 := by
+  have hidQ : HE ≫ 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ≫ HEi =
+      𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val := by
     rw [Category.id_comp, hHE1]
-  have hPQP : ∀ f : (P.obj (dualNumbersUnder (p := p) (x := x))).1 ⟶
-        (P.obj (dualNumbersUnder (p := p) (x := x))).1,
+  have hPQP : ∀ f : (P.obj (dualNumbersUnder (p := p) (x := x))).val ⟶
+        (P.obj (dualNumbersUnder (p := p) (x := x))).val,
       HE ≫ (HEi ≫ f ≫ HE) ≫ HEi = f := by
     intro f
     calc HE ≫ (HEi ≫ f ≫ HE) ≫ HEi
         = (HE ≫ HEi) ≫ f ≫ HE ≫ HEi := by simp only [Category.assoc]
-      _ = 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 ≫ f ≫
-            𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 := by rw [hHE1]
+      _ = 𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val ≫ f ≫
+            𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val := by rw [hHE1]
       _ = f := by simp only [Category.id_comp, Category.comp_id]
-  have hQPQ : ∀ g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ⟶
-        (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1,
+  have hQPQ : ∀ g : (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ⟶
+        (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val,
       HEi ≫ (HE ≫ g ≫ HEi) ≫ HE = g := by
     intro g
     calc HEi ≫ (HE ≫ g ≫ HEi) ≫ HE
         = (HEi ≫ HE) ≫ g ≫ HEi ≫ HE := by simp only [Category.assoc]
-      _ = 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ≫ g ≫
-            𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 := by rw [hHE2]
+      _ = 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ≫ g ≫
+            𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val := by rw [hHE2]
       _ = g := by simp only [Category.id_comp, Category.comp_id]
   let Φ : Aut (P.obj (dualNumbersUnder (p := p) (x := x))) →
       Aut (Q.obj (dualNumbersUnder (p := p) (x := x₀))) := fun α =>
     Aut.of
-    { hom := ⟨HEi ≫ α.asIso.hom.val ≫ HE, hconjlift α.asIso.hom.val α.asIso.hom.2⟩
-      inv := ⟨HEi ≫ α.asIso.inv.val ≫ HE, hconjlift α.asIso.inv.val α.asIso.inv.2⟩
+    { hom := ⟨HEi ≫ α.asIso.hom.val ≫ HE, hconjlift α.asIso.hom.val α.asIso.hom.property⟩
+      inv := ⟨HEi ≫ α.asIso.inv.val ≫ HE, hconjlift α.asIso.inv.val α.asIso.inv.property⟩
       hom_inv_id := Functor.Fiber.hom_ext (by
         change (HEi ≫ α.asIso.hom.val ≫ HE) ≫ (HEi ≫ α.asIso.inv.val ≫ HE) =
-          𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1
+          𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val
         have h : α.asIso.hom.val ≫ α.asIso.inv.val =
-            𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 :=
+            𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val :=
           congrArg Subtype.val α.asIso.hom_inv_id
         rw [hcancelP, h, hidP])
       inv_hom_id := Functor.Fiber.hom_ext (by
         change (HEi ≫ α.asIso.inv.val ≫ HE) ≫ (HEi ≫ α.asIso.hom.val ≫ HE) =
-          𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1
+          𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val
         have h : α.asIso.inv.val ≫ α.asIso.hom.val =
-            𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1 :=
+            𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val :=
           congrArg Subtype.val α.asIso.inv_hom_id
         rw [hcancelP, h, hidP]) }
   let Ψ : Aut (Q.obj (dualNumbersUnder (p := p) (x := x₀))) →
       Aut (P.obj (dualNumbersUnder (p := p) (x := x))) := fun β =>
     Aut.of
-    { hom := ⟨HE ≫ β.asIso.hom.val ≫ HEi, hconjliftQ β.asIso.hom.val β.asIso.hom.2⟩
-      inv := ⟨HE ≫ β.asIso.inv.val ≫ HEi, hconjliftQ β.asIso.inv.val β.asIso.inv.2⟩
+    { hom := ⟨HE ≫ β.asIso.hom.val ≫ HEi, hconjliftQ β.asIso.hom.val β.asIso.hom.property⟩
+      inv := ⟨HE ≫ β.asIso.inv.val ≫ HEi, hconjliftQ β.asIso.inv.val β.asIso.inv.property⟩
       hom_inv_id := Functor.Fiber.hom_ext (by
         change (HE ≫ β.asIso.hom.val ≫ HEi) ≫ (HE ≫ β.asIso.inv.val ≫ HEi) =
-          𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1
+          𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val
         have h : β.asIso.hom.val ≫ β.asIso.inv.val =
-            𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 :=
+            𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val :=
           congrArg Subtype.val β.asIso.hom_inv_id
         rw [hcancelQ, h, hidQ])
       inv_hom_id := Functor.Fiber.hom_ext (by
         change (HE ≫ β.asIso.inv.val ≫ HEi) ≫ (HE ≫ β.asIso.hom.val ≫ HEi) =
-          𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).1
+          𝟙 (P.obj (dualNumbersUnder (p := p) (x := x))).val
         have h : β.asIso.inv.val ≫ β.asIso.hom.val =
-            𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 :=
+            𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val :=
           congrArg Subtype.val β.asIso.inv_hom_id
         rw [hcancelQ, h, hidQ]) }
   have hΨΦ : ∀ α, Ψ (Φ α) = α := by
@@ -1375,11 +1378,11 @@ public theorem existsUnique_localizedTangentAutomorphismLinearEquiv
   let EQk := localizedTangentEquivKernel Q
   let eK : infinitesimalAutomorphismKernel P (tangentReduction (p := p) (x := x)) ≃
       infinitesimalAutomorphismKernel Q (tangentReduction (p := p) (x := x₀)) :=
-    { toFun := fun a => ⟨Φ a.1, hΦker a.1 a.2⟩
-      invFun := fun b => ⟨Ψ b.1, hΨker b.1 b.2⟩
-      left_inv := fun a => Subtype.ext (hΨΦ a.1)
-      right_inv := fun b => Subtype.ext (hΦΨ b.1) }
-  have heKmul : ∀ α β, eK (α * β) = eK α * eK β := fun α β => Subtype.ext (hΦmul α.1 β.1)
+    { toFun := fun a => ⟨Φ a.val, hΦker a.val a.property⟩
+      invFun := fun b => ⟨Ψ b.val, hΨker b.val b.property⟩
+      left_inv := fun a => Subtype.ext (hΨΦ a.val)
+      right_inv := fun b => Subtype.ext (hΦΨ b.val) }
+  have heKmul : ∀ α β, eK (α * β) = eK α * eK β := fun α β => Subtype.ext (hΦmul α.val β.val)
   let _ : AddCommGroup (localizedAutomorphismFunctorTangent P) :=
     naturalLocalizedTangentAddCommGroup P hp
   let _ : Module k (localizedAutomorphismFunctorTangent P) :=
@@ -1404,21 +1407,21 @@ public theorem existsUnique_localizedTangentAutomorphismLinearEquiv
   have hsmul : ∀ (c : k) a, E0 (c • a) = c • E0 a := by
     intro c a
     refine EQk.injective (Subtype.ext ?_)
-    calc (EQk (E0 (c • a))).1 = (eK (EPk (c • a))).1 := congrArg Subtype.val (hE0 (c • a))
-      _ = Φ (EPk (c • a)).1 := rfl
-      _ = Φ (P.transportAutHom (tangentScaling (p := p) (x := x) c) (EPk a).1) :=
+    calc (EQk (E0 (c • a))).val = (eK (EPk (c • a))).val := congrArg Subtype.val (hE0 (c • a))
+      _ = Φ (EPk (c • a)).val := rfl
+      _ = Φ (P.transportAutHom (tangentScaling (p := p) (x := x) c) (EPk a).val) :=
           congrArg Φ (hPsmul c a)
-      _ = Q.transportAutHom (tangentScaling (p := p) (x := x₀) c) (Φ (EPk a).1) := by
-          have h := hΦscale c (EPk a).1
+      _ = Q.transportAutHom (tangentScaling (p := p) (x := x₀) c) (Φ (EPk a).val) := by
+          have h := hΦscale c (EPk a).val
           exact h.symm
-      _ = Q.transportAutHom (tangentScaling (p := p) (x := x₀) c) (EQk (E0 a)).1 := by
+      _ = Q.transportAutHom (tangentScaling (p := p) (x := x₀) c) (EQk (E0 a)).val := by
           rw [hE0 a]
           rfl
-      _ = (EQk (c • E0 a)).1 := (hQsmul c (E0 a)).symm
-  have hcond4 : ∀ a, (EPk a).1.asIso.hom.val ≫ HE = HE ≫ (EQk (E0 a)).1.asIso.hom.val := by
+      _ = (EQk (c • E0 a)).val := (hQsmul c (E0 a)).symm
+  have hcond4 : ∀ a, (EPk a).val.asIso.hom.val ≫ HE = HE ≫ (EQk (E0 a)).val.asIso.hom.val := by
     intro a
     rw [hE0 a]
-    change (EPk a).1.asIso.hom.val ≫ HE = HE ≫ HEi ≫ (EPk a).1.asIso.hom.val ≫ HE
+    change (EPk a).val.asIso.hom.val ≫ HE = HE ≫ HEi ≫ (EPk a).val.asIso.hom.val ≫ HE
     rw [← Category.assoc, hHE1, Category.id_comp]
   let EL : localizedAutomorphismFunctorTangent P ≃ₗ[k]
       localizedAutomorphismFunctorTangent Q :=
@@ -1430,21 +1433,21 @@ public theorem existsUnique_localizedTangentAutomorphismLinearEquiv
       right_inv := E0.right_inv }
   refine ⟨EL, ⟨⟨HZ, HZi, hHZ1, hHZ2⟩, ⟨HE, HEi, hHE1, hHE2⟩, hHZfac, hHEfac, ?_, hcond4⟩, ?_⟩
   · intro t
-    have hm : eqToHom (P.obj (dualNumbersUnder (p := p) (x := x))).2.symm ≫ p.map HE ≫
-        eqToHom (Q.obj (dualNumbersUnder (p := p) (x := x₀))).2 = mE := by
+    have hm : eqToHom (P.obj (dualNumbersUnder (p := p) (x := x))).property.symm ≫ p.map HE ≫
+        eqToHom (Q.obj (dualNumbersUnder (p := p) (x := x₀))).property = mE := by
       rw [IsHomLift.fac' p mE HE]
       simp
     rw [hm]
     exact dualCompare_apply x x₀ t
   · intro E' hE'
     obtain ⟨H₀', Hε', h1', h2', h3', h4'⟩ := hE'
-    have hmE' : eqToHom (P.obj (dualNumbersUnder (p := p) (x := x))).2.symm ≫ p.map Hε'.hom ≫
-        eqToHom (Q.obj (dualNumbersUnder (p := p) (x := x₀))).2 = mE :=
+    have hmE' : eqToHom (P.obj (dualNumbersUnder (p := p) (x := x))).property.symm ≫ p.map Hε'.hom ≫
+        eqToHom (Q.obj (dualNumbersUnder (p := p) (x := x₀))).property = mE :=
       ArtinianLocalAlgCat.hom_ext (AlgHom.ext fun t =>
         (h3' t).trans (dualCompare_apply x x₀ t).symm)
     have hlift' : p.IsHomLift mE Hε'.hom := by
-      refine IsHomLift.of_fac' p mE Hε'.hom (P.obj (dualNumbersUnder (p := p) (x := x))).2
-        (Q.obj (dualNumbersUnder (p := p) (x := x₀))).2 ?_
+      refine IsHomLift.of_fac' p mE Hε'.hom (P.obj (dualNumbersUnder (p := p) (x := x))).property
+        (Q.obj (dualNumbersUnder (p := p) (x := x₀))).property ?_
       rw [← hmE']
       simp
     let _ := hlift'
@@ -1453,18 +1456,18 @@ public theorem existsUnique_localizedTangentAutomorphismLinearEquiv
         (P.inclusion (dualNumbersUnder (p := p) (x := x))) hfacE
         (j ≫ Q.inclusion (dualNumbersUnder (p := p) (x := x₀))) Hε'.hom h2'
     refine LinearEquiv.ext fun a => ?_
-    have h4 : (EPk a).1.asIso.hom.val ≫ HE = HE ≫ (EQk (E' a)).1.asIso.hom.val := by
+    have h4 : (EPk a).val.asIso.hom.val ≫ HE = HE ≫ (EQk (E' a)).val.asIso.hom.val := by
       rw [← hHε']
       exact h4' a
-    have hval : (EQk (E' a)).1.asIso.hom.val = (EQk (E0 a)).1.asIso.hom.val := by
-      calc (EQk (E' a)).1.asIso.hom.val
-          = 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).1 ≫ (EQk (E' a)).1.asIso.hom.val :=
+    have hval : (EQk (E' a)).val.asIso.hom.val = (EQk (E0 a)).val.asIso.hom.val := by
+      calc (EQk (E' a)).val.asIso.hom.val
+          = 𝟙 (Q.obj (dualNumbersUnder (p := p) (x := x₀))).val ≫ (EQk (E' a)).val.asIso.hom.val :=
             (Category.id_comp _).symm
-        _ = (HEi ≫ HE) ≫ (EQk (E' a)).1.asIso.hom.val := by rw [hHE2]
-        _ = HEi ≫ HE ≫ (EQk (E' a)).1.asIso.hom.val := Category.assoc _ _ _
-        _ = HEi ≫ HE ≫ (EQk (E0 a)).1.asIso.hom.val := by rw [← h4, hcond4 a]
-        _ = (HEi ≫ HE) ≫ (EQk (E0 a)).1.asIso.hom.val := (Category.assoc _ _ _).symm
-        _ = (EQk (E0 a)).1.asIso.hom.val := by rw [hHE2, Category.id_comp]
+        _ = (HEi ≫ HE) ≫ (EQk (E' a)).val.asIso.hom.val := by rw [hHE2]
+        _ = HEi ≫ HE ≫ (EQk (E' a)).val.asIso.hom.val := Category.assoc _ _ _
+        _ = HEi ≫ HE ≫ (EQk (E0 a)).val.asIso.hom.val := by rw [← h4, hcond4 a]
+        _ = (HEi ≫ HE) ≫ (EQk (E0 a)).val.asIso.hom.val := (Category.assoc _ _ _).symm
+        _ = (EQk (E0 a)).val.asIso.hom.val := by rw [hHE2, Category.id_comp]
     exact EQk.injective
       (Subtype.ext (Aut.ext (Iso.ext (Functor.Fiber.hom_ext hval))))
 

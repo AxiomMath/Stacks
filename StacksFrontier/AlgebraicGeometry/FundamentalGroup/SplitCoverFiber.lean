@@ -63,7 +63,7 @@ def splitCoverFiberPoint (i : ι) : (finiteEtaleFiberFunctor x).obj (splitCover 
 /-- The lift of `x` attached to a copy of the base is `x` followed by the inclusion of that
 copy. -/
 theorem splitCoverFiberPoint_val (i : ι) :
-    (splitCoverFiberPoint x ι i).1 = x.hom ≫ Sigma.ι (fun _ : ι ↦ X) i :=
+    (splitCoverFiberPoint x ι i).val = x.hom ≫ Sigma.ι (fun _ : ι ↦ X) i :=
   rfl
 
 /-- **Every point of the geometric fibre of the split cover lies in one of the copies of the
@@ -79,17 +79,17 @@ theorem exists_splitCoverFiberPoint_eq
     intro q
     obtain ⟨⟨i, p⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk (fun _ : ι ↦ X)).surjective q
     exact ⟨i, p, (AlgebraicGeometry.sigmaMk_mk (fun _ : ι ↦ X) i p).symm⟩
-  obtain ⟨i, p, hp⟩ := hgen (y.1.base default)
-  have hrange : Set.range y.1.base ⊆ Set.range (Sigma.ι (fun _ : ι ↦ X) i).base := by
+  obtain ⟨i, p, hp⟩ := hgen (y.val.base default)
+  have hrange : Set.range y.val.base ⊆ Set.range (Sigma.ι (fun _ : ι ↦ X) i).base := by
     rintro _ ⟨a, rfl⟩
     rw [hsub.allEq a default]
     exact ⟨p, hp⟩
   refine ⟨i, Subtype.ext ?_⟩
-  have hlift := IsOpenImmersion.lift_fac (Sigma.ι (fun _ : ι ↦ X) i) y.1 hrange
-  have h1 : IsOpenImmersion.lift (Sigma.ι (fun _ : ι ↦ X) i) y.1 hrange ≫ 𝟙 X = x.hom := by
-    have e := (congrArg (fun k ↦ k ≫ Sigma.desc (fun _ : ι ↦ (𝟙 X : X ⟶ X))) hlift).trans y.2
+  have hlift := IsOpenImmersion.lift_fac (Sigma.ι (fun _ : ι ↦ X) i) y.val hrange
+  have h1 : IsOpenImmersion.lift (Sigma.ι (fun _ : ι ↦ X) i) y.val hrange ≫ 𝟙 X = x.hom := by
+    have e := (congrArg (fun k ↦ k ≫ Sigma.desc (fun _ : ι ↦ (𝟙 X : X ⟶ X))) hlift).trans y.property
     rwa [Category.assoc, Sigma.ι_comp_desc] at e
-  have hx : IsOpenImmersion.lift (Sigma.ι (fun _ : ι ↦ X) i) y.1 hrange = x.hom :=
+  have hx : IsOpenImmersion.lift (Sigma.ι (fun _ : ι ↦ X) i) y.val hrange = x.hom :=
     (Category.comp_id _).symm.trans h1
   exact (congrArg (fun k ↦ k ≫ Sigma.ι (fun _ : ι ↦ X) i) hx).symm.trans hlift
 

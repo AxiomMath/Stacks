@@ -225,7 +225,7 @@ theorem exists_extension_of_ne_two [IsIntegral X] [IsNoetherian X] (hreg : IsReg
     intro x hx
     refine closure_subset_iff_isClosed.mp fun z hz => ?_
     have hxz : x ⤳ z := specializes_iff_mem_closure.mpr hz
-    have hzU : z ∉ f.domain := fun hzU => hx (hxz.mem_open f.domain.2 hzU)
+    have hzU : z ∉ f.domain := fun hzU => hx (hxz.mem_open f.domain.is_open' hzU)
     by_contra hzx
     have hlt : z < x := lt_of_le_not_ge (Scheme.le_iff_specializes.mpr hxz) fun hxz' =>
       hzx (inseparable_iff_specializes_and.mpr
@@ -234,7 +234,8 @@ theorem exists_extension_of_ne_two [IsIntegral X] [IsNoetherian X] (hreg : IsReg
     rw [hco z hzU, hco x hx] at this
     exact absurd this (by norm_num)
   have hfin : ((f.domain : Set X)ᶜ).Finite :=
-    Stacks.ResolutionOfSurfaces.finite_of_forall_isClosed_singleton f.domain.2.isClosed_compl hpt
+    Stacks.ResolutionOfSurfaces.finite_of_forall_isClosed_singleton
+      f.domain.is_open'.isClosed_compl hpt
   obtain ⟨f₁, hff₁, hf₁base, hres, hF⟩ :=
     Scheme.PartialMap.exists_extension_of_finset_ringKrullDim_eq_one (S := X) f
       (by change f.hom ≫ G.hom = f.domain.ι ≫ 𝟙 X; rw [Category.comp_id]; exact hf)
@@ -267,7 +268,7 @@ theorem exists_extension_of_eq_two_of_rigid (hrigid : ProjectiveLineRigidity.{u}
   let : X.Over X := ⟨𝟙 X⟩
   let : G.left.Over X := ⟨G.hom⟩
   have : IsProper (G.left ↘ X) := ‹IsProper G.hom›
-  have : f.IsOver X := Scheme.PartialMap.isOver_iff.mpr
+  have : f.IsOver (X ↘ X) (G.left ↘ X) := Scheme.PartialMap.isOver_iff.mpr
     (by change f.hom ≫ G.hom = f.domain.ι ≫ 𝟙 X; rw [Category.comp_id]; exact hf)
   obtain ⟨Z, p, h, hp, hhS, hagree⟩ := exists_pointBlowupChain_resolving_partialMap_of_dim_two
     (S := X) (fun x => hreg.isRegularLocalRing_stalk x) hdim f

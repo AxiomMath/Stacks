@@ -292,7 +292,7 @@ private lemma sum_pow_range_eq_zero (hsplit :
   have hright : (X ^ ℓ - 1 : A[X]).coeff (ℓ - 1) = 0 := by
     have hne0 : ℓ - 1 ≠ 0 := by omega
     have hne : ℓ - 1 ≠ ℓ := by omega
-    simp [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_one, hne0, hne]
+    simp [Polynomial.coeff_X_pow, Polynomial.coeff_one, hne0, hne]
   have hsum : (∑ i : ZMod ℓ, ζ ^ i.val) = 0 := by
     rw [hprod'] at hcoef
     rw [hright] at hcoef

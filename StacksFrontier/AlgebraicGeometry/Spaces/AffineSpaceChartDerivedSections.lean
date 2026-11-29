@@ -29,6 +29,9 @@ So the action of `Γ(X, 𝒪_X) = Γ(T', 𝒪)` on `RΓ(X, K)` is visible in `D(
   `RΓ_A(X, K) ≅ RΓ(U, K)|_A`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,13 +40,10 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] HasDerivedCategory.standard
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  {T' : BigFppfOver B S hS} (e : X.1 ≅ yoneda.obj T')
+  {T' : BigFppfOver B S hS} (e : X.obj ≅ yoneda.obj T')
 
 /-- **The chart morphism of the chart given by an isomorphism `X ≅ h_{T'}` is an isomorphism**
 `h_{T'} ≅ X` of algebraic spaces. -/
@@ -61,7 +61,7 @@ variable {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T
 /-- The scheme of the chart given by an isomorphism `X ≅ h_{T'}` with `T'` affine is affine. -/
 instance isAffine_toScheme_etaleChartOfIso :
     IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS X.1).obj (etaleChartOfIso B S hS e))) :=
+      ((SmallEtale.toOver B S hS X.obj).obj (etaleChartOfIso B S hS e))) :=
   inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
 
 /-- The morphism `T' ⟶ T` of the site whose Yoneda image is `e⁻¹ ≫ h`. -/
@@ -86,7 +86,7 @@ def derivedPushforwardSectionsIsoEtaleChartOfIso (K : spaceDerivedCategory B S h
       (StacksDraft.ringRestrictScalars
         (representedAffineCommRingCatHom B S hS (etaleChartOfIsoBaseHom e h)).hom).obj
         ((Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.derivedSections
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
           (etaleChartOfIso B S hS e)).obj K) :=
   (representedAffineDerivedSections B S hS T).mapIso
       (derivedModulePushforwardCompPullbackIso (etaleChartOfIsoSpaceIso e) h K).symm ≪≫

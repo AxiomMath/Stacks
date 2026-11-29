@@ -128,7 +128,7 @@ instance isIso_boundedUnitBig_app
       ((InjectiveObject.ι _).mapHomotopyCategoryPlus.obj Z)) := by
   obtain ⟨n, hn⟩ := (HomotopyCategory.plus_quotient_obj_iff
     ((InjectiveObject.ι _).mapHomotopyCategoryPlus.obj Z).obj.as).1
-    ((InjectiveObject.ι _).mapHomotopyCategoryPlus.obj Z).2
+    ((InjectiveObject.ι _).mapHomotopyCategoryPlus.obj Z).property
   have := hn
   have hKI : CochainComplex.IsKInjective
       ((InjectiveObject.ι _).mapHomotopyCategoryPlus.obj Z).obj.as :=

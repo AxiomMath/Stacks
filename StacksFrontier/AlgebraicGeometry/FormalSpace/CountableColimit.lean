@@ -126,7 +126,7 @@ private theorem coproduct_arrows_mem_bigFppfOverTopology (B : BigFppfSite.{u}) (
   let Y : ι → Scheme.{u} := fun i ↦ H.obj (V i)
   let cS : Cofan Y := Cofan.mk (H.obj c.pt) fun i ↦ H.map (c.inj i)
   have hcS : IsColimit cS :=
-    (Cofan.isColimitMapCoconeEquiv H V c).1 (isColimitOfPreserves H hc)
+    (Cofan.isColimitMapCoconeEquiv H V c).toFun (isColimitOfPreserves H hc)
   let e : H.obj c.pt ≅ ∐ Y :=
     IsColimit.coconePointUniqueUpToIso hcS (coproductIsCoproduct Y)
   have hopen : ∀ i, IsOpenImmersion (cS.inj i) := by

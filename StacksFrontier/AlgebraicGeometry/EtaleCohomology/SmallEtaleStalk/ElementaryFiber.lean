@@ -179,14 +179,14 @@ elementary étale neighbourhoods of `(X, x)`: a lift is sent to the étale neigh
 and a morphism of lifts to the underlying morphism of schemes. -/
 public def toElementaryEtaleNeighborhood (X : Scheme.{u}) (x : X) :
     (elementaryEtaleFiber X x).Elements ⥤ ElementaryEtaleNeighborhood X x where
-  obj j := ⟨etaleNeighborhoodOfFiber j.2, isElementary_etaleNeighborhoodOfFiber j.2⟩
+  obj j := ⟨etaleNeighborhoodOfFiber j.val, isElementary_etaleNeighborhoodOfFiber j.val⟩
   map {j j'} f := ObjectProperty.homMk
-    { hom := f.1.left
-      over := MorphismProperty.Over.w f.1
+    { hom := f.hom.left
+      over := MorphismProperty.Over.w f.hom
       map_point := by
         have h := congrArg
-          (fun g : Over.mk (X.fromSpecResidueField x) ⟶ (Scheme.Etale.forget X).obj j'.1 =>
-            g.left (default : Spec (X.residueField x))) f.2
+          (fun g : Over.mk (X.fromSpecResidueField x) ⟶ (Scheme.Etale.forget X).obj j'.obj =>
+            g.left (default : Spec (X.residueField x))) f.map_val
         exact h }
   map_id _ := rfl
   map_comp _ _ := rfl

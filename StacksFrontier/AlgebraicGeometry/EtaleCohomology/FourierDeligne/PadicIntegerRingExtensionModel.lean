@@ -99,7 +99,7 @@ def padicIntegerRingMap : integralClosure ℤ_[ℓ] E →+* integralClosure ℤ_
   haveI := isScalarTower_padicInt_padicIntAlgebraOfRat ℓ E L
   ((algebraMap E L).comp (integralClosure ℤ_[ℓ] E).val.toRingHom).codRestrict
     (integralClosure ℤ_[ℓ] L) fun x =>
-      (mem_integralClosure_iff _ _).2 (x.2.map (IsScalarTower.toAlgHom ℤ_[ℓ] E L))
+      (mem_integralClosure_iff _ _).2 (x.property.map (IsScalarTower.toAlgHom ℤ_[ℓ] E L))
 
 /-- The image of `x` under `padicIntegerRingMap` is `algebraMap E L x`, as an element of `L`. -/
 @[simp]

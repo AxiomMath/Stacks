@@ -103,8 +103,6 @@ section
 
 section
 
-set_option maxRecDepth 4096
-
 open scoped TensorProduct
 
 universe u v w
@@ -123,8 +121,6 @@ public def HasSerreCondition (R : Type u) [CommRing R] (n : ℕ) : Prop :=
 end
 
 section
-
-set_option maxRecDepth 4096
 
 open scoped TensorProduct
 

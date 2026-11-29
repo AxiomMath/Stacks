@@ -259,17 +259,17 @@ theorem exists_isPullback_universalQuasiFiniteMorphismLift {Y X : Scheme.{u}} {f
       ((hasLocalSquareRelativeGlobalCompleteIntersection_iff f).mpr ⟨hqf, hsyn⟩) y
   have := hn
   have := hd
-  let _ : Algebra Γ(X, U.1) Γ(Y, V.1) := (f.appLE U.1 V.1 hVU).hom.toAlgebra
-  let φ : universalCoefficientRingLift.{u} n d →+* Γ(X, U.1) :=
+  let _ : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
+  let φ : universalCoefficientRingLift.{u} n d →+* Γ(X, U.val) :=
     φ₀.comp ULift.ringEquiv.toRingHom
   have hrel : ∀ i, MvPolynomial.map φ (universalPolynomialLift n d i) = P.relation i := by
     intro i
     rw [← hrel₀, ← map_universalPolynomialLift.{u} n d i, MvPolynomial.map_map]
   obtain ⟨g, hsqU⟩ := exists_isPullback_Spec_universalAmbientMorphismLift n d φ P hrel
-  have hV : IsAffineOpen V.1 := V.2
-  have hU : IsAffineOpen U.1 := U.2
+  have hV : IsAffineOpen V.val := V.property
+  have hU : IsAffineOpen U.val := U.property
   have hgeom := isPullback_resLE_of_isPullback_SpecMap_appLE f hU hV hVU hsqU
-  refine ⟨U.1, V.1, hyV, hVU, n, d, hn, hd,
+  refine ⟨U.val, V.val, hyV, hVU, n, d, hn, hd,
     hU.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom φ), ?_⟩
   have hfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn
   have hambFT : LocallyOfFiniteType (universalAmbientMorphismLift.{u} n d) := inferInstance
@@ -279,7 +279,7 @@ theorem exists_isPullback_universalQuasiFiniteMorphismLift {Y X : Scheme.{u}} {f
       hsqU.flip
     rintro _ ⟨z, rfl⟩
     have hz := (mem_quasiFiniteLocus_iff
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.1) Γ(Y, V.1)))) (hV.isoSpec.hom z)).mpr
+      (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) Γ(Y, V.val)))) (hV.isoSpec.hom z)).mpr
       (((forall_quasiFiniteAt_iff _).mpr
         ⟨(HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
             (HasRingHomProperty.appLE (@LocallyOfFiniteType) f inferInstance U V hVU),
@@ -290,7 +290,7 @@ theorem exists_isPullback_universalQuasiFiniteMorphismLift {Y X : Scheme.{u}} {f
     exact ⟨⟨_, (mem_universalQuasiFiniteOpenLift_iff n d _).mpr
       ((mem_quasiFiniteLocus_iff _ _).mp hz)⟩, rfl⟩
   refine ⟨(IsOpenImmersion.lift (universalQuasiFiniteOpenLift.{u} n d).ι _ hrange :
-    V.1.toScheme ⟶ (universalQuasiFiniteOpenLift.{u} n d).toScheme), ?_⟩
+    V.val.toScheme ⟶ (universalQuasiFiniteOpenLift.{u} n d).toScheme), ?_⟩
   have hpaste := ((IsOpenImmersion.isPullback_lift_id _ (universalQuasiFiniteOpenLift.{u} n d).ι
     hrange).paste_vert hgeom.flip).flip
   rw [Category.id_comp] at hpaste

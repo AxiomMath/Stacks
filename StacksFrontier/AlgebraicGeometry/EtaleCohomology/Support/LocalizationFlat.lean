@@ -82,7 +82,7 @@ private lemma localizationMap_isFlat_and_epi
     (P : Cᵒᵖ ⥤ CommRingCat.{w}) (a : O.obj ⟶ P)
     (hP : ∀ U, letI : Algebra (O.obj.obj U) (P.obj U) := (a.app U).hom.toAlgebra
       IsLocalization.Away
-        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).1 U) (P.obj U))
+        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
     (Oh : Sheaf J CommRingCat.{w}) (b : P ⟶ Oh.obj)
     [Presheaf.IsLocallyInjective J b] [Presheaf.IsLocallySurjective J b]
     (f : O ⟶ Oh) (hf : f.hom = a ≫ b) :
@@ -187,7 +187,7 @@ private lemma localizationMap_isFlat_and_epi
         (congrArg CommRingCat.Hom.hom hU))
     have hTR : Presheaf.IsSheaf J
         (T.obj ⋙ forget₂ CommRingCat RingCat) :=
-      GrothendieckTopology.HasSheafCompose.isSheaf T.obj T.2
+      GrothendieckTopology.HasSheafCompose.isSheaf T.obj T.property
     let E : RingCat.{w} := RingCat.of (Polynomial (ULift.{w} ℤ))
     have hTE : Presieve.IsSheaf J
         ((T.obj ⋙ forget₂ CommRingCat RingCat) ⋙ coyoneda.obj (Opposite.op E)) := hTR E
@@ -246,7 +246,7 @@ public lemma localizationMap_isFlat
     (P : Cᵒᵖ ⥤ CommRingCat.{w}) (a : O.obj ⟶ P)
     (hP : ∀ U, letI : Algebra (O.obj.obj U) (P.obj U) := (a.app U).hom.toAlgebra
       IsLocalization.Away
-        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).1 U) (P.obj U))
+        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
     (Oh : Sheaf J CommRingCat.{w}) (b : P ⟶ Oh.obj)
     [Presheaf.IsLocallyInjective J b] [Presheaf.IsLocallySurjective J b]
     (f : O ⟶ Oh) (hf : f.hom = a ≫ b) :
@@ -261,7 +261,7 @@ public lemma localizationMap_epi
     (P : Cᵒᵖ ⥤ CommRingCat.{w}) (a : O.obj ⟶ P)
     (hP : ∀ U, letI : Algebra (O.obj.obj U) (P.obj U) := (a.app U).hom.toAlgebra
       IsLocalization.Away
-        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).1 U) (P.obj U))
+        (show O.obj.obj U from (Presheaf.globalSectionsEquivSections _ h).val U) (P.obj U))
     (Oh : Sheaf J CommRingCat.{w}) (b : P ⟶ Oh.obj)
     [Presheaf.IsLocallyInjective J b] [Presheaf.IsLocallySurjective J b]
     (f : O ⟶ Oh) (hf : f.hom = a ≫ b) : Epi f :=

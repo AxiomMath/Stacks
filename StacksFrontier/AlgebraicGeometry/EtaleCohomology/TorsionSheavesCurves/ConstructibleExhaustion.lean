@@ -33,6 +33,10 @@ the original sheaf on the nose. Tag 03SA (3) is available on the small étale si
 is transported to Mathlib's small étale site along `AlgebraicGeometry.SmallEtale.sheafEquiv`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
@@ -232,7 +236,7 @@ theorem isZero_of_locallyKilledBy_of_nsmul_id_eq_zero {P : ℕ → Prop} {ℓ : 
     (hG : Stacks.Torsion.LocallyKilledBy J P G) (hℓ : ℓ • 𝟙 G = 0) : IsZero G := by
   have hsep : Presieve.IsSeparated J (G.obj ⋙ forget AddCommGrpCat.{u + 1}) :=
     ((isSheaf_iff_isSheaf_of_type J _).1
-      ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj G).2).isSeparated
+      ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj G).property).isSeparated
   rw [IsZero.iff_id_eq_zero]
   apply Sheaf.hom_ext
   ext U x

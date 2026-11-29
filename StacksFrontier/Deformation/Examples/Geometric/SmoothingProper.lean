@@ -214,7 +214,7 @@ private theorem smooth_genericFibre_of_isPullback_quotient_span_X_pow {Y Z : Sch
     {pr : Z ⟶ Y} {Q : Z ⟶ Spec (.of (PowerSeries k ⧸ J))}
     (hQ : IsPullback pr Q g (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))))
     (hQfit : ∀ U : Z.affineOpens,
-      Q.appLE ⊤ U.1 (le_preimage_top Q U.1)
+      Q.appLE ⊤ U.val (le_preimage_top Q U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k ⧸ J))).inv
             (Ideal.Quotient.mk J (PowerSeries.X ^ m))) ∈
         (fittingIdeal (Scheme.Hom.relativeDifferentials Q) (1 : ℤ)).ideal U) :
@@ -256,7 +256,7 @@ theorem exists_flat_isProjective_smoothing_of_tower {Xn : ℕ → Scheme.{u}}
     (hCM : IsCohenMacaulay (Xn 0)) (hequi : TopologicalSpace.Equidimensional (Xn 0))
     (hdim : topologicalKrullDim (Xn 0) = 1)
     (hfit : ∃ n, ∀ U : (Xn n).affineOpens,
-      (q n).appLE ⊤ U.1 (le_preimage_top (q n) U.1)
+      (q n).appLE ⊤ U.val (le_preimage_top (q n) U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k ⧸ discIdeal k ^ (n + 1)))).inv
             (Ideal.Quotient.mk (discIdeal k ^ (n + 1)) (PowerSeries.X ^ n))) ∈
         (fittingIdeal (Scheme.Hom.relativeDifferentials (q n)) (1 : ℤ)).ideal U) :

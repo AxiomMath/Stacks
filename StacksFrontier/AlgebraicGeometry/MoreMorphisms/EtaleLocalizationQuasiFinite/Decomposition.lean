@@ -153,9 +153,10 @@ private theorem fiber_ι_comp_eq_singleton_of_le {Y Z : Scheme.{u}} {Q V : Y.Ope
   ext y
   constructor
   · intro hy
-    have hyv : (⟨y.1, hle' y.2⟩ : V) = v := (Set.ext_iff.mp hv ⟨y.1, hle' y.2⟩).mp hy
+    have hyv : (⟨y.val, hle' y.property⟩ : V) = v := (Set.ext_iff.mp hv
+        ⟨y.val, hle' y.property⟩).mp hy
     exact Set.mem_singleton_iff.mpr
-      (Subtype.ext (congrArg Subtype.val hyv : y.1 = (v : Y)))
+      (Subtype.ext (congrArg Subtype.val hyv : y.val = (v : Y)))
   · rintro rfl
     exact (Set.ext_iff.mp hv v).mpr rfl
 
@@ -170,13 +171,13 @@ private theorem _root_.TopologicalSpace.Opens.exists_pairwise_disjoint_isClosed_
   let Q (i : Fin n) : TopologicalSpace.Opens α :=
     ⟨(V i : Set α) \ ⋃ k : {k : Fin n // k.val < i.val}, (V k : Set α), by
       simpa [Set.sdiff_eq] using
-        (V i).2.inter (isClosed_iUnion_of_finite fun k : {k : Fin n // k.val < i.val} =>
+        (V i).is_open'.inter (isClosed_iUnion_of_finite fun k : {k : Fin n // k.val < i.val} =>
           hV k.val).isOpen_compl⟩
   refine ⟨Q, fun i => ?_, fun i => show (Q i : Set α) ⊆ V i from Set.sdiff_subset,
     fun i k hik => ?_, fun i y hy h => ?_⟩
   · dsimp only [Q]
     simpa [Set.sdiff_eq] using hV i |>.inter
-      (isOpen_iUnion fun k : {k : Fin n // k.val < i.val} => (V k).2).isClosed_compl
+      (isOpen_iUnion fun k : {k : Fin n // k.val < i.val} => (V k).is_open').isClosed_compl
   · change Disjoint (Q i : Set α) (Q k)
     rw [Set.disjoint_left]
     intro y hyi hyk
@@ -188,7 +189,7 @@ private theorem _root_.TopologicalSpace.Opens.exists_pairwise_disjoint_isClosed_
   · change y ∈ (V i : Set α) \ ⋃ k : {k : Fin n // k.val < i.val}, (V k : Set α)
     refine ⟨hy, fun hm => ?_⟩
     obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hm
-    exact h k.1 k.2 hk
+    exact h k.val k.property hk
 
 /-- Pairwise disjoint opens together with the complement of their union decompose a scheme as
 the coproduct of the corresponding open subschemes. -/
@@ -229,7 +230,7 @@ private theorem isClosedImmersion_ι_of_option_compl {Y : Scheme.{u}} {n : ℕ}
   apply IsClosedImmersion.of_isPreimmersion
   rcases a with _ | i
   · simpa [Scheme.Opens.range_ι, hT] using
-      (isOpen_iUnion fun i => (T (some i)).2).isClosed_compl
+      (isOpen_iUnion fun i => (T (some i)).is_open').isClosed_compl
   · simpa [Scheme.Opens.range_ι] using hclosed i
 
 /-- **Stacks Project, Tag 02LN.** Finitely many distinct isolated points of a
@@ -417,9 +418,9 @@ private theorem exists_isOpenImmersion_fiber_ι_comp_snd (f : X ⟶ S) (s : S)
 
 /-- An isolated point of the fibre over `s` stays isolated in the fibre over its own image. -/
 private theorem isOpen_singleton_asFiber_fiberHomeo (f : X ⟶ S) {s : S} {p : f.fiber s}
-    (hp : IsIsolatedPoint p) : IsOpen {f.asFiber ((f.fiberHomeo s) p).1} := by
-  set y := ((f.fiberHomeo s) p).1
-  have hy : f y = s := ((f.fiberHomeo s) p).2
+    (hp : IsIsolatedPoint p) : IsOpen {f.asFiber ((f.fiberHomeo s) p).val} := by
+  set y := ((f.fiberHomeo s) p).val
+  have hy : f y = s := ((f.fiberHomeo s) p).property
   have hi : IsOpen ({p} : Set (f.fiber s)) := hp
   have hset : f ⁻¹' {s} = f ⁻¹' {f y} := by
     ext z
@@ -474,8 +475,8 @@ public theorem exists_elementaryEtaleNeighborhood_isCompl
   let : Fintype {x : f.fiber s // IsIsolatedPoint x} := hfinite.fintype
   let n := Fintype.card {x : f.fiber s // IsIsolatedPoint x}
   let ePoints : Fin n ≃ {x : f.fiber s // IsIsolatedPoint x} := (Fintype.equivFin _).symm
-  let x : Fin n → X := fun i => ((f.fiberHomeo s) (ePoints i).val).1
-  have hx : ∀ i, f (x i) = s := fun i => ((f.fiberHomeo s) (ePoints i).val).2
+  let x : Fin n → X := fun i => ((f.fiberHomeo s) (ePoints i).val).val
+  have hx : ∀ i, f (x i) = s := fun i => ((f.fiberHomeo s) (ePoints i).val).property
   have hxi : Function.Injective x := by
     intro i j hij
     apply ePoints.injective

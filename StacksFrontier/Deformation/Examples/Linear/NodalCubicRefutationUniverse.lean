@@ -328,6 +328,18 @@ theorem ker_PBase_PRed_ulift :
     Set.image_singleton]
   rfl
 
+/-- **`ULift Q'` is flat over `ULift A'`**, stated with the instance paths that
+`Deformation.FlatModuleLiftBaseChangeStatement` carries: the commutative semiring of `ULift A'`
+through its commutative ring, and the additive monoid of `ULift Q'` through its additive group.
+The statement of `Stacks.ULiftTransport.flat_ulift` takes the instances instance search finds on
+`ULift` in its own context, and identifying the two sets unfolds the ring structures of the
+counterexample. The identification is made once, here, so that the lift below matches the
+instantiated statement on the nose. -/
+theorem flat_ulift_QLift :
+    @Module.Flat (ULift.{u} ABase) (ULift.{u} QLift) CommRing.toCommSemiring
+      AddCommGroup.toAddCommMonoid _ :=
+  flat_ulift.{u} flat_QLift
+
 /-! ### The refutation at a general universe -/
 
 /-- **Stacks 0DZ2, at the source's hypotheses and restricted to a finite module, is false at
@@ -383,7 +395,7 @@ theorem not_flatModuleLiftBaseChangeStatement_ulift :
         (Localization.Away g) _ (awayMap_algebraMap_ulift.{u} g))
   obtain ⟨M', _, _, _, _, hflatM, ⟨e⟩⟩ := key.2
     ⟨ULift.{u} QLift, inferInstance, inferInstance, inferInstance, inferInstance,
-      flat_ulift.{u} flat_QLift, ⟨qLiftComparisonUlift.{u}⟩⟩
+      flat_ulift_QLift.{u}, ⟨qLiftComparisonUlift.{u}⟩⟩
   exact not_lift_of_tensorEquiv_ulift.{u} hflatM
     (surjective_algebraMap_ulift.{u} PBase PRed surjective_PBase_PRed)
     ker_PBase_PRed_ulift.{u} (fun _ => rfl) e

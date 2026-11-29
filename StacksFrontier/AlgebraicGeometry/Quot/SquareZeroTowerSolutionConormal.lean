@@ -74,11 +74,11 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **The morphism `(X₀ ⊂ X') ⟶ (Y₀ ⊂ Y)` of closed subspaces**: `(X₀ ⊂ X') ≅ X₀ ⟶ Y₀ ≅
 (Y₀ ⊂ Y)`. -/
 abbrev towerRealizationClosedMap :
-    (⟨(Space.EtaleSquareZeroExtension.Realization.closedSubspace X').1.toFunctor,
-        (Space.EtaleSquareZeroExtension.Realization.closedSubspace X').2.1⟩ :
+    (⟨(Space.EtaleSquareZeroExtension.Realization.closedSubspace X').val.toFunctor,
+        (Space.EtaleSquareZeroExtension.Realization.closedSubspace X').property.1⟩ :
         AlgebraicSpaces B S hS) ⟶
-      ⟨(limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc).1.toFunctor,
-        (limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc).2.1⟩ :=
+      ⟨(limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc).val.toFunctor,
+        (limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc).property.1⟩ :=
   (Space.EtaleSquareZeroExtension.Realization.closedSpaceIso X').inv ≫ towerStructureMap ξ 0 ≫
     (limitBaseRangeIso ξ hsurj hsq e cR hcR c eLimit hc).hom
 

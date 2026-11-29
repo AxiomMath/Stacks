@@ -89,10 +89,10 @@ def pointStalkCotangentCocone (n : ℤ) :
     Cocone ((Functor.Elements.π Φ.fiber).op ⋙ (sectionwiseCotangentPresheafComplex J f).X n) where
   pt := (CommAlgCat.cotangentComplexAb.{max u v w, max u v w} _ (pointStalkAlgebra J Φ f)).X n
   ι :=
-    { app e := (CommAlgCat.cotangentComplexAbMap (pointGermSquare J Φ f e.unop.1 e.unop.2)).f n
+    { app e := (CommAlgCat.cotangentComplexAbMap (pointGermSquare J Φ f e.unop.obj e.unop.val)).f n
       naturality e e' φ := by
-        have h := pointGermSquare_restriction J Φ f n φ.unop.1 e'.unop.2
-        rw [φ.unop.2] at h
+        have h := pointGermSquare_restriction J Φ f n φ.unop.hom e'.unop.val
+        rw [φ.unop.map_val] at h
         exact h.trans (Category.comp_id _).symm }
 
 /-- The cocone of germ squares is a colimit cocone: Tag 08S9 along a directed cofinal system of
@@ -395,9 +395,13 @@ instance LocallySmall.{max u v w} C holds for every category C in these universe
 instance locallySmall_of_univLE), so it restricts nothing. On germs the isomorphism is described by
 pointStalkCotangentComplexIso_hom_germ."]
 def pointStalkCotangentComplexIso :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ((Stacks.sheafModuleFiberOfCommRing Φ B).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (cotangentComplex J f) ≅
       CommAlgCat.cotangentComplex.{max u v w, max u v w} _ (pointStalkAlgebra J Φ f) :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   HomologicalComplex.Hom.isoOfComponents
     (fun n => (pointStalkCotangentLinearEquiv J Φ f n).toModuleIso) (fun i j _ => by
       refine ModuleCat.hom_ext (LinearMap.ext fun m => ?_)

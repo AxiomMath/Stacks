@@ -380,7 +380,9 @@ public theorem reesCmpAddEquiv_smul (c : ⨁ k, ↥(reesGrading I k))
               (DirectSum.of (gradedCohomologyPiece I X M p) n x))
             (DirectSum.decompose_symm_of (reesGrading I) b).symm
       | add y y' hy hy' => simp only [smul_add, map_add, hy, hy']
-  | add c c' hc hc' => simp only [add_smul, map_add, hc, hc']
+  | add c c' hc hc' =>
+      rw [RingEquiv.map_add]
+      simp only [add_smul, map_add, hc, hc']
 
 /-- **The `B`-linear comparison `cmp` of [Stacks, Tag 0897]**, with no hypothesis left. -/
 public def reesCmp :

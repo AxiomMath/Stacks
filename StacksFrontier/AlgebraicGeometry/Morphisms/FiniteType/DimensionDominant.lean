@@ -146,7 +146,7 @@ private theorem toENat_trdeg_functionField_eq_residueFieldTrdeg (f : X ⟶ Y)
 /-- On an irreducible scheme the supremum defining the quantity `E` of Stacks 0BAE has a single
 term, the one at the generic point. -/
 private theorem iSup_residueFieldTrdeg_genericPoints (f : X ⟶ Y) [IrreducibleSpace X] :
-    (⨆ ξ : genericPoints X, residueFieldTranscendenceDegree f ξ.1) =
+    (⨆ ξ : genericPoints X, residueFieldTranscendenceDegree f ξ.val) =
       residueFieldTranscendenceDegree f (genericPoint X) := by
   have hsingle : genericPoints X = {genericPoint X} := genericPoints_eq_singleton
   have hmem : genericPoint X ∈ genericPoints X := by simp [hsingle]

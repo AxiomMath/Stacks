@@ -82,23 +82,23 @@ private theorem effectiveCartier_affine_generator_local {X : Scheme.{u}}
     (I : X.IdealSheafData)
     (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
     (x : X) (hx : x ∈ I.supportSet) :
-    ∃ (U : X.affineOpens), x ∈ U.1 ∧
-      ∃ f : Γ(X, U.1), _root_.IsRegular f ∧ I.ideal U = Ideal.span {f} := by
+    ∃ (U : X.affineOpens), x ∈ U.val ∧
+      ∃ f : Γ(X, U.val), _root_.IsRegular f ∧ I.ideal U = Ideal.span {f} := by
   obtain ⟨U, hU, hxU, f, hf, e, he⟩ :=
     (Stacks.Divisors.isEffectiveCartierDivisor_iff_affineLocal I).mp hI x hx
   exact ⟨⟨U, hU⟩, hxU, f, hf,
     Stacks.Divisors.ideal_eq_quotient_of_chart I U hU (Ideal.span {f}) e he⟩
 
 private theorem isRegular_germ_of_isRegular {X : Scheme.{u}}
-    (x : X) (U : X.affineOpens) (hx : x ∈ U.1) (t : Γ(X, U.1))
-    (ht : _root_.IsRegular t) : _root_.IsRegular (X.presheaf.germ U.1 x hx t) := by
-  let p : PrimeSpectrum Γ(X, U.1) := U.2.primeIdealOf ⟨x, hx⟩
-  let φ : Γ(X, U.1) →+* X.presheaf.stalk x := (X.presheaf.germ U.1 x hx).hom
-  let : Algebra Γ(X, U.1) (X.presheaf.stalk x) := φ.toAlgebra
+    (x : X) (U : X.affineOpens) (hx : x ∈ U.val) (t : Γ(X, U.val))
+    (ht : _root_.IsRegular t) : _root_.IsRegular (X.presheaf.germ U.val x hx t) := by
+  let p : PrimeSpectrum Γ(X, U.val) := U.property.primeIdealOf ⟨x, hx⟩
+  let φ : Γ(X, U.val) →+* X.presheaf.stalk x := (X.presheaf.germ U.val x hx).hom
+  let : Algebra Γ(X, U.val) (X.presheaf.stalk x) := φ.toAlgebra
   let : IsLocalization.AtPrime (X.presheaf.stalk x) p.asIdeal :=
-    U.2.isLocalization_stalk ⟨x, hx⟩
+    U.property.isLocalization_stalk ⟨x, hx⟩
   have hsmul : IsSMulRegular (X.presheaf.stalk x) (φ t) := by
-    change IsSMulRegular (X.presheaf.stalk x) (algebraMap Γ(X, U.1) _ t)
+    change IsSMulRegular (X.presheaf.stalk x) (algebraMap Γ(X, U.val) _ t)
     exact ht.isSMulRegular.of_isLocalization (X.presheaf.stalk x) p.asIdeal.primeCompl
   refine ⟨?_, ?_⟩
   · intro a b hab
@@ -115,7 +115,7 @@ private theorem exists_regular_generator_stalk_of_effectiveCartier
     ∃ y : X.presheaf.stalk x,
       _root_.IsRegular y ∧ AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {y} := by
   obtain ⟨U, hxU, f, hf, hideal⟩ := effectiveCartier_affine_generator_local I hI x hx
-  let y := X.presheaf.germ U.1 x hxU f
+  let y := X.presheaf.germ U.val x hxU f
   refine ⟨y, isRegular_germ_of_isRegular x U hxU f hf, ?_⟩
   rw [IdealSheafData.stalk_eq_map_germ I x U hxU, hideal, Ideal.map_span]
   simp [y]
@@ -619,7 +619,7 @@ private lemma stalkImage_succ_isRegular (s : PointBlowupSequence.{u})
 
 private def stalkStageHom (s : PointBlowupSequence.{u}) {n m : ℕ} (h : n ≤ m) :
     localRingAt s n →+* localRingAt s m :=
-  Nat.leRecOn (C := fun k => localRingAt s n →+* localRingAt s k) h
+  Nat.leRecOn (motive := fun k => localRingAt s n →+* localRingAt s k) h
     (fun {k} f => (localStepMap s k).comp f) (RingHom.id _)
 
 /-- The transition map from a stage to itself is the identity. -/
@@ -636,11 +636,11 @@ private lemma stalkStageHom_succ (s : PointBlowupSequence.{u}) {n k : ℕ} (hk :
 private lemma stalkStageHom_comp_base (s : PointBlowupSequence.{u})
     {n m k : ℕ} (hmk : m ≤ k) (f : localRingAt s n →+* localRingAt s m) :
     (stalkStageHom s hmk).comp f =
-      Nat.leRecOn (C := fun j => localRingAt s n →+* localRingAt s j) hmk
+      Nat.leRecOn (motive := fun j => localRingAt s n →+* localRingAt s j) hmk
         (fun {j} g => (localStepMap s j).comp g) f :=
   Nat.leRec (motive := fun j hj =>
       (stalkStageHom s hj).comp f =
-        Nat.leRecOn (C := fun l => localRingAt s n →+* localRingAt s l) hj
+        Nat.leRecOn (motive := fun l => localRingAt s n →+* localRingAt s l) hj
           (fun {l} g => (localStepMap s l).comp g) f)
     (by simp [stalkStageHom, Nat.leRecOn_self])
     (fun {j} hj ih => by
@@ -667,7 +667,7 @@ private def stalkStageDiagram (s : PointBlowupSequence.{u}) : ULift.{u} ℕ ⥤ 
     change stalkStageHom s (f ≫ g).down.down x =
       stalkStageHom s g.down.down (stalkStageHom s f.down.down x)
     have hcomp := Nat.leRecOn_trans
-      (C := fun k => localRingAt s X.down →+* localRingAt s k)
+      (motive := fun k => localRingAt s X.down →+* localRingAt s k)
       f.down.down g.down.down
       (next := fun {k} φ => (localStepMap s k).comp φ) (RingHom.id _)
     have hfg : (f ≫ g).down.down = Nat.le_trans f.down.down g.down.down :=
@@ -675,7 +675,7 @@ private def stalkStageDiagram (s : PointBlowupSequence.{u}) : ULift.{u} ℕ ⥤ 
     rw [hfg]
     calc
       stalkStageHom s (Nat.le_trans f.down.down g.down.down) x =
-          Nat.leRecOn (C := fun k => localRingAt s X.down →+* localRingAt s k)
+          Nat.leRecOn (motive := fun k => localRingAt s X.down →+* localRingAt s k)
             g.down.down (fun {k} φ => (localStepMap s k).comp φ)
             (stalkStageHom s f.down.down) x := by
         simpa only [stalkStageHom] using congrArg (fun φ => φ x) hcomp
@@ -1008,7 +1008,7 @@ private lemma stalkToLimit_isLocal (s : PointBlowupSequence.{u})
     (hExceptional : ∀ n, s.exceptionalIdealAt n =
       Ideal.span {s.stalkImage (n + 1) x})
     [IsLocalRing (stalkLimit s)] (n : ℕ) : IsLocalHom (stalkToLimit s n) := by
-  apply ((IsLocalRing.local_hom_TFAE (stalkToLimit s n)).out 3 1).mp
+  apply ((IsLocalRing.local_hom_tfae (stalkToLimit s n)).out 3 1).mp
   rw [stalkLimit_maximalIdeal_eq_span s x hExceptional inferInstance hx,
     Ideal.map_le_iff_le_comap]
   exact fun y hy => stalkToLimit_mem_paramIdeal s x hExceptional hy

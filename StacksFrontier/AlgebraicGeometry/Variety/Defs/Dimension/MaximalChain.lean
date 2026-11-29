@@ -137,16 +137,16 @@ lemma exists_maximalChain_extending
       (Field.toIsField k)).toField
   let : Algebra (Γ(Spec (.of k), ⊤)) (Γ(X, U')) := (f.appLE ⊤ U' (by simp)).hom.toAlgebra
   have : Algebra.FiniteType (Γ(Spec (.of k), ⊤)) (Γ(X, U')) :=
-    RingHom.finiteType_algebraMap.mp (f.finiteType_appLE (isAffineOpen_top _) U'.2 (by simp))
+    RingHom.finiteType_algebraMap.mp (f.finiteType_appLE (isAffineOpen_top _) U'.property (by simp))
   have hdimU : topologicalKrullDim (U' : Set X) = ringKrullDim Γ(X, U') := by
     calc
       topologicalKrullDim (U' : Set X) = topologicalKrullDim (Spec Γ(X, U')) :=
-        IsHomeomorph.topologicalKrullDim_eq _ U'.2.isoSpec.hom.homeomorph.isHomeomorph
+        IsHomeomorph.topologicalKrullDim_eq _ U'.property.isoSpec.hom.homeomorph.isHomeomorph
       _ = ringKrullDim Γ(X, U') := by
         change topologicalKrullDim (PrimeSpectrum Γ(X, U')) = ringKrullDim Γ(X, U')
         exact PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim Γ(X, U')
   have hdimXne : topologicalKrullDim X ≠ ⊤ := by
-    rw [topologicalKrullDim_eq_of_isOpen k X f (U' : Set X) U'.1.2 hU'nonempty, hdimU]
+    rw [topologicalKrullDim_eq_of_isOpen k X f (U' : Set X) U'.val.is_open' hU'nonempty, hdimU]
     exact ringKrullDim_ne_top_of_finiteType_aux
       (κ := Γ(Spec (.of k), ⊤)) (A := Γ(X, U'))
   have : FiniteDimensionalOrder α := by
@@ -265,7 +265,7 @@ theorem maximalChain_length_eq_topologicalKrullDim
   have hmeet : (s.head.carrier ∩ U).Nonempty := ⟨x, hx, hxU⟩
   have hle : s.head ≤ s.last := p.monotone (Fin.zero_le _)
   obtain ⟨q, hq, hq_len⟩ := CatenaryTopologicalSpace.map_restrictToOpen_maximal
-    U U.2 s.head s.last hle hmeet p ⟨rfl, rfl, fun i ↦ s.step i⟩
+    U U.is_open' s.head s.last hle hmeet p ⟨rfl, rfl, fun i ↦ s.step i⟩
   let e : IrreducibleCloseds U ≃o (PrimeSpectrum Γ(X, U))ᵒᵈ :=
     (irreducibleClosedsOrderIsoOfHomeomorph hU.isoSpec.hom.homeomorph).trans
       (PrimeSpectrum.pointsEquivIrreducibleCloseds Γ(X, U)).symm.dual

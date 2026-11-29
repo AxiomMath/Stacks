@@ -53,14 +53,12 @@ open scoped ChangeOfRings
 namespace GradedTor
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option backward.defeqAttrib.useBackward true
 
 variable (R : Type uR) (A : Type uA) [CommRing R] [CommRing A] [_root_.Algebra R A]
 
 omit [CommRing A] [_root_.Algebra R A] in
 private lemma liftedMap_mul {B C : AlgCat.{v, uR} R} (g : B ⟶ C) :
-    TorCrossProduct.moduleTensorMap.{max uR uA v, uR}
+    TorCrossProduct.moduleTensorMap.{uR, max uA v}
         (M := GradedTor.liftedModule R A B) (M' := GradedTor.liftedModule R A C)
         (N := GradedTor.liftedModule R A B) (N' := GradedTor.liftedModule R A C)
         (ModuleCat.ofHom (GradedTor.liftedMap R A g).hom.toLinearMap)
@@ -80,7 +78,7 @@ private lemma map_torMultiplication {B C : AlgCat.{v, uR} R} (g : B ⟶ C)
     (n m : ℕ) :
     GradedTor.torMultiplication R A B n m ≫
         GradedTor.torPieceMap R A g (n + m) =
-      TorCrossProduct.moduleTensorMap.{max uR uA v, uA}
+      TorCrossProduct.moduleTensorMap.{uA, max uR v}
           (M := GradedTor.torPiece R A B n) (M' := GradedTor.torPiece R A C n)
           (N := GradedTor.torPiece R A B m) (N' := GradedTor.torPiece R A C m)
           (GradedTor.torPieceMap R A g n) (GradedTor.torPieceMap R A g m) ≫
@@ -96,12 +94,12 @@ private lemma map_torMultiplication {B C : AlgCat.{v, uR} R} (g : B ⟶ C)
       ((RingTheory.TorProducts.torBaseChange.{uR, uA, v} R A n).prod
           (RingTheory.TorProducts.torBaseChange.{uR, uA, v} R A m) ⋙
         RingTheory.TorProducts.tensorBifunctor.{uA, max uR v} A).map ff =
-      TorCrossProduct.moduleTensorMap.{max uR uA v, uA}
+      TorCrossProduct.moduleTensorMap.{uA, max uR v}
         ((RingTheory.TorProducts.torBaseChange.{uR, uA, v} R A n).map f)
         ((RingTheory.TorProducts.torBaseChange.{uR, uA, v} R A m).map f) := rfl
   have hmapR :
       (RingTheory.TorProducts.tensorBifunctor.{uR, max uA v} R).map ff =
-        TorCrossProduct.moduleTensorMap.{max uR uA v, uR} f f := rfl
+        TorCrossProduct.moduleTensorMap.{uR, max uA v} f f := rfl
   rw [← hmap, Category.assoc, ← Functor.map_comp, ← liftedMap_mul R A g, Functor.map_comp,
     ← hmapR, ← Functor.comp_map, ← Category.assoc,
     ← (RingTheory.TorProducts.torProduct R A n m).naturality ff, Category.assoc]
@@ -131,7 +129,7 @@ private lemma torMultiplication_fromLeftDerivedZero (B : AlgCat.{v, uR} R) :
     GradedTor.torMultiplication R A B 0 0 ≫
         (extensionScalars.{uR, uA, v} (algebraMap R A)).fromLeftDerivedZero.app
           (GradedTor.liftedModule R A B) =
-      TorCrossProduct.moduleTensorMap.{uR, uA, v}
+      TorCrossProduct.moduleTensorMap.{uA, max uR v}
           ((extensionScalars.{uR, uA, v}
             (algebraMap R A)).fromLeftDerivedZero.app
             (GradedTor.liftedModule R A B))

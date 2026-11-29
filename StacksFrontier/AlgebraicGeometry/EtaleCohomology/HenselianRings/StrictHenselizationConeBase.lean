@@ -195,7 +195,7 @@ theorem strictHenselizationConeToBase_eq :
 /-- Every leg of the strict henselization cone, followed by the structure morphism of its étale
 neighborhood, is the canonical structure morphism of the strict henselization. -/
 theorem strictHenselizationCone_π_comp_hom_eq (V : (geometricPointFiber B S hS s).Elements) :
-    (strictHenselizationCone B S hS s).π.app V ≫ B.inclusion.map V.1.obj.hom =
+    (strictHenselizationCone B S hS s).π.app V ≫ B.inclusion.map V.obj.obj.hom =
       strictHenselizationToBase B S hS s :=
   (strictHenselizationCone_π_comp_hom B S hS s V).trans
     (strictHenselizationConeToBase_eq B S hS s)
@@ -207,7 +207,7 @@ affine family. -/
 theorem strictHenselizationAffineCone_π_comp_hom_eq
     (a : etaleNeighborhoodAffineIndex B S hS s) :
     (strictHenselizationAffineCone B S hS s).π.app a ≫
-        B.inclusion.map ((etaleNeighborhoodAffineInclusion B S hS s).obj a).1.obj.hom =
+        B.inclusion.map ((etaleNeighborhoodAffineInclusion B S hS s).obj a).obj.obj.hom =
       strictHenselizationToBase B S hS s :=
   strictHenselizationCone_π_comp_hom_eq B S hS s
     ((etaleNeighborhoodAffineInclusion B S hS s).obj a)

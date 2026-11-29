@@ -38,7 +38,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 /- The standard model of the derived category is forced by
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`. -/
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -48,7 +47,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- The tautological field-valued point `Spec(k) ⟶ Spec(k)` of the algebraic space of the field
 spectrum of a field-valued point. -/
 def FieldValuedPoint.selfPoint {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (p : FieldValuedPoint B S hS F) : FieldValuedPoint B S hS (schemeSpace p.siteObject).1 where
+    (p : FieldValuedPoint B S hS F) : FieldValuedPoint B S hS (schemeSpace p.siteObject).obj where
   carrier := p.carrier
   contained := p.contained
   toBase := p.toBase
@@ -56,7 +55,7 @@ def FieldValuedPoint.selfPoint {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The tautological point of `Spec(k)` maps to `p` under `p : Spec(k) ⟶ Y`. -/
 theorem FieldValuedPoint.selfPoint_map_toSpace {Y : AlgebraicSpaces B S hS}
-    (p : FieldValuedPoint B S hS Y.1) :
+    (p : FieldValuedPoint B S hS Y.obj) :
     p.selfPoint.map B S hS _ p.toSpace.hom = p := by
   cases p
   simp only [FieldValuedPoint.map, FieldValuedPoint.selfPoint, FieldValuedPoint.toSpace]
@@ -68,7 +67,7 @@ theorem FieldValuedPoint.selfPoint_map_toSpace {Y : AlgebraicSpaces B S hS}
 `Lp^*K` at the tautological point of `Spec(k)`. -/
 theorem derivedFibreBettiAt_eq_selfPoint (Y : AlgebraicSpaces B S hS)
     (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))) (n : ℤ)
-    (p : FieldValuedPoint B S hS Y.1) :
+    (p : FieldValuedPoint B S hS Y.obj) :
     derivedFibreBettiAt Y K n p =
       derivedFibreBettiAt (schemeSpace p.siteObject)
         ((smallEtaleDerivedModulePullback B S hS p.toSpace).obj K) n p.selfPoint := by

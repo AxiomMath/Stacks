@@ -115,7 +115,7 @@ private theorem curveOverS_hom_comp_eq
     (X : CostructuredArrow
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
     (Over.mk X.hom : AlgebraicGeometry.BigFppfOver B S hS).hom ≫
-        (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1) :
+        (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj) :
           B.obj hS ⟶ B.obj hZ) =
       X.left.base.hom := by
   apply B.inclusion.map_injective
@@ -128,7 +128,7 @@ private noncomputable def curveOverS_baseIso
     (S : Scheme.{u}) (hS : B.Contains S)
     (X : CostructuredArrow
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
-    (Over.map (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1) :
+    (Over.map (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj) :
       B.obj hS ⟶ B.obj hZ)).obj (Over.mk X.hom) ≅ X.left.base :=
   Over.isoMk (Iso.refl _)
     ((Category.id_comp _).trans (curveOverS_hom_comp_eq B hZ S hS X).symm)
@@ -141,7 +141,7 @@ private noncomputable def curveOverS_baseHom
     (X : CostructuredArrow
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
     X.left.base ⟶ Over.mk (B.inclusion.preimage
-      (specULiftZIsTerminal.from (B.obj hS).1) : B.obj hS ⟶ B.obj hZ) :=
+      (specULiftZIsTerminal.from (B.obj hS).obj) : B.obj hS ⟶ B.obj hZ) :=
   Over.homMk X.hom (curveOverS_hom_comp_eq B hZ S hS X)
 
 /-- The total space of a curve over `S`, as a space over the smaller base `ℤ`. -/
@@ -152,7 +152,7 @@ private noncomputable def curveOverS_totalOverSmallerBase
     (X : CostructuredArrow
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
     SpacesOverSmallerBase B S integerBase hS hZ
-      (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)) :=
+      (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)) :=
   ⟨Over.mk (curveToBase X.left ≫ yoneda.map (curveOverS_baseHom B hZ S hS X)),
     X.left.total.property⟩
 
@@ -164,7 +164,7 @@ private noncomputable def curveOverS_totalToBase
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
     curveOverS_totalOverSmallerBase B hZ S hS X ⟶
       schemeSpaceOverLargerBase B S integerBase hS hZ
-        (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1))
+        (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj))
         (Over.mk X.hom) :=
   ObjectProperty.homMk (Over.homMk
     (curveToBase X.left ≫ yoneda.map (curveOverS_baseIso B hZ S hS X).inv) (by
@@ -191,7 +191,7 @@ private noncomputable def curveOverS_spaceFamily_arrowIso
     (X : CostructuredArrow
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
     Arrow.mk ((OverShriek.relocalizePresheafFunctor
-      ((B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)) :
+      ((B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)) :
         B.obj hS ⟶ B.obj hZ)).map
         (curveOverS_spaceFamily B hZ S hS X).hom) ≅
       Arrow.mk (curveToBase X.left) := by
@@ -211,7 +211,7 @@ private noncomputable def curveOverS_asProperFlat
       (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS)) :
     CartesianProperFlatSpaces B S hS := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let C := curveOverS_spaceFamily B hZ S hS X
   let f : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   let e := curveOverS_spaceFamily_arrowIso B hZ S hS X
@@ -250,7 +250,7 @@ private theorem curveOverS_relativeDimensionLE
     Space.HasRelativeDimensionLE 1 B S hS
       (curveOverS_asProperFlat B hZ S hS X).obj.obj.hom := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let C := curveOverS_spaceFamily B hZ S hS X
   let f : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   have hR : Space.HasRelativeDimensionLE 1 B integerBase hZ
@@ -307,7 +307,7 @@ private theorem curveOverS_baseMap_comp_baseIso
     (f : X ⟶ Y) :
     f.left.baseMap ≫ (curveOverS_baseIso B hZ S hS Y).inv =
       (curveOverS_baseIso B hZ S hS X).inv ≫
-        (Over.map (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1) :
+        (Over.map (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj) :
           B.obj hS ⟶ B.obj hZ)).map (curveOverS_baseMap B hZ S hS f) :=
   Over.OverMorphism.ext rfl
 
@@ -354,10 +354,10 @@ private theorem curveOverS_totalToBase_naturality
         curveOverS_totalToBase B hZ S hS Y =
       curveOverS_totalToBase B hZ S hS X ≫
         schemeSpaceOverLargerBaseMap B S integerBase hS hZ
-          (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1))
+          (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj))
           (curveOverS_baseMap B hZ S hS f) := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let b := curveOverS_baseMap B hZ S hS f
   let iX := curveOverS_baseIso B hZ S hS X
   let iY := curveOverS_baseIso B hZ S hS Y
@@ -392,7 +392,7 @@ private noncomputable def curveOverS_spaceFamilyMap
     curveOverS_spaceFamily B hZ S hS X ⟶
       curveOverS_spaceFamily B hZ S hS Y := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let b := curveOverS_baseMap B hZ S hS f
   let m := curveOverS_totalOverSmallerBaseMap B hZ S hS f
   let aX := curveOverS_totalToBase B hZ S hS X
@@ -421,7 +421,7 @@ private theorem curveOverS_spaceFamilyMap_left
     (curveOverS_spaceFamilyMap B hZ S hS f).left =
       (smallerBaseEquivalenceData B S
         integerBase hS hZ
-        (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1))).1.inverse.map
+        (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj))).1.inverse.map
         (curveOverS_totalOverSmallerBaseMap B hZ S hS f) := by
   rfl
 
@@ -643,7 +643,7 @@ private noncomputable def relocalizedChartHom
   refine Over.homMk h.left ?_
   have hh := congrArg yonedaEquiv hw
   rw [← yonedaEquiv_naturality, yonedaEquiv_comp] at hh
-  exact congrArg (fun s => s.1.1) hh
+  exact congrArg (fun s => s.val.1) hh
 
 private theorem relocalizedChartHom_comm
     {C : Type*} [Category.{u} C] {U V : C} (g : V ⟶ U)

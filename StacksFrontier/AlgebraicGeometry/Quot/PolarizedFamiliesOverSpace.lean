@@ -217,12 +217,12 @@ variable {B S hS A}
 /-- The scheme over the base of the site underlying an object of the 2-fibre product. -/
 private def elementOver
     (q : (polarizedProjection B) ⊡ (pointedSchemesProjection B S hS A)) :
-    BigFppfOver B S hS := Opposite.unop (Opposite.unop q.snd).1
+    BigFppfOver B S hS := Opposite.unop (Opposite.unop q.snd).obj
 
 /-- The point of `A` carried by an object of the 2-fibre product. -/
 private def elementPoint
     (q : (polarizedProjection B) ⊡ (pointedSchemesProjection B S hS A)) :
-    A.obj (Opposite.op (elementOver q)) := (Opposite.unop q.snd).2
+    A.obj (Opposite.op (elementOver q)) := (Opposite.unop q.snd).val
 
 /-- An object of the 2-fibre product gives a polarized family over `A`, by transporting its point
 of `A` along its comparison isomorphism. -/

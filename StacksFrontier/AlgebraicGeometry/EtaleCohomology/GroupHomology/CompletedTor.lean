@@ -80,22 +80,22 @@ variable (Λ : Type) [Ring Λ] [Finite Λ] {G : Type w} [Group G] [TopologicalSp
 /-- `H_i(G/U, M) ≅ Tor_i^{Λ[G/U]}(M, Λ)` at the finite quotient `G/U`. -/
 def homologyTorIsoAt (i : ℕ) (U : TrivialSubgroup Λ M) :
     (homologyDiagram M i).obj U ≅
-      ((torDelta Λ (G ⧸ (U.1 : Subgroup G))).functor i).obj (descendU U) :=
+      ((torDelta Λ (G ⧸ (U.val : Subgroup G))).functor i).obj (descendU U) :=
   (Stacks.CategoryHomology.HomologicalDeltaFunctor.isoApp
-    (homologyTorIso Λ (G ⧸ (U.1 : Subgroup G))) i).app (descendU U)
+    (homologyTorIso Λ (G ⧸ (U.val : Subgroup G))) i).app (descendU U)
 
 /-- `M` over `G ⧸ V` is the restriction of `M` over `G ⧸ U`, for `V ≤ U`: the identity of `M`. -/
 def descendTransition {U V : TrivialSubgroup Λ M} (h : V ≤ U) :
     descendU V ⟶
-      (finiteTypeContinuousModuleRes.{0, w, w} Λ (quotientMap (show V.1 ≤ U.1 from h))).obj
+      (finiteTypeContinuousModuleRes.{0, w, w} Λ (quotientMap (show V.val ≤ U.val from h))).obj
         (descendU U) :=
-  resPreimage Λ (quotientMk V.1) (quotientMk_surjective V.1) (𝟙 M)
+  resPreimage Λ (quotientMk V.val) (quotientMk_surjective V.val) (𝟙 M)
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] in
 /-- The dual of `descendTransition` is `dualTransition`. -/
 theorem resDualHom_comp_dual_map_descendTransition {U V : TrivialSubgroup Λ M} (h : V ≤ U) :
-    resDualHom (quotientMap (show V.1 ≤ U.1 from h)) (descendU U) ≫
-        (finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (V.1 : Subgroup G))).map
+    resDualHom (quotientMap (show V.val ≤ U.val from h)) (descendU U) ≫
+        (finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (V.val : Subgroup G))).map
           (descendTransition Λ M h).op =
       dualTransition h :=
   finiteTypeContinuousModule_hom_ext fun _ ↦ rfl
@@ -106,12 +106,14 @@ omit [TotallyDisconnectedSpace G] in
 after `M = res M` (`Stacks.GroupHomology.descendTransition`). -/
 theorem homologyDiagram_map_eq (i : ℕ) {V U : TrivialSubgroup Λ M} (f : V ⟶ U) :
     (homologyDiagram M i).map f =
-      ((restrictedHomologyDelta Λ (ContinuousMonoidHom.id (G ⧸ (V.1 : Subgroup G)))).functor i).map
+      ((restrictedHomologyDelta Λ
+          (ContinuousMonoidHom.id (G ⧸ (V.val : Subgroup G)))).functor i).map
           (descendTransition Λ M (leOfHom f)) ≫
-        ((coinflation Λ (quotientMap (show V.1 ≤ U.1 from leOfHom f))).app i).app (descendU U) := by
-  let E := (cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.1 : Subgroup G))).functor i
-  have h : coinflationDual Λ (quotientMap (show V.1 ≤ U.1 from leOfHom f)) i (descendU U) ≫
-      E.map ((finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (V.1 : Subgroup G))).map
+        ((coinflation Λ (quotientMap (show V.val ≤ U.val from leOfHom f))).app
+            i).app (descendU U) := by
+  let E := (cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.val : Subgroup G))).functor i
+  have h : coinflationDual Λ (quotientMap (show V.val ≤ U.val from leOfHom f)) i (descendU U) ≫
+      E.map ((finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (V.val : Subgroup G))).map
         (descendTransition Λ M (leOfHom f)).op) =
       𝟙 _ ≫ (cohomologyDiagram M i).map f.op :=
     (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) ((E.map_comp _ _).symm.trans
@@ -137,12 +139,12 @@ theorem homologyTorIsoAt_inv_comp_map_comp_hom (i : ℕ) {V U : TrivialSubgroup 
     (f : V ⟶ U) :
     (homologyTorIsoAt Λ M i V).inv ≫ (homologyDiagram M i).map f ≫
         (homologyTorIsoAt Λ M i U).hom =
-      ((torDelta Λ (G ⧸ (V.1 : Subgroup G))).functor i).map (descendTransition Λ M (leOfHom f)) ≫
-        ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom f))).app i).app
+      ((torDelta Λ (G ⧸ (V.val : Subgroup G))).functor i).map (descendTransition Λ M (leOfHom f)) ≫
+        ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom f))).app i).app
           (descendU U) := by
   rw [homologyDiagram_map_eq, torChangeOfRings_app_app]
   exact comp_comp_comp_of_comp_eq
-    (((homologyTorIso Λ (G ⧸ (V.1 : Subgroup G))).inv.app i).naturality
+    (((homologyTorIso Λ (G ⧸ (V.val : Subgroup G))).inv.app i).naturality
       (descendTransition Λ M (leOfHom f)))
 
 /-- **The completed `Tor` diagram** `U ↦ Tor_i^{Λ[G/U]}(M, Λ)`, `U` running over the open normal
@@ -150,10 +152,11 @@ subgroups acting trivially on `M`, with the change-of-rings maps
 `Tor_i^{Λ[G/V]}(M, Λ) ⟶ Tor_i^{Λ[G/U]}(M, Λ)` along `Λ[G/V] → Λ[G/U]` as transition maps
 (`Stacks.GroupHomology.torChangeOfRings`). -/
 def torDiagram (i : ℕ) : TrivialSubgroup Λ M ⥤ ModuleCat.{w} Λ where
-  obj U := ((torDelta Λ (G ⧸ (U.1 : Subgroup G))).functor i).obj (descendU U)
+  obj U := ((torDelta Λ (G ⧸ (U.val : Subgroup G))).functor i).obj (descendU U)
   map {V U} f :=
-    ((torDelta Λ (G ⧸ (V.1 : Subgroup G))).functor i).map (descendTransition Λ M (leOfHom f)) ≫
-      ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom f))).app i).app (descendU U)
+    ((torDelta Λ (G ⧸ (V.val : Subgroup G))).functor i).map (descendTransition Λ M (leOfHom f)) ≫
+      ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom f))).app
+          i).app (descendU U)
   map_id U := (homologyTorIsoAt_inv_comp_map_comp_hom Λ M i (𝟙 U)).symm.trans (by
     rw [CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id])
   map_comp f g := (homologyTorIsoAt_inv_comp_map_comp_hom Λ M i (f ≫ g)).symm.trans
@@ -165,8 +168,8 @@ omit [TotallyDisconnectedSpace G] in
 /-- The transition maps of the completed `Tor` diagram are the change-of-rings maps. -/
 theorem torDiagram_map (i : ℕ) {V U : TrivialSubgroup Λ M} (f : V ⟶ U) :
     (torDiagram Λ M i).map f =
-      ((torDelta Λ (G ⧸ (V.1 : Subgroup G))).functor i).map (descendTransition Λ M (leOfHom f)) ≫
-        ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom f))).app i).app
+      ((torDelta Λ (G ⧸ (V.val : Subgroup G))).functor i).map (descendTransition Λ M (leOfHom f)) ≫
+        ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom f))).app i).app
           (descendU U) :=
   rfl
 
@@ -231,12 +234,12 @@ instance : Nonempty (TrivialSubgroupPair M M') :=
 variable (M M') in
 /-- The inclusion of the common index set into the index set of `M`. -/
 def pairFst : TrivialSubgroupPair M M' ⥤ TrivialSubgroup Λ M :=
-  Monotone.functor (f := fun U ↦ ⟨U.1, U.2.1⟩) fun _ _ h ↦ h
+  Monotone.functor (f := fun U ↦ ⟨U.val, U.property.1⟩) fun _ _ h ↦ h
 
 variable (M M') in
 /-- The inclusion of the common index set into the index set of `M'`. -/
 def pairSnd : TrivialSubgroupPair M M' ⥤ TrivialSubgroup Λ M' :=
-  Monotone.functor (f := fun U ↦ ⟨U.1, U.2.2⟩) fun _ _ h ↦ h
+  Monotone.functor (f := fun U ↦ ⟨U.val, U.property.2⟩) fun _ _ h ↦ h
 
 /-- The inclusion into the index set of `M` is full. -/
 instance : (pairFst M M').Full := ⟨fun f ↦ ⟨homOfLE (leOfHom f), rfl⟩⟩
@@ -255,50 +258,51 @@ instance : (pairSnd M M').Faithful := ⟨fun _ ↦ Subsingleton.elim _ _⟩
 instance : (pairFst M M').Initial :=
   Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful _ fun U ↦
     let ⟨U', hU'⟩ := exists_actsTrivially Λ M'
-    ⟨⟨U.1 ⊓ U', U.2.mono Λ inf_le_left, hU'.mono Λ inf_le_right⟩,
-      ⟨homOfLE (show U.1 ⊓ U' ≤ U.1 from inf_le_left)⟩⟩
+    ⟨⟨U.val ⊓ U', U.property.mono Λ inf_le_left, hU'.mono Λ inf_le_right⟩,
+      ⟨homOfLE (show U.val ⊓ U' ≤ U.val from inf_le_left)⟩⟩
 
 /-- **The common index set is cofinal in the index set of `M'`.** -/
 instance : (pairSnd M M').Initial :=
   Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful _ fun U' ↦
     let ⟨U, hU⟩ := exists_actsTrivially Λ M
-    ⟨⟨U ⊓ U'.1, hU.mono Λ inf_le_left, U'.2.mono Λ inf_le_right⟩,
-      ⟨homOfLE (show U ⊓ U'.1 ≤ U'.1 from inf_le_right)⟩⟩
+    ⟨⟨U ⊓ U'.val, hU.mono Λ inf_le_left, U'.property.mono Λ inf_le_right⟩,
+      ⟨homOfLE (show U ⊓ U'.val ≤ U'.val from inf_le_right)⟩⟩
 
 variable (f : M ⟶ M')
 
 /-- The morphism `f : M ⟶ M'` over the finite quotient `G ⧸ U`. -/
 def descendMap (U : TrivialSubgroupPair M M') :
     descendU ((pairFst M M').obj U) ⟶ descendU ((pairSnd M M').obj U) :=
-  resPreimage Λ (quotientMk U.1) (quotientMk_surjective U.1) f
+  resPreimage Λ (quotientMk U.val) (quotientMk_surjective U.val) f
 
 /-- **The morphism of completed `Tor` diagrams induced by `f : M ⟶ M'`**, on the common index set:
 `Tor_i^{Λ[G/U]}(f, Λ)`. -/
 def torDiagramMap (i : ℕ) :
     pairFst M M' ⋙ torDiagram Λ M i ⟶ pairSnd M M' ⋙ torDiagram Λ M' i where
-  app U := ((torDelta Λ (G ⧸ (U.1 : Subgroup G))).functor i).map (descendMap f U)
+  app U := ((torDelta Λ (G ⧸ (U.val : Subgroup G))).functor i).map (descendMap f U)
   naturality {V U} g := by
-    have hc := ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom g))).app i).naturality
+    have hc := ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom g))).app
+        i).naturality
       (descendMap f U)
     have ht : descendTransition Λ M (leOfHom ((pairFst M M').map g)) ≫
         (finiteTypeContinuousModuleRes.{0, w, w} Λ
-          (quotientMap (show V.1 ≤ U.1 from leOfHom g))).map (descendMap f U) =
+          (quotientMap (show V.val ≤ U.val from leOfHom g))).map (descendMap f U) =
         descendMap f V ≫ descendTransition Λ M' (leOfHom ((pairSnd M M').map g)) :=
       finiteTypeContinuousModule_hom_ext fun _ ↦ rfl
-    let T := (torDelta Λ (G ⧸ (V.1 : Subgroup G))).functor i
+    let T := (torDelta Λ (G ⧸ (V.val : Subgroup G))).functor i
     calc (T.map (descendTransition Λ M (leOfHom ((pairFst M M').map g))) ≫
-          ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom g))).app i).app
+          ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom g))).app i).app
             (descendU ((pairFst M M').obj U))) ≫
-          ((torDelta Λ (G ⧸ (U.1 : Subgroup G))).functor i).map (descendMap f U)
+          ((torDelta Λ (G ⧸ (U.val : Subgroup G))).functor i).map (descendMap f U)
         = T.map (descendTransition Λ M (leOfHom ((pairFst M M').map g))) ≫
           T.map ((finiteTypeContinuousModuleRes.{0, w, w} Λ
-            (quotientMap (show V.1 ≤ U.1 from leOfHom g))).map (descendMap f U)) ≫
-          ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom g))).app i).app
+            (quotientMap (show V.val ≤ U.val from leOfHom g))).map (descendMap f U)) ≫
+          ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom g))).app i).app
             (descendU ((pairSnd M M').obj U)) :=
           (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hc.symm)
       _ = T.map (descendMap f V) ≫
           T.map (descendTransition Λ M' (leOfHom ((pairSnd M M').map g))) ≫
-          ((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom g))).app i).app
+          ((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom g))).app i).app
             (descendU ((pairSnd M M').obj U)) :=
           (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) ((T.map_comp _ _).symm.trans
             ((congrArg T.map ht).trans (T.map_comp _ _)))).trans (Category.assoc _ _ _))
@@ -318,11 +322,11 @@ theorem homologyCone_π_naturality (i : ℕ) (U : TrivialSubgroupPair M M') :
         (homologyCone M' i).π.app ((pairSnd M M').obj U) =
       (homologyCone M i).π.app ((pairFst M M').obj U) ≫
         ((restrictedHomologyDelta Λ
-          (ContinuousMonoidHom.id (G ⧸ (U.1 : Subgroup G)))).functor i).map (descendMap f U) :=
+          (ContinuousMonoidHom.id (G ⧸ (U.val : Subgroup G)))).functor i).map (descendMap f U) :=
   HomologicalDeltaFunctor.map_op_comp_map_op_eq
     (CharacterModule.moduleCatDualOfMulOppositeFunctor Λ) _ _ _ _
-    (((inflation Λᵐᵒᵖ (quotientMk U.1)).app i).naturality
-      ((finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (U.1 : Subgroup G))).map
+    (((inflation Λᵐᵒᵖ (quotientMk U.val)).app i).naturality
+      ((finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (U.val : Subgroup G))).map
         (descendMap f U).op)).symm
 
 /-- The diagram chase behind `homologyIsoLimitTor_naturality_pre`, in any category. -/
@@ -355,7 +359,7 @@ theorem homologyIsoLimitTor_naturality_pre (i : ℕ) :
   intro U
   exact naturality_chase (limit.pre_π (torDiagram Λ M' i) (pairSnd M M') U)
     (homologyIsoLimitTor_hom_π Λ M' i ((pairSnd M M').obj U)) (homologyCone_π_naturality f i U)
-    (((homologyTorIso Λ (G ⧸ (U.1 : Subgroup G))).hom.app i).naturality (descendMap f U))
+    (((homologyTorIso Λ (G ⧸ (U.val : Subgroup G))).hom.app i).naturality (descendMap f U))
     (homologyIsoLimitTor_hom_π Λ M i ((pairFst M M').obj U))
     (limit.pre_π (torDiagram Λ M i) (pairFst M M') U) (limMap_π (torDiagramMap f i) U)
 

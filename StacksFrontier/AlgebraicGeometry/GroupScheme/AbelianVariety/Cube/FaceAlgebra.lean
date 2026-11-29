@@ -233,7 +233,7 @@ theorem finite_ker_baseChange_of_comp {R S M N Q : Type u} [CommRing R] [CommRin
   have key : ∀ (P : N × (N × Q) →ₗ[R] N) (π : M × M →ₗ[R] M), P ∘ₗ T = f ∘ₗ π →
       ∀ x : LinearMap.ker (T.baseChange S), f.baseChange S (π.baseChange S x) = 0 := by
     intro P π h x
-    have hx : T.baseChange S x = 0 := x.2
+    have hx : T.baseChange S x = 0 := x.property
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, ← h, LinearMap.baseChange_comp,
       LinearMap.comp_apply, hx, map_zero]
   have hmem : ∀ x : LinearMap.ker (T.baseChange S), (e x).1 ∈ K ∧ (e x).2 ∈ K := fun x => by

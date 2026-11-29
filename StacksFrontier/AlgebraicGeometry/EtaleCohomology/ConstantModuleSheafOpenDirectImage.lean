@@ -64,7 +64,7 @@ theorem isIso_locallyConstantMapsModuleDirectImageMap_of_isOpenImmersion [IsInte
     have h' := Etale.iff_flat_and_formallyUnramified.mp hV
     have : Flat V.hom := h'.1
     have : LocallyOfFinitePresentation V.hom := h'.2.2
-    have : UniversallyOpen V.hom := universallyOpen_of_flat_of_locallyOfFinitePresentation V.hom
+    have : UniversallyOpen V.hom := UniversallyOpen.of_flat V.hom
     exact V.hom.isOpenMap
   have hdense : DenseRange (pullback.fst V.hom h).base := by
     change Dense (Set.range (pullback.fst V.hom h).base)

@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.ExtremalEpi
 public import Mathlib.CategoryTheory.Functor.OfSequence
@@ -19,19 +20,20 @@ public import Mathlib.CategoryTheory.Triangulated.Yoneda
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
+import StacksFrontier.Homology.HomologyColimit
 
 /-!
 # Countable coproducts in the derived category of modules
 
-Homology of cochain complexes of `R`-modules commutes with countable coproducts, so
-quasi-isomorphisms are stable under countable coproducts. Using that a product of localization
-functors with left calculi of fractions is again a localization, this file shows that the
-localization functor `DerivedCategory.Q` preserves colimits of shape `Discrete ℕ`.
+Homology of cochain complexes of `R`-modules commutes with countable coproducts
+(`Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor`), so quasi-isomorphisms are
+stable under countable coproducts. Using that a product of localization functors with left
+calculi of fractions is again a localization, this file shows that the localization functor
+`DerivedCategory.Q` preserves colimits of shape `Discrete ℕ`.
 
 ## Main results
 
-* `homologyFunctor_preservesCoproductsℕ`: the degree-`n` homology functor on cochain complexes
-  of `R`-modules preserves coproducts indexed by `ℕ`.
 * `quasiIso_stableUnderCoproductsℕ`: quasi-isomorphisms are stable under coproducts indexed
   by `ℕ`.
 * `functorPi_isLocalization_of_leftCoF`: a product of localization functors at morphism
@@ -54,57 +56,6 @@ universe w u
 
 variable {R : Type u} [Ring R]
 
-/-- The functor `HomologicalComplex.shortComplexFunctor (ModuleCat R) (ComplexShape.up ℤ) n`,
-sending a complex to its short complex in degrees `prev n`, `n`, `next n`, preserves coproducts
-indexed by `ℕ`. -/
-theorem shortComplexFunctor_preservesCoproductsℕ (n : ℤ) :
-    PreservesColimitsOfShape (Discrete ℕ)
-      (HomologicalComplex.shortComplexFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ) n) := by
-  refine ⟨fun {F} => preservesColimit_of_preserves_colimit_cocone (colimit.isColimit F) ?_⟩
-  apply ShortComplex.isColimitOfIsColimitπ <;>
-    exact isColimitOfPreserves (HomologicalComplex.eval _ _ _) (colimit.isColimit F)
-
-/-- The homology functor on short complexes of `R`-modules preserves coproducts indexed
-by `ℕ`. -/
-theorem shortComplexHomologyFunctor_preservesCoproductsℕ :
-    PreservesColimitsOfShape (Discrete ℕ)
-      (ShortComplex.homologyFunctor (ModuleCat.{u} R)) := by
-  let CC : (Discrete ℕ ⥤ ModuleCat.{u} R) ⥤ ModuleCat.{u} R := colim
-  have hpfl : PreservesFiniteLimits CC :=
-    (inferInstance : HasExactColimitsOfShape (Discrete ℕ) (ModuleCat.{u} R)).preservesFiniteLimits
-  have hpcs : PreservesColimitsOfSize.{0,0} CC :=
-    (colimConstAdj (J := Discrete ℕ) (C := ModuleCat.{u} R)).leftAdjoint_preservesColimits
-  have hpfc : PreservesFiniteColimits CC :=
-    PreservesColimitsOfSize.preservesFiniteColimits CC
-  have hph : CC.PreservesHomology := Functor.preservesHomologyOfExact _
-  refine ⟨fun {K} => ?_⟩
-  set Sc := (ShortComplex.functorEquivalence (Discrete ℕ) (ModuleCat.{u} R)).inverse.obj K
-  refine preservesColimit_of_preserves_colimit_cocone (ShortComplex.isColimitColimitCocone K) ?_
-  refine IsColimit.ofIsoColimit (colimit.isColimit (K ⋙ ShortComplex.homologyFunctor _))
-    (Cocone.ext ((HasColimit.isoOfNatIso (Discrete.natIso (fun j =>
-        ((ShortComplex.homologyFunctorIso ((evaluation (Discrete ℕ) (ModuleCat.{u} R)).obj j)).app
-            Sc).symm)).symm) ≪≫
-      ((ShortComplex.homologyFunctorIso CC).app Sc).symm) ?_)
-  intro j
-  simp only [Functor.mapCocone_ι_app, Iso.trans_hom, Iso.symm_hom, colimit.cocone_ι]
-  rw [show (ShortComplex.colimitCocone K).ι.app j = Sc.mapNatTrans (colim.ι j) from rfl,
-    ShortComplex.homologyFunctor_map]
-  refine Eq.trans ?_ (ShortComplex.homologyMap_mapNatTrans Sc (colim.ι j)).symm
-  rw [HasColimit.ι_isoOfNatIso_hom_assoc,
-    show ((ShortComplex.homologyFunctorIso CC).app Sc).inv = (Sc.mapHomologyIso CC).inv from rfl,
-    colim.ι_app]
-  congr 1
-
-/-- For every `n : ℤ`, the degree-`n` homology functor on cochain complexes of `R`-modules
-preserves coproducts indexed by `ℕ`. -/
-theorem homologyFunctor_preservesCoproductsℕ (n : ℤ) :
-    PreservesColimitsOfShape (Discrete ℕ)
-      (HomologicalComplex.homologyFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ) n) := by
-  have := shortComplexFunctor_preservesCoproductsℕ (R := R) n
-  have := shortComplexHomologyFunctor_preservesCoproductsℕ (R := R)
-  exact preservesColimitsOfShape_of_natIso
-    (HomologicalComplex.homologyFunctorIso (ModuleCat.{u} R) (ComplexShape.up ℤ) n).symm
-
 /-- Quasi-isomorphisms of cochain complexes of `R`-modules are stable under coproducts indexed
 by `ℕ`. -/
 theorem quasiIso_stableUnderCoproductsℕ :
@@ -115,7 +66,8 @@ theorem quasiIso_stableUnderCoproductsℕ :
   intro i
   rw [quasiIsoAt_iff_isIso_homologyMap]
   set H := HomologicalComplex.homologyFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ) i
-  have := homologyFunctor_preservesCoproductsℕ (R := R) i
+  have := Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor
+    (A := ModuleCat.{u} R) (J := Discrete ℕ) (ComplexShape.up ℤ) i
   rw [← HomologicalComplex.homologyFunctor_map (ModuleCat.{u} R) (ComplexShape.up ℤ) i φ]
   have hcF : IsColimit (H.mapCocone c₁) := isColimitOfPreserves H h₁
   have hcG : IsColimit (H.mapCocone c₂) := isColimitOfPreserves H h₂

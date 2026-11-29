@@ -5,7 +5,7 @@ public import StacksFrontier.CategoryTheory.Abelian.PowExact
 public import StacksFrontier.Homology.Perfect.ZModPrimePowerReduction
 public import Mathlib.CategoryTheory.Abelian.ShortExact
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CanonicalCompactSupportFrobenius
-import all StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
+import StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
 
 /-!
 # The `p`-torsion of a flat sheaf of `ℤ/pᵐℤ`-modules and its cohomology
@@ -270,7 +270,7 @@ lemma IsTorsionKernel.moduleCat {R : Type*} [Ring R] {n : ℕ} {A M : ModuleCat.
     let t : ModuleCat.of R K ⟶ M := ModuleCat.ofHom K.subtype
     obtain ⟨s, hs⟩ := h.exists_lift t (by
       ext z
-      exact z.2)
+      exact z.property)
     exact ⟨s.hom ⟨y, hy⟩, congrArg (fun k => k.hom ⟨y, hy⟩) hs⟩
 
 attribute [local instance] HasDerivedCategory.standard

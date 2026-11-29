@@ -162,9 +162,9 @@ private theorem exists_identity_arrow (G : GroupoidInAlgebraicSpaces C S hS B)
   let F := G.toGroupoidInFunctors
   let : Groupoid (F.Evaluation (op p.siteObject)) := F.evaluationGroupoid (op p.siteObject)
   let x₀ : F.Evaluation (op p.siteObject) := p.value
-  exact ⟨(F.evaluationArrowEquiv (op p.siteObject) x₀ x₀ (𝟙 x₀)).1,
-    (F.evaluationArrowEquiv (op p.siteObject) x₀ x₀ (𝟙 x₀)).2.1,
-    (F.evaluationArrowEquiv (op p.siteObject) x₀ x₀ (𝟙 x₀)).2.2⟩
+  exact ⟨(F.evaluationArrowEquiv (op p.siteObject) x₀ x₀ (𝟙 x₀)).val,
+    (F.evaluationArrowEquiv (op p.siteObject) x₀ x₀ (𝟙 x₀)).property.1,
+    (F.evaluationArrowEquiv (op p.siteObject) x₀ x₀ (𝟙 x₀)).property.2⟩
 
 /-- **The source map of a groupoid in algebraic spaces is surjective** (Stacks 03ME at `s`):
 every point of the object space is the source of the identity arrow at it. This is the formal

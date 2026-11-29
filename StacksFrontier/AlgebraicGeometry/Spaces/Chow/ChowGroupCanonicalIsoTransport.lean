@@ -186,17 +186,17 @@ theorem cycleGroupClosedPushforward_integralClosedSubspacePushforward_of_iso
   refine Subtype.ext ?_
   change cycleClosedPushforward D hY.1 hX.1 (D.isDecentSpace_of_isGood sY hY) _
       (cycleClosedPushforward D hX.1 W.isClosedSubspace.1
-        (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 c.1) =
+        (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 c.val) =
     cycleClosedPushforward D hY.1 W'.isClosedSubspace.1
       (D.isDecentSpace_of_isGood sY hY) W'.isClosedSubspace.2
-      (cycleClosedPushforward D W'.isClosedSubspace.1 W.isClosedSubspace.1 _ hmi c.1)
+      (cycleClosedPushforward D W'.isClosedSubspace.1 W.isClosedSubspace.1 _ hmi c.val)
   rw [← cycleClosedPushforward_comp D hY.1 hX.1 W.isClosedSubspace.1
       (D.isDecentSpace_of_isGood sY hY) (D.isDecentSpace_of_isGood sX hX)
-      W.isClosedSubspace.2 (isClosedImmersion_of_isIso D.site D.base D.base_mem e.hom) c.1,
+      W.isClosedSubspace.2 (isClosedImmersion_of_isIso D.site D.base D.base_mem e.hom) c.val,
     ← cycleClosedPushforward_comp D hY.1 W'.isClosedSubspace.1 W.isClosedSubspace.1
-      (D.isDecentSpace_of_isGood sY hY) _ hmi W'.isClosedSubspace.2 c.1]
+      (D.isDecentSpace_of_isGood sY hY) _ hmi W'.isClosedSubspace.2 c.val]
   exact cycleClosedPushforward_congr D hY.1 W.isClosedSubspace.1
-    (D.isDecentSpace_of_isGood sY hY) _ _ hm.symm c.1
+    (D.isDecentSpace_of_isGood sY hY) _ _ hm.symm c.val
 
 end CyclePushforward
 
@@ -290,7 +290,7 @@ theorem isRationallyEquivalentToZeroCanonical_cycleGroupClosedPushforward_of_iso
       (D.isDecentSpace_of_isGood sY hY) e T'
     change cycleClosedPushforward D hY.1 hX.1 (D.isDecentSpace_of_isGood sY hY)
         (isClosedImmersion_of_isIso D.site D.base D.base_mem e.hom)
-        (cycleFamilySum D sX hX W hWfin k c).1 _ = _
+        (cycleFamilySum D sX hX W hWfin k c).val _ = _
     rw [cycleClosedPushforward_apply_pushforward, cycleFamilySum_apply, cycleFamilySum_apply]
     refine finsum_congr fun j => ?_
     rw [← cycleGroupClosedPushforward_integralClosedSubspacePushforward_of_iso D sX hX sY hY e

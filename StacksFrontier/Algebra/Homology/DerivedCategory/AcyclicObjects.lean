@@ -252,7 +252,7 @@ private lemma cycles_shortExact (K : CochainComplex C ℤ) (hK : K.Acyclic) (n :
 
 /-- Starting below the bound, the cycles belong to `I`, and their short exact sequences
 remain exact after applying `F`. -/
-private lemma map_acyclic (F : C ⥤ D) [F.Additive] (I : ObjectProperty C)
+lemma map_acyclic (F : C ⥤ D) [F.Additive] (I : ObjectProperty C)
     (hI₀ : ∀ {Z : C}, IsZero Z → I Z)
     (hI₂ : ∀ S : ShortComplex C, S.ShortExact → I S.X₁ → I S.X₂ →
       I S.X₃ ∧ (S.map F).ShortExact)

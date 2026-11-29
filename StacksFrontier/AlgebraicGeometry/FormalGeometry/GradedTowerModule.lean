@@ -45,8 +45,7 @@ universe u
 
 namespace Stacks.GradedTower
 
-attribute [local instance_reducible] TopCat.Sheaf
-attribute [local implicit_reducible] TopCat.Sheaf PresheafOfModules.presheaf
+attribute [local implicit_reducible] PresheafOfModules.presheaf
   SheafOfModules.toSheaf ModuleCat.restrictScalars
 
 variable {X : Scheme.{u}}
@@ -391,11 +390,11 @@ lemma heq_of_heq_eqRec {U : X.Opensᵒᵖ} {a b : ℤ} (h : a = b) (v : (T.piece
 each structure map `φₙ` is surjective in degree `n` on the sections over affine opens. -/
 theorem isFiniteTypeOnAffine_module
     (hsurj : ∀ (U : X.affineOpens) (n : ℤ), 0 ≤ n →
-      Function.Surjective (((T.φ n.toNat).app n).val.app (op U.1))) :
+      Function.Surjective (((T.φ n.toNat).app n).val.app (op U.val))) :
     Stacks.Coherent.IsFiniteTypeOnAffine (T.module hP) := by
   classical
   intro U
-  let one : (T.piece 0).val.obj (op U.1) := (T.alg (0 : ℤ).toNat).one.eval (op U.1)
+  let one : (T.piece 0).val.obj (op U.val) := (T.alg (0 : ℤ).toNat).one.eval (op U.val)
   refine ⟨{⟨0, one⟩}, fun n => ?_⟩
   refine top_unique fun t _ => ?_
   by_cases hn : 0 ≤ n
@@ -407,7 +406,7 @@ theorem isFiniteTypeOnAffine_module
     zero_add n, ?_⟩
   symm
   refine T.heq_of_heq_eqRec (zero_add n) _ _ ?_
-  change HEq (T.smulHom 0 n (op U.1) one a) _
+  change HEq (T.smulHom 0 n (op U.val) one a) _
   rw [T.smulHom_of_nonneg 0 n hn]
   simp only [smulFun]
   rw [T.lift_one_apply]

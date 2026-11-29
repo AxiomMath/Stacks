@@ -120,8 +120,8 @@ module sheaf along a morphism of schemes is invertible.
 spellings; this instance is that one transported along `Stacks.ProjectiveBundleQuotients.`
 `pullbackIso`. -/
 public instance isInvertible_pullback_obj {X X' : Scheme.{u}} (g : X' ⟶ X) (L : X.Modules)
-    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
-    Stacks.SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.2
+    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
+    Stacks.SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj L) :=
   Stacks.SheafOfModules.isInvertible_of_iso _ _ ((pullbackIso g).app L).symm
 

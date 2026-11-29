@@ -296,7 +296,7 @@ public theorem surjective_X_to_R : Function.Surjective S.X_to_R.base := by
     refine ⟨genericPoints.ofComponent
       (⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩ :
         irreducibleComponents S.X), ?_⟩
-    exact S.maps_genericPoints _ (genericPoints.ofComponent _).2
+    exact S.maps_genericPoints _ (genericPoints.ofComponent _).property
   rw [← Set.range_eq_univ]
   refine Set.eq_univ_of_univ_subset ?_
   calc (Set.univ : Set (Spec (.of S.R)))

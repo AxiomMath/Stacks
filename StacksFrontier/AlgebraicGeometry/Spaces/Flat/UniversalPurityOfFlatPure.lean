@@ -274,15 +274,15 @@ scheme chart of `X` and `cs : Z ⟶ U` a morphism of the site whose represented 
 by the chart, factors as `g ≫ pr`. Then the pullback of the chart module of `F` along `cs` is the
 represented chart module of `g^* pr^* F`. -/
 private noncomputable def chartModulePullbackIso {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsQuasicoherentOnSite)
-    (U : SmallEtale B S hS X.1) {Z : BigFppfOver B S hS} (cs : Z ⟶ U.obj.left)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (U : SmallEtale B S hS X.obj) {Z : BigFppfOver B S hS} (cs : Z ⟶ U.obj.left)
     {Y : AlgebraicSpaces B S hS}
     (g : (⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩ : AlgebraicSpaces B S hS) ⟶ Y)
     (pr : Y ⟶ X)
     (hmap : representedSpaceMap B S hS cs ≫
       (ObjectProperty.homMk U.obj.hom : schemeSpace U.obj.left ⟶ X) = g ≫ pr) :
     (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).obj
-        (chartModule B S hS X.2 F U) ≅
+        (chartModule B S hS X.property F U) ≅
       representedChartModule B S hS
         ((modulePullback B S hS (X := ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩)
           (Y := ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩)
@@ -291,7 +291,7 @@ private noncomputable def chartModulePullbackIso {X : AlgebraicSpaces B S hS}
   let X'sp : AlgebraicSpaces B S hS := ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩
   let aU : schemeSpace U.obj.left ⟶ X := ObjectProperty.homMk U.obj.hom
   let N := (modulePullback B S hS aU).obj F
-  let e₁ : chartModule B S hS X.2 F U ≅ representedZariskiRestriction B S hS U.obj.left
+  let e₁ : chartModule B S hS X.property F U ≅ representedZariskiRestriction B S hS U.obj.left
       (isAlgebraicSpace_yoneda B S hS U.obj.left) N :=
     restrictToChartIsoRepresentedZariskiRestrictionPullback B S hS (X := X) U.obj.hom
       ((isEtale_iff_presheaf_of_yoneda B S hS U.obj.hom).2 U.property) F hF

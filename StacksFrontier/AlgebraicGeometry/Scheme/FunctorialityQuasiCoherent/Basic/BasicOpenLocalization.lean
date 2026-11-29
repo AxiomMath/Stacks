@@ -24,6 +24,10 @@ For a quasi-coherent sheaf of modules `M` on a scheme `X`, an affine open `U` an
 * [Stacks Project, Tag 01LC](https://stacks.math.columbia.edu/tag/01LC)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public section
 
 open CategoryTheory

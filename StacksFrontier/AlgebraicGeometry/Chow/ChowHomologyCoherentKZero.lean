@@ -184,7 +184,7 @@ theorem rationalCoherentKZeroToChowHomology_surjective
         rw [hch_diagonal k α x hx, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
       · rw [LinearMap.liftBaseChange_tmul]
         change q • (ch (x : CoherentKZero X)) j = 0
-        rw [htri k j hj _ x.2, smul_zero]
+        rw [htri k j hj _ x.property, smul_zero]
     | add a b ha hb =>
       obtain ⟨v, hv1, hv2⟩ := ha
       obtain ⟨w, hw1, hw2⟩ := hb

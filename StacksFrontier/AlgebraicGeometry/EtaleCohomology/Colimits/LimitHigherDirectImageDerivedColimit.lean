@@ -73,8 +73,8 @@ variable {I : Type u} [Preorder I] (i₀ : I)
 /-- The indices above a directed set's element form a directed set. -/
 theorem isDirected_Ici [IsDirected I (· ≤ ·)] : IsDirected (Set.Ici i₀) (· ≤ ·) :=
   ⟨fun a b => by
-    obtain ⟨c, ha, hb⟩ := directed_of (· ≤ ·) a.1 b.1
-    exact ⟨⟨c, a.2.trans ha⟩, ha, hb⟩⟩
+    obtain ⟨c, ha, hb⟩ := directed_of (· ≤ ·) a.val b.val
+    exact ⟨⟨c, a.property.trans ha⟩, ha, hb⟩⟩
 
 attribute [local instance] isDirected_Ici
 
@@ -99,7 +99,7 @@ instance [IsDirected I (· ≤ ·)] [Nonempty I] : (aboveInclusion i₀).Initial
 
 /-- The transition `i ⟶ i₀` of `Iᵒᵖ` for an index `i ≥ i₀`. -/
 abbrev aboveTransition (j : (Set.Ici i₀)ᵒᵖ) : (aboveInclusion i₀).obj j ⟶ op i₀ :=
-  (homOfLE j.unop.2).op
+  (homOfLE j.unop.property).op
 
 end Above
 

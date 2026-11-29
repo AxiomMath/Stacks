@@ -358,17 +358,17 @@ theorem exists_lift_specOver_of_isSmooth (hX : IsAlgebraicSpace B S hS X)
     exact hmc'
   -- the lift, and the section of `X` it gives
   obtain ⟨w, hw⟩ := RelSec.exists_lift_of_chart hsurj hI hφ hζchart hX' (B' := B')
-  refine ⟨(pullback.fst f yT).app _ w.1, ?_, ?_⟩
-  · have h := congrArg (fun z : RelSec p A => (pullback.fst f yT).app _ z.1) hw
+  refine ⟨(pullback.fst f yT).app _ w.val, ?_, ?_⟩
+  · have h := congrArg (fun z : RelSec p A => (pullback.fst f yT).app _ z.val) hw
     simp only [RelSec.map_val] at h
     rw [← NatTrans.naturality_apply, h]
     change (pullback.fst f yT).app _ (yonedaEquiv g) = x
     rw [← yonedaEquiv_comp, hgf, Equiv.apply_symm_apply]
   · rw [← NatTrans.comp_app_apply, pullback.condition, NatTrans.comp_app_apply]
-    have hpw : p.app _ w.1 = 𝟙 T₀ := by
-      rw [w.2, specOverHom_congr (algHom_self_ext (Algebra.ofId A' A') (AlgHom.id A' A')),
+    have hpw : p.app _ w.val = 𝟙 T₀ := by
+      rw [w.property, specOverHom_congr (algHom_self_ext (Algebra.ofId A' A') (AlgHom.id A' A')),
         specOverHom_id]
-    change yT.app _ (p.app _ w.1) = y
+    change yT.app _ (p.app _ w.val) = y
     rw [hpw]
     exact Y.map_id_apply _ y
 

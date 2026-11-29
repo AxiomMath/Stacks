@@ -261,7 +261,7 @@ noncomputable def universalThickeningCompFibreLocalizationProjection :
   (Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom Y).lift
     ((Y.preimage gY.hom).fromPreimage (universalThickeningCompMap B S hS iU hZU hYU hfacU).hom ≫
       Y.fromPreimage gY.hom)
-    ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι ≫ gZ.hom)
+    ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫ gZ.hom)
     (by
       calc ((Y.preimage gY.hom).fromPreimage
                 (universalThickeningCompMap B S hS iU hZU hYU hfacU).hom ≫
@@ -275,17 +275,17 @@ noncomputable def universalThickeningCompFibreLocalizationProjection :
         _ = ((Y.preimage gY.hom).fromPreimage
                 (universalThickeningCompMap B S hS iU hZU hYU hfacU).hom ≫
               (Y.preimage gY.hom).ι) ≫ gY.hom := (Category.assoc _ _ _).symm
-        _ = ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι ≫
+        _ = ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫
               (universalThickeningCompMap B S hS iU hZU hYU hfacU).hom) ≫ gY.hom := by
             rw [Subfunctor.fromPreimage_ι]
-        _ = (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι ≫
+        _ = (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫
               (universalThickeningCompMap B S hS iU hZU hYU hfacU).hom ≫ gY.hom :=
             Category.assoc _ _ _
-        _ = (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι ≫
+        _ = (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫
               gZ.hom ≫ (universalThickeningCompMap B S hS i hZ hY hfac).hom := by
             rw [universalThickeningCompMap_etaleLocalization_hom B S hS i hZ hY hfac φ gZ rZ hrZ
               gY rY hrY hZU hYU iU hiU hfacU]
-        _ = ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι ≫ gZ.hom) ≫
+        _ = ((universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫ gZ.hom) ≫
               (universalThickeningCompMap B S hS i hZ hY hfac).hom :=
             (Category.assoc _ _ _).symm)
 
@@ -294,8 +294,8 @@ include hrZ hrY hiU in
 theorem universalThickeningCompFibreLocalizationProjection_ι :
     universalThickeningCompFibreLocalizationProjection B S hS i hZ hY hfac φ gZ rZ hrZ gY rY hrY
           hZU hYU iU hiU hfacU ≫
-        (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).1.ι =
-      (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι ≫ gZ.hom :=
+        (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).val.ι =
+      (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι ≫ gZ.hom :=
   (Subfunctor.isPullback_preimage (universalThickeningCompMap B S hS i hZ hY hfac).hom
     Y).lift_snd _ _ _
 
@@ -322,10 +322,10 @@ monomorphism. -/
 theorem isPullback_universalThickeningCompFibreLocalizationProjection :
     IsPullback (universalThickeningCompFibreLocalizationProjection B S hS i hZ hY hfac φ gZ rZ
         hrZ gY rY hrY hZU hYU iU hiU hfacU)
-      (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1.ι
-      (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).1.ι gZ.hom :=
-  isPullback_of_preimage_eq (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).1 gZ.hom
-    (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).1
+      (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val.ι
+      (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).val.ι gZ.hom :=
+  isPullback_of_preimage_eq (universalThickeningCompFibreSubspace B S hS i hZ hY hfac).val gZ.hom
+    (universalThickeningCompFibreSubspace B S hS iU hZU hYU hfacU).val
     (congrArg Subtype.val (universalThickeningCompFibreSubspace_etaleLocalization B S hS i hZ hY
       hfac φ gZ rZ hrZ gY rY hrY hZU hYU iU hiU hfacU))
     _

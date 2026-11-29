@@ -178,8 +178,6 @@ sheafification of the explicit extension by zero, see
 noncomputable def jShriekAdjunction : jShriek00A7 X U ⊣ restMod X U :=
   SheafOfModules.pullbackPushforwardAdjunction _
 
--- isDefEq transparency bump: infer jFun through sheaf-of-rings defs
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Mathlib's abstract left adjoints `jpShriek` and `jShriek00A7` are left adjoint to the
 restriction functors on presheaves and on sheaves of modules (by their definition). -/
 @[sga "2 I 1.7" "special case",

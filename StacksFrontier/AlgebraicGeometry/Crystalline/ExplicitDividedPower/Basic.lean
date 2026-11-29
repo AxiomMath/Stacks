@@ -173,10 +173,10 @@ private instance : Monoid UniversalSecondOrderRing where
     apply UniversalSecondOrderRing.equiv.injective
     change universalSecondOrderMul (universalSecondOrderMul x.coords y.coords) z.coords =
       universalSecondOrderMul x.coords (universalSecondOrderMul y.coords z.coords)
-    ext <;> (try simp [universalSecondOrderMul, universalQ, TensorProduct.smul_tmul',
-      TensorProduct.tmul_smul, TensorProduct.tmul_add])
+    ext <;> simp [universalSecondOrderMul, universalQ, TensorProduct.smul_tmul',
+      TensorProduct.tmul_smul, TensorProduct.tmul_add]
     all_goals try module
-    all_goals try ring
+    all_goals ring
   one_mul x := by
     apply UniversalSecondOrderRing.equiv.injective
     change universalSecondOrderMul (1, (0, 0)) x.coords = x.coords
@@ -204,16 +204,16 @@ private instance : Semiring UniversalSecondOrderRing where
     apply UniversalSecondOrderRing.equiv.injective
     change universalSecondOrderMul x.coords (y.coords + z.coords) =
       universalSecondOrderMul x.coords y.coords + universalSecondOrderMul x.coords z.coords
-    ext <;> (try simp [universalSecondOrderMul, universalQ, TensorProduct.tmul_add])
+    ext <;> simp [universalSecondOrderMul, universalQ, TensorProduct.tmul_add]
     all_goals try module
-    all_goals try ring
+    all_goals ring
   right_distrib x y z := by
     apply UniversalSecondOrderRing.equiv.injective
     change universalSecondOrderMul (x.coords + y.coords) z.coords =
       universalSecondOrderMul x.coords z.coords + universalSecondOrderMul y.coords z.coords
-    ext <;> (try simp [universalSecondOrderMul, universalQ, TensorProduct.tmul_add])
+    ext <;> simp [universalSecondOrderMul, universalQ, TensorProduct.tmul_add]
     all_goals try module
-    all_goals try ring
+    all_goals ring
   natCast_zero := by simp [NatCast.natCast]
   natCast_succ n := by
     change (n + 1) • (1 : UniversalSecondOrderRing) = n • (1 : UniversalSecondOrderRing) + 1
@@ -238,8 +238,7 @@ private instance : CommRing UniversalSecondOrderRing where
   mul_comm x y := by
     apply UniversalSecondOrderRing.equiv.injective
     change universalSecondOrderMul x.coords y.coords = universalSecondOrderMul y.coords x.coords
-    ext <;> (try simp [universalSecondOrderMul, universalQ, mul_comm]) <;>
-      try module
+    ext <;> simp [universalSecondOrderMul, universalQ, mul_comm] <;> module
 
 /-- The structure map of the universal second-order extension, placing a scalar in the first
 coordinate. -/

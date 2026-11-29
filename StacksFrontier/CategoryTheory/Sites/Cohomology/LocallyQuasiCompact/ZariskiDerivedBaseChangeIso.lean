@@ -80,7 +80,8 @@ isomorphism, being `properDerivedImageComparison`. -/
 theorem isIso_derivedComparisonBaseChangeMap (hf : S.properMorphisms f) :
     IsIso (derivedComparisonBaseChangeMap.{u, w, v} S f) := by
   rw [← properDerivedImageComparison_eq_derivedComparisonBaseChangeMap]
-  exact properDerivedImageComparison_isIso.{u, w, v} S f (isProperMap_of_properMorphisms S f hf)
+  exact properDerivedImageComparison_isIso.{u, w, v} S f
+    (isSeparatedMap_and_isProperMap_of_properMorphisms S f hf)
 
 end Stacks.Topology.LocallyQuasiCompactZariskiSituation
 

@@ -289,7 +289,7 @@ lemma sub_eq_top {W : Y.Opens} (hW : W ≤ Ω) : sub P W = ⊤ := by
 
 /-- Restriction in the algebra of denominators. -/
 def subRes {V W : Y.Opens} (h : V ≤ W) : sub P W →+* sub P V where
-  toFun γ := ⟨ambRes Ω S h γ.1, ambRes_mem_sub P h γ.2⟩
+  toFun γ := ⟨ambRes Ω S h γ.val, ambRes_mem_sub P h γ.property⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)
@@ -297,7 +297,7 @@ def subRes {V W : Y.Opens} (h : V ≤ W) : sub P W →+* sub P V where
 
 /-- Restriction in the algebra of denominators is restriction in the ambient ring. -/
 @[simp] lemma subRes_coe {V W : Y.Opens} (h : V ≤ W) (γ : sub P W) :
-    ((subRes P h γ : sub P V) : amb Ω S V) = ambRes Ω S h γ.1 := rfl
+    ((subRes P h γ : sub P V) : amb Ω S V) = ambRes Ω S h γ.val := rfl
 
 /-- The structure morphism of the algebra of denominators over `W`. -/
 def toSub (W : Y.Opens) : Γ(Y, W) →+* sub P W where
@@ -382,7 +382,7 @@ by the sections over `W`, which are in the image, and the multiples of the gener
 presentation by denominators, which are integral. -/
 lemma isIntegral_sub {W : Y.Opens} (γ : sub P W) : IsIntegral Γ(Y, W) γ := by
   classical
-  obtain ⟨u, ρ, hρ, hγ⟩ := γ.2
+  obtain ⟨u, ρ, hρ, hγ⟩ := γ.property
   rw [← mem_integralClosure_iff]
   rw [show γ = algebraMap Γ(Y, W) (sub P W) u
       + ∑ l, (⟨genMul P W l (ρ l), genMul_mem_sub P (hρ l) l⟩ : sub P W)

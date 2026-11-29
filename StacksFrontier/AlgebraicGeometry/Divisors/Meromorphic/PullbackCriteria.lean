@@ -86,7 +86,7 @@ defined for the morphism. -/
 lemma pullbacksMeromorphicSections_of_mapsTo_genericPoints
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hf : Set.MapsTo f (Stacks.Divisors.schemeWeaklyAssociatedPoints X) (genericPoints Y)) :
-    PullbacksMeromorphicSections f.1 := by
+    PullbacksMeromorphicSections f.toLRSHom' := by
   apply pullbacksMeromorphicSections_of_affine f
   intro V U hV hU hUV s hs
   apply IsSMulRegular.of_right_eq_zero_of_smul
@@ -182,11 +182,11 @@ theorem pullbacksMeromorphicSections_of_noEmbeddedPoints
   let C : irreducibleComponents X :=
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
   let η : genericPoints X := genericPoints.ofComponent C
-  have hηx : η.1 ⤳ x := specializes_iff_mem_closure.mpr <|
+  have hηx : η.val ⤳ x := specializes_iff_mem_closure.mpr <|
     (genericPoints.isGenericPoint_ofComponent C).symm ▸ mem_irreducibleComponent
-  have hη_eq : η.1 = x := by
+  have hη_eq : η.val = x := by
     by_contra hne
-    exact hX x ⟨hx, ⟨η.1,
+    exact hX x ⟨hx, ⟨η.val,
       AlgebraicGeometry.mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent
         X C.property (genericPoints.isGenericPoint_ofComponent C),
       hηx, hne⟩⟩

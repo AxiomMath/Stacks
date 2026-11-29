@@ -414,10 +414,10 @@ private theorem spacesOverSmallerBaseFunctor_hom_iff
     (hP : ∀ {X X' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X ⟶ X') [IsIso e] (q : X' ⟶ Y),
       P (e ≫ q) ↔ P q)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
-    P (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) ↔
+    P (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) ↔
       P (OverShriek.relocalizeToYoneda h F) := by
   rw [← hP ((spacesOverSmallerBaseFunctorForgetIso B W S hW hS h).inv.app ⟨F, hF⟩)
-    (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom),
+    (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom),
     Space.relocalizeToYoneda_eq B W S hW hS h ⟨F, hF⟩]
 
 /-- **Separatedness of the structural morphism of a lower-shriek extension does not depend on the
@@ -446,9 +446,9 @@ theorem isSeparated_spacesOverSmallerBaseFunctor_of
     (u : B.obj hW ⟶ B.obj hS') (hu : h ≫ g = u)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F)
     (hsep : IsSeparated B S' hS'
-      (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom)) :
+      (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom)) :
     IsSeparated B S hS
-      (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) := by
+      (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) := by
   subst hu
   have _ := isSeparated_respectsIso B S hS
   have _ := isSeparated_respectsIso B S' hS'
@@ -464,9 +464,9 @@ theorem universallyClosed_spacesOverSmallerBaseFunctor_of
     (u : B.obj hW ⟶ B.obj hS') (hu : h ≫ g = u)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F)
     (huc : UniversallyClosed B S' hS'
-      (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom)) :
+      (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom)) :
     UniversallyClosed B S hS
-      (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) := by
+      (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) := by
   subst hu
   have _ := universallyClosed_respectsIso B S hS
   have _ := universallyClosed_respectsIso B S' hS'
@@ -484,9 +484,9 @@ theorem isProper_spacesOverSmallerBaseFunctor_of
     (u : B.obj hW ⟶ B.obj hS') (hu : h ≫ g = u)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F)
     (hp : IsProper B S' hS'
-      (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom)) :
+      (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom)) :
     IsProper B S hS
-      (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) :=
+      (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) :=
   ⟨isSeparated_spacesOverSmallerBaseFunctor_of B W S hW hS h S' hS' g u hu F hF hp.1,
     ⟨(holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff B W S hW hS h S' hS' g u hu
         _ F hF).mp hp.2.1.1,
@@ -1031,9 +1031,9 @@ theorem isQuasiCompact_spacesOverSmallerBaseFunctor_iff
     (u : B.obj hW ⟶ B.obj hS') (hg : h ≫ g = u)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
     IsQuasiCompact B S' hS'
-        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom) ↔
+        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom) ↔
       IsQuasiCompact B S hS
-        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) := by
+        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) := by
   subst hg
   exact (spacesOverSmallerBaseFunctor_hom_iff B W S' hW hS' (h ≫ g) _
       (isQuasiCompact_isIso_comp_iff B S' hS') F hF).trans
@@ -1048,9 +1048,9 @@ theorem isQuasiSeparated_spacesOverSmallerBaseFunctor_iff
     (u : B.obj hW ⟶ B.obj hS') (hg : h ≫ g = u)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
     IsQuasiSeparated B S' hS'
-        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom) ↔
+        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom) ↔
       IsQuasiSeparated B S hS
-        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) := by
+        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) := by
   subst hg
   exact (spacesOverSmallerBaseFunctor_hom_iff B W S' hW hS' (h ≫ g) _
       (isQuasiSeparated_isIso_comp_iff B S' hS') F hF).trans
@@ -1065,9 +1065,9 @@ theorem isProper_spacesOverSmallerBaseFunctor_iff
     (u : B.obj hW ⟶ B.obj hS') (hg : h ≫ g = u)
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
     IsProper B S' hS'
-        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom) ↔
+        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom) ↔
       IsProper B S hS
-        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) := by
+        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) := by
   subst hg
   exact (spacesOverSmallerBaseFunctor_hom_iff B W S' hW hS' (h ≫ g) _
       (isProper_isIso_comp_iff B S' hS') F hF).trans

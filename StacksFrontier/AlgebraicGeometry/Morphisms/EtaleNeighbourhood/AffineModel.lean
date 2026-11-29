@@ -165,7 +165,7 @@ private theorem bottom_finiteType (R : Type u) [CommRing R] :
   apply (RingHom.finiteType_algebraMap).mp
   apply RingHom.FiniteType.of_surjective
   intro x
-  obtain ⟨n, hn⟩ := Subring.mem_bot.mp x.2
+  obtain ⟨n, hn⟩ := Subring.mem_bot.mp x.property
   exact ⟨n, Subtype.ext hn⟩
 
 /-- The spectrum of a ring of finite type over `ℤ` is locally of finite type over the terminal
@@ -212,7 +212,7 @@ private noncomputable def baseIsColimit {A : CommRingCat.{u}} (R₀ : Subring A)
   · intro i x y h
     refine ⟨i, 𝟙 i, ?_⟩
     change Algebra.FiniteTypeSystem.Base R₀ i.unop.unop at x y
-    change x.1 = y.1 at h
+    change x.val = y.val at h
     change x = y
     exact Subtype.ext h
 

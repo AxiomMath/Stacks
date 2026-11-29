@@ -105,9 +105,9 @@ theorem exists_units_conj_eq_of_conjAlgEquiv {R : Type u} [CommRing R] {n : Type
     ∃ u : (Matrix n n R)ˣ, ∀ M : Matrix n n R,
       α M = (u : Matrix n n R) * M * ((u⁻¹ : (Matrix n n R)ˣ) : Matrix n n R) := by
   have h1 : T.toLinearMap * T.symm.toLinearMap = (1 : Module.End R (n → R)) :=
-    LinearMap.ext fun y => by simp [Module.End.mul_apply]
+    LinearMap.ext fun y => by simp [mul_apply_eq_comp]
   have h2 : T.symm.toLinearMap * T.toLinearMap = (1 : Module.End R (n → R)) :=
-    LinearMap.ext fun y => by simp [Module.End.mul_apply]
+    LinearMap.ext fun y => by simp [mul_apply_eq_comp]
   obtain ⟨u, hu1, hu2⟩ : ∃ u : (Matrix n n R)ˣ,
       (u : Matrix n n R) = algEquivMatrix' T.toLinearMap ∧
         ((u⁻¹ : (Matrix n n R)ˣ) : Matrix n n R) = algEquivMatrix' T.symm.toLinearMap :=

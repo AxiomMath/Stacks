@@ -389,8 +389,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 073E on the equi-universe model, at abelian coefficient universe `u` -/
 
-set_option synthInstance.maxHeartbeats 200000 in
--- heavy instance synthesis on the small étale model site at coefficient universes `u`, `u + 1`
 /-- **Stacks 073E on the equi-universe model of the small étale site, at abelian coefficient
 universe `u`.** On a quasi-compact and quasi-separated algebraic space, the canonical map from a
 filtered colimit of cohomology groups of abelian sheaves *with sections in the universe of the

@@ -454,14 +454,14 @@ theorem exists_generatingSections_of_isColimit_cofan
   set σ : I → M.sections := fun i => uliftForPresentationSectionsEquiv M (ι i ≫ p) with hσ
   have hsub : Small.{r} {x : M.sections // x ∈ Set.range σ} := inferInstance
   set I' := Shrink.{r} {x : M.sections // x ∈ Set.range σ} with hI'
-  set s' : I' → M.sections := fun k => ((equivShrink _).symm k).1 with hs'
+  set s' : I' → M.sections := fun k => ((equivShrink _).symm k).val with hs'
   set c : I → I' := fun i => equivShrink _ ⟨σ i, ⟨i, rfl⟩⟩ with hc
   have hcs : ∀ i, s' (c i) = σ i := by
     intro i
     simp only [hs', hc, Equiv.symm_apply_apply]
   have hcsurj : ∀ k : I', ∃ i, c i = k := by
     intro k
-    obtain ⟨i, hi⟩ := ((equivShrink {x : M.sections // x ∈ Set.range σ}).symm k).2
+    obtain ⟨i, hi⟩ := ((equivShrink {x : M.sections // x ∈ Set.range σ}).symm k).property
     refine ⟨i, ?_⟩
     have hk : (⟨σ i, ⟨i, rfl⟩⟩ : {x : M.sections // x ∈ Set.range σ}) =
       (equivShrink {x : M.sections // x ∈ Set.range σ}).symm k := Subtype.ext hi

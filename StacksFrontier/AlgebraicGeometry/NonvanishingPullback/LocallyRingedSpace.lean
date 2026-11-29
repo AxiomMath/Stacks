@@ -70,7 +70,6 @@ theorem mem_maximalSmul_iff_lrs {Z : RingedSpace.{u, u}}
     (⊤ : Submodule (Z.presheaf.stalk y)
       (TopCat.Presheaf.stalk (C := Ab.{u}) M.val.presheaf y)) ↔ _
   rw [← stalkModule_eq M y]
-  exact Iff.rfl
 
 variable {Y X : LocallyRingedSpace.{u}} (f : Y ⟶ X)
   (L : SheafOfModules.{u} (structureSheaf X.toRingedSpace.sheaf))

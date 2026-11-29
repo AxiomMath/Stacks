@@ -64,13 +64,6 @@ universe u v w w' r
 namespace Stacks.Cech.CupProduct
 
 attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  HomologicalComplex₂.ofGradedObject
-  HomologicalComplex₂.flip
-  HomologicalComplex₂.flipFunctor
-  ComplexShape.Embedding.extendFunctor
-  CategoryTheory.Functor.mapBifunctorHomologicalComplex
-  CategoryTheory.Functor.mapBifunctorHomologicalComplexObj
-  CategoryTheory.GradedObject.mapBifunctor
   HomologicalComplex₂.totalFunctor
   CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
   CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
@@ -634,7 +627,7 @@ abbrev totalCechIndex (n : ℤ) := {pa : ℕ × ℤ // (pa.1 : ℤ) + pa.2 = n}
 noncomputable abbrev totalCechSummand
     (F : CochainComplex (ZPresheaf.{u, max v w} X) ℤ) (n : ℤ)
     (pa : totalCechIndex n) :=
-  cechCochains.{u, v, w} X U (F.X pa.1.2) pa.1.1
+  cechCochains.{u, v, w} X U (F.X pa.val.2) pa.val.1
 
 /-- The Čech double complex of a complex of presheaves, Čech degree first. -/
 noncomputable abbrev totalCechBicomplex
@@ -692,8 +685,8 @@ noncomputable def totalCechXIsoCoproduct
     ((totalCechComplexFunctor.{u, v, w} X U).obj F).X n ≅
       ∐ (totalCechSummand.{u, v, w} X U F n) where
   hom := totalCechDesc X U F (fun p a h => Sigma.ι (totalCechSummand X U F n) ⟨(p, a), h⟩)
-  inv := Sigma.desc (fun pa => ιTotalCech X U F pa.1.1 pa.1.2 ≫
-    eqToHom (congrArg (((totalCechComplexFunctor X U).obj F).X) pa.2))
+  inv := Sigma.desc (fun pa => ιTotalCech X U F pa.val.1 pa.val.2 ≫
+    eqToHom (congrArg (((totalCechComplexFunctor X U).obj F).X) pa.property))
   hom_inv_id := by
     apply totalCech_hom_ext
     intro p a h

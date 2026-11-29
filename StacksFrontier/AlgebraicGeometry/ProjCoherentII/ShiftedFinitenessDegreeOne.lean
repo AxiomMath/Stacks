@@ -98,8 +98,7 @@ namespace Stacks.AlgebraicGeometry.ProjCoherentII
 universe u w t
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 section Comparison

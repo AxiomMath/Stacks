@@ -276,7 +276,7 @@ theorem isIso_of_isIso_gluingToPair (hZ : Flat Z.hom) (hk : IsIso (gluingToPair 
         (Set.mem_univ (Z.hom x)) isOpen_univ
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUS⟩ :=
       Z.left.isBasis_affineOpens.exists_subset_of_mem_open
-        (a := x) (show x ∈ Z.hom ⁻¹ᵁ S from hmem) (Z.hom ⁻¹ᵁ S).2
+        (a := x) (show x ∈ Z.hom ⁻¹ᵁ S from hmem) (Z.hom ⁻¹ᵁ S).is_open'
     have hApp : IsIso (k.left.app U) := by
       have hSU : k.left ⁻¹ᵁ U ≤ ((gluingFunctor i f hi).obj T).hom ⁻¹ᵁ S := by
         calc k.left ⁻¹ᵁ U ≤ k.left ⁻¹ᵁ (Z.hom ⁻¹ᵁ S) := k.left.preimage_mono hUS

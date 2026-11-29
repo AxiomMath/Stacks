@@ -141,11 +141,11 @@ theorem exists_quasicoherent_hom_range_eq_comoduleSubmodule
   have hb : Function.Bijective (ε.val.app (op u)) :=
     bijective_val_app_of_isIso _ ((NatIso.isIso_map_iff e ε).1 hpb)
       (op (⟨u, hflat⟩ : FlatFppf B S hS 𝒳))
-  change Set.range (fun y => (ε.val.app (op u) y).1) = _ ∧
-    Function.Injective (fun y => (ε.val.app (op u) y).1)
+  change Set.range (fun y => (ε.val.app (op u) y).val) = _ ∧
+    Function.Injective (fun y => (ε.val.app (op u) y).val)
   refine ⟨Set.ext fun x => ⟨?_, fun hx => ?_⟩, fun y y' h => hb.1 (Subtype.ext h)⟩
   · rintro ⟨y, rfl⟩
-    exact (ε.val.app (op u) y).2
+    exact (ε.val.app (op u) y).property
   · obtain ⟨y, hy⟩ := hb.2 ⟨x, hx⟩
     exact ⟨y, congrArg Subtype.val hy⟩
 

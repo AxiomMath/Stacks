@@ -143,7 +143,7 @@ section Transitivity
 
 variable {I : Type v} {X R : AlgebraicSpaces B S hS} (W : I → AlgebraicSpaces B S hS)
   (w : ∀ i, W i ⟶ R) (ρ : R ⟶ X) (D : DescentDatum B S hS W (fun t => w t ≫ ρ))
-  (N : Modules.{u, u} B S hS R.1 R.2)
+  (N : Modules.{u, u} B S hS R.obj R.property)
   (ε : ∀ i, D.F i ≅ (modulePullback B S hS (w i)).obj N)
   (hcan : ∀ i j, (modulePullback B S hS (pairFst B S hS W w i j)).mapIso (ε i) ≪≫
       canonicalComparison (pairFst B S hS W w i j) (pairSnd B S hS W w i j) (w i) (w j)
@@ -305,8 +305,8 @@ The descent datum `(N, ψ)` relative to the one-member étale covering `{ρ}` is
 that isomorphism with the pairwise isomorphisms is the equation carried here. -/
 theorem exists_module_and_nu (hw : IsFpqcCovering B S hS fun i => (w i).hom)
     (hN : N.IsQuasicoherentOnSite)
-    (hρ : IsEtaleCovering B S hS (fun _ : PUnit.{v + 1} => R.1) (fun _ => ρ.hom)) :
-    ∃ M : Modules.{u, u} B S hS X.1 X.2, M.IsQuasicoherentOnSite ∧
+    (hρ : IsEtaleCovering B S hS (fun _ : PUnit.{v + 1} => R.obj) (fun _ => ρ.hom)) :
+    ∃ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite ∧
       ∃ (ν : N ≅ (modulePullback B S hS ρ).obj M),
       (modulePullback B S hS
             (pairFst B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) ⟨⟩ ⟨⟩)).mapIso ν ≪≫
@@ -323,7 +323,7 @@ theorem exists_module_and_nu (hw : IsFpqcCovering B S hS fun i => (w i).hom)
   rw [canonicalDescentDatum_transition, oneMemberDatum_transition] at hnat
   exact ⟨M, hM, DescentDatum.appIso B S hS e ⟨⟩, hnat⟩
 
-variable (M : Modules.{u, u} B S hS X.1 X.2) (hM : M.IsQuasicoherentOnSite)
+variable (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
   (ν : N ≅ (modulePullback B S hS ρ).obj M)
   (hν : (modulePullback B S hS
           (pairFst B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) ⟨⟩ ⟨⟩)).mapIso ν ≪≫
@@ -516,7 +516,7 @@ pairwise isomorphisms and as an equality of isomorphisms, so that the component 
 canonical descent datum are never identified with the inverse images underneath a composite. -/
 theorem isEffective_of_isEffective_baseChangeDatum
     (hw : IsFpqcCovering B S hS fun i => (w i).hom) (hN : N.IsQuasicoherentOnSite)
-    (hρ : IsEtaleCovering B S hS (fun _ : PUnit.{v + 1} => R.1) (fun _ => ρ.hom)) :
+    (hρ : IsEtaleCovering B S hS (fun _ : PUnit.{v + 1} => R.obj) (fun _ => ρ.hom)) :
     IsEffective B S hS W (fun t => w t ≫ ρ) D := by
   obtain ⟨ψ, hψ⟩ := exists_mapIso_eq_unreadIso_readN B S hS W w ρ D N ε hcan
     (pairFst B S hS (fun _ : PUnit.{v + 1} => R) (fun _ => ρ) ⟨⟩ ⟨⟩)
@@ -569,7 +569,7 @@ theorem isEffective_of_isFpqcCovering_comp {U : BigFppfOver B S hS}
     rw [canonicalDescentDatum_transition, baseChangeDatum_transition] at h
     exact h
   have hρ' : IsEtaleCovering B S hS
-      (fun _ : PUnit.{v + 1} => (representedAlgebraicSpace B S hS U).1) (fun _ => ρ.hom) :=
+      (fun _ : PUnit.{v + 1} => (representedAlgebraicSpace B S hS U).obj) (fun _ => ρ.hom) :=
     IsEtaleCovering.reindex B S hS hρ (σ := fun _ : PUnit.{v + 1} => (() : Unit))
       fun _ => ⟨PUnit.unit, rfl⟩
   exact isEffective_of_isEffective_baseChangeDatum B S hS Wj wj ρ E N
@@ -592,7 +592,7 @@ theorem forall_isEffective_of_isFpqcCovering (Xi : I → AlgebraicSpaces B S hS)
     refine ⟨X.property, fun _ => isAlgebraicSpace_yoneda B S hS U,
       fun _ => (isEtale_iff_presheaf_of_yoneda B S hS a₀).2 hetale, ?_⟩
     rw [Set.iUnion_const, Set.range_eq_univ]
-    exact (surjective_iff_surjective_pointsMap B S hS X.1 X.2 U a₀).1 hsurj
+    exact (surjective_iff_surjective_pointsMap B S hS X.obj X.property U a₀).1 hsurj
   exact isEffective_of_isFpqcCovering_of_isEffective_comp B S hS f
     (ObjectProperty.homMk a₀ : representedAlgebraicSpace B S hS U ⟶ X) hEtale hf
     (fun Wj wj hc E => isEffective_of_isFpqcCovering_comp B S hS

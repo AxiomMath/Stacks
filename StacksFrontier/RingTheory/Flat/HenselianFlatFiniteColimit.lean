@@ -339,13 +339,13 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
     exact Module.free_of_projective_of_ringEquiv σ fun _ _ => rfl
   -- the index: affine neighbourhoods inside `X₀` with free sections, ordered by reverse inclusion
   let ι := {U : ((Spec RR).Opens)ᵒᵈ // P (OrderDual.ofDual U)}
-  let O : ι → (Spec RR).Opens := fun U => OrderDual.ofDual U.1
+  let O : ι → (Spec RR).Opens := fun U => OrderDual.ofDual U.val
   have hle : ∀ U V : ι, U ≤ V → O V ≤ O U := fun U V h => h
   have : Nonempty ι := by
     obtain ⟨U, -, hU⟩ := hcof X₀ hxX₀
     exact ⟨⟨OrderDual.toDual U, hU⟩⟩
   have : IsDirectedOrder ι := ⟨fun U V => by
-    obtain ⟨W, hW, hPW⟩ := hcof (O U ⊓ O V) ⟨U.2.2.1, V.2.2.1⟩
+    obtain ⟨W, hW, hPW⟩ := hcof (O U ⊓ O V) ⟨U.property.2.1, V.property.2.1⟩
     exact ⟨⟨OrderDual.toDual W, hPW⟩, (hW.trans inf_le_left : W ≤ O U),
       (hW.trans inf_le_right : W ≤ O V)⟩⟩
   let instE : ∀ U : ι, Module A Γ(F, O U) := fun U => Module.compHom _ (ψU (O U))
@@ -389,23 +389,24 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
     induction z using LocalizedModule.induction_on with
     | h m t => rw [LocalizedModule.smul'_mk, LocalizedModule.smul'_mk, algebraMap_smul]
   let ψ : ∀ U : ι, Γ(F, O U) →ₗ[A] N := fun U =>
-    { toFun := fun t => eN (es (F.presheaf.germ (O U) x U.2.2.1 t))
+    { toFun := fun t => eN (es (F.presheaf.germ (O U) x U.property.2.1 t))
       map_add' := fun t t' => by simp only [map_add]
       map_smul' := fun a t => by
-        change eN (es (F.presheaf.germ (O U) x U.2.2.1 (ψU (O U) a • t))) =
-          a • eN (es (F.presheaf.germ (O U) x U.2.2.1 t))
+        change eN (es (F.presheaf.germ (O U) x U.property.2.1 (ψU (O U) a • t))) =
+          a • eN (es (F.presheaf.germ (O U) x U.property.2.1 t))
         let : Module RR Γ(F, O U) := open Scheme.Modules in
           instModuleCarrierCarrierObjOppositeOpensCarrierCarrierCommRingCatSpecAbPresheafOp
         have k1 : ψU (O U) a • t = (show RR from algebraMap A R a) • t :=
           smul_appLE_SpecMap_ΓSpecIso_inv φ F (O U) _ a t
-        have k2 : F.presheaf.germ (O U) x U.2.2.1 ((show RR from algebraMap A R a) • t) =
-            (show RR from algebraMap A R a) • F.presheaf.germ (O U) x U.2.2.1 t :=
-          tilde_germ_smul MM U.2.2.1 (show RR from algebraMap A R a) t
+        have k2 : F.presheaf.germ (O U) x U.property.2.1 ((show RR from algebraMap A R a) • t) =
+            (show RR from algebraMap A R a) • F.presheaf.germ (O U) x U.property.2.1 t :=
+          tilde_germ_smul MM U.property.2.1 (show RR from algebraMap A R a) t
         rw [k1, k2, map_smul, hAR, map_smul] }
   have hψ : ∀ U V (h : U ≤ V) (y : Γ(F, O U)), ψ V (ρ U V h y) = ψ U y := by
     intro U V h y
-    change eN (es (F.presheaf.germ (O V) x V.2.2.1
-      (F.presheaf.map (homOfLE (hle U V h)).op y))) = eN (es (F.presheaf.germ (O U) x U.2.2.1 y))
+    change eN (es (F.presheaf.germ (O V) x V.property.2.1
+      (F.presheaf.map (homOfLE (hle U V h)).op y))) = eN (es
+          (F.presheaf.germ (O U) x U.property.2.1 y))
     rw [TopCat.Presheaf.germ_res_apply]
   have hlsurj : ∀ n : N, ∃ U y, ψ U y = n := by
     intro n
@@ -417,10 +418,12 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
       LinearEquiv.apply_symm_apply]
   have hinj : ∀ U (y : Γ(F, O U)), ψ U y = 0 → ∃ V, ∃ h : U ≤ V, ρ U V h y = 0 := by
     intro U y hy
-    have h0 : F.presheaf.germ (O U) x U.2.2.1 y = F.presheaf.germ (O U) x U.2.2.1 0 := by
+    have h0 : F.presheaf.germ (O U) x U.property.2.1 y =
+        F.presheaf.germ (O U) x U.property.2.1 0 := by
       rw [map_zero]
       exact (LinearEquiv.map_eq_zero_iff _).mp ((LinearEquiv.map_eq_zero_iff _).mp hy)
-    obtain ⟨W, hxW, iU, iV, hW⟩ := TopCat.Presheaf.germ_eq F.presheaf x U.2.2.1 U.2.2.1 y 0 h0
+    obtain ⟨W, hxW, iU, iV, hW⟩ :=
+      TopCat.Presheaf.germ_eq F.presheaf x U.property.2.1 U.property.2.1 y 0 h0
     obtain ⟨V, hVW, hPV⟩ := hcof W hxW
     refine ⟨⟨OrderDual.toDual V, hPV⟩, (hVW.trans (leOfHom iU) : V ≤ O U), ?_⟩
     change F.presheaf.map (homOfLE (hVW.trans (leOfHom iU))).op y = 0
@@ -440,10 +443,11 @@ theorem exists_colimit_free_of_flat_localizedModule {A : Type u} [CommRing A]
     let : Module Γ(S, ⊤) Γ(F, O V) := Module.compHom _ (f.appLE ⊤ (O V) (by simp)).hom
     let : Module Γ(S, ⊤) Γ(F, O U) := Module.compHom _ (f.appLE ⊤ (O U) (by simp)).hom
     exact (mem_smul_top_iff_of_ringEquiv σ (fun _ _ => rfl) _ J hIJ _).mpr
-      (mem_smul_top_of_map_mem_smul_top f x hsurj F U.2.1 V.2.1 (hle U V h) V.2.2.1
-        (fun z hz hzU => hAss z hz (U.2.2.2.1 hzU)) y
+      (mem_smul_top_of_map_mem_smul_top f x hsurj F U.property.1 V.property.1 (hle U V h)
+          V.property.2.1
+        (fun z hz hzU => hAss z hz (U.property.2.2.1 hzU)) y
         ((mem_smul_top_iff_of_ringEquiv σ (fun _ _ => rfl) _ J hIJ _).mp hy))
   exact Module.exists_directed_colimit_of_compatible_legs (fun U : ι => Γ(F, O U)) ρ hid hcomp
-    (fun U => U.2.2.2.2) hred ψ hψ hlsurj hinj
+    (fun U => U.property.2.2.2) hred ψ hψ hlsurj hinj
 
 end AlgebraicGeometry

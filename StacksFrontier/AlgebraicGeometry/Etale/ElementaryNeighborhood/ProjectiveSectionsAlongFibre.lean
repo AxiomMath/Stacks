@@ -115,7 +115,7 @@ lemma sigma_sections_bijective {ι : Type u} (B : ι → Scheme.{u})
   let G : TopCat.Sheaf Ab (∐ B).toTopCat := ⟨M.presheaf, M.isSheaf⟩
   have : Subsingleton Γ(M, ⊥) := subsingleton_sections_bot _ M
   have hcompat (sf : ∀ i, Γ(M, O i)) :
-      TopCat.Presheaf.IsCompatible G.1 O sf := by
+      TopCat.Presheaf.IsCompatible G.obj O sf := by
     intro i j
     by_cases hij : i = j
     · subst hij
@@ -490,7 +490,7 @@ private theorem finite_pointed_projective_charts
   let W (x : f.fiber s) : Set (f.fiber s) :=
     (f.fiberι s) ⁻¹' ((U₀ x).toBase '' ((p₀ x) ⁻¹' (O x : Set (V₀ x).scheme)))
   have hopen (x : f.fiber s) : IsOpen (W x) :=
-    ((U₀ x).toBase.isOpenMap _ ((O x).2.preimage (p₀ x).continuous)).preimage
+    ((U₀ x).toBase.isOpenMap _ ((O x).is_open'.preimage (p₀ x).continuous)).preimage
       (f.fiberι s).continuous
   have hmem (x : f.fiber s) : x ∈ W x := by
     refine ⟨(U₀ x).point, ?_, (U₀ x).map_point⟩
@@ -498,9 +498,9 @@ private theorem finite_pointed_projective_charts
     rw [(h₀ x).2.2.2.1]
     exact hOmem x
   obtain ⟨t, ht⟩ := finite_fibre_subcover f s W hopen hmem
-  refine ⟨t, fun i => V₀ i.1, fun i => (U₀ i.1).scheme, fun i => p₀ i.1,
-    fun i => (U₀ i.1).toBase, fun i => ?_, fun x => ?_⟩
-  · obtain ⟨hV, -, hc, -, hY, hVaff, hproj⟩ := h₀ i.1
+  refine ⟨t, fun i => V₀ i.val, fun i => (U₀ i.val).scheme, fun i => p₀ i.val,
+    fun i => (U₀ i.val).toBase, fun i => ?_, fun x => ?_⟩
+  · obtain ⟨hV, -, hc, -, hY, hVaff, hproj⟩ := h₀ i.val
     exact ⟨hV, hVaff, hY, inferInstance, hc, hproj⟩
   · have hx : x ∈ ⋃ i ∈ t, W i := by
       rw [ht]

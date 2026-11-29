@@ -73,10 +73,10 @@ private theorem groupScheme_geometricallyIrreducible
   let Z : irreducibleComponents G.left := ⟨Set.univ, by
     rw [irreducibleComponents_eq_singleton]
     simp⟩
-  have he : Set.range (η[Over.mk G.hom].left) ⊆ Z.1 := fun x _ => Set.mem_univ x
+  have he : Set.range (η[Over.mk G.hom].left) ⊆ Z.val := fun x _ => Set.mem_univ x
   have h := geometricallyIrreducible_irreducibleComponent_of_identity k G.left G.hom Z he
   have hZtop :
-      (⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩ :
+      (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
         TopologicalSpace.Closeds G.left) = ⊤ := by
     ext x
     simp [Z]
@@ -307,9 +307,9 @@ instance compactSpace_of_irreducibleSpace_grpObj
   let x₀ : H := (η[Hgrp].left.base) ptK
   obtain ⟨V, hV⟩ := H.isBasis_affineOpens.isOpenCover.exists_mem x₀
   let U : Over (Spec (.of K)) :=
-    Over.mk (Scheme.Opens.ι V.1 ≫ pullback.snd G.hom g)
-  let i : U ⟶ Hgrp := Over.homMk (Scheme.Opens.ι V.1) (by simp [U, Hgrp])
-  have : IsOpenImmersion i.left := inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι V.1))
+    Over.mk (Scheme.Opens.ι V.val ≫ pullback.snd G.hom g)
+  let i : U ⟶ Hgrp := Over.homMk (Scheme.Opens.ι V.val) (by simp [U, Hgrp])
+  have : IsOpenImmersion i.left := inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι V.val))
   have : Nonempty U.left := ⟨⟨x₀, hV⟩⟩
   have : IsAffine U.left := V.property
   have : IsAffine (U ⊗ U).left := inferInstanceAs (IsAffine (pullback U.hom U.hom))

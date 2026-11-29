@@ -149,7 +149,7 @@ theorem bijective_fibreHomOfStructureIso (V : BigFppfOver 𝒞 S hS)
   · intro ψ
     have hb : (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ).base = 𝟙 V :=
       base_eq_id_of_isHomLift (V := V) (m₁ := m₁) (m₂ := m₂)
-        (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ) ψ.2
+        (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ) ψ.property
     refine ⟨(CategoryTheory.Functor.Fiber.fiberInclusion.map ψ).fiber ≫
       eqToHom (by rw [hb]; rfl), ?_⟩
     exact CategoryTheory.Functor.Fiber.hom_ext
@@ -231,7 +231,7 @@ theorem bijective_map_fibreHomOfStructureIso (V : BigFppfOver 𝒞 S hS)
     (CategoryTheory.Functor.Fiber.fiberInclusion.congr_map h :
       specCoverHom (𝟙 V) e₁ = specCoverHom (𝟙 V) e₂), fun ψ => ?_⟩
   have hf : (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ).f = 𝟙 V :=
-    (map_eq_of_isHomLift ψ.2 :)
+    (map_eq_of_isHomLift ψ.property :)
   obtain ⟨e, he⟩ := exists_structureIso_of_hom V m₁ m₂
     (CategoryTheory.Functor.Fiber.fiberInclusion.map ψ) hf
   exact ⟨e, CategoryTheory.Functor.Fiber.hom_ext he⟩

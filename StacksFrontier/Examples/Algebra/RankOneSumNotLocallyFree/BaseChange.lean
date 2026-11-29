@@ -84,7 +84,7 @@ theorem surjective_tensorPointGen {k : σ} (hu : algebraMap (torus σ) B (u k) =
   induction z using TensorProduct.inductionOn with
   | tmul b x =>
     obtain ⟨a, c, hac⟩ := Ideal.mem_span_pair.mp
-      (show (x : torus σ) ∈ Ideal.span {u k - 1, v k} from x.2)
+      (show (x : torus σ) ∈ Ideal.span {u k - 1, v k} from x.property)
     obtain ⟨h, hh⟩ : ∃ h : torus σ, h + h = 1 :=
       ⟨algebraMap ℚ (torus σ) (1 / 2), by rw [← map_add, add_halves, map_one]⟩
     have hx : (-(h * a * (u k - 1))) • (⟨u k - 1, u_sub_one_mem_pointIdeal k⟩ : ↥(pointIdeal k)) +
@@ -128,7 +128,7 @@ theorem algebraMap_mem_pointIdeal {k : σ} {j : τ}
     (hv : algebraMap (torus σ) (torus τ) (v k) = v j) (x : ↥(pointIdeal k)) :
     algebraMap (torus σ) (torus τ) x ∈ pointIdeal j := by
   obtain ⟨a, c, hac⟩ := Ideal.mem_span_pair.mp
-    (show (x : torus σ) ∈ Ideal.span {u k - 1, v k} from x.2)
+    (show (x : torus σ) ∈ Ideal.span {u k - 1, v k} from x.property)
   rw [← hac, map_add, map_mul, map_mul, map_sub, map_one, hu, hv]
   exact Ideal.mem_span_pair.mpr ⟨_, _, rfl⟩
 
@@ -163,7 +163,7 @@ theorem surjective_tensorPointMap {k : σ} {j : τ}
     Function.Surjective (tensorPointMap hu hv) := by
   intro y
   obtain ⟨a, c, hac⟩ := Ideal.mem_span_pair.mp
-    (show (y : torus τ) ∈ Ideal.span {u j - 1, v j} from y.2)
+    (show (y : torus τ) ∈ Ideal.span {u j - 1, v j} from y.property)
   refine ⟨a ⊗ₜ (⟨u k - 1, u_sub_one_mem_pointIdeal k⟩ : ↥(pointIdeal k)) +
     c ⊗ₜ (⟨v k, v_mem_pointIdeal k⟩ : ↥(pointIdeal k)), Subtype.ext ?_⟩
   rw [map_add, Submodule.coe_add, coe_tensorPointMap_tmul, coe_tensorPointMap_tmul, ← hac]
@@ -213,7 +213,7 @@ theorem component_extend (N k : ℕ) (y : (i : Fin N) → L i) :
   · refine Finset.sum_eq_zero fun i _ => ?_
     rw [DirectSum.component.of, dite_eq_right]
     intro hik
-    exact h (lt_of_eq_of_lt hik.symm i.2)
+    exact h (lt_of_eq_of_lt hik.symm i.isLt)
 
 /-- An element of `⨁ k, L k` whose components vanish from `N` on is fixed by
 `extend ∘ truncate`. -/
@@ -243,7 +243,7 @@ theorem truncate_lof_of_le (N k : ℕ) (hk : N ≤ k) (y : L k) :
   funext i
   rw [truncate, LinearMap.pi_apply, DirectSum.component.of, dite_eq_right, Pi.zero_apply]
   intro h
-  have := i.2
+  have := i.isLt
   omega
 
 /-- Every element of `A ⊗ ⨁ k, L k` is fixed by the base change of `extend ∘ truncate` in all
@@ -294,9 +294,9 @@ theorem exists_linearEquiv_pi_prod {A κ : Type*} [CommRing A] [Algebra R A]
       exact absurd (Finset.mem_univ j) hj
   let ex := (LinearMap.exact_subtype_ker_map t).splitSurjectiveEquiv
     (Submodule.injective_subtype _) ⟨s, hts⟩
-  refine ⟨LinearMap.ker t, ?_, ⟨ex.1 ≪≫ₗ LinearEquiv.prodComm A _ _⟩⟩
-  refine Module.Finite.of_surjective ((LinearMap.fst A _ _).comp ex.1.toLinearMap)
-    fun p => ⟨ex.1.symm (p, 0), ?_⟩
+  refine ⟨LinearMap.ker t, ?_, ⟨ex.val ≪≫ₗ LinearEquiv.prodComm A _ _⟩⟩
+  refine Module.Finite.of_surjective ((LinearMap.fst A _ _).comp ex.val.toLinearMap)
+    fun p => ⟨ex.val.symm (p, 0), ?_⟩
   rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, LinearMap.fst_apply]
 
 end Truncation
@@ -364,12 +364,12 @@ theorem windowMap_v_of_mem (n r k : ℕ) (h : n ≤ k ∧ k < n + r) :
 
 /-- `windowMap n r` sends `u_{n + t}` to `u_t`. -/
 theorem windowMap_u_add (n r : ℕ) (t : Fin r) : windowMap n r (u (n + (t : ℕ))) = u t := by
-  rw [windowMap_u_of_mem n r (n + t) ⟨Nat.le_add_right n t, Nat.add_lt_add_left t.2 n⟩]
+  rw [windowMap_u_of_mem n r (n + t) ⟨Nat.le_add_right n t, Nat.add_lt_add_left t.isLt n⟩]
   exact congrArg u (Fin.ext (Nat.add_sub_cancel_left n (t : ℕ)))
 
 /-- `windowMap n r` sends `v_{n + t}` to `v_t`. -/
 theorem windowMap_v_add (n r : ℕ) (t : Fin r) : windowMap n r (v (n + (t : ℕ))) = v t := by
-  rw [windowMap_v_of_mem n r (n + t) ⟨Nat.le_add_right n t, Nat.add_lt_add_left t.2 n⟩]
+  rw [windowMap_v_of_mem n r (n + t) ⟨Nat.le_add_right n t, Nat.add_lt_add_left t.isLt n⟩]
   exact congrArg v (Fin.ext (Nat.add_sub_cancel_left n (t : ℕ)))
 
 /-- The value at the point `((1, 0), (1, 0), …)`, as an element of `torus (Fin r)`. -/

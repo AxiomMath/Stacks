@@ -506,14 +506,14 @@ private theorem exists_smooth_factorization_of_strictlyStandard
     [Algebra R Λ] [Algebra R B] [Algebra B Λ] [IsScalarTower R B Λ]
     [Algebra.FinitePresentation R B]
     (s : nonZeroDivisors R)
-    (hstrict : IsStrictlyStandard (R := R) (A := B) (algebraMap R B s.1))
+    (hstrict : IsStrictlyStandard (R := R) (A := B) (algebraMap R B s.val))
     (hflat : Module.Flat R Λ)
     (hquot : ∀ I : Ideal R, I ≠ ⊥ → IndSmooth (R ⧸ I) (Λ ⧸ I.map (algebraMap R Λ))) :
     ∃ (E : Type u) (_ : CommRing E) (algE : Algebra R E),
       letI := algE
       Algebra.FinitePresentation R E ∧ ∃ (bToE : B →ₐ[R] E) (gE : E →ₐ[R] Λ),
         gE.comp bToE = (Algebra.ofId B Λ).restrictScalars R ∧ Algebra.Smooth R E := by
-  let π : R := s.1
+  let π : R := s.val
   let : Module.Flat R Λ := hflat
   have hπcancel : ∀ z : Λ, z * algebraMap R Λ π = 0 → z = 0 := by
     intro z hz
@@ -703,10 +703,10 @@ section Main
 at the image of `S`. -/
 private theorem isUnit_algebraMap_localization_map (R M : Type u) [CommRing R] [CommRing M]
     [Algebra R M] (S : Submonoid R) (s : S) :
-    IsUnit (algebraMap R (Localization (S.map (algebraMap R M))) s.1) := by
+    IsUnit (algebraMap R (Localization (S.map (algebraMap R M))) s.val) := by
   rw [IsScalarTower.algebraMap_eq R M]
   exact IsLocalization.map_units (M := S.map (algebraMap R M)) _
-    ⟨algebraMap R M s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩
+    ⟨algebraMap R M s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩
 
 /-- The inductive step: a reduced base whose every nonzero quotient satisfies PT satisfies PT. -/
 private theorem indSmooth_of_field_case_of_isReduced
@@ -756,9 +756,9 @@ private theorem indSmooth_of_field_case_of_isReduced
       (algebraMap R A r) = algebraMap Q A_Q (algebraMap R Q r) := by
     rw [AlgHom.commutes]
     exact IsScalarTower.algebraMap_apply R Q A_Q r
-  have hAunits : ∀ s : S.map (algebraMap R A), IsUnit (gA s.1) := by
+  have hAunits : ∀ s : S.map (algebraMap R A), IsUnit (gA s.val) := by
     intro s
-    obtain ⟨r, hr, hval⟩ := Submonoid.mem_map.mp s.2
+    obtain ⟨r, hr, hval⟩ := Submonoid.mem_map.mp s.property
     rw [← hval]
     change IsUnit (gQ' ((Algebra.TensorProduct.includeRight (R := R) (A := Q) (B := A))
       (algebraMap R A r)))
@@ -836,7 +836,7 @@ private theorem indSmooth_of_field_case_of_isReduced
   let : IsScalarTower R A B := hRAB
   let : IsScalarTower A B Λ := hABΛ
   let : IsScalarTower R B Λ := hRBΛ
-  let π : R := sπ.1
+  let π : R := sπ.val
   have hElemKeep : IsElementaryStandard (R := R) (A := B) (algebraMap R B π) := hElem
   obtain ⟨P, c, hcn, hcm, -⟩ := hElem
   have hFPB : Algebra.FinitePresentation R B := by

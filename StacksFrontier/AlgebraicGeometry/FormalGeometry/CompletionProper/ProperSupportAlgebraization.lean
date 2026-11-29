@@ -938,7 +938,7 @@ private theorem isSystemAnnihilatedBy_of_isZero {X : Scheme.{u}} (K : X.IdealShe
   intro U
   rw [Submodule.eq_bot_iff]
   intro x _
-  exact sections_eq_zero_of_isZero (F.isZero_iff.1 hF (op n)) (op U.1) x
+  exact sections_eq_zero_of_isZero (F.isZero_iff.1 hF (op n)) (op U.val) x
 
 /-- **The witness that refutes the pre-repair binders and satisfies the repaired ones.** Let `A`
 be Noetherian and `f : X ⟶ Spec A` locally of finite type and quasi-compact. There is a coherent

@@ -111,7 +111,7 @@ private theorem exists_localHom_completion
     simp only [RingHom.comp_apply, F]
     rfl
   refine ⟨F, ?_, hF⟩
-  apply ((IsLocalRing.local_hom_TFAE F).out 1 3).mpr
+  apply ((IsLocalRing.local_hom_tfae F).out 1 3).mpr
   rw [AdicCompletion.maximalIdeal_eq_map,
     Ideal.map_map, hF]
   exact map_maximalIdeal_le f
@@ -191,7 +191,7 @@ private theorem exists_unique_completedLocalRing_lift
     {A : Type u} [CommRing A] [IsArtinianRing A] [IsLocalRing A]
     (f : Spec (.of A) ⟶ X) (hf : f (closedPoint A) = x) :
     ∃! φ : { φ : AlgebraicGeometry.Scheme.completedLocalRing X x →+* A // IsLocalHom φ },
-      Spec.map (CommRingCat.ofHom φ.1) ≫
+      Spec.map (CommRingCat.ofHom φ.val) ≫
         Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
           (AlgebraicGeometry.Scheme.completedLocalRing X x))) ≫ X.fromSpecStalk x = f := by
   obtain ⟨φ, hφ, he⟩ := exists_localHom_fromSpecStalk X x f hf
@@ -244,22 +244,22 @@ public theorem exists_unique_completionPresentation_lift
     {A : Type u} [CommRing A] [IsArtinianRing A] [IsLocalRing A]
     (f : Spec (.of A) ⟶ X) (hf : f (closedPoint A) = x) :
     ∃! φ : { φ : R →+* A // IsLocalHom φ },
-      Spec.map (CommRingCat.ofHom φ.1) ≫
+      Spec.map (CommRingCat.ofHom φ.val) ≫
         Spec.map (CommRingCat.ofHom e.toRingHom) ≫
         Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
           (AlgebraicGeometry.Scheme.completedLocalRing X x))) ≫ X.fromSpecStalk x = f := by
   obtain ⟨φ, hφ, huniq⟩ := exists_unique_completedLocalRing_lift X x f hf
-  have := φ.2
-  refine ⟨⟨φ.1.comp e.symm.toRingHom, inferInstance⟩, ?_, ?_⟩
+  have := φ.property
+  refine ⟨⟨φ.val.comp e.symm.toRingHom, inferInstance⟩, ?_, ?_⟩
   · dsimp only
-    have hcomp : (φ.1.comp e.symm.toRingHom).comp e.toRingHom = φ.1 := by
+    have hcomp : (φ.val.comp e.symm.toRingHom).comp e.toRingHom = φ.val := by
       ext t
       simp
     simpa only [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
       ← RingHom.comp_assoc, hcomp] using hφ
   · rintro ⟨ψ, hψ⟩ hψf
     have := hψ
-    have hψφ : ψ.comp e.toRingHom = φ.1 := by
+    have hψφ : ψ.comp e.toRingHom = φ.val := by
       have he := huniq ⟨ψ.comp e.toRingHom, inferInstance⟩ (by
         simpa only [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, RingHom.comp_assoc] using hψf)
       exact congrArg Subtype.val he

@@ -254,7 +254,7 @@ theorem isIso_toSpecA_restrict : IsIso (toSpecA 𝒜 ∣_ ProjAndSpec.openU 𝒜
     refine ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
       (morphismRestrictRestrict _ _ _)).mpr ?_
     rw [himage i]
-    exact isIso_toSpecA_restrict_specBasicOpen 𝒜 (i.1 + 1) i.2.2 (Nat.succ_pos i.1)
+    exact isIso_toSpecA_restrict_specBasicOpen 𝒜 (i.1 + 1) i.2.property (Nat.succ_pos i.1)
   exact hiso
 
 /-- **The punctured cone is the open `U`, over `X`**: the part of `L` lying over `U` maps to `X`

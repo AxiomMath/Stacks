@@ -47,13 +47,15 @@ derived pullbacks of `AlgebraicGeometry.Space.smallerBaseDerivedPullbackIso`, an
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u z
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory
 

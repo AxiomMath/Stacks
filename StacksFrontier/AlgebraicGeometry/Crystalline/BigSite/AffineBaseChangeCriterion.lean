@@ -48,6 +48,13 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -334,7 +341,7 @@ theorem isSheafCrystal_of_bijective_extensionSectionsMapAlong
     fun x ↦ exists_isAffineOpen_mem_and_subset (hyV (k.targetHom.hom.base x))
   choose W hWa hxW hWV using hW
   have hp := fun x ↦ Thickening.exists_comp_restrictOpenHom_eq (V (k.targetHom.hom.base x))
-    (A.restrictOpenHom (W x) ≫ k) fun y ↦ hWV x y.2
+    (A.restrictOpenHom (W x) ≫ k) fun y ↦ hWV x y.property
   choose p hp using hp
   refine Thickening.isIso_moduleComparisonSheaf_of_isOpenCover M k W
     (eq_top_iff.2 fun x _ ↦ Opens.mem_iSup.2 ⟨x, hxW x⟩) fun x Z₀ ↦ ?_

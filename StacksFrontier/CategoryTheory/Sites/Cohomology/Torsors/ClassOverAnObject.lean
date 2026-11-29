@@ -338,12 +338,12 @@ lemma overClassEquiv_degreeZero (Q : Sheaf J AddCommGrpCat.{u}) (U : C) (q : Q.o
   rw [freeYonedaSheafHomEquiv_apply]
   have h2 : ψ.hom.hom.app (op (Over.mk (𝟙 U)))
       ((toSheafify (J.over U) (yoneda.obj (Over.mk (𝟙 U)) ⋙ AddCommGrpCat.free)).app
-        (op (Over.mk (𝟙 U))) (FreeAbelianGroup.of (𝟙 (Over.mk (𝟙 U))))) =
+        (op (Over.mk (𝟙 U))) (FreeAddCommGroup.of (𝟙 (Over.mk (𝟙 U))))) =
       (toSheafify (J.over U) ((Functor.const (Over U)ᵒᵖ).obj
         (AddCommGrpCat.of (ULift.{u} ℤ)))).app (op (Over.mk (𝟙 U))) ⟨1⟩ :=
     (ConcreteCategory.congr_hom (NatTrans.congr_app (toSheafify_naturality (J.over U)
       (TerminalCohomology.freeYonedaIsoConstULiftInt (Over.mk (𝟙 U))
-        Over.mkIdTerminal).hom) (op (Over.mk (𝟙 U)))) (FreeAbelianGroup.of (𝟙 _))).symm.trans rfl
+        Over.mkIdTerminal).hom) (op (Over.mk (𝟙 U)))) (FreeAddCommGroup.of (𝟙 _))).symm.trans rfl
   rw [h2]
   have h3 : (((sheafificationAdjunction (J.over U) AddCommGrpCat.{u}).homEquiv _
       (Q.over U)).symm (sectionConstMap J Q (terminalSection J Q q))).hom.app
@@ -369,12 +369,12 @@ equivariantly for the translation action of `A` on `E`, with sections lying over
 restrictions of `q`, then the class of `T` in `H¹(U, A)` is the boundary of `q`. -/
 theorem torsorClassOver_eq_of_embedding {U : C} (S : ShortComplex (Sheaf J AddCommGrpCat.{u}))
     (hS : S.ShortExact) (q : S.X₃.obj.obj (op U)) (T : AbelianTorsor (S.X₁.over U))
-    (i : T.1.presheaf ⟶ (S.X₂.over U).obj ⋙ forget AddCommGrpCat.{u})
-    (hi : ∀ (W : (Over U)ᵒᵖ) (a : (S.X₁.over U).obj.obj W) (s : T.1.presheaf.obj W),
-      let iW : T.1.presheaf.obj W → (S.X₂.over U).obj.obj W := i.app W
-      iW (T.1.act W (Multiplicative.ofAdd a) s) =
+    (i : T.val.presheaf ⟶ (S.X₂.over U).obj ⋙ forget AddCommGrpCat.{u})
+    (hi : ∀ (W : (Over U)ᵒᵖ) (a : (S.X₁.over U).obj.obj W) (s : T.val.presheaf.obj W),
+      let iW : T.val.presheaf.obj W → (S.X₂.over U).obj.obj W := i.app W
+      iW (T.val.act W (Multiplicative.ofAdd a) s) =
         ((J.overPullback AddCommGrpCat.{u} U).map S.f).hom.app W a + iW s)
-    (hq : ∀ (W : (Over U)ᵒᵖ) (s : T.1.presheaf.obj W),
+    (hq : ∀ (W : (Over U)ᵒᵖ) (s : T.val.presheaf.obj W),
       ((J.overPullback AddCommGrpCat.{u} U).map S.g).hom.app W (i.app W s) =
         (sectionConstMap J S.X₃ (terminalSection J S.X₃ q)).app W ⟨1⟩) :
     torsorClassOver J S.X₁ T =
@@ -437,13 +437,13 @@ section of the quotient over `U`. -/
 theorem exists_embedding_injectiveExtension (A : Sheaf J AddCommGrpCat.{u}) {U : C}
     (T : AbelianTorsor (A.over U)) :
     ∃ (q : (injectiveExtension J A).X₃.obj.obj (op U))
-      (i : T.1.presheaf ⟶ ((injectiveExtension J A).X₂.over U).obj ⋙ forget AddCommGrpCat.{u}),
-      (∀ (W : (Over U)ᵒᵖ) (a : (A.over U).obj.obj W) (s : T.1.presheaf.obj W),
-        let iW : T.1.presheaf.obj W → ((injectiveExtension J A).X₂.over U).obj.obj W := i.app W
-        iW (T.1.act W (Multiplicative.ofAdd a) s) =
+      (i : T.val.presheaf ⟶ ((injectiveExtension J A).X₂.over U).obj ⋙ forget AddCommGrpCat.{u}),
+      (∀ (W : (Over U)ᵒᵖ) (a : (A.over U).obj.obj W) (s : T.val.presheaf.obj W),
+        let iW : T.val.presheaf.obj W → ((injectiveExtension J A).X₂.over U).obj.obj W := i.app W
+        iW (T.val.act W (Multiplicative.ofAdd a) s) =
           ((J.overPullback AddCommGrpCat.{u} U).map (injectiveExtension J A).f).hom.app W a +
             iW s) ∧
-      (∀ (W : (Over U)ᵒᵖ) (s : T.1.presheaf.obj W),
+      (∀ (W : (Over U)ᵒᵖ) (s : T.val.presheaf.obj W),
         ((J.overPullback AddCommGrpCat.{u} U).map (injectiveExtension J A).g).hom.app W
             (i.app W s) =
           (sectionConstMap J (injectiveExtension J A).X₃
@@ -458,11 +458,11 @@ theorem exists_embedding_injectiveExtension (A : Sheaf J AddCommGrpCat.{u}) {U :
   let Q := fiberTorsor ((injectiveExtension J A).map (J.overPullback AddCommGrpCat.{u} U)) hS' c
   have h1 := (fiberInclusion_spec
     ((injectiveExtension J A).map (J.overPullback AddCommGrpCat.{u} U)) hS' c).1
-  have h2 : ∀ (W : (Over U)ᵒᵖ) (s : Q.1.presheaf.obj W),
+  have h2 : ∀ (W : (Over U)ᵒᵖ) (s : Q.val.presheaf.obj W),
       ((J.overPullback AddCommGrpCat.{u} U).map (injectiveExtension J A).g).hom.app W
           ((fiberInclusion ((injectiveExtension J A).map
             (J.overPullback AddCommGrpCat.{u} U)) c).app W s) = c.app W ⟨1⟩ :=
-    fun W s => s.2
+    fun W s => s.property
   have hQ : torsorClassOver J A Q = torsorClassOver J A T := by
     rw [torsorClassOver_eq_of_embedding J (injectiveExtension J A) hS q Q _ h1 h2,
       Equiv.symm_apply_apply, hq']
@@ -470,7 +470,7 @@ theorem exists_embedding_injectiveExtension (A : Sheaf J AddCommGrpCat.{u}) {U :
   refine ⟨q, e.hom ≫ fiberInclusion ((injectiveExtension J A).map
     (J.overPullback AddCommGrpCat.{u} U)) c, fun W a s => ?_, fun W s => h2 W _⟩
   change (fiberInclusion ((injectiveExtension J A).map (J.overPullback AddCommGrpCat.{u} U)) c).app
-    W (e.hom.app W (T.1.act W (Multiplicative.ofAdd a) s)) = _
+    W (e.hom.app W (T.val.act W (Multiplicative.ofAdd a) s)) = _
   exact (congrArg (fun t => (fiberInclusion ((injectiveExtension J A).map
     (J.overPullback AddCommGrpCat.{u} U)) c).app W t)
       (e.map_act W (Multiplicative.ofAdd a) s)).trans
@@ -492,42 +492,42 @@ lemma freeYonedaSheafHomEquiv_symm_map (Q : Sheaf J AddCommGrpCat.{u}) {U V : C}
   rw [Equiv.apply_symm_apply, freeYonedaSheafHomEquiv_apply]
   set q' := (OverObjectCohomology.freeYonedaSheafHomEquiv J U Q).symm q
   have hq : q = q'.hom.app (op U) ((toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op U)
-      (FreeAbelianGroup.of (𝟙 U))) := by
+      (FreeAddCommGroup.of (𝟙 U))) := by
     rw [← freeYonedaSheafHomEquiv_apply, Equiv.apply_symm_apply]
   have e1 : ((presheafToSheaf J AddCommGrpCat.{u}).map
         (Functor.whiskerRight (yoneda.map f) AddCommGrpCat.free)).hom.app (op V)
         ((toSheafify J (yoneda.obj V ⋙ AddCommGrpCat.free)).app (op V)
-          (FreeAbelianGroup.of (𝟙 V))) =
+          (FreeAddCommGroup.of (𝟙 V))) =
       (toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op V)
         ((Functor.whiskerRight (yoneda.map f) AddCommGrpCat.free).app (op V)
-          (FreeAbelianGroup.of (𝟙 V))) :=
+          (FreeAddCommGroup.of (𝟙 V))) :=
     (ConcreteCategory.congr_hom (NatTrans.congr_app (toSheafify_naturality J
       (Functor.whiskerRight (yoneda.map f) AddCommGrpCat.free)) (op V)) _).symm
   have e2 : (Functor.whiskerRight (yoneda.map f) AddCommGrpCat.free).app (op V)
-      (FreeAbelianGroup.of (𝟙 V)) =
-      (yoneda.obj U ⋙ AddCommGrpCat.free).map f.op (FreeAbelianGroup.of (𝟙 U)) := by
-    change FreeAbelianGroup.map _ (FreeAbelianGroup.of _) = FreeAbelianGroup.map _ _
+      (FreeAddCommGroup.of (𝟙 V)) =
+      (yoneda.obj U ⋙ AddCommGrpCat.free).map f.op (FreeAddCommGroup.of (𝟙 U)) := by
+    change FreeAddCommGroup.map _ (FreeAddCommGroup.of _) = FreeAddCommGroup.map _ _
     simp
   have e3 := NatTrans.naturality_apply (toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)) f.op
-    (FreeAbelianGroup.of (𝟙 U))
+    (FreeAddCommGroup.of (𝟙 U))
   have e4 := NatTrans.naturality_apply q'.hom f.op
-    ((toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op U) (FreeAbelianGroup.of (𝟙 U)))
+    ((toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op U) (FreeAddCommGroup.of (𝟙 U)))
   calc Q.obj.map f.op q
       = Q.obj.map f.op (q'.hom.app (op U) ((toSheafify J (yoneda.obj U ⋙
-          AddCommGrpCat.free)).app (op U) (FreeAbelianGroup.of (𝟙 U)))) := congrArg _ hq
+          AddCommGrpCat.free)).app (op U) (FreeAddCommGroup.of (𝟙 U)))) := congrArg _ hq
     _ = q'.hom.app (op V) ((OverObjectCohomology.freeYonedaSheaf J U).obj.map f.op
           ((toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op U)
-            (FreeAbelianGroup.of (𝟙 U)))) := e4.symm
+            (FreeAddCommGroup.of (𝟙 U)))) := e4.symm
     _ = q'.hom.app (op V) ((toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op V)
-          ((yoneda.obj U ⋙ AddCommGrpCat.free).map f.op (FreeAbelianGroup.of (𝟙 U)))) :=
+          ((yoneda.obj U ⋙ AddCommGrpCat.free).map f.op (FreeAddCommGroup.of (𝟙 U)))) :=
         congrArg _ e3.symm
     _ = q'.hom.app (op V) ((toSheafify J (yoneda.obj U ⋙ AddCommGrpCat.free)).app (op V)
           ((Functor.whiskerRight (yoneda.map f) AddCommGrpCat.free).app (op V)
-            (FreeAbelianGroup.of (𝟙 V)))) := by rw [e2]
+            (FreeAddCommGroup.of (𝟙 V)))) := by rw [e2]
     _ = q'.hom.app (op V) (((presheafToSheaf J AddCommGrpCat.{u}).map
           (Functor.whiskerRight (yoneda.map f) AddCommGrpCat.free)).hom.app (op V)
           ((toSheafify J (yoneda.obj V ⋙ AddCommGrpCat.free)).app (op V)
-            (FreeAbelianGroup.of (𝟙 V)))) := congrArg _ e1.symm
+            (FreeAddCommGroup.of (𝟙 V)))) := congrArg _ e1.symm
     _ = _ := rfl
 
 /-- **Naturality of the class of a torsor over an object.** Let `f : V ⟶ U`, let `T` be a torsor
@@ -536,34 +536,35 @@ restriction of `T` along `f`. Then the class of `T'` in `H¹(V, A)` is the restr
 of the class of `T` in `H¹(U, A)`. -/
 theorem torsorClassOver_map (A : Sheaf J AddCommGrpCat.{u}) {U V : C} (f : V ⟶ U)
     (T : AbelianTorsor (A.over U)) (T' : AbelianTorsor (A.over V))
-    (ρ : ∀ W : (Over V)ᵒᵖ, T'.1.presheaf.obj W → T.1.presheaf.obj (op ((Over.map f).obj W.unop)))
-    (hρ : ∀ {W W' : (Over V)ᵒᵖ} (g : W ⟶ W') (s : T'.1.presheaf.obj W),
-      ρ W' (T'.1.presheaf.map g s) = T.1.presheaf.map ((Over.map f).map g.unop).op (ρ W s))
-    (hact : ∀ (W : (Over V)ᵒᵖ) (a : (A.over V).obj.obj W) (s : T'.1.presheaf.obj W),
-      ρ W (T'.1.act W (Multiplicative.ofAdd a) s) =
-        T.1.act (op ((Over.map f).obj W.unop)) (Multiplicative.ofAdd a) (ρ W s)) :
+    (ρ : ∀ W : (Over V)ᵒᵖ,
+        T'.val.presheaf.obj W → T.val.presheaf.obj (op ((Over.map f).obj W.unop)))
+    (hρ : ∀ {W W' : (Over V)ᵒᵖ} (g : W ⟶ W') (s : T'.val.presheaf.obj W),
+      ρ W' (T'.val.presheaf.map g s) = T.val.presheaf.map ((Over.map f).map g.unop).op (ρ W s))
+    (hact : ∀ (W : (Over V)ᵒᵖ) (a : (A.over V).obj.obj W) (s : T'.val.presheaf.obj W),
+      ρ W (T'.val.act W (Multiplicative.ofAdd a) s) =
+        T.val.act (op ((Over.map f).obj W.unop)) (Multiplicative.ofAdd a) (ρ W s)) :
     torsorClassOver J A T' = (A.cohomologyPresheaf 1).map f.op (torsorClassOver J A T) := by
   obtain ⟨q, i, hi, hq⟩ := exists_embedding_injectiveExtension J A T
   have hS := injectiveExtension_shortExact J A
-  let i' : T'.1.presheaf ⟶ ((injectiveExtension J A).X₂.over V).obj ⋙ forget AddCommGrpCat.{u} :=
+  let i' : T'.val.presheaf ⟶ ((injectiveExtension J A).X₂.over V).obj ⋙ forget AddCommGrpCat.{u} :=
     { app W := ↾fun s => i.app (op ((Over.map f).obj W.unop)) (ρ W s)
       naturality W W' g := by
         ext s
-        change i.app _ (ρ W' (T'.1.presheaf.map g s)) = _
+        change i.app _ (ρ W' (T'.val.presheaf.map g s)) = _
         rw [hρ]
         exact ConcreteCategory.congr_hom (i.naturality ((Over.map f).map g.unop).op) (ρ W s) }
   have hi' : ∀ (W : (Over V)ᵒᵖ) (a : ((injectiveExtension J A).X₁.over V).obj.obj W)
-      (s : T'.1.presheaf.obj W),
-      let iW : T'.1.presheaf.obj W → ((injectiveExtension J A).X₂.over V).obj.obj W := i'.app W
-      iW (T'.1.act W (Multiplicative.ofAdd a) s) =
+      (s : T'.val.presheaf.obj W),
+      let iW : T'.val.presheaf.obj W → ((injectiveExtension J A).X₂.over V).obj.obj W := i'.app W
+      iW (T'.val.act W (Multiplicative.ofAdd a) s) =
         ((J.overPullback AddCommGrpCat.{u} V).map (injectiveExtension J A).f).hom.app W a +
           iW s := by
     intro W a s
     dsimp only
-    change i.app _ (ρ W (T'.1.act W (Multiplicative.ofAdd a) s)) = _
+    change i.app _ (ρ W (T'.val.act W (Multiplicative.ofAdd a) s)) = _
     rw [hact]
     exact hi (op ((Over.map f).obj W.unop)) a (ρ W s)
-  have hq' : ∀ (W : (Over V)ᵒᵖ) (s : T'.1.presheaf.obj W),
+  have hq' : ∀ (W : (Over V)ᵒᵖ) (s : T'.val.presheaf.obj W),
       ((J.overPullback AddCommGrpCat.{u} V).map (injectiveExtension J A).g).hom.app W
           (i'.app W s) =
         (sectionConstMap J (injectiveExtension J A).X₃ (terminalSection J _
@@ -595,15 +596,15 @@ under `A|_V` whose sections over `(W, a)` are the sections of the given torsor o
 `(W, a ≫ f)`. -/
 def AbelianTorsor.restrictOver {A : Sheaf J AddCommGrpCat.{u}} {U V : C} (f : V ⟶ U)
     (T : AbelianTorsor (A.over U)) : AbelianTorsor (A.over V) :=
-  ⟨{ presheaf := (Over.map f).op ⋙ T.1.presheaf
-     isSheaf := ((J.overMapPullback (Type u) f).obj ⟨T.1.presheaf, T.1.isSheaf⟩).property
-     act W g s := T.1.act (op ((Over.map f).obj W.unop)) g s
-     one_act W s := T.1.one_act (op ((Over.map f).obj W.unop)) s
-     mul_act W g h s := T.1.mul_act (op ((Over.map f).obj W.unop)) g h s
-     naturality {W W'} g a s := T.1.naturality ((Over.map f).map g.unop).op a s
-     simplyTransitive W hne s t := T.1.simplyTransitive (op ((Over.map f).obj W.unop)) hne s t },
+  ⟨{ presheaf := (Over.map f).op ⋙ T.val.presheaf
+     isSheaf := ((J.overMapPullback (Type u) f).obj ⟨T.val.presheaf, T.val.isSheaf⟩).property
+     act W g s := T.val.act (op ((Over.map f).obj W.unop)) g s
+     one_act W s := T.val.one_act (op ((Over.map f).obj W.unop)) s
+     mul_act W g h s := T.val.mul_act (op ((Over.map f).obj W.unop)) g h s
+     naturality {W W'} g a s := T.val.naturality ((Over.map f).map g.unop).op a s
+     simplyTransitive W hne s t := T.val.simplyTransitive (op ((Over.map f).obj W.unop)) hne s t },
    fun W => by
-     obtain ⟨R, hR, hne⟩ := T.2 ((Over.map f).obj W)
+     obtain ⟨R, hR, hne⟩ := T.property ((Over.map f).obj W)
      exact ⟨R.functorPullback (Over.map f),
        (Over.map f).cover_lift (J.over V) (J.over U) hR, fun W' g hg => hne hg⟩⟩
 

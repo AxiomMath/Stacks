@@ -174,7 +174,7 @@ theorem isIso_c_of_flat_of_isNormal (f : X ⟶ Y) [Flat f] [IsProper f] [Surject
     exact Function.Bijective.of_comp_iff' hρ _
   refine Stacks.AlgebraicGeometry.isIso_c_of_isIso_app_basicOpen f
     (ι := Σ i, (Z i).toScheme.affineOpens)
-    (fun p ↦ (Z p.1).ι ''ᵁ p.2.1) (fun p ↦ p.2.2.image_of_isOpenImmersion _) ?_ ?_
+    (fun p ↦ (Z p.1).ι ''ᵁ p.2.val) (fun p ↦ p.2.property.image_of_isOpenImmersion _) ?_ ?_
   · rw [eq_top_iff]
     intro y _
     obtain ⟨i, hi⟩ := hcov y
@@ -189,7 +189,7 @@ theorem isIso_c_of_flat_of_isNormal (f : X ⟶ Y) [Flat f] [IsProper f] [Surject
         ‹_›
     have hVi : Nonempty ((Z i).ι ⁻¹ᵁ V) := by
       obtain ⟨z⟩ : Nonempty (Z i).toScheme := inferInstance
-      obtain ⟨y, hyZ, hyV⟩ := hVd.inter_open_nonempty (Z i) (Z i).isOpen ⟨z.1, z.2⟩
+      obtain ⟨y, hyZ, hyV⟩ := hVd.inter_open_nonempty (Z i) (Z i).isOpen ⟨z.val, z.property⟩
       exact ⟨⟨⟨y, hyZ⟩, hyV⟩⟩
     let B := Y.basicOpen r
     have hBle : B ≤ Z i := (Y.basicOpen_le r).trans (Scheme.Opens.ι_image_le _ _)
@@ -199,7 +199,7 @@ theorem isIso_c_of_flat_of_isNormal (f : X ⟶ Y) [Flat f] [IsProper f] [Surject
         inf_eq_right.mpr hBle]
     have hBaff : IsAffineOpen B' := by
       rw [← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion (Z i).ι, hB']
-      exact (U.2.image_of_isOpenImmersion _).basicOpen r
+      exact (U.property.image_of_isOpenImmersion _).basicOpen r
     have key := isIso_app_of_flat_of_isIntegral (f ∣_ Z i) ((Z i).ι ⁻¹ᵁ V)
       (fun W' hW' ↦ (hrestr i W').mpr (hV _ (by
         rintro y ⟨w, hw, rfl⟩

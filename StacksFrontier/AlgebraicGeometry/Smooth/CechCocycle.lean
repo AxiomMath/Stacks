@@ -175,7 +175,7 @@ theorem liftDiffDerivation_spec_restrict_chart [LocallyOfFinitePresentation f]
     exact hb₁'' (Set.mem_univ _)
   have hV'' : (⊤ : ((T'.basicOpen c' : T'.Opens) : Scheme.{u}).Opens)
       ≤ ((T'.basicOpen c').ι ≫ h) ⁻¹ᵁ V := fun x _ ↦
-    hV' (Set.mem_univ (⟨x.1, hcc' x.2⟩ : ((T'.basicOpen c : T'.Opens) : Scheme.{u})))
+    hV' (Set.mem_univ (⟨x.val, hcc' x.property⟩ : ((T'.basicOpen c : T'.Opens) : Scheme.{u})))
   let := algebraAppLE f hWV
   let := algebraAppLE f hW₂V₂
   let := thickeningKerModule (isFirstOrderThickening_morphismRestrict hi (T'.basicOpen c))

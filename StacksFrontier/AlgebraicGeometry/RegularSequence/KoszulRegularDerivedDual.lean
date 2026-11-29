@@ -581,6 +581,8 @@ theorem restrictMap_eq (d : KoszulPresentation Y J) :
   rfl
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
+  [∀ V : Opens Y.carrier,
+    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -616,6 +618,8 @@ theorem derivedSheafExtMapIso_comm {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingC
     derivedSheafExtMap_comp, Category.comp_id, Category.id_comp, h]
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
+  [∀ V : Opens Y.carrier,
+    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -663,6 +667,8 @@ def restrictExtQuotientIso (d : KoszulPresentation Y J) (n : ℤ) :
         (DerivedCategory.singleFunctor _ 0).mapIso (restrictQuotientIso J d))
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
+  [∀ V : Opens Y.carrier,
+    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -727,7 +733,7 @@ theorem isZero_restrict_extInto_of_ne (d : KoszulPresentation Y J) (n : ℤ) (hn
       (Stacks.RegularSequence.koszulChainData (presentationHom J d))
       (fun x => isKoszulRegular_germSequence_restrict Y d.U d.f x
         ((isKoszulSequenceExactOn_iff_forall_germ_isKoszulRegular Y d.U d.f).1 d.koszulExact
-          x.1 x.2)) hn)
+          x.val x.property)) hn)
     (restrictExtIso J d n)
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
@@ -744,6 +750,8 @@ theorem isZero_jStar_extInto_of_ne (d : KoszulPresentation Y J) (n : ℤ) (hn : 
   rwa [openSubspaceRestrictFunctor_eq_jStar] at h
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
+  [∀ V : Opens Y.carrier,
+    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in
@@ -767,6 +775,8 @@ theorem isIso_restrict_extQuotientMap (d : KoszulPresentation Y J) :
     (@IsIso.comp_isIso _ _ _ _ _ _ _ h (Iso.isIso_inv _))
 
 omit [HasWeakSheafify (Opens.grothendieckTopology Y.carrier) CommRingCat.{u}]
+  [∀ V : Opens Y.carrier,
+    HasSheafify ((Opens.grothendieckTopology Y.carrier).over V) AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier, HasWeakSheafify (Opens.grothendieckTopology ↥V) CommRingCat.{u}]
   [∀ V : Opens Y.carrier,
     HasWeakSheafify ((Opens.grothendieckTopology Y.carrier).over V) CommRingCat.{u}] in

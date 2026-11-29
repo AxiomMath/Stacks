@@ -175,8 +175,8 @@ theorem bijective_sectionsBaseChange_formalPullback
         rw [hres]
         have hk : a • k = 0 := by
           refine Subtype.ext ?_
-          exact smul_eq_zero_of_formalPullbackMap_eq_zero B S hS F hF 𝓘 G α htker U a ha k.1
-            (LinearMap.mem_ker.mp k.2)
+          exact smul_eq_zero_of_formalPullbackMap_eq_zero B S hS F hF 𝓘 G α htker U a ha k.val
+            (LinearMap.mem_ker.mp k.property)
         rw [hk, TensorProduct.tmul_zero]
       | add x y hx hy => rw [smul_add, hx, hy, add_zero]
     rw [← hlt, hsw, map_zero]
@@ -282,7 +282,7 @@ theorem isNoetherianAffineChart_of_isAffine
   have : IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) :=
     (exists_atlas_iff_forall_etale B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      hF).1 Fact.out U.1.left U.1.hom U.2
+      hF).1 Fact.out U.obj.left U.obj.hom U.property
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) := hU
   exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
 

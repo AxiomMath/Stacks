@@ -182,11 +182,14 @@ theorem natCard_compl_range_scalarExtensionOpenImmersion [IsAlgClosed k]
       Nat.card ↥(Set.range j.base)ᶜ := by
   rw [range_scalarExtensionOpenImmersion, ← Set.preimage_compl]
   refine Nat.card_congr (Equiv.ofBijective
-    (fun z => ⟨(scalarExtensionFst k k' fbar).base z.1, z.2⟩) ⟨fun a b hab => ?_, fun y => ?_⟩)
-  · obtain ⟨z, -, hz⟩ := existsUnique_scalarExtensionFst_eq_of_isAlgClosed k' fbar _ (hcl _ a.2)
-    exact Subtype.ext ((hz a.1 rfl).trans (hz b.1 (congrArg Subtype.val hab).symm).symm)
-  · obtain ⟨z, hz, -⟩ := existsUnique_scalarExtensionFst_eq_of_isAlgClosed k' fbar y.1 (hcl _ y.2)
-    exact ⟨⟨z, by rw [Set.mem_preimage, hz]; exact y.2⟩, Subtype.ext hz⟩
+    (fun z => ⟨(scalarExtensionFst k k' fbar).base z.val, z.property⟩)
+        ⟨fun a b hab => ?_, fun y => ?_⟩)
+  · obtain ⟨z, -,
+      hz⟩ := existsUnique_scalarExtensionFst_eq_of_isAlgClosed k' fbar _ (hcl _ a.property)
+    exact Subtype.ext ((hz a.val rfl).trans (hz b.val (congrArg Subtype.val hab).symm).symm)
+  · obtain ⟨z, hz,
+      -⟩ := existsUnique_scalarExtensionFst_eq_of_isAlgClosed k' fbar y.val (hcl _ y.property)
+    exact ⟨⟨z, by rw [Set.mem_preimage, hz]; exact y.property⟩, Subtype.ext hz⟩
 
 end Punctures
 

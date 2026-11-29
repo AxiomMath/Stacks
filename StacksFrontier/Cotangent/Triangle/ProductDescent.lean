@@ -181,8 +181,8 @@ def descentIso₂ :
 `L_{C/B}`. -/
 def descentIso₃ :
     (ModuleCat.extendScalars.{u, u, u} (RingHom.snd B C)).mapDerivedCategory.obj
-        (fundamentalVertex₃.{u, u, u + 1} B (B × C)) ≅
-      fundamentalVertex₃.{u, u, u + 1} B C :=
+        (fundamentalVertex₃.{u, u + 1} B (B × C)) ≅
+      fundamentalVertex₃.{u, u + 1} B C :=
   haveI := isIso_Q_map_prodSndTopMap B C
   (ModuleCat.extendScalars.{u, u, u} (RingHom.snd B C)).mapDerivedCategoryFactors.app
       (cotangentComplex.{u, u} B (CommAlgCat.of B (B × C))) ≪≫
@@ -313,7 +313,7 @@ own vertices `L_{C/B}` and `(L_{B/A} ⊗^𝐋_B C)⟦1⟧`. -/
   distinguished triangle on these three morphisms by \
   `CommAlgCat.productFundamentalTriangle_distinguished`"]
 def productFundamentalMor₃ :
-    fundamentalVertex₃.{u, u, u + 1} B C ⟶
+    fundamentalVertex₃.{u, u + 1} B C ⟶
       (fundamentalVertex₁.{u, u, u + 1, u + 1} A B C)⟦(1 : ℤ)⟧ :=
   (descentIso₃ B C).inv ≫
     ((ModuleCat.extendScalars.{u, u, u} (RingHom.snd B C)).mapDerivedCategory.mapTriangle.obj
@@ -364,8 +364,8 @@ theorem productFundamentalTriangle_distinguished :
 /-- **[Stacks, Tag 08QX] in existential form, for arbitrary ring maps `A → B → C`.** -/
 theorem exists_distTriang_fundamentalVertex :
     ∃ (α : fundamentalVertex₁.{u, u, u + 1, u + 1} A B C ⟶ fundamentalVertex₂.{u, u, u + 1} A C)
-      (β : fundamentalVertex₂.{u, u, u + 1} A C ⟶ fundamentalVertex₃.{u, u, u + 1} B C)
-      (δ : fundamentalVertex₃.{u, u, u + 1} B C ⟶
+      (β : fundamentalVertex₂.{u, u, u + 1} A C ⟶ fundamentalVertex₃.{u, u + 1} B C)
+      (δ : fundamentalVertex₃.{u, u + 1} B C ⟶
         (fundamentalVertex₁.{u, u, u + 1, u + 1} A B C)⟦(1 : ℤ)⟧),
       Triangle.mk α β δ ∈ distTriang (DerivedCategory (ModuleCat.{u} C)) :=
   ⟨_, _, _, productFundamentalTriangle_distinguished A B C⟩
@@ -391,7 +391,7 @@ distinguished triangle with vanishing third vertex has invertible first morphism
   isomorphism, i.e. `L_{C/A} = L_{B/A} ⊗^𝐋_B C`. Proved from the distinguished triangle of \
   Proposition 08QX, `CommAlgCat.productFundamentalTriangle_distinguished`"]
 theorem isIso_fundamentalMor₁_of_isZero_fundamentalVertex₃
-    (h : IsZero (fundamentalVertex₃.{u, u, u + 1} B C)) :
+    (h : IsZero (fundamentalVertex₃.{u, u + 1} B C)) :
     IsIso (fundamentalMor₁.{u} A B C) :=
   isIso_of_isZero_fundamentalVertex₃.{u, u, u + 1, u + 1} A B C
     (productFundamentalTriangle_distinguished A B C) h
@@ -409,7 +409,7 @@ morphism of the distinguished triangle of [Stacks, Tag 08QX],
   from the distinguished triangle of Proposition 08QX, \
   `CommAlgCat.productFundamentalTriangle_distinguished`"]
 theorem nonempty_fundamentalVertex₁_iso_fundamentalVertex₂_of_isZero_fundamentalVertex₃
-    (h : IsZero (fundamentalVertex₃.{u, u, u + 1} B C)) :
+    (h : IsZero (fundamentalVertex₃.{u, u + 1} B C)) :
     Nonempty (fundamentalVertex₁.{u, u, u + 1, u + 1} A B C ≅
       fundamentalVertex₂.{u, u, u + 1} A C) :=
   nonempty_fundamentalVertex₁_iso_fundamentalVertex₂_of_isZero.{u, u, u + 1, u + 1} A B C

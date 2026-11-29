@@ -529,7 +529,7 @@ abbrev chartOpen (i : Fin (N + 1)) : U.toScheme.Opens := U.ι ⁻¹ᵁ nvCover s
 /-- The comparison morphism from the `i`-th chart of `U` to the nonvanishing open `X_{sᵢ}`. -/
 def chartMap (i : Fin (N + 1)) : (chartOpen s U i).toScheme ⟶ (nvCover s i).toScheme :=
   liftOpen U (chartOpen s U i) (nvCover s i) fun x =>
-    show (U.ι (x : U.toScheme) : X) ∈ nvCover s i from x.2
+    show (U.ι (x : U.toScheme) : X) ∈ nvCover s i from x.property
 
 /-- The comparison morphism from the `i`-th chart of `U` followed by the inclusion of `X_{sᵢ}` is
 the inclusion of the chart into `U` followed by the inclusion of `U`. -/
@@ -557,7 +557,8 @@ def chartMapInf (i j : Fin (N + 1)) :
     (chartOpen s U i ⊓ chartOpen s U j : U.toScheme.Opens).toScheme ⟶
       (nvCover s i ⊓ nvCover s j : X.Opens).toScheme :=
   liftOpen U _ _ fun x =>
-    show (U.ι (x : U.toScheme) : X) ∈ (nvCover s i ⊓ nvCover s j : X.Opens) from ⟨x.2.1, x.2.2⟩
+    show (U.ι (x : U.toScheme) : X) ∈ (nvCover s i ⊓ nvCover s j : X.Opens) from ⟨x.property.1,
+        x.property.2⟩
 
 /-- The comparison morphism from the overlap of the `i`-th and `j`-th charts of `U` followed by
 the inclusion of `X_{sᵢ} ⊓ X_{sⱼ}` is the inclusion of the overlap into `U` followed by the
@@ -646,7 +647,7 @@ not vanish. -/
 theorem isOpenCover_chartOpen (hU : ∀ x ∈ U, ∃ i, x ∈ nvCover s i) :
     IsOpenCover (chartOpen s U) := by
   refine eq_top_iff.2 fun x _ => ?_
-  obtain ⟨i, hi⟩ := hU (U.ι x) x.2
+  obtain ⟨i, hi⟩ := hU (U.ι x) x.property
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨i, hi⟩
 
 end Charts

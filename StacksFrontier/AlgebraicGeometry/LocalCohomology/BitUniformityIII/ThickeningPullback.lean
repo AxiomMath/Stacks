@@ -276,7 +276,7 @@ theorem quotPowPresentation_comp_quotPowMap (n : ℕ) :
   rw [reassoc_of% (ι_quotPowPresentation I n k), comp_zero]
   ext
   change Ideal.Quotient.mk (I ^ n) ((k : A) * 1) = 0
-  exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_right _ _ k.2)
+  exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_right _ _ k.property)
 
 /-- `⨁_{g ∈ Iⁿ} A → A → A/Iⁿ` is exact: an element of `A` with zero image in `A/Iⁿ` is some
 `x ∈ Iⁿ`, the image of the basis vector `e_x`. -/
@@ -301,7 +301,7 @@ theorem thickeningFactor_map_quotPowPresentation (n : ℕ) :
   change (thickeningFactor I n).map (Sigma.ι _ k) ≫ (thickeningFactor I n).map _ =
     (thickeningFactor I n).map (Sigma.ι _ k) ≫ 0
   rw [← CategoryTheory.Functor.map_comp, ι_quotPowPresentation, comp_zero,
-    thickeningFactor_map_smul_id_eq_zero I n k.2]
+    thickeningFactor_map_smul_id_eq_zero I n k.property]
 
 /-- **`A → A/Iⁿ` goes to an isomorphism**: its image is a cokernel of the image of the
 presentation map, by right exactness, and that image is zero. -/

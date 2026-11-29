@@ -128,7 +128,7 @@ theorem smooth_of_forall_lift {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteP
     intro x
     obtain ⟨V₀, hxV₀, hWV₀⟩ := hW x
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVV₀⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open hxV₀ V₀.2
+      X.isBasis_affineOpens.exists_subset_of_mem_open hxV₀ V₀.is_open'
     exact ⟨V, hV, hxV, hWmono V₀ V hVV₀ hWV₀⟩
   have hsrc : IsZariskiLocalAtSource (@AlgebraicGeometry.Smooth.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource
@@ -142,17 +142,17 @@ theorem smooth_of_forall_lift {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteP
   obtain ⟨V₁, hV₁, hxV₁, hWV₁⟩ := hcov x
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVle⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (show x ∈ V₁ ⊓ f ⁻¹ᵁ U from ⟨hxV₁, hxU⟩)
-      (V₁ ⊓ f ⁻¹ᵁ U).2
+      (V₁ ⊓ f ⁻¹ᵁ U).is_open'
   have hUa : IsAffine U := hU
   have hVa : IsAffine V := hV
   refine ⟨U, V, hxV, fun y hy => (hVle hy).2, ?_⟩
   rw [HasRingHomProperty.iff_appLE (P := @AlgebraicGeometry.Smooth)]
   intro U' V' e'
   rw [Scheme.Hom.resLE_appLE]
-  have hU'a : IsAffineOpen ((Scheme.Opens.ι U) ''ᵁ U'.1) :=
-    U'.2.image_of_isOpenImmersion (Scheme.Opens.ι U)
-  have hV'a : IsAffineOpen ((Scheme.Opens.ι V) ''ᵁ V'.1) :=
-    V'.2.image_of_isOpenImmersion (Scheme.Opens.ι V)
+  have hU'a : IsAffineOpen ((Scheme.Opens.ι U) ''ᵁ U'.val) :=
+    U'.property.image_of_isOpenImmersion (Scheme.Opens.ι U)
+  have hV'a : IsAffineOpen ((Scheme.Opens.ι V) ''ᵁ V'.val) :=
+    V'.property.image_of_isOpenImmersion (Scheme.Opens.ι V)
   exact smooth_appLE_of_forall_lift f hU'a hV'a _ (hlift _ _ hU'a hV'a _
     (hWmono V _ ((Scheme.Hom.image_le_opensRange _ _).trans (Scheme.Opens.opensRange_ι V).le)
       (hWmono V₁ V (fun y hy => (hVle hy).1) hWV₁)))

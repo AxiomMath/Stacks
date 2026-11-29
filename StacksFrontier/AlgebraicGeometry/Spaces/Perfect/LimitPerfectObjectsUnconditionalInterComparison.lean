@@ -139,6 +139,8 @@ declaration then exceeds the budget.
 * [Stacks Project, Lemma 75.10.8 (Tag 08HB)](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -148,13 +150,12 @@ namespace AlgebraicGeometry.Space
 universe w u
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance 2000] SheafOfModules.instAbelian
 attribute [local instance 3000] Abelian.toPreadditive
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-  {U₀ : Subfunctor W₀.1} {f₀ : V₀ ⟶ W₀.1}
-  (hsq : IsElementaryDistinguishedSquare B S hS W₀.2 U₀ f₀)
+  {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
+  (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
   {Wb : AlgebraicSpaces B S hS} (pb : Wb ⟶ W₀)
   {J : Type w} [Preorder J]
   (T : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) Wb J)

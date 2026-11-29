@@ -47,19 +47,15 @@ theorem exists_section_eq_comp_of_opens_projectiveLineProj (G : Over (Spec (.of 
   have : IsNormal X.left := Stacks.ResolutionOfSurfaces.isNormal_projectiveLineProj k
   have : IsIntegral X.left := inferInstanceAs (IsIntegral (projectiveLineProj k))
   have : IrreducibleSpace (projectiveLineProj k) := inferInstanceAs (IrreducibleSpace X.left)
-  have hdense : Dense (U : Set (projectiveLineProj k)) := U.2.dense hU
+  have hdense : Dense (U : Set (projectiveLineProj k)) := U.is_open'.dense hU
   let p : X.left.PartialMap G.left := ⟨U, hdense, f⟩
-  have hpOver : p.IsOver (Spec (.of k)) := by
-    constructor
-    exact hf
+  have hpOver : p.IsOver X.hom G.hom := ⟨hf⟩
   obtain ⟨g, hg⟩ := (toRationalMap_bijective k X G).2 ⟨p.toRationalMap, inferInstance⟩
   have hgp : g.left.toRationalMap = p.toRationalMap := congrArg Subtype.val hg
-  have hsep : IsSeparated (G.left ↘ Spec (.of k)) := inferInstanceAs (IsSeparated G.hom)
-  have hgOver : g.left.IsOver (Spec (.of k)) := ⟨Over.w g⟩
   have heq : p.equiv g.left.toPartialMap :=
     (Scheme.PartialMap.toRationalMap_eq_iff).mp hgp.symm
   have hfg : f = U.ι ≫ g.left :=
-    (Scheme.PartialMap.equiv_toPartialMap_iff_of_isSeparated (S := Spec (.of k))).mp heq
+    (Scheme.PartialMap.equiv_toPartialMap_iff_of_isSeparated X.hom G.hom (Over.w g)).mp heq
   obtain ⟨c, hc, hgc⟩ := exists_section_eq_comp_of_projectiveLineProj G g.left (Over.w g)
   exact ⟨c, hc, by rw [hfg, hgc]⟩
 

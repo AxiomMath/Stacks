@@ -598,7 +598,7 @@ theorem exists_finite_extension_nonempty_tensorProduct_algEquiv_of_conditionB
               rw [Set.mem_singleton_iff] at hx
               exact hx ▸ (IsIntegral.of_finite (AdicCompletionFractionField A) ρ).isAlgebraic)]
           exact Algebra.adjoin_le (Set.singleton_subset_iff.mpr hρmem)
-        exact fun z => hsub z.2
+        exact fun z => hsub z.property
       -- Surjectivity: `ψ` is onto and every `ψ (z ⊗ₜ y)` is `↑z * j y`.
       have hmem : ∀ m : M, m ∈ Θ.range := by
         intro m

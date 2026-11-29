@@ -118,7 +118,7 @@ public theorem finrank_determinant_eq_one {R : Type u} {M : Type v} [CommRing R]
       IsFiniteLength R N → moduleLength R N = n → Nontrivial (determinant R N) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro N _ _ hN hn
         by_cases hn0 : n = 0
         · have hn' : moduleLength R N = 0 := by simpa [hn0] using hn

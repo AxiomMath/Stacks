@@ -199,7 +199,7 @@ theorem lineSectionKer_ideal_comap_affineChart (S : Scheme.{u}) (t : Γ(S, ⊤))
           (affineCoordinate S - (affineLineOverHom S).appTop t)} := by
   set τ := inv (affineTranslation S t) with hτ
   have hA : IsAffineOpen (τ ''ᵁ (V : (affineLineOver S).Opens)) :=
-    V.2.image_of_isOpenImmersion τ
+    V.property.image_of_isOpenImmersion τ
   have hle : (V : (affineLineOver S).Opens) ≤ τ ⁻¹ᵁ (τ ''ᵁ (V : (affineLineOver S).Opens)) :=
     (τ.preimage_image_eq _).ge
   have hzero : (affineLineConstantSection S integralAffineZeroSection).ker.ideal
@@ -356,7 +356,7 @@ theorem notMem_preimage_yChartOpen_of_genericPoint_notMem {S A : Scheme.{u}} [Is
     ξ ∉ q ⁻¹ᵁ yChartOpen S := by
   have hclosed : IsClosed (Set.range (lineZeroSection S)) := by
     rw [← coe_support_lineZeroDivisor S]
-    exact (lineZeroDivisor S).support.2
+    exact (lineZeroDivisor S).support.isClosed'
   have hη' : q (genericPoint A) ∈ Set.range (lineZeroSection S) := by
     rw [← compl_range_affineYChart S]
     intro hc
@@ -458,11 +458,11 @@ theorem principalDivisorCycle_eq_sub_linePointFibreCycles (C : ChowSituation.{u}
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun ξ => ?_)
   change A.ord (linePointFunction q t hη1) ξ =
     (cycleAssociatedToClosedSubscheme C sA
-        ((lineSection C.S t).ker.comap q).subschemeι (n - 1)).1 ξ -
+        ((lineSection C.S t).ker.comap q).subschemeι (n - 1)).val ξ -
       (cycleAssociatedToClosedSubscheme C sA
-        ((lineInfinityDivisor C.S).comap q).subschemeι (n - 1)).1 ξ
+        ((lineInfinityDivisor C.S).comap q).subschemeι (n - 1)).val ξ
   have hzero : ∀ Z : A.IdealSheafData, ξ ∉ Set.range Z.subschemeι.base →
-      (cycleAssociatedToClosedSubscheme C sA Z.subschemeι (n - 1)).1 ξ = 0 :=
+      (cycleAssociatedToClosedSubscheme C sA Z.subschemeι (n - 1)).val ξ = 0 :=
     fun Z hZ => cycleAssociatedToClosedSubscheme_apply_eq_zero_of_notMem_range C sA
       Z.subschemeι (n - 1) hZ
   by_cases hco : coheight ξ = 1
@@ -549,14 +549,14 @@ theorem principalDivisorCycle_eq_sub_linePointFibreCycles (C : ChowSituation.{u}
               (fun h0 => hune (by rw [hudef, h0, map_zero])) hunit
           have hordW : A.ord (lineYChartFunction q hη2) ξ =
               (cycleAssociatedToClosedSubscheme C sA
-                ((lineInfinityDivisor C.S).comap q).subschemeι (n - 1)).1 ξ :=
+                ((lineInfinityDivisor C.S).comap q).subschemeι (n - 1)).val ξ :=
             (principalDivisorCycle_apply C sA hdim _ ξ).symm.trans
               (principalDivisorCycle_apply_eq_cycleAssociatedToClosedSubscheme_apply C sA hdim
                 ((lineInfinityDivisor C.S).comap q) hgenInf hco hinf hξY _ hwsecne hspanInf)
           have hXord : A.ord (lineChartFunction q hη1) ξ =
               -(cycleAssociatedToClosedSubscheme C sA
-                ((lineInfinityDivisor C.S).comap q).subschemeι (n - 1)).1 ξ := by
-            have h := ord_inv_eq_neg hXne hYne hmulXY ξ
+                ((lineInfinityDivisor C.S).comap q).subschemeι (n - 1)).val ξ := by
+            have h := ord_inv_eq_neg hmulXY ξ
             rw [hordW] at h
             omega
           rw [hzero _ hT, zero_sub, linePointFunction_eq_mul q t hη1 hη2,
@@ -581,7 +581,7 @@ theorem principalDivisorCycle_eq_sub_linePointFibreCycles (C : ChowSituation.{u}
           (isUnit_germ_linePointCoordinate q t hξA hT)
   · rw [Scheme.ord_eq_zero_of_coheight_neq_one hco]
     have hzz : ∀ Z : A.IdealSheafData,
-        (cycleAssociatedToClosedSubscheme C sA Z.subschemeι (n - 1)).1 ξ = 0 := by
+        (cycleAssociatedToClosedSubscheme C sA Z.subschemeι (n - 1)).val ξ = 0 := by
       intro Z
       refine cycleAssociatedToClosedSubscheme_apply_eq_zero C sA Z.subschemeι (n - 1) ξ ?_
       rintro ⟨η, -, hd⟩

@@ -73,12 +73,12 @@ theorem schlessingerConditionS2_isomorphismClasses_objectsOverFunctor
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) :
     SchlessingerConditionS2
       (Functor.Elements.π (isomorphismClasses
-        (BasedCategory.ofFunctor (objectsOverFunctor p x.1))
+        (BasedCategory.ofFunctor (objectsOverFunctor p x.val))
         (isPredeformationCategory_objectsOverFunctor p hp x).cofibered)) :=
   schlessingerConditionS2_of_isIsomorphismClasses
-    (BasedCategory.ofFunctor (objectsOverFunctor p x.1))
+    (BasedCategory.ofFunctor (objectsOverFunctor p x.val))
     (isPredeformationCategory_objectsOverFunctor p hp x).cofibered
-    (schlessingerConditionS2_objectsOverFunctor p x.1 hS2)
+    (schlessingerConditionS2_objectsOverFunctor p x.val hS2)
     (.inl (isPredeformationCategory_objectsOverFunctor p hp x))
 
 /-! ### The vector space structure on the tangent space at a point -/
@@ -94,7 +94,7 @@ noncomputable instance tangentSpaceAtPointAddCommGroup
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) :
     AddCommGroup (tangentSpaceAtPoint.{u, v, w} p hp x) :=
   @associatedTangentSpaceAddCommGroup.{u, v, w} Λ k _ _ _
-    (BasedCategory.ofFunctor (objectsOverFunctor p x.1))
+    (BasedCategory.ofFunctor (objectsOverFunctor p x.val))
     ⟨isPredeformationCategory_objectsOverFunctor p hp x⟩
     ⟨schlessingerConditionS2_isomorphismClasses_objectsOverFunctor p hp hS2.out x⟩
 
@@ -109,7 +109,7 @@ noncomputable instance tangentSpaceAtPointModule
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) :
     Module k (tangentSpaceAtPoint.{u, v, w} p hp x) :=
   @associatedTangentSpaceModule.{u, v, w} Λ k _ _ _
-    (BasedCategory.ofFunctor (objectsOverFunctor p x.1))
+    (BasedCategory.ofFunctor (objectsOverFunctor p x.val))
     ⟨isPredeformationCategory_objectsOverFunctor p hp x⟩
     ⟨schlessingerConditionS2_isomorphismClasses_objectsOverFunctor p hp hS2.out x⟩
 
@@ -241,8 +241,8 @@ theorem differentialAtPoint_isLinearMap
   let : Fact (SchlessingerConditionS2 p) := ⟨hS2p⟩
   let : Fact (SchlessingerConditionS2 q) := ⟨hS2q⟩
   exact mapIsomorphismClasses_isLinearMap_artinianDualNumbers.{u, v, w}
-    (BasedCategory.ofFunctor (objectsOverFunctor p x.1))
-    (BasedCategory.ofFunctor (objectsOverFunctor q (imagePoint φ x).1))
+    (BasedCategory.ofFunctor (objectsOverFunctor p x.val))
+    (BasedCategory.ofFunctor (objectsOverFunctor q (imagePoint φ x).val))
     (isPredeformationCategory_objectsOverFunctor p hp x)
     (isPredeformationCategory_objectsOverFunctor q hq (imagePoint φ x))
     (schlessingerConditionS2_isomorphismClasses_objectsOverFunctor p hp hS2p x)

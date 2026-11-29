@@ -433,7 +433,6 @@ add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.Away.quotient_of_isIdempotent
 add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.Away.quotient_span_singleton_of_isIdempotentElem
 add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.away_of_isIdempotentElem
 add_to_sga "3 VIIB 0.1.1" "partial" IsLocalization.away_of_isIdempotentElem_of_mul
-add_to_sga "3 VIIB 0.1.1" "more general" Localization.AtPrime.eq_maximalIdeal_iff_comap_eq
 add_to_sga "3 VIIB 0.1.1" "more general" Localization.AtPrime.eq_maximalIdeal_iff_under_eq
 add_to_sga "3 VIIB 0.1.1" "partial" Localization.AtPrime.isLocalRing
 add_to_sga "3 VIIB 0.1.1" "special case" MaximalSpectrum
@@ -499,7 +498,7 @@ add_to_sga "3 VIIB 0.3.7" "special case" Module.IsLocalRing.linearCombination_bi
 add_to_sga "3 VIIB 0.3.7" "special case" Module.freeLocus_eq_univ
 add_to_sga "3 VIIB 0.3.7" "special case" Module.free_of_flat_of_isLocalRing
 add_to_sga "3 VIIB 0.3.7" "special case"
-  Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson_bot
+  Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson
 add_to_sga "3 VIIB 0.3.8" "special case" Module.free_of_flat_of_finrank_eq
 add_to_sga "3 VIIB 0.3.8" "special case" Module.free_of_flat_of_isLocalRing
 add_to_sga "3 VIIB 0.4.1" ContinuousAlgHom
@@ -507,7 +506,6 @@ add_to_sga "3 VIIB 0.4.2" CategoryTheory.LeftExactFunctor
 add_to_sga "3 VIIB 0.4.2" CategoryTheory.Limits.PreservesFiniteLimits
 add_to_sga "3 VIIB 0.4.2" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "3 VIIB 0.4.2" "more general" CategoryTheory.coyonedaCompYonedaObj
-add_to_sga "3 VIIB 0.4.2" CategoryTheory.leftExactFunctor
 add_to_sga "3 VIIB 0.4.2" "more general" CategoryTheory.uliftYonedaOpCompCoyoneda
 add_to_sga "3 VIIB 0.4.2" "more general" CategoryTheory.yonedaLemma
 add_to_sga "3 VIIB 0.4.2" IsFiniteLength

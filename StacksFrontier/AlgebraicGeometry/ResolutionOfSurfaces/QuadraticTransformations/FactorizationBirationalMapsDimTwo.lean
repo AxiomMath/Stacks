@@ -229,7 +229,7 @@ public theorem birationalOver_blowUpToBase_of_isIntegral {S W : Scheme.{u}}
   have hUne : ((blowUpToBase M ⁻¹ᵁ V : (blowUp M).Opens) : Set (blowUp M)).Nonempty := by
     obtain ⟨v, hv⟩ := hVne
     obtain ⟨z, -⟩ := (asIso (blowUpToBase M ∣_ V)).hom.surjective ⟨v, hv⟩
-    exact ⟨z.1, z.2⟩
+    exact ⟨z.val, z.property⟩
   refine (birationalOver_iff_exists_nonempty_open_iso (blowUpToBase M ≫ sW) sW).mpr
     ⟨blowUpToBase M ⁻¹ᵁ V, V, hUne, hVne, asIso (blowUpToBase M ∣_ V), ?_⟩
   simp only [asIso_hom]
@@ -294,7 +294,7 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver_of_dim_two
   have hYint := hY.isIntegral
   have hXnoetherian := hX.isNoetherian
   set pIso := hbirational.partialIso (X ↘ S) (Y ↘ S)
-  have hpmOver : pIso.toPartialMap.IsOver S := by
+  have hpmOver : pIso.toPartialMap.IsOver (X ↘ S) (Y ↘ S) := by
     refine ⟨?_⟩
     change (pIso.iso.hom ≫ pIso.target.ι) ≫ (Y ↘ S) = pIso.source.ι ≫ (X ↘ S)
     rw [Category.assoc]

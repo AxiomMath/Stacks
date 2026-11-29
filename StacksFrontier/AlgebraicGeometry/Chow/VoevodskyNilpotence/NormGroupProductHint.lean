@@ -148,13 +148,13 @@ Tag 0BD2, composed with `π^♯`, is the product of the translates:
 theorem app_finiteLocallyFreeNorm_eq_prod [IsIntegral P]
     (h1 : a 1 = 𝟙 P) (hmul : ∀ σ τ, a (σ * τ) = a σ ≫ a τ) (hinj : Function.Injective a)
     (hd : Fintype.card G = d) (hpos : 0 < d) (V : Q.Opens) (s : Γ(P, π ⁻¹ᵁ V)) :
-    (π.app V).hom ((finiteLocallyFreeNormOfRank π d hpos).1.app V s) =
+    (π.app V).hom ((finiteLocallyFreeNormOfRank π d hpos).val.app V s) =
       ∏ σ : G, ((a σ).appLE (π ⁻¹ᵁ V) (π ⁻¹ᵁ V)
         (le_of_eq (preimage_preimage_of_comp_eq (ha σ) V).symm)).hom s := by
   let := Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree π d
   change (π.app V).hom ((finiteLocallyFreeNorm π).app V s) = _
-  refine P.sheaf.eq_of_locally_eq' (fun W : {W : Q.affineOpens // W.1 ≤ V} ↦ π ⁻¹ᵁ W.1.1)
-    (π ⁻¹ᵁ V) (fun W ↦ homOfLE ((Opens.map π.base).map (homOfLE W.2)).le) ?_ _ _ ?_
+  refine P.sheaf.eq_of_locally_eq' (fun W : {W : Q.affineOpens // W.val ≤ V} ↦ π ⁻¹ᵁ W.val.val)
+    (π ⁻¹ᵁ V) (fun W ↦ homOfLE ((Opens.map π.base).map (homOfLE W.property)).le) ?_ _ _ ?_
   · intro x hx
     obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWV⟩ :=
       Q.isBasis_affineOpens.exists_subset_of_mem_open (show π.base x ∈ (V : Set Q) from hx)
@@ -186,7 +186,7 @@ theorem hasNormGroupProductTensor_finiteLocallyFreeNormOfRank [IsIntegral P]
     (h1 : a 1 = 𝟙 P) (hmul : ∀ σ τ, a (σ * τ) = a σ ≫ a τ) (hinj : Function.Injective a)
     (hd : Fintype.card G = d) (hpos : 0 < d) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
-    HasNormGroupProductTensor π (finiteLocallyFreeNormOfRank π d hpos).1 a :=
+    HasNormGroupProductTensor π (finiteLocallyFreeNormOfRank π d hpos).val a :=
   have := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
   hasNormGroupProductTensor_of_app_norm_eq_prod π _ a ha
     (app_finiteLocallyFreeNorm_eq_prod π a ha h1 hmul hinj hd hpos)
@@ -224,7 +224,7 @@ theorem pullbackPicardClass_normInvertible_fibrePower_eq_factorial_nsmul_sum_of_
       picardClass (∏ᶜ fun _ : Fin n => Y).left.presheaf
         (∏ᶜ fun _ : Fin n => Y).left.ringCatIsSheaf (L i) (hL i)) :
     pullbackPicardClass π (Stacks.Divisors.normInvertible π
-        (Stacks.Divisors.finiteLocallyFreeNormOfRank π n ! (factorial_pos n)).1.toMorphismNormMap
+        (Stacks.Divisors.finiteLocallyFreeNormOfRank π n ! (factorial_pos n)).val.toMorphismNormMap
         (L i₀))
         (Stacks.Divisors.isInvertible_normInvertible π _ (L i₀)
           (Stacks.Divisors.hasTrivializingTargetCover_of_isFinite_of_isInvertible π (L i₀)

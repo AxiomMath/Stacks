@@ -122,7 +122,7 @@ theorem dehomogenized_mem_sq_of_not_isRegularLocalRing [IsNoetherianRing A]
     obtain ⟨p, hp⟩ := hπ (Ideal.Quotient.mk J w)
     obtain ⟨t, ht⟩ := hπ (Ideal.Quotient.mk J (s : A'))
     have htM : t ∈ M.primeCompl := fun htm =>
-      s.2 <| (hmem s).1 (ht ▸ (show chartPresentation S hx t ∈ zbar from htm))
+      s.property <| (hmem s).1 (ht ▸ (show chartPresentation S hx t ∈ zbar from htm))
     refine ⟨IsLocalization.mk' (Localization.AtPrime M) p ⟨t, htM⟩, ?_⟩
     rw [IsLocalization.lift_mk'_spec]
     change θ (chartPresentation S hx p) = θ (chartPresentation S hx t) *

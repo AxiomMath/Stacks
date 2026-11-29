@@ -52,11 +52,11 @@ private theorem ModuleCat.isLocalizedModule_restrictScalars_iff {M N : ModuleCat
     · obtain ⟨s₀, hs₀⟩ := hlift s
       exact (hunit s₀ s hs₀).1 (h1 s₀)
     · obtain ⟨⟨x, s₀⟩, h⟩ := h2 y
-      exact ⟨⟨x, ⟨σ s₀, s₀.2⟩⟩, h⟩
+      exact ⟨⟨x, ⟨σ s₀, s₀.property⟩⟩, h⟩
     · obtain ⟨c₀, hc⟩ := h3 hx
-      exact ⟨⟨σ c₀, c₀.2⟩, hc⟩
+      exact ⟨⟨σ c₀, c₀.property⟩, hc⟩
   · rintro ⟨h1, h2, h3⟩
-    refine ⟨fun s₀ => (hunit s₀ (σ s₀) rfl).2 (h1 ⟨σ s₀, s₀.2⟩), fun y => ?_,
+    refine ⟨fun s₀ => (hunit s₀ (σ s₀) rfl).2 (h1 ⟨σ s₀, s₀.property⟩), fun y => ?_,
       fun {x₁ x₂} hx => ?_⟩
     · obtain ⟨⟨x, s⟩, h⟩ := h2 y
       obtain ⟨s₀, hs₀⟩ := hlift s

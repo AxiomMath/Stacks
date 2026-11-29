@@ -137,7 +137,7 @@ alternating Čech complex into Mathlib's Čech complex is a natural transformati
 of the coefficient presheaf. -/
 noncomputable def alternatingCechInclusionNatTrans :
     alternatingCechComplexFunctor U ⟶
-      CategoryTheory.cechComplexFunctor (A := AddCommGrpCat.{max v w}) U where
+      CategoryTheory.cechComplexFunctor.{v} (A := AddCommGrpCat.{max v w}) U where
   app F := alternatingCechInclusionToCechComplexFunctor U F
   naturality _ _ a :=
     HomologicalComplex.Hom.ext (funext fun p ↦ alternatingCochainMap_comp_inclusion_f U a p)

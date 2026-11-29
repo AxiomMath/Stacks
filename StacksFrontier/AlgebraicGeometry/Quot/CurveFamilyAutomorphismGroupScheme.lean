@@ -164,7 +164,7 @@ theorem autGroupScheme_X :
 
 /-- The automorphism group scheme belongs to the site. -/
 theorem contains_autGroupScheme_left : B.Contains (autGroupScheme (hZ := hZ) X hk hdim).X.left :=
-  (autIsomSpace (hZ := hZ) X hk hdim).reprX.left.2
+  (autIsomSpace (hZ := hZ) X hk hdim).reprX.left.property
 
 /-- **`Aut(X)` is represented by its group scheme, with the identity automorphism as unit.** When
 `Aut(X)` is a scheme, the automorphism functor of the family `X ⟶ Spec k` (Stacks 0DSW) on the big
@@ -179,14 +179,14 @@ theorem exists_yonedaIso_autFunctor :
         Space.relativeHomSections B integerBase hZ _ _ _ _ _ _ _ _ (integerSiteObject B hZ hk)
             (ε.hom.app (op (integerSiteObject B hZ hk))
               (integerSiteMap B hZ hk (contains_autGroupScheme_left (hZ := hZ) X hk hdim)
-                (η[(autGroupScheme (hZ := hZ) X hk hdim).X]).left)).1 =
+                (η[(autGroupScheme (hZ := hZ) X hk hdim).X]).left)).val =
           Space.RelativeMorphism.identity _ (𝟙 _) := by
   let := autIsomSpaceGrpObj (hZ := hZ) X hk hdim
   let I := autIsomSpace (hZ := hZ) X hk hdim
   let U := integerSiteObject B hZ hk
   let y := curveFiber (hZ := hZ) X hk hdim
   let G := (autGroupScheme (hZ := hZ) X hk hdim).X
-  have hG : B.Contains G.left := I.reprX.left.2
+  have hG : B.Contains G.left := I.reprX.left.property
   obtain ⟨e, he₁, he₂⟩ := exists_isomSpaceRelocalizeIso_autFunctor y
   let c : integerSiteObject B hZ hG ≅ (Over.map U.hom).obj I.reprX :=
     Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
@@ -233,12 +233,12 @@ theorem exists_yonedaIso_autFunctor :
       rw [hu, Category.comp_id]
       exact (Category.id_comp _).symm
     have key := Space.yoneda_map_comp_reprW_hom_eq_one B (Spec (.of k)) hk I t ht
-    have hz : z.1.2.1 = 𝟙 _ :=
-      (congrArg (fun s => (I.reprW.hom.app (op V) s).1) (Category.id_comp t).symm).trans
-        (congrArg (fun f => (f.app (op V) (𝟙 V)).1) key)
+    have hz : z.val.2.val = 𝟙 _ :=
+      (congrArg (fun s => (I.reprW.hom.app (op V) s).val) (Category.id_comp t).symm).trans
+        (congrArg (fun f => (f.app (op V) (𝟙 V)).val) key)
     refine (he₂ z hz).trans ?_
-    have h2 : (Over.homMk z.1.1 (OverShriek.relocalizeFactors U.hom _ z) :
-        integerSiteObject B hZ hk ⟶ U) ≫ eqToHom y.2.symm = 𝟙 _ := by
+    have h2 : (Over.homMk z.val.1 (OverShriek.relocalizeFactors U.hom _ z) :
+        integerSiteObject B hZ hk ⟶ U) ≫ eqToHom y.property.symm = 𝟙 _ := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       change (a.left ≫ I.reprX.hom ≫ 𝟙 _).hom = 𝟙 _

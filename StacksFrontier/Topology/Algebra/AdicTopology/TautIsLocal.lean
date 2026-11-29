@@ -115,10 +115,10 @@ public theorem comap_closure_map_canonicalMap (f : A →+* A')
       ← hproj, show CompletionOver.projection f J (CompletionOver.canonicalMap f x) =
         Ideal.Quotient.mk (extendedIdeal f J) (f x) from rfl,
       Ideal.mem_quotient_iff_mem_sup, ← Ideal.map_sup] at hk'
-    have hmem : x ∈ K ⊔ J.1 := by
-      rw [← faithfullyFlat_comap_map_eq f hf (K ⊔ J.1)]
+    have hmem : x ∈ K ⊔ J.val := by
+      rw [← faithfullyFlat_comap_map_eq f hf (K ⊔ J.val)]
       exact hk'
-    exact sup_le_sup_left (show J.1 ≤ L from inf_le_right) K hmem
+    exact sup_le_sup_left (show J.val ≤ L from inf_le_right) K hmem
   · exact fun x hx ↦ map_mem_closure (continuous_canonicalMap f) hx
       fun _ hy ↦ Ideal.mem_map_of_mem _ hy
 

@@ -70,7 +70,7 @@ theorem hodgeFirstChernClassModule_divisorSheaf_ne_zero [CharZero k]
   obtain ⟨-, L, hLinv, hLamp⟩ :=
     (isProjective_iff_isProper_and_hasAmpleInvertibleSheaf X.obj.hom hS).mp
       (SmoothProjectiveScheme.isProjective X)
-  have : SheafOfModules.IsInvertible X.obj.left.presheaf X.obj.left.ringCatSheaf.2 L := hLinv
+  have : SheafOfModules.IsInvertible X.obj.left.presheaf X.obj.left.ringCatSheaf.property L := hLinv
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
       (hM := @GenuineChern.isFiniteLocallyFreeOfRank_one_of_isInvertible X.obj.left L ‹_›)
@@ -86,7 +86,8 @@ theorem hodgeFirstChernClassModule_divisorSheaf_ne_zero [CharZero k]
         (Stacks.Divisors.divisorSheaf D) (Stacks.Divisors.isInvertible_divisorSheaf D)) = 0 := by
       change (DirectSum.of (fun i : HodgeBidegreeInt 2 =>
         (AlgebraicGeometry.SheafOfModules.hodgeCohomologyComponent (formsAlgebras X.obj.hom)
-          i.1.1 (i.1.2 : ℤ) : Type u)) bidegreeOneOne) (hodgeFirstChernClassModule X.obj.hom _) = 0
+          i.val.1 (i.val.2 : ℤ) : Type u)) bidegreeOneOne) (hodgeFirstChernClassModule
+              X.obj.hom _) = 0
       exact (congrArg (DirectSum.of _ bidegreeOneOne) h0).trans (map_zero _)
     change hodgeFirstChernClassTw X _ = 0
     simp only [hodgeFirstChernClassTw, AddMonoidHom.coe_comp, Function.comp_apply, hp, map_zero]

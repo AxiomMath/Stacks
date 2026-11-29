@@ -30,6 +30,16 @@ is local over a basis.
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
@@ -91,7 +101,7 @@ theorem exists_hasFiniteBasis_app_localDegree07Q9 {X' X : Scheme.{u}} {f : X' �
   refine ⟨U.ι ''ᵁ V, hV.image_of_isOpenImmersion U.ι, ⟨⟨x, hxU⟩, hyV, rfl⟩, ?_,
     hasFiniteBasis_app_image_localDegree07Q9 f U V q hb⟩
   rintro _ ⟨y, -, rfl⟩
-  exact y.2
+  exact y.property
 
 end AlgebraicGeometry
 
@@ -139,8 +149,10 @@ theorem ChainConeAnnihilation.pow_le_localDegree07Q9
 
 variable [HasDerivedCategory.{w} (Sheaf (smallTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w} (Sheaf (smallTopology T) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'} (Sheaf (opensTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'} (Sheaf (opensTopology T) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat (overSituation T f);
+    HasDerivedCategory.{w'} (Sheaf (opensTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat T;
+    HasDerivedCategory.{w'} (Sheaf (opensTopology T) AddCommGrpCat.{u + 1})]
 
 /-- **[Stacks, Tag 07Q9] for a locally bounded degree, reduced to the chain opens.**  If around
 every point the restriction of `f` has constant degree `p ^ n` for some `n ≤ D`, and over every

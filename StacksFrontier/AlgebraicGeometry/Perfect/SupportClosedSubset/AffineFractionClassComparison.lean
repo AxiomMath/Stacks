@@ -291,7 +291,7 @@ public def sourceCokernelIso (f : Fin (d + 1) → R) (M : ModuleCat.{u} R) :
     cokernel (equationsMultiplication (specFun f) (tilde M)) ≅
       tilde (cokernel (equationsMul f M)) :=
   cokernelIsoOfEq (equationsMultiplication_eq f M) ≪≫
-    cokernelEpiComp (sigmaTildeComparison M) (tilde.map (equationsMul f M)) ≪≫
+    cokernelEpiComp (tilde.map (equationsMul f M)) (sigmaTildeComparison M) ≪≫
     tildeCokernelIso (equationsMul f M)
 
 /-- The projection to the cokernel of `(f₁,…,f_c) : (M~)^{⊕c} ⟶ M~`, followed by
@@ -304,7 +304,7 @@ public theorem π_comp_sourceCokernelIso_hom (f : Fin (d + 1) → R) (M : Module
       cokernel.π (sigmaTildeComparison M ≫ tilde.map (equationsMul f M)) :=
     π_comp_cokernelIsoOfEq_hom _
   have h1 : cokernel.π (sigmaTildeComparison M ≫ tilde.map (equationsMul f M)) ≫
-      (cokernelEpiComp (sigmaTildeComparison M) (tilde.map (equationsMul f M))).hom =
+      (cokernelEpiComp (tilde.map (equationsMul f M)) (sigmaTildeComparison M)).hom =
       cokernel.π (tilde.map (equationsMul f M)) := cokernel.π_desc _ _ _
   rw [sourceCokernelIso, Iso.trans_hom, Iso.trans_hom, ← Category.assoc, ← Category.assoc, h0, h1,
     π_comp_tildeCokernelIso_hom]
@@ -444,9 +444,9 @@ private def idx0 : {s : Finset (Fin 1) // s.card = 0} := ⟨∅, Finset.card_emp
 private def idx1 : {s : Finset (Fin 1) // s.card = 1} := ⟨Finset.univ, Finset.card_fin 1⟩
 
 private theorem eq_idx0 (s : {s : Finset (Fin 1) // s.card = 0}) : s = idx0 :=
-  Subtype.ext (Finset.card_eq_zero.mp s.2)
+  Subtype.ext (Finset.card_eq_zero.mp s.property)
 
-private theorem idx0_subset (t : {s : Finset (Fin 1) // s.card = 1}) : idx0.1 ⊆ t.1 := by
+private theorem idx0_subset (t : {s : Finset (Fin 1) // s.card = 1}) : idx0.val ⊆ t.val := by
   simp [idx0]
 
 variable {A : Type u} [CommRing A] (f : Fin 1 → A)
@@ -454,14 +454,14 @@ variable {A : Type u} [CommRing A] (f : Fin 1 → A)
 /-- The image, in the degree-`1` Čech term of a single equation, of the degree-`0` one. -/
 private def topImage : Submodule A (Cech.cechTerm f A 1) :=
   Submodule.map (DirectSum.lof A {s : Finset (Fin 1) // s.card = 1}
-      (fun s => Cech.cechMod f A s.1) idx1)
+      (fun s => Cech.cechMod f A s.val) idx1)
     (LinearMap.range (Cech.cechι f A (idx0_subset idx1)))
 
 /-- Every degree-`1` summand is the top one, so every transition map out of the degree-`0`
 summand lands in `topImage`. -/
-private theorem lof_cechι_mem (t : {s : Finset (Fin 1) // s.card = 1}) (h : idx0.1 ⊆ t.1)
-    (x : Cech.cechMod f A idx0.1) :
-    DirectSum.lof A {s : Finset (Fin 1) // s.card = 1} (fun s => Cech.cechMod f A s.1)
+private theorem lof_cechι_mem (t : {s : Finset (Fin 1) // s.card = 1}) (h : idx0.val ⊆ t.val)
+    (x : Cech.cechMod f A idx0.val) :
+    DirectSum.lof A {s : Finset (Fin 1) // s.card = 1} (fun s => Cech.cechMod f A s.val)
       t (Cech.cechι f A h x) ∈ topImage f := by
   obtain rfl : t = idx1 := Cech.eq_topIndex t
   exact ⟨_, ⟨x, rfl⟩, rfl⟩
@@ -470,34 +470,34 @@ private theorem lof_cechι_mem (t : {s : Finset (Fin 1) // s.card = 1}) (h : idx
 private theorem range_cechD_le : LinearMap.range (Cech.cechD f A 0) ≤ topImage f := by
   rintro _ ⟨y, rfl⟩
   have hy : y = DirectSum.lof A {s : Finset (Fin 1) // s.card = 0}
-      (fun s => Cech.cechMod f A s.1) idx0 (DirectSum.component A _ _ idx0 y) := by
+      (fun s => Cech.cechMod f A s.val) idx0 (DirectSum.component A _ _ idx0 y) := by
     refine DirectSum.ext_component A fun i => ?_
     obtain rfl : i = idx0 := eq_idx0 i
     simp
   rw [hy, Cech.cechD_lof]
   refine Submodule.sum_mem _ fun i _ => zsmul_mem ?_ _
-  exact lof_cechι_mem f _ (Finset.subset_insert i.1 idx0.1) _
+  exact lof_cechι_mem f _ (Finset.subset_insert i.val idx0.val) _
 
 /-- The empty product is `1`, so the degree-`0` denominators are trivial. -/
-private theorem cechSub_idx0_eq_one (u : Cech.cechSub f idx0.1) : (u : A) = 1 := by
-  obtain ⟨k, hk⟩ := u.2
+private theorem cechSub_idx0_eq_one (u : Cech.cechSub f idx0.val) : (u : A) = 1 := by
+  obtain ⟨k, hk⟩ := u.property
   rw [← hk]
   simp [idx0]
 
 /-- Everything in `topImage` is the class of a numerator over the denominator `1`. -/
-private theorem exists_eq_mk_of_mem_topImage (z : Cech.cechMod f A idx1.1)
+private theorem exists_eq_mk_of_mem_topImage (z : Cech.cechMod f A idx1.val)
     (hz : DirectSum.lof A {s : Finset (Fin 1) // s.card = 1}
-        (fun s => Cech.cechMod f A s.1) idx1 z ∈ topImage f) :
-    ∃ m : A, z = LocalizedModule.mkLinearMap (Cech.cechSub f idx1.1) A m := by
+        (fun s => Cech.cechMod f A s.val) idx1 z ∈ topImage f) :
+    ∃ m : A, z = LocalizedModule.mkLinearMap (Cech.cechSub f idx1.val) A m := by
   obtain ⟨w, ⟨y, rfl⟩, hw⟩ := hz
   have hz' : Cech.cechι f A (idx0_subset idx1) y = z := by
     simpa using congrArg (DirectSum.component A {s : Finset (Fin 1) // s.card = 1}
-      (fun s => Cech.cechMod f A s.1) idx1) hw
+      (fun s => Cech.cechMod f A s.val) idx1) hw
   induction y using LocalizedModule.induction_on with
   | _ m den =>
       refine ⟨m, ?_⟩
       rw [← hz']
-      have hden : den = (1 : Cech.cechSub f idx0.1) := Subtype.ext (cechSub_idx0_eq_one f den)
+      have hden : den = (1 : Cech.cechSub f idx0.val) := Subtype.ext (cechSub_idx0_eq_one f den)
       rw [hden]
       exact Cech.cechι_mk f A (idx0_subset idx1) m
 
@@ -514,7 +514,7 @@ public theorem supportedFraction_ne_zero [IsDomain A] (h0 : f 0 ≠ 0) (hu : ¬ 
   rw [Cech.supportedFraction_mk, Submodule.Quotient.mk_eq_zero] at hval
   obtain ⟨m, hm⟩ := exists_eq_mk_of_mem_topImage f _ (range_cechD_le f hval)
   obtain ⟨u, hu'⟩ := LocalizedModule.mk_eq.mp hm
-  obtain ⟨k, hk⟩ := u.2
+  obtain ⟨k, hk⟩ := u.property
   have hu2 : (u : A) * ((1 : A) * (1 : A)) = (u : A) * ((∏ i, f i) * m) := hu'
   rw [mul_one, mul_one] at hu2
   have hune : (u : A) ≠ 0 := by

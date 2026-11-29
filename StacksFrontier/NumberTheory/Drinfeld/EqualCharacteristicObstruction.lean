@@ -162,7 +162,7 @@ public theorem not_isFrobeniusCompatible_of_eq_ringChar [ConnectedSpace X]
     rwa [← hD, map_inv, Units.val_inv_eq_inv_val, hD] at h
   have ha0 : a ≠ 0 := by rw [ha_def, ← hD]; exact (D F).ne_zero
   have hja : IsIntegral ℤ_[ℓ] (j a⁻¹) := hainv.map (j.restrictScalars ℤ_[ℓ])
-  have huint : IsIntegral ℤ_[ℓ] (u v) := hw ▸ (w : integralClosure ℤ_[ℓ] Ω).2
+  have huint : IsIntegral ℤ_[ℓ] (u v) := hw ▸ (w : integralClosure ℤ_[ℓ] Ω).property
   have hu0 : u v ≠ 0 := by
     rw [← hw]
     exact fun h => w.ne_zero (Subtype.ext h)

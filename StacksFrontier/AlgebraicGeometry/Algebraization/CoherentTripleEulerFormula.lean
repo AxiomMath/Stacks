@@ -170,9 +170,9 @@ public theorem CoherentTriple.eulerCharacteristic_eq_length_cokernel (A : Type u
     (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
     letI := puncturedSectionsModule A T.F
     letI := puncturedClosedFibreSectionsModule A f
@@ -212,9 +212,9 @@ public theorem CoherentTriple.eulerCharacteristic_nonneg (A : Type u) [CommRing 
     (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
     0 ≤ T.eulerCharacteristic := by
   rw [CoherentTriple.eulerCharacteristic_eq_length_cokernel A f hf hreg T hdepth]

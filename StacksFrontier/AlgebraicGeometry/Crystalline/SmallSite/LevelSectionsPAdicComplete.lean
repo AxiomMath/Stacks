@@ -114,6 +114,13 @@ last two.
 * [Stacks Project, Tag 0G1Q](https://stacks.math.columbia.edu/tag/0G1Q)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -226,7 +233,7 @@ def levelRestrict (F : QuasiCoherentCrystal S) (e : ℕ) :
     (PresheafOfModules.map_smul F.obj.val (L.levelSystem.map (homOfLE (Nat.le_succ e))).op
         ((L.ringEquiv a).val (e + 1)) x).trans
       (congrArg (· • F.obj.val.map (L.levelSystem.map (homOfLE (Nat.le_succ e))).op x)
-        ((L.ringEquiv a).2 (homOfLE (Nat.le_succ e))))
+        ((L.ringEquiv a).property (homOfLE (Nat.le_succ e))))
 
 /-- `levelRestrict F e` is the restriction map of `ℱ` along the morphism `T_e ⟶ T_{e + 1}`. -/
 @[simp] theorem levelRestrict_apply (F : QuasiCoherentCrystal S) (e : ℕ)

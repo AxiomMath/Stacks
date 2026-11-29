@@ -153,8 +153,6 @@ theorem isIso_moduleSquareComparison :
 section Derived
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 /-- **Stacks 07AV, first identity, for sheaves of modules on the flat-fppf sites:
 `g^* ∘ Rf_* = Rf'_* ∘ (g')^*`.** For a flat 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks, total

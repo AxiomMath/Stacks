@@ -63,7 +63,7 @@ omit [GradedRing 𝒜] in
 theorem monomial_mem_grading {j k : ℕ} {a : A} (ha : a ∈ 𝒜 k) :
     monomial j a ∈ grading 𝒜 (k + j) := by
   intro m
-  rw [coeff_monomial]
+  rw [coeff_monomial_apply]
   refine ⟨fun hm => ?_, fun hm => ?_⟩
   · split_ifs with h
     · subst h
@@ -120,7 +120,7 @@ instance gradedMonoid : SetLike.GradedMonoid (grading 𝒜) where
 variable (𝒜) in
 /-- `a ↦ a Sʲ` from `A_k` to the degree-`(k + j)` piece of `A[S]`. -/
 def monomialPiece (j k : ℕ) : 𝒜 k →+ grading 𝒜 (k + j) where
-  toFun a := ⟨monomial j (a : A), monomial_mem_grading a.2⟩
+  toFun a := ⟨monomial j (a : A), monomial_mem_grading a.property⟩
   map_zero' := Subtype.ext (by simp)
   map_add' a b := Subtype.ext (by simp)
 
@@ -183,19 +183,20 @@ theorem coe_comp_decomposeHom :
 
 theorem decomposeHom_of_mem {n : ℕ} (p : grading 𝒜 n) :
     decomposeHom 𝒜 (p : A[X]) = DirectSum.of (fun n => grading 𝒜 n) n p := by
-  have hdeg : (p : A[X]).natDegree < n + 1 := Nat.lt_succ_of_le (natDegree_le_of_mem_grading p.2)
+  have hdeg : (p : A[X]).natDegree < n + 1 :=
+    Nat.lt_succ_of_le (natDegree_le_of_mem_grading p.property)
   have hmem : ∀ j, monomial j ((p : A[X]).coeff j) ∈ grading 𝒜 n := fun j => by
     by_cases hjn : j ≤ n
-    · have h := monomial_mem_grading (j := j) ((p.2 j).1 hjn)
+    · have h := monomial_mem_grading (j := j) ((p.property j).1 hjn)
       rwa [Nat.sub_add_cancel hjn] at h
-    · rw [(p.2 j).2 (by omega), monomial_zero_right]
+    · rw [(p.property j).2 (by omega), monomial_zero_right]
       exact zero_mem _
   have hterm : ∀ j ∈ Finset.range (n + 1),
       decomposeHom 𝒜 (monomial j ((p : A[X]).coeff j)) =
         DirectSum.of (fun n => grading 𝒜 n) n ⟨monomial j ((p : A[X]).coeff j), hmem j⟩ := by
     intro j hj
     have hjn : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    rw [decomposeHom_monomial, coeffDecompose_of_mem ((p.2 j).1 hjn)]
+    rw [decomposeHom_monomial, coeffDecompose_of_mem ((p.property j).1 hjn)]
     exact of_eq_of_eq (Nat.sub_add_cancel hjn) _ _ _
   have hsum : (p : A[X]) = ∑ j ∈ Finset.range (n + 1), monomial j ((p : A[X]).coeff j) :=
     as_sum_range' (p : A[X]) (n + 1) hdeg

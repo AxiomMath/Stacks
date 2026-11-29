@@ -69,6 +69,14 @@ functors along them (that injective sheaves of `𝒪_{X/S}`-modules, and injecti
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -270,7 +278,7 @@ def baseModuleGlobalSectionsCone (M : ModuleSheaf S) :
           map_smul' a s := (toBaseModuleSheaf_smul S M X a _).symm }
       naturality X Y f := by
         ext s
-        exact ((show M.sections from s).2 f).symm }
+        exact ((show M.sections from s).property f).symm }
 
 /-- **The module-valued global sections are the limit of the sections**, as `A`-modules. -/
 def isLimitBaseModuleGlobalSectionsCone (M : ModuleSheaf S) :

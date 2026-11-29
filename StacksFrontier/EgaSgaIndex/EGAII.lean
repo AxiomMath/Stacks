@@ -639,8 +639,6 @@ add_to_ega "II 6.1.5" "(v), integral branch"
   AlgebraicGeometry.IsIntegralHom.instHasOfPostcompPropertySchemeIsSeparated
 add_to_ega "II 6.1.5" "(ii), integral branch"
   AlgebraicGeometry.IsIntegralHom.instIsMultiplicativeScheme
-add_to_ega "II 6.1.5" "(ii), integral branch"
-  AlgebraicGeometry.IsIntegralHom.instIsMultiplicativeScheme_1
 add_to_ega "II 6.1.5" "(iii), special case" AlgebraicGeometry.IsIntegralHom.instMorphismRestrict
 add_to_ega "II 6.1.5" "(i), integral clause" AlgebraicGeometry.IsIntegralHom.instOfIsClosedImmersion
 add_to_ega "II 6.1.5" "(iii), integral branch" AlgebraicGeometry.IsIntegralHom.instSndScheme

@@ -128,7 +128,7 @@ theorem norm_kernelOp_le (u : C(A, Lp ℂ 2 μ)) :
 theorem continuous_kernelOp : Continuous (kernelOp μ (A := A)) := by
   refine (LipschitzWith.of_dist_le_mul
     (K := ‖(ContinuousMap.toLp 2 μ ℂ : C(A, ℂ) →L[ℂ] Lp ℂ 2 μ)‖₊) fun u v => ?_).continuous
-  rw [dist_eq_norm, dist_eq_norm, kernelOp_sub, coe_nnnorm]
+  rw [dist_eq_norm, dist_eq_norm, kernelOp_sub, coe_nnNorm]
   exact norm_kernelOp_le μ _
 
 end KernelOp

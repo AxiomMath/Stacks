@@ -248,9 +248,9 @@ public lemma isLocallyConstant_of_cover {T : C} (hT : IsTerminal T)
     IsLocallyConstant J F where
   exists_cover U := by
     refine ⟨Σ V : C, {g : V ⟶ U // (Sieve.pullback (hT.from U) (Sieve.ofArrows X f)).arrows g},
-      fun p => p.1, fun p => p.2.1,
+      fun p => p.1, fun p => p.2.val,
       sieve_ofArrows_arrows_mem J _ (J.pullback_stable (hT.from U) hf), fun p => ?_⟩
-    obtain ⟨i, ⟨h⟩⟩ := exists_hom_of_mem_pullback_ofArrows hT p.2.1 p.2.2
+    obtain ⟨i, ⟨h⟩⟩ := exists_hom_of_mem_pullback_ofArrows hT p.2.val p.2.property
     have := hc i
     exact isConstant_overPullback_of_map J A h F
 
@@ -268,9 +268,9 @@ public lemma isFiniteLocallyConstant_of_cover {FA : A → A → Type*} {CA : A �
     IsFiniteLocallyConstant (FD := FA) (CD := CA) J F where
   exists_finite_cover U := by
     refine ⟨Σ V : C, {g : V ⟶ U // (Sieve.pullback (hT.from U) (Sieve.ofArrows X f)).arrows g},
-      fun p => p.1, fun p => p.2.1,
+      fun p => p.1, fun p => p.2.val,
       sieve_ofArrows_arrows_mem J _ (J.pullback_stable (hT.from U) hf), fun p => ?_⟩
-    obtain ⟨i, ⟨h⟩⟩ := exists_hom_of_mem_pullback_ofArrows hT p.2.1 p.2.2
+    obtain ⟨i, ⟨h⟩⟩ := exists_hom_of_mem_pullback_ofArrows hT p.2.val p.2.property
     obtain ⟨E, hE, ⟨c⟩⟩ := hc i
     exact ⟨E, hE, ⟨constantIsoOverPullbackOfMap J A h F E c⟩⟩
 

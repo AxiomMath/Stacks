@@ -118,9 +118,6 @@ sheaf module of differentials `Ω_{X/Y}` and the universal property of its
 universal `Y`-derivation `d_{X/Y}` (Stacks Tags 04BQ, 04BL, 04BN).
 -/
 
--- checkUnivs false positive: `u`, `v` are used separately by the bundled fields
--- (`C : Type u`, `[Category.{v} C]`) but occur only together in the structure's sort.
-set_option linter.checkUnivs false in
 /-- A **ringed topos over a base**, with a module of differentials universal among
 derivations into all presheaves of modules (compare Stacks Tags 04BQ, 04BL, 04BN).
 The data consists of:

@@ -353,7 +353,7 @@ theorem not_essSurj_spacesBaseChange_squaringMap (hchar : (2 : k) ≠ 0) :
   obtain ⟨V, ⟨e⟩⟩ := hes.mem_essImage (doubledLineEtale k B hk hchar)
   set F := Space.spacesBaseChange B (Spec (.of k)) hk (squaringSpaceHom k B hk hchar)
   have hpb := AlgebraicSpaces.isPullback_hom B (Spec (.of k)) hk (F.isPullback V)
-  let e₁ : (F.functor.obj V).1 ≅ (doubledLineEtale k B hk hchar).1 :=
+  let e₁ : (F.functor.obj V).obj ≅ (doubledLineEtale k B hk hchar).obj :=
     (Space.SpacesEtale.inclusion B (Spec (.of k)) hk _).mapIso e
   let e₂ := (Over.forget _).mapIso e₁
   refine false_of_isPullback_squaringMap_of_iso k B hk hchar hpb

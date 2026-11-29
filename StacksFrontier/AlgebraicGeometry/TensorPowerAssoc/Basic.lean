@@ -51,9 +51,10 @@ itself and against no auxiliary choices.
 
 ## Implementation notes
 
-**Every coherence identity is isolated in free objects.** `coherence_powAdd_assoc_zero`,
-`coherence_powAdd_assoc_step` and `coherence_triangle_powAdd_one` mention no tensor power at
-all; each is proved by the `monoidal` tactic, which cannot see through
+**Every coherence identity is isolated in free objects.** `coherence_powAdd_assoc_zero` and
+`coherence_powAdd_assoc_step` mention no tensor power at all (the triangle identity is Mathlib's
+`CategoryTheory.MonoidalCategory.triangle_assoc_comp_right`); each is proved by the `monoidal`
+tactic, which cannot see through
 `Stacks.TensorPowers.natTensorPow` whatever the transparency setting. This is the discipline the
 sibling file established and the reason no proof here calls `monoidal` on a goal about powers.
 
@@ -120,11 +121,6 @@ theorem coherence_powAdd_assoc_step {A B K M Q R : C} (g : B ⊗ K ⟶ Q) (r : A
       (α_ A B (K ⊗ M)).hom ≫ (A ◁ ((α_ B K M).inv ≫ (g ▷ M))) ≫ (α_ A Q M).inv ≫ (r ▷ M) := by
   monoidal
 
-/-- The triangle identity, in the form the degree-one normalisation needs. -/
-theorem coherence_triangle_powAdd_one {A B : C} :
-    (α_ A (𝟙_ C) B).inv ≫ ((ρ_ A).hom ▷ B) = A ◁ (λ_ B).hom := by
-  monoidal
-
 end Coherence
 
 section Assoc
@@ -181,7 +177,7 @@ isomorphisms satisfying associativity is determined by its value in degree `(n, 
 theorem powAdd_one_right (L : C) (n : ℕ) :
     powAdd L n 1 = natTensorPow L n ◁ (λ_ L).hom := by
   rw [powAdd_succ, powAdd_zero]
-  exact coherence_triangle_powAdd_one
+  exact triangle_assoc_comp_right _ _
 
 end Assoc
 

@@ -483,7 +483,7 @@ private lemma idealPowerProduct_obj_of_weaklyContractible_of_sliceTestingFamily
   let ι := ULift.{w} (Σ W : X.C,
     {g : W ⟶ U // (idealPowerActionPresheafOfSize X I F n).toSubfunctor.sieveOfSection x g})
   let V : ι → X.C := fun i => i.down.1
-  let f : ∀ i, V i ⟶ U := fun i => i.down.2.1
+  let f : ∀ i, V i ⟶ U := fun i => i.down.2.val
   have hcov : Sieve.ofArrows V f ∈ X.J U :=
     X.J.superset_covering (fun W g hg => Sieve.ofArrows_mk V f (ULift.up ⟨W, g, hg⟩)) hx
   have hex (i : ι) : ∃ l : PowerExpression
@@ -491,7 +491,7 @@ private lemma idealPowerProduct_obj_of_weaklyContractible_of_sliceTestingFamily
         Ideal ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op (V i))))
       (F.val.obj (op (V i))) n,
       powerExpressionValue l = F.val.restrictₛₗ (f i).op x :=
-    (mem_pow_smul_iff_expression _ n _).mp i.down.2.2
+    (mem_pow_smul_iff_expression _ n _).mp i.down.2.property
   choose l hl using hex
   let z (i : ι) : (Fin n → (I.toSubmodule.obj (op (V i)) :
       Ideal ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op (V i))))) ×

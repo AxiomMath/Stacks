@@ -135,11 +135,11 @@ private theorem locallyOfFiniteType_of_comp_of_fppf_affine
 theorem surjective_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f]
     (U : Y.Opens) : Surjective (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
   refine ⟨fun y ↦ ?_⟩
-  obtain ⟨x, hx⟩ := f.surjective y.1
+  obtain ⟨x, hx⟩ := f.surjective y.val
   refine ⟨⟨x, ?_⟩, ?_⟩
   · change f x ∈ U
     rw [hx]
-    exact y.2
+    exact y.property
   · apply Subtype.ext
     simpa using hx
 

@@ -207,7 +207,8 @@ theorem isPullback_fourierAntidiagonal :
   rw [fourierAntidiagonalProjU_eq]
   exact h.of_iso (asIso (pullback.snd (fourierTripleCoords k)
       (Spec.map (CommRingCat.ofHom (fourierAntidiagonalRingHom k).toRingHom)))).symm
-    (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
+    (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp [affineLineStructureMap])
+    (by simp [affineLineStructureMap])
 
 end Stacks.EtaleCohomology
 

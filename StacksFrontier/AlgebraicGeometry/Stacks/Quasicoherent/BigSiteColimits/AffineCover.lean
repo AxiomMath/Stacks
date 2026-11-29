@@ -96,7 +96,7 @@ abbrev affineObj : AffineObjects B S hS p → 𝒳 := Subtype.val
 
 /-- An affine object has affine underlying scheme. -/
 theorem isAffine_affineObj (i : AffineObjects B S hS p) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (affineObj B S hS p i))) := i.2
+    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (affineObj B S hS p i))) := i.property
 
 /-- **The affine objects cover the final object.**  For an object `x` of a category fibred in
 groupoids over the big fppf category of schemes over `S`, an affine open cover of the scheme

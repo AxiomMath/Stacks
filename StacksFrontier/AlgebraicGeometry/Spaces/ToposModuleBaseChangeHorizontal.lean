@@ -306,7 +306,7 @@ for the reason recorded for the module spelling
 `AlgebraicGeometry.Space.moduleBaseChangeMap_horizontal`: **Stacks 0E47** asserts the law for the
 *derived* direct images, and this is the degree-zero input to it. -/
 theorem toposModuleBaseChangeMap_horizontal (comm : g' ≫ f = f' ≫ g)
-    (comm' : g'' ≫ f' = f'' ≫ h) (K : Modules.{u, u} B S hS X.1 X.2) :
+    (comm' : g'' ≫ f' = f'' ≫ h) (K : Modules.{u, u} B S hS X.obj X.property) :
     (toposModuleBaseChangeMap f (h ≫ g) f'' (g'' ≫ g')
           (pasteBaseComm f g f' g' h f'' g'' comm comm')).app K =
       (modulePullbackCompIso B S hS h g).inv.app ((toposModulePushforward f).obj K) ≫

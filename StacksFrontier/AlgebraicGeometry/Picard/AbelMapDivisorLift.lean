@@ -64,29 +64,29 @@ theorem zeroScheme_hom_app {X : Scheme.{u}} {M N : X.Modules}
   apply Scheme.IdealSheafData.ext
   funext U
   rw [zeroScheme_ideal, zeroScheme_ideal]
-  let sM : Γ(M, U.1) :=
-    (M.presheaf.map (homOfLE (show U.1 ≤ ⊤ from le_top)).op).hom s
-  let sN : Γ(N, U.1) :=
-    (N.presheaf.map (homOfLE (show U.1 ≤ ⊤ from le_top)).op).hom ((e.hom.app ⊤) s)
-  let f : Γ(M, U.1) →ₗ[Γ(X, U.1)] Γ(N, U.1) :=
-    { toFun := (e.hom.app U.1).hom
+  let sM : Γ(M, U.val) :=
+    (M.presheaf.map (homOfLE (show U.val ≤ ⊤ from le_top)).op).hom s
+  let sN : Γ(N, U.val) :=
+    (N.presheaf.map (homOfLE (show U.val ≤ ⊤ from le_top)).op).hom ((e.hom.app ⊤) s)
+  let f : Γ(M, U.val) →ₗ[Γ(X, U.val)] Γ(N, U.val) :=
+    { toFun := (e.hom.app U.val).hom
       map_add' := map_add _
       map_smul' := fun r x => Scheme.Modules.Hom.app_smul e.hom r x }
-  let fInv : Γ(N, U.1) →ₗ[Γ(X, U.1)] Γ(M, U.1) :=
-    { toFun := (e.inv.app U.1).hom
+  let fInv : Γ(N, U.val) →ₗ[Γ(X, U.val)] Γ(M, U.val) :=
+    { toFun := (e.inv.app U.val).hom
       map_add' := map_add _
       map_smul' := fun r x => Scheme.Modules.Hom.app_smul e.inv r x }
   have hsec : sN = f sM := by
-    change (N.val.map (homOfLE (show U.1 ≤ ⊤ from le_top)).op).hom
+    change (N.val.map (homOfLE (show U.val ≤ ⊤ from le_top)).op).hom
         ((e.hom.val.app (op ⊤)).hom s) =
-      (e.hom.val.app (op U.1)).hom
-        ((M.val.map (homOfLE (show U.1 ≤ ⊤ from le_top)).op).hom s)
+      (e.hom.val.app (op U.val)).hom
+        ((M.val.map (homOfLE (show U.val ≤ ⊤ from le_top)).op).hom s)
     exact (PresheafOfModules.naturality_apply e.hom.val
-      (homOfLE (show U.1 ≤ ⊤ from le_top)).op s).symm
+      (homOfLE (show U.val ≤ ⊤ from le_top)).op s).symm
   have hleft : fInv.comp f = LinearMap.id := by
     ext x
-    change (e.inv.app U.1).hom ((e.hom.app U.1).hom x) = x
-    exact congrArg (fun q : M ⟶ M => (q.app U.1).hom x) (Iso.hom_inv_id e)
+    change (e.inv.app U.val).hom ((e.hom.app U.val).hom x) = x
+    exact congrArg (fun q : M ⟶ M => (q.app U.val).hom x) (Iso.hom_inv_id e)
   refine le_antisymm (Ideal.span_le.mpr ?_) (Ideal.span_le.mpr ?_)
   · rintro a ⟨φ, rfl⟩
     exact Ideal.subset_span ⟨φ.comp f, congrArg φ hsec⟩
@@ -112,7 +112,7 @@ theorem ne_bot_of_isEffectiveCartierDivisor {X : Scheme.{u}} [Nonempty X] (I : X
     rw [← Ideal.span_singleton_eq_bot, ← hspan]
     rfl
   obtain ⟨y, z, hyz⟩ := exists_pair_ne Γ(X, U)
-  exact hyz (ha.1 (by simp : (0 : Γ(X, U)) * y = 0 * z))
+  exact hyz (ha.left (by simp : (0 : Γ(X, U)) * y = 0 * z))
 
 /-- The canonical section of `𝒪(D)`, transported along an isomorphism `𝒪(D) ≅ ℒ`, has zero scheme
 `D`. -/

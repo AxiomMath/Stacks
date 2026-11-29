@@ -502,7 +502,8 @@ theorem isFiniteLocallyFree_unitModule (X : Scheme.{u}) :
       (SheafOfModules.unit X.ringCatSheaf) :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
     (Stacks.FiniteLocallyFree.IsFiniteLocallyFree.of_iso.{u, u, u}
-      (Stacks.SheafOfModules.Site.freePUnitIso (R := X.ringCatSheaf))).1
+      (Stacks.SheafOfModules.Site.freePUnitIso
+          (R := X.ringCatSheaf))).exists_isFiniteLocallyFreeData
 
 /-- The tensor square of a finite locally free sheaf of modules is finite locally free. -/
 theorem isFiniteLocallyFree_tensorSquare {X : Scheme.{u}} (M : X.Modules)

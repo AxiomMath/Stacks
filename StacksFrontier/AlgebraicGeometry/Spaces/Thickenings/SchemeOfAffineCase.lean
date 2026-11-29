@@ -62,8 +62,6 @@ attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `HasPullbacks` search for presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_schemeOfAffineCase :
@@ -193,11 +191,11 @@ algebraic spaces over `S`. If `X` is (representable by) a scheme, then so is `X'
 algebraic space receiving a surjective closed immersion from an affine algebraic space is affine
 (`hAffineCase`, the closed-immersion case of **Stacks 07VS**). -/
 theorem isRepresentable_of_isThickeningHom_of_affineCase {X X' : AlgebraicSpaces B S hS}
-    (i : X ⟶ X') (hi : IsThickeningHom B S hS i) (hXrep : X.1.IsRepresentable)
+    (i : X ⟶ X') (hi : IsThickeningHom B S hS i) (hXrep : X.obj.IsRepresentable)
     (hAffineCase : ∀ {P W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (j : P ⟶ W),
       IsAlgebraicSpace B S hS P → IsAlgebraicSpace B S hS W → IsClosedImmersion B S hS j →
       IsSurjective B S hS j → IsAffineSpace B S hS P → IsAffineSpace B S hS W) :
-    X'.1.IsRepresentable := by
+    X'.obj.IsRepresentable := by
   have := hi.mono
   exact isRepresentable_of_isClosedImmersion_of_bijective_of_affineCase B S hS X.property
     X'.property i.hom hi.isClosedImmersion

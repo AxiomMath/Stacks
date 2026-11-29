@@ -240,7 +240,7 @@ private theorem formallySmoothNAdic_of_bijective (A : Type u) (B : Type v)
     [IsDiscreteValuationRing B] [Algebra A B] [IsExtension A B]
     (h : Function.Bijective (algebraMap A B)) :
     RingHom.FormallySmoothNAdic.{max u v} (algebraMap A B) (IsLocalRing.maximalIdeal B) := by
-  refine (formallySmooth_iff_weaklyUnramified_and_isSeparableExtension A B).mpr
+  refine (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A B).mpr
     ⟨isWeaklyUnramified_of_bijective A B h, ?_⟩
   have hb : Function.Bijective (algebraMap (ResidueField A) (ResidueField B)) := by
     refine ⟨(algebraMap (ResidueField A) (ResidueField B)).injective, ?_⟩
@@ -250,7 +250,7 @@ private theorem formallySmoothNAdic_of_bijective (A : Type u) (B : Type v)
     exact ⟨IsLocalRing.residue A x, rfl⟩
   have : Algebra.FormallySmooth (ResidueField A) (ResidueField B) :=
     Algebra.FormallySmooth.of_equiv (AlgEquiv.ofBijective (Algebra.ofId _ _) hb)
-  exact (Algebra.FormallySmooth.iff_isSeparableExtension _ _).mp this
+  exact (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp this
 
 private theorem injective_of_comp_injective {R' R S : Type*} [CommRing R'] [IsDomain R']
     [IsDiscreteValuationRing R'] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]

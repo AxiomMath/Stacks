@@ -434,7 +434,7 @@ theorem dualAppLE_eq_zero_of_forall_dualAppLE_negativeTwistMap_eq_zero {W : X.Op
   obtain ⟨ep1, hep1⟩ :=
     exists_idealSheafSection_eq (D ^ (p + 1)) U (ideal_pow_eq_span D U hf (p + 1))
   have hfA : X.presheaf.map (homOfLE hAU).op f ∈ nonZeroDivisors Γ(X, A) :=
-    mem_nonZeroDivisors_res U.2 hfnzd hAU
+    mem_nonZeroDivisors_res U.property hfnzd hAU
   have hkey : dualAppLE (D ^ p) mu hAW (idealRes (D ^ p) hAU ep) = 0 := by
     have h0 := hmu A hAW (idealRes (D ^ (p + 1)) hAU ep1)
     rw [negativeTwistMap_eq_smul_of_idealSheafSection D

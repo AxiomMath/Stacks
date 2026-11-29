@@ -269,10 +269,10 @@ theorem range_pointsMap_coordinateAgreementSubfunctor_ne_univ (α : Type v) [Sma
   have htop : (⊤ : Subfunctor (projectiveLinePower K B hK α)) ≤
       coordinateAgreementSubfunctor K B hK α a b := by
     intro V v _
-    have hval : (l.app V v).1 = v :=
+    have hval : (l.app V v).val = v :=
       congrArg (fun j : projectiveLinePower K B hK α ⟶ projectiveLinePower K B hK α =>
         j.app V v) hl
-    exact hval ▸ (l.app V v).2
+    exact hval ▸ (l.app V v).property
   have heq : Pi.π (fun _ : α => projectiveLineFunctor K B hK) a ≫
       (projectiveLineRestrictedYonedaIso K B hK).hom =
     Pi.π (fun _ : α => projectiveLineFunctor K B hK) b ≫
@@ -360,16 +360,16 @@ theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
     Set.range (pointsMap B (Spec (CommRingCat.of K)) hK
       (coordinateAgreementSubfunctor K B hK
         (subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
-          ↥(Finset.univ : Finset (Fin m))) (Sum.inl c) (Sum.inr c.1)).toFunctor
+          ↥(Finset.univ : Finset (Fin m))) (Sum.inl c) (Sum.inr c.val)).toFunctor
       (coordinateAgreementSubfunctor K B hK
         (subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
-          ↥(Finset.univ : Finset (Fin m))) (Sum.inl c) (Sum.inr c.1)).ι)
+          ↥(Finset.univ : Finset (Fin m))) (Sum.inl c) (Sum.inr c.val)).ι)
   have hclosed : ∀ c, IsClosed (bad c) := fun c =>
     isClosed_range_pointsMap_coordinateAgreementSubfunctor K B hK _ _ _
   have hne : ∀ c, bad c ≠ Set.univ := by
     intro c
     refine range_pointsMap_coordinateAgreementSubfunctor_ne_univ K B hK _ _ _ ξ₀ ?_
-    rw [hξ₀l c, hξ₀r c.1]
+    rw [hξ₀l c, hξ₀r c.val]
     exact hj
   -- the bad locus is closed and proper
   have hbadne : ∃ p, p ∉ ⋃ c, bad c := by
@@ -393,11 +393,11 @@ theorem comp_subsetKernelPair_eq_of_comp_matrixAut_eq (m : ℕ)
       ξ ≫ Pi.π (fun _ : subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
           ↥(Finset.univ : Finset (Fin m)) => projectiveLineFunctor K B hK) (Sum.inl c) ≠
         ξ ≫ Pi.π (fun _ : subsetComplIndex (Finset.univ : Finset (Fin m)) S ⊕
-          ↥(Finset.univ : Finset (Fin m)) => projectiveLineFunctor K B hK) (Sum.inr c.1) := by
+          ↥(Finset.univ : Finset (Fin m)) => projectiveLineFunctor K B hK) (Sum.inr c.val) := by
     intro c heq
     refine hξbad (Set.mem_iUnion.2 ⟨c, ?_⟩)
     exact mem_range_pointsMap_ι_of_range_le B (Spec (CommRingCat.of K)) hK ξ _
-      (range_le_coordinateAgreementSubfunctor K B hK _ (Sum.inl c) (Sum.inr c.1) ξ heq) hξmem
+      (range_le_coordinateAgreementSubfunctor K B hK _ (Sum.inl c) (Sum.inr c.val) ξ heq) hξmem
   -- `ξ` has the coincidence pattern of `(x, y)`, so it lies in the orbit
   have hpat : ∀ i : Fin m,
       (x ≫ Pi.π (fun _ : Fin m => projectiveLineFunctor K B hK) i =

@@ -36,7 +36,7 @@ Noetherian and `T_Y` meets every nonempty closed subset of `|Y|`. The first hold
 of finite type over the Noetherian scheme `Spec Â` (Stacks 0316 for `Â`). For the second, the
 image of a nonempty closed subset of `|Y|` in `Spec Â` is closed, `Y ⟶ Spec Â` being proper; it
 contains a closed point, which lies in `V(I Â)` because `I Â` is contained in the Jacobson
-radical of the complete ring `Â` (Mathlib's `IsAdicComplete.le_jacobson_bot`), and so lies over
+radical of the complete ring `Â` (Mathlib's `IsAdicComplete.le_jacobson`), and so lies over
 `T`.
 
 ## References
@@ -104,8 +104,9 @@ theorem inter_preimage_nonempty_of_isProper_adicCompletionObj
   have hIM : I ≤ Ideal.comap (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) M.asIdeal := by
     have := AdicCompletion.isAdicComplete_self I (Ideal.fg_of_isNoetherianRing I)
-    exact Ideal.map_le_iff_le_comap.mp ((IsAdicComplete.le_jacobson_bot _).trans
-      (sInf_le ⟨bot_le, (PrimeSpectrum.isClosed_singleton_iff_isMaximal M).mp hMcl⟩))
+    have := (PrimeSpectrum.isClosed_singleton_iff_isMaximal M).mp hMcl
+    exact Ideal.map_le_iff_le_comap.mp ((IsAdicComplete.le_jacobson _).trans
+      (Ring.jacobson_le_of_isMaximal M.asIdeal))
   change pointsMap B S hS X' f (pointsMap B S hS _ (pullback.snd _ f) c) ∈ T
   rw [← Function.comp_apply (f := pointsMap B S hS X' f), ← pointsMap_comp,
     ← pullback.condition, pointsMap_comp, Function.comp_apply, hTI,
@@ -157,12 +158,12 @@ theorem completion_comp_pullback_fst_eq_snd_of_adicCompletionObj
       ((pullback.fst (yoneda.map (adicCompletionObjHom B S hS V I)) f).app (op Zo) y ≫
         adicCompletionObjHom B S hS V I) := ((completionMap B S hS (pullback.fst (yoneda.map
     (adicCompletionObjHom B S hS V I)) f ≫ yoneda.map (adicCompletionObjHom B S hS V I)) T).app
-      (op Zo) ⟨ULift.up y, hy'⟩).2
+      (op Zo) ⟨ULift.up y, hy'⟩).property
   have hx' : HasImageIn B S hS X' (pointsMap B S hS X' f ⁻¹' T) Zo
       ((pullback.snd (yoneda.map (adicCompletionObjHom B S hS V I)) f).app (op Zo) y) :=
     ((completionMap B S hS (pullback.snd (yoneda.map
     (adicCompletionObjHom B S hS V I)) f) (pointsMap B S hS X' f ⁻¹' T)).app
-      (op Zo) ⟨ULift.up y, hy⟩).2
+      (op Zo) ⟨ULift.up y, hy⟩).property
   have hfy : (pullback.fst (yoneda.map (adicCompletionObjHom B S hS V I)) f).app (op Zo) y ≫
       adicCompletionObjHom B S hS V I =
       f.app (op Zo) ((pullback.snd (yoneda.map (adicCompletionObjHom B S hS V I)) f).app

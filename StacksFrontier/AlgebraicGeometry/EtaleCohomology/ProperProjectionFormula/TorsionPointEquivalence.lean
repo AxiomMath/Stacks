@@ -32,6 +32,9 @@ sheaf `Λ̲`, i.e. that the constant sheaf of rings `Λ̲` on `Spec(k)_étale` h
   `Λ ⟶ Γ(Spec(k)_étale, Λ̲)` is bijective.
 -/
 
+attribute [local instance] Stacks.ConstantRingModules.isLocallyInjective_constantRingedSiteRingMap
+attribute [local instance] Stacks.ConstantRingModules.isLocallySurjective_constantRingedSiteRingMap
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -118,12 +121,11 @@ def etalePointModuleEquivalence :
     (etaleModulesEquivalence.{u, r} Λ (Spec (.of k)))
 
 /-- The functor `Mod_Λ ⥤ Mod(Spec(k)_étale, Λ̲)` of `etalePointModuleEquivalence` is additive. -/
-instance : (etalePointModuleEquivalence.{u, r} Λ k).functor.Additive :=
+theorem additive_etalePointModuleEquivalence :
+    (etalePointModuleEquivalence.{u, r} Λ k).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
 
-/-- The functor `Mod(Spec(k)_étale, Λ̲) ⥤ Mod_Λ` of `etalePointModuleEquivalence` is additive. -/
-instance : (etalePointModuleEquivalence.{u, r} Λ k).inverse.Additive :=
-  Functor.additive_of_preserves_binary_products _
+attribute [local instance] Stacks.EtaleCohomology.additive_etalePointModuleEquivalence
 
 /-- The object `𝟙 : Spec k ⟶ Spec k` of the small étale site of `Spec k` is terminal. -/
 def etalePointFinalIsTerminal :
@@ -202,13 +204,11 @@ abbrev etalePointDerived :
       DerivedCategory (EtaleRingedModules.{u, r} Λ (Spec (.of k))) :=
   (etalePointModuleEquivalence.{u, r} Λ k).functor.mapDerivedCategory
 
-/-- The functor `etalePointDerived` is essentially surjective. -/
-instance : (etalePointDerived.{u, r} Λ k).EssSurj :=
-  inferInstanceAs (etalePointDerivedEquivalence.{u, r} Λ k).functor.EssSurj
-
 /-- The functor `etalePointDerived` is an equivalence of categories. -/
-instance : (etalePointDerived.{u, r} Λ k).IsEquivalence :=
+theorem isEquivalence_etalePointDerived : (etalePointDerived.{u, r} Λ k).IsEquivalence :=
   inferInstanceAs (etalePointDerivedEquivalence.{u, r} Λ k).functor.IsEquivalence
+
+attribute [local instance] Stacks.EtaleCohomology.isEquivalence_etalePointDerived
 
 /-- **The derived equivalence carries `Λ[0]` to the unit object `Λ̲[0]`** of
 `D(Spec(k)_étale, Λ̲)`. -/

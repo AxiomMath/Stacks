@@ -507,9 +507,8 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   (I : SheafOfModules.Submodule (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}]
-  [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
-  [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}]
+  [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **Derived completeness descends to a slice**, in the spelling of this file: if `E` is derived
 complete along `ℐ` then `E|_U` is derived complete along `ℐ|_U`. This is [Stacks, Tag 0A0F] with
 the instances of the restriction functor fixed rather than quantified, which is the form the
@@ -527,9 +526,8 @@ theorem isDerivedComplete_overIdeal_overFunctor_mapDerivedCategory_obj
 variable {K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
   {a : K ⟶ structureSheafComplex X}
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}]
-  [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
-  [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}]
+  [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **The restriction to a slice of the map which `a` induces on derived internal Hom.** The
 first-variable naturality of [Stacks, Tag 08JB], with the comparison isomorphism moved to the
 right-hand side. -/
@@ -551,9 +549,8 @@ theorem overFunctor_mapDerivedCategory_map_derivedSheafHomBifunctor_map_app (U :
       (K := DerivedCategory.Q.obj (structureSheafComplex X)) (K' := DerivedCategory.Q.obj K)
       (L := E) (DerivedCategory.Q.map a))).trans (Category.assoc _ _ _)
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}]
-  [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
-  [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}]
+  [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- The restriction of the completion map of `a` splits as the restriction of the identification
 `E = R𝑆heafHom_𝒪(𝒪, E)` followed by the restriction of the map `a` induces. -/
 theorem overFunctor_mapDerivedCategory_map_completionUnitOfComplex_app (U : X.C)
@@ -588,9 +585,7 @@ theorem completionUnit_app_eq (U : X.C) [HasWeakSheafify (X.over U).J CommRingCa
   rfl
 
 omit [HasWeakSheafify X.J CommRingCat.{u}]
-  [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}]
-  [∀ V : X.C, HasSheafify (X.J.over V) AddCommGrpCat.{u}]
-  [∀ V : X.C, (X.J.over V).WEqualsLocallyBijective AddCommGrpCat.{u}] in
+  [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **The restriction of the completion map of `a` to a slice is the map the Čech augmentation of
 that slice induces, up to isomorphism.** Three inputs: the splitting of the completion map into
 the identification `E = R𝑆heafHom_𝒪(𝒪, E)` and the map `a` induces; the first-variable

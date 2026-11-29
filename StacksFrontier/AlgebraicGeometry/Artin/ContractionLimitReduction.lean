@@ -295,7 +295,7 @@ theorem exists_reduction_comp_eq_of_isLimit
   -- test the two morphisms on the sections of the reduction
   refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun U => ?_))
   ext s
-  obtain ⟨t, ht⟩ := (g.app U s.down).2
+  obtain ⟨t, ht⟩ := (g.app U s.down).property
   have hts : t ≫ pullback.fst φ q =
       (Space.reducedClosedSubspace B S hS _ hVj _ hZj).ι.app U s.down :=
     ht.trans (congrArg (fun k => k.app U s.down) hg)

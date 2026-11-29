@@ -64,9 +64,6 @@ stalk occurs in the *statement* below, so no consumer has to reproduce the seati
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory
 
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)

@@ -114,7 +114,7 @@ private theorem jacobson_of_etale_section_lifting
         ∃ τ : A' →ₐ[A] A, (Ideal.Quotient.mkₐ A I).comp τ = σ) :
     I ≤ (⊥ : Ideal A).jacobson := by
   intro x hx
-  rw [Ideal.mem_jacobson_bot]
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
   intro y
   let f : A := x * y + 1
   have hf : (Ideal.Quotient.mk I) f = 1 := by
@@ -267,16 +267,15 @@ private theorem gabber_roots_of_henselianPair
       rw [← eval₂_at_apply, ← eval_map, hgm]
       simp [hβq]
     have hgunit : IsUnit (g.eval β) :=
-      Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hI.1 (by
+      Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hI.1 (by
         apply Ideal.Quotient.eq_zero_iff_mem.mp
-        simp [hgeval]))
+        simp [hgeval])))
     have hhβ : h.eval β = 0 := by
       have hzero : g.eval β * h.eval β = 0 := by simpa [IsRoot, hfac] using hβ.2
       exact hgunit.mul_left_cancel (by simpa using hzero)
     rw [heq, eval_add, eval_X, eval_C] at hhβ
     exact eq_neg_of_add_eq_zero_left hhβ
 
-set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
 private theorem idempotents_of_algEquiv
@@ -489,15 +488,16 @@ private theorem monic_factor_lifting_of_etale_section_lifting
       ⟨(.mk g hg rfl, .mk h hh rfl), hfac.symm, hcop⟩
   obtain ⟨τ, hτ⟩ := exists_section_of_etale_section_lifting A I H B φ
   let factors := UniversalCoprimeFactorizationRing.homEquiv A m k hn p τ
-  refine ⟨factors.1.1.1, factors.1.2.1, factors.1.1.monic, factors.1.2.monic, ?_, ?_, ?_⟩
-  · simpa [p] using factors.2.1.symm
+  refine ⟨factors.val.1.val, factors.val.2.val, factors.val.1.monic, factors.val.2.monic,
+      ?_, ?_, ?_⟩
+  · simpa [p] using factors.property.1.symm
   · have hh := UniversalCoprimeFactorizationRing.homEquiv_comp_fst A m k hn p τ
       (Ideal.Quotient.mkₐ A I)
     rw [hτ] at hh
     have heq := congrArg Subtype.val hh.symm
-    change (factors.1.1.1).map (Ideal.Quotient.mk I) =
-      ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).1.1.1 at heq
-    rw [show ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).1.1.1 = g by
+    change (factors.val.1.val).map (Ideal.Quotient.mk I) =
+      ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).val.1.val at heq
+    rw [show ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).val.1.val = g by
       unfold φ
       rw [Equiv.apply_symm_apply]
       rfl] at heq
@@ -506,9 +506,9 @@ private theorem monic_factor_lifting_of_etale_section_lifting
       (Ideal.Quotient.mkₐ A I)
     rw [hτ] at hh
     have heq := congrArg Subtype.val hh.symm
-    change (factors.1.2.1).map (Ideal.Quotient.mk I) =
-      ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).1.2.1 at heq
-    rw [show ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).1.2.1 = h by
+    change (factors.val.2.val).map (Ideal.Quotient.mk I) =
+      ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).val.2.val at heq
+    rw [show ((UniversalCoprimeFactorizationRing.homEquiv _ m k hn p) φ).val.2.val = h by
       unfold φ
       rw [Equiv.apply_symm_apply]
       rfl] at heq
@@ -592,7 +592,8 @@ public theorem eq_of_isRoot_of_sub_one_mem {A : Type u} [CommRing A] {I : Ideal 
           (∑ i : Fin (n + 1), Polynomial.C (a i : A) * Polynomial.X ^ (i : ℕ)))) = 0 by
       exact Ideal.Quotient.eq_zero_iff_mem.mpr hsum]
     simp
-  let : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_of_le_jacobson_bot I hI
+  let : IsLocalHom (Ideal.Quotient.mk I) :=
+    isLocalHom_of_le_jacobson (hI.trans_eq Ideal.jacobson_bot)
   obtain ⟨k, hk⟩ := f.binomExpansion α (β - α)
   rw [add_sub_cancel] at hk
   rw [hα.2.eq_zero, hβ.2.eq_zero, zero_add] at hk
@@ -657,7 +658,7 @@ henselian pair with `I`. -/
 public theorem henselianPair_of_henselianRing (A : Type u) [CommRing A] (I : Ideal A)
     [HenselianRing A I] : HenselianPair A I := by
   apply ((henselianPair_tfae_exists.{u, u} A I).out 5 1).mp
-  refine ⟨HenselianRing.jac, ?_⟩
+  refine ⟨HenselianRing.jac.trans_eq Ideal.jacobson_bot.symm, ?_⟩
   intro f hf n hn a hfa
   have hf1 : f.eval 1 ∈ I := by
     rw [hfa]

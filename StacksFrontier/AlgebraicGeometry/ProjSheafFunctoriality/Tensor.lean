@@ -81,8 +81,6 @@ namespace Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 universe u w t t'
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {S M N : Type u} {σ : Type w} {τ : Type t} {υ : Type t'}
   [CommRing S] [AddCommGroup M] [Module S M] [AddCommGroup N] [Module S N]
@@ -462,30 +460,30 @@ def tensorModuleSectionsPair
     (letI := tensorGrading_gradedSMul (S := S) 𝒮 𝒨 𝒩
      ProjectiveSpectrum.Proj.moduleSections 𝒮 (tensorGrading (S := S) 𝒨 𝒩) U) := by
   refine ⟨fun x => tensorLocalizationEquivOverLocalization
-      (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
-      (a.1 x ⊗ₜ[S] b.1 x), ?_⟩
+      (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
+      (a.val x ⊗ₜ[S] b.val x), ?_⟩
   intro x
-  obtain ⟨V, hxV, iV, n, m, s, hm, hs, hn, ha⟩ := a.2 x
-  obtain ⟨W, hxW, iW, k, l, t, hl, ht, hp, hb⟩ := b.2 x
+  obtain ⟨V, hxV, iV, n, m, s, hm, hs, hn, ha⟩ := a.property x
+  obtain ⟨W, hxW, iW, k, l, t, hl, ht, hp, hb⟩ := b.property x
   refine ⟨V ⊓ W, ⟨hxV, hxW⟩, Opens.infLELeft _ _ ≫ iV, n + k,
     m ⊗ₜ[S] l, s * t, ?_, SetLike.mul_mem_graded hs ht,
-    fun y => y.1.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem
-      (hn ⟨y.1, y.2.1⟩) (hp ⟨y.1, y.2.2⟩), ?_⟩
+    fun y => y.val.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem
+      (hn ⟨y.val, y.property.1⟩) (hp ⟨y.val, y.property.2⟩), ?_⟩
   · apply AddSubgroup.subset_closure
     refine ⟨(n : ℤ), (k : ℤ), ?_, m, hm, l, hl, rfl⟩
     simp
   · intro y
     change tensorLocalizationEquivOverLocalization
         (S := S) (M := M) (N := N)
-        y.1.asHomogeneousIdeal.toIdeal.primeCompl
-        (a.1 (iV ⟨y.1, y.2.1⟩) ⊗ₜ[S] b.1 (iW ⟨y.1, y.2.2⟩)) = _
-    have h1 := ha ⟨y.1, y.2.1⟩
-    have h2 := hb ⟨y.1, y.2.2⟩
-    change a.1 (iV ⟨y.1, y.2.1⟩) = _ at h1
-    change b.1 (iW ⟨y.1, y.2.2⟩) = _ at h2
+        y.val.asHomogeneousIdeal.toIdeal.primeCompl
+        (a.val (iV ⟨y.val, y.property.1⟩) ⊗ₜ[S] b.val (iW ⟨y.val, y.property.2⟩)) = _
+    have h1 := ha ⟨y.val, y.property.1⟩
+    have h2 := hb ⟨y.val, y.property.2⟩
+    change a.val (iV ⟨y.val, y.property.1⟩) = _ at h1
+    change b.val (iW ⟨y.val, y.property.2⟩) = _ at h2
     rw [h1, h2]
     exact tensorLocalizationEquivOverLocalization_mk
-      (S := S) (M := M) (N := N) _ m ⟨s, hn ⟨y.1, y.2.1⟩⟩ l ⟨t, hp ⟨y.1, y.2.2⟩⟩
+      (S := S) (M := M) (N := N) _ m ⟨s, hn ⟨y.val, y.property.1⟩⟩ l ⟨t, hp ⟨y.val, y.property.2⟩⟩
 
 /-- The pointwise tensor of sections, as a bilinear map over the structure sheaf. -/
 def tensorModuleSectionsBilinear (U : Opens (ProjectiveSpectrum.top 𝒮)) :
@@ -504,12 +502,12 @@ def tensorModuleSectionsBilinear (U : Opens (ProjectiveSpectrum.top 𝒮)) :
       apply Subtype.ext
       funext x
       change tensorLocalizationEquivOverLocalization
-          (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
-          ((HomogeneousLocalization.val (r.1 x) • a.1 x) ⊗ₜ[S] b.1 x) =
-        HomogeneousLocalization.val (r.1 x) •
+          (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
+          ((HomogeneousLocalization.val (r.val x) • a.val x) ⊗ₜ[S] b.val x) =
+        HomogeneousLocalization.val (r.val x) •
           tensorLocalizationEquivOverLocalization
-            (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
-            (a.1 x ⊗ₜ[S] b.1 x)
+            (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
+            (a.val x ⊗ₜ[S] b.val x)
       rw [TensorProduct.smul_tmul, TensorProduct.tmul_smul, map_smul])
     (by intro a b b'; apply Subtype.ext; funext x; simp [tensorModuleSectionsPair,
       TensorProduct.tmul_add])
@@ -518,12 +516,12 @@ def tensorModuleSectionsBilinear (U : Opens (ProjectiveSpectrum.top 𝒮)) :
       apply Subtype.ext
       funext x
       change tensorLocalizationEquivOverLocalization
-          (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
-          (a.1 x ⊗ₜ[S] (HomogeneousLocalization.val (r.1 x) • b.1 x)) =
-        HomogeneousLocalization.val (r.1 x) •
+          (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
+          (a.val x ⊗ₜ[S] (HomogeneousLocalization.val (r.val x) • b.val x)) =
+        HomogeneousLocalization.val (r.val x) •
           tensorLocalizationEquivOverLocalization
-            (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
-            (a.1 x ⊗ₜ[S] b.1 x)
+            (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
+            (a.val x ⊗ₜ[S] b.val x)
       rw [TensorProduct.tmul_smul, map_smul])
 
 /-- The pointwise tensor of sections, as an additive map out of the tensor product of the
@@ -707,11 +705,11 @@ theorem associatedModuleSheafStandardOpenEquiv_symm_fraction_apply
     (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 𝒨
       (ProjectiveSpectrum.basicOpen 𝒮 f)
       ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf hd).symm
-        (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf n m hm))).1 x =
-      LocalizedModule.mk m ⟨f ^ n, x.1.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem
-        ((ProjectiveSpectrum.mem_basicOpen 𝒮 f x.1).mp x.2) n⟩ := by
+        (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf n m hm))).val x =
+      LocalizedModule.mk m ⟨f ^ n, x.val.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem
+        ((ProjectiveSpectrum.mem_basicOpen 𝒮 f x.val).mp x.property) n⟩ := by
   change (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒮 𝒨 f
-    (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf n m hm)).1 x = _
+    (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf n m hm)).val x = _
   exact ProjectiveSpectrum.Proj.degreeZeroToSection_fraction 𝒮 𝒨 hf n m hm x
 
 /-- On a positive-degree standard open, the canonical morphism sends the tensor of two
@@ -757,15 +755,15 @@ theorem associatedModuleSheafTensorMap_standardOpen
   apply Subtype.ext
   funext x
   change tensorLocalizationEquivOverLocalization
-      (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
+      (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
       ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 𝒨
           (ProjectiveSpectrum.basicOpen 𝒮 f)
           ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒨 hf hd).symm
-            (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf p m hm))).1 x ⊗ₜ[S]
+            (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒨 hf p m hm))).val x ⊗ₜ[S]
        (ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮 𝒩
           (ProjectiveSpectrum.basicOpen 𝒮 f)
           ((ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 𝒩 hf hd).symm
-            (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒩 hf q n hn))).1 x) =
+            (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒮 𝒩 hf q n hn))).val x) =
     _
   rw [associatedModuleSheafStandardOpenEquiv_symm_fraction_apply,
     associatedModuleSheafStandardOpenEquiv_symm_fraction_apply,

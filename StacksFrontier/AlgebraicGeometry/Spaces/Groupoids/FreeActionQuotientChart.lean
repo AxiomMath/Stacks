@@ -142,7 +142,7 @@ def freeActionQuotientChart : SpacesEtale B S hS (actionQuotientSpace G B S hS V
 presheaves, is `freeActionQuotientMap`. -/
 @[simp]
 theorem freeActionQuotientChart_hom :
-    ((freeActionQuotientChart G B S hS V a ha).1.hom).hom =
+    ((freeActionQuotientChart G B S hS V a ha).obj.hom).hom =
       freeActionQuotientMap G B S hS V a ha :=
   rfl
 
@@ -150,33 +150,33 @@ theorem freeActionQuotientChart_hom :
 object of the spaces-étale site of the quotient. -/
 theorem isEtale_freeActionQuotientChart :
     IsEtaleOver B S hS (actionQuotientSpace G B S hS V a ha)
-      (freeActionQuotientChart G B S hS V a ha).1 :=
-  (freeActionQuotientChart G B S hS V a ha).2
+      (freeActionQuotientChart G B S hS V a ha).obj :=
+  (freeActionQuotientChart G B S hS V a ha).property
 
 variable (A : SpacesEtale B S hS (actionQuotientSpace G B S hS V a ha))
 
 /-- The fibre product `A ×_{V/G} h_V` of an object of the spaces-étale site of the quotient
 with the chart. -/
 def freeActionChartBaseChange : AlgebraicSpaces B S hS :=
-  AlgebraicSpaces.fiberProduct B S hS (freeActionQuotientChart G B S hS V a ha).1.hom A.1.hom
+  AlgebraicSpaces.fiberProduct B S hS (freeActionQuotientChart G B S hS V a ha).obj.hom A.obj.hom
 
 /-- The projection of `A ×_{V/G} h_V` to the chart. -/
 def freeActionChartBaseChangeFst :
     freeActionChartBaseChange G B S hS V a ha A ⟶
-      (freeActionQuotientChart G B S hS V a ha).1.left :=
+      (freeActionQuotientChart G B S hS V a ha).obj.left :=
   ObjectProperty.homMk
-    (Limits.pullback.fst (freeActionQuotientChart G B S hS V a ha).1.hom.hom A.1.hom.hom)
+    (Limits.pullback.fst (freeActionQuotientChart G B S hS V a ha).obj.hom.hom A.obj.hom.hom)
 
 /-- The projection of `A ×_{V/G} h_V` to `A`. -/
-def freeActionChartBaseChangeSnd : freeActionChartBaseChange G B S hS V a ha A ⟶ A.1.left :=
+def freeActionChartBaseChangeSnd : freeActionChartBaseChange G B S hS V a ha A ⟶ A.obj.left :=
   ObjectProperty.homMk
-    (Limits.pullback.snd (freeActionQuotientChart G B S hS V a ha).1.hom.hom A.1.hom.hom)
+    (Limits.pullback.snd (freeActionQuotientChart G B S hS V a ha).obj.hom.hom A.obj.hom.hom)
 
 /-- `A ×_{V/G} h_V` is the fibre product of `A` and the chart over the quotient. -/
 theorem isPullback_freeActionChartBaseChange :
     IsPullback (freeActionChartBaseChangeFst G B S hS V a ha A)
       (freeActionChartBaseChangeSnd G B S hS V a ha A)
-      (freeActionQuotientChart G B S hS V a ha).1.hom A.1.hom :=
+      (freeActionQuotientChart G B S hS V a ha).obj.hom A.obj.hom :=
   AlgebraicSpaces.isPullback_fiberProduct B S hS _ _
 
 /-- The base change of the chart along an object of the spaces-étale site of the quotient, as
@@ -184,11 +184,11 @@ an object of that site: a fibre product of algebraic spaces, étale over the quo
 the chart is. -/
 def freeActionQuotientChartPullback :
     SpacesEtale B S hS (actionQuotientSpace G B S hS V a ha) :=
-  ⟨Over.mk (freeActionChartBaseChangeSnd G B S hS V a ha A ≫ A.1.hom), by
-    refine isEtale_comp B S hS ?_ A.2
+  ⟨Over.mk (freeActionChartBaseChangeSnd G B S hS V a ha A ≫ A.obj.hom), by
+    refine isEtale_comp B S hS ?_ A.property
     exact isEtale_of_isPullback B S hS _ _ _ _
       (isPullback_freeActionChartBaseChange G B S hS V a ha A)
-      (freeActionQuotientChart G B S hS V a ha).2⟩
+      (freeActionQuotientChart G B S hS V a ha).property⟩
 
 /-- **The chart covers every object of the spaces-étale site of the quotient**: this is the
 first of the three conditions of `CategoryTheory.IsTorsorObject` for the chart, over the
@@ -205,7 +205,7 @@ theorem splittingSieve_mem_freeActionQuotientChart :
   rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
   intro x
   obtain ⟨y, hy⟩ := surjective_pointsMap_freeActionQuotientMap G B S hS V a ha
-    (pointsMap B S hS A.1.left.1 A.1.hom.hom x)
+    (pointsMap B S hS A.obj.left.obj A.obj.hom.hom x)
   obtain ⟨w, -, hw⟩ :=
     exists_point_of_isPullback B S hS
       (isPullback_freeActionChartBaseChange G B S hS V a ha A) y x hy

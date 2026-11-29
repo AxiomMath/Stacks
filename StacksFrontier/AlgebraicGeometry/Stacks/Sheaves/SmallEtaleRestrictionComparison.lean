@@ -183,7 +183,7 @@ noncomputable def restrictToSmallEtaleInverseImageIso {𝒳 : Type v} [Category.
   letI : Q.IsEquivalence := isEquivalence_overPost B S hS (G ⋙ p) hGp y
   let α : P.inv ≅ Q.inv ⋙ H := Functor.invIsoInvCompOfEq P H Q rfl
   let β := (hG.inverseImageCompSheafToPresheafIso J (Type t)).app F
-  let ι := smallEtaleInclusion B E h (p.obj (G.obj y)).left.1
+  let ι := smallEtaleInclusion B E h (p.obj (G.obj y)).left.obj
     (contains_base B E h S hS p (G.obj y))
   refine NatIso.ofComponents (fun Wop ↦ ?_) ?_
   · let W := Wop.unop
@@ -277,12 +277,12 @@ canonical comparison of their bases. -/
 theorem existsUnique_inverseImageComparisonLift {𝒳 : Type v} [Category.{w} 𝒳]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
     {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids) (y : 𝒴)
-    (W : SmallEtale E (p.obj (G.obj y)).left.1 (contains_base B E h S hS p (G.obj y))) :
+    (W : SmallEtale E (p.obj (G.obj y)).left.obj (contains_base B E h S hS p (G.obj y))) :
     let P := Over.post (X := G.obj y) (p ⋙ Over.forget (B.obj hS))
     let Q := Over.post (X := y) ((G ⋙ p) ⋙ Over.forget (B.obj hS))
     letI : P.IsEquivalence := isEquivalence_overPost B S hS p hp (G.obj y)
     letI : Q.IsEquivalence := isEquivalence_overPost B S hS (G ⋙ p) hGp y
-    let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.1
+    let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.obj
       (contains_base B E h S hS p (G.obj y))).obj W
     let a := P.inv.obj V
     let b := Q.inv.obj V
@@ -297,7 +297,7 @@ theorem existsUnique_inverseImageComparisonLift {𝒳 : Type v} [Category.{w} �
   let H : Over y ⥤ Over (G.obj y) := Over.post (X := y) G
   have hHPQ : H ⋙ P = Q := by rfl
   cases hHPQ
-  let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.1
+  let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.obj
     (contains_base B E h S hS p (G.obj y))).obj W
   let : P.IsEquivalence := isEquivalence_overPost B S hS p hp (G.obj y)
   let : Q.IsEquivalence := isEquivalence_overPost B S hS (G ⋙ p) hGp y
@@ -340,7 +340,7 @@ theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} �
     {𝒴 : Type v'} [Category.{w'} 𝒴] (G : 𝒴 ⥤ 𝒳) (hGp : (G ⋙ p).IsFiberedInGroupoids)
     (hG : (G ⋙ p).IsFibredOneMorphism p G) (y : 𝒴)
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type t))
-    (W : SmallEtale E (p.obj (G.obj y)).left.1 (contains_base B E h S hS p (G.obj y))) :
+    (W : SmallEtale E (p.obj (G.obj y)).left.obj (contains_base B E h S hS p (G.obj y))) :
     letI : (G ⋙ p).IsFibered := hGp.isFibered
     letI : p.IsFibered := hp.isFibered
     letI := (hG.isContinuous_and_isCocontinuous_inheritedTopology
@@ -349,7 +349,7 @@ theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} �
     let Q := Over.post (X := y) ((G ⋙ p) ⋙ Over.forget (B.obj hS))
     letI : P.IsEquivalence := isEquivalence_overPost B S hS p hp (G.obj y)
     letI : Q.IsEquivalence := isEquivalence_overPost B S hS (G ⋙ p) hGp y
-    let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.1
+    let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.obj
       (contains_base B E h S hS p (G.obj y))).obj W
     let a := P.inv.obj V
     let b := Q.inv.obj V
@@ -367,7 +367,7 @@ theorem restrictToSmallEtaleInverseImageIso_app {𝒳 : Type v} [Category.{w} �
   have hHPQ : H ⋙ P = Q := by rfl
   let : P.IsEquivalence := isEquivalence_overPost B S hS p hp (G.obj y)
   let : Q.IsEquivalence := isEquivalence_overPost B S hS (G ⋙ p) hGp y
-  let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.1
+  let V := (smallEtaleInclusion B E h (p.obj (G.obj y)).left.obj
     (contains_base B E h S hS p (G.obj y))).obj W
   let a := P.inv.obj V
   let b := Q.inv.obj V
@@ -425,7 +425,7 @@ noncomputable def restrictToSmallEtaleSheafInverseImageIso {𝒳 : Type v} [Cate
   letI := (hG.isContinuous_and_isCocontinuous_inheritedTopology
     ((etaleTopology B).over (B.obj hS))).1
   (fullyFaithfulSheafToPresheaf
-    (SmallEtale.topology E (p.obj (G.obj y)).left.1
+    (SmallEtale.topology E (p.obj (G.obj y)).left.obj
       (contains_base B E h S hS p (G.obj y))) (Type (max (u + 1) t))).preimageIso
     (restrictToSmallEtaleInverseImageIso B E h S hS p hp G hGp hG y F)
 
@@ -503,8 +503,8 @@ theorem restrictionPushforwardComparison_comp_inverseImageIso {𝒳 : Type v} [C
   let F' := (G.sheafPushforwardContinuous (Type t)
     (associatedTopology B S hS (G ⋙ p) (etaleTopology B))
     (associatedTopology B S hS p (etaleTopology B))).obj F
-  let Uy := (p.obj (G.obj y)).left.1
-  let Uy' := (p.obj (G.obj y')).left.1
+  let Uy := (p.obj (G.obj y)).left.obj
+  let Uy' := (p.obj (G.obj y')).left.obj
   let hy : E.Contains Uy := contains_base B E h S hS p (G.obj y)
   let hy' : E.Contains Uy' := contains_base B E h S hS p (G.obj y')
   let b := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p (G.map ψ))
@@ -770,17 +770,17 @@ theorem restrictionInverseImageComparison_comp_inverseImageIso {𝒳 : Type v} [
       (associatedTopology B S hS p (etaleTopology B))).obj F
     let a := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS (G ⋙ p) ψ)
     letI : a.IsContinuous
-        (SmallEtale.topology E (p.obj (G.obj y)).left.1
+        (SmallEtale.topology E (p.obj (G.obj y)).left.obj
           (contains_base B E h S hS p (G.obj y)))
-        (SmallEtale.topology E (p.obj (G.obj y')).left.1
+        (SmallEtale.topology E (p.obj (G.obj y')).left.obj
           (contains_base B E h S hS p (G.obj y'))) :=
       smallEtaleBaseChange_isContinuous E (smallEtaleBaseMorphism B E h S hS (G ⋙ p) ψ)
     let iy := restrictToSmallEtaleSheafInverseImageIso B E h S hS p hp G hGp hG y F
     let iy' := restrictToSmallEtaleSheafInverseImageIso B E h S hS p hp G hGp hG y' F
     (a.sheafPullback (Type (max (u + 1) t))
-          (SmallEtale.topology E (p.obj (G.obj y)).left.1
+          (SmallEtale.topology E (p.obj (G.obj y)).left.obj
             (contains_base B E h S hS p (G.obj y)))
-          (SmallEtale.topology E (p.obj (G.obj y')).left.1
+          (SmallEtale.topology E (p.obj (G.obj y')).left.obj
             (contains_base B E h S hS p (G.obj y')))).map iy.hom ≫
         restrictionInverseImageComparison B E h S hS p hp (G.map ψ) F =
       restrictionInverseImageComparison B E h S hS (G ⋙ p) hGp ψ F' ≫ iy'.hom := by
@@ -791,8 +791,8 @@ theorem restrictionInverseImageComparison_comp_inverseImageIso {𝒳 : Type v} [
   let F' := (G.sheafPushforwardContinuous (Type (max (u + 1) t))
     (associatedTopology B S hS (G ⋙ p) (etaleTopology B))
     (associatedTopology B S hS p (etaleTopology B))).obj F
-  let Uy := (p.obj (G.obj y)).left.1
-  let Uy' := (p.obj (G.obj y')).left.1
+  let Uy := (p.obj (G.obj y)).left.obj
+  let Uy' := (p.obj (G.obj y')).left.obj
   let hy : E.Contains Uy := contains_base B E h S hS p (G.obj y)
   let hy' : E.Contains Uy' := contains_base B E h S hS p (G.obj y')
   let Jy := SmallEtale.topology E Uy hy

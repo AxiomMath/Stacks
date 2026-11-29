@@ -102,7 +102,7 @@ def resPreimage (φ : Γ' →ₜ* Γ) (hφ : Function.Surjective φ)
   ObjectProperty.homMk ((Stacks.GroupCohomology.homEquiv R Γ _ _).symm
     ⟨f.hom.hom.hom.hom.hom, fun g x ↦ by
       obtain ⟨g', rfl⟩ := hφ g
-      exact (Stacks.GroupCohomology.homEquiv R Γ' _ _ f.hom).2 g' x⟩)
+      exact (Stacks.GroupCohomology.homEquiv R Γ' _ _ f.hom).property g' x⟩)
 
 /-- Restriction of `resPreimage f` is `f`. -/
 theorem res_map_resPreimage (φ : Γ' →ₜ* Γ) (hφ : Function.Surjective φ)

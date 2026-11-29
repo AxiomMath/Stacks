@@ -124,7 +124,7 @@ theorem retraction_rename (F : Finset σ) (x : MvPolynomial F N) :
     retraction N F (rename Subtype.val x) = x := by
   have : (retraction N F).comp (rename Subtype.val) = AlgHom.id N (MvPolynomial F N) := by
     refine MvPolynomial.algHom_ext fun t => ?_
-    rw [AlgHom.comp_apply, rename_X, retraction, aeval_X, dite_eq_left t.2, AlgHom.id_apply]
+    rw [AlgHom.comp_apply, rename_X, retraction, aeval_X, dite_eq_left t.property, AlgHom.id_apply]
   exact AlgHom.congr_fun this x
 
 /-- **The pull-back of forms from a stage is injective**: `Ω^p_{B_F} → Ω^p_B` is split by the
@@ -143,7 +143,7 @@ theorem formsMap_injective (F : Finset σ) (p : ℕ) :
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 /-- The inclusion of variables `F → F'` for `F ⊆ F'`. -/
-def inclusion {F F' : Finset σ} (h : F ⊆ F') : F → F' := fun x => ⟨x.1, h x.2⟩
+def inclusion {F F' : Finset σ} (h : F ⊆ F') : F → F' := fun x => ⟨x.val, h x.property⟩
 
 /-- The renaming of variables `N[x_s, s ∈ F] → N[x_s, s ∈ F']` for `F ⊆ F'`, as an algebra
 structure: the transition map of the stages. -/

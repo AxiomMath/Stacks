@@ -60,9 +60,6 @@ by categories `J : Type u` with morphisms in `u`, the colimits `LQCoh^fbc(ğ’ª_ğ
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack

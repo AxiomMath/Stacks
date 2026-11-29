@@ -132,7 +132,7 @@ def isolatedPointsEnum : Fin (Nat.card (isolatedPoints X)) ≃ isolatedPoints X 
 and each isolated point. -/
 def cohDecompositionOpen : Option (Fin (Nat.card (isolatedPoints X))) → X.Opens
   | none => ⟨(isolatedPoints X)ᶜ, isClosed_isolatedPoints.isOpen_compl⟩
-  | some j => ⟨{(isolatedPointsEnum X j : X)}, (isolatedPointsEnum X j).2.isOpen⟩
+  | some j => ⟨{(isolatedPointsEnum X j : X)}, (isolatedPointsEnum X j).property.isOpen⟩
 
 variable {X}
 
@@ -157,8 +157,8 @@ lemma eq_of_mem_cohDecompositionOpen {y : X} {i k : Option (Fin (Nat.card (isola
   rcases i with _ | i <;> rcases k with _ | k <;>
     simp only [mem_cohDecompositionOpen_none, mem_cohDecompositionOpen_some] at hi hk
   · rfl
-  · exact (hi (hk ▸ (isolatedPointsEnum X k).2)).elim
-  · exact (hk (hi ▸ (isolatedPointsEnum X i).2)).elim
+  · exact (hi (hk ▸ (isolatedPointsEnum X k).property)).elim
+  · exact (hk (hi ▸ (isolatedPointsEnum X i).property)).elim
   · exact congrArg some ((isolatedPointsEnum X).injective (Subtype.ext (hi.symm.trans hk)))
 
 omit [IsNoetherian X] in

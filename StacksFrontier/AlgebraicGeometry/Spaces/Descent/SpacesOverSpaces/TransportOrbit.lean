@@ -159,7 +159,7 @@ points of `A i` lying over it. -/
 public def orbitEquivFiber (t : FamilyTransport A B p) {Z : C} {i : I} (y : Z ⟶ B i) :
     _root_.Quotient (t.orbitSetoid Z) ≃ {x : Z ⟶ A i // x ≫ p i = y} where
   toFun q := ⟨t.orbitProjection y q, t.orbitProjection_comp y q⟩
-  invFun x := _root_.Quotient.mk _ ⟨i, x.1⟩
+  invFun x := _root_.Quotient.mk _ ⟨i, x.val⟩
   left_inv q := t.mk_orbitProjection y q
   right_inv x := by
     obtain ⟨x, hx⟩ := x

@@ -1,7 +1,7 @@
 module
 
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import StacksFrontier.AlgebraicGeometry.MeromorphicGenericPointDecomposition.DiscreteFibre
-public import StacksFrontier.AlgebraicGeometry.Scheme.IsPullbackPoint
 public import StacksFrontier.AlgebraicGeometry.Spaces.CodimensionZeroSchematicLocus
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresented
 public import StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleBaseChange
@@ -213,11 +213,11 @@ theorem ringKrullDim_stalk_specStalkChart (hX : IsAlgebraicSpace B S hS X)
     (BigFppfOver.toScheme B S hS)
   have : Q.IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS @AlgebraicGeometry.Etale.{u}
-  have hg : Q (yoneda.preimage W.1.hom) :=
-    (MorphismProperty.relative_map_iff (F := yoneda) (P := Q)).mp (by simpa using W.2)
-  let : Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.1.hom)) := hg
+  have hg : Q (yoneda.preimage W.obj.hom) :=
+    (MorphismProperty.relative_map_iff (F := yoneda) (P := Q)).mp (by simpa using W.property)
+  let : Etale ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.obj.hom)) := hg
   refine (ringKrullDim_stalk_eq_of_etale
-    ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.1.hom)) z).trans ?_
+    ((BigFppfOver.toScheme B S hS).map (yoneda.preimage W.obj.hom)) z).trans ?_
   refine (ringKrullDim_stalk_eq_zero_iff_mem_genericPoints _ _).mpr ?_
   refine (mem_genericPoints_iff_isMax _ _).mpr fun y _ => ?_
   exact le_of_eq (Subsingleton.elim _ _)

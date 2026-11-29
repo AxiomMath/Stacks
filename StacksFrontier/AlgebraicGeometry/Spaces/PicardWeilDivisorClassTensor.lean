@@ -130,15 +130,15 @@ private theorem orderOfVanishingSection_canonicalLocalRatio_eq_add_aux
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X hX N t)
     (hp : IsRegularMeromorphicSection.{u, u} B S hS X hX
       (picardTensorModule B S hS hX L N) p)
-    (w : (structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1).obj
+    (w : (structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
       (op (Z.genericStalkChart B S hS hX hdec)))
     (hw : IsUnit w)
     (hcoeff : Z.genericStalkCoefficient B S hS hX hdec (picardTensorModule B S hS hX L N)
           (isInvertibleModule_picardTensorModule B S hS hX L N hL hNinv) p =
-        algebraMap ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1).obj
+        algebraMap ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
             (op (Z.genericStalkChart B S hS hX hdec)))
-          ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1
-            (Z.genericStalkSpace B S hS hX hdec).2).obj.obj
+          ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj
+            (Z.genericStalkSpace B S hS hX hdec).property).obj.obj
               (op (Z.genericStalkChart B S hS hX hdec))) w *
           (Z.genericStalkCoefficient B S hS hX hdec L hL s *
             Z.genericStalkCoefficient B S hS hX hdec N hNinv t)) :
@@ -211,15 +211,15 @@ theorem orderOfVanishingSection_canonicalLocalRatio_mul_of_genericStalkCoefficie
     (p : MeromorphicSection.{u, u} B S hS X hX (picardTensorModule B S hS hX L N))
     (hp : IsRegularMeromorphicSection.{u, u} B S hS X hX
       (picardTensorModule B S hS hX L N) p)
-    (w : (structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1).obj
+    (w : (structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
       (op (Z.genericStalkChart B S hS hX hdec)))
     (hw : IsUnit w)
     (hcoeff : Z.genericStalkCoefficient B S hS hX hdec (picardTensorModule B S hS hX L N)
           (isInvertibleModule_picardTensorModule B S hS hX L N hL hNinv) p =
-        algebraMap ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1).obj
+        algebraMap ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
             (op (Z.genericStalkChart B S hS hX hdec)))
-          ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1
-            (Z.genericStalkSpace B S hS hX hdec).2).obj.obj
+          ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj
+            (Z.genericStalkSpace B S hS hX hdec).property).obj.obj
               (op (Z.genericStalkChart B S hS hX hdec))) w *
           (Z.genericStalkCoefficient B S hS hX hdec L hL
               (regularMeromorphicSection B S hS hX hInt hNoeth L hL) *
@@ -276,16 +276,16 @@ def HasCanonicalTensorProductSection : Prop :=
       IsRegularMeromorphicSection.{u, u} B S hS X hX
           (picardTensorModule B S hS hX P Q) p ∧
         ∀ W : PrimeDivisor B S hS X,
-          ∃ w : (structurePresheaf B S hS (W.genericStalkSpace B S hS hX hdec).1).obj
+          ∃ w : (structurePresheaf B S hS (W.genericStalkSpace B S hS hX hdec).obj).obj
             (op (W.genericStalkChart B S hS hX hdec)),
             IsUnit w ∧
               W.genericStalkCoefficient B S hS hX hdec (picardTensorModule B S hS hX P Q)
                   (isInvertibleModule_picardTensorModule B S hS hX P Q hP hQ) p =
                 algebraMap ((structurePresheaf B S hS
-                      (W.genericStalkSpace B S hS hX hdec).1).obj
+                      (W.genericStalkSpace B S hS hX hdec).obj).obj
                     (op (W.genericStalkChart B S hS hX hdec)))
-                  ((meromorphicFunctionSheaf B S hS (W.genericStalkSpace B S hS hX hdec).1
-                    (W.genericStalkSpace B S hS hX hdec).2).obj.obj
+                  ((meromorphicFunctionSheaf B S hS (W.genericStalkSpace B S hS hX hdec).obj
+                    (W.genericStalkSpace B S hS hX hdec).property).obj.obj
                       (op (W.genericStalkChart B S hS hX hdec))) w *
                   (W.genericStalkCoefficient B S hS hX hdec P hP
                       (regularMeromorphicSection B S hS hX hInt hNoeth P hP) *
@@ -314,16 +314,16 @@ theorem
       IsRegularMeromorphicSection.{u, u} B S hS X hX
           (picardTensorModule B S hS hX L N) p ∧
         ∀ W : PrimeDivisor B S hS X,
-          ∃ w : (structurePresheaf B S hS (W.genericStalkSpace B S hS hX hdec).1).obj
+          ∃ w : (structurePresheaf B S hS (W.genericStalkSpace B S hS hX hdec).obj).obj
             (op (W.genericStalkChart B S hS hX hdec)),
             IsUnit w ∧
               W.genericStalkCoefficient B S hS hX hdec (picardTensorModule B S hS hX L N)
                   (isInvertibleModule_picardTensorModule B S hS hX L N hL hNinv) p =
                 algebraMap ((structurePresheaf B S hS
-                      (W.genericStalkSpace B S hS hX hdec).1).obj
+                      (W.genericStalkSpace B S hS hX hdec).obj).obj
                     (op (W.genericStalkChart B S hS hX hdec)))
-                  ((meromorphicFunctionSheaf B S hS (W.genericStalkSpace B S hS hX hdec).1
-                    (W.genericStalkSpace B S hS hX hdec).2).obj.obj
+                  ((meromorphicFunctionSheaf B S hS (W.genericStalkSpace B S hS hX hdec).obj
+                    (W.genericStalkSpace B S hS hX hdec).property).obj.obj
                       (op (W.genericStalkChart B S hS hX hdec))) w *
                   (W.genericStalkCoefficient B S hS hX hdec L hL
                       (regularMeromorphicSection B S hS hX hInt hNoeth L hL) *
@@ -488,15 +488,15 @@ theorem orderOfVanishingSection_canonicalLocalRatio_eq_add_of_genericStalkCoeffi
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X hX N t)
     (hp : IsRegularMeromorphicSection.{u, u} B S hS X hX
       (picardTensorModule B S hS hX L N) p)
-    (w : (structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1).obj
+    (w : (structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
       (op (Z.genericStalkChart B S hS hX hdec)))
     (hw : IsUnit w)
     (hcoeff : Z.genericStalkCoefficient B S hS hX hdec (picardTensorModule B S hS hX L N)
           (isInvertibleModule_picardTensorModule B S hS hX L N hL hNinv) p =
-        algebraMap ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1).obj
+        algebraMap ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj
             (op (Z.genericStalkChart B S hS hX hdec)))
-          ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).1
-            (Z.genericStalkSpace B S hS hX hdec).2).obj.obj
+          ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj
+            (Z.genericStalkSpace B S hS hX hdec).property).obj.obj
               (op (Z.genericStalkChart B S hS hX hdec))) w *
           (Z.genericStalkCoefficient B S hS hX hdec L hL s *
             Z.genericStalkCoefficient B S hS hX hdec N hNinv t)) :
@@ -638,16 +638,16 @@ theorem exists_divisorOfSection_canonicalLocalRatioFamily_picardTensorModule_eq_
       (_ : IsRegularMeromorphicSection.{u, u} B S hS X hX
         (picardTensorModule B S hS hX L N) st),
       (∀ W : PrimeDivisor B S hS X,
-          ∃ w : (structurePresheaf B S hS (W.genericStalkSpace B S hS hX hdec).1).obj
+          ∃ w : (structurePresheaf B S hS (W.genericStalkSpace B S hS hX hdec).obj).obj
             (op (W.genericStalkChart B S hS hX hdec)),
             IsUnit w ∧
               W.genericStalkCoefficient B S hS hX hdec (picardTensorModule B S hS hX L N)
                   (isInvertibleModule_picardTensorModule B S hS hX L N hL hNinv) st =
                 algebraMap ((structurePresheaf B S hS
-                      (W.genericStalkSpace B S hS hX hdec).1).obj
+                      (W.genericStalkSpace B S hS hX hdec).obj).obj
                     (op (W.genericStalkChart B S hS hX hdec)))
-                  ((meromorphicFunctionSheaf B S hS (W.genericStalkSpace B S hS hX hdec).1
-                    (W.genericStalkSpace B S hS hX hdec).2).obj.obj
+                  ((meromorphicFunctionSheaf B S hS (W.genericStalkSpace B S hS hX hdec).obj
+                    (W.genericStalkSpace B S hS hX hdec).property).obj.obj
                       (op (W.genericStalkChart B S hS hX hdec))) w *
                   (W.genericStalkCoefficient B S hS hX hdec L hL s *
                     W.genericStalkCoefficient B S hS hX hdec N hNinv t)) ∧

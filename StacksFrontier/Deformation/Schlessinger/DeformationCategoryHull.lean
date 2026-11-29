@@ -67,7 +67,7 @@ public theorem isThin_fiber_of_infinitesimalAutomorphisms_eq_bot (hD : IsDeforma
     {Aε : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     {x₀ : p.Fiber (residueFieldObject.{u, v, w} Λ k)} {xε : p.Fiber Aε}
     (g : residueFieldObject.{u, v, w} Λ k ⟶ Aε) (e : Aε ⟶ residueFieldObject.{u, v, w} Λ k)
-    (hpair : IsCanonicalDualNumberPair g e) (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i)
+    (hpair : IsCanonicalDualNumberPair g e) (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i)
     (htriv : infinitesimalAutomorphisms hD.predeformation.cofibered g e hpair i hi = ⊥)
     (A : ArtinianLocalAlgCat.{u, max v w, w} Λ k) : Quiver.IsThin (p.Fiber A) := by
   have hp := hD.predeformation.cofibered
@@ -77,28 +77,29 @@ public theorem isThin_fiber_of_infinitesimalAutomorphisms_eq_bot (hD : IsDeforma
     intro x a
     let r : A ⟶ residueFieldObject.{u, v, w} Λ k :=
       (ArtinianLocalAlgCat.isTerminal_of_maximalIdeal_eq_bot _ hmax).from A
-    obtain ⟨y, ι, hι⟩ := exists_pushforward hp r x.1 x.2
+    obtain ⟨y, ι, hι⟩ := exists_pushforward hp r x.val x.property
     have hy : p.obj y = residueFieldObject.{u, v, w} Λ k := IsHomLift.codomain_eq p r ι
     obtain ⟨-, hu⟩ := (CategoryTheory.equiv_punit_iff_unique _).mp hD.predeformation.specialFiber
     let m : Functor.Fiber.mk (p := p) hy ⟶ x₀ := (hu (Functor.Fiber.mk hy) x₀).some.default
-    let m₁ : y ⟶ x₀.1 := m.1
-    let f : x.1 ⟶ x₀.1 := ι ≫ m₁
+    let m₁ : y ⟶ x₀.val := m.val
+    let f : x.val ⟶ x₀.val := ι ≫ m₁
     have hf : p.IsHomLift r f := by
-      have : p.IsHomLift (𝟙 (residueFieldObject.{u, v, w} Λ k)) m₁ := m.2
+      have : p.IsHomLift (𝟙 (residueFieldObject.{u, v, w} Λ k)) m₁ := m.property
       have : p.IsHomLift r ι := hι
       exact IsHomLift.comp_lift_id_right' (p := p) r ι (residueFieldObject.{u, v, w} Λ k) m₁
     have hbot := relativeInfinitesimalAutomorphisms_eq_bot hD.satisfiesRS (x' := x) (x := x₀)
       (x₀ := x₀) (xε := xε) r f hf
-      (ArtinianLocalAlgCat.hom_surjective _ _ hmax r) (𝟙 _) (𝟙 x₀.1) (IsHomLift.id x₀.2)
+      (ArtinianLocalAlgCat.hom_surjective _ _ hmax r) (𝟙 _) (𝟙 x₀.val) (IsHomLift.id x₀.property)
       g e hpair i hi htriv
     have : IsIso a := (fiber_isGroupoid p hp A).all_isIso a
-    have hcomm : a.1 ≫ f = f := by
-      have ha : p.map a.1 = 𝟙 (p.obj x.1) := map_eq_id_of_isHomLift_id a.1 a.2
-      obtain ⟨χ, ⟨hχmap, hχfac⟩, -⟩ := exists_unique_cofibered_factor hp f (a.1 ≫ f)
-        (𝟙 (p.obj x₀.1)) (by rw [Category.comp_id, Functor.map_comp p a.1 f, ha, Category.id_comp])
+    have hcomm : a.val ≫ f = f := by
+      have ha : p.map a.val = 𝟙 (p.obj x.val) := map_eq_id_of_isHomLift_id a.val a.property
+      obtain ⟨χ, ⟨hχmap, hχfac⟩, -⟩ := exists_unique_cofibered_factor hp f (a.val ≫ f)
+        (𝟙 (p.obj
+            x₀.val)) (by rw [Category.comp_id, Functor.map_comp p a.val f, ha, Category.id_comp])
       have hχlift : p.IsHomLift (𝟙 (residueFieldObject.{u, v, w} Λ k)) χ :=
-        IsHomLift.of_fac p _ χ x₀.2 x₀.2 (by rw [hχmap]; simp)
-      have hχid : χ = 𝟙 x₀.1 := congrArg Subtype.val
+        IsHomLift.of_fac p _ χ x₀.property x₀.property (by rw [hχmap]; simp)
+      have hχid : χ = 𝟙 x₀.val := congrArg Subtype.val
         ((isThin_specialFiber hD.predeformation x₀ x₀).elim (⟨χ, hχlift⟩ : x₀ ⟶ x₀) (𝟙 x₀))
       rw [← hχfac, hχid, Category.comp_id]
     let α : Aut x := .of (asIso a)
@@ -119,7 +120,7 @@ public theorem isDeformationFunctor_isomorphismClasses_of_infinitesimalAutomorph
     {Aε : ArtinianLocalAlgCat.{u, max v w, w} Λ k}
     {x₀ : p.Fiber (residueFieldObject.{u, v, w} Λ k)} {xε : p.Fiber Aε}
     (g : residueFieldObject.{u, v, w} Λ k ⟶ Aε) (e : Aε ⟶ residueFieldObject.{u, v, w} Λ k)
-    (hpair : IsCanonicalDualNumberPair g e) (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i)
+    (hpair : IsCanonicalDualNumberPair g e) (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i)
     (htriv : infinitesimalAutomorphisms hD.predeformation.cofibered g e hpair i hi = ⊥) :
     IsDeformationFunctor
       (isomorphismClasses (BasedCategory.ofFunctor p) hD.predeformation.cofibered) := by
@@ -131,7 +132,7 @@ public theorem isDeformationFunctor_isomorphismClasses_of_infinitesimalAutomorph
   have ha : a.hom = 𝟙 x :=
     ((isThin_fiber_of_infinitesimalAutomorphisms_eq_bot hD g e hpair i hi htriv A) x x).elim _ _
   rw [Iso.refl_hom, ha]
-  change 𝟙 x'.1 ≫ φ = φ ≫ 𝟙 x.1
+  change 𝟙 x'.val ≫ φ = φ ≫ 𝟙 x.val
   simp
 
 end Thin
@@ -190,7 +191,7 @@ public theorem isProrepresentableULift_isomorphismClasses_of_infinitesimalAutomo
     {Aε : ArtinianLocalAlgCat.{u, w, w} Λ k}
     {x₀ : 𝓕.p.Fiber (residueFieldObject.{u, w, w} Λ k)} {xε : 𝓕.p.Fiber Aε}
     (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε) (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
-    (hpair : IsCanonicalDualNumberPair g e) (i : x₀.1 ⟶ xε.1) (hi : 𝓕.p.IsHomLift g i)
+    (hpair : IsCanonicalDualNumberPair g e) (i : x₀.val ⟶ xε.val) (hi : 𝓕.p.IsHomLift g i)
     (htriv : infinitesimalAutomorphisms hD.predeformation.cofibered g e hpair i hi = ⊥) :
     IsProrepresentableULift (isomorphismClasses 𝓕 hD.predeformation.cofibered) := by
   let : IsNoetherianRing Λ := hΛ.isNoetherianRing

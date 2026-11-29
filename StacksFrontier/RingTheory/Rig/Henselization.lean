@@ -245,7 +245,8 @@ private theorem exists_localization_quotient_iso
     rw [hh, e.apply_symm_apply]
   have hσh : σ h = 1 := by rw [← he h, hem]
   have hk0h : IsUnit (k0.toRingHom h) := by
-    refine Ideal.isUnit_of_sub_one_mem_jacobson_bot (k0 h) (hhens.le_jacobson ?_)
+    refine Ideal.isUnit_of_sub_one_mem_jacobson (k0 h)
+      (Ideal.jacobson_bot.le (hhens.le_jacobson ?_))
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, ← hσ h, hσh, map_one, sub_self]
   let k : Localization.Away h →ₐ[C] H := IsLocalization.Away.liftAlgHom h (f := k0) hk0h
   refine ⟨h, k, quotientMap_away_bijective_of_section J σ hσh

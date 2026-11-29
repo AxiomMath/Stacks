@@ -108,7 +108,7 @@ library, and the statement without them is
 `AlgebraicGeometry.Space.isBlowupAlong_sumClosedSubspaces_of_isEffectiveCartierDivisor`; the
 form with hypotheses is kept because it needs fewer imports. -/
 theorem isBlowupAlong_sumClosedSubspaces {𝔅 B' : AlgebraicSpaces B S hS}
-    (Z D : ClosedSubspaces B S hS 𝔅.1)
+    (Z D : ClosedSubspaces B S hS 𝔅.obj)
     (_hD : IsEffectiveCartierDivisor B S hS 𝔅 D)
     {b : B' ⟶ 𝔅} (hb : IsBlowupAlong B S hS Z b)
     (h0809 : IsPullbackDefined B S hS b D)
@@ -127,7 +127,7 @@ Blowups in a fixed centre are isomorphic over the base,
 `AlgebraicGeometry.Space.IsBlowupAlong.exists_iso`, so this follows from
 `AlgebraicGeometry.Space.isBlowupAlong_sumClosedSubspaces`. -/
 theorem exists_iso_blowup_sumClosedSubspaces {𝔅 B' : AlgebraicSpaces B S hS}
-    (Z D : ClosedSubspaces B S hS 𝔅.1)
+    (Z D : ClosedSubspaces B S hS 𝔅.obj)
     (hD : IsEffectiveCartierDivisor B S hS 𝔅 D)
     {b : B' ⟶ 𝔅} (hb : IsBlowupAlong B S hS Z b)
     (h0809 : IsPullbackDefined B S hS b D)

@@ -148,7 +148,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 
 /-- `Hʲ(Lf^*g)` is invertible if and only if `f^*Hʲ(g)` is. -/
 private theorem isIso_homologyFunctor_map_derivedPullback_map_iff
-    {X Y : RingedTopos.{u, u, u}}
+    {X Y : RingedSite.{u, u, u}}
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (f : RingedToposSiteHom X Y)
@@ -174,7 +174,7 @@ therefore stated for a morphism of ringed topoi, so that either may feed it. -/
 
 section Truncation
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -397,21 +397,21 @@ variable {X Y : RingedSite.{u, u, u}}
     (fun N ↦ hA N.obj N.property)).IsEquivalence)
   (B : Set X.C)
   (basisCover : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{u} U,
-    𝒰.sieve₀ ∈ X.J U ∧ ∀ i, B (𝒰.X i))
-  (degreeBound : ∀ V : X.C, B V → ℤ)
-  (coverings : ∀ V : X.C, B V → Stacks.Cohomology.CofinalCoveringSystem X.J V)
-  (vanishing : ∀ (V : X.C) (hV : B V) (𝒰 : PreZeroHypercover.{u} V),
-    (coverings V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
+    𝒰.sieve₀ ∈ X.J U ∧ ∀ i, 𝒰.X i ∈ B)
+  (degreeBound : ∀ V : X.C, V ∈ B → ℤ)
+  (coverings : ∀ V : X.C, V ∈ B → Stacks.Cohomology.CofinalCoveringSystem X.J V)
+  (vanishing : ∀ (V : X.C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{u} V),
+    𝒰 ∈ (coverings V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
       ∀ F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), A F →
         IsZero (Stacks.Cohomology.moduleCohomology (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             (𝒰.X i) p F))
   (B' : Set Y.C)
   (basisCover' : ∀ U : Y.C, ∃ 𝒰 : PreZeroHypercover.{u} U,
-    𝒰.sieve₀ ∈ Y.J U ∧ ∀ i, B' (𝒰.X i))
-  (degreeBound' : ∀ V : Y.C, B' V → ℤ)
-  (coverings' : ∀ V : Y.C, B' V → Stacks.Cohomology.CofinalCoveringSystem Y.J V)
-  (vanishing' : ∀ (V : Y.C) (hV : B' V) (𝒰 : PreZeroHypercover.{u} V),
-    (coverings' V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
+    𝒰.sieve₀ ∈ Y.J U ∧ ∀ i, 𝒰.X i ∈ B')
+  (degreeBound' : ∀ V : Y.C, V ∈ B' → ℤ)
+  (coverings' : ∀ V : Y.C, V ∈ B' → Stacks.Cohomology.CofinalCoveringSystem Y.J V)
+  (vanishing' : ∀ (V : Y.C) (hV : V ∈ B') (𝒰 : PreZeroHypercover.{u} V),
+    𝒰 ∈ (coverings' V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
       ∀ F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), A F →
         IsZero (Stacks.Cohomology.moduleCohomology (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
             (f.u.obj (𝒰.X i)) p F))

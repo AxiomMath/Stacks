@@ -178,15 +178,15 @@ def degreeZeroLocalEquiv :
         Localization.mk_eq_mk', IsLocalization.mk'_eq_zero_iff] at hx
       obtain ⟨⟨c, hc⟩, hcz⟩ := hx
       obtain ⟨j, hj, hj0⟩ :=
-        exists_component_notMem_mul_eq_zero (coreIdeal_isHomogeneous 𝒜 p) z.num.2 hc hcz
+        exists_component_notMem_mul_eq_zero (coreIdeal_isHomogeneous 𝒜 p) z.num.property hc hcz
       rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.val_mk,
         HomogeneousLocalization.val_zero, Localization.mk_eq_mk', IsLocalization.mk'_eq_zero_iff]
-      exact ⟨⟨_, mem_homogeneousCompl_of_mem (decompose 𝒜 c j).2
-        fun h => hj ((mem_coreIdeal_iff_of_mem (decompose 𝒜 c j).2).mpr h)⟩, hj0⟩
+      exact ⟨⟨_, mem_homogeneousCompl_of_mem (decompose 𝒜 c j).property
+        fun h => hj ((mem_coreIdeal_iff_of_mem (decompose 𝒜 c j).property).mpr h)⟩, hj0⟩
     · obtain ⟨w, rfl⟩ := HomogeneousLocalization.mk_surjective y
       refine ⟨HomogeneousLocalization.mk ⟨w.deg, w.num, w.den,
-        mem_homogeneousCompl_of_mem w.den.2 fun h => w.den_mem
-          ((mem_coreIdeal_iff_of_mem w.den.2).mpr h)⟩, ?_⟩
+        mem_homogeneousCompl_of_mem w.den.property fun h => w.den_mem
+          ((mem_coreIdeal_iff_of_mem w.den.property).mpr h)⟩, ?_⟩
       rw [HomogeneousLocalization.map_mk]
       rfl
 
@@ -224,7 +224,7 @@ theorem exists_eq_degreeZeroFraction (x : DegreeZeroLocal 𝒜 p) :
     ∃ (i : ℕ) (a s : A) (ha : a ∈ 𝒜 i) (hs : s ∈ 𝒜 i) (hsp : s ∈ homogeneousCompl 𝒜 p),
       x = degreeZeroFraction ha hs hsp := by
   obtain ⟨w, rfl⟩ := HomogeneousLocalization.mk_surjective x
-  exact ⟨w.deg, w.num, w.den, w.num.2, w.den.2, w.den_mem, rfl⟩
+  exact ⟨w.deg, w.num, w.den, w.num.property, w.den.property, w.den_mem, rfl⟩
 
 /-- In a localization, multiplying the numerator and the denominator by the same element of the
 multiplicative set does not change the fraction. -/
@@ -243,17 +243,18 @@ theorem exists_common_denominator_degreeZeroLocal (s : Finset ℕ) (c : ℕ → 
     obtain ⟨I, d, h, hd, hh⟩ := ih
     obtain ⟨w, hw⟩ := HomogeneousLocalization.mk_surjective (c a)
     refine ⟨w.deg + I, ⟨w.den, w.den_mem⟩ * d,
-      fun n => if n = a then w.num * d else w.den * h n, SetLike.mul_mem_graded w.den.2 hd, ?_⟩
+      fun n => if n = a then w.num * d else w.den * h n,
+          SetLike.mul_mem_graded w.den.property hd, ?_⟩
     intro n hn
     rcases Finset.mem_insert.mp hn with rfl | hn'
     · simp only
-      refine ⟨SetLike.mul_mem_graded w.num.2 hd, ?_⟩
+      refine ⟨SetLike.mul_mem_graded w.num.property hd, ?_⟩
       rw [← hw, HomogeneousLocalization.val_mk]
       exact Localization.mk_eq_mk_iff.mpr (Localization.r_iff_exists.mpr ⟨1, by simp; ring⟩)
     · have hne : n ≠ a := fun h' => ha (h' ▸ hn')
       simp only [ite_eq_right hne]
       obtain ⟨hhn, hcn⟩ := hh n hn'
-      refine ⟨SetLike.mul_mem_graded w.den.2 hhn, ?_⟩
+      refine ⟨SetLike.mul_mem_graded w.den.property hhn, ?_⟩
       rw [hcn]
       exact (localization_mk_mul_mul (h n) d ⟨w.den, w.den_mem⟩).symm
 
@@ -296,7 +297,7 @@ theorem pow_mem_homogeneousCompl (i : ℕ) : f ^ i ∈ homogeneousCompl 𝒜 p :
 
 /-- The fraction `a / f ^ i` of degree zero, for `a` of degree `i`. -/
 def fracPow (i : ℕ) (a : 𝒜 i) : DegreeZeroLocal 𝒜 p :=
-  degreeZeroFraction a.2 (by simpa using SetLike.pow_mem_graded i hf : f ^ i ∈ 𝒜 i)
+  degreeZeroFraction a.property (by simpa using SetLike.pow_mem_graded i hf : f ^ i ∈ 𝒜 i)
     (pow_mem_homogeneousCompl hf hfp i)
 
 /-- The value of `a / f ^ i` in the localization at the homogeneous elements outside `p`. -/
@@ -329,9 +330,10 @@ def polynomialOfGraded : A →+* (DegreeZeroLocal 𝒜 p)[X] :=
         rw [HomogeneousLocalization.ext_iff_val, val_fracPow, HomogeneousLocalization.val_one]
         simp)
       (fun {i j} a b => by
-        change C (fracPow hf hfp (i + j) ⟨(a : A) * b, SetLike.mul_mem_graded a.2 b.2⟩) *
+        change C (fracPow hf hfp (i + j)
+            ⟨(a : A) * b, SetLike.mul_mem_graded a.property b.property⟩) *
             X ^ (i + j) = (C (fracPow hf hfp i a) * X ^ i) * (C (fracPow hf hfp j b) * X ^ j)
-        have : fracPow hf hfp (i + j) ⟨(a : A) * b, SetLike.mul_mem_graded a.2 b.2⟩ =
+        have : fracPow hf hfp (i + j) ⟨(a : A) * b, SetLike.mul_mem_graded a.property b.property⟩ =
             fracPow hf hfp i a * fracPow hf hfp j b := by
           rw [HomogeneousLocalization.ext_iff_val, HomogeneousLocalization.val_mul, val_fracPow,
             val_fracPow, val_fracPow, Localization.mk_mul]
@@ -467,7 +469,7 @@ theorem evalFractions_injective : Function.Injective (evalFractions 𝒜 p f) :=
     rw [← algebraMap_mul_evalFractions t d h fun n hn => (hh n hn).2, ht, mul_zero]
   obtain ⟨⟨v, hv⟩, hv0⟩ := (IsLocalization.map_eq_zero_iff (homogeneousCompl 𝒜 p) _ _).mp key
   obtain ⟨e, he⟩ := hv.2
-  refine Polynomial.ext fun n => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun n => ?_
   rw [Polynomial.coeff_zero]
   by_cases hn : n ∈ t.support
   swap
@@ -537,11 +539,12 @@ theorem isLocalization_evalAtPrime :
     letI := (evalAtPrime 𝒜 p f).toAlgebra
     IsLocalization (polynomialPrime 𝒜 p f).primeCompl (Localization.AtPrime p) := by
   let := (evalAtPrime 𝒜 p f).toAlgebra
-  refine ⟨fun y => IsLocalRing.notMem_maximalIdeal.mp (show evalAtPrime 𝒜 p f y ∉ _ from y.2),
+  refine ⟨fun y =>
+      IsLocalRing.notMem_maximalIdeal.mp (show evalAtPrime 𝒜 p f y ∉ _ from y.property),
     fun z => ?_, fun {g g'} hgg' => ?_⟩
   · obtain ⟨⟨x, s⟩, rfl⟩ := IsLocalization.mk'_surjective p.primeCompl z
     refine ⟨⟨polynomialOfGraded hf hfp x,
-      ⟨polynomialOfGraded hf hfp s, polynomialOfGraded_mem_primeCompl hf hfp s.2⟩⟩, ?_⟩
+      ⟨polynomialOfGraded hf hfp s, polynomialOfGraded_mem_primeCompl hf hfp s.property⟩⟩, ?_⟩
     · simp only [RingHom.algebraMap_toAlgebra, evalAtPrime_polynomialOfGraded]
       exact IsLocalization.mk'_spec _ _ _
   · have h0 : evalAtPrime 𝒜 p f (g - g') = 0 := by
@@ -958,7 +961,7 @@ theorem coeff_mem_maximalIdeal_of_evalAtPrime_mem (hp : p = coreIdeal 𝒜 p)
   have hhn : h n ∈ p :=
     (Ideal.IsPrime.mem_or_mem inferInstance hcomp).resolve_right
       (pow_mem_homogeneousCompl hf hfp n).1
-  have hc : t.coeff n = degreeZeroFraction (hh n hn).1 hd d.2 :=
+  have hc : t.coeff n = degreeZeroFraction (hh n hn).1 hd d.property :=
     (HomogeneousLocalization.ext_iff_val _ _).mpr
       ((hh n hn).2.trans (val_degreeZeroFraction _ _ _).symm)
   rw [hc, degreeZeroFraction_mem_maximalIdeal_iff]
@@ -984,7 +987,7 @@ theorem transcendental_residue_algebraMap (hp : p = coreIdeal 𝒜 p) :
     rw [Polynomial.aeval_def, Polynomial.eval₂_map, evalAtPrime_eq_eval₂, hG',
       Polynomial.eval₂_map, Polynomial.hom_eval₂, hcomp]
   rw [heval, residue_eq_zero_iff] at hg
-  refine Polynomial.ext fun n => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun n => ?_
   rw [Polynomial.coeff_map, Polynomial.coeff_zero, residue_eq_zero_iff]
   have h1 := coeff_mem_maximalIdeal_of_evalAtPrime_mem 𝒜 hf hfp hp G' hg n
   rw [hG', Polynomial.coeff_map] at h1

@@ -97,7 +97,8 @@ public lemma isAdequate_moduleExtension {A : Type u} [CommRing A]
 private theorem uliftPreservesFiniteLimits {A : Type u} [CommRing A] :
     PreservesFiniteLimits
       (presheafOfModulesUliftFunctor.{max u v, w} (algebraRingDiagram.{v} A)) := by
-  let L : ModuleValuedFunctor.{w, v} A ⥤ ModuleValuedFunctor.{max w (max u v), v} A :=
+  let L : PresheafOfModules.{w} (algebraRingDiagram.{v} A) ⥤
+      PresheafOfModules.{max w (max u v)} (algebraRingDiagram.{v} A) :=
     presheafOfModulesUliftFunctor.{max u v, w} (algebraRingDiagram.{v} A)
   refine ⟨fun J _ _ => { preservesLimit := ?_ }⟩
   intro D
@@ -115,7 +116,7 @@ private theorem uliftPreservesFiniteLimits {A : Type u} [CommRing A] :
 
 /-- The universe lift of a kernel is the kernel of the universe lift. -/
 private noncomputable def uliftKernelIso {A : Type u} [CommRing A]
-    {F G : ModuleValuedFunctor.{w, v} A} (f : F ⟶ G) :
+    {F G : PresheafOfModules.{w} (algebraRingDiagram.{v} A)} (f : F ⟶ G) :
     (presheafOfModulesUliftFunctor.{max u v, w}
       (algebraRingDiagram.{v} A)).obj (kernel f) ≅
       kernel ((presheafOfModulesUliftFunctor.{max u v, w}
@@ -128,7 +129,7 @@ private noncomputable def uliftKernelIso {A : Type u} [CommRing A]
 /-- The kernel of a map of adequate module-valued functors is adequate. -/
 @[stacks 06V3]
 public lemma isAdequate_kernel {A : Type u} [CommRing A]
-    {F G : ModuleValuedFunctor.{w, v} A} (φ : F ⟶ G)
+    {F G : PresheafOfModules.{w} (algebraRingDiagram.{v} A)} (φ : F ⟶ G)
     (hF : IsAdequate (𝟭 _) F) (hG : IsAdequate (𝟭 _) G) :
     IsAdequate (𝟭 _) (kernel φ) := by
   let L := presheafOfModulesUliftFunctor.{max u v, w} (algebraRingDiagram.{v} A)

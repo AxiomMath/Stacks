@@ -307,6 +307,24 @@ theorem pointRingMap_app_apply (V : X.Opens) (n : SimplexCategory)
   rw [eqToHom_refl, op_id, CategoryTheory.Functor.map_id]
   rfl
 
+/-- **`cotangentToChart` read through the degree isomorphism of the cotangent complex is
+semilinear**: the action of `𝒪_X(V)` on a term of `U ↦ L_{𝒪_X(U)/Λ}` becomes the action of the
+ring of the chart through `chartScalarUp`. -/
+theorem cotangentToChart_degreeIso_smul (V : X.Opens) (n : ℕ)
+    (r : (ringSheaf (liftedStructureSheaf.{u, u} X)).obj.obj (op V))
+    (x : ((liftedSectionwiseCotangentComplex Λ X structureMap).X (-(n : ℤ))).obj (op V)) :
+    cotangentToChart Λ X structureMap V ⦋n⦌
+        ((CommAlgCat.cotangentComplex_degreeIso.{u, u} Λ
+          (sectionCotangentAlgebra Λ X structureMap V) n).hom (r • x).down) =
+      chartScalarUp Λ X structureMap V ⦋n⦌ r.down •
+        cotangentToChart Λ X structureMap V ⦋n⦌
+          ((CommAlgCat.cotangentComplex_degreeIso.{u, u} Λ
+            (sectionCotangentAlgebra Λ X structureMap V) n).hom x.down) :=
+  (congrArg (cotangentToChart Λ X structureMap V ⦋n⦌)
+      ((CommAlgCat.cotangentComplex_degreeIso.{u, u} Λ (sectionCotangentAlgebra Λ X structureMap V)
+        n).hom.hom.map_smul r.down x.down)).trans
+    (cotangentToChart_smul Λ X structureMap V ⦋n⦌ _ _)
+
 /-- The component in degree `n` over `V` of the comparison: the sections over `V` of the degree
 `-n` term of `U ↦ L_{𝒪_X(U)/Λ}` to those of `U ↦ (Ω_{𝒪/Λ̲} ⊗_𝒪 𝒪̲_X)(A_{n,U})`. -/
 def cotangentChartComponentLinearMap (V : X.Opens) (n : ℕ) :
@@ -318,10 +336,7 @@ def cotangentChartComponentLinearMap (V : X.Opens) (n : ℕ) :
       n).hom x.down)
   map_add' x y := (congrArg _ (map_add _ x.down y.down)).trans (map_add _ _ _)
   map_smul' r x := by
-    refine (congrArg (cotangentToChart Λ X structureMap V ⦋n⦌)
-      ((CommAlgCat.cotangentComplex_degreeIso.{u, u} Λ (sectionCotangentAlgebra Λ X structureMap V)
-        n).hom.hom.map_smul r.down x.down)).trans ?_
-    refine (cotangentToChart_smul Λ X structureMap V ⦋n⦌ _ _).trans ?_
+    refine (cotangentToChart_degreeIso_smul Λ X structureMap V n r x).trans ?_
     change _ = (show (chartStructureRing Λ X structureMap).obj.obj
       (op (resolutionChart Λ X structureMap V ⦋n⦌)) from
         (pointRingMap (fibredCategorySituation Λ X structureMap)

@@ -138,8 +138,8 @@ theorem tensorProduct_basis_is_adic
   · intro U hU
     obtain ⟨i, -, hi⟩ :=
       (hasBasis_tensorProductTopology (R := B) (M := A) (N := C)).mem_iff.mp hU
-    obtain ⟨m, -, hm⟩ := hBI.mem_iff.mp (i.1.2.mem_nhds (zero_mem i.1.1))
-    obtain ⟨n, -, hn⟩ := hBJ.mem_iff.mp (i.2.2.mem_nhds (zero_mem i.2.1))
+    obtain ⟨m, -, hm⟩ := hBI.mem_iff.mp (i.1.property.mem_nhds (zero_mem i.1.val))
+    obtain ⟨n, -, hn⟩ := hBJ.mem_iff.mp (i.2.property.mem_nhds (zero_mem i.2.val))
     refine ⟨m + n, ?_⟩
     have hpow : K ^ (m + n) ≤
         Ideal.map (Algebra.TensorProduct.includeLeft : A →ₐ[B] A ⊗[B] C).toRingHom (I ^ m) +
@@ -213,7 +213,7 @@ private theorem completion_map_pow_isClosed
     rw [← Ideal.smul_top_eq_map, ← AdicCompletion.pow_smul_top_eq_ker_eval hI]
   have heval : Continuous (AdicCompletion.eval I R n) := by
     change Continuous fun x : AdicCompletion I R => x.val n
-    exact continuous_apply n |>.comp continuous_subtype_val
+    exact continuous_apply n |>.comp continuous_subtypeVal
   have hclosedTarget : IsClosed
       ((Ideal.map (algebraMap R (AdicCompletion I R)) (I ^ n) :
         Ideal (AdicCompletion I R)) : Set (AdicCompletion I R)) := by
@@ -238,8 +238,6 @@ private theorem completion_map_pow_isClosed
       exact ⟨y, hy, by simpa [heq y] using hye⟩
   exact (homeo.isClosed_image (s := _)).mp (himage.symm ▸ hclosedTarget)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search over the completed tensor product's topological ring and algebra structures
 private theorem completedTensorProduct_adic_data
     {B A C : Type*} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
     [IsLinearTopology B B] [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
@@ -581,10 +579,10 @@ private lemma tensorProduct_adic_of_adic_factors
     refine (TopologicalRing.hasBasis_tensorProductTopology (R := B) (M := A) (N := C)).to_hasBasis
       ?_ ?_
     · intro i _
-      obtain ⟨m, hm⟩ := (isAdic_iff.mp hI).2 (i.1.1 : Set A)
-        (i.1.2.mem_nhds i.1.1.zero_mem)
-      obtain ⟨n, hn⟩ := (isAdic_iff.mp hK).2 (i.2.1 : Set C)
-        (i.2.2.mem_nhds i.2.1.zero_mem)
+      obtain ⟨m, hm⟩ := (isAdic_iff.mp hI).2 (i.1.val : Set A)
+        (i.1.property.mem_nhds i.1.val.zero_mem)
+      obtain ⟨n, hn⟩ := (isAdic_iff.mp hK).2 (i.2.val : Set C)
+        (i.2.property.mem_nhds i.2.val.zero_mem)
       refine ⟨(m, n), trivial, ?_⟩
       apply TopologicalRing.tensorProductSubmodule_mono
       · exact SetLike.coe_subset_coe.mp hm
@@ -802,10 +800,10 @@ public theorem closure_pow_le_closure_pow {R : Type*} [CommRing R]
 private theorem hasBasis_open_ideal_le {R : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [IsLinearTopology R R] (I₀ : Ideal R) (hI₀ : IsOpen (I₀ : Set R)) :
     (nhds (0 : R)).HasBasis (fun _ : {I : Ideal R // IsOpen (I : Set R) ∧ I ≤ I₀} => True)
-      (fun i => (i.1 : Set R)) :=
+      (fun i => (i.val : Set R)) :=
   (IsLinearTopology.hasBasis_open_ideal (R := R)).to_hasBasis
     (fun L hL => ⟨⟨L ⊓ I₀, hL.inter hI₀, inf_le_right⟩, trivial, inf_le_left⟩)
-    (fun i _ => ⟨i.1, i.2.1, le_rfl⟩)
+    (fun i _ => ⟨i.val, i.property.1, le_rfl⟩)
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- instance search over the completed tensor product's topological ring and algebra structures
@@ -828,8 +826,8 @@ public theorem completedTensorProduct_isAdmissible
   rcases hC with ⟨JC, hJC⟩
   let ιA := {I : Ideal A // IsOpen (I : Set A) ∧ I ≤ IA}
   let ιC := {J : Ideal C // IsOpen (J : Set C) ∧ J ≤ JC}
-  let I : ιA → Ideal A := fun i => i.1
-  let J : ιC → Ideal C := fun j => j.1
+  let I : ιA → Ideal A := fun i => i.val
+  let J : ιC → Ideal C := fun j => j.val
   have bI : (nhds (0 : A)).HasBasis (fun _ : ιA => True) (fun i => (I i : Set A)) :=
     hasBasis_open_ideal_le IA hIA.1
   have bJ : (nhds (0 : C)).HasBasis (fun _ : ιC => True) (fun j => (J j : Set C)) :=
@@ -850,8 +848,8 @@ public theorem completedTensorProduct_isAdmissible
       (TopologicalRing.hasBasis_projectionKernel I J bI bJ).mem_iff.mp hU
     let i : ιA := p.1
     let j : ιC := p.2
-    obtain ⟨n, hn⟩ := hIA.2 (I i : Set A) (i.2.1.mem_nhds (by simp))
-    obtain ⟨m, hm⟩ := hJC.2 (J j : Set C) (j.2.1.mem_nhds (by simp))
+    obtain ⟨n, hn⟩ := hIA.2 (I i : Set A) (i.property.1.mem_nhds (by simp))
+    obtain ⟨m, hm⟩ := hJC.2 (J j : Set C) (j.property.1.mem_nhds (by simp))
     let L : Ideal T := (IA.map φA)
     let M : Ideal T := (JC.map φC)
     let Q : Ideal T := TopologicalRing.projectionKernel I J bI bJ i j
@@ -965,8 +963,8 @@ public theorem completedTensorProduct_isWeaklyAdmissible
   rcases hC with ⟨JC, hJC⟩
   let ιA := {I : Ideal A // IsOpen (I : Set A) ∧ I ≤ IA}
   let ιC := {J : Ideal C // IsOpen (J : Set C) ∧ J ≤ JC}
-  let I : ιA → Ideal A := fun i => i.1
-  let J : ιC → Ideal C := fun j => j.1
+  let I : ιA → Ideal A := fun i => i.val
+  let J : ιC → Ideal C := fun j => j.val
   have bI : (nhds (0 : A)).HasBasis (fun _ : ιA => True) (fun i => (I i : Set A)) :=
     hasBasis_open_ideal_le IA hIA.1
   have bJ : (nhds (0 : C)).HasBasis (fun _ : ιC => True) (fun j => (J j : Set C)) :=

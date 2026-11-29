@@ -38,7 +38,6 @@ open Stacks.RingTheory.QuasiRegular
 open scoped BigOperators
 universe u v
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.toSheaf PresheafOfModules.presheaf
 open Stacks.AlgebraicGeometry.RegularIdealSheaf.Conormal in
 attribute [local implicit_reducible] quotientPresheaf quotientSheaf gradedPresheaf
@@ -327,7 +326,7 @@ lemma restrictStalkIso_germ_onRestriction (X : RingedSpace.{u}) (U : Opens X)
     (X.toPresheafedSpace.restrictStalkIso U.isOpenEmbedding y).hom
       ((X.restrict U.isOpenEmbedding).presheaf.germ ⊤ y trivial
         (sectionOnRestriction X U s)) =
-      X.presheaf.germ U y.1 y.2 s := by
+      X.presheaf.germ U y.val y.property s := by
   have h := congrArg (fun k => (ConcreteCategory.hom k)
     (sectionOnRestriction X U s))
     (AlgebraicGeometry.PresheafedSpace.restrictStalkIso_hom_eq_germ
@@ -337,7 +336,7 @@ lemma restrictStalkIso_germ_onRestriction (X : RingedSpace.{u}) (U : Opens X)
       (⊤ : Opens ((Opens.toTopCat X).obj U)) = U := by
     ext z
     simp
-  exact germ_cast_open X htop.symm y.1 y.2 s
+  exact germ_cast_open X htop.symm y.val y.property s
 
 lemma span_le_comap_of_generators {R S : Type u} [CommRing R] [CommRing S]
     (φ : R →+* S) {r : ℕ} (f : Fin r → R) (g : Fin r → S)

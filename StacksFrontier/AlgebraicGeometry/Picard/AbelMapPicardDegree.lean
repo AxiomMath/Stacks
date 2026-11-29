@@ -173,10 +173,10 @@ theorem exists_comp_picardDegreeComponentι_of_mem (d : ℤ) {T : BigFppfOver B 
     (ξ : (degreeSubfunctor B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)
       d).toFunctor.obj (op T)) :
     ∃ ψ : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d,
-      ψ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ d = (picardHomEquiv B hX hk f).symm ξ.1 :=
+      ψ ≫ picardSchemeDegreeComponentι B hX hk f σ hσ d = (picardHomEquiv B hX hk f).symm ξ.val :=
   (exists_comp_picardSchemeDegreeComponentι_iff B hX hk f σ hσ _ d).2 (by
     rw [Equiv.apply_symm_apply]
-    exact ξ.2)
+    exact ξ.property)
 
 /-- **`Pic^d_{X/k}` represents the degree-`d` subfunctor of the Picard functor.** -/
 def degreeComponentRepresentableBy (d : ℤ) :
@@ -193,7 +193,7 @@ def degreeComponentRepresentableBy (d : ℤ) :
           ((picardHomEquiv B hX hk f).symm_apply_apply _)
       right_inv := fun ξ => by
         apply Subtype.ext
-        change picardHomEquiv B hX hk f (_ ≫ _) = ξ.1
+        change picardHomEquiv B hX hk f (_ ≫ _) = ξ.val
         rw [(exists_comp_picardDegreeComponentι_of_mem B hX hk f σ hσ d ξ).choose_spec,
           Equiv.apply_symm_apply] }
   homEquiv_comp {T T'} a ψ := by

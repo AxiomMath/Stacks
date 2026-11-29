@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.RelativeDifferentialStalk.Pullbac
 public import StacksFrontier.AlgebraicGeometry.Spaces.FactorThroughClosedSubspace
 public import StacksFrontier.AlgebraicGeometry.Spaces.OpenCover
 public import StacksFrontier.AlgebraicGeometry.Spaces.ReducedClosedSubspace
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The reduced closed subspace needs no effective descent

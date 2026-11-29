@@ -39,7 +39,7 @@ open SmoothProjectiveScheme
 /-- **`φ^*` on Picard classes**, at the spelling `picardClassOf`: it sends the class of `ℒ` to the
 class of `φ^*ℒ`. -/
 theorem pullbackPicardHom_picardClassOf {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L) :
+    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L) :
     Stacks.SheafOfModules.pullbackPicardHom f (picardClassOf Y L hL) =
       picardClassOf X ((Scheme.Modules.pullback f).obj L) (isInvertible_pullback_obj f L hL) := by
   unfold picardClassOf
@@ -75,7 +75,7 @@ variable {k}
 theorem baseChangeData_c₁_picardClassOf (X : (SmoothProjectiveScheme k).FullSubcategory)
     (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     (𝔇'.baseChangeData k).c₁ X (picardClassOf _ L hL) =
       𝔇'.c₁ ((baseChange k k').obj X)
         (picardClassOf _ ((Scheme.Modules.pullback (baseChangeProj X)).obj L)

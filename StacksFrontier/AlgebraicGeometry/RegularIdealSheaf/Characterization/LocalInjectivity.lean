@@ -40,7 +40,6 @@ open Stacks.RingTheory.QuasiRegular
 open scoped BigOperators
 universe u v
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.toSheaf PresheafOfModules.presheaf
 open Stacks.AlgebraicGeometry.RegularIdealSheaf.Conormal in
 attribute [local implicit_reducible] quotientPresheaf quotientSheaf gradedPresheaf

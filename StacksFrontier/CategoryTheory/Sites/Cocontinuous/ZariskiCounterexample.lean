@@ -54,7 +54,7 @@ variable {X : Type*} [TopologicalSpace X]
 is the comap of `U` along the inclusion `↥Z → X`; as a set of the subspace `↥Z` it is
 `{ z // (z : X) ∈ U }`, i.e. `Z ∩ U`. -/
 noncomputable def uOpens (Z : Set X) (U : Opens X) : Opens (↥Z) :=
-  U.comap ⟨(Subtype.val : ↥Z → X), continuous_subtype_val⟩
+  U.comap ⟨(Subtype.val : ↥Z → X), continuous_subtypeVal⟩
 
 /-- Definition 2: `u : X_Zar → Z_Zar` is cocontinuous (with `u U = Z ∩ U`).
 For every open `U` of `X` and every covering `{V j}` of `u U = Z ∩ U` in `Z_Zar`
@@ -86,8 +86,8 @@ abbrev Z₀ : Set ℝ := {x : ℝ | x ≠ 0}
 Each is open in the subspace `↥Z₀` (preimage of an open half-line under the
 continuous coercion). -/
 noncomputable def Vcover : Option ℕ → Opens (↥Z₀) := fun
-  | none   => ⟨{z : ↥Z₀ | (z : ℝ) < 0}, isOpen_Iio.preimage continuous_subtype_val⟩
-  | some n => ⟨{z : ↥Z₀ | (1 : ℝ)/(n+1) < (z : ℝ)}, isOpen_Ioi.preimage continuous_subtype_val⟩
+  | none   => ⟨{z : ↥Z₀ | (z : ℝ) < 0}, isOpen_Iio.preimage continuous_subtypeVal⟩
+  | some n => ⟨{z : ↥Z₀ | (1 : ℝ)/(n+1) < (z : ℝ)}, isOpen_Ioi.preimage continuous_subtypeVal⟩
 
 /-- Step 2 of the informal proof: the family `Vcover` covers all of `↥Z₀`, i.e. its
 supremum is `⊤ = uOpens Z₀ ⊤`. Every nonzero real is either negative (lands in
@@ -99,7 +99,7 @@ theorem Vcover_iSup_eq_top : (⨆ j, Vcover j) = uOpens Z₀ ⊤ := by
   rw [mem_uOpens]
   refine ⟨fun _ => trivial, fun _ => ?_⟩
   rw [TopologicalSpace.Opens.mem_iSup]
-  rcases lt_or_gt_of_ne z.2 with hneg | hpos
+  rcases lt_or_gt_of_ne z.property with hneg | hpos
   · exact ⟨none, hneg⟩
   · obtain ⟨n, hn⟩ := exists_nat_one_div_lt hpos
     exact ⟨some n, hn⟩
@@ -207,7 +207,7 @@ theorem CocontinuousZar.inter_nonempty {Z : Set X} (h : CocontinuousZar Z) (U : 
     refine (SetLike.ext fun z => ?_)
     simp only [mem_uOpens]
     refine ⟨fun hz => hz.elim, fun hz => ?_⟩
-    have : (z : X) ∈ Z ∩ U := ⟨z.2, hz⟩
+    have : (z : X) ∈ Z ∩ U := ⟨z.property, hz⟩
     rw [hZU] at this
     exact this.elim
   obtain ⟨I, W, hWsup, hWref⟩ := h U (fun j : PEmpty => PEmpty.elim j) hbot

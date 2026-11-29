@@ -696,8 +696,8 @@ private lemma closedPointAway_of_maximalAmongPrimesAvoiding
       intro hleI
       have hmem : (x : PrimeSpectrum R) ∈ PrimeSpectrum.zeroLocus (I : Set R) :=
         (PrimeSpectrum.mem_zeroLocus _ _).2 (SetLike.coe_subset_coe.mpr hleI)
-      exact x.2 hmem
-    have heq := hmax.2 _ (x : PrimeSpectrum R).2 hle havoid
+      exact x.property hmem
+    have heq := hmax.2 _ (x : PrimeSpectrum R).isPrime hle havoid
     exact Subtype.ext (PrimeSpectrum.ext heq)
 
 private lemma maximalAmongPrimesAvoiding_of_quotientEquiv

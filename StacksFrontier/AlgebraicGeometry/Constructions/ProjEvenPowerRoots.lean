@@ -410,7 +410,7 @@ theorem exists_eq_vGen_pow_mul {a b : ring k} {m l : ℕ} (h : uGen k ^ m * b = 
   have hnd : ¬ (X Vars.v : MvPolynomial Vars k) ∣ X Vars.u ^ m := by
     rw [X_pow_eq_monomial, X_dvd_monomial]
     simp
-  obtain ⟨r, hr⟩ := X_prime.pow_dvd_of_dvd_mul_left l hnd hdvd
+  obtain ⟨r, hr⟩ := prime_X.pow_dvd_of_dvd_mul_left l hnd hdvd
   refine ⟨Ideal.Quotient.mk _ r, ?_⟩
   rw [← mk_normalForm, hr, map_mul, map_pow]
   rfl
@@ -794,7 +794,7 @@ theorem vGen_pow_mul_eq_uGen_pow_mul (s : (twistingSheaf (grading k) n).val.obj 
     rw [← algebraMap_smul_mk, ← algebraMap_smul_mk, ← hc1, ← hc2, hK, smul_smul, smul_smul,
       mul_comm ((algebraMap (ring k) (Localization.Away (uGen k * vGen k))) (vGen k ^ l))]
   obtain ⟨c, hc⟩ := LocalizedModule.mk_eq.mp hmk
-  obtain ⟨N, hN⟩ := c.2
+  obtain ⟨N, hN⟩ := c.property
   have h0 : (uGen k * vGen k) ^ N * (vGen k ^ l * a - uGen k ^ m * b) = 0 := by
     simp only [one_smul, Submonoid.smul_def, smul_eq_mul, ← hN] at hc
     rw [mul_sub, hc, sub_self]
@@ -810,7 +810,7 @@ theorem exists_chartValue_eq (s : (twistingSheaf (grading k) n).val.obj (op ⊤)
   (Stacks.ProjectiveCohomology.mem_awayGrading (grading k)).mp
     (sectionsTwistEquivAwayGrading (grading k) hf one_pos n
       (((twistingSheaf (grading k) n).val.map
-        (homOfLE (le_top : ProjectiveSpectrum.basicOpen (grading k) f ≤ ⊤)).op).hom s)).2
+        (homOfLE (le_top : ProjectiveSpectrum.basicOpen (grading k) f ≤ ⊤)).op).hom s)).property
 
 /-- **The value of a global section of `𝒪_X(n)` on `D₊(V)` is a homogeneous element of `A` of
 degree `n`, read as the fraction `c / 1`.** For `n < 0` the value is `0`. -/
@@ -855,7 +855,7 @@ theorem eq_zero_of_chartValue_v_eq_zero
   have hb : b = 0 := by
     rw [hy, ← LocalizedModule.zero_mk 1, LocalizedModule.mk_eq] at h
     obtain ⟨c, hc⟩ := h
-    obtain ⟨N, hN⟩ := c.2
+    obtain ⟨N, hN⟩ := c.property
     simp only [one_smul, smul_zero, Submonoid.smul_def, smul_eq_mul, ← hN] at hc
     exact eq_zero_of_vGen_pow_mul_eq_zero k N hc
   have ha : a = 0 := by

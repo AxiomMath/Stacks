@@ -60,7 +60,9 @@ private theorem isLocalHom_of_isArtinianRing {D T : Type*} [CommRing D] [IsLocal
   have hxm : x ∈ (⊥ : Ideal D).jacobson := by
     rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
     exact (mem_maximalIdeal x).mpr (mem_nonunits_iff.mpr hxu)
-  have hnil : IsNilpotent (⊥ : Ideal D).jacobson := IsArtinianRing.isNilpotent_jacobson_bot
+  have hnil : IsNilpotent (⊥ : Ideal D).jacobson := by
+    rw [Ideal.jacobson_bot]
+    exact IsArtinianRing.isNilpotent_jacobson D
   obtain ⟨N, hN⟩ := hnil
   have hxN : x ^ N = 0 := by
     have h := Ideal.pow_mem_pow hxm N

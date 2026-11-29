@@ -48,11 +48,14 @@ Nothing is registered.
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceDerivedPushforward
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 universe u
 
@@ -166,7 +169,8 @@ variable {X Y Z : AlgebraicSpaces B S hS}
 theorem structureRingSheaf_sections_mul_comm (X : AlgebraicSpaces B S hS)
     (a b : RingCat.sectionsSubring (structureRingSheaf B S hS X).obj) : a * b = b * a :=
   Subtype.ext (funext fun U =>
-    mul_comm (G := ToType ((smallEtaleRingedSite B S hS X.1 X.2).O.obj.obj U)) (a.1 U) (b.1 U))
+    mul_comm (G := ToType ((smallEtaleRingedSite B S hS X.obj X.property).O.obj.obj U)) (a.val U)
+        (b.val U))
 
 variable (B S hS) in
 /-- **The endomorphisms of `Lf^*𝒪_Y` are the global regular functions of `X`**: conjugation by
@@ -542,11 +546,11 @@ def presentationEquiv (hpres : IsDegreeZeroPresentation B S hS L e c)
       ((schemesOverCone ((schemeSpaceFunctor B S hS).obj V)).leg T) hpres _ hG
     refine ⟨fun β₁ β₂ hβ => hinj (funext fun j => (testStructureEndEquiv V T).injective
       (congrFun (congrArg Subtype.val hβ) j)), fun x => ?_⟩
-    obtain ⟨β, hβ⟩ := hsurj (fun j => (testStructureEndEquiv V T).symm (x.1 j)) fun i =>
+    obtain ⟨β, hβ⟩ := hsurj (fun j => (testStructureEndEquiv V T).symm (x.val j)) fun i =>
       (testStructureEndEquiv V T).injective (by
         rw [testStructureEndEquiv_sum_map_comp]
         simp only [Equiv.apply_symm_apply]
-        rw [x.2 i]
+        rw [x.property i]
         exact (map_zero (testStructureEndAddEquiv V T)).symm)
     exact ⟨β, Subtype.ext (funext fun j => by
       change testStructureEndEquiv V T _ = _
@@ -556,7 +560,7 @@ def presentationEquiv (hpres : IsDegreeZeroPresentation B S hS L e c)
 theorem presentationEquiv_apply_coe (hpres : IsDegreeZeroPresentation B S hS L e c)
     (T : SchemesOver ((schemeSpaceFunctor B S hS).obj V))
     (β : testRelHomObj V L (structureObject B S hS ((schemeSpaceFunctor B S hS).obj V)) T) :
-    (presentationEquiv e c hpres T β).1 = presentationValues e T β :=
+    (presentationEquiv e c hpres T β).val = presentationValues e T β :=
   rfl
 
 /-- **The restriction maps of the relative Hom functor out of a presented object are pullback of
@@ -582,8 +586,8 @@ theorem presentationEquiv_symm_naturality (hpres : IsDegreeZeroPresentation B S 
             (presentationCoeff V c i j) * x j = 0})
     (hφ : ∀ {T T' : SchemesOver ((schemeSpaceFunctor B S hS).obj V)} (g : T' ⟶ T)
       (x : spacePointsOverObj p T),
-      (φ T' ((spacePointsOver p).map g.op x)).1 =
-        fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).1 j))
+      (φ T' ((spacePointsOver p).map g.op x)).val =
+        fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).val j))
     {T T' : SchemesOver ((schemeSpaceFunctor B S hS).obj V)} (g : T' ⟶ T)
         (x : spacePointsOverObj p T) :
     (presentationEquiv e c hpres T').symm (φ T' ((spacePointsOver p).map g.op x)) =
@@ -609,8 +613,8 @@ def presentationPointsIso (hpres : IsDegreeZeroPresentation B S hS L e c)
             (presentationCoeff V c i j) * x j = 0})
     (hφ : ∀ {T T' : SchemesOver ((schemeSpaceFunctor B S hS).obj V)} (g : T' ⟶ T)
       (x : spacePointsOverObj p T),
-      (φ T' ((spacePointsOver p).map g.op x)).1 =
-        fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).1 j)) :
+      (φ T' ((spacePointsOver p).map g.op x)).val =
+        fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).val j)) :
     spacePointsOver p ⋙ uliftFunctor.{u + 1, u} ≅
       (smallEtaleDerivedPullbackData B S hS).relHomFunctor
         (smallEtaleDerivedPullbackData_isCoherent B S hS)

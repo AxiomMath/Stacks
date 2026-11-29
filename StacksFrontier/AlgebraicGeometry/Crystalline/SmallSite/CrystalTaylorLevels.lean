@@ -30,6 +30,13 @@ thickenings `...SmallSite.wholeSpaceSystem` with `n = 0, 1, 2`.
 * [Stacks Project, Lemma 60.17.5, Tag 07L2](https://stacks.math.columbia.edu/tag/07L2)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry Simplicial
@@ -83,10 +90,10 @@ theorem envelopeTaylorCoeff_zero (y : (tensorPowerEnvelope s f 0).object) :
     (envReindex s f (SimplexCategory.σ (n := 0) 0)).toAddMonoidHom
     (fun r y ↦ map_mul (envReindex s f (SimplexCategory.σ (n := 0) 0)) r y)
     (fun m ↦ by
-      change (envelopeReindex s f _).1 ((envelopeReindex s f _).1 m) = m
+      change (envelopeReindex s f _).val ((envelopeReindex s f _).val m) = m
       rw [← envelopeReindex_comp, δ_one_comp_σ_zero', envelopeReindex_id])
     (fun m ↦ by
-      change (envelopeReindex s f _).1 ((envelopeReindex s f _).1 m) = m
+      change (envelopeReindex s f _).val ((envelopeReindex s f _).val m) = m
       rw [← envelopeReindex_comp, δ_zero_comp_σ_zero', envelopeReindex_id])
     (by
       change envReindex s f _ (envelopeTaylorMonomial s f 0) = 1

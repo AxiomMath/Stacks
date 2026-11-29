@@ -1339,12 +1339,12 @@ lemma RetractOfLiftWith.coproduct_of_finite_support
     (h : ∀ q, q ∈ S → RetractOfLiftWith X Pr (I q)) : RetractOfLiftWith X Pr (∐ I) := by
   classical
   let I' : S → SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-    fun q => I q.1
+    fun q => I q.val
   refine RetractOfLiftWith.of_iso Pr
     ((CategoryTheory.Limits.sigmaSubtypeIsoOfIsZero I (fun q => q ∈ S)
         (fun q hq => hS q hq)).symm ≪≫
       (CategoryTheory.Limits.biproduct.isoCoproduct I').symm) ?_
-  exact RetractOfLiftWith.biproduct Pr I' (fun q => h q.1 q.2)
+  exact RetractOfLiftWith.biproduct Pr I' (fun q => h q.val q.property)
 
 /-- The internal Hom sheaf out of a retract is a retract. -/
 def internalHomSheafRetract {M M' : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}

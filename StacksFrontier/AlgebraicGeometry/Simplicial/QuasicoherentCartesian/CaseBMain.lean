@@ -70,7 +70,7 @@ theorem isIso_transitionB_of_isQuasicoherentOnSite
     (X := fun i : {W : (situation C).component m // ∃ (Q : (situation C).component n)
       (_ : (transitionFunctorB C φ).obj W ⟶ Q),
         (F.over ((CategoryTheory.SimplicialSiteSituation.componentFunctor (situation C) n).obj
-          Q)).HasGlobalPresentation} => i.1) ?_ _ fun i => ?_
+          Q)).HasGlobalPresentation} => i.val) ?_ _ fun i => ?_
   · intro V
     have h := (transitionFunctorB C φ).cover_lift ((situation C).componentTopology m)
       ((situation C).componentTopology n)
@@ -79,7 +79,7 @@ theorem isIso_transitionB_of_isQuasicoherentOnSite
     refine ((situation C).componentTopology m).superset_covering ?_ h
     rintro V' g ⟨⟨Q, hQ⟩, ⟨b⟩⟩
     exact ⟨⟨V', Q, b, hQ⟩, ⟨𝟙 _⟩⟩
-  · obtain ⟨Q, b, hQ⟩ := i.2
+  · obtain ⟨Q, b, hQ⟩ := i.property
     exact isIso_transitionB_over C P φ F b hQ
 
 /-- The localized transition is invertible at the restriction of a module whose transition is. -/

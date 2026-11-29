@@ -45,6 +45,13 @@ by `h_*` on it; the comparison of the two mates is
   of restriction along postcomposition is.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+
 @[expose] public noncomputable section
 
 universe u
@@ -421,8 +428,7 @@ theorem spacesEtaleModelDerivedPullbackSquare_app_comp_derivedPullbackComparison
       (spacesEtaleModelHomotopyPullbackCongr B S hS comm).hom ≫
       (Functor.mapHomotopyCategoryCompIso (spacesEtaleModelPullbackComp B S hS j' g)
         (ComplexShape.up ℤ)).inv).app K)
-  rw [NatTrans.comp_app, NatTrans.comp_app, NatTrans.comp_app, NatTrans.comp_app,
-    Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, h₂', reassoc_of% h₃,
+  simp only [NatTrans.comp_app, Functor.map_comp, Category.assoc, h₂', reassoc_of% h₃,
     reassoc_of% h₁]
 
 /-- Every object of the derived category of the model of `W'` is the class of a K-injective

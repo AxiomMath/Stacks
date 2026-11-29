@@ -181,10 +181,10 @@ theorem exists_iso_adicCompletionFunctor_single_normalized (I : Ideal A) (hI : I
       rw [Functor.map_comp, hφ, S.map_preimage]
       simpa only [Category.assoc, Iso.hom_inv_id_assoc] using hk
   set a := adicCompletionEquivOfUniversal I hI (M : Type u) (N : Type u) φ.hom hu
-  refine ⟨e ≪≫ S.mapIso a.1.toModuleIso, ?_⟩
-  change η ≫ e.hom ≫ S.map a.1.toModuleIso.hom = _
+  refine ⟨e ≪≫ S.mapIso a.val.toModuleIso, ?_⟩
+  change η ≫ e.hom ≫ S.map a.val.toModuleIso.hom = _
   rw [← Category.assoc, ← hφ, ← S.map_comp]
-  exact congrArg S.map (ModuleCat.hom_ext a.2)
+  exact congrArg S.map (ModuleCat.hom_ext a.property)
 
 /-- **Derived completion inverts the ordinary completion map**, as soon as the derived
 completion of the module is known to be a single adically complete module. -/

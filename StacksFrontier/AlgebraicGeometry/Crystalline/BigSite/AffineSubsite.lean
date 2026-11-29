@@ -139,7 +139,7 @@ def bigAffineCoverage : Coverage (BigAffineThickening S) where
         (A.obj.restrictOpenHom
           (A.obj.thickening.target.scheme.basicOpen (g.hom.targetHom.hom.appTop (f i))) ≫ g.hom)
         (fun x ↦ (Scheme.preimage_basicOpen_top g.hom.targetHom.hom (f i)).ge
-          (show (Thickening.restrictOpen A.obj _).thickening.target.scheme from x).2)
+          (show (Thickening.restrictOpen A.obj _).thickening.target.scheme from x).property)
       exact ⟨restrictBasicOpen B (f i), ObjectProperty.homMk p, restrictBasicOpenHom B (f i), ⟨i⟩,
         ObjectProperty.hom_ext _ hp⟩
 

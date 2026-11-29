@@ -85,8 +85,6 @@ local instance (priority := high) hasPullback_presheaf_IsFibreSectionsFinitePart
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_IsFibreSectionsFinitePart :

@@ -184,9 +184,9 @@ theorem genericPoint_mem_open_of_surjective_on_base {X S : Scheme.{u}} (f : X �
   have hv' : f.asFiber (V.ι v) ∈ (f.fiberι (f (V.ι v))) ⁻¹' (V : Set X) := by
     change f.fiberι (f (V.ι v)) (f.asFiber (V.ι v)) ∈ V
     rw [f.fiberι_asFiber]
-    exact v.2
+    exact v.property
   have hopen : IsOpen ((f.fiberι (f (V.ι v))) ⁻¹' (V : Set X)) :=
-    V.2.preimage (f.fiberι (f (V.ι v))).continuous
+    V.is_open'.preimage (f.fiberι (f (V.ι v))).continuous
   exact (IsGenericPoint.mem_open_set_iff
     (genericPoint_spec (f.fiber (f (V.ι v)))) hopen).2
     ⟨f.asFiber (V.ι v), by simpa using hv'⟩

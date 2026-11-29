@@ -178,9 +178,9 @@ base, compatible with the reduction to `(k, P)`, is an automorphism of that poin
 fibre. -/
 private def fiberAutOfAlgEquiv {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (ringDeformationProjection Λ k P).Fiber A)
-    (a : x.1.left.fiber ≃ₐ[x.1.left.base] x.1.left.fiber)
-    (hr : ∀ y, x.1.hom.map.hom (a y) = x.1.hom.map.hom y) : Aut x := by
-  let X := x.1.left
+    (a : x.val.left.fiber ≃ₐ[x.val.left.base] x.val.left.fiber)
+    (hr : ∀ y, x.val.hom.map.hom (a y) = x.val.hom.map.hom y) : Aut x := by
+  let X := x.val.left
   have hcart0 : IsPushout (FlatAlgebraCategory.structureMap X) (𝟙 _) (𝟙 _)
       (FlatAlgebraCategory.structureMap X) := IsPushout.of_id_snd
   have hcart : IsPushout (FlatAlgebraCategory.structureMap X)
@@ -198,13 +198,13 @@ private def fiberAutOfAlgEquiv {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     { base := 𝟙 X.base
       map := CommRingCat.ofHom a.toRingEquiv.toRingHom
       cartesian := hcart }
-  have hf : f ≫ x.1.hom = x.1.hom :=
+  have hf : f ≫ x.val.hom = x.val.hom :=
     FlatAlgebraCategory.Hom.ext (Category.id_comp _) (by ext y; exact hr y)
   let ai := a.symm
-  have hri (y) : x.1.hom.map.hom (ai y) = x.1.hom.map.hom y := by
+  have hri (y) : x.val.hom.map.hom (ai y) = x.val.hom.map.hom y := by
     calc
-      x.1.hom.map.hom (ai y) = x.1.hom.map.hom (a (ai y)) := (hr (ai y)).symm
-      _ = x.1.hom.map.hom y := by rw [a.apply_symm_apply]
+      x.val.hom.map.hom (ai y) = x.val.hom.map.hom (a (ai y)) := (hr (ai y)).symm
+      _ = x.val.hom.map.hom y := by rw [a.apply_symm_apply]
   let fi : FlatAlgebraCategory.Hom X X :=
     { base := 𝟙 X.base
       map := CommRingCat.ofHom ai.toRingEquiv.toRingHom
@@ -217,16 +217,16 @@ private def fiberAutOfAlgEquiv {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
             ext r
             change ai (algebraMap X.base X.fiber r) = _
             exact ai.commutes' r) }
-  have hfi : fi ≫ x.1.hom = x.1.hom :=
+  have hfi : fi ≫ x.val.hom = x.val.hom :=
     FlatAlgebraCategory.Hom.ext (Category.id_comp _) (by ext y; exact hri y)
-  let F : x.1 ⟶ x.1 := Over.homMk f hf
-  let FI : x.1 ⟶ x.1 := Over.homMk fi hfi
+  let F : x.val ⟶ x.val := Over.homMk f hf
+  let FI : x.val ⟶ x.val := Over.homMk fi hfi
   have hF : (ringDeformationProjection Λ k P).IsHomLift (𝟙 A) F := by
-    apply IsHomLift.of_fac' _ _ _ x.2 x.2
+    apply IsHomLift.of_fac' _ _ _ x.property x.property
     simp [F, f, FlatAlgebraCategory.projection]
     rfl
   have hFI : (ringDeformationProjection Λ k P).IsHomLift (𝟙 A) FI := by
-    apply IsHomLift.of_fac' _ _ _ x.2 x.2
+    apply IsHomLift.of_fac' _ _ _ x.property x.property
     simp [FI, fi, FlatAlgebraCategory.projection]
     rfl
   exact ⟨⟨F, hF⟩, ⟨FI, hFI⟩,
@@ -238,7 +238,7 @@ private def fiberAutOfAlgEquiv {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
 /-- An automorphism of a point in its fibre is the identity on the Artinian base. -/
 private theorem fiberAut_base_eq_id {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (ringDeformationProjection Λ k P).Fiber A) (a : Aut x) :
-    a.asIso.hom.val.left.base = 𝟙 x.1.left.base := by
+    a.asIso.hom.val.left.base = 𝟙 x.val.left.base := by
   have := a.asIso.hom.property
   simpa [FlatAlgebraCategory.projection] using
     IsHomLift.fac' (ringDeformationProjection Λ k P) (𝟙 A) a.asIso.hom.val
@@ -254,12 +254,12 @@ private theorem fiberAut_ext {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
 `k`-derivation of `P` gives an automorphism of that point. -/
 private def derivationFiberAut {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (ringDeformationProjection Λ k P).Fiber A)
-    (E : x.1.left.fiber ≃+* DualNumber P) (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.fiber ≃+* DualNumber P) (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hr : ∀ y, (E y).fst = x.1.hom.map.hom y) (D : Derivation k P P) : Aut x := by
+    (hr : ∀ y, (E y).fst = x.val.hom.map.hom y) (D : Derivation k P P) : Aut x := by
   let ar := (E.trans (derivationDualNumberAlgEquiv D).toRingEquiv).trans E.symm
   have har (y) : E (ar y) = derivationDualNumberAlgHom D (E y) := E.apply_symm_apply _
-  let a : x.1.left.fiber ≃ₐ[x.1.left.base] x.1.left.fiber :=
+  let a : x.val.left.fiber ≃ₐ[x.val.left.base] x.val.left.fiber :=
     { ar with
       commutes' := fun s => by
         apply E.injective
@@ -270,15 +270,15 @@ private def derivationFiberAut {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
         rw [h, derivationDualNumberAlgHom_scalar] }
   apply fiberAutOfAlgEquiv x a
   intro y
-  change x.1.hom.map.hom (ar y) = x.1.hom.map.hom y
+  change x.val.hom.map.hom (ar y) = x.val.hom.map.hom y
   rw [← hr (ar y), har, (derivationDualNumberAlgHom_coordinates D (E y)).1, hr]
 
 private theorem derivationFiberAut_apply {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (ringDeformationProjection Λ k P).Fiber A)
-    (E : x.1.left.fiber ≃+* DualNumber P) (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.fiber ≃+* DualNumber P) (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hr : ∀ y, (E y).fst = x.1.hom.map.hom y) (D : Derivation k P P)
-    (y : x.1.left.fiber) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map.hom y) (D : Derivation k P P)
+    (y : x.val.left.fiber) :
     E ((derivationFiberAut x E c hs hr D).asIso.hom.val.left.map.hom y) =
       derivationDualNumberAlgHom D (E y) := by
   unfold derivationFiberAut fiberAutOfAlgEquiv
@@ -289,9 +289,9 @@ private theorem derivationFiberAut_apply {A : ArtinianLocalAlgCat.{u, w, w} Λ k
 /-- The `ε`-coefficient of the automorphism attached to `D`, on a constant `z`, is `D z`. -/
 private theorem derivationFiberAut_apply_snd {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (ringDeformationProjection Λ k P).Fiber A)
-    (E : x.1.left.fiber ≃+* DualNumber P) (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.fiber ≃+* DualNumber P) (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hr : ∀ y, (E y).fst = x.1.hom.map.hom y) (D : Derivation k P P) (z : P) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map.hom y) (D : Derivation k P P) (z : P) :
     (E ((derivationFiberAut x E c hs hr D).asIso.hom.val.left.map.hom
       (E.symm (TrivSqZeroExt.inl z)))).snd = D z := by
   rw [derivationFiberAut_apply, E.apply_symm_apply, derivationDualNumberAlgHom_inl]
@@ -301,9 +301,9 @@ private theorem derivationFiberAut_apply_snd {A : ArtinianLocalAlgCat.{u, w, w} 
 `k`-derivations of `P` are exactly the automorphisms of that point in its fibre. -/
 private def derivationMulEquivFiberAut {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (ringDeformationProjection Λ k P).Fiber A)
-    (E : x.1.left.fiber ≃+* DualNumber P) (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.fiber ≃+* DualNumber P) (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hr : ∀ y, (E y).fst = x.1.hom.map.hom y) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map.hom y) :
     Multiplicative (Derivation k P P) ≃* Aut x := by
   let F : Multiplicative (Derivation k P P) →* Aut x :=
     { toFun := fun D => derivationFiberAut x E c hs hr D.toAdd
@@ -332,21 +332,21 @@ private def derivationMulEquivFiberAut {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
   · intro a
     let fr : DualNumber P →+* DualNumber P :=
       E.toRingHom.comp (a.asIso.hom.val.left.map.hom.comp E.symm.toRingHom)
-    have hes (s : x.1.left.base) :
-        E (algebraMap x.1.left.base x.1.left.fiber s) =
+    have hes (s : x.val.left.base) :
+        E (algebraMap x.val.left.base x.val.left.fiber s) =
           dualNumberRingHom (algebraMap k P) (c s) := by
       simpa [Algebra.smul_def] using hs s 1
-    have hfix (s : x.1.left.base) :
-        a.asIso.hom.val.left.map.hom (algebraMap x.1.left.base x.1.left.fiber s) =
-          algebraMap x.1.left.base x.1.left.fiber s := by
+    have hfix (s : x.val.left.base) :
+        a.asIso.hom.val.left.map.hom (algebraMap x.val.left.base x.val.left.fiber s) =
+          algebraMap x.val.left.base x.val.left.fiber s := by
       simpa [FlatAlgebraCategory.baseMap, fiberAut_base_eq_id x a] using
         congrArg (fun f => f.hom s) a.asIso.hom.val.left.cartesian.w
-    have hbase (s : x.1.left.base) :
+    have hbase (s : x.val.left.base) :
         fr (dualNumberRingHom (algebraMap k P) (c s)) =
           dualNumberRingHom (algebraMap k P) (c s) := by
       rw [← hes s]
       change E (a.asIso.hom.val.left.map.hom
-        (E.symm (E (algebraMap x.1.left.base x.1.left.fiber s)))) = _
+        (E.symm (E (algebraMap x.val.left.base x.val.left.fiber s)))) = _
       rw [E.symm_apply_apply, hfix, hes]
     let f : DualNumber P →ₐ[k] DualNumber P :=
       { fr with
@@ -360,8 +360,8 @@ private def derivationMulEquivFiberAut {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
         ext <;> simp [dualNumberRingHom]
       change fr DualNumber.eps = DualNumber.eps
       simpa only [hc] using hbase (c.symm DualNumber.eps)
-    have hared (y : x.1.left.fiber) :
-        x.1.hom.map.hom (a.asIso.hom.val.left.map.hom y) = x.1.hom.map.hom y :=
+    have hared (y : x.val.left.fiber) :
+        x.val.hom.map.hom (a.asIso.hom.val.left.map.hom y) = x.val.hom.map.hom y :=
       congrArg (fun q => q.map.hom y) (Over.w a.asIso.hom.val)
     have hred (z : P) : (f (TrivSqZeroExt.inl z)).fst = z := by
       change (E (a.asIso.hom.val.left.map.hom (E.symm (TrivSqZeroExt.inl z)))).fst = z
@@ -406,11 +406,11 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquivDerivation
         (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
         (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
         (hpair : IsCanonicalDualNumberPair g e)
-        (i : x₀.1 ⟶ xε.1) (hi : (ringDeformationProjection Λ k P).IsHomLift g i),
-        ∃ c : xε.1.left.fiber ≃+* DualNumber P,
-          (∀ y : xε.1.left.fiber, (c y).fst = xε.1.hom.map y) ∧
-          (∀ y : x₀.1.left.fiber,
-            c (i.left.map y) = TrivSqZeroExt.inl (x₀.1.hom.map y)) ∧
+        (i : x₀.val ⟶ xε.val) (hi : (ringDeformationProjection Λ k P).IsHomLift g i),
+        ∃ c : xε.val.left.fiber ≃+* DualNumber P,
+          (∀ y : xε.val.left.fiber, (c y).fst = xε.val.hom.map y) ∧
+          (∀ y : x₀.val.left.fiber,
+            c (i.left.map y) = TrivSqZeroExt.inl (x₀.val.hom.map y)) ∧
           ∃ E : infinitesimalAutomorphismGroup hp g e hpair i hi ≃*
             Multiplicative (Derivation k P P),
             (∀ (a : infinitesimalAutomorphismGroup hp g e hpair i hi) (y : P),
@@ -428,26 +428,26 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquivDerivation
   refine ⟨hp, ?_⟩
   intro Aε x₀ xε g e hpair i hi
   obtain ⟨i₀, iε, hg, -, -⟩ := id hpair
-  have hb₀ : x₀.1.left.base = residueFieldObject.{u, w, w} Λ k := x₀.2
-  have hbε : xε.1.left.base = Aε := xε.2
-  have hfield₀ : IsField x₀.1.left.base := by
+  have hb₀ : x₀.val.left.base = residueFieldObject.{u, w, w} Λ k := x₀.property
+  have hbε : xε.val.left.base = Aε := xε.property
+  have hfield₀ : IsField x₀.val.left.base := by
     rw [hb₀]
     change IsField (ULift.{w} k)
     exact MulEquiv.isField (Field.toIsField k) (ULift.ringEquiv : ULift.{w, w} k ≃+* k)
   have hbij := artinianLocalAlgHom_bijective_of_isField _ _ hfield₀ (Field.toIsField k)
-    x₀.1.hom.base
-  let b : x₀.1.left.base ≃+* k := RingEquiv.ofBijective x₀.1.hom.base.hom.toRingHom hbij
-  have : IsIso x₀.1.hom.base := ArtinianLocalAlgCat.isIso_of_bijective_hom _ hbij
-  have : IsIso (FlatAlgebraCategory.baseMap x₀.1.hom.base) := by
-    change IsIso (CommRingCat.ofHom x₀.1.hom.base.hom.toRingHom)
+    x₀.val.hom.base
+  let b : x₀.val.left.base ≃+* k := RingEquiv.ofBijective x₀.val.hom.base.hom.toRingHom hbij
+  have : IsIso x₀.val.hom.base := ArtinianLocalAlgCat.isIso_of_bijective_hom _ hbij
+  have : IsIso (FlatAlgebraCategory.baseMap x₀.val.hom.base) := by
+    change IsIso (CommRingCat.ofHom x₀.val.hom.base.hom.toRingHom)
     exact (RingEquiv.toCommRingCatIso b).isIso_hom
-  have hmap : IsIso x₀.1.hom.map := x₀.1.hom.cartesian.isIso_inl_of_isIso
-  let a : x₀.1.left.fiber ≃+* P :=
-    RingEquiv.ofBijective x₀.1.hom.map.hom
-      ((ConcreteCategory.isIso_iff_bijective x₀.1.hom.map).mp hmap)
+  have hmap : IsIso x₀.val.hom.map := x₀.val.hom.cartesian.isIso_inl_of_isIso
+  let a : x₀.val.left.fiber ≃+* P :=
+    RingEquiv.ofBijective x₀.val.hom.map.hom
+      ((ConcreteCategory.isIso_iff_bijective x₀.val.hom.map).mp hmap)
   let B := (ringEquivOfIso (eqToIso hb₀)).trans i₀.toRingEquiv
   let C := (ringEquivOfIso (eqToIso hbε)).trans iε.toRingEquiv
-  have hC (r : x₀.1.left.base) : C (i.left.base.hom r) = TrivSqZeroExt.inl (B r) := by
+  have hC (r : x₀.val.left.base) : C (i.left.base.hom r) = TrivSqZeroExt.inl (B r) := by
     have hh : (eqToHom hbε).hom (i.left.base.hom r) = g.hom ((eqToHom hb₀).hom r) :=
       congrArg (fun f => f.hom r) (IsHomLift.commSq (ringDeformationProjection Λ k P) g i).w
     change iε ((eqToHom hbε).hom (i.left.base.hom r)) =
@@ -456,100 +456,100 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquivDerivation
     exact AlgHom.congr_fun hg ((eqToHom hb₀).hom r)
   let B' := B.symm.trans b
   let cBase := C.trans (dualNumberRingEquiv B')
-  have hc (r : x₀.1.left.base) :
+  have hc (r : x₀.val.left.base) :
       cBase (i.left.base.hom r) = TrivSqZeroExt.inl (b r) := by
     change dualNumberRingEquiv B' (C (i.left.base.hom r)) = _
     rw [hC]
     ext <;> simp [dualNumberRingEquiv, dualNumberRingHom, B']
-  have ha (r : x₀.1.left.base) (x : x₀.1.left.fiber) : a (r • x) = b r • a x := by
-    have hcomm : x₀.1.hom.map.hom (algebraMap x₀.1.left.base x₀.1.left.fiber r) =
-        algebraMap k P (x₀.1.hom.base.hom r) :=
-      congrArg (fun f => f.hom r) x₀.1.hom.cartesian.w
+  have ha (r : x₀.val.left.base) (x : x₀.val.left.fiber) : a (r • x) = b r • a x := by
+    have hcomm : x₀.val.hom.map.hom (algebraMap x₀.val.left.base x₀.val.left.fiber r) =
+        algebraMap k P (x₀.val.hom.base.hom r) :=
+      congrArg (fun f => f.hom r) x₀.val.hom.cartesian.w
     rw [Algebra.smul_def, Algebra.smul_def]
-    change x₀.1.hom.map.hom (algebraMap x₀.1.left.base x₀.1.left.fiber r * x) =
+    change x₀.val.hom.map.hom (algebraMap x₀.val.left.base x₀.val.left.fiber r * x) =
       algebraMap k P (b r) * a x
     rw [map_mul, hcomm]
     congr 1
-  let : Algebra x₀.1.left.base xε.1.left.base := i.left.base.hom.toAlgebra
-  let : Algebra x₀.1.left.base x₀.1.left.fiber := x₀.1.left.algebra
-  let : Algebra xε.1.left.base xε.1.left.fiber := xε.1.left.algebra
-  let : Algebra x₀.1.left.fiber xε.1.left.fiber := i.left.map.hom.toAlgebra
-  let : Algebra x₀.1.left.base xε.1.left.fiber :=
-    (i.left.map.hom.comp (algebraMap x₀.1.left.base x₀.1.left.fiber)).toAlgebra
-  have hbaseSquare : i.left.map.hom.comp (algebraMap x₀.1.left.base x₀.1.left.fiber) =
-      (algebraMap xε.1.left.base xε.1.left.fiber).comp i.left.base.hom.toRingHom :=
+  let : Algebra x₀.val.left.base xε.val.left.base := i.left.base.hom.toAlgebra
+  let : Algebra x₀.val.left.base x₀.val.left.fiber := x₀.val.left.algebra
+  let : Algebra xε.val.left.base xε.val.left.fiber := xε.val.left.algebra
+  let : Algebra x₀.val.left.fiber xε.val.left.fiber := i.left.map.hom.toAlgebra
+  let : Algebra x₀.val.left.base xε.val.left.fiber :=
+    (i.left.map.hom.comp (algebraMap x₀.val.left.base x₀.val.left.fiber)).toAlgebra
+  have hbaseSquare : i.left.map.hom.comp (algebraMap x₀.val.left.base x₀.val.left.fiber) =
+      (algebraMap xε.val.left.base xε.val.left.fiber).comp i.left.base.hom.toRingHom :=
     congrArg
-      (fun f : CommRingCat.of x₀.1.left.base ⟶ CommRingCat.of xε.1.left.fiber => f.hom)
+      (fun f : CommRingCat.of x₀.val.left.base ⟶ CommRingCat.of xε.val.left.fiber => f.hom)
       i.left.cartesian.w
-  have : IsScalarTower x₀.1.left.base x₀.1.left.fiber xε.1.left.fiber :=
+  have : IsScalarTower x₀.val.left.base x₀.val.left.fiber xε.val.left.fiber :=
     IsScalarTower.of_algebraMap_eq' rfl
-  have : IsScalarTower x₀.1.left.base xε.1.left.base xε.1.left.fiber :=
+  have : IsScalarTower x₀.val.left.base xε.val.left.base xε.val.left.fiber :=
     IsScalarTower.of_algebraMap_eq' hbaseSquare
-  have hpush : Algebra.IsPushout x₀.1.left.base x₀.1.left.fiber
-      xε.1.left.base xε.1.left.fiber :=
+  have hpush : Algebra.IsPushout x₀.val.left.base x₀.val.left.fiber
+      xε.val.left.base xε.val.left.fiber :=
     CommRingCat.isPushout_iff_isPushout.mp i.left.cartesian
-  have : Algebra.IsPushout x₀.1.left.base xε.1.left.base x₀.1.left.fiber xε.1.left.fiber :=
+  have : Algebra.IsPushout x₀.val.left.base xε.val.left.base x₀.val.left.fiber xε.val.left.fiber :=
     Algebra.IsPushout.symm hpush
   obtain ⟨E₀, hEtmul⟩ := exists_tensorRingEquivDualNumber b cBase hc a ha
-  let E : xε.1.left.fiber ≃+* DualNumber P :=
-    ((Algebra.IsPushout.equiv x₀.1.left.base xε.1.left.base
-      x₀.1.left.fiber xε.1.left.fiber).toRingEquiv.symm).trans E₀
-  have hEi (y : x₀.1.left.fiber) :
+  let E : xε.val.left.fiber ≃+* DualNumber P :=
+    ((Algebra.IsPushout.equiv x₀.val.left.base xε.val.left.base
+      x₀.val.left.fiber xε.val.left.fiber).toRingEquiv.symm).trans E₀
+  have hEi (y : x₀.val.left.fiber) :
       E (i.left.map.hom y) = TrivSqZeroExt.inl (a y) := by
-    change E₀ ((Algebra.IsPushout.equiv x₀.1.left.base xε.1.left.base
-      x₀.1.left.fiber xε.1.left.fiber).symm (algebraMap _ _ y)) = _
+    change E₀ ((Algebra.IsPushout.equiv x₀.val.left.base xε.val.left.base
+      x₀.val.left.fiber xε.val.left.fiber).symm (algebraMap _ _ y)) = _
     rw [Algebra.IsPushout.equiv_symm_algebraMap_right, hEtmul]
     simp [dualNumberRingHom]
-  have hEfst (y : xε.1.left.fiber) : (E y).fst = xε.1.hom.map.hom y := by
-    let qbase : xε.1.left.base →+* k := xε.1.hom.base.hom.toRingHom
-    let qfiber : xε.1.left.fiber →+* P := xε.1.hom.map.hom
-    let t : xε.1.left.base := cBase.symm DualNumber.eps
+  have hEfst (y : xε.val.left.fiber) : (E y).fst = xε.val.hom.map.hom y := by
+    let qbase : xε.val.left.base →+* k := xε.val.hom.base.hom.toRingHom
+    let qfiber : xε.val.left.fiber →+* P := xε.val.hom.map.hom
+    let t : xε.val.left.base := cBase.symm DualNumber.eps
     have ht : qbase t = 0 := by
       have hnil : t * t = 0 := cBase.injective (by simp [t])
       exact mul_self_eq_zero.mp (by simpa only [map_mul, map_zero] using congrArg qbase hnil)
-    have hqbase (s : xε.1.left.base) : qbase s = (cBase s).fst := by
+    have hqbase (s : xε.val.left.base) : qbase s = (cBase s).fst := by
       have hs := eq_map_fst_add_map_snd_mul i.left.base.hom.toRingHom b cBase hc s
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at hs
       rw [hs, map_add, map_mul, ht]
       have h0 : qbase (i.left.base.hom (b.symm (cBase s).fst)) =
           b (b.symm (cBase s).fst) := by
-        have hh : xε.1.hom.base.hom (i.left.base.hom (b.symm (cBase s).fst)) =
-            x₀.1.hom.base.hom (b.symm (cBase s).fst) :=
+        have hh : xε.val.hom.base.hom (i.left.base.hom (b.symm (cBase s).fst)) =
+            x₀.val.hom.base.hom (b.symm (cBase s).fst) :=
           congrArg (fun f => f.base.hom (b.symm (cBase s).fst)) (Over.w i)
-        change xε.1.hom.base.hom (i.left.base.hom (b.symm (cBase s).fst)) = _
+        change xε.val.hom.base.hom (i.left.base.hom (b.symm (cBase s).fst)) = _
         rw [hh]
         rfl
       rw [map_add, map_mul, hc, hc, h0, b.apply_symm_apply]
       simp
-    have hqmap (x : x₀.1.left.fiber) : qfiber (i.left.map.hom x) = a x :=
+    have hqmap (x : x₀.val.left.fiber) : qfiber (i.left.map.hom x) = a x :=
       congrArg (fun f => f.map.hom x) (Over.w i)
-    change (E₀ ((Algebra.IsPushout.equiv x₀.1.left.base xε.1.left.base
-      x₀.1.left.fiber xε.1.left.fiber).symm y)).fst = qfiber y
-    obtain ⟨z, rfl⟩ := (Algebra.IsPushout.equiv x₀.1.left.base
-      xε.1.left.base x₀.1.left.fiber xε.1.left.fiber).surjective y
+    change (E₀ ((Algebra.IsPushout.equiv x₀.val.left.base xε.val.left.base
+      x₀.val.left.fiber xε.val.left.fiber).symm y)).fst = qfiber y
+    obtain ⟨z, rfl⟩ := (Algebra.IsPushout.equiv x₀.val.left.base
+      xε.val.left.base x₀.val.left.fiber xε.val.left.fiber).surjective y
     induction z using TensorProduct.inductionOn with
     | add z z' hz hz' => simp only [map_add, TrivSqZeroExt.fst_add, hz, hz']
     | tmul s x =>
-        rw [(Algebra.IsPushout.equiv x₀.1.left.base xε.1.left.base
-          x₀.1.left.fiber xε.1.left.fiber).symm_apply_apply, hEtmul,
+        rw [(Algebra.IsPushout.equiv x₀.val.left.base xε.val.left.base
+          x₀.val.left.fiber xε.val.left.fiber).symm_apply_apply, hEtmul,
           Algebra.IsPushout.equiv_tmul]
-        have hcomm (s : xε.1.left.base) :
-            qfiber (algebraMap xε.1.left.base xε.1.left.fiber s) =
+        have hcomm (s : xε.val.left.base) :
+            qfiber (algebraMap xε.val.left.base xε.val.left.fiber s) =
               algebraMap k P (qbase s) :=
-          congrArg (fun f => f s) (congrArg (fun f => f.hom) xε.1.hom.cartesian.w)
-        have hinc : qfiber (algebraMap x₀.1.left.fiber xε.1.left.fiber x) = a x := hqmap x
+          congrArg (fun f => f s) (congrArg (fun f => f.hom) xε.val.hom.cartesian.w)
+        have hinc : qfiber (algebraMap x₀.val.left.fiber xε.val.left.fiber x) = a x := hqmap x
         rw [map_mul, hcomm, hinc, hqbase]
         simp [dualNumberRingHom]
   refine ⟨E, hEfst, hEi, ?_⟩
-  have hes (s : xε.1.left.base) :
-      E (algebraMap xε.1.left.base xε.1.left.fiber s) =
+  have hes (s : xε.val.left.base) :
+      E (algebraMap xε.val.left.base xε.val.left.fiber s) =
         dualNumberRingHom (algebraMap k P) (cBase s) := by
-    change E₀ ((Algebra.IsPushout.equiv x₀.1.left.base xε.1.left.base
-      x₀.1.left.fiber xε.1.left.fiber).symm
-        (algebraMap xε.1.left.base xε.1.left.fiber s)) = _
+    change E₀ ((Algebra.IsPushout.equiv x₀.val.left.base xε.val.left.base
+      x₀.val.left.fiber xε.val.left.fiber).symm
+        (algebraMap xε.val.left.base xε.val.left.fiber s)) = _
     rw [Algebra.IsPushout.equiv_symm_algebraMap_left, hEtmul]
     simp [dualNumberRingHom]
-  have hs (s : xε.1.left.base) (y : xε.1.left.fiber) :
+  have hs (s : xε.val.left.base) (y : xε.val.left.fiber) :
       E (s • y) = dualNumberRingHom (algebraMap k P) (cBase s) * E y := by
     rw [Algebra.smul_def, map_mul, hes]
   have htop : infinitesimalAutomorphisms hp.cofibered g e hpair i hi = ⊤ := by
@@ -564,11 +564,11 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquivDerivation
       rw [fiberAut_base_eq_id xε γ, Category.id_comp]
     · ext y
       apply a.injective
-      have hR (z : xε.1.left.fiber) :
-          x₀.1.hom.map.hom (r.left.map.hom z) = xε.1.hom.map.hom z :=
+      have hR (z : xε.val.left.fiber) :
+          x₀.val.hom.map.hom (r.left.map.hom z) = xε.val.hom.map.hom z :=
         congrArg (fun f => f.map.hom z) (Over.w r)
-      change x₀.1.hom.map.hom (r.left.map.hom (γ.asIso.hom.val.left.map.hom y)) =
-        x₀.1.hom.map.hom (r.left.map.hom y)
+      change x₀.val.hom.map.hom (r.left.map.hom (γ.asIso.hom.val.left.map.hom y)) =
+        x₀.val.hom.map.hom (r.left.map.hom y)
       rw [hR, hR]
       exact congrArg (fun f => f.map.hom y) (Over.w γ.asIso.hom.val)
   let H : infinitesimalAutomorphismGroup hp g e hpair i hi ≃* Aut xε :=

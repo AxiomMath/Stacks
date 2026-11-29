@@ -1065,7 +1065,7 @@ theorem exists_flatModuleLift_of_split [Algebra.FormallySmooth A' P']
   have hsmulR : ∀ (z : A' ⊗[A] P) (n : A' ⊗[A] M), z • n = splitTensorEndHom A' A P M z n :=
     fun _ _ => rfl
   have htowerR : IsScalarTower A' (A' ⊗[A] P) (A' ⊗[A] M) := ⟨fun x z n => by
-    rw [hsmulR, hsmulR, Algebra.smul_def, map_mul, Module.End.mul_apply]
+    rw [hsmulR, hsmulR, Algebra.smul_def, map_mul, mul_apply_eq_comp]
     exact splitTensorEndHom_algebraMap A' A P M _ _⟩
   let _ : Module (A' ⊗[A] P) M := Module.compHom M (algebraMap (A' ⊗[A] P) P)
   have _ : IsScalarTower (A' ⊗[A] P) P M :=

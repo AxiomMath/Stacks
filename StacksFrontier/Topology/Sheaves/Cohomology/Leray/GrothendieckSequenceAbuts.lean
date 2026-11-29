@@ -253,7 +253,7 @@ lemma isBounded_cohomologySpectralObjectFunctor_obj
     ((cohomologySpectralObjectFunctor Φ).obj K).IsBounded where
   exists_isZero_of_le n := by
     obtain ⟨m, hm⟩ : ∃ m : ℤ, DerivedCategory.Plus.IsGE K m :=
-      ⟨K.2.choose, (DerivedCategory.Plus.isGE_ι_obj_iff _ _).1 K.2.choose_spec⟩
+      ⟨K.property.choose, (DerivedCategory.Plus.isGE_ι_obj_iff _ _).1 K.property.choose_spec⟩
     refine ⟨m, fun i j hij hj ↦ ?_⟩
     change IsZero ((DerivedCategory.Plus.homologyFunctor C n).obj
       (Φ.obj ((DerivedCategory.Plus.TStructure.t.eTruncGE.obj i).obj

@@ -34,6 +34,13 @@ deduces that the two categories of pairs are the same
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory DividedPowers
@@ -122,7 +129,7 @@ def tensorPowerOneFormsEquivForms :
     ((completedFormsOfCompletionEquiv s.p (s.A : Type u) (T₀).object.dividedPowers hE₀ 1).trans
     (completedDividedPowerFormsAlgebraCongr s.p (s.A : Type u)
       (B := AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object)
-      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).1 1
+      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).val 1
       inferInstance (algebraBaseEnvelopeCompletion E₀ s.p hE₀)
       (Algebra.algebra_ext _ _ fun _ ↦ rfl))) :
     _ ≃ₗ[AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object] _)
@@ -154,7 +161,7 @@ theorem tensorPowerOneFormsEquiv_apply (ω : completedTensorPowerDifferentials s
     letI : Algebra (s.A : Type u) (T₀).object := (T₀).structureMap.toRingHom.toAlgebra
     tensorPowerOneFormsEquiv s g hg ω = completedDividedPowerFormsAlgebraCongr s.p (s.A : Type u)
       (B := AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object)
-      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).1 1
+      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).val 1
       inferInstance (algebraBaseEnvelopeCompletion E₀ s.p hE₀)
       (Algebra.algebra_ext _ _ fun _ ↦ rfl)
       (completedFormsOfCompletionEquiv s.p (s.A : Type u) (T₀).object.dividedPowers hE₀ 1
@@ -168,7 +175,7 @@ theorem tensorPowerOneFormsEquivAux_derivation
     letI : Algebra (s.A : Type u) (T₀).object := (T₀).structureMap.toRingHom.toAlgebra
     completedDividedPowerFormsAlgebraCongr s.p (s.A : Type u)
       (B := AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object)
-      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).1 1
+      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).val 1
       inferInstance (algebraBaseEnvelopeCompletion E₀ s.p hE₀)
       (Algebra.algebra_ext _ _ fun _ ↦ rfl)
       (completedFormsOfCompletionEquiv s.p (s.A : Type u) (T₀).object.dividedPowers hE₀ 1
@@ -176,14 +183,14 @@ theorem tensorPowerOneFormsEquivAux_derivation
     @completedDividedPowerDifferentialOnRing s.p (s.A : Type u) _
       (AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object) _
       (algebraBaseEnvelopeCompletion E₀ s.p hE₀) _
-      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).1 x := by
+      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).val x := by
   let : Algebra (s.A : Type u) (T₀).object := (T₀).structureMap.toRingHom.toAlgebra
   have h1 := tensorPowerOneFormsEquivAux₁_derivation s g hg x
   have h2 := completedFormsOfCompletionEquiv_completedFormsDifferential s.p (s.A : Type u)
     (T₀).object.dividedPowers hE₀ x
   have h3 := completedDividedPowerFormsAlgebraCongr_differentialOnRing s.p (s.A : Type u)
     (B := AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object)
-    (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).1
+    (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).val
     inferInstance (algebraBaseEnvelopeCompletion E₀ s.p hE₀)
     (Algebra.algebra_ext _ _ fun _ ↦ rfl) x
   refine (DFunLike.congr_arg _ ((DFunLike.congr_arg _ h1).trans h2)).trans h3
@@ -208,7 +215,7 @@ theorem tensorPowerOneFormsEquivForms_apply (ω : completedTensorPowerDifferenti
     letI : Algebra (s.A : Type u) (T₀).object := (T₀).structureMap.toRingHom.toAlgebra
     tensorPowerOneFormsEquivForms s g ω = completedDividedPowerFormsAlgebraCongr s.p (s.A : Type u)
       (B := AdicCompletion (pAdicIdeal (A := ((T₀).object : Type u)) s.p) (T₀).object)
-      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).1 1
+      (completedDividedPowers (T₀).object.ideal (T₀).object.dividedPowers s.p hE₀).val 1
       inferInstance (algebraBaseEnvelopeCompletion E₀ s.p hE₀)
       (Algebra.algebra_ext _ _ fun _ ↦ rfl)
       (completedFormsOfCompletionEquiv s.p (s.A : Type u) (T₀).object.dividedPowers hE₀ 1

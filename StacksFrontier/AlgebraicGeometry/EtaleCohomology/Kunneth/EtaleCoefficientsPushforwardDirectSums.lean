@@ -49,6 +49,10 @@ All in the namespace `Stacks.EtaleCohomology.EtaleCoefficients`.
 * [Stacks Project, Tag 09Z1](https://stacks.math.columbia.edu/tag/09Z1)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.enoughInjectives_ringedTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.isGrothendieckAbelian_ringedTopos
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -104,13 +108,20 @@ def siteAbelianDirectImageIso :
 /-! ### Higher direct images of sheaves of modules -/
 
 /-- The direct image `f_*` of sheaves of `Λ̲`-modules preserves finite limits. -/
-instance : PreservesFiniteLimits (ringedToposHom Λ f).pushforwardTopos :=
+theorem preservesFiniteLimits_ringedToposHom_pushforwardTopos :
+    PreservesFiniteLimits (ringedToposHom Λ f).pushforwardTopos :=
   have := (ringedToposHom Λ f).pullbackPushforwardAdjunctionTopos.rightAdjoint_preservesLimits
   inferInstance
 
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteLimits_ringedToposHom_pushforwardTopos
+
 /-- The direct image `f_*` of sheaves of `Λ̲`-modules is additive. -/
-instance : (ringedToposHom Λ f).pushforwardTopos.Additive :=
+theorem additive_ringedToposHom_pushforwardTopos : (ringedToposHom Λ f).pushforwardTopos.Additive :=
   Functor.additive_of_preserves_binary_products _
+
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.additive_ringedToposHom_pushforwardTopos
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -126,10 +137,6 @@ theorem rightAcyclic_siteAbelianDirectImage_toSheaf (I : SheafOfModules.{u + 1} 
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
   exact Stacks.Cohomology.InjectiveModuleSheafAcyclicity.isZero_higherDirectImage_toSheaf_succ.{0}
     (topology Y) (topology X) (baseChange f) (etaleRing Λ X) I q
-
-/-- Forgetting the module structure of a sheaf of `Λ̲`-modules preserves homology. -/
-instance : (SheafOfModules.toSheaf.{u + 1} (etaleRing Λ Y)).PreservesHomology :=
-  Functor.preservesHomologyOfExact _
 
 /-- The equivalence `siteSheafEquiv Y` of abelian sheaves preserves homology. -/
 instance : (siteSheafEquiv Y).functor.PreservesHomology :=
@@ -178,16 +185,13 @@ def rightDerivedPushforwardToposIso (q : ℕ) :
     Functor.isoWhiskerLeft _ (rightDerivedSiteAbelianDirectImageIso f q) ≪≫
     (Functor.associator _ _ _).symm
 
-/-- Taking the underlying abelian sheaf on the small étale site commutes with direct sums. -/
-instance (I : Type (u + 1)) : PreservesColimitsOfShape (Discrete I) (etaleToSheaf Λ X) :=
-  have : PreservesColimitsOfShape (Discrete I)
-      (SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X)) :=
-    SheafOfModules.preservesColimitsOfShape_toSheaf _
-  inferInstance
-
 /-- Taking the underlying abelian sheaf on the small étale site reflects direct sums. -/
-instance (I : Type (u + 1)) : ReflectsColimitsOfShape (Discrete I) (etaleToSheaf Λ X) :=
+theorem reflectsColimitsOfShape_discrete_etaleToSheaf
+    (I : Type (u + 1)) : ReflectsColimitsOfShape (Discrete I) (etaleToSheaf Λ X) :=
   reflectsColimitsOfShape_of_reflectsIsomorphisms
+
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.reflectsColimitsOfShape_discrete_etaleToSheaf
 
 /-- A sheaf of `Λ̲`-modules whose underlying abelian sheaf on the small étale site is zero is
 zero. -/

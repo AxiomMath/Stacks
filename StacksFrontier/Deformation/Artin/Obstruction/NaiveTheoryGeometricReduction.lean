@@ -119,10 +119,10 @@ public theorem exists_affineOpen_isClosed_mapsTo {T S : Scheme.{u}} (f : T ⟶ S
   have hmem : t₀ ∈ T.finiteTypePoints := ht₀
   rw [T.finiteTypePoints_eq_iUnion_affineOpens] at hmem
   obtain ⟨W, x, hxc, rfl⟩ := Set.mem_iUnion.mp hmem
-  have hxO : (x : T) ∈ (W.1 ⊓ f ⁻¹ᵁ Λ : T.Opens) := ⟨x.2, hΛ⟩
+  have hxO : (x : T) ∈ (W.val ⊓ f ⁻¹ᵁ Λ : T.Opens) := ⟨x.property, hΛ⟩
   obtain ⟨-, ⟨V, hVaff, rfl⟩, hxV, hVsub⟩ :=
-    T.isBasis_affineOpens.exists_subset_of_mem_open hxO (W.1 ⊓ f ⁻¹ᵁ Λ).isOpen
-  have hVW : V ≤ W.1 := fun y hy => (hVsub hy).1
+    T.isBasis_affineOpens.exists_subset_of_mem_open hxO (W.val ⊓ f ⁻¹ᵁ Λ).isOpen
+  have hVW : V ≤ W.val := fun y hy => (hVsub hy).1
   have hVΛ : V ≤ f ⁻¹ᵁ Λ := fun y hy => (hVsub hy).2
   refine ⟨V, hxV, hVaff, ?_, hVΛ⟩
   exact mem_closedPoints_iff.mp (preimage_closedPoints_subset
@@ -141,12 +141,12 @@ public theorem isFiniteTypePoint_of_isOpenImmersion {T T' : Scheme.{u}} (f : T' 
   have htV : t ∈ f ⁻¹ᵁ V := by
     change f.base t ∈ V
     rw [← hyeq]
-    exact y.2
+    exact y.property
   change t ∈ T'.finiteTypePoints
   rw [T'.finiteTypePoints_eq_iUnion_opens]
   refine Set.mem_iUnion.mpr ⟨f ⁻¹ᵁ V, ⟨t, htV⟩, ?_, rfl⟩
-  refine isClosed_singleton_of_isOpenEmbedding (g := fun s : (f ⁻¹ᵁ V : T'.Opens) => f.base s.1)
-    (f.isOpenEmbedding.comp (f ⁻¹ᵁ V).isOpen.isOpenEmbedding_subtypeVal) (fun s => s.2)
+  refine isClosed_singleton_of_isOpenEmbedding (g := fun s : (f ⁻¹ᵁ V : T'.Opens) => f.base s.val)
+    (f.isOpenEmbedding.comp (f ⁻¹ᵁ V).isOpen.isOpenEmbedding_subtypeVal) (fun s => s.property)
     ⟨t, htV⟩ ?_
   rw [show (⟨f.base t, htV⟩ : V) = y from Subtype.ext hyeq.symm]
   exact mem_closedPoints_iff.mp hyc
@@ -262,9 +262,9 @@ public theorem toScheme_map_restrictedSiteHom :
 immersion `Spec A ⟶ U`, and the restriction comes with an arrow to `x` whose underlying
 morphism of schemes is that open immersion. -/
 public theorem exists_restrictedLift (hp : p.IsFiberedInGroupoids) :
-    ∃ (obj : p.Fiber (restrictedSiteAlgebra B S hS p x hA jA).over) (ρ : obj.1 ⟶ x),
+    ∃ (obj : p.Fiber (restrictedSiteAlgebra B S hS p x hA jA).over) (ρ : obj.val ⟶ x),
       schemeMap (p ⋙ Over.post B.inclusion)
-        (congrArg ((Over.post B.inclusion).obj) obj.2) rfl ρ = jA := by
+        (congrArg ((Over.post B.inclusion).obj) obj.property) rfl ρ = jA := by
   obtain ⟨y, φ, hφ⟩ := hp.exists_lift (restrictedSiteHom B S hS p x hA jA) x rfl
   have := hφ
   refine ⟨⟨y, IsHomLift.domain_eq p (restrictedSiteHom B S hS p x hA jA) φ⟩, φ, ?_⟩

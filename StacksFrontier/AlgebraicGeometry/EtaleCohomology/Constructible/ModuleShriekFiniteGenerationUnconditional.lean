@@ -53,7 +53,7 @@ attribute [local instance] hasProductsModuleMax hasLimitsOfSizeModuleMax
 
 variable [IsNoetherianRing Λ]
 
-variable [CompactSpace X.1] [QuasiSeparatedSpace X.1]
+variable [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
 
 attribute [local instance] smallEtaleHasSheafifyModuleMax
 
@@ -62,7 +62,7 @@ end GeneralRing
 section SelfRing
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (u + 1)) [CommRing Λ]
-  [IsNoetherianRing Λ] [CompactSpace X.1] [QuasiSeparatedSpace X.1]
+  [IsNoetherianRing Λ] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
 
 attribute [local instance] smallEtaleHasSheafifyModuleMax
 

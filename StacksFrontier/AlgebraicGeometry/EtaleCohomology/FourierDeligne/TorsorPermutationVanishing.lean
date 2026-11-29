@@ -341,7 +341,7 @@ def torsorRetractIncl : M ⟶ permModule m ι hY :=
         apply Multiplicative.toAdd.injective
         simp only [toAdd_mul, toAdd_ofAdd, toAdd_inv]
         abel
-      rw [hM, ← Module.End.mul_apply, ← map_mul, he])
+      rw [hM, ← mul_apply_eq_comp, ← map_mul, he])
 
 /-- `φ ↦ #K⁻¹ ∑_y ρ(δ(y)) φ(y)` from `ℤ/m[Y] ⊗ M` to `M`, a retraction of
 `Stacks.EtaleCohomology.torsorRetractIncl`. -/
@@ -371,7 +371,7 @@ def torsorRetractProj : permModule m ι hY ⟶ M :=
         apply Multiplicative.toAdd.injective
         simp only [toAdd_mul, toAdd_ofAdd, toAdd_inv]
         abel
-      rw [← Module.End.mul_apply, ← map_mul, he]
+      rw [← mul_apply_eq_comp, ← map_mul, he]
       rfl)
 
 include hτadd hκ hM in
@@ -386,8 +386,8 @@ theorem torsorRetractIncl_comp_proj [Nonempty Y] :
     simp only [Module.Basis.sum_repr]
     have h : ∀ y : Y, ρ (Multiplicative.ofAdd (torsorDiff τ htr y₀ y))
         (ρ (Multiplicative.ofAdd (-torsorDiff τ htr y₀ y)) v) = v := fun y => by
-      rw [← Module.End.mul_apply, ← map_mul, ← ofAdd_add, add_neg_cancel, ofAdd_zero, map_one,
-        Module.End.one_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, ← ofAdd_add, add_neg_cancel, ofAdd_zero, map_one,
+        one_apply_eq_self]
     simp only [h, Finset.sum_const, Finset.card_univ, ← card_eq_of_torsor τ htr]
     rw [← Nat.cast_smul_eq_nsmul (ZMod m), smul_smul, torsorCardInv_mul, one_smul]
 
@@ -408,7 +408,7 @@ theorem torsorRetractIncl_comp_permAverage :
           (∑ a : K, ρ (Multiplicative.ofAdd a) v) := by
       rw [map_sum]
       refine Fintype.sum_equiv (Equiv.neg K) _ _ fun a => ?_
-      rw [torsorDiff_apply τ htr hτadd, ← Module.End.mul_apply, ← map_mul, ← ofAdd_add]
+      rw [torsorDiff_apply τ htr hτadd, ← mul_apply_eq_comp, ← map_mul, ← ofAdd_add]
       congr 3
       simp only [Equiv.neg_apply]
       abel

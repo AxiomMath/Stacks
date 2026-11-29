@@ -28,8 +28,6 @@ attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] DerivedCategory.homologyFunctor_linear
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorProjection_naturality
     {A : Type u} [CommRing A]
     {E F : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ} (α : E ⟶ F) (p : ℤ)
@@ -55,8 +53,6 @@ private theorem milnorProjection_naturality
   rw [← Category.assoc, ← (milnorTriangleMap α).comm₁, milnorTriangleMap_hom₂]
   simp only [Category.assoc, ← Functor.map_comp, Pi.map_π]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorProduct_naturality
     {A : Type u} [CommRing A]
     {E F : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ} (α : E ⟶ F) (p : ℤ)
@@ -77,8 +73,6 @@ private theorem milnorProduct_naturality
     milnorTriangleMap_hom₃, ← Functor.map_comp, ← Functor.map_comp,
     ← Functor.map_comp, ← Functor.map_comp, Pi.map_π]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorInclusion_naturality
     {A : Type u} [CommRing A]
     {E F : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ} (α : E ⟶ F) (p : ℤ)
@@ -114,7 +108,7 @@ private theorem milnorInclusion_naturality
       (CompletionSequences.moduleDifference A
         (F ⋙ Q ⋙ homologyFunctor (ModuleCat.{v} A) (p - 1)))
       (Limits.Pi.map (fun n : ℕ ↦ β.app ⟨n⟩))
-      (Limits.Pi.map (fun n : ℕ ↦ β.app ⟨n⟩)) (moduleDifference_naturality β) ≫ iF =
+      (Limits.Pi.map (fun n : ℕ ↦ β.app ⟨n⟩)) (moduleDifference_naturality β).symm ≫ iF =
         iE ≫ (homologyFunctor (ModuleCat.{v} A) p).map (milnorTriangleMap α).hom₁ := by
   dsimp only
   apply (cancel_epi (cokernel.π (CompletionSequences.moduleDifference A
@@ -165,8 +159,6 @@ private theorem principalComplexSystemMap_isIso
       (by dsimp [φ]; infer_instance)
   exact NatIso.isIso_of_isIso_app _
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorTriangleMap_isIso
     {A : Type u} [CommRing A]
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))]
@@ -310,8 +302,6 @@ theorem cochain_XIsoOfEq_hom_comp_v
   subst p'
   simp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private def mappingCoconeShiftIso
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K L : CochainComplex C ℤ} (d : K ⟶ L) (n : ℤ) :
@@ -348,8 +338,6 @@ private theorem mappingCoconeShiftIso_hom_fst
     comp_units_smul, smul_smul, Int.units_mul_self]
   exact cochain_XIsoOfEq_hom_comp_v _ _ _ _ (by omega) (by omega)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCoconeShiftIso_hom_snd
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K L : CochainComplex C ℤ} (d : K ⟶ L) (n p q : ℤ) (hpq : p + -1 = q) :
@@ -386,8 +374,8 @@ private theorem mappingCone_map_fst
     (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (h : d₁ ≫ b = a ≫ d₂)
     (p q : ℤ) (hpq : p + 1 = q) :
     (CochainComplex.mappingCone.map d₁ d₂ a b h).f p ≫
-        (CochainComplex.mappingCone.fst d₂).1.v p q hpq =
-      (CochainComplex.mappingCone.fst d₁).1.v p q hpq ≫ a.f q := by
+        (CochainComplex.mappingCone.fst d₂).val.v p q hpq =
+      (CochainComplex.mappingCone.fst d₁).val.v p q hpq ≫ a.f q := by
   simp [CochainComplex.mappingCone.ext_from_iff _ q p hpq,
     CochainComplex.mappingCone.map]
 
@@ -402,8 +390,6 @@ private theorem mappingCone_map_snd
   simp [CochainComplex.mappingCone.ext_from_iff _ (p + 1) p rfl,
     CochainComplex.mappingCone.map]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCone_shiftIso_naturality
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
@@ -424,8 +410,6 @@ private theorem mappingCone_shiftIso_naturality
   · simp [CochainComplex.mappingCone.shiftIso, Category.assoc,
       mappingCone_map_snd, CochainComplex.HomComplex.Cochain.shift_v']
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private def principalComplexSystemShiftMap
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m : ℤ) :
@@ -468,8 +452,6 @@ private theorem principalProductShiftMap_π
         (principalComplexSystemShiftMap f C m).app ⟨n⟩ := by
   simp [principalProductShiftMap, Category.assoc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalProductShiftMap_difference
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m : ℤ) :
@@ -492,8 +474,6 @@ private theorem principalProductShiftMap_difference
   dsimp only [Functor.comp_map] at h
   rw [h, Category.assoc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalProductShiftMap_unit
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m : ℤ) :
@@ -521,8 +501,6 @@ private def principalCompletionShiftMap
     (mappingCoconeTriangleMap _ _ (principalProductShiftMap f C m)
       (principalProductShiftMap f C m) (principalProductShiftMap_difference f C m)).hom₁
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionShiftMap_fst
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m : ℤ) :
@@ -538,8 +516,6 @@ private theorem principalCompletionShiftMap_fst
   rw [Category.assoc, mappingCoconeTriangleMap_fst,
     ← Category.assoc, mappingCoconeShiftIso_hom_fst]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionShiftMap_snd
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m p q : ℤ) (hpq : p + -1 = q) :
@@ -557,8 +533,6 @@ private theorem principalCompletionShiftMap_snd
     ← Category.assoc, mappingCoconeShiftIso_hom_snd]
   exact Linear.units_smul_comp _ _ _
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionShiftMap_projection
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m : ℤ) (n : ℕ) :
@@ -575,8 +549,6 @@ private theorem principalCompletionShiftMap_projection
   rw [← Category.assoc, principalCompletionShiftMap_fst, Category.assoc,
     principalProductShiftMap_π, Functor.map_comp, Category.assoc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionUnit_shift
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m : ℤ) :
@@ -599,8 +571,6 @@ private theorem principalCompletionUnit_shift
       ← Category.assoc, CompletionSequences.principalCompletionUnit,
       CochainComplex.mappingCocone.lift_f_snd_v]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem completionComparison_shift
     {A : Type u} [CommRing A] (f : A)
     {P : ObjectProperty (DerivedCategory (ModuleCat.{v} A))}
@@ -627,8 +597,6 @@ private theorem completionComparison_shift
     Category.assoc]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem homologyShiftIso_hom_app_Q_obj
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     (K : CochainComplex C ℤ) (m a a' : ℤ) (h : m + a = a') :
@@ -644,8 +612,6 @@ private theorem homologyShiftIso_hom_app_Q_obj
   rw [CategoryTheory.Functor.map_id]
   exact Category.id_comp _
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem singleHomology_shift_complex
     {C : Type u} [Category.{v} C] [Abelian C]
     (M : C) (m a a' : ℤ) (h : m + a = a') :
@@ -667,8 +633,6 @@ private theorem singleHomology_shift_complex
   simp [HomologicalComplex.singleObjXSelf,
     CochainComplex.shiftShortComplexFunctorIso_hom_app_τ₂,
     HomologicalComplex.singleObjXIsoOfEq, HomologicalComplex.XIsoOfEq]
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem singleHomology_shift
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
     (M : C) (m a a' : ℤ) (h : m + a = a') :
@@ -704,8 +668,6 @@ private theorem singleHomology_shift
 
 universe u₁ v₁
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem shiftMap_shift
     {C : Type u} [Category.{v} C] [HasShift C ℤ]
     {D : Type u₁} [Category.{v₁} D]
@@ -721,8 +683,6 @@ private theorem shiftMap_shift
     Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Category.assoc]
   simp only [← Functor.map_comp_assoc, shiftFunctorAdd'_eq_shiftFunctorAdd]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private abbrev completionConeBoundary
     {A : Type u} [CommRing A] (f : A)
     {F : DerivedCategory (ModuleCat.{v} A) ⥤ DerivedCategory (ModuleCat.{v} A)}
@@ -736,7 +696,6 @@ private abbrev completionConeBoundary
   (homologyFunctor (ModuleCat.{v} A) 0).homologySequenceδ
     (Q.mapTriangle.obj (CochainComplex.mappingCone.triangle (f ^ (n + 1) • 𝟙 C))) p q hpq
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem completionConeBoundary_naturality
     {A : Type u} [CommRing A]
@@ -771,8 +730,6 @@ private theorem completionConeBoundary_naturality
   erw [(homologyFunctor (ModuleCat.{v} A) 0).homologySequenceδ_naturality,
     hψ₁]
   rfl
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private abbrev principalCompletionBoundary
     {A : Type u} [CommRing A] (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (n : ℕ) :=
@@ -781,7 +738,6 @@ private abbrev principalCompletionBoundary
   Pi.π (fun n : ℕ ↦ (PrincipalTorsionTower.principalComplexSystem A f C).obj ⟨n⟩) n ≫
   (CochainComplex.mappingCone.triangle (f ^ (n + 1) • 𝟙 C)).mor₃
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionShiftMap_boundary
     {A : Type u} [CommRing A] (f : A)

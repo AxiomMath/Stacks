@@ -156,7 +156,7 @@ theorem isAlgebraicStack_of_restrictSquare_openCover
           c hc) ∧
       LocallyOfFiniteType (B.inclusion.map W.hom))
     (hsize : ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.1 = Spec (.of k) →
+      ∀ (V : BigFppfOver B S hS) (k : Type u) [Field k], V.left.obj = Spec (.of k) →
         Cardinal.mk k ≤ S.size →
         Cardinal.lift.{u, u + 1} (Cardinal.mk (Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber V)))) ≤
           Cardinal.lift.{u + 1, u} κ) :

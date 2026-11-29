@@ -21,8 +21,8 @@ The system is that of the discussion before Stacks 0CXX, run over the function f
 `K = k(A)` of `A` instead of over `k`:
 
 * `R_n = K[x, y] ⧸ (xy(x + y - 1)) ^ (n + 1)`, the thickenings of the triangle over `K`, regarded
-  as `k`-algebras (`Deformation.Artin.powQuotientDiagram`); its limit is the completion
-  `K[x, y]^∧` (`Deformation.Artin.isLimitAdicCompletionCone`);
+  as `k`-algebras (`Deformation.Artin.triangleLevelSystem`); its limit is the completion
+  `K[x, y]^∧` (`Deformation.Artin.isLimitTriangleCompletionCone`);
 * `ξ_n` is the object of `𝒳` over `Spec R_n` glued from trivial torsors along the generic point
   `η : Spec K ⟶ A` (`Deformation.Artin.triangleSystem`);
 * the class of `ξ_0` in `H¹_fppf(Spec R_0, A)` has infinite order, because `η` is not a torsion
@@ -49,6 +49,9 @@ that the statement has the hypotheses of the source.
 
 * `Deformation.Artin.abelianVarietyClassifyingStack`: the stack `[Spec(k)/A]`, the quotient
   stack of the trivial action on `Spec k` of the group algebraic space of `A`.
+* `Deformation.Artin.triangleLevelSystem` and `Deformation.Artin.triangleCompletionCone`: the
+  thickenings of the triangle over `K` as an inverse system of `k`-algebras, and its limit cone
+  with vertex `K[x, y]^∧`.
 * `Deformation.Artin.triangleLimitSite` and `Deformation.Artin.triangleLimitCocone`: the
   spectrum of `K[x, y]^∧` as an object of the big fppf site of `Spec k`, and the cocone of the
   thickenings with that vertex.
@@ -75,6 +78,13 @@ instance arguments, as everywhere in the library for the big fppf site (see
 has objects one universe above its morphisms and coefficients, and Mathlib provides none of them
 for such a site. The site itself is any big fppf site containing `Spec k`; `A`, the thickenings and
 the limit lie in it automatically.
+
+The witnesses of Stacks 0CXX and the facts about them (`Deformation.Artin.triangleLevelSystem`,
+`Deformation.Artin.triangleCompletionCone`, `Deformation.Artin.inclusion_map_triangleLimitSite_hom`,
+`Deformation.Artin.toScheme_map_triangleLimitCocone_ι_app`) are stated for a general field `K` and
+only then applied to the function field of `A`. Written at the function field directly, the
+polynomial ring would carry the commutative ring structure of the `CommRingCat` object, which agrees
+with that of the field only after the stalk at the generic point is unfolded.
 
 ## References
 
@@ -118,7 +128,7 @@ sequence of residues of polynomials. -/
 theorem mk_triangleCompletion_le :
     Cardinal.mk (triangleCompletion K) ≤ max Cardinal.aleph0 (Cardinal.mk K) ^ Cardinal.aleph0 := by
   have hinj : Function.Injective (fun (x : triangleCompletion K) (n : ℕ) =>
-      Function.surjInv (Submodule.Quotient.mk_surjective _) (x.1 n)) := fun x y h =>
+      Function.surjInv (Submodule.Quotient.mk_surjective _) (x.val n)) := fun x y h =>
     Subtype.ext (funext fun n => Function.injective_surjInv _ (congrFun h n))
   refine (Cardinal.mk_le_of_injective hinj).trans ?_
   rw [Cardinal.mk_arrow, Cardinal.mk_nat, Cardinal.lift_aleph0, Cardinal.lift_uzero]
@@ -196,7 +206,7 @@ theorem not_isOfFinAddOrder_quotientStackTrivialActionClass_ofGroupScheme_triang
     letI := functionFieldAlgebra A
     ¬ IsOfFinAddOrder (quotientStackTrivialActionClass.{w}
       (GroupAlgebraicSpace.ofGroupScheme (hS := hk) A hA)
-      (triangleObject A.left.functionField 𝒞 hk hRA hA (genericPointOverField A) 0).1) :=
+      (triangleObject A.left.functionField 𝒞 hk hRA hA (genericPointOverField A) 0).val) :=
   not_isOfFinAddOrder_quotientStackTrivialActionClass_triangleObject hA hRA hdim
 
 /-- **The system `ξ_0 ⟶ ξ_1 ⟶ ⋯` is not effective** over a base cocone over every object of
@@ -240,6 +250,36 @@ variable {k : Type u} [Field k] (K : Type u) [Field K] [Algebra k K] {𝒞 : Big
 abbrev specSystem (R : ℕᵒᵖ ⥤ CommAlgCat.{u} k) : ℕ ⥤ Scheme.{u} :=
   (R ⋙ forget₂ (CommAlgCat.{u} k) CommRingCat.{u}).rightOp ⋙ Scheme.Spec
 
+variable (k) in
+/-- The thickenings `K[x, y] ⧸ (xy(x + y - 1)) ^ (n + 1)` of the triangle over `K`, as an inverse
+system of `k`-algebras. -/
+abbrev triangleLevelSystem : ℕᵒᵖ ⥤ CommAlgCat.{u} k :=
+  powQuotientDiagram k (triangleIdeal K)
+
+variable (k) in
+/-- The cone over `Deformation.Artin.triangleLevelSystem` with vertex the completion
+`K[x, y]^∧`. -/
+abbrev triangleCompletionCone : Cone (triangleLevelSystem k K) :=
+  adicCompletionCone k (triangleIdeal K)
+
+variable (k) in
+/-- `Deformation.Artin.triangleCompletionCone` is a limit cone. -/
+def isLimitTriangleCompletionCone : IsLimit (triangleCompletionCone k K) :=
+  isLimitAdicCompletionCone k _
+
+variable (k) in
+/-- Every transition map of `Deformation.Artin.triangleLevelSystem` is surjective. -/
+theorem surjective_triangleLevelSystem_map {m n : ℕᵒᵖ} (f : m ⟶ n) :
+    Function.Surjective ((triangleLevelSystem k K).map f).hom :=
+  surjective_powQuotientDiagram_map k _ f
+
+variable (k) in
+/-- Every transition map of `Deformation.Artin.triangleLevelSystem` has locally nilpotent
+kernel. -/
+theorem locallyNilpotent_ker_triangleLevelSystem_map {m n : ℕᵒᵖ} (f : m ⟶ n) :
+    (RingHom.ker ((triangleLevelSystem k K).map f).hom.toRingHom).LocallyNilpotent :=
+  locallyNilpotent_ker_powQuotientDiagram_map k _ f
+
 /-- The scheme of the `n`-th level of `Deformation.Artin.triangleSiteSystem` is `Spec R_n`, for
 `R_n` the `n`-th level of the inverse system of thickenings of the triangle over `K`, regarded as
 `k`-algebras; this is the identity, natural in `n`. -/
@@ -265,6 +305,15 @@ variable (k) in
 def triangleLimitSite : BigFppfOver 𝒞 (Spec (.of k)) hk :=
   BigFppfOver.mk 𝒞 _ hk hL (specOverField k K (triangleCompletion K)).hom
 
+/-- The structure morphism of `Spec K[x, y]^∧`, as an object of the big fppf site of `Spec k`, is
+the spectrum of the structure map of the `k`-algebra `K[x, y]^∧`, the vertex of
+`Deformation.Artin.triangleCompletionCone`. -/
+theorem inclusion_map_triangleLimitSite_hom :
+    𝒞.inclusion.map (triangleLimitSite (hk := hk) k K hL).hom =
+      Spec.map (CommRingCat.ofHom (algebraMap k (triangleCompletionCone k K).pt)) :=
+  (Spec.map_comp _ _).symm.trans (congrArg Spec.map (CommRingCat.hom_ext
+    (IsScalarTower.algebraMap_eq k K (triangleCompletion K)).symm))
+
 /-- The closed immersion `X_n ⟶ Spec K[x, y]^∧` in the big fppf site, induced by the leg of the
 limit cone at `n`. -/
 def triangleLimitSiteι (n : ℕ) : triangleSite K 𝒞 hk hR n ⟶ triangleLimitSite k K hL :=
@@ -288,6 +337,13 @@ def triangleLimitCocone : Cocone (triangleSiteSystem K 𝒞 hk hR) where
     refine (Spec.map_comp _ _).symm.trans (congrArg Spec.map ?_)
     exact CommRingCat.hom_ext (RingHom.ext fun x => congrArg (fun φ => CommAlgCat.Hom.hom φ x)
       ((adicCompletionCone k (triangleIdeal K)).w (homOfLE (Nat.le_succ n)).op)))
+
+/-- The scheme map underlying the leg at `n` of `Deformation.Artin.triangleLimitCocone` is the map
+of spectra of the leg at `n` of `Deformation.Artin.triangleCompletionCone`. -/
+theorem toScheme_map_triangleLimitCocone_ι_app (n : ℕ) :
+    (BigFppfOver.toScheme 𝒞 _ hk).map ((triangleLimitCocone (hk := hk) K hR hL).ι.app n) =
+      Spec.map (CommRingCat.ofHom ((triangleCompletionCone k K).π.app (.op n)).hom.toRingHom) :=
+  rfl
 
 end Limit
 
@@ -377,23 +433,20 @@ theorem exists_nonEffectiveSystem_quotientStack_abelianVariety [IsAlgClosed k]
     let ξ := triangleSystem A.left.functionField 𝒞 hk hR hA (genericPointOverField A)
     let e := triangleSystemProjectionIso A.left.functionField 𝒞 hk hR hA (genericPointOverField A)
     let cL := triangleLimitCocone A.left.functionField (hk := hk) hR hL
-    refine ⟨powQuotientDiagram k (triangleIdeal A.left.functionField),
-      adicCompletionCone k (triangleIdeal A.left.functionField), ξ,
-      ⟨cL.pt, e.hom ≫ cL.ι⟩,
+    refine ⟨triangleLevelSystem k A.left.functionField,
+      triangleCompletionCone k A.left.functionField, ξ, ⟨cL.pt, e.hom ≫ cL.ι⟩,
       fun n => (schemeOverField k 𝒞 hk).mapIso (e.app n), Iso.refl _,
-      ⟨isLimitAdicCompletionCone k _⟩, surjective_powQuotientDiagram_map k _,
-      locallyNilpotent_ker_powQuotientDiagram_map k _, fun {i j} g => ?_, fun n => ?_, ?_, ?_⟩
+      ⟨isLimitTriangleCompletionCone k _⟩, surjective_triangleLevelSystem_map k _,
+      locallyNilpotent_ker_triangleLevelSystem_map k _, fun {i j} g => ?_, fun n => ?_, ?_, ?_⟩
     · change (schemeOverField k 𝒞 hk).map _ ≫ (schemeOverField k 𝒞 hk).map (e.hom.app j) =
         (schemeOverField k 𝒞 hk).map (e.hom.app i) ≫ _
       refine ((schemeOverField k 𝒞 hk).map_comp _ _).symm.trans ?_
       refine (congrArg (schemeOverField k 𝒞 hk).map (e.hom.naturality g)).trans ?_
       refine ((schemeOverField k 𝒞 hk).map_comp _ _).trans ?_
       exact congrArg (_ ≫ ·) (toScheme_map_triangleSiteSystem_map _ hR g)
-    · exact (Category.comp_id _).trans ((Functor.map_comp _ _ _).trans rfl)
-    · refine (Category.id_comp _).trans ?_
-      refine (Spec.map_comp _ _).symm.trans (congrArg Spec.map ?_)
-      exact CommRingCat.hom_ext (IsScalarTower.algebraMap_eq k A.left.functionField
-        (triangleCompletion A.left.functionField)).symm
+    · exact (Category.comp_id _).trans ((Functor.map_comp _ _ _).trans
+        (congrArg (_ ≫ ·) (toScheme_map_triangleLimitCocone_ι_app _ hR hL n)))
+    · exact (Category.id_comp _).trans (inclusion_map_triangleLimitSite_hom _ hL)
     · exact not_isEffectiveSystem_triangleSystem hA hR hdim _ fun x hx =>
         isOfFinAddOrder_quotientStackTrivialActionClass_of_iso_spec_triangleCompletion
           A hA A.left.functionField x (eqToIso (congrArg (BigFppfOver.objScheme 𝒞 _ hk) hx))

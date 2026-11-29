@@ -500,33 +500,34 @@ theorem mem_singleDegreeRankOpen_of_isGE {X : Scheme.{u}} (E : 𝔻ˢ[X.Modules]
   obtain ⟨V', hV'aff, hxV', hV'V⟩ :=
     (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hxV
   let U : X.affineOpens := ⟨V', hV'aff⟩
-  obtain ⟨y, hy⟩ : x ∈ Set.range (U.2.fromSpec).base := by rwa [U.2.range_fromSpec]
-  have : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
-  have hge := isGE_derivedPullback_of_isGE_restrict E V c hc U.2.fromSpec
-    (by rwa [U.2.range_fromSpec])
-  let EV := (derivedPullback (U.2.fromSpec).toLRSHom.toShHom).obj E
-  have hPCV := DerivedFibreBetti.isPseudoCoherent_derivedPullback U.2.fromSpec E hE
-  have hbc : ∀ j : ℤ, DerivedFibreBetti.derivedFiberBetti (Spec Γ(X, U.1)) EV hPCV j y =
+  obtain ⟨y, hy⟩ : x ∈ Set.range (U.property.fromSpec).base := by rwa [U.property.range_fromSpec]
+  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have hge := isGE_derivedPullback_of_isGE_restrict E V c hc U.property.fromSpec
+    (by rwa [U.property.range_fromSpec])
+  let EV := (derivedPullback (U.property.fromSpec).toLRSHom.toShHom).obj E
+  have hPCV := DerivedFibreBetti.isPseudoCoherent_derivedPullback U.property.fromSpec E hE
+  have hbc : ∀ j : ℤ, DerivedFibreBetti.derivedFiberBetti (Spec Γ(X, U.val)) EV hPCV j y =
       DerivedFibreBetti.derivedFiberBetti X E hE j x := fun j =>
-    (congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback U.2.fromSpec E hE j) y).trans
+    (congrFun
+        (DerivedFibreBetti.derivedFiberBetti_derivedPullback U.property.fromSpec E hE j) y).trans
       (congrArg (DerivedFibreBetti.derivedFiberBetti X E hE j) hy)
-  obtain ⟨g, hg, hperf⟩ := exists_away_isPerfect_derivedPullback_of_isGE Γ(X, U.1) EV hPCV c hge
+  obtain ⟨g, hg, hperf⟩ := exists_away_isPerfect_derivedPullback_of_isGE Γ(X, U.val) EV hPCV c hge
     i y (fun j hj => (hbc j).trans (hvanish j (by omega)))
   have : IsOpenImmersion (Spec.map (CommRingCat.ofHom
-      (algebraMap (Γ(X, U.1) : Type u) (Localization.Away g)))) :=
+      (algebraMap (Γ(X, U.val) : Type u) (Localization.Away g)))) :=
     Scheme.isOpenImmersion_SpecMap_localizationAway g
   obtain ⟨z, hz⟩ : y ∈ Set.range (Spec.map (CommRingCat.ofHom
-      (algebraMap (Γ(X, U.1) : Type u) (Localization.Away g)))).base := by
+      (algebraMap (Γ(X, U.val) : Type u) (Localization.Away g)))).base := by
     have hb : y ∈ PrimeSpectrum.basicOpen g := hg
-    rwa [← Scheme.Hom.opensRange_localizationAway (R := Γ(X, U.1)) g] at hb
+    rwa [← Scheme.Hom.opensRange_localizationAway (R := Γ(X, U.val)) g] at hb
   have hyU : y ∈ singleDegreeRankOpen EV i r := by
     have := mem_singleDegreeRankOpen_of_isPerfect_derivedPullback EV hPCV
       (Spec.map (CommRingCat.ofHom
-        (algebraMap (Γ(X, U.1) : Type u) (Localization.Away g)))) hperf i r (w := z)
+        (algebraMap (Γ(X, U.val) : Type u) (Localization.Away g)))) hperf i r (w := z)
       (fun j hj => by rw [hz]; exact (hbc j).trans (hvanish j hj))
       (by rw [hz]; exact (hbc i).trans hrank)
     rwa [hz] at this
-  have := mem_singleDegreeRankOpen_of_mem_derivedPullback E U.2.fromSpec i r hyU
+  have := mem_singleDegreeRankOpen_of_mem_derivedPullback E U.property.fromSpec i r hyU
   rwa [hy] at this
 
 /-- **[Stacks 0BDK] with the hypothesis at every point.** Let `E` be a pseudo-coherent object of
@@ -559,17 +560,18 @@ theorem singleDegreeRankOpen_eq_top_of_forall_derivedFiberBetti {X : Scheme.{u}}
   refine top_le_iff.1 fun x _ => ?_
   obtain ⟨U, hxU⟩ := TopologicalSpace.Opens.mem_iSup.mp
     ((iSup_affineOpens_eq_top X).ge (Set.mem_univ x))
-  obtain ⟨y, hy⟩ : x ∈ Set.range (U.2.fromSpec).base := by rwa [U.2.range_fromSpec]
-  have : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
-  have hPCV := DerivedFibreBetti.isPseudoCoherent_derivedPullback U.2.fromSpec E hE
+  obtain ⟨y, hy⟩ : x ∈ Set.range (U.property.fromSpec).base := by rwa [U.property.range_fromSpec]
+  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have hPCV := DerivedFibreBetti.isPseudoCoherent_derivedPullback U.property.fromSpec E hE
   have hperf : Stacks.Cohomology.PerfectComplexes.IsPerfect
-      (X := (Spec Γ(X, U.1)).toRingedSpace)
-      ((derivedPullback (U.2.fromSpec).toLRSHom.toShHom).obj E) := by
-    refine isPerfect_of_forall_derivedFiberBetti_eq_zero_affine Γ(X, U.1) _ hPCV i i
+      (X := (Spec Γ(X, U.val)).toRingedSpace)
+      ((derivedPullback (U.property.fromSpec).toLRSHom.toShHom).obj E) := by
+    refine isPerfect_of_forall_derivedFiberBetti_eq_zero_affine Γ(X, U.val) _ hPCV i i
       fun y' j hj => ?_
-    rw [congrFun (DerivedFibreBetti.derivedFiberBetti_derivedPullback U.2.fromSpec E hE j) y',
+    rw [congrFun
+        (DerivedFibreBetti.derivedFiberBetti_derivedPullback U.property.fromSpec E hE j) y',
       Function.comp_apply, h, ite_eq_right (by omega)]
-  have := mem_singleDegreeRankOpen_of_isPerfect_derivedPullback E hE U.2.fromSpec hperf i r
+  have := mem_singleDegreeRankOpen_of_isPerfect_derivedPullback E hE U.property.fromSpec hperf i r
     (w := y) (fun j hj => by rw [h, ite_eq_right hj]) (by rw [h, ite_eq_left rfl])
   rwa [hy] at this
 
@@ -874,7 +876,7 @@ theorem isInvertible_homology_of_forall_derivedFiberBetti {X : Scheme.{u}}
       if j = -1 then 1 else 0) :
     letI := HasDerivedCategory.standard (X.Modules)
     letI := HasDerivedCategory.standard (OXMod.{u, u} X.toRingedSpace)
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       ((DerivedCategory.homologyFunctor X.Modules (-1)).obj E) :=
   let (T : Scheme.{u}) := HasDerivedCategory.standard (OXMod.{u, u} T.toRingedSpace)
   let (T : Scheme.{u}) := HasDerivedCategory.standard T.Modules
@@ -953,7 +955,7 @@ theorem isRelativeDualizingComplex_shape_of_forall_derivedFiberBetti {X S : Sche
     (∀ j : ℤ, j ≠ -1 → IsZero ((DerivedCategory.homologyFunctor X.Modules j).obj K)) ∧
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((DerivedCategory.homologyFunctor X.Modules (-1)).obj K) 1 ∧
-      AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+      AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         ((DerivedCategory.homologyFunctor X.Modules (-1)).obj K) ∧
       Nonempty (K ≅ (DerivedCategory.singleFunctor X.Modules (-1)).obj
         ((DerivedCategory.homologyFunctor X.Modules (-1)).obj K)) :=

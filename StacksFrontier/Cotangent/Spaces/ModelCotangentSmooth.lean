@@ -39,6 +39,10 @@ comparison, so a sheaf vanishing over them vanishes.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -60,10 +64,10 @@ theorem smooth_modelSectionsAlgebraMap (hf : IsSmooth B S hS f.hom)
   rw [modelSectionsAlgebraMap_eq]
   let d := affineTargetChartDiagram f ((smallEtaleModelEquiv B S hS X).inverse.obj W)
   have hsm : Smooth ((BigFppfOver.toScheme B S hS).map d.g) :=
-    hf d.U.1.left d.V.1.left d.U.1.hom d.V.1.hom d.g d.U.2 d.V.2 d.comm.symm
-  have : IsAffine (unop ((SmallEtale.toOver B S hS X.1 ⋙ BigFppfOver.toScheme B S hS).op.obj
+    hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property d.comm.symm
+  have : IsAffine (unop ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).op.obj
       (op ((smallEtaleModelEquiv B S hS X).inverse.obj W)))) := hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.1.left) := hT
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hT
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   exact HasRingHomProperty.appTop (P := @Smooth) _ hsm
 
@@ -72,12 +76,12 @@ smooth and `T` affine: they are `H^i(L_{𝒪(U)/Λ})` (sheafification not changi
 vanishes for the smooth ring map `Λ → 𝒪(U)` (Stacks 08R5). -/
 theorem subsingleton_modelCotangentHomology_obj (hf : IsSmooth B S hS f.hom)
     (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (i : ℤ) (hi : i ≠ 0)
-    (U : AffineEtale B S hS X.1) :
+    (U : AffineEtale B S hS X.obj) :
     Subsingleton (((modelRingedToposHom f).cotangentComplex.homology i).val.obj
       (op ((modelAffineChartFunctor X).obj U))) := by
   let W := (modelAffineChartFunctor X).obj U
   have hW : IsAffine (chartScheme ((smallEtaleModelEquiv B S hS X).inverse.obj W)) :=
-    (IsAffineChart B S hS X.1).prop_of_iso ((smallEtaleModelEquiv B S hS X).unitIso.app U.obj)
+    (IsAffineChart B S hS X.obj).prop_of_iso ((smallEtaleModelEquiv B S hS X).unitIso.app U.obj)
       U.property
   let : Algebra (baseRing B S hS T) ((modelTopos X).O.obj.obj (op W)) :=
     ((modelConstantBaseMap f ≫ (modelTowerMap f).hom).app (op W)).hom.toAlgebra

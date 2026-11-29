@@ -49,10 +49,8 @@ universe u
 namespace AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
-  StrictlyPerfect.structureSheafOfRings StrictlyPerfect.structureModule
-  Stacks.SheafOfModules.Tensor.ringSheaf
-  TopCat.Presheaf.IsSheaf TopCat.Sheaf
+attribute [local implicit_reducible] structureSheafRing StrictlyPerfect.structureSheafOfRings
+  StrictlyPerfect.structureModule Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- Perfectness of an object of `D(𝒪_S)` on a scheme is invariant under isomorphism. -/
 theorem isPerfect_of_iso_scheme {S : Scheme.{u}} {K L : DerivedCategory S.Modules} (e : K ≅ L)
@@ -179,8 +177,6 @@ theorem supp_pullback_of_isFinitePresentation {X Y : Scheme.{u}} (g : Y ⟶ X) (
 section BaseChange
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 namespace FlatProperSupportFinitelyPresented
 
@@ -215,8 +211,6 @@ end BaseChange
 
 section SingleDegree
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
 
 /-- **Reduction to a single module.** Let `𝒢^•` satisfy the hypothesis of [Stacks, Tag 0A1H].
 If `Rf_*(E ⊗^L ℳ)` is perfect for every finitely presented `𝒪_X`-module `ℳ` flat over `S` with

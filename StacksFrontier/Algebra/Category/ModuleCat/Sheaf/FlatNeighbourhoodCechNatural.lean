@@ -322,13 +322,7 @@ section Flat
 variable [PreservesFiniteLimits
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
       (RestrictedRingModule φ)))]
-  [PreservesFiniteColimits
-    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
-      (RestrictedRingModule φ)))]
 
-omit [PreservesFiniteColimits
-    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
-      (RestrictedRingModule φ))] in
 /-- Extension of scalars applied degreewise to `Č(f)`, read through
 `tensorExtendedAlternatingCechIso`, is the map of Čech complexes induced by extension of scalars
 on the system `S ↦ O_{f_S}`. -/
@@ -352,9 +346,6 @@ theorem tensorUnitComplexMap_comp_tensorExtendedAlternatingCechIso_hom :
     ← tensorUnitMap_naturality]
   rfl
 
-omit [PreservesFiniteColimits
-    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} O).flip.obj
-      (RestrictedRingModule φ))] in
 /-- **The comparison of `FlatNeighbourhoodCech.lean` is the map induced by
 `cechSystemBaseChangeMap`**, followed by the identification of `Č(O')` read degreewise over `O`
 with `Č(O')` read over `O`. -/
@@ -383,7 +374,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 theorem isLocallyGeneratedBySections_idealOfGlobalSections :
     IsLocallyGeneratedBySections O f (idealOfGlobalSections (ringedSite O) f).ι := by
   intro Y t
-  obtain ⟨S, hS, hle⟩ := (mem_idealOfGlobalSections_iff (ringedSite O) f Y).1 t.2
+  obtain ⟨S, hS, hle⟩ := (mem_idealOfGlobalSections_iff (ringedSite O) f Y).1 t.property
   refine ⟨S, hS, fun Z g hg => ?_⟩
   obtain ⟨c, hc⟩ := (Ideal.mem_span_range_iff_exists_fun
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite O).O).obj.obj

@@ -288,7 +288,7 @@ lemma exists_finset_of_isLocallyConstant {Z : Type*} (f : GeomPt K V → Z)
       obtain ⟨t, ht, hts⟩ := hWi
       apply hts
       change eval _ φ' ∈ t
-      rw [hφ' i.1 (hI.mem_toFinset.2 i.2)]
+      rw [hφ' i.val (hI.mem_toFinset.2 i.property)]
       exact Filter.mem_pure.1 ht
     rwa [← hUW] at this
   choose I hI using hloc

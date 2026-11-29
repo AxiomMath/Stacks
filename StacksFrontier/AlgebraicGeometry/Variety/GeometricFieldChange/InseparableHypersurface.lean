@@ -94,7 +94,7 @@ private theorem ratFunc_X_not_pth_power :
 private theorem hypersurfaceEquation_irreducible :
     Irreducible (hypersurfaceEquation p) := by
   simpa [hypersurfaceEquation] using
-    (X_pow_sub_C_irreducible_of_prime (Fact.out : p.Prime)
+    (irreducible_X_pow_sub_C_of_prime (Fact.out : p.Prime)
       (ratFunc_X_not_pth_power p))
 
 private theorem hypersurfaceEquation_monic : (hypersurfaceEquation p).Monic := by

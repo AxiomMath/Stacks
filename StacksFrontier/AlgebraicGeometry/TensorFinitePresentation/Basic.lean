@@ -174,6 +174,7 @@ theorem tensorSheaf_isFinitePresentation (X : AlgebraicGeometry.RingedSpace.{u, 
     have := hqG.isFinite_presentation ij.2
     exact tensorPresentationOverInf_isFinite X F G (qF.X ij.1) (qG.X ij.2)
       (qF.presentation ij.1) (qG.presentation ij.2)
+  constructor
   exact ⟨qT, hqT⟩
 
 end AlgebraicGeometry.SheafOfModules

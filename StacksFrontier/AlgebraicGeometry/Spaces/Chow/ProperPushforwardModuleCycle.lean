@@ -221,7 +221,7 @@ theorem properCyclePushforwardCoeff_closedSubspaceCycle_eq {f : X ⟶ Y} (hfB : 
     (hdim : deltaDimensionSubspace D sX hX Z hZ ≤ (k : EInt))
     (γY : points D.site D.base D.base_mem Y → GeometricPoint D.site D.base D.base_mem Y)
     (hγY : ∀ y, (γY y).LiesOver y) :
-    properCyclePushforwardCoeff D sX hX sY hY f (closedSubspaceCycle D sX hX Z hZ k hdim).1 =
+    properCyclePushforwardCoeff D sX hX sY hY f (closedSubspaceCycle D sX hX Z hZ k hdim).val =
       cycleCoeffOfModule D sY hY (closedSubspaceDirectImageStructureSheaf D sX hX sY hY f Z hZ) k
         γY := by
   have := isCoherent_closedSubspacePushforwardStructureSheaf D sX hX Z hZ

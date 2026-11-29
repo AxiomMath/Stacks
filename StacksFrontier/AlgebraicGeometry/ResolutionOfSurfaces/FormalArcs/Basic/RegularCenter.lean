@@ -251,12 +251,12 @@ affine open. -/
 private theorem exists_affineOpen_ringEquiv
     {B : Type u} [CommRing B] {X : Scheme.{u}}
     (j : Spec (.of B) ⟶ X) [IsOpenImmersion j] :
-    ∃ (U : X.affineOpens) (e : B ≃+* Γ(X, U.1)),
+    ∃ (U : X.affineOpens) (e : B ≃+* Γ(X, U.val)),
       Spec.map (CommRingCat.ofHom e.toRingHom) ≫ j = (isAffineOpen_coe U).fromSpec := by
   let U : X.affineOpens := ⟨j.opensRange, isAffineOpen_opensRange j⟩
   let h := IsOpenImmersion.isoOfRangeEq (isAffineOpen_coe U).fromSpec j
     (by rw [(isAffineOpen_coe U).range_fromSpec]; rfl)
-  let E : CommRingCat.of B ≅ Γ(X, U.1) :=
+  let E : CommRingCat.of B ≅ Γ(X, U.val) :=
     { hom := Spec.preimage h.hom
       inv := Spec.preimage h.inv
       hom_inv_id := by rw [← Spec.preimage_comp, h.inv_hom_id, Spec.preimage_id]
@@ -620,7 +620,7 @@ private theorem mem_ker_comp_symm_sq_of_relation {B C R : Type*} [CommRing B] [C
 /-- Precomposing a ring map with the inverse of the identification of `B` with the sections
 over an affine open moves an arc through `j` to an arc through `fromSpec`. -/
 private theorem spec_map_comp_symm_fromSpec {B R : Type u} [CommRing B] [CommRing R]
-    {X : Scheme.{u}} {V : X.affineOpens} {j : Spec (.of B) ⟶ X} (E : B ≃+* Γ(X, V.1))
+    {X : Scheme.{u}} {V : X.affineOpens} {j : Spec (.of B) ⟶ X} (E : B ≃+* Γ(X, V.val))
     (hE : Spec.map (CommRingCat.ofHom E.toRingHom) ≫ j = (isAffineOpen_coe V).fromSpec)
     (g : B →+* R) {α : Spec (.of R) ⟶ X} (hg : Spec.map (CommRingCat.ofHom g) ≫ j = α) :
     Spec.map (CommRingCat.ofHom (g.comp E.symm.toRingHom)) ≫
@@ -638,11 +638,11 @@ private theorem exists_regular_center_of_balanced_relations
     [IsDiscreteValuationRing R] [Finite ι]
     {f₀ : A →+* R} (s : ArcBlowupSequence A R f₀) (n : ℕ) :
     ∀ (i : ℕ) (U : (s.scheme i).affineOpens)
-      [IsDomain Γ(s.scheme i, U.1)] [IsNoetherianRing Γ(s.scheme i, U.1)]
-      (f : Γ(s.scheme i, U.1) →+* R) (_ : Function.Surjective f)
+      [IsDomain Γ(s.scheme i, U.val)] [IsNoetherianRing Γ(s.scheme i, U.val)]
+      (f : Γ(s.scheme i, U.val) →+* R) (_ : Function.Surjective f)
       (_ : Spec.map (CommRingCat.ofHom f) ≫ (isAffineOpen_coe U).fromSpec = s.arc i)
-      (a : Γ(s.scheme i, U.1)) (x : ι → Γ(s.scheme i, U.1)) (k : ι)
-      (c : ι → Γ(s.scheme i, U.1))
+      (a : Γ(s.scheme i, U.val)) (x : ι → Γ(s.scheme i, U.val)) (k : ι)
+      (c : ι → Γ(s.scheme i, U.val))
       (_ : RingHom.ker f = Ideal.span (Set.range x))
       (_ : maximalIdeal R = Ideal.span {f a})
       (_ : ∀ j, a ^ n * x j - c j * a ^ n * x k ∈ (RingHom.ker f) ^ 2),
@@ -674,11 +674,11 @@ private theorem exists_regular_center_of_balanced_relations
       have ha : a ≠ 0 := fun h => hfa (h ▸ map_zero f)
       have : IsDomain (Localization.Away a) := Localization.Away.isDomain ha
       have : IsDomain B := inferInstance
-      have : Algebra.FiniteType Γ(s.scheme i, U.1) B := by
+      have : Algebra.FiniteType Γ(s.scheme i, U.val) B := by
         refine ⟨⟨Finset.univ.image y, ?_⟩⟩
         simpa only [Finset.coe_image, Finset.coe_univ, Set.image_univ] using hy
       have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing
-        Γ(s.scheme i, U.1) B
+        Γ(s.scheme i, U.val) B
       have : IsOpenImmersion j := hj
       let j' := j ≫ e.inv
       have hgj : Spec.map (CommRingCat.ofHom g) ≫ j' = s.arc (i + 1) := by
@@ -686,30 +686,30 @@ private theorem exists_regular_center_of_balanced_relations
         rw [← Category.assoc, hg]
         simp [β]
       obtain ⟨V, E, hE⟩ := exists_affineOpen_ringEquiv j'
-      have : IsDomain Γ(s.scheme (i + 1), V.1) :=
+      have : IsDomain Γ(s.scheme (i + 1), V.val) :=
         MulEquiv.isDomain B E.symm.toMulEquiv
-      have : IsNoetherianRing Γ(s.scheme (i + 1), V.1) :=
+      have : IsNoetherianRing Γ(s.scheme (i + 1), V.val) :=
         isNoetherianRing_of_ringEquiv B E
       let F := g.comp E.symm.toRingHom
-      let φ := E.toRingHom.comp (algebraMap Γ(s.scheme i, U.1) B)
+      let φ := E.toRingHom.comp (algebraMap Γ(s.scheme i, U.val) B)
       have hFφ : F.comp φ = f := by
         ext b
         simpa only [F, φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
           RingEquiv.symm_apply_apply] using
-          congrArg (fun h : Γ(s.scheme i, U.1) →+* R => h b) hcomp
+          congrArg (fun h : Γ(s.scheme i, U.val) →+* R => h b) hcomp
       have hFs : Function.Surjective F := hgs.comp E.symm.surjective
       have hFarc := spec_map_comp_symm_fromSpec E hE g hgj
       have hgenE := ker_comp_symm_eq_span_range E g y hker
       have hπE : maximalIdeal R = Ideal.span {F (φ a)} := by
         rwa [show F (φ a) = f a from congrArg
-          (fun h : Γ(s.scheme i, U.1) →+* R => h a) hFφ]
-      have haB : algebraMap Γ(s.scheme i, U.1) B a ≠ 0 := fun h => hfa <| by
+          (fun h : Γ(s.scheme i, U.val) →+* R => h a) hFφ]
+      have haB : algebraMap Γ(s.scheme i, U.val) B a ≠ 0 := fun h => hfa <| by
         rw [← hcomp, RingHom.comp_apply, h, map_zero]
       apply ih (i + 1) V F hFs hFarc (φ a) (fun j => E (y j)) k
         (fun j => φ (c j)) hgenE hπE
       intro l
       have hmap := blowup_chart_relation_decreases_of_square_mem
-        (algebraMap Γ(s.scheme i, U.1) B) (RingHom.ker f) (RingHom.ker g)
+        (algebraMap Γ(s.scheme i, U.val) B) (RingHom.ker f) (RingHom.ker g)
         a x y l k (c l) hp hker hdiv haB (n + 1) (n + 1)
         (Nat.zero_lt_succ n) (Nat.zero_lt_succ n) (hrel l)
       rw [Nat.add_sub_cancel] at hmap
@@ -738,7 +738,7 @@ theorem exists_regular_center
     exact ⟨0, s.exists_regular_center_of_kernel_span_singleton hA f hf
       (RingHom.ker f) rfl x₁ x₂ hx₁ hx₂m hx₂ hπ⟩
   · obtain ⟨t, ht⟩ := IsNoetherian.noetherian (RingHom.ker f)
-    have htne : t.Nonempty := Finset.nonempty_iff_ne_empty.2 fun h => hprincipal <| by
+    have htne : t.Nonempty := Finset.ne_empty_iff_nonempty.1 fun h => hprincipal <| by
       rw [← ht, h, Finset.coe_empty, Submodule.span_empty]
       infer_instance
     let : Nonempty t := htne.to_subtype
@@ -753,8 +753,8 @@ theorem exists_regular_center
     obtain ⟨N, k, c, hrel⟩ := exists_balanced_power_relations f hf
       (RingHom.ker f) rfl x₁ hπ x (fun i => hx ▸ Ideal.subset_span ⟨i, rfl⟩) k₀ hk₀
     obtain ⟨U, E, hE⟩ := exists_affineOpen_ringEquiv s.base.inv
-    have : IsDomain Γ(s.scheme 0, U.1) := MulEquiv.isDomain A E.symm.toMulEquiv
-    have : IsNoetherianRing Γ(s.scheme 0, U.1) := isNoetherianRing_of_ringEquiv A E
+    have : IsDomain Γ(s.scheme 0, U.val) := MulEquiv.isDomain A E.symm.toMulEquiv
+    have : IsNoetherianRing Γ(s.scheme 0, U.val) := isNoetherianRing_of_ringEquiv A E
     let F := f.comp E.symm.toRingHom
     have hFs : Function.Surjective F := hf.comp E.symm.surjective
     have hFarc := spec_map_comp_symm_fromSpec E hE f (α := s.arc 0) (by

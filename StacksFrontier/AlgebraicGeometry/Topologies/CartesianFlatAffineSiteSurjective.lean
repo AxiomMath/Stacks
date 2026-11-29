@@ -152,16 +152,16 @@ theorem isSheaf_liftPresheaf {J : GrothendieckTopology D} (hE : Presheaf.IsSheaf
   intro X S hS x hx
   obtain ⟨e, he, he'⟩ : ∃ e : E.obj (op X), _ :=
     exists_amalgamation_of_proj (isSheaf_forget_of_isSheaf hE)
-    (fun _ t => (liftElem g σ hσ t).1.1) (fun _ _ _ _ => rfl) hS hx
+    (fun _ t => (liftElem g σ hσ t).val.1) (fun _ _ _ _ => rfl) hS hx
   obtain ⟨a, ha, ha'⟩ : ∃ a : R.obj (op X), _ :=
     exists_amalgamation_of_proj (isSheaf_forget_of_isSheaf hR)
-    (fun _ t => (liftElem g σ hσ t).1.2) (fun _ _ _ _ => rfl) hS hx
+    (fun _ t => (liftElem g σ hσ t).val.2) (fun _ _ _ _ => rfl) hS hx
   have hmem : (e, a) ∈ liftSubmodule g σ (op X) := by
     change g.app (op X) e = a • σ (op X)
     refine (hG' S hS).isSeparatedFor.ext fun Y f hf => ?_
     change G.map f.op (g.app (op X) e) = G.map f.op (a • σ (op X))
-    have h1 : g.app (op Y) (E.map f.op e) = (liftElem g σ hσ (x f hf)).1.2 • σ (op Y) :=
-      he f hf ▸ (liftElem g σ hσ (x f hf)).2
+    have h1 : g.app (op Y) (E.map f.op e) = (liftElem g σ hσ (x f hf)).val.2 • σ (op Y) :=
+      he f hf ▸ (liftElem g σ hσ (x f hf)).property
     rw [← PresheafOfModules.naturality_apply, h1, PresheafOfModules.map_smul, hσ, ← ha f hf]
     rfl
   refine ⟨⟨(e, a), hmem⟩, fun Y f hf => ?_, fun t ht => ?_⟩
@@ -228,15 +228,15 @@ theorem surjective_app_of_isLocallySurjective [∀ X, IsAffine (L.obj X)] [Q.Has
       π Z' (P.map f p) = (rings (Over.forget X ⋙ L)).map f (π Z p) := fun _ _ _ _ => rfl
   have hι' : ∀ Z, Function.Injective (ι'.app Z) := fun Z x y hxy =>
     hι (op Z.unop.left)
-      (congrArg (fun p : liftSubmodule (R := rings (Over.forget X ⋙ L)) φx σ Z => p.1.1) hxy)
+      (congrArg (fun p : liftSubmodule (R := rings (Over.forget X ⋙ L)) φx σ Z => p.val.1) hxy)
   have hπι : ∀ Z k, π Z (ι'.app Z k) = 0 := fun _ _ => rfl
   have hexP : ∀ Z (p : P.obj Z), π Z p = 0 → ∃ k, ι'.app Z k = p := by
     intro Z p hp
     let p' : liftSubmodule (R := rings (Over.forget X ⋙ L)) φx σ Z := p
-    have hp' : φ.val.app (op Z.unop.left) p'.1.1 = 0 := by
-      rw [show φ.val.app (op Z.unop.left) p'.1.1 = p'.1.2 • σ Z from p'.2]
-      change p'.1.2 • σ Z = 0
-      rw [show p'.1.2 = 0 from hp, zero_smul]
+    have hp' : φ.val.app (op Z.unop.left) p'.val.1 = 0 := by
+      rw [show φ.val.app (op Z.unop.left) p'.val.1 = p'.val.2 • σ Z from p'.property]
+      change p'.val.2 • σ Z = 0
+      rw [show p'.val.2 = 0 from hp, zero_smul]
     obtain ⟨k, hk⟩ := ((hex (op Z.unop.left)) _).mp hp'
     exact ⟨k, Subtype.ext (Prod.ext hk hp.symm)⟩
   let ε : ∀ i, P.obj (op (W' i)) := fun i => (⟨(e i, 1), by
@@ -264,10 +264,10 @@ theorem surjective_app_of_isLocallySurjective [∀ X, IsAffine (L.obj X)] [Q.Has
     (fun i c => ⟨c • ε i, by rw [map_smul, hε, smul_eq_mul, mul_one]⟩)
   obtain ⟨p, hp⟩ := hsurj 1
   let p' : liftSubmodule (R := rings (Over.forget X ⋙ L)) φx σ (op X₀) := p
-  refine ⟨p'.1.1, ?_⟩
-  have h := p'.2
-  change φ.val.app (op X) _ = p'.1.2 • σ (op X₀) at h
-  rw [h, show p'.1.2 = 1 from hp, one_smul]
+  refine ⟨p'.val.1, ?_⟩
+  have h := p'.property
+  change φ.val.app (op X) _ = p'.val.2 • σ (op X₀) at h
+  rw [h, show p'.val.2 = 1 from hp, one_smul]
   change G.val.map (𝟙 X).op s = s
   rw [op_id, PresheafOfModules.map_id]
   rfl

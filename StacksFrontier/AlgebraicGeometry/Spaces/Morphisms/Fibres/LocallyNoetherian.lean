@@ -314,7 +314,7 @@ private theorem isLocallyNoetherianFiberAt_map_of_locallyOfFiniteType
       LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget t hq
   have hπZLFT : IsLocallyOfFiniteType B S hS πZ.hom :=
     isLocallyOfFiniteType_pullback_snd B S hS QP.property Z₀S.property PP.property _ _ htLFT
-  have hZ₁ : HasEtaleLocalProperty B S hS Z₁S.1
+  have hZ₁ : HasEtaleLocalProperty B S hS Z₁S.obj
       (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z₁S.property Z₀S.property πZ.hom
       hπZLFT hZ₀
@@ -368,7 +368,7 @@ private theorem exists_etale_chart_point_of_class_eq {Y : (BigFppfOver B S hS)�
     ((p.tautologicalPoint B S hS Y).class B S hS (yoneda.obj p.siteObject)) hmatch
   obtain ⟨A, a, haSurjective, haEtale⟩ := W.property.exists_atlas
   obtain ⟨zA, hzA⟩ :=
-    (surjective_iff_surjective_pointsMap B S hS W.1 W.property A a).mp haSurjective w
+    (surjective_iff_surjective_pointsMap B S hS W.obj W.property A a).mp haSurjective w
   obtain ⟨r, rfl⟩ := Quot.exists_rep zA
   let rA := schemePointRepresentative B S hS A (schemePoint B S hS A r)
   have hAclass : pointsMap B S hS (yoneda.obj A) a (rA.class B S hS (yoneda.obj A)) = w :=
@@ -385,7 +385,7 @@ private theorem exists_etale_chart_point_of_class_eq {Y : (BigFppfOver B S hS)�
     exact congrArg (a ≫ ·) (by simpa [g', p'] using congrArg (fun k ↦ k.hom) hsq.w)
   · calc _ = pointsMap B S hS (yoneda.obj A) (yoneda.map l) (rA.class B S hS (yoneda.obj A)) :=
           (pointsMap_class B S hS (yoneda.obj A) (yoneda.map l) rA).symm
-      _ = pointsMap B S hS W.1 πV.hom
+      _ = pointsMap B S hS W.obj πV.hom
             (pointsMap B S hS (yoneda.obj A) a (rA.class B S hS (yoneda.obj A))) := by
           rw [hl]
           exact congrFun (pointsMap_comp B S hS (yoneda.obj A) a πV.hom) _

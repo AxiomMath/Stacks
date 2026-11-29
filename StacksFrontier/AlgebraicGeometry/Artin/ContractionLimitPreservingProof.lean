@@ -90,7 +90,7 @@ variable {W₀ : FormalSpace.FppfSheaf B S hS}
   {DB : FormalSpace.QuotientSystem B S hS Bt} (e : W₀ ≅ FormalSpace.formalSpectrum DB)
   (ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt)
   (hρ : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.1).comp ρ)) ≫
+    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
       (O : Scheme.{u}).isoSpec.inv ≫ O.ι)
   {x₀ : Space.completionSheaf B S hS (yoneda.obj κ.pt.obj) ξ.Z ⟶ W₀}
   (hℓ : Space.completionSheafRestrict B S hS W.a _ _ W.toStageModel.subset_preimage_preimage ≫ ℓ =

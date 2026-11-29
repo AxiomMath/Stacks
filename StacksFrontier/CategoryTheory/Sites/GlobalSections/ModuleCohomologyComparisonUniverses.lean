@@ -3,6 +3,7 @@ module
 public import StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparisonDef
 public import Mathlib.Algebra.Category.Grp.Limits
 import all StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparison
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 
 /-!
 # Stacks 03FD for global sections at independent site, ring and coefficient universes
@@ -456,26 +457,31 @@ private theorem represented_succ_comparison (R : Sheaf J RingCat.{r})
   exact ext_eq_zero_of_isTorsionFree.{m} J R injectiveObject _
     (isTorsionFree_sheafify J P hP) index extension
 
-set_option linter.checkUnivs false in
+end SiteTensor
+
+section Representation
+
+variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [HasSheafify J Ab.{max u m}]
+
 /-- Global sections of abelian sheaves are corepresented by the constant sheaf on `ℤ`. -/
 public def globalSectionsRepresentation :
-    Sheaf.Γ J Ab.{max u r m} ≅ preadditiveCoyoneda.obj
-      (op ((constantSheaf J Ab.{max u r m}).obj (AddCommGrpCat.of (ULift.{max u r m} ℤ)))) := by
+    Sheaf.Γ J Ab.{max u m} ≅ preadditiveCoyoneda.obj
+      (op ((constantSheaf J Ab.{max u m}).obj (AddCommGrpCat.of (ULift.{max u m} ℤ)))) := by
   refine (NatIso.ofComponents (fun F ↦
-    (((constantSheafΓAdj J Ab.{max u r m}).homAddEquiv
-      (AddCommGrpCat.of (ULift.{max u r m} ℤ)) F).trans
+    (((constantSheafΓAdj J Ab.{max u m}).homAddEquiv
+      (AddCommGrpCat.of (ULift.{max u m} ℤ)) F).trans
       (AddCommGrpCat.uliftZMultiplesAddEquiv _)).toAddCommGrpIso) ?_).symm
   intro F G map
   ext element
-  change ((constantSheaf J Ab.{max u r m}).obj (AddCommGrpCat.of (ULift.{max u r m} ℤ)) ⟶ F)
+  change ((constantSheaf J Ab.{max u m}).obj (AddCommGrpCat.of (ULift.{max u m} ℤ)) ⟶ F)
     at element
-  change ((constantSheafΓAdj J Ab.{max u r m}).homEquiv _ G (element ≫ map)) (ULift.up (1 : ℤ)) =
-    ((Sheaf.Γ J Ab.{max u r m}).map map)
-      (((constantSheafΓAdj J Ab.{max u r m}).homEquiv _ F element) (ULift.up (1 : ℤ)))
+  change ((constantSheafΓAdj J Ab.{max u m}).homEquiv _ G (element ≫ map)) (ULift.up (1 : ℤ)) =
+    ((Sheaf.Γ J Ab.{max u m}).map map)
+      (((constantSheafΓAdj J Ab.{max u m}).homEquiv _ F element) (ULift.up (1 : ℤ)))
   rw [Adjunction.homEquiv_naturality_right]
   rfl
 
-end SiteTensor
+end Representation
 
 section SiteGlobal
 
@@ -495,7 +501,7 @@ def globalSectionsComparisonIso (n : ℕ) :
     (SheafOfModules.toSheaf.{max u r m} R ⋙ Sheaf.Γ J Ab.{max u r m}).rightDerived n ≅
       SheafOfModules.toSheaf.{max u r m} R ⋙ (Sheaf.Γ J Ab.{max u r m}).rightDerived n :=
   comparisonIso (SheafOfModules.toSheaf.{max u r m} R) (Sheaf.Γ J Ab.{max u r m}) _
-    (globalSectionsRepresentation.{m, r, u, v} J)
+    (globalSectionsRepresentation.{max m r, u, v} J)
     ((PresheafOfModules.sheafification (𝟙 R.obj)).obj
       (tensorPresheaf.{max u m} R.obj
         ((Functor.const Cᵒᵖ).obj (AddCommGrpCat.of (ULift.{max u r m} ℤ)))))

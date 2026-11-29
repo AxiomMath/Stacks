@@ -414,7 +414,7 @@ theorem mixedWildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime] :
       (inferInstance : Algebra (S i) (T i)).toSMul
       (inferInstance : Algebra R (T i)).toSMul := fun i =>
     IsScalarTower.of_algebraMap_eq fun a =>
-      Subtype.ext (IsScalarTower.algebraMap_apply K1 (H (j i)) (F i) a.1)
+      Subtype.ext (IsScalarTower.algebraMap_apply K1 (H (j i)) (F i) a.val)
   let : ∀ i, IsScalarTower A R (S i) := fun i =>
     IsScalarTower.of_algebraMap_eq fun a => ((f i).commutes a).symm
   let : ∀ i, IsExtension R (S i) := fun i =>
@@ -474,8 +474,8 @@ theorem mixedWildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime] :
           using hramTower
       have htame : ringChar (ResidueField R) = 0 ∨
           Nat.Coprime (ringChar (ResidueField R)) (ramificationIndex R (T i)) ∧
-            Algebra.IsSeparableExtension (ResidueField R) (ResidueField (T i)) := by
-        refine Or.inr ⟨?_, Algebra.isSeparableExtension_of_perfectField _ _⟩
+            Algebra.IsTranscendentalSeparable (ResidueField R) (ResidueField (T i)) := by
+        refine Or.inr ⟨?_, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
         rw [ringChar.eq (ResidueField R) p]
         rw [hram]
         exact hdegreeCoprime.of_dvd_right hd

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.BaseChangeSectionRetraction
 public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.BaseChangeStageComparison
 public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.StrictlyHenselianEtaleAt
@@ -7,7 +8,6 @@ public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.Strict
 public import StacksFrontier.AlgebraicGeometry.Groupoids.InvariantIdempotentLocus
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Etale.RingEquivSquare
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Etale.SourceCover
-public import StacksFrontier.AlgebraicGeometry.Scheme.IsPullbackPoint
 public import StacksFrontier.AlgebraicGeometry.Scheme.SectionRange
 public import StacksFrontier.RingTheory.Etale.IndEtaleStageDescent
 

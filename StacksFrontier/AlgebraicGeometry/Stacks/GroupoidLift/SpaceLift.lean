@@ -101,7 +101,7 @@ theorem exists_relPoints_lift (hX : Presheaf.IsSheaf (BigFppfOver.topology B S h
     {I : Ideal (ringOf B S hS T')} (hI : I ^ 2 = ⊥)
     (P : SmallAlg (ringOf B S hS T') B.cutoff) [Algebra.FormallySmooth (ringOf B S hS T') P.obj]
     [Algebra.FiniteType (ringOf B S hS T') P.obj] (p : (relPoints T' π).obj P)
-    (hp : Space.FormallyEtale (yonedaEquiv.symm p.1))
+    (hp : Space.FormallyEtale (yonedaEquiv.symm p.val))
     (x : (relPoints T' π).obj (red I (baseAlg hA)))
     (ubar : P.obj →ₐ[ringOf B S hS T'] (red I (nerve (A' := ringOf B S hS T')
       B.aleph0_lt_cutoff C' hC 0)).obj)

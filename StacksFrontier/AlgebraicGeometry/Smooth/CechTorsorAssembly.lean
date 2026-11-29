@@ -260,7 +260,7 @@ theorem isUnit_algebraMap_powers_of_dvd {A : Type u} [CommRing A] {b b' : A} (hb
     {N : Type*} [AddCommGroup N] [Module A N]
     (hb' : IsUnit (algebraMap A (Module.End A N) b')) (s : Submonoid.powers b) :
     IsUnit (algebraMap A (Module.End A N) (s : A)) := by
-  obtain ⟨k, hk⟩ := s.2
+  obtain ⟨k, hk⟩ := s.property
   rw [← hk, map_pow]
   exact (isUnit_algebraMap_of_dvd hbb' hb').pow k
 
@@ -448,7 +448,8 @@ noncomputable def conormalResOpens (U' : T'.Opens) [IsAffine (U' : Scheme.{u})] 
   letI := thickeningKerModule (isFirstOrderThickening_morphismRestrict hi U')
   letI := moduleOfOpensAppTop (i ⁻¹ᵁ U') (RingHom.ker (i ∣_ U').appTop.hom)
   { toFun := fun x ↦ ⟨U'.ι.appTop.hom (x : Γ(T', (⊤ : T'.Opens))), by
-      rw [RingHom.mem_ker, appTop_morphismRestrict_comm i U', RingHom.mem_ker.mp x.2, map_zero]⟩
+      rw [RingHom.mem_ker, appTop_morphismRestrict_comm i U', RingHom.mem_ker.mp x.property,
+          map_zero]⟩
     map_add' := fun x y ↦ Subtype.ext (by
       simp only [Submodule.coe_add]
       exact map_add _ _ _)
@@ -500,7 +501,7 @@ noncomputable def conormalResLE {U' U'' : T'.Opens} [IsAffine (U' : Scheme.{u})]
             from fun _ hx ↦ h hx)).appTop := by
         rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, morphismRestrict_comp_homOfLE i h]
       rw [RingHom.mem_ker, ← CommRingCat.comp_apply, hsq, CommRingCat.comp_apply,
-        RingHom.mem_ker.mp y.2, map_zero]⟩
+        RingHom.mem_ker.mp y.property, map_zero]⟩
     map_add' := fun x y ↦ Subtype.ext (by
       simp only [Submodule.coe_add]
       exact map_add _ _ _)

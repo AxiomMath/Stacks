@@ -391,9 +391,9 @@ theorem tensorDualFunctional_apply (σ : L ⟶ L') {U : X.Opens} (v : Γ(L, U))
 
 /-- **The ideal of the divisor of `σ` on an affine open contains the value at `σ v` of every
 linear functional on the sections of `L'`.** -/
-theorem mem_ideal_morphismZeroScheme (σ : L ⟶ L') (U : X.affineOpens) (v : Γ(L, U.1))
-    (ψ : Γ(L', U.1) →ₗ[Γ(X, U.1)] Γ(X, U.1)) :
-    ψ (σ.app U.1 v) ∈ (morphismZeroScheme L L' σ).ideal U := by
+theorem mem_ideal_morphismZeroScheme (σ : L ⟶ L') (U : X.affineOpens) (v : Γ(L, U.val))
+    (ψ : Γ(L', U.val) →ₗ[Γ(X, U.val)] Γ(X, U.val)) :
+    ψ (σ.app U.val v) ∈ (morphismZeroScheme L L' σ).ideal U := by
   let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L' :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   let := isInvertible_tensorDualTwist L L'

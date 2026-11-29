@@ -100,7 +100,7 @@ private theorem constPowerMap_matching_prop_pos
   let : HasProduct (fun _ : γ => Y) := inferInstance
   let : HasProduct (fun _ : β => Z) := inferInstance
   let : HasProduct (fun _ : γ => Z) := inferInstance
-  have hRestr (W : E) : Pi.map' (fun s : β => s.1) (fun _ => 𝟙 W) =
+  have hRestr (W : E) : Pi.map' (fun s : β => s.val) (fun _ => 𝟙 W) =
       (piSplitIso eSum (fun _ : α => W)).hom ≫ prod.fst := by
     apply Pi.hom_ext
     intro s

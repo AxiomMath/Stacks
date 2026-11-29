@@ -49,28 +49,29 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 geometric point is a local ring, which is nontrivial, whereas the stalks of a zero module are
 zero. -/
 theorem not_isZero_unit_of_nonempty_points (X : AlgebraicSpaces B S hS)
-    (hne : Nonempty (points B S hS X.1)) :
+    (hne : Nonempty (points B S hS X.obj)) :
     ¬ IsZero (SheafOfModules.unit (structureRingSheaf B S hS X)) := by
   intro hz
   obtain ⟨y⟩ := hne
-  obtain ⟨x, -⟩ := exists_geometricRepresentative B S hS X.1 y
-  let O : Modules.{u, u} B S hS X.1 X.2 := SheafOfModules.unit (structureRingSheaf B S hS X)
+  obtain ⟨x, -⟩ := exists_geometricRepresentative B S hS X.obj y
+  let O : Modules.{u, u} B S hS X.obj X.property := SheafOfModules.unit (structureRingSheaf
+      B S hS X)
   have hO : IsInvertibleModule X O := Stacks.SheafOfModules.isInvertible_unit _ _
   have hz' : IsZero O := hz
   have h0 : Subsingleton ((moduleStalkSetFunctor B S hS X x).obj
-      (0 : Modules.{u, u} B S hS X.1 X.2)) :=
+      (0 : Modules.{u, u} B S hS X.obj X.property)) :=
     subsingleton_moduleStalkSetFunctor_obj_zero B S hS X x
   have hst : Subsingleton ((moduleStalkSetFunctor B S hS X x).obj O) :=
     ((moduleStalkSetFunctor B S hS X x).mapIso hz'.isoZero).toEquiv.subsingleton
   have hlarge := subsingleton_moduleStalkLarge_of_subsingleton_stalkSet B S hS X x
     (smallEtaleRingedTopos B S hS X).O O hst
-  let : IsLocalRing ↥(etaleLocalRing B S hS X.1 x) :=
-    isLocalRing_etaleLocalRing B S hS X.1 X.2 x
-  let : IsLocalRing ↥(((etaleSitePoint B S hS X.1 x X.2).presheafFiber
+  let : IsLocalRing ↥(etaleLocalRing B S hS X.obj x) :=
+    isLocalRing_etaleLocalRing B S hS X.obj X.property x
+  let : IsLocalRing ↥(((etaleSitePoint B S hS X.obj x X.property).presheafFiber
       (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O.obj) :=
     (pointStalkRingEquiv B S hS X x).symm.isLocalRing
   obtain ⟨g⟩ := nonempty_linearEquiv_moduleStalkLarge_of_isInvertibleModule B S hS X x O hO
-  have : Subsingleton ↥(((etaleSitePoint B S hS X.1 x X.2).presheafFiber
+  have : Subsingleton ↥(((etaleSitePoint B S hS X.obj x X.property).presheafFiber
       (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O.obj) :=
     g.toEquiv.symm.subsingleton
   exact not_subsingleton _ this
@@ -80,8 +81,8 @@ soon as `X` is nonempty: multiplication by the canonical section `1_D` is a mono
 `𝒪_X ⟶ 𝒪_X(D)` (Stacks 0847, part (1)), and a zero monomorphism out of `𝒪_X` would make `𝒪_X`
 zero (`AlgebraicGeometry.Space.not_isZero_unit_of_nonempty_points`). -/
 theorem exists_unit_hom_associatedInvertibleSheaf_ne_zero (X : AlgebraicSpaces B S hS)
-    (D : ClosedSubspaces B S hS X.1) (hD : IsEffectiveCartierDivisor B S hS X D)
-    (hne : Nonempty (points B S hS X.1)) :
+    (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D)
+    (hne : Nonempty (points B S hS X.obj)) :
     ∃ s : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
         associatedInvertibleSheaf B S hS X D hD, s ≠ 0 := by
   refine ⟨canonicalSectionHom B S hS X D hD, fun h0 => ?_⟩

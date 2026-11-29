@@ -442,7 +442,7 @@ theorem GarelMaps.isCompatible_of_isBasis (w : b ≫ f = f' ≫ a)
     refine Scheme.Modules.hom_ext g₁ g₂ fun O => ?_
     ext z
     have hc : ∀ x : O, ∃ V ∈ 𝔅, (x : Y) ∈ V ∧ V ≤ O := fun x =>
-      (Opens.isBasis_iff_nbhd.mp h𝔅) x.2
+      (Opens.isBasis_iff_nbhd.mp h𝔅) x.property
     choose V hV𝔅 hxV hVO using hc
     have key : ∀ (x : O) (g : absoluteDifferentialForms Y p ⟶ N),
         N.val.map (homOfLE (hVO x)).op (g.val.app (op O) z) =

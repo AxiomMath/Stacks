@@ -91,7 +91,7 @@ theorem preconnectedSpace_of_natCard_locallyConstant_le {T A : Type*} [Topologic
   intro U hU
   by_contra hne
   rw [not_or] at hne
-  obtain ⟨u, hu⟩ := Set.nonempty_iff_ne_empty.2 hne.1
+  obtain ⟨u, hu⟩ := Set.ne_empty_iff_nonempty.1 hne.1
   obtain ⟨v, hv⟩ : ∃ v, v ∉ U := by
     by_contra hall
     exact hne.2 (Set.eq_univ_of_forall fun x => not_not.1 fun hx => hall ⟨x, hx⟩)

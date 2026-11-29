@@ -46,8 +46,8 @@ abbrev homOpSingleIndex (n : ℤ) : HomOpIndex n := ⟨(0, n), zero_add n⟩
 `A[0]^0 ≅ A`. -/
 def homOpSingleComponent (n : ℤ) (x : HomOpIndex n) (h : x = homOpSingleIndex n) :
     homOpSheaf K A (M.X n) ⟶
-      homOpSheaf K (((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj A).X x.1.1)
-        (M.X x.1.2) := by
+      homOpSheaf K (((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj A).X x.val.1)
+        (M.X x.val.2) := by
   subst h
   exact homOpMapLeft K (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 A).hom (M.X n)
 
@@ -75,7 +75,7 @@ def homOpComplexSingleXIso (n : ℤ) :
     · rw [dite_eq_right h, comp_zero]
       refine (isZero_homOpSheaf_of_isZero K ?_ _).eq_of_tgt _ _
       refine HomologicalComplex.isZero_single_obj_X _ _ _ _ fun h' => h ?_
-      exact Subtype.ext (Prod.ext h' (by have := x.2; change x.1.2 = n; omega))
+      exact Subtype.ext (Prod.ext h' (by have := x.property; change x.val.2 = n; omega))
   inv_hom_id := by
     have h₁ := homOpComplexLift_π K ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj A) M
       n (fun x => if h : x = homOpSingleIndex n then homOpSingleComponent K A M n x h else 0)

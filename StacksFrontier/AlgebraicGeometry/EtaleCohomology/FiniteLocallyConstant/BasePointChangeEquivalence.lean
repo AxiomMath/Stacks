@@ -133,7 +133,7 @@ end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] {x x' : GeometricPoint X.1}
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {x x' : GeometricPoint X.obj}
 
 /-- **Tag 0DV5 (1) at two base points**: the equivalence for finite locally constant sheaves of
 sets at `x̄`, followed by restriction along `π₁(X, x̄') → π₁(X, x̄)`, is the one at `x̄'`. -/
@@ -144,7 +144,7 @@ public def finiteLocallyConstantSetsEquivalenceBasePointIso
       (finiteLocallyConstantSetsEquivalence B X x').functor :=
   Functor.isoWhiskerLeft (finiteLocallyConstantFiniteEtaleEquivalence B X).functor
     (Functor.isoWhiskerRight (finiteEtaleEquivalenceBasePointIso t)
-      (contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.1 x')).functor)
+      (contActionUniverseEquivalence.{u, u + 1} (EtaleFundamentalGroup X.obj x')).functor)
 
 /-- **Tag 0DV5 (1) at two base points**, with the finite continuous sets presented as a full
 subcategory of all continuous sets. -/
@@ -200,7 +200,7 @@ public def finiteLocallyConstantAbelianSheafEquivalenceBasePointIso
         ContinuousGAddCommGrp.resIsFinite (etaleFundamentalGroupBasePointHom t) ≅
       𝟭 _ ⋙ (finiteLocallyConstantAbelianSheafEquivalence B X x').functor :=
   @Stacks.ConstantSheaf.finiteLocallyConstantAbelianPullbackSquare.{u, u + 1, u + 1}
-    _ _ _ _ (SmallEtale.topology B X.1 X.2) (SmallEtale.topology B X.1 X.2) _ _
+    _ _ _ _ (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X.obj X.property) _ _
     _ _ _ _ _ _
     (etaleFundamentalGroupBasePointHom t) (𝟭 _) inferInstance (𝟭 _) (fun _ hA => hA)
     (finiteLocallyConstantSetsEquivalence' B X x) (finiteLocallyConstantSetsEquivalence' B X x')

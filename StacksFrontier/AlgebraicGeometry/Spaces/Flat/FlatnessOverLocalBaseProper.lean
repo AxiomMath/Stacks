@@ -58,9 +58,9 @@ of a local ring every point specializes to every closed point
 (`AlgebraicGeometry.Space.specializes_of_isClosed_isoSpec_isLocalRing`). -/
 theorem specializes_of_isClosed_of_isLocalBase {Y : AlgebraicSpaces B S hS}
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.1))
-    {s : points B S hS Y.1} (hs : IsClosed ({s} : Set (points B S hS Y.1)))
-    (t : points B S hS Y.1) : t ⤳ s := by
+      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+    {s : points B S hS Y.obj} (hs : IsClosed ({s} : Set (points B S hS Y.obj)))
+    (t : points B S hS Y.obj) : t ⤳ s := by
   obtain ⟨T, A, hA, ⟨φ⟩, ⟨e⟩⟩ := hlocal
   let E := (pointsHomeomorphOfIso B S hS e).symm.trans (schemePointsHomeomorph B S hS T)
   have hEs : IsClosed ({E s} : Set ((BigFppfOver.toScheme B S hS).obj T)) := by
@@ -84,17 +84,17 @@ lies in that image. -/
 @[stacks 0CWM "second example of the footnote: for f proper over the local base, every point \
 of |X|, so every point of Ass_{X/S}(F), specializes to a point of the closed fibre X_s"]
 theorem exists_specializes_closedFibre_of_isProper {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (s : points B S hS Y.1)
+    (s : points B S hS Y.obj)
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.1))
-    (hs : IsClosed ({s} : Set (points B S hS Y.1))) (hprop : IsProper B S hS f.hom)
-    (x' : points B S hS X.1) :
-    ∃ θ : points B S hS X.1, x' ⤳ θ ∧ pointsMap B S hS X.1 f.hom θ = s := by
-  have hcl : IsClosedMap (pointsMap B S hS X.1 f.hom) :=
+      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+    (hs : IsClosed ({s} : Set (points B S hS Y.obj))) (hprop : IsProper B S hS f.hom)
+    (x' : points B S hS X.obj) :
+    ∃ θ : points B S hS X.obj, x' ⤳ θ ∧ pointsMap B S hS X.obj f.hom θ = s := by
+  have hcl : IsClosedMap (pointsMap B S hS X.obj f.hom) :=
     isClosedMap_pointsMap_of_pullback_fst_id B S hS f.hom
-      (IsProper.universallyClosed B S hS hprop Y.1 Y.2 (𝟙 Y.1))
-  have hC : IsClosed (pointsMap B S hS X.1 f.hom '' closure {x'}) := hcl _ isClosed_closure
-  have hmem : pointsMap B S hS X.1 f.hom x' ∈ pointsMap B S hS X.1 f.hom '' closure {x'} :=
+      (IsProper.universallyClosed B S hS hprop Y.obj Y.property (𝟙 Y.obj))
+  have hC : IsClosed (pointsMap B S hS X.obj f.hom '' closure {x'}) := hcl _ isClosed_closure
+  have hmem : pointsMap B S hS X.obj f.hom x' ∈ pointsMap B S hS X.obj f.hom '' closure {x'} :=
     ⟨x', subset_closure rfl, rfl⟩
   obtain ⟨θ, hθ, hθs⟩ :=
     (specializes_of_isClosed_of_isLocalBase hlocal hs _).mem_closed hC hmem
@@ -106,14 +106,14 @@ base at every point of the closed fibre `X_s` gives flatness of `ℱ` over the b
 (1) is supplied by `AlgebraicGeometry.Space.exists_specializes_closedFibre_of_isProper`, and a
 proper morphism is of finite type, hence locally of finite type. -/
 theorem isFlatOver_of_isProper_of_forall_closedFibre {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (F : Modules.{u, u} B S hS X.1 X.2) (s : points B S hS Y.1)
+    (F : Modules.{u, u} B S hS X.obj X.property) (s : points B S hS Y.obj)
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.1))
-    (hs : IsClosed ({s} : Set (points B S hS Y.1))) (hprop : IsProper B S hS f.hom)
+      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+    (hs : IsClosed ({s} : Set (points B S hS Y.obj))) (hprop : IsProper B S hS f.hom)
     (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
-    (hflat : ∀ θ : points B S hS X.1, pointsMap B S hS X.1 f.hom θ = s →
-      IsFlatOverAtPoint B S hS X.2 f.hom F θ) :
-    IsFlatOver B S hS X.2 f.hom F :=
+    (hflat : ∀ θ : points B S hS X.obj, pointsMap B S hS X.obj f.hom θ = s →
+      IsFlatOverAtPoint B S hS X.property f.hom F θ) :
+    IsFlatOver B S hS X.property f.hom F :=
   isFlatOver_of_forall_specializes_closedFibre f F s hlocal hs
     (IsProper.isFiniteType B S hS hprop).1 hqc hft
     (fun x' _ => exists_specializes_closedFibre_of_isProper f s hlocal hs hprop x') hflat

@@ -287,7 +287,7 @@ theorem exists_isPerfect_quasiCoherentSupported_isWeakGenerator_of_qcqs (X : Sch
         ∀ E : DerivedCategory X.Modules, quasiCoherentSupported X T E →
           (∀ (n : ℤ) (g : P⟦n⟧ ⟶ E), g = 0) → IsZero E := by
   obtain ⟨G, hGc, hGT, hGgen⟩ := hasCompactSupportedGenerators X T hT hTc
-  refine ⟨G.obj, isPerfect_of_isCompactObject X G hGc, ⟨G.2, hGT⟩, fun E hE h => ?_⟩
+  refine ⟨G.obj, isPerfect_of_isCompactObject X G hGc, ⟨G.property, hGT⟩, fun E hE h => ?_⟩
   let E' : Stacks.Duality.quasiCoherentDerivedCategory X := ⟨E, hE.1⟩
   exact (DerivedCategoryB.derivedCategoryB (A := X.Modules)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι.map_isZero

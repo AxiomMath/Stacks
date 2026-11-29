@@ -86,7 +86,7 @@ theorem exists_stage_lift_quotSitePresheaf (hF : D.F.IsFinitePresentationOnSite)
     ⟨((D.toCoherentSituation.stageTestSystem E g).obj m).hom, K', hK'⟩
   refine ⟨m.left, m.hom, zm, ?_, ?_⟩
   · change yonedaEquiv ((yoneda (C := BigFppfOver B S hS)).map (Dg.map m.hom) ≫
-      (yonedaEquiv (F := D.Y.1) (X := Dg.obj i)).symm y) = _
+      (yonedaEquiv (F := D.Y.obj) (X := Dg.obj i)).symm y) = _
     rw [yonedaEquiv_symm_naturality_left, Equiv.apply_symm_apply]
   · change zm.baseChange (c.π.app m.left) = _
     refine (D.quotFamily_eq_baseChange_of (c.π.app m.left) ⟨_, K, hK⟩ zm ?_

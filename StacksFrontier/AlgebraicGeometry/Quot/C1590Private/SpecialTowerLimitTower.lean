@@ -281,11 +281,11 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {ℓ : ∀ n, W n ⟶ W (n + 1)}
 
 /-- The levels of a tower, as objects of the big fppf site of its top. -/
-abbrev sliceLevel (κ : ∀ n, W n ⟶ V) (n : ℕ) : BigFppfOver B V.left.1 V.left.2 :=
+abbrev sliceLevel (κ : ∀ n, W n ⟶ V) (n : ℕ) : BigFppfOver B V.left.obj V.left.property :=
   Over.mk (κ n).left
 
 /-- The top of a tower, as the final object of its own big fppf site. -/
-abbrev sliceTop (V : BigFppfOver B S hS) : BigFppfOver B V.left.1 V.left.2 :=
+abbrev sliceTop (V : BigFppfOver B S hS) : BigFppfOver B V.left.obj V.left.property :=
   Over.mk (𝟙 V.left)
 
 /-- The maps of the levels to the top, in the big fppf site of the top. -/

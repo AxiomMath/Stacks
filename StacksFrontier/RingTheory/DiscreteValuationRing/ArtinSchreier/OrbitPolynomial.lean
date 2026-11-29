@@ -78,7 +78,7 @@ private noncomputable def integralClosureBaseChangeOfFinite
       IsScalarTower.algebraMap_apply A K K₁, ← IsScalarTower.algebraMap_apply K K₁ R]
   let g : integralClosure A K₁ →+* integralClosure B R :=
     { toFun := fun x =>
-        ⟨fK₁ (x : K₁), isIntegral_map_of_comp_eq (algebraMap A B) fK₁ hcomp x.2⟩
+        ⟨fK₁ (x : K₁), isIntegral_map_of_comp_eq (algebraMap A B) fK₁ hcomp x.property⟩
       map_one' := Subtype.ext (map_one fK₁)
       map_mul' := fun x y => Subtype.ext (map_mul fK₁ (x : K₁) y)
       map_zero' := Subtype.ext (map_zero fK₁)
@@ -402,7 +402,7 @@ private theorem isTotallyRamified_self (A K : Type*) [CommRing A] [IsDomain A]
   have hone : Module.finrank (A ⧸ maximalIdeal A) (S ⧸ maximalIdeal S) = 1 :=
     Algebra.finrank_eq_one_iff_bijective_algebraMap.mpr
       ⟨RingHom.injective (algebraMap (A ⧸ maximalIdeal A) (S ⧸ maximalIdeal S)), hq⟩
-  simpa using hone
+  simpa [Ideal.inertiaDeg_eq_of_isMaximal (maximalIdeal A)] using hone
 
 
 /-- In a Dedekind domain, if the extension of `p` lies in `P ^ n` for a nonzero prime `P`, then
@@ -513,7 +513,6 @@ theorem isTotallyRamified_of_map_le_pow_finrank
     rcases Nat.mul_eq_zero.mp hz with h | h
     · exact absurd h (hepos j).ne'
     · exact absurd h (hfpos j).ne'
-  · rw [Ideal.inertiaDeg_eq_of_isMaximal mA P] at hf1
-    simpa using hf1
+  · exact hf1
 
 end IsDiscreteValuationRing

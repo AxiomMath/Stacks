@@ -104,7 +104,7 @@ theorem flatPullbackMap_id_coe (sX : X ⟶ D.space) (hX : D.IsGood sX) (hbase : 
     (hflat : IsFlat D.site D.base D.base_mem (𝟙 X))
     (hr : HasRelativeDimension 0 D.site D.base D.base_mem (𝟙 X)) (k n : ℤ)
     (hkn : k + ((0 : ℕ) : ℤ) = n) (α : CycleGroup D sX k) :
-    (flatPullbackMap D sX hX sX hX (𝟙 X) hbase 0 hflat hr k n hkn α).1 = α.1 := by
+    (flatPullbackMap D sX hX sX hX (𝟙 X) hbase 0 hflat hr k n hkn α).val = α.val := by
   have hj := isOpenImmersion_of_isIso D.site D.base D.base_mem (𝟙 X)
   rw [flatPullbackMap_eq_cycleGroupRestrict D sX hX sX hX hj hbase k n hkn α]
   funext W
@@ -173,14 +173,14 @@ section Fibres
 variable (D : BaseSpaceDimensionSituation.{u}) (W : AlgebraicSpaces D.site D.base D.base_mem)
   (F : SheafOfModules.{u} (structureRingSheaf D.site D.base D.base_mem W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
-  (sW : W.1 ⟶ D.space) (hW : D.IsGood sW)
+  (sW : W.obj ⟶ D.space) (hW : D.IsGood sW)
 
 /-- **The projection of a vector bundle is quasi-compact**: it is affine. -/
 theorem isQuasiCompact_vectorBundleProjection :
     IsQuasiCompact D.site D.base D.base_mem
       (vectorBundleProjection D.site D.base D.base_mem W F).hom :=
   isQuasiCompact_of_isAffineHom' D.site D.base D.base_mem _
-    (vectorBundle D.site D.base D.base_mem W F).obj.left.2 W.2
+    (vectorBundle D.site D.base D.base_mem W F).obj.left.property W.property
     (isAffineHom_vectorBundleProjection D.site D.base D.base_mem W F)
 
 /-- **The fibres of a vector bundle are affine spaces.** For the vector bundle `p : E → X` of a
@@ -200,7 +200,7 @@ variable (D : BaseSpaceDimensionSituation.{u}) (W : AlgebraicSpaces D.site D.bas
   (F : SheafOfModules.{u} (structureRingSheaf D.site D.base D.base_mem W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F] (r : ℕ)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F r]
-  (sW : W.1 ⟶ D.space) (hW : D.IsGood sW)
+  (sW : W.obj ⟶ D.space) (hW : D.IsGood sW)
 
 /-- **Flat pullback to a vector bundle is surjective on Chow groups.** Let `p : E → X` be the
 vector bundle of a finite locally free `𝒪_X`-module of rank `r` on a good algebraic space
@@ -245,7 +245,7 @@ variable (D : BaseSpaceDimensionSituation.{u}) (W : AlgebraicSpaces D.site D.bas
   (F : SheafOfModules.{u} (structureRingSheaf D.site D.base D.base_mem W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F 1]
-  (sW : W.1 ⟶ D.space) (hW : D.IsGood sW)
+  (sW : W.obj ⟶ D.space) (hW : D.IsGood sW)
 
 /-- The restriction to the vanishing locus of the canonical section of `𝒪_L(o(X))` of the
 projection `p : L → X` of a line bundle is an isomorphism: that vanishing locus is the zero locus
@@ -257,7 +257,7 @@ theorem isIso_vanishingLocus_canonicalSection_ι_comp_vectorBundleProjection :
           (isEffectiveCartierDivisor_vectorBundleZeroLocus D.site D.base D.base_mem W F))
         (canonicalSection D.site D.base D.base_mem _
           (vectorBundleZeroLocus D.site D.base D.base_mem W F)
-          (isEffectiveCartierDivisor_vectorBundleZeroLocus D.site D.base D.base_mem W F))).1.ι ≫
+          (isEffectiveCartierDivisor_vectorBundleZeroLocus D.site D.base D.base_mem W F))).val.ι ≫
       (vectorBundleProjection D.site D.base D.base_mem W F).hom) := by
   rw [vanishingLocus_canonicalSection_vectorBundleZeroLocus D W F sW hW]
   infer_instance

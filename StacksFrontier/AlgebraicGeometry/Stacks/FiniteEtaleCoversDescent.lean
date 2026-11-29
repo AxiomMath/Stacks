@@ -610,7 +610,7 @@ is the factorisation it is taken along. -/
 lemma finiteEtaleDatumMap_right {V W : BigFppfOver B S hS} {f : V ⟶ U} (hf : R f)
     {g : W ⟶ U} (hg : R g) (α : W ⟶ V) (hα : α ≫ f = g) :
     (sieveDatumMap Dd hf hg α hα).right =
-      eqToHom (Dd.obj g hg).2 ≫ α ≫ eqToHom (Dd.obj f hf).2.symm := by
+      eqToHom (Dd.obj g hg).property ≫ α ≫ eqToHom (Dd.obj f hf).property.symm := by
   have := (sieveDatumMap_cartesian Dd hf hg α hα).toIsHomLift
   exact CategoryTheory.IsHomLift.fac' (finiteEtaleProjection B S hS) α
     (sieveDatumMap Dd hf hg α hα)
@@ -620,12 +620,12 @@ cartesian, strictly composable transition squares.** Cartesianness is
 `AlgebraicGeometry.finiteEtaleProjection_isPullback_of_isCartesian` applied to the transition
 morphisms of the datum, and strict composability is their strict composability in `FÉt`. -/
 def finiteEtaleSourceDiagram : CartesianSieveDiagram R where
-  obj f hf := (Dd.obj f hf).1.left
-  q f hf := (Dd.obj f hf).1.hom ≫ eqToHom (Dd.obj f hf).2
+  obj f hf := (Dd.obj f hf).val.left
+  q f hf := (Dd.obj f hf).val.hom ≫ eqToHom (Dd.obj f hf).property
   map {_V _W _f} hf {_g} hg α hα := (sieveDatumMap Dd hf hg α hα).left
   square {_V _W f} hf {g} hg α hα :=
     finiteEtaleProjection_isPullback_of_isCartesian B S hS α (sieveDatumMap Dd hf hg α hα)
-      (Dd.obj g hg).2 (Dd.obj f hf).2 (sieveDatumMap_cartesian Dd hf hg α hα)
+      (Dd.obj g hg).property (Dd.obj f hf).property (sieveDatumMap_cartesian Dd hf hg α hα)
   map_comp {_V _W _Z _f} hf {_g} hg {_b} hb α α' hα hα' :=
     congrArg (fun z => z.left) (sieveDatumMap_comp Dd hf hg hb α α' hα hα')
 
@@ -636,7 +636,7 @@ isomorphisms that effectivity asks for is the compatibility of the transition mo
 those isomorphisms, `AlgebraicGeometry.Stack.FiniteHilbert.sieveDatumMap_glue`. -/
 theorem finiteEtaleProjection_isEffective_of_cocone
     (x : (finiteEtaleProjection B S hS).Fiber U)
-    (ζ : ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ U) (hf : R f), (Dd.obj f hf).1 ⟶ x.1)
+    (ζ : ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ U) (hf : R f), (Dd.obj f hf).val ⟶ x.val)
     (hcart : ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ U) (hf : R f),
       (finiteEtaleProjection B S hS).IsCartesian f (ζ f hf))
     (hnat : ∀ ⦃V W : BigFppfOver B S hS⦄ {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g)
@@ -695,7 +695,7 @@ theorem finiteEtaleProjection_hasEffectiveDescent :
   have hfe : ∀ i, (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map
         ((finiteEtaleSourceDiagram B S hS Dd).q (E.f i) (hRE i))) := fun i =>
-    htransport _ _ (Dd.obj (E.f i) (hRE i)).1.prop
+    htransport _ _ (Dd.obj (E.f i) (hRE i)).val.prop
   -- the total spaces descend over the family, and the cocone extends to the sieve
   obtain ⟨Z, pz, g, hpz, hsq, hglue⟩ := cartesianSieveDiagram_exists_site_cocone B S hS
     (finiteEtaleSourceDiagram B S hS Dd) E.f hRE hEfpqc hfe
@@ -703,26 +703,26 @@ theorem finiteEtaleProjection_hasEffectiveDescent :
     E.f hEmem hRE pz g hsq hglue
   have hw : ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ U) (hf : (Sieve.ofArrows E.X E.f) f),
       ζ f hf ≫ pz =
-        (Dd.obj f hf).1.hom ≫ eqToHom (Dd.obj f hf).2 ≫ f := fun {V} f hf =>
+        (Dd.obj f hf).val.hom ≫ eqToHom (Dd.obj f hf).property ≫ f := fun {V} f hf =>
     (hζsq f hf).w.trans (Category.assoc _ _ _)
   refine finiteEtaleProjection_isEffective_of_cocone B S hS Dd
     ⟨MorphismProperty.Arrow.mk pz hpz, rfl⟩
     (fun {V} f hf => MorphismProperty.Arrow.homMk (ζ f hf)
-      (eqToHom (Dd.obj f hf).2 ≫ f) (hw f hf)) ?_ ?_
+      (eqToHom (Dd.obj f hf).property ≫ f) (hw f hf)) ?_ ?_
   · intro V f hf
     -- The base component of the cocone morphism already is the composite the lemma asks for, up to
     -- the identity it carries as an `eqToHom` along `rfl`.  The identification is a term: the two
     -- sides are typed through the base of the cover and through the projection applied to it.
     refine finiteEtaleProjection_isCartesian_of_isPullback_eqToHom B S hS f _
-      (Dd.obj f hf).2 rfl
-      ((Category.comp_id (eqToHom (Dd.obj f hf).2 ≫ f)).symm.trans (Category.assoc _ _ _)) ?_
+      (Dd.obj f hf).property rfl
+      ((Category.comp_id (eqToHom (Dd.obj f hf).property ≫ f)).symm.trans (Category.assoc _ _ _)) ?_
     change IsPullback (ζ f hf) ((finiteEtaleSourceDiagram B S hS Dd).q f hf)
       (pz ≫ eqToHom rfl) f
     simpa only [eqToHom_refl, Category.comp_id] using hζsq f hf
   · intro V W f hf g hg α hα
     refine MorphismProperty.Arrow.Hom.ext (hζnat hf hg α hα) ?_
-    change (sieveDatumMap Dd hf hg α hα).right ≫ eqToHom (Dd.obj f hf).2 ≫ f =
-      eqToHom (Dd.obj g hg).2 ≫ g
+    change (sieveDatumMap Dd hf hg α hα).right ≫ eqToHom (Dd.obj f hf).property ≫ f =
+      eqToHom (Dd.obj g hg).property ≫ g
     -- The chain is written out rather than rewritten: the base component of a transition morphism
     -- is typed through the projection applied to the component of the datum, the identification of
     -- the bases is typed through the base itself, and the two meet in every intermediate goal
@@ -731,13 +731,13 @@ theorem finiteEtaleProjection_hasEffectiveDescent :
         eqToHom h.symm ≫ eqToHom h ≫ k = k := by
       cases h
       simp
-    refine Eq.trans (congrArg (· ≫ eqToHom (Dd.obj f hf).2 ≫ f)
+    refine Eq.trans (congrArg (· ≫ eqToHom (Dd.obj f hf).property ≫ f)
       (finiteEtaleDatumMap_right B S hS Dd hf hg α hα)) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine Eq.trans (congrArg (eqToHom (Dd.obj g hg).2 ≫ ·) (Category.assoc _ _ _)) ?_
-    refine Eq.trans (congrArg (fun z => eqToHom (Dd.obj g hg).2 ≫ α ≫ z)
-      (hcancel (Dd.obj f hf).2 f)) ?_
-    exact congrArg (eqToHom (Dd.obj g hg).2 ≫ ·) hα
+    refine Eq.trans (congrArg (eqToHom (Dd.obj g hg).property ≫ ·) (Category.assoc _ _ _)) ?_
+    refine Eq.trans (congrArg (fun z => eqToHom (Dd.obj g hg).property ≫ α ≫ z)
+      (hcancel (Dd.obj f hf).property f)) ?_
+    exact congrArg (eqToHom (Dd.obj g hg).property ≫ ·) hα
 
 /-- **Stacks 0BLZ.** The functor `p : FÉt ⟶ (Sch/S)_fppf` of Stacks 0BLY defines a stack over
 the big fppf site of `S`: it satisfies the three conditions of Stacks 026F.

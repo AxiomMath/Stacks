@@ -225,14 +225,14 @@ variable {X : Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤))
 principal open of the product of the corresponding equations. -/
 public theorem equationsOpen_eq_basicOpen_prod {p : ℕ}
     (s : CechCochains.OrdIndex (I := Fin c) p) :
-    equationsOpen f p s = X.basicOpen (∏ k, f (s.1 k)) := by
+    equationsOpen f p s = X.basicOpen (∏ k, f (s.val k)) := by
   induction p with
   | zero => simp [equationsOpen]
   | succ p ih =>
       rw [equationsOpen, Stacks.Cohomology.AffineVanishing.iInf_fin_succ_eq]
       let st : CechCochains.OrdIndex (I := Fin c) p :=
-        ⟨fun k => s.1 k.succ, s.2.comp Fin.strictMono_succ⟩
-      change X.basicOpen (f (s.1 0)) ⊓ equationsOpen f p st = _
+        ⟨fun k => s.val k.succ, s.property.comp Fin.strictMono_succ⟩
+      change X.basicOpen (f (s.val 0)) ⊓ equationsOpen f p st = _
       rw [ih st]
       simp [st, Fin.prod_univ_succ, Scheme.basicOpen_mul]
 
@@ -249,7 +249,7 @@ public theorem equationsOpen_le_iSup_basicOpen {p : ℕ}
     (s : CechCochains.OrdIndex (I := Fin c) p) :
     equationsOpen f p s ≤ ⨆ i, X.basicOpen (f i) := by
   rw [equationsOpen]
-  exact (iInf_le _ 0).trans (le_iSup_of_le (s.1 0) le_rfl)
+  exact (iInf_le _ 0).trans (le_iSup_of_le (s.val 0) le_rfl)
 
 /-- The common zero locus of a finite family of global equations: the complement of the union of
 the principal opens on which the equations are invertible.  This is the underlying set of the

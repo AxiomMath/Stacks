@@ -297,7 +297,7 @@ def IsCechCompatible
     (trivialActionRigidification G).IsRepresentedBy D c →
     Nonempty ((Functor.toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p
       𝒰).obj x ≅ (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj D) →
-    IsOfFinAddOrder (cls x.1) → c.IsTorsionClass
+    IsOfFinAddOrder (cls x.val) → c.IsTorsionClass
 
 /-- **The class of `ξ_0` has infinite order** under every Čech-compatible class map on
 `[Spec(k)/A]`, for a nonzero abelian variety `A` over an infinite field `k`. -/
@@ -309,7 +309,7 @@ theorem not_isOfFinAddOrder_triangleObject [Infinite k]
     (hcls : IsCechCompatible (siteGroupSpace A hA) cls) :
     letI := functionFieldAlgebra A
     ¬ IsOfFinAddOrder (cls (triangleObject A.left.functionField 𝒞 hk hRA hA
-      (genericPointOverField A) 0).1) := by
+      (genericPointOverField A) 0).val) := by
   let _ := functionFieldAlgebra A
   intro h
   exact not_isTorsionClass_triangleSiteCocycle_genericPointOverField hA hRA hdim

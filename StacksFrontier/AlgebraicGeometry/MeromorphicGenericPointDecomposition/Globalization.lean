@@ -330,7 +330,7 @@ carries a `K_X`-action. -/
 def toGenericPointStalkKModuleUnit (F : X.Modules) (η : genericPoints X) :
     F.val ⟶ (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).obj
       ((genericPointStalkKModule F η).val) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.1)).unit.app F ≫
+  ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
     eqToHom (restrictScalars_genericPointStalkKModule F η).symm).val
 
 /-- The presheaf-level comparison `K_X ⊗_{𝒪_X} F ⟶ j_{η, *} j_η^* F`, as presheaves of
@@ -352,7 +352,7 @@ gives the unit of `j_η^* ⊣ j_{η, *}`. -/
 theorem toMeromorphicSectionPresheaf_comp_genericPointComparisonPresheaf
     (F : X.Modules) (η : genericPoints X) :
     toMeromorphicSectionPresheaf F ≫ genericPointComparisonPresheaf F η =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.1)).unit.app F).val := by
+      ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F).val := by
   have h1 : toMeromorphicSectionPresheaf F ≫
       (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars X.toTotalQuotientSheaf.hom).map
         (genericPointComparisonKPresheaf F η) = toGenericPointStalkKModuleUnit F η :=
@@ -367,18 +367,18 @@ theorem toMeromorphicSectionPresheaf_comp_genericPointComparisonPresheaf
           (genericPointComparisonKPresheaf F η)) ≫
         (eqToHom (restrictScalars_genericPointStalkKModule F η)).val :=
     (Category.assoc _ _ _).symm
-  have h4 : (Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.1)).unit.app F ≫
+  have h4 : (Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
       eqToHom (restrictScalars_genericPointStalkKModule F η).symm ≫
       eqToHom (restrictScalars_genericPointStalkKModule F η) =
-      (Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.1)).unit.app F :=
+      (Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F :=
     (congrArg (fun t => (Scheme.Modules.pullbackPushforwardAdjunction
-        (X.fromSpecStalk η.1)).unit.app F ≫ t)
+        (X.fromSpecStalk η.val)).unit.app F ≫ t)
       ((eqToHom_trans (restrictScalars_genericPointStalkKModule F η).symm
         (restrictScalars_genericPointStalkKModule F η)).trans
           (eqToHom_refl _ _))).trans (Category.comp_id _)
   have h5 : toGenericPointStalkKModuleUnit F η ≫
       (eqToHom (restrictScalars_genericPointStalkKModule F η)).val =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.1)).unit.app F ≫
+      ((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app F ≫
         eqToHom (restrictScalars_genericPointStalkKModule F η).symm ≫
         eqToHom (restrictScalars_genericPointStalkKModule F η)).val := rfl
   exact h2.trans ((congrArg (fun t => t ≫
@@ -467,7 +467,7 @@ theorem genericPointComparisonPresheaf_app_apply_toMeromorphicSectionPresheaf_ap
     (F : X.Modules) (η : genericPoints X) (U : X.Opens) (x : F.val.obj (op U)) :
     ((genericPointComparisonPresheaf F η).app (op U)).hom
         (((toMeromorphicSectionPresheaf F).app (op U)).hom x) =
-      (((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.1)).unit.app
+      (((Scheme.Modules.pullbackPushforwardAdjunction (X.fromSpecStalk η.val)).unit.app
         F).val.app (op U)).hom x :=
   ConcreteCategory.congr_hom (congrArg
     (fun n : F.val ⟶ (genericPointStalkModuleOf X F η).val => n.app (op U))

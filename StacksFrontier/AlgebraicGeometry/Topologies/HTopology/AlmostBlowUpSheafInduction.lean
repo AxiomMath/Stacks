@@ -301,9 +301,9 @@ private theorem isSheafFor_singleton_of_isCompact_of_flat
   have : QuasiSeparated g := hgfp.2.2
   have hZcaff : IsAffine Zc.subscheme := isAffine_of_isAffineHom Zc.subschemeι
   have hYsize : ((BigHOver.toScheme B S hS).obj Y).size < B.cutoff :=
-    ((BigHOver.forget B S hS).obj Y).2
+    ((BigHOver.forget B S hS).obj Y).property
   have hXsize : ((BigHOver.toScheme B S hS).obj X).size < B.cutoff :=
-    ((BigHOver.forget B S hS).obj X).2
+    ((BigHOver.forget B S hS).obj X).property
   have hY'size : Y'.size < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact b hYsize
   have hX'size : X'.size < B.cutoff :=
@@ -447,9 +447,9 @@ public theorem isSheafFor_singleton_of_isFlatStratification
     have hKfp : FinitePresentation (I 0).subschemeι :=
       (finitePresentation_subschemeι_iff_isFiniteType (I 0)).mpr (hft 0)
     have hYsize : ((BigHOver.toScheme B S hS).obj Y).size < B.cutoff :=
-      ((BigHOver.forget B S hS).obj Y).2
+      ((BigHOver.forget B S hS).obj Y).property
     have hXsize : ((BigHOver.toScheme B S hS).obj X).size < B.cutoff :=
-      ((BigHOver.forget B S hS).obj X).2
+      ((BigHOver.forget B S hS).obj X).property
     have hKsize : (I 0).subscheme.size < B.cutoff :=
       Scheme.size_lt_of_isClosedImmersion (I 0).subschemeι hYsize
     have hPsize :

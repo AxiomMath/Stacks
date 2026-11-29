@@ -122,7 +122,7 @@ private theorem finite_spec_stalkMap_of_uniqueFiber
     · intro hr
       rw [Set.mem_singleton_iff] at hr
       subst r
-      refine ⟨q.2, (Ideal.liesOver_iff q.asIdeal p).2 ?_⟩
+      refine ⟨q.isPrime, (Ideal.liesOver_iff q.asIdeal p).2 ?_⟩
       simp [Ideal.under, p, hAlgMap]
   have hpq : p = Ideal.comap (algebraMap A B) q.asIdeal := rfl
   have hlocal := localRingHom_of_uniquePrime @RingHom.Finite RingHom.finite_localizationPreserves
@@ -213,16 +213,16 @@ lemma finite_stalkMap_of_preimage_singleton
     constructor
     · intro hz
       apply Subtype.ext
-      have hval : f z.1 = f x := by
-        have h : (f' z).1 = (f' x').1 := congrArg Subtype.val hz
+      have hval : f z.val = f x := by
+        have h : (f' z).val = (f' x').val := congrArg Subtype.val hz
         calc
-          f z.1 = (f' z).1 := by simp [f', morphismRestrict_base_coe]
-          _ = (f' x').1 := h
+          f z.val = (f' z).val := by simp [f', morphismRestrict_base_coe]
+          _ = (f' x').val := h
           _ = f x := by
-            change ((f ∣_ U) x').1 = f x
+            change ((f ∣_ U) x').val = f x
             rw [morphismRestrict_base_coe]
-      have hmem : z.1 ∈ f ⁻¹' {f x} := hval
-      have hzx : z.1 = x := by simpa [hx] using hmem
+      have hmem : z.val ∈ f ⁻¹' {f x} := hval
+      have hzx : z.val = x := by simpa [hx] using hmem
       simpa [x'] using hzx
     · rintro rfl
       rfl
@@ -331,7 +331,7 @@ private lemma stalkPushforward_iso_of_finite_singleton_fiber
     constructor
     · intro U
       obtain ⟨V, hyV, hVU⟩ :=
-        exists_open_preimage_le f x (f x) rfl hfiber U.1 U.2
+        exists_open_preimage_le f x (f x) rfl hfiber U.val U.property
       exact ⟨⟨V, hyV⟩, ⟨homOfLE hVU⟩⟩
     · intro d c s s'
       exact ⟨c, 𝟙 _, Subsingleton.elim _ _⟩

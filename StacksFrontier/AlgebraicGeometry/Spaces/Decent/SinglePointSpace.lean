@@ -235,8 +235,6 @@ section SinglePoint
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_SinglePointSpace :
@@ -327,7 +325,7 @@ theorem isRepresentable_of_subsingleton_points (hX : IsAlgebraicSpace B S hS X)
     isEquivalenceRelation_of_isPullback B S hS ψ t s hpb
   obtain ⟨A, _, g, π, hsize, _, hsurjπ, hqpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S (H.map t) (H.map s)
-  have hA : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize V.left.2
+  have hA : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize V.left.property
   obtain ⟨-, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hX ψ t s hpb hψsurj hψ
       (U' := Over.mk (⟨g⟩ : B.obj hA ⟶ B.obj hS)) π

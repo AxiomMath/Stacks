@@ -81,6 +81,8 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/ModulesAbelian.lean`, which this mod
   étale ringed topoi of a morphism of algebraic spaces.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory
@@ -115,18 +117,20 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- Presheaves of abelian groups on the small étale site of an algebraic space admit
 sheafification, stated for the topology of
 `AlgebraicGeometry.Space.smallEtaleRingedSite`, which instance search does not unfold. -/
-instance smallEtaleRingedSite_hasWeakSheafify (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+theorem smallEtaleRingedSite_hasWeakSheafify (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :
     HasWeakSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u} := by
   change HasWeakSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{u}
   infer_instance
+
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The inverse image `f⁻¹𝒪_Y` of the structure sheaf of the target, as a sheaf of commutative
 rings on the small étale site of `X`. -/
 noncomputable def inverseImageStructureSheaf (f : X ⟶ Y) :
-    Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u} :=
+    Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u} :=
   (Stacks.Sheaves.ToposPushforward.inverseImageCommRingFunctor
     (smallEtaleRingedToposHom B S hS f).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O
 
@@ -140,7 +144,7 @@ noncomputable def structureSharpInverseImage (f : X ⟶ Y) :
 spaces: the module of differentials of `f♯ : f⁻¹𝒪_Y ⟶ 𝒪_X`, realized as the associated sheaf of
 modules of the presheaf of sectionwise Kähler differentials of `f♯`. -/
 @[stacks 04CT "the sheaf of differentials of a morphism of algebraic spaces"]
-noncomputable def sheafOfDifferentials (f : X ⟶ Y) : Modules.{u, u} B S hS X.1 X.2 :=
+noncomputable def sheafOfDifferentials (f : X ⟶ Y) : Modules.{u, u} B S hS X.obj X.property :=
   (PresheafOfModules.sheafification (𝟙 _)).obj
     (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
       (structureSharpInverseImage B S hS f).hom)
@@ -154,23 +158,23 @@ noncomputable def universalDerivation (f : X ⟶ Y) :
   (PresheafOfModulesOfCommRing.DifferentialsConstruction.derivation'
       (structureSharpInverseImage B S hS f).hom).postcomp
     ((PresheafOfModules.sheafificationAdjunction
-        (J := (smallEtaleRingedSite B S hS X.1 X.2).J)
+        (J := (smallEtaleRingedSite B S hS X.obj X.property).J)
         (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.1 X.2).O)).obj)).unit.app
+          (smallEtaleRingedSite B S hS X.obj X.property).O)).obj)).unit.app
       (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
         (structureSharpInverseImage B S hS f).hom))
 
 /-- The sheaf of differentials corepresents the functor of `Y`-derivations: every `Y`-derivation
 with values in an `𝒪_X`-module factors through `d_{X/Y}` by a unique morphism of
 `𝒪_X`-modules. -/
-theorem universalDerivation_isUniversal (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.1 X.2)
+theorem universalDerivation_isUniversal (f : X ⟶ Y) (F : Modules.{u, u} B S hS X.obj X.property)
     (D : PresheafOfModulesOfCommRing.Derivation' F.val
       (structureSharpInverseImage B S hS f).hom) :
     ∃! g : sheafOfDifferentials B S hS f ⟶ F,
       (universalDerivation B S hS f).postcomp g.val = D := by
   set e := (PresheafOfModules.sheafificationHomEquiv
       (𝟙 ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.1 X.2).O)).obj) (P :=
+        (smallEtaleRingedSite B S hS X.obj X.property).O)).obj) (P :=
       PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'
         (structureSharpInverseImage B S hS f).hom) (F := F)).trans
     (presheafDifferentialsEquiv (structureSharpInverseImage B S hS f).hom _)
@@ -202,7 +206,7 @@ noncomputable def pushforwardUniversalDerivationHom (f : X' ⟶ X) (p' : X' ⟶ 
     CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) ⟶
       CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
         ((modulePushforward B S hS f).obj (sheafOfDifferentials B S hS p')) :=
-  (sheafCompose (SmallEtale.topology B S hS X.1) (forget RingCat.{u})).map
+  (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
       (structureSharp B S hS f) ≫
     (smallEtaleDirectImage B S hS f).map (universalDerivationHom B S hS p')
 
@@ -213,7 +217,7 @@ universal differential `d_{X/Y}(t)` of a local section `t` of `𝒪_X` to `d_{X'
 def IsSheafOfDifferentialsMap (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y')
     (c : (modulePullback B S hS f).obj (sheafOfDifferentials B S hS p) ⟶
       sheafOfDifferentials B S hS p') : Prop :=
-  ∀ (U : (SmallEtale B S hS X.1)ᵒᵖ) (t : (structureRingSheaf B S hS X).obj.obj U),
+  ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ) (t : (structureRingSheaf B S hS X).obj.obj U),
     ((((modulePullbackAdjunction B S hS f).homEquiv (sheafOfDifferentials B S hS p)
         (sheafOfDifferentials B S hS p') c).val.app U).hom)
         ((universalDerivation B S hS p).d t) =

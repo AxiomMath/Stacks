@@ -85,8 +85,8 @@ theorem cycleGroupOpensRestrict_cycleAssociatedToClosedSubscheme_integralCompone
       cycleAssociatedToClosedSubscheme C (U.ι ≫ p) (integralComponentAt x').subschemeι k := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun z ↦ ?_)
   change (cycleAssociatedToClosedSubscheme C p
-      (integralComponentAt (U.ι.base x')).subschemeι k).1 (U.ι.base z) =
-    (cycleAssociatedToClosedSubscheme C (U.ι ≫ p) (integralComponentAt x').subschemeι k).1 z
+      (integralComponentAt (U.ι.base x')).subschemeι k).val (U.ι.base z) =
+    (cycleAssociatedToClosedSubscheme C (U.ι ≫ p) (integralComponentAt x').subschemeι k).val z
   by_cases hz : z = x'
   · subst hz
     have hrel := relativeDimension_opensι_comp C.dimensionFunction p U z

@@ -75,8 +75,6 @@ namespace AlgebraicGeometry.Artin
 
 attribute [local instance] Space.pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of fppf sheaves times out at the default budget
 /-- Pullbacks of fppf sheaves (in `Type (u + 1)`, where completions live), found once: instance
 search for them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionEtaleWitnessDescent
@@ -90,9 +88,6 @@ local instance (priority := high) hasLimit_cospan_sheaf_ContractionEtaleWitnessD
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site times out at the default
--- budget
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_ContractionEtaleWitnessDescent

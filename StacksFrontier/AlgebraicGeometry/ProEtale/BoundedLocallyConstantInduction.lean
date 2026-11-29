@@ -43,6 +43,13 @@ represented by a complex of completed constant sheaves.
 * [Stacks Project, Tag 09BY](https://stacks.math.columbia.edu/tag/09BY)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.RingedSite.moduleHasSheafify
+  AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
+
+attribute [local instance]
+  AlgebraicGeometry.ProEtale.completedConstantCoefficientSheafFunctor_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory Pretriangulated

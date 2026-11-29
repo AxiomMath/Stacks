@@ -118,6 +118,9 @@ declaration below states it.  Four inputs are missing, each verified absent:
 * [Stacks Project, Tag 08DX](https://stacks.math.columbia.edu/tag/08DX)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

@@ -118,8 +118,8 @@ theorem tmul_congr_left {P : GradedModule.{t, max u v z, max u v z} A}
 equal. -/
 theorem gradedTensorRight_piece_hom_ext {K : SheafOfModules.{max u v z} (toRingCat J Osharp)}
     {n : ℤ} {φ ψ : (gradedTensorRight M N).piece n ⟶ K}
-    (h : ∀ (p : TensorIndex n) (X : Cᵒᵖ) (x : (M.piece p.1.1).val.obj X)
-        (y : (N.toLeftGradedModule.piece p.1.2).val.obj X),
+    (h : ∀ (p : TensorIndex n) (X : Cᵒᵖ) (x : (M.piece p.val.1).val.obj X)
+        (y : (N.toLeftGradedModule.piece p.val.2).val.obj X),
       φ.val.app X (tmul M N.toLeftGradedModule n p X x y) =
         ψ.val.app X (tmul M N.toLeftGradedModule n p X x y)) :
     φ = ψ :=
@@ -128,8 +128,8 @@ theorem gradedTensorRight_piece_hom_ext {K : SheafOfModules.{max u v z} (toRingC
 /-- Two homomorphisms out of `M ⊗_A N` which agree on all local sections `x ⊗ y` are equal. -/
 theorem gradedTensorRight_hom_ext {K : GradedModule.{t, max u v z, max u v z} B}
     {φ ψ : gradedTensorRight M N ⟶ K}
-    (h : ∀ (n : ℤ) (p : TensorIndex n) (X : Cᵒᵖ) (x : (M.piece p.1.1).val.obj X)
-        (y : (N.toLeftGradedModule.piece p.1.2).val.obj X),
+    (h : ∀ (n : ℤ) (p : TensorIndex n) (X : Cᵒᵖ) (x : (M.piece p.val.1).val.obj X)
+        (y : (N.toLeftGradedModule.piece p.val.2).val.obj X),
       (φ.app n).val.app X (tmul M N.toLeftGradedModule n p X x y) =
         (ψ.app n).val.app X (tmul M N.toLeftGradedModule n p X x y)) :
     φ = ψ :=
@@ -156,17 +156,18 @@ variable {n m : ℤ}
 
 /-- `gradedTensorRightHomOfDegree N f` sends `x ⊗ y` to `f(x) ⊗ y`. -/
 theorem gradedTensorRightHomOfDegree_tmul (f : GradedHomOfDegree M M' n) (k j : ℤ)
-    (hkj : k + n = j) (p : TensorIndex k) (X : Cᵒᵖ) (x : (M.piece p.1.1).val.obj X)
-    (y : (N.toLeftGradedModule.piece p.1.2).val.obj X) :
+    (hkj : k + n = j) (p : TensorIndex k) (X : Cᵒᵖ) (x : (M.piece p.val.1).val.obj X)
+    (y : (N.toLeftGradedModule.piece p.val.2).val.obj X) :
     ((gradedTensorRightHomOfDegree N f).app k j hkj).val.app X
         (tmul M N.toLeftGradedModule k p X x y) =
-      tmul M' N.toLeftGradedModule j ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩ X
-        ((f.app p.1.1 (p.1.1 + n) rfl).val.app X x) y := by
+      tmul M' N.toLeftGradedModule j ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩ X
+        ((f.app p.val.1 (p.val.1 + n) rfl).val.app X x) y := by
   change homSections (degCastHom (gradedTensorRight M' N).piece hkj) X
       (((homOfDegreeBalancedRight N f).descRight.app k).val.app X
         (tmul M N.toLeftGradedModule k p X x y)) = _
   rw [homSections_degCastHom, BalancedRight.descRight_tmul]
-  exact castHom_tmul M' N.toLeftGradedModule hkj ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩ X _ y
+  exact castHom_tmul M' N.toLeftGradedModule hkj
+      ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩ X _ y
 
 /-- **`- ⊗_A N` preserves composition in the graded categories**:
 `(g ∘ f) ⊗ N = (g ⊗ N) ∘ (f ⊗ N)`. -/
@@ -179,9 +180,9 @@ theorem gradedTensorRightHomOfDegree_comp (f : GradedHomOfDegree M M' n)
   have key : ((gradedTensorRightHomOfDegree N g).app (i + n) j (by omega)).val.app X
       (((gradedTensorRightHomOfDegree N f).app i (i + n) rfl).val.app X
         (tmul M N.toLeftGradedModule i p X x y)) =
-      tmul M'' N.toLeftGradedModule j ⟨(p.1.1 + n + m, p.1.2), by have := p.2; omega⟩ X
-        ((g.app (p.1.1 + n) (p.1.1 + n + m) rfl).val.app X
-          ((f.app p.1.1 (p.1.1 + n) rfl).val.app X x)) y := by
+      tmul M'' N.toLeftGradedModule j ⟨(p.val.1 + n + m, p.val.2), by have := p.property; omega⟩ X
+        ((g.app (p.val.1 + n) (p.val.1 + n + m) rfl).val.app X
+          ((f.app p.val.1 (p.val.1 + n) rfl).val.app X x)) y := by
     rw [gradedTensorRightHomOfDegree_tmul N f, gradedTensorRightHomOfDegree_tmul N g]
   rw [gradedTensorRightHomOfDegree_tmul, GradedHomOfDegree.comp_app]
   exact (tmul_congr_left _ _ X (g.app_heq _ _ rfl X HEq.rfl) y).trans key.symm
@@ -195,10 +196,10 @@ theorem gradedTensorRightHomOfDegree_add (f f' : GradedHomOfDegree M M' n) :
   have key : ((gradedTensorRightHomOfDegree N f).app i j hij +
         (gradedTensorRightHomOfDegree N f').app i j hij).val.app X
         (tmul M N.toLeftGradedModule i p X x y) =
-      tmul M' N.toLeftGradedModule j ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩ X
-          ((f.app p.1.1 (p.1.1 + n) rfl).val.app X x) y +
-        tmul M' N.toLeftGradedModule j ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩ X
-          ((f'.app p.1.1 (p.1.1 + n) rfl).val.app X x) y := by
+      tmul M' N.toLeftGradedModule j ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩ X
+          ((f.app p.val.1 (p.val.1 + n) rfl).val.app X x) y +
+        tmul M' N.toLeftGradedModule j ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩ X
+          ((f'.app p.val.1 (p.val.1 + n) rfl).val.app X x) y := by
     change ((gradedTensorRightHomOfDegree N f).app i j hij).val.app X
         (tmul M N.toLeftGradedModule i p X x y) +
       ((gradedTensorRightHomOfDegree N f').app i j hij).val.app X
@@ -208,7 +209,7 @@ theorem gradedTensorRightHomOfDegree_add (f f' : GradedHomOfDegree M M' n) :
   rw [gradedTensorRightHomOfDegree_tmul, GradedHomOfDegree.add_app, GradedHomOfDegree.add_app,
     key]
   exact ((tmulBalanced M' N.toLeftGradedModule j).app
-    ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩).map_add_left X _ _ y
+    ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩).map_add_left X _ _ y
 
 /-- `- ⊗_A N` is linear over the global sections `Γ(C, O)` on homogeneous homomorphisms of
 degree `n`. -/
@@ -220,13 +221,14 @@ theorem gradedTensorRightHomOfDegree_smul
   refine gradedTensorRight_piece_hom_ext N fun p X x y => ?_
   have key : ((c • gradedTensorRightHomOfDegree N f).app i j hij).val.app X
         (tmul M N.toLeftGradedModule i p X x y) =
-      c.1 X • tmul M' N.toLeftGradedModule j ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩ X
-        ((f.app p.1.1 (p.1.1 + n) rfl).val.app X x) y :=
+      c.val X •
+          tmul M' N.toLeftGradedModule j ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩ X
+        ((f.app p.val.1 (p.val.1 + n) rfl).val.app X x) y :=
     (GradedHomOfDegree.smul_app_apply c _ i j hij X _).trans
-      (congrArg (c.1 X • ·) (gradedTensorRightHomOfDegree_tmul N f i j hij p X x y))
+      (congrArg (c.val X • ·) (gradedTensorRightHomOfDegree_tmul N f i j hij p X x y))
   rw [gradedTensorRightHomOfDegree_tmul, GradedHomOfDegree.smul_app_apply, key]
   exact ((tmulBalanced M' N.toLeftGradedModule j).app
-    ⟨(p.1.1 + n, p.1.2), by have := p.2; omega⟩).map_smul_left X _ _ y
+    ⟨(p.val.1 + n, p.val.2), by have := p.property; omega⟩).map_smul_left X _ _ y
 
 /-- **Stacks 0FR4: `- ⊗_A N` is a functor of graded categories over `Γ(C, O)`, on the morphisms
 of degree `n`**: the map `Hom^n(M, M') → Hom^n(M ⊗_A N, M' ⊗_A N)` is `Γ(C, O)`-linear. Its

@@ -80,8 +80,9 @@ theorem bijective_towerSectionsMapOf_of_iso {G : C ⥤ AddCommGrpCat.{u}} (e : F
     by rw [← ConcreteCategory.comp_apply, Iso.inv_hom_id_app, ConcreteCategory.id_apply]
   let ψ : {x : ∀ n, F.obj (X n) // ∀ n, ConcreteCategory.hom (F.map (τ n)) (x (n + 1)) = x n} →
       {x : ∀ n, G.obj (X n) // ∀ n, ConcreteCategory.hom (G.map (τ n)) (x (n + 1)) = x n} :=
-    fun x ↦ ⟨fun n ↦ ConcreteCategory.hom (e.hom.app (X n)) (x.1 n), fun n ↦ by
-      rw [← ConcreteCategory.comp_apply, ← e.hom.naturality, ConcreteCategory.comp_apply, x.2 n]⟩
+    fun x ↦ ⟨fun n ↦ ConcreteCategory.hom (e.hom.app (X n)) (x.val n), fun n ↦ by
+      rw [← ConcreteCategory.comp_apply, ← e.hom.naturality, ConcreteCategory.comp_apply,
+        x.property n]⟩
   have hψ : Function.Injective ψ := fun x y hxy ↦ Subtype.ext (funext fun n ↦
     hinj (X n) (congrFun (congrArg Subtype.val hxy) n))
   have key : ∀ m : F.obj M, ψ (towerSectionsMapOf F X π τ hπ m) =

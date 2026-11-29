@@ -307,7 +307,7 @@ public theorem surjective_degreeSection_of_surjective_comp (d : ℕ)
         (degreeSection 𝒮 d a) = t := by
     refine Eq.trans (congrArg ((λ_ (twistObj 𝒮 (d : ℤ))).inv.val.app (op ⊤)).hom ha) ?_
     exact iso_hom_app_top_inv_app_top (λ_ (twistObj 𝒮 (d : ℤ))).symm t
-  refine ⟨⟨ψ a, ψ.map_mem a.2⟩, ?_⟩
+  refine ⟨⟨ψ a, ψ.map_mem a.property⟩, ?_⟩
   refine Eq.trans
     (Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.pullbackTwistIso_degreeSection
       ψ hψ hsurj hgen d a).symm ?_

@@ -52,29 +52,6 @@ open CochainComplex (shiftFunctorObjXIso)
 
 namespace StacksDraft.StupidTruncation
 
-section Differentials
-
-variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasZeroObject C] (K : CochainComplex C ℤ)
-
-/-- In retained degrees the differential of `σ^{≤a}K` is that of `K`. -/
-theorem stupidTruncLE_d_eq (a i j : ℤ) (hi : i ≤ a) (hj : j ≤ a) :
-    (K.stupidTrunc (embeddingUpIntLE a)).d i j =
-      (stupidTruncLEXIso K a i hi).hom ≫ K.d i j ≫ (stupidTruncLEXIso K a j hj).inv := by
-  have h := (K.πStupidTrunc (embeddingUpIntLE a)).comm i j
-  rw [πStupidTruncLE_f_of_le K a i hi, πStupidTruncLE_f_of_le K a j hj] at h
-  rw [← h, Iso.hom_inv_id_assoc]
-
-/-- In retained degrees the differential of `σ^{≥a}K` is that of `K`. -/
-theorem stupidTruncGE_d_eq (a i j : ℤ) (hi : a ≤ i) (hj : a ≤ j) :
-    (K.stupidTrunc (embeddingUpIntGE a)).d i j =
-      (stupidTruncGEXIso K a i hi).hom ≫ K.d i j ≫ (stupidTruncGEXIso K a j hj).inv := by
-  have h := (ιStupidTrunc K (embeddingUpIntGE a)).comm i j
-  rw [ιStupidTruncGE_f K a i hi, ιStupidTruncGE_f K a j hj] at h
-  rw [← cancel_mono (stupidTruncGEXIso K a j hj).hom, Category.assoc, Category.assoc,
-    Iso.inv_hom_id, Category.comp_id, h]
-
-end Differentials
-
 section Connecting
 
 /-- The inverse of a morphism which is the underlying morphism of an isomorphism `e` is the

@@ -417,11 +417,11 @@ theorem localizedModificationClass_isNewtonPowerSums
     localizedModificationClass D z t hT (hP (q + 1) (Nat.succ_pos q)) =
       ∑ j ∈ (Finset.range q).attach, ((-1 : ℤ) ^ (j : ℕ)) •
           Stacks.Chow.bivariantClassDegreeCongr C _ (z ≫ f) f z rfl
-            (newton_degree_eq (Finset.mem_range.mp j.2))
+            (newton_degree_eq (Finset.mem_range.mp j.property))
             (Stacks.Chow.supportedMul C (z ≫ f) f z rfl
               (localizedModificationClass D z t hT (hc ((j : ℕ) + 1) (Nat.succ_pos _)))
               (localizedModificationClass D z t hT
-                (hP (q - j) (by have := Finset.mem_range.mp j.2; omega)))) +
+                (hP (q - j) (by have := Finset.mem_range.mp j.property; omega)))) +
         ((-1 : ℤ) ^ q * ((q : ℤ) + 1)) •
           localizedModificationClass D z t hT (hc (q + 1) (Nat.succ_pos q)) := by
   have key := congrArg (fun x : TotalChowClass C (modificationProjection f b ≫ f) => x (q + 1))
@@ -430,9 +430,9 @@ theorem localizedModificationClass_isNewtonPowerSums
   have hterm : ∀ j : Finset.range q,
       (((-1 : ℤ) ^ (j : ℕ)) • (TotalChowClass.homComponent ((j : ℕ) + 1) c * P (q - j))) (q + 1) =
         ((-1 : ℤ) ^ (j : ℕ)) • Stacks.Chow.bivariantClassDegreeCongr C _ _ _ (𝟙 W)
-          (Category.id_comp _) (newton_degree_eq (Finset.mem_range.mp j.2))
+          (Category.id_comp _) (newton_degree_eq (Finset.mem_range.mp j.property))
           ((c ((j : ℕ) + 1)).mulId C _ (P (q - j) (q - j))) := fun j => by
-    have hj := Finset.mem_range.mp j.2
+    have hj := Finset.mem_range.mp j.property
     change ((-1 : ℤ) ^ (j : ℕ)) •
       (TotalChowClass.homComponent ((j : ℕ) + 1) c * P (q - j)) (q + 1) = _
     rw [TotalChowClass.homPart_mul_apply C _ c (P (q - j))
@@ -446,7 +446,7 @@ theorem localizedModificationClass_isNewtonPowerSums
   rw [key]
   refine IsLocalizedModificationClass.add (IsLocalizedModificationClass.sum _ fun j _ => ?_)
     ((IsLocalizedModificationClass.of_vanishesOver (hc (q + 1) (Nat.succ_pos q))).zsmul _)
-  have hj := Finset.mem_range.mp j.2
+  have hj := Finset.mem_range.mp j.property
   refine IsLocalizedModificationClass.zsmul ?_ _
   refine IsLocalizedModificationClass.bivariantClassDegreeCongr _ ?_
   exact (IsLocalizedModificationClass.of_vanishesOver

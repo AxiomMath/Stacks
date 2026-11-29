@@ -71,7 +71,7 @@ theorem exists_isIntegral_opens_of_isReduced {X : Scheme.{u}} [IsReduced X] [Noe
   obtain ⟨z⟩ := ‹Nonempty X›
   obtain ⟨V₀, hV₀, -, hirr⟩ := exists_isOpen_isIrreducible_of_mem_genericPoints
     (genericPoints.ofComponent ⟨_, irreducibleComponent_mem_irreducibleComponents z⟩ :
-      genericPoints X).2
+      genericPoints X).property
   let V : X.Opens := ⟨V₀, hV₀⟩
   have : IrreducibleSpace V.toScheme := Subtype.irreducibleSpace hirr
   exact ⟨V, isIntegral_of_irreducibleSpace_of_isReduced _⟩
@@ -141,7 +141,7 @@ theorem exists_isConstructibleEtaleModule_of_isFinite_of_surjective {S V T W : B
   have hPW : Set.range P.ι.base ⊆ Set.range o'.base := by
     rintro _ ⟨x, rfl⟩
     by_contra hxW
-    exact x.2 ⟨_, hxW, rfl⟩
+    exact x.property ⟨_, hxW, rfl⟩
   let k : P.toScheme ⟶ W.obj := IsOpenImmersion.lift o' P.ι hPW
   have : QuasiCompact P.ι := inferInstance
   let PB : B.Scheme := B.obj P.toScheme
@@ -190,7 +190,8 @@ theorem isConstructibleEtaleModule_of_forall_isIntegral_isNormal (S : B.Scheme)
   have : Surjective ν :=
     Scheme.surjective_normalization _ (finite_irreducibleComponents_of_isIntegral _)
   have : LocallyOfFiniteType ν := IsProper.toLocallyOfFiniteType
-  let TB : B.Scheme := B.obj V' (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ν VB.2)
+  let TB : B.Scheme := B.obj V' (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ν
+      VB.property)
   let νB : TB ⟶ VB := ObjectProperty.homMk ν
   have : IsIntegral V' := inferInstanceAs (IsIntegral (NormalApproximation.integralNormalization _))
   obtain ⟨W, o, ho, hW₀, hW⟩ := h TB (νB ≫ vB ≫ i)

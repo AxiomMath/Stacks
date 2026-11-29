@@ -228,43 +228,43 @@ At the module universe of the structure rings that base change is the geometric 
 `AlgebraicGeometry.Space.isWeaklyAssociatedPrime_geometricModuleStalk_modulePullback_iff`,
 which is where Stacks 0CUT is registered. -/
 theorem isWeaklyAssociatedPrime_geometricModuleStalk_baseChange_iff (f : X ⟶ Y)
-    (hflat : IsFlat B S hS f.hom) (xbar : GeometricPoint B S hS X.1)
-    (hfinite : (etaleLocalRingMap X.2 f.hom xbar).Finite)
-    (G : Modules.{u, m} B S hS Y.1 Y.2) :
-    letI : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-      isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-    letI : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-      isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-    letI : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-        (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-    letI : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+    (hflat : IsFlat B S hS f.hom) (xbar : GeometricPoint B S hS X.obj)
+    (hfinite : (etaleLocalRingMap X.property f.hom xbar).Finite)
+    (G : Modules.{u, m} B S hS Y.obj Y.property) :
+    letI : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+      isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+    letI : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+      isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+    letI : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+        (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+    letI : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
         (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
-    (IsWeaklyAssociatedPrime (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+    (IsWeaklyAssociatedPrime (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
           (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G)
-          (maximalIdeal (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))) ↔
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.1 xbar)
-        (etaleLocalRing B S hS X.1 xbar ⊗[etaleLocalRing B S hS Y.1
+          (maximalIdeal (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))) ↔
+      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj xbar)
+        (etaleLocalRing B S hS X.obj xbar ⊗[etaleLocalRing B S hS Y.obj
             (geometricPointMap f.hom xbar)]
           geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G)
-        (maximalIdeal (etaleLocalRing B S hS X.1 xbar))) := by
-  let : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-    isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-  let : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-    isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-  let : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-  let : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+        (maximalIdeal (etaleLocalRing B S hS X.obj xbar))) := by
+  let : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+    isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+  let : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+    isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+  let : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+  let : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
     (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
-  have : Module.Finite (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) := hfinite
-  have : Module.Flat (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) :=
-    flat_etaleLocalRingMap B S hS X.2 Y.2 f.hom hflat xbar
-  have : IsLocalHom (algebraMap (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar)) :=
-    isLocalHom_etaleLocalRingMap B S hS X.2 Y.2 f.hom xbar
+  have : Module.Finite (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) := hfinite
+  have : Module.Flat (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) :=
+    flat_etaleLocalRingMap B S hS X.property Y.property f.hom hflat xbar
+  have : IsLocalHom (algebraMap (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar)) :=
+    isLocalHom_etaleLocalRingMap B S hS X.property Y.property f.hom xbar
   exact isWeaklyAssociatedPrime_maximalIdeal_tensorProduct_iff_of_finite_flat
 
 /-- **Stacks 0CUT** at the étale local ring, for the geometric stalk of the pullback module.
@@ -275,36 +275,36 @@ the geometric stalk `(f^*G)_{x̄}` of the pullback module. -/
 @[stacks 0CUT "at the étale local ring, for the geometric stalk of the pullback module"]
 theorem isWeaklyAssociatedPrime_geometricModuleStalk_modulePullback_iff (f : X ⟶ Y)
     (hfinite : IsFinite B S hS f.hom) (hflat : IsFlat B S hS f.hom)
-    (xbar : GeometricPoint B S hS X.1)
-    (G : Modules.{u, u} B S hS Y.1 Y.2) :
-    letI : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-      isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-    letI : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-      isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-    letI : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+    (xbar : GeometricPoint B S hS X.obj)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) :
+    letI : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+      isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+    letI : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+      isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+    letI : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
         (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
-    letI : Module (etaleLocalRing B S hS X.1 xbar)
+    letI : Module (etaleLocalRing B S hS X.obj xbar)
         (geometricModuleStalk B S hS X xbar ((modulePullback B S hS f).obj G)) :=
       (geometricModuleStalk B S hS X xbar ((modulePullback B S hS f).obj G)).isModule
-    (IsWeaklyAssociatedPrime (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+    (IsWeaklyAssociatedPrime (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
           (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G)
-          (maximalIdeal (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))) ↔
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.1 xbar)
+          (maximalIdeal (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))) ↔
+      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj xbar)
         (geometricModuleStalk B S hS X xbar ((modulePullback B S hS f).obj G))
-        (maximalIdeal (etaleLocalRing B S hS X.1 xbar))) := by
-  let : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-    isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-  let : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-    isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-  let : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-  let : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+        (maximalIdeal (etaleLocalRing B S hS X.obj xbar))) := by
+  let : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+    isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+  let : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+    isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+  let : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+  let : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
     (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
   let e := (geometricModuleStalkPullbackIso B S hS f xbar G).toLinearEquiv
   refine (isWeaklyAssociatedPrime_geometricModuleStalk_baseChange_iff
-    B S hS f hflat xbar (finite_etaleLocalRingMap X.2 Y.2 f.hom hfinite xbar) G).trans
+    B S hS f hflat xbar (finite_etaleLocalRingMap X.property Y.property f.hom hfinite xbar) G).trans
     ⟨fun h => ?_, fun h => ?_⟩
   · exact isWeaklyAssociatedPrime_map_linearEquiv e.symm h
   · exact isWeaklyAssociatedPrime_map_linearEquiv e h
@@ -319,41 +319,42 @@ weakly associated to the base change `𝒪_{X, x̄} ⊗_{𝒪_{Y, ȳ}} G_{ȳ}`.
 `AlgebraicGeometry.Space.isWeaklyAssociatedPoint_modulePullback` identifies that base change
 with the geometric stalk of `f^*G`. -/
 theorem isWeaklyAssociatedPrime_geometricModuleStalk_baseChange (f : X ⟶ Y)
-    (xbar : GeometricPoint B S hS X.1) (hflat : IsFlatAt B S hS f.hom xbar.image)
-    (G : Modules.{u, m} B S hS Y.1 Y.2) :
-    letI : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-      isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-    letI : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-      isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-    letI : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-        (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-    letI : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+    (xbar : GeometricPoint B S hS X.obj) (hflat : IsFlatAt B S hS f.hom xbar.image)
+    (G : Modules.{u, m} B S hS Y.obj Y.property) :
+    letI : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+      isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+    letI : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+      isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+    letI : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+        (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+    letI : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
         (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
-    (Ideal.map (algebraMap (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-            (etaleLocalRing B S hS X.1 xbar))
-          (maximalIdeal (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)))).radical =
-        maximalIdeal (etaleLocalRing B S hS X.1 xbar) →
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+    (Ideal.map (algebraMap (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+            (etaleLocalRing B S hS X.obj xbar))
+          (maximalIdeal (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)))).radical =
+        maximalIdeal (etaleLocalRing B S hS X.obj xbar) →
+      IsWeaklyAssociatedPrime (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
           (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G)
-          (maximalIdeal (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))) →
-        IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.1 xbar)
-          (etaleLocalRing B S hS X.1 xbar ⊗[etaleLocalRing B S hS Y.1
+          (maximalIdeal (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))) →
+        IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj xbar)
+          (etaleLocalRing B S hS X.obj xbar ⊗[etaleLocalRing B S hS Y.obj
               (geometricPointMap f.hom xbar)]
             geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G)
-          (maximalIdeal (etaleLocalRing B S hS X.1 xbar)) := by
-  let : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-    isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-  let : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-    isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-  let : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-  let : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+          (maximalIdeal (etaleLocalRing B S hS X.obj xbar)) := by
+  let : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+    isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+  let : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+    isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+  let : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+  let : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
     (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
-  have : Module.Flat (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) :=
-    (isFlatAt_iff_etaleLocalRingMap_flat (B := B) (S := S) (hS := hS) X.2 Y.2 f.hom xbar).mp hflat
+  have : Module.Flat (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) :=
+    (isFlatAt_iff_etaleLocalRingMap_flat (B := B) (S := S) (hS := hS) X.property Y.property f.hom
+        xbar).mp hflat
   intro hrad hwa
   exact isWeaklyAssociatedPrime_maximalIdeal_tensorProduct_of_flat_of_radical_eq hrad hwa
 
@@ -371,34 +372,34 @@ of `y` because the condition does not depend on the geometric point chosen above
 The statement with the hypothesis on the local ring of the fibre in the form of Stacks 04NM,
 where the tag is registered, is
 `AlgebraicGeometry.Space.isWeaklyAssociatedPoint_modulePullback_of_hasFiberLocalRingDimension`. -/
-theorem isWeaklyAssociatedPoint_modulePullback (f : X ⟶ Y) (x : points B S hS X.1)
-    (xbar : GeometricPoint B S hS X.1) (hxbar : xbar.LiesOver x)
-    (hflat : IsFlatAt B S hS f.hom x) (G : Modules.{u, u} B S hS Y.1 Y.2) :
-    letI : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-      isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-    letI : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-      isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-    letI : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-        (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-    (Ideal.map (algebraMap (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-            (etaleLocalRing B S hS X.1 xbar))
-          (maximalIdeal (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)))).radical =
-        maximalIdeal (etaleLocalRing B S hS X.1 xbar) →
-      IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.1 f.hom x) →
+theorem isWeaklyAssociatedPoint_modulePullback (f : X ⟶ Y) (x : points B S hS X.obj)
+    (xbar : GeometricPoint B S hS X.obj) (hxbar : xbar.LiesOver x)
+    (hflat : IsFlatAt B S hS f.hom x) (G : Modules.{u, u} B S hS Y.obj Y.property) :
+    letI : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+      isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+    letI : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+      isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+    letI : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+        (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+    (Ideal.map (algebraMap (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+            (etaleLocalRing B S hS X.obj xbar))
+          (maximalIdeal (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)))).radical =
+        maximalIdeal (etaleLocalRing B S hS X.obj xbar) →
+      IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.obj f.hom x) →
         IsWeaklyAssociatedPoint B S hS X ((modulePullback B S hS f).obj G) x := by
   subst hxbar
-  let : IsLocalRing (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar)) :=
-    isLocalRing_etaleLocalRing B S hS Y.1 Y.2 (geometricPointMap f.hom xbar)
-  let : IsLocalRing (etaleLocalRing B S hS X.1 xbar) :=
-    isLocalRing_etaleLocalRing B S hS X.1 X.2 xbar
-  let : Algebra (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
-      (etaleLocalRing B S hS X.1 xbar) := (etaleLocalRingMap X.2 f.hom xbar).toAlgebra
-  let : Module (etaleLocalRing B S hS Y.1 (geometricPointMap f.hom xbar))
+  let : IsLocalRing (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar)) :=
+    isLocalRing_etaleLocalRing B S hS Y.obj Y.property (geometricPointMap f.hom xbar)
+  let : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
+    isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+  let : Algebra (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
+      (etaleLocalRing B S hS X.obj xbar) := (etaleLocalRingMap X.property f.hom xbar).toAlgebra
+  let : Module (etaleLocalRing B S hS Y.obj (geometricPointMap f.hom xbar))
       (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G) :=
     (geometricModuleStalk B S hS Y (geometricPointMap f.hom xbar) G).isModule
   intro hrad hG
   have hwa := (isWeaklyAssociatedPoint_iff_isWeaklyAssociatedPrime B S hS Y G
-    (pointsMap B S hS X.1 f.hom xbar.image) (geometricPointMap f.hom xbar) rfl).mp hG
+    (pointsMap B S hS X.obj f.hom xbar.image) (geometricPointMap f.hom xbar) rfl).mp hG
   refine ⟨xbar, rfl, ?_⟩
   let e := (geometricModuleStalkPullbackIso B S hS f xbar G).symm.toLinearEquiv
   exact isWeaklyAssociatedPrime_map_linearEquiv e

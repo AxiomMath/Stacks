@@ -258,7 +258,7 @@ theorem exists_finite_etale_isPullback_of_adicFiniteAlgebraAlgebraization
   have het : Etale a := by
     refine (etale_iff_forall_etaleAt a).2 fun z => ?_
     obtain ⟨z', hz', hzz'⟩ := exists_specializes_mem_range_pullback_fst_of_isProper A
-      (I := I ^ (0 + 1)) (by simpa using IsAdicComplete.le_jacobson_bot I) (a ≫ f) z
+      (I := I ^ (0 + 1)) (by simpa using IsAdicComplete.le_jacobson I) (a ≫ f) z
     have hz'i : a z' ∈ Set.range i := by
       simp only [i, Scheme.Pullback.range_fst] at hz' ⊢
       exact hz'

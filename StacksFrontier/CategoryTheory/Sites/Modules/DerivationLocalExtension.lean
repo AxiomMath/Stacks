@@ -122,7 +122,7 @@ omit [HasWeakSheafify J CommRingCat.{u}]
 theorem isSheaf_types_val_presheaf :
     Presieve.IsSheaf J (T.val.presheaf ⋙ forget AddCommGrpCat.{w}) :=
   (isSheaf_iff_isSheaf_of_type _ _).1
-    ((sheafCompose J (forget AddCommGrpCat.{w})).obj ⟨T.val.presheaf, T.isSheaf⟩).2
+    ((sheafCompose J (forget AddCommGrpCat.{w})).obj ⟨T.val.presheaf, T.isSheaf⟩).property
 
 /-- The family of values over the objects of `P` above `X` of the section `r`. -/
 def glueDerivationOfCoverFamily (X : C) (r : ToType (O.obj.obj (op X))) :

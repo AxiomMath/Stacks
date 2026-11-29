@@ -68,7 +68,7 @@ theorem exists_isCompact_preimage_eq_of_isClosedImmersion {X Y : Scheme.{u}} (g 
     [IsClosedImmersion g] (U : X.Opens) (hU : IsCompact (U : Set X)) :
     ∃ V : Y.Opens, IsCompact (V : Set Y) ∧ g ⁻¹ᵁ V = U := by
   have hEmbed : Topology.IsClosedEmbedding g.base := IsClosedImmersion.isClosedEmbedding g
-  obtain ⟨W, hWopen, hW⟩ := hEmbed.isEmbedding.isOpen_iff.mp U.2
+  obtain ⟨W, hWopen, hW⟩ := hEmbed.isEmbedding.isOpen_iff.mp U.is_open'
   have hKW : g.base '' (U : Set X) ⊆ (⟨W, hWopen⟩ : Y.Opens) := by
     rintro y ⟨x, hxU, rfl⟩
     change x ∈ g.base ⁻¹' W
@@ -76,11 +76,11 @@ theorem exists_isCompact_preimage_eq_of_isClosedImmersion {X Y : Scheme.{u}} (g 
     exact hxU
   obtain ⟨n, A, hAW, hKA⟩ := exists_finite_affineOpens_cover_of_isCompact
     (g.base '' (U : Set X)) (hU.image g.continuous) ⟨W, hWopen⟩ hKW
-  refine ⟨⨆ j : Fin n, (A j).1, ?_, ?_⟩
+  refine ⟨⨆ j : Fin n, (A j).val, ?_, ?_⟩
   · rw [isCompact_iff_finite_and_eq_biUnion_affineOpens]
     exact ⟨Set.range A, Set.finite_range A, by simp⟩
   · ext x
-    change g.base x ∈ ((⨆ j : Fin n, (A j).1 : Y.Opens) : Set Y) ↔ x ∈ (U : Set X)
+    change g.base x ∈ ((⨆ j : Fin n, (A j).val : Y.Opens) : Set Y) ↔ x ∈ (U : Set X)
     simp only [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion]
     constructor
     · rintro ⟨j, hxj⟩
@@ -115,7 +115,7 @@ theorem exists_isLimit_finitePresentation_closedImmersion {X S : Scheme.{u}} (f 
   have : QuasiSeparated q := hq.quasiSeparated
   have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated q
   obtain ⟨s, hscover⟩ := (isCompact_range c.continuous).elim_finite_subcover
-    (fun U : Y.affineOpens => (U : Set Y)) (fun U => U.1.2) (by
+    (fun U : Y.affineOpens => (U : Set Y)) (fun U => U.val.is_open') (by
       rintro y ⟨x, rfl⟩
       obtain ⟨_, ⟨U, hU, rfl⟩, hxU, _⟩ :=
         Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (c.base x)) isOpen_univ

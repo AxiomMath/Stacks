@@ -98,12 +98,12 @@ theorem pt_ext (T : (BigFppfOver C S hS)ᵒᵖ) {a b : (pullback f g).obj T}
     (h₁ : (pullback.fst f g).app T a = (pullback.fst f g).app T b)
     (h₂ : (pullback.snd f g).app T a = (pullback.snd f g).app T b) : a = b := by
   have hfst : ∀ c : (pullback f g).obj T,
-      ((Types.pullbackIsoPullback (f.app T) (g.app T)).hom ((pullbackObjIso f g T).hom c)).1.1 =
+      ((Types.pullbackIsoPullback (f.app T) (g.app T)).hom ((pullbackObjIso f g T).hom c)).val.1 =
         (pullback.fst f g).app T c := fun c => by
     rw [Types.pullbackIsoPullback_hom_fst]
     exact congrArg (fun k => k c) (pullbackObjIso_hom_comp_fst f g T)
   have hsnd : ∀ c : (pullback f g).obj T,
-      ((Types.pullbackIsoPullback (f.app T) (g.app T)).hom ((pullbackObjIso f g T).hom c)).1.2 =
+      ((Types.pullbackIsoPullback (f.app T) (g.app T)).hom ((pullbackObjIso f g T).hom c)).val.2 =
         (pullback.snd f g).app T c := fun c => by
     rw [Types.pullbackIsoPullback_hom_snd]
     exact congrArg (fun k => k c) (pullbackObjIso_hom_comp_snd f g T)
@@ -459,10 +459,11 @@ theorem comp_app_proj (p : (pullback (src G hfin) (tgt G hG hfin)).obj T) :
 noncomputable def action : G.toGroupoidInFunctors.Evaluation T ⥤ Type u where
   obj u := { x : (data G hfin).space.obj T // (data G hfin).hom.app T x = u }
   map {u u'} r := ↾ fun x => ⟨(tgt G hG hfin).app T
-      (ptMk _ _ T x.1 (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).1
-        (x.2.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).2.1.symm)),
+      (ptMk _ _ T x.val (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).val
+        (x.property.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).property.1.symm)),
     (tgt_app_comp G hG hfin T _).trans ((congrArg (G.target.hom.app T)
-      (proj_ptMk G hfin T _ _ _)).trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).2.2)⟩
+      (proj_ptMk G hfin T _ _ _)).trans
+        (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).property.2)⟩
   map_id u := by
     apply ConcreteCategory.hom_ext
     rintro ⟨x, hx⟩
@@ -470,8 +471,8 @@ noncomputable def action : G.toGroupoidInFunctors.Evaluation T ⥤ Type u where
     subst hx
     change (tgt G hG hfin).app T (ptMk _ _ T x _ _) = x
     have h1 : ptMk (data G hfin).hom G.source.hom T x
-        (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ (𝟙 _)).1
-        (rfl.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ (𝟙 _)).2.1.symm) =
+        (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ (𝟙 _)).val
+        (rfl.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ (𝟙 _)).property.1.symm) =
         (ident G hfin).app T x :=
       pt_ext _ _ T ((ptMk_fst _ _ _ _ _ _).trans (natTrans_app_congr (ident_src G hfin) T x).symm)
         ((ptMk_snd _ _ _ _ _ _).trans
@@ -487,23 +488,23 @@ noncomputable def action : G.toGroupoidInFunctors.Evaluation T ⥤ Type u where
     apply Subtype.ext
     change (tgt G hG hfin).app T (ptMk _ _ T x _ _) =
       (tgt G hG hfin).app T (ptMk _ _ T ((tgt G hG hfin).app T (ptMk _ _ T x _ _)) _ _)
-    let ρ := (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).1
-    let ρ' := (G.toGroupoidInFunctors.evaluationArrowEquiv T u' u'' r').1
+    let ρ := (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).val
+    let ρ' := (G.toGroupoidInFunctors.evaluationArrowEquiv T u' u'' r').val
     let b := ptMk (data G hfin).hom G.source.hom T x ρ
-      (hx.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).2.1.symm)
+      (hx.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).property.1.symm)
     let a := ptMk (data G hfin).hom G.source.hom T ((tgt G hG hfin).app T b) ρ'
       ((tgt_app_comp G hG hfin T _).trans ((congrArg (G.target.hom.app T)
         (proj_ptMk G hfin T _ _ _)).trans
-          ((G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).2.2.trans
-            (G.toGroupoidInFunctors.evaluationArrowEquiv T u' u'' r').2.1.symm)))
+          ((G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).property.2.trans
+            (G.toGroupoidInFunctors.evaluationArrowEquiv T u' u'' r').property.1.symm)))
     let p := ptMk (src G hfin) (tgt G hG hfin) T a b (ptMk_fst _ _ _ _ _ _)
     have hsrc : (src G hfin).app T ((comp G hG hfin).app T p) = x :=
       (comp_app_src G hG hfin T p).trans
         ((congrArg ((src G hfin).app T) (ptMk_snd _ _ _ _ _ _)).trans (src_ptMk G hfin T _ _ _))
     have hproj : (proj G hfin).app T ((comp G hG hfin).app T p) =
         G.toGroupoidInFunctors.compose T ρ' ρ
-          ((G.toGroupoidInFunctors.evaluationArrowEquiv T u' u'' r').2.1.trans
-            (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).2.2.symm) := by
+          ((G.toGroupoidInFunctors.evaluationArrowEquiv T u' u'' r').property.1.trans
+            (G.toGroupoidInFunctors.evaluationArrowEquiv T u u' r).property.2.symm) := by
       refine (comp_app_proj G hG hfin T p).trans ?_
       refine compose_congr G T ?_ ?_ _ _
       · exact (congrArg ((proj G hfin).app T) (ptMk_fst _ _ _ _ _ _)).trans
@@ -511,8 +512,8 @@ noncomputable def action : G.toGroupoidInFunctors.Evaluation T ⥤ Type u where
       · exact (congrArg ((proj G hfin).app T) (ptMk_snd _ _ _ _ _ _)).trans
           (proj_ptMk G hfin T _ _ _)
     have hpt : ptMk (data G hfin).hom G.source.hom T x
-        (G.toGroupoidInFunctors.evaluationArrowEquiv T u u'' (r ≫ r')).1
-        (hx.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u'' (r ≫ r')).2.1.symm) =
+        (G.toGroupoidInFunctors.evaluationArrowEquiv T u u'' (r ≫ r')).val
+        (hx.trans (G.toGroupoidInFunctors.evaluationArrowEquiv T u u'' (r ≫ r')).property.1.symm) =
         (comp G hG hfin).app T p :=
       pt_ext _ _ T ((ptMk_fst _ _ _ _ _ _).trans hsrc.symm) ((ptMk_snd _ _ _ _ _ _).trans
         ((Deformation.GroupoidInFunctors.evaluationArrowEquiv_comp _ _ r r').trans hproj.symm))
@@ -529,26 +530,26 @@ noncomputable def arrowEquiv (x x' : (data G hfin).space.obj T) :
     (index G hG hfin T x ⟶ index G hG hfin T x') ≃
       { a : (arrowsObj G hfin).obj T //
         (src G hfin).app T a = x ∧ (tgt G hG hfin).app T a = x' } where
-  toFun φ := ⟨ptMk _ _ T x (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ φ.1).1
-      ((G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ φ.1).2.1.symm),
-    ptMk_fst _ _ _ _ _ _, congrArg Subtype.val φ.2⟩
+  toFun φ := ⟨ptMk _ _ T x (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ φ.hom).val
+      ((G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ φ.hom).property.1.symm),
+    ptMk_fst _ _ _ _ _ _, congrArg Subtype.val φ.map_val⟩
   invFun a := ⟨(G.toGroupoidInFunctors.evaluationArrowEquiv T _ _).symm
-      ⟨(proj G hfin).app T a.1,
-        (src_app_comp G hfin T a.1).symm.trans (congrArg _ a.2.1),
-        (tgt_app_comp G hG hfin T a.1).symm.trans (congrArg _ a.2.2)⟩, by
+      ⟨(proj G hfin).app T a.val,
+        (src_app_comp G hfin T a.val).symm.trans (congrArg _ a.property.1),
+        (tgt_app_comp G hG hfin T a.val).symm.trans (congrArg _ a.property.2)⟩, by
     apply Subtype.ext
     change (tgt G hG hfin).app T (ptMk _ _ T x _ _) = x'
     exact (congrArg ((tgt G hG hfin).app T) (pt_ext _ _ T
-      ((ptMk_fst _ _ _ _ _ _).trans a.2.1.symm)
+      ((ptMk_fst _ _ _ _ _ _).trans a.property.1.symm)
       ((ptMk_snd _ _ _ _ _ _).trans (congrArg Subtype.val (Equiv.apply_symm_apply _ _))))).trans
-        a.2.2⟩
+        a.property.2⟩
   left_inv φ := by
     apply Functor.Elements.hom_ext
-    change (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _).symm _ = φ.1
+    change (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _).symm _ = φ.hom
     apply (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _).injective
     rw [Equiv.apply_symm_apply]
     exact Subtype.ext (ptMk_snd _ _ _ _ _ _)
-  right_inv a := Subtype.ext <| pt_ext _ _ T ((ptMk_fst _ _ _ _ _ _).trans a.2.1.symm)
+  right_inv a := Subtype.ext <| pt_ext _ _ T ((ptMk_fst _ _ _ _ _ _).trans a.property.1.symm)
     ((ptMk_snd _ _ _ _ _ _).trans (congrArg Subtype.val (Equiv.apply_symm_apply _ _)))
 
 /-- **The evaluation of the normalized groupoid at a test object is a groupoid**: it is the
@@ -567,7 +568,7 @@ noncomputable def pointwise :
         exact ptMk_fst _ _ _ _ _ _
       · refine (ptMk_snd _ _ _ _ _ _).trans ?_
         refine Eq.trans ?_ (comp_app_proj G hG hfin T _).symm
-        refine (Deformation.GroupoidInFunctors.evaluationArrowEquiv_comp _ _ g.1 f.1).trans ?_
+        refine (Deformation.GroupoidInFunctors.evaluationArrowEquiv_comp _ _ g.hom f.hom).trans ?_
         refine compose_congr G T ?_ ?_ _ _
         · rw [pullbackFst_app_composableToPullback]
           exact (ptMk_snd _ _ _ _ _ _).symm

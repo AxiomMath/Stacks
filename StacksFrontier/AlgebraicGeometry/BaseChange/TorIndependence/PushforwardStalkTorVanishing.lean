@@ -291,7 +291,7 @@ theorem stalkTorVanishing_pushforwardStructureSheaf
   obtain ⟨-, ⟨V, hV, rfl⟩, hsV, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
   obtain ⟨-, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hsV (V.2.preimage f.continuous)
+    X.isBasis_affineOpens.exists_subset_of_mem_open hsV (V.is_open'.preimage f.continuous)
   have hV' : IsAffineOpen (g ⁻¹ᵁ V) := hV.preimage g
   -- The three rings of sections and the two structure maps between them.
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
@@ -306,7 +306,7 @@ theorem stalkTorVanishing_pushforwardStructureSheaf
   have : p.IsPrime := (hV.primeIdealOf ⟨f.base x, hsV⟩).isPrime
   have : q.IsPrime := (hU.primeIdealOf ⟨x, hxU⟩).isPrime
   have hpq : q.comap (algebraMap Γ(S, V) Γ(X, U)) = p :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).1)
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).asIdeal)
   -- The three stalks are localizations of the three rings of sections.
   let : Algebra Γ(S, V) (S.presheaf.stalk (f.base x)) :=
     S.presheaf.algebra_section_stalk ⟨f.base x, hsV⟩

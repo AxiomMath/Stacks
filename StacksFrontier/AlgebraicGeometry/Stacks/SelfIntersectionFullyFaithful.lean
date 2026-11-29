@@ -222,7 +222,7 @@ theorem toStackOfPointwiseGroupoidMap_injective_of_base_eq (hsetU : 𝒰.val.p.I
           (pointwiseFiberHom eU eR hsetU (X := X) (Y := Y) ⟨bu, φ⟩)).inv := by
     intro φ
     exact @CategoryTheory.IsHomLift.lift_id_inv _ _ _ _ 𝒳.val.p _ _ _ _
-      (pointwiseFiberHom eU eR hsetU (X := X) (Y := Y) ⟨bu, φ⟩).2
+      (pointwiseFiberHom eU eR hsetU (X := X) (Y := Y) ⟨bu, φ⟩).property
   have key : (fiberHomIso eU X.fiber (U.obj.map bu.op Y.fiber)
         (pointwiseFiberHom eU eR hsetU (X := X) (Y := Y) ⟨bu, φu⟩)).inv =
       (fiberHomIso eU X.fiber (U.obj.map bu.op Y.fiber)

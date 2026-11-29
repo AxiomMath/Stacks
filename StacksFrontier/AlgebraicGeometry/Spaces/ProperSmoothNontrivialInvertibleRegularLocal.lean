@@ -100,14 +100,14 @@ presentation of algebraic spaces over `Spec R`, with `|Y|` nonempty, whose close
 chart. Then `Y` carries an effective Cartier divisor `D` with `𝒪_Y(D)` not trivial. -/
 theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isRegularRing [IsNoetherianRing R]
     [IsRegularRing R] (Y : AlgebraicSpaces B (Spec (.of R)) hA)
-    (f : Y.1 ⟶ yoneda.obj (baseObject R B hA))
+    (f : Y.obj ⟶ yoneda.obj (baseObject R B hA))
     (hfp : IsFinitePresentation B (Spec (.of R)) hA f) (hflat : IsFlat B (Spec (.of R)) hA f)
     (hprop : IsProper B (Spec (.of R)) hA f) (n : ℕ) (hn : n ≠ 0)
     (hfib : HoldsOnEveryEtaleChart B (Spec (.of R)) hA (@SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map
         (adicThickeningMap R (maximalIdeal R) B hA (contains_adicThickening _ _ B hA) 0))))
-    (hne : Nonempty (points B (Spec (.of R)) hA Y.1)) :
-    ∃ (D : ClosedSubspaces B (Spec (.of R)) hA Y.1)
+    (hne : Nonempty (points B (Spec (.of R)) hA Y.obj)) :
+    ∃ (D : ClosedSubspaces B (Spec (.of R)) hA Y.obj)
       (hD : IsEffectiveCartierDivisor B (Spec (.of R)) hA Y D),
       ¬ AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B (Spec (.of R)) hA Y)
         (structureRingSheaf B (Spec (.of R)) hA Y).property

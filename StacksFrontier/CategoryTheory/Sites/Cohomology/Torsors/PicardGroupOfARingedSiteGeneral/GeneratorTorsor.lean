@@ -144,7 +144,7 @@ theorem exists_cover_generatorSections'
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hL : Stacks.SheafOfModules.IsInvertible X.O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).2 L)
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L)
     (U : X.C) :
     ∃ (I : Type (max u v)) (V : I → X.C) (f : ∀ i, V i ⟶ U),
       Sieve.ofArrows V f ∈ X.J U ∧ ∀ i, Nonempty (GeneratorSections' X L (V i)) := by
@@ -439,14 +439,14 @@ structure GeneratorTorsor' (X : RingedSite.{u, v, w})
   /-- The torsor under the additive notation for the units sheaf. -/
   torsor : Stacks.Cohomology.Torsors.AbelianTorsor (unitsAddSheaf X)
   /-- Sections are precisely local generators. -/
-  sectionsEquiv (U : X.Cᵒᵖ) : torsor.1.presheaf.obj U ≃ GeneratorSections' X L U.unop
+  sectionsEquiv (U : X.Cᵒᵖ) : torsor.val.presheaf.obj U ≃ GeneratorSections' X L U.unop
   /-- Restriction of torsor sections agrees with restriction of module sections. -/
-  sectionsEquiv_restrict {U V : X.Cᵒᵖ} (f : U ⟶ V) (s : torsor.1.presheaf.obj U) :
-    (sectionsEquiv V (torsor.1.presheaf.map f s)).val =
+  sectionsEquiv_restrict {U V : X.Cᵒᵖ} (f : U ⟶ V) (s : torsor.val.presheaf.obj U) :
+    (sectionsEquiv V (torsor.val.presheaf.map f s)).val =
       L.val.restrictₛₗ f (sectionsEquiv U s).val
   /-- The action of a unit is multiplication on the corresponding generator. -/
-  sectionsEquiv_smul (U : X.Cᵒᵖ) (a : (X.O.obj.obj U)ˣ) (s : torsor.1.presheaf.obj U) :
-    (sectionsEquiv U (torsor.1.act U (Multiplicative.ofAdd (Additive.ofMul a)) s)).val =
+  sectionsEquiv_smul (U : X.Cᵒᵖ) (a : (X.O.obj.obj U)ˣ) (s : torsor.val.presheaf.obj U) :
+    (sectionsEquiv U (torsor.val.act U (Multiplicative.ofAdd (Additive.ofMul a)) s)).val =
       @SMul.smul ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (L.val.obj U) _ a.val
         (sectionsEquiv U s).val
 
@@ -460,7 +460,7 @@ def generatorTorsor' (X : RingedSite.{u, v, w})
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (hL : Stacks.SheafOfModules.IsInvertible X.O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).2 L) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L) :
     GeneratorTorsor' X L := by
   let H := unitsAddSheaf X
   let G := Stacks.Cohomology.Torsors.abelianSheafAsGroupSheaf H

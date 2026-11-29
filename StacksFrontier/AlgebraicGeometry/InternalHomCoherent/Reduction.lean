@@ -132,7 +132,7 @@ noncomputable def reflexiveHullAdjunction_of_isLocallyStructureKernel (X : Schem
       ∀ F : ReflexiveHull.CoherentModules X,
         ∃ e : (p.1.obj F).obj.obj = ReflexiveModules.reflexiveHull F.obj,
           (p.2.unit.app F).hom ≫ eqToHom e =
-            (ReflexiveModules.toReflexiveHull F.obj).1 } :=
+            (ReflexiveModules.toReflexiveHull F.obj).val } :=
   ReflexiveStalkCriterion.reflexiveHullAdjunction_of_isCoherent_dualSheaf X
     (fun G hG => isCoherent_dualSheaf_of_isLocallyStructureKernel G (h G hG))
 

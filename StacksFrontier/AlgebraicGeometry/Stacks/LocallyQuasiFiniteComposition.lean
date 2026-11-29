@@ -251,7 +251,7 @@ theorem eq_of_specializes_of_subsingleton_of_isLocallyQuasiFinite
   have hι : AlgebraicGeometry.IsClosedImmersion (Z.fromSpecResidueField z₀) :=
     isClosed_singleton_iff_isClosedImmersion.mp hz₀
   have hκ : B.Contains (Spec (.of (Z.residueField z₀))) :=
-    BigFppfSite.residueField_spec_contains B E.left.2 z₀
+    BigFppfSite.residueField_spec_contains B E.left.property z₀
   let ι : Spec (.of (Z.residueField z₀)) ⟶ Z := Z.fromSpecResidueField z₀
   let toBaseκ : Spec (.of (Z.residueField z₀)) ⟶ S := ι ≫ B.inclusion.map E.hom
   let K : BigFppfOver B S hS := Over.mk (⟨toBaseκ⟩ : B.obj hκ ⟶ B.obj hS)
@@ -358,7 +358,8 @@ theorem pointsMap_eq_of_specializes_of_isLocallyQuasiFinite
     exact hsp.eq
   -- The spectrum of the local ring at the generic point.
   let ν := X.fromSpecStalk η
-  have hc : B.Contains (Spec (X.presheaf.stalk η)) := BigFppfSite.contains_of_mono B ν V.left.2
+  have hc : B.Contains (Spec (X.presheaf.stalk η)) :=
+    BigFppfSite.contains_of_mono B ν V.left.property
   let ν₀ : B.obj hc ⟶ V.left := B.inclusion.preimage ν
   have hν₀ : B.inclusion.map ν₀ = ν := B.inclusion.map_preimage (X := B.obj hc) (Y := V.left) ν
   let E : BigFppfOver B S hS := Over.mk (ν₀ ≫ V.hom)

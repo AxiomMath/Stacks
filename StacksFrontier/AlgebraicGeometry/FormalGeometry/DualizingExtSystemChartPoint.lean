@@ -66,9 +66,9 @@ public theorem notMem_support_of_one_tmul_eq_zero {W : Type u} [AddCommGroup W] 
   intro y
   have h3 : TensorProduct.mk B (Localization.AtPrime q.asIdeal) W 1 (y : W) =
       TensorProduct.mk B (Localization.AtPrime q.asIdeal) W 1 0 :=
-    (hY y.1 y.2).trans (map_zero _).symm
+    (hY y.val y.property).trans (map_zero _).symm
   obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := q.asIdeal.primeCompl) h3
-  exact ⟨c, c.2, Subtype.ext (hc.trans (smul_zero _))⟩
+  exact ⟨c, c.property, Subtype.ext (hc.trans (smul_zero _))⟩
 
 /-- **An element of a finite module over a Noetherian local ring which dies in the base change
 to an adic completion at an ideal in the maximal ideal is zero**: the completion of a finite
@@ -81,7 +81,7 @@ public theorem eq_zero_of_one_tmul_adicCompletion {R : Type u} [CommRing R] [IsN
   have h1 := congrArg (AdicCompletion.ofTensorProduct I V) hv
   rw [AdicCompletion.ofTensorProduct_tmul, one_smul, map_zero] at h1
   have : IsHausdorff I V := IsHausdorff.of_le_jacobson I V
-    (le_trans hI (IsLocalRing.maximalIdeal_le_jacobson ⊥))
+    (hI.trans (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge)
   exact (AdicCompletion.of_injective I V) (h1.trans (map_zero _).symm)
 
 /-- The comparison from the carrier of an extension of scalars to the tensor product,

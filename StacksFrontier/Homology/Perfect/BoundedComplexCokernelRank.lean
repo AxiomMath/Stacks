@@ -110,7 +110,7 @@ theorem nonempty_linearEquiv_prod_of_exact {K M N : Type*} [AddCommGroup K] [Mod
     (f : K →ₗ[A] M) (g : M →ₗ[A] N) (hf : Function.Injective f) (hg : Function.Surjective g)
     (H : Function.Exact f g) : Nonempty (M ≃ₗ[A] K × N) := by
   obtain ⟨l, hl⟩ := Module.projective_lifting_property g LinearMap.id hg
-  exact ⟨(H.splitSurjectiveEquiv hf ⟨l, hl⟩).1⟩
+  exact ⟨(H.splitSurjectiveEquiv hf ⟨l, hl⟩).val⟩
 
 /-- The kernel of a surjection from a finite projective module onto a projective module is
 finite and projective, and ranks at stalks add up. -/

@@ -68,8 +68,6 @@ attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_addit
 variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) {X Y : T.Spaces} (f : Y ⟶ X)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the sheaf pushforward along `Over.map f` on the big fppf site is expensive
 /-- The direct image `f_{big,fppf,*}` of abelian sheaves on the big fppf sites, as the right
 adjoint attached to cocontinuity of `Over.map f`. -/
 abbrev fppfAbelianPushforward :
@@ -78,8 +76,6 @@ abbrev fppfAbelianPushforward :
   (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
     (BigFppfSpaceOver.topology T Y) (BigFppfSpaceOver.topology T X)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the sheaf categories on the big fppf and étale sites is expensive
 /-- **The big square of Stacks 0DGI on abelian sheaves**:
 `ε_{X,*} ∘ f_{big,fppf,*} = f_{big,étale,*} ∘ ε_{Y,*}`. -/
 def fppfToBigEtale_comp_fppfAbelianPushforwardIso :
@@ -90,8 +86,8 @@ def fppfToBigEtale_comp_fppfAbelianPushforwardIso :
   let JeY := E.bigEtaleTopology (etaleSpace T E h Y)
   let JfX := BigFppfSpaceOver.topology T X
   let JfY := BigFppfSpaceOver.topology T Y
-  let eX := (Over.postEquiv (canonicalSpaceEquivalence T E h).1 (X := X)).inverse
-  let eY := (Over.postEquiv (canonicalSpaceEquivalence T E h).1 (X := Y)).inverse
+  let eX := (Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).inverse
+  let eY := (Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := Y)).inverse
   let be := Over.pullback (etaleMap T E h f)
   let bf := Over.pullback f
   haveI hbpE : be.IsContinuous JeX JeY :=
@@ -206,7 +202,7 @@ def fppfToSmallEtale_rightDerivedPushforwardIsoOfIsFinite_of
   have hf' := isFinite_etaleMap T E h f hf
   have hp : Space.IsProper E.fppfSite S E.fppf_mem f'.hom :=
     ((Space.isFinite_iff_isAffineHom_and_isProper E.fppfSite S E.fppf_mem
-      (etaleSpace T E h Y).2 (etaleSpace T E h X).2 f'.hom).mp hf').2
+      (etaleSpace T E h Y).property (etaleSpace T E h X).property f'.hom).mp hf').2
   have h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X)
       (f' : X' ⟶ Y') (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w) :=

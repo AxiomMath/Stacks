@@ -71,6 +71,16 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -93,6 +103,7 @@ theorem quasiIso_of_isBasis_sections
     {ℬ : Set S.X.Opens} (hℬ : Opens.IsBasis ℬ)
     (h : ∀ W ∈ ℬ, QuasiIso ((((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj
       (op W)).mapHomologicalComplex (ComplexShape.up ℤ)).map φ)) :
+    haveI := instHasSheafifyOpensAddCommGrpCat S
     QuasiIso φ := by
   rw [CochainComplex.KFlatBifunctor.quasiIso_iff_acyclic_mappingCone]
   intro j
@@ -152,6 +163,7 @@ theorem sections_mapHomologicalComplex_zariskiDirectImageToAmbient_f
         ((NatTrans.mapHomologicalComplex (zariskiDirectImageToAmbient A)
           (ComplexShape.up ℤ)).app J)).f n =
       zariskiDirectImageEval S (forgetToOpens_restrictOpen_ambientToXPreimage_le A W) (J.X n) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   rfl
 
 section Derived
@@ -159,9 +171,11 @@ section Derived
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 variable [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'}
+  [haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme;
+    HasDerivedCategory.{w'}
     (Sheaf (Opens.grothendieckTopology A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'''} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'''} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
 
 /-- **Part (A) for a complex of injectives.**  Let `J` be a bounded below complex of injective
 abelian sheaves on `Cris(X/S)` and `ℬ` a basis of `X` such that, over every `W ∈ ℬ`, the termwise
@@ -177,6 +191,7 @@ theorem isIso_derivedZariskiDirectImageToAmbient_app_of_injective
           (ComplexShape.up ℤ)).app J))) :
     IsIso ((derivedZariskiDirectImageToAmbient A).app
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj ⟨J, hJ⟩))) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   let Jh := (HomotopyCategory.Plus.quotient _).obj
     (⟨J, hJ⟩ : CochainComplex.Plus (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}))
   have hη : QuasiIso ((NatTrans.mapHomologicalComplex (zariskiDirectImageToAmbient A)
@@ -244,6 +259,7 @@ theorem isIso_derivedGlobalSectionsToAmbient_app_of_quasiIso
           (ComplexShape.up ℤ)).app J))) :
     IsIso ((derivedGlobalSectionsToAmbient A).app
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj ⟨K, hK⟩))) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   have := isIso_derivedZariskiDirectImageToAmbient_app_of_quasiIso A φ hK hJ hℬ h
   rw [← derivedZariskiDirectImageToAmbient_globalSections]
   exact IsIso.comp_isIso' inferInstance
@@ -264,9 +280,11 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 variable {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
   (A : CrystallineThickening S)
   [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'}
+  [haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme;
+    HasDerivedCategory.{w'}
     (Sheaf (Opens.grothendieckTopology A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'''} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'''} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w''} AddCommGrpCat.{u + 1}]
 
 /-- **Part (B), for a given resolution: the map of [Stacks, Equation 07LP] is an isomorphism.**
@@ -280,7 +298,8 @@ theorem isIso_crystallineToAmbientDeRham_of_quasiIso
     {J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℤ}
     (φ : (crystalDeRhamSheafData hF).complex ⟶ J) [QuasiIso φ] (hJ : CochainComplex.plus _ J)
     [∀ n, Injective (J.X n)] (hA : Function.Surjective A.obj.toX)
-    (h : ∀ W : S.X.Opens, IsAffineOpen (CrystallineThickening.ambientToXPreimage A W) →
+    (h : haveI := instHasSheafifyOpensAddCommGrpCat S;
+      ∀ W : S.X.Opens, IsAffineOpen (CrystallineThickening.ambientToXPreimage A W) →
       QuasiIso ((((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj
         (op W)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((NatTrans.mapHomologicalComplex (CrystallineThickening.zariskiDirectImageToAmbient A)
@@ -290,7 +309,7 @@ theorem isIso_crystallineToAmbientDeRham_of_quasiIso
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj
         (crystalDeRhamSheafData hF).complexPlus))) :=
     CrystallineThickening.isIso_derivedGlobalSectionsToAmbient_app_of_quasiIso A φ
-      (crystalDeRhamSheafData hF).complexPlus.2 hJ
+      (crystalDeRhamSheafData hF).complexPlus.property hJ
       (CrystallineThickening.isBasis_isAffineOpen_ambientToXPreimage A hA) h
   dsimp only [crystallineToAmbientDeRham, CrystalDeRhamSheafData.comparison07LP]
   exact IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' this inferInstance)
@@ -301,7 +320,8 @@ theorem isIso_crystallineToAmbientDeRham_of_quasiIso
 `F ⊗ Ω^•_{X/S}` into a bounded below complex of injective abelian sheaves; such a
 quasi-isomorphism exists (`CochainComplex.Plus.modelCategoryQuillen.exists_quasiIso_injective`). -/
 theorem isIso_crystallineToAmbientDeRham (hA : Function.Surjective A.obj.toX)
-    (h : ∀ (J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℤ)
+    (h : haveI := instHasSheafifyOpensAddCommGrpCat S;
+      ∀ (J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℤ)
       (φ : (crystalDeRhamSheafData hF).complex ⟶ J), QuasiIso φ → CochainComplex.plus _ J →
       (∀ n, Injective (J.X n)) →
       ∀ W : S.X.Opens, IsAffineOpen (CrystallineThickening.ambientToXPreimage A W) →

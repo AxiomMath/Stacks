@@ -79,13 +79,13 @@ variable {Z : BigFppfOver B U hU} {W W' : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u}
 /-- The morphism of the subfunctors of `T ↦ W'(Z × T)` and `T ↦ W(Z × T)` given by `p`. -/
 noncomputable def sectionSubfunctorMap :
     (sectionSubfunctor Z W' w').toFunctor ⟶ (sectionSubfunctor Z W w).toFunctor where
-  app T := ↾fun s => ⟨p.app _ s.1, by
-    refine Eq.trans ?_ s.2
-    exact congrArg (fun k : W' ⟶ yoneda.obj Z => k.app _ s.1) hp⟩
+  app T := ↾fun s => ⟨p.app _ s.val, by
+    refine Eq.trans ?_ s.property
+    exact congrArg (fun k : W' ⟶ yoneda.obj Z => k.app _ s.val) hp⟩
   naturality T T' f := by
     ext s
     apply Subtype.ext
-    exact NatTrans.naturality_apply p (prod.map (𝟙 Z) f.unop).op s.1
+    exact NatTrans.naturality_apply p (prod.map (𝟙 Z) f.unop).op s.val
 
 /-- Under `AlgebraicGeometry.Space.sectionSpaceIsoSubfunctor`, `sectionSpaceMap p` is
 `sectionSubfunctorMap p`. -/
@@ -95,12 +95,12 @@ theorem sectionSpaceMap_comp_sectionSpaceIsoSubfunctor_hom :
   ext T s
   apply Subtype.ext
   change (sectionsOverEquiv T.unop (sectionSpaceEquiv B U hU Z T.unop W w
-      ((sectionSpaceMap hp).app T s))).1 =
-    p.app _ (sectionsOverEquiv T.unop (sectionSpaceEquiv B U hU Z T.unop W' w' s)).1
+      ((sectionSpaceMap hp).app T s))).val =
+    p.app _ (sectionsOverEquiv T.unop (sectionSpaceEquiv B U hU Z T.unop W' w' s)).val
   rw [sectionSpaceEquiv_sectionSpaceMap]
-  change yonedaEquiv ((prodYonedaIso T.unop).hom ≫ (sectionSpaceEquiv B U hU Z T.unop W' w' s).1 ≫
+  change yonedaEquiv ((prodYonedaIso T.unop).hom ≫ (sectionSpaceEquiv B U hU Z T.unop W' w' s).val ≫
       p) = p.app _ (yonedaEquiv ((prodYonedaIso T.unop).hom ≫
-        (sectionSpaceEquiv B U hU Z T.unop W' w' s).1))
+        (sectionSpaceEquiv B U hU Z T.unop W' w' s).val))
   rw [← Category.assoc, yonedaEquiv_comp]
 
 end SubfunctorMap
@@ -173,45 +173,45 @@ variable (σ : (sectionSubfunctor Z W w).toFunctor.obj (op (Over.mk a)))
 of the site of `T` is sent to the restriction of `σ` along the induced morphism `Y ⟶ Z × T`. -/
 noncomputable def point :
     yoneda.obj (cover Z a) ⟶ (relocalizeRestrict a).obj W where
-  app Y := ↾fun z => W.map (coverPair Z a z).op σ.1
+  app Y := ↾fun z => W.map (coverPair Z a z).op σ.val
   naturality Y Y' f := by
     ext z
-    change W.map (coverPair Z a (f.unop ≫ z)).op σ.1 =
-      W.map ((Over.map a).map f.unop).op (W.map (coverPair Z a z).op σ.1)
+    change W.map (coverPair Z a (f.unop ≫ z)).op σ.val =
+      W.map ((Over.map a).map f.unop).op (W.map (coverPair Z a z).op σ.val)
     rw [coverPair_comp, op_comp]
-    exact Functor.map_comp_apply W _ _ σ.1
+    exact Functor.map_comp_apply W _ _ σ.val
 
 /-- **The presheaf `W'_σ = W' ×_{W, σ} Z_T`** on the big fppf site of `T`: a section over `Y` is a
 section of `W'` over `Y` together with a morphism `Y ⟶ Z_T`, whose images in `W` agree. -/
 noncomputable def total : (BigFppfOver B A hA)ᵒᵖ ⥤ Type u where
   obj Y := {x : W'.obj (op ((Over.map a).obj Y.unop)) × (Y.unop ⟶ cover Z a) //
     p.app _ x.1 = (point a σ).app Y x.2}
-  map {Y Y'} f := ↾fun x => ⟨(W'.map ((Over.map a).map f.unop).op x.1.1, f.unop ≫ x.1.2), by
-    change p.app _ (W'.map _ x.1.1) = (point a σ).app Y' ((yoneda.obj (cover Z a)).map f x.1.2)
-    rw [NatTrans.naturality_apply, x.2, NatTrans.naturality_apply]
+  map {Y Y'} f := ↾fun x => ⟨(W'.map ((Over.map a).map f.unop).op x.val.1, f.unop ≫ x.val.2), by
+    change p.app _ (W'.map _ x.val.1) = (point a σ).app Y' ((yoneda.obj (cover Z a)).map f x.val.2)
+    rw [NatTrans.naturality_apply, x.property, NatTrans.naturality_apply]
     rfl⟩
   map_id Y := by
     ext x
-    · change W'.map ((Over.map a).map (𝟙 _)).op x.1.1 = x.1.1
+    · change W'.map ((Over.map a).map (𝟙 _)).op x.val.1 = x.val.1
       rw [(Over.map a).map_id, op_id]
-      exact W'.map_id_apply _ x.1.1
+      exact W'.map_id_apply _ x.val.1
     · simp
   map_comp {Y Y' Y''} f g := by
     ext x
-    · change W'.map ((Over.map a).map (g.unop ≫ f.unop)).op x.1.1 =
-        W'.map ((Over.map a).map g.unop).op (W'.map ((Over.map a).map f.unop).op x.1.1)
+    · change W'.map ((Over.map a).map (g.unop ≫ f.unop)).op x.val.1 =
+        W'.map ((Over.map a).map g.unop).op (W'.map ((Over.map a).map f.unop).op x.val.1)
       rw [(Over.map a).map_comp, op_comp]
-      exact Functor.map_comp_apply W' _ _ x.1.1
+      exact Functor.map_comp_apply W' _ _ x.val.1
     · simp
 
 /-- The structure morphism `W'_σ ⟶ h_{Z_T}`. -/
 noncomputable def proj : total p a σ ⟶ yoneda.obj (cover Z a) where
-  app _ := ↾fun x => x.1.2
+  app _ := ↾fun x => x.val.2
   naturality _ _ _ := rfl
 
 /-- The projection `W'_σ ⟶ W'|_T`. -/
 noncomputable def toRestrict : total p a σ ⟶ (relocalizeRestrict a).obj W' where
-  app _ := ↾fun x => x.1.1
+  app _ := ↾fun x => x.val.1
   naturality _ _ _ := rfl
 
 /-- **`W'_σ` is the fibre product of `p|_T` and of the point named by `σ`.** -/
@@ -221,7 +221,7 @@ theorem isPullback_total :
   rw [Limits.Types.isPullback_iff]
   refine ⟨?_, ?_, ?_⟩
   · ext x
-    exact x.2
+    exact x.property
   · rintro x x' ⟨h₁, h₂⟩
     exact Subtype.ext (Prod.ext h₁ h₂)
   · intro s z h
@@ -374,17 +374,20 @@ noncomputable def fibreIso :
     fibreOfSection a (sectionSubfunctorMap p hp) (yonedaEquiv.symm σ) ≅
       (sectionSubfunctor (cover Z a) (total p a σ) (proj p a σ)).toFunctor :=
   NatIso.ofComponents (fun Y => Equiv.toIso
-    { toFun := fun x => ⟨⟨(W'.map (prodComparison Z a Y.unop).op x.1.1, prod.fst),
-        map_prodComparison_mem p a σ.1 x.1.1 (congrArg Subtype.val x.2)⟩, rfl⟩
-      invFun := fun x => ⟨⟨W'.map (inv (prodComparison Z a Y.unop)).op x.1.1.1,
-        map_inv_prodComparison_over p hp a σ.1 σ.2 x.1.1.1 (x.2 ▸ x.1.2)⟩,
-        Subtype.ext (map_inv_prodComparison_mem p a σ.1 x.1.1.1 (x.2 ▸ x.1.2))⟩
-      left_inv := fun x => Subtype.ext (Subtype.ext (map_inv_map_prodComparison a x.1.1))
+    { toFun := fun x => ⟨⟨(W'.map (prodComparison Z a Y.unop).op x.val.val, prod.fst),
+        map_prodComparison_mem p a σ.val x.val.val (congrArg Subtype.val x.property)⟩, rfl⟩
+      invFun := fun x => ⟨⟨W'.map (inv (prodComparison Z a Y.unop)).op x.val.val.1,
+        map_inv_prodComparison_over p hp a σ.val σ.property x.val.val.1
+            (x.property ▸ x.val.property)⟩,
+        Subtype.ext
+            (map_inv_prodComparison_mem p a σ.val x.val.val.1 (x.property ▸ x.val.property))⟩
+      left_inv := fun x => Subtype.ext (Subtype.ext (map_inv_map_prodComparison a x.val.val))
       right_inv := fun x => Subtype.ext (Subtype.ext (Prod.ext
-        (map_map_inv_prodComparison a x.1.1.1) x.2.symm)) }) (by
+        (map_map_inv_prodComparison a x.val.val.1) x.property.symm)) }) (by
     intro Y Y' f
     ext x
-    refine Subtype.ext (Subtype.ext (Prod.ext (map_prodComparison_naturality a f.unop x.1.1) ?_))
+    refine Subtype.ext
+      (Subtype.ext (Prod.ext (map_prodComparison_naturality a f.unop x.val.val) ?_))
     exact (by simp : (prod.fst : cover Z a ⨯ Y'.unop ⟶ _) =
       prod.map (𝟙 (cover Z a)) f.unop ≫ prod.fst))
 
@@ -440,8 +443,6 @@ end Relocalize
 
 section Fibres
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site over `U` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_SectionSpaceEtaleChange :
@@ -476,7 +477,7 @@ theorem sectionSubfunctorMap_fibre
     IsAlgebraicSpace B U hU (pullback ξ (sectionSubfunctorMap p hp)) ∧
       IsEtale B U hU (pullback.fst ξ (sectionSubfunctorMap p hp)) ∧
       IsSurjective B U hU (pullback.fst ξ (sectionSubfunctorMap p hp)) := by
-  let a : B.obj T.left.2 ⟶ B.obj hU := T.hom
+  let a : B.obj T.left.property ⟶ B.obj hU := T.hom
   obtain ⟨σ, rfl⟩ : ∃ σ : (sectionSubfunctor Z W w).toFunctor.obj (op (Over.mk a)),
       yonedaEquiv.symm σ = ξ := ⟨yonedaEquiv ξ, Equiv.symm_apply_apply _ _⟩
   let F := fibreOfSection a (sectionSubfunctorMap p hp) (yonedaEquiv.symm σ)
@@ -485,7 +486,7 @@ theorem sectionSubfunctorMap_fibre
   let e := hpb.flip.isoPullback
   have he := hpb.flip.isoPullback_hom_fst
   have _ : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u})
-      (BigFppfOver.toScheme B T.left.1 T.left.2)).RespectsIso :=
+      (BigFppfOver.toScheme B T.left.obj T.left.property)).RespectsIso :=
     have : MorphismProperty.RespectsIso (@_root_.AlgebraicGeometry.Etale.{u}) :=
       MorphismProperty.RespectsIso.mk _ (fun e f hf => by
         let _ : _root_.AlgebraicGeometry.Etale f := hf
@@ -494,27 +495,29 @@ theorem sectionSubfunctorMap_fibre
         infer_instance)
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Surjective.{u})
-      (BigFppfOver.toScheme B T.left.1 T.left.2)).RespectsIso :=
+      (BigFppfOver.toScheme B T.left.obj T.left.property)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   -- the base change of `p` over the site of `T`
-  have hrW : IsAlgebraicSpace B T.left.1 T.left.2 ((relocalizeRestrict a).obj W) :=
-    isAlgebraicSpace_relocalizeRestrict B T.left.1 U T.left.2 hU a W hW
-  have hrW' : IsAlgebraicSpace B T.left.1 T.left.2 ((relocalizeRestrict a).obj W') :=
-    isAlgebraicSpace_relocalizeRestrict B T.left.1 U T.left.2 hU a W' hW'
+  have hrW : IsAlgebraicSpace B T.left.obj T.left.property ((relocalizeRestrict a).obj W) :=
+    isAlgebraicSpace_relocalizeRestrict B T.left.obj U T.left.property hU a W hW
+  have hrW' : IsAlgebraicSpace B T.left.obj T.left.property ((relocalizeRestrict a).obj W') :=
+    isAlgebraicSpace_relocalizeRestrict B T.left.obj U T.left.property hU a W' hW'
   have htot := SectionFibre.isPullback_total p a σ
-  have hTot : IsAlgebraicSpace B T.left.1 T.left.2 (SectionFibre.total p a σ) :=
-    AlgebraicGeometry.isAlgebraicSpace_of_iso B T.left.1 T.left.2 htot.isoPullback
-      (isAlgebraicSpace_pullback B T.left.1 T.left.2 _ _ hrW'
-        (isAlgebraicSpace_yoneda B T.left.1 T.left.2 _) hrW)
-  have hProjE : IsEtale B T.left.1 T.left.2 (SectionFibre.proj p a σ) :=
-    isEtale_of_presheaf_etale B T.left.1 T.left.2 (presheaf_of_isPullback B T.left.1 T.left.2
+  have hTot : IsAlgebraicSpace B T.left.obj T.left.property (SectionFibre.total p a σ) :=
+    AlgebraicGeometry.isAlgebraicSpace_of_iso B T.left.obj T.left.property htot.isoPullback
+      (isAlgebraicSpace_pullback B T.left.obj T.left.property _ _ hrW'
+        (isAlgebraicSpace_yoneda B T.left.obj T.left.property _) hrW)
+  have hProjE : IsEtale B T.left.obj T.left.property (SectionFibre.proj p a σ) :=
+    isEtale_of_presheaf_etale B T.left.obj T.left.property (presheaf_of_isPullback B T.left.obj
+        T.left.property
       htot (OverShriek.relative_relocalizeRestrict_map a
-        (inverseImage_restrictReindexSnd B T.left.1 U T.left.2 hU a
+        (inverseImage_restrictReindexSnd B T.left.obj U T.left.property hU a
           (@_root_.AlgebraicGeometry.Etale.{u})) hpE))
-  have hProjS : IsSurjective B T.left.1 T.left.2 (SectionFibre.proj p a σ) :=
-    isSurjective_of_presheafSurjective B T.left.1 T.left.2 _ (presheaf_of_isPullback B T.left.1
-      T.left.2 htot (OverShriek.relative_relocalizeRestrict_map a
-        (inverseImage_restrictReindexSnd B T.left.1 U T.left.2 hU a
+  have hProjS : IsSurjective B T.left.obj T.left.property (SectionFibre.proj p a σ) :=
+    isSurjective_of_presheafSurjective B T.left.obj T.left.property _ (presheaf_of_isPullback B
+        T.left.obj
+      T.left.property htot (OverShriek.relative_relocalizeRestrict_map a
+        (inverseImage_restrictReindexSnd B T.left.obj U T.left.property hU a
           (@_root_.AlgebraicGeometry.Surjective.{u})) hpS))
   have hcover : _root_.AlgebraicGeometry.IsFinite
       (B.inclusion.map (SectionFibre.cover Z a).hom) :=
@@ -522,24 +525,26 @@ theorem sectionSubfunctorMap_fibre
   -- Stacks 05XR and Stacks 05XQ over `T`
   have h05XR := isAlgebraicSpace_sectionSpace_and_isEtale hTot hProjE hcover
   have h05XQ := isSurjective_sectionSpace hTot hProjS hProjE hcover
-  let eF : F ≅ sectionSpace B T.left.1 T.left.2 (SectionFibre.cover Z a)
+  let eF : F ≅ sectionSpace B T.left.obj T.left.property (SectionFibre.cover Z a)
       (SectionFibre.total p a σ) (SectionFibre.proj p a σ) :=
     SectionFibre.fibreIso p hp a σ ≪≫ (sectionSpaceIsoSubfunctor _ _ _).symm
-  have hF : IsAlgebraicSpace B T.left.1 T.left.2 F :=
-    AlgebraicGeometry.isAlgebraicSpace_of_iso B T.left.1 T.left.2 eF h05XR.1
+  have hF : IsAlgebraicSpace B T.left.obj T.left.property F :=
+    AlgebraicGeometry.isAlgebraicSpace_of_iso B T.left.obj T.left.property eF h05XR.1
   have hterm : terminal.from F = eF.hom ≫ terminal.from _ := terminal.hom_ext _ _
-  have hFE : IsEtale B T.left.1 T.left.2 (terminal.from F) := by
+  have hFE : IsEtale B T.left.obj T.left.property (terminal.from F) := by
     rw [hterm]
-    exact isEtale_comp B T.left.1 T.left.2 (isEtale_of_isIso B T.left.1 T.left.2 _) h05XR.2
-  have hFS : IsSurjective B T.left.1 T.left.2 (terminal.from F) := by
+    exact isEtale_comp B T.left.obj T.left.property (isEtale_of_isIso B T.left.obj T.left.property
+        _) h05XR.2
+  have hFS : IsSurjective B T.left.obj T.left.property (terminal.from F) := by
     rw [hterm]
-    exact isSurjective_comp B T.left.1 T.left.2 (isSurjective_of_isIso B T.left.1 T.left.2 _)
+    exact isSurjective_comp B T.left.obj T.left.property (isSurjective_of_isIso B T.left.obj
+        T.left.property _)
       h05XQ
   have hfst : pullback.fst (yonedaEquiv.symm σ) (sectionSubfunctorMap p hp) =
       e.inv ≫ OverShriek.relocalizeToYoneda a F := by
     rw [← he, Iso.inv_hom_id_assoc]
   refine ⟨AlgebraicGeometry.isAlgebraicSpace_of_iso B U hU e.symm
-    (isAlgebraicSpace_viewOver B T.left.1 U T.left.2 hU a F hF), ?_, ?_⟩
+    (isAlgebraicSpace_viewOver B T.left.obj U T.left.property hU a F hF), ?_, ?_⟩
   · rw [hfst]
     exact isEtale_comp B U hU (isEtale_of_isIso B U hU _)
       (isEtale_relocalizeToYoneda_of_isEtale a hF hFE)

@@ -48,8 +48,8 @@ variable {X : TopCat.{u}} [PrespectralSpace X]
 
 /-- On a space with a basis of quasi-compact opens, the quasi-compact opens contained in an open
 `U` cover it. -/
-theorem iSup_compactOpenLE (U : Opens X) : iSup (fun V : CompactOpenLE U => V.1) = U := by
-  refine le_antisymm (iSup_le fun V => V.2.2) fun x hx => ?_
+theorem iSup_compactOpenLE (U : Opens X) : iSup (fun V : CompactOpenLE U => V.val) = U := by
+  refine le_antisymm (iSup_le fun V => V.property.2) fun x hx => ?_
   obtain ⟨V, ⟨hVo, hVc⟩, hxV, hVU⟩ :=
     PrespectralSpace.isTopologicalBasis.exists_subset_of_mem_open hx U.isOpen
   exact Opens.mem_iSup.2 ⟨⟨⟨V, hVo⟩, hVc, hVU⟩, hxV⟩
@@ -63,9 +63,9 @@ theorem continuous_app_of_isSheaf (F : X.Presheaf CommRingCat.{u})
     (η : F ⟶ G ⋙ forget₂ TopCommRingCat CommRingCat) (U : Opens X) :
     Continuous[pseudoDiscreteTopology F U, (G.obj (op U)).isTopologicalSpace]
       (η.app (op U)).hom := by
-  let cover : CompactOpenLE U → Opens X := fun V => V.1
+  let cover : CompactOpenLE U → Opens X := fun V => V.val
   have hle : ∀ W : OpensLeCover cover, W.obj ≤ U :=
-    fun W => W.property.choose_spec.trans W.property.choose.2.2
+    fun W => W.property.choose_spec.trans W.property.choose.property.2
   let leg : ∀ W : OpensLeCover cover, F.obj (op U) →+* G.obj (op W.obj) := fun W =>
     (η.app (op W.obj)).hom.comp (F.map (homOfLE (hle W)).op).hom
   have hnat : ∀ {V W : Opens X} (hWV : W ≤ V) (hVU : V ≤ U),
@@ -79,18 +79,18 @@ theorem continuous_app_of_isSheaf (F : X.Presheaf CommRingCat.{u})
       Continuous[pseudoDiscreteTopology F U, (G.obj (op W.obj)).isTopologicalSpace] (leg W) := by
     intro W
     let i := W.property.choose
-    have hWi : W.obj ≤ i.1 := W.property.choose_spec
-    have hfun : ⇑(leg W) = (G.map (homOfLE hWi).op).1 ∘ (η.app (op i.1)).hom ∘
-        (F.map (homOfLE i.2.2).op).hom := by
+    have hWi : W.obj ≤ i.val := W.property.choose_spec
+    have hfun : ⇑(leg W) = (G.map (homOfLE hWi).op).val ∘ (η.app (op i.val)).hom ∘
+        (F.map (homOfLE i.property.2).op).hom := by
       funext s
-      exact congrArg (fun g => g.hom s) (hnat hWi i.2.2)
+      exact congrArg (fun g => g.hom s) (hnat hWi i.property.2)
     rw [hfun]
-    have h₁ := continuous_pseudoDiscreteTopology_restrict F i.2.1 i.2.2
-    have h₂ : Continuous[⊥, (G.obj (op i.1)).isTopologicalSpace] (η.app (op i.1)).hom :=
+    have h₁ := continuous_pseudoDiscreteTopology_restrict F i.property.1 i.property.2
+    have h₂ : Continuous[⊥, (G.obj (op i.val)).isTopologicalSpace] (η.app (op i.val)).hom :=
       continuous_bot
-    exact @Continuous.comp _ _ _ (pseudoDiscreteTopology F U) (G.obj (op i.1)).isTopologicalSpace
-      (G.obj (op W.obj)).isTopologicalSpace _ _ (G.map (homOfLE hWi).op).2
-      (@Continuous.comp _ _ _ (pseudoDiscreteTopology F U) ⊥ (G.obj (op i.1)).isTopologicalSpace
+    exact @Continuous.comp _ _ _ (pseudoDiscreteTopology F U) (G.obj (op i.val)).isTopologicalSpace
+      (G.obj (op W.obj)).isTopologicalSpace _ _ (G.map (homOfLE hWi).op).property
+      (@Continuous.comp _ _ _ (pseudoDiscreteTopology F U) ⊥ (G.obj (op i.val)).isTopologicalSpace
         _ _ h₂ h₁)
   let c : Cone ((ObjectProperty.ι _ : OpensLeCover cover ⥤ Opens X).op ⋙ G) :=
     { pt := pseudoDiscreteObj F U
@@ -105,26 +105,27 @@ theorem continuous_app_of_isSheaf (F : X.Presheaf CommRingCat.{u})
   have hsup : U ≤ iSup cover := (iSup_compactOpenLE U).ge
   have hGr : TopCat.Presheaf.IsSheaf (G ⋙ forget₂ TopCommRingCat CommRingCat) :=
     Presheaf.isSheaf_comp_of_isSheaf _ _ _ hG
-  have key : ⇑(η.app (op U)).hom = (G.map (homOfLE hsup).op).1 ∘ (lim.lift c).1 := by
+  have key : ⇑(η.app (op U)).hom = (G.map (homOfLE hsup).op).val ∘ (lim.lift c).val := by
     funext s
     refine TopCat.Sheaf.eq_of_locally_eq'
       (⟨G ⋙ forget₂ TopCommRingCat CommRingCat, hGr⟩ : TopCat.Sheaf CommRingCat X) cover U
-      (fun V => homOfLE V.2.2) hsup _ _ fun V => ?_
-    let W : OpensLeCover cover := ⟨V.1, V, le_rfl⟩
-    have hfac : (G.map ((opensLeCoverCocone cover).ι.app W).op).1 ((lim.lift c).1 s) = leg W s :=
-      congrArg (fun g => g.1 s) (lim.fac c (op W))
-    have hL : ((G ⋙ forget₂ TopCommRingCat CommRingCat).map (homOfLE V.2.2).op).hom
+      (fun V => homOfLE V.property.2) hsup _ _ fun V => ?_
+    let W : OpensLeCover cover := ⟨V.val, V, le_rfl⟩
+    have hfac : (G.map ((opensLeCoverCocone cover).ι.app W).op).val ((lim.lift c).val
+        s) = leg W s :=
+      congrArg (fun g => g.val s) (lim.fac c (op W))
+    have hL : ((G ⋙ forget₂ TopCommRingCat CommRingCat).map (homOfLE V.property.2).op).hom
         ((η.app (op U)).hom s) = leg W s :=
-      (congrArg (fun g => g.hom s) (η.naturality (homOfLE V.2.2).op)).symm
-    have hR : ((G ⋙ forget₂ TopCommRingCat CommRingCat).map (homOfLE V.2.2).op).hom
-        ((G.map (homOfLE hsup).op).1 ((lim.lift c).1 s)) = leg W s :=
-      (congrArg (fun g => g.1 ((lim.lift c).1 s))
-        (G.map_comp (homOfLE hsup).op (homOfLE V.2.2).op)).symm.trans hfac
+      (congrArg (fun g => g.hom s) (η.naturality (homOfLE V.property.2).op)).symm
+    have hR : ((G ⋙ forget₂ TopCommRingCat CommRingCat).map (homOfLE V.property.2).op).hom
+        ((G.map (homOfLE hsup).op).val ((lim.lift c).val s)) = leg W s :=
+      (congrArg (fun g => g.val ((lim.lift c).val s))
+        (G.map_comp (homOfLE hsup).op (homOfLE V.property.2).op)).symm.trans hfac
     exact hL.trans hR.symm
   rw [key]
   exact @Continuous.comp _ _ _ (pseudoDiscreteTopology F U)
     (G.obj (op (iSup cover))).isTopologicalSpace (G.obj (op U)).isTopologicalSpace _ _
-    (G.map (homOfLE hsup).op).2 (lim.lift c).2
+    (G.map (homOfLE hsup).op).property (lim.lift c).property
 
 /-- Forgetting the topology of the pseudo-discretisation gives back the presheaf of rings. -/
 def pseudoDiscreteCompForgetIso (F : X.Presheaf CommRingCat.{u}) :
@@ -198,10 +199,10 @@ theorem pseudoDiscreteTopology_eq_of_isPseudoDiscrete {G : X.Presheaf TopCommRin
   · exact continuous_id_iff_le.1
       (by exact continuous_app_of_isSheaf _ hG (𝟙 (G ⋙ forget₂ TopCommRingCat CommRingCat)) U)
   · refine le_iInf fun V => continuous_iff_le_induced.1 ?_
-    have hV := hpd V.1 V.2.1
+    have hV := hpd V.val V.property.1
     exact @Continuous.comp _ _ _ (G.obj (op U)).isTopologicalSpace
-      (G.obj (op V.1)).isTopologicalSpace ⊥ _ id (continuous_id_of_le hV.eq_bot.le)
-      (G.map (homOfLE V.2.2).op).2
+      (G.obj (op V.val)).isTopologicalSpace ⊥ _ id (continuous_id_of_le hV.eq_bot.le)
+      (G.map (homOfLE V.property.2).op).property
 
 /-- The isomorphism between a pseudo-discrete sheaf of topological rings and the
 pseudo-discretisation of its underlying sheaf of rings. -/

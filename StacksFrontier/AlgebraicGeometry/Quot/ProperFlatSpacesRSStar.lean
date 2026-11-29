@@ -524,10 +524,10 @@ theorem exists_glue_hom_cartesianProperFlatSpaces
   refine ⟨aV, aW, aU, c, d, u, v, isCartesian_of_isHomLift b c hc,
     isCartesian_of_isHomLift a d hd, hu, hv, huv, ?_⟩
   · intro b₀ α β hα hβ hαβ
-    obtain ⟨φ, ⟨hφ, hφc, hφd⟩, huniq⟩ := hglue b₀.1 b₀.2 α β hα hβ hαβ
+    obtain ⟨φ, ⟨hφ, hφc, hφd⟩, huniq⟩ := hglue b₀.val b₀.property α β hα hβ hαβ
     refine ⟨⟨φ, hφ⟩, ⟨hφc, hφd⟩, ?_⟩
     rintro ψ ⟨hψc, hψd⟩
-    exact Subtype.ext (huniq ψ.1 ⟨ψ.2, hψc, hψd⟩)
+    exact Subtype.ext (huniq ψ.val ⟨ψ.property, hψc, hψd⟩)
 
 /-- **Stacks 0D1J, for a thickening of finite order.**  Let `Y' = Y ⨿_X X'` be a pushout of
 schemes of the big fppf site along a thickening `i : X ⟶ X'` of finite order and an affine

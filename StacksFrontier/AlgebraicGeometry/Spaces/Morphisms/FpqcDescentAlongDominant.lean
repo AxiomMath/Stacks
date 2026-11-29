@@ -182,7 +182,7 @@ theorem exists_desc_of_isFpqcCovering_of_schemeTheoreticImageSubfunctor_eq_top
       change ((pr₁ ≫ ψ' ≫ p₂) ≫ g₂).hom = ((pr₂ ≫ ψ' ≫ p₂) ≫ g₂).hom
       rw [Category.assoc, Category.assoc pr₂, hT, ← Category.assoc, ← Category.assoc, hW]
     refine ObjectProperty.hom_ext _ (eq_of_comp_eq_of_schemeTheoreticImageSubfunctor_eq_top
-      T.2 W.2 Y₂.2 g₂.hom hg₂ hfg d hd ?_)
+      T.property W.property Y₂.property g₂.hom hg₂ hfg d hd ?_)
     have h₁ : d ≫ pr₁.hom = pullback.fst c₁'.hom pr₁.hom ≫ c₁'.hom := pullback.condition.symm
     have hcond : (pullback.fst c₁'.hom pr₁.hom ≫ pX.hom) ≫ c₁.hom =
         (d ≫ pr₂.hom) ≫ p₁.hom := by
@@ -231,12 +231,13 @@ theorem exists_iso_desc_of_isFpqcCovering_of_schemeTheoreticImageSubfunctor_eq_t
       hc₁ hc₁'p hc₁'g hqc hdom hψ' hψ'c
   have : IsIso ψ'.hom.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map ψ'.hom))
   have hqc₂ : IsQuasiCompact B S hS (c₁' ≫ ψ'.hom).hom :=
-    isQuasiCompact_comp B S hS Y₁'.2 Y₂'.2 _ _ hqc fun Z _ hqcZ g => by
+    isQuasiCompact_comp B S hS Y₁'.property Y₂'.property _ _ hqc fun Z _ hqcZ g => by
       have : IsIso (pullback.fst g ψ'.hom.hom) :=
         (IsPullback.of_hasPullback g _).isIso_fst_of_isIso
       exact hqcZ.of_iso B S hS (asIso (pullback.fst g ψ'.hom.hom)).symm
   have hdom₂ : schemeTheoreticImageSubfunctor B S hS (c₁' ≫ ψ'.hom).hom = ⊤ :=
-    schemeTheoreticImageSubfunctor_comp_eq_top_of_isIso Y₁'.2 Y₂'.2 c₁'.hom ψ'.hom.hom hdom
+    schemeTheoreticImageSubfunctor_comp_eq_top_of_isIso Y₁'.property Y₂'.property c₁'.hom
+      ψ'.hom.hom hdom
   obtain ⟨φ, -, hφp, -⟩ :=
     exists_desc_of_isFpqcCovering_of_schemeTheoreticImageSubfunctor_eq_top hπ hg₁ hX hY₂ hY₁.w
       hc₂ (c₁' := c₁' ≫ ψ'.hom) (by rw [Category.assoc, hψ'c])

@@ -44,7 +44,7 @@ open Stacks.Picard
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (es : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
@@ -91,7 +91,7 @@ noncomputable def abelFamily {T : Over (Spec (.of k))} (v : T ⟶ B₀) (hv : Se
     have : SmoothOfRelativeDimension 1 (bcProj f T) :=
       (smoothOfRelativeDimension_isStableUnderBaseChange 1).of_isPullback
         (IsPullback.of_hasPullback f T.hom) inferInstance
-    have hM : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.2
+    have hM : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property
         ((Scheme.Modules.pullback (bcMap f v)).obj L₀) :=
       Stacks.RingedSpace.modulePullback_isInvertible_of (bcMap f v).toLRSHom.toShHom L₀ hL₀
     have hdimT : ∀ t : T.left, topologicalKrullDim ↥((bcProj f T).fiber t) ≤ 1 :=
@@ -119,7 +119,7 @@ open Stacks.Picard
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (es : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
@@ -131,7 +131,8 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 /-- An invertible module in the presheaf sense is invertible for the sheaf of rings. -/
 private theorem isInvertible_sheaf_of_isInvertible {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-    (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀) :
+    (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf
+        (bc f B₀).ringCatSheaf.property L₀) :
     SheafOfModules.IsInvertible (bc f B₀).sheaf.obj (bc f B₀).ringCatSheaf.property L₀ :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp hL₀
 
@@ -142,7 +143,7 @@ theorem abelClass_abelFamily {T : Over (Spec (.of k))} (v : T ⟶ B₀) (hv : Se
       schemePullbackClass (bcMap f v) (Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
         (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀) := by
   have := isInvertible_sheaf_of_isInvertible f L₀ hL₀
-  have hM : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.2
+  have hM : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property
       ((Scheme.Modules.pullback (bcMap f v)).obj L₀) :=
     Stacks.RingedSpace.modulePullback_isInvertible_of (bcMap f v).toLRSHom.toShHom L₀ hL₀
   have : Stacks.Divisors.IsEffectiveCartierDivisor (Stacks.Divisors.zeroScheme (bc f T) _
@@ -160,7 +161,7 @@ open Stacks.Picard Stacks.ProjectiveSpaceModuli
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
@@ -212,7 +213,7 @@ open Stacks.Picard Stacks.ProjectiveSpaceModuli
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}
@@ -274,7 +275,7 @@ open Stacks.Picard Stacks.ProjectiveSpaceModuli
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   [LocallyOfFiniteType f] (hdim : ∀ s : Spec (.of k), topologicalKrullDim ↥(f.fiber s) ≤ 1)
   {d : ℕ}

@@ -242,7 +242,7 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
     (gP gQ : IA.subscheme ⟶ W.toScheme) (hgP : gP ≫ W.ι = IA.subschemeι ≫ qO ≫ tP)
     (hgQ : gQ ≫ W.ι = IA.subschemeι ≫ qO ≫ tQ)
     (H : W.toScheme.Modules)
-    [SheafOfModules.IsInvertible W.toScheme.presheaf W.toScheme.ringCatSheaf.2 H] :
+    [SheafOfModules.IsInvertible W.toScheme.presheaf W.toScheme.ringCatSheaf.property H] :
     eulerSum k (IA.subschemeι ≫ gO) ((Scheme.Modules.pullback gP).obj H) +
       eulerSum k (IA.subschemeι ≫ gO) ((Scheme.Modules.pullback gQ).obj H) = 2 := by
   have : IsProper gO := MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -283,24 +283,24 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
       (pullback (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k)).presheaf
       (pullback (strictTower (centreIdeal k) (curveIdeal k))
-        (HironakaLocalModel.lineι k)).ringCatSheaf.2
+        (HironakaLocalModel.lineι k)).ringCatSheaf.property
       ((Scheme.Modules.pullback lP).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have iLQ : SheafOfModules.IsInvertible
       (pullback (strictTower (centreIdeal k) (curveIdeal k))
         (HironakaLocalModel.lineι k)).presheaf
       (pullback (strictTower (centreIdeal k) (curveIdeal k))
-        (HironakaLocalModel.lineι k)).ringCatSheaf.2
+        (HironakaLocalModel.lineι k)).ringCatSheaf.property
       ((Scheme.Modules.pullback lQ).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have iEP : SheafOfModules.IsInvertible
       (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
-      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.2
+      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property
       ((Scheme.Modules.pullback eP).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have iEQ : SheafOfModules.IsInvertible
       (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
-      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.2
+      (exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property
       ((Scheme.Modules.pullback eQ).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   -- the family over the line is proper and flat over a connected base
@@ -333,10 +333,10 @@ theorem eulerSum_add_eq_two_of_opens_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ mod
     simp only [Category.assoc, hlQ]
     exact congrArg (IA.subschemeι ≫ ·) ((reassoc_of% hqOL) tQ).symm
   rw [egP, egQ, eulerSum_pullback_comp, eulerSum_pullback_comp]
-  have : SheafOfModules.IsInvertible ZO.presheaf ZO.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible ZO.presheaf ZO.ringCatSheaf.property
       ((Scheme.Modules.pullback (qOL ≫ lP)).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
-  have : SheafOfModules.IsInvertible ZO.presheaf ZO.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible ZO.presheaf ZO.ringCatSheaf.property
       ((Scheme.Modules.pullback (qOL ≫ lQ)).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   -- the nodal decompositions of the two copies of `T_O`
@@ -448,7 +448,7 @@ theorem eulerSum_add_eq_two_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ modelSpace k
     (hsP : IsPullback (modelTower k) tP cP f) (hsQ : IsPullback (modelTower k) tQ cQ f)
     (hc : modelKPoint k ![0, 0, 1] ≫ cP = modelKPoint k ![1, 1, 0] ≫ cQ)
     (hd : modelKPoint k ![1, 1, 0] ≫ cP = modelKPoint k ![0, 0, 1] ≫ cQ)
-    (H : V.Modules) [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.2 H] :
+    (H : V.Modules) [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property H] :
     eulerSum k (IA.subschemeι ≫ gO)
         ((Scheme.Modules.pullback (IA.subschemeι ≫ qO ≫ tP)).obj H) +
       eulerSum k (IA.subschemeι ≫ gO)
@@ -458,7 +458,8 @@ theorem eulerSum_add_eq_two_of_nodal {ZO : Scheme.{u}} (qO : ZO ⟶ modelSpace k
   obtain ⟨gQ, hgQ⟩ := exists_comp_ι_eq_of_forall_mem (⊤ : V.Opens)
     (IA.subschemeι ≫ qO ≫ tQ) (fun _ => by simp)
   have : SheafOfModules.IsInvertible (⊤ : V.Opens).toScheme.presheaf
-      (⊤ : V.Opens).toScheme.ringCatSheaf.2 ((Scheme.Modules.pullback (⊤ : V.Opens).ι).obj H) :=
+      (⊤ : V.Opens).toScheme.ringCatSheaf.property ((Scheme.Modules.pullback
+          (⊤ : V.Opens).ι).obj H) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   have h := eulerSum_add_eq_two_of_opens_of_nodal k qO gO sqO IA IB hinf hsup o' hB f cP cQ
     tP tQ hsP hsQ hc hd ⊤ (fun _ _ => by simp) (fun _ _ => by simp) gP gQ hgP hgQ
@@ -487,7 +488,7 @@ theorem exists_eulerSum_add_eq_two_and_of_opens :
         IsPullback (modelTower k) tP cP f → IsPullback (modelTower k) tQ cQ f →
         modelKPoint k ![0, 0, 1] ≫ cP = modelKPoint k ![1, 1, 0] ≫ cQ →
         modelKPoint k ![1, 1, 0] ≫ cP = modelKPoint k ![0, 0, 1] ≫ cQ →
-        ∀ (H : V.Modules) [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.2 H],
+        ∀ (H : V.Modules) [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property H],
           eulerSum k (IA.subschemeι ≫ gO)
               ((Scheme.Modules.pullback (IA.subschemeι ≫ qO ≫ tP)).obj H) +
             eulerSum k (IA.subschemeι ≫ gO)
@@ -505,7 +506,7 @@ theorem exists_eulerSum_add_eq_two_and_of_opens :
         ∀ (gP gQ : IA.subscheme ⟶ W.toScheme), gP ≫ W.ι = IA.subschemeι ≫ qO ≫ tP →
           gQ ≫ W.ι = IA.subschemeι ≫ qO ≫ tQ →
         ∀ (H : W.toScheme.Modules)
-          [SheafOfModules.IsInvertible W.toScheme.presheaf W.toScheme.ringCatSheaf.2 H],
+          [SheafOfModules.IsInvertible W.toScheme.presheaf W.toScheme.ringCatSheaf.property H],
           eulerSum k (IA.subschemeι ≫ gO) ((Scheme.Modules.pullback gP).obj H) +
             eulerSum k (IA.subschemeι ≫ gO) ((Scheme.Modules.pullback gQ).obj H) = 2 := by
   obtain ⟨ZO, qO, gO, sqO, IA, IB, hinf, hsup, ⟨eA, heA⟩, o', hB⟩ :=
@@ -534,7 +535,7 @@ theorem exists_eulerSum_add_eq_two :
         IsPullback (modelTower k) tP cP f → IsPullback (modelTower k) tQ cQ f →
         modelKPoint k ![0, 0, 1] ≫ cP = modelKPoint k ![1, 1, 0] ≫ cQ →
         modelKPoint k ![1, 1, 0] ≫ cP = modelKPoint k ![0, 0, 1] ≫ cQ →
-        ∀ (H : V.Modules) [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.2 H],
+        ∀ (H : V.Modules) [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property H],
           eulerSum k (IA.subschemeι ≫ gO)
               ((Scheme.Modules.pullback (IA.subschemeι ≫ qO ≫ tP)).obj H) +
             eulerSum k (IA.subschemeι ≫ gO)
@@ -563,7 +564,7 @@ theorem exists_eulerSum_add_eq_two_of_opens :
         ∀ (gP gQ : IA.subscheme ⟶ W.toScheme), gP ≫ W.ι = IA.subschemeι ≫ qO ≫ tP →
           gQ ≫ W.ι = IA.subschemeι ≫ qO ≫ tQ →
         ∀ (H : W.toScheme.Modules)
-          [SheafOfModules.IsInvertible W.toScheme.presheaf W.toScheme.ringCatSheaf.2 H],
+          [SheafOfModules.IsInvertible W.toScheme.presheaf W.toScheme.ringCatSheaf.property H],
           eulerSum k (IA.subschemeι ≫ gO) ((Scheme.Modules.pullback gP).obj H) +
             eulerSum k (IA.subschemeι ≫ gO) ((Scheme.Modules.pullback gQ).obj H) = 2 := by
   obtain ⟨ZO, qO, gO, sqO, IA, eA, heA, -, h⟩ := exists_eulerSum_add_eq_two_and_of_opens k
@@ -581,7 +582,7 @@ theorem exists_eulerSum_towerToVP_add_towerToVQ_eq_two :
       eA.hom ≫ projToSpecCoeff k 1 = IA.subschemeι ≫ gO ∧
       ∀ (H : (hironakaThreefold k).Modules)
         [SheafOfModules.IsInvertible (hironakaThreefold k).presheaf
-          (hironakaThreefold k).ringCatSheaf.2 H],
+          (hironakaThreefold k).ringCatSheaf.property H],
         eulerSum k (IA.subschemeι ≫ gO)
             ((Scheme.Modules.pullback (IA.subschemeι ≫ qO ≫ towerToVP k)).obj H) +
           eulerSum k (IA.subschemeι ≫ gO)

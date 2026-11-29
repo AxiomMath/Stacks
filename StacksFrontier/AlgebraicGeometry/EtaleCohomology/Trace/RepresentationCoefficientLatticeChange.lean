@@ -48,19 +48,19 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 
 section General
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1] {r : ℕ}
-  {τ₁ τ₂ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]} (hτ₁ : Continuous τ₁)
+  [IsNoetherian X.obj] {r : ℕ}
+  {τ₁ τ₂ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hτ₁ : Continuous τ₁)
   (hτ₂ : Continuous τ₂) {O₁ O₂ : Type} [CommRing O₁] [Algebra ℤ_[ℓ] O₁] [CommRing O₂]
   [Algebra ℤ_[ℓ] O₂] (μ₁ : O₁ →+* Matrix (Fin r) (Fin r) ℤ_[ℓ])
   (μ₂ : O₂ →+* Matrix (Fin r) (Fin r) ℤ_[ℓ])
@@ -68,13 +68,14 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : Geometr
   (hμ₂ : ∀ o g, μ₂ o * (τ₂ g).val = (τ₂ g).val * μ₂ o)
   (E : Type) [CommRing E] [Algebra O₁ E] [Algebra O₂ E]
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The morphism of an intertwiner between two representations depends only on the matrix. -/
-theorem representationLAdicSheafMap_congr₂ {τ τ' : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]}
+theorem representationLAdicSheafMap_congr₂ {τ τ' : EtaleFundamentalGroup X.obj x →* GL (Fin
+    r) ℤ_[ℓ]}
     (hτ : Continuous τ) (hτ' : Continuous τ') {A A' : Matrix (Fin r) (Fin r) ℤ_[ℓ]} (h : A = A')
     (hA : ∀ g, A * (τ g).val = (τ' g).val * A) (hA' : ∀ g, A' * (τ g).val = (τ' g).val * A') :
     representationLAdicSheafMap B X x (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
@@ -156,19 +157,19 @@ end General
 
 section Commutant
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1] {r : ℕ}
-  {ρ₁ ρ₂ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]} (hρ₁ : Continuous ρ₁)
+  [IsNoetherian X.obj] {r : ℕ}
+  {ρ₁ ρ₂ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]} (hρ₁ : Continuous ρ₁)
   (hρ₂ : Continuous ρ₂) {E : Type} [Field E] [Algebra ℚ_[ℓ] E]
   (α : E →ₐ[ℚ_[ℓ]] Matrix (Fin r) (Fin r) ℚ_[ℓ])
   (hα₁ : ∀ e g, α e * (ρ₁ g).val = (ρ₁ g).val * α e)
@@ -189,8 +190,8 @@ public theorem exists_representationSheafCommutantCoefficientSheaf_isogeny_of_co
         algebraMap _ E o₁ = algebraMap _ E o₂ →
         φ ≫ ((representationSheafCommutantCoefficientSheaf B X x ρ₂ hρ₂ α hα₂).act o₂).asHom =
           ((representationSheafCommutantCoefficientSheaf B X x ρ₁ hρ₁ α hα₁).act o₁).asHom ≫ φ := by
-  have := compactSpace_etaleFundamentalGroup X.1 x
-  have hP : ∀ (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ) g,
+  have := compactSpace_etaleFundamentalGroup X.obj x
+  have hP : ∀ (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ) g,
       (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (integralModel ρ hρ g).val =
         (representationSheafConj B X x ρ hρ)⁻¹.val * (ρ g).val *
           (representationSheafConj B X x ρ hρ).val := fun ρ hρ g => by
@@ -215,20 +216,20 @@ end Commutant
 
 section RestrictScalars
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
+  [IsNoetherian X.obj]
   {E : Type} [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-  {σ₁ σ₂ : EtaleFundamentalGroup X.1 x →* GL (Fin m) E}
+  {σ₁ σ₂ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E}
   (hσ₁ : Continuous (restrictScalarsRep b σ₁)) (hσ₂ : Continuous (restrictScalarsRep b σ₂))
   (g : GL (Fin m) E) (hg : ∀ γ, σ₂ γ = g⁻¹ * σ₁ γ * g)
 
@@ -260,7 +261,7 @@ public theorem exists_restrictScalarsRepCoefficientSheaf_isogeny_of_conj :
     rw [← restrictScalarsMatrix_mul, ← restrictScalarsMatrix_mul,
       (Matrix.scalar_commute e (fun _ => mul_comm _ _) g.val)]
 
-variable {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
 
 include hg in

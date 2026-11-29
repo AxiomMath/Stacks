@@ -132,7 +132,7 @@ public theorem supportedSections_eq_zero_of_restrict_open (G : X.Modules) (Z : S
         (U.ι ''ᵁ (⊤ : U.toScheme.Opens)) (U.ι.base x) hxImg))
         (G.presheaf.map (eqToHom himg).op s) = 0 :=
       (TopCat.Presheaf.germ_res_apply G.presheaf (eqToHom himg) (U.ι.base x) hxImg s).trans
-        (hs (U.ι.base x) x.2 hxZ)
+        (hs (U.ι.base x) x.property hxZ)
     have hz : (ConcreteCategory.hom ((restrictStalkNatIso U.ι x).hom.app G))
         ((ConcreteCategory.hom ((G.restrict U.ι).presheaf.germ ⊤ x hx))
           (G.presheaf.map (eqToHom himg).op s)) = 0 :=

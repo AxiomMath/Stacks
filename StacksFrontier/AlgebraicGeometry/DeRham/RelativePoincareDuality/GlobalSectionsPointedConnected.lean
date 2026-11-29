@@ -81,7 +81,7 @@ theorem finrank_globalSections_eq_one_of_section (k : Type u) [Field k] {Z : Sch
   have hN : D.numFactors = 1 :=
     eq_one_of_ringEquiv_pi_isField D.factorIsField E.toRingEquiv hidem
   let i₀ : Fin D.numFactors := ⟨0, by omega⟩
-  have hall : ∀ i : Fin D.numFactors, i = i₀ := fun i => Fin.ext (by have := i.2; omega)
+  have hall : ∀ i : Fin D.numFactors, i = i₀ := fun i => Fin.ext (by have := i.isLt; omega)
   have hinj : Function.Injective ev := by
     rw [injective_iff_map_eq_zero]
     intro x hx

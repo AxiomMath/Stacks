@@ -94,7 +94,7 @@ theorem exists_areSiblingsPerfect_of_fullyFaithful_of_essSurj (hX : IsRegular X.
     (hFF : Nonempty F.FullyFaithful) [F.EssSurj] :
     haveI : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
     ∃ (f : X.left ≅ X.left) (L : X.left.Modules)
-      (hL : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2 L),
+      (hL : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L),
       f.hom ≫ X.hom = X.hom ∧ (∀ x : X.left, f.hom x = x) ∧
       @AreSiblingsPerfect X.left X.left hX hX _ _ F
         (perfectPullbackDerivedTensor f.hom L (isPerfect_single_of_isInvertible hX L hL))
@@ -169,17 +169,20 @@ theorem exists_twist_of_fullyFaithful_of_essSurj
     exact AlgebraicGeometry.ext_of_apply_eq X.hom Set.univ isClosed_univ.isLocallyClosed dense_univ
       (fun x _ _ => by rw [hpts x]; rfl) (by rw [hf, Category.id_comp])
   have hLi := hL
-  let L' : X.left.Modules := Stacks.SheafOfModules.dualSheaf X.left.presheaf X.left.ringCatSheaf.2 L
-  have hL' : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2 L' :=
-    Stacks.SheafOfModules.Invertible.isInvertible_dualSheaf X.left.presheaf X.left.ringCatSheaf.2 L
+  let L' : X.left.Modules :=
+    Stacks.SheafOfModules.dualSheaf X.left.presheaf X.left.ringCatSheaf.property L
+  have hL' : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L' :=
+    Stacks.SheafOfModules.Invertible.isInvertible_dualSheaf X.left.presheaf
+      X.left.ringCatSheaf.property L
   have hev :=
-    Stacks.SheafOfModules.Invertible.isIso_evaluation X.left.presheaf X.left.ringCatSheaf.2 L
+    Stacks.SheafOfModules.Invertible.isIso_evaluation X.left.presheaf X.left.ringCatSheaf.property L
   refine ⟨(DerivedCategory.singleFunctor X.left.Modules 0).obj L,
     (DerivedCategory.singleFunctor X.left.Modules 0).obj L',
     isPerfect_single_of_isInvertible hX L hL, isPerfect_single_of_isInvertible hX L' hL',
     ⟨(singleDerivedTensorIso X.left L (isFlat_of_isInvertible L hL)).app L' ≪≫
       (DerivedCategory.singleFunctor X.left.Modules 0).mapIso
-        (@asIso _ _ _ _ (Stacks.SheafOfModules.evaluation X.left.presheaf X.left.ringCatSheaf.2 L)
+        (@asIso _ _ _ _
+            (Stacks.SheafOfModules.evaluation X.left.presheaf X.left.ringCatSheaf.property L)
           hev)⟩,
     fun E => ?_⟩
   obtain ⟨e⟩ := nonempty_iso_obj_of_areSiblingsPerfect H _ hsib E

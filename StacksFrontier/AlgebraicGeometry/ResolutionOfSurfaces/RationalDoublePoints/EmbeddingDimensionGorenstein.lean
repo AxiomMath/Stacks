@@ -159,7 +159,7 @@ private def dualCurveTwistNegOneIso (A : Type u) [CommRing A] [IsLocalRing A] :
       (Stacks.SheafOfModules.dualSheaf (exceptionalCurve A).presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (exceptionalCurve A))
         (curveTwistSheaf A (-1))) :=
-    Stacks.SheafOfModules.Invertible.isInvertible_dualSheaf _ _ _
+    Stacks.SheafOfModules.Invertible.isInvertible_dualSheaf (exceptionalCurve A).presheaf _ _
   haveI := Stacks.SheafOfModules.Invertible.isIso_evaluation (exceptionalCurve A).presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (exceptionalCurve A))
     (curveTwistSheaf A (-1))

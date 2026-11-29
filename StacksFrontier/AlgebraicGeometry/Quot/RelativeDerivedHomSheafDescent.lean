@@ -60,11 +60,16 @@ registered.
 * [Stacks Project, Tag 0DL9](https://stacks.math.columbia.edu/tag/0DL9)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Simplicial
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 universe u w
 
@@ -237,13 +242,13 @@ variable {X Y Z : AlgebraicSpaces B S hS}
 /-- An isomorphism of algebraic spaces is an fppf covering on its own. -/
 theorem fppfCoveringMorphisms_of_isIso (e : X ⟶ Y) [IsIso e] : fppfCoveringMorphisms B S hS e := by
   have : IsIso e.hom := (inferInstance : IsIso ((ObjectProperty.ι _).map e))
-  exact isFppfCovering_of_isIso.{u, 0} B S hS Y.1 X.1 e.hom Y.2
+  exact isFppfCovering_of_isIso.{u, 0} B S hS Y.obj X.obj e.hom Y.property
 
 /-- A composite of fppf covering morphisms is an fppf covering morphism. -/
 theorem fppfCoveringMorphisms_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : fppfCoveringMorphisms B S hS f)
     (hg : fppfCoveringMorphisms B S hS g) : fppfCoveringMorphisms B S hS (f ≫ g) := by
-  have h := isFppfCovering_comp B S hS (X := Z.1) Unit (fun _ => Unit) (fun _ => Y.1)
-    (fun _ _ => X.1) (fun _ => g.hom) (fun _ _ => f.hom) hg (fun _ => hf)
+  have h := isFppfCovering_comp B S hS (X := Z.obj) Unit (fun _ => Unit) (fun _ => Y.obj)
+    (fun _ _ => X.obj) (fun _ => g.hom) (fun _ _ => f.hom) hg (fun _ => hf)
   exact IsFppfCovering.reindex B S hS h (σ := fun _ : Unit => (⟨(), ()⟩ : Σ _ : Unit, Unit))
     fun ⟨(), ()⟩ => ⟨(), rfl⟩
 
@@ -495,12 +500,12 @@ pseudo-coherent, and the negative extensions of the pullback of `K` by that of `
 every base change. -/
 structure DescentHypotheses (f : X ⟶ Y) (K E : derivedModules B S hS X) (T : Over Y) : Prop where
   /-- The pullback of `K` to `X_T` is a pseudo-coherent complex. -/
-  pseudoCoherent_left : (smallEtaleRingedSite B S hS (overBaseChange f T).1
-    (overBaseChange f T).2).IsPseudoCoherent
+  pseudoCoherent_left : (smallEtaleRingedSite B S hS (overBaseChange f T).obj
+    (overBaseChange f T).property).IsPseudoCoherent
       (((smallEtaleDerivedPullbackData B S hS).pull (overProjection f T)).obj K)
   /-- The pullback of `E` to `X_T` is a pseudo-coherent complex. -/
-  pseudoCoherent_right : (smallEtaleRingedSite B S hS (overBaseChange f T).1
-    (overBaseChange f T).2).IsPseudoCoherent
+  pseudoCoherent_right : (smallEtaleRingedSite B S hS (overBaseChange f T).obj
+    (overBaseChange f T).property).IsPseudoCoherent
       (((smallEtaleDerivedPullbackData B S hS).pull (overProjection f T)).obj E)
   /-- For every `V` over `Y` and every `i < 0`, there is at most one morphism from the pullback of
   `K` to `X_V` to the shift by `i` of the pullback of `E` to `X_V`. -/
@@ -870,33 +875,33 @@ abbrev restrictTestMap (T : SchemesOver Y) {Z Z' : BigFppfOver B S hS} {h : Z �
 
 /-- The structure morphism of the test scheme of a restricted section. -/
 theorem pointTestScheme_hom_map {T T' : BigFppfOver B S hS} (g : T' ⟶ T)
-    (y : Y.1.obj (Opposite.op T)) :
+    (y : Y.obj.obj (Opposite.op T)) :
     (schemeSpaceFunctor B S hS).map g ≫ (pointTestScheme T y).hom =
-      (pointTestScheme T' (Y.1.map g.op y)).hom :=
+      (pointTestScheme T' (Y.obj.map g.op y)).hom :=
   CostructuredArrow.w (pointTestHom g rfl)
 
 /-- The test schemes of two equal sections have the same structure morphism. -/
-theorem pointTestScheme_hom_eq {Z : BigFppfOver B S hS} {y₁ y₂ : Y.1.obj (Opposite.op Z)}
+theorem pointTestScheme_hom_eq {Z : BigFppfOver B S hS} {y₁ y₂ : Y.obj.obj (Opposite.op Z)}
     (e : y₁ = y₂) : (pointTestScheme Z y₁).hom = (pointTestScheme Z y₂).hom := by
   rw [e]
 
 /-- The restriction of the test scheme of a section along `h` has the structure morphism of the
 test scheme of the restricted section, as an identity of the underlying scheme. -/
 theorem map_id_comp_pointTestScheme_hom {T Z : BigFppfOver B S hS} (h : Z ⟶ T)
-    (y : Y.1.obj (Opposite.op T)) {a : Y.1.obj (Opposite.op Z)} (ha : Y.1.map h.op y = a) :
+    (y : Y.obj.obj (Opposite.op T)) {a : Y.obj.obj (Opposite.op Z)} (ha : Y.obj.map h.op y = a) :
     (schemeSpaceFunctor B S hS).map (𝟙 Z) ≫ (pointTestScheme Z a).hom =
       (restrictTest (pointTestScheme T y) h).hom := by
   subst ha
-  refine (congrArg (· ≫ (pointTestScheme Z (Y.1.map h.op y)).hom)
+  refine (congrArg (· ≫ (pointTestScheme Z (Y.obj.map h.op y)).hom)
     (CategoryTheory.Functor.map_id _ _)).trans ((Category.id_comp _).trans ?_)
   exact (pointTestScheme_hom_map h y).symm
 
 /-- The test scheme of a restricted section has the structure morphism of the restriction of the
 test scheme of the section, as an identity of the underlying scheme. -/
 theorem map_id_comp_restrictTest_hom {T Z : BigFppfOver B S hS} (h : Z ⟶ T)
-    (y : Y.1.obj (Opposite.op T)) :
+    (y : Y.obj.obj (Opposite.op T)) :
     (schemeSpaceFunctor B S hS).map (𝟙 Z) ≫ (restrictTest (pointTestScheme T y) h).hom =
-      (pointTestScheme Z (Y.1.map h.op y)).hom := by
+      (pointTestScheme Z (Y.obj.map h.op y)).hom := by
   refine (congrArg (· ≫ (restrictTest (pointTestScheme T y) h).hom)
     (CategoryTheory.Functor.map_id _ _)).trans ((Category.id_comp _).trans ?_)
   exact pointTestScheme_hom_map h y
@@ -913,7 +918,7 @@ private theorem map_op_map_op_of_comp_eq {C : Type*} [Category* C] (F : Cᵒᵖ 
 
 /-- Restrictions of elements over the test schemes of two equal sections agree when the elements
 are heterogeneously equal and the restriction morphisms have the same underlying morphism. -/
-theorem map_eq_map_of_heq {Z : BigFppfOver B S hS} {y₁ y₂ : Y.1.obj (Opposite.op Z)}
+theorem map_eq_map_of_heq {Z : BigFppfOver B S hS} {y₁ y₂ : Y.obj.obj (Opposite.op Z)}
     (e : y₁ = y₂) {b₁ : R.obj (Opposite.op (pointTestScheme Z y₁))}
     {b₂ : R.obj (Opposite.op (pointTestScheme Z y₂))} (hb : HEq b₁ b₂) {U : SchemesOver Y}
     (μ₁ : U ⟶ pointTestScheme Z y₁) (μ₂ : U ⟶ pointTestScheme Z y₂) (hμ : μ₁.left = μ₂.left) :
@@ -924,12 +929,12 @@ theorem map_eq_map_of_heq {Z : BigFppfOver B S hS} {y₁ y₂ : Y.1.obj (Opposit
 
 /-- Two elements of the total presheaf agree when their sections agree and one element is the
 restriction of the other along the identity of the underlying scheme. -/
-theorem totalPresheaf_mk_eq_of_map {Z : BigFppfOver B S hS} {y₁ y₂ : Y.1.obj (Opposite.op Z)}
+theorem totalPresheaf_mk_eq_of_map {Z : BigFppfOver B S hS} {y₁ y₂ : Y.obj.obj (Opposite.op Z)}
     (e : y₁ = y₂) (b₁ : R.obj (Opposite.op (pointTestScheme Z y₁)))
     (b₂ : R.obj (Opposite.op (pointTestScheme Z y₂)))
     (μ : pointTestScheme Z y₁ ⟶ pointTestScheme Z y₂)
     (hμ : μ.left = 𝟙 Z) (h : R.map μ.op b₂ = b₁) :
-    (⟨y₁, b₁⟩ : Σ y : Y.1.obj (Opposite.op Z), R.obj (Opposite.op (pointTestScheme Z y))) =
+    (⟨y₁, b₁⟩ : Σ y : Y.obj.obj (Opposite.op Z), R.obj (Opposite.op (pointTestScheme Z y))) =
       ⟨y₂, b₂⟩ := by
   subst e
   have hμ' : μ = 𝟙 _ := CostructuredArrow.hom_ext _ _ hμ
@@ -954,15 +959,15 @@ theorem isFppfSheafOver_of_amalgamation
   unfold IsFppfSheafOver
   rw [isSheaf_iff_isSheaf_of_type]
   intro T₀ 𝒮 h𝒮 xf hx
-  have hY : Presieve.IsSheaf (BigFppfOver.topology B S hS) Y.1 :=
-    (isSheaf_iff_isSheaf_of_type _ _).1 Y.2.isSheaf
+  have hY : Presieve.IsSheaf (BigFppfOver.topology B S hS) Y.obj :=
+    (isSheaf_iff_isSheaf_of_type _ _).1 Y.property.isSheaf
   have hxs := hx.to_sieveCompatible
   -- the sections of `Y`
-  let xY : Presieve.FamilyOfElements Y.1 𝒮.arrows := fun _ h hh => (xf h hh).1
+  let xY : Presieve.FamilyOfElements Y.obj 𝒮.arrows := fun _ h hh => (xf h hh).1
   have hxY : xY.Compatible := fun _ _ _ g₁ g₂ f₁ f₂ h₁ h₂ w =>
     congrArg Sigma.fst (hx g₁ g₂ h₁ h₂ w)
   obtain ⟨y, hy, -⟩ := hY 𝒮 h𝒮 xY hxY
-  have hy' : ∀ ⦃Z⦄ (h : Z ⟶ T₀) (hh : 𝒮.arrows h), Y.1.map h.op y = (xf h hh).1 := hy
+  have hy' : ∀ ⦃Z⦄ (h : Z ⟶ T₀) (hh : 𝒮.arrows h), Y.obj.map h.op y = (xf h hh).1 := hy
   let T := pointTestScheme T₀ y
   -- the identification of the restrictions of `T` with the test schemes of the sections
   have hε : ∀ ⦃Z⦄ (h : Z ⟶ T₀) (hh : 𝒮.arrows h),
@@ -975,8 +980,8 @@ theorem isFppfSheafOver_of_amalgamation
     fun Z h hh => R.map (ε h hh).op (xf h hh).2
   have hν : ∀ ⦃Z⦄ (h : Z ⟶ T₀),
       (schemeSpaceFunctor B S hS).map (𝟙 Z) ≫ (restrictTest T h).hom =
-        (pointTestScheme Z (Y.1.map h.op y)).hom := fun _ h => map_id_comp_restrictTest_hom h y
-  let ν : ∀ ⦃Z⦄ (h : Z ⟶ T₀), pointTestScheme Z (Y.1.map h.op y) ⟶ restrictTest T h :=
+        (pointTestScheme Z (Y.obj.map h.op y)).hom := fun _ h => map_id_comp_restrictTest_hom h y
+  let ν : ∀ ⦃Z⦄ (h : Z ⟶ T₀), pointTestScheme Z (Y.obj.map h.op y) ⟶ restrictTest T h :=
     fun Z h => CostructuredArrow.homMk (𝟙 Z) (hν h)
   -- the second components of the family
   have hx₂ : ∀ ⦃Z Z'⦄ (h : Z ⟶ T₀) (hh : 𝒮.arrows h) (m : Z' ⟶ Z),
@@ -984,7 +989,7 @@ theorem isFppfSheafOver_of_amalgamation
         (R.map (pointTestHom m rfl).op (xf h hh).2) := fun Z Z' h hh m =>
     (Sigma.mk.inj_iff.1 ((hxs h m hh).trans (totalPresheaf_map_apply R m.op (xf h hh)))).2
   have hx₁ : ∀ ⦃Z Z'⦄ (h : Z ⟶ T₀) (hh : 𝒮.arrows h) (m : Z' ⟶ Z),
-      (xf (m ≫ h) (𝒮.downward_closed hh m)).1 = Y.1.map m.op (xf h hh).1 := fun Z Z' h hh m =>
+      (xf (m ≫ h) (𝒮.downward_closed hh m)).1 = Y.obj.map m.op (xf h hh).1 := fun Z Z' h hh m =>
     (Sigma.mk.inj_iff.1 ((hxs h m hh).trans (totalPresheaf_map_apply R m.op (xf h hh)))).1
   have hr : ∀ ⦃Z Z' : BigFppfOver B S hS⦄ (h : Z ⟶ T.left) (h' : Z' ⟶ T.left)
       (hh : 𝒮.arrows h) (hh' : 𝒮.arrows h') (m : Z' ⟶ Z) (e : m ≫ h = h'),
@@ -993,7 +998,7 @@ theorem isFppfSheafOver_of_amalgamation
     subst e
     change R.map _ (R.map _ _) = R.map _ _
     rw [← Functor.map_comp_apply, ← op_comp]
-    have hμ : ∀ (μ : restrictTest T (m ≫ h) ⟶ pointTestScheme Z' (Y.1.map m.op (xf h hh).1)),
+    have hμ : ∀ (μ : restrictTest T (m ≫ h) ⟶ pointTestScheme Z' (Y.obj.map m.op (xf h hh).1)),
         μ.left = 𝟙 Z' → R.map (restrictTestMap T m rfl ≫ ε h hh).op (xf h hh).2 =
           R.map μ.op (R.map (pointTestHom m rfl).op (xf h hh).2) := fun μ hμ => by
       have e : restrictTestMap T m rfl ≫ ε h hh = μ ≫ pointTestHom m rfl :=
@@ -1003,10 +1008,10 @@ theorem isFppfSheafOver_of_amalgamation
           exact (Category.comp_id m).trans (Category.id_comp m).symm)
       rw [e, op_comp, Functor.map_comp_apply]
     have hw : (schemeSpaceFunctor B S hS).map (𝟙 Z') ≫
-        (pointTestScheme Z' (Y.1.map m.op (xf h hh).1)).hom = (restrictTest T (m ≫ h)).hom :=
+        (pointTestScheme Z' (Y.obj.map m.op (xf h hh).1)).hom = (restrictTest T (m ≫ h)).hom :=
       map_id_comp_pointTestScheme_hom (m ≫ h) y
-        ((Functor.map_comp_apply Y.1 h.op m.op y).trans
-          (congrArg (Y.1.map m.op) (hy' h hh)))
+        ((Functor.map_comp_apply Y.obj h.op m.op y).trans
+          (congrArg (Y.obj.map m.op) (hy' h hh)))
     rw [hμ (CostructuredArrow.homMk (𝟙 Z') hw) rfl]
     exact (map_eq_map_of_heq R (hx₁ h hh m).symm (hx₂ h hh m).symm _ _ rfl)
   obtain ⟨g, hg, hgu⟩ := H T 𝒮 h𝒮 r hr
@@ -1031,7 +1036,7 @@ theorem isFppfSheafOver_of_amalgamation
       have hz' := (totalPresheaf_map_apply R h.op ⟨y', g'⟩).symm.trans (hz h hh)
       have h₂ := (Sigma.mk.inj_iff.1 hz').2
       have hν' : (schemeSpaceFunctor B S hS).map (𝟙 Z) ≫
-          (pointTestScheme Z (Y.1.map h.op y')).hom = (restrictTest T h).hom :=
+          (pointTestScheme Z (Y.obj.map h.op y')).hom = (restrictTest T h).hom :=
         map_id_comp_pointTestScheme_hom h y' rfl
       have h₃ := map_eq_map_of_heq R (Sigma.mk.inj_iff.1 hz').1 h₂
         (CostructuredArrow.homMk (𝟙 Z) hν') (ε h hh) rfl
@@ -1256,7 +1261,7 @@ theorem relativeDerivedHomIsSheafOfDescent_of_disjointUnion
         (overProjection f ((schemesOverToOver Y).obj W)).hom :=
       (Functor.relativelyRepresentable.isStableUnderBaseChange yoneda).of_isPullback
         (AlgebraicSpaces.isPullback_hom B S hS hsq).flip
-        (relativelyRepresentable_of_isAlgebraicSpace B S hS Y.2 W.hom.hom)
+        (relativelyRepresentable_of_isAlgebraicSpace B S hS Y.property W.hom.hom)
     exact ⟨isPseudoCoherent_smallEtaleDerivedModulePullback_of_representable B S hS _ hrep K hK,
       isPseudoCoherent_smallEtaleDerivedModulePullback_of_representable B S hS _ hrep E hE, hneg⟩
   have hfppf : ∀ {U W : BigFppfOver B S hS} (q : U ⟶ W),

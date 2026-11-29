@@ -241,11 +241,11 @@ an `isoFiberToUnder`-image and the whole computation reduces to the arrow-level 
 definitional unfoldings of `squareLiftClassesEquiv`'s constituent `Equiv`s on a `Quotient.mk`. -/
 theorem exists_isStronglyCartesian_squareLiftClassesEquiv_apply
     (hE : (fiberSquareComparison q c α β γ δ hc).IsEquivalence) (y : q.Fiber V)
-    (b₀ : (Under.post q).Fiber (Under.mk (eqToHom y.2 ≫ γ))) :
-    ∃ (b₁ : (Under.post q).Fiber (Under.mk (eqToHom ((c.pullbackFunctor α).obj y).2 ≫ β)))
-      (ρ : b₁.1.right ⟶ b₀.1.right),
+    (b₀ : (Under.post q).Fiber (Under.mk (eqToHom y.property ≫ γ))) :
+    ∃ (b₁ : (Under.post q).Fiber (Under.mk (eqToHom ((c.pullbackFunctor α).obj y).property ≫ β)))
+      (ρ : b₁.val.right ⟶ b₀.val.right),
       squareLiftClassesEquiv q c α β γ δ hc hq hE y (Quotient.mk _ b₀) = Quotient.mk _ b₁ ∧
-      q.IsStronglyCartesian δ ρ ∧ b₁.1.hom ≫ ρ = c.map α y ≫ b₀.1.hom := by
+      q.IsStronglyCartesian δ ρ ∧ b₁.val.hom ≫ ρ = c.map α y ≫ b₀.val.hom := by
   obtain ⟨t₀, ht₀⟩ := isoFiberToUnder_surjective q hq c γ y b₀
   subst ht₀
   set t₁ := (squareLiftEquivalence q c α β γ δ hc hE y).functor.obj t₀ with ht₁def
@@ -294,7 +294,8 @@ theorem canonicalDualNumbersConnectingArrow_mem_fiber (θ : Ω[A⁄Λ] →ₗ[A]
           baseMap baseFactorization θ y φ hφ)) =
       Under.mk (eqToHom (((Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).2 ≫
+            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
+                ⟨x, hx⟩).property ≫
         squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
           (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) := by
   have : p.IsFibered := hp.isFibered
@@ -320,7 +321,7 @@ theorem canonicalDualNumbersConnectingArrow_mem_fiber (θ : Ω[A⁄Λ] →ₗ[A]
           baseMap baseFactorization θ y φ hφ)) =
     eqToHom (((Functor.chosenPullbacks p).pullbackFunctor
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-          (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).2 ≫
+          (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property ≫
       squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
         (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)
   rw [IsHomLift.fac' p
@@ -413,33 +414,33 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
       baseMap baseFactorization θ
   obtain ⟨e⟩ := Quotient.exact ha'
   have hκlift : p.IsHomLift (𝟙 (squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ)))
-      e.hom.1.right :=
-    underPost_isHomLift_right p _ _ e.hom.2
+      e.hom.val.right :=
+    underPost_isHomLift_right p _ _ e.hom.property
   have hκSC : p.IsStronglyCartesian
-      (𝟙 (squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ))) e.hom.1.right :=
+      (𝟙 (squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ))) e.hom.val.right :=
     hp.isStronglyCartesian_homLift _ _
-  have : IsIso e.hom.1.right :=
+  have : IsIso e.hom.val.right :=
     Functor.IsStronglyCartesian.isIso_of_base_isIso p
-      (𝟙 (squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ))) e.hom.1.right
-  have hκfac : a'.1.hom ≫ e.hom.1.right =
+      (𝟙 (squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ))) e.hom.val.right
+  have hκfac : a'.val.hom ≫ e.hom.val.right =
       (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
-        baseFactorization).representative.1.hom := Under.w e.hom.1
+        baseFactorization).representative.val.hom := Under.w e.hom.val
   have := (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
     baseFactorization).cartesian
   have hΦSC : p.IsStronglyCartesian
       ((canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
         baseFactorization).sectionScheme)
-      (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
+      (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
         baseFactorization).cartesianMap) := by
     have : p.IsStronglyCartesian
         (𝟙 (squareZeroOver A B S hS toS (differentialsSiteModule Λ A B hΩ)) ≫
           (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
             baseFactorization).sectionScheme)
-        (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
+        (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
           baseFactorization).cartesianMap) := inferInstance
     simpa using this
-  have hΦfac : a'.1.hom ≫
-      (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
+  have hΦfac : a'.val.hom ≫
+      (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
         baseFactorization).cartesianMap) = 𝟙 x := by
     rw [← Category.assoc, hκfac,
       (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
@@ -450,11 +451,11 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
             (⟨ModuleCat.of A k, hk⟩ : SiteModule A B)) ≫
         (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ baseMap
           baseFactorization).sectionScheme)
-      (ψ₀ ≫ (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ
+      (ψ₀ ≫ (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ
         baseMap baseFactorization).cartesianMap)) :=
     inferInstance
-  have hψΦfac : b'.1.hom ≫
-      (ψ₀ ≫ (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ
+  have hψΦfac : b'.val.hom ≫
+      (ψ₀ ≫ (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS hΩ
         baseMap baseFactorization).cartesianMap)) = 𝟙 x := by
     rw [← Category.assoc, hψ₀fac]
     exact hΦfac
@@ -506,7 +507,7 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
   have hτSC : p.IsStronglyCartesian
       (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ)
-      (ρ ≫ (ψ₀ ≫ (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
+      (ρ ≫ (ψ₀ ≫ (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
         hΩ baseMap baseFactorization).cartesianMap))) := by
     rw [hArrowEq]
     exact inferInstance
@@ -516,14 +517,14 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
     hp.isStronglyCartesian_homLift
       (canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ) φ
-  have hcombined : b₁.1.hom ≫
-      (ρ ≫ (ψ₀ ≫ (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
+  have hcombined : b₁.val.hom ≫
+      (ρ ≫ (ψ₀ ≫ (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
         hΩ baseMap baseFactorization).cartesianMap))) =
       canonicalDualNumbersConnectingArrow Λ A k B S hS toS hA hAk p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ y φ hφ ≫ φ := by
-    set Y := ψ₀ ≫ (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
+    set Y := ψ₀ ≫ (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
       hΩ baseMap baseFactorization).cartesianMap) with hYdef
-    have step1 := (Category.assoc b₁.1.hom ρ Y).symm
+    have step1 := (Category.assoc b₁.val.hom ρ Y).symm
     have step2 := congrArg (· ≫ Y) hρfac
     have step3 := (step1.trans step2).trans (Category.assoc _ _ _)
     have step4 := congrArg ((Functor.chosenPullbacks p).map
@@ -544,7 +545,7 @@ theorem canonicalFieldBaseChangeEquiv_canonicalTangentMap (θ : Ω[A⁄Λ] →�
           hkk baseMap baseFactorization θ y φ hφ),
         canonicalDualNumbersConnectingArrow_mem_fiber Λ A k B S hS toS hA hAk p x hx hp hRS hΩ
           hkk baseMap baseFactorization θ y φ hφ⟩)
-      (ρ ≫ (ψ₀ ≫ (e.hom.1.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
+      (ρ ≫ (ψ₀ ≫ (e.hom.val.right ≫ (canonicalDeformationElement Λ A B S hS toS hA p x hx hp hRS
         hΩ baseMap baseFactorization).cartesianMap)))
       φ hτSC hφSC hcombined
   rw [← hb', hkey]

@@ -322,7 +322,7 @@ public theorem finite_adicCompletion (S : BootstrapSituation.{u, v, w}) :
     (isBaseChange_adicCompletion S.I S.M).equiv
 
 /-- The locus of the completed situation: the preimage of `T` under the map of spectra. -/
-public abbrev adicCompletionLocus (S : BootstrapSituation.{u, v, w}) :
+public noncomputable abbrev adicCompletionLocus (S : BootstrapSituation.{u, v, w}) :
     Set (PrimeSpectrum (AdicCompletion S.I S.A)) :=
   (PrimeSpectrum.comap (algebraMap S.A (AdicCompletion S.I S.A))) ⁻¹' S.T
 

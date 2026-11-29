@@ -178,7 +178,7 @@ theorem sectionWeilDivisor_apply_toIntegralClosedSubspace {n : ℤ}
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sX hX)).isNoetherianRing
     letI := (genericFractionEmbedding D.site D.base D.base_mem hX.1 hint.2.1 hint
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sX hX)).krullDimLE
-    (sectionWeilDivisor D sX hX hint L hL hn s hs).1
+    (sectionWeilDivisor D sX hX hint L hL hn s hs).val
         (Z.toIntegralClosedSubspace D.site D.base D.base_mem) =
       orderOfVanishingSection.{u, u} D.site D.base D.base_mem hX.1 hint.2.1 Z L s
         (canonicalLocalRatioFamily D.site D.base D.base_mem hX.1 hint.2.1 L

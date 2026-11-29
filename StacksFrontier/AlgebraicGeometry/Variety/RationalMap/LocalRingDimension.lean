@@ -79,7 +79,7 @@ lemma topologicalKrullDimAt_baseChange_eq
   calc
     topologicalKrullDimAt Y y = topologicalKrullDimAt (↥V) ⟨y, hyV⟩ :=
       Topology.IsOpenEmbedding.topologicalKrullDimAt_eq
-        (IsOpen.isOpenEmbedding_subtypeVal V.2) ⟨y, hyV⟩
+        (IsOpen.isOpenEmbedding_subtypeVal V.is_open') ⟨y, hyV⟩
     _ = TopologicalSpace.localKrullDim (PrimeSpectrum (Γ(X, U) ⊗[k] K)) q := by
       rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim
         (PrimeSpectrum (Γ(X, U) ⊗[k] K)) q]

@@ -176,7 +176,7 @@ public theorem exists_movingFamily_of_subvariety_fixed
         topologicalKrullDim (projectiveSpaceOfModule k V) ≤
       topologicalKrullDim ↥(C : Set (projectiveSpaceOfModule k V)) + topologicalKrullDim ↥X)
     {ι : Type*} [Finite ι] (T : ι → Set (projectiveSpaceOfModule k V))
-    (hTX : ∀ i, T i ⊆ X) (hTc : ∀ i, IsClosed {x : X | x.1 ∈ T i})
+    (hTX : ∀ i, T i ⊆ X) (hTc : ∀ i, IsClosed {x : X | x.val ∈ T i})
     (hTirr : ∀ i, IsIrreducible (T i))
     (W : Type u) [AddCommGroup W] [Module k W] [FiniteDimensional k W] [Nontrivial W]
     (hW : Module.finrank k W = 2) (zero infty : projectiveSpaceOfModule k W)

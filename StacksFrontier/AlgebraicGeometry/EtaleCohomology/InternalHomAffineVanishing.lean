@@ -274,7 +274,7 @@ private def isLimitFanSheafHomFunctor (G : SheafOfModules.{u} (structureSheaf B 
   let : PreservesLimitsOfShape (Discrete I) K :=
     preservesLimitsOfShape_of_reflects_of_preserves K
       (sheafToPresheaf (topology B T hT) AddCommGrpCat.{u + 1})
-  exact (Fan.isLimitMapConeEquiv K _ cofan.op).1
+  exact (Fan.isLimitMapConeEquiv K _ cofan.op).toFun
     (isLimitOfPreserves K (Cofan.IsColimit.op hc))
 
 /-! ### The vanishing -/

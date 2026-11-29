@@ -78,12 +78,12 @@ public theorem bigZariskiPrecoverage_eq_comap (B : AlgebraicGeometry.BigZariskiS
     exact hE.1
   · intro hR
     let E : PreZeroHypercover.{u + 1} X :=
-      ⟨R.uncurry, fun i => i.1.1, fun i => i.1.2⟩
+      ⟨R.uncurry, fun i => i.val.1, fun i => i.val.2⟩
     have hE : E.presieve₀ = R := by
       funext Y g
       refine propext ⟨?_, fun hg => .mk (⟨⟨Y, g⟩, hg⟩ : R.uncurry)⟩
       rintro ⟨i⟩
-      exact i.2
+      exact i.property
     have hZ : AlgebraicGeometry.IsZariskiCovering ⟨X, E⟩ := by
       change (E.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology _
       rw [PreZeroHypercover.presieve₀_map, hE]

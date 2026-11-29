@@ -201,7 +201,7 @@ theorem flatPullback_surjective_of_isOpenImmersion (C : ChowSituation.{u}) {X U 
     Function.Surjective (flatPullback C sU sX j hj 0 hr k) := by
   intro d
   have hd : (d : AlgebraicCycle U ℤ) ∈ cyclesOfDimension C sU k := by
-    simpa using d.2
+    simpa using d.property
   obtain ⟨c, hc⟩ := cycleGroupRestrict_surjective C sX sU j hj k ⟨(d : AlgebraicCycle U ℤ), hd⟩
   refine ⟨c, Subtype.ext ?_⟩
   rw [← cycleGroupRestrict_eq_flatPullback C sX sU j hj hr k c]

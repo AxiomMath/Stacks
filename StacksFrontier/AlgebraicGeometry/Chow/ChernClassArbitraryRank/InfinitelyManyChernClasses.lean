@@ -43,6 +43,10 @@ of the projective bundle formula, Stacks 02TX, is injective and `[Spec k] ≠ 0`
 * [Stacks Project, Tag 02UI](https://stacks.math.columbia.edu/tag/02UI)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -203,8 +207,7 @@ theorem exists_capPow_bundleTwistCap_ne_zero (s : C.S) :
   obtain ⟨pt, hpt⟩ : ∃ pt : chowGroup C (𝟙 C.S) 0, pt ≠ 0 := by
     refine ⟨(chowGroupBaseEquivInt C hδ s).symm 1, fun h ↦ ?_⟩
     have h' := congrArg (chowGroupBaseEquivInt C hδ s) h
-    rw [AddEquiv.apply_symm_apply, map_zero] at h'
-    exact one_ne_zero h'
+    exact one_ne_zero ((AddEquiv.apply_symm_apply _ _).symm.trans (h'.trans (map_zero _)))
   have hdeg : (0 : ℤ) = -((n + 1 : ℕ) : ℤ) + (((Fin.last (n + 1) : Fin (n + 2)) : ℕ) : ℤ) := by
     rw [Fin.val_last]
     ring
@@ -229,7 +232,7 @@ theorem exists_capPow_bundleTwistCap_ne_zero (s : C.S) :
           (β (Fin.last (n + 1))) :=
     Finset.sum_eq_single _ (fun j _ hj ↦ (congrArg _ (hβj j hj)).trans (map_zero _))
       (fun h ↦ absurd (Finset.mem_univ _) h)
-  rw [projectiveBundleFormulaMap_apply, hsum] at hne
+  simp only [projectiveBundleFormulaMap_apply, hsum] at hne
   let := flat_bundleProj_ofRank F (n + 2)
   let := locallyOfFiniteType_bundleProj_ofRank F (n + 2)
   have hterm : projectiveBundleFormulaTerm F (n + 2) C (𝟙 C.S) (-((n + 1 : ℕ) : ℤ))
@@ -243,7 +246,7 @@ theorem exists_capPow_bundleTwistCap_ne_zero (s : C.S) :
           (-((n + 1 : ℕ) : ℤ) + (((Fin.last (n + 1) : Fin (n + 2)) : ℕ) : ℤ))
           (β (Fin.last (n + 1)))) :=
     rfl
-  rw [hterm] at hne
+  simp only [hterm] at hne
   refine ⟨-((n + 1 : ℕ) : ℤ) + (((Fin.last (n + 1) : Fin (n + 2)) : ℕ) : ℤ) +
     ((n + 2 - 1 : ℕ) : ℤ),
     bundlePullback C (𝟙 C.S) (bundleProj F ≫ 𝟙 C.S) (bundleProj F) rfl (n + 2 - 1)
@@ -283,7 +286,7 @@ instance isFiniteLocallyFreeOfRank_baseFree (n : ℕ) :
 /-- The free module `𝒪^{n+2}` is finite locally free. -/
 instance isFiniteLocallyFree_baseFree (n : ℕ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (baseFree C n) :=
-  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ (n + 2)
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ (n + 2)
 
 /-- The twisting module `𝒪(1)` on `𝐏(𝒪^{n+2})` is finite locally free of rank `1`. -/
 instance isFiniteLocallyFreeOfRank_bundleTwist_baseFree (n : ℕ) :

@@ -289,7 +289,7 @@ private lemma perfectClosure_of_ratFunc_not_surjective {field : Type*} [Field fi
 /-- The field of rational functions over a countable field is countable. -/
 private lemma countable_ratFunc {field : Type*} [Field field] [Countable field] :
     Countable (RatFunc field) := by
-  have : Countable (Polynomial field) := Polynomial.toFinsupp_injective.countable
+  have : Countable (Polynomial field) := AddMonoidAlgebra.coeff_injective.countable
   have hsurjective : Function.Surjective
       (fun pair : Polynomial field × Polynomial field =>
         (algebraMap (Polynomial field) (RatFunc field)) pair.1 /

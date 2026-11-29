@@ -209,8 +209,8 @@ theorem exists_supportedSectionsImmRestrictIso
       e.hom ≫ supportedSectionsSheafι (⇑f.hom.base ⁻¹' Z) ((immRestrict f).obj M) =
         (immRestrict f).map (supportedSectionsSheafι Z M) := by
   refine exists_iso_of_injective_same_range _ _ (fun V => ?_) (fun V => ?_) (fun V => ?_)
-  · exact (supportedSectionsSheaf Z M).2.2.1 (op ((immOpensFunctor f).obj (unop V)))
-  · exact (supportedSectionsSheaf (⇑f.hom.base ⁻¹' Z) ((immRestrict f).obj M)).2.2.1 V
+  · exact (supportedSectionsSheaf Z M).2.property.1 (op ((immOpensFunctor f).obj (unop V)))
+  · exact (supportedSectionsSheaf (⇑f.hom.base ⁻¹' Z) ((immRestrict f).obj M)).2.property.1 V
   · ext s
     refine Iff.trans (mem_supportedSectionsSheafι_range_iff Z M
       (op ((immOpensFunctor f).obj (unop V))) s) ?_

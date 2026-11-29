@@ -93,7 +93,7 @@ public theorem algebraMap_fibreProduct_eq :
 
 /-- A point of the fibre product has `φ` of its first coordinate equal to `f` of its second. -/
 public theorem fibreProduct_prop (z : AlgHom.pullback φ f) :
-    φ ((z : A × C')).1 = f ((z : A × C')).2 := z.2
+    φ ((z : A × C')).1 = f ((z : A × C')).2 := z.property
 
 /-- `A ×_C C' → A` is surjective when `f` is. -/
 public theorem surjective_fibreProduct_algebraMap (hf : Function.Surjective f) :
@@ -154,7 +154,7 @@ variable (hf : Function.Surjective f) (hsq : RingHom.ker (f : C' →+* C) ^ 2 = 
 kernel of `f`. -/
 public def fibreProductKerSnd (z : RingHom.ker (algebraMap (AlgHom.pullback φ f) A)) :
     RingHom.ker (f : C' →+* C) :=
-  ⟨((z.1 : A × C')).2, ((mem_ker_fibreProduct_iff φ f z.1).1 z.2).2⟩
+  ⟨((z.val : A × C')).2, ((mem_ker_fibreProduct_iff φ f z.val).1 z.property).2⟩
 
 include hf hsq hrC' hrφ he in
 /-- **The kernel of the fibre product is the residue field.** The second projection carries the
@@ -187,14 +187,14 @@ public def fibreProductKerEquiv :
   · -- injectivity
     intro z w hzw
     refine Subtype.ext (Subtype.ext (Prod.ext ?_ ?_))
-    · rw [((mem_ker_fibreProduct_iff φ f z.1).1 z.2).1,
-        ((mem_ker_fibreProduct_iff φ f w.1).1 w.2).1]
+    · rw [((mem_ker_fibreProduct_iff φ f z.val).1 z.property).1,
+        ((mem_ker_fibreProduct_iff φ f w.val).1 w.property).1]
     · exact congrArg Subtype.val (e.injective hzw)
   · -- surjectivity
     intro t
     obtain ⟨i, rfl⟩ := e.surjective t
     have hmem : ((0 : A), (i : C')) ∈ AlgHom.pullback φ f := by
-      simpa [AlgHom.pullback, AlgHom.mem_equalizer] using (RingHom.mem_ker.1 i.2).symm
+      simpa [AlgHom.pullback, AlgHom.mem_equalizer] using (RingHom.mem_ker.1 i.property).symm
     exact ⟨⟨⟨(0, (i : C')), hmem⟩, RingHom.mem_ker.2 rfl⟩, congrArg e (Subtype.ext rfl)⟩
 
 end Kernel

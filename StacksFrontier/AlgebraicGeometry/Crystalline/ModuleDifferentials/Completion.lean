@@ -490,7 +490,7 @@ public structure DifferentialsCompletionComparison
     fromCompletionAt e
         (Submodule.Quotient.mk
           (dividedPowerDifferential (A := A)
-            (DividedPowers.completedDividedPowers J delta p hp).1 b)) =
+            (DividedPowers.completedDividedPowers J delta p hp).val b)) =
       dividedPowerDifferential (A := A)
         (DividedPowers.quotientDividedPowers J delta p (quotientSystem.cutoff + e)
           (quotientSystem.level _ (Nat.le_add_right quotientSystem.cutoff e)).1
@@ -515,7 +515,7 @@ public structure DifferentialsCompletionComparison
           (DividedPowers.pAdicIdeal
             (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
           (dividedPowerDifferentials (A := A)
-            (DividedPowers.completedDividedPowers J delta p hp).1)
+            (DividedPowers.completedDividedPowers J delta p hp).val)
           (Nat.add_le_add_left h quotientSystem.cutoff) omega)
   /-- The middle inverse limit is canonically the limit of the quotient-differentials system. -/
   fromOriginalLimit :
@@ -540,7 +540,7 @@ public structure DifferentialsCompletionComparison
         (DividedPowers.pAdicIdeal
           (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
         (dividedPowerDifferentials (A := A)
-          (DividedPowers.completedDividedPowers J delta p hp).1) ≃+
+          (DividedPowers.completedDividedPowers J delta p hp).val) ≃+
       ((limit (QuotientDifferentialsSystem.functor (A := A) J delta p quotientSystem) :
         AddCommGrpCat) : Type v)
   /-- The preceding equivalence commutes with every limit projection. -/
@@ -549,7 +549,7 @@ public structure DifferentialsCompletionComparison
         (DividedPowers.pAdicIdeal
           (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
         (dividedPowerDifferentials (A := A)
-          (DividedPowers.completedDividedPowers J delta p hp).1)) :
+          (DividedPowers.completedDividedPowers J delta p hp).val)) :
     limit.π (QuotientDifferentialsSystem.functor (A := A) J delta p quotientSystem)
         (Opposite.op e)
         (fromCompletionLimit omega) =
@@ -558,7 +558,7 @@ public structure DifferentialsCompletionComparison
           (DividedPowers.pAdicIdeal
             (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
           (dividedPowerDifferentials (A := A)
-            (DividedPowers.completedDividedPowers J delta p hp).1)
+            (DividedPowers.completedDividedPowers J delta p hp).val)
           (quotientSystem.cutoff + e) omega)
 
 /-- **The comparison of [Stacks, Lemma 60.20.1, Tag 07KK], with the `ℤ_(p)`-algebra structure
@@ -743,7 +743,7 @@ public theorem exists_dividedPowerDifferentialsCompletionEquiv
             (DividedPowers.pAdicIdeal
               (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
             (dividedPowerDifferentials (A := A)
-              (DividedPowers.completedDividedPowers J delta p hp).1)),
+              (DividedPowers.completedDividedPowers J delta p hp).val)),
       (∀ (e e' : ℕ) (h : e ≤ e') (b : B),
           transition e e' h
               (dividedPowerDifferential (A := A)
@@ -772,7 +772,7 @@ public theorem exists_dividedPowerDifferentialsCompletionEquiv
           fromCompletion e
               (Submodule.Quotient.mk
                 (dividedPowerDifferential (A := A)
-                  (DividedPowers.completedDividedPowers J delta p hp).1 b)) =
+                  (DividedPowers.completedDividedPowers J delta p hp).val b)) =
             dividedPowerDifferential (A := A)
               (DividedPowers.quotientDividedPowers J delta p (N + e)
                 (level _ (Nat.le_add_right N e)).1 (level _ (Nat.le_add_right N e)).2)
@@ -790,7 +790,7 @@ public theorem exists_dividedPowerDifferentialsCompletionEquiv
                 (DividedPowers.pAdicIdeal
                   (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
                 (dividedPowerDifferentials (A := A)
-                  (DividedPowers.completedDividedPowers J delta p hp).1)
+                  (DividedPowers.completedDividedPowers J delta p hp).val)
                 (Nat.add_le_add_left h N) omega)) ∧
       (∀ (e : ℕ) (omega : AdicCompletion (DividedPowers.pAdicIdeal (A := B) p)
             (dividedPowerDifferentials (A := A) delta)),
@@ -799,7 +799,7 @@ public theorem exists_dividedPowerDifferentialsCompletionEquiv
                 (DividedPowers.pAdicIdeal
                   (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p)
                 (dividedPowerDifferentials (A := A)
-                  (DividedPowers.completedDividedPowers J delta p hp).1)
+                  (DividedPowers.completedDividedPowers J delta p hp).val)
                 (N + e) (limitEquiv omega)) =
             fromOriginal e
               (AdicCompletion.eval (DividedPowers.pAdicIdeal (A := B) p)

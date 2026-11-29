@@ -57,10 +57,6 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace StacksDraft.Perfect
 
--- Several proofs below rewrite through `let`-bound complexes and augmentations; unification has
--- to unfold those definitions, so reducible-transparency `isDefEq` is disabled in this file.
-set_option backward.isDefEq.respectTransparency false
-
 /-- If a cochain complex `P` is exact in degree `i + 1`, then
 `0 → Z^i(P) → P^i → Z^{i+1}(P) → 0` is a short exact sequence. -/
 private theorem shortExact_cycles_of_exactAt

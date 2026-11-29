@@ -100,10 +100,10 @@ theorem nonempty_genericPointStalkModuleOf_iso_unit {X : Scheme.{u}} (M : X.Modu
     (hM : Scheme.Modules.IsFiniteLocallyFreeOfRank M 1) (η : genericPoints X) :
     Nonempty (genericPointStalkModuleOf X M η ≅
       genericPointStalkModuleOf X (SheafOfModules.unit X.ringCatSheaf) η) :=
-  ⟨(Scheme.Modules.pushforward (X.fromSpecStalk η.1)).mapIso
-    ((nonempty_pullback_fromSpecStalk_iso_unit M hM η.1).some ≪≫
+  ⟨(Scheme.Modules.pushforward (X.fromSpecStalk η.val)).mapIso
+    ((nonempty_pullback_fromSpecStalk_iso_unit M hM η.val).some ≪≫
       (nonempty_pullback_fromSpecStalk_iso_unit (SheafOfModules.unit X.ringCatSheaf)
-        (Scheme.Modules.isFiniteLocallyFreeOfRank_one_unit X) η.1).some.symm)⟩
+        (Scheme.Modules.isFiniteLocallyFreeOfRank_one_unit X) η.val).some.symm)⟩
 
 end AlgebraicGeometry
 

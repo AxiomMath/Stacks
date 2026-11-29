@@ -193,7 +193,7 @@ point: the point lies in exactly one factor, whose closed point is that speciali
 private lemma existsUnique_specializes_closedPoint_pi
     {ι : Type u} [Finite ι] (R : ι → Type v) [∀ i, CommRing (R i)] [∀ i, IsLocalRing (R i)] :
     ∀ x : PrimeSpectrum (∀ i, R i),
-      ∃! c : closedPoints (PrimeSpectrum (∀ i, R i)), Specializes x c.1 := by
+      ∃! c : closedPoints (PrimeSpectrum (∀ i, R i)), Specializes x c.val := by
   classical
   intro x
   obtain ⟨i, p, hxp⟩ := PrimeSpectrum.exists_comap_evalRingHom_eq x
@@ -207,31 +207,31 @@ private lemma existsUnique_specializes_closedPoint_pi
   have hxIdeal : x.asIdeal = p.asIdeal.comap evali :=
     (congrArg PrimeSpectrum.asIdeal hxp).symm
   have hSpec : Specializes x ci := (PrimeSpectrum.le_iff_specializes x ci).mp
-    (hxIdeal.trans_le (Ideal.comap_mono (IsLocalRing.le_maximalIdeal p.2.1)))
+    (hxIdeal.trans_le (Ideal.comap_mono (IsLocalRing.le_maximalIdeal p.isPrime.ne_top')))
   refine ⟨⟨ci, hciClosed⟩, hSpec, fun d hd => ?_⟩
-  obtain ⟨j, q, hdq⟩ := PrimeSpectrum.exists_comap_evalRingHom_eq d.1
+  obtain ⟨j, q, hdq⟩ := PrimeSpectrum.exists_comap_evalRingHom_eq d.val
   let evalj : (∀ i, R i) →+* R j := Pi.evalRingHom R j
-  have hdIdeal : d.1.asIdeal = q.asIdeal.comap evalj :=
+  have hdIdeal : d.val.asIdeal = q.asIdeal.comap evalj :=
     (congrArg PrimeSpectrum.asIdeal hdq).symm
   have hqmax : q.asIdeal.IsMaximal := by
-    have hdmax : d.1.asIdeal.IsMaximal :=
-      (PrimeSpectrum.isClosed_singleton_iff_isMaximal d.1).mp d.2
+    have hdmax : d.val.asIdeal.IsMaximal :=
+      (PrimeSpectrum.isClosed_singleton_iff_isMaximal d.val).mp d.property
     have hmap := Ideal.map_eq_top_or_isMaximal_of_surjective (f := evalj)
-      (I := d.1.asIdeal) (Function.surjective_eval j) hdmax
-    have hmapq : d.1.asIdeal.map evalj = q.asIdeal := by
+      (I := d.val.asIdeal) (Function.surjective_eval j) hdmax
+    have hmapq : d.val.asIdeal.map evalj = q.asIdeal := by
       rw [hdIdeal, Ideal.map_comap_of_surjective evalj (Function.surjective_eval j)]
     rw [hmapq] at hmap
-    exact hmap.resolve_left q.2.ne_top
+    exact hmap.resolve_left q.isPrime.ne_top
   have hq : q.asIdeal = IsLocalRing.maximalIdeal (R j) := IsLocalRing.eq_maximalIdeal hqmax
   have hij : i = j := by
     by_contra hne
     have he : Pi.single j (1 : R j) ∈ x.asIdeal := by
       rw [hxIdeal]
       simp [Ideal.mem_comap, evali, Pi.evalRingHom_apply, hne]
-    have he' : Pi.single j (1 : R j) ∉ d.1.asIdeal := by
+    have he' : Pi.single j (1 : R j) ∉ d.val.asIdeal := by
       rw [hdIdeal, Ideal.mem_comap, Pi.evalRingHom_apply]
       simp [hq]
-    exact he' ((PrimeSpectrum.le_iff_specializes x d.1).mpr hd he)
+    exact he' ((PrimeSpectrum.le_iff_specializes x d.val).mpr hd he)
   subst j
   refine Subtype.ext (PrimeSpectrum.ext ?_)
   rw [hdIdeal]

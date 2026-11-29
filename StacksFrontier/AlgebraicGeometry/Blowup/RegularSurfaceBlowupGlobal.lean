@@ -104,7 +104,7 @@ public theorem isEmpty_blowUp_bot (X : Scheme.{u}) :
   refine ⟨fun x ↦ ?_⟩
   obtain ⟨U, a, z, -⟩ := exists_mem_range_blowUpAffineChart (⊥ : X.IdealSheafData) x
   refine (isEmpty_spec_blowUpAffineChartRing_of_eq_zero (⊥ : X.IdealSheafData) U a ?_).false z
-  have h2 := a.2
+  have h2 := a.property
   simp only [Scheme.IdealSheafData.ideal_bot, Pi.bot_apply, Submodule.mem_bot] at h2
   exact h2
 

@@ -66,11 +66,6 @@ The inverse system is indexed from zero, matching `StacksDraft.Ch20.Sec36.Tag0H3
 the source's `ℱ_{n+1}` and `map n : obj (n + 1) ⟶ obj n` is `ℱ_{n+2} → ℱ_{n+1}`. In
 particular `obj 0 = ℱ₁`.
 
-Cohomology of sheaves of modules on an arbitrary site carries the instances
-`Stacks.Cohomology.SiteModules.moduleSheaves{Abelian, Grothendieck, EnoughInjectives}`, which
-are stated for a universe-enlarged module category and would be preferred over the ones the
-statements below need; they are therefore removed locally at the two main theorems.
-
 ## References
 
 * [Stacks Project, Tag 0BLC](https://stacks.math.columbia.edu/tag/0BLC)
@@ -449,9 +444,6 @@ private theorem noetherian_of_finiteLength_or_finite
       (@isNoetherian_of_isNoetherianRing_of_finite A M inferInstance inferInstance
         inferInstance hNoeth hFinite)
 
-attribute [-instance] SiteModules.moduleSheavesEnoughInjectives in
-attribute [-instance] SiteModules.moduleSheavesGrothendieck in
-attribute [-instance] SiteModules.moduleSheavesAbelian in
 /-- **Stacks 0BLC.** Let `A` be a ring, `f ∈ A`, `X` a topological space and `… → ℱ₂ → ℱ₁` an
 inverse system of sheaves of `A`-modules satisfying condition (1) of Stacks 0H39. If
 `H^{p+1}(X, ℱ₁)` has finite length over `A`, or `A` is Noetherian and `H^{p+1}(X, ℱ₁)` is a
@@ -774,9 +766,6 @@ private lemma shortExact_transUp_transDown
 
 end Tower
 
-attribute [-instance] SiteModules.moduleSheavesEnoughInjectives in
-attribute [-instance] SiteModules.moduleSheavesGrothendieck in
-attribute [-instance] SiteModules.moduleSheavesAbelian in
 /-- **Stacks 0DXG.** Let `A` be a ring, `f ∈ A`, `X` a topological space and `… → ℱ₂ → ℱ₁` an
 inverse system of sheaves of `A`-modules satisfying condition (1) of Stacks 0H39. If for some
 `m` the image of `H^{p+1}(X, ℱ_m) → H^{p+1}(X, ℱ₁)` has finite length over `A`, or `A` is

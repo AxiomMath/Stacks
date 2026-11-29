@@ -66,7 +66,7 @@ abbrev MultiIndex (n d : ℕ) :=
 
 /-- The finitely supported exponent vector associated to a bounded multi-index. -/
 def multiIndexExponent (n d : ℕ) (E : MultiIndex n d) : Fin n →₀ ℕ :=
-  Finsupp.equivFunOnFinite.symm (fun i ↦ E.1 i)
+  Finsupp.equivFunOnFinite.symm (fun i ↦ E.val i)
 
 /-- Distinct bounded multi-indices have distinct exponent vectors. -/
 theorem multiIndexExponent_injective (n d : ℕ) :

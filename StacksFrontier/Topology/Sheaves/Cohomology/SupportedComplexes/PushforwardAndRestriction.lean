@@ -175,7 +175,7 @@ lemma isZero_stalk_jShriek_of_supported
     {X : TopCat.{u}} (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
     (U : Opens X) (T : Set X)
     (M : SheafOfModules.{u} (resRing U O))
-    (hM : ∀ (x : Usp U), x.1 ∉ T →
+    (hM : ∀ (x : Usp U), x.val ∉ T →
       IsZero (TopCat.Presheaf.stalk (X := Usp U) M.val.presheaf x))
     (x : X) (hx : x ∉ T) :
     IsZero (TopCat.Presheaf.stalk (X := X)
@@ -221,7 +221,7 @@ lemma isZero_jStar_obj_of_stalk_isZero
     IsZero ((jStar V O).obj M) := by
   apply isZero_sheafOfModules_of_stalk_isZero (resRing V O)
   intro x
-  exact (hM x.1 x.2).of_iso
+  exact (hM x.val x.property).of_iso
     (TopCat.Presheaf.stalkRestrictIso V M.val.presheaf x)
 
 -- NO `exactFunctorHomologyIso` / `exactFunctorDerivedHomologyIso` HERE. The two private
@@ -239,7 +239,7 @@ lemma cohomologySupportedOn_jShriek
     [HasDerivedCategory (SheafOfModules.{u} (resRing U O))]
     (F : DerivedCategory (SheafOfModules.{u} (resRing U O)))
     (hF : CohomologySupportedOn (resRing U O)
-      ((fun x : Usp U ↦ x.1) ⁻¹' T) F) :
+      ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
     CohomologySupportedOn O T ((jShriek U O).mapDerivedCategory.obj F) := by
   intro i x hx
   have hz := isZero_stalk_jShriek_of_supported O U T
@@ -789,7 +789,7 @@ private lemma cohomologySupportedOn_derivedPushforward_of_supported
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))]
     (I : CochainComplex (SheafOfModules.{u} (resRing U O)) ℤ)
     (hI : CohomologySupportedOn (resRing U O)
-      ((fun x : Usp U ↦ x.1) ⁻¹' T) (DerivedCategory.Q.obj I)) :
+      ((fun x : Usp U ↦ x.val) ⁻¹' T) (DerivedCategory.Q.obj I)) :
     CohomologySupportedOn O T (Rj.obj (DerivedCategory.Q.obj I)) := by
   let J := ((jShriek U O).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
   have hD := cohomologySupportedOn_jShriek O U T (DerivedCategory.Q.obj I) hI
@@ -947,7 +947,7 @@ theorem isIso_extensionByZeroToDerivedPushforward_app_of_supported
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))]
     (F : DerivedCategory (SheafOfModules.{u} (resRing U O)))
     (hF : CohomologySupportedOn (resRing U O)
-      ((fun x : Usp U ↦ x.1) ⁻¹' T) F) :
+      ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
     IsIso ((extensionByZeroToDerivedPushforward O U Rj αj).app F) := by
   let V : Opens X := ⟨Tᶜ, hT.isOpen_compl⟩
   -- The derived category of the complement open occurs only as a device for detecting
@@ -963,7 +963,7 @@ theorem isIso_extensionByZeroToDerivedPushforward_app_of_supported
   let := hf
   let e : F ≅ Q.obj I := (Q.objObjPreimageIso F).symm ≪≫ asIso (Q.map f)
   have hI : CohomologySupportedOn (resRing U O)
-      ((fun x : Usp U ↦ x.1) ⁻¹' T) (Q.obj I) :=
+      ((fun x : Usp U ↦ x.val) ⁻¹' T) (Q.obj I) :=
     cohomologySupportedOn_of_iso (resRing U O) _ e hF
   let β := extensionByZeroToDerivedPushforward O U Rj αj
   have hUQh := isIso_jStar_extensionByZeroToDerivedPushforward_at_isKInjective
@@ -1088,7 +1088,7 @@ theorem isIso_extensionByZeroToDerivedOpenPushforward_app_of_supported
     [HasDerivedCategory (SheafOfModules.{u} (resRing U O))]
     (F : DerivedCategory (SheafOfModules.{u} (resRing U O)))
     (hF : CohomologySupportedOn (resRing U O)
-      ((fun x : Usp U ↦ x.1) ⁻¹' T) F) :
+      ((fun x : Usp U ↦ x.val) ⁻¹' T) F) :
     IsIso ((extensionByZeroToDerivedPushforward O U (derivedOpenPushforward O U)
       (derivedOpenPushforwardUnit O U)).app F) :=
   isIso_extensionByZeroToDerivedPushforward_app_of_supported O U T hT hTU

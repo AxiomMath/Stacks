@@ -221,7 +221,7 @@ theorem holdsOnEveryEtaleChart_smoothOfRelativeDimension_of_closedFibre
     refine ⟨_, fun z hz => (holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS P hP hY hT f
       z).2 ⟨V, hV, hz, hVP⟩, ?_, hxV⟩
     exact openSubspacesOrderIso_apply B S hS Y hY ⟨V, hV⟩ ▸
-      (openSubspacesOrderIso B S hS Y hY ⟨V, hV⟩).2
+      (openSubspacesOrderIso B S hS Y hY ⟨V, hV⟩).is_open'
   -- Every point specializes to a point over `t`, which lies in the open locus.
   have hclosed : IsClosedMap (pointsMap B S hS Y f) :=
     isClosedMap_pointsMap_of_pullback_fst_id B S hS f (huc _ hT (𝟙 _))

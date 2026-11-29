@@ -151,11 +151,11 @@ theorem nonempty_restrictScalars_derivedBaseChange_homComplexR_iso {P A P' T : T
       P A P' T _ _ _ _ _ _ _ _ (algebraMap P A) f (algebraMap A T) (algebraMap P' T)
       ((IsScalarTower.algebraMap_eq P A T).symm.trans (IsScalarTower.algebraMap_eq P P' T))
       DP.functor bcT DP.comparison cmpT DP.isLeftDerived ldT
-  have hcmp : IsIso cmp.2.1 :=
+  have hcmp : IsIso cmp.2.val :=
     @RingTheory.TorIndependence.derivedBaseChangeComparison_isIso_of_torIndependent.{u, u, u,
       u, u} P A P' T _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hTor
       DP.functor bcT DP.comparison cmpT DP.isLeftDerived ldT
-  exact ⟨(asIso (cmp.2.1.app ω)).symm ≪≫ DP.functor.mapIso eG ≪≫
+  exact ⟨(asIso (cmp.2.val.app ω)).symm ≪≫ DP.functor.mapIso eG ≪≫
     (DP.functor.commShiftIso n).app (DerivedCategory.Q.obj Hc) ≪≫
     (shiftFunctor (DerivedCategory (ModuleCat.{u} P')) n).mapIso
       (@asIso _ _ _ _ (DP.comparison.app Hc) (DP.comparison_isIso_of_projective Hc n) ≪≫

@@ -95,7 +95,7 @@ theorem jacobson_quotient
       ∃ e : {M : Ideal (R ⧸ I) // M.IsMaximal} ≃
             {J : Ideal R // J.IsMaximal ∧ I ≤ J},
         ∀ (M : {M : Ideal (R ⧸ I) // M.IsMaximal}),
-          (e M).1 = Ideal.comap (Ideal.Quotient.mk I) M.1 :=
+          (e M).val = Ideal.comap (Ideal.Quotient.mk I) M.val :=
   ⟨inferInstance,
     { toFun := fun M => ⟨_, comap_maximal_aux I M.val M.property⟩
       invFun := fun J => ⟨_, map_maximal_aux I J.val J.property.left J.property.right⟩
@@ -217,7 +217,7 @@ topology on `A`.  No hypotheses on `A` or `Z` are required. -/
 lemma closedPoints_inter_subset_subspaceClosedPoints {Z : Type*} [TopologicalSpace Z] (A : Set Z) :
     closedPoints Z ∩ A ⊆ subspaceClosedPoints A := fun x ⟨hxc, hxA⟩ =>
   ⟨⟨x, hxA⟩,
-    preimage_closedPoints_subset Subtype.val_injective continuous_subtype_val hxc, rfl⟩
+    preimage_closedPoints_subset Subtype.val_injective continuous_subtypeVal hxc, rfl⟩
 
 /-- In a Jacobson space, every nonempty constructible subset contains an
 ambient closed point. -/

@@ -411,7 +411,8 @@ public theorem isRegular_and_flat_atPrime_of_le {A R : Type*} [CommRing A] [Comm
     obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hr
     rw [← IsScalarTower.algebraMap_apply, ← Localization.AtPrime.map_eq_maximalIdeal (I := q)]
     exact Ideal.mem_map_of_mem _ (hmem s hs)
-  have h := isRegular_and_flat_of_flat_of_isWeaklyRegular (A := A) _ hreg.1 hflat hmem'
+  have h :=
+    isRegular_and_flat_of_flat_of_isWeaklyRegular (A := A) _ hreg.toIsWeaklyRegular hflat hmem'
   rw [hmap] at h
   refine ⟨h.1, h.2, ?_⟩
   rw [IsScalarTower.algebraMap_eq R S S', ← Ideal.map_map, hJ, Ideal.map_ofList, hmap,

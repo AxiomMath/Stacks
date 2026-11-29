@@ -240,7 +240,7 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
   -- the open neighbourhood of `u` in `T` lying over `O'`
   let Wsch : (V.obj (p.obj y)).Opens := (V.map (p.map e)) ⁻¹ᵁ O'
   have hWc : B.Contains Wsch :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Wsch.ι) (p.obj y).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Wsch.ι) (p.obj y).left.property
   let W := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj y) hWc Wsch.ι
   let j : W ⟶ p.obj y := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj y) hWc Wsch.ι
   have hu_mem : (V.map i).base u ∈ Wsch := by
@@ -256,7 +256,7 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
     rintro _ ⟨t, rfl⟩
     rw [Functor.map_comp, Functor.map_comp, hsV, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
     exact (show ((Wsch : Scheme.{u}) : Type u) from
-      (eqToHom (congrArg V.obj hz)).base t).2
+      (eqToHom (congrArg V.obj hz)).base t).property
   obtain ⟨β, hβ⟩ := hO' z s hrange
   have hsc : p.IsCartesian (p.map s) s :=
     (hp.isStronglyCartesian s).isCartesian_of_isStronglyCartesian
@@ -265,7 +265,7 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
   -- the pullback of the neighbourhood to `U`
   let Pop : (V.obj (p.obj x)).Opens := (V.map i) ⁻¹ᵁ Wsch
   have hPc : B.Contains Pop :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
   let P := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hPc Pop.ι
   let ta : P ⟶ p.obj x :=
     AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hPc Pop.ι

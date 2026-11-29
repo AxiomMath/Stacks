@@ -107,11 +107,6 @@ proper and of finite presentation". `IsNoetherian S` is [Stacks, Tag 01OV] part 
 
 @[expose] public noncomputable section
 
--- The imports needed for `pushforwardTorDimensionResidue_of_isGenuineTensorFamily` bring a second
--- abelian structure on sheaves of modules; the statements here are elaborated at
--- `SheafOfModules.instAbelian`.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.AlgebraicGeometry.ProperSupportCoherent
 

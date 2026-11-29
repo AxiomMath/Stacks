@@ -189,7 +189,7 @@ instance localToGlobal_isIso_globalSupportedSectionsToKernel (F : ModuleSheaves 
     (ModuleCat.mono_iff_injective _).mp inferInstance
   refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨?_, ?_⟩
   · intro a b hab
-    refine (supportedSectionsSheaf Z F).2.2.1 (op ⊤) ?_
+    refine (supportedSectionsSheaf Z F).2.property.1 (op ⊤) ?_
     exact (h a).symm.trans
       ((congrArg (kernel.ι ((restrictionToComplement X Z hZ).app F)).hom hab).trans (h b))
   · intro y

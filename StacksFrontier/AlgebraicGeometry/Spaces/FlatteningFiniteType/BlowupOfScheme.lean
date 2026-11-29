@@ -56,16 +56,16 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- Every closed subspace of the algebraic space of a scheme of the site is the closed subspace
 cut out by an ideal sheaf on the scheme: the kernel of its base change to the identity chart. -/
 theorem exists_eq_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
-    (W : ClosedSubspaces B S hS (schemeSpace T).1) :
+    (W : ClosedSubspaces B S hS (schemeSpace T).obj) :
     ∃ K : ((BigFppfOver.toScheme B S hS).obj T).IdealSheafData, W = closedSubspaceOfIdeal T K := by
-  obtain ⟨j, hj⟩ : ∃ j, j = W.2.2.rep.snd (𝟙 (yoneda.obj T)) := ⟨_, rfl⟩
+  obtain ⟨j, hj⟩ : ∃ j, j = W.property.2.rep.snd (𝟙 (yoneda.obj T)) := ⟨_, rfl⟩
   have hjc : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j) := by
-    rw [hj]; exact W.2.2.property_snd _
+    rw [hj]; exact W.property.2.property_snd _
   obtain ⟨K, hK⟩ : ∃ K, K = ((BigFppfOver.toScheme B S hS).map j).ker := ⟨_, rfl⟩
   refine ⟨K, Subtype.ext ?_⟩
-  have hr : Subfunctor.range (yoneda.map j) = W.1 := by
-    have h := range_yoneda_snd_eq_preimage B S hS (𝟙 (yoneda.obj T)) W.2.2.rep
-    rw [hj]; exact h.trans (Subfunctor.preimage_id (W.1 : Subfunctor (yoneda.obj T)))
+  have hr : Subfunctor.range (yoneda.map j) = W.val := by
+    have h := range_yoneda_snd_eq_preimage B S hS (𝟙 (yoneda.obj T)) W.property.2.rep
+    rw [hj]; exact h.trans (Subfunctor.preimage_id (W.val : Subfunctor (yoneda.obj T)))
   have hq : ((BigFppfOver.toScheme B S hS).map (closedSubschemeOverι B S hS T K)).ker = K := by
     rw [toScheme_map_closedSubschemeOverι]
     exact Scheme.IdealSheafData.ker_subschemeι K
@@ -89,17 +89,17 @@ theorem exists_eq_closedSubspaceOfIdeal (T : BigFppfOver B S hS)
 /-- **A blowup of an affine algebraic space in a finitely presented closed subspace is the
 algebraic space of a quasi-compact and quasi-separated scheme.** -/
 theorem exists_iso_schemeSpace_of_isBlowupAlong_of_isAffineSpace {V V₁ : AlgebraicSpaces B S hS}
-    (hV : IsAffineSpace B S hS V.1) (Z : ClosedSubspaces B S hS V.1)
-    (hZ : IsFinitePresentation B S hS Z.1.ι) {c : V₁ ⟶ V} (hc : IsBlowupAlong B S hS Z c) :
+    (hV : IsAffineSpace B S hS V.obj) (Z : ClosedSubspaces B S hS V.obj)
+    (hZ : IsFinitePresentation B S hS Z.val.ι) {c : V₁ ⟶ V} (hc : IsBlowupAlong B S hS Z c) :
     ∃ Q : BigFppfOver B S hS, CompactSpace ((BigFppfOver.toScheme B S hS).obj Q) ∧
       QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj Q) ∧
         Nonempty (V₁ ≅ schemeSpace Q) := by
   obtain ⟨T, hTa, ⟨eV⟩⟩ := id hV
   let e : V ≅ schemeSpace T := ObjectProperty.isoMk _ eV
   have hp := isProper_of_isBlowupAlong_of_isFinitePresentation B S hS Z c hZ hc
-  have hqc : IsQuasiCompactSpace B S hS V₁.1 :=
+  have hqc : IsQuasiCompactSpace B S hS V₁.obj :=
     isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace B S hS c hp.2.1.2 hV
-  have hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal V₁.1 :=
+  have hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal V₁.obj :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated_hom_of_isAffineSpace B S hS
       B.contains_terminal c (isQuasiSeparated_of_isSeparated B S hS hp.1) hV
   have hsq : IsPullback (c ≫ e.hom) (𝟙 V₁) e.inv c :=
@@ -109,7 +109,7 @@ theorem exists_iso_schemeSpace_of_isBlowupAlong_of_isAffineSpace {V V₁ : Algeb
   obtain ⟨K, hK⟩ := exists_eq_closedSubspaceOfIdeal T (preimageClosedSubspace e.inv Z)
   rw [hK] at hc'
   obtain ⟨eQ, -⟩ := exists_iso_schemeSpace_blowUpObj T K hc'
-  have eF : V₁.1 ≅ yoneda.obj (blowUpObj T K) := (ObjectProperty.ι _).mapIso eQ
+  have eF : V₁.obj ≅ yoneda.obj (blowUpObj T K) := (ObjectProperty.ι _).mapIso eQ
   refine ⟨blowUpObj T K, compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
     (IsQuasiCompactSpace.of_iso B S hS hqc eF), ?_, ⟨eQ⟩⟩
   exact (isAbsolutelyQuasiSeparated_yoneda_iff_quasiSeparatedSpace B S hS B.contains_terminal

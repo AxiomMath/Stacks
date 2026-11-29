@@ -165,7 +165,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec
 /-- The local ring of the spectrum of a field has zero maximal ideal. -/
 theorem maximalIdeal_stalk_spec_field_eq_bot (K : Type u) [Field K] (y : Spec (.of K)) :
     maximalIdeal ((Spec (.of K)).presheaf.stalk y) = ⊥ := by
-  have _ : y.asIdeal.IsPrime := y.2
+  have _ : y.asIdeal.IsPrime := y.isPrime
   let _ : Algebra K ((Spec (.of K)).presheaf.stalk y) := StructureSheaf.stalkAlgebra K y
   have _ : IsLocalization.AtPrime ((Spec (.of K)).presheaf.stalk y) y.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk K y

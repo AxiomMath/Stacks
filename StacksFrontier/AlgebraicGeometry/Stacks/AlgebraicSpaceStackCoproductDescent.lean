@@ -65,7 +65,7 @@ theorem AlgebraicStacks.hom_eq_of_isEmpty (𝒴 : AlgebraicStacks.{u, w} B S hS)
     {W V : BigFppfOver B S hS} (hW : IsEmpty ((BigFppfOver.toScheme B S hS).obj W))
     (g : W ⟶ V) {x y : 𝒴.val.val.obj} (φ φ' : x ⟶ y) [𝒴.val.val.p.IsHomLift g φ]
     [𝒴.val.val.p.IsHomLift g φ'] : φ = φ' := by
-  have hg : 𝒴.val.val.p.IsFiberedInGroupoids := 𝒴.val.2
+  have hg : 𝒴.val.val.p.IsFiberedInGroupoids := 𝒴.val.property
   have := hg.isStronglyCartesian_homLift g φ
   have hx : 𝒴.val.val.p.obj x = W := IsHomLift.domain_eq _ g φ
   have hτ := (existsUnique_hom_of_isEmpty 𝒴 hW hx hx).unique

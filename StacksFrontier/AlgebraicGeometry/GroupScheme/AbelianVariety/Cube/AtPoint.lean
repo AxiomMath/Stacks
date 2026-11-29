@@ -52,9 +52,9 @@ theorem θC_d (p : ℕ) (c : CX hV U N p) :
   rw [fd_val]
   change _ = Stacks.Cech.cochainBaseChange (jzV z hzk hzV) (chartCover U V) (coverB U)
     (Equiv.refl _) (chartModule N V) (coverB_eq_preimage z hzk hzV U) (p + 1)
-    (((chartComplex hV U N).d p (p + 1)).hom c).1
+    (((chartComplex hV U N).d p (p + 1)).hom c).val
   rw [d_apply_val]
-  exact Stacks.Cech.cochainBaseChange_cechD _ _ _ _ _ (coverB_eq_preimage z hzk hzV U) p c.1
+  exact Stacks.Cech.cochainBaseChange_cechD _ _ _ _ _ (coverB_eq_preimage z hzk hzV U) p c.val
 
 variable {a₀ : ι} (ha₀ : eA (A := A) ⁻¹ᵁ U a₀ = ⊤)
   {g₁ : Γ((Scheme.Modules.pullback (face₁ A)).obj N, ⊤)} (hg₁ : IsGen _ g₁)
@@ -82,7 +82,7 @@ theorem θD_phiY (hnY : NormY z hzk hzV N (g₁ := g₁) (σY := σY)) (p : ℕ)
       fibY U ha₀ hσY p (θC z hzk hV hzV U N p c) := by
   funext j
   exact compat_aux z hzk hzV N (face₁ A) (τz z hzk) (faceYB A) (hcommY z hzk hzV) hg₁ hσY hnY
-    _ _ _ _ _ _ _ _ (c.1 _)
+    _ _ _ _ _ _ _ _ (c.val _)
 
 omit [Fintype ι] [DecidableEq ι] in
 /-- Restriction to the fibre intertwines the face map along `A × e` with its fibre analogue. -/
@@ -91,7 +91,7 @@ theorem θD_phiX (hnX : NormX z hzk hzV N (g₂ := g₂) (σX := σX)) (p : ℕ)
       fibX U ha₀ hσX p (θC z hzk hV hzV U N p c) := by
   funext j
   exact compat_aux z hzk hzV N (face₂ A) (τz z hzk) (faceXB A) (hcommX z hzk hzV) hg₂ hσX hnX
-    _ _ _ _ _ _ _ _ (c.1 _)
+    _ _ _ _ _ _ _ _ (c.val _)
 
 omit [Fintype ι] [DecidableEq ι] in
 include hg₁ hg₂ hσY hσX in

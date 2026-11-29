@@ -114,7 +114,7 @@ abbrev dualNumbersTrivialFiberObj (X : Over (Spec (CommRingCat.of k))) :
 to the dual numbers, whose component on total spaces is the projection
 `X ×_{Spec k} Spec k[ε] → X`. -/
 def dualNumbersTrivialDeformationHom (X : Over (Spec (CommRingCat.of k))) :
-    (residueTrivialFiberObj (Λ := Λ) X).1 ⟶ (dualNumbersTrivialFiberObj X).1 :=
+    (residueTrivialFiberObj (Λ := Λ) X).val ⟶ (dualNumbersTrivialFiberObj X).val :=
   baseChangeDeformationHom (residueTrivialDeformation X) dualNumbersInclusion.{u, u, u}
 
 /-- The pushforward `x₀ → x'₀` lies over the constant inclusion `k → k[ε]`. -/

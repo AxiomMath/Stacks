@@ -196,7 +196,7 @@ variable {B S hS 𝒳} {F G : FibredSite.quasicoherentModules.{u, u + 1, u, u} B
   𝒳.val.isFiberedInGroupoids} (φ : F ⟶ G) (x₀ : 𝒳.val.val.obj)
 
 /-- The image in `𝒳` of a morphism of the small étale site is flat on underlying schemes. -/
-theorem flat_toScheme_map_smallEtaleToStack_map {V' V : (SmallEtale E (𝒳.val.val.p.obj x₀).left.1
+theorem flat_toScheme_map_smallEtaleToStack_map {V' V : (SmallEtale E (𝒳.val.val.p.obj x₀).left.obj
     (contains_base B E h S hS 𝒳.val.val.p x₀))} (g : V' ⟶ V) :
     Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ((smallEtaleToStack B E h S hS
         𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀).map g))) := by
@@ -218,21 +218,21 @@ theorem flat_toScheme_map_smallEtaleToStack_map {V' V : (SmallEtale E (𝒳.val.
 covering, which is refined to one by affine opens; those are flat and jointly surjective over
 `V`, so faithfully flat descent applies. -/
 theorem surjective_app_smallEtaleToStack_of_isLocallySurjective
-    (H : Presheaf.IsLocallySurjective (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.1
+    (H : Presheaf.IsLocallySurjective (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.obj
         (contains_base B E h S hS 𝒳.val.val.p x₀))
       (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀
       ((PresheafOfModules.toPresheaf _).map φ.hom.val)))
-    (V : (SmallEtale E (𝒳.val.val.p.obj x₀).left.1 (contains_base B E h S hS 𝒳.val.val.p x₀))) (hV
+    (V : (SmallEtale E (𝒳.val.val.p.obj x₀).left.obj (contains_base B E h S hS 𝒳.val.val.p x₀))) (hV
         : IsAffine ((SmallEtale.toScheme E _ _).obj V)) :
     Function.Surjective (φ.hom.val.app (op ((smallEtaleToStack B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids x₀).obj V))) := by
   intro s
-  have hS' := Presheaf.imageSieve_mem (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.1
+  have hS' := Presheaf.imageSieve_mem (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.obj
       (contains_base B E h S hS 𝒳.val.val.p x₀))
     (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀
       ((PresheafOfModules.toPresheaf _).map φ.hom.val)) (U := op V) s
   have key : ∀ t : (SmallEtale.toScheme E _ _).obj V, ∃ (Y : (SmallEtale E (𝒳.val.val.p.obj
-      x₀).left.1 (contains_base B E h S hS 𝒳.val.val.p x₀))) (g : Y ⟶ V),
+      x₀).left.obj (contains_base B E h S hS 𝒳.val.val.p x₀))) (g : Y ⟶ V),
       Presheaf.imageSieve (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p
           𝒳.val.isFiberedInGroupoids x₀
       ((PresheafOfModules.toPresheaf _).map φ.hom.val)) s g ∧
@@ -273,12 +273,12 @@ flat object over `U`: the affine opens of an object of `U_étale` cover it, and 
 theorem isLocallySurjective_restrict_of_surjective_app_flatObject
     (hφ : ∀ w, flatObject B S hS 𝒳.val w → IsAffineOver B S hS (𝒳.val.val.p.obj w) →
       Function.Surjective (φ.hom.val.app (op w))) (hx : flatObject B S hS 𝒳.val x₀) :
-    Presheaf.IsLocallySurjective (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.1
+    Presheaf.IsLocallySurjective (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.obj
         (contains_base B E h S hS 𝒳.val.val.p x₀))
       (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x₀
         ((PresheafOfModules.toPresheaf _).map φ.hom.val)) := by
   refine ⟨fun {V} s => ?_⟩
-  refine (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.1
+  refine (SmallEtale.topology E (𝒳.val.val.p.obj x₀).left.obj
         (contains_base B E h S hS 𝒳.val.val.p x₀)).superset_covering ?_
     (SmallEtale.mem_topology_sieve₀_affineImageCover E _ _ V)
   rw [PreZeroHypercover.sieve₀, Sieve.ofArrows, Sieve.generate_le_iff]
@@ -315,16 +315,16 @@ theorem injective_app_flatObject_of_restrict
     fun k => ?_
   exact FibredSite.injective_app_of_flat F.property G.property φ.hom (b k)
     (isAffineOver_smallEtaleToStack B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (x (i k)) _
-      (W k).2) (haff k) (hb k) (H (i k) (op (smallEtaleOpen B E h S hS 𝒳.val.val.p (x (i k))
-        (W k).1)))
+      (W k).property) (haff k) (hb k) (H (i k) (op (smallEtaleOpen B E h S hS 𝒳.val.val.p (x (i k))
+        (W k).val)))
 
 include hflat hsurj in
 /-- **Surjectivity of the `φ_i` at the affine opens of the `U_i` gives surjectivity at the flat
 objects over affine schemes.** -/
 theorem surjective_app_flatObject_of_surjective_smallEtaleOpen
-    (H : ∀ i (W : ((𝒳.val.val.p.obj (x i)).left.1).affineOpens), Function.Surjective
+    (H : ∀ i (W : ((𝒳.val.val.p.obj (x i)).left.obj).affineOpens), Function.Surjective
       (φ.hom.val.app (op ((smallEtaleToStack B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-        (x i)).obj (smallEtaleOpen B E h S hS 𝒳.val.val.p (x i) W.1)))))
+        (x i)).obj (smallEtaleOpen B E h S hS 𝒳.val.val.p (x i) W.val)))))
     {w : 𝒳.val.val.obj} (hw : flatObject B S hS 𝒳.val w)
     (hwa : IsAffineOver B S hS (𝒳.val.val.p.obj w)) :
     Function.Surjective (φ.hom.val.app (op w)) := by
@@ -334,7 +334,7 @@ theorem surjective_app_flatObject_of_surjective_smallEtaleOpen
     fun k => ?_
   exact FibredSite.surjective_app_of_hom G.property φ.hom (b k)
     (isAffineOver_smallEtaleToStack B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (x (i k)) _
-      (W k).2) (haff k) (H (i k) (W k))
+      (W k).property) (haff k) (H (i k) (W k))
 
 include hflat hsurj in
 /-- **Stacks 0GQF, isomorphisms.**  Let `𝒳` be an algebraic stack and `x_i : U_i → 𝒳`, `i ∈ I`,
@@ -368,7 +368,8 @@ surjective (an epimorphism of `QCoh(𝒪_𝒳)`) if and only if each restriction
 surjective for the étale topology. -/
 @[stacks 0GQF "surjectivity"]
 theorem epi_iff_restrictMapToSmallEtale :
-    Epi φ ↔ ∀ i, Presheaf.IsLocallySurjective (SmallEtale.topology E (𝒳.val.val.p.obj (x i)).left.1
+    Epi φ ↔ ∀ i, Presheaf.IsLocallySurjective (SmallEtale.topology E
+        (𝒳.val.val.p.obj (x i)).left.obj
         (contains_base B E h S hS 𝒳.val.val.p (x i)))
       (restrictMapToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids (x i)
         ((PresheafOfModules.toPresheaf _).map φ.hom.val)) := by
@@ -377,7 +378,7 @@ theorem epi_iff_restrictMapToSmallEtale :
       (hflat i),
     fun H w hw hwa => surjective_app_flatObject_of_surjective_smallEtaleOpen E h φ x hflat
       hsurj (fun i W => surjective_app_smallEtaleToStack_of_isLocallySurjective E h φ (x i) (H i)
-        _ W.2) hw hwa⟩
+        _ W.property) hw hwa⟩
 
 include hflat hsurj in
 /-- **Stacks 0GQF, injectivity, the "if" half.**  If each restriction

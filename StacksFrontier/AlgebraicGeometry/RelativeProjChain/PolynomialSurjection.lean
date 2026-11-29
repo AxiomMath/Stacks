@@ -235,7 +235,7 @@ inclusion of the degree-zero part as the structure map. -/
 theorem isClosedImmersion_projToProjectiveSpaceGradeZero (x : Fin (n + 1) → S)
     (hx : ∀ i, x i ∈ 𝒮 1) (hgen : Algebra.adjoin (𝒮 0) (Set.range x) = ⊤) :
     IsClosedImmersion
-      (projToProjectiveSpace 𝒮 (R := (𝒮 0)) (fun r => r.2) x hx hgen) :=
+      (projToProjectiveSpace 𝒮 (R := (𝒮 0)) (fun r => r.property) x hx hgen) :=
   isClosedImmersion_projToProjectiveSpace 𝒮 _ x hx hgen
 
 end GradeZero

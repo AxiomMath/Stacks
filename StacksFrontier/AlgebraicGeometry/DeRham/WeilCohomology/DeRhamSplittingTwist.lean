@@ -92,7 +92,7 @@ theorem IsDeRhamTotalChernClass.apply_classOf_tensorObj_invertible
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{0, 0, 0} E r)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.presheaf
-      ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.ringCatSheaf.2 L)
+      ((QCQSScheme (Spec (CommRingCat.of ℤ))).ι.obj X).left.ringCatSheaf.property L)
     (i : ℕ) (hi : i ≤ r) :
     c X (VectorBundleKZero.classOf _
         (Scheme.Modules.tensorObjRingedSpace

@@ -56,7 +56,7 @@ open Stacks.SheafOfModules.ChangeOfRings Stacks.Sheaves.FinitePresentation
 
 universe v u w v' u' w'
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -100,7 +100,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 unit `c` of extension of scalars along `f♯` is `f♯` followed by `f^*t`
 (`AlgebraicGeometry.Space.modulePullbackGlobalSection`). -/
 theorem inverseImageModulesUnitIso_hom_comp_map_comp_extendScalarsFSharpAdjunction_unit
-    (f : X ⟶ Y) {N : Modules.{u, u} B S hS Y.1 Y.2}
+    (f : X ⟶ Y) {N : Modules.{u, u} B S hS Y.obj Y.property}
     (t : SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶ N) :
     (inverseImageModulesUnitIso (smallEtaleRingedToposModulesHom B S hS f)).hom ≫
         (inverseImageModules (smallEtaleRingedToposModulesHom B S hS f).toToposHom

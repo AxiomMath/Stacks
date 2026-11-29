@@ -87,7 +87,7 @@ abbrev IsGlueableAlgebraicSpace
     (hX : B.Contains (Spec (.of R)))
     (Y : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX) : Prop :=
   ∀ (W : BigFppfOver B (Spec (.of R)) hX)
-      (p : yoneda.obj W ⟶ Y.1),
+      (p : yoneda.obj W ⟶ Y.obj),
       IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj W) →
       IsEtale B (Spec (.of R)) hX p →
       IsGlueableGlobalSections g f B hX W
@@ -662,7 +662,7 @@ private lemma sigma_global_sections_bijective {ι : Type u} (Y : ι → Scheme.{
     exact (sigmaOpenCover Y).iSup_opensRange
   let G : TopCat.Sheaf CommRingCat T.toTopCat := T.sheaf
   have hcompat (sf : ∀ i, Γ(T, O i)) :
-      TopCat.Presheaf.IsCompatible G.1 O sf := by
+      TopCat.Presheaf.IsCompatible G.obj O sf := by
     intro i j
     by_cases hij : i = j
     · subst j
@@ -806,7 +806,7 @@ theorem exists_etaleCovering_iff_isGlueable
   (Y : _root_.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX) :
   (∃ (I : Type (u + 1))
       (W : I → BigFppfOver B (Spec (.of R)) hX)
-      (p : ∀ i, yoneda.obj (W i) ⟶ Y.1),
+      (p : ∀ i, yoneda.obj (W i) ⟶ Y.obj),
       IsEtaleCovering B (Spec (.of R)) hX
         (fun i ↦ yoneda.obj (W i)) p ∧
         ∀ i, IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj (W i)) ∧
@@ -1113,7 +1113,7 @@ theorem exists_etaleCovering_iff_isGlueable
   · intro hglueable
     obtain ⟨I, X, hZarCover, hAtlas⟩ :=
       exists_zariski_cover_affine_etale_atlas B (Spec (.of R)) hX
-        Y.1 Y.property
+        Y.obj Y.property
     choose U q V hUaff hUsurj hUet hVaff hVbase using hAtlas
     have hOuter : IsEtaleCovering B (Spec (.of R)) hX
         (fun i => (X i).toFunctor) (fun i => (X i).ι) :=
@@ -1133,7 +1133,7 @@ theorem exists_etaleCovering_iff_isGlueable
     let K := ULift.{u + 1} (Σ i, J i)
     let W : K → BigFppfOver B (Spec (.of R)) hX :=
       fun ij => U ij.down.1
-    let p : ∀ ij, yoneda.obj (W ij) ⟶ Y.1 :=
+    let p : ∀ ij, yoneda.obj (W ij) ⟶ Y.obj :=
       fun ij => q ij.down.1 ≫ (X ij.down.1).ι
     have hCover : IsEtaleCovering B (Spec (.of R)) hX
         (fun ij => yoneda.obj (W ij)) p := by

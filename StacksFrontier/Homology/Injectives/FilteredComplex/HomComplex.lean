@@ -594,16 +594,16 @@ theorem filteredHomComplexData_nonempty
     stepIso_hom_comp := by intros; rfl
     grIso := fun p =>
       (filteredHomComplexGrIsoCore A M I
-        (fun q => kInjectiveRepresentative_injective A K q) p).1
+        (fun q => kInjectiveRepresentative_injective A K q) p).val
     grIso_hom_comp := fun p => by
       change FilteredObject.grMapπ (FilteredObject.succHom p)
           (filteredHomFilteredComplexCore A M I) ≫
         (filteredHomComplexGrIsoCore A M I
-          (fun q => kInjectiveRepresentative_injective A K q) p).1.hom =
+          (fun q => kInjectiveRepresentative_injective A K q) p).val.hom =
         Stacks.Cohomology.Locality.precompCM (L := I)
           (FilteredObject.grMapι (FilteredObject.succHom (-p)) M)
       exact (filteredHomComplexGrIsoCore A M I
-        (fun q => kInjectiveRepresentative_injective A K q) p).2
+        (fun q => kInjectiveRepresentative_injective A K q) p).property
     stepHomologyAddEquivExt := fun p n =>
       homologyToExt A K ((FilteredObject.quot (op (-p + 1))).obj M) n
     homologyAddEquivExt := fun n => homologyToExt A K M.X n

@@ -120,8 +120,8 @@ def residuePointVia {U Q : BigFppfOver B integerBase hZ} (φ : U ⟶ Q)
     (u : (BigFppfOver.toScheme B integerBase hZ).obj U) :
     Space.FieldValuedPoint B integerBase hZ (schemeSpace Q).obj where
   carrier := ((BigFppfOver.toScheme B integerBase hZ).obj U).residueField u
-  contained := B.residueField_spec_contains U.left.2 u
-  toBase := ((BigFppfOver.toScheme B integerBase hZ).obj U).fromSpecResidueField u ≫ U.hom.1
+  contained := B.residueField_spec_contains U.left.property u
+  toBase := ((BigFppfOver.toScheme B integerBase hZ).obj U).fromSpecResidueField u ≫ U.hom.hom
   value := Space.residueFieldMap B integerBase hZ U u _ ≫ φ
 
 /-- Morphisms of spaces between the spaces of two objects of the site come from the site. -/
@@ -235,8 +235,8 @@ theorem exists_open_isCurveIsoOver_of_schemeCharts {X Y₁ Y₂ : CurveFamily B 
     (by rw [Functor.mapIso_hom, ← Functor.map_comp, hε])
     (by rw [Functor.mapIso_hom, ← Functor.map_comp, hεm]) hdim h0 hR
   -- the open of the site
-  have hUo : B.Contains Uo := Scheme.size_lt_of_isOpenImmersion e U.left.2
-  let U' : BigFppfOver B integerBase hZ := Over.mk (⟨e ≫ U.hom.1⟩ : B.obj hUo ⟶ B.obj hZ)
+  have hUo : B.Contains Uo := Scheme.size_lt_of_isOpenImmersion e U.left.property
+  let U' : BigFppfOver B integerBase hZ := Over.mk (⟨e ≫ U.hom.hom⟩ : B.obj hUo ⟶ B.obj hZ)
   let eB : U' ⟶ U := homOfToScheme e
   refine ⟨U', eB, he, ⟨u₀, hu₀⟩, ?_⟩
   intro A₁ A₂ A j₁ p₁ j₂ p₂ jA pA h₁ h₂ hX

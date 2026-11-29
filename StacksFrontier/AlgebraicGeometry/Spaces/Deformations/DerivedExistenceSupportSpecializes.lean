@@ -37,6 +37,8 @@ it misses the support of `Hʲ(K)`; but `x ∈ Q`.
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -46,9 +48,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] pointTopology
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
@@ -87,13 +86,13 @@ situation of `AlgebraicGeometry.Space.SupportedDerivedExistenceSystem` let
 `K = DQ_X(R lim Kₙ)`. Every point of the support of the cohomology sheaf `Hʲ(K)` specializes
 to a point of the image of `|X₀|` in `|X|`. -/
 theorem exists_specializes_mem_range_of_mem_supportOfSheaf_homology_quasicoherentLimit (j : ℤ)
-    (x : points D.B (limitBase D.system) D.containsLimitBase D.X.left.1)
-    (hx : x ∈ supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+    (x : points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj)
+    (hx : x ∈ supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-          D.X.left.2).O)).obj
+        (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+          D.X.left.property).O)).obj
         ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-          D.containsLimitBase D.X.left.1 D.X.left.2) j).obj
+          D.containsLimitBase D.X.left.obj D.X.left.property) j).obj
           ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
             D.X.left).ι.obj D.quasicoherentLimit)))) :
     ∃ y ∈ Set.range (pointsMap D.B (limitBase D.system) D.containsLimitBase _
@@ -107,22 +106,23 @@ theorem exists_specializes_mem_range_of_mem_supportOfSheaf_homology_quasicoheren
   let X := D.X.left
   set R₀ := Set.range (pointsMap B S hS _
     (spaceProjection D.system B hS D.containsBaseAt D.X 0).hom) with hR₀
-  have hXqc : IsQuasiCompactSpace B S hS X.1 :=
+  have hXqc : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace B S hS D.X.hom
       D.finitePresentation.2.1
       (isAffineSpace_yoneda _ _ _ _ D.isAffine_limitBaseObject)
-  have : CompactSpace (points B S hS X.1) :=
-    compactSpace_points_of_isQuasiCompactSpace B S hS X.2 hXqc
+  have : CompactSpace (points B S hS X.obj) :=
+    compactSpace_points_of_isQuasiCompactSpace B S hS X.property hXqc
   have hR₀k : IsCompact R₀ :=
-    (isClosed_range_pointsMap_of_isClosedImmersion B S hS X.2 _
+    (isClosed_range_pointsMap_of_isClosedImmersion B S hS X.property _
       (isClosedImmersion_spaceProjection D.system B hS D.containsBaseAt D.X
         D.transition_surjective 0)).isCompact
   -- a quasi-compact open neighbourhood of `R₀` avoiding `x`
-  have hU : ∀ y ∈ R₀, ∃ V : Set (points B S hS X.1), IsOpen V ∧ IsCompact V ∧ y ∈ V ∧ x ∉ V :=
+  have hU : ∀ y ∈ R₀, ∃ V : Set (points B S hS X.obj), IsOpen V ∧ IsCompact V ∧ y ∈ V ∧ x ∉ V :=
     fun y hy => by
       have hyU : (closure {x})ᶜ ∈ nhds y := isClosed_closure.isOpen_compl.mem_nhds
         fun hyx => hne y hy (specializes_iff_mem_closure.2 hyx)
-      obtain ⟨V, hV, hVU⟩ := (hasBasis_nhds_isOpen_isCompact B S hS X.1 X.2 y).mem_iff.mp hyU
+      obtain ⟨V, hV, hVU⟩ := (hasBasis_nhds_isOpen_isCompact B S hS X.obj X.property
+          y).mem_iff.mp hyU
       exact ⟨V, hV.1, hV.2.1, hV.2.2, fun hxV => hVU hxV (subset_closure rfl)⟩
   choose! V hVo hVc hyV hxV using hU
   obtain ⟨t, htR, hRt⟩ := hR₀k.elim_nhds_subcover V

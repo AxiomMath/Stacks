@@ -96,6 +96,10 @@ source. Its filtration index and degree are `AlgebraicGeometry.SheafOfModules.cu
 * [Stacks Project, Tag 0FM4](https://stacks.math.columbia.edu/tag/0FM4)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
@@ -107,7 +111,7 @@ namespace AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
-attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
+attribute [local instance] abelianModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
   (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras

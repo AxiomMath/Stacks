@@ -122,7 +122,7 @@ section Germs
 open StacksDraft.IdempotentGluing OrderDual
 
 variable {Y Z : Scheme.{u}} {C : Type u} [CommRing C] {V : Idem C → Y.Opens} (hmono : Monotone V)
-  (P : Ideal C) [P.IsPrime] (s : Z ⟶ Y) (hs : ∀ e : GermIdx P, Set.range s.base ⊆ V (ofDual e.1))
+  (P : Ideal C) [P.IsPrime] (s : Z ⟶ Y) (hs : ∀ e : GermIdx P, Set.range s.base ⊆ V (ofDual e.val))
   (G : Sheaf (smallEtaleTopology Y) Ab.{u + 1}) (q : ℕ)
 
 /-- The cohomology at a point is the colimit of the cohomology of its neighbourhoods `V e`,
@@ -133,10 +133,10 @@ abbrev IsGermCohomologyColimit : Prop :=
 
 /-- **The cohomology at a point is the colimit of the cohomology of its neighbourhoods**
 ([Stacks, Tag 09YQ]), when the point is the limit of its neighbourhoods and these are affine. -/
-theorem isGermCohomologyColimit [∀ e : GermIdx P, IsAffine (V (ofDual e.1))]
+theorem isGermCohomologyColimit [∀ e : GermIdx P, IsAffine (V (ofDual e.val))]
     (hc : IsLimit (germOpensCone hmono P s hs)) : IsGermCohomologyColimit hmono P s hs G q := by
   have : ∀ e : (GermIdx P)ᵒᵖ, IsAffine ((germOpensDiagram hmono P).obj e) := fun e =>
-    inferInstanceAs (IsAffine (V (ofDual e.unop.1)))
+    inferInstanceAs (IsAffine (V (ofDual e.unop.val)))
   exact EtaleSheafSystem.isSystemColimit_etaleCohomologyPullback hc q _ _ _
     (EtaleSheafSystem.isPullbackCocone_ofCocone _ _ _ _ _ G)
     (EtaleSheafSystem.isPullbackColimitPresentation_ofCocone _ _ _ _ _ G)
@@ -149,8 +149,8 @@ theorem IsGermCohomologyColimit.exists_eq_zero (h : IsGermCohomologyColimit hmon
     (hy : etaleCohomologyPullback s (𝟙 ((smallEtalePullbackAb s).obj G)) q y = 0) :
     ∃ e : Idem C, (e : C) ∉ P ∧ etaleCohomologyPullback (V e).ι (𝟙 _) q y = 0 := by
   obtain ⟨j, hj⟩ := IsOfCoconeCohomologyColimit.exists_eq_zero h y hy
-  have hj' : etaleCohomologyPullback (V (ofDual j.unop.1)).ι (𝟙 _) q y = 0 := hj
-  exact ⟨ofDual j.unop.1, j.unop.2, hj'⟩
+  have hj' : etaleCohomologyPullback (V (ofDual j.unop.val)).ι (𝟙 _) q y = 0 := hj
+  exact ⟨ofDual j.unop.val, j.unop.property, hj'⟩
 
 /-- **Every class at the point comes from the whole scheme**, when restriction to every
 neighbourhood is surjective. -/
@@ -160,7 +160,7 @@ theorem IsGermCohomologyColimit.surjective (h : IsGermCohomologyColimit hmono P 
     Function.Surjective (etaleCohomologyPullback s (𝟙 ((smallEtalePullbackAb s).obj G)) q) := by
   intro y
   obtain ⟨i, z, rfl⟩ := IsOfCoconeCohomologyColimit.exists_eq h y
-  obtain ⟨w, hw⟩ := hres (ofDual i.unop.1) z
+  obtain ⟨w, hw⟩ := hres (ofDual i.unop.val) z
   have hw' : etaleCohomologyPullback (germOpensι hmono P i) (𝟙 _) q w = z := hw
   rw [← hw']
   exact ⟨w, (etaleCohomologyPullback_π_app_etaleCohomologyPullback (germOpensι hmono P)

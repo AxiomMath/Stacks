@@ -71,14 +71,14 @@ theorem restrictGraph_top_map_actHom (h : H) (f : (G.descentPresheaf Λ N ρ).ob
       (G.act h).base y := by
     rw [← hg₁]
     rfl
-  have key := G.apply_eq_of_mem_sheet (T := G.topOver) (f := f.1) f.2 hz
+  have key := G.apply_eq_of_mem_sheet (T := G.topOver) (f := f.val) f.property hz
   rw [hfst] at key
   have hL : G.restrictGraph Λ N ρ G.topOver
-      (((G.descentPresheaf Λ N ρ).map (G.actHom h).op).hom f) y = f.1 (g.base y) := by
+      (((G.descentPresheaf Λ N ρ).map (G.actHom h).op).hom f) y = f.val (g.base y) := by
     rw [hg, Scheme.Hom.comp_apply]
     rfl
   have hR : G.restrictGraph Λ N ρ G.topOver f ((G.act h).base y) =
-      f.1 ((G.graph G.topOver).base ((G.act h).base y)) := rfl
+      f.val ((G.graph G.topOver).base ((G.act h).base y)) := rfl
   rw [hL, key, hR]
 
 end Action

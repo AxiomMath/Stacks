@@ -103,7 +103,7 @@ private lemma essentiallySmall_schemeBelow (κ : Cardinal.{u}) :
     apply Q.prop_of_isColimit (Scheme.AffineZariskiSite.isColimitCocone X)
     intro U
     apply P.le_colimitsCardinalClosure μ
-    exact ⟨_, (X.mk_sections_le_size ⟨U.1, U.2⟩).trans hX.le, ⟨Iso.refl _⟩⟩
+    exact ⟨_, (X.mk_sections_le_size ⟨U.val, U.property⟩).trans hX.le, ⟨Iso.refl _⟩⟩
   let : ObjectProperty.EssentiallySmall.{u} (AlgebraicGeometry.schemeSizeBelow κ) :=
     ObjectProperty.EssentiallySmall.of_le hPQ
   exact (inferInstance : EssentiallySmall.{u} (AlgebraicGeometry.SchemeBelow κ))
@@ -270,7 +270,7 @@ private lemma exists_split_stage_map
 to heterogeneous equality, when `f` is replaced by an equal morphism `g`. -/
 private lemma toPullbackFiber_heq {C X : Type*} [Category C] [Category X]
     (p : X ⥤ C) [p.IsFibered] {U V : C} (x : p.Fiber U) (y : p.Fiber V)
-    (f g : U ⟶ V) (e : f = g) (δ : x.1 ⟶ y.1)
+    (f g : U ⟶ V) (e : f = g) (δ : x.val ⟶ y.val)
     [p.IsHomLift f δ] [p.IsHomLift g δ] :
     HEq (Functor.toPullbackFiber p x y f δ) (Functor.toPullbackFiber p x y g δ) := by
   subst g
@@ -289,15 +289,15 @@ private lemma factor_through_stage_with_projection
     {I : Type vF} [Category.{wF} I] [IsCofiltered I]
     (D : I ⥤ C) (c : Cone D) [(Deformation.Artin.colimitComparison pY D c).Full]
     (i j : I) (x : pX.Fiber c.pt) (xi : pX.Fiber (D.obj i))
-    (yj : pY.Fiber (D.obj j)) (δ : x.1 ⟶ xi.1) (γ : G.obj x.1 ⟶ yj.1)
+    (yj : pY.Fiber (D.obj j)) (δ : x.val ⟶ xi.val) (γ : G.obj x.val ⟶ yj.val)
     [pX.IsHomLift (c.π.app i) δ] [pY.IsHomLift (c.π.app j) γ] :
     ∃ (k : I) (s : k ⟶ i) (t : k ⟶ j) (xk : pX.Fiber (D.obj k))
-      (d : xk.1 ⟶ xi.1) (δk : x.1 ⟶ xk.1) (γk : G.obj xk.1 ⟶ yj.1),
+      (d : xk.val ⟶ xi.val) (δk : x.val ⟶ xk.val) (γk : G.obj xk.val ⟶ yj.val),
       pX.IsHomLift (D.map s) d ∧ δk ≫ d = δ ∧
       pX.IsHomLift (c.π.app k) δk ∧ pY.IsHomLift (D.map t) γk ∧
       G.map δk ≫ γk = γ := by
-  let z : pY.Fiber c.pt := ⟨G.obj x.1, (Functor.congr_obj hG x.1).trans x.2⟩
-  let yi : pY.Fiber (D.obj i) := ⟨G.obj xi.1, (Functor.congr_obj hG xi.1).trans xi.2⟩
+  let z : pY.Fiber c.pt := ⟨G.obj x.val, (Functor.congr_obj hG x.val).trans x.property⟩
+  let yi : pY.Fiber (D.obj i) := ⟨G.obj xi.val, (Functor.congr_obj hG xi.val).trans xi.property⟩
   let a : pY.SplitFiber (D.obj i) := ⟨D.obj i, yi, 𝟙 _⟩
   let b : pY.SplitFiber (D.obj j) := ⟨D.obj j, yj, 𝟙 _⟩
   have hδY : pY.IsHomLift (c.π.app i) (G.map δ) :=
@@ -330,22 +330,22 @@ private lemma factor_through_stage_with_projection
       (congrArg (Functor.pullbackFiber pY yj) hj) hη hg
     exact h.trans ((heq_of_eq (by simp [f] : η ≫ f = θ)).trans hθ.symm)
   let xk := Functor.pullbackFiber pX xi si
-  let d := Functor.IsPreFibered.pullbackMap xi.2 si
+  let d := Functor.IsPreFibered.pullbackMap xi.property si
   let δk := Functor.IsStronglyCartesian.map pX si d
     (g := c.π.app k) (by simpa using hi.symm) δ
   let zk : pY.Fiber (D.obj k) :=
-    ⟨G.obj xk.1, (Functor.congr_obj hG xk.1).trans xk.2⟩
+    ⟨G.obj xk.val, (Functor.congr_obj hG xk.val).trans xk.property⟩
   let : pY.IsHomLift si (G.map d) := Functor.isHomLift_map_of_comp_eq hG si d
   let ηs := Functor.toPullbackFiber pY zk yi si (G.map d)
   let γk := Functor.Fiber.fiberInclusion.map ηs ≫
-    Functor.Fiber.fiberInclusion.map g ≫ Functor.IsPreFibered.pullbackMap yj.2 tj
+    Functor.Fiber.fiberInclusion.map g ≫ Functor.IsPreFibered.pullbackMap yj.property tj
   have hδk : pX.IsHomLift (c.π.app k) δk := inferInstance
   let : pY.IsHomLift (c.π.app k) (G.map δk) :=
     Functor.isHomLift_map_of_comp_eq hG _ δk
   have he : G.map δk ≫ Functor.Fiber.fiberInclusion.map ηs =
       Functor.Fiber.fiberInclusion.map ηk ≫ Functor.pullbackFiberProj yi si (c.π.app k) := by
     apply Functor.IsStronglyCartesian.ext pY si
-      (Functor.IsPreFibered.pullbackMap yi.2 si) (c.π.app k)
+      (Functor.IsPreFibered.pullbackMap yi.property si) (c.π.app k)
     dsimp only [ηs, ηk]
     simp only [Category.assoc, Functor.toPullbackFiber_fac, Functor.pullbackFiberProj_fac]
     change G.map δk ≫ G.map d = G.map δ
@@ -366,9 +366,9 @@ private lemma factor_through_stage_with_projection
       ((Functor.SplitFiber.restrict pY (c.π.app k)).map
         (X := (Functor.SplitFiber.restrict pY (D.map s)).obj a)
         (Y := (Functor.SplitFiber.restrict pY (D.map t)).obj b) g) ≫
-        Functor.IsPreFibered.pullbackMap yj.2 (c.π.app k ≫ tj) =
+        Functor.IsPreFibered.pullbackMap yj.property (c.π.app k ≫ tj) =
       Functor.pullbackFiberProj yi si (c.π.app k) ≫
-        Functor.Fiber.fiberInclusion.map g ≫ Functor.IsPreFibered.pullbackMap yj.2 tj at hfac
+        Functor.Fiber.fiberInclusion.map g ≫ Functor.IsPreFibered.pullbackMap yj.property tj at hfac
     rw [Category.assoc, ← hfac, ← Functor.map_comp_assoc, hηg]
     exact Functor.toPullbackFiber_fac pY z yj _ γ
 
@@ -391,7 +391,7 @@ private theorem isLimitPreservingOnObjects_of_connected_fibers
       (Bicategory.InducedBicategory.mkHom
         (AlgebraicGeometry.Stack.toTerminalCFG B S hS 𝒳)) := by
   classical
-  let : 𝒳.val.p.IsFibered := 𝒳.2.isFibered
+  let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   intro I _ _ D c hc i y x γ hγ
   let F := AlgebraicGeometry.BigAffineFppf.inclusion B S hS
   let f := F.map (c.π.app i)
@@ -400,11 +400,11 @@ private theorem isLimitPreservingOnObjects_of_connected_fibers
   obtain ⟨e⟩ := hconn (F.obj c.pt) xU x
   let β := Functor.Fiber.fiberInclusion.map e.hom
   let δ := (Functor.chosenPullbacks 𝒳.val.p).map f x'
-  have hy : (F.obj (D.obj i)) = y.1 := y.2.symm
-  let γ' : 𝒳.val.p.obj x'.1 ⟶ y.1 := eqToHom (x'.2.trans hy)
+  have hy : (F.obj (D.obj i)) = y.val := y.property.symm
+  let γ' : 𝒳.val.p.obj x'.val ⟶ y.val := eqToHom (x'.property.trans hy)
   refine ⟨i, 𝟙 i, x', xU, δ, β, γ', ?_, ?_, ?_, ?_, ?_⟩
   · exact (Functor.chosenPullbacks 𝒳.val.p).isStronglyCartesian f x'
-  · exact e.hom.2
+  · exact e.hom.property
   · exact Functor.map_isIso _ e.hom
   · change (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)).IsStronglyCartesian
       (F.map (D.map (𝟙 i))) γ'
@@ -412,7 +412,7 @@ private theorem isLimitPreservingOnObjects_of_connected_fibers
         (F.map (D.map (𝟙 i))) γ' := by
       simpa [γ', hy, Functor.map_id] using
         IsHomLift.of_fac' (𝟭 (AlgebraicGeometry.BigFppfOver B S hS))
-          (𝟙 (F.obj (D.obj i))) γ' x'.2 y.2 (by change γ' = _; simp [γ'])
+          (𝟙 (F.obj (D.obj i))) γ' x'.property y.property (by change γ' = _; simp [γ'])
     exact Functor.isFiberedInGroupoids_id.isStronglyCartesian_homLift _ _
   · have key {A A' M X Y Z Bo : AlgebraicGeometry.BigFppfOver B S hS} (g : X ⟶ Y)
         (p₁ : A = X) (p₂ : Y = Z) (p₃ : Z = Bo) (p₄ : A = M) (p₅ : M = A')
@@ -814,8 +814,6 @@ private lemma sheaf_mono_app_injective
   let : Mono η.hom := (sheafToPresheaf J AddCommGrpCat).map_mono η
   exact (AddCommGrpCat.mono_iff_injective _).mp inferInstance
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for the countable product of sheaves and its limits is heavy
 /-- Every sequence of sections of `H` over `U` is the family of components of a single section
 of the countable product `∏ᶜ fun _ : ℕ => H` over `U`. -/
 private lemma exists_product_sheaf_section
@@ -1016,7 +1014,7 @@ private lemma abelianTorsor_over_hasGlobalSections
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u})
     [Injective H] (U : AlgebraicGeometry.BigFppfOver B S hS)
     (T : Stacks.Cohomology.Torsors.AbelianTorsor (H.over U)) :
-    Nonempty (GlobalSections T.1.presheaf) := by
+    Nonempty (GlobalSections T.val.presheaf) := by
   let := bigFppfOverOver_hasSheafify B S hS U
   let := essentiallySmall_bigFppfOver B S hS
   let : EssentiallySmall.{u} (Over U) := essentiallySmall_over _
@@ -1055,14 +1053,14 @@ private def overYonedaSectionEquiv {C : Type*} [Category.{u} C]
     {U : C} (T : Over (yoneda.obj U)) (W : Over U) :
     {s : T.left.obj (op W.left) // T.hom.app (op W.left) s = W.hom} ≃
       (Over.mk (yoneda.map W.hom) ⟶ T) where
-  toFun s := Over.homMk (yonedaEquiv.symm s.1) (by
+  toFun s := Over.homMk (yonedaEquiv.symm s.val) (by
     apply yonedaEquiv.injective
-    rw [yonedaEquiv_comp, Equiv.apply_symm_apply, s.2]
+    rw [yonedaEquiv_comp, Equiv.apply_symm_apply, s.property]
     exact (yonedaEquiv_yoneda_map W.hom).symm)
   invFun f := ⟨yonedaEquiv f.left, by
     rw [← yonedaEquiv_comp, Over.w f]
     exact yonedaEquiv_yoneda_map W.hom⟩
-  left_inv s := Subtype.ext (yonedaEquiv.apply_symm_apply s.1)
+  left_inv s := Subtype.ext (yonedaEquiv.apply_symm_apply s.val)
   right_inv f := Over.OverMorphism.ext (yonedaEquiv.symm_apply_apply f.left)
 
 /-- Naturality of `overYonedaSectionEquiv` in `W`: composing with `(Over.post yoneda).map f`
@@ -1072,11 +1070,11 @@ private lemma overYonedaSectionEquiv_naturality {C : Type*} [Category.{u} C]
     (s : {s : T.left.obj (op W'.left) // T.hom.app (op W'.left) s = W'.hom}) :
     (Over.post yoneda).map f ≫ overYonedaSectionEquiv T W' s =
       overYonedaSectionEquiv T W
-        ⟨T.left.map f.left.op s.1, by
-          rw [T.hom.naturality_apply, s.2]
+        ⟨T.left.map f.left.op s.val, by
+          rw [T.hom.naturality_apply, s.property]
           exact Over.w f⟩ := by
   apply Over.OverMorphism.ext
-  exact yonedaEquiv_symm_naturality_left f.left T.left s.1
+  exact yonedaEquiv_symm_naturality_left f.left T.left s.val
 
 /-- A sheaf of abelian groups `H`, viewed as a group object over the terminal presheaf
 `unitPresheaf` via its underlying presheaf of sets. -/
@@ -1187,10 +1185,10 @@ private lemma additivePresheafGroup_mul_apply
   let z := Stacks.Cohomology.Torsors.freeAbelianGenerators P
   have ha : z ≫ underlyingAdditivePresheaf.map a = f := by
     ext W y
-    exact FreeAbelianGroup.lift_apply_of (fun s => (f.app W s : A.obj W)) y
+    exact FreeAddCommGroup.lift_apply_of (fun s => (f.app W s : A.obj W)) y
   have hb : z ≫ underlyingAdditivePresheaf.map b = g := by
     ext W y
-    exact FreeAbelianGroup.lift_apply_of (fun s => (g.app W s : A.obj W)) y
+    exact FreeAddCommGroup.lift_apply_of (fun s => (g.app W s : A.obj W)) y
   have hab : a * b = a + b := by
     simp [Hom.mul_def, Preadditive.mul_def]
   have hfg : f * g = z ≫ underlyingAdditivePresheaf.map (a + b) := by
@@ -1198,11 +1196,11 @@ private lemma additivePresheafGroup_mul_apply
     rw [Functor.map_mul, MonObj.comp_mul, ha, hb]
     rfl
   rw [hfg]
-  change (a.app V + b.app V) (FreeAbelianGroup.of x) = _
-  change a.app V (FreeAbelianGroup.of x) + b.app V (FreeAbelianGroup.of x) = _
+  change (a.app V + b.app V) (FreeAddCommGroup.of x) = _
+  change a.app V (FreeAddCommGroup.of x) + b.app V (FreeAddCommGroup.of x) = _
   exact congrArg₂ (· + ·)
-    (FreeAbelianGroup.lift_apply_of (fun s => (f.app V s : A.obj V)) x)
-    (FreeAbelianGroup.lift_apply_of (fun s => (g.app V s : A.obj V)) x)
+    (FreeAddCommGroup.lift_apply_of (fun s => (f.app V s : A.obj V)) x)
+    (FreeAddCommGroup.lift_apply_of (fun s => (g.app V s : A.obj V)) x)
 
 /-- Yoneda identifies the group `yoneda.obj W ⟶ (additivePresheafGroup A).X` with the group
 `A.obj (op W)` of sections of `A` over `W`. -/
@@ -1601,7 +1599,7 @@ private def smallAbelianSheafTorsors
   letI : LocallySmall.{u} 𝒯.val.obj := abelianSheafTorsors_locallySmall B S hS H
   exact CatFiberedInGroupoids.mk
     (BasedCategory.ofFunctor (ShrinkHoms.inverse.{u} 𝒯.val.obj ⋙ 𝒯.val.p))
-    (isFiberedInGroupoids_shrinkHoms 𝒯.val.p 𝒯.2)
+    (isFiberedInGroupoids_shrinkHoms 𝒯.val.p 𝒯.property)
 
 /-- The category of torsors under `H` is equivalent to its model with small hom types. -/
 private def smallAbelianSheafTorsorsEquivalence
@@ -1962,7 +1960,7 @@ private lemma abelianSheafTorsors_fiber_connected
     [Injective H] (U : AlgebraicGeometry.BigFppfOver B S hS)
     (x y : (abelianSheafTorsors B S hS H).val.p.Fiber U) :
     Nonempty (x ≅ y) := by
-  let := (abelianSheafTorsors B S hS H).2.fiber_isGroupoid U
+  let := (abelianSheafTorsors B S hS H).property.fiber_isGroupoid U
   rcases x with ⟨⟨V, b, F, act, hF⟩, hx⟩
   change V = U at hx
   subst V
@@ -2027,15 +2025,15 @@ private lemma smallAbelianSheafTorsors_fiber_connected
     (x y : (smallAbelianSheafTorsors B S hS H).val.p.Fiber U) :
     Nonempty (x ≅ y) := by
   let := abelianSheafTorsors_locallySmall B S hS H
-  let := (smallAbelianSheafTorsors B S hS H).2.fiber_isGroupoid U
+  let := (smallAbelianSheafTorsors B S hS H).property.fiber_isGroupoid U
   let E := smallAbelianSheafTorsorsEquivalence B S hS H
-  let x' : (abelianSheafTorsors B S hS H).val.p.Fiber U := ⟨E.inverse.obj x.1, x.2⟩
-  let y' : (abelianSheafTorsors B S hS H).val.p.Fiber U := ⟨E.inverse.obj y.1, y.2⟩
+  let x' : (abelianSheafTorsors B S hS H).val.p.Fiber U := ⟨E.inverse.obj x.val, x.property⟩
+  let y' : (abelianSheafTorsors B S hS H).val.p.Fiber U := ⟨E.inverse.obj y.val, y.property⟩
   obtain ⟨e⟩ := abelianSheafTorsors_fiber_connected B S hS H U x' y'
-  let f : x ⟶ y := ⟨E.functor.map e.hom.1, by
-    let := e.hom.2
+  let f : x ⟶ y := ⟨E.functor.map e.hom.val, by
+    let := e.hom.property
     exact Functor.isHomLift_map_of_comp_eq
-      (smallAbelianSheafTorsorsEquivalence_comp B S hS H) (𝟙 U) e.hom.1⟩
+      (smallAbelianSheafTorsorsEquivalence_comp B S hS H) (𝟙 U) e.hom.val⟩
   exact ⟨asIso f⟩
 
 section
@@ -2353,13 +2351,13 @@ private lemma sheaf_sections_descend_of_full_comparison
     (H : Sheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u}) [Injective H]
     {I : Type v} [Category.{w} I] [IsCofiltered I]
     (D : I ⥤ AlgebraicGeometry.BigFppfOver B S hS) (c : Cone D)
-    (hfull : letI := (smallAbelianSheafTorsors B S hS H).2.isFibered
+    (hfull : letI := (smallAbelianSheafTorsors B S hS H).property.isFibered
       (Deformation.Artin.colimitComparison (smallAbelianSheafTorsors B S hS H).val.p D c).Full)
     (s : H.obj.obj (op c.pt)) :
     ∃ (k : I) (t : H.obj.obj (op (D.obj k))), H.obj.map (c.π.app k).op t = s := by
   let X := smallAbelianSheafTorsors B S hS H
   let p := X.val.p
-  let : p.IsFibered := X.2.isFibered
+  let : p.IsFibered := X.property.isFibered
   let : (Deformation.Artin.colimitComparison p D c).Full := hfull
   let E := smallAbelianSheafTorsorsEquivalence B S hS H
   obtain ⟨i⟩ := (IsCofiltered.nonempty : Nonempty I)
@@ -2370,9 +2368,9 @@ private lemma sheaf_sections_descend_of_full_comparison
   let xu := Functor.pullbackFiber p xi (c.π.app i)
   obtain ⟨e⟩ := smallAbelianSheafTorsors_fiber_connected B S hS H c.pt x xu
   let δ := Functor.Fiber.fiberInclusion.map e.hom ≫
-    Functor.IsPreFibered.pullbackMap xi.2 (c.π.app i)
+    Functor.IsPreFibered.pullbackMap xi.property (c.π.app i)
   let : p.IsHomLift (c.π.app i) δ := by
-    have := e.hom.2
+    have := e.hom.property
     simpa only [Category.id_comp] using
       (inferInstance : p.IsHomLift (𝟙 c.pt ≫ c.π.app i) δ)
   let τ := regularTorsorTranslation H c.pt s
@@ -2385,8 +2383,8 @@ private lemma sheaf_sections_descend_of_full_comparison
     simpa only [Category.id_comp] using
       (inferInstance : p.IsHomLift (𝟙 c.pt ≫ c.π.app i) g)
   obtain ⟨k, ik, jk, xk, d, δk, gk, hd, hδd, hδk, hgk, hfac⟩ :=
-    factor_through_stage_with_projection p p X.2 (𝟭 _) rfl D c i i x xi xi δ g
-  let T := E.inverse.obj xk.1
+    factor_through_stage_with_projection p p X.property (𝟭 _) rfl D c i i x xi xi δ g
+  let T := E.inverse.obj xk.val
   let a := E.inverse.map δk
   let b := E.inverse.map gk
   let d' := E.inverse.map d
@@ -2402,7 +2400,7 @@ private lemma sheaf_sections_descend_of_full_comparison
     rw [E.inverse.map_comp, hτ]
     rfl
   obtain ⟨r, hr⟩ := section_descends_of_translation_factors H c.pt (D.obj i) s δ' T a b d' had hab
-  have hT : T.U = D.obj k := xk.2
+  have hT : T.U = D.obj k := xk.property
   have ha : a.f = c.π.app k ≫ eqToHom hT.symm := by
     let := hδk
     have := Functor.isHomLift_map_of_comp_eq
@@ -2465,7 +2463,7 @@ public theorem exists_stack_isLimitPreservingOnObjects_not_isLimitPreserving
     let c' := c.whisker e.functor
     have hc' : IsLimit ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).mapCone c') :=
       hc.whiskerEquivalence e
-    let := 𝒳.2.isFibered
+    let := 𝒳.property.isFibered
     have := hlim _ D' c' hc'
     obtain ⟨k, a, ha⟩ := sheaf_sections_descend_of_full_comparison B S hS H
       (D' ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS)

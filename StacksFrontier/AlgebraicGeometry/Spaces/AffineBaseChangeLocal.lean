@@ -141,7 +141,7 @@ theorem exists_finset_isClosed_preimage_opensRange_sigmaι [CompactSpace Z] :
     Set.eq_univ_of_univ_subset (by simpa using hs)
   refine ⟨s, hcov, fun i _ => ?_⟩
   rw [← isOpen_compl_iff]
-  have he : ((V i : Set Z))ᶜ = ⋃ l : {l : I // l ∈ s ∧ l ≠ i}, (V l.1 : Set Z) := by
+  have he : ((V i : Set Z))ᶜ = ⋃ l : {l : I // l ∈ s ∧ l ≠ i}, (V l.val : Set Z) := by
     ext x
     simp only [Set.mem_compl_iff, Set.mem_iUnion]
     refine ⟨fun hx => ?_, fun ⟨⟨l, _, hli⟩, hxl⟩ hxi => Set.disjoint_left.mp
@@ -149,7 +149,7 @@ theorem exists_finset_isClosed_preimage_opensRange_sigmaι [CompactSpace Z] :
     obtain ⟨l, hls, hxl⟩ := Set.mem_iUnion₂.mp (hcov.ge (Set.mem_univ x))
     exact ⟨⟨l, hls, fun h => hx (h ▸ hxl)⟩, hxl⟩
   rw [he]
-  exact isOpen_iUnion fun l => (V l.1).isOpen
+  exact isOpen_iUnion fun l => (V l.val).isOpen
 
 /-- A quasi-compact scheme `Z` with a morphism `z` to a coproduct `∐ Y` of schemes is the coproduct
 of finitely many open subschemes of itself whose images are closed, each of which maps into a
@@ -166,12 +166,12 @@ theorem exists_finite_isColimit_cofan_of_hom_sigma [CompactSpace Z] :
   set V : I → Z.Opens := fun i => z ⁻¹ᵁ (Sigma.ι Y i).opensRange with hV
   have hrange : ∀ i : I, Set.range ((V i).ι ≫ z) ⊆ Set.range (Sigma.ι Y i) := by
     rintro i _ ⟨x, rfl⟩
-    exact x.2
-  refine ⟨{i : I // i ∈ s}, inferInstance, Subtype.val, fun a => (V a.1).toScheme,
-    fun a => (V a.1).ι, fun a => IsOpenImmersion.lift _ _ (hrange a.1),
+    exact x.property
+  refine ⟨{i : I // i ∈ s}, inferInstance, Subtype.val, fun a => (V a.val).toScheme,
+    fun a => (V a.val).ι, fun a => IsOpenImmersion.lift _ _ (hrange a.val),
     fun a => inferInstance, fun a => ?_, ?_, fun a => IsOpenImmersion.lift_fac _ _ _⟩
   · rw [Scheme.Opens.range_ι]
-    exact hclosed a.1 a.2
+    exact hclosed a.val a.property
   · refine nonempty_isColimit_cofanMk_of _ ?_ ?_
     · refine TopologicalSpace.Opens.ext ?_
       rw [Opens.coe_iSup, Opens.coe_top, ← hcov]
@@ -328,23 +328,23 @@ theorem BigFppfOver.exists_finite_decomposition_of_hom_coproduct
     simp
   choose w hw using fun i : I ↦ (existsUnique_lift_aux (j i) (hjimm i) (f i ≫ z) (hsub i)).exists
   have hjoint : ∀ x : (BigFppfOver.toScheme B S hS).obj Z, ∃ a : {i : I // i ∈ s},
-      x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (f a.1)) := by
+      x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (f a.val)) := by
     intro x
     obtain ⟨i, his, hxi⟩ := Set.mem_iUnion₂.mp (hcov.ge (Set.mem_univ x))
     exact ⟨⟨i, his⟩, by rw [hfrange i]; exact hxi⟩
   have hpair : Pairwise fun a b : {i : I // i ∈ s} ↦
-      Disjoint (Set.range ((BigFppfOver.toScheme B S hS).map (f a.1)))
-        (Set.range ((BigFppfOver.toScheme B S hS).map (f b.1))) := by
+      Disjoint (Set.range ((BigFppfOver.toScheme B S hS).map (f a.val)))
+        (Set.range ((BigFppfOver.toScheme B S hS).map (f b.val))) := by
     intro a b hab
-    rw [hfrange a.1, hfrange b.1]
+    rw [hfrange a.val, hfrange b.val]
     exact Opens.coe_disjoint.mpr
       (disjoint_preimage_opensRange_sigmaι _ _ (fun h ↦ hab (Subtype.ext h)))
-  refine ⟨{i : I // i ∈ s}, inferInstance, Subtype.val, fun a ↦ Y a.1, fun a ↦ f a.1,
-    fun a ↦ w a.1, fun a ↦ hfimm a.1, fun a ↦ ?_, hjoint, hpair, ?_, fun a ↦ ?_⟩
-  · rw [hfrange a.1]
-    exact hclosed a.1 a.2
+  refine ⟨{i : I // i ∈ s}, inferInstance, Subtype.val, fun a ↦ Y a.val, fun a ↦ f a.val,
+    fun a ↦ w a.val, fun a ↦ hfimm a.val, fun a ↦ ?_, hjoint, hpair, ?_, fun a ↦ ?_⟩
+  · rw [hfrange a.val]
+    exact hclosed a.val a.property
   · have : ∀ a : {i : I // i ∈ s},
-        IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (f a.1)) := fun a ↦ hfimm a.1
+        IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (f a.val)) := fun a ↦ hfimm a.val
     refine nonempty_isColimit_cofanMk_of _ ?_ ?_
     · refine TopologicalSpace.Opens.ext ?_
       rw [Opens.coe_iSup, Opens.coe_top, ← hcov]
@@ -354,7 +354,7 @@ theorem BigFppfOver.exists_finite_decomposition_of_hom_coproduct
       simp only [Function.onFun]
       rw [← Opens.coe_disjoint, Scheme.Hom.coe_opensRange, Scheme.Hom.coe_opensRange]
       exact hpair hab
-  · exact hw a.1
+  · exact hw a.val
 
 /-- Let `U` be an object of the big fppf category over `S` whose underlying scheme is the
 coproduct of the underlying schemes of a family `W` along morphisms `j i : W i ⟶ U`. Then every

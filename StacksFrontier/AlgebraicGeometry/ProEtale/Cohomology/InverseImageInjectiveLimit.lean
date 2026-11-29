@@ -123,8 +123,11 @@ read through the identification of `Ext` out of the free sheaf on `V` with deriv
 theorem isZero_rightDerived_sheafSections_epsilonInverseImage_of_injective (Z : Scheme.{u})
     (I : Sheaf Z.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) [Injective I] {V : Z.ProEt}
     (hV : IsAffineIndEtaleOverEtale Z V) (q : ℕ) (hq : 0 < q) :
+    haveI := hasSheafify_proetale.{u, v} Z
     IsZero ((((sheafSections (Scheme.ProEt.topology Z) AddCommGrpCat.{max (u + 1) v}).obj
-      (op V)).rightDerived q).obj ((epsilonInverseImage.{u, v} Z).obj I)) := by
+      (op V)).rightDerived q).obj ((epsilonInverseImage.{u, v} Z).obj I)) :=
+  haveI := hasSheafify_proetale.{u, v} Z
+  by
   have hsub := subsingleton_ext_proetaleInverseImage_of_injective.{max (u + 1) v}
     (epsilonAdjunction.{u, v} Z) I hV q hq
   open Stacks.Cohomology.FreeYonedaUnivLE in
@@ -147,7 +150,8 @@ Then `H^q(T, ε⁻¹ℐ) = 0` for `q > 0`. The proof is the Čech criterion of S
 base change to `T` of a finite affine open covering of one stage. -/
 theorem isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit_of_prod
     (Q : Scheme.{u} → Prop)
-    (hQ : ∀ {A' : Type u} [SmallCategory A'] [IsCofiltered A'] (Ub' : A' ⥤ X.Etale),
+    (hQ : haveI := hasSheafify_proetale.{u, v} X
+      ∀ {A' : Type u} [SmallCategory A'] [IsCofiltered A'] (Ub' : A' ⥤ X.Etale),
       (∀ {a b : A'} (f : a ⟶ b), IsAffineHom (Ub'.map f).left) → (∀ a, Q (Ub'.obj a).left) →
       ∀ {T' : X.ProEt} (πT' : (Functor.const A').obj T' ⟶ Ub' ⋙ X.etaleToProetale),
       IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk T' πT')) →
@@ -163,8 +167,11 @@ theorem isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit_of_prod
     {T : X.ProEt} (πT : (Functor.const A).obj T ⟶ Ub ⋙ X.etaleToProetale)
     (hT : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk T πT)))
     (q : ℕ) (hq : 0 < q) :
+    haveI := hasSheafify_proetale.{u, v} X
     IsZero ((((sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
-      (op T)).rightDerived q).obj ((epsilonInverseImage.{u, v} X).obj I)) := by
+      (op T)).rightDerived q).obj ((epsilonInverseImage.{u, v} X).obj I)) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   let : Category.{u} (MorphismProperty.Over (@Etale : MorphismProperty Scheme.{u}) ⊤ X) :=
     inferInstanceAs (Category X.Etale)
   let qf := Scheme.ProEt.forget X ⋙ Over.forget X
@@ -242,8 +249,11 @@ theorem isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit_of_isSe
     {T : X.ProEt} (πT : (Functor.const A).obj T ⟶ Ub ⋙ X.etaleToProetale)
     (hT : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk T πT)))
     (q : ℕ) (hq : 0 < q) :
+    haveI := hasSheafify_proetale.{u, v} X
     IsZero ((((sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
-      (op T)).rightDerived q).obj ((epsilonInverseImage.{u, v} X).obj I)) := by
+      (op T)).rightDerived q).obj ((epsilonInverseImage.{u, v} X).obj I)) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   refine isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit_of_prod I IsAffine
     (fun {_} _ _ Ub' _ hQ {_} πT' hT' q hq ↦ ?_) Ub (fun a E hE n t ↦ ?_) πT hT q hq
   · have : ∀ a, IsAffine (Ub'.obj a).left := hQ
@@ -266,8 +276,11 @@ theorem isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit
     {T : X.ProEt} (πT : (Functor.const A).obj T ⟶ Ub ⋙ X.etaleToProetale)
     (hT : IsLimit ((Scheme.ProEt.forget X ⋙ Over.forget X).mapCone (Cone.mk T πT)))
     (q : ℕ) (hq : 0 < q) :
+    haveI := hasSheafify_proetale.{u, v} X
     IsZero ((((sheafSections (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}).obj
-      (op T)).rightDerived q).obj ((epsilonInverseImage.{u, v} X).obj I)) := by
+      (op T)).rightDerived q).obj ((epsilonInverseImage.{u, v} X).obj I)) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   refine isZero_rightDerived_sheafSections_epsilonInverseImage_of_isLimit_of_prod I
     (fun S ↦ S.IsSeparated ∧ CompactSpace S) (fun {_} _ _ Ub' _ hQ {_} πT' hT' q hq ↦ ?_) Ub
     (fun a E hE n t ↦ ?_) πT hT q hq

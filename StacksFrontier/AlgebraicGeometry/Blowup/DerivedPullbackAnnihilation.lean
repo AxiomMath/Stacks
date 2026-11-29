@@ -134,7 +134,7 @@ theorem adjoin_range_reesDegOne_eq_top {ι : Type*} {g : ι → R} (hg : ∀ i, 
   rw [← adjoin_reesGradingZero_reesGrading_one_eq_top I]
   refine Algebra.adjoin_le fun f hf => ?_
   have hf1 : f ∈ reesGrading I 1 := hf
-  have hcoeff : (f : R[X]).coeff 1 ∈ I := by simpa using f.2 1
+  have hcoeff : (f : R[X]).coeff 1 ∈ I := by simpa using f.property 1
   rw [show f = reesDegOne I hcoeff from
     Subtype.ext (by simpa [coe_reesDegOne] using coe_eq_monomial I hf1)]
   exact key _ hcoeff hcoeff

@@ -66,14 +66,14 @@ private noncomputable def tilde_stalk_equiv_localized
     {R : CommRingCat.{u}} {M : Type u} [AddCommGroup M] [Module R M]
     (q : Spec R) :
     let N := (AlgebraicGeometry.tilde (ModuleCat.of R M)).presheaf.stalk q
-    letI : q.asIdeal.IsPrime := q.2
+    letI : q.asIdeal.IsPrime := q.isPrime
     letI : Module R N :=
       AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf
         (ModuleCat.of R M) q
     letI : Module R (LocalizedModule q.asIdeal.primeCompl M) :=
       Module.compHom _ (RingHom.id R)
     N ≃ₗ[R] LocalizedModule q.asIdeal.primeCompl M := by
-  letI : q.asIdeal.IsPrime := q.2
+  letI : q.asIdeal.IsPrime := q.isPrime
   letI : Module R
       ((AlgebraicGeometry.tilde (ModuleCat.of R M)).presheaf.stalk q) :=
     AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf
@@ -243,11 +243,11 @@ private instance localizedIndexCategory {R : Type u} [CommRing R] (T : Submonoid
     Category (LocalizedIndex T) where
   Hom s t := {a : T // (s : R) * (a : R) = (t : R)}
   id s := ⟨1, by simp⟩
-  comp := fun {i j k} f g => ⟨f.1 * g.1, by
+  comp := fun {i j k} f g => ⟨f.val * g.val, by
     calc
-      (i : R) * ((f.1 : R) * (g.1 : R)) = ((i : R) * (f.1 : R)) * (g.1 : R) := by ring
-      _ = (j : R) * (g.1 : R) := by rw [f.2]
-      _ = (k : R) := g.2⟩
+      (i : R) * ((f.val : R) * (g.val : R)) = ((i : R) * (f.val : R)) * (g.val : R) := by ring
+      _ = (j : R) * (g.val : R) := by rw [f.property]
+      _ = (k : R) := g.property⟩
   id_comp := by intro i j f; apply Subtype.ext; simp
   comp_id := by intro i j f; apply Subtype.ext; simp
   assoc := by intro a b c d f g h; apply Subtype.ext; simp [mul_assoc]
@@ -263,13 +263,13 @@ private instance localizedIndexFiltered {R : Type u} [CommRing R] (T : Submonoid
       refine ⟨j * i, ⟨i, ?_⟩, ?_⟩
       · simp [mul_comm]
       · apply Subtype.ext
-        change f.1 * (i : T) = g.1 * (i : T)
+        change f.val * (i : T) = g.val * (i : T)
         apply Subtype.ext
         calc
-          (f.1 : R) * (i : R) = (i : R) * (f.1 : R) := mul_comm _ _
-          _ = (j : R) := f.2
-          _ = (i : R) * (g.1 : R) := g.2.symm
-          _ = (g.1 : R) * (i : R) := mul_comm _ _
+          (f.val : R) * (i : R) = (i : R) * (f.val : R) := mul_comm _ _
+          _ = (j : R) := f.property
+          _ = (i : R) * (g.val : R) := g.property.symm
+          _ = (g.val : R) * (i : R) := mul_comm _ _
   }
   let : Nonempty (LocalizedIndex T) := ⟨1⟩
   exact IsFiltered.mk
@@ -277,13 +277,13 @@ private instance localizedIndexFiltered {R : Type u} [CommRing R] (T : Submonoid
 private noncomputable def localizedIndexMap {R : Type u} [CommRing R] {T : Submonoid R}
     {M : Type u} [AddCommGroup M] [Module R M] {i j : LocalizedIndex T}
     (f : i ⟶ j) : M →ₗ[R] M where
-  toFun x := (f.1 : R) • x
+  toFun x := (f.val : R) • x
   map_add' x y := smul_add _ _ _
   map_smul' r x := by
     calc
-      (f.1 : R) • (r • x) = ((f.1 : R) * r) • x := by rw [mul_smul]
-      _ = (r * (f.1 : R)) • x := by rw [mul_comm]
-      _ = r • ((f.1 : R) • x) := by rw [mul_smul]
+      (f.val : R) • (r • x) = ((f.val : R) * r) • x := by rw [mul_smul]
+      _ = (r * (f.val : R)) • x := by rw [mul_comm]
+      _ = r • ((f.val : R) • x) := by rw [mul_smul]
 
 private noncomputable def localizedIndexDiagram {R : Type u} [CommRing R]
     (T : Submonoid R) {M : Type u} [AddCommGroup M] [Module R M] :
@@ -300,10 +300,10 @@ private noncomputable def localizedIndexDiagram {R : Type u} [CommRing R]
     intro i j k f g
     apply ModuleCat.hom_ext
     ext x
-    change ((f.1 : R) * (g.1 : R)) • x = (g.1 : R) • ((f.1 : R) • x)
+    change ((f.val : R) * (g.val : R)) • x = (g.val : R) • ((f.val : R) • x)
     calc
-      ((f.1 : R) * (g.1 : R)) • x = (f.1 : R) • ((g.1 : R) • x) := by rw [mul_smul]
-      _ = (g.1 : R) • ((f.1 : R) • x) := by rw [smul_comm]
+      ((f.val : R) * (g.val : R)) • x = (f.val : R) • ((g.val : R) • x) := by rw [mul_smul]
+      _ = (g.val : R) • ((f.val : R) • x) := by rw [smul_comm]
 
 private noncomputable def localizedIndexLeg {R : Type u} [CommRing R] (T : Submonoid R)
     {M : Type u} [AddCommGroup M] [Module R M] (i : LocalizedIndex T) :
@@ -318,7 +318,7 @@ private lemma localizedIndexLeg_natural {R : Type u} [CommRing R] {T : Submonoid
     LocalizedModule.mkLinearMap_apply, localizedIndexMap]
   apply LocalizedModule.mk_eq.mpr
   refine ⟨1, ?_⟩
-  simpa [Submonoid.smul_def, mul_smul] using congrArg (fun a : R => a • x) f.2
+  simpa [Submonoid.smul_def, mul_smul] using congrArg (fun a : R => a • x) f.property
 
 private noncomputable def localizedIndexCocone {R : Type u} [CommRing R]
     (T : Submonoid R) {M : Type u} [AddCommGroup M] [Module R M] :
@@ -464,7 +464,7 @@ private theorem exists_filteredColimit_localized
   · intro i j f
     cases hmod i
     cases hmod j
-    exact hred f.1
+    exact hred f.val
   · change Nonempty (((ModuleCat.restrictScalars (algebraMap A R)).obj
       (ModuleCat.of R (LocalizedModule T M))) ≅ ModuleCat.of A (LocalizedModule T M))
     let e : ((ModuleCat.restrictScalars (algebraMap A R)).obj

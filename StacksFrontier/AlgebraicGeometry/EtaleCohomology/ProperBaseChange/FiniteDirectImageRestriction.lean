@@ -45,6 +45,14 @@ Situation 0A52 at once, and the statement carrying it is
 `Stacks.EtaleCohomology.curveCohomologyStatements_smallEtaleDirectImageAb`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
@@ -97,8 +105,10 @@ end FirstArgument
 section Restriction
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
-  [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- The restriction map on étale cohomology is injective exactly when the map the inverse image
 induces on `Ext` out of the constant sheaf `ℤ` is. -/
@@ -130,19 +140,27 @@ variable {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (
   [PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f)]
   [PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f')]
   [IsIso (etaleAbelianBaseChange.{u, v} f g g' f' h)]
-  [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X';
+    HasExt.{w} (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y';
+    HasExt.{w} (Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 include f' h
 
 omit [PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f)]
   [PreservesFiniteColimits (etaleAbelianDirectImage.{u, v} f')]
-  [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [HasExt.{w} (Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] in
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X';
+    HasExt.{w} (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
+  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y';
+    HasExt.{w} (Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] in
 private lemma isIso_twoSquare :
     IsIso (Stacks.CategoryTheory.BaseChange.twoSquare
       (etaleAbelianInverseImageDirectImageAdj.{u, v} f)
@@ -170,7 +188,8 @@ theorem etaleCohomologyRestrictionMap_injective_directImage_iff
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ) :
     Function.Injective (etaleCohomologyRestrictionMap.{u, v, w} g
         ((etaleAbelianDirectImage.{u, v} f).obj F) q) ↔
-      Function.Injective (etaleCohomologyRestrictionMap.{u, v, w} g' F q) := by
+      Function.Injective (etaleCohomologyRestrictionMap.{u, v, w} g' F q) :=
+  by
   have := isIso_twoSquare.{u, v} f g g' f' h
   rw [etaleCohomologyRestrictionMap_injective_iff, etaleCohomologyRestrictionMap_injective_iff,
     ← mapExtAddHom_injective_iff_of_iso _ (constZIso.{u, v} f)]
@@ -186,7 +205,8 @@ theorem etaleCohomologyRestrictionMap_surjective_directImage_iff
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ) :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, v, w} g
         ((etaleAbelianDirectImage.{u, v} f).obj F) q) ↔
-      Function.Surjective (etaleCohomologyRestrictionMap.{u, v, w} g' F q) := by
+      Function.Surjective (etaleCohomologyRestrictionMap.{u, v, w} g' F q) :=
+  by
   have := isIso_twoSquare.{u, v} f g g' f' h
   rw [etaleCohomologyRestrictionMap_surjective_iff, etaleCohomologyRestrictionMap_surjective_iff,
     ← mapExtAddHom_surjective_iff_of_iso _ (constZIso.{u, v} f)]

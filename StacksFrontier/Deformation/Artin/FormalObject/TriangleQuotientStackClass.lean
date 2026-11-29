@@ -94,7 +94,7 @@ theorem not_isOfFinAddOrder_quotientStackTrivialActionClass_triangleObject [Infi
     (hdim : 1 ≤ Stacks.Groupoids.abelianVarietyDimension A) :
     letI := functionFieldAlgebra A
     ¬ IsOfFinAddOrder (quotientStackTrivialActionClass.{w} (siteGroupSpace A hA)
-      (triangleObject A.left.functionField 𝒞 hk hRA hA (genericPointOverField A) 0).1) :=
+      (triangleObject A.left.functionField 𝒞 hk hRA hA (genericPointOverField A) 0).val) :=
   not_isOfFinAddOrder_triangleObject hA hRA hdim _
     (isCechCompatible_quotientStackTrivialActionClass (siteGroupSpace A hA))
 

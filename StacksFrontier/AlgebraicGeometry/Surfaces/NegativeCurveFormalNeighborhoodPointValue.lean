@@ -136,13 +136,13 @@ end Stacks
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {V : X.affineOpens} {t : Γ(X, V.1)}
+variable {X : Scheme.{u}} {D : X.IdealSheafData} {V : X.affineOpens} {t : Γ(X, V.val)}
 
 /-! ### Leading coefficients: sums and degree bookkeeping -/
 
 /-- `AlgebraicGeometry.Scheme.IdealSheafData.chartLeadingCoeff_mul` with the degree of the product
 a free variable. -/
-public theorem chartLeadingCoeff_mul_of_eq (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_mul_of_eq (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m n k : ℕ} (hk : m + n = k)
     {a b : formalNeighborhoodRing D} (ha : a ∈ formalNeighborhoodFiltration D m)
     (hb : b ∈ formalNeighborhoodFiltration D n) :
@@ -150,7 +150,7 @@ public theorem chartLeadingCoeff_mul_of_eq (ht : t ∈ nonZeroDivisors Γ(X, V.1
   hk ▸ chartLeadingCoeff_mul ht hVt ha hb
 
 /-- The leading coefficient of a finite sum of elements of `Fₘ`. -/
-public theorem chartLeadingCoeff_sum (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_sum (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {ι : Type*} (s : Finset ι) {m : ℕ}
     (f : ι → formalNeighborhoodRing D) (hf : ∀ i ∈ s, f i ∈ formalNeighborhoodFiltration D m) :
     chartLeadingCoeff D V t m (∑ i ∈ s, f i) = ∑ i ∈ s, chartLeadingCoeff D V t m (f i) := by
@@ -166,7 +166,7 @@ public theorem chartLeadingCoeff_sum (ht : t ∈ nonZeroDivisors Γ(X, V.1))
       ih fun j hj => hf j (Finset.mem_insert_of_mem hj)]
 
 /-- The leading coefficient of `1` in degree `0` is `1`. -/
-public theorem chartLeadingCoeff_one (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_one (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) :
     chartLeadingCoeff D V t 0 (1 : formalNeighborhoodRing D) = 1 := by
   rw [chartLeadingCoeff_eq ht hVt le_rfl (h := 1) (by rw [map_one, pow_zero, mul_one, map_one]),
@@ -177,14 +177,14 @@ public theorem chartLeadingCoeff_one (ht : t ∈ nonZeroDivisors Γ(X, V.1))
 variable (D V t) in
 /-- The *value at `p`* of an element of `Fₘ`: its leading coefficient in degree `m` over the
 chart `V` with local equation `t`, reduced modulo the prime `𝔭 ⊇ D(V)` of the point `p`. -/
-public def chartPointValue {P : Ideal Γ(X, V.1)} (hP : D.ideal V ≤ P) (m : ℕ)
-    (a : formalNeighborhoodRing D) : Γ(X, V.1) ⧸ P :=
+public def chartPointValue {P : Ideal Γ(X, V.val)} (hP : D.ideal V ≤ P) (m : ℕ)
+    (a : formalNeighborhoodRing D) : Γ(X, V.val) ⧸ P :=
   Ideal.Quotient.factor hP (chartLeadingCoeff D V t m a)
 
-variable {P : Ideal Γ(X, V.1)} (hP : D.ideal V ≤ P)
+variable {P : Ideal Γ(X, V.val)} (hP : D.ideal V ≤ P)
 
 /-- The value at a point is multiplicative. -/
-public theorem chartPointValue_mul (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartPointValue_mul (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m n k : ℕ} (hk : m + n = k)
     {a b : formalNeighborhoodRing D} (ha : a ∈ formalNeighborhoodFiltration D m)
     (hb : b ∈ formalNeighborhoodFiltration D n) :
@@ -193,14 +193,14 @@ public theorem chartPointValue_mul (ht : t ∈ nonZeroDivisors Γ(X, V.1))
   rw [chartPointValue, chartLeadingCoeff_mul_of_eq ht hVt hk ha hb, map_mul]; rfl
 
 /-- The value at a point is additive on `Fₘ`. -/
-public theorem chartPointValue_sum (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartPointValue_sum (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {ι : Type*} (s : Finset ι) {m : ℕ}
     (f : ι → formalNeighborhoodRing D) (hf : ∀ i ∈ s, f i ∈ formalNeighborhoodFiltration D m) :
     chartPointValue D V t hP m (∑ i ∈ s, f i) = ∑ i ∈ s, chartPointValue D V t hP m (f i) := by
   rw [chartPointValue, chartLeadingCoeff_sum ht hVt s f hf, map_sum]; rfl
 
 /-- The value at a point is additive on `Fₘ`. -/
-public theorem chartPointValue_add (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartPointValue_add (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a b : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D m) (hb : b ∈ formalNeighborhoodFiltration D m) :
     chartPointValue D V t hP m (a + b) =
@@ -208,13 +208,13 @@ public theorem chartPointValue_add (ht : t ∈ nonZeroDivisors Γ(X, V.1))
   rw [chartPointValue, chartLeadingCoeff_add ht hVt ha hb, map_add]; rfl
 
 /-- The value at a point vanishes on the next step of the filtration. -/
-public theorem chartPointValue_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartPointValue_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D (m + 1)) : chartPointValue D V t hP m a = 0 := by
   rw [chartPointValue, chartLeadingCoeff_eq_zero_of_mem ht hVt ha, map_zero]
 
 /-- The value of a power. -/
-public theorem chartPointValue_pow (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartPointValue_pow (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {k : ℕ} {a : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D k) (i : ℕ) :
     a ^ i ∈ formalNeighborhoodFiltration D (k * i) ∧
@@ -248,7 +248,7 @@ variable [IsEffectiveCartierDivisor D] [IsIntegral D.subscheme]
   (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m))
   (hfield : IsField Γ(D.subscheme, ⊤))
   (hdim : ∀ n, Module.finrank Γ(D.subscheme, ⊤) (conormalPowSections D n) = n + 1)
-  (ht : t ∈ nonZeroDivisors Γ(X, V.1)) (hVt : D.ideal V = Ideal.span {t})
+  (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
   [P.IsPrime]
 
 omit [IsIntegral D.subscheme] in
@@ -459,7 +459,7 @@ public theorem exists_le_mul_sup_three_of_chartPointValue
   · -- Degree one: `H⁰(L)` is spanned by the symbol of `a`.
     obtain rfl : n = 1 := by omega
     obtain ⟨x0, hx0'⟩ := exists_section_eq (n := 0) hz
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' σ hσ).1 (hdim 0) x0
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' σ hσ).1 (hdim 0) x0
     obtain ⟨c', rfl⟩ := hres c
     refine Submodule.mem_sup.2 ⟨c' * a, ?_, z - c' * a, ?_, by ring⟩
     · rw [show (1 : ℕ) - 3 = 0 by rfl, formalNeighborhoodFiltration_zero, Ideal.mul_top]
@@ -467,7 +467,7 @@ public theorem exists_le_mul_sup_three_of_chartPointValue
     · change formalNeighborhoodProjection D (0 + 1) (z - c' * a) = 0
       rw [map_sub, map_mul, haσ, ← gradedSectionsHom_residue_smul, hc, hx0', sub_self]
   · -- Degree `n ≥ 2`: a monomial in `x, y` with nonzero value at `p`.
-    have hdom : IsDomain (Γ(X, V.1) ⧸ P) := Ideal.Quotient.isDomain P
+    have hdom : IsDomain (Γ(X, V.val) ⧸ P) := Ideal.Quotient.isDomain P
     obtain ⟨e, he, he0, heJ⟩ : ∃ e ∈ formalNeighborhoodFiltration D n,
         chartPointValue D V t hP n e ≠ 0 ∧
           e ∈ Ideal.span (Set.range g) * formalNeighborhoodFiltration D (n - 3) := by
@@ -535,7 +535,7 @@ private theorem le_span_pair_sup {n : ℕ} (hn : 4 ≤ n) {a x y : formalNeighbo
     formalNeighborhoodFiltration D n ≤
       Ideal.span {a, x} ⊔ formalNeighborhoodFiltration D (n + 1) := by
   have hF := isCompleteFiltration_formalNeighborhoodFiltration D
-  have hdom : IsDomain (Γ(X, V.1) ⧸ P) := Ideal.Quotient.isDomain P
+  have hdom : IsDomain (Γ(X, V.val) ⧸ P) := Ideal.Quotient.isDomain P
   have hxK : x ∈ Ideal.span {a, x} := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   have haK : a ∈ Ideal.span {a, x} := Ideal.subset_span (Set.mem_insert _ _)
   obtain ⟨e, he, he0, heK⟩ : ∃ e ∈ formalNeighborhoodFiltration D n,
@@ -618,7 +618,7 @@ private theorem not_pow_le_span_singleton
     ¬ formalNeighborhoodFiltration D 1 ^ N ≤ Ideal.span {a} := by
   intro hNle
   have hF := isCompleteFiltration_formalNeighborhoodFiltration D
-  have hdomP : IsDomain (Γ(X, V.1) ⧸ P) := Ideal.Quotient.isDomain P
+  have hdomP : IsDomain (Γ(X, V.val) ⧸ P) := Ideal.Quotient.isDomain P
   obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.1
     (hNle (Ideal.pow_mem_pow (hF.antitone (show 1 ≤ 2 by omega) hx) N))
   have hxN := chartPointValue_pow hP ht hVt hx N

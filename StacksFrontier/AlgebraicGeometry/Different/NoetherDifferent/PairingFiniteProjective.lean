@@ -125,8 +125,8 @@ the linear dual of `C`. -/
 noncomputable def diagonalContractionMap :
     ↑(diagonalAnnihilator A C) →ₗ[C] (Module.Dual A C →ₗ[C] C) where
   toFun j :=
-    { toFun := fun f => tensorContract A C f j.1
-      map_add' := fun f g => tensorContract_add A C f g j.1
+    { toFun := fun f => tensorContract A C f j.val
+      map_add' := fun f g => tensorContract_add A C f g j.val
       map_smul' := fun c f => tensorContract_smul_functional A C f c j }
   map_add' := by
     intro j k
@@ -190,7 +190,7 @@ theorem noetherPairing_flip_bijective_selfFactorization [Module.Projective A C] 
   let eHom : (dualizingModule F →ₗ[C] C) ≃ₗ[C] (Module.Dual A C →ₗ[C] C) :=
     LinearEquiv.arrowCongr eω (LinearEquiv.refl C C)
   have hformula (j : ↑(diagonalAnnihilator A C)) (f : Module.Dual A C) :
-      noetherPairing F (dualizingModule.tmul F f 1) j = tensorContract A C f j.1 := by
+      noetherPairing F (dualizingModule.tmul F f 1) j = tensorContract A C f j.val := by
     simpa using noetherPairing_selfFactorization_tmul f 1 j
   have heω (f : Module.Dual A C) : eω.symm f = dualizingModule.tmul F f 1 := by
     change comm.symm ((1 : C) ⊗ₜ[C] f) = f ⊗ₜ[C] (1 : C)
@@ -198,7 +198,7 @@ theorem noetherPairing_flip_bijective_selfFactorization [Module.Projective A C] 
   have hdiag := diagonalContractionMap_bijective (A := A) (C := C)
   refine ⟨fun j k hjk => hdiag.1 ?_, fun φ => ?_⟩
   · ext f
-    change tensorContract A C f j.1 = tensorContract A C f k.1
+    change tensorContract A C f j.val = tensorContract A C f k.val
     rw [← hformula j f, ← hformula k f]
     exact LinearMap.congr_fun hjk (dualizingModule.tmul F f 1)
   · obtain ⟨j, hj⟩ := hdiag.2 (eHom φ)

@@ -86,7 +86,7 @@ theorem isZero_alternatingSubgroup_of_card_lt {Y : TopCat.{u}} {J : Type v} [Fin
     absurd (Nat.card_le_card_of_injective i hi) (by simpa using hp)
   rw [AddCommGrpCat.isZero_iff_subsingleton]
   exact ⟨fun s t ↦ Subtype.ext (funext fun i ↦ by
-    rw [s.2.1 i (hnotinj i), t.2.1 i (hnotinj i)])⟩
+    rw [s.property.1 i (hnotinj i), t.property.1 i (hnotinj i)])⟩
 
 /-! ### Transport of a kernel-form augmentation -/
 

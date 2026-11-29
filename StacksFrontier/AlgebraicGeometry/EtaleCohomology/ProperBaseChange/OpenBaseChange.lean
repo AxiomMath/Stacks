@@ -93,7 +93,12 @@ public def etaleAbelianDirectImageFullyFaithfulOfIsOpenImmersion {U X : Scheme.{
 immersion is invertible. -/
 public instance isIso_etaleAbelianInverseImageDirectImageAdj_counit {U X : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] :
-    IsIso (etaleAbelianInverseImageDirectImageAdj.{u, v} j).counit := by
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    IsIso (etaleAbelianInverseImageDirectImageAdj.{u, v} j).counit :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} U
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  by
   have := (etaleAbelianDirectImageFullyFaithfulOfIsOpenImmersion.{u, v} j).full
   have := (etaleAbelianDirectImageFullyFaithfulOfIsOpenImmersion.{u, v} j).faithful
   infer_instance
@@ -104,6 +109,10 @@ cartesian square with `g` and `g'` étale. -/
 public def etaleAbelianDirectImageInverseImageIsoOfIsPullback {X X' Y Y' : Scheme.{u}}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'} (sq : IsPullback g' f' f g)
     [Etale g] [Etale g'] :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g ≅
       etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f' :=
   Functor.isoWhiskerLeft _ (etaleAbelianInverseImageRestrictionIso.{u, v} g) ≪≫

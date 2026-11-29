@@ -130,7 +130,7 @@ theorem finitePresentation_pullbackCotangentSheaf_isAffineOpen {U : T.Opens} (hU
     have hUW' : (⊤ : U.toScheme.Opens) ≤ (U.ι ≫ a) ⁻¹ᵁ W := by
       intro x _
       change a.base (U.ι.base x) ∈ W
-      exact hUW x.2
+      exact hUW x.property
     refine finitePresentation_of_ringEquiv Γ(U.toScheme, (⊤ : U.toScheme.Opens))
       Γ(T, U.ι ''ᵁ (⊤ : U.toScheme.Opens))
       ((U.ι.appIso (⊤ : U.toScheme.Opens)).symm).commRingCatIsoToRingEquiv _ _
@@ -194,7 +194,7 @@ theorem finitePresentation_pullbackCotangentSheaf_of_isAffine [IsAffine T]
     (Rₚ := fun g ↦ Γ(T, T.basicOpen (g : Γ(T, (⊤ : T.Opens)))))
     (Mₚ := fun g ↦ Γ(pullbackCotangentSheaf f a, T.basicOpen (g : Γ(T, (⊤ : T.Opens)))))
     (fun g ↦ restrictₗ (pullbackCotangentSheaf f a) (T.basicOpen_le _)) fun g ↦ ?_
-  obtain ⟨V', W', hV', hW', hWV', hUW'⟩ := g.2
+  obtain ⟨V', W', hV', hW', hWV', hUW'⟩ := g.property
   exact finitePresentation_pullbackCotangentSheaf_isAffineOpen f a
     ((isAffineOpen_top T).basicOpen _) hV' hW' hWV' hUW'
     (f.finitePresentation_appLE hV' hW' hWV')

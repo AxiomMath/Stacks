@@ -867,21 +867,21 @@ open Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent in
 lemma projective_gen_obj (U V : C) :
     Projective ((gen.{v, m, u, u} O U).obj (op V)) := by
   change Projective (ModuleCat.of (O.obj (op V))
-    (O.obj (op V) ⊗[ℤ] FreeAbelianGroup (ULift.{max u v m} (V ⟶ U))))
+    (O.obj (op V) ⊗[ℤ] FreeAddCommGroup (ULift.{max u v m} (V ⟶ U))))
   exact ModuleCat.projective_of_free
-    ((Module.Free.chooseBasis ℤ (FreeAbelianGroup (ULift.{max u v m} (V ⟶ U)))).baseChange
+    ((Module.Free.chooseBasis ℤ (FreeAddCommGroup (ULift.{max u v m} (V ⟶ U)))).baseChange
       (O.obj (op V)))
 
 open Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent in
 /-- The free cover of a module is projective at every object. -/
 lemma projective_genCoproduct_obj (G : PresheafOfModules.{max u v m} O) (V : C) :
     Projective ((genCoproduct.{v, m, u, u} O G).obj (op V)) := by
-  let (j : G.Elements) : Projective ((gen.{v, m, u, u} O j.1.unop).obj (op V)) :=
-    projective_gen_obj.{u, v, m} j.1.unop V
+  let (j : G.Elements) : Projective ((gen.{v, m, u, u} O j.obj.unop).obj (op V)) :=
+    projective_gen_obj.{u, v, m} j.obj.unop V
   refine Projective.of_iso
     (PreservesCoproduct.iso (PresheafOfModules.evaluation O (op V))
-      (fun j : G.Elements ↦ gen.{v, m, u, u} O j.1.unop)).symm ?_
-  change Projective (∐ fun j : G.Elements ↦ (gen.{v, m, u, u} O j.1.unop).obj (op V))
+      (fun j : G.Elements ↦ gen.{v, m, u, u} O j.obj.unop)).symm ?_
+  change Projective (∐ fun j : G.Elements ↦ (gen.{v, m, u, u} O j.obj.unop).obj (op V))
   infer_instance
 
 open Stacks.ModulesOnACategory.PullbackPreservesQuasiCoherent in

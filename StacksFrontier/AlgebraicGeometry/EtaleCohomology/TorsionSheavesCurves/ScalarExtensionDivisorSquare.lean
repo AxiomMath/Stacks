@@ -294,7 +294,7 @@ def closedPointDivisorDirectImageSummandMap (U : X.Etale) (x : closedPoints X) :
           (op ((smallEtaleBaseChange (scalarExtensionFst k k' g)).obj U)) :=
   ((eqToHom (by rw [closedPointSkyscraper, scalarExtensionFst_scalarExtensionClosedPoint]) ≫
     integerSkyscraperDirectImageMap.{u, v} (scalarExtensionFst k k' g)
-      (scalarExtensionClosedPoint g k' x).1).hom.app (op U)).hom
+      (scalarExtensionClosedPoint g k' x).val).hom.app (op U)).hom
 
 /-- The third component of the comparison on families of sections of the summands. -/
 def closedPointDivisorDirectImageDirectSum (U : X.Etale) :
@@ -400,18 +400,18 @@ theorem closedPointDivisorDirectImageDirectSum_closedPointDivisorSections (U : X
     rw [Finset.sum_eq_single x₀]
     · refine (DirectSum.of_eq_same _ _).trans ?_
       have hf : closedPointDivisorSections.{u, v} U (Additive.ofMul a) x₀ =
-          integerSkyscraperDivisorOfPoint.{u, v} U x₀.1 (Additive.ofMul a) :=
+          integerSkyscraperDivisorOfPoint.{u, v} U x₀.val (Additive.ofMul a) :=
         closedPointDivisorSections_apply _ _ x₀
       refine (congrArg (closedPointDivisorDirectImageSummandMap g k' U x₀) hf).trans ?_
       refine Eq.trans ?_ (integerSkyscraperDirectImageMap_integerSkyscraperDivisorOfPoint g k' U
-        (scalarExtensionClosedPoint g k' x₀).1 ?_ a)
+        (scalarExtensionClosedPoint g k' x₀).val ?_ a)
       · refine congrArg (fun t => ((integerSkyscraperDirectImageMap.{u, v}
           (scalarExtensionFst k k' g)
-          (scalarExtensionClosedPoint g k' x₀).1).hom.app (op U)).hom t) ?_
+          (scalarExtensionClosedPoint g k' x₀).val).hom.app (op U)).hom t) ?_
         exact eqToHom_app_integerSkyscraperDivisorOfPoint (U := U)
           (h := (scalarExtensionFst_scalarExtensionClosedPoint g k' x₀).symm) (E := _) (a := _)
       · rw [scalarExtensionFst_scalarExtensionClosedPoint]
-        exact x₀.2
+        exact x₀.property
     · intro x _ hx
       exact DirectSum.of_eq_of_ne _ _ _
         (fun h => hx (injective_scalarExtensionClosedPoint g k' h).symm)
@@ -432,7 +432,7 @@ theorem closedPointDivisorDirectImageDirectSum_closedPointDivisorSections (U : X
     rw [Finset.sum_eq_zero fun x _ => by
       beta_reduce
       exact DirectSum.of_eq_of_ne _ _ _ (fun h => hx' ⟨x, by first | exact h.symm⟩)]
-    refine (integerSkyscraperDivisorOfPoint_scalarExtension_eq_zero g k' U x'.1 ?_ a).symm
+    refine (integerSkyscraperDivisorOfPoint_scalarExtension_eq_zero g k' U x'.val ?_ a).symm
     by_contra hne
     have hcl := Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint X
       (IsCurve.topologicalKrullDim_eq_one g) hne

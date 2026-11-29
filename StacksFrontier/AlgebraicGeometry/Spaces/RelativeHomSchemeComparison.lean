@@ -145,8 +145,6 @@ namespace AlgebraicGeometry.Space
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {V Zs Xs : BigFppfOver B S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_RelativeHomSchemeComparison :
@@ -306,13 +304,13 @@ noncomputable def relativeMorphismFibreEquiv (z : Zs ⟶ V) (x : Xs ⟶ V)
       (Over.mk ((BigFppfOver.toScheme B S hS).map z) ⨯
           Over.mk ((BigFppfOver.toScheme B S hS).map a) ⟶
         Over.mk ((BigFppfOver.toScheme B S hS).map x)) where
-  toFun b := fibreSectionOfHom z x a b.1 b.2
+  toFun b := fibreSectionOfHom z x a b.val b.property
   invFun m := ⟨homOfFibreSection z x a m, homOfFibreSection_comp z x a m⟩
   left_inv b := by
     refine Subtype.ext (BigFppfOver.map_toScheme_injective B S hS ?_)
     change (BigFppfOver.toScheme B S hS).map
-        (homOfFibreSection z x a (fibreSectionOfHom z x a b.1 b.2)) =
-      (BigFppfOver.toScheme B S hS).map b.1
+        (homOfFibreSection z x a (fibreSectionOfHom z x a b.val b.property)) =
+      (BigFppfOver.toScheme B S hS).map b.val
     rw [toScheme_map_homOfFibreSection, fibreSectionOfHom_left, Iso.hom_inv_id_assoc]
   right_inv m := by
     refine Over.OverMorphism.ext ?_
@@ -333,9 +331,9 @@ noncomputable def relativeMorphismOfSigma (z : Zs ⟶ V) (x : Xs ⟶ V)
       (yoneda.map z) (yoneda.map x) (yoneda.obj T) where
   base := yoneda.map q.1
   morphism :=
-    (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) q.1 z).inv ≫ yoneda.map q.2.1
+    (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) q.1 z).inv ≫ yoneda.map q.2.val
   commutes := by
-    rw [Category.assoc, ← Functor.map_comp, q.2.2, Functor.map_comp,
+    rw [Category.assoc, ← Functor.map_comp, q.2.property, Functor.map_comp,
       ← PreservesPullback.iso_inv_snd (yoneda (C := BigFppfOver B S hS)) q.1 z, Category.assoc]
 
 /-- The first component of `AlgebraicGeometry.Space.relativeMorphismOfSigma` is `yoneda.map a`. -/
@@ -351,7 +349,7 @@ the comparison of fibre products under the Yoneda embedding followed by `yoneda.
     (q : Σ a : T ⟶ V, { b : pullback a z ⟶ Xs // b ≫ x = pullback.snd a z ≫ z }) :
     (relativeMorphismOfSigma z x q).morphism =
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) q.1 z).inv ≫
-        yoneda.map q.2.1 := rfl
+        yoneda.map q.2.val := rfl
 
 /-- **A pair of Stacks 05Y1 at a representable test object is determined by the morphism `a` of
 the site and the morphism `b` of the site it is built from.** The first component determines `a`
@@ -626,12 +624,12 @@ variable
 identity of the representing object corresponds to under the comparison at a fixed first
 component. -/
 noncomputable def universalFibreHom : pullback (siteHomOfOver W hW) z ⟶ Xs :=
-  ((relativeMorphismFibreEquiv z x (siteHomOfOver W hW)).symm (e.homEquiv (𝟙 W))).1
+  ((relativeMorphismFibreEquiv z x (siteHomOfOver W hW)).symm (e.homEquiv (𝟙 W))).val
 
 /-- The universal morphism of the site lies over `V`. -/
 theorem universalFibreHom_comp :
     universalFibreHom z x W hW e ≫ x = pullback.snd (siteHomOfOver W hW) z ≫ z :=
-  ((relativeMorphismFibreEquiv z x (siteHomOfOver W hW)).symm (e.homEquiv (𝟙 W))).2
+  ((relativeMorphismFibreEquiv z x (siteHomOfOver W hW)).symm (e.homEquiv (𝟙 W))).property
 
 /-- The universal morphism of the site corresponds to the identity of the representing
 object. -/

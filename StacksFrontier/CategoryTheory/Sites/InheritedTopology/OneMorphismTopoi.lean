@@ -3,6 +3,7 @@ module
 public import StacksFrontier.CategoryTheory.Sites.InheritedTopology.OneMorphismContinuity
 public import StacksFrontier.CategoryTheory.Sites.Topos.MorphismOfTopoi
 import StacksCore.Tactic.StacksAttribute
+import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
 /-!
 # The morphism of topoi induced by a 1-morphism of fibred categories, over any base

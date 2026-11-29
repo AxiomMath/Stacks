@@ -206,7 +206,7 @@ theorem moduleSymbol_mul_right
     · exact bot_le
   have hisurj : Function.Surjective i := by
     intro y
-    obtain ⟨q, hq⟩ := y.2
+    obtain ⟨q, hq⟩ := y.property
     obtain ⟨m, rfl⟩ := Submodule.mkQ_surjective (LinearMap.range fA) q
     refine ⟨Submodule.Quotient.mk m, ?_⟩
     apply Subtype.ext

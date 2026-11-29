@@ -52,7 +52,7 @@ variable (M : ContinuousGModule.{v, max v w} G)
 /-- The module `Coind_1^G M` coinduced from the restriction of `M` to the trivial subgroup. -/
 abbrev coinductionBot : ContinuousGModule.{v, max v w} G :=
   (coinduction.{v, w} (⊥ : Subgroup G)).obj
-    ((restriction.{v, v, max v w} (⊥ : Subgroup G).subtype continuous_subtype_val).obj M)
+    ((restriction.{v, v, max v w} (⊥ : Subgroup G).subtype continuous_subtypeVal).obj M)
 
 /-- The embedding `M ⟶ Coind_1^G M`, the unit of restriction–coinduction. -/
 abbrev coinductionBotUnit : M ⟶ coinductionBot.{v, w} M :=
@@ -61,7 +61,7 @@ abbrev coinductionBotUnit : M ⟶ coinductionBot.{v, w} M :=
 /-- The image of `m` under `M ⟶ Coind_1^G M` takes the value `m` at `1`. -/
 lemma coinductionBotUnit_apply_one (m : M.obj.obj.V) :
     ((coinductionBotUnit.{v, w} M).hom.hom.hom.hom m :
-      coinductionCarrier (⊥ : Subgroup G) _).1 1 = m :=
+      coinductionCarrier (⊥ : Subgroup G) _).val 1 = m :=
   (restrictionCoinductionAdjunction_unit_app_apply M m 1).trans (ρ_one_apply M m)
 
 /-- The embedding `M ⟶ Coind_1^G M` is injective. -/

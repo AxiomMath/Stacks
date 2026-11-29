@@ -240,6 +240,6 @@ theorem exists_isRationalPoint_smoothAt_toSpecΓ_of_componentIntersection_eq_wei
       ((S.specialFiberComponentIdeal Z).subscheme.presheaf.stalk c) :=
     isRegularLocalRing_of_maximalIdeal_eq_span_of_mem_nonZeroDivisors hker.symm hgreg
   exact (smoothAt_iff_isRegularLocalRing_stalk _ c
-    (isSeparableExtension_residueField_of_isRationalPoint _ c hrat)).mpr hreg
+    (isTranscendentalSeparable_residueField_of_isRationalPoint _ c hrat)).mpr hreg
 
 end Stacks.Models.RegularProperModelSituation

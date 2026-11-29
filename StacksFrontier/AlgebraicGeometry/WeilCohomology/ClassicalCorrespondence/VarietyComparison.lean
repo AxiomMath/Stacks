@@ -221,7 +221,7 @@ theorem extTraceUntw_eq_integration (V : (SmoothProjective k).FullSubcategory)
   rw [extTraceUntw_apply, Fintype.sum_unique]
   obtain ⟨b, hb⟩ := ((T.H (compAt _
       (@default (Idx ((toSchemeCat k).obj V)) Unique.instInhabited))).mem_grade_iff _).1
-    (T.mem_extGrade.1 y.2 (@default (Idx ((toSchemeCat k).obj V)) Unique.instInhabited))
+    (T.mem_extGrade.1 y.property (@default (Idx ((toSchemeCat k).obj V)) Unique.instInhabited))
   have hvar : T.varietyGradeEquiv V _ y = T.pullback
       (compIso V (@default (Idx ((toSchemeCat k).obj V)) Unique.instInhabited)).inv _ b := by
     apply DFinsupp.single_injective (i := 2 * (T.dimension V : ℤ))

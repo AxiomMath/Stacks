@@ -298,13 +298,8 @@ theorem bijective_sheafFiber_inverseImageConstantPairing_extensionByZeroPairing
       ((μ I₁ _ _ ≫ I₁.map (μ I₂ _ _ ≫ I₂.map (inv (δ L A B)))) ≫
         I₁.map (I₂.map (L.map (ε_ B A))) ≫ I₁.map (I₂.map (η L)) ≫ I₁.map (η I₂) ≫ η I₁) ≫
         ε I₁ ≫ I₁.map (ε I₂ ≫ c₂.hom) ≫ c₁.hom
-    simp only [Functor.map_comp, Category.assoc, Functor.Monoidal.η_ε_assoc]
-    have hηε : η I₂ ≫ ε I₂ ≫ c₂.hom = c₂.hom := Functor.Monoidal.η_ε_assoc I₂ _
-    rw [← I₁.map_comp_assoc (η I₂) (ε I₂ ≫ c₂.hom), hηε,
-      ← I₁.map_comp_assoc (I₂.map (η L)) c₂.hom,
-      ← I₁.map_comp_assoc (I₂.map (L.map (ε_ B A))) _,
-      ← I₁.map_comp_assoc (I₂.map (inv (δ L A B))) _]
-    rfl
+    simp only [Functor.map_comp, Category.assoc, Functor.Monoidal.η_ε_assoc,
+      Functor.Monoidal.η_ε_map_assoc]
   let iT' := Functor.Monoidal.εIso Ψ ≪≫ Ψ.mapIso iT
   have key' : Functor.LaxMonoidal.μ Ψ (G.obj A) (G.obj B) ≫
       Ψ.map (inverseImageConstantPairing g₁ N

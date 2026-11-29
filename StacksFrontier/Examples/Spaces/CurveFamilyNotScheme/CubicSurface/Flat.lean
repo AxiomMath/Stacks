@@ -78,7 +78,7 @@ theorem isRelPrime_X_mul_chartFermat :
     IsRelPrime (X 0 * X 1 : MvPolynomial (Fin 2) k) (chartFermat k) := by
   let _ := UniqueFactorizationMonoid.toGCDMonoid (MvPolynomial (Fin 2) k)
   have h (i : Fin 2) : IsRelPrime (X i : MvPolynomial (Fin 2) k) (chartFermat k) :=
-    (MvPolynomial.X_prime (R := k) (i := i)).irreducible.isRelPrime_iff_not_dvd.mpr
+    (MvPolynomial.prime_X (R := k) (i := i)).irreducible.isRelPrime_iff_not_dvd.mpr
       (not_X_dvd_chartFermat k i)
   exact (h 0).mul_left (h 1)
 

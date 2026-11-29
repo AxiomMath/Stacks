@@ -164,7 +164,7 @@ theorem bijective_pullback_prod (i : X ⟶ Z) (j : Y ⟶ Z)
     rw [← pullback_apply_component, ← pullback_apply_component, ← pullback_apply_component,
       ← pullback_apply_component, hab.1, hab.2]
   · let z : cohomology Z := DFinsupp.mk (xy.1.support ∪ xy.2.support)
-      (fun n => (Φ n.1).symm (xy.1 n.1, xy.2 n.1))
+      (fun n => (Φ n.val).symm (xy.1 n.val, xy.2 n.val))
     have hz : ∀ n, (pullbackPiece i n (z n), pullbackPiece j n (z n)) = (xy.1 n, xy.2 n) := by
       intro n
       by_cases hn : n ∈ xy.1.support ∪ xy.2.support

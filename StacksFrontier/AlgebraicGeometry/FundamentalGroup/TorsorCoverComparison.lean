@@ -146,8 +146,8 @@ theorem isIso_torsorComparison_of_fiber {Y T : FiniteEtaleOver X} (q : T ⟶ Y)
       have : IsIso ((finiteEtaleFiberFunctor x).map Φ) := (isIso_iff_bijective _).2 hb
       exact isIso_of_reflects_iso Φ (finiteEtaleFiberFunctor x)
     refine ⟨fun f f' h => Subtype.ext (eq_of_comp_torsorComparison_eq x q τ hτq hfree
-      (g := f.1) (g' := f'.1) f.2 (congrArg Subtype.val h)), fun f => ?_⟩
-    obtain ⟨r, hr, e⟩ := exists_comp_torsorComparison_eq x q τ hτq htrans f.1 f.2
+      (g := f.val) (g' := f'.val) f.property (congrArg Subtype.val h)), fun f => ?_⟩
+    obtain ⟨r, hr, e⟩ := exists_comp_torsorComparison_eq x q τ hτq htrans f.val f.property
     exact ⟨⟨r, hr⟩, Subtype.ext e⟩
   refine ⟨(inv Φ).left, ?_, ?_⟩
   · change Φ.left ≫ (inv Φ).left = 𝟙 A.left
@@ -261,7 +261,7 @@ omit [NeZero n] in
 theorem surjective_q [ConnectedSpace Y.left] : Function.Surjective D.q.left := by
   let W : FiniteEtaleOver Y.left :=
     MorphismProperty.Over.mk ⊤ D.q.left (finiteEtale_left_of_hom D.q)
-  have : Nonempty W.left := ⟨(D.eT.symm (InducedTorsor.mk 1 0)).1 default⟩
+  have : Nonempty W.left := ⟨(D.eT.symm (InducedTorsor.mk 1 0)).val default⟩
   exact surjective_of_finiteEtale W
 
 end CharacterTorsorData

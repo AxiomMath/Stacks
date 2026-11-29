@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupActions
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupoidOfSliceObject
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupoidOverField
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Quotient.RestrictionFieldExtension
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The groupoid `(B, G, p, p, m)` of a group algebraic space

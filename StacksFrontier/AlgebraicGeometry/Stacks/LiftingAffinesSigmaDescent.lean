@@ -132,7 +132,7 @@ theorem isEffective_of_family_of_eq (X : Space.SpacesEtale B S hS W) (ιX : ∀ 
       (u' : Z ⟶ N l), u ≫ ιX k = u' ≫ ιX l → IsEmpty (Space.points B S hS Z.obj.left.obj))
     (ε : X ⟶ U) (hε : ∀ l, ιX l ≫ ε = f l) (hsurj : Space.IsSurjective B S hS ε.hom.left.hom)
     (hrep : X.obj.left.obj.IsRepresentable) (ζ : EtaleSmoothLift B S hS ι hι W x hx)
-    (hζ : ζ.base = X) (m : ∀ l, (famObj D l).1 ⟶ ζ)
+    (hζ : ζ.base = X) (m : ∀ l, (famObj D l).val ⟶ ζ)
     (hm : ∀ l, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift
       (ιX l ≫ eqToHom hζ.symm) (m l)) :
     D.IsEffective := by
@@ -149,11 +149,11 @@ theorem isEffective_of_sigma (nN : L → BigFppfOver B S hS)
     (hf : ∀ p : Space.points B S hS U.obj.left.obj, ∃ (l : L)
       (q : Space.points B S hS (N l).obj.left.obj),
         Space.pointsMap B S hS _ (f l).hom.left.hom q = p)
-    (nA : L → BigFppfOver B S hS) (iA : ∀ l, yoneda.obj (nA l) ≅ (famObj D l).1.ambient.obj)
+    (nA : L → BigFppfOver B S hS) (iA : ∀ l, yoneda.obj (nA l) ≅ (famObj D l).val.ambient.obj)
     {VA : BigFppfOver B S hS} (cA : ∀ l, nA l ⟶ VA) (hVA : IsColimit (Cofan.mk VA cA)) :
     D.IsEffective := by
-  obtain ⟨ζ, hζ, m, hm⟩ := exists_sigma_lift_of_base_eq (fun l => (famObj D l).1) N
-    (fun l => (famObj D l).2) nN nA iN iA cN cA hVN hVA
+  obtain ⟨ζ, hζ, m, hm⟩ := exists_sigma_lift_of_base_eq (fun l => (famObj D l).val) N
+    (fun l => (famObj D l).property) nN nA iN iA cN cA hVN hVA
   obtain ⟨d, hd⟩ := Space.SpacesEtale.exists_sigmaRep_desc N nN iN cN hVN U f
   refine isEffective_of_family_of_eq D _ _
     (Space.SpacesEtale.exists_pointsMap_sigmaRepι N nN iN cN hVN)

@@ -173,10 +173,10 @@ lemma gradedImageIso_naturality (T : A ⥤ B) [T.Additive] {X Y : FiniteFiltered
       cokernelComparison (X.obj.filtration.step (FilteredObject.succHom p)) T ≫
         T.map ((FilteredObject.gr p).map f.hom) :=
     cokernel_map_comp_cokernelComparison
-      (X.obj.filtration.step (FilteredObject.succHom p)) T
-      (Y.obj.filtration.step (FilteredObject.succHom p))
-      (f.hom.natTrans.app (op (p + 1))) (f.hom.natTrans.app (op p))
-      (FilteredObject.step_natTrans_app f.hom (FilteredObject.succHom p))
+      (Y.obj.filtration.step (FilteredObject.succHom p)) T
+      (X.obj.filtration.step (FilteredObject.succHom p))
+      (f.hom.natTrans.app (op p)) (f.hom.natTrans.app (op (p + 1)))
+      (FilteredObject.step_natTrans_app f.hom (FilteredObject.succHom p)).symm
   change (FilteredObject.gr p).map (mapFilteredObjectMap T f.hom) ≫
       ((FilteredObject.gr p).map (imageMapOfMonoIso T Y.obj hYm).hom ≫
         (PreservesCokernel.iso T

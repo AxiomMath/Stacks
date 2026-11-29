@@ -138,8 +138,6 @@ namespace Stacks.AlgebraicGeometry.ProjectiveSpaceSections
 universe u
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable (k W : Type u) [CommRing k] [AddCommGroup W] [Module k W]
 
@@ -166,14 +164,14 @@ theorem structureMorphism_appTop_val (c : k) (x : ProjectiveSpectrum.top (gradin
     (hx : x ∈ (⊤ : Opens (ProjectiveSpectrum.top (grading k W)))) :
     HomogeneousLocalization.val
         (((projectiveSpaceOfModuleToSpec k W).appTop
-          ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c)).1 ⟨x, hx⟩) =
+          ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c)).val ⟨x, hx⟩) =
       algebraMap (SymmetricAlgebra k W)
         (Localization x.asHomogeneousIdeal.toIdeal.primeCompl) (algebraMap k _ c) := by
   have h := DFunLike.congr_fun
     (CommRingCat.hom_ext_iff.mp (ΓSpecIso_inv_comp_structureMorphism_appTop k W)) c
   refine Eq.trans (congrArg
     (fun s : Γ(AlgebraicGeometry.Proj (grading k W), ⊤) =>
-      HomogeneousLocalization.val (s.1 ⟨x, hx⟩)) h) ?_
+      HomogeneousLocalization.val (s.val ⟨x, hx⟩)) h) ?_
   refine Eq.trans (toSpecZero_appTop_val (grading k W) (algebraMap k (grading k W 0) c) x) ?_
   rw [SetLike.GradeZero.coe_algebraMap]
 
@@ -183,7 +181,7 @@ theorem degreeZeroRingToGlobalSections_val (z : grading k W 0)
     (x : ProjectiveSpectrum.top (grading k W))
     (hx : x ∈ (⊤ : Opens (ProjectiveSpectrum.top (grading k W)))) :
     HomogeneousLocalization.val
-        ((degreeZeroRingToGlobalSections (grading k W) z).1 ⟨x, hx⟩) =
+        ((degreeZeroRingToGlobalSections (grading k W) z).val ⟨x, hx⟩) =
       algebraMap (SymmetricAlgebra k W)
         (Localization x.asHomogeneousIdeal.toIdeal.primeCompl) (z : SymmetricAlgebra k W) := by
   rw [← Proj.stalkIso'_germ (grading k W) ⊤ x hx
@@ -439,8 +437,6 @@ open Stacks.AlgebraicGeometry.ProjectiveSpaceSections
 open Stacks.SymGraded
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V] [Module.Finite k V]
 

@@ -5,6 +5,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ConstantSheafModules
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.CoefficientChange.IntegralCoefficients
 public import StacksFrontier.CategoryTheory.Sites.GlobalSections.ModuleCohomologyComparison
+-- Imported for the priority it gives Mathlib's `hasColimitsEssentiallySmallSite`.
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
 
 /-!
 # Extension of coefficients stays injective on a torsion-free quotient

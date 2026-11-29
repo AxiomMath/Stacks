@@ -153,27 +153,27 @@ private theorem symbolicDefectTailRange_eq_bot [IsNoetherianRing A] [IsLocalRing
         (Ideal.symbolicDefectCutoff p (n + k) (by omega) hp) }
   let cutoff : ℕ → ℕ := fun k ↦ Ideal.symbolicDefectCutoff p (n + k) (by omega) hp
   let nextSpec (k : ℕ) (x : C k) : ∃ y : C (k + 1),
-      Ideal.symbolicDefectTransition p (show n + k ≤ n + (k + 1) by omega) y.1 = x.1 := by
+      Ideal.symbolicDefectTransition p (show n + k ≤ n + (k + 1) by omega) y.val = x.val := by
     obtain ⟨y, hy, heq⟩ := Ideal.symbolicDefectStableRange_step_surjective p (n + k)
       (cutoff k) (cutoff (k + 1))
-      (fun l hl ↦ Ideal.symbolicDefectCutoff_spec p (n + k) (by omega) hp l hl) x.1 x.2
+      (fun l hl ↦ Ideal.symbolicDefectCutoff_spec p (n + k) (by omega) hp l hl) x.val x.property
     exact ⟨⟨y, hy⟩, heq⟩
   let next (k : ℕ) (x : C k) : C (k + 1) := Classical.choose (nextSpec k x)
   have next_eq (k : ℕ) (x : C k) :
-      Ideal.symbolicDefectTransition p (show n + k ≤ n + (k + 1) by omega) (next k x).1 = x.1 :=
+      Ideal.symbolicDefectTransition p (show n + k ≤ n + (k + 1) by omega) (next k x).val = x.val :=
     Classical.choose_spec (nextSpec k x)
   by_contra hne
   obtain ⟨x₀, hx₀, hx₀ne⟩ := (Submodule.ne_bot_iff _).mp hne
   let X : (k : ℕ) → C k := Nat.rec ⟨x₀, hx₀⟩ (fun k x ↦ next k x)
   have hstep (k : ℕ) :
-      Ideal.symbolicDefectTransition p (show n + k ≤ n + (k + 1) by omega) (X (k + 1)).1 =
-        (X k).1 :=
+      Ideal.symbolicDefectTransition p (show n + k ≤ n + (k + 1) by omega) (X (k + 1)).val =
+        (X k).val :=
     next_eq k (X k)
-  let x := fun k ↦ (X k).1
+  let x := fun k ↦ (X k).val
   have hrepr : ∀ k, ∃ y : A, y ∈ Ideal.symbolicPower p (n + k) ∧
       Ideal.Quotient.mk (p ^ (n + k)) y = (x k).val := fun k ↦
     (Ideal.mem_map_iff_of_surjective (Ideal.Quotient.mk (p ^ (n + k)))
-      Ideal.Quotient.mk_surjective).mp (X k).1.2
+      Ideal.Quotient.mk_surjective).mp (X k).val.property
   choose y hy using hrepr
   have hcompat : ∀ {k l}, k ≤ l → y k - y l ∈ p ^ (n + k) := by
     intro k l hkl

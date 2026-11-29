@@ -89,7 +89,7 @@ private theorem baseChangeLinearMap_comp_one_tmul
       IsScalarTower.of_compHom B (A₁ ⊗[A] B) _
     letI : Module (A₂ ⊗[A₁] (A₁ ⊗[A] B)) (dualizingModule F₁₂) :=
       dualizingModule.instModule F₁₂
-    (dualizingModule.baseChangeTowerEquiv F A₁ A₂).1
+    (dualizingModule.baseChangeTowerEquiv F A₁ A₂).val
         (baseChangeLinearMap F₁ A₂
           (1 ⊗ₜ[A₁ ⊗[A] B] baseChangeLinearMap F A₁ (1 ⊗ₜ[B] m))) =
       baseChangeLinearMap F A₂ (1 ⊗ₜ[B] m) := by
@@ -112,7 +112,7 @@ private theorem baseChangeLinearMap_comp_one_tmul
     (dualizingModule.baseChange F A₁ m)
   have hdirect := baseChangeLinearMap_one_tmul F A₂ m
   rw [← hinner] at houter
-  change (dualizingModule.baseChangeTowerEquiv F A₁ A₂).1
+  change (dualizingModule.baseChangeTowerEquiv F A₁ A₂).val
       (baseChangeLinearMap F₁ A₂
         (1 ⊗ₜ[A₁ ⊗[A] B]
           baseChangeLinearMap F A₁ (1 ⊗ₜ[B] m))) =
@@ -525,9 +525,9 @@ private lemma exists_prime_lift_along_residueField_equiv
     ∃ Q : Ideal (A' ⊗[A] R), Q.IsPrime ∧ Q.LiesOver p' ∧
       Q.comap (Algebra.TensorProduct.includeRight : R →ₐ[A] A' ⊗[A] R).toRingHom = q := by
   let fibers := Ideal.fiberIsoOfBijectiveResidueField (S := R) hres
-  let Q : Ideal (A' ⊗[A] R) := (fibers.symm ⟨q, inferInstance, inferInstance⟩).1
-  let : Q.IsPrime := (fibers.symm ⟨q, inferInstance, inferInstance⟩).2.1
-  let : Q.LiesOver p' := (fibers.symm ⟨q, inferInstance, inferInstance⟩).2.2
+  let Q : Ideal (A' ⊗[A] R) := (fibers.symm ⟨q, inferInstance, inferInstance⟩).val
+  let : Q.IsPrime := (fibers.symm ⟨q, inferInstance, inferInstance⟩).property.1
+  let : Q.LiesOver p' := (fibers.symm ⟨q, inferInstance, inferInstance⟩).property.2
   have hQq : Q.comap
       (Algebra.TensorProduct.includeRight : R →ₐ[A] A' ⊗[A] R).toRingHom = q := by
     exact Ideal.comap_fiberIsoOfBijectiveResidueField_symm hres

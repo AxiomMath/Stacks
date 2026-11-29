@@ -549,7 +549,7 @@ theorem nonempty_isColimit_picardDegreeLocus :
 theorem contains_picardDegreeLocus (d : ℤ) :
     B.Contains (picardDegreeLocus B hX hk f σ hσ d : Scheme.{u}) :=
   (Scheme.size_le_of_isOpenImmersion (picardDegreeLocus B hX hk f σ hσ d).ι).trans_lt
-    (picardSchemeOver B hX hk f).left.2
+    (picardSchemeOver B hX hk f).left.property
 
 /-- The scheme `Pic^d_{X/k}` as an object of the underlying category of the site. -/
 abbrev degreeLocusObj (d : ℤ) : B.Schemes := B.obj (contains_picardDegreeLocus B hX hk f σ hσ d)

@@ -113,7 +113,7 @@ theorem exists_iso_curveFamilyOfScheme_of_base_eq {K : Type u} [Field K]
   change base = _ at hF
   subst hF
   obtain ⟨T, ⟨e⟩⟩ : ∃ T : BigFppfOver B integerBase hZ, Nonempty (total ≅ schemeSpace T) :=
-    ⟨total.1.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso total.1.reprW.symm⟩⟩
+    ⟨total.obj.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso total.obj.reprW.symm⟩⟩
   obtain ⟨⟨T, hT⟩, ⟨⟨⟩⟩, tHom⟩ := T
   obtain rfl : tHom = ObjectProperty.homMk (specULiftZIsTerminal.from _) :=
     ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _)

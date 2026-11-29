@@ -222,7 +222,7 @@ public lemma galoisRootsOfUnity_eq_pow (σ : ksep ≃ₐ[k] ksep) (ζ : rootsOfU
       ζ ^ ((cyclotomicCharacterModN k ksep n σ : ZMod n)).val := by
   have hspec : galoisRingEquivHom k ksep σ ((ζ : ksepˣ) : ksep) =
       ((ζ : ksepˣ) : ksep) ^ ((cyclotomicCharacterModN k ksep n σ : ZMod n)).val :=
-    modularCyclotomicCharacter.spec ksep _ _ ζ.2
+    modularCyclotomicCharacter.spec ksep _ _ ζ.property
   refine rootsOfUnity.coe_injective ?_
   change ((galoisRootsOfUnity k ksep n σ ζ : ksepˣ) : ksep) =
     (((ζ ^ ((cyclotomicCharacterModN k ksep n σ : ZMod n)).val : rootsOfUnity n ksep) :
@@ -247,7 +247,7 @@ public lemma coinvariantsKer_le_comap (g : G) :
       (Stacks.Trace.coinvariantsKer (ρ.comp N.subtype)).comap (ρ g) := by
   rw [Stacks.Trace.coinvariantsKer, Submodule.span_le]
   rintro _ ⟨⟨s, m⟩, rfl⟩
-  have hs : g * (s : G) * g⁻¹ ∈ N := ‹N.Normal›.conj_mem (s : G) s.2 g
+  have hs : g * (s : G) * g⁻¹ ∈ N := ‹N.Normal›.conj_mem (s : G) s.property g
   have hkey : ρ g (ρ (s : G) m - m) =
       ρ ((⟨g * (s : G) * g⁻¹, hs⟩ : N) : G) (ρ g m) - ρ g m := by
     rw [map_sub]

@@ -116,7 +116,7 @@ theorem frobAut_pow_apply (m n : ℕ) (a : towerField k m) :
 /-- The Frobenius of `𝔽_{m!}` has order dividing `m!`. -/
 theorem frobAut_pow_factorial (m : ℕ) : frobAut k m ^ m.factorial = 1 := RingEquiv.ext fun a ↦ by
   rw [frobAut_pow_apply]
-  exact Subtype.ext (by rw [IntermediateField.coe_pow]; exact (mem_frobField k).mp a.2)
+  exact Subtype.ext (by rw [IntermediateField.coe_pow]; exact (mem_frobField k).mp a.property)
 
 /-- The Frobenius fixes the elements of `k`. -/
 theorem frobAut_algebraMap (m : ℕ) (a : k) :

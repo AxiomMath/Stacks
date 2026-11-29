@@ -71,8 +71,7 @@ public theorem jacobianDet_notMem_prime (S : FullRankJacobianSystem R n n) :
   have hsurj : Function.Surjective ⇑M.mulVecLin := by
     rw [← LinearMap.range_eq_top]
     refine Submodule.eq_top_of_finrank_eq ?_
-    change M.rank = Module.finrank K (Fin n → K)
-    rw [hrank, Module.finrank_fin_fun]
+    rw [M.finrank_range_mulVecLin, hrank, Module.finrank_fin_fun]
   have hunit : IsUnit M.det := by
     rw [← Matrix.isUnit_iff_isUnit_det, ← Matrix.mulVec_injective_iff_isUnit]
     simpa only [Matrix.coe_mulVecLin] using

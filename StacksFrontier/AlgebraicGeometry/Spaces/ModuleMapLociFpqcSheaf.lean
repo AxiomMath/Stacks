@@ -82,7 +82,7 @@ private theorem exists_flat_jointlySurjective_baseChangeMap {T : D.SchemesOver} 
     (hR : R ∈ fpqcTopology D.Y T) :
     ∃ (I : Type (u + 1)) (T' : I → D.SchemesOver) (k : ∀ i, T' i ⟶ T), (∀ i, R.arrows (k i)) ∧
       (∀ i, IsFlat B S hS (D.baseChangeMap (k i)).hom) ∧
-        IsJointlySurjective B S hS (fun i => (D.baseChangeSpace (T' i)).1)
+        IsJointlySurjective B S hS (fun i => (D.baseChangeSpace (T' i)).obj)
           fun i => (D.baseChangeMap (k i)).hom := by
   obtain ⟨I, T', k, hk, hcov, hsurj⟩ :=
     exists_isFpqcCovering_jointlySurjective_family_of_mem_fpqcTopology hR

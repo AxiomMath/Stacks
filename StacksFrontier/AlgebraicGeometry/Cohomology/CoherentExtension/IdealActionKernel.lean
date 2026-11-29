@@ -362,7 +362,7 @@ inclusion of `N` is injective on sections. So that kernel too is killed by `J`. 
 theorem smul_eq_zero_of_idealActionLift_eq_zero
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule) (F : X.Modules) (N : F.Submodule)
     (h : ∀ (V : (Opens X)ᵒᵖ) (b : J.toSheafOfModules.val.obj V) (m : F.val.obj V),
-      (show X.presheaf.obj V from b.1) • m ∈ N.toSubmodule.obj V)
+      (show X.presheaf.obj V from b.val) • m ∈ N.toSubmodule.obj V)
     (U : Opens X) (a : J.toSheafOfModules.val.obj (op U))
     (z : ((((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj

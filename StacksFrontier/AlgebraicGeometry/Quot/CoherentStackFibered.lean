@@ -207,30 +207,30 @@ structure ModulePullbackStability (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
   /-- **Stacks 03DO, clause (7).**  The inverse image of a module of finite presentation along a
   morphism of algebraic spaces is of finite presentation. -/
   finitePresentation : ∀ {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y)
-    (F : Modules.{u, u} B S hS Y.1 Y.2), F.IsFinitePresentationOnSite →
+    (F : Modules.{u, u} B S hS Y.obj Y.property), F.IsFinitePresentationOnSite →
       ((modulePullback B S hS g).obj F).IsFinitePresentationOnSite
   /-- **Stacks 05VW.**  In a cartesian square of algebraic spaces, the inverse image of a
   quasi-coherent module flat over the target is flat over the new target. -/
   flat : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
-    {g : Y' ⟶ Y}, IsPullback g' f' f g → ∀ F : Modules.{u, u} B S hS X.1 X.2,
-      F.IsQuasicoherentOnSite → IsFlatOver B S hS X.2 f.hom F →
-      IsFlatOver B S hS X'.2 f'.hom ((modulePullback B S hS g').obj F)
+    {g : Y' ⟶ Y}, IsPullback g' f' f g → ∀ F : Modules.{u, u} B S hS X.obj X.property,
+      F.IsQuasicoherentOnSite → IsFlatOver B S hS X.property f.hom F →
+      IsFlatOver B S hS X'.property f'.hom ((modulePullback B S hS g').obj F)
   /-- **Stacks 0CZJ.**  In a cartesian square of algebraic spaces whose right vertical morphism
   is locally of finite type, the support of the inverse image of a quasi-coherent module of
   finite type whose support is proper over the target is closed and proper over the new
   target. -/
   properSupport : ∀ {X Y X' Y' : AlgebraicSpaces B S hS} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
     {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g)
-    (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.1 X.2),
+    (hf : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property),
       F.IsQuasicoherentOnSite → F.IsFiniteTypeOnSite →
-      ∀ hU : IsClosed (supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F)),
-      IsProperOver B S hS X.2 Y.2 f.hom hf
-          (supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F)) hU →
-      ∃ hU' : IsClosed (supportOfSheaf B S hS X'.1
+      ∀ hU : IsClosed (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)),
+      IsProperOver B S hS X.property Y.property f.hom hf
+          (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) hU →
+      ∃ hU' : IsClosed (supportOfSheaf B S hS X'.obj
           ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g').obj F))),
-        IsProperOver B S hS X'.2 Y'.2 f'.hom
+        IsProperOver B S hS X'.property Y'.property f'.hom
           ((isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback sq hf)
-          (supportOfSheaf B S hS X'.1
+          (supportOfSheaf B S hS X'.obj
             ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g').obj F))) hU'
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
@@ -296,13 +296,6 @@ namespace CoherentHom
 
 variable {D : CoherentSituation B S hS} {A A' A'' : CoherentObject D}
 
-/-- Two equal morphisms of `Coh_{X/Y}` have the same comparison of modules, heterogeneously:
-the type of the comparison depends on the base map, so this is the form in which the comparison
-of modules may be projected out of an equality of morphisms. -/
-private theorem heq_fibre {m n : CoherentHom A A'} (e : m = n) : HEq m.fibre n.fibre := by
-  subst e
-  rfl
-
 /-- Morphisms of `Coh_{X/Y}` with the same base map and equal comparisons of modules are equal. -/
 private theorem mk_eq_mk {b : A.T ⟶ A'.T}
     {f g : (modulePullback B S hS (D.relativeMap b)).obj A'.F ⟶ A.F} {hf : IsIso f}
@@ -321,7 +314,8 @@ private theorem comp_cancel_right (Φ : CoherentHom A' A'') {m n : CoherentHom A
   subst hb
   have := Φ.isIso_fibre
   have h : (CoherentHom.comp (⟨mb, mf, mi⟩ : CoherentHom A A') Φ).fibre =
-      (CoherentHom.comp (⟨mb, nf, ni⟩ : CoherentHom A A') Φ).fibre := eq_of_heq (heq_fibre e)
+      (CoherentHom.comp (⟨mb, nf, ni⟩ : CoherentHom A A') Φ).fibre :=
+    (Arrow.mk_inj _ _).mp (congrArg (fun k : CoherentHom A A'' => Arrow.mk k.fibre) e)
   dsimp only [CoherentHom.comp] at h
   exact mk_eq_mk (Functor.fibreComp_left_injective (D.compComparison mb Φ.base) Φ.fibre h)
 
@@ -401,7 +395,7 @@ theorem coherentProjection_isFiberedInGroupoids_schemesOver
     cd.projection.IsFiberedInGroupoids := by
   let _ : Category.{u + 1} (CoherentObject D) := cd.category
   have key : ∀ {A A' : CoherentObject D} (m : A ⟶ A'),
-      ((Equiv.cast (cd.hom_type A A')) m).base =
+      (cd.homEquiv m).base =
         eqToHom (cd.projection_obj A).symm ≫ cd.projection.map m ≫
           eqToHom (cd.projection_obj A') := by
     intro A A' m
@@ -411,14 +405,14 @@ theorem coherentProjection_isFiberedInGroupoids_schemesOver
   · intro V U f x hx
     refine ⟨CoherentSituation.pullbackObject hst x
         (f ≫ eqToHom (hx.symm.trans (cd.projection_obj x))),
-      (Equiv.cast (cd.hom_type _ _)).symm (CoherentSituation.pullbackHom hst x
+      cd.homEquiv.symm (CoherentSituation.pullbackHom hst x
         (f ≫ eqToHom (hx.symm.trans (cd.projection_obj x)))),
       IsHomLift.of_fac' cd.projection f _ (cd.projection_obj _) hx ?_⟩
     rw [cd.projection_map, Equiv.apply_symm_apply, CoherentSituation.pullbackHom_base]
     simp
   · intro x y z φ ψ f hf
-    obtain ⟨Φ, hΦ⟩ : ∃ m, (Equiv.cast (cd.hom_type y x)) φ = m := ⟨_, rfl⟩
-    obtain ⟨Ψ, hΨ⟩ : ∃ m, (Equiv.cast (cd.hom_type z x)) ψ = m := ⟨_, rfl⟩
+    obtain ⟨Φ, hΦ⟩ : ∃ m, cd.homEquiv φ = m := ⟨_, rfl⟩
+    obtain ⟨Ψ, hΨ⟩ : ∃ m, cd.homEquiv ψ = m := ⟨_, rfl⟩
     obtain ⟨β, hβ⟩ : ∃ b : z.T ⟶ y.T,
         eqToHom (cd.projection_obj z).symm ≫ f ≫ eqToHom (cd.projection_obj y) = b :=
       ⟨_, rfl⟩
@@ -428,15 +422,15 @@ theorem coherentProjection_isFiberedInGroupoids_schemesOver
     obtain ⟨Ψb, Ψf, Ψi⟩ := Ψ
     change β ≫ Φ.base = Ψb at hbase
     subst hbase
-    refine ⟨(Equiv.cast (cd.hom_type z y)).symm
+    refine ⟨(cd.homEquiv (A := z) (A' := y)).symm
       (CoherentSituation.fillIn Φ β Ψf), ⟨?_, ?_⟩, ?_⟩
     · rw [cd.projection_map, Equiv.apply_symm_apply, CoherentSituation.fillIn_base, ← hβ]
       simp
-    · refine (Equiv.cast (cd.hom_type z x)).injective ?_
+    · refine (cd.homEquiv (A := z) (A' := x)).injective ?_
       rw [cd.composition, Equiv.apply_symm_apply, hΦ, hΨ]
       exact CoherentSituation.fillIn_comp Φ β Ψf Ψi
     · intro χ hχ
-      refine (Equiv.cast (cd.hom_type z y)).injective ?_
+      refine (cd.homEquiv (A := z) (A' := y)).injective ?_
       rw [Equiv.apply_symm_apply]
       refine CoherentSituation.eq_fillIn Φ β Ψf Ψi ?_ ?_
       · rw [key χ, hχ.1, hβ]

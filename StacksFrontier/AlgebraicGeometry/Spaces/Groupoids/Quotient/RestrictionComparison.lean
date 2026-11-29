@@ -5,6 +5,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Quotient.Restric
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Stabilizer.RestrictionArrows
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.EquivalenceRelationGroupoid
 public import StacksFrontier.AlgebraicGeometry.Spaces.Limits
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Restricting a groupoid and restricting its relation agree
@@ -428,9 +429,9 @@ noncomputable def Hom.ofMono {G H : GroupoidInAlgebraicSpaces C S hS B}
       map_source := fun T a => congrArg (fun k => k.hom.app T a) hs
       map_target := fun T a => congrArg (fun k => k.hom.app T a) ht
       map_id := fun T x => by
-        have hG := (G.toGroupoidInFunctors.evaluationArrowEquiv T x x (𝟙 x)).2
+        have hG := (G.toGroupoidInFunctors.evaluationArrowEquiv T x x (𝟙 x)).property
         have hH := (H.toGroupoidInFunctors.evaluationArrowEquiv T (φ.hom.app T x)
-          (φ.hom.app T x) (𝟙 _)).2
+          (φ.hom.app T x) (𝟙 _)).property
         refine section_eq_of_mono H ?_ ?_
         · refine (congrArg (fun k => k.hom.app T (G.toGroupoidInFunctors.identity T x)) hs).trans ?_
           exact (congrArg (φ.hom.app T) hG.1).trans hH.1.symm

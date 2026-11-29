@@ -147,7 +147,7 @@ public lemma completionSubtype_injective (N : Submodule R M) :
 /-- The completed inclusion sends the image of `n` to the image of `n`. -/
 private lemma completionSubtype_coe {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [TopologicalSpace M] [IsTopologicalAddGroup M] (N : Submodule R M) (n : N) :
-    completionSubtype N (n : TopologicalCompletion N) = (n.1 : TopologicalCompletion M) := by
+    completionSubtype N (n : TopologicalCompletion N) = (n.val : TopologicalCompletion M) := by
   let : UniformSpace N := IsTopologicalAddGroup.rightUniformSpace N
   let : UniformSpace M := IsTopologicalAddGroup.rightUniformSpace M
   exact Completion.map_coe (isUniformInducing_subtype N).uniformContinuous n
@@ -166,7 +166,7 @@ private lemma completionQuotient_coe {R M : Type*} [CommRing R] [AddCommGroup M]
 omit [TopologicalSpace R] [IsTopologicalRing R] in
 private lemma kernel_completionQuotient_subset_closure (N : Submodule R M) :
     {x | completionQuotient N x = (0 : M ⧸ N)} ⊆
-      closure (range fun n : N ↦ (n.1 : TopologicalCompletion M)) := by
+      closure (range fun n : N ↦ (n.val : TopologicalCompletion M)) := by
   let : UniformSpace M := IsTopologicalAddGroup.rightUniformSpace M
   let : UniformSpace (M ⧸ N) :=
     IsTopologicalAddGroup.rightUniformSpace (M ⧸ N)
@@ -227,7 +227,7 @@ private lemma isClosed_range_completionSubtype (N : Submodule R M) :
 private lemma range_completionSubtype_eq_closure_aux {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] [TopologicalSpace M] [IsTopologicalAddGroup M] (N : Submodule R M) :
     range (completionSubtype N) =
-      closure (range fun x : N ↦ (x.1 : TopologicalCompletion M)) := by
+      closure (range fun x : N ↦ (x.val : TopologicalCompletion M)) := by
   let : UniformSpace N := IsTopologicalAddGroup.rightUniformSpace N
   let : UniformSpace M := IsTopologicalAddGroup.rightUniformSpace M
   refine Subset.antisymm ?_ (closure_minimal ?_ (isClosed_range_completionSubtype N))
@@ -262,7 +262,7 @@ public lemma exact_completionSubtype_completionQuotient (N : Submodule R M) :
       change completionQuotient N (completionSubtype N
         (n : TopologicalCompletion N)) = (0 : TopologicalCompletion (M ⧸ N))
       rw [completionSubtype_coe, completionQuotient_coe,
-        Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero N).mpr n.2, Completion.coe_zero]
+        Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero N).mpr n.property, Completion.coe_zero]
   · intro x hx
     rw [range_completionSubtype_eq_closure_aux]
     exact kernel_completionQuotient_subset_closure N hx
@@ -274,7 +274,7 @@ closure of the image of that submodule. -/
 @[stacks 0ARZ "part (2)"]
 public lemma range_completionSubtype_eq_closure (N : Submodule R M) :
     range (completionSubtype N) =
-      closure (range fun x : N ↦ (x.1 : TopologicalCompletion M)) :=
+      closure (range fun x : N ↦ (x.val : TopologicalCompletion M)) :=
   range_completionSubtype_eq_closure_aux N
 
 end

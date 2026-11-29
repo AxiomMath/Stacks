@@ -85,7 +85,7 @@ theorem isLocalHom_adicCompletionMap {A : Type u} {B : Type v}
   have hcomp : fc.comp (algebraMap A (AdicCompletion (maximalIdeal A) A)) =
       (algebraMap B (AdicCompletion (maximalIdeal B) B)).comp f :=
     adicCompletionMap_comp_algebraMap f _ _ _
-  refine ((IsLocalRing.local_hom_TFAE fc).out 3 1).mp ?_
+  refine ((IsLocalRing.local_hom_tfae fc).out 3 1).mp ?_
   rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map, hcomp, ← Ideal.map_map]
   exact (Ideal.map_mono (map_maximalIdeal_le f)).trans
     (AdicCompletion.maximalIdeal_eq_map (R := B)).ge
@@ -221,8 +221,8 @@ theorem map_maximalIdeal_of_isSeparable
       mS ⊔ maximalIdeal S • (maximalIdeal S : Submodule S S) := by
     simpa [hK, Ideal.smul_eq_mul, pow_two] using hn_le_K
   exact le_antisymm hmS_le_n
-    (Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian (maximalIdeal S))
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥) hn_le_sup)
+    (Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian (maximalIdeal S))
+      (IsLocalRing.ringJacobson_eq_maximalIdeal S).ge hn_le_sup)
 
 end Algebra.FormallyUnramified
 

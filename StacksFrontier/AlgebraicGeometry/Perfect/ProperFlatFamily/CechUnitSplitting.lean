@@ -422,7 +422,7 @@ theorem exists_away_unitSplitting [Finite I]
     rfl
   obtain ⟨z, hz⟩ := (bijective_kerRestrict u hPd hCd).2 ⟨_, hunit_mem⟩
   obtain ⟨a', ha'p, hβa⟩ :=
-    exists_not_mem_isUnit_coord p hg u hr e₀ z.1 _ (congrArg Subtype.val hz) hne
+    exists_not_mem_isUnit_coord p hg u hr e₀ z.val _ (congrArg Subtype.val hz) hne
   let h := g * a'
   have hh : h ∉ p := fun hm => (‹p.IsPrime›.mem_or_mem hm).elim hg ha'p
   let Ah := Localization.Away h
@@ -431,7 +431,7 @@ theorem exists_away_unitSplitting [Finite I]
     RingHom.ext fun x => IsLocalization.Away.awayToAwayRight_eq g a' x
   let Ph := extendScalarsComplex β' P
   have hd0 : Ph.d 0 1 = 0 :=
-    extendScalarsComplex_d_zero_one_eq_zero_of_isUnit P hr e₀ e₁ z.2 β' hβa
+    extendScalarsComplex_d_zero_one_eq_zero_of_isUnit P hr e₀ e₁ z.property β' hβa
   have hPhneg : ∀ i : ℤ, i < 0 → IsZero (Ph.X i) := fun i hi =>
     (ModuleCat.extendScalars.{u, u, u} β').map_isZero (P.isZero_of_isStrictlyGE 0 i (by omega))
   have hPhle : ∀ i : ℤ, b < i → IsZero (Ph.X i) := fun i hi =>

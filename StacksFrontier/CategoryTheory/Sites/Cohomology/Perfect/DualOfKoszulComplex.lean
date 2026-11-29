@@ -300,16 +300,16 @@ def exactPairingKoszulPowerComplexX (n : ℕ) (p : ℤ) :
   letI : HasFiniteBiproducts (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     HasFiniteBiproducts.of_hasFiniteProducts
   letI : ∀ S : AlternatingCech.Idx r p,
-      ExactPairing ((koszulPowerFunctor X f n).obj S.1) ((koszulPowerFunctor X f n).obj S.1) :=
+      ExactPairing ((koszulPowerFunctor X f n).obj S.val) ((koszulPowerFunctor X f n).obj S.val) :=
     fun _ => exactPairingUnit
-  letI : ExactPairing (⨁ fun S : AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.1)
-      (⨁ fun S : AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.1) :=
+  letI : ExactPairing (⨁ fun S : AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.val)
+      (⨁ fun S : AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.val) :=
     ExactPairing.biproduct
   exactPairingCongr
     (biproduct.isoProduct fun S : AlternatingCech.Idx r p =>
-      (koszulPowerFunctor X f n).obj S.1).symm
+      (koszulPowerFunctor X f n).obj S.val).symm
     (biproduct.isoProduct fun S : AlternatingCech.Idx r p =>
-      (koszulPowerFunctor X f n).obj S.1).symm
+      (koszulPowerFunctor X f n).obj S.val).symm
 
 /-- The self-duality of the terms of the Koszul complex, indexed by a pair of degrees summing to
 zero: the shape `CochainComplex.dualComplex` asks a family of degreewise duals to carry. -/

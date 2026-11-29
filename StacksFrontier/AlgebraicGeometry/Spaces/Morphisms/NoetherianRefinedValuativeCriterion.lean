@@ -127,7 +127,7 @@ theorem exists_subfield_valuationSubring {R K : Type u} [CommRing R] [IsDomain R
   have hϖK₀ : (ϖ : K) ∈ K₀ := Subfield.subset_closure (Set.mem_insert _ _)
   let O₀ : ValuationSubring K₀ := Vo.comap K₀.subtype
   let ρ : O₀ →+* Vo :=
-    (K₀.subtype.comp (algebraMap O₀ K₀)).codRestrict Vo (fun x => x.2)
+    (K₀.subtype.comp (algebraMap O₀ K₀)).codRestrict Vo (fun x => x.property)
   have hρ : ∀ x : O₀, ((ρ x : Vo) : K) = ((x : K₀) : K) := fun _ => rfl
   have hρinj : Function.Injective ρ := fun x y h =>
     Subtype.ext (Subtype.ext (by simpa only [hρ] using congrArg Subtype.val h))
@@ -142,7 +142,7 @@ theorem exists_subfield_valuationSubring {R K : Type u} [CommRing R] [IsDomain R
     let z : O₀ := ⟨(x : K₀)⁻¹, by
       change ((((x : K₀)⁻¹ : K₀)) : K) ∈ Vo
       rw [Subfield.coe_inv, ← hwK]
-      exact w.2⟩
+      exact w.property⟩
     refine isUnit_iff_exists_inv.mpr ⟨z, hρinj ?_⟩
     apply Subtype.ext
     rw [map_mul, map_one]
@@ -155,7 +155,7 @@ theorem exists_subfield_valuationSubring {R K : Type u} [CommRing R] [IsDomain R
     have : ρ x = 0 := Subtype.ext h0
     rw [this] at hx
     exact not_isUnit_zero hx
-  let ϖ₀ : O₀ := ⟨⟨ϖ, hϖK₀⟩, ϖ.2⟩
+  let ϖ₀ : O₀ := ⟨⟨ϖ, hϖK₀⟩, ϖ.property⟩
   have hρϖ : ρ ϖ₀ = ϖ := rfl
   have hirr : Irreducible ϖ₀ := by
     refine ⟨fun h => hϖ.not_isUnit (hρϖ ▸ h.map ρ), fun a b hab => ?_⟩
@@ -175,7 +175,7 @@ theorem exists_subfield_valuationSubring {R K : Type u} [CommRing R] [IsDomain R
       rw [← h1, mul_comm, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero n hϖ0), one_mul]
     let v : O₀ := ⟨⟨(u : Vo), by
       rw [huK]
-      exact K₀.mul_mem (x : K₀).2 (K₀.inv_mem (K₀.pow_mem hϖK₀ n))⟩, (u : Vo).2⟩
+      exact K₀.mul_mem (x : K₀).property (K₀.inv_mem (K₀.pow_mem hϖK₀ n))⟩, (u : Vo).property⟩
     have hv : IsUnit v := hρunit v u.isUnit
     refine ⟨n, hv.unit, hρinj ?_⟩
     rw [IsUnit.unit_spec, map_mul, map_pow, hρϖ]
@@ -348,7 +348,7 @@ theorem universallyClosed_of_exists_discreteLift_of_spec (A : CommRingCat.{u})
   -- The scheme-theoretic image `Z` of `W ⟶ X'`.
   let κs := G.map κ
   have hZ : B.Contains κs.image :=
-    Scheme.size_lt_of_isClosedImmersion κs.imageι X'.left.2
+    Scheme.size_lt_of_isClosedImmersion κs.imageι X'.left.property
   let ιsite : B.obj hZ ⟶ X'.left := ObjectProperty.homMk κs.imageι
   let Z : BigFppfOver B S hS := Over.mk (ιsite ≫ X'.hom)
   let ι : Z ⟶ X' := Over.homMk ιsite
@@ -407,7 +407,7 @@ theorem universallyClosed_of_exists_discreteLift_of_spec (A : CommRingCat.{u})
       rw [Scheme.size_Spec] at h1
       exact (le_max_right _ _).trans_lt h1
     have hWcard : #Γ(G.obj W, ⊤) < B.cutoff := by
-      have h1 : (G.obj W).size < B.cutoff := W.left.2
+      have h1 : (G.obj W).size < B.cutoff := W.left.property
       rw [Scheme.size_of_isAffine] at h1
       exact (le_max_right _ _).trans_lt h1
     have hM : max (max #A #Γ(G.obj W, ⊤)) ℵ₀ < B.cutoff :=

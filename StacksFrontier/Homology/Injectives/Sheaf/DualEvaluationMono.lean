@@ -88,7 +88,7 @@ theorem mono_cokernelDesc {A : Type*} [Category A] [Abelian A] {X Y : A} (t : X 
     Mono (cokernel.desc (kernelSubobject t).arrow t (kernelSubobject_arrow_comp t)) := by
   set q := cokernel.desc (kernelSubobject t).arrow t (kernelSubobject_arrow_comp t) with hq
   let e : cokernel (kernelSubobject t).arrow ≅ Abelian.coimage t :=
-    (cokernelEpiComp (kernelSubobjectIso t).inv (kernelSubobject t).arrow).symm.trans
+    (cokernelEpiComp (kernelSubobject t).arrow (kernelSubobjectIso t).inv).symm.trans
       (cokernelIsoOfEq (kernelSubobject_arrow' t))
   have hfac : e.inv ≫ q = Abelian.factorThruCoimage t := by
     apply coequalizer.hom_ext

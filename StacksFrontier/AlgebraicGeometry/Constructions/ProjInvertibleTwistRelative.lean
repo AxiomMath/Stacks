@@ -322,7 +322,7 @@ theorem eq_zero_of_isZero {M : SheafOfModules.{u} (structureSheaf S.sheaf.obj
   refine h2.trans ?_
   change (ConcreteCategory.hom (((0 : M.val ⟶ M.val)).app U)) a = 0
   rw [PresheafOfModules.zero_app]
-  simp
+  exact LinearMap.zero_apply a
 
 /-- **The comparison map in every integer degree.** In a negative degree the source is a zero
 object and there is nothing to choose. -/

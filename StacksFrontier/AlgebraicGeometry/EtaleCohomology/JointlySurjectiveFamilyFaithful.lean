@@ -87,8 +87,8 @@ public theorem eq_of_etaleStalkPresheafFunctor_map_eq
     obtain ⟨W, k, y', hy', heq⟩ :=
       (Φ.toPresheafFiber_eq_iff' (P := G.obj) V p (α.hom.app (op V) a)
         (β.hom.app (op V) a)).1 hgerm
-    refine ⟨W, k, heq, ⟨y'.1 default, ?_⟩⟩
-    have h1 : y'.1 ≫ (SmallEtale.toScheme B X hX).map k = p.1 := congrArg Subtype.val hy'
+    refine ⟨W, k, heq, ⟨y'.val default, ?_⟩⟩
+    have h1 : y'.val ≫ (SmallEtale.toScheme B X hX).map k = p.val := congrArg Subtype.val hy'
     rw [← geometricPointOfEtalePointLift_base B X hX V x, ← h1]
     rfl
   exact G.property.isSeparated _ _ hcov _ _ fun _ _ hf => hf

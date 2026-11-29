@@ -287,7 +287,7 @@ same section, so it is the comparison the source names and not merely some isomo
 lemma universalDerivation_sheafOfDifferentialsIsoOfSharpIso
     (he : e.hom ≫ structureSharpInverseImage B S hS p =
       structureSharpInverseImage B S hS q)
-    {W : (SmallEtale B S hS X.1)ᵒᵖ} (x : (structureRingSheaf B S hS X).obj.obj W) :
+    {W : (SmallEtale B S hS X.obj)ᵒᵖ} (x : (structureRingSheaf B S hS X).obj.obj W) :
     (((sharpIsoHom B S hS p q e he).val.app W).hom)
         ((universalDerivation B S hS p).d x) =
       (universalDerivation B S hS q).d x := by

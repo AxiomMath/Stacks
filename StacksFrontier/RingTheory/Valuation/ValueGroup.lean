@@ -306,7 +306,7 @@ lemma valuation_le_valuation_iff (x y : Kˣ) :
     have : ((x / y : Kˣ) : K) = a := by
       rw [Units.val_div_eq_div_val, ← ha, mul_div_cancel_right₀ _ y.ne_zero]
     rw [this]
-    exact a.2
+    exact a.property
   · intro h
     exact ⟨⟨_, h⟩, by simp⟩
 
@@ -531,7 +531,7 @@ private theorem dvd_of_val_le (a b : A) (ha : a ≠ 0)
   have ha' : algebraMap A K a ≠ 0 := (FaithfulSMul.algebraMap_eq_zero_iff A K).not.mpr ha
   obtain ⟨c, hc⟩ := (val_le_one_iff' A K _).1
     (show gammaVal A K (algebraMap A K b / algebraMap A K a) ≤ 1 by
-      rwa [map_div₀, div_le_one₀ (zero_lt_iff.2 (val_ne_zero' A K ha))])
+      rwa [map_div₀, div_le_one₀ (pos_iff_ne_zero.2 (val_ne_zero' A K ha))])
   exact ⟨c, FaithfulSMul.algebraMap_injective A K <| by rw [map_mul, hc, mul_div_cancel₀ _ ha']⟩
 
 /-- An ideal containing a nonzero `a` contains every `b` with `v b ≤ v a`. -/
@@ -673,9 +673,9 @@ with inverse `Ψ`. -/
 noncomputable def idealEquivValueGroupIdeal :
     Ideal A ≃ {I : Set (Gamma A K) // IsIdealGamma A K I} where
   toFun 𝔞 := ⟨gammaPhi A K (𝔞 : Set A), isIdealGamma_gammaPhi A K 𝔞⟩
-  invFun I := gammaPsiIdeal A K I.1 I.2
+  invFun I := gammaPsiIdeal A K I.val I.property
   left_inv 𝔞 := SetLike.coe_injective (gammaPsi_gammaPhi A K 𝔞)
-  right_inv I := Subtype.ext (gammaPhi_gammaPsi A K I.1 I.2)
+  right_inv I := Subtype.ext (gammaPhi_gammaPsi A K I.val I.property)
 
 /-- **Stacks tag 00IH.**  Let `A` be a valuation ring with fraction field `K`
 and value group `Γ = ValueGroup A K`.  The ideals of `A` are in
@@ -685,8 +685,8 @@ inclusion-preserving bijection with the ideals of `Γ` (`IsIdealGamma`), via
 @[stacks 00IH]
 theorem ideals_correspond_to_valueGroupIdeals :
     ∃ e : Ideal A ≃ {I : Set (Gamma A K) // IsIdealGamma A K I},
-      (∀ 𝔞 𝔟 : Ideal A, 𝔞 ≤ 𝔟 ↔ (e 𝔞).1 ⊆ (e 𝔟).1) ∧
-        (∀ 𝔞 : Ideal A, 𝔞.IsPrime ↔ IsPrimeIdealGamma A K (e 𝔞).1) :=
+      (∀ 𝔞 𝔟 : Ideal A, 𝔞 ≤ 𝔟 ↔ (e 𝔞).val ⊆ (e 𝔟).val) ∧
+        (∀ 𝔞 : Ideal A, 𝔞.IsPrime ↔ IsPrimeIdealGamma A K (e 𝔞).val) :=
   ⟨idealEquivValueGroupIdeal A K, subset_iff_gammaPhi_subset A K, fun 𝔞 =>
     ⟨isPrimeIdealGamma_gammaPhi A K 𝔞, fun h =>
       isPrime_gammaPsi A K _ h 𝔞 (gammaPsi_gammaPhi A K 𝔞).symm⟩⟩

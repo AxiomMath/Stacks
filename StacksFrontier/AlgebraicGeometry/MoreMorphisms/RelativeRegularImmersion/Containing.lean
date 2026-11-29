@@ -587,7 +587,7 @@ theorem ι_appLE_top (V : X.Opens) (h : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹�
 theorem appLE_comp_ι_top (f : X ⟶ S) (V : X.Opens) {W : S.Opens} (hVW : V ≤ f ⁻¹ᵁ W)
     (hle : (⊤ : V.toScheme.Opens) ≤ (V.ι ≫ f) ⁻¹ᵁ W) :
     (V.ι ≫ f).appLE W ⊤ hle = f.appLE W V hVW ≫ V.topIso.inv := by
-  have h : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun z _ => z.2
+  have h : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun z _ => z.property
   rw [← ι_appLE_top V h]
   exact (Scheme.Hom.appLE_comp_appLE V.ι f W V ⊤ hVW h).symm
 
@@ -618,7 +618,7 @@ theorem isRelativeQuasiRegularImmersion_subschemeι_of_chart (f : X ⟶ S) {W : 
   refine ⟨?_, isQuasiRegularImmersion_subschemeι_of_isWeaklyRegular Z _ hZtop
     (isWeaklyRegular_topIso_inv a hwr)⟩
   have _ : IsAffine Z.subscheme := isAffine_of_isAffineHom Z.subschemeι
-  have hle : (⊤ : V.toScheme.Opens) ≤ (V.ι ≫ f) ⁻¹ᵁ W := fun z _ => hVW z.2
+  have hle : (⊤ : V.toScheme.Opens) ≤ (V.ι ≫ f) ⁻¹ᵁ W := fun z _ => hVW z.property
   have hflatZ : ((Ideal.Quotient.mk (Z.ideal ⟨⊤, hVtop⟩)).comp
       ((V.ι ≫ f).appLE W ⊤ hle).hom).Flat := by
     rw [hZtop, ← map_span_range_eq V.topIso.inv.hom a, appLE_comp_ι_top f V hVW hle,

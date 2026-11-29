@@ -123,12 +123,12 @@ lies over the base of its approximation. -/
 theorem approximationFunctor_base_eq (hp : p.IsFiberedInGroupoids)
     (x : CompleteLocalObjects B S hS p) :
     ∃ (hx : B.Contains (Spec (.of ((approximationFunctor B S hS p hp).obj x).base.R)))
-      (r : ∀ n, ((approximationFunctor B S hS p hp).obj x).level n ⟶ x.obj.1)
-      (β : baseOver B S hS ((approximationFunctor B S hS p hp).obj x).base hx ⟶ p.obj x.obj.1),
+      (r : ∀ n, ((approximationFunctor B S hS p hp).obj x).level n ⟶ x.obj.obj)
+      (β : baseOver B S hS ((approximationFunctor B S hS p hp).obj x).base hx ⟶ p.obj x.obj.obj),
       ∀ n, eqToHom (((approximationFunctor B S hS p hp).obj x).level_eq n).symm ≫ p.map (r n) =
         restrictionToBase B S hS _ hx (((approximationFunctor B S hS p hp).obj x).contains) n ≫
           β := by
-  obtain ⟨r, hbase, -, -, -, hscheme⟩ := (approximationFunctorData B S hS p hp).2
+  obtain ⟨r, hbase, -, -, -, hscheme⟩ := (approximationFunctorData B S hS p hp).property
   set G := approximationFunctor B S hS p hp
   have hx : B.Contains (Spec (.of (G.obj x).base.R)) := by
     rw [hbase x]; exact chosenContains B S hS p x.obj
@@ -173,7 +173,7 @@ theorem not_isEffective_of_classes (hp : p.IsFiberedInGroupoids)
     ¬ FormalObject.IsEffective B S hS p hp ξ := by
   rintro ⟨x, ⟨e⟩⟩
   obtain ⟨hx, r, β, hβ⟩ := approximationFunctor_base_eq B S hS hp x
-  obtain ⟨n, hn⟩ := hnot (P.map (e.inv.baseMapOver B S hS hξ hx ≫ β).op (cl x.obj.1))
+  obtain ⟨n, hn⟩ := hnot (P.map (e.inv.baseMapOver B S hS hξ hx ≫ β).op (cl x.obj.obj))
   apply hn
   have key : (eqToHom (ξ.level_eq n) ≫ restrictionToBase B S hS ξ.base hξ ξ.contains n) ≫
       (e.inv.baseMapOver B S hS hξ hx ≫ β) = p.map (e.inv.app n ≫ r n) := by

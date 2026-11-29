@@ -5,6 +5,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Basic
 public import StacksFrontier.AlgebraicGeometry.Spaces.Valuative.Criterion
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.FibreProducts
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Finite separable extensions in the existence valuative criterion

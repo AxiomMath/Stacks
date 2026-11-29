@@ -787,7 +787,7 @@ private def rebaseEquivalence :
 private def fiberInclusion (T : Over (yoneda.obj (Over.mk a))) :
     (rebaseEquivalence a).functor.obj T ⟶
       (OverShriek.relocalizeRestrict a).obj T.left where
-  app W := ↾fun s => s.1
+  app W := ↾fun s => s.val
   naturality := by intros; rfl
 
 @[implicit_reducible]
@@ -802,7 +802,7 @@ private theorem fiber_isPullback (T : Over (yoneda.obj (Over.mk a))) :
   have hc : fiberInclusion a T ≫ ((Over.post (OverShriek.relocalizeRestrict a)).obj T).hom =
       fiberTerminalMap a T ≫ sectionMap a := by
     ext W s
-    exact s.2
+    exact s.property
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk hc (fun t => ?_) ?_ ?_ ?_)
   · refine { app := fun W => ↾fun x => ⟨t.fst.app W x, ?_⟩
              naturality := ?_ }

@@ -200,9 +200,9 @@ theorem forall_isZero_hgroup_one_of_hgeneric [IsNoetherian X]
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
             G'.toSheafOfModules.IsCoherent ∧
-            (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.1)),
-              (Scheme.Modules.Hom.app G'.ι U.1 s : Γ(G, U.1)) ∈
-                J.ideal U • (⊤ : Submodule Γ(X, U.1) Γ(G, U.1))) ∧
+            (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
+              (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
+                J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
             Function.Surjective
               (((TopCat.Presheaf.stalkFunctor Ab
                 (I.subschemeι (genericPoint I.subscheme))).map
@@ -248,9 +248,9 @@ theorem isAffine_of_isFinite_surjective_of_hgeneric {Y : Scheme.{u}} (f : Y ⟶ 
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
             G'.toSheafOfModules.IsCoherent ∧
-            (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.1)),
-              (Scheme.Modules.Hom.app G'.ι U.1 s : Γ(G, U.1)) ∈
-                J.ideal U • (⊤ : Submodule Γ(X, U.1) Γ(G, U.1))) ∧
+            (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
+              (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
+                J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
             Function.Surjective
               (((TopCat.Presheaf.stalkFunctor Ab
                 (I.subschemeι (genericPoint I.subscheme))).map

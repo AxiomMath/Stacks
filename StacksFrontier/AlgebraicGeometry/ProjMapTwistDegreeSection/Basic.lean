@@ -177,7 +177,7 @@ public theorem head_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
       pullbackSection (baseChange 𝒮 ℬ ψ hdom)
         ((Scheme.Modules.pullback (mapDomain 𝒮 ℬ ψ).ι).obj (twistingSheaf ℬ (n : ℤ)))
         (pullbackSection (mapDomain 𝒮 ℬ ψ).ι (twistingSheaf ℬ (n : ℤ))
-          (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.2⟩)) :=
+          (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩)) :=
   comp_comp_app_of _ _ _ ⊤
     (pullbackCongr_inv_pullbackSection (baseChange_comp_mapHom 𝒮 ℬ ψ hψ hdom)
       (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a))
@@ -228,9 +228,9 @@ public theorem composite_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
             (twistingSheaf ℬ (n : ℤ)))).val.app (op ⊤))
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
           (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.2⟩ :=
+      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
   (comp_app_of _ _ ⊤ (head_degreeSection ψ hψ hdom n a)).trans
-    (tail_degreeSection ψ hdom n ⟨ψ a, ψ.map_mem a.2⟩)
+    (tail_degreeSection ψ hdom n ⟨ψ a, ψ.map_mem a.property⟩)
 
 /-- **The named comparison carries the pulled-back global section of `𝒪(n)` attached to a
 homogeneous element `a` to the global section attached to `ψ a`.**
@@ -245,7 +245,7 @@ public theorem pullbackTwistCompositeIso_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
     (pullbackTwistCompositeIso ψ hψ hdom (n : ℤ) htw).hom.val.app (op ⊤)
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
           (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.2⟩ :=
+      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
   composite_degreeSection ψ hψ hdom n a
 
 /-- **The named comparison, from the same hypotheses as
@@ -280,7 +280,7 @@ public theorem pullbackTwistIso_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
     (pullbackTwistIso ψ hψ hsurj hgen (n : ℤ)).hom.val.app (op ⊤)
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
           (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.2⟩ :=
+      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
   pullbackTwistCompositeIso_degreeSection ψ hψ _ n _ a
 
 end Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection

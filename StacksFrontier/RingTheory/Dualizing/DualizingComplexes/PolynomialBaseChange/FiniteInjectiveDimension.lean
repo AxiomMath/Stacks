@@ -270,13 +270,13 @@ private theorem finiteInjectiveDimension_polynomialExtension
       rw [show f = algebraMap R (Polynomial R) from rfl, RingHom.flat_algebraMap_iff]
       infer_instance
     letI : PreservesFiniteLimits F :=
-      StacksDraft.TorAmplitude.preservesFiniteLimits_extendScalars hf
+      ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
     letI : PreservesFiniteColimits F := inferInstance
     letI : F.Additive := StacksDraft.TorAmplitude.additive_extendScalars hf
     StacksDraft.InjectiveDimension.HasFiniteInjectiveDimension
       (F.mapDerivedCategory.obj K) := by
   intro f F hf
-  let : PreservesFiniteLimits F := StacksDraft.TorAmplitude.preservesFiniteLimits_extendScalars hf
+  let : PreservesFiniteLimits F := ModuleCat.preservesFiniteLimits_extendScalars_of_flat hf
   let : PreservesFiniteColimits F := inferInstance
   let : F.Additive := StacksDraft.TorAmplitude.additive_extendScalars hf
   have hF : ∀ (M : ModuleCat.{w} R), Injective M →

@@ -220,11 +220,11 @@ This is the step the source performs with `T = K^∨ ⊗^L_O -`, after which the
 Stacks 0G22 at `U = X₀`. -/
 theorem hom_coproduct_bijective_of_reduction
     (B : Set X.C) (Cov : ∀ U : X.C, Set (PreZeroHypercover.{c} U))
-    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F → F.sieve₀ ∈ X.J U)
-    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F → HasIntersectionsIn B F)
-    (hcofinal : ∀ (U : X.C), B U → ∀ S ∈ X.J U,
-      ∃ F : PreZeroHypercover.{c} U, Cov U F ∧ F.sieve₀ ≤ S)
-    (X₀ : X.C) (hX₀ : B X₀)
+    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U → F.sieve₀ ∈ X.J U)
+    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U → HasIntersectionsIn B F)
+    (hcofinal : ∀ (U : X.C), U ∈ B → ∀ S ∈ X.J U,
+      ∃ F : PreZeroHypercover.{c} U, F ∈ Cov U ∧ F.sieve₀ ≤ S)
+    (X₀ : X.C) (hX₀ : X₀ ∈ B)
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
@@ -314,11 +314,11 @@ this is Stacks 0G22 at `U = X₀`. The reduction is constructed, and Stacks 09JC
 `StacksFrontier.Topology.Sheaves.Cohomology.CompactObjects.PerfectObjectsOnAQuasiCompactSite`. -/
 theorem hom_coproduct_bijective_of_isPerfect
     (B : Set X.C) (Cov : ∀ U : X.C, Set (PreZeroHypercover.{c} U))
-    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F → F.sieve₀ ∈ X.J U)
-    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), Cov U F → HasIntersectionsIn B F)
-    (hcofinal : ∀ (U : X.C), B U → ∀ S ∈ X.J U,
-      ∃ F : PreZeroHypercover.{c} U, Cov U F ∧ F.sieve₀ ≤ S)
-    (X₀ : X.C) (hX₀ : B X₀)
+    (hCov : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U → F.sieve₀ ∈ X.J U)
+    (hfinite : ∀ (U : X.C) (F : PreZeroHypercover.{c} U), F ∈ Cov U → HasIntersectionsIn B F)
+    (hcofinal : ∀ (U : X.C), U ∈ B → ∀ S ∈ X.J U,
+      ∃ F : PreZeroHypercover.{c} U, F ∈ Cov U ∧ F.sieve₀ ≤ S)
+    (X₀ : X.C) (hX₀ : X₀ ∈ B)
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hK : X.IsPerfect K)
     {I : Type i} [DecidableEq I]

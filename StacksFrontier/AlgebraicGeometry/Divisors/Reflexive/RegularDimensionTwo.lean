@@ -132,8 +132,8 @@ theorem Module.free_of_isReflexive_of_ringKrullDim_le_two {R M : Type*} [CommRin
       exact WithBot.coe_le_coe.mp hupper
     have hmax : IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) ≠ ⊤ := by
       intro htop
-      have h := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ Module.Finite.fg_top htop.ge
-        (by simpa using (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal R) bot_ne_top).ge)
+      have h := Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ Module.Finite.fg_top htop.ge
+        (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
       exact top_ne_bot h
     have hdepthSup : Module.depthSup R (IsLocalRing.maximalIdeal R) M =
         Module.depth R (IsLocalRing.maximalIdeal R) M := by

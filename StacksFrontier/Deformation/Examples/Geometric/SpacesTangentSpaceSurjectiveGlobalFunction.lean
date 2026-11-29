@@ -54,11 +54,11 @@ local instance (priority := high) hasLimitsOfShape_discrete_presheafType₀_spac
     {C : Type*} [Category C] (K : Type) : HasLimitsOfShape (Discrete K) (C ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
-/-- Sheaves of sets have a terminal object, stated directly so that instance search does not
-time out. -/
+/-- Sheaves of sets have a terminal object, the constant sheaf on `PUnit`, given directly so that
+instance search does not time out. -/
 local instance (priority := high) hasTerminal_sheafType_spaceSurjGlobalFunction
     {C : Type*} [Category C] (J : GrothendieckTopology C) : HasTerminal (Sheaf J (Type u)) :=
-  inferInstanceAs (HasLimitsOfShape (Discrete PEmpty) (Sheaf J (Type u)))
+  (Sheaf.isTerminalTerminal J Types.isTerminalPUnit).hasTerminal
 
 namespace Deformation.Examples
 
@@ -113,7 +113,7 @@ local notation "hU" => contains_spaceSurj_chartRealizedScheme B hΛ hSpec X hX t
 `𝒪_{X'}` whose inverse image along `X ⟶ X'`, read in `𝒜`, is `e`. -/
 def spaceSurjEpsSet :
     ⊤_ Sheaf (SmallEtale.topology B (Spec (.of Λ)) hΛ
-        (spaceSurjAmbient B hΛ hSpec X hX toK P).1) (Type u) ⟶
+        (spaceSurjAmbient B hΛ hSpec X hX toK P).obj) (Type u) ⟶
       (sheafCompose _ (forget CommRingCat.{u})).obj
         (smallEtaleRingedTopos B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P)).O :=
   (Equiv.ofBijective _ ((E).bijective_globalSectionMap_thickeningImmersion Pp hU hU _)).symm
@@ -141,7 +141,7 @@ theorem globalSectionMap_spaceSurjEpsSet :
 
 /-- **The global function `ε` of `X'`.** -/
 abbrev spaceSurjEps :
-    globalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).1 :=
+    globalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).obj :=
   globalFunctionsOfSection (spaceSurjEpsSet B hΛ hSpec X hX toK P)
 
 /-- **`ε² = 0`.** -/
@@ -167,14 +167,14 @@ abbrev spaceDualNumbers : ArtinianLocalAlgCat.{u, u, u} Λ k :=
 
 /-- The pullback of functions along `X' ⟶ Spec k`, from `k`. -/
 abbrev spaceSurjConstants : k →+* globalFunctions B (Spec (.of Λ)) hΛ
-    (spaceSurjAmbient B hΛ hSpec X hX toK P).1 :=
+    (spaceSurjAmbient B hΛ hSpec X hX toK P).obj :=
   (pullbackToGlobalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P)
     (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)) (spaceSurjToBase B hΛ hSpec X hX toK P)).comp
     (spaceDefoAlgebraEquiv (B := B) (hΛ := hΛ) (hSpec := hSpec) (residueFieldBase Λ k)).toRingHom
 
 /-- **`k[ε] ⟶ Γ(X', 𝒪_{X'})`, `a + bε ↦ a + bε`.** -/
 def spaceSurjDualHom : spaceDualNumbers (Λ := Λ) (k := k) →+*
-    globalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).1 where
+    globalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).obj where
   toFun r := spaceSurjConstants B hΛ hSpec X hX toK P
       (TrivSqZeroExt.fst (R := k)
         (M := (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj (FGModuleCat.of k k)) r) +
@@ -264,7 +264,7 @@ abbrev spaceDualRetraction :
 abbrev spaceSurjFunctions :
     Γ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).obj
         (spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k))), ⊤) →+*
-      globalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).1 :=
+      globalFunctions B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).obj :=
   (spaceSurjDualHom B hΛ hSpec X hX toK P).comp
     (spaceDefoAlgebraEquiv (B := B) (hΛ := hΛ) (hSpec := hSpec) _).symm.toRingHom
 
@@ -304,8 +304,8 @@ def spaceSurjToDual :
   haveI := isAffine_toScheme_spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)
   haveI := isAffine_toScheme_spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k))
   ((morphismToAffineOverEquiv B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P)
-    (spaceDualRetraction B hΛ hSpec) (spaceSurjToBase B hΛ hSpec X hX toK P)).1.symm
-      ⟨spaceSurjFunctions B hΛ hSpec X hX toK P, spaceSurjFunctions_comp B hΛ hSpec X hX toK P⟩).1
+    (spaceDualRetraction B hΛ hSpec) (spaceSurjToBase B hΛ hSpec X hX toK P)).val.symm
+      ⟨spaceSurjFunctions B hΛ hSpec X hX toK P, spaceSurjFunctions_comp B hΛ hSpec X hX toK P⟩).val
 
 /-- `X' ⟶ Spec k[ε]` is a morphism over `Spec k`: followed by the retraction
 `Spec k[ε] ⟶ Spec k`, it is `X' ⟶ Spec k`. -/
@@ -315,8 +315,9 @@ theorem spaceSurjToDual_comp :
   haveI := isAffine_toScheme_spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)
   haveI := isAffine_toScheme_spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k))
   ((morphismToAffineOverEquiv B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P)
-    (spaceDualRetraction B hΛ hSpec) (spaceSurjToBase B hΛ hSpec X hX toK P)).1.symm
-      ⟨spaceSurjFunctions B hΛ hSpec X hX toK P, spaceSurjFunctions_comp B hΛ hSpec X hX toK P⟩).2
+    (spaceDualRetraction B hΛ hSpec) (spaceSurjToBase B hΛ hSpec X hX toK P)).val.symm
+      ⟨spaceSurjFunctions B hΛ hSpec X hX toK P,
+          spaceSurjFunctions_comp B hΛ hSpec X hX toK P⟩).property
 
 /-- The pullback of functions along `X' ⟶ Spec k[ε]` is `Γ(Spec k[ε]) ⟶ Γ(X', 𝒪_{X'})`. -/
 theorem pullbackToGlobalFunctions_spaceSurjToDual :
@@ -327,8 +328,8 @@ theorem pullbackToGlobalFunctions_spaceSurjToDual :
   have := isAffine_toScheme_spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k))
   let e := morphismToAffineOverEquiv B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P)
     (spaceDualRetraction B hΛ hSpec) (spaceSurjToBase B hΛ hSpec X hX toK P)
-  exact (e.2 (e.1.symm ⟨_, spaceSurjFunctions_comp B hΛ hSpec X hX toK P⟩)).symm.trans
-    (congrArg Subtype.val (e.1.apply_symm_apply _))
+  exact (e.property (e.val.symm ⟨_, spaceSurjFunctions_comp B hΛ hSpec X hX toK P⟩)).symm.trans
+    (congrArg Subtype.val (e.val.apply_symm_apply _))
 
 end Deformation.Examples
 

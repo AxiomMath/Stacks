@@ -513,7 +513,7 @@ theorem exists_isAffineOpen_lift_of_formallyEtale_yonedaMap
       (W : Set ((BigFppfOver.toScheme B S hS).obj P)) := by
     rintro y ⟨x, rfl⟩
     rw [Scheme.Hom.comp_apply]
-    exact hpre x.2
+    exact hpre x.property
   have hranW' : Set.range ((i ⁻¹ᵁ V').ι ≫ a).base ⊆ Set.range W.ι.base := by
     rwa [Scheme.Opens.range_ι]
   have hranU : Set.range (V'.ι ≫ h).base ⊆ Set.range U.ι.base := by

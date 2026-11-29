@@ -221,7 +221,7 @@ private lemma tilde_map_smul_id (A : Type u) [CommRing A] (M : ModuleCat.{u} A) 
   ext U x
   apply Subtype.ext
   funext y
-  change (LocalizedModule.map y.1.asIdeal.primeCompl (a • LinearMap.id)) (x.val y) = _
+  change (LocalizedModule.map y.val.asIdeal.primeCompl (a • LinearMap.id)) (x.val y) = _
   rw [map_smul, LocalizedModule.map_id]
   change a • x.val y = algebraMap A (Localization.AtPrime y.val.asIdeal) a • x.val y
   exact (IsScalarTower.algebraMap_smul (Localization.AtPrime y.val.asIdeal) a (x.val y)).symm

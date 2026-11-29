@@ -115,7 +115,7 @@ theorem formalObjectNeighbourhoodMap_comp :
   refine Eq.trans ?_ (uliftYonedaEquiv_symm_comp _ _).symm
   congr 1
   refine Eq.trans ?_ (zeroLocusCompletionLift_apply
-    (fun k => (formalObjectAlgebraization hW hred A hA w hw k).1)
+    (fun k => (formalObjectAlgebraization hW hred A hA w hw k).val)
     (fun _ _ h => formalObjectAlgebraization_compatible hW hred A hA w hw h)
     (idealNeighbourhoodι _ k) (hasImageIn_formalObjectNeighbourhood hred A hA w k) (𝟙 _)
     (Category.id_comp _)).symm
@@ -183,14 +183,14 @@ theorem isPullback_formalObjectCompletion (k : ℕ) :
   obtain ⟨⟨⟨φ⟩, hφ⟩, hs⟩ := hg
   have hnat := (NatTrans.naturality_apply (reductionNeighbourhoodι i k).hom g.op x).trans
     ((congrArg (W.obj.map g.op) hxy).trans (NatTrans.naturality_apply xh.hom g.op y).symm)
-  have hxg : ((reductionNeighbourhoodSheaf i k).obj.map g.op x).1 =
+  have hxg : ((reductionNeighbourhoodSheaf i k).obj.map g.op x).val =
       xh.hom.app (op V) ((Jt.toSheafify P.toFunctor).app (op V) ⟨ULift.up φ, hφ⟩) := by
     rw [hs]
     exact hnat
   have hK := isReductionIdeal_formalObjectCompletion hW hred A hA w hw φ hφ
   rw [← hxg] at hK
   have hmem := (mem_reductionNeighbourhood_iff k hK).1
-    ((reductionNeighbourhoodSheaf i k).obj.map g.op x).2
+    ((reductionNeighbourhoodSheaf i k).obj.map g.op x).property
   have hle : formalObjectIdeal hred A hA w ^ (k + 1) ≤ RingHom.ker (chartRing φ) := by
     rw [← Ideal.map_eq_bot_iff_le_ker, Ideal.map_pow]
     exact hmem
@@ -290,7 +290,7 @@ theorem isRepresentableByAlgebraicSpacesULift_formalObjectCompletion :
     (Jt.uliftYoneda.{u + 1}.obj T) (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T)
   have hUk (k : K) : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback (a k) f').obj := by
     have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-        ((BigAffineFppf.inclusion B S hS).obj (V k))) := (V k).2
+        ((BigAffineFppf.inclusion B S hS).obj (V k))) := (V k).property
     have h1 := isAlgebraicSpaceULift_pullback_formalObjectCompletion_of_isAffine hW hred A hA w hw
       ((a k ≫ ξS).hom)
     have hsq := (((IsPullback.of_hasPullback (a k) f').flip.paste_horiz

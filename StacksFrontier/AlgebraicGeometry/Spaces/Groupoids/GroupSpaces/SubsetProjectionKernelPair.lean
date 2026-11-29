@@ -102,7 +102,8 @@ theorem subsetProjectionSection_comp {n : ℕ} {I J : Finset (Fin n)} (h : J ⊆
       𝟙 (projectiveLinePower k B hk J) := by
   refine Pi.hom_ext _ _ fun j => ?_
   rw [Category.assoc, Pi.map'_comp_π, Category.comp_id, subsetProjectionSection, Pi.lift_comp_π,
-    dite_eq_left (show ((⟨(j : Fin n), h j.2⟩ : I) : Fin n) ∈ J from j.2), Category.id_comp]
+    dite_eq_left (show ((⟨(j : Fin n), h j.property⟩ : I) : Fin n) ∈ J from j.property),
+        Category.id_comp]
 
 /-! ### The kernel pair -/
 
@@ -162,7 +163,7 @@ theorem subsetKernelPair_comp_subsetProjection {I J : Finset (Fin n)} (h : J ⊆
       subsetKernelPairSnd k B hk I J ≫ subsetProjection k B hk h := by
   refine Pi.hom_ext _ _ fun j => ?_
   simp only [Category.assoc, Pi.map'_comp_π, Category.comp_id]
-  rw [subsetKernelPairFst_comp_π_of_mem k B hk (⟨(j : Fin n), h j.2⟩ : I) j.2,
+  rw [subsetKernelPairFst_comp_π_of_mem k B hk (⟨(j : Fin n), h j.property⟩ : I) j.property,
     subsetKernelPairSnd_comp_π]
 
 /-- **The power of the projective line indexed by the coordinates of `I` outside `J` together
@@ -190,7 +191,8 @@ theorem isPullback_subsetKernelPair {I J : Finset (Fin n)} (h : J ⊆ I) :
       simp only [Category.assoc, Pi.map'_comp_π, Category.comp_id] at hc
       refine Eq.trans ?_ (congrArg
         (fun a : I => s.fst ≫ Pi.π (fun _ : I => projectiveLineFunctor k B hk) a)
-        (Subtype.ext rfl : (⟨((⟨(i : Fin n), hi⟩ : J) : Fin n), h (⟨(i : Fin n), hi⟩ : J).2⟩ : I)
+        (Subtype.ext
+            rfl : (⟨((⟨(i : Fin n), hi⟩ : J) : Fin n), h (⟨(i : Fin n), hi⟩ : J).property⟩ : I)
           = i))
       exact hc.symm
     · rw [Category.assoc, subsetKernelPairFst_comp_π_of_notMem k B hk i hi, Pi.lift_comp_π]
@@ -203,7 +205,7 @@ theorem isPullback_subsetKernelPair {I J : Finset (Fin n)} (h : J ⊆ I) :
     cases b with
     | inl a =>
       change m ≫ _ = s.fst ≫ Pi.π (fun _ : I => projectiveLineFunctor k B hk) (a : I)
-      rw [← hm₁, Category.assoc, subsetKernelPairFst_comp_π_of_notMem k B hk (a : I) a.2]
+      rw [← hm₁, Category.assoc, subsetKernelPairFst_comp_π_of_notMem k B hk (a : I) a.property]
     | inr i =>
       change m ≫ _ = s.snd ≫ Pi.π (fun _ : I => projectiveLineFunctor k B hk) i
       rw [← hm₂, Category.assoc, subsetKernelPairSnd_comp_π]

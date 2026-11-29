@@ -118,13 +118,13 @@ square for it commutes as soon as both of its routes satisfy the equation. -/
 public theorem tensorFormsCompletionLevelEquiv_unique (i : ℕ)
     (F : (M ⊗[AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B]
         dividedPowerDifferentialForms (A := A)
-          (DividedPowers.completedDividedPowers J delta p hp).1 i) →+
+          (DividedPowers.completedDividedPowers J delta p hp).val i) →+
       M ⊗[AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B]
         ↥(⋀[AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B]^i
           (AdicCompletion (DividedPowers.pAdicIdeal (A := B) p)
             (dividedPowerDifferentials (A := A) delta))))
     (hF : ∀ (m : M) (v : Fin i → dividedPowerDifferentials (A := A)
-        (DividedPowers.completedDividedPowers J delta p hp).1),
+        (DividedPowers.completedDividedPowers J delta p hp).val),
       F (m ⊗ₜ exteriorPower.ιMulti
           (AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) i v) =
         tensorExteriorPowerEquivOfBaseChange

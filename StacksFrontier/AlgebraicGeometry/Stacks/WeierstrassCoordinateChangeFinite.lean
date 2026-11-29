@@ -69,7 +69,7 @@ theorem CommRingCat.eq_top_of_isPushout {R B C P : CommRingCat.{u}} {f : R ⟶ B
     rw [hd]
     rfl
   rw [← this]
-  exact (d x).2
+  exact (d x).property
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
@@ -123,7 +123,7 @@ theorem mem_integralClosure_variableChange {R A : Type*} [CommRing R] [CommRing 
     have hW : WJ.map (algebraMap J A) = W := rfl
     rw [← hW, WeierstrassCurve.map_b₂, WeierstrassCurve.map_b₄, WeierstrassCurve.map_b₆,
       WeierstrassCurve.map_b₈, WeierstrassCurve.map_Δ]
-    exact ⟨WJ.b₂.2, WJ.b₄.2, WJ.b₆.2, WJ.b₈.2, WJ.Δ.2⟩
+    exact ⟨WJ.b₂.property, WJ.b₄.property, WJ.b₆.property, WJ.b₈.property, WJ.Δ.property⟩
   obtain ⟨hb₂, hb₄, hb₆, hb₈, hΔ⟩ := hb C ha₁ ha₂ ha₃ ha₄ ha₆
   obtain ⟨-, -, hb₆', hb₈', hΔ'⟩ := hb (γ • C) ha₁' ha₂' ha₃' ha₄' ha₆'
   set u : A := (γ.u : A)
@@ -182,7 +182,7 @@ private theorem coordinateChangeRing_map_mem {A : Type u} [CommRing A]
   obtain ⟨⟨p, d⟩, rfl⟩ :=
     IsLocalization.mk'_surjective (Submonoid.powers (MvPolynomial.X 0 :
       MvPolynomial (Fin 4) (ULift.{u} ℤ))) h
-  obtain ⟨n, hn⟩ := d.2
+  obtain ⟨n, hn⟩ := d.property
   have hu : (algebraMap (MvPolynomial (Fin 4) (ULift.{u} ℤ)) coordinateChangeRing.{u}
       (MvPolynomial.X 0)) * ↑universalChange.{u}.u⁻¹ = 1 := universalChange.{u}.u.mul_inv
   have key : IsLocalization.mk' coordinateChangeRing.{u} p d =

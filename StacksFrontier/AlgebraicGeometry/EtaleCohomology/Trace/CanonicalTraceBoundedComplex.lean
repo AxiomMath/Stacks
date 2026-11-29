@@ -388,7 +388,8 @@ lemma canonicalCompactSupportLefschetzNumber_eq_sum_single_aux (N : ℕ) :
       (Functor.stupidTruncSplitting K.obj a i).shortExact
     let G := K.obj.stupidTrunc (embeddingUpIntGE (a + 1))
     have hGge : CochainComplex.IsStrictlyGE G (a + 1) :=
-      Functor.isStrictlyGE_stupidTruncGE K.obj (a + 1)
+      inferInstanceAs (CochainComplex.IsStrictlyGE (K.obj.stupidTrunc (embeddingUpIntGE (a + 1)))
+        (a + 1))
     have hGle : CochainComplex.IsStrictlyLE G b := by
       rw [CochainComplex.isStrictlyLE_iff]
       exact fun i hi => Functor.isZero_stupidTrunc_X_of_isZero K.obj _ i

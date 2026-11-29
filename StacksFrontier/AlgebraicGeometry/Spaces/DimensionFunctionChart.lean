@@ -170,8 +170,8 @@ theorem false_of_isImmediateSpecialization_of_chain (hX : IsAlgebraicSpace B S h
   have hφet := isEtale_of_presheaf_etale B S hS he
   have hφsep : ∀ {a b}, b ⤳ a → φpt a = φpt b → a = b := fun {a b} h hab ↦
     eq_of_specializes_of_pointsMap_eq_of_isDecentSpace B S hS hX hdec U φ hφet a b hab h
-  have hsober := stacksSober_points_of_isDecentSpace B S hS hX hdec
-  have : T0Space (points B S hS X) := (stacksSober_iff_t0_and_quasiSober.mp hsober).1
+  have hsober := t0Space_and_quasiSober_points_of_isDecentSpace B S hS hX hdec
+  have : T0Space (points B S hS X) := hsober.1
   obtain ⟨hxy, hxy', himm⟩ := hxy
   have hxx' : x' ≠ x := by
     rintro rfl

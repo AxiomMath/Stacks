@@ -64,6 +64,7 @@ open Stacks.Perfect.PushforwardRestrict (restrictFunctor_map_fractionHom restric
 open Stacks.Perfect.SupportedFraction
 open StacksDraft.DerivedCategoryHomology
 open scoped AlgebraicGeometry
+open ComplexShape (embeddingUpNat_f)
 
 universe u
 

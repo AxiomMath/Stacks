@@ -60,7 +60,7 @@ theorem locallyQuasiFinite_projMap_of_awayMap {B : Type u} [CommRing B] (m : ℕ
   have hsq := Stacks.AlgebraicGeometry.ProjBaseChange.isPullback_awayι_projMap
     (Stacks.ProjectiveCohomology.polyGrading (ULift.{u} ℤ) m)
     (Stacks.ProjectiveCohomology.polyGrading B n) ψ hψ Nat.one_pos
-    (X_mem_one (ULift.{u} ℤ) m k) (ψ.2 (X_mem_one (ULift.{u} ℤ) m k)) rfl (Away.map ψ (X k))
+    (X_mem_one (ULift.{u} ℤ) m k) (ψ.map_mem (X_mem_one (ULift.{u} ℤ) m k)) rfl (Away.map ψ (X k))
     (fun k a ha ha' => Away.map_mk _ _ _ _ _ _)
   have hSpec : LocallyQuasiFinite (Spec.map (CommRingCat.ofHom (Away.map ψ (X k)))) :=
     HasRingHomProperty.Spec_iff.mpr (h k)

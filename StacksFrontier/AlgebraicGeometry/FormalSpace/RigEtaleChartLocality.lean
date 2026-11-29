@@ -197,7 +197,7 @@ def ContinuousHom.ofComp {A C' C : Type u} [CommRing A] [TopologicalSpace A]
   continuous := hπ
   overS J' K h := by
     obtain ⟨J, hJ⟩ := exists_isWeakIdealOfDefinition_le_comap hA.1 c.toRingHom c.continuous J'
-    have hJK : J.1 ≤ Ideal.comap d.toRingHom K.1 := by
+    have hJK : J.val ≤ Ideal.comap d.toRingHom K.val := by
       rw [← hcomp, ← Ideal.comap_comap]
       exact hJ.trans (Ideal.comap_mono h)
     rw [← c.overS J J' hJ, ← d.overS J K hJK, ← Category.assoc, ← Spec.map_comp,

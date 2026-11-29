@@ -263,7 +263,7 @@ theorem LocallyOfFiniteType.inf_locallyQuasiFinite_isLocalAtSource_etalePrecover
       have hcover : Presieve.ofArrows (fun _ : PUnit.{1} => X') (fun _ => g) ∈
           Scheme.etalePrecoverage.{u} X :=
         ofArrows_mem_etalePrecoverage_iff.mpr
-          ⟨fun x => ⟨PUnit.unit, hg.1 x⟩, fun _ => hg'⟩
+          ⟨fun x => ⟨PUnit.unit, hg.surj x⟩, fun _ => hg'⟩
       have hft : LocallyOfFiniteType f :=
         MorphismProperty.IsLocalAtSource.of_forall_comp hcover (by
           rintro W k ⟨_⟩
@@ -276,7 +276,7 @@ theorem LocallyOfFiniteType.inf_locallyQuasiFinite_isLocalAtSource_etalePrecover
       have hfibre : f ⁻¹' {y} = g.base '' ((g ≫ f) ⁻¹' {y}) := by
         ext x
         refine ⟨fun hx => ?_, ?_⟩
-        · obtain ⟨x', rfl⟩ := hg.1 x
+        · obtain ⟨x', rfl⟩ := hg.surj x
           exact ⟨x', by simpa [Scheme.Hom.comp_apply] using hx, rfl⟩
         · rintro ⟨x', hx', rfl⟩
           simpa [Scheme.Hom.comp_apply] using hx'
@@ -394,8 +394,6 @@ local instance (priority := high) hasPullback_presheaf_QuasiFinite
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_QuasiFinite B S hS).has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is slow (see the docstring)
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut under Lean v4.35.0). -/
 local instance (priority := high) quasiFinite_hasLimitsOfShape_discrete (J : Type) :
@@ -719,26 +717,26 @@ private theorem isLocallyQuasiFinite_of_affine_baseChange
   set aS := T.map a with haSdef
   have hpqf := isLocallyQuasiFinite_of_presheaf_etale B S hS hX p hp
   have hrestrict : ∀ W : (T.obj V).affineOpens,
-      LocallyOfFiniteType (aS ∣_ W.1) ∧ LocallyQuasiFinite (aS ∣_ W.1) := by
+      LocallyOfFiniteType (aS ∣_ W.val) ∧ LocallyQuasiFinite (aS ∣_ W.val) := by
     intro W
-    set Upre := aS ⁻¹ᵁ W.1 with hUpre
+    set Upre := aS ⁻¹ᵁ W.val with hUpre
     let V' : BigFppfOver B S hS :=
-      Over.mk (Y := B.obj (Scheme.size_lt_of_isOpenImmersion W.1.ι V.left.property))
-        (ObjectProperty.homMk (W.1.ι ≫ V.hom.hom))
+      Over.mk (Y := B.obj (Scheme.size_lt_of_isOpenImmersion W.val.ι V.left.property))
+        (ObjectProperty.homMk (W.val.ι ≫ V.hom.hom))
     let U' : BigFppfOver B S hS :=
       Over.mk (Y := B.obj (Scheme.size_lt_of_isOpenImmersion Upre.ι U.left.property))
         (ObjectProperty.homMk (Upre.ι ≫ U.hom.hom))
-    let v : V' ⟶ V := Over.homMk (ObjectProperty.homMk W.1.ι)
+    let v : V' ⟶ V := Over.homMk (ObjectProperty.homMk W.val.ι)
     let i : U' ⟶ U := Over.homMk (ObjectProperty.homMk Upre.ι)
     have haS : aS ≫ V.hom.hom = U.hom.hom := congrArg (fun k => k.hom) a.w
-    let a' : U' ⟶ V' := Over.homMk (ObjectProperty.homMk (aS ∣_ W.1)) (by
+    let a' : U' ⟶ V' := Over.homMk (ObjectProperty.homMk (aS ∣_ W.val)) (by
       apply ObjectProperty.hom_ext
-      change (aS ∣_ W.1) ≫ W.1.ι ≫ V.hom.hom = Upre.ι ≫ U.hom.hom
+      change (aS ∣_ W.val) ≫ W.val.ι ≫ V.hom.hom = Upre.ι ≫ U.hom.hom
       rw [morphismRestrict_ι_assoc, haS])
     have hav : a' ≫ v = i ≫ a := by
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact morphismRestrict_ι aS W.1
+      exact morphismRestrict_ι aS W.val
     set g := yoneda.map v ≫ q with hg
     set p' := yoneda.map i ≫ p with hp'def
     have hw : yoneda.map a' ≫ g = p' ≫ f := by
@@ -759,18 +757,18 @@ private theorem isLocallyQuasiFinite_of_affine_baseChange
       refine isLocallyQuasiFinite_of_comp B S hS hU' hpb hX r (pullback.snd g f) ?_
       rwa [show r ≫ pullback.snd g f = p' from pullback.lift_snd _ _ _]
     have hgf : IsLocallyQuasiFinite B S hS (pullback.fst g f) :=
-      hf V' g (by change IsAffine W.1.toScheme; exact W.2)
+      hf V' g (by change IsAffine W.val.toScheme; exact W.property)
     have htop := isLocallyQuasiFinite_comp B S hS hU' hpb hV' r (pullback.fst g f) hrqf hgf
     rw [show r ≫ pullback.fst g f = yoneda.map a' from pullback.lift_fst _ _ _] at htop
     exact (isLocallyQuasiFinite_yoneda_map_iff B S hS a').mp htop
   have hP := locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget.{u}
   refine (hP.iff_forall_exists_etale_neighborhood aS).mpr fun x => ?_
-  have hx : aS x ∈ (⨆ W : (T.obj V).affineOpens, W.1) := by
+  have hx : aS x ∈ (⨆ W : (T.obj V).affineOpens, W.val) := by
     rw [iSup_affineOpens_eq_top]
     trivial
   obtain ⟨W, hxW⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
-  exact ⟨_, _, (aS ⁻¹ᵁ W.1).ι, W.1.ι, aS ∣_ W.1, ⟨x, hxW⟩,
-    inferInstance, inferInstance, rfl, morphismRestrict_ι aS W.1, hrestrict W⟩
+  exact ⟨_, _, (aS ⁻¹ᵁ W.val).ι, W.val.ι, aS ∣_ W.val, ⟨x, hxW⟩,
+    inferInstance, inferInstance, rfl, morphismRestrict_ι aS W.val, hrestrict W⟩
 
 /-- **Stacks 040Z.** Nine criteria for a morphism of algebraic spaces over `S` to be locally
 quasi-finite: pointwise quasi-finiteness, local quasi-finiteness of every base change to a

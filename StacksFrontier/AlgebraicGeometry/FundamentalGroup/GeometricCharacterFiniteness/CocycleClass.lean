@@ -61,7 +61,7 @@ def cocycleClass (c : cocycles₁.{u, v, max u v w} k G V) :
 `c g - c' g = g • x - x` for some `x ∈ V` and all `g`. -/
 theorem exists_eq_sub_of_cocycleClass_eq (c c' : cocycles₁.{u, v, max u v w} k G V)
     (h : cocycleClass.{u, v, w} V c = cocycleClass.{u, v, w} V c') :
-    ∃ x : V.obj.obj.V, ∀ g : G, c.1 g - c'.1 g = rep k G V g x - x := by
+    ∃ x : V.obj.obj.V, ∀ g : G, c.val g - c'.val g = rep k G V g x - x := by
   let F := invariantsDelta.{u, v, w} k (G := G)
   let e0 := invariantsDeltaZeroIso.{u, v, w} (k := k) (G := G)
   let hS := cocyclesExtension_shortExact.{u, v, w} V
@@ -81,15 +81,15 @@ theorem exists_eq_sub_of_cocycleClass_eq (c c' : cocycles₁.{u, v, max u v w} k
       cocycleInvariant.{u, v, w} V (c - c') := by
     rw [← hnat, hw']
     exact ConcreteCategory.congr_hom (e0.inv_hom_id_app _) _
-  have h2 : w0.1.2 = c - c' := congrArg Subtype.val hw0
-  refine ⟨-w0.1.1, fun g ↦ ?_⟩
-  have hinv := congrArg Prod.fst (w0.2 g)
-  change rep k G V g w0.1.1 + w0.1.2.1 g = w0.1.1 at hinv
+  have h2 : w0.val.2 = c - c' := congrArg Subtype.val hw0
+  refine ⟨-w0.val.1, fun g ↦ ?_⟩
+  have hinv := congrArg Prod.fst (w0.property g)
+  change rep k G V g w0.val.1 + w0.val.2.val g = w0.val.1 at hinv
   rw [h2] at hinv
-  change c.1 g - c'.1 g = _
+  change c.val g - c'.val g = _
   rw [map_neg]
-  have : (c - c').1 g = c.1 g - c'.1 g := rfl
-  have h3 : (c - c').1 g = w0.1.1 - rep k G V g w0.1.1 := by
+  have : (c - c').val g = c.val g - c'.val g := rfl
+  have h3 : (c - c').val g = w0.val.1 - rep k G V g w0.val.1 := by
     rw [eq_sub_iff_add_eq, add_comm]
     exact hinv
   rw [← this, h3]

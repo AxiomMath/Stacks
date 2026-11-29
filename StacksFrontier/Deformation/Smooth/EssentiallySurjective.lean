@@ -97,7 +97,7 @@ public theorem essSurj_of_isSmooth_of_fiber_essSurj
   have hpush : 𝓖.p.IsHomLift q push := isHomLift_unop 𝓖.p q.op pushop (inst := hpushop)
   let y₀K : Functor.Fiber 𝓖.p (residueFieldObject Λ k) := ⟨y₀, hy₀⟩
   obtain ⟨x₀, ⟨i⟩⟩ := h₀.mem_essImage y₀K
-  obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ q hq_surjective y x₀.1
+  obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ q hq_surjective y x₀.val
     (push ≫ i.inv.val) (by
       let : 𝓖.p.IsHomLift (𝟙 (residueFieldObject Λ k)) i.inv.val := i.inv.property
       exact IsHomLift.comp_lift_id_right' 𝓖.p q push
@@ -261,11 +261,11 @@ private lemma completionLiftState_zero
   have hpush : q₀.IsHomLift r push := isHomLift_unop q₀ r.op pushop (inst := hpushop')
   let y₀K : Functor.Fiber (BasedCategory.ofFunctor q).p K := ⟨y₀, hy₀⟩
   obtain ⟨x₀, ⟨i⟩⟩ := h₀.mem_essImage y₀K
-  let g : η.level 0 ⟶ φ.obj x₀.1 := push ≫ i.inv.val
+  let g : η.level 0 ⟶ φ.obj x₀.val := push ≫ i.inv.val
   have hg : q₀.IsHomLift r g := by
     let : q₀.IsHomLift (𝟙 K) i.inv.val := i.inv.property
     exact IsHomLift.comp_lift_id_right' (p := q₀) r push K i.inv.val
-  obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ r hr (η.level 0) x₀.1 g hg
+  obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ r hr (η.level 0) x₀.val g hg
   have hx : p₀.obj x = A := IsHomLift.domain_eq (p := p₀) r h
   have hy : q₀.obj (φ.obj x) = A := by rw [φ.w_obj, hx]
   let i := iso_of_vertical q₀ hq a hy (η.level_eq 0) ha

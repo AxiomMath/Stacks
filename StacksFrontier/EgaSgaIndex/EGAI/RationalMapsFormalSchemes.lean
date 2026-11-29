@@ -210,7 +210,7 @@ add_to_ega "I 7.1.2" AlgebraicGeometry.Scheme.PartialMap.instSetoid
 add_to_ega "I 7.1.2" AlgebraicGeometry.Scheme.PartialMap.toRationalMap
 add_to_ega "I 7.1.2" AlgebraicGeometry.Scheme.RationalMap
 add_to_ega "I 7.1.2" AlgebraicGeometry.Scheme.RationalMap.IsOver
-add_to_ega "I 7.1.2" "partial" AlgebraicGeometry.Scheme.instIsOverToRationalMapOfIsOver
+add_to_ega "I 7.1.2" "partial" AlgebraicGeometry.Scheme.RationalMap.isOver_toRationalMap
 add_to_ega "I 7.1.4" "partial" IsGenericPoint.mem_open_set_iff
 add_to_ega "I 7.1.4" "partial" IsOpen.dense
 add_to_ega "I 7.1.4" "partial" preirreducibleSpace_iff_open_dense
@@ -300,14 +300,11 @@ add_to_ega "I 7.4.3" "special case" Module.Invertible.exists_linearEquiv_ideal
 add_to_ega "I 7.4.5" "affine case" Module.IsTorsionFree.comap
 add_to_ega "I 7.4.7" "special case" Module.IsTorsion'
 add_to_ega "I 8.1.2" "partial" Ideal.under_map_of_isLocalizationAtPrime
-add_to_ega "I 8.1.2" "partial" IsLocalization.AtPrime.comap_maximalIdeal
 add_to_ega "I 8.1.2" "partial" IsLocalization.AtPrime.under_maximalIdeal
 add_to_ega "I 8.1.2" "partial" LocalSubring.instAtPrimeSubtypeMemSubringToSubringOfPrime
 add_to_ega "I 8.1.2" "partial" LocalSubring.le_ofPrime
 add_to_ega "I 8.1.2" LocalSubring.ofPrime
 add_to_ega "I 8.1.2" LocalSubring.ofPrimeEquiv
-add_to_ega "I 8.1.2" "partial" Localization.AtPrime.comap_maximalIdeal
-add_to_ega "I 8.1.2" "partial" Localization.AtPrime.eq_maximalIdeal_iff_comap_eq
 add_to_ega "I 8.1.2" "partial" Localization.AtPrime.eq_maximalIdeal_iff_under_eq
 add_to_ega "I 8.1.2" "partial" Localization.AtPrime.under_maximalIdeal
 add_to_ega "I 8.1.5" Subring.closure

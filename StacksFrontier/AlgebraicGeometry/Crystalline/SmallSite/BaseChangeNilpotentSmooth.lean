@@ -68,6 +68,16 @@ quasi-isomorphism.
 * [Stacks Project, Tag 06Y5](https://stacks.math.columbia.edu/tag/06Y5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -268,9 +278,9 @@ theorem changeBaseStructureHom_app_bigBaseRingHom (f : S.S ⟶ S'.S) (g : S.X �
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber)
     (a : Γ(S'.S.scheme, ⊤)) (V : (Thickening S)ᵒᵖ) :
     ((changeBaseStructureHom S S' f g h).hom.app V).hom
-      ((bigBaseRingHom S (baseChangeRingHom f a)).1 V) =
-      (bigBaseRingHom S' a).1 (op ((changeBase S S' f g h).obj V.unop)) :=
-  (congrArg (fun r ↦ (r a).1 V)
+      ((bigBaseRingHom S (baseChangeRingHom f a)).val V) =
+      (bigBaseRingHom S' a).val (op ((changeBase S S' f g h).obj V.unop)) :=
+  (congrArg (fun r ↦ (r a).val V)
     (changeBaseSectionRingHom_comp_bigBaseRingHom (S := S) (S' := S') (f := f) (g := g)
       (h := h))).symm
 
@@ -441,7 +451,8 @@ omit [IsAffine S.S.scheme] [S.X.IsSeparated] in
 /-- The intersection of the opens indexed by a finset, read through its enumeration. -/
 theorem iInf_orderIsoOfFin {n : ℕ} (U : Fin n → S.X.Opens) (s : Finset (Fin n)) {k : ℕ}
     (hk : s.card = k) : (⨅ a, U (s.orderIsoOfFin hk a)) = ⨅ i ∈ s, U i := by
-  refine le_antisymm (le_iInf₂ fun i hi ↦ ?_) (le_iInf fun a ↦ iInf₂_le _ (s.orderIsoOfFin hk a).2)
+  refine le_antisymm (le_iInf₂ fun i hi ↦ ?_)
+      (le_iInf fun a ↦ iInf₂_le _ (s.orderIsoOfFin hk a).property)
   simpa using iInf_le (fun a ↦ U (s.orderIsoOfFin hk a)) ((s.orderIsoOfFin hk).symm ⟨i, hi⟩)
 
 /-- **The hypothesis of the finite-cover vanishing on the intersections of charts with étale
@@ -547,7 +558,7 @@ theorem isIso_homEquiv_symm_of_isLimit {κ : Type} [Finite κ] {Y : κ → Modul
   have : Fintype κ := Fintype.ofFinite κ
   let E := extendScalars.{u, u, max v u} ρ
   have hE : IsLimit (Fan.mk (E.obj X) fun k ↦ E.map (πX k)) :=
-    (isLimitMapConeFanMkEquiv E Y πX).1 (isLimitOfPreserves E hX)
+    (isLimitMapConeFanMkEquiv E Y πX).toFun (isLimitOfPreserves E hX)
   let e := hE.conePointsIsoOfNatIso hW (Discrete.natIso fun k ↦
     @asIso _ _ _ _ (((extendRestrictScalarsAdj.{v, u, u} ρ).homEquiv _ _).symm (θ k.as))
       (hθ k.as))

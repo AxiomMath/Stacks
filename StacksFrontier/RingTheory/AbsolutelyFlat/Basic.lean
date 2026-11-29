@@ -110,7 +110,7 @@ theorem flat {A : Type u} [CommRing A] (hA : IsAbsolutelyFlat A)
       map_smul' _ _ := Subtype.ext (mul_assoc _ _ _) }
   have hr : r ∘ₗ I.subtype = LinearMap.id := by
     refine LinearMap.ext fun x ↦ ?_
-    have hx : x.1 ∈ A ∙ e := by
+    have hx : x.val ∈ A ∙ e := by
       rw [← hIe]
       exact x.property
     obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp hx

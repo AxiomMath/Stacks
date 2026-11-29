@@ -130,10 +130,10 @@ It is the finite analogue of the presentation transport inside
 written in the same `@`-applied style for the same reason. -/
 theorem hasFiniteGlobalPresentation_chartSmallEtaleRestriction'
     (X : AlgebraicSpaces B S hS) (M : SheafOfModules.{m} (structureRingSheaf B S hS X))
-    (U : SmallEtale B S hS X.1) (h : (M.over U).HasFiniteGlobalPresentation) :
+    (U : SmallEtale B S hS X.obj) (h : (M.over U).HasFiniteGlobalPresentation) :
     (chartSmallEtaleRestriction' B S hS X M U).HasFiniteGlobalPresentation :=
   @Stacks.SheafOfModules.hasFiniteGlobalPresentation_reindex' _ _ _ _ _ _
-    (SmallEtale.chartLocalizationEquivalence B S hS X.1 U)
+    (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
     (isContinuous_chartLocalization_chartSpace B S hS X U)
     (@Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
       (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS X U))
@@ -168,9 +168,9 @@ theorem isQuasicoherentOnSite_smallEtaleInternalHom_over_of_hasFiniteGlobalPrese
     (smallEtaleInternalHom B S hS F hF M N) V ?_
   refine (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-        (chartSpace B S hS ⟨F, hF⟩ V).1 (chartSpace B S hS ⟨F, hF⟩ V).2).O))).prop_of_iso
-    ((smallEtaleInternalHomUliftIso.{u, u} B S hS (chartSpace B S hS ⟨F, hF⟩ V).1
-      (chartSpace B S hS ⟨F, hF⟩ V).2 (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ M V)
+        (chartSpace B S hS ⟨F, hF⟩ V).obj (chartSpace B S hS ⟨F, hF⟩ V).property).O))).prop_of_iso
+    ((smallEtaleInternalHomUliftIso.{u, u} B S hS (chartSpace B S hS ⟨F, hF⟩ V).obj
+      (chartSpace B S hS ⟨F, hF⟩ V).property (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ M V)
       (chartSmallEtaleRestriction' B S hS ⟨F, hF⟩ N V)) ≪≫
       (chartSmallEtaleRestrictionInternalHomIso.{u, u} B S hS ⟨F, hF⟩ M N V).symm) ?_
   exact isQuasicoherentOnSite_smallEtaleInternalHom_of_presentation'.{u, u}

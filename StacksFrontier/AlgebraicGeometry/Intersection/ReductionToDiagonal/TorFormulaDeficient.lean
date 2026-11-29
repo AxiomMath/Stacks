@@ -161,16 +161,17 @@ theorem relativeDimension_genericPoint_of_irreducibleSpace (C : ChowSituation.{u
     {Y : Scheme.{u}} (g : Y ⟶ C.S) [LocallyOfFiniteType g] [IrreducibleSpace Y] {n : ℤ}
     (hn : relativeDimension C.dimensionFunction g (genericPoint Y) = n)
     (W : irreducibleComponents Y) :
-    relativeDimension C.dimensionFunction g W.2.1.genericPoint = n := by
+    relativeDimension C.dimensionFunction g W.property.1.genericPoint = n := by
   have hW : (W : Set Y) = Set.univ := by
     have h : (W : Set Y) ∈ ({Set.univ} : Set (Set Y)) := by
       rw [← irreducibleComponents_eq_singleton (X := Y)]
-      exact W.2
+      exact W.property
     exact Set.mem_singleton_iff.mp h
-  have h1 : IsGenericPoint W.2.1.genericPoint (W : Set Y) :=
-    W.2.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents (W : Set Y) W.2)
-  have h1' : IsGenericPoint W.2.1.genericPoint (Set.univ : Set Y) := h1.trans hW
-  have h2 : W.2.1.genericPoint = genericPoint Y := h1'.eq (genericPoint_spec Y)
+  have h1 : IsGenericPoint W.property.1.genericPoint (W : Set Y) :=
+    W.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents (W : Set Y)
+        W.property)
+  have h1' : IsGenericPoint W.property.1.genericPoint (Set.univ : Set Y) := h1.trans hW
+  have h2 : W.property.1.genericPoint = genericPoint Y := h1'.eq (genericPoint_spec Y)
   rw [h2]
   exact hn
 

@@ -450,7 +450,7 @@ private lemma isReduced_tensor_completion_finite_extension
     IsReduced (K ⊗[A] AdicCompletion (maximalIdeal A) A) := by
   let B := integralClosure (A ⧸ p) K
   have : Module.Finite (A ⧸ p) B :=
-    module_finite_integralClosure_of_isJapaneseRing (hA.2 p) p.ResidueField K
+    module_finite_integralClosure_of_isJapaneseRing (hA.isJapaneseRing_quotient p) p.ResidueField K
   let : Algebra A B := ((algebraMap (A ⧸ p) B).comp (algebraMap A (A ⧸ p))).toAlgebra
   have : IsScalarTower A (A ⧸ p) B := IsScalarTower.of_algebraMap_eq' rfl
   have : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun a => by

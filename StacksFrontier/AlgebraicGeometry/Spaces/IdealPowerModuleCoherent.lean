@@ -215,10 +215,10 @@ theorem isFiniteType_idealSmul (I : IdealSubsheaf O) (K : M.Submodule)
         submoduleVal K.toSubmodule (op W) (K.toPresheafOfModules.restrictₛₗ β.op
             (z₀ (finProdFinEquiv.symm x).2)),
         smul_mem_idealSmul I
-          (I.toPresheafOfModules.restrictₛₗ α.op (a₀ (finProdFinEquiv.symm x).1)).2
-          (K.toPresheafOfModules.restrictₛₗ β.op (z₀ (finProdFinEquiv.symm x).2)).2⟩, ?_⟩
+          (I.toPresheafOfModules.restrictₛₗ α.op (a₀ (finProdFinEquiv.symm x).1)).property
+          (K.toPresheafOfModules.restrictₛₗ β.op (z₀ (finProdFinEquiv.symm x).2)).property⟩, ?_⟩
     refine Stacks.SheafOfModules.generates_submodule _ _ fun V f t => ?_
-    obtain ⟨S₀, hS₀, ht⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule t.2
+    obtain ⟨S₀, hS₀, ht⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule t.property
     refine Stacks.SheafOfModules.exists_cover_comb_of_bind _ f t.val hS₀ ?_
     intro Y g hg
     have hy : M.val.map g.op t.val ∈ ringSectionIdeal I (op Y) • K.obj (op Y) :=

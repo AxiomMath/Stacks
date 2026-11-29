@@ -45,8 +45,8 @@ theorem unit_hom_ext {Z : Scheme.{u}} {M : Z.Modules}
     (h : φ.val.app (op ⊤) (1 : Γ(Z, ⊤)) = ψ.val.app (op ⊤) (1 : Γ(Z, ⊤))) : φ = ψ := by
   apply M.unitHomEquiv.injective
   refine Subtype.ext (funext fun U => ?_)
-  rw [← (M.unitHomEquiv φ).2 (homOfLE (le_top : U.unop ≤ ⊤)).op,
-    ← (M.unitHomEquiv ψ).2 (homOfLE (le_top : U.unop ≤ ⊤)).op]
+  rw [← (M.unitHomEquiv φ).property (homOfLE (le_top : U.unop ≤ ⊤)).op,
+    ← (M.unitHomEquiv ψ).property (homOfLE (le_top : U.unop ≤ ⊤)).op]
   exact congrArg _ h
 
 /-- **The canonical section of `𝒪(D)`, as a morphism, is compatible with pullback.** -/

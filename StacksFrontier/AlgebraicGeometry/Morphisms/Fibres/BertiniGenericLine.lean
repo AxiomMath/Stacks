@@ -290,7 +290,7 @@ theorem adjoin_range_eq_top_of_restrictScalars {Ω : Type*} [Field Ω] [Algebra 
   ext z
   simp only [IntermediateField.mem_restrictScalars, IntermediateField.mem_map,
     IntermediateField.mem_top, true_and, IsScalarTower.coe_toAlgHom']
-  exact ⟨fun hz => ⟨⟨z, hz⟩, rfl⟩, by rintro ⟨y, rfl⟩; exact y.2⟩
+  exact ⟨fun hz => ⟨⟨z, hz⟩, rfl⟩, by rintro ⟨y, rfl⟩; exact y.property⟩
 
 end Adjoin
 

@@ -182,10 +182,10 @@ theorem surjective_subgroupQuotientι_left :
   let F := finiteEtaleFiberFintypeFunctor S x'
   obtain ⟨y, hy⟩ := surjective_map_subgroupQuotientι A.obj H F
     (fiberPointOfComp t (𝟙 (subgroupQuotient A.obj H).left))
-  have hy' : y.1 ≫ (subgroupQuotientι A.obj H).left =
+  have hy' : y.val ≫ (subgroupQuotientι A.obj H).left =
       ((subgroupQuotient A.obj H).left.algClosedPoint t).hom ≫ 𝟙 _ :=
     congrArg Subtype.val hy
-  refine ⟨y.1.base default, ?_⟩
+  refine ⟨y.val.base default, ?_⟩
   rw [← Scheme.Hom.comp_apply, hy', Category.comp_id]
   exact Scheme.algClosedPointHom_apply _ t default
 

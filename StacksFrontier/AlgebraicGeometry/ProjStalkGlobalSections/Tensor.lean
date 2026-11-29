@@ -50,8 +50,6 @@ namespace Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 universe u w t t'
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {S M N : Type u} {σ : Type w} {τ : Type t} {υ : Type t'}
   [CommRing S] [AddCommGroup M] [Module S M] [AddCommGroup N] [Module S N]
@@ -75,10 +73,10 @@ theorem associatedModuleSheafTensorMap_globalSections (m : 𝒨 0) (n : 𝒩 0) 
         ((degreeZeroToGlobalSections 𝒮 𝒨 m) ⊗ₜ[_]
          (degreeZeroToGlobalSections 𝒮 𝒩 n))) =
       degreeZeroToGlobalSections 𝒮 (tensorGrading (S := S) 𝒨 𝒩)
-        ⟨m.1 ⊗ₜ[S] n.1,
+        ⟨m.val ⊗ₜ[S] n.val,
           (by
             apply AddSubgroup.subset_closure
-            exact ⟨0, 0, by simp, m.1, m.2, n.1, n.2, rfl⟩)⟩ := by
+            exact ⟨0, 0, by simp, m.val, m.property, n.val, n.property, rfl⟩)⟩ := by
   let _ := ProjSheafFunctoriality.tensorGrading_decomposition (S := S) 𝒮 𝒨 𝒩
   let _ := ProjSheafFunctoriality.tensorGrading_gradedSMul (S := S) 𝒮 𝒨 𝒩
   dsimp
@@ -93,10 +91,10 @@ theorem associatedModuleSheafTensorMap_globalSections (m : 𝒨 0) (n : 𝒩 0) 
   apply Subtype.ext
   funext x
   change ProjSheafFunctoriality.tensorLocalizationEquivOverLocalization
-      (S := S) (M := M) (N := N) x.1.asHomogeneousIdeal.toIdeal.primeCompl
-      ((degreeZeroToGlobalSections 𝒮 𝒨 m).1 x ⊗ₜ[S]
-       (degreeZeroToGlobalSections 𝒮 𝒩 n).1 x) =
-    (degreeZeroToGlobalSections 𝒮 (tensorGrading (S := S) 𝒨 𝒩) ⟨m.1 ⊗ₜ[S] n.1, _⟩).1 x
+      (S := S) (M := M) (N := N) x.val.asHomogeneousIdeal.toIdeal.primeCompl
+      ((degreeZeroToGlobalSections 𝒮 𝒨 m).val x ⊗ₜ[S]
+       (degreeZeroToGlobalSections 𝒮 𝒩 n).val x) =
+    (degreeZeroToGlobalSections 𝒮 (tensorGrading (S := S) 𝒨 𝒩) ⟨m.val ⊗ₜ[S] n.val, _⟩).val x
   rw [degreeZeroToGlobalSections_apply, degreeZeroToGlobalSections_apply,
     degreeZeroToGlobalSections_apply,
     ProjSheafFunctoriality.tensorLocalizationEquivOverLocalization_mk]

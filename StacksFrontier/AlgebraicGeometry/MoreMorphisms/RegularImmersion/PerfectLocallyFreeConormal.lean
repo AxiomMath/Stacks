@@ -149,7 +149,7 @@ private theorem isFiniteLocallyFree_of_free {R N : Type u} [CommRing R]
     Module.IsFiniteLocallyFree R N := by
   have hfp : Module.Finite R N ∧ Module.Projective R N := ⟨inferInstance, inferInstance⟩
   obtain ⟨s, hs, hfree⟩ := ((Module.finite_projective_tfae R N).out 2 7).mp hfp
-  exact ⟨↥s, Subtype.val, by rwa [Subtype.range_coe], fun k => hfree k.1 k.2⟩
+  exact ⟨↥s, Subtype.val, by rwa [Subtype.range_coe], fun k => hfree k.val k.property⟩
 
 /-- If a module over the target of a surjection `f : A → B` of commutative rings is finite free
 and is `A`-linearly isomorphic to the conormal module of `ker f`, then that conormal module is

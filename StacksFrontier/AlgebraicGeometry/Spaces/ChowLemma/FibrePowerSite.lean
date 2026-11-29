@@ -112,7 +112,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 product `Stacks.Chow.overProd` of the structure morphisms of the factors. -/
 def overProdObj {n : ℕ} (Y : Fin n → BigFppfOver B S hS) : BigFppfOver B S hS :=
   BigFppfOver.mk B S hS
-    (Scheme.size_overProd_lt hS n (fun i ↦ B.inclusion.map (Y i).hom) fun i ↦ (Y i).left.2)
+    (Scheme.size_overProd_lt hS n (fun i ↦ B.inclusion.map (Y i).hom) fun i ↦ (Y i).left.property)
     (Stacks.Chow.overProd fun i ↦ B.inclusion.map (Y i).hom).hom
 
 /-- The underlying scheme of `AlgebraicGeometry.Space.overProdObj` is the product

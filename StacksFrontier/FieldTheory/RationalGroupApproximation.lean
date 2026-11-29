@@ -390,7 +390,7 @@ theorem comulLastTwo_mem (K' : IntermediateField k K) {z : Sq k K}
   rw [comulLastTwo_algebraMap_tmul]
   refine Subfield.mul_mem _ ?_ (lastTwo_mem K' (Δ b) : _)
   rw [firstHom_apply]
-  exact algebraMap_toSq_tmul_mem K' a.2 1 1
+  exact algebraMap_toSq_tmul_mem K' a.property 1 1
 
 variable {Δ} in
 /-- **The key step (Perrin, III 2.2.1).**  If `Δ x` is defined over `K'`, then `Δ` maps the

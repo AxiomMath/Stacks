@@ -291,18 +291,18 @@ public theorem stableKernelImage_idealPowerMultiple_eq_bot (α : F ⟶ G) (m : �
     Stacks.Algebraization.idealPowerMultiple I (m + 1) (stableKernelImage I α m) = ⊥ := by
   refine Stacks.Algebraization.idealPowerMultiple_eq_bot_of_affine_sections_annihilated
     fun V a ha x => ?_
-  let E : X.Modules ⥤ ModuleCat.{u} Γ(X, V.1) :=
-    SheafOfModules.evaluation X.ringCatSheaf (op V.1)
+  let E : X.Modules ⥤ ModuleCat.{u} Γ(X, V.val) :=
+    SheafOfModules.evaluation X.ringCatSheaf (op V.val)
   have hfl : PreservesFiniteLimits E :=
     SheafOfModules.Finite.evaluationPreservesFiniteLimits _ _
   have hinj : Function.Injective (E.map (stableKernelImageIncl I α m)).hom :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
-  have hzero : a • (stableKernelImageIncl I α m).app V.1 x = 0 :=
+  have hzero : a • (stableKernelImageIncl I α m).app V.val x = 0 :=
     Stacks.Algebraization.affine_sections_annihilated_of_idealPowerMultiple_eq_bot
       (F.property.idealPowerMultiple_eq_bot m) V ha _
   refine hinj ?_
-  change (stableKernelImageIncl I α m).app V.1 (a • x) =
-    (stableKernelImageIncl I α m).app V.1 0
+  change (stableKernelImageIncl I α m).app V.val (a • x) =
+    (stableKernelImageIncl I α m).app V.val 0
   rw [Scheme.Modules.Hom.app_smul, hzero, map_zero]
 
 /-- For `n ≤ m` the inclusion of the stable kernel image at level `m` into `F_n` annihilates the

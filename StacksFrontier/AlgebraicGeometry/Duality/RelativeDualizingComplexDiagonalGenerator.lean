@@ -20,8 +20,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerf
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 
 namespace HomologicalComplex

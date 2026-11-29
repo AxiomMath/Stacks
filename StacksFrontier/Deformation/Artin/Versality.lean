@@ -225,7 +225,7 @@ public noncomputable def hatX
   refine {
     yonedaFunctor := yonedaFunctor
     evaluationIso := evaluationIso
-    evaluationIso_over_identity := evIso.hom.2
+    evaluationIso_over_identity := evIso.hom.property
     cartesian := ?_
     point := yonedaFunctor.obj u₀
     point_eq := rfl

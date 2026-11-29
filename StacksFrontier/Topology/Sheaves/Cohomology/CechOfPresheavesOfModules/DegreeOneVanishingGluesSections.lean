@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.Algebra.Category.Grp.EpiMono
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Order.CompletePartialOrder
@@ -47,6 +50,8 @@ All names are in the namespace `Stacks.Cohomology.CechDegreeOneVanishing`.
 open CategoryTheory TopologicalSpace Opposite
 
 namespace Stacks.Cohomology.CechDegreeOneVanishing
+
+section
 
 variable {X : TopCat}
 
@@ -217,101 +222,6 @@ lemma sectionwise_comp_zero (S : ShortComplex (TopCat.Sheaf AddCommGrpCat X))
   rw [← CategoryTheory.ConcreteCategory.comp_apply, h2]
   rfl
 
-/-- For a short exact sequence of abelian sheaves `0 → F → G → H → 0` and an open `V`, a section
-`x ∈ G(V)` with `b(x) = 0` is `a(y)` for some `y ∈ F(V)`: the sequence of sections
-`F(V) → G(V) → H(V)` is exact. -/
-lemma sectionwise_ker (S : ShortComplex (TopCat.Sheaf AddCommGrpCat X)) (hS : S.ShortExact)
-    (V : Opens X) (x : (psh S.X₂).obj (op V)) (hx : (bMap S).app (op V) x = 0) :
-    ∃ y : (psh S.X₁).obj (op V), (aMap S).app (op V) y = x := by
-  have hmono : Mono S.f := hS.mono_f
-  have hker := hS.exact.fIsKernel
-  have hF : Limits.PreservesFiniteLimits (TopCat.Sheaf.forget AddCommGrpCat X) := by
-    constructor; intro J _ _; exact inferInstance
-  have hFk : Limits.PreservesLimit (Limits.parallelPair S.g 0)
-      (TopCat.Sheaf.forget AddCommGrpCat X) :=
-    (hF.preservesFiniteLimits Limits.WalkingParallelPair).preservesLimit
-  have hker2 := Limits.KernelFork.mapIsLimit _ hker (TopCat.Sheaf.forget AddCommGrpCat X)
-  have hpzE : ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)).PreservesZeroMorphisms :=
-    inferInstance
-  have hE : Limits.PreservesFiniteLimits ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) := by
-    constructor; intro J _ _; exact inferInstance
-  have hEk : Limits.PreservesLimit (Limits.parallelPair (bMap S) 0)
-      ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) :=
-    (hE.preservesFiniteLimits Limits.WalkingParallelPair).preservesLimit
-  have hker3 := @Limits.KernelFork.mapIsLimit (TopCat.Presheaf AddCommGrpCat X) _ _ AddCommGrpCat _
-    _ _ _ (bMap S) _ hker2 ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) hpzE hEk
-  let TV : ShortComplex AddCommGrpCat :=
-    { X₁ := (psh S.X₁).obj (op V), X₂ := (psh S.X₂).obj (op V), X₃ := (psh S.X₃).obj (op V),
-      f := (aMap S).app (op V), g := (bMap S).app (op V),
-      zero := AddCommGrpCat.hom_ext (AddMonoidHom.ext (sectionwise_comp_zero S V)) }
-  have hTexact : TV.Exact := ShortComplex.exact_of_f_is_kernel TV hker3
-  rw [ShortComplex.ab_exact_iff] at hTexact
-  exact hTexact x hx
-
-/-- For a short exact sequence of abelian sheaves `0 → F → G → H → 0` and an open `V`, the map
-`a : F(V) → G(V)` is injective. -/
-lemma sectionwise_mono (S : ShortComplex (TopCat.Sheaf AddCommGrpCat X)) (hS : S.ShortExact)
-    (V : Opens X) (y₁ y₂ : (psh S.X₁).obj (op V))
-    (hy : (aMap S).app (op V) y₁ = (aMap S).app (op V) y₂) : y₁ = y₂ := by
-  have hmono : Mono S.f := hS.mono_f
-  have hF : Limits.PreservesFiniteLimits (TopCat.Sheaf.forget AddCommGrpCat X) := by
-    constructor; intro J _ _; exact inferInstance
-  have hE : Limits.PreservesFiniteLimits ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) := by
-    constructor; intro J _ _; exact inferInstance
-  have hFm : (TopCat.Sheaf.forget AddCommGrpCat X).PreservesMonomorphisms :=
-    CategoryTheory.preservesMonomorphisms_of_preservesLimitsOfShape _
-  have hEm : ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)).PreservesMonomorphisms :=
-    CategoryTheory.preservesMonomorphisms_of_preservesLimitsOfShape _
-  have hmf : Mono (aMap S) := Functor.map_mono _ S.f
-  have : Mono (((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)).map (aMap S)) :=
-    Functor.map_mono _ (aMap S)
-  exact (AddCommGrpCat.mono_iff_injective ((aMap S).app (op V))).mp this hy
-
-/-- Local surjectivity of an epimorphism of abelian sheaves: for a short exact sequence
-`0 → F → G → H → 0`, every section `h ∈ H(U)` lifts locally, that is, there is an open covering `𝒲`
-of `U` and sections `g i ∈ G(𝒲.obj i)` with `b(g i) = h|_{𝒲.obj i}`. -/
-lemma local_lift (S : ShortComplex (TopCat.Sheaf AddCommGrpCat X)) (hS : S.ShortExact)
-    (U : Opens X) (h : (psh S.X₃).obj (op U)) :
-    ∃ (𝒲 : OpenCovering U) (g : ∀ i, (psh S.X₂).obj (op (𝒲.obj i))),
-      ∀ i, (bMap S).app (op (𝒲.obj i)) (g i) = secRes S.X₃ (𝒲.le i) h := by
-  classical
-  have hpt : ∀ (u : X), u ∈ U →
-      ∃ (W : Opens X) (_ : u ∈ W) (hWU : W ≤ U) (gw : (psh S.X₂).obj (op W)),
-        (bMap S).app (op W) gw = secRes S.X₃ hWU h := by
-    intro u hu
-    have hsurj : Function.Surjective
-        (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor AddCommGrpCat u).map (bMap S))) := by
-      have : Epi S.g := hS.epi_g
-      have hadj := stalkSkyscraperSheafAdjunction (C := AddCommGrpCat) (X := X) u
-      have : Limits.PreservesColimitsOfShape Limits.WalkingSpan
-          (TopCat.Sheaf.forget AddCommGrpCat X ⋙
-            TopCat.Presheaf.stalkFunctor AddCommGrpCat u) :=
-        hadj.leftAdjoint_preservesColimits.preservesColimitsOfShape
-      have : (TopCat.Sheaf.forget AddCommGrpCat X ⋙
-          TopCat.Presheaf.stalkFunctor AddCommGrpCat u).PreservesEpimorphisms :=
-        preservesEpimorphisms_of_preservesColimitsOfShape _
-      have hepi : Epi ((TopCat.Presheaf.stalkFunctor AddCommGrpCat u).map (bMap S)) :=
-        Functor.map_epi (TopCat.Sheaf.forget AddCommGrpCat X ⋙
-          TopCat.Presheaf.stalkFunctor AddCommGrpCat u) S.g
-      exact (AddCommGrpCat.epi_iff_surjective _).mp hepi
-    set gh := (ConcreteCategory.hom ((psh S.X₃).germ U u hu)) h with hgh_def
-    obtain ⟨t, ht⟩ := hsurj gh
-    obtain ⟨V, m, s, hs⟩ := (psh S.X₂).exists_germ_eq t
-    have hkey : (ConcreteCategory.hom ((psh S.X₃).germ V u m))
-          ((ConcreteCategory.hom ((bMap S).app (op V)) s)) = gh := by
-      rw [← TopCat.Presheaf.stalkFunctor_map_germ_apply V u m (bMap S) s, hs, ht]
-    rw [hgh_def] at hkey
-    obtain ⟨W, mW, iWV, iWU, hWeq⟩ := (psh S.X₃).germ_eq u m hu _ h hkey
-    refine ⟨W, mW, iWU.le, secRes S.X₂ iWV.le s, ?_⟩
-    rw [map_secRes S iWV.le s]
-    change (psh S.X₃).map (homOfLE iWV.le).op _ = (psh S.X₃).map (homOfLE iWU.le).op h
-    rw [show homOfLE iWV.le = iWV from Subsingleton.elim _ _,
-        show homOfLE iWU.le = iWU from Subsingleton.elim _ _]
-    exact hWeq
-  choose W mW hWU gw hgw using fun (p : {u : X // u ∈ U}) => hpt p.1 p.2
-  refine ⟨{ ι := {u : X // u ∈ U}, obj := W, le := hWU, covers := ?_ }, gw, hgw⟩
-  exact le_antisymm (iSup_le hWU) fun x hx => Opens.mem_iSup.mpr ⟨⟨x, hx⟩, mW ⟨x, hx⟩⟩
-
 universe u
 
 /-- The morphism of abelian groups `ULift ℤ ⟶ M` sending the generator `ULift.up 1` to `m`. -/
@@ -401,6 +311,111 @@ lemma sheaf_separated (P : TopCat.Sheaf AddCommGrpCat X) {U : Opens X} (𝒰 : O
     change (psh P).map g.op (secRes P (𝒰.le i) σ₁) = (psh P).map g.op (secRes P (𝒰.le i) σ₂)
     rw [hrestr i]
 
+end
+
+/-! ### Abelian sheaves on a space in `TopCat.{0}`
+
+The index types of `OpenCovering` live in `Type`, and the coverings built below from the points of
+an open subset are indexed by that subset, so from here on the space lies in `TopCat.{0}` and the
+abelian sheaves take values in `AddCommGrpCat.{0}`. -/
+
+variable {X : TopCat.{0}}
+
+/-- For a short exact sequence of abelian sheaves `0 → F → G → H → 0` and an open `V`, a section
+`x ∈ G(V)` with `b(x) = 0` is `a(y)` for some `y ∈ F(V)`: the sequence of sections
+`F(V) → G(V) → H(V)` is exact. -/
+lemma sectionwise_ker (S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X)) (hS : S.ShortExact)
+    (V : Opens X) (x : (psh S.X₂).obj (op V)) (hx : (bMap S).app (op V) x = 0) :
+    ∃ y : (psh S.X₁).obj (op V), (aMap S).app (op V) y = x := by
+  have hmono : Mono S.f := hS.mono_f
+  have hker := hS.exact.fIsKernel
+  have hF : Limits.PreservesFiniteLimits (TopCat.Sheaf.forget AddCommGrpCat X) := by
+    constructor; intro J _ _; exact inferInstance
+  have hFk : Limits.PreservesLimit (Limits.parallelPair S.g 0)
+      (TopCat.Sheaf.forget AddCommGrpCat X) :=
+    (hF.preservesFiniteLimits Limits.WalkingParallelPair).preservesLimit
+  have hker2 := Limits.KernelFork.mapIsLimit _ hker (TopCat.Sheaf.forget AddCommGrpCat X)
+  have hpzE : ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)).PreservesZeroMorphisms :=
+    inferInstance
+  have hE : Limits.PreservesFiniteLimits ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) := by
+    constructor; intro J _ _; exact inferInstance
+  have hEk : Limits.PreservesLimit (Limits.parallelPair (bMap S) 0)
+      ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) :=
+    (hE.preservesFiniteLimits Limits.WalkingParallelPair).preservesLimit
+  have hker3 := @Limits.KernelFork.mapIsLimit (TopCat.Presheaf AddCommGrpCat X) _ _ AddCommGrpCat _
+    _ _ _ (bMap S) _ hker2 ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) hpzE hEk
+  let TV : ShortComplex AddCommGrpCat :=
+    { X₁ := (psh S.X₁).obj (op V), X₂ := (psh S.X₂).obj (op V), X₃ := (psh S.X₃).obj (op V),
+      f := (aMap S).app (op V), g := (bMap S).app (op V),
+      zero := AddCommGrpCat.hom_ext (AddMonoidHom.ext (sectionwise_comp_zero S V)) }
+  have hTexact : TV.Exact := ShortComplex.exact_of_f_is_kernel TV hker3
+  rw [ShortComplex.ab_exact_iff] at hTexact
+  exact hTexact x hx
+
+/-- For a short exact sequence of abelian sheaves `0 → F → G → H → 0` and an open `V`, the map
+`a : F(V) → G(V)` is injective. -/
+lemma sectionwise_mono (S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X)) (hS : S.ShortExact)
+    (V : Opens X) (y₁ y₂ : (psh S.X₁).obj (op V))
+    (hy : (aMap S).app (op V) y₁ = (aMap S).app (op V) y₂) : y₁ = y₂ := by
+  have hmono : Mono S.f := hS.mono_f
+  have hF : Limits.PreservesFiniteLimits (TopCat.Sheaf.forget AddCommGrpCat X) := by
+    constructor; intro J _ _; exact inferInstance
+  have hE : Limits.PreservesFiniteLimits ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)) := by
+    constructor; intro J _ _; exact inferInstance
+  have hFm : (TopCat.Sheaf.forget AddCommGrpCat X).PreservesMonomorphisms :=
+    CategoryTheory.preservesMonomorphisms_of_preservesLimitsOfShape _
+  have hEm : ((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)).PreservesMonomorphisms :=
+    CategoryTheory.preservesMonomorphisms_of_preservesLimitsOfShape _
+  have hmf : Mono (aMap S) := Functor.map_mono _ S.f
+  have : Mono (((evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op V)).map (aMap S)) :=
+    Functor.map_mono _ (aMap S)
+  exact (AddCommGrpCat.mono_iff_injective ((aMap S).app (op V))).mp this hy
+
+/-- Local surjectivity of an epimorphism of abelian sheaves: for a short exact sequence
+`0 → F → G → H → 0`, every section `h ∈ H(U)` lifts locally, that is, there is an open covering `𝒲`
+of `U` and sections `g i ∈ G(𝒲.obj i)` with `b(g i) = h|_{𝒲.obj i}`. -/
+lemma local_lift (S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X)) (hS : S.ShortExact)
+    (U : Opens X) (h : (psh S.X₃).obj (op U)) :
+    ∃ (𝒲 : OpenCovering U) (g : ∀ i, (psh S.X₂).obj (op (𝒲.obj i))),
+      ∀ i, (bMap S).app (op (𝒲.obj i)) (g i) = secRes S.X₃ (𝒲.le i) h := by
+  classical
+  have hpt : ∀ (u : X), u ∈ U →
+      ∃ (W : Opens X) (_ : u ∈ W) (hWU : W ≤ U) (gw : (psh S.X₂).obj (op W)),
+        (bMap S).app (op W) gw = secRes S.X₃ hWU h := by
+    intro u hu
+    have hsurj : Function.Surjective
+        (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor AddCommGrpCat u).map (bMap S))) := by
+      have : Epi S.g := hS.epi_g
+      have hadj := stalkSkyscraperSheafAdjunction (C := AddCommGrpCat) (X := X) u
+      have : Limits.PreservesColimitsOfShape Limits.WalkingSpan
+          (TopCat.Sheaf.forget AddCommGrpCat X ⋙
+            TopCat.Presheaf.stalkFunctor AddCommGrpCat u) :=
+        hadj.leftAdjoint_preservesColimits.preservesColimitsOfShape
+      have : (TopCat.Sheaf.forget AddCommGrpCat X ⋙
+          TopCat.Presheaf.stalkFunctor AddCommGrpCat u).PreservesEpimorphisms :=
+        preservesEpimorphisms_of_preservesColimitsOfShape _
+      have hepi : Epi ((TopCat.Presheaf.stalkFunctor AddCommGrpCat u).map (bMap S)) :=
+        Functor.map_epi (TopCat.Sheaf.forget AddCommGrpCat X ⋙
+          TopCat.Presheaf.stalkFunctor AddCommGrpCat u) S.g
+      exact (AddCommGrpCat.epi_iff_surjective _).mp hepi
+    set gh := (ConcreteCategory.hom ((psh S.X₃).germ U u hu)) h with hgh_def
+    obtain ⟨t, ht⟩ := hsurj gh
+    obtain ⟨V, m, s, hs⟩ := (psh S.X₂).exists_germ_eq t
+    have hkey : (ConcreteCategory.hom ((psh S.X₃).germ V u m))
+          ((ConcreteCategory.hom ((bMap S).app (op V)) s)) = gh := by
+      rw [← TopCat.Presheaf.stalkFunctor_map_germ_apply V u m (bMap S) s, hs, ht]
+    rw [hgh_def] at hkey
+    obtain ⟨W, mW, iWV, iWU, hWeq⟩ := (psh S.X₃).germ_eq u m hu _ h hkey
+    refine ⟨W, mW, iWU.le, secRes S.X₂ iWV.le s, ?_⟩
+    rw [map_secRes S iWV.le s]
+    change (psh S.X₃).map (homOfLE iWV.le).op _ = (psh S.X₃).map (homOfLE iWU.le).op h
+    rw [show homOfLE iWV.le = iWV from Subsingleton.elim _ _,
+        show homOfLE iWU.le = iWU from Subsingleton.elim _ _]
+    exact hWeq
+  choose W mW hWU gw hgw using fun (p : {u : X // u ∈ U}) => hpt p.val p.property
+  refine ⟨{ ι := {u : X // u ∈ U}, obj := W, le := hWU, covers := ?_ }, gw, hgw⟩
+  exact le_antisymm (iSup_le hWU) fun x hx => Opens.mem_iSup.mpr ⟨⟨x, hx⟩, mW ⟨x, hx⟩⟩
+
 /-- **Theorem (Stacks project, Tag 01EU; Lemma 20.11.7).** Let `X` be a (ringed) space and
 `0 → F → G → H → 0` a short exact sequence of abelian sheaves on `X` (the underlying short exact
 sequence of the given short exact sequence of `O_X`-modules), encoded as a short exact
@@ -410,10 +425,10 @@ every `𝒰 ∈ 𝒮`. Then the map on sections over `U` induced by `b`, `b_U : 
 surjective. -/
 @[stacks 01EU]
 theorem cech_h1_vanishing_implies_surjective_on_sections
-    (S : ShortComplex (TopCat.Sheaf AddCommGrpCat X)) (hS : S.ShortExact)
+    (S : ShortComplex (TopCat.Sheaf AddCommGrpCat.{0} X)) (hS : S.ShortExact)
     (U : Opens X)
     (𝒮 : Set (OpenCovering U)) (hcof : CofinalCoveringSystem 𝒮)
-    (hH1 : ∀ 𝒰 ∈ 𝒮, CechH1IsZero (S.X₁.1) 𝒰) :
+    (hH1 : ∀ 𝒰 ∈ 𝒮, CechH1IsZero S.X₁.obj 𝒰) :
     Function.Surjective
       (((TopCat.Sheaf.forget AddCommGrpCat X).map S.g).app (op U)) := by
   intro h
@@ -500,7 +515,7 @@ theorem cech_h1_vanishing_implies_surjective_on_sections
       funext i; fin_cases i; rfl
     have hbr : ∀ (ff : Fin 1 → 𝒰.ι) (k : 𝒰.ι) (hfk : ff = fun _ => k)
         (hff : 𝒰.inter ![k₀, k₁] ≤ 𝒰.inter ff) (hk : 𝒰.inter ![k₀, k₁] ≤ 𝒰.obj k),
-        CechCochain.res (S.X₁.1) hff (t ff)
+        CechCochain.res (S.X₁.obj) hff (t ff)
           = secRes S.X₁ hk (secRes S.X₁ (𝒰.inter_single k).ge (t (fun _ => k))) := by
       intro ff k hfk hff hk
       subst hfk

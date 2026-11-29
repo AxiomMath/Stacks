@@ -67,7 +67,7 @@ include hφ hJJ₁ in
 noncomputable def envelopeBaseChangePairMap :
     DividedPowers.DPMorphism D.object.dividedPowers D₁.object.dividedPowers :=
   (envelopePairMap D D₁ φ (Algebra.TensorProduct.includeRight : B →ₐ[A] A₁ ⊗[A] B).toRingHom
-    hJJ₁ (includeRight_comp_algebraMap_eq (B := B) φ hφ)).1
+    hJJ₁ (includeRight_comp_algebraMap_eq (B := B) φ hφ)).val
 
 include hφ hJJ₁ in
 /-- The morphism `D → D₁` restricts to `b ↦ 1 ⊗ b` on the image of `B`. -/
@@ -152,7 +152,7 @@ noncomputable def envelopeMapOfTensor :
     DividedPowers.DPMorphism D₁.object.dividedPowers D₁'.object.dividedPowers :=
   (envelopePairMap D₁ D₁' (DividedPowers.DPMorphism.id A₁.dividedPowers)
     (tensorAlgebraMap (A₁ := A₁) (B := B) (B' := B')).toRingHom hJ₁J₁'
-    (by rw [tensorAlgebraMap_comp_algebraMap]; rfl)).1
+    (by rw [tensorAlgebraMap_comp_algebraMap]; rfl)).val
 
 /-- The map `A₁ ⊗_A D → A₁ ⊗_A D'`. -/
 noncomputable def tensorEnvelopeMap :

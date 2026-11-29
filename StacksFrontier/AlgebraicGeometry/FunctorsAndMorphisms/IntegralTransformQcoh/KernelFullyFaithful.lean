@@ -255,7 +255,7 @@ def affineChartHom {K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)}
     (U : X.left.affineOpens) :
     (Scheme.Modules.pullback (baseChangeOpenTargetMap R X Y (U : X.left.Opens))).obj K.obj ⟶
       (Scheme.Modules.pullback (baseChangeOpenTargetMap R X Y (U : X.left.Opens))).obj L.obj :=
-  haveI : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.2
+  haveI : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.property
   (chartKernelHom R X Y (openSubOverHom R X (U : X.left.Opens)) φ).hom
 
 /-- **The morphisms at the charts agree on the overlaps.** -/
@@ -269,7 +269,7 @@ theorem affineChartHom_compatible {K L : Scheme.QuasicoherentModules (pullback X
     Stacks.AlgebraicGeometry.ModuleHomGlue.pullbackRestrictAlong k₁ h₁ (affineChartHom R X Y φ U₁) =
       Stacks.AlgebraicGeometry.ModuleHomGlue.pullbackRestrictAlong k₂ h₂
         (affineChartHom R X Y φ U₂) := by
-  have hU : IsAffineOpen ((U₁ : X.left.Opens) ⊓ U₂) := U₁.2.inf U₂.2
+  have hU : IsAffineOpen ((U₁ : X.left.Opens) ⊓ U₂) := U₁.property.inf U₂.property
   have : IsAffine (openSubOver R X ((U₁ : X.left.Opens) ⊓ U₂)).left := hU
   have hW {V : X.left.Opens} (k : W.toScheme ⟶ pullback (openSubOver R X V).hom Y.hom)
       (hk : k ≫ baseChangeOpenTargetMap R X Y V = W.ι) :
@@ -294,7 +294,7 @@ theorem affineChartHom_compatible {K L : Scheme.QuasicoherentModules (pullback X
         Stacks.AlgebraicGeometry.ModuleHomGlue.pullbackRestrictAlong k hk
           (chartKernelHom R X Y (openSubOverHom R X ((U₁ : X.left.Opens) ⊓ U₂)) φ).hom := by
     intro U le k' h
-    have : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.2
+    have : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.property
     have hc := openSubChartMap_comp R X Y le
     obtain rfl : k' = k ≫ openSubChartMap R X Y le := by
       rw [← cancel_mono (baseChangeOpenTargetMap R X Y (U : X.left.Opens)), h, Category.assoc, hc,
@@ -365,7 +365,7 @@ theorem integralTransform_natTrans_ext {K L : Scheme.QuasicoherentModules (pullb
 theorem faithful_integralTransformQcohFunctor : (integralTransformQcohFunctor R X Y).Faithful := by
   refine ⟨fun {K L} a b hab => ?_⟩
   refine hom_ext_of_pullback_baseChangeOpenTargetMap R X Y fun U => ?_
-  have : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.2
+  have : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.property
   have ha := chartKernelHom_map R X Y (openSubOverHom R X (U : X.left.Opens)) a
   have hb := chartKernelHom_map R X Y (openSubOverHom R X (U : X.left.Opens)) b
   rw [hab] at ha
@@ -380,7 +380,7 @@ theorem full_integralTransformQcohFunctor : (integralTransformQcohFunctor R X Y)
       (iSup_image_top_baseChangeOpenTargetMap R X Y) (affineChartHom R X Y φ)
       (affineChartHom_compatible R X Y φ)
   refine ⟨ObjectProperty.homMk ψ₀, integralTransform_natTrans_ext R X Y fun U => ?_⟩
-  have : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.2
+  have : IsAffine (openSubOver R X (U : X.left.Opens)).left := U.property
   have hc : (sourceChangeKernelFunctor R X (openSubOver R X (U : X.left.Opens)) Y
       (openSubOverHom R X (U : X.left.Opens))).map (ObjectProperty.homMk ψ₀ : K ⟶ L) =
       chartKernelHom R X Y (openSubOverHom R X (U : X.left.Opens)) φ :=

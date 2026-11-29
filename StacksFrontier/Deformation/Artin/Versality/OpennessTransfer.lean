@@ -69,8 +69,8 @@ public abbrev HasOpenVersality {S : Scheme.{u}} {X : Type v₁} [Category.{w₁}
     ∀ (x : X) (hx : q.obj x = U) (u₀ : U.left),
       IsFiniteTypePoint u₀ →
       IsVersalAt U q u₀ x hx →
-      ∃ V : U.left.Opens, u₀ ∈ V.1 ∧
-        ∀ (u : U.left), u ∈ V.1 → IsFiniteTypePoint u → IsVersalAt U q u x hx
+      ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
+        ∀ (u : U.left), u ∈ V.carrier → IsFiniteTypePoint u → IsVersalAt U q u x hx
 
 /-! ### Transport along a fully faithful functor over the base -/
 

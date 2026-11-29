@@ -61,7 +61,6 @@ private lemma totalDerivedExtensionScalars_preserves_pseudoCoherent
   baseChange_preserves_pseudoCoherent f (totalDerivedExtensionScalars.{u, u, u} f).comparison
     (totalDerivedExtensionScalars.{u, u, u} f).isLeftDerived K
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def polynomialBaseChangeModuleIso
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (n : ℕ) : letI :=
       (MvPolynomial.map (σ := Fin n) (algebraMap R S)).toAlgebra
@@ -103,7 +102,6 @@ private def restrictScalarsLinearEquiv (R P A : Type u) [CommRing R] [CommRing P
     map_add' := fun _ _ => rfl
     map_smul' := fun r a ↦ IsScalarTower.algebraMap_smul P r (show A from a) }
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def restrictTensorIso
     {R P A : Type u} [CommRing R] [CommRing P] [CommRing A]
     [Algebra R P] [Algebra R A] [Algebra P A] [IsScalarTower R P A]
@@ -323,7 +321,7 @@ public theorem derivedExtensionScalars_preserves_relativelyPseudoCoherent_of_tor
       P A P' A' _ _ _ _ _ _ _ _ (algebraMap P A) g h i
       (IsScalarTower.algebraMap_eq P A A' ▸ IsScalarTower.algebraMap_eq P P' A')
       Dg.functor Dh.functor Dg.comparison Dh.comparison Dg.isLeftDerived Dh.isLeftDerived
-  have : IsIso comparison.2.1 := hcomp
+  have : IsIso comparison.2.val := hcomp
   have hfrom : ∀ m : ℤ, IsRelativelyPseudoCoherentFrom (R := R) K m →
       IsRelativelyPseudoCoherentFrom (R := R') (Dh.functor.obj K) m := by
     intro m hK
@@ -333,6 +331,6 @@ public theorem derivedExtensionScalars_preserves_relativelyPseudoCoherent_of_tor
       (totalDerivedExtensionScalars_preserves_pseudoCoherent g _).1 m (hK n α hα)
     exact (isPseudoCoherentFrom_polynomialPresentation_independent.{u, u, u} (R := R')
       (Dh.functor.obj K) m).1.1 ⟨n, β, polynomialPresentationBaseChange_surjective n α hα,
-        isPseudoCoherentFrom_of_iso hP' (asIso (comparison.2.1.app K))⟩
+        isPseudoCoherentFrom_of_iso hP' (asIso (comparison.2.val.app K))⟩
   exact ⟨hfrom, fun hK m ↦ hfrom m (hK m)⟩
 end PseudoCoherence

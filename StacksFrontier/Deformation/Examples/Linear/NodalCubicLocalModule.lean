@@ -146,7 +146,7 @@ def pAwayToAYAway (g : PBase) : PAway g →+* AYAway g :=
   IsLocalization.lift (M := Submonoid.powers g)
     (g := (algebraMap AYBase (AYAway g)).comp pBaseToAY) (by
       intro y
-      obtain ⟨k, hk⟩ := y.2
+      obtain ⟨k, hk⟩ := y.property
       have hval : ((algebraMap AYBase (AYAway g)).comp pBaseToAY) (y : PBase) =
           (algebraMap AYBase (AYAway g) (pBaseToAY g)) ^ k := by
         rw [← hk, RingHom.comp_apply, map_pow, map_pow]
@@ -182,7 +182,7 @@ def ayToLocalModule {g : PBase} (hg : g ∈ Ideal.span {omegaP}) : AYBase →+* 
   IsLocalization.lift (M := Submonoid.powers ayElt)
     (g := (algebraMap ABase (LocalModule g) : ABase →+* LocalModule g)) (by
       intro y
-      obtain ⟨k, hk⟩ := y.2
+      obtain ⟨k, hk⟩ := y.property
       rw [← hk, map_pow]
       exact IsUnit.pow _ (isUnit_ayElt_localModule hg))
 
@@ -226,7 +226,7 @@ def ayAwayToLocalModule {g : PBase} (hg : g ∈ Ideal.span {omegaP}) :
     AYAway g →+* LocalModule g :=
   IsLocalization.lift (M := Submonoid.powers (pBaseToAY g)) (g := ayToLocalModule hg) (by
     intro y
-    obtain ⟨k, hk⟩ := y.2
+    obtain ⟨k, hk⟩ := y.property
     rw [← hk, map_pow]
     refine IsUnit.pow _ ?_
     rw [ayToLocalModule_pBaseToAY hg g]

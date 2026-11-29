@@ -135,23 +135,12 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] Stacks.Injectives.hasCoproducts_derivedCategory
   Stacks.Injectives.hasProducts_derivedCategory
 
-attribute [local implicit_reducible]
-  Stacks.SheafOfModules.Tensor.ringSheaf
-  CategoryTheory.sheafCompose
-  CategoryTheory.Functor.sheafPushforwardContinuous
-  ModuleCat.restrictScalars
-  ModuleCat.RestrictScalars.obj'
-  PresheafOfModules.pushforward
-  PresheafOfModules.pushforward₀
-  PresheafOfModules.pushforward₀Obj
-  PresheafOfModules.presheaf
-  PresheafOfModules.toPresheaf
-  PresheafOfModules.restrictScalars
-  PresheafOfModules.restrictScalarsObj
-  SheafOfModules.pushforward
-  SheafOfModules.overFunctor
-  SheafOfModules.toSheaf
-  SheafOfModules.forget
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
+  CategoryTheory.Functor.sheafPushforwardContinuous ModuleCat.restrictScalars
+  ModuleCat.RestrictScalars.obj' PresheafOfModules.pushforward PresheafOfModules.pushforward₀
+  PresheafOfModules.pushforward₀Obj PresheafOfModules.presheaf PresheafOfModules.toPresheaf
+  PresheafOfModules.restrictScalars PresheafOfModules.restrictScalarsObj SheafOfModules.pushforward
+  SheafOfModules.overFunctor SheafOfModules.toSheaf SheafOfModules.forget
 
 variable (X : RingedSite.{u, u, u}) (U : X.C)
 

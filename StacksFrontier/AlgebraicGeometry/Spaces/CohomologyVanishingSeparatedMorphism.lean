@@ -164,7 +164,7 @@ variable (T : CohomologyVanishingSituation.{u, m}) (hterminal : IsTerminal T.bas
     (V : BigFppfOver T.site T.base T.containsBase)
     [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.1)
+      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.obj)
 
 /-- **The source's proof of Stacks 07V5, for a space with an integral cover.** In the situation
 of Stacks 07UY, if some scheme of the site maps to `X` by a surjective integral morphism and the
@@ -172,13 +172,13 @@ Zariski-cohomology vanishing above holds over `X`, then the canonical morphism
 `p : X ⟶ Spec Γ(X, 𝒪_X)` is separated.  This keeps the module universe `m` of the situation
 general; `isSeparated_toSpecGlobalFunctions` below is Stacks 07V5 itself, with neither input. -/
 theorem isSeparated_toSpecGlobalFunctions_of_existsIntegralSurjectiveSchemeCover
-    (hcover : ExistsIntegralSurjectiveSchemeCover T.site T.base T.containsBase T.space.1)
+    (hcover : ExistsIntegralSurjectiveSchemeCover T.site T.base T.containsBase T.space.obj)
     (hvanish : SchemeAffineOverFirstZariskiCohomologyVanishing T.site T.base T.containsBase
-      T.space.1) :
+      T.space.obj) :
     IsSeparated T.site T.base T.containsBase
       (toSpecGlobalFunctions T hterminal V e).hom :=
   isSeparated_to_affine_of_existsIntegralSurjectiveSchemeCover T.site T.base T.containsBase
-    T.space.2 T.quasiCompact hcover hvanish V inferInstance _
+    T.space.property T.quasiCompact hcover hvanish V inferInstance _
 
 /-- **In the situation of Stacks 07UY the space `X` is a separated algebraic space**, for a
 space with an integral cover as above.  This is the conclusion the proof of Stacks 07V5
@@ -189,11 +189,11 @@ theorem isAbsolutelySeparated_of_existsIntegralSurjectiveSchemeCover
     (W : BigFppfOver T'.site T'.base T'.containsBase)
     [hW : IsAffine ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj W)]
     (ε : Γ((BigFppfOver.toScheme T'.site T'.base T'.containsBase).obj W, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T'.site T'.base T'.containsBase T'.space.1)
-    (h09YB : ExistsIntegralSurjectiveSchemeCover T'.site T'.base T'.containsBase T'.space.1)
+      _root_.AlgebraicGeometry.Space.globalFunctions T'.site T'.base T'.containsBase T'.space.obj)
+    (h09YB : ExistsIntegralSurjectiveSchemeCover T'.site T'.base T'.containsBase T'.space.obj)
     (h07V0 : SchemeAffineOverFirstZariskiCohomologyVanishing T'.site T'.base T'.containsBase
-      T'.space.1) :
-    IsAbsolutelySeparated T'.site T'.base T'.containsBase T'.containsTerminal T'.space.1 :=
+      T'.space.obj) :
+    IsAbsolutelySeparated T'.site T'.base T'.containsBase T'.containsTerminal T'.space.obj :=
   isAbsolutelySeparated_of_isSeparated_to_affine T'.site T'.base T'.containsBase
     T'.containsTerminal W hW (toSpecGlobalFunctions T' hterm W ε).hom
     (isSeparated_toSpecGlobalFunctions_of_existsIntegralSurjectiveSchemeCover T' hterm W ε
@@ -207,7 +207,7 @@ variable (T : CohomologyVanishingSituation.{u, u}) (hterminal : IsTerminal T.bas
     (V : BigFppfOver T.site T.base T.containsBase)
     [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.1)
+      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.obj)
 
 /-- **Stacks 07V5.** In the situation of Stacks 07UY, the canonical morphism
 `p : X ⟶ Spec Γ(X, 𝒪_X)` is separated, `Spec Γ(X, 𝒪_X)` being presented by an affine object `V`
@@ -223,11 +223,11 @@ formed over it; over an arbitrary base see isSeparated_toSpecGlobalFunctionsOver
 theorem isSeparated_toSpecGlobalFunctions :
     IsSeparated T.site T.base T.containsBase
       (toSpecGlobalFunctions T hterminal V e).hom := by
-  have hover : IsSeparatedOver T.site T.base T.containsBase T.space.1 :=
+  have hover : IsSeparatedOver T.site T.base T.containsBase T.space.obj :=
     isSeparatedOver_of_isAbsolutelySeparated T.site T.base T.containsBase T.containsTerminal
-      T.space.2 T.isAbsolutelySeparated
+      T.space.property T.isAbsolutelySeparated
   have hX := (isSeparatedOver_iff_isSeparated_of_isTerminal T.site T.base T.containsBase
-    terminalIsTerminal (terminal.from T.space.1)).1 hover
+    terminalIsTerminal (terminal.from T.space.obj)).1 hover
   refine isSeparated_of_comp T.site T.base T.containsBase _ (terminal.from _) ?_
   rwa [terminal.comp_from]
 

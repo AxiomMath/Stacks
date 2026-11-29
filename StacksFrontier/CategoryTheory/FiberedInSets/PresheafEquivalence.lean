@@ -65,9 +65,9 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.
 /-- In a category fibred in sets the chosen pullback of an object `x` of the fibre over `U` along
 `f : V ⟶ U` is the source of any morphism into `x` lying over `f`. -/
 lemma IsFiberedInSets.pullbackFiber_eq_of_isHomLift (p : 𝒮 ⥤ 𝒞) [p.IsFiberedInSets] {V U : 𝒞}
-    (x : p.Fiber U) (f : V ⟶ U) (y : p.Fiber V) (φ : y.1 ⟶ x.1) [p.IsHomLift f φ] :
+    (x : p.Fiber U) (f : V ⟶ U) (y : p.Fiber V) (φ : y.val ⟶ x.val) [p.IsHomLift f φ] :
     pullbackFiber p x f = y := by
-  obtain ⟨h, -⟩ := IsFiberedInSets.eq_of_isHomLift p f (IsPreFibered.pullbackMap x.2 f) φ
+  obtain ⟨h, -⟩ := IsFiberedInSets.eq_of_isHomLift p f (IsPreFibered.pullbackMap x.property f) φ
   exact Subtype.ext h
 
 variable (p : 𝒮 ⥤ 𝒞) [p.IsFiberedInSets]
@@ -75,9 +75,9 @@ variable (p : 𝒮 ⥤ 𝒞) [p.IsFiberedInSets]
 /-- In a category fibred in sets, the morphism `y ⟶ x` lying over `f : V ⟶ U` attached to an
 equality `f^* x = y` of objects of the fibre over `V`. -/
 noncomputable def homOfPullbackFiberEq {U V : 𝒞} {x : p.Fiber U} {f : V ⟶ U} {y : p.Fiber V}
-    (h : pullbackFiber p x f = y) : y.1 ⟶ x.1 :=
-  eqToHom ((congrArg Subtype.val h).symm : y.1 = IsPreFibered.pullbackObj x.2 f) ≫
-    IsPreFibered.pullbackMap x.2 f
+    (h : pullbackFiber p x f = y) : y.val ⟶ x.val :=
+  eqToHom ((congrArg Subtype.val h).symm : y.val = IsPreFibered.pullbackObj x.property f) ≫
+    IsPreFibered.pullbackMap x.property f
 
 /-- The morphism `CategoryTheory.Functor.homOfPullbackFiberEq` lies over `f`. -/
 instance isHomLift_homOfPullbackFiberEq {U V : 𝒞} {x : p.Fiber U} {f : V ⟶ U}
@@ -89,9 +89,9 @@ instance isHomLift_homOfPullbackFiberEq {U V : 𝒞} {x : p.Fiber U} {f : V ⟶ 
 `(V, y) ⟶ (U, x)` of the category of elements of the presheaf of objects, i.e. a morphism
 `f : V ⟶ U` with `f^* x = y`, goes to the morphism `y ⟶ x` lying over `f`. -/
 noncomputable def fromElementsObjPresheafMap {a b : (p.objPresheaf.Elements)ᵒᵖ} (φ : a ⟶ b) :
-    a.unop.2.1 ⟶ b.unop.2.1 :=
-  homOfPullbackFiberEq p (U := b.unop.1.unop) (V := a.unop.1.unop)
-    ((objPresheaf_map' p φ.unop.hom b.unop.2).symm.trans φ.unop.map_val)
+    a.unop.val.val ⟶ b.unop.val.val :=
+  homOfPullbackFiberEq p (U := b.unop.obj.unop) (V := a.unop.obj.unop)
+    ((objPresheaf_map' p φ.unop.hom b.unop.val).symm.trans φ.unop.map_val)
 
 /-- `CategoryTheory.Functor.fromElementsObjPresheafMap φ` lies over the morphism of `𝒞` underlying
 `φ`. -/
@@ -103,13 +103,13 @@ instance isHomLift_fromElementsObjPresheafMap {a b : (p.objPresheaf.Elements)ᵒ
 fibred in sets `p : 𝒮 ⥤ 𝒞` back to `𝒮`: it sends `(U, x)`, with `x` an object of the fibre over
 `U`, to `x`. -/
 noncomputable def fromElementsObjPresheaf : (p.objPresheaf.Elements)ᵒᵖ ⥤ 𝒮 where
-  obj a := a.unop.2.1
+  obj a := a.unop.val.val
   map φ := fromElementsObjPresheafMap p φ
   map_id a := by
-    have : p.IsHomLift (𝟙 a : a ⟶ a).unop.hom.unop (𝟙 a.unop.2.1) :=
-      (IsHomLift.id a.unop.2.2 : p.IsHomLift (𝟙 a.unop.1.unop) (𝟙 a.unop.2.1))
+    have : p.IsHomLift (𝟙 a : a ⟶ a).unop.hom.unop (𝟙 a.unop.val.val) :=
+      (IsHomLift.id a.unop.val.property : p.IsHomLift (𝟙 a.unop.obj.unop) (𝟙 a.unop.val.val))
     exact IsFiberedInSets.hom_ext_of_isHomLift p (𝟙 a : a ⟶ a).unop.hom.unop
-      (fromElementsObjPresheafMap p (𝟙 a)) (𝟙 a.unop.2.1)
+      (fromElementsObjPresheafMap p (𝟙 a)) (𝟙 a.unop.val.val)
   map_comp {a b c} φ ψ := by
     have : p.IsHomLift (φ ≫ ψ).unop.hom.unop
         (fromElementsObjPresheafMap p φ ≫ fromElementsObjPresheafMap p ψ) :=
@@ -122,7 +122,7 @@ noncomputable def fromElementsObjPresheaf : (p.objPresheaf.Elements)ᵒᵖ ⥤ �
 /-- `CategoryTheory.Functor.fromElementsObjPresheaf` is a functor over `𝒞`. -/
 lemma fromElementsObjPresheaf_comp :
     fromElementsObjPresheaf p ⋙ p = (Functor.Elements.π p.objPresheaf).leftOp :=
-  Functor.ext (fun a ↦ a.unop.2.2)
+  Functor.ext (fun a ↦ a.unop.val.property)
     (fun _ _ φ ↦ IsHomLift.fac' p φ.unop.hom.unop (fromElementsObjPresheafMap p φ))
 
 /-- The comparison functor from a category fibred in sets `p : 𝒮 ⥤ 𝒞` to the category of elements
@@ -161,7 +161,7 @@ instance isFiberedInSets_π_leftOp (F : Cᵒᵖ ⥤ Type w) :
     (Functor.Elements.π F).leftOp.IsFiberedInSets where
   existsUnique_lift {U V} f x hx := by
     subst hx
-    let y : F.Elementsᵒᵖ := op (F.elementsMk (op V) (F.map f.op x.unop.2))
+    let y : F.Elementsᵒᵖ := op (F.elementsMk (op V) (F.map f.op x.unop.val))
     let φ : y ⟶ x := (Functor.Elements.homMk (x := x.unop) (y := y.unop) f.op rfl).op
     have : (Functor.Elements.π F).leftOp.IsHomLift f φ :=
       CategoryTheory.IsHomLift.map (Functor.Elements.π F).leftOp φ
@@ -174,11 +174,11 @@ instance isFiberedInSets_π_leftOp (F : Cᵒᵖ ⥤ Type w) :
     have hgf := CategoryTheory.IsHomLift.eq_of_isHomLift (Functor.Elements.π F).leftOp
       (a := op (F.elementsMk _ t)) (b := x) f ψ
     obtain ⟨⟨g, hg⟩⟩ := ψ
-    change F.map g x.unop.2 = t at hg
+    change F.map g x.unop.val = t at hg
     have hg' : g = f.op := congrArg Quiver.Hom.op hgf.symm
     subst hg'
     clear hgf hψ this
-    exact Eq.rec (motive := fun (t' : F.obj (op V)) (h' : F.map f.op x.unop.2 = t') ↦
+    exact Eq.rec (motive := fun (t' : F.obj (op V)) (h' : F.map f.op x.unop.val = t') ↦
         (⟨op (F.elementsMk (op V) t'),
           (Functor.Elements.homMk (x := x.unop) (y := F.elementsMk (op V) t') f.op h').op⟩ :
           Σ z : F.Elementsᵒᵖ, z ⟶ x) = ⟨y, φ⟩) rfl hg
@@ -187,7 +187,7 @@ instance isFiberedInSets_π_leftOp (F : Cᵒᵖ ⥤ Type w) :
 def leftOpFiberEquiv (F : Cᵒᵖ ⥤ Type w) (U : Cᵒᵖ) :
     F.obj U ≃ (Functor.Elements.π F).leftOp.Fiber U.unop where
   toFun x := ⟨op (F.elementsMk U x), rfl⟩
-  invFun a := cast (congrArg (fun V : C ↦ F.obj (op V)) a.2) a.1.unop.2
+  invFun a := cast (congrArg (fun V : C ↦ F.obj (op V)) a.property) a.val.unop.val
   left_inv _ := rfl
   right_inv a := by
     obtain ⟨⟨@⟨⟨V⟩, y⟩⟩, h⟩ := a
@@ -252,17 +252,20 @@ theorem exists_eq_eqToHom {𝒳 𝒴 : CatFiberedInSets.{v₁, v₂, u₁, u₂}
 def objPresheafMap {𝒳 𝒴 : CatFiberedInSets.{v₁, v₂, u₁, u₂} 𝒞} (G : 𝒳 ⟶ 𝒴) :
     𝒳.val.p.objPresheaf ⟶ 𝒴.val.p.objPresheaf where
   app U := ↾fun (x : 𝒳.val.p.Fiber U.unop) ↦
-    (⟨(homFunctor G).obj x.1, (BasedFunctor.w_obj G.hom x.1).trans x.2⟩ : 𝒴.val.p.Fiber U.unop)
+    (⟨(homFunctor G).obj x.val,
+        (BasedFunctor.w_obj G.hom x.val).trans x.property⟩ : 𝒴.val.p.Fiber U.unop)
   naturality U V f := ConcreteCategory.ext_apply fun (x : 𝒳.val.p.Fiber U.unop) ↦ by
-    let φ : (homFunctor G).obj (Functor.pullbackFiber 𝒳.val.p x f.unop).1 ⟶
-        (homFunctor G).obj x.1 :=
-      (homFunctor G).map (Functor.IsPreFibered.pullbackMap x.2 f.unop)
+    let φ : (homFunctor G).obj (Functor.pullbackFiber 𝒳.val.p x f.unop).val ⟶
+        (homFunctor G).obj x.val :=
+      (homFunctor G).map (Functor.IsPreFibered.pullbackMap x.property f.unop)
     have : 𝒴.val.p.IsHomLift f.unop φ :=
-      BasedFunctor.preserves_isHomLift G.hom f.unop (Functor.IsPreFibered.pullbackMap x.2 f.unop)
+      BasedFunctor.preserves_isHomLift G.hom f.unop (Functor.IsPreFibered.pullbackMap
+          x.property f.unop)
     exact (Functor.IsFiberedInSets.pullbackFiber_eq_of_isHomLift 𝒴.val.p
-      ⟨(homFunctor G).obj x.1, (BasedFunctor.w_obj G.hom x.1).trans x.2⟩ f.unop
-      ⟨(homFunctor G).obj (Functor.pullbackFiber 𝒳.val.p x f.unop).1,
-        (BasedFunctor.w_obj G.hom _).trans (Functor.pullbackFiber 𝒳.val.p x f.unop).2⟩ φ).symm
+      ⟨(homFunctor G).obj x.val, (BasedFunctor.w_obj G.hom x.val).trans x.property⟩ f.unop
+      ⟨(homFunctor G).obj (Functor.pullbackFiber 𝒳.val.p x f.unop).val,
+        (BasedFunctor.w_obj G.hom _).trans
+            (Functor.pullbackFiber 𝒳.val.p x f.unop).property⟩ φ).symm
 
 /-- The functor from the category of categories fibred in sets over `𝒞` to presheaves of sets on
 `𝒞` sending `p : 𝒮 ⥤ 𝒞` to its presheaf of objects `U ↦ Ob(𝒮_U)`, whose restriction maps are the
@@ -319,8 +322,8 @@ noncomputable def unitIsoApp (F : Cᵒᵖ ⥤ Type (max u w)) :
     F ≅ (Functor.Elements.π F).leftOp.objPresheaf :=
   NatIso.ofComponents (fun U ↦ (CategoryOfElements.leftOpFiberEquiv F U).toIso)
     (fun {U V} f ↦ ConcreteCategory.ext_apply fun (x : F.obj U) ↦ by
-      let φ : (CategoryOfElements.leftOpFiberEquiv F V (F.map f x)).1 ⟶
-          (CategoryOfElements.leftOpFiberEquiv F U x).1 :=
+      let φ : (CategoryOfElements.leftOpFiberEquiv F V (F.map f x)).val ⟶
+          (CategoryOfElements.leftOpFiberEquiv F U x).val :=
         (Functor.Elements.homMk (x := F.elementsMk U x) (y := F.elementsMk V (F.map f x)) f rfl).op
       have : (Functor.Elements.π F).leftOp.IsHomLift f.unop φ :=
         CategoryTheory.IsHomLift.map (Functor.Elements.π F).leftOp φ

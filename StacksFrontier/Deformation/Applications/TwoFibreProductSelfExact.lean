@@ -87,9 +87,9 @@ public theorem iso_hom_eq_of_isThin
   have hbne : (⟨φ.b, hgb⟩ : Functor.Fiber.mk hy ⟶ Functor.Fiber.mk hy) =
       𝟙 (Functor.Fiber.mk hy) := Subsingleton.elim _ _
   have ha : φ.a = 𝟙 x :=
-    congrArg (fun t : Functor.Fiber.mk hx ⟶ Functor.Fiber.mk hx => t.1) hane
+    congrArg (fun t : Functor.Fiber.mk hx ⟶ Functor.Fiber.mk hx => t.val) hane
   have hb : φ.b = 𝟙 y :=
-    congrArg (fun t : Functor.Fiber.mk hy ⟶ Functor.Fiber.mk hy => t.1) hbne
+    congrArg (fun t : Functor.Fiber.mk hy ⟶ Functor.Fiber.mk hy => t.val) hbne
   have hw : Φ.map φ.a ≫ ι'.hom = ι.hom ≫ Ψ.map φ.b := φ.w
   rw [ha, hb, Φ.map_id, Ψ.map_id, Category.id_comp, Category.comp_id] at hw
   exact hw.symm
@@ -145,8 +145,9 @@ public theorem eq_of_tangentClassAt_boundaryObject_eq
         Functor.Fiber.fiberInclusion.map α'.asIso.hom ≫
           (boundaryCompareSnd.{u, v, w} f g hzy hcmp PG PF hF.predeformation.cofibered M).hom :=
     iso_hom_eq_of_isThin hXthin hYthin
-      (PH.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M)).2
-      (PG.obj (squareZeroCrossUnder.{u, v, w} ((g ⋙ pF).obj z₀) M)).2 _ _ e.hom.1 e.hom.2
+      (PH.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M)).property
+      (PG.obj (squareZeroCrossUnder.{u, v, w} ((g ⋙ pF).obj z₀)
+          M)).property _ _ e.hom.val e.hom.property
   refine Aut.ext (Iso.ext (Functor.Fiber.hom_ext ?_))
   exact (cancel_mono
     (boundaryCompareSnd.{u, v, w} f g hzy hcmp PG PF hF.predeformation.cofibered M).hom).mp
@@ -250,11 +251,11 @@ public theorem injective_boundaryLinearMap
   have key : ∀ z, PF.transportAut (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) M).inv
         (crossInfinitesimalAut.{u, v, w} f PF M
           (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) z)) =
-      (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) z).1 := fun z =>
+      (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) z).val := fun z =>
     PF.transportAut_inv_transportAut_hom
       (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) M) _
-  have hval : (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) y).1 =
-      (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) y').1 := by
+  have hval : (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) y).val =
+      (cast (infinitesimalAutomorphismLinearLift_carrier PF hF.satisfiesRS M) y').val := by
     rw [← key y, ← key y', hcross]
   exact (cast_inj _).1 (Subtype.ext hval)
 

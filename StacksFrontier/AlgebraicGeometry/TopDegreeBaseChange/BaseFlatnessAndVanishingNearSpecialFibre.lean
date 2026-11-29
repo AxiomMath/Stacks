@@ -123,7 +123,7 @@ theorem isZero_restrict_of_forall_notMem_supp (M : Y.Modules) (V : Y.Opens)
     (h : ∀ y : Y, y ∈ V → y ∉ SheafOfModules.supp M) :
     IsZero ((Scheme.Modules.restrictFunctor V.ι).obj M) := by
   refine isZero_of_forall_isZero_stalk _ fun w => ?_
-  exact IsZero.of_iso ((notMem_supp_iff_isZero_stalk _ _).mp (h _ w.2))
+  exact IsZero.of_iso ((notMem_supp_iff_isZero_stalk _ _).mp (h _ w.property))
     ((Scheme.Modules.restrictStalkNatIso _ w).app M)
 
 /-- **The base-change half of a vanishing over an open.** If `R¹f_*𝒪_X` vanishes over `V`, then

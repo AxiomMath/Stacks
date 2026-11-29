@@ -51,7 +51,7 @@ theorem exists_ringHom_henselization_approx {A₀ : Type u} [CommRing A₀]
         ∃ ψ : W →+* henselization D 𝔡,
           (∀ x : A₀, ψ (algebraMap A₀ W x) =
             algebraMap D (henselization D 𝔡) (algebraMap A₀ D x)) ∧
-          ∀ w, (henselizationToAdicCompletion D 𝔡).1 (ψ w) - μ w ∈
+          ∀ w, (henselizationToAdicCompletion D 𝔡).val (ψ w) - μ w ∈
             (𝔡.map (algebraMap D (AdicCompletion 𝔡 D))) ^ (n - c) := by
   obtain ⟨P, c, hc⟩ := hsm
   obtain ⟨d, hd⟩ := exists_disjoint_torsionIdeal_pow_span_singleton
@@ -138,9 +138,9 @@ theorem exists_ringHom_henselization_approx {A₀ : Type u} [CommRing A₀]
       Ideal.Quotient.mk _ (φ (algebraMap W (AdicCompletion (I.map (algebraMap A₀ W)) W) w)) :=
     AlgHom.congr_fun hφ (algebraMap W (AdicCompletion (I.map (algebraMap A₀ W)) W) w)
   rw [h3, Ideal.Quotient.factor_mk, Ideal.Quotient.eq] at h2'
-  have h4 : (henselizationToAdicCompletion D (I.map (algebraMap A₀ D))).1 (ψ w) =
+  have h4 : (henselizationToAdicCompletion D (I.map (algebraMap A₀ D))).val (ψ w) =
       φ (algebraMap W (AdicCompletion (I.map (algebraMap A₀ W)) W) w) := AlgHom.congr_fun hψ w
-  change (henselizationToAdicCompletion D (I.map (algebraMap A₀ D))).1 (ψ w) - μ w ∈ _
+  change (henselizationToAdicCompletion D (I.map (algebraMap A₀ D))).val (ψ w) - μ w ∈ _
   rw [h4, ← neg_sub, neg_mem_iff]
   convert h2' using 2
   exact hIC.symm

@@ -340,16 +340,16 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isZariskiCover (hX : IsAlgebraicSpac
       (pointsMap B S hS (yoneda.obj U) φ (e.symm t))
     exact ⟨i, hi⟩
   set J := {p : Σ _ : I, T.affineOpens // ((p.2 : T.Opens) : Set T) ⊆ W p.1} with hJ
-  have hJcover : (Set.univ : Set T) ⊆ ⋃ j : J, ((j.1.2 : T.Opens) : Set T) := by
+  have hJcover : (Set.univ : Set T) ⊆ ⋃ j : J, ((j.val.2 : T.Opens) : Set T) := by
     rintro t -
     obtain ⟨i, hi⟩ := hWcover t
     obtain ⟨-, ⟨V₀, hV₀, rfl⟩, htV, hVsub⟩ :=
       T.isBasis_affineOpens.exists_subset_of_mem_open hi (hWopen i)
     exact Set.mem_iUnion.mpr ⟨⟨⟨i, ⟨V₀, hV₀⟩⟩, hVsub⟩, htV⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
-    (fun j : J ↦ ((j.1.2 : T.Opens) : Set T)) (fun j ↦ (j.1.2 : T.Opens).isOpen) hJcover
+    (fun j : J ↦ ((j.val.2 : T.Opens) : Set T)) (fun j ↦ (j.val.2 : T.Opens).isOpen) hJcover
   choose V inc hincOpen hincRange hVaff using fun j : J ↦
-    BigFppfOver.exists_affineOpen_restrict B S hS U j.1.2
+    BigFppfOver.exists_affineOpen_restrict B S hS U j.val.2
   have hincEtale : ∀ j : J, (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map (inc j) ≫ φ) := by
@@ -357,18 +357,18 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isZariskiCover (hX : IsAlgebraicSpac
     have _ : AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (inc j)) := hincOpen j
     exact etale_comp_of_scheme B S hS (inc j) φ inferInstance hφ
-  have hfactor : ∀ j : J, ∃ g : yoneda.obj (V j) ⟶ (Xᵢ j.1.1).toFunctor,
-      g ≫ (Xᵢ j.1.1).ι = yoneda.map (inc j) ≫ φ := by
+  have hfactor : ∀ j : J, ∃ g : yoneda.obj (V j) ⟶ (Xᵢ j.val.1).toFunctor,
+      g ≫ (Xᵢ j.val.1).ι = yoneda.map (inc j) ≫ φ := by
     intro j
     refine (factorsThrough_openSubspace_iff_points B S hS hX
-      (isAlgebraicSpace_yoneda B S hS (V j)) (Xᵢ j.1.1) (hcover.1 j.1.1) _).2 ?_
+      (isAlgebraicSpace_yoneda B S hS (V j)) (Xᵢ j.val.1) (hcover.1 j.val.1) _).2 ?_
     rintro - ⟨w, rfl⟩
     set z := pointsMap B S hS (yoneda.obj (V j)) (yoneda.map (inc j)) w with hz
-    have hmem : pointsToScheme B S hS U z ∈ ((j.1.2 : T.Opens) : Set T) := by
+    have hmem : pointsToScheme B S hS U z ∈ ((j.val.2 : T.Opens) : Set T) := by
       rw [hz, pointsToScheme_pointsMap, ← hincRange j]
       exact Set.mem_range_self _
     rw [pointsMap_comp_apply]
-    exact (hWmem j.1.1 z).1 (j.2 hmem)
+    exact (hWmem j.val.1 z).1 (j.property hmem)
   have hfinite : ∀ j : J, (pointsMap B S hS (yoneda.obj (V j))
       (yoneda.map (inc j) ≫ φ) ⁻¹' {x}).Finite := by
     intro j
@@ -381,9 +381,9 @@ theorem hasFiniteChartFibersAtEveryPoint_of_isZariskiCover (hX : IsAlgebraicSpac
       (yoneda.map (inc j) ≫ φ) ⁻¹' {x}) with hempty | ⟨p, hp⟩
     · rw [hempty]
       exact Set.finite_empty
-    · refine (hα j.1.1 (pointsMap B S hS (yoneda.obj (V j)) g p) (V j) (hVaff j) g
+    · refine (hα j.val.1 (pointsMap B S hS (yoneda.obj (V j)) g p) (V j) (hVaff j) g
         hgEtale).subset fun q hq ↦ ?_
-      refine pointsMap_injective_of_mono B S hS (Xᵢ j.1.1).ι ?_
+      refine pointsMap_injective_of_mono B S hS (Xᵢ j.val.1).ι ?_
       rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, hg]
       exact hq.trans hp.symm
   refine ((s.finite_toSet.biUnion fun j _ ↦ (hfinite j).image

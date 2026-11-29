@@ -499,7 +499,7 @@ private theorem coeff_mem_kernelIdeal_of_comp_eq {J : GrothendieckTopology C}
     (U : Cᵒᵖ) (r : kernelIdeal a.hom U) : ψ.hom.app U r ∈ kernelIdeal φ.hom U := by
   change (ψ ≫ φ).hom.app U r = 0
   rw [h]
-  exact r.2
+  exact r.property
 
 omit [J.WEqualsLocallyBijective CommRingCat.{max w u v}] [Presheaf.IsLocallySurjective J a.hom]
   [HasSheafify J AddCommGrpCat.{max w u v}] [J.WEqualsLocallyBijective AddCommGrpCat.{max w u v}]
@@ -566,7 +566,7 @@ theorem negOneHomologyMap_app_eq_of_homologyToX
       0 := by
     rw [hs_def, conormalSequence_f_class]
     change toAssociatedModule.{v, u, max w u v, w} J (freeAlgebraSheaf J A E) B
-      (presentation J A B a E α) (tensorPresheaf (presentation J A B a E α).hom
+      (presentation J A B a E α) (Sites.Conormal.tensorPresheaf (presentation J A B a E α).hom
         (freeAlgebraSheafCoefficientMap J A E).hom) U
       ((1 : _) ⊗ₜ CommRingCat.KaehlerDifferential.d
         (f := (freeAlgebraSheafCoefficientMap J A E).hom.app U)

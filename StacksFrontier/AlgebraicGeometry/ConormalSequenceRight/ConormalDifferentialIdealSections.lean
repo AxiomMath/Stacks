@@ -144,7 +144,7 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsPreimmersion i]
 /-- Every open of the source of a preimmersion is the preimage of an open of the target, since the
 underlying map is an embedding. -/
 theorem exists_preimage_eq_of_isPreimmersion (U : Z.Opens) : ∃ W : X.Opens, i ⁻¹ᵁ W = U := by
-  obtain ⟨t, ht, hts⟩ := i.isEmbedding.isInducing.isOpen_iff.1 U.2
+  obtain ⟨t, ht, hts⟩ := i.isEmbedding.isInducing.isOpen_iff.1 U.is_open'
   exact ⟨⟨t, ht⟩, Opens.ext hts⟩
 
 /-- **Pushforward of modules along a preimmersion reflects isomorphisms.** If `i_* τ` is an

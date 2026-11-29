@@ -37,8 +37,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 /-- **Local perfect approximation of a pseudo-coherent object.** For a pseudo-coherent
 `E ∈ D(𝒪_X)`, a point `x` and an integer `m`, there are an open neighbourhood `U` of `x` and a

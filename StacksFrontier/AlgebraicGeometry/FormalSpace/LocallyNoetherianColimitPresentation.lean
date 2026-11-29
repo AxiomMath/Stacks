@@ -394,16 +394,16 @@ theorem exists_finiteOrderThickening_presentation_of_isLocallyNoetherian
     have hcoverR : Sheaf.IsLocallySurjective (Sigma.desc kk) := by
       constructor
       intro T x
-      refine JT.superset_covering ?_ (family_imageSieve_mem JT Xi X f hcover T x.1)
+      refine JT.superset_covering ?_ (family_imageSieve_mem JT Xi X f hcover T x.val)
       intro V g hg
       obtain ⟨j, y, hy⟩ := (sieve_arrows_iSup_iff _ g).mp hg
       have hyn : y ∈ (Subfunctor.range (ρ j n)).obj (op V) := by
         rw [← hmemj, hy]
-        exact (neighbourhood hi n).map g.op x.2
+        exact (neighbourhood hi n).map g.op x.property
       obtain ⟨z, hz⟩ := hyn
       refine ⟨(Sigma.ι (fun j ↦ Rsp j) j).hom.app (op V) z, ?_⟩
       apply Subtype.ext
-      change ((Sigma.ι (fun j ↦ Rsp j) j ≫ Sigma.desc kk).hom.app (op V) z).1 = _
+      change ((Sigma.ι (fun j ↦ Rsp j) j ≫ Sigma.desc kk).hom.app (op V) z).val = _
       rw [show Sigma.ι (fun j ↦ Rsp j) j ≫ Sigma.desc kk = kk j from Sigma.ι_comp_desc _ _]
       change (f j).hom.app (op V) ((ρ j n).app (op V) z) = _
       rw [hz, hy]

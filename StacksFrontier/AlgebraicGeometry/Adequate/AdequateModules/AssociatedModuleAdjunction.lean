@@ -98,6 +98,9 @@ isomorphisms and carries it to the ambient unit.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat
+attribute [local instance] Stacks.Adequate.BigSite.wEqualsLocallyBijective_addCommGrpCat_self
+
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -122,13 +125,6 @@ public theorem BigSite.exists_baseOverTopology (B : BigSite τ S) :
     heq_of_eq (overTopology_eq_baseOverTopology τ 𝒮 S hS)⟩
 
 /-! ### The morphism of ringed sites `((Sch/S)_τ, 𝒪) → (S_Zar, 𝒪_S)` -/
-
-/-- Abelian presheaves on a chosen big site have a sheafification. -/
-public instance BigSite.hasWeakSheafify_addCommGrpCat (B : BigSite τ S) :
-    HasWeakSheafify B.topology AddCommGrpCat.{u} :=
-  have := B.essentiallySmall_category
-  have : HasSheafify B.topology AddCommGrpCat.{u} := hasSheafifyEssentiallySmallSite _ _
-  inferInstance
 
 /-- The pushforward of presheaves of modules along the comparison of structure sheaves of a
 chosen big site has a left adjoint. -/

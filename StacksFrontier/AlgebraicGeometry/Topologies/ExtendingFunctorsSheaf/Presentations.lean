@@ -117,8 +117,8 @@ variable {Λ : Type u} [PartialOrder Λ] [IsDirectedOrder Λ]
 /-- The set of indices above a given one in a directed poset is directed. -/
 lemma isDirectedOrder_Ici (l₀ : Λ) : IsDirectedOrder ↥(Set.Ici l₀) :=
   ⟨fun a b => by
-    obtain ⟨m, ham, hbm⟩ := exists_ge_ge a.1 b.1
-    exact ⟨⟨m, le_trans a.2 ham⟩, ham, hbm⟩⟩
+    obtain ⟨m, ham, hbm⟩ := exists_ge_ge a.val b.val
+    exact ⟨⟨m, le_trans a.property ham⟩, ham, hbm⟩⟩
 
 /-- The inclusion of the indices above a given one into a directed poset. -/
 def iciIncl (l₀ : Λ) : ↥(Set.Ici l₀) ⥤ Λ :=

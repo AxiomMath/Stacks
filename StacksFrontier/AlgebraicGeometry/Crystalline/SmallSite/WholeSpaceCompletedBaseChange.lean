@@ -57,6 +57,13 @@ the completed tensor product being the `p`-adic completion
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite AlgebraicGeometry Simplicial DividedPowers

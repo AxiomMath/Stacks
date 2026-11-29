@@ -85,8 +85,6 @@ namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `inferInstance` search for limits of presheaves on `BigFppfOver C S hS` is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_GroupoidStructure :
@@ -98,8 +96,6 @@ local instance (priority := high) hasPullback_presheaf_GroupoidStructure
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `inferInstance` search for limits of presheaves on `BigFppfOver C S hS` is deep
 /-- Finite products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasLimitsOfShapeDiscrete_presheaf_GroupoidStructure (J : Type) :
@@ -112,7 +108,7 @@ local instance hasLimitsOfShapeDiscrete_presheaf_GroupoidStructure (J : Type) :
 presheaf fibre product. -/
 theorem composableToPullback_fst {U R : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (s t : R ⟶ U)
     (V : (BigFppfOver C S hS)ᵒᵖ) (q : (Deformation.composableArrows U R s t).obj V) :
-    (pullback.fst s t).app V ((composableToPullback s t).app V q) = q.1.1 := by
+    (pullback.fst s t).app V ((composableToPullback s t).app V q) = q.val.1 := by
   have h : composableToPullback s t ≫ pullback.fst s t = _ := pullback.lift_fst _ _ _
   exact congrArg (fun k : Deformation.composableArrows U R s t ⟶ R => k.app V q) h
 
@@ -120,7 +116,7 @@ theorem composableToPullback_fst {U R : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (
 presheaf fibre product. -/
 theorem composableToPullback_snd {U R : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (s t : R ⟶ U)
     (V : (BigFppfOver C S hS)ᵒᵖ) (q : (Deformation.composableArrows U R s t).obj V) :
-    (pullback.snd s t).app V ((composableToPullback s t).app V q) = q.1.2 := by
+    (pullback.snd s t).app V ((composableToPullback s t).app V q) = q.val.2 := by
   have h : composableToPullback s t ≫ pullback.snd s t = _ := pullback.lift_snd _ _ _
   exact congrArg (fun k : Deformation.composableArrows U R s t ⟶ R => k.app V q) h
 

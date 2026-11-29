@@ -87,7 +87,7 @@ theorem eq_zero_of_forall_wedgeMul_eq_zero {ι : Type*} [Fintype ι] [LinearOrde
   refine (wedgeBasisMap_bijective v hab).1 ?_
   rw [map_zero]
   funext s
-  rw [wedgeBasisMap_apply, wedgeMul_comm, h, map_zero, smul_zero]
+  rw [wedgeBasisMap_apply, wedgeMul_comm, h, LinearEquiv.map_zero, smul_zero]
   rfl
 
 /-- **The top exterior power is spanned by the wedge of a basis**: if `M` has a basis `v` indexed

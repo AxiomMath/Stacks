@@ -33,6 +33,11 @@ Statements (4) and (5) are applied at the coefficients `AddCommGrpCat.{u + 1}`, 
 universe lift (`Stacks.EtaleCohomology.finite_sheafH_of_etaleUlift_iso`).
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -86,21 +91,21 @@ def sheafEquivInverseAbelianShriekConstantIso (A : AddCommGrpCat.{u + 1}) :
     (SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj
         ((etaleAbelianShriekConstant.{u, 0} (B.inclusion.map U.obj.hom)).obj A) ≅
       (abelianExtensionByZero B X.obj X.property U).obj
-        ((constantSheaf (SmallEtale.topology B U.obj.left.1 U.obj.left.property)
+        ((constantSheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
           AddCommGrpCat.{u + 1}).obj A) := by
   haveI : Etale (B.inclusion.map U.obj.hom) := U.property
   let E := SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}
-  let EU := SmallEtale.sheafEquiv B U.obj.left.1 U.obj.left.property AddCommGrpCat.{u + 1}
+  let EU := SmallEtale.sheafEquiv B U.obj.left.obj U.obj.left.property AddCommGrpCat.{u + 1}
   let iT := SmallEtale.sheafEquivExtensionByZeroIso B X.obj X.property U AddCommGrpCat.{u + 1}
     (extensionByZeroAdj.{u, 0} (B.inclusion.map U.obj.hom))
     (abelianExtensionByZeroAdjunction B X.obj X.property U)
   let rc := (Stacks.Cohomology.DenseSubsiteGlobal.constantSheafRestrictionIso
-    (SmallEtale.topology B U.obj.left.1 U.obj.left.property)
-    U.obj.left.1.smallEtaleTopology
-    (SmallEtale.toEtaleSite B U.obj.left.1 U.obj.left.property) AddCommGrpCat.{u + 1}).app A
-  let d : EU.functor.obj ((constantSheaf (SmallEtale.topology B U.obj.left.1
+    (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
+    U.obj.left.obj.smallEtaleTopology
+    (SmallEtale.toEtaleSite B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1}).app A
+  let d : EU.functor.obj ((constantSheaf (SmallEtale.topology B U.obj.left.obj
         U.obj.left.property) AddCommGrpCat.{u + 1}).obj A) ≅
-      (constantSheaf U.obj.left.1.smallEtaleTopology AddCommGrpCat.{u + 1}).obj A :=
+      (constantSheaf U.obj.left.obj.smallEtaleTopology AddCommGrpCat.{u + 1}).obj A :=
     EU.functor.mapIso rc.symm ≪≫ EU.counitIso.app _
   exact E.inverse.mapIso ((extensionByZero.{u, 0} (B.inclusion.map U.obj.hom)).mapIso d.symm ≪≫
       iT.app _) ≪≫ E.unitIso.symm.app _

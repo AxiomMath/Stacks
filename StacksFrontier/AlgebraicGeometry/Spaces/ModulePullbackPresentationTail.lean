@@ -165,7 +165,7 @@ This is `AlgebraicGeometry.Space.modulePushforwardCompIso_assoc`, an equality of
 functors, read at one module by `CategoryTheory.Functor.cocycle_app_of_iso`.  It is the cocycle
 hypothesis of `CategoryTheory.Functor.compIso_comp_unitArrow_tail`. -/
 theorem modulePushforwardCompIso_assoc_app (g : Z ⟶ U) (i : U ⟶ X) (f : X ⟶ Y)
-    (N : Modules.{u, u} B S hS Z.1 Z.2) :
+    (N : Modules.{u, u} B S hS Z.obj Z.property) :
     (modulePushforward B S hS f).map ((modulePushforwardCompIso B S hS g i).hom.app N) ≫
         (modulePushforwardCompIso B S hS (g ≫ i) f).hom.app N =
       (modulePushforwardCompIso B S hS i f).hom.app ((modulePushforward B S hS g).obj N) ≫

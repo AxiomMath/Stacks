@@ -59,7 +59,7 @@ noncomputable def dualNumberRingHom :
 
 /-- **The dual-number scaling** `T^*`: restriction along `(C, V) ↦ (C[ε], V ⊕ εV)`. -/
 noncomputable abbrev dualScaling :
-    PairModuleValuedFunctor.{w, v} A ⥤ PairModuleValuedFunctor.{w, v} A :=
+    PresheafOfModules.{w} (pairRingDiagram.{v} A) ⥤ PresheafOfModules.{w} (pairRingDiagram.{v} A) :=
   PresheafOfModules.pushforward.{w} (dualNumberRingHom.{v} A)
 
 open Stacks.AlgebraicGeometry.RestrictionExact CategoryTheory.Limits in
@@ -86,7 +86,7 @@ noncomputable def dualScalingNatTrans
     (hbase : ∀ X, (κ X).base = inlAlgHom A X.algebra X.algebra)
     (hnat : ∀ {X Y : AlgebraModulePair.{max u v} A} (g : X ⟶ Y),
       g ≫ κ Y = κ X ≫ dualNumberPairMap g) :
-    𝟭 (PairModuleValuedFunctor.{w, v} A) ⟶ dualScaling.{w, v} A where
+    𝟭 (PresheafOfModules.{w} (pairRingDiagram.{v} A)) ⟶ dualScaling.{w, v} A where
   app Z :=
     { app X := ModuleCat.ofHom (X := Z.obj X) (Y := ((dualScaling.{w, v} A).obj Z).obj X)
         { toFun := fun z => Z.map (κ X.unop.unop).op.op z
@@ -109,16 +109,18 @@ noncomputable def dualScalingNatTrans
     exact (PresheafOfModules.naturality_apply α (κ X.unop.unop).op.op z).symm
 
 /-- `p : 𝟭 ⟶ T^*`, from `v ↦ (v, 0)`. -/
-noncomputable abbrev dualScalingInl : 𝟭 (PairModuleValuedFunctor.{w, v} A) ⟶ dualScaling.{w, v} A :=
+noncomputable abbrev dualScalingInl :
+    𝟭 (PresheafOfModules.{w} (pairRingDiagram.{v} A)) ⟶ dualScaling.{w, v} A :=
   dualScalingNatTrans dualNumberPairInl (fun _ => rfl) dualNumberPairInl_naturality
 
 /-- `a : 𝟭 ⟶ T^*`, from `v ↦ (0, v) = ε v`. -/
-noncomputable abbrev dualScalingInr : 𝟭 (PairModuleValuedFunctor.{w, v} A) ⟶ dualScaling.{w, v} A :=
+noncomputable abbrev dualScalingInr :
+    𝟭 (PresheafOfModules.{w} (pairRingDiagram.{v} A)) ⟶ dualScaling.{w, v} A :=
   dualScalingNatTrans dualNumberPairInr (fun _ => rfl) dualNumberPairInr_naturality
 
 /-- Multiplication by `ε` on the value of a module-valued functor on pairs at a dual-number
 pair. -/
-noncomputable def dualEpsSmul (Z : PairModuleValuedFunctor.{w, v} A)
+noncomputable def dualEpsSmul (Z : PresheafOfModules.{w} (pairRingDiagram.{v} A))
     (X : AlgebraModulePair.{max u v} A) :
     Z.obj (op (op (dualNumberPair X))) →ₗ[(dualNumberPair X).algebra]
       Z.obj (op (op (dualNumberPair X))) :=
@@ -127,12 +129,14 @@ noncomputable def dualEpsSmul (Z : PairModuleValuedFunctor.{w, v} A)
     map_smul' := fun c z => smul_comm _ c z }
 
 /-- `dualEpsSmul Z X` is multiplication by `ε`. -/
-lemma dualEpsSmul_apply (Z : PairModuleValuedFunctor.{w, v} A) (X : AlgebraModulePair.{max u v} A)
+lemma dualEpsSmul_apply (Z : PresheafOfModules.{w} (pairRingDiagram.{v} A))
+    (X : AlgebraModulePair.{max u v} A)
     (z : Z.obj (op (op (dualNumberPair X)))) :
     dualEpsSmul Z X z = dualEps X • z := rfl
 
 /-- Multiplication by `ε` commutes with the map `Z(T g)` induced by a map of pairs `g`. -/
-lemma dualEpsSmul_map (Z : PairModuleValuedFunctor.{w, v} A) {X Y : AlgebraModulePair.{max u v} A}
+lemma dualEpsSmul_map (Z : PresheafOfModules.{w} (pairRingDiagram.{v} A))
+    {X Y : AlgebraModulePair.{max u v} A}
     (g : X ⟶ Y) (z : Z.obj (op (op (dualNumberPair X)))) :
     (Z.map (dualNumberPairMap g).op.op (dualEpsSmul Z X z) : Z.obj (op (op (dualNumberPair Y)))) =
       dualEpsSmul Z Y (Z.map (dualNumberPairMap g).op.op z) := by
@@ -695,7 +699,7 @@ attribute [local instance] moduleValuedFunctor_enoughInjectives in
 /-- **Classes out of `V` see only the weight-one part of `ψ_N^* M̲`.** For every
 `ξ ∈ Ext^n(V, ψ_N^* M̲)`, `ξ ∘ Π = ξ`, where `Π` is the weight-one projection. -/
 theorem ext_comp_pairsWeightOneProjection
-    [HasExt.{t} (PairModuleValuedFunctor.{max (u + 1) (v + 1) w, v} A)] (n : ℕ)
+    [HasExt.{t} (PresheafOfModules.{max (u + 1) (v + 1) w} (pairRingDiagram.{v} A))] (n : ℕ)
     (ξ : Ext.{t} (tautologicalPairModule.{w, v} A) (symPairExtension.{w, v} N M) n) :
     ξ.comp (Ext.mk₀ (pairsWeightOneProjection.{w, v} N M)) (add_zero n) = ξ := by
   have h := Stacks.ExtFunctorial.comp_mk₀_eq_self_of_app_eq_comp

@@ -247,11 +247,11 @@ def termMapAlg (p : ℕ) : Cech.cechTerm f A p →ₗ[A] Cech.cechTerm (gfun f B
 /-- `Stacks.CechRingBaseChange.termMapAlg` acts on the summand indexed by `s` as
 `Stacks.CechRingBaseChange.modMapAlg`. -/
 theorem termMapAlg_lof (p : ℕ) (s : {t : Finset (Fin r) // t.card = p})
-    (x : Cech.cechMod f A s.1) :
+    (x : Cech.cechMod f A s.val) :
     termMapAlg f B p (DirectSum.lof A {t : Finset (Fin r) // t.card = p}
-        (fun t => Cech.cechMod f A t.1) s x)
+        (fun t => Cech.cechMod f A t.val) s x)
       = DirectSum.lof B {t : Finset (Fin r) // t.card = p}
-          (fun t => Cech.cechMod (gfun f B) B t.1) s (modMapAlg f B s.1 x) :=
+          (fun t => Cech.cechMod (gfun f B) B t.val) s (modMapAlg f B s.val x) :=
   termMap_lof (algebraMap A B) f p s x
 
 /-- **The degreewise base-change comparison** `B ⊗_A C^p(f; A) → C^p(g; B)`: it sends `b ⊗ z` to
@@ -269,11 +269,11 @@ theorem termBaseChange_tmul (p : ℕ) (b : B) (z : Cech.cechTerm f A p) :
 /-- `Stacks.CechRingBaseChange.termBaseChange` sends `1 ⊗ x`, for `x` in the summand indexed by
 `s`, to the change of rings of `x` in the summand indexed by `s`. -/
 theorem termBaseChange_one_tmul_lof (p : ℕ) (s : {t : Finset (Fin r) // t.card = p})
-    (x : Cech.cechMod f A s.1) :
+    (x : Cech.cechMod f A s.val) :
     termBaseChange f B p ((1 : B) ⊗ₜ DirectSum.lof A {t : Finset (Fin r) // t.card = p}
-        (fun t => Cech.cechMod f A t.1) s x)
+        (fun t => Cech.cechMod f A t.val) s x)
       = DirectSum.lof B {t : Finset (Fin r) // t.card = p}
-          (fun t => Cech.cechMod (gfun f B) B t.1) s (modMapAlg f B s.1 x) := by
+          (fun t => Cech.cechMod (gfun f B) B t.val) s (modMapAlg f B s.val x) := by
   rw [termBaseChange_tmul, one_smul, termMapAlg_lof]
 
 /-- The degreewise inverse comparison: on the summand indexed by `s` it is the inverse of
@@ -283,17 +283,17 @@ def termBaseChangeInv (p : ℕ) :
     Cech.cechTerm (gfun f B) B p →ₗ[B] TensorProduct A B (Cech.cechTerm f A p) :=
   DirectSum.toModule B {t : Finset (Fin r) // t.card = p} _ (fun s =>
     (LinearMap.baseChange B (DirectSum.lof A {t : Finset (Fin r) // t.card = p}
-      (fun t => Cech.cechMod f A t.1) s)).comp (modBaseChangeEquiv f B s.1).symm.toLinearMap)
+      (fun t => Cech.cechMod f A t.val) s)).comp (modBaseChangeEquiv f B s.val).symm.toLinearMap)
 
 /-- `Stacks.CechRingBaseChange.termBaseChangeInv` acts on the summand indexed by `s` as the
 inverse of `Stacks.CechRingBaseChange.modBaseChangeEquiv` followed by the base change of the
 inclusion of that summand. -/
 theorem termBaseChangeInv_lof (p : ℕ) (s : {t : Finset (Fin r) // t.card = p})
-    (y : Cech.cechMod (gfun f B) B s.1) :
+    (y : Cech.cechMod (gfun f B) B s.val) :
     termBaseChangeInv f B p (DirectSum.lof B {t : Finset (Fin r) // t.card = p}
-        (fun t => Cech.cechMod (gfun f B) B t.1) s y)
+        (fun t => Cech.cechMod (gfun f B) B t.val) s y)
       = LinearMap.baseChange B (DirectSum.lof A {t : Finset (Fin r) // t.card = p}
-          (fun t => Cech.cechMod f A t.1) s) ((modBaseChangeEquiv f B s.1).symm y) := by
+          (fun t => Cech.cechMod f A t.val) s) ((modBaseChangeEquiv f B s.val).symm y) := by
   rw [termBaseChangeInv, DirectSum.toModule_lof, LinearMap.comp_apply]
   rfl
 
@@ -320,9 +320,9 @@ theorem termBaseChange_comp_termBaseChangeInv (p : ℕ) :
     (termBaseChange f B p).comp (termBaseChangeInv f B p) = LinearMap.id := by
   refine DirectSum.linearMap_ext B fun s => LinearMap.ext fun y => ?_
   simp only [LinearMap.comp_apply, LinearMap.id_coe, id_eq]
-  obtain ⟨z, rfl⟩ : ∃ z, modBaseChangeEquiv f B s.1 z = y :=
-    ⟨(modBaseChangeEquiv f B s.1).symm y, (modBaseChangeEquiv f B s.1).apply_symm_apply y⟩
-  rw [termBaseChangeInv_lof, (modBaseChangeEquiv f B s.1).symm_apply_apply]
+  obtain ⟨z, rfl⟩ : ∃ z, modBaseChangeEquiv f B s.val z = y :=
+    ⟨(modBaseChangeEquiv f B s.val).symm y, (modBaseChangeEquiv f B s.val).apply_symm_apply y⟩
+  rw [termBaseChangeInv_lof, (modBaseChangeEquiv f B s.val).symm_apply_apply]
   induction z with
   | tmul b x =>
       rw [LinearMap.baseChange_tmul, modBaseChangeEquiv_apply, modBaseChange_tmul,

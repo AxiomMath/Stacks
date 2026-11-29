@@ -96,7 +96,7 @@ open scoped TensorProduct CategoryTheory.Prod Stacks.Topology.SheafTensorAdditiv
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
+attribute [local implicit_reducible] structureSheafRing
 
 namespace AlgebraicGeometry.SheafOfModules
 

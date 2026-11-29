@@ -56,6 +56,8 @@ K-injective complexes (`B' ⊗_A I` is a bounded complex of injectives by Stacks
 * [Stacks Project, Tag 0E50](https://stacks.math.columbia.edu/tag/0E50)
 -/
 
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
@@ -74,8 +76,6 @@ scoped instance up_preservesFiniteLimits : PreservesFiniteLimits (Up A B hX) :=
 scoped instance up_preservesFiniteColimits : PreservesFiniteColimits (Up A B hX) :=
   Stacks.SheafOfModules.preservesFiniteColimits_moduleULift _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis for `Functor.additive_of_preserves_binary_products` on the universe lift
 /-- The universe lift `Up A B hX` is additive. -/
 scoped instance up_additive : (Up A B hX).Additive :=
   Functor.additive_of_preserves_binary_products _
@@ -96,8 +96,10 @@ scoped instance tilde_additive : (tilde.functor A).Additive :=
 abbrev epsStar : (Spec A).Modules ⥤ Mod A B hX := SmallEtale.associatedModule B (Spec A) hX
 
 /-- `ε^*` preserves finite limits. -/
-instance epsStar_preservesFiniteLimits : PreservesFiniteLimits (epsStar A B hX) :=
+theorem epsStar_preservesFiniteLimits : PreservesFiniteLimits (epsStar A B hX) :=
   SmallEtale.preservesFiniteLimits_associatedModuleOfSheaf B (Spec A) hX
+
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsStar_preservesFiniteLimits
 
 /-- `ε^*` preserves finite colimits. -/
 instance epsStar_preservesFiniteColimits : PreservesFiniteColimits (epsStar A B hX) := by
@@ -106,8 +108,10 @@ instance epsStar_preservesFiniteColimits : PreservesFiniteColimits (epsStar A B 
   exact PreservesColimitsOfSize.preservesFiniteColimits (SmallEtale.associatedModule B (Spec A) hX)
 
 /-- `ε^*` is additive. -/
-instance epsStar_additive : (epsStar A B hX).Additive :=
+theorem epsStar_additive : (epsStar A B hX).Additive :=
   Functor.additive_of_preserves_binary_products _
+
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsStar_additive
 
 /-! ### The chain-level comparison as a natural transformation -/
 
@@ -347,7 +351,7 @@ theorem quasiIso_chainComparison_app [IsNoetherianRing A]
     RingedSite.Raised.quasiIso_kInjectiveResolutionFunctor_map _ _
   have : QuasiIso (RingedSite.homMap (Xs A B hX) ((EC A B hX).map (𝟙 P))
       ((RE A B hX).map ((EC A B hX).map j))) :=
-    RingedSite.homMap_quasiIso _ _ _
+    RingedSite.homMap_quasiIso (Xs A B hX) _ _
   have hc : QuasiIso (compMap (P := P) ι₀ ≫ RingedSite.homMap (Xs A B hX)
       ((EC A B hX).map (𝟙 P)) ((RE A B hX).map ((EC A B hX).map j))) :=
     inferInstance

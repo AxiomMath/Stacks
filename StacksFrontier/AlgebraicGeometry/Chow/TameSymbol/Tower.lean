@@ -91,7 +91,7 @@ theorem mem_nonZeroDivisors_ringEquiv (e : R ≃+* S) {x : R} (hx : x ∈ nonZer
 
 /-- A nonzerodivisor of `S` as a nonzerodivisor of `R`, along an isomorphism `R ≃+* S`. -/
 def symmNonZeroDivisor (e : R ≃+* S) (x : nonZeroDivisors S) : nonZeroDivisors R :=
-  ⟨e.symm x, mem_nonZeroDivisors_ringEquiv e.symm x.2⟩
+  ⟨e.symm x, mem_nonZeroDivisors_ringEquiv e.symm x.property⟩
 
 /-- The underlying element of a pulled-back nonzerodivisor is the image under the inverse. -/
 @[simp]

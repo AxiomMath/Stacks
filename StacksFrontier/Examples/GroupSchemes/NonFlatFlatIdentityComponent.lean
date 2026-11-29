@@ -302,10 +302,10 @@ public lemma not_flat_total (i : X ⟶ S) (hi : ¬ Flat i) : ¬ Flat (total i).h
 connected. -/
 public lemma isConnected_fibre_range_section {S G : Scheme.{u}}
     (p : G ⟶ S) (e : S ⟶ G) (he : e ≫ p = 𝟙 S) (s : S) :
-    _root_.IsConnected {g : {g : G // p g = s} | g.1 ∈ Set.range e} := by
+    _root_.IsConnected {g : {g : G // p g = s} | g.val ∈ Set.range e} := by
   have hs (t : S) : p (e t) = t := by
     simpa using congrArg (fun f : S ⟶ S ↦ f t) he
-  have hset : {g : {g : G // p g = s} | g.1 ∈ Set.range e} = {(⟨e s, hs s⟩ :
+  have hset : {g : {g : G // p g = s} | g.val ∈ Set.range e} = {(⟨e s, hs s⟩ :
       {g : G // p g = s})} := by
     ext g
     constructor
@@ -330,7 +330,7 @@ public lemma identityComponent (i : X ⟶ S) [Mono i] :
           Set.range (η[total i]).left = (U : Set (total i).left) ∧
             ∀ s : S, _root_.IsConnected
               {g : {g : (total i).left // (total i).hom g = s} |
-                g.1 ∈ (U : Set (total i).left)} := by
+                g.val ∈ (U : Set (total i).left)} := by
   let := grpObj i
   let e : S ⟶ (total i).left := Sigma.ι (piece S X) false
   have he : e ≫ (total i).hom = 𝟙 S := sigmaι_comp_total_hom i false
@@ -372,7 +372,7 @@ public theorem exists_groupScheme_flat_identityComponent_not_flat :
               Set.range (η[G]).left = (U : Set G.left) ∧
                 ∀ s : S,
                   _root_.IsConnected {g : {g : G.left // G.hom g = s} |
-                    (g.1 : G.left) ∈ (U : Set G.left)} := by
+                    (g.val : G.left) ∈ (U : Set G.left)} := by
   let f : ULift.{u} ℤ →+* ULift.{u} (ZMod 2) := RingHom.ulift (Int.castRingHom (ZMod 2))
   let i := Spec.map (CommRingCat.ofHom f)
   have hf : Function.Surjective f := by

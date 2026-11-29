@@ -241,7 +241,7 @@ theorem exists_mem_arrows_of_target_eq {G H : GroupoidInAlgebraicSpaces C S hS B
     rfl
   have hwmem : w.value ∈ Q.obj (Opposite.op w.siteObject) := by
     rw [← hf₁]
-    exact Q.map f₁.op q₀.value.2
+    exact Q.map f₁.op q₀.value.property
   let r₁ : Space.FieldValuedPoint C S hS H.arrows.obj :=
     { w with value := H.arrows.obj.map g₁.op r₀.value }
   have hr₁val : G.target.hom.app (Opposite.op r₁.siteObject)

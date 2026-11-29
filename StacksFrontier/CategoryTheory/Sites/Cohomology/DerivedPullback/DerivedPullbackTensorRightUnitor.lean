@@ -387,7 +387,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -513,8 +513,6 @@ def ιPullSummand
 
 variable (hmos : f.u.IsMorphismOfSites Y.J X.J)
 
-set_option maxHeartbeats 1000000 in
--- The kernel check of the `rw` below exceeds the default heartbeats under Lean v4.35.0.
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj M).Additive]

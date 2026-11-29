@@ -34,8 +34,8 @@ theorem exists_local_lift_of_isCoveringOver_hypercoveringObjectDescentOver
   generalize μ.asSigma = q
   obtain ⟨j, φ⟩ := q
   have hgen : Sieve.generate (Presieve.ofArrows
-      (fun i : { i : U.I // f.f i = j } ↦ (U.obj i.1).left)
-      (fun i ↦ (f.φ i.1).left ≫ eqToHom (congrArg (fun k ↦ (M.obj k).left) i.2))) ∈
+      (fun i : { i : U.I // f.f i = j } ↦ (U.obj i.val).left)
+      (fun i ↦ (f.φ i.val).left ≫ eqToHom (congrArg (fun k ↦ (M.obj k).left) i.property))) ∈
         P.toGrothendieck (M.obj j).left := ⟨_, hf j, Sieve.le_generate _⟩
   refine ⟨_, P.toGrothendieck.overEquiv_symm_mem_over V _
     (P.toGrothendieck.pullback_stable φ.left hgen), fun W g hg => ?_⟩

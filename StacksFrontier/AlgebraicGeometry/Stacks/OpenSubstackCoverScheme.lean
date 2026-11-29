@@ -112,8 +112,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` on presheaves over the big fppf site is a deep instance search
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_OpenSubstackCoverScheme :
@@ -282,14 +280,14 @@ theorem exists_equivalenceOver_yoneda_of_isOpenSubstackCover
     obtain ⟨i, hi⟩ := hmem f hf
     set P := Functor.pullbackFiber 𝒳.val.val.p ⟨z, hz⟩ f
     refine hle i (op W) ⟨PresheafOfCategories.sectionOfObj (eT i)
-      ⟨P.1, hi⟩
-      P.2, ?_⟩
+      ⟨P.val, hi⟩
+      P.property, ?_⟩
     have hsec : PresheafOfCategories.sectionOfObj e
-        P.1
-        P.2 = F.map f.op s := by
+        P.val
+        P.property = F.map f.op s := by
       rw [← hs]
       exact PresheafOfCategories.sectionOfObj_map e hz
-        P.2 f
+        P.property f
         (Functor.IsPreFibered.pullbackMap hz f) inferInstance
     rw [← hsec]
     exact morphismSpaceEquiv_app_sectionOfObj B S hS

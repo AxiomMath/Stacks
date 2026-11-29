@@ -75,7 +75,7 @@ instance toAbelian_preservesFiniteLimits : PreservesFiniteLimits (toAbelian X) :
   inferInstanceAs (PreservesFiniteLimits (SheafOfModules.toSheaf X.ringCatSheaf))
 
 instance toAbelian_preservesFiniteColimits : PreservesFiniteColimits (toAbelian X) :=
-  Stacks.SheafOfModules.toSheaf_preservesFiniteColimits _
+  Stacks.SheafOfModules.toSheaf_preservesFiniteColimits X.ringCatSheaf
 
 /-- The constant abelian sheaf `ℤ` on `X`. -/
 abbrev constantZ : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=

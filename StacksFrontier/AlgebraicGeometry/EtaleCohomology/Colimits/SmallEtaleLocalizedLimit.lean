@@ -48,7 +48,7 @@ variable {I : Type v} [Preorder I] (D : Iᵒᵖ ⥤ Scheme.{u}) (i₀ : I)
 
 /-- The transition from an index above `i₀` to `i₀`. -/
 def geIndexToBase (j : (GeIndex i₀)ᵒᵖ) : (geIndexOpFunctor i₀).obj j ⟶ op i₀ :=
-  (homOfLE j.unop.2).op
+  (homOfLE j.unop.property).op
 
 /-- The transitions to `i₀` commute with the transitions between indices above `i₀`. -/
 theorem geIndexToBase_comp {j k : (GeIndex i₀)ᵒᵖ} (a : j ⟶ k) :
@@ -132,7 +132,7 @@ def isLimitLocalizedCone [IsDirected I (· ≤ ·)] (hc : IsLimit c) :
   have hfst : ∀ (s : Cone (localizedDiagram D i₀ b)) (j : (GeIndex i₀)ᵒᵖ),
       s.π.app j ≫ pullback.fst _ _ = s.π.app (geIndexBase i₀) ≫ pullback.fst _ _ := by
     intro s j
-    obtain ⟨m, hjm, h₀m⟩ := directed_of (· ≤ ·) j.unop.1 i₀
+    obtain ⟨m, hjm, h₀m⟩ := directed_of (· ≤ ·) j.unop.val i₀
     rw [← s.w (homOfLE (y := ⟨m, h₀m⟩) hjm).op,
       ← s.w (homOfLE (x := (geIndexBase i₀).unop) (y := ⟨m, h₀m⟩) h₀m).op, Category.assoc,
       Category.assoc, localizedDiagram_map_fst, localizedDiagram_map_fst]

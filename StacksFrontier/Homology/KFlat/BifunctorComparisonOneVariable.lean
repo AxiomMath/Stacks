@@ -227,7 +227,7 @@ def comparisonSecond :
                 DerivedCategory.Qh)).symm ≪≫
             Functor.isoWhiskerRight ((kFlatObjects F).liftCompιIso
                 ((kFlatComplexes F).ι ⋙ HomotopyCategory.quotient B (ComplexShape.up ℤ))
-                (fun L ↦ L.2))
+                (fun L ↦ L.property))
                 ((homotopyBifunctor F).obj
                     ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj K) ⋙
                   DerivedCategory.Qh) ≪≫
@@ -242,10 +242,10 @@ def comparisonSecond :
 lift comparison are the identity on every object, so what is left is the five factors of
 `CochainComplex.KFlatBifunctor.comparison`. -/
 theorem comparisonSecond_hom_app (L : (kFlatComplexes F).FullSubcategory) :
-    (comparisonSecond F K hK).hom.app L = (comparison F K L.1 hK L.2).hom := by
+    (comparisonSecond F K hK).hom.app L = (comparison F K L.obj hK L.property).hom := by
   have h : ((kFlatObjects F).liftCompιIso
       ((kFlatComplexes F).ι ⋙ HomotopyCategory.quotient B (ComplexShape.up ℤ))
-      (fun L ↦ L.2)).hom.app L = 𝟙 _ := rfl
+      (fun L ↦ L.property)).hom.app L = 𝟙 _ := rfl
   simp [comparisonSecond, comparisonSecondHomotopy, comparison, kFlatQuotientCompQIso,
     derivedComparisonObj, homotopyComparisonObj, h]
   rfl
@@ -330,7 +330,7 @@ def comparisonFirst :
                 DerivedCategory.Qh)).symm ≪≫
             Functor.isoWhiskerRight ((kFlatObjectsLeft F).liftCompιIso
                 ((kFlatComplexesLeft F).ι ⋙ HomotopyCategory.quotient A (ComplexShape.up ℤ))
-                (fun K ↦ K.2))
+                (fun K ↦ K.property))
                 ((homotopyBifunctor F).flip.obj
                     ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).obj L) ⋙
                   DerivedCategory.Qh) ≪≫
@@ -344,10 +344,10 @@ def comparisonFirst :
 /-- **`comparisonFirst` is the comparison of [Stacks, Tag 06YU]**, the mirror of
 `comparisonSecond_hom_app`. -/
 theorem comparisonFirst_hom_app (K : (kFlatComplexesLeft F).FullSubcategory) :
-    (comparisonFirst F L hL).hom.app K = (comparison F K.1 L K.2 hL).hom := by
+    (comparisonFirst F L hL).hom.app K = (comparison F K.obj L K.property hL).hom := by
   have h : ((kFlatObjectsLeft F).liftCompιIso
       ((kFlatComplexesLeft F).ι ⋙ HomotopyCategory.quotient A (ComplexShape.up ℤ))
-      (fun K ↦ K.2)).hom.app K = 𝟙 _ := rfl
+      (fun K ↦ K.property)).hom.app K = 𝟙 _ := rfl
   simp [comparisonFirst, comparisonFirstHomotopy, comparison, kFlatQuotientCompQIsoLeft,
     derivedComparisonFlipObj, homotopyComparisonFlipObj, h]
   rfl

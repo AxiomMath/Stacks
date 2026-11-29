@@ -38,17 +38,6 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
--- the structure projections of `Stacks.Models.RegularModelSituation` are global instances whose
--- conclusions match every goal and send instance search astray; they are irrelevant here
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
 
 /-- **Every sheaf of modules on the small étale site of an empty scheme is zero**: every object of
 the site is empty, hence covered by the empty family, and a sheaf takes a terminal value on an
@@ -90,15 +79,15 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.1]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+  {X : B.Scheme} [IsNoetherian X.obj]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
@@ -108,7 +97,7 @@ omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 small étale site of the empty scheme, hence is zero, and so is `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)`. -/
 theorem
     LAdicSheaf.isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_isEmpty
-    [IsEmpty X.1] (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
+    [IsEmpty X.obj] (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
     [FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F i)]
     {q' : ℕ} {ι : ℚ_[ℓ] →+* ℂ} {b : ℤ} :
@@ -118,7 +107,7 @@ theorem
   have h : ∀ n : ℕᵒᵖ, IsZero
       ((LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f j kbar F i).obj n) :=
     fun n => (isZero_compactSupportSheafCohomology_obj ℤ_[ℓ] f j kbar i
-      (isZero_etaleModulesUniv_of_isEmpty ℤ_[ℓ] X.1 _)).of_iso
+      (isZero_etaleModulesUniv_of_isEmpty ℤ_[ℓ] X.obj _)).of_iso
       ((LAdicSheaf.padicTowerCohomologyIso B X ℓ f j kbar F i).app n).symm
   have : Subsingleton
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F i) :=
@@ -143,7 +132,7 @@ roots, read along `ι`, of the characteristic polynomial of the geometric Froben
 `Hⁱ_c(Z_k̄, F|_Z ⊗ ℚ_ℓ)` have absolute values `q' ^ (w / 2)` with `w ≤ b`, so do those on
 `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)`: in the excision sequence for `X = ∅ ⊔ Z` the open part vanishes. -/
 theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_surjective
-    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {Z : B.Scheme} [IsNoetherian Z.1] (iZ : Z ⟶ X)
+    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {Z : B.Scheme} [IsNoetherian Z.obj] (iZ : Z ⟶ X)
     [IsClosedImmersion (B.inclusion.map iZ)]
     (hsurj : Function.Surjective (B.inclusion.map iZ).base)
     [hX : FiniteDimensional ℚ_[ℓ]
@@ -161,7 +150,7 @@ theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobeni
         i).hom := by
   set iZ' := B.inclusion.map iZ
   set T := LAdicSheaf.padicTower B X ℓ F
-  let jU : (∅ : Scheme.{u}) ⟶ X.1 := Scheme.emptyTo X.1
+  let jU : (∅ : Scheme.{u}) ⟶ X.obj := Scheme.emptyTo X.obj
   have hij : Set.range jU.base = (Set.range iZ'.base)ᶜ := by
     rw [hsurj.range_eq, Set.compl_univ]
     exact Set.range_eq_empty _
@@ -227,8 +216,8 @@ bounded by those of `Hⁱ_c(Z_k̄, F|_Z)`, are `≤ w + i`. -/
 theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_isFinite
     [IsAlgClosed kbar] [CharP kbar p] [IsFinite f] (F : LAdicSheaf.{u, u + 1} B X ℓ)
     (ι : ℚ_[ℓ] →+* ℂ) (w : ℤ) (hF : LAdicSheaf.IsPointwiseMixedOfWeightLE B X ℓ f F (p ^ q) ι w)
-    (i : ℤ) {Z : B.Scheme} [IsNoetherian Z.1] (iZ : Z ⟶ X)
-    [IsClosedImmersion (B.inclusion.map iZ)] [IsReduced Z.1]
+    (i : ℤ) {Z : B.Scheme} [IsNoetherian Z.obj] (iZ : Z ⟶ X)
+    [IsClosedImmersion (B.inclusion.map iZ)] [IsReduced Z.obj]
     (hsurj : Function.Surjective (B.inclusion.map iZ).base)
     [FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j kbar F i)]
@@ -240,12 +229,12 @@ theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobeni
         i).hom := by
   have : PerfectField k := PerfectField.ofFinite
   have : IsFinite (B.inclusion.map iZ ≫ f) := inferInstance
-  have : IsReduced (B.inclusion.obj Z) := ‹IsReduced Z.1›
+  have : IsReduced (B.inclusion.obj Z) := ‹IsReduced Z.obj›
   have : Etale (B.inclusion.map iZ ≫ f) :=
     Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_of_isFinite_of_isReduced (k := k) _
-  have hg : ∀ y : closedPoints Z.1, (B.inclusion.map iZ).base y.1 ∈ closedPoints X.1 :=
+  have hg : ∀ y : closedPoints Z.obj, (B.inclusion.map iZ).base y.val ∈ closedPoints X.obj :=
     fun y => by
-      have h := (B.inclusion.map iZ).isClosedEmbedding.isClosedMap _ y.2
+      have h := (B.inclusion.map iZ).isClosedEmbedding.isClosedMap _ y.property
       rwa [Set.image_singleton] at h
   -- instance search for this times out (Lean v4.35.0): supply Mathlib's instance directly
   have : LocallyOfFiniteType (B.inclusion.map iZ) :=

@@ -333,7 +333,7 @@ public def singleCompExtendFunctorIso :
           ((HomologicalComplex.single A (ComplexShape.up ℕ) 0).map f)
           ComplexShape.embeddingUpNat (i := 0) (i' := (0 : ℤ)) rfl,
         HomologicalComplex.single_map_f_self, HomologicalComplex.single_map_f_self]
-      all_goals simp only [Category.assoc, Iso.inv_hom_id_assoc])
+      simp only [Category.assoc, Iso.inv_hom_id_assoc])
 
 /-- **The augmentation of the cobar complex**, as a transformation from the functor sending `X` to
 `X` placed in degree zero to `Stacks.Cobar.cobarComplexFunctor`: its component at `X` is the

@@ -371,7 +371,7 @@ public theorem mem_preimage_basicOpen_iff_mem_nonvanishingLocus {d : ℕ} (_hd :
     (y : (mapDomain E.naturalGrading (projectiveGrading E) (coverHom E)).toScheme) :
     (mapHom E.naturalGrading (projectiveGrading E) (coverHom E)).base y ∈
         AlgebraicGeometry.Proj.basicOpen E.naturalGrading f ↔
-      (y.1 : ProjectiveSpectrum (projectiveGrading E)) ∈
+      (y.val : ProjectiveSpectrum (projectiveGrading E)) ∈
         Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (projectiveGrading E))
           (twistingSheaf (projectiveGrading E) (d : ℤ))
           (degreeSection (projectiveGrading E) d
@@ -380,7 +380,7 @@ public theorem mem_preimage_basicOpen_iff_mem_nonvanishingLocus {d : ℕ} (_hd :
       ((notMem_mapHom_base_iff E.naturalGrading (projectiveGrading E) (coverHom E) y hf).trans
         (AlgebraicGeometry.Proj.mem_basicOpen (projectiveGrading E) _ _).symm)).trans
     (mem_nonvanishingLocus_degreeSection_iff_mem_basicOpen E d
-      ⟨coverHom E f, coverAlgHom_mem_projectiveGrading E hf⟩ y.1).symm
+      ⟨coverHom E f, coverAlgHom_mem_projectiveGrading E hf⟩ y.val).symm
 
 /-! ### The image leaves the invertible locus -/
 

@@ -438,7 +438,7 @@ private theorem exists_localizedExtension
         kernelEquiv := eB
         map_I := by
           intro i
-          have hi : (i : k) = 0 := i.2
+          have hi : (i : k) = 0 := i.property
           change (eB (0 : L) : C) = algebraMap k C i
           simp [hi] }
   refine ⟨Y, ?_⟩

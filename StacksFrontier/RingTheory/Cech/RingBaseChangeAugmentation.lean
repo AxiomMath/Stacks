@@ -51,9 +51,9 @@ theorem extendedCechAugmentation_f_zero_comp_singleObjXSelf (f : Fin r → R)
 /-- `Stacks.LocalCohomology.cechTermZeroEquiv_lof` with the module universe pinned to the
 ring's. -/
 theorem cechTermZeroEquiv_lof' (f : Fin r → R) (M : ModuleCat.{u} R)
-    (x : Cech.cechMod f M (default : ExtendedAlternatingCech.Idx r 0).1) :
+    (x : Cech.cechMod f M (default : ExtendedAlternatingCech.Idx r 0).val) :
     cechTermZeroEquiv f M (DirectSum.lof R (ExtendedAlternatingCech.Idx r 0)
-        (fun s => Cech.cechMod f M s.1) default x) =
+        (fun s => Cech.cechMod f M s.val) default x) =
       Stacks.CechBaseChange.cechModEmptyEquiv f M x :=
   cechTermZeroEquiv_lof f x
 
@@ -135,10 +135,10 @@ theorem cechTermZeroEquiv_termMap (φ : A →+* B) (f : Fin r → A) (x : Cech.c
     obtain rfl : s = default := Subsingleton.elim _ _
     change cechTermZeroEquiv (mapFamily φ f) (ModuleCat.of B B)
         (termMap φ f 0 (DirectSum.lof A (ExtendedAlternatingCech.Idx r 0)
-          (fun t ↦ Cech.cechMod f (ModuleCat.of A A) t.1) default y)) =
+          (fun t ↦ Cech.cechMod f (ModuleCat.of A A) t.val) default y)) =
       φ (cechTermZeroEquiv f (ModuleCat.of A A)
         (DirectSum.lof A (ExtendedAlternatingCech.Idx r 0)
-          (fun t ↦ Cech.cechMod f (ModuleCat.of A A) t.1) default y))
+          (fun t ↦ Cech.cechMod f (ModuleCat.of A A) t.val) default y))
     refine Eq.trans (congrArg (cechTermZeroEquiv (mapFamily φ f) (ModuleCat.of B B))
       (termMap_lof φ f 0 default y)) ?_
     refine Eq.trans (cechTermZeroEquiv_lof' (mapFamily φ f) (ModuleCat.of B B) _) ?_

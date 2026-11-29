@@ -209,7 +209,7 @@ private theorem le_of_range_pointsMap_subset
   have : (⟨V, hV⟩ : {G : Subfunctor X // AlgebraicGeometry.Space.IsOpenSubspace B S hS G}) ≤
       ⟨U, hU⟩ := by
     apply e.map_rel_iff.mp
-    change (e ⟨V, hV⟩).1 ⊆ (e ⟨U, hU⟩).1
+    change (e ⟨V, hV⟩).carrier ⊆ (e ⟨U, hU⟩).carrier
     rwa [AlgebraicGeometry.Space.openSubspacesOrderIso_apply,
       AlgebraicGeometry.Space.openSubspacesOrderIso_apply]
   exact this
@@ -234,26 +234,27 @@ private theorem exists_openSubspace_union_range
   let := AlgebraicGeometry.Space.pointTopology B S hS Y
   let e := AlgebraicGeometry.Space.openSubspacesOrderIso B S hS X hX
   let uo := e ⟨U, hU⟩
-  have hu : uo.1 = Set.range (AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι) :=
+  have hu : uo.carrier = Set.range (AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι) :=
     AlgebraicGeometry.Space.openSubspacesOrderIso_apply B S hS X hX ⟨U, hU⟩
   let w : TopologicalSpace.Opens (AlgebraicGeometry.Space.points B S hS X) :=
-    ⟨uo.1 ∪ Set.range (AlgebraicGeometry.Space.pointsMap B S hS Y f),
-      uo.2.union
+    ⟨uo.carrier ∪ Set.range (AlgebraicGeometry.Space.pointsMap B S hS Y f),
+      uo.is_open'.union
         (AlgebraicGeometry.Space.isOpenMap_pointsMap_of_isEtale
           B S hS f hY hX hf).isOpen_range⟩
   let W := e.symm w
-  have hwrange : Set.range (AlgebraicGeometry.Space.pointsMap B S hS W.1.toFunctor W.1.ι) =
+  have hwrange : Set.range (AlgebraicGeometry.Space.pointsMap B S hS W.val.toFunctor W.val.ι) =
       Set.range (AlgebraicGeometry.Space.pointsMap B S hS U.toFunctor U.ι) ∪
         Set.range (AlgebraicGeometry.Space.pointsMap B S hS Y f) := by
     rw [← AlgebraicGeometry.Space.openSubspacesOrderIso_apply B S hS X hX W]
-    change (e (e.symm w)).1 = _
+    change (e (e.symm w)).carrier = _
     rw [e.apply_symm_apply]
     exact congrArg (fun t => t ∪ Set.range (AlgebraicGeometry.Space.pointsMap B S hS Y f)) hu
-  have hUW : U ≤ W.1 :=
-    le_of_range_pointsMap_subset B S hS hX hU W.2 (by rw [hwrange]; exact Set.subset_union_left)
+  have hUW : U ≤ W.val :=
+    le_of_range_pointsMap_subset B S hS hX hU W.property
+      (by rw [hwrange]; exact Set.subset_union_left)
   obtain ⟨g, hg⟩ := (AlgebraicGeometry.Space.factorsThrough_openSubspace_iff_points
-    B S hS hX hY W.1 W.2 f).2 (by rw [hwrange]; exact Set.subset_union_right)
-  exact ⟨W.1, W.2, hUW, g, hg, hwrange⟩
+    B S hS hX hY W.val W.property f).2 (by rw [hwrange]; exact Set.subset_union_right)
+  exact ⟨W.val, W.property, hUW, g, hg, hwrange⟩
 
 /-- The first projection of a pullback has dense image as soon as some morphism with dense
 image into the first factor lifts to the pullback. -/
@@ -295,8 +296,8 @@ private theorem exists_affine_coproduct
     · simp
     · intro i
       cases i.down
-      · exact A.left.2
-      · exact D.left.2
+      · exact A.left.property
+      · exact D.left.property
   let E₀ := B.obj hsum
   let e₀ : E₀ ⟶ B.obj hS := B.inclusion.preimage
     (coprod.desc (B.inclusion.map A.hom) (B.inclusion.map D.hom))
@@ -566,7 +567,7 @@ theorem exists_affine_etale_isElementaryDistinguishedSquare
     exact hyA
   let Vsite : B.Schemes :=
     ⟨AlgebraicGeometry.Scheme.Opens.toScheme Vop,
-      (Scheme.size_coe_opens_le _ Vop).trans_lt (Vp q).left.2⟩
+      (Scheme.size_coe_opens_le _ Vop).trans_lt (Vp q).left.property⟩
   let jleft : Vsite ⟶ (Vp q).left :=
     ObjectProperty.homMk (AlgebraicGeometry.Scheme.Opens.ι Vop)
   let V : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (jleft ≫ (Vp q).hom)

@@ -607,7 +607,7 @@ public theorem exists_primaryComponent_baseChange_equiv_adicCompletion (B : Type
         Ideal.primaryComponent (TensorProduct B (AdicCompletion J B) M)
           (J.map (algebraMap B (AdicCompletion J B))),
       ∀ x, (e x : TensorProduct B (AdicCompletion J B) M) =
-        (1 : AdicCompletion J B) ⊗ₜ[B] x.1 :=
+        (1 : AdicCompletion J B) ⊗ₜ[B] x.val :=
   (IPowerTorsion.baseChange_equiv_of_quotientMap_bijective.{u, u, u} B (AdicCompletion J B) J
       (Ideal.fg_of_isNoetherianRing J) (AdicCompletion.flat_of_isNoetherian J)
       (AdicCompletion.quotientMap_bijective J (Ideal.fg_of_isNoetherianRing J))).1

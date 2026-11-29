@@ -334,18 +334,7 @@ theorem homology_map_adj_counit (n : ℤ) (V : DerivedCategory (ModuleCat.{max v
       at hc hQ hR hE hN hnat hcancel hcore ⊢
     rw [hc, Functor.map_comp, Functor.map_comp, hQ, hR]
     simp only [Functor.map_comp, Category.assoc, Category.id_comp]
-    simp only [reassoc_of% hN, hE, Category.assoc]
-    have hnat2 : (E g).map (cR ≫ (Rs g).map (hS.inv.app K)) ≫
-        adj₀.counit.app (H.obj (DerivedCategory.Q.obj K)) =
-        (E g).map cR ≫ adj₀.counit.app (K.homology n) ≫ hS.inv.app K :=
-      (congrArg (fun t => t ≫ adj₀.counit.app (H.obj (DerivedCategory.Q.obj K)))
-        ((E g).map_comp cR ((Rs g).map (hS.inv.app K)))).trans
-          ((Category.assoc _ _ _).trans (congrArg (fun t => (E g).map cR ≫ t) hnat))
-    refine whisker_eq _ (whisker_eq _ (whisker_eq _ ?_))
-    refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
-    refine whisker_eq cE ?_
-    exact (Category.assoc _ _ _).trans (hnat2.symm.trans ((Category.id_comp _).symm.trans
-      ((congrArg (fun t => t ≫ _) hcancel.symm).trans (Category.assoc _ _ _))))
+    simp only [reassoc_of% hN, hE, Category.assoc, reassoc_of% hcancel, hnat]
   have := NatTrans.congr_app key V
   dsimp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Functor.comp_obj,

@@ -82,12 +82,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u w
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.Stack
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
@@ -107,11 +101,6 @@ theorem isGrothendieckAbelian_fppfSheaves :
       (Sheaf (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf) AddCommGrpCat.{u}) :=
   Sheaf.isGrothendieckAbelian_of_essentiallySmall _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- Lean v4.35.0: the `HasProducts` instance searches behind `hasExt_of_enoughInjectives`
--- exceed the default instance-synthesis limit.
-set_option maxHeartbeats 800000 in
--- Lean v4.35.0: the `HasProducts` searches behind `hasExt_of_enoughInjectives` exceed the default.
 /-- **Stacks 0GQI's affine acyclicity on an algebraic stack**: a module on the fppf site of an
 algebraic stack which is cartesian along flat morphisms of affines has no higher cohomology over
 an object lying over an affine scheme. -/

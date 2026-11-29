@@ -265,7 +265,6 @@ private lemma homComplexPrePostcomp_ofHom {R : Type u} [CommRing R]
       (CochainComplex.HomComplex.Cochain.ofHom b) (add_zero 0) = _
   simp only [← CochainComplex.HomComplex.Cochain.ofHom_comp, Category.assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 private def extensionScalarsUnitComplex {A : Type u} {B : Type w}
     [CommRing A] [CommRing B] (f : A →+* B)
     {ι : Type t} {shape : ComplexShape ι}
@@ -282,7 +281,6 @@ private lemma extensionScalarsUnitComplex_f {A : Type u} {B : Type w}
     (E : HomologicalComplex (ModuleCat.{max w v} A) shape) (i : ι) (x : E.X i) :
     (extensionScalarsUnitComplex f E).f i x = (1 : B) ⊗ₜ[A, f] x := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma extensionScalarsUnitComplex_naturality {A : Type u} {B : Type w}
     [CommRing A] [CommRing B] (f : A →+* B)
     {ι : Type t} {shape : ComplexShape ι}
@@ -361,7 +359,6 @@ private def homologyForgetMap
     HomologicalComplex.homologyMap ψ i ≫
       ((F.sc i).mapHomologyIso (forget₂ (ModuleCat.{v} S) Ab)).hom
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma homologyForgetMap_comp
     {R : Type u} {S : Type w} {T : Type s} [Ring R] [Ring S] [Ring T]
     {ι : Type t} {shape : ComplexShape ι}
@@ -376,7 +373,6 @@ private lemma homologyForgetMap_comp
     homologyForgetMap (ψ ≫ χ) i = homologyForgetMap ψ i ≫ homologyForgetMap χ i := by
   simp [homologyForgetMap, HomologicalComplex.homologyMap_comp, Category.assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma homologyForgetMap_map
     {R : Type u} [Ring R] {ι : Type t} {shape : ComplexShape ι}
     {E F : HomologicalComplex (ModuleCat.{v} R) shape} (φ : E ⟶ F) (i : ι) :
@@ -395,7 +391,6 @@ private lemma homologyForgetMap_map
   rw [← Category.assoc, ← h]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma homologyForgetMap_naturality
     {R : Type u} {S : Type w} [Ring R] [Ring S]
     {ι : Type t} {shape : ComplexShape ι}
@@ -416,7 +411,6 @@ private lemma homologyForgetMap_naturality
   have hh := congrArg (fun η ↦ homologyForgetMap (E := E) (F := F') η i) h
   simpa only [homologyForgetMap_comp, homologyForgetMap_map] using hh
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma isIso_homologyForgetMap
     {R : Type u} {S : Type w} [Ring R] [Ring S]
     {ι : Type t} {shape : ComplexShape ι}
@@ -486,7 +480,6 @@ private lemma homologyMap_cyclesMk_of_eq {R : Type u} [Ring R]
   subst y
   exact homologyMap_cyclesMk f x hx hy
 
-set_option backward.isDefEq.respectTransparency false in
 private def isColimit_shortComplex_homology_of_isColimit_terms
     {R : Type u} [Ring R] {I : Type uI} [Category.{uJ} I]
     [IsFilteredOrEmpty I] {F : I ⥤ ShortComplex (ModuleCat.{v} R)}
@@ -639,7 +632,6 @@ private lemma homComplexRHomologyAddEquiv_cyclesMk {A : Type u} [CommRing A]
   exact homologyIso_cyclesMk _ (CochainComplex.HomComplex.leftHomologyData P F n)
     z z.val _ rfl
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma homComplexRHomologyEquivDerivedHom_ofHom {A : Type u} [CommRing A]
     (P F : CochainComplex (ModuleCat.{v} A) ℤ)
     (h : Function.Bijective (fun z : CochainComplex.HomComplex.CohomologyClass P F 0 ↦
@@ -683,7 +675,6 @@ private lemma homologyMap_abCyclesIso {S T : ShortComplex Ab.{v}}
     (S.abCyclesIso.inv ⟨x, hx⟩)
   simpa only [ConcreteCategory.comp_apply, hcy] using h
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma exists_homComplexR_homologyClass_ofHom {A : Type u} [CommRing A]
     (P F : CochainComplex (ModuleCat.{v} A) ℤ)
     (x : (CochainComplex.HomComplexR A P F).homology 0) :
@@ -699,7 +690,6 @@ private lemma exists_homComplexR_homologyClass_ofHom {A : Type u} [CommRing A]
     (CochainComplex.HomComplex.Cocycle.ofHom z.homOf)]
   rwa [CochainComplex.HomComplex.Cocycle.ofHom_homOf_eq_self]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma homComplexRHomologyEquivDerivedHom_naturality
     {A : Type u} {B : Type w} [CommRing A] [CommRing B]
     (P F : CochainComplex (ModuleCat.{v} A) ℤ)

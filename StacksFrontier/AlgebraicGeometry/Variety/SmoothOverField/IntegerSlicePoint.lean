@@ -420,8 +420,9 @@ theorem exists_etaleAt_toSpecΓ_mvPolynomial
     (V.presheaf.germ ⊤ v₁ trivial).hom.comp φ.appTop.hom with hα
   have hregL : IsRegularLocalRing (V.presheaf.stalk v₁) :=
     (isRegular_of_smooth_over_field gV).isRegularLocalRing_stalk v₁
-  obtain ⟨xs, hxsS, hlen, hofList⟩ := IsLocalRing.exists_list_subset_eq_maximalIdeal _
-    (fun x hx => hx.1) (IsLocalRing.span_sub_algebraMap_eq_maximalIdeal α hrat hgen)
+  obtain ⟨xs, hxsS, hlen, hofList⟩ := IsLocalRing.exists_list_subset_eq_maximalIdeal
+    {x | x ∈ maximalIdeal _ ∧ ∃ a c, x = α a - algebraMap K _ c} (fun x hx => hx.1)
+    (IsLocalRing.span_sub_algebraMap_eq_maximalIdeal α hrat hgen)
   have hpick : ∀ i : Fin xs.length, ∃ a c, xs.get i = α a - algebraMap K _ c :=
     fun i => (hxsS _ (List.get_mem _ _)).2
   choose g cval hgc using hpick
@@ -462,7 +463,7 @@ theorem exists_etaleAt_toSpecΓ_mvPolynomial
     rw [hker]
     exact MvPolynomial.ker_eval_isMaximal cval
   have hP : (ψ v₁).asIdeal = Ideal.span G :=
-    (hmax.eq_of_le (ψ v₁).2.ne_top hPle).symm
+    (hmax.eq_of_le (ψ v₁).isPrime.ne_top hPle).symm
   have hmP := maximalIdeal_stalk_spec_eq_span (ψ v₁) G hP
   have hA : Ideal.map (ψ.stalkMap v₁).hom (maximalIdeal _) =
       maximalIdeal (V.presheaf.stalk v₁) := by
@@ -603,7 +604,7 @@ theorem exists_point_map_maximalIdeal_eq_of_isAlgClosed
   obtain ⟨u, hu⟩ := hhO (show Pb ∈ PrimeSpectrum.basicOpen h from hbh)
   set v : V := U'.ι u with hvdef
   have hψv : ψ v = Pb := hu
-  have hEtv : EtaleAt ψ v := ⟨U', hU', u.2, V', hV', e, hEtR⟩
+  have hEtv : EtaleAt ψ v := ⟨U', hU', u.property, V', hV', e, hEtR⟩
   have hunr : UnramifiedAt ψ v := ((etaleAt_iff_smoothAt_and_unramifiedAt ψ v).1 hEtv).2
   set q : Spec (.of (MvPolynomial (Fin d) K)) ⟶ Spec (.of K) :=
     Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial (Fin d) K))) with hq

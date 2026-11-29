@@ -440,7 +440,8 @@ private theorem exists_object_spreadOut
     hlim (Over i') D' c' hc' o ⟨y₀, hy₀⟩ ⟨x, hx⟩ γ hγc
   have hcomm' : F.map δ ≫ γ' = F.map β ≫ γ := hcomm
   have hka : a.left = k.hom := by simpa [o] using Over.w a
-  refine ⟨k.left, k.hom ≫ j, inc.obj (D'.obj k), ρ k, ?_, inc.map (c'.π.app k), ?_, x'.1, x'.2,
+  refine ⟨k.left, k.hom ≫ j, inc.obj (D'.obj k), ρ k, ?_, inc.map (c'.π.app k), ?_, x'.val,
+      x'.property,
     inv β ≫ δ, ?_, γ' ≫ φ₀, ?_, ?_⟩
   · have := hq'
     exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
@@ -554,15 +555,16 @@ both of its sides factor the same morphism through the lift. -/
 theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
     (hFrep : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFlfp : ∀ (U : BigFppfOver B S hS)
-      (y : BigFppfOver B U.left.1 U.left.2 ⥤ 𝒴.toBasedCategory.obj),
+      (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.toBasedCategory.obj),
       y ⋙ 𝒴.toBasedCategory.p = Over.map U.hom →
-      ∀ (P : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
-        (hP : IsAlgebraicSpace B U.left.1 U.left.2 P),
+      ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+        (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
             F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
-          ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨P, hP⟩)).hom) :
+          ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
+              ⟨P, hP⟩)).hom) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (finiteHilbertCFG.{u, v, w, ws} B S hS 𝒳 𝒴 F d)
       (CatFiberedInGroupoids.mk 𝒴.toBasedCategory
@@ -577,12 +579,12 @@ theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
       (CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
       (Bicategory.InducedBicategory.mkHom F) hFrep).mpr hFlfp
   intro I _ _ D c hc i y P γ hγ
-  obtain ⟨γ, rfl⟩ : ∃ γ' : P.1.y ⟶ y.1, γ' = γ := ⟨γ, rfl⟩
+  obtain ⟨γ, rfl⟩ : ∃ γ' : P.val.y ⟶ y.val, γ' = γ := ⟨γ, rfl⟩
   -- the cover of `Ξ`, transported to a morphism whose target is the limit object
-  have hP : P.1.U = (BigAffineFppf.inclusion B S hS).obj c.pt := P.2
+  have hP : P.val.U = (BigAffineFppf.inclusion B S hS).obj c.pt := P.property
   have hq : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      ((BigFppfOver.toScheme B S hS).map (P.1.q ≫ eqToHom hP)) d := by
-    have hPq := P.1.finiteLocallyFree
+      ((BigFppfOver.toScheme B S hS).map (P.val.q ≫ eqToHom hP)) d := by
+    have hPq := P.val.finiteLocallyFree
     rw [Functor.map_comp, eqToHom_map]
     exact Stacks.Morphisms.isFiniteLocallyFreeOfRank_postcomp
       (eqToIso (congrArg (BigFppfOver.toScheme B S hS).obj hP)) _ hPq
@@ -590,20 +592,20 @@ theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
   have hγl : 𝒴.toBasedCategory.p.IsHomLift
       ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) γ := hγ.toIsHomLift
   have hαl : 𝒴.toBasedCategory.p.IsHomLift
-      ((P.1.q ≫ eqToHom hP) ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app i))
-      (P.1.α ≫ γ) := by
-    have h₁ : 𝒴.toBasedCategory.p.IsHomLift P.1.q P.1.α := P.1.α_over
+      ((P.val.q ≫ eqToHom hP) ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app i))
+      (P.val.α ≫ γ) := by
+    have h₁ : 𝒴.toBasedCategory.p.IsHomLift P.val.q P.val.α := P.val.α_over
     simpa only [Category.assoc] using
-      IsHomLift.comp 𝒴.toBasedCategory.p P.1.q
-        (eqToHom hP ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app i)) P.1.α
+      IsHomLift.comp 𝒴.toBasedCategory.p P.val.q
+        (eqToHom hP ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app i)) P.val.α
         γ
   obtain ⟨i', j, Z', q', hq', g, hsq, x', hx', a, ha, η, hη, hcompat⟩ :=
-    exists_spreadOut B S hS 𝒳 𝒴 F d hlim D c hc i P.1.Z (P.1.q ≫ eqToHom hP) hq P.1.x
-      P.1.x_over y.1 y.2 (P.1.α ≫ γ) hαl
+    exists_spreadOut B S hS 𝒳 𝒴 F d hlim D c hc i P.val.Z (P.val.q ≫ eqToHom hP) hq P.val.x
+      P.val.x_over y.val y.property (P.val.α ≫ γ) hαl
   -- lift `y` to the stage `i'`; the lift is strongly cartesian
   obtain ⟨yQ, γ', hγ'⟩ :=
     𝒴.isStackInGroupoids.isFiberedInGroupoids.exists_lift
-      ((BigAffineFppf.inclusion B S hS).map (D.map j)) y.1 y.2
+      ((BigAffineFppf.inclusion B S hS).map (D.map j)) y.val y.property
   have hγ'sc : 𝒴.toBasedCategory.p.IsStronglyCartesian
       ((BigAffineFppf.inclusion B S hS).map (D.map j)) γ' :=
     𝒴.isStackInGroupoids.isFiberedInGroupoids.isStronglyCartesian_homLift _ γ'
@@ -620,20 +622,20 @@ theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
     exists_lift_comp_eq_of_isStronglyCartesian 𝒴.toBasedCategory.p
       ((BigAffineFppf.inclusion B S hS).map (D.map j)) γ' _ _ hfb γ
   -- the spread-out square, transported back to the base object of `Ξ`
-  have hsq' : IsPullback g P.1.q q'
+  have hsq' : IsPullback g P.val.q q'
       (eqToHom hP ≫ (BigAffineFppf.inclusion B S hS).map (c.π.app i')) :=
-    (isPullback_comp_eqToHom_iff hP g P.1.q q'
+    (isPullback_comp_eqToHom_iff hP g P.val.q q'
       ((BigAffineFppf.inclusion B S hS).map (c.π.app i'))).mp hsq
   -- compatibility of the two identifications
   have hFa : 𝒴.toBasedCategory.p.IsHomLift g (F.map a) :=
     BasedFunctor.preserves_isHomLift F g a
   have hleft : 𝒴.toBasedCategory.p.IsHomLift (g ≫ q') (F.map a ≫ αQ) :=
     IsHomLift.comp 𝒴.toBasedCategory.p g q' (F.map a) _
-  have hright : 𝒴.toBasedCategory.p.IsHomLift (g ≫ q') (P.1.α ≫ b) := by
-    have h₁ : 𝒴.toBasedCategory.p.IsHomLift P.1.q P.1.α := P.1.α_over
+  have hright : 𝒴.toBasedCategory.p.IsHomLift (g ≫ q') (P.val.α ≫ b) := by
+    have h₁ : 𝒴.toBasedCategory.p.IsHomLift P.val.q P.val.α := P.val.α_over
     rw [hsq'.w]
-    exact IsHomLift.comp 𝒴.toBasedCategory.p P.1.q _ P.1.α _
-  have hcomp : F.map a ≫ αQ = P.1.α ≫ b := by
+    exact IsHomLift.comp 𝒴.toBasedCategory.p P.val.q _ P.val.α _
+  have hcomp : F.map a ≫ αQ = P.val.α ≫ b := by
     refine Functor.IsStronglyCartesian.ext 𝒴.toBasedCategory.p
       ((BigAffineFppf.inclusion B S hS).map (D.map j)) γ' (g ≫ q') ?_
     rw [Category.assoc, Category.assoc, hαQfac, hbfac, hcompat]
@@ -659,7 +661,7 @@ theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
       a := a
       a_over := ha
       compatible := hcomp },
-    𝟙 P.1, γ', ?_, IsHomLift.id P.2, inferInstance, hγ'sc, ?_⟩
+    𝟙 P.val, γ', ?_, IsHomLift.id P.property, inferInstance, hγ'sc, ?_⟩
   · exact isStronglyCartesian_finiteHilbertHom B S hS 𝒳 𝒴 F d _
       ((BigAffineFppf.inclusion B S hS).map (c.π.app i')) hP rfl (by simp)
   · exact (Category.id_comp γ).symm ▸ hbfac

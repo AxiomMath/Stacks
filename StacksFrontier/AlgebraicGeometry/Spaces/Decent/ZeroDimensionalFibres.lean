@@ -235,7 +235,7 @@ private theorem trdeg_residueField_eq_of_base_field (k : Type u) [Field k] {X : 
   let β := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom
   let : Algebra k L := β.toAlgebra
   let I := (f x).asIdeal
-  let : I.IsPrime := (f x).2
+  let : I.IsPrime := (f x).isPrime
   let e₁ : k ≃ₐ[k] I.ResidueField := I.algEquivResidueFieldOfField
   let e₂ : I.ResidueField ≃+* K :=
     (Scheme.Spec.residueFieldIso (.of k) (f x)).commRingCatIsoToRingEquiv.symm

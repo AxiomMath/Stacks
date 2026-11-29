@@ -126,7 +126,7 @@ theorem Triple.id_mem_openSubspace (t : Triple c V) (h : t.Z = ∅) :
 /-- The element of `X'(V)` given by the second component `u' : V ∖ Z ⟶ U'` of a triple with
 `Z = ∅`. -/
 def Triple.uValue (t : Triple c V) (h : t.Z = ∅) : c.X'.obj (op V) :=
-  (t.u.app (op V) ⟨𝟙 V, t.id_mem_openSubspace h⟩).1
+  (t.u.app (op V) ⟨𝟙 V, t.id_mem_openSubspace h⟩).val
 
 /-- The identity of `V` has point-set image in `Z` when `Z` is everything. -/
 private theorem hasImageIn_id_of_eq_univ {Z : Set (Space.points B S hS (yoneda.obj V))}
@@ -200,7 +200,7 @@ theorem subsingleton_completionSheaf_empty {Z : Set (Space.points B S hS (yoneda
   refine ⟨fun α β => Sheaf.hom_ext (GrothendieckTopology.sheafify_hom_ext _ _ _ P.property ?_)⟩
   ext T x
   have hT := Space.isEmpty_toScheme_of_hasImageIn_empty (X := yoneda.obj V) (U := T.unop)
-    (f := x.1.down) (hZ ▸ x.2)
+    (f := x.val.down) (hZ ▸ x.property)
   exact (BigFppfOver.subsingleton_obj_of_isEmpty P.property hT).elim _ _
 
 /-- There is only one morphism from `V ∖ |V|` to `U'`: its sections live over empty schemes, where
@@ -268,7 +268,7 @@ theorem Triple.uValue_mapTriple {V₂ V₁ : BigFppfOver B S hS} (φ : V₂ ⟶ 
     change 𝟙 V₂ ≫ φ = φ ≫ 𝟙 V₁
     rw [Category.id_comp, Category.comp_id]
   change (t.u.app (op V₂) ((Space.openSubspaceOfPointsRestrict B S hS (yoneda.map φ) _ t.Zᶜ
-      (fun _ hz => hz)).app (op V₂) ⟨𝟙 V₂, _⟩)).1 = _
+      (fun _ hz => hz)).app (op V₂) ⟨𝟙 V₂, _⟩)).val = _
   rw [e, NatTrans.naturality_apply]
   rfl
 

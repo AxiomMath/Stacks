@@ -38,6 +38,10 @@ the global units are `k^*`, which is `n`-divisible, so `H¹_étale(X, μ_n) ≅ 
 * [Stacks Project, Tag 03RQ](https://stacks.math.columbia.edu/tag/03RQ)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory

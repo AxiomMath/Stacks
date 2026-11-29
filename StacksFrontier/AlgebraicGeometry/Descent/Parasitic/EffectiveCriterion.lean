@@ -480,26 +480,26 @@ private theorem descentComparisonLinearIso_spec
 private theorem transition_smul_tmul_invariant (a b : A)
     (m : ModuleCat.invariantSubmodule R A D) :
     D.transitionRestrictScalars R A
-      (((a • (m.1 : D.module) : D.module) :
+      (((a • (m.val : D.module) : D.module) :
         ModuleCat.restrictModule R A D.module) ⊗ₜ[R] b) =
-    a ⊗ₜ[R] ((b • (m.1 : D.module) : D.module) :
+    a ⊗ₜ[R] ((b • (m.val : D.module) : D.module) :
       ModuleCat.restrictModule R A D.module) := by
   have hsource :
-      (((a • (m.1 : D.module) : D.module) :
+      (((a • (m.val : D.module) : D.module) :
         ModuleCat.restrictModule R A D.module) ⊗ₜ[R] b) =
         (a ⊗ₜ[R] b : A ⊗[R] A) •
-          ((m.1 : ModuleCat.restrictModule R A D.module) ⊗ₜ[R] (1 : A)) := by
+          ((m.val : ModuleCat.restrictModule R A D.module) ⊗ₜ[R] (1 : A)) := by
     rw [ModuleCat.sourceTensor_smul_tmul, mul_one]
     congr 1
-  have hinv₀ := m.2
+  have hinv₀ := m.property
   change D.transitionRestrictScalars R A
-      (m.1 ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] m.1 at hinv₀
-  have hinv : D.transition (m.1 ⊗ₜ[R] (1 : A)) =
-      (1 : A) ⊗ₜ[R] m.1 := by
+      (m.val ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] m.val at hinv₀
+  have hinv : D.transition (m.val ⊗ₜ[R] (1 : A)) =
+      (1 : A) ⊗ₜ[R] m.val := by
     simpa only [DescentData.transitionRestrictScalars_apply] using hinv₀
   rw [hsource]
   change D.transition ((a ⊗ₜ[R] b : A ⊗[R] A) •
-      ((m.1 : ModuleCat.restrictModule R A D.module) ⊗ₜ[R] (1 : A))) = _
+      ((m.val : ModuleCat.restrictModule R A D.module) ⊗ₜ[R] (1 : A))) = _
   rw [D.transition.map_smul, hinv, ModuleCat.targetTensor_smul_tmul, mul_one]
   congr 1
 
@@ -508,15 +508,15 @@ private theorem descentCounitLinearEquiv_tmul
       (Algebra.linearMap R A))
     (D : DescentData.{u, v, w} R A)
     (a : A) (m : ModuleCat.invariantSubmodule R A D) :
-    descentCounitLinearEquiv R A h D (a ⊗ₜ[R] m) = a • (m.1 : D.module) := by
+    descentCounitLinearEquiv R A h D (a ⊗ₜ[R] m) = a • (m.val : D.module) := by
   have hcmp₁ : ModuleCat.DescentData.descentComparisonHom R A D
       (ULift.up (descentCounitLinearEquiv R A h D (a ⊗ₜ[R] m))) =
-      a ⊗ₜ[R] (m.1 : ModuleCat.restrictModule R A D.module) :=
+      a ⊗ₜ[R] (m.val : ModuleCat.restrictModule R A D.module) :=
     descentComparisonLinearIso_spec R A h D (a ⊗ₜ[R] m)
   have hcmp₂ : ModuleCat.DescentData.descentComparisonHom R A D
-      (ULift.up (a • (m.1 : D.module))) =
-      a ⊗ₜ[R] (m.1 : ModuleCat.restrictModule R A D.module) := by
-    rw [ModuleCat.DescentData.descentComparisonHom_apply R A D (a • (m.1 : D.module))]
+      (ULift.up (a • (m.val : D.module))) =
+      a ⊗ₜ[R] (m.val : ModuleCat.restrictModule R A D.module) := by
+    rw [ModuleCat.DescentData.descentComparisonHom_apply R A D (a • (m.val : D.module))]
     exact (transition_smul_tmul_invariant R A D a 1 m).trans (by rw [one_smul])
   exact congrArg ULift.down (descentComparisonHom_injective R A D (hcmp₁.trans hcmp₂.symm))
 

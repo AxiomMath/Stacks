@@ -319,7 +319,7 @@ private theorem rTensor_injective_of_ideal_power_annihilated
       intro a ha x
       apply Subtype.ext
       change a • (x : Q) = 0
-      refine Submodule.smul_induction_on x.2 ?_ ?_
+      refine Submodule.smul_induction_on x.property ?_ ?_
       · intro b hb y hy
         change a • (b • y) = 0
         rw [← mul_smul]

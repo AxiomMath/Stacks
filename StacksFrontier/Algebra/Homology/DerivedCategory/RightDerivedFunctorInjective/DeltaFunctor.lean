@@ -89,7 +89,7 @@ private noncomputable def cokerSCMap {X Y X' Y' : 𝒜} (u : X ⟶ Y) (u' : X' �
     (b : Y ⟶ Y') (w : u ≫ b = a ≫ u') : cokerSC u ⟶ cokerSC u' where
   τ₁ := a
   τ₂ := b
-  τ₃ := cokernel.map u u' a b w
+  τ₃ := cokernel.map u u' a b w.symm
   comm₁₂ := w.symm
   comm₂₃ := (cokernel.π_desc _ _ _).symm
 

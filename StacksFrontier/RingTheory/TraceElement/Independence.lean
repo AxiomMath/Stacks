@@ -210,7 +210,8 @@ theorem isTraceElement_of_dualizingModuleEquiv
   let ρG := finiteFactorRestriction G A₁ C D e (fun _ => rfl) hfinite hp inferInstance
     inferInstance
   have hcmp := factorRestriction_congr F₁ G₁ (fun _ => rfl) (fun _ => rfl)
-    ρF.1.toAddMonoidHom ρG.1.toAddMonoidHom ρF.2 ρG.2 (dualizingModule.baseChange F A₁ τ)
+    ρF.val.toAddMonoidHom ρG.val.toAddMonoidHom ρF.property ρG.property
+    (dualizingModule.baseChange F A₁ τ)
   rw [dualizingModule.baseChange_congr F G A₁ τ] at hcmp
   exact hcmp.trans hres
 

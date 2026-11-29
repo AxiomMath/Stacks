@@ -202,8 +202,8 @@ theorem exists_mem_cotangentFactorizationIdeal_notMem {M F : Type*} [AddCommGrou
         Algebra.algebraMap_eq_smul_one]
     ext x
     have hx := LinearMap.congr_fun h0 x
-    simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.smul_apply,
-      Module.End.one_apply, LinearMap.zero_apply, hu, LinearMap.comp_apply] at hx
+    simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.smul_apply,
+      one_apply_eq_self, LinearMap.zero_apply, hu, LinearMap.comp_apply] at hx
     simp only [LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.smul_apply,
       LinearMap.id_apply]
     rwa [neg_eq_iff_add_eq_zero]
@@ -351,24 +351,24 @@ open Algebra.Extension in
 theorem cotangent_mk_mem_smul_top_iff {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (P : Algebra.Extension R S) (𝔟 : Ideal P.Ring) (z : P.ker) :
     Cotangent.mk z ∈ (𝔟.map (algebraMap P.Ring S)) • (⊤ : Submodule S P.Cotangent) ↔
-      z.1 ∈ 𝔟 * P.ker + P.ker ^ 2 := by
+      z.val ∈ 𝔟 * P.ker + P.ker ^ 2 := by
   constructor
   · intro hz
     have key : ∀ x ∈ (𝔟.map (algebraMap P.Ring S)) • (⊤ : Submodule S P.Cotangent),
-        ∃ w : P.ker, w.1 ∈ 𝔟 * P.ker ∧ Cotangent.mk w = x := by
+        ∃ w : P.ker, w.val ∈ 𝔟 * P.ker ∧ Cotangent.mk w = x := by
       intro x hx
       refine Submodule.smul_induction_on hx (fun c hc y _ ↦ ?_) (fun x y hx hy ↦ ?_)
       · obtain ⟨α, hα, rfl⟩ :=
           (Ideal.mem_map_iff_of_surjective _ P.algebraMap_surjective).mp hc
         obtain ⟨w, rfl⟩ := Cotangent.mk_surjective y
-        refine ⟨α • w, Ideal.mul_mem_mul hα w.2, ?_⟩
+        refine ⟨α • w, Ideal.mul_mem_mul hα w.property, ?_⟩
         rw [map_smul, algebraMap_smul]
       · obtain ⟨w₁, hw₁, rfl⟩ := hx
         obtain ⟨w₂, hw₂, rfl⟩ := hy
         exact ⟨w₁ + w₂, Submodule.add_mem _ hw₁ hw₂, map_add _ _ _⟩
     obtain ⟨w, hw, hwz⟩ := key _ hz
     have hsub := (Cotangent.mk_eq_mk_iff_sub_mem z w).mp hwz.symm
-    rw [← add_sub_cancel w.1 z.1]
+    rw [← add_sub_cancel w.val z.val]
     exact Submodule.add_mem_sup hw hsub
   · intro hz
     set T := (𝔟.map (algebraMap P.Ring S)) • (⊤ : Submodule S P.Cotangent)
@@ -399,7 +399,7 @@ dense in `R₂` for the `𝔟`-adic topology. If `π₀ : M₁ → M₂` (with `
 theorem injective_liftBaseChange_of_mem_smul [IsNoetherianRing R₂] {M₁ M₂ : Type*}
     [AddCommGroup M₁] [Module R₁ M₁] [Module.Finite R₁ M₁] [AddCommGroup M₂] [Module R₂ M₂]
     [Module R₁ M₂] [IsScalarTower R₁ R₂ M₂] (π₀ : M₁ →ₗ[R₁] M₂) (𝔟 : Ideal R₁)
-    (hjac : 𝔟.map (algebraMap R₁ R₂) ≤ (⊥ : Ideal R₂).jacobson)
+    (hjac : 𝔟.map (algebraMap R₁ R₂) ≤ Ring.jacobson R₂)
     (happrox : ∀ (n : ℕ) (y : R₂), ∃ x, y - algebraMap R₁ R₂ x ∈ (𝔟.map (algebraMap R₁ R₂)) ^ n)
     (hmod : ∀ (n : ℕ) (m : M₁), π₀ m ∈ (𝔟.map (algebraMap R₁ R₂)) ^ n • (⊤ : Submodule R₂ M₂) →
       m ∈ 𝔟 ^ n • (⊤ : Submodule R₁ M₁)) :
@@ -682,16 +682,16 @@ theorem localized_hneg_hzero_of_liesOver (ha : a ∈ I)
   have hπinj : Function.Injective π := by
     refine injective_liftBaseChange_of_mem_smul π₀ (I.map (algebraMap A B'.carrier)) ?_ ?_ ?_
     · rw [map_adicIdeal_eq]
-      exact IsAdicComplete.le_jacobson_bot _
+      exact IsAdicComplete.le_jacobson _
     · intro n y
       obtain ⟨x, hx⟩ := (hθ n).1 y
       refine ⟨x, ?_⟩
       rwa [map_adicIdeal_eq, ← Ideal.map_pow]
     · intro n m hm
       obtain ⟨z, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective m
-      have hz₂ : β z.1 ∈ P₂.extension.ker :=
+      have hz₂ : β z.val ∈ P₂.extension.ker :=
         map_ker_le_ker_baseChangePresentation hI₁ hI hc hmap hspan r g hgen
-          (Ideal.mem_map_of_mem _ z.2)
+          (Ideal.mem_map_of_mem _ z.property)
       rw [hπ₀, baseChangeCotangentMap_mk hI₁ hI hc hmap hspan r g hgen z hz₂] at hm
       have hpow₂ : (I.map (algebraMap A B'.carrier)).map (algebraMap B'.carrier B.carrier) ^ n =
           ((I.map (algebraMap A P₂.extension.Ring)) ^ n).map
@@ -700,7 +700,7 @@ theorem localized_hneg_hzero_of_liesOver (ha : a ∈ I)
           ← IsScalarTower.algebraMap_eq A P₂.extension.Ring B.carrier]
       rw [hpow₂, cotangent_mk_mem_smul_top_iff] at hm
       have hz₁ := mem_of_polynomialBaseChange_mem hmap r hI₁ hI h12 P₁.extension.ker
-        P₂.extension.ker hker n z.2 hm
+        P₂.extension.ker hker n z.property hm
       have hpow₁ : (I.map (algebraMap A B'.carrier)) ^ n =
           ((I.map (algebraMap A P₁.extension.Ring)) ^ n).map
             (algebraMap P₁.extension.Ring B'.carrier) := by
@@ -979,8 +979,8 @@ theorem exists_mem_cotangentFactorizationIdeal_of_smoothAwayFrom (r : ℕ)
         exact (hGval _).trans ((hcompat x).trans (congrArg φ
           (DFunLike.congr_fun (ofGenerators_toAlgHom B' r g hI₁ hgen) x)).symm) }
   set πₙ := Cotangent.map f with hπₙ
-  have hπₙ_mk : ∀ (z : P₁.extension.ker) (hz : ρ z.1 ∈ G.toExtension.ker),
-      πₙ (Cotangent.mk z) = Cotangent.mk ⟨ρ z.1, hz⟩ := fun z _ ↦ Cotangent.map_mk f z
+  have hπₙ_mk : ∀ (z : P₁.extension.ker) (hz : ρ z.val ∈ G.toExtension.ker),
+      πₙ (Cotangent.mk z) = Cotangent.mk ⟨ρ z.val, hz⟩ := fun z _ ↦ Cotangent.map_mk f z
   have hmemG : ∀ z ∈ J₁, ρ z ∈ G.toExtension.ker := by
     intro z hz
     change ρ z ∈ RingHom.ker (algebraMap G.Ring C)
@@ -1011,7 +1011,7 @@ theorem exists_mem_cotangentFactorizationIdeal_of_smoothAwayFrom (r : ℕ)
     intro y
     obtain ⟨w, rfl⟩ := Cotangent.mk_surjective y
     obtain ⟨z, hz, hzw⟩ :=
-      (Ideal.mem_map_iff_of_surjective _ (reduction_surjective a r k)).mp (hJG w.2)
+      (Ideal.mem_map_iff_of_surjective _ (reduction_surjective a r k)).mp (hJG w.property)
     have hzP : z ∈ P₁.extension.ker := by rwa [hJ₁P]
     refine ⟨Cotangent.mk ⟨z, hzP⟩, ?_⟩
     rw [hπₙ_mk ⟨z, hzP⟩ (hmemG z hz)]
@@ -1089,12 +1089,12 @@ theorem exists_mem_cotangentFactorizationIdeal_of_smoothAwayFrom (r : ℕ)
   have hsqB : ∀ x, presentationDifferential G (πₙ x) = fun i ↦ φ (K₁.differential x i) := by
     intro x
     obtain ⟨z, rfl⟩ := Cotangent.mk_surjective x
-    have hzJ : z.1 ∈ J₁ := hJ₁P ▸ z.2
+    have hzJ : z.val ∈ J₁ := hJ₁P ▸ z.property
     funext i
-    rw [hπₙ_mk z (hmemG z.1 hzJ), presentationDifferential_mk, K₁.differential_mk, hGval]
-    change MvPolynomial.aeval _ (MvPolynomial.pderiv i (ρ z.1)) =
-      φ (P₁.toAlgHom (K₁.partialDeriv i z.1))
-    exact (hpd z.1 i).trans
+    rw [hπₙ_mk z (hmemG z.val hzJ), presentationDifferential_mk, K₁.differential_mk, hGval]
+    change MvPolynomial.aeval _ (MvPolynomial.pderiv i (ρ z.val)) =
+      φ (P₁.toAlgHom (K₁.partialDeriv i z.val))
+    exact (hpd z.val i).trans
       (congrArg φ (DFunLike.congr_fun (ofGenerators_toAlgHom B' r g hI₁ hgen) _).symm)
   -- a lift of the splitting
   have hℓ : ∀ i : Fin r, ∃ ℓ, πₙ ℓ = ψG (Pi.single i 1) := fun i ↦ hπsurj _
@@ -1174,8 +1174,8 @@ public theorem isRigSmooth_of_isBijectiveMod_of_smoothAwayFrom_quotients
   obtain ⟨m, hm, hqm⟩ := Ideal.exists_le_maximal q (Ideal.IsPrime.ne_top ‹_›)
   have ham : algebraMap A B'.carrier a ∈ m := by
     have := B'.isAdicallyComplete
-    have hjac := IsAdicComplete.le_jacobson_bot (I := B'.adicIdeal) (R := B'.carrier)
-    have hle : (⊥ : Ideal B'.carrier).jacobson ≤ m := sInf_le ⟨bot_le, hm⟩
+    have hjac := IsAdicComplete.le_jacobson (I := B'.adicIdeal) (R := B'.carrier)
+    have hle : Ring.jacobson B'.carrier ≤ m := Ring.jacobson_le_of_isMaximal m
     exact hle (hjac (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self a)))
   by_cases hIm : I.map (algebraMap A B'.carrier) ≤ m
   · obtain ⟨q', hq'p, hq'⟩ := QuotientsLimit.exists_liesOver_of_le_maximal hθ' q m hqm hIm

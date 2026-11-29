@@ -66,7 +66,7 @@ namespace AlgebraicGeometry.Space.SpacesEtale
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
-    (hsep : IsSeparated B S hS U.1.hom.hom)
+    (hsep : IsSeparated B S hS U.obj.hom.hom)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- The sign character of the symmetric group on `n` letters, read on the universe-lifted
@@ -98,12 +98,16 @@ def diagonalComplementQuotientRestriction :
 `U_p` is additive on abelian sheaves in the direction of restriction along `sliceToSmall`. -/
 instance additive_sheafOverEquivSmall_inverse (V : SpacesEtale B S hS X) :
     (sheafOverEquivSmall B S hS V AddCommGrpCat.{u + 1}).inverse.Additive :=
+  have := Functor.preservesZeroMorphisms_of_full
+    (sheafOverEquivSmall B S hS V AddCommGrpCat.{u + 1}).inverse
   Functor.additive_of_preserves_binary_products _
 
 /-- Reading an abelian sheaf on the spaces-étale site of `V` as a sheaf on the slice of the
 spaces-étale site of `X` at `V` is additive. -/
 instance additive_sheafOverEquivSmall_functor (V : SpacesEtale B S hS X) :
     (sheafOverEquivSmall B S hS V AddCommGrpCat.{u + 1}).functor.Additive :=
+  have := Functor.preservesZeroMorphisms_of_full
+    (sheafOverEquivSmall B S hS V AddCommGrpCat.{u + 1}).functor
   Functor.additive_of_preserves_binary_products _
 
 /-- The restriction `ℱ ↦ ℱ|_{U_p}` is additive. -/
@@ -247,15 +251,15 @@ def diagonalComplementQuotientCharacterSectionsAddEquiv
         ((diagonalComplementQuotientRestriction B S hS X U n hsep).obj F).obj ≃+
       CategoryTheory.characterSections (diagonalComplement B S hS X U n hsep)
         (diagonalComplementAut B S hS X U n hsep) Equiv.Perm.sign F.obj where
-  toFun s := ⟨(diagonalComplementQuotientSectionsIso B S hS X U n hsep F).hom s.1, by
+  toFun s := ⟨(diagonalComplementQuotientSectionsIso B S hS X U n hsep F).hom s.val, by
     intro σ
     rw [← diagonalComplementQuotientSectionsIso_smul B S hS X U n hsep F (ULift.up σ),
-      s.2 (ULift.up σ), map_zsmul]
+      s.property (ULift.up σ), map_zsmul]
     rfl⟩
-  invFun t := ⟨(diagonalComplementQuotientSectionsIso B S hS X U n hsep F).inv t.1, by
+  invFun t := ⟨(diagonalComplementQuotientSectionsIso B S hS X U n hsep F).inv t.val, by
     intro σ
     rw [← diagonalComplementQuotientSectionsIso_inv_smul B S hS X U n hsep F σ,
-      t.2 σ.down, map_zsmul]
+      t.property σ.down, map_zsmul]
     rfl⟩
   left_inv s := Subtype.ext (Iso.hom_inv_id_apply _ _)
   right_inv t := Subtype.ext (Iso.inv_hom_id_apply _ _)

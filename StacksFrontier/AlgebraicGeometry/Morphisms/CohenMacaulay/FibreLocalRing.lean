@@ -429,9 +429,9 @@ theorem localFiberCM_iff_arrowIso {X S X' S' : Scheme.{u}}
     let b : D := ⟨(f ≫ j, j (f x)), ⟨Scheme.Hom.comp_apply f j x, hh⟩⟩
     have hab : a = b := Subtype.ext (Prod.ext hcomm hpt)
     let P : D → Prop := fun d => by
-      let : IsLocallyNoetherian (d.1.1.fiber d.1.2) := d.2.2
+      let : IsLocallyNoetherian (d.val.1.fiber d.val.2) := d.property.2
       exact IsCohenMacaulayLocalRing
-        ((d.1.1.fiber d.1.2).presheaf.stalk (d.2.1 ▸ d.1.1.asFiber x))
+        ((d.val.1.fiber d.val.2).presheaf.stalk (d.property.1 ▸ d.val.1.asFiber x))
     simpa only [a, b, D, P] using Iff.of_eq (congrArg P hab)
   exact (localFiberCM_iff_openTarget j f (f x) x (hf _) hh).trans
     (h₂'.symm.trans (localFiberCM_iff_sourceOpenImmersion i g x (hg _) hcomp).symm)

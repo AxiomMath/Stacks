@@ -44,8 +44,9 @@ namespace Stacks.DeRham.CohomologicalGysin
 
 universe u
 
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] moduleSheavesHasDerivedCategory
 
@@ -113,6 +114,6 @@ theorem injective_gysinCohomologyMap_zero_of_duality {k : Type u} [Field k] {X :
   have h1 : (DerivedCategory.singleFunctor X.Modules 0).map v ≫ E'.hom = 0 :=
     (Stacks.DerivedCategoryExt.mk₀_comp_eq_zero_iff (C := X.Modules) v E').1 hcomp
   simp only [α, ← Category.assoc]
-  exact (congrArg (fun t => ((t ≫ _) ≫ _) ≫ _) h1).trans (by simp only [zero_comp]; rfl)
+  exact (congrArg (fun t => ((t ≫ _) ≫ _) ≫ _) h1).trans (by simp only [zero_comp])
 
 end Stacks.DeRham.CohomologicalGysin

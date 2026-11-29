@@ -357,16 +357,16 @@ private theorem exists_sq_cube_of_isWeaklyNormal (A : Type u) [CommRing A]
   let : QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields _ hA
   let : QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields _
   let D := fun η : genericPoints (Spec (CommRingCat.of A)) =>
-    Spec (.of ((Spec (CommRingCat.of A)).residueField η.1))
+    Spec (.of ((Spec (CommRingCat.of A)).residueField η.val))
   let lift : (∐ D) ⟶ Spec (.of C) := Sigma.desc fun η => Classical.choose
     (exists_comp_squareCubeSpecMap x y h
-      ((Spec (CommRingCat.of A)).fromSpecResidueField η.1))
+      ((Spec (CommRingCat.of A)).fromSpecResidueField η.val))
   have hlift : lift ≫ cX = f := by
     apply Sigma.hom_ext
     intro η
     rw [← Category.assoc, Sigma.ι_comp_desc]
     refine (Classical.choose_spec (exists_comp_squareCubeSpecMap x y h
-      ((Spec (CommRingCat.of A)).fromSpecResidueField η.1))).trans ?_
+      ((Spec (CommRingCat.of A)).fromSpecResidueField η.val))).trans ?_
     exact ((Spec (CommRingCat.of A)).genericPointResidueSpectrum_ι_fromGenericPointResidueFields
       η).symm
   let lift' : (Spec (CommRingCat.of A)).genericPointResidueSpectrum ⟶ Spec (.of C) := lift
@@ -467,7 +467,7 @@ private theorem tower_mem_range (A : Type u) [CommRing A] (hA : IsSeminormalRing
       · have hle : Algebra.adjoin A
             (Set.range fun j : {j : Fin n // j < i} ↦ b j) ≤ ⊥ := Algebra.adjoin_le (by
           rintro w ⟨j, rfl⟩
-          obtain ⟨a, ha⟩ := ih j.1 (by omega)
+          obtain ⟨a, ha⟩ := ih j.val (by omega)
           exact Algebra.mem_bot.mpr ⟨a, ha⟩)
         have hK : ∀ {v : B}, v ∈ Algebra.adjoin A
             (Set.range fun j : {j : Fin n // j < i} ↦ b j) → ∃ a : A, (v : K) = algebraMap A K a :=

@@ -55,16 +55,17 @@ theorem finite_sections_of_finite {R : Type u} [CommRing R] {X : Scheme.{u}}
   have hfin := Stacks.BombieriStepanov.finite_fieldValuedPoints (pullback.snd h π) F
   let Φ : {p : Spec (.of F) ⟶ X // p ≫ h = Spec.map (CommRingCat.ofHom (algebraMap R F))} →
       Stacks.EtaleCohomology.fieldValuedPoints (pullback.snd h π) F := fun p =>
-    ⟨pullback.lift p.1 (Spec.map (CommRingCat.ofHom (algebraMap (R ⧸ I) F))) (by rw [p.2, hfac]),
+    ⟨pullback.lift p.val (Spec.map (CommRingCat.ofHom (algebraMap (R ⧸ I) F)))
+        (by rw [p.property, hfac]),
       pullback.lift_snd _ _ _⟩
   refine @Finite.of_injective _ _ hfin Φ ?_
   intro p q hpq
   apply Subtype.ext
   have hfst := congrArg (fun r : Stacks.EtaleCohomology.fieldValuedPoints (pullback.snd h π) F =>
-    r.1 ≫ pullback.fst h π) hpq
-  calc p.1 = (Φ p).1 ≫ pullback.fst h π := (pullback.lift_fst (f := h) (g := π) p.1 _ _).symm
-    _ = (Φ q).1 ≫ pullback.fst h π := hfst
-    _ = q.1 := pullback.lift_fst (f := h) (g := π) q.1 _ _
+    r.val ≫ pullback.fst h π) hpq
+  calc p.val = (Φ p).val ≫ pullback.fst h π := (pullback.lift_fst (f := h) (g := π) p.val _ _).symm
+    _ = (Φ q).val ≫ pullback.fst h π := hfst
+    _ = q.val := pullback.lift_fst (f := h) (g := π) q.val _ _
 
 /-- **Precomposition with `Spec F ⟶ Spec κ` is injective on `κ`-valued points**, for a field
 homomorphism `κ → F`. Two morphisms `Spec κ ⟶ X` with equal composites have the same image

@@ -75,7 +75,7 @@ two orders.
 
 **Universes.**  The object universe `u`, the morphism universe `v` and the ring-and-module
 universe `w` of the site are independent, so Tag 0G7C applies at an
-`AlgebraicGeometry.RingedTopos.{u, u + 1, u}` — the shape of
+`AlgebraicGeometry.RingedSite.{u + 1, u, u}` — the shape of
 `AlgebraicGeometry.Space.smallEtaleRingedTopos`, whose site is a `Type (u + 1)` while its
 structure sheaf has sections in `Type u`.
 

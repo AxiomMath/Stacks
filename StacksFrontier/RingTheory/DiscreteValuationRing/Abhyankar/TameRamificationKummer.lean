@@ -62,15 +62,15 @@ private theorem bij_A1_one (hπ : Irreducible π) :
     rw [IsScalarTower.algebraMap_eq A K (Stacks.KummerExtension.K1 K π 1)]
     exact hb.1.comp (IsFractionRing.injective A K)
   refine ⟨fun x y hxy => hAK1 (congrArg Subtype.val hxy), fun x => ?_⟩
-  obtain ⟨y, hy⟩ := hb.2 x.1
+  obtain ⟨y, hy⟩ := hb.2 x.val
   let φ : K →ₐ[A] Stacks.KummerExtension.K1 K π 1 := IsScalarTower.toAlgHom A K _
   have hyint : IsIntegral A y := by
     rw [← isIntegral_algHom_iff φ hb.1]
     change IsIntegral A (algebraMap K _ y)
-    rw [hy]; exact x.2
+    rw [hy]; exact x.property
   obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.mp hyint
   refine ⟨a, Subtype.ext ?_⟩
-  change algebraMap A (Stacks.KummerExtension.K1 K π 1) a = x.1
+  change algebraMap A (Stacks.KummerExtension.K1 K π 1) a = x.val
   rw [IsScalarTower.algebraMap_apply A K, ha, hy]
 
 end Kummer
@@ -298,7 +298,7 @@ private theorem formallySmooth_tensor_factor
     (htF : ∀ f : F, t (1 ⊗ₜ[K] f) = algebraMap F E f)
     (htame : ringChar (IsLocalRing.ResidueField A) = 0 ∨
       Nat.Coprime (ringChar (IsLocalRing.ResidueField A)) (ramificationIndex A B) ∧
-        Algebra.IsSeparableExtension (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
+        Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     (f : integralClosure A F →+* integralClosure B E)
     (hf : ∀ z : integralClosure A F, (f z : E) = algebraMap F E (z : F))
     (p : Ideal (integralClosure A F)) [p.IsMaximal]
@@ -404,10 +404,10 @@ private theorem formallyUnramified_of_formallySmooth_localization
   have : Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField T) :=
     Module.Finite.of_restrictScalars_finite A _ _
   obtain ⟨he, hs⟩ :=
-    (formallySmooth_iff_weaklyUnramified_and_isSeparableExtension A T).mp h
+    (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A T).mp h
   have := hs
   have : Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField T) :=
-    isSeparable_of_isSeparableExtension _ _
+    isSeparable_of_isTranscendentalSeparable _ _
   apply Algebra.FormallyUnramified.of_map_maximalIdeal
   obtain ⟨_, hpow, _, _⟩ := ramificationIndex_characterization A T
   change ramificationIndex A T = 1 at he
@@ -438,7 +438,7 @@ private theorem isLocalHom_localization
     (m : Ideal B) [m.IsPrime] [m.LiesOver (IsLocalRing.maximalIdeal A)]
     [IsLocalization.AtPrime T m] [IsLocalRing T] :
     IsLocalHom (algebraMap A T) := by
-  apply ((IsLocalRing.local_hom_TFAE (algebraMap A T)).out 5 1).mp
+  apply ((IsLocalRing.local_hom_tfae (algebraMap A T)).out 5 1).mp
   rw [IsScalarTower.algebraMap_eq A B T, ← Ideal.comap_comap]
   change ((IsLocalRing.maximalIdeal T).under B).under A = _
   rw [IsLocalization.AtPrime.under_maximalIdeal T m,
@@ -461,7 +461,7 @@ private theorem tame_localization
       Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m) ∧
     (ringChar (IsLocalRing.ResidueField A) = 0 ∨
       Nat.Coprime (ringChar (IsLocalRing.ResidueField A)) (ramificationIndex A T) ∧
-        Algebra.IsSeparableExtension
+        Algebra.IsTranscendentalSeparable
           (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField T)) := by
   have he : ramificationIndex A T =
       Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
@@ -485,12 +485,10 @@ private theorem tame_localization
         IsLocalRing.residue_surjective)
   have : Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField T) :=
     Algebra.IsSeparable.of_algHom _ (B ⧸ m) e.symm.toAlgHom
-  exact isSeparableExtension_of_isSeparable _ _
+  exact inferInstance
 
 -- Match the build's instance-synthesis depth when this proof is validated directly.
 set_option maxSynthPendingDepth 3 in
-set_option backward.isDefEq.respectTransparency false in
-set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1200000 in
 -- Elaborating the many nested localization and tensor-product algebra structures here is
 -- expensive.

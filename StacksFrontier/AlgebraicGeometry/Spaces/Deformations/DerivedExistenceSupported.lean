@@ -57,6 +57,13 @@ entry for 0DIR in `errata.md`. The theorem here states the remaining conclusions
 * [Stacks Project, Tag 08HP](https://stacks.math.columbia.edu/tag/08HP)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -66,9 +73,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] pointTopology
 
 /-- **The data of the generalized derived existence theorem (Stacks 0DIR, `X` flat).** An inverse
@@ -85,14 +89,14 @@ structure SupportedDerivedExistenceSystem extends SeparatedDerivedExistenceSyste
   /-- The closed subset `Zₙ ⊆ |Xₙ|` supporting `Kₙ`. -/
   support (n : ℕ) :
     Set (points B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).1)
+      (spaceAt system B containsLimitBase containsBaseAt X n).obj)
   /-- `Zₙ` is closed. -/
   isClosed_support (n : ℕ) : IsClosed (support n)
   /-- `Zₙ` is proper over `Spec Aₙ`. -/
   isProperOver_support (n : ℕ) :
     IsProperOver B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).2
-      (schemeSpace (baseObjectAt system B containsLimitBase containsBaseAt n)).2
+      (spaceAt system B containsLimitBase containsBaseAt X n).property
+      (schemeSpace (baseObjectAt system B containsLimitBase containsBaseAt n)).property
       (spaceBaseProjection system B containsLimitBase containsBaseAt X n).hom
       (isLocallyOfFiniteType_spaceBaseProjection system B containsLimitBase containsBaseAt X
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (limitBase system)
@@ -101,8 +105,8 @@ structure SupportedDerivedExistenceSystem extends SeparatedDerivedExistenceSyste
   /-- `Kₙ` is supported on `Zₙ`. -/
   supported (n : ℕ) :
     CohomologySupportedOn B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).1
-      (spaceAt system B containsLimitBase containsBaseAt X n).2 (support n) (K n)
+      (spaceAt system B containsLimitBase containsBaseAt X n).obj
+      (spaceAt system B containsLimitBase containsBaseAt X n).property (support n) (K n)
 
 namespace SupportedDerivedExistenceSystem
 
@@ -127,7 +131,7 @@ theorem stageSectionsPseudoCoherent :
       (isPullback_spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).flip
       D.separated
   have hY : IsAffineSpace D.B (limitBase D.system) D.containsLimitBase
-      (schemeSpace (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).1 :=
+      (schemeSpace (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).obj :=
     isAffineSpace_yoneda _ _ _ _ inferInstance
   have hXqc := isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace D.B (limitBase D.system)
     D.containsLimitBase f hfp.2.1 hY
@@ -140,7 +144,7 @@ theorem stageSectionsPseudoCoherent :
       hXqc hXqs hY.isQuasiCompactSpace (D.support n) (D.isClosed_support n)
       (D.isProperOver_support n)
   have hET : CohomologySupportedOn D.B (limitBase D.system) D.containsLimitBase _ _
-      (Set.range (pointsMap D.B (limitBase D.system) D.containsLimitBase W.1.toFunctor W.1.ι))
+      (Set.range (pointsMap D.B (limitBase D.system) D.containsLimitBase W.val.toFunctor W.val.ι))
       (D'.stageTensor E n) := fun i =>
     (cohomologySupportedOn_smallEtaleDerivedTensor_of_right (D.support n) (D.isClosed_support n)
       _ _ (D.supported n) i).trans hZT
@@ -164,15 +168,15 @@ theorem exists_isRelativelyPseudoCoherent_stageDerivedPullback_iso :
     ∃ (K : D.limitDerivedCategory)
       (ψ : ∀ n : ℕ, (D.stageDerivedPullback n).obj K ≅ D.K n)
       (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-          D.X.left.2 D.X.hom.hom
+      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+          D.X.left.property D.X.hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
             D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
         ∀ n : ℕ, (ψ n).hom = (D.stageDerivedPullbackCompIso n).inv.app K ≫
           (transitionDerivedPullback D.system D.B D.containsLimitBase D.containsBaseAt D.X n).map
             (ψ (n + 1)).hom ≫ D.φ n := by
   obtain ⟨K, ψ, hpc, hψ⟩ :=
-    D.1.exists_isPseudoCoherent_stageDerivedPullback_iso_of_stageSectionsPseudoCoherent
+    D.exists_isPseudoCoherent_stageDerivedPullback_iso_of_stageSectionsPseudoCoherent
       D.stageSectionsPseudoCoherent
   have hK := derivedCategoryB_of_isPseudoCoherent_unconditional D.B (limitBase D.system)
     D.containsLimitBase _ _ K hpc

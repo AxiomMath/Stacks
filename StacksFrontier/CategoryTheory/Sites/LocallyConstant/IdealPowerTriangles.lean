@@ -170,7 +170,7 @@ def idealPowShortComplex : ShortComplex (ModuleCat.{s} Λ) where
   zero := by
     ext x
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    exact (Submodule.Quotient.mk_eq_zero _).2 y.2
+    exact (Submodule.Quotient.mk_eq_zero _).2 y.property
 
 /-- **The sequence `0 ⟶ Iⁿ/Iⁿ⁺¹ ⟶ Λ/Iⁿ⁺¹ ⟶ Λ/Iⁿ ⟶ 0` is short exact.** The first map is
 injective because its kernel is exactly the submodule divided out of `Iⁿ`, the second is

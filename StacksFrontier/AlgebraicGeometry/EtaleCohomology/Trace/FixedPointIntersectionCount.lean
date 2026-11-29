@@ -105,17 +105,17 @@ theorem natCard_sections_eq_finrank {k : Type u} [Field k] [IsAlgClosed k] {Z : 
   rw [← Algebra.IsFiniteSplit.natCard_algHom_eq_finrank]
   -- a section `s` gives the algebra map `s^* : Γ(Z, 𝒪_Z) ⟶ Γ(Spec k, 𝒪) = k`
   have hcomm : ∀ s : {s : Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _},
-      (Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ s.1.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom =
+      (Scheme.ΓSpecIso (.of k)).inv ≫ q.appTop ≫ s.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom =
         𝟙 _ := by
     intro s
-    rw [← Category.assoc q.appTop, ← Scheme.Hom.comp_appTop, s.2]
+    rw [← Category.assoc q.appTop, ← Scheme.Hom.comp_appTop, s.property]
     simp
   let Φ : {s : Spec (.of k) ⟶ Z // s ≫ q = 𝟙 _} → (Γ(Z, ⊤) →ₐ[k] k) := fun s =>
-    { toRingHom := (s.1.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom
+    { toRingHom := (s.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom).hom
       commutes' := fun c => congrArg (fun φ => φ.hom c) (hcomm s) }
   refine Nat.card_eq_of_bijective Φ ⟨fun s s' h => Subtype.ext (ext_of_isAffine ?_), fun g => ?_⟩
-  · have h' : s.1.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom =
-        s'.1.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom := by
+  · have h' : s.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom =
+        s'.val.appTop ≫ (Scheme.ΓSpecIso (.of k)).hom := by
       ext x
       exact congrArg (fun φ : Γ(Z, ⊤) →ₐ[k] k => φ x) h
     simpa using h'
@@ -210,11 +210,11 @@ def fixedSectionsEquivFixedPointLocus [IsSeparated f] (φ : C ⟶ C) (w : φ ≫
     Stacks.EtaleCohomology.fixedSections f φ ≃
       {s : Spec (.of k) ⟶ (fixedPointLocus f φ w).subscheme //
         s ≫ (fixedPointLocus f φ w).subschemeι ≫ f = 𝟙 _} where
-  toFun y := ⟨fixedPointLocusLift f φ w y.1 y.2.2, by
-    rw [fixedPointLocusLift_subschemeι_assoc, y.2.1]⟩
-  invFun s := ⟨s.1 ≫ (fixedPointLocus f φ w).subschemeι, by rw [Category.assoc, s.2], by
+  toFun y := ⟨fixedPointLocusLift f φ w y.val y.property.2, by
+    rw [fixedPointLocusLift_subschemeι_assoc, y.property.1]⟩
+  invFun s := ⟨s.val ≫ (fixedPointLocus f φ w).subschemeι, by rw [Category.assoc, s.property], by
     rw [Category.assoc, fixedPointLocus_subschemeι_comp]⟩
-  left_inv y := Subtype.ext (fixedPointLocusLift_subschemeι f φ w y.1 y.2.2)
+  left_inv y := Subtype.ext (fixedPointLocusLift_subschemeι f φ w y.val y.property.2)
   right_inv s := Subtype.ext ((cancel_mono (fixedPointLocus f φ w).subschemeι).1 (by simp))
 
 /-- **The fixed-point locus of a morphism that moves some point is an effective Cartier divisor

@@ -62,7 +62,7 @@ theorem isIso_ker_subschemeι_morphismRestrict {T : Scheme.{u}} (W : T.Opens) :
     rw [Scheme.Opens.range_ι]
     change ι (W.ι.toImage x) ∈ W
     rw [← Scheme.Hom.comp_apply, hι, Scheme.Hom.toImage_imageι]
-    exact x.2
+    exact x.property
   let t : W.toScheme ⟶ (ι ⁻¹ᵁ W).toScheme := IsOpenImmersion.lift (ι ⁻¹ᵁ W).ι W.ι.toImage hrange
   have ht : t ≫ (ι ⁻¹ᵁ W).ι = W.ι.toImage := IsOpenImmersion.lift_fac _ _ _
   have h₁ : t ≫ (ι ∣_ W) = 𝟙 _ := by

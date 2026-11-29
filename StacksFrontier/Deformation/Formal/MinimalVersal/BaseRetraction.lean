@@ -290,11 +290,11 @@ private theorem comp_factor_eq_id
     (hp : IsCofiberedInGroupoids p) (ξ : FormalObject p) (P : ChosenPushforwards p)
     (α : (restrictedCoyoneda ξ.base).Elements)
     (hlevel : (associatedMorphism hp ξ P).level α = 0)
-    (g : α.1 ⟶ AdicTruncation.obj ξ.base 0) [IsIso g]
+    (g : α.obj ⟶ AdicTruncation.obj ξ.base 0) [IsIso g]
     (hg : ∀ x : ξ.base,
-      (inv g).hom (Ideal.Quotient.mk (AdicTruncation.ideal ξ.base 0) x) = α.2.hom x) :
+      (inv g).hom (Ideal.Quotient.mk (AdicTruncation.ideal ξ.base 0) x) = α.val.hom x) :
     (g ≫ eqToHom (congrArg (AdicTruncation.obj ξ.base) hlevel.symm)) ≫
-        (associatedMorphism hp ξ P).factor α = 𝟙 α.1 := by
+        (associatedMorphism hp ξ P).factor α = 𝟙 α.obj := by
   have hfactor : eqToHom (congrArg (AdicTruncation.obj ξ.base) hlevel.symm) ≫
       (associatedMorphism hp ξ P).factor α = inv g := by
     refine ArtinianLocalAlgCat.hom_ext (AlgHom.ext fun x => ?_)
@@ -305,7 +305,7 @@ private theorem comp_factor_eq_id
               (Ideal.Quotient.mk _ x)) := rfl
       _ = ((associatedMorphism hp ξ P).factor α).hom (Ideal.Quotient.mk _ x) := by
         rw [adicTruncation_cast_mk ξ.base hlevel.symm x]
-      _ = α.2.hom x := DFunLike.congr_fun ((associatedMorphism hp ξ P).factor_spec α).2.2 x
+      _ = α.val.hom x := DFunLike.congr_fun ((associatedMorphism hp ξ P).factor_spec α).2.2 x
       _ = (inv g).hom (Ideal.Quotient.mk _ x) := (hg x).symm
   rw [Category.assoc, hfactor]
   exact IsIso.hom_inv_id g
@@ -317,11 +317,11 @@ private theorem isHomLift_comp_pointInclusion
     (hp : IsCofiberedInGroupoids p) (ξ : FormalObject p) (P : ChosenPushforwards p)
     (α : (restrictedCoyoneda ξ.base).Elements)
     (hlevel : (associatedMorphism hp ξ P).level α = 0)
-    {Y : F} (φ : Y ⟶ ξ.level 0) (g : α.1 ⟶ AdicTruncation.obj ξ.base 0)
+    {Y : F} (φ : Y ⟶ ξ.level 0) (g : α.obj ⟶ AdicTruncation.obj ξ.base 0)
     (hφ : p.IsHomLift g φ)
     (hbase : (g ≫ eqToHom (congrArg (AdicTruncation.obj ξ.base) hlevel.symm)) ≫
-      (associatedMorphism hp ξ P).factor α = 𝟙 α.1) :
-    p.IsHomLift (𝟙 α.1) (φ ≫ eqToHom (congrArg ξ.level hlevel.symm) ≫
+      (associatedMorphism hp ξ P).factor α = 𝟙 α.obj) :
+    p.IsHomLift (𝟙 α.obj) (φ ≫ eqToHom (congrArg ξ.level hlevel.symm) ≫
       (associatedMorphism hp ξ P).pointInclusion α) := by
   have hpin : p.IsHomLift ((associatedMorphism hp ξ P).factor α)
       ((associatedMorphism hp ξ P).pointInclusion α) := by

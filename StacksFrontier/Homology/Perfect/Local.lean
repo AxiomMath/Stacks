@@ -252,9 +252,9 @@ private lemma hasFlatRepresentative_of_localizationSpan {R : Type u} [CommRing R
   have hcokflat : Module.Flat R
       ((cokernel (F.d (a - 1) a) : ModuleCat.{max u v} R) : Type (max u v)) := by
     refine Module.flat_of_isLocalized_span R _ (Set.range f) hf
-      (fun r => TensorProduct R (Localization.Away r.1)
+      (fun r => TensorProduct R (Localization.Away r.val)
         ((cokernel (F.d (a - 1) a) : ModuleCat.{max u v} R) : Type (max u v)))
-      (fun r => TensorProduct.mk R (Localization.Away r.1) _ 1) ?_
+      (fun r => TensorProduct.mk R (Localization.Away r.val) _ 1) ?_
     rintro ⟨-, i, rfl⟩
     obtain ⟨c, hc⟩ := hloc i
     have hflat : Module.Flat R (Localization.Away (f i)) :=
@@ -883,7 +883,7 @@ theorem isPerfect_and_torAmplitude_iff_fibreCohomologyVanishes {R : Type u} [Com
       exact ⟨g, hloc, hg⟩
     have hamp : HasFlatRepresentative K a b :=
       hasFlatRepresentative_of_localizationSpan (ι := {x // x ∈ t}) (↑) htspan K a b hK hvan
-        fun i => hts i.2
+        fun i => hts i.property
     refine ⟨(isPerfect_iff_pseudoCoherent_and_finiteTorDimension K).1.mpr ⟨hK, a, b, hamp⟩,
       hamp, ?_⟩
     rintro E hEbounded hEflat ⟨eE⟩

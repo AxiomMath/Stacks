@@ -15,6 +15,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.QuasiSeparatedTfae
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuotientAlgebraic
 public import StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
 import StacksCore.Tactic.EgaSgaAttribute
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # A quasi-separated algebraic space with a field atlas is the spectrum of a field

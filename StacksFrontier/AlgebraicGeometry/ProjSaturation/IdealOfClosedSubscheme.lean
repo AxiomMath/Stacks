@@ -203,17 +203,17 @@ theorem mem_idealOfClosedSubscheme_of_forall_mul_mem
       (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 k) :=
     algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen
   have hsm : ∀ {k : ℕ} {x : S}, x ∈ 𝒮 k ↔ x ∈ 𝒮 (k • 1) := by simp
-  have hb1 : (b : S) ∈ 𝒮 (n • 1) := hsm.mp b.2
+  have hb1 : (b : S) ∈ 𝒮 (n • 1) := hsm.mp b.property
   refine mem_idealOfClosedSubscheme_of_forall_chartFraction_mem_ker 𝒮 Nat.one_pos
-    (fun g : 𝒮 1 => (g : S)) (fun g => g.2)
+    (fun g : 𝒮 1 => (g : S)) (fun g => g.property)
     (Stacks.AlgebraicGeometry.ProjDegreeOne.iSup_basicOpen_degreeOne_eq_top 𝒮 hgen)
     i (m := n) ⟨(b : S), hb1⟩ fun g => ?_
-  have hfN : (g : S) ^ N ∈ 𝒮 N := hsm.mpr (SetLike.pow_mem_graded N g.2)
+  have hfN : (g : S) ^ N ∈ 𝒮 N := hsm.mpr (SetLike.pow_mem_graded N g.property)
   have hcmem : (g : S) ^ N * (b : S) ∈ 𝒮 ((N + n) • 1) :=
-    hsm.mp (SetLike.mul_mem_graded hfN b.2)
-  have hker := chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 g.2 Nat.one_pos i
+    hsm.mp (SetLike.mul_mem_graded hfN b.property)
+  have hker := chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 g.property Nat.one_pos i
     (N + n) ⟨(g : S) ^ N * (b : S), hcmem⟩ (hb _ hfN)
-  rwa [chartFraction_pow_mul_left 𝒮 g.2 N n ⟨(b : S), hb1⟩
+  rwa [chartFraction_pow_mul_left 𝒮 g.property N n ⟨(b : S), hb1⟩
     ⟨(g : S) ^ N * (b : S), hcmem⟩ rfl] at hker
 
 /-- **The ideal of a closed subscheme of `Proj` is saturated.** For a graded ring generated in

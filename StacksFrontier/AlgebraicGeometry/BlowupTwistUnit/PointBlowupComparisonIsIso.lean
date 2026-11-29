@@ -268,7 +268,7 @@ theorem bijective_mapFun_tensorCanonicalSection (D : Y.IdealSheafData)
     Function.Bijective
       (Stacks.ModuleStalk.mapFun (Stacks.Divisors.tensorCanonicalSection D F) x) := by
   let V : Y.Opens := ⟨D.supportSetᶜ, (D.support.isClosed : IsClosed D.supportSet).isOpen_compl⟩
-  have hiso := isIso_pullback_tensorCanonicalSection_of_disjoint D F V fun y => y.2
+  have hiso := isIso_pullback_tensorCanonicalSection_of_disjoint D F V fun y => y.property
   exact bijective_mapFun_of_isIso_pullback _ V (by exact hiso) x hx
 
 end CanonicalSection
@@ -437,14 +437,14 @@ module.** -/
 theorem hom_ext_reflexiveHull {F N : X.Modules}
     [IsIso (toDoubleDual (dualSheaf (dualSheaf F)))] (hN : IsReflexive N)
     {φ ψ : reflexiveHull F ⟶ N}
-    (h : (toReflexiveHull F).1 ≫ φ = (toReflexiveHull F).1 ≫ ψ) : φ = ψ := by
-  have : IsIso (toReflexiveHull N).1 := (isReflexive_iff_isIso_toReflexiveHull N).mp hN
+    (h : (toReflexiveHull F).val ≫ φ = (toReflexiveHull F).val ≫ ψ) : φ = ψ := by
+  have : IsIso (toReflexiveHull N).val := (isReflexive_iff_isIso_toReflexiveHull N).mp hN
   have key : ∀ χ : reflexiveHull F ⟶ N,
-      χ ≫ (toReflexiveHull N).1 = doubleDualMap ((toReflexiveHull F).1 ≫ χ) := fun χ => by
+      χ ≫ (toReflexiveHull N).val = doubleDualMap ((toReflexiveHull F).val ≫ χ) := fun χ => by
     rw [doubleDualMap_comp]
     exact (toDoubleDual_naturality χ).trans
       (congrArg (· ≫ doubleDualMap χ) (doubleDualMap_toDoubleDual F).symm)
-  exact (cancel_mono (toReflexiveHull N).1).mp (by rw [key, key, h])
+  exact (cancel_mono (toReflexiveHull N).val).mp (by rw [key, key, h])
 
 /-- An invertible module is finite locally free. -/
 theorem isFiniteLocallyFree_of_isInvertible (F : X.Modules)
@@ -674,7 +674,7 @@ theorem exists_isIso_comparison_blowUp (hreg : AlgebraicGeometry.IsRegular W)
         singleToDerivedPushforward (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) _ ≫
           π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 ≫ a) := by
+        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a) := by
   subst hq'
   have : IsRegularLocalRing (W.presheaf.stalk w) := hreg.isRegularLocalRing_stalk w
   have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.blowUp (pointIdeal w hw)) :=
@@ -729,7 +729,7 @@ theorem exists_isIso_comparison_blowUp (hreg : AlgebraicGeometry.IsRegular W)
       (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw))))
   have hMrefl := isReflexive_of_isInvertible.{u}
     (X := AlgebraicGeometry.blowUp (pointIdeal w hw)) (pullbackHullExterior p h r w hw)
-  have : IsIso (toReflexiveHull (hullForms p (r : ℤ) h)).1 :=
+  have : IsIso (toReflexiveHull (hullForms p (r : ℤ) h)).val :=
     (isReflexive_iff_isIso_toReflexiveHull _).mp hLrefl
   have : IsIso (toDoubleDual (dualSheaf (dualSheaf
       (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))))) :=
@@ -806,7 +806,7 @@ theorem exists_isIso_comparison_blowUp (hreg : AlgebraicGeometry.IsRegular W)
     (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) hreg hdim.le
     (Scheme.Hom.relativeDifferentials (h ≫ p)) r V hV
   obtain ⟨a, ha⟩ : ∃ a : hullForms p (r : ℤ) h ⟶ hullForms p (r : ℤ) h,
-      (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 ≫ a =
+      (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a =
         formsToPushforwardHull (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) (h ≫ p) _ wq
             (r : ℤ) ≫
           (Scheme.Modules.pushforward (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).map
@@ -830,14 +830,14 @@ theorem exists_isIso_comparison_blowUp (hreg : AlgebraicGeometry.IsRegular W)
             (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw))
             (pullbackHullFormsObj p h r w hw)) := rfl
   have hstar : (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 ≫ a) ≫
+        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a) ≫
         Stacks.Divisors.tensorCanonicalSection
           (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw))
           (pullbackHullFormsObj p h r w hw) =
       Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))
           (h ≫ p) _ (𝟙 S₀) wq (r : ℤ) ≫
         (toReflexiveHull (Scheme.Hom.relativeDifferentialForms
-          (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p)) (r : ℤ))).1 ≫
+          (AlgebraicGeometry.blowUpToBase (pointIdeal w hw) ≫ (h ≫ p)) (r : ℤ))).val ≫
         ν ≫ Scheme.Modules.tensorRightMap (pullbackHullForms_hom p h hreg hdim w hw r V hV)
           (Stacks.Divisors.invertibleSheaf'
             (AlgebraicGeometry.exceptionalIdeal (pointIdeal w hw))) := by
@@ -848,12 +848,12 @@ theorem exists_isIso_comparison_blowUp (hreg : AlgebraicGeometry.IsRegular W)
   -- The restriction of the comparison morphism.
   have h2 : (toReflexiveHull (Scheme.Modules.exteriorPower
         ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).obj
-          (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ))).1 ≫
+          (Scheme.Hom.relativeDifferentials (h ≫ p))) (r : ℤ))).val ≫
         pullbackHullForms_hom p h hreg hdim w hw r V hV =
       (Scheme.Modules.exteriorPowerPullbackIso (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))
           (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ)).inv ≫
         (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).map
-          (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 := hι
+          (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val := hι
   -- The comparison `(★★)` on the hull.
   have hstar2 : Scheme.Modules.detMap (Scheme.Hom.relativeDifferentialsMap
         (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) (h ≫ p)
@@ -880,7 +880,7 @@ theorem exists_isIso_comparison_blowUp (hreg : AlgebraicGeometry.IsRegular W)
           (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))
           (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ)).inv ≫
         (Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))).map
-          (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 =
+          (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val =
         (Scheme.Modules.exteriorPowerPullbackIso
           (AlgebraicGeometry.blowUpToBase (pointIdeal w hw))
           (Scheme.Hom.relativeDifferentials (h ≫ p)) (r : ℤ)).inv ≫ 0 := by

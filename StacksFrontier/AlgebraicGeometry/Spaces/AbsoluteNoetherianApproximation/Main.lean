@@ -221,8 +221,8 @@ theorem hasConventionalNoetherianApproximation_of_isElementaryDistinguishedSquar
   let I' := {i : A.I // i₀ ≤ i}
   have _ : Nonempty I' := ⟨⟨i₀, le_rfl⟩⟩
   have _ : IsDirected I' (· ≤ ·) := ⟨fun a b => by
-    obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.1 b.1
-    exact ⟨⟨c, a.2.trans hac⟩, hac, hbc⟩⟩
+    obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.val b.val
+    exact ⟨⟨c, a.property.trans hac⟩, hac, hbc⟩⟩
   let D' : I'ᵒᵈ ⥤ Scheme.{u} := (orderDualEquivalence I').functor ⋙ Ws ⋙ T
   have _ : ∀ {i j : I'ᵒᵈ} (v : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom (D'.map v) :=
     fun v => hWsaff _
@@ -297,7 +297,7 @@ theorem hasConventionalNoetherianApproximation_of_isElementaryDistinguishedSquar
           ((Category.comp_id _).trans (Category.id_comp _).symm)
       isAffineHom_ambient := fun g => Q.transition_affine (dJ.map g) }
   let πU : (Functor.const Jᵒᵖ).obj U.toFunctor ⟶ D.base :=
-    { app := fun j => A.π.app (op (Q.index j.unop).1)
+    { app := fun j => A.π.app (op (Q.index j.unop).val)
       naturality := fun a b g => A.π.naturality _ }
   let πW' : (Functor.const Jᵒᵖ).obj P ⟶ D.chart :=
     { app := fun j => πW.app (e'.obj j)
@@ -411,9 +411,9 @@ theorem hasConventionalNoetherianApproximation_of_etaleAtlas
   have hrange : ∀ m (hle : U (m + 1) ≤ U m), Subfunctor.range (Subfunctor.homOfLe hle) =
       (U (m + 1)).preimage (U m).ι := fun m hle => by
     ext Y x
-    refine ⟨?_, fun hx => ⟨⟨x.1, hx⟩, rfl⟩⟩
+    refine ⟨?_, fun hx => ⟨⟨x.val, hx⟩, rfl⟩⟩
     rintro ⟨y, rfl⟩
-    exact y.2
+    exact y.property
   have key : ∀ m, m ≤ n → HasConventionalNoetherianApproximation B hZ (U m).toFunctor := by
     intro m hm
     refine Nat.decreasingInduction

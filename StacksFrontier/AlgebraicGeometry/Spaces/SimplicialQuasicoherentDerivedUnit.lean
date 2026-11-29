@@ -53,12 +53,9 @@ open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hyperco
 
 universe w u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X Y Z : RingedTopos.{w, w, w}}
+variable {X Y Z : RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -208,7 +205,7 @@ theorem isZero_rightDerived_fppfToSpacesEtaleRingedHom_pushforwardModules_pullba
       |>.pushforwardTopos.rightDerived n).mapIso (eP.app F).symm)
 
 /-- The direct image of sheaves of modules along a morphism of ringed topoi is a right adjoint. -/
-private theorem isRightAdjoint_pushforwardModules {A B : RingedTopos.{u + 1, u + 1, u + 1}}
+private theorem isRightAdjoint_pushforwardModules {A B : RingedSite.{u + 1, u + 1, u + 1}}
     [A.J.HasSheafCompose (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})]
     [B.J.HasSheafCompose (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})]
     [A.J.HasSheafCompose (forget RingCat.{u + 1})] [B.J.HasSheafCompose (forget RingCat.{u + 1})]

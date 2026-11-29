@@ -43,6 +43,31 @@ In the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * [Stacks Project, Tag 0DLA](https://stacks.math.columbia.edu/tag/0DLA)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+  (hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictRingedToposHom)
+
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictRingedToposHom
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictRingedToposHom_pushforward_isEquivalence
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
@@ -51,9 +76,6 @@ open Stacks.Cohomology.DerivedPullbackOfToposHom
 open scoped Simplicial
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 namespace CategoryTheory
 
@@ -160,8 +182,9 @@ theorem isFlat_map_delta_of_isHypercoveringAugmentation
   let P : MorphismProperty T.Spaces := fun _ _ f => IsFlat T.schemeSite S T.scheme_mem f.hom
   have : P.IsStableUnderBaseChange := isFlat_isStableUnderBaseChange _ _ _
   have : P.IsMultiplicative :=
-    { id_mem := fun Z => isFlat_id _ _ _ Z.2
-      comp_mem := fun {Z₁ Z₂ Z₃} f g hf hg => isFlat_comp _ _ _ Z₁.2 Z₂.2 Z₃.2 f.hom g.hom hf hg }
+    { id_mem := fun Z => isFlat_id _ _ _ Z.property
+      comp_mem := fun {Z₁ Z₂ Z₃} f g hf hg =>
+        isFlat_comp _ _ _ Z₁.property Z₂.property Z₃.property f.hom g.hom hf hg }
   exact MorphismProperty.IsHypercovering.face_mem P (A := { left := U, right := X, hom := a })
     { map_zero := isFlat_of_singleton_mem_pretopology _ h.1
       map_one := isFlat_of_singleton_mem_pretopology _ h.2.1
@@ -187,7 +210,7 @@ theorem isFlat_map_const_last_of_isHypercoveringAugmentation
       SimplexCategory.Hom.ext _ _ (OrderHom.ext _ _ (funext fun i ↦
         Subsingleton.elim (α := Fin 1) _ _))
     rw [h0, op_id, U.map_id]
-    exact isFlat_id _ _ _ (U.obj (op ⦋0⦌)).2
+    exact isFlat_id _ _ _ (U.obj (op ⦋0⦌)).property
   | succ n ih =>
     have e : (U.map (SimplexCategory.const (SimplexCategory.mk 0) ⦋n + 1⦌
         (Fin.last (n + 1))).op).hom =
@@ -196,7 +219,7 @@ theorem isFlat_map_const_last_of_isHypercoveringAugmentation
       rw [const_last_succ_eq, op_comp, U.map_comp]
       rfl
     rw [show (Fin.last (⦋n + 1⦌ : SimplexCategory).len) = Fin.last (n + 1) from rfl, e]
-    exact isFlat_comp _ _ _ (U.obj _).2 (U.obj _).2 (U.obj _).2 _ _
+    exact isFlat_comp _ _ _ (U.obj _).property (U.obj _).property (U.obj _).property _ _
       (isFlat_map_delta_of_isHypercoveringAugmentation h n 0) ih
 
 open AlgebraicGeometry.Space renaming

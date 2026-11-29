@@ -119,7 +119,7 @@ private theorem ker_pow_le_nthOrderToBase {X Y : Scheme.{u}}
   apply Scheme.IdealSheafData.le_def.mpr
   intro U
   simp only [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply,
-    Scheme.IdealSheafData.ideal_map _ _ U (U.2.preimage _)]
+    Scheme.IdealSheafData.ideal_map _ _ U (U.property.preimage _)]
   exact Ideal.le_comap_pow _ _
 
 private theorem flat_nthOrder_of_flat_adic

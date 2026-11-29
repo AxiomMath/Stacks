@@ -104,7 +104,7 @@ theorem invertibleCurveDegree_eq_genus_of_cohomology [SmoothOfRelativeDimension 
     {X' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of K))
     (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) [IsProper f']
     (hdim : topologicalKrullDim X' ≤ 1) (L : X'.Modules)
-    [SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property L]
     (h0 : Module.finrank K (cohomologyOverField K f' L 0) = 1)
     (hpos : ∀ n : ℕ, 0 < n → Subsingleton (cohomologyOverField K f' L n)) :
     invertibleCurveDegree K f' hdim L = genus f := by

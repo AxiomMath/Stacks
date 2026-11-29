@@ -66,7 +66,7 @@ public theorem span_localized_generators_eq_top
 public theorem symbol_ne_zero_of_generating
     {R : Type*} [CommRing R] [IsLocalRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (hM : IsFiniteLength R M)
-    (e : AdmissibleSequence R M) (he : Submodule.span R (Set.range e.1) = ⊤) :
+    (e : AdmissibleSequence R M) (he : Submodule.span R (Set.range e.val) = ⊤) :
     symbol e ≠ 0 := by
   have hn : Nontrivial (determinant R M) :=
     Module.nontrivial_of_finrank_pos (by rw [finrank_determinant_eq_one hM]; decide)
@@ -128,7 +128,7 @@ private theorem surjective_mkQ_comp_toSpanSingleton
   obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp ht
   refine ⟨r, ?_⟩
   apply (Submodule.Quotient.eq _).mpr
-  change r • x - b.1 ∈ U
+  change r • x - b.val ∈ U
   rw [← hyt, show r • x - (y + r • x) = -y by abel]
   exact U.neg_mem hy
 
@@ -461,11 +461,11 @@ private theorem symbol_scale_suffix
     {R : Type*} [CommRing R] [IsLocalRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (e e' : AdmissibleSequence R M)
     (a : Rˣ) (k : ℕ)
-    (he' : ∀ i, e'.1 i = if i.val < k then e.1 i else (a : R) • e.1 i) :
+    (he' : ∀ i, e'.val i = if i.val < k then e.val i else (a : R) • e.val i) :
     symbol e' = IsLocalRing.residue R a ^ (moduleLength R M - k) • symbol e := by
   classical
   let u : Fin (moduleLength R M) → Rˣ := fun i => if i.val < k then 1 else a
-  have heq : e' = ⟨fun i => (u i : R) • e.1 i, admissible_units_smul e.1 e.2 u⟩ := by
+  have heq : e' = ⟨fun i => (u i : R) • e.val i, admissible_units_smul e.val e.property u⟩ := by
     apply Subtype.ext
     funext i
     rw [he']
@@ -536,8 +536,8 @@ private theorem symbol_relation_iff_of_equiv
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (E : M ≃ₗ[R] N) (h : moduleLength R M = moduleLength R N)
     (x y : AdmissibleSequence R M) (x' y' : AdmissibleSequence R N)
-    (hx : ∀ j, E (x.1 (Fin.cast h.symm j)) = x'.1 j)
-    (hy : ∀ j, E (y.1 (Fin.cast h.symm j)) = y'.1 j)
+    (hx : ∀ j, E (x.val (Fin.cast h.symm j)) = x'.val j)
+    (hy : ∀ j, E (y.val (Fin.cast h.symm j)) = y'.val j)
     (a : IsLocalRing.ResidueField R) :
     symbol x = a • symbol y ↔ symbol x' = a • symbol y' := by
   have hex : admissibleSequenceMap E h x = x' := Subtype.ext (funext hx)
@@ -559,27 +559,27 @@ private theorem symbol_localized_swap_adjacent
     (q : Ideal R) [q.IsPrime] {l : ℕ} (x : Fin l → M)
     (e e' : AdmissibleSequence (Localization.AtPrime q) (LocalizedModule q.primeCompl M))
     (h : moduleLength (Localization.AtPrime q) (LocalizedModule q.primeCompl M) = l)
-    (he : ∀ j, e.1 j = LocalizedModule.mk (x (Fin.cast h j)) 1)
+    (he : ∀ j, e.val j = LocalizedModule.mk (x (Fin.cast h j)) 1)
     (a b : Fin l) (hba : b.val + 1 = a.val) (ha : ∀ r ∈ q, r • x a = 0)
-    (he' : ∀ j, e'.1 j = LocalizedModule.mk (x (Equiv.swap a b (Fin.cast h j))) 1) :
+    (he' : ∀ j, e'.val j = LocalizedModule.mk (x (Equiv.swap a b (Fin.cast h j))) 1) :
     symbol e = -symbol e' := by
   classical
   let a' := Fin.cast h.symm a
   let b' := Fin.cast h.symm b
   have hba' : b'.val + 1 = a'.val := hba
   have hha : ∀ r, r ∈ IsLocalRing.maximalIdeal (Localization.AtPrime q) →
-      r • e.1 a' ∈ spanBefore (R := Localization.AtPrime q) e.1 b' := by
+      r • e.val a' ∈ spanBefore (R := Localization.AtPrime q) e.val b' := by
     intro r hr
     rw [he]
     change r • LocalizedModule.mk (x a) 1 ∈ _
     rw [maximalIdeal_smul_localized_eq_zero q (x a) ha r hr]
     exact Submodule.zero_mem _
   have hs := symbol_swap_adjacent e a' b' hba' hha
-  have heq : (⟨e.1 ∘ Equiv.swap a' b', admissible_swap_adjacent e a' b' hba' hha⟩ :
+  have heq : (⟨e.val ∘ Equiv.swap a' b', admissible_swap_adjacent e a' b' hba' hha⟩ :
       AdmissibleSequence (Localization.AtPrime q) (LocalizedModule q.primeCompl M)) = e' := by
     apply Subtype.ext
     funext j
-    change e.1 (Equiv.swap a' b' j) = e'.1 j
+    change e.val (Equiv.swap a' b' j) = e'.val j
     rw [he, he', fin_cast_swap]
   rwa [heq] at hs
 
@@ -609,10 +609,10 @@ private theorem symbol_append_eq_mul_smul_of_exact
     (hxM : symbol xM ≠ 0) (hyM : symbol yM ≠ 0)
     (x y : AdmissibleSequence R L)
     (tx ty : Fin (moduleLength R M) → L)
-    (htx : ∀ j, p (tx j) = xM.1 j) (hty : ∀ j, p (ty j) = yM.1 j)
+    (htx : ∀ j, p (tx j) = xM.val j) (hty : ∀ j, p (ty j) = yM.val j)
     (hlen : moduleLength R L = moduleLength R K + moduleLength R M)
-    (hx : ∀ j, x.1 j = Fin.append (i ∘ xK.1) tx (Fin.cast hlen j))
-    (hy : ∀ j, y.1 j = Fin.append (i ∘ yK.1) ty (Fin.cast hlen j))
+    (hx : ∀ j, x.val j = Fin.append (i ∘ xK.val) tx (Fin.cast hlen j))
+    (hy : ∀ j, y.val j = Fin.append (i ∘ yK.val) ty (Fin.cast hlen j))
     (a b : IsLocalRing.ResidueField R)
     (hfirst : symbol xK = a • symbol yK) (htail : symbol xM = b • symbol yM) :
     symbol x = (a * b) • symbol y := by
@@ -620,9 +620,9 @@ private theorem symbol_append_eq_mul_smul_of_exact
     i p hi hp hip hK hL hM
   obtain ⟨h₁, hxadm, hγx⟩ := hgamma xK xM hxK hxM tx htx
   obtain ⟨h₂, hyadm, hγy⟩ := hgamma yK yM hyK hyM ty hty
-  have hex : (⟨fun j => Fin.append (fun k => i (xK.1 k)) tx (Fin.cast h₁ j), hxadm⟩ :
+  have hex : (⟨fun j => Fin.append (fun k => i (xK.val k)) tx (Fin.cast h₁ j), hxadm⟩ :
       AdmissibleSequence R L) = x := Subtype.ext (funext fun j => (hx j).symm)
-  have hey : (⟨fun j => Fin.append (fun k => i (yK.1 k)) ty (Fin.cast h₂ j), hyadm⟩ :
+  have hey : (⟨fun j => Fin.append (fun k => i (yK.val k)) ty (Fin.cast h₂ j), hyadm⟩ :
       AdmissibleSequence R L) = y := Subtype.ext (funext fun j => (hy j).symm)
   rw [hex] at hγx
   rw [hey] at hγy

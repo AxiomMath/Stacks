@@ -202,19 +202,19 @@ public theorem locallyHasDualizingComplex_of_locallyOfFiniteType {A : Type u} [C
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : Dualizing.IsDualizingComplex K) :
     LocallyHasDualizingComplex X := by
   intro U
-  let _ : IsNoetherianRing Γ(X, U.1) := IsLocallyNoetherian.component_noetherian U
-  have hle : U.1 ≤ f ⁻¹ᵁ ⊤ := le_top
-  let φ : A →+* Γ(X, U.1) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U.1 hle).hom
+  let _ : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  have hle : U.val ≤ f ⁻¹ᵁ ⊤ := le_top
+  let φ : A →+* Γ(X, U.val) :=
+    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U.val hle).hom
   have hφ : φ.FiniteType :=
-    (f.finiteType_appLE (isAffineOpen_top _) U.2 hle).comp
+    (f.finiteType_appLE (isAffineOpen_top _) U.property hle).comp
       (RingHom.FiniteType.of_surjective _
         (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2)
-  let _ : Algebra A Γ(X, U.1) := φ.toAlgebra
-  have hfin : Algebra.FiniteType A Γ(X, U.1) := hφ
+  let _ : Algebra A Γ(X, U.val) := φ.toAlgebra
+  have hfin : Algebra.FiniteType A Γ(X, U.val) := hφ
   obtain ⟨_, L, hL⟩ := Dualizing.exists_isDualizingComplex_of_isEssentiallyOfFiniteType
-    (B := Γ(X, U.1)) ⟨Γ(X, U.1), inferInstance, inferInstance, hfin, ⊥,
-      Algebra.id Γ(X, U.1), IsScalarTower.right, IsLocalization.self bot_le⟩ K hK
+    (B := Γ(X, U.val)) ⟨Γ(X, U.val), inferInstance, inferInstance, hfin, ⊥,
+      Algebra.id Γ(X, U.val), IsScalarTower.right, IsLocalization.self bot_le⟩ K hK
   exact ⟨L, hL⟩
 
 /-! ### Faltings' criterion over a scheme which locally has a dualizing complex -/
@@ -268,7 +268,7 @@ public theorem isCoherent_pushforward_of_locallyHasDualizingComplex {U X : Schem
 private theorem image_notMem_of_hV {X : Scheme.{u}} {T : Set X} {V : X.Opens}
     (hV : (V : Set X) = Tᶜ) (x : V) : V.ι.base x ∉ T := by
   rw [← Set.mem_compl_iff, ← hV]
-  exact x.2
+  exact x.property
 
 /-- A point outside the range of `V.ι`, where `V` has complement `T`, lies in `T`. -/
 private theorem mem_of_notMem_range_ι {X : Scheme.{u}} {T : Set X} {V : X.Opens}

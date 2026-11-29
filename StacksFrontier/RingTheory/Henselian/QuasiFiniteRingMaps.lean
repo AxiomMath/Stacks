@@ -156,7 +156,7 @@ private theorem exists_sub_mem_map_maximalIdeal (t : T) :
     have h2 : (maximalIdeal Rp).map (algebraMap Rp T) ≤ Q := by
       rw [IsScalarTower.algebraMap_eq Rp Sq T, ← Ideal.map_map]
       refine Ideal.map_mono ?_
-      exact ((local_hom_TFAE (algebraMap Rp Sq)).out 1 3).mp ‹_›
+      exact ((local_hom_tfae (algebraMap Rp Sq)).out 1 3).mp ‹_›
     exact h2 h1
   refine (Algebra.IsPushout.out (R := Rp) (S := Sq) (R' := Rh) (S' := T)).inductionOn t
     (motive := fun x => ∃ s : Sq, x - algebraMap Sq T s ∈ Q) ?_ ?_ ?_
@@ -188,7 +188,7 @@ private theorem map_maximalIdeal_eq_comap :
     (maximalIdeal Sq).map (algebraMap Sq T) = (maximalIdeal Sh).comap (algebraMap T Sh) := by
   have := isLocalHom (R := Sq) (L := ResidueField Sq) (Rh := Sh)
   have hSq : (maximalIdeal Sh).comap (algebraMap Sq Sh) = maximalIdeal Sq :=
-    ((local_hom_TFAE (algebraMap Sq Sh)).out 1 5).mp ‹_›
+    ((local_hom_tfae (algebraMap Sq Sh)).out 1 5).mp ‹_›
   have hle : (maximalIdeal Sq).map (algebraMap Sq T) ≤
       (maximalIdeal Sh).comap (algebraMap T Sh) := by
     rw [Ideal.map_le_iff_le_comap, Ideal.comap_comap, ← IsScalarTower.algebraMap_eq, hSq]
@@ -234,9 +234,9 @@ theorem isLocalization_and_finite_of_quasiFiniteAt
   have hRhind := ind_etale_of_universe_le (R := Rp) (L := ResidueField Rp) (Rh := Rh)
   have hShind := ind_etale_of_universe_le (R := Sq) (L := ResidueField Sq) (Rh := Sh)
   have hSq : (maximalIdeal Sh).comap (algebraMap Sq Sh) = maximalIdeal Sq :=
-    ((local_hom_TFAE (algebraMap Sq Sh)).out 1 5).mp ‹_›
+    ((local_hom_tfae (algebraMap Sq Sh)).out 1 5).mp ‹_›
   have hRh : (maximalIdeal Sh).comap (algebraMap Rh Sh) = maximalIdeal Rh :=
-    ((local_hom_TFAE (algebraMap Rh Sh)).out 1 5).mp ‹_›
+    ((local_hom_tfae (algebraMap Rh Sh)).out 1 5).mp ‹_›
   let S' := Localization.AtPrime Q
   -- the contractions of `Q`
   have hQRh : Q.comap (algebraMap Rh T) = maximalIdeal Rh := by
@@ -333,7 +333,7 @@ theorem isLocalization_and_finite_of_quasiFiniteAt
   -- Step 3 (Lemma 08HT): `S'` and `Sh` are isomorphic over `Sq`.
   have hunit : ∀ y : Q.primeCompl, IsUnit ((residue Sh).comp (algebraMap T Sh) y) := by
     intro y
-    refine isUnit_iff_ne_zero.mpr fun h => y.2 (hQ.ge ?_)
+    refine isUnit_iff_ne_zero.mpr fun h => y.property (hQ.ge ?_)
     rwa [Ideal.mem_comap, ← residue_eq_zero_iff]
   let φ : S' →+* ResidueField Sh := IsLocalization.lift (M := Q.primeCompl) hunit
   have hφ : ∀ x : T, φ (algebraMap T S' x) = residue Sh (algebraMap T Sh x) := fun x =>
@@ -382,7 +382,7 @@ theorem isLocalization_and_finite_of_quasiFiniteAt
         show (maximalIdeal S').comap (algebraMap T S') = Q from
           IsLocalization.AtPrime.under_maximalIdeal S' Q, hQRh]
     have : IsLocalHom (f₁ : Rh →+* Sh) :=
-      ((local_hom_TFAE (f₁ : Rh →+* Sh)).out 5 1).mp hmax
+      ((local_hom_tfae (f₁ : Rh →+* Sh)).out 5 1).mp hmax
     exact ⟨fun a ha => this.map_nonunit a ha⟩
   have hf₀loc : IsLocalHom (IsScalarTower.toAlgHom Rp Rh Sh) :=
     ⟨fun a ha => (inferInstance : IsLocalHom (algebraMap Rh Sh)).map_nonunit a ha⟩
@@ -431,7 +431,7 @@ theorem eq_top_of_isSepClosed {K₀ K₁ K : Type*} [Field K₀] [Field K₁] [F
       (minpoly.dvd F y ?_)
     rw [Polynomial.aeval_def, Polynomial.eval₂_map, hφ, ← Polynomial.aeval_def, minpoly.aeval]
   obtain ⟨z, rfl⟩ := IsPurelyInseparable.inseparable F y hsep
-  exact z.2
+  exact z.property
 
 end IntermediateField
 
@@ -690,7 +690,7 @@ theorem isIntegral_of_forall_finset
     have hs'Q : s' ∈ Q'.primeCompl := by
       change φ' s' ∉ Q
       rw [hs']
-      exact s.2
+      exact s.property
     let _ : Algebra S' T' := Algebra.TensorProduct.rightAlgebra
     have : IsScalarTower R S' T' := Algebra.TensorProduct.right_isScalarTower
     have hsurj : Function.Surjective (Algebra.TensorProduct.productMap
@@ -730,7 +730,7 @@ theorem isIntegral_of_forall_finset
   -- `T_Q` is henselian, local over `R^sh`, with residue field algebraic over `κ(R^sh)`
   have : HenselianLocalRing TQ := HenselianLocalRing.of_isIntegral (A := Rsh)
   have hlocRT : IsLocalHom (algebraMap Rsh TQ) := by
-    refine ((local_hom_TFAE (algebraMap Rsh TQ)).out 5 1).mp ?_
+    refine ((local_hom_tfae (algebraMap Rsh TQ)).out 5 1).mp ?_
     have hQ' : Ideal.comap (algebraMap T TQ) (maximalIdeal TQ) = Q :=
       Localization.AtPrime.under_maximalIdeal ..
     rwa [IsScalarTower.algebraMap_eq Rsh T TQ, ← Ideal.comap_comap, hQ']
@@ -1255,7 +1255,7 @@ theorem bijective_tensorProduct_lift_of_ind_quasiFinite_localization
     IsLocalization.self fun _ hx => notMem_maximalIdeal.mp hx
   -- `A_p → B_p` is local
   have : IsLocalHom (algebraMap Ap Bp) := by
-    refine ((local_hom_TFAE (algebraMap Ap Bp)).out 5 1).mp ?_
+    refine ((local_hom_tfae (algebraMap Ap Bp)).out 5 1).mp ?_
     have h₁ : ((maximalIdeal Bp).comap (algebraMap Ap Bp)).comap (algebraMap A Ap) =
         P.under A := by
       rw [Ideal.comap_comap, ← IsScalarTower.algebraMap_eq, IsScalarTower.algebraMap_eq A B Bp,

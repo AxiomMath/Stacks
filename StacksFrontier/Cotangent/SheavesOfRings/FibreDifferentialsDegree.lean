@@ -86,7 +86,6 @@ open Stacks.SheafOfModules.TensorTransitivity (sheafTensorRightFactorIso
   sheafTensorRightRestrictScalarsIso)
 open Stacks.SimplicialModules (projectionTopology fibreInclusion projection)
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
 
 universe u
 

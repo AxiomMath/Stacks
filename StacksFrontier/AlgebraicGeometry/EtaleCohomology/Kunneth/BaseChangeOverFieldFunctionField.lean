@@ -97,7 +97,7 @@ variable (L) in
 /-- The map `A ⟶ A[1/g]`, `a ↦ a/1`. -/
 def toLocalized (A : Subalgebra k B) (g : B) : A →ₐ[k] localized L A g :=
   ((IsScalarTower.toAlgHom k B L).comp A.val).codRestrict _
-    fun a => algebraMap_mem_localized g a.2
+    fun a => algebraMap_mem_localized g a.property
 
 omit [IsDomain B] in
 /-- **`A[1/g]` is the localization of `A` away from `g`**, for `g ∈ A` nonzero. -/
@@ -142,7 +142,7 @@ theorem isLocalization_away_localized (A : Subalgebra k B) {g : B} (hg : g ∈ A
     · exact Subtype.ext (mul_inv_cancel₀ hgL)
     · exact Subtype.ext (inv_mul_cancel₀ hgL)
   · intro z
-    obtain ⟨a, ha, n, hn⟩ := hsurj z z.2
+    obtain ⟨a, ha, n, hn⟩ := hsurj z z.property
     refine ⟨(⟨a, ha⟩, ⟨(⟨g, hg⟩ : A) ^ n, n, rfl⟩), Subtype.ext ?_⟩
     simpa [hmap] using hn
   · intro a b hab
@@ -163,10 +163,10 @@ instance Index.instPartialOrder : PartialOrder (Index k B L) :=
   inferInstanceAs (PartialOrder (Subtype _))
 
 /-- The finite type subalgebra `A` of an index. -/
-abbrev Index.base (j : Index k B L) : Subalgebra k B := j.1.1
+abbrev Index.base (j : Index k B L) : Subalgebra k B := j.val.1
 
 /-- The localization `A[1/g]` of an index. -/
-abbrev Index.loc (j : Index k B L) : Subalgebra k L := j.1.2
+abbrev Index.loc (j : Index k B L) : Subalgebra k L := j.val.2
 
 omit [IsDomain B] [IsFractionRing B L] [IsScalarTower k B L] in
 /-- The subalgebra `A_j` grows with `j`. -/
@@ -201,8 +201,8 @@ instance Index.instNonempty : Nonempty (Index k B L) :=
 /-- **The index set is directed**: `(A₁, g₁)` and `(A₂, g₂)` are below `(A₁ ⊔ A₂, g₁g₂)`. -/
 instance Index.isDirected_le : IsDirected (Index k B L) (· ≤ ·) := by
   refine ⟨fun i j => ?_⟩
-  obtain ⟨hA₁, g₁, hg₁, hg₁0, h₁⟩ := i.2
-  obtain ⟨hA₂, g₂, hg₂, hg₂0, h₂⟩ := j.2
+  obtain ⟨hA₁, g₁, hg₁, hg₁0, h₁⟩ := i.property
+  obtain ⟨hA₂, g₂, hg₂, hg₂0, h₂⟩ := j.property
   have hg0 : g₁ * g₂ ≠ 0 := mul_ne_zero hg₁0 hg₂0
   have hmem : g₁ * g₂ ∈ i.base ⊔ j.base :=
     Subalgebra.mul_mem _ (le_sup_left (a := i.base) hg₁) (le_sup_right (a := i.base) hg₂)
@@ -291,10 +291,10 @@ abbrev locRings : Index k B L ⥤ CommRingCat.{u} := subalgebraDiagram Index.loc
 /-- The map `A_j ⟶ A_j[1/g_j]`, `a ↦ a/1`. -/
 def toLoc (j : Index k B L) : j.base →ₐ[k] j.loc :=
   ((IsScalarTower.toAlgHom k B L).comp j.base.val).codRestrict _ fun a => by
-    obtain ⟨-, g, -, -, hj⟩ := j.2
-    change _ ∈ j.1.2
+    obtain ⟨-, g, -, -, hj⟩ := j.property
+    change _ ∈ j.val.2
     rw [hj]
-    exact algebraMap_mem_localized g a.2
+    exact algebraMap_mem_localized g a.property
 
 variable (k B L) in
 /-- The maps `A_j ⟶ A_j[1/g_j]` form a morphism of diagrams. -/
@@ -320,7 +320,7 @@ omit [IsDomain B] in
 `g_j` (`isLocalization_away_localized`). -/
 theorem isOpenImmersion_spec_toLoc (j : Index k B L) :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom (toLoc j).toRingHom)) := by
-  obtain ⟨-, g, hg, hg0, hR⟩ := j.2
+  obtain ⟨-, g, hg, hg0, hR⟩ := j.property
   let : Algebra j.base (localized L j.base g) := (toLocalized L j.base g).toRingHom.toAlgebra
   have := isLocalization_away_localized (L := L) j.base hg hg0
   have hO : IsOpenImmersion (Spec.map (CommRingCat.ofHom
@@ -372,7 +372,7 @@ instance locallyOfFiniteType_baseToField_app (j : (Index k B L)ᵒᵖ) :
   change LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k j.unop.base)))
   rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType), CommRingCat.hom_ofHom,
     RingHom.finiteType_algebraMap]
-  exact (Subalgebra.fg_iff_finiteType _).1 j.unop.2.1
+  exact (Subalgebra.fg_iff_finiteType _).1 j.unop.property.1
 
 variable (k B L) in
 /-- The cone `Spec(B) ⟶ S_j`. -/

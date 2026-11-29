@@ -162,17 +162,18 @@ theorem exists_stage_existsUnique_lift_of_isLimit
   obtain ⟨Iid, hI⟩ := exists_ideal_mem_iff_mem_zeroLocus B S hS V hZ
   obtain ⟨gens, hgens⟩ := (IsNoetherian.noetherian Iid : Iid.FG)
   have hmem : ∀ f ∈ gens, f ∈ Iid := fun f hf => hgens ▸ Ideal.subset_span hf
-  let O : gens → BigFppfOver B S hS := fun f => opensObject B S hS V (X.basicOpen f.1)
-  let ι : ∀ f, O f ⟶ V := fun f => opensObjectι B S hS V (X.basicOpen f.1)
-  have hO : ∀ f, IsAffine (T.obj (O f)) := fun f => (isAffineOpen_top X).basicOpen f.1
+  let O : gens → BigFppfOver B S hS := fun f => opensObject B S hS V (X.basicOpen f.val)
+  let ι : ∀ f, O f ⟶ V := fun f => opensObjectι B S hS V (X.basicOpen f.val)
+  have hO : ∀ f, IsAffine (T.obj (O f)) := fun f => (isAffineOpen_top X).basicOpen f.val
   have hιo : ∀ f, AlgebraicGeometry.IsOpenImmersion (T.map (ι f)) := fun f => by
     rw [toScheme_map_opensObjectι]
-    exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (X.basicOpen f.1).ι)
+    exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (X.basicOpen f.val).ι)
   have hιf : ∀ f, LocallyOfFinitePresentation (T.map (ι f)) := fun f => by
     have := hιo f
     infer_instance
   have hιZ : ∀ f, Set.range (pointsMap B S hS _ (yoneda.map (ι f))) ⊆ Zᶜ := fun f =>
-    Artin.ContractionSituation.range_pointsMap_opensObjectι_basicOpen_subset V hI (hmem f.1 f.2)
+    Artin.ContractionSituation.range_pointsMap_opensObjectι_basicOpen_subset V hI (hmem f.val
+        f.property)
   -- at the limit, unique lifts over `V ×_{V_i} D(f)`
   have hlim : ∀ f, IsIso (pullback.fst (yoneda.map (pullback.snd (c.π.app i) (ι f) ≫ ι f)) pk) := by
     intro f

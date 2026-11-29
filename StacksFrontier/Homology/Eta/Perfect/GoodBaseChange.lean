@@ -408,10 +408,10 @@ theorem bijective_psiTermMap_of_square (r : A) {M N M' N' : Type u}
       fLoc_mem_fetaTerm_of_square r d' d eM.symm.toLinearMap eN.symm.toLinearMap hback i hx
   let fW : (fetaTerm r d i) →ₗ[A] (fetaTerm r d' i) :=
     LinearMap.codRestrict _ ((fLoc r eM.toLinearMap).comp (fetaTerm r d i).subtype)
-      fun x => hfwd x x.2
+      fun x => hfwd x x.property
   let fV : (fetaTerm r d' i) →ₗ[A] (fetaTerm r d i) :=
     LinearMap.codRestrict _ ((fLoc r eM.symm.toLinearMap).comp (fetaTerm r d' i).subtype)
-      fun x => hbwd x x.2
+      fun x => hbwd x x.property
   have hWV : ∀ x : (fetaTerm r d' i), fW (fV x) = x := fun x =>
     Subtype.ext (fLoc_fLoc_symm r eM _)
   have hVW : ∀ x : (fetaTerm r d i), fV (fW x) = x := fun x =>
@@ -452,7 +452,7 @@ theorem bijective_psiTermMap_of_square (r : A) {M N M' N' : Type u}
           ((psiTermMap (B := B) r d i y').val) := by
       rw [← hsq, ← hsq, hzz']
     exact congrArg (LinearMap.baseChange B fW) (hinj (Subtype.ext (hFinj h1)))
-  · obtain ⟨y, hy⟩ := hsurj ⟨_, hFsymm t.val t.2⟩
+  · obtain ⟨y, hy⟩ := hsurj ⟨_, hFsymm t.val t.property⟩
     refine ⟨LinearMap.baseChange B fW y, Subtype.ext ?_⟩
     have hy' := hsq y
     rw [hy] at hy'
@@ -485,7 +485,7 @@ theorem bijective_psiTermMap_mulVecLin (C : BoundedComplex A) (f : A) (hf : IsRe
         ((C.d i).map (algebraMap A B)).mulVecLin
         (TensorProduct.piScalarRight A B B (Fin (C.rank i))).toLinearMap
         (TensorProduct.piScalarRight A B B (Fin (C.rank (i + 1)))).toLinearMap
-        (piScalarRight_mulVec (C.d i)).symm i y.2
+        (piScalarRight_mulVec (C.d i)).symm i y.property
     obtain ⟨x, hx⟩ := surjective_etaTermBaseChangeMap C f hf hg hI i ⟨_, hmem⟩
     refine ⟨x, Subtype.ext (hinjE ?_)⟩
     rw [← hE]

@@ -90,8 +90,8 @@ inseparable extension `K'` of the fraction field `K` of `D` produces a module-fi
 `D`-subalgebra `D'` of `K'` with fraction field `K'` whose spectrum is a universal homeomorphism
 over `Spec D` — exactly the `D'` this file's main result takes as input. What is missing is the
 choice of `K'`: by Stacks 030R, formalized as
-`exists_isPurelyInseparable_and_isSeparableExtension_of_essFiniteType`, one takes `K'` so that the
-reduction of `K' ⊗[K] L` is separable over `K'`, where `L` is the function field of the generic
+`exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType`, one takes `K'` so that
+the reduction of `K' ⊗[K] L` is separable over `K'`, where `L` is the function field of the generic
 fibre; the residue is then to identify that reduction with the function field of the reduced base
 change and to deduce geometric reducedness of the reduced base change from separability of its
 function field.
@@ -417,7 +417,7 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_of_co
       [Algebra D T] [Algebra.FiniteType D T] [Field F] [Algebra D F] [IsFractionRing D F]
       [(nilradical (F ⊗[D] T)).IsPrime],
       (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyIrreducibleFibreLocus D T →
-      IsSeparableExtension F (nilradical (F ⊗[D] T)).ResidueField →
+      IsTranscendentalSeparable F (nilradical (F ⊗[D] T)).ResidueField →
         ∃ f : D, f ≠ 0 ∧ (basicOpen f : Set (PrimeSpectrum D)) ⊆
           geometricallyIrreducibleFibreLocus D T)
     {D T : Type u} [CommRing D] [IsDomain D] [CommRing T] [Algebra D T] [Algebra.FiniteType D T]
@@ -427,7 +427,7 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_of_co
     (hgen : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyIrreducibleFibreLocus D T)
     (hprime : (nilradical (F' ⊗[D'] (D' ⊗[D] T))).IsPrime)
     (hsep : letI := hprime
-      IsSeparableExtension F' (nilradical (F' ⊗[D'] (D' ⊗[D] T))).ResidueField) :
+      IsTranscendentalSeparable F' (nilradical (F' ⊗[D'] (D' ⊗[D] T))).ResidueField) :
     ∃ f : D, f ≠ 0 ∧ (basicOpen f : Set (PrimeSpectrum D)) ⊆
       geometricallyIrreducibleFibreLocus D T := by
   obtain ⟨q₀, hq₀⟩ := hhom.surjective (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D)

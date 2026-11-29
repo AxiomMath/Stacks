@@ -205,7 +205,7 @@ theorem exists_finiteEtale_extension_to_stalk
   obtain ⟨σU, hσUι⟩ := exists_lift_opens_ι (f ⁻¹ᵁ U) (U.ι ≫ σ) fun x ↦ by
     change (σ ≫ f) (U.ι x) ∈ U
     rw [hσ]
-    exact x.2
+    exact x.property
   obtain ⟨ηU, hηUι⟩ := exists_lift_opens_ι U (S.fromSpecResidueField (genericPoint S)) fun p ↦ by
     rw [Scheme.fromSpecResidueField_apply]
     exact hη
@@ -256,11 +256,11 @@ theorem exists_finiteEtale_extension_to_stalk
     have hq : q ≫ (f ⁻¹ᵁ U).ι = V.ι ≫ pullback.fst f ι := by
       rw [Category.assoc, hk, Scheme.homOfLE_ι_assoc]
     let YJ := Y.baseChange q (connectedSpace_baseChange_of_stalk f s hη Z Y.obj e V q hq hVgen)
-    obtain ⟨PU, hPUι⟩ := exists_lift_opens_ι U (P.ι ≫ ι) fun p ↦ (hPU p.1).1 p.2
+    obtain ⟨PU, hPUι⟩ := exists_lift_opens_ι U (P.ι ≫ ι) fun p ↦ (hPU p.val).1 p.property
     obtain ⟨σP, hσPι⟩ := exists_lift_opens_ι V (P.ι ≫ σO) fun p ↦ by
       change fO (σO (P.ι p)) ∈ P
       rw [show fO (σO (P.ι p)) = P.ι p by rw [← Scheme.Hom.comp_apply, hσO]; rfl]
-      exact p.2
+      exact p.property
     have htw : (PU ≫ τ) ≫ Y.obj.hom = σP ≫ q := by
       rw [← cancel_mono (f ⁻¹ᵁ U).ι]
       simp only [Category.assoc, reassoc_of% hτ, hσUι, reassoc_of% hPUι, hq, reassoc_of% hσPι,

@@ -542,11 +542,24 @@ theorem detNLBaseChangeOfIsIso_comp
         (nlBaseChangePresentation hq₂) ζ) = Eq₂ (Ep₃.symm (coneLine T₃
           (TwoTermDeterminant.detPresentationIso (nlObject A'' B'')
             (nlBaseChangePresentation hq₃) ζ))) := hB''
+    -- `Ep₃` and `Eq₂` read in the spelling of `detEquiv_span_baseChange`, one at a time: matching
+    -- both with that lemma's spelling in one unification problem times out.
+    let Ep₃' := TwoTermComplex.detEquiv (toHom (bcSpanP (B'' := B'') P.toExtension T'))
+      (bcSpanP_surjective P.toExtension) (toHom_isQuasiIso (bcSpanP_isQuasiIso P.toExtension))
+    let Eq₂' := TwoTermComplex.detEquiv (toHom ((spanQ φ').baseChange B''))
+      (bcSpanQ_surjective hφ') (toHom_isQuasiIso (bcSpanQ_isQuasiIso hφ'bc))
+    have hEp₃ : Ep₃.symm (TwoTermComplex.lineBaseChange B'' P.toExtension.cotangentComplex
+        (1 ⊗ₜ φP)) = Ep₃'.symm
+          (TwoTermComplex.lineBaseChange B'' P.toExtension.cotangentComplex (1 ⊗ₜ φP)) := rfl
+    have hEq₂ : Eq₂ (Ep₃'.symm (TwoTermComplex.lineBaseChange B''
+        P.toExtension.cotangentComplex (1 ⊗ₜ φP))) = Eq₂' (Ep₃'.symm
+          (TwoTermComplex.lineBaseChange B'' P.toExtension.cotangentComplex (1 ⊗ₜ φP))) := rfl
     have hfin : Eq₂ (Ep₃.symm (TwoTermComplex.lineBaseChange B''
         P.toExtension.cotangentComplex (1 ⊗ₜ φP))) =
         TwoTermComplex.lineBaseChange B'' P'.toExtension.cotangentComplex
           (1 ⊗ₜ Eq (Ep.symm u)) :=
-      detEquiv_span_baseChange (Q := P.toExtension) hφ' hφ'bc φP
+      (congrArg Eq₂ hEp₃).trans
+        (hEq₂.trans (detEquiv_span_baseChange (Q := P.toExtension) hφ' hφ'bc φP))
     have h : coneLine T₂ (TwoTermDeterminant.detPresentationIso (nlObject A'' B'')
         (nlBaseChangePresentation hq₂) ζ) = coneLine T₂ (TwoTermDeterminant.detPresentationIso
           (nlObject A'' B'') (nlBaseChangePresentation hq₂)

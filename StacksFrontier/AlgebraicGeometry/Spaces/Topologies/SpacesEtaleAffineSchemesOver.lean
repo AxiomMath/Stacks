@@ -142,7 +142,7 @@ commutative. -/
 instance ringPresheaf_commSections :
     Stacks.TerminalBaseChange.CommSections (ringPresheaf (W := W)) where
   mul_comm A a b := mul_comm (G := Space.globalFunctions' T.schemeSite S T.scheme_mem
-    ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A.unop.obj.obj.left).1) a b
+    ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A.unop.obj.obj.left).obj) a b
 
 /-- An affine scheme together with an identification of the space it represents with the space
 underlying `W`, as an affine scheme étale over `W`. -/
@@ -183,7 +183,10 @@ theorem baseChangePresheaf_presheaf_eq (V₀ : T.Schemes)
       (IsEtaleAffineSchemeOver W).ι.op ⋙
         ((Stacks.TerminalBaseChange.baseChangePresheaf.{u + 1}
           (AffineSchemesOver.ringPresheaf (T := T) (V := W.obj))
-          (AffineSchemesOver.isTerminalOfIso V₀ hV₀ e)).obj M).presheaf := rfl
+          (AffineSchemesOver.isTerminalOfIso V₀ hV₀ e)).obj M).presheaf := by
+  -- The two ring presheaves are spelled differently; the `rfl` tactic checks their agreement in
+  -- about 120k heartbeats, the term `rfl` in more than the 200k budget.
+  rfl
 
 /-- **The base change presheaf `A ↦ 𝒪(A) ⊗ M` on the affine schemes étale over `W` is a
 sheaf.** -/

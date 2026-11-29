@@ -209,7 +209,7 @@ private theorem exists_factorization_of_finiteType (k k' : Type u) [Field k] [Fi
   have hAinj : Function.Injective A.val.toRingHom := Subtype.val_injective
   have hg : ∀ y : m.primeCompl, IsUnit (A.val.toRingHom (y : A)) := fun y =>
     isUnit_iff_ne_zero.mpr fun h =>
-      y.2 ((map_eq_zero_iff _ hAinj).mp h ▸ m.zero_mem)
+      y.property ((map_eq_zero_iff _ hAinj).mp h ▸ m.zero_mem)
   let φ : R →+* k' := IsLocalization.lift hg
   have hφcomp : φ.comp (algebraMap A R) = A.val.toRingHom := IsLocalization.lift_comp hg
   have hRinj : Function.Injective (algebraMap A R) :=

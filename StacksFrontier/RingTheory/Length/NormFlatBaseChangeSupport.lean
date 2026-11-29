@@ -46,20 +46,20 @@ variable {A : Type u} {S : Type v} {B : Type w} [CommRing A] [CommRing S] [CommR
 private theorem isMaximal_map_tensorSupport (r : tensorSupport A S π) :
     (Ideal.map (Ideal.Quotient.mk
       (Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})))
-      r.1.asIdeal).IsMaximal := by
+      r.val.asIdeal).IsMaximal := by
   refine Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective ?_
   rw [Ideal.mk_ker]
-  exact Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr r.2))
+  exact Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr r.property))
 
 /-- A maximal ideal of `S ⊗_A B` containing `π` is the preimage of its image in
 `S ⊗_A B / π`. -/
 private theorem comap_map_tensorSupport (r : tensorSupport A S π) :
     (Ideal.map (Ideal.Quotient.mk
       (Ideal.map (Algebra.TensorProduct.includeRight (A := S)) (Ideal.span {π})))
-      r.1.asIdeal).comap (Ideal.Quotient.mk _) = r.1.asIdeal := by
+      r.val.asIdeal).comap (Ideal.Quotient.mk _) = r.val.asIdeal := by
   rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective,
     ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left]
-  exact Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr r.2))
+  exact Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr r.property))
 
 variable [IsLocalRing A] [IsLocalRing B] [IsLocalHom (algebraMap A B)]
   [Module.Finite (ResidueField A) (ResidueField B)]
@@ -96,7 +96,7 @@ theorem finite_tensorSupport : Finite (tensorSupport A S π) := by
 
 /-- A maximal ideal of `S ⊗_A B` containing `π` lies over the maximal ideal of `S`. -/
 theorem comap_tensorSupport_eq_maximalIdeal (r : tensorSupport A S π) :
-    r.1.asIdeal.comap (algebraMap S (S ⊗[A] B)) = maximalIdeal S := by
+    r.val.asIdeal.comap (algebraMap S (S ⊗[A] B)) = maximalIdeal S := by
   have := finite_tensor_quotient (A := A) (S := S) hM
   have h := comap_asIdeal_eq_maximalIdeal (A := S)
     (⟨_, isMaximal_map_tensorSupport r⟩ : MaximalSpectrum (S ⊗[A] B ⧸
@@ -106,32 +106,34 @@ theorem comap_tensorSupport_eq_maximalIdeal (r : tensorSupport A S π) :
 
 /-- At a maximal ideal `𝔮` of `S ⊗_A B` containing `π`, the map `S → (S ⊗_A B)_𝔮` is local. -/
 theorem isLocalHom_algebraMap_tensorSupport (r : tensorSupport A S π) :
-    IsLocalHom (algebraMap S (Localization.AtPrime r.1.asIdeal)) := by
-  apply ((local_hom_TFAE (algebraMap S (Localization.AtPrime r.1.asIdeal))).out 5 1).mp
-  rw [IsScalarTower.algebraMap_eq S (S ⊗[A] B) (Localization.AtPrime r.1.asIdeal),
-    ← Ideal.comap_comap, show Ideal.comap (algebraMap (S ⊗[A] B) (Localization.AtPrime r.1.asIdeal))
-      (maximalIdeal (Localization.AtPrime r.1.asIdeal)) = r.1.asIdeal from
+    IsLocalHom (algebraMap S (Localization.AtPrime r.val.asIdeal)) := by
+  apply ((local_hom_tfae (algebraMap S (Localization.AtPrime r.val.asIdeal))).out 5 1).mp
+  rw [IsScalarTower.algebraMap_eq S (S ⊗[A] B) (Localization.AtPrime r.val.asIdeal),
+    ← Ideal.comap_comap,
+        show Ideal.comap (algebraMap (S ⊗[A] B) (Localization.AtPrime r.val.asIdeal))
+      (maximalIdeal (Localization.AtPrime r.val.asIdeal)) = r.val.asIdeal from
       IsLocalization.AtPrime.under_maximalIdeal _ _, comap_tensorSupport_eq_maximalIdeal hM r]
 
 /-- At a maximal ideal `𝔮` of `S ⊗_A B` containing `π`, the residue field of `(S ⊗_A B)_𝔮` is a
 finite extension of `κ(S)`. -/
 theorem finite_residueField_tensorSupport (r : tensorSupport A S π) :
     letI := isLocalHom_algebraMap_tensorSupport hM r
-    Module.Finite (ResidueField S) (ResidueField (Localization.AtPrime r.1.asIdeal)) := by
+    Module.Finite (ResidueField S) (ResidueField (Localization.AtPrime r.val.asIdeal)) := by
   have := isLocalHom_algebraMap_tensorSupport hM r
   have := finite_tensor_quotient (A := A) (S := S) hM
   let I := Ideal.map (Algebra.TensorProduct.includeRight (A := S) (R := A) (B := B))
     (Ideal.span {π})
-  have hI : I ≤ RingHom.ker (algebraMap (S ⊗[A] B) r.1.asIdeal.ResidueField) := by
+  have hI : I ≤ RingHom.ker (algebraMap (S ⊗[A] B) r.val.asIdeal.ResidueField) := by
     rw [Ideal.ker_algebraMap_residueField]
-    exact Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr r.2))
+    exact Ideal.map_le_iff_le_comap.mpr (Ideal.span_le.mpr
+        (Set.singleton_subset_iff.mpr r.property))
   let f := Ideal.Quotient.liftₐ I (IsScalarTower.toAlgHom S (S ⊗[A] B)
-    r.1.asIdeal.ResidueField) hI
+    r.val.asIdeal.ResidueField) hI
   have hf : Function.Surjective f := by
     intro y
-    obtain ⟨x, rfl⟩ := Ideal.algebraMap_residueField_surjective r.1.asIdeal y
+    obtain ⟨x, rfl⟩ := Ideal.algebraMap_residueField_surjective r.val.asIdeal y
     exact ⟨Ideal.Quotient.mk I x, rfl⟩
-  have : Module.Finite S (ResidueField (Localization.AtPrime r.1.asIdeal)) :=
+  have : Module.Finite S (ResidueField (Localization.AtPrime r.val.asIdeal)) :=
     Module.Finite.of_surjective f.toLinearMap hf
   exact Module.Finite.of_restrictScalars_finite S _ _
 
@@ -169,12 +171,12 @@ theorem map_norm_pow_length_eq_prod_norm_pow_length_of_isFiniteLength
       ∏ r : tensorSupport A S π,
         letI := isLocalHom_algebraMap_tensorSupport hM r
         Algebra.norm (ResidueField S)
-          (residue (Localization.AtPrime r.1.asIdeal)
-            ((algebraMap (S ⊗[A] B) (Localization.AtPrime r.1.asIdeal))
+          (residue (Localization.AtPrime r.val.asIdeal)
+            ((algebraMap (S ⊗[A] B) (Localization.AtPrime r.val.asIdeal))
               (Algebra.TensorProduct.includeRight u))) ^
-            (Module.length (Localization.AtPrime r.1.asIdeal)
-            (Localization.AtPrime r.1.asIdeal ⧸
-              Ideal.span {((algebraMap (S ⊗[A] B) (Localization.AtPrime r.1.asIdeal))
+            (Module.length (Localization.AtPrime r.val.asIdeal)
+            (Localization.AtPrime r.val.asIdeal ⧸
+              Ideal.span {((algebraMap (S ⊗[A] B) (Localization.AtPrime r.val.asIdeal))
                 (Algebra.TensorProduct.includeRight π))})).toNat := by
   let := @Fintype.ofFinite _ (finite_tensorSupport (A := A) (S := S) hM)
   have := fun r => isLocalHom_algebraMap_tensorSupport (A := A) (S := S) hM r

@@ -509,31 +509,31 @@ private noncomputable def affineOpenDiagram (B : BigFppfSite.{u}) (S : Scheme.{u
     (hS : B.Contains S) (U : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj U).affineOpens ⥤
       BigFppfOver B S hS where
-  obj i := openOver B S hS U i.1
+  obj i := openOver B S hS U i.val
   map {i j} t := Over.homMk (ObjectProperty.homMk
     (((BigFppfOver.toScheme B S hS).obj U).homOfLE (leOfHom t)))
     (by ext : 1; simp [openOver, Scheme.homOfLE])
   map_id i := by
     apply (BigFppfOver.toScheme B S hS).map_injective
-    change ((BigFppfOver.toScheme B S hS).obj U).homOfLE (le_refl i.1) = 𝟙 _
-    apply (cancel_mono i.1.ι).1
+    change ((BigFppfOver.toScheme B S hS).obj U).homOfLE (le_refl i.val) = 𝟙 _
+    apply (cancel_mono i.val.ι).1
     simp [Scheme.homOfLE]
   map_comp {i j k} f g := by
     apply (BigFppfOver.toScheme B S hS).map_injective
     change ((BigFppfOver.toScheme B S hS).obj U).homOfLE (leOfHom (f ≫ g)) =
       ((BigFppfOver.toScheme B S hS).obj U).homOfLE (leOfHom f) ≫
       ((BigFppfOver.toScheme B S hS).obj U).homOfLE (leOfHom g)
-    apply (cancel_mono k.1.ι).1
+    apply (cancel_mono k.val.ι).1
     simp [Scheme.homOfLE]
 
 private theorem affineOpenDiagram_map_ι
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     {i j : ((BigFppfOver.toScheme B S hS).obj U).affineOpens} (t : i ⟶ j) :
-    (affineOpenDiagram B S hS U).map t ≫ openOverι B S hS U j.1 =
-      openOverι B S hS U i.1 := by
+    (affineOpenDiagram B S hS U).map t ≫ openOverι B S hS U j.val =
+      openOverι B S hS U i.val := by
   apply (BigFppfOver.toScheme B S hS).map_injective
-  change ((BigFppfOver.toScheme B S hS).obj U).homOfLE (leOfHom t) ≫ j.1.ι = i.1.ι
+  change ((BigFppfOver.toScheme B S hS).obj U).homOfLE (leOfHom t) ≫ j.val.ι = i.val.ι
   simp [Scheme.homOfLE]
 
 private theorem exists_closed_gluing
@@ -550,11 +550,11 @@ private theorem exists_closed_gluing
     (hp : ∀ i, IsPullback (a i)
       ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (p i)) y
       ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
-        (openOverι B S hS U i.1))) :
+        (openOverι B S hS U i.val))) :
     ∃ (W : BigFppfOver B S hS) (f : W ⟶ U),
       IsClosedImmersion ((BigFppfOver.toScheme B S hS).map f) ∧
       ∃ c : ∀ i, V i ⟶ W,
-        (∀ i, c i ≫ f = p i ≫ openOverι B S hS U i.1) ∧
+        (∀ i, c i ≫ f = p i ≫ openOverι B S hS U i.val) ∧
         (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (c i))) ∧
         (∀ x : (BigFppfOver.toScheme B S hS).obj W,
           ∃ i z, ((BigFppfOver.toScheme B S hS).map (c i)) z = x) := by
@@ -563,7 +563,7 @@ private theorem exists_closed_gluing
   let F := Sheaf.sheafifiedYoneda J
   let q := BigFppfOver.toScheme B S hS
   let A := affineOpenDiagram B S hS U
-  let ui := fun i : (q.obj U).affineOpens => openOverι B S hS U i.1
+  let ui := fun i : (q.obj U).affineOpens => openOverι B S hS U i.val
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let : F.Full := Sheaf.sheafifiedYoneda_full J
   let : F.Faithful := Sheaf.sheafifiedYoneda_faithful J
@@ -673,7 +673,7 @@ public theorem diagonal_isClosedImmersion
   apply MorphismProperty.relative.of_exists
   intro U b
   let A := affineOpenDiagram B S hS U
-  let ui := fun i : (q.obj U).affineOpens => openOverι B S hS U i.1
+  let ui := fun i : (q.obj U).affineOpens => openOverι B S hS U i.val
   let f := b ≫ Limits.prod.fst
   let g := b ≫ Limits.prod.snd
   have hlocal (i : (q.obj U).affineOpens) := by
@@ -739,7 +739,7 @@ public theorem diagonal_isClosedImmersion
         (q.map t) (q.map (ui i)) := (IsPullback.of_hasPullback t (ui i)).map q
     have ho (i) : IsOpenImmersion (q.map (t₁ i)) := by
       apply MorphismProperty.IsStableUnderBaseChange.of_isPullback (hQ i).flip
-      exact inferInstanceAs (IsOpenImmersion i.1.ι)
+      exact inferInstanceAs (IsOpenImmersion i.val.ι)
     have hs (x : q.obj T) : ∃ i z, q.map (t₁ i) z = x := by
       obtain ⟨i, z, h⟩ := (q.obj U).directedAffineCover.exists_eq (q.map t x)
       obtain ⟨w, hw, _⟩ := Scheme.exists_preimage_of_isPullback (hQ i) x z h.symm

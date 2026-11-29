@@ -114,7 +114,7 @@ theorem milnorKGrading_le_of_forall_length {H : AddSubgroup (MilnorKRing k)} {n 
 theorem milnorKRingMap_mem_milnorKGrading {k' : Type u} [Field k'] (f : k →+* k') {n : ℕ}
     {x : MilnorKRing k} (hx : x ∈ milnorKGrading k n) :
     milnorKRingMap f x ∈ milnorKGrading k' n := by
-  have h := (milnorKTransport f n ⟨x, hx⟩).2
+  have h := (milnorKTransport f n ⟨x, hx⟩).property
   rwa [milnorKTransport_coe] at h
 
 end Generation
@@ -136,7 +136,7 @@ theorem infinityResidueRing_mem_milnorKGrading {i : ℕ} {y : MilnorKRing (RatFu
     (hy : y ∈ milnorKGrading (RatFunc k) (i + 1)) :
     infinityResidueRing k y ∈ milnorKGrading k i := by
   rw [← coe_infinityResidue i ⟨y, hy⟩]
-  exact (infinityResidue i ⟨y, hy⟩).2
+  exact (infinityResidue i ⟨y, hy⟩).property
 
 /-! ### The diagonal surjectivity in a fixed degree -/
 

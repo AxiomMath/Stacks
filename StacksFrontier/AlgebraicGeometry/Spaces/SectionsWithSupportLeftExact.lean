@@ -94,14 +94,14 @@ theorem preservesFiniteLimits_closedGlobalSectionsWithSupport :
     PreservesFiniteLimits (closedGlobalSectionsWithSupport B S hS i) :=
   have := preservesFiniteLimits_closedSectionsWithSupport B S hS i hi
   have : PreservesLimitsOfSize.{0, 0}
-      (Sheaf.Γ (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1}) :=
-    (constantSheafΓAdj (SmallEtale.topology B S hS X.1)
+      (Sheaf.Γ (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) :=
+    (constantSheafΓAdj (SmallEtale.topology B S hS X.obj)
       AddCommGrpCat.{u + 1}).rightAdjoint_preservesLimits
   have : PreservesFiniteLimits
-      (Sheaf.Γ (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1}) :=
+      (Sheaf.Γ (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) :=
     PreservesLimitsOfSize.preservesFiniteLimits _
   inferInstanceAs (PreservesFiniteLimits (closedSectionsWithSupport.{u + 1} B S hS i ⋙
-    Sheaf.Γ (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1}))
+    Sheaf.Γ (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}))
 
 /-- **`H^0_Z(X, -) = Γ_Z(X, -)`.** The zeroth right derived functor of the left exact functor
 `Γ_Z(X, -)` is the functor itself. -/
@@ -116,8 +116,10 @@ functor itself, as the source records after defining `𝓗^q_Z = R^q 𝓗_Z`. -/
 def higherSectionsWithSupportZeroIso :
     higherSectionsWithSupportInClosedSubspace B S hS i hi 0 ≅
       sectionsWithSupportInClosedSubspace B S hS i hi :=
-  letI := HasDerivedCategory.standard (Sheaf (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1})
-  letI := HasDerivedCategory.standard (Sheaf (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1})
+  letI := HasDerivedCategory.standard (Sheaf (SmallEtale.topology B S hS X.obj)
+      AddCommGrpCat.{u + 1})
+  letI := HasDerivedCategory.standard (Sheaf (SmallEtale.topology B S hS Z.obj)
+      AddCommGrpCat.{u + 1})
   Stacks.RightDerivedPlus.rightDerivedPlusZeroIso (sectionsWithSupportInClosedSubspace B S hS i hi)
 
 end AlgebraicGeometry.Space

@@ -1078,7 +1078,7 @@ theorem adjoin_genA_genB_genW_eq_top (a : ℚ) (ha0 : a ≠ 0) (ha1 : a ≠ 1) :
     Algebra.adjoin ℚ {genA a ha0 ha1, genB a ha0 ha1, genW a ha0 ha1} = ⊤ := by
   refine eq_top_iff.mpr fun f _ => ?_
   set S := Algebra.adjoin ℚ {genA a ha0 ha1, genB a ha0 ha1, genW a ha0 ha1}
-  obtain ⟨_, ⟨g, rfl⟩, _, ⟨P, rfl⟩, hgP⟩ := Submodule.mem_sup.mp (mem_polySupAeval ha0 ha1 f.1)
+  obtain ⟨_, ⟨g, rfl⟩, _, ⟨P, rfl⟩, hgP⟩ := Submodule.mem_sup.mp (mem_polySupAeval ha0 ha1 f.val)
   simp only [AlgHom.toLinearMap_apply, IsScalarTower.coe_toAlgHom'] at hgP
   have hPw : ((Polynomial.aeval (genW a ha0 ha1) P : Ra a ha0 ha1) : L a) =
       Polynomial.aeval (wElem a) P :=
@@ -1086,7 +1086,7 @@ theorem adjoin_genA_genB_genW_eq_top (a : ℚ) (ha0 : a ≠ 0) (ha1 : a ≠ 1) :
   have hPS : Polynomial.aeval (genW a ha0 ha1) P ∈ S :=
     Algebra.adjoin_mono (by simp) (Polynomial.aeval_mem_adjoin_singleton ℚ _)
   have hgRa : algebraMap (Polynomial ℚ) (L a) g ∈ Ra a ha0 ha1 := by
-    have := sub_mem f.2 (Polynomial.aeval (genW a ha0 ha1) P).2
+    have := sub_mem f.property (Polynomial.aeval (genW a ha0 ha1) P).property
     rwa [hPw, ← hgP, add_sub_cancel_right] at this
   have hfe : f = inclRToRa a ha0 ha1 ⟨g, mem_R_of_algebraMap_mem_Ra hgRa⟩ +
       Polynomial.aeval (genW a ha0 ha1) P := by

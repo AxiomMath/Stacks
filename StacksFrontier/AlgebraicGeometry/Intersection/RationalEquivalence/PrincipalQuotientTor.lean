@@ -62,7 +62,7 @@ noncomputable def spanSingletonEquiv (ht : IsSMulRegular B t) : B ≃ₗ[B] Idea
       have h : a * t = b * t := congrArg Subtype.val hab
       exact ht (by simpa [smul_eq_mul, mul_comm] using h),
     fun x => by
-      obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 x.2
+      obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 x.property
       exact ⟨b, Subtype.ext hb⟩⟩
 
 /-- The isomorphism `spanSingletonEquiv t ht` sends `b` to `b * t`. -/
@@ -300,7 +300,7 @@ theorem minimal_support_of_supportDim_le_one {X : Type u} [AddCommGroup X] [Modu
 theorem supportDim_nonpos_of_support_subset {X : Type u} [AddCommGroup X] [Module B X]
     (hX : Module.support B X ⊆ {IsLocalRing.closedPoint B}) : Module.supportDim B X ≤ 0 :=
   Order.krullDim_nonpos_iff_forall_isMax.mpr fun p q _ =>
-    le_of_eq (Subtype.ext ((hX q.2).trans (hX p.2).symm))
+    le_of_eq (Subtype.ext ((hX q.property).trans (hX p.property).symm))
 
 /-- A support meeting the zero locus of an element of the maximal ideal only at the closed point
 has dimension at most one. -/

@@ -79,11 +79,11 @@ omit [GradedRing 𝒜] [AddSubgroupClass μ M] [DirectSum.Decomposition 𝒨] in
 /-- The degree-zero part of the ring preserves every homogeneous piece of the module. -/
 public theorem zero_smul_mem_piece {i : ℤ} (r : ↥(𝒜 0)) {x : M} (hx : x ∈ 𝒨 i) :
     (r : A) • x ∈ 𝒨 i :=
-  smul_mem_piece_of_add_eq (by simp) r.2 hx
+  smul_mem_piece_of_add_eq (by simp) r.property hx
 
 /-- A homogeneous piece of a graded module is a module over the degree-zero part of the ring. -/
 public instance modulePieceModule (i : ℤ) : Module ↥(𝒜 0) ↥(𝒨 i) where
-  smul r x := ⟨(r : A) • (x : M), zero_smul_mem_piece r x.2⟩
+  smul r x := ⟨(r : A) • (x : M), zero_smul_mem_piece r x.property⟩
   one_smul x := Subtype.ext (by
     change ((1 : ↥(𝒜 0)) : A) • (x : M) = x
     rw [SetLike.GradeZero.coe_one, one_smul])
@@ -118,7 +118,7 @@ public theorem pow_smul_mem_piece {k l : ℕ} (h : k ≤ l) {x : M} (hx : x ∈ 
 `l d`, as a map of modules over the degree-zero part. -/
 public def mulPowModPiece (k l : ℕ) (h : k ≤ l) :
     ↥(𝒨 ((k * d : ℕ) : ℤ)) →ₗ[↥(𝒜 0)] ↥(𝒨 ((l * d : ℕ) : ℤ)) where
-  toFun x := ⟨a ^ (l - k) • (x : M), pow_smul_mem_piece ha h x.2⟩
+  toFun x := ⟨a ^ (l - k) • (x : M), pow_smul_mem_piece ha h x.property⟩
   map_add' x y := Subtype.ext (smul_add _ (x : M) y)
   map_smul' r x := Subtype.ext (by
     change a ^ (l - k) • (r : A) • (x : M) = (r : A) • a ^ (l - k) • (x : M)
@@ -198,7 +198,7 @@ variable (ψ : 𝒜 →+*ᵍ ℬ) (f : M →ₛₗ[ψ.toRingHom] N) (hf : ∀ (i
 /-- **The degree-`i` component of `f`**, as a map of modules over the degree-zero part of the
 source ring. -/
 public def modulePieceMap (i : ℤ) : ↥(𝒨 i) →ₗ[↥(𝒜 0)] TargetPiece ℬ 𝒩 i where
-  toFun x := TargetPiece.ofPiece ⟨f x, hf i x.2⟩
+  toFun x := TargetPiece.ofPiece ⟨f x, hf i x.property⟩
   map_add' x y := Subtype.ext (map_add f (x : M) y)
   map_smul' r x := Subtype.ext (by
     change f ((r : A) • (x : M)) = ((algebraMap ↥(𝒜 0) ↥(ℬ 0) r : ↥(ℬ 0)) : B) • f (x : M)
@@ -419,7 +419,7 @@ omit [Algebra ↥(𝒜 0) ↥(ℬ 0)] in
 /-- The chart comparison on a fraction. -/
 public theorem moduleDegreeZeroMap_fractionHom (k : ℕ) (x : ↥(𝒨 ((k * d : ℕ) : ℤ))) :
     moduleDegreeZeroMap ψ f hf a (Stacks.SheafOfModules.fractionHom 𝒜 𝒨 ha k x) =
-      Stacks.SheafOfModules.fractionHom ℬ 𝒩 (ψ.map_mem ha) k ⟨f x, hf _ x.2⟩ := by
+      Stacks.SheafOfModules.fractionHom ℬ 𝒩 (ψ.map_mem ha) k ⟨f x, hf _ x.property⟩ := by
   refine Subtype.ext ?_
   change moduleAwayMap ψ f a (LocalizedModule.mk (S := Submonoid.powers a) (x : M)
       ⟨a ^ k, ⟨k, rfl⟩⟩) = LocalizedModule.mk (S := Submonoid.powers (ψ a)) (f x)
@@ -450,7 +450,7 @@ public theorem moduleDegreeZeroExtension_stageMap (k : ℕ)
         ((moduleDegreeZeroExtension_tmul ψ f hf a _).trans
           (moduleDegreeZeroMap_fractionHom ψ f hf ha k x))).trans ?_
       rw [IsBaseChange.equiv_tmul]
-      exact (fractionHom_zero_smul (ψ.map_mem ha) k b ⟨f x, hf _ x.2⟩).symm
+      exact (fractionHom_zero_smul (ψ.map_mem ha) k b ⟨f x, hf _ x.property⟩).symm
   | add u v hu hv =>
       rw [map_add, map_add, hu, hv, LinearEquiv.map_add]
       exact (map_add _ _ _).symm
@@ -546,7 +546,7 @@ public theorem isIso_moduleDegreeZeroExtension
           LocalizedModule.mk 0 1 :=
       (congrArg Subtype.val hw).trans (LocalizedModule.zero_mk _).symm
     obtain ⟨c, hc⟩ := LocalizedModule.mk_eq.mp hw'
-    obtain ⟨j, hj⟩ := c.2
+    obtain ⟨j, hj⟩ := c.property
     have hc' : ψ a ^ j • ((((hfM ((k * d : ℕ) : ℤ)).equiv u).toPiece : ↥(𝒩 _)) : N) = 0 := by
       simpa only [Submonoid.smul_def, one_smul, smul_zero, ← hj] using hc
     have h0 : ((hfM (((k + j) * d : ℕ) : ℤ)).equiv

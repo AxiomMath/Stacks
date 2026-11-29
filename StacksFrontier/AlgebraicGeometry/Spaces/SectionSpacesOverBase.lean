@@ -119,7 +119,7 @@ theorem Space.exists_surjective_etale_sectionOverBase (B : BigFppfSite.{u}) (S :
     ((Space.presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj Z)
       (isAlgebraicSpace_yoneda B S hS Z) V (p ≫ w)).mpr hpw_surjective)
   obtain ⟨T₀, hT₀, τ, hτ_surjective, hτ_etale, t, ht⟩ :=
-    exists_contains_surjective_etale_section_of_isFinite B (G.obj U) U.left.2 π fₛ
+    exists_contains_surjective_etale_section_of_isFinite B (G.obj U) U.left.property π fₛ
   let τB : B.inclusion.obj (B.obj hT₀) ⟶ B.inclusion.obj U.left := τ
   let T : BigFppfOver B S hS := Over.mk (B.inclusion.preimage τB ≫ U.hom)
   let r : T ⟶ U := Over.homMk (B.inclusion.preimage τB) rfl

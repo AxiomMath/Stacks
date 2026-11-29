@@ -139,9 +139,9 @@ private lemma exists_open_neighborhood_avoiding_extra_relation_arrows
       (A ⨯ A).hom z = p →
       (prod.lift t s).left r =
         (prod.map jU jU).left z → r ∉ Set.range jW'.left) :
-    ∃ Q : S.Opens, p ∈ Q.1 ∧
+    ∃ Q : S.Opens, p ∈ Q.carrier ∧
       ∀ (z : (A ⨯ A).left) (r : R.left),
-        (A ⨯ A).hom z ∈ Q.1 →
+        (A ⨯ A).hom z ∈ Q.carrier →
         (prod.lift t s).left r = (prod.map jU jU).left z →
         r ∉ Set.range jW'.left := by
   let ρ := (prod.lift t s).left
@@ -179,12 +179,12 @@ private lemma avoids_complement_of_relation
     {S : Scheme.{u}} (U R A W : Over S) (s t : R ⟶ U)
     (i : A ⟶ U) (j : W ⟶ R) (Q : S.Opens)
     (h : ∀ (z : (A ⨯ A).left) (r : R.left),
-      (A ⨯ A).hom z ∈ Q.1 →
+      (A ⨯ A).hom z ∈ Q.carrier →
       (prod.lift t s).left r = (prod.map i i).left z →
       r ∉ Set.range j.left)
     {T : Scheme.{u}} (f : T ⟶ R.left) (x y : T ⟶ A.left)
     (hs : f ≫ s.left = x ≫ i.left) (ht : f ≫ t.left = y ≫ i.left)
-    (hQ : ∀ z : T, (f ≫ R.hom) z ∈ Q.1) :
+    (hQ : ∀ z : T, (f ≫ R.hom) z ∈ Q.carrier) :
     ∀ z : T, f z ∉ Set.range j.left := by
   let V : Over S := Over.mk (f ≫ R.hom)
   let fO : V ⟶ R := Over.homMk f
@@ -215,7 +215,7 @@ private lemma avoids_complement_of_relation
 distinguished point, in a reducible form whose structure morphism is `Q.ι ≫ N.toBase`. -/
 private abbrev restrictNeighborhood {S : Scheme.{u}} {s : S}
     (N : AlgebraicGeometry.EtaleNeighborhood S s) (Q : N.scheme.Opens)
-    (hQ : N.point ∈ Q.1) : AlgebraicGeometry.EtaleNeighborhood S s where
+    (hQ : N.point ∈ Q.carrier) : AlgebraicGeometry.EtaleNeighborhood S s where
   scheme := (↑Q : Scheme)
   point := ⟨N.point, hQ⟩
   toBase := Q.ι ≫ N.toBase

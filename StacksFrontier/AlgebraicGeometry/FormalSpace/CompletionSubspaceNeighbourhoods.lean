@@ -51,7 +51,7 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.1)
+variable (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The ideal sheaf of `Z_n` on a chart -/
 
@@ -59,17 +59,18 @@ variable (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.1)
 `Z`.** Both are read on the affine opens of the chart, where they are the extensions of the
 defining ideals of the corresponding affine étale charts of `X`, and there the defining ideal of
 `Z_n` is the `(n + 1)`st power of that of `Z`. -/
-theorem ker_rep_snd_nthOrderNeighbourhood (n : ℕ) (A : SmallEtale B S hS X.1) :
+theorem ker_rep_snd_nthOrderNeighbourhood (n : ℕ) (A : SmallEtale B S hS X.obj) :
     ((BigFppfOver.toScheme B S hS).map
-        ((nthOrderNeighbourhood B S hS X Z n).2.2.rep.snd A.1.hom)).ker =
-      ((BigFppfOver.toScheme B S hS).map (Z.2.2.rep.snd A.1.hom)).ker ^ (n + 1) := by
+        ((nthOrderNeighbourhood B S hS X Z n).property.2.rep.snd A.obj.hom)).ker =
+      ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker ^ (n + 1) := by
   rw [ker_rep_snd_eq_idealSheafDataOfChart, ker_rep_snd_eq_idealSheafDataOfChart]
   refine Scheme.IdealSheafData.ext (funext fun V ↦ ?_)
   rw [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
-  have hV : IsAffine (chartScheme (openChart B S hS X.1 A V.1)) := V.2
+  have hV : IsAffine (chartScheme (openChart B S hS X.obj A V.val)) := V.property
   have h : chartIdeal B S hS X (definingIdealSheaf B S hS X (nthOrderNeighbourhood B S hS X Z n))
-        (openChart B S hS X.1 A V.1) =
-      chartIdeal B S hS X (definingIdealSheaf B S hS X Z) (openChart B S hS X.1 A V.1) ^ (n + 1) :=
+        (openChart B S hS X.obj A V.val) =
+      chartIdeal B S hS X (definingIdealSheaf B S hS X Z) (openChart B S hS X.obj A
+          V.val) ^ (n + 1) :=
     definingIdealAt_nthOrderNeighbourhood_of_isAffine B S hS X Z n _ hV
   rw [ideal_idealSheafDataOfChart, ideal_idealSheafDataOfChart]
   unfold openChartIdeal
@@ -81,20 +82,20 @@ theorem ker_rep_snd_nthOrderNeighbourhood (n : ℕ) (A : SmallEtale B S hS X.1) 
 it factors through `Z_n`, inside which `Z` is an `n`th order thickening, and the order is
 preserved by base change, Stacks 09ZX. -/
 theorem isUniversalNthOrderThickening_of_mem_nthOrderNeighbourhood (n : ℕ)
-    {U : BigFppfOver B S hS} {g : X.1.obj (op U)}
-    (hg : g ∈ (nthOrderNeighbourhood B S hS X Z n).1.obj (op U)) :
+    {U : BigFppfOver B S hS} {g : X.obj.obj (op U)}
+    (hg : g ∈ (nthOrderNeighbourhood B S hS X Z n).val.obj (op U)) :
     IsUniversalNthOrderThickening B S hS n U
-      (Z.1.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.1)) := by
+      (Z.val.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.obj)) := by
   intro V k
-  obtain ⟨g', e⟩ : ∃ g' : yoneda.obj U ⟶ (nthOrderNeighbourhood B S hS X Z n).1.toFunctor,
-      g' ≫ (nthOrderNeighbourhood B S hS X Z n).1.ι = yonedaEquiv.symm g :=
-    ⟨yonedaEquiv.symm (⟨g, hg⟩ : (nthOrderNeighbourhood B S hS X Z n).1.toFunctor.obj (op U)),
+  obtain ⟨g', e⟩ : ∃ g' : yoneda.obj U ⟶ (nthOrderNeighbourhood B S hS X Z n).val.toFunctor,
+      g' ≫ (nthOrderNeighbourhood B S hS X Z n).val.ι = yonedaEquiv.symm g :=
+    ⟨yonedaEquiv.symm (⟨g, hg⟩ : (nthOrderNeighbourhood B S hS X Z n).val.toFunctor.obj (op U)),
       by ext; rfl⟩
   rw [← e, Subfunctor.preimage_comp, ← Subfunctor.preimage_comp]
   exact isNthOrderThickening_preimage B S hS
     (Y' := closedSubspaceSpace B S hS X (nthOrderNeighbourhood B S hS X Z n))
     (X' := (schemeSpaceFunctor B S hS).obj V)
-    (Z.1.preimage (nthOrderNeighbourhood B S hS X Z n).1.ι) (ObjectProperty.homMk (k ≫ g'))
+    (Z.val.preimage (nthOrderNeighbourhood B S hS X Z n).val.ι) (ObjectProperty.homMk (k ≫ g'))
     (isNthOrderThickening_preimage_nthOrderNeighbourhood B S hS X Z n)
 
 /-- A section of `X` over `U` whose inverse image of `Z` is an `n`th order thickening of `U`
@@ -102,30 +103,30 @@ lies in `Z_n`. This is the algebraic-spaces form of Stacks 01HP,
 `AlgebraicGeometry.Space.range_le_of_isNthOrderThickening`, applied to the identity of the
 thickening, the ideal sheaf of `Z_n` being the `(n + 1)`st power of that of `Z` on every chart. -/
 theorem mem_nthOrderNeighbourhood_of_isNthOrderThickening (n : ℕ)
-    {U : BigFppfOver B S hS} {g : X.1.obj (op U)}
+    {U : BigFppfOver B S hS} {g : X.obj.obj (op U)}
     (h : IsNthOrderThickening B S hS n ((schemeSpaceFunctor B S hS).obj U)
-      (Z.1.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.1))) :
-    g ∈ (nthOrderNeighbourhood B S hS X Z n).1.obj (op U) := by
-  set ĝ : yoneda.obj U ⟶ X.1 := yonedaEquiv.symm g
-  have hrange : Subfunctor.range ((Z.1.preimage ĝ).ι ≫ ĝ) ≤ Z.1 := by
+      (Z.val.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.obj))) :
+    g ∈ (nthOrderNeighbourhood B S hS X Z n).val.obj (op U) := by
+  set ĝ : yoneda.obj U ⟶ X.obj := yonedaEquiv.symm g
+  have hrange : Subfunctor.range ((Z.val.preimage ĝ).ι ≫ ĝ) ≤ Z.val := by
     rintro T _ ⟨x, rfl⟩
-    exact x.2
+    exact x.property
   have hle := range_le_of_isNthOrderThickening B S hS
     (Y := (schemeSpaceFunctor B S hS).obj U) (U := X) Z (nthOrderNeighbourhood B S hS X Z n)
     (ker_rep_snd_nthOrderNeighbourhood B S hS X Z n) h ĝ
-    (Subfunctor.lift ((Z.1.preimage ĝ).ι ≫ ĝ) hrange) (Subfunctor.lift_ι _ _).symm
+    (Subfunctor.lift ((Z.val.preimage ĝ).ι ≫ ĝ) hrange) (Subfunctor.lift_ι _ _).symm
   convert hle (op U) ⟨𝟙 U, rfl⟩ using 1
-  exact (by simp : X.1.map (𝟙 U).op g = g).symm
+  exact (by simp : X.obj.map (𝟙 U).op g = g).symm
 
 /-- **A section factors through `Z_n` exactly when the inverse image of `Z` is an `n`th order
 thickening.** For a section `g` of `X` over an object `U` of the site, `g` lies in the `n`th
 order infinitesimal neighbourhood `Z_n` precisely when the inverse image of `Z` along `g` is an
 `n`th order thickening of `U`. -/
 theorem mem_nthOrderNeighbourhood_iff_isNthOrderThickening (n : ℕ) (U : BigFppfOver B S hS)
-    (g : X.1.obj (op U)) :
-    g ∈ (nthOrderNeighbourhood B S hS X Z n).1.obj (op U) ↔
+    (g : X.obj.obj (op U)) :
+    g ∈ (nthOrderNeighbourhood B S hS X Z n).val.obj (op U) ↔
       IsNthOrderThickening B S hS n ((schemeSpaceFunctor B S hS).obj U)
-        (Z.1.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.1)) :=
+        (Z.val.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.obj)) :=
   ⟨fun hg ↦ (isUniversalNthOrderThickening_of_mem_nthOrderNeighbourhood B S hS X Z n
       hg).isNthOrderThickening B S hS,
     mem_nthOrderNeighbourhood_of_isNthOrderThickening B S hS X Z n⟩
@@ -136,10 +137,10 @@ exactly when it factors through the `n`th order infinitesimal neighbourhood `Z_n
 subspace of `X` cut out by the `(n + 1)`st power of the ideal sheaf of `Z` (Stacks 05ZV). -/
 @[stacks 0GXU "identification with colim Z_n: the level n sections are those of Z_n"]
 theorem mem_nthOrderNeighbourhood_iff_isUniversalNthOrderThickening (n : ℕ)
-    (U : BigFppfOver B S hS) (g : X.1.obj (op U)) :
-    g ∈ (nthOrderNeighbourhood B S hS X Z n).1.obj (op U) ↔
+    (U : BigFppfOver B S hS) (g : X.obj.obj (op U)) :
+    g ∈ (nthOrderNeighbourhood B S hS X Z n).val.obj (op U) ↔
       IsUniversalNthOrderThickening B S hS n U
-        (Z.1.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.1)) :=
+        (Z.val.preimage (yonedaEquiv.symm g : yoneda.obj U ⟶ X.obj)) :=
   ⟨isUniversalNthOrderThickening_of_mem_nthOrderNeighbourhood B S hS X Z n,
     fun h ↦ mem_nthOrderNeighbourhood_of_isNthOrderThickening B S hS X Z n
       (h.isNthOrderThickening B S hS)⟩
@@ -148,20 +149,20 @@ theorem mem_nthOrderNeighbourhood_iff_isUniversalNthOrderThickening (n : ℕ)
 section of the universe lift of `X` lies in the completion subfunctor of `X` along `Z` exactly
 when it factors through some `Z_n`. -/
 theorem mem_completionSubspaceSubfunctor_iff (U : (BigFppfOver B S hS)ᵒᵖ)
-    (g : (X.1 ⋙ uliftFunctor.{u + 1}).obj U) :
-    g ∈ (completionSubspaceSubfunctor B S hS X Z.1).obj U ↔
-      ∃ n, g.down ∈ (nthOrderNeighbourhood B S hS X Z n).1.obj U := by
+    (g : (X.obj ⋙ uliftFunctor.{u + 1}).obj U) :
+    g ∈ (completionSubspaceSubfunctor B S hS X Z.val).obj U ↔
+      ∃ n, g.down ∈ (nthOrderNeighbourhood B S hS X Z n).val.obj U := by
   change (∃ n, IsUniversalNthOrderThickening B S hS n U.unop
-      (Z.1.preimage (yonedaEquiv.symm g.down : yoneda.obj U.unop ⟶ X.1))) ↔ _
+      (Z.val.preimage (yonedaEquiv.symm g.down : yoneda.obj U.unop ⟶ X.obj))) ↔ _
   simp only [← mem_nthOrderNeighbourhood_iff_isUniversalNthOrderThickening]
 
 /-! ### The union and the colimit -/
 
 /-- The `n`th order infinitesimal neighbourhood `Z_n`, read as a subfunctor of the universe
 lift of `X`. -/
-def nthOrderNeighbourhoodULift (n : ℕ) : Subfunctor (X.1 ⋙ uliftFunctor.{u + 1}) where
-  obj U := {g | g.down ∈ (nthOrderNeighbourhood B S hS X Z n).1.obj U}
-  map i _ hg := (nthOrderNeighbourhood B S hS X Z n).1.map i hg
+def nthOrderNeighbourhoodULift (n : ℕ) : Subfunctor (X.obj ⋙ uliftFunctor.{u + 1}) where
+  obj U := {g | g.down ∈ (nthOrderNeighbourhood B S hS X Z n).val.obj U}
+  map i _ hg := (nthOrderNeighbourhood B S hS X Z n).val.map i hg
 
 /-- The lifted neighbourhoods grow with their order. -/
 theorem nthOrderNeighbourhoodULift_mono {m n : ℕ} (h : m ≤ n) :
@@ -170,12 +171,12 @@ theorem nthOrderNeighbourhoodULift_mono {m n : ℕ} (h : m ≤ n) :
 
 /-- Each lifted neighbourhood `Z_n` is contained in the completion subfunctor. -/
 theorem nthOrderNeighbourhoodULift_le_completionSubspaceSubfunctor (n : ℕ) :
-    nthOrderNeighbourhoodULift B S hS X Z n ≤ completionSubspaceSubfunctor B S hS X Z.1 :=
+    nthOrderNeighbourhoodULift B S hS X Z n ≤ completionSubspaceSubfunctor B S hS X Z.val :=
   fun U g hg ↦ (mem_completionSubspaceSubfunctor_iff B S hS X Z U g).2 ⟨n, hg⟩
 
 /-- **The completion subfunctor is the union of the neighbourhoods `Z_n`.** -/
 theorem completionSubspaceSubfunctor_eq_iSup :
-    completionSubspaceSubfunctor B S hS X Z.1 = ⨆ n, nthOrderNeighbourhoodULift B S hS X Z n := by
+    completionSubspaceSubfunctor B S hS X Z.val = ⨆ n, nthOrderNeighbourhoodULift B S hS X Z n := by
   refine le_antisymm (fun U g hg ↦ ?_) (iSup_le
     (nthOrderNeighbourhoodULift_le_completionSubspaceSubfunctor B S hS X Z))
   obtain ⟨n, hn⟩ := (mem_completionSubspaceSubfunctor_iff B S hS X Z U g).1 hg
@@ -211,8 +212,8 @@ def isColimitMonotoneSubfunctorCocone (H : Subfunctor F) (hle : ∀ n, G n ≤ H
     IsColimit (monotoneSubfunctorCocone G hG H hle) := by
   refine evaluationJointlyReflectsColimits _ fun U ↦ ?_
   refine Types.FilteredColimit.isColimitOf' _ _ (fun x ↦ ?_) (fun i x y hxy ↦ ?_)
-  · obtain ⟨n, hn⟩ := hH U x.1 x.2
-    exact ⟨n, ⟨x.1, hn⟩, rfl⟩
+  · obtain ⟨n, hn⟩ := hH U x.val x.property
+    exact ⟨n, ⟨x.val, hn⟩, rfl⟩
   · have h := congrArg Subtype.val hxy
     exact ⟨i, 𝟙 i, Subtype.ext h⟩
 
@@ -227,7 +228,7 @@ abbrev nthOrderNeighbourhoodDiagram : ℕ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 /-- The cocone over the diagram of the neighbourhoods `Z_n` with point the completion
 subfunctor, the legs being the inclusions. -/
 abbrev neighbourhoodCocone : Cocone (nthOrderNeighbourhoodDiagram B S hS X Z) :=
-  monotoneSubfunctorCocone _ _ (completionSubspaceSubfunctor B S hS X Z.1)
+  monotoneSubfunctorCocone _ _ (completionSubspaceSubfunctor B S hS X Z.val)
     (nthOrderNeighbourhoodULift_le_completionSubspaceSubfunctor B S hS X Z)
 
 /-- **The completion subfunctor is the colimit of the neighbourhoods `Z_n`** in presheaves of
@@ -248,7 +249,7 @@ abbrev completionSubspaceCocone :
 
 /-- The point of the sheafified cocone of the neighbourhoods is the completion `X^∧_Z`. -/
 theorem completionSubspaceCocone_pt :
-    (completionSubspaceCocone B S hS X Z).pt = completionSubspace B S hS X Z.1 :=
+    (completionSubspaceCocone B S hS X Z).pt = completionSubspace B S hS X Z.val :=
   rfl
 
 /-- **Stacks 0GXU.** The completion `X^∧_Z = completionSubspace X Z` of an algebraic space `X`

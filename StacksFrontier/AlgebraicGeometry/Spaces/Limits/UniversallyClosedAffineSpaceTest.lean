@@ -235,34 +235,34 @@ theorem isClosedMorphism_pullback_fst_of_yonedaMap_locallyOfFinitePresentation
   refine isClosedMap_of_isOpenMap_family_cartesian
     (pointsMap B S hS (pullback (yoneda.map ψ ≫ g) f) (pullback.fst (yoneda.map ψ ≫ g) f))
     (fun O : ((BigFppfOver.toScheme B S hS).obj U).affineOpens ↦ pointsMap B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U O.1)) (pullback.fst (yoneda.map ψ ≫ g) f))
-      (pullback.snd (yoneda.map (openSiteObjectHom B S hS U O.1))
+      (pullback (yoneda.map (openSiteObjectHom B S hS U O.val)) (pullback.fst (yoneda.map ψ ≫ g) f))
+      (pullback.snd (yoneda.map (openSiteObjectHom B S hS U O.val))
         (pullback.fst (yoneda.map ψ ≫ g) f)))
     (fun O ↦ pointsMap B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U O.1)) (pullback.fst (yoneda.map ψ ≫ g) f))
-      (pullback.fst (yoneda.map (openSiteObjectHom B S hS U O.1))
+      (pullback (yoneda.map (openSiteObjectHom B S hS U O.val)) (pullback.fst (yoneda.map ψ ≫ g) f))
+      (pullback.fst (yoneda.map (openSiteObjectHom B S hS U O.val))
         (pullback.fst (yoneda.map ψ ≫ g) f)))
-    (fun O ↦ pointsMap B S hS (yoneda.obj (openSiteObject B S hS U O.1))
-      (yoneda.map (openSiteObjectHom B S hS U O.1)))
+    (fun O ↦ pointsMap B S hS (yoneda.obj (openSiteObject B S hS U O.val))
+      (yoneda.map (openSiteObjectHom B S hS U O.val)))
     (fun _ x ↦ pointsMap_apply_comm B S hS pullback.condition.symm x)
     (fun O c w hcw ↦ exists_points_of_isPullback B S hS
-      (IsPullback.of_hasPullback (yoneda.map (openSiteObjectHom B S hS U O.1))
+      (IsPullback.of_hasPullback (yoneda.map (openSiteObjectHom B S hS U O.val))
         (pullback.fst (yoneda.map ψ ≫ g) f)).flip c w hcw)
     (fun _ ↦ continuous_pointsMap B S hS _)
     (fun O ↦ isOpenMap_pointsMap_of_etale B S hS (isAlgebraicSpace_yoneda B S hS U)
-      (openSiteObject B S hS U O.1) (yoneda.map (openSiteObjectHom B S hS U O.1))
-      (presheaf_etale_yonedaMap_openSiteObjectHom B S hS U O.1))
+      (openSiteObject B S hS U O.val) (yoneda.map (openSiteObjectHom B S hS U O.val))
+      (presheaf_etale_yonedaMap_openSiteObjectHom B S hS U O.val))
     (fun z ↦ exists_affineOpen_pointsMap_yonedaMap_eq B S hS U z)
     (fun O ↦ ?_)
   refine isClosedMap_pointsMap_pullback_fst_pullback_fst B S hS f (yoneda.map ψ ≫ g)
-    (yoneda.map (openSiteObjectHom B S hS U O.1)) ?_
-  have hmap : yoneda.map (openSiteObjectHom B S hS U O.1) ≫ yoneda.map ψ ≫ g =
-      yoneda.map (openSiteObjectHom B S hS U O.1 ≫ ψ) ≫ g := by
+    (yoneda.map (openSiteObjectHom B S hS U O.val)) ?_
+  have hmap : yoneda.map (openSiteObjectHom B S hS U O.val) ≫ yoneda.map ψ ≫ g =
+      yoneda.map (openSiteObjectHom B S hS U O.val ≫ ψ) ≫ g := by
     rw [CategoryTheory.Functor.map_comp, Category.assoc]
   refine isClosedMorphism_pullback_fst_congr B S hS f hmap ?_
   refine isClosedMorphism_pullback_fst_of_isAffine_of_locallyOfFinitePresentation B S hS hX hY f
-    V g htest (openSiteObject B S hS U O.1) (openSiteObjectHom B S hS U O.1 ≫ ψ) O.2 ?_
-  have hopen : LocallyOfFinitePresentation (O.1).ι := inferInstance
+    V g htest (openSiteObject B S hS U O.val) (openSiteObjectHom B S hS U O.val ≫ ψ) O.property ?_
+  have hopen : LocallyOfFinitePresentation (O.val).ι := inferInstance
   rw [CategoryTheory.Functor.map_comp, map_openSiteObjectHom]
   exact MorphismProperty.comp_mem _ _ _ hopen hψ
 

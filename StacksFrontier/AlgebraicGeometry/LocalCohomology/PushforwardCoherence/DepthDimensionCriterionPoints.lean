@@ -175,7 +175,7 @@ public theorem forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerivedZe
         (p : Spec A) = (zeroLocusCompl I).ι.base x := ⟨_, rfl⟩
     obtain ⟨q, rfl⟩ : ∃ q : PrimeSpectrum (ToType A), (q : Spec A) = z := ⟨z, rfl⟩
     have hpq : p.asIdeal ≤ q.asIdeal := (hspec p q).mp (hp ▸ hzx)
-    have key := h p q (hp ▸ x.2) (not_not.mp hz) hpq ((hsupp x p hp).mp hx)
+    have key := h p q (hp ▸ x.property) (not_not.mp hz) hpq ((hsupp x p hp).mp hx)
     exact key.trans_eq (hterm x p q hp hpq).symm
 
 /-- **[Stacks, Tag 0BJY] at an arbitrary open of a spectrum, for an arbitrary coherent module.**

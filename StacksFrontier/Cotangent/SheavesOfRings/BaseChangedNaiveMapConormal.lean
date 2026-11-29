@@ -53,6 +53,8 @@ theorem towerExtendScalarsCotangentComplexIso_hom_f (n : ℕ) :
     (towerExtendScalarsCotangentComplexIso.{u, v, w} J g h).hom.f (-(n : ℤ)) =
       (towerExtendScalars.{u, v, w} J h).map (cotangentComplex_degreeIso.{u, v, w} J g n).hom ≫
         (baseChangedCotangentComplex_degreeIso.{u, v, w} J g h n).inv := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have hn : (ComplexShape.embeddingUpIntLE (0 : ℤ)).f n = -(n : ℤ) := by simp
   set K := (AlgebraicTopology.alternatingFaceMapComplex (targetModules.{u, v, w} J B)).obj
     (cotangentSimplicialModule.{u, v, w} J g).object
@@ -163,7 +165,7 @@ noncomputable def canonicalRelation (U : Cᵒᵖ)
   ⟨((resolutionZeroIsoFreeAlgebra J f).hom.hom.app U) y,
     Stacks.Sites.Conormal.kernelIdeal_le_comap _ _ _
       (Stacks.Sites.Conormal.hom_of_comp_eq
-        (resolutionZeroIsoFreeAlgebra_hom_comp_canonicalPresentation J f)) U y.2⟩
+        (resolutionZeroIsoFreeAlgebra_hom_comp_canonicalPresentation J f)) U y.property⟩
 
 set_option maxHeartbeats 2000000 in
 -- the proof unfolds the naive cotangent comparison maps on sections, which is expensive
@@ -339,6 +341,8 @@ theorem naiveCotangentComplexXNegOneIso_inv_comp_isoCanonical :
       (naiveConormalIso.{u, v, w} J f).hom ≫
         eqToHom (Stacks.SheafOfModules.naiveCotangentComplex_X_negOne.{v, u, max u v w, u}
           J A B f).symm := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   rw [naiveCotangentComplexIsoCanonical, HomologicalComplex.doubleIsoOfIso_hom,
     HomologicalComplex.doubleMap_f₀, naiveCotangentComplexXNegOneIso]
   exact (Iso.inv_hom_id_assoc (HomologicalComplex.doubleXIso₀ (naiveSequence.{u, v, w} J f).f

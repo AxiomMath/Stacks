@@ -33,6 +33,10 @@ that is read off the base change isomorphism of Stacks 0CTM, part (1), at the fi
 No declaration here carries a `stacks` attribute: it is a step of the proof of Stacks 0E1J.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -41,11 +45,6 @@ open Stacks.Cohomology.SiteModules
 universe u
 
 namespace AlgebraicGeometry
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -69,8 +68,6 @@ theorem relativelyRepresentable_toBase_of_subsingleton :
   exact (MorphismProperty.cancel_left_of_respectsIso _ e.inv _).2
     (Space.relativelyRepresentable_yoneda_map B integerBase hZ q)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis on the chart schemes of `Space.smallBaseChange` is deep
 include hY hAff hNoeth in
 /-- **The chart of the total space over the identity chart of the base is a Noetherian scheme of
 dimension at most one.** Its structure map to the total space is an isomorphism, so it is
@@ -113,7 +110,7 @@ theorem hasDerivedStructureSheafPushforwardIsLEOne_of_subsingleton :
   let := HasDerivedCategory.standard
     (SheafOfModules.{u} (Space.ringedToposStructureRingSheaf B integerBase hZ
       (schemeSpace Y.base)))
-  have := Space.hasInjectiveResolutions_modules B integerBase hZ Y.total.1 Y.total.2
+  have := Space.hasInjectiveResolutions_modules B integerBase hZ Y.total.obj Y.total.property
   have hp := Y.relativelyRepresentable_toBase_of_subsingleton
   rw [HasDerivedStructureSheafPushforwardIsLEOne, DerivedCategory.isLE_iff]
   intro n hn

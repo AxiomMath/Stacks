@@ -162,13 +162,13 @@ theorem homOfLE_globalMorphism_of_valueIso (rp : RelativeProjData A) :
     T.homOfLE (P.coveringOpen_eq_of_valueIso P' N hN).le ≫ P.globalMorphism rp =
       P'.globalMorphism rp := by
   refine P'.eq_globalMorphism_of_clauseThree rp fun V => ?_
-  have hΦ := P.affineDatum_powIso P' N hN V.1
-  have hcov := GradedSections.coveringOpen_eq_of_powIso (P.affineDatum V.1) (P'.affineDatum V.1)
-    (fun n => restrictNatPowIso (f ⁻¹ᵁ V.1) n (N n)) hΦ
-  have hgl := GradedSections.homOfLE_glued_eq_of_powIso (P.affineDatum V.1) (P'.affineDatum V.1)
-    (fun n => restrictNatPowIso (f ⁻¹ᵁ V.1) n (N n)) hΦ
+  have hΦ := P.affineDatum_powIso P' N hN V.val
+  have hcov := GradedSections.coveringOpen_eq_of_powIso (P.affineDatum V.val) (P'.affineDatum V.val)
+    (fun n => restrictNatPowIso (f ⁻¹ᵁ V.val) n (N n)) hΦ
+  have hgl := GradedSections.homOfLE_glued_eq_of_powIso (P.affineDatum V.val) (P'.affineDatum V.val)
+    (fun n => restrictNatPowIso (f ⁻¹ᵁ V.val) n (N n)) hΦ
   have hinc : P'.affineDatumInclusion V ≫ T.homOfLE (P.coveringOpen_eq_of_valueIso P' N hN).le
-      = (f ⁻¹ᵁ V.1).toScheme.homOfLE (le_of_eq hcov) ≫ P.affineDatumInclusion V := by
+      = (f ⁻¹ᵁ V.val).toScheme.homOfLE (le_of_eq hcov) ≫ P.affineDatumInclusion V := by
     rw [← cancel_mono P.coveringOpen.ι, Category.assoc, Category.assoc, Scheme.homOfLE_ι,
       P'.affineDatumInclusion_ι V, P.affineDatumInclusion_ι V, Scheme.homOfLE_ι_assoc]
   rw [reassoc_of% hinc, P.affineDatumInclusion_globalMorphism rp V, ← Category.assoc, hgl]

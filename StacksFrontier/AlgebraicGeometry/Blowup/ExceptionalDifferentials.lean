@@ -272,11 +272,11 @@ point of the affine open lies in one of the charts of Stacks tag 0804, so a smal
 is covered by `Stacks.Blowup.smul_sections_relativeDifferentials_eq_zero_of_chart`, and equality
 of sections of a sheaf is local. -/
 private theorem smul_sections_relativeDifferentials_eq_zero_of_affineOpens
-    (W : (blowUp ℐ).affineOpens) (a : Γ(blowUp ℐ, W.1))
+    (W : (blowUp ℐ).affineOpens) (a : Γ(blowUp ℐ, W.val))
     (ha : a ∈ (exceptionalIdeal ℐ).ideal W)
-    (m : Γ(Scheme.Hom.relativeDifferentials (blowUpToBase ℐ), W.1)) : a • m = 0 := by
+    (m : Γ(Scheme.Hom.relativeDifferentials (blowUpToBase ℐ), W.val)) : a • m = 0 := by
   classical
-  apply (Scheme.Hom.relativeDifferentials (blowUpToBase ℐ)).isSheaf.section_ext (U := op W.1)
+  apply (Scheme.Hom.relativeDifferentials (blowUpToBase ℐ)).isSheaf.section_ext (U := op W.val)
   intro x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ ((blowUpToBase ℐ).base x)) isOpen_univ
@@ -285,10 +285,10 @@ private theorem smul_sections_relativeDifferentials_eq_zero_of_affineOpens
     ((iSup_opensRange_blowUpAffineChart ℐ ⟨V, hV⟩).symm ▸ hxpre)
   obtain ⟨_, ⟨Wc, hWc, rfl⟩, hxWc, hWsub⟩ :=
     (blowUp ℐ).isBasis_affineOpens.exists_subset_of_mem_open
-      (show x ∈ (W.1 ⊓ (blowUpAffineChart ℐ ⟨V, hV⟩ r.2).opensRange) from ⟨hx, hr⟩)
-      (W.1 ⊓ (blowUpAffineChart ℐ ⟨V, hV⟩ r.2).opensRange).2
-  have hWcW : Wc ≤ W.1 := fun _ h => (hWsub h).1
-  have hWcj : (Wc : Set (blowUp ℐ)) ⊆ Set.range (blowUpAffineChart ℐ ⟨V, hV⟩ r.2) :=
+      (show x ∈ (W.val ⊓ (blowUpAffineChart ℐ ⟨V, hV⟩ r.property).opensRange) from ⟨hx, hr⟩)
+      (W.val ⊓ (blowUpAffineChart ℐ ⟨V, hV⟩ r.property).opensRange).is_open'
+  have hWcW : Wc ≤ W.val := fun _ h => (hWsub h).1
+  have hWcj : (Wc : Set (blowUp ℐ)) ⊆ Set.range (blowUpAffineChart ℐ ⟨V, hV⟩ r.property) :=
     fun _ h => (hWsub h).2
   have hWcV : Wc ≤ blowUpToBase ℐ ⁻¹ᵁ V := fun z hz =>
     (iSup_opensRange_blowUpAffineChart ℐ ⟨V, hV⟩).le (Opens.mem_iSup.mpr ⟨r, hWcj hz⟩)
@@ -304,9 +304,9 @@ private theorem smul_sections_relativeDifferentials_eq_zero_of_affineOpens
     intro y hy
     rw [Ideal.mem_comap, Module.mem_annihilator]
     exact fun n => smul_sections_relativeDifferentials_eq_zero_of_chart (blowUpToBase ℐ) hV
-      (affineBlowup (ℐ.ideal ⟨V, hV⟩) r.1) (blowUpAffineChart ℐ ⟨V, hV⟩ r.2)
-      (blowUpAffineChart_blowUpToBase ℐ ⟨V, hV⟩ r.2) hWc hWcj hWcV
-      (fun ω => smul_kaehlerDifferential_affineBlowup_eq_zero_of_mem (ℐ.ideal ⟨V, hV⟩) r.1 hy ω) n
+      (affineBlowup (ℐ.ideal ⟨V, hV⟩) r.val) (blowUpAffineChart ℐ ⟨V, hV⟩ r.property)
+      (blowUpAffineChart_blowUpToBase ℐ ⟨V, hV⟩ r.property) hWc hWcj hWcV
+      (fun ω => smul_kaehlerDifferential_affineBlowup_eq_zero_of_mem (ℐ.ideal ⟨V, hV⟩) r.val hy ω) n
   rw [map_zero]
   exact restrict_smul_relativeDifferentials_eq_zero ℐ hWcW a m
     (Module.mem_annihilator.mp (hkill hres))
@@ -322,7 +322,7 @@ theorem exceptionalIdeal_smul_relativeDifferentials_eq_zero (U : (blowUp ℐ).Op
   apply (Scheme.Hom.relativeDifferentials (blowUpToBase ℐ)).isSheaf.section_ext (U := op U)
   intro x hx
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
-    (blowUp ℐ).isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    (blowUp ℐ).isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   refine ⟨W, hWU, hxW, ?_⟩
   have hmem : (blowUp ℐ).presheaf.map (homOfLE (show W ≤ U from hWU)).op a ∈
       (exceptionalIdeal ℐ).ideal ⟨W, hW⟩ := by

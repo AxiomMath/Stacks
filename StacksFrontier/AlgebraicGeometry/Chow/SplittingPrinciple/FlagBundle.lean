@@ -202,7 +202,7 @@ structure BundleStep (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S)
   twistModule : P.Modules
   /-- It is invertible: Stacks 01CS. -/
   twistModule_isInvertible : AlgebraicGeometry.SheafOfModules.IsInvertible P.presheaf
-    P.ringCatSheaf.2 twistModule
+    P.ringCatSheaf.property twistModule
   /-- The kernel `𝓕` of the tautological surjection. -/
   sub : P.Modules
   /-- Its inclusion into `π^*ℰ`. -/

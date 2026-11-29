@@ -235,7 +235,7 @@ private theorem compact_subset_finite_localPreimages
           ((Over.homMk (g k) : Over.mk (g k) ⟶ Over.mk (𝟙 V)).op) s) ∧
       ∃ t : Finset K, ∀ x ∈ K, ∃ k ∈ t, (x : X) ∈ W k := by
   choose W g hW a ha using fun k : K ↦
-    freeUnderlyingPresheaf_localPreimage (R := R) V I s (hKV k.2)
+    freeUnderlyingPresheaf_localPreimage (R := R) V I s (hKV k.property)
   have hcover : K ⊆ ⋃ k : K, (W k : Set X) := fun x hx ↦
     Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hW ⟨x, hx⟩⟩
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun k => (W k : Set X))

@@ -125,6 +125,9 @@ cohomology of such a scheme is computed, as elsewhere in this chapter.
 * [Stacks Project, Tag 0A3N](https://stacks.math.columbia.edu/tag/0A3N)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

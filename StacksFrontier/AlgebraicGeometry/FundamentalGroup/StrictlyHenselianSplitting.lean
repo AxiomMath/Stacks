@@ -228,7 +228,7 @@ theorem exists_factor_sigma_of_connectedSpace
     rcases h : (sigmaMk g).symm (f z) with ⟨j, w⟩
     have hj : j = i := by
       have hqz : q z = j := by simp [q, h]
-      exact hqz.symm.trans (PreconnectedSpace.constant inferInstance hq)
+      exact hqz.symm.trans (hq.isConst_of_preconnectedSpace z x)
     have hzw : (sigmaMk g) ⟨j, w⟩ = f z := by
       simpa [h] using (sigmaMk g).apply_symm_apply (f z)
     subst j

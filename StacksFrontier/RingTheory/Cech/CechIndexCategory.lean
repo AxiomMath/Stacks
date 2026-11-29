@@ -324,7 +324,7 @@ theorem exists_pairOver_approx_eq (r : PairApprox A I) :
   obtain ⟨m, g, hg⟩ := r.exists_fin_span
   have hmem : ∀ j, ((g j : r.sub) : A) ∈ Set.range (Pair.eval x) := fun j => by
     rw [Pair.range_eval, hx]
-    exact (g j).2
+    exact (g j).property
   choose y hy using hmem
   have hrange : Set.range (Pair.ofEvalHom x) = (r.sub : Set A) := by
     rw [Pair.range_ofEvalHom, Pair.range_eval, hx]
@@ -457,7 +457,7 @@ theorem toSub_bijective : Function.Bijective p.toSub := by
   refine ⟨fun a b hab => p.inj (congrArg (fun z : r.sub => (z : A)) hab), fun z => ?_⟩
   obtain ⟨a, ha⟩ : (z : A) ∈ Set.range p.obj.hom := by
     rw [← coe_approx_sub, p.approx_eq]
-    exact z.2
+    exact z.property
   exact ⟨a, Subtype.ext ha⟩
 
 /-- The isomorphism between the ring of a presentation and the approximating subalgebra. -/

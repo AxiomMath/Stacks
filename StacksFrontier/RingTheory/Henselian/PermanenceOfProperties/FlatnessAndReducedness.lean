@@ -439,7 +439,7 @@ private theorem formallyEtale_of_ind_etale (R S : Type u) [CommRing R] [CommRing
     intro B _ _ I hI g
     have hnil : IsNilpotent I := ⟨2, by rw [hI]; rfl⟩
     have hfe (i : J) : Algebra.FormallyEtale R (pres.diag.obj i) :=
-      (Algebra.formallyEtale_iff_etale R _ (het i).2).2 (het i)
+      (Algebra.formallyEtale_iff_etale R _ (het i).finitePresentation).2 (het i)
     have hfs (i : J) : Algebra.FormallySmooth R (pres.diag.obj i) :=
       let _ := hfe i
       inferInstance
@@ -609,7 +609,7 @@ private lemma isLocalHom_of_isHenselization
     IsLocalHom (algebraMap R S) := by
   obtain ⟨e, he⟩ :=
     IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := S)
-  apply ((IsLocalRing.local_hom_TFAE (algebraMap R S)).out 4 1).mp
+  apply ((IsLocalRing.local_hom_tfae (algebraMap R S)).out 4 1).mp
   intro r hr
   apply (IsLocalRing.residue_eq_zero_iff _).mp
   have h := he r

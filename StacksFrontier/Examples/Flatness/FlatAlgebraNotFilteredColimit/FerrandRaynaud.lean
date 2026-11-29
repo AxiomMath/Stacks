@@ -145,10 +145,8 @@ private lemma exists_derivation_laurentSeries_rat :
       ∃ x : LaurentSeries (ULift.{u} ℚ), D x = 1 := by
   apply exists_nonzero_derivation_of_transcendental
   intro h
-  have : Countable (AddMonoidAlgebra (ULift.{u} ℚ) ℕ) :=
-    Function.Injective.countable AddMonoidAlgebra.coeff_injective
   have : Countable (Polynomial (ULift.{u} ℚ)) :=
-    Function.Injective.countable Polynomial.toFinsupp_injective
+    Function.Injective.countable AddMonoidAlgebra.coeff_injective
   have : Countable (RatFunc (ULift.{u} ℚ)) := Function.Surjective.countable
     (f := fun pq : Polynomial (ULift.{u} ℚ) × Polynomial (ULift.{u} ℚ) => RatFunc.mk pq.1 pq.2) (by
       intro z
@@ -235,9 +233,9 @@ private lemma exists_derivation_powerSeries_rat :
     dsimp [s]
     rwa [map_sub, hDC, sub_zero]
   refine ⟨(q⁻¹ * (q ^ n)⁻¹) • D, ?_, s, ?_, ?_⟩
-  · simp only [Derivation.smul_apply, hDX, smul_zero]
+  · simp only [smul_apply, hDX, smul_zero]
   · simp [s]
-  · simp only [Derivation.smul_apply, hDs, smul_eq_mul]
+  · simp only [smul_apply, hDs, smul_eq_mul]
     change (q⁻¹ * (q ^ n)⁻¹) * q ^ n = q⁻¹
     rw [mul_assoc, inv_mul_cancel₀ (pow_ne_zero n hq), mul_one]
 

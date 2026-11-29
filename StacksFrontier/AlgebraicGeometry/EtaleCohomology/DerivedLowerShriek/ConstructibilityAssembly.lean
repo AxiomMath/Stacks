@@ -47,6 +47,10 @@ named argument; they are unregistered intermediates, discharged in
 * [Stacks Project, Tag 0G2A](https://stacks.math.columbia.edu/tag/0G2A)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

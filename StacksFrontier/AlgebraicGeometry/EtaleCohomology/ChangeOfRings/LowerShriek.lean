@@ -50,6 +50,10 @@ topoi (`quasiIso_mapHomotopyCategory_pushforward_of_isKInjective` in
 `Stacks.EtaleCohomology.etaleModulesEquivalence`.
 -/
 
+attribute [local instance]
+  Stacks.EtaleCohomology.ChangeOfRings.additive_coefficientChangeHom_pushforwardTopos
+attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -92,9 +96,13 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 
 /-- The direct image of sheaves of `Λ̲`-modules along the morphism of constant ringed topoi is
 additive. -/
-instance {X Y : Scheme.{u}} (f : X ⟶ Y) (Λ : Type r) [CommRing Λ] :
+theorem additive_etaleRingedSiteHom_toRingedToposSiteHom
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (Λ : Type r) [CommRing Λ] :
     (etaleRingedSiteHom.{u, r} Λ f).toRingedToposSiteHom.pushforwardTopos.Additive :=
   RingedToposSiteHom.pushforwardTopos_additive _
+
+attribute [local instance]
+  Stacks.EtaleCohomology.ChangeOfRings.additive_etaleRingedSiteHom_toRingedToposSiteHom
 
 /-- Restriction of scalars along the change of coefficient rings, after the identification of
 sheaves of `Λ₂`-modules with sheaves of `Λ̲₂`-modules, is restriction of scalars followed by the

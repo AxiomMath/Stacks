@@ -328,8 +328,8 @@ public theorem isSchemeTheoreticallyDense_preimage {X S : Scheme.{u}} (f : X ⟶
   apply (isSchemeTheoreticallyDominant_iff J.ι).2
   apply ker_eq_bot_of_app_injective_affine J.ι
   intro A
-  let A' : V.toScheme.Opens := A.1
-  have : IsAffine A'.toScheme := A.2
+  let A' : V.toScheme.Opens := A.val
+  have : IsAffine A'.toScheme := A.property
   have hEq : A'.ι ⁻¹ᵁ J = (A'.ι ≫ V.ι ≫ f) ⁻¹ᵁ W := by
     simp [J]
   rw [app_injective_iff_appTop_inter J A', hEq]

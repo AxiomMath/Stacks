@@ -309,7 +309,7 @@ theorem exists_glued_contraction_of_transitions
       (∀ i, IsPullback (r i) (gY i) q (schemeSpaceMap (φ i))) ∧ cQ ≫ q = fX ∧
         ∀ i, pX i ≫ cQ = c i ≫ r i := by
   obtain ⟨Q₀, q₀, r₀, hQ, hpb, hmove⟩ := Descent.exists_glued_of_transitions hcov hΨ
-    (fun i => (Y i).2) hft
+    (fun i => (Y i).property) hft
     (transitionMove_self_of_isIso_structureSharp hpX hc hΨ hψc hsep hdom₀)
     (fun i j k _ a b d hab hac =>
       transitionMove_transitionMove_of_isIso_structureSharp hpX hc hΨ hψc hsep hdom i j k a b d

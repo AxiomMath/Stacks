@@ -843,7 +843,7 @@ private theorem basedIso_changeOfFieldFunctor_baseTarget
         c.map s.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x)))).left =
       (q.map (Et.restriction (M.obj a))).left ≫
         (q.map (eqToHom (show (Ct.objects (M.obj a).fst).point =
-              (c.obj s.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x))).1 from
+              (c.obj s.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x))).val from
             Gκs.object_point a.fst) ≫
           c.map s.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x)))).left := by
     rw [← Over.comp_left, ← q.map_comp]

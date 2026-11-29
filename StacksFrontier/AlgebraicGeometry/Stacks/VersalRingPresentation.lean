@@ -196,7 +196,7 @@ theorem exists_versalCogroupoid [IsNoetherianRing Λ] [Module.Finite Λ k] {F : 
     GroupoidInFunctors.exists_representablePresentation_completion_of_isos G ξ.base B
       (versalGroupoidObjectsIso p hp ξ) eR
   let K := GroupoidInFunctors.restrict P.groupoidInFunctors artinianToComplete
-  let eG : G ≅ K := (GroupoidInFunctors.completionRestrictIso G).1.symm ≪≫
+  let eG : G ≅ K := (GroupoidInFunctors.completionRestrictIso G).val.symm ≪≫
     GroupoidInFunctors.restrictIso eC artinianToComplete
   let uA : K.objects ≅ restrictedCoyoneda P.objects := Functor.isoWhiskerLeft artinianToComplete
     ((CategoryTheory.uliftCoyonedaIsoCoyoneda.{w}).app (op P.objects))

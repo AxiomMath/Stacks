@@ -175,12 +175,12 @@ variable [(curvesProjectionOver B hZ).IsFibered]
 variable (κ) in
 /-- The chosen base change of the `n`-th member of the tower to `Q ×_V Wₙ`. -/
 abbrev lev (n : ℕ) : CurveFamily B hZ :=
-  (pullbackFiber (curvesProjectionOver B hZ) ⟨y n, rfl⟩ (pullback.snd e (κ n))).1
+  (pullbackFiber (curvesProjectionOver B hZ) ⟨y n, rfl⟩ (pullback.snd e (κ n))).val
 
 variable (κ) in
 /-- The base of the `n`-th level of the base change is `Q ×_V Wₙ`. -/
 theorem lev_base (n : ℕ) : (lev κ e n).base = pullback e (κ n) :=
-  (pullbackFiber (curvesProjectionOver B hZ) ⟨y n, rfl⟩ (pullback.snd e (κ n))).2
+  (pullbackFiber (curvesProjectionOver B hZ) ⟨y n, rfl⟩ (pullback.snd e (κ n))).property
 
 variable (κ) in
 /-- The chosen cartesian morphism from the base change to the `n`-th member. -/
@@ -590,10 +590,10 @@ theorem limitRingHom_bijective (he : Etale ((𝒯).map e)) (hQ : IsAffine ((𝒯
       (fun n => (levT hW t ht e n).baseMap) hpb (levT_baseMap_levA hW t ht e) (fun n => by simp)
       s hs
   refine ⟨fun g g' h => ?_, fun s => ?_⟩
-  · obtain ⟨g₀, -, hu⟩ := key (limitRingHom hW t ht e g).1 (limitRingHom hW t ht e g).2
+  · obtain ⟨g₀, -, hu⟩ := key (limitRingHom hW t ht e g).val (limitRingHom hW t ht e g).property
     refine (hu g fun n => rfl).trans (hu g' fun n => ?_).symm
     exact (congrFun (congrArg Subtype.val h) n).symm
-  · obtain ⟨g₀, hg₀, -⟩ := key s.1 s.2
+  · obtain ⟨g₀, hg₀, -⟩ := key s.val s.property
     exact ⟨g₀, Subtype.ext (funext hg₀)⟩
 
 include ht in
@@ -632,7 +632,7 @@ theorem exists_limit_chart (he : Etale ((𝒯).map e)) (hQ : IsAffine ((𝒯).ob
   have := hpropY
   have := hflatY
   have := hlfpY
-  have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact gY Q.left.2
+  have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact gY Q.left.property
   let T : BigFppfOver B integerBase hZ := CurveFamily.ofScheme Y hY
   let gS : T ⟶ Q := CurveFamily.homOfScheme gY
   have hsq' : ∀ n, IsPullback (jE n) ((𝒯).map (CurveFamily.totalSiteToBase (hrep n)))

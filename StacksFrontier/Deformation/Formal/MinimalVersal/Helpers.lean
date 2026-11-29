@@ -320,9 +320,9 @@ theorem identityDescent_isMinimal
     (hp : IsCofiberedInGroupoids p) (x : F)
     (hmax : maximalIdeal (p.obj x) = ⊥) : IsMinimalObject (identityDescent (p := p) x) := by
   intro Y f
-  have hfac : f.hom.left = Y.1.hom := by simpa [identityDescent] using Over.w f.hom
+  have hfac : f.hom.left = Y.obj.hom := by simpa [identityDescent] using Over.w f.hom
   have : IsIso (p.map f.hom.left) := ArtinianLocalAlgCat.isIso_of_bijective_hom _
-    (artinianHom_bijective_of_injective_field_target (p.map f.hom.left) hmax (hfac ▸ Y.2))
+    (artinianHom_bijective_of_injective_field_target (p.map f.hom.left) hmax (hfac ▸ Y.property))
   have : IsIso f.hom.left := isIso_of_isIso_map hp _
   let e : Y ≅ identityDescent (p := p) x := ObjectProperty.isoMk _
     (Over.isoMk (asIso f.hom.left) (by dsimp [identityDescent]; simpa using hfac))

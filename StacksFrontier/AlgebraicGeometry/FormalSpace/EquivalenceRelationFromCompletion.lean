@@ -118,8 +118,6 @@ theorem exists_factorization_diagonal {C : Type*} [Category C] {A P W : C} (j : 
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasLimitsOfShape (Discrete J)` on presheaves over the big fppf site
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance (priority := high)

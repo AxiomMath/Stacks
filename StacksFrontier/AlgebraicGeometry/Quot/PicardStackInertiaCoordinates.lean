@@ -82,7 +82,7 @@ def PicardObject.verticalOfAut (A : PicardObject s) (α : A.lineBundle ≅ A.lin
 
 /-- A vertical endomorphism is the one attached to its automorphism of the invertible module. -/
 theorem PicardObject.Vertical.eq_verticalOfAut {A : PicardObject s} (v : A.Vertical) :
-    v.1 = A.verticalOfAut (verticalEquivAut (modulePushforwardCoherence B S hS) A v) := by
+    v.val = A.verticalOfAut (verticalEquivAut (modulePushforwardCoherence B S hS) A v) := by
   obtain ⟨⟨b, φ, hφ⟩, hb⟩ := v
   change b = 𝟙 A.T at hb
   subst hb
@@ -197,7 +197,7 @@ theorem PicardHom.comp_verticalOfAut_eq_iff {A C : PicardObject s} (m : PicardHo
 inverse multiply to `1`. -/
 theorem baseChangeGlobalFunctions_val_mul {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (T : SchemesOver Y) (a b : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left)))
-    (U : (SmallEtale B S hS (baseChangeSpace f T).1)ᵒᵖ) :
+    (U : (SmallEtale B S hS (baseChangeSpace f T).obj)ᵒᵖ) :
     (baseChangeGlobalFunctions f T (a * b)).val U =
       (baseChangeGlobalFunctions f T a).val U * (baseChangeGlobalFunctions f T b).val U := by
   rw [map_mul]
@@ -205,7 +205,7 @@ theorem baseChangeGlobalFunctions_val_mul {X Y : AlgebraicSpaces B S hS} (f : X 
 
 /-- The global function of `X_T` attached to the regular function `1` on `T` is `1`. -/
 theorem baseChangeGlobalFunctions_val_one {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (T : SchemesOver Y) (U : (SmallEtale B S hS (baseChangeSpace f T).1)ᵒᵖ) :
+    (T : SchemesOver Y) (U : (SmallEtale B S hS (baseChangeSpace f T).obj)ᵒᵖ) :
     (baseChangeGlobalFunctions f T 1).val U = 1 := by
   rw [map_one]
   rfl
@@ -214,7 +214,7 @@ theorem baseChangeGlobalFunctions_val_one {X Y : AlgebraicSpaces B S hS} (f : X 
 on `T`.**  Pullback along the projection `X_T ⟶ T` is a bijection. -/
 theorem bijective_baseChangeGlobalFunctions (h : s.StructureSheafMapIso) (T : s.SchemesOver) :
     Function.Bijective (fun a ↦ (baseChangeGlobalFunctions s.f T a :
-      globalFunctions B S hS (s.baseChange T).1)) := by
+      globalFunctions B S hS (s.baseChange T).obj)) := by
   simp only [baseChangeGlobalFunctions_eq_terminalChartPullback]
   exact bijective_terminalChartPullback B S hS (baseChangeInclusion s.f T)
     (idEtaleChart B S hS T.left)
@@ -227,7 +227,7 @@ theorem PicardSituation.structureUnitsIso_of_structureSheafMapIso (s : PicardSit
     s.StructureUnitsIso := fun h T ↦
   ⟨((Aut.unitsEndEquivAut (structureModule (s.baseChange T))).symm.trans
       (Units.mapEquiv (unitEndRingEquivGlobalFunctions B S hS
-        (s.baseChange T).1 (s.baseChange T).2).toMulEquiv)).trans
+        (s.baseChange T).obj (s.baseChange T).property).toMulEquiv)).trans
     (Units.mapEquiv (RingEquiv.ofBijective (baseChangeGlobalFunctions s.f T)
       (bijective_baseChangeGlobalFunctions h T)).toMulEquiv).symm⟩
 

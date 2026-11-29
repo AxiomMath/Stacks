@@ -127,7 +127,7 @@ public def zariskiStalkCocone :
     fun {_ _} i => zariskiNeighborhoodMap B S hS s x rfl i
   let eStage (V : TopologicalSpace.OpenNhds x) :
       D.obj (Opposite.op V) ≅ F.obj (Opposite.op (stage V)) :=
-    (Q.mapIso (Scheme.Opens.topIso (X := S) V.1)).symm
+    (Q.mapIso (Scheme.Opens.topIso (X := S) V.val)).symm
   exact {
     pt := etaleLocalRing B S hS s
     ι := {
@@ -143,8 +143,8 @@ public def zariskiStalkCocone :
         have hnat : D.map f ≫ (eStage (unop W)).hom =
             (eStage (unop V)).hom ≫ F.map (Opposite.op (stageMap i)) := by
           change Q.map (S.presheaf.map (homOfLE hle).op) ≫
-              Q.map ((Scheme.Opens.topIso (X := S) (unop W).1).inv) =
-            Q.map ((Scheme.Opens.topIso (X := S) (unop V).1).inv) ≫
+              Q.map ((Scheme.Opens.topIso (X := S) (unop W).val).inv) =
+            Q.map ((Scheme.Opens.topIso (X := S) (unop V).val).inv) ≫
               F.map (Opposite.op (stageMap i))
           rw [hFmap]
           exact congrArg Q.map (opens_topIso_homOfLE S hle)
@@ -169,21 +169,21 @@ public def geometricEvaluationCocone :
   pt := RingCat.of s.residueField
   ι :=
     { app := fun U => RingCat.ofHom
-        (((U.unop.2.1).appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom)
+        (((U.unop.val.val).appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom)
       naturality := by
         intro U V f
         dsimp [SmallEtale.structureSheaf, Stacks.Sites.structurePresheaf,
           Functor.Elements.π]
         apply RingCat.hom_ext
         ext a
-        let g : (SmallEtale.toScheme B S hS).obj V.unop.1 ⟶
-            (SmallEtale.toScheme B S hS).obj U.unop.1 :=
-          Over.Hom.left ((Over.post B.inclusion).map f.unop.1.hom)
+        let g : (SmallEtale.toScheme B S hS).obj V.unop.obj ⟶
+            (SmallEtale.toScheme B S hS).obj U.unop.obj :=
+          Over.Hom.left ((Over.post B.inclusion).map f.unop.hom.hom)
         change (Scheme.ΓSpecIso (.of s.residueField)).hom.hom
-            ((g.appTop ≫ (V.unop.2.1).appTop) a) =
-          (Scheme.ΓSpecIso (.of s.residueField)).hom.hom ((U.unop.2.1).appTop a)
-        have hp : V.unop.2.1 ≫ g = U.unop.2.1 := by
-          simpa [geometricPointFiber, g] using congrArg Subtype.val f.unop.2
+            ((g.appTop ≫ (V.unop.val.val).appTop) a) =
+          (Scheme.ΓSpecIso (.of s.residueField)).hom.hom ((U.unop.val.val).appTop a)
+        have hp : V.unop.val.val ≫ g = U.unop.val.val := by
+          simpa [geometricPointFiber, g] using congrArg Subtype.val f.unop.map_val
         rw [← Scheme.Hom.comp_appTop, hp] }
 
 /-- An étale neighbourhood which is isomorphic over `S` to an ordinary open neighbourhood of the
@@ -192,18 +192,18 @@ transported section. -/
 private theorem structureSheafStalkFromLocalRing_eq_of_opensIso (U : S.Opens)
     (hx : s.hom (closedPoint s.residueField) ∈ U)
     (N : (geometricPointFiber B S hS s).Elements)
-    (g : (SmallEtale.toScheme B S hS).obj N.1 ⟶ Scheme.Opens.toScheme (X := S) U)
-    (hg : g ≫ Scheme.Opens.ι (X := S) U = B.inclusion.map N.1.obj.hom) (a : Γ(S, U)) :
+    (g : (SmallEtale.toScheme B S hS).obj N.obj ⟶ Scheme.Opens.toScheme (X := S) U)
+    (hg : g ≫ Scheme.Opens.ι (X := S) U = B.inclusion.map N.obj.obj.hom) (a : Γ(S, U)) :
     structureSheafStalkFromLocalRing B S hS s
         (S.presheaf.germ U (s.hom (closedPoint s.residueField)) hx a) =
       (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
         (SmallEtale.structureSheaf B S hS).obj) (op N)).hom
           (g.appTop ((Scheme.Opens.topIso (X := S) U).inv a)) := by
   let Z := zariskiNeighborhood B S hS s (s.hom (closedPoint s.residueField)) rfl ⟨U, hx⟩
-  have hp : N.2.1 ≫ g = Z.2.1 := by
+  have hp : N.val.val ≫ g = Z.val.val := by
     apply (cancel_mono (Scheme.Opens.ι (X := S) U)).1
     rw [Category.assoc, hg]
-    exact N.2.2.trans (IsOpenImmersion.lift_fac _ _ _).symm
+    exact N.val.property.trans (IsOpenImmersion.lift_fac _ _ _).symm
   rw [structureSheafStalkFromLocalRing_open_germ]
   exact (colimit_ι_neighborhoodHom B S hS s N Z g hg hp
     ((Scheme.Opens.topIso (X := S) U).inv a)).symm
@@ -278,7 +278,7 @@ private theorem structureSheafStalkFromLocalRing_germ_eq_augmentedNeighborhood (
   let N := augmentedNeighborhood B S hS s Γ(S, U) hU.fromSpec hj
     (CostructuredArrow.mk (Y := ⟨CommAlgCat.of Γ(S, U) Γ(S, U), inferInstance⟩)
       (CommAlgCat.ofHom (Algebra.ofId Γ(S, U) s.residueField)))
-  have hf : hU.isoSpec.inv ≫ U.ι = B.inclusion.map N.1.obj.hom := by
+  have hf : hU.isoSpec.inv ≫ U.ι = B.inclusion.map N.obj.obj.hom := by
     change hU.isoSpec.inv ≫ U.ι =
       Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) Γ(S, U))) ≫ hU.fromSpec
     rw [show CommRingCat.ofHom (algebraMap Γ(S, U) Γ(S, U)) = 𝟙 (CommRingCat.of Γ(S, U)) from rfl,

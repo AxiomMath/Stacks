@@ -42,6 +42,10 @@ sheaves with coefficients in `AddCommGrpCat.{max (u + 1) r}`.
 * [Stacks Project, Tag 095U](https://stacks.math.columbia.edu/tag/095U)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

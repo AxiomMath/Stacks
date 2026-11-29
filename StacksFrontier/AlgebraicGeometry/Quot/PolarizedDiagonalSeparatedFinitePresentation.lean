@@ -83,7 +83,7 @@ objects (Stacks 0CMY), which is the condition of Stacks 04XB. -/
 theorem isLocallyOfFinitePresentation_diagonal_polarizedAlgebraicStack
     (h : Stack.IsAlgebraicStack.{u, w} B S hS (polarizedStackUnconditional B hS hT).val)
     (U : BigFppfOver B S hS)
-    (y : BigFppfOver B U.left.1 U.left.2 ⥤
+    (y : BigFppfOver B U.left.obj U.left.property ⥤
       (Stack.AlgebraicStacks.twoFibreProduct B S hS
         (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))
         (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))).val.val.obj)
@@ -91,8 +91,8 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedAlgebraicStack
         (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))
         (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))).val.val.p =
       Over.map U.hom)
-    (F : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B U.left.1 U.left.2 F)
+    (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+    (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map U.hom) (polarizedAlgebraicStackOf B hS hT h).val.val.p
         (Stack.AlgebraicStacks.twoFibreProduct B S hS
@@ -103,7 +103,8 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedAlgebraicStack
       (presheafOfCategories (F ⋙ typeToCat)).p)) :
     Space.IsLocallyOfFinitePresentation B S hS
       (algebraicSpaceMap B S hS U
-        ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩)).hom := by
+        ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
+            ⟨F, hF⟩)).hom := by
   let f := Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h)
   have hΔ := Stack.AlgebraicStacks.isLocallyOfFinitePresentation_relativeDiagonal B S hS
     f (Stack.AlgebraicStacks.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS

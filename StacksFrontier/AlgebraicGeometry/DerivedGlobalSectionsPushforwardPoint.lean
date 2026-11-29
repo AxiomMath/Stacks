@@ -156,7 +156,7 @@ omit [Nonempty (Spec (.of A))] in
 /-- The whole space of `Spec A` has at most one point when `Spec A` does. -/
 public theorem subsingleton_top_opens_spec :
     Subsingleton ↥(⊤ : Opens ↑(Spec (.of A))) :=
-  ⟨fun a b => Subtype.ext (Subsingleton.elim a.1 b.1)⟩
+  ⟨fun a b => Subtype.ext (Subsingleton.elim a.val b.val)⟩
 
 omit [Subsingleton (Spec (.of A))] in
 /-- The whole space of `Spec A` is nonempty when `Spec A` is. -/

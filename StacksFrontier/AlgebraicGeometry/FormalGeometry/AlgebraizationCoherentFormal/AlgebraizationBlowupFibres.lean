@@ -172,8 +172,8 @@ theorem ringKrullDim_le_one_of_adicClosedFibreThrough_blowup (S : Algebraization
     Ideal.fg_of_isNoetherianRing _
   have := AdicCompletion.isAdicComplete_self _ hfg
   have hjac : Ideal.span {a} ≤ Ideal.jacobson ⊥ := by
-    rw [← ha]
-    exact IsAdicComplete.le_jacobson_bot _
+    rw [← ha, Ideal.jacobson_bot]
+    exact IsAdicComplete.le_jacobson _
   have hmem : ∀ P : Ideal (completedLocalRing (blowupIdealU S) y'), P.IsPrime → p'.asIdeal ≤ P →
       a ∈ P → P = completedMaximalIdeal (blowupIdealU S) y' := by
     intro P hP hpP haP

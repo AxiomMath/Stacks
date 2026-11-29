@@ -71,7 +71,7 @@ theorem mem_tailAnnihilator {r : ℕ} {fam : Fin r → S} {k : ℕ} {m : M} :
 
 /-- Transport a homogeneous element along an equality of degrees. -/
 def ofDegreeEqMem {p q : ℤ} (h : p = q) (m : 𝒨 p) : 𝒨 q :=
-  ⟨(m : M), by subst h; exact m.2⟩
+  ⟨(m : M), by subst h; exact m.property⟩
 
 omit [AddCommGroup M] [AddSubgroupClass τ M] [Decomposition 𝒨] in
 /-- Transport along an equality of degrees does not change the underlying element. -/
@@ -106,7 +106,7 @@ theorem exists_forall_injective_degreeNToGlobalSections [IsNoetherianRing S] [Mo
   intro m hm
   refine Subtype.ext ?_
   rw [ZeroMemClass.coe_zero]
-  refine (Submodule.mem_bot S).mp (hd₀ n hn (m : M) m.2 fun i => ?_)
+  refine (Submodule.mem_bot S).mp (hd₀ n hn (m : M) m.property fun i => ?_)
   have h := coe_frac_degreeNToGlobalSections 𝒮 𝒨 (hfam i) n m
   rw [hm, coe_fracDeg_zero] at h
   obtain ⟨k, hk⟩ := (mk_eq_zero_iff_exists_pow_smul (f := fam i) (m : M) _).mp h.symm
@@ -133,14 +133,14 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
       by_cases hk : k < r
       swap
       · refine ⟨n₁, fun n hn s hs => hn₁ n hn s fun i hi => ?_⟩
-        have := i.2
+        have := i.isLt
         omega
       set g := fam ⟨k, hk⟩ with hgdef
       have hg : g ∈ 𝒮 1 := hfam ⟨k, hk⟩
       have powSMul_mem : ∀ (l b : ℕ) (n : ℤ) {w : M}, w ∈ 𝒨 ((b : ℤ) + n) →
           (powDegOne 𝒮 hg l : S) • w ∈ 𝒨 ((b : ℤ) + ((l : ℤ) + n)) := by
         intro l b n w hw
-        have h := SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) (powDegOne 𝒮 hg l).2 hw
+        have h := SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) (powDegOne 𝒮 hg l).property hw
         have hd : l +ᵥ ((b : ℤ) + n) = (b : ℤ) + ((l : ℤ) + n) := by
           change (l : ℤ) + ((b : ℤ) + n) = (b : ℤ) + ((l : ℤ) + n)
           ring
@@ -163,13 +163,13 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
             (tailAnnihilator (M := M) fam (k + 1)).map (LinearMap.lsmul S M g) := by
           intro i
           obtain ⟨a, p, hp, hpP, hfr⟩ := exists_mk_coe_frac_smul_eq_zero 𝒮 𝒨 (hfam i) n' u
-            (fun j : {j : Fin r // k + 1 ≤ (j : ℕ)} => fam j.1)
-            (fun j => hfam j.1) (fun j => hu j.1 j.2)
+            (fun j : {j : Fin r // k + 1 ≤ (j : ℕ)} => fam j.val)
+            (fun j => hfam j.val) (fun j => hu j.val j.property)
           have hpmem : p ∈ tailAnnihilator (M := M) fam (k + 1) := fun j hj => hpP ⟨j, hj⟩
           have h1 := coe_frac_homogeneousScalarGlobalSections 𝒮 𝒨 (hfam i) n' 1 ⟨g, hg⟩ u hp hfr
           rw [hq, coe_frac_degreeNToGlobalSections] at h1
           obtain ⟨c, hc⟩ := (LocalizedModule.mk_eq).mp h1
-          obtain ⟨e, he⟩ := c.2
+          obtain ⟨e, he⟩ := c.property
           refine ⟨e + a, ⟨fam i ^ e • p, Submodule.smul_mem _ _ hpmem, ?_⟩⟩
           change g • (fam i ^ e • p) = fam i ^ (e + a) • (q : M)
           simp only [Submonoid.smul_def, pow_zero, one_smul] at hc
@@ -179,7 +179,7 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
           exact (smul_comm (fam i ^ e) g p).symm
         have hqmem : (q : M) ∈
             (tailAnnihilator (M := M) fam (k + 1)).map (LinearMap.lsmul S M g) := by
-          refine hd₂ (((1 : ℕ) : ℤ) + n') ?_ (q : M) q.2 hqN
+          refine hd₂ (((1 : ℕ) : ℤ) + n') ?_ (q : M) q.property hqN
           have := le_max_right n₁ d₂
           omega
         obtain ⟨p, hpP, hpq⟩ := hqmem
@@ -190,9 +190,10 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
           change g • (decompose 𝒨 p n' : M) = (q : M)
           rw [← h]
           change (decompose 𝒨 ((LinearMap.lsmul S M g) p) (((1 : ℕ) : ℤ) + n') : M) = (q : M)
-          rw [hpq, decompose_of_mem_same 𝒨 q.2]
+          rw [hpq, decompose_of_mem_same 𝒨 q.property]
         have hv : homogeneousScalarGlobalSections 𝒮 𝒨 1 n' ⟨g, hg⟩
-            (u - degreeNToGlobalSections 𝒮 𝒨 n' ⟨(decompose 𝒨 p n' : M), (decompose 𝒨 p n').2⟩)
+            (u - degreeNToGlobalSections 𝒮 𝒨 n'
+                ⟨(decompose 𝒨 p n' : M), (decompose 𝒨 p n').property⟩)
               = 0 := by
           rw [homogeneousScalarGlobalSections_sub, hq, degreeNToGlobalSections_homogeneousScalar,
             sub_eq_zero]
@@ -200,7 +201,7 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
         have hvtail : ∀ i : Fin r, k ≤ (i : ℕ) →
             homogeneousScalarGlobalSections 𝒮 𝒨 1 n' ⟨fam i, hfam i⟩
               (u - degreeNToGlobalSections 𝒮 𝒨 n'
-                ⟨(decompose 𝒨 p n' : M), (decompose 𝒨 p n').2⟩) = 0 := by
+                ⟨(decompose 𝒨 p n' : M), (decompose 𝒨 p n').property⟩) = 0 := by
           intro i hi
           rcases Nat.lt_or_ge (i : ℕ) (k + 1) with hik | hik
           · have hieq : i = ⟨k, hk⟩ := Fin.ext (show (i : ℕ) = k by omega)
@@ -211,7 +212,7 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
             exact Eq.trans (congrArg (degreeNToGlobalSections 𝒮 𝒨 (((1 : ℕ) : ℤ) + n'))
               (Subtype.ext (hp'P i hik))) (map_zero _)
         obtain ⟨m, hm⟩ := hn₁ n' (le_trans (le_max_left n₁ d₂) hn') _ hvtail
-        refine ⟨m + ⟨(decompose 𝒨 p n' : M), (decompose 𝒨 p n').2⟩, ?_⟩
+        refine ⟨m + ⟨(decompose 𝒨 p n' : M), (decompose 𝒨 p n').property⟩, ?_⟩
         rw [map_add, ← hm]
         abel
       have descent : ∀ j : ℕ, ∀ n' : ℤ, max n₁ d₂ ≤ n' →
@@ -270,8 +271,8 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
             exact ihj n' hn' u hu m' hm'
       refine ⟨max n₁ d₂, fun n hn s hs => ?_⟩
       obtain ⟨a, p, hp, hpP, hfr⟩ := exists_mk_coe_frac_smul_eq_zero 𝒮 𝒨 hg n s
-        (fun j : {j : Fin r // k + 1 ≤ (j : ℕ)} => fam j.1)
-        (fun j => hfam j.1) (fun j => hs j.1 (by have := j.2; omega))
+        (fun j : {j : Fin r // k + 1 ≤ (j : ℕ)} => fam j.val)
+        (fun j => hfam j.val) (fun j => hs j.val (by have := j.property; omega))
       have hfracgt : (frac 𝒮 𝒨 hg ((a : ℤ) + n)
           (homogeneousScalarGlobalSections 𝒮 𝒨 a n (powDegOne 𝒮 hg a) s -
             degreeNToGlobalSections 𝒮 𝒨 ((a : ℤ) + n) ⟨p, hp⟩) :
@@ -292,7 +293,7 @@ theorem exists_forall_surjective_of_tailAnnihilated [IsNoetherianRing S] [Module
           degreeNToGlobalSections 𝒮 𝒨 (((l + a : ℕ) : ℤ) + n)
             (ofDegreeEqMem 𝒨 hdeg2.symm
               ⟨(powDegOne 𝒮 hg l : S) • p, SetLike.GradedSMul.smul_mem
-                (A := 𝒮) (B := 𝒨) (powDegOne 𝒮 hg l).2 hp⟩) := by
+                (A := 𝒮) (B := 𝒨) (powDegOne 𝒮 hg l).property hp⟩) := by
         refine eq_of_forall_coe_frac_eq 𝒮 𝒨 fam hfam hspan _ _ _ fun i => ?_
         obtain ⟨b, w, hw, hfrw⟩ := exists_mk_coe_frac 𝒮 𝒨 (hfam i) n s
         have hA := coe_frac_homogeneousScalarGlobalSections 𝒮 𝒨 (hfam i) n (l + a)
@@ -342,7 +343,7 @@ theorem exists_bijective_degreeNToGlobalSections_of_finite [IsNoetherianRing ↥
     exists_forall_surjective_of_tailAnnihilated 𝒮 𝒨 hgen1 fam hfam hspan r
   refine ⟨max n₂ n₃, fun n hn => ⟨hn₂ n (le_trans (le_max_left n₂ n₃) hn), fun s => ?_⟩⟩
   obtain ⟨m, hm⟩ := hn₃ n (le_trans (le_max_right n₂ n₃) hn) s fun i hi => by
-    have := i.2
+    have := i.isLt
     omega
   exact ⟨m, hm.symm⟩
 

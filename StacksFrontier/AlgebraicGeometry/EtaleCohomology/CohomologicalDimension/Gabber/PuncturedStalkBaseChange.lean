@@ -171,8 +171,8 @@ theorem isTorsionVanishingBound_puncturedSpectrum_of_ringKrullDim_eq_zero (A : T
     (fun k => k.elim) (fun k => k.elim) (fun k => k.elim) (fun k => k.elim) ?_ n ⊥
     (fun k => k.elim)
   rw [Set.iUnion_of_empty, eq_comm, Set.univ_eq_empty_iff]
-  refine ⟨fun x => x.2 ?_⟩
-  exact PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal (x.1.isPrime.isMaximal'))
+  refine ⟨fun x => x.property ?_⟩
+  exact PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal (x.val.isPrime.isMaximal'))
 
 /-- **The punctured bound at the strict henselization.** Under
 `PuncturedSpectrumVanishingBound n`, if the local ring at the image of `s` is Noetherian and

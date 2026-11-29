@@ -49,7 +49,6 @@ namespace Stacks.LocalCohomology.UniformityIII
 attribute [local instance] modulesMonoidal modulesMonoidal' modulesEnoughInjectives
 attribute [local instance] sheafSectionsPreservesFiniteLimits secFPreservesFiniteLimits
 attribute [local instance] HasDerivedCategory.standard
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {A : Type u} [CommRing A] (I : Ideal A)
 
@@ -69,28 +68,28 @@ theorem comp_twistDown_eq_zero_of_smul_eq_zero {c : ℕ} (q q' : ℤ) (hq : (c :
   let : Linear A (_root_.SheafOfModules.{u} (blowupScheme I).ringCatSheaf) :=
     Stacks.Blowup.blowUpModulesLinear I
   have hloc : ∀ (r : I) (W : (blowupScheme I).Opens),
-      W ≤ Proj.basicOpen (Stacks.Blowup.reesGrading I) (Stacks.Blowup.reesDegOne I r.2) →
+      W ≤ Proj.basicOpen (Stacks.Blowup.reesGrading I) (Stacks.Blowup.reesDegOne I r.property) →
       (ρ ≫ (twistedPullbackTwistDown I q q' hle).app N).val.app (op W) = 0 := by
     intro r W hW
     have hstep :
         (twistedPullbackTwistDown I q q' hle).app N ≫
             (twistedPullbackTwistScalar I c q' q hq
-                ⟨(Stacks.Blowup.reesDegOne I r.2 : reesAlgebra I) ^ c,
-                  Stacks.Blowup.reesDegOnePow_mem_reesGrading I r.2 c⟩).app N =
+                ⟨(Stacks.Blowup.reesDegOne I r.property : reesAlgebra I) ^ c,
+                  Stacks.Blowup.reesDegOnePow_mem_reesGrading I r.property c⟩).app N =
           ((r : A) ^ c) • 𝟙 ((twistedPullbackFunctor I q).obj N) :=
       (NatTrans.comp_app _ _ _).symm.trans
         ((NatTrans.congr_app
               (Stacks.Blowup.twistDownFactorMap_comp_twistScalarFactorMap_reesDegOnePow
-                I c q q' hq hle r.2)
+                I c q q' hq hle r.property)
               N).trans
           (twistScalarFactorMap_reesConst_app_eq_smul_id I q ((r : A) ^ c) N))
     refine val_app_eq_zero_of_comp_eq_zero _ _ _
-      (bijective_twistedPullbackTwistScalar_app I c q' q hq r.2 N hW).1 ?_
+      (bijective_twistedPullbackTwistScalar_app I c q' q hq r.property N hW).1 ?_
     rw [Category.assoc, hstep, Linear.comp_smul, Category.comp_id]
-    exact hzero r r.2
+    exact hzero r r.property
   refine _root_.SheafOfModules.hom_ext (TopCat.Sheaf.eq_hom_of_restrict
     (U := fun r : I => Proj.basicOpen (Stacks.Blowup.reesGrading I)
-      (Stacks.Blowup.reesDegOne I r.2))
+      (Stacks.Blowup.reesDegOne I r.property))
     (Stacks.Blowup.iSup_basicOpen_reesDegOne_eq_top I)
     ((twistedPullbackFunctor I q').obj N).isSheaf (fun _ _ _ => 0) (fun r V hV => ?_)
     (fun _ _ _ => rfl))
@@ -143,9 +142,9 @@ private theorem blowupHmodMap_map_comp_apply (i : ℕ) (q : ℤ) {X Y Z : Module
 section Lift
 
 variable {n c : ℕ} {M : ANCModule I n c} (P : TwoStepPresentation M)
-  {r : ℕ} (D : M.1 →ₗ[A ⧸ I ^ n] (Fin r → A ⧸ I ^ n))
+  {r : ℕ} (D : M.val →ₗ[A ⧸ I ^ n] (Fin r → A ⧸ I ^ n))
   (hD : ∀ a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c),
-    ∃ h : (Fin r → A ⧸ I ^ n) →ₗ[A ⧸ I ^ n] M.1, ∀ z, h (D z) = a • z)
+    ∃ h : (Fin r → A ⧸ I ^ n) →ₗ[A ⧸ I ^ n] M.val, ∀ z, h (D z) = a • z)
 
 /-- A map between standard free `A ⧸ Iⁿ`-modules, as a morphism of `A`-modules. -/
 abbrev resLin {r s : ℕ} (g : (Fin r → A ⧸ I ^ n) →ₗ[A ⧸ I ^ n] (Fin s → A ⧸ I ^ n)) :
@@ -262,7 +261,7 @@ def smulVecHom {r : ℕ} (v : Fin r → A ⧸ I ^ n) :
 the canonical map `(I^q/I^{q+n}) ⊗_A L → H⁰(X, 𝒪_X(q) ⊗ p^*L~)` is the image of a section of
 `𝒪_X(q) ⊗ p^*(R^{⊕r₀})~` under the surjection `R^{⊕r₀} → L`. -/
 theorem exists_presL_g_eq_twistedPullbackSecM (q₀ : ℕ) (h : IsBaseThreshold I q₀) (hcn : c ≤ n)
-    (q : ℕ) (t : powTensor I n q PN.imageANC.1) :
+    (q : ℕ) (t : powTensor I n q PN.imageANC.val) :
     ∃ x : blowupHmodTwistedPullback I (ModuleCat.of A (Fin PN.r₀ → A ⧸ I ^ n)) 0 (q : ℤ),
       blowupHmodMap I 0 ((twistedPullbackFunctor I (q : ℤ)).map PN.presL.resShortComplex.g) x =
         twistedPullbackSecM I q₀ h n c hcn PN.imageANC q t := by
@@ -274,7 +273,7 @@ theorem exists_presL_g_eq_twistedPullbackSecM (q₀ : ℕ) (h : IsBaseThreshold 
         ((blowupSituationOf I q₀ h).cdiv n q a)), ?_⟩
     rw [twistedPullbackSecM_tmul]
     have hcomp : smulVecHom I v ≫ PN.presL.resShortComplex.g =
-        resSmulHom I n PN.imageANC.1 l := by
+        resSmulHom I n PN.imageANC.val l := by
       refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
       change PN.transD.rangeRestrict (x • v) = x • (l : PN.imageL)
       rw [map_smul, hv]
@@ -529,13 +528,13 @@ the vanishing of a global obstruction, carried out for every `d`: the local step
 theorem exists_extension_of_split {d : ℕ}
     (hfib : ∀ s, topologicalKrullDim ((Stacks.Blowup.toSpec I).fiber s) ≤ (d : WithBot ℕ∞))
     (q₀ : ℕ) (h : IsBaseThreshold I q₀) (hcn : c ≤ n) {M : ANCModule I n c} {r : ℕ}
-    (D : M.1 →ₗ[A ⧸ I ^ n] (Fin r → A ⧸ I ^ n))
+    (D : M.val →ₗ[A ⧸ I ^ n] (Fin r → A ⧸ I ^ n))
     (hD : ∀ a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c),
-      ∃ h : (Fin r → A ⧸ I ^ n) →ₗ[A ⧸ I ^ n] M.1, ∀ z, h (D z) = a • z)
-    (φ : resModule I n M.1 →ₗ[A] powQuot I n n) {f : ℕ} (hf : f + (d + 1) * c = n)
+      ∃ h : (Fin r → A ⧸ I ^ n) →ₗ[A ⧸ I ^ n] M.val, ∀ z, h (D z) = a • z)
+    (φ : resModule I n M.val →ₗ[A] powQuot I n n) {f : ℕ} (hf : f + (d + 1) * c = n)
     (hq : q₀ ≤ f) :
     ∃ Λ : (Fin r → A ⧸ I ^ n) →ₗ[A] powQuot I f n,
-      ∀ z : M.1, Λ (D z) = powQuotLe I (Nat.le.intro hf) (φ z) := by
+      ∀ z : M.val, Λ (D z) = powQuotLe I (Nat.le.intro hf) (φ z) := by
   classical
   obtain ⟨P⟩ := nonempty_twoStepPresentation M
   set PN := P.cokernelPres D hD

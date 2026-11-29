@@ -117,7 +117,7 @@ public theorem bijective_differential_ofAlgEquiv [IsNoetherianRing A]
     intro x hx
     obtain ⟨g', rfl⟩ := Algebra.Extension.Cotangent.mk_surjective x
     have h0 : (completedNaiveCotangentComplex X Q).differential
-        (Algebra.Extension.Cotangent.mk ⟨g'.1, (hmem _).mp g'.2⟩) =
+        (Algebra.Extension.Cotangent.mk ⟨g'.val, (hmem _).mp g'.property⟩) =
         (completedNaiveCotangentComplex X Q).differential 0 := by
       rw [(completedNaiveCotangentComplex X Q).differential_mk, map_zero]
       funext i
@@ -126,17 +126,17 @@ public theorem bijective_differential_ofAlgEquiv [IsNoetherianRing A]
       exact (map_eq_zero_iff e e.injective).mp hi
     have hz := hQ.1 h0
     rw [Algebra.Extension.Cotangent.mk_eq_zero_iff] at hz ⊢
-    exact (congrArg (fun J => g'.1 ∈ J ^ 2) hker).mpr hz
+    exact (congrArg (fun J => g'.val ∈ J ^ 2) hker).mpr hz
   · obtain ⟨x₀, hx₀⟩ := hQ.2 (fun i => e.symm (v i))
     obtain ⟨g₀, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective x₀
-    refine ⟨Algebra.Extension.Cotangent.mk ⟨g₀.1, (hmem _).mpr g₀.2⟩, ?_⟩
+    refine ⟨Algebra.Extension.Cotangent.mk ⟨g₀.val, (hmem _).mpr g₀.property⟩, ?_⟩
     rw [(completedNaiveCotangentComplex Y (Q.ofAlgEquiv e)).differential_mk]
     funext i
     have hi := congrFun hx₀ i
     rw [(completedNaiveCotangentComplex X Q).differential_mk] at hi
-    have hi' : Q.toAlgHom ((completedNaiveCotangentComplex X Q).partialDeriv i g₀.1) =
+    have hi' : Q.toAlgHom ((completedNaiveCotangentComplex X Q).partialDeriv i g₀.val) =
         e.symm (v i) := hi
-    change e (Q.toAlgHom ((completedNaiveCotangentComplex X Q).partialDeriv i g₀.1)) = v i
+    change e (Q.toAlgHom ((completedNaiveCotangentComplex X Q).partialDeriv i g₀.val)) = v i
     rw [hi', e.apply_symm_apply]
 
 end Transport

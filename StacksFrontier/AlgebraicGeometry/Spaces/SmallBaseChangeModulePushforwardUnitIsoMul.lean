@@ -34,6 +34,9 @@ a ring homomorphism.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry MonoidalCategory
@@ -195,11 +198,11 @@ private theorem prodMap_comp_iso_inv_comp_map_comp_map {C₁ : Type u₁} [Categ
 
 end Iso
 
-section RingedTopos
+section RingedSite
 
 universe v u w v' u' w'
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -313,7 +316,7 @@ private theorem pullbackModules_map_comp_eq_pullbackTensorIso_comp_of_tensorHomP
       ((tensorHomPairing_homEquiv_pullbackModules_map_comp f F F' μ β).trans
         (h.trans (tensorHomPairing_homEquiv_pullbackTensorIso_comp f F F' β μ').symm)))
 
-end RingedTopos
+end RingedSite
 
 end Stacks.SheafOfModules
 
@@ -391,7 +394,7 @@ section Combined
 
 universe v₃ u₃ v₄ u₄ w₃
 
-variable {X : RingedTopos.{v₃, u₃, w₃}} {Y : RingedTopos.{v₄, u₄, w₃}}
+variable {X : RingedSite.{u₃, v₃, w₃}} {Y : RingedSite.{u₄, v₄, w₃}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₃} RingCat.{w₃})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₃} RingCat.{w₃})]
   [X.J.HasSheafCompose (forget RingCat.{w₃})] [Y.J.HasSheafCompose (forget RingCat.{w₃})]
@@ -458,7 +461,7 @@ variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The cartesian index of the base-changed chart diagram is the base-changed chart. -/
 private theorem indexOfChartDiagram_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.1) :
+    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
     indexOfChartDiagram B S hS f (smallBaseChangeDiagram f hf V) =
       smallBaseChangeIndex B S hS f hf V := by
   unfold indexOfChartDiagram smallBaseChangeIndex
@@ -468,8 +471,8 @@ private theorem indexOfChartDiagram_smallBaseChangeDiagram (f : X ⟶ Y)
 comparison `AlgebraicGeometry.Space.modulePushforwardChartIso` with the base-change direct
 image. -/
 private theorem modulePushforwardCounitApp_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (K : Modules.{u, u} B S hS X.1 X.2)
-    (V : SmallEtale B S hS Y.1) (x : ((modulePushforward B S hS f).obj K).val.obj (op V)) :
+    (hf : yoneda.relativelyRepresentable f.hom) (K : Modules.{u, u} B S hS X.obj X.property)
+    (V : SmallEtale B S hS Y.obj) (x : ((modulePushforward B S hS f).obj K).val.obj (op V)) :
     modulePushforwardCounitApp B S hS f K (smallBaseChangeDiagram f hf V) x =
       ((modulePushforwardChartIso B S hS f hf).hom.app K).val.app (op V) x := by
   refine Eq.trans ?_ (modulePushforwardChartIso_hom_app_chartSetProj B S hS f hf K V x).symm
@@ -489,18 +492,19 @@ variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **The pairing of the multiplication of `f_*𝒪_Y` is the product of sections.** -/
 private theorem tensorHomPairing_pushforwardUnitTensorMulHom_hom_app (f : Y ⟶ X)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : (SmallEtale B S hS X.1)ᵒᵖ)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : (SmallEtale B S hS X.obj)ᵒᵖ)
     (a b : (chartBaseChangeStructureModule B S hS f hf).val.obj V) :
     (Stacks.SheafOfModules.tensorHomPairing (O := (smallEtaleRingedTopos B S hS X).O)
         (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS f hf)))).hom.app V
-        (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.1) V)
+        (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) V)
           a b) =
       pushforwardUnitScale (𝟙 (chartBaseChangeStructureModule B S hS f hf)) (V := V.unop) a b := by
   have h1 : Stacks.SheafOfModules.tensorHomEquivPresheafTensorHom
       (pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS f hf))) =
         pushforwardUnitTensorMulPresheafHom (𝟙 (chartBaseChangeStructureModule B S hS f hf)) :=
     Equiv.apply_symm_apply Stacks.SheafOfModules.tensorHomEquivPresheafTensorHom _
-  refine (Stacks.SheafOfModules.pairingApp_pairingOfTensorHom (J := SmallEtale.topology B S hS X.1)
+  refine (Stacks.SheafOfModules.pairingApp_pairingOfTensorHom
+      (J := SmallEtale.topology B S hS X.obj)
     (O := (smallEtaleRingedTopos B S hS X).O.obj) _ V a b).trans ?_
   exact congrArg (fun t => t.app V (a ⊗ₜ[(smallEtaleRingedTopos B S hS X).O.obj.obj V] b)) h1
 
@@ -513,17 +517,18 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS} {π : Y ⟶ X} {g : X' ⟶ X} {π'
 
 /-- A composite of morphisms of modules on a section. -/
 private theorem comp_val_app_apply_ringedSiteObj {Z : AlgebraicSpaces B S hS}
-    {M N P : Modules.{u, u} B S hS Z.1 Z.2}
-    (b : M ⟶ N) (c : N ⟶ P) (U : (smallEtaleRingedSite B S hS Z.1 Z.2).Cᵒᵖ) (x : M.val.obj U) :
+    {M N P : Modules.{u, u} B S hS Z.obj Z.property}
+    (b : M ⟶ N) (c : N ⟶
+        P) (U : (smallEtaleRingedSite B S hS Z.obj Z.property).Cᵒᵖ) (x : M.val.obj U) :
     (b ≫ c).val.app U x = c.val.app U (b.val.app U x) := rfl
 
 /-- **Reading a factored morphism on a section**, with every morphism a variable: if
 `β = (b₁ ≫ b₂ ≫ b₃) ≫ b₄` and `b₃ ≫ b₄ = c₃ ≫ c₄`, then `β x = c₄ (c₃ (b₂ (b₁ x)))`. -/
 private theorem val_app_eq_of_eq_comp {Z : AlgebraicSpaces B S hS}
-    {M₁ M₂ M₃ M₄ M₅ N : Modules.{u, u} B S hS Z.1 Z.2} (β : M₁ ⟶ M₅)
+    {M₁ M₂ M₃ M₄ M₅ N : Modules.{u, u} B S hS Z.obj Z.property} (β : M₁ ⟶ M₅)
     (b₁ : M₁ ⟶ M₂) (b₂ : M₂ ⟶ M₃) (b₃ : M₃ ⟶ M₄) (b₄ : M₄ ⟶ M₅) (c₃ : M₃ ⟶ N) (c₄ : N ⟶ M₅)
     (h : β = (b₁ ≫ b₂ ≫ b₃) ≫ b₄) (hn : c₃ ≫ c₄ = b₃ ≫ b₄)
-    (U : (smallEtaleRingedSite B S hS Z.1 Z.2).Cᵒᵖ)
+    (U : (smallEtaleRingedSite B S hS Z.obj Z.property).Cᵒᵖ)
     (x : M₁.val.obj U) (z : M₃.val.obj U) (hz : b₂.val.app U (b₁.val.app U x) = z) :
     β.val.app U x = c₄.val.app U (c₃.val.app U z) := by
   subst h hz
@@ -532,8 +537,8 @@ private theorem val_app_eq_of_eq_comp {Z : AlgebraicSpaces B S hS}
 /-- The comparison `AlgebraicGeometry.Space.modulePushforwardChartIso` after its inverse, on a
 section over a chart. -/
 private theorem chartIso_hom_app_val_app_inv_app_val_app (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (K : Modules.{u, u} B S hS X.1 X.2)
-    (V : SmallEtale B S hS Y.1)
+    (hf : yoneda.relativelyRepresentable f.hom) (K : Modules.{u, u} B S hS X.obj X.property)
+    (V : SmallEtale B S hS Y.obj)
     (y : ((smallBaseChangeModulePushforward.{u, u} B S hS f hf).obj K).val.obj (op V)) :
     ((modulePushforwardChartIso B S hS f hf).hom.app K).val.app (op V)
       (((modulePushforwardChartIso B S hS f hf).inv.app K).val.app (op V) y) = y := by
@@ -543,8 +548,8 @@ private theorem chartIso_hom_app_val_app_inv_app_val_app (f : X ⟶ Y)
 /-- The unit section of a module pullback is natural in the module. -/
 private theorem modulePullbackUnitSection_val_app_eq_modulePullback_map_val_app
     {Z W : AlgebraicSpaces B S hS}
-    (f : Z ⟶ W) {M N : Modules.{u, u} B S hS W.1 W.2} (φ : M ⟶ N)
-    (d : ChartDiagram B S hS Z.1 W.1 f.hom) (s : M.val.obj (op d.V)) :
+    (f : Z ⟶ W) {M N : Modules.{u, u} B S hS W.obj W.property} (φ : M ⟶ N)
+    (d : ChartDiagram B S hS Z.obj W.obj f.hom) (s : M.val.obj (op d.V)) :
     modulePullbackUnitSection B S hS f N d (φ.val.app (op d.V) s) =
       ((modulePullback B S hS f).map φ).val.app (op d.U)
         (modulePullbackUnitSection B S hS f M d s) := by
@@ -561,8 +566,8 @@ change map `g^*(π_*K) ⟶ π'_*((g')^*K)` sends the unit section along `g` at `
 over `d.V ×_X Y` to the unit section along `g'` of `y` at the chart square of `d`. -/
 private theorem chartIso_moduleBaseChangeMap_modulePullbackUnitSection
     (comm : g' ≫ π = π' ≫ g) (hπ : yoneda.relativelyRepresentable π.hom)
-    (hπ' : yoneda.relativelyRepresentable π'.hom) (K : Modules.{u, u} B S hS Y.1 Y.2)
-    (d : ChartDiagram B S hS X'.1 X.1 g.hom)
+    (hπ' : yoneda.relativelyRepresentable π'.hom) (K : Modules.{u, u} B S hS Y.obj Y.property)
+    (d : ChartDiagram B S hS X'.obj X.obj g.hom)
     (y : ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj K).val.obj (op d.V)) :
     ((modulePushforwardChartIso B S hS π' hπ').hom.app ((modulePullback B S hS g').obj K)).val.app
         (op d.U) (((moduleBaseChangeMap π g π' g' comm).app K).val.app (op d.U)
@@ -596,7 +601,7 @@ private theorem chartIso_moduleBaseChangeMap_modulePullbackUnitSection
 /-- The direct image of `(g')^*𝒪_Y ≅ 𝒪_{Y'}` read at the base-changed chart. -/
 private theorem chartIso_modulePushforward_map_modulePullbackUnitIso_hom
     (comm : g' ≫ π = π' ≫ g) (hπ : yoneda.relativelyRepresentable π.hom)
-    (hπ' : yoneda.relativelyRepresentable π'.hom) (d : ChartDiagram B S hS X'.1 X.1 g.hom)
+    (hπ' : yoneda.relativelyRepresentable π'.hom) (d : ChartDiagram B S hS X'.obj X.obj g.hom)
     (a : ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
       (SheafOfModules.unit (structureRingSheaf B S hS Y))).val.obj (op d.V))
     (z : ((modulePushforward B S hS π').obj
@@ -609,13 +614,14 @@ private theorem chartIso_modulePushforward_map_modulePullbackUnitIso_hom
           (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a) :
     ((modulePushforwardChartIso B S hS π' hπ').hom.app
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS Y'.1 Y'.2).O))).val.app (op d.U)
+          (smallEtaleRingedSite B S hS Y'.obj Y'.property).O))).val.app (op d.U)
         (((modulePushforward B S hS π').map (modulePullbackUnitIso B S hS g').hom).val.app
           (op d.U) z) =
       chartDiagramPullback B S hS g' (chartDiagramOfSquare B S hS g' π' π g hπ hπ' d comm) a := by
   have e6 := (modulePushforwardCounitApp_smallBaseChangeDiagram π' hπ'
     (SheafOfModules.unit
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y'.1 Y'.2).O)) d.U
+      (Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS Y'.obj Y'.property).O)) d.U
     (((modulePushforward B S hS π').map (modulePullbackUnitIso B S hS g').hom).val.app
       (op d.U) z)).symm
   have e6' := modulePushforwardCounitApp_map B S hS π' (modulePullbackUnitIso B S hS g').hom
@@ -636,7 +642,7 @@ function on `d.V ×_X Y` to its pullback along the morphism of base-changed char
 private theorem modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_val_app_unitSection
     (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.1 X.1 g.hom)
+    (d : ChartDiagram B S hS X'.obj X.obj g.hom)
     (a : ((smallBaseChangeModulePushforward.{u, u} B S hS π hπ).obj
       (SheafOfModules.unit (structureRingSheaf B S hS Y))).val.obj (op d.V)) :
     (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom.val.app (op d.U)
@@ -666,7 +672,8 @@ private theorem modulePullbackSmallBaseChangeModulePushforwardUnitIso_hom_val_ap
 of the site spelled through the small étale ringed site. -/
 private theorem modulePushforwardIso_hom_app_val_app_ringedSiteObj
     {Z W : AlgebraicSpaces B S hS} (k : Z ⟶ W)
-    (N : Modules.{u, u} B S hS Z.1 Z.2) (U : (smallEtaleRingedSite B S hS W.1 W.2).Cᵒᵖ)
+    (N : Modules.{u, u} B S hS Z.obj
+        Z.property) (U : (smallEtaleRingedSite B S hS W.obj W.property).Cᵒᵖ)
     (y : ((modulePushforward B S hS k).obj N).val.obj U) :
     ((modulePushforwardIso B S hS k).hom.app N).val.app U y = y :=
   modulePushforwardIso_hom_app_val_app B S hS k N U y
@@ -676,8 +683,8 @@ open Stacks.Sheaves.RingedToposModules in
 small étale ringed topoi is the value of the morphism on a unit section. -/
 private theorem counitApp_unit_comp_pushforwardModules_map
     {Z W : AlgebraicSpaces B S hS} (k : Z ⟶ W)
-    {M : Modules.{u, u} B S hS W.1 W.2} {N : Modules.{u, u} B S hS Z.1 Z.2}
-    (ψ : (modulePullback B S hS k).obj M ⟶ N) (d : ChartDiagram B S hS Z.1 W.1 k.hom)
+    {M : Modules.{u, u} B S hS W.obj W.property} {N : Modules.{u, u} B S hS Z.obj Z.property}
+    (ψ : (modulePullback B S hS k).obj M ⟶ N) (d : ChartDiagram B S hS Z.obj W.obj k.hom)
     (x : M.val.obj (op d.V)) :
     modulePushforwardCounitApp B S hS k N d
         (((pullbackAdjPushforwardModules (smallEtaleRingedToposModulesHom B S hS k)).unit.app M ≫
@@ -702,7 +709,7 @@ ringed topoi, in the form the pairing of Stacks 03EL is stated in. -/
 private theorem counitApp_unit_comp_pushforwardModules_map_unitIso_hom
     (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.1 X.1 g.hom)
+    (d : ChartDiagram B S hS X'.obj X.obj g.hom)
     (x : (chartBaseChangeStructureModule B S hS π hπ).val.obj (op d.V)) :
     modulePushforwardCounitApp B S hS g ((smallBaseChangeModulePushforward.{u, u} B S hS π' hπ').obj
         (SheafOfModules.unit (structureRingSheaf B S hS Y'))) d
@@ -728,7 +735,7 @@ regular functions along the chart square of `d`. -/
 private theorem moduleChartProjection_transpose_unitIso_hom
     (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.1 X.1 g.hom) (z : (Sheaf.moduleSheaf.{u, u, u + 1}
+    (d : ChartDiagram B S hS X'.obj X.obj g.hom) (z : (Sheaf.moduleSheaf.{u, u, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
         (chartBaseChangeStructureModule B S hS π hπ)).obj.obj (op d.V)) :
     (moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d)).app
@@ -759,7 +766,7 @@ chart projection of a chart diagram `d` over `g`, carries the pairing of the mul
 private theorem moduleChartProjection_transpose_unitIso_hom_tensorHomPairing
     (sq : IsPullback g' π' π g) (hπa : IsAffineHom B S hS π.hom)
     (hπ : yoneda.relativelyRepresentable π.hom) (hπ' : yoneda.relativelyRepresentable π'.hom)
-    (d : ChartDiagram B S hS X'.1 X.1 g.hom) (a b : (Sheaf.moduleSheaf.{u, u, u + 1}
+    (d : ChartDiagram B S hS X'.obj X.obj g.hom) (a b : (Sheaf.moduleSheaf.{u, u, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
         (chartBaseChangeStructureModule B S hS π hπ)).obj.obj (op d.V)) :
     (moduleChartProjection B S hS g d.V (indexOfChartDiagram B S hS g d)).app
@@ -960,10 +967,12 @@ theorem modulePullback_map_pushforwardUnitTensorMulHom_comp_unitIso_hom
         (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom =
       (Stacks.SheafOfModules.pullbackTensorIso (smallEtaleRingedToposModulesHom B S hS g)).hom.app
           (chartBaseChangeStructureModule B S hS π hπ, chartBaseChangeStructureModule B S hS π hπ) ≫
-        ((Stacks.SheafOfModules.Tensor.sheafTensor (smallEtaleRingedSite B S hS X'.1 X'.2).O).map
+        ((Stacks.SheafOfModules.Tensor.sheafTensor
+            (smallEtaleRingedSite B S hS X'.obj X'.property).O).map
           (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom).app
             ((modulePullback B S hS g).obj (chartBaseChangeStructureModule B S hS π hπ)) ≫
-        ((Stacks.SheafOfModules.Tensor.sheafTensor (smallEtaleRingedSite B S hS X'.1 X'.2).O).obj
+        ((Stacks.SheafOfModules.Tensor.sheafTensor
+            (smallEtaleRingedSite B S hS X'.obj X'.property).O).obj
           (chartBaseChangeStructureModule B S hS π' hπ')).map
             (modulePullbackSmallBaseChangeModulePushforwardUnitIso sq hπa hπ hπ').hom ≫
           pushforwardUnitTensorMulHom (𝟙 (chartBaseChangeStructureModule B S hS π' hπ')) :=

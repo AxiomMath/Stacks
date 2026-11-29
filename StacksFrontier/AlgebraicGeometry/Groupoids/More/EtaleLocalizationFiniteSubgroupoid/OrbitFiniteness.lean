@@ -196,7 +196,7 @@ lemma exists_open_neighborhood_preimage_le_of_isFinite
     (U : X.Opens) (hfiber : ∀ x, f x = y → x ∈ U) :
     ∃ V : Y.Opens, y ∈ V ∧ f ⁻¹ᵁ V ≤ U := by
   let B : Set Y := f '' (Uᶜ : Set X)
-  have hB : IsClosed B := f.isClosedMap _ U.2.isClosed_compl
+  have hB : IsClosed B := f.isClosedMap _ U.is_open'.isClosed_compl
   refine ⟨⟨Bᶜ, hB.isOpen_compl⟩, ?_, ?_⟩
   · change y ∉ B
     rintro ⟨x, hx, hxy⟩
@@ -501,7 +501,7 @@ lemma source_target_orbit_finite
   hfinite.image G.target.left
 
 noncomputable def finitePointList {α : Type u} (s : Set α) [Fintype s] :
-    Fin (Fintype.card s) → α := fun i => ((Fintype.equivFin s).symm i).1
+    Fin (Fintype.card s) → α := fun i => ((Fintype.equivFin s).symm i).val
 
 lemma finitePointList_injective {α : Type u} (s : Set α) [Fintype s] :
     Function.Injective (finitePointList s) :=
@@ -509,7 +509,7 @@ lemma finitePointList_injective {α : Type u} (s : Set α) [Fintype s] :
 
 lemma finitePointList_mem {α : Type u} (s : Set α) [Fintype s]
     (i : Fin (Fintype.card s)) : finitePointList s i ∈ s :=
-  ((Fintype.equivFin s).symm i).2
+  ((Fintype.equivFin s).symm i).property
 
 /-- A morphism in `Over S` commutes with the structure maps, on points. -/
 private lemma hom_apply_left {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) (x : X.left) :
@@ -536,12 +536,12 @@ lemma card_quasiFiniteAt_of_quasiFiniteAt
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
-    hyU (f ⁻¹ᵁ U).2
+    hyU (f ⁻¹ᵁ U).is_open'
   let U' : Y.affineOpens := ⟨U, hU⟩
   let V' : X.affineOpens := ⟨V, hV⟩
   refine (AlgebraicGeometry.quasiFiniteAt_iff_exists_affineOpens f x).2
-    ⟨U', V', hxV, hVU, f.finiteType_appLE U'.2 V'.2 hVU, ?_⟩
-  exact hqf.quasiFiniteAt V'.2 U'.2 hVU hxV
+    ⟨U', V', hxV, hVU, f.finiteType_appLE U'.property V'.property hVU, ?_⟩
+  exact hqf.quasiFiniteAt V'.property U'.property hVU hxV
 
 private lemma quasiFiniteAt_of_finite_set_fiber
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)

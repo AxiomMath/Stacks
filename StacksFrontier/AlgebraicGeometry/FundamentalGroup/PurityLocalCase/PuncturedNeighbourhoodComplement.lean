@@ -74,10 +74,10 @@ theorem mem_opensRange_homOfLE {X : Scheme.{u}} {W V : X.Opens} (h : W ≤ V) (x
     x ∈ (X.homOfLE h).opensRange ↔ x.val ∈ W := by
   constructor
   · rintro ⟨y, hy⟩
-    have hxy : x.1 = y.1 := by
+    have hxy : x.val = y.val := by
       rw [← hy]
       exact Scheme.homOfLE_apply h y
-    exact hxy.symm ▸ y.2
+    exact hxy.symm ▸ y.property
   · intro hx
     exact ⟨⟨x.val, hx⟩, Subtype.ext (Scheme.homOfLE_apply h ⟨x.val, hx⟩)⟩
 
@@ -162,7 +162,7 @@ theorem eq_closedPoint_of_le_of_mem_principalIdeal {W : S.X.Opens} (hW : S.IsNei
   have hmem : q ∈ closure ({p} : Set (PrimeSpectrum S.A)) := by
     rw [PrimeSpectrum.closure_singleton]
     exact hle
-  have hopen : IsOpen {x : PrimeSpectrum S.A | x ∈ W} := W.2
+  have hopen : IsOpen {x : PrimeSpectrum S.A | x ∈ W} := W.is_open'
   obtain ⟨z, hzW, hzp⟩ := mem_closure_iff.1 hmem _ hopen hqW
   rw [Set.mem_singleton_iff] at hzp
   exact hzp ▸ hzW
@@ -254,13 +254,13 @@ theorem essSurj_restriction_of_hasPurity_away {W : S.X.Opens} (hW : S.IsNeighbou
       HasPurity (Localization.AtPrime p)) :
     (finiteEtaleBaseChange (S.X.homOfLE hW.1)).EssSurj := by
   refine S.essSurj_restriction_of_hasPurity hW fun x hx => ?_
-  have hf : S.f ∉ (x.1 : PrimeSpectrum S.A).asIdeal := fun hfm =>
-    hx (S.mem_of_mem_principalIdeal hW hfm x.2)
-  obtain ⟨p, hpmax, hpc⟩ := exists_isMaximal_away_comap_eq S.f x.1 hf
+  have hf : S.f ∉ (x.val : PrimeSpectrum S.A).asIdeal := fun hfm =>
+    hx (S.mem_of_mem_principalIdeal hW hfm x.property)
+  obtain ⟨p, hpmax, hpc⟩ := exists_isMaximal_away_comap_eq S.f x.val hf
     fun r hr hfr => S.eq_of_le_of_notMem_principalIdeal hW hx hr hfr
-  have hprime : (x.1 : PrimeSpectrum S.A).asIdeal.IsPrime := x.1.isPrime
-  exact hasPurity_stalk_puncturedSpectrum x.1 x.2
-    (hasPurity_atPrime_of_eq_comap S.f p x.1.asIdeal hpc (haway p))
+  have hprime : (x.val : PrimeSpectrum S.A).asIdeal.IsPrime := x.val.isPrime
+  exact hasPurity_stalk_puncturedSpectrum x.val x.property
+    (hasPurity_atPrime_of_eq_comap S.f p x.val.asIdeal hpc (haway p))
 
 end LocalLefschetzSituation
 

@@ -188,7 +188,7 @@ private theorem rInd (A : Type u) [Ring A] (X : ModuleCat.{max u v} A) :
         change P.ι.map (g ≫ D.map f) = P.ι.map g ≫ p.diag.map f
         rw [Functor.map_comp, ObjectProperty.ι_obj_lift_map])
     exact ((IsColimit.precomposeHomEquiv e
-      ((coyoneda.obj (Opposite.op (P.ι.obj Z.unop))).mapCocone p.cocone)).2 hcol).ofIsoColimit
+      ((coyoneda.obj (Opposite.op (P.ι.obj Z.unop))).mapCocone p.cocone)).invFun hcol).ofIsoColimit
       (Cocone.ext (Iso.refl _) fun _ => by ext; rfl)
   exact IsIndObject.mk ⟨I, D, hι, hc⟩
 
@@ -270,7 +270,7 @@ private noncomputable def moduleCoconeOfYoneda_isColimit (A : Type u) [Ring A]
       ext g
       exact map_comp_homOfRestrictedYoneda A (η.app i) g)
   exact moduleColimit_of_freeCoyoneda_colimit A
-    ((IsColimit.precomposeHomEquiv e cR).1 (hEval.ofIsoColimit ec.symm))
+    ((IsColimit.precomposeHomEquiv e cR).toFun (hEval.ofIsoColimit ec.symm))
 
 private lemma moduleStageMapCommutes (A : Type u) [Ring A]
     {X Y : ModuleCat.{max u v} A}
@@ -509,7 +509,7 @@ public lemma filteredColimitExtension_preservesFiniteColimits
           (by intro j k h; cases h <;> simp [φM, ψM, φ, ψ])
         let cM : Cocone (G ⋙ ι) := (Cocone.precompose e.hom).obj cPair
         have hcM : IsColimit cM :=
-          (IsColimit.precomposeHomEquiv e cPair).2 hcPair
+          (IsColimit.precomposeHomEquiv e cPair).invFun hcPair
         have he : ι.mapCocone cG ≅ cM := Cocone.ext (Iso.refl _) (by
           intro j
           cases j with

@@ -100,7 +100,7 @@ theorem SmallEtale.exists_affine_ofObjects_mem_of_isOpenImmersion
     ⟨CostructuredArrow.mk (a ≫ V.ι), (isEtale_iff_presheaf_of_yoneda B S hS _).1 hcomp⟩
   refine ⟨U, hU₀, ?_, fun W hW => ?_⟩
   · rintro T _ ⟨x, rfl⟩
-    exact (a.app T x).2
+    exact (a.app T x).property
   have hrep : yoneda.relativelyRepresentable a := hetP.rep
   -- The factorization of `W` through `V`, and the base change of `a` along it.
   set w : yoneda.obj W.obj.left ⟶ V.toFunctor := Subfunctor.lift W.obj.hom hW with hwdef

@@ -198,7 +198,7 @@ theorem exists_hasPrescribedLowCohomology_picardRepresentative_pullback
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
   obtain ⟨A, hA, hample⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
     (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 A := hA
+  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property A := hA
   have hdegA : 0 < invertibleCurveDegree k f hdim A :=
     (isAmple_iff_invertibleCurveDegree_pos k f hdim A).1 hample
   set a := Stacks.SheafOfModules.picardClass X.presheaf (structureIsSheaf X.toRingedSpace) A hA
@@ -331,11 +331,11 @@ theorem finrank_cohomologyOverField_zero_pullback_comap_vanishingIdeal_eq_one [I
   have hdisc : DiscreteTopology (C.subscheme : Type u) :=
     discreteTopology_of_isProper_of_topologicalKrullDim_le_zero K (C.subschemeι ≫ 𝔣)
       (topologicalKrullDim_divisorSubscheme_le_zero (topologicalKrullDim_pullback_le_one k K f) C)
-  have hMpre : SheafOfModules.IsInvertible (𝔛).presheaf (𝔛).ringCatSheaf.2 M := hM
-  have hpull : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+  have hMpre : SheafOfModules.IsInvertible (𝔛).presheaf (𝔛).ringCatSheaf.property M := hM
+  have hpull : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback C.subschemeι).obj M) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback C.subschemeι M hMpre
-  have _ : Stacks.SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+  have _ : Stacks.SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback C.subschemeι).obj M) :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   obtain ⟨e⟩ : Nonempty ((Scheme.Modules.pullback C.subschemeι).obj M ≅
@@ -368,7 +368,7 @@ theorem exists_hasPrescribedLowCohomology_add_schemePullbackClass [IsSepClosed k
   set M := (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace m).obj with hMdef
   have hM : SheafOfModules.IsInvertible (𝔛).sheaf.obj (𝔛).ringCatSheaf.property M :=
     (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace m).property
-  have hMp : SheafOfModules.IsInvertible (𝔛).presheaf (𝔛).ringCatSheaf.2 M := hM
+  have hMp : SheafOfModules.IsInvertible (𝔛).presheaf (𝔛).ringCatSheaf.property M := hM
   have hMr : Stacks.SheafOfModules.IsInvertible (𝔛).toRingedSpace.presheaf
       (structureSheafRing (𝔛).toRingedSpace).property M :=
     (Stacks.Picard.picardRepresentative (𝔛).toRingedSpace m).property

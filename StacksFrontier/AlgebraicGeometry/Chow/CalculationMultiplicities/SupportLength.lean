@@ -190,7 +190,8 @@ public lemma supportDim_le_of_support_subset {R : Type*} [CommRing R]
     {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (h : Module.support R M ⊆ Module.support R N) :
     Module.supportDim R M ≤ Module.supportDim R N :=
-  Order.krullDim_le_of_strictMono (fun p : Module.support R M => ⟨p.1, h p.2⟩) fun _ _ hp => hp
+  Order.krullDim_le_of_strictMono (fun p : Module.support R M => ⟨p.val, h p.property⟩) fun _
+      _ hp => hp
 
 /-- The image of multiplication by `x` on a module is the pointwise scalar multiple of the
 whole module. -/

@@ -72,13 +72,14 @@ object `(V, w)` of `(Sch/U)_fppf`. -/
 def actOn (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) {V : BigFppfOver 𝒞 S hS}
     (w : V ⟶ T.U) (h : G.Sections V) (y : T.total.left.obj (op V))
     (hy : T.total.hom.app (op V) y = w) : T.total.left.obj (op V) :=
-  (T.abelianTorsor.1.act (op (Over.mk w)) (Multiplicative.ofAdd (Additive.ofMul h)) ⟨y, hy⟩).1
+  (T.abelianTorsor.val.act (op (Over.mk w)) (Multiplicative.ofAdd (Additive.ofMul h)) ⟨y, hy⟩).val
 
 variable (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) {V : BigFppfOver 𝒞 S hS}
 
 lemma actOn_over (w : V ⟶ T.U) (h : G.Sections V) (y : T.total.left.obj (op V))
     (hy : T.total.hom.app (op V) y = w) : T.total.hom.app (op V) (T.actOn w h y hy) = w :=
-  (T.abelianTorsor.1.act (op (Over.mk w)) (Multiplicative.ofAdd (Additive.ofMul h)) ⟨y, hy⟩).2
+  (T.abelianTorsor.val.act (op (Over.mk w)) (Multiplicative.ofAdd (Additive.ofMul h))
+      ⟨y, hy⟩).property
 
 lemma actOn_congr {w w' : V ⟶ T.U} (hw : w = w') (h : G.Sections V) (y : T.total.left.obj (op V))
     (hy : T.total.hom.app (op V) y = w) (hy' : T.total.hom.app (op V) y = w') :
@@ -88,12 +89,12 @@ lemma actOn_congr {w w' : V ⟶ T.U} (hw : w = w') (h : G.Sections V) (y : T.tot
 
 lemma actOn_one (w : V ⟶ T.U) (y : T.total.left.obj (op V))
     (hy : T.total.hom.app (op V) y = w) : T.actOn w 1 y hy = y :=
-  congrArg Subtype.val (T.abelianTorsor.1.one_act (op (Over.mk w)) ⟨y, hy⟩)
+  congrArg Subtype.val (T.abelianTorsor.val.one_act (op (Over.mk w)) ⟨y, hy⟩)
 
 lemma actOn_actOn (w : V ⟶ T.U) (h h' : G.Sections V) (y : T.total.left.obj (op V))
     (hy : T.total.hom.app (op V) y = w) :
     T.actOn w h (T.actOn w h' y hy) (T.actOn_over w h' y hy) = T.actOn w (h * h') y hy :=
-  (congrArg Subtype.val (T.abelianTorsor.1.mul_act (op (Over.mk w))
+  (congrArg Subtype.val (T.abelianTorsor.val.mul_act (op (Over.mk w))
     (Multiplicative.ofAdd (Additive.ofMul h)) (Multiplicative.ofAdd (Additive.ofMul h'))
     ⟨y, hy⟩)).symm
 
@@ -104,7 +105,7 @@ lemma map_actOn {V' : BigFppfOver 𝒞 S hS} (g : V' ⟶ V) (w : V ⟶ T.U) (h :
       T.actOn (g ≫ w) (G.obj.X.left.map g.op h) (T.total.left.map g.op y) (by
         rw [NatTrans.naturality_apply T.total.hom g.op y, hy]
         rfl) :=
-  congrArg Subtype.val (T.abelianTorsor.1.naturality
+  congrArg Subtype.val (T.abelianTorsor.val.naturality
     (Over.homMk g rfl : (Over.mk (g ≫ w) : Over T.U) ⟶ Over.mk w).op
     (Multiplicative.ofAdd (Additive.ofMul h)) ⟨y, hy⟩)
 
@@ -114,7 +115,7 @@ lemma Hom.g_actOn {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T
     (hy : T.total.hom.app (op V) y = w) :
     m.g.app (op V) (T.actOn w h y hy) =
       T'.actOn (w ≫ m.f) h (m.g.app (op V) y)
-        ((Hom.sliceSectionsMap m).app (op (Over.mk w)) ⟨y, hy⟩).2 :=
+        ((Hom.sliceSectionsMap m).app (op (Over.mk w)) ⟨y, hy⟩).property :=
   congrArg Subtype.val (Hom.sliceSectionsMap_act m (op (Over.mk w))
     (Additive.ofMul h) ⟨y, hy⟩)
 
@@ -217,7 +218,7 @@ lemma trivialCoord_actOn {V : BigFppfOver 𝒞 S hS} (w : V ⟶ U) (h : G.Sectio
   have hact : (trivialTorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G U b).actOn w h y hy =
       yonedaEquiv (GroupAlgebraicSpace.pointsSliceMulEquiv G U b W a * k).left := by
     change (sliceAction P P W (sliceSectionEquiv P W
-      (GroupAlgebraicSpace.pointsSliceMulEquiv G U b W a)) ⟨y, hy⟩).1 = _
+      (GroupAlgebraicSpace.pointsSliceMulEquiv G U b W a)) ⟨y, hy⟩).val = _
     rw [← (sliceSectionEquiv P W).apply_symm_apply ⟨y, hy⟩, sliceAction_apply]
     rfl
   have hk : (GroupAlgebraicSpace.pointsSliceMulEquiv G U b W).symm k =
@@ -393,15 +394,15 @@ lemma toQuotientStack_map_descentDatum_hom {T : BigFppfOver 𝒞 S hS}
           (show pullbackFiber _ (D.obj i) a ⟶ pullbackFiber _ (D.obj j) b from
             D.hom (a ≫ 𝒰.f i) a b rfl h.symm)) ≫
       (Stack.toQuotientStack (baseTrivialActionGroupoid G)).map
-        (IsPreFibered.pullbackMap (D.obj j).2 b) ≫
+        (IsPreFibered.pullbackMap (D.obj j).property b) ≫
       Fiber.fiberInclusion.map
         (show _ ⟶ pullbackFiber _ x (𝒰.f j) from e.inv.hom j) ≫
-      IsPreFibered.pullbackMap x.2 (𝒰.f j) =
+      IsPreFibered.pullbackMap x.property (𝒰.f j) =
     (Stack.toQuotientStack (baseTrivialActionGroupoid G)).map
-        (IsPreFibered.pullbackMap (D.obj i).2 a) ≫
+        (IsPreFibered.pullbackMap (D.obj i).property a) ≫
       Fiber.fiberInclusion.map
         (show _ ⟶ pullbackFiber _ x (𝒰.f i) from e.inv.hom i) ≫
-      IsPreFibered.pullbackMap x.2 (𝒰.f i) := by
+      IsPreFibered.pullbackMap x.property (𝒰.f i) := by
   let r := (Stack.quotientStack (baseTrivialActionGroupoid G)).p
   let hF := Stack.isFibredOneMorphism_toQuotientStack (baseTrivialActionGroupoid G)
   let F := Stack.toQuotientStack (baseTrivialActionGroupoid G)
@@ -464,7 +465,7 @@ variable (G) in
 map to `S`. -/
 abbrev trivialActionTorsorEquivalence :=
   (quotientStackTorsorEquivalence (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
-    (isAlgebraicSpace_baseS 𝒞 S hS)).1
+    (isAlgebraicSpace_baseS 𝒞 S hS)).val
 
 variable (α : Stack.pointwiseToQuotientStack (baseTrivialActionGroupoid G) ⋙
       (trivialActionTorsorEquivalence G).hom.functor ≅
@@ -482,7 +483,7 @@ variable (α : Stack.pointwiseToQuotientStack (baseTrivialActionGroupoid G) ⋙
 abbrev memberPoint (i : 𝒰.I₀) :
     (actionPointwiseCategory (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
       (isAlgebraicSpace_baseS 𝒞 S hS)).obj :=
-  (trivialActionPoint G (𝒰.X i)).1
+  (trivialActionPoint G (𝒰.X i)).val
 
 /-- The structure morphism to `S` of the trivial torsor over `U_i`. -/
 abbrev memberBase (i : 𝒰.I₀) : yoneda.obj (𝒰.X i) ⟶ baseS 𝒞 S hS :=
@@ -502,29 +503,29 @@ def memberFiberHom (i : 𝒰.I₀) :
 /-- The morphism of `[S/G]` from the image of the point over `U_i` to `x`: the component of the
 identification of descent data, followed by the chosen pullback of `x` to `U_i`. -/
 def memberHom (i : 𝒰.I₀) :
-    (Stack.toQuotientStack (baseTrivialActionGroupoid G)).obj (trivialActionPoint G (𝒰.X i)).1 ⟶
-      x.1 :=
-  (memberFiberHom x c e i).1 ≫ IsPreFibered.pullbackMap x.2 (𝒰.f i)
+    (Stack.toQuotientStack (baseTrivialActionGroupoid G)).obj (trivialActionPoint G (𝒰.X i)).val ⟶
+      x.val :=
+  (memberFiberHom x c e i).val ≫ IsPreFibered.pullbackMap x.property (𝒰.f i)
 
 instance (i : 𝒰.I₀) :
     (Stack.quotientStack (baseTrivialActionGroupoid G)).p.IsHomLift (𝒰.f i) (memberHom x c e i) :=
-  @IsHomLift.comp_lift_id_left _ _ _ _ _ _ _ _ _ _ (𝒰.f i) (IsPreFibered.pullbackMap x.2 (𝒰.f i))
-    inferInstance (memberFiberHom x c e i).1 (memberFiberHom x c e i).2
+  have := (memberFiberHom x c e i).property
+  IsHomLift.comp_lift_id_left _ (𝒰.f i) (IsPreFibered.pullbackMap x.property (𝒰.f i)) _
 
 /-- The morphism of fppf `G`-torsors from the trivial torsor over `U_i` to the torsor of `x`
 (Stacks 04WM), through the comparison `α` of the pointwise presentation. -/
 def memberTorsorHom (i : 𝒰.I₀) :
     ((actionPointwiseComparison (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
         (isAlgebraicSpace_baseS 𝒞 S hS)).obj (memberPoint (G := G) (𝒰 := 𝒰) i)).toTorsorObj ⟶
-      (quotientStackToTorsors G).obj x.1 :=
+      (quotientStackToTorsors G).obj x.val :=
   (TorsorWithMap.forget _ G _).map (α.inv.app (memberPoint (G := G) (𝒰 := 𝒰) i) ≫
     (trivialActionTorsorEquivalence G).hom.functor.map (memberHom x c e i))
 
 omit [G.IsCommutative] in
 /-- The torsor of `x` lies over `T`. -/
 lemma quotientStackToTorsors_obj_U :
-    ((quotientStackToTorsors G).obj x.1).U = T :=
-  (Functor.congr_obj (quotientStackToTorsors_comp_torsorProjection G) x.1).trans x.2
+    ((quotientStackToTorsors G).obj x.val).U = T :=
+  (Functor.congr_obj (quotientStackToTorsors_comp_torsorProjection G) x.val).trans x.property
 
 omit [G.IsCommutative] in
 /-- The morphism of torsors out of the trivial torsor over `U_i` lies over `U_i ⟶ T`. -/
@@ -561,13 +562,13 @@ lemma memberTorsorHom_f
 /-- The point over `U_i` of the torsor of `x`: the image of the unit section of the trivial
 torsor. -/
 def memberPt (i : 𝒰.I₀) :
-    ((quotientStackToTorsors G).obj x.1).total.left.obj (op (𝒰.X i)) :=
+    ((quotientStackToTorsors G).obj x.val).total.left.obj (op (𝒰.X i)) :=
   (memberTorsorHom α x c e i).g.app (op (𝒰.X i))
     (TorsorObj.trivialUnitPt (G := G) (𝒰.X i) (memberBase (G := G) (𝒰 := 𝒰) i))
 
 omit [G.IsCommutative] in
 lemma memberPt_over (i : 𝒰.I₀) :
-    ((quotientStackToTorsors G).obj x.1).total.hom.app (op (𝒰.X i)) (memberPt α x c e i) =
+    ((quotientStackToTorsors G).obj x.val).total.hom.app (op (𝒰.X i)) (memberPt α x c e i) =
       (memberTorsorHom α x c e i).f := by
   have hw := ConcreteCategory.congr_hom (NatTrans.congr_app (memberTorsorHom α x c e i).isPullback.w
     (op (𝒰.X i))) (TorsorObj.trivialUnitPt (G := G) (𝒰.X i) (memberBase (G := G) (𝒰 := 𝒰) i))
@@ -603,8 +604,8 @@ lemma yonedaEquiv_actionPointwiseGroupElement_inv [G.IsCommutative]
 
 omit [G.IsCommutative] in
 lemma memberPt_map_over {V : BigFppfOver 𝒞 S hS} (i : 𝒰.I₀) (β : V ⟶ 𝒰.X i) :
-    ((quotientStackToTorsors G).obj x.1).total.hom.app (op V)
-      (((quotientStackToTorsors G).obj x.1).total.left.map β.op (memberPt α x c e i)) =
+    ((quotientStackToTorsors G).obj x.val).total.hom.app (op V)
+      (((quotientStackToTorsors G).obj x.val).total.left.map β.op (memberPt α x c e i)) =
       β ≫ (memberTorsorHom α x c e i).f :=
   (NatTrans.naturality_apply _ β.op _).trans
     (congrArg ((yoneda.obj _).map β.op) (memberPt_over α x c e i))
@@ -639,10 +640,10 @@ lemma memberPt_relation
       (𝟙_ (Over (baseS 𝒞 S hS)))).IsHomLift (𝟙 A.base) (α.hom.app A))
     {Y : BigFppfOver 𝒞 S hS} {i j : 𝒰.I₀} (a : Y ⟶ 𝒰.X i) (b : Y ⟶ 𝒰.X j)
     (h : a ≫ 𝒰.f i = b ≫ 𝒰.f j) :
-    ((quotientStackToTorsors G).obj x.1).total.left.map b.op (memberPt α x c e j) =
-      ((quotientStackToTorsors G).obj x.1).act (a ≫ (memberTorsorHom α x c e i).f)
+    ((quotientStackToTorsors G).obj x.val).total.left.map b.op (memberPt α x c e j) =
+      ((quotientStackToTorsors G).obj x.val).act (a ≫ (memberTorsorHom α x c e i).f)
         (GroupAlgebraicSpace.overBaseSHomEquiv G Y (c.val a b))⁻¹
-        (((quotientStackToTorsors G).obj x.1).total.left.map a.op (memberPt α x c e i)) := by
+        (((quotientStackToTorsors G).obj x.val).total.left.map a.op (memberPt α x c e i)) := by
   let ρ := trivialActionRigidification G
   let D := ρ.descentDatumOfCocycle (fun i ↦ trivialActionPoint G (𝒰.X i)) c
   let qp := (Stack.quotientPrestack (baseTrivialActionGroupoid G)).p
@@ -653,16 +654,17 @@ lemma memberPt_relation
   let zA := pullbackFiber qp (D.obj i) a
   let Dh : pullbackFiber qp (D.obj i) a ⟶ pullbackFiber qp (D.obj j) b := D.hom q a b rfl hq
   let B : (actionPointwiseCategory (isAlgebraicSpace_baseS 𝒞 S hS) G
-      (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).obj := zA.1
-  let ca : B ⟶ memberPoint (G := G) (𝒰 := 𝒰) i := (IsPreFibered.pullbackMap (D.obj i).2 a).down
+      (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).obj := zA.val
+  let ca : B ⟶ memberPoint (G := G) (𝒰 :=
+      𝒰) i := (IsPreFibered.pullbackMap (D.obj i).property a).down
   let cb : B ⟶ memberPoint (G := G) (𝒰 := 𝒰) j :=
-    (Dh.1 ≫ IsPreFibered.pullbackMap (D.obj j).2 b).down
+    (Dh.val ≫ IsPreFibered.pullbackMap (D.obj j).property b).down
   have key : (Stack.pointwiseToQuotientStack (baseTrivialActionGroupoid G)).map cb ≫
       memberHom x c e j =
       (Stack.pointwiseToQuotientStack (baseTrivialActionGroupoid G)).map ca ≫ memberHom x c e i :=
     ((congrArg (· ≫ memberHom x c e j)
-      ((Stack.toQuotientStack (baseTrivialActionGroupoid G)).map_comp Dh.1
-        (IsPreFibered.pullbackMap (D.obj j).2 b))).trans (Category.assoc _ _ _)).trans
+      ((Stack.toQuotientStack (baseTrivialActionGroupoid G)).map_comp Dh.val
+        (IsPreFibered.pullbackMap (D.obj j).property b))).trans (Category.assoc _ _ _)).trans
       (toQuotientStack_map_descentDatum_hom G x D e a b h)
   have key2 : Fp.map cb ≫ α.inv.app (memberPoint (G := G) (𝒰 := 𝒰) j) ≫
       (trivialActionTorsorEquivalence G).hom.functor.map (memberHom x c e j) =
@@ -683,7 +685,7 @@ lemma memberPt_relation
   -- Evaluate on the unit section of the trivial torsor over the base of `a^* D_i`.
   have key3 := congrArg (fun (m : (actionPointwiseComparison (isAlgebraicSpace_baseS 𝒞 S hS) G
       (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).obj B ⟶
-        (trivialActionTorsorEquivalence G).hom.functor.obj x.1) =>
+        (trivialActionTorsorEquivalence G).hom.functor.obj x.val) =>
       ((TorsorWithMap.forget _ G _).map m).g.app (op B.base)
     (TorsorObj.trivialUnitPt (G := G) B.base (actionPointwiseValue (isAlgebraicSpace_baseS 𝒞 S hS) G
       (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS) B ≫
@@ -698,33 +700,35 @@ lemma memberPt_relation
           (TorsorObj.trivialUnitPt (G := G) B.base _)) at key3
   rw [actionPointwiseComparison_map_g_trivialUnitPt_comp G cb,
     actionPointwiseComparison_map_g_trivialUnitPt_comp G ca] at key3
-  change ((quotientStackToTorsors G).obj x.1).act _ _
-      (((quotientStackToTorsors G).obj x.1).total.left.map cb.base.op (memberPt α x c e j)) =
-    ((quotientStackToTorsors G).obj x.1).act _ _
-      (((quotientStackToTorsors G).obj x.1).total.left.map ca.base.op (memberPt α x c e i)) at key3
+  change ((quotientStackToTorsors G).obj x.val).act _ _
+      (((quotientStackToTorsors G).obj x.val).total.left.map cb.base.op (memberPt α x c e j)) =
+    ((quotientStackToTorsors G).obj x.val).act _ _
+      (((quotientStackToTorsors G).obj x.val).total.left.map ca.base.op
+          (memberPt α x c e i)) at key3
   -- Transport to `Y` along the identification of the base of `a^* D_i` with `Y`.
-  have hB := zA.2.symm
+  have hB := zA.property.symm
   have hca : eqToHom hB ≫ ca.base = a :=
-    ((IsHomLift.fac qp a (IsPreFibered.pullbackMap (D.obj i).2 a)).trans
+    ((IsHomLift.fac qp a (IsPreFibered.pullbackMap (D.obj i).property a)).trans
       (congrArg (eqToHom hB ≫ ·) (Category.comp_id ca.base))).symm
   have hcb : eqToHom hB ≫ cb.base = b := by
-    have := Dh.2
-    exact ((IsHomLift.fac qp (𝟙 Y ≫ b) (Dh.1 ≫ IsPreFibered.pullbackMap (D.obj j).2 b)).trans
+    have := Dh.property
+    exact ((IsHomLift.fac qp (𝟙 Y ≫ b)
+        (Dh.val ≫ IsPreFibered.pullbackMap (D.obj j).property b)).trans
       (congrArg (eqToHom hB ≫ ·) (Category.comp_id cb.base))).symm.trans (Category.id_comp b)
   have key4 := (TorsorObj.map_act _ (eqToHom hB) _ (memberPt_map_over α x c e j cb.base)).symm.trans
-    ((congrArg (((quotientStackToTorsors G).obj x.1).total.left.map (eqToHom hB).op) key3).trans
+    ((congrArg (((quotientStackToTorsors G).obj x.val).total.left.map (eqToHom hB).op) key3).trans
       (TorsorObj.map_act _ (eqToHom hB) _ (memberPt_map_over α x c e i ca.base)))
-  have hpj : ((quotientStackToTorsors G).obj x.1).total.left.map (eqToHom hB).op
-      (((quotientStackToTorsors G).obj x.1).total.left.map cb.base.op (memberPt α x c e j)) =
-      ((quotientStackToTorsors G).obj x.1).total.left.map b.op (memberPt α x c e j) :=
+  have hpj : ((quotientStackToTorsors G).obj x.val).total.left.map (eqToHom hB).op
+      (((quotientStackToTorsors G).obj x.val).total.left.map cb.base.op (memberPt α x c e j)) =
+      ((quotientStackToTorsors G).obj x.val).total.left.map b.op (memberPt α x c e j) :=
     (Functor.map_comp_apply _ cb.base.op (eqToHom hB).op _).symm.trans
-      (congrArg (fun g => ((quotientStackToTorsors G).obj x.1).total.left.map g.op
+      (congrArg (fun g => ((quotientStackToTorsors G).obj x.val).total.left.map g.op
         (memberPt α x c e j)) hcb)
-  have hpi : ((quotientStackToTorsors G).obj x.1).total.left.map (eqToHom hB).op
-      (((quotientStackToTorsors G).obj x.1).total.left.map ca.base.op (memberPt α x c e i)) =
-      ((quotientStackToTorsors G).obj x.1).total.left.map a.op (memberPt α x c e i) :=
+  have hpi : ((quotientStackToTorsors G).obj x.val).total.left.map (eqToHom hB).op
+      (((quotientStackToTorsors G).obj x.val).total.left.map ca.base.op (memberPt α x c e i)) =
+      ((quotientStackToTorsors G).obj x.val).total.left.map a.op (memberPt α x c e i) :=
     (Functor.map_comp_apply _ ca.base.op (eqToHom hB).op _).symm.trans
-      (congrArg (fun g => ((quotientStackToTorsors G).obj x.1).total.left.map g.op
+      (congrArg (fun g => ((quotientStackToTorsors G).obj x.val).total.left.map g.op
         (memberPt α x c e i)) hca)
   have hwj : eqToHom hB ≫ cb.base ≫ (memberTorsorHom α x c e j).f =
       b ≫ (memberTorsorHom α x c e j).f :=
@@ -735,10 +739,9 @@ lemma memberPt_relation
   have key5 := (TorsorObj.act_congr _ hwj rfl hpj).symm.trans
     (key4.trans (TorsorObj.act_congr _ hwi rfl hpi))
   -- The two sections, read in the rigidification by the points of `G`.
-  have := Dh.2
-  have hcomp : qp.IsHomLift b (Dh.1 ≫ IsPreFibered.pullbackMap (D.obj j).2 b) :=
-    @IsHomLift.comp_lift_id_left _ _ _ _ _ _ _ _ _ _ b (IsPreFibered.pullbackMap (D.obj j).2 b)
-      inferInstance Dh.1 Dh.2
+  have := Dh.property
+  have hcomp : qp.IsHomLift b (Dh.val ≫ IsPreFibered.pullbackMap (D.obj j).property b) :=
+    inferInstance
   have hκi : G.obj.X.left.map (eqToHom hB).op
       (show G.Sections B.base from (show G.Sections B.base from yonedaEquiv
         (actionPointwiseGroupElement (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
@@ -752,18 +755,18 @@ lemma memberPt_relation
         (actionPointwiseGroupElement (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
         (isAlgebraicSpace_baseS 𝒞 S hS) cb))⁻¹) =
       GroupAlgebraicSpace.overBaseSHomEquiv G Y
-        (ρ.eltOver b (Dh.1 ≫ IsPreFibered.pullbackMap (D.obj j).2 b)) :=
+        (ρ.eltOver b (Dh.val ≫ IsPreFibered.pullbackMap (D.obj j).property b)) :=
     (congrArg (G.obj.X.left.map (eqToHom hB).op)
       (yonedaEquiv_actionPointwiseGroupElement_inv cb)).trans
       ((GroupAlgebraicSpace.overBaseSHomEquiv_naturality G (eqToHom hB) _).trans rfl)
-  have hel : ρ.eltOver b (Dh.1 ≫ IsPreFibered.pullbackMap (D.obj j).2 b) =
+  have hel : ρ.eltOver b (Dh.val ≫ IsPreFibered.pullbackMap (D.obj j).property b) =
       ρ.fiberElt Dh * ρ.cartElt (D.obj j) b := by
     rw [ρ.eltOver_congr (Category.id_comp b).symm rfl, ρ.eltOver_comp,
       Rigidification.map_op_id_apply (𝒜 := GroupAlgebraicSpace.pointsGrpPresheaf G)]
     rfl
   have key6 := (TorsorObj.act_congr _ rfl (hκj.trans (congrArg _ hel)) rfl).symm.trans
     (key5.trans (TorsorObj.act_congr _ rfl hκi rfl))
-  let Tx := (quotientStackToTorsors G).obj x.1
+  let Tx := (quotientStackToTorsors G).obj x.val
   have hw : b ≫ (memberTorsorHom α x c e j).f = a ≫ (memberTorsorHom α x c e i).f := by
     rw [memberTorsorHom_f α x c e hα, memberTorsorHom_f α x c e hα, ← Category.assoc,
       ← Category.assoc, h]
@@ -877,10 +880,10 @@ theorem isTorsionClass_of_isOfFinAddOrder_quotientStackTrivialActionClass {T : B
       (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj
         ((trivialActionRigidification G).descentDatumOfCocycle
           (fun i ↦ trivialActionPoint G (𝒰.X i)) c))
-    (hx : IsOfFinAddOrder (quotientStackTrivialActionClass.{w'} G x.1)) : c.IsTorsionClass := by
+    (hx : IsOfFinAddOrder (quotientStackTrivialActionClass.{w'} G x.val)) : c.IsTorsionClass := by
   obtain ⟨α, hα⟩ := (quotientStackTorsorEquivalence (isAlgebraicSpace_baseS 𝒞 S hS) G
-    (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).2
-  let Tx := (quotientStackToTorsors G).obj x.1
+    (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).property
+  let Tx := (quotientStackToTorsors G).obj x.val
   have hU := quotientStackToTorsors_obj_U x
   let E : PreZeroHypercover.{w} Tx.U :=
     { I₀ := 𝒰.I₀, X := 𝒰.X, f := fun i ↦ 𝒰.f i ≫ eqToHom hU.symm }
@@ -889,12 +892,12 @@ theorem isTorsionClass_of_isOfFinAddOrder_quotientStackTrivialActionClass {T : B
     let : HasBinaryProducts (Over Tx.U) := Over.ConstructProducts.over_binaryProduct_of_pullback
     hasFiniteProducts_of_has_binary_and_terminal
   have hf : ∀ i, (memberTorsorHom α x c e i).f = E.f i := memberTorsorHom_f α x c e hα
-  let σ : ∀ i, Tx.abelianTorsor.1.presheaf.obj (op (Over.mk (E.f i))) :=
+  let σ : ∀ i, Tx.abelianTorsor.val.presheaf.obj (op (Over.mk (E.f i))) :=
     fun i ↦ ⟨memberPt α x c e i, (memberPt_over α x c e i).trans (hf i)⟩
   have hF : IsOfFinAddOrder (torsorIsoClassesEquivH1.{w'} _
       (Quotient.mk (torsorSetoid _) Tx.abelianTorsor)) :=
     (isOfFinAddOrder_cast_iff
-      (Functor.congr_obj (quotientStackToTorsors_comp_torsorProjection G) x.1) _).1 hx
+      (Functor.congr_obj (quotientStackToTorsors_comp_torsorProjection G) x.val) _).1 hx
   obtain ⟨n, hn, τ, hτ⟩ := exists_nsmul_torsorDifference_eq_of_isOfFinAddOrder E
     (GroupAlgebraicSpace.pointsSheaf G) hE Tx.abelianTorsor σ hF
   refine ⟨n, hn, fun i ↦ (GroupAlgebraicSpace.sectionsMulEquiv G (𝒰.X i)
@@ -906,8 +909,8 @@ theorem isTorsionClass_of_isOfFinAddOrder_quotientStackTrivialActionClass {T : B
     change b ≫ 𝒰.f i₂ ≫ eqToHom hU.symm = a ≫ 𝒰.f i₁ ≫ eqToHom hU.symm
     rw [← Category.assoc, ← Category.assoc, hab])
   have hrel := memberPt_relation α x c e hα a b hab
-  have hdiff : torsorDifference _ Tx.abelianTorsor (op W) (Tx.abelianTorsor.1.presheaf.map b'.op
-      (σ i₂)) (Tx.abelianTorsor.1.presheaf.map a'.op (σ i₁)) =
+  have hdiff : torsorDifference _ Tx.abelianTorsor (op W) (Tx.abelianTorsor.val.presheaf.map b'.op
+      (σ i₂)) (Tx.abelianTorsor.val.presheaf.map a'.op (σ i₁)) =
       Additive.ofMul (GroupAlgebraicSpace.overBaseSHomEquiv G Y (c.val a b))⁻¹ := by
     refine torsorDifference_eq_of_act _ _ _ _ _ _ (Subtype.ext ?_)
     refine Eq.trans ?_ hrel.symm

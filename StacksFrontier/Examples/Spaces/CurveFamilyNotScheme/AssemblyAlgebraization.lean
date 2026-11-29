@@ -146,14 +146,14 @@ def principalChart (z : cubicBlowup k h3) : (cubicBlowup k h3).affineOpens :=
     (isEffectiveCartierDivisor_strictTransformCentralFibre k h3) z).choose_spec.choose⟩
 
 /-- `z` lies in its principal chart. -/
-theorem mem_principalChart (z : cubicBlowup k h3) : z ∈ ((principalChart k h3 z).1 : Set _) :=
+theorem mem_principalChart (z : cubicBlowup k h3) : z ∈ ((principalChart k h3 z).val : Set _) :=
   (Stacks.Divisors.exists_affineOpen_ideal_eq_span_of_isEffectiveCartierDivisor
     (strictTransformCentralFibre k h3)
     (isEffectiveCartierDivisor_strictTransformCentralFibre k h3) z).choose_spec.choose_spec.1
 
 /-- On a principal chart, `C` is cut out by a nonzerodivisor. -/
 theorem exists_ideal_principalChart_eq_span (z : cubicBlowup k h3) :
-    ∃ t : Γ(cubicBlowup k h3, (principalChart k h3 z).1),
+    ∃ t : Γ(cubicBlowup k h3, (principalChart k h3 z).val),
       t ∈ nonZeroDivisors _ ∧
         (strictTransformCentralFibre k h3).ideal (principalChart k h3 z) = Ideal.span {t} := by
   obtain ⟨t, ht, he⟩ :=
@@ -163,7 +163,7 @@ theorem exists_ideal_principalChart_eq_span (z : cubicBlowup k h3) :
   exact ⟨t, ht.mem_nonZeroDivisors, he⟩
 
 /-- The principal charts cover `Z`. -/
-theorem iSup_principalChart : ⨆ z, (principalChart k h3 z).1 = ⊤ :=
+theorem iSup_principalChart : ⨆ z, (principalChart k h3 z).val = ⊤ :=
   eq_top_iff.mpr fun z _ => Opens.mem_iSup.mpr ⟨z, mem_principalChart k h3 z⟩
 
 /-! ### The adic tower and its algebraization -/

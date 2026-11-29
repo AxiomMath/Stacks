@@ -182,7 +182,7 @@ private theorem finite_kaehlerDifferential_of_finite_frobenius_range
     rw [d.leibniz_pow, ← Nat.cast_smul_eq_nsmul S]
     simp
   have dsmul (c : T) (x : S) : d ((c : S) * x) = (c : S) • d x := by
-    obtain ⟨a, ha⟩ := c.2
+    obtain ⟨a, ha⟩ := c.property
     rw [← ha, frobenius_def, d.leibniz]
     simp [dpow]
   have hDx (x : S) : d x ∈ Q := by

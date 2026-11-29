@@ -235,7 +235,7 @@ theorem existsAwayFlatFinitePresentationOfFlatAtPrime_of_finitePresentation_atPr
     rw [map_smul, ← ht', Submonoid.coe_mul, mul_smul]
   choose u hu using hwit
   set g₃ : S := ∏ m ∈ T, (u m : S) with hg₃def
-  have hg₃q : g₃ ∉ q.asIdeal := q.asIdeal.primeCompl.prod_mem fun m _ => (u m).2
+  have hg₃q : g₃ ∉ q.asIdeal := q.asIdeal.primeCompl.prod_mem fun m _ => (u m).property
   have hg₃surj : ∀ m : M, g₃ • m ∈ LinearMap.range φ := by
     have hsub : (T : Set M) ⊆
         ((LinearMap.range φ).comap (LinearMap.lsmul S M g₃) : Submodule S M) := by
@@ -274,10 +274,10 @@ theorem existsAwayFlatFinitePresentationOfFlatAtPrime_of_finitePresentation_atPr
       rintro a ⟨n, rfl⟩ hap
       exact hg₁p (p.isPrime.mem_of_pow_mem n hap)
     by_cases hple : p.asIdeal ≤ q.asIdeal
-    · obtain ⟨s, hs⟩ := hkerq (k : M') k.2
+    · obtain ⟨s, hs⟩ := hkerq (k : M') k.property
       have hsann : (s : S) ∈ (Submodule.span S {k}).annihilator :=
         (Submodule.mem_annihilator_span_singleton k (s : S)).mpr (Subtype.ext hs)
-      exact s.2 (hple (hk.left.right hsann))
+      exact s.property (hple (hk.left.right hsann))
     · have hpB : p ∈ {p ∈ {p ∈ weakAss S M' |
           p ∈ Set.range (localizationComap (Submonoid.powers g₁))} |
           ¬ p.asIdeal ≤ q.asIdeal} := ⟨⟨hpM', hrange⟩, hple⟩

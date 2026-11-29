@@ -60,7 +60,7 @@ public theorem sourceLevelEq
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
     {R : CompleteLocalAlgCat.{u, v, w} Λ k}
     (X : FormalObject (Functor.Elements.π (restrictedCoyoneda R)))
-    (n : ℕ) : (X.level n).1 = AdicTruncation.obj X.base n :=
+    (n : ℕ) : (X.level n).obj = AdicTruncation.obj X.base n :=
   X.level_eq n
 
 /-- The maximal ideal of the `n`-th adic truncation of a complete local algebra is nilpotent
@@ -87,7 +87,7 @@ private noncomputable def sourceAdicSection
     AdicSection
       (artinianToComplete ⋙ coyoneda.obj (Opposite.op R)) X.base where
   value n := (restrictedCoyoneda R).map
-    (eqToHom (sourceLevelEq X n)) (X.level n).2
+    (eqToHom (sourceLevelEq X n)) (X.level n).val
   compatible n := by
     let q := Functor.Elements.π (restrictedCoyoneda R)
     let f := (AdicTruncation.transitionNat n).app X.base
@@ -132,7 +132,7 @@ private theorem sourceBaseMap_quotient
     (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal X.base n)).comp
         (sourceBaseMap X).hom =
       (artinianToComplete.map (eqToHom (sourceLevelEq X n))).hom.comp
-        (X.level n).2.hom := by
+        (X.level n).val.hom := by
   have hs : (coyonedaIsoAdicCompletion R).hom.app X.base (sourceBaseMap X) =
       sourceAdicSection X := by
     change ((coyonedaIsoAdicCompletion R).inv.app X.base ≫
@@ -143,7 +143,7 @@ private theorem sourceBaseMap_quotient
   have h := congrArg (fun s => (s.value n).hom) hs
   rw [coyonedaIsoAdicCompletion_hom_apply] at h
   rw [h]
-  exact restrictedCoyoneda_map_hom (eqToHom (sourceLevelEq X n)) (X.level n).2
+  exact restrictedCoyoneda_map_hom (eqToHom (sourceLevelEq X n)) (X.level n).val
 
 /-- A formal object admits a morphism to the image, under the completion of its own associated
 morphism, of every formal object of the functor it prorepresents. -/
@@ -174,7 +174,7 @@ public theorem nonempty_hom_completionMap_obj
         (AdicTruncation.map f n).hom.comp
             (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) =
           (artinianToComplete.map (eqToHom (sourceLevelEq X₀ n))).hom.comp
-            αn.2.hom :=
+            αn.val.hom :=
       sourceBaseMap_quotient X₀ n
     have htq :
         ((t n).hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n))) =
@@ -183,7 +183,7 @@ public theorem nonempty_hom_completionMap_obj
         (t n ≫ M.factor αn ≫ eqToHom (sourceLevelEq X₀ n)).hom.comp
             (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) =
           (artinianToComplete.map (eqToHom (sourceLevelEq X₀ n))).hom.comp
-            αn.2.hom := by
+            αn.val.hom := by
       change ((artinianToComplete.map (eqToHom (sourceLevelEq X₀ n))).hom).comp
           ((M.factor αn).hom.comp
             ((t n).hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)))) = _

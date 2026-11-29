@@ -226,7 +226,7 @@ def valIdeal (V : ValuationSubring K) (R : Subalgebra k K) (hR : ∀ x ∈ R, x 
   smul_mem' c x hx := by
     change V.valuation ((c : K) * x) < 1
     rw [map_mul]
-    exact (mul_le_of_le_one_left' ((V.valuation_le_one_iff _).mpr (hR _ c.2))).trans_lt hx
+    exact (mul_le_of_le_one_left' ((V.valuation_le_one_iff _).mpr (hR _ c.property))).trans_lt hx
 
 /-- The ideal `valIdeal V R hR` is prime. -/
 theorem valIdeal_isPrime (V : ValuationSubring K) (R : Subalgebra k K) (hR : ∀ x ∈ R, x ∈ V) :
@@ -254,7 +254,7 @@ def maxIdeal {S : Type*} [CommRing S] [IsLocalRing S] [Algebra k S] (ρ : S →�
     exact ⟨w + w', add_mem hw hw', by rw [map_add, hwx, hwy]; rfl⟩
   smul_mem' c x := by
     rintro ⟨w, hw, hwx⟩
-    obtain ⟨c', hc'⟩ := hR c.2
+    obtain ⟨c', hc'⟩ := hR c.property
     have hc'' : ρ c' = c := hc'
     exact ⟨c' * w, Ideal.mul_mem_left _ _ hw, by rw [map_mul, hc'', hwx]; rfl⟩
 
@@ -296,7 +296,7 @@ theorem maxIdeal_isMaximal {S : Type*} [CommRing S] [IsLocalRing S] [Algebra k S
     have : (1 : S) ∈ maximalIdeal S :=
       mem_maximalIdeal_of_map_eq ρ.toRingHom hw (by simpa using h1.symm)
     exact (Ideal.ne_top_iff_one _).mp (maximalIdeal.isMaximal S).ne_top this
-  · obtain ⟨w, hw⟩ := hR x.2
+  · obtain ⟨w, hw⟩ := hR x.property
     exact one_mem_of_map_mem ρ R hint (fun w y hw hy => hle ⟨w, hw, hy⟩) hw
       (fun h => hx ⟨w, h, hw⟩) hxJ
 
@@ -665,7 +665,7 @@ theorem exists_prime_specializing
       rw [RingHom.mem_ker] at hw; simp [hw]⟩, ?_, ?_, ?_⟩
   · intro hle
     obtain ⟨x₀, hx₀, hx₀0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h𝔡0
-    obtain ⟨w, hw⟩ := hRr x₀.2
+    obtain ⟨w, hw⟩ := hRr x₀.property
     have hwQ : w ∈ Q := ⟨1, hone, x₀, hx₀, by
       change (1 : K) * ρr w = x₀; rw [one_mul]; exact hw⟩
     have := hle hwQ

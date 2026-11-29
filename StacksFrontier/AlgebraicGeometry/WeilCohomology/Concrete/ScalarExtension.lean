@@ -451,7 +451,7 @@ variable {k : Type u} [Field k] {F : Type w} [Field F] (W : WeilData k F)
 /-- Pullback `f^* : H^0(Y) → H^0(X)` on degree-zero parts. -/
 def H0.pullHom {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) : W.H0 Y →ₐ[F] W.H0 X
     :=
-  ((W.pull f).comp (W.H0 Y).val).codRestrict (W.H0 X) fun c => W.pull_grade f 0 _ c.2
+  ((W.pull f).comp (W.H0 Y).val).codRestrict (W.H0 X) fun c => W.pull_grade f 0 _ c.property
 
 /-- As a class in `H^*(X)`, `H0.pullHom W f c` is `f^*c`. -/
 @[simp]
@@ -470,7 +470,7 @@ theorem bijective_H0_val_of_grade_eq_bot {X : (SmoothProjectiveScheme k).FullSub
 def kunnethH0 (X Y : (SmoothProjectiveScheme k).FullSubcategory) :
     W.H X ⊗[F] W.H0 Y →ₐ[F] W.H (prod X Y) :=
   Algebra.TensorProduct.lift (W.pull (fst X Y)) ((W.pull (snd X Y)).comp (W.H0 Y).val)
-    fun _a b => (W.mul_comm_of_mem_grade_zero _ (W.pull_grade (snd X Y) 0 _ b.2) _).symm
+    fun _a b => (W.mul_comm_of_mem_grade_zero _ (W.pull_grade (snd X Y) 0 _ b.property) _).symm
 
 /-- The Künneth map `kunnethH0` sends `a ⊗ b` to `pr₁^*a ∪ pr₂^*b`. -/
 @[simp]
@@ -592,7 +592,7 @@ theorem scalarExtensionMap_tmul_mem_grade {i : ℤ} {a : W.H (ofOver k π hπ)}
     (ha : a ∈ W.grade _ i) (b : W.H0 (spec k k'')) :
     W.scalarExtensionMap π hπ (a ⊗ₜ b) ∈ W.grade (baseChangeObj k π hπ (k'' := k'')) i := by
   rw [scalarExtensionMap_tmul, ← add_zero i]
-  exact SetLike.GradedMul.mul_mem (W.pull_grade _ i a ha) (W.pull_grade _ 0 _ b.2)
+  exact SetLike.GradedMul.mul_mem (W.pull_grade _ i a ha) (W.pull_grade _ 0 _ b.property)
 
 variable (hzero : ∀ (A : Type u) [CommRing A] [Algebra k A] [Module.Finite k A]
     [Algebra.Etale k A] (i : ℤ), i ≠ 0 → W.grade (spec k A) i = ⊥)

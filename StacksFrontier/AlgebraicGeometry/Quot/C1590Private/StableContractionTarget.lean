@@ -143,7 +143,7 @@ theorem IsStableContraction.hasGenusTwoNoRationalTailNoRationalBridge [IsProper 
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop))
   have : IsReduced Y := h.isReduced
   obtain ⟨hω, hL⟩ := h.isAmple
-  have : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) := hω
   have hL' : Scheme.Modules.IsAmple Y
       (Stacks.Duality.dualizingSheafOverField (Y ↘ Spec (.of k))) := hL

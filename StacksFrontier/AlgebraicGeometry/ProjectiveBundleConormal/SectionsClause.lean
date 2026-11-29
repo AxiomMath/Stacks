@@ -485,7 +485,7 @@ def projectiveBundleConormalIso {σ : X ⟶ projectiveBundle X E}
     (hqe : (tautologicalDatum E).pullbackQuotientMap σ hσ ≫ e.hom = Q.q) :
     haveI := isClosedImmersion_of_section_projectiveBundleToBase X E σ hσ
     kernel Q.q ⊗
-        Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1) ≅
+        Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1) ≅
       Stacks.Conormal.conormalSheaf σ :=
   haveI := isClosedImmersion_of_section_projectiveBundleToBase X E σ hσ
   haveI := isIso_conormalCanonicalMap E Q (presentationSection_comp_toBase E σ hσ)

@@ -84,7 +84,7 @@ theorem toSite_bijective
   · have mem := fun w : (functor (B.inclusion.map f) σ hσ ⋙ forget GrpCat).obj
         (op (siteOver B hk T)) =>
       (mem_group_iff (B.inclusion.map f) σ hσ _ _).1
-        (Multiplicative.toAdd w : group (B.inclusion.map f) σ hσ (siteOver B hk T)).2
+        (Multiplicative.toAdd w : group (B.inclusion.map f) σ hσ (siteOver B hk T)).property
     exact ext_functor (B.inclusion.map f) σ hσ
       (Stacks.PicardFunctor.eq_of_schemePullbackClass_baseChangeSection_eq_zero B hX hk f
         σ hσ hOiso T _ _ (mem x) (mem y) hxy)

@@ -39,8 +39,21 @@ variable {X : Scheme.{u}} (𝒞 : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒞] {V : X.Opens}
   (hV : IsAffineOpen V)
 
-/-- The twist datum of the projective bundle of `𝒞 ⊕ 𝒪_X`. -/
-abbrev twistData := projectiveBundleTwistData (module 𝒞) (bundlePieces (module 𝒞))
+/-- The canonical twist datum of the projective bundle of a finite locally free module, with the
+quasi-coherence of the pieces of its symmetric algebra supplied by `bundlePieces`. -/
+abbrev twistDataOf (E : X.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
+    Stacks.AlgebraicGeometry.RelativeProjTwists.TwistData
+      (schemeSheafGradedAlgebra E (bundlePieces E)) :=
+  projectiveBundleTwistData E (bundlePieces E)
+
+/-- The twist datum of the projective bundle of `𝒞 ⊕ 𝒪_X`.
+
+It is `twistDataOf (module 𝒞)`, so that its value carries no proof: written as
+`projectiveBundleTwistData (module 𝒞) (bundlePieces (module 𝒞))`, the proof would be abstracted
+into an auxiliary theorem and the datum would no longer be spelled as in the statements about it,
+which the kernel reconciles by evaluating the glued twists. -/
+abbrev twistData := twistDataOf (module 𝒞)
 
 /-- The standard open `D₊(T)` of the chart over `V`. -/
 abbrev chartD : (AlgebraicGeometry.Proj ((symAlg 𝒞).grading V)).Opens :=
@@ -71,7 +84,7 @@ theorem openW_le' : openW 𝒞 hV ≤ (relativeProj (symAlg 𝒞)).toBase ⁻¹�
 def chartY (m : Γ(𝒞, V)) :
     Γ(AlgebraicGeometry.Proj ((symAlg 𝒞).grading V), chartD 𝒞 (V := V)) :=
   (AlgebraicGeometry.Proj.awayToSection ((symAlg 𝒞).grading V) _).hom
-    (HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) (chartT 𝒞 V).2 1
+    (HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) (chartT 𝒞 V).property 1
       ((chartE 𝒞 m : (symAlg 𝒞).grading V 1) : (symAlg 𝒞).sectionRing V)
       (by simp))
 
@@ -186,7 +199,7 @@ theorem chartOpen_le (q : (symAlg 𝒞).grading V 1) :
 def chartRatio (p q : (symAlg 𝒞).grading V 1) : Γ(space 𝒞, chartOpen 𝒞 hV q) :=
   ((chart 𝒞 V hV).appIso _).inv
     ((AlgebraicGeometry.Proj.awayToSection ((symAlg 𝒞).grading V) _).hom
-      (HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) q.2 1
+      (HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) q.property 1
         (p : (symAlg 𝒞).sectionRing V) (by simp)))
 
 /-- The chart comparison on `D₊(q)`, at a degree-one homogeneous section. -/

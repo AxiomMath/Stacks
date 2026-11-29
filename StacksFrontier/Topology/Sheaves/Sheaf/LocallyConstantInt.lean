@@ -65,36 +65,37 @@ theorem isSheaf_locallyConstantIntPresheaf : (locallyConstantIntPresheaf X).IsSh
   rw [Presheaf.isSheaf_iff_isSheafUniqueGluing]
   intro ι U sf hsf
   have hpt := locallyConstantIntPresheaf_isCompatible_apply X hsf
-  have hmem : ∀ y : ((iSup U : Opens X) : Set X), ∃ i, y.1 ∈ U i :=
-    fun y => Opens.mem_iSup.mp y.2
+  have hmem : ∀ y : ((iSup U : Opens X) : Set X), ∃ i, y.val ∈ U i :=
+    fun y => Opens.mem_iSup.mp y.property
   choose idx hidx using hmem
   let g : ((iSup U : Opens X) : Set X) → ℤ := fun y =>
-    (sf (idx y) : LocallyConstant (U (idx y) : Set X) ℤ) ⟨y.1, hidx y⟩
+    (sf (idx y) : LocallyConstant (U (idx y) : Set X) ℤ) ⟨y.val, hidx y⟩
   have hg : IsLocallyConstant g := by
     rw [IsLocallyConstant.iff_exists_open]
     intro y₀
     set i₀ := idx y₀
     set s₀ : LocallyConstant (U i₀ : Set X) ℤ := sf i₀
-    set F : Set (U i₀ : Set X) := {p | s₀ p = s₀ ⟨y₀.1, hidx y₀⟩}
+    set F : Set (U i₀ : Set X) := {p | s₀ p = s₀ ⟨y₀.val, hidx y₀⟩}
     set T : Set X := (Subtype.val : ↥(U i₀ : Set X) → X) '' F
     have hF : IsOpen T :=
-      (U i₀).isOpen.isOpenMap_subtype_val _ (s₀.isLocallyConstant.isOpen_fiber _)
-    refine ⟨Subtype.val ⁻¹' T, hF.preimage continuous_subtype_val,
-      ⟨⟨y₀.1, hidx y₀⟩, rfl, rfl⟩, ?_⟩
+      (U i₀).isOpen.isOpenMap_subtypeVal _ (s₀.isLocallyConstant.isOpen_fiber _)
+    refine ⟨Subtype.val ⁻¹' T, hF.preimage continuous_subtypeVal,
+      ⟨⟨y₀.val, hidx y₀⟩, rfl, rfl⟩, ?_⟩
     rintro y ⟨p, hp, hpy⟩
-    have hy : y.1 ∈ U i₀ := hpy ▸ p.2
-    change (sf (idx y) : LocallyConstant (U (idx y) : Set X) ℤ) ⟨y.1, hidx y⟩ = s₀ ⟨y₀.1, hidx y₀⟩
-    rw [hpt (idx y) i₀ y.1 (hidx y) hy, ← hp]
+    have hy : y.val ∈ U i₀ := hpy ▸ p.property
+    change (sf (idx y) : LocallyConstant (U (idx y) : Set X) ℤ) ⟨y.val,
+        hidx y⟩ = s₀ ⟨y₀.val, hidx y₀⟩
+    rw [hpt (idx y) i₀ y.val (hidx y) hy, ← hp]
     exact congrArg s₀ (Subtype.ext hpy.symm)
   refine ⟨(⟨g, hg⟩ : LocallyConstant ((iSup U : Opens X) : Set X) ℤ), ?_, ?_⟩
   · intro i
     refine LocallyConstant.ext fun y => ?_
-    change (sf (idx _) : LocallyConstant (U (idx _) : Set X) ℤ) ⟨y.1, hidx _⟩ =
+    change (sf (idx _) : LocallyConstant (U (idx _) : Set X) ℤ) ⟨y.val, hidx _⟩ =
       (sf i : LocallyConstant (U i : Set X) ℤ) y
-    exact hpt _ i y.1 _ y.2
+    exact hpt _ i y.val _ y.property
   · intro s hs
     refine LocallyConstant.ext fun y => ?_
-    have h := congrArg (fun f : LocallyConstant (U (idx y) : Set X) ℤ => f ⟨y.1, hidx y⟩)
+    have h := congrArg (fun f : LocallyConstant (U (idx y) : Set X) ℤ => f ⟨y.val, hidx y⟩)
       (hs (idx y))
     exact h
 
@@ -148,14 +149,14 @@ instance isLocallySurjective_constToLocallyConstantInt :
     let F : Set (V : Set X) := {p | s' p = s' ⟨y, hy⟩}
     set T : Set X := (Subtype.val : ↥(V : Set X) → X) '' F
     have hF : IsOpen T :=
-      V.isOpen.isOpenMap_subtype_val _ (s'.isLocallyConstant.isOpen_fiber _)
+      V.isOpen.isOpenMap_subtypeVal _ (s'.isLocallyConstant.isOpen_fiber _)
     have hle : (⟨T, hF⟩ : Opens X) ≤ V := by
       rintro _ ⟨p, -, rfl⟩
-      exact p.2
+      exact p.property
     refine ⟨⟨T, hF⟩, homOfLE hle, ⟨ULift.up (s' ⟨y, hy⟩), ?_⟩, ⟨⟨y, hy⟩, rfl, rfl⟩⟩
     refine LocallyConstant.ext fun q => ?_
-    obtain ⟨p, hp, hpq⟩ := q.2
-    change s' ⟨y, hy⟩ = s' ⟨q.1, hle q.2⟩
+    obtain ⟨p, hp, hpq⟩ := q.property
+    change s' ⟨y, hy⟩ = s' ⟨q.val, hle q.property⟩
     rw [← hp]
     exact congrArg s' (Subtype.ext hpq)
 

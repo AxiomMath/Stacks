@@ -190,7 +190,7 @@ private theorem genericFiniteSeparable_of_functionField {X Y : Scheme.{u}} (g : 
     letI : Algebra (Y.residueField (g (genericPoint X))) (X.residueField (genericPoint X)) :=
       (g.residueFieldMap (genericPoint X)).hom.toAlgebra
     (Module.Finite (Y.residueField (g (genericPoint X))) (X.residueField (genericPoint X)) ∧
-      Algebra.IsSeparableExtension (Y.residueField (g (genericPoint X)))
+      Algebra.IsTranscendentalSeparable (Y.residueField (g (genericPoint X)))
         (X.residueField (genericPoint X))) := by
   let : Algebra Y.functionField X.functionField := (functionFieldMap g).toAlgebra
   let : Algebra (Y.residueField (g (genericPoint X))) (X.residueField (genericPoint X)) :=
@@ -202,9 +202,9 @@ private theorem genericFiniteSeparable_of_functionField {X Y : Scheme.{u}} (g : 
       (genericResidueEquiv X).toRingHom.comp
         (algebraMap Y.functionField X.functionField) :=
     residueFieldMap_comp_genericResidueEquivOfDominant g
-  refine ⟨?_, isSeparableExtension_of_isSeparable _ _
+  refine ⟨?_, ((Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic _ _).mp
     (Algebra.IsSeparable.of_equiv_equiv (genericResidueEquivOfDominant g)
-      (genericResidueEquiv X) hc)⟩
+      (genericResidueEquiv X) hc)).1⟩
   have hrank := Algebra.finrank_eq_of_equiv_equiv (genericResidueEquivOfDominant g)
     (genericResidueEquiv X) hc
   exact Module.finite_of_finrank_pos (hrank ▸ Module.finrank_pos)

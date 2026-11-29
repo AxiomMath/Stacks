@@ -99,7 +99,7 @@ theorem toSquareBlock_mul_of_isGradedUpper {S U : Matrix ι ι R} (hS : IsGraded
   rw [← Fintype.sum_subtype_add_sum_subtype (fun k => d k = t)]
   have h0 : ∑ k : {k // ¬ d k = t}, S i k * U k j = 0 := by
     refine Finset.sum_eq_zero fun k _ => ?_
-    rcases lt_or_gt_of_ne k.2 with h | h
+    rcases lt_or_gt_of_ne k.property with h | h
     · rw [hS i k (hi ▸ h), zero_mul]
     · rw [hU k j (hj ▸ h), mul_zero]
   rw [h0, add_zero]

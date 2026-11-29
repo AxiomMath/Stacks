@@ -31,12 +31,13 @@ deformation does not suffice.
 * [Stacks Project, Tag 0DZK](https://stacks.math.columbia.edu/tag/0DZK)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory Deformation Deformation.Artin
-
-attribute [-instance] AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
 

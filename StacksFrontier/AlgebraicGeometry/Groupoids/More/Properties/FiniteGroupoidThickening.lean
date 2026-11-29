@@ -12,6 +12,7 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteLocallyFree.BaseC
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteStratificationInvariant
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteStratificationRankSheaf
 public import StacksFrontier.AlgebraicGeometry.Thickenings
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # An invariant thickening of a finite groupoid on which the structure maps are free

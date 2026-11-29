@@ -46,15 +46,22 @@ which Stacks 0D0T is available, is
 * [Stacks Project, Tag 0D0T](https://stacks.math.columbia.edu/tag/0D0T)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 universe w u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
 
 namespace AlgebraicGeometry.Space
 

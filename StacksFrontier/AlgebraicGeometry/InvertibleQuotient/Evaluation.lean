@@ -219,22 +219,22 @@ theorem inverseQuotientBaseChange_evaluation
         modulePushforward_isRightAdjoint g.toLRSHom.toShHom
     letI := Q.invertible
     letI := Q'.invertible
-    let N := tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1)
+    let N := tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1)
     (Scheme.Modules.pullback g).map
-        (tensorPowerSuccIso X.presheaf X.ringCatSheaf.2 Q.L (-1)).hom ≫
+        (tensorPowerSuccIso X.presheaf X.ringCatSheaf.property Q.L (-1)).hom ≫
       (Scheme.Modules.pullback g).map
-        (tensorPowerReindex X.presheaf X.ringCatSheaf.2 Q.L
+        (tensorPowerReindex X.presheaf X.ringCatSheaf.property Q.L
           (show (-1 : ℤ) + 1 = 0 by omega)).hom ≫
       (Scheme.Modules.pullback g).map
-        (eqToHom (tensorPower_zero X.presheaf X.ringCatSheaf.2 Q.L)) ≫
+        (eqToHom (tensorPower_zero X.presheaf X.ringCatSheaf.property Q.L)) ≫
       _root_.SheafOfModules.pullbackObjUnitToUnit (structureSheafHom g.toLRSHom.toShHom) =
     (Stacks.RingedSpace.comparisonBifunctorIso g.toLRSHom.toShHom).hom.app (N, Q.L) ≫
-      (tensorProductIso X'.presheaf X'.ringCatSheaf.2
+      (tensorProductIso X'.presheaf X'.ringCatSheaf.property
         (inverseQuotientBaseChange g E E' Q Q' hL) hL.symm).hom ≫
-      (tensorPowerSuccIso X'.presheaf X'.ringCatSheaf.2 Q'.L (-1)).hom ≫
-      (tensorPowerReindex X'.presheaf X'.ringCatSheaf.2 Q'.L
+      (tensorPowerSuccIso X'.presheaf X'.ringCatSheaf.property Q'.L (-1)).hom ≫
+      (tensorPowerReindex X'.presheaf X'.ringCatSheaf.property Q'.L
         (show (-1 : ℤ) + 1 = 0 by omega)).hom ≫
-      eqToHom (tensorPower_zero X'.presheaf X'.ringCatSheaf.2 Q'.L) := by
+      eqToHom (tensorPower_zero X'.presheaf X'.ringCatSheaf.property Q'.L) := by
   let _ := Q.invertible
   let _ := Q'.invertible
   let _ : (_root_.SheafOfModules.pushforward
@@ -245,14 +245,14 @@ theorem inverseQuotientBaseChange_evaluation
   erw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc]
   refine Eq.trans
     (Stacks.RingedSpace.comparison_comp_tensorIsoUnitPullback_hom g.toLRSHom.toShHom
-      (tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1)) Q.L
-      (tensorPowerSuccIso X.presheaf X.ringCatSheaf.2 Q.L (-1))
+      (tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1)) Q.L
+      (tensorPowerSuccIso X.presheaf X.ringCatSheaf.property Q.L (-1))
       (Stacks.RingedSpace.isIso_comparison _ _ _)).symm ?_
   exact congrArg
     (fun k => Stacks.RingedSpace.comparison g.toLRSHom.toShHom
-      (tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1)) Q.L ≫ k)
-    (isoTensorPowerNegOne_evaluation X'.presheaf X'.ringCatSheaf.2 Q'.L
-      ((Scheme.Modules.pullback g).obj (tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1)))
+      (tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1)) Q.L ≫ k)
+    (isoTensorPowerNegOne_evaluation X'.presheaf X'.ringCatSheaf.property Q'.L
+      ((Scheme.Modules.pullback g).obj (tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1)))
       ((Scheme.Modules.pullback g).obj Q.L) hL
       (inverseQuotientBaseChangePairing g Q.L)).symm
 

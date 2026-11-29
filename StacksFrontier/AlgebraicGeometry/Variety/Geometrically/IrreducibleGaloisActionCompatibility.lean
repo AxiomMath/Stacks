@@ -105,9 +105,10 @@ public theorem galoisActionOnGeometricIrreducibleComponents_fixed_iff_and_compat
         ∃ T : irreducibleComponents X,
           GeometricallyIrreducible
             ((Scheme.IdealSheafData.vanishingIdeal
-                ⟨(T : Set X), isClosed_of_mem_irreducibleComponents T.1 T.2⟩).subschemeι ≫ f) ∧
+                ⟨(T : Set X),
+                    isClosed_of_mem_irreducibleComponents T.val T.property⟩).subschemeι ≫ f) ∧
           (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
-            (T : Set X) = Tbar.1) ∧
+            (T : Set X) = Tbar.val) ∧
     ∀ (k' ksep' : Type u) [Field k'] [Field ksep']
       [Algebra k k'] [Algebra k' ksep'] [Algebra k ksep'] [Algebra ksep ksep']
       [IsScalarTower k k' ksep'] [IsScalarTower k ksep ksep'] [IsSepClosure k' ksep'],

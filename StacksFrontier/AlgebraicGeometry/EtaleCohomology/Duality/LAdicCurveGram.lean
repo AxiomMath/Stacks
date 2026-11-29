@@ -38,39 +38,27 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
--- the structure projections of `Stacks.Models.RegularModelSituation` are global instances whose
--- conclusions (`Field ?k`, `QuasiCompact ?f`, ...) match every goal and send instance search
--- through `Submodule ?R ?R`; they are irrelevant here
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1] [Fact ℓ.Prime]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
 local instance : QuasiSeparatedSpace X.obj :=
-  @AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace X.1
-    (inferInstance : AlgebraicGeometry.IsNoetherian X.1).toIsLocallyNoetherian
+  @AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace X.obj
+    (inferInstance : AlgebraicGeometry.IsNoetherian X.obj).toIsLocallyNoetherian
 
 include hcard in
 /-- **The levels of `H¹(X_k̄, ℤ_ℓ)` are killed by `ℓⁿ⁺¹`.** -/

@@ -33,6 +33,16 @@ resolutions: for `J^•` an injective resolution of `ℱ`, `J'^•` one of `ℱ'
 * [Stacks Project, Tag 05TN](https://stacks.math.columbia.edu/tag/05TN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -482,8 +492,10 @@ section Derived
 
 variable [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w} (Sheaf (smallTopology S') AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
 
 /-- **The derived unit `ℱ[0] ⟶ Rf_{cris, *}(f_cris^*ℱ)[0]`** in `D⁺(Ab(Cris(X/S)))`: the
 derived unit `...SmallSite.derivedCrisUnit` of the underlying abelian sheaf followed by
@@ -513,8 +525,10 @@ theorem moduleComparison07Q9_eq (F : ModuleSheaf S') :
     Functor.map_comp, Category.assoc, h]
   exact Category.assoc _ _ _
 
-omit [HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})] in
+omit [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})] in
 /-- **The derived unit is the module unit followed by the canonical map**
 `f_{cris, *}ℱ'[0] ⟶ Rf_{cris, *}ℱ'[0]`. -/
 theorem derivedModuleCrisUnit_eq (F : ModuleSheaf S') :
@@ -541,10 +555,12 @@ def moduleCrisUnitArrowIso (F : ModuleSheaf S')
     (hψ : J.ι.f 0 ≫ ψ.f 0 = (HomologicalComplex.singleObjXSelf _ 0 _).hom ≫
       crisModuleUnit S S' fS fX hf F ≫ (crisDirectImage S S' fS fX hf).map
         ((HomologicalComplex.singleObjXSelf _ 0 _).inv ≫ J'.ι.f 0)) :
+    haveI := instHasSheafifyOpensAddCommGrpCat S'
     Arrow.mk (DerivedCategory.Plus.ι.map
         ((derivedZariskiDirectImageFunctor S').map (derivedModuleCrisUnit S S' fS fX hf F))) ≅
       Arrow.mk (DerivedCategory.Q.map (((zariskiDirectImage S').mapHomologicalComplex _).map
         (HomologicalComplex.extendMap ψ ComplexShape.embeddingUpNat))) :=
+  haveI := instHasSheafifyOpensAddCommGrpCat S'
   haveI : ∀ n, Injective ((extendPlusObj (((crisDirectImage S S' fS fX hf).mapHomologicalComplex
       _).obj J'.cocomplex)).obj.X n) := injective_extend_X _
   DerivedCategory.Plus.ι.mapArrow.mapIso
@@ -564,10 +580,12 @@ def moduleCrisUnitArrowIsoExtend (F : ModuleSheaf S')
     (hψ : J.ι.f 0 ≫ ψ.f 0 = (HomologicalComplex.singleObjXSelf _ 0 _).hom ≫
       crisModuleUnit S S' fS fX hf F ≫ (crisDirectImage S S' fS fX hf).map
         ((HomologicalComplex.singleObjXSelf _ 0 _).inv ≫ J'.ι.f 0)) :
+    haveI := instHasSheafifyOpensAddCommGrpCat S'
     Arrow.mk (DerivedCategory.Plus.ι.map
         ((derivedZariskiDirectImageFunctor S').map (derivedModuleCrisUnit S S' fS fX hf F))) ≅
       Arrow.mk (DerivedCategory.Q.map (HomologicalComplex.extendMap
         (((zariskiDirectImage S').mapHomologicalComplex _).map ψ) ComplexShape.embeddingUpNat)) :=
+  haveI := instHasSheafifyOpensAddCommGrpCat S'
   moduleCrisUnitArrowIso S S' fS fX hf F J J' ψ hψ ≪≫
     mapExtendArrowIso (zariskiDirectImage S') ψ
 

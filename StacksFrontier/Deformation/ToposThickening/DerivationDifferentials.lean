@@ -129,7 +129,6 @@ section Base
 -- rings are the sections of the sheaf of commutative rings. It is scoped to this section: made
 -- file-wide it also unfolds inside the derived category of the sheaves of modules below, where
 -- the resulting unification does not terminate.
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -192,7 +191,6 @@ section Situation
 -- rings are the sections of the sheaf of commutative rings. It is scoped to this section: made
 -- file-wide it also unfolds inside the derived category of the sheaves of modules below, where
 -- the resulting unification does not terminate.
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

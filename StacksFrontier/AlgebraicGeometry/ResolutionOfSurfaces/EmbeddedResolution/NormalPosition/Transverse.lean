@@ -440,9 +440,9 @@ public theorem ncard_triplePoints_blowupFamily_add_le [IsNoetherian W]
           ⟨hY, transformIdeal_support_subset Y p hp hqA⟩)
     have h3 : 3 ≤ ((blowupFamily F p hp).filter fun A => q ∈ (A.support : Set _)).card := hq
     exact h3.trans ((Finset.card_le_card hsub).trans Finset.card_image_le)
+  have hsub : triplePoints (blowupFamily F p hp) ⊆ (b.base ⁻¹' {p})ᶜ := fun q hq => (hmaps q hq).2
   have hle := Set.ncard_le_ncard_of_injOn b.base hmaps
-    ((injOn_blowUpToBase_compl_fibre p hp).mono fun q hq h =>
-      (hmaps q hq).2 h) (hfin.sdiff)
+    ((injOn_blowUpToBase_compl_fibre p hp).mono hsub) hfin.sdiff
   split_ifs with hpT
   · have := Set.ncard_sdiff_singleton_add_one hpT hfin
     omega

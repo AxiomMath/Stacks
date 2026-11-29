@@ -89,8 +89,8 @@ lemma exists_injective_homology_ext_one (T : CochainComplex C ℤ) (a : ℤ)
   have hnext : (ComplexShape.up ℤ).next (a + 1) = a + 2 := by simp; omega
   -- the factorization of a cycle through the cycles object
   let lift : AddMonoidHom.ker S.g.hom → (X ⟶ T.cycles (a + 1)) := fun x =>
-    T.liftCycles (x.1 : X ⟶ T.X (a + 1)) (a + 2) hnext (by exact x.2)
-  have hlift (x : AddMonoidHom.ker S.g.hom) : lift x ≫ T.iCycles (a + 1) = x.1 :=
+    T.liftCycles (x.val : X ⟶ T.X (a + 1)) (a + 2) hnext (by exact x.property)
+  have hlift (x : AddMonoidHom.ker S.g.hom) : lift x ≫ T.iCycles (a + 1) = x.val :=
     T.liftCycles_i _ _ _ _
   have hlift_add (x y : AddMonoidHom.ker S.g.hom) : lift (x + y) = lift x + lift y := by
     rw [← cancel_mono (T.iCycles (a + 1)), Preadditive.add_comp, hlift, hlift, hlift]
@@ -126,7 +126,7 @@ lemma exists_injective_homology_ext_one (T : CochainComplex C ℤ) (a : ℤ)
     apply Subtype.ext
     have := congrArg (· ≫ T.iCycles (a + 1)) hy
     simp only [Category.assoc, hlift, T.toCycles_i] at this
-    change y ≫ T.d a (a + 1) = x.1
+    change y ≫ T.d a (a + 1) = x.val
     exact this
   exact exists_injective_of_iso e ⟨ψ, hψ⟩
 

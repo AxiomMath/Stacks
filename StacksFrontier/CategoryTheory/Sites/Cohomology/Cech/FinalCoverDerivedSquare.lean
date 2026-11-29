@@ -292,9 +292,6 @@ section QhForm
 
 attribute [local instance high] hasProducts_moduleCat
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r})
   {A : Type uA} [Ring A] (φ : A →+* GlobalSectionRing R) {ι : Type w} (D : ι → C)
   [∀ (n : ℕ) (x : Fin (n + 1) → ι), HasProduct (fun a ↦ D (x a))]
@@ -351,9 +348,6 @@ section Square
 attribute [local instance high] hasProducts_moduleCat
 
 attribute [local instance] preservesFiniteLimits_restrictScalars
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 /-- Restriction of scalars preserves finite colimits, whatever the universes of the two rings. -/
 theorem preservesFiniteColimits_restrictScalars {S S' : Type*} [Ring S] [Ring S'] (f : S →+* S') :

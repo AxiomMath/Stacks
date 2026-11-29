@@ -172,13 +172,13 @@ public theorem scalarValue_add (F : ModuleCat.{u} A ⥤ ModuleCat.{u} B)
 public noncomputable def ringHomOfAdditive
     (F : ModuleCat.{u} A ⥤ ModuleCat.{u} B) [F.Monoidal] [F.Additive] :
     { φ : A →+* B // ∀ a, φ a = scalarValue F a } := by
-  let φ := (monoidHomOfMonoidal F).1
+  let φ := (monoidHomOfMonoidal F).val
   have hadd : ∀ a b, φ (a + b) = φ a + φ b := by
     intro a b
-    rw [(monoidHomOfMonoidal F).2, (monoidHomOfMonoidal F).2,
-      (monoidHomOfMonoidal F).2]
+    rw [(monoidHomOfMonoidal F).property, (monoidHomOfMonoidal F).property,
+      (monoidHomOfMonoidal F).property]
     exact scalarValue_add F a b
-  exact ⟨RingHom.mk' φ hadd, (monoidHomOfMonoidal F).2⟩
+  exact ⟨RingHom.mk' φ hadd, (monoidHomOfMonoidal F).property⟩
 
 /-- Tensor squaring is a monoidal functor whose scalar map is squaring. -/
 @[stacks 0GP2 "part (3): tensor-square example"]
@@ -508,7 +508,8 @@ private noncomputable def rightAdjointRestrictionIso
         φ a • rightAdjointElementEquiv F adj N x
       rw [rightAdjointElementEquiv_apply, rightAdjointElementEquiv_apply,
         elementHom_smul, F.map_comp, map_mulLeft_eq_scalarValue_smul, hφ]
-      simp [Category.assoc] }
+      simp [Category.assoc]
+      rfl }
   refine NatIso.ofComponents (fun N => (e N).toModuleIso) ?_
   intro N N' f
   apply ModuleCat.hom_ext
@@ -640,8 +641,8 @@ public theorem iso_extendScalars_of_rightExact_preservesDirectSums
   let : PreservesBinaryBiproducts F := preservesBinaryBiproducts_of_preservesBinaryCoproducts F
   let : F.Additive := F.additive_of_preservesBinaryBiproducts
   obtain ⟨G, ⟨adj⟩⟩ := hleft
-  let φ := (ringHomOfAdditive F).1
-  have hφ : ∀ a, φ a = scalarValue F a := (ringHomOfAdditive F).2
+  let φ := (ringHomOfAdditive F).val
+  have hφ : ∀ a, φ a = scalarValue F a := (ringHomOfAdditive F).property
   let e := extensionIso F adj φ hφ
   have : NatTrans.IsMonoidal e.hom := extensionIso_isMonoidal F adj φ hφ
   refine ⟨φ, hφ, e.symm, ?_⟩

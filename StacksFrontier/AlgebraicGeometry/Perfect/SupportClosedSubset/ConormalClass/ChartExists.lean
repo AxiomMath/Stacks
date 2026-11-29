@@ -92,7 +92,7 @@ theorem exists_isGeneratedByOn_affine [LocallyOfFinitePresentation i] (x : X) :
 rank `c` is cut out near every point of `Z` by `c` equations.** -/
 theorem exists_chart [LocallyOfFinitePresentation i] (c : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormal i) c] (z : Z) :
-    ∃ a : ChartIndex i c, i.base z ∈ a.1.1 := by
+    ∃ a : ChartIndex i c, i.base z ∈ a.val.1 := by
   classical
   set φ := (i.liftCoborder.stalkMap z).hom
   have hφ : Function.Surjective φ := i.liftCoborder.stalkMap_surjective z
@@ -134,7 +134,8 @@ theorem exists_chart [LocallyOfFinitePresentation i] (c : ℕ)
     have : cob.hom.hom (cob.inv.hom y) = y := by simp
     rw [hJ, RingHom.mem_ker, ← Stacks.Conormal.stalkMap_coborderStalkEquiv, this]
     exact hy
-  have hb : ∀ k, b k ∈ stalkIdeal (X := X.toLocallyRingedSpace) J x := fun k => hmem _ (κ k).2
+  have hb : ∀ k, b k ∈ stalkIdeal (X :=
+      X.toLocallyRingedSpace) J x := fun k => hmem _ (κ k).property
   have hle0 : stalkIdeal (X := X.toLocallyRingedSpace) J x ≤
       Ideal.span (Set.range b) ⊔ stalkIdeal (X := X.toLocallyRingedSpace) J x ^ 2 := by
     intro a ha

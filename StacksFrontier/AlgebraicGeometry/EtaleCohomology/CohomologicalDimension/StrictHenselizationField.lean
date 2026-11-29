@@ -159,11 +159,11 @@ private theorem exists_ringHom_fractionRing_mvPolynomial_of_residue {ι K F O : 
       ρ.comp (MvPolynomial.aeval x).toRingHom :=
     MvPolynomial.ringHom_ext (fun k : K => by simp [hρ]) fun i => by simp [hz]
   have hunit (a : nonZeroDivisors (MvPolynomial ι K)) :
-      IsUnit ((MvPolynomial.aeval z).toRingHom a.1) := by
-    refine (residue_ne_zero_iff_isUnit _).1 fun h₀ => nonZeroDivisors.ne_zero a.2 ?_
+      IsUnit ((MvPolynomial.aeval z).toRingHom a.val) := by
+    refine (residue_ne_zero_iff_isUnit _).1 fun h₀ => nonZeroDivisors.ne_zero a.property ?_
     refine algebraicIndependent_iff_injective_aeval.mp hx (ρ.injective ?_)
     rw [map_zero, map_zero, ← h₀]
-    exact (DFunLike.congr_fun hcomp a.1).symm
+    exact (DFunLike.congr_fun hcomp a.val).symm
   exact ⟨IsLocalization.lift hunit, fun a => IsLocalization.lift_eq hunit a⟩
 
 /-- The rational function field `K(X_i : i ∈ ι)` has transcendence degree at least `#ι` over `K`,

@@ -123,7 +123,7 @@ def stableSubmoduleRep {Λ : Type r} [Ring Λ] {P : Type*} [Group P] {N : Type*}
     simp [LinearMap.restrict_apply]
   map_mul' a b := by
     ext x
-    simp [LinearMap.restrict_apply, Module.End.mul_apply]
+    simp [LinearMap.restrict_apply, mul_apply_eq_comp]
 
 variable {T : Scheme.{u}} {P : Type u} [Group P] (G : EtaleGaloisCovering T P)
   [ConnectedSpace G.cover.left] {Λ : Type r} [CommRing Λ] {N : Type (max (u + 1) r)}
@@ -162,7 +162,7 @@ theorem descentSubmoduleMap_mem_constantFiniteModuleStep [IsNoetherianRing Λ]
     intro g x
     change K.mkQ _ = K.mkQ x
     rw [← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-    exact htriv g x x.2
+    exact htriv g x x.property
   let w := G.descentSheafMap φ hφ
   have hw : w ≫ descentSubmoduleMap G ρ ι N₂ h₂ = descentSubmoduleMap G ρ ι N₁ h₁ := by
     rw [descentSubmoduleMap, descentSubmoduleMap, ← Category.assoc]
@@ -315,7 +315,7 @@ theorem exists_finiteEtale_primeToEll_constantModuleFiltration {ℓ n : ℕ} (h�
     exact hann _ _
   let ρ : Representation Λ P N := G.coverRep F'
   obtain ⟨Xs, hhead, hlast⟩ := Module.exists_relSeries_trivial_action_subquotient Λ P
-    ρ.asModule ℓ n hℓ Pₛ.isPGroup' (fun y ↦ hNann y)
+    ρ.asModule ℓ n hℓ Pₛ.isPGroup (fun y ↦ hNann y)
   let Nsub := fun W ↦ groupRingSubmodule ρ W
   have hstep : ∀ j : Fin Xs.length,
       (Subobject.mk (descentSubmoduleMap G ρ ι (Nsub (Xs j.castSucc))

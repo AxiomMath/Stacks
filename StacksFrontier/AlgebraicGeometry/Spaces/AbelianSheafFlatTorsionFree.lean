@@ -208,14 +208,28 @@ theorem kFlat_single_of_mono_of_isTorsionFree (N : Sheaf J AddCommGrpCat.{u})
   kFlat_single_of_isTorsionFree J M
     (fun V => ModuleSheafCohomology.isTorsionFree_of_mono J i hN V) q
 
+end Site
+
 /-! ### The canonical truncation of a K-flat complex with torsion-free terms -/
 
-omit [HasSheafify J AddCommGrpCat.{u}] in
+section Truncation
+
+variable {C : Type u} [SmallCategory.{u} C] (J : GrothendieckTopology C)
+
+attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory
+
+/- The next lemma does not take `[HasSheafify J AddCommGrpCat.{u}]`, so it is stated before that
+variable. An `omit` of the variable does not suffice: the monoidal structure of abelian sheaves
+asks instance search for sheafification, which reads it off the section variable while it is in
+scope. -/
+
 /-- **Tensoring with a fixed abelian sheaf commutes with sequential colimits.** -/
 lemma hF_curriedTensor_abelianSheaves :
     ∀ X : Sheaf J AddCommGrpCat.{u},
       PreservesColimitsOfShape ℕ ((curriedTensor (Sheaf J AddCommGrpCat.{u})).obj X) :=
   fun _ => ⟨fun {_} => inferInstance⟩
+
+variable [HasSheafify J AddCommGrpCat.{u}]
 
 /-- **A sequential colimit of acyclic complexes of abelian sheaves is acyclic**, stated at an
 arbitrary colimit cocone. -/
@@ -248,7 +262,7 @@ theorem kFlat_truncGE_of_isTorsionFree_terms (m : ℤ)
     (fun N j hj => kFlat_single_of_mono_of_isTorsionFree J (P.X (m + 1))
       (hterms (m + 1) le_rfl) m N j hj)
 
-end Site
+end Truncation
 
 end Stacks.Cohomology
 

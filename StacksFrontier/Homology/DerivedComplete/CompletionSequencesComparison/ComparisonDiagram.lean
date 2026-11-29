@@ -56,12 +56,9 @@ private theorem homologyFunctorFactors_inv_commShift_shiftIso
       ((homologyFunctor (ModuleCat.{v} A) 0).shiftIso m b b' hb).hom.app (Q.obj X) =
     ((HomologicalComplex.homologyFunctor (ModuleCat.{v} A) (ComplexShape.up ℤ) 0).shiftIso
       m b b' hb).hom.app X ≫ (homologyFunctorFactors (ModuleCat.{v} A) b').inv.app X := by
-  set_option backward.isDefEq.respectTransparency false in
   rw [homologyShiftIso_hom_app_Q_obj]
   simp only [Iso.inv_hom_id_app_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorConnecting_shift
     {A : Type u} [CommRing A] (f : A)
     {P : ObjectProperty (DerivedCategory (ModuleCat.{v} A))}
@@ -177,8 +174,6 @@ private theorem coneHomologyBoundary_shift
   simp only [Iso.inv_hom_id_app_assoc]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem homologyMap_truncLEι_isIso
     {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
     (K : DerivedCategory C) (p a : ℤ) (ha : a ≤ p) :
@@ -199,8 +194,6 @@ private theorem homologyMap_truncLEι_isIso
       T ht (a - 1) a (by omega)).2 (hz'.eq_of_src _ _)
   exact isIso_of_mono_of_epi ((homologyFunctor C a).map T.mor₁)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem piMap_epi
     {C : Type*} [Category C] [Abelian C] [HasProductsOfShape ℕ C]
     [HasExactLimitsOfShape (Discrete ℕ) C]
@@ -211,8 +204,6 @@ private theorem piMap_epi
   change Epi (lim.map α)
   infer_instance
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem homologyProductMap_epi
     {A : Type u} [CommRing A]
     {E D : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ}
@@ -487,7 +478,6 @@ private theorem milnorConnecting_truncation
   rw [reassoc_of% milnorConnecting_naturality f c gD φD hcD' (p - 1) p (by omega)]
   exact congrArg (milnorConnecting f c CL (p - 1) p (by omega) ≫ ·) hu.symm
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionDiagramSolution
     (A : Type u) [CommRing A]
@@ -629,7 +619,7 @@ private theorem principalCompletionDiagramSolution
       K) f))
     (Limits.Pi.map (fun n : ℕ ↦ previousOut.app ⟨n⟩))
     (Limits.Pi.map (fun n : ℕ ↦ previousOut.app ⟨n⟩))
-    (moduleDifference_naturality previousOut)
+    (moduleDifference_naturality previousOut).symm
   have : IsIso b := firstDerivedLimit_map_isIso
     (ShortComplex.mk previousIn previousOut hpreviousZero) hpreviousExact
   let bottom := (asIso b).symm

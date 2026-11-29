@@ -95,8 +95,8 @@ public abbrev OpenVersalityOf {S : Scheme.{u}} {X : Type vX} [Category.{wX} X]
     ∀ (x : X) (hx : q.obj x = U) (u₀ : U.left),
       IsFiniteTypePoint u₀ →
       IsVersalAt U q u₀ x hx →
-      ∃ V : U.left.Opens, u₀ ∈ V.1 ∧
-        ∀ (u : U.left), u ∈ V.1 →
+      ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
+        ∀ (u : U.left), u ∈ V.carrier →
           IsFiniteTypePoint u →
           IsVersalAt U q u x hx
 
@@ -221,24 +221,18 @@ local instance (priority := high) hasPullback_presheaf_ProperFlatFamilies
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site times out otherwise
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasLimits_presheaf_ProperFlatFamilies
     {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
     HasFiniteLimits ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out otherwise
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ProperFlatFamilies
     {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for small discrete limits of presheaves on the big fppf site times out otherwise
 /-- Small discrete limits of presheaves on the big fppf site (instance search times out
 without this shortcut). -/
 local instance hasLimitsOfShape_discrete_presheaf_ProperFlatFamilies
@@ -515,10 +509,10 @@ private theorem pointsMap_surjective_of_isPullback
     {W Z X Y : AlgebraicSpaces B S hS}
     {p : W ⟶ Z} {q : W ⟶ X} {f : Z ⟶ Y} {g : X ⟶ Y}
     (h : IsPullback p q f g)
-    (hbase : Function.Surjective (Space.pointsMap B S hS X.1 g.hom)) :
-    Function.Surjective (Space.pointsMap B S hS W.1 p.hom) := by
+    (hbase : Function.Surjective (Space.pointsMap B S hS X.obj g.hom)) :
+    Function.Surjective (Space.pointsMap B S hS W.obj p.hom) := by
   intro z
-  obtain ⟨x, hx⟩ := hbase (Space.pointsMap B S hS Z.1 f.hom z)
+  obtain ⟨x, hx⟩ := hbase (Space.pointsMap B S hS Z.obj f.hom z)
   obtain ⟨w, hp, hq⟩ := AlgebraicGeometry.Space.exists_point_of_isPullback B S hS h z x hx.symm
   exact ⟨w, hp⟩
 

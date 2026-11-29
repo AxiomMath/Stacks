@@ -491,7 +491,7 @@ theorem lowerSemicontinuous_numberGeometricConnectedComponents
   have hsurj : IsSurjective B S hS (toNormalizationInQcqs fA hfqc hfqs).hom :=
     isSurjective_of_isRelativeNormalization B S hS
       (isRelativeNormalization_normalizationInQcqs fA hfqc hfqs) hX
-      (normalizationInQcqs B S hS fA hfqc hfqs).2
+      (normalizationInQcqs B S hS fA hfqc hfqs).property
       (isQuasiCompact_toNormalizationInQcqs B S hS fA hfqc hfqs)
       (universallyClosed_toNormalizationInQcqs B S hS fA hfqc hfqs hproper.2.2)
   have hfac : (toNormalizationInQcqs fA hfqc hfqs).hom ≫

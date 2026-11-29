@@ -63,8 +63,8 @@ on the arrow elements representing their images of morphisms. -/
 private theorem functor_ext_of_evaluationArrowEquiv {D : Type u} [Category.{v} D]
     (K : Deformation.GroupoidInFunctors.{u, v, w} D) (T : D) {J : Type*} [Category J]
     (F F' : J ⥤ K.Evaluation T) (hobj : ∀ x, F.obj x = F'.obj x)
-    (h : ∀ {x y : J} (m : x ⟶ y), (K.evaluationArrowEquiv T _ _ (F.map m)).1 =
-      (K.evaluationArrowEquiv T _ _ (F'.map m)).1) : F = F' :=
+    (h : ∀ {x y : J} (m : x ⟶ y), (K.evaluationArrowEquiv T _ _ (F.map m)).val =
+      (K.evaluationArrowEquiv T _ _ (F'.map m)).val) : F = F' :=
   CategoryTheory.Functor.ext hobj fun _ _ m =>
     Deformation.hom_eq_transport K T (hobj _) (hobj _) _ _ (h m)
 
@@ -116,14 +116,14 @@ theorem evaluation_hom_naturality {G H : GroupoidInAlgebraicSpaces C S hS B}
   intro x y m
   change (H.toGroupoidInFunctors.evaluationArrowEquiv b.as _ _
       ((f.toGroupoidHom.evaluation b.as).map
-        ((Deformation.evaluationMap G.toGroupoidInFunctors g.as).map m))).1 =
+        ((Deformation.evaluationMap G.toGroupoidInFunctors g.as).map m))).val =
     (H.toGroupoidInFunctors.evaluationArrowEquiv b.as _ _
       ((Deformation.evaluationMap H.toGroupoidInFunctors g.as).map
-        ((f.toGroupoidHom.evaluation a.as).map m))).1
+        ((f.toGroupoidHom.evaluation a.as).map m))).val
   simp only [Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow,
     Deformation.evaluationMap_map_arrow]
   exact f.toGroupoidHom.mapArrows.naturality_apply g.as
-    (G.toGroupoidInFunctors.evaluationArrowEquiv a.as x y m).1
+    (G.toGroupoidInFunctors.evaluationArrowEquiv a.as x y m).val
 
 /-- The strict natural map between the presenting pseudofunctors of the two pointwise groupoid
 fibrations: its component at a test object is the evaluated functor of the given groupoid

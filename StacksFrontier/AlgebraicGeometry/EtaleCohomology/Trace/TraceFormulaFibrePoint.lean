@@ -62,7 +62,7 @@ abbrev pointOver (k : Type u) [Field k] : Over (Spec (.of k)) := Over.mk (𝟙 (
 /-- The point `Spec k` has exactly one `k`-rational point, the identity. -/
 instance (k : Type u) [Field k] : Unique (rationalPoints (pointOver k).hom) where
   default := ⟨𝟙 _, by simp⟩
-  uniq x := Subtype.ext (by simpa using x.2)
+  uniq x := Subtype.ext (by simpa using x.property)
 
 /-- The fibre `W_y = W ×_P Spec k` of `ḡ : W ⟶ P` over a rational point `y`, over `k`. -/
 abbrev fibreOver {W P : Over (Spec (.of k))} (gb : W ⟶ P) (y : Spec (.of k) ⟶ P.left) :

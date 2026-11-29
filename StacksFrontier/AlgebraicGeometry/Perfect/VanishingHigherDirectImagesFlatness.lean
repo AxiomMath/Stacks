@@ -218,7 +218,7 @@ public theorem exists_hasTorAmplitude_restrict_derivedPushforward_single
       ((Scheme.Modules.restrictFunctor (V : S.Opens).ι).mapDerivedCategory.obj
         ((schemeDerivedPushforward f).obj
           (DerivedCategory.Q.obj (ProperFlatBaseChange.singleDegreeComplex F)))) 0 b := by
-  have : IsAffine (V : S.Opens).toScheme := V.2
+  have : IsAffine (V : S.Opens).toScheme := V.property
   have : QuasiCompact f := hf.quasiCompact
   have : QuasiSeparated f := hf.quasiSeparated
   have sq := (isPullback_morphismRestrict f (V : S.Opens)).flip
@@ -227,7 +227,7 @@ public theorem exists_hasTorAmplitude_restrict_derivedPushforward_single
     MorphismProperty.of_isPullback sq hf.quasiSeparated
   have : CompactSpace (f ⁻¹ᵁ (V : S.Opens)).toScheme :=
     isCompact_iff_compactSpace.mp
-      (QuasiCompact.isCompact_preimage (f := f) _ (V : S.Opens).isOpen V.2.isCompact)
+      (QuasiCompact.isCompact_preimage (f := f) _ (V : S.Opens).isOpen V.property.isCompact)
   have : QuasiSeparatedSpace (f ⁻¹ᵁ (V : S.Opens)).toScheme :=
     quasiSeparatedSpace_of_quasiSeparated (f ∣_ (V : S.Opens))
   have hEqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj

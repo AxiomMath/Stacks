@@ -553,15 +553,15 @@ variable {B S hS G W} [Finite G] {χ : G →* ℤˣ} (h : SignTwistSetup B S hS 
 /-- The twist `ℤ(χ)`, restricted along the comparison functor of Stacks 03G1 to the small
 étale site of the quotient, where the quasi-coherent modules live. -/
 def smallEtaleSheaf :
-    Sheaf (SmallEtale.topology B S hS h.quotient.1) AddCommGrpCat.{u + 1} :=
+    Sheaf (SmallEtale.topology B S hS h.quotient.obj) AddCommGrpCat.{u + 1} :=
   ((comparisonFunctor B S hS h.quotient).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    (SmallEtale.topology B S hS h.quotient.1)
+    (SmallEtale.topology B S hS h.quotient.obj)
     (SpacesEtale.topology B S hS h.quotient)).obj h.sheaf
 
 /-- The twist `F ⊗_ℤ ℤ(χ)` of an `𝒪_U`-module `F`, with `𝒪_U` acting on the left-hand
 factor. -/
-def twist (F : Modules.{u, u + 1} B S hS h.quotient.1 h.quotient.2) :
-    Modules.{u, u + 1} B S hS h.quotient.1 h.quotient.2 :=
+def twist (F : Modules.{u, u + 1} B S hS h.quotient.obj h.quotient.property) :
+    Modules.{u, u + 1} B S hS h.quotient.obj h.quotient.property :=
   Stacks.SheafOfModules.tensorAbelianModule F h.smallEtaleSheaf.obj
 
 /-- **Stacks 072A.** With `S`, `W`, `G`, `U`, `χ` as in Stacks 0727: if `F` is a
@@ -572,14 +572,15 @@ Quasi-coherence may be checked étale locally, and `ℤ(χ)` is free of rank one
 itself. -/
 @[stacks 072A]
 theorem isQuasicoherentOnSite_twist
-    (F : Modules.{u, u + 1} B S hS h.quotient.1 h.quotient.2) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u + 1} B S hS h.quotient.obj
+        h.quotient.property) (hF : F.IsQuasicoherentOnSite) :
     (h.twist F).IsQuasicoherentOnSite := by
   classical
   have hcc : (comparisonFunctor B S hS h.quotient).IsCocontinuous
-      (SmallEtale.topology B S hS h.quotient.1)
+      (SmallEtale.topology B S hS h.quotient.obj)
       (SpacesEtale.topology B S hS h.quotient) :=
     (comparisonFunctor_specialCocontinuous B S hS h.quotient).1
-  have hη : (SmallEtale.topology B S hS h.quotient.1).W
+  have hη : (SmallEtale.topology B S hS h.quotient.obj).W
       (Stacks.SheafOfModules.toTensorAbelianModule F h.smallEtaleSheaf.obj) :=
     Stacks.SheafOfModules.toTensorAbelianModule_mem _ _
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_locally_iso (M := F) hF ?_
@@ -592,20 +593,20 @@ theorem isQuasicoherentOnSite_twist
   let q := (SpacesEtale.final_isTerminal B S hS h.quotient).from
     ((comparisonFunctor B S hS h.quotient).obj U)
   let T := (E.sieve₀.pullback q).functorPullback (comparisonFunctor B S hS h.quotient)
-  have hTmem : T ∈ (SmallEtale.topology B S hS h.quotient.1) U :=
+  have hTmem : T ∈ (SmallEtale.topology B S hS h.quotient.obj) U :=
     (comparisonFunctor B S hS h.quotient).cover_lift _ _
       ((SpacesEtale.topology B S hS h.quotient).pullback_stable q hcover)
-  refine ⟨{a : Over U // T.arrows a.hom}, fun a => a.1.left, fun a => a.1.hom, ?_, ?_⟩
-  · have hEq : Sieve.ofArrows (fun a : {a : Over U // T.arrows a.hom} => a.1.left)
-        (fun a => a.1.hom) = T := by
+  refine ⟨{a : Over U // T.arrows a.hom}, fun a => a.val.left, fun a => a.val.hom, ?_, ?_⟩
+  · have hEq : Sieve.ofArrows (fun a : {a : Over U // T.arrows a.hom} => a.val.left)
+        (fun a => a.val.hom) = T := by
       apply le_antisymm
       · intro Z g hg
         rw [Sieve.mem_ofArrows_iff] at hg
         obtain ⟨a, b, rfl⟩ := hg
-        exact T.downward_closed a.2 b
+        exact T.downward_closed a.property b
       · intro Z g hg
-        exact Sieve.ofArrows_mk (fun a : {a : Over U // T.arrows a.hom} => a.1.left)
-          (fun a => a.1.hom) ⟨Over.mk g, hg⟩
+        exact Sieve.ofArrows_mk (fun a : {a : Over U // T.arrows a.hom} => a.val.left)
+          (fun a => a.val.hom) ⟨Over.mk g, hg⟩
     rwa [hEq]
   · rintro ⟨a, ha⟩
     have ha' : Sieve.ofArrows E.X E.f
@@ -613,7 +614,7 @@ theorem isQuasicoherentOnSite_twist
     rw [Sieve.mem_ofArrows_iff] at ha'
     obtain ⟨i, b, _⟩ := ha'
     obtain ⟨s, hs⟩ := Stacks.SheafOfModules.exists_generator_on_over
-      (SmallEtale.topology B S hS h.quotient.1)
+      (SmallEtale.topology B S hS h.quotient.obj)
       (SpacesEtale.topology B S hS h.quotient)
       (comparisonFunctor B S hS h.quotient) h.sheaf a.left (E.X i) b (he i).some
     exact Stacks.SheafOfModules.nonempty_over_iso_of_tensor_generator F (h.twist F)
@@ -1074,7 +1075,7 @@ def splitDoubleCoverCharacterSectionsEquiv :
     characterSections (splitDoubleCover B S hS X).property
         (splitDoubleCoverActionHom_comp_proj B S hS X) (MonoidHom.id ℤˣ) F ≃+
       F.obj.obj (Opposite.op (SpacesEtale.final B S hS X)) where
-  toFun s := F.obj.map (splitDoubleCoverInj B S hS X WalkingPair.left).op s.1
+  toFun s := F.obj.map (splitDoubleCoverInj B S hS X WalkingPair.left).op s.val
   invFun a :=
     ⟨splitDoubleCoverSignSection B S hS X F a, splitDoubleCoverSignSection_mem B S hS X F a⟩
   left_inv s := by
@@ -1082,7 +1083,7 @@ def splitDoubleCoverCharacterSectionsEquiv :
     rw [splitDoubleCoverSignSection_restrict]
     cases p
     · rfl
-    · exact (map_splitDoubleCoverInr_of_mem B S hS X F s.1 s.2).symm
+    · exact (map_splitDoubleCoverInr_of_mem B S hS X F s.val s.property).symm
   right_inv a := splitDoubleCoverSignSection_restrict B S hS X F a WalkingPair.left
   map_add' s t := map_add (F.obj.map (splitDoubleCoverInj B S hS X WalkingPair.left).op).hom _ _
 

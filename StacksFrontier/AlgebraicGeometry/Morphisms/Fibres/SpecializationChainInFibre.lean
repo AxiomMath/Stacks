@@ -144,7 +144,7 @@ theorem exists_chain_isImmediateSpecialization_isClosed_fiber
   rw [← hp]
   obtain ⟨c, hc0, hcstep, hclosed⟩ :=
     exists_chain_isImmediateSpecialization_isClosed k V.toScheme (V.ι ≫ g) p
-  refine ⟨fun i ↦ V.ι (c i), by simpa only [hc0] using hιp, fun i ↦ ?_, ?_, fun i ↦ (c i).2⟩
+  refine ⟨fun i ↦ V.ι (c i), by simpa only [hc0] using hιp, fun i ↦ ?_, ?_, fun i ↦ (c i).property⟩
   · exact isImmediateSpecialization_val_of_isOpen V.isOpen (hcstep i)
   · refine isClosed_singleton_of_natTrdegResidueField_eq_zero k T g _ ?_
     rw [← hdeg]
@@ -172,7 +172,7 @@ theorem natTrdegFiber_eq_topologicalKrullDim_closure (f : X ⟶ S) [LocallyOfFin
   have hy : IsGenericPoint y (Set.univ : Set I.subscheme) :=
     isGenericPoint_iff_specializes.mpr fun z ↦ iff_of_true
       (Topology.IsInducing.subtypeVal.specializes_iff.mp
-        (show x₀ ⤳ z.1 from specializes_iff_mem_closure.mpr z.2)) (Set.mem_univ z)
+        (show x₀ ⤳ z.val from specializes_iff_mem_closure.mpr z.property)) (Set.mem_univ z)
   let : LocallyOfFiniteType (I.subschemeι ≫ g) := locallyOfFiniteType_comp I.subschemeι g
   have hdim := topologicalKrullDim_eq_trdeg_residueField k I.subscheme (I.subschemeι ≫ g) y hy
   rw [← trdeg_residueField_of_surjectiveOnStalks k g I.subschemeι y] at hdim

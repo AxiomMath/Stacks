@@ -435,11 +435,11 @@ theorem hasTranscendenceDegreeAt_zero_of_isFiniteTypePoint
   have hpEt : IsEtale B S hS pX.hom :=
     isEtale_of_isPullback B S hS pV pX gs fs hsq.flip
       (isEtale_of_presheaf_etale B S hS hbEt)
-  obtain ⟨z, hzft, hzmap⟩ : x ∈ pointsMap B S hS Z.1 pX.hom '' finiteTypePoints B S hS Z.1 := by
+  obtain ⟨z, hzft, hzmap⟩ : x ∈ pointsMap B S hS Z.obj pX.hom '' finiteTypePoints B S hS Z.obj := by
     rwa [image_finiteTypePoints_eq B S hS pX.hom Z.property hX
       (isLocallyOfFiniteType_of_isEtale B S hS hX hpEt) hpSurj]
   obtain ⟨U, a, p, haEt, huClosed, hza⟩ :=
-    (isFiniteTypePoint_iff_exists_isClosed_etaleChart B S hS Z.1 Z.property z).mp hzft
+    (isFiniteTypePoint_iff_exists_isClosed_etaleChart B S hS Z.obj Z.property z).mp hzft
   let aX : yoneda.obj U ⟶ X := a ≫ pX.hom
   let h : U ⟶ V := yoneda.preimage (a ≫ pV.hom)
   have hsqcond : pX.hom ≫ f = pV.hom ≫ b := pullback.condition
@@ -462,7 +462,7 @@ theorem hasTranscendenceDegreeAt_zero_of_isFiniteTypePoint
       point := IsLocalRing.closedPoint p.carrier
       maps_to := by
         have hstep : pointsMap B S hS (yoneda.obj U) aX (p.class B S hS (yoneda.obj U)) =
-            pointsMap B S hS Z.1 pX.hom
+            pointsMap B S hS Z.obj pX.hom
               (pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U))) := by
           rw [show aX = a ≫ pX.hom from rfl, pointsMap_comp]
           rfl

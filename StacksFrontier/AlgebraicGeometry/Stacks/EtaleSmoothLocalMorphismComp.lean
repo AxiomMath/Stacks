@@ -95,7 +95,7 @@ reads off, and the 2-isomorphism is the uniqueness clause of that tag through
 private theorem exists_associatedMap_twoIso
     (U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (k : fibredCategory B S hS U ⟶ fibredCategory B S hS V) :
-    ∃ h : U ⟶ V, Nonempty ((associatedMap B S hS h).1 ≅ k) := by
+    ∃ h : U ⟶ V, Nonempty ((associatedMap B S hS h).val ≅ k) := by
   classical
   refine ⟨representingMap B S hS (fibredCategory B S hS U) (fibredCategory B S hS V) U V
     (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -143,7 +143,7 @@ private theorem exists_etaleChart_diagram
       (cc : fibredCategory B S hS U ⟶
         (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
       (h : U ⟶ V)
-      (_e : (associatedMap B S hS h).1 ≅
+      (_e : (associatedMap B S hS h).val ≅
         cc ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).snd),
       IsRelativelyEtale B S hS cc ∧
       IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p
@@ -290,9 +290,9 @@ theorem hasEtaleSmoothLocalProperty_comp
   have hccOutet : IsRelativelyEtale B S hS ccOut :=
     isRelativelyEtale_comp B S hS k₂.hom outer.snd hk₂et houtersndet
   -- the top horizontal morphism of the outer rectangle is `h₂ ≫ h₁`
-  let eOut : (associatedMap B S hS (h₂ ≫ h₁)).1 ≅ ccOut ≫ Kout.fst :=
+  let eOut : (associatedMap B S hS (h₂ ≫ h₁)).val ≅ ccOut ≫ Kout.fst :=
     eqToIso (associatedMap_comp B S hS h₂ h₁) ≪≫
-      Bicategory.whiskerLeftIso (associatedMap B S hS h₂).1 e₁ ≪≫
+      Bicategory.whiskerLeftIso (associatedMap B S hS h₂).val e₁ ≪≫
       Bicategory.whiskerRightIso k₂.isoFst (cc₁ ≫ Jg.snd) ≪≫
       Bicategory.whiskerRightIso (Bicategory.whiskerLeftIso k₂.hom outer.iso) Jg.snd
   have hPout : P ((ObjectProperty.homMk h₂ :

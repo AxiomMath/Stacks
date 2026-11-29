@@ -263,8 +263,8 @@ This is the underlying morphism of presheaves of
 faithfulness of `CategoryTheory.yoneda` can be used on it. -/
 theorem yoneda_map_representingHom (T : BigFppfOver B S hS)
     (Z : ClosedSubspaces B S hS (yoneda.obj T)) :
-    yoneda.map (representingHom B S hS T Z) = (representingIso B S hS T Z).hom ≫ Z.1.ι :=
-  ((Z.2.2.rep.w (𝟙 (yoneda.obj T))).trans (Category.comp_id _)).symm
+    yoneda.map (representingHom B S hS T Z) = (representingIso B S hS T Z).hom ≫ Z.val.ι :=
+  ((Z.property.2.rep.w (𝟙 (yoneda.obj T))).trans (Category.comp_id _)).symm
 
 /-- **The source of a closed immersion of the site represents the closed subspace its Yoneda
 image cuts out.**  For `i : V₀ ⟶ W` whose underlying morphism of schemes is a closed immersion,

@@ -151,7 +151,7 @@ lemma algebraMap_puncturedPlane_bijective :
   have hp1 := UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hp'
   have hprime := UniqueFactorizationMonoid.prime_of_normalized_factor p hp
   have hassoc : Associated p (X 0) :=
-    hprime.associated_of_dvd (X_prime (σ := Fin 2) (R := k) (i := 0)) hp0
+    hprime.associated_of_dvd (prime_X (σ := Fin 2) (R := k) (i := 0)) hp0
   exact not_X_zero_dvd_X_one k (hassoc.symm.dvd.trans hp1)
 
 /-- The identification `k[s, t] ≅ Γ(𝔸² ∖ {0}, 𝒪)`. -/

@@ -39,6 +39,10 @@ the spelling in which the derived pullback of algebraic spaces is formed.
   base change isomorphisms compose around the square up to the same unit.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -46,11 +50,6 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -314,7 +313,7 @@ def representedAffinePathLeft :
       (representedAffineCommRingCatHom B S hS (f₀' ≫ g₀)).hom
       (representedAffineRingHom_comp B S hS f₀' g₀).symm)
 
-instance isIso_representedAffinePathLeft : IsIso (representedAffinePathLeft B S hS g₀ f₀') :=
+theorem isIso_representedAffinePathLeft : IsIso (representedAffinePathLeft B S hS g₀ f₀') :=
   have : IsIso (RingTheory.TorIndependence.extendScalarsCompInvOfEq.{u, u, u, u}
       (representedAffineCommRingCatHom B S hS g₀).hom
       (representedAffineCommRingCatHom B S hS f₀').hom
@@ -323,6 +322,8 @@ instance isIso_representedAffinePathLeft : IsIso (representedAffinePathLeft B S 
     unfold RingTheory.TorIndependence.extendScalarsCompInvOfEq
     infer_instance
   Stacks.Homology.isIso_pathNatTrans _ _ _ _
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffinePathLeft
 
 /-- The module-level comparison along the path through `U`, transported along the commutativity
 of the square. -/
@@ -347,7 +348,8 @@ def representedAffinePathRight :
       (representedAffineCommRingCatHom B S hS (f₀' ≫ g₀)).hom
       (representedAffineRingHom_square B S hS f₀ g₀ f₀' g₀' w₀))
 
-instance isIso_representedAffinePathRight :
+omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+theorem isIso_representedAffinePathRight :
     IsIso (representedAffinePathRight B S hS f₀ g₀ f₀' g₀' w₀) :=
   have : IsIso (RingTheory.TorIndependence.extendScalarsCompInvOfEq.{u, u, u, u}
       (representedAffineCommRingCatHom B S hS f₀).hom
@@ -361,6 +363,8 @@ instance isIso_representedAffinePathRight :
       (eqToIso (congrArg (smallEtaleModulePullbackFamily B S hS _ _)
         (representedSpaceMap_square B S hS f₀ g₀ f₀' g₀' w₀).symm))).isIso_hom
     (Stacks.Homology.isIso_pathNatTrans _ _ _ _)
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffinePathRight
 
 /-- **The two module-level paths differ by a unit.**  They are two isomorphisms
 `g'^* f^*` and `f'^* g^*` of `M^~` with `(A' ⊗_R M)^~`; the associated module is fully faithful

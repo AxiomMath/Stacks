@@ -96,8 +96,9 @@ private theorem ideal_eq_of_same_image_mod_intersection
       rw [← hinter]
       exact ⟨K.sub_mem hx (hL hy), hdiffI⟩
     simpa using Submodule.add_mem_sup hy hdiff
-  exact le_antisymm (Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian K)
-    (hI.trans (IsLocalRing.maximalIdeal_le_jacobson ⊥)) (by simpa [Ideal.smul_eq_mul] using hle)) hL
+  exact le_antisymm (Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian K)
+    (hI.trans (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge)
+    (by simpa [Ideal.smul_eq_mul] using hle)) hL
 
 private theorem exists_list_lifting_generators
     {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
@@ -112,20 +113,20 @@ private theorem exists_list_lifting_generators
     rw [← hmap]
     exact Ideal.subset_span hr
   let lift (r : R ⧸ I) (hr : r ∈ rs) : R := (hlift_exists r hr).choose
-  let xs := rs.attach.map (fun r => lift r.1 r.2)
+  let xs := rs.attach.map (fun r => lift r.val r.property)
   have hlift (r : R ⧸ I) (hr : r ∈ rs) :
       lift r hr ∈ K ∧ q (lift r hr) = r := (hlift_exists r hr).choose_spec
   have hxsmap : xs.map q = rs := by
     have : xs.map q = rs.attach.map Subtype.val := by
       dsimp [xs]
       rw [List.map_map]
-      exact List.map_congr_left fun r _ => (hlift r.1 r.2).2
+      exact List.map_congr_left fun r _ => (hlift r.val r.property).2
     simpa using this
   have hxsle : Ideal.ofList xs ≤ K := by
     apply Submodule.span_le.mpr
     intro _ hx
     obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hx
-    exact (hlift r.1 r.2).1
+    exact (hlift r.val r.property).1
   refine ⟨xs, hxsmap, ?_⟩
   apply (ideal_eq_of_same_image_mod_intersection I K (Ideal.ofList xs) hxsle hI _ hinter).symm
   rw [Ideal.map_ofList, hxsmap, hmap]
@@ -695,9 +696,9 @@ private theorem exists_minimal_generators_append
     exact congrArg (Submodule.restrictScalars R) hb
   have hc := Submodule.comap_map_eq N.mkQ L
   rw [hmap, Submodule.comap_top, Submodule.ker_mkQ] at hc
-  have htop : L = ⊤ := top_le_iff.mp <| Submodule.le_of_le_smul_of_le_jacobson_bot
+  have htop : L = ⊤ := top_le_iff.mp <| Submodule.le_of_le_smul_of_le_jacobson
     ((Submodule.fg_top I).mpr (IsNoetherian.noetherian I))
-    (IsLocalRing.maximalIdeal_le_jacobson ⊥) hc.le
+    (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge hc.le
   let ys := List.ofFn (fun j => (y j : R))
   refine ⟨ys, ?_, ?_⟩
   · have hl := congrArg (Submodule.map I.subtype) htop

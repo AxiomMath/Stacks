@@ -93,8 +93,6 @@ variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} (hB : IsAlgebraicSpace 𝒞 S hS B)
   (G : GroupAlgebraicSpace 𝒞 S hS B hB)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_TrivialTorsorWithMap :
@@ -105,10 +103,6 @@ local instance (priority := high) hasPullback_presheaf_TrivialTorsorWithMap
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 1000000 in
--- instance search for the lax monoidal structure of `Over.pullback b` is deep
-set_option maxHeartbeats 1000000 in
--- elaborating this deep instance search exceeds the default heartbeat limit
 /-- The lax monoidal structure of base change along a morphism into `B` (instance search times
 out without this shortcut). -/
 local instance (priority := high) overPullbackLaxMonoidal_TrivialTorsorWithMap

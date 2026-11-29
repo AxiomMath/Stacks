@@ -105,7 +105,7 @@ theorem isPullback_completionSubfunctor_inter (X : (BigFppfOver B S hS)ᵒᵖ �
     rintro s U _ ⟨x, rfl⟩
     have hx₂ : (s.fst ≫ ι₁).app U x = (s.snd ≫ ι₂).app U x := by
       rw [s.condition]
-    exact fun p => ⟨(s.fst.app U x).2 p, hx₂ ▸ (s.snd.app U x).2 p⟩
+    exact fun p => ⟨(s.fst.app U x).property p, hx₂ ▸ (s.snd.app U x).property p⟩
   let l := fun s : PullbackCone ι₁ ι₂ =>
     Subfunctor.lift (G := completionSubfunctor B S hS X (T₁ ∩ T₂)) (s.fst ≫ ι₁) (hlift s)
   have hl : ∀ s : PullbackCone ι₁ ι₂, l s ≫ ι = s.fst ≫ ι₁ := fun s => rfl
@@ -153,8 +153,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
     (d : ContractionEqualizer c V)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of fppf sheaves exceeds the default limit
 /-- Pullbacks of fppf sheaves (instance search times out without this shortcut). -/
 local instance hasPullbacks_fppfSheaf_ContractionEqualizerSituation :
     HasPullbacks (FppfSheaf B S hS) := inferInstance

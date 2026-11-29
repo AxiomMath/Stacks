@@ -183,7 +183,6 @@ theorem isIso_standardNatTrans_app [QuasiCompact f] [QuasiSeparated f]
   Stacks.Cohomology.ProjectionFormulaQCoh.isIso_projectionFormulaMap_of_isDQCoh f E K hE hK
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
-  CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
 
 /-- **Tensoring the derived pullback of a map invertible on an open gives a map invertible on its
 inverse image**, at the standard model: for a commutative square `j' ≫ f = f' ≫ j` of ringed

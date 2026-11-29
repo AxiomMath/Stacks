@@ -301,6 +301,10 @@ there.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -337,7 +341,7 @@ isomorphism `𝒪 ≅ 𝒪_{f_∅}` which inverting `f_∅ = 1` gives. -/
 def cechAugmentationZero :
     (extendedAlternatingCech X f).X 0 ⟶
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  Pi.π (fun S : AlternatingCech.Idx r 0 => awayModule X (prodGlobalSection f S.1)) default ≫
+  Pi.π (fun S : AlternatingCech.Idx r 0 => awayModule X (prodGlobalSection f S.val)) default ≫
     (unitIsoAwayModuleEmpty X f).inv
 
 /-- **The augmentation of the extended alternating Čech complex**, as a map of complexes
@@ -427,10 +431,10 @@ theorem isZero_derivedSheafHom_extendedAlternatingCech_X_single
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i).obj
         ((extendedAlternatingCech X f).X i)))).obj K) := by
   refine isZero_derivedSheafHom_single_pi X K i
-    (fun S : AlternatingCech.Idx r i => awayModule X (prodGlobalSection f S.1)) fun S ↦ ?_
+    (fun S : AlternatingCech.Idx r i => awayModule X (prodGlobalSection f S.val)) fun S ↦ ?_
   refine (isZero_derivedSheafHom_single_iff_single_zero X K i _).mpr ?_
-  refine hK S.1 (Finset.card_pos.mp ?_)
-  have hcard := S.2
+  refine hK S.val (Finset.card_pos.mp ?_)
+  have hcard := S.property
   omega
 
 /-- **The derived internal Hom into `K` out of the kernel of the Čech augmentation vanishes**,

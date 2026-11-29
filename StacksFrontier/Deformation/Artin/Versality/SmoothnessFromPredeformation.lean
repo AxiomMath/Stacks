@@ -355,12 +355,12 @@ private theorem exists_scheme_lift_of_isSmoothOnPredeformationCategories
     (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     [LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)]
     [QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)]
-    (w₀ : Spec (.of k) ⟶ W.left.1)
+    (w₀ : Spec (.of k) ⟶ W.left.obj)
     (hw₀ : w₀ ≫ W.hom.hom =
       Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
     (A' A : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ k)
     (φ : A' ⟶ A) (hφ : Function.Surjective φ.hom)
-    (α : Spec (.of A) ⟶ W.left.1) (β : Spec (.of A') ⟶ V.left.1)
+    (α : Spec (.of A) ⟶ W.left.obj) (β : Spec (.of A') ⟶ V.left.obj)
     (hα : α ≫ W.hom.hom =
       Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ)
     (hβ : β ≫ V.hom.hom =
@@ -369,7 +369,7 @@ private theorem exists_scheme_lift_of_isSmoothOnPredeformationCategories
     (hβ₀ : Spec.map (CommRingCat.ofHom (residueMap A')) ≫ β =
       w₀ ≫ g.left.hom)
     (hcomm : α ≫ g.left.hom = Spec.map (CommRingCat.ofHom φ.hom.toRingHom) ≫ β) :
-    ∃ γ : Spec (.of A') ⟶ W.left.1,
+    ∃ γ : Spec (.of A') ⟶ W.left.obj,
       Spec.map (CommRingCat.ofHom φ.hom.toRingHom) ≫ γ = α ∧
       γ ≫ g.left.hom = β := by
   let qW := Over.map W.hom ⋙ Over.post B.inclusion
@@ -428,10 +428,10 @@ private theorem exists_scheme_lift_of_isSmoothOnPredeformationCategories
   obtain ⟨a', ha', h, t, hh, ht, heq⟩ :=
     exists_raw_deformation_lift_of_isSmooth iΛ qW qV G hG x₀ hx₀
       hsm a b d hφ
-  have hbase : a'.point.left.1 = Spec (.of A') := by
+  have hbase : a'.point.left.obj = Spec (.of A') := by
     exact (congrArg Over.left a'.base).trans
       (congrArg (fun R : Deformation.ArtinianLocalAlgCat Λ k => Spec (.of R)) ha')
-  let γ : Spec (.of A') ⟶ W.left.1 := eqToHom hbase.symm ≫ a'.point.hom.hom
+  let γ : Spec (.of A') ⟶ W.left.obj := eqToHom hbase.symm ≫ a'.point.hom.hom
   refine ⟨γ, ?_, ?_⟩
   · have ha := h.arrow_base
     have hw := congrArg (fun z => z.hom) h.arrow.w
@@ -545,17 +545,17 @@ private theorem exists_scheme_lift_of_affine_factorization
     (iR : Spec (.of R) ⟶ S) (hi : Spec.map (CommRingCat.ofHom r) ≫ iΛ = iR)
     [LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR)]
     [QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR)]
-    (w₀ : Spec (.of k) ⟶ W.left.1)
+    (w₀ : Spec (.of k) ⟶ W.left.obj)
     (hw₀ : w₀ ≫ W.hom.hom = Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR)
     (A' A : Deformation.ArtinianLocalAlgCat.{u, u, u} R k)
     (φ : A' ⟶ A) (hφ : Function.Surjective φ.hom)
-    (α : Spec (.of A) ⟶ W.left.1) (β : Spec (.of A') ⟶ V.left.1)
+    (α : Spec (.of A) ⟶ W.left.obj) (β : Spec (.of A') ⟶ V.left.obj)
     (hα : α ≫ W.hom.hom = Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ iR)
     (hβ : β ≫ V.hom.hom = Spec.map (CommRingCat.ofHom (algebraMap R A')) ≫ iR)
     (hα₀ : Spec.map (CommRingCat.ofHom (residueMap A)) ≫ α = w₀)
     (hβ₀ : Spec.map (CommRingCat.ofHom (residueMap A')) ≫ β = w₀ ≫ g.left.hom)
     (hcomm : α ≫ g.left.hom = Spec.map (CommRingCat.ofHom φ.hom.toRingHom) ≫ β) :
-    ∃ γ : Spec (.of A') ⟶ W.left.1,
+    ∃ γ : Spec (.of A') ⟶ W.left.obj,
       Spec.map (CommRingCat.ofHom φ.hom.toRingHom) ≫ γ = α ∧ γ ≫ g.left.hom = β := by
   let : Algebra Λ k := ((algebraMap R k).comp r).toAlgebra
   have hbase (T : Type u) [CommRing T] [Algebra R T] :
@@ -584,7 +584,7 @@ private theorem smoothAt_of_isSmoothOnPredeformationCategories
     (hs : Deformation.Artin.IsSmoothOnPredeformationCategories B S hS
       (Over.map W.hom) (Over.map V.hom) (Over.map g.left)
       (by rw [← Over.mapComp_eq, g.w]))
-    (w : W.left.1) (hw : AlgebraicGeometry.IsFiniteTypePoint w) :
+    (w : W.left.obj) (hw : AlgebraicGeometry.IsFiniteTypePoint w) :
     InfinitesimalLifting.SmoothAt g.left.hom w := by
   have hg : g.left.hom ≫ V.hom.hom = W.hom.hom :=
     congrArg (fun z => z.hom) g.w
@@ -594,25 +594,25 @@ private theorem smoothAt_of_isSmoothOnPredeformationCategories
   let U : Over S := Over.mk (g.left.hom ≫ V.hom.hom)
   let s : S := basePoint U w
   let R := S.presheaf.stalk s
-  let : Algebra R (W.left.1.residueField w) := residueFieldAlgebra U w
+  let : Algebra R (W.left.obj.residueField w) := residueFieldAlgebra U w
   obtain ⟨O, hO, hsO, _⟩ := exists_isAffineOpen_mem_and_subset
     (show s ∈ (⊤ : S.Opens) from trivial)
   let r : Γ(S, O) →+* R := (S.presheaf.germ O s hsO).hom
   have hi : Spec.map (CommRingCat.ofHom r) ≫ hO.fromSpec = S.fromSpecStalk s :=
     hO.fromSpecStalk_eq_fromSpecStalk hsO
-  have hwbase : W.left.1.fromSpecResidueField w ≫ W.hom.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap R (W.left.1.residueField w))) ≫
+  have hwbase : W.left.obj.fromSpecResidueField w ≫ W.hom.hom =
+      Spec.map (CommRingCat.ofHom (algebraMap R (W.left.obj.residueField w))) ≫
         S.fromSpecStalk s := by
     rw [← hg]
     exact (Scheme.Spec_stalkClosedPointTo_fromSpecStalk
       (residueFieldBasePoint U w)).symm
-  let : LocallyOfFiniteType (W.left.1.fromSpecResidueField w) := hw.1
-  let : QuasiCompact (W.left.1.fromSpecResidueField w) := hw.2
+  let : LocallyOfFiniteType (W.left.obj.fromSpecResidueField w) := hw.1
+  let : QuasiCompact (W.left.obj.fromSpecResidueField w) := hw.2
   let : LocallyOfFiniteType
-      (Spec.map (CommRingCat.ofHom (algebraMap R (W.left.1.residueField w))) ≫
+      (Spec.map (CommRingCat.ofHom (algebraMap R (W.left.obj.residueField w))) ≫
         S.fromSpecStalk s) := hwbase ▸ inferInstance
   let : QuasiCompact
-      (Spec.map (CommRingCat.ofHom (algebraMap R (W.left.1.residueField w))) ≫
+      (Spec.map (CommRingCat.ofHom (algebraMap R (W.left.obj.residueField w))) ≫
         S.fromSpecStalk s) := by
     rw [← hwbase]
     infer_instance
@@ -622,9 +622,9 @@ private theorem smoothAt_of_isSmoothOnPredeformationCategories
   intro A A' φ hφ y z hy hz i hi' a ha
   let : Algebra (S.presheaf.stalk (basePoint U w))
       (U.left.residueField w) := residueFieldAlgebra U w
-  let α : Spec (.of A) ⟶ W.left.1 :=
+  let α : Spec (.of A) ⟶ W.left.obj :=
     eqToHom (congrArg Over.left hy).symm ≫ a.left.left
-  let β : Spec (.of A') ⟶ V.left.1 :=
+  let β : Spec (.of A') ⟶ V.left.obj :=
     eqToHom (congrArg Over.left hz).symm ≫ z.hom.left
   have hα : α ≫ W.hom.hom =
       Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ S.fromSpecStalk s := by
@@ -660,10 +660,10 @@ private theorem smoothAt_of_isSmoothOnPredeformationCategories
     change i.left.left ≫ z.hom.left = y.hom.left at hi''
     rw [ha', hi'']
   have hα₀ : Spec.map (CommRingCat.ofHom (residueMap A)) ≫ α =
-      W.left.1.fromSpecResidueField w := by
+      W.left.obj.fromSpecResidueField w := by
     simpa [α, U, Category.assoc] using ha
   have hβ₀ : Spec.map (CommRingCat.ofHom (residueMap A')) ≫ β =
-      W.left.1.fromSpecResidueField w ≫ g.left.hom := by
+      W.left.obj.fromSpecResidueField w ≫ g.left.hom := by
     have hres : CommRingCat.ofHom φ.hom.toRingHom ≫
         CommRingCat.ofHom (residueMap A) =
         CommRingCat.ofHom (residueMap A') := by
@@ -672,7 +672,7 @@ private theorem smoothAt_of_isSmoothOnPredeformationCategories
     rw [← hres, Spec.map_comp, Category.assoc, ← hcomm, ← Category.assoc, hα₀]
   obtain ⟨γ, hγ, hγg⟩ := exists_scheme_lift_of_affine_factorization
     B S hS W V g hs (k := U.left.residueField w) r hO.fromSpec (S.fromSpecStalk s) hi
-    (W.left.1.fromSpecResidueField w) hwbase A' A φ hφ α β hα hβ hα₀ hβ₀ hcomm
+    (W.left.obj.fromSpecResidueField w) hwbase A' A φ hφ α β hα hβ hα₀ hβ₀ hcomm
   let b : z ⟶ Over.mk (Over.homMk (U := U) g.left.hom (by rfl)) :=
     Over.homMk (Over.homMk (eqToHom (congrArg Over.left hz) ≫ γ) (by
       change (eqToHom (congrArg Over.left hz) ≫ γ) ≫
@@ -714,7 +714,7 @@ public theorem smooth_of_isSmoothOnPredeformationCategories
       (Over.map W.hom) (Over.map V.hom) (Over.map g.left)
       (by rw [← Over.mapComp_eq, g.w])) : Smooth g.left.hom := by
   let : IsLocallyNoetherian (B.obj hS).obj := ‹IsLocallyNoetherian S›
-  let : IsLocallyNoetherian V.left.1 :=
+  let : IsLocallyNoetherian V.left.obj :=
     LocallyOfFiniteType.isLocallyNoetherian V.hom.hom
   have hg : g.left.hom ≫ V.hom.hom = W.hom.hom := congrArg (fun z => z.hom) g.w
   let : LocallyOfFiniteType (g.left.hom ≫ V.hom.hom) := hg.symm ▸ inferInstance

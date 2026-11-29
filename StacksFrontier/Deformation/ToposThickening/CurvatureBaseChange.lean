@@ -141,7 +141,7 @@ lemma squareZeroKernelBaseChangeMap_one_tmul
             (RingHom.ker fR).toCotangent α)) =
       (show squareZeroKernelModule.{u, u} fS hfS from
         (RingHom.ker fS).toCotangent
-          ⟨a (α : R'), map_ker_le_ker fR fS a b hcomm (Ideal.mem_map_of_mem _ α.2)⟩) := by
+          ⟨a (α : R'), map_ker_le_ker fR fS a b hcomm (Ideal.mem_map_of_mem _ α.property)⟩) := by
   let : Algebra R S := b.toAlgebra
   exact (kernelCotangentBaseChange_one_tmul fR hfR fS hfS a hcomm _).trans
     (kernelCotangentMap_toCotangent fR hfR fS hfS a _ hcomm α)
@@ -328,7 +328,7 @@ private lemma kernelEmbedding_baseChange
       ← baseChange_reduction_one_tmul fR hfR fS hfS a b hcomm L m x,
       c.kernelEmbedding_tmul m x α]
     exact (cS.kernelEmbedding_tmul m ((1 : S') ⊗ₜ[R'] x)
-        ⟨a (α : R'), map_ker_le_ker fR fS a b hcomm (Ideal.mem_map_of_mem _ α.2)⟩).trans
+        ⟨a (α : R'), map_ker_le_ker fR fS a b hcomm (Ideal.mem_map_of_mem _ α.property)⟩).trans
       (one_tmul_smul fR a L m α x)
 
 /-- **Base change of the curvature of a lifted differential.** For a commuting square of ring

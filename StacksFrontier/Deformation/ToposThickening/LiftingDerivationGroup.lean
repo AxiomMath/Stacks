@@ -185,7 +185,7 @@ public theorem existsUnique_descendSection (U : Cᵒᵖ) (s : O.obj U) :
   set S := Presheaf.imageSieve red s with hSdef
   have hSmem : S ∈ J U.unop := hsurj.imageSieve_mem s
   have hPtype : Presheaf.IsSheaf J (P.presheaf ⋙ forget AddCommGrpCat.{w}) :=
-    ((sheafCompose J (forget AddCommGrpCat.{w})).obj ⟨P.presheaf, hP⟩).2
+    ((sheafCompose J (forget AddCommGrpCat.{w})).obj ⟨P.presheaf, hP⟩).property
   have hsf := hPtype.isSheafFor S hSmem
   have hlift : ∀ (V : C) (f : V ⟶ U.unop), S f →
       ∃ x : O'.obj (op V), red.app (op V) x = O.map f.op s := fun _ _ hf => hf

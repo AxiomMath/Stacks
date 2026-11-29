@@ -94,7 +94,7 @@ def projectivizedNormalConeToBase : projectivizedNormalCone i ⟶ Z :=
 /-- The chart of `P_ZX` over an affine open `W ⊆ Z`: the ordinary `Proj` of the graded ring
 `⨁_{n ≥ 0} 𝒞_{Z/X,n}(W)` of sections of the conormal algebra over `W`. -/
 def projectivizedNormalConeChart (W : Z.affineOpens) :
-    AlgebraicGeometry.Proj ((conormalProjSituation i).sectionRingGrading W.1) ⟶
+    AlgebraicGeometry.Proj ((conormalProjSituation i).sectionRingGrading W.val) ⟶
       projectivizedNormalCone i :=
   (conormalProjSituation i).relativeProjChart W
 
@@ -102,14 +102,15 @@ def projectivizedNormalConeChart (W : Z.affineOpens) :
 This is the defining property of a relative `Proj`, [Stacks, Tag 01NQ]. -/
 theorem isPullback_projectivizedNormalConeChart (W : Z.affineOpens) :
     IsPullback (projectivizedNormalConeChart i W)
-      (Stacks.RelativeProj.Situation.projInclusionToOpen (conormalProjSituation i) W.1 W.2)
-      (projectivizedNormalConeToBase i) W.1.ι :=
+      (Stacks.RelativeProj.Situation.projInclusionToOpen (conormalProjSituation i) W.val W.property)
+      (projectivizedNormalConeToBase i) W.val.ι :=
   (conormalProjSituation i).relativeProjChart_isPullback W
 
 /-- The charts of `P_ZX` are compatible with the inclusions of affine opens of `Z`. -/
 theorem projectivizedNormalConeChart_transition {W W' : Z.affineOpens} (h : W ≤ W') :
-    Stacks.RelativeProj.Situation.projInclusionMap (conormalProjSituation i) W.1 W'.1 h W.2
-          W'.2 ≫
+    Stacks.RelativeProj.Situation.projInclusionMap (conormalProjSituation
+        i) W.val W'.val h W.property
+          W'.property ≫
         projectivizedNormalConeChart i W' = projectivizedNormalConeChart i W :=
   (conormalProjSituation i).relativeProjChart_transition h
 

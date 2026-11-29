@@ -135,7 +135,7 @@ private theorem isRegular_toScheme_of_subset_regularLocus {X : Scheme.{u}} [IsLo
     (R : X.Opens) (hR : (R : Set X) ⊆ regularLocus X) : IsRegular R.toScheme :=
   have h : IsLocallyNoetherian R.toScheme ∧
       ∀ y : R.toScheme, IsRegularLocalRing (R.toScheme.presheaf.stalk y) :=
-    ⟨inferInstance, fun y => (mem_regularLocus_opens_iff R y).mpr (hR y.2)⟩
+    ⟨inferInstance, fun y => (mem_regularLocus_opens_iff R y).mpr (hR y.property)⟩
   ((isRegular_tfae R.toScheme).out 1 2).mpr h
 
 /-- **Stacks Project, Remark 0B61: the moving lemma on the nonsingular locus.** Let `X ⊆ 𝐏(V)` be

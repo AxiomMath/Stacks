@@ -55,7 +55,7 @@ namespace Stacks.DeRham
 /-- A morphism out of an empty scheme is affine. -/
 theorem isAffineHom_of_isEmpty {X Y : Scheme.{u}} (g : X ⟶ Y) [IsEmpty X] : IsAffineHom g :=
   ⟨fun U _ => by
-    have : IsEmpty (g ⁻¹ᵁ U).toScheme := ⟨fun x => isEmptyElim x.1⟩
+    have : IsEmpty (g ⁻¹ᵁ U).toScheme := ⟨fun x => isEmptyElim x.val⟩
     exact isAffine_of_isEmpty⟩
 
 /-- Along an affine morphism the higher direct images of a quasi-coherent module vanish. -/

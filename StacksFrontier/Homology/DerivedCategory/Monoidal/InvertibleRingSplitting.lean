@@ -57,7 +57,7 @@ section ProductIdempotent
 variable {a b : ℤ} {Rn : Set.Icc a b → Type u} [∀ n, CommRing (Rn n)] (e : R ≃+* ∀ n, Rn n)
 
 public theorem apply_productIdempotent (n : ℤ) (k : Set.Icc a b) :
-    e (productIdempotent e n) k = if k.1 = n then 1 else 0 := by
+    e (productIdempotent e n) k = if k.val = n then 1 else 0 := by
   classical
   unfold productIdempotent
   split_ifs with h hk hk
@@ -65,7 +65,7 @@ public theorem apply_productIdempotent (n : ℤ) (k : Set.Icc a b) :
     rw [RingEquiv.apply_symm_apply, Pi.single_eq_same]
   · rw [RingEquiv.apply_symm_apply, Pi.single_eq_of_ne]
     exact fun h' => hk (congrArg Subtype.val h')
-  · exact absurd (hk ▸ k.2) h
+  · exact absurd (hk ▸ k.property) h
   · rw [map_zero]
     rfl
 
@@ -91,7 +91,7 @@ public theorem sum_productIdempotent : ∑ n ∈ Finset.Icc a b, productIdempote
   e.injective (funext fun k => by
     rw [map_sum, Finset.sum_apply, map_one, Pi.one_apply]
     simp_rw [apply_productIdempotent]
-    rw [Finset.sum_ite_eq (Finset.Icc a b) k.1, ite_eq_left (Finset.mem_Icc.mpr k.2)])
+    rw [Finset.sum_ite_eq (Finset.Icc a b) k.val, ite_eq_left (Finset.mem_Icc.mpr k.property)])
 
 end ProductIdempotent
 

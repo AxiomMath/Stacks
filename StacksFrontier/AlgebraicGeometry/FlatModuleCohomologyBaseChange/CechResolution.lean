@@ -315,11 +315,11 @@ def finiteAffineOpenCover (Y : Scheme.{u}) [CompactSpace Y] : Y.AffineOpenCover.
   let C := Y.affineOpenCover
   let V := C.openCover.finiteSubcover
   { I₀ := V.I₀
-    X i := C.X (C.openCover.idx i.1)
-    f i := C.f (C.openCover.idx i.1)
+    X i := C.X (C.openCover.idx i.val)
+    f i := C.f (C.openCover.idx i.val)
     idx := V.idx
     covers := V.covers
-    map_prop i := C.map_prop (C.openCover.idx i.1) }
+    map_prop i := C.map_prop (C.openCover.idx i.val) }
 
 /-- The index set of `finiteAffineOpenCover Y` is finite. -/
 instance fintype_finiteAffineOpenCover_I₀ (Y : Scheme.{u}) [CompactSpace Y] :

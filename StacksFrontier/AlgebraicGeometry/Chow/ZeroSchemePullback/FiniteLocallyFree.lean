@@ -85,7 +85,7 @@ theorem span_eval_eq_span_coord {R M : Type*} [CommRing R] [AddCommGroup M] [Mod
 `e_1, …, e_r` over `Γ(X, U)` and `s|_U = ∑ a_i e_i`, the ideal of `Z(s)` on `U` is
 `(a_1, …, a_r)`. -/
 theorem zeroScheme_ideal_eq_span_coord (L : X.Modules) [L.IsFinitePresentation] (s : Γ(L, ⊤))
-    (U : X.affineOpens) {ι : Type*} [Finite ι] (b : Module.Basis ι Γ(X, U.1) Γ(L, U.1)) :
+    (U : X.affineOpens) {ι : Type*} [Finite ι] (b : Module.Basis ι Γ(X, U.val) Γ(L, U.val)) :
     (zeroScheme X L s).ideal U =
       Ideal.span (Set.range fun i => b.coord i (L.presheaf.map (homOfLE le_top).op s)) := by
   rw [zeroScheme_ideal X L s U]
@@ -135,8 +135,9 @@ scheme of `s` has an affine neighbourhood `V` on which some linear functional on
 the value `1` at `s|_V`. -/
 theorem exists_linearMap_eq_one_of_notMem_support (L : X.Modules) [L.IsFinitePresentation]
     (s : Γ(L, ⊤)) {x : X} (hx : x ∉ (zeroScheme X L s).support) :
-    ∃ V : X.affineOpens, x ∈ V.1 ∧
-      ∃ φ : Γ(L, V.1) →ₗ[Γ(X, V.1)] Γ(X, V.1), φ (L.presheaf.map (homOfLE le_top).op s) = 1 := by
+    ∃ V : X.affineOpens, x ∈ V.val ∧
+      ∃ φ : Γ(L, V.val) →ₗ[Γ(X, V.val)] Γ(X,
+          V.val), φ (L.presheaf.map (homOfLE le_top).op s) = 1 := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
   rw [Scheme.IdealSheafData.mem_support_iff_of_mem hxU, Scheme.mem_zeroLocus_iff] at hx
   push Not at hx
@@ -164,10 +165,11 @@ theorem zeroScheme_le_zeroScheme_of_hom {L M : X.Modules} (f : L ⟶ M) (s : Γ(
     zeroScheme X M (Scheme.Modules.Hom.app f ⊤ s) ≤ zeroScheme X L s := by
   refine Scheme.IdealSheafData.ofIdeals_mono fun U => Ideal.span_le.mpr ?_
   rintro _ ⟨ψ, rfl⟩
-  refine Ideal.subset_span ⟨ψ.comp (Scheme.Modules.sectionsLinearMap f U.1), ?_⟩
-  change _ = ψ (Scheme.Modules.Hom.app f U.1 (L.presheaf.map (homOfLE le_top).op s))
+  refine Ideal.subset_span ⟨ψ.comp (Scheme.Modules.sectionsLinearMap f U.val), ?_⟩
+  change _ = ψ (Scheme.Modules.Hom.app f U.val (L.presheaf.map (homOfLE le_top).op s))
   congr 1
-  have h := ConcreteCategory.congr_hom (f.mapPresheaf.naturality (homOfLE (le_top : U.1 ≤ ⊤)).op) s
+  have h := ConcreteCategory.congr_hom (f.mapPresheaf.naturality
+      (homOfLE (le_top : U.val ≤ ⊤)).op) s
   simp only [ConcreteCategory.comp_apply] at h
   exact h.symm
 
@@ -242,20 +244,20 @@ private theorem ideal_le_ker_of_pullbackGlobalSections_eq_zero (L : X.Modules) (
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L r]
     [L.IsQuasicoherent] [L.IsFinitePresentation] (s : Γ(L, ⊤)) {Y : Scheme.{u}} {f : Y ⟶ X}
     (h0 : pullbackGlobalSections f L s = 0) (U : X.affineOpens) :
-    (zeroScheme X L s).ideal U ≤ RingHom.ker (f.app U.1).hom := by
+    (zeroScheme X L s).ideal U ≤ RingHom.ker (f.app U.val).hom := by
   intro x hx
   rw [RingHom.mem_ker]
-  choose WW VV hWaff hVaff hyV hVsub hWU hb using fun y : (f ⁻¹ᵁ U.1 : Y.Opens) =>
-    exists_isAffineOpen_pair_basis_le f L r (U := U.1) (y := y.1) y.2
-  have hVU : ∀ y, VV y ≤ f ⁻¹ᵁ U.1 := fun y z hz => hWU y (hVsub y hz)
-  have hcover : (f ⁻¹ᵁ U.1 : Y.Opens) ≤ ⨆ y, VV y := fun z hz =>
+  choose WW VV hWaff hVaff hyV hVsub hWU hb using fun y : (f ⁻¹ᵁ U.val : Y.Opens) =>
+    exists_isAffineOpen_pair_basis_le f L r (U := U.val) (y := y.val) y.property
+  have hVU : ∀ y, VV y ≤ f ⁻¹ᵁ U.val := fun y z hz => hWU y (hVsub y hz)
+  have hcover : (f ⁻¹ᵁ U.val : Y.Opens) ≤ ⨆ y, VV y := fun z hz =>
     TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨z, hz⟩, hyV ⟨z, hz⟩⟩
-  refine Y.sheaf.eq_of_locally_eq' (U := VV) (f ⁻¹ᵁ U.1)
+  refine Y.sheaf.eq_of_locally_eq' (U := VV) (f ⁻¹ᵁ U.val)
     (fun y => homOfLE (hVU y)) hcover _ 0 fun y => ?_
   refine Eq.trans ?_ (map_zero _).symm
-  refine ((ConcreteCategory.comp_apply (f.app U.1)
+  refine ((ConcreteCategory.comp_apply (f.app U.val)
     (Y.presheaf.map (homOfLE (hVU y)).op) x).symm.trans ?_)
-  change f.appLE U.1 (VV y) (hVU y) x = 0
+  change f.appLE U.val (VV y) (hVU y) x = 0
   rw [← Scheme.Hom.map_appLE f (hVsub y) (homOfLE (hWU y)).op, ConcreteCategory.comp_apply]
   exact (pullbackSection_eq_zero_iff_ideal_le_ker L s f (hWaff y) (hVaff y) (hVsub y)
     (hb y).some).mp (pullbackSection_eq_zero_of_pullbackGlobalSections_eq_zero f L s h0 (hVsub y))
@@ -266,7 +268,7 @@ along `f` vanishes. -/
 private theorem pullbackGlobalSections_eq_zero_of_ideal_le_ker (L : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L r]
     [L.IsQuasicoherent] [L.IsFinitePresentation] (s : Γ(L, ⊤)) {Y : Scheme.{u}} {f : Y ⟶ X}
-    (hle : ∀ U : X.affineOpens, (zeroScheme X L s).ideal U ≤ RingHom.ker (f.app U.1).hom) :
+    (hle : ∀ U : X.affineOpens, (zeroScheme X L s).ideal U ≤ RingHom.ker (f.app U.val).hom) :
     pullbackGlobalSections f L s = 0 := by
   choose WW VV hWaff hVaff hyV hVsub _hWU hb using fun y : Y =>
     exists_isAffineOpen_pair_basis_le f L r (U := ⊤) (show f y ∈ (⊤ : X.Opens) from trivial)
@@ -311,7 +313,7 @@ theorem pullbackGlobalSections_eq_zero_iff_factorsThrough_zeroScheme (L : X.Modu
   have : L.IsFinitePresentation :=
     AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree L inferInstance
   have le_ker_iff : ∀ I : X.IdealSheafData, I ≤ f.ker ↔
-      ∀ U : X.affineOpens, I.ideal U ≤ RingHom.ker (f.app U.1).hom := fun I =>
+      ∀ U : X.affineOpens, I.ideal U ≤ RingHom.ker (f.app U.val).hom := fun I =>
     Scheme.IdealSheafData.le_ofIdeals_iff
   rw [factorsThrough_ideal_iff_ideal_le_ker, le_ker_iff]
   exact ⟨ideal_le_ker_of_pullbackGlobalSections_eq_zero L r s,

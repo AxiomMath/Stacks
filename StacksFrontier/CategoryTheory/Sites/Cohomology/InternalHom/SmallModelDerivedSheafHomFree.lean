@@ -37,6 +37,8 @@ whole cohomology of `∏_{ι} J` is not used and is in general not concentrated 
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.smallModelModulesEquiv_functor_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -173,12 +175,12 @@ def smallModelModulesEquivFreeIso (ι : Type u) :
       SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf (smallModel X).O) ι :=
   haveI : HasCoproducts.{u}
       (PresheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :=
-    fun _ => PresheafOfModules.hasColimitsOfShape _ _
+    ⟨fun _ => PresheafOfModules.hasColimitsOfShape _ _⟩
   haveI : HasCoproducts.{u}
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
-    fun J =>
+    ⟨fun J =>
       SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-        _ (Discrete J)
+        _ (Discrete J)⟩
   PreservesCoproduct.iso (smallModelModulesEquiv X).functor _ ≪≫
     Sigma.mapIso fun _ => smallModelModulesEquivUnitIso X
 

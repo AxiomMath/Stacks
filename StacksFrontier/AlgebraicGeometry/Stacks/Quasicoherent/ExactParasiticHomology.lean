@@ -68,9 +68,6 @@ No comparison of the étale and the fppf homology is needed: each is compared wi
 
 open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w v' u'
 
 namespace Stacks.SheafOfModules.ExactSections

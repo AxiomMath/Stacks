@@ -139,10 +139,11 @@ variable {Λ : Type r} [Ring Λ] [TopologicalSpace Λ]
 /-- The comparison of homology with the homology of the underlying abelian groups is natural. -/
 lemma underlyingAbHomologyIso_hom_naturality {C D : CochainComplex (TopModuleCat.{max u w} Λ) ℕ}
     (φ : C ⟶ D) (n : ℕ) :
-    HomologicalComplex.homologyMap (((underlyingAb.{u, r, w} Λ).mapHomologicalComplex _).map φ) n ≫
+    HomologicalComplex.homologyMap
+        (((underlyingAb.{u, r, max u w} Λ).mapHomologicalComplex _).map φ) n ≫
         (underlyingAbHomologyIso.{u, r, w} Λ D n).hom =
       (underlyingAbHomologyIso.{u, r, w} Λ C n).hom ≫
-        (underlyingAb.{u, r, w} Λ).map (HomologicalComplex.homologyMap φ n) := by
+        (underlyingAb.{u, r, max u w} Λ).map (HomologicalComplex.homologyMap φ n) := by
   have := additive_uliftFunctor.{max (u + 1) r, max u w}
   let F₁ := forget₂ (TopModuleCat.{max u w} Λ) (ModuleCat.{max u w} Λ)
   let F₂ := forget₂ (ModuleCat.{max u w} Λ) AddCommGrpCat.{max u w}
@@ -179,22 +180,22 @@ lemma mapSheafResolutionIso_hom_naturality {X Y : TopRep.{max u w} Λ (galoisGro
       AddCommGrpCat.{max (u + 1) r w}).mapHomologicalComplex _).map
         (((repAbSheaf.{u, r, max u w} Λ).mapHomologicalComplex _).map
           (TopRep.resolution'Map g)) ≫ (mapSheafResolutionIso Y).hom =
-      (mapSheafResolutionIso X).hom ≫ ((underlyingAb.{u, r, w} Λ).mapHomologicalComplex _).map
+      (mapSheafResolutionIso X).hom ≫ ((underlyingAb.{u, r, max u w} Λ).mapHomologicalComplex _).map
         (((TopRep.invariantsFunctor Λ (galoisGroup K)).mapHomologicalComplex _).map
           (TopRep.resolution'Map g)) := by
   have h₁ := (Functor.mapHomologicalComplexCompIso (ΓRepAbSheafIso.{u, r, w} K)
     (ComplexShape.up ℕ)).hom.naturality (TopRep.resolution'Map g)
   have h₂ := (Functor.mapHomologicalComplexCompIso (Iso.refl
-    (TopRep.invariantsFunctor Λ (galoisGroup K) ⋙ underlyingAb.{u, r, w} Λ))
+    (TopRep.invariantsFunctor Λ (galoisGroup K) ⋙ underlyingAb.{u, r, max u w} Λ))
     (ComplexShape.up ℕ)).inv.naturality (TopRep.resolution'Map g)
   rw [Functor.comp_map] at h₁ h₂
   change _ ≫ (Functor.mapHomologicalComplexCompIso (ΓRepAbSheafIso.{u, r, w} K)
       (ComplexShape.up ℕ)).hom.app _ ≫ (Functor.mapHomologicalComplexCompIso (Iso.refl
-        (TopRep.invariantsFunctor Λ (galoisGroup K) ⋙ underlyingAb.{u, r, w} Λ))
+        (TopRep.invariantsFunctor Λ (galoisGroup K) ⋙ underlyingAb.{u, r, max u w} Λ))
         (ComplexShape.up ℕ)).inv.app _ =
     ((Functor.mapHomologicalComplexCompIso (ΓRepAbSheafIso.{u, r, w} K)
       (ComplexShape.up ℕ)).hom.app _ ≫ (Functor.mapHomologicalComplexCompIso (Iso.refl
-        (TopRep.invariantsFunctor Λ (galoisGroup K) ⋙ underlyingAb.{u, r, w} Λ))
+        (TopRep.invariantsFunctor Λ (galoisGroup K) ⋙ underlyingAb.{u, r, max u w} Λ))
         (ComplexShape.up ℕ)).inv.app _) ≫ _
   rw [reassoc_of% h₁, h₂, Category.assoc]
 
@@ -208,7 +209,7 @@ lemma rightDerivedRepAbSheafIso_hom_naturality {X Y : TopRep.{max u w} Λ (galoi
     ((Sheaf.Γ (Scheme.ProEt.topology (base K)) AddCommGrpCat.{max (u + 1) r w}).rightDerived n).map
         ((repAbSheaf.{u, r, max u w} Λ).map g) ≫ (rightDerivedRepAbSheafIso Y hY n).hom =
       (rightDerivedRepAbSheafIso X hX n).hom ≫
-        (underlyingAb.{u, r, w} Λ).map (HomologicalComplex.homologyMap
+        (underlyingAb.{u, r, max u w} Λ).map (HomologicalComplex.homologyMap
           (((TopRep.invariantsFunctor Λ (galoisGroup K)).mapHomologicalComplex _).map
             (TopRep.resolution'Map g)) n) := by
   have := quasiIso_sheafResolutionι hX
@@ -308,19 +309,20 @@ theorem rightDerivedAdicSheafIso_hom_smul
       Continuous fun p : galoisGroup K × M ↦ ρ p.1 p.2) (i : ℕ) (c : Λ) :
     letI : TopologicalSpace Λ := I.adicTopology
     letI := I.adicModuleTopology M
-    letI := hasSheafify_galois.{u, r, w} K
-    letI := enoughInjectives_galois.{u, r, w} K
+    letI := hasSheafify_galois.{u, max r w} K
+    letI := enoughInjectives_galois.{u, max r w} K
     letI := Stacks.Cohomology.GlobalSections.additive_Γ.{max r w, u, u + 1}
       (Scheme.ProEt.topology (base K))
     ((Sheaf.Γ (Scheme.ProEt.topology (base K)) AddCommGrpCat.{max (u + 1) r w}).rightDerived i).map
         ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r w} Λ) AddCommGrpCat)).map
           (c • 𝟙 (adicSheaf Λ K I M ρ hρ))) ≫ (rightDerivedAdicSheafIso K Λ I M ρ hρ i).hom =
       (rightDerivedAdicSheafIso K Λ I M ρ hρ i).hom ≫
-        (underlyingAb.{u, r, w} Λ).map (c • 𝟙 (continuousCohomology i (uliftRep.{u} ρ hρ))) := by
+        (underlyingAb.{u, r, max u w} Λ).map
+          (c • 𝟙 (continuousCohomology i (uliftRep.{u} ρ hρ))) := by
   let : TopologicalSpace Λ := I.adicTopology
   let := I.adicModuleTopology M
-  let := hasSheafify_galois.{u, r, w} K
-  let := enoughInjectives_galois.{u, r, w} K
+  let := hasSheafify_galois.{u, max r w} K
+  let := enoughInjectives_galois.{u, max r w} K
   let := Stacks.Cohomology.GlobalSections.additive_Γ.{max r w, u, u + 1}
     (Scheme.ProEt.topology (base K))
   let R := (Sheaf.Γ (Scheme.ProEt.topology (base K)) AddCommGrpCat.{max (u + 1) r w}).rightDerived i
@@ -352,8 +354,8 @@ def rightDerivedAdicSheafModule
     (hρ : letI := I.adicModuleTopology M
       Continuous fun p : galoisGroup K × M ↦ ρ p.1 p.2) (i : ℕ) :
     ModuleCat.{max (u + 1) r w} Λ :=
-  letI := hasSheafify_galois.{u, r, w} K
-  letI := enoughInjectives_galois.{u, r, w} K
+  letI := hasSheafify_galois.{u, max r w} K
+  letI := enoughInjectives_galois.{u, max r w} K
   letI := Stacks.Cohomology.GlobalSections.additive_Γ.{max r w, u, u + 1}
     (Scheme.ProEt.topology (base K))
   haveI := Stacks.DerivedLinear.rightDerived_additive

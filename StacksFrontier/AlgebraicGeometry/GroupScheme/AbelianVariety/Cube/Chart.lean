@@ -116,7 +116,7 @@ theorem image_le_preimage (V : A.left.Opens) (O' : (PV V).toScheme.Opens) :
     (PV V).ι ''ᵁ O' ≤ r A ⁻¹ᵁ V := by
   intro x hx
   obtain ⟨y, -, rfl⟩ := hx
-  exact y.2
+  exact y.property
 
 /-- **The ring of the chart acts on sections over the chart through `r`.** -/
 theorem baseRingHom_chartMap_apply (O' : (PV V).toScheme.Opens) (a : chartRing V) :

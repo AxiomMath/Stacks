@@ -98,7 +98,7 @@ lemma δ_comp_cochainEval {m : ℤ} (hnm : n + 1 = m) {p q : ℤ} (hpq : p + m =
   change ((δ n m z).v p q hpq).hom x = _
   rw [δ_v n m hnm z p q hpq (q - 1) (p + 1) rfl rfl]
   simp [Units.smul_def]
-  all_goals rfl
+  rfl
 
 /-- Evaluation after postcomposition with a morphism of complexes. -/
 lemma postcomp_comp_cochainEval {L' : CochainComplex (ModuleCat.{v} R) ℤ} (h : L ⟶ L')
@@ -173,7 +173,7 @@ def comparison :
       LinearMap.smul_apply] at key
     rw [δ_v n m hnm' _ p q hpq (q - 1) (p + 1) rfl rfl, key]
     simp [Units.smul_def]
-    all_goals rfl
+    rfl
 
 /-- The degree-`n` component of `comparison K L E` sends `x` to `comparisonCochain K L n E x`. -/
 @[simp]

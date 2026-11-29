@@ -215,8 +215,6 @@ theorem isGreatest_neg_of_isDualizingModuleOf {X : Scheme.{u}} [IsLocallyNoether
     IsGreatest (Set.range (associatedShiftFunction K)) (-n) := by
   obtain ⟨-, -, δ, hδ⟩ :=
     isUniversallyCatenary_and_isDimensionFunction_associatedShiftFunction hω.isDualizingComplex
-  have hsober : StacksSober X :=
-    stacksSober_iff_t0_and_quasiSober.mpr ⟨inferInstance, inferInstance⟩
   -- The upper bound: the canonical module of `𝒪_{X,x}` is a nonvanishing stalk in degree
   -- `-δ x - dim 𝒪_{X,x}`, so that degree is at least `n`.
   have hub : ∀ x : X, associatedShiftFunction K x ≤ -n := by
@@ -239,12 +237,12 @@ theorem isGreatest_neg_of_isDualizingModuleOf {X : Scheme.{u}} [IsLocallyNoether
     refine le_of_eq (WithBot.coe_injective ?_).symm
     rwa [← ringKrullDim_stalk_eq_codimension_closureSingleton x]
   obtain ⟨p, hhead, hlen⟩ := (codimension_iff_exists_chain (closureSingleton x) d).mp hcod
-  obtain ⟨ξ, hξ, -⟩ := sober_unique_generic_singleton hsober (p.last : Set X)
+  obtain ⟨ξ, hξ, -⟩ := sober_unique_generic_singleton (p.last : Set X)
     p.last.isClosed' p.last.isIrreducible'
   have hchain : IsClosedIrreducibleChain p.length (fun i => (p i : Set X))
       (closure ({x} : Set X)) (closure ({ξ} : Set X)) :=
     isClosedIrreducibleChain_coe p (by rw [hhead, coe_closureSingleton]) hξ.symm
-  have hgrow := chain_length_le_delta_diff hsober δ δ.isDimensionFunctionForCatenary ξ x
+  have hgrow := chain_length_le_delta_diff δ δ.isDimensionFunctionForCatenary ξ x
     p.length _ hchain
   rw [hlen, hδ, hδ] at hgrow
   have hlow : -n ≤ associatedShiftFunction K ξ := by omega

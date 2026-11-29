@@ -419,16 +419,16 @@ theorem exists_comparisonObj_iso (y : BaseChange g) :
     let X : AlgebraicSpaces B S' hS' := ⟨Y.total, Y.isAlgebraicSpace_total⟩
     let f : X ⟶ schemeSpace (Over.mk g) := ObjectProperty.homMk (Y.toBase ≫ yoneda.map ψ)
     obtain ⟨XT, e, he⟩ := Space.exists_relocalizeSpace_iso B hS hS' g X f
-    let eX : (Λ).obj XT.1 ≅ Y.total := (ObjectProperty.ι _).mapIso e
-    let k : (Λ).obj XT.1 ⟶ (Λ).obj (yoneda.obj T) :=
+    let eX : (Λ).obj XT.obj ≅ Y.total := (ObjectProperty.ι _).mapIso e
+    let k : (Λ).obj XT.obj ⟶ (Λ).obj (yoneda.obj T) :=
       eX.hom ≫ Y.toBase ≫ yoneda.map θ.inv ≫ (ι).inv.app T
     have hk : k ≫ OverShriek.viewStructureMap g (yoneda.obj T) =
-        OverShriek.viewStructureMap g XT.1 := by
+        OverShriek.viewStructureMap g XT.obj := by
       rw [← relocalizeYonedaIso_hom_app_comp_yoneda_map_point]
       simp only [k, Category.assoc, Iso.inv_hom_id_app_assoc]
       rw [← Functor.map_comp, hθψ]
       exact (congrArg (fun φ => φ.hom) he).trans
-        (Space.relocalizeHom_comp_relocalizeBaseHom B hS hS' g XT.2 _)
+        (Space.relocalizeHom_comp_relocalizeBaseHom B hS hS' g XT.property _)
     obtain ⟨t, ht⟩ := Space.exists_map_eq_of_comp_viewStructureMap B hS hS' g k hk
     have hΛ : (Λ).map t ≫ (ι).hom.app T = eX.hom ≫ Y.toBase ≫ yoneda.map θ.inv := by
       rw [ht]
@@ -446,7 +446,7 @@ theorem exists_comparisonObj_iso (y : BaseChange g) :
       exact (Space.holdsOnEveryEtaleChart_iso_comp_iff B S' hS' _ eX.hom _).2
         ((Space.holdsOnEveryEtaleChart_comp_iso_iff B S' hS' _ Y.toBase _).2 Y.isFlat_toBase)
     have hpr : Space.IsProper B S hS t :=
-      (isProper_relocalize_comp_iff g XT.2 t).1
+      (isProper_relocalize_comp_iff g XT.property t).1
         (Space.isProper_of_arrowIso B S' hS' Y.toBase _ eX.inv (yoneda.map θ.inv) hw
           Y.isProper_toBase)
     let i : Over.mk (point g T) ≅ y.x :=
@@ -465,8 +465,8 @@ theorem exists_comparisonObj_iso (y : BaseChange g) :
       rfl
     have hθ : θ.hom = eqToHom hT :=
       Over.OverMorphism.ext (by rw [Over.eqToHom_left]; exact (eqToHom_refl _ _).symm)
-    refine ⟨mk' T XT.1 XT.2 t hfp hfl hpr, TwoFibreProductOver.isoMk i
-      (relocalizeIsoOfIso g (mk' T XT.1 XT.2 t hfp hfl hpr) Y eX θ hΛ) ?_ ?_, ?_⟩
+    refine ⟨mk' T XT.obj XT.property t hfp hfl hpr, TwoFibreProductOver.isoMk i
+      (relocalizeIsoOfIso g (mk' T XT.obj XT.property t hfp hfl hpr) Y eX θ hΛ) ?_ ?_, ?_⟩
     · change 𝟙 _ ≫ θ.hom ≫ eqToHom y.hy = 𝟙 _ ≫ (θ.hom ≫ y.iso.inv) ≫ eqToHom y.hx
       rw [hinv, Category.id_comp, Category.id_comp]
       exact (congrArg (θ.hom ≫ ·) (eqToHom_trans _ _).symm).trans (Category.assoc _ _ _).symm

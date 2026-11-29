@@ -76,7 +76,7 @@ theorem mul_eq_zero_of_app_eq_zero {i : X ⟶ X'} (hi : IsFirstOrderThickening i
   apply TopCat.Presheaf.section_ext X'.sheaf U
   intro x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    X'.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    X'.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   let j : V ⟶ U := homOfLE hVU
   have hk (c : Γ(X', U)) (hc : i.app U c = 0) :
       X'.presheaf.map j.op c ∈ RingHom.ker (i.app V).hom := by

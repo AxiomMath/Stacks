@@ -20,6 +20,13 @@ splitting `d = d_rel + d_base`, the `B`-linearity of `d_rel`, `d_rel² = 0`, and
 relative homotopy preserves the coefficient degree.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open DividedPowers
@@ -164,7 +171,7 @@ theorem formsBidegreeProjection_decompositionGenerator (n l i j : ℕ) (hij : i 
       obtain rfl : j = n - l := by omega
       rw [ite_eq_left rfl, ite_eq_left rfl]
     · refine Eq.trans (ite_eq_right fun h ↦ hli ?_) (ite_eq_right hli).symm
-      exact congrArg (fun z : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦ z.1.1) h
+      exact congrArg (fun z : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦ z.val.1) h
   · rw [formsBidegreeProjection_of_lt A B W (Nat.not_le.1 hl), LinearMap.zero_apply,
       ite_eq_right fun h : l = i ↦ hl (by omega)]
 
@@ -177,7 +184,7 @@ theorem formsBidegreeProjection_comp_eq_zero (n : ℕ) {l i : ℕ} (hne : l ≠ 
   · by_cases hi : i ≤ n
     · rw [formsBidegreeProjection_of_le A B W hl, formsBidegreeProjection_of_le A B W hi]
       refine formsAntidiagonalProjection_comp_eq_zero A B W n (fun h ↦ hne ?_) x
-      exact congrArg (fun z : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦ z.1.1) h
+      exact congrArg (fun z : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦ z.val.1) h
     · rw [formsBidegreeProjection_of_lt A B W (Nat.not_le.1 hi), LinearMap.zero_apply, map_zero]
   · rw [formsBidegreeProjection_of_lt A B W (Nat.not_le.1 hl), LinearMap.zero_apply]
 

@@ -683,7 +683,6 @@ private lemma homologyToSingleLinearMap_Q_map
     _ = ((F.app K).hom ≫ HomologicalComplex.homologyMap g i) ≫
           (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) i E).hom := by
         rw [h2]
-        rfl
     _ = _ := Category.assoc _ _ _
 
 /-- Maps into a single injective object are detected on cohomology: for an injective module `E`

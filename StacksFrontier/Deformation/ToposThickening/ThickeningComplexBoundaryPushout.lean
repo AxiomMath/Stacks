@@ -60,14 +60,14 @@ lemmas, which no other module can use; they are proved again here, publicly, as
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -88,7 +88,7 @@ theorem extensionActionMap_comp_of_hom (hi : FirstOrderThickening i)
     (E' : Abelian.YonedaExtension ((structureRestrict i).obj F) ((structureRestrict i).obj L) 0)
     (k : K ⟶ L) (u : E.Z.left ⟶ E'.Z.left)
     (hf : E.f ≫ u = (structureRestrict i).map k ≫ E'.f) (hg : u ≫ E'.g = E.g) :
-    (extensionActionMap hi E).1 ≫ k = (extensionActionMap hi E').1 := by
+    (extensionActionMap hi E).val ≫ k = (extensionActionMap hi E').val := by
   let D : TwoExtensions i :=
     { thickening := hi, F := F, K := K, G := F, L := L
       firstExtension := E, secondExtension := E'
@@ -96,8 +96,8 @@ theorem extensionActionMap_comp_of_hom (hi : FirstOrderThickening i)
   have hq : u ≫ E'.g = E.g ≫ (structureRestrict i).map (𝟙 F) := by
     rwa [CategoryTheory.Functor.map_id, Category.comp_id]
   have hn := idealActionMap_naturality D u hf hq
-  change (extensionActionMap hi E).1 ≫ k =
-    idealTensorHom hi (𝟙 F) ≫ (extensionActionMap hi E').1 at hn
+  change (extensionActionMap hi E).val ≫ k =
+    idealTensorHom hi (𝟙 F) ≫ (extensionActionMap hi E').val at hn
   have hid : idealTensorHom hi (𝟙 F) = 𝟙 _ := by
     have h : PresheafOfModulesOfCommRing.Monoidal.tensorHom (𝟙 hi.I.val) (𝟙 F : F ⟶ F).val =
         𝟙 (PresheafOfModulesOfCommRing.Monoidal.tensorObj hi.I.val F.val) := by
@@ -230,7 +230,7 @@ theorem boundary_underlyingExtensionClass_of_pushout (hS : S.IsComplex) (π : Tr
     (E₂ : Abelian.YonedaExtension
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj F)
       ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj K₂) 0)
-    (hE₂ : (extensionActionMap S.lower.second E₂).1 = c₂)
+    (hE₂ : (extensionActionMap S.lower.second E₂).val = c₂)
     (E₁ : Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj K₁) 0)
     (u : E₂.Z.left ⟶ (S.lower.restrictedExtension E₁).Z.left)
@@ -242,7 +242,7 @@ theorem boundary_underlyingExtensionClass_of_pushout (hS : S.IsComplex) (π : Tr
       existenceObstructionClass S.third F K₃ c₃ := by
   classical
   -- `F'₂` read over the third thickening is the source's `E'₃`, with action map `c₃ ≫ k₃₂`
-  have hT : (extensionActionMap S.third (S.upper.restrictedExtension E₂)).1 =
+  have hT : (extensionActionMap S.third (S.upper.restrictedExtension E₂)).val =
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).map S.idealMap₃₂ ≫ c₂ :=
     (S.upper.restrictedExtension_actionMap E₂).trans
       (congrArg (fun z =>
@@ -251,7 +251,7 @@ theorem boundary_underlyingExtensionClass_of_pushout (hS : S.IsComplex) (π : Tr
   -- the first square of the remark, for the action map of `F'₁`
   have hc₂₁ : c₂ ≫ k₂₁ =
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).map S.idealMap₂₁ ≫
-        (extensionActionMap S.lower.first E₁).1 := by
+        (extensionActionMap S.lower.first E₁).val := by
     rw [← hE₂]
     exact (extensionActionMap_comp_of_hom S.lower.second E₂ (S.lower.restrictedExtension E₁) k₂₁
       u hu hug).trans (S.lower.restrictedExtension_actionMap E₁)
@@ -259,12 +259,12 @@ theorem boundary_underlyingExtensionClass_of_pushout (hS : S.IsComplex) (π : Tr
   obtain ⟨Q, Eb, ⟨P⟩⟩ := exists_extension_monoActionPresentation S.third F
   obtain ⟨E₃, u₁, u₂, ⟨hu₁, hg₁⟩, hu₂, hg₂⟩ :=
     exists_extension_hom_pair_of_extensions Eb (S.upper.restrictedExtension E₂)
-  have hd₁ : (extensionActionMap S.third E₃).1 ≫ biprod.fst =
-      (extensionActionMap S.third Eb).1 :=
+  have hd₁ : (extensionActionMap S.third E₃).val ≫ biprod.fst =
+      (extensionActionMap S.third Eb).val :=
     extensionActionMap_comp_of_hom S.third E₃ Eb biprod.fst u₁ hu₁ hg₁
-  have hmono : Mono (extensionActionMap S.third Eb).1 := P.shortExact.mono_f
+  have hmono : Mono (extensionActionMap S.third Eb).val := P.shortExact.mono_f
   obtain ⟨P₃⟩ := exists_monoActionPresentation S.third E₃ (mono_of_mono_fac hd₁)
-  have hw : (extensionActionMap S.third E₃).1 ≫ biprod.snd =
+  have hw : (extensionActionMap S.third E₃).val ≫ biprod.snd =
       ((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).map S.idealMap₃₂ ≫ c₂ :=
     (extensionActionMap_comp_of_hom S.third E₃ (S.upper.restrictedExtension E₂) biprod.snd u₂
       hu₂ hg₂).trans hT
@@ -319,7 +319,7 @@ theorem boundary_underlyingExtensionClass_of_pushout (hS : S.IsComplex) (π : Tr
     change E₁.g.val.app U (u.val.app U (u₂.val.app U z)) = E₃.g.val.app U z
     rwa [h1]
   exact S.boundary_underlyingExtensionClass hS π F K₁ K₂ K₃
-    (extensionActionMap S.lower.first E₁).1 c₂ c₃ k₃₂ k₂₁ hk hK hc₂₁ hc₃₂ E₂ hE₂ E₁ rfl
+    (extensionActionMap S.lower.first E₁).val c₂ c₃ k₃₂ k₂₁ hk hK hc₂₁ hc₃₂ E₂ hE₂ E₁ rfl
     P₃ biprod.snd hw χ hχf hχg
 
 end Boundary

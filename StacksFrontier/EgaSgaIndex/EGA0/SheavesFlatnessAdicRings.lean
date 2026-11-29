@@ -558,7 +558,7 @@ add_to_ega "0 7.1.9" IsAdic
 add_to_ega "0 7.1.9" IsAdicComplete
 add_to_ega "0 7.1.9" WithIdeal.instTopologicalSpace
 add_to_ega "0 7.1.9" "more general" isAdic_iff
-add_to_ega "0 7.1.10" "adic case" IsAdicComplete.le_jacobson_bot
+add_to_ega "0 7.1.10" "adic case" IsAdicComplete.le_jacobson
 add_to_ega "0 7.1.11" "special case" IsNilpotent.isUnit_add_one
 add_to_ega "0 7.1.11" "special case" IsNilpotent.isUnit_one_add
 add_to_ega "0 7.1.13" "special case" IsLocalRing.subsingleton_tensorProduct
@@ -566,11 +566,11 @@ add_to_ega "0 7.1.13" "more general" Submodule.FG.eq_bot_of_le_jacobson_smul
 add_to_ega "0 7.1.13" "more general" Submodule.eq_bot_of_eq_ideal_smul_of_le_jacobson_annihilator
 add_to_ega "0 7.1.13" "special case"
   Submodule.eq_bot_of_eq_pointwise_smul_of_mem_jacobson_annihilator
-add_to_ega "0 7.1.13" "more general" Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+add_to_ega "0 7.1.13" "more general" Submodule.eq_bot_of_le_smul_of_le_jacobson
 add_to_ega "0 7.1.13" "more general" Submodule.eq_bot_of_set_smul_eq_of_subset_jacobson_annihilator
 add_to_ega "0 7.1.13" "more general" Submodule.eq_smul_of_le_smul_of_le_jacobson
-add_to_ega "0 7.1.13" "more general" Submodule.le_of_le_smul_of_le_jacobson_bot
-add_to_ega "0 7.1.13" "more general" Submodule.smul_le_of_le_smul_of_le_jacobson_bot
+add_to_ega "0 7.1.13" "more general" Submodule.le_of_le_smul_of_le_jacobson
+add_to_ega "0 7.1.13" "more general" Submodule.smul_le_of_le_smul_of_le_jacobson
 add_to_ega "0 7.1.13" "more general" Submodule.sup_smul_eq_sup_smul_of_le_smul_of_le_jacobson
 add_to_ega "0 7.1.13" "partial" TensorProduct.quotTensorEquivQuotSMul
 add_to_ega "0 7.1.13" "partial" TensorProduct.tensorQuotEquivQuotSMul

@@ -577,7 +577,7 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
   -- a point of the locus over `v`
   obtain ⟨a, ha⟩ := (surjective_rightStabilizerLocus (𝟙 G) hne).surj v
   let w : X := W.ι a
-  have hwW : w ∈ W := a.2
+  have hwW : w ∈ W := a.property
   have hwv : (snd G G).left w = v := ha
   obtain ⟨V₀, hV₀, hvV₀, -⟩ := exists_isAffineOpen_mem_and_subset
     (TopologicalSpace.Opens.mem_top v)
@@ -625,10 +625,10 @@ theorem exists_stabilizerChartData [GeometricallyIrreducible G.hom] (hU : IsAffi
     change (hV.isoSpec.inv ≫ hV.isoSpec.hom) (show Spec Γ(G.left, V) from p) = p
     rw [Iso.inv_hom_id]
     rfl
-  obtain ⟨w', hw'b₀, hw'y⟩ := hVO y.2
+  obtain ⟨w', hw'b₀, hw'y⟩ := hVO y.property
   have hw'Y : w' ∈ prodOpen U V :=
     ⟨rightStabilizerLocus_le_fst (𝟙 G) U (hb₀.trans inf_le_left hw'b₀),
-      show (snd G G).left w' ∈ V from hw'y ▸ y.2⟩
+      show (snd G G).left w' ∈ V from hw'y ▸ y.property⟩
   have hw'b : w' ∈ X.basicOpen b := hbD ▸ ⟨hw'Y, hw'b₀⟩
   let Q := hY.primeIdealOf ⟨w', hw'Y⟩
   have hQp : (Q.asIdeal.comap ((snd G G).left.appLE V (prodOpen U V)

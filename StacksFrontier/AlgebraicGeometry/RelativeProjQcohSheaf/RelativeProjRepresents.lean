@@ -177,7 +177,8 @@ which is an isomorphism over S"]
 def representableBy_and_existsUnique_isoOver (P : RelativeProjData A) :
     PProd ((F.limFunctor (situationAlgebra A)).RepresentableBy (relativeProj A).scheme)
       (∃! e : (relativeProj A).scheme ≅ P.scheme,
-        (∀ U : S.affineOpens, (relativeProj A).chart U.1 U.2 ≫ e.hom = P.chart U.1 U.2) ∧
+        (∀ U : S.affineOpens,
+            (relativeProj A).chart U.val U.property ≫ e.hom = P.chart U.val U.property) ∧
           e.hom ≫ P.toBase = (relativeProj A).toBase) :=
   ⟨relativeProjRepresentableByFunctorUnconditional A, existsUnique_isoOver A P⟩
 

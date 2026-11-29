@@ -88,8 +88,8 @@ instance hasExactLimitsOfShape_discrete_nat {C : Type u} [Category.{v} C]
     { reflects := fun _ _ _ => reflectsColimitsOfShape_of_reflectsIsomorphisms }
   have : HasLimitsOfShape (Discrete ℕ) AddCommGrpCat.{w} := AddCommGrpCat.hasLimitsOfShape
   have : HasLimitsOfShape (Discrete ℕ) (Cᵒᵖ ⥤ AddCommGrpCat.{w}) := inferInstance
-  have : HasProducts.{w} (Cᵒᵖ ⥤ AddCommGrpCat.{w}) := fun _ =>
-    @functorCategoryHasLimitsOfShape _ _ _ _ _ _ AddCommGrpCat.hasLimitsOfShape
+  have : HasProducts.{w} (Cᵒᵖ ⥤ AddCommGrpCat.{w}) := ⟨fun _ =>
+    @functorCategoryHasLimitsOfShape _ _ _ _ _ _ AddCommGrpCat.hasLimitsOfShape⟩
   have : HasExactLimitsOfShape (Discrete ℕ) (Cᵒᵖ ⥤ AddCommGrpCat.{w}) := inferInstance
   exact HasExactLimitsOfShape.domain_of_functor (Discrete ℕ) (toPresheaf.{w} R)
 

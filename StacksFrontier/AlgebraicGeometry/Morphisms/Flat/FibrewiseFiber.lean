@@ -411,7 +411,7 @@ private theorem flat_quotient_smul_top_of_fiber {X Y S : Scheme.{u}} (f : X ⟶ 
     | _ m =>
       have hjK : ψ (j : B) ∈ K := by
         rw [hK]
-        exact Ideal.mem_map_of_mem ψ j.2
+        exact Ideal.mem_map_of_mem ψ j.property
       apply (Submodule.Quotient.mk_eq_zero _).2
       exact Submodule.smul_mem_smul hjK Submodule.mem_top
   let : Module (B ⧸ J) (M ⧸ (K • (⊤ : Submodule A M))) := hTors.module

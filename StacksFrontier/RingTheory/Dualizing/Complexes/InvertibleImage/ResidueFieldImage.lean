@@ -47,7 +47,7 @@ public theorem residueField_image_not_isZero [IsNoetherianRing A]
   let K := Y.obj
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} A)
   let _ : IsSimpleModule A E := isSimpleModule_residueField m
-  have hidE : (𝟙 E : E ⟶ E) ≠ 0 := CategoryTheory.id_nonzero E
+  have hidE : (𝟙 E : E ⟶ E) ≠ 0 := CategoryTheory.id_ne_zero E
   have hidX : (𝟙 X : X ⟶ X) ≠ 0 := by
     intro hz
     apply hidE
@@ -211,7 +211,7 @@ public theorem residueField_image_endomorphism_property [IsNoetherianRing A]
     have hqne : q ≠ 0 := fun hz => hgι (hq.symm.trans (show S₀.map q = 0 by simp [hz]))
     have hqiso : IsIso q := by
       have : Simple E := (simple_iff_isSimpleModule' E).2 inferInstance
-      exact (CategoryTheory.isIso_iff_nonzero q).2 hqne
+      exact (CategoryTheory.isIso_iff_ne_zero q).2 hqne
     have hg'iso : IsIso g' := by
       have hmap : IsIso (ι.map g') := by
         rw [← hq]
@@ -340,7 +340,7 @@ public theorem isBrick_residueField_moduleCat (m : Ideal A) [m.IsMaximal] :
   intro f
   have : Simple (ModuleCat.of A m.ResidueField) :=
     (simple_iff_isSimpleModule' _).2 (isSimpleModule_residueField m)
-  exact (em (f = 0)).imp_right (isIso_iff_nonzero f).2
+  exact (em (f = 0)).imp_right (isIso_iff_ne_zero f).2
 
 /-- The residue field in any degree is a brick of the derived category. -/
 public theorem isBrick_residueObject_obj (m : Ideal A) [m.IsMaximal] (n : ℤ) :
@@ -443,7 +443,7 @@ public theorem projective_residueField_of_forall_linearMap_eq_zero [IsNoetherian
       rw [← map_smul, Ideal.toCotangent_eq_zero]
       change (r : A) * (z : A) ∈ m ^ 2
       rw [pow_two]
-      exact Ideal.mul_mem_mul r.2 z.2
+      exact Ideal.mul_mem_mul r.property z.property
     obtain ⟨ω, hω⟩ := exists_linearMap_residueField_apply_ne_zero m htors hx
     exact hω (LinearMap.congr_fun (h (ω ∘ₗ m.toCotangent)) x)
   have hidem : IsIdempotentElem m := by
@@ -476,13 +476,13 @@ public theorem exists_ne_zero_hom_residueObject_shift_one [IsNoetherianRing A] (
   let S₀ : ShortComplex (ModuleCat.{u} A) :=
     ModuleCat.shortComplexOfCompEqZero m.subtype (Algebra.linearMap A κ) (by
       ext y
-      exact Ideal.algebraMap_residueField_eq_zero.mpr y.2)
+      exact Ideal.algebraMap_residueField_eq_zero.mpr y.property)
   have hS : S₀.ShortExact := by
     refine ModuleCat.shortComplex_shortExact S₀ ?_ ?_ ?_
     · intro y
       change algebraMap A κ y = 0 ↔ y ∈ Set.range m.subtype
       rw [Ideal.algebraMap_residueField_eq_zero]
-      exact ⟨fun hy => ⟨⟨y, hy⟩, rfl⟩, fun ⟨z, hz⟩ => hz ▸ z.2⟩
+      exact ⟨fun hy => ⟨⟨y, hy⟩, rfl⟩, fun ⟨z, hz⟩ => hz ▸ z.property⟩
     · exact m.injective_subtype
     · exact m.algebraMap_residueField_surjective
   let S := DerivedCategory.singleFunctor (ModuleCat.{u} A) 0
@@ -510,7 +510,7 @@ public theorem exists_ne_zero_hom_residueObject_shift_one [IsNoetherianRing A] (
     have hy := congrArg (fun φ : S₀.X₁ ⟶ ModuleCat.of A κ => φ.hom y) hq
     change ℓ y = -(q.hom ((y : A))) at hy
     rw [hy, show (y : A) = (y : A) • (1 : A) by rw [smul_eq_mul, mul_one], map_smul,
-      Algebra.smul_def, Ideal.algebraMap_residueField_eq_zero.mpr y.2, zero_mul, neg_zero]
+      Algebra.smul_def, Ideal.algebraMap_residueField_eq_zero.mpr y.property, zero_mul, neg_zero]
     rfl
   let ι := ObjectProperty.ι (fun K : DerivedCategory (ModuleCat.{u} A) =>
     (∀ i : ℤ, Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K)) ∧

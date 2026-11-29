@@ -72,9 +72,9 @@ theorem nonempty_algHom_of_fieldValuedPoints {Z : Scheme.{u}} {κ : Type u} [Fie
     [Algebra k κ] (r : Z ⟶ Spec (.of κ)) (K : Type u) [Field K] [Algebra k K]
     (t : fieldValuedPoints (r ≫ Spec.map (CommRingCat.ofHom (algebraMap k κ))) K) :
     Nonempty (κ →ₐ[k] K) := by
-  set ψ := Spec.preimage (t.1 ≫ r)
-  have hψ : Spec.map ψ = t.1 ≫ r := Spec.map_preimage _
-  have h := t.2
+  set ψ := Spec.preimage (t.val ≫ r)
+  have hψ : Spec.map ψ = t.val ≫ r := Spec.map_preimage _
+  have h := t.property
   rw [← Category.assoc, ← hψ, ← Spec.map_comp, Spec.map_inj] at h
   exact ⟨{ toRingHom := ψ.hom, commutes' := fun c => congrArg (fun φ => φ.hom c) h }⟩
 
@@ -95,7 +95,7 @@ theorem isCurve_comp_of_coprime [IsProper f] [Smooth f] [IsCurve k f] [Connected
       fieldValuedPoints (Z.hom ≫ f) K → Module.finrank k κ ∣ Module.finrank k K := by
     intro K _ _ _ t
     exact FiniteField.nonempty_algHom_iff_finrank_dvd.1
-      (nonempty_algHom_of_fieldValuedPoints r K ⟨t.1, by rw [hr]; exact t.2⟩)
+      (nonempty_algHom_of_fieldValuedPoints r K ⟨t.val, by rw [hr]; exact t.property⟩)
   have h1 : Module.finrank k κ = 1 :=
     (Nat.coprime_self _).1 ((hcop.coprime_dvd_left (hpt K₁ t₁)).coprime_dvd_right (hpt K₂ t₂))
   have hbij : Function.Bijective (algebraMap k κ) := by

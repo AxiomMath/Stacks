@@ -71,8 +71,6 @@ local instance (priority := high) hasPullback_presheaf_HilbertLimitStage
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` in the presheaf category on the big fppf site is slow
 /-- Pullbacks in presheaf categories on the big fppf site. -/
 local instance hasPullbacks_presheaf_HilbertLimitStage
     {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :

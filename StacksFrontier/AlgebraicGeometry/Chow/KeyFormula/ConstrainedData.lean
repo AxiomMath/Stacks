@@ -103,7 +103,7 @@ def canonicalTameSymbolAt {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X
 through the identification of `Stacks.Chow.rationalFunctions` with the function field. -/
 def ordAtOfRationalFunction (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
     (f : (rationalFunctions X)ˣ) (ξ : X) : ℤ :=
-  X.ord ((rationalFunctionsEquivFunctionField X).1 (f : rationalFunctions X)) ξ
+  X.ord ((rationalFunctionsEquivFunctionField X).val (f : rationalFunctions X)) ξ
 
 /-! ### Key-formula data with constrained tame symbols -/
 

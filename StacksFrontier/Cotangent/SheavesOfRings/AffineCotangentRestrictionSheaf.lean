@@ -114,6 +114,8 @@ occurrences of `homEquiv` to be syntactically the same term.
 * [Stacks Project, Tag 01I7](https://stacks.math.columbia.edu/tag/01I7)
 -/
 
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.additive_sectionsOver
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite

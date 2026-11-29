@@ -130,7 +130,7 @@ theorem ker_le_span_image_of_flat [Module.Flat R R'] (φ : M →ₗ[R] N) (r : M
   induction s using TensorProduct.inductionOn with
   | tmul b k =>
     rw [LinearMap.lTensor_tmul, hθ]
-    exact Submodule.smul_mem _ b (Submodule.subset_span ⟨k, k.2, rfl⟩)
+    exact Submodule.smul_mem _ b (Submodule.subset_span ⟨k, k.property, rfl⟩)
   | add s s' hs hs' =>
     rw [map_add, map_add]
     exact add_mem hs hs'

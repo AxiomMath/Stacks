@@ -18,6 +18,7 @@ public import StacksFrontier.Homology.HomologyColimit
 public import StacksFrontier.Homology.KFlat.Flat
 public import StacksFrontier.Homology.KFlat.Iso
 public import StacksFrontier.Homology.KFlat.LargeUniverse
+public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
 /-!
 # K-flat representatives of derived inverse systems

@@ -159,8 +159,8 @@ add_to_sga "4 II 3.2" "more general"
 add_to_sga "4 II 3.2" CategoryTheory.GrothendieckTopology.toPlus
 add_to_sga "4 II 3.2" CategoryTheory.IsIso
 add_to_sga "4 II 3.2" CategoryTheory.Limits.PreservesFiniteLimits
+add_to_sga "4 II 3.2" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "4 II 3.2" CategoryTheory.Presheaf.IsSeparated
-add_to_sga "4 II 3.2" CategoryTheory.leftExactFunctor
 add_to_sga "4 II 3.4" "more general"
   CategoryTheory.GrothendieckTopology.preservesFiniteLimits_sheafification
 add_to_sga "4 II 3.4" "more general"
@@ -255,10 +255,10 @@ add_to_sga "4 II 5.1" "special case" CategoryTheory.Sheaf.isLocallySurjective_if
 add_to_sga "4 II 5.3.1" "special case" CategoryTheory.Sheaf.isColimitSheafifyCocone
 add_to_sga "4 II 5.4" "special case" CategoryTheory.typesGrothendieckTopology_eq_canonical
 add_to_sga "4 II 5.5.0" CategoryTheory.GrothendieckTopology
+add_to_sga "4 II 5.5.0" "Caf membership" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "4 II 5.5.0" "Caf membership" CategoryTheory.Reflective
 add_to_sga "4 II 5.5.0" CategoryTheory.Sheaf
 add_to_sga "4 II 5.5.0" "Membership Φ(J) ∈ Caf" CategoryTheory.instHasSheafifyType
-add_to_sga "4 II 5.5.0" "Caf membership" CategoryTheory.leftExactFunctor
 add_to_sga "4 II 5.5.0" CategoryTheory.sheafToPresheaf
 add_to_sga "4 II 6.0" CategoryTheory.Functor
 add_to_sga "4 II 6.1" "special case" CategoryTheory.Presieve.IsSheaf
@@ -354,7 +354,7 @@ add_to_sga "4 III 1.9.1" "object formula of f^{-1}" TopologicalSpace.Opens.map_c
 add_to_sga "4 III 1.9.1" "object formula of f^{-1}" TopologicalSpace.Opens.mem_map
 add_to_sga "4 III 1.9.1" "continuity of f^{-1}" instIsContinuousOpensCarrierMapGrothendieckTopology
 add_to_sga "4 III 1.9.2" "partial" IsOpen.isOpenMap_inclusion
-add_to_sga "4 III 1.9.2" "partial" IsOpen.isOpenMap_subtype_val
+add_to_sga "4 III 1.9.2" "partial" IsOpen.isOpenMap_subtypeVal
 add_to_sga "4 III 1.9.2" "more general" TopologicalSpace.Opens.sheafRestrict
 add_to_sga "4 III 1.9.2" "more general" Topology.IsOpenEmbedding.functor
 add_to_sga "4 III 1.11" CategoryTheory.Functor.IsContinuous

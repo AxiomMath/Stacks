@@ -126,7 +126,7 @@ theorem exists_flat_closedImmersion_factors_iff (U : BigFppfOver B S hS)
     congrArg (fun C : Closeds ((BigFppfOver.toScheme B S hS).obj U) =>
       (C : Set ((BigFppfOver.toScheme B S hS).obj U))) hIsupp
   have hcont : B.Contains I.subscheme :=
-    lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact I.subschemeι) U.left.2
+    lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact I.subschemeι) U.left.property
   let V : BigFppfOver B S hS :=
     BigFppfOver.mk B S hS hcont (I.subschemeι ≫ B.inclusion.map U.hom)
   let s : V ⟶ U := Over.homMk (ObjectProperty.homMk I.subschemeι) (by

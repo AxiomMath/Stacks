@@ -98,10 +98,12 @@ public def unipotentGL (z : unipotentRadical R n r) : GL (Fin n) R where
   val := 1 + z
   inv := 1 - z
   val_inv := by
-    rw [add_mul, one_mul, mul_sub, mul_one, mul_eq_zero_of_mem_unipotentRadical z.2 z.2]
+    rw [add_mul, one_mul, mul_sub, mul_one,
+        mul_eq_zero_of_mem_unipotentRadical z.property z.property]
     abel
   inv_val := by
-    rw [sub_mul, one_mul, mul_add, mul_one, mul_eq_zero_of_mem_unipotentRadical z.2 z.2]
+    rw [sub_mul, one_mul, mul_add, mul_one,
+        mul_eq_zero_of_mem_unipotentRadical z.property z.property]
     abel
 
 /-- The matrix of `unipotentGL z` is `1 + z`. -/
@@ -114,7 +116,7 @@ public theorem unipotentGL_add (z y : unipotentRadical R n r) :
     unipotentGL (z + y) = unipotentGL z * unipotentGL y := by
   ext1
   simp only [coe_unipotentGL, AddSubgroup.coe_add, Matrix.GeneralLinearGroup.coe_mul, add_mul,
-    one_mul, mul_add, mul_one, mul_eq_zero_of_mem_unipotentRadical z.2 y.2]
+    one_mul, mul_add, mul_one, mul_eq_zero_of_mem_unipotentRadical z.property y.property]
   abel
 
 /-- `unipotentGL 0 = 1`. -/
@@ -198,7 +200,7 @@ public def heckeOperatorGL {Λ : Type w} [AddCommMonoid Λ] (v : Place K) (i : �
     (f : GL (Fin n) (AdeleRing K) → Λ) (x : GL (Fin n) (AdeleRing K)) : Λ :=
   ∑ᶠ L' : {L' : AdelicLattice K n //
       IsHeckeNeighbourGL v i (x⁻¹ • AdelicLattice.standard K n) L'},
-    f (latticeRep L'.1)⁻¹
+    f (latticeRep L'.val)⁻¹
 
 /-- `f` is a Hecke eigenform on `GL_n(A)` with eigenvalues `t`: `f ≠ 0` and
 `T_{v,i} f = t v i · f` for every place `v` and every `1 ≤ i ≤ n`. -/

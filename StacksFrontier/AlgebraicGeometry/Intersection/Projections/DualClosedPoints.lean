@@ -145,7 +145,7 @@ kills the image of the chosen representative. -/
 public theorem apply_mapEquiv_rep_eq_zero_iff {K V W : Type*} [Field K] [AddCommGroup V]
     [Module K V] [AddCommGroup W] [Module K W] (e : V ≃ₗ[K] W) (p : Projectivization K V)
     (f : Module.Dual K W) : f ((mapEquiv e p).rep) = 0 ↔ f (e p.rep) = 0 := by
-  have hp : e p.rep ≠ 0 := e.map_ne_zero_iff.mpr p.rep_nonzero
+  have hp : e p.rep ≠ 0 := e.map_ne_zero_iff.mpr p.rep_ne_zero
   have hmk : Projectivization.mk K (e p.rep) hp = mapEquiv e p := by
     conv_rhs => rw [← Projectivization.mk_rep p]
     rfl
@@ -370,7 +370,7 @@ public theorem closedPointOfDual_ι_mem (p : Projectivization k (Module.Dual k V
     SymmetricAlgebra.ι k V x ∈ (closedPointOfDual k V p).val.asHomogeneousIdeal ↔
       p.rep x = 0 := by
   conv_lhs => rw [← Projectivization.mk_rep p]
-  exact linearFunctionalPoint_ι_mem k V p.rep p.rep_nonzero x
+  exact linearFunctionalPoint_ι_mem k V p.rep p.rep_ne_zero x
 
 /-- Distinct classes in the projectivized dual cut out distinct points. -/
 public theorem closedPointOfDual_injective : Function.Injective (closedPointOfDual k V) := by

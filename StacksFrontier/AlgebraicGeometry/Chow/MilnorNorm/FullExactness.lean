@@ -82,7 +82,7 @@ theorem mem_of_forall_milnorKSymbolProd_mem {H : AddSubgroup (MilnorKRing k)}
   refine sum_mem fun n _ ↦ ?_
   refine milnorKGrading_le_of_forall_milnorKSymbolProd_mem hH n ?_
   exact ⟨(DirectSum.decompose (milnorKTensorGrading k) t n : MilnorKTensorAlgebra k),
-    (DirectSum.decompose (milnorKTensorGrading k) t n).2, rfl⟩
+    (DirectSum.decompose (milnorKTensorGrading k) t n).property, rfl⟩
 
 /-- **The degree filtration exhausts the whole Milnor K-ring of `RatFunc k`.** -/
 theorem exists_mem_milnorKPolyFiltration_ring (x : MilnorKRing (RatFunc k)) :

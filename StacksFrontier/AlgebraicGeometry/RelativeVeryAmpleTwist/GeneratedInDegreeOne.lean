@@ -99,8 +99,9 @@ theorem isIso_relativeTwistMap_of_affineSections (hψ : EventuallySurjectiveOnAf
     (hgen : ProjRepresentsF1.IsGeneratedInDegreeOne A) (n : ℤ) :
     IsIso (relativeTwistMap ψ n) :=
   isIso_relativeTwistMap_of_forall_chart ψ n fun U => by
-    have h := ProjTwistMono.isIso_projMapData_twistMap _ _ (ψ.sectionHom U.1)
-      (eventually_surjective_gradedAddHom_of_affineSections ψ hψ U.2) (hgen U.1 U.2) n
+    have h := ProjTwistMono.isIso_projMapData_twistMap _ _ (ψ.sectionHom U.val)
+      (eventually_surjective_gradedAddHom_of_affineSections ψ hψ U.property) (hgen U.val
+          U.property) n
     rwa [ProjTwistCompare.projMapData_twistMap] at h
 
 end Stacks.AlgebraicGeometry.Tag07ZGTwist

@@ -188,18 +188,18 @@ variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian 
 `f ↦ ∑_x ord_x(f) [x]`, finitely supported because a rational function has finitely many zeros
 and poles. -/
 def closedPointDivisorOfUnit : Additive (X.functionField)ˣ →+ (closedPoints X →₀ ℤ) where
-  toFun f := Finsupp.ofSupportFinite (fun x : closedPoints X => Scheme.ordAddMonoidHom x.1 f)
+  toFun f := Finsupp.ofSupportFinite (fun x : closedPoints X => Scheme.ordAddMonoidHom x.val f)
     ((Scheme.finite_support_ord
       ((Additive.toMul f : (X.functionField)ˣ) : X.functionField)).preimage
         Subtype.val_injective.injOn)
-  map_zero' := Finsupp.ext fun x => map_zero (Scheme.ordAddMonoidHom x.1)
-  map_add' f f' := Finsupp.ext fun x => map_add (Scheme.ordAddMonoidHom x.1) f f'
+  map_zero' := Finsupp.ext fun x => map_zero (Scheme.ordAddMonoidHom x.val)
+  map_add' f f' := Finsupp.ext fun x => map_add (Scheme.ordAddMonoidHom x.val) f f'
 
 /-- The coefficient of `div(f)` at `x` is `ord_x(f)`. -/
 @[simp]
 theorem closedPointDivisorOfUnit_apply (f : Additive (X.functionField)ˣ) (x : closedPoints X) :
     closedPointDivisorOfUnit X f x =
-      Scheme.ord ((Additive.toMul f : (X.functionField)ˣ) : X.functionField) x.1 :=
+      Scheme.ord ((Additive.toMul f : (X.functionField)ˣ) : X.functionField) x.val :=
   rfl
 
 /-- **The class group of divisors supported on the closed points**, `(X_0 →₀ 𝐙)/div(K^*)`. On a
@@ -234,7 +234,7 @@ def closedPointDivisorSheafTopAddEquiv :
   ((closedPointDivisorSheaf.sectionsAddEquivDirectSum.{u, v} X
     (Scheme.Etale.mk (𝟙 X))).symm.trans
       (DFinsupp.mapRange.addEquiv fun x : closedPoints X =>
-        integerSkyscraperTopAddEquiv.{u, v} X x.1)).trans
+        integerSkyscraperTopAddEquiv.{u, v} X x.val)).trans
     (finsuppAddEquivDFinsupp (M := ℤ)).symm
 
 omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [IsLocallyNoetherian X] in
@@ -242,7 +242,7 @@ omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [IsLocallyNoetherian X] in
 theorem closedPointDivisorSheafTopAddEquiv_apply
     (s : (closedPointDivisorSheaf.{u, v} X).obj.obj (op (Scheme.Etale.mk (𝟙 X))))
     (x : closedPoints X) :
-    closedPointDivisorSheafTopAddEquiv.{u, v} X s x = integerSkyscraperTopAddEquiv.{u, v} X x.1
+    closedPointDivisorSheafTopAddEquiv.{u, v} X s x = integerSkyscraperTopAddEquiv.{u, v} X x.val
       ((closedPointDivisorSheaf.sectionsAddEquivDirectSum.{u, v} X
         (Scheme.Etale.mk (𝟙 X))).symm s x) := by
   let : DecidableEq ↥(closedPoints X) := Classical.decEq _
@@ -303,10 +303,10 @@ theorem closedPointDivisorSheafTopAddEquiv_divisorSequenceSecondMap
     sectionsAddEquivDirectSum_symm_closedPointDivisorSheafSection]
   obtain ⟨a⟩ := z
   dsimp only
-  exact (congrArg (integerSkyscraperTopAddEquiv.{u, v} X x.1)
+  exact (congrArg (integerSkyscraperTopAddEquiv.{u, v} X x.val)
     (closedPointDivisorSections_apply.{u, v} (Scheme.Etale.mk (𝟙 X)) a x)).trans
-      ((integerSkyscraperTopAddEquiv_integerSkyscraperDivisorOfPoint.{u, v} X x.1 a).trans
-        (genericFibreOrd_apply (X := X) (U := X) (𝟙 X) x.1 a))
+      ((integerSkyscraperTopAddEquiv_integerSkyscraperDivisorOfPoint.{u, v} X x.val a).trans
+        (genericFibreOrd_apply (X := X) (U := X) (𝟙 X) x.val a))
 
 end Divisors
 

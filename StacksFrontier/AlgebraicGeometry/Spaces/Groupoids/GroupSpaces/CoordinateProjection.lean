@@ -423,7 +423,7 @@ noncomputable def isLimit_binaryFan_coordinateProjection (n : ℕ) (I : Finset (
     simp
   · refine Pi.hom_ext _ _ fun a => ?_
     rw [Category.assoc, Pi.map'_comp_π, ← Category.assoc, Pi.lift_comp_π]
-    simp [a.2]
+    simp [a.property]
   · refine Pi.hom_ext _ _ fun j => ?_
     rw [Pi.lift_comp_π]
     by_cases h : j ∈ I

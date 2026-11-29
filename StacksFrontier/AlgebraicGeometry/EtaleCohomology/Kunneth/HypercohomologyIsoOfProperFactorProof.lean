@@ -47,6 +47,10 @@ sheaves as follows.
 * [Stacks Project, Tag 0F14](https://stacks.math.columbia.edu/tag/0F14)
 -/
 
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.additive_ringedToposHom_pushforwardTopos
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.enoughInjectives_ringedTopos
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

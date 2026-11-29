@@ -169,18 +169,18 @@ weak ideal of definition `ker (C → A/(I + K))` is `A/(K + I)`: the projection
 `C → (A/K) ⧸ I(A/K)` is surjective, and `(A/K) ⧸ I(A/K) = A/(K + I)`. -/
 def quotientCompletionStageEquiv (K : Ideal A)
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) :
-    (quotientCompletion K ⧸ (quotientCompletionStageIdeal K I).1) ≃+* A ⧸ (K ⊔ I.1) :=
+    (quotientCompletion K ⧸ (quotientCompletionStageIdeal K I).val) ≃+* A ⧸ (K ⊔ I.val) :=
   (RingHom.quotientKerEquivOfSurjective
       (TopologicalRing.CompletionOver.projection_surjective (Ideal.Quotient.mk K) I)).trans
-    (DoubleQuot.quotQuotEquivQuotSup K I.1)
+    (DoubleQuot.quotQuotEquivQuotSup K I.val)
 
 /-- A weak ideal of definition of `A` is carried into the stage ideal of the completed
 quotient by the canonical map. -/
 theorem le_comap_quotientCompletionStageIdeal (K : Ideal A)
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) :
-    I.1 ≤ Ideal.comap
+    I.val ≤ Ideal.comap
       (TopologicalRing.CompletionOver.canonicalMap (Ideal.Quotient.mk K))
-      (quotientCompletionStageIdeal K I).1 := by
+      (quotientCompletionStageIdeal K I).val := by
   intro x hx
   change TopologicalRing.CompletionOver.projection (Ideal.Quotient.mk K) I
     (TopologicalRing.CompletionOver.canonicalMap (Ideal.Quotient.mk K) x) = 0
@@ -192,8 +192,8 @@ theorem le_comap_quotientCompletionStageIdeal (K : Ideal A)
 canonical map, which is the form in which the base change of Stacks 0AN5 asks for it. -/
 theorem quotientCompletionStageIdeal_eq_closure (K : Ideal A)
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) :
-    (quotientCompletionStageIdeal K I).1 =
-      (I.1.map
+    (quotientCompletionStageIdeal K I).val =
+      (I.val.map
         (TopologicalRing.CompletionOver.canonicalMap (Ideal.Quotient.mk K))).closure :=
   TopologicalRing.CompletionOver.ker_projection_eq_closure (Ideal.Quotient.mk K) I
 
@@ -216,7 +216,7 @@ include hφ in
 completed quotient. -/
 theorem continuousHom_le_comap_quotientCompletionStageIdeal
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) :
-    I.1 ≤ Ideal.comap φ.toRingHom (quotientCompletionStageIdeal K I).1 := by
+    I.val ≤ Ideal.comap φ.toRingHom (quotientCompletionStageIdeal K I).val := by
   rw [hφ]
   exact le_comap_quotientCompletionStageIdeal K I
 
@@ -286,14 +286,14 @@ the corresponding stage of `Spf A` is surjective: through
 theorem surjective_quotientMap_quotientCompletionStageIdeal
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A) :
     Function.Surjective
-      (Ideal.quotientMap (quotientCompletionStageIdeal K I).1 φ.toRingHom
+      (Ideal.quotientMap (quotientCompletionStageIdeal K I).val φ.toRingHom
         (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I)) := by
   intro y
   obtain ⟨c, rfl⟩ := Ideal.Quotient.mk_surjective y
   obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective
     (TopologicalRing.CompletionOver.projection (Ideal.Quotient.mk K) I c)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective z
-  refine ⟨Ideal.Quotient.mk I.1 a, ?_⟩
+  refine ⟨Ideal.Quotient.mk I.val a, ?_⟩
   rw [Ideal.quotientMap_mk, hφ]
   refine (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mpr ?_
   change TopologicalRing.CompletionOver.projection (Ideal.Quotient.mk K) I
@@ -315,7 +315,7 @@ theorem isClosedImmersion_quotientCompletion_stageMap
           (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I))) := by
   change _root_.AlgebraicGeometry.IsClosedImmersion
     (Spec.map (CommRingCat.ofHom
-      (Ideal.quotientMap (quotientCompletionStageIdeal K I).1 φ.toRingHom
+      (Ideal.quotientMap (quotientCompletionStageIdeal K I).val φ.toRingHom
         (continuousHom_le_comap_quotientCompletionStageIdeal B S hS D E φ hφ I))))
   exact _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     (surjective_quotientMap_quotientCompletionStageIdeal B S hS D E φ hφ I)
@@ -381,10 +381,10 @@ private theorem exists_factor_through_stage_of_affine
   have _ : Nonempty (WeakIdeals A) :=
     ⟨OrderDual.toDual ⟨Classical.choose hA, Classical.choose_spec hA⟩⟩
   have _ : IsDirected (WeakIdeals A) (· ≤ ·) :=
-    ⟨fun I₁ I₂ => ⟨OrderDual.toDual ⟨I₁.1 ⊓ I₂.1,
-      ⟨I₁.2.1.inter I₂.2.1, fun x hx => I₁.2.2 x hx.1⟩⟩,
-      show I₁.1 ⊓ I₂.1 ≤ I₁.1 from inf_le_left,
-      show I₁.1 ⊓ I₂.1 ≤ I₂.1 from inf_le_right⟩⟩
+    ⟨fun I₁ I₂ => ⟨OrderDual.toDual ⟨I₁.val ⊓ I₂.val,
+      ⟨I₁.property.1.inter I₂.property.1, fun x hx => I₁.property.2 x hx.1⟩⟩,
+      show I₁.val ⊓ I₂.val ≤ I₁.val from inf_le_left,
+      show I₁.val ⊓ I₂.val ≤ I₂.val from inf_le_right⟩⟩
   have hD : ∀ ⦃i j : WeakIdeals A⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening
         ((BigAffineFppf.toScheme B S hS).map ((QuotientSystem.diagram D).map f)) :=

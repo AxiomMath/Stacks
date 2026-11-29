@@ -64,7 +64,7 @@ viewed in `I^{r'} ⊇ Iʳ`. This is the one-step case
 theorem blowupΓMap_twistDownMap_ambientSections {r' r : ℕ} (h : r' ≤ r)
     (hz : (r' : ℤ) ≤ (r : ℤ)) (x : (I ^ r : Ideal A)) :
     blowupΓMap I (Stacks.Blowup.twistDownMap I (r : ℤ) (r' : ℤ) hz) (ambientSections I r x) =
-      ambientSections I r' ⟨(x : A), Ideal.pow_le_pow_right h x.2⟩ := by
+      ambientSections I r' ⟨(x : A), Ideal.pow_le_pow_right h x.property⟩ := by
   induction r, h using Nat.le_induction with
   | base =>
     rw [Stacks.Blowup.twistDownMap_self]
@@ -237,10 +237,10 @@ theorem blowupHmodMap_thickeningTwistDown_cdiv (q₀ : ℕ) (h : IsBaseThreshold
   induction u using Submodule.Quotient.induction_on with
   | H x =>
     have hx : powQuotLe I hrr (Submodule.Quotient.mk x : powQuot I r (m + 1)) =
-        Submodule.Quotient.mk ⟨(x : A), Ideal.pow_le_pow_right hrr x.2⟩ := rfl
+        Submodule.Quotient.mk ⟨(x : A), Ideal.pow_le_pow_right hrr x.property⟩ := rfl
     have hsec : blowupΓMap I (thickeningTwistDown I (m + 1) hz)
         (thickeningSections I (m + 1) r x) =
-        thickeningSections I (m + 1) r' ⟨(x : A), Ideal.pow_le_pow_right hrr x.2⟩ := by
+        thickeningSections I (m + 1) r' ⟨(x : A), Ideal.pow_le_pow_right hrr x.property⟩ := by
       have hsq := congrArg (fun φ => blowupΓMap I φ (ambientSections I r x))
         (thickeningTwistProj_comp_thickeningTwistDown I (m + 1) hz)
       exact ((blowupΓMap_comp I (thickeningTwistProj I (m + 1) r)

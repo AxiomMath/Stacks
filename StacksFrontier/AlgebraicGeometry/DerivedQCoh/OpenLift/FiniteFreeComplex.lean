@@ -243,12 +243,12 @@ private lemma exists_finite_principal_cover_of_compact_open
     (AlgebraicGeometry.isCompact_and_isOpen_iff_finite_and_eq_biUnion_basicOpen
       (X := X) (U := (U : Set X))).mp ⟨hU, U.isOpen⟩
   let ι : Type u := {r // r ∈ s}
-  refine ⟨ι, hs.to_subtype, fun i => i.1, ?_, ?_⟩
+  refine ⟨ι, hs.to_subtype, fun i => i.val, ?_, ?_⟩
   · intro i
-    change (X.basicOpen i.1 : Set X) ⊆ (U : Set X)
+    change (X.basicOpen i.val : Set X) ⊆ (U : Set X)
     intro x hx
     rw [hUs]
-    exact Set.mem_iUnion₂.mpr ⟨i.1, i.2, hx⟩
+    exact Set.mem_iUnion₂.mpr ⟨i.val, i.property, hx⟩
   · rw [hUs]
     ext x
     simp only [Set.mem_iUnion]
@@ -256,7 +256,7 @@ private lemma exists_finite_principal_cover_of_compact_open
     · rintro ⟨i, hi, hx⟩
       exact ⟨⟨i, hi⟩, hx⟩
     · rintro ⟨i, hx⟩
-      exact ⟨i.1, i.2, hx⟩
+      exact ⟨i.val, i.property, hx⟩
 
 private lemma exists_finite_free_sheaf_iso
     {R : Type u} [CommRing R] [Nontrivial R] (M : ModuleCat.{u} R)
@@ -593,7 +593,7 @@ private lemma exists_next_local_approximation
     refine ⟨r, CochainComplex.mappingCone.inr_f_snd_v δ i, ?_⟩
     have hz := P.isZero_of_isStrictlyLE n (i + 1) (by omega)
     have hh := CochainComplex.mappingCone.id_X δ i (i + 1) rfl
-    have hzero : (CochainComplex.mappingCone.fst δ).1.v i (i + 1) rfl = 0 :=
+    have hzero : (CochainComplex.mappingCone.fst δ).val.v i (i + 1) rfl = 0 :=
       hz.eq_of_tgt _ _
     simpa only [hzero, HasZeroMorphisms.zero_comp, zero_add] using hh
   · intro k i hi
@@ -944,14 +944,14 @@ private lemma exists_principal_cover_of_open_immersion
   have hg (a : A) : Set.range (g a) =
       ((PrimeSpectrum.basicOpen a : Opens (PrimeSpectrum A)) : Set (PrimeSpectrum A)) :=
     PrimeSpectrum.localization_away_comap_range (Localization.Away a) a
-  have hle (i : ι) : Set.range (g i.1) ⊆ Set.range j := by
+  have hle (i : ι) : Set.range (g i.val) ⊆ Set.range j := by
     intro x hx
     rw [hg] at hx
-    exact heq ▸ Set.mem_iUnion₂.mpr ⟨i.1, i.2, hx⟩
-  let l (i : ι) := IsOpenImmersion.lift j (g i.1) (hle i)
+    exact heq ▸ Set.mem_iUnion₂.mpr ⟨i.val, i.property, hx⟩
+  let l (i : ι) := IsOpenImmersion.lift j (g i.val) (hle i)
   refine ⟨ι, hs.to_subtype, Subtype.val, l, fun i => inferInstance, ?_, ?_⟩
   · intro i
-    exact IsOpenImmersion.lift_fac j (g i.1) (hle i)
+    exact IsOpenImmersion.lift_fac j (g i.val) (hle i)
   · intro y
     have hy : j y ∈ ⋃ i ∈ s, ((PrimeSpectrum.basicOpen i : Opens (PrimeSpectrum A)) :
         Set (PrimeSpectrum A)) := heq ▸ (⟨y, rfl⟩ : j y ∈ Set.range j)
@@ -1060,7 +1060,7 @@ private lemma exists_iso_derivedTilde_obj (A : CommRingCat.{u})
       ((@DerivedCategory.homologyFunctor ((Spec A).Modules) _ _
         (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory (Spec A)) n).obj F₁) := by
     intro n
-    refine (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf).prop_of_iso ?_ (F.2 n)
+    refine (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf).prop_of_iso ?_ (F.property n)
     exact ((@DerivedCategory.homologyFunctor ((Spec A).Modules) _ _
         (HasDerivedCategory.standard ((Spec A).Modules)) n).mapIso
         (Ψ.counitIso.app F.obj)).symm ≪≫

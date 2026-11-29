@@ -250,8 +250,8 @@ private lemma freeProjection_basis (X : RingedSpace.{0, 0}) {I : Type} [Decidabl
 
 private noncomputable def columnScalarRaw (j : ℕ) (U : Opens ringedSpace) :
     ringedSpace.presheaf.obj (op U) :=
-  TopCat.ofHom ⟨fun p => columnFunction j p.1,
-    (continuous_columnFunction j).comp continuous_subtype_val⟩
+  TopCat.ofHom ⟨fun p => columnFunction j p.val,
+    (continuous_columnFunction j).comp continuous_subtypeVal⟩
 
 private noncomputable abbrev columnScalar (j : ℕ) (U : Opens ringedSpace) :
     (structureSheafRing ringedSpace).obj.obj (op U) := columnScalarRaw j U
@@ -263,7 +263,8 @@ private lemma restrict_columnScalar (j : ℕ) {U V : Opens ringedSpace} (h : V �
 private lemma columnScalar_zero (j : ℕ) (U : Opens ringedSpace)
     (hU : ∀ p : ringedSpace, p ∈ U → p ∈ uniformNeighborhood j) : columnScalar j U = 0 := by
   change columnScalarRaw j U = 0
-  exact TopCat.hom_ext (ContinuousMap.ext fun p => columnFunction_zero j p.1 (hU p.1 p.2))
+  exact TopCat.hom_ext (ContinuousMap.ext
+      fun p => columnFunction_zero j p.val (hU p.val p.property))
 
 private noncomputable def columnCover (j : ℕ) : Option ℕ → Opens ringedSpace
   | none => ⟨uniformNeighborhood j, isOpen_uniformNeighborhood j⟩

@@ -74,6 +74,10 @@ torsion ring `Λ` (stated for the base change map
 * [Stacks Project, Tag 03S6](https://stacks.math.columbia.edu/tag/03S6)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

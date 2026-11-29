@@ -231,9 +231,9 @@ theorem exists_free_iso_over_of_bounded (P : CochainComplex (OXMod.{u, u} X) ℤ
   let S : Finset ℤ := hbounded.toFinset
   let J := {j : ℤ // j ∈ S}
   have hcharts : ∀ j : J, ∃ V : Opens X.carrier, x ∈ V ∧ ∃ n : ℕ,
-      Nonempty ((P.X j.1).over V ≅ SheafOfModules.free
+      Nonempty ((P.X j.val).over V ≅ SheafOfModules.free
         (R := (structureSheafOfRings X).over V) (ULift.{u} (Fin n))) :=
-    fun j => exists_free_iso_over_near (hterms j.1) x
+    fun j => exists_free_iso_over_near (hterms j.val) x
   choose V hV n hchart using hcharts
   refine ⟨⨅ j : J, V j, ?_, fun j => ?_⟩
   · have hcoe :
@@ -371,7 +371,7 @@ theorem hasFiniteLocallyFreeRepresentation_iff_hasFiniteFreeRepresentation
     · refine ⟨nestedComplex (U a.1) (V a) (restrictComplex (P a) (V a)), ?_, ?_,
         exists_quasiIso_nestedComplex_restrictComplex (U a.1) (V a) E (g a) (hg a)⟩
       · refine (hP a).1.subset fun j hj hz => hj ?_
-        exact (nestedModulesEquivalence (U a.1) (V a)).functor.isZero_obj
+        exact (nestedModulesEquivalence (U a.1) (V a)).functor.map_isZero
           (Functor.map_isZero
             (restrictModules (X.restrict (U a.1).isOpenEmbedding) (V a)) hz)
       · intro j

@@ -45,8 +45,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 attribute [local implicit_reducible] PresheafOfModules.presheaf
   PresheafOfModules.tensorObj PresheafOfModules.tensorHom
-  AlgebraicGeometry.SheafedSpace.sheaf
-  TopCat.Sheaf
   PresheafOfModules.ofPresheaf ModuleCat.restrictScalars
   TopologicalSpace.OpenNhds TopologicalSpace.OpenNhds.inclusion
 
@@ -454,32 +452,32 @@ noncomputable def phiCocone (x : X.carrier) (F G : PresheafOfModules.{u} (O X)) 
   pt := AddCommGrpCat.of (grpStalk X F x ⊗[ringStalk X x] grpStalk X G x)
   ι :=
     { app := fun j =>
-        AddCommGrpCat.ofHom (phiLeg X x F G ((OpenNhds.inclusion x).obj j.unop) j.unop.2)
+        AddCommGrpCat.ofHom (phiLeg X x F G ((OpenNhds.inclusion x).obj j.unop) j.unop.property)
       naturality := by
         intro j k f
         apply AddCommGrpCat.hom_ext
         apply AddMonoidHom.ext
         intro t
-        change (phiLeg X x F G ((OpenNhds.inclusion x).obj k.unop) k.unop.2)
+        change (phiLeg X x F G ((OpenNhds.inclusion x).obj k.unop) k.unop.property)
             ((((PresheafOfModules.tensorObj (O := X.presheaf) F G)).presheaf.map
               ((OpenNhds.inclusion x).op.map f)).hom t)
-          = (phiLeg X x F G ((OpenNhds.inclusion x).obj j.unop) j.unop.2) t
+          = (phiLeg X x F G ((OpenNhds.inclusion x).obj j.unop) j.unop.property) t
         induction t using TensorProduct.inductionOn with
         | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
         | tmul m n =>
-            change (grpGerm X F x ((OpenNhds.inclusion x).obj k.unop) k.unop.2)
+            change (grpGerm X F x ((OpenNhds.inclusion x).obj k.unop) k.unop.property)
                   ((F.map ((OpenNhds.inclusion x).op.map f)).hom m)
                 ⊗ₜ[ringStalk X x]
-                (grpGerm X G x ((OpenNhds.inclusion x).obj k.unop) k.unop.2)
+                (grpGerm X G x ((OpenNhds.inclusion x).obj k.unop) k.unop.property)
                   ((G.map ((OpenNhds.inclusion x).op.map f)).hom n)
-              = (grpGerm X F x ((OpenNhds.inclusion x).obj j.unop) j.unop.2 m)
+              = (grpGerm X F x ((OpenNhds.inclusion x).obj j.unop) j.unop.property m)
                 ⊗ₜ[ringStalk X x]
-                (grpGerm X G x ((OpenNhds.inclusion x).obj j.unop) j.unop.2 n)
+                (grpGerm X G x ((OpenNhds.inclusion x).obj j.unop) j.unop.property n)
             congr 1
             · exact TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u}) F.presheaf
-                ((OpenNhds.inclusion x).op.map f).unop x k.unop.2 m
+                ((OpenNhds.inclusion x).op.map f).unop x k.unop.property m
             · exact TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u}) G.presheaf
-                ((OpenNhds.inclusion x).op.map f).unop x k.unop.2 n }
+                ((OpenNhds.inclusion x).op.map f).unop x k.unop.property n }
 
 end PhiProbe
 
@@ -539,7 +537,7 @@ noncomputable def psiInnerCocone (x : X.carrier) (F G : PresheafOfModules.{u} (O
   ι :=
     { app := fun j =>
         AddCommGrpCat.ofHom (psiInnerLeg X x F G U hxU m ((OpenNhds.inclusion x).obj j.unop)
-            j.unop.2)
+            j.unop.property)
       naturality := by
         intro j k g
         apply AddCommGrpCat.hom_ext
@@ -550,23 +548,24 @@ noncomputable def psiInnerCocone (x : X.carrier) (F G : PresheafOfModules.{u} (O
         set Vk := (OpenNhds.inclusion x).obj k.unop with hVk
         set gres : (Vk : TopologicalSpace.Opens X.carrier) ⟶ Vj :=
           (OpenNhds.inclusion x).map g.unop with hgres
-        change psiInnerLeg X x F G U hxU m Vk k.unop.2
+        change psiInnerLeg X x F G U hxU m Vk k.unop.property
             ((G.presheaf.map gres.op).hom n)
-          = psiInnerLeg X x F G U hxU m Vj j.unop.2 n
+          = psiInnerLeg X x F G U hxU m Vj j.unop.property n
         change grpGerm X ((PresheafOfModules.tensorObj (O := X.presheaf) F G)) x (U ⊓ Vk)
-            ⟨hxU, k.unop.2⟩
+            ⟨hxU, k.unop.property⟩
             (((F.restrictₛₗ (homOfLE inf_le_left).op) m)
               ⊗ₜ[X.presheaf.obj (Opposite.op (U ⊓ Vk))]
               ((G.restrictₛₗ (homOfLE inf_le_right).op) ((G.presheaf.map gres.op).hom n)))
           = grpGerm X ((PresheafOfModules.tensorObj (O := X.presheaf) F G)) x (U ⊓ Vj)
-            ⟨hxU, j.unop.2⟩
+            ⟨hxU, j.unop.property⟩
             (((F.restrictₛₗ (homOfLE inf_le_left).op) m)
               ⊗ₜ[X.presheaf.obj (Opposite.op (U ⊓ Vj))]
               ((G.restrictₛₗ (homOfLE inf_le_right).op) n))
         set i : (U ⊓ Vk : TopologicalSpace.Opens X.carrier) ⟶ (U ⊓ Vj) :=
           homOfLE (inf_le_inf_left U (leOfHom gres)) with hi
         refine Eq.trans ?_ (TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u})
-          ((PresheafOfModules.tensorObj (O := X.presheaf) F G)).presheaf i x ⟨hxU, k.unop.2⟩ _)
+          ((PresheafOfModules.tensorObj (O := X.presheaf) F G)).presheaf i x
+              ⟨hxU, k.unop.property⟩ _)
         congr 1
         change ((F.restrictₛₗ (homOfLE inf_le_left).op) m)
               ⊗ₜ[X.presheaf.obj (Opposite.op (U ⊓ Vk))]
@@ -637,7 +636,8 @@ noncomputable def psiOuterCocone (x : X.carrier) (F G : PresheafOfModules.{u} (O
       grpStalk X ((PresheafOfModules.tensorObj (O := X.presheaf) F G)) x)
   ι :=
     { app := fun j =>
-        AddCommGrpCat.ofHom (psiOuterLeg X x F G ((OpenNhds.inclusion x).obj j.unop) j.unop.2)
+        AddCommGrpCat.ofHom
+            (psiOuterLeg X x F G ((OpenNhds.inclusion x).obj j.unop) j.unop.property)
       naturality := by
         intro j k f
         apply AddCommGrpCat.hom_ext
@@ -647,21 +647,22 @@ noncomputable def psiOuterCocone (x : X.carrier) (F G : PresheafOfModules.{u} (O
         set Uk := (OpenNhds.inclusion x).obj k.unop with hUk
         set fres : (Uk : TopologicalSpace.Opens X.carrier) ⟶ Uj :=
           (OpenNhds.inclusion x).map f.unop with hfres
-        change psiOuterLeg X x F G Uk k.unop.2 ((F.presheaf.map fres.op).hom m)
-          = psiOuterLeg X x F G Uj j.unop.2 m
+        change psiOuterLeg X x F G Uk k.unop.property ((F.presheaf.map fres.op).hom m)
+          = psiOuterLeg X x F G Uj j.unop.property m
         -- equality of homs G_x →+ PT_x; check on germs
         apply AddMonoidHom.ext
         intro q
         obtain ⟨V, hxV, n, rfl⟩ :=
           TopCat.Presheaf.exists_germ_eq (C := AddCommGrpCat.{u}) (X := X.carrier) G.presheaf q
-        change psiInnerHom X x F G Uk k.unop.2 ((F.presheaf.map fres.op).hom m)
+        change psiInnerHom X x F G Uk k.unop.property ((F.presheaf.map fres.op).hom m)
             (grpGerm X G x V hxV n)
-          = psiInnerHom X x F G Uj j.unop.2 m (grpGerm X G x V hxV n)
+          = psiInnerHom X x F G Uj j.unop.property m (grpGerm X G x V hxV n)
         rw [psiInnerHom_germ, psiInnerHom_germ]
         set i : (Uk ⊓ V : TopologicalSpace.Opens X.carrier) ⟶ (Uj ⊓ V) :=
           homOfLE (inf_le_inf_right V (leOfHom fres)) with hi
         refine Eq.trans ?_ (TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u})
-          ((PresheafOfModules.tensorObj (O := X.presheaf) F G)).presheaf i x ⟨k.unop.2, hxV⟩ _)
+          ((PresheafOfModules.tensorObj (O := X.presheaf) F G)).presheaf i x
+              ⟨k.unop.property, hxV⟩ _)
         congr 1
         change ((F.restrictₛₗ (homOfLE inf_le_left).op) ((F.presheaf.map fres.op).hom m))
               ⊗ₜ[X.presheaf.obj (Opposite.op (Uk ⊓ V))]

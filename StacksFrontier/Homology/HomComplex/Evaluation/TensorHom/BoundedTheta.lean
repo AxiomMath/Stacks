@@ -53,8 +53,6 @@ open StacksDraft.DerivedHom
 /-! ### Generic categorical input -/
 
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- The tensor–Hom comparison is bijective when its Hom source is finite projective. -/
 private theorem bijective_lTensorHomToHomLTensor
     {R : Type u} [CommSemiring R]
@@ -66,8 +64,6 @@ private theorem bijective_lTensorHomToHomLTensor
   rw [← lTensorHomEquivHomLTensor_toLinearMap]
   exact (lTensorHomEquivHomLTensor R M K L).bijective
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- Being invertible at an object is preserved under retracts of that object. -/
 private theorem isIso_app_of_retract
     {C D : Type*} [Category* C] [Category* D]
@@ -78,9 +74,6 @@ private theorem isIso_app_of_retract
   · rw [Category.assoc, Category.assoc, τ.naturality, IsIso.inv_hom_id_assoc,
       ← G.map_comp, r.retract, G.map_id]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 /-- A morphism of triangulated functors which is invertible on a family of objects is
 invertible throughout its saturated triangulated envelope. -/
 private theorem isIso_app_of_mem_triangEnvelope
@@ -125,15 +118,10 @@ private theorem isIso_app_of_mem_triangEnvelope
 section TensorHomStrength
 variable {C : Type*} [Category* C] [MonoidalCategory C]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 private noncomputable def tensorHomStrength {M : C} {H : C ⥤ C} (a : tensorRight M ⊣ H) (K L : C) :
     K ⊗ H.obj L ⟶ H.obj (K ⊗ L) :=
   a.homEquiv _ _ ((α_ K (H.obj L) M).hom ≫ K ◁ a.counit.app L)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 private theorem isIso_tensorHomStrength_of_source_dual {M N : C} [ExactPairing M N] {H : C ⥤ C}
     (a : tensorRight M ⊣ H) (K L : C) : IsIso (tensorHomStrength a K L) := by
   let b := tensorRightAdjunction M N
@@ -159,9 +147,6 @@ private theorem isIso_tensorHomStrength_of_source_dual {M N : C} [ExactPairing M
     infer_instance
   exact IsIso.of_isIso_comp_left (K ◁ e.hom.app L) _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 private theorem isIso_tensorHomStrength_of_tensor_dual {K N : C} [ExactPairing K N] {M : C}
     {H : C ⥤ C} (a : tensorRight M ⊣ H) (L : C) : IsIso (tensorHomStrength a K L) := by
   let e (X : C) : (X ⟶ K ⊗ H.obj L) ≃ (X ⟶ H.obj (K ⊗ L)) :=
@@ -200,8 +185,6 @@ end TensorHomStrength
 
 variable {R : Type u} [CommRing R]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- The isomorphism property of the diagonal is stable under retracts of its tensor factor. -/
 private theorem isIso_diagonal_of_retract_tensor
     {K K' : DerivedCategory (ModuleCat R)} (L M : DerivedCategory (ModuleCat R))
@@ -217,8 +200,6 @@ private theorem isIso_diagonal_of_retract_tensor
         (DerivedInternalHom.Model.canonicalMapLaws R).diagonal_naturality_tensor f }
   exact isIso_app_of_retract τ r
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- The isomorphism property of the diagonal is stable under retracts of its target. -/
 private theorem isIso_diagonal_of_retract_target
     (K M : DerivedCategory (ModuleCat R)) {L L' : DerivedCategory (ModuleCat R)}
@@ -234,8 +215,6 @@ private theorem isIso_diagonal_of_retract_target
         (DerivedInternalHom.Model.canonicalMapLaws R).diagonal_naturality_target f }
   exact isIso_app_of_retract τ r
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- The isomorphism property of the diagonal is stable under retracts of its Hom source. -/
 private theorem isIso_diagonal_of_retract_source
     (K L : DerivedCategory (ModuleCat R)) {M M' : DerivedCategory (ModuleCat R)}
@@ -253,8 +232,6 @@ private theorem isIso_diagonal_of_retract_source
     (show Retract (Opposite.op M) (Opposite.op M') from
       { i := r.r.op, r := r.i.op, retract := by rw [← op_comp, r.retract, op_id] })
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- Isomorphism of any representatives preserves invertibility of the diagonal. -/
 public theorem isIso_diagonal_of_iso
     {K K' L L' M M' : DerivedCategory (ModuleCat R)}
@@ -268,8 +245,6 @@ public theorem isIso_diagonal_of_iso
   exact isIso_diagonal_of_retract_source K L
     (show Retract M M' from ⟨eM.hom, eM.inv, eM.hom_inv_id⟩)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- A Hom complex from a complex bounded above to one bounded below is bounded below. -/
 public theorem isStrictlyGE_homComplex
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) (d b : ℤ)
@@ -285,8 +260,6 @@ public theorem isStrictlyGE_homComplex
   · exact (P.isZero_of_isStrictlyLE d p hp).eq_of_src _ _
   · exact (L.isZero_of_isStrictlyGE b q (by omega)).eq_of_tgt _ _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- Evaluation identifies a bounded Hom-complex degree with a finite product of Hom modules. -/
 public theorem bijective_cochain_evaluation
     {C : Type*} [Category* C] [Preadditive C]
@@ -313,8 +286,6 @@ public theorem bijective_cochain_evaluation
     · funext p
       simp only [CochainComplex.HomComplex.Cochain.mk_v, dite_eq_left p.property]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- Each bounded Hom degree is the finite product of its potentially nonzero components. -/
 public noncomputable def cochainEvaluationLinearEquiv
     {C : Type*} [Category* C] [Preadditive C] [Linear R C]
@@ -330,8 +301,6 @@ public noncomputable def cochainEvaluationLinearEquiv
         (∀ p : Set.Icc (b - n) d, P.X p ⟶ L.X (p + n)))
     (bijective_cochain_evaluation P L d b n)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- The finite product comparison is component evaluation. -/
 public theorem cochainEvaluationLinearEquiv_apply
     {C : Type*} [Category* C] [Preadditive C] [Linear R C]
@@ -340,8 +309,6 @@ public theorem cochainEvaluationLinearEquiv_apply
     (z : CochainComplex.HomComplex.Cochain P L n) (p : Set.Icc (b - n) d) :
     cochainEvaluationLinearEquiv (R := R) P L d b n z p = z.v p (p + n) rfl := rfl
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- The boundedness hypotheses give simultaneous models of the three complexes. -/
 private theorem exists_bounded_tensorHom_representatives
     (K L M : DerivedCategory (ModuleCat.{u} R)) (a b : ℤ)
@@ -365,8 +332,6 @@ private theorem exists_bounded_tensorHom_representatives
   obtain ⟨d, hPd⟩ := hP.upperBound
   exact ⟨E, F, P, d, hEa, hEk, hEf, hFb, hPd, hP.finiteFree, eK, eL, ⟨eM.symm⟩⟩
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- A K-flat left factor computes derived tensor product, by symmetry. -/
 private noncomputable abbrev tensorIsoOfKFlatLeft
     (K L : CochainComplex (ModuleCat R) ℤ) (hK : K.KFlat) :
@@ -396,8 +361,6 @@ private theorem tensorIsoOfKFlatLeft_naturality
     reassoc_of% ((DerivedInternalHom.Model.adjunction R).tensorIso_naturality g f hK hK'),
     ← Functor.map_comp, BraidedCategory.braiding_naturality, Functor.map_comp]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- For a K-flat tensor factor and a bounded-above projective Hom source, both objects of
 the derived diagonal are represented by the ordinary tensor and Hom complexes. -/
 private theorem nonempty_tensorHom_model_isos
@@ -419,8 +382,6 @@ private theorem nonempty_tensorHom_model_isos
       ((Iso.refl (Opposite.op (DerivedCategory.Q.obj M))).prod
         (tensorIsoOfKFlatLeft K L hK)) ≪≫ c.iso M (K ⊗ L) d⟩⟩
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- A quasi-isomorphism of the tensor–Hom comparison induces an isomorphism of its derived
 diagonal whenever the canonical representative comparisons apply. -/
 public theorem isIso_diagonal_of_quasiIso_theta
@@ -441,9 +402,6 @@ public theorem isIso_diagonal_of_quasiIso_theta
 
 open CochainComplex HomComplex HomologicalComplex TensorProduct
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 /-- Projection onto a homogeneous tensor summand. -/
 private noncomputable def tensorDegreeProjection
     (K L : CochainComplex (ModuleCat.{u} R) ℤ) (n p q : ℤ) (hpq : p + q = n) :
@@ -456,9 +414,6 @@ private noncomputable def tensorDegreeProjection
         have hj : j = q := by omega
         exact congrArg (fun t ↦ MonoidalCategory.tensorObj (K.X p) (L.X t)) hj) else 0)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorDegreeProjection_self
     (K L : CochainComplex (ModuleCat.{u} R) ℤ) (n p q : ℤ) (h : p + q = n) :
     ιTensorObj K L p q n h ≫ tensorDegreeProjection K L n p q h = 𝟙 _ := by
@@ -466,9 +421,6 @@ private theorem tensorDegreeProjection_self
   change GradedObject.Monoidal.ιTensorObj K.X L.X p (n - p) n _ ≫ _ = _
   simp [tensorDegreeProjection, GradedObject.Monoidal.ι_tensorObjDesc]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorDegreeProjection_ne
     (K L : CochainComplex (ModuleCat.{u} R) ℤ) (n p q i j : ℤ)
     (h : p + q = n) (hij : i + j = n) (hi : i ≠ p) :
@@ -477,8 +429,6 @@ private theorem tensorDegreeProjection_ne
   change GradedObject.Monoidal.ιTensorObj K.X L.X i j n hij ≫ _ = _
   simp [tensorDegreeProjection, GradedObject.Monoidal.ι_tensorObjDesc, hi]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- A tensor summand vanishes if either factor vanishes. -/
 private theorem tensor_eq_zero_of_isZero
     (A B : ModuleCat.{u} R) (h : IsZero A ∨ IsZero B) (x : A ⊗[R] B) : x = 0 := by
@@ -490,9 +440,6 @@ private theorem tensor_eq_zero_of_isZero
     have : Subsingleton (A ⊗[R] B) := inferInstance
     exact Subsingleton.elim _ _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 /-- Finitely supported tensor degrees are reconstructed from their homogeneous projections. -/
 private theorem sum_tensorDegreeProjection
     (K L : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) (S : Finset ℤ)
@@ -522,8 +469,6 @@ private theorem sum_tensorDegreeProjection
           tensor_eq_zero_of_isZero _ _ (hS i hi) y]⟩
     exact hz.eq_of_src _ _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- Tensoring a bounded Hom degree is the product of the finite-projective component maps. -/
 private noncomputable def tensorCochainEvaluationEquiv
     (A : Type u) [AddCommGroup A] [Module R A]
@@ -539,8 +484,6 @@ private noncomputable def tensorCochainEvaluationEquiv
     TensorProduct.piRight R R A _ ≪≫ₗ
     (LinearEquiv.piCongrRight fun i ↦ lTensorHomEquivHomLTensor R (M.X i) A (L.X (i + q)))
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 private theorem tensorCochainEvaluationEquiv_tmul
     (A : Type u) [AddCommGroup A] [Module R A]
     (M L : CochainComplex (ModuleCat.{u} R) ℤ) (d b q : ℤ)
@@ -553,10 +496,6 @@ private theorem tensorCochainEvaluationEquiv_tmul
     cochainEvaluationLinearEquiv_apply]
 
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency false in
 /-- Changing the displayed right-hand degree does not change vanishing of a projection. -/
 private theorem tensorDegreeProjection_eq_zero_iff
     (K L : CochainComplex (ModuleCat.{u} R) ℤ) (n p q q' : ℤ)
@@ -567,9 +506,6 @@ private theorem tensorDegreeProjection_eq_zero_iff
   subst q'
   rfl
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorDegreeProjection_cochain_ι
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n p q q' a t : ℤ)
     (h : p + q = n) (h' : p + q' = n) (ha : a + t = q) (ha' : a + t = q')
@@ -581,8 +517,6 @@ private theorem tensorDegreeProjection_cochain_ι
   cases hq
   exact ConcreteCategory.congr_hom (tensorDegreeProjection_self K L n p _ _) _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- Restrict a cochain with tensor target to a fixed degree of the left tensor factor. -/
 private noncomputable def restrictTheta
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n p : ℤ) :
@@ -593,8 +527,6 @@ private noncomputable def restrictTheta
   map_add' x y := by ext i m; simp [Cochain.add_v]
   map_smul' r x := by ext i m; simp [Cochain.smul_v]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 private theorem restrictTheta_apply
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n p : ℤ)
     (z : Cochain M (K ⊗ L) n) (i : Set.Icc (b - (n - p)) d) (m : M.X i) :
@@ -602,8 +534,6 @@ private theorem restrictTheta_apply
       (tensorDegreeProjection K L (i + n) p (i + (n - p)) (by omega))
         (z.v i (i + n) rfl m) := rfl
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 set_option backward.isDefEq.respectTransparency false in
 private theorem restrictTheta_tmul_self
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n p : ℤ)
@@ -621,8 +551,6 @@ private theorem restrictTheta_tmul_self
   exact tensorDegreeProjection_cochain_ι K L M (i + n) p (i + (n - p)) (i + n - p) i
     (n - p) (by omega) (by omega) rfl (by omega) x φ m
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 set_option backward.isDefEq.respectTransparency false in
 private theorem restrictTheta_tmul_ne
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n p r : ℤ) (hr : r ≠ p)
@@ -635,8 +563,6 @@ private theorem restrictTheta_tmul_ne
   exact ConcreteCategory.congr_hom (tensorDegreeProjection_ne K L (i + n) p
     (i + (n - p)) r (i + n - r) (by omega) (by omega) hr) _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- A linear map out of a vanishing module, or into a vanishing tensor product, is zero. -/
 private theorem apply_eq_zero_of_isZero_or
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n p i : ℤ)
@@ -649,8 +575,6 @@ private theorem apply_eq_zero_of_isZero_or
   · rw [show (i : ℤ) + n - p = i + (n - p) by omega] at hL
     exact tensor_eq_zero_of_isZero _ _ (Or.inr hL) _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 private theorem restrictTheta_eq_zero
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n p : ℤ)
     (h : ∀ i j, i + n = j → IsZero (K.X p) ∨ IsZero (M.X i) ∨ IsZero (L.X (j - p)))
@@ -658,8 +582,6 @@ private theorem restrictTheta_eq_zero
   ext i m
   exact apply_eq_zero_of_isZero_or K L M n p i (h i (i + n) rfl) _ m
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 private theorem tensorCochain_eq_zero
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n p : ℤ)
     [M.IsStrictlyLE d] [L.IsStrictlyGE b]
@@ -671,9 +593,6 @@ private theorem tensorCochain_eq_zero
   ext i m
   exact apply_eq_zero_of_isZero_or K L M n p i (h i (i + n) rfl) _ m
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
-set_option backward.isDefEq.respectTransparency false in
 /-- The homogeneous tensor projections detect cochains under finite support bounds. -/
 private theorem restrictTheta_injective
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (d b n : ℤ)
@@ -717,8 +636,6 @@ private theorem restrictTheta_injective
   rw [← hh]
   exact Finset.sum_eq_zero fun p hpS ↦ by rw [hp p, map_zero]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 set_option backward.isDefEq.respectTransparency false in
 /-- The tensor–Hom comparison is bijective in each finitely supported total degree. -/
 private theorem thetaDeg_bijective_of_support
@@ -787,8 +704,6 @@ private theorem thetaDeg_bijective_of_support
   exact ⟨Function.LeftInverse.injective (LinearMap.congr_fun hGF),
     Function.RightInverse.surjective hFG⟩
 
-set_option synthInstance.maxHeartbeats 200000 in
--- kept from the file-level setting this replaces
 /-- A bounded-above finite-projective Hom source and bounded-below tensor factors make
 the tensor--Hom comparison an isomorphism of complexes.
 

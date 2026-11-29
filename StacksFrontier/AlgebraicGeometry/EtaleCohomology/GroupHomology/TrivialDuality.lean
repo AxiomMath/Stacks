@@ -56,7 +56,7 @@ def trivialGroupModuleObj (A : AddCommGrpCat.{v}) : ContinuousGModule.{0, v} PUn
   letI := trivialDistribMulAction A
   ofDistribMulAction (G := PUnit.{1}) (M := A)
     (isContinuous_ofDistribMulAction_iff.mpr fun _ ↦ by
-      convert isOpen_univ
+      convert isOpen_univ using 1
       exact Set.eq_univ_of_forall fun _ ↦ rfl)
 
 /-- An abelian group, as a discrete module over the trivial group, functorially. -/

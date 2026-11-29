@@ -430,7 +430,7 @@ private lemma pointInclusion_cancel
     (hp : IsCofiberedInGroupoids p)
     (ξ : FormalObject p) {P : ChosenPushforwards p} (φ : AssociatedMorphism ξ P)
     (α : (restrictedCoyoneda ξ.base).Elements) {n : ℕ} (hn : φ.level α ≤ n)
-    {B : ArtinianLocalAlgCat.{u, v, w} Λ k} (f : α.1 ⟶ B)
+    {B : ArtinianLocalAlgCat.{u, v, w} Λ k} (f : α.obj ⟶ B)
     {y : F} {a b : φ.toBasedFunctor.obj α ⟶ y}
     (ha : p.IsHomLift f a) (hb : p.IsHomLift f b)
     (h : (transitionTo ξ hn ≫ φ.pointInclusion α) ≫ a =
@@ -470,21 +470,21 @@ private lemma exists_formal_over
   let Y := E.equivalence.functor.obj φ
   let α : (restrictedCoyoneda (artinianToComplete.obj B)).Elements :=
     .mk (E.quotientPoint n)
-  let i := (P (artinianMap α.2)).inclusion ⟨y, hy⟩
-  have hi := (P (artinianMap α.2)).cocartesian ⟨y, hy⟩ |>.toIsHomLift
-  have he : artinianMap α.2 = artinianAdicQuotient B n :=
+  let i := (P (artinianMap α.val)).inclusion ⟨y, hy⟩
+  have hi := (P (artinianMap α.val)).cocartesian ⟨y, hy⟩ |>.toIsHomLift
+  have he : artinianMap α.val = artinianAdicQuotient B n :=
     ArtinianLocalAlgCat.hom_ext (E.quotientPoint_hom n)
   -- Stated at the spelling the instance search needs: the structure field's own statement
   -- mentions the base of `E`, which is only `AdicTruncation.obj (artinianToComplete.obj B) n`
   -- after unfolding.
   have hlev : p.IsHomLift (𝟙 (AdicTruncation.obj (artinianToComplete.obj B) n))
       (E.levelIso φ n).hom := E.levelIso_over φ n
-  let c : y ⟶ Y.1.level n := i ≫ (E.levelIso φ n).hom
+  let c : y ⟶ Y.val.level n := i ≫ (E.levelIso φ n).hom
   have hc : p.IsHomLift (artinianAdicQuotient B n) c := by
     rw [← he]
-    exact IsHomLift.comp_lift_id_right' p (artinianMap α.2) i
+    exact IsHomLift.comp_lift_id_right' p (artinianMap α.val) i
       (AdicTruncation.obj (artinianToComplete.obj B) n) (E.levelIso φ n).hom
-  refine ⟨Y.1, Y.2, c, ?_⟩
+  refine ⟨Y.val, Y.property, c, ?_⟩
   unfold artinianQuotientTo
   rw [eqToHom_map]
   exact (IsHomLift.lift_comp_eqToHom_iff p _ c _).mpr hc
@@ -607,7 +607,7 @@ private lemma lifts_artinian_of_smooth
       Category.comp_id] using h₂
   obtain ⟨β, h, t, hh, ht, hht⟩ := hφ f hf y α g₀ hg₀
   have hh' : (Functor.Elements.π (restrictedCoyoneda ξ.base)).IsHomLift f h := hh
-  have hβ : β.1 = B := IsHomLift.domain_eq (Functor.Elements.π (restrictedCoyoneda ξ.base)) f h
+  have hβ : β.obj = B := IsHomLift.domain_eq (Functor.Elements.π (restrictedCoyoneda ξ.base)) f h
   rcases β with @⟨B', β⟩
   dsimp at hβ
   subst B'
@@ -643,7 +643,7 @@ private lemma smooth_of_lifts_artinian
     IsSmooth φ.toBasedFunctor := by
   intro B A f hf y α g hg
   have hg' : p.IsHomLift f g := hg
-  have hα : α.1 = A := (φ.toBasedFunctor.w_obj α).symm.trans
+  have hα : α.obj = A := (φ.toBasedFunctor.w_obj α).symm.trans
     (IsHomLift.codomain_eq p f g)
   rcases α with @⟨A', α⟩
   dsimp at hα

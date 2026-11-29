@@ -71,7 +71,7 @@ universe u
 /-- The ideal sheaf of the scheme-theoretic support of a module: over an affine open it is the
 annihilator of the sections of the module. -/
 def Scheme.Modules.annihilatorIdeal {X : Scheme.{u}} (F : X.Modules) : X.IdealSheafData :=
-  Scheme.IdealSheafData.ofIdeals fun U => Module.annihilator Γ(X, U.1) Γ(F, U.1)
+  Scheme.IdealSheafData.ofIdeals fun U => Module.annihilator Γ(X, U.val) Γ(F, U.val)
 
 /-- For a quasi-coherent module of finite type the annihilator ideal sheaf is exactly the ideal
 sheaf of the scheme-theoretic support of [Stacks, Tag 05JU]: in that case the annihilators of
@@ -142,7 +142,7 @@ theorem exists_scalar_retraction_of_projective_factorization
   let h : L →ₗ[R] K := e.symm.toLinearMap.comp t
   have hfactor : i.comp h = (LinearMap.range i).subtype.comp t := by
     ext x
-    change i (e.symm (t x)) = (t x).1
+    change i (e.symm (t x)) = (t x).val
     exact congrArg Subtype.val (e.apply_symm_apply (t x))
   refine ⟨h, ?_⟩
   ext x
@@ -445,10 +445,10 @@ public theorem exceptionalIdeal_pow_le_annihilator_kernel
   rw [Scheme.Modules.annihilatorIdeal, Scheme.IdealSheafData.le_ofIdeals_iff]
   intro V
   change ((exceptionalIdeal J) ^ c).ideal V ≤
-    Module.annihilator Γ((blowUp J), V.1) Γ(H, V.1)
+    Module.annihilator Γ((blowUp J), V.val) Γ(H, V.val)
   rw [Scheme.IdealSheafData.ideal_pow, exceptionalIdeal]
   change ((J.comap p).ideal V) ^ c ≤
-    Module.annihilator Γ((blowUp J), V.1) Γ(H, V.1)
+    Module.annihilator Γ((blowUp J), V.val) Γ(H, V.val)
   rw [Stacks.IdealSheaf.ideal_comap_appLE J p
     ⟨⊤, isAffineOpen_top (Spec (CommRingCat.of A))⟩ V (by simp)]
   rw [← Ideal.map_pow]
@@ -470,7 +470,7 @@ public theorem exceptionalIdeal_pow_le_annihilator_kernel
     simp
   rw [Ideal.mem_comap]
   refine Module.mem_annihilator.mpr fun x =>
-    appLE_smul_kernel_sections_eq_zero q hExact r ?_ p V.2 (by simp) x
+    appLE_smul_kernel_sections_eq_zero q hExact r ?_ p V.property (by simp) x
   rw [hγr]
   exact hM (q a) (Ideal.mem_map_of_mem q ha)
 

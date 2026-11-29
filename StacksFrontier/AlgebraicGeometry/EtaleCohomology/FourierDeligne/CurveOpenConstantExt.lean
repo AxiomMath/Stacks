@@ -184,7 +184,8 @@ theorem exists_finset_compl_range_fromAffineSpace :
   have hfin := Stacks.AlgebraicGeometry.AmpleDimensionOne.finite_compl_of_ne_bot Y hdim
     V.opensRange hU
   have hgen : genericPoint Y ∈ (V.opensRange : Set Y) :=
-    ((genericPoint_spec Y).mem_open_set_iff V.opensRange.2).2 ⟨V.base a, Set.mem_univ _, a, rfl⟩
+    ((genericPoint_spec Y).mem_open_set_iff V.opensRange.is_open').2 ⟨V.base a,
+        Set.mem_univ _, a, rfl⟩
   refine ⟨hfin.toFinset, fun y hy => ?_, ?_, ?_⟩
   · rw [Set.Finite.mem_toFinset] at hy
     exact Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint Y hdim

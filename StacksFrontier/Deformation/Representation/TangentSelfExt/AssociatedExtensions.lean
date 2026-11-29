@@ -114,7 +114,7 @@ theorem dualNumber_eps_exact
     apply TrivSqZeroExt.ext <;>
       simp only [z, TrivSqZeroExt.fst_mul, dualNumber_snd_mul,
         DualNumber.fst_eps, DualNumber.snd_eps, zero_mul, one_mul, zero_add, hi]
-    all_goals rfl
+    rfl
   · rintro ⟨y, rfl⟩
     rw [smul_smul]
     rw [dualNumber_eps_mul_eps]
@@ -164,15 +164,15 @@ public def IsAssociatedSelfExtension
       (Rep.of ρ₀) ⟶ M)
     (g : M ⟶ (Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj
       (Rep.of ρ₀)) : Prop :=
-  let X := x.1.left
-  let hbase : X.base = Deformation.augmentedDualNumbers (Λ := Λ) (k := k) := x.2
+  let X := x.val.left
+  let hbase : X.base = Deformation.augmentedDualNumbers (Λ := Λ) (k := k) := x.property
   let ι : k → X.base := fun a ↦ hbase.symm ▸ TrivSqZeroExt.inl a
   let ε : X.base := hbase.symm ▸ DualNumber.eps
   ∃ e : M ≃+ X.carrier,
     (∀ (a : k) (z : M), e ((MonoidAlgebra.single (1 : Γ) a : MonoidAlgebra k Γ) • z) = ι a • e z) ∧
     (∀ (γ : Γ) (z : M), e ((MonoidAlgebra.single γ 1 : MonoidAlgebra k Γ) • z) =
       X.action γ (e z)) ∧
-    (∀ z : M, g.hom z = x.1.hom.map (e z)) ∧
+    (∀ z : M, g.hom z = x.val.hom.map (e z)) ∧
     (∀ z : M, e (f.hom (g.hom z)) = ε • e z)
 
 /-- A morphism from the augmented dual numbers to the residue-field object is the
@@ -345,20 +345,20 @@ def IsAssociatedPairExtension
       (Rep.of (ρ₀.prod ρ₀)) ⟶ M)
     (g : M ⟶ (Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj
       (Rep.of ρ₀)) : Prop :=
-    let hbase : x.1.left.base = (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
-      (FGModuleCat.of k (k × k)) := x.2
-    ∃ e : M ≃+ x.1.left.carrier,
+    let hbase : x.val.left.base = (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
+      (FGModuleCat.of k (k × k)) := x.property
+    ∃ e : M ≃+ x.val.left.carrier,
       (∀ (a : k) (z : M), e ((MonoidAlgebra.single (1 : Γ) a :
         MonoidAlgebra k Γ) • z) =
           (hbase.symm ▸ (show (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
             (FGModuleCat.of k (k × k)) from TrivSqZeroExt.inl a)) • e z) ∧
       (∀ (γ : Γ) (z : M), e ((MonoidAlgebra.single γ 1 :
-        MonoidAlgebra k Γ) • z) = x.1.left.action γ (e z)) ∧
-      (∀ z, g.hom z = x.1.hom.map (e z)) ∧
-      (∀ z, e (f.hom (x.1.hom.map (e z), 0)) =
+        MonoidAlgebra k Γ) • z) = x.val.left.action γ (e z)) ∧
+      (∀ z, g.hom z = x.val.hom.map (e z)) ∧
+      (∀ z, e (f.hom (x.val.hom.map (e z), 0)) =
         (hbase.symm ▸ (show (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
           (FGModuleCat.of k (k × k)) from TrivSqZeroExt.inr (1, 0))) • e z) ∧
-      (∀ z, e (f.hom (0, x.1.hom.map (e z))) =
+      (∀ z, e (f.hom (0, x.val.hom.map (e z))) =
         (hbase.symm ▸ (show (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
           (FGModuleCat.of k (k × k)) from TrivSqZeroExt.inr (0, 1))) • e z)
 
@@ -613,7 +613,7 @@ theorem associatedSelfExtension_extClass_eq
                 MonoidAlgebra.single 1 c by simp, mul_smul, hΓ, h₁, mul_smul] }
   have hq (z : M) : g'.hom (l z) = g.hom z := by
     rw [heq', heq]
-    exact congrArg x.1.hom.map (ha z)
+    exact congrArg x.val.hom.map (ha z)
   have hi : f ≫ l.toModuleIso.hom = f' := by
     ext v
     obtain ⟨z, rfl⟩ := (ModuleCat.epi_iff_surjective g).1 h.epi_g v

@@ -29,8 +29,6 @@ Let `R` be a commutative ring, `({*}, R)` the one-point ringed space, `A = Γ({*
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace

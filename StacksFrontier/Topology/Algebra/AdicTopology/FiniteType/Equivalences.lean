@@ -128,13 +128,13 @@ private theorem compatible_lift_of_surjective_kernel_lift
     Classical.choose_spec (step_exists n z hz)
   let z : ∀ n, {z : S n // f n z = y n} :=
     Nat.rec ⟨x₀, hx₀⟩ (fun n q =>
-      ⟨chooseLift n q.1 q.2, (chooseLift_spec n q.1 q.2).1⟩)
-  refine ⟨fun n => (z n).1, ?_, ?_⟩
+      ⟨chooseLift n q.val q.property, (chooseLift_spec n q.val q.property).1⟩)
+  refine ⟨fun n => (z n).val, ?_, ?_⟩
   · intro n
-    exact (chooseLift_spec n (z n).1 (z n).2).2
+    exact (chooseLift_spec n (z n).val (z n).property).2
   · refine ⟨?_, rfl⟩
     intro n
-    exact (z n).2
+    exact (z n).property
 
 private theorem compatible_lift_vanishing_until
     {S T : ℕ → Type*} [∀ n, Ring (S n)] [∀ n, Ring (T n)]
@@ -161,27 +161,27 @@ private theorem compatible_lift_vanishing_until
     ⟨0, by simp [hyzero 0 (Nat.zero_le m)]⟩
     (fun n q => if hn : n < m then
       ⟨0, by simp [hyzero (n + 1) (by omega)]⟩
-    else ⟨chooseLift n q.1 q.2, (chooseLift_spec n q.1 q.2).1⟩)
-  have hzle (n : ℕ) (hn : n ≤ m) : (z n).1 = 0 := by
+    else ⟨chooseLift n q.val q.property, (chooseLift_spec n q.val q.property).1⟩)
+  have hzle (n : ℕ) (hn : n ≤ m) : (z n).val = 0 := by
     induction n with
     | zero => simp [z]
     | succ n ih =>
       have hnlt : n < m := by omega
       simp [z, hnlt]
-  refine ⟨fun n => (z n).1, ?_, ?_, ?_⟩
+  refine ⟨fun n => (z n).val, ?_, ?_, ?_⟩
   · intro n
     by_cases hn : n < m
     · have h₀ := hzle n (by omega)
       have h₁ := hzle (n + 1) (by omega)
-      change s n (z (n + 1)).1 = (z n).1
+      change s n (z (n + 1)).val = (z n).val
       rw [h₀, h₁, map_zero]
-    · have hznext : (z (n + 1)).1 = chooseLift n (z n).1 (z n).2 := by
+    · have hznext : (z (n + 1)).val = chooseLift n (z n).val (z n).property := by
         simp [z, hn]
-      change s n (z (n + 1)).1 = (z n).1
+      change s n (z (n + 1)).val = (z n).val
       rw [hznext]
-      exact (chooseLift_spec n (z n).1 (z n).2).2
+      exact (chooseLift_spec n (z n).val (z n).property).2
   · intro n
-    exact (z n).2
+    exact (z n).property
   · exact hzle m le_rfl
 
 private theorem quotientLimit_coordinate_hasBasis
@@ -189,9 +189,9 @@ private theorem quotientLimit_coordinate_hasBasis
     [∀ n, DiscreteTopology (Q n)]
     (q : ∀ n, Q (n + 1) →+* Q n)
     (T : Subring (∀ n, Q n))
-    (hcompat : ∀ x : T, ∀ n, q n (x.1 (n + 1)) = x.1 n) :
+    (hcompat : ∀ x : T, ∀ n, q n (x.val (n + 1)) = x.val n) :
     (nhds (0 : T)).HasBasis (fun _ : ℕ => True)
-      (fun n => {x : T | x.1 n = 0}) := by
+      (fun n => {x : T | x.val n = 0}) := by
   classical
   refine ⟨?_⟩
   intro U
@@ -208,13 +208,13 @@ private theorem quotientLimit_coordinate_hasBasis
     apply hFV
     intro i hi
     have him : i ≤ m := hm hi
-    have hxi : x.1 i = 0 :=
-      eq_zero_of_compatible_of_le q (fun n => x.1 n) (fun n => hcompat x n) him hx
+    have hxi : x.val i = 0 :=
+      eq_zero_of_compatible_of_le q (fun n => x.val n) (fun n => hcompat x n) him hx
     simpa [hxi] using mem_of_mem_nhds (ht i)
   · rintro ⟨m, -, hsub⟩
-    have hc : Continuous (fun x : T => x.1 m) :=
-      (continuous_apply m).comp continuous_subtype_val
-    have ho : IsOpen {x : T | x.1 m = (0 : Q m)} :=
+    have hc : Continuous (fun x : T => x.val m) :=
+      (continuous_apply m).comp continuous_subtypeVal
+    have ho : IsOpen {x : T | x.val m = (0 : Q m)} :=
       (isOpen_discrete ({(0 : Q m)} : Set (Q m))).preimage hc
     exact Filter.mem_of_superset (ho.mem_nhds (by simp)) hsub
 
@@ -291,13 +291,13 @@ private theorem restrictedPowerSeriesPresentation_of_taut_dense
     · intro hU
       obtain ⟨V, -, hVU⟩ :=
         (restrictedPowerSeries_nhds_hasBasis B (Fin n)).mem_iff.mp hU
-      obtain ⟨m, -, hm⟩ := hJ.2.2.mem_iff.mp (V.2.mem_nhds V.1.zero_mem)
+      obtain ⟨m, -, hm⟩ := hJ.2.2.mem_iff.mp (V.property.mem_nhds V.val.zero_mem)
       refine ⟨m, trivial, ?_⟩
       intro x hx
       have himg : incl '' (N m : Set P) ⊆
-          incl '' (V.1.map (MvPolynomial.C : B →+* P) : Set P) := by
+          incl '' (V.val.map (MvPolynomial.C : B →+* P) : Set P) := by
         rintro z ⟨p, hp, rfl⟩
-        have hm' : J m ≤ V.1 := fun b hb => hm hb
+        have hm' : J m ≤ V.val := fun b hb => hm hb
         exact ⟨p, Ideal.map_mono hm' hp, rfl⟩
       apply hVU
       rw [hLset] at hx
@@ -472,32 +472,32 @@ private theorem restrictedPowerSeriesPresentation_of_taut_dense
     QuotientAddGroup.discreteTopology_iff.mpr (by rw [hCeq]; exact hLopen m)
   let : ∀ m, DiscreteTopology (A ⧸ I m) := fun m =>
     QuotientAddGroup.discreteTopology_iff.mpr (hdiag.1 m)
-  let hSBasis := quotientLimit_coordinate_hasBasis qS S (fun x m => x.2 m)
+  let hSBasis := quotientLimit_coordinate_hasBasis qS S (fun x m => x.property m)
   let projS : ∀ m, S →+* R ⧸ C m := fun m =>
     (Pi.evalRingHom (fun k => R ⧸ C k) m).comp S.subtype
   let HF : ∀ m, S →+* A ⧸ I m := fun m => (F m).comp (projS m)
   have hHFcompat (x : S) (m : ℕ) :
       qT m (HF (m + 1) x) = HF m x := by
-    change qT m (F (m + 1) (x.1 (m + 1))) = F m (x.1 m)
+    change qT m (F (m + 1) (x.val (m + 1))) = F m (x.val m)
     have hc := congrArg (fun u : (R ⧸ C (m + 1)) →+* A ⧸ I m =>
-      u (x.1 (m + 1))) (hFcomm m)
+      u (x.val (m + 1))) (hFcomm m)
     simp only [RingHom.comp_apply] at hc
-    exact hc.trans (congrArg (F m) (x.2 m))
+    exact hc.trans (congrArg (F m) (x.property m))
   let H : S →+* T := RingHom.codRestrict (RingHom.pi HF) T (by
     intro x m
     exact hHFcompat x m)
-  have hHcoord (x : S) (m : ℕ) : (H x).1 m = F m (x.1 m) := rfl
+  have hHcoord (x : S) (m : ℕ) : (H x).val m = F m (x.val m) := rfl
   have hHsurj : Function.Surjective H := by
     intro y
-    obtain ⟨x₀, hx₀⟩ := hFsurj 0 (y.1 0)
+    obtain ⟨x₀, hx₀⟩ := hFsurj 0 (y.val 0)
     obtain ⟨x, hxcompat, hxF, -⟩ := compatible_lift_of_surjective_kernel_lift
-      qS qT F hFcomm hFsurj hkerLift y.1 (fun m => y.2 m) x₀ hx₀
+      qS qT F hFcomm hFsurj hkerLift y.val (fun m => y.property m) x₀ hx₀
     exact ⟨⟨x, hxcompat⟩, Subtype.ext (funext hxF)⟩
-  have hkerImage (m : ℕ) : {y : T | y.1 m = 0} ⊆
-      H '' {x : S | x.1 m = 0} := by
+  have hkerImage (m : ℕ) : {y : T | y.val m = 0} ⊆
+      H '' {x : S | x.val m = 0} := by
     intro y hy
     obtain ⟨x, hxcompat, hxF, hxzero⟩ := compatible_lift_vanishing_until
-      qS qT F hFcomm hFsurj hkerLift y.1 (fun k => y.2 k) m hy
+      qS qT F hFcomm hFsurj hkerLift y.val (fun k => y.property k) m hy
     exact ⟨⟨x, hxcompat⟩, hxzero, Subtype.ext (funext hxF)⟩
   have hHopen : IsOpenMap H := by
     rw [isOpenMap_iff_nhds_le]
@@ -508,33 +508,33 @@ private theorem restrictedPowerSeriesPresentation_of_taut_dense
     have hpre : (fun z : S => x + z) ⁻¹' U ∈ nhds (0 : S) :=
       (continuous_const_add x).continuousAt.preimage_mem_nhds hU'
     obtain ⟨m, -, hm⟩ := hSBasis.mem_iff.mp hpre
-    have hcoord : Continuous (fun y : T => y.1 m) :=
-      (continuous_apply m).comp continuous_subtype_val
-    have hWopen : IsOpen {y : T | y.1 m = (H x).1 m} := by
-      change IsOpen ((fun y : T => y.1 m) ⁻¹' ({(H x).1 m} : Set (A ⧸ I m)))
+    have hcoord : Continuous (fun y : T => y.val m) :=
+      (continuous_apply m).comp continuous_subtypeVal
+    have hWopen : IsOpen {y : T | y.val m = (H x).val m} := by
+      change IsOpen ((fun y : T => y.val m) ⁻¹' ({(H x).val m} : Set (A ⧸ I m)))
       exact (isOpen_discrete _).preimage hcoord
-    have hW : {y : T | y.1 m = (H x).1 m} ∈ nhds (H x) :=
+    have hW : {y : T | y.val m = (H x).val m} ∈ nhds (H x) :=
       hWopen.mem_nhds rfl
     apply Filter.mem_of_superset hW
     rintro y hy
-    change y.1 m = (H x).1 m at hy
-    have hzero : (y - H x).1 m = 0 := by
-      change y.1 m - (H x).1 m = 0
+    change y.val m = (H x).val m at hy
+    have hzero : (y - H x).val m = 0 := by
+      change y.val m - (H x).val m = 0
       rw [hy, sub_self]
-    have hyminus : ∀ k, qT k ((y - H x).1 (k + 1)) = (y - H x).1 k := by
+    have hyminus : ∀ k, qT k ((y - H x).val (k + 1)) = (y - H x).val k := by
       intro k
-      change qT k (y.1 (k + 1) - (H x).1 (k + 1)) = y.1 k - (H x).1 k
-      rw [map_sub, y.2 k, (H x).2 k]
+      change qT k (y.val (k + 1) - (H x).val (k + 1)) = y.val k - (H x).val k
+      rw [map_sub, y.property k, (H x).property k]
     obtain ⟨zseq, hzcompat, hzF, hzzero⟩ := compatible_lift_vanishing_until
-      qS qT F hFcomm hFsurj hkerLift (fun k => (y - H x).1 k) hyminus m hzero
+      qS qT F hFcomm hFsurj hkerLift (fun k => (y - H x).val k) hyminus m hzero
     let z : S := ⟨zseq, hzcompat⟩
-    have hz : z.1 m = 0 := hzzero
+    have hz : z.val m = 0 := hzzero
     have hHz : H z = y - H x := by
       apply Subtype.ext
       funext k
-      change F k (z.1 k) = y.1 k - (H x).1 k
+      change F k (z.val k) = y.val k - (H x).val k
       rw [hHcoord x k]
-      change F k (zseq k) = y.1 k - F k (x.1 k)
+      change F k (zseq k) = y.val k - F k (x.val k)
       rw [hzF k]
       rfl
     have hxz : x + z ∈ U := hm hz
@@ -549,9 +549,9 @@ private theorem restrictedPowerSeriesPresentation_of_taut_dense
       apply Subtype.ext
       funext m
       calc
-        (eA (g r)).1 m = qA m (g r) := heA.2.2 (g r) m
-        _ = F m ((eR r).1 m) := by rw [heR.2.2 r m, hFmk]
-        _ = (H (eR r)).1 m := (hHcoord (eR r) m).symm
+        (eA (g r)).val m = qA m (g r) := heA.2.2 (g r) m
+        _ = F m ((eR r).val m) := by rw [heR.2.2 r m, hFmk]
+        _ = (H (eR r)).val m := (hHcoord (eR r) m).symm
     simpa using hcoords
   have hgsurj : Function.Surjective g := by
     intro a

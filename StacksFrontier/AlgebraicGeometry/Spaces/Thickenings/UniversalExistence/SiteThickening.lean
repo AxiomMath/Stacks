@@ -24,35 +24,35 @@ open AlgebraicGeometry.Space
 private lemma schemeChart_pullback_projection
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (U : AlgebraicGeometry.Space.SmallEtale B S hS X.1)
-    (V : AlgebraicGeometry.Space.SmallEtale B S hS Y.1)
+    (U : AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
     (A : Over X) (C : Over Y)
     (hA : A = AlgebraicGeometry.Space.chartOver B S hS X U)
     (hC : C = AlgebraicGeometry.Space.chartOver B S hS Y V)
     (k : A.left ⟶ C.left) (hs : IsPullback k A.hom C.hom f) :
-    ∃ p : (AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.1).obj U ⟶
-        (AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.1).obj V,
+    ∃ p : (AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj U ⟶
+        (AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V,
       HEq k.hom (yoneda.map p) ∧
-      IsPullback (yoneda.map p) U.1.hom V.1.hom f.hom := by
+      IsPullback (yoneda.map p) U.obj.hom V.obj.hom f.hom := by
   subst A C
   let p := yoneda.preimage k.hom
   have hp : yoneda.map p = k.hom := yoneda.map_preimage k.hom
   have h := AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS hs
-  change IsPullback k.hom U.1.hom V.1.hom f.hom at h
+  change IsPullback k.hom U.obj.hom V.obj.hom f.hom at h
   exact ⟨p, heq_of_eq hp.symm, hp.symm ▸ h⟩
 
 private lemma smallBaseChange_projection_schemeMap
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
-    (V : AlgebraicGeometry.Space.SmallEtale B S hS Y.1) :
-    ∃ p : (AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.1).obj
+    (V : AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    ∃ p : (AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).obj
         ((AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V) ⟶
-        (AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.1).obj V,
+        (AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj V,
       HEq ((AlgebraicGeometry.Space.smallBaseChange_projection B S hS f hf).app V).hom
         (yoneda.map p) ∧
       IsPullback (yoneda.map p)
-        ((AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V).1.hom V.1.hom f.hom :=
+        ((AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V).obj.hom V.obj.hom f.hom :=
   schemeChart_pullback_projection B S hS f _ V _ _
     (AlgebraicGeometry.Space.comparisonFunctor_obj B S hS X _)
     (AlgebraicGeometry.Space.comparisonFunctor_obj B S hS Y V) _
@@ -387,7 +387,7 @@ private lemma bridge_liftedRelation_siteMaps
 private lemma etale_lift_of_universalThickenings
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y' Z' : AlgebraicGeometry.AlgebraicSpaces B S hS}
-    (Y : Subfunctor Y'.1) (Z : Subfunctor Z'.1)
+    (Y : Subfunctor Y'.obj) (Z : Subfunctor Z'.obj)
     (p : Y' ⟶ X) (q : Z' ⟶ X)
     (hY : AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Y p)
     (hZ : AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS Z q)

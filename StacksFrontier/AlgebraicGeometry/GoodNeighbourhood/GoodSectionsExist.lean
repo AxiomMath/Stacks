@@ -91,7 +91,7 @@ theorem zeroScheme_vsec_le {L : X.Modules} [IsInvertibleModule X L] (I : X.Ideal
     (n : ℤ) (v : vanishingSections k p I L n) :
     zeroScheme X (tensorPowModule X L n) (vsec p n v) ≤ I :=
   OrderDual.toDual_le_toDual.mp ((zeroScheme_isGreatest_vanishingClosedSubscheme X _ _).2
-    ((mem_vanishingSections_iff k p I L n v).mp v.2))
+    ((mem_vanishingSections_iff k p I L n v).mp v.property))
 
 /-- **What holds after `j` cuts.** For sections `s₁, …, s_{d-1}` of `ℒ^{⊗ n}` and closed
 subschemes `B`, `Y`: the points of `B ∩ V(s₁, …, s_j)` have dimension at most `d - 2 - j`, the

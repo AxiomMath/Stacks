@@ -231,18 +231,18 @@ theorem gysinRule_extendCycleGroup_firstChernCapRule_extendCycleGroup
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y ↦ ?_)
   have hLHS := ComponentRule.extendCoeff_extendCycle_apply
     (firstChernCapRule C p (k + 1) chernN).toComponentRule (𝟙 X : X ⟶ X).continuous
-    (gysinRule C p k L s chern).toComponentRule α.1 y
+    (gysinRule C p k L s chern).toComponentRule α.val y
   have hRHS := ComponentRule.extendCoeff_extendCycle_apply
     (gysinRule C p (k + 1) L s chernUp).toComponentRule
     (Stacks.Divisors.zeroScheme X L s).subschemeι.continuous
     (IntegralComponentRule.toComponentRule
-      (firstChernCapRule C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k chernD)) α.1 y
+      (firstChernCapRule C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k chernD)) α.val y
   refine (hLHS.trans (Eq.trans ?_ hRHS.symm))
   refine finsum_congr fun x ↦ ?_
-  by_cases hx : α.1 x = 0
+  by_cases hx : α.val x = 0
   · simp [hx]
-  · exact congrArg (α.1 x * ·) (congrArg (fun β ↦ β.1 y)
-      (hcomp x ((mem_cyclesOfDimension_iff_forall_point C p (k + 1 + 1) α.1).1 α.2 x hx)))
+  · exact congrArg (α.val x * ·) (congrArg (fun β ↦ β.val y)
+      (hcomp x ((mem_cyclesOfDimension_iff_forall_point C p (k + 1 + 1) α.val).1 α.property x hx)))
 
 /-- **Stacks 0B72.** Gysin pullback through the zero scheme of a section commutes with capping
 with a first Chern class: `i^*(c₁(N) ∩ α) = c₁(i^*N) ∩ i^*α` in `A_k(D)` for every

@@ -214,10 +214,11 @@ proper over `T`. -/
 theorem isProperlySupportedOver_of_isFinitePresentationOnSite
     (T : Space.SchemesOver (quotSituation B n r).Y)
     (G : Space.Modules.{u, u} B integerBase B.contains_integerBase
-      ((quotSituation B n r).space T).1 ((quotSituation B n r).space T).2)
+      ((quotSituation B n r).space T).obj ((quotSituation B n r).space T).property)
     [G.IsFinitePresentationOnSite] : (quotSituation B n r).IsProperlySupportedOver T G := by
   have hcl := Space.isClosed_supportOfSheaf_of_isFiniteTypeOnSite B integerBase
-    B.contains_integerBase ((quotSituation B n r).space T).1 ((quotSituation B n r).space T).2 G
+    B.contains_integerBase ((quotSituation B n r).space T).obj ((quotSituation B n r).space
+        T).property G
   exact ⟨hcl, Space.isProperOver_of_isProper B integerBase B.contains_integerBase _ _ _ _
     (isProper_projection T) _ hcl⟩
 

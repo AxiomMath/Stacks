@@ -144,7 +144,7 @@ abbrev commonNeighborhoodProperty
     (E : BigEtaleSite.{u}) (hV : E.Contains (neighborhoodChartScheme V)) :
     ObjectProperty (schemeNeighborhoods V E hV) :=
   fun U ↦ B.Contains ((_root_.AlgebraicGeometry.SmallEtale.toScheme E
-    (neighborhoodChartScheme V) hV).obj U.1)
+    (neighborhoodChartScheme V) hV).obj U.obj)
 
 /-- A scheme étale neighbourhood of the selected point whose scheme both sites contain, read
 as a refinement of the chart among the small étale neighbourhoods of the geometric point. -/
@@ -153,19 +153,19 @@ def commonToChart
     (V : SmallEtaleNeighborhood x)
     (E : BigEtaleSite.{u}) (hV : E.Contains (neighborhoodChartScheme V)) :
     (commonNeighborhoodProperty V E hV).FullSubcategory ⥤ Over V where
-  obj U := chartRefinement V U.property (E.inclusion.map U.obj.1.obj.hom)
-    U.obj.1.property U.obj.2.1 U.obj.2.2
+  obj U := chartRefinement V U.property (E.inclusion.map U.obj.obj.obj.hom)
+    U.obj.obj.property U.obj.val.val U.obj.val.property
   map {U T} a := Over.homMk
     ⟨ObjectProperty.homMk (CostructuredArrow.homMk
       (Over.homMk (ObjectProperty.homMk
         ((_root_.AlgebraicGeometry.SmallEtale.toScheme E (neighborhoodChartScheme V) hV).map
-          a.hom.1))
+          a.hom.hom))
         (by
           apply ObjectProperty.hom_ext
           change _ ≫ (_ ≫ _) = _ ≫ _
           rw [← Category.assoc]
           exact congrArg (fun f ↦ f ≫ B.inclusion.map V.chart.obj.left.hom)
-            (congrArg E.inclusion.map (Over.w a.hom.1.hom))))
+            (congrArg E.inclusion.map (Over.w a.hom.hom.hom))))
       (by
         change yoneda.map _ ≫ (yoneda.map _ ≫ V.chart.obj.hom) =
           yoneda.map _ ≫ V.chart.obj.hom
@@ -173,18 +173,18 @@ def commonToChart
         congr 2
         apply Over.OverMorphism.ext
         apply ObjectProperty.hom_ext
-        exact congrArg E.inclusion.map (Over.w a.hom.1.hom))),
+        exact congrArg E.inclusion.map (Over.w a.hom.hom.hom))),
       by
         apply Over.OverMorphism.ext
         apply ObjectProperty.hom_ext
-        exact congrArg Subtype.val a.hom.2⟩
+        exact congrArg Subtype.val a.hom.map_val⟩
     (by
       apply SmallEtaleNeighborhood.Hom.ext
       apply ObjectProperty.hom_ext
       apply CostructuredArrow.hom_ext
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      exact congrArg E.inclusion.map (Over.w a.hom.1.hom))
+      exact congrArg E.inclusion.map (Over.w a.hom.hom.hom))
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -209,8 +209,8 @@ instance commonToChart_full
     (E : BigEtaleSite.{u}) (hV : E.Contains (neighborhoodChartScheme V)) :
     (commonToChart V E hV).Full where
   map_surjective {U T} a := by
-    have ha : neighborhoodChartMap a.left ≫ E.inclusion.map T.obj.1.obj.hom =
-        E.inclusion.map U.obj.1.obj.hom :=
+    have ha : neighborhoodChartMap a.left ≫ E.inclusion.map T.obj.obj.obj.hom =
+        E.inclusion.map U.obj.obj.obj.hom :=
       congrArg (fun f ↦ neighborhoodChartMap f) (Over.w a)
     refine ⟨ObjectProperty.homMk ⟨ObjectProperty.homMk
       (Over.homMk (ObjectProperty.homMk (neighborhoodChartMap a.left))
@@ -255,8 +255,8 @@ instance commonInclusion_initial
   apply Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful
   intro U
   obtain ⟨R, j, hj, q, hq⟩ :=
-    exists_affine_point_refinement (chartGeometricPoint V) U.2.1
-  let f := E.inclusion.map U.1.obj.hom
+    exists_affine_point_refinement (chartGeometricPoint V) U.val.val
+  let f := E.inclusion.map U.obj.obj.hom
   have hE : E.Contains (Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ f)).trans_lt hV
   have hB : B.Contains (Spec R) :=
@@ -266,7 +266,7 @@ instance commonInclusion_initial
       E.obj (neighborhoodChartScheme V) hV), (show Etale (j ≫ f) from inferInstance)⟩
   have hqf : q ≫ (j ≫ f) = (chartGeometricPoint V).hom := by
     rw [← Category.assoc, hq]
-    exact U.2.2
+    exact U.val.property
   exact ⟨⟨Functor.elementsMk _ T ⟨q, hqf⟩, hB⟩, ⟨Functor.Elements.homMk (ObjectProperty.homMk
     (Over.homMk (ObjectProperty.homMk j) rfl)) (Subtype.ext hq)⟩⟩
 
@@ -458,10 +458,10 @@ lemma boundedNeighborhood_eq
     (E : BigEtaleSite.{u}) (A : Scheme.{u}) (hA : E.Contains A)
     (s : _root_.AlgebraicGeometry.GeometricPoint A)
     (U T : (geometricPointFiber E A hA s).Elements)
-    (hs : (_root_.AlgebraicGeometry.SmallEtale.toScheme E A hA).obj U.1 =
-      (_root_.AlgebraicGeometry.SmallEtale.toScheme E A hA).obj T.1)
-    (hf : HEq (E.inclusion.map U.1.obj.hom) (E.inclusion.map T.1.obj.hom))
-    (hp : HEq U.2.1 T.2.1) : U = T := by
+    (hs : (_root_.AlgebraicGeometry.SmallEtale.toScheme E A hA).obj U.obj =
+      (_root_.AlgebraicGeometry.SmallEtale.toScheme E A hA).obj T.obj)
+    (hf : HEq (E.inclusion.map U.obj.obj.hom) (E.inclusion.map T.obj.obj.hom))
+    (hp : HEq U.val.val T.val.val) : U = T := by
   rcases U with @⟨⟨⟨⟨W, hW⟩, ⟨⟨⟩⟩, f⟩, hf'⟩, ⟨p, hp'⟩⟩
   rcases T with @⟨⟨⟨⟨W', hW'⟩, ⟨⟨⟩⟩, f'⟩, hf''⟩, ⟨p', hp''⟩⟩
   dsimp at hs
@@ -517,14 +517,15 @@ lemma etaleLocalRingEquivOnCommonNeighborhoods_germ
     (W : SmallEtaleNeighborhood x) (f : W ⟶ V)
     (U : (schemeNeighborhoods V E hV)ᵒᵖ) (a : Γ(neighborhoodChartScheme W, ⊤))
     (hs : neighborhoodChartScheme W =
-      (_root_.AlgebraicGeometry.SmallEtale.toScheme E (neighborhoodChartScheme V) hV).obj U.unop.1)
-    (hp : HEq (chartGeometricPoint W).hom U.unop.2.1)
-    (hf : HEq (neighborhoodChartMap f) (E.inclusion.map U.unop.1.obj.hom)) :
+      (_root_.AlgebraicGeometry.SmallEtale.toScheme E (neighborhoodChartScheme V) hV).obj
+          U.unop.obj)
+    (hp : HEq (chartGeometricPoint W).hom U.unop.val.val)
+    (hf : HEq (neighborhoodChartMap f) (E.inclusion.map U.unop.obj.obj.hom)) :
     (etaleLocalRingEquivOnCommonNeighborhoods hF V E hV).val
       (etaleLocalRingGerm B S hS F x (Opposite.op W) a) =
       schemeGerm V E hV U (show Γ((_root_.AlgebraicGeometry.SmallEtale.toScheme E
-        (neighborhoodChartScheme V) hV).obj U.unop.1, ⊤) from hs ▸ a) := by
-  have hW : E.Contains (neighborhoodChartScheme W) := hs ▸ U.unop.1.obj.left.property
+        (neighborhoodChartScheme V) hV).obj U.unop.obj, ⊤) from hs ▸ a) := by
+  have hW : E.Contains (neighborhoodChartScheme W) := hs ▸ U.unop.obj.obj.left.property
   have hf' : Etale (neighborhoodChartMap f) := etale_neighborhoodChartMap f
   let T : schemeNeighborhoods V E hV :=
     Functor.elementsMk _ ⟨Over.mk (ObjectProperty.homMk (neighborhoodChartMap f) :
@@ -567,10 +568,10 @@ lemma etaleLocalRingEquivChart_nonempty
           (a : Γ(neighborhoodChartScheme W, ⊤))
           (hs : neighborhoodChartScheme W =
             (_root_.AlgebraicGeometry.SmallEtale.toScheme E
-              (neighborhoodChartScheme V) hV).obj U.unop.1)
-          (_hp : HEq (chartGeometricPoint W).hom U.unop.2.1)
+              (neighborhoodChartScheme V) hV).obj U.unop.obj)
+          (_hp : HEq (chartGeometricPoint W).hom U.unop.val.val)
           (_hf : HEq (neighborhoodChartMap f)
-            (E.inclusion.map U.unop.1.obj.hom)),
+            (E.inclusion.map U.unop.obj.obj.hom)),
         e (etaleLocalRingGerm B S hS F x (Opposite.op W) a) =
           (colimit.ι
             ((Functor.Elements.π
@@ -579,7 +580,7 @@ lemma etaleLocalRingEquivChart_nonempty
               (_root_.AlgebraicGeometry.SmallEtale.structureSheaf E
                 (neighborhoodChartScheme V) hV).obj)
             U).hom (show Γ((_root_.AlgebraicGeometry.SmallEtale.toScheme E
-              (neighborhoodChartScheme V) hV).obj U.unop.1, ⊤) from hs ▸ a)) } := by
+              (neighborhoodChartScheme V) hV).obj U.unop.obj, ⊤) from hs ▸ a)) } := by
   classical
   refine ⟨⟨(etaleLocalRingEquivOnCommonNeighborhoods hF V E hV).val, fun a ↦ ?_,
     etaleLocalRingEquivOnCommonNeighborhoods_germ hF V E hV⟩⟩
@@ -620,10 +621,10 @@ noncomputable def etaleLocalRingEquivChart
           (a : Γ(neighborhoodChartScheme W, ⊤))
           (hs : neighborhoodChartScheme W =
             (_root_.AlgebraicGeometry.SmallEtale.toScheme E
-              (neighborhoodChartScheme V) hV).obj U.unop.1)
-          (_hp : HEq (chartGeometricPoint W).hom U.unop.2.1)
+              (neighborhoodChartScheme V) hV).obj U.unop.obj)
+          (_hp : HEq (chartGeometricPoint W).hom U.unop.val.val)
           (_hf : HEq (neighborhoodChartMap f)
-            (E.inclusion.map U.unop.1.obj.hom)),
+            (E.inclusion.map U.unop.obj.obj.hom)),
         e (etaleLocalRingGerm B S hS F x (Opposite.op W) a) =
           (colimit.ι
             ((Functor.Elements.π
@@ -632,7 +633,7 @@ noncomputable def etaleLocalRingEquivChart
               (_root_.AlgebraicGeometry.SmallEtale.structureSheaf E
                 (neighborhoodChartScheme V) hV).obj)
             U).hom (show Γ((_root_.AlgebraicGeometry.SmallEtale.toScheme E
-              (neighborhoodChartScheme V) hV).obj U.unop.1, ⊤) from hs ▸ a)) } :=
+              (neighborhoodChartScheme V) hV).obj U.unop.obj, ⊤) from hs ▸ a)) } :=
   Classical.choice (etaleLocalRingEquivChart_nonempty hF V E hV)
 
 /-- The étale local ring of the algebraic space is the strict henselization

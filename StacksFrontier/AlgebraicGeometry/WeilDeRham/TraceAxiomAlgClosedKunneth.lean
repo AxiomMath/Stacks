@@ -147,14 +147,15 @@ theorem map_proj_kunnethEquiv_symm_eq_zero {N : ℤ} {z : 𝔇.H (prod X Y)}
           rename_i j
           have hmem : κ ((x : 𝔇.H X) ⊗ₜ (y : 𝔇.H Y)) ∈ 𝔇.grade (prod X Y) (i + j) := by
             change 𝔇.pull (fst X Y) (x : 𝔇.H X) * 𝔇.pull (snd X Y) (y : 𝔇.H Y) ∈ _
-            exact SetLike.GradedMul.mul_mem (𝔇.pull_grade _ i _ x.2) (𝔇.pull_grade _ j _ y.2)
+            exact SetLike.GradedMul.mul_mem (𝔇.pull_grade _ i _ x.property) (𝔇.pull_grade _ j _
+                y.property)
           by_cases hij : i + j = N
           · rw [← hij, gradedAlgebraProj_of_mem_same _ hmem, LinearEquiv.symm_apply_apply,
               TensorProduct.map_tmul]
             by_cases hmi : i = m
             · have hnj : j ≠ n := fun h => hmn (by rw [← hmi, ← h, hij])
-              rw [gradedAlgebraProj_of_mem_ne _ y.2 hnj, TensorProduct.tmul_zero]
-            · rw [gradedAlgebraProj_of_mem_ne _ x.2 hmi, TensorProduct.zero_tmul]
+              rw [gradedAlgebraProj_of_mem_ne _ y.property hnj, TensorProduct.tmul_zero]
+            · rw [gradedAlgebraProj_of_mem_ne _ x.property hmi, TensorProduct.zero_tmul]
           · rw [gradedAlgebraProj_of_mem_ne _ hmem hij, map_zero, map_zero]
   have h := key (κ.symm z)
   rwa [LinearEquiv.apply_symm_apply, gradedAlgebraProj_of_mem_same _ hz] at h

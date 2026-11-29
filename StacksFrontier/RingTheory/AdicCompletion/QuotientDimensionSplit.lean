@@ -100,8 +100,8 @@ private theorem specEquidimensional_of_ringEquiv {R S : Type*} [CommRing R] [Com
   have hmin : ∀ x : PrimeSpectrum S, x.asIdeal ∈ minimalPrimes S →
       ((PrimeSpectrum.comapEquiv e).symm x).asIdeal ∈ minimalPrimes R := by
     intro x hx
-    have := x.2
-    have := ((PrimeSpectrum.comapEquiv e).symm x).2
+    have := x.isPrime
+    have := ((PrimeSpectrum.comapEquiv e).symm x).isPrime
     refine Ideal.height_eq_zero_iff.mp ?_
     rw [PrimeSpectrum.height_eq_orderHeight, ← hht x, ← PrimeSpectrum.height_eq_orderHeight]
     exact Ideal.height_eq_zero_iff.mpr hx
@@ -205,8 +205,8 @@ theorem isLocalRing_adicCompletion_of_le_maximalIdeal {R : Type u} [CommRing R]
     IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
   have hcomplete : IsAdicComplete (J.map (algebraMap R Sc)) Sc :=
     AdicCompletion.isAdicComplete_self J hJfg
-  have hjac : J.map (algebraMap R Sc) ≤ Ideal.jacobson (⊥ : Ideal Sc) :=
-    IsAdicComplete.le_jacobson_bot _
+  have hjac : J.map (algebraMap R Sc) ≤ Ring.jacobson Sc :=
+    IsAdicComplete.le_jacobson _
   have hmax : ((maximalIdeal R).map (algebraMap R Sc)).IsMaximal :=
     AdicCompletion.isMaximal_map_of_le J (maximalIdeal R) hJ hJfg
   have hkerM : RingHom.ker f ≤ (maximalIdeal R).map (algebraMap R Sc) :=
@@ -220,9 +220,7 @@ theorem isLocalRing_adicCompletion_of_le_maximalIdeal {R : Type u} [CommRing R]
   intro K hK
   have hkerK : RingHom.ker f ≤ K := by
     rw [hker]
-    refine hjac.trans ?_
-    change sInf {L : Ideal Sc | (⊥ : Ideal Sc) ≤ L ∧ L.IsMaximal} ≤ K
-    exact sInf_le ⟨bot_le, hK⟩
+    exact hjac.trans (Ring.jacobson_le_of_isMaximal K)
   calc K = (K.map f).comap f := (hrecover K hkerK).symm
     _ = (maximalIdeal (R ⧸ J)).comap f := by
         rw [IsLocalRing.eq_maximalIdeal (Ideal.IsMaximal.map_of_surjective_of_ker_le hfsurj hkerK)]
@@ -303,7 +301,7 @@ theorem height_add_ringKrullDim_quotient_eq_ringKrullDim_quotient
       FlatLocalCatenary.map_maximalIdeal_quot]
   have : IsLocalHom (algebraMap (B ⧸ P)
       (AdicCompletion J B ⧸ P.map (algebraMap B (AdicCompletion J B)))) :=
-    ((IsLocalRing.local_hom_TFAE _).out 1 3).mpr (le_of_eq hmax)
+    ((IsLocalRing.local_hom_tfae _).out 1 3).mpr (le_of_eq hmax)
   have : IsDomain (B ⧸ P) := Ideal.Quotient.isDomain P
   -- the residue fields agree
   have hres : Function.Bijective (ResidueField.map (algebraMap (B ⧸ P)
@@ -367,7 +365,7 @@ private theorem bijective_residueFieldMap {R S : Type u} [CommRing R] [CommRing 
     (hg : ∀ r : R, g (algebraMap R (Localization.AtPrime q) r) =
       algebraMap S (Localization.AtPrime q') (f r)) :
     Function.Bijective (ResidueField.map g) := by
-  have hfq : ∀ b : q.primeCompl, (f b : S) ∈ q'.primeCompl := fun b hb => b.2 (hq ▸ hb)
+  have hfq : ∀ b : q.primeCompl, (f b : S) ∈ q'.primeCompl := fun b hb => b.property (hq ▸ hb)
   have hgmk : ∀ (a : R) (b : q.primeCompl),
       g (IsLocalization.mk' (Localization.AtPrime q) a b) =
         IsLocalization.mk' (Localization.AtPrime q') (f a) ⟨f b, hfq b⟩ := by
@@ -386,7 +384,7 @@ private theorem bijective_residueFieldMap {R S : Type u} [CommRing R] [CommRing 
   have hbq : b ∈ q.primeCompl := by
     intro hbq
     rw [hq] at hbq
-    exact s.2 (by simpa using add_mem hb (Ideal.mem_comap.mp hbq))
+    exact s.property (by simpa using add_mem hb (Ideal.mem_comap.mp hbq))
   refine ⟨residue _ (IsLocalization.mk' (Localization.AtPrime q) a ⟨b, hbq⟩), ?_⟩
   rw [ResidueField.map_residue, hgmk, ← ht, ← hxs]
   refine (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mpr ?_

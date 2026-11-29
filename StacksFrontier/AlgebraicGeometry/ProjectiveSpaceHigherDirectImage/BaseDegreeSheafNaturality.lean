@@ -128,7 +128,6 @@ namespace Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible] AlgebraicGeometry.projectiveSpaceAtUniverse
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 /-! ### Morphisms out of a free sheaf given by global sections of a direct image -/
 

@@ -94,7 +94,7 @@ theorem mem_ker_app_of_mem {Z X : Scheme.{u}} (i : Z ⟶ X)
       e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
     (a : I) : (i.app V).hom (a : Γ(X, V)) = 0 :=
   ((Stacks.DiagonalPresentation.presentation_ideal_eq i V hV I e he).symm.trans
-    (Stacks.Conormal.Tag01R3Generators.presentationIdeal_eq_ker_app i V hV)) ▸ a.2
+    (Stacks.Conormal.Tag01R3Generators.presentationIdeal_eq_ker_app i V hV)) ▸ a.property
 
 /-- **The image in the structure sheaf of a restricted ideal-sheaf section carried across
 `Stacks.Conormal.Restriction.restrictIdealSheafIso'`.** It is the image of the section, restricted

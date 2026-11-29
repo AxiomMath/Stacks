@@ -136,7 +136,7 @@ public theorem map_powQuotientπ_app_eq_zero_iff (N : GradedModuleCat.{u, u, u} 
     exact (chartSectionsOf L hL (powQuotient L s N k) ch.prod ch.deg_pos).injective
       ((Subtype.ext h).trans (map_zero _).symm)
   refine (hmap.trans (Stacks.DegreeOneUnitAway.map_mkQ_eq_zero_iff ch.cR_mem ch.bR_mem
-    ch.cR_mul_bR (sectionElt_mem L s) k (e x).2)).trans ?_
+    ch.cR_mul_bR (sectionElt_mem L s) k (e x).property)).trans ?_
   constructor
   · rintro ⟨z', hz', hzx⟩
     obtain ⟨y, hy⟩ := e.surjective ⟨z', hz'⟩
@@ -144,7 +144,7 @@ public theorem map_powQuotientπ_app_eq_zero_iff (N : GradedModuleCat.{u, u, u} 
     rw [hchart, hy]
     exact Subtype.ext hzx.symm
   · rintro ⟨y, rfl⟩
-    refine ⟨_, (e y).2, ?_⟩
+    refine ⟨_, (e y).property, ?_⟩
     rw [hchart]
     rfl
 
@@ -165,7 +165,7 @@ public theorem ker_eq_idealPowerMultiple (N : GradedModuleCat.{u, u, u} (grading
     rw [show (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
         (restrictedTilde L hL N)).obj (op ch.nv) =
         (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
-          (restrictedTilde L hL N)).toSubmodule.obj (op (ch.affineOpen hL).1) from rfl,
+          (restrictedTilde L hL N)).toSubmodule.obj (op (ch.affineOpen hL).val) from rfl,
       Stacks.Algebraization.idealPowerMultiple_toSubmodule_obj_affine,
       zeroScheme_ideal_consecutiveChart L hL s ch, Ideal.span_singleton_pow, map_pow]
   refine SetLike.ext fun (x : Γ(restrictedTilde L hL N, ch.nv)) => ?_

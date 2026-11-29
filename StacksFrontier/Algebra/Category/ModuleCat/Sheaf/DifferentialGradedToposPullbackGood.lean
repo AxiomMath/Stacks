@@ -48,8 +48,8 @@ universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace Stacks.Sheaves.RingedToposModules.RingedToposHom
 
-variable {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v₂, u₂, w}} {Z : AlgebraicGeometry.RingedTopos.{v₃, u₃, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}} {Z : AlgebraicGeometry.RingedSite.{u₃, v₃, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -156,13 +156,13 @@ open DifferentialGradedModule
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {Y : AlgebraicGeometry.RingedTopos.{v₂, u₂, w}}
+variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
   [HasSheafify Y.J (Type w)]
-  {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+  {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]

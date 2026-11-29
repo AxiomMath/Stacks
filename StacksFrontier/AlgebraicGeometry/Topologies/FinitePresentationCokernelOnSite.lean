@@ -138,9 +138,9 @@ theorem isFinitePresentationOnSite_cokernel_of_isColimit {X₁ X₂ X₃ : Sheaf
     X₃.IsFinitePresentationOnSite := by
   constructor
   intro U
-  refine ⟨{ V : Over U // HasSectionsPresentation J X₃ V.left }, fun i => i.1.left,
-    fun i => i.1.hom, ?_,
-    fun i => hasFiniteGlobalPresentation_over_of_hasSectionsPresentation i.2⟩
+  refine ⟨{ V : Over U // HasSectionsPresentation J X₃ V.left }, fun i => i.val.left,
+    fun i => i.val.hom, ?_,
+    fun i => hasFiniteGlobalPresentation_over_of_hasSectionsPresentation i.property⟩
   obtain ⟨I₁, V₁, f₁, hc₁, hpr₁⟩ := h₁.locally_hasFiniteGlobalPresentation U
   obtain ⟨I₂, V₂, f₂, hc₂, hpr₂⟩ := h₂.locally_hasFiniteGlobalPresentation U
   refine J.transitive (J.intersection_covering hc₁ hc₂) _ fun Y g hg => ?_

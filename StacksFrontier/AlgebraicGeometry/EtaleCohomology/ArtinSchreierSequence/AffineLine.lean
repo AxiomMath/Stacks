@@ -48,6 +48,10 @@ proved through Lemma 0A5B). This is [Stacks, Tag 0A47].
 * [Stacks Project, Tag 0A47](https://stacks.math.columbia.edu/tag/0A47)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Polynomial

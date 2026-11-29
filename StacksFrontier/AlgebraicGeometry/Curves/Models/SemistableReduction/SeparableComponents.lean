@@ -335,7 +335,7 @@ private theorem isSeparable_globalSections_specialFiberComponent_of_genus_ne_zer
     letI : Algebra S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) :=
       ((Scheme.ΓSpecIso (.of S.k)).inv ≫ (S.specialFiberComponentToSpec Z).appTop).hom.toAlgebra
     Algebra.IsSeparable S.k Γ((S.specialFiberComponentIdeal Z).subscheme, ⊤) := by
-  by_cases hxZ : x ∈ Z.1
+  by_cases hxZ : x ∈ Z.val
   · exact S.isSeparable_globalSections_specialFiberComponent_of_weight_eq_one Z
       (S.specialFiberComponentWeight_eq_one_of_isRationalPoint Z x hx hxZ)
   · exact ((S.smooth_of_topologicalGenus_add_geometricGenus_eq_finrank_reduction x hx hsm n e
@@ -478,7 +478,7 @@ theorem smooth_specialFiberComponentToSpec_of_eq
     Smooth (S.specialFiberComponentToSpec Z) := by
   have h0CEE :=
     S.smooth_of_topologicalGenus_add_geometricGenus_eq_finrank_reduction x hx hsm n e heq
-  by_cases hxZ : x ∈ Z.1
+  by_cases hxZ : x ∈ Z.val
   · exact (h0CEE.2.1 Z hxZ).1
   have hsep := S.isSeparable_globalSections_specialFiberComponent_of_eq x hx hsm n e heq hmult
     hmin Z

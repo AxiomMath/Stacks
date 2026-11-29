@@ -67,7 +67,7 @@ theorem isPushout_toScheme_of_isFlat (hatlas : HasThickeningAffineAtlases B S hS
   obtain ⟨Epo, aY, bY, qm, hpush, hqm, hqmS, hqmE, haX', hbYc⟩ :=
     exists_pushout_chart_of_thickeningAffineAtlas B S hS A hi
   let eE := hpush.isoIsPushout _ _ hE
-  let eP : Epo.1 ≅ E.1 :=
+  let eP : Epo.obj ≅ E.obj :=
     { hom := eE.hom.hom
       inv := eE.inv.hom
       hom_inv_id := congrArg (fun φ => φ.hom) eE.hom_inv_id

@@ -183,11 +183,11 @@ theorem exists_closedPoint_finite_separable_residueField
   have hfin : Module.Finite k (X.residueField w) := by
     have hclosedFiber : IsClosed ({f.asFiber w} : Set (f.fiber (f w))) := by
       let H := f.fiberHomeo (f w)
-      convert hclosed.preimage (continuous_subtype_val.comp H.continuous) using 1
+      convert hclosed.preimage (continuous_subtypeVal.comp H.continuous) using 1
       ext z
-      change z = f.asFiber w ↔ (H z).1 = w
+      change z = f.asFiber w ↔ (H z).val = w
       conv_rhs => rhs; rw [← Scheme.Hom.fiberι_asFiber f w]
-      change z = f.asFiber w ↔ (H z).1 = (H (f.asFiber w)).1
+      change z = f.asFiber w ↔ (H z).val = (H (f.asFiber w)).val
       simpa only [Subtype.ext_iff] using
         (H.injective.eq_iff (a := z) (b := f.asFiber w)).symm
     have hfinite := (isClosed_asFiber_iff_finite_residueField f w).mp hclosedFiber

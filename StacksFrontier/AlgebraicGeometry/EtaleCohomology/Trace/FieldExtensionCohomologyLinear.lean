@@ -48,19 +48,19 @@ variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X X' : B.Scheme} [IsNoetherian X.1] [IsNoetherian X'.1]
+  {X X' : B.Scheme} [IsNoetherian X.obj] [IsNoetherian X'.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O]
   (F : LAdicSheaf.CoefficientSheaf B X ℓ O) (F' : LAdicSheaf.CoefficientSheaf B X' ℓ O)
   {k k' : Type u} [Field k] [Fintype k] [Field k'] [Fintype k']
-  (f : X.1 ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (f' : X'.1 ⟶ Spec (.of k')) [LocallyOfFiniteType f'] [QuasiCompact f'] [IsSeparated f']
+  (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
+  (f' : X'.obj ⟶ Spec (.of k')) [LocallyOfFiniteType f'] [QuasiCompact f'] [IsSeparated f']
   (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
   (kbar kbar' : Type u) [Field kbar] [Algebra k kbar] [Field kbar'] [Algebra k' kbar'] (i i' : ℤ)
   (E : Type) [CommRing E] [Algebra ℚ_[ℓ] E] [Algebra O E]
@@ -132,18 +132,18 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
   (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar] [IsScalarTower k k' kbar]
-  [IsNoetherian X.1] [IsNoetherian (fieldExtensionScheme B X f k').1]
+  [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O) (i : ℤ)
   (E : Type) [CommRing E] [Algebra ℚ_[ℓ] E] [Algebra O E]
   [IsLocalization (Submonoid.powers (ℓ : O)) E]
@@ -239,7 +239,7 @@ public theorem LAdicSheaf.CoefficientSheaf.rationalFieldExtensionCohomologyLinea
   have hπ : ∀ w, ((F.rationalGeometricCompactlySupportedFrobenius f j kbar i E p q hcard) ^ (m + 1))
       w = (πX.hom ^ (m + 1)) w := by
     intro w
-    rw [Module.End.pow_apply, Module.End.pow_apply]
+    rw [pow_apply_eq_iterate, pow_apply_eq_iterate]
     rfl
   have hP : ∀ w, ((ModuleCat.extendScalars.{0, 0, u + 1} (algebraMap ℤ_[ℓ] ℚ_[ℓ])).map
       ((End.of (LAdicSheaf.geometricCompactlySupportedFrobenius B X ℓ f j kbar p q hcard

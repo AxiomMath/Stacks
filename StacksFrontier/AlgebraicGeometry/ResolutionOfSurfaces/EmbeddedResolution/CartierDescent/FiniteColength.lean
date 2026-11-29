@@ -215,7 +215,7 @@ theorem bijective_pi_localizedModule_quotient
         (LocalizedModule (p : PrimeSpectrum B).asIdeal.primeCompl (B ⧸ K))) := by
       intro p hp
       have hpmax : ((p : PrimeSpectrum B).asIdeal).IsMaximal :=
-        isMaximal_of_le K ((hT _).mp p.2)
+        isMaximal_of_le K ((hT _).mp p.property)
       refine Stacks.Length.subsingleton_localizedModule_localizedModule (B ⧸ K)
         (v := ⟨(p : PrimeSpectrum B).asIdeal, hpmax⟩) (w := ⟨P, hP⟩) ?_
       intro hvw

@@ -221,7 +221,7 @@ variable {r : ℕ} {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasFi
 /-- **The degree-zero term of the extended alternating Čech complex is the factor at the empty
 subset**, there being no other subset of cardinality zero. -/
 def complexXZeroIso (F : Finset (Fin r) ⥤ 𝒜) : (complex F).X 0 ≅ F.obj ∅ :=
-  productUniqueIso (fun S : Idx r 0 => F.obj S.1)
+  productUniqueIso (fun S : Idx r 0 => F.obj S.val)
 
 end CategoryTheory.AlternatingCech
 

@@ -180,11 +180,12 @@ to, the invertible quotient `σ^*` of the base-changed tautological datum is `h^
 pulled-back tautological quotient. -/
 theorem pullbackQuotient_overMorphismEquivSection_isEquivalent (D : TautologicalDatum X F)
     (h : T ⟶ projectiveBundle X F) (hh : h ≫ projectiveBundleToBase X F = f) :
-    ((D.baseChange f F F' hF).pullbackQuotient (overMorphismEquivSection F' hF ⟨h, hh⟩).1
-      (overMorphismEquivSection F' hF ⟨h, hh⟩).2).IsEquivalent (D.overQuotient F' hF h hh) := by
-  set σ := (overMorphismEquivSection F' hF ⟨h, hh⟩).1 with hσdef
+    ((D.baseChange f F F' hF).pullbackQuotient (overMorphismEquivSection F' hF ⟨h, hh⟩).val
+      (overMorphismEquivSection F' hF ⟨h, hh⟩).property).IsEquivalent (D.overQuotient F' hF h
+          hh) := by
+  set σ := (overMorphismEquivSection F' hF ⟨h, hh⟩).val with hσdef
   have hσ : σ ≫ projectiveBundleToBase T F' = 𝟙 T :=
-    (overMorphismEquivSection F' hF ⟨h, hh⟩).2
+    (overMorphismEquivSection F' hF ⟨h, hh⟩).property
   have hσb : σ ≫ projectiveBundleBaseChange f F F' hF = h :=
     (isPullback_projectiveBundleBaseChange f F F' hF).lift_fst _ _ _
   refine ⟨(Scheme.Modules.pullbackComp σ (projectiveBundleBaseChange f F F' hF)).app D.twist ≪≫
@@ -233,12 +234,12 @@ theorem eq_of_overQuotient_isEquivalent (D : TautologicalDatum X F) [D.IsUnivers
 /-- **The morphism over the base classified by a quotient pulls back that quotient.** -/
 theorem overQuotient_classifyingMorphismOver_isEquivalent (D : TautologicalDatum X F)
     [D.IsUniversalOver] (Q : Stacks.Divisors.InvertibleQuotient T F') :
-    (D.overQuotient F' hF (D.classifyingMorphismOver F' hF Q).1
-      (D.classifyingMorphismOver F' hF Q).2).IsEquivalent Q := by
+    (D.overQuotient F' hF (D.classifyingMorphismOver F' hF Q).val
+      (D.classifyingMorphismOver F' hF Q).property).IsEquivalent Q := by
   have h := D.overMorphismEquivInvertibleQuotients_classifyingMorphismOver F' hF Q
-  rw [show D.classifyingMorphismOver F' hF Q = ⟨(D.classifyingMorphismOver F' hF Q).1,
-    (D.classifyingMorphismOver F' hF Q).2⟩ from rfl, overMorphismEquivInvertibleQuotients_apply]
-    at h
+  rw [show D.classifyingMorphismOver F' hF Q = ⟨(D.classifyingMorphismOver F' hF Q).val,
+    (D.classifyingMorphismOver F' hF Q).property⟩ from rfl,
+    overMorphismEquivInvertibleQuotients_apply] at h
   exact Quotient.exact h
 
 end TautologicalDatum

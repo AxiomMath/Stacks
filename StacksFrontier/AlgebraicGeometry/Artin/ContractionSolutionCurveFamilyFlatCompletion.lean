@@ -118,41 +118,43 @@ point-set image in `T` and the morphisms `Y ⟶ P` with point-set image `{p}`. -
 def completionEquiv (Y : BigFppfOver B S hS) :
     {x : X.obj (op Y) // Space.HasImageIn B S hS X s.T Y x} ≃
       {g : Y ⟶ P // Space.HasImageIn B S hS (yoneda.obj P) {p} Y g} where
-  toFun x := ⟨((s.completionSubfunctorIso eW).hom.app (op Y) ⟨ULift.up x.1, x.2⟩).1.down,
-    ((s.completionSubfunctorIso eW).hom.app (op Y) ⟨ULift.up x.1, x.2⟩).2⟩
-  invFun g := ⟨((s.completionSubfunctorIso eW).inv.app (op Y) ⟨ULift.up g.1, g.2⟩).1.down,
-    ((s.completionSubfunctorIso eW).inv.app (op Y) ⟨ULift.up g.1, g.2⟩).2⟩
+  toFun x := ⟨((s.completionSubfunctorIso eW).hom.app (op Y) ⟨ULift.up x.val, x.property⟩).val.down,
+    ((s.completionSubfunctorIso eW).hom.app (op Y) ⟨ULift.up x.val, x.property⟩).property⟩
+  invFun g := ⟨((s.completionSubfunctorIso eW).inv.app (op Y)
+      ⟨ULift.up g.val, g.property⟩).val.down,
+    ((s.completionSubfunctorIso eW).inv.app (op Y) ⟨ULift.up g.val, g.property⟩).property⟩
   left_inv x := by
     have h := (s.completionSubfunctorIso eW).hom_inv_id_app_apply (op Y)
-      (⟨ULift.up x.1, x.2⟩ : (Space.completionSubfunctor B S hS X s.T).toFunctor.obj (op Y))
-    exact Subtype.ext (congrArg (fun z => z.1.down) h)
+      (⟨ULift.up x.val,
+          x.property⟩ : (Space.completionSubfunctor B S hS X s.T).toFunctor.obj (op Y))
+    exact Subtype.ext (congrArg (fun z => z.val.down) h)
   right_inv g := by
     have h := (s.completionSubfunctorIso eW).inv_hom_id_app_apply (op Y)
-      (⟨ULift.up g.1, g.2⟩ :
+      (⟨ULift.up g.val, g.property⟩ :
         (Space.completionSubfunctor B S hS (yoneda.obj P) {p}).toFunctor.obj (op Y))
-    exact Subtype.ext (congrArg (fun z => z.1.down) h)
+    exact Subtype.ext (congrArg (fun z => z.val.down) h)
 
 /-- Naturality of `completionEquiv`: restricting a section along `h : Y' ⟶ Y` precomposes the
 corresponding morphism to `P` with `h`. -/
 theorem completionEquiv_map {Y Y' : BigFppfOver B S hS} (h : Y' ⟶ Y)
     (x : {x : X.obj (op Y) // Space.HasImageIn B S hS X s.T Y x})
-    (hx : Space.HasImageIn B S hS X s.T Y' (X.map h.op x.1)) :
-    (s.completionEquiv eW Y' ⟨X.map h.op x.1, hx⟩).1 = h ≫ (s.completionEquiv eW Y x).1 := by
+    (hx : Space.HasImageIn B S hS X s.T Y' (X.map h.op x.val)) :
+    (s.completionEquiv eW Y' ⟨X.map h.op x.val, hx⟩).val = h ≫ (s.completionEquiv eW Y x).val := by
   have hn := NatTrans.naturality_apply (s.completionSubfunctorIso eW).hom h.op
-    (⟨ULift.up x.1, x.2⟩ : (Space.completionSubfunctor B S hS X s.T).toFunctor.obj (op Y))
-  exact congrArg (fun z => z.1.down) hn
+    (⟨ULift.up x.val, x.property⟩ : (Space.completionSubfunctor B S hS X s.T).toFunctor.obj (op Y))
+  exact congrArg (fun z => z.val.down) hn
 
 /-- Naturality of the inverse of `completionEquiv`: precomposing a morphism to `P` with
 `h : Y' ⟶ Y` restricts the corresponding section along `h`. -/
 theorem completionEquiv_symm_map {Y Y' : BigFppfOver B S hS} (h : Y' ⟶ Y)
     (g : {g : Y ⟶ P // Space.HasImageIn B S hS (yoneda.obj P) {p} Y g})
-    (hg : Space.HasImageIn B S hS (yoneda.obj P) {p} Y' (h ≫ g.1)) :
-    ((s.completionEquiv eW Y').symm ⟨h ≫ g.1, hg⟩).1 =
-      X.map h.op ((s.completionEquiv eW Y).symm g).1 := by
+    (hg : Space.HasImageIn B S hS (yoneda.obj P) {p} Y' (h ≫ g.val)) :
+    ((s.completionEquiv eW Y').symm ⟨h ≫ g.val, hg⟩).val =
+      X.map h.op ((s.completionEquiv eW Y).symm g).val := by
   have hn := NatTrans.naturality_apply (s.completionSubfunctorIso eW).inv h.op
-    (⟨ULift.up g.1, g.2⟩ :
+    (⟨ULift.up g.val, g.property⟩ :
       (Space.completionSubfunctor B S hS (yoneda.obj P) {p}).toFunctor.obj (op Y))
-  exact congrArg (fun z => z.1.down) hn
+  exact congrArg (fun z => z.val.down) hn
 
 end Artin.ContractionSituation.Solution
 

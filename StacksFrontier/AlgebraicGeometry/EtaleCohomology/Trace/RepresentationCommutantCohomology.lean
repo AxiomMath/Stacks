@@ -82,7 +82,7 @@ public theorem extendScalarsEndRingHom_smul_one (H : ModuleCat.{u + 1} ℤ_[ℓ]
   induction v using TensorProduct.inductionOn with
   | tmul s m =>
     change s ⊗ₜ[ℤ_[ℓ]] ((c • 1 : Module.End ℤ_[ℓ] H) m) = _
-    rw [LinearMap.smul_apply, Module.End.one_apply, TensorProduct.tmul_smul]
+    rw [LinearMap.smul_apply, one_apply_eq_self, TensorProduct.tmul_smul]
     rfl
   | add v w hv hw =>
     exact (map_add _ v w).trans ((congrArg₂ (· + ·) hv hw).trans (map_add _ v w).symm)
@@ -175,7 +175,7 @@ public theorem exists_pow_mul_mem_conjIntegralSubring (e : E) :
 
 /-- **The integral matrix `P⁻¹ α(e) P`** of an integral element `e`, as a ring homomorphism. -/
 public def conjIntegralLift : conjIntegralSubring P α →+* Matrix (Fin r) (Fin r) ℤ_[ℓ] where
-  toFun e := IsIntegralMatrix.lift ((mem_conjIntegralSubring P α).1 e.2)
+  toFun e := IsIntegralMatrix.lift ((mem_conjIntegralSubring P α).1 e.property)
   map_one' := by
     apply mapMatrix_padicInt_injective
     rw [IsIntegralMatrix.mapMatrix_lift, map_one, OneMemClass.coe_one, map_one, Matrix.mul_one,
@@ -227,25 +227,25 @@ end Subring
 
 section Conj
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
-  {r : ℕ} (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+  {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
   {E : Type} [CommRing E] [Algebra ℚ_[ℓ] E] (α : E →ₐ[ℚ_[ℓ]] Matrix (Fin r) (Fin r) ℚ_[ℓ])
   (hα : ∀ e g, α e * (ρ g).val = (ρ g).val * α e)
 
 /-- The matrix `P` with `P⁻¹ ρ P` the integral model of `ρ` used to build `ℱ_ρ`. -/
 public def representationSheafConj : GL (Fin r) ℚ_[ℓ] :=
-  haveI := compactSpace_etaleFundamentalGroup X.1 x
+  haveI := compactSpace_etaleFundamentalGroup X.obj x
   (exists_conj_integral ρ hρ).choose
 
 include hα in
 /-- The integral intertwiners commute with the integral model. -/
 public theorem conjIntegralLift_mul_integralModel
     (s : conjIntegralSubring (representationSheafConj B X x ρ hρ) α)
-    (g : EtaleFundamentalGroup X.1 x) :
-    haveI := compactSpace_etaleFundamentalGroup X.1 x
+    (g : EtaleFundamentalGroup X.obj x) :
+    haveI := compactSpace_etaleFundamentalGroup X.obj x
     conjIntegralLift _ α s * (integralModel ρ hρ g).val =
       (integralModel ρ hρ g).val * conjIntegralLift _ α s := by
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   apply mapMatrix_padicInt_injective
   have h : (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix (integralModel ρ hρ g).val =
       ((representationSheafConj B X x ρ hρ)⁻¹ : GL (Fin r) ℚ_[ℓ]).val * (ρ g).val *
@@ -267,16 +267,16 @@ variable {B : BigEtaleSite.{u}} {X : B.Scheme}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
+  [IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O)
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
 
@@ -364,14 +364,14 @@ omit [Algebra ℚ_[ℓ] E] [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] 
 public theorem rationalRingHom_mem (e : E) :
     F.rationalRingHom f j kbar i E e ∈ F.rationalAlgebra f j kbar i :=
   (IsLocalization.lift (M := Submonoid.powers (ℓ : O))
-    (F.isUnit_rationalIntegralRingHom' f j kbar i) e).2
+    (F.isUnit_rationalIntegralRingHom' f j kbar i) e).property
 
 omit [Algebra ℚ_[ℓ] E] [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- The action of `E` extends that of `O`. -/
 public theorem rationalRingHom_algebraMap_apply (o : O) :
     F.rationalRingHom f j kbar i E (algebraMap O E o) = F.rationalIntegralRingHom f j kbar i o := by
   change (IsLocalization.lift (M := Submonoid.powers (ℓ : O))
-    (F.isUnit_rationalIntegralRingHom' f j kbar i) (algebraMap O E o)).1 = _
+    (F.isUnit_rationalIntegralRingHom' f j kbar i) (algebraMap O E o)).val = _
   rw [IsLocalization.lift_eq]
   rfl
 
@@ -420,7 +420,7 @@ public theorem rationalCohomologyModule_isScalarTower
   refine ⟨fun c e v => ?_⟩
   change F.rationalRingHom f j kbar i E (c • e) v = c • F.rationalRingHom f j kbar i E e v
   rw [Algebra.smul_def, map_mul, F.rationalRingHom_algebraMap f j kbar i E hOE,
-    Module.End.mul_apply, Module.algebraMap_end_apply]
+    mul_apply_eq_comp, Module.algebraMap_end_apply]
 
 /-- **`π_X^*` on `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` is `E`-linear.** -/
 public def rationalGeometricCompactlySupportedFrobenius (p q : ℕ) [Fact p.Prime] [CharP k p]
@@ -456,19 +456,19 @@ end LAdicSheaf.CoefficientSheaf
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
-  {r : ℕ} (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+  [IsNoetherian X.obj]
+  {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
   {E : Type} [CommRing E] [Algebra ℚ_[ℓ] E] (α : E →ₐ[ℚ_[ℓ]] Matrix (Fin r) (Fin r) ℚ_[ℓ])
   (hα : ∀ e g, α e * (ρ g).val = (ρ g).val * α e)
 
@@ -477,7 +477,7 @@ integral intertwiners `P⁻¹ α(e) P`. -/
 public def representationSheafCommutantCoefficientSheaf :
     LAdicSheaf.CoefficientSheaf B X ℓ
       (conjIntegralSubring (representationSheafConj B X x ρ hρ) α) :=
-  haveI := compactSpace_etaleFundamentalGroup X.1 x
+  haveI := compactSpace_etaleFundamentalGroup X.obj x
   representationCoefficientSheaf B X x (integralModel ρ hρ) (continuous_integralModel ρ hρ)
     (conjIntegralLift _ α) (conjIntegralLift_mul_integralModel B X x ρ hρ α hα)
 

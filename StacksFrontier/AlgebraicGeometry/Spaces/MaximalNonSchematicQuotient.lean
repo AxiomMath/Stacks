@@ -819,19 +819,19 @@ theorem exists_maximal_not_isRepresentable_quotientSpace
   have _ : Nonempty ↥c := ⟨⟨J₀, hJ₀⟩⟩
   have _ : IsDirected ↥c (· ≤ ·) := by
     refine ⟨fun i j => ?_⟩
-    rcases eq_or_ne i.1 j.1 with h | h
+    rcases eq_or_ne i.val j.val with h | h
     · exact ⟨j, h.le, le_rfl⟩
-    · rcases hchain i.2 j.2 h with h' | h'
+    · rcases hchain i.property j.property h with h' | h'
       · exact ⟨j, h', le_rfl⟩
       · exact ⟨i, le_rfl, h'⟩
   exact not_isRepresentable_quotientSpace_sSup_of_subfamily A B hA φ hX hXqc hXqs hc
-    (fun i : ↥c => i.1) (fun _ _ h => h) ⟨J₀, hJ₀⟩ (fun i => i.2) (sSup_eq_iSup' c).symm
+    (fun i : ↥c => i.val) (fun _ _ h => h) ⟨J₀, hJ₀⟩ (fun i => i.property) (sSup_eq_iSup' c).symm
     (DescentSituation.exists_isRepresentable_system_obj_of_isSiteSmall
-      (quotientDescentSituation A B hA φ (fun i : ↥c => i.1) (fun _ _ h => h)
+      (quotientDescentSituation A B hA φ (fun i : ↥c => i.val) (fun _ _ h => h)
         hX hXqc hXqs ⟨J₀, hJ₀⟩)
       (.of_mono fun {_ _} f => mono_of_isClosedImmersion B (Spec (.of A)) hA _
         (isClosedImmersion_quotientSpaceDiagram_map A B hA
-          (fun i : ↥c => i.1) (fun _ _ h => h) φ f)))
+          (fun i : ↥c => i.val) (fun _ _ h => h) φ f)))
 
 /-- The base change `X_{A/I}`, which is a fibre product over the terminal object `Spec A`, is
 the product of `X` with `Spec (A/I)`. -/

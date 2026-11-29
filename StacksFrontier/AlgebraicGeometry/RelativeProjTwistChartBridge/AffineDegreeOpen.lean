@@ -139,7 +139,7 @@ theorem mem_degreeOpen_toProj_topChart
     (toProj (A.grading (⊤ : S.Opens)) φ ≫ topChart A hS).base t ∈
       (relativeProj A).degreeOpen d := by
   refine (relativeProj A).chart_image_degreeOpen_le (⊤ : S.Opens) hS d ?_
-  exact ⟨(φ.base t).1, (φ.base t).2, rfl⟩
+  exact ⟨(φ.base t).val, (φ.base t).property, rfl⟩
 
 /-! ### The degree-one datum, absolute to relative -/
 

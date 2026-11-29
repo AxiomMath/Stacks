@@ -275,13 +275,13 @@ theorem localizedPowerSum_cap_fundamentalChowClass (hr : 0 < r)
     map_zsmul]
   have hsum : ∀ j ∈ (Finset.range q).attach, φ (((-1 : ℤ) ^ (j : ℕ)) •
       bivariantClassDegreeCongr S.base _ (S.i ≫ S.a) S.a S.i rfl
-        (newton_degree_eq (Finset.mem_range.mp j.2))
+        (newton_degree_eq (Finset.mem_range.mp j.property))
         (supportedMul S.base (S.i ≫ S.a) S.a S.i rfl
           (localizedChernClassOfIsZero h
             (Nat.succ_pos (j : ℕ)))
           (S.localizedPowerSum h (q - j)))) = 0 := by
     intro j _
-    have hj := Finset.mem_range.mp j.2
+    have hj := Finset.mem_range.mp j.property
     rw [map_zsmul]
     refine (smul_eq_zero_of_right _ ?_)
     refine chowGroup_eq_zero_of_heq_zero S.base
@@ -368,13 +368,14 @@ Since the irreducible components of `X` all have `δ`-dimension `n`, `[X]_m = 0`
 theorem hasFundamentalDegreePart_of_isRegularImmersionChernFormula (hr : 0 < r)
     (hF : S.IsRegularImmersionChernFormula h hreg hr) (n : ℤ)
     (hpure : ∀ W : irreducibleComponents S.X, deltaDimension S.base S.a
-      ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents (W : Set S.X) W.2⟩ = n)
+      ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set S.X) W.property⟩ = n)
     (N : ℕ) (hN : r ≤ N) (k : ℤ) (hk : k + r = n) :
     S.HasFundamentalDegreePart h N k := by
   have hX : schemeDeltaDimension S.base S.a ≤ (n : EInt) :=
     iSup_le fun W => (congrArg (fun m : ℤ => (m : EInt)) (hpure W)).le
   have hpure' : ∀ W : irreducibleComponents S.X, deltaDimension S.base (𝟙 S.X ≫ S.a)
-      ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents (W : Set S.X) W.2⟩ = n := fun W => by
+      ⟨W, W.property.1,
+          isClosed_of_mem_irreducibleComponents (W : Set S.X) W.property⟩ = n := fun W => by
     simpa using hpure W
   unfold HasFundamentalDegreePart capFundamentalClassDegreePart
   rw [Finset.sum_eq_single r]

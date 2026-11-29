@@ -199,7 +199,7 @@ theorem fiberRank_lt_of_isFiniteLocallyFreeOfRankLT (M : Z.Modules) {p : ℕ}
 private theorem isFiniteLocallyFree_of_isZero {M : Z.Modules} (h : IsZero M) :
     SheafOfModules.IsFiniteLocallyFree (R := StrictlyPerfect.structureSheafOfRings
         Z.toRingedSpace) M :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree (r := 0)
+  SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} (r := 0)
     (hM := isFiniteLocallyFreeOfRank_zero_of_isZero h) _
 
 /-- The complex `M[0]` of a finite locally free module is a locally bounded complex of finite

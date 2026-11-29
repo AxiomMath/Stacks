@@ -125,7 +125,7 @@ private lemma prime_spectrum_point_over_closed_point
   apply PrimeSpectrum.ext
   change Ideal.comap (algebraMap R S) z.asIdeal = IsLocalRing.maximalIdeal R
   exact ((IsLocalRing.maximalIdeal.isMaximal R).eq_of_le
-    (Ideal.comap_ne_top _ z.2.ne_top) (Ideal.map_le_iff_le_comap.mp hm)).symm
+    (Ideal.comap_ne_top _ z.isPrime.ne_top) (Ideal.map_le_iff_le_comap.mp hm)).symm
 
 private lemma associatedPoint_affine_sections_prime
     {Y : Scheme.{u}} [IsLocallyNoetherian Y] (M : Y.Modules) [M.IsQuasicoherent]

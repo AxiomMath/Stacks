@@ -492,7 +492,7 @@ private lemma compact_of_preservesCoyoneda
       exact (ConcreteCategory.congr_hom (hf i) y).trans
         (DirectSum.toAddMonoid_of (fun j => (s.inj j).hom) i y).symm)
   have := h I
-  let hc' := (isColimitMapCoconeCofanMkEquiv H E (Sigma.ι E)).1
+  let hc' := (isColimitMapCoconeCofanMkEquiv H E (Sigma.ι E)).toFun
     (isColimitOfPreserves H (coproductIsCoproduct E))
   exact (ConcreteCategory.isIso_iff_bijective (hc.coconePointUniqueUpToIso hc').hom).1
     inferInstance

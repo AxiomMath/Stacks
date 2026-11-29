@@ -179,8 +179,8 @@ private lemma exists_isOpen_isFinite_restrict_of_isGreatest
     (n : ℕ) (xs : Fin n → f.fiber y) (hxs : Function.Surjective xs)
     (U : EtaleNeighborhood Y y)
     (m : Fin n → ℕ) (D : Option (Σ i, Fin (m i)) → (pullback f U.toBase).Opens)
-    (hdisj : Set.PairwiseDisjoint Set.univ (fun k ↦ (D k).1))
-    (hcover : (⋃ k, (D k).1) = Set.univ)
+    (hdisj : Set.PairwiseDisjoint Set.univ (fun k ↦ (D k).carrier))
+    (hcover : (⋃ k, (D k).carrier) = Set.univ)
     (hpieces : ∀ i j, IsFinite ((D (some ⟨i, j⟩)).ι ≫ pullback.snd f U.toBase))
     (hnone : ∀ z : D none,
       ((D none).ι ≫ pullback.snd f U.toBase) z = U.point →
@@ -209,7 +209,7 @@ private lemma exists_isOpen_isFinite_restrict_of_isGreatest
     fun i j hij ↦ hdisj (Set.mem_univ i) (Set.mem_univ j) hij
   have hcover' : ∀ p : P, ∃ k, p ∈ D k := by
     intro p
-    have hp : p ∈ ⋃ k : Option A, (D k).1 := by rw [hcover]; trivial
+    have hp : p ∈ ⋃ k : Option A, (D k).carrier := by rw [hcover]; trivial
     exact Set.mem_iUnion.mp hp
   have hsum : ∀ u, separableDegreeWeightedFiberSum π wP u = ∑ k : Option A, part k u := by
     intro u
@@ -272,7 +272,7 @@ private lemma exists_isOpen_isFinite_restrict_of_isGreatest
     intro x hx
     let p : P := (π ⁻¹ᵁ T).ι x
     let u : U.scheme := π p
-    have hu : u ∈ T := x.2
+    have hu : u ∈ T := x.property
     have htotal : separableDegreeWeightedFiberSum π wP u = d := by
       rw [← hbasechange u]
       exact hu.1
@@ -324,11 +324,11 @@ theorem exists_isFinite_restrict_separableDegreeWeightedFiberSum_maxLocus
   refine ⟨U, rfl, ?_⟩
   have hlocal (y : U) : ∃ (B : Scheme.{u}) (j : B ⟶ U),
       Etale j ∧ (∃ b, j b = y) ∧ IsFinite (pullback.snd (f ∣_ U) j) := by
-    obtain ⟨n, xs, hxs, hxi⟩ := exists_fin_bijective_isolated_fiber f hfinite y.1
+    obtain ⟨n, xs, hxs, hxi⟩ := exists_fin_bijective_isolated_fiber f hfinite y.val
     obtain ⟨N, m, D, v, hdisj, hcover, _hclopen, hpieces, hnone⟩ :=
-      exists_etaleNeighborhood_purelyInseparable_decomposition f n y.1 xs hxs.1 hxi
+      exists_etaleNeighborhood_purelyInseparable_decomposition f n y.val xs hxs.1 hxi
     obtain ⟨T, ht, hTmax, hTfin⟩ := exists_isOpen_isFinite_restrict_of_isGreatest
-      f hfinite w hw hpositive d hmax y.2 n xs hxs.2
+      f hfinite w hw hpositive d hmax y.property n xs hxs.2
         N m D hdisj hcover (fun i j ↦ (hpieces i j).1) hnone
     have hTU : T ≤ N.toBase ⁻¹ᵁ U := fun z hz ↦ hTmax z hz
     refine ⟨T, N.toBase.resLE U T hTU, inferInstance, ?_,

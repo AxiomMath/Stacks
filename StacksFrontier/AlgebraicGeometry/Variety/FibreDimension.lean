@@ -106,7 +106,7 @@ public theorem isGenericPoint_asFiber_of_isGenericPoint {X Y : Scheme.{u}}
     (isGenericPoint_iff_specializes.mp hη x).2 (Set.mem_univ x)
   have hsub : f.fiberHomeo (f η) (f.asFiber η) ⤳ f.fiberHomeo (f η) y := by
     apply Topology.IsInducing.subtypeVal.specializes_iff.mp
-    simpa [Scheme.Hom.fiberι_asFiber] using hηspec (f.fiberHomeo (f η) y).1
+    simpa [Scheme.Hom.fiberι_asFiber] using hηspec (f.fiberHomeo (f η) y).val
   exact iff_of_true ((f.fiberHomeo (f η)).isInducing.specializes_iff.mp hsub) (Set.mem_univ y)
 
 /-- A morphism of schemes is locally of finite type if its composite with a morphism to a base
@@ -163,10 +163,10 @@ private theorem topologicalKrullDimAt_fiber_genericPoint_eq_imageClosure_sub
   have hz : IsGenericPoint z (Set.univ : Set Z) := by
     apply isGenericPoint_iff_specializes.mpr
     intro w
-    have hwC : w.1 ∈ (C : Set Y) := hIsupp ▸ w.2
+    have hwC : w.val ∈ (C : Set Y) := hIsupp ▸ w.property
     exact iff_of_true
       (Topology.IsInducing.subtypeVal.specializes_iff.mp
-        (show ξ ⤳ w.1 from specializes_iff_mem_closure.mpr (hCeq ▸ hwC)))
+        (show ξ ⤳ w.val from specializes_iff_mem_closure.mpr (hCeq ▸ hwC)))
       (Set.mem_univ w)
   let eZ : Z ≃ₜ (C : Set Y) :=
     I.subschemeIso.hom.homeomorph.trans <|

@@ -112,8 +112,6 @@ theorem isZero_higherDirectImage_toSheaf_succAtMorphismUniverse (q : ℕ) :
 
 end Stacks.Cohomology.InjectiveModuleSheafAcyclicity
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.SmallEtale
 
 universe u

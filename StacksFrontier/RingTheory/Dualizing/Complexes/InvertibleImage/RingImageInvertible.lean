@@ -132,7 +132,7 @@ public theorem exists_iso_residueObject_of_isBrick_of_projective [IsNoetherianRi
       (DerivedCategory.TStructure.t).bounded K)
   have htors : ∀ i, Module.IsTorsionBySet A ((H i).obj K) m := by
     intro i x r
-    have h := congrArg (fun f : W ⟶ W => f.hom) (hkill r r.2)
+    have h := congrArg (fun f : W ⟶ W => f.hom) (hkill r r.property)
     change (r : A) • 𝟙 K = 0 at h
     exact homology_smul_eq_zero_of_smul_id_eq_zero K r h i x
   obtain ⟨b, hLE, hb⟩ := exists_isLE_not_isZero_homology K W.property.2 hW0
@@ -141,7 +141,7 @@ public theorem exists_iso_residueObject_of_isBrick_of_projective [IsNoetherianRi
     fun hsub => hb (ModuleCat.isZero_iff_subsingleton.mpr hsub)
   have hκtors : Module.IsTorsionBySet A m.ResidueField m := by
     intro x r
-    rw [Algebra.smul_def, Ideal.algebraMap_residueField_eq_zero.mpr r.2, zero_mul]
+    rw [Algebra.smul_def, Ideal.algebraMap_residueField_eq_zero.mpr r.property, zero_mul]
   obtain ⟨α, hα⟩ := exists_nonzero_linearMap_of_maximal_ideal_killed m hκtors (htors b)
     inferInstance hMnt
   let _ : Projective κA := ModuleCat.projective_of_categoryTheory_projective κA

@@ -123,9 +123,9 @@ public theorem span_res_sections_eq_top {U V : S.AffineZariskiSite}
     (h : U.toOpens ≤ V.toOpens) :
     Ideal.span {g : Γ(S, U.toOpens) | ∃ f : Γ(S, V.toOpens), S.basicOpen f ≤ U.toOpens ∧
       S.presheaf.map (homOfLE h).op f = g} = ⊤ := by
-  rw [← U.2.self_le_iSup_basicOpen_iff]
+  rw [← U.property.self_le_iSup_basicOpen_iff]
   intro x hx
-  obtain ⟨f, hfU, hxf⟩ := V.2.exists_basicOpen_le (V := U.toOpens) ⟨x, hx⟩ (h hx)
+  obtain ⟨f, hfU, hxf⟩ := V.property.exists_basicOpen_le (V := U.toOpens) ⟨x, hx⟩ (h hx)
   refine TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨_, ⟨f, hfU, rfl⟩⟩, ?_⟩
   rw [basicOpen_res_of_le h f hfU]
   exact hxf
@@ -268,11 +268,11 @@ public theorem transition_comp_chart_of_le_opens {U V : S.AffineZariskiSite}
     𝒜.transition h hdom ≫ chart 𝒜 V = chart 𝒜 U := by
   refine (Scheme.Cover.mkOfCovers
     {f : Γ(S, V.toOpens) // S.basicOpen f ≤ U.toOpens}
-    (fun i => 𝒜.projOver (U.basicOpen (S.presheaf.map (homOfLE h).op i.1)))
-    (fun i => 𝒜.resMap U (S.presheaf.map (homOfLE h).op i.1))
+    (fun i => 𝒜.projOver (U.basicOpen (S.presheaf.map (homOfLE h).op i.val)))
+    (fun i => 𝒜.resMap U (S.presheaf.map (homOfLE h).op i.val))
     (fun y => by
-      obtain ⟨f, hfU, hxf⟩ := V.2.exists_basicOpen_le (V := U.toOpens) (𝒜.toOpen U y)
-        (h (𝒜.toOpen U y).2)
+      obtain ⟨f, hfU, hxf⟩ := V.property.exists_basicOpen_le (V := U.toOpens) (𝒜.toOpen U y)
+        (h (𝒜.toOpen U y).property)
       have hy : y ∈ (𝒜.resMap U (S.presheaf.map (homOfLE h).op f)).opensRange := by
         rw [opensRange_resMap, basicOpen_res_of_le h f hfU]
         change 𝒜.toBase U y ∈ S.basicOpen f

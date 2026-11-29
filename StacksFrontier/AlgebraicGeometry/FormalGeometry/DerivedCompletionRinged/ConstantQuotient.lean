@@ -51,6 +51,10 @@ The universes are diagonal, as for `AlgebraicGeometry.RingedSite.constant`.
 * [Stacks Project, Tag 099Q](https://stacks.math.columbia.edu/tag/099Q)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantModuleFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -69,7 +73,7 @@ def adicQuotientSystemShortComplex : ShortComplex (ModuleCat.{u} Λ) :=
   ShortComplex.mk
     (ModuleCat.ofHom (LinearMap.ker ((adicQuotientSystem I).map
       (homOfLE (Nat.le_succ n)).op).hom).subtype)
-    ((adicQuotientSystem I).map (homOfLE (Nat.le_succ n)).op) (by ext x; exact x.2)
+    ((adicQuotientSystem I).map (homOfLE (Nat.le_succ n)).op) (by ext x; exact x.property)
 
 /-- The sequence `0 ⟶ Iⁿ/Iⁿ⁺¹ ⟶ Λ/Iⁿ⁺¹ ⟶ Λ/Iⁿ ⟶ 0` is short exact. -/
 theorem adicQuotientSystemShortComplex_shortExact :
@@ -133,7 +137,7 @@ theorem constantIdealSheaf_le_annihilator {I : Ideal Λ} (M : ModuleCat.{u} Λ)
     (constantSection J Λ p.1).property g
   have h0 : ((p.1 : Λ) • 𝟙 M) = 0 := by
     ext m
-    exact hM _ p.1.2 m
+    exact hM _ p.1.property m
   have h2 := constantModuleFunctor_map_smul J Λ M p.1
   rw [h0, Functor.map_zero] at h2
   have h3 := congr_arg (fun f => f.val.app W y) h2
@@ -225,7 +229,7 @@ theorem constantIdealSheaf_ι_comp_constantReduction (I : Ideal Λ) :
     have h := ((constantReduction J Λ I).val.app U).hom.map_smul y (1 : R)
     refine Eq.trans ?_ (h.trans (smul_eq_zero_of_mem_constantIdealSheaf J Λ _ hQ hy _))
     exact congrArg ((constantReduction J Λ I).val.app U).hom (mul_one y).symm
-  exact key x.1 x.2
+  exact key x.val x.property
 
 /-- Multiplication by `a̲`, for `a ∈ I`, followed by the projection `Λ̲ ⟶ Λ̲/IΛ̲`, vanishes:
 `a̲` and its multiples are sections of `IΛ̲`. -/

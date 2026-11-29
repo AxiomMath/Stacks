@@ -50,7 +50,7 @@ theorem exists_affine_ofArrows_zariski (hp : p.IsFiberedInGroupoids) (W : 𝒳) 
   let O := affineOpenCoverULift (B.inclusion.obj (p.obj W).left)
   let V : PreZeroHypercover.{u + 1} (p.obj W).left :=
     { I₀ := O.I₀
-      X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.2⟩
+      X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.property⟩
       f := fun i => ObjectProperty.homMk (O.f i) }
   have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := fun j => by
     change IsAffine (Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X j.down))

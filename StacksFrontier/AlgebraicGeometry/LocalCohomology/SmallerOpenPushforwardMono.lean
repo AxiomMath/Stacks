@@ -165,7 +165,7 @@ theorem exists_mono_pushforward_structureSheaf_of_basicOpen_le
   by_cases hTne : (T : Set V).Nonempty
   · -- shrink to `T ⊓ D(f)`, which is nonempty because `V` is irreducible
     have hbas : (V.basicOpen f : Set V).Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hc
       exact hf0 (basicOpen_eq_bot_iff f |>.mp (Opens.ext (hc.trans Opens.coe_bot.symm)))
     obtain ⟨x, hxT, hxf⟩ := nonempty_preirreducible_inter T.isOpen (V.basicOpen f).isOpen

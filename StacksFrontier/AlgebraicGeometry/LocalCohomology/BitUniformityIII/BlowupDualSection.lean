@@ -227,7 +227,7 @@ end Coordinates
 section Section
 
 variable (q₀ : ℕ) (h : IsBaseThreshold I q₀) {M : ANCModule I n c} (P : TwoStepPresentation M)
-  (φ : resModule I n M.1 →ₗ[A] powQuot I n n)
+  (φ : resModule I n M.val →ₗ[A] powQuot I n n)
 
 /-- The section of `𝒪_X(n) ⊗ p^*((A/Iⁿ)~) = 𝒪_{Yₙ}(n)` attached to `φ(π eⱼ) ∈ Iⁿ/I^{2n}`. -/
 def coordSection (j : Fin P.r₀) :
@@ -350,7 +350,7 @@ def evalVec (r : ℕ) (w : Fin r → A ⧸ I ^ n) :
 /-- **Evaluating a functional on `M` at `z = π(w)`** is evaluating its coordinates against
 `w`. -/
 theorem resEvalHom_eq_comp (w : Fin P.r₀ → A ⧸ I ^ n) :
-    resEvalHom I n M.1 (P.π w) = P.presL.resShortComplex.f ≫ evalVec I P.r₀ w := by
+    resEvalHom I n M.val (P.π w) = P.presL.resShortComplex.f ≫ evalVec I P.r₀ w := by
   refine ModuleCat.hom_ext (LinearMap.ext fun lam => ?_)
   change asDual I n lam (P.π w) = ∑ j, P.dualIncl lam j * w j
   conv_lhs => rw [pi_eq_sum_smul_single I w, map_sum, map_sum]
@@ -392,7 +392,7 @@ an `A`-linear map `φ : M → Iⁿ/I^{2n}`, with `e + 2c = n` and `e ≥ q₀`, 
 through `can : p^*(M^∨) → (p^*M)^∨`; here it is obtained from a presentation of `M` by
 `exists_section_of_transD`, applied to the section `presSection` attached to `φ ∘ π`. -/
 theorem exists_blowupEv_eq (hcn : c ≤ n) {e : ℕ} (hen : e + 2 * c = n) (hq : q₀ ≤ e)
-    (M : ANCModule I n c) (φ : resModule I n M.1 →ₗ[A] powQuot I n n) :
+    (M : ANCModule I n c) (φ : resModule I n M.val →ₗ[A] powQuot I n n) :
     ∃ σ' : (blowupModuleSituationOf I q₀ h n c hcn).H M.dual 0 (e : ℤ),
       blowupEv I q₀ h n c hcn M e hq σ' = (powQuotLe I (Nat.le.intro hen)).comp φ := by
   classical
@@ -409,7 +409,7 @@ theorem exists_blowupEv_eq (hcn : c ≤ n) {e : ℕ} (hen : e + 2 * c = n) (hq :
   change _ = powQuotLe I (Nat.le.intro hen) (φ (P.π w))
   -- the evaluation factors through the coordinates
   have h1 : blowupHmodMap I 0 ((twistedPullbackFunctor I (e : ℤ)).map
-        (resEvalHom I n M.1 (P.π w))) σ' =
+        (resEvalHom I n M.val (P.π w))) σ' =
       blowupHtr I (ModuleCat.of A (A ⧸ I ^ n)) 0 (n : ℤ) (e : ℤ) hne
         (blowupHmodMap I 0 ((twistedPullbackFunctor I (n : ℤ)).map (evalVec I P.r₀ w))
           (presSection I q₀ h P φ)) := by

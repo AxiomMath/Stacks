@@ -6,6 +6,7 @@ public import StacksFrontier.Algebra.Homology.RightDerivedEdgeIso
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.Cohomology
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.HigherDirectImages
 public import StacksFrontier.Homology.DerivedIndexing.Composite
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The comparison of higher direct images under a change of topology

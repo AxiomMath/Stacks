@@ -65,7 +65,7 @@ variable {k : Type u} [Field k] (V : (SmoothProjective k).FullSubcategory)
 
 /-- The underlying space of a smooth projective variety is connected. -/
 instance connectedSpace_left : ConnectedSpace ((toSchemeCat k).obj V).obj.left := by
-  have : IsIntegral V.obj.left := V.2.1.toIsVariety.toIsIntegral
+  have : IsIntegral V.obj.left := V.property.1.toIsVariety.toIsIntegral
   exact { toPreconnectedSpace := ⟨(IrreducibleSpace.isIrreducible_univ _).2.isPreconnected⟩
           toNonempty := inferInstance }
 

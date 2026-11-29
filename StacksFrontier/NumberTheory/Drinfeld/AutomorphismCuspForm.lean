@@ -109,7 +109,7 @@ public theorem IsIntMat.mul {N N' : Matrix (Fin 2) (Fin 2) (AdeleRing K)} (hN : 
 public theorem isIntMat_mapO (κ : GL (Fin 2) (integralAdeles K)) :
     IsIntMat (mapO κ : Matrix (Fin 2) (Fin 2) (AdeleRing K)) := fun i j => by
   rw [coe_mapO_apply]
-  exact (κ i j).2
+  exact (κ i j).property
 
 public theorem conjE_mapO_mul (κ : GL (Fin 2) (integralAdeles K)) (g : GL (Fin 2) (AdeleRing K)) :
     conjE K (mapO κ * g) = (mapO κ : Matrix (Fin 2) (Fin 2) (AdeleRing K)) * conjE K g *
@@ -494,12 +494,12 @@ public theorem exists_isIntUnit_isPrincUnit (α : K ≃+* K)
     abel
   obtain ⟨o', ho'⟩ := exists_integralUnit_of_idelDiv_eq_zero k ho0
   have ho : IsIntUnit o := by
-    refine ⟨ho' ▸ (o' : integralAdeles K).2, ?_⟩
+    refine ⟨ho' ▸ (o' : integralAdeles K).property, ?_⟩
     have : ((o⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) = ((o'⁻¹ : (integralAdeles K)ˣ) :
         integralAdeles K) :=
       Units.inv_eq_of_mul_eq_one_right (by rw [← ho']; exact congrArg Subtype.val o'.mul_inv)
     rw [this]
-    exact (o'⁻¹ : (integralAdeles K)ˣ).1.2
+    exact (o'⁻¹ : (integralAdeles K)ˣ).val.property
   refine ⟨o, c, ho, hc, ?_⟩
   simp only [o]
   group

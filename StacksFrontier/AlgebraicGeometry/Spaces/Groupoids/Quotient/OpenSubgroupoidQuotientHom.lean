@@ -121,8 +121,8 @@ theorem evaluation_map_surjective {C : Type u} [Category.{v} C]
           F.mapArrows.app T a = b) :
     Function.Surjective ((F.evaluation T).map : (x ⟶ y) → _) := by
   intro f
-  obtain ⟨a, hs, ht, ha⟩ := h (H.evaluationArrowEquiv T _ _ f).1
-    (H.evaluationArrowEquiv T _ _ f).2.1 (H.evaluationArrowEquiv T _ _ f).2.2
+  obtain ⟨a, hs, ht, ha⟩ := h (H.evaluationArrowEquiv T _ _ f).val
+    (H.evaluationArrowEquiv T _ _ f).property.1 (H.evaluationArrowEquiv T _ _ f).property.2
   refine ⟨(G.evaluationArrowEquiv T x y).symm ⟨a, hs, ht⟩, ?_⟩
   refine (H.evaluationArrowEquiv T _ _).injective (Subtype.ext ?_)
   rwa [evaluation_map_arrow, Equiv.apply_symm_apply]
@@ -196,9 +196,9 @@ theorem quotientStackMap_map_pointwiseToQuotientStackFiber
     {G H : GroupoidInAlgebraicSpaces C S hS B}
     (φ : GroupoidInAlgebraicSpaces.Hom G H) (T : BigFppfOver C S hS)
     {x y : G.toGroupoidInFunctors.Evaluation (op T)} (r : x ⟶ y) :
-    (quotientStackMap φ).toFunctor.map ((pointwiseToQuotientStackFiber G T).map r).1 =
+    (quotientStackMap φ).toFunctor.map ((pointwiseToQuotientStackFiber G T).map r).val =
       (quotientStackMapCommutesIso φ).inv.app ⟨T, x⟩ ≫
-        ((pointwiseToQuotientStackFiber H T).map ((φ.toGroupoidHom.evaluation (op T)).map r)).1 ≫
+        ((pointwiseToQuotientStackFiber H T).map ((φ.toGroupoidHom.evaluation (op T)).map r)).val ≫
           (quotientStackMapCommutesIso φ).hom.app ⟨T, y⟩ := by
   refine (quotientStackMap_map_pointwiseToQuotientStack φ
     ((CoGrothendieck.ι _ T).map r)).trans ?_

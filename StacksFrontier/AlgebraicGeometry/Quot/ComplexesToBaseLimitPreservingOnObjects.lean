@@ -32,11 +32,11 @@ of finite presentation once `Complexes_{X/B}` is algebraic.
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 universe u w
 
@@ -82,10 +82,10 @@ theorem isLimitPreservingOnObjects_complexesToBaseCFG (D : ComplexesSituation B 
   let d := D.stageCone Dg c i g A.T rfl hg
   have hd := D.isLimitStageCone Dg hc i g A.T rfl hg
   obtain ⟨hobj, -, -⟩ := D.relativelyPerfectColimit_baseChanges (Over i) F d hd
-    (fun j => (Dg.obj j.left).2) c.pt.2
+    (fun j => (Dg.obj j.left).property) c.pt.property
   obtain ⟨k, Ek, hEk, ⟨e⟩⟩ := hobj E hperf
   obtain ⟨W, hW⟩ := D.fibreExtLocusIsOpen_of_existsNegativeExtLocus
-    (existsNegativeExtLocus_proved B S hS) (F.obj k) Ek (Dg.obj k.left).2 hEk
+    (existsNegativeExtLocus_proved B S hS) (F.obj k) Ek (Dg.obj k.left).property hEk
   have hTW : ((BigAffineFppf.toScheme B S hS).mapCone c).π.app k.left ⁻¹ᵁ W = ⊤ := by
     refine top_unique (fun t _ => ?_)
     obtain ⟨T₀, y, hT₀, ⟨t₀, rfl⟩⟩ := D.exists_fieldPoint A.T t
@@ -102,7 +102,7 @@ theorem isLimitPreservingOnObjects_complexesToBaseCFG (D : ComplexesSituation B 
       ((BigAffineFppf.toScheme B S hS).mapCone c).π.app k.left) t₀ ∈ W
     rw [← e₁]
     exact hsub ⟨t₀, rfl⟩
-  have : ∀ j, IsAffine ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j => (Dg.obj j).2
+  have : ∀ j, IsAffine ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j => (Dg.obj j).property
   have : ∀ j, CompactSpace ((Dg ⋙ BigAffineFppf.toScheme B S hS).obj j) := fun j =>
     (inferInstance : CompactSpace ((BigAffineFppf.toScheme B S hS).obj (Dg.obj j)))
   have : ∀ {j j' : I} (f : j ⟶ j'),

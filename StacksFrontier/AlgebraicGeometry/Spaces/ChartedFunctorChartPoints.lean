@@ -57,7 +57,7 @@ lemma mk_lt_cutoff_of_finitePresentation {C : Type u} [CommRing C]
     ‹Algebra.FiniteType (sectionsRing T') C›
   have h2 := MvPolynomial.cardinalMk_le_max_lift (σ := Fin n) (R := sectionsRing T')
   rw [Cardinal.lift_uzero, Cardinal.mk_fin, Cardinal.lift_natCast] at h2
-  exact ((Cardinal.mk_le_of_surjective hf).trans h2).trans_lt (max_lt (max_lt (baseAlg T').2
+  exact ((Cardinal.mk_le_of_surjective hf).trans h2).trans_lt (max_lt (max_lt (baseAlg T').property
     ((Cardinal.natCast_lt_aleph0 (n := n)).trans B.aleph0_lt_cutoff)) B.aleph0_lt_cutoff)
 
 /-- For an ideal `J` of square zero, `Spec (Γ(T') ⧸ J) ⟶ Spec Γ(T')` is surjective. -/
@@ -144,7 +144,7 @@ noncomputable def quotSection (x : X.obj (op T)) (hx : p.app _ x = i) :
 /-- The underlying section of `X` of `quotSection X p i x hx` is the pullback of `x` along
 `specQuotToObj i`. -/
 lemma quotSection_val (x : X.obj (op T)) (hx : p.app _ x = i) :
-    (quotSection X p i x hx).1 = X.map (specQuotToObj i).op x := rfl
+    (quotSection X p i x hx).val = X.map (specQuotToObj i).op x := rfl
 
 omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The morphism `q` with `a ≫ p = yoneda.map q`, for `a` étale and `p` smooth, is smooth. -/
@@ -182,7 +182,7 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
   let TA := specOver T' Q₀
   have : IsAffine (G.obj TA) := inferInstanceAs (IsAffine (Spec _))
   obtain ⟨T₁, U₀, w, g, a₀, hT₁, hU₀, hwE, hwS, ha₀, hga⟩ :=
-    exists_affine_etale_cover_through_affine_chart hX x.1
+    exists_affine_etale_cover_through_affine_chart hX x.val
   -- the chart
   let q : U₀ ⟶ T' := yoneda.preimage (a₀ ≫ p)
   have haq : a₀ ≫ p = yoneda.map q := (yoneda.map_preimage _).symm
@@ -202,14 +202,14 @@ theorem exists_isChartPoint_of_etale (hX : IsAlgebraicSpace B S hS X) (hp : IsSm
   have hgq : g ≫ q = v₁ := by
     have h1 : p.app _ (a₀.app (op T₁) g) = g ≫ q :=
       congrArg (fun t => t.app (op T₁) g) haq
-    rw [← h1, hga, NatTrans.naturality_apply, x.2]
+    rw [← h1, hga, NatTrans.naturality_apply, x.property]
     rfl
   obtain ⟨ρ₁, hρ₁⟩ := exists_chartHom_eq U₀ q (ι₁ ≫ g) (by
     rw [Category.assoc, hgq]
     exact specAlgOfHom_comp T₁ v₁)
   have hpt : (chartTrans U₀ q a₀ haq).app A₁ ρ₁ = (chartedFunctor T' X p).map m₁ x := by
     apply Subtype.ext
-    change a₀.app _ (chartHom U₀ q ρ₁) = X.map (specOverMap T' m₁).op x.1
+    change a₀.app _ (chartHom U₀ q ρ₁) = X.map (specOverMap T' m₁).op x.val
     rw [hρ₁, hm₁]
     change a₀.app _ (ι₁ ≫ g) = _
     have : a₀.app _ (ι₁ ≫ g) = X.map ι₁.op (a₀.app _ g) := NatTrans.naturality_apply a₀ ι₁.op g

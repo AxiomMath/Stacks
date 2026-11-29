@@ -126,7 +126,7 @@ theorem Algebra.formallyEtale_iff_etale
     (R : Type*) (S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     (hfp : Algebra.FinitePresentation R S) :
     Algebra.FormallyEtale R S ↔ Algebra.Etale R S :=
-  ⟨fun hf => ⟨hf, hfp⟩, fun h => h.1⟩
+  ⟨fun hf => ⟨hf, hfp⟩, fun h => h.formallyEtale⟩
 
 /-- Let `R → S` be a ring map of finite presentation. Then `S` is formally étale over `R` in the
 sense of unique infinitesimal lifting (for every `R`-algebra `A`, every ideal `I ⊆ A` with
@@ -505,7 +505,7 @@ private lemma tmul_eq_zero_of_mem_map {A' C : Type*} [CommRing A'] [CommRing C] 
   induction s using TensorProduct.inductionOn with
   | tmul c a =>
       have h0 : (a : A') • x = 0 :=
-        Subtype.ext (by simpa using mul_eq_zero_of_sq_eq_bot hI a.2 x.2)
+        Subtype.ext (by simpa using mul_eq_zero_of_sq_eq_bot hI a.property x.property)
       rw [subtypeBaseChange_tmul, mul_comm, ← Algebra.smul_def, TensorProduct.smul_tmul, h0,
         TensorProduct.tmul_zero]
   | add s t hs ht => rw [map_add, TensorProduct.add_tmul, hs, ht, add_zero]
@@ -524,7 +524,8 @@ private theorem surjective_of_sub_mem_of_sq_eq_bot {A' C B' : Type*} [CommRing A
     | tmul b x =>
         obtain ⟨c, hc⟩ := hmod b
         have h0 : algebraMap A' B' (x : A') * (φ c - b) = 0 :=
-          mul_eq_zero_of_sq_eq_bot h2 (Ideal.mem_map_of_mem _ x.2) (by simpa using neg_mem hc)
+          mul_eq_zero_of_sq_eq_bot h2 (Ideal.mem_map_of_mem _
+              x.property) (by simpa using neg_mem hc)
         refine ⟨(x : A') • c, ?_⟩
         rw [subtypeBaseChange_tmul, map_smul, Algebra.smul_def, mul_comm b, ← sub_eq_zero,
           ← mul_sub]
@@ -550,7 +551,7 @@ private lemma rTensor_injective_of_tmul_eq_zero {R C M N : Type*} [CommRing R] [
     (by simpa using hφ)).linearMap_ker_eq, LinearMap.range_eq_bot]
   refine LinearMap.ext fun t => ?_
   induction t using TensorProduct.inductionOn with
-  | tmul y x => rw [LinearMap.rTensor_tmul]; exact h _ y.2 x
+  | tmul y x => rw [LinearMap.rTensor_tmul]; exact h _ y.property x
   | add s t hs ht => simp [hs, ht]
 
 /-- Let `I` be a square-zero ideal of `A'` and let `φ : C → B'` be a surjection of `A'`-algebras
@@ -587,7 +588,7 @@ private theorem etale_of_sq_eq_bot_of_isBaseChange
     Algebra.Etale A' B' := by
   have hbij : Function.Bijective (f.liftBaseChange B') := hbc
   have hfJ : J.subtype ∘ₗ f.liftBaseChange B' = subtypeBaseChange B' I := by
-    rw [LinearMap.liftBaseChange_comp]
+    rw [LinearMap.comp_liftBaseChange]
     exact congrArg (LinearMap.liftBaseChange B') (LinearMap.ext hf)
   have hJmap : J = I.map (algebraMap A' B') := by
     rw [← range_subtypeBaseChange B' I, ← hfJ, LinearMap.range_comp,

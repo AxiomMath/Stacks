@@ -75,7 +75,7 @@ the mate at `𝒩`. -/
 theorem zariskiReadingTensorSquareMate_12 : HypothesisOf₂₀_12
     (zariskiReadingTensorSquareMateAux h N M hN hM) := by
   apply zariskiReadingTensorSquareMate_12Aux h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_12_9 h N M hN hM
+  on_goal 9 => exact zariskiReadingTensorSquareMate_12_9 h N M hN hM
   all_goals rfl
 
 /-- Hypothesis 13 of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMateAux`: the transpose of
@@ -115,7 +115,7 @@ the mate at `ℳ`. -/
 theorem zariskiReadingTensorSquareMate_13 : HypothesisOf₂₀_13
     (zariskiReadingTensorSquareMateAux h N M hN hM) := by
   apply zariskiReadingTensorSquareMate_13Aux h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_13_9 h N M hN hM
+  on_goal 9 => exact zariskiReadingTensorSquareMate_13_9 h N M hN hM
   all_goals rfl
 
 /-- Hypothesis 14 of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMateAux`: the transpose of
@@ -162,7 +162,7 @@ the mate at `𝒩 ⊗ ℳ`. -/
 theorem zariskiReadingTensorSquareMate_14 : HypothesisOf₂₀_14
     (zariskiReadingTensorSquareMateAux h N M hN hM) := by
   apply zariskiReadingTensorSquareMate_14Aux h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_14_9 h N M hN hM
+  on_goal 9 => exact zariskiReadingTensorSquareMate_14_9 h N M hN hM
   all_goals rfl
 
 /-- Hypothesis 15 of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMateAux`: the comparison of
@@ -225,7 +225,7 @@ theorem zariskiReadingTensorSquareMate_15_6_8 : HypothesisOf₈_8
 theorem zariskiReadingTensorSquareMate_15_6 : HypothesisOf₈_6
     (zariskiReadingTensorSquareMate_15Aux h N M hN hM) := by
   apply zariskiReadingTensorSquareMate_15_6Aux h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_15_6_8 h N M hN hM
+  on_goal 8 => exact zariskiReadingTensorSquareMate_15_6_8 h N M hN hM
   all_goals rfl
 
 /-- A factor of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMate_15`, as a term whose type
@@ -258,7 +258,7 @@ theorem zariskiReadingTensorSquareMate_15_7_6 : HypothesisOf₇_6
 theorem zariskiReadingTensorSquareMate_15_7 : HypothesisOf₈_7
     (zariskiReadingTensorSquareMate_15Aux h N M hN hM) := by
   apply zariskiReadingTensorSquareMate_15_7Aux h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_15_7_6 h N M hN hM
+  on_goal 6 => exact zariskiReadingTensorSquareMate_15_7_6 h N M hN hM
   all_goals rfl
 
 /-- Hypothesis 15 of `AlgebraicGeometry.Space.zariskiReadingTensorSquareMateAux`: the comparison of
@@ -266,8 +266,8 @@ the inverse of Stacks 04M0 at `T` with tensor products, transposed to the counit
 theorem zariskiReadingTensorSquareMate_15 : HypothesisOf₂₀_15
     (zariskiReadingTensorSquareMateAux h N M hN hM) := by
   apply zariskiReadingTensorSquareMate_15Aux h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_15_6 h N M hN hM
-  any_goals exact zariskiReadingTensorSquareMate_15_7 h N M hN hM
+  on_goal 6 => exact zariskiReadingTensorSquareMate_15_6 h N M hN hM
+  on_goal 6 => exact zariskiReadingTensorSquareMate_15_7 h N M hN hM
   all_goals rfl
 
 end AlgebraicGeometry.Space

@@ -66,7 +66,7 @@ structure ChangeOfBaseDatum (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Con
   eY : D₁.Y.obj ≅ yoneda.obj (Over.mk g)
   /-- The source of `D₁`, over the representable presheaf of `g`, is the image of the source
   of `D` under the forward functor of Stacks 04SG. -/
-  eX : ((spacesOverSmallerBaseFunctor B T S hT hS g).obj D.X).1 ≅ Over.mk (D₁.f.hom ≫ eY.hom)
+  eX : ((spacesOverSmallerBaseFunctor B T S hT hS g).obj D.X).obj ≅ Over.mk (D₁.f.hom ≫ eY.hom)
 
 /-- The morphism of base changes of a situation commutes with the projections to the source. -/
 private theorem relativeMap_hom_comp_baseChangeProjection {T' : Scheme.{u}} {hT' : B.Contains T'}

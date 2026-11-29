@@ -86,7 +86,7 @@ theorem sectionTameComponent_locallyFinite :
       (integralComponentAt x).subschemeι.isClosedEmbedding.isClosed_range hU)
   have hfin := finite_stalkMilnorBoundary_ne_zero (pointClosureFunctionFieldEquiv x)
     ((integralComponentAt x).subschemeι ⁻¹ᵁ U) hV α
-  refine (hfin.image fun z ↦ ((integralComponentAt x).subschemeι z.1 : X)).subset ?_
+  refine (hfin.image fun z ↦ ((integralComponentAt x).subschemeι z.val : X)).subset ?_
   rintro x' ⟨hx'U, h, hd, hne⟩
   have hm := specializes_iff_mem_closure.mp h
   refine ⟨⟨pointClosurePoint x hm,

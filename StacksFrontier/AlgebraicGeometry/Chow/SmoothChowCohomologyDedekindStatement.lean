@@ -69,7 +69,8 @@ product of section 42.63 vanishes, also stated as \
 `Stacks.Chow.not_chowCohomologyCapFundamentalClass_mulId_fieldChowSituation`"]
 theorem chowCohomologyCapFundamentalClass_bijective_and_mulId (d : ℕ)
     (hd : ∀ V : irreducibleComponents X,
-      deltaDimension C sX ⟨V, V.2.1, isClosed_of_mem_irreducibleComponents _ V.2⟩ = d) :
+      deltaDimension C sX
+          ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = d) :
     (∀ p : ℤ, Function.Bijective
       (chowCohomologyCapFundamentalClass C (gysinSystemOfInvertible C) sX d p)) ∧
     (∀ (e : ℕ) (hde : d = e + 1) (p q : ℤ)

@@ -279,7 +279,7 @@ private lemma pi_mem_smul_top_of_mem
 
 private lemma surjective_pi_of_surjective_mod_jacobson
     {A L M ι : Type*} [CommRing A] [CommRing L] [AddCommGroup M] [Module A M]
-    [Finite ι] (q : A →+* L) (hJ : RingHom.ker q ≤ Ideal.jacobson (⊥ : Ideal A))
+    [Finite ι] (q : A →+* L) (hJ : RingHom.ker q ≤ Ring.jacobson A)
     (f : M →ₗ[A] (ι → A))
     (hf : ∀ y : ι → L, ∃ m : M, ∀ i, q (f m i) = y i) :
     Function.Surjective f := by
@@ -295,7 +295,7 @@ private lemma actionTensorMap_surjective_of_residue
     (R A K L : Type*) [CommRing R] [CommRing A] [Algebra R A]
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
     (q : A →+* L) (hq : Function.Surjective q)
-    (hJ : RingHom.ker q ≤ Ideal.jacobson (⊥ : Ideal A))
+    (hJ : RingHom.ker q ≤ Ring.jacobson A)
     (ρ : (L ≃ₐ[K] L) →* (A ≃ₐ[R] A))
     (hρ : ∀ σ a, q (ρ σ a) = σ (q a)) :
     Function.Surjective (actionTensorMap R A ρ) := by
@@ -316,7 +316,7 @@ private lemma actionTensorMap_bijective_of_residue
     [Module.Finite R A] [Module.Flat R A]
     [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
     (q : A →+* L) (hq : Function.Surjective q)
-    (hJ : RingHom.ker q ≤ Ideal.jacobson (⊥ : Ideal A))
+    (hJ : RingHom.ker q ≤ Ring.jacobson A)
     (ρ : (L ≃ₐ[K] L) →* (A ≃ₐ[R] A))
     (hρ : ∀ σ a, q (ρ σ a) = σ (q a))
     (hdim : Module.finrank R A = Module.finrank K L) :
@@ -383,7 +383,7 @@ private lemma liftedResidueAction_tensorMap_bijective
     (residueLiftMap R A L e)
   · exact e.surjective.comp (residue_tensor_mk_surjective R A)
   · rw [residueLiftMap_ker]
-    exact map_maximalIdeal_le_jacobson R A
+    exact (map_maximalIdeal_le_jacobson R A).trans_eq Ideal.jacobson_bot
   · exact liftedResidueAction_apply R A L e
   · rw [← e.toLinearEquiv.finrank_eq, Module.finrank_baseChange]
 
@@ -1119,7 +1119,7 @@ private lemma exists_galois_finiteEtale_extension_of_isLocalRing
   have : IsLocalHom (algebraMap R A) := by
     have hm : ((IsLocalRing.maximalIdeal A).comap (algebraMap R A)).IsMaximal :=
       Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) _
-    exact ((IsLocalRing.local_hom_TFAE (algebraMap R A)).out 5 1 rfl rfl).mp
+    exact ((IsLocalRing.local_hom_tfae (algebraMap R A)).out 5 1 rfl rfl).mp
       (IsLocalRing.eq_maximalIdeal hm)
   let K := A ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R A)
   let : Algebra (IsLocalRing.ResidueField R) K :=

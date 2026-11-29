@@ -82,10 +82,11 @@ functions (Stacks 08AZ) identifies its completion with the limit. -/
 theorem cohomologyToIdealQuotientLimit_bijective_of_isAdicComplete {B : BigFppfSite.{u}}
     {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (Spec (.of A))}
     {X : AlgebraicSpaces B (Spec (.of A)) hA} (f : X ⟶ schemeSpace (baseObject A B hA))
-    (hf : IsProper B (Spec (.of A)) hA f.hom) (F : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2)
-    [IsCoherent B (Spec (.of A)) hA X.1 X.2 F] (I : Ideal A) [IsAdicComplete I A] (p : ℕ) :
+    (hf : IsProper B (Spec (.of A)) hA f.hom) (F : Modules.{u, u} B (Spec (.of A)) hA X.obj
+        X.property)
+    [IsCoherent B (Spec (.of A)) hA X.obj X.property F] (I : Ideal A) [IsAdicComplete I A] (p : ℕ) :
     Function.Bijective
-      (C1573.cohomologyToIdealQuotientLimit (baseRingHom A B hA X.1 X.2) F I p) :=
+      (C1573.cohomologyToIdealQuotientLimit (baseRingHom A B hA X.obj X.property) F I p) :=
   C1573.bijective_cohomologyToIdealQuotientLimit f hf F I p
 
 end AlgebraicGeometry.Space

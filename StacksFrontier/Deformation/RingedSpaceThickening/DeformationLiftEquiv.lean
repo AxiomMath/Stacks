@@ -618,7 +618,7 @@ def NuFace (φ : D.cube.X₂' ⟶ D.cube.X₁') : Prop :=
 
 /-- **The compatibility with `ν` of Stacks 08U8, on sections.** -/
 theorem isLiftNu_iff (φ : D.cube.X₂' ⟶ D.cube.X₁') (h : D.cube.i₂ ≫ φ = D.cube.g ≫ D.cube.i₁) :
-    ((D.liftSquare φ h).firstOrderIdealMap D.i₂_firstOrder D.i₁_firstOrder).1 ≫
+    ((D.liftSquare φ h).firstOrderIdealMap D.i₂_firstOrder D.i₁_firstOrder).val ≫
         D.kernelIso₂.hom =
       (modulePushforward D.cube.i₂).map
         ((modulePullback D.cube.g).map D.frontIdealToModule ≫ D.nu) ↔ D.NuFace φ := by
@@ -822,23 +822,24 @@ open by the data correspond to the compatibilities with the reductions and with 
 bases, and the compatibility with `ν` of Tag 08U8 to the compatibility with the ideal
 modules. -/
 def liftEquiv : D.Lifts ≃ D.toFirstOrderLiftDiagram.Lift where
-  toFun φ := D.liftOfIsLift φ.1 φ.2
+  toFun φ := D.liftOfIsLift φ.val φ.property
   invFun p := ⟨D.liftMor (D.liftHomEquiv p.hom), D.isLift_liftMor p⟩
   left_inv φ := Subtype.ext ((congrArg D.liftMor (Equiv.apply_symm_apply D.liftHomEquiv
-    (D.comorphOf φ.1 (D.base_eq_of_comm φ.1 φ.2.1.1)))).trans (D.liftMor_comorphOf _ _))
+    (D.comorphOf φ.val (D.base_eq_of_comm φ.val φ.property.1.1)))).trans (D.liftMor_comorphOf _ _))
   right_inv p := FirstOrderLiftDiagram.Lift.ext (D := D.toFirstOrderLiftDiagram)
     ((congrArg D.liftHomEquiv.symm (D.comorphOf_liftMor (D.liftHomEquiv p.hom) _)).trans
       (Equiv.symm_apply_apply _ _))
 
 /-- The homomorphism attached by `liftEquiv` to a morphism `φ` is its comorphism, transposed. -/
 theorem liftEquiv_hom (φ : D.Lifts) :
-    (D.liftEquiv φ).hom = D.liftHomEquiv.symm (D.comorphOf φ.1 (D.base_eq_of_comm φ.1 φ.2.1.1)) :=
+    (D.liftEquiv φ).hom = D.liftHomEquiv.symm (D.comorphOf φ.val
+        (D.base_eq_of_comm φ.val φ.property.1.1)) :=
   rfl
 
 /-- The morphism attached by `liftEquiv` to a lift has underlying map `k₂ ≫ g ≫ i₁` and the
 transposed homomorphism as comorphism. -/
 theorem liftEquiv_symm_apply (p : D.toFirstOrderLiftDiagram.Lift) :
-    (D.liftEquiv.symm p).1 = D.liftMor (D.liftHomEquiv p.hom) :=
+    (D.liftEquiv.symm p).val = D.liftMor (D.liftHomEquiv p.hom) :=
   rfl
 
 end DeformationIdealDiagram

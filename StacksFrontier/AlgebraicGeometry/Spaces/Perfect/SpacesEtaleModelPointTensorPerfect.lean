@@ -44,6 +44,13 @@ algebraic spaces (Stacks 09RJ) is assembled.
 * [Stacks Project, Tag 08FL](https://stacks.math.columbia.edu/tag/08FL)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

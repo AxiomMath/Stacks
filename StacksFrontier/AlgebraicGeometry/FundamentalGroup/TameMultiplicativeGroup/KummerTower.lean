@@ -166,7 +166,7 @@ theorem frobField_mono {f f' : ℕ} (h : f ∣ f') : frobField k f ≤ frobField
 theorem finite_frobField {f : ℕ} (hf : f ≠ 0) : Finite (frobField k f) := by
   classical
   have hq : 1 < Fintype.card k ^ f := Nat.one_lt_pow hf Fintype.one_lt_card
-  have hne := FiniteField.X_pow_card_sub_X_ne_zero (K' := Omega k) hq
+  have hne := Polynomial.X_pow_sub_X_ne_zero (R := Omega k) hq
   have hsub : ((frobField k f : IntermediateField k (Omega k)) : Set (Omega k)) ⊆
       ((X ^ (Fintype.card k ^ f) - X : (Omega k)[X]).roots.toFinset : Set (Omega k)) := by
     intro a ha
@@ -256,34 +256,34 @@ def towerData : (m : ℕ) →
       Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (xΩ k) (towerN_pos k 0))⟩
   | m + 1 =>
     ⟨(Classical.choose (exists_isPrimitiveRoot_pow_eq (towerN_mul_ratio k m) (towerN_pos k m)
-        (towerRatio_pos k m) (towerData m).2.1),
-      Classical.choose (IsAlgClosed.exists_pow_nat_eq (towerData m).1.2 (towerRatio_pos k m))),
+        (towerRatio_pos k m) (towerData m).property.1),
+      Classical.choose (IsAlgClosed.exists_pow_nat_eq (towerData m).val.2 (towerRatio_pos k m))),
       (Classical.choose_spec (exists_isPrimitiveRoot_pow_eq (towerN_mul_ratio k m) (towerN_pos k m)
-        (towerRatio_pos k m) (towerData m).2.1)).1,
-      pow_towerN_succ k m (Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (towerData m).1.2
-        (towerRatio_pos k m))) (towerData m).2.2⟩
+        (towerRatio_pos k m) (towerData m).property.1)).1,
+      pow_towerN_succ k m (Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (towerData m).val.2
+        (towerRatio_pos k m))) (towerData m).property.2⟩
 
 /-- The primitive `N_m`-th root of unity `ζ_m`. -/
-def towerZeta (m : ℕ) : Omega k := (towerData k m).1.1
+def towerZeta (m : ℕ) : Omega k := (towerData k m).val.1
 
 /-- The `N_m`-th root `t_m` of `x`. -/
-def towerRoot (m : ℕ) : Omega k := (towerData k m).1.2
+def towerRoot (m : ℕ) : Omega k := (towerData k m).val.2
 
 /-- `ζ_m` is a primitive `N_m`-th root of unity. -/
 theorem isPrimitiveRoot_towerZeta (m : ℕ) : IsPrimitiveRoot (towerZeta k m) (towerN k m) :=
-  (towerData k m).2.1
+  (towerData k m).property.1
 
 /-- `t_m^{N_m} = x`. -/
-theorem towerRoot_pow (m : ℕ) : towerRoot k m ^ towerN k m = xΩ k := (towerData k m).2.2
+theorem towerRoot_pow (m : ℕ) : towerRoot k m ^ towerN k m = xΩ k := (towerData k m).property.2
 
 /-- `ζ_{m+1}^{N_{m+1}/N_m} = ζ_m`. -/
 theorem towerZeta_succ_pow (m : ℕ) : towerZeta k (m + 1) ^ towerRatio k m = towerZeta k m :=
   (Classical.choose_spec (exists_isPrimitiveRoot_pow_eq (towerN_mul_ratio k m) (towerN_pos k m)
-    (towerRatio_pos k m) (towerData k m).2.1)).2
+    (towerRatio_pos k m) (towerData k m).property.1)).2
 
 /-- `t_{m+1}^{N_{m+1}/N_m} = t_m`. -/
 theorem towerRoot_succ_pow (m : ℕ) : towerRoot k (m + 1) ^ towerRatio k m = towerRoot k m :=
-  Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (towerData k m).1.2 (towerRatio_pos k m))
+  Classical.choose_spec (IsAlgClosed.exists_pow_nat_eq (towerData k m).val.2 (towerRatio_pos k m))
 
 /-- `t_m` is nonzero. -/
 theorem towerRoot_ne_zero (m : ℕ) : towerRoot k m ≠ 0 := by

@@ -247,7 +247,7 @@ public theorem norm_pow_le_of_isRoot_coinvariantsFrobenius (ι : K →+* ℂ) (H
     (fun a => IsGradedUpper.extTensorHom k i (hup _)) hv'0 (fun a => by
       cases a with
       | none => exact hv'g φ μ (by rw [← hτ]; exact hvφ)
-      | some h => exact hv'g h 1 (by rw [← hτ, one_smul]; exact hvH h h.2))
+      | some h => exact hv'g h 1 (by rw [← hτ, one_smul]; exact hvH h h.property))
   have hdiag : ∀ g, gradedDiag (extTensorGrading k i d) (X (ρt g)) = X (σ' g : Matrix _ _ K) := by
     intro g
     rw [gradedDiag_extTensorHom k i (hup g), hσ']

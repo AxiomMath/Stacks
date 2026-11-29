@@ -71,12 +71,14 @@ vanishing of the higher direct images, Stacks 073H,
 * [Stacks Project, Lemma 69.3.3 (Tag 073H)](https://stacks.math.columbia.edu/tag/073H)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open Stacks.Cohomology.SiteModules Stacks.Topos.AbelianPushforward
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
   AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
@@ -96,34 +98,39 @@ algebraic spaces is the direct image, along the morphism of small étale topoi
 The underlying sheaves of sets agree on the nose. -/
 def toSheafModulePushforwardIso (f : X ⟶ Y) :
     modulePushforward B S hS f ⋙ SheafOfModules.toSheaf
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.1 Y.2).O)) ≅
+        ((Stacks.SheafOfModules.Tensor.ringSheaf
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O)) ≅
       SheafOfModules.toSheaf
-          ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)) ⋙
-        Stacks.Topos.AbelianPushforward.abelianPushforward (smallEtaleRingedSite B S hS X.1 X.2).J
+          ((Stacks.SheafOfModules.Tensor.ringSheaf
+              (smallEtaleRingedSite B S hS X.obj X.property).O)) ⋙
+        Stacks.Topos.AbelianPushforward.abelianPushforward (smallEtaleRingedSite B S hS X.obj
+            X.property).J
           (smallToposMorphismTypeU B S hS f) := by
   have := modulePushforward_additive B S hS f
   have : (SheafOfModules.toSheaf
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.1 Y.2).O))).Additive :=
+        (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Additive :=
     { map_add := rfl }
   have hF : (modulePushforward B S hS f ⋙ SheafOfModules.toSheaf
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.1 Y.2).O))).Additive :=
+        (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Additive :=
     Functor.instAdditiveComp _ _
   have : (SheafOfModules.toSheaf
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.1 X.2).O))).Additive :=
+        (smallEtaleRingedSite B S hS X.obj X.property).O))).Additive :=
     { map_add := rfl }
-  have : (Stacks.Topos.AbelianPushforward.abelianPushforward (smallEtaleRingedSite B S hS X.1 X.2).J
+  have : (Stacks.Topos.AbelianPushforward.abelianPushforward
+      (smallEtaleRingedSite B S hS X.obj X.property).J
       (smallToposMorphismTypeU B S hS f)).Additive :=
     Stacks.Topos.AbelianPushforward.abelianPushforward_additive _ _
   have hG : (SheafOfModules.toSheaf
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)) ⋙
-        Stacks.Topos.AbelianPushforward.abelianPushforward (smallEtaleRingedSite B S hS X.1 X.2).J
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)) ⋙
+        Stacks.Topos.AbelianPushforward.abelianPushforward
+            (smallEtaleRingedSite B S hS X.obj X.property).J
           (smallToposMorphismTypeU B S hS f)).Additive :=
     Functor.instAdditiveComp _ _
   exact @Stacks.Cohomology.abelianSheafNatIsoOfUnderlying _ _ _ _ _ _
-    (smallEtaleRingedSite B S hS Y.1 Y.2).J _ _ hF hG (Iso.refl _)
+    (smallEtaleRingedSite B S hS Y.obj Y.property).J _ _ hF hG (Iso.refl _)
 
 /-- **The hypothesis `hvanish` of
 `AlgebraicGeometry.Space.cohomologyCollapseIsoOfIsAffineHomOfChartwise`
@@ -133,7 +140,7 @@ and `𝓕` a quasi-coherent `𝒪_X`-module. For every étale scheme chart `V` o
 `f' : V ×_Y X ⟶ V` has vanishing higher direct images on `𝓕|_{V ×_Y X}` in every positive
 degree. -/
 theorem chartwiseIsZeroHigherDirectImage_of_isQuasicoherent (f : X ⟶ Y)
-    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
+    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : F.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
     ChartwiseIsZeroHigherDirectImage B S hS f (relativelyRepresentable_of_isAffineHom B S hS f hf)
       F n := fun V =>
@@ -155,20 +162,20 @@ hypotheses discharged: the vanishing of the higher direct images is Stacks 073H,
 and the acyclicity of the direct image of an injective is
 `AlgebraicGeometry.Space.acyclicPushforwardOfInjective`. -/
 def cohomologyCollapseIsoOfIsAffineHomOfIsQuasicoherent (f : X ⟶ Y)
-    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
+    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS X.1 X.2
-    have := enoughInjectives_modules B S hS Y.1 Y.2
+    have := hasInjectiveResolutions_modules B S hS X.obj X.property
+    have := enoughInjectives_modules B S hS Y.obj Y.property
     (((modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.1 Y.2).O))).rightDerived i).obj F ≅
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived i).obj F ≅
       ((globalSectionsFunctor.{u + 1, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.1 Y.2).O))).rightDerived i).obj
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived i).obj
         ((modulePushforward B S hS f).obj F)) :=
-  have := hasInjectiveResolutions_modules B S hS X.1 X.2
-  have := enoughInjectives_modules B S hS Y.1 Y.2
-  have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS Y.1 Y.2
+  have := hasInjectiveResolutions_modules B S hS X.obj X.property
+  have := enoughInjectives_modules B S hS Y.obj Y.property
+  have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS Y.obj Y.property
   Stacks.RightDerivedComp.objIsoOfAcyclicImage _ _
     (fun n hn => isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherent
       B S hS f hf F hF n hn)

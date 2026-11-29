@@ -152,7 +152,7 @@ finite type.** This is (4) ⇒ (2) of [Stacks, Tag 01XZ], which needs no hypothe
 the affine opens cover, and over each of them the module is the sheaf associated with a finite
 module. -/
 theorem isFiniteType_of_forall_moduleFinite_sections {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] (h : ∀ U : X.affineOpens, Module.Finite Γ(X, U.1) Γ(F, U.1)) :
+    [F.IsQuasicoherent] (h : ∀ U : X.affineOpens, Module.Finite Γ(X, U.val) Γ(F, U.val)) :
     F.IsFiniteType :=
   (isQuasicoherent_isFiniteType_of_cover_isFiniteTildeOn F
     (exists_affineOpenCover_isFiniteTildeOn F fun U hU =>
@@ -187,7 +187,7 @@ quasi-compact and quasi-separated; it is kept as the tag states it. -/
 theorem rightDerived_pushforward_isFiniteType_of_isProper_of_forall_moduleFinite_sections
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (d : ℕ) (F : X.Modules) [F.IsQuasicoherent]
     (h : ∀ V : Y.affineOpens,
-      Module.Finite Γ(Y, V.1) Γ(((Scheme.Modules.pushforward f).rightDerived d).obj F, V.1)) :
+      Module.Finite Γ(Y, V.val) Γ(((Scheme.Modules.pushforward f).rightDerived d).obj F, V.val)) :
     (((Scheme.Modules.pushforward f).rightDerived d).obj F).IsFiniteType :=
   isFiniteType_of_forall_moduleFinite_sections _ h
 

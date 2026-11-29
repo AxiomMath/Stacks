@@ -39,6 +39,11 @@ These eigenvectors are bounded independently of `e`
 * `AlgebraicGeometry.exists_forall_encard_invariant_zmod_le_of_isProper`: the bound.
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -165,7 +170,7 @@ theorem exists_forall_encard_invariant_zmod_le_of_isProper
         χ ∈ S e → ∃ (χ' : ↥(H ⊓ U ⊔ (Subgroup.zpowers (φ ^ U.index)).topologicalClosure) →
             ZMod (ℓ ^ e)) (hadd : ∀ a b, χ' (a * b) = χ' a + χ' b)
           (D : CharacterTorsorData x χ' hadd Y eY),
-          (∀ n : ↥(H ⊓ U), χ' ⟨n, Subgroup.mem_sup_left n.2⟩ = χ n) ∧
+          (∀ n : ↥(H ⊓ U), χ' ⟨n, Subgroup.mem_sup_left n.property⟩ = χ n) ∧
           c = torsorIsoClassesEquivH1 _ (Quotient.mk _ (D.baseTorsor (hζ e)
             (pullback.snd r (spectrumMap K₀ K)) (pullback.fst r (spectrumMap K₀ K)))) := by
     intro e χ
@@ -189,7 +194,7 @@ theorem exists_forall_encard_invariant_zmod_le_of_isProper
     funext n
     rw [← hres₁ n, ← hres₂ n]
     refine CharacterTorsorData.eq_of_baseTorsor_eq f heY r hr (hζ e) D₁ D₂ h _ ?_
-    exact (MonoidHom.mem_ker).1 n.2.1
+    exact (MonoidHom.mem_ker).1 n.property.1
   have htor : ∀ e, ∀ χ ∈ S e, ((ℓ : ℤ) ^ e) • Φ e χ = 0 := by
     intro e χ _
     change ((ℓ : ℤ) ^ e) • h1RootsOfUnityToPicard.{u + 1, 0, u} _ (ℓ ^ e) (c e χ) = 0

@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.FinitePresentationBaseChan
 public import StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange
 public import StacksFrontier.AlgebraicGeometry.Spaces.SubspacePreimage
 public import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.FlatLocalAtSource
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The Hilbert functor of an algebraic space over a base (Stacks 0CZY)

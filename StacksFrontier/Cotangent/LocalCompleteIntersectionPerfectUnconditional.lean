@@ -242,7 +242,7 @@ theorem isZero_homology_cotangentComplexDerived_of_isLocalCompleteIntersection
       (isGE_cotangentComplexDerivedBaseChange_of_isPolynomialAlgebra A P.Ring B hpoly) i
       (by omega)
   have h₃ : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} B) i).obj
-      (fundamentalVertex₃.{u, u} P.Ring B)) :=
+      (fundamentalVertex₃.{u} P.Ring B)) :=
     (isZero_homology_cotangentComplex_of_isKoszulRegular_unconditional P.Ring
       (CommAlgCat.of P.Ring B) P.algebraMap_surjective
       (isKoszulRegular_ker_algebraMap_of_isLocalCompleteIntersection P hlci) i hi).of_iso

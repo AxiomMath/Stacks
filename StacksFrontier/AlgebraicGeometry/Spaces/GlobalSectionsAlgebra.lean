@@ -231,14 +231,14 @@ theorem isIdempotentElem_eq_of_basicOpen (Y : Scheme.{u}) (e : Γ(Y, ⊤))
     ((∀ x : Y, x ∈ Y.basicOpen e) → e = 1) ∧ ((∀ x : Y, x ∉ Y.basicOpen e) → e = 0) := by
   constructor
   · intro h
-    apply TopCat.Presheaf.section_ext ⟨Y.presheaf, Y.sheaf.2⟩
+    apply TopCat.Presheaf.section_ext ⟨Y.presheaf, Y.sheaf.property⟩
     intro x hx
     rw [map_one]
     exact (IsIdempotentElem.iff_eq_one_of_isUnit
       ((Y.mem_basicOpen_top e x).mp (h x))).mp
       (he.map (Y.presheaf.germ ⊤ x hx).hom)
   · intro h
-    apply TopCat.Presheaf.section_ext ⟨Y.presheaf, Y.sheaf.2⟩
+    apply TopCat.Presheaf.section_ext ⟨Y.presheaf, Y.sheaf.property⟩
     intro x hx
     rw [map_zero]
     exact (IsLocalRing.isIdempotentElem_eq_zero_or_one
@@ -334,22 +334,22 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- An étale chart of `F` restricted to an open subscheme of its source. -/
 noncomputable def chartOpenRestriction (U : SmallEtale B S hS F)
-    (V : ((BigFppfOver.toScheme B S hS).obj U.1.left).Opens) : SmallEtale B S hS F := by
+    (V : ((BigFppfOver.toScheme B S hS).obj U.obj.left).Opens) : SmallEtale B S hS F := by
   let hV : B.Contains V.toScheme :=
-    Scheme.size_lt_of_isOpenImmersion V.ι U.1.left.left.property
-  let i : B.obj hV ⟶ U.1.left.left :=
-    B.inclusion.preimage (X := B.obj hV) (Y := U.1.left.left) V.ι
-  let W : BigFppfOver B S hS := Over.mk (i ≫ U.1.left.hom)
-  let g : W ⟶ U.1.left := Over.homMk i (by simp [W])
-  refine ⟨CostructuredArrow.mk (yoneda.map g ≫ U.1.hom), ?_⟩
-  refine etale_comp_of_scheme B S hS g U.1.hom ?_ U.2
+    Scheme.size_lt_of_isOpenImmersion V.ι U.obj.left.left.property
+  let i : B.obj hV ⟶ U.obj.left.left :=
+    B.inclusion.preimage (X := B.obj hV) (Y := U.obj.left.left) V.ι
+  let W : BigFppfOver B S hS := Over.mk (i ≫ U.obj.left.hom)
+  let g : W ⟶ U.obj.left := Over.homMk i (by simp [W])
+  refine ⟨CostructuredArrow.mk (yoneda.map g ≫ U.obj.hom), ?_⟩
+  refine etale_comp_of_scheme B S hS g U.obj.hom ?_ U.property
   have hgi : (BigFppfOver.toScheme B S hS).map g = V.ι := B.inclusion.map_preimage _
   rw [hgi]
   infer_instance
 
 /-- The inclusion of a chart restricted to an open subscheme into the chart. -/
 noncomputable def chartOpenRestrictionHom (U : SmallEtale B S hS F)
-    (V : ((BigFppfOver.toScheme B S hS).obj U.1.left).Opens) :
+    (V : ((BigFppfOver.toScheme B S hS).obj U.obj.left).Opens) :
     chartOpenRestriction B S hS F U V ⟶ U :=
   ObjectProperty.homMk (CostructuredArrow.homMk
     (Over.homMk (B.inclusion.preimage V.ι)) (by rfl))
@@ -357,7 +357,7 @@ noncomputable def chartOpenRestrictionHom (U : SmallEtale B S hS F)
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.chartOpenRestrictionHom` is
 the inclusion of the open subscheme. -/
 theorem chartOpenRestrictionHom_toScheme (U : SmallEtale B S hS F)
-    (V : ((BigFppfOver.toScheme B S hS).obj U.1.left).Opens) :
+    (V : ((BigFppfOver.toScheme B S hS).obj U.obj.left).Opens) :
     (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map
       (chartOpenRestrictionHom B S hS F U V) = V.ι :=
   B.inclusion.map_preimage _
@@ -376,7 +376,7 @@ theorem pointsMap_chart_hom {U W : SmallEtale B S hS F} (g : W ⟶ U)
 /-- A morphism of étale charts whose image lies in an open subscheme of the target factors
 through the restriction of the target to that subscheme. -/
 theorem chartOpenRestriction_fac {U W : SmallEtale B S hS F}
-    (V : ((BigFppfOver.toScheme B S hS).obj U.1.left).Opens) (g : W ⟶ U)
+    (V : ((BigFppfOver.toScheme B S hS).obj U.obj.left).Opens) (g : W ⟶ U)
     (hg : Set.range ((BigFppfOver.toScheme B S hS).map g.hom.left) ⊆ (V : Set _)) :
     ∃ l : W ⟶ chartOpenRestriction B S hS F U V,
       l ≫ chartOpenRestrictionHom B S hS F U V = g := by
@@ -504,7 +504,7 @@ theorem isConnected_connectedComponentCarrier (c : ConnectedComponents (points B
 /-- Étale charts whose entire image on points lies in a specified connected component. -/
 def componentChartProperty (c : ConnectedComponents (points B S hS F)) :
     ObjectProperty (SmallEtale B S hS F) :=
-  fun U => Set.range (pointsMap B S hS (yoneda.obj U.1.left) U.1.hom) ⊆
+  fun U => Set.range (pointsMap B S hS (yoneda.obj U.obj.left) U.obj.hom) ⊆
     connectedComponentCarrier B S hS F c
 
 /-- The full subcategory of the small étale site cut out by the charts lying in one

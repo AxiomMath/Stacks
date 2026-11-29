@@ -494,7 +494,7 @@ theorem exists_smul_extPrecompGlobalSections_eq_zero_of_mem [IsLocalRing S.A]
         LocalizedModule.mk 0 1 from (LocalizedModule.zero_mk 1).symm,
     LocalizedModule.mk_eq] at hmk
   obtain ⟨c, hc⟩ := hmk
-  refine ⟨(c : S.A), c.2, ?_⟩
+  refine ⟨(c : S.A), c.property, ?_⟩
   simp only [one_smul, smul_zero] at hc
   exact hc
 

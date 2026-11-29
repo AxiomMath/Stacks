@@ -533,13 +533,13 @@ private def differentialsModPowComparison (e : ℕ) :
         pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e •
           (⊤ : Submodule (dividedPowerPolynomialRing A W)
             (dividedPowerDifferentials (A := A) (canonicalDividedPowers A W)))) :=
-  (completedDifferentialsModPowEquiv p A W cdp e).1.trans
+  (completedDifferentialsModPowEquiv p A W cdp e).val.trans
     (differentialsQuotientInfEquiv (A := A) (augmentationIdeal A W)
       (canonicalDividedPowers A W)
       (pAdicIdeal (A := dividedPowerPolynomialRing A W) p ^ e)
       (augmentationIdeal_inf_isSubDPIdeal p A W e)
       (fun _ hx => dividedPowerDifferential_mem_pAdicPow _
-        (canonicalDividedPowers A W) p e hx)).1.toAddEquiv.symm
+        (canonicalDividedPowers A W) p e hx)).val.toAddEquiv.symm
 
 private def completedRingAugmentationAt (e : ℕ) :
     completedRing p A W →ₐ[A] A ⧸ pAdicIdeal (A := A) p ^ e :=

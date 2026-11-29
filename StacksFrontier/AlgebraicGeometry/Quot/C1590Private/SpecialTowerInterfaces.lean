@@ -96,7 +96,7 @@ def towerTransitionAlgHom (n : ℕ) :
     letI := fun m => (towerLimitProj f m).toAlgebra
     R (n + 1) →ₐ[limit f] R n :=
   letI := fun m => (towerLimitProj f m).toAlgebra
-  { f n with commutes' := fun r => r.2 n }
+  { f n with commutes' := fun r => r.property n }
 
 /-- **Étale base change commutes with the limit of the tower.** For every étale
 `lim Rₙ`-algebra `C`, every compatible sequence of elements of `C ⊗ Rₙ` comes from exactly one
@@ -162,8 +162,8 @@ def SpecialTowerOpenVersality : Prop :=
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx
 
 /-! ### The two-chart datum: shared by (C), (D) and (E) -/

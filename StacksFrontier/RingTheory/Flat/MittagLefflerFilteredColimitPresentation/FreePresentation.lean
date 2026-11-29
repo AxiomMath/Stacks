@@ -177,7 +177,7 @@ private theorem exists_filteredColimit_free_of_isFlatOverAt
     exact hz.2
   obtain ⟨Otop, hxO, hOavoid⟩ :=
     exists_open_mem_avoiding_finite_specializations x badSource hbadSourceFinite hbadSource
-  let O : X.Opens := ⟨Otop, Otop.2⟩
+  let O : X.Opens := ⟨Otop, Otop.is_open'⟩
   obtain ⟨X₁, hX₁aff, hxX₁, hX₁sub⟩ :=
     exists_isAffineOpen_mem_and_subset (U := O) (x := x) hxO
   let i₁ : X₁.toScheme ⟶ X := X₁.ι
@@ -618,7 +618,7 @@ public theorem exists_filteredColimit_free_with_injective_reduction
       Function.Bijective (fun m : N => (r : C) • m) := by
     have hnot : algebraMap C B (r : C) ∉ maximalIdeal B := by
       intro hr
-      exact r.2 (Ideal.mem_comap.mpr hr)
+      exact r.property (Ideal.mem_comap.mpr hr)
     have hu : IsUnit (algebraMap C B (r : C)) :=
       IsLocalRing.notMem_maximalIdeal.mp hnot
     exact @bijective_smul_of_isUnit_algebraMap C B N _ _ _ _ _ _ hst (r : C) hu
@@ -762,7 +762,7 @@ public theorem exists_filteredColimit_free_with_injective_reduction
       Function.Bijective (fun m : N' => (r : C') • m) := by
     have hrC : eC (r : C') ∉ Q := by
       intro h
-      exact r.2 (Ideal.mem_comap.mpr h)
+      exact r.property (Ideal.mem_comap.mpr h)
     have hrB : algebraMap C B (eC (r : C')) ∉ maximalIdeal B := by
       intro h
       exact hrC (Ideal.mem_comap.mpr h)
@@ -775,7 +775,7 @@ public theorem exists_filteredColimit_free_with_injective_reduction
   have symm_mem_primeCompl (s : Q.primeCompl) : eC.symm (s : C) ∈ Q'.primeCompl := by
     change eC (eC.symm s) ∉ Q
     rw [eC.apply_symm_apply]
-    exact s.2
+    exact s.property
   have hlocQ' : IsLocalizedModule Q'.primeCompl fQ' := by
     classical
     refine isLocalizedModule_of_bijective_smul _ _ hunitQ' ?_ ?_

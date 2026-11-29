@@ -117,7 +117,7 @@ theorem partialSup_pointIdeals (r j : ℕ) (hj : j ≤ r) :
       pointIdeal j') ⟨i, hir⟩ hi
   · refine iSup₂_le fun j' hj' => ?_
     have h := (partialSup_le_iff (pointIdeals r) _ j).mp le_rfl (j' : ℕ) hj'
-    rwa [pointIdeals_of_lt j'.2] at h
+    rwa [pointIdeals_of_lt j'.isLt] at h
 
 /-- The multiplication maps `I_j ⊗ (B ⧸ (I_0 + ⋯ + I_{j - 1})) → B ⧸ (I_0 + ⋯ + I_{j - 1})` are
 injective for `j < r`. -/
@@ -211,12 +211,12 @@ theorem false_of_linearEquiv_window (n r : ℕ) {A : Type} [CommRing A] [Algebra
   let f₄ : ((s : Fin n) →
         torus (Fin r) ⊗[torus ℕ] pointFam ((finSumFinEquiv (Sum.inl s) : Fin (n + r)) : ℕ))
       ≃ₗ[torus (Fin r)] (Fin n → torus (Fin r)) :=
-    LinearEquiv.piCongrRight fun s => tensorPointEquivSelf _ (hu₁ _ s.2) (hv₁ _ s.2)
+    LinearEquiv.piCongrRight fun s => tensorPointEquivSelf _ (hu₁ _ s.isLt) (hv₁ _ s.isLt)
   let f₅ : ((t : Fin r) →
         torus (Fin r) ⊗[torus ℕ] pointFam ((finSumFinEquiv (Sum.inr t) : Fin (n + r)) : ℕ))
       ≃ₗ[torus (Fin r)] ModTwoInvariant.idealPi (pointIdeals r) r :=
     LinearEquiv.piCongrRight fun t => tensorPointEquiv (hu₂ t) (hv₂ t) ≪≫ₗ
-      LinearEquiv.ofEq _ _ (pointIdeals_of_lt t.2).symm
+      LinearEquiv.ofEq _ _ (pointIdeals_of_lt t.isLt).symm
   let e₂ : (torus (Fin r) ⊗[torus ℕ] pointPi (n + r)) ≃ₗ[torus (Fin r)]
       (Fin n → torus (Fin r)) × ModTwoInvariant.idealPi (pointIdeals r) r :=
     f₁ ≪≫ₗ f₂ ≪≫ₗ f₃ ≪≫ₗ f₄.prodCongr f₅

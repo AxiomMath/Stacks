@@ -274,7 +274,7 @@ private noncomputable def valuationRingEquivSubring
   · exact fun a b hab => IsFractionRing.injective A (FractionRing A)
       ((genericResidueFractionEquiv e).injective (congrArg Subtype.val hab))
   · intro b
-    obtain ⟨a, ha⟩ := (mem_valuationSubringOfGenericResidueIso_iff e b).mp b.2
+    obtain ⟨a, ha⟩ := (mem_valuationSubringOfGenericResidueIso_iff e b).mp b.property
     exact ⟨a, Subtype.ext ha⟩
 
 private noncomputable def restrictedValuationSubring
@@ -300,9 +300,9 @@ private lemma valuationSubringCap_local_factor
   let A := intersectionSubring (K := K) B
   let jA : R →+* A := i.codRestrict A.toSubring (fun r => by
     change algebraMap K L (i r) ∈ B
-    exact (congrArg (fun h : R →+* L => h r) hcomp) ▸ (j r).2)
+    exact (congrArg (fun h : R →+* L => h r) hcomp) ▸ (j r).property)
   let k : A →+* B := ((algebraMap K L).comp A.subtype).codRestrict
-    B.toSubring (fun a => a.2)
+    B.toSubring (fun a => a.property)
   have hkj : k.comp jA = j := by
     ext r
     exact congrArg (fun h : R →+* L => h r) hcomp
@@ -530,7 +530,7 @@ private lemma isClosed_asFiber_fiberι_iff
     IsClosed ({f.asFiber (f.fiberι s w)} : Set (f.fiber (f (f.fiberι s w)))) ↔
       IsClosed ({w} : Set (f.fiber s)) := by
   let v := f.fiberι s w
-  have hv : f v = s := (f.fiberHomeo s w).2
+  have hv : f v = s := (f.fiberHomeo s w).property
   let e : f.fiber s ≃ₜ f.fiber (f v) := fiberHomeoOfEq f hv.symm
   have he : e w = f.asFiber v := by
     apply (f.fiberι (f v)).isEmbedding.injective
@@ -711,7 +711,7 @@ private lemma injective_quotient_span_algebraMap_localization_atPrime
   have : Module.Flat A₁ C := flat_of_injective_algebraMap hαinj
   have : Module.Flat A₁ D := Module.Flat.trans A₁ C D
   have : IsLocalHom (algebraMap A₁ D) := by
-    apply ((IsLocalRing.local_hom_TFAE _).out 5 1).mp
+    apply ((IsLocalRing.local_hom_tfae _).out 5 1).mp
     change (IsLocalRing.maximalIdeal D).under A₁ = _
     rw [← Ideal.under_under (A := A₁) (B := C),
       IsLocalization.AtPrime.under_maximalIdeal D q]
@@ -846,8 +846,8 @@ private lemma exists_mem_notMem_minimalPrimes_map_maximalIdeal
       (PrimeSpectrum.le_iff_specializes _ _).mpr (specializes_iff_mem_closure.mpr hz)
     have hleR : qOver ≤ eG.symm z :=
       eG.le_iff_le.mp (by simpa only [eG.apply_symm_apply] using hle)
-    have heqR : q = (eG.symm z).1 :=
-      ‹q.IsMaximal›.eq_of_le (eG.symm z).2.1.ne_top hleR
+    have heqR : q = (eG.symm z).val :=
+      ‹q.IsMaximal›.eq_of_le (eG.symm z).property.1.ne_top hleR
     have heqOver : qOver = eG.symm z := Subtype.ext heqR
     have heq : qG = z := (congrArg eG heqOver).trans (eG.apply_symm_apply z)
     exact Set.mem_singleton_iff.mpr heq.symm
@@ -861,14 +861,14 @@ private lemma exists_mem_notMem_minimalPrimes_map_maximalIdeal
     Algebra.FiniteType.isNoetherianRing mA.ResidueField _
   let H : Set (PrimeSpectrum (mA.Fiber R)) := {w | IsMin w}
   have hHfinite : H.Finite := PrimeSpectrum.finite_setOfPred_isMin (mA.Fiber R)
-  let ρ : PrimeSpectrum (mA.Fiber R) → Ideal R := fun w => (eG.symm w).1
+  let ρ : PrimeSpectrum (mA.Fiber R) → Ideal R := fun w => (eG.symm w).val
   let t : Finset (Ideal R) := (hHfinite.image ρ).toFinset
   have ht : ∀ p ∈ t, p.IsPrime ∧ p ≠ q := by
     intro p hp
     have hp' : p ∈ ρ '' H := by
       simpa only [t, Set.Finite.mem_toFinset] using hp
     obtain ⟨w, hwmin, rfl⟩ := hp'
-    refine ⟨(eG.symm w).2.1, fun heq ↦ ?_⟩
+    refine ⟨(eG.symm w).property.1, fun heq ↦ ?_⟩
     have heqOver : eG.symm w = qOver := Subtype.ext heq
     have hwq : w = qG := (eG.apply_symm_apply w).symm.trans (congrArg eG heqOver)
     have hcomp : PrimeSpectrum.zeroLocus (qG.asIdeal : Set (mA.Fiber R)) ∈
@@ -887,9 +887,9 @@ private lemma exists_mem_notMem_minimalPrimes_map_maximalIdeal
     have : p.LiesOver mA := ⟨hlie.symm⟩
     let pOver : mA.primesOver R := ⟨p, inferInstance, inferInstance⟩
     have hpOverMin : IsMin pOver := fun b hb =>
-      hp.2 ⟨b.2.1, Ideal.map_le_iff_le_comap.mpr b.2.2.1.le⟩ hb
+      hp.2 ⟨b.property.1, Ideal.map_le_iff_le_comap.mpr b.property.2.over.le⟩ hb
     have hρw : ρ (eG pOver) = p := by
-      change (eG.symm (eG pOver)).1 = p
+      change (eG.symm (eG pOver)).val = p
       rw [eG.symm_apply_apply]
     simp only [t, Set.Finite.mem_toFinset]
     exact ⟨eG pOver, (eG.isMin_apply).mpr hpOverMin, hρw⟩
@@ -1069,7 +1069,7 @@ private lemma exists_gt_mem_of_not_isMaximal
   have hgenericComapR (Q : Ideal G) [Q.IsPrime] :
       (Q.comap fR).comap αR = ⊥ :=
     ((PrimeSpectrum.primesOverOrderIsoFiber A₁ R (⊥ : Ideal A₁)).symm
-      (⟨Q, inferInstance⟩ : PrimeSpectrum G)).2.2.1.symm
+      (⟨Q, inferInstance⟩ : PrimeSpectrum G)).property.2.over.symm
   obtain ⟨jNew, hjNew, hjNewne, hjNewq, hjNewA, hcnotjNew⟩ :=
     exists_isPrime_le_comap_eq_bot_notMem M_R rfl hαRinj qR hqRover hmAne hposG hgenericComapR
       hcGne
@@ -1190,7 +1190,7 @@ private lemma exists_basicOpen_subset_of_mem_fiber {Z S : Scheme.{u}} [IsAffine 
     (TopologicalSpace.Opens.isBasis_iff_nbhd.mp (isBasis_basicOpen Z))
       (show zv ∈ (⟨O, hO⟩ : Z.Opens) from hzO)
   refine ⟨c, hzbasic, fun w hw => ?_⟩
-  let zw : pZ ⁻¹' ({η} : Set S) := ⟨pZ.fiberι η w, (pZ.fiberHomeo η w).2⟩
+  let zw : pZ ⁻¹' ({η} : Set S) := ⟨pZ.fiberι η w, (pZ.fiberHomeo η w).property⟩
   have hzwW : zw ∈ W := by
     rw [← hpre]
     exact hbasicO hw
@@ -1278,7 +1278,7 @@ private lemma exists_closed_specialization_affine_integral
   have hgenericComap (Q : Ideal F) [Q.IsPrime] :
       (Q.comap fC).comap α = ⊥ :=
     ((PrimeSpectrum.primesOverOrderIsoFiber A₁ C (⊥ : Ideal A₁)).symm
-      (⟨Q, inferInstance⟩ : PrimeSpectrum F)).2.2.1.symm
+      (⟨Q, inferInstance⟩ : PrimeSpectrum F)).property.2.over.symm
   have hmAne : IsLocalRing.maximalIdeal A₁ ≠ (⊥ : Ideal A₁) := by
     intro heq
     apply hηAne
@@ -1342,7 +1342,7 @@ private lemma exists_closed_specialization_affine_integral
       rwa [hw₂, Scheme.inv_hom_apply Z.isoSpec ξ₂] at hh
     have hQA : Q.comap α = ⊥ := by
       have hwbase : pZ (pZ.fiberι ηA w) = ηA :=
-        (pZ.fiberHomeo ηA w).2
+        (pZ.fiberHomeo ηA w).property
       have hφ : φ (Z.isoSpec.hom (pZ.fiberι ηA w)) = ηA :=
         (congrArg (fun m : Z ⟶ Spec (.of A₁) => m (pZ.fiberι ηA w)) hfactor).trans hwbase
       have hcomap := congrArg PrimeSpectrum.asIdeal hφ
@@ -1400,7 +1400,7 @@ private lemma isIso_residueFieldMap_genericPoint_of_valuationSubring {S : Scheme
 private lemma isLocalHom_codRestrict_intersectionSubring {K L : Type u} [Field K] [Field L]
     [Algebra K L] (B : ValuationSubring L) :
     IsLocalHom (((algebraMap K L).comp (intersectionSubring (K := K) B).subtype).codRestrict
-      B.toSubring (fun a => a.2)) := by
+      B.toSubring (fun a => a.property)) := by
   refine ⟨fun a ha => ?_⟩
   obtain ⟨b, hb⟩ := isUnit_iff_exists_inv.mp ha
   have hfield : algebraMap K L (a : K) * (b : L) = 1 := by
@@ -1415,7 +1415,7 @@ private lemma isLocalHom_codRestrict_intersectionSubring {K L : Type u} [Field K
     have hbeq : (b : L) = (algebraMap K L (a : K))⁻¹ :=
       eq_inv_of_mul_eq_one_left (by simpa only [mul_comm] using hfield)
     rw [map_inv₀, ← hbeq]
-    exact b.2
+    exact b.property
   exact isUnit_iff_exists_inv.mpr ⟨⟨(a : K)⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩
 
 /-- Let `p : P ⟶ Spec A₁` be locally of finite type over a valuation ring `A₁` which is not a
@@ -1439,7 +1439,7 @@ private lemma exists_closed_specialization_over_valuationRing
   obtain ⟨V, hVaffine, hxA'V, _⟩ :=
     exists_isAffineOpen_mem_and_subset (X := P) (x := xA')
       (U := ⊤) (Set.mem_univ xA')
-  have hxAV : xA ∈ V.1 := hspecA.mem_open V.2 hxA'V
+  have hxAV : xA ∈ V.carrier := hspecA.mem_open V.is_open' hxA'V
   let Y : Scheme.{u} := V.toScheme
   let xv : Y := ⟨xA, hxAV⟩
   let xv' : Y := ⟨xA', hxA'V⟩
@@ -1566,7 +1566,7 @@ private lemma exists_closed_specialization_near_distinct_base
           S.fromSpecResidueField (f x) :=
     valuation_local_factor_maps_endpoints (hxx'.map f.continuous) A₁ jS hjSlocal hjS
   let k : A₁ →+* B₁ := ((f.residueFieldMap x).hom.comp A₁.subtype).codRestrict
-    B₁.toSubring (fun a => a.2)
+    B₁.toSubring (fun a => a.property)
   have hklocal : IsLocalHom k := isLocalHom_codRestrict_intersectionSubring B₁
   let q : Spec (.of B₁) ⟶ Spec (.of A₁) := Spec.map (CommRingCat.ofHom k)
   let φ₁ : Spec (.of B₁) ⟶ X :=

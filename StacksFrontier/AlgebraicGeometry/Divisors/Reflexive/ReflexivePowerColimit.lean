@@ -605,9 +605,9 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
   have hN := noetherianSpace_of_isAffineOpen W hW
   have hc : IsCompact ((V ⊓ W : X.Opens) : Set X) := by
     rw [Opens.coe_inf, Set.inter_comm, ← Subtype.image_preimage_coe]
-    exact (@NoetherianSpace.isCompact _ _ hN _).image continuous_subtype_val
+    exact (@NoetherianSpace.isCompact _ _ hN _).image continuous_subtypeVal
   choose D hDaff hyD hDle e g hσ hUD using
-    fun y : {y : X // y ∈ V ⊓ W} => hchart y.1 y.2.1 (V ⊓ W) y.2
+    fun y : {y : X // y ∈ V ⊓ W} => hchart y.val y.property.1 (V ⊓ W) y.property
   have hDW : ∀ y, D y ≤ W := fun y => (hDle y).trans inf_le_right
   choose nn ηη hηη using fun y => exists_leg_app_eq_of_chart F σ U hstep (D y) (hDaff y) (e y)
     (g y) (hσ y) (hUD y)
@@ -616,15 +616,15 @@ theorem exists_leg_app_eq_of_isAffineOpen (U : X.Opens)
   obtain ⟨t, ht⟩ := hc.elim_finite_subcover (fun y : {y : X // y ∈ V ⊓ W} => (D y : Set X))
     (fun y => (D y).isOpen) (fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hyD _⟩)
   set N := t.sup nn
-  have hle : ∀ i : t, nn i.1 ≤ N := fun i => Finset.le_sup i.2
-  have hcover : V ⊓ W ≤ iSup fun i : t => D i.1 := fun x hx => by
+  have hle : ∀ i : t, nn i.val ≤ N := fun i => Finset.le_sup i.property
+  have hcover : V ⊓ W ≤ iSup fun i : t => D i.val := fun x hx => by
     obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (ht hx)
     exact Opens.mem_iSup.mpr ⟨⟨i, hi⟩, hxi⟩
-  obtain ⟨η', hleg'⟩ := exists_leg_app_eq_of_cover F σ U hstep hgU N (fun i : t => D i.1)
-    (fun i => hDle i.1) hcover inf_le_right ξ
-    (fun i => Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE (hle i))) (D i.1)
-      (ηη i.1))
-    fun i => (leg_app_map F σ U hstep (hle i) _ _).trans (hηη i.1)
+  obtain ⟨η', hleg'⟩ := exists_leg_app_eq_of_cover F σ U hstep hgU N (fun i : t => D i.val)
+    (fun i => hDle i.val) hcover inf_le_right ξ
+    (fun i => Scheme.Modules.Hom.app ((reflexivePowerModules F σ).map (homOfLE (hle i))) (D i.val)
+      (ηη i.val))
+    fun i => (leg_app_map F σ U hstep (hle i) _ _).trans (hηη i.val)
   obtain ⟨η, hη⟩ := (bijective_resF_inf_of_two_le_codimension V hV
     (reflexivePower F N).obj.obj (isReflexive_reflexivePower F N) W).2 η'
   refine ⟨N, η, ?_⟩

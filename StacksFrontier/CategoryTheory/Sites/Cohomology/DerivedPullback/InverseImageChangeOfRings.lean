@@ -101,7 +101,7 @@ the library supplies `PreservesFiniteLimits` for the module pullback —
 the Stacks 06YY and Stacks 07A6 developments both
 take it as an instance *hypothesis*.
 
-**Universes.**  Everything is at `RingedTopos.{u, u, u}` with the site small in the universe of
+**Universes.**  Everything is at `RingedSite.{u, u, u}` with the site small in the universe of
 the sections.  This narrowing is **inherited, not chosen here**, and it is forced four
 independent ways on this chain; the four forcings are recorded in the implementation notes of
 the Stacks 05VD reduction.  The change-of-rings section below adds no
@@ -228,7 +228,7 @@ section Reduction
 
 open StacksPullbackFactorization
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -236,19 +236,29 @@ variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
+omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
+    [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify Y.J AddCommGrpCat.{u}]
+    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `h^*` is additive.  `AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive`
 applies, but instance *search* does not find it at the `auxHomH f` spelling — the side
 conditions it carries are stated for the auxiliary ringed topos and have to be seated one at a
 time — so it is restated here at that spelling. -/
-instance pullbackTopos_auxHomH_additive (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
+theorem pullbackTopos_auxHomH_additive (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     (auxHomH f).pullbackTopos.Additive :=
   AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive (auxHomH f)
 
+attribute [local instance] Stacks.Sheaves.InverseImageExactness.pullbackTopos_auxHomH_additive
+
+omit [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
+    [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify Y.J AddCommGrpCat.{u}]
+    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `g^*` is additive, restated at the `auxHomG f` spelling for the same reason as
 `pullbackTopos_auxHomH_additive`. -/
-instance pullbackTopos_auxHomG_additive (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
+theorem pullbackTopos_auxHomG_additive (f : AlgebraicGeometry.RingedToposSiteHom X Y) :
     (auxHomG f).pullbackTopos.Additive :=
   AlgebraicGeometry.RingedToposSiteHom.pullbackTopos_additive (auxHomG f)
+
+attribute [local instance] Stacks.Sheaves.InverseImageExactness.pullbackTopos_auxHomG_additive
 
 omit [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -282,6 +292,10 @@ def InverseImagePreservesShortExact (f : AlgebraicGeometry.RingedToposSiteHom X 
 
 end Reduction
 
+attribute [local instance] Stacks.Sheaves.InverseImageExactness.pullbackTopos_auxHomG_additive
+
+attribute [local instance] Stacks.Sheaves.InverseImageExactness.pullbackTopos_auxHomH_additive
+
 /- The reduction of 0G6R, in a section without the variables `[Y.J.HasSheafCompose _]` and
 `[HasSheafify Y.J _]`: Lean 4.35 lets instance search see a section variable even under `omit`,
 so the `HasSheafify Y.J` its statement needs would be the section variable rather than the
@@ -290,7 +304,7 @@ section ReductionOfZeroG6R
 
 open StacksPullbackFactorization
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -324,7 +338,7 @@ end ReductionOfZeroG6R
 of `pullbackPreservesShortExact_of_univ` consumes it, since the source applies 05VD not to `f`
 but to the geometric half `g : X' ⟶ Y` of its factorization. -/
 def PullbackPreservesIsFlatUniv : Prop :=
-  ∀ {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+  ∀ {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -336,7 +350,7 @@ section Univ
 
 open StacksPullbackFactorization
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]

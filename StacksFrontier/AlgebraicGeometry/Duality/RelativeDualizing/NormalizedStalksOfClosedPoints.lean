@@ -227,7 +227,7 @@ theorem topologicalKrullDim_supp_homology_le_of_associatedShiftFunction_eq_zero
       exact (not_nontrivial_iff_subsingleton.mpr hsub) hnt
     rw [hsupp]
     have : IsEmpty (TopologicalSpace.IrreducibleCloseds ((∅ : Set X))) :=
-      ⟨fun Z => by obtain ⟨z, -⟩ := Z.isIrreducible.nonempty; exact z.2.elim⟩
+      ⟨fun Z => by obtain ⟨z, -⟩ := Z.isIrreducible.nonempty; exact z.property.elim⟩
     rw [topologicalKrullDim, Order.krullDim_eq_bot]
     exact bot_le
   · have hmem := mem_Icc_of_not_isZero_homology_of_associatedShiftFunction_eq_zero hK h0 i hzero

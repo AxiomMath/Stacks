@@ -156,7 +156,7 @@ theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : Scheme
   let t := pullbackSectionHom U.ι N ⊤ ⊤ le_rfl s
   have ht : Stacks.Ample.nonvanishingLocus L' t = Set.univ :=
     (nonvanishingLocus_pullbackSectionHom_top U.ι N le_rfl s).trans
-      (Set.eq_univ_of_forall fun x => hU _ x.2)
+      (Set.eq_univ_of_forall fun x => hU _ x.property)
   have hiso := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L'
     ((Stacks.NonvanishingSpelling.sectionsEquiv U.toScheme L').symm t)
     ((Stacks.NonvanishingSpelling.stalkNonvanishingLocus_symm_eq U.toScheme L' t).trans ht)

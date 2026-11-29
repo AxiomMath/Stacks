@@ -66,6 +66,13 @@ arithmetic of `ℤ_(p)` alone.
 * [Stacks Project, Tag 07GN](https://stacks.math.columbia.edu/tag/07GN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -305,7 +312,7 @@ theorem not_hasProductsOfShape_of_infinite (ι : Type) [Infinite ι] :
 `Crystalline.not_hasProductsOfShape_of_infinite` at `ι = ℕ`. -/
 theorem not_hasProducts_integersAtPrimeSituation :
     ¬ HasProducts.{0} (DividedPowerThickening.{0, 0, 0} (integersAtPrimeSituation p)) :=
-  fun h => not_hasProductsOfShape_of_infinite p ℕ (h ℕ)
+  fun h => not_hasProductsOfShape_of_infinite p ℕ (h.hasLimitsOfShape_discrete ℕ)
 
 end IntegersAtPrime
 

@@ -146,9 +146,9 @@ theorem exists_pushout_of_curve
       exact finite_irreducibleComponents_of_isNoetherian
     obtain ⟨U, hU, hmem⟩ :=
       exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components
-        X hcomp (fun x : F ↦ x.1) (fun _ ↦ inferInstance) (fun x ↦
+        X hcomp (fun x : F ↦ x.val) (fun _ ↦ inferInstance) (fun x ↦
           krullDimLE_of_coheight_le (n := 1)
-            (by exact_mod_cast (coheight_le_topologicalKrullDim x.1).trans hdim))
+            (by exact_mod_cast (coheight_le_topologicalKrullDim x.val).trans hdim))
     exact ⟨U, hU, fun x hx ↦ hmem ⟨x, hx⟩⟩
   let s := curvePushoutSituation k pX pY pZ i j hi hj hdim
   have hPO : IsPushout i j (pushoutInl s) (pushoutInr s) :=

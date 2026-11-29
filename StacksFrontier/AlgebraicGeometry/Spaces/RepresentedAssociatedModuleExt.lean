@@ -31,11 +31,20 @@ of the small étale site of an algebraic space, an equivalence of categories.
 * [Stacks Project, Tag 015D](https://stacks.math.columbia.edu/tag/015D)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
+attribute [local instance]
+  AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules
+attribute [local instance] AlgebraicGeometry.Space.modelModulesEquiv_functor_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_representedAssociatedModule
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAssociatedModule
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe w w' u
 
@@ -89,8 +98,9 @@ theorem bijective_mapExtAddHom_representedAssociatedModule
 groups**: it is the functor of an equivalence of abelian categories, the Comparison Lemma
 `AlgebraicGeometry.Space.modelModulesEquiv`. -/
 theorem bijective_mapExtAddHom_modelModulesEquiv (X : AlgebraicSpaces B S hS)
-    [HasExt.{w} (Modules.{u, u} B S hS X.1 X.2)] [HasExt.{w'} (RestrictedModelModules B S hS X)]
-    (M N : Modules.{u, u} B S hS X.1 X.2) (n : ℕ) :
+    [HasExt.{w} (Modules.{u, u} B S hS X.obj X.property)] [HasExt.{w'}
+        (RestrictedModelModules B S hS X)]
+    (M N : Modules.{u, u} B S hS X.obj X.property) (n : ℕ) :
     Function.Bijective ((modelModulesEquiv B S hS X).functor.mapExtAddHom M N n) :=
   Stacks.ExtAdjunction.mapExtAddHom_bijective (modelModulesEquiv B S hS X).toAdjunction
     M N n

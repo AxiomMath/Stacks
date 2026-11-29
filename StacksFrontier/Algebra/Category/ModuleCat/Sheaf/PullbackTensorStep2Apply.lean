@@ -75,7 +75,7 @@ lemma bilinearEquivTensorSheafHom_symm_apply_coe
     (t : ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).obj F).obj G ⟶
         N) :
-    ((bilinearEquivTensorSheafHom (F := F) (G := G) (N := N)).symm t).1 =
+    ((bilinearEquivTensorSheafHom (F := F) (G := G) (N := N)).symm t).val =
       pairingOfTensorHom (hO := hA)
         ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
             ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).unit.app
@@ -89,7 +89,7 @@ lemma bilinearEquivTensorSheafHom_symm_id_coe :
     ((bilinearEquivTensorSheafHom (F := F) (G := G)
         (N := ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).obj F).obj
-            G)).symm (𝟙 _)).1 =
+            G)).symm (𝟙 _)).val =
       pairingOfTensorHom (hO := hA) (A := F) (B := G)
           (N := ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).obj F).obj G)
@@ -106,7 +106,7 @@ section Step2
 
 universe w' v' u'
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -125,7 +125,7 @@ unit of the tensor product sheaf followed by `g`. -/
 theorem pullbackTensorStep2_apply_coe
     (g : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Y.O))).obj (F, G) ⟶
       (pushforwardModules f).obj N) :
-    (pullbackTensorStep2 f F G N g).1 =
+    (pullbackTensorStep2 f F G N g).val =
       pairingOfTensorHom (hO := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property)
         ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val) ≫ g.val) :=
@@ -155,12 +155,12 @@ followed by `g` on underlying sheaves of sets. -/
 theorem pullbackTensorStep2_apply_coe_eq_tensorSectionPairing_comp
     (g : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Y.O))).obj (F, G) ⟶
       (pushforwardModules f).obj N) :
-    (pullbackTensorStep2 f F G N g).1 =
+    (pullbackTensorStep2 f F G N g).val =
       tensorSectionPairing F G ≫
         (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map g :=
   ((congrArg (fun t ↦ ((bilinearEquivTensorSheafHom
               (hA := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) (F := F) (G := G)
-              (N := (pushforwardModules f).obj N)).symm t).1)
+              (N := (pushforwardModules f).obj N)).symm t).val)
           (Category.id_comp g).symm).trans
         (congrArg Subtype.val (bilinearEquivTensorSheafHom_symm_naturality
           (hA := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) (F := F) (G := G)
@@ -183,7 +183,7 @@ theorem unit_comp_pullbackTensorStep2_symm_apply_val
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app (F.val ⊗ G.val) ≫
         ((pullbackTensorStep2 f F G N).symm q).val =
-      tensorHomOfPairing (hO := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) q.2 :=
+      tensorHomOfPairing (hO := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) q.property :=
   unit_comp_bilinearEquivTensorSheafHom_val
     (hA := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) q
 

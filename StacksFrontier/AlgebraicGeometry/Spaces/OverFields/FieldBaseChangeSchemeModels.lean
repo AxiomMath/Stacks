@@ -61,7 +61,7 @@ theorem exists_fg_isRepresentable_baseChange_subalgebra
           X).IsRepresentable := by
   obtain ⟨A, hA⟩ := exists_fgSubalgebra_isRepresentable_relocalizeRestrict k K B hk hK X hX hXqc
     hXqs hXK
-  exact ⟨A.1, A.2, contains_spec_subalgebra k K B hK A.1, hA⟩
+  exact ⟨A.val, A.property, contains_spec_subalgebra k K B hK A.val, hA⟩
 
 /-- **A finite-presentation model of an algebraic space with a scheme base change.** Let `F` be a
 quasi-compact quasi-separated algebraic space over a finite field `k` and `A` a `k`-algebra with

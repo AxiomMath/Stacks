@@ -136,7 +136,7 @@ theorem generates_cutFamily {Y : Scheme.{u}} (g : Y ⟶ (openComplement I).toSch
     (tensorPowModule X L m)
     (fun v : vanishingSections k f I L m =>
       (v : Stacks.Bertini.globalSections k f (tensorPowModule X L m)))
-    ((openComplement I).ι (g y)) (h _ (g y).2)
+    ((openComplement I).ι (g y)) (h _ (g y).property)
   refine ⟨v, ?_⟩
   have hy : y ∈ nvOpen ((Scheme.Modules.pullback g).obj (restrictedPow I (L := L) (m := m)))
       (pullbackGlobalSections g _ (pullbackGlobalSections (openComplement I).ι _

@@ -200,8 +200,8 @@ the form `CompactSpace` of the open subscheme. -/
 public theorem Scheme.Opens.compactSpace_inf {X : Scheme.{u}} [QuasiSeparatedSpace X]
     (U V : X.Opens) [CompactSpace U.toScheme] [CompactSpace V.toScheme] :
     CompactSpace (U ⊓ V).toScheme :=
-  isCompact_iff_compactSpace.1 (QuasiSeparatedSpace.inter_isCompact _ _ U.2
-    (isCompact_iff_compactSpace.2 ‹_›) V.2 (isCompact_iff_compactSpace.2 ‹_›))
+  isCompact_iff_compactSpace.1 (QuasiSeparatedSpace.inter_isCompact _ _ U.is_open'
+    (isCompact_iff_compactSpace.2 ‹_›) V.is_open' (isCompact_iff_compactSpace.2 ‹_›))
 
 end AlgebraicGeometry
 
@@ -224,7 +224,7 @@ theorem isQuasicoherent_homology_derivedPushforward_of_qcqs {X Y : Scheme.{u}} (
     ((DerivedCategory.homologyFunctor Y.Modules i).obj
       ((derivedPushforward f).obj K.obj)).IsQuasicoherent :=
   AlgebraicGeometry.AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs
-    f K.obj K.2 i
+    f K.obj K.property i
 
 /-- **Derived direct image along the inclusion of a quasi-compact open preserves quasi-coherent
 cohomology**, part (1) of [Stacks, Tag 08D5] for `j_W : W ⟶ X` with `W` a quasi-compact open of a

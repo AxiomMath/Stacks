@@ -279,7 +279,7 @@ theorem ker_eval₂Hom_eq_span_relation (hreg : IsWeaklyRegular A [x 1, x 0]) :
       intro k
       by_cases hk : k < F.totalDegree + 1
       · have h := congrArg (fun p : Polynomial A => p.coeff k) hpsi
-        simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
+        simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply,
           Polynomial.coeff_zero] at h
         rwa [Finset.sum_ite_eq' (Finset.range (F.totalDegree + 1)) k
           (fun k => MvPolynomial.eval x (homogeneousComponent k F)),
@@ -325,7 +325,7 @@ theorem mem_span_relation_of_X_pow_mul_mem (hreg : IsWeaklyRegular A [x 1, x 0])
     F ∈ Ideal.span {(C (x 1) * X 0 - C (x 0) * X 1 : MvPolynomial (Fin 2) A)} := by
   rw [← ker_eval₂Hom_eq_span_relation x hreg, RingHom.mem_ker] at h ⊢
   rw [map_mul, map_pow, MvPolynomial.eval₂Hom_X'] at h
-  refine Polynomial.ext fun k => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun k => ?_
   rw [Polynomial.coeff_zero]
   refine pow_mul_imp_of_mul_imp (P := (· = 0)) hx0 N _ ?_
   have hk := congrArg (fun p : Polynomial A => p.coeff (k + N)) h

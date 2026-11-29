@@ -57,7 +57,7 @@ namespace AlgebraicGeometry
 transformation from `AlgebraicGeometry.affineOpenNhdsDiagram` to the constant diagram `X`. -/
 private noncomputable def affineOpenNhdsDiagramToSelf (X : Scheme.{u}) (x : X) :
     affineOpenNhdsDiagram X x ⟶ (Functor.const (AffineOpenNhds X x)).obj X where
-  app W := Scheme.Opens.ι (X := X) W.obj.1
+  app W := Scheme.Opens.ι (X := X) W.obj.val
   naturality _ _ _ := by simp
 
 private lemma exists_local_extension
@@ -71,13 +71,13 @@ private lemma exists_local_extension
   have hbase : (specStalkCone X x).π ≫ (δ ≫ (Functor.const (AffineOpenNhds X x)).map fX) =
       (Functor.const _).map (b ≫ fY) := by
     ext W
-    change Scheme.Opens.fromSpecStalkOfMem (X := X) W.obj.1 x W.obj.2 ≫
-      Scheme.Opens.ι (X := X) W.obj.1 ≫ fX = b ≫ fY
+    change Scheme.Opens.fromSpecStalkOfMem (X := X) W.obj.val x W.obj.property ≫
+      Scheme.Opens.ι (X := X) W.obj.val ≫ fX = b ≫ fY
     rw [← Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι, hb]
   obtain ⟨W, g, hg, hgf⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     (affineOpenNhdsDiagram X x) (δ ≫ (Functor.const (AffineOpenNhds X x)).map fX) fY
     (specStalkCone X x) (isLimitSpecStalkCone X x) b hbase
-  exact ⟨W.obj.1, W.obj.2, g, hgf, hg⟩
+  exact ⟨W.obj.val, W.obj.property, g, hgf, hg⟩
 
 private lemma exists_hom_of_covering_opens
     {X Y : Scheme.{u}} (U V : X.Opens) (hcover : U ⊔ V = ⊤)
@@ -180,7 +180,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
     rintro _ ⟨z, rfl⟩
     refine ⟨⟨(q ≫ ιA) z, ?_⟩, rfl⟩
     change ιA z.val ∈ U
-    have hz : q z ∈ D.map (𝟙 initial) ⁻¹ᵁ V := z.2
+    have hz : q z ∈ D.map (𝟙 initial) ⁻¹ᵁ V := z.property
     rw [CategoryTheory.Functor.map_id, Scheme.Hom.id_preimage] at hz
     exact hz
   let aFirst : E.obj first ⟶ U.toScheme := IsOpenImmersion.lift U.ι (q ≫ ιA) hqU
@@ -201,7 +201,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
     rintro _ ⟨z, rfl⟩
     refine ⟨⟨(L.ι ≫ X.fromSpecStalk x) z, ?_⟩, rfl⟩
     change (X.fromSpecStalk x) (L.ι z) ∈ U
-    exact (show L ≤ X.fromSpecStalk x ⁻¹ᵁ U from hL.le) z.2
+    exact (show L ≤ X.fromSpecStalk x ⁻¹ᵁ U from hL.le) z.property
   let toU : L.toScheme ⟶ U.toScheme :=
     IsOpenImmersion.lift U.ι (L.ι ≫ X.fromSpecStalk x) hrange
   have htoU : toU ≫ U.ι = L.ι ≫ X.fromSpecStalk x :=
@@ -228,7 +228,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
       _ = πE ≫ localB := hlimitB.symm
   obtain ⟨index, transition, heq⟩ := Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
     E t fY cE hcE localA localB haBase hbBase hlimit
-  let B : X.Opens := index.left.obj.1
+  let B : X.Opens := index.left.obj.val
   let ιB : D.obj index.left ⟶ X := Scheme.Opens.ι (X := X) B
   let πB : Spec (X.presheaf.stalk x) ⟶ D.obj index.left := cD.π.app index.left
   let cB : D.obj index.left ⟶ Y := D.map index.hom ≫ cA
@@ -252,7 +252,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
     rw [← Category.assoc, show πB ≫ D.map index.hom = πA from cD.w index.hom]
     exact hcbA
   have hπB : πB ≫ ιB = X.fromSpecStalk x :=
-    Scheme.Opens.fromSpecStalkOfMem_ι B x index.left.obj.2
+    Scheme.Opens.fromSpecStalkOfMem_ι B x index.left.obj.property
   have hoverlap : (D.map index.hom ⁻¹ᵁ V) = ιB ⁻¹ᵁ U := by
     change D.map index.hom ⁻¹ᵁ (ιA ⁻¹ᵁ U) = ιB ⁻¹ᵁ U
     rw [← Scheme.Hom.comp_preimage, hBι]
@@ -266,7 +266,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
     have hpoint := congrArg (fun g => g z) (pullback.condition (f := U.ι) (g := ιB))
     change U.ι ((pullback.fst U.ι ιB) z) = ιB (projection z) at hpoint
     rw [← hpoint]
-    exact ((pullback.fst U.ι ιB) z).2
+    exact ((pullback.fst U.ι ιB) z).property
   let toIndex : pullback U.ι ιB ⟶ E.obj index :=
     IsOpenImmersion.lift inclusion projection hprojectionRange
   have htoIndex : toIndex ≫ inclusion = projection := IsOpenImmersion.lift_fac _ _ _
@@ -293,7 +293,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
     intro z _
     change z ∈ U ∨ z ∈ B
     by_cases hzx : z = x
-    · exact Or.inr (hzx ▸ index.left.obj.2)
+    · exact Or.inr (hzx ▸ index.left.obj.property)
     · exact Or.inl hzx
   obtain ⟨f, hfU, hfB⟩ := exists_hom_of_covering_opens U B hcover a cB hcompat
   have hfB' : ιB ≫ f = cB := hfB
@@ -301,7 +301,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
     apply Scheme.hom_ext_of_forall
     intro z
     by_cases hzx : z = x
-    · refine ⟨B, hzx ▸ index.left.obj.2, ?_⟩
+    · refine ⟨B, hzx ▸ index.left.obj.property, ?_⟩
       change ιB ≫ f ≫ fY = ιB ≫ fX
       rw [← Category.assoc, hfB', hcB]
     · refine ⟨U, hzx, ?_⟩
@@ -319,7 +319,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
       (by
         change πA ≫ ιA ≫ g = πA ≫ ιA ≫ f
         rw [← Category.assoc, ← Category.assoc, hlimX, hg.2.2, hfb])
-  let ιS : D.obj smaller ⟶ X := Scheme.Opens.ι (X := X) smaller.obj.1
+  let ιS : D.obj smaller ⟶ X := Scheme.Opens.ι (X := X) smaller.obj.val
   have hι : D.map restriction ≫ ιA = ιS :=
     (δ.naturality restriction).trans (Category.comp_id _)
   have hsmall : ιS ≫ g = ιS ≫ f := by
@@ -327,7 +327,7 @@ theorem existsUnique_hom_of_punctured_and_stalk
   apply Scheme.hom_ext_of_forall
   intro z
   by_cases hzx : z = x
-  · exact ⟨smaller.obj.1, hzx ▸ smaller.obj.2, hsmall⟩
+  · exact ⟨smaller.obj.val, hzx ▸ smaller.obj.property, hsmall⟩
   · exact ⟨U, hzx, hg.2.1.trans hfU.symm⟩
 
 end AlgebraicGeometry

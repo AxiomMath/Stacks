@@ -201,7 +201,7 @@ lemma localizationSubmonoid_notMem_of_mem_locallyClosedPoints
     (q : PrimeSpectrum A)
     (hq : q ∈ locallyClosedPoints I f) : s ∉ q.asIdeal := by
   classical
-  have : q.asIdeal.IsPrime := q.2
+  have : q.asIdeal.IsPrime := q.isPrime
   let k := q.asIdeal.ResidueField
   let qbar : A ⧸ I →+* k := Ideal.Quotient.lift I (algebraMap A k) (by
     intro x hx
@@ -238,7 +238,7 @@ lemma isClopen_stratumClosedPoints
     (E : Finset A) (i : {E' : Finset A // E' ⊆ E})
     :
     IsClopen {c : closedPoints (PrimeSpectrum B) |
-      PrimeSpectrum.comap f c.1 ∈
+      PrimeSpectrum.comap f c.val ∈
         locallyClosedPoints (stratumIdeal E i)
           (stratumOpenElement i.val)} := by
   exact isClopen_preimage_closedPoints_of_isConstructible
@@ -257,7 +257,7 @@ theorem mem_stratumClopen_iff
     (x : PrimeSpectrum B) :
     x ∈ stratumClopen f E i ↔
       ∃ c : closedPoints (PrimeSpectrum B),
-        Specializes x c.1 ∧ c ∈ stratumClosedPointsClopen f E i :=
+        Specializes x c.val ∧ c ∈ stratumClosedPointsClopen f E i :=
   mem_stratumClopen_iff_closedSpecialization f E i x
 
 /-- The element cutting out a clopen piece of `Spec B` is idempotent. -/
@@ -353,7 +353,8 @@ noncomputable def stratumIndexFintype
   have : Finite {s : Set A // s ⊆ (E : Set A)} := E.finite_toSet.finite_subsets.to_subtype
   have : Finite {E' : Finset A // E' ⊆ E} :=
     Finite.of_injective
-      (fun i => (⟨(i.1 : Set A), Finset.coe_subset.mpr i.2⟩ : {s : Set A // s ⊆ (E : Set A)}))
+      (fun i =>
+          (⟨(i.val : Set A), Finset.coe_subset.mpr i.property⟩ : {s : Set A // s ⊆ (E : Set A)}))
       (fun _ _ h => Subtype.ext (Finset.coe_injective (congrArg Subtype.val h)))
   Fintype.ofFinite _
 

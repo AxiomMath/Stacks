@@ -152,12 +152,12 @@ theorem cechPresheafComplexNat_d (p : ℕ) :
 
 /-- The inclusion of the summand indexed by `S` into the degree-`p` term. -/
 def cechSummandInclusion (p : ℕ) (S : ExtendedAlternatingCech.Idx r p) :
-    cechSummandPresheaf X f S.1 ⟶ cechPresheafTerm X f p :=
+    cechSummandPresheaf X f S.val ⟶ cechPresheafTerm X f p :=
   Stacks.CechPresheaf.cechLocInclusion X.O.obj (cechFamily X f) (cechFamily_map X f) p S
 
 /-- The projection of the degree-`p` term onto the summand indexed by `S`. -/
 def cechSummandProjection (p : ℕ) (S : ExtendedAlternatingCech.Idx r p) :
-    cechPresheafTerm X f p ⟶ cechSummandPresheaf X f S.1 :=
+    cechPresheafTerm X f p ⟶ cechSummandPresheaf X f S.val :=
   Stacks.CechPresheaf.cechLocProjection X.O.obj (cechFamily X f) (cechFamily_map X f) p S
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
@@ -194,9 +194,9 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
 theorem cechPresheafDifferential_comp_cechSummandProjection (p : ℕ)
     (T : ExtendedAlternatingCech.Idx r (p + 1)) :
     cechPresheafDifferential X f p ≫ cechSummandProjection X f (p + 1) T =
-      ∑ k : T.1, Cech.cechSign T.1 k.1 •
+      ∑ k : T.val, Cech.cechSign T.val k.val •
         (cechSummandProjection X f p (Cech.idxErase T k) ≫
-          cechSummandTransition X f (Finset.erase_subset k.1 T.1)) :=
+          cechSummandTransition X f (Finset.erase_subset k.val T.val)) :=
   Stacks.CechPresheaf.cechPresheafDifferential_comp_cechLocProjection X.O.obj (cechFamily X f)
     (cechFamily_map X f) p T
 
@@ -208,15 +208,15 @@ section Product
 Čech complex uses and the `ℕ`-valued one the direct sum uses. -/
 def cechIdxEquiv (p : ℕ) :
     AlternatingCech.Idx r (p : ℤ) ≃ ExtendedAlternatingCech.Idx r p where
-  toFun S := ⟨S.1, by exact_mod_cast S.2⟩
-  invFun S := ⟨S.1, by exact_mod_cast S.2⟩
+  toFun S := ⟨S.val, by exact_mod_cast S.property⟩
+  invFun S := ⟨S.val, by exact_mod_cast S.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
 /-- `cechIdxEquiv` does not change the underlying subset. -/
 @[simp]
 theorem cechIdxEquiv_val (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
-    (cechIdxEquiv p S).1 = S.1 :=
+    (cechIdxEquiv p S).val = S.val :=
   rfl
 
 /-- The projection of the degree-`p` term onto the factor indexed by `S`, **with its type
@@ -225,12 +225,12 @@ factor — the summand `cechSummandPresheaf X f S` and the value `(cechSummandFu
 of the system at `S` — agree only after a semireducible definition unfolds, which `rw` and
 `simp` will not do, so the comparison below is phrased throughout in this one. -/
 def cechTermProj (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
-    cechPresheafTerm X f p ⟶ (cechSummandFunctor X f).obj S.1 :=
+    cechPresheafTerm X f p ⟶ (cechSummandFunctor X f).obj S.val :=
   cechSummandProjection X f p (cechIdxEquiv p S)
 
 /-- The inclusion of the factor indexed by `S` into the degree-`p` term, in the same spelling. -/
 def cechTermIncl (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
-    (cechSummandFunctor X f).obj S.1 ⟶ cechPresheafTerm X f p :=
+    (cechSummandFunctor X f).obj S.val ⟶ cechPresheafTerm X f p :=
   cechSummandInclusion X f p (cechIdxEquiv p S)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
@@ -266,7 +266,7 @@ def cechPresheafTermIsoTerm (p : ℕ) :
     cechPresheafTerm X f p ≅ AlternatingCech.term (cechSummandFunctor X f) (p : ℤ) where
   hom := Pi.lift (cechTermProj X f p)
   inv := ∑ S : AlternatingCech.Idx r (p : ℤ),
-    Pi.π (fun T : AlternatingCech.Idx r (p : ℤ) => (cechSummandFunctor X f).obj T.1) S ≫
+    Pi.π (fun T : AlternatingCech.Idx r (p : ℤ) => (cechSummandFunctor X f).obj T.val) S ≫
       cechTermIncl X f p S
   hom_inv_id := by
     rw [Preadditive.comp_sum, ← sum_cechTermProj_comp_cechTermIncl X f p]
@@ -286,7 +286,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u
 theorem cechPresheafTermIsoTerm_hom_comp_pi (p : ℕ) (S : AlternatingCech.Idx r (p : ℤ)) :
     (cechPresheafTermIsoTerm X f p).hom ≫
         Pi.π (fun T : AlternatingCech.Idx r (p : ℤ) =>
-          (cechSummandFunctor X f).obj T.1) S =
+          (cechSummandFunctor X f).obj T.val) S =
       cechTermProj X f p S :=
   Pi.lift_comp_π _ _
 
@@ -296,12 +296,12 @@ of degree `p` lands in the first while the degree-`(p + 1)` term of the `ℕ`-in
 indexed by the second; this names the passage so that no statement below has to cross it. -/
 def cechIdxSucc (p : ℕ) (T : AlternatingCech.Idx r ((p : ℤ) + 1)) :
     AlternatingCech.Idx r ((p + 1 : ℕ) : ℤ) :=
-  ⟨T.1, by push_cast; exact T.2⟩
+  ⟨T.val, by push_cast; exact T.property⟩
 
 /-- `cechIdxSucc` does not change the underlying subset. -/
 @[simp]
 theorem cechIdxSucc_val (p : ℕ) (T : AlternatingCech.Idx r ((p : ℤ) + 1)) :
-    (cechIdxSucc p T).1 = T.1 :=
+    (cechIdxSucc p T).val = T.val :=
   rfl
 
 /-- The identification of the degree-`(p + 1)` term, with its target written at the degree the
@@ -321,7 +321,7 @@ theorem cechPresheafTermIsoTermSucc_hom_comp_pi (p : ℕ)
     (S : AlternatingCech.Idx r ((p : ℤ) + 1)) :
     (cechPresheafTermIsoTermSucc X f p).hom ≫
         Pi.π (fun T : AlternatingCech.Idx r ((p : ℤ) + 1) =>
-          (cechSummandFunctor X f).obj T.1) S =
+          (cechSummandFunctor X f).obj T.val) S =
       cechTermProj X f (p + 1) (cechIdxSucc p S) :=
   Pi.lift_comp_π _ _
 
@@ -334,7 +334,7 @@ the transition maps of the system into the factor indexed by `T`. -/
 theorem cechPresheafDifferential_comp_cechTermProj (p : ℕ)
     (T : AlternatingCech.Idx r ((p : ℤ) + 1)) :
     cechPresheafDifferential X f p ≫ cechTermProj X f (p + 1) (cechIdxSucc p T) =
-      ∑ k ∈ T.1.attach, Cech.cechSign T.1 k.1 •
+      ∑ k ∈ T.val.attach, Cech.cechSign T.val k.val •
         (cechTermProj X f p (AlternatingCech.Idx.erase T k) ≫
           (cechSummandFunctor X f).map (homOfLE (AlternatingCech.Idx.erase_subset T k))) := by
   rw [← Finset.univ_eq_attach]
@@ -360,7 +360,7 @@ theorem cechPresheafTermIsoTerm_comp_d (p : ℕ) :
   rw [AlternatingCech.d_comp_pi, Preadditive.comp_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   refine (Preadditive.comp_zsmul _ _ _).trans
-    (congrArg (fun m => Cech.cechSign T.1 k.1 • m) ?_)
+    (congrArg (fun m => Cech.cechSign T.val k.val • m) ?_)
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (fun m => m ≫ (cechSummandFunctor X f).map
         (homOfLE (AlternatingCech.Idx.erase_subset T k)))

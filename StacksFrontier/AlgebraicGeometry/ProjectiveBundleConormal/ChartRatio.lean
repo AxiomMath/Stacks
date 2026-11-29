@@ -304,7 +304,7 @@ two morphisms being equal by
 `AlgebraicGeometry.Scheme.Modules.pullbackSection_congr` asks for one inequality for each side. -/
 theorem top_le_ι_comp_section_preimage :
     (⊤ : (↑W : Scheme.{u}).Opens) ≤ (W.ι ≫ σ) ⁻¹ᵁ ((bundle E).toBase ⁻¹ᵁ W) :=
-  fun x _ => le_preimage_toBase_preimage E hσ x.2
+  fun x _ => le_preimage_toBase_preimage E hσ x.property
 
 include hσ e hqe in
 /-- **The transport of the tautological section from the chart to the section.** The pullback

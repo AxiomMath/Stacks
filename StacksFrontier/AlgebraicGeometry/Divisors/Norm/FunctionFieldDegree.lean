@@ -76,7 +76,7 @@ private theorem normal_affine {Y : Scheme.{u}} [IsIntegral Y] [IsNormal Y]
     (U : Y.Opens) [Nonempty U] (hU : IsAffineOpen U) :
     IsIntegrallyClosed Γ(Y, U) := by
   let V : Y.affineOpens := ⟨U, hU⟩
-  let : IsDomain Γ(Y, V.1) := IsIntegral.component_integral V.1
+  let : IsDomain Γ(Y, V.val) := IsIntegral.component_integral V.val
   exact (isNormal_iff_forall_affineOpen_normal Y).mp
     (inferInstance : IsNormal Y) V ‹Nonempty U›
 
@@ -193,10 +193,10 @@ private noncomputable def affineNormFamily
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     {U : Y.Opens} (s : Γ(X, f ⁻¹ᵁ U))
-    (V : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V}) : Γ(Y, V.1) := by
-  letI : Nonempty V.1 := V.2.2.2
-  exact normOnAffine f φ hcompat V.1 V.2.1
-    (X.presheaf.map (homOfLE (f.preimage_mono V.2.2.1)).op s)
+    (V : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V}) : Γ(Y, V.val) := by
+  letI : Nonempty V.val := V.property.2.2
+  exact normOnAffine f φ hcompat V.val V.property.1
+    (X.presheaf.map (homOfLE (f.preimage_mono V.property.2.1)).op s)
 
 private theorem germToFunctionField_res_hom
     {X : Scheme.{u}} [IsIntegral X] {U V : X.Opens} (i : V ⟶ U)
@@ -226,13 +226,13 @@ private theorem germToFunctionField_affineNormFamily
     {U : Y.Opens} [Nonempty U] (s : Γ(X, f ⁻¹ᵁ U))
     (V : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V}) :
     letI : Algebra Y.functionField X.functionField := φ.toAlgebra
-    letI : Nonempty V.1 := V.2.2.2
-    Y.germToFunctionField V.1 (affineNormFamily f φ hcompat s V) =
+    letI : Nonempty V.val := V.property.2.2
+    Y.germToFunctionField V.val (affineNormFamily f φ hcompat s V) =
       Algebra.norm Y.functionField (X.germToFunctionField (f ⁻¹ᵁ U) s) := by
   let : Algebra Y.functionField X.functionField := φ.toAlgebra
-  let : Nonempty V.1 := V.2.2.2
+  let : Nonempty V.val := V.property.2.2
   dsimp [affineNormFamily]
-  rw [normOnAffine_germ, germToFunctionField_res_hom (homOfLE (f.preimage_mono V.2.2.1)) s]
+  rw [normOnAffine_germ, germToFunctionField_res_hom (homOfLE (f.preimage_mono V.property.2.1)) s]
 
 private theorem affineNormFamily_compatible
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
@@ -241,10 +241,10 @@ private theorem affineNormFamily_compatible
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U)) :
     TopCat.Presheaf.IsCompatible Y.ringCatSheaf.obj
-      (fun i : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V} => i.1)
+      (fun i : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V} => i.val)
       (affineNormFamily f φ hcompat s) := by
   classical
-  let V : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V} → Y.Opens := fun i => i.1
+  let V : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V} → Y.Opens := fun i => i.val
   let sf := affineNormFamily f φ hcompat s
   intro i j
   change Y.presheaf.map (TopologicalSpace.Opens.infLELeft (V i) (V j)).op (sf i) =
@@ -254,13 +254,13 @@ private theorem affineNormFamily_compatible
   intro hI
   let : Algebra Y.functionField X.functionField := φ.toAlgebra
   let : Nonempty U := by
-    rcases i.2.2.2 with ⟨y, hy⟩
-    exact ⟨⟨y, i.2.2.1 hy⟩⟩
+    rcases i.property.2.2 with ⟨y, hy⟩
+    exact ⟨⟨y, i.property.2.1 hy⟩⟩
   have hcommon (k : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V})
       (p : I ⟶ V k) :
       Y.germToFunctionField I (Y.presheaf.map p.op (sf k)) =
         Algebra.norm Y.functionField (X.germToFunctionField (f ⁻¹ᵁ U) s) := by
-    let : Nonempty (V k) := k.2.2.2
+    let : Nonempty (V k) := k.property.2.2
     rw [germToFunctionField_res_hom p (sf k)]
     exact germToFunctionField_affineNormFamily f φ hcompat s k
   rw [hcommon i (TopologicalSpace.Opens.infLELeft _ _),
@@ -273,15 +273,15 @@ private noncomputable def normOnOpenData
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U)) :
     {t : Γ(Y, U) // ∀ i : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V},
-      (Y.ringCatSheaf.obj.map (homOfLE i.2.2.1).op).hom t =
+      (Y.ringCatSheaf.obj.map (homOfLE i.property.2.1).op).hom t =
         affineNormFamily f φ hcompat s i} := by
   classical
   let ι := {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V}
-  let V : ι → Y.Opens := fun i => i.1
+  let V : ι → Y.Opens := fun i => i.val
   let sf : ∀ i, Γ(Y, V i) := affineNormFamily f φ hcompat s
   have hc := affineNormFamily_compatible f φ hcompat U s
   let hg := TopCat.Sheaf.existsUnique_gluing' Y.ringCatSheaf
-    V U (fun i => homOfLE i.2.2.1) (affineOpenCover U) sf hc
+    V U (fun i => homOfLE i.property.2.1) (affineOpenCover U) sf hc
   exact ⟨hg.exists.choose, hg.exists.choose_spec⟩
 
 private noncomputable def normOnOpen
@@ -290,7 +290,7 @@ private noncomputable def normOnOpen
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U)) : Γ(Y, U) :=
-  (normOnOpenData f φ hcompat U s).1
+  (normOnOpenData f φ hcompat U s).val
 
 private theorem normOnOpen_restrict_affine
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
@@ -299,10 +299,10 @@ private theorem normOnOpen_restrict_affine
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U))
     (V : {V : Y.Opens // IsAffineOpen V ∧ V ≤ U ∧ Nonempty V}) :
-    (Y.ringCatSheaf.obj.map (homOfLE V.2.2.1).op).hom
+    (Y.ringCatSheaf.obj.map (homOfLE V.property.2.1).op).hom
         (normOnOpen f φ hcompat U s) =
       affineNormFamily f φ hcompat s V :=
-  (normOnOpenData f φ hcompat U s).2 V
+  (normOnOpenData f φ hcompat U s).property V
 
 private theorem normOnOpen_germ
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
@@ -598,13 +598,13 @@ theorem exists_norm_of_finite_surjective_of_normal
           let : Nonempty (f ⁻¹ᵁ V) := ⟨⟨x, hxV⟩⟩
           let : Algebra Y.functionField X.functionField := φ.toAlgebra
           have heq : normOnOpenHom f φ hcompat V sV =
-              normOnAffine f φ hcompat V v.2.1 sV := by
-            change normOnOpen f φ hcompat V sV = normOnAffine f φ hcompat V v.2.1 sV
+              normOnAffine f φ hcompat V v.property.1 sV := by
+            change normOnOpen f φ hcompat V sV = normOnAffine f φ hcompat V v.property.1 sV
             apply Y.germToFunctionField_injective V
             rw [normOnOpen_germ f φ hcompat V sV,
-              normOnAffine_germ f φ hcompat V v.2.1 sV]
+              normOnAffine_germ f φ hcompat V v.property.1 sV]
           rw [heq]
-          exact normOnAffine_eq_zero_at f φ hcompat V v.2.1 sV x hyV hsV
+          exact normOnAffine_eq_zero_at f φ hcompat V v.property.1 sV x hyV hsV
         have hn : normOnOpenHom f φ hcompat V sV =
             Y.presheaf.map i.op (normOnOpenHom f φ hcompat U s) :=
           normOnOpen_naturality f φ hcompat i s

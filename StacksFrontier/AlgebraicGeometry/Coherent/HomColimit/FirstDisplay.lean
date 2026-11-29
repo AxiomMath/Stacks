@@ -140,7 +140,7 @@ public theorem smul_mem_idealPowerMultiple (I : X.IdealSheafData) (n : ℕ) (G :
     a • g ∈ (idealPowerMultiple I n G).toSubmodule.obj (op V) := by
   refine mem_of_forall_affineOpens _ (a • g) fun V' hV' ↦ ?_
   rw [Scheme.Modules.map_smul]
-  have ha' : X.presheaf.map (homOfLE hV').op a ∈ (I.ideal V' ^ n : Ideal Γ(X, V'.1)) := by
+  have ha' : X.presheaf.map (homOfLE hV').op a ∈ (I.ideal V' ^ n : Ideal Γ(X, V'.val)) := by
     rw [← obj_idealPow_affineOpen I n V']
     exact (idealPowerMultiple I n (structureModule X)).toSubmodule.map_mem (homOfLE hV').op ha
   exact le_idealPowerMultiple_obj I n G V' (Submodule.smul_mem_smul ha' Submodule.mem_top)

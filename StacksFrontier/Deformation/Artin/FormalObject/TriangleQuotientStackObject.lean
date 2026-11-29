@@ -136,7 +136,7 @@ theorem triangleCover_mem (n : ℕ) :
   · obtain ⟨a, b, hab⟩ := isCoprime_one_sub_triangleX_one_sub_triangleY K n
     by_cases hx : 1 - triangleX K n ∈ x.asIdeal
     · have hy : (1 - triangleY K n) ∉ x.asIdeal := fun hy =>
-        x.2.ne_top ((Ideal.eq_top_iff_one _).mpr
+        x.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr
           (hab ▸ x.asIdeal.add_mem (x.asIdeal.mul_mem_left a hx) (x.asIdeal.mul_mem_left b hy)))
       exact ⟨true, ⟨x, hy⟩, rfl⟩
     · exact ⟨false, ⟨x, hx⟩, rfl⟩
@@ -252,9 +252,9 @@ lemma range_subset_range_triangleOverlapι {n : ℕ} {Y : BigFppfOver 𝒞 (Spec
     PrimeSpectrum.localization_away_comap_range _ _
   rintro _ ⟨y, rfl⟩
   rw [hj, PrimeSpectrum.basicOpen_mul]
-  refine ⟨((BigFppfOver.toScheme 𝒞 _ hk).map a y).2, ?_⟩
+  refine ⟨((BigFppfOver.toScheme 𝒞 _ hk).map a y).property, ?_⟩
   rw [triangleOpenMap_eq_of_eq K hR h]
-  exact ((BigFppfOver.toScheme 𝒞 _ hk).map b y).2
+  exact ((BigFppfOver.toScheme 𝒞 _ hk).map b y).property
 
 /-- The morphism `Y ⟶ U ∩ W` induced by two morphisms `Y ⟶ U`, `Y ⟶ W` agreeing on `X_n`. -/
 def triangleOverlapLift {n : ℕ} {Y : BigFppfOver 𝒞 (Spec (.of k)) hk}
@@ -685,9 +685,9 @@ variable (𝒞 hk) in
 /-- **The morphism `ξ_n ⟶ ξ_{n+1}` of `[Spec(k)/A]` over `X_n ⟶ X_{n+1}`**: the transition
 isomorphism followed by the chosen cartesian lift. -/
 def triangleObjectMap (n : ℕ) :
-    (triangleObject K 𝒞 hk hR hA pt n).1 ⟶ (triangleObject K 𝒞 hk hR hA pt (n + 1)).1 :=
+    (triangleObject K 𝒞 hk hR hA pt n).val ⟶ (triangleObject K 𝒞 hk hR hA pt (n + 1)).val :=
   Functor.Fiber.fiberInclusion.map (triangleObjectTransitionIso K 𝒞 hk hR hA pt n).hom ≫
-    Functor.IsPreFibered.pullbackMap (triangleObject K 𝒞 hk hR hA pt (n + 1)).2
+    Functor.IsPreFibered.pullbackMap (triangleObject K 𝒞 hk hR hA pt (n + 1)).property
       (triangleSiteTransition K 𝒞 hk hR n)
 
 /-- The morphism `ξ_n ⟶ ξ_{n+1}` lies over `X_n ⟶ X_{n+1}`. -/
@@ -695,13 +695,13 @@ instance isHomLift_triangleObjectMap (n : ℕ) :
     Functor.IsHomLift 𝒬 (triangleSiteTransition K 𝒞 hk hR n)
       (triangleObjectMap K 𝒞 hk hR hA pt n) :=
   haveI h₂ : Functor.IsHomLift 𝒬 (triangleSiteTransition K 𝒞 hk hR n)
-      (Functor.IsPreFibered.pullbackMap (triangleObject K 𝒞 hk hR hA pt (n + 1)).2
+      (Functor.IsPreFibered.pullbackMap (triangleObject K 𝒞 hk hR hA pt (n + 1)).property
         (triangleSiteTransition K 𝒞 hk hR n)) := inferInstance
   have h := @IsHomLift.comp _ _ _ _ 𝒬 _ _ _ _ _ _ (𝟙 _) (triangleSiteTransition K 𝒞 hk hR n)
     (Functor.Fiber.fiberInclusion.map (triangleObjectTransitionIso K 𝒞 hk hR hA pt n).hom)
-    (Functor.IsPreFibered.pullbackMap (triangleObject K 𝒞 hk hR hA pt (n + 1)).2
+    (Functor.IsPreFibered.pullbackMap (triangleObject K 𝒞 hk hR hA pt (n + 1)).property
       (triangleSiteTransition K 𝒞 hk hR n))
-    (triangleObjectTransitionIso K 𝒞 hk hR hA pt n).hom.2 h₂
+    (triangleObjectTransitionIso K 𝒞 hk hR hA pt n).hom.property h₂
   by rw [Category.id_comp] at h; exact h
 
 variable (𝒞 hk) in
@@ -731,12 +731,12 @@ variable (𝒞 hk) in
 being the equality `p (ξ_n) = X_n` of the fibre. -/
 def triangleSystemProjectionHom :
     triangleSystem K 𝒞 hk hR hA pt ⋙ 𝒬 ⟶ triangleSiteSystem K 𝒞 hk hR :=
-  NatTrans.ofSequence (fun n => eqToHom (triangleObject K 𝒞 hk hR hA pt n).2) (fun n => by
+  NatTrans.ofSequence (fun n => eqToHom (triangleObject K 𝒞 hk hR hA pt n).property) (fun n => by
     change (Stack.quotientStack (baseTrivialActionGroupoid (siteGroupSpace (hk := hk) A hA))).p.map
         ((triangleSystem K 𝒞 hk hR hA pt).map (homOfLE (Nat.le_succ n))) ≫ _ =
       _ ≫ (triangleSiteSystem K 𝒞 hk hR).map (homOfLE (Nat.le_succ n))
     rw [triangleSystem_map_succ, triangleSiteSystem_map_succ]
-    refine (congrArg (· ≫ eqToHom (triangleObject K 𝒞 hk hR hA pt (n + 1)).2)
+    refine (congrArg (· ≫ eqToHom (triangleObject K 𝒞 hk hR hA pt (n + 1)).property)
       (IsHomLift.fac' 𝒬 (triangleSiteTransition K 𝒞 hk hR n)
         (triangleObjectMap K 𝒞 hk hR hA pt n))).trans ?_
     simp only [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
@@ -745,7 +745,7 @@ def triangleSystemProjectionHom :
 instance : IsIso (triangleSystemProjectionHom K 𝒞 hk hR hA pt) :=
   haveI : ∀ n, IsIso ((triangleSystemProjectionHom K 𝒞 hk hR hA pt).app n) := fun n => by
     rw [triangleSystemProjectionHom, NatTrans.ofSequence_app]
-    exact (eqToIso (triangleObject K 𝒞 hk hR hA pt n).2).isIso_hom
+    exact (eqToIso (triangleObject K 𝒞 hk hR hA pt n).property).isIso_hom
   NatIso.isIso_of_isIso_app _
 
 variable (𝒞 hk) in

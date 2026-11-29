@@ -89,6 +89,8 @@ which is produced here as a comparison map rather than chosen as one.
   commutative square and its uniqueness.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

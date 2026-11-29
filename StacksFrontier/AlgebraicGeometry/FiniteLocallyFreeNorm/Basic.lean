@@ -425,20 +425,20 @@ private lemma finiteProjective_sections_of_card_affineOpen
     {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (hF : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F)
     (U : X.affineOpens) :
-    Module.Finite Γ(X, U.1) Γ(F, U.1) ∧
-      Module.Projective Γ(X, U.1) Γ(F, U.1) := by
-  let f := U.2.fromSpec
-  have : IsOpenImmersion f := U.2.isOpenImmersion_fromSpec
+    Module.Finite Γ(X, U.val) Γ(F, U.val) ∧
+      Module.Projective Γ(X, U.val) Γ(F, U.val) := by
+  let f := U.property.fromSpec
+  have : IsOpenImmersion f := U.property.isOpenImmersion_fromSpec
   let G := F.restrict f
   have hG : Scheme.Modules.IsFiniteLocallyFree G :=
     schemeModules_isFiniteLocallyFree_of_card G <| schemeModule_finiteLocallyFree_of_iso
       ((Scheme.Modules.restrictFunctorIsoPullback f).app F).symm
       (pullback_isFiniteLocallyFree f F hF)
-  have : Module.Finite Γ(X, U.1) Γ(G, ⊤) :=
+  have : Module.Finite Γ(X, U.val) Γ(G, ⊤) :=
     (moduleSpecΓ_finite_and_projective_of_isFiniteLocallyFree G hG).1
-  have : Module.Projective Γ(X, U.1) Γ(G, ⊤) :=
+  have : Module.Projective Γ(X, U.val) Γ(G, ⊤) :=
     (moduleSpecΓ_finite_and_projective_of_isFiniteLocallyFree G hG).2
-  let eSect := affineSectionsLinearEquiv F U.2
+  let eSect := affineSectionsLinearEquiv F U.property
   exact ⟨Module.Finite.equiv eSect, Module.Projective.of_equiv eSect⟩
 
 private lemma finiteProjectiveAlgebraNorm_pushout
@@ -495,9 +495,9 @@ private lemma rankAtStalk_sections_of_card_affineOpen
     {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] (d : ℕ)
     [hF : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F d]
     (U : X.affineOpens) :
-    ∀ p : PrimeSpectrum Γ(X, U.1), Module.rankAtStalk Γ(F, U.1) p = d := by
-  let f := U.2.fromSpec
-  have : IsOpenImmersion f := U.2.isOpenImmersion_fromSpec
+    ∀ p : PrimeSpectrum Γ(X, U.val), Module.rankAtStalk Γ(F, U.val) p = d := by
+  let f := U.property.fromSpec
+  have : IsOpenImmersion f := U.property.isOpenImmersion_fromSpec
   let G := F.restrict f
   have : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback f).obj F) d :=
@@ -507,7 +507,7 @@ private lemma rankAtStalk_sections_of_card_affineOpen
     _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
       ((Scheme.Modules.restrictFunctorIsoPullback f).app F).symm inferInstance
   exact fun p => (congrFun (Module.rankAtStalk_eq_of_equiv
-    (affineSectionsLinearEquiv F U.2)) p).symm.trans
+    (affineSectionsLinearEquiv F U.property)) p).symm.trans
       (moduleSpecΓ_rankAtStalk_of_card G d inferInstance p)
 
 end Stacks.AlgebraicGeometry.FiniteLocallyFreeNorm

@@ -61,18 +61,7 @@ universe u v w w' r
 
 namespace Stacks.Cech.CupProduct
 
-attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  HomologicalComplex₂.ofGradedObject
-  HomologicalComplex₂.flip
-  HomologicalComplex₂.flipFunctor
-  ComplexShape.Embedding.extendFunctor
-  CategoryTheory.Functor.mapBifunctorHomologicalComplex
-  CategoryTheory.Functor.mapBifunctorHomologicalComplexObj
-  CategoryTheory.GradedObject.mapBifunctor
-  HomologicalComplex₂.totalFunctor
-  CategoryTheory.Limits.FormalCoproduct.cochainComplexFunctor
-  CategoryTheory.Limits.FormalCoproduct.cosimplicialObjectFunctor
-  CategoryTheory.Limits.FormalCoproduct.evalOp
+attribute [local implicit_reducible] HomologicalComplex₂.totalFunctor
 
 open scoped TensorProduct
 
@@ -122,7 +111,7 @@ noncomputable def moduleCoprodTensorCoprodIso
   let eRight := ((tensorModules.{w, w'} R).obj (∐ M)).mapIso eN
   let eLeft := ((tensorModules.{w, w'} R).mapIso eM).app
     (ModuleCat.of R (⨁ i, N i))
-  let eDS := TensorProduct.directSum R R (fun i => (M i).1) (fun i => (N i).1)
+  let eDS := TensorProduct.directSum R R (fun i => (M i).carrier) (fun i => (N i).carrier)
   exact eRight ≪≫ eLeft ≪≫
     eDS.toModuleIso ≪≫ eMN.symm
 
@@ -153,7 +142,7 @@ private theorem tensorModulesMap_ι_comp_moduleCoprodTensorCoprodIso_hom
       Sigma.ι
         (fun ij : ι × κ => ((tensorModules.{w, w'} R).obj (M ij.1)).obj (N ij.2)) (i, j) := by
   let P : ι × κ → ModuleCat.{max w w'} R :=
-    fun ij => ModuleCat.of R ((M ij.1).1 ⊗[R] (N ij.2).1)
+    fun ij => ModuleCat.of R ((M ij.1).carrier ⊗[R] (N ij.2).carrier)
   let eMN := ModuleCat.coprodIsoDirectSum P
   have hcomp : tensorModulesMap R (Sigma.ι M i) (Sigma.ι N j) ≫
       (moduleCoprodTensorCoprodIso M N).hom ≫ eMN.hom = Sigma.ι P (i, j) ≫ eMN.hom := by
@@ -161,18 +150,18 @@ private theorem tensorModulesMap_ι_comp_moduleCoprodTensorCoprodIso_hom
     let eN := ModuleCat.coprodIsoDirectSum N
     let eRight := ((tensorModules.{w, w'} R).obj (∐ M)).mapIso eN
     let eLeft := ((tensorModules.{w, w'} R).mapIso eM).app
-      (ModuleCat.of R (⨁ i, (N i).1))
-    let eDS := TensorProduct.directSum R R (fun i => (M i).1) (fun i => (N i).1)
+      (ModuleCat.of R (⨁ i, (N i).carrier))
+    let eDS := TensorProduct.directSum R R (fun i => (M i).carrier) (fun i => (N i).carrier)
     have hm (x : M i) : eM.hom.hom ((Sigma.ι M i).hom x) =
-        DirectSum.lof R ι (fun k => (M k).1) i x := by
+        DirectSum.lof R ι (fun k => (M k).carrier) i x := by
       exact congrArg (fun f => f.hom x) (ModuleCat.ι_coprodIsoDirectSum_hom (Z := M) i)
     have hn (y : N j) : eN.hom.hom ((Sigma.ι N j).hom y) =
-        DirectSum.lof R κ (fun k => (N k).1) j y := by
+        DirectSum.lof R κ (fun k => (N k).carrier) j y := by
       exact congrArg (fun f => f.hom y) (ModuleCat.ι_coprodIsoDirectSum_hom (Z := N) j)
     have hprefix : tensorModulesMap R (Sigma.ι M i) (Sigma.ι N j) ≫
         eRight.hom ≫ eLeft.hom = ModuleCat.ofHom (TensorProduct.map
-          (DirectSum.lof R ι (fun k => (M k).1) i)
-          (DirectSum.lof R κ (fun k => (N k).1) j)) := by
+          (DirectSum.lof R ι (fun k => (M k).carrier) i)
+          (DirectSum.lof R κ (fun k => (N k).carrier) j)) := by
       apply ModuleCat.hom_ext
       apply TensorProduct.ext
       ext x y
@@ -180,18 +169,18 @@ private theorem tensorModulesMap_ι_comp_moduleCoprodTensorCoprodIso_hom
       dsimp [eRight, eLeft, tensorModules]
       change (eM.hom.hom ((Sigma.ι M i).hom x)) ⊗ₜ[R]
           (eN.hom.hom ((Sigma.ι N j).hom y)) =
-        (DirectSum.lof R ι (fun k => (M k).1) i x) ⊗ₜ[R]
-          (DirectSum.lof R κ (fun k => (N k).1) j y)
+        (DirectSum.lof R ι (fun k => (M k).carrier) i x) ⊗ₜ[R]
+          (DirectSum.lof R κ (fun k => (N k).carrier) j y)
       rw [hm, hn]
     have hprefixL : (tensorModulesMap R (Sigma.ι M i) (Sigma.ι N j) ≫ eRight.hom) ≫
         eLeft.hom = ModuleCat.ofHom (TensorProduct.map
-          (DirectSum.lof R ι (fun k => (M k).1) i)
-          (DirectSum.lof R κ (fun k => (N k).1) j)) := by
+          (DirectSum.lof R ι (fun k => (M k).carrier) i)
+          (DirectSum.lof R κ (fun k => (N k).carrier) j)) := by
       rw [Category.assoc]
       exact hprefix
     have hpost : ModuleCat.ofHom (TensorProduct.map
-        (DirectSum.lof R ι (fun k => (M k).1) i)
-        (DirectSum.lof R κ (fun k => (N k).1) j)) ≫
+        (DirectSum.lof R ι (fun k => (M k).carrier) i)
+        (DirectSum.lof R κ (fun k => (N k).carrier) j)) ≫
         ModuleCat.ofHom eDS.toLinearMap = Sigma.ι P (i, j) ≫ eMN.hom := by
       apply ModuleCat.hom_ext
       apply TensorProduct.ext
@@ -205,16 +194,16 @@ private theorem tensorModulesMap_ι_comp_moduleCoprodTensorCoprodIso_hom
     rw [← hpost]
     calc
       _ = ModuleCat.ofHom (TensorProduct.map
-            (DirectSum.lof R ι (fun k => (M k).1) i)
-            (DirectSum.lof R κ (fun k => (N k).1) j)) ≫ eDS.toModuleIso.hom ≫
+            (DirectSum.lof R ι (fun k => (M k).carrier) i)
+            (DirectSum.lof R κ (fun k => (N k).carrier) j)) ≫ eDS.toModuleIso.hom ≫
             (eMN.symm.hom ≫ eMN.hom) := rfl
       _ = ModuleCat.ofHom (TensorProduct.map
-            (DirectSum.lof R ι (fun k => (M k).1) i)
-            (DirectSum.lof R κ (fun k => (N k).1) j)) ≫ eDS.toModuleIso.hom ≫ 𝟙 _ := by
+            (DirectSum.lof R ι (fun k => (M k).carrier) i)
+            (DirectSum.lof R κ (fun k => (N k).carrier) j)) ≫ eDS.toModuleIso.hom ≫ 𝟙 _ := by
           simp only [Iso.symm_hom, Iso.inv_hom_id]
       _ = ModuleCat.ofHom (TensorProduct.map
-            (DirectSum.lof R ι (fun k => (M k).1) i)
-            (DirectSum.lof R κ (fun k => (N k).1) j)) ≫ eDS.toModuleIso.hom := by simp
+            (DirectSum.lof R ι (fun k => (M k).carrier) i)
+            (DirectSum.lof R κ (fun k => (N k).carrier) j)) ≫ eDS.toModuleIso.hom := by simp
   exact (cancel_mono eMN.hom).mp hcomp
 
 /-- `moduleCoprodTensorCoprodDesc` restricted to the tensor of two summand inclusions is the
@@ -408,10 +397,10 @@ private theorem tensorModules_ι_d
       (HomologicalComplex.mapBifunctor K L (tensorModules ℤ) (up ℤ)).d n (n + 1) =
     tensorModulesMap ℤ (K.d i (i + 1)) (𝟙 _) ≫
       HomologicalComplex.ιMapBifunctor K L (tensorModules ℤ) (up ℤ) (i + 1) j (n + 1)
-        (by (try dsimp); omega) +
+        (by dsimp; omega) +
     i.negOnePow • (tensorModulesMap ℤ (𝟙 _) (L.d j (j + 1)) ≫
       HomologicalComplex.ιMapBifunctor K L (tensorModules ℤ) (up ℤ) i (j + 1) (n + 1)
-        (by (try dsimp); omega)) := by
+        (by dsimp; omega)) := by
   exact HomologicalComplex₂.ιTotal_d_up_ℤ _ i j n h
 
 private theorem tensorModulesMap_add_left
@@ -505,13 +494,13 @@ noncomputable def cechCupProductSummand
         (totalCechSummand.{u, v, max u w'} X U G n₂ β) ⟶
       ((totalCechComplexFunctor.{u, v, max u w w'} X U).obj
         (tensorSheafComplex.{u, max v w, max v w'} X F G)).X n := by
-  let r : ℕ := α.1.1
-  let a : ℤ := α.1.2
-  let s : ℕ := β.1.1
-  let b : ℤ := β.1.2
+  let r : ℕ := α.val.1
+  let a : ℤ := α.val.2
+  let s : ℕ := β.val.1
+  let b : ℤ := β.val.2
   have htotal : (r + s : ℕ) + (a + b) = n := by
-    have h₁ := α.2
-    have h₂ := β.2
+    have h₁ := α.property
+    have h₂ := β.property
     dsimp [r, a, s, b] at h₁ h₂ ⊢
     omega
   exact cupProductSign (r + a) (r + s) r •

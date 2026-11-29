@@ -44,6 +44,13 @@ along `q` computes the canonical connection of [Stacks, Tag 07J6] at `T_e`:
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry Simplicial
@@ -304,7 +311,7 @@ theorem isDPMorphism_wsCompletionMap (n : ℕ) :
     RingHom.mem_ker.2 ((DividedPowers.completionToQuotient_algebraMap _ _ _ x).trans
       (Ideal.Quotient.eq_zero_iff_mem.2 hx))
   refine ⟨Ideal.map_le_iff_le_comap.2 hmem, fun x hx ↦ ?_⟩
-  exact (DividedPowers.completedDividedPowers _ _ _ _).2 _ x hx ⟨_, hmem x hx⟩ rfl
+  exact (DividedPowers.completedDividedPowers _ _ _ _).property _ x hx ⟨_, hmem x hx⟩ rfl
 
 /-- **The reduction `E(n) → Γ(T(n)_e, 𝒪)` is a divided power morphism.** -/
 theorem isDPMorphism_envLevelMap (n e : ℕ) :
@@ -385,8 +392,8 @@ theorem algebraMap_coprojectionDifference_one_eq_sub (c : wholeSpaceIndex S hp) 
           ((tensorPowerEnvelope (affineSituation S hp)
             (wholeSpacePresentation S hp) 0).algebraMap.toRingHom
               (MvPolynomial.X ((0 : Fin 1), c))) := by
-  change _ = (envelopeReindex _ _ _).1 ((tensorPowerEnvelope _ _ (⦋0⦌ : SimplexCategory).len
-      ).algebraMap.toRingHom _) - (envelopeReindex _ _ _).1 ((tensorPowerEnvelope _ _
+  change _ = (envelopeReindex _ _ _).val ((tensorPowerEnvelope _ _ (⦋0⦌ : SimplexCategory).len
+      ).algebraMap.toRingHom _) - (envelopeReindex _ _ _).val ((tensorPowerEnvelope _ _
         (⦋0⦌ : SimplexCategory).len).algebraMap.toRingHom _)
   rw [envelopeReindex_polynomial, envelopeReindex_polynomial, ← map_sub]
   congr 1

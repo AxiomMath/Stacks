@@ -94,10 +94,10 @@ theorem existsUnique_minimalPrime_localization_of_irreducibleComponent
     (Localization.AtPrime p.asIdeal)
   obtain ⟨Z, hZ, hZu⟩ := h
   let z : PrimeSpectrum.irreducibleComponentsThrough R p.asIdeal := ⟨Z, Z.property, hZ⟩
-  refine ⟨(e z).1, (e z).2, fun q hq => ?_⟩
+  refine ⟨(e z).val, (e z).property, fun q hq => ?_⟩
   let z' := e.symm ⟨q, hq⟩
-  have hcomp : (⟨z'.1, z'.2.1⟩ : irreducibleComponents (PrimeSpectrum R)) = Z :=
-    hZu ⟨z'.1, z'.2.1⟩ z'.2.2
+  have hcomp : (⟨z'.val, z'.property.1⟩ : irreducibleComponents (PrimeSpectrum R)) = Z :=
+    hZu ⟨z'.val, z'.property.1⟩ z'.property.2
   have heq : z' = z := Subtype.ext <| congrArg
     (fun T : irreducibleComponents (PrimeSpectrum R) => (T : Set (PrimeSpectrum R))) hcomp
   exact congrArg Subtype.val ((e.apply_symm_apply ⟨q, hq⟩).symm.trans (congrArg e heq))

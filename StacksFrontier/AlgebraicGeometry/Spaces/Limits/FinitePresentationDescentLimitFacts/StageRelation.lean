@@ -72,8 +72,6 @@ variable (hD : ∀ i, AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
 
 include hD hAffine hQc hQs
 
-set_option maxHeartbeats 400000 in
--- long proof with many `simpa`/`rw` steps over pullbacks of representable presheaves
 include hZ hD hAffine hQc hQs in
 /-- The étale relation presenting an algebraic space of finite presentation over the
 limit, once it is defined at a stage, becomes an étale equivalence relation at a later

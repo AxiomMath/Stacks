@@ -105,7 +105,7 @@ theorem isAffineHom_toYonedaId_polarizedIsomPresheaf (U : BigFppfOver B S hS)
   intro Z g
   let W₀ := (BigAffineFppf.inclusion B U.left.obj U.left.property).obj Z
   have hW₀ : IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj W₀) := Z.property
-  have : IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W₀).1.base) :=
+  have : IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W₀).val.base) :=
     isAffine_polarizedRestriction_base B hS hT U x W₀ hW₀
   obtain ⟨H, _, ι, hcard, hrep⟩ :=
     PolarizedFamily.exists_corepresentation_isoOverBase_of_sectionBijection
@@ -171,12 +171,13 @@ theorem isAffineHom_diagonal_polarizedStackUnconditional :
   refine (Stack.prop_algebraicSpaceMap_iff B S hS
     (fun _ _ f => Space.IsAffineHom B S hS f.hom) U F hF).2 ?_
   change Space.IsAffineHom B S hS (OverShriek.relocalizeToYoneda U.hom F)
-  have _ := isIso_relocalizeToYoneda_yonedaId B U.left.1 S U.left.2 hS U.hom
-  rw [← relocalizeToYoneda_eq_map_toYonedaId B U.left.1 S U.left.2 hS U.hom F]
+  have _ := isIso_relocalizeToYoneda_yonedaId B U.left.obj S U.left.property hS U.hom
+  rw [← relocalizeToYoneda_eq_map_toYonedaId B U.left.obj S U.left.property hS U.hom F]
   refine Space.isAffineHom_comp_iso _
-    (Space.isAffineHom_relocalize B U.left.1 U.left.2 hS U.hom ?_)
-  have hfac : Space.toYonedaId B U.left.1 U.left.2 F =
-      iI.hom ≫ Space.toYonedaId B U.left.1 U.left.2 (polarizedIsomPresheaf B hS hT U _ _) := by
+    (Space.isAffineHom_relocalize B U.left.obj U.left.property hS U.hom ?_)
+  have hfac : Space.toYonedaId B U.left.obj U.left.property F =
+      iI.hom ≫ Space.toYonedaId B U.left.obj U.left.property (polarizedIsomPresheaf B hS hT U
+          _ _) := by
     ext T s
     exact Over.mkIdTerminal.hom_ext _ _
   rw [hfac]
@@ -187,13 +188,13 @@ theorem isAffineHom_diagonal_polarizedStackUnconditional :
 along a scheme-valued point over `U` is locally of finite presentation over `U`, read over `S`. -/
 theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
     (U : BigFppfOver B S hS)
-    (y : BigFppfOver B U.left.1 U.left.2 ⥤
+    (y : BigFppfOver B U.left.obj U.left.property ⥤
       (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
         (polarizedStackUnconditional B hS hT)).val.obj)
     (hy : y ⋙ (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
         (polarizedStackUnconditional B hS hT)).val.p = Over.map U.hom)
-    (F : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B U.left.1 U.left.2 F)
+    (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+    (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map U.hom) (polarizedStackUnconditional B hS hT).val.p
         (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
@@ -203,7 +204,8 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
       (presheafOfCategories (F ⋙ typeToCat)).p)) :
     Space.IsLocallyOfFinitePresentation B S hS
       (algebraicSpaceMap B S hS U
-        ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩)).hom := by
+        ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
+            ⟨F, hF⟩)).hom := by
   classical
   let 𝒳 := polarizedStackUnconditional B hS hT
   have h𝒳 := isLimitPreservingPolarizedUnconditional B hS hT
@@ -213,11 +215,12 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
   let Q : MorphismProperty (AlgebraicSpaces B S hS) := Ppre.inverseImage (ObjectProperty.ι _)
   have _ : Q.RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   refine (Stack.prop_algebraicSpaceMap_iff B S hS Q U F hF).2 ?_
-  refine (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B U.left.1 S U.left.2 hS U.hom
+  refine (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B U.left.obj S
+      U.left.property hS U.hom
     (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) F).mpr ?_
-  refine Space.isLocallyOfFinitePresentation_of_affineLimit_surjective B U.left.1 U.left.2 hF
-    (isAlgebraicSpace_yoneda B U.left.1 U.left.2 _)
-    (Space.toYonedaId B U.left.1 U.left.2 F) ?_
+  refine Space.isLocallyOfFinitePresentation_of_affineLimit_surjective B U.left.obj U.left.property
+    hF (isAlgebraicSpace_yoneda B U.left.obj U.left.property _)
+    (Space.toYonedaId B U.left.obj U.left.property F) ?_
   intro I _ _ D c hc hDaff hcaff x yy _hxy
   have : Nonempty I := IsCofiltered.nonempty
   have hp := 𝒳.isFiberedInGroupoids
@@ -255,7 +258,7 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
     refine Eq.trans ?_ ((pe.equiv (op c.pt)).apply_symm_apply x)
     rw [← hχ, ← TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
     exact (pe.naturality (c.π.app k).op χ).symm
-  · have : Subsingleton (colimit (D.op ⋙ yoneda.obj (Over.mk (𝟙 (B.obj U.left.2))))) := by
+  · have : Subsingleton (colimit (D.op ⋙ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))) := by
       refine Stack.subsingleton_colimit_of_subsingleton _ (fun j => ?_)
       exact ⟨fun a b => Over.mkIdTerminal.hom_ext a b⟩
     exact this.elim _ _
@@ -266,8 +269,8 @@ private theorem isSeparated_isFinitePresentation_of_isAffineHom (S : Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (ha : Space.IsAffineHom B S hS f.hom) (hl : Space.IsLocallyOfFinitePresentation B S hS f.hom) :
     Space.IsSeparated B S hS f.hom ∧ Space.IsFinitePresentation B S hS f.hom := by
-  have hsep := Space.isSeparated_of_isAffineHom B S hS f.hom X.2 Y.2 ha
-  exact ⟨hsep, hl, Space.isQuasiCompact_of_isAffineHom' B S hS f.hom X.2 Y.2 ha,
+  have hsep := Space.isSeparated_of_isAffineHom B S hS f.hom X.property Y.property ha
+  exact ⟨hsep, hl, Space.isQuasiCompact_of_isAffineHom' B S hS f.hom X.property Y.property ha,
     Space.isQuasiSeparated_of_isSeparated B S hS hsep⟩
 
 /-- **Stacks 0DPT.** The diagonal `Δ : 𝒫olarized ⟶ 𝒫olarized × 𝒫olarized` of the stack of
@@ -283,13 +286,13 @@ theorem diagonal_polarizedStackUnconditional_isSeparated_isFinitePresentation :
       Stack.IsSeparated B S hS
         (Stack.diagonal.{u, u, u + 1} B S hS (polarizedStackUnconditional B hS hT)) ∧
       ∀ (U : BigFppfOver B S hS)
-        (y : BigFppfOver B U.left.1 U.left.2 ⥤
+        (y : BigFppfOver B U.left.obj U.left.property ⥤
           (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
             (polarizedStackUnconditional B hS hT)).val.obj)
         (_hy : y ⋙ (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
             (polarizedStackUnconditional B hS hT)).val.p = Over.map U.hom)
-        (F : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
-        (hF : IsAlgebraicSpace B U.left.1 U.left.2 F),
+        (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+        (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
           (TwoFibreProductOver.fst (Over.map U.hom) (polarizedStackUnconditional B hS hT).val.p
             (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
@@ -299,7 +302,8 @@ theorem diagonal_polarizedStackUnconditional_isSeparated_isFinitePresentation :
           (presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsFinitePresentation B S hS
           (algebraicSpaceMap B S hS U
-            ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩)).hom := by
+            ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
+                ⟨F, hF⟩)).hom := by
   refine ⟨hasRepresentableDiagonal_polarizedStackUnconditional B hS hT, fun U y hy F hF hE => ?_,
     fun U y hy F hF hE => ?_⟩ <;>
   · have h := isSeparated_isFinitePresentation_of_isAffineHom B S hS _

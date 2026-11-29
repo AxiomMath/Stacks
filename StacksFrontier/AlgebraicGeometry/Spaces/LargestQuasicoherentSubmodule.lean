@@ -170,7 +170,7 @@ noncomputable def isoMonoRangeSubmodule {A G : SheafOfModules.{m} R} (f : A ⟶ 
         ⟨fun _ _ h => (ModuleCat.mono_iff_injective _).mp
             ((inferInstance : Mono ((SheafOfModules.evaluation R U).map f)))
             (congrArg Subtype.val h),
-          fun y => ⟨y.2.choose, Subtype.ext y.2.choose_spec⟩⟩).toModuleIso)
+          fun y => ⟨y.property.choose, Subtype.ext y.property.choose_spec⟩⟩).toModuleIso)
       (by
         intro U V g
         ext x
@@ -209,8 +209,8 @@ private noncomputable def uliftSubmoduleOfUliftIso {G : SheafOfModules.{m} R}
   · refine LinearEquiv.toModuleIso
       (e := (?_ : ULift.{t} (D.toSubmodule.obj U) ≃ₗ[R.obj.obj U] N.toSubmodule.obj U))
     exact
-      { toFun := fun x => ⟨ULift.up x.down.1, x.down.2⟩
-        invFun := fun x => ULift.up ⟨x.1.down, x.2⟩
+      { toFun := fun x => ⟨ULift.up x.down.val, x.down.property⟩
+        invFun := fun x => ULift.up ⟨x.val.down, x.property⟩
         left_inv := fun _ => ULift.ext rfl
         right_inv := fun _ => Subtype.ext rfl
         map_add' := fun _ _ => Subtype.ext rfl
@@ -281,7 +281,15 @@ private theorem isQuasicoherentOnSite_imageSubobject
     {M G H : Modules.{u, max (u + 1) m} B S hS X hX}
     [M.IsQuasicoherentOnSite] [H.IsQuasicoherentOnSite]
     (g : G ⟶ M) [Mono g] (f : H ⟶ G) :
+    haveI := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) m}
+      (smallEtaleRingedSite B S hS X hX).J
+    haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) m}
+      (smallEtaleRingedSite B S hS X hX).J
     (imageSubobject f : Modules.{u, max (u + 1) m} B S hS X hX).IsQuasicoherentOnSite := by
+  have := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) m}
+    (smallEtaleRingedSite B S hS X hX).J
+  have := Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) m}
+    (smallEtaleRingedSite B S hS X hX).J
   have hc : (cokernel (f ≫ g)).IsQuasicoherentOnSite :=
     ObjectProperty.prop_cokernel _ (f ≫ g) ‹_› ‹_›
   have hk : (Abelian.image (f ≫ g)).IsQuasicoherentOnSite :=
@@ -308,22 +316,26 @@ private theorem exists_isQuasicoherentOnSite_subobject_bijective_large
           Function.Bijective
             (fun f : H ⟶ (P : Modules.{u, max (u + 1) m} B S hS X hX) ↦ f ≫ P.arrow) := by
   classical
+  have := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) m}
+    (smallEtaleRingedSite B S hS X hX).J
+  have := Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) m}
+    (smallEtaleRingedSite B S hS X hX).J
   have : IsGrothendieckAbelian.{max (u + 1) m}
       (Modules.{u, max (u + 1) m} B S hS X hX) :=
     Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck.{u + 1, u, u, m} _
   set E := equivShrink.{max (u + 1) m} (Subobject G)
   set I := {i : Shrink.{max (u + 1) m} (Subobject G) //
     (E.symm i : Modules.{u, max (u + 1) m} B S hS X hX).IsQuasicoherentOnSite}
-  set F : I → Modules.{u, max (u + 1) m} B S hS X hX := fun i ↦ E.symm i.1
-  have hFqc (i : I) : (F i).IsQuasicoherentOnSite := i.2
+  set F : I → Modules.{u, max (u + 1) m} B S hS X hX := fun i ↦ E.symm i.val
+  have hFqc (i : I) : (F i).IsQuasicoherentOnSite := i.property
   have : (∐ F).IsQuasicoherentOnSite :=
     hsum I F (Limits.Cofan.mk (∐ F) (Limits.Sigma.ι F)) (Limits.coproductIsCoproduct F) hFqc
-  set ψ : ∐ F ⟶ G := Sigma.desc fun i ↦ (E.symm i.1).arrow with hψ
+  set ψ : ∐ F ⟶ G := Sigma.desc fun i ↦ (E.symm i.val).arrow with hψ
   refine ⟨imageSubobject ψ, isQuasicoherentOnSite_imageSubobject B S hS X hX g ψ,
     fun H hH ↦ ⟨fun _ _ h ↦ (cancel_mono _).mp h, fun f ↦ ?_⟩⟩
   set i : I := ⟨E (imageSubobject f),
     by simpa using isQuasicoherentOnSite_imageSubobject B S hS X hX g f⟩ with hi
-  refine ⟨factorThruImageSubobject f ≫ (Subobject.isoOfEq _ (E.symm i.1) (by simp [hi])).hom ≫
+  refine ⟨factorThruImageSubobject f ≫ (Subobject.isoOfEq _ (E.symm i.val) (by simp [hi])).hom ≫
     Sigma.ι F i ≫ factorThruImageSubobject ψ, ?_⟩
   change (factorThruImageSubobject f ≫ _ ≫ Sigma.ι F i ≫ factorThruImageSubobject ψ) ≫
     (imageSubobject ψ).arrow = f
@@ -399,12 +411,12 @@ theorem existsUnique_quasicoherentSubobject_of_closure
         (G' : Modules.{u, m} B S hS X hX).IsQuasicoherentOnSite },
       ∀ (H : Modules.{u, m} B S hS X hX) [H.IsQuasicoherentOnSite],
         Function.Bijective
-          (fun f : H ⟶ (G'.1 : Modules.{u, m} B S hS X hX) ↦ f ≫ G'.1.arrow) := by
+          (fun f : H ⟶ (G'.val : Modules.{u, m} B S hS X hX) ↦ f ≫ G'.val.arrow) := by
   obtain ⟨P, hP, hfac⟩ :=
     exists_isQuasicoherentOnSite_subobject_bijective B S hS X hX hsum M G
   refine ⟨⟨P, hP⟩, hfac, fun Q hQ ↦ Subtype.ext (le_antisymm ?_ ?_)⟩
-  · have := Q.2
-    exact Subobject.le_of_comm _ ((hfac Q.1).2 Q.1.arrow).choose_spec
+  · have := Q.property
+    exact Subobject.le_of_comm _ ((hfac Q.val).2 Q.val.arrow).choose_spec
   · have := hP
     exact Subobject.le_of_comm _ ((hQ P).2 P.arrow).choose_spec
 
@@ -422,7 +434,7 @@ theorem exists_greatest_quasicoherentSubobject_of_closure
           (K : Modules.{u, m} B S hS X hX).IsQuasicoherentOnSite → K ≤ G' := by
   obtain ⟨P, hfac, -⟩ :=
     existsUnique_quasicoherentSubobject_of_closure B S hS X hX hsum M G
-  refine ⟨P.1, P.2, fun K hK ↦ ?_⟩
+  refine ⟨P.val, P.property, fun K hK ↦ ?_⟩
   have := hK
   exact Subobject.le_of_comm _ ((hfac K).2 K.arrow).choose_spec
 

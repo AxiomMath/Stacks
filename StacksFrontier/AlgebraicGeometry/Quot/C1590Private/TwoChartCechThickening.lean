@@ -299,9 +299,9 @@ theorem finitePresentation_of_flat_of_ker_le_smul (hg : Function.Surjective (alg
     · rw [map_sub, LinearMap.mem_ker.1 (hredI he), sub_zero]
   choose κ hκK hκred using hlift
   let K' : Submodule R' (Fin n → R') :=
-    Submodule.span R' (Set.range fun w : s => κ w.1 w.2)
+    Submodule.span R' (Set.range fun w : s => κ w.val w.property)
   have hK'le : K' ≤ LinearMap.ker ψ :=
-    Submodule.span_le.2 (Set.range_subset_iff.2 fun w => hκK w.1 w.2)
+    Submodule.span_le.2 (Set.range_subset_iff.2 fun w => hκK w.val w.property)
   have hspan : ((Submodule.span R (s : Set (Fin n → R))).restrictScalars R') ≤
       Submodule.map red K' := by
     rw [Submodule.restrictScalars_span R' R hg, Submodule.span_le]

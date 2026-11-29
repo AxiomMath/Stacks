@@ -296,7 +296,7 @@ private lemma exact_component_preimage (A : Type u) [CommRing A]
 /-- Exactness of a short complex of module-valued functors can be tested on sections, with
 independent universes. -/
 public lemma exact_component_preimage_large (A : Type u) [CommRing A]
-    (S : ShortComplex (ModuleValuedFunctor.{max u v w, v} A)) (hS : S.Exact)
+    (S : ShortComplex (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))) (hS : S.Exact)
     (X : ((CommAlgCat.{max u v} A)ᵒᵖ)ᵒᵖ)
     (x : S.X₂.obj X) (hx : S.g.app X x = 0) :
     ∃ y : S.X₁.obj X, S.f.app X y = x :=
@@ -530,7 +530,7 @@ candidate lift `ψ` of `φ` along `i` that agrees with `φ` on the universal tup
 universal solution algebra of `f` agrees with it on every section. -/
 lemma lift_eq_of_eq_at_universalSolution
     (A : Type u) [CommRing A] (M : Type (max u w)) [AddCommGroup M] [Module A M]
-    (n m : ℕ) (L : ModuleValuedFunctor.{max u v w, v} A)
+    (n m : ℕ) (L : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))
     (i : L ⟶ moduleExtensionOfCarrier A (finiteFreeModule.{w} A n))
     (d : moduleExtensionOfCarrier A (finiteFreeModule.{w} A n) ⟶
       moduleExtensionOfCarrier A (finiteFreeModule.{w} A m))

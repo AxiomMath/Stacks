@@ -121,7 +121,7 @@ private theorem injective_algebraMap_subalgebra_of_isFractionRing
 
 private theorem preimage_image_opens_eq_of_isHomeomorph {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hf : IsHomeomorph f) (U : X.Opens) :
-    f ⁻¹ᵁ ⟨f '' (U : Set X), hf.isOpenMap _ U.2⟩ = U := by
+    f ⁻¹ᵁ ⟨f '' (U : Set X), hf.isOpenMap _ U.is_open'⟩ = U := by
   apply SetLike.coe_injective
   change f ⁻¹' (f '' (U : Set X)) = U
   exact Set.preimage_image_eq _ hf.injective
@@ -435,7 +435,7 @@ private theorem exists_finite_universalHomeomorphic_spec_extension
     let z : Fin 0 → L := Fin.elim0
     have hsurj : Function.Surjective (algebraMap R S) := by
       intro x
-      have hx : (x : L) ∈ (⊥ : Subalgebra R L) := x.2
+      have hx : (x : L) ∈ (⊥ : Subalgebra R L) := x.property
       change (x : L) ∈ Set.range (algebraMap R L) at hx
       obtain ⟨r, hr⟩ := hx
       exact ⟨r, Subtype.ext hr⟩
@@ -626,7 +626,7 @@ private theorem exists_opens_universalHomeomorphism_restrict {Y₀ Y : Scheme.{u
     ∃ (V : Y.Opens) (t : U.toScheme ⟶ V.toScheme), (V : Set Y).Nonempty ∧ IsFinite t ∧
       UniversalHomeomorphism t ∧ t ≫ V.ι = U.ι ≫ r := by
   have hr := isHomeomorph_of_universalHomeomorphism r
-  let V : Y.Opens := ⟨r '' (U : Set Y₀), hr.isOpenMap _ U.2⟩
+  let V : Y.Opens := ⟨r '' (U : Set Y₀), hr.isOpenMap _ U.is_open'⟩
   have hpre : r ⁻¹ᵁ V = U := preimage_image_opens_eq_of_isHomeomorph r hr U
   obtain ⟨x, hx⟩ := ‹Nonempty U›
   refine ⟨V, (Y₀.isoOfEq hpre).inv ≫ r ∣_ V, ⟨r x, x, hx, rfl⟩, inferInstance,
@@ -760,7 +760,7 @@ private theorem exists_affine_basic_open_le_dense
   let η : Y := genericPoint Y
   have hη : IsGenericPoint η Set.univ := genericPoint_spec Y
   have hηW : η ∈ W := by
-    apply (hη.mem_open_set_iff W.2).2
+    apply (hη.mem_open_set_iff W.is_open').2
     obtain ⟨y, hy⟩ := hW.nonempty
     exact ⟨y, Set.mem_univ y, hy⟩
   obtain ⟨s, hsW, hηs⟩ :=
@@ -978,7 +978,7 @@ generic fibre. -/
 public theorem exists_finiteUniversalHomeomorphism_geometricallyReduced_genericFiber
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
     [LocallyOfFiniteType f] [QuasiCompact f] :
-    ∃ (V : Y.Opens) (_ : V.1.Nonempty)
+    ∃ (V : Y.Opens) (_ : V.carrier.Nonempty)
       (Y' : Scheme.{u}) (g : Y' ⟶ V.toScheme)
       (_ : IsFinite g) (_ : UniversalHomeomorphism g)
       (_ : IsIntegral Y') (_ : IsAffine Y'),

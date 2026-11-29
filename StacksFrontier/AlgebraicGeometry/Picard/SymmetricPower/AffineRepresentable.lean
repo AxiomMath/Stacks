@@ -82,7 +82,7 @@ theorem exists_isChart_of_field (K : Type u) [Field K] (s : Spec (.of K) ⟶ S)
   let : Fintype b := Fintype.ofFinite b
   have hcard : Fintype.card b = d := by rw [← Module.finrank_eq_card_basis bas, hrank]
   let e : Fin d ≃ b := (Fintype.equivFinOfCardEq hcard).symm
-  choose w hw using fun l => hbsub (e l).2
+  choose w hw using fun l => hbsub (e l).property
   refine ⟨w, eq_top_iff.mpr ?_⟩
   rw [← hv, ← hbspan]
   refine Submodule.span_le.mpr fun x hx => Submodule.subset_span ?_

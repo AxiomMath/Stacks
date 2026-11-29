@@ -121,8 +121,6 @@ private def asPresheaf {A : Type u} [CommRing A] (F : ℕᵒᵖ ⥤ ModuleCat.{u
     change F.map f (r • m) = r • F.map f m
     exact (F.map f).hom.map_smul r m)
 
-set_option maxHeartbeats 800000 in
--- Transporting the surjectivity across the two product models is elaboration-intensive.
 /-- For a Mittag--Leffler inverse system of `A`-modules the difference map
 `(xₙ) ↦ (xₙ - fₙ₊₁(xₙ₊₁))` on the product of its terms is surjective. This is the statement
 that the system is right acyclic for the inverse-limit functor, transported from the
@@ -1338,7 +1336,6 @@ end AdicReduction
 
 attribute [local instance] StacksDraft.DerivedInverseLimit.extendScalarsGeneral_additive
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 09AU.** Let `A` be Noetherian and `I` an ideal. Suppose that `F` is an inverse
 system in `D(A)` whose `n`-th member is the restriction of an object `Kq n` of
 `D(A ⧸ I ^ (n + 1))`. If `Kq 0` is bounded above and every transition induces an isomorphism

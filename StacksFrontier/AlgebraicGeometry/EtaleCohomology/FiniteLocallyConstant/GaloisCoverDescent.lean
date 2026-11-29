@@ -277,19 +277,19 @@ maps `W ×_X A → N`, with restriction by pullback of functions. -/
 def descentPresheaf : (X.Etale)ᵒᵖ ⥤ ModuleCat.{max u v} Λ where
   obj W := ModuleCat.of Λ (G.equivariantMaps Λ N ρ W.unop)
   map {W W'} g := ModuleCat.ofHom
-    { toFun f := ⟨LocallyConstant.comapₗ Λ (G.pullbackMap g.unop).base.hom f.1,
-        G.comap_mem_equivariantMaps g.unop f.2⟩
+    { toFun f := ⟨LocallyConstant.comapₗ Λ (G.pullbackMap g.unop).base.hom f.val,
+        G.comap_mem_equivariantMaps g.unop f.property⟩
       map_add' _ _ := rfl
       map_smul' _ _ := rfl }
   map_id W := by
     ext f z
-    change f.1 ((G.pullbackMap (𝟙 W.unop)).base z) = f.1 z
+    change f.val ((G.pullbackMap (𝟙 W.unop)).base z) = f.val z
     rw [G.pullbackMap_id]
     rfl
   map_comp {W W' W''} g g' := by
     ext f z
-    change f.1 ((G.pullbackMap (g'.unop ≫ g.unop)).base z) =
-      f.1 ((G.pullbackMap g.unop).base ((G.pullbackMap g'.unop).base z))
+    change f.val ((G.pullbackMap (g'.unop ≫ g.unop)).base z) =
+      f.val ((G.pullbackMap g.unop).base ((G.pullbackMap g'.unop).base z))
     rw [G.pullbackMap_comp, Scheme.Hom.comp_apply]
 
 variable {Λ N ρ} in
@@ -298,7 +298,7 @@ products. -/
 @[simp]
 theorem descentPresheaf_map_apply {W W' : (X.Etale)ᵒᵖ} (g : W ⟶ W')
     (f : (G.descentPresheaf Λ N ρ).obj W) (z : G.fiberProd W'.unop) :
-    (((G.descentPresheaf Λ N ρ).map g).hom f).1 z = f.1 ((G.pullbackMap g.unop).base z) :=
+    (((G.descentPresheaf Λ N ρ).map g).hom f).val z = f.val ((G.pullbackMap g.unop).base z) :=
   rfl
 
 end Descent
@@ -365,17 +365,17 @@ theorem isSheaf_allMapsTypePresheaf :
 /-- The presheaf of sets of equivariant locally constant maps. -/
 abbrev descentTypePresheaf : (X.Etale)ᵒᵖ ⥤ Type (max (u + 1) v) where
   obj W := G.equivariantMaps Λ N ρ W.unop
-  map g := ↾ fun f ↦ ⟨LocallyConstant.comapₗ Λ (G.pullbackMap g.unop).base.hom f.1,
-    G.comap_mem_equivariantMaps g.unop f.2⟩
+  map g := ↾ fun f ↦ ⟨LocallyConstant.comapₗ Λ (G.pullbackMap g.unop).base.hom f.val,
+    G.comap_mem_equivariantMaps g.unop f.property⟩
   map_id W := by
     ext f z
-    change f.1 ((G.pullbackMap (𝟙 W.unop)).base z) = f.1 z
+    change f.val ((G.pullbackMap (𝟙 W.unop)).base z) = f.val z
     rw [G.pullbackMap_id]
     rfl
   map_comp g g' := by
     ext f z
-    change f.1 ((G.pullbackMap (g'.unop ≫ g.unop)).base z) =
-      f.1 ((G.pullbackMap g.unop).base ((G.pullbackMap g'.unop).base z))
+    change f.val ((G.pullbackMap (g'.unop ≫ g.unop)).base z) =
+      f.val ((G.pullbackMap g.unop).base ((G.pullbackMap g'.unop).base z))
     rw [G.pullbackMap_comp, Scheme.Hom.comp_apply]
 
 /-- The presheaf of sets of equivariant maps is the underlying presheaf of sets of the descent
@@ -398,7 +398,7 @@ theorem isSheaf_descentTypePresheaf :
           t ((G.pullbackMap g).base z) := fun _ _ _ ↦ rfl
   intro x hx
   let y : Presieve.FamilyOfElements (G.allMapsTypePresheaf N) S :=
-    fun V g hg ↦ ((x g hg).1 : LocallyConstant (G.fiberProd V) N)
+    fun V g hg ↦ ((x g hg).val : LocallyConstant (G.fiberProd V) N)
   have hy : y.Compatible := by
     intro V₁ V₂ Z g₁ g₂ f₁ f₂ hf₁ hf₂ hcomm
     exact congrArg Subtype.val (hx g₁ g₂ hf₁ hf₂ hcomm)
@@ -413,13 +413,13 @@ theorem isSheaf_descentTypePresheaf :
       have h' := congrArg (fun f : LocallyConstant _ N ↦ f z) h₁₂
       exact h'
     refine hP.isSeparatedFor.ext fun V g hg ↦ LocallyConstant.ext fun y' ↦ ?_
-    have hxg : (G.allMapsTypePresheaf N).map g.op t = (x g hg).1 := ht g hg
+    have hxg : (G.allMapsTypePresheaf N).map g.op t = (x g hg).val := ht g hg
     rw [hres, hres]
     change t ((G.pullbackAct W h).base ((G.pullbackMap g).base y')) =
       ρ h (t ((G.pullbackMap g).base y'))
     rw [← Scheme.Hom.comp_apply, G.pullbackMap_pullbackAct, Scheme.Hom.comp_apply,
       ← hres g t, ← hres g t, hxg]
-    exact (x g hg).2 h y'
+    exact (x g hg).property h y'
   refine ⟨⟨t, heq⟩, fun V g hg ↦ Subtype.ext (ht g hg), fun y₁ hy₁ ↦ Subtype.ext ?_⟩
   exact (hP y hy).unique (fun V g hg ↦ congrArg Subtype.val (hy₁ g hg)) ht
 
@@ -499,13 +499,13 @@ theorem isLocallyConstant_sheetIndex (T : Over G.cover) :
     IsLocallyConstant (G.sheetIndex T) := by
   rw [IsLocallyConstant.iff_exists_open]
   intro z
-  exact ⟨G.sheet T (G.sheetIndex T z), (G.sheet T _).2, G.mem_sheet_sheetIndex T z,
+  exact ⟨G.sheet T (G.sheetIndex T z), (G.sheet T _).is_open', G.mem_sheet_sheetIndex T z,
     fun z' hz' ↦ G.sheetIndex_eq hz'⟩
 
 /-- The restriction of an equivariant map to the graph. -/
 def restrictGraph (T : Over G.cover) :
     G.equivariantMaps Λ N ρ T.left →ₗ[Λ] LocallyConstant T.left.left N where
-  toFun f := LocallyConstant.comap (G.graph T).base.hom f.1
+  toFun f := LocallyConstant.comap (G.graph T).base.hom f.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -524,7 +524,7 @@ def extendFromGraph (T : Over G.cover) (c : LocallyConstant T.left.left N) :
         (c ((pullback.fst T.left.hom G.cover.hom).base ((G.pullbackAct T.left h).base z))) =
       ρ h (ρ (G.sheetIndex T z) (c ((pullback.fst T.left.hom G.cover.hom).base z)))
     rw [G.sheetIndex_eq (G.pullbackAct_mem_sheet T (G.mem_sheet_sheetIndex T z) h),
-      ← Scheme.Hom.comp_apply, pullbackAct_fst, map_mul, Module.End.mul_apply]⟩
+      ← Scheme.Hom.comp_apply, pullbackAct_fst, map_mul, mul_apply_eq_comp]⟩
 
 /-- **Over the covering, an equivariant map is its restriction to the graph.** -/
 theorem bijective_restrictGraph (T : Over G.cover) :
@@ -532,7 +532,7 @@ theorem bijective_restrictGraph (T : Over G.cover) :
   refine ⟨fun f₁ f₂ h ↦ Subtype.ext (LocallyConstant.ext fun z ↦ ?_), fun c ↦ ⟨G.extendFromGraph
     Λ N ρ T c, LocallyConstant.ext fun y ↦ ?_⟩⟩
   · have hz := G.mem_sheet_sheetIndex T z
-    rw [G.apply_eq_of_mem_sheet f₁.2 hz, G.apply_eq_of_mem_sheet f₂.2 hz]
+    rw [G.apply_eq_of_mem_sheet f₁.property hz, G.apply_eq_of_mem_sheet f₂.property hz]
     exact congrArg (ρ _) (congrArg (fun k : LocallyConstant T.left.left N ↦
       k ((pullback.fst T.left.hom G.cover.hom).base z)) h)
   · change ρ (G.sheetIndex T ((G.graph T).base y))
@@ -565,9 +565,9 @@ def restrictIso :
       intro T T' k
       ext f
       refine LocallyConstant.ext fun y ↦ ?_
-      change f.1 ((G.pullbackMap k.unop.left).base ((G.graph T'.unop).base y)) =
-        f.1 ((G.graph T.unop).base (k.unop.left.left.base y))
-      exact congrArg (fun m ↦ f.1 (m.base y)) (G.graph_naturality k.unop).symm))
+      change f.val ((G.pullbackMap k.unop.left).base ((G.graph T'.unop).base y)) =
+        f.val ((G.graph T.unop).base (k.unop.left.left.base y))
+      exact congrArg (fun m ↦ f.val (m.base y)) (G.graph_naturality k.unop).symm))
 
 /-- **The descent sheaf `D(N)` is the constant sheaf `N̲` on the covering.** -/
 def trivialization :

@@ -181,7 +181,7 @@ theorem familyImage_excisionBaseMap_sieveOfSection_mem (f : V ⟶ W) (T : Subfun
     change (openComplement B S hS T).ι.app (op Z') y = W.obj.map k.op (g.app (op Z) x) at hy
     have hmem : g.app (op Z') (X.map k.op x) ∈ (openComplement B S hS T).obj (op Z') := by
       rw [NatTrans.naturality_apply, ← hy]
-      exact y.2
+      exact y.property
     exact ⟨true, ⟨X.map k.op x, hmem⟩, rfl⟩
 
 /-! ### Faithfulness -/

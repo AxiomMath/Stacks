@@ -420,7 +420,7 @@ private theorem evaluationFamily_jointlyReflectsIsomorphisms_of_weaklyContractib
     (h : Stacks.WeaklyContractible.WeaklyContractibleObjectsSituation.{w, v, u, max u v} C J) :
     JointlyReflectIsomorphisms
       (fun V : {U : C // h.B U} =>
-        SheafOfModules.evaluation.{max u v} R (op V.1)) := by
+        SheafOfModules.evaluation.{max u v} R (op V.val)) := by
   let : Abelian (SheafOfModules.{max u v} R) := SheafOfModules.instAbelian R
   let : HasZeroObject (SheafOfModules.{max u v} R) := by infer_instance
   let : Balanced (SheafOfModules.{max u v} R) := by infer_instance
@@ -550,16 +550,16 @@ private theorem overFunctor_preservesFiniteColimits_of_slicedObjectsSituation
   let : Abelian (SheafOfModules.{max u v} (R.over U)) := SheafOfModules.instAbelian _
   let hOver := h.over U (R.over U)
   let E := fun V : {V : Over U // hOver.B V} =>
-    SheafOfModules.evaluation (R.over U) (op V.1)
+    SheafOfModules.evaluation (R.over U) (op V.val)
   let : ∀ V, PreservesFiniteColimits (E V) := fun V =>
     evaluation_preservesFiniteColimits_of_weaklyContractibleObjectsSituation (R.over U) hOver
-      V.1 V.2
+      V.val V.property
   let : ∀ V, PreservesFiniteColimits (SheafOfModules.overFunctor.{max u v} R U ⋙ E V) :=
     fun V => by
-      change PreservesFiniteColimits (SheafOfModules.evaluation R (op V.1.left))
+      change PreservesFiniteColimits (SheafOfModules.evaluation R (op V.val.left))
       exact evaluation_preservesFiniteColimits_of_weaklyContractibleObjectsSituation R
         h.toWeaklyContractibleObjectsSituation
-        V.1.left V.2
+        V.val.left V.property
   exact preservesFiniteColimits_of_jointlyReflects (SheafOfModules.overFunctor.{max u v} R U) E
     (evaluationFamily_jointlyReflectsIsomorphisms_of_weaklyContractibleObjectsSituation
       (R.over U) hOver)
@@ -768,42 +768,43 @@ public theorem isDerivedComplete_iff_derivedSections_of_slicedObjectsSituation
       exactProducts_sheafOfModules_of_weaklyContractibleObjectsSituation ROver hOver
     let hJoint : JointlyReflectIsomorphisms
         (fun V : {V : Over U // hOver.B V} =>
-          SheafOfModules.evaluation.{max u v} ROver (op V.1)) :=
+          SheafOfModules.evaluation.{max u v} ROver (op V.val)) :=
       evaluationFamily_jointlyReflectsIsomorphisms_of_weaklyContractibleObjectsSituation ROver hOver
     let Eval := fun V : {V : Over U // hOver.B V} =>
-      SheafOfModules.evaluation.{max u v} ROver (op V.1)
+      SheafOfModules.evaluation.{max u v} ROver (op V.val)
     let : ∀ V : {V : Over U // hOver.B V},
-        Algebra R (ROver.obj.obj (op V.1)) := fun V => by
-      let ρ : R →+* ROver.obj.obj (op V.1) :=
-        (ROver.obj.map (Over.mkIdTerminal.from V.1).op).hom
+        Algebra R (ROver.obj.obj (op V.val)) := fun V => by
+      let ρ : R →+* ROver.obj.obj (op V.val) :=
+        (ROver.obj.map (Over.mkIdTerminal.from V.val).op).hom
       exact ρ.toAlgebra
     let evaluationLinear : ∀ V : {V : Over U // hOver.B V}, Linear R
-        (ModuleCat.{max u v} (ROver.obj.obj (op V.1))) := fun V => by
-      let B := ROver.obj.obj (op V.1)
+        (ModuleCat.{max u v} (ROver.obj.obj (op V.val))) := fun V => by
+      let B := ROver.obj.obj (op V.val)
       let : CommSemiring B := inferInstance
       let ρ : R →+* B :=
-        (ROver.obj.map (Over.mkIdTerminal.from V.1).op).hom
+        (ROver.obj.map (Over.mkIdTerminal.from V.val).op).hom
       let : Algebra R B := ρ.toAlgebra
       exact @ModuleCat.Algebra.instLinear R (inferInstance : CommSemiring R) B
         (inferInstance : Ring B) (ρ.toAlgebra)
     let : ∀ V : {V : Over U // hOver.B V}, (Eval V).Additive :=
-      fun V => evaluation_additive ROver V.1
+      fun V => evaluation_additive ROver V.val
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteLimits (Eval V) :=
       fun V => inferInstance
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteColimits (Eval V) := fun V =>
-      evaluation_preservesFiniteColimits_of_weaklyContractibleObjectsSituation ROver hOver V.1 V.2
+      evaluation_preservesFiniteColimits_of_weaklyContractibleObjectsSituation ROver hOver V.val
+        V.property
     let : ∀ V : {V : Over U // hOver.B V}, Functor.Linear R (Eval V) := fun V => by
       change Functor.Linear R
         (SheafOfModules.evaluation
-          ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) (op V.1))
-      exact overEvaluation_linear (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.1
+          ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) (op V.val))
+      exact overEvaluation_linear (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.val
     let : ∀ V : {V : Over U // hOver.B V},
         PreservesLimitsOfShape (Discrete ℕ) (Eval V) := fun V => inferInstance
     let : ∀ V : {V : Over U // hOver.B V}, HasExactLimitsOfShape (Discrete ℕ)
-        (ModuleCat.{max u v} (ROver.obj.obj (op V.1))) := fun V =>
+        (ModuleCat.{max u v} (ROver.obj.obj (op V.val))) := fun V =>
       moduleCat_hasExactLimitsOfShape_discrete.{max u v} _ ℕ
     let : ∀ V : {V : Over U // hOver.B V}, HasProductsOfShape ℕ
-        (DerivedCategory (ModuleCat.{max u v} (ROver.obj.obj (op V.1)))) := fun V =>
+        (DerivedCategory (ModuleCat.{max u v} (ROver.obj.obj (op V.val)))) := fun V =>
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     let EV := fun V => (Eval V).mapDerivedCategory
     let : ∀ V : {V : Over U // hOver.B V},
@@ -890,26 +891,27 @@ public theorem isDerivedComplete_iff_derivedSections_of_slicedObjectsSituation
     rw [← hφf]
     apply (isDerivedCompleteAt_derivedCategory_iff f (φ f) (fun _ => rfl) K').mp
     let Eval := fun V : {V : Over U // hOver.B V} =>
-      SheafOfModules.evaluation.{max u v} ROver (op V.1)
+      SheafOfModules.evaluation.{max u v} ROver (op V.val)
     let : ∀ V : {V : Over U // hOver.B V},
-        Algebra R (ROver.obj.obj (op V.1)) := fun V =>
-      (ROver.obj.map (Over.mkIdTerminal.from V.1).op).hom.toAlgebra
+        Algebra R (ROver.obj.obj (op V.val)) := fun V =>
+      (ROver.obj.map (Over.mkIdTerminal.from V.val).op).hom.toAlgebra
     let : ∀ V : {V : Over U // hOver.B V}, Linear R
-        (ModuleCat.{max u v} (ROver.obj.obj (op V.1))) := fun V =>
+        (ModuleCat.{max u v} (ROver.obj.obj (op V.val))) := fun V =>
       ModuleCat.Algebra.instLinear
     let : ∀ V : {V : Over U // hOver.B V}, (Eval V).Additive :=
-      fun V => evaluation_additive ROver V.1
+      fun V => evaluation_additive ROver V.val
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteLimits (Eval V) :=
       fun V => inferInstance
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteColimits (Eval V) := fun V =>
-      evaluation_preservesFiniteColimits_of_weaklyContractibleObjectsSituation ROver hOver V.1 V.2
+      evaluation_preservesFiniteColimits_of_weaklyContractibleObjectsSituation ROver hOver V.val
+        V.property
     let : ∀ V : {V : Over U // hOver.B V}, Functor.Linear R (Eval V) := fun V =>
-      overEvaluation_linear (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.1
+      overEvaluation_linear (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.val
     let : ∀ V : {V : Over U // hOver.B V}, HasExactLimitsOfShape (Discrete ℕ)
-        (ModuleCat.{max u v} (ROver.obj.obj (op V.1))) := fun V =>
+        (ModuleCat.{max u v} (ROver.obj.obj (op V.val))) := fun V =>
       moduleCat_hasExactLimitsOfShape_discrete.{max u v} _ ℕ
     let : ∀ V : {V : Over U // hOver.B V}, HasProductsOfShape ℕ
-        (DerivedCategory (ModuleCat.{max u v} (ROver.obj.obj (op V.1)))) := fun V =>
+        (DerivedCategory (ModuleCat.{max u v} (ROver.obj.obj (op V.val)))) := fun V =>
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     let EV := fun V => (Eval V).mapDerivedCategory
     let : ∀ V : {V : Over U // hOver.B V},
@@ -921,28 +923,28 @@ public theorem isDerivedComplete_iff_derivedSections_of_slicedObjectsSituation
           ROver hOver)
     apply (isDerivedCompleteAt_iff_of_jointlyReflects EV hJointD).mpr
     intro V
-    obtain ⟨hAdd, hLim, hColim, hProd, hComplete⟩ := hSections V.1.left V.2
+    obtain ⟨hAdd, hLim, hColim, hProd, hComplete⟩ := hSections V.val.left V.property
     let E := SheafOfModules.evaluation
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op V.1.left)
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op V.val.left)
     let : E.Additive := hAdd
     let : PreservesFiniteLimits E := hLim
     let : PreservesFiniteColimits E := hColim
     let : HasProductsOfShape ℕ
-        (DerivedCategory (ModuleCat.{max u v} (ROver.obj.obj (op V.1)))) := hProd
-    let b := ROver.obj.map (Over.mkIdTerminal.from V.1).op f
-    have hb : b ∈ I.toSubmodule.obj (op V.1.left) := by
-      have hmem := I.toSubmodule.map_mem V.1.hom.op hf
-      change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map V.1.hom.op f ∈
-        I.toSubmodule.obj (op V.1.left) at hmem
+        (DerivedCategory (ModuleCat.{max u v} (ROver.obj.obj (op V.val)))) := hProd
+    let b := ROver.obj.map (Over.mkIdTerminal.from V.val).op f
+    have hb : b ∈ I.toSubmodule.obj (op V.val.left) := by
+      have hmem := I.toSubmodule.map_mem V.val.hom.op hf
+      change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map V.val.hom.op f ∈
+        I.toSubmodule.obj (op V.val.left) at hmem
       change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map
-        ((Over.mkIdTerminal.from V.1).left).op f ∈ I.toSubmodule.obj (op V.1.left)
+        ((Over.mkIdTerminal.from V.val).left).op f ∈ I.toSubmodule.obj (op V.val.left)
       rw [Over.mkIdTerminal_from_left]
       exact hmem
     have hAt := hComplete b hb
-    let : Linear (ROver.obj.obj (op V.1))
-        (ModuleCat.{max u v} (ROver.obj.obj (op V.1))) := ModuleCat.instLinear
+    let : Linear (ROver.obj.obj (op V.val))
+        (ModuleCat.{max u v} (ROver.obj.obj (op V.val))) := ModuleCat.instLinear
     let e := overEvaluationMapDerivedCategoryIsoOfSliceSheafify
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.1
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.val
     have hAtSlice : IsDerivedCompleteAt ((EV V).obj K') b :=
       (DerivedCompleteRecurrence.isDerivedCompleteAt_iff_of_iso (e.app K) b).mpr hAt
     exact (isDerivedCompleteAt_derivedCategory_iff f b (fun _ => rfl) _).mpr hAtSlice
@@ -984,7 +986,7 @@ private theorem evaluationFamily_jointlyReflectsIsomorphisms
     (h : Stacks.WeaklyContractible.WeaklyContractibleTestingFamily C J) :
     JointlyReflectIsomorphisms
       (fun V : {U : C // h.B U} =>
-        SheafOfModules.evaluation.{max u v} R (op V.1)) :=
+        SheafOfModules.evaluation.{max u v} R (op V.val)) :=
   evaluationFamily_jointlyReflectsIsomorphisms_of_weaklyContractibleObjectsSituation R
     (Stacks.WeaklyContractible.SlicedObjectsSituation.of h R).toWeaklyContractibleObjectsSituation
 

@@ -165,11 +165,11 @@ public theorem quotient_satisfiesRS
       (evaluationMap G f₁.base).obj x₁ := f₂.fiber ≫ Groupoid.inv f₁.fiber
   let d := (G.evaluationArrowEquiv A
     ((evaluationMap G f₂.base).obj x₂)
-    ((evaluationMap G f₁.base).obj x₁) δ).1
+    ((evaluationMap G f₁.base).obj x₁) δ).val
   have hds : G.source.app A d = G.objects.map f₂.base x₂ :=
-    (G.evaluationArrowEquiv A _ _ δ).2.1
+    (G.evaluationArrowEquiv A _ _ δ).property.1
   have hdt : G.target.app A d = G.objects.map f₁.base x₁ :=
-    (G.evaluationArrowEquiv A _ _ δ).2.2
+    (G.evaluationArrowEquiv A _ _ δ).property.2
   obtain ⟨a₂', ha₂', hsource₂'⟩ :=
     liftSourceArrow hG f₂.base hf₂ x₂ d hds
   have htarget₂' : G.objects.map f₂.base (G.target.app A₂ a₂') =
@@ -205,12 +205,12 @@ public theorem quotient_satisfiesRS
     let γ := (evaluationMap G f₂.base).map β₂ ≫ eqToHom ht
     have hval : (G.evaluationArrowEquiv A
       ((evaluationMap G f₂.base).obj x₂)
-      ((evaluationMap G f₁.base).obj x₁) γ).1 = d :=
+      ((evaluationMap G f₁.base).obj x₁) γ).val = d :=
       calc
         _ = (G.evaluationArrowEquiv A
             ((evaluationMap G f₂.base).obj x₂)
             ((evaluationMap G f₂.base).obj (G.target.app A₂ a₂'))
-            ((evaluationMap G f₂.base).map β₂)).1 := by
+            ((evaluationMap G f₂.base).map β₂)).val := by
               simpa [γ] using evaluationArrowEquiv_val_transport G A rfl ht
                 ((evaluationMap G f₂.base).map β₂)
         _ = G.arrows.map f₂.base a₂' := by
@@ -218,7 +218,7 @@ public theorem quotient_satisfiesRS
         _ = d := ha₂'
     have hδ : (G.evaluationArrowEquiv A
         ((evaluationMap G f₂.base).obj x₂)
-        ((evaluationMap G f₁.base).obj x₁) δ).1 = d := rfl
+        ((evaluationMap G f₁.base).obj x₁) δ).val = d := rfl
     exact (G.evaluationArrowEquiv A
       ((evaluationMap G f₂.base).obj x₂)
       ((evaluationMap G f₁.base).obj x₁)).injective (Subtype.ext (hval.trans hδ.symm))
@@ -272,11 +272,11 @@ public theorem quotient_satisfiesRS
     let z := s.pt.fiber
     let _ : Groupoid (G.objects.obj B) := G.evaluationGroupoid B
     let a₁B := (G.evaluationArrowEquiv A₁
-      ((evaluationMap G s.fst.base).obj z) x₁ s.fst.fiber).1
+      ((evaluationMap G s.fst.base).obj z) x₁ s.fst.fiber).val
     let θ₂ := s.snd.fiber ≫ β₂
     let a₂B := (G.evaluationArrowEquiv A₂
       ((evaluationMap G s.snd.base).obj z)
-      (G.target.app A₂ a₂') θ₂).1
+      (G.target.app A₂ a₂') θ₂).val
     have hcompFiber := Grothendieck.congr s.condition
     rw [Grothendieck.comp_fiber] at hcompFiber
     rw [Grothendieck.comp_fiber s.snd f₂] at hcompFiber
@@ -339,22 +339,22 @@ public theorem quotient_satisfiesRS
                   (fun q => eqToHom hcommon₂ ≫ q ≫ eqToHom htarget₂') hθmap
     have hraw : G.arrows.map f₁.base a₁B = G.arrows.map f₂.base a₂B := by
       have hv := congrArg (fun q => (G.evaluationArrowEquiv A srcC
-        ((evaluationMap G f₁.base).obj x₁) q).1) hcancel'
+        ((evaluationMap G f₁.base).obj x₁) q).val) hcancel'
       have hv₁ : (G.evaluationArrowEquiv A srcC
           ((evaluationMap G f₁.base).obj x₁)
-          (eqToHom hcommon₁ ≫ φ₁)).1 =
+          (eqToHom hcommon₁ ≫ φ₁)).val =
           (G.evaluationArrowEquiv A src₁
-            ((evaluationMap G f₁.base).obj x₁) φ₁).1 := by
+            ((evaluationMap G f₁.base).obj x₁) φ₁).val := by
         simpa [evaluationFunctor, evaluationMap] using
           evaluationArrowEquiv_eqToHom_comp G A hcommon₁ φ₁
       have hv₂ : (G.evaluationArrowEquiv A srcC
           ((evaluationMap G f₁.base).obj x₁)
           (eqToHom hcommon₂ ≫
             ((evaluationFunctor G).map f₂.base).toFunctor.map θ₂ ≫
-              eqToHom htarget₂')).1 =
+              eqToHom htarget₂')).val =
           (G.evaluationArrowEquiv A src₂
             ((evaluationMap G f₂.base).obj (G.target.app A₂ a₂'))
-            (((evaluationFunctor G).map f₂.base).toFunctor.map θ₂)).1 := by
+            (((evaluationFunctor G).map f₂.base).toFunctor.map θ₂)).val := by
         simpa [evaluationFunctor, evaluationMap,
           Category.assoc] using evaluationArrowEquiv_val_transport G A
             hcommon₂.symm htarget₂'
@@ -362,35 +362,35 @@ public theorem quotient_satisfiesRS
       calc
         G.arrows.map f₁.base a₁B =
             (G.evaluationArrowEquiv A src₁
-              ((evaluationMap G f₁.base).obj x₁) φ₁).1 := by
+              ((evaluationMap G f₁.base).obj x₁) φ₁).val := by
                 change G.arrows.map f₁.base a₁B =
                   (G.evaluationArrowEquiv A
                     ((evaluationMap G f₁.base).obj
                       ((evaluationMap G s.fst.base).obj z))
                     ((evaluationMap G f₁.base).obj x₁)
-                    ((evaluationMap G f₁.base).map s.fst.fiber)).1
+                    ((evaluationMap G f₁.base).map s.fst.fiber)).val
                 exact (evaluationMap_map_arrow G f₁.base s.fst.fiber).symm
         _ = (G.evaluationArrowEquiv A srcC
             ((evaluationMap G f₁.base).obj x₁)
-            (eqToHom hcommon₁ ≫ φ₁)).1 := hv₁.symm
+            (eqToHom hcommon₁ ≫ φ₁)).val := hv₁.symm
         _ = (G.evaluationArrowEquiv A srcC
             ((evaluationMap G f₁.base).obj x₁)
             (eqToHom hcommon₂ ≫
               ((evaluationFunctor G).map f₂.base).toFunctor.map θ₂ ≫
-                eqToHom htarget₂')).1 := hv
+                eqToHom htarget₂')).val := hv
         _ = (G.evaluationArrowEquiv A src₂
             ((evaluationMap G f₂.base).obj (G.target.app A₂ a₂'))
-            (((evaluationFunctor G).map f₂.base).toFunctor.map θ₂)).1 := hv₂
+            (((evaluationFunctor G).map f₂.base).toFunctor.map θ₂)).val := hv₂
         _ = G.arrows.map f₂.base a₂B := by
               change (G.evaluationArrowEquiv A
                   ((evaluationMap G f₂.base).obj
                     ((evaluationMap G s.snd.base).obj z))
                   ((evaluationMap G f₂.base).obj (G.target.app A₂ a₂'))
-                  ((evaluationMap G f₂.base).map θ₂)).1 =
+                  ((evaluationMap G f₂.base).map θ₂)).val =
                 G.arrows.map f₂.base
                   ((G.evaluationArrowEquiv A₂
                     ((evaluationMap G s.snd.base).obj z)
-                    (G.target.app A₂ a₂') θ₂).1)
+                    (G.target.app A₂ a₂') θ₂).val)
               exact evaluationMap_map_arrow G f₂.base θ₂
     let cBase : PullbackCone f₁.base f₂.base :=
       c.map (Grothendieck.forget (evaluationFunctor G))
@@ -408,18 +408,18 @@ public theorem quotient_satisfiesRS
       f₁.base f₂.base hf₂ cBase hcbaseLim a₁B a₂B aCommon rfl hraw.symm).exists
     have hsource₁ : G.source.app A₁ a₁B = G.objects.map s.fst.base z :=
       (G.evaluationArrowEquiv A₁ ((evaluationMap G s.fst.base).obj z)
-        x₁ s.fst.fiber).2.1
+        x₁ s.fst.fiber).property.1
     have hsource₂ : G.source.app A₂ a₂B = G.objects.map s.snd.base z :=
       (G.evaluationArrowEquiv A₂
         ((evaluationMap G s.snd.base).obj z)
-        (G.target.app A₂ a₂') θ₂).2.1
+        (G.target.app A₂ a₂') θ₂).property.1
     have htarget₁ : G.target.app A₁ a₁B = x₁ :=
       (G.evaluationArrowEquiv A₁ ((evaluationMap G s.fst.base).obj z)
-        x₁ s.fst.fiber).2.2
+        x₁ s.fst.fiber).property.2
     have htarget₂ : G.target.app A₂ a₂B = G.target.app A₂ a₂' :=
       (G.evaluationArrowEquiv A₂
         ((evaluationMap G s.snd.base).obj z)
-        (G.target.app A₂ a₂') θ₂).2.2
+        (G.target.app A₂ a₂') θ₂).property.2
     have hnat : ∀ (N : G.arrows ⟶ G.objects) {A' : ArtinianLocalAlgCat.{u, v, w} Λ k}
         (g : P ⟶ A') (a : G.arrows.obj A'), G.arrows.map g bP = a →
         G.objects.map g (N.app P bP) = N.app A' a := fun N _ g a h =>
@@ -447,7 +447,7 @@ public theorem quotient_satisfiesRS
         (y : G.objects.obj A') (θ : (evaluationMap G u).obj z ⟶ y)
         (hu : G.objects.map v (G.objects.map w z) = G.objects.map u z)
         (hy : G.objects.map v zP = y),
-        G.arrows.map v bP = (G.evaluationArrowEquiv A' _ _ θ).1 →
+        G.arrows.map v bP = (G.evaluationArrowEquiv A' _ _ θ).val →
         ((evaluationFunctor G).map v).toFunctor.map b = eqToHom hu ≫ θ ≫ eqToHom hy.symm := by
       intro A' v u y θ hu hy hθ
       refine hom_eq_transport G A' hu hy ((evaluationMap G v).map b) θ
@@ -512,10 +512,10 @@ public theorem quotient_satisfiesRS
     apply (eqToHom_comp_iff _ _ _).2
     let aM := (G.evaluationArrowEquiv c.pt.base
       (((evaluationFunctor G).map m.base).toFunctor.obj s.pt.fiber)
-      c.pt.fiber m.fiber).1
+      c.pt.fiber m.fiber).val
     let aT := (G.evaluationArrowEquiv c.pt.base
       (((evaluationFunctor G).map t.base).toFunctor.obj s.pt.fiber)
-      c.pt.fiber t.fiber).1
+      c.pt.fiber t.fiber).val
     have hraw : ∀ {Y : Grothendieck (evaluationFunctor G)} (g : c.pt ⟶ Y), m ≫ g = t ≫ g →
         G.arrows.map g.base aM = G.arrows.map g.base aT := by
       intro Y g hg
@@ -542,7 +542,7 @@ public theorem quotient_satisfiesRS
               (((evaluationFunctor G).map g.base).toFunctor.obj
                 (((evaluationFunctor G).map m.base).toFunctor.obj s.pt.fiber))
               (((evaluationFunctor G).map g.base).toFunctor.obj c.pt.fiber)
-              (((evaluationFunctor G).map g.base).toFunctor.map m.fiber)).1 := by
+              (((evaluationFunctor G).map g.base).toFunctor.map m.fiber)).val := by
                 simpa [aM, evaluationFunctor] using
                   (evaluationMap_map_arrow G g.base m.fiber).symm
         _ = (G.evaluationArrowEquiv Y.base
@@ -550,14 +550,14 @@ public theorem quotient_satisfiesRS
                 (((evaluationFunctor G).map m.base).toFunctor.obj s.pt.fiber))
               (((evaluationFunctor G).map g.base).toFunctor.obj c.pt.fiber)
               (eqToHom _ ≫
-                ((evaluationFunctor G).map g.base).toFunctor.map t.fiber)).1 :=
+                ((evaluationFunctor G).map g.base).toFunctor.map t.fiber)).val :=
                 congrArg (fun q =>
-                  (G.evaluationArrowEquiv Y.base _ _ q).1) hmap
+                  (G.evaluationArrowEquiv Y.base _ _ q).val) hmap
         _ = (G.evaluationArrowEquiv Y.base
               (((evaluationFunctor G).map g.base).toFunctor.obj
                 (((evaluationFunctor G).map t.base).toFunctor.obj s.pt.fiber))
               (((evaluationFunctor G).map g.base).toFunctor.obj c.pt.fiber)
-              (((evaluationFunctor G).map g.base).toFunctor.map t.fiber)).1 :=
+              (((evaluationFunctor G).map g.base).toFunctor.map t.fiber)).val :=
                 evaluationArrowEquiv_eqToHom_comp G Y.base hsrc.symm
                   (((evaluationFunctor G).map g.base).toFunctor.map t.fiber)
         _ = G.arrows.map g.base aT := by

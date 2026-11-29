@@ -52,7 +52,7 @@ file also records that the stalk-set functor preserves pushouts, so that it carr
 
 These are auxiliary facts about a single point. Stacks 00YM itself, the characterization of
 conservative families of points by germs separating sections, is
-`CategoryTheory.GrothendieckTopology.isConservativeFamily_iff_exists_toPresheafFiber_ne` in
+`GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff_exists_toPresheafFiber_ne` in
 `StacksFrontier/CategoryTheory/Sites/Point/SeparatingGerms.lean`.
 -/
 @[expose] public section
@@ -161,7 +161,8 @@ lemma stalkSet_map_apply {C : Type u} [SmallCategory C] (J : GrothendieckTopolog
 
 /-- **Germ naturality.** Pushing the germ at `x ∈ P U` of a section `s ∈ F(U)` along a sheaf
 morphism `φ : F ⟶ G` gives the germ at `x` of `φ s`. This is an auxiliary naturality fact; Stacks
-00YM is `CategoryTheory.GrothendieckTopology.isConservativeFamily_iff_exists_toPresheafFiber_ne`. -/
+00YM is `GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff_exists_toPresheafFiber_ne`.
+-/
 lemma stalkSet_map_germ {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
     (P : C ⥤ Type u)
     [P.IsContinuous J (GrothendieckTopology.trivial (Type u))]

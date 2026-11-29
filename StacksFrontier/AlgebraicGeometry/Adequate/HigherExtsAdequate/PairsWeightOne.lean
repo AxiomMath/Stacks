@@ -104,7 +104,7 @@ variable {A : Type u} [CommRing A]
 /-- The module-valued functor `(C, V) ↦ Sym_C(V ⊗_A N) ⊗_A M` on pairs, i.e. `ψ_N^* M̲`. -/
 noncomputable abbrev symPairExtension (N : Type (max u v)) [AddCommGroup N] [Module A N]
     (M : ModuleCat.{max (u + 1) (v + 1) w} A) :
-    PairModuleValuedFunctor.{max (u + 1) (v + 1) w, v} A :=
+    PresheafOfModules.{max (u + 1) (v + 1) w} (pairRingDiagram.{v} A) :=
   (PresheafOfModules.pushforward.{max (u + 1) (v + 1) w} (symPairRingHom.{v, u} (A := A) N)).obj
     (moduleExtension.{max (u + 1) (v + 1) w, v} A M)
 

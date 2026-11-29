@@ -26,6 +26,14 @@ a solution `𝒪'` of the problem itself.
 * [Stacks Project, Tag 0D3Q](https://stacks.math.columbia.edu/tag/0D3Q)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -63,15 +71,13 @@ include e in
 /-- `X₀` is quasi-compact and quasi-separated: it is of finite presentation over the affine
 `Y₀`. -/
 theorem qcqs_towerSpace_zero (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsQuasiCompactSpace B S hS (towerSpace ξ 0).1 ∧
-      Space.IsAbsolutelyQuasiSeparated B S hS hZ (towerSpace ξ 0).1 :=
+    Space.IsQuasiCompactSpace B S hS (towerSpace ξ 0).obj ∧
+      Space.IsAbsolutelyQuasiSeparated B S hS hZ (towerSpace ξ 0).obj :=
   Space.qcqs_of_isFinitePresentation_schemeSpace hZ (towerStructureMap ξ 0)
     (isAffine_towerBase ξ e 0) (ξ.obj 0).obj.property.1
 
 section
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
@@ -82,12 +88,13 @@ solution `𝒪'` with a morphism to `𝒜` over `φ`. -/
 theorem exists_towerProblem_kernelChangeHom (hZ : B.Contains (⊤_ Scheme.{u}))
     (hDQ :
       letI := Space.quasicoherentDerivedInclusion_isLeftAdjoint_of_qcqs B S hS hZ
-        (towerSpace ξ 0).1 (towerSpace ξ 0).2
+        (towerSpace ξ 0).obj (towerSpace ξ 0).property
         (qcqs_towerSpace_zero ξ e hZ).1
         (qcqs_towerSpace_zero ξ e hZ).2
       IsIso ((Space.qcohDerivedProp B S hS (towerSpace ξ 0)).ι.rightAdjoint.map
-        ((DerivedCategory.singleFunctor (Space.Modules.{u, u} B S hS (towerSpace ξ 0).1
-          (towerSpace ξ 0).2) 0).map (towerLimitKernelMap ξ hsurj hsq e he cR hcR c eLimit hc)))) :
+        ((DerivedCategory.singleFunctor (Space.Modules.{u, u} B S hS (towerSpace ξ 0).obj
+          (towerSpace ξ 0).property) 0).map
+            (towerLimitKernelMap ξ hsurj hsq e he cR hcR c eLimit hc)))) :
     ∃ P' : (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).CompatibleFirstOrderThickening,
       Nonempty (RingedToposExtensionProblem.KernelChangeHom.{u, u + 1, u, u, u + 1, u}
         (S := towerProblem ξ hsurj hsq e cR hcR c eLimit hc)
@@ -110,11 +117,8 @@ end
 section
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] SheafOfModules.hasColimitsOfShape_discrete_derivedCategory
+attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction in
@@ -132,9 +136,9 @@ theorem exists_towerProblem_kernelChangeHom_of_limitComparison (hZ : B.Contains 
     [HasLimit (Msys ⋙ Space.baseRingTensorModule B S hS (towerSpace ξ 0)
       (Space.baseRingHomOfMap (towerStructureMap ξ 0)))]
     (hpush : ∀ K,
-      (Space.spacesEtaleModelRingedTopos B S hS (towerSpace ξ 0)).toRingedSite.IsPerfect K →
+      (Space.spacesEtaleModelRingedTopos B S hS (towerSpace ξ 0)).IsPerfect K →
         (pointRingedTopos
-          (CommRingCat.of (Space.baseRing B S hS (towerBase ξ 0)))).toRingedSite.IsPerfect
+          (CommRingCat.of (Space.baseRing B S hS (towerBase ξ 0)))).IsPerfect
           ((derivedPushforward (Space.spacesEtaleModelToBaseRing B S hS (towerSpace ξ 0)
             (Space.baseRingHomOfMap (towerStructureMap ξ 0)))).obj K))
     (α : (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).G ≅

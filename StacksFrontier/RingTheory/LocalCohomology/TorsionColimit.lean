@@ -542,25 +542,6 @@ noncomputable def derivedHomPowersHomologyIsoExt (I : Ideal R)
 
 section
 
-variable {A : Type*} [Category A] [Abelian A]
-
-/-- Homology commutes with colimits of `ℕ`-indexed systems of cochain complexes when colimits
-over `ℕ` are exact: `H^i` is the short complex functor in degree `i` followed by the homology of
-short complexes (`HomologicalComplex.homologyFunctorIso`), and both factors preserve colimits of
-shape `ℕ`. -/
-@[ega "III 1.1.6" "more general"]
-lemma preservesColimitsOfShape_homologyFunctor
-    [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A] (i : ℤ) :
-    PreservesColimitsOfShape ℕ
-      (HomologicalComplex.homologyFunctor A (ComplexShape.up ℤ) i) :=
-  have := CochainComplex.Kunneth.preservesColimitsOfShape_shortComplexFunctor (A := A) (J := ℕ) i
-  have := Stacks.HomologyColimit.preservesColimitsOfShape_shortComplex_homologyFunctor
-    (A := A) (J := ℕ)
-  preservesColimitsOfShape_of_natIso
-    (HomologicalComplex.homologyFunctorIso A (ComplexShape.up ℤ) i).symm
-
-attribute [local instance] preservesColimitsOfShape_homologyFunctor
-
 /-- Universe lifting of modules preserves sequential colimits. -/
 lemma ulift_preservesSequentialColimits :
     PreservesColimitsOfShape.{0, 0} ℕ (ModuleCat.uliftFunctor.{u + 1, u} R) := by
@@ -619,7 +600,7 @@ noncomputable def localCohomologyHomologyIsoColimitExt (I : Ideal R)
   letI : HasExactColimitsOfShape ℕ (ModuleCat.{u} R) :=
     (AB5OfSize_of_univLE.{0, 0, u, u} (ModuleCat.{u} R)).ofShape ℕ
   letI : PreservesColimitsOfShape ℕ H :=
-    preservesColimitsOfShape_homologyFunctor (A := ModuleCat.{u} R) q
+    Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor (A := ModuleCat.{u} R) _ q
   let e : F ⋙ H ⋙ U ≅
       derivedHomPowersOf R I K ⋙ DerivedCategory.homologyFunctor _ q ⋙ U := by
     change F ⋙ H ⋙ U ≅ derivedHomPowers R I J ⋙ DerivedCategory.homologyFunctor _ q ⋙ U

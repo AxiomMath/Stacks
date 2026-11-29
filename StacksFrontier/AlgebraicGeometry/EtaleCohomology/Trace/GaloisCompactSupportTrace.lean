@@ -196,7 +196,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 attribute [local instance 3000] Stacks.EtaleCohomology.etaleModules_enoughInjectives_galoisAction
   Stacks.EtaleCohomology.galoisModules_enoughInjectives_galoisAction
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
@@ -217,8 +217,8 @@ def cyclotomicNormalCoinvariantsAddHom :
         (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range.subtype)
     AddEquiv.ulift.toAddMonoidHom (fun g z => by
-      have h := cyclotomicContinuousModule_ρ_eq_one_of_mem_range B X f kbar y n g.1 g.2
-      change (((cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ g.1).asHom.hom z).down =
+      have h := cyclotomicContinuousModule_ρ_eq_one_of_mem_range B X f kbar y n g.val g.property
+      change (((cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ g.val).asHom.hom z).down =
         z.down
       rw [h]
       rfl)
@@ -982,7 +982,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 attribute [local instance 3000] Stacks.EtaleCohomology.etaleModules_enoughInjectives_galoisAction
   Stacks.EtaleCohomology.galoisModules_enoughInjectives_galoisAction
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]

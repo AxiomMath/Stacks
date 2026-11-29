@@ -160,7 +160,7 @@ theorem exists_pow_smul_d_eq_zero (hW : IsAffineOpen W) (hV : IsAffineOpen V)
   have := hW.isLocalization_basicOpen (g.appLE V W hgV r)
   obtain ⟨⟨c, dd⟩, hcd⟩ := IsLocalization.surj (Submonoid.powers r)
     (Y.presheaf.map (homOfLE hrV').op a)
-  obtain ⟨n, hn⟩ := dd.2
+  obtain ⟨n, hn⟩ := dd.property
   -- The fraction relation, pulled back to the basic open of the source.
   have hcd' : Y.presheaf.map (homOfLE hrV').op a *
         Y.presheaf.map (homOfLE (Y.basicOpen_le r)).op (r ^ n) =
@@ -180,7 +180,7 @@ theorem exists_pow_smul_d_eq_zero (hW : IsAffineOpen W) (hV : IsAffineOpen V)
   obtain ⟨mm, hmm⟩ := (IsLocalization.map_eq_zero_iff
     (Submonoid.powers (g.appLE V W hgV r))
     Γ(T, T.basicOpen (g.appLE V W hgV r)) _).mp hzero
-  obtain ⟨m, hm⟩ := mm.2
+  obtain ⟨m, hm⟩ := mm.property
   rw [← hm, mul_sub, sub_eq_zero] at hmm
   -- Apply the derivation: both sides are pulled back from `V` up to the factor `a`.
   refine ⟨m + n, ?_⟩
@@ -465,10 +465,10 @@ def affineCrysDifferentialsIso [IsAffine A.thickening.target.scheme] (hV : IsAff
   inv := affineCrysDifferentialsInv S A hVA
   hom_inv_id := by
     refine dpConstDifferentials_ext fun b ↦ ?_
-    simp
+    simp [-dpConstD_d]
   inv_hom_id := by
     refine dpDifferentials_ext fun b ↦ ?_
-    simp
+    simp [-dpConstD_d]
 
 /-- The identification carries the universal `S`-derivation `d_{X/S}` to the universal divided
 power differential relative to `Γ(V, 𝒪_S)`. -/

@@ -223,7 +223,7 @@ private lemma isRightKanExtension_precomp_of_fullyFaithful
     dsimp only [RightExtension.precomp]
     infer_instance
   let h := (IsTerminal.isTerminalIffObj (RightExtension.precomp L G₀ E)
-    (RightExtension.mk G α)).1 (G.isUniversalOfIsRightKanExtension α)
+    (RightExtension.mk G α)).toFun (G.isUniversalOfIsRightKanExtension α)
   exact ⟨⟨IsTerminal.ofIso h (CostructuredArrow.isoMk (Iso.refl G))⟩⟩
 
 /-- **Stacks 06Y6 over an abstract abelian category.** A comparison on complexes which is

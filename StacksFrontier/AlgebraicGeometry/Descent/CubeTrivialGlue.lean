@@ -269,8 +269,8 @@ theorem eq_of_sectionAlong_eq_one (T : P.Opens)
     exact congrArg (sectionAlong δ L ε T) hu
   have hu1 : (u : Γ(P, T)) = 1 := by
     refine TopCat.Sheaf.eq_of_locally_eq' P.sheaf
-      (fun W : {W : Z.Opens // IsAffineOpen W ∧ p ⁻¹ᵁ W ≤ T} => p ⁻¹ᵁ W.1) T
-      (fun W => homOfLE W.2.2) ?_ _ _ ?_
+      (fun W : {W : Z.Opens // IsAffineOpen W ∧ p ⁻¹ᵁ W ≤ T} => p ⁻¹ᵁ W.val) T
+      (fun W => homOfLE W.property.2) ?_ _ _ ?_
     · intro x hx
       obtain ⟨W, hW, hxW, hWT⟩ := hT x hx
       exact Opens.mem_iSup.2 ⟨⟨W, hW, hWT⟩, hxW⟩
@@ -367,7 +367,7 @@ variable {Z X Y P : Scheme.{u}} {fX : X ⟶ Z} {fY : Y ⟶ Z} {r : P ⟶ X} {q :
   (σ : Z ⟶ X) (τ : Z ⟶ Y) (hσ : σ ≫ fX = 𝟙 _) (hτ : τ ≫ fY = 𝟙 _)
   (j₁ : Y ⟶ P) (hj₁r : j₁ ≫ r = fY ≫ σ) (hj₁q : j₁ ≫ q = 𝟙 Y)
   (j₂ : X ⟶ P) (hj₂r : j₂ ≫ r = 𝟙 X) (hj₂q : j₂ ≫ q = fX ≫ τ)
-  (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.2 L]
+  (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L]
   (e₁ : Nonempty ((Scheme.Modules.pullback j₁).obj L ≅ Scheme.unitModule Y))
   (e₂ : Nonempty ((Scheme.Modules.pullback j₂).obj L ≅ Scheme.unitModule X))
 

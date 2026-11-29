@@ -95,14 +95,14 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     let : Surjective (T.ι ≫ f.fiberToSpecResidueField s) := inferInstance
     obtain ⟨x, -⟩ := (T.ι ≫ f.fiberToSpecResidueField s).surjective
       (IsLocalRing.closedPoint (S.residueField s))
-    exact ⟨x.1, x.2⟩
+    exact ⟨x.val, x.property⟩
   obtain ⟨W, hWcompact, hWfiber, hWbase⟩ :=
     exists_isCompact_opens_preimage_fiber_eq f s T Saff hsaff
   obtain ⟨y, hyT, hyclosed, hyCM⟩ := exists_closed_cohenMacaulay_point_mem_opens f s T hTset
   have hWT (t : f.fiber s) : f.fiberι s t ∈ W ↔ t ∈ T := by
     rw [← SetLike.mem_coe, ← SetLike.mem_coe (x := t), ← hWfiber]; rfl
   let x : X := f.fiberι s y
-  have hfx : f x = s := (f.fiberHomeo s y).2
+  have hfx : f x = s := (f.fiberHomeo s y).property
   have hclosed : IsClosed ({f.asFiber x} : Set (f.fiber (f x))) := by
     have hyclosed' : IsClosed ({y} : Set (f.fiber s)) := mem_closedPoints_iff.mp hyclosed
     have hs : f ⁻¹' {s} = f ⁻¹' {f x} := by ext w; simp [hfx]
@@ -125,7 +125,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
       apply (g.fiberι (g z)).isEmbedding.injective
       have hz' : g.fiberι (g z) w = z := by
         have hmem : g.fiberι (g z) w ∈ {z' : Z | g z' = f x} :=
-          ((g.fiberHomeo (g z) w).2).trans hgx
+          ((g.fiberHomeo (g z) w).property).trans hgx
         rw [hfiber] at hmem
         simpa using hmem
       simp [hz', Scheme.Hom.fiberι_asFiber]
@@ -211,7 +211,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   have hqFclosed : IsClosedMap qF := Scheme.Hom.isClosedMap qF
   let C : Set F := {w | mf (F.ι w) ∉ B}
   have hCclosed : IsClosed C := by
-    have hopen : IsOpen {w : F | mf (F.ι w) ∈ B} := B.2.preimage (F.ι ≫ mf).continuous
+    have hopen : IsOpen {w : F | mf (F.ι w) ∈ B} := B.is_open'.preimage (F.ι ≫ mf).continuous
     exact hopen.isClosed_compl
   let D : Uaff.scheme.Opens := ⟨(qF '' C)ᶜ, (hqFclosed C hCclosed).isOpen_compl⟩
   have hDpoint : Uaff.point ∈ D := by
@@ -250,12 +250,12 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   let u0 : U1.scheme ⟶ Saff.toScheme :=
     IsOpenImmersion.lift Saff.ι U1.toBase (by
       rintro w ⟨p, rfl⟩
-      exact ⟨⟨Naff.toBase (A.ι p), (hAsub p.2).2⟩, rfl⟩)
+      exact ⟨⟨Naff.toBase (A.ι p), (hAsub p.property).2⟩, rfl⟩)
   have hu0 : u0 ≫ Saff.ι = U1.toBase := IsOpenImmersion.lift_fac _ _ _
   let w0 : W.toScheme ⟶ Saff.toScheme :=
     IsOpenImmersion.lift Saff.ι (W.ι ≫ f) (by
       rintro w ⟨p, rfl⟩
-      exact ⟨⟨f (W.ι p), hWbase p.2⟩, rfl⟩)
+      exact ⟨⟨f (W.ι p), hWbase p.property⟩, rfl⟩)
   have hw0 : w0 ≫ Saff.ι = W.ι ≫ f := IsOpenImmersion.lift_fac _ _ _
   have hfinite1 :=
     Stacks.Flatness.isFiniteNeighborhoodAt_baseChange g z Naff F hfiniteNaff Urel1 hUrel1
@@ -337,7 +337,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
     pullback.lift_fst _ _ _
   have hsectionBase : ∀ w : F1, (pullback.fst f U1.toBase) (m1f (F1.ι w)) ∈ W := by
     intro w
-    let wold : F := ⟨md (F1.ι w), w.2⟩
+    let wold : F := ⟨md (F1.ι w), w.property⟩
     have hsnd : md ≫ pullback.snd g Naff.toBase = pullback.snd g U1.toBase ≫ A.ι :=
       pullback.lift_snd _ _ _
     have hbase : qF wold = A.ι ((pullback.snd g U1.toBase) (F1.ι w)) := by
@@ -347,7 +347,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
         _ = A.ι ((pullback.snd g U1.toBase) (F1.ι w)) := by simp
     have hD : qF wold ∈ D := by
       rw [hbase]
-      exact (hAsub ((pullback.snd g U1.toBase) (F1.ι w)).2).1
+      exact (hAsub ((pullback.snd g U1.toBase) (F1.ι w)).property).1
     have hB := hFmapsB wold hD
     have hfstmd : md ≫ pullback.fst g Naff.toBase = pullback.fst g U1.toBase :=
       pullback.lift_fst _ _ _
@@ -458,7 +458,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   let pV1 : V1.toScheme ⟶ U1.scheme := V1.ι ≫ p1
   have hrangeO : Set.range kO = B1.ι '' (O : Set B1.toScheme) := by
     ext w
-    exact ⟨fun ⟨o, ho⟩ => ⟨O.ι o, o.2, ho⟩, fun ⟨b, hb, hbw⟩ => ⟨⟨b, hb⟩, hbw⟩⟩
+    exact ⟨fun ⟨o, ho⟩ => ⟨O.ι o, o.property, ho⟩, fun ⟨b, hb, hbw⟩ => ⟨⟨b, hb⟩, hbw⟩⟩
   have hV1compact : IsCompact (V1 : Set Yf1) := by
     change IsCompact (Set.range kO)
     rw [hrangeO]
@@ -510,7 +510,7 @@ theorem exists_elementaryEtaleNeighborhood_open_geometricallyConnected
   have hqOAfiber : ∀ a : A2.toScheme, GeometricallyConnected (qOA.fiberToSpecResidueField a) := by
     intro a
     have hnon : Nonempty (qO.fiber (A2.ι a)) := by
-      obtain ⟨o', ho'⟩ := hA2subimg a.2
+      obtain ⟨o', ho'⟩ := hA2subimg a.property
       exact ⟨(qO.fiberHomeo (A2.ι a)).symm ⟨o', ho'⟩⟩
     let : IsIso (Spec.map (A2.ι.residueFieldMap a)) := inferInstance
     let : IsIso (baseChangeFiberMap qO A2.ι a) := isIso_baseChangeFiberMap qO A2.ι a

@@ -167,7 +167,7 @@ noncomputable def toSliceHom {b : Over (U ⨯ V)}
     (t : VertHom p (Over.forget (U ⨯ V)) (Over.map (prod.snd : U ⨯ V ⟶ V) ⋙ G')
       (Over.map (prod.fst : U ⨯ V ⟶ U) ⋙ G) b) :
     SliceHom p (Over.forget V) U G' G ((Over.map prod.snd).obj b) :=
-  ⟨b.hom ≫ prod.fst, t.1, t.2⟩
+  ⟨b.hom ≫ prod.fst, t.val, t.property⟩
 
 lemma toSliceHom_injective {b : Over (U ⨯ V)}
     {t t' : VertHom p (Over.forget (U ⨯ V)) (Over.map (prod.snd : U ⨯ V ⟶ V) ⋙ G')
@@ -235,7 +235,7 @@ theorem nonempty_representableBy_presheaf_of_vertHom {Z : Over (U ⨯ V)}
     have e₁ : α.inv ≫ f₁ = (Over.map prod.snd).map g₁ := by
       ext
       dsimp [α, g₁]
-      try exact Category.id_comp _
+      exact Category.id_comp _
     have e₂ : f₁ = α.hom ≫ (Over.map prod.snd).map g₁ := by
       rw [← e₁, Iso.hom_inv_id_assoc]
     have hres : VertHom.restrict hp h₁ h₂ g₁ ξ = t := by
@@ -255,7 +255,7 @@ variable {U : 𝒞} {Y₁ Y₂ : Over U ⥤ 𝒮}
 morphism of `a`. -/
 def vertToSliceHom {a : Over U} (φ : VertHom p (Over.forget U) Y₁ Y₂ a) :
     SliceHom p (Over.forget U) U Y₁ Y₂ a :=
-  ⟨a.hom, φ.1, φ.2⟩
+  ⟨a.hom, φ.val, φ.property⟩
 
 lemma vertToSliceHom_injective {a : Over U} {φ φ' : VertHom p (Over.forget U) Y₁ Y₂ a}
     (h : vertToSliceHom φ = vertToSliceHom φ') : φ = φ' :=

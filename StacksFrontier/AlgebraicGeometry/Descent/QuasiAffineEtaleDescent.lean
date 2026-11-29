@@ -442,11 +442,11 @@ theorem isEffectiveDescentAlongSurjectiveEtale_isQuasiAffineHom
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ i).2 ?_)
   refine IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun U : ((BigFppfOver.toScheme B S hS).obj a).affineOpens =>
-      (U.1 : ((BigFppfOver.toScheme B S hS).obj a).Opens))
+      (U.val : ((BigFppfOver.toScheme B S hS).obj a).Opens))
     (iSup_affineOpens_eq_top _) fun U => ?_
   have _ := hu U
   have hopens : ((BigFppfOver.toScheme B S hS).map (u U)).opensRange
-      = (U.1 : ((BigFppfOver.toScheme B S hS).obj a).Opens) :=
+      = (U.val : ((BigFppfOver.toScheme B S hS).obj a).Opens) :=
     TopologicalSpace.Opens.ext (hurange U)
   rw [← hopens]
   refine (MorphismProperty.arrow_mk_iso_iff

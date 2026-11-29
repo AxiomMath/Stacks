@@ -81,7 +81,7 @@ theorem mem_reesAlgebra_map_iff {I : Ideal R} {J : Ideal R'}
 the coefficients. -/
 def reesAlgebraCongr {I : Ideal R} {J : Ideal R'} (h : J = I.map (e : R →+* R')) :
     ↥(reesAlgebra I) ≃+* ↥(reesAlgebra J) where
-  toFun x := ⟨(x : Polynomial R).map (e : R →+* R'), (mem_reesAlgebra_map_iff e h _).2 x.2⟩
+  toFun x := ⟨(x : Polynomial R).map (e : R →+* R'), (mem_reesAlgebra_map_iff e h _).2 x.property⟩
   invFun y := ⟨(y : Polynomial R').map (e.symm : R' →+* R), by
     refine (mem_reesAlgebra_map_iff e h _).1 ?_
     rw [Polynomial.map_map]

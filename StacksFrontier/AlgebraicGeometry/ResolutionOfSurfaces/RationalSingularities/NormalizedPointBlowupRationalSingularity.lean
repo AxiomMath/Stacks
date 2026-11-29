@@ -78,7 +78,7 @@ theorem normalizedPointBlowupChain_closedPoint_of_normalizedBlowUpSeq (A : Type 
     {f : X ⟶ Spec (.of A)} (hseq : NormalizedBlowUpSeq (Spec (.of A)) X f) :
     Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
       {IsLocalRing.closedPoint A} X f := by
-  have : IsNoetherianRing A := hNagata.1
+  have : IsNoetherianRing A := hNagata.isNoetherianRing
   have : IsNormal (Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
   have hNagataSpec : IsNagataScheme (Spec (.of A)) := isNagataScheme_spec_of_isNagataRing A hNagata
@@ -108,7 +108,7 @@ theorem exists_normalizedBlowUpSeq_definesRationalSingularity_stalk_unconditiona
         ∀ x : X, IsClosed ({x} : Set X) →
           DefinesRationalSingularity (X.presheaf.stalk x) := by
   classical
-  have hNoethA : IsNoetherianRing A := hNagata.1
+  have hNoethA : IsNoetherianRing A := hNagata.isNoetherianRing
   have h0AXF : LerayFirstCohomologyExact A :=
     lerayFirstCohomologyExact_of_ringKrullDim_eq_two A hdim
   have h02NS : BlowUpIsQuasiProjective.{u} := blowUpIsQuasiProjective

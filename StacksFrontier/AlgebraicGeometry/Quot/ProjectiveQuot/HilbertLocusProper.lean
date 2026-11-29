@@ -73,11 +73,11 @@ theorem valuativeCriterionExistence_hilbertLocusHom
   let e := hilbertLocusEquiv hp
   set K₀ := (e (Spec (.of S.K))).symm S.i₁
   obtain ⟨K₁, hK₁, hbc⟩ :=
-    exists_baseChange_eq_of_valuationRing (n := n) (r := r) P S.R S.K K₀.1 K₀.2
-  have hK₀ : toGrassmannian hp K₀.2 = S.i₁ ≫ hilbertLocusHom.{u} n r P := by
+    exists_baseChange_eq_of_valuationRing (n := n) (r := r) P S.R S.K K₀.val K₀.property
+  have hK₀ : toGrassmannian hp K₀.property = S.i₁ ≫ hilbertLocusHom.{u} n r P := by
     rw [← toHilbertLocus_comp]
     exact congrArg (· ≫ hilbertLocusHom.{u} n r P) ((e (Spec (.of S.K))).apply_symm_apply S.i₁)
-  have hι : ι ≫ toGrassmannian hp hK₁ = toGrassmannian hp K₀.2 := by
+  have hι : ι ≫ toGrassmannian hp hK₁ = toGrassmannian hp K₀.property := by
     rw [comp_toGrassmannian]
     congr 1
   have hbot : toGrassmannian hp hK₁ = S.i₂ := by

@@ -56,7 +56,7 @@ abbrev ellX : MvPolynomial (Fin (n + 1)) (chartRing.{u} 0) :=
 
 /-- The form `ellX` is homogeneous of degree one. -/
 theorem ellX_mem : ellX.{u} n ∈ Stacks.ProjectiveCohomology.polyGrading (chartRing.{u} 0) n 1 :=
-  (mulHom n 1 coordT).2 (X_mem_one (ULift.{u} ℤ) (n + 1) 0)
+  (mulHom n 1 coordT).map_mem (X_mem_one (ULift.{u} ℤ) (n + 1) 0)
 
 /-- The chart ring `B₀[a]_{(a₀)}` of the piece `x ≠ 0` of `ℙ¹ × ℙⁿ`. -/
 abbrev sourceChart : Type u :=
@@ -70,7 +70,7 @@ abbrev chartMap : targetChart.{u} n →+* sourceChart.{u} n :=
 theorem chartCoord_eq_tau (j : {j : Fin (n + 2) // j ≠ 0}) :
     chartCoord (ULift.{u} ℤ) (n + 1) 0 j = tau.{u} n 0 j := by
   ext
-  simp [chartCoord, tau, Away.val_mk, var, j.1.2]
+  simp [chartCoord, tau, Away.val_mk, var, j.val.isLt]
 
 section Point
 

@@ -92,8 +92,7 @@ namespace Stacks.AlgebraicGeometry.ProjSerreCorrespondence
 
 universe u
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 /-! ### The consequences of the source's hypotheses -/
 
@@ -193,7 +192,7 @@ theorem canonicalTwistedComparison_mem_nonneg (hcover : DegreeOneCover 𝒜)
       rcases lt_or_ge i 0 with hi | hi
       · have h0 : (w : (gradedTruncation 𝒜 N.obj 0).carrier) = 0 := by
           rw [← AddSubgroup.mem_bot, ← grade_gradedTruncation_eq_bot 𝒜 N.obj (k := 0) hi]
-          exact w.2
+          exact w.property
         rw [h0, map_zero]
         exact Submodule.zero_mem _
       · exact coe_twistedGlobalSectionsGrading_subset_truncation 𝒜
@@ -201,7 +200,7 @@ theorem canonicalTwistedComparison_mem_nonneg (hcover : DegreeOneCover 𝒜)
           (twistedGlobalSectionsModule 𝒜 (associatedModuleSheaf 𝒜 N.obj.grade)).smul_homogeneous
           0 i hi
           ((gradedTruncationι 𝒜 N.obj 0 ≫ canonicalTwistedComparison 𝒜 hcover N).map_grade i
-            (w : (gradedTruncation 𝒜 N.obj 0).carrier) w.2)
+            (w : (gradedTruncation 𝒜 N.obj 0).carrier) w.property)
   | add w w' hw hw' =>
       rw [map_add]
       exact Submodule.add_mem _ hw hw'
@@ -303,7 +302,7 @@ theorem exists_forall_mem_range_nonnegComparison
   obtain ⟨mm, hmm⟩ := hP k ⟨a, ha⟩ (Ideal.pow_le_pow_right hk
     (AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_irrelevant_pow_of_mem 𝒜 hgen1 k ha))
   have hdeg : (0 : ℤ) ≤ (k : ℤ) + i := by omega
-  obtain ⟨w, -, hw⟩ := exists_gradedTruncationι_eq 𝒜 N.obj (k := 0) hdeg mm.2
+  obtain ⟨w, -, hw⟩ := exists_gradedTruncationι_eq 𝒜 N.obj (k := 0) hdeg mm.property
   refine ⟨w, Subtype.ext (hinj ?_)⟩
   have hsmul : twistedToShiftedSections 𝒜 N.obj.grade
       (a • (t : twistedGlobalSections 𝒜 (associatedModuleSheaf 𝒜 N.obj.grade))) =

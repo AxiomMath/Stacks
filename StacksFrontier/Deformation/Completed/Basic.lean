@@ -298,7 +298,7 @@ theorem derivation_module_finite
   let eval : Derivation Λ S k →ₗ[k] ((Fin n → k) × (Fin m → k)) :=
     { toFun := fun D => (fun i => D (x i), fun j => D (y j))
       map_add' := by intro D E; ext <;> simp
-      map_smul' := by intro c D; ext <;> simp [Derivation.smul_apply] }
+      map_smul' := by intro c D; ext <;> simp }
   have heval : Function.Injective eval := by
     intro D E h
     have h' : eval (D - E) = 0 := by rw [map_sub, h, sub_self]
@@ -345,7 +345,7 @@ def maximalIdealMap {R S : CompleteLocalAlgCat.{u, v, w} Λ k} (f : R ⟶ S) :
   toFun x := ⟨f.hom x, by
     let _ : IsLocalHom f.hom.toRingHom := f.isLocal
     change (x : R) ∈ (maximalIdeal S).comap f.hom.toRingHom
-    simpa only [maximalIdeal_comap] using x.2⟩
+    simpa only [maximalIdeal_comap] using x.property⟩
   map_zero' := by
     apply Subtype.ext
     simp
@@ -421,8 +421,8 @@ private lemma surjective_of_maximalIdeal_le_map_add_sq {R S : CompleteLocalAlgCa
     (h : maximalIdeal S ≤ Ideal.map f.hom.toRingHom (maximalIdeal R) + maximalIdeal S ^ 2) :
     Function.Surjective f.hom := by
   refine surjective_of_maximalIdeal_le_map f ?_
-  apply Submodule.le_of_le_smul_of_le_jacobson_bot
-    (IsNoetherian.noetherian _) (IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top).ge
+  apply Submodule.le_of_le_smul_of_le_jacobson
+    (IsNoetherian.noetherian _) (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge
   simpa only [Ideal.add_eq_sup, Ideal.smul_eq_mul, pow_two] using h
 
 private lemma surjective_of_cotangent {R S : CompleteLocalAlgCat.{u, v, w} Λ k} (f : R ⟶ S)
@@ -440,7 +440,7 @@ private lemma surjective_of_cotangent {R S : CompleteLocalAlgCat.{u, v, w} Λ k}
     (⟨f.hom x, by
       let _ : IsLocalHom f.hom.toRingHom := f.isLocal
       change (x : R) ∈ (maximalIdeal S).comap f.hom.toRingHom
-      simpa only [maximalIdeal_comap] using x.2⟩ : mS))
+      simpa only [maximalIdeal_comap] using x.property⟩ : mS))
   have hspan : Submodule.span S s = ⊤ := by
     apply CotangentSpace.span_image_eq_top_iff.mp
     apply top_unique
@@ -461,7 +461,8 @@ private lemma surjective_of_cotangent {R S : CompleteLocalAlgCat.{u, v, w} Λ k}
     let M : Submodule S mS :=
       Submodule.comap mS.subtype ((Ideal.map f.hom.toRingHom mR : Ideal S) : Submodule S S)
     have hs_le : Submodule.span S s ≤ M :=
-      Submodule.span_le.mpr (by rintro y ⟨z, rfl⟩; exact Ideal.mem_map_of_mem f.hom.toRingHom z.2)
+      Submodule.span_le.mpr (by
+        rintro y ⟨z, rfl⟩; exact Ideal.mem_map_of_mem f.hom.toRingHom z.property)
     have htop : M = ⊤ := top_unique (hspan ▸ hs_le)
     exact (htop.symm ▸ Submodule.mem_top : (⟨x, hx⟩ : mS) ∈ M)
   exact surjective_of_maximalIdeal_le_map f hmap_ge
@@ -507,7 +508,7 @@ private lemma surjective_of_relativeCotangent
     have hd : (y - f.hom x : S) ∈
         (RingHom.ker (algebraMap Λ k)).map (algebraMap Λ S) + mS ^ 2 :=
       (Submodule.Quotient.eq (relativeCotangentSubmodule S)).mp heq
-    have hfx : f.hom x ∈ I := Ideal.mem_map_of_mem f.hom.toRingHom x.2
+    have hfx : f.hom x ∈ I := Ideal.mem_map_of_mem f.hom.toRingHom x.property
     have hy' := (I + mS ^ 2).add_mem (hsub hd)
       ((show I ≤ I + mS ^ 2 from le_sup_left) hfx)
     convert hy' using 1; ring
@@ -530,7 +531,7 @@ theorem surjective_iff_surjective_cotangentSpaceMap
   · intro hf y
     obtain ⟨x, rfl⟩ := (maximalIdeal S).toCotangent_surjective y
     obtain ⟨r, hr⟩ := hf x
-    have hmr : r ∈ maximalIdeal R := preimage_mem_maximalIdeal f (hr ▸ x.2)
+    have hmr : r ∈ maximalIdeal R := preimage_mem_maximalIdeal f (hr ▸ x.property)
     exact ⟨(maximalIdeal R).toCotangent ⟨r, hmr⟩, by
       simp only [Ideal.mapCotangent_toCotangent, hr]⟩
   · exact surjective_of_cotangent f
@@ -546,7 +547,7 @@ theorem surjective_iff_surjective_relativeCotangentSpaceMap
     · intro hf y
       obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ y
       obtain ⟨r, hr⟩ := hf x
-      have hmr : r ∈ maximalIdeal R := preimage_mem_maximalIdeal f (hr ▸ x.2)
+      have hmr : r ∈ maximalIdeal R := preimage_mem_maximalIdeal f (hr ▸ x.property)
       exact ⟨Submodule.Quotient.mk (⟨r, hmr⟩ : maximalIdeal R), by
         change (Submodule.Quotient.mk (maximalIdealMap f ⟨r, hmr⟩) :
           relativeCotangentSpaceOverBase S) = Submodule.Quotient.mk x

@@ -58,8 +58,6 @@ namespace FlatFppf
 
 attribute [local instance] hasSheafify_addCommGrpCat wEqualsLocallyBijective_addCommGrpCat
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 /-- `g^{-1}` reflects isomorphisms between quasi-coherent modules. -/
 theorem isIso_of_isIso_moduleInverseImageU_map
     {X Y : _root_.SheafOfModules.{u} (ambientRingStructureSheaf B S hS 𝒳)} (g : X ⟶ Y)
@@ -143,8 +141,6 @@ end FlatFppf
 
 attribute [local instance] FlatFppf.hasSheafify_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_addCommGrpCat
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 /-- The category of coherent `𝒪_𝒳`-modules is abelian, for a locally Noetherian algebraic stack
 `𝒳`. Its kernels are the `Q(Ker φ)` and its cokernels are computed in

@@ -685,7 +685,7 @@ basis, compatible with their restriction morphisms, read as a natural transforma
 diagrams of pieces. -/
 def basisNatTrans (hB : Opens.IsBasis B) (D D' : Scheme.BasisGluingData S B)
     (h : ∀ U : B, D.obj U ⟶ D'.obj U)
-    (hcompat : ∀ {V U : B} (hVU : V.1 ≤ U.1), D.res hVU ≫ h U = h V ≫ D'.res hVU) :
+    (hcompat : ∀ {V U : B} (hVU : V.val ≤ U.val), D.res hVU ≫ h U = h V ≫ D'.res hVU) :
     (D.relativeGluingData hB).functor ⟶ (D'.relativeGluingData hB).functor where
   app := h
   naturality _ _ f := hcompat (leOfHom f)
@@ -695,7 +695,7 @@ def basisNatTrans (hB : Opens.IsBasis B) (D D' : Scheme.BasisGluingData S B)
 @[simp]
 lemma basisNatTrans_app (hB : Opens.IsBasis B) (D D' : Scheme.BasisGluingData S B)
     (h : ∀ U : B, D.obj U ⟶ D'.obj U)
-    (hcompat : ∀ {V U : B} (hVU : V.1 ≤ U.1), D.res hVU ≫ h U = h V ≫ D'.res hVU) (U : B) :
+    (hcompat : ∀ {V U : B} (hVU : V.val ≤ U.val), D.res hVU ≫ h U = h V ≫ D'.res hVU) (U : B) :
     (basisNatTrans hB D D' h hcompat).app U = h U :=
   rfl
 
@@ -721,7 +721,7 @@ theorem existsUnique_glueHom_and_pullbackHom_basis (hB : Opens.IsBasis B)
     (G : Gluing (D.relativeGluingData hB)) (G' : Gluing (D'.relativeGluingData hB))
     (R : DX.RealizationOn G) (R' : DY.RealizationOn G')
     (h : ∀ U : B, D.obj U ⟶ D'.obj U) (hover : ∀ U : B, h U ≫ D'.proj U = D.proj U)
-    (hcompat : ∀ {V U : B} (hVU : V.1 ≤ U.1), D.res hVU ≫ h U = h V ≫ D'.res hVU)
+    (hcompat : ∀ {V U : B} (hVU : V.val ≤ U.val), D.res hVU ≫ h U = h V ≫ D'.res hVU)
     (τ : ∀ U, (Scheme.Modules.pullback ((basisNatTrans hB D D' h hcompat).app U)).obj
       (DY.obj U) ⟶ DX.obj U)
     (hτ : IsTransitionCompatible (dX := D.relativeGluingData hB) (dY := D'.relativeGluingData hB)

@@ -120,10 +120,10 @@ theorem exists_finset_subset_of_fg_le_span {R V : Type*} [Semiring R] [AddCommMo
   have hT : ∀ g ∈ G, ∃ F : Finset V, ↑F ⊆ s ∧ g ∈ Submodule.span R (F : Set V) :=
     fun g hg => Submodule.mem_span_finite_of_mem_span (hle (Submodule.subset_span hg))
   choose T hTs hTmem using hT
-  refine ⟨G.attach.biUnion fun g => T g.1 g.2, fun u hu => ?_,
+  refine ⟨G.attach.biUnion fun g => T g.val g.property, fun u hu => ?_,
     Submodule.span_le.2 fun g hg => Submodule.span_mono (fun u hu => ?_) (hTmem g hg)⟩
   · obtain ⟨g, -, hug⟩ := Finset.mem_biUnion.1 (Finset.mem_coe.1 hu)
-    exact hTs g.1 g.2 hug
+    exact hTs g.val g.property hug
   · exact Finset.mem_coe.2 (Finset.mem_biUnion.2 ⟨⟨g, hg⟩, Finset.mem_attach _ _, hu⟩)
 
 section Generators

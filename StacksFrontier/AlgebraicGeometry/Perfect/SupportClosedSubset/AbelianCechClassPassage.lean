@@ -169,6 +169,7 @@ open Stacks.Perfect.SupportedEndoForgetDegreewise
   (supportCohomologySheafAbelianMap_eq_supportCohomologyForgetAbMap)
 open Stacks.Perfect.SupportedFraction
 open scoped AlgebraicGeometry
+open ComplexShape (embeddingUpNat_f)
 
 universe u
 

@@ -339,7 +339,7 @@ private theorem isVersalAt_iff_infinitesimalLiftingAt
     infer_instance
   let P : (Σ s : S, {g : S.presheaf.stalk s ⟶ (q.obj x).left.residueField u //
       IsLocalHom g.hom}) → Prop := fun sg =>
-    @infinitesimalLiftingAt S X _ q x _ _ _ _ sg.2.1.hom.toAlgebra
+    @infinitesimalLiftingAt S X _ q x _ _ _ _ sg.2.val.hom.toAlgebra
       (S.fromSpecStalk sg.1) ((q.obj x).left.fromSpecResidueField u)
   have hh : SpecToEquivOfLocalRing S ((q.obj x).left.residueField u)
       ((q.obj x).left.fromSpecResidueField u ≫ (q.obj x).hom) =
@@ -506,8 +506,8 @@ public theorem exists_shrink_versal_everywhere
       ∀ (y : X) (hy : (p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
         AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u y hy →
-        ∃ V : U.left.Opens, u ∈ V.1 ∧
-          ∀ u' : U.left, u' ∈ V.1 →
+        ∃ V : U.left.Opens, u ∈ V.carrier ∧
+          ∀ u' : U.left, u' ∈ V.carrier →
             AlgebraicGeometry.IsFiniteTypePoint u' →
             IsVersalAt U (p ⋙ Over.post B.inclusion) u' y hy)
     (x : X)
@@ -536,7 +536,7 @@ public theorem exists_shrink_versal_everywhere
   have hrange : ∀ v : ((p ⋙ Over.post B.inclusion).obj x').left,
       ((p ⋙ Over.post B.inclusion).map r).left v ∈ V.carrier := fun v => by
     rw [hleft, Scheme.Hom.comp_apply]
-    exact hWV ((eqToHom he₀) v).2
+    exact hWV ((eqToHom he₀) v).property
   -- `W` is a Noetherian space, which is what makes every morphism out of it quasi-compact.
   have hSnoeth : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) :=
     inferInstanceAs (IsLocallyNoetherian S)
@@ -598,7 +598,7 @@ public theorem exists_affine_shrink_of_specializes
   obtain ⟨W, hW, hu₀W, hWV⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := ((p ⋙ Over.post B.inclusion).obj x).left) (x := u₀) (U := fU ⁻¹ᵁ WS) hu₀WS
-  have huW : u ∈ W := hspec.mem_open W.2 hu₀W
+  have huW : u ∈ W := hspec.mem_open W.is_open' hu₀W
   obtain ⟨x', r, he₀, -, hoi, hbase, himage⟩ := exists_restrict_open B hS p hp x W
   have hcart : p.IsStronglyCartesian (p.map r) r := hp.isStronglyCartesian r
   let v : ((p ⋙ Over.post B.inclusion).obj x').left := (eqToHom he₀.symm) ⟨u, huW⟩
@@ -612,7 +612,7 @@ public theorem exists_affine_shrink_of_specializes
     infer_instance
   · rintro _ ⟨w, rfl⟩
     rw [hbase]
-    exact hWV ((eqToHom he₀) w).2
+    exact hWV ((eqToHom he₀) w).property
   · exact AlgebraicGeometry.mapsTo_finiteTypePoints (eqToHom he₀.symm)
       (AlgebraicGeometry.isFiniteTypePoint_of_immersion W.ι
         (⟨u, huW⟩ : (W : Scheme.{u})) hu)

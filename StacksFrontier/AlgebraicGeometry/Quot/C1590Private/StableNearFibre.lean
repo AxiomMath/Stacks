@@ -175,7 +175,7 @@ theorem exists_isOpen_isStable_of_fibre
   let T := BigFppfOver.toScheme B integerBase hZ
   -- the residue field point
   have hκ : B.Contains (Spec ((T.obj Y.base).residueField s)) :=
-    BigFppfSite.residueField_spec_contains B Y.base.left.2 s
+    BigFppfSite.residueField_spec_contains B Y.base.left.property s
   let ρ :=
     BigFppfOver.siteMapOver B integerBase hZ Y.base hκ ((T.obj Y.base).fromSpecResidueField s)
   let Q : Space.FieldValuedPoint B integerBase hZ (schemeSpace Y.base).obj :=
@@ -195,9 +195,9 @@ theorem exists_isOpen_isStable_of_fibre
       Set.range (Space.pointsMap B integerBase hZ Wo.toFunctor Wo.ι),
     (Space.isOpen_pointTopology_yoneda_iff_isOpen_image B integerBase hZ Y.base _).1
       (Space.isOpen_range_pointsMap_ι_of_isOpenSubspace B integerBase hZ
-        (schemeSpace Y.base).2 Wo hWo)⟩, ?_, ?_⟩
+        (schemeSpace Y.base).property Wo hWo)⟩, ?_, ?_⟩
   · have hfac := (Space.factorsThrough_openSubspace_iff_points B integerBase hZ
-      (schemeSpace Y.base).2 (isAlgebraicSpace_yoneda B integerBase hZ Q.siteObject) Wo hWo
+      (schemeSpace Y.base).property (isAlgebraicSpace_yoneda B integerBase hZ Q.siteObject) Wo hWo
       (yoneda.map (show Q.siteObject ⟶ Y.base from Q.value))).1 ⟨t₀, ht₀⟩
     obtain ⟨x₀⟩ : Nonempty (Space.points B integerBase hZ (yoneda.obj Q.siteObject)) :=
       ⟨(Space.pointsEquivScheme B integerBase hZ Q.siteObject).symm
@@ -206,7 +206,7 @@ theorem exists_isOpen_isStable_of_fibre
       (Space.pointsToScheme_pointsMap_yoneda B integerBase hZ ρ x₀).trans (hQs _)⟩
   · intro F a ha
     refine (hchar F a).2 ((Space.factorsThrough_openSubspace_iff_points B integerBase hZ
-      (schemeSpace Y.base).2 (isAlgebraicSpace_yoneda B integerBase hZ F.base) Wo hWo
+      (schemeSpace Y.base).property (isAlgebraicSpace_yoneda B integerBase hZ F.base) Wo hWo
       (schemeSpaceMap a.baseMap).hom).2 ?_)
     rintro _ ⟨y, rfl⟩
     obtain ⟨z, hz, hzy⟩ := ha ⟨Space.pointsToScheme B integerBase hZ F.base y, rfl⟩

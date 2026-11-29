@@ -379,7 +379,7 @@ theorem exists_unique_ringBaseChangeCohomologyMap
     let τ := (@derivedBaseChangeComparison.{u, u, u, u, u, w, w, w, w}
       R A R' A' _ _ _ _ _ _ _ _ f g h i sq
       Tg.functor Th.functor Tg.comparison Th.comparison
-      Tg.isLeftDerived Th.isLeftDerived).2.1
+      Tg.isLeftDerived Th.isLeftDerived).2.val
     let H := baseChangeCohomology (R := R) (R' := R') K n
     let H' := (DerivedCategory.homologyFunctor (ModuleCat.{u} A') n).obj K'
     let e' := ((ModuleCat.restrictScalars i).mapDerivedCategoryHomologyIso n).app K'

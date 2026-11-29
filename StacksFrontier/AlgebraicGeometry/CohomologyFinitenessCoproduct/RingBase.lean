@@ -404,8 +404,8 @@ theorem exists_coproduct_family_of_forall_moduleFinite
           (((moduleGlobalSections X).rightDerived n).obj (S a)))) ∧
       ∀ G : X.Modules, SheafOfModules.IsCoherent G →
         ∃ (r : ℕ) (d : Fin r → J), ∃ φ : (∐ fun j => S (d j)) ⟶ G, Epi φ := by
-  refine ⟨{G : X.Modules // SheafOfModules.IsCoherent G}, Subtype.val, fun a => a.2,
-    fun a n => h a.1 a.2 n, fun G hG => ⟨1, fun _ => ⟨G, hG⟩,
+  refine ⟨{G : X.Modules // SheafOfModules.IsCoherent G}, Subtype.val, fun a => a.property,
+    fun a n => h a.val a.property n, fun G hG => ⟨1, fun _ => ⟨G, hG⟩,
       Sigma.desc fun _ => 𝟙 G, ?_⟩⟩
   have : IsSplitEpi (Sigma.desc fun _ : Fin 1 => 𝟙 G) :=
     IsSplitEpi.mk' ⟨Sigma.ι (fun _ : Fin 1 => G) 0, by simp⟩

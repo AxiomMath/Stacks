@@ -199,19 +199,6 @@ end Derived
 
 end Stacks.EtaleCohomology
 
--- the structure projections of `Stacks.Models.RegularModelSituation` are global instances whose
--- conclusions (`Field ?k`, `QuasiCompact ?f`, ...) match every goal and send instance search
--- through `Submodule ?R ?R`; they are irrelevant here
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
-
 /-! ### A compactification of `X ⟶ Ȳ` finite over `Ȳ` -/
 
 namespace AlgebraicGeometry.CompactificationOf

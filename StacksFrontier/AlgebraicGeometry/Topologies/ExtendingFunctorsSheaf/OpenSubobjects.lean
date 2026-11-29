@@ -225,8 +225,8 @@ lemma exists_finite_affine_refinement {Y : Scheme.{u}} [CompactSpace Y] {ι : Ty
   choose iy Oy hOyaff hyOy hOyV using hbas
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun y : Y => (Oy y : Set Y))
     (fun y => (Oy y).isOpen) (fun y _ => Set.mem_iUnion.mpr ⟨y, hyOy y⟩)
-  refine ⟨(t : Type u), inferInstance, fun a => Oy a.1, fun a => iy a.1,
-    fun a => hOyaff a.1, fun a => hOyV a.1, ?_⟩
+  refine ⟨(t : Type u), inferInstance, fun a => Oy a.val, fun a => iy a.val,
+    fun a => hOyaff a.val, fun a => hOyV a.val, ?_⟩
   refine le_antisymm le_top (fun y _ => ?_)
   obtain ⟨a, ha, hya⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ y))
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨a, ha⟩, hya⟩

@@ -223,8 +223,9 @@ variable {X' X Y' Y : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
 theorem derivedPushforwardSquareIso_transpose (w : g' ≫ f = f' ≫ g) :
     derivedPushforwardSquareIso f' g' g f w.symm =
       (derivedPushforwardSquareIso g' f' f g w).symm := by
-  ext K
-  simp [derivedPushforwardSquareIso]
+  rw [derivedPushforwardSquareIso, derivedPushforwardSquareIso, Iso.trans_symm, Iso.trans_symm,
+    Iso.symm_symm_eq, Iso.trans_assoc]
+  rfl
 
 /-- `Stacks.Duality.derivedPushforwardSquareIso_transpose` on the quasi-coherent derived
 categories. -/

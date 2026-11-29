@@ -86,7 +86,7 @@ theorem stalkMap_ker_localized
   let q := hV.primeIdealOf ⟨x, hx⟩
   let g := (f.appLE U V hVU).hom
   have hcomap : p.asIdeal = Ideal.comap g q.asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).1).symm
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm
   let loc := Localization.localRingHom p.asIdeal q.asIdeal g hcomap
   let hArrow := IsAffineOpen.arrowStalkMapIso f U hU V hV hVU hx
   let e₁ := (asIso hArrow.hom.left).commRingCatIsoToRingEquiv
@@ -139,7 +139,7 @@ theorem stalk_ker_eq_of_affine_target
     simpa [g, V, hVU, Scheme.Hom.appLE] using f.app_surjective U hU
   have hcomap : (hU.primeIdealOf ⟨f x, hx⟩).asIdeal =
       Ideal.comap g (hV.primeIdealOf ⟨x, hxV⟩).asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).1).symm
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm
   let p := hU.primeIdealOf ⟨f x, hx⟩
   let _ : Algebra Γ(Y, U) (Y.presheaf.stalk (f x)) :=
     Y.presheaf.algebra_section_stalk ⟨f x, hx⟩
@@ -206,7 +206,7 @@ theorem isFlatAt_of_relativeEffectiveCartierDivisor
   let B := X.presheaf.stalk (i y)
   let A := S.presheaf.stalk (f (i y))
   let C := I.subscheme.presheaf.stalk y
-  let germ := (X.presheaf.germ Ua.1 (i y) hyU).hom
+  let germ := (X.presheaf.germ Ua.val (i y) hyU).hom
   let h := germ t
   let ψ : B →+* C := (i.stalkMap y).hom
   let φ : A →+* B := (f.stalkMap (i y)).hom

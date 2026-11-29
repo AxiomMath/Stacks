@@ -49,7 +49,7 @@ abbrev chartBaseChangeToBase : chartBaseChange ψ ⟶ T :=
 
 /-- Its projection `T' ⟶ U` to the presenting chart. -/
 def chartBaseChangeToChart :
-    chartBaseChange ψ ⟶ (SmallEtale.toOver B S hS X.1).obj (bundleBaseChart X) :=
+    chartBaseChange ψ ⟶ (SmallEtale.toOver B S hS X.obj).obj (bundleBaseChart X) :=
   Yoneda.fullyFaithful.preimage
     ((relativelyRepresentable_chartToSpace B S hS X (bundleBaseChart X)).fst ψ.hom)
 
@@ -77,7 +77,8 @@ theorem chartBaseChange_w :
 
 /-- The two composites `𝐏(ℰ_R) ⟶ 𝐏(ℰ_U) ⟶ 𝐏(ℰ)`, along the two projections of the relation
 `R ⟶ U` of the presenting chart, agree. -/
-theorem siteMap_bundleRelFst_comp_projectiveBundleSpaceChart (E : Modules.{u, u} B S hS X.1 X.2)
+theorem siteMap_bundleRelFst_comp_projectiveBundleSpaceChart (E : Modules.{u, u} B S hS X.obj
+    X.property)
     [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
     yoneda.map ((projectiveBundleChartFamily E hfree).siteMap (presentationRelationTargetHom
         (projectiveBundlePresentation X))) ≫
@@ -98,7 +99,8 @@ theorem siteMap_bundleRelFst_comp_projectiveBundleSpaceChart (E : Modules.{u, u}
 /-! ### The bundle over `T' = T ×_X U` and its kernel pair over `T` -/
 
 /-- The base-change morphism only depends on the morphism of the site. -/
-theorem readingBundleSiteMap_congr (E : Modules.{u, u} B S hS X.1 X.2) [E.IsQuasicoherentOnSite]
+theorem readingBundleSiteMap_congr (E : Modules.{u, u} B S hS X.obj
+    X.property) [E.IsQuasicoherentOnSite]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) {T' T : BigFppfOver B S hS}
     {g₁ g₂ : T' ⟶ T} (hg : g₁ = g₂) {ψ₀ : representedAlgebraicSpace B S hS T ⟶ X}
     {ψ₁ : representedAlgebraicSpace B S hS T' ⟶ X}
@@ -109,7 +111,7 @@ theorem readingBundleSiteMap_congr (E : Modules.{u, u} B S hS X.1 X.2) [E.IsQuas
 
 section Cover
 
-variable (E : Modules.{u, u} B S hS X.1 X.2) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The morphism `T' ⟶ X`. -/
@@ -189,7 +191,7 @@ end Cover
 
 section CoverProperties
 
-variable (E : Modules.{u, u} B S hS X.1 X.2) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The projection `T' = T ×_X U ⟶ T` is étale. -/
@@ -229,7 +231,7 @@ end CoverProperties
 
 section Comparison
 
-variable (E : Modules.{u, u} B S hS X.1 X.2) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The two morphisms `T'' ⟶ U` agree after `U ⟶ X`. -/
@@ -248,7 +250,7 @@ theorem chartBaseChangePair_w :
 
 /-- The morphism `T'' ⟶ R` to the relation of the presenting chart. -/
 def chartBaseChangePairToRelation :
-    chartBaseChangePair ψ ⟶ (SmallEtale.toOver B S hS X.1).obj
+    chartBaseChangePair ψ ⟶ (SmallEtale.toOver B S hS X.obj).obj
       (presentationRelationChart (projectiveBundlePresentation X)) :=
   Yoneda.fullyFaithful.preimage
     ((isPullback_projectiveBundlePresentation X).lift _ _ (chartBaseChangePair_w ψ))
@@ -257,7 +259,7 @@ def chartBaseChangePairToRelation :
 projection. -/
 theorem chartBaseChangePairToRelation_fst :
     chartBaseChangePairToRelation ψ ≫ (SmallEtale.toOver B S hS
-        X.1).map (presentationRelationTargetHom (projectiveBundlePresentation X)) =
+        X.obj).map (presentationRelationTargetHom (projectiveBundlePresentation X)) =
       pullback.fst _ _ ≫ chartBaseChangeToChart ψ :=
   yoneda.map_injective (by
     rw [Functor.map_comp, chartBaseChangePairToRelation, Functor.FullyFaithful.map_preimage,
@@ -267,7 +269,7 @@ theorem chartBaseChangePairToRelation_fst :
 projection. -/
 theorem chartBaseChangePairToRelation_snd :
     chartBaseChangePairToRelation ψ ≫ (SmallEtale.toOver B S hS
-        X.1).map (presentationRelationSourceHom (projectiveBundlePresentation X)) =
+        X.obj).map (presentationRelationSourceHom (projectiveBundlePresentation X)) =
       pullback.snd _ _ ≫ chartBaseChangeToChart ψ :=
   yoneda.map_injective (by
     rw [Functor.map_comp, chartBaseChangePairToRelation, Functor.FullyFaithful.map_preimage,
@@ -291,7 +293,7 @@ theorem chartBaseChangePairToRelation_w :
 /-- The morphism `𝐏(ℰ_{T'}) ⟶ 𝐏(ℰ_U) ⟶ 𝐏(ℰ)` which descends to the comparison. -/
 abbrev bundleCoverToSpace :
     yoneda.obj (readingBundleSite E hfree (chartBaseChangeToSpace ψ)) ⟶
-      (projectiveBundle E hfree).1 :=
+      (projectiveBundle E hfree).obj :=
   yoneda.map (bundleCoverToChart ψ E hfree) ≫ projectiveBundleChart E hfree
 
 /-- For `q : T'' ⟶ T'` over `T`, the composite `T'' ⟶ T' ⟶ U ⟶ X` is `T'' ⟶ X`. -/
@@ -327,7 +329,7 @@ theorem bundleCoverPair_comp_bundleCoverToChart (i : Fin 2) :
     split_ifs
     · rfl
     · exact pullback.condition.symm
-  have hr : chartBaseChangePairToRelation ψ ≫ (SmallEtale.toOver B S hS X.1).map
+  have hr : chartBaseChangePairToRelation ψ ≫ (SmallEtale.toOver B S hS X.obj).map
       (if i = 0 then presentationRelationTargetHom (projectiveBundlePresentation X) else
           presentationRelationSourceHom (projectiveBundlePresentation X)) =
       (if i = 0 then pullback.fst _ _ else pullback.snd _ _) ≫ chartBaseChangeToChart ψ := by
@@ -374,7 +376,7 @@ theorem existsUnique_desc_bundleCover {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 
 /-- **The comparison morphism `𝐏(ℰ_T) ⟶ 𝐏(ℰ)`**, descended from `𝐏(ℰ_{T'}) ⟶ 𝐏(ℰ_U) ⟶ 𝐏(ℰ)`. -/
 def readingBundleToSpace :
-    yoneda.obj (readingBundleSite E hfree ψ) ⟶ (projectiveBundle E hfree).1 :=
+    yoneda.obj (readingBundleSite E hfree ψ) ⟶ (projectiveBundle E hfree).obj :=
   (existsUnique_desc_bundleCover ψ E hfree (projectiveBundle E hfree).property.isSheaf
     (bundleCoverToSpace ψ E hfree)
     (bundleCoverPair_comp_bundleCoverToSpace ψ E hfree)).exists.choose
@@ -570,7 +572,7 @@ end Comparison
 
 section Naturality
 
-variable (E : Modules.{u, u} B S hS X.1 X.2) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   {T₁ T₂ : BigFppfOver B S hS} (g : T₁ ⟶ T₂) {ψ₁ : representedAlgebraicSpace B S hS T₁ ⟶ X}
   {ψ₂ : representedAlgebraicSpace B S hS T₂ ⟶ X} (w : representedSpaceMap B S hS g ≫ ψ₂ = ψ₁)
@@ -646,7 +648,7 @@ end Naturality
 
 /-- **The kernel pair of the chart `𝐏(ℰ_U) ⟶ 𝐏(ℰ)` is `𝐏(ℰ_R)`**, `R = U ×_X U` the relation of the
 presentation. -/
-theorem isPullback_projectiveBundleSpaceChart_relation (E : Modules.{u, u} B S hS X.1 X.2)
+theorem isPullback_projectiveBundleSpaceChart_relation (E : Modules.{u, u} B S hS X.obj X.property)
     [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
     IsPullback (yoneda.map ((projectiveBundleChartFamily E hfree).siteMap
         (presentationRelationTargetHom (projectiveBundlePresentation X))))

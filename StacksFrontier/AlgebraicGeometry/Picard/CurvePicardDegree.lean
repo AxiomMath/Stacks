@@ -81,9 +81,9 @@ theorem picardDegreeFun_add (x y : ofScheme Z) :
     exact Stacks.SheafOfModules.picardClass_tensorSheaf _ _ _ _ hL hN hLN
   rw [key]
   refine (picardDegreeFun_picardClass f hdim _ hLN).trans ?_
-  have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.2 L := hL
-  have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.2 N := hN
-  have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L := hL
+  have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property N := hN
+  have : SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Z.toRingedSpace).presheaf,
         (Z.toRingedSpace).IsSheaf⟩).obj (L)).obj (N))) := hLN
   exact invertibleCurveDegree_tensorSheaf_eq_add E f hdim L N

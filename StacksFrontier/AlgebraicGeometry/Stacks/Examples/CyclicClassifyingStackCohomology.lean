@@ -219,11 +219,13 @@ theorem bijective_cyclicPointwisePoint (n : ℕ) :
     have hσ : cyclicPointwisePoint p 𝒞 hS n t = cyclicPointwisePoint p 𝒞 hS n t' :=
       (bijective_cyclicPointwiseUnitObject_hom_pi p 𝒞 hS n).1 (Prod.ext h
         ((h0 t).trans (h0 t').symm))
-    have hpp : ∀ i, Fin.partialProd t i = Fin.partialProd t' i := fun i =>
-      cyclicPointwiseAction_injective p 𝒞 hS
-        ((Stacks.CechTop.groupCochainPoint_π _ _ n t i).symm.trans
-          ((congrArg (· ≫ Stacks.CechTop.cechπ (cyclicPointwiseUnitObject p 𝒞 hS) n i) hσ).trans
-            (Stacks.CechTop.groupCochainPoint_π _ _ n t' i)))
+    have hpp : ∀ i, Fin.partialProd t i = Fin.partialProd t' i := fun i => by
+      apply cyclicPointwiseAction_injective p 𝒞 hS
+      rw [← Stacks.CechTop.groupCochainPoint_π (cyclicPointwiseUnitObject p 𝒞 hS)
+          (cyclicPointwiseAction p 𝒞 hS) n t i,
+        ← Stacks.CechTop.groupCochainPoint_π (cyclicPointwiseUnitObject p 𝒞 hS)
+          (cyclicPointwiseAction p 𝒞 hS) n t' i]
+      exact congrArg (· ≫ _) hσ
     funext j
     rw [← Fin.partialProd_right_inv t j, ← Fin.partialProd_right_inv t' j, hpp, hpp]
   have : Finite ((cyclicPointwise p 𝒞 hS).p.obj (cyclicPointwiseUnitObject p 𝒞 hS) ⟶
@@ -302,10 +304,7 @@ end Cech
 
 section Main
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
 attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -461,10 +460,7 @@ namespace Stacks.Examples.UnboundedDerivedPushforward
 
 section Final
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
 attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology

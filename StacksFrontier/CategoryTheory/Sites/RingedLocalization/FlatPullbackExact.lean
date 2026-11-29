@@ -94,7 +94,6 @@ namespace Stacks.Sheaves.RingedToposModules
 attribute [local implicit_reducible]
   AlgebraicGeometry.SheafOfModules.sheafULift
   AlgebraicGeometry.SheafOfModules.commRingCatULift
-  CategoryTheory.sheafCompose
   Stacks.PresheafOfModules.ChangeOfRings.changeOfRings
   Stacks.PresheafOfModules.ChangeOfRings.changeOfRingsObj
   Stacks.PresheafOfModules.ChangeOfRings.cofObj
@@ -276,26 +275,6 @@ private noncomputable def tensorPresheafIso :
 
 end TensorComparison
 
-section SealedSheafification
-
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J CommRingCat.{w})
-  [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
-
-/-- The underlying abelian sheaf of the sheafification of a presheaf of modules over
-`ringSheaf R` is the sheafification of its underlying abelian presheaf: Mathlib's
-`PresheafOfModules.sheafificationCompToSheaf`, transported along
-`Stacks.SheafOfModules.Tensor.sheafification_def` to the sealed sheafification that
-`Stacks.SheafOfModules.Tensor.sheafTensor` is built from. -/
-private noncomputable def sheafificationCompToSheaf :
-    Stacks.SheafOfModules.Tensor.sheafification R ⋙
-        SheafOfModules.toSheaf.{z} (Stacks.SheafOfModules.Tensor.ringSheaf R) ≅
-      PresheafOfModules.toPresheaf.{z} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj ⋙
-        presheafToSheaf J AddCommGrpCat.{z} :=
-  Functor.isoWhiskerRight (eqToIso (Stacks.SheafOfModules.Tensor.sheafification_def R)) _ ≪≫
-    PresheafOfModules.sheafificationCompToSheaf (𝟙 _)
-
-end SealedSheafification
-
 section ChangeOfRings
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
@@ -347,7 +326,9 @@ lemma extendScalars_preservesFiniteLimits
       moduleULift O₁ ⋙ T ⋙ U₂ := calc
     extendScalars.{w, v, u} J θ.hom (Stacks.SheafOfModules.Tensor.ringSheaf O₁).property
           (Stacks.SheafOfModules.Tensor.ringSheaf O₂).property ⋙ V ≅
-        (L ⋙ P₁) ⋙ (presheafToSheaf J AddCommGrpCat.{w} ⋙ Ul) := Iso.refl _
+        (L ⋙ P₁) ⋙ (presheafToSheaf J AddCommGrpCat.{w} ⋙ Ul) :=
+      Functor.isoWhiskerLeft L (Functor.isoWhiskerRight
+        (Stacks.SheafOfModules.Tensor.sheafificationCompToSheaf.{v, u, w, w} O₂) Ul)
     _ ≅ (L ⋙ P₁) ⋙ ((Functor.whiskeringRight Cᵒᵖ AddCommGrpCat.{w}
             AddCommGrpCat.{max w u v}).obj AddCommGrpCat.uliftFunctor.{max u v, w} ⋙
           presheafToSheaf J AddCommGrpCat.{max w u v}) :=
@@ -363,7 +344,7 @@ lemma extendScalars_preservesFiniteLimits
           Stacks.SheafOfModules.Tensor.sheafification O₁' ⋙ SheafOfModules.toSheaf _ :=
       Functor.isoWhiskerLeft (moduleULift O₁ ⋙ SheafOfModules.forget _ ⋙
           (PresheafOfModules.tensorBifunctor O₁'.obj).flip.obj (liftedRingModule θ).val)
-        (sheafificationCompToSheaf O₁').symm
+        (Stacks.SheafOfModules.Tensor.sheafificationCompToSheaf O₁').symm
     _ ≅ moduleULift O₁ ⋙ T ⋙ U₂ := Iso.refl _
   have hE : PreservesFiniteLimits (extendScalars.{w, v, u} J θ.hom
       (Stacks.SheafOfModules.Tensor.ringSheaf O₁).property
@@ -377,7 +358,7 @@ section FlatPullback
 
 open AlgebraicGeometry
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

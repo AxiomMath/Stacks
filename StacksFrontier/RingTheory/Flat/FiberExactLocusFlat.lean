@@ -338,7 +338,7 @@ public theorem isOpen_setOf_exact_baseChange_fiber_of_flat {R S : Type*} [CommRi
     change BaseChangeExact (fiberLocalRing R q.asIdeal) e φ ↔ _
     rw [baseChangeExact_fiber_iff_localization_and_flat e φ hφ q.asIdeal]
     exact and_congr Iff.rfl
-      ⟨fun h k => h k (Nat.lt_succ_iff.mp k.2), fun h k hk => h ⟨k, Nat.lt_succ_iff.mpr hk⟩⟩
+      ⟨fun h k => h k (Nat.lt_succ_iff.mp k.isLt), fun h k hk => h ⟨k, Nat.lt_succ_iff.mpr hk⟩⟩
   rw [hset]
   exact (isOpen_setOf_baseChangeExact_localization e φ hφ).inter
     (isOpen_iInter_of_finite fun k =>

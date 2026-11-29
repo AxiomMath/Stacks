@@ -73,8 +73,8 @@ monomial `X^α` under the identification of `Sym^k_{Γ(S, V)}(Γ(E, V))` with th
 polynomials of degree `k`. -/
 theorem symPowMonomialBasis_apply {k : ℕ} (α : Monomials m k) :
     symPowMonomialBasis E b k α = (SymPow.symmetricPowerEquivHomogeneousSubmodule b k).symm
-      ⟨MvPolynomial.monomial α.1 1, (MvPolynomial.mem_homogeneousSubmodule _ _).2
-        (MvPolynomial.isHomogeneous_monomial 1 α.2)⟩ := by
+      ⟨MvPolynomial.monomial α.val 1, (MvPolynomial.mem_homogeneousSubmodule _ _).2
+        (MvPolynomial.isHomogeneous_monomial 1 α.property)⟩ := by
   apply (SymPow.symmetricPowerEquivHomogeneousSubmodule b k).injective
   rw [LinearEquiv.apply_symm_apply]
   apply Subtype.ext
@@ -94,7 +94,7 @@ omit [E.IsQuasicoherent] in
 of the monomial `X^α` under `SymmetricAlgebra.equivMvPolynomial`. -/
 theorem coe_symPowMonomialBasis {k : ℕ} (α : Monomials m k) :
     (symPowMonomialBasis E b k α : SymmetricAlgebra Γ(S, V) Γ(E, V)) =
-      (SymmetricAlgebra.equivMvPolynomial b).symm (MvPolynomial.monomial α.1 1) := by
+      (SymmetricAlgebra.equivMvPolynomial b).symm (MvPolynomial.monomial α.val 1) := by
   apply (SymmetricAlgebra.equivMvPolynomial b).injective
   rw [AlgEquiv.apply_symm_apply, symPowMonomialBasis_apply]
   exact congrArg Subtype.val
@@ -105,7 +105,7 @@ with the polynomial ring.** -/
 theorem of_sectionMonomialBasis {k : ℕ} (α : Monomials m k) :
     DirectSum.of ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).sectionPieces V) k
         (sectionMonomialBasis E hqc hV b k α) =
-      ofPolyGrading E hqc hV b (MvPolynomial.monomial α.1 1) := by
+      ofPolyGrading E hqc hV b (MvPolynomial.monomial α.val 1) := by
   apply (Stacks.SymGraded.AffinePieces.symSectionRingEquiv E hV hqc).injective
   refine (Stacks.SymGraded.AffinePieces.symSectionRingEquiv_of E hV hqc k _).trans ?_
   change ((Stacks.SymGraded.AffinePieces.pieceSectionsEquiv E hV (k : ℤ)).symm
@@ -113,7 +113,7 @@ theorem of_sectionMonomialBasis {k : ℕ} (α : Monomials m k) :
         (symPowMonomialBasis E b k α)) : SymmetricAlgebra Γ(S, V) Γ(E, V)) =
     Stacks.SymGraded.AffinePieces.symSectionRingEquiv E hV hqc
       ((Stacks.SymGraded.AffinePieces.symSectionRingEquiv E hV hqc).symm
-        ((SymmetricAlgebra.equivMvPolynomial b).symm (MvPolynomial.monomial α.1 1)))
+        ((SymmetricAlgebra.equivMvPolynomial b).symm (MvPolynomial.monomial α.val 1)))
   exact (congrArg Subtype.val ((Stacks.SymGraded.AffinePieces.pieceSectionsEquiv E hV
     (k : ℤ)).symm_apply_apply _)).trans ((coe_symPowMonomialBasis E b α).trans
       (RingEquiv.apply_symm_apply _ _).symm)

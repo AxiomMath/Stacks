@@ -154,9 +154,6 @@ open _root_.DerivedCategory
 variable {X' X S' S : RingedSpace.{u, u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S)
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [-instance] Stacks.SheafOfModules.coefficientSheafification
-  Stacks.SheafOfModules.coefficientLocallyBijective
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 /-- **The two readings of the comparison of the two iterated derived pullbacks agree.**
 `Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft` is the composition isomorphism

@@ -7,6 +7,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoveringAlgebraic
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupActions
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Base change of group algebraic spaces

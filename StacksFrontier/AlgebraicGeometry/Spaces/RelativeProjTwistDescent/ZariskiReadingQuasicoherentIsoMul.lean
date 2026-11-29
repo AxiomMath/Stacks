@@ -361,7 +361,7 @@ theorem sheafTensor_hom_ext_of_eq_unit {C : Type*} [Category C] {J : Grothendiec
 whiskering on the right followed by a whiskering on the left, on the image `z` of a pure tensor:
 it is the image of the pure tensor of the images. -/
 theorem sheafTensor_map_app_comp_obj_map_val_app_unit_tmul
-    {X : AlgebraicGeometry.RingedTopos.{v', u', u}}
+    {X : AlgebraicGeometry.RingedSite.{u', v', u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [X.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
     [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

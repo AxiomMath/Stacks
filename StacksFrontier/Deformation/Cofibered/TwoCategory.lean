@@ -102,7 +102,7 @@ identities of `C`, hence are isomorphisms in the target, which is cofibered in g
 @[stacks 06GK "(8) Cof(C) is a (2, 1)-category: every 2-morphism is invertible"]
 theorem isIso_twoHom {G H : 𝒳 ⟶ 𝒴} (t : G ⟶ H) : IsIso t := by
   have happ : ∀ x : 𝒳.val.obj, IsIso (t.hom.toNatTrans.app x) := fun x ↦
-    isIso_of_isHomLift_id 𝒴.2 _ (t.hom.isHomLift' x)
+    isIso_of_isHomLift_id 𝒴.property _ (t.hom.isHomLift' x)
   have : IsIso t.hom.toNatTrans := NatIso.isIso_of_isIso_app _
   have : IsIso t.hom := BasedNatIso.isIso_of_toNatTrans_isIso t.hom
   have ht : t = (Bicategory.InducedBicategory.isoMk (asIso t.hom)).hom := rfl

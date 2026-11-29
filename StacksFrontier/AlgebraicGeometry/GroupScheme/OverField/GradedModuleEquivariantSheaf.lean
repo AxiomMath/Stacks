@@ -517,7 +517,7 @@ theorem gradedSectionAddHom_smul (ℳ : ℤ → τ) [DirectSum.Decomposition ℳ
     | add m k hm hk => simp [smul_add, hm, hk]
     | homogeneous m =>
       rw [gradedSectionAddHom_homogeneous ℳ g c
-          (⟨(a : A) • (m : M), SetLike.GradedSMul.smul_mem a.2 m.2⟩ : ℳ (_ + _)),
+          (⟨(a : A) • (m : M), SetLike.GradedSMul.smul_mem a.property m.property⟩ : ℳ (_ + _)),
         gradedSectionAddHom_homogeneous, pullbackSection_toOpen_smul, hc, hf]
       simp only [smul_smul]
       congr 1
@@ -554,7 +554,7 @@ noncomputable def gradedDescentMorphism :
       (gradedGmAction 𝒜).action.smul.left (snd gm.{u} (specAOver A)).left
       (laurentCoordinate A)
       (fun i j ↦ laurentCoordinate_add (A := A) i j)
-      (fun i a ↦ action_appTop_eq_laurentCoordinate_mul 𝒜 i (a : A) a.2))
+      (fun i a ↦ action_appTop_eq_laurentCoordinate_mul 𝒜 i (a : A) a.property))
 
 /-- On the canonical pullback of a homogeneous section of degree `n` along the action, the
 descent morphism is multiplication by the character `xⁿ`. -/

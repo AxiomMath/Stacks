@@ -54,6 +54,10 @@ spellings is isolated in `reflCompSym` and `reflCompSymComplex`, each proved by 
 expensive definitional check happens once per declaration rather than once per cancellation step.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

@@ -89,9 +89,9 @@ public theorem idealOnOpen_ideal_eq_map (V : S.U.toScheme.affineOpens) :
         (S.U.ι.appIso V).hom).hom := by
   rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
     Scheme.IdealSheafData.ofIdealTop_ideal]
-  have hsymm : ∀ K : Ideal Γ(S.X, S.U.ι ''ᵁ V.1),
+  have hsymm : ∀ K : Ideal Γ(S.X, S.U.ι ''ᵁ V.val),
       K.comap (S.U.ι.appIso V).inv.hom = K.map (S.U.ι.appIso V).hom.hom := fun K =>
-    Ideal.comap_symm (I := K) (S.U.ι.appIso V.1).commRingCatIsoToRingEquiv
+    Ideal.comap_symm (I := K) (S.U.ι.appIso V.val).commRingCatIsoToRingEquiv
   rw [hsymm, Ideal.map_map, Ideal.map_map]
   rfl
 
@@ -99,7 +99,7 @@ public theorem idealOnOpen_ideal_eq_map (V : S.U.toScheme.affineOpens) :
 cohomological dimension of `I𝒪_U(V)` in `Γ(U, V)` is at most `cd(A, I)`. -/
 public theorem cohomologicalDimension_idealOnOpen_le (V : S.U.toScheme.affineOpens)
     (hV : ((idealOnOpen S).ideal V).FG) :
-    Stacks.LocalCohomology.cohomologicalDimension Γ(S.U.toScheme, V.1) ((idealOnOpen S).ideal V)
+    Stacks.LocalCohomology.cohomologicalDimension Γ(S.U.toScheme, V.val) ((idealOnOpen S).ideal V)
         hV ≤
       Stacks.LocalCohomology.cohomologicalDimension S.A S.I (Ideal.fg_of_isNoetherianRing S.I) := by
   rw [Stacks.LocalCohomology.cohomologicalDimension_congr hV
@@ -112,9 +112,9 @@ If `cd(A, I) ≤ d`, every point of `U` has an affine open neighbourhood `V` wit
 public theorem exists_affineOpen_cohomologicalDimension_idealOnOpen_le (d : ℤ)
     (hd : Stacks.LocalCohomology.cohomologicalDimension S.A S.I
       (Ideal.fg_of_isNoetherianRing S.I) ≤ d) (y : S.U.toScheme) :
-    ∃ V : S.U.toScheme.affineOpens, y ∈ V.1 ∧
+    ∃ V : S.U.toScheme.affineOpens, y ∈ V.val ∧
       ∀ hV : ((idealOnOpen S).ideal V).FG,
-        Stacks.LocalCohomology.cohomologicalDimension Γ(S.U.toScheme, V.1)
+        Stacks.LocalCohomology.cohomologicalDimension Γ(S.U.toScheme, V.val)
           ((idealOnOpen S).ideal V) hV ≤ ((d.toNat : ℕ) : ℤ) := by
   obtain ⟨-, ⟨V, hV, rfl⟩, hyV, -⟩ :=
     S.U.toScheme.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ

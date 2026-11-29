@@ -334,7 +334,7 @@ theorem pointwiseObjectInclusion_comp_trivialActionPointwiseMap (φ : G₁ ⟶ G
     pointwiseObjectInclusion (trivialActionGroupoid G₁) ⋙
         (quotientPointwiseMap (trivialActionGroupoidHom φ)).toFunctor =
       pointwiseObjectInclusion (trivialActionGroupoid G₂) := by
-  have h : (associatedMap C S hS (trivialActionGroupoidHom φ).toGroupoidHom.mapObjects).1 =
+  have h : (associatedMap C S hS (trivialActionGroupoidHom φ).toGroupoidHom.mapObjects).val =
       𝟙 _ :=
     hom_ext_of_obj C S hS (fun x => by rw [associatedMap_obj]; rfl)
   rw [pointwiseObjectInclusion_comp_quotientPointwiseMap, objectSpaceMap, h]

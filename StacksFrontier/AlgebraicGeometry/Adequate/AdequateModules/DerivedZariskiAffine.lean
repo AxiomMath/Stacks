@@ -35,6 +35,13 @@ the source reaches through the equivalence `D_QCoh(S) = D(QCoh(𝒪_S))` for aff
 * [Stacks Project, Tag 08DV](https://stacks.math.columbia.edu/tag/08DV)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.additive_zariskiPullbackModules
+attribute [local instance] Stacks.Adequate.BigSite.additive_zariskiPushforwardModules
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat_self
+attribute [local instance] Stacks.Adequate.BigSite.isGrothendieckAbelian_ringedSite
+attribute [local instance] Stacks.Adequate.BigSite.wEqualsLocallyBijective_addCommGrpCat_self
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -43,8 +50,6 @@ universe u
 
 namespace Stacks.Adequate
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
 attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso

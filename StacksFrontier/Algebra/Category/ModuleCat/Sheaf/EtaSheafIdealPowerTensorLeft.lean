@@ -58,9 +58,6 @@ are, definitionally, the sheaf tensor product of Tag 01CA and its fixed constrai
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 open Stacks.SheafOfModules.Invertible (tensorRightFunctor_isEquivalence tensorProductAssociator
@@ -347,7 +344,7 @@ theorem tensorCokernelMapIso_π (N : SheafOfModules.{u} Oₓ)
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf).obj N).map
         (cokernel.π g) ≫ (tensorCokernelMapIso X N g g' eA eB w).hom =
       eB.hom ≫ cokernel.π g' := by
-  change _ ≫ (tensorCokernelIso X N g).hom ≫ cokernel.map _ g' eA.hom eB.hom w = _
+  change _ ≫ (tensorCokernelIso X N g).hom ≫ cokernel.map _ g' eA.hom eB.hom w.symm = _
   rw [tensorCokernelIso_π_assoc, cokernel.π_desc]
 
 /-! ### The power quotients tensored on the left -/
@@ -383,7 +380,7 @@ theorem powerQuotientTensorIso_natural (I : SheafOfModules.{u} Oₓ) (ι : I ⟶
       (powerQuotientTensorIso X I ι N n).hom ≫
         cokernel.map (idealPowerIncl X I ι n N) (idealPowerIncl X I ι n N')
           (idealPowerMap X I (n + 1) f) (idealPowerMap X I n f)
-          (Stacks.IdealTorsion.Eta.idealPowerIncl_natural X I ι n f) := by
+          (Stacks.IdealTorsion.Eta.idealPowerIncl_natural X I ι n f).symm := by
   apply tensorCokernel_hom_ext X N
   rw [← Category.assoc, NatTrans.naturality, Category.assoc, powerQuotientTensorIso_π,
     powerQuotientTensorIso_π_assoc, ← Category.assoc, idealPowerTensorLeftIso_natural,
@@ -429,8 +426,8 @@ theorem powerQuotientTwoTensorIso_natural (I : SheafOfModules.{u} Oₓ) (ι : I 
           (idealPowerIncl X I ι (n + 1) N' ≫ idealPowerIncl X I ι n N')
           (idealPowerMap X I (n + 1 + 1) f) (idealPowerMap X I n f)
           (by
-            rw [Category.assoc, Stacks.IdealTorsion.Eta.idealPowerIncl_natural,
-              ← Category.assoc, Stacks.IdealTorsion.Eta.idealPowerIncl_natural,
+            rw [← Category.assoc, ← Stacks.IdealTorsion.Eta.idealPowerIncl_natural,
+              Category.assoc, ← Stacks.IdealTorsion.Eta.idealPowerIncl_natural,
               Category.assoc]) := by
   apply tensorCokernel_hom_ext X N
   rw [← Category.assoc, NatTrans.naturality, Category.assoc, powerQuotientTwoTensorIso_π,

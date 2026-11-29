@@ -149,7 +149,7 @@ theorem exists_point_primeIdealOf {U : X.Opens} (hU : IsAffineOpen U)
     ∃ (x : X) (hx : x ∈ U), hU.primeIdealOf ⟨x, hx⟩ = p := by
   obtain ⟨y, hy⟩ :=
     (ConcreteCategory.bijective_of_isIso (Scheme.forgetToTop.map hU.isoSpec.hom)).2 p
-  exact ⟨y.1, y.2, hy⟩
+  exact ⟨y.val, y.property, hy⟩
 
 /-- **The localization of the map on sections is the map on stalks.** -/
 theorem isLocalizedModule_map_eq_stalkMapₗ {K L : X.Modules} (ψ : K ⟶ L) {U : X.Opens}

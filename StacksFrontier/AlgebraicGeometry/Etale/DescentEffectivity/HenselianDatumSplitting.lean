@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Descent.Scheme.TransitionSwap
 public import StacksFrontier.AlgebraicGeometry.Etale.DescentEffectivity.HenselianFinitePart
 public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.CoproductCriterion
 public import StacksFrontier.AlgebraicGeometry.MoreMorphisms.ProperPartOverHenselianPair
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Splitting a descent datum along the splitting of its scheme over a henselian pair

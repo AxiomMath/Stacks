@@ -338,7 +338,7 @@ theorem Situation.exists_chart_le {W : D.X.Opens} {x : D.X} (hx : x ∈ W) :
   obtain ⟨V, hV, hxV, -⟩ :=
     Opens.isBasis_iff_nbhd.1 D.S.isBasis_affineOpens (show D.f x ∈ (⊤ : D.S.Opens) from trivial)
   obtain ⟨U, hU, hxU, hUW⟩ := Opens.isBasis_iff_nbhd.1 D.X.isBasis_affineOpens
-    (show x ∈ W ⊓ U₀.1 ⊓ D.f ⁻¹ᵁ V from ⟨⟨hx, hxU₀⟩, hxV⟩)
+    (show x ∈ W ⊓ U₀.val ⊓ D.f ⁻¹ᵁ V from ⟨⟨hx, hxU₀⟩, hxV⟩)
   exact ⟨U, V, hxU, fun y hy => (hUW hy).1.1, hU, hV, fun y hy => (hUW hy).2,
     ⟨Stacks.SheafOfModules.isoUnitOverOfHom D.L (homOfLE fun y hy => (hUW hy).1.2) t⟩⟩
 

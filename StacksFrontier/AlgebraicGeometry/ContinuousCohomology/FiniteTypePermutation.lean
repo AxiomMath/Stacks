@@ -97,7 +97,7 @@ lemma representation_eq_one_of_ρ_eq_one (M : FiniteTypeContinuousModule.{u, v, 
     (hH : ∀ h ∈ H, M.obj.obj.obj.ρ h = 1) (h : G) (hh : h ∈ H) :
     finiteTypeContinuousModuleRepresentation R G M h = 1 :=
   LinearMap.ext fun m ↦ by
-    rw [finiteTypeContinuousModuleRepresentation_apply, Module.End.one_apply]
+    rw [finiteTypeContinuousModuleRepresentation_apply, one_apply_eq_self]
     exact (congrArg (fun φ : End _ ↦ ModuleCat.Hom.hom φ.asHom m) (hH h hh)).trans rfl
 
 variable {R H} in
@@ -114,7 +114,7 @@ lemma cosetAction_mk (M : FiniteTypeContinuousModule.{u, v, w} R G)
     cosetAction M (g : G ⧸ (H : Subgroup G)) =
       finiteTypeContinuousModuleRepresentation R G M g := by
   obtain ⟨h, hg⟩ := QuotientGroup.mk_out_eq_mul (H : Subgroup G) g
-  rw [cosetAction, hg, map_mul, representation_eq_one_of_ρ_eq_one M hH h h.2, mul_one]
+  rw [cosetAction, hg, map_mul, representation_eq_one_of_ρ_eq_one M hH h h.property, mul_one]
 
 variable {R H} in
 omit [IsTopologicalGroup G] [CompactSpace G] in
@@ -151,8 +151,8 @@ lemma untwistSumLinearMap_translate (M : FiniteTypeContinuousModule.{u, v, w} R 
   refine Fintype.sum_equiv (MulAction.toPerm g⁻¹) _ _ fun x ↦ ?_
   change cosetAction M x (f (g⁻¹ • x)) =
     finiteTypeContinuousModuleRepresentation R G M g (cosetAction M (g⁻¹ • x) (f (g⁻¹ • x)))
-  rw [cosetAction_smul M hH, Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul,
-    mul_inv_cancel, map_one, Module.End.one_apply]
+  rw [cosetAction_smul M hH, mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul,
+    mul_inv_cancel, map_one, one_apply_eq_self]
 
 variable {R H} in
 /-- The untwisted sum of the function supported on the trivial coset with value `m` is `m`. -/
@@ -162,7 +162,7 @@ lemma untwistSumLinearMap_single [DecidableEq (G ⧸ (H : Subgroup G))]
     untwistSumLinearMap R H M (Pi.single ((1 : G) : G ⧸ (H : Subgroup G)) m) = m := by
   let : Fintype (G ⧸ (H : Subgroup G)) := Fintype.ofFinite _
   rw [untwistSumLinearMap_apply, Finset.sum_eq_single ((1 : G) : G ⧸ (H : Subgroup G))]
-  · rw [Pi.single_eq_same, cosetAction_mk M hH, map_one, Module.End.one_apply]
+  · rw [Pi.single_eq_same, cosetAction_mk M hH, map_one, one_apply_eq_self]
   · intro b _ hb
     rw [Pi.single_eq_of_ne hb, map_zero]
   · simp
@@ -206,7 +206,7 @@ lemma cosetInvAction_mk (M : FiniteTypeContinuousModule.{u, v, w} R G)
       finiteTypeContinuousModuleRepresentation R G M g⁻¹ := by
   obtain ⟨h, hg⟩ := QuotientGroup.mk_out_eq_mul (H : Subgroup G) g
   rw [cosetInvAction, hg, mul_inv_rev, map_mul,
-    representation_eq_one_of_ρ_eq_one M hH _ (H.inv_mem h.2), one_mul]
+    representation_eq_one_of_ρ_eq_one M hH _ (H.inv_mem h.property), one_mul]
 
 /-- The linear map `m ↦ (gH ↦ g⁻¹ • m)`. -/
 def untwistUnitLinearMap (M : FiniteTypeContinuousModule.{u, v, w} R G) :
@@ -232,7 +232,7 @@ lemma untwistUnitLinearMap_translate (M : FiniteTypeContinuousModule.{u, v, w} R
   induction x using QuotientGroup.induction_on with
   | H a =>
     rw [untwistUnitLinearMap_apply, untwistUnitLinearMap_apply, MulAction.Quotient.smul_mk,
-      smul_eq_mul, cosetInvAction_mk M hH, cosetInvAction_mk M hH, ← Module.End.mul_apply,
+      smul_eq_mul, cosetInvAction_mk M hH, cosetInvAction_mk M hH, ← mul_apply_eq_comp,
       ← map_mul, mul_inv_rev, inv_inv]
 
 /-- **The untwisted unit `M ⟶ N[G/H]`**, `m ↦ (gH ↦ g⁻¹ • m)`, for `H` acting trivially on `M`
@@ -253,7 +253,7 @@ instance mono_finiteTypeContinuousModuleUntwistUnit
   have h := congrFun e ((1 : G) : G ⧸ (H : Subgroup G))
   change untwistUnitLinearMap R H M m _ = untwistUnitLinearMap R H M m' _ at h
   rwa [untwistUnitLinearMap_apply, untwistUnitLinearMap_apply, cosetInvAction_mk M hH, inv_one,
-    map_one, Module.End.one_apply, Module.End.one_apply] at h
+    map_one, one_apply_eq_self, one_apply_eq_self] at h
 
 end UntwistSum
 

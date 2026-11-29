@@ -87,7 +87,7 @@ variable {X : Scheme.{u}} {E : X.Modules} (Q : Stacks.Divisors.InvertibleQuotien
 material uses. `Stacks.Divisors.InvertibleQuotient.invertible` is already this statement, but it
 is a structure field, so instance search does not see it. -/
 instance isInvertible_quotient_algebraicGeometry :
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 Q.L :=
+    AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property Q.L :=
   Q.invertible
 
 /-! ### The trivialisation induced by the chart data -/
@@ -161,7 +161,8 @@ def restrictConormalSourceIsoTilde
     (τ : (Scheme.Modules.restrictFunctor U.ι).obj Q.L ≅ 𝟙_ (↑U : Scheme.{u}).Modules) :
     (Scheme.Modules.restrictFunctor U.ι).obj
         (kernel Q.q ⊗
-          Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1)) ≅
+          Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
+              Q.L (-1)) ≅
       (Scheme.Modules.pullback hU.isoSpec.hom).obj (tilde (chartKerModule Q U e)) :=
   restrictSourceIso Q.L U (kernel Q.q) τ ≪≫ restrictKernelIsoTilde Q U e hU
 

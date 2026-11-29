@@ -95,9 +95,8 @@ namespace Stacks.Cohomology.ProjectionFormulaPerfect
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local implicit_reducible] structureSheafRing
-  StrictlyPerfect.structureSheafOfRings CategoryTheory.sheafCompose
+  StrictlyPerfect.structureSheafOfRings
   Stacks.SheafOfModules.Tensor.ringSheaf
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 

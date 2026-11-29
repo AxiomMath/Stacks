@@ -270,8 +270,8 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{u + 1}] in
 `χ g`; since `χ g` is its own inverse the two local sections agree. -/
 theorem twistTensorLocalSection_eq (s : characterSections W act χ F.obj) {V : C}
     (φ ψ : V ⟶ W) :
-    twistTensorLocalSection (J := J) act χ s.1 φ =
-      twistTensorLocalSection (J := J) act χ s.1 ψ := by
+    twistTensorLocalSection (J := J) act χ s.val φ =
+      twistTensorLocalSection (J := J) act χ s.val ψ := by
   refine (characterTwistTensor F.obj act χ J).isSeparated V (translationSieve act φ ψ)
     (h.translationSieve_mem φ ψ) _ _ ?_
   rintro V' f ⟨g, hg⟩
@@ -279,11 +279,11 @@ theorem twistTensorLocalSection_eq (s : characterSections W act χ F.obj) {V : C
   have hgen : twistedGenerator W act χ (f ≫ ψ) =
       (χ g : ℤ) • twistedGenerator W act χ (f ≫ φ) := by
     rw [hcomp, twistedGenerator_act]
-  have hsec : F.obj.map (f ≫ ψ).op s.1 = (χ g : ℤ) • F.obj.map (f ≫ φ).op s.1 := by
-    rw [hcomp, op_comp, F.obj.map_comp, ConcreteCategory.comp_apply, s.2 g, map_zsmul]
-  have key : characterTwistTensorGen act χ (F.obj.map (f ≫ φ).op s.1)
+  have hsec : F.obj.map (f ≫ ψ).op s.val = (χ g : ℤ) • F.obj.map (f ≫ φ).op s.val := by
+    rw [hcomp, op_comp, F.obj.map_comp, ConcreteCategory.comp_apply, s.property g, map_zsmul]
+  have key : characterTwistTensorGen act χ (F.obj.map (f ≫ φ).op s.val)
         (twistedGenerator W act χ (f ≫ φ)) =
-      characterTwistTensorGen act χ (F.obj.map (f ≫ ψ).op s.1)
+      characterTwistTensorGen act χ (F.obj.map (f ≫ ψ).op s.val)
         (twistedGenerator W act χ (f ≫ ψ)) := by
     rw [hgen, hsec, characterTwistTensorGen_smul_smul, Int.units_coe_mul_self, one_smul]
   rw [twistTensorLocalSection_map, twistTensorLocalSection_map, twistTensorLocalSection,
@@ -342,7 +342,7 @@ theorem isSheafFor_splittingSieve :
       ((splittingSieve W T : Sieve T) : Presieve T) :=
   ((isSheaf_iff_isSheaf_of_type J _).1
     ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj
-      (characterTwistTensor F.obj act χ J)).2) _ (h.splittingSieve_mem T)
+      (characterTwistTensor F.obj act χ J)).property) _ (h.splittingSieve_mem T)
 
 /-- The family of local sections of `F ⊗_ℤ ℤ(χ)` indexed by the covering of the final object by
 the torsor. -/
@@ -350,7 +350,7 @@ def twistTensorFamily (s : characterSections W act χ F.obj) :
     Presieve.FamilyOfElements
       ((characterTwistTensor F.obj act χ J).obj ⋙ forget AddCommGrpCat.{u + 1})
       ((splittingSieve W T : Sieve T) : Presieve T) :=
-  fun _ _ hk => twistTensorLocalSection (J := J) act χ s.1 (Classical.choice hk)
+  fun _ _ hk => twistTensorLocalSection (J := J) act χ s.val (Classical.choice hk)
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{u + 1}] hT in
 /-- The family of local sections attached to a section transforming according to `χ` is
@@ -359,9 +359,9 @@ theorem twistTensorFamily_compatible (s : characterSections W act χ F.obj) :
     (twistTensorFamily (J := J) (T := T) χ s).Compatible := by
   intro V₁ V₂ Z g₁ g₂ k₁ k₂ hk₁ hk₂ _
   change (characterTwistTensor F.obj act χ J).obj.map g₁.op
-      (twistTensorLocalSection (J := J) act χ s.1 (Classical.choice hk₁)) =
+      (twistTensorLocalSection (J := J) act χ s.val (Classical.choice hk₁)) =
     (characterTwistTensor F.obj act χ J).obj.map g₂.op
-      (twistTensorLocalSection (J := J) act χ s.1 (Classical.choice hk₂))
+      (twistTensorLocalSection (J := J) act χ s.val (Classical.choice hk₂))
   rw [twistTensorLocalSection_map, twistTensorLocalSection_map]
   exact h.twistTensorLocalSection_eq χ s _ _
 
@@ -378,7 +378,7 @@ theorem twistTensorGlobalSection_map (s : characterSections W act χ F.obj) {V :
     (φ : V ⟶ W) :
     (characterTwistTensor F.obj act χ J).obj.map (hT.from V).op
         (h.twistTensorGlobalSection (T := T) χ s) =
-      twistTensorLocalSection (J := J) act χ s.1 φ := by
+      twistTensorLocalSection (J := J) act χ s.val φ := by
   have hk : (splittingSieve W T : Sieve T).arrows (hT.from V) := ⟨φ⟩
   have hglue := (h.isSheafFor_splittingSieve χ).valid_glue
     (h.twistTensorFamily_compatible χ s) (hT.from V) hk
@@ -396,7 +396,7 @@ theorem twistTensorGlobalSection_add {F : Sheaf J AddCommGrpCat.{u + 1}}
   obtain rfl : k = hT.from V := hT.hom_ext k _
   rw [map_add, h.twistTensorGlobalSection_map χ hT (s + s') φ,
     h.twistTensorGlobalSection_map χ hT s φ, h.twistTensorGlobalSection_map χ hT s' φ]
-  exact twistTensorLocalSection_add act χ s.1 s'.1 φ
+  exact twistTensorLocalSection_add act χ s.val s'.val φ
 
 /-- **A section over the torsor is recovered from its global section.** -/
 theorem twistTensorGlobalSection_injective (F : Sheaf J AddCommGrpCat.{u + 1}) :
@@ -491,7 +491,7 @@ theorem twistTensorGlobalSection_surjective (F : Sheaf J AddCommGrpCat.{u + 1}) 
   have hFsheaf : Presieve.IsSheafFor (F.obj ⋙ forget AddCommGrpCat.{u + 1})
       ((S : Sieve W) : Presieve W) :=
     ((isSheaf_iff_isSheaf_of_type J _).1
-      ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj F).2) _ hScov
+      ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj F).property) _ hScov
   let fam : Presieve.FamilyOfElements (F.obj ⋙ forget AddCommGrpCat.{u + 1})
       ((S : Sieve W) : Presieve W) := fun _ _ hf => hf.choose
   have hfamspec : ∀ ⦃V : C⦄ (f : V ⟶ W) (hf : (S : Sieve W).arrows f),

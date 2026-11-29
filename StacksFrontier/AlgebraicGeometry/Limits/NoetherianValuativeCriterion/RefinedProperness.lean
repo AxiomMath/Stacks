@@ -168,7 +168,7 @@ private theorem exists_isAffine_denseRange_refinement {U X : Scheme.{u}} (h : U 
     change IsCompact (q ⁻¹' (V : Set U))
     rw [hpre]
     exact (Set.isCompact_sigma Set.finite_univ fun i _ =>
-      QuasiCompact.isCompact_preimage (f := C.f i) (U := (V : Set U)) V.2 hV.isCompact).image
+      QuasiCompact.isCompact_preimage (f := C.f i) (U := (V : Set U)) V.is_open' hV.isCompact).image
         e.continuous_toFun
   have : IsAffine P := by dsimp [P]; infer_instance
   have hq : Function.Surjective q := by

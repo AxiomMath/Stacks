@@ -33,8 +33,6 @@ Nothing is registered.
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
@@ -138,7 +136,8 @@ in `Γ(Y, ⊤)` of the linear equations given by `b`, read through `t`. -/
 def kernelSchemePoint (t : Y ⟶ Z)
     (f : {f : Y ⟶ Spec (.of (kernelCoordRing b)) // f ≫ kernelSchemeHom b = t}) :
     {x : Fin m → Γ(Y, ⊤) // ∀ i, ∑ j, t.appTop (b i j) * x j = 0} :=
-  ⟨fun j => f.1.appTop (kernelSchemeCoord b j), sum_appTop_mul_appTop_kernelSchemeCoord f.2⟩
+  ⟨fun j => f.val.appTop (kernelSchemeCoord b j),
+      sum_appTop_mul_appTop_kernelSchemeCoord f.property⟩
 
 /-- A point of the kernel scheme lying over `t` is determined by its coordinates. -/
 theorem injective_kernelSchemePoint (t : Y ⟶ Z) : Function.Injective (kernelSchemePoint b t) := by
@@ -216,8 +215,8 @@ the structure morphism of the test scheme. -/
 theorem comp_eq_testMap_of_spacePointsOverObj {H V : BigFppfOver B S hS} (p₀ : H ⟶ V)
     {T : SchemesOver ((schemeSpaceFunctor B S hS).obj V)}
     (x : spacePointsOverObj ((schemeSpaceFunctor B S hS).map p₀) T) :
-    (x.1 : T.left ⟶ H) ≫ p₀ = testMap T :=
-  x.2.trans (testPoint_eq_testMap T)
+    (x.val : T.left ⟶ H) ≫ p₀ = testMap T :=
+  x.property.trans (testPoint_eq_testMap T)
 
 /-- **Points over `V` of a morphism of the site are morphisms of schemes over `V`.** For a
 morphism `p₀ : H ⟶ V` of the big fppf category over `S`, the points over the algebraic space of
@@ -229,23 +228,23 @@ def spacePointsOverObjEquiv {H V : BigFppfOver B S hS} (p₀ : H ⟶ V)
       {f : (BigFppfOver.toScheme B S hS).obj T.left ⟶ (BigFppfOver.toScheme B S hS).obj H //
         f ≫ (BigFppfOver.toScheme B S hS).map p₀ =
           (BigFppfOver.toScheme B S hS).map (testMap T)} where
-  toFun x := ⟨(BigFppfOver.toScheme B S hS).map (x.1 : T.left ⟶ H),
+  toFun x := ⟨(BigFppfOver.toScheme B S hS).map (x.val : T.left ⟶ H),
     ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans
       (congrArg (BigFppfOver.toScheme B S hS).map (comp_eq_testMap_of_spacePointsOverObj p₀ x))⟩
-  invFun f := ⟨BigFppfOver.homOfCompEq B S hS f.1
-      (comp_inclusion_map_hom_of_comp_eq p₀ (testMap T) _ f.2), by
+  invFun f := ⟨BigFppfOver.homOfCompEq B S hS f.val
+      (comp_inclusion_map_hom_of_comp_eq p₀ (testMap T) _ f.property), by
     change _ ≫ p₀ = testPoint T
     rw [testPoint_eq_testMap]
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, BigFppfOver.toScheme_map_homOfCompEq]
-    exact f.2⟩
+    exact f.property⟩
   left_inv x := Subtype.ext ((BigFppfOver.toScheme B S hS).map_injective
     (BigFppfOver.toScheme_map_homOfCompEq B S hS _
       (comp_inclusion_map_hom_of_comp_eq p₀ (testMap T) _
         (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans (congrArg
           (BigFppfOver.toScheme B S hS).map (comp_eq_testMap_of_spacePointsOverObj p₀ x))))))
   right_inv f := Subtype.ext (BigFppfOver.toScheme_map_homOfCompEq B S hS _
-    (comp_inclusion_map_hom_of_comp_eq p₀ (testMap T) _ f.2))
+    (comp_inclusion_map_hom_of_comp_eq p₀ (testMap T) _ f.property))
 
 /-- **The kernel scheme of a matrix over an affine test scheme.**  For an affine scheme `V` of
 the site and an `n × m` matrix `b` over `Γ(V, 𝒪_V)` there is an algebraic space `H` affine and of
@@ -262,13 +261,13 @@ theorem exists_kernelScheme (V : BigFppfOver B S hS)
               ∀ i, ∑ j, ((BigFppfOver.toScheme B S hS).map (testMap T)).appTop (b i j) * x j = 0},
         ∀ {T T' : SchemesOver ((schemeSpaceFunctor B S hS).obj V)} (g : T' ⟶ T)
           (x : spacePointsOverObj p T),
-          (φ T' ((spacePointsOver p).map g.op x)).1 =
-            fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).1 j) := by
+          (φ T' ((spacePointsOver p).map g.op x)).val =
+            fun j => ((BigFppfOver.toScheme B S hS).map g.left).appTop ((φ T x).val j) := by
   have := hV
   have hfp := finitePresentation_kernelSchemeHom b
   have : LocallyOfFinitePresentation (kernelSchemeHom b) := hfp.1
   have hH : B.Contains (Spec (.of (kernelCoordRing b))) :=
-    (Scheme.size_le_of_locallyOfFiniteType (kernelSchemeHom b)).trans_lt V.left.2
+    (Scheme.size_le_of_locallyOfFiniteType (kernelSchemeHom b)).trans_lt V.left.property
   let Hobj : BigFppfOver B S hS :=
     BigFppfOver.mk B S hS hH (kernelSchemeHom b ≫ B.inclusion.map V.hom)
   let p₀ : Hobj ⟶ V := BigFppfOver.homOfCompEq B S hS (kernelSchemeHom b) rfl
@@ -286,7 +285,7 @@ theorem exists_kernelScheme (V : BigFppfOver B S hS)
   · intro T T' g x
     funext j
     have e := congrArg (fun h => h.appTop (kernelSchemeCoord b j))
-      ((BigFppfOver.toScheme B S hS).map_comp g.left (show T.left ⟶ Hobj from x.1))
+      ((BigFppfOver.toScheme B S hS).map_comp g.left (show T.left ⟶ Hobj from x.val))
     refine e.trans ?_
     simp only [Scheme.Hom.comp_appTop]
     rfl

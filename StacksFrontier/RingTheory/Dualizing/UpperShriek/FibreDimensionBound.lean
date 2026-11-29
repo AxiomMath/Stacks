@@ -527,12 +527,12 @@ theorem upperShriekFunctor_neg_relativeDimensionAt_le_of_nontrivial_localizedHom
     intro x
     obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective rA.primeCompl x
     obtain ⟨b, hb⟩ := p.surjective a
-    obtain ⟨c, hc⟩ := p.surjective s.1
+    obtain ⟨c, hc⟩ := p.surjective s.val
     have hc' : c ∉ rP := by
       intro hcr
       rw [hrPA] at hcr
       have hmem : p.toRingHom c ∈ rA := Ideal.mem_comap.mpr hcr
-      exact s.2 (by simpa [hc] using hmem)
+      exact s.property (by simpa [hc] using hmem)
     let sc : rP.primeCompl := ⟨c, hc'⟩
     refine ⟨IsLocalization.mk' S₀ b sc, ?_⟩
     rw [Localization.localRingHom_mk', hb]

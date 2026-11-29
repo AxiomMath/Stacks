@@ -56,7 +56,7 @@ theorem d_zero_one_eq_zero_of_ker_linearEquiv {A : Type u} [CommRing A]
     P.d 0 1 = 0 := by
   let d := (P.d 0 1).hom
   let z : P.X 0 := (k.symm 1 : LinearMap.ker d)
-  have hz : d z = 0 := (k.symm 1).2
+  have hz : d z = 0 := (k.symm 1).property
   let a : A := e₀ z
   have ha : ∀ c : A, c * a = 0 → c = 0 := by
     intro c hc
@@ -122,7 +122,6 @@ noncomputable def stupidTruncGEIsoBiprodOfDEqZero (p : ℤ) (hd : K.d p (p + 1) 
 noncomputable def isoStupidTruncBiprodSingleOfDEqZero (p : ℤ) [K.IsStrictlyGE p]
     (hd : K.d p (p + 1) = 0) :
     K ≅ K.stupidTrunc (embeddingUpIntGE (p + 1)) ⊞ (single C (.up ℤ) p).obj (K.X p) :=
-  haveI := StupidFiltration.isIso_ιStupidTruncGE K p
   (asIso (ιStupidTrunc K (embeddingUpIntGE p))).symm ≪≫ stupidTruncGEIsoBiprodOfDEqZero K p hd
 
 end StacksDraft.StupidTruncation

@@ -119,7 +119,7 @@ universe u
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X Y : RingedTopos.{u, u, u}} (f : RingedToposHom X Y)
+variable {X Y : RingedSite.{u, u, u}} (f : RingedToposHom X Y)
   (I : SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
 
 /-- **The transpose of the comparison `f^*𝒪 ⟶ 𝒪'` is the structure map**, on underlying sheaves of

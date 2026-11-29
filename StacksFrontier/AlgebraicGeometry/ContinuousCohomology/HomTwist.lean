@@ -79,14 +79,14 @@ lemma isContinuous_homTwistRepresentation [Finite A.obj.obj.V]
     { carrier := {γ | homTwistRepresentation R A M γ φ = φ}
       mul_mem' := fun {a b} ha hb ↦ by
         change homTwistRepresentation R A M (a * b) φ = φ
-        rw [map_mul, Module.End.mul_apply, show homTwistRepresentation R A M b φ = φ from hb, ha]
+        rw [map_mul, mul_apply_eq_comp, show homTwistRepresentation R A M b φ = φ from hb, ha]
       one_mem' := by
         change homTwistRepresentation R A M 1 φ = φ
         rw [map_one]; rfl
       inv_mem' := fun {a} ha ↦ by
         change homTwistRepresentation R A M a⁻¹ φ = φ
         conv_lhs => rw [← (show homTwistRepresentation R A M a φ = φ from ha)]
-        rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]; rfl }
+        rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]; rfl }
   change IsOpen (H : Set Γ)
   let O : Set Γ := ⋂ a : A.obj.obj.V, ({γ | (A.obj.obj.ρ γ).asHom.hom a = a} ∩
     {γ | (M.obj.obj.ρ γ).asHom.hom (φ a) = φ a})

@@ -71,7 +71,7 @@ theorem isLocalizedModule_comp_of_le
   surj y := by
     obtain ⟨⟨y₁, w⟩, hw⟩ := IsLocalizedModule.surj W g y
     obtain ⟨⟨x, u⟩, hu⟩ := IsLocalizedModule.surj U f y₁
-    refine ⟨⟨x, ⟨(u : R) * (w : R), mul_mem (hUW u.2) w.2⟩⟩, ?_⟩
+    refine ⟨⟨x, ⟨(u : R) * (w : R), mul_mem (hUW u.property) w.property⟩⟩, ?_⟩
     simp only [Submonoid.smul_def, LinearMap.coe_comp, Function.comp_apply] at hw hu ⊢
     rw [mul_smul, hw, ← map_smul, hu]
   exists_of_eq {x₁ x₂} heq := by
@@ -83,7 +83,7 @@ theorem isLocalizedModule_comp_of_le
         rw [map_smul, map_smul]
         exact hw)
     simp only [Submonoid.smul_def] at hu
-    exact ⟨⟨(u : R) * (w : R), mul_mem (hUW u.2) w.2⟩, by
+    exact ⟨⟨(u : R) * (w : R), mul_mem (hUW u.property) w.property⟩, by
       simp only [Submonoid.smul_def]
       rw [mul_smul, mul_smul, hu]⟩
 

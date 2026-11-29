@@ -213,9 +213,9 @@ theorem exists_trace_section (U : X.Opens) (s : Γ(Y, π ⁻¹ᵁ U)) :
   · have : Nonempty U := ⟨⟨_, hU⟩⟩
     obtain ⟨a, ha⟩ := exists_germToFunctionField_eq_of_forall_mem_range X U
       (Algebra.trace X.functionField Y.functionField (germY π U hU s)) fun x => by
-        have : IsIntegrallyClosed (X.presheaf.stalk x.1) := IsNormal.stalk_normal x.1
+        have : IsIntegrallyClosed (X.presheaf.stalk x.val) := IsNormal.stalk_normal x.val
         exact IsIntegrallyClosed.isIntegral_iff.mp
-          (isIntegral_trace_germY π U hU s x.1 x.2)
+          (isIntegral_trace_germY π U hU s x.val x.property)
     exact ⟨a, fun _ => ha⟩
   · exact ⟨0, fun h => absurd h hU⟩
 

@@ -124,7 +124,7 @@ theorem injective_snd_comp_subtype {T : Submodule A (M × N)}
     (hT : T ≤ LinearMap.range (LinearMap.inr A M N)) :
     Function.Injective (LinearMap.snd A M N ∘ₗ T.subtype) := by
   refine (injective_iff_map_eq_zero _).2 fun t ht => ?_
-  obtain ⟨n, hn⟩ := hT t.2
+  obtain ⟨n, hn⟩ := hT t.property
   have : n = 0 := by simpa [← hn] using ht
   ext1
   rw [← hn, this]
@@ -201,7 +201,7 @@ theorem exists_injective_of_trace_eq [IsSemisimpleModule A M] [IsSemisimpleModul
   have h0 := hidem.eq_zero_of_trace_eq_zero hP
   have : Nontrivial S' := IsSimpleModule.nontrivial A S'
   obtain ⟨s, hs⟩ := exists_ne (0 : S')
-  have hsC : (s : P) ∈ C := S'.le_isotypicComponent s.2
+  have hsC : (s : P) ∈ C := S'.le_isotypicComponent s.property
   have : a • (s : P) = s := by
     rw [ha, Submodule.projection_apply_of_mem_left hcompl hsC]
   refine hs (Subtype.ext ?_)

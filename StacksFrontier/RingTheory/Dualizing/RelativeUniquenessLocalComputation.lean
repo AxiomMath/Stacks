@@ -298,7 +298,7 @@ theorem isTorsionBySet_homology_derivedFibre (m : Ideal A) [m.IsMaximal]
       homologyDerivedFibreIso m X i) ?_
   intro x a
   rw [ModuleCat.restrictScalars.smul_def (algebraMap A m.ResidueField),
-    Ideal.algebraMap_residueField_eq_zero.mpr a.2, zero_smul]
+    Ideal.algebraMap_residueField_eq_zero.mpr a.property, zero_smul]
   rfl
 
 /-- Over a Noetherian ring, the derived fibre of a pseudo-coherent object at a maximal ideal is

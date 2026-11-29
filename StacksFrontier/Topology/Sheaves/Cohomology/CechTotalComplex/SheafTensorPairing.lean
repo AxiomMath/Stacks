@@ -307,10 +307,10 @@ theorem ιMapBifunctor_d (a b n : ℤ) (h : a + b = n) :
         (HomologicalComplex.mapBifunctor K L (sheafTensor O) (up ℤ)).d n (n + 1) =
       ((sheafTensor O).map (K.d a (a + 1))).app (L.X b) ≫
           HomologicalComplex.ιMapBifunctor K L (sheafTensor O) (up ℤ) (a + 1) b (n + 1)
-            (by (try dsimp); omega) +
+            (by dsimp; omega) +
         a.negOnePow • (((sheafTensor O).obj (K.X a)).map (L.d b (b + 1)) ≫
           HomologicalComplex.ιMapBifunctor K L (sheafTensor O) (up ℤ) a (b + 1) (n + 1)
-            (by (try dsimp); omega)) :=
+            (by dsimp; omega)) :=
   HomologicalComplex₂.ιTotal_d_up_ℤ _ a b n h
 
 /-- **The sheaf-tensor pairing of complexes.**  Pair the coefficients in degrees `a` and `b`

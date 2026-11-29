@@ -395,9 +395,6 @@ end
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -496,8 +493,6 @@ end FiniteStageAudit
 end
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 open CategoryTheory CategoryTheory.Limits
 open KoszulCompletion KoszulCoefficientTower
 attribute [local instance 2000] HasDerivedCategory.standard

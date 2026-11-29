@@ -144,10 +144,10 @@ theorem isOpenImmersion_and_isPullback_of_isIntegralHom
     isQuasiSeparated_comp B S hS hWc.1 hX W.ι f
       (isQuasiSeparated_of_isClosedImmersion B S hS hWc.2) hqs
   let NW := normalizationInQcqs B S hS fWs hWqc hWqs
-  let N : Bool → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun b => cond b V.toFunctor NW.1
+  let N : Bool → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := fun b => cond b V.toFunctor NW.obj
   have hN : ∀ b, IsAlgebraicSpace B S hS (N b) := fun b => by
     cases b
-    exacts [NW.2, hV]
+    exacts [NW.property, hV]
   let νs : ∀ b, N b ⟶ T := fun b => match b with
     | true => V.ι ≫ f
     | false => (normalizationInQcqsHom B S hS fWs hWqc hWqs).hom
@@ -292,7 +292,7 @@ theorem exists_isOpenSubspace_isIso_fromPreimage_and_range_pointsMap_preimage_eq
         {x : points B S hS X | IsQuasiFiniteAt B S hS f x} := by
   let I := {x : points B S hS X // IsQuasiFiniteAt B S hS f x}
   choose Q hQ q a hqet hpb hmem hqf using fun i : I =>
-    h.exists_isEtale_isPullback_of_isQuasiFiniteAt hX hY hY' hft hsep i.1 i.2
+    h.exists_isEtale_isPullback_of_isQuasiFiniteAt hX hY hY' hft hsep i.val i.property
   let Uset : Set (points B S hS Y') :=
     pointsMap B S hS X f' '' {x | IsQuasiFiniteAt B S hS f x}
   have hrange : ∀ i z, pointsMap B S hS (Q i) (q i) z ∈ Uset := fun i z =>

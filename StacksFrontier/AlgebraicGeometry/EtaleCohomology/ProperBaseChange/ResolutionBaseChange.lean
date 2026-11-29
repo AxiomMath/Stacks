@@ -65,6 +65,10 @@ variable {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (
 
 /-- The degreewise base change comparison, unfolded. -/
 theorem etaleAbelianHomotopyBaseChange_eq :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     etaleAbelianHomotopyBaseChange.{u, v} f g g' f' h =
     (Functor.mapHomotopyCategoryCompIso
       (Iso.refl (etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g))
@@ -73,17 +77,28 @@ theorem etaleAbelianHomotopyBaseChange_eq :
       (ComplexShape.up ℤ) ≫
     (Functor.mapHomotopyCategoryCompIso
       (Iso.refl (etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f'))
-      (ComplexShape.up ℤ)).inv := by
+      (ComplexShape.up ℤ)).inv :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+  by
   rw [etaleAbelianHomotopyBaseChange]
 
 /-- The invertibility of the degreewise comparison for a variable transformation of the shape
 of the base change comparison, so that the kernel only instantiates it and never unfolds the
 base change comparison, which is a mate. -/
 private theorem isIso_comp_mapHomotopyCategory_app_of_baseChangeShape
-    (α : etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g ⟶
-      etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f')
+    (α : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+      etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g ⟶
+        etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f')
     (C : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
     (hC : ∀ n : ℤ, IsIso (α.app (C.X n))) :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     IsIso (((Functor.mapHomotopyCategoryCompIso
       (Iso.refl (etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g))
       (ComplexShape.up ℤ)).hom ≫
@@ -92,7 +107,12 @@ private theorem isIso_comp_mapHomotopyCategory_app_of_baseChangeShape
       (Iso.refl (etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f'))
       (ComplexShape.up ℤ)).inv).app
         ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-          (ComplexShape.up ℤ)).obj C)) := by
+          (ComplexShape.up ℤ)).obj C)) :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+  by
   have := isIso_mapHomotopyCategory_app_quotient α C hC
   rw [NatTrans.comp_app, NatTrans.comp_app]
   infer_instance
@@ -104,25 +124,44 @@ theorem isIso_etaleAbelianHomotopyBaseChange_app
     (h3 : ∀ n : ℤ, IsIso ((etaleAbelianBaseChange.{u, v} f g g' f' h).app (C.X n))) :
     IsIso ((etaleAbelianHomotopyBaseChange.{u, v} f g g' f' h).app
       ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-        (ComplexShape.up ℤ)).obj C)) := by
+        (ComplexShape.up ℤ)).obj C)) :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+  by
   rw [etaleAbelianHomotopyBaseChange_eq]
   exact isIso_comp_mapHomotopyCategory_app_of_baseChangeShape f g g' f' _ C h3
 
 /-- **The derived base change map at a complex computing both direct images.** -/
 theorem isIso_etaleAbelianDerivedBaseChange_app_Qh_of_isIso
     (C : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (h1 : IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f).app
+    (h1 : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+      IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f).app
       ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
         (ComplexShape.up ℤ)).obj C)))
-    (h2 : IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f').app
+    (h2 : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+      IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f').app
       (((etaleAbelianInverseImage.{u, v} g').mapHomotopyCategory (ComplexShape.up ℤ)).obj
         ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
           (ComplexShape.up ℤ)).obj C))))
     (h3 : ∀ n, IsIso ((etaleAbelianBaseChange.{u, v} f g g' f' h).app (C.X n))) :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     IsIso ((etaleAbelianDerivedBaseChange.{u, v} f g g' f' h).app
       (DerivedCategory.Qh.obj
         ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-          (ComplexShape.up ℤ)).obj C))) := by
+          (ComplexShape.up ℤ)).obj C))) :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+  by
   have h4 : IsIso ((etaleAbelianHomotopyBaseChange.{u, v} f g g' f' h).app
       ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
         (ComplexShape.up ℤ)).obj C)) :=

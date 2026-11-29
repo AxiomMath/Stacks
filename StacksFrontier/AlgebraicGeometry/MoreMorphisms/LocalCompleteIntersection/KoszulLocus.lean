@@ -167,34 +167,34 @@ private theorem exists_closed_smooth_factorization {X Y : Scheme.{u}} (f : X ⟶
     ∃ (Z P : Scheme.{u}) (e : Z ⟶ X) (i : Z ⟶ P) (π : P ⟶ Y),
       IsOpenImmersion e ∧ IsClosedImmersion i ∧ Smooth π ∧ IsAffine P ∧
       e ≫ f = i ≫ π ∧ ∃ z : Z, e z = x := by
-  obtain ⟨U, hxU⟩ : ∃ U : X.affineOpens, x ∈ U.1 := by
+  obtain ⟨U, hxU⟩ : ∃ U : X.affineOpens, x ∈ U.val := by
     obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact ⟨⟨U, hU⟩, hxU⟩
-  have : IsAffine U.1.toScheme := U.2
-  obtain ⟨n, j, hj, hjf⟩ := exists_immersion_affineSpace (U.1.ι ≫ f)
+  have : IsAffine U.val.toScheme := U.property
+  obtain ⟨n, j, hj, hjf⟩ := exists_immersion_affineSpace (U.val.ι ≫ f)
   have : IsImmersion j := hj
   have hπ₀ : Smooth (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) :=
     smooth_affineSpace_over (ULift.{u} (Fin n)) Y
   have hπ₁ : Smooth (j.coborderRange.ι ≫ (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) :=
     inferInstance
   obtain ⟨V, hzV⟩ : ∃ V : j.coborderRange.toScheme.affineOpens,
-      j.liftCoborder (⟨x, hxU⟩ : U.1.toScheme) ∈ V.1 := by
+      j.liftCoborder (⟨x, hxU⟩ : U.val.toScheme) ∈ V.val := by
     obtain ⟨-, ⟨V, hV, rfl⟩, hzV, -⟩ :=
       j.coborderRange.toScheme.isBasis_affineOpens.exists_subset_of_mem_open
-        (Set.mem_univ (j.liftCoborder (⟨x, hxU⟩ : U.1.toScheme))) isOpen_univ
+        (Set.mem_univ (j.liftCoborder (⟨x, hxU⟩ : U.val.toScheme))) isOpen_univ
     exact ⟨⟨V, hV⟩, hzV⟩
-  refine ⟨_, _, (j.liftCoborder ⁻¹ᵁ V.1).ι ≫ U.1.ι, j.liftCoborder ∣_ V.1,
-    V.1.ι ≫ (j.coborderRange.ι ≫ (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)),
-    inferInstance, inferInstance, inferInstance, V.2, ?_, ⟨⟨⟨x, hxU⟩, hzV⟩, rfl⟩⟩
+  refine ⟨_, _, (j.liftCoborder ⁻¹ᵁ V.val).ι ≫ U.val.ι, j.liftCoborder ∣_ V.val,
+    V.val.ι ≫ (j.coborderRange.ι ≫ (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)),
+    inferInstance, inferInstance, inferInstance, V.property, ?_, ⟨⟨⟨x, hxU⟩, hzV⟩, rfl⟩⟩
   have hlocal : j.liftCoborder ≫ (j.coborderRange.ι ≫
-      (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) = U.1.ι ≫ f := by
+      (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) = U.val.ι ≫ f := by
     rw [← Category.assoc, j.liftCoborder_ι]
     exact hjf
-  calc ((j.liftCoborder ⁻¹ᵁ V.1).ι ≫ U.1.ι) ≫ f
-      = (j.liftCoborder ⁻¹ᵁ V.1).ι ≫ (j.liftCoborder ≫ (j.coborderRange.ι ≫
+  calc ((j.liftCoborder ⁻¹ᵁ V.val).ι ≫ U.val.ι) ≫ f
+      = (j.liftCoborder ⁻¹ᵁ V.val).ι ≫ (j.liftCoborder ≫ (j.coborderRange.ι ≫
           (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y))) := by rw [hlocal, Category.assoc]
-    _ = (j.liftCoborder ∣_ V.1) ≫ V.1.ι ≫ (j.coborderRange.ι ≫
+    _ = (j.liftCoborder ∣_ V.val) ≫ V.val.ι ≫ (j.coborderRange.ι ≫
           (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)) := by
         rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
 
@@ -764,7 +764,8 @@ private theorem koszulAt_of_closed_baseChange {X Y P S X' Y' P' S' : Scheme.{u}}
     exact (congrArg (fun k : X' ⟶ P => k x') sq.w).symm
   have hs : g (r' (i' x')) = r (i (a x')) := by
     rw [← hy]
-    exact (Set.mem_preimage.mp ((r.range_fiberι (g (r' (i' x')))) ▸ Set.mem_range_self y)).symm
+    exact (Set.mem_singleton_iff.mp (Set.mem_preimage.mp
+      ((r.range_fiberι (g (r' (i' x')))).le (Set.mem_range_self y)))).symm
   exact koszulAt_of_fiber_quasiRegular_at_point f i π hfac r (a x') (g (r' (i' x'))) y hs hy
     ⟨V, hyV, quasiRegularImmersion_comap_of_restrict i (r.fiberι (g (r' (i' x')))) V hV⟩
 
@@ -870,7 +871,7 @@ public theorem isOpen_koszulAt {X Y : Scheme.{u}} (f : X ⟶ Y) :
   rw [isOpen_iff_mem_nhds]
   intro x hx
   obtain ⟨⟨V, W, hxW, hWV, hfinite⟩, U, hxU, P, i, π, hi, hkos, hsm, hfac⟩ := hx
-  refine mem_nhds_iff.mpr ⟨(U : Set X) ∩ (W.1 : Set X), ?_, U.isOpen.inter W.1.isOpen, hxU, hxW⟩
+  refine mem_nhds_iff.mpr ⟨(U : Set X) ∩ (W.val : Set X), ?_, U.isOpen.inter W.val.isOpen, hxU, hxW⟩
   intro z hz
   exact ⟨⟨V, W, hz.2, hWV, hfinite⟩, U, hz.1, P, i, π, hi, hkos, hsm, hfac⟩
 

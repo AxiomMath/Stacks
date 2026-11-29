@@ -138,8 +138,8 @@ namespace AlgebraicGeometry.RingedToposHom
 
 open Stacks.Sheaves.RingedToposModules CategoryTheory.Sheaf
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
-  {Z : RingedTopos.{v'', u'', w''}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+  {Z : RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -374,8 +374,8 @@ namespace AlgebraicGeometry.RingedToposHom
 
 open Stacks.Sheaves.RingedToposModules CategoryTheory.Sheaf
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
-  {Z : RingedTopos.{v'', u'', w''}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+  {Z : RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -725,11 +725,6 @@ theorem representedAffinePathLeft_eq_pathRight :
 end Square
 
 section DerivedSquare
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

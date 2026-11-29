@@ -112,14 +112,14 @@ private theorem compose_assoc {D : Type v} [Category.{w} D]
   have hab' : H.compose T a b hab =
       (H.evaluationArrowEquiv T (H.target.app T d) (H.target.app T a)
         (evalMor H T b (H.target.app T d) (H.target.app T b) hbd rfl ≫
-          evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).1 :=
+          evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).val :=
     compose_eq_evalMor H T a b hbd rfl hab rfl hab
   have hs1 := ((H.pointwiseData T).source_comp a b hab).trans hbd
   have ht1 := (H.pointwiseData T).target_comp a b hab
   have hbd' : H.compose T b d hbd =
       (H.evaluationArrowEquiv T (H.source.app T d) (H.target.app T b)
         (evalMor H T d (H.source.app T d) (H.target.app T d) rfl rfl ≫
-          evalMor H T b (H.target.app T d) (H.target.app T b) hbd rfl)).1 :=
+          evalMor H T b (H.target.app T d) (H.target.app T b) hbd rfl)).val :=
     compose_eq_evalMor H T b d rfl rfl hbd rfl hbd
   have hs2 := (H.pointwiseData T).source_comp b d hbd
   have ht2 := (H.pointwiseData T).target_comp b d hbd
@@ -127,27 +127,27 @@ private theorem compose_assoc {D : Type v} [Category.{w} D]
       (H.evaluationArrowEquiv T (H.source.app T d) (H.target.app T a)
         (evalMor H T d (H.source.app T d) (H.target.app T d) rfl rfl ≫
           (evalMor H T b (H.target.app T d) (H.target.app T b) hbd rfl ≫
-            evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl))).1 := by
+            evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl))).val := by
     rw [compose_eq_evalMor H T (H.compose T a b hab) d rfl rfl hs1 ht1 h₁]
     exact congrArg (fun m => (H.evaluationArrowEquiv T (H.source.app T d)
       (H.target.app T a)
-      (evalMor H T d (H.source.app T d) (H.target.app T d) rfl rfl ≫ m)).1)
+      (evalMor H T d (H.source.app T d) (H.target.app T d) rfl rfl ≫ m)).val)
       (evalMor_eq H T (H.compose T a b hab) (H.target.app T d) (H.target.app T a)
         hs1 ht1 _ hab')
   have hR : H.compose T a (H.compose T b d hbd) h₂ =
       (H.evaluationArrowEquiv T (H.source.app T d) (H.target.app T a)
         ((evalMor H T d (H.source.app T d) (H.target.app T d) rfl rfl ≫
             evalMor H T b (H.target.app T d) (H.target.app T b) hbd rfl) ≫
-          evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).1 := by
+          evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).val := by
     rw [compose_eq_evalMor H T a (H.compose T b d hbd) hs2 ht2 hab rfl h₂]
     exact congrArg (fun m => (H.evaluationArrowEquiv T (H.source.app T d)
       (H.target.app T a)
-      (m ≫ evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).1)
+      (m ≫ evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).val)
       (evalMor_eq H T (H.compose T b d hbd) (H.source.app T d) (H.target.app T b)
         hs2 ht2 _ hbd')
   rw [hL, hR]
   exact congrArg (fun m => (H.evaluationArrowEquiv T (H.source.app T d)
-    (H.target.app T a) m).1)
+    (H.target.app T a) m).val)
     (Category.assoc (evalMor H T d (H.source.app T d) (H.target.app T d) rfl rfl)
       (evalMor H T b (H.target.app T d) (H.target.app T b) hbd rfl)
       (evalMor H T a (H.target.app T b) (H.target.app T a) hab rfl)).symm
@@ -159,10 +159,10 @@ private theorem compose_identity_right {D : Type v} [Category.{w} D]
     (h : H.source.app T a = H.target.app T (H.identity T (H.source.app T a))) :
     H.compose T a (H.identity T (H.source.app T a)) h = a := by
   have hid : H.identity T (H.source.app T a) =
-      (H.evaluationArrowEquiv T (H.source.app T a) (H.source.app T a) (𝟙 _)).1 := rfl
+      (H.evaluationArrowEquiv T (H.source.app T a) (H.source.app T a) (𝟙 _)).val := rfl
   have hids : H.source.app T (H.identity T (H.source.app T a)) = H.source.app T a := by
     rw [hid]
-    exact (H.evaluationArrowEquiv T (H.source.app T a) (H.source.app T a) (𝟙 _)).2.1
+    exact (H.evaluationArrowEquiv T (H.source.app T a) (H.source.app T a) (𝟙 _)).property.1
   rw [compose_eq_evalMor H T a (H.identity T (H.source.app T a)) hids h.symm rfl rfl h,
     evalMor_eq H T (H.identity T (H.source.app T a)) (H.source.app T a)
       (H.source.app T a) hids h.symm (𝟙 _) hid, Category.id_comp]
@@ -179,9 +179,9 @@ private theorem compose_self_inverseArrow {D : Type v} [Category.{w} D]
   set x : H.Evaluation T := H.source.app T a with hx
   set y : H.Evaluation T := H.target.app T a with hy
   set f₀ : x ⟶ y := (H.evaluationArrowEquiv T x y).symm ⟨a, rfl, rfl⟩ with hf₀
-  have hval : (H.evaluationArrowEquiv T x y f₀).1 = a :=
+  have hval : (H.evaluationArrowEquiv T x y f₀).val = a :=
     congrArg Subtype.val (Equiv.apply_symm_apply _ _)
-  have hinv : (H.evaluationArrowEquiv T y x (Groupoid.inv f₀)).1 =
+  have hinv : (H.evaluationArrowEquiv T y x (Groupoid.inv f₀)).val =
       Deformation.inverseArrow H T a := rfl
   have hcomp := H.evaluationArrowEquiv_comp T (Groupoid.inv f₀) f₀
   rw [Groupoid.inv_comp, H.evaluationArrowEquiv_id] at hcomp
@@ -339,14 +339,14 @@ public theorem source_identity_app (T : (AlgebraicGeometry.BigFppfOver C S hS)�
     (y : G.objects.obj.obj T) :
     G.source.hom.app T (G.toGroupoidInFunctors.identity T y) = y := by
   let _ : Groupoid (G.objects.obj.obj T) := G.toGroupoidInFunctors.evaluationGroupoid T
-  exact (G.toGroupoidInFunctors.evaluationArrowEquiv T y y (𝟙 y)).2.1
+  exact (G.toGroupoidInFunctors.evaluationArrowEquiv T y y (𝟙 y)).property.1
 
 /-- The target of an identity arrow is the point it sits at. -/
 public theorem target_identity_app (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (y : G.objects.obj.obj T) :
     G.target.hom.app T (G.toGroupoidInFunctors.identity T y) = y := by
   let _ : Groupoid (G.objects.obj.obj T) := G.toGroupoidInFunctors.evaluationGroupoid T
-  exact (G.toGroupoidInFunctors.evaluationArrowEquiv T y y (𝟙 y)).2.2
+  exact (G.toGroupoidInFunctors.evaluationArrowEquiv T y y (𝟙 y)).property.2
 
 /-- The target of the unit arrow at a point of the object space is that point. -/
 public theorem identity_comp_target (e : G.objects ⟶ G.arrows)

@@ -153,7 +153,7 @@ theorem exists_nilradical_pow_eq_bot (X : Scheme.{u}) [IsNoetherian X] :
   classical
   let 𝒰 := X.affineCover.finiteSubcover
   let V (i : 𝒰.I₀) : X.affineOpens := ⟨(𝒰.f i).opensRange, isAffineOpen_opensRange (𝒰.f i)⟩
-  have hV : (⨆ i, (V i).1 : X.Opens) = ⊤ := by rw [← 𝒰.iSup_opensRange]
+  have hV : (⨆ i, (V i).val : X.Opens) = ⊤ := by rw [← 𝒰.iSup_opensRange]
   have : Fintype 𝒰.I₀ := Fintype.ofFinite _
   have hnilpotent (i : 𝒰.I₀) : IsNilpotent (nilradical Γ(X, V i)) := by
     have : IsNoetherianRing Γ(X, V i) :=

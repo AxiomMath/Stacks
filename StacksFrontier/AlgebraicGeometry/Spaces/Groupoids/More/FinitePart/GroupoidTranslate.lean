@@ -88,8 +88,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u w
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance AlgebraicGeometry.Space.hasPullbacks_presheaf_groupoidTranslate
@@ -275,9 +273,9 @@ theorem sections_eq_baseChangePair (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
     (v : T.obj ⟶ (finiteOpenSubspacePresheaf B S hS f).toFunctor)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ T.obj) :
     (finiteOpenSubspacePresheaf B S hS f).sections V (v.app (op V) (yonedaEquiv g)) =
-      baseChangePair B S hS f ((finiteOpenSubspaceEquiv B S hS f T).1 v)
+      baseChangePair B S hS f ((finiteOpenSubspaceEquiv B S hS f T).val v)
         (schemePointHom B S hS V g) :=
-  eq_baseChangePair B S hS f ((finiteOpenSubspaceEquiv B S hS f T).2 v V g)
+  eq_baseChangePair B S hS f ((finiteOpenSubspaceEquiv B S hS f T).property v V g)
 
 /-- Two morphisms into the finite part of `f` agree as soon as the pairs they name at every
 point agree. -/

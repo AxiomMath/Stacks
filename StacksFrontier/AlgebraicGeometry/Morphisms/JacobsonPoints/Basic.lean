@@ -93,7 +93,7 @@ private lemma isFiniteTypePoint_of_locallyOfFiniteType_specField
     ((finiteType_specField_tfae g).out 2 4).mp hg
   refine ⟨U, ?_, x, ?_, hxc, ?_⟩
   · refine (Scheme.preimage_eq_top_of_closedPoint_mem g' ?_).ge
-    change ((Scheme.SpecToEquivOfField k' S) g').1 ∈ U.1
+    change ((Scheme.SpecToEquivOfField k' S) g').1 ∈ U.val
     rw [hg', ← hx]
     exact x.property
   · simpa only [hg'] using hx
@@ -165,7 +165,7 @@ theorem inter_finiteTypePoints_nonempty {S : Scheme.{u}} {T : Set S}
     S.isBasis_affineOpens.exists_subset_of_mem_open hxU hU
   let xv : V := ⟨x, hxV⟩
   let p := hV.primeIdealOf xv
-  have hpne : p.asIdeal ≠ ⊤ := p.2.ne_top'
+  have hpne : p.asIdeal ≠ ⊤ := p.isPrime.ne_top'
   obtain ⟨m, hm, hpm⟩ := Ideal.exists_le_maximal p.asIdeal hpne
   let qps : PrimeSpectrum Γ(S, V) := ⟨m, hm.isPrime⟩
   let q : Spec Γ(S, V) := qps
@@ -180,7 +180,7 @@ theorem inter_finiteTypePoints_nonempty {S : Scheme.{u}} {T : Set S}
     have heq₁ : e xv = p := rfl
     have heq₂ : e yv = q := e.apply_symm_apply q
     rwa [heq₁, heq₂]
-  have hspecS : x ⤳ (yv : S) := hspecV.map continuous_subtype_val
+  have hspecS : x ⤳ (yv : S) := hspecV.map continuous_subtypeVal
   have hyclosure : (yv : S) ∈ closure T :=
     closure_mono (Set.singleton_subset_iff.mpr hxT)
       (specializes_iff_mem_closure.mp hspecS)
@@ -226,8 +226,8 @@ theorem image_finiteTypePoints_eq {T S : Scheme.{u}} (f : T ⟶ S)
     have hsclosed : IsLocallyClosed ({s} : Set S) := by
       rw [← hx.trans ((Scheme.SpecToEquivOfField_apply_fst _ _ _).trans
         (Scheme.fromSpecResidueField_apply _ _)), ← Set.image_singleton]
-      exact hclosed.isLocallyClosed.image U.1.isOpen.isOpenEmbedding_subtypeVal.isInducing
-        U.1.isOpen.isOpenEmbedding_subtypeVal.isOpen_range.isLocallyClosed
+      exact hclosed.isLocallyClosed.image U.val.isOpen.isOpenEmbedding_subtypeVal.isInducing
+        U.val.isOpen.isOpenEmbedding_subtypeVal.isOpen_range.isLocallyClosed
     obtain ⟨t, hft, ht⟩ := inter_finiteTypePoints_nonempty
       (hsclosed.preimage f.base.hom.continuous) (f.surjective s |>.imp fun _ h ↦ h)
     exact ⟨t, ht, hft⟩
@@ -238,7 +238,7 @@ private theorem finiteTypePoint_of_closed_in_open {S : Scheme.{u}} {x : S} {U : 
     (hx : x ∈ U) (hclosed : IsClosed ({⟨x, hx⟩} : Set (↑U))) :
     AlgebraicGeometry.IsFiniteTypePoint x := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    S.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    S.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   refine finiteTypePoint_of_closed_in_affineOpen hV hxV ?_
   refine mem_closedPoints_iff.mp (preimage_closedPoints_subset
     (Set.inclusion_injective hVU) (continuous_inclusion hVU) ?_)
@@ -247,7 +247,7 @@ private theorem finiteTypePoint_of_closed_in_open {S : Scheme.{u}} {x : S} {U : 
 /-- The finite type points of a scheme are exactly the points that are closed in some affine
 open subscheme. -/
 theorem Scheme.finiteTypePoints_eq_iUnion_affineOpens (S : Scheme.{u}) :
-    S.finiteTypePoints = ⋃ U : S.affineOpens, Subtype.val '' closedPoints ↑U.1 := by
+    S.finiteTypePoints = ⋃ U : S.affineOpens, Subtype.val '' closedPoints ↑U.val := by
   refine Set.Subset.antisymm (fun s hs ↦ ?_) (fun s hs ↦ ?_)
   · obtain ⟨U, -, x, hx, hclosed, -⟩ :=
       ((finiteType_specField_tfae (S.fromSpecResidueField s)).out 1 4).mp hs
@@ -255,7 +255,8 @@ theorem Scheme.finiteTypePoints_eq_iUnion_affineOpens (S : Scheme.{u}) :
     exact hx.trans ((Scheme.SpecToEquivOfField_apply_fst _ _ _).trans
       (Scheme.fromSpecResidueField_apply _ _))
   · obtain ⟨U, x, hxc, rfl⟩ := Set.mem_iUnion.mp hs
-    exact finiteTypePoint_of_closed_in_affineOpen U.2 x.2 (mem_closedPoints_iff.mp hxc)
+    exact finiteTypePoint_of_closed_in_affineOpen U.property x.property
+      (mem_closedPoints_iff.mp hxc)
 
 /-- The finite type points of a scheme are exactly the points that are closed in some open
 subscheme. -/
@@ -265,9 +266,9 @@ theorem Scheme.finiteTypePoints_eq_iUnion_opens (S : Scheme.{u}) :
   · rw [S.finiteTypePoints_eq_iUnion_affineOpens]
     intro s hs
     obtain ⟨U, hsU⟩ := Set.mem_iUnion.mp hs
-    exact Set.mem_iUnion.mpr ⟨U.1, hsU⟩
+    exact Set.mem_iUnion.mpr ⟨U.val, hsU⟩
   · obtain ⟨U, x, hxc, rfl⟩ := Set.mem_iUnion.mp hs
-    exact finiteTypePoint_of_closed_in_open x.2 (mem_closedPoints_iff.mp hxc)
+    exact finiteTypePoint_of_closed_in_open x.property (mem_closedPoints_iff.mp hxc)
 
 /-- The set of finite type points of a scheme `S` is the union, over the open subschemes `U` of
 `S`, of the sets of closed points of `U`; the same union taken over the affine open subschemes
@@ -275,7 +276,7 @@ of `S` has the same value. -/
 @[stacks 02J2]
 theorem Scheme.finiteTypePoints_eq_iUnion_closedPoints (S : Scheme.{u}) :
     S.finiteTypePoints = (⋃ U : S.Opens, Subtype.val '' closedPoints ↑U) ∧
-      S.finiteTypePoints = ⋃ U : S.affineOpens, Subtype.val '' closedPoints ↑U.1 :=
+      S.finiteTypePoints = ⋃ U : S.affineOpens, Subtype.val '' closedPoints ↑U.val :=
   ⟨S.finiteTypePoints_eq_iUnion_opens, S.finiteTypePoints_eq_iUnion_affineOpens⟩
 
 end AlgebraicGeometry

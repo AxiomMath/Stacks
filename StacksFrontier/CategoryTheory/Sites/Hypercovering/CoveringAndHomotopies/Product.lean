@@ -5,6 +5,7 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.CoveringAndHomotopies.FibreProduct
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Products of hypercoverings

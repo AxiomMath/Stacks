@@ -365,10 +365,10 @@ theorem jacobianPointsAddEquiv_comp_jacobianPullback (hdim : topologicalKrullDim
     (x : 𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X) :
     (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm
         (jacobianPointsAddEquiv B hX hk f σ hσ hdim
-          (Additive.ofMul (x ≫ jacobianPullback B hX hk f Ψ hΨ σ hσ))).1 =
+          (Additive.ofMul (x ≫ jacobianPullback B hX hk f Ψ hΨ σ hσ))).val =
       Stacks.Picard.schemePullbackClass Ψ
         ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm
-          (jacobianPointsAddEquiv B hX hk f σ hσ hdim (Additive.ofMul x)).1) := by
+          (jacobianPointsAddEquiv B hX hk f σ hσ hdim (Additive.ofMul x)).val) := by
   set T₀ := fieldObj B hk k hk
   set eT := picardAddEquivOfSubsingleton B hX hk f σ hσ (isIso_c_of_isCurve B hX hk f σ hσ) T₀
   set E := jacobianPointsAddEquiv B hX hk f σ hσ hdim
@@ -378,7 +378,7 @@ theorem jacobianPointsAddEquiv_comp_jacobianPullback (hdim : topologicalKrullDim
   set mK := Stacks.GluePicard.picardModelAddEquiv (baseChange B hX hk f T₀).toRingedSpace
   set fst₀ := pullback.fst (B.inclusion.map f) (B.inclusion.map T₀.hom)
   have hE2 : ∀ c, (E2 c : schemePicard _) = mK (Stacks.Picard.schemePullbackClass fst₀
-      (mX.symm c.1)) := fun c => rfl
+      (mX.symm c.val)) := fun c => rfl
   have hE1 : ∀ y : 𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X,
       (E1 (Additive.ofMul y) : schemePicard _) =
         mK (eT.symm (jacobianHomAddEquiv B hX hk f σ hσ T₀

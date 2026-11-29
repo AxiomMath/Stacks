@@ -443,25 +443,25 @@ public theorem pointwiseGroupoid (F : FinitePartUniversalOpen G)
         F.source.hom.app T a = x ∧ F.target.hom.app T a = y}
       id := fun x => ⟨F.unitMap.hom.app T x, F.unitMap_source_app T x,
         F.unitMap_target_app T x⟩
-      comp := fun {_ _ _} f g => ⟨F.compAt T g.1 f.1 (g.2.1.trans f.2.2.symm),
-        (F.compAt_source T g.1 f.1 _).trans f.2.1,
-        (F.compAt_target T g.1 f.1 _).trans g.2.2⟩
+      comp := fun {_ _ _} f g => ⟨F.compAt T g.val f.val (g.property.1.trans f.property.2.symm),
+        (F.compAt_source T g.val f.val _).trans f.property.1,
+        (F.compAt_target T g.val f.val _).trans g.property.2⟩
       id_comp := fun {x _} f => Subtype.ext
-        (F.compAt_unit_right T f.1 x f.2.1 _)
+        (F.compAt_unit_right T f.val x f.property.1 _)
       comp_id := fun {_ y} f => Subtype.ext
-        (F.compAt_unit_left T f.1 y f.2.2 _)
+        (F.compAt_unit_left T f.val y f.property.2 _)
       assoc := fun {_ _ _ _} f g k => Subtype.ext
-        (F.compAt_assoc T k.1 g.1 f.1 _ _ _ _).symm }
+        (F.compAt_assoc T k.val g.val f.val _ _ _ _).symm }
   let _grp : Groupoid.{u} (F.objects.obj.obj T) :=
-    { inv := fun {_ _} f => ⟨F.inverseMap.hom.app T f.1,
-        (F.inverseMap_source_app T f.1).trans f.2.2,
-        (F.inverseMap_target_app T f.1).trans f.2.1⟩
+    { inv := fun {_ _} f => ⟨F.inverseMap.hom.app T f.val,
+        (F.inverseMap_source_app T f.val).trans f.property.2,
+        (F.inverseMap_target_app T f.val).trans f.property.1⟩
       inv_comp := fun {_ y} f => Subtype.ext
-        ((F.compAt_inverse_left T f.1 _).trans
-          (congrArg (fun z => F.unitMap.hom.app T z) f.2.2))
+        ((F.compAt_inverse_left T f.val _).trans
+          (congrArg (fun z => F.unitMap.hom.app T z) f.property.2))
       comp_inv := fun {x _} f => Subtype.ext
-        ((F.compAt_inverse_right T f.1 _).trans
-          (congrArg (fun z => F.unitMap.hom.app T z) f.2.1)) }
+        ((F.compAt_inverse_right T f.val _).trans
+          (congrArg (fun z => F.unitMap.hom.app T z) f.property.1)) }
   exact ⟨{ groupoid := _grp
            arrowEquiv := fun _ _ => Equiv.refl _
            comp_eq := fun _ _ => rfl }⟩

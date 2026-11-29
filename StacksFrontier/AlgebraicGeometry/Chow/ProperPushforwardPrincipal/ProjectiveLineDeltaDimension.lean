@@ -341,7 +341,7 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_relativeProjectiveLin
       ofSection X ⟨U, hU⟩ ↑g = (f : rationalFunctions X) →
         IsDominant (graphLineProjection c U ↑g)) :
     properPushforward C c (𝟙 C.S) c (by simp) 0
-      (principalDivisorCycle C c hdim ((rationalFunctionsEquivFunctionField X).1 ↑f)) = 0 :=
+      (principalDivisorCycle C c hdim ((rationalFunctionsEquivFunctionField X).val ↑f)) = 0 :=
   properPushforward_principalDivisorCycle_eq_zero_of_relativeProjectiveLine' k C hS hδ c hdim
     (schemeDeltaDimension_relativeProjectiveLine_eq_one k C hS hδ) hP f hdom
 

@@ -323,7 +323,7 @@ theorem nonempty_iso_of_areSiblings_of_isReduced_of_isAmple
   rcases i with _ | j
   · exact Or.inl fun G hG => exists_epi_subsingleton_hom_of_cohPiece_none f L hL G hG
   · refine Or.inr fun {G G'} hG hG' p hp => ?_
-    have hx := (isolatedPointsEnum X j).2
+    have hx := (isolatedPointsEnum X j).property
     have : Epi p.hom := (ObjectProperty.ι _).map_epi p
     obtain ⟨s, hs⟩ := exists_section_of_supp_subset_singleton hx hG hG' p.hom
     exact IsSplitEpi.mk' ⟨ObjectProperty.homMk s, ObjectProperty.hom_ext _ hs⟩

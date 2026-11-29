@@ -114,8 +114,6 @@ attribute [local instance] pointTopology
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_GenericallyFiniteQuasiSeparated :
@@ -335,8 +333,8 @@ public theorem exists_quasiCompact_openSubspace_covering_finite
     intro x hx; exact Set.mem_iUnion.mpr ⟨x, Set.mem_iUnion.mpr ⟨hx, (hN x).2.2⟩⟩
   let e := openSubspacesOrderIso B S hS X hX
   let Z := e.symm ⟨W, hWopen⟩
-  let U : Subfunctor X := Z.1
-  have hU : IsOpenSubspace B S hS U := Z.2
+  let U : Subfunctor X := Z.val
+  have hU : IsOpenSubspace B S hS U := Z.property
   have hUrange : Set.range (pointsMap B S hS U.toFunctor U.ι) = W := by
     have hinv : e ⟨U, hU⟩ = ⟨W, hWopen⟩ := e.apply_symm_apply ⟨W, hWopen⟩
     calc

@@ -34,6 +34,9 @@ derived Hom with ordinary Hom at the K-injective complex `E[k] ⊗_A K ≅ K[k]`
 * [Stacks Project, Tag 09SU](https://stacks.math.columbia.edu/tag/09SU)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits DifferentialGradedModule CochainComplex.HomComplex

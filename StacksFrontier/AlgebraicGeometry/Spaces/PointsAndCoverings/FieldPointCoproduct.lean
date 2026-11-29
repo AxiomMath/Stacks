@@ -118,7 +118,7 @@ theorem BigFppfOver.exists_factor_of_isColimit_cofan_of_connectedSpace [Small.{u
   have hcompl : ((BigFppfOver.toScheme C S hS).map g ⁻¹'
       Set.range ((BigFppfOver.toScheme C S hS).map (j i₀)))ᶜ =
       ⋃ i : {i : I // i ≠ i₀}, (BigFppfOver.toScheme C S hS).map g ⁻¹'
-        Set.range ((BigFppfOver.toScheme C S hS).map (j i.1)) := by
+        Set.range ((BigFppfOver.toScheme C S hS).map (j i.val)) := by
     ext x
     simp only [Set.mem_compl_iff, Set.mem_preimage, Set.mem_iUnion, Subtype.exists]
     constructor
@@ -131,7 +131,7 @@ theorem BigFppfOver.exists_factor_of_isColimit_cofan_of_connectedSpace [Small.{u
       Set.range ((BigFppfOver.toScheme C S hS).map (j i₀))) := by
     refine ⟨?_, hpre i₀⟩
     rw [← isOpen_compl_iff, hcompl]
-    exact isOpen_iUnion fun i => hpre i.1
+    exact isOpen_iUnion fun i => hpre i.val
   refine ⟨i₀, BigFppfOver.exists_factor_of_range_le (j i₀) (hoi i₀) g ?_⟩
   rintro _ ⟨x, rfl⟩
   exact (hclopen.eq_univ ⟨x₀, hi₀⟩).ge (Set.mem_univ x)

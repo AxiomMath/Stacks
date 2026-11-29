@@ -508,12 +508,12 @@ noncomputable def twoOpenModuleGluePresheaf {X : Scheme.{u}}
     infer_instance
   apply Subtype.ext
   funext i
-  change ((D.sectionsMapHom f.unop.le).hom (r • s)).1 i =
-    ((O.obj.map f).hom r • (D.sectionsMapHom f.unop.le).hom s).1 i
+  change ((D.sectionsMapHom f.unop.le).hom (r • s)).val i =
+    ((O.obj.map f).hom r • (D.sectionsMapHom f.unop.le).hom s).val i
   change twoOpenRestriction O (inf_le_inf_right (twoOpenCover U V i) f.unop.le)
-      (twoOpenScalarRestriction O U V i W.unop r * s.1 i) =
+      (twoOpenScalarRestriction O U V i W.unop r * s.val i) =
     twoOpenScalarRestriction O U V i Z.unop ((O.obj.map f).hom r) *
-      twoOpenRestriction O (inf_le_inf_right (twoOpenCover U V i) f.unop.le) (s.1 i)
+      twoOpenRestriction O (inf_le_inf_right (twoOpenCover U V i) f.unop.le) (s.val i)
   rw [map_mul]
   congr 1
   change twoOpenRestriction O (inf_le_inf_right (twoOpenCover U V i) f.unop.le)
@@ -544,13 +544,13 @@ private noncomputable def twoOpenModuleSectionsLinearEquiv {X : Scheme.{u}}
            map_add' := ?_
            map_smul' := ?_ }
   · intro s t
-    change twoOpenRestriction O (le_inf le_rfl hW) (s.1 i + t.1 i) = _
+    change twoOpenRestriction O (le_inf le_rfl hW) (s.val i + t.val i) = _
     exact map_add _ _ _
   · intro r s
     change twoOpenModuleSectionsSubmodule O U V a hcomm W at s
     change twoOpenRestriction O (le_inf le_rfl hW)
-        (twoOpenScalarRestriction O U V i W r * s.1 i) =
-      r * twoOpenRestriction O (le_inf le_rfl hW) (s.1 i)
+        (twoOpenScalarRestriction O U V i W r * s.val i) =
+      r * twoOpenRestriction O (le_inf le_rfl hW) (s.val i)
     rw [map_mul]
     congr 1
     change twoOpenRestriction O (le_inf le_rfl hW)
@@ -811,17 +811,18 @@ private noncomputable def twoOpenStalkProjectionCocone (X : Scheme.{u}) (U V : X
     pt := AddCommGrpCat.of (X.presheaf.stalk x)
     ι := {
       app W := AddCommGrpCat.ofHom {
-        toFun s := X.presheaf.germ (W.unop.1 ⊓ twoOpenCover U V i) x ⟨W.unop.2, hx⟩ (s.1 i)
+        toFun s := X.presheaf.germ (W.unop.val ⊓ twoOpenCover U V i) x ⟨W.unop.property,
+            hx⟩ (s.val i)
         map_zero' := by
-          change X.presheaf.germ (W.unop.1 ⊓ twoOpenCover U V i) x _ 0 = 0
+          change X.presheaf.germ (W.unop.val ⊓ twoOpenCover U V i) x _ 0 = 0
           exact map_zero _
         map_add' _ _ := map_add _ _ _ }
       naturality W Z f := by
         apply AddCommGrpCat.hom_ext
         ext s
-        change X.presheaf.germ (Z.unop.1 ⊓ twoOpenCover U V i) x _
+        change X.presheaf.germ (Z.unop.val ⊓ twoOpenCover U V i) x _
             (X.presheaf.map
-              (homOfLE (inf_le_inf_right (twoOpenCover U V i) f.unop.le)).op (s.1 i)) = _
+              (homOfLE (inf_le_inf_right (twoOpenCover U V i) f.unop.le)).op (s.val i)) = _
         exact X.presheaf.germ_res_apply _ _ _ _ } }
 
 private noncomputable def twoOpenStalkProjection (X : Scheme.{u}) (U V : X.Opens)
@@ -841,7 +842,7 @@ private lemma twoOpenStalkProjection_germ (X : Scheme.{u}) (U V : X.Opens)
     twoOpenStalkProjection X U V a i x hx
         (TopCat.Presheaf.germ (twoOpenModuleGlueSheaf X.ringCatSheaf U V a
           (structureSheaf_mul_comm X)).val.presheaf W x hxW s) =
-      X.presheaf.germ (W ⊓ twoOpenCover U V i) x ⟨hxW, hx⟩ (s.1 i) :=
+      X.presheaf.germ (W ⊓ twoOpenCover U V i) x ⟨hxW, hx⟩ (s.val i) :=
   congrArg (fun q :
       (twoOpenModuleGlueSheaf X.ringCatSheaf U V a
         (structureSheaf_mul_comm X)).val.presheaf.obj (op W) ⟶
@@ -872,7 +873,7 @@ private noncomputable def twoOpenStalkProjectionLinearMap (X : Scheme.{u}) (U V 
   change X.presheaf.germ (Z ⊓ twoOpenCover U V i) x _
       (X.presheaf.map (homOfLE (show Z ⊓ twoOpenCover U V i ≤ Z from inf_le_left)).op
         (X.presheaf.map (homOfLE hZW).op r) *
-          (show Γ(X, Z ⊓ twoOpenCover U V i) from s.1 i)) = _
+          (show Γ(X, Z ⊓ twoOpenCover U V i) from s.val i)) = _
   rw [twoOpenStalkProjection_germ X U V a i x hx Z hxZ s]
   rw [map_mul]
   rw [← X.presheaf.germ_res_apply
@@ -1335,9 +1336,9 @@ theorem exists_isInvertible_generatingSections_nonvanishingOpen_eq
     by_contra h
     exact htop (top_le_iff.mp fun x _ => by_contra fun hxU => h ⟨⟨x, hxU⟩⟩)
   obtain ⟨V, f, g, hcover, hfg, hg⟩ := exists_inverse_sections X U hU
-    (fun i : ι => i.1) (fun i => i.2)
+    (fun i : ι => i.val) (fun i => i.property)
     (fun x hx => ⟨⟨x, hx⟩, rfl⟩)
-    (fun i => hnoetherian i.1 i.2) (fun i => hdim i.1 i.2)
+    (fun i => hnoetherian i.val i.property) (fun i => hdim i.val i.property)
   exact exists_invertible_of_inverse_sections X U V hcover f g hfg hg
 
 end AlgebraicGeometry

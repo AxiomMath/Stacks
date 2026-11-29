@@ -57,7 +57,7 @@ theorem eq_of_specializes_of_ringKrullDim_stalk_eq (X : Scheme.{u}) [IsLocallyNo
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (X.presheaf.stalk y)) :
     x = y := by
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
-  have hyV : y ∈ V := hxy.mem_open V.2 hxV
+  have hyV : y ∈ V := hxy.mem_open V.is_open' hxV
   let xV : V := ⟨x, hxV⟩
   let yV : V := ⟨y, hyV⟩
   let _ : IsNoetherianRing Γ(X, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩

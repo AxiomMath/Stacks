@@ -281,7 +281,7 @@ theorem surjective_involutionQuotient_product (hchar : (2 : k) ≠ 0)
       (involutionRelation k) := isEtaleEquivalenceRelation k
   have : MorphismProperty.IsStableUnderComposition
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
-    ⟨fun f g hf hg => ⟨hg.1.comp hf.1⟩⟩
+    ⟨fun f g hf hg => ⟨hg.surj.comp hf.surj⟩⟩
   exact presheaf_prod_map_involutionProjection k B hS _
     (surjective_toQuotientSheaf B (Spec (.of k)) hS (affineLineChart k B hS)
       (involutionRelation k) hdesc)
@@ -670,12 +670,12 @@ theorem exists_algebraicSpaces_setTheoreticallyInvariant_not_invariant (hchar : 
     formalDisk_hasEtaleLocalProperty_isReduced k B hS hD, hqs, hQ.isSheaf, ?_⟩
   · rintro p x y ⟨r, hx, hy⟩
     rw [← hx, ← hy, congrArg Over.Hom.left ht, congrArg Over.Hom.left hs]
-    change (r.1 ≫ yoneda.map (siteDiskNegation k B hS hD)) ≫
+    change (r.val ≫ yoneda.map (siteDiskNegation k B hS hD)) ≫
         diskToInvolutionQuotient k B hS hD =
-      (r.1 ≫ 𝟙 _) ≫ diskToInvolutionQuotient k B hS hD
-    rw [Category.assoc, hna, Category.comp_id, ← Yoneda.fullyFaithful.map_preimage r.1]
+      (r.val ≫ 𝟙 _) ≫ diskToInvolutionQuotient k B hS hD
+    rw [Category.assoc, hna, Category.comp_id, ← Yoneda.fullyFaithful.map_preimage r.val]
     exact (diskMaps_agree_on_fieldPoints k B hS hD p.val.carrier p.val.contained
-      p.val.toBase (Yoneda.fullyFaithful.preimage r.1)).symm
+      p.val.toBase (Yoneda.fullyFaithful.preimage r.val)).symm
   · intro hinv
     change j.target.left ≫ φ.left = j.source.left ≫ φ.left at hinv
     rw [congrArg Over.Hom.left ht, congrArg Over.Hom.left hs, Over.id_left,

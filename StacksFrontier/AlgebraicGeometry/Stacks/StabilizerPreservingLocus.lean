@@ -308,12 +308,12 @@ the base change of `f` along `f(x)` agree, and that algebraic space is unramifie
 theorem exists_isOpen_liftsAutomorphism_iff
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hur : IsRelativelyUnramified B S hS f.hom) {V : BigFppfOver B S hS}
-    (z : BigFppfOver B V.left.1 V.left.2 ⥤ (inertiaPullbackSquare B S hS f).pt.val.val.obj)
+    (z : BigFppfOver B V.left.obj V.left.property ⥤ (inertiaPullbackSquare B S hS f).pt.val.val.obj)
     (hz : z ⋙ (inertiaPullbackSquare B S hS f).pt.val.val.p = Over.map V.hom) :
     ∃ W : Set ((BigFppfOver.toScheme B S hS).obj V), IsOpen W ∧
-      ∀ (a : BigFppfOver B V.left.1 V.left.2) (t : a ⟶ Over.mk (𝟙 V.left)),
+      ∀ (a : BigFppfOver B V.left.obj V.left.property) (t : a ⟶ Over.mk (𝟙 V.left)),
         LiftsAutomorphism B S hS f (z.obj a) ↔
-          Set.range ((BigFppfOver.toScheme B V.left.1 V.left.2).map t) ⊆ W := by
+          Set.range ((BigFppfOver.toScheme B V.left.obj V.left.property).map t) ⊆ W := by
   have hF : CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p = 𝒳.val.val.p :=
     CatFiberedInGroupoids.homFunctor_comp_p f.hom
   have hbase : ∀ a, (z.obj a).base = (Over.map V.hom).obj a := fun a => Functor.congr_obj hz a
@@ -348,32 +348,34 @@ with values in `V` is the subspace of **Stacks 03BZ** cut out by the open set of
 theorem isOpenSubspace_fullSubcategoryBaseChangeSubfunctor_liftsAutomorphism
     (hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hur : IsRelativelyUnramified B S hS f.hom) (V : BigFppfOver B S hS)
-    (z : BigFppfOver B V.left.1 V.left.2 ⥤ (inertiaPullbackSquare B S hS f).pt.val.val.obj)
+    (z : BigFppfOver B V.left.obj V.left.property ⥤ (inertiaPullbackSquare B S hS f).pt.val.val.obj)
     (hz : z ⋙ (inertiaPullbackSquare B S hS f).pt.val.val.p = Over.map V.hom) :
-    Space.IsOpenSubspace B V.left.1 V.left.2
+    Space.IsOpenSubspace B V.left.obj V.left.property
       (fullSubcategoryBaseChangeSubfunctor (inertiaPullbackSquare B S hS f).pt
         (fun m h => liftsAutomorphism_of_hom B S hS f m h) z) := by
   obtain ⟨W, hW, hWe⟩ := exists_isOpen_liftsAutomorphism_iff B S hS f hrep hur z hz
-  let W' : Set (Space.points B V.left.1 V.left.2
-      (yoneda.obj (Over.mk (𝟙 V.left)) : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)) :=
-    Space.pointsToScheme B V.left.1 V.left.2 (Over.mk (𝟙 V.left)) ⁻¹' W
-  have hW' : @IsOpen _ (Space.pointTopology B V.left.1 V.left.2 _) W' := by
-    let := Space.pointTopology B V.left.1 V.left.2
-      (yoneda.obj (Over.mk (𝟙 V.left)) : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
-    exact (Space.schemePointsHomeomorph B V.left.1 V.left.2 (Over.mk (𝟙 V.left))).continuous
+  let W' : Set (Space.points B V.left.obj V.left.property
+      (yoneda.obj (Over.mk (𝟙 V.left)) : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)) :=
+    Space.pointsToScheme B V.left.obj V.left.property (Over.mk (𝟙 V.left)) ⁻¹' W
+  have hW' : @IsOpen _ (Space.pointTopology B V.left.obj V.left.property _) W' := by
+    let := Space.pointTopology B V.left.obj V.left.property
+      (yoneda.obj (Over.mk (𝟙 V.left)) : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
+    exact (Space.schemePointsHomeomorph B V.left.obj V.left.property
+        (Over.mk (𝟙 V.left))).continuous
       |>.isOpen_preimage _ hW
   have heq : fullSubcategoryBaseChangeSubfunctor (inertiaPullbackSquare B S hS f).pt
         (fun m h => liftsAutomorphism_of_hom B S hS f m h) z =
-      Space.openSubspaceOfPoints B V.left.1 V.left.2
-        (yoneda.obj (Over.mk (𝟙 V.left)) : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u) W' := by
+      Space.openSubspaceOfPoints B V.left.obj V.left.property
+        (yoneda.obj (Over.mk (𝟙 V.left)) : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type
+            u) W' := by
     refine Subfunctor.ext (funext fun T => Set.ext fun x => ?_)
     rw [Space.mem_openSubspaceOfPoints_iff, yonedaEquiv_symm_eq_yoneda_map,
       Space.range_pointsMap_yoneda_subset_iff,
-      Set.image_preimage_eq _ (Space.surjective_pointsToScheme B V.left.1 V.left.2 _)]
+      Set.image_preimage_eq _ (Space.surjective_pointsToScheme B V.left.obj V.left.property _)]
     exact hWe T.unop x
   rw [heq]
-  exact Space.isOpenSubspace_openSubspaceOfPoints B V.left.1 V.left.2
-    (isAlgebraicSpace_yoneda B V.left.1 V.left.2 (Over.mk (𝟙 V.left))) _ hW'
+  exact Space.isOpenSubspace_openSubspaceOfPoints B V.left.obj V.left.property
+    (isAlgebraicSpace_yoneda B V.left.obj V.left.property (Over.mk (𝟙 V.left))) _ hW'
 
 /-- **The open substack of `𝒳 ×_𝒴 ℐ_𝒴` on which the automorphism lifts.** For `f` representable
 by algebraic spaces and unramified, the objects of `𝒳 ×_𝒴 ℐ_𝒴` whose automorphism lifts form an
@@ -392,7 +394,7 @@ theorem injective_automorphismGroupMap
     (hfa : (CatFiberedInGroupoids.homFunctor f.hom).Faithful) (b : 𝒳.val.val.obj) :
     Function.Injective (automorphismGroupMap B S hS f b) := fun _ _ h =>
   Subtype.ext (Aut.ext (Iso.ext ((CatFiberedInGroupoids.homFunctor f.hom).map_injective
-    (congrArg (fun z => z.1.asIso.hom) h))))
+    (congrArg (fun z => z.val.asIso.hom) h))))
 
 /-- An automorphism lying over an identity is a vertical automorphism. -/
 private theorem mem_verticalAut_of_isHomLift_id {𝒞 𝒜 : Type*} [Category 𝒞] [Category 𝒜]

@@ -158,7 +158,7 @@ public theorem exists_pow_mul_eq_algebraMap (I : Ideal R) (a : R) [IsLocalizatio
       algebraMap R (affineBlowupAlgebra I a S) a ^ k * z =
         algebraMap R (affineBlowupAlgebra I a S) u := by
   obtain ⟨k, u, hu, he⟩ :=
-    exists_pow_mul_eq_algebraMap_of_mem_affineBlowupAlgebra (S := S) I a ha z.2
+    exists_pow_mul_eq_algebraMap_of_mem_affineBlowupAlgebra (S := S) I a ha z.property
   exact ⟨k, u, hu, Subtype.ext (by simpa using he)⟩
 
 /-- The coordinate ring of the exceptional divisor on the affine blowup chart `R[I/a]`: the
@@ -214,7 +214,7 @@ public theorem adjoin_range_chartFraction_eq (hx : ∀ i, x i ∈ maximalIdeal A
       = affineBlowupAlgebra (maximalIdeal A) (x 0) S := by
   refine le_antisymm (Algebra.adjoin_le ?_) (Algebra.adjoin_le ?_)
   · rintro _ ⟨i, rfl⟩
-    exact (chartFraction S hx i).2
+    exact (chartFraction S hx i).property
   · rintro z ⟨y, hy, rfl⟩
     have hcf : ∀ i, algebraMap A S (x 0) * (chartFraction S hx i : S) = algebraMap A S (x i) :=
       fun i => congrArg Subtype.val (algebraMap_mul_chartFraction S hx i)
@@ -307,7 +307,7 @@ public theorem mem_pow_succ_of_fraction_mem_span_singleton (hx : ∀ i, x i ∈ 
     simpa using
       congrArg (fun w : affineBlowupAlgebra (maximalIdeal A) (x 0) S => (w : S)) hA
   obtain ⟨c, hc⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (x 0)) S).mp hS
-  obtain ⟨N, hN⟩ := c.2
+  obtain ⟨N, hN⟩ := c.property
   rw [← hN] at hc
   have h1 : x 0 ^ (N + k) * v = x 0 ^ (N + n + 1) * u :=
     calc x 0 ^ (N + k) * v = x 0 ^ N * (x 0 ^ k * v) := by rw [pow_add, mul_assoc]

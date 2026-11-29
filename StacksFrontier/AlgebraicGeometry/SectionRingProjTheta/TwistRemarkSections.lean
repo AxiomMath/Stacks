@@ -187,11 +187,11 @@ theorem sheafTensor_hom_ext_of_isBasis {A B G : X.Modules} {ι : Type*} (V : ι 
           X.toRingedSpace A B (op (V i)) (a ⊗ₜ b))) : φ = ψ := by
   refine Stacks.SheafOfModules.OnSpace.tensor_hom_ext X.toRingedSpace fun U a b => ?_
   obtain ⟨U⟩ := U
-  have hcover : U ≤ iSup (fun p : {i : ι // V i ≤ U} => V p.1) := fun x hx => by
+  have hcover : U ≤ iSup (fun p : {i : ι // V i ≤ U} => V p.val) := fun x hx => by
     obtain ⟨W, ⟨i, rfl⟩, hxW, hWU⟩ := Opens.isBasis_iff_nbhd.mp hV hx
     exact Opens.mem_iSup.2 ⟨⟨i, hWU⟩, hxW⟩
   refine TopCat.Sheaf.eq_of_locally_eq' ⟨_, G.isSheaf⟩
-    (fun p : {i : ι // V i ≤ U} => V p.1) U (fun p => homOfLE p.2) hcover _ _ fun p => ?_
+    (fun p : {i : ι // V i ≤ U} => V p.val) U (fun p => homOfLE p.property) hcover _ _ fun p => ?_
   obtain ⟨i, hle⟩ := p
   have hres := Stacks.Tag01VSPullbackTensor.toTensorSheafSection_presheaf_map A B (homOfLE hle)
     a b

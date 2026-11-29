@@ -248,7 +248,7 @@ theorem isQuasiCompactMorphism_affineLineStackMap :
 theorem isSurjective_affineLineStackMap :
     IsSurjective B (Spec (.of R)) hS (affineLineStackMap.{u, w} R B hS) :=
   isSurjective_schemeStackMap.{u, w} B (Spec (.of R)) hS (affineLineProj R B hS)
-    (show Surjective (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R)) from inferInstance).1
+    (show Surjective (𝔸(ULift.{u} (Fin 1); Spec (.of R)) ↘ Spec (.of R)) from inferInstance).surj
 
 /-- **The scheme theoretic image of `𝔸¹_R ⟶ Spec R` is all of `Spec R`**, for `R` reduced. The
 whole of `Spec R` is a closed substack, the essential image of the identity, and a closed substack

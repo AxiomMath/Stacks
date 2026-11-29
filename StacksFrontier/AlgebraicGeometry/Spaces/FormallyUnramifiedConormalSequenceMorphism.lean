@@ -47,15 +47,13 @@ Moreover `σ^*ι^*(h')^*Ω_{X/Y}` is `h^*Ω_{X/Y}` by the comparison of Stacks 0
 * [Stacks Project, Tag 060F](https://stacks.math.columbia.edu/tag/060F)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-
-/- The global instances `Abelian (SheafOfModules.{max u v r w} O)` of the cohomology of modules
-leave a stuck universe constraint against the modules on the small étale sites here; the abelian
-structure used is the one at the pinned universes. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -93,12 +91,14 @@ noncomputable def pullbackDifferentialsIso :
       ((modulePullbackCompIso B S hS (universalThickeningInclusion B S hS t.isUniversal)
         t.toBase).app _).symm
 
-instance isIso_pullbackDifferentialsMap_sourceIsoSubSpace {W : AlgebraicSpaces B S hS}
+theorem isIso_pullbackDifferentialsMap_sourceIsoSubSpace {W : AlgebraicSpaces B S hS}
     (g : t.subSpace ⟶ W) :
     IsIso (pullbackDifferentialsMap B S hS t.sourceIsoSubSpace.hom g) :=
   have : IsIso t.sourceIsoSubSpace.hom.hom := inferInstanceAs (IsIso t.sourceIso.hom)
   isIso_pullbackDifferentialsMap_of_isEtale B S hS _
     (isEtale_of_isIso B S hS t.sourceIsoSubSpace.hom.hom) g
+
+attribute [local instance] isIso_pullbackDifferentialsMap_sourceIsoSubSpace
 
 /-- The comparison `σ^*Ω_{Z₀/Y} ≅ Ω_{Z/Y}`: the comparison map of Stacks 04CX along the
 isomorphism `σ`, which is invertible by Stacks 04CU. -/
@@ -194,6 +194,9 @@ theorem exists_conormalSequence_exact :
       ← Functor.map_comp, hd]
 
 end UniversalFirstOrderThickening
+
+attribute [local instance]
+  UniversalFirstOrderThickening.isIso_pullbackDifferentialsMap_sourceIsoSubSpace
 
 /-- **Stacks 060F.**  Let `h : Z ⟶ X` be a formally unramified morphism of algebraic spaces
 over `Y` (the base `B` of the source), and let `Z ⊂ Z'` be the universal first order

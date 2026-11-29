@@ -61,7 +61,7 @@ private lemma comp_comp_eq_of_summand {D : Type*} [Category D] {A B C E M : D}
     ι ≫ t ≫ pt = ι' ≫ 𝟙 E := by
   rw [reassoc_of% h₁, h₂, reassoc_of% h₃, Category.comp_id]
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -125,8 +125,6 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additiv
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
 
-set_option maxHeartbeats 1000000 in
--- `mapBifunctor` extensionality over total tensor complexes of sheaves of modules
 /-- **The tensorator of `f^*` applied termwise is the inverse of the comparison of total tensor
 complexes of Stacks 07A4**: both act on the summand of bidegree `(p, q)` by the comparison of
 Stacks 03EL, which is the tensorator of `f^*` (`pullbackToposMonoidal_δ`). -/

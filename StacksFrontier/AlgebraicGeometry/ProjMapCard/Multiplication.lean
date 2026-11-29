@@ -198,10 +198,7 @@ variable {A B : Type u} {σ : Type w} {τ : Type w'}
   [SetLike τ B] [AddSubgroupClass τ B]
   (𝒜 : ℕ → σ) (ℬ : ℕ → τ) [GradedRing 𝒜] [GradedRing ℬ]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
-  TopCat.Presheaf.IsSheaf
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-- The comparison map on the `n`-th twist, evaluated on a pullback-unit image: it is the
 adjoint form of the comparison followed by the identification of restriction with pullback.

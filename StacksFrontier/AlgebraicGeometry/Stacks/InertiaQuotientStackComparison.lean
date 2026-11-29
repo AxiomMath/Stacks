@@ -91,7 +91,7 @@ arrow that point carries. -/
 lemma stabilizerLoopIso_arrow (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : (BigFppfOver C S hS)ᵒᵖ)
     (x : (inertiaGroupoid G).toGroupoidInFunctors.Evaluation T) :
-    (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ (stabilizerLoopIso G T x).asIso.hom).1 =
+    (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _ (stabilizerLoopIso G T x).asIso.hom).val =
       (stabilizerArrow G).app T x :=
   congrArg Subtype.val (Equiv.apply_symm_apply _ _)
 
@@ -100,8 +100,8 @@ arrow of the groupoid underlying it. -/
 lemma evaluationArrowEquiv_transport {D : Type*} [Category D]
     (K : Deformation.GroupoidInFunctors D) (T : D)
     {x x' y y' : K.Evaluation T} (hx : x = x') (hy : y = y') (f : x' ⟶ y) :
-    (K.evaluationArrowEquiv T x y' (eqToHom hx ≫ f ≫ eqToHom hy)).1 =
-      (K.evaluationArrowEquiv T x' y f).1 := by
+    (K.evaluationArrowEquiv T x y' (eqToHom hx ≫ f ≫ eqToHom hy)).val =
+      (K.evaluationArrowEquiv T x' y f).val := by
   subst x' y'
   simp
 
@@ -110,8 +110,8 @@ underlying it. -/
 lemma evaluationArrowEquiv_comp_eqToHom {D : Type*} [Category D]
     (K : Deformation.GroupoidInFunctors D) (T : D)
     {x y z : K.Evaluation T} (f : x ⟶ y) (h : y = z) :
-    (K.evaluationArrowEquiv T x z (f ≫ eqToHom h)).1 =
-      (K.evaluationArrowEquiv T x y f).1 := by
+    (K.evaluationArrowEquiv T x z (f ≫ eqToHom h)).val =
+      (K.evaluationArrowEquiv T x y f).val := by
   subst z
   simp
 
@@ -120,14 +120,14 @@ the arrow underlying it. -/
 lemma evaluationArrowEquiv_inv {D : Type*} [Category D]
     (K : Deformation.GroupoidInFunctors D) (T : D)
     {x y : K.Evaluation T} (f : x ⟶ y) :
-    (K.evaluationArrowEquiv T y x (Groupoid.inv f)).1 =
-      Deformation.inverseArrow K T (K.evaluationArrowEquiv T x y f).1 := by
+    (K.evaluationArrowEquiv T y x (Groupoid.inv f)).val =
+      Deformation.inverseArrow K T (K.evaluationArrowEquiv T x y f).val := by
   let a := K.evaluationArrowEquiv T x y f
   have hf : f = (K.evaluationArrowEquiv T x y).symm a := (Equiv.symm_apply_apply _ _).symm
   rw [hf]
-  generalize ha : a.1 = r
-  have hs : K.source.app T r = x := ha ▸ a.2.1
-  have ht : K.target.app T r = y := ha ▸ a.2.2
+  generalize ha : a.val = r
+  have hs : K.source.app T r = x := ha ▸ a.property.1
+  have ht : K.target.app T r = y := ha ▸ a.property.2
   have he : a = ⟨r, hs, ht⟩ := Subtype.ext ha
   rw [he]
   cases hs
@@ -146,32 +146,32 @@ lemma stabilizerLoopIso_naturality (G : GroupoidInAlgebraicSpaces C S hS B)
   let K := G.toGroupoidInFunctors
   let L := (inertiaGroupoid G).toGroupoidInFunctors
   let a := L.evaluationArrowEquiv T x y f
-  let r : K.arrows.obj T := (inertiaOriginalArrow G).app T a.1
-  let g : K.arrows.obj T := (inertiaLoopArrow G).app T a.1
+  let r : K.arrows.obj T := (inertiaOriginalArrow G).app T a.val
+  let g : K.arrows.obj T := (inertiaLoopArrow G).app T a.val
   let ρ := ((inertiaForgetful G).toGroupoidHom.evaluation T).map f
   let α := (stabilizerLoopIso G T x).asIso.hom
   let β := (stabilizerLoopIso G T y).asIso.hom
-  have hρ : (K.evaluationArrowEquiv T _ _ ρ).1 = r :=
+  have hρ : (K.evaluationArrowEquiv T _ _ ρ).val = r :=
     Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow
       (inertiaForgetful G).toGroupoidHom T f
-  have hloop : (inertiaLoopArrow G).app T a.1 =
-      (stabilizerArrow G).app T ((inertiaSourceMap G).hom.app T a.1) := rfl
-  have hα : (K.evaluationArrowEquiv T _ _ α).1 = g :=
+  have hloop : (inertiaLoopArrow G).app T a.val =
+      (stabilizerArrow G).app T ((inertiaSourceMap G).hom.app T a.val) := rfl
+  have hα : (K.evaluationArrowEquiv T _ _ α).val = g :=
     (stabilizerLoopIso_arrow G T x).trans
-      (hloop.trans (congrArg ((stabilizerArrow G).app T) a.2.1)).symm
-  have hβ : (K.evaluationArrowEquiv T _ _ β).1 =
-      (stabilizerArrow G).app T ((inertiaTargetMap G).hom.app T a.1) :=
+      (hloop.trans (congrArg ((stabilizerArrow G).app T) a.property.1)).symm
+  have hβ : (K.evaluationArrowEquiv T _ _ β).val =
+      (stabilizerArrow G).app T ((inertiaTargetMap G).hom.app T a.val) :=
     (stabilizerLoopIso_arrow G T y).trans
-      (congrArg ((stabilizerArrow G).app T) a.2.2).symm
-  obtain ⟨w₁, w₂, hw⟩ := inertiaTargetMap_conjugate_formula G T a.1
-  have hi : (K.evaluationArrowEquiv T _ _ (Groupoid.inv ρ)).1 =
+      (congrArg ((stabilizerArrow G).app T) a.property.2).symm
+  obtain ⟨w₁, w₂, hw⟩ := inertiaTargetMap_conjugate_formula G T a.val
+  have hi : (K.evaluationArrowEquiv T _ _ (Groupoid.inv ρ)).val =
       Deformation.inverseArrow K T r :=
     (evaluationArrowEquiv_inv K T ρ).trans (congrArg (Deformation.inverseArrow K T) hρ)
-  have hinner : (K.evaluationArrowEquiv T _ _ (Groupoid.inv ρ ≫ α)).1 =
+  have hinner : (K.evaluationArrowEquiv T _ _ (Groupoid.inv ρ ≫ α)).val =
       K.compose T g (Deformation.inverseArrow K T r) w₁ :=
     (K.evaluationArrowEquiv_comp T _ _).trans
       (Deformation.GroupoidInFunctors.compose_congr K T _ _ hα hi)
-  have houter : (K.evaluationArrowEquiv T _ _ ((Groupoid.inv ρ ≫ α) ≫ ρ)).1 =
+  have houter : (K.evaluationArrowEquiv T _ _ ((Groupoid.inv ρ ≫ α) ≫ ρ)).val =
       K.compose T r (K.compose T g (Deformation.inverseArrow K T r) w₁) w₂ :=
     (K.evaluationArrowEquiv_comp T _ _).trans
       (Deformation.GroupoidInFunctors.compose_congr K T _ _ hρ hinner)
@@ -226,7 +226,7 @@ noncomputable def presentationArrow (G : GroupoidInAlgebraicSpaces C S hS B)
     {x y : (pointwisePresentation G).obj} (f : x ⟶ y) : G.toGroupoidInFunctors.arrows.obj
       (Opposite.op x.base) :=
   (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op x.base) x.fiber
-    (G.toGroupoidInFunctors.objects.map f.base.op y.fiber) f.fiber).1
+    (G.toGroupoidInFunctors.objects.map f.base.op y.fiber) f.fiber).val
 
 /-- The arrow underlying the loop of a point of the pointwise presentation of the inertia
 groupoid is the arrow of `R` that point carries as a point of the stabilizer. -/
@@ -236,7 +236,7 @@ lemma presentationLoop_spec (G : GroupoidInAlgebraicSpaces C S hS B)
     let y := (underlyingPoint G x).fiber
     let α := (presentationLoop G x).asIso.hom.fiber ≫
       eqToHom (by rw [presentationLoop_base]; exact K.objects.map_id_apply _ y)
-    (K.evaluationArrowEquiv (Opposite.op x.base) y y α).1 =
+    (K.evaluationArrowEquiv (Opposite.op x.base) y y α).val =
       (stabilizerArrow G).app (Opposite.op x.base) x.fiber := by
   dsimp only
   simp only [presentationLoop_hom, Pseudofunctor.CoGrothendieck.ι_map_fiber,
@@ -260,9 +260,9 @@ lemma quotientPointwiseMap_obj {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H) (x : (pointwisePresentation G).obj) :
     (quotientPointwiseMap f).toFunctor.obj x =
       ⟨x.base, f.toGroupoidHom.mapObjects.app (Opposite.op x.base) x.fiber⟩ := by
-  change (⟨x.base, ((quotientPointwiseMapData f).1.app
+  change (⟨x.base, ((quotientPointwiseMapData f).val.app
     ⟨Opposite.op x.base⟩).toFunctor.obj x.fiber⟩ : (pointwisePresentation H).obj) = _
-  rw [(quotientPointwiseMapData f).2.1 x.base]
+  rw [(quotientPointwiseMapData f).property.1 x.base]
   rfl
 
 /-- On the pointwise presentations, the 1-morphism induced by the forgetful morphism of the
@@ -302,9 +302,9 @@ lemma quotientPointwiseMap_obj_fiber {G H : GroupoidInAlgebraicSpaces C S hS B}
     (f : GroupoidInAlgebraicSpaces.Hom G H) (x : (pointwisePresentation G).obj) :
     ((quotientPointwiseMap f).toFunctor.obj x).fiber =
       f.toGroupoidHom.mapObjects.app (Opposite.op x.base) x.fiber := by
-  change ((quotientPointwiseMapData f).1.app
+  change ((quotientPointwiseMapData f).val.app
     ⟨Opposite.op x.base⟩).toFunctor.obj x.fiber = _
-  rw [(quotientPointwiseMapData f).2.1 x.base]
+  rw [(quotientPointwiseMapData f).property.1 x.base]
   rfl
 
 /-- The fibre component of the image of a morphism under the 1-morphism of Stacks 046Q on the
@@ -328,10 +328,10 @@ lemma quotientPointwiseMap_map_fiber {G H : GroupoidInAlgebraicSpaces C S hS B}
             (quotientPointwiseMap_obj_fiber a y).symm) := by
   dsimp only
   simp only [quotientPointwiseMap, Pseudofunctor.CoGrothendieck.map_map_fiber]
-  obtain ⟨h, hh⟩ := (quotientPointwiseMapData a).2.2 f.base.op.toLoc
+  obtain ⟨h, hh⟩ := (quotientPointwiseMapData a).property.2 f.base.op.toLoc
   rw [hh]
   simp only [eqToIso.hom, Cat.eqToHom_app]
-  rw [Functor.congr_hom ((quotientPointwiseMapData a).2.1 x.base) f.fiber]
+  rw [Functor.congr_hom ((quotientPointwiseMapData a).property.1 x.base) f.fiber]
   simp only [Category.assoc, eqToHom_trans]
   rfl
 
@@ -368,8 +368,8 @@ lemma presentationArrow_comp (G : GroupoidInAlgebraicSpaces C S hS B)
       (by
         rw [NatTrans.naturality_apply]
         exact (congrArg (G.toGroupoidInFunctors.objects.map f.base.op)
-          (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ g.fiber).2.1).trans
-          (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ f.fiber).2.2.symm) := by
+          (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ g.fiber).property.1).trans
+          (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ f.fiber).property.2.symm) := by
   unfold presentationArrow
   rw [PresheafOfCategories.comp_fiber, ← Category.assoc]
   refine Eq.trans (evaluationArrowEquiv_comp_eqToHom _ _ _ _) ?_
@@ -404,12 +404,12 @@ lemma presentationLoop_naturality (G : GroupoidInAlgebraicSpaces C S hS B)
   let K := G.toGroupoidInFunctors
   let T := Opposite.op x.base
   let ρ := ((inertiaForgetful G).toGroupoidHom.evaluation T).map f.fiber
-  have hρ : (K.evaluationArrowEquiv T _ _ ρ).1 =
+  have hρ : (K.evaluationArrowEquiv T _ _ ρ).val =
       presentationArrow G ((underlyingPointFunctor G).map f) := by
     rw [Deformation.GroupoidInFunctors.Hom.evaluation_map_arrow,
       underlyingPointFunctor_map_arrow]
     rfl
-  have hn := congrArg (fun a => (K.evaluationArrowEquiv T _ _ a).1)
+  have hn := congrArg (fun a => (K.evaluationArrowEquiv T _ _ a).val)
     (stabilizerLoopIso_naturality G T f.fiber)
   simp only [K.evaluationArrowEquiv_comp] at hn
   apply presentationHom_ext G
@@ -485,25 +485,25 @@ lemma presentationInertiaFunctor_faithful (G : GroupoidInAlgebraicSpaces C S hS 
       · have ha := congrArg (presentationArrow G) he
         rwa [underlyingPointFunctor_map_arrow, underlyingPointFunctor_map_arrow] at ha
       · exact ((inertiaGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv
-          _ _ _ f.fiber).2.1.trans
+          _ _ _ f.fiber).property.1.trans
             ((inertiaGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv
-              _ _ _ g.fiber).2.1.symm
+              _ _ _ g.fiber).property.1.symm
 
 /-- An arrow of the groupoid of generalized points that intertwines two loops of the stabilizer
 conjugates the first into the second. -/
 lemma conjugateLoopMap_eq_of_comm (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : (BigFppfOver C S hS)ᵒᵖ)
     {x y : (inertiaGroupoid G).toGroupoidInFunctors.Evaluation T}
-    (f : (stabilizerToElements G T x).1 ⟶ (stabilizerToElements G T y).1)
+    (f : (stabilizerToElements G T x).obj ⟶ (stabilizerToElements G T y).obj)
     (hf : f ≫ (stabilizerLoopIso G T y).asIso.hom = (stabilizerLoopIso G T x).asIso.hom ≫ f) :
-    G.toGroupoidInFunctors.conjugateLoopMap T f (stabilizerToElements G T x).2 =
-      (stabilizerToElements G T y).2 := by
+    G.toGroupoidInFunctors.conjugateLoopMap T f (stabilizerToElements G T x).val =
+      (stabilizerToElements G T y).val := by
   apply Subtype.ext
   have he : Groupoid.inv f ≫ (stabilizerLoopIso G T x).asIso.hom ≫ f =
       (stabilizerLoopIso G T y).asIso.hom :=
     (congrArg (fun k => Groupoid.inv f ≫ k) hf.symm).trans (by simp)
   change (G.toGroupoidInFunctors.evaluationArrowEquiv T _ _
-    (Groupoid.inv f ≫ (stabilizerLoopIso G T x).asIso.hom ≫ f)).1 = _
+    (Groupoid.inv f ≫ (stabilizerLoopIso G T x).asIso.hom ≫ f)).val = _
   rw [he]
   exact stabilizerLoopIso_arrow G T y
 
@@ -564,7 +564,7 @@ lemma presentationInertiaFunctor_full (G : GroupoidInAlgebraicSpaces C S hS B) :
       change (inertiaOriginalArrow G).app T
         (((inertiaGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv T _ _
           (((inertiaGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv
-            T _ _).symm a)).1) = _
+            T _ _).symm a)).val) = _
       rw [Equiv.apply_symm_apply]
       change (inertiaOriginalArrow G).app T (inertiaHomArrow G T φ) = _
       exact (inertiaHomArrow_original G T φ).trans
@@ -584,7 +584,7 @@ lemma presentationInertiaFunctor_surjective (G : GroupoidInAlgebraicSpaces C S h
   have hz :=
     (stabilizerElementsEquiv G T).apply_symm_apply (Functor.Elements.mk (obj := A.obj.fiber) a)
   have hz₁ : (stabilizerToObjects G).hom.app T z = A.obj.fiber := congrArg Functor.Elements.obj hz
-  have hz₂ : (stabilizerArrow G).app T z = a.1 := congrArg (fun e => e.2.1) hz
+  have hz₂ : (stabilizerArrow G).app T z = a.val := congrArg (fun e => e.val.val) hz
   let x : (pointwisePresentation (inertiaGroupoid G)).obj := ⟨A.obj.base, z⟩
   have ho : underlyingPoint G x = A.obj := by
     change (⟨A.obj.base, (stabilizerToObjects G).hom.app T z⟩ :
@@ -661,7 +661,7 @@ theorem localPreimage_mem_essImage
   let x' : p.Fiber V := ⟨x, hpx⟩
   have hc : q.IsCartesian f φ := by have := hφ; infer_instance
   exact ⟨x', ⟨Functor.fiberIsoOfCartesian f φ
-    (Functor.IsPreFibered.pullbackMap (show q.Fiber (q.obj y) from ⟨y, rfl⟩).2 f)
+    (Functor.IsPreFibered.pullbackMap (show q.Fiber (q.obj y) from ⟨y, rfl⟩).property f)
     hc (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)⟩⟩
 
 end Stackification
@@ -686,17 +686,17 @@ theorem quotientStack_localPresentation (G : GroupoidInAlgebraicSpaces C S hS B)
   obtain ⟨R, hR, hloc⟩ := essImage_toQuotientStack G _ x
   refine ⟨R, hR, fun V f hf => ?_⟩
   obtain ⟨y, ⟨e⟩⟩ := hloc hf
-  let φ : (toQuotientStack G).obj y.1 ⟶ x' :=
-    e.hom.1 ≫ (Functor.IsPreFibered.pullbackMap x.2 f)
-  refine ⟨y.1, φ, ?_⟩
+  let φ : (toQuotientStack G).obj y.val ⟶ x' :=
+    e.hom.val ≫ (Functor.IsPreFibered.pullbackMap x.property f)
+  refine ⟨y.val, φ, ?_⟩
   have hφ : p.IsHomLift f φ := by
     dsimp [φ]
-    have he : p.IsHomLift (𝟙 V) e.hom.1 := e.hom.2
-    have hpull : p.IsHomLift f (Functor.IsPreFibered.pullbackMap x.2 f) :=
-      (Functor.IsPreFibered.pullbackMap.IsCartesian x.2 f).toIsHomLift
+    have he : p.IsHomLift (𝟙 V) e.hom.val := e.hom.property
+    have hpull : p.IsHomLift f (Functor.IsPreFibered.pullbackMap x.property f) :=
+      (Functor.IsPreFibered.pullbackMap.IsCartesian x.property f).toIsHomLift
     have h₀ : p.IsHomLift ((𝟙 V) ≫ f)
-        (e.hom.1 ≫ Functor.IsPreFibered.pullbackMap x.2 f) :=
-      IsHomLift.comp p (𝟙 V) f e.hom.1 (Functor.IsPreFibered.pullbackMap x.2 f)
+        (e.hom.val ≫ Functor.IsPreFibered.pullbackMap x.property f) :=
+      IsHomLift.comp p (𝟙 V) f e.hom.val (Functor.IsPreFibered.pullbackMap x.property f)
     simpa only [Category.id_comp] using h₀
   exact (isFiberedInGroupoids_quotientStack G).isStronglyCartesian_homLift f φ
 
@@ -1121,7 +1121,7 @@ noncomputable def inverseForwardQuotientIsoData
 noncomputable def inverseForwardQuotientIso (G : GroupoidInAlgebraicSpaces C S hS B) :
     ((inverseInertiaExtension G).functor ⋙ (inertiaExtension G).functor) ≅
       𝟭 (RelativeInertia (quotientStack G).p) :=
-  (inverseForwardQuotientIsoData G).1
+  (inverseForwardQuotientIsoData G).val
 
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inverseForwardQuotientIso_vertical (G : GroupoidInAlgebraicSpaces C S hS B)
@@ -1129,7 +1129,7 @@ theorem inverseForwardQuotientIso_vertical (G : GroupoidInAlgebraicSpaces C S hS
     (RelativeInertia.toBase (quotientStack G).p).IsHomLift
       (𝟙 ((RelativeInertia.toBase (quotientStack G).p).obj A))
       ((inverseForwardQuotientIso G).hom.app A) :=
-  (inverseForwardQuotientIsoData G).2 A
+  (inverseForwardQuotientIsoData G).property A
 
 
 /-- The inertia of the pointwise presentation, read on its universe lift. -/
@@ -1384,7 +1384,7 @@ noncomputable def inertiaComparisonForgetfulIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     ((inertiaComparison G).toFunctor ⋙ RelativeInertia.π (quotientStack G).p) ≅
       (quotientStackMap (inertiaForgetful G)).toFunctor :=
-  (inertiaForgetfulQuotientIsoData G).1
+  (inertiaForgetfulQuotientIsoData G).val
 
 /-- Every component of that isomorphism lies over an identity of the site, so it is a 2-morphism
 over the big fppf site. -/
@@ -1393,7 +1393,7 @@ theorem inertiaComparisonForgetfulIso_vertical
     (quotientStack G).p.IsHomLift
       (𝟙 ((quotientStack (inertiaGroupoid G)).p.obj A))
       ((inertiaComparisonForgetfulIso G).hom.app A) :=
-  (inertiaForgetfulQuotientIsoData G).2 A
+  (inertiaForgetfulQuotientIsoData G).property A
 
 /-- The underlying functor of the comparison `[G/R'] ⟶ ℐ_{[U/R]}` is an equivalence of categories:
 the quotient stack of the inertia groupoid `(G, R', s', t', c')` is the inertia stack of `[U/R]`.
@@ -1402,7 +1402,7 @@ the quotient stack of the inertia groupoid `(G, R', s', t', c')` is the inertia 
 theorem isEquivalence_inertiaComparison (G : GroupoidInAlgebraicSpaces C S hS B) :
     (inertiaComparison G).toFunctor.IsEquivalence :=
   (CategoryTheory.Equivalence.mk (inertiaComparison G).toFunctor
-    (inverseInertiaExtension G).functor (forwardInverseQuotientIsoData G).1.symm
+    (inverseInertiaExtension G).functor (forwardInverseQuotientIsoData G).val.symm
     (inverseForwardQuotientIso G)).isEquivalence_functor
 
 /-- The equivalence `[G/R'] ≌ ℐ_{[U/R]}` of categories over the big fppf site: the comparison and
@@ -1415,8 +1415,8 @@ noncomputable def inertiaQuotientStackEquivalence
   functor := inertiaComparison G
   inverse := ⟨(inverseInertiaExtension G).functor,
     (inverseInertiaExtension G).isFibredOneMorphism.comp_eq⟩
-  unitIso := BasedNatIso.mkNatIso (forwardInverseQuotientIsoData G).1
-    (forwardInverseQuotientIsoData G).2
+  unitIso := BasedNatIso.mkNatIso (forwardInverseQuotientIsoData G).val
+    (forwardInverseQuotientIsoData G).property
   counitIso := BasedNatIso.mkNatIso (inverseForwardQuotientIso G)
     (inverseForwardQuotientIso_vertical G)
 

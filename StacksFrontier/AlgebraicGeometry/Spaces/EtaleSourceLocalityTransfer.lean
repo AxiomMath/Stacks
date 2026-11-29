@@ -104,7 +104,7 @@ Each member is the base change of `gi i` along `f` in the cartesian square of St
 `Zᵢ` over its image amalgamate to a point of the fibre product. -/
 theorem isEtaleCovering_pullback_snd {I : Type v} {X X' : AlgebraicSpaces B S hS}
     (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X) (f : X' ⟶ X)
-    (hcover : IsEtaleCovering B S hS (fun i => (Zi i).1) (fun i => (gi i).hom)) :
+    (hcover : IsEtaleCovering B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom)) :
     IsEtaleCovering B S hS (fun i => pullback (gi i).hom f.hom)
       (fun i => pullback.snd (gi i).hom f.hom) := by
   have hsq (i : I) : IsPullback
@@ -118,7 +118,7 @@ theorem isEtaleCovering_pullback_snd {I : Type v} {X X' : AlgebraicSpaces B S hS
     fun i => isEtale_of_isPullback B S hS _ _ (gi i) f (hsq i) (hcover.etale i), ?_⟩
   refine Set.eq_univ_of_forall fun x' => ?_
   obtain ⟨i, z, hz⟩ := Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hcover.jointly_surjective
-    (pointsMap B S hS X'.1 f.hom x'))
+    (pointsMap B S hS X'.obj f.hom x'))
   obtain ⟨w, -, hwq⟩ := exists_point_of_isPullback B S hS (hsq i) z x' hz
   exact Set.mem_iUnion.mpr ⟨i, Set.mem_range.mpr ⟨w, hwq⟩⟩
 

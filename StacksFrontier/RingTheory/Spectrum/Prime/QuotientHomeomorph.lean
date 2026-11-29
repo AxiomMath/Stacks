@@ -46,7 +46,7 @@ theorem coe_primeSpectrumQuotientHomeomorphZeroLocus_apply (p : PrimeSpectrum (R
 theorem primeSpectrumQuotientHomeomorphZeroLocus_symm_apply
     (p : PrimeSpectrum.zeroLocus (R := R) I) :
     (I.primeSpectrumQuotientHomeomorphZeroLocus.symm p).asIdeal =
-      p.1.asIdeal.map (Quotient.mk I) := by
+      p.val.asIdeal.map (Quotient.mk I) := by
   obtain ⟨⟨p, _⟩, _⟩ := p
   rfl
 

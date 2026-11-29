@@ -23,14 +23,11 @@ global functions `A`, and let `x̄` be a geometric point of `yoneda.obj U`. The 
   étale local ring, it is the germ at the identity neighbourhood.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineAssociatedAdjunction_unit
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe u
 

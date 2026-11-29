@@ -49,8 +49,8 @@ instance Algebra.IsCentral.baseChange (L : Type*) [Field L] [Algebra k L] [Algeb
     clear h
     induction x using TensorProduct.inductionOn with
     | tmul x y =>
-      obtain ⟨r, hr⟩ := (Algebra.IsCentral.center_eq_bot k A).le y.2
-      use r • x.1
+      obtain ⟨r, hr⟩ := (Algebra.IsCentral.center_eq_bot k A).le y.property
+      use r • x.val
       simp only [AlgHom.toRingHom_eq_coe, toRingHom_ofId] at hr
       simp [-TensorProduct.tmul_smul, TensorProduct.smul_tmul, ← algebraMap_eq_smul_one, hr]
     | add x y h1 h2 => rw [map_add]; exact add_mem h1 h2

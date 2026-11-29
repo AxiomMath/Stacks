@@ -78,7 +78,7 @@ public theorem degreeZeroFraction_surjective {f : A} {d : ℕ} (hf : f ∈ 𝒜 
   · let _ : Subsingleton (LocalizedModule.Away f M) :=
       LocalizedModule.subsingleton ⟨1, by simpa using hf0⟩
     exact ⟨0, 0, zero_mem _, Subsingleton.elim _ _⟩
-  have hspan := z.2
+  have hspan := z.property
   change (z : LocalizedModule.Away f M) ∈ Submodule.span _ _ at hspan
   generalize (z : LocalizedModule.Away f M) = x at hspan ⊢
   induction hspan using Submodule.span_induction with
@@ -127,7 +127,7 @@ public theorem flat_degreeZeroLocalization {R : Type*} [CommRing R] (φ : R →+
     ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers f)).comp φ)
   let T : ∀ i j : ℕ, i ≤ j → G i →ₗ[R] G j := fun i j hij =>
     { toFun := fun x => ⟨f ^ (j - i) • (x : M), (hG j _).mpr
-        (pow_smul_mem_nsmul 𝒜 𝒨 hf (by omega) ((hG i _).mp x.2))⟩
+        (pow_smul_mem_nsmul 𝒜 𝒨 hf (by omega) ((hG i _).mp x.property))⟩
       map_add' := fun x y => Subtype.ext (smul_add _ _ _)
       map_smul' := fun r x => Subtype.ext (by
         change f ^ (j - i) • ((φ r : A) • (x : M)) = (φ r : A) • f ^ (j - i) • (x : M)
@@ -137,7 +137,7 @@ public theorem flat_degreeZeroLocalization {R : Type*} [CommRing R] (φ : R →+
     change f ^ (k - j) • f ^ (j - i) • (x : M) = f ^ (k - i) • (x : M)
     rw [smul_smul, ← pow_add, show k - j + (j - i) = k - i by omega]
   let g : ∀ i, G i →ₗ[R] P := fun i =>
-    { toFun := fun x => degreeZeroFraction 𝒜 𝒨 hf (N + i) (x : M) ((hG i _).mp x.2)
+    { toFun := fun x => degreeZeroFraction 𝒜 𝒨 hf (N + i) (x : M) ((hG i _).mp x.property)
       map_add' := by
         intro x y
         refine Subtype.ext ?_
@@ -186,7 +186,7 @@ public theorem flat_degreeZeroLocalization {R : Type*} [CommRing R] (φ : R →+
       ⟨f ^ (N + i), ⟨N + i, rfl⟩⟩ = 0 at he
     rw [← LocalizedModule.zero_mk 1, LocalizedModule.mk_eq] at he
     obtain ⟨a, ha⟩ := he
-    obtain ⟨k, hk⟩ := a.2
+    obtain ⟨k, hk⟩ := a.property
     change f ^ k = (a : A) at hk
     have ht : T i (i + k) (Nat.le_add_right i k) x = 0 := by
       refine Subtype.ext ?_

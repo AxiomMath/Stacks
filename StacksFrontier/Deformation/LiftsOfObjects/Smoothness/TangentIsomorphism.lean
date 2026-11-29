@@ -99,7 +99,7 @@ private theorem classOf_injective_elements
   rw [hqx, hqy] at hq
   obtain ⟨i⟩ := Quotient.exact hq
   change F.elementsMk A x = F.elementsMk A y
-  rw [eq_of_isHomLift_id i.hom.1 i.hom.2]
+  rw [eq_of_isHomLift_id i.hom.val i.hom.property]
 
 /-! ### Propagating bijectivity along a small extension -/
 
@@ -243,7 +243,6 @@ private theorem mapLiftClasses_injective_of_differential_bijective
     _ = t₂ +ᵥ a := by rw [hL.1 (htarget.1 hact)]
     _ = b := ht₂
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Injectivity of a component propagates up a small extension. -/
 private theorem injective_app_of_small_extension
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]

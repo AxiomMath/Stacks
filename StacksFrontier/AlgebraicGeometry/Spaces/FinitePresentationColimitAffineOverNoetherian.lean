@@ -91,6 +91,14 @@ conclusion's index is claimed, and the tag claims none.
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -115,28 +123,29 @@ direct-image half of Stacks 08AI for an arbitrary affine morphism, `hpull` is St
 Stacks 05VR for an arbitrary morphism, and `hepi` is step 3 of the source's proof for an
 arbitrary affine morphism.  None of them mentions `f`, `X`, `Y` or `M`. -/
 theorem exists_epi_isColimit_isFinitePresentation_of_isAffineHom
-    (hNoeth : ∀ Z : AlgebraicSpaces B S hS, IsNoetherian B S hS hZ Z.1 →
-      ∀ N : Modules.{u, u} B S hS Z.1 Z.2, N.IsQuasicoherentOnSite →
+    (hNoeth : ∀ Z : AlgebraicSpaces B S hS, IsNoetherian B S hS hZ Z.obj →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
-          ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.1 Z.2)
+          ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.obj Z.property)
             (φ : D ⟶ (Functor.const I).obj N),
             (∀ i, (D.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk N φ)))
     (hpush : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.1 Z.2, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
         ((modulePushforward B S hS g).obj N).IsQuasicoherentOnSite)
-    (hpull : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W) (N : Modules.{u, u} B S hS W.1 W.2),
+    (hpull : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W)
+        (N : Modules.{u, u} B S hS W.obj W.property),
       (N.IsQuasicoherentOnSite → ((modulePullback B S hS g).obj N).IsQuasicoherentOnSite) ∧
         (N.IsFinitePresentation → ((modulePullback B S hS g).obj N).IsFinitePresentation))
     (hepi : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.1 Z.2, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
         Epi ((modulePullbackAdjunction B S hS g).counit.app N))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (hY : IsNoetherian B S hS hZ Y.1)
-    (M : Modules.{u, u} B S hS X.1 X.2) (hM : M.IsQuasicoherentOnSite) :
+    (hY : IsNoetherian B S hS hZ Y.obj)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) :
     ∃ (I : Type u) (inst : SmallCategory I),
       let _ := inst
-      ∃ (_ : IsFiltered I) (H : I ⥤ Modules.{u, u} B S hS X.1 X.2) (c : Cocone H)
+      ∃ (_ : IsFiltered I) (H : I ⥤ Modules.{u, u} B S hS X.obj X.property) (c : Cocone H)
         (e : c.pt ⟶ M),
         (∀ i, (H.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit c) ∧ Epi e ∧
           c.pt.IsQuasicoherentOnSite := by
@@ -167,31 +176,32 @@ The proof: the quotient presentation of an arbitrary quasi-coherent module
 such colimits; Stacks 07U7 on `X` and the formal passage from that cokernel to the filtered
 colimit of the cokernels of the representing maps conclude. -/
 theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
-    (hNoeth : ∀ Z : AlgebraicSpaces B S hS, IsNoetherian B S hS hZ Z.1 →
-      ∀ N : Modules.{u, u} B S hS Z.1 Z.2, N.IsQuasicoherentOnSite →
+    (hNoeth : ∀ Z : AlgebraicSpaces B S hS, IsNoetherian B S hS hZ Z.obj →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
         ∃ (I : Type u) (inst : SmallCategory I),
           let _ := inst
-          ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.1 Z.2)
+          ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS Z.obj Z.property)
             (φ : D ⟶ (Functor.const I).obj N),
             (∀ i, (D.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk N φ)))
     (hpush : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.1 Z.2, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
         ((modulePushforward B S hS g).obj N).IsQuasicoherentOnSite)
-    (hpull : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W) (N : Modules.{u, u} B S hS W.1 W.2),
+    (hpull : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W)
+        (N : Modules.{u, u} B S hS W.obj W.property),
       (N.IsQuasicoherentOnSite → ((modulePullback B S hS g).obj N).IsQuasicoherentOnSite) ∧
         (N.IsFinitePresentation → ((modulePullback B S hS g).obj N).IsFinitePresentation))
     (hepi : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      ∀ N : Modules.{u, u} B S hS Z.1 Z.2, N.IsQuasicoherentOnSite →
+      ∀ N : Modules.{u, u} B S hS Z.obj Z.property, N.IsQuasicoherentOnSite →
         Epi ((modulePullbackAdjunction B S hS g).counit.app N))
     (hqcqs : ∀ (Z W : AlgebraicSpaces B S hS) (g : Z ⟶ W), IsAffineHom B S hS g.hom →
-      IsNoetherian B S hS hZ W.1 →
-        IsQuasiCompactSpace B S hS Z.1 ∧ IsAbsolutelyQuasiSeparated B S hS hZ Z.1)
+      IsNoetherian B S hS hZ W.obj →
+        IsQuasiCompactSpace B S hS Z.obj ∧ IsAbsolutelyQuasiSeparated B S hS hZ Z.obj)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (hY : IsNoetherian B S hS hZ Y.1)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsQuasicoherentOnSite) :
+    (hY : IsNoetherian B S hS hZ Y.obj)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
     ∃ (K : Type (u + 1)) (inst : Category.{u} K),
       let _ := inst
-      ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X.1 X.2)
+      ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X.obj X.property)
         (φ : D ⟶ (Functor.const K).obj F),
         (∀ k, (D.obj k).IsFinitePresentation) ∧ Nonempty (IsColimit (Cocone.mk F φ)) := by
   classical
@@ -204,8 +214,8 @@ theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
   have := hqcH
   have := hF
   have hkerqc : (kernel e).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_kernel_of_isCartesian B S hS X.1 X.2 e
-      (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.1 X.2)
+    isQuasicoherentOnSite_kernel_of_isCartesian B S hS X.obj X.property e
+      (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X.obj X.property)
   obtain ⟨J, instJ, hfilJ, G, cG, e', hGfp, ⟨hcolG⟩, hepie', -⟩ :=
     exists_epi_isColimit_isFinitePresentation_of_isAffineHom B S hS hZ hNoeth hpush hpull hepi
       f hf hY (kernel e) hkerqc
@@ -216,7 +226,7 @@ theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
   have hcompact : IsCompactDiagram I G := by
     intro j
     have := hGfp j
-    exact preservesColimitsOfShape_coyoneda_of_isFinitePresentation B S hS X.1 X.2 hZ
+    exact preservesColimitsOfShape_coyoneda_of_isFinitePresentation B S hS X.obj X.property hZ
       hqcX hqsX (G.obj j) I
   obtain ⟨K, instK, hfilK, D, c, hcpt, ⟨hc⟩, hk⟩ :=
     exists_isColimit_cokernel cH cG (e' ≫ kernel.ι e) hcolH hcolG hcompact
@@ -224,7 +234,7 @@ theorem isFilteredColimit_isFinitePresentation_of_isAffineHom
   have hcok := Abelian.epiIsCokernelOfKernel
     (KernelFork.ofι (kernel.ι e) (kernel.condition e)) (kernelIsKernel e)
   have hiso : c.pt ≅ F :=
-    eqToIso hcpt ≪≫ cokernelEpiComp e' (kernel.ι e) ≪≫
+    eqToIso hcpt ≪≫ cokernelEpiComp (kernel.ι e) e' ≪≫
       IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel (kernel.ι e)) hcok
   refine ⟨K, instK, hfilK, D, c.ι ≫ (Functor.const K).map hiso.hom, ?_,
     ⟨IsColimit.ofIsoColimit hc (Cocone.ext hiso fun k => rfl)⟩⟩

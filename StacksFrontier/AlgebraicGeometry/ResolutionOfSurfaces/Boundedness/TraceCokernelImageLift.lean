@@ -311,7 +311,7 @@ theorem isReductionToRationalSingularitiesPossible_of_exists_comp_baseTrace_eq
               ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj,
           s ≫ baseTrace f ωA = q ≫ (d • 𝟙 ωA)) :
     IsReductionToRationalSingularitiesPossible A := by
-  have : IsNoetherianRing A := ‹IsNagataRing A›.1
+  have : IsNoetherianRing A := ‹IsNagataRing A›.isNoetherianRing
   refine isReductionToRationalSingularitiesPossible_of_factorisation A hdim ωA hωA d hd ?_
   intro X _ f hf u hu q
   have : IsProper f := hf.isProper

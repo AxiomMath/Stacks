@@ -51,7 +51,7 @@ scheme. -/
 public lemma exists_open_extension_of_closedImmersion {A B : Scheme.{u}}
     (j : A ⟶ B) [IsClosedImmersion j] (V : A.Opens) :
     ∃ W : B.Opens, j ⁻¹ᵁ W = V := by
-  obtain ⟨W, hW, hpre⟩ := j.isClosedEmbedding.isInducing.isOpen_iff.mp V.2
+  obtain ⟨W, hW, hpre⟩ := j.isClosedEmbedding.isInducing.isOpen_iff.mp V.is_open'
   refine ⟨⟨W, hW⟩, ?_⟩
   ext x
   exact Set.ext_iff.mp hpre x

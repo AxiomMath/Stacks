@@ -318,7 +318,7 @@ differential of the Hom complex with the functor. -/
 def cocycleMap (x : Cocycle K L n) :
     Cocycle ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) n :=
-  Cocycle.mk (x.1.map F) (n + 1) rfl (by simp [δ_map])
+  Cocycle.mk (x.val.map F) (n + 1) rfl (by simp [δ_map])
 
 /-- **`cocycleMap` is the action of the functor on the morphism a cocycle corresponds to.**  The
 identification `CochainComplex.HomComplex.Cocycle.equivHomShift` of cocycles of degree `n` with

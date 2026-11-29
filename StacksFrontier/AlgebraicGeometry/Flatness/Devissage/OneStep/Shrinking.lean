@@ -175,8 +175,7 @@ lemma topologicalKrullDim_supp_resLE {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mod
     (restrictedSupportHomeo f F V U hUV (f.resLE V U hUV ⟨x, hx⟩))
   let e'' : {p : U.toScheme // f (U.ι p) = V.ι (f.resLE V U hUV ⟨x, hx⟩) ∧
       U.ι p ∈ SheafOfModules.supp F} ≃ₜ (U.ι ⁻¹' P) :=
-    Homeomorph.setCongr <| by
-      ext p
+    (Homeomorph.refl _).subtype fun p ↦ by
       change (f (U.ι p) = V.ι (f.resLE V U hUV ⟨x, hx⟩) ∧ U.ι p ∈ SheafOfModules.supp F) ↔
         (f (U.ι p) = f x ∧ U.ι p ∈ SheafOfModules.supp F)
       rw [hs]

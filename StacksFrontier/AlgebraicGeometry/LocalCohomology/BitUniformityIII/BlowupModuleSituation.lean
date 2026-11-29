@@ -349,7 +349,7 @@ variable {I} {n c : ℕ} {M : ANCModule I n c} (p : ANCPresentation I n c M)
 omit [IsNoetherianRing A]
 
 /-- The surjection `(A/Iⁿ)^{⊕r} ⟶ M` of a presentation, as a morphism of modules. -/
-abbrev presProj : finFreeModule (A ⧸ I ^ n) p.rank ⟶ M.1 :=
+abbrev presProj : finFreeModule (A ⧸ I ^ n) p.rank ⟶ M.val :=
   ModuleCat.ofHom p.proj
 
 /-- The inclusion `K ⟶ (A/Iⁿ)^{⊕r}` of a presentation, as a morphism of modules. -/
@@ -445,17 +445,17 @@ def blowupImageTwistHom {t t' : ℤ} (h : t' ≤ t) :
       (whiskerRight_comp_whiskerRight_eq_zero I _ _ (kernel.condition _) _) where
   τ₁ := blowupImage I p ◁ blowupTwistLE I h
   τ₂ := (thickeningPullback I n).obj (finFreeModule (A ⧸ I ^ n) p.rank) ◁ blowupTwistLE I h
-  τ₃ := (thickeningPullback I n).obj M.1 ◁ blowupTwistLE I h
+  τ₃ := (thickeningPullback I n).obj M.val ◁ blowupTwistLE I h
   comm₁₂ := whisker_exchange _ _
   comm₂₃ := whisker_exchange _ _
 
 /-- **The connecting map `Hⁱ(X, p^*M(t)) → Hⁱ⁺¹(X, 𝒢(t))` is natural in the twist.** -/
 theorem blowupHmodMap_whiskerLeft_δ_blowupImage (i : ℕ) {t t' : ℤ} (h : t' ≤ t)
-    (x : blowupHmod I i ((thickeningPullback I n).obj M.1 ⊗ blowupTwistInt I t)) :
+    (x : blowupHmod I i ((thickeningPullback I n).obj M.val ⊗ blowupTwistInt I t)) :
     blowupHmodMap I (i + 1) (blowupImage I p ◁ blowupTwistLE I h)
         ((blowupDeltaMod I).δ (shortExact_blowupImage_twist p t) i x) =
       (blowupDeltaMod I).δ (shortExact_blowupImage_twist p t') i
-        (blowupHmodMap I i ((thickeningPullback I n).obj M.1 ◁ blowupTwistLE I h) x) :=
+        (blowupHmodMap I i ((thickeningPullback I n).obj M.val ◁ blowupTwistLE I h) x) :=
   (ConcreteCategory.congr_hom ((blowupDeltaMod I).δ_naturality (shortExact_blowupImage_twist p t)
     (shortExact_blowupImage_twist p t') (blowupImageTwistHom p h) i) x).symm
 
@@ -483,7 +483,8 @@ omit [IsNoetherianRing A] in
 `p^*K ⟶ p^*((A/Iⁿ)^{⊕r}) ⟶ p^*K = a`, and `p^*K ⟶ p^*((A/Iⁿ)^{⊕r})` vanishes on `ℱ`. -/
 theorem globalSmulCenter_app_blowupSupported {a : A} (ha : a ∈ I ^ c) :
     (globalSmulCenter (blowupScheme I) (pullbackCoeff I a)).app (blowupSupported I p) = 0 := by
-  obtain ⟨r, hr⟩ := M.2.exists_comp_eq_smul_of_exact (presIncl p) (presProj p) p.incl_injective
+  obtain ⟨r, hr⟩ := M.property.exists_comp_eq_smul_of_exact (presIncl p) (presProj
+      p) p.incl_injective
     p.proj_surjective p.range_incl_eq_ker_proj (Ideal.mem_map_of_mem (Ideal.Quotient.mk _) ha)
   have hP : (thickeningPullback I n).map (presIncl p) ≫ (thickeningPullback I n).map r =
       (globalSmulCenter (blowupScheme I) (pullbackCoeff I a)).app _ := by
@@ -506,14 +507,14 @@ def blowupDottedSheaf (t : ℤ) :
       blowupTwistLE I (sub_le_self t (Int.natCast_nonneg c))) (by
       change kernel.ι (blowupKernelLift I p) ▷ blowupTwistInt I t ≫ _ = 0
       rw [← whisker_exchange, whiskerLeft_blowupTwistLE_eq_zero I _
-        (fun a ha => globalSmulCenter_app_blowupSupported p ha) _ (by lia), zero_comp])).1
+        (fun a ha => globalSmulCenter_app_blowupSupported p ha) _ (by lia), zero_comp])).val
 
 /-- The dotted arrow lifts twisting down on `p^*K`. -/
 theorem whiskerRight_blowupKernelLift_blowupDottedSheaf [IsNoetherianRing A] (t : ℤ) :
     blowupKernelLift I p ▷ blowupTwistInt I t ≫ blowupDottedSheaf p t =
       (thickeningPullback I n).obj p.kernel ◁
         blowupTwistLE I (sub_le_self t (Int.natCast_nonneg c)) :=
-  (CokernelCofork.IsColimit.desc' (shortExact_blowupSupported_twist p t).gIsCokernel _ _).2
+  (CokernelCofork.IsColimit.desc' (shortExact_blowupSupported_twist p t).gIsCokernel _ _).property
 
 /-- **The dotted arrow factors twisting down on `𝒢`**: `𝒢(t) ⟶ p^*K(t - c) ⟶ 𝒢(t - c)` is
 `𝒢(t) ⟶ 𝒢(t - c)`. -/
@@ -545,7 +546,7 @@ def blowupModuleSituation (n c : ℕ) {q₀ : ℕ} (h : IsBaseThreshold I q₀) 
   toSituation := blowupSituationAt I q₀ h
   exponent_le := hcn
   pres := affinePres I n c
-  H M i q := blowupHmod I i ((thickeningPullback I n).obj M.1 ⊗ blowupTwistInt I q)
+  H M i q := blowupHmod I i ((thickeningPullback I n).obj M.val ⊗ blowupTwistInt I q)
   Hfree M i q := blowupHmod I i ((thickeningPullback I n).obj
     (finFreeModule (A ⧸ I ^ n) (affinePres I n c M).rank) ⊗ blowupTwistInt I q)
   HG M i q := blowupHmod I i (blowupImage I (affinePres I n c M) ⊗ blowupTwistInt I q)
@@ -585,7 +586,8 @@ omit [IsNoetherianRing A] in
 the image of the basis vector. -/
 theorem finFreeIncl_comp_presProj {M : ANCModule I n c} (p : ANCPresentation I n c M)
     (j : Fin p.rank) :
-    finFreeIncl (A ⧸ I ^ n) p.rank j ≫ presProj p = quotPointMap I n M.1 (p.proj (Pi.single j 1)) :=
+    finFreeIncl (A ⧸ I ^
+        n) p.rank j ≫ presProj p = quotPointMap I n M.val (p.proj (Pi.single j 1)) :=
   ModuleCat.hom_ext (LinearMap.ext_ring (by
     change p.proj (Pi.single j 1) = (1 : A ⧸ I ^ n) • p.proj (Pi.single j 1)
     rw [one_smul]))
@@ -632,7 +634,8 @@ theorem blowupModuleSituation_kernelToImage_tr (n c : ℕ) {q₀ : ℕ} (h : IsB
         ((blowupModuleSituation I n c h hcn).kernelToImage M i q x) =
       (blowupModuleSituation I n c h hcn).kernelToImage M i q'
         ((blowupHmodMap I i ((thickeningPullback I n).obj
-          ((blowupModuleSituation I n c h hcn).pres M).kernelANC.1 ◁ blowupTwistLE I hq)).hom x) :=
+          ((blowupModuleSituation I n c h hcn).pres M).kernelANC.val ◁ blowupTwistLE I
+              hq)).hom x) :=
   blowupHmodMap_whiskerLeft_blowupKernelLift (affinePres I n c M) i hq x
 
 /-- **The dotted arrow factors `𝒢(q) ⟶ 𝒢(q - c)` on cohomology**: the field
@@ -651,16 +654,16 @@ theorem blowupModuleSituation_kernelToImage_dotted (n c : ℕ) {q₀ : ℕ} (h :
 theorem blowupModuleSituation_secM_freeSections (n c : ℕ) {q₀ : ℕ} (h : IsBaseThreshold I q₀)
     (hcn : c ≤ n) (M : ANCModule I n c) (q : ℕ)
     (v : Fin ((blowupModuleSituation I n c h hcn).pres M).rank → powQuot I q n) :
-    blowupSecM I n h M.1 q (((blowupModuleSituation I n c h hcn).pres M).freeTensor q v) =
+    blowupSecM I n h M.val q (((blowupModuleSituation I n c h hcn).pres M).freeTensor q v) =
       (blowupModuleSituation I n c h hcn).freeToPullback M 0 (q : ℤ)
         (((blowupModuleSituation I n c h hcn).freeIso M 0 q).symm fun j =>
           (blowupModuleSituation I n c h hcn).cdiv n q (v j)) := by
-  change blowupSecM I n h M.1 q _ = pullbackTwistMap I n 0 q (presProj (affinePres I n c M))
+  change blowupSecM I n h M.val q _ = pullbackTwistMap I n 0 q (presProj (affinePres I n c M))
     ((pullbackTwistFinFreeEquiv I n 0 q _).symm
       (fun j => (pullbackTwistUnitEquiv I n 0 q).symm (blowupCdiv I h n q (v j))))
   rw [pullbackTwistFinFreeEquiv_symm_apply, ANCPresentation.freeTensor_apply, map_sum, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  exact (blowupSecM_tmul I n h M.1 q (v j) _).trans
+  exact (blowupSecM_tmul I n h M.val q (v j) _).trans
     ((congrArg (fun f => pullbackTwistMap I n 0 q f
         ((pullbackTwistUnitEquiv I n 0 q).symm (blowupCdiv I h n q (v j))))
       (finFreeIncl_comp_presProj I (affinePres I n c M) j).symm).trans
@@ -673,7 +676,7 @@ def blowupTwistedModuleSituation (n c : ℕ) {q₀ : ℕ} (h : IsBaseThreshold I
     TwistedModuleSituation A I n c where
   toModuleSituation := blowupModuleSituation I n c h hcn
   Htr M i _ _ hq :=
-    (blowupHmodMap I i ((thickeningPullback I n).obj M.1 ◁ blowupTwistLE I hq)).hom
+    (blowupHmodMap I i ((thickeningPullback I n).obj M.val ◁ blowupTwistLE I hq)).hom
   HGtr M i _ _ hq :=
     (blowupHmodMap I i (blowupImage I (affinePres I n c M) ◁ blowupTwistLE I hq)).hom
   HGtr_trans _ i _ _ _ hq hq' hq'' x :=
@@ -684,7 +687,7 @@ def blowupTwistedModuleSituation (n c : ℕ) {q₀ : ℕ} (h : IsBaseThreshold I
   dotted M i q := (blowupHmodMap I i (blowupDottedSheaf (affinePres I n c M) q)).hom
   kernelToImage_dotted M i q hq x :=
     blowupModuleSituation_kernelToImage_dotted I n c h hcn M i q hq x
-  secM M q := blowupSecM I n h M.1 q
+  secM M q := blowupSecM I n h M.val q
   secM_freeSections M q v := blowupModuleSituation_secM_freeSections I n c h hcn M q v
 
 /-! ### The `DualSituation` -/
@@ -768,9 +771,9 @@ with the defining property of `q(S)`: the evaluation dictionary is `blowupDualEv
 def blowupDualSituation (m c : ℕ) (hcn : c ≤ m + 1) {q₀ : ℕ} (h : IsBaseThreshold I q₀) :
     DualSituation A I (m + 1) c where
   toTwistedModuleSituation := blowupTwistedModuleSituation I (m + 1) c h hcn
-  ev M _ hq := blowupDualEv I m h hq M.1
-  ev_Htr M _ _ hq hq' hle h' x := blowupDualEv_whiskerLeft I m h hq hq' hle h' M.1 x
-  ev_secM M _ hq x lam := blowupDualEv_blowupSecM I m h hq M.1 x lam
+  ev M _ hq := blowupDualEv I m h hq M.val
+  ev_Htr M _ _ hq hq' hle h' x := blowupDualEv_whiskerLeft I m h hq hq' hle h' M.val x
+  ev_secM M _ hq x lam := blowupDualEv_blowupSecM I m h hq M.val x lam
 
 /-- The Situation underlying `blowupModuleSituation` is `blowupSituationAt`. -/
 @[simp] theorem blowupModuleSituation_toSituation (n c : ℕ) {q₀ : ℕ} (h : IsBaseThreshold I q₀)
@@ -841,7 +844,8 @@ def blowupDualSituationQS (m c : ℕ) (hcn : c ≤ m + 1) : DualSituation A I (m
 /-- The evaluation dictionary of `blowupDualSituationQS` is `blowupDualEv`. -/
 theorem blowupDualSituationQS_ev (m c : ℕ) (hcn : c ≤ m + 1) (M : ANCModule I (m + 1) c) (q : ℕ)
     (hq : (blowupDualSituationQS I m c hcn).q₀ ≤ q) :
-    (blowupDualSituationQS I m c hcn).ev M q hq = blowupDualEv I m (isBaseThreshold_qS I) hq M.1 :=
+    (blowupDualSituationQS I m c hcn).ev M q hq = blowupDualEv I m (isBaseThreshold_qS
+        I) hq M.val :=
   rfl
 
 end Situation

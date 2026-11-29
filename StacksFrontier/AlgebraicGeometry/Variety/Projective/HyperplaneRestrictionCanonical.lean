@@ -226,8 +226,6 @@ theorem twistSectionMul_comp_hyperplaneUnit (F : (projectiveSpaceOver n S).Modul
           (hyperplaneι n S s)).unit_naturality (twistAssocIso n S F d).hom]
     _ = 0 := by rw [h0, zero_comp]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for cokernels of `𝒪`-modules on `ℙⁿ_S` and their pullbacks is deep
 /-- **The unit of `i^* ⊣ i_*` is an isomorphism at the cokernel of `ℱ(d) ⟶ ℱ(d + 1)`**, for an
 arbitrary `𝒪`-module `ℱ` on `ℙⁿ_S`. That cokernel is the cokernel of multiplication by `s` into
 `ℱ(d) ⊗ 𝒪(1)`, where the assertion is
@@ -237,9 +235,9 @@ theorem isIso_unit_app_cokernel_twistSectionMul (F : (projectiveSpaceOver n S).M
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (hyperplaneι n S s)).unit.app
       (cokernel (twistSectionMul n S F s d))) :=
   isIso_unit_app_of_iso_source _
-    ((cokernelCompIsIso (mulSectionOne n S
-        (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d)) s)
-      (twistAssocIso n S F d).hom).symm ≪≫
+    ((cokernelCompIsIso (twistAssocIso n S F d).hom (mulSectionOne n S
+        (Stacks.RelativeVeryAmple.tensorModules (projectiveSpaceOver n S) F (twistOver n S d))
+          s)).symm ≪≫
       cokernelIsoOfEq (twistSectionMul_eq_mulSectionOne_comp n S F s d).symm)
     (isIso_unit_app_of_iso_source _
       (cokernelIsoOfEq (mulSectionOne_eq_rightUnitor_inv_comp n S

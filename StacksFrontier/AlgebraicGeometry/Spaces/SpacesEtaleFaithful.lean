@@ -45,8 +45,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_spacesEtaleFaithful :
@@ -57,8 +55,6 @@ private instance (priority := high) hasPullback_presheaf_spacesEtaleFaithful
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance (priority := high) hasLimitsOfShape_discrete_presheaf_spacesEtaleFaithful
@@ -143,13 +139,13 @@ theorem faithful_functor_of_isSurjective (f : X ⟶ Y) (hf : IsSurjective B S hS
         (D.projection.app V').hom ≫ c.hom.left.hom =
           (D.functor.map c).hom.left.hom ≫ (D.projection.app V).hom :=
       fun c ↦ (congrArg (fun k ↦ k.hom) (D.projection.naturality c)).symm
-    have hw : ∀ c : V' ⟶ V, c.hom.left.hom ≫ V.1.hom.hom = V'.1.hom.hom :=
+    have hw : ∀ c : V' ⟶ V, c.hom.left.hom ≫ V.obj.hom.hom = V'.obj.hom.hom :=
       fun c ↦ congrArg (fun k ↦ k.hom) (Over.w c.hom)
     have hproj : IsSurjective B S hS (D.projection.app V').hom :=
       isSurjective_of_isPullback B S hS (D.isPullback V').flip hf
     exact ObjectProperty.hom_ext _ (Over.OverMorphism.ext (ObjectProperty.hom_ext _
-      (eq_of_isSurjective_of_isEtale B S hS Y.property V.1.left.property
-        V'.1.left.property (D.functor.obj V').1.left.property V.1.hom.hom V.property
+      (eq_of_isSurjective_of_isEtale B S hS Y.property V.obj.left.property
+        V'.obj.left.property (D.functor.obj V').obj.left.property V.obj.hom.hom V.property
         ((hw a).trans (hw b).symm) hproj (by rw [key a, key b, hab]))))
 
 /-- Let `f : X ⟶ Y` be an integral, universally injective and surjective morphism of algebraic

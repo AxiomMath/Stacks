@@ -102,7 +102,7 @@ lemma laurentTensorCoefficientsLarge_weightedConstant {A : Type u} {B : Type v}
 @[implicit_reducible]
 public noncomputable def moduleExtensionOfCarrier (A : Type u) [CommRing A]
     (M : Type w) [AddCommGroup M] [Module A M] :
-    ModuleValuedFunctor.{max u v w, v} A :=
+    PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A) :=
   moduleExtension A (ModuleCat.of A M)
 
 /-- The `n`-th symmetric power of `V`, as a submodule of the symmetric algebra. -/

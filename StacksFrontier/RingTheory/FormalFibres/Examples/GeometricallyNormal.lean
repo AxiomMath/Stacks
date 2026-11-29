@@ -75,8 +75,6 @@ section
 
 section
 
-set_option maxRecDepth 4096
-
 @[expose] public section
 
 open scoped TensorProduct
@@ -309,7 +307,6 @@ private theorem normal_of_separable_diagonal (k k' A : Type*)
     (S.map (Algebra.TensorProduct.includeRight (R := k') (A := A) (B := D))) U
   exact IsNormalRing.congr (Algebra.TensorProduct.rid k' A A).toRingEquiv hU
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An essentially finite-type base change of a regular ring homomorphism is regular. -/
 private theorem isRegularRingHom_baseChange_of_essFiniteType
     {R : Type u} {Λ : Type v} {R' : Type w}

@@ -245,7 +245,7 @@ theorem exceptionalIdeal_mul_strictTransformIdeal (t : Γ(Y, ⊤))
       have hcmem : c ∈ Ideal.span {c} * IdealSheafData.stalk K z :=
         h1 ▸ Ideal.mem_span_singleton_self c
       obtain ⟨k, hk, hck⟩ := Ideal.mem_span_singleton_mul.mp hcmem
-      have hk1 : k = 1 := hc.1 (hck.trans (mul_one c).symm)
+      have hk1 : k = 1 := hc.left (hck.trans (mul_one c).symm)
       exact hKne ((Ideal.eq_top_iff_one _).mpr (hk1 ▸ hk))
     · rw [(Stacks.Divisors.stalk_eq_top_iff_notMem_support C z).mpr hzC, Ideal.top_mul] at h1
       exact hKne h1.symm
@@ -271,7 +271,7 @@ theorem exceptionalIdeal_mul_strictTransformIdeal (t : Γ(Y, ⊤))
       hTU ▸ hmul ▸ Ideal.mul_mem_mul (Ideal.mem_span_singleton_self g) hk
     obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hgk
     rw [← hgh] at hr
-    have hkr : k = h * r := hg.1 (show g * k = g * (h * r) by rw [← hr]; ring)
+    have hkr : k = h * r := hg.left (show g * k = g * (h * r) by rw [← hr]; ring)
     exact Ideal.mem_span_singleton'.mpr ⟨r, by rw [hkr, mul_comm]⟩
   -- Otherwise `K` would vanish at the generic point of `E`.
   by_contra hKne

@@ -57,7 +57,7 @@ theorem bijective_val_app_of_injective_of_locallySurjective {M N : SheafOfModule
     Function.Bijective (φ.val.app (op T)) := by
   refine ⟨hinj (𝟙 T), fun t => ?_⟩
   have hPtype : Presheaf.IsSheaf J (M.val.presheaf ⋙ forget AddCommGrpCat.{v}) :=
-    ((sheafCompose J (forget AddCommGrpCat.{v})).obj ⟨M.val.presheaf, M.isSheaf⟩).2
+    ((sheafCompose J (forget AddCommGrpCat.{v})).obj ⟨M.val.presheaf, M.isSheaf⟩).property
   have hsh := hPtype.isSheafFor Sv hSv
   choose s hs using fun (V : C) (g : V ⟶ T) (hg : Sv g) => hsurj g hg t
   let x : Presieve.FamilyOfElements (M.val.presheaf ⋙ forget AddCommGrpCat.{v}) Sv.arrows :=

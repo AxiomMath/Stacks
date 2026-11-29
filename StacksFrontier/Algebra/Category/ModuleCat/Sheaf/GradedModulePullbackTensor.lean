@@ -235,7 +235,7 @@ theorem ofDifferentialGraded_dgPullbackObj (N : GradedModule.{u, u, u} B) :
 /-- The pure tensor `0 ⊗ y` of the graded relative tensor product is zero. -/
 theorem tmul_zero_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
-    (p : TensorIndex n) (X : Dᵒᵖ) (y : (L.piece p.1.2).val.obj X) :
+    (p : TensorIndex n) (X : Dᵒᵖ) (y : (L.piece p.val.2).val.obj X) :
     RelativeTensor.tmul P L n p X 0 y = 0 := by
   unfold RelativeTensor.tmul
   rw [PresheafOfModules.app_tmul_zero_left (RelativeTensor.tensorSumι P L p) X y, map_zero,
@@ -244,7 +244,7 @@ theorem tmul_zero_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
 /-- The pure tensor `x ⊗ 0` of the graded relative tensor product is zero. -/
 theorem tmul_zero_right {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
-    (p : TensorIndex n) (X : Dᵒᵖ) (x : (P.piece p.1.1).val.obj X) :
+    (p : TensorIndex n) (X : Dᵒᵖ) (x : (P.piece p.val.1).val.obj X) :
     RelativeTensor.tmul P L n p X x 0 = 0 := by
   unfold RelativeTensor.tmul
   rw [PresheafOfModules.app_tmul_zero_right (RelativeTensor.tensorSumι P L p) X x, map_zero,
@@ -254,8 +254,8 @@ theorem tmul_zero_right {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
 zero. -/
 theorem tmul_eq_zero_of_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
-    (p : SheafOfModules.TensorIndex n) (X : Dᵒᵖ) {x : (P.piece p.1.1).val.obj X}
-    (y : (L.piece p.1.2).val.obj X) (hx : x = 0) :
+    (p : SheafOfModules.TensorIndex n) (X : Dᵒᵖ) {x : (P.piece p.val.1).val.obj X}
+    (y : (L.piece p.val.2).val.obj X) (hx : x = 0) :
     RelativeTensor.tmul P L n p X x y = 0 := by
   subst hx
   exact tmul_zero_left P L n p X y
@@ -264,8 +264,8 @@ theorem tmul_eq_zero_of_left {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
 zero. -/
 theorem tmul_eq_zero_of_right {A' : GradedAlgebra.{u, u} (toRingCat K Psharp)}
     (P : GradedModule.{u, u, u} A') (L : LeftGradedModule.{u, u, u} A') (n : ℤ)
-    (p : SheafOfModules.TensorIndex n) (X : Dᵒᵖ) (x : (P.piece p.1.1).val.obj X)
-    {y : (L.piece p.1.2).val.obj X} (hy : y = 0) :
+    (p : SheafOfModules.TensorIndex n) (X : Dᵒᵖ) (x : (P.piece p.val.1).val.obj X)
+    {y : (L.piece p.val.2).val.obj X} (hy : y = 0) :
     RelativeTensor.tmul P L n p X x y = 0 := by
   subst hy
   exact tmul_zero_right P L n p X x
@@ -286,12 +286,12 @@ theorem dgPullbackObj_d (N : GradedModule.{u, u, u} B) (i j : ℤ) :
       (isUnital_zeroDifferentialStructureHom α hO hP φ) N.withZeroDifferential i p X x y).trans ?_
     have e0 : ∀ {M M' : SheafOfModules.{u} (toRingCat K Psharp)} (z : M.val.obj X),
         (0 : M ⟶ M').val.app X z = 0 := fun _ => rfl
-    have hx : ((inverseImageModule α hO hP N.withZeroDifferential).complex.d p.1.1
-        (p.1.1 + 1)).val.app X x = 0 := by
+    have hx : ((inverseImageModule α hO hP N.withZeroDifferential).complex.d p.val.1
+        (p.val.1 + 1)).val.app X x = 0 := by
       rw [inverseImageModule_withZeroDifferential_d]
       rfl
     refine Eq.trans ?_ (e0 _).symm
-    refine (congrArg₂ (fun a b => a + (Int.negOnePow p.1.1 : ℤ) • b)
+    refine (congrArg₂ (fun a b => a + (Int.negOnePow p.val.1 : ℤ) • b)
       (tmul_eq_zero_of_left (RelativeTensor.gP (inverseImageModule α hO hP N.withZeroDifferential))
         (pullbackBimodule α hO hP (zeroDifferentialStructureHom α hO hP φ)
           (isUnital_zeroDifferentialStructureHom α hO hP φ)).toGradedBimodule.toLeftGradedModule

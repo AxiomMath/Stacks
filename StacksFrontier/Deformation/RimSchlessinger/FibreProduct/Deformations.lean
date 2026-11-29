@@ -73,10 +73,10 @@ private theorem flatAlgebraCategory_pullback_exists
     ⟨hf₂, rfl⟩
   let e : bp.obj.carrier ≃+* RingHom.pullback toBase surjection := {
     toFun := fun z =>
-      (⟨z.1, (show toBase z.1.1 = surjection z.1.2 from z.2)⟩ :
+      (⟨z.val, (show toBase z.val.1 = surjection z.val.2 from z.property)⟩ :
         RingHom.pullback toBase surjection)
     invFun := fun z =>
-      (⟨z.1, (show f₁.base.hom z.1.1 = f₂.base.hom z.1.2 from z.2)⟩ :
+      (⟨z.val, (show f₁.base.hom z.val.1 = f₂.base.hom z.val.2 from z.property)⟩ :
         bp.obj.carrier)
     left_inv := fun _ => Subtype.ext rfl
     right_inv := fun _ => Subtype.ext rfl
@@ -110,8 +110,8 @@ private theorem flatAlgebraCategory_pullback_exists
         change DtoC (BtoD (base.pullbackCone.fst.hom r)) =
           C'toC (A'toC' (base.pullbackCone.snd.hom r))
         exact hsq _ _ (congrArg (fun q => q r) base.pullbackCone.condition))
-  have hg₁ : ∀ r, (g r).1.1 = BtoD (base.pullbackCone.fst.hom r) := fun _ => rfl
-  have hg₂ : ∀ r, (g r).1.2 = A'toC' (base.pullbackCone.snd.hom r) := fun _ => rfl
+  have hg₁ : ∀ r, (g r).val.1 = BtoD (base.pullbackCone.fst.hom r) := fun _ => rfl
+  have hg₂ : ∀ r, (g r).val.2 = A'toC' (base.pullbackCone.snd.hom r) := fun _ => rfl
   let g' : bp.obj.carrier →+* P := g.comp e.toRingHom
   have hflatAlg : ∀ x : FlatAlgebraCategory.{u, w} Λ k, (algebraMap x.base x.fiber).Flat :=
     fun x => RingHom.flat_algebraMap_iff.2 x.flat
@@ -171,7 +171,7 @@ private theorem flatAlgebraCategory_pullback_exists
     · ext z
       exact congrArg (fun q => q.hom z) bp.isPullback.w
     · ext z
-      exact z.2
+      exact z.property
   let c : PullbackCone f₁ f₂ := PullbackCone.mk p₁ p₂ hcone
   let forgetRing : ArtinianLocalAlgCat.{u, w, w} Λ k ⥤ CommRingCat.{w} := {
     obj := fun A => CommRingCat.of A.carrier
@@ -290,14 +290,14 @@ private theorem flatAlgebraCategory_pullback_exists
         CommRingCat.ofHom (BtoD.comp (bp.fst.hom.toRingHom)) := by
       apply CommRingCat.hom_ext
       ext a
-      change (g (e a)).1.1 = BtoD (bp.fst.hom a)
+      change (g (e a)).val.1 = BtoD (bp.fst.hom a)
       rw [hg₁, bp.fst_hom]
       rfl
     have hg₂' : (CommRingCat.ofHom g') ≫ CommRingCat.ofHom (DtoC.pullbackSnd C'toC) =
         CommRingCat.ofHom (A'toC'.comp (bp.snd.hom.toRingHom)) := by
       apply CommRingCat.hom_ext
       ext a
-      change (g (e a)).1.2 = A'toC' (bp.snd.hom a)
+      change (g (e a)).val.2 = A'toC' (bp.snd.hom a)
       rw [hg₂, bp.snd_hom]
       rfl
     have hi₁ : inlE ≫ iE.hom = CommRingCat.ofHom q := by

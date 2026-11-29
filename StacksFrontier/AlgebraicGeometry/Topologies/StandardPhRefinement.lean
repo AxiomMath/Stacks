@@ -99,8 +99,8 @@ theorem exists_finite_affine_refinement {T : Scheme.{u}} [CompactSpace T] (U : T
     infer_instance
   · rw [e'.surjective.iUnion_comp fun j => Set.range (𝒱.f j)]
     exact 𝒱.iUnion_range
-  · exact { s₀ := fun i => k (𝒲.idx (e' i).1)
-            h₀ := fun i => h (𝒲.idx (e' i).1)
+  · exact { s₀ := fun i => k (𝒲.idx (e' i).val)
+            h₀ := fun i => h (𝒲.idx (e' i).val)
             w₀ := fun _ => rfl }
 
 /-- **Stacks Project, Tag 0DBF, part (1).** Every Zariski open covering of an affine scheme has

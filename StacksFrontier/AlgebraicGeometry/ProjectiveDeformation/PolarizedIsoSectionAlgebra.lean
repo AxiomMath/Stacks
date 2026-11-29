@@ -678,7 +678,8 @@ theorem algebraTwistFamily_eq_def (n : ℤ) :
         (Scheme.Modules.pullback (canonicalProjHom' d₀ hd₀ D₁)).map
           ((baseChangeTwistHom γ hγ).app n) ≫
         D₁.canonicalTwistPow d₀ hd₀ n :=
-  by unfold algebraTwistFamily TwistSections.congrFamily TwistSections.comp₂; rfl
+  congrFamily_comp₂_eq_def D₁.L' (r := canonicalProjHom' d₀ hd₀ D₁) (D₁.canonicalTwistPow d₀ hd₀)
+    (baseChangeTwistHom γ hγ) e n
 
 /-- **In degree one the two families agree** as soon as the polarization of `φ` satisfies the
 equation of `canonicalTwistMap_comp_polarization` for `γ`. -/
@@ -750,59 +751,30 @@ theorem algebraTwistFamily_app_unitApp_psiU (V : D₂.S'.Opens) (d : ℕ)
       (tensorPowerModule D₁.X' D₁.L' d).presheaf.map
         (homOfLE (((TwistSections.preimage_le_of_eq e
           ((relativeProj (D₂.truncatedSectionAlgebra d₀ hd₀)).toBase ⁻¹ᵁ V)).trans
-          ((canonicalProjHom' d₀ hd₀ D₁).preimage_mono (baseChangeTwist_preimage_le γ hγ V))).trans
+          ((Scheme.Hom.comp_preimage _ _ _).trans_le ((canonicalProjHom' d₀ hd₀ D₁).preimage_mono
+            (baseChangeTwist_preimage_le γ hγ V)))).trans
           (D₁.canonicalProjHom_preimage_le d₀ hd₀ (φ.base ⁻¹ᵁ V)))).op
         (show Γ(tensorPowerModule D₁.X' D₁.L' d, D₁.f' ⁻¹ᵁ (φ.base ⁻¹ᵁ V)) from
           ((D₁.sectionAlgebraComparison d₀ hd₀).app (d : ℤ)).app (φ.base ⁻¹ᵁ V)
             ((γ.app (d : ℤ)).app (φ.base ⁻¹ᵁ V)
               (unitApp φ.base ((D₂.truncatedSectionAlgebra d₀ hd₀).piece (d : ℤ)) V a))) := by
-  have e1 := TwistSections.congrFamily_app D₁.L' e
-    (TwistSections.comp₂ D₁.L' (canonicalProjHom' d₀ hd₀ D₁)
-      (projMapOfEventuallyIso γ hγ ≫
-        Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.baseChangeHom
-        (D₂.truncatedSectionAlgebra d₀ hd₀) φ.base)
-      (baseChangeTwistHom γ hγ) (D₁.canonicalTwistPow d₀ hd₀)) d
-    ((relativeProj (D₂.truncatedSectionAlgebra d₀ hd₀)).toBase ⁻¹ᵁ V)
-    (psiU (D₂.truncatedSectionAlgebra d₀ hd₀) d V a)
-  have e2 := TwistSections.comp₂_app_eq D₁.L' (canonicalProjHom' d₀ hd₀ D₁)
-    (projMapOfEventuallyIso γ hγ ≫
-      Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.baseChangeHom
-      (D₂.truncatedSectionAlgebra d₀ hd₀) φ.base)
-    (baseChangeTwistHom γ hγ) (D₁.canonicalTwistPow d₀ hd₀) d
-    ((relativeProj (D₂.truncatedSectionAlgebra d₀ hd₀)).toBase ⁻¹ᵁ V)
-    (psiU (D₂.truncatedSectionAlgebra d₀ hd₀) d V a)
-    (psiU (D₁.truncatedSectionAlgebra d₀ hd₀) d (φ.base ⁻¹ᵁ V)
-      ((γ.app (d : ℤ)).app (φ.base ⁻¹ᵁ V)
-        (unitApp φ.base ((D₂.truncatedSectionAlgebra d₀ hd₀).piece (d : ℤ)) V a)))
-    (baseChangeTwist_preimage_le _ _ V) (baseChangeTwistHom_app_unitApp_psiU _ _ d V a)
-  have e3 := D₁.canonicalTwistPow_app_unitApp_psiU d₀ hd₀ d (φ.base ⁻¹ᵁ V)
-    ((γ.app (d : ℤ)).app (φ.base ⁻¹ᵁ V)
-      (unitApp φ.base ((D₂.truncatedSectionAlgebra d₀ hd₀).piece (d : ℤ)) V a))
-  have t1 : algebraTwistFamily φ d₀ hd₀ γ hγ e d = TwistSections.congrFamily D₁.L' e
-      (TwistSections.comp₂ D₁.L' (canonicalProjHom' d₀ hd₀ D₁)
-        (projMapOfEventuallyIso γ hγ ≫
-          Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.baseChangeHom
-          (D₂.truncatedSectionAlgebra d₀ hd₀) φ.base)
-        (baseChangeTwistHom γ hγ) (D₁.canonicalTwistPow d₀ hd₀)) d := rfl
-  rw [t1]
-  rw [e1]
-  rw [e2, e3]
-  exact (congrArg _ (map_map_homOfLE _
-    ((canonicalProjHom' d₀ hd₀ D₁).preimage_mono (baseChangeTwist_preimage_le γ hγ V))
-    (D₁.canonicalProjHom_preimage_le d₀ hd₀ (φ.base ⁻¹ᵁ V))
-    (((canonicalProjHom' d₀ hd₀ D₁).preimage_mono (baseChangeTwist_preimage_le γ hγ V)).trans
-      (D₁.canonicalProjHom_preimage_le d₀ hd₀ (φ.base ⁻¹ᵁ V))) _)).trans
-    (map_map_homOfLE _ _ _ _ _)
+  have h1 := baseChangeTwist_preimage_le γ hγ V
+  -- the junction `(r'₁ ≫ M)⁻¹ ≤ r'₁⁻¹ M⁻¹` is read off `Scheme.Hom.comp_preimage`, not unfolded
+  have hb := (Scheme.Hom.comp_preimage (canonicalProjHom' d₀ hd₀ D₁) _ _).trans_le
+    ((canonicalProjHom' d₀ hd₀ D₁).preimage_mono h1)
+  refine (congrFamily_comp₂_app_relativeTwist D₁.L' (r := canonicalProjHom' d₀ hd₀ D₁)
+    (D₁.canonicalTwistPow d₀ hd₀) (baseChangeTwistHom γ hγ) e
+    (algebraTwistFamily φ d₀ hd₀ γ hγ e) rfl d (baseChangeTwistHom_app_unitApp_psiU _ _ d V a)
+    (app_unitApp_psiU_canonicalProjHom' d₀ hd₀ (D₁.canonicalTwistPow d₀ hd₀) d _ _
+      (D₁.canonicalTwistPow_app_unitApp_psiU d₀ hd₀ d _ _))
+    ((TwistSections.preimage_le_of_eq e _).trans hb)).trans ?_
+  exact map_map_homOfLE _ _ _ _ _
 
 /-- `algebraTwistFamily` is an isomorphism in degree one. -/
-theorem isIso_algebraTwistFamily_one : IsIso (algebraTwistFamily φ d₀ hd₀ γ hγ e 1) := by
-  have := isIso_canonicalTwistPow_one D₁ d₀ hd₀
-  have := isIso_baseChangeTwistHom_app γ hγ 1
-  rw [algebraTwistFamily_eq_def]
-  exact IsIso.comp_isIso' ((Scheme.Modules.pullbackCongr e).app _).isIso_hom
-    (IsIso.comp_isIso' ((Scheme.Modules.pullbackComp _ _).app _).isIso_inv
-      (IsIso.comp_isIso' (@Functor.map_isIso _ _ _ _ _ _ _ _ (isIso_baseChangeTwistHom_app γ hγ 1))
-        (isIso_canonicalTwistPow_one D₁ d₀ hd₀)))
+theorem isIso_algebraTwistFamily_one : IsIso (algebraTwistFamily φ d₀ hd₀ γ hγ e 1) :=
+  isIso_congrFamily_comp₂ D₁.L' (canonicalProjHom' d₀ hd₀ D₁) _ (baseChangeTwistHom γ hγ)
+    (D₁.canonicalTwistPow d₀ hd₀) e 1 (isIso_baseChangeTwistHom_app γ hγ 1)
+    (isIso_canonicalTwistPow_one D₁ d₀ hd₀)
 
 include e in
 /-- **The round trip.** If the polarization of a morphism of deformations `φ` satisfies the
@@ -874,7 +846,8 @@ theorem algebraPullbackSheafHom_app_unitApp_eq
       D₁.f' ⁻¹ᵁ (φ.base ⁻¹ᵁ V) :=
     ((TwistSections.preimage_le_of_eq e
       ((relativeProj (D₂.truncatedSectionAlgebra d₀ hd₀)).toBase ⁻¹ᵁ V)).trans
-      ((canonicalProjHom' d₀ hd₀ D₁).preimage_mono (baseChangeTwist_preimage_le γ hγ V))).trans
+      ((Scheme.Hom.comp_preimage _ _ _).trans_le ((canonicalProjHom' d₀ hd₀ D₁).preimage_mono
+        (baseChangeTwist_preimage_le γ hγ V)))).trans
       (D₁.canonicalProjHom_preimage_le d₀ hd₀ (φ.base ⁻¹ᵁ V))
   have hX' : D₁.f' ⁻¹ᵁ (φ.base ⁻¹ᵁ V) ≤ (φ.total ≫ canonicalProjHom' d₀ hd₀ D₂) ⁻¹ᵁ
       ((relativeProj (D₂.truncatedSectionAlgebra d₀ hd₀)).toBase ⁻¹ᵁ V) := by
@@ -1014,15 +987,15 @@ variable (I : GradedMulDatum.Iso (tailAlgebra g M d₀ hd₀).globalDatum
 precomposed with `pullbackIdHom`. -/
 abbrev algebraHomOfSectionsIso :
     SheafGradedAlgebraHom ((tailAlgebra g M d₀ hd₀).pullback (𝟙 S)) (tailAlgebra f L d₀ hd₀) :=
-  (SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).1.comp
+  (SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).val.comp
     (SheafGradedAlgebraHom.pullbackIdHom _)
 
 /-- `algebraHomOfSectionsIso` is an isomorphism in every degree. -/
 instance isIso_algebraHomOfSectionsIso_app (n : ℤ) :
     IsIso ((algebraHomOfSectionsIso d₀ hd₀ I).app n) := by
-  have := (SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).2 n
+  have := (SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).property n
   change IsIso ((SheafGradedAlgebraHom.pullbackIdHom _).app n ≫
-    (SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).1.app n)
+    (SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).val.app n)
   infer_instance
 
 omit [IsProper f] [Flat f] [IsProper g] [Flat g] in
@@ -1037,7 +1010,7 @@ theorem algebraHomOfSectionsIso_app_pullbackSectionTop (n : ℕ)
     (a : Γ((tailAlgebra g M d₀ hd₀).piece (n : ℤ), ⊤)) :
     ((algebraHomOfSectionsIso d₀ hd₀ I).app n).app ⊤ (pullbackSectionTop _ (n : ℤ) a) =
       I.hom.app n a :=
-  (congrArg (fun z => ((SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).1.app n).app ⊤ z)
+  (congrArg (fun z => ((SheafGradedAlgebraHom.globalDatumIsoEquiv.symm I).val.app n).app ⊤ z)
     (pullbackIdHom_app_pullbackSectionTop (tailAlgebra g M d₀ hd₀) (n : ℤ) a)).trans
     (SheafGradedAlgebraHom.ofGlobalSections_app_app_top I.hom.app I.hom.app_mul I.hom.app_one n a)
 

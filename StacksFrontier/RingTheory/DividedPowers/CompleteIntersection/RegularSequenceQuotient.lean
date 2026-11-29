@@ -215,11 +215,11 @@ private theorem regularSequence_join_ideals
   have hsmul : Ideal.ofList f • (⊤ : Submodule S S) = Ideal.ofList f := by
     simp
   have hweak : IsWeaklyRegular S (f ++ g) := by
-    refine (isWeaklyRegular_append_iff S f g).2 ⟨hf.1, ?_⟩
+    refine (isWeaklyRegular_append_iff S f g).2 ⟨hf.toIsWeaklyRegular, ?_⟩
     have hqS : IsWeaklyRegular (S ⧸ Ideal.ofList f) g := by
       apply (isWeaklyRegular_map_algebraMap_iff
         (S ⧸ Ideal.ofList f) (S ⧸ Ideal.ofList f) g).mp
-      simpa [Ideal.Quotient.algebraMap_eq, hg] using hq.1
+      simpa [Ideal.Quotient.algebraMap_eq, hg] using hq.toIsWeaklyRegular
     exact ((Submodule.quotEquivOfEq _ _ hsmul).isWeaklyRegular_congr g).mpr hqS
   have hIle : Ideal.ofList f ≤ Ideal.ofList (f ++ g) := by
     rw [Ideal.ofList_append]
@@ -234,7 +234,7 @@ private theorem regularSequence_join_ideals
     rwa [Ideal.comap_map_mk hIle, Ideal.comap_map_mk hIJ] at hh
   have hQne : Ideal.ofList q ≠ ⊤ := by
     intro h
-    apply hq.2
+    apply hq.top_ne_smul
     simp [h]
   have hJne : J ≠ ⊤ := by
     intro h

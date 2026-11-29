@@ -238,7 +238,7 @@ theorem existsUnique_factor_ringHom_pi
     have he : e ∈ q.asIdeal.comap (Pi.evalRingHom B i) := hker ▸ RingHom.mem_ker.mpr h
     change Pi.single i (1 : B i) i ∈ q.asIdeal at he
     rw [Pi.single_eq_same] at he
-    exact (Ideal.ne_top_iff_one _).mp q.2.ne_top he
+    exact (Ideal.ne_top_iff_one _).mp q.isPrime.ne_top he
   have he_one : ψ e = 1 := by
     have hee : e * e = e := by
       change Pi.single i (1 : B i) * Pi.single i 1 = Pi.single i 1
@@ -322,16 +322,16 @@ def finiteAlgHomCharsEquiv
     rw [hz.2, hψ']
   let eChar : {ψ : A →+* k // ψ.comp (algebraMap R A) = φ} ≃
       {ψ : (∀ i, B i) →+* k // ψ.comp (algebraMap R (∀ i, B i)) = φ} :=
-    { toFun := fun ψ => ⟨ψ.1.comp e.symm.toRingHom, by
+    { toFun := fun ψ => ⟨ψ.val.comp e.symm.toRingHom, by
         have hcomm : e.symm.toRingHom.comp (algebraMap R (∀ i, B i)) = algebraMap R A := by
           ext r
           exact e.symm.commutes r
-        rw [RingHom.comp_assoc, hcomm, ψ.2]⟩
-      invFun := fun ψ => ⟨ψ.1.comp e.toRingHom, by
+        rw [RingHom.comp_assoc, hcomm, ψ.property]⟩
+      invFun := fun ψ => ⟨ψ.val.comp e.toRingHom, by
         have hcomm : e.toRingHom.comp (algebraMap R A) = algebraMap R (∀ i, B i) := by
           ext r i
           exact congrArg (fun z : (∀ j, B j) => z i) (e.commutes r)
-        rw [RingHom.comp_assoc, hcomm, ψ.2]⟩
+        rw [RingHom.comp_assoc, hcomm, ψ.property]⟩
       left_inv := by
         rintro ⟨ψ, hψ⟩
         apply Subtype.ext

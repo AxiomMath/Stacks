@@ -145,9 +145,9 @@ theorem cycleAssociatedToClosedSubscheme_eq_of_genericPoint_eq (C : ChowSituatio
   have hZ := genericPoint_mem_genericPoints Z
   have hZ' := genericPoint_mem_genericPoints Z'
   have hgen : ∀ (W : Scheme.{u}) [IsIntegral W] (ξ : genericPoints W),
-      ξ.1 = genericPoint W := fun W _ ξ ↦ by
+      ξ.val = genericPoint W := fun W _ ξ ↦ by
     have hmem : (ξ : W) ∈ ({genericPoint W} : Set W) := by
-      rw [← genericPoints_eq_singleton]; exact ξ.2
+      rw [← genericPoints_eq_singleton]; exact ξ.property
     exact hmem
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y ↦ ?_)
   by_cases hy : y = i (genericPoint Z) ∧ relativeDimension C.dimensionFunction sT y = n
@@ -374,8 +374,8 @@ variable {F : Type w} [Field F] (W : WeilData k F)
 
 /-- The degree-zero part as a linear equivalence with `H^0(X)`. -/
 def h0GradeEquiv (X : (SmoothProjectiveScheme k).FullSubcategory) : W.H0 X ≃ₗ[F] W.grade X 0 where
-  toFun a := ⟨a.1, a.2⟩
-  invFun b := ⟨b.1, b.2⟩
+  toFun a := ⟨a.val, a.property⟩
+  invFun b := ⟨b.val, b.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -551,7 +551,7 @@ theorem cycleAssociatedToClosedSubscheme_specField_val [LocallyOfFiniteType sT]
     (i : Spec (.of L) ⟶ T) [IsClosedImmersion i]
     (h : relativeDimension (fieldChowSituation k).dimensionFunction sT
       (i (genericPoint (Spec (.of L)))) = 0) :
-    (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sT i 0).1 =
+    (cycleAssociatedToClosedSubscheme (fieldChowSituation k) sT i 0).val =
       @Function.locallyFinsuppWithin.single T _ ℤ (Classical.decEq T) _
         (i (genericPoint (Spec (.of L)))) 1 := by
   classical
@@ -560,7 +560,7 @@ theorem cycleAssociatedToClosedSubscheme_specField_val [LocallyOfFiniteType sT]
   ext y
   by_cases hy : y = i (genericPoint (Spec (.of L)))
   · subst hy
-    rw [show i (genericPoint (Spec (.of L))) = i (⟨_, hmem⟩ : genericPoints _).1 from rfl,
+    rw [show i (genericPoint (Spec (.of L))) = i (⟨_, hmem⟩ : genericPoints _).val from rfl,
       cycleAssociatedToClosedSubscheme_apply _ sT i 0 ⟨_, hmem⟩ h,
       componentMultiplicity_eq_one i hmem]
     simp

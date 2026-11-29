@@ -122,8 +122,8 @@ private theorem exists_formalSpectrum_iso_of_hasSurjectiveSectionProjections
       proj := fun i ↦ TopologicalRing.DirectedLimit.proj t i.down
       proj_surjective := fun i x ↦
         let ⟨s, hs⟩ := hEproj i x
-        ⟨⟨fun w' ↦ s.1 (Opposite.op (ULift.up w')), fun w₁ w₂ h ↦
-          s.2 (ι h).op⟩, hs⟩
+        ⟨⟨fun w' ↦ s.val (Opposite.op (ULift.up w')), fun w₁ w₂ h ↦
+          s.property (ι h).op⟩, hs⟩
       proj_comp := fun {i j} h ↦ RingHom.ext fun a ↦
         TopologicalRing.DirectedLimit.t_proj t (show i.down ≤ j.down from h) a
       isWeakIdealOfDefinition_ker := fun i ↦
@@ -161,8 +161,8 @@ theorem exists_formalSpectrumMap_of_isClosedImmersion
   let W := OrderDual I₀
   let _ : Nonempty W := ⟨⟨hA.1.choose, hA.1.choose_spec⟩⟩
   let _ : IsDirected W (· ≤ ·) := ⟨fun w w' ↦
-    ⟨(⟨w.1 ⊓ w'.1, ⟨w.2.1.inter w'.2.1, fun x hx ↦ w.2.2 x hx.1⟩⟩ : I₀),
-      (inf_le_left : w.1 ⊓ w'.1 ≤ w.1), (inf_le_right : w.1 ⊓ w'.1 ≤ w'.1)⟩⟩
+    ⟨(⟨w.val ⊓ w'.val, ⟨w.property.1.inter w'.property.1, fun x hx ↦ w.property.2 x hx.1⟩⟩ : I₀),
+      (inf_le_left : w.val ⊓ w'.val ≤ w.val), (inf_le_right : w.val ⊓ w'.val ≤ w'.val)⟩⟩
   let I := ULift.{u + 1} W
   let eOrder : W ≃o I :=
     { toEquiv := Equiv.ulift.symm

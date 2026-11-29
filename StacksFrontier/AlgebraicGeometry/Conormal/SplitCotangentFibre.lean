@@ -357,21 +357,21 @@ theorem exists_conormalCotangentFibreMap :
     (M := Stacks.RingedSpace.idealCotangentFiber (X := X.toLocallyRingedSpace)
       (definingIdealOfHom f) (f.base z))
     { toFun := fun b => Submodule.Quotient.mk
-        ⟨(coborderStalkEquiv f z).inv.hom b.1,
-          coborderStalkEquiv_inv_mem_stalkIdeal f z b.1 b.2⟩
+        ⟨(coborderStalkEquiv f z).inv.hom b.val,
+          coborderStalkEquiv_inv_mem_stalkIdeal f z b.val b.property⟩
       map_add' := fun b b' =>
-        mk_eq_add (coborderStalkEquiv_inv_mem_stalkIdeal f z b.1 b.2)
-          (coborderStalkEquiv_inv_mem_stalkIdeal f z b'.1 b'.2) _
-          (map_add (coborderStalkEquiv f z).inv.hom b.1 b'.1)
+        mk_eq_add (coborderStalkEquiv_inv_mem_stalkIdeal f z b.val b.property)
+          (coborderStalkEquiv_inv_mem_stalkIdeal f z b'.val b'.property) _
+          (map_add (coborderStalkEquiv f z).inv.hom b.val b'.val)
       map_smul' := fun r b => by
         rw [hsmul, RingHom.id_apply]
-        exact mk_eq_smul _ (coborderStalkEquiv_inv_mem_stalkIdeal f z b.1 b.2) _
-          (map_mul (coborderStalkEquiv f z).inv.hom r b.1) } ?_).toAddMonoidHom, fun b hb => rfl⟩
+        exact mk_eq_smul _ (coborderStalkEquiv_inv_mem_stalkIdeal f z b.val b.property) _
+          (map_mul (coborderStalkEquiv f z).inv.hom r b.val) } ?_).toAddMonoidHom, fun b hb => rfl⟩
   intro w w'
   exact mk_eq_zero_of_mul (stalkIdeal_le_maximalIdeal f z)
-    (coborderStalkEquiv_inv_mem_stalkIdeal f z w.1 w.2)
-    (coborderStalkEquiv_inv_mem_stalkIdeal f z w'.1 w'.2) _
-    (map_mul (coborderStalkEquiv f z).inv.hom w.1 w'.1)
+    (coborderStalkEquiv_inv_mem_stalkIdeal f z w.val w.property)
+    (coborderStalkEquiv_inv_mem_stalkIdeal f z w'.val w'.property) _
+    (map_mul (coborderStalkEquiv f z).inv.hom w.val w'.val)
 
 end CotangentFibre
 
@@ -522,18 +522,18 @@ omit [IsImmersion i] in
 /-- The germ of a section of the stalk ideal of `j`, transported to the coborder of `j`. -/
 theorem mem_ker_hom (a : Stacks.RingedSpace.stalkIdeal (X := X.toLocallyRingedSpace)
     (definingIdealOfHom j) (j.base (i.base z))) :
-    (coborderStalkEquiv j (i.base z)).hom.hom a.1 ∈
+    (coborderStalkEquiv j (i.base z)).hom.hom a.val ∈
       RingHom.ker (j.liftCoborder.stalkMap (i.base z)).hom :=
-  coborderStalkEquiv_mem_ker j (i.base z) a.1
-    (by rw [← stalkIdeal_definingIdealOfHom_eq_ker j (i.base z)]; exact a.2)
+  coborderStalkEquiv_mem_ker j (i.base z) a.val
+    (by rw [← stalkIdeal_definingIdealOfHom_eq_ker j (i.base z)]; exact a.property)
 
 /-- The germ of a section of the stalk ideal of `i ≫ j`, transported to its coborder. -/
 theorem mem_ker_hom_comp (b : Stacks.RingedSpace.stalkIdeal
     (X := X.toLocallyRingedSpace) (definingIdealOfHom (i ≫ j)) (j.base (i.base z))) :
-    (coborderStalkEquiv (i ≫ j) z).hom.hom b.1 ∈
+    (coborderStalkEquiv (i ≫ j) z).hom.hom b.val ∈
       RingHom.ker ((i ≫ j).liftCoborder.stalkMap z).hom :=
-  coborderStalkEquiv_mem_ker (i ≫ j) z b.1
-    (by rw [← stalkIdeal_definingIdealOfHom_eq_ker (i ≫ j) z]; exact b.2)
+  coborderStalkEquiv_mem_ker (i ≫ j) z b.val
+    (by rw [← stalkIdeal_definingIdealOfHom_eq_ker (i ≫ j) z]; exact b.property)
 
 omit [IsImmersion i] in
 /-- Scalars of `X` act on the stalk of the pulled-back conormal sheaf through `i ≫ j`. -/
@@ -616,10 +616,10 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
     obtain ⟨b, rfl⟩ :=
       (RingHom.ker (j.liftCoborder.stalkMap (i.base z)).hom).toCotangent_surjective w
     rw [← map_smul (RingHom.ker (j.liftCoborder.stalkMap (i.base z)).hom).toCotangent,
-      hθ _ b.2, hθ _ _]
-    exact mk_eq_smul _ (coborderStalkEquiv_inv_mem_stalkIdeal j (i.base z) b.1 b.2) _
-      ((map_mul (coborderStalkEquiv j (i.base z)).inv.hom _ b.1).trans
-        (congrArg (fun w => w * (coborderStalkEquiv j (i.base z)).inv.hom b.1)
+      hθ _ b.property, hθ _ _]
+    exact mk_eq_smul _ (coborderStalkEquiv_inv_mem_stalkIdeal j (i.base z) b.val b.property) _
+      ((map_mul (coborderStalkEquiv j (i.base z)).inv.hom _ b.val).trans
+        (congrArg (fun w => w * (coborderStalkEquiv j (i.base z)).inv.hom b.val)
           (Iso.hom_inv_id_apply (coborderStalkEquiv j (i.base z)) c)))
   obtain ⟨Θ, hΘeq⟩ : ∃ Θ : ToType (TopCat.Presheaf.stalk (C := Ab.{u})
         (Stacks.Conormal.conormalSheaf j).val.presheaf (i.base z)) →+
@@ -653,16 +653,16 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
     (fun a => eA.symm ((1 : ToType (Z.presheaf.stalk z)) ⊗ₜ
       ((Stacks.Conormal.conormalSheafStalkEquivCotangent j (i.base z)).symm
         ((RingHom.ker (j.liftCoborder.stalkMap (i.base z)).hom).toCotangent
-          ⟨(coborderStalkEquiv j (i.base z)).hom.hom a.1, mem_ker_hom i j z a⟩))))
+          ⟨(coborderStalkEquiv j (i.base z)).hom.hom a.val, mem_ker_hom i j z a⟩))))
     (fun b => (Stacks.Conormal.conormalSheafStalkEquivCotangent (i ≫ j) z).symm
       ((RingHom.ker ((i ≫ j).liftCoborder.stalkMap z).hom).toCotangent
-        ⟨(coborderStalkEquiv (i ≫ j) z).hom.hom b.1, mem_ker_hom_comp i j z b⟩))
+        ⟨(coborderStalkEquiv (i ≫ j) z).hom.hom b.val, mem_ker_hom_comp i j z b⟩))
     ?_ ?_ ?_
     pp ?_
   · intro b b'
     refine Eq.trans (congrArg (fun w => (Stacks.Conormal.conormalSheafStalkEquivCotangent
       (i ≫ j) z).symm ((RingHom.ker ((i ≫ j).liftCoborder.stalkMap z).hom).toCotangent w))
-      (Subtype.ext (map_add (coborderStalkEquiv (i ≫ j) z).hom.hom b.1 b'.1) :
+      (Subtype.ext (map_add (coborderStalkEquiv (i ≫ j) z).hom.hom b.val b'.val) :
         (⟨_, mem_ker_hom_comp i j z (b + b')⟩ :
           RingHom.ker ((i ≫ j).liftCoborder.stalkMap z).hom) =
           ⟨_, mem_ker_hom_comp i j z b⟩ + ⟨_, mem_ker_hom_comp i j z b'⟩)) ?_
@@ -672,7 +672,7 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
   · intro c b
     refine Eq.trans (congrArg (fun w => (Stacks.Conormal.conormalSheafStalkEquivCotangent
       (i ≫ j) z).symm ((RingHom.ker ((i ≫ j).liftCoborder.stalkMap z).hom).toCotangent w))
-      (Subtype.ext (map_mul (coborderStalkEquiv (i ≫ j) z).hom.hom c b.1) :
+      (Subtype.ext (map_mul (coborderStalkEquiv (i ≫ j) z).hom.hom c b.val) :
         (⟨_, mem_ker_hom_comp i j z (c • b)⟩ :
           RingHom.ker ((i ≫ j).liftCoborder.stalkMap z).hom) =
           (coborderStalkEquiv (i ≫ j) z).hom.hom c • ⟨_, mem_ker_hom_comp i j z b⟩)) ?_
@@ -682,7 +682,7 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
       ((map_smul (Stacks.Conormal.conormalSheafStalkEquivCotangent (i ≫ j) z).symm _ _).trans
         (smul_rightStalk_eq i j z c _))
   · intro a ha
-    obtain ⟨A₀, hA₀, s, hs, hgerm⟩ := (Stacks.RingedSpace.mem_stalkIdeal_iff _).mp a.2
+    obtain ⟨A₀, hA₀, s, hs, hgerm⟩ := (Stacks.RingedSpace.mem_stalkIdeal_iff _).mp a.property
     obtain ⟨y₀, hy₀⟩ := (Stacks.Conormal.AffineCotangent.Sections.exists_idealSheaf_section_iff
       (f := j) (O := A₀) s).mpr ((mem_definingIdealOfHom j A₀ s).mp hs)
     obtain ⟨E, hE⟩ := (Stacks.Conormal.AffineCotangent.Sections.exists_idealSheaf_section_iff
@@ -690,17 +690,17 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
         ((congrArg (Scheme.Hom.app i (j ⁻¹ᵁ A₀)).hom ((mem_definingIdealOfHom j A₀ s).mp hs)).trans
           (map_zero (Scheme.Hom.app i (j ⁻¹ᵁ A₀)).hom))
     have hgj : X.presheaf.germ A₀ (j.base (i.base z)) hA₀
-        (Stacks.Conormal.idealSection j A₀ y₀) = a.1 :=
+        (Stacks.Conormal.idealSection j A₀ y₀) = a.val :=
       (congrArg (X.presheaf.germ A₀ (j.base (i.base z)) hA₀) hy₀).trans hgerm
     have hgf : X.presheaf.germ A₀ ((i ≫ j).base z) hA₀
-        (Stacks.Conormal.idealSection (i ≫ j) A₀ E) = a.1 :=
+        (Stacks.Conormal.idealSection (i ≫ j) A₀ E) = a.val :=
       (congrArg (X.presheaf.germ A₀ ((i ≫ j).base z) hA₀) hE).trans hgerm
-    have hn := germ_canonicalConormalQuotientMap_eq_symm j (i.base z) A₀ hA₀ y₀ a.1
+    have hn := germ_canonicalConormalQuotientMap_eq_symm j (i.base z) A₀ hA₀ y₀ a.val
       (mem_ker_hom i j z a) hgj
     have hcIa : eA.symm ((1 : ToType (Z.presheaf.stalk z)) ⊗ₜ
         ((Stacks.Conormal.conormalSheafStalkEquivCotangent j (i.base z)).symm
           ((RingHom.ker (j.liftCoborder.stalkMap (i.base z)).hom).toCotangent
-            ⟨(coborderStalkEquiv j (i.base z)).hom.hom a.1, mem_ker_hom i j z a⟩))) =
+            ⟨(coborderStalkEquiv j (i.base z)).hom.hom a.val, mem_ker_hom i j z a⟩))) =
         TopCat.Presheaf.germ (C := Ab.{u}) (leftConormalSheaf i j).presheaf
           ((opensMap i.toLRSHom.toShHom).obj (j ⁻¹ᵁ A₀)) z hA₀
           (((modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
@@ -710,8 +710,8 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
         ((congrArg (fun w => TensorProduct.tmul (ToType (Y.presheaf.stalk (i.base z)))
             (1 : ToType (Z.presheaf.stalk z)) w) hn.symm).trans
           (heA (j ⁻¹ᵁ A₀) hA₀ _).symm)
-    have hfin := germ_canonicalConormalQuotientMap_eq_symm (i ≫ j) z A₀ hA₀ E a.1
-      (mem_ker_hom_comp i j z ⟨a.1, ha⟩) hgf
+    have hfin := germ_canonicalConormalQuotientMap_eq_symm (i ≫ j) z A₀ hA₀ E a.val
+      (mem_ker_hom_comp i j z ⟨a.val, ha⟩) hgf
     exact (congrArg (fun w => Stacks.AlgebraicGeometry.stalkHom
           (conormalSequenceLeftMap i j) z w) hcIa).trans
       ((stalkHom_conormalSequenceLeftMap_conormalClass i j z A₀ hA₀ hA₀ y₀ E
@@ -724,9 +724,9 @@ theorem injective_aux (V : Z.Opens) (hzV : z ∈ V)
         j (i.base z)).apply_symm_apply _)).trans ?_)
     refine (hθ _ (mem_ker_hom i j z a)).trans ?_
     exact congrArg Submodule.Quotient.mk
-      (Subtype.ext (Iso.hom_inv_id_apply (coborderStalkEquiv j (i.base z)) a.1) :
+      (Subtype.ext (Iso.hom_inv_id_apply (coborderStalkEquiv j (i.base z)) a.val) :
         (⟨_, _⟩ : Stacks.RingedSpace.stalkIdeal (X := X.toLocallyRingedSpace)
-          (definingIdealOfHom j) (j.base (i.base z))) = ⟨_, a.2⟩)
+          (definingIdealOfHom j) (j.base (i.base z))) = ⟨_, a.property⟩)
 
 end Injectivity
 

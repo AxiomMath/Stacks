@@ -49,14 +49,20 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
   (h : RingedSite.Hom X Y)
 
+omit [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
+    [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})] [HasSheafify X.J (Type u)]
+    [HasSheafify Y.J (Type u)] in
 /-- The derived pullback along the site-presented reading exists (Stacks 06YY). -/
-instance hasLeftDerivedFunctor_toRingedToposSiteHom :
+theorem hasLeftDerivedFunctor_toRingedToposSiteHom :
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.pullbackOnHomotopy
       h.toRingedToposSiteHom).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ)) :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy _
     h.isMorphismOfSites_toRingedToposSiteHom
+
+attribute [local instance]
+  Stacks.Cohomology.RingedSiteHomReadings.hasLeftDerivedFunctor_toRingedToposSiteHom
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]

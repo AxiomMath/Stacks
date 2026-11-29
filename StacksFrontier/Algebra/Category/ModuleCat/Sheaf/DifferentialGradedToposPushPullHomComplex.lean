@@ -78,7 +78,7 @@ universe u
 namespace SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
-  AlgebraicGeometry.RingedTopos.hasSheafCompose_forget₂_ringCat
+  AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 /-- Two composites of morphisms of cochain complexes which agree give the same cochain when
 followed by a cochain. -/
@@ -110,19 +110,19 @@ theorem adjunctionHomEquivComp_apply {C D : Type*} [Category C] [Category D] {L 
 
 section Counit
 
-variable {X : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
 
 /-- The underlying cochain of a homogeneous right-linear map over a ringed topos; it is
 `w.val`. -/
 def toposCochain {Q M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A Q M n) : Cochain Q.complex M.complex n :=
+    (w : HomogeneousMap (X := X) A Q M n) : Cochain Q.complex M.complex n :=
   w.val
 
 /-- A homogeneous right-linear map over a ringed topos is determined by its underlying
 cochain. -/
 theorem toposCochain_injective {Q M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    {w w' : HomogeneousMap (X := X.toRingedSite) A Q M n} (h : toposCochain w = toposCochain w') :
+    {w w' : HomogeneousMap (X := X) A Q M n} (h : toposCochain w = toposCochain w') :
     w = w' :=
   Subtype.ext h
 
@@ -135,30 +135,30 @@ abbrev toposShiftForget (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ) :
 /-- The morphism into the cofree module on `M[n]` attached to a degree-`n` homogeneous
 right-linear map into `M`; this is `homogeneousMapEquivCofree` at the site of the ringed topos. -/
 def toposCofreeOfHomogeneous {Q M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A Q M n) :
+    (w : HomogeneousMap (X := X) A Q M n) :
     Q ⟶ Cofree.cofree (toposShiftForget M n) :=
-  homogeneousMapEquivCofree (Y := X.toRingedSite) A Q M n w
+  homogeneousMapEquivCofree (Y := X) A Q M n w
 
 /-- The degree-`n` homogeneous right-linear map into `M` attached to a morphism into the cofree
 module on `M[n]`, inverse to `toposCofreeOfHomogeneous`. -/
 def toposHomogeneousOfCofree {Q M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
     (g : Q ⟶ Cofree.cofree (toposShiftForget M n)) :
-    HomogeneousMap (X := X.toRingedSite) A Q M n :=
-  (homogeneousMapEquivCofree (Y := X.toRingedSite) A Q M n).symm g
+    HomogeneousMap (X := X) A Q M n :=
+  (homogeneousMapEquivCofree (Y := X) A Q M n).symm g
 
 /-- `toposHomogeneousOfCofree` is a left inverse of `toposCofreeOfHomogeneous`. -/
 theorem toposHomogeneousOfCofree_toposCofreeOfHomogeneous
     {Q M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A Q M n) :
+    (w : HomogeneousMap (X := X) A Q M n) :
     toposHomogeneousOfCofree (toposCofreeOfHomogeneous w) = w :=
-  (homogeneousMapEquivCofree (Y := X.toRingedSite) A Q M n).symm_apply_apply w
+  (homogeneousMapEquivCofree (Y := X) A Q M n).symm_apply_apply w
 
 /-- `toposHomogeneousOfCofree` is a right inverse of `toposCofreeOfHomogeneous`. -/
 theorem toposCofreeOfHomogeneous_toposHomogeneousOfCofree
     {Q M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
     (g : Q ⟶ Cofree.cofree (toposShiftForget M n)) :
     toposCofreeOfHomogeneous (toposHomogeneousOfCofree g) = g :=
-  (homogeneousMapEquivCofree (Y := X.toRingedSite) A Q M n).apply_symm_apply g
+  (homogeneousMapEquivCofree (Y := X) A Q M n).apply_symm_apply g
 
 /-- The component from degree `p` to degree `p + n` of the homogeneous map attached to
 `g : Q ⟶ Cofree(M[n])` is `g` followed by the first coordinate. -/
@@ -174,7 +174,7 @@ theorem toposCochain_toposHomogeneousOfCofree_v {Q M : DifferentialGradedModule.
 /-- **The homogeneous counit of the cofree module on a shift**: the degree-`n` homogeneous
 right-linear map `Cofree(M[n]) ⟶ M` corresponding to the identity of `Cofree(M[n])`. -/
 def cofreeHomogeneousCounit (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ) :
-    HomogeneousMap (X := X.toRingedSite) A (Cofree.cofree (toposShiftForget M n)) M n :=
+    HomogeneousMap (X := X) A (Cofree.cofree (toposShiftForget M n)) M n :=
   toposHomogeneousOfCofree (X := X) (A := A) (𝟙 _)
 
 /-- The component of the homogeneous counit from degree `p` to degree `p + n` is the first
@@ -204,7 +204,7 @@ end Counit
 
 section Topos
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}} (f : RingedToposHom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
   {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
   {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
@@ -248,16 +248,16 @@ def toposBaseChangeUnit (N : DifferentialGradedModule.{u, u, u} B) :
 /-- The direct image of a homogeneous map along a morphism of ringed topoi, as a homogeneous
 map. -/
 def toposPushforwardHomogeneous {P M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A P M n) :
-    HomogeneousMap (X := Y.toRingedSite) B ((toposPushforwardDg f φ hφ).obj P)
+    (w : HomogeneousMap (X := X) A P M n) :
+    HomogeneousMap (X := Y) B ((toposPushforwardDg f φ hφ).obj P)
       ((toposPushforwardDg f φ hφ).obj M) n :=
-  ⟨(toposPushforwardConcreteDGFunctor f φ hφ).mapCochain w.val w.2,
-    (toposPushforwardConcreteDGFunctor f φ hφ).isActionLinear_mapCochain w.val w.2⟩
+  ⟨(toposPushforwardConcreteDGFunctor f φ hφ).mapCochain w.val w.property,
+    (toposPushforwardConcreteDGFunctor f φ hφ).isActionLinear_mapCochain w.val w.property⟩
 
 /-- The direct image of a homogeneous map is the direct image of sheaves of modules applied
 degreewise. -/
 theorem toposCochain_toposPushforwardHomogeneous {P M : DifferentialGradedModule.{u, u, u} A}
-    {n : ℤ} (w : HomogeneousMap (X := X.toRingedSite) A P M n) :
+    {n : ℤ} (w : HomogeneousMap (X := X) A P M n) :
     toposCochain (toposPushforwardHomogeneous f φ hφ w) =
       (toposCochain w).map (toposDirectImageModules (X := X) (Y := Y) f) :=
   rfl
@@ -330,75 +330,77 @@ def toposCofreeShiftIso (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ) :
 
 /-- The direct image of homogeneous maps is additive. -/
 theorem toposCochain_toposPushforwardHomogeneous_add {P M : DifferentialGradedModule.{u, u, u} A}
-    {n : ℤ} {w w' w'' : HomogeneousMap (X := X.toRingedSite) A P M n}
+    {n : ℤ} {w w' w'' : HomogeneousMap (X := X) A P M n}
     (h : toposCochain w'' = toposCochain w + toposCochain w') :
     toposCochain (toposPushforwardHomogeneous f φ hφ w'') =
       toposCochain (toposPushforwardHomogeneous f φ hφ w) +
         toposCochain (toposPushforwardHomogeneous f φ hφ w') :=
-  have hl : IsActionLinear (X := X.toRingedSite) A (toposCochain w + toposCochain w') :=
-    (congrArg (IsActionLinear (X := X.toRingedSite) A) h).mp w''.2
-  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w''.2 hl).trans
-    ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_add _ _ w.2 w'.2 hl)
+  have hl : IsActionLinear (X := X) A (toposCochain w + toposCochain w') :=
+    (congrArg (IsActionLinear (X := X) A) h).mp w''.property
+  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w''.property hl).trans
+    ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_add _ _ w.property w'.property hl)
 
 /-- The direct image of homogeneous maps commutes with the differentials of the Hom complexes. -/
 theorem toposCochain_toposPushforwardHomogeneous_delta {P M : DifferentialGradedModule.{u, u, u} A}
-    {n : ℤ} {w : HomogeneousMap (X := X.toRingedSite) A P M n}
-    {w' : HomogeneousMap (X := X.toRingedSite) A P M (n + 1)}
+    {n : ℤ} {w : HomogeneousMap (X := X) A P M n}
+    {w' : HomogeneousMap (X := X) A P M (n + 1)}
     (h : toposCochain w' = δ n (n + 1) (toposCochain w)) :
     toposCochain (toposPushforwardHomogeneous f φ hφ w') =
       δ n (n + 1) (toposCochain (toposPushforwardHomogeneous f φ hφ w)) :=
-  have hl : IsActionLinear (X := X.toRingedSite) A (δ n (n + 1) (toposCochain w)) :=
-    (congrArg (IsActionLinear (X := X.toRingedSite) A) h).mp w'.2
-  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w'.2 hl).trans
-    ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_delta _ w.2 hl)
+  have hl : IsActionLinear (X := X) A (δ n (n + 1) (toposCochain w)) :=
+    (congrArg (IsActionLinear (X := X) A) h).mp w'.property
+  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w'.property hl).trans
+    ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_delta _ w.property hl)
 
 /-- The direct image of a homogeneous map precomposed with a morphism. -/
 theorem toposCochain_toposPushforwardHomogeneous_ofHom_comp
     {P P' M : DifferentialGradedModule.{u, u, u} A} {n : ℤ} (v : P' ⟶ P)
-    {w : HomogeneousMap (X := X.toRingedSite) A P M n}
-    {w' : HomogeneousMap (X := X.toRingedSite) A P' M n}
+    {w : HomogeneousMap (X := X) A P M n}
+    {w' : HomogeneousMap (X := X) A P' M n}
     (h : toposCochain w' = (Cochain.ofHom v.toHomologicalComplex).comp (toposCochain w)
       (zero_add n)) :
     toposCochain (toposPushforwardHomogeneous f φ hφ w') =
       (Cochain.ofHom ((toposPushforwardDg f φ hφ).map v).toHomologicalComplex).comp
         (toposCochain (toposPushforwardHomogeneous f φ hφ w)) (zero_add n) :=
-  have hl : IsActionLinear (X := X.toRingedSite) A
+  have hl : IsActionLinear (X := X) A
       ((Cochain.ofHom v.toHomologicalComplex).comp (toposCochain w) (zero_add n)) :=
-    (congrArg (IsActionLinear (X := X.toRingedSite) A) h).mp w'.2
-  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w'.2 hl).trans
+    (congrArg (IsActionLinear (X := X) A) h).mp w'.property
+  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w'.property hl).trans
     (((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_comp _ _ (zero_add n)
-        (actionLinear_ofHom (X := X.toRingedSite) A v) w.2 hl).trans
-      (congrArg (fun z => z.comp ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain _ w.2)
+        (actionLinear_ofHom (X := X) A v) w.property hl).trans
+      (congrArg
+          (fun z => z.comp ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain _ w.property)
         (zero_add n)) ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_ofHom v)))
 
 /-- The direct image of a homogeneous map followed by a morphism. -/
 theorem toposCochain_toposPushforwardHomogeneous_comp_ofHom
     {P M M' : DifferentialGradedModule.{u, u, u} A} {n : ℤ} (v : M ⟶ M')
-    {w : HomogeneousMap (X := X.toRingedSite) A P M n}
-    {w' : HomogeneousMap (X := X.toRingedSite) A P M' n}
+    {w : HomogeneousMap (X := X) A P M n}
+    {w' : HomogeneousMap (X := X) A P M' n}
     (h : toposCochain w' = (toposCochain w).comp (Cochain.ofHom v.toHomologicalComplex)
       (add_zero n)) :
     toposCochain (toposPushforwardHomogeneous f φ hφ w') =
       (toposCochain (toposPushforwardHomogeneous f φ hφ w)).comp
         (Cochain.ofHom ((toposPushforwardDg f φ hφ).map v).toHomologicalComplex) (add_zero n) :=
-  have hl : IsActionLinear (X := X.toRingedSite) A
+  have hl : IsActionLinear (X := X) A
       ((toposCochain w).comp (Cochain.ofHom v.toHomologicalComplex) (add_zero n)) :=
-    (congrArg (IsActionLinear (X := X.toRingedSite) A) h).mp w'.2
-  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w'.2 hl).trans
-    (((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_comp _ _ (add_zero n) w.2
-        (actionLinear_ofHom (X := X.toRingedSite) A v) hl).trans
-      (congrArg (fun z => ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain _ w.2).comp z
+    (congrArg (IsActionLinear (X := X) A) h).mp w'.property
+  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w'.property hl).trans
+    (((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_comp _ _ (add_zero n) w.property
+        (actionLinear_ofHom (X := X) A v) hl).trans
+      (congrArg
+          (fun z => ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain _ w.property).comp z
         (add_zero n)) ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_ofHom v)))
 
 /-- The direct image of the homogeneous map of a morphism is the homogeneous map of its direct
 image. -/
 theorem toposCochain_toposPushforwardHomogeneous_ofHom {P M : DifferentialGradedModule.{u, u, u} A}
-    (g : P ⟶ M) {w : HomogeneousMap (X := X.toRingedSite) A P M 0}
+    (g : P ⟶ M) {w : HomogeneousMap (X := X) A P M 0}
     (h : toposCochain w = Cochain.ofHom g.toHomologicalComplex) :
     toposCochain (toposPushforwardHomogeneous f φ hφ w) =
       Cochain.ofHom ((toposPushforwardDg f φ hφ).map g).toHomologicalComplex :=
-  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w.2
-    (actionLinear_ofHom (X := X.toRingedSite) A g)).trans
+  ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_congr h w.property
+    (actionLinear_ofHom (X := X) A g)).trans
     ((toposPushforwardConcreteDGFunctor f φ hφ).mapCochain_ofHom g)
 
 /-- The unit `N ⟶ f_*f^*N` is natural. -/
@@ -438,8 +440,8 @@ theorem adjunctionHomEquivComp_f_comp_fst {N : DifferentialGradedModule.{u, u, u
 through the cofree modules on `M[n]` and `(f_*M)[n]`. -/
 def toposCofreeTranspose {N : DifferentialGradedModule.{u, u, u} B}
     {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
-    HomogeneousMap (X := Y.toRingedSite) B N ((toposPushforwardDg f φ hφ).obj M) n :=
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    HomogeneousMap (X := Y) B N ((toposPushforwardDg f φ hφ).obj M) n :=
   toposHomogeneousOfCofree (X := Y) (A := B)
     (adjunctionHomEquivComp (toposPullbackPushforwardAdjunction f φ hφ) N
       (toposCofreeShiftIso f φ hφ M n) (toposCofreeOfHomogeneous w))
@@ -448,8 +450,8 @@ def toposCofreeTranspose {N : DifferentialGradedModule.{u, u, u} B}
 modules. -/
 def toposCofreeTransposeInv {N : DifferentialGradedModule.{u, u, u} B}
     {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := Y.toRingedSite) B N ((toposPushforwardDg f φ hφ).obj M) n) :
-    HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n :=
+    (w : HomogeneousMap (X := Y) B N ((toposPushforwardDg f φ hφ).obj M) n) :
+    HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n :=
   toposHomogeneousOfCofree (X := X) (A := A)
     ((adjunctionHomEquivComp (toposPullbackPushforwardAdjunction f φ hφ) N
       (toposCofreeShiftIso f φ hφ M n)).symm (toposCofreeOfHomogeneous w))
@@ -457,7 +459,7 @@ def toposCofreeTransposeInv {N : DifferentialGradedModule.{u, u, u} B}
 /-- The inverse transpose undoes the transpose. -/
 theorem toposCofreeTransposeInv_toposCofreeTranspose {N : DifferentialGradedModule.{u, u, u} B}
     {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
     toposCofreeTransposeInv f φ hφ (toposCofreeTranspose f φ hφ w) = w :=
   (congrArg (fun k => toposHomogeneousOfCofree (X := X) (A := A)
       ((adjunctionHomEquivComp (toposPullbackPushforwardAdjunction f φ hφ) N
@@ -471,7 +473,7 @@ theorem toposCofreeTransposeInv_toposCofreeTranspose {N : DifferentialGradedModu
 /-- The transpose undoes the inverse transpose. -/
 theorem toposCofreeTranspose_toposCofreeTransposeInv {N : DifferentialGradedModule.{u, u, u} B}
     {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := Y.toRingedSite) B N ((toposPushforwardDg f φ hφ).obj M) n) :
+    (w : HomogeneousMap (X := Y) B N ((toposPushforwardDg f φ hφ).obj M) n) :
     toposCofreeTranspose f φ hφ (toposCofreeTransposeInv f φ hφ w) = w :=
   (congrArg (fun k => toposHomogeneousOfCofree (X := Y) (A := B)
       (adjunctionHomEquivComp (toposPullbackPushforwardAdjunction f φ hφ) N
@@ -487,17 +489,17 @@ degree-`n` homogeneous maps `N ⟶ f_*M`, for `η` the unit of `f^* ⊣ f_*` and
 image of the homogeneous map `w`. -/
 def toposPullbackPushforwardHomogeneous {N : DifferentialGradedModule.{u, u, u} B}
     {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
-    HomogeneousMap (X := Y.toRingedSite) B N ((toposPushforwardDg f φ hφ).obj M) n :=
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    HomogeneousMap (X := Y) B N ((toposPushforwardDg f φ hφ).obj M) n :=
   ⟨(Cochain.ofHom (toposBaseChangeUnit f φ hφ N).toHomologicalComplex).comp
       (toposPushforwardHomogeneous f φ hφ w).val (zero_add n),
-    actionLinear_comp (X := Y.toRingedSite) B _ _ (zero_add n)
-      (actionLinear_ofHom (X := Y.toRingedSite) B _) (toposPushforwardHomogeneous f φ hφ w).2⟩
+    actionLinear_comp (X := Y) B _ _ (zero_add n)
+      (actionLinear_ofHom (X := Y) B _) (toposPushforwardHomogeneous f φ hφ w).property⟩
 
 /-- The underlying cochain of `w ↦ η_N ∘ f_*(w)`. -/
 theorem toposCochain_toposPullbackPushforwardHomogeneous
     {N : DifferentialGradedModule.{u, u, u} B} {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
     toposCochain (toposPullbackPushforwardHomogeneous f φ hφ w) =
       (Cochain.ofHom (toposBaseChangeUnit f φ hφ N).toHomologicalComplex).comp
         (toposCochain (toposPushforwardHomogeneous f φ hφ w)) (zero_add n) :=
@@ -507,7 +509,7 @@ theorem toposCochain_toposPullbackPushforwardHomogeneous
 cochains. -/
 theorem toposCochain_toposCofreeTranspose (N : DifferentialGradedModule.{u, u, u} B)
     (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ)
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
     toposCochain (toposCofreeTranspose f φ hφ w) =
       toposCochain (toposPullbackPushforwardHomogeneous f φ hφ w) := by
   refine Cochain.ext _ _ fun p q hpq => ?_
@@ -533,7 +535,7 @@ theorem toposCochain_toposCofreeTranspose (N : DifferentialGradedModule.{u, u, u
 /-- The transpose through the cofree modules is `w ↦ η_N ∘ f_*(w)`. -/
 theorem toposCofreeTranspose_eq {N : DifferentialGradedModule.{u, u, u} B}
     {M : DifferentialGradedModule.{u, u, u} A} {n : ℤ}
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
     toposCofreeTranspose f φ hφ w = toposPullbackPushforwardHomogeneous f φ hφ w :=
   toposCochain_injective (X := Y) (A := B) (toposCochain_toposCofreeTranspose f φ hφ N M n w)
 
@@ -542,8 +544,8 @@ degree `n` from `f^*N` to `M` are the homogeneous right-linear maps of degree `n
 `f_*M`, by `w ↦ η_N ∘ f_*(w)`. -/
 def toposPullbackPushforwardHomogeneousEquiv (N : DifferentialGradedModule.{u, u, u} B)
     (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ) :
-    HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n ≃
-      HomogeneousMap (X := Y.toRingedSite) B N ((toposPushforwardDg f φ hφ).obj M) n where
+    HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n ≃
+      HomogeneousMap (X := Y) B N ((toposPushforwardDg f φ hφ).obj M) n where
   toFun := toposPullbackPushforwardHomogeneous f φ hφ
   invFun := toposCofreeTransposeInv f φ hφ
   left_inv w :=
@@ -555,7 +557,7 @@ def toposPullbackPushforwardHomogeneousEquiv (N : DifferentialGradedModule.{u, u
 /-- The underlying cochain of the identification is `η_N ∘ f_*(w)`. -/
 theorem toposCochain_toposPullbackPushforwardHomogeneousEquiv
     (N : DifferentialGradedModule.{u, u, u} B) (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ)
-    (w : HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n) :
+    (w : HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n) :
     toposCochain (toposPullbackPushforwardHomogeneousEquiv f φ hφ N M n w) =
       (Cochain.ofHom (toposBaseChangeUnit f φ hφ N).toHomologicalComplex).comp
         (toposCochain (toposPushforwardHomogeneous f φ hφ w)) (zero_add n) :=
@@ -581,8 +583,8 @@ differential graded modules it is the hom-set bijection of the adjunction `f^* �
 theorem exists_toposPullbackPushforwardHomEquiv :
     ∃ e : ∀ (N : DifferentialGradedModule.{u, u, u} B)
         (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ),
-        HomogeneousMap (X := X.toRingedSite) A ((toposPullbackDg f φ hφ).obj N) M n ≃
-          HomogeneousMap (X := Y.toRingedSite) B N ((toposPushforwardDg f φ hφ).obj M) n,
+        HomogeneousMap (X := X) A ((toposPullbackDg f φ hφ).obj N) M n ≃
+          HomogeneousMap (X := Y) B N ((toposPushforwardDg f φ hφ).obj M) n,
       (∀ N M n w, toposCochain (e N M n w) =
         (Cochain.ofHom (toposBaseChangeUnit f φ hφ N).toHomologicalComplex).comp
           (toposCochain (toposPushforwardHomogeneous f φ hφ w)) (zero_add n)) ∧

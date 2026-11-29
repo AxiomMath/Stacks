@@ -96,7 +96,7 @@ theorem kernelIdealSheaf_adicFibreFstHom_eq_idealPow (n : ℕ) :
       Stacks.Sites.idealPow (baseIdealSheaf A ⟨X, hX⟩ I) (n + 1) := by
   refine structureSubmodule_ext_of_forall_isAffine B (Spec (.of A)) hA ⟨X, hX⟩ _ _
     fun V hV => ?_
-  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V.1.left) := hV
+  have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj V.obj.left) := hV
   rw [kernelIdealSheaf_adicFibreFstHom_obj_of_isAffine]
   refine Eq.trans ?_ (idealPow_baseIdealSheaf_obj_of_isAffine A I B hA hX n V hV).symm
   exact map_map_pow_of_comp_eq _ _ _ (appTop_chartToBaseObject_comp_ΓSpecIso_inv A B hA hX V) I

@@ -196,16 +196,17 @@ public def gradedPrimesEquivBasicOpen (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     gradedPrimes (twistAway 𝒜 f d) ≃ ↥(ProjectiveSpectrum.basicOpen 𝒜 f) where
   toFun q := ⟨gradedPrimeToProj 𝒜 hf hd q, gradedPrimeToProj_mem_basicOpen 𝒜 hf hd q⟩
   invFun p :=
-    projToGradedPrime 𝒜 hf p.1 ((ProjectiveSpectrum.mem_basicOpen 𝒜 f p.1).mp p.2)
+    projToGradedPrime 𝒜 hf p.val ((ProjectiveSpectrum.mem_basicOpen 𝒜 f p.val).mp p.property)
   left_inv q := by
     refine Subtype.ext (PrimeSpectrum.ext ?_)
     have h := IsLocalization.map_under (Submonoid.powers f) (Localization.Away f) q.val.asIdeal
     rwa [Ideal.under_def] at h
   right_inv p := by
     refine Subtype.ext (ProjectiveSpectrum.ext (HomogeneousIdeal.toIdeal_injective ?_))
-    have hp : f ∉ p.1.asHomogeneousIdeal := (ProjectiveSpectrum.mem_basicOpen 𝒜 f p.1).mp p.2
+    have hp : f ∉ p.val.asHomogeneousIdeal :=
+      (ProjectiveSpectrum.mem_basicOpen 𝒜 f p.val).mp p.property
     have h := IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers f)
-      (Localization.Away f) p.1.isPrime (disjoint_powers 𝒜 p.1 hp)
+      (Localization.Away f) p.val.isPrime (disjoint_powers 𝒜 p.val hp)
     rwa [Ideal.under_def] at h
 
 /-- Both sides of the bijection sit inside `Spec A` compatibly: contracting a graded prime all
@@ -227,7 +228,7 @@ public def gradedPrimesHomeoBasicOpen (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     rw [((Proj.isInducing_toSpec 𝒜).comp Topology.IsInducing.subtypeVal).continuous_iff]
     change Continuous ((Proj.toSpec 𝒜 ∘ Subtype.val) ∘ ⇑(gradedPrimesEquivBasicOpen 𝒜 hf hd))
     rw [toSpec_comp_equiv 𝒜 hf hd]
-    exact (PrimeSpectrum.continuous_comap _).comp continuous_subtype_val
+    exact (PrimeSpectrum.continuous_comap _).comp continuous_subtypeVal
   continuous_invFun := by
     have hind : Topology.IsInducing
         (PrimeSpectrum.comap (algebraMap A (Localization.Away f)) ∘
@@ -245,7 +246,7 @@ public def gradedPrimesHomeoBasicOpen (hf : f ∈ 𝒜 d) (hd : 0 < d) :
       ext p
       simp
     rw [hcomp]
-    exact ((Proj.isInducing_toSpec 𝒜).continuous).comp continuous_subtype_val
+    exact ((Proj.isInducing_toSpec 𝒜).continuous).comp continuous_subtypeVal
 
 /-- **The left-hand horizontal arrow of the diagram of [Stacks, Tag 01M4] part (1)(f) is a
 homeomorphism.** Sending a `ℤ`-graded prime of `A[1/f]` to its contraction along `A → A[1/f]`

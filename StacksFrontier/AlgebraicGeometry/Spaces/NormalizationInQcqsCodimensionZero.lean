@@ -112,39 +112,40 @@ affine étale surjective chart `V` of the quasi-compact space `Y ×_N W` maps do
 so a generic point of `V` lies over it, and its image in `Y` has codimension `0`. -/
 theorem exists_localRingDimension_eq_zero_pointsMap_eq_of_dense_range {Y N : AlgebraicSpaces B S hS}
     (f' : Y ⟶ N) (hqc : IsQuasiCompact B S hS f'.hom)
-    (hD : Dense (Set.range (pointsMap B S hS Y.1 f'.hom))) (x' : points B S hS N.1)
+    (hD : Dense (Set.range (pointsMap B S hS Y.obj f'.hom))) (x' : points B S hS N.obj)
     (hx' : localRingDimension B S hS x' = 0) :
-    ∃ y : points B S hS Y.1, localRingDimension B S hS y = 0 ∧
-      pointsMap B S hS Y.1 f'.hom y = x' := by
+    ∃ y : points B S hS Y.obj, localRingDimension B S hS y = 0 ∧
+      pointsMap B S hS Y.obj f'.hom y = x' := by
   let Tsch := BigFppfOver.toScheme B S hS
   -- an affine étale chart of `N` at `x'`, whose point above `x'` is generic
-  obtain ⟨W, b, hWaff, hbet, w, rfl⟩ := exists_affine_etale_chart_at_point B S hS N.1 N.2 x'
+  obtain ⟨W, b, hWaff, hbet, w, rfl⟩ :=
+    exists_affine_etale_chart_at_point B S hS N.obj N.property x'
   have hb : IsEtale B S hS b := (isEtale_iff_presheaf_of_yoneda B S hS b).2 hbet
   have hWsp : IsAlgebraicSpace B S hS (yoneda.obj W) := isAlgebraicSpace_yoneda B S hS W
   have hwgen : pointsToScheme B S hS W w ∈ genericPoints (Tsch.obj W) :=
-    (localRingDimension_eq_zero_iff_all_etale_genericPoints B S hS N.2 _).1 hx' W b _ hb
+    (localRingDimension_eq_zero_iff_all_etale_genericPoints B S hS N.property _).1 hx' W b _ hb
       (chartPoint_pointsToScheme B S hS W b w)
   -- an affine étale surjective chart of `Y ×_N W`
   have hPqc : IsQuasiCompactSpace B S hS (pullback f'.hom b) :=
     isQuasiCompactSpace_of_iso B S hS (pullbackSymmetry b f'.hom)
       (hqc _ hWsp (isAffineSpace_yoneda B S hS W hWaff).isQuasiCompactSpace b)
   have hP : IsAlgebraicSpace B S hS (pullback f'.hom b) :=
-    isAlgebraicSpace_pullback B S hS f'.hom b Y.2 hWsp N.2
+    isAlgebraicSpace_pullback B S hS f'.hom b Y.property hWsp N.property
   obtain ⟨V, c, hVaff, hcsurj, hcet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _ hP).1 hPqc
   have hcsurj' : Function.Surjective (pointsMap B S hS _ c) :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS _ hP V c).1 hcsurj
   obtain ⟨g, hg⟩ := yoneda.map_surjective (c ≫ pullback.snd f'.hom b)
   -- the morphism of affine schemes `V ⟶ W` is dominant
-  have hrange : pointsMap B S hS _ b ⁻¹' Set.range (pointsMap B S hS Y.1 f'.hom) ⊆
+  have hrange : pointsMap B S hS _ b ⁻¹' Set.range (pointsMap B S hS Y.obj f'.hom) ⊆
       Set.range (pointsMap B S hS _ (yoneda.map g)) := by
     rintro w' ⟨y, hy⟩
     obtain ⟨p, -, hp2⟩ :=
       exists_point_of_isPullback_presheaf B S hS (IsPullback.of_hasPullback f'.hom b) y w' hy
     obtain ⟨v, rfl⟩ := hcsurj' p
     exact ⟨v, by rw [hg, pointsMap_comp_apply, hp2]⟩
-  have hopen := isOpenMap_pointsMap_of_isEtale B S hS b hWsp N.2 hb
-  have hpre : Dense (pointsMap B S hS _ b ⁻¹' Set.range (pointsMap B S hS Y.1 f'.hom)) := by
+  have hopen := isOpenMap_pointsMap_of_isEtale B S hS b hWsp N.property hb
+  have hpre : Dense (pointsMap B S hS _ b ⁻¹' Set.range (pointsMap B S hS Y.obj f'.hom)) := by
     refine dense_iff_inter_open.2 fun O hO hne => ?_
     obtain ⟨_, ⟨o, ho, rfl⟩, hy⟩ := hD.inter_open_nonempty _ (hopen O hO) (hne.image _)
     exact ⟨o, ho, hy⟩
@@ -163,10 +164,10 @@ theorem exists_localRingDimension_eq_zero_pointsMap_eq_of_dense_range {Y N : Alg
   obtain ⟨vp, rfl⟩ := (schemePointsHomeomorph B S hS V).surjective v₀
   -- the image of the generic point in `Y`
   have hfst : IsEtale B S hS (pullback.fst f'.hom b) :=
-    isEtale_pullback_fst B S hS Y.2 N.2 hWsp f'.hom b hb
+    isEtale_pullback_fst B S hS Y.property N.property hWsp f'.hom b hb
   have hcy : IsEtale B S hS (c ≫ pullback.fst f'.hom b) := isEtale_comp B S hS hcet hfst
   refine ⟨pointsMap B S hS _ (c ≫ pullback.fst f'.hom b) vp,
-    (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS Y.2 _).2
+    (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS Y.property _).2
       ⟨V, c ≫ pullback.fst f'.hom b, _, hcy, chartPoint_pointsToScheme B S hS V _ vp, hv₀⟩, ?_⟩
   have hgw : pointsMap B S hS _ (yoneda.map g) vp = w :=
     (schemePointsHomeomorph B S hS W).injective
@@ -184,15 +185,15 @@ algebraic spaces over `S` and let `Y ⟶ X' ⟶ X` be the normalization of `X` i
 @[stacks 0AYG "the printed word schemes is read as algebraic spaces, as the section, the \
 notation |X'|, |Y| and the reference to 04NA require; codimension 0 is localRingDimension = 0"]
 theorem exists_localRingDimension_eq_zero_pointsMap_toNormalizationInQcqs
-    (x' : points B S hS (normalizationInQcqs B S hS f hfqc hfqs).1)
+    (x' : points B S hS (normalizationInQcqs B S hS f hfqc hfqs).obj)
     (hx' : localRingDimension B S hS x' = 0) :
-    ∃ y : points B S hS Y.1, localRingDimension B S hS y = 0 ∧
-      pointsMap B S hS Y.1 (toNormalizationInQcqs f hfqc hfqs).hom y = x' :=
+    ∃ y : points B S hS Y.obj, localRingDimension B S hS y = 0 ∧
+      pointsMap B S hS Y.obj (toNormalizationInQcqs f hfqc hfqs).hom y = x' :=
   exists_localRingDimension_eq_zero_pointsMap_eq_of_dense_range B S hS
     (toNormalizationInQcqs f hfqc hfqs) (isQuasiCompact_toNormalizationInQcqs B S hS f hfqc hfqs)
     (dense_iff_closure_eq.2 (closure_range_pointsMap_eq_univ_of_isRelativeNormalization B S hS
-      (isRelativeNormalization_normalizationInQcqs f hfqc hfqs) Y.2
-      (normalizationInQcqs B S hS f hfqc hfqs).2
+      (isRelativeNormalization_normalizationInQcqs f hfqc hfqs) Y.property
+      (normalizationInQcqs B S hS f hfqc hfqs).property
       (isQuasiCompact_toNormalizationInQcqs B S hS f hfqc hfqs))) x' hx'
 
 end AlgebraicGeometry.Space

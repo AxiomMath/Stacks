@@ -37,10 +37,6 @@ open scoped CategoryTheory.Prod
 
 universe u
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -212,8 +208,8 @@ theorem isIso_smallEtaleTensorBaseChangeCompMap_of_coversTop (w : g' ≫ f = f' 
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
     (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj E ⟶ K')
-    {ι : Type*} {V : ι → SmallEtale B S hS X.1}
-    (hV : (SmallEtale.topology B S hS X.1).CoversTop V)
+    {ι : Type*} {V : ι → SmallEtale B S hS X.obj}
+    (hV : (SmallEtale.topology B S hS X.obj).CoversTop V)
     (U' : ι → AlgebraicSpaces B S hS) (p : ∀ i, U' i ⟶ chartSpace B S hS X (V i))
     (q : ∀ i, U' i ⟶ X')
     (sq : ∀ i, IsPullback (q i) (p i) g' (chartToSpace B S hS X (V i)))

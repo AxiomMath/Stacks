@@ -144,23 +144,23 @@ theorem exists_pointPart (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.co
     (c.cap (clopenPoints C).ι 0 (fundamentalChowClass C ((clopenPoints C).ι ≫ 𝟙 C.S) 0))
   -- the positive and negative parts of `b`
   have hmem : ∀ e' : AlgebraicCycle (pullback sX (clopenPoints C).ι : Scheme.{u}) ℤ,
-      (∀ x, e' x ≠ 0 → b.1 x ≠ 0) →
+      (∀ x, e' x ≠ 0 → b.val x ≠ 0) →
         e' ∈ cyclesOfDimension C (pullback.fst sX (clopenPoints C).ι ≫ sX) (0 - -(r : ℤ)) :=
     fun e' he' ↦ (mem_cyclesOfDimension_iff_forall_point C _ _ e').2 fun x hx ↦
-      (mem_cyclesOfDimension_iff_forall_point C _ _ b.1).1 b.2 x (he' x hx)
+      (mem_cyclesOfDimension_iff_forall_point C _ _ b.val).1 b.property x (he' x hx)
   let bp : CycleGroup C (pullback.fst sX (clopenPoints C).ι ≫ sX) (0 - -(r : ℤ)) :=
-    ⟨b.1⁺, hmem _ fun x hx h ↦ hx (by
+    ⟨b.val⁺, hmem _ fun x hx h ↦ hx (by
       rw [Function.locallyFinsuppWithin.posPart_apply, h, posPart_zero])⟩
   let bn : CycleGroup C (pullback.fst sX (clopenPoints C).ι ≫ sX) (0 - -(r : ℤ)) :=
-    ⟨b.1⁻, hmem _ fun x hx h ↦ hx (by
+    ⟨b.val⁻, hmem _ fun x hx h ↦ hx (by
       rw [Function.locallyFinsuppWithin.negPart_apply, h, negPart_zero])⟩
   have hbpn : b = bp - bn := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
-    change b.1 x = (b.1 x)⁺ - (b.1 x)⁻
-    exact (posPart_sub_negPart (b.1 x)).symm
+    change b.val x = (b.val x)⁺ - (b.val x)⁻
+    exact (posPart_sub_negPart (b.val x)).symm
   -- each part is a pushforward of a fundamental cycle of a scheme flat over the base
   have hpart : ∀ b' : CycleGroup C (pullback.fst sX (clopenPoints C).ι ≫ sX) (0 - -(r : ℤ)),
-      (∀ x, 0 ≤ b'.1 x) →
+      (∀ x, 0 ≤ b'.val x) →
       ∃ d' : BivariantChowClass C sX (𝟙 C.S) sX (Category.comp_id sX) (-(r : ℤ)),
         CommutesWithBivariantClasses sX (-(r : ℤ)) d' ∧
         d'.cap (clopenPoints C).ι 0 (fundamentalChowClass C ((clopenPoints C).ι ≫ 𝟙 C.S) 0) =
@@ -197,8 +197,8 @@ theorem exists_pointPart (c : BivariantChowClass C sX (𝟙 C.S) sX (Category.co
       simp only [Scheme.Hom.comp_apply] at hz
       rw [← hz]
       simpa only [Scheme.Hom.comp_apply] using hP (h.base ((pullback.fst _ g).base z))
-  obtain ⟨dp, hdp, hdp0, hdp1⟩ := hpart bp fun x ↦ posPart_nonneg (b.1 x)
-  obtain ⟨dn, hdn, hdn0, hdn1⟩ := hpart bn fun x ↦ negPart_nonneg (b.1 x)
+  obtain ⟨dp, hdp, hdp0, hdp1⟩ := hpart bp fun x ↦ posPart_nonneg (b.val x)
+  obtain ⟨dn, hdn, hdn0, hdn1⟩ := hpart bn fun x ↦ negPart_nonneg (b.val x)
   have hcap : ∀ ⦃T : Scheme.{u}⦄ (g : T ⟶ C.S) [LocallyOfFiniteType g] (k : ℤ)
       (β : chowGroup C (g ≫ 𝟙 C.S) k), (dp - dn).cap g k β = dp.cap g k β - dn.cap g k β :=
     fun _ g _ k β ↦ by rw [BivariantChowClass.sub_cap]; rfl

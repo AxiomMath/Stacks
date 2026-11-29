@@ -432,7 +432,7 @@ theorem eq_of_isTrace_of_isBaseChange (h₁ : Θ.IsTrace) (h₂ : Θ.IsBaseChang
   have := AlgebraicGeometry.flat hf
   have := AlgebraicGeometry.locallyOfFinitePresentation hf
   have hB : Opens.IsBasis (Set.range fun U : {U : X.Opens // Stacks.FormsTrace.IsFramedOpen f U} =>
-      U.1) := by
+      U.val) := by
     rw [Subtype.range_coe_subtype]
     exact Stacks.FormsTrace.isBasis_framedOpens f hf
   refine Scheme.Hom.formsMap_ext_of_isBasis f hB p _ _ fun U η => ?_

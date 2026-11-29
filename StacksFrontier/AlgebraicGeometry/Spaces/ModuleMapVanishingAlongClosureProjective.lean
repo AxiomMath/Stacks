@@ -88,6 +88,8 @@ an ideal of functions vanishing at every point of `T` vanishes at every point of
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TensorProduct
@@ -115,14 +117,14 @@ Projectivity is moved onto the sections `𝒢(Z₀)` by
 `Stacks.Flattening.forall_mem_ker_smul_top_of_projective_of_isOpenMap` concludes; see the
 implementation notes of this file for the remaining inputs. -/
 theorem forall_mem_basePointIdeal_smul_top_of_projective_pullback
-    {Z₀ U : SmallEtale B S hS D.X.1} (g : Z₀ ⟶ U) (hZaff : IsAffine (chartScheme Z₀))
+    {Z₀ U : SmallEtale B S hS D.X.obj} (g : Z₀ ⟶ U) (hZaff : IsAffine (chartScheme Z₀))
     (E' : BigFppfOver B S hS) (hE'aff : IsAffine ((BigFppfOver.toScheme B S hS).obj E'))
-    (k : (SmallEtale.toOver B S hS D.X.1).obj Z₀ ⟶ E')
+    (k : (SmallEtale.toOver B S hS D.X.obj).obj Z₀ ⟶ E')
     (hEet : Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') :
       (BigFppfOver.toScheme B S hS).obj E' ⟶ S))
     (hproj :
       letI M := (Scheme.Modules.pullback (chartSchemeMap g)).obj
-        (restrictToChart B S hS D.X.2 D.G U)
+        (restrictToChart B S hS D.X.property D.G U)
       letI : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤) :=
         Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
       Module.Projective Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤))
@@ -236,13 +238,13 @@ theorem fibreMapEqZero_of_mem_closure
     D.FibreMapEqZero B S hS s := by
   refine D.fibreMapEqZero_of_mem_closure_of_forall_point B S hS T s (fun x => ?_) hT
   obtain ⟨U, V, U', E', p, q, k, x'', hpet, hqet, hU'aff, hE'aff, hsq, hbase, -, hproj⟩ :=
-    exists_isAffine_etale_charts_projective_sections_of_isFlatOverAt B S hS D.X.2
-      (terminalSpace B S hS).2 (D.structureMorphism B S hS).hom D.G x hfp
+    exists_isAffine_etale_charts_projective_sections_of_isFlatOverAt B S hS D.X.property
+      (terminalSpace B S hS).property (D.structureMorphism B S hS).hom D.G x hfp
       (fun W => isQuasicoherent_restrictToChart B S hS D.X D.G D.quasicoherent_G W)
       (fun W => isFinitePresentation_restrictToChart B S hS D.X D.G D.quasicoherent_G hGfp W)
       (fun W W' gg x' hsquare _ =>
         D.flat_G ⟨W, W', gg, hsquare⟩ (pointsToScheme B S hS _ x'))
-  let Z₀ : SmallEtale B S hS D.X.1 := ⟨CostructuredArrow.mk (yoneda.map p ≫ U.obj.hom), hpet⟩
+  let Z₀ : SmallEtale B S hS D.X.obj := ⟨CostructuredArrow.mk (yoneda.map p ≫ U.obj.hom), hpet⟩
   let g : Z₀ ⟶ U := ObjectProperty.homMk (CostructuredArrow.homMk p rfl)
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj E') := hE'aff
   have hEet : Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from E') :

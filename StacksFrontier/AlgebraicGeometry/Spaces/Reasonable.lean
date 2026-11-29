@@ -4,6 +4,7 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.UniversallyBoundedFibers
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Reasonable and very reasonable algebraic spaces, absolutely and relatively

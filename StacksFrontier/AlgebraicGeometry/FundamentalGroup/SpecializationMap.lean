@@ -397,7 +397,7 @@ private theorem exists_comp_eq_of_indEtale {S : Scheme.{u}} (z : S) (A B K : Typ
     exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk g
   let _ : Algebra (S.presheaf.stalk z) B := r.hom.toAlgebra
   have hpR : IsLocalHom (Spec.preimage p).hom := by
-    refine ((local_hom_TFAE (Spec.preimage p).hom).out 4 1).mp fun x hx ↦ ?_
+    refine ((local_hom_tfae (Spec.preimage p).hom).out 4 1).mp fun x hx ↦ ?_
     have h : (maximalIdeal K).comap (Spec.preimage p).hom = maximalIdeal B := by
       rw [← Spec.map_preimage p] at hp
       exact congrArg PrimeSpectrum.asIdeal hp

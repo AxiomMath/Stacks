@@ -51,8 +51,7 @@ open scoped AlgebraicGeometry TensorProduct
 
 universe u
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf structureSheafRing
+attribute [local implicit_reducible] structureSheafRing
 
 namespace Stacks.Algebraization
 

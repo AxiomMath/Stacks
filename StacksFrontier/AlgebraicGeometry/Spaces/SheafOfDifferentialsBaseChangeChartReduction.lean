@@ -89,6 +89,8 @@ any comparison between independently chosen charts.
   along a morphism, which is what the tower is built from.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -145,7 +147,7 @@ theorem isIso_of_isSheafOfDifferentialsMap_of_isPullback_of_schemeSquare
     {c : (modulePullback B S hS g').obj (sheafOfDifferentials B S hS p) ⟶
       sheafOfDifferentials B S hS p'}
     (hc : IsSheafOfDifferentialsMap B S hS g' p p' c) : IsIso c := by
-  obtain ⟨C⟩ := exists_baseChangeChartTower B S hS X.2 Y.2 Y.2 Y'.2
+  obtain ⟨C⟩ := exists_baseChangeChartTower B S hS X.property Y.property Y.property Y'.property
     (IsPullback.of_id_snd (f := g.hom)) (AlgebraicSpaces.isPullback_hom B S hS h)
   have hcomm : (ObjectProperty.homMk C.cU : schemeSpace _ ⟶ X') ≫ p' =
       schemeSpaceMap C.fU ≫ (ObjectProperty.homMk C.cV : schemeSpace _ ⟶ Y') :=

@@ -34,6 +34,16 @@ of an injective sheaf of `A`-modules (or of `𝒪_{X/S}`-modules) is acyclic for
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -164,7 +174,8 @@ truncation map of [Stacks, Tag 07LM], which is an isomorphism
 (`CrystalDeRhamSheafData.isIso_derivedGlobalSections_map_truncation`); forgetting is conservative
 on `D⁺`. -/
 theorem isIso_derivedBaseLinearGlobalSections_map_linearTruncationPlus
-    [HasDerivedCategory.{w₆} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})] :
+    [haveI := instHasSheafifyOpensAddCommGrpCat S;
+      HasDerivedCategory.{w₆} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})] :
     IsIso ((derivedBaseLinearGlobalSectionsFunctor S).map (linearTruncationPlus hF)) := by
   apply (Stacks.Cohomology.isIso_forget₂_mapDerivedCategoryPlus_map_iff _).1
   let e := Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso (baseForget S)
@@ -217,9 +228,11 @@ theorem isIso_derivedBaseLinearGlobalSections_map_linearTruncationPlus
   rw [key]
   exact h3
 
-variable [HasDerivedCategory.{w₆} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+variable [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w₆} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
   (B : CrystallineThickening S)
-  [HasDerivedCategory.{w₇}
+  [haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme;
+    HasDerivedCategory.{w₇}
     (Sheaf (Opens.grothendieckTopology B.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
 
 omit [HasDerivedCategory (ModuleSheaf S)]

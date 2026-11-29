@@ -66,6 +66,8 @@ local instance : IsGrothendieckAbelian.{u + 1}
 injective objects.** -/
 instance preservesInjectiveObjects_uliftSheafFunctor_zariski :
     (uliftSheafFunctor.{u + 1, u} (Opens.grothendieckTopology X)).PreservesInjectiveObjects :=
+  haveI :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, u + 1} (Opens.grothendieckTopology X)
   have : HasSeparator (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.hasSeparator.{u}
   preservesInjectiveObjects_uliftSheafFunctor_of_hasSeparator.{u + 1, u + 1, u} _
@@ -91,6 +93,8 @@ theorem isZero_rightDerived_sheafSections_uliftToSheaf_of_isAffineOpen (M : X.Mo
     IsZero ((((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{u + 1}).obj
       (op V)).rightDerived p).obj ((sheafCompose _ AddCommGrpCat.uliftFunctor.{u + 1, u}).obj
         ((SheafOfModules.toSheaf X.ringCatSheaf).obj M))) :=
+  haveI :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, u + 1} (Opens.grothendieckTopology X)
   have : (uliftSheafFunctor.{u + 1, u} (Opens.grothendieckTopology X)).PreservesHomology :=
     Functor.preservesHomologyOfExact _
   (Functor.map_isZero AddCommGrpCat.uliftFunctor.{u + 1, u}

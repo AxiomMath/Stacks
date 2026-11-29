@@ -571,16 +571,16 @@ private theorem exists_open_common_coordinate_on_compact_fibre
   classical
   let _inst : CompactSpace {y : Y // y ∈ S} := isCompact_iff_compactSpace.mp hS
   let pull : ({x : X // x ∈ K} × {y : Y // y ∈ S}) → X × Y :=
-    fun p => (p.1.1, p.2.1)
+    fun p => (p.1.val, p.2.val)
   have hpull : Continuous pull :=
-    (continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd)
   let O' : Set ({x : X // x ∈ K} × {y : Y // y ∈ S}) := pull ⁻¹' O
   have hO' : IsOpen O' := hO.preimage hpull
   have hfib' : ∀ y : {y : Y // y ∈ S},
       ∃ x : {x : X // x ∈ K}, (x, y) ∈ O' := by
     intro y
-    obtain ⟨x, hxK, hxO⟩ := hfib y.1 y.2
+    obtain ⟨x, hxK, hxO⟩ := hfib y.val y.property
     exact ⟨⟨x, hxK⟩, hxO⟩
   obtain ⟨V, hV, hVprop⟩ := exists_common_first_coordinate_of_open_fibres
     (IrreducibleSpace.isIrreducible_univ _) O' hO' hfib'
@@ -630,13 +630,13 @@ private theorem exists_common_translate_fibre_on
   let e := translatedProductHomeo hA G f
   let V := (snd T G.X).left.base ⁻¹' (U : Set G.X.left)
   let O := e '' V
-  have hV : IsOpen V := U.2.preimage (snd T G.X).left.continuous
+  have hV : IsOpen V := U.is_open'.preimage (snd T G.X).left.continuous
   have hO : IsOpen O := e.isOpenMap V hV
   let pull : ({x : G.X.left // x ∈ K} × {y : PrimeSpectrum A // y ∈ S}) →
-      G.X.left × PrimeSpectrum A := fun p => (p.1.1, p.2.1)
+      G.X.left × PrimeSpectrum A := fun p => (p.1.val, p.2.val)
   have hpull : Continuous pull := by
-    exact Continuous.prodMk (continuous_subtype_val.comp continuous_fst)
-      (continuous_subtype_val.comp continuous_snd)
+    exact Continuous.prodMk (continuous_subtypeVal.comp continuous_fst)
+      (continuous_subtypeVal.comp continuous_snd)
   let O' : Set ({x : G.X.left // x ∈ K} × {y : PrimeSpectrum A // y ∈ S}) := pull ⁻¹' O
   have hO' : IsOpen O' := hO.preimage hpull
   let _inst : CompactSpace {y : PrimeSpectrum A // y ∈ S} := isCompact_iff_compactSpace.mp hS
@@ -644,7 +644,7 @@ private theorem exists_common_translate_fibre_on
       ∃ x : {x : G.X.left // x ∈ K}, (x, t) ∈ O' := by
     intro t
     let s : T ⟶ T ⊗ G.X := lift (𝟙 T) (toUnit T ≫ η[G.X])
-    let p := s.left.base t.1
+    let p := s.left.base t.val
     have hsnd : s ≫ snd T G.X = toUnit T ≫ (MonObj.one : 𝟙_ _ ⟶ G.X) := by
       simp [s]
     have hfst : s ≫ fst T G.X = 𝟙 T := by simp [s]
@@ -656,24 +656,24 @@ private theorem exists_common_translate_fibre_on
     have hpV : p ∈ V := by
       change (snd T G.X).left.base p ∈ U
       have hpunit : (snd T G.X).left.base p = (η[G.X]).left.base (⊥ : PrimeSpectrum k) := by
-        have htbase := toUnit_left_base_eq_bot T t.1
-        change (s ≫ snd T G.X).left.base t.1 = _
+        have htbase := toUnit_left_base_eq_bot T t.val
+        change (s ≫ snd T G.X).left.base t.val = _
         rw [hsnd]
-        change (η[G.X]).left.base ((toUnit T).left.base t.1) = _
+        change (η[G.X]).left.base ((toUnit T).left.base t.val) = _
         rw [htbase]
       rw [hpunit]
       exact hU
-    have hfirst : (translatedProductHomeo hA G f p).1 = f.left.base t.1 := by
+    have hfirst : (translatedProductHomeo hA G f p).1 = f.left.base t.val := by
       rw [translatedProductHomeo_fst]
-      change (s ≫ (graphTranslationIso T G.X f).hom ≫ snd T G.X).left.base t.1 = _
+      change (s ≫ (graphTranslationIso T G.X f).hom ≫ snd T G.X).left.base t.val = _
       rw [htranslated]
-    have hsecond : (translatedProductHomeo hA G f p).2 = t.1 := by
+    have hsecond : (translatedProductHomeo hA G f p).2 = t.val := by
       rw [translatedProductHomeo_snd]
-      change (s ≫ fst T G.X).left.base t.1 = _
+      change (s ≫ fst T G.X).left.base t.val = _
       rw [hfst]
       rfl
-    refine ⟨⟨f.left.base t.1, hf t.1 t.2⟩, ?_⟩
-    change ((f.left.base t.1, t.1) ∈ O)
+    refine ⟨⟨f.left.base t.val, hf t.val t.property⟩, ?_⟩
+    change ((f.left.base t.val, t.val) ∈ O)
     refine ⟨p, hpV, ?_⟩
     exact Prod.ext hfirst hsecond
   obtain ⟨V₀, hV₀, hVfiber⟩ :=
@@ -681,17 +681,17 @@ private theorem exists_common_translate_fibre_on
       (by
         intro t ht
         obtain ⟨x, hx⟩ := hfib ⟨t, ht⟩
-        change (x.1, t) ∈ O at hx
-        exact ⟨x.1, x.2, hx⟩)
+        change (x.val, t) ∈ O at hx
+        exact ⟨x.val, x.property, hx⟩)
   let _inst : JacobsonSpace {x : G.X.left // x ∈ K} :=
     JacobsonSpace.of_isClosedEmbedding hKclosed.isClosedEmbedding_subtypeVal
-  obtain ⟨x, hxV, hxc⟩ := nonempty_inter_closedPoints hV₀ V₀.2.isLocallyClosed
+  obtain ⟨x, hxV, hxc⟩ := nonempty_inter_closedPoints hV₀ V₀.is_open'.isLocallyClosed
   have hxAmbientClosed : IsClosed ({(x : G.X.left)} : Set G.X.left) := by
     have h := hKclosed.isClosedEmbedding_subtypeVal.isClosedMap
       ({x} : Set {y : G.X.left // y ∈ K}) (mem_closedPoints_iff.mp hxc)
     simpa using h
-  obtain ⟨p₀, hp₀⟩ := hclosed x.1 hxAmbientClosed
-  refine ⟨x.1, x.2, ?_, ?_⟩
+  obtain ⟨p₀, hp₀⟩ := hclosed x.val hxAmbientClosed
+  refine ⟨x.val, x.property, ?_, ?_⟩
   · exact ⟨p₀, hp₀⟩
   · intro t ht
     obtain ⟨q, hqV, hqe⟩ := hVfiber x hxV t ht
@@ -971,7 +971,7 @@ private theorem spectralSpace_of_compact_open_scheme
     (X : Scheme.{u}) [QuasiSeparatedSpace X] (W : X.Opens)
     (hW : IsCompact (W : Set X)) : SpectralSpace W := by
   let _inst : CompactSpace W := isCompact_iff_compactSpace.mp hW
-  let h := W.2.isOpenEmbedding_subtypeVal
+  let h := W.is_open'.isOpenEmbedding_subtypeVal
   exact { toT0Space := h.isEmbedding.t0Space
           toQuasiSober := h.quasiSober
           toQuasiSeparatedSpace := h.quasiSeparatedSpace
@@ -1018,17 +1018,17 @@ private theorem exists_affineOpen_cover_from_component_fibres
     (U : Q → X.Opens)
     (hfiber : ∀ q t, ψ t = q → f t ∈ U q)
     (hpiece : ∀ q (D : Clopens Q), IsAffineOpen
-      (U q ⊓ ⟨π ⁻¹' (D : Set Q), (D.2.isOpen).preimage hπ⟩)) :
+      (U q ⊓ ⟨π ⁻¹' (D : Set Q), (D.isClopen'.isOpen).preimage hπ⟩)) :
     ∃ V : X.Opens, IsAffineOpen V ∧ Set.range f ⊆ (V : Set X) := by
   classical
   let cover : Q → Opens Q := fun q =>
     ⟨(Set.image ψ {t | f t ∉ U q})ᶜ, by
-      have hbad : IsClosed {t | f t ∉ U q} := (U q).2.isClosed_compl.preimage hf
+      have hbad : IsClosed {t | f t ∉ U q} := (U q).is_open'.isClosed_compl.preimage hf
       have hcompact : IsCompact (Set.image ψ {t | f t ∉ U q}) :=
         hbad.isCompact.image hψ
       exact hcompact.isClosed.isOpen_compl⟩
   have hcover : IsOpenCover cover := by
-    apply TopologicalSpace.IsOpenCover.of_sets (fun q => (cover q).2)
+    apply TopologicalSpace.IsOpenCover.of_sets (fun q => (cover q).is_open')
     ext q
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     refine ⟨q, ?_⟩
@@ -1040,7 +1040,7 @@ private theorem exists_affineOpen_cover_from_component_fibres
   have hDref : ∀ j, ∃ i, (D j : Set Q) ⊆ (cover i : Set Q) := fun j => (hDref₀ j).2
   choose index hindex using hDref
   let V (j : Fin n) : X.Opens :=
-    U (index j) ⊓ ⟨π ⁻¹' (D j : Set Q), (D j).2.isOpen.preimage hπ⟩
+    U (index j) ⊓ ⟨π ⁻¹' (D j : Set Q), (D j).isClopen'.isOpen.preimage hπ⟩
   have hVaff (j : Fin n) : IsAffineOpen (V j) := hpiece (index j) (D j)
   have hVdisj : Pairwise fun i j => Disjoint (V i) (V j) := by
     intro i j hij
@@ -1079,9 +1079,9 @@ private theorem exists_affineOpen_range_subset_of_open_component_fibres
     (hfiber : ∀ q t, ψ t = q → f t ∈ U q) :
     ∃ V : X.Opens, IsAffineOpen V ∧ Set.range (fun t => W.ι.base (f t)) ⊆ V := by
   have hpiece : ∀ q (D : Clopens Q), IsAffineOpen
-      (U q ⊓ ⟨π ⁻¹' (D : Set Q), D.2.isOpen.preimage hπ⟩) := fun q D =>
+      (U q ⊓ ⟨π ⁻¹' (D : Set Q), D.isClopen'.isOpen.preimage hπ⟩) := fun q D =>
     affineOpen_inf_clopen W.toScheme (U q) _ (hU q)
-      ⟨D.2.isClosed.preimage hπ, D.2.isOpen.preimage hπ⟩
+      ⟨D.isClopen'.isClosed.preimage hπ, D.isClopen'.isOpen.preimage hπ⟩
   obtain ⟨V, hV, hVf⟩ := exists_affineOpen_cover_from_component_fibres
     W.toScheme f hf π hπ ψ hψ hfac U hfiber hpiece
   refine ⟨W.ι ''ᵁ V, ?_, ?_⟩
@@ -1138,7 +1138,7 @@ private theorem leftIdentityComponent_saturation_isOpen_isCompact
   have hVcompact : IsCompact V := by
     change IsCompact ((pullback.snd T.hom G.X.hom).base ⁻¹' (U : Set G.X.left))
     exact QuasiCompact.isCompact_preimage (f := pullback.snd T.hom G.X.hom)
-      (U : Set G.X.left) U.2 hU
+      (U : Set G.X.left) U.is_open' hU
   have hPcompact : IsCompact P := hVcompact.image m.left.continuous
   exact ⟨by simpa [P, V, m, ψ, T, H] using hPopen,
     by simpa [P, V, m, ψ, T, H] using hPcompact⟩

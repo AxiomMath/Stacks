@@ -888,7 +888,6 @@ noncomputable def tensorTwistAutomorphism
   (tensorRightUnitor X L).symm ≪≫ T.mapIso e.symm ≪≫
     tensorSwapFirstTwo X L N ≪≫ T.mapIso e ≪≫ tensorRightUnitor X L
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pairing with a fixed section `nW` of `N` over `W`, as a map of modules of sections. Stated
 at the global module objects so that all instance synthesis happens here. -/
 private noncomputable def tmulRight
@@ -1146,7 +1145,6 @@ theorem tensorTwistAutomorphism_hom_app_apply
             (Opposite.op W)).hom z) e5).trans e6)))
   exact htwist
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The composite of `overToFree` with `freeToOver` is the restriction of the twist
 automorphism of `L`: this is the computation that makes `freeToOver` a split epimorphism. -/
 private lemma overToFree_comp_freeToOver

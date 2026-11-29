@@ -73,9 +73,9 @@ theorem isFibreSquare_of_isPullback {R P Q W : CommRingCat.{u}} {σ : R ⟶ P} {
     MilnorPatching.IsFibreSquare σ.hom σ'.hom τ.hom π.hom := by
   have hcan := IsPullback.of_isLimit (CommRingCat.pullbackConeIsLimit τ π)
   let e := H.isoIsPullback _ _ hcan
-  have h₁ : ∀ x : R, ((e.hom x).1 : P × Q).1 = σ x := fun x =>
+  have h₁ : ∀ x : R, ((e.hom x).val : P × Q).1 = σ x := fun x =>
     congrArg (fun k : R ⟶ P => k x) (H.isoIsPullback_hom_fst _ _ hcan)
-  have h₂ : ∀ x : R, ((e.hom x).1 : P × Q).2 = σ' x := fun x =>
+  have h₂ : ∀ x : R, ((e.hom x).val : P × Q).2 = σ' x := fun x =>
     congrArg (fun k : R ⟶ Q => k x) (H.isoIsPullback_hom_snd _ _ hcan)
   refine ⟨congrArg CommRingCat.Hom.hom H.w, fun x y hσ hσ' => ?_, fun b a hba => ?_, hπ⟩
   · apply (ConcreteCategory.bijective_of_isIso e.hom).1

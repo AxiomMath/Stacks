@@ -45,9 +45,9 @@ private theorem isLocalHom_of_compatible_strictHenselizations
     [IsScalarTower R Rsh Ssh]
     (hmaximal : (maximalIdeal R).map (algebraMap R Rsh) = maximalIdeal Rsh) :
     IsLocalHom (algebraMap Rsh Ssh) := by
-  apply ((local_hom_TFAE (algebraMap Rsh Ssh)).out 3 1).mp
+  apply ((local_hom_tfae (algebraMap Rsh Ssh)).out 3 1).mp
   rw [← hmaximal, Ideal.map_map, ← IsScalarTower.algebraMap_eq R Rsh Ssh]
-  exact ((local_hom_TFAE (algebraMap R Ssh)).out 1 3).mp (isLocalHom_algebraMap_of_tower R S Ssh)
+  exact ((local_hom_tfae (algebraMap R Ssh)).out 1 3).mp (isLocalHom_algebraMap_of_tower R S Ssh)
 
 /-- For a quasi-finite map of finite type between local rings, a strict henselization of the
 source is finite over one of the target, with purely inseparable residue field extension. -/

@@ -249,7 +249,7 @@ theorem isIso_colimitDesc_gammaCocone [Nonempty I] [IsDirected I (· ≤ ·)] [I
   have h₁ : IsColimit ((Cocone.precompose α.hom).obj (gammaCocone T X Z F cY p hp)) :=
     IsColimit.ofIsoColimit hc e.symm
   exact (Stacks.Cohomology.ColimitLongExact.isIso_colimitDesc_iff _).2
-    ⟨(IsColimit.precomposeHomEquiv α _).1 h₁⟩
+    ⟨(IsColimit.precomposeHomEquiv α _).toFun h₁⟩
 
 /-- If `Y` is the limit of the `Y_a`, the cocone `gammaCocone` is a colimit cocone. -/
 def isColimitGammaCocone [Nonempty I] [IsDirected I (· ≤ ·)] [IsAffine T]

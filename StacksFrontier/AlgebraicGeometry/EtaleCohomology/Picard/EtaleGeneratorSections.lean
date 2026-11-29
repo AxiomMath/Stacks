@@ -248,7 +248,7 @@ theorem exists_covering_nonempty_generatorPresheaf (U : S.Etale) :
     obtain ⟨tx⟩ := t x
     have hle : (⊤ : (V x).left.Opens) ≤ (V x).hom ⁻¹ᵁ W x := fun z _ => by
       change U.hom.base ((U.hom ⁻¹ᵁ W x).ι.base z) ∈ W x
-      exact z.2
+      exact z.property
     have g := Stacks.SheafOfModules.generatorRestrict _ hle
       (pullbackGenerator (V x).hom L hL (W x) tx)
     exact ⟨⟨g.val, isUniversalGenerator_of_generatorSections L hL
@@ -263,7 +263,7 @@ theorem exists_covering_nonempty_generatorPresheaf (U : S.Etale) :
 /-- The section of `U^*L` underlying a section of the presheaf of generators. -/
 def sec {U : S.Etale} (s : (generatorPresheaf L).obj (op U)) :
     Γ((Scheme.Modules.pullback U.hom).obj L, ⊤) :=
-  s.1
+  s.val
 
 /-- The restriction maps of the presheaf of generators are the pullback maps of Tag 03DS. -/
 theorem sec_map {U V : S.Etale} (f : V ⟶ U) (s : (generatorPresheaf L).obj (op U)) :
@@ -274,7 +274,7 @@ theorem sec_map {U V : S.Etale} (f : V ⟶ U) (s : (generatorPresheaf L).obj (op
 /-- The action of a global unit on a generator. -/
 def unitSmul {U : S.Etale} (a : (Γ(U.left, ⊤))ˣ) (s : (generatorPresheaf L).obj (op U)) :
     (generatorPresheaf L).obj (op U) :=
-  ⟨(a : Γ(U.left, ⊤)) • sec L s, IsUniversalGenerator.unit_smul L s.2 a⟩
+  ⟨(a : Γ(U.left, ⊤)) • sec L s, IsUniversalGenerator.unit_smul L s.property a⟩
 
 /-- The section underlying the action of a unit on a generator is the unit times the section. -/
 theorem sec_unitSmul {U : S.Etale} (a : (Γ(U.left, ⊤))ˣ) (s : (generatorPresheaf L).obj (op U)) :

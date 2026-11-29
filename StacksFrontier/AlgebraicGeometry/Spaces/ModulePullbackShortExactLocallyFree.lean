@@ -30,6 +30,8 @@ sequence with flat third term is short exact
 * [Stacks Project, Tag 0G6R](https://stacks.math.columbia.edu/tag/0G6R)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -46,14 +48,15 @@ attribute [local instance] preservesZeroMorphisms_modulePullback
 third term is finite locally free short exact** (Stacks 0G6R, a finite locally free module being
 flat). -/
 theorem shortExact_map_modulePullback_of_isFiniteLocallyFreeOfRank (f : X ⟶ Y)
-    (T : ShortComplex (Modules.{u, u} B S hS Y.1 Y.2)) (hT : T.ShortExact) {r : ℕ}
-    (h₃ : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS Y.1 Y.2) T.X₃ r) :
+    (T : ShortComplex (Modules.{u, u} B S hS Y.obj Y.property)) (hT : T.ShortExact) {r : ℕ}
+    (h₃ : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS Y.obj Y.property)
+        T.X₃ r) :
     (T.map (modulePullback B S hS f)).ShortExact :=
-  letI := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS Y.1 Y.2 T.X₃
+  letI := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS Y.obj Y.property T.X₃
     h₃.isFiniteLocallyFreeOnSite
   Stacks.Sheaves.RingedToposModules.shortExact_map_pullbackModules
     (smallEtaleRingedToposModulesHom B S hS f) T hT
-    (isFlat_of_hasRightDual B S hS Y.1 Y.2 T.X₃)
+    (isFlat_of_hasRightDual B S hS Y.obj Y.property T.X₃)
 
 end AlgebraicGeometry.Space
 

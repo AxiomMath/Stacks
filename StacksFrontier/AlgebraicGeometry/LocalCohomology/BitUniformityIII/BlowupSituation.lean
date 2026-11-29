@@ -448,7 +448,7 @@ def qS : ℕ := sInf {q₀ | IsBaseThreshold I q₀}
 
 /-- `q(S)` has its defining property. -/
 theorem isBaseThreshold_qS [IsNoetherianRing A] : IsBaseThreshold I (qS I) :=
-  Nat.sInf_mem (exists_isBaseThreshold I)
+  Nat.sInf_mem (s := {q₀ | IsBaseThreshold I q₀}) (exists_isBaseThreshold I)
 
 /-- `q(S)` is the least integer with its defining property. -/
 theorem qS_le {q₀ : ℕ} (h : IsBaseThreshold I q₀) : qS I ≤ q₀ :=
@@ -535,7 +535,7 @@ def blowupSituationOf [IsNoetherianRing A] (q₀ : ℕ) (h : IsBaseThreshold I q
       rw [cdivMod_mk, ← blowupΓmodToH0_naturality,
         blowupΓMap_divα_thickeningSections I (m + 1) q z]
       rw [show powShift I q (m + 1) (Submodule.Quotient.mk z) =
-          Submodule.Quotient.mk ⟨(z : A), Ideal.pow_le_pow_right (Nat.le_succ q) z.2⟩ from
+          Submodule.Quotient.mk ⟨(z : A), Ideal.pow_le_pow_right (Nat.le_succ q) z.property⟩ from
         powShift_mk I q (m + 1) z, cdivMod_mk]
   div_sq_right n q hn x := by
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩

@@ -77,12 +77,12 @@ instance : Nonempty (FinsetAbove R s₀) := ⟨⟨s₀, le_rfl⟩⟩
 
 instance instIsDirectedFinsetAboveLeOfDecidableEq : IsDirected (FinsetAbove R s₀) (· ≤ ·) := by
   classical
-  exact ⟨fun a b => ⟨⟨a.1 ∪ b.1, a.2.trans Finset.subset_union_left⟩,
+  exact ⟨fun a b => ⟨⟨a.val ∪ b.val, a.property.trans Finset.subset_union_left⟩,
     Finset.subset_union_left, Finset.subset_union_right⟩⟩
 
 /-- The finite subsets containing `s₀`, as objects over `s₀` in `(Finset R)ᵒᵖ`. -/
 def finsetAboveToOver : (FinsetAbove R s₀)ᵒᵖ ⥤ Over (op s₀) where
-  obj t := Over.mk (homOfLE t.unop.2).op
+  obj t := Over.mk (homOfLE t.unop.property).op
   map {t t'} g := Over.homMk (homOfLE (leOfHom g.unop)).op (Subsingleton.elim _ _)
   map_id _ := by ext; exact Subsingleton.elim _ _
   map_comp _ _ := by ext; exact Subsingleton.elim _ _
@@ -113,16 +113,6 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
-
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
 
 variable (B : BigEtaleSite.{u})
 

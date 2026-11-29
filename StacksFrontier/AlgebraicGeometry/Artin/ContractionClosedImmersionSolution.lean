@@ -161,7 +161,8 @@ theorem solution_of_isClosedSubspace (c : ContractionSituation B S hS)
   have hρiso : IsIso ρ := isIso_of_comp_eq_of_range_le ρ (U.ι ≫ X.ι) _ hρ_one (by
     rintro V _ ⟨y, rfl⟩
     rw [← hXU]
-    exact ⟨y.1.2, ((Space.openSubspaceOfPointsRestrict B S hS X.ι Tᶜ Zᶜ fun _ => id).app V y).2⟩)
+    exact ⟨y.val.property,
+      ((Space.openSubspaceOfPointsRestrict B S hS X.ι Tᶜ Zᶜ fun _ => id).app V y).property⟩)
   have hWmono : Mono w := FormalSpace.mono_of_isClosedImmersion B S hS w hw
   have hXTmono : Mono (Space.completionSheafMap B S hS X.ι Z) :=
     FormalSpace.mono_of_isClosedImmersion B S hS _

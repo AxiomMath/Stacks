@@ -257,8 +257,6 @@ local instance (priority := high) hasPullback_presheaf_ActionRelationDescent
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is slow
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_ActionRelationDescent
@@ -278,7 +276,7 @@ theorem isOpen_range_pointsMap_of_openSubspace
   let _ : TopologicalSpace (AlgebraicGeometry.Space.points B S hS X) :=
     AlgebraicGeometry.Space.pointTopology B S hS X
   let e := AlgebraicGeometry.Space.openSubspacesOrderIso B S hS X hX
-  have hopen : IsOpen ((e ⟨U, hU⟩).1) := (e ⟨U, hU⟩).2
+  have hopen : IsOpen ((e ⟨U, hU⟩).carrier) := (e ⟨U, hU⟩).is_open'
   rw [AlgebraicGeometry.Space.openSubspacesOrderIso_apply
     B S hS X hX ⟨U, hU⟩] at hopen
   exact hopen
@@ -294,7 +292,7 @@ theorem openSubspace_le_of_range_subset
   let := AlgebraicGeometry.Space.pointTopology B S hS X
   let e := AlgebraicGeometry.Space.openSubspacesOrderIso B S hS X hX
   have he : e ⟨U, hU⟩ ≤ e ⟨V, hV⟩ := by
-    change (e ⟨U, hU⟩).1 ⊆ (e ⟨V, hV⟩).1
+    change (e ⟨U, hU⟩).carrier ⊆ (e ⟨V, hV⟩).carrier
     simpa only [e, AlgebraicGeometry.Space.openSubspacesOrderIso_apply] using h
   exact e.le_iff_le.mp he
 
@@ -436,18 +434,18 @@ private theorem exists_distinctFiberPower_lift
         (fiberPower f hf n).2 = g := by
   let L := distinctFiberPowerLocus B S hS f hf ho hc n
   let m := fiberPowerLift f hf n g a hcomp
-  have hm : Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m.1) ⊆ L := by
-    apply mapsTo_distinctFiberPowerLocus_of_injective_coordinates B S hS f hf ho hc n m.1 hT
-    simpa only [m.2.2] using ha
+  have hm : Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m.val) ⊆ L := by
+    apply mapsTo_distinctFiberPowerLocus_of_injective_coordinates B S hS f hf ho hc n m.val hT
+    simpa only [m.property.2] using ha
   let i := opensSiteObjectInclusion B S hS (fiberPower f hf n).1 L
   have hiL : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i = L.ι :=
     map_opensSiteObjectInclusion B S hS _ _
-  obtain ⟨l, hl⟩ := exists_lift_of_isOpenImmersion_range_subset B S hS i m.1
+  obtain ⟨l, hl⟩ := exists_lift_of_isOpenImmersion_range_subset B S hS i m.val
     (isOpenImmersion_map_opensSiteObjectInclusion_aux B S hS _ L)
     (by rw [hiL]; exact hm.trans_eq (Scheme.Opens.range_ι L).symm)
   refine ⟨l, ?_⟩
   rw [← Category.assoc, ← Functor.map_comp, hl]
-  exact m.2.1
+  exact m.property.1
 
 theorem exists_fieldValuedPoint_lift_of_surjective
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)

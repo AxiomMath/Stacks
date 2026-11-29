@@ -81,8 +81,8 @@ theorem pullbackFirstChernCondition (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.Proj
 morphism of the underlying schemes. -/
 private theorem comp_bundleObject_iso_hom {X X' : (SmoothProjectiveScheme k).FullSubcategory}
     {E : ((toScheme k).obj X).Modules} {E' : ((toScheme k).obj X').Modules} {r r' : ℕ}
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank E (r + 1)]
-    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank E' (r' + 1)]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1)]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' (r' + 1)]
     (g : (bundleObject X' E' r').bundle.obj.left ⟶ (bundleObject X E r).bundle.obj.left) :
     g ≫ (bundleObject X E r).iso.hom = (bundleObject X' E' r').iso.hom ≫ g := by
   rw [bundleObject_iso, bundleObject_iso, Iso.refl_hom, Iso.refl_hom]
@@ -345,7 +345,7 @@ theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.Coprod
             𝔇.pullTw f n (ch Y α n)) ∧
           ∀ X (L : ((toScheme k).obj X).Modules)
             (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-              ((toScheme k).obj X).ringCatSheaf.2 L),
+              ((toScheme k).obj X).ringCatSheaf.property L),
             ch X (VectorBundleKZero.classOf _ L) = 𝔇.expTw X (𝔇.c₁ X (picardClassOf _ L hL)) := by
   obtain ⟨ch, -, hgr, hpull, hinv⟩ :=
     Weak.exists_cohomologicalChernCharacter_of_source (𝔇.toChernSetup hA1 hA3)
@@ -361,7 +361,7 @@ theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.Coprod
         ch₀ X (VectorBundleKZero.pullbackRingHom ((toScheme k).map f) α) := fun f α => hpull f α
   have hinv₀ : ∀ X (L : ((toScheme k).obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-        ((toScheme k).obj X).ringCatSheaf.2 L),
+        ((toScheme k).obj X).ringCatSheaf.property L),
       ch₀ X (VectorBundleKZero.classOf _ L) =
         (Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X (picardClassOf _ L hL) :
           PowerSeries (𝔇.A X)) := hinv
@@ -411,7 +411,7 @@ theorem existsUnique_cohomologicalChernCharacter [CharZero F] (hA1 : 𝔇.Coprod
         rw [twistRule_map, hψ, hψ, hpull'])
     have hinvψ : ∀ X (L : ((toScheme k).obj X).Modules)
         (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-          ((toScheme k).obj X).ringCatSheaf.2 L),
+          ((toScheme k).obj X).ringCatSheaf.property L),
         ψ X (VectorBundleKZero.classOf _ L) =
           (Weak.expFirstChernClass (𝔇.toChernSetup hA1 hA3) X (picardClassOf _ L hL) :
             PowerSeries (𝔇.A X)) :=

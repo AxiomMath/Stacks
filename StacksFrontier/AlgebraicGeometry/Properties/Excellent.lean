@@ -61,13 +61,13 @@ namespace AlgebraicGeometry
 sections is quasi-excellent. -/
 @[stacks 0HA7 "quasi-excellent"]
 def IsQuasiExcellentScheme (X : Scheme.{u}) : Prop :=
-  ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ IsQuasiExcellent Γ(X, U.1)
+  ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsQuasiExcellent Γ(X, U.val)
 
 /-- A scheme is **excellent** if every point has an affine open neighbourhood whose ring of
 sections is excellent. -/
 @[stacks 0HA7 "excellent"]
 def IsExcellentScheme (X : Scheme.{u}) : Prop :=
-  ∀ x : X, ∃ U : X.affineOpens, x ∈ U.1 ∧ IsExcellent Γ(X, U.1)
+  ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsExcellent Γ(X, U.val)
 
 /-- Let `P` be a property of rings inherited by finite type algebras. If every point of `S` has an
 affine open neighbourhood whose ring of sections satisfies `P` and `f : X ⟶ S` is locally of
@@ -77,14 +77,14 @@ private theorem exists_affineOpen_of_locallyOfFiniteType
     (hP : ∀ (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S],
       P R → P S)
     {X S : Scheme.{u}} (f : X ⟶ S) [hf : LocallyOfFiniteType f]
-    (hS : ∀ s : S, ∃ U : S.affineOpens, s ∈ U.1 ∧ P Γ(S, U.1)) :
-    ∀ x : X, ∃ V : X.affineOpens, x ∈ V.1 ∧ P Γ(X, V.1) := by
+    (hS : ∀ s : S, ∃ U : S.affineOpens, s ∈ U.val ∧ P Γ(S, U.val)) :
+    ∀ x : X, ∃ V : X.affineOpens, x ∈ V.val ∧ P Γ(X, V.val) := by
   intro x
   obtain ⟨U, hxU, hU⟩ := hS (f.base x)
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
-    (show x ∈ f ⁻¹ᵁ (U.1 : S.Opens) from hxU) (f ⁻¹ᵁ (U.1 : S.Opens)).isOpen
-  let _ : Algebra Γ(S, U.1) Γ(X, V) := (f.appLE U.1 V hVU).hom.toAlgebra
-  have : Algebra.FiniteType Γ(S, U.1) Γ(X, V) :=
+    (show x ∈ f ⁻¹ᵁ (U.val : S.Opens) from hxU) (f ⁻¹ᵁ (U.val : S.Opens)).isOpen
+  let _ : Algebra Γ(S, U.val) Γ(X, V) := (f.appLE U.val V hVU).hom.toAlgebra
+  have : Algebra.FiniteType Γ(S, U.val) Γ(X, V) :=
     HasRingHomProperty.appLE @LocallyOfFiniteType f hf U ⟨V, hV⟩ hVU
   exact ⟨⟨V, hV⟩, hxV, hP _ _ hU⟩
 

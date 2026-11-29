@@ -83,12 +83,12 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (R : Type (u + 1)) [CommRing R]
 /-- A finite shriek presentation by affine étale objects is one by quasi-compact quasi-separated
 étale objects: an affine scheme is a quasi-compact and quasi-separated space. -/
 public theorem hasFiniteShriekPresentation_qcqs_of_affine
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R))
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
     (h : HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R
-      (SmallEtale.IsAffine B X.1 X.property) F) :
+      (SmallEtale.IsAffine B X.obj X.property) F) :
     HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R
-      (fun W ↦ CompactSpace ((SmallEtale.toScheme B X.1 X.property).obj W) ∧
-        QuasiSeparatedSpace ((SmallEtale.toScheme B X.1 X.property).obj W)) F := by
+      (fun W ↦ CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj W) ∧
+        QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj W)) F := by
   have := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B X R
   obtain ⟨n, m, U, V, hU, hV, f, e⟩ := h
   refine ⟨n, m, U, V, fun i => ?_, fun j => ?_, f, e⟩
@@ -100,15 +100,15 @@ public theorem hasFiniteShriekPresentation_qcqs_of_affine
 variable [IsNoetherianRing R]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
     ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{u + 1} R)
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V) (ModuleCat.{u + 1} R)]
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} R)]
 
 /-- The constructible sheaves of `R`-modules on `X_étale`, as a property of objects of the category
 of sheaves of `R`-modules, at the universes of this file. -/
 private abbrev constructibleModuleSheaves :
-    ObjectProperty (Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R)) :=
+    ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)) :=
   fun F => IsConstructibleModuleSheaf B X R F
 
 /-- The constructible sheaves of `R`-modules form a weak Serre subcategory; this is Stacks 03RZ (3)
@@ -130,10 +130,10 @@ private instance isClosedUnderFiniteCoproducts_constructibleModuleSheaves :
 
 /-- A finite direct sum of the generators `j_{U!}Λ`, at objects satisfying `P`, is constructible. -/
 private theorem isConstructibleModuleSheaf_sigma_moduleShriekConstant {n : ℕ}
-    (P : SmallEtale B X.1 X.property → Prop)
-    (hshriek : ∀ U : SmallEtale B X.1 X.property, P U →
+    (P : SmallEtale B X.obj X.property → Prop)
+    (hshriek : ∀ U : SmallEtale B X.obj X.property, P U →
       IsConstructibleModuleSheaf B X R (moduleShriekConstant.{u, u + 1, u + 1} B X R U))
-    (U : Fin n → SmallEtale B X.1 X.property) (hU : ∀ i, P (U i)) :
+    (U : Fin n → SmallEtale B X.obj X.property) (hU : ∀ i, P (U i)) :
     IsConstructibleModuleSheaf B X R
       (∐ fun i => moduleShriekConstant.{u, u + 1, u + 1} B X R (U i)) :=
   (constructibleModuleSheaves B X R).prop_coproduct fun i => hshriek _ (hU i)
@@ -142,7 +142,7 @@ private theorem isConstructibleModuleSheaf_sigma_moduleShriekConstant {n : ℕ}
 is isomorphic to the underlying presheaf: at the universes of this file it is a lift inside one
 universe. -/
 private def uliftPresheafIso
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R)) :
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)) :
     F.obj ⋙ ModuleCat.uliftFunctor.{u + 1} R ≅ F.obj :=
   Functor.isoWhiskerLeft F.obj (ModuleCat.uliftFunctorSelfIso.{u + 1, u + 1} R) ≪≫
     F.obj.rightUnitor
@@ -150,9 +150,9 @@ private def uliftPresheafIso
 /-- An isomorphism of underlying presheaves with the universe lift of a sheaf is an isomorphism of
 sheaves. -/
 private def isoOfPresheafIsoULift
-    {G F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R)}
+    {G F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)}
     (e : G.obj ≅ F.obj ⋙ ModuleCat.uliftFunctor.{u + 1} R) : G ≅ F :=
-  (sheafToPresheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R)).preimageIso
+  (sheafToPresheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)).preimageIso
     (e ≪≫ uliftPresheafIso B X R F)
 
 /-- **The direction of Stacks 095N from a presentation to constructibility.** A sheaf of
@@ -162,10 +162,10 @@ between constructible sheaves is constructible.
 
 The hypothesis `hshriek` is the sheaves-of-modules case of Stacks 03S8. -/
 public theorem isConstructibleModuleSheaf_of_hasFiniteShriekPresentation
-    (P : SmallEtale B X.1 X.property → Prop)
-    (hshriek : ∀ U : SmallEtale B X.1 X.property, P U →
+    (P : SmallEtale B X.obj X.property → Prop)
+    (hshriek : ∀ U : SmallEtale B X.obj X.property, P U →
       IsConstructibleModuleSheaf B X R (moduleShriekConstant.{u, u + 1, u + 1} B X R U))
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R))
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
     (h : HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R P F) :
     IsConstructibleModuleSheaf B X R F := by
   have := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B X R
@@ -187,14 +187,14 @@ an epimorphism does not change a cokernel.
 The hypotheses are `hshriek`, the sheaves-of-modules case of Stacks 03S8, and `hgen`; see the
 module documentation. -/
 public theorem hasFiniteShriekPresentation_of_isConstructibleModuleSheaf
-    (P : SmallEtale B X.1 X.property → Prop)
-    (hshriek : ∀ U : SmallEtale B X.1 X.property, P U →
+    (P : SmallEtale B X.obj X.property → Prop)
+    (hshriek : ∀ U : SmallEtale B X.obj X.property, P U →
       IsConstructibleModuleSheaf B X R (moduleShriekConstant.{u, u + 1, u + 1} B X R U))
-    (hgen : ∀ G : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R),
+    (hgen : ∀ G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R),
       IsConstructibleModuleSheaf B X R G →
-        ∃ (n : ℕ) (U : Fin n → SmallEtale B X.1 X.property), (∀ i, P (U i)) ∧
+        ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property), (∀ i, P (U i)) ∧
           ∃ p : (∐ fun i => moduleShriekConstant.{u, u + 1, u + 1} B X R (U i)) ⟶ G, Epi p)
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R))
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
     (hF : IsConstructibleModuleSheaf B X R F) :
     HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R P F := by
   have := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B X R
@@ -210,7 +210,7 @@ public theorem hasFiniteShriekPresentation_of_isConstructibleModuleSheaf
       (Abelian.epiIsCokernelOfKernel _ (limit.isLimit _)) q rfl
   have eF : cokernel (q ≫ kernel.ι p) ≅ F :=
     (colimit.isColimit _).coconePointUniqueUpToIso hcolim
-  exact (sheafToPresheaf (SmallEtale.topology B X.1 X.property)
+  exact (sheafToPresheaf (SmallEtale.topology B X.obj X.property)
       (ModuleCat.{u + 1} R)).mapIso eF ≪≫ (uliftPresheafIso B X R F).symm
 
 /-- **Stacks 095N, the quasi-compact quasi-separated presentation, from its two inputs.** Let `X`
@@ -223,22 +223,22 @@ This is the assembly step, with the inputs `hshriek` and `hgen` as arguments; bo
 the statement with nothing granted is
 `AlgebraicGeometry.isConstructibleModuleSheaf_iff_qcqsShriekPresentation`. -/
 public theorem isConstructibleModuleSheaf_iff_hasFiniteShriekPresentation
-    [CompactSpace X.1] [QuasiSeparatedSpace X.1]
-    (hshriek : ∀ U : SmallEtale B X.1 X.property,
-      CompactSpace ((SmallEtale.toScheme B X.1 X.property).obj U) →
-      QuasiSeparatedSpace ((SmallEtale.toScheme B X.1 X.property).obj U) →
+    [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
+    (hshriek : ∀ U : SmallEtale B X.obj X.property,
+      CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj U) →
+      QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj U) →
       IsConstructibleModuleSheaf B X R (moduleShriekConstant.{u, u + 1, u + 1} B X R U))
-    (hgen : ∀ G : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R),
+    (hgen : ∀ G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R),
       IsConstructibleModuleSheaf B X R G →
-        ∃ (n : ℕ) (U : Fin n → SmallEtale B X.1 X.property),
-          (∀ i, CompactSpace ((SmallEtale.toScheme B X.1 X.property).obj (U i)) ∧
-            QuasiSeparatedSpace ((SmallEtale.toScheme B X.1 X.property).obj (U i))) ∧
+        ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
+          (∀ i, CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (U i)) ∧
+            QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (U i))) ∧
           ∃ p : (∐ fun i => moduleShriekConstant.{u, u + 1, u + 1} B X R (U i)) ⟶ G, Epi p)
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R)) :
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)) :
     IsConstructibleModuleSheaf B X R F ↔
       HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R
-        (fun W ↦ CompactSpace ((SmallEtale.toScheme B X.1 X.property).obj W) ∧
-          QuasiSeparatedSpace ((SmallEtale.toScheme B X.1 X.property).obj W)) F :=
+        (fun W ↦ CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj W) ∧
+          QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj W)) F :=
   ⟨hasFiniteShriekPresentation_of_isConstructibleModuleSheaf B X R _
       (fun _ hW => hshriek _ hW.1 hW.2) hgen F,
     isConstructibleModuleSheaf_of_hasFiniteShriekPresentation B X R _
@@ -256,18 +256,18 @@ refinement of a covering sieve of `X_étale` by a finite family with affine sour
 makes the affine form of `hgen` reachable, is
 `AlgebraicGeometry.SmallEtale.exists_finite_affine_refinement_of_mem_topology`. -/
 public theorem isConstructibleModuleSheaf_iff_affineShriekPresentation
-    [CompactSpace X.1] [QuasiSeparatedSpace X.1]
-    (hshriek : ∀ U : SmallEtale B X.1 X.property, SmallEtale.IsAffine B X.1 X.property U →
+    [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
+    (hshriek : ∀ U : SmallEtale B X.obj X.property, SmallEtale.IsAffine B X.obj X.property U →
       IsConstructibleModuleSheaf B X R (moduleShriekConstant.{u, u + 1, u + 1} B X R U))
-    (hgen : ∀ G : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R),
+    (hgen : ∀ G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R),
       IsConstructibleModuleSheaf B X R G →
-        ∃ (n : ℕ) (U : Fin n → SmallEtale B X.1 X.property),
-          (∀ i, SmallEtale.IsAffine B X.1 X.property (U i)) ∧
+        ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
+          (∀ i, SmallEtale.IsAffine B X.obj X.property (U i)) ∧
           ∃ p : (∐ fun i => moduleShriekConstant.{u, u + 1, u + 1} B X R (U i)) ⟶ G, Epi p)
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (ModuleCat.{u + 1} R)) :
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)) :
     IsConstructibleModuleSheaf B X R F ↔
       HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R
-        (SmallEtale.IsAffine B X.1 X.property) F :=
+        (SmallEtale.IsAffine B X.obj X.property) F :=
   ⟨hasFiniteShriekPresentation_of_isConstructibleModuleSheaf B X R _ hshriek hgen F,
     isConstructibleModuleSheaf_of_hasFiniteShriekPresentation B X R _ hshriek F⟩
 

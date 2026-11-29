@@ -133,7 +133,7 @@ public theorem quasiFiniteAt_of_unramifiedAt (f : X ⟶ S) {x : X} (h : Unramifi
   refine ⟨⟨⟨V, hV⟩, ⟨U, hU⟩, hxU, e, hft⟩, ?_⟩
   have hcomap : (hV.primeIdealOf ⟨f x, e hxU⟩).asIdeal =
       Ideal.comap (f.appLE V U e).hom (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU e hxU).1).symm
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU e hxU).asIdeal).symm
   have hiso := IsAffineOpen.arrowStalkMapIso f V hV U hU e hxU
   have hess : (f.stalkMap x).hom.EssFiniteType :=
     (RingHom.EssFiniteType.respectsIso.arrow_mk_iso_iff hiso).mpr <|

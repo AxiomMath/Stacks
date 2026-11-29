@@ -324,15 +324,15 @@ private theorem isSurjective_of_pointwise_lift
 
 /-- Every field-valued point of the object space of a groupoid in algebraic spaces is the
 source and the target of an identity arrow over the same test object. -/
-private theorem exists_arrow_source_eq_and_target_eq (p : FieldValuedPoint C S hS G.objects.1) :
-    ∃ a : G.arrows.1.obj (Opposite.op p.siteObject),
+private theorem exists_arrow_source_eq_and_target_eq (p : FieldValuedPoint C S hS G.objects.obj) :
+    ∃ a : G.arrows.obj.obj (Opposite.op p.siteObject),
       G.source.hom.app (Opposite.op p.siteObject) a = p.value ∧
         G.target.hom.app (Opposite.op p.siteObject) a = p.value := by
   let F := G.toGroupoidInFunctors
   let : Groupoid (F.Evaluation (Opposite.op p.siteObject)) :=
     F.evaluationGroupoid (Opposite.op p.siteObject)
   let x₀ : F.Evaluation (Opposite.op p.siteObject) := p.value
-  exact ⟨_, (F.evaluationArrowEquiv (Opposite.op p.siteObject) x₀ x₀ (𝟙 x₀)).2⟩
+  exact ⟨_, (F.evaluationArrowEquiv (Opposite.op p.siteObject) x₀ x₀ (𝟙 x₀)).property⟩
 
 /-- The source of a groupoid in algebraic spaces is surjective on points: every point of the
 object space is the source of an identity arrow. -/

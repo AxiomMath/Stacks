@@ -286,7 +286,7 @@ morphisms of the site, while the stack's edge is `representedSpaceMap (𝟙 T₁
 `representedSpaceMap` of nothing, so the junction cannot be kept at a variable and discharged by
 substitution the way the other junctions of this neighbourhood are. -/
 theorem modulePullbackCompIso_hom_app_eq_of_eq_left {W X Y : AlgebraicSpaces B S hS}
-    {f f' : W ⟶ X} (hff : f = f') (g : X ⟶ Y) (M : Modules.{u, u} B S hS Y.1 Y.2)
+    {f f' : W ⟶ X} (hff : f = f') (g : X ⟶ Y) (M : Modules.{u, u} B S hS Y.obj Y.property)
     (e : (modulePullback B S hS g ⋙ modulePullback B S hS f).obj M =
       (modulePullback B S hS g ⋙ modulePullback B S hS f').obj M)
     (e' : (modulePullback B S hS (f' ≫ g)).obj M = (modulePullback B S hS (f ≫ g)).obj M) :

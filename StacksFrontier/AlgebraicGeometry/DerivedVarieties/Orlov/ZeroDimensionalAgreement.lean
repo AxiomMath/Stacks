@@ -458,7 +458,7 @@ theorem exists_iso_biproduct_pointSupported (𝓕 : X.Modules) (h𝓕 : 𝓕.IsC
   obtain ⟨n, 𝓕ᵢ, U, x, -, -, hcl, hxU, -, hcoh, hsupp, -, ⟨e⟩⟩ :=
     exists_iso_biproduct_of_topologicalKrullDim_supp_le_zero
       𝓕 h𝓕 hdim.le
-  refine ⟨n, 𝓕ᵢ, fun i => ⟨hcoh i, U i, (U i).2, {x i}, hcl i, ?_, (hsupp i).le⟩, ⟨e⟩⟩
+  refine ⟨n, 𝓕ᵢ, fun i => ⟨hcoh i, U i, (U i).property, {x i}, hcl i, ?_, (hsupp i).le⟩, ⟨e⟩⟩
   simpa using hxU i
 
 /-- **Vanishing of a homological invariant of the transform on point-supported modules passes to

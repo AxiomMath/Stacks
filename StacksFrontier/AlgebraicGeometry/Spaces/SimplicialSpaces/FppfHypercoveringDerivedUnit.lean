@@ -85,8 +85,6 @@ namespace AlgebraicGeometry.Space
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   (A : SimplicialObject.Augmented (AlgebraicSpaces B S hS))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape` for presheaves on the big fppf site is a deep instance search
 /-- Small discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_FppfHypercoveringDerivedUnit
@@ -267,7 +265,7 @@ sheaves on `U_{n, spaces, étale}`. -/
 abbrev etaleDegreeSheafEquiv (n : SimplexCategory) :
     Sheaf ((etaleSimplicialSite A).situation.componentTopology n) AddCommGrpCat.{u + 1} ≌
       Sheaf (SpacesEtale.topology B S hS (A.left.obj (op n))) AddCommGrpCat.{u + 1} :=
-  EtaleComponent.sheafEquiv n AddCommGrpCat.{u + 1}
+  EtaleComponent.sheafEquiv (A := A) n AddCommGrpCat.{u + 1}
 
 /-- The equivalence of abelian sheaves on the component of degree `n` of the fppf total site
 with abelian sheaves on `(Spaces/U_n)_fppf`: the component is `(Spaces/X)/(U_n/X)`, which is

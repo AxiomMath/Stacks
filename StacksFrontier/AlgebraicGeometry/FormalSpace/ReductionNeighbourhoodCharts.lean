@@ -122,7 +122,7 @@ theorem isIso_colimitDesc_neighbourhoodCocone
   let E := neighbourhoodDiagram hi
   let d := colimit.desc E (neighbourhoodCocone hi)
   have hdapp : ∀ n (T : (BigFppfOver B S hS)ᵒᵖ) (y : (E.obj n).obj.obj T),
-      d.hom.app T ((colimit.ι E n).hom.app T y) = y.1 := fun n T y ↦
+      d.hom.app T ((colimit.ι E n).hom.app T y) = y.val := fun n T y ↦
     ConcreteCategory.congr_hom
       (congr_app (congrArg (fun t ↦ t.hom) (colimit.ι_desc (neighbourhoodCocone hi) n)) T) y
   -- local surjectivity

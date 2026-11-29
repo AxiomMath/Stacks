@@ -188,7 +188,7 @@ theorem exists_factor {T : Scheme.{u}} (f : T ⟶ pushout j δ) (y : T) :
     rintro X g _ ⟨v, hv⟩
     have H : Set.range ((f ⁻¹ᵁ g.opensRange).ι ≫ f) ⊆ Set.range g := by
       rintro _ ⟨z, rfl⟩
-      exact z.2
+      exact z.property
     exact ⟨f ⁻¹ᵁ g.opensRange, ⟨v, hv⟩, IsOpenImmersion.lift _ _ H,
       (IsOpenImmersion.lift_fac _ _ H).symm⟩
   rcases exists_eq_of_isPushout_of_isOpenImmersion (IsPushout.of_hasPushout j δ) (f y) with

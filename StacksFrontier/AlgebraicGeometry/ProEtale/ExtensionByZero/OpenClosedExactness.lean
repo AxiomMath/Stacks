@@ -38,6 +38,10 @@ after `i⁻¹` because `i⁻¹ i_* = id` (Stacks 09BL (5)).
 * [Stacks Project, Tag 09BL](https://stacks.math.columbia.edu/tag/09BL)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -81,10 +85,10 @@ theorem Scheme.exists_isCompact_opens_superset (T : Scheme.{u}) {K : Set T} (hK 
       T.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact Set.mem_iUnion.2 ⟨⟨U, hU⟩, hx⟩
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun U : T.affineOpens ↦ (U : Set T))
-    (fun U ↦ U.1.isOpen) hcov
-  refine ⟨⨆ U : t, (U.1 : T.Opens), ?_, ?_⟩
+    (fun U ↦ U.val.isOpen) hcov
+  refine ⟨⨆ U : t, (U.val : T.Opens), ?_, ?_⟩
   · rw [TopologicalSpace.Opens.coe_iSup]
-    exact isCompact_iUnion fun U ↦ U.1.2.isCompact
+    exact isCompact_iUnion fun U ↦ U.val.property.isCompact
   · intro x hx
     obtain ⟨U, hU, hxU⟩ := Set.mem_iUnion₂.1 (ht hx)
     rw [SetLike.mem_coe, TopologicalSpace.Opens.mem_iSup]
@@ -125,7 +129,7 @@ theorem eq_of_equalizerSieve_mem {X : Scheme.{u}}
     x = y := by
   have hsep := ((isSheaf_iff_isSheaf_of_type _ _).1
     ((sheafCompose (Scheme.ProEt.topology X) (CategoryTheory.forget AddCommGrpCat)).obj
-      H).2).isSeparated
+      H).property).isSeparated
   exact (hsep _ h).ext fun _ _ hf ↦ hf
 
 /-- The comma categories computing the left Kan extension along pro-étale base change are
@@ -193,6 +197,7 @@ theorem exists_finite_cover_of_isZero_proetaleInverseImage {Z X : Scheme.{u}} (i
       (∀ k, H.obj.map (φ k).op s = 0) ∧
       ∀ x : V.left, V.hom x ∈ Set.range i.base →
         ∃ k, x ∈ (φ k).left '' (O k : Set (V' k).left) := by
+  have := hasSheafify_proetale.{u, v} Z
   let bc := Scheme.proetaleBaseChange i
   let VZ := bc.obj V
   have hVZ : IsAffine VZ.left :=
@@ -318,6 +323,8 @@ omit [IsClosedImmersion i] in
 change is computed by filtered colimits, base change preserving finite limits. -/
 instance preservesFiniteLimits_proetaleInverseImage :
     PreservesFiniteLimits (Abelian.proetaleInverseImage.{u, v} i) := by
+  have := hasSheafify_proetale.{u, v} X
+  have := hasSheafify_proetale.{u, v} Z
   have : RepresentablyFlat (Scheme.proetaleBaseChange i) := flat_of_preservesFiniteLimits _
   have : PreservesFilteredColimitsOfSize.{u, u + 1}
       (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=

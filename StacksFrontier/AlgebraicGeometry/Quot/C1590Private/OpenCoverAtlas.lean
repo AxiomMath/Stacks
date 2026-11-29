@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.OpenCoverAlgebraic
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The atlas of an open covering by algebraic spaces

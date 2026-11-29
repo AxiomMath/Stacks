@@ -103,7 +103,6 @@ public noncomputable def inverseLimitDifference (G : Functor ℕᵒᵖ AddCommGr
   Pi.lift fun n : ℕ => Pi.π (fun n : ℕ => G.obj ⟨n⟩) n -
     Pi.π (fun n : ℕ => G.obj ⟨n⟩) (n + 1) ≫ G.map (homOfLE (Nat.le_succ n)).op
 
-attribute [local implicit_reducible] HomologicalComplex.single
 
 
 private local instance sections_preservesLimits (X : RingedSpace.{u, u}) (U : Opens X.carrier) :

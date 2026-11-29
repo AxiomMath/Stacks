@@ -99,13 +99,13 @@ public theorem exists_isOpenImmersion_res_of_isIso_stalkMap
     AlgebraicGeometry.spread_out_of_isGermInjective' (sX := 𝟙 S) (sY := f) φ (by simpa using hφ)
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (show x ∈ f ⁻¹ᵁ W₀ from hsW₀)
-      (f ⁻¹ᵁ W₀).2
+      (f ⁻¹ᵁ W₀).is_open'
   let φR := (f.appLE W₀ V hVU).hom
   let : Algebra Γ(S, W₀) Γ(X, V) := φR.toAlgebra
   let p := (hW₀.primeIdealOf ⟨s, hsW₀⟩).asIdeal
   let q := (hV.primeIdealOf ⟨x, hxV⟩).asIdeal
   have hqp : p = q.comap φR :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE W₀ hW₀ V hV hVU hxV).1).symm
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE W₀ hW₀ V hV hVU hxV).asIdeal).symm
   have hloc : IsIso (CommRingCat.ofHom
       (Localization.localRingHom p q φR hqp)) :=
     (MorphismProperty.isomorphisms CommRingCat).arrow_mk_iso_iff
@@ -198,7 +198,7 @@ public theorem exists_isOpenImmersion_res_of_isIso_stalkMap
     rwa [hgs]
   have hrange : Set.range (H.ι ≫ g) ⊆ Set.range V₁.ι := by
     rintro y ⟨z, rfl⟩
-    exact ⟨⟨g z.1, z.2⟩, rfl⟩
+    exact ⟨⟨g z.val, z.property⟩, rfl⟩
   let gH : H.toScheme ⟶ V₁.toScheme := IsOpenImmersion.lift V₁.ι (H.ι ≫ g) hrange
   have hsec : gH ≫ (V₁.ι ≫ f) = H.ι ≫ W.ι := by
     rw [← Category.assoc, IsOpenImmersion.lift_fac]

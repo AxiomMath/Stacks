@@ -284,7 +284,7 @@ private lemma presentationKernel_tensor_injective
   have htor : Module.IsTorsionBySet B N (I : Set B) := by
     intro n r
     have hmem : (r : B) • n ∈ I • (⊤ : Submodule B N) :=
-      Submodule.smul_mem_smul r.2 Submodule.mem_top
+      Submodule.smul_mem_smul r.property Submodule.mem_top
     rw [hkill] at hmem
     simpa using hmem
   let : Module (B ⧸ I) N := htor.module

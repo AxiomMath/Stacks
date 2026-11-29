@@ -133,7 +133,7 @@ theorem alternatingCechInclusionToAbCechComplex_naturality (φ : I ⟶ J) [Linea
   ext s
   change toCochainFun V U hU J (ConcreteCategory.hom ((abCechComplexIso V U hU J).inv.f n) _) =
     toCochainFun V U hU J (ConcreteCategory.hom (((cechComplexFunctorOfCover V U hU).map φ).f n)
-      (ConcreteCategory.hom ((abCechComplexIso V U hU I).inv.f n) s.1))
+      (ConcreteCategory.hom ((abCechComplexIso V U hU I).inv.f n) s.val))
   rw [hinv, toCochainFun_map_eq_cochainMap, hinv]
   rfl
 
@@ -200,7 +200,7 @@ theorem ordCochainToCechTerm_naturality (g : M ⟶ N) (p : ℕ) (s : (orderedCec
   simp only [ordCochainToCechTerm, map_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   refine Eq.trans ?_ (cechTermMap_lof fam g (p + 1) _ _).symm
-  exact congrArg _ (cechStandardTupleSectionsEquiv_naturality fam g σ.1 (s σ))
+  exact congrArg _ (cechStandardTupleSectionsEquiv_naturality fam g σ.val (s σ))
 
 /-- The degreewise comparison of the alternating Čech complex of the standard covering with the
 extended Čech complex shifted by one. -/

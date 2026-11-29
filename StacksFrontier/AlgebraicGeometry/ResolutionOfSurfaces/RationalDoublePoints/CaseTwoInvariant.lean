@@ -194,8 +194,8 @@ theorem isRegularLocalRing_of_span_triple_of_mem_sq [IsNoetherianRing B]
   have hz₂ : z₂ ∈ maximalIdeal B := hspan ▸ Ideal.subset_span (by simp)
   refine isRegularLocalRing_of_maximalIdeal_eq_span_pair hdim (u := z₁) (v := z₂)
     (le_antisymm ?_ ?_)
-  · refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (maximalIdeal_le_jacobson ⊥) ?_
+  · refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (ringJacobson_eq_maximalIdeal B).ge ?_
     rw [smul_eq_mul, ← pow_two]
     conv_lhs => rw [hspan]
     rw [Ideal.span_le]

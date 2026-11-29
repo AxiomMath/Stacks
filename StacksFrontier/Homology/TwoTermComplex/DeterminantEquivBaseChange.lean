@@ -46,7 +46,7 @@ theorem injective_baseChange_subtype_ker (f : M →ₗ[R] N) (hf : Function.Surj
         sub_eq_zero] using (LinearMap.congr_fun hs (f x)).symm
   have hp : p.comp (LinearMap.ker f).subtype = LinearMap.id := by
     ext x
-    simp [p, LinearMap.mem_ker.mp x.2]
+    simp [p, LinearMap.mem_ker.mp x.property]
   have hp' : (p.baseChange S).comp ((LinearMap.ker f).subtype.baseChange S) = LinearMap.id := by
     rw [← LinearMap.baseChange_comp, hp, LinearMap.baseChange_id]
   exact Function.LeftInverse.injective (g := p.baseChange S) fun x ↦

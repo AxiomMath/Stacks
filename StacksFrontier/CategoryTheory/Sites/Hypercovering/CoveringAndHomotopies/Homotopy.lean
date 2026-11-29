@@ -118,7 +118,7 @@ private theorem isCoveringOver_intervalEndpointMap_app_zero (J : Pretopology C)
     {L : SimplicialObject (FormalCoproduct.{w} (Over X))} (hL : IsHypercovering J L) :
     let H := homFromSSet (X := X) (Δ[1] : SSet.{max v w}) L
     let hH := homFromSSetIsHom (X := X) (Δ[1] : SSet.{max v w}) L
-    let e := (intervalEndpointMap X L H hH).1
+    let e := (intervalEndpointMap X L H hH).val
     IsCoveringOver J (e.app (op ⦋0⦌)) := by
   intro H hH e
   let S : (Δ[1] : SSet.{max v w}).Subcomplex := SSet.boundary 1
@@ -137,7 +137,7 @@ private theorem isCoveringOver_intervalEndpointMap_app_zero (J : Pretopology C)
   have he : r ≫ iso.hom = e := by
     apply hB.homEquiv.injective
     rw [hIso, hr, intervalEndpointMap_boundary_restriction L H hH e
-      (intervalEndpointMap X L H hH).2.1 (intervalEndpointMap X L H hH).2.2]
+      (intervalEndpointMap X L H hH).property.1 (intervalEndpointMap X L H hH).property.2]
   have : SSet.Nonempty (S : SSet) := ⟨boundaryOneVertex (m := op ⦋0⦌) 0⟩
   have hc := isCoveringOver_homFromSSetRestriction_app_zero J X L hL
     (Δ[1] : SSet.{max v w}) S
@@ -208,7 +208,7 @@ private theorem isCoveringOver_intervalEndpointMap_matching (J : Pretopology C)
     {L : SimplicialObject (FormalCoproduct.{w} (Over X))} (hL : IsHypercovering J L) (n : ℕ) :
     let H := homFromSSet (X := X) (Δ[1] : SSet.{max v w}) L
     let hH := homFromSSetIsHom (X := X) (Δ[1] : SSet.{max v w}) L
-    let e := (intervalEndpointMap X L H hH).1
+    let e := (intervalEndpointMap X L H hH).val
     IsCoveringOver J
       (Limits.pullback.lift
         (f := (((SimplicialObject.coskAdj n).unit.app (L ⨯ L)).app (op ⦋n + 1⦌)))
@@ -228,9 +228,9 @@ private theorem isCoveringOver_intervalEndpointMap_matching (J : Pretopology C)
   have : SSet.Nonempty V := ⟨(SSet.stdSimplex.const 1 0 (op ⦋0⦌),
     SSet.stdSimplex.const m 0 (op ⦋0⦌))⟩
   let p : V.obj (op ⦋0⦌) :=
-    ((boundaryOneVertex (m := op ⦋0⦌) 0).1, SSet.stdSimplex.const m 0 (op ⦋0⦌))
+    ((boundaryOneVertex (m := op ⦋0⦌) 0).val, SSet.stdSimplex.const m 0 (op ⦋0⦌))
   have : SSet.Nonempty (U : SSet) := ⟨⟨p, (SSet.Subcomplex.mem_unionProd_iff S T p).2
-    (Or.inr (boundaryOneVertex (m := op ⦋0⦌) 0).2)⟩⟩
+    (Or.inr (boundaryOneVertex (m := op ⦋0⦌) 0).property)⟩⟩
   obtain ⟨Q, hFull, hTop, hBottom, hRight, hUnion,
     hEndpoint, hUnitH, hUnitPair, hCoskE, hCompareTop, hCompareBottom, hPullback⟩ :=
     homotopyMatchingSquare X L H hH n
@@ -281,7 +281,7 @@ theorem exists_homotopy_after_hypercovering_refinement_max (J : Pretopology C)
   classical
   let H := homFromSSet (X := X) (Δ[1] : SSet.{max v w}) L
   let hH := homFromSSetIsHom (X := X) (Δ[1] : SSet.{max v w}) L
-  let e := (intervalEndpointMap X L H hH).1
+  let e := (intervalEndpointMap X L H hH).val
   let f : K ⟶ L ⨯ L := prod.lift a b
   let K' := SimplicialObject.fibreProduct f e
   let c : K' ⟶ K := pointwisePullback.fst f e
@@ -314,8 +314,8 @@ theorem exists_homotopy_after_hypercovering_refinement_max (J : Pretopology C)
     dsimp only [h]
     rw [Sigma.ι_comp_desc, heval, ← hp m, ← hg]
     simpa using congrArg (fun z ↦ (z ≫ p).app m) hqe
-  exact ⟨h, key 0 prod.fst a (prod.lift_fst _ _) (intervalEndpointMap X L H hH).2.1,
-    key 1 prod.snd b (prod.lift_snd _ _) (intervalEndpointMap X L H hH).2.2⟩
+  exact ⟨h, key 0 prod.fst a (prod.lift_fst _ _) (intervalEndpointMap X L H hH).property.1,
+    key 1 prod.snd b (prod.lift_snd _ _) (intervalEndpointMap X L H hH).property.2⟩
 
 /-- **Stacks Project, Tag 01GS**, for the interval in an arbitrary universe. -/
 theorem exists_homotopy_after_hypercovering_refinement_universe (J : Pretopology C)

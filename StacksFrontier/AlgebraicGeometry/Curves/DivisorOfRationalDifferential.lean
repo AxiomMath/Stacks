@@ -236,23 +236,7 @@ theorem ord_algebraMap_eq_one_of_irreducible (Z : PrimeDivisor X)
     X.ord (algebraMap _ X.functionField ϖ) Z.genericPoint = 1 := by
   have := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk
     Z.coheight_genericPoint
-  have : Ring.KrullDimLE 1 (X.presheaf.stalk Z.genericPoint) :=
-    krullDimLE_of_coheight_le Z.coheight_genericPoint.le
-  have hne : algebraMap _ X.functionField ϖ ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hϖ.ne_zero
-  rw [Scheme.ord_eq_iff Z.coheight_genericPoint hne]
-  exact Ring.ordFrac_irreducible hϖ
-
-/-- The order of vanishing at a prime divisor of the image of a unit of the local ring is zero. -/
-theorem ord_algebraMap_eq_zero_of_isUnit (Z : PrimeDivisor X)
-    {c : X.presheaf.stalk Z.genericPoint} (hc : IsUnit c) :
-    X.ord (algebraMap _ X.functionField c) Z.genericPoint = 0 := by
-  have : Ring.KrullDimLE 1 (X.presheaf.stalk Z.genericPoint) :=
-    krullDimLE_of_coheight_le Z.coheight_genericPoint.le
-  have hne : algebraMap _ X.functionField c ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hc.ne_zero
-  rw [Scheme.ord_eq_iff Z.coheight_genericPoint hne]
-  exact Ring.ordFrac_of_isUnit hc
+  exact Scheme.ord_algebraMap_irreducible hϖ
 
 /-- A rational function of order one at a prime divisor is the image of a generator of the
 maximal ideal of the local ring. -/
@@ -352,7 +336,7 @@ theorem ord_eq_of_eq_smul_D
   have hu := IsUnit.of_mul_eq_one h' hunit
   rw [← hgg, e.map_mul, apply_stalkToField, Scheme.ord_mul (RingEquiv.map_ne_zero_iff e |>.mpr hg0)
     ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hu.ne_zero),
-    ord_algebraMap_eq_zero_of_isUnit Z hu, add_zero]
+    Scheme.ord_algebraMap_eq_zero_of_isUnit hu, add_zero]
 
 /-- **Uniformizers on an affine chart.** Let `U` be an affine open containing the generic point
 of a prime divisor `Z`, let `S` generate its ring of sections over `k`, and let `b₀` be a section
@@ -524,7 +508,7 @@ theorem mem_weilDivisor_of_isDivisorOfRationalDifferential
   rw [hn Z t _ ht hωc, e.map_mul, apply_stalkToField,
     Scheme.ord_mul (RingEquiv.map_ne_zero_iff e |>.mpr hg₀0)
       ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr hc.ne_zero), h0 hZV₀,
-    ord_algebraMap_eq_zero_of_isUnit Z hc, add_zero]
+    Scheme.ord_algebraMap_eq_zero_of_isUnit hc, add_zero]
 
 /-- **Stacks 09U0.** A nonzero rational differential `ω` on a normal curve over a perfect field
 has a unique divisor of zeros and poles: there is exactly one Weil divisor whose coefficient at

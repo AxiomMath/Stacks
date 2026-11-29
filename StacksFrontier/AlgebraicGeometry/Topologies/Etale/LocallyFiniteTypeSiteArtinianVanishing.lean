@@ -63,7 +63,7 @@ theorem subsingleton_primeSpectrum_of_ringKrullDim_eq_zero (A : Type*) [CommRing
     [IsLocalRing A] (hdim : ringKrullDim A = 0) : Subsingleton (PrimeSpectrum A) := by
   have : Ring.KrullDimLE 0 A := ⟨hdim.le⟩
   have hx : ∀ z : PrimeSpectrum A, z = IsLocalRing.closedPoint A := fun z =>
-    PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal (Ideal.IsPrime.isMaximal' z.2))
+    PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal (Ideal.IsPrime.isMaximal' z.isPrime))
   exact ⟨fun x y => (hx x).trans (hx y).symm⟩
 
 /-- Over a base of dimension zero, `1 + 2 dim 𝒪_{X,x} ≤ d_X` for every point `x`. -/

@@ -124,4 +124,4 @@ contains every symbol product. -/
 theorem coe_mem_of_forall_milnorKSymbolProd_mem {H : AddSubgroup (MilnorKRing k)}
     (hH : ∀ l : List kˣ, milnorKSymbolProd k l ∈ H) {n : ℕ} (α : MilnorKTheory k n) :
     (α : MilnorKRing k) ∈ H :=
-  milnorKGrading_le_of_forall_milnorKSymbolProd_mem hH n α.2
+  milnorKGrading_le_of_forall_milnorKSymbolProd_mem hH n α.property

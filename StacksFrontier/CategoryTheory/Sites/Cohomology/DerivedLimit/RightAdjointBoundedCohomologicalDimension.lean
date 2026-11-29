@@ -104,20 +104,20 @@ variable {C : Type w} [Category.{w} C] {J : GrothendieckTopology C} {O : Sheaf J
   [hA : A.IsWeakSerreClass] [hA' : A'.IsWeakSerreClass]
   (B : Set C)
   (basisCover : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{w} U,
-    𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i))
-  (degreeBound : ∀ V : C, B V → ℤ)
-  (coverings : ∀ V : C, B V → Stacks.Cohomology.CofinalCoveringSystem J V)
-  (vanishing : ∀ (V : C) (hV : B V) (𝒰 : PreZeroHypercover.{w} V),
-    (coverings V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
+    𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
+  (degreeBound : ∀ V : C, V ∈ B → ℤ)
+  (coverings : ∀ V : C, V ∈ B → Stacks.Cohomology.CofinalCoveringSystem J V)
+  (vanishing : ∀ (V : C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{w} V),
+    𝒰 ∈ (coverings V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
       ∀ F : SheafOfModules.{w} O, A F →
         IsZero (Stacks.Cohomology.moduleCohomology O (𝒰.X i) p F))
   (B' : Set C')
   (basisCover' : ∀ U : C', ∃ 𝒰 : PreZeroHypercover.{w} U,
-    𝒰.sieve₀ ∈ J' U ∧ ∀ i, B' (𝒰.X i))
-  (degreeBound' : ∀ V : C', B' V → ℤ)
-  (coverings' : ∀ V : C', B' V → Stacks.Cohomology.CofinalCoveringSystem J' V)
-  (vanishing' : ∀ (V : C') (hV : B' V) (𝒰 : PreZeroHypercover.{w} V),
-    (coverings' V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
+    𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B')
+  (degreeBound' : ∀ V : C', V ∈ B' → ℤ)
+  (coverings' : ∀ V : C', V ∈ B' → Stacks.Cohomology.CofinalCoveringSystem J' V)
+  (vanishing' : ∀ (V : C') (hV : V ∈ B') (𝒰 : PreZeroHypercover.{w} V),
+    𝒰 ∈ (coverings' V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
       ∀ F : SheafOfModules.{w} O', A' F →
         IsZero (Stacks.Cohomology.moduleCohomology O' (𝒰.X i) p F))
 
@@ -272,15 +272,15 @@ variable [R.IsRightAdjoint]
 the truncation tower. -/
 private theorem derivedCategoryB_map_obj_and_isIso_homology_map_truncGEπ_of_isRightAdjoint
     (basisCover : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{w} U,
-      𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i))
-    (vanishing : ∀ (V : C) (hV : B V) (𝒰 : PreZeroHypercover.{w} V),
-      (coverings V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
+      𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
+    (vanishing : ∀ (V : C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{w} V),
+      𝒰 ∈ (coverings V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
         ∀ F : SheafOfModules.{w} O, A F →
           IsZero (Stacks.Cohomology.moduleCohomology O (𝒰.X i) p F))
     (basisCover' : ∀ U : C', ∃ 𝒰 : PreZeroHypercover.{w} U,
-      𝒰.sieve₀ ∈ J' U ∧ ∀ i, B' (𝒰.X i))
-    (vanishing' : ∀ (V : C') (hV : B' V) (𝒰 : PreZeroHypercover.{w} V),
-      (coverings' V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
+      𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B')
+    (vanishing' : ∀ (V : C') (hV : V ∈ B') (𝒰 : PreZeroHypercover.{w} V),
+      𝒰 ∈ (coverings' V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
         ∀ F : SheafOfModules.{w} O', A' F →
           IsZero (Stacks.Cohomology.moduleCohomology O' (𝒰.X i) p F))
     (hGE : ∀ (K : DerivedCategory (SheafOfModules.{w} O)) (n : ℤ), K.IsGE n → (R.obj K).IsGE n)
@@ -384,7 +384,7 @@ end Core
 
 section Topoi
 
-variable {X Y : RingedTopos.{w, w, w}}
+variable {X Y : RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
@@ -399,21 +399,21 @@ variable {X Y : RingedTopos.{w, w, w}}
   [hA : A.IsWeakSerreClass] [hA' : A'.IsWeakSerreClass]
   (B : Set X.C)
   (basisCover : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{w} U,
-    𝒰.sieve₀ ∈ X.J U ∧ ∀ i, B (𝒰.X i))
-  (degreeBound : ∀ V : X.C, B V → ℤ)
-  (coverings : ∀ V : X.C, B V → Stacks.Cohomology.CofinalCoveringSystem X.J V)
-  (vanishing : ∀ (V : X.C) (hV : B V) (𝒰 : PreZeroHypercover.{w} V),
-    (coverings V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
+    𝒰.sieve₀ ∈ X.J U ∧ ∀ i, 𝒰.X i ∈ B)
+  (degreeBound : ∀ V : X.C, V ∈ B → ℤ)
+  (coverings : ∀ V : X.C, V ∈ B → Stacks.Cohomology.CofinalCoveringSystem X.J V)
+  (vanishing : ∀ (V : X.C) (hV : V ∈ B) (𝒰 : PreZeroHypercover.{w} V),
+    𝒰 ∈ (coverings V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound V hV < (p : ℤ) →
       ∀ F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), A F →
         IsZero (Stacks.Cohomology.moduleCohomology (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           (𝒰.X i) p F))
   (B' : Set Y.C)
   (basisCover' : ∀ U : Y.C, ∃ 𝒰 : PreZeroHypercover.{w} U,
-    𝒰.sieve₀ ∈ Y.J U ∧ ∀ i, B' (𝒰.X i))
-  (degreeBound' : ∀ V : Y.C, B' V → ℤ)
-  (coverings' : ∀ V : Y.C, B' V → Stacks.Cohomology.CofinalCoveringSystem Y.J V)
-  (vanishing' : ∀ (V : Y.C) (hV : B' V) (𝒰 : PreZeroHypercover.{w} V),
-    (coverings' V hV).cov 𝒰 → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
+    𝒰.sieve₀ ∈ Y.J U ∧ ∀ i, 𝒰.X i ∈ B')
+  (degreeBound' : ∀ V : Y.C, V ∈ B' → ℤ)
+  (coverings' : ∀ V : Y.C, V ∈ B' → Stacks.Cohomology.CofinalCoveringSystem Y.J V)
+  (vanishing' : ∀ (V : Y.C) (hV : V ∈ B') (𝒰 : PreZeroHypercover.{w} V),
+    𝒰 ∈ (coverings' V hV).cov → ∀ (i : 𝒰.I₀) (p : ℕ), degreeBound' V hV < (p : ℤ) →
       ∀ F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O), A' F →
         IsZero (Stacks.Cohomology.moduleCohomology (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           (𝒰.X i) p F))

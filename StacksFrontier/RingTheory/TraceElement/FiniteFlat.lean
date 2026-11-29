@@ -186,11 +186,11 @@ theorem isTraceElement_finiteFlatTraceElement (A : Type u) (B : Type v)
       (Algebra.lmul A₁ F₁.middle (eProd.symm (c, 0))), hmul, finiteProjectiveTrace_prodMap]
     simp
   change (finiteFactorRestriction (selfFactorization A B) A₁ C D e (by intro; rfl) hfinite
-      hprojective inferInstance inferInstance).1
+      hprojective inferInstance inferInstance).val
       (dualizingModule.baseChange (selfFactorization A B) A₁ (finiteFlatTraceElement A B)) c =
     finiteProjectiveTrace A₁ C (Algebra.lmul A₁ C c)
   rw [hτ, (finiteFactorRestriction (selfFactorization A B) A₁ C D e (by intro; rfl) hfinite
-    hprojective inferInstance inferInstance).2 (f₀.baseChange A₁) (1 ⊗ₜ[A] (1 : B)) c]
+    hprojective inferInstance inferInstance).property (f₀.baseChange A₁) (1 ⊗ₜ[A] (1 : B)) c]
   have hunit : (e (1 ⊗ₜ[A] (1 : B))).1 = 1 := by
     rw [show (1 : A₁) ⊗ₜ[A] (1 : B) = 1 from Algebra.TensorProduct.one_def.symm, map_one]
     rfl

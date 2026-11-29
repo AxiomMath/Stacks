@@ -62,7 +62,7 @@ public theorem exists_quotient_mvPowerSeries_algEquiv_adicCompletion
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x (by simp)).hom.toAlgebra
     letI : Algebra k κ :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-    Algebra.IsSeparableExtension k κ →
+    Algebra.IsTranscendentalSeparable k κ →
       ∃ (n : ℕ) (I : Ideal (MvPowerSeries (Fin n) κ))
         (hI : I ≤ RingHom.ker
           (MvPowerSeries.constantCoeff : MvPowerSeries (Fin n) κ →+* κ)),
@@ -83,7 +83,7 @@ public theorem exists_quotient_mvPowerSeries_algEquiv_adicCompletion
   let A := AdicCompletion (maximalIdeal R) R
   let : Algebra k A := (algebraMap R A |>.comp (algebraMap k R)).toAlgebra
   have : Algebra.FormallySmooth k κ :=
-    ((Algebra.isSeparableExtension_of_charZero_and_tfae k κ).2.out 1 6).mp hsep
+    ((Algebra.isTranscendentalSeparable_of_charZero_and_tfae k κ).2.out 1 6).mp hsep
   obtain ⟨σ, hσ⟩ := Algebra.FormallySmooth.exists_adicCompletionEvalOneₐ_comp_eq
     (AlgHom.id k κ)
   have : IsLocalRing A := Scheme.completedLocalRing_isLocal X x

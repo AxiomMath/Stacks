@@ -281,7 +281,7 @@ theorem exists_descent_single (hrep : ξ.base.obj.left.obj.IsRepresentable)
     (htrans : ∀ (ω : EtaleSmoothLift B S hS ι hι W x hx) (a b : ω ⟶ η),
       IsPullback (Hom.base a) (Hom.base b) (Hom.base σ₂) (Hom.base σ₁) → a ≫ σ₂ = b ≫ σ₁ →
         ∃ c : ω ⟶ η, c ≫ σ₁ = a ≫ σ₁ ∧ c ≫ σ₂ = b ≫ σ₂) :
-    ∃ (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (m : ξ ⟶ ζ.1),
+    ∃ (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (m : ξ ⟶ ζ.val),
       (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift ε₀ m ∧ σ₁ ≫ m = σ₂ ≫ m := by
   obtain ⟨Q, e, iU, hkp, het, hsur, hcomm, hcart⟩ :=
     exists_quotientData σ₁ σ₂ hrep hsurj hpb hrefl hsymm htrans

@@ -42,6 +42,8 @@ proves that identification.
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -200,10 +202,10 @@ theorem eq_chernSeq_of_pushforward_relation_fin {M : Type*} [AddCommGroup M]
     (hrel : ∀ s : ℕ, ∑ i : Fin (d + 2), ((-1 : ℤ) ^ (i : ℕ)) • S (i + s) (γ (Fin.rev i)) = 0)
     (j : Fin (d + 2)) : γ j = chernSeq t j (γ 0) := by
   let γ' : ℕ → M := fun n => if h : n < d + 2 then γ ⟨n, h⟩ else 0
-  have hγ' : ∀ i : Fin (d + 2), γ' i = γ i := fun i => by simp [γ', i.2]
+  have hγ' : ∀ i : Fin (d + 2), γ' i = γ i := fun i => by simp [γ', i.isLt]
   have h0 : γ' 0 = γ 0 := by simp [γ']
   have key := eq_chernSeq_of_pushforward_relation S t d hlow hhigh ht0 γ' (fun s => ?_) j
-    (Nat.lt_succ_iff.mp j.2)
+    (Nat.lt_succ_iff.mp j.isLt)
   · rw [hγ', h0] at key
     exact key
   · let F : Fin (d + 2) → M := fun j => ((-1 : ℤ) ^ (d + 1 - (j : ℕ))) •
@@ -214,7 +216,7 @@ theorem eq_chernSeq_of_pushforward_relation_fin {M : Type*} [AddCommGroup M]
       _ = ∑ i : Fin (d + 2), F (Fin.revPerm i) := (Equiv.sum_comp Fin.revPerm F).symm
       _ = ∑ i : Fin (d + 2), ((-1 : ℤ) ^ (i : ℕ)) • S (i + s) (γ (Fin.rev i)) := by
         refine Finset.sum_congr rfl fun i _ => ?_
-        have hi := i.2
+        have hi := i.isLt
         change ((-1 : ℤ) ^ (d + 1 - ((Fin.rev i : Fin (d + 2)) : ℕ))) •
             S (d + 1 - ((Fin.rev i : Fin (d + 2)) : ℕ) + s) (γ' (Fin.rev i)) = _
         rw [hγ', Fin.val_rev, show d + 1 - (d + 2 - ((i : ℕ) + 1)) = (i : ℕ) by omega]

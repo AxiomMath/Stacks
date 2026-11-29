@@ -366,7 +366,7 @@ theorem isClopen_identityArrowOpens (u : G.objects.left) :
 /-- The open subscheme cut out by an identity arrow has at most one point. -/
 instance subsingleton_openOver_identityArrowOpens (u : G.objects.left) :
     Subsingleton (openOver G.arrows (identityArrowOpens G u)).left :=
-  ⟨fun a b => Subtype.ext (a.2.trans b.2.symm)⟩
+  ⟨fun a b => Subtype.ext (a.property.trans b.property.symm)⟩
 
 /-- Every identity arrow lies in the piece through an identity arrow, the object scheme having
 only one point. -/

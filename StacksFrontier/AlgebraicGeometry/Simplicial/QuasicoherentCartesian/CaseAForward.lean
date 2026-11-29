@@ -70,6 +70,6 @@ theorem isIso_transitionA_of_isQuasicoherentOnSite (F : SheafOfModules.{u} O)
     (GrothendieckTopology.coversTop_map_of_coversTop_obj (transitionFunctorA C φ) hu
       (SimplicialSiteSituation.CartesianSlice.coversTop_component_hasGlobalPresentation
         (situation C) O F hF n)) _ fun i => ?_
-  exact isIso_transitionA_over C O φ F i.1 i.2
+  exact isIso_transitionA_over C O φ F i.val i.property
 
 end CategoryTheory.SimplicialSite.CartesianSlice

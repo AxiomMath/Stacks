@@ -166,7 +166,7 @@ public theorem isRoot_charpoly_map_pow (ι : K →+* L) {f : Module.End K V} {z 
     induction n with
     | zero => simp
     | succ n ih =>
-      rw [pow_succ, LinearMap.baseChange_mul, Module.End.mul_apply, hv.apply_eq_smul, map_smul,
+      rw [pow_succ, LinearMap.baseChange_mul, mul_apply_eq_comp, hv.apply_eq_smul, map_smul,
         ih, smul_smul, pow_succ, mul_comm]
   exact Module.End.hasEigenvalue_of_hasEigenvector (x := v)
     ⟨Module.End.mem_eigenspace_iff.2 (hpow m), hv.2⟩

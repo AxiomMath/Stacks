@@ -673,14 +673,14 @@ public lemma _root_.Ideal.finite_quotient_comap_subtype {A : Type*} [CommRing A]
   let f : ↥I →ₗ[A] A ⧸ K := (Ideal.Quotient.mkₐ A K).toLinearMap.comp I.subtype
   have hker : LinearMap.ker f = Submodule.comap I.subtype K := by
     ext x
-    change Ideal.Quotient.mk K x.1 = 0 ↔ x.1 ∈ K
+    change Ideal.Quotient.mk K x.val = 0 ↔ x.val ∈ K
     exact Ideal.Quotient.eq_zero_iff_mem
   have hrange : LinearMap.range f = Submodule.restrictScalars A (I.map q) := by
     ext z
     change z ∈ LinearMap.range f ↔ z ∈ I.map q
     refine ⟨?_, ?_⟩
     · rintro ⟨x, rfl⟩
-      exact Ideal.mem_map_of_mem q x.2
+      exact Ideal.mem_map_of_mem q x.property
     · intro hz
       obtain ⟨x, hx, hzx⟩ := (Ideal.mem_map_iff_of_surjective q
         (Ideal.Quotient.mk_surjective (I := K))).1 hz
@@ -795,16 +795,16 @@ public theorem completedTensorProduct_isWeaklyAdic
           (B := B) (A := A) (C := C) hApre hCpre
         let ιA := {I : Ideal A // IsOpen (I : Set A) ∧ I ≤ IA}
         let ιC := {J : Ideal C // IsOpen (J : Set C) ∧ J ≤ JC}
-        let I : ιA → Ideal A := fun i => i.1
-        let J : ιC → Ideal C := fun j => j.1
+        let I : ιA → Ideal A := fun i => i.val
+        let J : ιC → Ideal C := fun j => j.val
         have bI : (nhds (0 : A)).HasBasis (fun _ : ιA => True) (fun i => (I i : Set A)) := by
           refine (IsLinearTopology.hasBasis_open_ideal (R := A)).to_hasBasis
             (fun L hL => ⟨⟨L ⊓ IA, hL.inter hIAdef.1, inf_le_right⟩, trivial, inf_le_left⟩)
-            (fun i _ => ⟨i.1, i.2.1, le_rfl⟩)
+            (fun i _ => ⟨i.val, i.property.1, le_rfl⟩)
         have bJ : (nhds (0 : C)).HasBasis (fun _ : ιC => True) (fun j => (J j : Set C)) := by
           refine (IsLinearTopology.hasBasis_open_ideal (R := C)).to_hasBasis
             (fun L hL => ⟨⟨L ⊓ JC, hL.inter hJCdef.1, inf_le_right⟩, trivial, inf_le_left⟩)
-            (fun j _ => ⟨j.1, j.2.1, le_rfl⟩)
+            (fun j _ => ⟨j.val, j.property.1, le_rfl⟩)
         let φA : A →+* T := RingHom.comp UniformSpace.Completion.coeRingHom
           ((Algebra.TensorProduct.includeLeft : A →ₐ[B] A ⊗[B] C).toRingHom)
         let φC : C →+* T := RingHom.comp UniformSpace.Completion.coeRingHom
@@ -858,8 +858,8 @@ public theorem completedTensorProduct_isWeaklyAdic
           obtain ⟨p, -, hp⟩ := (TopologicalRing.hasBasis_projectionKernel I J bI bJ).mem_iff.mp hU
           let i : ιA := p.1
           let j : ιC := p.2
-          have hIi : (I i : Set A) ∈ nhds (0 : A) := i.2.1.mem_nhds (by simp)
-          have hJj : (J j : Set C) ∈ nhds (0 : C) := j.2.1.mem_nhds (by simp)
+          have hIi : (I i : Set A) ∈ nhds (0 : A) := i.property.1.mem_nhds (by simp)
+          have hJj : (J j : Set C) ∈ nhds (0 : C) := j.property.1.mem_nhds (by simp)
           obtain ⟨n, hn⟩ := hIAdef.2 (I i : Set A) hIi
           obtain ⟨m, hm⟩ := hJCdef.2 (J j : Set C) hJj
           have hn' : IA ^ n ≤ I i := SetLike.coe_subset_coe.mp hn

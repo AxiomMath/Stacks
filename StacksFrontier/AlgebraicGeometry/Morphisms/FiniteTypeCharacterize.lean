@@ -77,11 +77,13 @@ theorem locallyOfFiniteType_tfae : List.TFAE
     rw [← locallyOfFiniteType_iff_forall_finiteTypeAt, locallyOfFiniteType_iff]
     exact ⟨fun h U hU V hV e ↦ h hV hU e, fun h _ hV _ hU e ↦ h _ hU _ hV e⟩
   tfae_have 2 → 4 := fun h ↦ by
-    refine ⟨S.affineOpens, fun V ↦ V.1, fun V ↦ {U : X.affineOpens // U.1 ≤ f ⁻¹ᵁ V.1},
-      fun _ U ↦ U.1.1, fun _ U ↦ U.2, fun V ↦ V.2, fun _ U ↦ U.1.2, iSup_affineOpens_eq_top S,
-      fun V ↦ le_antisymm (iSup_le fun U ↦ U.2) fun x hx ↦ ?_, fun V U ↦ h _ U.1.2 _ V.2 _⟩
+    refine ⟨S.affineOpens, fun V ↦ V.val, fun V ↦ {U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V.val},
+      fun _ U ↦ U.val.val, fun _ U ↦ U.property, fun V ↦ V.property, fun _ U ↦ U.val.property,
+          iSup_affineOpens_eq_top S,
+      fun V ↦ le_antisymm (iSup_le fun U ↦ U.property) fun x hx ↦ ?_,
+          fun V U ↦ h _ U.val.property _ V.property _⟩
     obtain ⟨-, ⟨W, hW, rfl⟩, hxW, hWV⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open hx (f ⁻¹ᵁ V.1).2
+      X.isBasis_affineOpens.exists_subset_of_mem_open hx (f ⁻¹ᵁ V.val).is_open'
     exact Opens.mem_iSup.mpr ⟨⟨⟨W, hW⟩, hWV⟩, hxW⟩
   tfae_have 4 → 1 := fun ⟨J, V, I, U, e, hV, hU, hVcov, hUcov, h⟩ x ↦ by
     have hfx : f x ∈ ⨆ j, V j := hVcov ▸ trivial

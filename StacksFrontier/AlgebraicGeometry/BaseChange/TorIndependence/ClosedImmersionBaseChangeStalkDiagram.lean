@@ -616,7 +616,7 @@ def stalkComparison (sq : IsPullback i' g f i) (w : Z') (hpt : i (g w) = f (i' w
       Lh w ⋙ (ModuleCat.restrictScalars.{u, u, u} (i'.stalkMap w).hom).mapDerivedCategory :=
   (derivedBaseChangeComparison.{u, u, u, u, u} (i.stalkMap (g w)).hom (ringRR' w hpt)
     (g.stalkMap w).hom (i'.stalkMap w).hom (stalkMap_ringHom_square sq w hpt)
-    (Lg w hpt) (Lh w) (alphaG w hpt) (alphaH w)).2.1
+    (Lg w hpt) (Lh w) (alphaG w hpt) (alphaH w)).2.val
 
 /-- **The comparison of Stacks 0661 is invertible at the canonical models.**  This is
 `isIso_derivedBaseChangeComparison_stalk` instantiated at `Lg`, `Lh`, `alphaG` and `alphaH`, which

@@ -81,22 +81,22 @@ theorem curveFamilyConditions_toBase_comp_eqToHom (Y : CurveFamily B hZ)
 
 /-- The object of the residue field point of `s` is the spectrum of the residue field over the
 integers. -/
-def pointFieldObjectIso (Q : BigFppfOver B integerBase hZ) (s : Q.left.1) :
+def pointFieldObjectIso (Q : BigFppfOver B integerBase hZ) (s : Q.left.obj) :
     Space.pointFieldObject Q s ≅ (residueFieldValuedPoint B hZ Q s).siteObject :=
   Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
 
 /-- The residue field point of `s` is `Space.pointFieldMap` through `pointFieldObjectIso`. -/
-theorem pointFieldObjectIso_hom_value (Q : BigFppfOver B integerBase hZ) (s : Q.left.1) :
+theorem pointFieldObjectIso_hom_value (Q : BigFppfOver B integerBase hZ) (s : Q.left.obj) :
     (pointFieldObjectIso Q s).hom ≫ (residueFieldValuedPoint B hZ Q s).value =
       Space.pointFieldMap Q s := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change 𝟙 _ ≫ Q.left.1.fromSpecResidueField s = Q.left.1.fromSpecResidueField s
+  change 𝟙 _ ≫ Q.left.obj.fromSpecResidueField s = Q.left.obj.fromSpecResidueField s
   exact Category.id_comp _
 
 /-- A presentation of the fibre over the residue field point by a cartesian square is a
 presentation of the fibre over `Space.pointFieldMap`. -/
-theorem isPullback_pointFieldMap_of_isPullback {Q : BigFppfOver B integerBase hZ} (s : Q.left.1)
+theorem isPullback_pointFieldMap_of_isPullback {Q : BigFppfOver B integerBase hZ} (s : Q.left.obj)
     {Z : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (g : Z ⟶ yoneda.obj Q)
     {V : BigFppfOver B integerBase hZ} {v : V ⟶ (residueFieldValuedPoint B hZ Q s).siteObject}
     {q : yoneda.obj V ⟶ Z}
@@ -146,7 +146,7 @@ theorem exists_iso_near_point_of_isPullback_fibres (Q : BigFppfOver B integerBas
     (hfl₂ : Space.IsFlat B integerBase hZ g₂) (hpr₂ : Space.IsProper B integerBase hZ g₂)
     (hfp₂ : Space.IsFinitePresentation B integerBase hZ g₂)
     (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) (hc₁ : c₁ ≫ g₁ = f) (hc₂ : c₂ ≫ g₂ = f)
-    (s : Q.left.1) {VX V₁ V₂ : BigFppfOver B integerBase hZ}
+    (s : Q.left.obj) {VX V₁ V₂ : BigFppfOver B integerBase hZ}
     (vX : VX ⟶ (residueFieldValuedPoint B hZ Q s).siteObject)
     (v₁ : V₁ ⟶ (residueFieldValuedPoint B hZ Q s).siteObject)
     (v₂ : V₂ ⟶ (residueFieldValuedPoint B hZ Q s).siteObject)
@@ -209,7 +209,7 @@ theorem extendsFibreIsoNearPoint : ExtendsFibreIsoNearPoint B hZ := by
   obtain ⟨hfl₁, hpr₁, hfp₁, hd₁⟩ := curveFamilyConditions_toBase_comp_eqToHom Y₁ hb₁
   obtain ⟨hfl₂, hpr₂, hfp₂, -⟩ := curveFamilyConditions_toBase_comp_eqToHom Y₂ hb₂
   obtain ⟨W, j, hj, hs, ψ, hψs, hψc⟩ := exists_iso_near_point_of_isPullback_fibres X.base
-    X.total.2 Y₁.total.2 Y₂.total.2 X.toBase.hom
+    X.total.property Y₁.total.property Y₂.total.property X.toBase.hom
     (Y₁.toBase ≫ eqToHom (congrArg schemeSpace hb₁)).hom
     (Y₂.toBase ≫ eqToHom (congrArg schemeSpace hb₂)).hom X.flat X.proper X.finitePresentation
     X.relativeDimensionLE hfl₁ hpr₁ hfp₁ hd₁ hfl₂ hpr₂ hfp₂ c₁.hom c₂.hom

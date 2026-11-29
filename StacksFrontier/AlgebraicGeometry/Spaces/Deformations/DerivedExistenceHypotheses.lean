@@ -98,12 +98,12 @@ proper over `Spec Aₙ`, since `Xₙ → Spec Aₙ` is proper: the support condi
 generalization proposed in Stacks 0DIR places on `Kₙ` holds for every object of `D(𝒪_{Xₙ})`. -/
 theorem isProperOver_stageProjection (n : ℕ)
     (T : Set (points D.B (limitBase D.system) D.containsLimitBase
-      (spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).1))
+      (spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).obj))
     (hT : _root_.IsClosed T) :
     IsProperOver D.B (limitBase D.system) D.containsLimitBase
-      (spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).2
+      (spaceAt D.system D.B D.containsLimitBase D.containsBaseAt D.X n).property
       (schemeSpace
-        (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).2
+        (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).property
       (D.stageProjection n).hom (D.isLocallyOfFiniteType_stageProjection n) T hT :=
   isProperOver_of_isProper D.B (limitBase D.system) D.containsLimitBase _ _ _ _
     (D.isProper_stageProjection n) T hT

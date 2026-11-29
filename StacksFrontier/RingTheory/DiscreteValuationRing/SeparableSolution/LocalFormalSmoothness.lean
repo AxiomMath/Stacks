@@ -253,7 +253,7 @@ theorem exists_compatible_adjoinRoot_orders
     (D₁ : IntegralClosureBaseChange A B K L K₁)
     (D₂ : IntegralClosureBaseChange A B K L K₂)
     (p : ℕ) (hp : p.Prime)
-    (hsep : Algebra.IsSeparableExtension K L) (hB : IsNagataRing B)
+    (hsep : Algebra.IsTranscendentalSeparable K L) (hB : IsNagataRing B)
     [CharP K p] (hpi : IsPurelyInseparable K₁ K₂) (hdegree : Module.finrank K₁ K₂ = p) :
     let := D₁.commRingL₁
     let := D₁.commRingA₁

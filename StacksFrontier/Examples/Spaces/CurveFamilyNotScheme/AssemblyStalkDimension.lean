@@ -53,7 +53,7 @@ theorem isBirational_cubicBlowupToBase :
       (ringKrullDim_stalk_cubicSurface k h3 _ (isClosed_chosenPoint k h3)) h.symm
   have hne : (f ⁻¹ᵁ U : Set (cubicBlowup k h3)).Nonempty := by
     obtain ⟨z, -⟩ := (f ∣_ U).surjective ⟨_, hY⟩
-    exact ⟨z.1, z.2⟩
+    exact ⟨z.val, z.property⟩
   have hZ : genericPoint (cubicBlowup k h3) ∈ f ⁻¹ᵁ U :=
     ((genericPoint_spec (cubicBlowup k h3)).mem_open_set_iff (f ⁻¹ᵁ U).isOpen).2
       (by simpa using hne)

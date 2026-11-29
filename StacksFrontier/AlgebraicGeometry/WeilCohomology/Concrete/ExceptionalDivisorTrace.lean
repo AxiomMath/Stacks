@@ -189,12 +189,12 @@ theorem cycleClass_exceptional_eq_pushforward_unitTw_of_lt (hA8 : 𝔚.GlobalSec
           (2 * ((d + 1 : ℕ) : ℤ)) (by omega) (((d + 1 - 1 : ℕ) : ℤ) - 0) 1 ((d + 1 : ℕ) : ℤ)
           (by omega) b g = 0 := by
         apply (W.twCoord (blowupObj i) _ _).injective
-        rw [WeilData.twCoord_cupTw, map_zero]
+        rw [WeilData.twCoord_cupTw, LinearEquiv.map_zero]
         refine Subtype.ext ?_
         rw [WeilData.coe_cup, hgκ]
         refine hA4 _ ?_
         have := congrArg Subtype.val (congrArg (W.twCoord (exceptionalObj i) _ _) hb)
-        rw [WeilData.twCoord_pullTw, map_zero, WeilData.coe_pullDeg] at this
+        rw [WeilData.twCoord_pullTw, LinearEquiv.map_zero, WeilData.coe_pullDeg] at this
         exact this
       rw [WeilData.pairingTw, LinearMap.compr₂_apply, hcup, map_zero]
   -- Step 2: `j^*γ([E]) = j^*γ([E]) ∪ β`, by the self-intersection formula
@@ -202,7 +202,7 @@ theorem cycleClass_exceptional_eq_pushforward_unitTw_of_lt (hA8 : 𝔚.GlobalSec
   have hβ0 : W.pushforward 𝔚.perfectPairing j hE hX' 0 0 (0 + 2 * 1) (0 + 1)
       (by push_cast; ring) (by push_cast; ring) β = g := hβ
   rw [hβ0] at h1
-  set b₀ : 𝔚.H (exceptionalObj i) := (W.twCoord (exceptionalObj i) 0 0 β).1 with hb₀
+  set b₀ : 𝔚.H (exceptionalObj i) := (W.twCoord (exceptionalObj i) 0 0 β).val with hb₀
   have h1' : W.pullTw j (2 * 1) 1 g = W.cupTw (exceptionalObj i) (2 * 1) 0 (2 * 1) (by ring) 1 0 1
       (by ring) (W.pullTw j (2 * 1) 1 g) β := h1
   have h2 : 𝔚.pull j cE = 𝔚.pull j cE * b₀ := by
@@ -210,7 +210,7 @@ theorem cycleClass_exceptional_eq_pushforward_unitTw_of_lt (hA8 : 𝔚.GlobalSec
     rw [WeilData.twCoord_cupTw, WeilData.coe_cup, WeilData.twCoord_pullTw,
       WeilData.coe_pullDeg, hgκ] at this
     exact this
-  have hb₀mem : b₀ ∈ 𝔚.grade (exceptionalObj i) 0 := (W.twCoord (exceptionalObj i) 0 0 β).2
+  have hb₀mem : b₀ ∈ 𝔚.grade (exceptionalObj i) 0 := (W.twCoord (exceptionalObj i) 0 0 β).property
   -- Step 3: `β = 1`, by (A3) on `E ≅ 𝐏(𝒞)` and (A8)
   obtain ⟨M, hM, φ, ψ, hφψ, -, -, w, hw⟩ :=
     𝔚.exists_iso_bundle_exceptionalObj_c₁ i hX.relativeDimension hZ.relativeDimension (by omega)

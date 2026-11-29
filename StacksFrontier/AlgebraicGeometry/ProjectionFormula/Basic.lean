@@ -124,9 +124,7 @@ is required. Its objectwise and bifunctor applications need no intervening compa
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction

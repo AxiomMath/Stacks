@@ -107,7 +107,7 @@ theorem moduleLength_quotient_range_lsmul (b : A) :
 /-- A nonzerodivisor of `A` is a regular element of the `A`-module `A`. -/
 private theorem isSMulRegular_of_mem_nonZeroDivisors (a : nonZeroDivisors A) :
     IsSMulRegular A (a : A) :=
-  (isRegular_iff_mem_nonZeroDivisors.mpr a.2).isSMulRegular
+  (isRegular_iff_mem_nonZeroDivisors.mpr a.property).isSMulRegular
 
 /-- If `A` has Krull dimension one, then the `A`-module `A` has support dimension one. -/
 private theorem supportDim_self_eq_one (hdim : ringKrullDim A = 1) : Module.supportDim A A = 1 :=
@@ -125,8 +125,8 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
 noncomputable def regularModuleSymbol (hdim : ringKrullDim A = 1) (a b : nonZeroDivisors A) :
     (ResidueField A)ˣ :=
   AlgebraicGeometry.moduleSymbol (M := A) a b
-    (isRegular_iff_mem_nonZeroDivisors.mpr a.2).isSMulRegular
-    (isRegular_iff_mem_nonZeroDivisors.mpr b.2).isSMulRegular
+    (isRegular_iff_mem_nonZeroDivisors.mpr a.property).isSMulRegular
+    (isRegular_iff_mem_nonZeroDivisors.mpr b.property).isSMulRegular
     ((Module.supportDim_self_eq_ringKrullDim A).trans hdim)
 
 variable (hdim : ringKrullDim A = 1)

@@ -147,6 +147,9 @@ statement, and no tag on a statement of another chapter's result — are followe
 * [Stacks Project, Tag 03CG](https://stacks.math.columbia.edu/tag/03CG)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
@@ -563,8 +566,8 @@ theorem isQuasicoherentOnSite_of_isCartesianOnAffineCharts_of_rel
       hQ a (chartGenerators W G) hab hq
   exact Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation G
     (W := fun W : {W : SmallEtale B S hS F //
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W))} => W.1)
-    (SmallEtale.coversTop_affineCharts B S hS F) fun W => hpres W.1 W.2
+        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W))} => W.val)
+    (SmallEtale.coversTop_affineCharts B S hS F) fun W => hpres W.val W.property
 
 end Presentation
 

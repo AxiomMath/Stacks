@@ -343,23 +343,24 @@ theorem exists_affineCover_of_isAmple
     (fun x : Y => ((NV[nn x, ss x] : Opens Y.toRingedSpace.carrier) : Set Y))
     (fun x => (NV[nn x, ss x]).isOpen) fun x _ => Set.mem_iUnion.2 ⟨x, hmem x⟩
   have hNpos : 0 < ∏ x ∈ t, nn x := Finset.prod_pos fun x _ => hnn x
-  have hdvd : ∀ (i : {x : Y // x ∈ t}), nn i.1 ∣ ∏ x ∈ t, nn x := fun i =>
-    Finset.dvd_prod_of_mem _ i.2
-  have hq : ∀ (i : {x : Y // x ∈ t}), 1 ≤ (∏ x ∈ t, nn x) / nn i.1 := fun i =>
-    (Nat.one_le_div_iff (hnn i.1)).2 (Nat.le_of_dvd hNpos (hdvd i))
+  have hdvd : ∀ (i : {x : Y // x ∈ t}), nn i.val ∣ ∏ x ∈ t, nn x := fun i =>
+    Finset.dvd_prod_of_mem _ i.property
+  have hq : ∀ (i : {x : Y // x ∈ t}), 1 ≤ (∏ x ∈ t, nn x) / nn i.val := fun i =>
+    (Nat.one_le_div_iff (hnn i.val)).2 (Nat.le_of_dvd hNpos (hdvd i))
   have hloc : ∀ i : {x : Y // x ∈ t},
       NV[∏ x ∈ t, nn x, sectionsCongr Y.toRingedSpace.presheaf
           (structureSheafRing Y.toRingedSpace).property M (Nat.mul_div_cancel' (hdvd i))
-          (sectionPow' M (ss i.1) ((∏ x ∈ t, nn x) / nn i.1))]
-        = NV[nn i.1, ss i.1] := fun i =>
+          (sectionPow' M (ss i.val) ((∏ x ∈ t, nn x) / nn i.val))]
+        = NV[nn i.val, ss i.val] := fun i =>
     Opens.ext ((nonvanishingLocus_sectionsCongr M _ _).trans
-      (nonvanishingLocus_sectionPow' M (ss i.1) _ (hq i)))
+      (nonvanishingLocus_sectionPow' M (ss i.val) _ (hq i)))
   refine ⟨t, ∏ x ∈ t, nn x, hNpos, fun i =>
     sectionsCongr Y.toRingedSpace.presheaf (structureSheafRing Y.toRingedSpace).property M
-      (Nat.mul_div_cancel' (hdvd i)) (sectionPow' M (ss i.1) ((∏ x ∈ t, nn x) / nn i.1)), ?_, ?_⟩
+      (Nat.mul_div_cancel' (hdvd i))
+          (sectionPow' M (ss i.val) ((∏ x ∈ t, nn x) / nn i.val)), ?_, ?_⟩
   · intro i
     rw [hloc]
-    exact haff i.1
+    exact haff i.val
   · refine Opens.ext (Set.eq_univ_of_univ_subset ?_)
     refine le_trans ht ?_
     rw [Opens.coe_iSup]

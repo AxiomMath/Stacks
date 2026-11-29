@@ -54,7 +54,6 @@ namespace ModuleSystemKFlatComparison
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 attribute [local instance] systemsMonoidalStruct systemsMonoidal liftedModuleSymmetric
   systemsSymmetric systemsMonoidalPreadditive systemsHasTensor
@@ -168,7 +167,6 @@ private lemma tensorOnDerivedSystems_exact_right_resolved (A : ℕᵒᵖ ⥤ Com
     (Localization.Lifting.iso DerivedCategory.Qh
       (HomotopyCategory.quasiIso (Modules.{u, t} A) (.up ℤ)) F F')⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Tensoring on the left by any derived object is exact. -/
 private lemma tensorOnDerivedSystems_exact_right (A : ℕᵒᵖ ⥤ CommRingCat.{u})
     [HasDerivedCategory.{w} (Modules.{u, t} A)] (K : DerivedCategory (Modules.{u, t} A)) :
@@ -258,45 +256,6 @@ private noncomputable def tensorOnDerivedSystemsIso
           ((HomotopyCategory.quotient _ _).obj N) ≪≫
     (DerivedCategory.quotientCompQhIso (Modules.{u, t} A)).app ((TleftCochain M).obj N)
 
-section LeftDerivedComparison
-
-variable {C₁ C₂ H : Type*} [Category C₁] [Category C₂] [Category H]
-  {W₁ : MorphismProperty C₁} {W₂ : MorphismProperty C₂}
-  (Φ : LocalizerMorphism W₁ W₂) [Φ.IsLeftDerivabilityStructure] (F : C₂ ⥤ H)
-
-set_option backward.isDefEq.respectTransparency.types false in
-/-- A left derivability structure detects pointwise left derivability on resolving objects. -/
-private lemma hasPointwiseLeftDerivedFunctorAt_iff (X : C₁) :
-    (Φ.functor ⋙ F).HasPointwiseLeftDerivedFunctorAt W₁ X ↔
-      F.HasPointwiseLeftDerivedFunctorAt W₂ (Φ.functor.obj X) := by
-  let e : W₂.Q.obj _ ≅ (Φ.localizedFunctor W₁.Q W₂.Q).obj _ :=
-    ((Φ.catCommSq W₁.Q W₂.Q).iso).app X
-  rw [F.hasPointwiseLeftDerivedFunctorAt_iff W₂.Q W₂ (Φ.functor.obj X),
-    (Φ.functor ⋙ F).hasPointwiseLeftDerivedFunctorAt_iff W₁.Q W₁ X,
-    TwoSquare.hasPointwiseRightKanExtensionAt_iff ((Φ.catCommSq W₁.Q W₂.Q).iso).inv,
-    CategoryTheory.Functor.hasPointwiseRightKanExtensionAt_iff_of_iso W₂.Q F e]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The counit of a left derived functor is an isomorphism on resolving objects. -/
-private lemma isIso_leftDerivedCounit_on_resolution (h : Φ.Derives F)
-    {D : Type*} [Category D] (L : C₂ ⥤ D) [L.IsLocalization W₂]
-    (LF : D ⥤ H) (α : L ⋙ LF ⟶ F) [LF.IsLeftDerivedFunctor α W₂] (X : C₁) :
-    IsIso (α.app (Φ.functor.obj X)) := by
-  have := LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_derives Φ F h
-  let E := (CategoryTheory.Functor.RightExtension.mk LF α).compTwoSquare
-    ((Φ.catCommSq W₁.Q L).iso).inv
-  have hE : E.left.IsLeftDerivedFunctor E.hom W₁ := ⟨
-    ((LF.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor α W₂).compTwoSquare
-      ((Φ.catCommSq W₁.Q L).iso).inv).isRightKanExtension⟩
-  have hα : IsIso E.hom :=
-    CategoryTheory.Functor.isIso_of_isLeftDerivedFunctor_of_inverts E.left E.hom h
-  have hx : IsIso (E.hom.app X) := inferInstance
-  change IsIso (𝟙 _ ≫ LF.map (((Φ.catCommSq W₁.Q L).iso).inv.app X) ≫
-    𝟙 _ ≫ α.app (Φ.functor.obj X)) at hx
-  simpa only [Category.id_comp, isIso_comp_left_iff] using hx
-
-end LeftDerivedComparison
-
 private abbrev kFlatLocalizer (A : ℕᵒᵖ ⥤ CommRingCat.{u}) :=
   LeftDerivedByResolutions.inclusionLocalizerMorphism
     (HomotopyCategory.quasiIso (Modules.{u, t} A) (.up ℤ)) (kFlatHomotopySystems.{u, t} A)
@@ -326,8 +285,7 @@ private local instance homotopyTensorToDerived_hasPointwiseLeftDerivedFunctor
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) [HasDerivedCategory.{w} (Modules.{u, t} A)] :
     (homotopyTensorToDerived A).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso (Modules.{u, t} A) (.up ℤ)) :=
-  LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_derives _ _
-    (kFlatLocalizer_derives_tensor A)
+  (kFlatLocalizer_derives_tensor A).hasPointwiseLeftDerivedFunctor
 
 private noncomputable abbrev tensorLeftDerived (A : ℕᵒᵖ ⥤ CommRingCat.{u})
     [HasDerivedCategory.{w} (Modules.{u, t} A)] :=
@@ -343,9 +301,7 @@ private local instance tensorLeftDerivedCounit_isIso_on_kFlat
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) [HasDerivedCategory.{w} (Modules.{u, t} A)]
     (K : (kFlatHomotopySystems.{u, t} A).FullSubcategory) :
     IsIso ((tensorLeftDerivedCounit A).app K.obj) :=
-  isIso_leftDerivedCounit_on_resolution (kFlatLocalizer A) (homotopyTensorToDerived A)
-    (kFlatLocalizer_derives_tensor A) DerivedCategory.Qh
-    (tensorLeftDerived A) (tensorLeftDerivedCounit A) K
+  (kFlatLocalizer_derives_tensor A).isIso' (tensorLeftDerivedCounit A) K
 
 private local instance tensorLeftDerived_lifting (A : ℕᵒᵖ ⥤ CommRingCat.{u})
     [HasDerivedCategory.{w} (Modules.{u, t} A)] :
@@ -696,8 +652,6 @@ open CategoryTheory CategoryTheory.MonoidalCategory Opposite
 universe u v w
 
 open scoped TensorProduct
-
-set_option backward.isDefEq.respectTransparency false
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive

@@ -502,7 +502,7 @@ abbrev Loc : Type u := Localization.AtPrime (RingHom.ker χ)
 /-- `χ` extended to the localization at its kernel. -/
 def locHom : Loc χ →+* K :=
   IsLocalization.lift (M := (RingHom.ker χ).primeCompl) (S := Loc χ) (g := χ)
-    (fun s => isUnit_iff_ne_zero.2 fun h => s.2 (RingHom.mem_ker.2 h))
+    (fun s => isUnit_iff_ne_zero.2 fun h => s.property (RingHom.mem_ker.2 h))
 
 /-- `locHom χ` composed with the localization map `R ⟶ R_p` is `χ`. -/
 theorem locHom_comp : (locHom χ).comp (algebraMap R (Loc χ)) = χ :=
@@ -525,7 +525,7 @@ instance isLocalHom_locHom : IsLocalHom (locHom χ) := by
 theorem locHom_algebraMap_ne_zero (s : (RingHom.ker χ).primeCompl) :
     locHom χ (algebraMap R (Loc χ) s) ≠ 0 := by
   rw [locHom_algebraMap]
-  exact fun h => s.2 (RingHom.mem_ker.2 h)
+  exact fun h => s.property (RingHom.mem_ker.2 h)
 
 /-- Extension of scalars along `χ` is extension to the localization followed by extension
 along `locHom χ`. -/
@@ -957,8 +957,8 @@ private theorem exists_unit_map_loc_homologyMap_ne_zero {P : CochainComplex (Mod
   have hφne : φ.f 0 gen ≠ 0 := by
     rw [hφ]
     refine smul_ne_zero (mul_ne_zero ?_ ?_) he
-    · exact fun h => t.2 (RingHom.mem_ker.2 h)
-    · exact fun h => s.2 (RingHom.mem_ker.2 h)
+    · exact fun h => t.property (RingHom.mem_ker.2 h)
+    · exact fun h => s.property (RingHom.mem_ker.2 h)
   have hUK := ((isCyclicInDegreeZero_unitComplex (A := R)).fibre α).fibre χA
   have hHφ : HomologicalComplex.homologyMap φ 0 ≠ 0 :=
     homologyMap_ne_zero_of_f_ne_zero (d_eq_zero_of_isCyclicInDegreeZero hUK) hFmin φ 0

@@ -36,18 +36,18 @@ variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
 source of a morphism in a category cofibered in groupoids. -/
 @[implicit_reducible]
 public noncomputable def pushforwardEndomorphism
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
-    (hf : p.IsHomLift g f) (a : Aut x') : x.1 ⟶ x.1 := by
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
+    (hf : p.IsHomLift g f) (a : Aut x') : x.val ⟶ x.val := by
   letI := hf
   letI := isStronglyCocartesian_of_isCofiberedInGroupoids hp g f hf
-  letI : p.IsHomLift (𝟙 A') a.asIso.hom.val := a.asIso.hom.2
+  letI : p.IsHomLift (𝟙 A') a.asIso.hom.val := a.asIso.hom.property
   letI : p.IsHomLift g (a.asIso.hom.val ≫ f) :=
     IsHomLift.comp_lift_id_left p g f a.asIso.hom.val
   exact Functor.IsStronglyCocartesian.map p g f
     (Category.comp_id g).symm (a.asIso.hom.val ≫ f)
 
 public instance pushforwardEndomorphism_isHomLift
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a : Aut x') :
     p.IsHomLift (𝟙 A) (pushforwardEndomorphism hp g f hf a) := by
   dsimp [pushforwardEndomorphism]
@@ -57,12 +57,12 @@ public instance pushforwardEndomorphism_isHomLift
 square. -/
 @[reassoc]
 public lemma hom_comp_eq_comp_pushforwardEndomorphism
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a : Aut x') :
     a.asIso.hom.val ≫ f = f ≫ pushforwardEndomorphism hp g f hf a := by
   let := hf
   let := isStronglyCocartesian_of_isCofiberedInGroupoids hp g f hf
-  let : p.IsHomLift (𝟙 A') a.asIso.hom.val := a.asIso.hom.2
+  let : p.IsHomLift (𝟙 A') a.asIso.hom.val := a.asIso.hom.property
   let : p.IsHomLift g (a.asIso.hom.val ≫ f) :=
     IsHomLift.comp_lift_id_left p g f a.asIso.hom.val
   exact (Functor.IsStronglyCocartesian.fac p g f
@@ -70,25 +70,25 @@ public lemma hom_comp_eq_comp_pushforwardEndomorphism
 
 /-- The induced endomorphism is the identity when the automorphism fixes `f`. -/
 private lemma pushforwardEndomorphism_eq_id_of_comp_eq
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a : Aut x') (h : a.asIso.hom.val ≫ f = f) :
-    pushforwardEndomorphism hp g f hf a = 𝟙 x.1 := by
+    pushforwardEndomorphism hp g f hf a = 𝟙 x.val := by
   let := hf
   let := isStronglyCocartesian_of_isCofiberedInGroupoids hp g f hf
   let := pushforwardEndomorphism_isHomLift hp g f hf a
-  let : p.IsHomLift (𝟙 A) (𝟙 x.1) := IsHomLift.id x.2
+  let : p.IsHomLift (𝟙 A) (𝟙 x.val) := IsHomLift.id x.property
   apply Functor.IsStronglyCocartesian.ext p g f (𝟙 A)
   rw [← hom_comp_eq_comp_pushforwardEndomorphism hp g f hf a, h]
   simp
 
 private lemma pushforwardEndomorphism_one
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) :
-    pushforwardEndomorphism hp g f hf 1 = 𝟙 x.1 :=
+    pushforwardEndomorphism hp g f hf 1 = 𝟙 x.val :=
   pushforwardEndomorphism_eq_id_of_comp_eq hp g f hf 1 (Category.id_comp f)
 
 private lemma pushforwardEndomorphism_mul
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a b : Aut x') :
     pushforwardEndomorphism hp g f hf (a * b) =
       pushforwardEndomorphism hp g f hf b ≫ pushforwardEndomorphism hp g f hf a := by
@@ -115,7 +115,7 @@ private lemma pushforwardEndomorphism_mul
 the source. -/
 @[implicit_reducible]
 public noncomputable def pushforwardAutomorphism
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a : Aut x') : Aut x := .of
   { hom := ⟨pushforwardEndomorphism hp g f hf a,
       pushforwardEndomorphism_isHomLift hp g f hf a⟩
@@ -124,13 +124,13 @@ public noncomputable def pushforwardAutomorphism
     hom_inv_id := by
       apply Functor.Fiber.hom_ext
       change pushforwardEndomorphism hp g f hf a ≫
-        pushforwardEndomorphism hp g f hf a⁻¹ = 𝟙 x.1
+        pushforwardEndomorphism hp g f hf a⁻¹ = 𝟙 x.val
       rw [← pushforwardEndomorphism_mul hp g f hf a⁻¹ a,
         inv_mul_cancel, pushforwardEndomorphism_one]
     inv_hom_id := by
       apply Functor.Fiber.hom_ext
       change pushforwardEndomorphism hp g f hf a⁻¹ ≫
-        pushforwardEndomorphism hp g f hf a = 𝟙 x.1
+        pushforwardEndomorphism hp g f hf a = 𝟙 x.val
       rw [← pushforwardEndomorphism_mul hp g f hf a a⁻¹,
         mul_inv_cancel, pushforwardEndomorphism_one] }
 
@@ -138,14 +138,14 @@ public noncomputable def pushforwardAutomorphism
 homomorphism. -/
 @[implicit_reducible]
 public noncomputable def pushforwardAutomorphismHom
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) : Aut x' →* Aut x where
   toFun := pushforwardAutomorphism hp g f hf
   map_one' := by
     apply Aut.ext
     apply Iso.ext
     apply Functor.Fiber.hom_ext
-    change pushforwardEndomorphism hp g f hf 1 = 𝟙 x.1
+    change pushforwardEndomorphism hp g f hf 1 = 𝟙 x.val
     exact pushforwardEndomorphism_one hp g f hf
   map_mul' a b := by
     apply Aut.ext
@@ -160,12 +160,12 @@ public noncomputable def pushforwardAutomorphismHom
 automorphism groups. -/
 @[stacks 06JP]
 public noncomputable def relativeInfinitesimalAutomorphisms
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) : Subgroup (Aut x') :=
   MonoidHom.ker (pushforwardAutomorphismHom hp g f hf)
 
 public lemma mem_relativeInfinitesimalAutomorphisms
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a : Aut x') :
     a ∈ relativeInfinitesimalAutomorphisms hp g f hf ↔
       pushforwardAutomorphismHom hp g f hf a = 1 :=
@@ -173,14 +173,14 @@ public lemma mem_relativeInfinitesimalAutomorphisms
 
 @[simp]
 public lemma mem_relativeInfinitesimalAutomorphisms_iff
-    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.1 ⟶ x.1)
+    (hp : IsCofiberedInGroupoids p) (g : A' ⟶ A) (f : x'.val ⟶ x.val)
     (hf : p.IsHomLift g f) (a : Aut x') :
     a ∈ relativeInfinitesimalAutomorphisms hp g f hf ↔ a.asIso.hom.val ≫ f = f := by
   rw [mem_relativeInfinitesimalAutomorphisms]
   constructor
   · intro h
     have hhom := congrArg (fun b : Aut x ↦ b.asIso.hom.val) h
-    change pushforwardEndomorphism hp g f hf a = 𝟙 x.1 at hhom
+    change pushforwardEndomorphism hp g f hf a = 𝟙 x.val at hhom
     rw [hom_comp_eq_comp_pushforwardEndomorphism hp g f hf a, hhom, Category.comp_id]
   · intro h
     apply Aut.ext
@@ -204,35 +204,35 @@ variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
 public noncomputable def canonicalRetraction
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀) (hge : g ≫ e = 𝟙 A₀)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) :
-    { r : xε.1 ⟶ x₀.1 // p.IsHomLift e r ∧ i ≫ r = 𝟙 x₀.1 } := by
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) :
+    { r : xε.val ⟶ x₀.val // p.IsHomLift e r ∧ i ≫ r = 𝟙 x₀.val } := by
   letI := isStronglyCocartesian_of_isCofiberedInGroupoids hp g i hi
-  letI : p.IsHomLift (𝟙 A₀) (𝟙 x₀.1) := IsHomLift.id x₀.2
-  exact ⟨Functor.IsStronglyCocartesian.map p g i hge.symm (𝟙 x₀.1), inferInstance,
-    Functor.IsStronglyCocartesian.fac p g i hge.symm (𝟙 x₀.1)⟩
+  letI : p.IsHomLift (𝟙 A₀) (𝟙 x₀.val) := IsHomLift.id x₀.property
+  exact ⟨Functor.IsStronglyCocartesian.map p g i hge.symm (𝟙 x₀.val), inferInstance,
+    Functor.IsStronglyCocartesian.fac p g i hge.symm (𝟙 x₀.val)⟩
 
 /-- The infinitesimal automorphisms of an object, relative to a chosen pushforward
 along a split inclusion. -/
 public noncomputable abbrev infinitesimalAutomorphismsAlongSplitPair
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀) (hge : g ≫ e = 𝟙 A₀)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) : Subgroup (Aut xε) :=
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) : Subgroup (Aut xε) :=
   relativeInfinitesimalAutomorphisms hp e
-    (canonicalRetraction hp g e hge i hi).1
-    (canonicalRetraction hp g e hge i hi).2.1
+    (canonicalRetraction hp g e hge i hi).val
+    (canonicalRetraction hp g e hge i hi).property.1
 
 /-- An infinitesimal automorphism is precisely one that commutes with the
 canonical map back to the original object. -/
 public theorem mem_infinitesimalAutomorphismsAlongSplitPair_iff
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀) (hge : g ≫ e = 𝟙 A₀)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) (a : Aut xε) :
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) (a : Aut xε) :
     a ∈ infinitesimalAutomorphismsAlongSplitPair hp g e hge i hi ↔
-      a.asIso.hom.val ≫ (canonicalRetraction hp g e hge i hi).1 =
-        (canonicalRetraction hp g e hge i hi).1 :=
+      a.asIso.hom.val ≫ (canonicalRetraction hp g e hge i hi).val =
+        (canonicalRetraction hp g e hge i hi).val :=
   mem_relativeInfinitesimalAutomorphisms_iff hp e
-    (canonicalRetraction hp g e hge i hi).1
-    (canonicalRetraction hp g e hge i hi).2.1 a
+    (canonicalRetraction hp g e hge i hi).val
+    (canonicalRetraction hp g e hge i hi).property.1 a
 
 /-- A presentation of the constant inclusion and projection between `k` and its dual
 numbers in the category of Artinian local algebras. -/
@@ -278,7 +278,7 @@ public noncomputable abbrev infinitesimalAutomorphisms
     {x₀ : p.Fiber A₀} {xε : p.Fiber Aε}
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀) (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) : Subgroup (Aut xε) :=
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) : Subgroup (Aut xε) :=
   infinitesimalAutomorphismsAlongSplitPair hp g e hpair.split i hi
 
 /-- Membership in the pointwise infinitesimal automorphism group means that an
@@ -292,10 +292,10 @@ public theorem mem_infinitesimalAutomorphisms_iff
     {x₀ : p.Fiber A₀} {xε : p.Fiber Aε}
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀) (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) (a : Aut xε) :
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) (a : Aut xε) :
     a ∈ infinitesimalAutomorphisms hp g e hpair i hi ↔
-      a.asIso.hom.val ≫ (canonicalRetraction hp g e hpair.split i hi).1 =
-        (canonicalRetraction hp g e hpair.split i hi).1 :=
+      a.asIso.hom.val ≫ (canonicalRetraction hp g e hpair.split i hi).val =
+        (canonicalRetraction hp g e hpair.split i hi).val :=
   mem_infinitesimalAutomorphismsAlongSplitPair_iff hp g e hpair.split i hi a
 
 private theorem canonicalDualNumberHom_unique
@@ -351,29 +351,29 @@ public theorem existsUnique_retraction
     {x₀ : p.Fiber A₀} {xε : p.Fiber Aε}
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀) (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) :
-    ∃! r : xε.1 ⟶ x₀.1, i ≫ r = 𝟙 x₀.1 := by
-  let q := (canonicalRetraction hp g e hpair.split i hi).1
-  have hq : i ≫ q = 𝟙 x₀.1 := (canonicalRetraction hp g e hpair.split i hi).2.2
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) :
+    ∃! r : xε.val ⟶ x₀.val, i ≫ r = 𝟙 x₀.val := by
+  let q := (canonicalRetraction hp g e hpair.split i hi).val
+  have hq : i ≫ q = 𝟙 x₀.val := (canonicalRetraction hp g e hpair.split i hi).property.2
   refine ⟨q, hq, fun r hr => ?_⟩
-  let rbase : Aε ⟶ A₀ := eqToHom xε.2.symm ≫ p.map r ≫ eqToHom x₀.2
-  have hgi : g = eqToHom x₀.2.symm ≫ p.map i ≫ eqToHom xε.2 :=
+  let rbase : Aε ⟶ A₀ := eqToHom xε.property.symm ≫ p.map r ≫ eqToHom x₀.property
+  have hgi : g = eqToHom x₀.property.symm ≫ p.map i ≫ eqToHom xε.property :=
     IsHomLift.fac p g i
   have hrbasecomp : g ≫ rbase = 𝟙 A₀ := by
     calc
       g ≫ rbase =
-          (eqToHom x₀.2.symm ≫ p.map i ≫ eqToHom xε.2) ≫
-              (eqToHom xε.2.symm ≫ p.map r ≫ eqToHom x₀.2) := by
+          (eqToHom x₀.property.symm ≫ p.map i ≫ eqToHom xε.property) ≫
+              (eqToHom xε.property.symm ≫ p.map r ≫ eqToHom x₀.property) := by
               rw [hgi]
-      _ = eqToHom x₀.2.symm ≫ (p.map i ≫ p.map r) ≫ eqToHom x₀.2 := by
+      _ = eqToHom x₀.property.symm ≫ (p.map i ≫ p.map r) ≫ eqToHom x₀.property := by
         simp [Category.assoc]
-      _ = eqToHom x₀.2.symm ≫ 𝟙 (p.obj x₀.1) ≫ eqToHom x₀.2 := by
-        rw [show p.map i ≫ p.map r = 𝟙 (p.obj x₀.1) by
-          simpa using congrArg (fun f : x₀.1 ⟶ x₀.1 => p.map f) hr]
+      _ = eqToHom x₀.property.symm ≫ 𝟙 (p.obj x₀.val) ≫ eqToHom x₀.property := by
+        rw [show p.map i ≫ p.map r = 𝟙 (p.obj x₀.val) by
+          simpa using congrArg (fun f : x₀.val ⟶ x₀.val => p.map f) hr]
       _ = 𝟙 A₀ := by simp
   have hrbase : rbase = e := canonicalDualNumberHom_unique hpair rbase hrbasecomp
-  let : p.IsHomLift e r := IsHomLift.of_fac p e r xε.2 x₀.2 hrbase.symm
-  let : p.IsHomLift e q := (canonicalRetraction hp g e hpair.split i hi).2.1
+  let : p.IsHomLift e r := IsHomLift.of_fac p e r xε.property x₀.property hrbase.symm
+  let : p.IsHomLift e q := (canonicalRetraction hp g e hpair.split i hi).property.1
   let := isStronglyCocartesian_of_isCofiberedInGroupoids hp g i hi
   exact Functor.IsStronglyCocartesian.ext (p := p) (f := g) (φ := i) (g := e)
     (ψ := r) (ψ' := q) (hr.trans hq.symm)

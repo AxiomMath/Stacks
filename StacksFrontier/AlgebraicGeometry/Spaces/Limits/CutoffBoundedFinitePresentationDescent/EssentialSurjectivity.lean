@@ -102,8 +102,6 @@ private theorem isFinitePresentation_of_isPullback_yoneda
   isFinitePresentation_of_isPullback B S hS (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W)
     (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS X) hY hZ h hf
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_essentialSurjectivity
@@ -128,8 +126,6 @@ variable (hD : ∀ i, AlgebraicGeometry.IsAlgebraicSpace B S hS (D.obj i))
 
 include hD hAffine hQc hQs
 
-set_option maxHeartbeats 1600000 in
--- the proof is about 460 lines long, building the stage relation and its quotient
 /-- The étale relation presenting an algebraic space of finite presentation over the
 limit, once it is defined at a stage, becomes an étale equivalence relation at a later
 stage, where it presents a finite-presentation model of the space. -/

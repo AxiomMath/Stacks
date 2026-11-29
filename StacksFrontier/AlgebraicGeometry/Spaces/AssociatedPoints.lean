@@ -54,31 +54,31 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The set `Ass(F)` of points of an algebraic space `X` associated to an `𝒪_X`-module `F`: the
 points weakly associated to `F`, when `X` is locally Noetherian. -/
 @[stacks 0CTX "set of associated points on a locally Noetherian space"]
-noncomputable abbrev associatedPoints (F : Modules.{u, u} B S hS X.1 X.2) :
-    Set (points B S hS X.1) :=
+noncomputable abbrev associatedPoints (F : Modules.{u, u} B S hS X.obj X.property) :
+    Set (points B S hS X.obj) :=
   {x | IsAssociatedPoint B S hS X F x}
 
 /-- The associated points of an algebraic space `X`: the points associated to its structure
 sheaf, that is, its weakly associated points when `X` is locally Noetherian. -/
 @[stacks 0CTX "associated points of a locally Noetherian space"]
-noncomputable abbrev associatedPointsOfSpace : Set (points B S hS X.1) :=
+noncomputable abbrev associatedPointsOfSpace : Set (points B S hS X.obj) :=
   associatedPoints B S hS X
     (SheafOfModules.unit
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)))
 
 /-- **Stacks 0CTX**, the locally Noetherian clauses. On a locally Noetherian algebraic space `X`,
 a point is associated to an `𝒪_X`-module `F` if and only if it is weakly associated to `F`;
 `Ass(F) = WeakAss(F)`; and the associated points of `X` are its weakly associated points. -/
 @[stacks 0CTX "associated points on a locally Noetherian space"]
 theorem associatedPoints_eq_weaklyAssociatedPoints
-    (hX : HasEtaleLocalProperty B S hS X.1
+    (hX : HasEtaleLocalProperty B S hS X.obj
       (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
-    (∀ (F : Modules.{u, u} B S hS X.1 X.2) (x : points B S hS X.1),
+    (∀ (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj),
         IsAssociatedPoint B S hS X F x ↔ IsWeaklyAssociatedPoint B S hS X F x) ∧
-      (∀ F : Modules.{u, u} B S hS X.1 X.2,
+      (∀ F : Modules.{u, u} B S hS X.obj X.property,
         associatedPoints B S hS X F = weaklyAssociatedPoints B S hS X F) ∧
       associatedPointsOfSpace B S hS X = weaklyAssociatedPointsOfSpace B S hS X :=
-  have h : ∀ (F : Modules.{u, u} B S hS X.1 X.2) (x : points B S hS X.1),
+  have h : ∀ (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj),
       IsAssociatedPoint B S hS X F x ↔ IsWeaklyAssociatedPoint B S hS X F x :=
     fun _ _ ↦ and_iff_right hX
   ⟨h, fun F ↦ Set.ext (h F), Set.ext (h _)⟩

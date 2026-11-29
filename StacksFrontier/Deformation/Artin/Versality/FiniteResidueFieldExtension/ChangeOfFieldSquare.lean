@@ -298,7 +298,7 @@ theorem basedIso_changeOfFieldFunctor_baseSource
   have hvH : (q.map (eqToHom (Gₗ.object_point (Es.toFunctor.obj a)) ≫
         c.map d.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x)))).left =
       (q.map (eqToHom (show (Dt.objects (Gₗ.toFunctor.obj (Es.toFunctor.obj a))).point =
-          (c.obj d.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x))).1 from
+          (c.obj d.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x))).val from
         Gₗ.object_point (Es.toFunctor.obj a)))).left ≫
       (q.map (c.map d.point.hom (⟨x, rfl⟩ : p.Fiber (p.obj x)))).left := by
     rw [← Over.comp_left, ← q.map_comp]

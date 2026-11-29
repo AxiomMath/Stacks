@@ -81,7 +81,7 @@ theorem levelCohomologyEndoₗ_pow_apply (T : PerfectTower.{v} ℓ) (m : ℕ) (i
   induction m generalizing x with
   | zero => rfl
   | succ m ih =>
-    rw [pow_succ (levelCohomologyEndoₗ T i n), Module.End.mul_apply, ih, End.asHom_of_pow_succ,
+    rw [pow_succ (levelCohomologyEndoₗ T i n), mul_apply_eq_comp, ih, End.asHom_of_pow_succ,
       ModuleCat.hom_comp, LinearMap.comp_apply]
     rfl
 
@@ -99,16 +99,16 @@ theorem levelCohomologyEndoₗ_pow (T : PerfectTower.{v} ℓ) (m : ℕ) (i : ℤ
 /-- The powers of `πⁱ_∞` act levelwise by the powers of `Hⁱ(πₙ)`. -/
 theorem limitCohomologyEndo_pow_apply (T : PerfectTower.{v} ℓ) (m : ℕ) (i : ℤ) (n : ℕ)
     (a : limitCohomology T i) :
-    ((limitCohomologyEndo T i ^ m) a).1 n = (levelCohomologyEndoₗ T i n ^ m) (a.1 n) := by
-  rw [Module.End.pow_apply, Module.End.pow_apply]
-  exact Function.Semiconj.iterate_right (f := fun a : limitCohomology T i => a.1 n)
+    ((limitCohomologyEndo T i ^ m) a).val n = (levelCohomologyEndoₗ T i n ^ m) (a.val n) := by
+  rw [pow_apply_eq_iterate, pow_apply_eq_iterate]
+  exact Function.Semiconj.iterate_right (f := fun a : limitCohomology T i => a.val n)
     (fun _ => rfl) m a
 
 /-- The limit cohomology of `T.pow m` is that of `T`, with limit endomorphism `(πⁱ_∞) ^ m`. -/
 public theorem limitCohomologyEndo_pow (T : PerfectTower.{v} ℓ) (m : ℕ) (i : ℤ) :
     limitCohomologyEndo (T.pow m) i = limitCohomologyEndo T i ^ m := by
   ext a n
-  exact (levelCohomologyEndoₗ_pow T m i n (a.1 n)).trans
+  exact (levelCohomologyEndoₗ_pow T m i n (a.val n)).trans
     (limitCohomologyEndo_pow_apply T m i n a).symm
 
 /-- **Tag 03V4, part (3), for the powers of the endomorphism.** The alternating sum of the traces

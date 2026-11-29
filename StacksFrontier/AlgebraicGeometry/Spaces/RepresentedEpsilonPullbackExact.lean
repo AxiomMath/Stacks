@@ -37,6 +37,14 @@ of functions from the image open (`AlgebraicGeometry.Space.representedTransposeR
   exact** on sheaves of modules with sections in `Type (u + 1)`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+attribute [local instance]
+  AlgebraicGeometry.Space.wEqualsLocallyBijective_representedSmallEtale_addCommGrpCat
+attribute [local instance]
+  AlgebraicGeometry.Space.wEqualsLocallyBijective_representedZariski_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -52,7 +60,7 @@ flat**, being an étale ring map. -/
 theorem flat_imageSectionsRestriction_affineImageCover (T : SmallEtale B S hS)
     (i : AffineImageIndex B S hS T) :
     ((imageSectionsRestriction B S hS).app (op ((affineImageCover B S hS T).X i))).hom.Flat := by
-  have himg : imageOpen B S hS ((affineImageCover B S hS T).X i) = (i.down.2.1 : S.Opens) :=
+  have himg : imageOpen B S hS ((affineImageCover B S hS T).X i) = (i.down.2.val : S.Opens) :=
     TopologicalSpace.Opens.ext
       ((imageOpen_coe B S hS _).trans (range_affineImageCover_X B S hS T i))
   have e : (⊤ : ((toScheme B S hS).obj ((affineImageCover B S hS T).X i)).Opens) ≤

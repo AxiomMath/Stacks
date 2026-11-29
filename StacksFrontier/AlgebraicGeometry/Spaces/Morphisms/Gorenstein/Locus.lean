@@ -151,7 +151,7 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
     {x' : points B S hS (pullback f.hom g.hom) |
         IsGorensteinAt B S hS (pullback.snd f.hom g.hom) x'} =
       pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom) ⁻¹'
-        {x : points B S hS X.1 | IsGorensteinAt B S hS f.hom x} := by
+        {x : points B S hS X.obj | IsGorensteinAt B S hS f.hom x} := by
   let T := BigFppfOver.toScheme B S hS
   let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
   have : E.IsStableUnderComposition :=

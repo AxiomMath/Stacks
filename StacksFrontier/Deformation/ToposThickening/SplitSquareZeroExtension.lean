@@ -52,7 +52,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J 
 theorem splitIdealVal_mem {U : Cᵒᵖ} (m : (splitIdeal s r).val.obj U) :
     r.hom.app U (splitIdealVal s r m) = 0 :=
   (structureModuleMap_val_app r U _).symm.trans
-    (show (kernelModule r).val.obj U from m).2
+    (show (kernelModule r).val.obj U from m).property
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasSheafify J AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in

@@ -203,7 +203,7 @@ noncomputable def someSitePointElement {C : Type u} [Category.{v} C]
     Σ X : C, Φ.fiber.obj X :=
   letI := Φ.isCofiltered
   let e : Φ.fiber.Elements := (IsCofiltered.nonempty (C := Φ.fiber.Elements)).some
-  ⟨e.1, e.2⟩
+  ⟨e.obj, e.val⟩
 
 end CategoryTheory
 
@@ -250,7 +250,7 @@ theorem geometric_lift_bijective_of_extension {k L : Type u} [Field k] [IsAlgClo
     [Field L] {X V : Scheme.{u}} (v : V ⟶ X) [Etale v] (s : Spec (.of k) ⟶ X)
     (f : Spec (.of L) ⟶ Spec (.of k)) :
     Function.Bijective (fun p : {p : Spec (.of k) ⟶ V // p ≫ v = s} =>
-      (⟨f ≫ p.1, by rw [Category.assoc, p.2]⟩ :
+      (⟨f ≫ p.val, by rw [Category.assoc, p.property]⟩ :
         {q : Spec (.of L) ⟶ V // q ≫ v = f ≫ s})) := by
   have : Surjective f := ⟨fun x => ⟨default, Subsingleton.elim _ _⟩⟩
   have : Epi f := Flat.epi_of_flat_of_surjective f
@@ -258,18 +258,18 @@ theorem geometric_lift_bijective_of_extension {k L : Type u} [Field k] [IsAlgClo
   · exact fun p q h => Subtype.ext ((cancel_epi f).mp (congrArg Subtype.val h))
   · intro q
     let g : pullback v s ⟶ Spec (.of k) := pullback.snd v s
-    let q' : Spec (.of L) ⟶ pullback v s := pullback.lift q.1 f q.2
+    let q' : Spec (.of L) ⟶ pullback v s := pullback.lift q.val f q.property
     obtain ⟨l, hl, hq⟩ := etale_field_map_factors k g inferInstance L q'
     refine ⟨⟨l ≫ pullback.fst v s, ?_⟩, ?_⟩
     · rw [Category.assoc, pullback.condition, ← Category.assoc, hl, Category.id_comp]
     · apply Subtype.ext
-      change f ≫ (l ≫ pullback.fst v s) = q.1
+      change f ≫ (l ≫ pullback.fst v s) = q.val
       calc
         _ = ((q' ≫ g) ≫ l) ≫ pullback.fst v s := by
           rw [show q' ≫ g = f from pullback.lift_snd _ _ _]
           exact (Category.assoc _ _ _).symm
         _ = q' ≫ pullback.fst v s := congrArg (· ≫ pullback.fst v s) hq.symm
-        _ = q.1 := pullback.lift_fst _ _ _
+        _ = q.val := pullback.lift_fst _ _ _
 
 /-- A morphism of geometric points of a scheme over the same morphism to the scheme induces an
 isomorphism of their fibre functors on the small étale site: restriction along the field
@@ -279,13 +279,13 @@ noncomputable def geometricPointFiberIsoOfExtension (B : BigEtaleSite.{u}) (X : 
     (hf : f ≫ t.hom = s.hom) :
     geometricPointFiber B X hX t ≅ geometricPointFiber B X hX s := by
   let α : geometricPointFiber B X hX t ⟶ geometricPointFiber B X hX s :=
-    { app U := ↾(fun p => ⟨f ≫ p.1, by rw [Category.assoc, p.2, hf]⟩)
+    { app U := ↾(fun p => ⟨f ≫ p.val, by rw [Category.assoc, p.property, hf]⟩)
       naturality U V g := by
         apply ConcreteCategory.hom_ext
         intro p
         apply Subtype.ext
-        change f ≫ (p.1 ≫ (SmallEtale.toScheme B X hX).map g) =
-          (f ≫ p.1) ≫ (SmallEtale.toScheme B X hX).map g
+        change f ≫ (p.val ≫ (SmallEtale.toScheme B X hX).map g) =
+          (f ≫ p.val) ≫ (SmallEtale.toScheme B X hX).map g
         exact (Category.assoc _ _ _).symm }
   have hiso : ∀ U, IsIso (α.app U) := by
     intro U
@@ -293,7 +293,7 @@ noncomputable def geometricPointFiberIsoOfExtension (B : BigEtaleSite.{u}) (X : 
     have : Etale (B.inclusion.map U.obj.hom) := U.property
     change Function.Bijective (fun p :
       {q : t.source ⟶ B.inclusion.obj U.obj.left // q ≫ B.inclusion.map U.obj.hom = t.hom} =>
-      (⟨f ≫ p.1, _⟩ :
+      (⟨f ≫ p.val, _⟩ :
         {q : s.source ⟶ B.inclusion.obj U.obj.left //
           q ≫ B.inclusion.map U.obj.hom = s.hom}))
     have hb := geometric_lift_bijective_of_extension (B.inclusion.map U.obj.hom) t.hom f
@@ -320,13 +320,13 @@ noncomputable def geometricPointOfSchemeAtlas (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ F)
     (s : {t : _root_.AlgebraicGeometry.GeometricPoint ((BigFppfOver.toScheme B S hS).obj U) //
       B.Contains (Spec (.of t.residueField))}) : GeometricPoint B S hS F :=
-  let f : B.obj s.2 ⟶ U.left := B.inclusion.preimage s.1.hom
-  ⟨{ carrier := s.1.residueField
+  let f : B.obj s.property ⟶ U.left := B.inclusion.preimage s.val.hom
+  ⟨{ carrier := s.val.residueField
      field := inferInstance
-     contained := s.2
+     contained := s.property
      toBase := B.inclusion.map (f ≫ U.hom)
      value := a.app (Opposite.op (Over.mk (f ≫ U.hom)))
-       (yonedaEquiv (yoneda.map (Over.homMk f))) }, s.1.isAlgClosed_residueField⟩
+       (yonedaEquiv (yoneda.map (Over.homMk f))) }, s.val.isAlgClosed_residueField⟩
 
 /-- The chart equivalence of Stacks 04M0, read as an isomorphism of functors into the big fppf
 site over `S` rather than into presheaves: the equivalence identifies an étale chart of the
@@ -365,19 +365,19 @@ noncomputable def geometricFiberOverIsoCoyoneda (hF : IsAlgebraicSpace B S hS F)
     (z : (etaleSitePoint B S hS F x hF).fiber.obj X) :
     ((etaleSitePoint B S hS F x hF).over z).fiber ≅
       Over.post (SmallEtale.toOver B S hS F) ⋙
-        coyoneda.obj (Opposite.op (Over.mk z.1)) := by
+        coyoneda.obj (Opposite.op (Over.mk z.val)) := by
   let Φ := etaleSitePoint B S hS F x hF
   let T := SmallEtale.toOver B S hS F
-  let eqv (V : Over X) : (Φ.over z).fiber.obj V ≃ (Over.mk z.1 ⟶ (Over.post T).obj V) :=
-    { toFun p := Over.homMk p.1.1 (congrArg Subtype.val
-        ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).mp p.2))
+  let eqv (V : Over X) : (Φ.over z).fiber.obj V ≃ (Over.mk z.val ⟶ (Over.post T).obj V) :=
+    { toFun p := Over.homMk p.val.val (congrArg Subtype.val
+        ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).mp p.property))
       invFun p := ⟨⟨p.left, by
         have hv := congrArg (fun α => α.app (Opposite.op x.val.siteObject) p.left)
           (CostructuredArrow.w V.hom.hom)
         change X.obj.hom.app _ (p.left ≫ T.map V.hom) =
           V.left.obj.hom.app _ p.left at hv
-        rw [show p.left ≫ T.map V.hom = z.1 from p.w] at hv
-        exact hv.symm.trans z.2⟩,
+        rw [show p.left ≫ T.map V.hom = z.val from p.w] at hv
+        exact hv.symm.trans z.property⟩,
         (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).mpr (Subtype.ext p.w)⟩
       left_inv p := Subtype.ext rfl
       right_inv p := Over.OverMorphism.ext rfl }
@@ -479,29 +479,29 @@ noncomputable def chartCoyonedaEquivGeometricPointFiber (X : SmallEtale B S hS F
           (hp.trans (B.inclusion.map_preimage
             (X := B.obj ht) (Y := X.obj.left.left) t.hom))⟩
       invFun p := Over.homMk
-        (Over.homMk (ObjectProperty.homMk p.1) (by
+        (Over.homMk (ObjectProperty.homMk p.val) (by
           apply ObjectProperty.hom_ext
-          change p.1 ≫ B.inclusion.map (V.obj.hom ≫ X.obj.left.hom) =
+          change p.val ≫ B.inclusion.map (V.obj.hom ≫ X.obj.left.hom) =
             B.inclusion.map (B.inclusion.preimage (X := B.obj ht)
               (Y := X.obj.left.left) t.hom ≫ X.obj.left.hom)
           calc
-            _ = (p.1 ≫ B.inclusion.map V.obj.hom) ≫
+            _ = (p.val ≫ B.inclusion.map V.obj.hom) ≫
                 B.inclusion.map X.obj.left.hom :=
-                  (congrArg (p.1 ≫ ·)
+                  (congrArg (p.val ≫ ·)
                     (B.inclusion.map_comp V.obj.hom X.obj.left.hom)).trans
                     (Category.assoc _ _ _).symm
             _ = t.hom ≫ B.inclusion.map X.obj.left.hom :=
               congrArg (· ≫ B.inclusion.map X.obj.left.hom)
-                (p.2 : p.1 ≫ B.inclusion.map V.obj.hom = t.hom)
+                (p.property : p.val ≫ B.inclusion.map V.obj.hom = t.hom)
             _ = _ := by simp only [Functor.map_comp, B.inclusion.map_preimage])) (by
           rw [hV]
           apply Over.OverMorphism.ext
           apply ObjectProperty.hom_ext
-          change p.1 ≫ B.inclusion.map V.obj.hom =
+          change p.val ≫ B.inclusion.map V.obj.hom =
             B.inclusion.map (B.inclusion.preimage (X := B.obj ht)
               (Y := X.obj.left.left) t.hom)
           rw [B.inclusion.map_preimage]
-          exact p.2)
+          exact p.property)
       left_inv p := by
         apply Over.OverMorphism.ext
         apply Over.OverMorphism.ext

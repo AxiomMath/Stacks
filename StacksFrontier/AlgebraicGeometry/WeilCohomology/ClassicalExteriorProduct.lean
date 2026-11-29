@@ -60,12 +60,12 @@ Stacks 05P3. Its underlying scheme is the fibre product `X ×_{Spec k} Y` and it
 morphism is `X ×_k Y ⟶ X ⟶ Spec k`. -/
 def prod (X Y : (SmoothProjective k).FullSubcategory) : (SmoothProjective k).FullSubcategory :=
   ⟨(SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).obj, by
-    have : IsVariety k X.obj.hom := X.2.1.toIsVariety
-    have : IsVariety k Y.obj.hom := Y.2.1.toIsVariety
+    have : IsVariety k X.obj.hom := X.property.1.toIsVariety
+    have : IsVariety k Y.obj.hom := Y.property.1.toIsVariety
     exact ⟨(isSmoothVariety_iff k _).2 ⟨isVariety_pullback k X.obj.hom Y.obj.hom,
-        (SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).2.1⟩,
+        (SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).property.1⟩,
       (isProjective_iff_isProjectiveMorphism_of_isAffine _).1
-        (SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).2.2⟩⟩
+        (SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).property.2⟩⟩
 
 /-- The first projection `pr₁ : X ×_k Y ⟶ X`. -/
 def fst (X Y : (SmoothProjective k).FullSubcategory) : prod X Y ⟶ X :=

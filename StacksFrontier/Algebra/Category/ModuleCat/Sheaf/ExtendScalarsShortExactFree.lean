@@ -15,14 +15,14 @@ flat to a short exact sequence of sheaves of `O₂`-modules, for
 `O₁` and `O₂` in the universe of the **objects** of the site and the modules at the `max` of the
 object and morphism universes, so the statement has no instance at a ringed topos whose
 structure sheaf takes its sections below the objects of its site — the small étale ringed topos
-of an algebraic space, `AlgebraicGeometry.RingedTopos.{u, u + 1, u}`, being the standing
+of an algebraic space, `AlgebraicGeometry.RingedSite.{u + 1, u, u}`, being the standing
 example.
 
 This file proves the same thing for `Stacks.FlatChangeOfRings.extendScalars`, the extension of
 scalars of Stacks 03CZ declared with the three universes of the ringed site independent.  The
 two functors are the same composite — forget to presheaves, sectionwise tensor product,
-sheafify — and the pullback of sheaves of modules along a morphism of ringed topoi is built on
-this one (`Stacks.Sheaves.RingedToposModules.extendScalarsFSharp_eq_changeOfRings`), so this is
+sheafify — and the pullback of sheaves of modules along a morphism of ringed topoi is isomorphic
+to this one (`Stacks.Sheaves.RingedToposModules.extendScalarsFSharpIsoChangeOfRings`), so this is
 the form Stacks 0G6R consumes.
 
 ## Main results
@@ -168,10 +168,7 @@ def extendScalarsCompToSheafIso :
 
 /-- Extension of scalars is additive.  Its composite with the underlying-abelian-sheaf functor
 is the tensor product with `O₂`, which is additive, and that functor is faithful. -/
-instance extendScalars_additive : @Functor.Additive
-    (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₁))
-    (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₂))
-    inferInstance inferInstance inferInstance inferInstance (extendScalars α) := by
+instance extendScalars_additive : (extendScalars α).Additive := by
   have tensorAdditive : ((sheafTensor.{u, v, w, w, w} O₁).obj (restrictUnit' α) ⋙
       SheafOfModules.toSheaf.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₁)).Additive := by
     infer_instance

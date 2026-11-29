@@ -28,27 +28,24 @@ open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tens
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
-  AlgebraicGeometry.SheafedSpace.sheaf AlgebraicGeometry.SheafOfModules.baseRingedSpace
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 
-/-- Reassociating a composite and replacing two factors. At variables. -/
+/-- Replacing two adjacent factors `ι ≫ m` of a composite by `t ≫ r`. At variables. -/
 private lemma chase_L {V : Type*} [Category* V] {P Q₁ Q₂ T U U' W R : V} (a₁ : P ⟶ Q₁)
     (a₂ : Q₁ ⟶ Q₂) (ι : Q₂ ⟶ T) (m : T ⟶ U) (x : U ⟶ U') (s : U' ⟶ W) (t : Q₂ ⟶ R)
     (r : R ⟶ U) (h : ι ≫ m = t ≫ r) :
-    a₁ ≫ a₂ ≫ ι ≫ (m ≫ x) ≫ s = a₁ ≫ a₂ ≫ t ≫ r ≫ x ≫ s := by
-  rw [← reassoc_of% h]
-  simp only [Category.assoc]
+    a₁ ≫ a₂ ≫ ι ≫ m ≫ x ≫ s = a₁ ≫ a₂ ≫ t ≫ r ≫ x ≫ s := by
+  rw [reassoc_of% h]
 
-/-- Reassociating a composite and replacing two factors. At variables. -/
+/-- Replacing two adjacent factors `ι ≫ m` of a composite by `t ≫ r`. At variables. -/
 private lemma chase_R {V : Type*} [Category* V] {P Q₁ Q₂ Q₃ Q₄ T U U' W R : V} (a₁ : P ⟶ Q₁)
     (a₂ : Q₁ ⟶ Q₂) (a₃ : Q₂ ⟶ Q₃) (a₄ : Q₃ ⟶ Q₄) (ι : Q₄ ⟶ T) (m : T ⟶ U) (x : U ⟶ U')
     (s : U' ⟶ W) (t : Q₄ ⟶ R) (r : R ⟶ U) (h : ι ≫ m = t ≫ r) :
-    a₁ ≫ a₂ ≫ a₃ ≫ a₄ ≫ ι ≫ (m ≫ x) ≫ s = a₁ ≫ a₂ ≫ a₃ ≫ a₄ ≫ t ≫ r ≫ x ≫ s := by
-  rw [← reassoc_of% h]
-  simp only [Category.assoc]
+    a₁ ≫ a₂ ≫ a₃ ≫ a₄ ≫ ι ≫ m ≫ x ≫ s = a₁ ≫ a₂ ≫ a₃ ≫ a₄ ≫ t ≫ r ≫ x ≫ s := by
+  rw [reassoc_of% h]
 
 /-- A morphism followed by an isomorphism inverted and the isomorphism. At variables. -/
 private lemma comp_inv_hom {V : Type*} [Category* V] {A B C : V} (f : A ⟶ B) (e : C ≅ B) :
@@ -91,12 +88,11 @@ private lemma pairing_shift_chase {V : Type*} [Category* V] [Preadditive V]
 section StandardModel
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDerivedCategory
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
-  AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
-  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}}
 

@@ -116,7 +116,7 @@ public theorem ker_truncTotalAlgHom {σ : Type*} [Finite σ] (R : Type u) [CommR
   let J := MvPolynomial.idealOfVars σ R
   let B := MvPowerSeries σ R
   let e := toAdicCompletionAlgEquiv σ R
-  have hJ : J.FG := MvPolynomial.idealOfVars_fg σ R
+  have hJ : J.FG := MvPolynomial.fg_idealOfVars σ R
   have hk : (RingHom.ker (truncTotalAlgHom σ R n).toRingHom).restrictScalars P =
       (J ^ n • (⊤ : Submodule P (AdicCompletion J P))).comap e.toLinearMap := by
     rw [AdicCompletion.pow_smul_top_eq_ker_eval hJ]
@@ -202,7 +202,7 @@ private theorem comp_truncTotalLift (σ : Type*) [Finite σ] (R : Type u) [CommR
   rw [Submodule.Quotient.eq, Submodule.restrictScalars_mem,
     MvPolynomial.mem_pow_idealOfVars_iff']
   intro a ha
-  rw [MvPolynomial.coeff_sub, truncTotalSelf_apply, coeff_truncTotal _ ha]
+  rw [AddMonoidAlgebra.coeff_sub_apply, truncTotalSelf_apply, coeff_truncTotal _ ha]
   simp
 
 /-- The polynomial ring modulo the `n`-th power of the ideal of the variables is a flat module

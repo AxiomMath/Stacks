@@ -143,7 +143,7 @@ theorem isQuasicoherentOnSite_pushforward_ofUniv.{a, b, a', b', r, m}
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation _
     (I := {Y : D // (((SheafOfModules.pushforward.{max a a' b b' r m} φ).obj M).over
       Y).HasGlobalPresentation})
-    (W := fun i => i.1) (fun X => ?_) (fun i => i.2)
+    (W := fun i => i.val) (fun X => ?_) (fun i => i.property)
   obtain ⟨I, V, f, hcover, hV⟩ := hM.locally_hasGlobalPresentation (G.obj X)
   refine K.superset_covering (fun Y g hg => ?_) (G.cover_lift K J hcover)
   obtain ⟨i, c, -⟩ := (Sieve.mem_ofArrows_iff V f (G.map g)).mp hg

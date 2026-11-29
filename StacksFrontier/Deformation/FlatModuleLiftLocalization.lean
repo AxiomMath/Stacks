@@ -424,12 +424,12 @@ theorem exists_pow_smul_canonicalObstructionMap_eq_zero_of_localizationLift_of_i
     hcomm hJker (RingHom.flat_algebraMap_iff.mpr hflatP'Pg')
     (RingHom.flat_algebraMap_iff.mpr hflatPPg)
     (Obstruction.canonicalObstructionMap
-      (algebraMap P' (TensorProduct A' P' A)) hsurjP hzeroP K hK).2
+      (algebraMap P' (TensorProduct A' P' A)) hsurjP hzeroP K hK).property
     (Obstruction.canonicalObstructionMap
       (algebraMap (Localization.Away g) (TensorProduct A' (Localization.Away g) A))
       hsurjPg hzeroPg ((derivedExtensionScalarsGeneral.{u, u, u}
         (algebraMap (TensorProduct A' P' A)
-          (TensorProduct A' (Localization.Away g) A))).functor.obj K) hFKminus).2
+          (TensorProduct A' (Localization.Away g) A))).functor.obj K) hFKminus).property
   have hmono : Mono (((derivedExtensionScalarsGeneral.{u, u, u}
       (algebraMap (TensorProduct A' P' A)
         (TensorProduct A' (Localization.Away g) A))).functor.commShiftIso (2 : ℤ)).hom.app

@@ -50,7 +50,7 @@ theorem relativeInvertibleDegreeHomAt_abelTranslatedClass (w : A.X.left) :
     relativeInvertibleDegreeHomAt (bcProj f A.X) (topologicalKrullDim_fiber_bcProj_le f hdim A.X) w
       (abelTranslatedClass f hdim σ hσ A e θ) = d := by
   have h0 := (mem_groupZero_iff f hdim σ hσ A.X _).1
-    (Multiplicative.toAdd (abelUniversalElement f hdim σ hσ A e)).2 w
+    (Multiplicative.toAdd (abelUniversalElement f hdim σ hσ A e)).property w
   rw [degree_apply] at h0
   rw [abelTranslatedClass, map_add, relativeInvertibleDegreeHomAt_fst f hdim θ A.X w, hθ]
   exact (congrArg (· + (d : ℤ)) h0).trans (zero_add _)
@@ -228,7 +228,7 @@ theorem exists_abelSectionBasis [LocallyOfFiniteType A.X.hom] (hd : 2 * (genus f
   have hF := Stacks.Modules.isInvertible_pullback (bcMap f ι) L.obj
   have hFa : AlgebraicGeometry.SheafOfModules.IsInvertible
       (bc f (Over.mk (W.ι ≫ A.X.hom))).presheaf
-      (bc f (Over.mk (W.ι ≫ A.X.hom))).ringCatSheaf.2
+      (bc f (Over.mk (W.ι ≫ A.X.hom))).ringCatSheaf.property
       ((Scheme.Modules.pullback (bcMap f ι)).obj L.obj) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1 hF
   obtain ⟨g, n, eS, hy, hbij⟩ :=

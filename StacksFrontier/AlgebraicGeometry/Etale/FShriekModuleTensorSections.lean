@@ -402,7 +402,7 @@ public lemma finiteSupportTensorSectionsHom_ι (F : ModuleSheaf.{u, v, max (u + 
       AddCommGrpCat.ofHom
           (tensorSupportedSectionsHom B Λ F
             ((modPullback.{u, v, max (u + 1) v} B Λ f).obj G) (baseChange B f V)
-            (modPullbackUnitSection B Λ f G V t) E.1
+            (modPullbackUnitSection B Λ f G V t) E.val
             (finiteSupport_isLocallyClosed B f V E)) ≫
         colimit.ι (finiteSupportDiagram B f ((forgetModuleSheaf.{u, v, max (u + 1) v} B X Λ).obj
           (F ⊗ (modPullback.{u, v, max (u + 1) v} B Λ f).obj G)) V) E :=
@@ -428,11 +428,11 @@ public lemma OpenSectionMap.finiteSupportSectionsHom_add [Small.{v} (FiniteSuppo
     θ''.finiteSupportSectionsHom B f =
       θ.finiteSupportSectionsHom B f + θ'.finiteSupportSectionsHom B f := by
   refine colimit.hom_ext fun E => ?_
-  have h : AddCommGrpCat.ofHom (θ''.supportedSectionsHom E.1
+  have h : AddCommGrpCat.ofHom (θ''.supportedSectionsHom E.val
         (finiteSupport_isLocallyClosed B f V E)) =
-      AddCommGrpCat.ofHom (θ.supportedSectionsHom E.1
+      AddCommGrpCat.ofHom (θ.supportedSectionsHom E.val
           (finiteSupport_isLocallyClosed B f V E)) +
-        AddCommGrpCat.ofHom (θ'.supportedSectionsHom E.1
+        AddCommGrpCat.ofHom (θ'.supportedSectionsHom E.val
           (finiteSupport_isLocallyClosed B f V E)) :=
     AddCommGrpCat.hom_ext (AddMonoidHom.ext fun s => Subtype.ext (hadd _ s.val))
   rw [θ''.finiteSupportSectionsHom_ι B f E, Preadditive.comp_add,

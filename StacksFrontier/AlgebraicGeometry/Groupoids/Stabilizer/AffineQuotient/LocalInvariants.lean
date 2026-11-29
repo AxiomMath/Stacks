@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Groupoids.Stabilizer.AffineQuotient.FppfSheafPoints
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Finite flat equivalence relations over a local invariant ring
@@ -384,16 +385,16 @@ private lemma finite_maximalSpectrum_of_finite_target_and_transitive_orbits
     exact Algebra.QuasiFinite.finite_comap_preimage_singleton p₀.toPrimeSpectrum
   let : Finite F := hF.to_subtype
   let f : F → MaximalSpectrum A := fun q => by
-    have hqmax : q.1.asIdeal.IsMaximal := by
-      have hqt : PrimeSpectrum.comap t q.1 = p₀.toPrimeSpectrum := q.2
-      have hqtIdeal : Ideal.comap t q.1.asIdeal = p₀.asIdeal := by
+    have hqmax : q.val.asIdeal.IsMaximal := by
+      have hqt : PrimeSpectrum.comap t q.val = p₀.toPrimeSpectrum := q.property
+      have hqtIdeal : Ideal.comap t q.val.asIdeal = p₀.asIdeal := by
         simpa only [PrimeSpectrum.comap_asIdeal, MaximalSpectrum.toPrimeSpectrum] using
           congrArg PrimeSpectrum.asIdeal hqt
       apply Ideal.isMaximal_of_isIntegral_of_isMaximal_comap t htint
       exact hqtIdeal ▸ p₀.isMaximal
-    let : q.1.asIdeal.IsMaximal := hqmax
-    exact ⟨(PrimeSpectrum.comap s q.1).asIdeal,
-      Ideal.isMaximal_comap_of_isIntegral_of_isMaximal s hsint q.1.asIdeal⟩
+    let : q.val.asIdeal.IsMaximal := hqmax
+    exact ⟨(PrimeSpectrum.comap s q.val).asIdeal,
+      Ideal.isMaximal_comap_of_isIntegral_of_isMaximal s hsint q.val.asIdeal⟩
   have hf : Function.Surjective f := by
     intro p
     obtain ⟨q, hqt, hqs⟩ := horbit p

@@ -51,7 +51,7 @@ geometric points of `X` lying over `ȳ`: `(f_{p!}F)_ȳ ≅ ⊕_{f(x̄) = ȳ} F_x
 is `finiteSupportStalkIso`. -/
 @[stacks 0F6P "the germ decomposition as an isomorphism of functors on `Ab(X_étale)`"]
 public def finiteSupportStalkFunctorIso :
-    (finiteSupportPushforward B f hsmall).1 ⋙
+    (finiteSupportPushforward B f hsmall).val ⋙
         etaleStalkPresheafFunctor B Y.obj Y.property s AddCommGrpCat.{max u v} ≅
       fiberStalksFunctor.{u, v} B f s :=
   NatIso.ofComponents (fun F => finiteSupportStalkIso B f s F hsmall)

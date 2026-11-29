@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.RestrictionDegreewise
+public import Mathlib.CategoryTheory.Abelian.Exact
 
 /-!
 # Surjectivity of restriction across a morphism with controlled kernel and cokernel

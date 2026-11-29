@@ -291,28 +291,28 @@ private theorem hasLimit_underlyingDiagram_and_limitInSite
       hν (fun k => W.obj k) (fun k => ρ' k) fun k =>
         ⟨(jk k).hom ≫ Limits.pullback.fst (D.map k.hom) g, hsq k⟩
     have hpreim : ∀ U : ((BigFppfOver.toScheme B S hS).obj Z).affineOpens,
-        (↑((limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.1)) : Scheme.{u}).size
+        (↑((limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) : Scheme.{u}).size
           ≤ max ℵ₀ (#(Over k₀) * ν) := by
       intro U
-      have hstage : ∀ j : Over k₀, Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.1) = ρ j.left ⁻¹ᵁ U.1 := by
+      have hstage : ∀ j : Over k₀, Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val) = ρ j.left ⁻¹ᵁ U.val := by
         intro j
         rw [← Scheme.Hom.comp_preimage, hρnat j.hom]
-      have haff : ∀ j : Over k₀, IsAffine ((opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.1)).obj j) := by
+      have haff : ∀ j : Over k₀, IsAffine ((opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.val)).obj j) := by
         intro j
-        change IsAffineOpen (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.1))
+        change IsAffineOpen (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val))
         rw [hstage j]
-        exact U.2.preimage (ρ j.left)
+        exact U.property.preimage (ρ j.left)
       have hsize : ∀ j : Over k₀,
-          ((opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.1)).obj j).size ≤ ν := by
+          ((opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.val)).obj j).size ≤ ν := by
         intro j
         refine le_trans (Scheme.size_coe_opens_le (Rd.obj j.left)
-          (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.1))) ?_
+          (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val))) ?_
         exact le_ciSup Cardinal.bddAbove_of_small j.left
       have hlim := Scheme.size_le_of_isLimit_of_isAffine _ haff hsize
-        (isLimitOpensCone Rd (limit.cone Rd) (limit.isLimit Rd) k₀ (ρ k₀ ⁻¹ᵁ U.1))
+        (isLimitOpensCone Rd (limit.cone Rd) (limit.isLimit Rd) k₀ (ρ k₀ ⁻¹ᵁ U.val))
       rwa [opensCone_pt] at hlim
     have hcov : (⨆ U : ((BigFppfOver.toScheme B S hS).obj Z).affineOpens,
-        (limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.1)) = ⊤ := by
+        (limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) = ⊤ := by
       refine eq_top_iff.2 fun x _ => ?_
       have hx : (ρ k₀).base (((limit.cone Rd).π.app k₀).base x)
           ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens) := trivial
@@ -323,7 +323,7 @@ private theorem hasLimit_underlyingDiagram_and_limitInSite
       ⟨⟨⊥, isAffineOpen_bot _⟩⟩
     have hbound := Scheme.size_le_of_iSup_eq_top
       (fun U : ((BigFppfOver.toScheme B S hS).obj Z).affineOpens =>
-        (limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.1)) hcov
+        (limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) hcov
     refine lt_of_le_of_lt hbound (max_lt
       (((BigFppfOver.toScheme B S hS).obj Z).mk_affineOpens_le_size.trans_lt Z.left.property)
       ((ciSup_le' hpreim).trans_lt ?_))

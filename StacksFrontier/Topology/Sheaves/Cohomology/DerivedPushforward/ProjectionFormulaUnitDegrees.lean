@@ -116,8 +116,8 @@ noncomputable section
 namespace Stacks.Cohomology.ProjectionFormulaPerfect
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  StrictlyPerfect.structureSheafOfRings CategoryTheory.sheafCompose
+attribute [local implicit_reducible] structureSheafRing
+  StrictlyPerfect.structureSheafOfRings
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 

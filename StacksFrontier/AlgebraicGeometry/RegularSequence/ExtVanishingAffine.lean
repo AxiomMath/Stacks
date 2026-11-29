@@ -155,7 +155,7 @@ open subset of `Spec R`. -/
 theorem isSMulRegular_tilde_sections {R : CommRingCat.{u}} (M : ModuleCat.{u} R) {a : R}
     (ha : IsSMulRegular M a) (U : (Spec R).Opens) :
     IsSMulRegular Γ((tilde.functor R).obj M, U) a := by
-  have h2 : IsSMulRegular (∀ x : U, StructureSheaf.Localizations M x.1) a :=
+  have h2 : IsSMulRegular (∀ x : U, StructureSheaf.Localizations M x.val) a :=
     IsSMulRegular.pi fun x => isSMulRegular_localizedModule M ha _
   have h3 : IsSMulRegular ((structureSheafInType R M).obj.obj (Opposite.op U)) a :=
     h2.submodule (StructureSheaf.sectionsSubmodule M U) a

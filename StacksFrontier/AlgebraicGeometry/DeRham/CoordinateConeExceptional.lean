@@ -81,11 +81,11 @@ theorem mem_span_of_tau_eq_zero : ∀ (d : ℕ) (b : TruncationRing (yGrading R 
   intro d b hb hτ
   obtain ⟨a, rfl⟩ := (mem_grading_iff (yGrading R m n)).1 hb
   have hproj : GradedRing.proj (yGrading R m n) d (a : MvPolynomial (Fin m ⊕ Fin n) R) = 0 := by
-    rwa [← tau_apply (yGrading R m n) d (a : MvPolynomial (Fin m ⊕ Fin n) R) a.2]
+    rwa [← tau_apply (yGrading R m n) d (a : MvPolynomial (Fin m ⊕ Fin n) R) a.property]
   have ha1 : (a : MvPolynomial (Fin m ⊕ Fin n) R) ∈
       Stacks.MoreMorphisms.coordinateRingIdeal R m n *
         Stacks.MoreMorphisms.coordinateRingIdeal R m n ^ d := by
-    have := sub_proj_mem_truncation_succ (yGrading R m n) a.2
+    have := sub_proj_mem_truncation_succ (yGrading R m n) a.property
     rwa [hproj, sub_zero, ← mem_coordinateRingIdeal_pow_iff, pow_succ'] at this
   have hT : ∀ x ∈ Stacks.MoreMorphisms.coordinateRingIdeal R m n *
       Stacks.MoreMorphisms.coordinateRingIdeal R m n ^ d, x ∈ truncation (yGrading R m n) d :=

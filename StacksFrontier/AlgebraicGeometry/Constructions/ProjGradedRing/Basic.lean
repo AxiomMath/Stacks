@@ -457,8 +457,8 @@ instance associatedModuleSheaf_isQuasicoherent [Decomposition 𝒨] :
   classical
   let N : (AlgebraicGeometry.Proj 𝒮).Modules := ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨
   have : ∀ j : Σ n : PNat, 𝒮 n,
-      IsOpenImmersion (Proj.awayι 𝒮 (j.2 : S) j.2.2 j.1.2) :=
-    fun j => Proj.instIsOpenImmersionAwayι 𝒮 (j.2 : S) j.2.2 j.1.2
+      IsOpenImmersion (Proj.awayι 𝒮 (j.2 : S) j.2.property j.1.property) :=
+    fun j => Proj.instIsOpenImmersionAwayι 𝒮 (j.2 : S) j.2.property j.1.property
   apply SheafOfModules.QuasicoherentData.isQuasicoherent
   refine { I := Σ n : PNat, 𝒮 n
            X := fun j => Proj.basicOpen 𝒮 (j.2 : S)
@@ -468,18 +468,18 @@ instance associatedModuleSheaf_isQuasicoherent [Decomposition 𝒨] :
     change (⨆ j : Σ n : PNat, 𝒮 n, Proj.basicOpen 𝒮 (j.2 : S)) =
       (⊤ : (AlgebraicGeometry.Proj 𝒮).Opens)
     have h : (⨆ j : Σ n : PNat, 𝒮 n,
-        (Proj.awayι 𝒮 (j.2 : S) j.2.2 j.1.2).opensRange) =
+        (Proj.awayι 𝒮 (j.2 : S) j.2.property j.1.property).opensRange) =
           (⊤ : (AlgebraicGeometry.Proj 𝒮).Opens) :=
       (Proj.affineOpenCover 𝒮).openCover.iSup_opensRange
     exact Eq.trans (iSup_congr fun j =>
-      (Proj.opensRange_awayι 𝒮 (j.2 : S) j.2.2 j.1.2).symm) h
+      (Proj.opensRange_awayι 𝒮 (j.2 : S) j.2.property j.1.property).symm) h
   · intro j
     let U := Proj.basicOpen 𝒮 (j.2 : S)
-    let i := Proj.awayι 𝒮 (j.2 : S) j.2.2 j.1.2
-    haveI : IsOpenImmersion i := Proj.instIsOpenImmersionAwayι 𝒮 (j.2 : S) j.2.2 j.1.2
-    let e := Proj.basicOpenIsoSpec 𝒮 (j.2 : S) j.2.2 j.1.2
+    let i := Proj.awayι 𝒮 (j.2 : S) j.2.property j.1.property
+    haveI : IsOpenImmersion i := Proj.instIsOpenImmersionAwayι 𝒮 (j.2 : S) j.2.property j.1.property
+    let e := Proj.basicOpenIsoSpec 𝒮 (j.2 : S) j.2.property j.1.property
     let P := presentationOfIsLocalizing (N.restrict i)
-      (fun q => associatedModuleSheaf_chart_isLocalized 𝒮 𝒨 j.2.2 j.1.2 q)
+      (fun q => associatedModuleSheaf_chart_isLocalized 𝒮 𝒨 j.2.property j.1.property q)
     let iso : (N.restrict i).restrict e.hom ≅ N.restrict U.ι :=
       ((Scheme.Modules.restrictFunctorComp e.hom i).app N).symm ≪≫
         (Scheme.Modules.restrictFunctorCongr (by simp [i, e, U, Proj.awayι])).app N

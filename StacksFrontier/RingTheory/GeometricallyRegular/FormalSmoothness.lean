@@ -251,8 +251,6 @@ section
 
 section
 
-set_option maxRecDepth 4096
-
 @[expose] public section
 
 open IsLocalRing
@@ -817,8 +815,6 @@ section
 
 section
 
-set_option maxRecDepth 4096
-
 open scoped TensorProduct
 open IsLocalRing
 
@@ -937,7 +933,7 @@ private lemma formallySmoothNAdic_of_injective_kaehlerDifferential
   let : TopologicalSpace (ZMod p) := ⊥
   let : DiscreteTopology (ZMod p) := ⟨rfl⟩
   have hFp := isFormallySmooth_maximalIdeal_of_isRegularLocalRing.{t}
-    (k := ZMod p) (A := A) (Algebra.isSeparableExtension_of_perfectField _ _)
+    (k := ZMod p) (A := A) (Algebra.isTranscendentalSeparable_of_perfectField _ _)
   have hFpN := (isFormallySmooth_iff_formallySmoothNAdic
     (algebraMap (ZMod p) A) (maximalIdeal A) rfl).mp hFp
   obtain ⟨ψ, hψ, _⟩ := hFpN B J hJ (φ.comp (algebraMap (ZMod p) k)) gbar
@@ -1132,7 +1128,7 @@ public theorem formalSmoothness_maximalIdeal_characterizations
     · intro h
       let := h
       exact isFormallySmooth_maximalIdeal_of_isRegularLocalRing
-        (Algebra.isSeparableExtension_of_perfectField k (ResidueField A))
+        (Algebra.isTranscendentalSeparable_of_perfectField k (ResidueField A))
     · exact isRegularLocalRing_of_isFormallySmooth_maximalIdeal
   · intro p _ _
     dsimp only
@@ -1188,7 +1184,7 @@ private theorem irreducible_X_pow_sub_C_of_not_isPow
     (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] (a : k)
     (ha : a ∉ Set.range (fun b : k => b ^ p)) :
     Irreducible (Polynomial.X ^ p - Polynomial.C a) := by
-  apply X_pow_sub_C_irreducible_of_prime Fact.out
+  apply irreducible_X_pow_sub_C_of_prime Fact.out
   intro b hb
   exact ha ⟨b, hb⟩
 
@@ -1387,8 +1383,6 @@ private theorem exists_ratFunc_to_powerSeries_with_differential_bases (p : ℕ) 
 
 section
 
-set_option maxRecDepth 4096
-
 open scoped TensorProduct
 open IsLocalRing
 
@@ -1462,7 +1456,6 @@ private theorem exists_adicallyFormallySmooth_ratFunc_to_powerSeries (p : ℕ) [
   rw [← PowerSeries.maximalIdeal_eq_span_X]
   exact isAdicallyFormallySmooth_of_injective_kaehler_mapBaseChange p hinj
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem isAdicallyFormallySmooth_of_formallySmooth
     {R : Type u} {A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [Algebra.FormallySmooth R A] (I : Ideal A) :
@@ -1528,7 +1521,6 @@ private theorem formallySmooth_quotient_X_pow_sub_C_sub_X
   fin_cases i <;> simp [P, q, s, t, ← hg']
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem quotient_span_X_and_X_pow_sub_C_equiv_adjoinRoot
     {R : Type*} [CommRing R] (n : ℕ) (a : R) :
     Nonempty ((MvPolynomial (Fin 2) R ⧸ Ideal.span
@@ -1594,7 +1586,6 @@ private theorem isPurelyInseparable_of_adjoin_eq_top_of_pow_mem
   change y ^ p ∈ (algebraMap k E).range at hy
   exact ⟨1, by simpa only [pow_one] using hy⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_quotient_equiv_residueField_of_localization_surjective
     {R P A : Type*} [CommRing R] [CommRing P] [CommRing A]
     [Algebra R P] (m : Ideal P) [m.IsMaximal]
@@ -1664,9 +1655,6 @@ private theorem formallySmooth_quotient_map_of_isLocalization
         rw [IsScalarTower.algebraMap_apply R P B])
   exact Algebra.FormallySmooth.comp R (P ⧸ I) _
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 600000 in
--- Elaborating the compatible scalar actions on this localization and quotient is expensive.
 private theorem formallySmooth_localized_polynomial_example
     (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p] (a : k)
     (ha : a ∉ Set.range (fun b : k => b ^ p)) :
@@ -1797,8 +1785,6 @@ section
 
 section
 
-set_option maxRecDepth 4096
-
 open scoped TensorProduct
 
 open IsLocalRing
@@ -1917,10 +1903,10 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
     intro t ht
     rw [memD, map_zero]
     exact (RingHom.mem_ker.mp (hφ ht)).symm
-  have hkerL : ∀ x : D, x ∈ RingHom.ker π → x.1.1 ∈ L := by
+  have hkerL : ∀ x : D, x ∈ RingHom.ker π → x.val.1 ∈ L := by
     intro x hx
-    have h2 : x.1.2 = 0 := hx
-    have := (memD x.1).mp x.2
+    have h2 : x.val.2 = 0 := hx
+    have := (memD x.val).mp x.property
     rw [h2, map_zero] at this
     exact Ideal.Quotient.eq_zero_iff_mem.mp this
   have hflatD : RingHom.ker π ⊓ I.map ρ = ⊥ := by
@@ -1938,18 +1924,18 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
       rw [eq_bot_iff]
       apply Submodule.smul_le.mpr
       intro i hi x hx
-      have hx1 : x.1.1 ∈ L := hkerL x hx
-      have hx2 : x.1.2 = 0 := hx
+      have hx1 : x.val.1 ∈ L := hkerL x hx
+      have hx2 : x.val.2 = 0 := hx
       change ρ i * x ∈ (⊥ : Submodule R D)
       rw [Submodule.mem_bot]
       apply Subtype.ext
       apply Prod.ext
-      · change a i * x.1.1 = 0
-        have : a i * x.1.1 ∈ I.map a * L :=
+      · change a i * x.val.1 = 0
+        have : a i * x.val.1 ∈ I.map a * L :=
           Ideal.mul_mem_mul (Ideal.mem_map_of_mem a hi) hx1
         rw [haL] at this
         exact this
-      · change f i * x.1.2 = 0
+      · change f i * x.val.2 = 0
         rw [hx2, mul_zero]
     rw [hzero, Ideal.smul_top_eq_map] at key
     rw [eq_bot_iff]
@@ -1977,7 +1963,7 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
     have : π (t' * y₀) = t * π y₀ := by rw [map_mul]; rfl
     rw [← this]
     refine Ideal.mem_map_of_mem π ⟨Ideal.mul_mem_left _ _ hy₀, ?_⟩
-    change (0 : E) * y₀.1.1 = 0
+    change (0 : E) * y₀.val.1 = 0
     rw [zero_mul]
   let N : Ideal D := RingHom.ker π₁ ⊓ (n ^ j).comap π
   let M : Ideal D := I.map ρ ⊔ N
@@ -2003,9 +1989,9 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
     rw [Submodule.mem_bot]
     apply Subtype.ext
     apply Prod.ext
-    · change y.1.1 + u.1.1 = 0
-      have h1 : y.1.1 = 0 := hy'1
-      have h2 : u.1.1 = 0 := hu.1
+    · change y.val.1 + u.val.1 = 0
+      have h1 : y.val.1 = 0 := hy'1
+      have h2 : u.val.1 = 0 := hu.1
       rw [h1, h2, add_zero]
     · exact hx
   let K : Ideal (D ⧸ M) := (RingHom.ker π).map (Ideal.Quotient.mk M)
@@ -2016,13 +2002,13 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
       rw [Submodule.mem_bot]
       apply Subtype.ext
       apply Prod.ext
-      · change x.1.1 * y.1.1 = 0
-        have : x.1.1 * y.1.1 ∈ L ^ 2 := by
+      · change x.val.1 * y.val.1 = 0
+        have : x.val.1 * y.val.1 ∈ L ^ 2 := by
           rw [pow_two]; exact Ideal.mul_mem_mul (hkerL x hx) (hkerL y hy)
         rw [hL] at this
         exact this
-      · change x.1.2 * y.1.2 = 0
-        have : x.1.2 = 0 := hx
+      · change x.val.2 * y.val.2 = 0
+        have : x.val.2 = 0 := hx
         rw [this, zero_mul]
     change ((RingHom.ker π).map (Ideal.Quotient.mk M)) ^ 2 = ⊥
     rw [← Ideal.map_pow, hker, Ideal.map_bot]
@@ -2066,11 +2052,11 @@ private theorem lift_of_annihilated {R : Type*} {S : Type v} {E : Type (max u v)
     exact sub_eq_zero.mp hmem
   refine ⟨π₁.comp s, ?_, ?_⟩
   · ext t
-    change Ideal.Quotient.mk L (s t).1.1 = φ t
-    rw [(memD (s t).1).mp (s t).2]
+    change Ideal.Quotient.mk L (s t).val.1 = φ t
+    rw [(memD (s t).val).mp (s t).property]
     exact congrArg φ (hsπ t)
   · ext r
-    change (s (f r)).1.1 = a r
+    change (s (f r)).val.1 = a r
     rw [hsf r]
     rfl
 
@@ -2313,8 +2299,6 @@ end
 section
 
 section
-
-set_option maxRecDepth 4096
 
 open IsLocalRing
 open scoped TensorProduct
@@ -2623,8 +2607,6 @@ end
 section
 
 section
-
-set_option maxRecDepth 4096
 
 open IsLocalRing
 open scoped TensorProduct
@@ -3060,7 +3042,7 @@ private theorem exists_extension_to_adicCompletion
           generalize (z.val n) = y
           obtain ⟨r, rfl⟩ := Submodule.Quotient.mk_surjective _ y
           rfl
-        _ = _ := congrArg (Submodule.factor (le_of_eq (Ideal.mul_top (I ^ m)))) (z.2 hmn)
+        _ = _ := congrArg (Submodule.factor (le_of_eq (Ideal.mul_top (I ^ m)))) (z.property hmn)
     rw [← hz]
     generalize AdicCompletion.evalₐ I n z = y
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -3120,7 +3102,7 @@ private theorem adicCompletion_noetherian_completeLocal
   have : IsLocalRing (D ⧸ K) := IsLocalRing.of_surjective' e.symm.toRingHom e.symm.surjective
   have : Nontrivial D := (Ideal.Quotient.mk K).domain_nontrivial
   have : IsLocalHom (Ideal.Quotient.mk K) :=
-    isLocalHom_of_le_jacobson_bot K (IsAdicComplete.le_jacobson_bot K)
+    isLocalHom_of_le_jacobson (IsAdicComplete.le_jacobson K)
   have : IsLocalRing D := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun r => by
     have h := IsLocalRing.isUnit_or_isUnit_one_sub_self (Ideal.Quotient.mk K r)
     rcases h with h | h
@@ -3354,8 +3336,7 @@ private theorem flat_adicCompletion_of_isNoetherian_local
       rw [show algebraMap R D = (algebraMap S D).comp (algebraMap R S) from
         (IsScalarTower.algebraMap_eq R S D), ← Ideal.map_map]
       exact AdicCompletion.isAdicComplete_self _ (I.fg_of_isNoetherianRing.map _)
-    exact (IsAdicComplete.le_jacobson_bot _).trans (by
-      exact (IsLocalRing.jacobson_eq_maximalIdeal (R := D) (I := ⊥) bot_ne_top).le)
+    exact (IsAdicComplete.le_jacobson _).trans (IsLocalRing.ringJacobson_eq_maximalIdeal D).le
   have : IsLocalization.AtPrime D (maximalIdeal D) :=
     IsLocalization.of_le_isUnit fun x hx => by
       exact not_not.mp hx

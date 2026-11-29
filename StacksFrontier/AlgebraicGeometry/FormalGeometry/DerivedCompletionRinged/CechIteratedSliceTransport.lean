@@ -56,8 +56,10 @@ instance isEquivalence_sliceTransport : (sliceTransport X U W).IsEquivalence :=
   (Stacks.SheafOfModules.InternalHom.sliceModulesEquiv X U W).isEquivalence_inverse
 
 /-- The iterated-slice transport is additive. -/
-instance additive_sliceTransport : (sliceTransport X U W).Additive where
+theorem additive_sliceTransport : (sliceTransport X U W).Additive where
   map_add := rfl
+
+attribute [local instance] AlgebraicGeometry.RingedSite.additive_sliceTransport
 
 /-- The transport carries the structure sheaf to the structure sheaf, on the nose. -/
 theorem sliceTransport_obj_unit :
@@ -72,9 +74,9 @@ def globalSectionTransport
     (h : Presheaf.globalSections (((X.over U).over W).O.obj ⋙ forget CommRingCat.{u})) :
     Presheaf.globalSections ((X.over W.left).O.obj ⋙ forget CommRingCat.{u}) :=
   (Presheaf.globalSectionsEquivSections _).symm
-    { val := fun T => (Presheaf.globalSectionsEquivSections _ h).1
+    { val := fun T => (Presheaf.globalSectionsEquivSections _ h).val
         (op (W.iteratedSliceBackward.obj T.unop))
-      property := fun {_ _} f => (Presheaf.globalSectionsEquivSections _ h).2
+      property := fun {_ _} f => (Presheaf.globalSectionsEquivSections _ h).property
         (W.iteratedSliceBackward.map f.unop).op }
 
 /-- The value of the transported global section over `T` is the value of the original section
@@ -86,7 +88,7 @@ theorem globalSectionVal_globalSectionTransport
     globalSectionVal (globalSectionTransport X U W h) T =
       globalSectionVal h (op (W.iteratedSliceBackward.obj T.unop)) := by
   change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).1 T = _
+    ((Presheaf.globalSectionsEquivSections _).symm _)).val T = _
   rw [Equiv.apply_symm_apply]
 
 section Smul
@@ -157,16 +159,24 @@ def awaySequenceTransportHom :
       rw [h₁, h₂]
       exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
+omit [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
+    [HasWeakSheafify (X.over W.left).J CommRingCat.{u}] in
 /-- Each component of `awaySequenceTransportHom` is an isomorphism. -/
-instance isIso_awaySequenceTransportHom_app (n : ℕ) :
+theorem isIso_awaySequenceTransportHom_app (n : ℕ) :
     IsIso ((awaySequenceTransportHom X U W h).app n) := by
   have happ : (awaySequenceTransportHom X U W h).app n = 𝟙 _ := rfl
   rw [happ]
   exact IsIso.id _
 
+attribute [local instance] AlgebraicGeometry.RingedSite.isIso_awaySequenceTransportHom_app
+
+omit [HasWeakSheafify ((X.over U).over W).J CommRingCat.{u}]
+    [HasWeakSheafify (X.over W.left).J CommRingCat.{u}] in
 /-- `awaySequenceTransportHom` is an isomorphism. -/
-instance isIso_awaySequenceTransportHom : IsIso (awaySequenceTransportHom X U W h) :=
+theorem isIso_awaySequenceTransportHom : IsIso (awaySequenceTransportHom X U W h) :=
   NatIso.isIso_of_isIso_app _
+
+attribute [local instance] AlgebraicGeometry.RingedSite.isIso_awaySequenceTransportHom
 
 /-- **The sequential diagram presenting `𝒪_f` transports to the one presenting `𝒪_{f'}`.** -/
 def awaySequenceTransportIso :
@@ -233,6 +243,10 @@ theorem sliceTransport_map_unitToAwayModule_comp_awayModuleTransportIso :
   exact Category.id_comp _
 
 end Smul
+
+attribute [local instance] AlgebraicGeometry.RingedSite.isIso_awaySequenceTransportHom
+
+attribute [local instance] AlgebraicGeometry.RingedSite.isIso_awaySequenceTransportHom_app
 
 section Prod
 
@@ -321,12 +335,6 @@ def awayLocalizationFunctorTransportIso :
       awayLocalizationFunctor (X.over W.left) (fun i ↦ globalSectionTransport X U W (f i)) :=
   NatIso.ofComponents (fun S ↦ awayModuleProdTransportIso X U W f S) fun {_S _T} g ↦
     sliceTransport_map_awayModuleTransition_comp_awayModuleProdTransportIso X U W f (leOfHom g)
-
-/-- The transport preserves the finite products forming the terms of the Čech complex: it is an
-equivalence. -/
-instance preservesFiniteProducts_sliceTransport :
-    PreservesFiniteProducts (sliceTransport X U W) :=
-  inferInstance
 
 /-- **`Č(f)` transports to `Č(f')`** along the iterated-slice transport. -/
 def extendedAlternatingCechTransportIso :

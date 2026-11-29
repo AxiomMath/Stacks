@@ -566,11 +566,11 @@ through the reduction `(f')^* J ⟶ i_* f^* J`, giving a map `f^* J ⟶ I`. -/
 noncomputable def firstOrderIdealMap (D : MorphismOfThickenings.{u})
     (hi : IsFirstOrderThickening D.i) (ht : IsFirstOrderThickening D.t) :
     { g : D.reducedPullbackIdeal ⟶ D.idealI //
-      D.firstOrderSurjection hi ht ≫ g = D.idealMap.1 ∧
+      D.firstOrderSurjection hi ht ≫ g = D.idealMap.val ∧
         ∀ g' : D.reducedPullbackIdeal ⟶ D.idealI,
-          D.firstOrderSurjection hi ht ≫ g' = D.idealMap.1 → g' = g } := by
+          D.firstOrderSurjection hi ht ≫ g' = D.idealMap.val → g' = g } := by
   let η := (modulePullbackPushforwardAdjunction D.i).unit
-  let a := D.idealMap.1
+  let a := D.idealMap.val
   let c := D.reducedPullbackComparison
   have : IsIso (η.app D.idealI) := isIso_unit_app_idealSheaf D.i hi
   let g : D.reducedPullbackIdeal ⟶ D.idealI :=
@@ -596,7 +596,7 @@ noncomputable def firstOrderIdealMap (D : MorphismOfThickenings.{u})
 /-- A morphism of thickenings is *strict* when the canonical map `(f')^* J ⟶ I` of ideal sheaves
 is surjective, i.e. an epimorphism of sheaves of `𝒪_{X'}`-modules. -/
 @[stacks 08L1 "strict morphism of thickenings"]
-noncomputable abbrev IsStrict (D : MorphismOfThickenings.{u}) : Prop := Epi D.idealMap.1
+noncomputable abbrev IsStrict (D : MorphismOfThickenings.{u}) : Prop := Epi D.idealMap.val
 
 end MorphismOfThickenings
 

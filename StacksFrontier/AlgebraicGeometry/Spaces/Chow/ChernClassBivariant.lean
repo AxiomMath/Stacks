@@ -62,6 +62,8 @@ only map is `c₀ = id`; the pullback in the relation is then the zero map into 
 * [Stacks Project, Tag 0ERJ](https://stacks.math.columbia.edu/tag/0ERJ)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -92,7 +94,7 @@ theorem flatPullbackMap_inv_flatPullbackMap_of_isIso (φ : P' ⟶ P) [IsIso φ]
   have hψ := isFlat_and_hasRelativeDimension_zero_of_isIso D sP' hP' (inv φ)
   have hid := isFlat_and_hasRelativeDimension_zero_of_isIso D sP hP (𝟙 P)
   refine Subtype.ext ?_
-  have h1 := congrArg (fun χ => (χ ξ).1)
+  have h1 := congrArg (fun χ => (χ ξ).val)
     (flatPullbackMap_comp D sP hP sP' hP' sP hP (inv φ) φ hψB hφB 0 0 hψ.1 hψ.2 hφ.1 hφ.2 N N
       (by simp))
   refine (Eq.trans ?_ h1.symm).trans ((flatPullbackMap_coe_congr D sP hP sP hP
@@ -153,7 +155,7 @@ variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient} (sX : X ⟶ D.spa
 
 /-- The projection `π : P = 𝐏(ℰ) → X` of the projective bundle, as a morphism of presheaves. -/
 abbrev chernBundleProj (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
-    (projectiveBundle (X := ⟨X, hX.1⟩) E hfree).1 ⟶ X :=
+    (projectiveBundle (X := ⟨X, hX.1⟩) E hfree).obj ⟶ X :=
   (projectiveBundleProj (X := ⟨X, hX.1⟩) E hfree).hom
 
 local notation "π₀" => chernBundleProj D sX hX E hr.isFiniteLocallyFreeOnSite
@@ -406,7 +408,7 @@ theorem sectionGysinChowGroupMap_degreeCast
     sectionGysinChowGroupMap D p hp L σ hL b
         (ProjectiveBundleRelation.degreeCast (fun m => chowGroupCanonical.{u + 1} D p hp m) h₁ x) =
       ProjectiveBundleRelation.degreeCast
-        (fun m => chowGroupCanonical.{u + 1} D ((vanishingLocus D p hp L σ).1.ι ≫ p)
+        (fun m => chowGroupCanonical.{u + 1} D ((vanishingLocus D p hp L σ).val.ι ≫ p)
           (isGood_vanishingLocus D p hp L σ) m) h
         (sectionGysinChowGroupMap D p hp L σ hL a x) := by
   subst h
@@ -626,7 +628,7 @@ theorem chernCapFamily_gysin {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫
     (M : Modules.{u, u} D.site D.base D.base_mem Y hY.1) (t : M.sections)
     (hM : IsInvertibleSheaf D (g ≫ sX) hY M) (j : Fin (n + 1 + 1)) (k : ℤ)
     (α : chowGroupCanonical.{u + 1} D (g ≫ sX) hY (k + 1)) :
-    chernCapFamily D sX hX E n hr ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g)
+    chernCapFamily D sX hX E n hr ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g)
         (isGood_vanishingLocus D (g ≫ sX) hY M t) j k
         (sectionGysinChowGroupMap D (g ≫ sX) hY M t hM k α) =
       sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - ((j : ℕ) : ℤ))
@@ -634,11 +636,11 @@ theorem chernCapFamily_gysin {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫
           (fun m => chowGroupCanonical.{u + 1} D (g ≫ sX) hY m) (chernDegree_add_one_sub k _)
           (chernCapFamily D sX hX E n hr g hY j (k + 1) α)) := by
   -- the vanishing locus `i : D' → Y`, the test space `i ≫ g`, and the base change of `π` to them
-  have hYι : D.IsGood (((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) ≫ sX) :=
+  have hYι : D.IsGood (((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) ≫ sX) :=
     isGood_vanishingLocus D (g ≫ sX) hY M t
   have hP := isGood_projectiveBundleBaseChangeProj_comp D sX hX E hr.isFiniteLocallyFreeOnSite g hY
   have hPι := isGood_projectiveBundleBaseChangeProj_comp D sX hX E hr.isFiniteLocallyFreeOnSite
-    ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι
+    ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) hYι
   -- `Z = Z(π'^*t) ⊆ P'` and the cartesian square of Stacks 0ER3
   obtain ⟨g₀, hsq⟩ := exists_isPullback_vanishingLocus_pullbackSheaf D (g ≫ sX) hY _ hP
     (ObjectProperty.homMk (pullback.snd π₀ g)) M t hM
@@ -650,61 +652,63 @@ theorem chernCapFamily_gysin {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫
       hY) M t hM hsq _ (chernRank_sub_one n) (n + 1) k
     (fun j => chernCapFamily D sX hX E n hr g hY j (k + 1) α)
   -- the identification `P ×_X D' ≅ Z` over `D'`
-  have sqι := isPullback_chernBaseChangeMap D sX hX E n hr g (vanishingLocus D (g ≫ sX) hY M t).1.ι
+  have sqι :=
+    isPullback_chernBaseChangeMap D sX hX E n hr g (vanishingLocus D (g ≫ sX) hY M t).val.ι
   let φ := (sqι.isoIsPullback _ _ hsq).hom
-  have hφπ : φ ≫ g₀ = pullback.snd π₀ ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) :=
+  have hφπ : φ ≫ g₀ = pullback.snd π₀ ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) :=
     IsPullback.isoIsPullback_hom_fst _ _ _ _
   have hφι : φ ≫ (vanishingLocus D _ hP (pullbackSheaf D (g ≫ sX) hY _ hP
       (ObjectProperty.homMk (pullback.snd π₀ g)) M)
       (pullbackGlobalSection D (g ≫ sX) hY _ hP (ObjectProperty.homMk (pullback.snd π₀ g)) M
-        t)).1.ι = chernBaseChangeMap D sX hX E n hr g (vanishingLocus D (g ≫ sX) hY M t).1.ι :=
+        t)).val.ι = chernBaseChangeMap D sX hX E n hr g (vanishingLocus D (g ≫ sX) hY M t).val.ι :=
     IsPullback.isoIsPullback_hom_snd _ _ _ _
   have hφB : φ ≫ ((vanishingLocus D _ hP (pullbackSheaf D (g ≫ sX) hY _ hP
       (ObjectProperty.homMk (pullback.snd π₀ g)) M)
       (pullbackGlobalSection D (g ≫ sX) hY _ hP (ObjectProperty.homMk (pullback.snd π₀ g)) M
-        t)).1.ι ≫ pullback.snd π₀ g ≫ g ≫ sX) =
-      pullback.snd π₀ ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) ≫
-        ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) ≫ sX := by
+        t)).val.ι ≫ pullback.snd π₀ g ≫ g ≫ sX) =
+      pullback.snd π₀ ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) ≫
+        ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) ≫ sX := by
     rw [← Category.assoc, hφι, chernBaseChangeMap_base]
   have hZ := isGood_vanishingLocus D _ hP (pullbackSheaf D (g ≫ sX) hY _ hP
       (ObjectProperty.homMk (pullback.snd π₀ g)) M)
       (pullbackGlobalSection D (g ≫ sX) hY _ hP (ObjectProperty.homMk (pullback.snd π₀ g)) M t)
   have eL := (modulePullbackCompIsoOfEq D.site D.base D.base_mem
-      (ObjectProperty.homMk φ : (⟨pullback π₀ ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g), hPι.1⟩ :
-        AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨_, hZ.1⟩)
+      (ObjectProperty.homMk φ :
+        (⟨pullback π₀ ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g), hPι.1⟩ :
+          AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨_, hZ.1⟩)
       (vanishingLocusInclusion D _ hP (pullbackSheaf D (g ≫ sX) hY _ hP
         (ObjectProperty.homMk (pullback.snd π₀ g)) M)
         (pullbackGlobalSection D (g ≫ sX) hY _ hP (ObjectProperty.homMk (pullback.snd π₀ g)) M t))
       (h := ObjectProperty.homMk
-        (chernBaseChangeMap D sX hX E n hr g (vanishingLocus D (g ≫ sX) hY M t).1.ι))
+        (chernBaseChangeMap D sX hX E n hr g (vanishingLocus D (g ≫ sX) hY M t).val.ι))
       (ObjectProperty.hom_ext _ hφι)).app
       (projectiveBundleBaseChangeTwist D sX hX E hr.isFiniteLocallyFreeOnSite g hY) ≪≫
-    chernBaseChangeTwistIso D sX hX E n hr g hY (vanishingLocus D (g ≫ sX) hY M t).1.ι hYι
+    chernBaseChangeTwistIso D sX hX E n hr g hY (vanishingLocus D (g ≫ sX) hY M t).val.ι hYι
   have hgfr := isFlat_and_hasRelativeDimension_gysinPullbackProjection D (g ≫ sX) hY _ hP rfl n
     (isFlat_projectiveBundleBaseChangeProj D sX hX E hr.isFiniteLocallyFreeOnSite g hY n hr)
     (hasRelativeDimension_projectiveBundleBaseChangeProj D sX hX E hr.isFiniteLocallyFreeOnSite g
       hY n hr) M t hsq
-  have hiso := bundleRelationSumAt_of_isIso D ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g ≫ sX)
+  have hiso := bundleRelationSumAt_of_isIso D ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g ≫ sX)
     (isGood_vanishingLocus D (g ≫ sX) hY M t)
     _ hZ _ hPι g₀ (comp_structure_of_isPullback D (g ≫ sX) _ rfl hsq)
-    (pullback.snd π₀ ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g))
+    (pullback.snd π₀ ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g))
     (by simp only [Category.assoc]) n hgfr.1 hgfr.2
     (isFlat_projectiveBundleBaseChangeProj D sX hX E hr.isFiniteLocallyFreeOnSite
-      ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι n
+      ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) hYι n
       hr)
     (hasRelativeDimension_projectiveBundleBaseChangeProj D sX hX E hr.isFiniteLocallyFreeOnSite
-      ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι n hr)
+      ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) hYι n hr)
     _ (modulePullbackInvertible _ _ (isInvertibleModule_projectiveBundleBaseChangeTwist D sX hX E
       hr.isFiniteLocallyFreeOnSite g hY))
     _ (isInvertibleModule_projectiveBundleBaseChangeTwist D sX hX E hr.isFiniteLocallyFreeOnSite
-      ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι) φ hφB hφπ eL _ (chernRank_sub_one n)
+      ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) hYι) φ hφB hφπ eL _ (chernRank_sub_one n)
     (n + 1) k
     (fun j => sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - ((j : ℕ) : ℤ))
       (ProjectiveBundleRelation.degreeCast
         (fun m => chowGroupCanonical.{u + 1} D (g ≫ sX) hY m) (by ring)
         (chernCapFamily D sX hX E n hr g hY j (k + 1) α)))
-  have hzero : chernRelationSumAt D sX hX E n hr ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι k
-      (fun j => sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - ((j : ℕ) : ℤ))
+  have hzero : chernRelationSumAt D sX hX E n hr ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g)
+      hYι k (fun j => sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - ((j : ℕ) : ℤ))
         (ProjectiveBundleRelation.degreeCast
           (fun m => chowGroupCanonical.{u + 1} D (g ≫ sX) hY m) (by ring)
           (chernCapFamily D sX hX E n hr g hY j (k + 1) α))) = 0 := by
@@ -724,7 +728,7 @@ theorem chernCapFamily_gysin {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫
     beta_reduce
     refine (congrArg _ ((congrArg _ (AddMonoidHom.map_zero _)).trans
       (AddMonoidHom.map_zero _))).trans (AddMonoidHom.map_zero _)
-  have h0 : chernCapFamily D sX hX E n hr ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι 0 k
+  have h0 : chernCapFamily D sX hX E n hr ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) hYι 0 k
         (sectionGysinChowGroupMap D (g ≫ sX) hY M t hM k α) =
       sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - (((0 : Fin (n + 1 + 1)) : ℕ) : ℤ))
         (ProjectiveBundleRelation.degreeCast
@@ -734,7 +738,7 @@ theorem chernCapFamily_gysin {Y : D.Ambient} (g : Y ⟶ X) (hY : D.IsGood (g ≫
       sectionGysinChowGroupMap_degreeCast D (g ≫ sX) hY M t hM (by simp)]
     rfl
   exact chernCapFamily_apply_eq_of_chernRelationSumAt_eq_zero D sX hX E n hr
-    ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) hYι k _ _ h0 hzero j
+    ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) hYι k _ _ h0 hzero j
 
 end Naturality
 
@@ -795,7 +799,7 @@ variable (p : ℤ)
       (M : Modules.{u, u} D.site D.base D.base_mem Y hY.1) (t : M.sections)
       (hM : IsInvertibleSheaf D (g ≫ sX) hY M) (k : ℤ)
       (α : chowGroupCanonical.{u + 1} D (g ≫ sX) hY (k + 1)),
-      c ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) (isGood_vanishingLocus D (g ≫ sX) hY M t) k
+      c ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g) (isGood_vanishingLocus D (g ≫ sX) hY M t) k
           (sectionGysinChowGroupMap D (g ≫ sX) hY M t hM k α) =
         sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - p)
           (ProjectiveBundleRelation.degreeCast
@@ -864,7 +868,7 @@ def bivariantClassOfTestCaps : chowCohomologyComponentCanonical.{u + 1} D sX hX 
   gysin_naturality := by
     intro Y' g hY' hX' L t hL hXd iso hiso hbase hisoProper k α
     have hcongr : ∀ {a b : ℤ} (h : a = b) (x : CycleGroup D (pullback.fst (𝟙 X) g ≫ sX) a),
-        (cycleGroupDegreeCongr D _ h x).1 = x.1 := by
+        (cycleGroupDegreeCongr D _ h x).val = x.val := by
       intro a b h x
       subst h
       rfl
@@ -874,12 +878,12 @@ def bivariantClassOfTestCaps : chowCohomologyComponentCanonical.{u + 1} D sX hX 
     have hkp : k + 1 - p = k - p + 1 := by ring
     have hf' := isFlat_and_hasRelativeDimension_pullbackSnd_id D sX hX g hY' hX'
     have hf'' := isFlat_and_hasRelativeDimension_pullbackSnd_id D sX hX
-      ((vanishingLocus D (g ≫ sX) hY' L t).1.ι ≫ g) (isGood_vanishingLocus D (g ≫ sX) hY' L t) hXd
+      ((vanishingLocus D (g ≫ sX) hY' L t).val.ι ≫ g) (isGood_vanishingLocus D (g ≫ sX) hY' L t) hXd
     refine ⟨flatPullbackMap D _ hX' _ hY' (pullback.snd (𝟙 X) g)
       (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) g) 0 hf'.1 hf'.2 (k - p + 1)
       (k - p + 1) (by simp) (cycleGroupCast D _ hkp δ),
       flatPullbackMap D _ hXd _ (isGood_vanishingLocus D (g ≫ sX) hY' L t)
-        (pullback.snd (𝟙 X) ((vanishingLocus D (g ≫ sX) hY' L t).1.ι ≫ g))
+        (pullback.snd (𝟙 X) ((vanishingLocus D (g ≫ sX) hY' L t).val.ι ≫ g))
         (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) _) 0 hf''.1 hf''.2 (k - p)
         (k - p) (by simp)
         (gysinCycleMap D (g ≫ sX) (vanishingLocus D (g ≫ sX) hY' L t)
@@ -901,8 +905,8 @@ def bivariantClassOfTestCaps : chowCohomologyComponentCanonical.{u + 1} D sX hX 
         (pullback.fst (𝟙 X) g ≫ sX) hX'
         (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) g) 0 hf'.1 hf'.2 L t hsq
       have hab : iso.hom ≫ g₀ =
-          pullback.snd (𝟙 X) ((vanishingLocus D (g ≫ sX) hY' L t).1.ι ≫ g) := by
-        rw [← cancel_mono (vanishingLocus D (g ≫ sX) hY' L t).1.ι, Category.assoc, hsq.w,
+          pullback.snd (𝟙 X) ((vanishingLocus D (g ≫ sX) hY' L t).val.ι ≫ g) := by
+        rw [← cancel_mono (vanishingLocus D (g ≫ sX) hY' L t).val.ι, Category.assoc, hsq.w,
           ← Category.assoc, hiso]
         simp
       have h6 := chowClassCanonical_gysinCycleMap_flatPullbackMap_of_isPullback D (g ≫ sX) hY'
@@ -910,7 +914,7 @@ def bivariantClassOfTestCaps : chowCohomologyComponentCanonical.{u + 1} D sX hX 
         (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) g) 0 hf'.1 hf'.2 L t hL
         hsq (k - p) (k - p) (by simp) (by simp) (cycleGroupCast D _ hkp δ)
       have h7 := properCyclePushforward_flatPullbackMap_of_isIso D
-        (pullback.fst (𝟙 X) ((vanishingLocus D (g ≫ sX) hY' L t).1.ι ≫ g) ≫ sX) hXd
+        (pullback.fst (𝟙 X) ((vanishingLocus D (g ≫ sX) hY' L t).val.ι ≫ g) ≫ sX) hXd
         _ (isGood_vanishingLocus D (pullback.fst (𝟙 X) g ≫ sX) hX' _ _)
         _ (isGood_vanishingLocus D (g ≫ sX) hY' L t) hab
         (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) _)
@@ -937,7 +941,7 @@ variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient} (sX : X ⟶ D.spa
 abbrev chernProj :
     (@projectiveBundle D.site D.base D.base_mem ⟨X, hX.1⟩ E
       (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank hX.1 hE)
-      hE.isFiniteLocallyFreeOnSite).1 ⟶ X :=
+      hE.isFiniteLocallyFreeOnSite).obj ⟶ X :=
   @chernBundleProj D X sX hX E (isQuasicoherentOnSite_of_isFiniteLocallyFreeOfRank hX.1 hE)
     hE.isFiniteLocallyFreeOnSite
 
@@ -1117,7 +1121,7 @@ theorem chernCap_gysin (j : Fin (r + 1)) {Y : D.Ambient} (g : Y ⟶ X) (hY : D.I
     (M : Modules.{u, u} D.site D.base D.base_mem Y hY.1) (t : M.sections)
     (hM : IsInvertibleSheaf D (g ≫ sX) hY M) (k : ℤ)
     (α : chowGroupCanonical.{u + 1} D (g ≫ sX) hY (k + 1)) :
-    chernCap D sX hX E r hE ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g)
+    chernCap D sX hX E r hE ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g)
         (isGood_vanishingLocus D (g ≫ sX) hY M t) j k
         (sectionGysinChowGroupMap D (g ≫ sX) hY M t hM k α) =
       sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - ((j : ℕ) : ℤ))

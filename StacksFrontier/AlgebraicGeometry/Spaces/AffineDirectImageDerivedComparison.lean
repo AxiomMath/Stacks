@@ -55,9 +55,8 @@ built from injective resolutions and do not depend on a model, and
 
 *The instance arrangement* is the one of
 `StacksFrontier/AlgebraicGeometry/Spaces/AffineHigherPushforwardVanishingUnconditional.lean`:
-`CategoryTheory.SheafOfModules.instAbelian` gets a local priority raise, and enough injectives
-on the modules of an algebraic space, `AlgebraicGeometry.Space.enoughInjectives_modules`, is a
-local instance.
+enough injectives on the modules of an algebraic space,
+`AlgebraicGeometry.Space.enoughInjectives_modules`, is a local instance.
 
 ## References
 
@@ -67,6 +66,10 @@ local instance.
 * [Stacks Project, Tag 073H](https://stacks.math.columbia.edu/tag/073H)
 * [Stacks Project, Tag 015C](https://stacks.math.columbia.edu/tag/015C)
 -/
+
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -97,8 +100,6 @@ private lemma rightAcyclic_iff_isIso_rightDerivedFunctorPlusUnith_app {D E : Typ
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso D))]
   exact isIso_comp_right_iff _ _
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.Space
 
 attribute [local instance] enoughInjectives_modules
@@ -120,12 +121,12 @@ fixed. -/
 @[stacks 07U8 "f_*F ≅ Rf_*F: the canonical map from the direct image to the derived direct \
 image is an isomorphism"]
 theorem isIso_rightDerivedFunctorPlusUnit_app_modulePushforward_isAffineHom
-    [HasDerivedCategory.{w} (Modules.{u, u} B S hS X.1 X.2)]
-    [HasDerivedCategory.{w'} (Modules.{u, u} B S hS Y.1 Y.2)]
-    (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
+    [HasDerivedCategory.{w} (Modules.{u, u} B S hS X.obj X.property)]
+    [HasDerivedCategory.{w'} (Modules.{u, u} B S hS Y.obj Y.property)]
+    (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : F.IsQuasicoherentOnSite) :
     IsIso ((modulePushforward B S hS f).rightDerivedFunctorPlusUnith.app
-      ((HomotopyCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.1 X.2) 0).obj F)) :=
+      ((HomotopyCategory.Plus.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).obj F)) :=
   have : ((modulePushforward B S hS f).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor (HomotopyCategory.Plus.quasiIso _) :=
     have := (HomotopyCategory.Plus.localizerMorphism_derives

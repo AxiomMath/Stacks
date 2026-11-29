@@ -38,12 +38,13 @@ of [Stacks, Remark 0D1P].
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory Deformation Deformation.Artin
-
-attribute [-instance] AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 universe u
 
@@ -56,24 +57,24 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 `f : X ⟶ Z` flat and `g : Y ⟶ Z`, at compatible geometric points the étale local ring of `X` is
 flat over that of `Z`, hence Tor independent from that of `Y`. -/
 theorem torIndependent_of_isFlat_right (g : Y ⟶ Z) (f : X ⟶ Z) (hf : IsFlat B S hS f.hom) :
-    TorIndependent Y.2 X.2 Z.2 g.hom f.hom := by
+    TorIndependent Y.property X.property Z.property g.hom f.hom := by
   intro y x h
-  refine ⟨etaleLocalRingMap Y.2 g.hom y, etaleLocalRingMap X.2 f.hom x,
-    etaleLocalRingMap_isEtaleLocalRingMap Y.2 g.hom y,
-    etaleLocalRingMap_isEtaleLocalRingMap X.2 f.hom x, ?_⟩
-  let : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom y))
-      (etaleLocalRing B S hS Y.1 y) := (etaleLocalRingMap Y.2 g.hom y).toAlgebra
-  let : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom y))
-      (etaleLocalRing B S hS X.1 x) :=
-    ((eqToHom (congrArg (etaleLocalRing B S hS Z.1) h) ≫
-      CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom x)).hom).toAlgebra
-  have hflat : ((eqToHom (congrArg (etaleLocalRing B S hS Z.1) h) ≫
-      CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom x)).hom).Flat :=
+  refine ⟨etaleLocalRingMap Y.property g.hom y, etaleLocalRingMap X.property f.hom x,
+    etaleLocalRingMap_isEtaleLocalRingMap Y.property g.hom y,
+    etaleLocalRingMap_isEtaleLocalRingMap X.property f.hom x, ?_⟩
+  let : Algebra (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom y))
+      (etaleLocalRing B S hS Y.obj y) := (etaleLocalRingMap Y.property g.hom y).toAlgebra
+  let : Algebra (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom y))
+      (etaleLocalRing B S hS X.obj x) :=
+    ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj) h) ≫
+      CommRingCat.ofHom (etaleLocalRingMap X.property f.hom x)).hom).toAlgebra
+  have hflat : ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj) h) ≫
+      CommRingCat.ofHom (etaleLocalRingMap X.property f.hom x)).hom).Flat :=
     RingHom.Flat.comp (RingHom.Flat.of_bijective
-      (ConcreteCategory.bijective_of_isIso (eqToHom (congrArg (etaleLocalRing B S hS Z.1) h))))
+      (ConcreteCategory.bijective_of_isIso (eqToHom (congrArg (etaleLocalRing B S hS Z.obj) h))))
       ((isFlat_iff_forall_etaleLocalRingMap_flat B S hS f).1 hf x)
-  have : Module.Flat (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom y))
-      (etaleLocalRing B S hS X.1 x) := hflat
+  have : Module.Flat (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom y))
+      (etaleLocalRing B S hS X.obj x) := hflat
   exact (CommAlgCat.torIndependent_of_flat _ _ _).symm
 
 end AlgebraicGeometry.Space
@@ -89,6 +90,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     hx₀)
 
 attribute [local instance 10000] HasDerivedCategory.standard
+attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_specialFibreModelHom
 
 /-- **The cotangent complex of a deformation restricted to its special fibre** (Stacks 08QQ,
 Stacks 09DL): for a deformation `x = (X ⟶ Spec A)` of `x₀ = (X₀ ⟶ Spec k)` with `j : X₀ ⟶ X` the

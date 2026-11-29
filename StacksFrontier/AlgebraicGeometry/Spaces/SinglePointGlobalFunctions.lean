@@ -82,9 +82,9 @@ theorem isIso_residueFieldMorphism_of_subsingleton_points
   obtain ⟨M, k, hk, ⟨e⟩, ⟨ε⟩⟩ :=
     exists_iso_yoneda_spec_of_subsingleton_points B S hS hF hdec ⟨x⟩ hsub hred
   let _ : Field k := hk
-  let P := (residueFieldRepresentative B S hS F hdec x).1
+  let P := (residueFieldRepresentative B S hS F hdec x).val
   have hmono : Mono (residueFieldMorphism B S hS F hdec x) :=
-    (residueFieldRepresentative B S hS F hdec x).2.2
+    (residueFieldRepresentative B S hS F hdec x).property.2
   have hε : Mono ε.hom := ⟨fun g h w => by simpa using congrArg (· ≫ ε.inv) w⟩
   have : Mono (residueFieldMorphism B S hS F hdec x ≫ ε.hom) :=
     @mono_comp _ _ _ _ _ _ hmono _ hε
@@ -108,10 +108,10 @@ def globalFunctionsResidueFieldEquiv (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (globalFunctionsMapEquiv B S hS
       (ObjectProperty.isoMk _ (asIso (residueFieldMorphism B S hS F hdec x)) :
         representedAlgebraicSpace B S hS
-            ((residueFieldRepresentative B S hS F hdec x).1.siteObject B S hS F) ≅
+            ((residueFieldRepresentative B S hS F hdec x).val.siteObject B S hS F) ≅
           (⟨F, hF⟩ : AlgebraicSpaces B S hS))).trans
     ((reprGlobalFunctionsEquiv B S hS
-        ((residueFieldRepresentative B S hS F hdec x).1.siteObject B S hS F)).trans
+        ((residueFieldRepresentative B S hS F hdec x).val.siteObject B S hS F)).trans
       (Scheme.ΓSpecIso (.of (residueField B S hS F hdec x))).commRingCatIsoToRingEquiv)
 
 /-- A global regular function is read in the residue field by restricting it along the
@@ -122,11 +122,11 @@ theorem globalFunctionsResidueFieldEquiv_apply (F : (BigFppfOver B S hS)ᵒᵖ �
     globalFunctionsResidueFieldEquiv B S hS F hF hdec x hiso a =
       (Scheme.ΓSpecIso (.of (residueField B S hS F hdec x))).hom.hom
         (reprGlobalFunctionsRestriction B S hS
-          ((residueFieldRepresentative B S hS F hdec x).1.siteObject B S hS F)
+          ((residueFieldRepresentative B S hS F hdec x).val.siteObject B S hS F)
           (globalFunctionsMap B S hS
             (ObjectProperty.homMk (residueFieldMorphism B S hS F hdec x) :
               representedAlgebraicSpace B S hS
-                  ((residueFieldRepresentative B S hS F hdec x).1.siteObject B S hS F) ⟶
+                  ((residueFieldRepresentative B S hS F hdec x).val.siteObject B S hS F) ⟶
                 (⟨F, hF⟩ : AlgebraicSpaces B S hS)) a)) :=
   rfl
 

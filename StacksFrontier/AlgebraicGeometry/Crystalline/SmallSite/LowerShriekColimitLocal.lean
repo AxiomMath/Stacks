@@ -44,6 +44,15 @@ sections over `A` (`...SmallSite.bijective_crisBaseChangeAlong`).
 * [Stacks Project, Tag 07IT](https://stacks.math.columbia.edu/tag/07IT)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -140,11 +149,11 @@ theorem exists_restrictOpen_affine_lift (B : Thickening S)
   let W' : B.thickening.target.scheme.Opens := W.ι ''ᵁ W''
   have h : W' ≤ W := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hr : ∀ z : (B.restrictOpen W').thickening.target.scheme,
       (B.restrictOpenLE h ≫ σ).targetHom.hom.base z ∈ V₂ := by
     intro z
-    obtain ⟨y, hy, hyz⟩ := z.2
+    obtain ⟨y, hy, hyz⟩ := z.property
     have hz : (B.thickening.target.scheme.homOfLE h).base z = y :=
       W.ι.isOpenEmbedding.injective
         ((congrArg (fun k : W'.toScheme ⟶ B.thickening.target.scheme ↦ k.base z)

@@ -60,17 +60,17 @@ theorem isIntegralSpace_baseChangeSpace_of_hasIntegralGeometricFibres
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : HasIntegralGeometricFibres B S hS f.hom)
     (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (a : Spec (.of k) ⟶ S)
     (h : (schemeSpaceFunctor B S hS).obj (siteObject B S hS hk a) ⟶ Y) :
-    IsIntegralSpace B S hS (baseChangeSpace f (CostructuredArrow.mk h)).1 := by
-  let p : FieldValuedPoint B S hS Y.1 :=
+    IsIntegralSpace B S hS (baseChangeSpace f (CostructuredArrow.mk h)).obj := by
+  let p : FieldValuedPoint B S hS Y.obj :=
     { carrier := k
       contained := hk
       toBase := a
       value := yonedaEquiv h.hom }
-  have key : ∀ g : yoneda.obj (siteObject B S hS hk a) ⟶ Y.1, g = h.hom →
+  have key : ∀ g : yoneda.obj (siteObject B S hS hk a) ⟶ Y.obj, g = h.hom →
       IsIntegralSpace B S hS (pullback f.hom g) →
         IsIntegralSpace B S hS (pullback f.hom h.hom) := fun _ e hg => e ▸ hg
   exact key _ (yonedaEquiv.symm_apply_apply h.hom)
-    (isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres B S hS X.2 Y.2 hf p)
+    (isIntegralSpace_fieldFibre_of_hasIntegralGeometricFibres B S hS X.property Y.property hf p)
 
 end AlgebraicGeometry.Space
 

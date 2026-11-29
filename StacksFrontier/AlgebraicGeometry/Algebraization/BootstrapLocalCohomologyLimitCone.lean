@@ -194,7 +194,7 @@ theorem nonempty_isLimit_mapCone_localCohomologyDerived [IsLocalRing A] (I : Ide
     exact h2.trans (h3.symm.trans h1.symm)
   have : IsIso (limit.lift F c) := hlift ▸ hℓ
   have : IsIso ((limit.isLimit F).lift c) := this
-  exact ⟨(IsLimit.postcomposeHomEquiv e _).1 (IsLimit.ofPointIso (t := c) (limit.isLimit F))⟩
+  exact ⟨(IsLimit.postcomposeHomEquiv e _).toFun (IsLimit.ofPointIso (t := c) (limit.isLimit F))⟩
 
 /-- **Stacks Tag 0EFR, the limit identification, in the form of a limit cone.** In the bootstrap
 situation of Stacks 0EFU with `A` local, `I`-adically complete and `T = {𝔪}`, for every `i ≤ s`

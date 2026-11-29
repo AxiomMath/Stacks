@@ -55,10 +55,10 @@ theorem cohHom_gradedProj (n : ℤ) (a : 𝔇.H X) :
     rw [FirstChernClassData.coe_projGrade, FirstChernClassData.coe_projGrade]
     by_cases hm : m = n
     · subst hm
-      rw [DirectSum.decompose_of_mem_same _ a.2,
-        DirectSum.decompose_of_mem_same _ (B.cohHom_mem_grade X a.2)]
-    · rw [DirectSum.decompose_of_mem_ne _ a.2 hm,
-        DirectSum.decompose_of_mem_ne _ (B.cohHom_mem_grade X a.2) hm, map_zero]
+      rw [DirectSum.decompose_of_mem_same _ a.property,
+        DirectSum.decompose_of_mem_same _ (B.cohHom_mem_grade X a.property)]
+    · rw [DirectSum.decompose_of_mem_ne _ a.property hm,
+        DirectSum.decompose_of_mem_ne _ (B.cohHom_mem_grade X a.property) hm, map_zero]
   | add a b ha hb => simp only [map_add, Submodule.coe_add, ha, hb]
 
 /-- The comparison map on `F' ⊗_F H^n(X)`, with values in `(H')^*(X_{k'})`. -/
@@ -77,7 +77,7 @@ theorem gradedHom_mem (n : ℤ) (x : F' ⊗[F] 𝔇.grade X n) :
   induction x using TensorProduct.inductionOn with
   | tmul c a =>
     rw [gradedHom_tmul]
-    exact Submodule.smul_mem _ _ (B.cohHom_mem_grade X a.2)
+    exact Submodule.smul_mem _ _ (B.cohHom_mem_grade X a.property)
   | add x y hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
 
 /-- `gradedHom` is injective: it is the base change of an inclusion, followed by an isomorphism. -/
@@ -103,7 +103,7 @@ def gradedEquiv (n : ℤ) :
     ⟨fun x y hxy => B.gradedHom_injective X n (congrArg Subtype.val hxy), fun y => by
       refine ⟨(𝔇.projGrade X n).baseChange F' ((B.cohEquiv X).symm y), Subtype.ext ?_⟩
       rw [LinearMap.codRestrict_apply, gradedHom_lTensor_gradedProj, AlgEquiv.apply_symm_apply,
-        FirstChernClassData.coe_projGrade, DirectSum.decompose_of_mem_same _ y.2]⟩
+        FirstChernClassData.coe_projGrade, DirectSum.decompose_of_mem_same _ y.property]⟩
 
 /-- The underlying element of `gradedEquiv X n x` is `gradedHom X n x`. -/
 @[simp]

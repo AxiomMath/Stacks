@@ -247,7 +247,7 @@ variable {D hA hI}
 point of the stage back to the point of `U`, is a morphism `U ⟶ stage n` of `𝒳_{affine}`. -/
 def homStageMk {U : formalSpectrumAffine D} {n : ℕ}
     (g : (formalSpectrumProjection D).obj U.obj ⟶ stageSiteObject D hA hI n)
-    (hg : (formalSpectrum D).obj.map g.op (stagePoint D hA hI n) = U.obj.unop.2) :
+    (hg : (formalSpectrum D).obj.map g.op (stagePoint D hA hI n) = U.obj.unop.val) :
     U ⟶ stage D hA hI n :=
   ObjectProperty.homMk (Quiver.Hom.op ⟨g.op, hg⟩)
 
@@ -255,7 +255,7 @@ def homStageMk {U : formalSpectrumAffine D} {n : ℕ}
 @[simp]
 theorem formalSpectrumProjection_map_homStageMk {U : formalSpectrumAffine D} {n : ℕ}
     (g : (formalSpectrumProjection D).obj U.obj ⟶ stageSiteObject D hA hI n)
-    (hg : (formalSpectrum D).obj.map g.op (stagePoint D hA hI n) = U.obj.unop.2) :
+    (hg : (formalSpectrum D).obj.map g.op (stagePoint D hA hI n) = U.obj.unop.val) :
     (formalSpectrumProjection D).map (homStageMk g hg).hom = g :=
   rfl
 
@@ -274,9 +274,9 @@ theorem sheafifiedYoneda_map_comp_stageInclusion {U : formalSpectrumAffine D} {n
     (f : U ⟶ stage D hA hI n) :
     (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((formalSpectrumProjection D).map f.hom) ≫ stageInclusion D hA hI n =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.2 := by
+      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val := by
   refine (Equiv.eq_symm_apply _).2 ?_
-  exact (map_stagePoint _).symm.trans f.hom.unop.2
+  exact (map_stagePoint _).symm.trans f.hom.unop.map_val
 
 variable (D hA hI)
 
@@ -345,9 +345,9 @@ instance mono_stageInclusion (n : ℕ) : Mono (stageInclusion D hA hI n) := by
     exact hJ ▸ Ideal.isLinearTopology J
   have : IsDirected (OrderDual { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J })
       (· ≤ ·) :=
-    ⟨fun i j ↦ ⟨OrderDual.toDual ⟨i.1 ⊓ j.1,
-      TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right i.2 j.2.1⟩,
-      (inf_le_left : i.1 ⊓ j.1 ≤ i.1), (inf_le_right : i.1 ⊓ j.1 ≤ j.1)⟩⟩
+    ⟨fun i j ↦ ⟨OrderDual.toDual ⟨i.val ⊓ j.val,
+      TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right i.property j.property.1⟩,
+      (inf_le_left : i.val ⊓ j.val ≤ i.val), (inf_le_right : i.val ⊓ j.val ≤ j.val)⟩⟩
   have : Nonempty (OrderDual { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J }) :=
     ⟨stageIndex hA hI n⟩
   refine Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D) (fun i j f ↦ ?_) _
@@ -379,9 +379,9 @@ theorem exists_hom_stage (U : formalSpectrumAffine D) : ∃ n, Nonempty (U ⟶ s
   have := bigFppfOver_subcanonical B S hS
   have : IsDirected (OrderDual { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J })
       (· ≤ ·) :=
-    ⟨fun i j ↦ ⟨OrderDual.toDual ⟨i.1 ⊓ j.1,
-      TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right i.2 j.2.1⟩,
-      (inf_le_left : i.1 ⊓ j.1 ≤ i.1), (inf_le_right : i.1 ⊓ j.1 ≤ j.1)⟩⟩
+    ⟨fun i j ↦ ⟨OrderDual.toDual ⟨i.val ⊓ j.val,
+      TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right i.property j.property.1⟩,
+      (inf_le_left : i.val ⊓ j.val ≤ i.val), (inf_le_right : i.val ⊓ j.val ≤ j.val)⟩⟩
   have : Nonempty (OrderDual { J : Ideal A // TopologicalRing.IsWeakIdealOfDefinition J }) :=
     ⟨stageIndex hA hI 0⟩
   have : IsLinearTopology A A := by
@@ -392,16 +392,16 @@ theorem exists_hom_stage (U : formalSpectrumAffine D) : ∃ n, Nonempty (U ⟶ s
   have hqc := isQuasiCompactObject_over_of_compact_scheme B S hS V₀
   obtain ⟨j, g, hg⟩ := compact_map_factors_through_filtered_colimit (formalSpectrumDiagram D)
     (fun _ _ f ↦ mono_formalSpectrumDiagram_map D f) V₀ hqc
-    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.2)
+    ((Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val)
   obtain ⟨m, hm0, hm⟩ :=
     TopologicalRing.CompletionOver.exists_pow_le_of_isWeakIdealOfDefinition hI
-      (OrderDual.ofDual j).2
+      (OrderDual.ofDual j).property
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm0
   let t : j ⟶ stageIndex hA hI n := homOfLE (show j ≤ stageIndex hA hI n from hm)
   obtain ⟨g', hg'⟩ : ∃ g' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V₀ ⟶
       (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (stageSiteObject D hA hI n),
       g' ≫ stageInclusion D hA hI n =
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.2 :=
+        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm U.obj.unop.val :=
     ⟨g ≫ (formalSpectrumDiagram D).map t, (Category.assoc _ _ _).trans
       ((congrArg (g ≫ ·) (colimit.w (formalSpectrumDiagram D) t)).trans hg)⟩
   refine ⟨n, ⟨homStageMk ((Sheaf.fullyFaithfulSheafifiedYoneda

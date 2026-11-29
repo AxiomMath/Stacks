@@ -19,18 +19,20 @@ assumes, this is exactly "commutes with all finite limits (resp. finite colimits
 
 open CategoryTheory Limits
 
-add_to_stacks 0034 "Part (1), left exact functors: the property `leftExactFunctor C D` of a functor
-  `F : C ⥤ D`, which is `PreservesFiniteLimits F` (`leftExactFunctor_iff`); left exact functors
-  form the full subcategory `C ⥤ₗ D`." leftExactFunctor
+add_to_stacks 0034 "Part (1), left exact functors: the property
+  `ObjectProperty.preservesFiniteLimits` of a functor `F : C ⥤ D`, which is
+  `PreservesFiniteLimits F` (`ObjectProperty.preservesFiniteLimits_iff`); left exact functors
+  form the full subcategory `C ⥤ₗ D`." ObjectProperty.preservesFiniteLimits
 
-add_to_stacks 0034 "Part (2), right exact functors: the property `rightExactFunctor C D` of a
-  functor `F : C ⥤ D`, which is `PreservesFiniteColimits F` (`rightExactFunctor_iff`); right
-  exact functors form the full subcategory `C ⥤ᵣ D`." rightExactFunctor
+add_to_stacks 0034 "Part (2), right exact functors: the property
+  `ObjectProperty.preservesFiniteColimits` of a functor `F : C ⥤ D`, which is
+  `PreservesFiniteColimits F` (`ObjectProperty.preservesFiniteColimits_iff`); right exact
+  functors form the full subcategory `C ⥤ᵣ D`." ObjectProperty.preservesFiniteColimits
 
 add_to_stacks 0034 "Part (3), exact functors: the property `exactFunctor C D` of a functor
   `F : C ⥤ D`, which is `PreservesFiniteLimits F ∧ PreservesFiniteColimits F`, i.e. both left and
-  right exact (`exactFunctor_iff`, `exactFunctor_le_leftExactFunctor`,
-  `exactFunctor_le_rightExactFunctor`); exact functors form the full subcategory `C ⥤ₑ D`."
+  right exact (`exactFunctor_iff`, `exactFunctor_le_preservesFiniteLimits`,
+  `exactFunctor_le_preservesFiniteColimits`); exact functors form the full subcategory `C ⥤ₑ D`."
   exactFunctor
 
 add_to_stacks 0034 "Part (3): a functor is exact iff it preserves finite limits and finite

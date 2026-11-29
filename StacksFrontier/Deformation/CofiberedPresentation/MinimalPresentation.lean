@@ -110,7 +110,7 @@ private theorem essSurj_of_isSmooth_of_fiber_essSurj'
     exact CategoryTheory.isHomLift_unop 𝓖.p q.op push.op (inst := hpushop)
   let y₀K : Functor.Fiber 𝓖.p (residueFieldObject.{u, v, w} Λ k) := ⟨y₀, hy₀⟩
   obtain ⟨x₀, ⟨i⟩⟩ := h₀.mem_essImage y₀K
-  obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ q hqsurj y x₀.1 (push ≫ i.inv.val) (by
+  obtain ⟨x, h, a, hh, ha, hcomm⟩ := hφ q hqsurj y x₀.val (push ≫ i.inv.val) (by
     let : 𝓖.p.IsHomLift (𝟙 (residueFieldObject.{u, v, w} Λ k)) i.inv.val := i.inv.property
     let : 𝓖.p.IsHomLift q push := hpush
     exact IsHomLift.comp_lift_id_right' 𝓖.p q push
@@ -201,24 +201,24 @@ private theorem isSmooth_uliftElementsBasedFunctor'
   refine ⟨e.inverse.obj y, e.inverse.map g, e.counitIso.hom.app y, ?_, ?_, ?_⟩
   · refine IsHomLift.of_fac _ _ _
       (by
-        change y.1 = B
+        change y.obj = B
         exact IsHomLift.domain_eq
           (Functor.Elements.π (U ⋙ uliftFunctor.{v₃, max v w})) f g)
       (by
-        change x.1 = A
+        change x.obj = A
         exact IsHomLift.codomain_eq
           (Functor.Elements.π (U ⋙ uliftFunctor.{v₃, max v w})) f g)
       (IsHomLift.fac (Functor.Elements.π (U ⋙ uliftFunctor.{v₃, max v w})) f g)
   · change (Functor.Elements.π (U ⋙ uliftFunctor.{v₃, max v w})).IsHomLift
       (𝟙 B) (e.counitIso.hom.app y)
-    have hy : y.1 = B :=
+    have hy : y.obj = B :=
       IsHomLift.domain_eq (Functor.Elements.π (U ⋙ uliftFunctor.{v₃, max v w})) f g
     subst B
     change (Functor.Elements.π (U ⋙ uliftFunctor.{v₃, max v w})).IsHomLift
-      (𝟙 y.1) (𝟙 y)
+      (𝟙 y.obj) (𝟙 y)
     exact IsHomLift.id rfl
   · apply Functor.Elements.hom_ext
-    change g.hom = (𝟙 y.1) ≫ g.hom
+    change g.hom = (𝟙 y.obj) ≫ g.hom
     simp only [Category.id_comp]
 
 end Auxiliary
@@ -268,7 +268,7 @@ public structure MinimalPresentation (p : F ⥤ ArtinianLocalAlgCat.{u, max v v�
     let f := (associatedMorphism hp ξ pushforwards).toBasedFunctor
     (presentationMorphism p (restrictedCoyoneda ξ.base) f.toFunctor f.w
       (presentationGroupoid p (restrictedCoyoneda ξ.base)
-        f.toFunctor f.w hp)).1.IsEquivalence
+        f.toFunctor f.w hp)).val.IsEquivalence
 
 /-- **Every morphism of formal objects into the formal object descended from a minimal versal
 one is surjective on bases.** The canonical morphism `g : [U/R] → ℱ` carries a morphism
@@ -292,17 +292,17 @@ private theorem surjective_base_of_hom_to_descendedObject
     (hgf : α.toFunctor ⋙ g =
       (associatedMorphism hp ξ pushforwards).toBasedFunctor.toFunctor)
     (η : FormalObject q)
-    (t : η ⟶ formalObjectAtBase (E.equivalence.functor.obj α).1 ξ.base
-      (E.equivalence.functor.obj α).2) :
+    (t : η ⟶ formalObjectAtBase (E.equivalence.functor.obj α).val ξ.base
+      (E.equivalence.functor.obj α).property) :
     Function.Surjective t.base.hom := by
   classical
   let U := restrictedCoyoneda.{u, max v v₃ w, w} ξ.base
   let f := (associatedMorphism hp ξ pushforwards).toBasedFunctor
-  let ξQ := formalObjectAtBase (E.equivalence.functor.obj α).1 ξ.base
-    (E.equivalence.functor.obj α).2
+  let ξQ := formalObjectAtBase (E.equivalence.functor.obj α).val ξ.base
+    (E.equivalence.functor.obj α).property
   let Ep := representableMorphismFormalObjectEquivalence p hp ξ.base
-  let ξP' : FormalObject p := (Ep.equivalence.functor.obj f).1
-  have hbaseP : ξP'.base = ξ.base := (Ep.equivalence.functor.obj f).2
+  let ξP' : FormalObject p := (Ep.equivalence.functor.obj f).val
+  have hbaseP : ξP'.base = ξ.base := (Ep.equivalence.functor.obj f).property
   let ξP := formalObjectAtBase ξP' ξ.base hbaseP
   have hξP : Ep.equivalence.functor.obj f =
       (⟨ξP, rfl⟩ : (FormalObject.projection (p := p)).Fiber ξ.base) :=
@@ -313,7 +313,7 @@ private theorem surjective_base_of_hom_to_descendedObject
     Functor.Fiber.fiberInclusion.mapIso (eqToIso hξP.symm ≪≫ hImageP)
   have hbaseiso : hξPiso.hom.base = 𝟙 ξ.base := by
     let _ : (FormalObject.projection (p := p)).IsHomLift (𝟙 ξ.base) hξPiso.hom :=
-      (eqToIso hξP.symm ≪≫ hImageP).hom.2
+      (eqToIso hξP.symm ≪≫ hImageP).hom.property
     have hfac : hξPiso.hom.base = eqToHom (rfl : ξ.base = ξ.base) ≫ 𝟙 ξ.base ≫
         eqToHom (rfl : ξ.base = ξ.base) :=
       IsHomLift.fac' (FormalObject.projection (p := p)) (𝟙 ξ.base) hξPiso.hom
@@ -349,7 +349,7 @@ private theorem surjective_base_of_hom_to_descendedObject
           calc
             p.obj (g.obj (α.toFunctor.obj (d n))) = p.obj (f.toFunctor.obj (d n)) :=
               congrArg p.obj (Functor.congr_obj hgf (d n))
-            _ = (d n).1 := f.w_obj (d n)
+            _ = (d n).obj := f.w_obj (d n)
             _ = _ := rfl
         let : p.IsHomLift (𝟙 (AdicTruncation.obj ξ.base n))
           (eqToHom (hε n)) := isHomLift_eqToHom p _ hs
@@ -460,8 +460,8 @@ private theorem isMinimal_presentationGroupoid
           _ = Functor.Elements.π U := rfl }
   let E := representableMorphismFormalObjectEquivalence q
     (quotientProjection_cofibered G) ξ.base
-  let ξQ' : FormalObject q := (E.equivalence.functor.obj α).1
-  have hbase : ξQ'.base = ξ.base := (E.equivalence.functor.obj α).2
+  let ξQ' : FormalObject q := (E.equivalence.functor.obj α).val
+  have hbase : ξQ'.base = ξ.base := (E.equivalence.functor.obj α).property
   let ξQ := formalObjectAtBase ξQ' ξ.base hbase
   have hξQ : E.equivalence.functor.obj α =
       (⟨ξQ, rfl⟩ : (FormalObject.projection (p := q)).Fiber ξ.base) :=
@@ -488,8 +488,8 @@ private theorem isMinimal_presentationGroupoid
   · intro η t
     let M := presentationMorphism p U f.toFunctor f.w
       (presentationGroupoid p U f.toFunctor f.w hp)
-    exact surjective_base_of_hom_to_descendedObject hp ξ pushforwards hminimal α E M.1 M.2.1
-      ((Functor.assoc e.functor (quotientMorphism G) M.1).trans M.2.2) η t
+    exact surjective_base_of_hom_to_descendedObject hp ξ pushforwards hminimal α E M.val
+      M.property.1 ((Functor.assoc e.functor (quotientMorphism G) M.val).trans M.property.2) η t
   -- the quotient morphism is the associated morphism, up to a vertical isomorphism
   · -- both functors are named at the type the quotient morphism has, so that the whiskered
     -- isomorphisms compose without any unfolding of the presentation
@@ -503,13 +503,13 @@ private theorem isMinimal_presentationGroupoid
         Functor.isoWhiskerRight e.counitIso.symm (quotientMorphism G) ≪≫
         Functor.isoWhiskerLeft e.inverse βU
     refine ⟨δ, fun X => ?_⟩
-    let _ : (Functor.Elements.π G.objects).IsHomLift (𝟙 X.1) (e.counitIso.inv.app X) := by
-      change (Functor.Elements.π G.objects).IsHomLift (𝟙 X.1) (𝟙 X)
+    let _ : (Functor.Elements.π G.objects).IsHomLift (𝟙 X.obj) (e.counitIso.inv.app X) := by
+      change (Functor.Elements.π G.objects).IsHomLift (𝟙 X.obj) (𝟙 X)
       exact IsHomLift.id rfl
-    let _ : q.IsHomLift (𝟙 X.1) ((quotientMorphism G).map (e.counitIso.inv.app X)) :=
+    let _ : q.IsHomLift (𝟙 X.obj) ((quotientMorphism G).map (e.counitIso.inv.app X)) :=
       Functor.isHomLift_map_of_comp_eq (quotientMorphism_over G) _ _
-    let _ : q.IsHomLift (𝟙 X.1) (βU.hom.app (e.inverse.obj X)) := β.hom.isHomLift rfl
-    let _ : q.IsHomLift (𝟙 X.1) (𝟙 ((quotientMorphism G).obj X)) := IsHomLift.id rfl
+    let _ : q.IsHomLift (𝟙 X.obj) (βU.hom.app (e.inverse.obj X)) := β.hom.isHomLift rfl
+    let _ : q.IsHomLift (𝟙 X.obj) (𝟙 ((quotientMorphism G).obj X)) := IsHomLift.id rfl
     have hδ : δ.hom.app X = 𝟙 ((quotientMorphism G).obj X) ≫
         (quotientMorphism G).map (e.counitIso.inv.app X) ≫
         βU.hom.app (e.inverse.obj X) := by
@@ -534,7 +534,7 @@ private theorem isEquivalence_presentationMorphism [IsNoetherianRing Λ] [Module
       (presentationGroupoid p (restrictedCoyoneda ξ.base)
         (associatedMorphism hpre.cofibered ξ pushforwards).toBasedFunctor.toFunctor
         (associatedMorphism hpre.cofibered ξ pushforwards).toBasedFunctor.w
-        hpre.cofibered)).1.IsEquivalence := by
+        hpre.cofibered)).val.IsEquivalence := by
   classical
   let U := restrictedCoyoneda.{u, max v v₃ w, w} ξ.base
   let f := (associatedMorphism hpre.cofibered ξ pushforwards).toBasedFunctor

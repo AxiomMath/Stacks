@@ -44,7 +44,7 @@ variable {c : ContractionSituation B S hS} {I : Type u} [Category.{u} I] [IsCofi
 abbrev topStage (k₀ : I) : Over k₀ := Over.mk (𝟙 k₀)
 
 /-- The projection `V'_k ⟶ V'_{k₀}`. -/
-abbrev stageToBase (k : Over k₀) : (stageSpace W k).1 ⟶ W.Y :=
+abbrev stageToBase (k : Over k₀) : (stageSpace W k).obj ⟶ W.Y :=
   pullback.snd _ _
 
 /-- Restricting along `f` and then `g` is restricting along any `f'` equal to `f ≫ g`. -/
@@ -81,7 +81,7 @@ variable {W₀ : FormalSpace.FppfSheaf B S hS}
 
 /-- **The lift `ℓ` restricted to `V'_k`.** -/
 def stageFormal (k : Over k₀) :
-    Space.completionSheaf B S hS (stageSpace W k).1
+    Space.completionSheaf B S hS (stageSpace W k).obj
       (Space.pointsMap B S hS _ (stageQ W k) ⁻¹' (W.baseChange k.hom).Z) ⟶ W₀ :=
   Space.completionSheafRestrict B S hS (stageToBase W k) _ _ (subset_stageToBase W k) ≫ ℓ
 

@@ -292,7 +292,7 @@ private lemma lift_to_localization_at_residue_kernel
   let : p.IsPrime := RingHom.ker_isPrime ψ
   have hunit : ∀ s : p.primeCompl, IsUnit (ρ s) := by
     intro s
-    have hnot : ρ s ∉ maximalIdeal B := fun hs => s.2 ((RingHom.mem_ker).mpr
+    have hnot : ρ s ∉ maximalIdeal B := fun hs => s.property ((RingHom.mem_ker).mpr
       ((DFunLike.congr_fun h (s : D)).symm.trans
         ((RingHom.mem_ker).mp (hε ▸ hs : ρ s ∈ RingHom.ker ε))))
     simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hnot
@@ -313,7 +313,7 @@ private lemma surjective_localization_to_residue
     let p₀ := RingHom.ker ψ
     let : p₀.IsPrime := RingHom.ker_isPrime _
     let hunit : ∀ t : p₀.primeCompl, IsUnit (ψ t) := fun t => by
-      have ht : ψ t ≠ 0 := fun hz => t.2 ((RingHom.mem_ker).mpr hz)
+      have ht : ψ t ≠ 0 := fun hz => t.property ((RingHom.mem_ker).mpr hz)
       exact isUnit_iff_ne_zero.mpr ht
     Function.Surjective
       (IsLocalization.lift (S := Localization.AtPrime p₀) hunit) := by
@@ -324,12 +324,12 @@ private lemma surjective_localization_to_residue
   let : Algebra A S := φ.toAlgebra
   have : IsLocalization.AtPrime S p := hloc
   let hunit : ∀ t : p₀.primeCompl, IsUnit (ψ t) := fun t =>
-    isUnit_iff_ne_zero.mpr fun hz => t.2 ((RingHom.mem_ker).mpr hz)
+    isUnit_iff_ne_zero.mpr fun hz => t.property ((RingHom.mem_ker).mpr hz)
   dsimp only
   intro b
   obtain ⟨s, rfl⟩ := hε b
   obtain ⟨a, t, ht⟩ := IsLocalization.exists_mk'_eq (M := p.primeCompl) s
-  have ht₀ : θ (t : A) ∉ p₀ := fun hθt => t.2 ((Ideal.mem_comap).mpr hθt)
+  have ht₀ : θ (t : A) ∉ p₀ := fun hθt => t.property ((Ideal.mem_comap).mpr hθt)
   let t₀ : p₀.primeCompl := ⟨θ t, ht₀⟩
   refine ⟨IsLocalization.mk' (Localization.AtPrime p₀) (θ a) t₀, ?_⟩
   apply (IsLocalization.lift_mk'_spec (S := Localization.AtPrime p₀)
@@ -375,7 +375,7 @@ private lemma localization_residue_ringEquiv_of_maximalIdeal
   let : Algebra A S := φ.toAlgebra
   have : IsLocalization.AtPrime S p := hloc
   let hunit : ∀ t : p₀.primeCompl, IsUnit (ψ t) := fun t =>
-    isUnit_iff_ne_zero.mpr fun hz => t.2 ((RingHom.mem_ker).mpr hz)
+    isUnit_iff_ne_zero.mpr fun hz => t.property ((RingHom.mem_ker).mpr hz)
   let ψloc : Localization.AtPrime p₀ →+* F := IsLocalization.lift hunit
   have hzero (d : D) (hd : ψ d = 0) :
       algebraMap D (Localization.AtPrime p₀) d = 0 := by
@@ -537,7 +537,7 @@ theorem exists_baseChanged_powerSeries_quotient_algEquiv_adicCompletion
         (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base y
       letI : Algebra k (X.residueField x) :=
         ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-      Algebra.IsSeparableExtension k (X.residueField x))
+      Algebra.IsTranscendentalSeparable k (X.residueField x))
     (n : ℕ)
     (I : Ideal
       (MvPowerSeries (Fin n)
@@ -620,7 +620,7 @@ theorem exists_baseChanged_powerSeries_quotient_algEquiv_adicCompletion
           ((CommRingCat.ofHom (algebraMap k (f (p.base y)).asIdeal.ResidueField)) ≫
             (Scheme.Spec.residueFieldIso (.of k) (f (p.base y))).inv ≫
             f.residueFieldMap (p.base y)).hom.toAlgebra
-        apply Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated
+        apply Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
         left
         have hcat :
             CommRingCat.ofHom (algebraMap k (f (p.base y)).asIdeal.ResidueField) ≫
@@ -1024,7 +1024,7 @@ theorem exists_baseChanged_powerSeries_quotient_algEquiv_adicCompletion
     let : Algebra Qx Bhat := b.toAlgebra
     have : Module.Flat Qx Bhat := RingHom.flat_algebraMap_iff.mp hbflat
     have : IsLocalHom (algebraMap Qx Qy) :=
-      ((IsLocalRing.local_hom_TFAE q).out 3 1).mp hqmax.le
+      ((IsLocalRing.local_hom_tfae q).out 3 1).mp hqmax.le
     let FQR : Qy →ₐ[Qx] Bhat :=
       { toRingHom := FQ.toRingHom
         commutes' := fun z => DFunLike.congr_fun hFQq z }

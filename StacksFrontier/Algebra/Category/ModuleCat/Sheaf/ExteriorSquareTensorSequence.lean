@@ -160,7 +160,7 @@ private theorem fin_two_ne_cases :
     ∀ i j : Fin 2, i ≠ j → (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) := by decide
 
 /-- The commutator bilinear map, read as a multilinear map on `Fin 2`-indexed families. -/
-def commMultilinear : MultilinearMap R (fun _ : Fin 2 => M) (gradedPiece R 2 M) where
+def commMultilinear : (Fin 2 → M) →ₘₗ[R] gradedPiece R 2 M where
   toFun v := commBilin (v 0) (v 1)
   map_update_add' v i x y := by
     rcases fin_two_eq_zero_or_one i with rfl | rfl <;>
@@ -169,7 +169,8 @@ def commMultilinear : MultilinearMap R (fun _ : Fin 2 => M) (gradedPiece R 2 M) 
   map_update_smul' v i c x := by
     rcases fin_two_eq_zero_or_one i with rfl | rfl <;>
       simp only [Function.update_self, Function.update_of_ne Fin.zero_ne_one'.symm,
-        Function.update_of_ne (Fin.zero_ne_one' (n := 1)), map_smul, LinearMap.smul_apply]
+        Function.update_of_ne (Fin.zero_ne_one' (n := 1)), map_smul, LinearMap.smul_apply,
+        RingHom.id_apply]
 
 /-- `commMultilinear` evaluated at `v` is the commutator of `v 0` and `v 1`. -/
 @[simp]
@@ -259,7 +260,7 @@ theorem range_extTwoToTensor :
   · rintro _ ⟨z, rfl⟩
     exact symQuot_extTwoToTensor z
   · have ht' : (t : TensorAlgebra R M) ∈ relDeg (R := R) (M := M) 2 :=
-      mem_relDeg_of_mem_symSub ((symQuot_eq_zero_iff 2 t).1 ht) t.2
+      mem_relDeg_of_mem_symSub ((symQuot_eq_zero_iff 2 t).1 ht) t.property
     have hle : commSub R M ≤
         Submodule.map (gradedPiece R 2 M).subtype
           (LinearMap.range (extTwoToTensor (R := R) (M := M))) := by

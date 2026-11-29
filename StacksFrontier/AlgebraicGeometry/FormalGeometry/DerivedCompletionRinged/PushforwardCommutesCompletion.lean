@@ -248,7 +248,7 @@ def derivedCompletePushforward :
       ObjectProperty.FullSubcategory (IsDerivedComplete.{u, u, u, u} Y I) :=
   ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙ derivedPushforward.{u} f.toRingedToposSiteHom)
-    (fun K ↦ derivedPushforward_isDerivedComplete f I I' hI K.1 K.2)
+    (fun K ↦ derivedPushforward_isDerivedComplete f I I' hI K.obj K.property)
 
 variable [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I')).IsRightAdjoint]
 
@@ -295,7 +295,7 @@ pro-isomorphism of the dual Koszul tower with the tower of adic quotients. -/
 def derivedCompletePullbackPushforwardAdjunction :
     derivedCompletePullback f I I' ⊣ derivedCompletePushforward f I I' hI :=
   @Adjunction.restrictReflective _ _ _ _ _ _ (derivedPullbackPushforwardAdjunction f) _ _ ‹_›
-    (fun K ↦ derivedPushforward_isDerivedComplete f I I' hI K.1 K.2)
+    (fun K ↦ derivedPushforward_isDerivedComplete f I I' hI K.obj K.property)
 
 end Restricted
 

@@ -60,7 +60,6 @@ attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.Hom
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.pullback
 attribute [local implicit_reducible] AlgebraicGeometry.projectiveSpaceAtUniverse
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
 
 open Stacks.ProjectiveFromSections AlgebraicGeometry.Grassmannian

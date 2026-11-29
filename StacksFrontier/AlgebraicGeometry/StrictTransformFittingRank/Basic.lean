@@ -176,7 +176,7 @@ theorem ideal_eq_top_of_stalk_eq_top {X : Scheme.{u}} (I : X.IdealSheafData)
     intro hxU
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
-    change X.presheaf.germ U.1 x hxU a ∈ IsLocalRing.maximalIdeal _
+    change X.presheaf.germ U.val x hxU a ∈ IsLocalRing.maximalIdeal _
     rw [IsLocalRing.mem_maximalIdeal]
     intro haunit
     have hzero := (I.mem_support_iff.mp hx) U
@@ -225,7 +225,7 @@ theorem restrict_supportedSectionsSubmodule_ι_eq_zero {X : Scheme.{u}} (F : X.M
     (Scheme.Modules.restrictFunctor U.ι).map
       (Scheme.Modules.supportedSectionsSubmodule Z F).ι = 0 := by
   ext V s
-  change (s.1 : Γ(F, U.ι ''ᵁ V)) = 0
+  change (s.val : Γ(F, U.ι ''ᵁ V)) = 0
   apply TopCat.Presheaf.section_ext ⟨F.val.presheaf, F.isSheaf⟩
   intro x hx
   have hxZ : x ∉ Z := by
@@ -384,8 +384,9 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_fittingBlowUp
   have hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback U.ι).obj F)) k :=
     isFiniteLocallyFreeOfRank_pullback hcrit g _ k h
-  have hdisj : Disjoint (V : Set (baseChange (𝟙 S) I)) (exceptionalPreimage (𝟙 S) I) :=
-    disjoint_compl_left
+  have hdisj : Disjoint (V : Set (baseChange (𝟙 S) I)) (exceptionalPreimage (𝟙 S) I) := by
+    rw [exceptionalPreimage, Stacks.StrictTransform.exceptionalPreimage_eq_compl]
+    exact disjoint_compl_right
   let e : (Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback U.ι).obj F) ≅
       (Scheme.Modules.pullback V.ι).obj G :=
     (Scheme.Modules.pullbackComp g U.ι).app F ≪≫

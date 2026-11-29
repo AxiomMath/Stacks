@@ -77,8 +77,8 @@ maximal ideal, which is the Jacobson radical of an Artinian ring. -/
 theorem isNilpotent_ker_of_isArtinianRing (hsurj : Function.Surjective (algebraMap A k)) :
     IsNilpotent (RingHom.ker (algebraMap A k)) := by
   rw [IsLocalRing.ker_eq_maximalIdeal (algebraMap A k) hsurj,
-    ← IsLocalRing.ringJacobson_eq_maximalIdeal, ← Ideal.jacobson_bot]
-  exact IsArtinianRing.isNilpotent_jacobson_bot
+    ← IsLocalRing.ringJacobson_eq_maximalIdeal]
+  exact IsArtinianRing.isNilpotent_jacobson A
 
 /-- **Every prime of an Artinian local ring is the kernel of its surjection onto a field.** -/
 theorem eq_ker_of_isPrime (hsurj : Function.Surjective (algebraMap A k))

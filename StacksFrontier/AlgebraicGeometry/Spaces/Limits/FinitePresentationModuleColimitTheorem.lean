@@ -96,16 +96,16 @@ sense. -/
 theorem finitePresentationModule_isColimit_of_hasSiteLimit
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) :
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).map φ =
           (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).map ψ →
         ∃ (j : I) (e : j ⟶ i),
           (modulePullback B S hS (stageTransition B S hS D hD e)).map φ =
             (modulePullback B S hS (stageTransition B S hS D hD e)).map ψ) ∧
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
       ∀ φ : (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).obj M ⟶
         (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).obj N,
@@ -115,10 +115,10 @@ theorem finitePresentationModule_isColimit_of_hasSiteLimit
           moduleHomRestrict M N (limitSpaceProjection B S hS D hL hD j)
             (stageTransition B S hS D hD e) (limitSpaceProjection B S hS D hL hD i)
             (limitSpaceProjection_comp B S hS D hL hD e) ψ = φ) ∧
-    (∀ P : Modules.{u, u} B S hS (limitSpace B S hS D hL).1 (limitSpace B S hS D hL).2,
+    (∀ P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj (limitSpace B S hS D hL).property,
       P.IsFinitePresentationOnSite →
-        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).1
-            (stageAlgebraicSpace B S hS D hD k).2),
+        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).obj
+            (stageAlgebraicSpace B S hS D hD k).property),
           Q.IsFinitePresentationOnSite ∧
             Nonempty (P ≅ (modulePullback B S hS (limitSpaceProjection B S hS D hL hD k)).obj Q)) :=
   ⟨fun i M N hM hN φ ψ h => eventually_eq_of_modulePullback_limitSpaceProjection_eq B S hS
@@ -168,16 +168,16 @@ theorem finitePresentationModule_isColimit_of_isLimit [IsCofiltered I]
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
     (hc : IsLimit c) (hL : SiteContainsBaseChangeLimits B S hS D) :
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (coneProjection B S hS D hD c hX i)).map φ =
           (modulePullback B S hS (coneProjection B S hS D hD c hX i)).map ψ →
         ∃ (j : I) (e : j ⟶ i),
           (modulePullback B S hS (stageTransition B S hS D hD e)).map φ =
             (modulePullback B S hS (stageTransition B S hS D hD e)).map ψ) ∧
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
       ∀ φ : (modulePullback B S hS (coneProjection B S hS D hD c hX i)).obj M ⟶
         (modulePullback B S hS (coneProjection B S hS D hD c hX i)).obj N,
@@ -188,8 +188,8 @@ theorem finitePresentationModule_isColimit_of_isLimit [IsCofiltered I]
             (stageTransition B S hS D hD e) (coneProjection B S hS D hD c hX i)
             (coneProjection_comp B S hS D hD c hX e) ψ = φ) ∧
     (∀ P : Modules.{u, u} B S hS c.pt hX, P.IsFinitePresentationOnSite →
-        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).1
-            (stageAlgebraicSpace B S hS D hD k).2),
+        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).obj
+            (stageAlgebraicSpace B S hS D hD k).property),
           Q.IsFinitePresentationOnSite ∧
             Nonempty (P ≅ (modulePullback B S hS (coneProjection B S hS D hD c hX k)).obj Q)) := by
   classical
@@ -289,16 +289,16 @@ theorem finitePresentationModule_isColimit_of_isLimit_of_baseChangeLimits
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
     (hc : IsLimit c) (hL : SiteContainsBaseChangeLimits B S hS D) :
     let hX := isAlgebraicSpace_conePt_of_isLimit B S hS D hD c hAffine hQc hc hL
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (coneProjection B S hS D hD c hX i)).map φ =
           (modulePullback B S hS (coneProjection B S hS D hD c hX i)).map ψ →
         ∃ (j : I) (e : j ⟶ i),
           (modulePullback B S hS (stageTransition B S hS D hD e)).map φ =
             (modulePullback B S hS (stageTransition B S hS D hD e)).map ψ) ∧
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
       ∀ φ : (modulePullback B S hS (coneProjection B S hS D hD c hX i)).obj M ⟶
         (modulePullback B S hS (coneProjection B S hS D hD c hX i)).obj N,
@@ -309,8 +309,8 @@ theorem finitePresentationModule_isColimit_of_isLimit_of_baseChangeLimits
             (stageTransition B S hS D hD e) (coneProjection B S hS D hD c hX i)
             (coneProjection_comp B S hS D hD c hX e) ψ = φ) ∧
     (∀ P : Modules.{u, u} B S hS c.pt hX, P.IsFinitePresentationOnSite →
-        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).1
-            (stageAlgebraicSpace B S hS D hD k).2),
+        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).obj
+            (stageAlgebraicSpace B S hS D hD k).property),
           Q.IsFinitePresentationOnSite ∧
             Nonempty (P ≅ (modulePullback B S hS (coneProjection B S hS D hD c hX k)).obj Q)) :=
   finitePresentationModule_isColimit_of_isLimit B S hS hZ D hD c _ hAffine hQc hQs hc hL
@@ -336,16 +336,16 @@ theorem finitePresentationModule_isColimit
     (hQc : ∀ i, IsQuasiCompactSpace B S hS (D.obj i))
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) :
     let hL := hasSiteLimit_of_lt_cof B S hS D hD hSize hHomSize hAffine
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).map φ =
           (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).map ψ →
         ∃ (j : I) (e : j ⟶ i),
           (modulePullback B S hS (stageTransition B S hS D hD e)).map φ =
             (modulePullback B S hS (stageTransition B S hS D hD e)).map ψ) ∧
-    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).1
-        (stageAlgebraicSpace B S hS D hD i).2),
+    (∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
+        (stageAlgebraicSpace B S hS D hD i).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
       ∀ φ : (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).obj M ⟶
         (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).obj N,
@@ -355,10 +355,10 @@ theorem finitePresentationModule_isColimit
           moduleHomRestrict M N (limitSpaceProjection B S hS D hL hD j)
             (stageTransition B S hS D hD e) (limitSpaceProjection B S hS D hL hD i)
             (limitSpaceProjection_comp B S hS D hL hD e) ψ = φ) ∧
-    (∀ P : Modules.{u, u} B S hS (limitSpace B S hS D hL).1 (limitSpace B S hS D hL).2,
+    (∀ P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj (limitSpace B S hS D hL).property,
       P.IsFinitePresentationOnSite →
-        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).1
-            (stageAlgebraicSpace B S hS D hD k).2),
+        ∃ (k : I) (Q : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD k).obj
+            (stageAlgebraicSpace B S hS D hD k).property),
           Q.IsFinitePresentationOnSite ∧
             Nonempty (P ≅ (modulePullback B S hS (limitSpaceProjection B S hS D hL hD k)).obj Q)) :=
   finitePresentationModule_isColimit_of_hasSiteLimit B S hS hZ D _ hD hQc hQs

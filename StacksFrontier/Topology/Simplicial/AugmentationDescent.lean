@@ -417,23 +417,23 @@ neighbourhood of `K`. -/
 theorem exists_germ_eq_of_isCompact {T : TopCat.{u}} (F : T.Sheaf (Type u)) {K : Set T}
     (hK : IsCompact K) (hSep : ∀ x ∈ K, ∀ y ∈ K, x ≠ y →
       ∃ A B : Set T, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
-    (h : ∀ x : K, F.presheaf.stalk x.1)
-    (hloc : ∀ x : K, ∃ (U : Opens T) (_ : x.1 ∈ U) (s : F.presheaf.obj (op U)),
-      ∀ (y : K) (hy : y.1 ∈ U), h y = F.presheaf.germ U y.1 hy s) :
+    (h : ∀ x : K, F.presheaf.stalk x.val)
+    (hloc : ∀ x : K, ∃ (U : Opens T) (_ : x.val ∈ U) (s : F.presheaf.obj (op U)),
+      ∀ (y : K) (hy : y.val ∈ U), h y = F.presheaf.germ U y.val hy s) :
     ∃ (U : Opens T) (hKU : K ⊆ U) (s : F.presheaf.obj (op U)),
-      ∀ y : K, F.presheaf.germ U y.1 (hKU y.2) s = h y := by
+      ∀ y : K, F.presheaf.germ U y.val (hKU y.property) s = h y := by
   let σ : sectionsOn F.presheaf K :=
-    ⟨fun z => ⟨z.1.1, h z.1⟩, fun z => by
-      obtain ⟨U, hxU, s, hs⟩ := hloc z.1
+    ⟨fun z => ⟨z.val.val, h z.val⟩, fun z => by
+      obtain ⟨U, hxU, s, hs⟩ := hloc z.val
       let V : Opens (TopCat.of K) := ⟨Subtype.val ⁻¹' (U : Set T),
-        U.isOpen.preimage continuous_subtype_val⟩
-      exact ⟨V, hxU, homOfLE le_top, U, fun y => y.2, s, fun y => by
-        change (⟨y.1.1, h y.1⟩ : GermPullback.Germs F.presheaf) = ⟨y.1.1, _⟩
-        rw [hs y.1 y.2]
+        U.isOpen.preimage continuous_subtypeVal⟩
+      exact ⟨V, hxU, homOfLE le_top, U, fun y => y.property, s, fun y => by
+        change (⟨y.val.val, h y.val⟩ : GermPullback.Germs F.presheaf) = ⟨y.val.val, _⟩
+        rw [hs y.val y.property]
         rfl⟩⟩
   obtain ⟨U, hKU, s, hs⟩ := exists_isOpen_restrictToSubset_eq F hK hSep σ
   refine ⟨U, hKU, s, fun y => ?_⟩
-  have e := congrArg (fun τ : sectionsOn F.presheaf K => τ.1 ⟨y, trivial⟩) hs
+  have e := congrArg (fun τ : sectionsOn F.presheaf K => τ.val ⟨y, trivial⟩) hs
   exact eq_of_heq ((Sigma.mk.inj_iff.1 e).2)
 
 /-! ### Descent along a proper hypercovering -/
@@ -724,9 +724,9 @@ private theorem surjective_stalkComparison_π_zero (u : Y.obj (op ⦋0⦌)) :
   intro ξ
   obtain ⟨O, hKO, s₁, hs₁⟩ := exists_germ_eq_of_isCompact (S.component (op ⦋0⦌))
     (H.isCompact_fiber₀ x) (fun p _ q _ hpq => t2_separation hpq)
-    (fun p => transfer H hS u ξ p.1 p.2) (fun p => by
-      obtain ⟨U, hU, ρ, hρ⟩ := transfer_locally H hS u ξ p.1 p.2
-      exact ⟨U, hU, ρ, fun q hq => hρ q.1 q.2 hq⟩)
+    (fun p => transfer H hS u ξ p.val p.property) (fun p => by
+      obtain ⟨U, hU, ρ, hρ⟩ := transfer_locally H hS u ξ p.val p.property
+      exact ⟨U, hU, ρ, fun q hq => hρ q.val q.property hq⟩)
   obtain ⟨N₁, hN₁, hxN₁, hN₁sub⟩ :=
     Stacks.Topology.SectionsOnQuasiCompactSubset.exists_isOpen_preimage_subset_of_isClosedMap
       H.isClosedMap₀ O.isOpen hKO

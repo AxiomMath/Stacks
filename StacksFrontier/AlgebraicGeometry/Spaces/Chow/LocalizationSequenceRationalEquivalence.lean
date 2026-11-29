@@ -562,9 +562,9 @@ theorem exists_isPrincipalDivisorCycle_closureImage (k : ℤ)
     ∃ c' : CycleGroup D ((closureSubspace D sX hX j W).subspace.ι ≫ sX) k,
       IsPrincipalDivisorCycle D ((closureSubspace D sX hX j W).subspace.ι ≫ sX) k c' ∧
         ∀ V : IntegralClosedSubspace D.site D.base D.base_mem W.subspace.toFunctor,
-          c'.1 (IntegralClosedSubspace.closureImage D.site D.base D.base_mem
+          c'.val (IntegralClosedSubspace.closureImage D.site D.base D.base_mem
             (closureSubspace D sX hX j W).isClosedSubspace.1
-            (closureSubspace D sX hX j W).isIntegralSpace.2.1 m V) = c.1 V := by
+            (closureSubspace D sX hX j W).isIntegralSpace.2.1 m V) = c.val V := by
   classical
   have hW'good : D.IsGood ((closureSubspace D sX hX j W).subspace.ι ≫ sX) :=
     isGood_integralClosedSubspace D sX hX (closureSubspace D sX hX j W)
@@ -637,7 +637,7 @@ theorem exists_isPrincipalDivisorCycle_closureImage (k : ℤ)
           hW'good (closureSubspace D sX hX j W).isIntegralSpace.2.1 embX fX hfunits
           (IntegralClosedSubspace.closureImage D.site D.base D.base_mem
             (closureSubspace D sX hX j W).isClosedSubspace.1
-            (closureSubspace D sX hX j W).isIntegralSpace.2.1 m V) = c.1 V := by
+            (closureSubspace D sX hX j W).isIntegralSpace.2.1 m V) = c.val V := by
     intro V
     rw [principalDivisorCycleCoefficients_closureImage_of_ord_eq D
       ((closureSubspace D sX hX j W).subspace.ι ≫ sX) hW'good (W.subspace.ι ≫ sU) hWg
@@ -665,7 +665,7 @@ theorem exists_isPrincipalDivisorCycle_closureImage (k : ℤ)
           (hfunits (Z.closureImage D.site D.base D.base_mem
             (closureSubspace D sX hX j W).isClosedSubspace.1 W.isClosedSubspace.1
             (closureSubspace D sX hX j W).isIntegralSpace.2.1 hmopen)) =
-        c.1 (Z.toIntegralClosedSubspace D.site D.base D.base_mem) := by
+        c.val (Z.toIntegralClosedSubspace D.site D.base D.base_mem) := by
     intro Z
     rw [← principalDivisorCoefficients_apply,
       ← principalDivisorCycleCoefficients_toIntegralClosedSubspace D
@@ -679,9 +679,9 @@ theorem exists_isPrincipalDivisorCycle_closureImage (k : ℤ)
     exact hcoeff _
   have hsrcfin : LocallyFinite
       fun Z : PrimeDivisor D.site D.base D.base_mem W.subspace.toFunctor =>
-        if c.1 (Z.toIntegralClosedSubspace D.site D.base D.base_mem) = 0 then ∅
+        if c.val (Z.toIntegralClosedSubspace D.site D.base D.base_mem) = 0 then ∅
         else Z.support D.site D.base D.base_mem W.subspace.toFunctor :=
-    c.2.1.comp_injective
+    c.property.1.comp_injective
       (PrimeDivisor.injective_toIntegralClosedSubspace D.site D.base D.base_mem)
   have hAne : Nonempty (points D.site D.base D.base_mem W.subspace.toFunctor) := by
     have := W.isIntegralSpace.2.2

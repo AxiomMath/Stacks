@@ -80,9 +80,9 @@ private lemma isGRing_stalk_of_affine {X : Scheme.{u}} (U : X.affineOpens)
     (hU : IsGRing Γ(X, U)) {x : X} (hxU : x ∈ U.val) :
     IsGRing (X.presheaf.stalk x) := by
   let := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
-  have := U.2.isLocalization_stalk ⟨x, hxU⟩
+  have := U.property.isLocalization_stalk ⟨x, hxU⟩
   have : Algebra.EssFiniteType Γ(X, U) (X.presheaf.stalk x) :=
-    Algebra.EssFiniteType.of_isLocalization _ (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
+    Algebra.EssFiniteType.of_isLocalization _ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
   exact isGRing_of_essFiniteType hU
 
 /-- If every local ring of a locally Noetherian scheme is a G-ring, then so is the ring of
@@ -92,13 +92,13 @@ private lemma isGRing_affine_of_stalk (X : Scheme.{u}) [IsLocallyNoetherian X]
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian U
   refine ⟨inferInstance, fun p _ ↦ ?_⟩
   let z : PrimeSpectrum Γ(X, U) := ⟨p, inferInstance⟩
-  let x : X := U.2.fromSpec z
+  let x : X := U.property.fromSpec z
   have hx : x ∈ U.val := by
-    change z ∈ U.2.fromSpec ⁻¹ᵁ (U : X.Opens)
-    rw [U.2.fromSpec_preimage_self]
+    change z ∈ U.property.fromSpec ⁻¹ᵁ (U : X.Opens)
+    rw [U.property.fromSpec_preimage_self]
     trivial
   let := X.presheaf.algebra_section_stalk ⟨x, hx⟩
-  have : IsLocalization.AtPrime (X.presheaf.stalk x) p := U.2.isLocalization_stalk' z hx
+  have : IsLocalization.AtPrime (X.presheaf.stalk x) p := U.property.isLocalization_stalk' z hx
   have hG : IsGRing (Localization.AtPrime p) := isGRing_of_ringEquiv'
     ((IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p)
       (X.presheaf.stalk x)).toRingEquiv).symm (hX x)
@@ -111,18 +111,18 @@ private lemma isGRing_stalk_of_specializes (X : Scheme.{u}) [IsLocallyNoetherian
     (hxy : x ⤳ y) (hy : IsGRing (X.presheaf.stalk y)) : IsGRing (X.presheaf.stalk x) := by
   obtain ⟨V, hyV⟩ : ∃ V : X.affineOpens, y ∈ V.val := by
     rw [← Opens.mem_iSup, iSup_affineOpens_eq_top]; trivial
-  have hxV : x ∈ V.val := hxy.mem_open V.1.2 hyV
-  let px := (V.2.primeIdealOf ⟨x, hxV⟩).asIdeal
-  let py := (V.2.primeIdealOf ⟨y, hyV⟩).asIdeal
+  have hxV : x ∈ V.val := hxy.mem_open V.val.is_open' hyV
+  let px := (V.property.primeIdealOf ⟨x, hxV⟩).asIdeal
+  let py := (V.property.primeIdealOf ⟨y, hyV⟩).asIdeal
   have hpxy : px ≤ py := by
-    change V.2.primeIdealOf ⟨x, hxV⟩ ≤ V.2.primeIdealOf ⟨y, hyV⟩
+    change V.property.primeIdealOf ⟨x, hxV⟩ ≤ V.property.primeIdealOf ⟨y, hyV⟩
     rw [PrimeSpectrum.le_iff_specializes]
-    change V.2.isoSpec.hom ⟨x, hxV⟩ ⤳ V.2.isoSpec.hom ⟨y, hyV⟩
-    exact V.2.isoSpec.hom.base.hom.map_specializes
+    change V.property.isoSpec.hom ⟨x, hxV⟩ ⤳ V.property.isoSpec.hom ⟨y, hyV⟩
+    exact V.property.isoSpec.hom.base.hom.map_specializes
       (Topology.IsInducing.subtypeVal.specializes_iff.mp hxy)
   let S := Localization.AtPrime py
   let := X.presheaf.algebra_section_stalk ⟨y, hyV⟩
-  have := V.2.isLocalization_stalk ⟨y, hyV⟩
+  have := V.property.isLocalization_stalk ⟨y, hyV⟩
   have hS : IsGRing S := isGRing_of_ringEquiv'
     ((IsLocalization.algEquiv py.primeCompl S (X.presheaf.stalk y)).toRingEquiv).symm hy
   have hdisj : Disjoint (py.primeCompl : Set Γ(X, V)) px :=
@@ -142,7 +142,7 @@ private lemma isGRing_stalk_of_specializes (X : Scheme.{u}) [IsLocallyNoetherian
     rw [Ideal.mem_primeCompl_iff, Ideal.mem_primeCompl_iff, hP]
   have hloc' : IsLocalization px.primeCompl T := hM ▸ hloc
   let := X.presheaf.algebra_section_stalk ⟨x, hxV⟩
-  have := V.2.isLocalization_stalk ⟨x, hxV⟩
+  have := V.property.isLocalization_stalk ⟨x, hxV⟩
   exact isGRing_of_ringEquiv'
     (IsLocalization.algEquiv px.primeCompl T (X.presheaf.stalk x)).toRingEquiv hT
 
@@ -194,7 +194,7 @@ section Cover
 /-- The local ring of an open subscheme at a point is the local ring of the ambient scheme at
 that point, so the one is a G-ring exactly when the other is. -/
 private lemma isGRing_restrict_stalk_iff {X : Scheme.{u}} (U : X.Opens) (x : U) :
-    IsGRing (U.toScheme.presheaf.stalk x) ↔ IsGRing (X.presheaf.stalk x.1) :=
+    IsGRing (U.toScheme.presheaf.stalk x) ↔ IsGRing (X.presheaf.stalk x.val) :=
   ⟨isGRing_of_ringEquiv' (U.stalkIso x).commRingCatIsoToRingEquiv,
     isGRing_of_ringEquiv' (U.stalkIso x).commRingCatIsoToRingEquiv.symm⟩
 
@@ -202,7 +202,7 @@ private lemma isGRing_restrict_stalk_iff {X : Scheme.{u}} (U : X.Opens) (x : U) 
 private lemma isGScheme_restrict_of_stalk {X : Scheme.{u}} [IsLocallyNoetherian X]
     (hstalk : ∀ x : X, IsGRing (X.presheaf.stalk x)) (U : X.Opens) : IsGScheme U.toScheme :=
   (isGScheme_iff_stalk U.toScheme).mpr
-    ⟨inferInstance, fun x ↦ (isGRing_restrict_stalk_iff U x).mpr (hstalk x.1)⟩
+    ⟨inferInstance, fun x ↦ (isGRing_restrict_stalk_iff U x).mpr (hstalk x.val)⟩
 
 /-- The G-ring property of every affine coordinate ring is the pivot condition. -/
 private lemma forall_affineOpen_isGRing_iff (X : Scheme.{u}) :

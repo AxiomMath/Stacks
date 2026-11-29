@@ -125,15 +125,15 @@ private theorem isEtale_fromPreimage_of_cover {X X' A : (BigFppfOver B S hS)ᵒ�
   let κ₁ : (W.preimage f).toFunctor ⟶ (W.preimage fA).toFunctor :=
     Subfunctor.lift ((W.preimage f).ι ≫ ι₁) (by
       rintro V _ ⟨x, rfl⟩
-      change fA.app V (ι₁.app V x.1) ∈ W.obj V
+      change fA.app V (ι₁.app V x.val) ∈ W.obj V
       rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, h₁]
-      exact x.2)
+      exact x.property)
   let κ₂ : W.toFunctor ⟶ (W.preimage fA).toFunctor :=
     Subfunctor.lift ι₂ (by
       rintro V _ ⟨w, rfl⟩
       change fA.app V (ι₂.app V w) ∈ W.obj V
       rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, h₂]
-      exact w.2)
+      exact w.property)
   have hκ₁ : κ₁ ≫ W.fromPreimage fA = W.fromPreimage f := by
     rw [← cancel_mono W.ι, Category.assoc, Subfunctor.fromPreimage_ι,
       Subfunctor.fromPreimage_ι]
@@ -149,12 +149,12 @@ private theorem isEtale_fromPreimage_of_cover {X X' A : (BigFppfOver B S hS)ᵒ�
   · exact Space.isOpenImmersion_of_comp_mono B S hS κ₂ (W.preimage fA).ι hι₂
   · refine eq_top_iff.2 fun V a _ => ?_
     refine (BigFppfOver.topology B S hS).superset_covering ?_
-      (sieveOfSection_mem_of_sheafify_eq_top B S hS hcov a.1)
+      (sieveOfSection_mem_of_sheafify_eq_top B S hS hcov a.val)
     rintro V' q (⟨x, hx⟩ | ⟨w, hw⟩)
     · have hxW : x ∈ (W.preimage f).obj (op V') := by
         change f.app (op V') x ∈ W.obj (op V')
         rw [← h₁, NatTrans.comp_app, ConcreteCategory.comp_apply, hx]
-        exact ((W.preimage fA).toFunctor.map q.op a).2
+        exact ((W.preimage fA).toFunctor.map q.op a).property
       exact Or.inl ⟨⟨x, hxW⟩, Subtype.ext hx⟩
     · exact Or.inr ⟨w, Subtype.ext hw⟩
 
@@ -232,19 +232,20 @@ theorem gluedRelation_source_eq_target_of_hasImageIn
     (hA : Presheaf.IsSheaf (BigFppfOver.topology B S hS) A) {V : BigFppfOver B S hS}
     (r : (Space.gluedDiagonalRelation fA (Space.openSubspaceOfPoints B S hS X Tᶜ)).toFunctor.obj
       (op V))
-    (h : Space.HasImageIn B S hS X T V (fA.app _ ((pullback.fst fA fA).app _ r.1))) :
-    (pullback.snd fA fA).app _ r.1 = (pullback.fst fA fA).app _ r.1 := by
-  refine (((isSheaf_iff_isSheaf_of_type _ _).1 hA) _ r.2).isSeparatedFor.ext fun V' q hq => ?_
+    (h : Space.HasImageIn B S hS X T V (fA.app _ ((pullback.fst fA fA).app _ r.val))) :
+    (pullback.snd fA fA).app _ r.val = (pullback.fst fA fA).app _ r.val := by
+  refine (((isSheaf_iff_isSheaf_of_type _ _).1 hA) _
+      r.property).isSeparatedFor.ext fun V' q hq => ?_
   rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
   rcases hq with h' | h'
   · exact h'.symm
   · refine eq_of_isEmpty B S hS hA ?_ _ _
     refine isEmpty_of_hasImageIn_of_mem_openSubspaceOfPoints_compl B S hS T ?_ h'
     have hres := (Space.completionSubfunctor B S hS X T).map q.op
-      (show ULift.up (fA.app _ ((pullback.fst fA fA).app _ r.1)) ∈
+      (show ULift.up (fA.app _ ((pullback.fst fA fA).app _ r.val)) ∈
         (Space.completionSubfunctor B S hS X T).obj (op V) from h)
     change Space.HasImageIn B S hS X T V'
-      (X.map q.op (fA.app _ ((pullback.fst fA fA).app _ r.1))) at hres
+      (X.map q.op (fA.app _ ((pullback.fst fA fA).app _ r.val))) at hres
     rwa [← NatTrans.naturality_apply, ← NatTrans.naturality_apply] at hres
 
 variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -308,7 +309,7 @@ theorem isIso_pullback_snd_quotientSheafToBase_gluedRelation
       rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, hιW]
     refine toQuotientSheaf_gluedRelation_app_eq B S hS fA _ _ (hfw.trans hfa.symm) ?_
     rw [hfw]
-    exact (W.toFunctor.map g.op w).2
+    exact (W.toFunctor.map g.op w).property
   refine ⟨⟨pullback.lift σ (𝟙 _) (by rw [hσ, Category.id_comp]), ?_, pullback.lift_snd _ _ _⟩⟩
   apply pullback.hom_ext
   · rw [Category.assoc, pullback.lift_fst, key, Category.id_comp]
@@ -345,7 +346,7 @@ private theorem isLocallyBijective_completionMap_comp {X Y Z : (BigFppfOver B S 
       Subtype.ext (congrArg Subtype.val hxy)
   have : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) e :=
     Presheaf.isLocallySurjective_of_surjective _ _ fun V y =>
-      ⟨⟨y.1, by rw [congrArg (Space.completionSubfunctor B S hS X) hset]; exact y.2⟩, rfl⟩
+      ⟨⟨y.val, by rw [congrArg (Space.completionSubfunctor B S hS X) hset]; exact y.property⟩, rfl⟩
   rw [hfac]
   exact ⟨inferInstance, inferInstance⟩
 
@@ -367,7 +368,7 @@ theorem isLocallyBijective_completionMap_of_cover {X X' A : (BigFppfOver B S hS)
   refine ⟨Presheaf.isLocallyInjective_of_injective _ _ fun V x₁ x₂ hx => ?_, ⟨fun {V} y => ?_⟩⟩
   · have hinj : Function.Injective (ι₁.app V) :=
       (mono_iff_injective _).1 ((NatTrans.mono_iff_mono_app ι₁).1 inferInstance V)
-    exact Subtype.ext (ULift.ext (hinj (congrArg (fun z => z.1.down) hx)))
+    exact Subtype.ext (ULift.ext (hinj (congrArg (fun z => z.val.down) hx)))
   · obtain ⟨⟨a⟩, ha⟩ := y
     refine (BigFppfOver.topology B S hS).transitive
       (sieveOfSection_mem_of_sheafify_eq_top B S hS hcov a) _ fun V' q hq => ?_
@@ -392,7 +393,7 @@ theorem isLocallyBijective_completionMap_of_cover {X X' A : (BigFppfOver B S hS)
       have hTc : fA.app _ (A.map q.op a) ∈
           (Space.openSubspaceOfPoints B S hS X Tᶜ).obj (op V') := by
         rw [← hw, ← ConcreteCategory.comp_apply, ← NatTrans.comp_app, hιW]
-        exact w.2
+        exact w.property
       exact (BigFppfOver.topology B S hS).superset_covering bot_le
         (BigFppfOver.bot_mem_topology V'
           (isEmpty_of_hasImageIn_of_mem_openSubspaceOfPoints_compl B S hS T hT hTc))

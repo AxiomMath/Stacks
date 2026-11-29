@@ -220,8 +220,6 @@ private theorem isIso_of_isReduced_of_isBirational_of_isNormal
 
 /-! ### Transporting birationality to the underlying morphism of schemes -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_IntegralBirationalOverNormal
@@ -235,9 +233,6 @@ instance (priority := high) hasPullback_presheaf_IntegralBirationalOverNormal
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search while `simpa` unfolds `genericLocalRingMap` to match the stalk map
--- (`HasLimitsOfShape` of presheaves on the big fppf site) times out at the default
 /-- Birationality of a morphism of algebraic spaces with representable target and with source
 identified with a representable presheaf descends to the underlying morphism of schemes.
 

@@ -74,7 +74,7 @@ end Restriction
 
 section Projection
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
@@ -85,7 +85,7 @@ image of `π₁(X_k̄, η̄)` followed by `AlgebraicGeometry.geometricQuotientGa
 def geometricGaloisProjectionOfAlgClosure :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f kbar
-    EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+    EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) →ₜ* (kbar ≃ₐ[k] kbar) :=
   letI := connectedSpace_of_isCurve B X f
   letI := connectedSpace_fieldBaseChange f kbar
@@ -106,7 +106,7 @@ omit [Smooth f] in
 /-- The image of `γ` in `Aut(k̄/k)` is its class in `π₁(X, η̄) ⧸ π₁(X_k̄, η̄) ≃* Aut(k̄/k)`. -/
 theorem geometricGaloisProjectionOfAlgClosure_apply
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f kbar

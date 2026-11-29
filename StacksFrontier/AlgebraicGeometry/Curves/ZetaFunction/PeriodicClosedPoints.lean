@@ -135,7 +135,7 @@ section Values
 there. -/
 def VanishesAt {C : Scheme.{u}} [IsIntegral C] [IsLocallyNoetherian C] (y : ClosedPoint C)
     (h : C.functionField) : Prop :=
-  h = 0 ∨ 1 ≤ C.ord h y.1
+  h = 0 ∨ 1 ≤ C.ord h y.val
 
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] {C : Scheme.{u}} (g : C ⟶ Spec (.of Ω))
   [IsProper g] [Smooth g] [IsCurve Ω g] [IsLocallyNoetherian C]
@@ -152,12 +152,12 @@ theorem vanishesAt_add {y : ClosedPoint C} {h h' : C.functionField} (hh : Vanish
   rcases hh' with rfl | hh'
   · rw [add_zero]; exact Or.inr hh
   have := dvr_closedPoint g y
-  have := Scheme.ord_add (x := y.1) h0
+  have := Scheme.ord_add (x := y.val) h0
   exact Or.inr (by omega)
 
 omit [IsAlgClosed Ω] [IsProper g] [Smooth g] in
 /-- The product of a function regular at `y` with a function vanishing at `y` vanishes at `y`. -/
-theorem vanishesAt_mul {y : ClosedPoint C} {f h : C.functionField} (hf : 0 ≤ C.ord f y.1)
+theorem vanishesAt_mul {y : ClosedPoint C} {f h : C.functionField} (hf : 0 ≤ C.ord f y.val)
     (hh : VanishesAt y h) : VanishesAt y (f * h) := by
   by_cases f0 : f = 0
   · left; rw [f0, zero_mul]
@@ -168,17 +168,17 @@ theorem vanishesAt_mul {y : ClosedPoint C} {f h : C.functionField} (hf : 0 ≤ C
   rw [Scheme.ord_mul f0 h0]
   omega
 
-omit [IsAlgClosed Ω] [IsProper g] in
+omit [IsAlgClosed Ω] [IsProper g] [Smooth g] in
 /-- A constant function has nonnegative order at every closed point. -/
 theorem ord_algebraMap_nonneg (c : Ω) (y : ClosedPoint C) :
     letI := ffAlg g
-    0 ≤ C.ord (algebraMap Ω C.functionField c) y.1 := by
+    0 ≤ C.ord (algebraMap Ω C.functionField c) y.val := by
   let := ffAlg g
   by_cases hc : c = 0
   · simp [hc]
   · rw [ord_algebraMap_const g hc y]
 
-omit [IsAlgClosed Ω] [IsProper g] in
+omit [IsAlgClosed Ω] [IsProper g] [Smooth g] in
 /-- The negative of a function vanishing at `y` vanishes at `y`. -/
 theorem vanishesAt_neg {y : ClosedPoint C} {h : C.functionField} (hh : VanishesAt y h) :
     VanishesAt y (-h) := by
@@ -192,14 +192,14 @@ omit [IsAlgClosed Ω] [IsProper g] in
 /-- If `f - c` vanishes at `y` for a constant `c`, then `f` is regular at `y`. -/
 theorem ord_nonneg_of_vanishesAt_sub {y : ClosedPoint C} {f : C.functionField} {c : Ω} :
     letI := ffAlg g
-    VanishesAt y (f - algebraMap Ω C.functionField c) → 0 ≤ C.ord f y.1 := by
+    VanishesAt y (f - algebraMap Ω C.functionField c) → 0 ≤ C.ord f y.val := by
   let := ffAlg g
   intro h
   by_cases f0 : f = 0
   · simp [f0]
   have hf : f = (f - algebraMap Ω C.functionField c) + algebraMap Ω C.functionField c := by ring
   have := dvr_closedPoint g y
-  have h1 := Scheme.ord_add (x := y.1) (f := f - algebraMap Ω C.functionField c)
+  have h1 := Scheme.ord_add (x := y.val) (f := f - algebraMap Ω C.functionField c)
     (g := algebraMap Ω C.functionField c) (by rw [← hf]; exact f0)
   rw [← hf] at h1
   have h2 := ord_algebraMap_nonneg g c y
@@ -266,14 +266,11 @@ theorem inv_mem_valueSubring {y : ClosedPoint C} {F : Subfield Ω} {t : C.functi
     rw [RingHom.map_zero, sub_zero] at hte
     exact hnv hte
   have ht0 : t ≠ 0 := fun h => hnv (Or.inl h)
-  have hord : C.ord t y.1 = 0 := by
+  have hord : C.ord t y.val = 0 := by
     have h1 := ord_nonneg_of_vanishesAt_sub g hte
-    have h2 : ¬ 1 ≤ C.ord t y.1 := fun h => hnv (Or.inr h)
+    have h2 : ¬ 1 ≤ C.ord t y.val := fun h => hnv (Or.inr h)
     omega
-  have hinv : C.ord t⁻¹ y.1 = 0 := by
-    have := Scheme.ord_mul (x := y.1) ht0 (inv_ne_zero ht0)
-    rw [mul_inv_cancel₀ ht0, Stacks.BombieriStepanov.scheme_ord_one, hord] at this
-    omega
+  have hinv : C.ord t⁻¹ y.val = 0 := by rw [Scheme.ord_inv, hord, neg_zero]
   refine ⟨e⁻¹, F.inv_mem he, ?_⟩
   have he' : algebraMap Ω C.functionField e ≠ 0 :=
     (map_ne_zero_iff _ (algebraMap Ω C.functionField).injective).2 he0
@@ -362,17 +359,17 @@ theorem finite_setOf_vanishesAt {t : C.functionField} (ht : t ≠ 0) :
   (finite_setOf_ord_ne_zero g ht).subset fun y hy => by
     rcases hy with h | h
     · exact absurd h ht
-    · change C.ord t y.1 ≠ 0; omega
+    · change C.ord t y.val ≠ 0; omega
 
 omit [IsAlgClosed Ω] in
 include g in
 /-- A function has a pole at only finitely many closed points. -/
 theorem finite_setOf_ord_neg (a : C.functionField) :
-    {y : ClosedPoint C | C.ord a y.1 < 0}.Finite := by
+    {y : ClosedPoint C | C.ord a y.val < 0}.Finite := by
   by_cases ha : a = 0
   · subst ha; simp
   exact (finite_setOf_ord_ne_zero g ha).subset fun y hy => by
-    change C.ord a y.1 ≠ 0; exact (Set.mem_ofPred.1 hy).ne
+    change C.ord a y.val ≠ 0; exact (Set.mem_ofPred.1 hy).ne
 
 variable (p : ℕ) [hp : Fact p.Prime] [CharP Ω p] (n : ℕ) (Ψ : C ≅ C)
   (hΨ : Ψ.hom ≫ g = g ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p n)))
@@ -388,7 +385,8 @@ theorem exists_iterate_closedPointPerm_eq
   let σ := closedPointPerm Ψ
   have := essFiniteType_ffAlg g
   obtain ⟨σ₀, hσ₀⟩ := (Algebra.essFiniteType_iff Ω C.functionField).1 inferInstance
-  obtain ⟨w, hw0, hw1⟩ := IsCurve.exists_ord_eq_one Ω g x.2 (ne_genericPoint_of_isClosed g x.2)
+  obtain ⟨w, hw0, hw1⟩ := IsCurve.exists_ord_eq_one Ω g x.property (ne_genericPoint_of_isClosed g
+      x.property)
   let G : Finset C.functionField := insert w σ₀
   let T : Set C.functionField := ↑G
   let R := Algebra.adjoin Ω T
@@ -412,7 +410,7 @@ theorem exists_iterate_closedPointPerm_eq
   -- the finite set of coefficients
   let coef : Finset Ω := G.biUnion fun a => (Pt a).coeffs ∪ (Pb a).coeffs
   -- the bad points: poles of the generators and zeros of the denominators
-  let Z : Set (ClosedPoint C) := (⋃ a ∈ G, {y | C.ord a y.1 < 0}) ∪
+  let Z : Set (ClosedPoint C) := (⋃ a ∈ G, {y | C.ord a y.val < 0}) ∪
     ⋃ a ∈ G, {y | VanishesAt y (t a)}
   have hZ : Z.Finite :=
     ((G.finite_toSet.biUnion fun a _ => finite_setOf_ord_neg g a).union
@@ -424,7 +422,7 @@ theorem exists_iterate_closedPointPerm_eq
     intro M hcoef y hyZ hy a ha
     refine mem_valueSubring_of_tau_mem g p n Ψ hΨ (fun d hd => (pow_mem_frobFixed_iff p n).1 hd) ?_
     let S := valueSubring g y (frobFixed p M)
-    have hgen : ∀ i : T, (i : C.functionField) ∈ S := fun i => hy i i.2
+    have hgen : ∀ i : T, (i : C.functionField) ∈ S := fun i => hy i i.property
     have hcoefS : ∀ P : MvPolynomial T Ω, (∀ c ∈ P.coeffs, c ∈ frobFixed p M) →
         MvPolynomial.aeval (Subtype.val : T → C.functionField) P ∈ S := fun P hP =>
       aeval_mem_subring S _ hgen P fun m => by
@@ -476,10 +474,10 @@ theorem exists_iterate_closedPointPerm_eq
     omega
   -- values of the generators at `y₀` and the coefficients lie in one finite field
   have hval : ∀ a ∈ G, ∃ c : Ω, VanishesAt y₀ (a - algebraMap Ω C.functionField c) := fun a ha => by
-    have hreg : 0 ≤ C.ord a y₀.1 := by
+    have hreg : 0 ≤ C.ord a y₀.val := by
       by_contra h
       exact hout 0 (Or.inl (Set.mem_biUnion (x := a) ha (not_le.1 h)))
-    obtain ⟨c, hc | hc⟩ := exists_one_le_ord_sub g y₀.2 hreg
+    obtain ⟨c, hc | hc⟩ := exists_one_le_ord_sub g y₀.property hreg
     · exact ⟨c, Or.inl (sub_eq_zero.2 hc)⟩
     · exact ⟨c, Or.inr hc⟩
   choose! val hvalv using hval

@@ -130,23 +130,24 @@ def oneZero : 𝒜 (0 * d) :=
 /-- The value of `ψ` at the unit, times a degree-one value, is that value scaled by the function
 attached to the image of the unit. -/
 private theorem pow_one_eq_smul (f : 𝒜 d) :
-    ψ.pow f.2 1 =
+    ψ.pow f.property 1 =
       Stacks.SectionRingGeometric.unitScalar Y (secOf L (ψ.toFun 0 (oneZero 𝒜 d))) •
-        ψ.pow f.2 1 := by
-  have h : ψ.pow f.2 1 = mulSections L (ψ.toFun 0 (oneZero 𝒜 d)) (ψ.pow f.2 1) :=
+        ψ.pow f.property 1 := by
+  have h : ψ.pow f.property 1 = mulSections L (ψ.toFun 0 (oneZero 𝒜 d)) (ψ.pow f.property 1) :=
     ψ.map_mul 0 1 (oneZero 𝒜 d) _ _ (one_mul _).symm
   refine h.trans ?_
   conv_lhs => rw [← globalSection_secOf L (ψ.toFun 0 (oneZero 𝒜 d)),
-    ← globalSection_secOf L (ψ.pow f.2 1)]
+    ← globalSection_secOf L (ψ.pow f.property 1)]
   rw [mulSections_globalSection, Stacks.AlgebraicGeometry.GradedSectionRingMap.mul_degreeZero_one]
-  exact (Stacks.SectionRingGeometric.globalSection_unitComp Y _ (secOf L (ψ.pow f.2 1))).trans
+  exact (Stacks.SectionRingGeometric.globalSection_unitComp Y _
+      (secOf L (ψ.pow f.property 1))).trans
     (congrArg (Stacks.SectionRingGeometric.unitScalar Y (secOf L (ψ.toFun 0 (oneZero 𝒜 d))) • ·)
-      (globalSection_secOf L (ψ.pow f.2 1)))
+      (globalSection_secOf L (ψ.pow f.property 1)))
 
 /-- **A degreewise multiplicative family of sections whose degree-one values generate `L` sends
 `1` to the unit of `Γ_*(Y, L)`.** -/
 theorem secOf_toFun_zero_one
-    (hgen : (⨆ f : 𝒜 d, nonvanishingOpen Y (natTensorPow L 1) (ψ.pow f.2 1)) = ⊤) :
+    (hgen : (⨆ f : 𝒜 d, nonvanishingOpen Y (natTensorPow L 1) (ψ.pow f.property 1)) = ⊤) :
     secOf L (ψ.toFun 0 (oneZero 𝒜 d)) = 𝟙 (𝟙_ Y.Modules) := by
   set r := Stacks.SectionRingGeometric.unitScalar Y (secOf L (ψ.toFun 0 (oneZero 𝒜 d)))
     with hr
@@ -158,12 +159,12 @@ theorem secOf_toFun_zero_one
     exact Scheme.Modules.map_smul _ _ _ _
   have hloc : ∀ f : 𝒜 d,
       Y.presheaf.map (homOfLE (le_top :
-          nonvanishingOpen Y (natTensorPow L 1) (ψ.pow f.2 1) ≤ ⊤)).op r = 1 := fun f =>
-    (ψ.ratio_eq_of_resTop_eq f.2 le_rfl (key _ _ (pow_one_eq_smul ψ f))).symm.trans
-      (ψ.ratio_pow f.2 le_rfl 1)
+          nonvanishingOpen Y (natTensorPow L 1) (ψ.pow f.property 1) ≤ ⊤)).op r = 1 := fun f =>
+    (ψ.ratio_eq_of_resTop_eq f.property le_rfl (key _ _ (pow_one_eq_smul ψ f))).symm.trans
+      (ψ.ratio_pow f.property le_rfl 1)
   have hr1 : r = 1 := by
     refine TopCat.Sheaf.eq_of_locally_eq' Y.sheaf
-      (fun f : 𝒜 d => nonvanishingOpen Y (natTensorPow L 1) (ψ.pow f.2 1)) ⊤
+      (fun f : 𝒜 d => nonvanishingOpen Y (natTensorPow L 1) (ψ.pow f.property 1)) ⊤
       (fun f => homOfLE le_top) hgen.ge _ _ fun f => ?_
     refine (hloc f).trans ?_
     exact (map_one _).symm
@@ -286,7 +287,7 @@ theorem psiTensor_apply_homogeneous (hd : 0 < d) (n : ℕ) (a : veroneseGrading 
   Eq.trans
     (congrArg (sumRingHom (universalVeroneseSections 𝒮 d)
         (secOf_universalVeroneseSections_one 𝒮 d))
-      (DirectSum.decompose_of_mem (veroneseGrading 𝒮 d) a.2))
+      (DirectSum.decompose_of_mem (veroneseGrading 𝒮 d) a.property))
     (sumRingHom_of _ _ n a)
 
 end Stacks.AlgebraicGeometry.ProjDegreeOpenPsiTensor

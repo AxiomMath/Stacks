@@ -56,7 +56,7 @@ theorem PrimeSpectrum.ringKrullDim_le_topologicalKrullDim_basicOpen
   set f : PrimeSpectrum T → (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum R)) :=
     fun p => ⟨PrimeSpectrum.comap (algebraMap R T) p, hrange ▸ Set.mem_range_self p⟩
   have hind : Topology.IsInducing f := by
-    refine Topology.IsInducing.of_comp ?_ continuous_subtype_val ?_
+    refine Topology.IsInducing.of_comp ?_ continuous_subtypeVal ?_
     · exact Continuous.subtype_mk (PrimeSpectrum.continuous_comap _) _
     · exact (PrimeSpectrum.localization_comap_isEmbedding T (Submonoid.powers g)).isInducing
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
@@ -346,7 +346,7 @@ theorem Algebra.Generators.exists_isGlobalCompleteIntersection_away_of_spanFinra
       (q.comap (algebraMap P.Ring S)).primeCompl A).1 (hFmem i)
     obtain ⟨ww, hww⟩ :=
       IsLocalization.map_units (M := (q.comap (algebraMap P.Ring S)).primeCompl) A s
-    exact ⟨y.1, y.2, ww, by rw [← hys, hww]⟩
+    exact ⟨y.val, y.property, ww, by rw [← hys, hww]⟩
   choose xg hxmem ww hxw using hclear
   set J : Ideal P.Ring := Ideal.span (Set.range xg) with hJdef
   have hJI : J ≤ P.ker := Ideal.span_le.2 (by rintro _ ⟨i, rfl⟩; exact hxmem i)

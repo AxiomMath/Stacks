@@ -207,7 +207,7 @@ theorem torIndependent_ι_chowBaseChangeMap (hX : IsPullback φ f f' s) (hP : Is
     rw [hzt, Scheme.Hom.comp_apply]
     change ((pullback.snd f g ⁻¹ᵁ (ψ ⁻¹ᵁ V')).ι).base t ∈ chowBaseChangeMap hX hP ⁻¹ᵁ O'
     rw [hTV]
-    exact t.2
+    exact t.property
   obtain ⟨w, rfl⟩ : z ∈ Set.range (iZ' ⁻¹ᵁ O').ι := by rwa [Scheme.Opens.range_ι]
   obtain ⟨t', rfl⟩ : ∃ t', b.base t' = t :=
     ⟨((pullback f g).isoOfEq hTV).inv.base t, by

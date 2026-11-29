@@ -79,7 +79,7 @@ theorem nonempty_isLimit_iff {F : ℕᵒᵖ ⥤ ModuleCat.{u} R} (c : Cone F) :
       exact map_eq_of_succ x hx hjk
     obtain ⟨p, hp⟩ :=
       ((Types.isLimit_iff_bijective_sectionOfCone _).1 ⟨hc'⟩).2 ⟨_, hsec⟩
-    refine ⟨p, fun n ↦ congrArg (fun s ↦ s.1 (op n)) hp, fun q hq ↦ ?_⟩
+    refine ⟨p, fun n ↦ congrArg (fun s ↦ s.val (op n)) hp, fun q hq ↦ ?_⟩
     refine ((Types.isLimit_iff_bijective_sectionOfCone _).1 ⟨hc'⟩).1 ?_
     rw [hp]
     exact Subtype.ext (funext fun j ↦ hq j.unop)
@@ -87,7 +87,7 @@ theorem nonempty_isLimit_iff {F : ℕᵒᵖ ⥤ ModuleCat.{u} R} (c : Cone F) :
     have hbij : (Types.sectionOfCone ((forget (ModuleCat.{u} R)).mapCone c)).Bijective := by
       refine ⟨fun p q hpq ↦ ?_, fun s ↦ ?_⟩
       · exact eq_of_forall_π_eq c h fun n ↦ congrFun (congrArg Subtype.val hpq) (op n)
-      · obtain ⟨p, hp, -⟩ := h (fun n ↦ s.1 (op n)) (fun n ↦ s.2 _)
+      · obtain ⟨p, hp, -⟩ := h (fun n ↦ s.val (op n)) (fun n ↦ s.property _)
         exact ⟨p, Subtype.ext (funext fun j ↦ hp j.unop)⟩
     obtain ⟨hc⟩ := (Types.isLimit_iff_bijective_sectionOfCone _).2 hbij
     exact ⟨isLimitOfReflects (forget (ModuleCat.{u} R)) hc⟩

@@ -131,6 +131,13 @@ conclusion predicate applies to both functors with no further universe lift.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -314,12 +321,13 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The derived category of `𝒪`-modules on an algebraic space, as a family indexed by the
 algebraic spaces over `S`. -/
 abbrev derivedModules (X : AlgebraicSpaces B S hS) :=
-  DerivedCategory (Modules.{u, u} B S hS X.1 X.2)
+  DerivedCategory (Modules.{u, u} B S hS X.obj X.property)
 
 /-- The structure sheaf of an algebraic space as an object of `D(𝒪_X)`, placed in degree
 zero. -/
 abbrev structureObject (X : AlgebraicSpaces B S hS) : derivedModules B S hS X :=
-  (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.1 X.2) 0).obj (SheafOfModules.unit _)
+  (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property)
+      0).obj (SheafOfModules.unit _)
 
 /-- **The derived pullback `Lf^*` along a morphism of algebraic spaces**, with the existence
 premise of `AlgebraicGeometry.Space.BottomRankStratum.HasDerivedModulePullbacks` discharged from
@@ -525,12 +533,12 @@ Stacks 08G8 or by `AlgebraicGeometry.RingedSite.isPerfect_of_locally`, both of w
 to `AlgebraicGeometry.RingedSite.{0, 0, 0}` while the small étale ringed site of an algebraic
 space is `AlgebraicGeometry.RingedSite.{u + 1, u, u}`. -/
 abbrev IsPerfectPseudoCoherentObject (K : derivedModules B S hS X) : Prop :=
-  (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect K
+  (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect K
 
 /-- **The hypothesis of Stacks 08JX on `K`**: `K` is a pseudo-coherent object of `D(𝒪_B)` in the
 sense of Stacks 08FT. -/
 abbrev IsPseudoCoherentObject (K : derivedModules B S hS X) : Prop :=
-  (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent K
+  (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent K
 
 end AlgebraicGeometry.Space
 

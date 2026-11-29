@@ -82,7 +82,7 @@ vanish. -/
 public lemma canonicalMapToSections_zero_eval {X : Scheme.{u}}
     (I : X.IdealSheafData) (F : X.Modules) (n : ℕ)
     (φ : (idealPowerSystem I (unitModule X)).obj (op n) ⟶ F)
-    (hzero : (canonicalMapToSections I F).1
+    (hzero : (canonicalMapToSections I F).val
       (colimit.ι (idealPowerHom I (unitModule X) F) n φ) = 0)
     (V : X.Opens) (hV : V ≤ idealComplement I) :
     (φ.val.app (op V)).hom (complementUnitLift I n V hV) = 0 := by
@@ -360,7 +360,7 @@ public lemma exists_pow_smul_eq_zero_of_canonicalMapToSections_zero {X : Scheme.
     ((idealPowerSystem I (unitModule X)).obj (op n)).presheaf.map g x
   let u : Γ((idealPowerSystem I (unitModule X)).obj (op n), V) :=
     complementUnitLift I n V hV
-  let c : ↑Γ(X, V) := xV.1
+  let c : ↑Γ(X, V) := xV.val
   have hxV : xV = c • u := Subtype.ext (mul_one c).symm
   have hphiV : (φ.app V) xV = 0 := by
     rw [hxV, Scheme.Modules.Hom.app_smul]
@@ -371,7 +371,7 @@ public lemma exists_pow_smul_eq_zero_of_canonicalMapToSections_zero {X : Scheme.
   have hρ : ρ ((φ.app (U : X.Opens)) x) = 0 := by
     change (F.presheaf.map g) ((φ.app (U : X.Opens)) x) = 0
     rwa [← QcohLimits.app_naturality φ hVU x]
-  have : IsLocalizedModule.Away a ρ := isLocalizedModule_restrictₗ F U.2 a rfl hVU
+  have : IsLocalizedModule.Away a ρ := isLocalizedModule_restrictₗ F U.property a rfl hVU
   exact exists_pow_smul_eq_zero_of_localized_zero a ρ ((φ.app (U : X.Opens)) x) hρ
 
 /-- Transporting a section over an affine open to the global sections of the spectrum of the
@@ -444,7 +444,7 @@ public lemma affineIdeal_fg {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affin
     (I.ideal U).FG := by
   let M : X.Modules := (idealPowerMultiple I 1 (unitModule X)).toModules
   let Uo : X.Opens := U
-  let hU : IsAffineOpen Uo := U.2
+  let hU : IsAffineOpen Uo := U.property
   let f := hU.fromSpec
   have : M.IsQuasicoherent := idealPowerMultiple_isQuasicoherent I 1
   have : Module.Finite Γ(X, Uo) Γ(M.restrict f, ⊤) := module_finite_restrict_fromSpec_top M hU
@@ -509,9 +509,9 @@ that evaluates to zero on the unit lift over every open away from the support. -
 public lemma canonicalMapToSections_sub_eval {X : Scheme.{u}}
     (I : X.IdealSheafData) (F : X.Modules) (q : ℕ)
     (φ ψ : (idealPowerSystem I (unitModule X)).obj (op q) ⟶ F)
-    (hsec : (canonicalMapToSections I F).1
+    (hsec : (canonicalMapToSections I F).val
         (colimit.ι (idealPowerHom I (unitModule X) F) q φ) =
-      (canonicalMapToSections I F).1
+      (canonicalMapToSections I F).val
         (colimit.ι (idealPowerHom I (unitModule X) F) q ψ))
     (V : X.Opens) (hV : V ≤ idealComplement I) :
     ((φ - ψ).val.app (op V)).hom (complementUnitLift I q V hV) = 0 := by
@@ -571,9 +571,9 @@ public lemma exists_eventual_eq_of_canonicalMapToSections_eq {X : Scheme.{u}}
     [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] (n m : ℕ)
     (φ : (idealPowerSystem I (unitModule X)).obj (op n) ⟶ F)
     (ψ : (idealPowerSystem I (unitModule X)).obj (op m) ⟶ F)
-    (hsec : (canonicalMapToSections I F).1
+    (hsec : (canonicalMapToSections I F).val
         (colimit.ι (idealPowerHom I (unitModule X) F) n φ) =
-      (canonicalMapToSections I F).1
+      (canonicalMapToSections I F).val
         (colimit.ι (idealPowerHom I (unitModule X) F) m ψ)) :
     ∃ r : ℕ, ∃ f : n ⟶ r, ∃ g : m ⟶ r,
       (idealPowerHom I (unitModule X) F).map f φ =
@@ -605,7 +605,7 @@ sections of a quasi-coherent module on the complement of the support is injectiv
 public theorem canonicalMapToSections_injective {X : Scheme.{u}} [CompactSpace X]
     (I : X.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent]
     [((idealPowerMultiple I 1 (unitModule X)).toModules).IsFiniteType] :
-    Function.Injective (canonicalMapToSections I F).1 := by
+    Function.Injective (canonicalMapToSections I F).val := by
   intro x y hxy
   let D := idealPowerHom I (unitModule X) F
   obtain ⟨n, φ, rfl⟩ := Types.jointly_surjective_of_isColimit (colimit.isColimit D) x

@@ -148,10 +148,6 @@ def IsCoproductOfAffines {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u}
     (_ : ∀ k, IsAffine ((BigFppfOver.toScheme B _ hZ).obj (W k))) (c : ∀ k, W k ⟶ V₀),
     Nonempty (IsColimit (Cofan.mk V₀ c))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis for limits and coproducts of presheaves on the big fppf site is expensive
-set_option maxHeartbeats 1600000 in
--- instance search for limits and coproducts of presheaves on the big fppf site
 /-- **The gluing step of Stacks 09DS.** Over `Spec ℤ`, let `f : X ⟶ Y` be separated and of finite
 presentation, with `Y` the presheaf represented by an object `V` of the site which is a coproduct
 of affine objects `Tᵢ`, indexed by a type of size below the cutoff of the site. If `Coh_{X₀/V₀}` is
@@ -168,7 +164,7 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
     (hZ : B.Contains (⊤_ Scheme.{u})) {I : Type u} (hI : #I < B.cutoff)
     (T : I → BigAffineFppf B (⊤_ Scheme.{u}) hZ) {V : BigFppfOver B (⊤_ Scheme.{u}) hZ}
     (c : ∀ i, (BigAffineFppf.inclusion _ _ hZ).obj (T i) ⟶ V) (hV : IsColimit (Cofan.mk V c))
-    (D : CoherentSituation B (⊤_ Scheme.{u}) hZ) (eY : D.Y.1 ≅ yoneda.obj V)
+    (D : CoherentSituation B (⊤_ Scheme.{u}) hZ) (eY : D.Y.obj ≅ yoneda.obj V)
     (hsep : IsSeparated B _ hZ D.f.hom)
     (hbase : ∀ (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ),
       LocallyOfFinitePresentation (B.inclusion.map V₀.hom) →
@@ -193,13 +189,14 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
       (nonempty_isColimit_cofan_toScheme hV).some
   have hGu := isUniversalColimit_of_isColimit_sheafOfTypes J hcG
   -- the source as a sheaf, and the structure morphism
-  let Xsh : Sheaf J (Type u) := ⟨D.X.1, D.X.2.isSheaf⟩
+  let Xsh : Sheaf J (Type u) := ⟨D.X.obj, D.X.property.isSheaf⟩
   let a : Xsh ⟶ J.yoneda.obj V := ObjectProperty.homMk (D.f.hom ≫ eY.hom)
-  have hsqa : IsPullback (𝟙 D.X.1) a.hom D.f.hom eY.inv :=
+  have hsqa : IsPullback (𝟙 D.X.obj) a.hom D.f.hom eY.inv :=
     IsPullback.of_horiz_isIso (CommSq.mk (by simp [a]))
   have hYV : IsAlgebraicSpace B _ hZ (yoneda.obj V) := isAlgebraicSpace_yoneda B _ hZ V
   have hfpa : IsFinitePresentation B _ hZ a.hom :=
-    IsFinitePresentation.of_isPullback B _ hZ D.X.2 D.X.2 hYV D.Y.2 hsqa D.finitePresentation
+    IsFinitePresentation.of_isPullback B _ hZ D.X.property D.X.property hYV D.Y.property hsqa
+      D.finitePresentation
   have hsepa : IsSeparated B _ hZ a.hom := isSeparated_of_isPullback B _ hZ hsqa hsep
   -- the pieces `X ×_V Tᵢ` and their models at a stage
   let P : I → Sheaf J (Type u) := fun i => pullback a (J.yoneda.map (c i))
@@ -208,13 +205,13 @@ theorem isAlgebraicStack_of_coproductAffine {B : BigFppfSite.{u}}
     isPullback_hom_of_sheaf (IsPullback.of_hasPullback a (J.yoneda.map (c i)))
   have hPalg : ∀ i, IsAlgebraicSpace B _ hZ (P i).obj := fun i =>
     isAlgebraicSpace_of_iso B _ hZ (hsqP i).isoPullback.symm
-      (isAlgebraicSpace_pullback B _ hZ a.hom (yoneda.map (c i)) D.X.2
+      (isAlgebraicSpace_pullback B _ hZ a.hom (yoneda.map (c i)) D.X.property
         (isAlgebraicSpace_yoneda B _ hZ _) hYV)
   let Di : I → CoherentSituation B (⊤_ Scheme.{u}) hZ := fun i =>
     { X := ⟨(P i).obj, hPalg i⟩
       Y := (schemeSpaceFunctor B _ hZ).obj (incl.obj (T i))
       f := ObjectProperty.homMk (pullback.snd a (J.yoneda.map (c i))).hom
-      finitePresentation := IsFinitePresentation.of_isPullback B _ hZ (hPalg i) D.X.2
+      finitePresentation := IsFinitePresentation.of_isPullback B _ hZ (hPalg i) D.X.property
         (isAlgebraicSpace_yoneda B _ hZ _) hYV (hsqP i) hfpa }
   have hsepi : ∀ i, IsSeparated B _ hZ (Di i).f.hom := fun i =>
     isSeparated_of_isPullback B _ hZ (hsqP i) hsepa
@@ -373,16 +370,17 @@ theorem isAlgebraicStack_of_overIntegers {B : BigFppfSite.{u}}
         IsSeparated B _ hZ D₀.f.hom →
         Stack.IsAlgebraicStack.{u, w} B _ hZ D₀.coherentCFG.val) :
     Stack.IsAlgebraicStack.{u, w} B _ hZ D.coherentCFG.val := by
-  obtain ⟨U, pU, hpUs, hpUe⟩ := D.Y.2.exists_atlas
+  obtain ⟨U, pU, hpUs, hpUe⟩ := D.Y.property.exists_atlas
   obtain ⟨ι, X, V, c, q, haff, -, hι, -, hqs, hqe, ⟨hV⟩, -⟩ :=
     BigFppfOver.exists_affineOpens_surjective_etale_sigma' B _ hZ U
   let g : (schemeSpaceFunctor B _ hZ).obj V ⟶ D.Y := ObjectProperty.homMk (yoneda.map q ≫ pU)
   have hgs : IsSurjective B _ hZ g.hom :=
     isSurjective_comp B _ hZ (isSurjective_yoneda_map B _ hZ q hqs)
-      ((surjective_iff_surjective_pointsMap B _ hZ D.Y.1 D.Y.2 U pU).1 hpUs)
+      ((surjective_iff_surjective_pointsMap B _ hZ D.Y.obj D.Y.property U pU).1 hpUs)
   have hge : IsEtale B _ hZ g.hom :=
     isEtale_yoneda_map_comp B _ hZ pU q hqe ((isEtale_iff_presheaf_of_yoneda B _ hZ pU).2 hpUe)
-  refine D.isAlgebraicStack_of_baseChange g ⟨hgs, isSmooth_of_isEtale B _ hZ D.Y.2 hge⟩ hdiag ?_
+  refine D.isAlgebraicStack_of_baseChange g ⟨hgs,
+      isSmooth_of_isEtale B _ hZ D.Y.property hge⟩ hdiag ?_
   have hsep' : IsSeparated B _ hZ (D.baseChange g).f.hom :=
     isSeparated_of_isPullback B _ hZ (IsPullback.of_hasPullback D.f.hom g.hom) hsep
   exact isAlgebraicStack_of_coproductAffine hZ (hι.trans_lt U.left.property)
@@ -416,7 +414,7 @@ theorem isAlgebraicStack_overIntegers_of_artinInputs {B : BigFppfSite.{u}}
   isAlgebraicStack_of_overIntegers hZ D hsep (hdiag D) fun V₀ hV₀ hV₀c D₀ hY hsep₀ => by
     obtain ⟨hsize, htangent, heffective, hsq⟩ := hinputs V₀ hV₀ hV₀c D₀ hY hsep₀
     exact D₀.isAlgebraicStack_coherentCFG_overIntegers V₀ hV₀
-      (eqToIso (congrArg (fun Y : AlgebraicSpaces B _ hZ => Y.1) hY)) (hdiag D₀) hsize htangent
+      (eqToIso (congrArg (fun Y : AlgebraicSpaces B _ hZ => Y.obj) hY)) (hdiag D₀) hsize htangent
       heffective hsq
 
 end AlgebraicGeometry.Space

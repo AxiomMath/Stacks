@@ -54,7 +54,6 @@ variable {R : Type u} [CommRing R]
 
 open CochainComplex HomComplex HomologicalComplex TensorProduct
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The tensor bifunctor agrees with the triangulated derived tensor construction. -/
 private noncomputable def tensorFunctorIsoDerivedTensorProduct
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) :
@@ -201,7 +200,6 @@ private theorem postcomp_eq_homCxMap
   simp only [Cochain.comp_zero_cochain_v, Cochain.ofHom_v, HomologicalComplex.id_f,
     Category.id_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The projective-source comparison is the inverse of the localization map induced by
 any K - injective resolution of the target. -/
 private theorem homComparison_inv_naturality

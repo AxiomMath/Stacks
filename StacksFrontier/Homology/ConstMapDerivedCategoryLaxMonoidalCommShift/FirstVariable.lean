@@ -377,7 +377,7 @@ private lemma idFst3 (hle : kFlatComplexes (curriedTensor D) ≤ kFlatComplexesL
         (fun K => kFlatLeft_of_kFlat _ (kFlat_constMapHomologicalComplex K.obj K.property))).hom.app
       K = 𝟙 _ := rfl
   exact idComp4 (by rfl)
-      (by first | (simp [h]; try rfl))
+      (by first | (simp [h]; rfl))
       (by rfl)
       (by rfl)
 

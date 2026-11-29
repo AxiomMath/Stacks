@@ -102,7 +102,7 @@ private lemma lt_of_add_one_lt_add_one {a b : WithBot ℕ∞} (h : a + 1 < b + 1
 private lemma mem_support_of_mem_associatedPrimes {R M : Type u} [CommRing R] [AddCommGroup M]
     [Module R M] {p : PrimeSpectrum R} (hp : p.asIdeal ∈ associatedPrimes R M) :
     p ∈ Module.support R M := by
-  obtain ⟨m, hm⟩ := hp.2
+  obtain ⟨m, hm⟩ := hp.eq_radical_colon
   rw [Submodule.bot_colon'] at hm
   exact Module.mem_support_iff_exists_annihilator.mpr ⟨m, hm ▸ Ideal.le_radical⟩
 
@@ -307,13 +307,13 @@ private lemma exists_isSMulRegular_cohenMacaulay_of_notMem {R M : Type u} [CommR
           (LocalizedModule.AtPrime p.asIdeal M) := by
   classical
   have hCopen : IsOpen {q : ↥(Module.support R M) |
-      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime q.1.asIdeal)
-        (LocalizedModule.AtPrime q.1.asIdeal M)} :=
+      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime q.val.asIdeal)
+        (LocalizedModule.AtPrime q.val.asIdeal M)} :=
     Dualizing.isOpen_cohenMacaulayLocus ω hω
   obtain ⟨V, hV, hVC⟩ := isOpen_induced_iff.mp hCopen
-  have hmemV : ∀ q : ↥(Module.support R M), q.1 ∈ V ↔
-      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime q.1.asIdeal)
-        (LocalizedModule.AtPrime q.1.asIdeal M) := fun q => Set.ext_iff.mp hVC q
+  have hmemV : ∀ q : ↥(Module.support R M), q.val ∈ V ↔
+      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime q.val.asIdeal)
+        (LocalizedModule.AtPrime q.val.asIdeal M) := fun q => Set.ext_iff.mp hVC q
   have hZclosed : IsClosed (Module.support R M ∩ Vᶜ) :=
     Module.isClosed_support.inter hV.isClosed_compl
   obtain ⟨I, hIZ⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal _).mp hZclosed

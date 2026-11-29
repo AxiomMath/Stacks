@@ -142,33 +142,33 @@ subextension `E₀ ⊆ E ⊆ Ω`. -/
 theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra K Ω]
     [Algebra.IsAlgebraic K Ω] (hΩ : C.Contains (Spec (.of Ω)))
     (V : (BigFppfOver C (Spec (.of K)) hK)ᵒᵖ ⥤ Type u)
-    (E₀ : Stacks.Chow.FiniteSubextension K Ω) (hE₀ : C.Contains (Spec (.of E₀.1)))
+    (E₀ : Stacks.Chow.FiniteSubextension K Ω) (hE₀ : C.Contains (Spec (.of E₀.val)))
     (Z₀ : BigFppfOver C (Spec (.of K)) hK)
-    (ζ₀ : yoneda.obj Z₀ ≅ yoneda.obj (extObj C _ hK (Iso.refl _) E₀.1 hE₀) ⨯ V)
+    (ζ₀ : yoneda.obj Z₀ ≅ yoneda.obj (extObj C _ hK (Iso.refl _) E₀.val hE₀) ⨯ V)
     [QuasiSeparatedSpace ((BigFppfOver.toScheme C _ hK).obj Z₀)]
     (A : BigFppfOver C (Spec (.of K)) hK) [IsAffine ((BigFppfOver.toScheme C _ hK).obj A)]
     (i : yoneda.obj A ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) Ω hΩ) ⨯ V)
     (hi : IsOpenImmersion C _ hK i) :
-    ∃ (E : Stacks.Chow.FiniteSubextension K Ω) (hE : C.Contains (Spec (.of E.1)))
+    ∃ (E : Stacks.Chow.FiniteSubextension K Ω) (hE : C.Contains (Spec (.of E.val)))
       (A' : BigFppfOver C (Spec (.of K)) hK)
-      (i' : yoneda.obj A' ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) E.1 hE) ⨯ V),
+      (i' : yoneda.obj A' ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) E.val hE) ⨯ V),
       IsAffine ((BigFppfOver.toScheme C _ hK).obj A') ∧ IsOpenImmersion C _ hK i' ∧
         ∀ w ∈ Set.range (pointsMap C _ hK _ i),
           pointsMap C _ hK _ (prod.map (yoneda.map (extMap C _ hK (Iso.refl _)
-            (hK := hE) (hK' := hΩ) E.1.val)) (𝟙 V)) w ∈ Set.range (pointsMap C _ hK _ i') := by
+            (hK := hE) (hK' := hΩ) E.val.val)) (𝟙 V)) w ∈ Set.range (pointsMap C _ hK _ i') := by
   classical
   have hpres : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme C _ hK) := by
     dsimp [BigFppfOver.toScheme]
     infer_instance
   let T := BigFppfOver.toScheme C (Spec (.of K)) hK
-  let E₀obj := extObj C _ hK (Iso.refl _) E₀.1 hE₀
+  let E₀obj := extObj C _ hK (Iso.refl _) E₀.val hE₀
   let s₀ : Z₀ ⟶ E₀obj := yoneda.preimage (ζ₀.hom ≫ prod.fst)
-  let f : T.obj Z₀ ⟶ Spec (.of E₀.1) := T.map s₀
+  let f : T.obj Z₀ ⟶ Spec (.of E₀.val) := T.map s₀
   let qΩ : extObj C _ hK (Iso.refl _) Ω hΩ ⟶ E₀obj :=
-    extMap C _ hK (Iso.refl _) (hK := hE₀) (hK' := hΩ) E₀.1.val
+    extMap C _ hK (Iso.refl _) (hK := hE₀) (hK' := hΩ) E₀.val.val
   let ζΩ := pullbackProdIso ζ₀ qΩ
   let isoΩ : T.obj (pullback qΩ s₀) ≅
-      pullback (Spec.map (CommRingCat.ofHom E₀.1.val.toRingHom)) f :=
+      pullback (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f :=
     PreservesPullback.iso T qΩ s₀
   let j : A ⟶ pullback qΩ s₀ := yoneda.preimage (i ≫ ζΩ.inv)
   have hj : _root_.AlgebraicGeometry.IsOpenImmersion (T.map j) := by
@@ -180,8 +180,8 @@ theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra 
   let W := (T.map j ≫ isoΩ.hom).opensRange
   obtain ⟨E, h, U, hU, hpre⟩ :=
     exists_isAffineOpen_preimage_eq_finiteSubextension K Ω E₀ f W (isAffineOpen_opensRange _)
-  have hE : C.Contains (Spec (.of E.1)) := contains_spec_of_isAlgebraic C K E.1 hK
-  let qE : extObj C _ hK (Iso.refl _) E.1 hE ⟶ E₀obj :=
+  have hE : C.Contains (Spec (.of E.val)) := contains_spec_of_isAlgebraic C K E.val hK
+  let qE : extObj C _ hK (Iso.refl _) E.val hE ⟶ E₀obj :=
     extMap C _ hK (Iso.refl _) (hK := hE₀) (hK' := hE) (IntermediateField.inclusion h)
   let ζE := pullbackProdIso ζ₀ qE
   let isoE : T.obj (pullback qE s₀) ≅
@@ -194,8 +194,8 @@ theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra 
   · exact MorphismProperty.RespectsIso.postcomp _ ζE.hom _
       (presheaf_yoneda_map_of_inverseImage C _ hK inferInstance u hu)
   rintro w ⟨a, rfl⟩
-  let m : extObj C _ hK (Iso.refl _) Ω hΩ ⟶ extObj C _ hK (Iso.refl _) E.1 hE :=
-    extMap C _ hK (Iso.refl _) (hK := hE) (hK' := hΩ) E.1.val
+  let m : extObj C _ hK (Iso.refl _) Ω hΩ ⟶ extObj C _ hK (Iso.refl _) E.val hE :=
+    extMap C _ hK (Iso.refl _) (hK := hE) (hK' := hΩ) E.val.val
   have hm : m ≫ qE = qΩ := by
     simp only [m, qE, qΩ, extMap_comp]
     congr 1
@@ -203,12 +203,12 @@ theorem exists_stage_isAffine_isOpenImmersion (Ω : Type u) [Field Ω] [Algebra 
     pullback.map qΩ s₀ qE s₀ m (𝟙 _) (𝟙 _) (by simp [hm]) (by simp)
   have hij : i = yoneda.map j ≫ ζΩ.hom := by simp [j]
   have hcomm : isoΩ.hom ≫ pullback.lift
-      (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom E.1.val.toRingHom)) (pullback.snd _ _)
+      (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom E.val.val.toRingHom)) (pullback.snd _ _)
         (by rw [Category.assoc, ← Spec.map_comp, ← pullback.condition]; rfl) =
       T.map r ≫ isoE.hom := by
-    have hΩfst : isoΩ.hom ≫ pullback.fst (Spec.map (CommRingCat.ofHom E₀.1.val.toRingHom)) f =
+    have hΩfst : isoΩ.hom ≫ pullback.fst (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f =
         T.map (pullback.fst qΩ s₀) := PreservesPullback.iso_hom_fst T qΩ s₀
-    have hΩsnd : isoΩ.hom ≫ pullback.snd (Spec.map (CommRingCat.ofHom E₀.1.val.toRingHom)) f =
+    have hΩsnd : isoΩ.hom ≫ pullback.snd (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f =
         T.map (pullback.snd qΩ s₀) := PreservesPullback.iso_hom_snd T qΩ s₀
     have hEfst : isoE.hom ≫ pullback.fst
         (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom)) f =
@@ -530,8 +530,6 @@ private theorem exists_pointsMap_snd_eq_class_ptOf (Ω : Type u) [Field Ω] [Alg
   rw [h1, ← Function.comp_apply (f := pointsMap C _ hK _ prod.snd), ← pointsMap_comp,
     pointsMap_class, ptOf_map, Category.id_comp, Category.assoc]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search through binary products (`⨯`, `prod.map`) of presheaves on the big fppf site
 /-- **An affine open of `H_Ω` descends to a finite stage.** If `H` is a quasi-separated algebraic
 space over `K` with `h_Y ≅ h_Ω × H`, then an affine open `U` of the scheme of `Y` maps into an
 affine open subspace of `h_E × H` for a finite subextension `E` of `Ω/K`. -/
@@ -542,13 +540,13 @@ private theorem exists_stage_isAffine_isOpenImmersion_of_isAffineOpen
       (contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK)) ⨯ H)
     (U : ((BigFppfOver.toScheme C _ hK).obj Y).Opens) (hU : IsAffineOpen U) :
     ∃ (E : Stacks.Chow.FiniteSubextension K (AlgebraicClosure K))
-      (hE : C.Contains (Spec (.of E.1))) (A' : BigFppfOver C (Spec (.of K)) hK)
-      (i' : yoneda.obj A' ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) E.1 hE) ⨯ H),
+      (hE : C.Contains (Spec (.of E.val))) (A' : BigFppfOver C (Spec (.of K)) hK)
+      (i' : yoneda.obj A' ⟶ yoneda.obj (extObj C _ hK (Iso.refl _) E.val hE) ⨯ H),
       IsAffine ((BigFppfOver.toScheme C _ hK).obj A') ∧ IsOpenImmersion C _ hK i' ∧
         ∀ w, ((pointsHomeomorphOfIso C _ hK ε).symm.trans (schemePointsHomeomorph C _ hK Y)) w ∈
             U →
           pointsMap C _ hK _ (prod.map (yoneda.map (extMap C _ hK (Iso.refl _) (hK := hE)
-            (hK' := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK) E.1.val)) (𝟙 H))
+            (hK' := contains_spec_of_isAlgebraic C K (AlgebraicClosure K) hK) E.val.val)) (𝟙 H))
               w ∈ Set.range (pointsMap C _ hK _ i') := by
   classical
   let Ω := AlgebraicClosure K
@@ -609,17 +607,17 @@ private theorem mem_range_schematicLocus_of_forall_mem_isAffineOpen
   let πΩ := pointsMap C _ hK _ (prod.snd : yoneda.obj EΩ ⨯ H ⟶ H)
   obtain ⟨E, hE, A', i', hA', hi', hcompat⟩ :=
     exists_stage_isAffine_isOpenImmersion_of_isAffineOpen K C hK hP hPqs Y ε U hU
-  have : FiniteDimensional K E.1 := E.2
-  let EE := extObj C _ hK (Iso.refl _) E.1 hE
+  have : FiniteDimensional K E.val := E.property
+  let EE := extObj C _ hK (Iso.refl _) E.val hE
   have hHE : IsAlgebraicSpace C _ hK (yoneda.obj EE ⨯ H) := isAlgebraicSpace_prod_yoneda_obj EE hP
-  let mE : EΩ ⟶ EE := extMap C _ hK (Iso.refl _) (hK := hE) (hK' := hΩ) E.1.val
+  let mE : EΩ ⟶ EE := extMap C _ hK (Iso.refl _) (hK := hE) (hK' := hΩ) E.val.val
   let ρ : yoneda.obj EΩ ⨯ H ⟶ yoneda.obj EE ⨯ H := prod.map (yoneda.map mE) (𝟙 H)
   have hρsurj : Function.Surjective (pointsMap C _ hK _ ρ) :=
-    surjective_pointsMap_prod_map_extMap K C hK Ω hΩ E.1 hE H
+    surjective_pointsMap_prod_map_extMap K C hK Ω hΩ E.val hE H
   have hsurjE := presheaf_prod_snd (P := @Surjective) inferInstance EE H
-    (surjective_extObj C _ hK (Iso.refl _) E.1 hE)
+    (surjective_extObj C _ hK (Iso.refl _) E.val hE)
   have hflfE := presheaf_prod_snd (P := @Stacks.Morphisms.IsFiniteLocallyFree) inferInstance EE H
-    (isFiniteLocallyFree_extObj C _ hK (Iso.refl _) E.1 hE)
+    (isFiniteLocallyFree_extObj C _ hK (Iso.refl _) E.val hE)
   refine (mem_range_pointsMap_schematicLocus_iff_exists_isAffine_isOpenImmersion C _ hK
     (X := ⟨yoneda.obj EE ⨯ H, hHE⟩) (Y := ⟨H, hP⟩) (ObjectProperty.homMk prod.snd)
     hsurjE hflfE _).2 ⟨A', i', hA', hi', ?_⟩

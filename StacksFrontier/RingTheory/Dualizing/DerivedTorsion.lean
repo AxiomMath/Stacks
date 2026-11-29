@@ -859,7 +859,8 @@ private theorem exists_isLeftDerivedValueAt_mapDerivedCategory
       CategoryTheory.Over.homMk]
     have : IsIso (Q.map (Gh.map s.hom)) := hG s.hom s.prop
     simp only [map_id, Category.id_comp, IsIso.eq_comp_inv]
-    rfl
+    exact (congrArg (· ≫ Q.map (Gh.map s.hom)) (DerivedCategory.Qh.map_id _)).trans
+      (Category.id_comp _)
   · dsimp [d]
     have : IsIso ((Gh ⋙ Q).map t.hom) := hG t.hom t.prop
     have hnat : LG.map (Q'.map t.hom) ≫ α.app M =

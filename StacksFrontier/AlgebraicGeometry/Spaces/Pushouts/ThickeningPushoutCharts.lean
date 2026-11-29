@@ -123,7 +123,7 @@ theorem isThickening_h :
   exact ⟨by have := h0.1; infer_instance, by
     have : Surjective (pushout.inr ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f)) := ⟨h0.2⟩
-    exact (inferInstance : Surjective (pushout.inr _ _ ≫ E.isPushout.isoPushout.inv)).1⟩
+    exact (inferInstance : Surjective (pushout.inr _ _ ≫ E.isPushout.isoPushout.inv)).surj⟩
 
 /-- `Y ⟶ Y'` is affine. -/
 theorem isAffineHom_h :
@@ -204,30 +204,30 @@ theorem rep_c : yoneda.relativelyRepresentable c.hom :=
 
 /-! ### The charts above a chart diagram of `P` over `Y'` -/
 
-variable (dT : ChartDiagram B S hS P.1 ((schemeSpaceFunctor B S hS).obj Y').1 p.hom)
+variable (dT : ChartDiagram B S hS P.obj ((schemeSpaceFunctor B S hS).obj Y').obj p.hom)
 
 /-- The chart `T ×_{Y'} Y` of `Y`. -/
-abbrev TY : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj Y).1 :=
+abbrev TY : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj Y).obj :=
   (smallBaseChange B S hS _
     (relativelyRepresentable_of_isAffineHom B S hS _ E.isAffineHom_sp_h)).obj dT.V
 
 /-- The chart `T ×_{Y'} Z'` of `Z'`. -/
-abbrev TZ' : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj Z').1 :=
+abbrev TZ' : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj Z').obj :=
   (smallBaseChange B S hS _
     (relativelyRepresentable_of_isAffineHom B S hS _ E.isAffineHom_sp_g)).obj dT.V
 
 /-- The chart `T_Y ×_Y Z` of `Z`. -/
-abbrev TZ : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj Z).1 :=
+abbrev TZ : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj Z).obj :=
   (smallBaseChange B S hS _ (rep_f (f := f))).obj (E.TY dT)
 
 /-- The chart `W ×_P V` of `V`. -/
-abbrev WY : SmallEtale B S hS V.1 := (smallBaseChange B S hS a E.rep_a).obj dT.U
+abbrev WY : SmallEtale B S hS V.obj := (smallBaseChange B S hS a E.rep_a).obj dT.U
 
 /-- The chart `W ×_P U'` of `U'`. -/
-abbrev WZ' : SmallEtale B S hS U'.1 := (smallBaseChange B S hS b E.rep_b).obj dT.U
+abbrev WZ' : SmallEtale B S hS U'.obj := (smallBaseChange B S hS b E.rep_b).obj dT.U
 
 /-- The chart `W_Y ×_V U` of `U`. -/
-abbrev WZ : SmallEtale B S hS U.1 := (smallBaseChange B S hS c E.rep_c).obj (E.WY dT)
+abbrev WZ : SmallEtale B S hS U.obj := (smallBaseChange B S hS c E.rep_c).obj (E.WY dT)
 
 /-- `T_Y ⟶ T`. -/
 abbrev dTY := smallBaseChangeDiagram ((schemeSpaceFunctor B S hS).map h)
@@ -264,15 +264,15 @@ abbrev dWZT := chartDiagramOfSquare B S hS pU c ((schemeSpaceFunctor B S hS).map
 
 /-- The composites `T_Z ⟶ Z ⟶ Z' ⟶ Y'` and `T_Z ⟶ T_Y ⟶ T ⟶ Y'` agree. -/
 theorem TZ_cond :
-    ((E.TZ dT).1.hom ≫ ((schemeSpaceFunctor B S hS).map i).hom) ≫
+    ((E.TZ dT).obj.hom ≫ ((schemeSpaceFunctor B S hS).map i).hom) ≫
         ((schemeSpaceFunctor B S hS).map g).hom =
-      yoneda.map ((rep_f (f := f)).snd (E.TY dT).1.hom ≫ (rep_h (h := h)).snd dT.V.1.hom) ≫
-        dT.V.1.hom := by
+      yoneda.map ((rep_f (f := f)).snd (E.TY dT).obj.hom ≫ (rep_h (h := h)).snd dT.V.obj.hom) ≫
+        dT.V.obj.hom := by
   have hw : ((schemeSpaceFunctor B S hS).map i).hom ≫ ((schemeSpaceFunctor B S hS).map g).hom =
       ((schemeSpaceFunctor B S hS).map f).hom ≫ ((schemeSpaceFunctor B S hS).map h).hom := by
     change yoneda.map i ≫ yoneda.map g = yoneda.map f ≫ yoneda.map h
     rw [← yoneda.map_comp, ← yoneda.map_comp, E.w]
-  exact fst_comp_comp_eq_of_comm hw (rep_f (f := f)) (rep_h (h := h)) dT.V.1.hom
+  exact fst_comp_comp_eq_of_comm hw (rep_f (f := f)) (rep_h (h := h)) dT.V.obj.hom
 
 /-- The morphism `T_Z ⟶ T_{Z'}` over `Z ⟶ Z'`. -/
 def mapTZ :
@@ -280,8 +280,8 @@ def mapTZ :
   (rep_g (g := g)).lift _ _ (E.TZ_cond dT)
 
 /-- `T_Z ⟶ T_{Z'}`, over `Z ⟶ Z'`. -/
-abbrev dTZZ' : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj Z).1
-    ((schemeSpaceFunctor B S hS).obj Z').1 ((schemeSpaceFunctor B S hS).map i).hom where
+abbrev dTZZ' : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj Z).obj
+    ((schemeSpaceFunctor B S hS).obj Z').obj ((schemeSpaceFunctor B S hS).map i).hom where
   U := E.TZ dT
   V := E.TZ' dT
   g := E.mapTZ dT
@@ -289,10 +289,10 @@ abbrev dTZZ' : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj Z).1
 
 /-- The composites `W_Z ⟶ U ⟶ U' ⟶ P` and `W_Z ⟶ W_Y ⟶ W ⟶ P` agree. -/
 theorem WZ_cond :
-    ((E.WZ dT).1.hom ≫ d.hom) ≫ b.hom =
-      yoneda.map (E.rep_c.snd (E.WY dT).1.hom ≫ E.rep_a.snd dT.U.1.hom) ≫ dT.U.1.hom := by
+    ((E.WZ dT).obj.hom ≫ d.hom) ≫ b.hom =
+      yoneda.map (E.rep_c.snd (E.WY dT).obj.hom ≫ E.rep_a.snd dT.U.obj.hom) ≫ dT.U.obj.hom := by
   have hw : d.hom ≫ b.hom = c.hom ≫ a.hom := congrArg (fun k => k.hom) E.comm.symm
-  exact fst_comp_comp_eq_of_comm hw E.rep_c E.rep_a dT.U.1.hom
+  exact fst_comp_comp_eq_of_comm hw E.rep_c E.rep_a dT.U.obj.hom
 
 /-- The morphism `W_Z ⟶ W_{Z'}` over `U ⟶ U'`. -/
 def mapWZ :
@@ -300,7 +300,7 @@ def mapWZ :
   E.rep_b.lift _ _ (E.WZ_cond dT)
 
 /-- `W_Z ⟶ W_{Z'}`, over `U ⟶ U'`. -/
-abbrev dWZZ' : ChartDiagram B S hS U.1 U'.1 d.hom where
+abbrev dWZZ' : ChartDiagram B S hS U.obj U'.obj d.hom where
   U := E.WZ dT
   V := E.WZ' dT
   g := E.mapWZ dT
@@ -309,38 +309,38 @@ abbrev dWZZ' : ChartDiagram B S hS U.1 U'.1 d.hom where
 /-! ### The four charts of the base, as a square of schemes -/
 
 /-- The morphism of the site underlying the structure morphism of the chart `T` of `Y'`. -/
-abbrev tT : dT.V.1.left ⟶ Y' := yoneda.preimage dT.V.1.hom
+abbrev tT : dT.V.obj.left ⟶ Y' := yoneda.preimage dT.V.obj.hom
 
 omit E in
 /-- The image of `tT dT` under the Yoneda embedding is the structure morphism of `T`. -/
-theorem yoneda_map_tT : yoneda.map (tT dT) = dT.V.1.hom := yoneda.map_preimage _
+theorem yoneda_map_tT : yoneda.map (tT dT) = dT.V.obj.hom := yoneda.map_preimage _
 
 omit E in
 /-- `T_Y = T ×_{Y'} Y`, in the site. -/
 theorem isPullback_TY_site :
-    IsPullback ((rep_h (h := h)).snd dT.V.1.hom) ((rep_h (h := h)).fst' dT.V.1.hom) (tT dT) h :=
+    IsPullback ((rep_h (h := h)).snd dT.V.obj.hom) ((rep_h (h := h)).fst' dT.V.obj.hom) (tT dT) h :=
   isPullback_snd_fst'_of_map_eq (rep_h (h := h)) (yoneda_map_tT dT)
 
 omit E in
 /-- `T_{Z'} = T ×_{Y'} Z'`, in the site. -/
 theorem isPullback_TZ'_site :
-    IsPullback ((rep_g (g := g)).snd dT.V.1.hom) ((rep_g (g := g)).fst' dT.V.1.hom) (tT dT) g :=
+    IsPullback ((rep_g (g := g)).snd dT.V.obj.hom) ((rep_g (g := g)).fst' dT.V.obj.hom) (tT dT) g :=
   isPullback_snd_fst'_of_map_eq (rep_g (g := g)) (yoneda_map_tT dT)
 
 /-- `T_Z = T_Y ×_Y Z`, in the site. -/
 theorem isPullback_TZ_site :
-    IsPullback ((rep_f (f := f)).snd (E.TY dT).1.hom) ((rep_f (f := f)).fst' (E.TY dT).1.hom)
-      ((rep_h (h := h)).fst' dT.V.1.hom) f :=
-  isPullback_snd_fst'_of_map_eq (rep_f (f := f)) ((rep_h (h := h)).map_fst' dT.V.1.hom)
+    IsPullback ((rep_f (f := f)).snd (E.TY dT).obj.hom) ((rep_f (f := f)).fst' (E.TY dT).obj.hom)
+      ((rep_h (h := h)).fst' dT.V.obj.hom) f :=
+  isPullback_snd_fst'_of_map_eq (rep_f (f := f)) ((rep_h (h := h)).map_fst' dT.V.obj.hom)
 
 /-- The composite `T_Z ⟶ T_{Z'} ⟶ T` is `T_Z ⟶ T_Y ⟶ T`. -/
-theorem mapTZ_snd : E.mapTZ dT ≫ (rep_g (g := g)).snd dT.V.1.hom =
-    (rep_f (f := f)).snd (E.TY dT).1.hom ≫ (rep_h (h := h)).snd dT.V.1.hom :=
+theorem mapTZ_snd : E.mapTZ dT ≫ (rep_g (g := g)).snd dT.V.obj.hom =
+    (rep_f (f := f)).snd (E.TY dT).obj.hom ≫ (rep_h (h := h)).snd dT.V.obj.hom :=
   (rep_g (g := g)).lift_snd _ _ _
 
 /-- The composite `T_Z ⟶ T_{Z'} ⟶ Z'` is `T_Z ⟶ Z ⟶ Z'`. -/
 theorem mapTZ_fst :
-    E.mapTZ dT ≫ (rep_g (g := g)).fst' dT.V.1.hom = (rep_f (f := f)).fst' (E.TY dT).1.hom ≫ i :=
+    E.mapTZ dT ≫ (rep_g (g := g)).fst' dT.V.obj.hom = (rep_f (f := f)).fst' (E.TY dT).obj.hom ≫ i :=
   yoneda.map_injective <| (yoneda.map_comp _ _).trans <|
     (congrArg (yoneda.map (E.mapTZ dT) ≫ ·) ((rep_g (g := g)).map_fst' _)).trans <|
     ((rep_g (g := g)).lift_fst _ _ _).trans <|
@@ -350,8 +350,8 @@ theorem mapTZ_fst :
 /-- `T_Z = T_{Z'} ×_{Z'} Z`, in the site: cancel `T_{Z'} = T ×_{Y'} Z'` from the pasting of
 `T_Z = T_Y ×_Y Z` and `T_Y = T ×_{Y'} Y`. -/
 theorem isPullback_TZZ'_site :
-    IsPullback (E.mapTZ dT) ((rep_f (f := f)).fst' (E.TY dT).1.hom)
-      ((rep_g (g := g)).fst' dT.V.1.hom) i := by
+    IsPullback (E.mapTZ dT) ((rep_f (f := f)).fst' (E.TY dT).obj.hom)
+      ((rep_g (g := g)).fst' dT.V.obj.hom) i := by
   have outer := (E.isPullback_TZ_site dT).paste_horiz (isPullback_TY_site (h := h) dT)
   rw [← E.mapTZ_snd, E.w] at outer
   exact IsPullback.of_right outer (E.mapTZ_fst dT) (isPullback_TZ'_site (g := g) dT)
@@ -362,7 +362,7 @@ theorem flat_tT : Flat ((BigFppfOver.toScheme B S hS).map (tT dT)) := by
   have h := dT.V.property
   change (MorphismProperty.presheaf (MorphismProperty.inverseImage
     (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B S hS))) dT.V.1.hom at h
+    (BigFppfOver.toScheme B S hS))) dT.V.obj.hom at h
   rw [← yoneda_map_tT] at h
   have : Etale ((BigFppfOver.toScheme B S hS).map (tT dT)) :=
     (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance (tT dT)).1 h
@@ -371,12 +371,13 @@ theorem flat_tT : Flat ((BigFppfOver.toScheme B S hS).map (tT dT)) := by
 /-! ### The commutativity of the chart squares -/
 
 /-- The composite `W_Z ⟶ W_{Z'} ⟶ W` is `W_Z ⟶ W_Y ⟶ W`. -/
-theorem mapWZ_snd : E.mapWZ dT ≫ E.rep_b.snd dT.U.1.hom =
-    E.rep_c.snd (E.WY dT).1.hom ≫ E.rep_a.snd dT.U.1.hom :=
+theorem mapWZ_snd : E.mapWZ dT ≫ E.rep_b.snd dT.U.obj.hom =
+    E.rep_c.snd (E.WY dT).obj.hom ≫ E.rep_a.snd dT.U.obj.hom :=
   E.rep_b.lift_snd _ _ _
 
 /-- The composite `W_Z ⟶ W_{Z'} ⟶ U'` is `W_Z ⟶ U ⟶ U'`. -/
-theorem mapWZ_fst : yoneda.map (E.mapWZ dT) ≫ E.rep_b.fst dT.U.1.hom = (E.WZ dT).1.hom ≫ d.hom :=
+theorem mapWZ_fst : yoneda.map (E.mapWZ dT) ≫ E.rep_b.fst dT.U.obj.hom = (E.WZ
+    dT).obj.hom ≫ d.hom :=
   E.rep_b.lift_fst _ _ _
 
 /-- The two composites `W_Z ⟶ T_{Z'}` agree. -/
@@ -397,11 +398,11 @@ theorem mapWZ_comp_dWZ'T :
   have hd : d.hom ≫ pU'.hom = pU.hom ≫ ((schemeSpaceFunctor B S hS).map i).hom :=
     congrArg (fun k => k.hom) E.comm_d
   refine (rep_g (g := g)).hom_ext ?_ ?_
-  · exact ((congrArg (· ≫ (rep_g (g := g)).fst dT.V.1.hom) (yoneda.map_comp _ _)).trans
+  · exact ((congrArg (· ≫ (rep_g (g := g)).fst dT.V.obj.hom) (yoneda.map_comp _ _)).trans
       ((Category.assoc _ _ _).trans ((congrArg (yoneda.map (E.mapWZ dT) ≫ ·) hq'f).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ pU'.hom) (E.mapWZ_fst dT)).trans
-      ((Category.assoc _ _ _).trans (congrArg ((E.WZ dT).1.hom ≫ ·) hd))))))).trans
-      ((congrArg (· ≫ (rep_g (g := g)).fst dT.V.1.hom) (yoneda.map_comp _ _)).trans
+      ((Category.assoc _ _ _).trans (congrArg ((E.WZ dT).obj.hom ≫ ·) hd))))))).trans
+      ((congrArg (· ≫ (rep_g (g := g)).fst dT.V.obj.hom) (yoneda.map_comp _ _)).trans
       ((Category.assoc _ _ _).trans
       ((congrArg (yoneda.map q ≫ ·) ((rep_g (g := g)).lift_fst _ _ _)).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ ((schemeSpaceFunctor B S hS).map
@@ -411,8 +412,8 @@ theorem mapWZ_comp_dWZ'T :
       (Category.assoc _ _ _))))).trans
       ((Category.assoc _ _ _).trans ((congrArg (q ≫ ·) (E.mapTZ_snd dT)).trans
       ((Category.assoc _ _ _).symm.trans
-      ((congrArg (· ≫ (rep_h (h := h)).snd dT.V.1.hom) hqs).trans
-      ((Category.assoc _ _ _).trans (congrArg (E.rep_c.snd (E.WY dT).1.hom ≫ ·) hq₀s)))))).symm
+      ((congrArg (· ≫ (rep_h (h := h)).snd dT.V.obj.hom) hqs).trans
+      ((Category.assoc _ _ _).trans (congrArg (E.rep_c.snd (E.WY dT).obj.hom ≫ ·) hq₀s)))))).symm
 
 /-! ### The relative Milnor square of a chart diagram -/
 
@@ -423,8 +424,8 @@ and `Γ(T_{Z'})` over `Γ(T_Z)` with `Γ(T_{Z'}) ⟶ Γ(T_Z)` surjective, becaus
 are the base changes of `Γ(W)` along it, because their squares of charts are cartesian with
 affine corners (`AlgebraicGeometry.Space.isPushout_appTop_chartSquare_of_isAffineHom`). -/
 theorem isRelativeSquare
-    (hU : IsAffine ((SmallEtale.toOver B S hS P.1 ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').1 ⋙
+    (hU : IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
+    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
       BigFppfOver.toScheme B S hS).obj dT.V)) :
     MilnorPatching.IsRelativeSquare
       (chartDiagramRestrict B S hS ((schemeSpaceFunctor B S hS).map h) (E.dTY dT))
@@ -438,14 +439,14 @@ theorem isRelativeSquare
       (chartDiagramRestrict B S hS c (E.dWZ dT))
       (chartDiagramRestrict B S hS d (E.dWZZ' dT))
       (chartDiagramRestrict B S hS pU (E.dWZT dT)) := by
-  have hTZ' : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.TZ' dT).1.left) :=
+  have hTZ' : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.TZ' dT).obj.left) :=
     isAffine_smallBaseChange_obj B S hS _ (rep_g (g := g)) E.isAffineHom_sp_g dT.V hV
   have hTY := isAffine_smallBaseChange_obj B S hS _ (rep_h (h := h)) E.isAffineHom_sp_h dT.V hV
   have hWY := isAffine_smallBaseChange_obj B S hS a E.rep_a E.isAffineHom_a dT.U hU
   have hcomm : (BigFppfOver.toScheme B S hS).map (E.mapTZ dT) ≫
-      (BigFppfOver.toScheme B S hS).map ((rep_g (g := g)).snd dT.V.1.hom) =
-      (BigFppfOver.toScheme B S hS).map ((rep_f (f := f)).snd (E.TY dT).1.hom) ≫
-      (BigFppfOver.toScheme B S hS).map ((rep_h (h := h)).snd dT.V.1.hom) :=
+      (BigFppfOver.toScheme B S hS).map ((rep_g (g := g)).snd dT.V.obj.hom) =
+      (BigFppfOver.toScheme B S hS).map ((rep_f (f := f)).snd (E.TY dT).obj.hom) ≫
+      (BigFppfOver.toScheme B S hS).map ((rep_h (h := h)).snd dT.V.obj.hom) :=
     (Functor.map_comp _ _ _).symm.trans ((congrArg (BigFppfOver.toScheme B S hS).map
       (E.mapTZ_snd dT)).trans (Functor.map_comp _ _ _))
   have := E.isAffineHom

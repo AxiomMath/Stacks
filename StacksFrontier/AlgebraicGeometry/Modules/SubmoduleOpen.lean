@@ -222,8 +222,8 @@ theorem isQuasicoherent_inf_kernelSubmodule {M N : X.Modules} [M.IsQuasicoherent
       refine ⟨⟨⟨s, hsP⟩, (mem_kernelSubmodule_iff ψ' W _).2 ?_⟩, rfl⟩
       exact (mem_kernelSubmodule_iff ψ W s).1 hsk
     · obtain ⟨t, rfl⟩ := hs
-      have ht := (mem_kernelSubmodule_iff ψ' W t.1).1 t.2
-      exact ⟨t.1.2, (mem_kernelSubmodule_iff ψ W _).2 ht⟩
+      have ht := (mem_kernelSubmodule_iff ψ' W t.val).1 t.property
+      exact ⟨t.val.property, (mem_kernelSubmodule_iff ψ W _).2 ht⟩
   rw [heq]
   exact isQuasicoherent_imageSubmodule _
 
@@ -256,8 +256,8 @@ private theorem submodule_obj_basicOpen_eq_bot {M : X.Modules} [M.IsQuasicoheren
       (P.toSheafOfModules : X.Modules) hW.isCompact hW.isQuasiSeparated g rfl hle
   have hsub : Subsingleton Γ((P.toSheafOfModules : X.Modules), W) := by
     refine ⟨fun a b => Subtype.ext ?_⟩
-    rw [show a.1 = 0 from (_root_.Submodule.mem_bot _).1 (hPW.le a.2),
-      show b.1 = 0 from (_root_.Submodule.mem_bot _).1 (hPW.le b.2)]
+    rw [show a.val = 0 from (_root_.Submodule.mem_bot _).1 (hPW.le a.property),
+      show b.val = 0 from (_root_.Submodule.mem_bot _).1 (hPW.le b.property)]
   refine le_antisymm (fun s hs => ?_) bot_le
   have _hloc := hloc
   obtain ⟨⟨x, t⟩, ht⟩ := IsLocalizedModule.surj (Submonoid.powers g)
@@ -409,7 +409,7 @@ theorem isIso_submoduleHomOfLE_app {M : X.Modules} {N₁ N₂ : M.Submodule} (h 
     (W : X.Opens) (hW : N₂.toSubmodule.obj (op W) ≤ N₁.toSubmodule.obj (op W)) :
     IsIso ((submoduleHomOfLE h).app W) := by
   refine (ConcreteCategory.isIso_iff_bijective _).2
-    ⟨fun a b hab => ?_, fun y => ⟨⟨y.1, hW y.2⟩, rfl⟩⟩
+    ⟨fun a b hab => ?_, fun y => ⟨⟨y.val, hW y.property⟩, rfl⟩⟩
   have h2 := congrArg Subtype.val hab
   exact Subtype.ext h2
 
@@ -505,7 +505,7 @@ theorem isQuasicoherent_restrict_iSup_of_agree {M : X.Modules} (L : M.Submodule)
   · have hran : Set.range ((S.ι ⁻¹ᵁ V i).ι ≫ S.ι).base ⊆ (V i : Set X) := by
       intro x hx
       obtain ⟨y, rfl⟩ := hx
-      exact y.2
+      exact y.property
     refine (SheafOfModules.isQuasicoherent (S.ι ⁻¹ᵁ V i).toScheme.ringCatSheaf).prop_of_iso
       ((Scheme.Modules.restrictFunctorComp (S.ι ⁻¹ᵁ V i).ι S.ι).app
         (L.toSheafOfModules : X.Modules)) ?_

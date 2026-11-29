@@ -116,7 +116,7 @@ public def reduce : stdLattice v n →ₗ[v.integers] (Fin n → IsLocalRing.Res
 
 /-- The `i`-th coordinate of `reduce x` is the residue of `x i`. -/
 public theorem reduce_apply (x : stdLattice v n) (i : Fin n) :
-    reduce x i = IsLocalRing.residue v.integers ⟨x.1 i, mem_stdLattice.1 x.2 i⟩ := by
+    reduce x i = IsLocalRing.residue v.integers ⟨x.val i, mem_stdLattice.1 x.property i⟩ := by
   let e := LinearEquiv.ofInjective _ (injective_stdLattice_map (v := v) (n := n))
   have h : (x : Fin n → v.completion) =
       (Algebra.linearMap v.integers v.completion).compLeft (Fin n) (e.symm x) :=
@@ -129,7 +129,7 @@ public theorem reduce_apply (x : stdLattice v n) (i : Fin n) :
 
 /-- If `x i = a`, then the `i`-th coordinate of `reduce x` is the residue of `a`. -/
 public theorem reduce_apply_of_eq (x : stdLattice v n) (i : Fin n) {a : v.integers}
-    (h : x.1 i = a) : reduce x i = IsLocalRing.residue v.integers a := by
+    (h : x.val i = a) : reduce x i = IsLocalRing.residue v.integers a := by
   rw [reduce_apply]
   congr 1
   exact Subtype.ext h
@@ -143,13 +143,13 @@ public theorem vec2_mem_stdLattice {a b : v.completion} (ha : a ∈ v.integers)
 public def heckeTranslateEquiv (h : GL (Fin n) v.completion)
     (Λ : Submodule v.integers (Fin n → v.completion)) :
     {Λ' // IsHeckeSublattice Λ Λ'} ≃ {Λ' // IsHeckeSublattice (translate h Λ) Λ'} where
-  toFun Λ' := ⟨translate h Λ'.1, (isHeckeSublattice_translate_iff h).2 Λ'.2⟩
-  invFun Λ'' := ⟨translate h⁻¹ Λ''.1, (isHeckeSublattice_translate_iff h).1 (by
+  toFun Λ' := ⟨translate h Λ'.val, (isHeckeSublattice_translate_iff h).2 Λ'.property⟩
+  invFun Λ'' := ⟨translate h⁻¹ Λ''.val, (isHeckeSublattice_translate_iff h).1 (by
     rw [← translate_mul, mul_inv_cancel, translate_one]
-    exact Λ''.2)⟩
-  left_inv Λ' := Subtype.ext (translate_inv_translate h Λ'.1)
+    exact Λ''.property)⟩
+  left_inv Λ' := Subtype.ext (translate_inv_translate h Λ'.val)
   right_inv Λ'' := Subtype.ext (by
-    change translate h (translate h⁻¹ Λ''.1) = Λ''.1
+    change translate h (translate h⁻¹ Λ''.val) = Λ''.val
     rw [← translate_mul, mul_inv_cancel, translate_one])
 
 /-- The reduction `(Λ' ∩ O_v^n) / m_v O_v^n ⊆ κ_v^n` of an `O_v`-submodule `Λ'` of `K_v^n`. -/
@@ -250,14 +250,14 @@ public theorem isHeckeSublattice_heckeSublattice (hπ : Place.IsUniformizer v π
       obtain ⟨h0, h1⟩ := (mem_heckeSublattice_none hπ0 _).1 hx
       refine ⟨?_, h1⟩
       rw [show x 0 = (π : v.completion) * ((π : v.completion)⁻¹ * x 0) by field_simp]
-      exact mul_mem π.2 h0
+      exact mul_mem π.property h0
     | some i =>
       obtain ⟨h0, h1⟩ := (mem_heckeSublattice_some hπ0 _).1 hx
       refine ⟨h0, ?_⟩
       have : x 1 = (π : v.completion) * ((π : v.completion)⁻¹ * (x 1 - lam i * x 0)) +
           lam i * x 0 := by field_simp; ring
       rw [this]
-      exact add_mem (mul_mem π.2 h1) (mul_mem (lam i).2 h0)
+      exact add_mem (mul_mem π.property h1) (mul_mem (lam i).property h0)
   have hsmul : IsLocalRing.maximalIdeal v.integers • stdLattice v 2 ≤ Λj := by
     refine Submodule.smul_le.2 fun r hr x hx => ?_
     rw [← hπ] at hr
@@ -268,19 +268,19 @@ public theorem isHeckeSublattice_heckeSublattice (hπ : Place.IsUniformizer v π
     | none =>
       refine (mem_heckeSublattice_none hπ0 _).2 ⟨?_, ?_⟩
       · rw [hsm, show (π : v.completion)⁻¹ * (c * π * x 0) = c * x 0 by field_simp]
-        exact mul_mem c.2 (hx' 0)
+        exact mul_mem c.property (hx' 0)
       · rw [hsm]
-        exact mul_mem (mul_mem c.2 π.2) (hx' 1)
+        exact mul_mem (mul_mem c.property π.property) (hx' 1)
     | some i =>
       refine (mem_heckeSublattice_some hπ0 _).2 ⟨?_, ?_⟩
       · rw [hsm]
-        exact mul_mem (mul_mem c.2 π.2) (hx' 0)
+        exact mul_mem (mul_mem c.property π.property) (hx' 0)
       · rw [hsm, hsm, show (π : v.completion)⁻¹ * (c * π * x 1 - lam i * (c * π * x 0)) =
           c * (x 1 - lam i * x 0) by field_simp]
-        exact mul_mem c.2 (sub_mem (hx' 1) (mul_mem (lam i).2 (hx' 0)))
+        exact mul_mem c.property (sub_mem (hx' 1) (mul_mem (lam i).property (hx' 0)))
   refine ⟨hsmul, hle, ?_⟩
   have hc : ∀ (x : (stdLattice v 2).toAddSubgroup) (l : Fin 2),
-      (x : Fin 2 → v.completion) l ∈ v.integers := fun x l => mem_stdLattice.1 x.2 l
+      (x : Fin 2 → v.completion) l ∈ v.integers := fun x l => mem_stdLattice.1 x.property l
   let coord : Fin 2 → ((stdLattice v 2).toAddSubgroup →+ v.integers) := fun l =>
     { toFun := fun x => ⟨(x : Fin 2 → v.completion) l, hc x l⟩
       map_zero' := rfl
@@ -293,7 +293,7 @@ public theorem isHeckeSublattice_heckeSublattice (hπ : Place.IsUniformizer v π
     refine relIndex_eq_residueCard_of ψ (fun a => ?_) (fun x => ?_)
     · obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective a
       refine ⟨⟨![(a : v.completion), 0], mem_stdLattice.2 (Fin.forall_fin_two.2
-        ⟨a.2, v.integers.zero_mem⟩)⟩, ?_⟩
+        ⟨a.property, v.integers.zero_mem⟩)⟩, ?_⟩
       rfl
     · change IsLocalRing.residue v.integers (coord 0 x) = 0 ↔ _
       rw [residue_eq_zero_iff_inv_mul_mem hπ hπ0, hcoord]
@@ -305,7 +305,7 @@ public theorem isHeckeSublattice_heckeSublattice (hπ : Place.IsUniformizer v π
     refine relIndex_eq_residueCard_of ψ (fun a => ?_) (fun x => ?_)
     · obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective a
       refine ⟨⟨![0, (a : v.completion)], mem_stdLattice.2 (Fin.forall_fin_two.2
-        ⟨v.integers.zero_mem, a.2⟩)⟩, ?_⟩
+        ⟨v.integers.zero_mem, a.property⟩)⟩, ?_⟩
       change IsLocalRing.residue v.integers (coord 1 _ - lam i * coord 0 _) = _
       congr 1
       ext
@@ -436,7 +436,7 @@ public theorem bijective_heckeSublattice (hπ : Place.IsUniformizer v π)
         {Λ' // IsHeckeSublattice (stdLattice v 2) Λ'}) :=
   ⟨fun _ _ h => heckeSublattice_injective k hπ hlam (congrArg Subtype.val h),
     fun Λ' => by
-      obtain ⟨j, hj⟩ := (isHeckeSublattice_stdLattice_iff k hπ hlam).1 Λ'.2
+      obtain ⟨j, hj⟩ := (isHeckeSublattice_stdLattice_iff k hπ hlam).1 Λ'.property
       exact ⟨j, Subtype.ext hj.symm⟩⟩
 
 include k in
@@ -460,7 +460,7 @@ public theorem bijective_heckeSublattice_translate (hπ : Place.IsUniformizer v 
 include k in
 /-- **Every lattice in `K_v^2` has exactly `q_v + 1` Hecke sublattices.** -/
 public theorem card_heckeSublattice {Λ : Submodule v.integers (Fin 2 → v.completion)}
-    (hΛ : Λ.IsLattice v.completion) :
+    (hΛ : Λ.IsFullLattice v.completion) :
     Nat.card {Λ' // IsHeckeSublattice Λ Λ'} = v.residueCard + 1 := by
   obtain ⟨h, rfl⟩ := exists_eq_translate_stdLattice (isDiscrete k v) hΛ
   have hπ := Place.isUniformizer_unif (isDiscrete k v)
@@ -511,7 +511,7 @@ public theorem heckeLine_bijective (hπ : Place.IsUniformizer v π)
         exact congrArg some (eq_of_sub_mem_span hlam h2)
   · intro p
     obtain ⟨w, hw, rfl⟩ : ∃ w hw, Projectivization.mk _ w hw = p :=
-      ⟨p.rep, p.rep_nonzero, p.mk_rep⟩
+      ⟨p.rep, p.rep_ne_zero, p.mk_rep⟩
     by_cases h0 : w 0 = 0
     · have h1 : w 1 ≠ 0 := fun h1 => hw (funext (Fin.forall_fin_two.2 ⟨h0, h1⟩))
       refine ⟨none, (Projectivization.mk_eq_mk_iff _ _ _ _ _).2
@@ -547,12 +547,12 @@ public theorem reduction_heckeSublattice_none_le (hπ : Place.IsUniformizer v π
   rw [Submodule.restrictScalars_mem, Submodule.mem_span_singleton]
   obtain ⟨x, hx, rfl⟩ := mem_reduction.1 hy
   have hx0 := ((mem_heckeSublattice_none hπ0 _).1 hx).1
-  refine ⟨IsLocalRing.residue v.integers ⟨x.1 1, mem_stdLattice.1 x.2 1⟩,
+  refine ⟨IsLocalRing.residue v.integers ⟨x.val 1, mem_stdLattice.1 x.property 1⟩,
     funext (Fin.forall_fin_two.2 ⟨?_, ?_⟩)⟩
   · simp only [heckeLineVec, Pi.smul_apply, Matrix.cons_val_zero, smul_eq_mul, mul_zero]
-    rw [reduce_apply_of_eq x 0 (a := ⟨x.1 0, mem_stdLattice.1 x.2 0⟩) rfl]
+    rw [reduce_apply_of_eq x 0 (a := ⟨x.val 0, mem_stdLattice.1 x.property 0⟩) rfl]
     exact ((residue_eq_zero_iff_inv_mul_mem hπ hπ0
-      (⟨x.1 0, mem_stdLattice.1 x.2 0⟩ : v.integers)).2 hx0).symm
+      (⟨x.val 0, mem_stdLattice.1 x.property 0⟩ : v.integers)).2 hx0).symm
   · simp [heckeLineVec, reduce_apply]
 
 include k in
@@ -567,7 +567,7 @@ public theorem le_reduction_heckeSublattice_none (hπ : Place.IsUniformizer v π
   rw [Submodule.restrictScalars_mem, Submodule.mem_span_singleton] at hy
   obtain ⟨a, rfl⟩ := hy
   obtain ⟨b, rfl⟩ := IsLocalRing.residue_surjective (R := v.integers) a
-  refine mem_reduction.2 ⟨⟨_, vec2_mem_stdLattice v.integers.zero_mem b.2⟩,
+  refine mem_reduction.2 ⟨⟨_, vec2_mem_stdLattice v.integers.zero_mem b.property⟩,
     (mem_heckeSublattice_none hπ0 _).2 ⟨by simp, by simp⟩,
     funext (Fin.forall_fin_two.2 ⟨?_, ?_⟩)⟩
   · rw [reduce_apply_of_eq _ _ (a := 0) (by simp)]
@@ -587,10 +587,10 @@ public theorem reduction_heckeSublattice_some_le (hπ : Place.IsUniformizer v π
   rw [Submodule.restrictScalars_mem, Submodule.mem_span_singleton]
   obtain ⟨x, hx, rfl⟩ := mem_reduction.1 hy
   have hx1 := ((mem_heckeSublattice_some hπ0 _).1 hx).2
-  obtain ⟨x0, hx0e⟩ : ∃ x0 : v.integers, (x0 : v.completion) = x.1 0 :=
-    ⟨⟨x.1 0, mem_stdLattice.1 x.2 0⟩, rfl⟩
-  obtain ⟨x1, hx1e⟩ : ∃ x1 : v.integers, (x1 : v.completion) = x.1 1 :=
-    ⟨⟨x.1 1, mem_stdLattice.1 x.2 1⟩, rfl⟩
+  obtain ⟨x0, hx0e⟩ : ∃ x0 : v.integers, (x0 : v.completion) = x.val 0 :=
+    ⟨⟨x.val 0, mem_stdLattice.1 x.property 0⟩, rfl⟩
+  obtain ⟨x1, hx1e⟩ : ∃ x1 : v.integers, (x1 : v.completion) = x.val 1 :=
+    ⟨⟨x.val 1, mem_stdLattice.1 x.property 1⟩, rfl⟩
   have hz0 : (π : v.completion)⁻¹ * ((x1 - lam i * x0 : v.integers) : v.completion) ∈
       v.integers := by
     have e : ((x1 - lam i * x0 : v.integers) : v.completion) =
@@ -623,14 +623,15 @@ public theorem le_reduction_heckeSublattice_some (hπ : Place.IsUniformizer v π
       heckeSublattice hπ0 (fun i => (lam i : v.completion)) (some i) := by
     refine (mem_heckeSublattice_some hπ0 _).2 ⟨?_, ?_⟩
     · rw [Matrix.cons_val_zero]
-      exact b.2
+      exact b.property
     · have e : (π : v.completion)⁻¹ * ((lam i : v.completion) * b -
           (lam i : v.completion) * ![(b : v.completion), (lam i : v.completion) * b] 0) = 0 := by
         rw [Matrix.cons_val_zero]
         ring
       rw [Matrix.cons_val_one, Matrix.cons_val_zero, e]
       exact v.integers.zero_mem
-  refine mem_reduction.2 ⟨⟨_, vec2_mem_stdLattice b.2 (mul_mem (lam i).2 b.2)⟩, hmem,
+  refine mem_reduction.2 ⟨⟨_,
+      vec2_mem_stdLattice b.property (mul_mem (lam i).property b.property)⟩, hmem,
     funext (Fin.forall_fin_two.2 ⟨?_, ?_⟩)⟩
   · rw [reduce_apply_of_eq _ 0 (a := b) rfl]
     simp [heckeLineVec]
@@ -672,7 +673,7 @@ include k in
 public theorem reduction_heckeSublatticeEquivLine (hπ : Place.IsUniformizer v π)
     (hlam : Place.IsResidueSystem v π lam) (Λ' : {Λ' // IsHeckeSublattice (stdLattice v 2) Λ'}) :
     (heckeSublatticeEquivLine k hπ hlam Λ').submodule.restrictScalars v.integers =
-      reduction Λ'.1 := by
+      reduction Λ'.val := by
   obtain ⟨j, rfl⟩ := (bijective_heckeSublattice k hπ hlam).2 Λ'
   rw [heckeSublatticeEquivLine, Equiv.trans_apply, Equiv.ofBijective_symm_apply_apply,
     Equiv.ofBijective_apply, reduction_heckeSublattice k hπ j]
@@ -694,7 +695,7 @@ public theorem reduction_heckeSublatticeEquivLineOf (hπ : Place.IsUniformizer v
     (hlam : Place.IsResidueSystem v π lam) (h : GL (Fin 2) v.completion)
     (Λ' : {Λ' // IsHeckeSublattice (translate h (stdLattice v 2)) Λ'}) :
     (heckeSublatticeEquivLineOf k hπ hlam h Λ').submodule.restrictScalars v.integers =
-      reduction (translate h⁻¹ Λ'.1) :=
+      reduction (translate h⁻¹ Λ'.val) :=
   reduction_heckeSublatticeEquivLine k hπ hlam _
 
 end FunctionField

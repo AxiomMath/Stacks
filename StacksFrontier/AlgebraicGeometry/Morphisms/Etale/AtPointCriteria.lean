@@ -426,34 +426,34 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
           (letI := (f.residueFieldMap x).hom.toAlgebra
            Module.Finite (S.residueField (f x)) (X.residueField x) ∧
              Algebra.IsSeparable (S.residueField (f x)) (X.residueField x))),
-      ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.1)
-          (hUV : U.1 ≤ f ⁻¹ᵁ V.1),
-        letI : Algebra Γ(S, V.1) Γ(X, U.1) :=
+      ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.val)
+          (hUV : U.val ≤ f ⁻¹ᵁ V.val),
+        letI : Algebra Γ(S, V.val) Γ(X, U.val) :=
           (f.appLE V U hUV).hom.toAlgebra
-        Algebra.IsStandardSmoothOfRelativeDimension 0 Γ(S, V.1) Γ(X, U.1),
-      ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.1)
-          (hUV : U.1 ≤ f ⁻¹ᵁ V.1),
-        letI : Algebra Γ(S, V.1) Γ(X, U.1) :=
+        Algebra.IsStandardSmoothOfRelativeDimension 0 Γ(S, V.val) Γ(X, U.val),
+      ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.val)
+          (hUV : U.val ≤ f ⁻¹ᵁ V.val),
+        letI : Algebra Γ(S, V.val) Γ(X, U.val) :=
           (f.appLE V U hUV).hom.toAlgebra
         ∃ (n : ℕ) (P : Algebra.PreSubmersivePresentation
-            Γ(S, V.1) Γ(X, U.1) (Fin n) (Fin n)),
-          P.jacobian ∉ (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal,
-      ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.1)
-          (hUV : U.1 ≤ f ⁻¹ᵁ V.1),
-        IsStandardEtale (f.resLE V.1 U.1 hUV),
-      ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.1)
-          (hUV : U.1 ≤ f ⁻¹ᵁ V.1)
-          (p q : Γ(S, V.1)[X]),
+            Γ(S, V.val) Γ(X, U.val) (Fin n) (Fin n)),
+          P.jacobian ∉ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal,
+      ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.val)
+          (hUV : U.val ≤ f ⁻¹ᵁ V.val),
+        IsStandardEtale (f.resLE V.val U.val hUV),
+      ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.val)
+          (hUV : U.val ≤ f ⁻¹ᵁ V.val)
+          (p q : Γ(S, V.val)[X]),
         p.Monic ∧
-          ∃ e : Γ(X, U.1) ≃+* StandardEtale.StandardEtaleAlg Γ(S, V.1) p q,
+          ∃ e : Γ(X, U.val) ≃+* StandardEtale.StandardEtaleAlg Γ(S, V.val) p q,
             e.toRingHom.comp (f.appLE V U hUV).hom =
-              StandardEtale.standardEtaleMap Γ(S, V.1) p q ∧
+              StandardEtale.standardEtaleMap Γ(S, V.val) p q ∧
             e.symm ((Ideal.Quotient.mk
-              (Ideal.span {(algebraMap Γ(S, V.1)[X]
+              (Ideal.span {(algebraMap Γ(S, V.val)[X]
                 (Localization.Away q)) p}))
-              ((algebraMap Γ(S, V.1)[X] (Localization.Away q))
+              ((algebraMap Γ(S, V.val)[X] (Localization.Away q))
                 (derivative p))) ∉
-              (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal] := by
+              (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal] := by
   let C1 := EtaleAt f x
   let C2 := (f.stalkMap x).hom.Flat ∧
     EtaleAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)
@@ -472,32 +472,32 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
       (let := (f.residueFieldMap x).hom.toAlgebra
        Module.Finite (S.residueField (f x)) (X.residueField x) ∧
          Algebra.IsSeparable (S.residueField (f x)) (X.residueField x)))
-  let C8 := ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.1)
-      (hUV : U.1 ≤ f ⁻¹ᵁ V.1),
-    let : Algebra Γ(S, V.1) Γ(X, U.1) := (f.appLE V U hUV).hom.toAlgebra
-    Algebra.IsStandardSmoothOfRelativeDimension 0 Γ(S, V.1) Γ(X, U.1)
-  let C9 := ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.1)
-      (hUV : U.1 ≤ f ⁻¹ᵁ V.1),
-    let : Algebra Γ(S, V.1) Γ(X, U.1) := (f.appLE V U hUV).hom.toAlgebra
+  let C8 := ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.val)
+      (hUV : U.val ≤ f ⁻¹ᵁ V.val),
+    let : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V U hUV).hom.toAlgebra
+    Algebra.IsStandardSmoothOfRelativeDimension 0 Γ(S, V.val) Γ(X, U.val)
+  let C9 := ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.val)
+      (hUV : U.val ≤ f ⁻¹ᵁ V.val),
+    let : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V U hUV).hom.toAlgebra
     ∃ (n : ℕ) (P : Algebra.PreSubmersivePresentation
-        Γ(S, V.1) Γ(X, U.1) (Fin n) (Fin n)),
-      P.jacobian ∉ (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal
-  let C10 := ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.1)
-      (hUV : U.1 ≤ f ⁻¹ᵁ V.1),
-    IsStandardEtale (f.resLE V.1 U.1 hUV)
-  let C11 := ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.1)
-      (hUV : U.1 ≤ f ⁻¹ᵁ V.1)
-      (p q : Γ(S, V.1)[X]),
+        Γ(S, V.val) Γ(X, U.val) (Fin n) (Fin n)),
+      P.jacobian ∉ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal
+  let C10 := ∃ (U : X.affineOpens) (V : S.affineOpens) (_ : x ∈ U.val)
+      (hUV : U.val ≤ f ⁻¹ᵁ V.val),
+    IsStandardEtale (f.resLE V.val U.val hUV)
+  let C11 := ∃ (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.val)
+      (hUV : U.val ≤ f ⁻¹ᵁ V.val)
+      (p q : Γ(S, V.val)[X]),
     p.Monic ∧
-      ∃ e : Γ(X, U.1) ≃+* StandardEtale.StandardEtaleAlg Γ(S, V.1) p q,
+      ∃ e : Γ(X, U.val) ≃+* StandardEtale.StandardEtaleAlg Γ(S, V.val) p q,
         e.toRingHom.comp (f.appLE V U hUV).hom =
-            StandardEtale.standardEtaleMap Γ(S, V.1) p q ∧
+            StandardEtale.standardEtaleMap Γ(S, V.val) p q ∧
           e.symm ((Ideal.Quotient.mk
-            (Ideal.span {(algebraMap Γ(S, V.1)[X]
+            (Ideal.span {(algebraMap Γ(S, V.val)[X]
               (Localization.Away q)) p}))
-            ((algebraMap Γ(S, V.1)[X] (Localization.Away q))
+            ((algebraMap Γ(S, V.val)[X] (Localization.Away q))
               (derivative p))) ∉
-            (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal
+            (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal
   change List.TFAE [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11]
   let hSmooth := Stacks.Tag01V9NumericalCriterion.smoothAt_tfae f x
   let hEtale := etaleAt_iff_smoothAt_and_unramifiedAt f x
@@ -542,47 +542,47 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
     · rintro ⟨U, hU, hxU, V, hV, hUV, hEt⟩
       let U' : X.affineOpens := ⟨U, hU⟩
       let V' : S.affineOpens := ⟨V, hV⟩
-      let : Algebra Γ(S, V'.1) Γ(X, U'.1) :=
+      let : Algebra Γ(S, V'.val) Γ(X, U'.val) :=
         (f.appLE V' U' hUV).hom.toAlgebra
-      have hEtAlg : Algebra.Etale Γ(S, V'.1) Γ(X, U'.1) :=
+      have hEtAlg : Algebra.Etale Γ(S, V'.val) Γ(X, U'.val) :=
         RingHom.etale_algebraMap.mp hEt
       exact ⟨U', V', hxU, hUV,
         (Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero).mp hEtAlg⟩
     · rintro ⟨U, V, hxU, hUV, hStd⟩
-      let : Algebra Γ(S, V.1) Γ(X, U.1) := (f.appLE V U hUV).hom.toAlgebra
-      have hEtAlg : Algebra.Etale Γ(S, V.1) Γ(X, U.1) :=
+      let : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V U hUV).hom.toAlgebra
+      have hEtAlg : Algebra.Etale Γ(S, V.val) Γ(X, U.val) :=
         (Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero).mpr hStd
-      exact ⟨U.1, U.2, hxU, V.1, V.2, hUV, RingHom.etale_algebraMap.mpr hEtAlg⟩
+      exact ⟨U.val, U.property, hxU, V.val, V.property, hUV, RingHom.etale_algebraMap.mpr hEtAlg⟩
   -- Shrinking an affine open to the basic open of a function not vanishing at `x`.
-  have hbasic (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.1) (hUV : U.1 ≤ f ⁻¹ᵁ V.1)
-      (g : Γ(X, U.1)) (hg : g ∉ (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal) :
-      ∃ (W : X.affineOpens) (hWU : W.1 ≤ U.1) (_ : x ∈ W.1),
-        letI : Algebra Γ(S, V.1) Γ(X, U.1) := (f.appLE V U hUV).hom.toAlgebra
-        letI : Algebra Γ(X, U.1) Γ(X, W.1) := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
-        letI : Algebra Γ(S, V.1) Γ(X, W.1) := (f.appLE V W (hWU.trans hUV)).hom.toAlgebra
-        IsLocalization.Away g Γ(X, W.1) ∧ IsScalarTower Γ(S, V.1) Γ(X, U.1) Γ(X, W.1) := by
-    have hpre : U.2.primeIdealOf ⟨x, hxU⟩ ∈ U.2.fromSpec ⁻¹ᵁ X.basicOpen g := by
-      rw [U.2.fromSpec_preimage_basicOpen]
+  have hbasic (U : X.affineOpens) (V : S.affineOpens) (hxU : x ∈ U.val) (hUV : U.val ≤ f ⁻¹ᵁ V.val)
+      (g : Γ(X, U.val)) (hg : g ∉ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal) :
+      ∃ (W : X.affineOpens) (hWU : W.val ≤ U.val) (_ : x ∈ W.val),
+        letI : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V U hUV).hom.toAlgebra
+        letI : Algebra Γ(X, U.val) Γ(X, W.val) := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
+        letI : Algebra Γ(S, V.val) Γ(X, W.val) := (f.appLE V W (hWU.trans hUV)).hom.toAlgebra
+        IsLocalization.Away g Γ(X, W.val) ∧ IsScalarTower Γ(S, V.val) Γ(X, U.val) Γ(X, W.val) := by
+    have hpre : U.property.primeIdealOf ⟨x, hxU⟩ ∈ U.property.fromSpec ⁻¹ᵁ X.basicOpen g := by
+      rw [U.property.fromSpec_preimage_basicOpen]
       exact hg
-    have hx' : U.2.fromSpec (U.2.primeIdealOf ⟨x, hxU⟩) ∈ X.basicOpen g := hpre
-    refine ⟨⟨X.basicOpen g, U.2.basicOpen g⟩, X.basicOpen_le _,
-      by simpa [U.2.fromSpec_primeIdealOf] using hx', ?_⟩
-    let : Algebra Γ(S, V.1) Γ(X, U.1) := (f.appLE V U hUV).hom.toAlgebra
-    let : Algebra Γ(X, U.1) Γ(X, X.basicOpen g) :=
+    have hx' : U.property.fromSpec (U.property.primeIdealOf ⟨x, hxU⟩) ∈ X.basicOpen g := hpre
+    refine ⟨⟨X.basicOpen g, U.property.basicOpen g⟩, X.basicOpen_le _,
+      by simpa [U.property.fromSpec_primeIdealOf] using hx', ?_⟩
+    let : Algebra Γ(S, V.val) Γ(X, U.val) := (f.appLE V U hUV).hom.toAlgebra
+    let : Algebra Γ(X, U.val) Γ(X, X.basicOpen g) :=
       (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom.toAlgebra
-    let : Algebra Γ(S, V.1) Γ(X, X.basicOpen g) :=
+    let : Algebra Γ(S, V.val) Γ(X, X.basicOpen g) :=
       (f.appLE V (X.basicOpen g) ((X.basicOpen_le g).trans hUV)).hom.toAlgebra
-    refine ⟨by simpa using U.2.isLocalization_basicOpen g, ?_⟩
+    refine ⟨by simpa using U.property.isLocalization_basicOpen g, ?_⟩
     exact IsScalarTower.of_algebraMap_eq fun a =>
-      (congrArg (fun φ : Γ(S, V.1) ⟶ Γ(X, X.basicOpen g) => φ.hom a)
-        (Scheme.Hom.appLE_map (f := f) (U := V.1) (V := U.1) hUV
+      (congrArg (fun φ : Γ(S, V.val) ⟶ Γ(X, X.basicOpen g) => φ.hom a)
+        (Scheme.Hom.appLE_map (f := f) (U := V.val) (V := U.val) hUV
           (homOfLE (X.basicOpen_le g)).op)).symm
   have h19 : C1 ↔ C9 := by
     constructor
     · intro h
       obtain ⟨U, V, hxU, hUV, hStd⟩ := h18.mp h
-      let R := Γ(S, V.1)
-      let B := Γ(X, U.1)
+      let R := Γ(S, V.val)
+      let B := Γ(X, U.val)
       let : Algebra R B := (f.appLE V U hUV).hom.toAlgebra
       obtain ⟨ι, σ, hσ, hι, P, hPdim⟩ := hStd.out
       let : Finite σ := hσ
@@ -603,13 +603,13 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
         (Fintype.equivFin σ).symm
       let Q : Algebra.SubmersivePresentation R B (Fin n) (Fin n) := P.reindex eι eσ
       exact ⟨U, V, hxU, hUV, n, Q.toPreSubmersivePresentation,
-        Ideal.notMem_of_isUnit (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal Q.jacobian_isUnit⟩
+        Ideal.notMem_of_isUnit (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal Q.jacobian_isUnit⟩
     · rintro ⟨U, V, hxU, hUV, n, P, hnot⟩
-      let R := Γ(S, V.1)
-      let B := Γ(X, U.1)
+      let R := Γ(S, V.val)
+      let B := Γ(X, U.val)
       let : Algebra R B := (f.appLE V U hUV).hom.toAlgebra
       obtain ⟨W', hWU, hxW, _, _⟩ := hbasic U V hxU hUV P.jacobian hnot
-      let B' := Γ(X, W'.1)
+      let B' := Γ(X, W'.val)
       let : Algebra B B' := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
       let : Algebra R B' := (f.appLE V W' (hWU.trans hUV)).hom.toAlgebra
       let Q : Algebra.PreSubmersivePresentation R B' (Unit ⊕ Fin n) (Unit ⊕ Fin n) :=
@@ -639,19 +639,19 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
       exact ⟨⟨W, hW⟩, ⟨V, hV⟩, hxW, hWV, hStd⟩
     · rintro ⟨U, V, hxU, hUV, hStd⟩
       exact (etaleAt_iff_exists_isStandardEtale_restrict
-        f x V.1 V.2 (hUV hxU)).mpr ⟨U.1, U.2, hxU, hUV, hStd⟩
+        f x V.val V.property (hUV hxU)).mpr ⟨U.val, U.property, hxU, hUV, hStd⟩
   have h1b : C1 ↔ C11 := by
     constructor
     · intro h
       obtain ⟨U, V, hxU, hUV, hStd⟩ := h1a.mp h
-      let R := Γ(S, V.1)
-      let B := Γ(X, U.1)
-      let R₀ := Γ(V.1.toScheme, ⊤)
-      let B₀ := Γ(U.1.toScheme, ⊤)
-      let : Algebra R₀ B₀ := (f.resLE V.1 U.1 hUV).appTop.hom.toAlgebra
+      let R := Γ(S, V.val)
+      let B := Γ(X, U.val)
+      let R₀ := Γ(V.val.toScheme, ⊤)
+      let B₀ := Γ(U.val.toScheme, ⊤)
+      let : Algebra R₀ B₀ := (f.resLE V.val U.val hUV).appTop.hom.toAlgebra
       change Algebra.IsStandardEtale R₀ B₀ at hStd
-      let α : R₀ ≃+* R := V.1.topIso.commRingCatIsoToRingEquiv
-      let β : B₀ ≃+* B := U.1.topIso.commRingCatIsoToRingEquiv
+      let α : R₀ ≃+* R := V.val.topIso.commRingCatIsoToRingEquiv
+      let β : B₀ ≃+* B := U.val.topIso.commRingCatIsoToRingEquiv
       let pres : StandardEtalePresentation R₀ B₀ :=
         Algebra.IsStandardEtale.nonempty_standardEtalePresentation.some
       let P := pres.P
@@ -662,20 +662,20 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
       let e : B ≃+* StandardEtale.StandardEtaleAlg R p q :=
         β.symm.trans (pres.equivRing.toRingEquiv.trans
           (m.trans P'.equivAwayQuotient.toRingEquiv))
-      have hcompat : ∀ r : R, β ((f.resLE V.1 U.1 hUV).appTop.hom (α.symm r)) =
+      have hcompat : ∀ r : R, β ((f.resLE V.val U.val hUV).appTop.hom (α.symm r)) =
           (f.appLE V U hUV).hom r := by
         intro r
-        have htop : (f.resLE V.1 U.1 hUV).appTop =
-            V.1.topIso.hom ≫ f.appLE V U hUV ≫ U.1.topIso.inv := by
+        have htop : (f.resLE V.val U.val hUV).appTop =
+            V.val.topIso.hom ≫ f.appLE V U hUV ≫ U.val.topIso.inv := by
           simp [Scheme.Hom.appTop]
         calc
-          β ((f.resLE V.1 U.1 hUV).appTop.hom (α.symm r)) =
-              β ((V.1.topIso.hom ≫ f.appLE V U hUV ≫ U.1.topIso.inv).hom
+          β ((f.resLE V.val U.val hUV).appTop.hom (α.symm r)) =
+              β ((V.val.topIso.hom ≫ f.appLE V U hUV ≫ U.val.topIso.inv).hom
                 (α.symm r)) := congrArg β (congrArg (fun g : R₀ ⟶ B₀ => g (α.symm r)) htop)
           _ = (f.appLE V U hUV).hom r := by
-            change U.1.topIso.hom
-              ((V.1.topIso.hom ≫ f.appLE V U hUV ≫ U.1.topIso.inv)
-                (V.1.topIso.inv r)) = _
+            change U.val.topIso.hom
+              ((V.val.topIso.hom ≫ f.appLE V U hUV ≫ U.val.topIso.inv)
+                (V.val.topIso.inv r)) = _
             simp only [CommRingCat.comp_apply, CommRingCat.hom_inv_apply]
       let : Algebra R B := (f.appLE V U hUV).hom.toAlgebra
       have hcomm : e.toRingHom.comp (f.appLE V U hUV).hom =
@@ -684,12 +684,12 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
         intro r
         have hr := hcompat r
         have h0 : pres.equivRing.toRingEquiv
-            ((f.resLE V.1 U.1 hUV).appTop.hom (α.symm r)) =
+            ((f.resLE V.val U.val hUV).appTop.hom (α.symm r)) =
             algebraMap R₀ P.Ring (α.symm r) := by
           change pres.equivRing (algebraMap R₀ B₀ (α.symm r)) = _
           exact pres.equivRing.commutes (α.symm r)
         have hm : m (pres.equivRing.toRingEquiv
-            ((f.resLE V.1 U.1 hUV).appTop.hom (α.symm r))) =
+            ((f.resLE V.val U.val hUV).appTop.hom (α.symm r))) =
             (algebraMap R P'.Ring) r := by
           rw [h0]
           simpa using standardEtalePairMapRingEquiv_algebraMap P α (α.symm r)
@@ -717,10 +717,10 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
       have hder : IsUnit (φ p.derivative) :=
         isUnit_of_dvd_unit ⟨φ a, hbez.symm⟩ (hq.pow n)
       exact ⟨U, V, hxU, hUV, p, q, P'.monic_f, e, hcomm,
-        Ideal.notMem_of_isUnit (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal (hder.map e.symm)⟩
+        Ideal.notMem_of_isUnit (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal (hder.map e.symm)⟩
     · rintro ⟨U, V, hxU, hUV, p, q, hp, e, hcomm, hnot⟩
-      let R := Γ(S, V.1)
-      let B := Γ(X, U.1)
+      let R := Γ(S, V.val)
+      let B := Γ(X, U.val)
       let : Algebra R B := (f.appLE V U hUV).hom.toAlgebra
       let L := Localization.Away q
       let I₀ : Ideal R[X] := Ideal.span {p}
@@ -764,11 +764,11 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
         change (e.trans eQ.toRingEquiv).symm dᵢ = _
         rw [← hderQ]
         simp
-      have hnotB : dB ∉ (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal := by
+      have hnotB : dB ∉ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal := by
         rw [hdB]
         exact hnot
       obtain ⟨W', hWU, hxW, _, _⟩ := hbasic U V hxU hUV dB hnotB
-      let B' := Γ(X, W'.1)
+      let B' := Γ(X, W'.val)
       let : Algebra B B' := (X.presheaf.map (homOfLE hWU).op).hom.toAlgebra
       let : Algebra R B' := (f.appLE V W' (hWU.trans hUV)).hom.toAlgebra
       let A' := Localization.Away dᵢ
@@ -800,7 +800,8 @@ public theorem etaleAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
       have : Algebra.IsStandardEtale R B' :=
         Algebra.IsStandardEtale.of_equiv locIso.symm
       have hEtAlg : Algebra.Etale R B' := by infer_instance
-      exact ⟨W'.1, W'.2, hxW, V.1, V.2, hWU.trans hUV, RingHom.etale_algebraMap.mpr hEtAlg⟩
+      exact ⟨W'.val, W'.property, hxW, V.val, V.property, hWU.trans hUV,
+          RingHom.etale_algebraMap.mpr hEtAlg⟩
   refine List.tfae_of_forall (b := C1) ?_
   intro a ha
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ha

@@ -260,7 +260,7 @@ private theorem free_tensor_stage {M : Type u} [AddCommGroup M] [Module R M]
     (hfree : ∀ r ∈ s n, Module.Free (Localization.Away r) (LocalizedModule.Away r M)) :
     Module.Free (Stage s m) (Stage s m ⊗[R] M) := by
   refine free_pi_of_forall_free _ M fun f => ?_
-  refine free_tensor_awayLocalization (r := (f ⟨n, hnm⟩ : R)) ?_ (hfree _ (f ⟨n, hnm⟩).2)
+  refine free_tensor_awayLocalization (r := (f ⟨n, hnm⟩ : R)) ?_ (hfree _ (f ⟨n, hnm⟩).property)
   exact Finset.dvd_prod_of_mem (fun i => (f i : R)) (Finset.mem_univ _)
 
 /-- The colimit of the system of stages. -/

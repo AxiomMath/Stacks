@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.SeparatedTfae
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The local criterion for quasi-separatedness of a morphism of algebraic spaces
@@ -75,7 +76,7 @@ theorem quasiCompact_of_compactSpace_of_isAffine {W T : Scheme.{u}} (q : W ⟶ T
   rw [quasiCompact_iff_forall_isAffineOpen]
   intro U hU
   obtain ⟨s, hs, hUs⟩ := (isCompact_and_isOpen_iff_finite_and_eq_biUnion_basicOpen
-    (X := T) (U := (U : Set T))).1 ⟨hU.isCompact, U.2⟩
+    (X := T) (U := (U : Set T))).1 ⟨hU.isCompact, U.is_open'⟩
   have hpre : (q ⁻¹ᵁ U : Set W) = ⋃ i ∈ s, (W.basicOpen (q.appTop i) : Set W) := by
     simp only [Scheme.Hom.coe_preimage, hUs, Set.preimage_iUnion₂,
       ← Scheme.preimage_basicOpen_top]

@@ -176,7 +176,7 @@ noncomputable abbrev imF (U : Opens X) : Opens (sp U) ⥤ Opens X := U.isOpenEmb
 /-- The image under `j` of an open subset of `U` is contained in `U`. -/
 lemma imF_le (U : Opens X) (W : Opens (sp U)) : (imF U).obj W ≤ U := by
   rintro _ ⟨y, -, rfl⟩
-  exact y.2
+  exact y.property
 
 /-- For `V ⊆ U`, the image under `j` of the preimage `j⁻¹ V` is `V` again. -/
 lemma imF_map_eq {U : Opens X} {V : Opens X} (hV : V ≤ U) :
@@ -577,7 +577,7 @@ reads `(j_{p!}F)_x = ∅`. -/
 noncomputable def isInitialStalkExtendByInitial (F : Presheaf C (sp U)) {x : X} (hx : x ∉ U) :
     IsInitial ((extendByInitial U F).stalk x) := by
   change IsInitial (colimit ((OpenNhds.inclusion x).op ⋙ extendByInitial U F))
-  exact isInitialColimit _ fun V ↦ isInitial_obj U F fun hle ↦ hx (hle V.unop.2)
+  exact isInitialColimit _ fun V ↦ isInitial_obj U F fun hle ↦ hx (hle V.unop.property)
 
 /-- **The stalk of `j_{p!}F` at a point of `U` is the stalk of `F`.** -/
 noncomputable def stalkExtendByInitialIso (F : Presheaf C (sp U)) (x : sp U) :
@@ -672,7 +672,7 @@ isomorphism on the sections over every open `V ⊆ U`: by a triangle identity it
 to `U` is inverse to the unit at `j^{-1} G`, which is invertible. -/
 theorem isIso_counit_app_val_app_of_le (G : TopCat.Sheaf (Type u) X) {V : Opens X}
     (hV : V ≤ U) :
-    IsIso (((extendByInitialSheafAdjunction U).counit.app G).1.app (op V)) := by
+    IsIso (((extendByInitialSheafAdjunction U).counit.app G).hom.app (op V)) := by
   have := isIso_unit_extendByInitialSheafAdjunction (C := Type u) U
   have hu := NatIso.isIso_app_of_isIso (extendByInitialSheafAdjunction (C := Type u) U).unit
     ((Opens.sheafRestrict U).obj G)
@@ -680,7 +680,7 @@ theorem isIso_counit_app_val_app_of_le (G : TopCat.Sheaf (Type u) X) {V : Opens 
       ((extendByInitialSheafAdjunction U).counit.app G)) :=
     @isIso_of_hom_comp_eq_id _ _ _ _ _ hu _
       ((extendByInitialSheafAdjunction (C := Type u) U).right_triangle_components G)
-  have h : IsIso (((extendByInitialSheafAdjunction U).counit.app G).1.app
+  have h : IsIso (((extendByInitialSheafAdjunction U).counit.app G).hom.app
       (op ((imF U).obj ((Opens.map U.inclusion').obj V)))) :=
     NatIso.isIso_app_of_isIso ((sheafToPresheaf _ _).map
       ((Opens.sheafRestrict U).map ((extendByInitialSheafAdjunction U).counit.app G)))
@@ -712,14 +712,14 @@ theorem isIso_counit_app_extendByInitialSheafAdjunction (G : TopCat.Sheaf (Type 
     (hG : ∀ x : X, x ∉ U → IsEmpty (G.presheaf.stalk x)) :
     IsIso ((extendByInitialSheafAdjunction U).counit.app G) := by
   have hstalk : ∀ x : X, IsIso
-      ((stalkFunctor (Type u) x).map ((extendByInitialSheafAdjunction U).counit.app G).1) := by
+      ((stalkFunctor (Type u) x).map ((extendByInitialSheafAdjunction U).counit.app G).hom) := by
     intro x
     rw [isIso_iff_bijective]
     by_cases hx : x ∈ U
     · exact bijective_stalkFunctor_map_of_bijective_app_of_le _
         (fun V hV ↦ (isIso_iff_bijective _).1 (isIso_counit_app_val_app_of_le U G hV)) hx
     · have h₁ : IsEmpty (((extendByInitialSheafify U).obj
-          ((Opens.sheafRestrict U).obj G).1).presheaf.stalk x) :=
+          ((Opens.sheafRestrict U).obj G).obj).presheaf.stalk x) :=
         isEmpty_stalk_extendByInitialSheafify U _ hx
       have h₂ : IsEmpty (G.presheaf.stalk x) := hG x hx
       exact ⟨fun a ↦ h₁.elim a, fun b ↦ h₂.elim b⟩

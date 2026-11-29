@@ -39,6 +39,13 @@ makes the bijection `k`-linear for the vector-space structure of Stacks 06IH
 * [Stacks Project, Tag 06IH](https://stacks.math.columbia.edu/tag/06IH)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
+attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
@@ -50,9 +57,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Space
 
 universe w u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
 
 namespace Deformation.Examples
 

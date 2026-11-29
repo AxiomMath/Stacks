@@ -751,14 +751,14 @@ theorem mono_integralTransformIntegrand_map
       exists_comp_stalkMapL_eq_id φ.hom _ (hφ _)
   let e := Functor.isoWhiskerLeft (Scheme.Modules.pullback (pullback.fst X.hom Y.hom))
     ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-      ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.2 (K.obj)))
+      ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property (K.obj)))
   have hn := e.hom.naturality φ.hom
   have : Mono (e.hom.app A.obj) := inferInstanceAs (Mono (e.app A.obj).hom)
   have : Mono ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj (K.obj))).map φ.hom ≫
+          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))).map φ.hom ≫
         e.hom.app B.obj) := by
     rw [hn]
     exact @mono_comp _ _ _ _ _ _ _ _ h
@@ -776,13 +776,13 @@ theorem preservesFiniteColimits_integralTransformIntegrand
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj (K.obj))) :=
+          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) :=
     Stacks.SheafOfModules.TensorColimits.tensorLeft_preservesColimits J R' K.obj
   have h₁ : PreservesFiniteColimits
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj (K.obj))) :=
+          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have h₂ : PreservesFiniteColimits (Scheme.Modules.pullback (pullback.fst X.hom Y.hom)) :=
     inferInstance
@@ -806,7 +806,7 @@ theorem isStalkwiseSplitLeftExact_quasicoherentIntegralTransform [CompactSpace X
   have hzI : I.PreservesZeroMorphisms := by
     have : PreservesColimit (Functor.empty.{0} _) I := inferInstance
     exact Functor.preservesZeroMorphisms_of_preserves_initial_object (F := I)
-  have : I.Additive := rightExactFunctor_le_additiveFunctor _ _ I hI
+  have : I.Additive := preservesFiniteColimits_le_additiveFunctor _ _ I hI
   have htf : PreservesFiniteColimits I ↔ ∀ S : ShortComplex (Scheme.QuasicoherentModules X.left),
       S.ShortExact → (S.map I).Exact ∧ Epi (I.map S.g) :=
     (Functor.preservesFiniteColimits_tfae I).out 4 1

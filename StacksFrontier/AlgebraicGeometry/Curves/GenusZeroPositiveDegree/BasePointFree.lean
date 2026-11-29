@@ -103,7 +103,7 @@ nowhere vanishing section `s` makes multiplication `𝒪_X ⟶ ℒ` by `s` an is
 invertible module isomorphic to `𝒪_X` has degree zero. -/
 theorem nvOpen_ne_top_of_invertibleCurveDegree_pos [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hpos : 0 < invertibleCurveDegree k f hdim L) (s : Γ(L, ⊤)) :
     nvOpen L s ≠ ⊤ := by
   intro htop

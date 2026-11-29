@@ -125,10 +125,10 @@ which contains the identity is geometrically irreducible over that field. -/
 theorem geometricallyIrreducible_irreducibleComponent_of_identity
     (k : Type u) [Field k] (G : Scheme.{u}) (f : G ⟶ Spec (.of k))
     [GrpObj (Over.mk f)] (Z : irreducibleComponents G)
-    (he : Set.range (η[Over.mk f]).left ⊆ Z.1) :
+    (he : Set.range (η[Over.mk f]).left ⊆ Z.val) :
     GeometricallyIrreducible
       ((Scheme.IdealSheafData.vanishingIdeal
-        (⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩ :
+        (⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ :
           TopologicalSpace.Closeds G)).subschemeι ≫ f) := by
   let G₀ : Grp (Over (Spec (.of k))) := Grp.mk (Over.mk f)
   let eₖ := (Over.tensorUnit_left (C := Scheme) (X := Spec (.of k))).symm ▸
@@ -140,13 +140,13 @@ theorem geometricallyIrreducible_irreducibleComponent_of_identity
   let Gₖ : Grp (Over (Spec (.of K))) := (Over.pullback g).mapGrp.obj G₀
   obtain ⟨Cₖ, hCₖ, hCₖunique⟩ := existsUnique_identityComponent K Gₖ
   let Act := galoisActionOnGeometricIrreducibleComponents k K G₀.X
-  let Cbar : Act.V := ⟨Cₖ.1, Cₖ.2⟩
+  let Cbar : Act.V := ⟨Cₖ.val, Cₖ.property⟩
   have hfixed : ∀ σ : MulOpposite (K ≃ₐ[k] K),
       ConcreteCategory.hom (Act.ρ σ).asHom Cbar = Cbar := by
     intro σ
     let Y : irreducibleComponents Gₖ.X.left := ConcreteCategory.hom (Act.ρ σ).asHom Cbar
     have hY : identityPoint K Gₖ ∈ (Y : Set Gₖ.X.left) := by
-      change identityPoint K Gₖ ∈ (ConcreteCategory.hom (Act.ρ σ).asHom Cbar).1
+      change identityPoint K Gₖ ∈ (ConcreteCategory.hom (Act.ρ σ).asHom Cbar).val
       rw [galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe]
       exact ⟨identityPoint K Gₖ, hCₖ, by
         simpa [G₀, Gₖ, Act] using identityPoint_fixed_galoisAction k K G₀ σ.unop⟩

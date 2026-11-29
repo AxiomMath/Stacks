@@ -162,7 +162,7 @@ theorem smoothOfRelativeDimension_zeroScheme {k : Type u} [Field k] {G : Scheme.
     exact ⟨w', Z.subschemeι.isClosedEmbedding.injective (by rw [hcomp, hw', hy])⟩
   have hrangeO : Set.range e.base ⊆ (O : Set Z.subscheme) := by
     rintro _ ⟨q, rfl⟩
-    exact (hmem _).1 (by rw [Set.mem_preimage, hcomp]; exact ((Z.comap j).subschemeι q).2)
+    exact (hmem _).1 (by rw [Set.mem_preimage, hcomp]; exact ((Z.comap j).subschemeι q).property)
   -- `Z(t) ∩ N` is irreducible
   have hOirr : IsPreirreducible (O : Set Z.subscheme) :=
     @IsPreirreducible.of_subtype _ _ _ (inferInstanceAs (PreirreducibleSpace O.toScheme))

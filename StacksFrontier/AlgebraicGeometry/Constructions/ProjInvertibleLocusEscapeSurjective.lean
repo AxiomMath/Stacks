@@ -175,7 +175,7 @@ public theorem vertexPoint_notMem_twistInvertibleLocus :
   obtain ⟨d, c, g, hc, hg, rfl⟩ :=
     ProjStalkGlobalSections.exists_mk_of_mem_degreeZeroModuleAt E.naturalGrading _
       (vertexPoint E) hz₀
-  have hgP : vertexEval E g ≠ 0 := (notMem_vertexPoint_iff E hg).mp g.2
+  have hgP : vertexEval E g ≠ 0 := (notMem_vertexPoint_iff E hg).mp g.property
   have h3 : 3 ∣ d := by
     by_contra hn
     exact hgP (vertexEval_eq_zero_of_not_dvd E hn hg)
@@ -205,8 +205,8 @@ public theorem vertexPoint_notMem_twistInvertibleLocus :
   obtain ⟨u', hu'⟩ := hr'
   simp only [Submonoid.smul_def, Submonoid.coe_mul, Submonoid.coe_one, smul_eq_mul,
     one_mul] at hu hu'
-  have hu0 : (u : E.S) ≠ 0 := fun h0 => u.2 (h0 ▸ zero_mem _)
-  have hu0' : (u' : E.S) ≠ 0 := fun h0 => u'.2 (h0 ▸ zero_mem _)
+  have hu0 : (u : E.S) ≠ 0 := fun h0 => u.property (h0 ▸ zero_mem _)
+  have hu0' : (u' : E.S) ≠ 0 := fun h0 => u'.property (h0 ▸ zero_mem _)
   exact false_of_mul_eq E hgP ((notMem_vertexPoint_iff E r.den_mem_deg).mp r.den_mem)
     ((notMem_vertexPoint_iff E r'.den_mem_deg).mp r'.den_mem) hcP
     (mul_left_cancel₀ hu0 hu) (mul_left_cancel₀ hu0' hu')
@@ -353,7 +353,7 @@ public theorem mapHom_coverHom_surjective_and_not_range_subset_twistInvertibleLo
         (y : (mapDomain E.naturalGrading (projectiveGrading E) (coverHom E)).toScheme),
         (mapHom E.naturalGrading (projectiveGrading E) (coverHom E)).base y ∈
             AlgebraicGeometry.Proj.basicOpen E.naturalGrading f ↔
-          (y.1 : ProjectiveSpectrum (projectiveGrading E)) ∈
+          (y.val : ProjectiveSpectrum (projectiveGrading E)) ∈
             Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (projectiveGrading E))
               (twistingSheaf (projectiveGrading E) (d : ℤ))
               (degreeSection (projectiveGrading E) d

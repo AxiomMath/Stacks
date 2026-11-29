@@ -846,7 +846,6 @@ noncomputable def baseChangeTermEquiv
   letI := φ.toAlgebra
   ((Pi.basisFun A (Fin r)).baseChange B).equivFun
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The comparison `Stacks.Eta.DeterminantalIdeal.baseChangeTermEquiv` on a pure tensor:
 `b ⊗ x` has coordinates `k ↦ φ (x k) * b`. -/
 theorem baseChangeTermEquiv_tmul
@@ -883,7 +882,6 @@ theorem baseChangeTermEquiv_naturality
 
 universe u
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Base change of a bounded matrix complex realizes extension of scalars.** Extending the
 scalars of the cochain complex of a bounded complex `M^•` of finite free `A`-modules along
 `φ : A →+* B` gives the cochain complex of the base change `M^• ⊗_A B`, whose differentials are
@@ -898,8 +896,7 @@ noncomputable def baseChangeCochainIso
   obtain rfl : j = i + 1 := hij.symm
   ext x
   simp only [Functor.mapHomologicalComplex_obj_d, BoundedComplex.toCochainComplex_d,
-    LinearEquiv.toModuleIso, ModuleCat.hom_comp, ModuleCat.hom_ofHom,
-    LinearMap.comp_apply]
+    LinearEquiv.toModuleIso]
   convert! (baseChangeTermEquiv_naturality φ (M.d i) x).symm using 1
 
 private theorem pow_mul_ideal_eq_of_pow_mul_eq
@@ -1047,7 +1044,7 @@ private noncomputable def mappingConeInlIso
     {F G : CochainComplex C ℤ} (φ : F ⟶ G) (j : ℤ) (h : IsZero (G.X j)) :
     F.X (j + 1) ≅ (CochainComplex.mappingCone φ).X j where
   hom := (CochainComplex.mappingCone.inl φ).v (j + 1) j (by omega)
-  inv := (CochainComplex.mappingCone.fst φ).1.v j (j + 1) rfl
+  inv := (CochainComplex.mappingCone.fst φ).val.v j (j + 1) rfl
   hom_inv_id := by simp
   inv_hom_id := by
     have hz : (CochainComplex.mappingCone.snd φ).v j j (add_zero j) = 0 :=
@@ -1063,7 +1060,7 @@ private noncomputable def mappingConeInrIso
   inv := (CochainComplex.mappingCone.snd φ).v j j (add_zero j)
   hom_inv_id := by simp
   inv_hom_id := by
-    have hz : (CochainComplex.mappingCone.fst φ).1.v j (j + 1) rfl = 0 :=
+    have hz : (CochainComplex.mappingCone.fst φ).val.v j (j + 1) rfl = 0 :=
       h.eq_of_tgt _ _
     simpa only [hz, zero_comp, zero_add] using
       CochainComplex.mappingCone.id_X φ j (j + 1) rfl
@@ -1082,7 +1079,6 @@ private noncomputable def trivialBoundedComplexTermIso {A : Type*} [CommRing A]
   exact (LinearEquiv.funCongrLeft A A (finCongr hr).symm).toModuleIso ≪≫
     (LinearEquiv.funUnique (Fin 1) A A).toModuleIso
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem isIso_trivialBoundedComplex_d {A : Type*} [CommRing A] (j : ℤ) :
     IsIso ((trivialBoundedComplex (A := A) j).toCochainComplex.d j (j + 1)) := by
   let e := trivialBoundedComplexTermIso (A := A) j j (Or.inl rfl)

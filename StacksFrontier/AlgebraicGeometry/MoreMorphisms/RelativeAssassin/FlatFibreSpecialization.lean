@@ -107,7 +107,7 @@ theorem exists_isGenericPoint_specOfPoint_of_fibre_comap
     (hw.antisymm (specializes_iff_closure_subset.2
       (hη.2 isIrreducible_singleton.closure hw.closure_subset))).eq
   have hmin : P.asIdeal ∈ minimalPrimes T.tensor := by
-    refine ⟨⟨P.2, bot_le⟩, fun Q hQ hQP => ?_⟩
+    refine ⟨⟨P.isPrime, bot_le⟩, fun Q hQ hQP => ?_⟩
     let r : Spec T.tensor := ⟨Q, hQ.1⟩
     have hrP : r ⤳ P := (PrimeSpectrum.le_iff_specializes r P).mp hQP
     let xr := T.SpecTensorTo r
@@ -140,7 +140,7 @@ theorem exists_isGenericPoint_specOfPoint_of_fibre_comap
       irreducibleComponents (PrimeSpectrum T.tensor)
     rw [PrimeSpectrum.closure_singleton]
     refine PrimeSpectrum.zeroLocus_ideal_mem_irreducibleComponents.mpr ?_
-    rw [P'.2.radical]
+    rw [P'.isPrime.radical]
     exact hmin
   exact ⟨closure ({P} : Set (Spec T.tensor)), hcomp, isGenericPoint_closure⟩
 

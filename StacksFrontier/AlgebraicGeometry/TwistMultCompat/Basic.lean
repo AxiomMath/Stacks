@@ -81,8 +81,7 @@ open scoped TensorProduct
 
 namespace Stacks.AlgebraicGeometry.TwistMultCompat
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
-  TopCat.Presheaf.IsSheaf
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 universe u
 

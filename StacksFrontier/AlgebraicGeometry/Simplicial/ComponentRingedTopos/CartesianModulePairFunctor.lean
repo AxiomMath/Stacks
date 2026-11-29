@@ -540,7 +540,7 @@ theorem totalModule_hom_ext {M N : SheafOfModules.{u} (S.totalRingSheaf O)} {α 
         (S.componentRingSheaf (S.totalRingSheaf O) n)).map t) (h n))
 
 /-- The functor from cartesian modules to pairs is faithful. -/
-instance cartesianModulePairFunctor_faithful :
+theorem cartesianModulePairFunctor_faithful :
     (S.cartesianModulePairFunctor O).Faithful where
   map_injective {M N} {f g} hfg := by
     have h0 : S.componentModuleMap O f.hom ⦋0⦌ = S.componentModuleMap O g.hom ⦋0⦌ :=

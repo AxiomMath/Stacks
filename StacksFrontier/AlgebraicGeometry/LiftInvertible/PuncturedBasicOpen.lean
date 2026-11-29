@@ -209,7 +209,7 @@ theorem exists_mem_asIdeal_forall_not_irreducibleComponent_subset_zeroLocus
   have : Finite (irreducibleComponents (PrimeSpectrum R)) :=
     NoetherianSpace.finite_irreducibleComponents.to_subtype
   choose η hη using fun C : irreducibleComponents (PrimeSpectrum R) =>
-    QuasiSober.sober C.2.1 (isClosed_of_mem_irreducibleComponents _ C.2)
+    QuasiSober.sober C.property.1 (isClosed_of_mem_irreducibleComponents _ C.property)
   have hηmem : ∀ C : irreducibleComponents (PrimeSpectrum R),
       η C ∈ (C : Set (PrimeSpectrum R)) := by
     intro C
@@ -230,7 +230,7 @@ theorem exists_mem_asIdeal_forall_not_irreducibleComponent_subset_zeroLocus
     obtain ⟨y, hyne, hy⟩ := hspec
     have hsub' : (C : Set (PrimeSpectrum R)) ⊆ closure ({y} : Set (PrimeSpectrum R)) := by
       rw [hC]; exact Set.singleton_subset_iff.2 hy
-    have hback := C.2.2 isIrreducible_singleton.closure hsub'
+    have hback := C.property.2 isIrreducible_singleton.closure hsub'
     rw [hC] at hback
     exact hyne (hback (subset_closure rfl))
   obtain ⟨f, hfm, hf⟩ := Set.not_subset.mp hnot

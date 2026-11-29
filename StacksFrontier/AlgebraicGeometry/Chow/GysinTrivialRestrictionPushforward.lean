@@ -197,35 +197,35 @@ Only the points carrying a nonzero coefficient of `α'` are compared, and those 
 dimension `k + 1` because `α'` is a `(k+1)`-cycle. -/
 theorem properPushforward_extendCycleGroup_of_compatibleAt
     (hcomp : ∀ x' : X', relativeDimension C.dimensionFunction p' x' = k + 1 → ∀ y : Y,
-      (properPushforward C q' q g hg k (R'.cycleAt x')).1 y =
-        pushforwardWeight C p' p f x' * (R.cycleAt (f.base x')).1 y)
+      (properPushforward C q' q g hg k (R'.cycleAt x')).val y =
+        pushforwardWeight C p' p f x' * (R.cycleAt (f.base x')).val y)
     (α : CycleGroup C p' (k + 1)) :
     R.extendCycleGroup (properPushforward C p' p f hf (k + 1) α) =
       properPushforward C q' q g hg k (R'.extendCycleGroup α) := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y ↦ ?_)
   have hcptf : IsCompact (f.base ⁻¹' {i.base y}) :=
     f.isProperMap.isCompact_preimage isCompact_singleton
-  have hLHS : (R.extendCycleGroup (properPushforward C p' p f hf (k + 1) α)).1 y =
-      ∑ᶠ x' : X', α.1 x' * pushforwardWeight C p' p f x' * (R.cycleAt (f.base x')).1 y := by
-    rw [show (R.extendCycleGroup (properPushforward C p' p f hf (k + 1) α)).1 y =
+  have hLHS : (R.extendCycleGroup (properPushforward C p' p f hf (k + 1) α)).val y =
+      ∑ᶠ x' : X', α.val x' * pushforwardWeight C p' p f x' * (R.cycleAt (f.base x')).val y := by
+    rw [show (R.extendCycleGroup (properPushforward C p' p f hf (k + 1) α)).val y =
       R.toComponentRule.extendCoeff
-        (Function.locallyFinsupp.map f.base (pushforwardWeight C p' p f) f.isSpectralMap α.1)
+        (Function.locallyFinsupp.map f.base (pushforwardWeight C p' p f) f.isSpectralMap α.val)
         y from rfl,
       ComponentRule.extendCoeff_map_apply _ f.isSpectralMap f.isProperMap.isClosedMap _ _ y hcptf]
     exact finsum_congr fun _ ↦ rfl
   have hcptg : IsCompact (g.base ⁻¹' {y}) := g.isProperMap.isCompact_preimage isCompact_singleton
-  have hRHS : (properPushforward C q' q g hg k (R'.extendCycleGroup α)).1 y =
-      ∑ᶠ x' : X', α.1 x' * (properPushforward C q' q g hg k (R'.cycleAt x')).1 y := by
+  have hRHS : (properPushforward C q' q g hg k (R'.extendCycleGroup α)).val y =
+      ∑ᶠ x' : X', α.val x' * (properPushforward C q' q g hg k (R'.cycleAt x')).val y := by
     rw [properPushforward_apply_eq_map,
-      show (R'.extendCycleGroup α).1 =
-        R'.toComponentRule.extendCycle i'.continuous α.1 from rfl,
+      show (R'.extendCycleGroup α).val =
+        R'.toComponentRule.extendCycle i'.continuous α.val from rfl,
       ComponentRule.map_extendCycle_apply _ _ _ _ _ hcptg]
     exact finsum_congr fun _ ↦ rfl
   rw [hLHS, hRHS]
   refine finsum_congr fun x' ↦ ?_
-  by_cases hx : α.1 x' = 0
+  by_cases hx : α.val x' = 0
   · rw [hx, zero_mul, zero_mul, zero_mul]
-  · rw [hcomp x' ((mem_cyclesOfDimension_iff_forall_point C p' (k + 1) α.1).1 α.2 x' hx) y]
+  · rw [hcomp x' ((mem_cyclesOfDimension_iff_forall_point C p' (k + 1) α.val).1 α.property x' hx) y]
     ring
 
 end Assembly
@@ -320,9 +320,9 @@ theorem properPushforward_gysinCycleMapRule_cycleAt (x' : X')
         ((zeroScheme X L s).subschemeι ≫ p) (zeroSchemePullbackMap f L s)
         (zeroSchemePullbackMap_comp_structureMorphism f L s p p' hf) k
         ((gysinCycleMapRule C p' k ((Scheme.Modules.pullback f).obj L)
-          (AlgebraicGeometry.pullbackGlobalSections f L s)).cycleAt x')).1 y =
+          (AlgebraicGeometry.pullbackGlobalSections f L s)).cycleAt x')).val y =
       pushforwardWeight C p' p f x' *
-        ((gysinCycleMapRule C p k L s).cycleAt (f.base x')).1 y := by
+        ((gysinCycleMapRule C p k L s).cycleAt (f.base x')).val y := by
   by_cases hle : zeroScheme X L s ≤ integralComponentAt (f.base x')
   · -- The component lies inside the divisor: both sides are zero by construction.
     rw [gysinCycleMapRule_cycleAt_eq_zero_of_le C p' k _ _ x'

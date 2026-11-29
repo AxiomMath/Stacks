@@ -595,11 +595,11 @@ private theorem deformationMorphism_isHomLift
   have hbpoint : p.obj b.point = specOver B S hS iΛ b.algebra hB :=
     (congrArg p.obj hbval).symm.trans bf.property
   have hapost :
-      (congrArg (fun Y => (Over.post B.inclusion).obj Y) af.2).trans
+      (congrArg (fun Y => (Over.post B.inclusion).obj Y) af.property).trans
           (specOver_post B S hS iΛ a.algebra hA) = a.base := by
     apply Subsingleton.elim
   have hbpost :
-      (congrArg (fun Y => (Over.post B.inclusion).obj Y) bf.2).trans
+      (congrArg (fun Y => (Over.post B.inclusion).obj Y) bf.property).trans
           (specOver_post B S hS iΛ b.algebra hB) = b.base := by
     apply Subsingleton.elim
   have hapost_left := congrArg (congrArg Over.left) hapost
@@ -1033,12 +1033,12 @@ private theorem exists_pullbackCone_of_comparison
     (c.map a₂ d₂f)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ m₂.arrow)
     (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ (c.map a₂ d₂f))
-  have he₁ : e₁.hom.1 ≫ c.map a₁ d₁f = m₁.arrow :=
+  have he₁ : e₁.hom.val ≫ c.map a₁ d₁f = m₁.arrow :=
     Functor.fiberIsoOfCartesian_hom_fac (p := p) (z := df) (z' := c.obj a₁ d₁f)
       a₁ m₁.arrow (c.map a₁ d₁f)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₁ m₁.arrow)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₁ (c.map a₁ d₁f))
-  have he₂ : e₂.hom.1 ≫ c.map a₂ d₂f = m₂.arrow :=
+  have he₂ : e₂.hom.val ≫ c.map a₂ d₂f = m₂.arrow :=
     Functor.fiberIsoOfCartesian_hom_fac (p := p) (z := df) (z' := c.obj a₂ d₂f)
       a₂ m₂.arrow (c.map a₂ d₂f)
       (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p a₂ m₂.arrow)
@@ -1046,31 +1046,31 @@ private theorem exists_pullbackCone_of_comparison
   let pair : CategoricalPullback (c.pullbackFunctor a₁) (c.pullbackFunctor a₂) :=
     ⟨d₁f, d₂f, e₁.symm ≪≫ e₂⟩
   obtain ⟨src, ⟨bi⟩⟩ := Functor.EssSurj.mem_essImage E pair
-  let arrow₁ := bi.inv.fst.1 ≫ c.map p₁ src
-  let arrow₂ := bi.inv.snd.1 ≫ c.map p₂ src
-  have : p.IsHomLift (𝟙 _) bi.inv.fst.1 := bi.inv.fst.2
-  have : p.IsHomLift (𝟙 _) bi.inv.snd.1 := bi.inv.snd.2
+  let arrow₁ := bi.inv.fst.val ≫ c.map p₁ src
+  let arrow₂ := bi.inv.snd.val ≫ c.map p₂ src
+  have : p.IsHomLift (𝟙 _) bi.inv.fst.val := bi.inv.fst.property
+  have : p.IsHomLift (𝟙 _) bi.inv.snd.val := bi.inv.snd.property
   have : p.IsHomLift p₁ arrow₁ := IsHomLift.comp_lift_id_left' p
     (specOver B S hS iΛ d₁.algebra hA₁)
-    bi.inv.fst.1 p₁ (c.map p₁ src)
+    bi.inv.fst.val p₁ (c.map p₁ src)
   have : p.IsHomLift p₂ arrow₂ := IsHomLift.comp_lift_id_left' p
     (specOver B S hS iΛ d₂.algebra hA₂)
-    bi.inv.snd.1 p₂ (c.map p₂ src)
-  have hepair : e₁.hom.1 ≫ pair.iso.hom.1 = e₂.hom.1 := by
+    bi.inv.snd.val p₂ (c.map p₂ src)
+  have hepair : e₁.hom.val ≫ pair.iso.hom.val = e₂.hom.val := by
     have hh : e₁.hom ≫ pair.iso.hom = e₂.hom := by simp [pair]
-    simpa only [fiber_comp] using congrArg (fun z => z.1) hh
+    simpa only [fiber_comp] using congrArg (fun z => z.val) hh
   have pair_condition (t : 𝒳) (a : d₁.point ⟶ t) (b : d₂.point ⟶ t)
       (hab : m₁.arrow ≫ a = m₂.arrow ≫ b) :
-      c.map a₁ d₁f ≫ a = pair.iso.hom.1 ≫ c.map a₂ d₂f ≫ b := by
+      c.map a₁ d₁f ≫ a = pair.iso.hom.val ≫ c.map a₂ d₂f ≫ b := by
     apply (cancel_epi (Functor.Fiber.fiberInclusion.map e₁.hom)).1
-    change e₁.hom.1 ≫ _ = e₁.hom.1 ≫ _
+    change e₁.hom.val ≫ _ = e₁.hom.val ≫ _
     simpa only [← Category.assoc, he₁, hepair, he₂] using hab
   have hcomm : m₁.arrow ≫ arrow₁ = m₂.arrow ≫ arrow₂ := by
     have hh := pair_map_condition c a₁ a₂ bi.inv (c.map p₁ src) (c.map p₂ src)
       (square_fac_val p c a₁ a₂ p₁ p₂ hsq src).symm
-    have hh' := congrArg (fun z => e₁.hom.1 ≫ z) hh
-    change e₁.hom.1 ≫ c.map a₁ d₁f ≫ bi.inv.fst.1 ≫ c.map p₁ src =
-      e₁.hom.1 ≫ pair.iso.hom.1 ≫ c.map a₂ d₂f ≫ bi.inv.snd.1 ≫ c.map p₂ src at hh'
+    have hh' := congrArg (fun z => e₁.hom.val ≫ z) hh
+    change e₁.hom.val ≫ c.map a₁ d₁f ≫ bi.inv.fst.val ≫ c.map p₁ src =
+      e₁.hom.val ≫ pair.iso.hom.val ≫ c.map a₂ d₂f ≫ bi.inv.snd.val ≫ c.map p₂ src at hh'
     simp only [← Category.assoc, he₁, hepair, he₂] at hh'
     simpa only [arrow₁, arrow₂, Category.assoc] using hh'
   let rP := specOverResidueMap B S hS iΛ P hPsite hK
@@ -1081,13 +1081,13 @@ private theorem exists_pullbackCone_of_comparison
     dsimp only [rP]
     rw [← specOverResidueMap_comp B S hS iΛ hPsite hA₁ hK hP]
     exact IsHomLift.comp p r₁ p₁ d₁.arrow arrow₁
-  let srcBase : (p ⋙ Over.post B.inclusion).obj src.1 =
+  let srcBase : (p ⋙ Over.post B.inclusion).obj src.val =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ P)) ≫ iΛ) :=
-    (congrArg (Over.post B.inclusion).obj src.2).trans
+    (congrArg (Over.post B.inclusion).obj src.property).trans
       (specOver_post B S hS iΛ P hPsite)
   let z : DeformationObject iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀ := {
     algebra := P
-    point := src.1
+    point := src.val
     arrow := d₁.arrow ≫ arrow₁
     base := srcBase
     arrow_base := (map_lift_fac p (Over.post B.inclusion ⋙ Over.forget S)

@@ -87,19 +87,19 @@ derivation of `R`. -/
 private noncomputable def derivationPoint
     {R : CompleteLocalAlgCat.{u, max v w, w} Λ k} (D : ResidueDerivation R) :
     (restrictedCoyoneda R).obj (artinianDualNumbers.{u, w, v} Λ k) :=
-  (derivationPointWithApply.{u, v, w} D).1
+  (derivationPointWithApply.{u, v, w} D).val
 
 /-- The residue component of `Deformation.derivationPoint D` is the residue map of `R`. -/
 private theorem derivationPoint_fst
     {R : CompleteLocalAlgCat.{u, max v w, w} Λ k} (D : ResidueDerivation R) (r : R) :
     ((derivationPoint.{u, v, w} D).hom r).fst = residueHom R r :=
-  (derivationPointWithApply.{u, v, w} D).2.1 r
+  (derivationPointWithApply.{u, v, w} D).property.1 r
 
 /-- The square-zero component of `Deformation.derivationPoint D` is `D`. -/
 private theorem derivationPoint_snd
     {R : CompleteLocalAlgCat.{u, max v w, w} Λ k} (D : ResidueDerivation R) (r : R) :
     ((derivationPoint.{u, v, w} D).hom r).snd.down = D r :=
-  (derivationPointWithApply.{u, v, w} D).2.2 r
+  (derivationPointWithApply.{u, v, w} D).property.2 r
 
 /-- Two derivations restricting to the same derivation along a morphism give the same point
 after precomposition with that morphism. -/
@@ -200,10 +200,10 @@ public theorem isMinimalVersal_of_hasBijectiveDifferentialOnDerivationOrbits
     have hq : residueHom ξ.base (f.base.hom s) = a := by
       change ξ.base.residueEquiv (residue ξ.base (f.base.hom s)) = a
       rw [f.base.residue_comm s, hs, hr]
-    simpa only [hq, Derivation.zero_apply] using add_eq_left.mp hsum
+    simpa only [hq, zero_apply] using add_eq_left.mp hsum
   let : Algebra ξ.base k := (residueAlgHom ξ.base).toRingHom.toAlgebra
   refine Derivation.ext fun r ↦ ?_
-  simpa only [residueDerivationToDerivations_apply, hδ, Derivation.zero_apply, add_zero] using
+  simpa only [residueDerivationToDerivations_apply, hδ, zero_apply, add_zero] using
     (hOrbit r).symm
 
 /-- Any two versal formal objects whose differentials are bijective on derivation orbits are

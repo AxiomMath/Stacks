@@ -66,9 +66,9 @@ attribute [local instance] isInvertible_update
 
 /-- The two members of a pair of invertible modules are invertible. -/
 public instance isInvertible_vecCons_two {X : Scheme.{u}} (A B : X.Modules)
-    [hA : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 A]
-    [hB : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 B] (j : Fin 2) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (![A, B] j) :=
+    [hA : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property A]
+    [hB : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property B] (j : Fin 2) :
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (![A, B] j) :=
   Fin.cases hA (fun j => Fin.cases hB (fun j => j.elim0) j) j
 
 section Pairing
@@ -77,26 +77,28 @@ variable (k : Type u) [Field k] {S : Scheme.{u}} (p : S ⟶ Spec (.of k)) [IsPro
 
 /-- **The intersection pairing on a surface is symmetric**: `(𝓐 𝓑 · S) = (𝓑 𝓐 · S)`. -/
 public theorem intersectionNumber_vecCons_comm (hS : topologicalKrullDim S ≤ (2 : ℕ))
-    (A B : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B] :
+    (A B : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property B] :
     intersectionNumber k p (𝟙 S) 2 hS ![A, B] = intersectionNumber k p (𝟙 S) 2 hS ![B, A] := by
   rw [← intersectionNumber_comp_perm k p (𝟙 S) 2 hS ![A, B] (Equiv.swap 0 1)]
   exact intersectionNumber_congr_family k p (𝟙 S) 2 hS (funext fun j => by fin_cases j <;> rfl)
 
 /-- **The intersection pairing in the first slot is an isomorphism invariant.** -/
 public theorem intersectionNumber_vecCons_congr_left (hS : topologicalKrullDim S ≤ (2 : ℕ))
-    {A A' : S.Modules} (B : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A']
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B] (e : A ≅ A') :
+    {A A' : S.Modules} (B : S.Modules) [SheafOfModules.IsInvertible S.presheaf
+        S.ringCatSheaf.property A]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A']
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property B] (e : A ≅ A') :
     intersectionNumber k p (𝟙 S) 2 hS ![A, B] = intersectionNumber k p (𝟙 S) 2 hS ![A', B] :=
   intersectionNumber_eq_of_iso_at k p (𝟙 S) 2 hS ![A, B] ![A', B] 0
     (fun q hq => by fin_cases q <;> first | exact absurd rfl hq | rfl) e
 
 /-- **The intersection pairing in the second slot is an isomorphism invariant.** -/
 public theorem intersectionNumber_vecCons_congr_right (hS : topologicalKrullDim S ≤ (2 : ℕ))
-    (A : S.Modules) {B B' : S.Modules} [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B'] (e : B ≅ B') :
+    (A : S.Modules) {B B' : S.Modules} [SheafOfModules.IsInvertible S.presheaf
+        S.ringCatSheaf.property A]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property B]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property B'] (e : B ≅ B') :
     intersectionNumber k p (𝟙 S) 2 hS ![A, B] = intersectionNumber k p (𝟙 S) 2 hS ![A, B'] :=
   intersectionNumber_eq_of_iso_at k p (𝟙 S) 2 hS ![A, B] ![A, B'] 1
     (fun q hq => by fin_cases q <;> first | exact absurd rfl hq | rfl) e
@@ -104,9 +106,9 @@ public theorem intersectionNumber_vecCons_congr_right (hS : topologicalKrullDim 
 /-- **The intersection pairing is additive in the second slot** ([Stacks, Tag 0BER]):
 `(𝓨 · 𝓜 ⊗ 𝓝) = (𝓨 · 𝓜) + (𝓨 · 𝓝)`. -/
 public theorem intersectionNumber_vecCons_tensor_right (hS : topologicalKrullDim S ≤ (2 : ℕ))
-    (Y M N : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 M]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 N] :
+    (Y M N : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property Y]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property M]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property N] :
     intersectionNumber k p (𝟙 S) 2 hS ![Y, Scheme.Modules.tensorObj M N] =
       intersectionNumber k p (𝟙 S) 2 hS ![Y, M] + intersectionNumber k p (𝟙 S) 2 hS ![Y, N] := by
   have e1 : Function.update ![Y, Scheme.Modules.tensorObj M N] 1 M = ![Y, M] :=
@@ -120,8 +122,8 @@ public theorem intersectionNumber_vecCons_tensor_right (hS : topologicalKrullDim
 
 /-- Pulling back along the identity does not change the second slot of the pairing. -/
 private theorem intersectionNumber_vecCons_pullback_id_right (hS : topologicalKrullDim S ≤ (2 : ℕ))
-    (A B : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B] :
+    (A B : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property B] :
     intersectionNumber k p (𝟙 S) 2 hS ![A, (Scheme.Modules.pullback (𝟙 S)).obj B] =
       intersectionNumber k p (𝟙 S) 2 hS ![A, B] :=
   intersectionNumber_vecCons_congr_right k p hS A ((Scheme.Modules.pullbackId S).app B)
@@ -132,8 +134,8 @@ variable [IsIntegral S]
 `(g^*𝓐 · g^*𝓑) = (𝓐 · 𝓑)`.  This is `AlgebraicGeometry.intersectionNumber_pullback_of_isIso`. -/
 public theorem intersectionNumber_pullback_vecCons (hS : topologicalKrullDim S = (2 : ℕ))
     (g : S ⟶ S) [IsIso g] (hg : g ≫ p = p) (A B : S.Modules)
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B] :
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property B] :
     intersectionNumber k p (𝟙 S) 2 hS.le
         ![(Scheme.Modules.pullback g).obj A, (Scheme.Modules.pullback g).obj B] =
       intersectionNumber k p (𝟙 S) 2 hS.le ![A, B] := by
@@ -145,8 +147,8 @@ public theorem intersectionNumber_pullback_vecCons (hS : topologicalKrullDim S =
 `(𝓧 · g^*𝓜) = ((g⁻¹)^*𝓧 · 𝓜)` for an automorphism `g` of `S` over `k`. -/
 public theorem intersectionNumber_vecCons_pullback_right (hS : topologicalKrullDim S = (2 : ℕ))
     (g : S ≅ S) (hg : g.hom ≫ p = p) (X M : S.Modules)
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 X]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 M] :
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property X]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property M] :
     intersectionNumber k p (𝟙 S) 2 hS.le ![X, (Scheme.Modules.pullback g.hom).obj M] =
       intersectionNumber k p (𝟙 S) 2 hS.le ![(Scheme.Modules.pullback g.inv).obj X, M] := by
   have hginv : g.inv ≫ p = p := (Iso.inv_comp_eq g).mpr hg.symm
@@ -159,8 +161,8 @@ public theorem intersectionNumber_vecCons_pullback_right (hS : topologicalKrullD
 `((g⁻¹)^*𝓧 · 𝓜) = (𝓧 · g^*𝓜)`. -/
 public theorem intersectionNumber_vecCons_pullback_inv_left (hS : topologicalKrullDim S = (2 : ℕ))
     (g : S ≅ S) (hg : g.hom ≫ p = p) (X M : S.Modules)
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 X]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 M] :
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property X]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property M] :
     intersectionNumber k p (𝟙 S) 2 hS.le ![(Scheme.Modules.pullback g.inv).obj X, M] =
       intersectionNumber k p (𝟙 S) 2 hS.le ![X, (Scheme.Modules.pullback g.hom).obj M] :=
   (intersectionNumber_vecCons_pullback_right k p hS g hg X M).symm
@@ -168,8 +170,8 @@ public theorem intersectionNumber_vecCons_pullback_inv_left (hS : topologicalKru
 /-- Moving an automorphism `a` across the pairing when pulling back along `a ≫ b`. -/
 private theorem intersectionNumber_vecCons_pullback_comp_right
     (hS : topologicalKrullDim S = (2 : ℕ)) (a b : S ≅ S) (ha : a.hom ≫ p = p)
-    (X M : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 X]
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 M] :
+    (X M : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property X]
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property M] :
     intersectionNumber k p (𝟙 S) 2 hS.le ![X, (Scheme.Modules.pullback (a.hom ≫ b.hom)).obj M] =
       intersectionNumber k p (𝟙 S) 2 hS.le
         ![(Scheme.Modules.pullback a.inv).obj X, (Scheme.Modules.pullback b.hom).obj M] :=
@@ -182,7 +184,8 @@ private theorem intersectionNumber_vecCons_pullback_comp_right
 self-intersection**: `g^*𝓐` is ample and `(g^*𝓐 · g^*𝓐) = (𝓐 · 𝓐)`. -/
 public theorem isAmple_pullback_and_intersectionNumber_eq (hS : topologicalKrullDim S = (2 : ℕ))
     (g : S ⟶ S) [IsIso g] (hg : g ≫ p = p) (A : S.Modules)
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A] (hA : Scheme.Modules.IsAmple S A) :
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property
+        A] (hA : Scheme.Modules.IsAmple S A) :
     Scheme.Modules.IsAmple S ((Scheme.Modules.pullback g).obj A) ∧
       intersectionNumber k p (𝟙 S) 2 hS.le
           ![(Scheme.Modules.pullback g).obj A, (Scheme.Modules.pullback g).obj A] =
@@ -211,27 +214,28 @@ These are the relations satisfied, up to numerical equivalence, by the three pen
 cyclic permutation of the factors and the covering involution of the second projection on a
 cyclically symmetric smooth `(2, 2, 2)`-hypersurface of `ℙ^1 × ℙ^1 × ℙ^1`. -/
 public structure WehlerRelations (H : Fin 3 → S.Modules)
-    [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 (H i)] (A : S.Modules)
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A] (ρ σ : Aut S) : Prop where
+    [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property (H i)] (A : S.Modules)
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A] (ρ σ : Aut S) : Prop where
   hom_ρ : ρ.asIso.hom ≫ p = p
   hom_σ : σ.asIso.hom ≫ p = p
   isAmple : Scheme.Modules.IsAmple S A
-  pair_ample : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y],
+  pair_ample : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property Y],
     intersectionNumber k p (𝟙 S) 2 hS.le ![Y, A] =
       intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 0] +
         intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 1] +
           intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 2]
-  pair_ρ : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y]
+  pair_ρ : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property Y]
     (i : Fin 3),
       intersectionNumber k p (𝟙 S) 2 hS.le ![Y, (Scheme.Modules.pullback ρ.asIso.hom).obj (H i)] =
         intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H (i + 1)]
-  pair_σ_zero : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y],
+  pair_σ_zero : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf
+      S.ringCatSheaf.property Y],
     intersectionNumber k p (𝟙 S) 2 hS.le ![Y, (Scheme.Modules.pullback σ.asIso.hom).obj (H 0)] =
       intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 0]
-  pair_σ_one : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y],
+  pair_σ_one : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property Y],
     intersectionNumber k p (𝟙 S) 2 hS.le ![Y, (Scheme.Modules.pullback σ.asIso.hom).obj (H 1)] =
       intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 1]
-  pair_σ_two : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y],
+  pair_σ_two : ∀ (Y : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property Y],
     intersectionNumber k p (𝟙 S) 2 hS.le ![Y, (Scheme.Modules.pullback σ.asIso.hom).obj (H 2)] +
         intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 2] =
       2 * intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 0] +
@@ -240,8 +244,8 @@ public structure WehlerRelations (H : Fin 3 → S.Modules)
 namespace WehlerRelations
 
 variable {k p hS} {H : Fin 3 → S.Modules}
-  [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 (H i)] {A : S.Modules}
-  [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A] {ρ σ : Aut S}
+  [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property (H i)] {A : S.Modules}
+  [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A] {ρ σ : Aut S}
 
 omit [IsIntegral S] in
 /-- The self-intersection of the ample module is the sum of the entries of the intersection
@@ -389,7 +393,7 @@ public theorem pow_hom_comp (h : WehlerRelations k p hS H A ρ σ) (n : ℕ) :
 /-- **The action of `τ = σ ∘ ρ` on the three pencils**, against an arbitrary invertible module:
 `τ^*𝓗_0 ≡ 𝓗_1`, `τ^*𝓗_1 ≡ 𝓗_2` and `τ^*𝓗_2 ≡ 2 𝓗_1 + 2 𝓗_2 - 𝓗_0`. -/
 public theorem pair_mul_pullback (h : WehlerRelations k p hS H A ρ σ) (Y : S.Modules)
-    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 Y] :
+    [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property Y] :
     intersectionNumber k p (𝟙 S) 2 hS.le
         ![Y, (Scheme.Modules.pullback (σ * ρ).asIso.hom).obj (H 0)] =
         intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 1] ∧
@@ -401,7 +405,7 @@ public theorem pair_mul_pullback (h : WehlerRelations k p hS H A ρ σ) (Y : S.M
         2 * intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 1] +
           2 * intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 2] -
             intersectionNumber k p (𝟙 S) 2 hS.le ![Y, H 0] := by
-  have hM : ∀ (M : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 M],
+  have hM : ∀ (M : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property M],
       intersectionNumber k p (𝟙 S) 2 hS.le ![Y, (Scheme.Modules.pullback (σ * ρ).asIso.hom).obj M] =
         intersectionNumber k p (𝟙 S) 2 hS.le
           ![(Scheme.Modules.pullback ρ.asIso.inv).obj Y,
@@ -445,7 +449,8 @@ public theorem pair_pow_succ_pullback (h : WehlerRelations k p hS H A ρ σ) (n 
           ![A, (Scheme.Modules.pullback ((σ * ρ) ^ n).asIso.hom).obj (H 0)]) := by
   set g := (σ * ρ) ^ n with hg
   have hgp : g.asIso.hom ≫ p = p := h.pow_hom_comp n
-  have hsplit : ∀ (M : S.Modules) [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 M],
+  have hsplit : ∀ (M : S.Modules)
+      [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property M],
       intersectionNumber k p (𝟙 S) 2 hS.le
           ![A, (Scheme.Modules.pullback ((σ * ρ) ^ (n + 1)).asIso.hom).obj M] =
         intersectionNumber k p (𝟙 S) 2 hS.le
@@ -538,7 +543,8 @@ public theorem pow_ne_one (h : WehlerRelations k p hS H A ρ σ) {n : ℕ} (hn :
 with Wehler relations, the ample invertible modules `𝓐` and `𝓝 = (τ^n)^*𝓐` have the fixed
 self-intersections `(𝓐 · 𝓐)`, while `(𝓐 · 𝓝)` exceeds any given integer for suitable `n`. -/
 public theorem exists_isAmple_intersectionNumber_gt (h : WehlerRelations k p hS H A ρ σ)
-    (N : ℤ) : ∃ (B : S.Modules) (_ : SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 B),
+    (N : ℤ) : ∃ (B : S.Modules) (_ : SheafOfModules.IsInvertible S.presheaf
+        S.ringCatSheaf.property B),
       Scheme.Modules.IsAmple S B ∧
       intersectionNumber k p (𝟙 S) 2 hS.le ![B, B] =
         intersectionNumber k p (𝟙 S) 2 hS.le ![A, A] ∧

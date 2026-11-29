@@ -70,7 +70,7 @@ theorem mem_range_towerPoint_of_isIntegralElem (m : ℕ) {z : Omega k}
   have : FaithfulSMul (Ring F) A := (faithfulSMul_iff_algebraMap_injective _ _).mpr fun a b h ↦
     towerPoint_injective k m (congrArg Subtype.val h)
   have : IsFractionRing (Ring F) A := IsFractionRing.of_field _ _ fun a ↦ by
-    obtain ⟨r, s, hrs⟩ := (mem_adjoin_simple_iff F (a : Omega k)).mp a.2
+    obtain ⟨r, s, hrs⟩ := (mem_adjoin_simple_iff F (a : Omega k)).mp a.property
     refine ⟨algebraMap F[X] (Ring F) r, algebraMap F[X] (Ring F) s, Subtype.ext ?_⟩
     change (a : Omega k) = towerPoint k m _ / towerPoint k m _
     rw [towerPoint_algebraMap, towerPoint_algebraMap, ← aeval_def, ← aeval_def, hrs]

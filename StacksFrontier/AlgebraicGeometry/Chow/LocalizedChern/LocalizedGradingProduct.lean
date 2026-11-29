@@ -216,13 +216,13 @@ def localizedGradingCutoffMul (r : ℕ) (hr : p + q ≤ r + 1)
     (a : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf p)
     (b : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf q) :
     localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf r :=
-  (fun n => ∑ i ∈ Finset.Icc 0 n.1,
+  (fun n => ∑ i ∈ Finset.Icc 0 n.val,
       bivariantClassDegreeCongr C _ sX sX (𝟙 X) (Category.id_comp sX) (by omega)
         ((localizedGradingPush C sZ sX f hf a i).mulId C sX
-          (localizedGradingPush C sZ sX f hf b (n.1 - i))),
-    fun n => ∑ i ∈ Finset.Icc 0 n.1,
+          (localizedGradingPush C sZ sX f hf b (n.val - i))),
+    fun n => ∑ i ∈ Finset.Icc 0 n.val,
       bivariantClassDegreeCongr C _ sZ sX f hf (by omega)
-        (localizedGradingTerm C sZ sX f hf a b (n := n.1) (by have := n.2; omega) i))
+        (localizedGradingTerm C sZ sX f hf a b (n := n.val) (by have := n.property; omega) i))
 
 /-- **Stacks 0FA0, the multiplication `A⁽ᵖ⁾(Z ⟶ X) × A⁽ᑫ⁾(Z ⟶ X) ⟶ A⁽ᵖ⁺ᑫ⁾(Z ⟶ X)`.** The
 component of degree `n` of the product of `a` and `b` is the sum over `i + j = n` of:
@@ -246,10 +246,10 @@ theorem localizedGradingCutoffMul_fst {r : ℕ} (hr : p + q ≤ r + 1)
     (a : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf p)
     (b : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf q)
     (n : {n : ℤ // n < (r : ℤ)}) :
-    (localizedGradingCutoffMul C sZ sX f hf r hr a b).1 n = ∑ i ∈ Finset.Icc 0 n.1,
+    (localizedGradingCutoffMul C sZ sX f hf r hr a b).1 n = ∑ i ∈ Finset.Icc 0 n.val,
       bivariantClassDegreeCongr C _ sX sX (𝟙 X) (Category.id_comp sX) (by omega)
         ((localizedGradingPush C sZ sX f hf a i).mulId C sX
-          (localizedGradingPush C sZ sX f hf b (n.1 - i))) :=
+          (localizedGradingPush C sZ sX f hf b (n.val - i))) :=
   rfl
 
 /-- **The components of degree `n ≥ r` of the product with output cutoff `r`**:
@@ -259,9 +259,9 @@ theorem localizedGradingCutoffMul_snd {r : ℕ} (hr : p + q ≤ r + 1)
     (a : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf p)
     (b : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf q)
     (n : {n : ℤ // (r : ℤ) ≤ n}) :
-    (localizedGradingCutoffMul C sZ sX f hf r hr a b).2 n = ∑ i ∈ Finset.Icc 0 n.1,
+    (localizedGradingCutoffMul C sZ sX f hf r hr a b).2 n = ∑ i ∈ Finset.Icc 0 n.val,
       bivariantClassDegreeCongr C _ sZ sX f hf (by omega)
-        (localizedGradingTerm C sZ sX f hf a b (n := n.1) (by have := n.2; omega) i) :=
+        (localizedGradingTerm C sZ sX f hf a b (n := n.val) (by have := n.property; omega) i) :=
   rfl
 
 /-- **The components of degree `n < p + q` of the product of Stacks 0FA0**:
@@ -270,10 +270,10 @@ theorem localizedGradingMul_fst
     (a : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf p)
     (b : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf q)
     (n : {n : ℤ // n < ((p + q : ℕ) : ℤ)}) :
-    (localizedGradingMul C sZ sX f hf a b).1 n = ∑ i ∈ Finset.Icc 0 n.1,
+    (localizedGradingMul C sZ sX f hf a b).1 n = ∑ i ∈ Finset.Icc 0 n.val,
       bivariantClassDegreeCongr C _ sX sX (𝟙 X) (Category.id_comp sX) (by omega)
         ((localizedGradingPush C sZ sX f hf a i).mulId C sX
-          (localizedGradingPush C sZ sX f hf b (n.1 - i))) :=
+          (localizedGradingPush C sZ sX f hf b (n.val - i))) :=
   rfl
 
 /-- **The components of degree `n ≥ p + q` of the product of Stacks 0FA0**:
@@ -283,9 +283,9 @@ theorem localizedGradingMul_snd
     (a : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf p)
     (b : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf q)
     (n : {n : ℤ // ((p + q : ℕ) : ℤ) ≤ n}) :
-    (localizedGradingMul C sZ sX f hf a b).2 n = ∑ i ∈ Finset.Icc 0 n.1,
+    (localizedGradingMul C sZ sX f hf a b).2 n = ∑ i ∈ Finset.Icc 0 n.val,
       bivariantClassDegreeCongr C _ sZ sX f hf (by omega)
-        (localizedGradingHighTerm C sZ sX f hf a b n.2 i) :=
+        (localizedGradingHighTerm C sZ sX f hf a b n.property i) :=
   rfl
 
 end Stacks.Chow

@@ -249,10 +249,10 @@ comparison `colimit.post` is an isomorphism. -/
 private lemma isIso_colimit_post_rightDerived_sheafSections_anySize
     {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
     (B : Set C) (Cov : ∀ U : C, Set (PreZeroHypercover.{v} U))
-    (hCov : ∀ U E, Cov U E → E.sieve₀ ∈ J U)
-    (hfinite : ∀ U E, Cov U E → Stacks.Cohomology.HasIntersectionsIn B E)
-    (hcofinal : ∀ U, B U → ∀ S ∈ J U, ∃ E, Cov U E ∧ E.sieve₀ ≤ S)
-    (p : ℕ) (U : C) (hU : B U)
+    (hCov : ∀ U E, E ∈ Cov U → E.sieve₀ ∈ J U)
+    (hfinite : ∀ U E, E ∈ Cov U → Stacks.Cohomology.HasIntersectionsIn B E)
+    (hcofinal : ∀ U, U ∈ B → ∀ S ∈ J U, ∃ E, E ∈ Cov U ∧ E.sieve₀ ≤ S)
+    (p : ℕ) (U : C) (hU : U ∈ B)
     {I : Type w} [SmallCategory I] [IsFiltered I] [HasColimitsOfShape I Ab.{u}]
     (F : I ⥤ Sheaf J Ab.{u}) :
     letI : EnoughInjectives (Sheaf J Ab.{u}) := IsGrothendieckAbelian.enoughInjectives
@@ -424,7 +424,7 @@ private lemma exists_finite_subcover
     (hE : SpacesEtale.IsCovering B S hS X ⟨U, E⟩) :
     ∃ t : Finset E.I₀,
       SpacesEtale.IsCovering B S hS X
-        ⟨U, ⟨(t : Set E.I₀), fun i ↦ E.X i.1, fun i ↦ E.f i.1⟩⟩ := by
+        ⟨U, ⟨(t : Set E.I₀), fun i ↦ E.X i.val, fun i ↦ E.f i.val⟩⟩ := by
   classical
   have : CompactSpace (points B S hS U.obj.left.obj) :=
     (isQuasiCompactSpace_iff_compactSpace_points B S hS U.obj.left.obj
@@ -469,7 +469,7 @@ private lemma exists_finite_quasiCompact_quasiSeparated_refinement
       (fun i ↦ ⟨E.X i, F i⟩) hF (fun _ ↦ rfl)
   obtain ⟨t, ht⟩ := exists_finite_subcover B S hS X hU (E.bind F) hEF
   let H : PreZeroHypercover.{u + 1} U :=
-    ⟨(t : Set (E.bind F).I₀), fun i ↦ (E.bind F).X i.1, fun i ↦ (E.bind F).f i.1⟩
+    ⟨(t : Set (E.bind F).I₀), fun i ↦ (E.bind F).X i.val, fun i ↦ (E.bind F).f i.val⟩
   refine ⟨H, ?_, inferInstance, ?_, ?_⟩
   · exact (SpacesEtale.precoverage B S hS X).le_toPrecoverage_toGrothendieck
       _ ⟨H, rfl, ht⟩
@@ -489,8 +489,6 @@ private lemma spacesEtale_hom_ext
     (h : f.hom.left.hom = g.hom.left.hom) : f = g :=
   ObjectProperty.hom_ext _ (Over.OverMorphism.ext (ObjectProperty.hom_ext _ h))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for presheaf pullbacks on the big fppf site needs more than the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 private instance hasPullbacks_presheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
@@ -604,12 +602,12 @@ private lemma isIso_colimit_post_rightDerived_spacesSections
     IsIso (colimit.post F
       (((sheafSections (SpacesEtale.topology B S hS X) Ab.{u + 1}).obj
         (Opposite.op U)).rightDerived p)) := by
-  let Q : Set (SpacesEtale B S hS X) := fun V ↦
+  let Q : Set (SpacesEtale B S hS X) := {V |
     IsQuasiCompactSpace B S hS V.obj.left.obj ∧
-      IsAbsolutelyQuasiSeparated B S hS hZ V.obj.left.obj
+      IsAbsolutelyQuasiSeparated B S hS hZ V.obj.left.obj}
   let Cov : ∀ V : SpacesEtale B S hS X, Set (PreZeroHypercover.{u + 1} V) :=
-    fun V E ↦ E.sieve₀ ∈ SpacesEtale.topology B S hS X V ∧
-      Q V ∧ Finite E.I₀ ∧ ∀ i, Q (E.X i)
+    fun V ↦ {E | E.sieve₀ ∈ SpacesEtale.topology B S hS X V ∧
+      V ∈ Q ∧ Finite E.I₀ ∧ ∀ i, E.X i ∈ Q}
   apply isIso_colimit_post_rightDerived_sheafSections_anySize
     (SpacesEtale.topology B S hS X) Q Cov
     (fun _ _ h ↦ h.1) ?_ ?_ p U ⟨hUqc, hUqs⟩ F
@@ -677,8 +675,6 @@ private lemma isIso_colimit_post_rightDerived_spacesGlobalSections
       (Sheaf.ΓNatIsoSheafSections (SpacesEtale.topology B S hS X)
         Ab.{u + 1} (spacesTerminal_isTerminal B S hS X)).symm p)
 
-set_option maxHeartbeats 1000000 in
--- elaborating the dense-subsite comparison of the small étale site with the spaces étale site
 /-- Stacks 073E on the small étale site of schemes étale over `X`: that site is a dense
 subsite of the site of algebraic spaces étale over `X` by Stacks 03G1, so the two categories of
 abelian sheaves are equivalent compatibly with global sections. -/

@@ -98,7 +98,7 @@ private lemma bijective_map_mkQ (S : Submonoid R) (N : Submodule R M)
     Function.Bijective (LocalizedModule.map S N.mkQ) := by
   have : Subsingleton (LocalizedModule S ↥N) :=
     (IsLocalizedModule.subsingleton_iff S (LocalizedModule.mkLinearMap S ↥N)).mpr fun x ↦ by
-      obtain ⟨r, hr, hrx⟩ := h x x.2
+      obtain ⟨r, hr, hrx⟩ := h x x.property
       exact ⟨r, hr, Subtype.ext (by simpa using hrx)⟩
   refine ⟨?_, LocalizedModule.map_surjective _ _ (Submodule.mkQ_surjective _)⟩
   rw [injective_iff_map_eq_zero]
@@ -187,7 +187,7 @@ private lemma mem_interior_preimage_zeroLocus_of_minimal {q : PrimeSpectrum R}
   have hW : IsClosed W := (finite_setOf_minimal_mem_support.sdiff).isClosed_biUnion
     fun i _ ↦ isClosed_zeroLocus _
   refine mem_interior.mpr ⟨Subtype.val ⁻¹' Wᶜ, ?_,
-    hW.isOpen_compl.preimage continuous_subtype_val, ?_⟩
+    hW.isOpen_compl.preimage continuous_subtypeVal, ?_⟩
   · rintro ⟨y, hy⟩ hyW
     obtain ⟨q', hq', hq'y⟩ := exists_minimal_le_of_mem_support hy
     obtain rfl : q' = q := by
@@ -207,15 +207,15 @@ private lemma isNowhereDense_support_iff (N : Submodule R M) :
     IsNowhereDense (Subtype.val ⁻¹' Module.support R ↥N : Set ↥(Module.support R M)) ↔
       ∀ q : PrimeSpectrum R, Minimal (· ∈ Module.support R M) q → q ∉ Module.support R ↥N := by
   rw [(Module.isClosed_support.preimage
-      (continuous_subtype_val (p := (· ∈ Module.support R M)))).isNowhereDense_iff,
+      (continuous_subtypeVal (p := (· ∈ Module.support R M)))).isNowhereDense_iff,
     Set.eq_empty_iff_forall_notMem]
   refine ⟨fun hint q hq hqN ↦ hint ⟨q, hq.prop⟩ (interior_mono
     (Set.preimage_mono fun y hy ↦ Module.mem_support_mono ((asIdeal_le_asIdeal _ _).mp hy) hqN)
     (mem_interior_preimage_zeroLocus_of_minimal hq)), fun h y hy ↦ ?_⟩
   obtain ⟨U, hUsub, hUopen, hyU⟩ := mem_interior.mp hy
   obtain ⟨V, hVopen, hVU⟩ := isOpen_induced_iff.mp hUopen
-  obtain ⟨q, hqmin, hqle⟩ := exists_minimal_le_of_mem_support y.2
-  have hqV : q ∈ V := ((PrimeSpectrum.le_iff_specializes q y.1).mp hqle).mem_open hVopen
+  obtain ⟨q, hqmin, hqle⟩ := exists_minimal_le_of_mem_support y.property
+  have hqV : q ∈ V := ((PrimeSpectrum.le_iff_specializes q y.val).mp hqle).mem_open hVopen
     (by rw [← hVU] at hyU; exact hyU)
   exact h q hqmin (hUsub (show (⟨q, hqmin.prop⟩ : ↥(Module.support R M)) ∈ U by
     rw [← hVU]; exact hqV))
@@ -656,7 +656,7 @@ private lemma exists_mem_mul_smul_eq_zero {Q : PrimeSpectrum Rₚ} {a : Rₚ} (h
   have hg : g (r • m) = 0 := by
     rw [map_smul, ← algebraMap_smul Rₚ, ← IsLocalization.mk'_spec' Rₚ r s, mul_smul, h, smul_zero]
   obtain ⟨u, hu⟩ := (IsLocalizedModule.eq_zero_iff p g).mp hg
-  exact ⟨u, u.2, r, by simpa using hru, by simpa [mul_smul, Submonoid.smul_def] using hu⟩
+  exact ⟨u, u.property, r, by simpa using hru, by simpa [mul_smul, Submonoid.smul_def] using hu⟩
 
 include p g in
 /-- The support of a localization of `M` is the preimage of the support of `M` under the induced
@@ -684,7 +684,8 @@ private lemma minimal_mem_support_comap_iff (Q : PrimeSpectrum Rₚ) :
     Minimal (· ∈ Module.support Rₚ Mₚ) Q ↔
       Minimal (· ∈ Module.support R M) (comap (algebraMap R Rₚ) Q) := by
   rw [support_eq_preimage_support p g]
-  exact minimal_comp_iff (fun _ _ ↦ comap_le_comap_iff p) (isLowerSet_range_comap p)
+  exact minimal_comp_iff (f := comap (algebraMap R Rₚ)) (t := Module.support R M)
+    (fun _ _ ↦ comap_le_comap_iff p) (isLowerSet_range_comap p)
 
 section Descent
 

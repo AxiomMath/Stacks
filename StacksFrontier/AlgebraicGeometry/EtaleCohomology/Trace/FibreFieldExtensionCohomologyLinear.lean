@@ -49,20 +49,20 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **Equal structure morphisms, any two compactifications**: `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` through
 `j₁` over `f₁` and through `j₂` over `f₂ = f₁` are `E`-linearly isomorphic, compatibly with the
 Frobenius. -/
 public theorem LAdicSheaf.CoefficientSheaf.exists_rationalLinearEquiv_of_structureMap_eq
-    {X : B.Scheme} [IsNoetherian X.1] {k : Type u} [Field k] [Fintype k]
-    (f₁ f₂ : X.1 ⟶ Spec (.of k)) [LocallyOfFiniteType f₁] [QuasiCompact f₁] [IsSeparated f₁]
+    {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+    (f₁ f₂ : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f₁] [QuasiCompact f₁] [IsSeparated f₁]
     [LocallyOfFiniteType f₂] [QuasiCompact f₂] [IsSeparated f₂] (h : f₁ = f₂)
     (j₁ : CompactificationOf (Over.mk f₁)) (j₂ : CompactificationOf (Over.mk f₂))
     (kbar : Type u) [Field kbar] [Algebra k kbar] {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O]
@@ -85,12 +85,12 @@ public theorem LAdicSheaf.CoefficientSheaf.exists_rationalLinearEquiv_of_structu
 `G` isogenous to the inverse image of `F`**, carrying the Frobenius of `Y` over `κ`,
 `#κ = q ^ (m + 1)`, to `(π_X^*) ^ (m + 1)`. -/
 public theorem LAdicSheaf.CoefficientSheaf.exists_rationalLinearEquiv_of_fieldExtensionIso
-    {X : B.Scheme} [IsNoetherian X.1] {k : Type u} [Field k] [Fintype k]
-    (f : X.1 ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
+    {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+    (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     (j : CompactificationOf (Over.mk f)) (κ : Type u) [Field κ] [Fintype κ] [Algebra k κ]
     [Module.Finite k κ] (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra κ kbar]
-    [IsScalarTower k κ kbar] [IsNoetherian (fieldExtensionScheme B X f κ).1]
-    {Y : B.Scheme} [IsNoetherian Y.1] (fY : Y.1 ⟶ Spec (.of κ)) [LocallyOfFiniteType fY]
+    [IsScalarTower k κ kbar] [IsNoetherian (fieldExtensionScheme B X f κ).obj]
+    {Y : B.Scheme} [IsNoetherian Y.obj] (fY : Y.obj ⟶ Spec (.of κ)) [LocallyOfFiniteType fY]
     [QuasiCompact fY] [IsSeparated fY] (jY : CompactificationOf (Over.mk fY))
     (α : Y ⟶ fieldExtensionScheme B X f κ) [IsIso (B.inclusion.map α)]
     (hα : B.inclusion.map α ≫ pullback.snd f (specAlgebraMap k κ) = fY)

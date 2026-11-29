@@ -171,7 +171,7 @@ local instance adicCompletionT0 : @T0Space (AdicCompletion I R)
   ext n
   have hpi : @Inseparable _ Pi.topologicalSpace
       (⟨f, hf⟩ : AdicCompletion I R).val (⟨g, hg⟩ : AdicCompletion I R).val :=
-    Inseparable.map hinsep continuous_subtype_val
+    Inseparable.map hinsep continuous_subtypeVal
   rw [@inseparable_pi] at hpi
   exact (hpi n).eq
 
@@ -297,14 +297,14 @@ noncomputable def adicCompletionRingEquiv (hadic : IsAdic I) :
     apply Continuous.subtype_mk; apply continuous_pi; intro n
     change Continuous fun p : AdicCompletion I R × AdicCompletion I R =>
       p.1.val n * p.2.val n
-    exact ((continuous_apply n).comp (continuous_subtype_val.comp continuous_fst)).mul
-      ((continuous_apply n).comp (continuous_subtype_val.comp continuous_snd))⟩
+    exact ((continuous_apply n).comp (continuous_subtypeVal.comp continuous_fst)).mul
+      ((continuous_apply n).comp (continuous_subtypeVal.comp continuous_snd))⟩
   have : ContinuousAdd (AdicCompletion I R) := ⟨by
     apply Continuous.subtype_mk; apply continuous_pi; intro n
     change Continuous fun p : AdicCompletion I R × AdicCompletion I R =>
       p.1.val n + p.2.val n
-    exact ((continuous_apply n).comp (continuous_subtype_val.comp continuous_fst)).add
-      ((continuous_apply n).comp (continuous_subtype_val.comp continuous_snd))⟩
+    exact ((continuous_apply n).comp (continuous_subtypeVal.comp continuous_fst)).add
+      ((continuous_apply n).comp (continuous_subtypeVal.comp continuous_snd))⟩
   have he_cont : Continuous e := @UniformSpace.Completion.continuous_extension
     R _ (AdicCompletion I R) (adicCompletionUniformSpace I)
     (f := AdicCompletion.of I R) (adicCompletionComplete I)

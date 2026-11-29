@@ -3,6 +3,7 @@ module
 public import StacksFrontier.AlgebraicGeometry.Descent.FrobeniusColimitComparison
 public import StacksFrontier.CategoryTheory.Sites.Descent.StrongTransDescentData
 public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Descent passes to colimits along an endomorphism

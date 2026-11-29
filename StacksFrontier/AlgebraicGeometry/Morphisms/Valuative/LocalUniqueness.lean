@@ -42,7 +42,7 @@ private lemma exists_away_eq_of_localization_eq
   obtain ⟨S, hS⟩ := hft.out
   let choice (b : B) := (IsLocalization.eq_iff_exists (M := p.primeCompl)
       (R := A) (S := L)).mp (RingHom.congr_fun hmap b)
-  let d : B → A := fun b ↦ (Classical.choose (choice b)).1
+  let d : B → A := fun b ↦ (Classical.choose (choice b)).val
   have hd1 : ∀ b ∈ S, d b ∉ p := fun b _ ↦ by
     simpa only [d, Ideal.mem_primeCompl_iff] using (Classical.choose (choice b)).property
   have hd2 : ∀ b ∈ S, d b * φ b = d b * ψ b := fun b _ ↦ by
@@ -191,12 +191,12 @@ theorem exists_open_eq_of_stalkMap_eq
       change pY y ∈ Us
       rwa [hys]
     obtain ⟨_, ⟨Uy : Y.Opens, hUy, rfl⟩, hyUy, hUyS⟩ :=
-      Y.isBasis_affineOpens.exists_subset_of_mem_open hysUs (pY ⁻¹ᵁ Us).2
+      Y.isBasis_affineOpens.exists_subset_of_mem_open hysUs (pY ⁻¹ᵁ Us).is_open'
     let O : X.Opens := (f ⁻¹ᵁ Uy ⊓ g ⁻¹ᵁ Uy) ⊓ pX ⁻¹ᵁ Us
     have hxO : x ∈ O :=
       ⟨⟨show f x ∈ Uy by rwa [hfx], show g x ∈ Uy by rwa [hgx]⟩, show pX x ∈ Us by rwa [hxs]⟩
     obtain ⟨_, ⟨Ux : X.Opens, hUx, rfl⟩, hxUx, hUxO⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open hxO O.2
+      X.isBasis_affineOpens.exists_subset_of_mem_open hxO O.is_open'
     have hUf : Ux ≤ f ⁻¹ᵁ Uy := hUxO.trans (inf_le_left.trans inf_le_left)
     have hUg : Ux ≤ g ⁻¹ᵁ Uy := hUxO.trans (inf_le_left.trans inf_le_right)
     have hUpX : Ux ≤ pX ⁻¹ᵁ Us := hUxO.trans inf_le_right

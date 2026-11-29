@@ -139,7 +139,7 @@ noncomputable def canonicalAffineGlueableRestriction :
       _ _ _ _ hcomm).functor)
     (fun Y => isAffineSpace_components B _ _ _ _ hU' hU hX' hX _ _ _ _ hcomm
       (beauvilleLaszloGlueingSpaces B _ _ _ _ hU' hU hX' hX _ _ _ _ hcomm)
-      Y.1 Y.property.1)
+      Y.obj Y.property.1)
 
 /-- **Faithfulness**, from Stacks 0F9S. -/
 theorem canonicalAffineGlueableRestriction_faithful
@@ -149,7 +149,7 @@ theorem canonicalAffineGlueableRestriction_faithful
   intro Y Z a b hab
   apply ObjectProperty.hom_ext
   refine beauvilleLaszloGlueingSpaces_map_injective_of_isGlueable R R' g f hglue B
-    hU' hU hX' hX hcomm Y.1 Z.1 Y.property.2 Z.property.2 ?_
+    hU' hU hX' hX hcomm Y.obj Z.obj Y.property.2 Z.property.2 ?_
   exact congrArg (ObjectProperty.ι _).map hab
 
 /-- Skeleton of the affine equivalence. -/

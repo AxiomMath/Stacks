@@ -318,7 +318,7 @@ theorem exists_finiteEtaleGaloisCover_mapExactFunctor_eq_zero {X : Scheme.{u}}
   let a' : finiteEtaleFiber x A := a
   refine ⟨Aut A, inferInstance, inferInstance,
     hM ▸ natCard_aut_dvd_natCard_of_bijective S c hS e ν hYbij ι,
-    FiniteEtaleGaloisCover.ofIsGalois A, a'.1, a'.2, ?_⟩
+    FiniteEtaleGaloisCover.ofIsGalois A, a'.val, a'.property, ?_⟩
   have h := mapExactFunctor_eq_zero_of_fiberSheaf S c hS
     ((fiberSheaf S c).obj.map ((finiteEtaleToEtale X).map ι).op ν)
   rwa [hc] at h

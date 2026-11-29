@@ -277,27 +277,27 @@ private theorem isLocallyNoetherian_of_etale_of_isAffine {Z : Scheme.{u}} [IsAff
     exact ⟨w, by simp only [φ, Scheme.Hom.comp_apply, hw, hp]⟩
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun z ↦ Set.range (φ z))
     (fun z ↦ (φ z).isOpenMap.isOpen_range) (fun z _ ↦ Set.mem_iUnion.mpr ⟨z, hmem z⟩)
-  let Φ : ∐ (fun z : t ↦ W z.1) ⟶ Z := Sigma.desc fun z ↦ φ z.1
+  let Φ : ∐ (fun z : t ↦ W z.val) ⟶ Z := Sigma.desc fun z ↦ φ z.val
   have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
   have : Etale Φ := IsZariskiLocalAtSource.sigmaDesc fun _ ↦ inferInstance
   have : Surjective Φ := by
     refine ⟨fun z ↦ ?_⟩
     obtain ⟨z', hz', w, hw⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ z))
-    exact ⟨(Sigma.ι (fun z : t ↦ W z.1) ⟨z', hz'⟩) w, by
+    exact ⟨(Sigma.ι (fun z : t ↦ W z.val) ⟨z', hz'⟩) w, by
       rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hw]⟩
-  have : IsLocallyNoetherian (∐ fun z : t ↦ W z.1) :=
-    (isLocallyNoetherian_iff_openCover (sigmaOpenCover fun z : t ↦ W z.1)).mpr
+  have : IsLocallyNoetherian (∐ fun z : t ↦ W z.val) :=
+    (isLocallyNoetherian_iff_openCover (sigmaOpenCover fun z : t ↦ W z.val)).mpr
       fun z ↦ by
-        change IsLocallyNoetherian (W z.1)
+        change IsLocallyNoetherian (W z.val)
         exact isLocallyNoetherian_of_isOpenImmersion
-          ((P (i z.1)).affineCover.f ((P (i z.1)).affineCover.idx (p z.1)))
+          ((P (i z.val)).affineCover.f ((P (i z.val)).affineCover.idx (p z.val)))
   have hff := (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine Φ).mp ⟨inferInstance,
     inferInstance⟩
-  have : IsNoetherianRing Γ(∐ fun z : t ↦ W z.1, ⊤) :=
+  have : IsNoetherianRing Γ(∐ fun z : t ↦ W z.val, ⊤) :=
     IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
   algebraize [Φ.appTop.hom]
-  have : IsNoetherianRing Γ(Z, ⊤) := isNoetherianRing_of_faithfullyFlat Γ(∐ fun z : t ↦ W z.1, ⊤)
+  have : IsNoetherianRing Γ(Z, ⊤) := isNoetherianRing_of_faithfullyFlat Γ(∐ fun z : t ↦ W z.val, ⊤)
   exact isLocallyNoetherian_of_isOpenImmersion Z.isoSpec.hom
 
 /-- A scheme receiving a jointly surjective family of étale morphisms from locally Noetherian
@@ -430,12 +430,12 @@ noncomputable abbrev inclFirst : source ⟶ total := coprod.inl
 noncomputable abbrev cover : total ⟶ base := coprod.desc incl (𝟙 base)
 
 /-- `f : X ⟶ Y` sends a point of `X` to itself, viewed as a point of `Y`. -/
-lemma incl_apply (x : source) : incl x = x.1 := rfl
+lemma incl_apply (x : source) : incl x = x.val := rfl
 
 /-- No point of `X` is the origin: its prime ideal is not `originIdeal ℂ`. -/
 lemma incl_asIdeal_ne (x : source) :
     (incl x : PrimeSpectrum (CommRingCat.of (ManyVariable.ring ℂ))).asIdeal ≠ originIdeal ℂ :=
-  fun h ↦ x.2 (PrimeSpectrum.ext h)
+  fun h ↦ x.property (PrimeSpectrum.ext h)
 
 /-- `b : V ⟶ Y` is étale: on the first summand it is the open immersion `f : X ⟶ Y`, on the
 second the identity of `Y`. -/

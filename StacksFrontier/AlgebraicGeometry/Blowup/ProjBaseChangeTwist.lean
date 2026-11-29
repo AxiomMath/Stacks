@@ -119,9 +119,8 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.TwistChartLocality
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-! ### The positive-degree chart cover -/
 
@@ -151,8 +150,9 @@ public theorem isIso_of_isIso_pullback_awayι_of_mapDomain_eq_top (ψ : 𝒜 →
         (ψ.map_mem hf) hd)).map φ)) :
     IsIso φ := by
   refine Scheme.Modules.isIso_of_isIso_pullback_ι
-    (fun i : Σ d : {d : ℕ // 0 < d}, {f : A // f ∈ 𝒜 d.1} =>
-      (AlgebraicGeometry.Proj.awayι ℬ (ψ i.2.1) (ψ.map_mem i.2.2) i.1.2).opensRange) ?_ φ ?_
+    (fun i : Σ d : {d : ℕ // 0 < d}, {f : A // f ∈ 𝒜 d.val} =>
+      (AlgebraicGeometry.Proj.awayι ℬ (ψ i.2.val) (ψ.map_mem i.2.property)
+          i.1.property).opensRange) ?_ φ ?_
   · refine eq_top_iff.mpr fun y _ => ?_
     have hy : y ∈ mapDomain 𝒜 ℬ ψ := hdom ▸ trivial
     obtain ⟨d, f, hd, hf, hfy⟩ := (mem_mapDomain_iff 𝒜 ℬ ψ y).mp hy
@@ -160,9 +160,9 @@ public theorem isIso_of_isIso_pullback_awayι_of_mapDomain_eq_top (ψ : 𝒜 →
     rw [AlgebraicGeometry.Proj.opensRange_awayι]
     exact (AlgebraicGeometry.Proj.mem_basicOpen ℬ _ _).mpr hfy
   · intro i
-    have h1 := h i.1.1 i.1.2 i.2.1 i.2.2
-    rw [← Scheme.Hom.isoOpensRange_hom_ι (AlgebraicGeometry.Proj.awayι ℬ (ψ i.2.1)
-      (ψ.map_mem i.2.2) i.1.2)] at h1
+    have h1 := h i.1.val i.1.property i.2.val i.2.property
+    rw [← Scheme.Hom.isoOpensRange_hom_ι (AlgebraicGeometry.Proj.awayι ℬ (ψ i.2.val)
+      (ψ.map_mem i.2.property) i.1.property)] at h1
     exact (Scheme.Modules.isIso_pullback_map_iff_of_isIso _ _).mp
       ((Scheme.Modules.isIso_pullback_comp_map_iff _ _ _).mp h1)
 

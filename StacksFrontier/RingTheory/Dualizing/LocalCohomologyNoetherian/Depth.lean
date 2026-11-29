@@ -119,14 +119,14 @@ private theorem le_annihilator_ker_quotientPowerSucc (R : Type u) [CommRing R] (
   intro a ha
   rw [Module.mem_annihilator]
   intro x
-  obtain ⟨r, hrrep⟩ := Ideal.Quotient.mk_surjective (x.1 : R ⧸ I ^ (n + 1))
+  obtain ⟨r, hrrep⟩ := Ideal.Quotient.mk_surjective (x.val : R ⧸ I ^ (n + 1))
   have hr : r ∈ I ^ n := by
     rw [← Ideal.Quotient.eq_zero_iff_mem]
-    have hx := x.2
+    have hx := x.property
     rw [← hrrep] at hx
     simpa [quotientPowerSucc] using hx
   apply Subtype.ext
-  change a • (x.1 : R ⧸ I ^ (n + 1)) = 0
+  change a • (x.val : R ⧸ I ^ (n + 1)) = 0
   rw [← hrrep]
   change (Ideal.Quotient.mk (I ^ (n + 1)) a) * (Ideal.Quotient.mk (I ^ (n + 1)) r) = 0
   rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem, pow_succ]

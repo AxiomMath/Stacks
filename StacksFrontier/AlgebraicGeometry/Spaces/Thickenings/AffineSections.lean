@@ -247,7 +247,7 @@ theorem surjective_globalFunctionsMap_of_isClosedImmersion
 
 /-! ### The cartesian projection of a thickening -/
 
-variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.1}
+variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- **The cartesian projection from the base change along the inclusion of a thickening is a
 closed immersion.** The inclusion of a thickening `G ⊂ X` is a closed immersion by the

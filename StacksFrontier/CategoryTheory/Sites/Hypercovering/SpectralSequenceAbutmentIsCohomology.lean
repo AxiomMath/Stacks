@@ -459,8 +459,7 @@ theorem hypercoverAbutmentDescSquare (hK : IsHypercovering J K)
     (Stacks.Cohomology.cohomologyPresheafIsoResolution_hom_naturality J.toGrothendieck g
       (injectiveResolution F) (injectiveResolution G)
       ⟨InjectiveResolution.desc g (injectiveResolution G) (injectiveResolution F), by
-        simpa using InjectiveResolution.desc_commutes_zero g (injectiveResolution G)
-          (injectiveResolution F)⟩ n) (op X)
+        simp⟩ n) (op X)
   simp only [NatTrans.comp_app] at key
   rw [← Category.assoc, hypercoverResolutionAbutmentIso_naturality X J hK
       (InjectiveResolution.desc g (injectiveResolution G) (injectiveResolution F)) n,

@@ -106,7 +106,7 @@ theorem exists_atlas_size_le_of_injective_points {Z : (BigFppfOver B S hS)ᵒᵖ
     (surjective_iff_surjective_pointsMap B S hS Z hZ U q).1 hqs
   let K' := Set.range e
   have hK' : #K' ≤ μ := (mk_le_of_injective Subtype.val_injective).trans hK
-  choose z hz using fun k : K' => k.2
+  choose z hz using fun k : K' => k.property
   have hsurj' : ∀ y, ∃ x : A.obj U,
       pointsMap B S hS (yoneda.obj U) q ((pointsEquivScheme B S hS U).symm x) = y :=
     hsurj.comp (pointsEquivScheme B S hS U).symm.surjective

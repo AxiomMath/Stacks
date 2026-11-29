@@ -146,7 +146,7 @@ theorem exists_affine_elementaryEtaleNeighborhood_completeDevissageAt_globalSect
     · change h.resLE W' W hWle ≫ W'.ι ≫ V.toBase = (W.ι ≫ U.toBase) ≫ f
       rw [← Category.assoc, hι, Category.assoc, Category.assoc, ← hsq]
     · refine Subtype.ext ?_
-      change (h.resLE W' W hWle (⟨U.point, hWmem⟩ : W.toScheme)).1 = V.point
+      change (h.resLE W' W hWle (⟨U.point, hWmem⟩ : W.toScheme)).val = V.point
       rw [Scheme.Hom.coe_resLE_apply]
       exact hpt
     · exact Module.nonempty_completeDevissageAt_of_completeDevissageAt _

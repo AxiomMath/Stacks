@@ -93,7 +93,7 @@ theorem isAffineSpace_of_isPushout_chart {W : (BigFppfOver B (⊤_ Scheme.{u}) h
   let G := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hT
   have hA : B.Contains (Spec A) :=
     Scheme.size_Spec_lt_of_injective_sections B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
-      hff.injective V.left.2
+      hff.injective V.left.property
   let SA : BigFppfOver B (⊤_ Scheme.{u}) hT := terminalObj B hT hA
   let a : V ⟶ SA := terminalHomMk B hT ((G.obj V).toSpecΓ ≫ Spec.map α)
   have happ : (G.map a).appTop = (Scheme.ΓSpecIso A).hom ≫ α := by
@@ -264,23 +264,25 @@ open Module.Descent.SquareZero in
 surjective étale chart and `Z ⊆ W` a closed subspace with all the points of `W` whose chart ideal
 is nilpotent. If `Z` is affine, so is `W`. -/
 theorem isAffineSpace_of_chartKer_pow_eq_bot
-    (W : AlgebraicSpaces B (⊤_ Scheme.{u}) hT) (Z : ClosedSubspaces B _ hT W.1)
-    {V : BigFppfOver B (⊤_ Scheme.{u}) hT} (φ : yoneda.obj V ⟶ W.1)
+    (W : AlgebraicSpaces B (⊤_ Scheme.{u}) hT) (Z : ClosedSubspaces B _ hT W.obj)
+    {V : BigFppfOver B (⊤_ Scheme.{u}) hT} (φ : yoneda.obj V ⟶ W.obj)
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B _ hT))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B _ hT))) φ)
     (hV : IsAffine ((BigFppfOver.toScheme B _ hT).obj V))
-    (hsurjZ : IsSurjective B _ hT Z.1.ι) {n : ℕ}
+    (hsurjZ : IsSurjective B _ hT Z.val.ι) {n : ℕ}
     (hn : chartKer B _ hT W Z φ ^ n = ⊥)
-    (hZ : IsAffineSpace B _ hT Z.1.toFunctor) : IsAffineSpace B _ hT W.1 := by
+    (hZ : IsAffineSpace B _ hT Z.val.toFunctor) : IsAffineSpace B _ hT W.obj := by
   let G := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hT
-  let Zs : AlgebraicSpaces B _ hT := ⟨Z.1.toFunctor, Z.2.1⟩
+  let Zs : AlgebraicSpaces B _ hT := ⟨Z.val.toFunctor, Z.property.1⟩
   let V₀ : SpacesEtale B _ hT Zs := ⟨Over.mk (𝟙 Zs), fun U φ hφ ↦ hφ⟩
   have hZqcsep := isQuasiCompactSeparated_of_isAffineSpace B _ hT hT Zs V₀ hZ
-  have hWsep : IsAbsolutelySeparated B _ hT hT W.1 :=
-    isAbsolutelySeparated_of_isSurjective_of_universallyClosed B _ hT hT Z.2.1 W.2 Z.1.ι hsurjZ
-      (universallyClosed_of_isClosedImmersion B _ hT Z.2.1 W.2 Z.1.ι Z.2.2) hZqcsep.2
+  have hWsep : IsAbsolutelySeparated B _ hT hT W.obj :=
+    isAbsolutelySeparated_of_isSurjective_of_universallyClosed B _ hT hT Z.property.1 W.property
+      Z.val.ι hsurjZ
+      (universallyClosed_of_isClosedImmersion B _ hT Z.property.1 W.property Z.val.ι
+          Z.property.2) hZqcsep.2
   have hR := isPullback_yoneda_map_atlasRelation B _ hT hs
   have : IsAffine (G.obj V) := hV
   have : IsAffine (G.obj (atlasRelation B _ hT hs)) :=
@@ -330,7 +332,7 @@ theorem isAffineSpace_of_chartKer_pow_eq_bot
   obtain ⟨A₀, _, _, -, _, hst, hbij₀⟩ := exists_effective_of_isAffineSpace hR.w CD hZ
   obtain ⟨A, _, _, hA, hff, hbij⟩ := isEffective_of_pow_eq_bot tg σ (fun _ => rfl) e hes het m
     hms hmt _ hK hKn (isEffective_s₀_of_bijective_tensorLift tg _ hK hst hbij₀)
-  refine isAffineSpace_of_bijective_tensorLift_chart W.2 φ (atlasRelationSource B _ hT hs)
+  refine isAffineSpace_of_bijective_tensorLift_chart W.property φ (atlasRelationSource B _ hT hs)
     (atlasRelationTarget B _ hT hs) hR.flip hs he A (RingHom.ext fun a => (hA a).symm) ?_
   convert hbij using 1
   funext x

@@ -77,14 +77,9 @@ structure sheaf with its sections lifted to that universe. The field `𝔽₂` i
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Stack
 open Stacks.Cohomology.CohomologySheafOfProducts Stacks.GroupCohomology.TrivialBar
 
-/- The global instances `Abelian (SheafOfModules.{max u v r w} O)` and its Grothendieck and
-enough-injectives counterparts leave a stuck universe constraint against the modules at the
-pinned universe `u + 1`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_isGrothendieckAbelian
-  Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
+/- The global instance `HasDerivedCategory.{max u v r w} (SheafOfModules.{max u v r w} O)`
+leaves a stuck universe constraint against the modules at the pinned universe `u + 1`. -/
+attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 universe u w u₁ v₁ r v t d
 
@@ -190,7 +185,7 @@ end Products
 
 /-- The diagonal `{(m, n) | -n + m = 0}` of `ℕ × ℕ` is a copy of `ℕ`. -/
 def diagonalEquiv : {p : ℕ × ℕ // -(p.2 : ℤ) + p.1 = -0} ≃ ℕ where
-  toFun s := s.1.1
+  toFun s := s.val.1
   invFun n := ⟨(n, n), by simp⟩
   left_inv := by
     rintro ⟨⟨a, b⟩, hab⟩
@@ -264,13 +259,13 @@ theorem shiftedStructureSheafProduct_mem :
   rcases le_or_gt j 0 with hj | hj
   · obtain ⟨m, hm⟩ : ∃ m : ℕ, (m : ℤ) = -j := ⟨(-j).toNat, by omega⟩
     have : Subsingleton {m : ℕ // (m : ℤ) = -j} :=
-      ⟨fun a b => Subtype.ext (by have := a.2; have := b.2; omega)⟩
+      ⟨fun a b => Subtype.ext (by have := a.property; have := b.property; omega)⟩
     have := isIso_pi_lift_of_subsingleton (fun _ : {m : ℕ // (m : ℤ) = -j} => O)
       (fun _ => 𝟙 O) ⟨m, hm⟩
     exact locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_iso.{u, w, u + 1} B E h S hS 𝒵
       (asIso (Pi.lift fun _ : {m : ℕ // (m : ℤ) = -j} => 𝟙 O))
       (locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit_succ B E h S hS 𝒵)
-  · have : IsEmpty {m : ℕ // (m : ℤ) = -j} := ⟨fun s => by have := s.2; omega⟩
+  · have : IsEmpty {m : ℕ // (m : ℤ) = -j} := ⟨fun s => by have := s.property; omega⟩
     exact locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_isZero.{u, w, u + 1} B E h S hS
       𝒵
       (isZero_pi_of_isEmpty _)

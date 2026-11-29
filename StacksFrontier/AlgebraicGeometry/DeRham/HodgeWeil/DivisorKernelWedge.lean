@@ -299,8 +299,7 @@ theorem kernelLogWedgeSection_map {p : ℕ} {W W' : X.Opens} (h : W' ≤ W)
 
 section Sheaf
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 attribute [local instance] AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
@@ -329,14 +328,14 @@ theorem formRestriction_kernelFormsBase {p : ℕ} {W : X.Opens}
     (k : (kernelFormsBase f I p).val.obj (op W)) :
     (formRestriction I.subschemeι f (p : ℤ)).val.app (op W)
       ((formRestrictionKernel f I p).ι.val.app (op W) k) = 0 :=
-  (mem_formRestrictionKernel f I p (op W) _).1 k.2
+  (mem_formRestrictionKernel f I p (op W) _).1 k.property
 
 /-- A local section of `𝒦^p`, as an element of the submodule, vanishes on `Y`. -/
 theorem formRestriction_formRestrictionKernelSheaf {p : ℕ} {U : (X.Opens)ᵒᵖ}
     (k : (formRestrictionKernelSheaf f I p).val.obj U) :
     (formRestriction I.subschemeι f (p : ℤ)).val.app U
       ((formRestrictionKernel f I p).ι.val.app U k) = 0 :=
-  (mem_formRestrictionKernel f I p U _).1 k.2
+  (mem_formRestrictionKernel f I p U _).1 k.property
 
 /-- A sum of forms vanishing on `Y` vanishes on `Y`. -/
 theorem formRestriction_add_eq_zero {p : ℕ} {U : (X.Opens)ᵒᵖ}

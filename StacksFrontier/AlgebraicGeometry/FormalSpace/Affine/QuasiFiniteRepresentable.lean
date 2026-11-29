@@ -148,8 +148,6 @@ lemma eq_of_liftedSheafification_map_eq
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site needs a larger budget
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_quasiFiniteRepresentable :
@@ -160,8 +158,6 @@ local instance (priority := high) hasPullback_presheaf_quasiFiniteRepresentable
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site needs a larger budget
 /-- Binary products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasBinaryProducts_presheaf_quasiFiniteRepresentable :
@@ -171,8 +167,6 @@ local instance (priority := high) hasBinaryProduct_presheaf_quasiFiniteRepresent
     (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : HasBinaryProduct X Y :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site needs a larger budget
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_quasiFiniteRepresentable
@@ -207,16 +201,16 @@ private theorem exists_stage_factor_presheaf
     (X : Sheaf (BigFppfOver.topology B S hS) (Type u))
     (hX : IsAffineFormalAlgebraicSpace B S hS
       ((presheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).obj
-        (X.1 ⋙ uliftFunctor.{u + 1, u})))
+        (X.obj ⋙ uliftFunctor.{u + 1, u})))
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
-    (hWqc : Space.IsQuasiCompactSpace B S hS W) (φ : W ⟶ X.1) :
-    ∃ (U : BigFppfOver B S hS) (a : W ⟶ yoneda.obj U) (p : yoneda.obj U ⟶ X.1),
+    (hWqc : Space.IsQuasiCompactSpace B S hS W) (φ : W ⟶ X.obj) :
+    ∃ (U : BigFppfOver B S hS) (a : W ⟶ yoneda.obj U) (p : yoneda.obj U ⟶ X.obj),
       a ≫ p = φ := by
   classical
   let J := BigFppfOver.topology B S hS
   let Psh := presheafToSheaf J (Type (u + 1))
   obtain ⟨I, _, _, _, D, hD, ⟨e⟩⟩ := hX.2
-  let formalX := Psh.obj (X.1 ⋙ uliftFunctor.{u + 1, u})
+  let formalX := Psh.obj (X.obj ⋙ uliftFunctor.{u + 1, u})
   let stages := D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
   let hWsheaf := hW.isSheaf
   let φsheaf := Psh.map (Functor.whiskerRight φ uliftFunctor.{u + 1, u})
@@ -257,9 +251,9 @@ theorem isRepresentable_of_isAffineFormalAlgebraicSpace_of_jointlyMono
     (X : Sheaf (BigFppfOver.topology B S hS) (Type u))
     (hX : IsAffineFormalAlgebraicSpace B S hS
       ((presheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).obj
-        (X.1 ⋙ uliftFunctor.{u + 1, u})))
+        (X.obj ⋙ uliftFunctor.{u + 1, u})))
     {T : BigFppfOver B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hP : IsAlgebraicSpace B S hS P) (qP : P ⟶ yoneda.obj T) (rP : P ⟶ X.1)
+    (hP : IsAlgebraicSpace B S hS P) (qP : P ⟶ yoneda.obj T) (rP : P ⟶ X.obj)
     (hjm : ∀ {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g₁ g₂ : Z ⟶ P),
       g₁ ≫ qP = g₂ ≫ qP → g₁ ≫ rP = g₂ ≫ rP → g₁ = g₂)
     (hlqf : Space.IsLocallyQuasiFinite B S hS qP) :
@@ -333,10 +327,10 @@ of the target, an algebraic space over `S`, is locally quasi-finite over that po
 @[stacks 0AIG]
 theorem relativelyRepresentable_of_isAffineFormalAlgebraicSpace
     (X : Sheaf (BigFppfOver.topology B S hS) (Type u))
-    (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : X.1 ⟶ Y)
+    (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : X.obj ⟶ Y)
     (hX : IsAffineFormalAlgebraicSpace B S hS
       ((presheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).obj
-        (X.1 ⋙ uliftFunctor.{u + 1, u})))
+        (X.obj ⋙ uliftFunctor.{u + 1, u})))
     (hf : Space.IsRepresentableByAlgebraicSpaces B S hS f)
     (hlqf : ∀ (T : BigFppfOver B S hS) (ξ : yoneda.obj T ⟶ Y),
       Space.IsLocallyQuasiFinite B S hS (pullback.fst ξ f)) :

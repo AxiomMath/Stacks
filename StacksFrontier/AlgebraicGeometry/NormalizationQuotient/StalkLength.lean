@@ -593,7 +593,7 @@ private theorem isFiniteLength_integralClosure_quotient_of_dim_le_one (A : Type 
     [IsLocalRing A] [_root_.IsReduced A] (hA : IsNagataRing A) (hdim : ringKrullDim A ≤ 1) :
     IsFiniteLength A (↑(integralClosure A (FractionRing A)) ⧸
       LinearMap.range (Algebra.linearMap A ↑(integralClosure A (FractionRing A)))) := by
-  have : IsNoetherianRing A := hA.1
+  have : IsNoetherianRing A := hA.isNoetherianRing
   by_cases hfield : IsField A
   · let : Field A := hfield.toField
     have hsurj : Function.Surjective

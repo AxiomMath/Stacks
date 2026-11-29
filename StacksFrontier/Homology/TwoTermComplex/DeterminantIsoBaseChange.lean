@@ -90,7 +90,7 @@ theorem exists_algebraMap_map_subtype_of_injective
   | algebraMap r => exact ⟨r, AlgHom.commutes _ r⟩
   | ι v =>
       refine ⟨0, ?_⟩
-      have hv : (LinearMap.ker f).subtype v = 0 := hf (by rw [map_zero]; exact v.2)
+      have hv : (LinearMap.ker f).subtype v = 0 := hf (by rw [map_zero]; exact v.property)
       rw [ExteriorAlgebra.map_apply_ι, hv, map_zero, map_zero]
   | mul a b ha hb =>
       obtain ⟨ca, hca⟩ := ha

@@ -396,7 +396,7 @@ public noncomputable def preZeroHypercoverOfOpenCover {X : BigHOver B S hS}
   { I₀ := U.I₀
     X i := Over.mk
       ((ObjectProperty.homMk (U.f i) :
-        (B.obj (U.X i) (Scheme.size_lt_of_isOpenImmersion (U.f i) T.2)) ⟶ T) ≫ X.hom)
+        (B.obj (U.X i) (Scheme.size_lt_of_isOpenImmersion (U.f i) T.property)) ⟶ T) ≫ X.hom)
     f i := Over.homMk (ObjectProperty.homMk (U.f i)) (by simp) }
 
 /-- The family of the site attached to an open covering of the underlying scheme of an object
@@ -432,7 +432,7 @@ public noncomputable def openCoverFamily {X : BigHOver B S hS}
   { I₀ := U.I₀
     X i := Over.mk
       ((ObjectProperty.homMk (U.f i) :
-        (B.obj (U.X i) (Scheme.size_lt_of_isOpenImmersion (U.f i) T.2)) ⟶ T) ≫ X.hom)
+        (B.obj (U.X i) (Scheme.size_lt_of_isOpenImmersion (U.f i) T.property)) ⟶ T) ≫ X.hom)
     f i := Over.homMk (ObjectProperty.homMk (U.f i)) (by simp) }
 
 /-- The family of the site attached to an open covering of the underlying scheme of an object is

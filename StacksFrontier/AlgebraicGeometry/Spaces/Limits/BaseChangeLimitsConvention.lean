@@ -62,14 +62,14 @@ or beyond `a`, the slice over `j` of the opposite of the upper set `{i // a ≤ 
 over `j` of the opposite of the whole preorder: every index at or beyond `j` is at or beyond
 `a`. The functor is `CategoryTheory.Over.post` of the inclusion. -/
 def overOpSubtypeGeEquivalence {I : Type u} [Preorder I] (a : I) (j : {i : I // a ≤ i}ᵒᵖ) :
-    Over j ≌ Over (op j.unop.1) :=
+    Over j ≌ Over (op j.unop.val) :=
   CategoryTheory.Equivalence.mk (Over.post (Subtype.mono_coe fun i => a ≤ i).functor.op)
-    { obj k := Over.mk (X := j) (Y := op ⟨k.left.unop, j.unop.2.trans (leOfHom k.hom.unop)⟩)
-        (homOfLE (show j.unop ≤ ⟨k.left.unop, j.unop.2.trans (leOfHom k.hom.unop)⟩ from
+    { obj k := Over.mk (X := j) (Y := op ⟨k.left.unop, j.unop.property.trans (leOfHom k.hom.unop)⟩)
+        (homOfLE (show j.unop ≤ ⟨k.left.unop, j.unop.property.trans (leOfHom k.hom.unop)⟩ from
           leOfHom k.hom.unop)).op
       map {k l} f := Over.homMk (homOfLE
-        (show (⟨l.left.unop, j.unop.2.trans (leOfHom l.hom.unop)⟩ : {i : I // a ≤ i}) ≤
-          ⟨k.left.unop, j.unop.2.trans (leOfHom k.hom.unop)⟩ from leOfHom f.left.unop)).op
+        (show (⟨l.left.unop, j.unop.property.trans (leOfHom l.hom.unop)⟩ : {i : I // a ≤ i}) ≤
+          ⟨k.left.unop, j.unop.property.trans (leOfHom k.hom.unop)⟩ from leOfHom f.left.unop)).op
       map_id _ := rfl
       map_comp _ _ := rfl }
     (NatIso.ofComponents (fun k => Over.isoMk (Iso.refl _)) (fun _ => rfl))
@@ -113,8 +113,6 @@ namespace Space
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 instance hasPullbacks_presheaf_baseChangeLimits :
@@ -125,8 +123,6 @@ instance (priority := high) hasPullback_presheaf_baseChangeLimits
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site
 /-- **The convention passes along an identification of diagrams of base changes.** If the
 slice over `i` is equivalent to the slice over `i'` by `e`, and the diagram of base changes of
 `D` along `g` is the diagram of base changes of `D'` along `g'` read through `e`, then every
@@ -165,8 +161,6 @@ theorem SiteContainsBaseChangeLimits.limitInSite_of_equivalence
   exact (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight e.unitIso _ ≪≫
     Functor.associator _ _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site
 /-- Base changing along a point `g` of a stage `D_i ×_Y T` of the base-changed system is base
 changing along the point `g ≫ pr₁` of `D_i`: the stage `D_j ×_Y T` is `D_j ×_{D_i} (D_i ×_Y T)`. -/
 theorem isPullback_baseChangeOverSystem_pullback {I : Type u} [Preorder I]
@@ -182,8 +176,6 @@ theorem isPullback_baseChangeOverSystem_pullback {I : Type u} [Preorder I]
   (IsPullback.of_hasPullback ((baseChangeOverSystem B S hS Dsys t u).map φ) g).paste_horiz
     (isPullback_baseChangeOverMap B S hS (t.app j) (t.app i) (Dsys.map φ) (by simp) u).flip
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site
 /-- The identifications of `AlgebraicGeometry.Space.isPullback_baseChangeOverSystem_pullback`
 are compatible with the transition morphisms. -/
 theorem isPullback_baseChangeOverSystem_pullback_isoPullback_naturality {I : Type u}
@@ -210,8 +202,6 @@ theorem isPullback_baseChangeOverSystem_pullback_isoPullback_naturality {I : Typ
     rw [(baseChangeOverProj B S hS Dsys t u).naturality]
   · simp only [Category.assoc, IsPullback.isoPullback_hom_snd, pullback.lift_snd]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site
 /-- The diagram of base changes, along a point `g` of a stage `D_i ×_Y T` of the base-changed
 system, of the stages over that one is the diagram of base changes, along the point `g ≫ pr₁`
 of `D_i`, of the stages of `D` over `i`. -/
@@ -229,8 +219,6 @@ noncomputable def baseChangeOverSystemDiagramIso {I : Type u} [Preorder I]
     (fun {k l} f => isPullback_baseChangeOverSystem_pullback_isoPullback_naturality Dsys t u
       k.hom l.hom f.left g _ _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site
 /-- **The chapter's convention passes to a base change of the system.** If every limit of the
 base changes of the stages of `D` over one stage to an affine test object lies in the site,
 then so does every such limit for the system `D_j ×_Y T` of base changes along `u : T ⟶ Y`:

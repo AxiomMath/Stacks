@@ -145,11 +145,11 @@ theorem exists_affine_flat_family_of_isAffineOpen {X : BigFppfOver B S hS} {ι :
     have := hflat (a i)
     infer_instance
   refine ⟨Over.mk (Y := (⟨(U : Scheme.{u}),
-      Scheme.size_lt_of_isOpenImmersion U.ι X.left.2⟩ : B.Schemes))
+      Scheme.size_lt_of_isOpenImmersion U.ι X.left.property⟩ : B.Schemes))
         (ObjectProperty.homMk (U.ι ≫ X.hom.hom)),
     Over.homMk (ObjectProperty.homMk U.ι) (by apply ObjectProperty.hom_ext; rfl),
     fun i => Over.mk (Y := (⟨((V i : Scheme.{u})),
-      Scheme.size_lt_of_isOpenImmersion (V i).ι (Z (a i)).left.2⟩ : B.Schemes))
+      Scheme.size_lt_of_isOpenImmersion (V i).ι (Z (a i)).left.property⟩ : B.Schemes))
         (ObjectProperty.homMk ((V i).ι ≫ (Z (a i)).hom.hom)),
     fun i => Over.homMk
       (ObjectProperty.homMk (((toScheme B S hS).map (g (a i))).resLE U (V i) (hle i)))
@@ -220,10 +220,10 @@ theorem exists_zariski_affine_flat_refinement {X : BigFppfOver B S hS} (R : Pres
     ⟨ι, fun i => (toScheme B S hS).obj (Z i), fun i => (toScheme B S hS).map (g i)⟩
   have hEqc : QuasiCompactCover E := Scheme.presieve₀_mem_qcPrecoverage_iff.mp hqc
   choose m a V hVaff hVcov using fun (U : ((toScheme B S hS).obj X).affineOpens) =>
-    QuasiCompactCover.exists_isAffineOpen_of_isCompact E U.2.isCompact
+    QuasiCompactCover.exists_isAffineOpen_of_isCompact E U.property.isCompact
   choose Y u W w hYaff hu hrange hWaff hwflat hWfpqc hfac using
     fun (U : ((toScheme B S hS).obj X).affineOpens) =>
-      exists_affine_flat_family_of_isAffineOpen Z g hflat U.2 (a U) (V U) (hVaff U) (hVcov U)
+      exists_affine_flat_family_of_isAffineOpen Z g hflat U.property (a U) (V U) (hVaff U) (hVcov U)
   refine ⟨_, Y, u, m, W, w, hYaff, hu, ?_, hWaff, hwflat, hWfpqc,
     fun j i => ⟨Z (a j i), g (a j i), ⟨a j i⟩, hfac j i⟩⟩
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows]

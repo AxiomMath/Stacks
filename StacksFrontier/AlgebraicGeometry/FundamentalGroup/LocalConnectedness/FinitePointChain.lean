@@ -399,7 +399,7 @@ theorem chainRemoved_succ_subset (x : Fin n → X) (j : ℕ) :
 theorem chainRemoved_eq_empty (x : Fin n → X) {j : ℕ} (h : n ≤ j) : chainRemoved x j = ∅ := by
   refine Set.eq_empty_iff_forall_notMem.2 ?_
   rintro _ ⟨i, hi, rfl⟩
-  exact absurd (lt_of_lt_of_le i.2 h) (not_lt.2 hi)
+  exact absurd (lt_of_lt_of_le i.isLt h) (not_lt.2 hi)
 
 /-- A finite union of closed points is closed, so the set removed at any stage is closed. -/
 theorem isClosed_chainRemoved (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))

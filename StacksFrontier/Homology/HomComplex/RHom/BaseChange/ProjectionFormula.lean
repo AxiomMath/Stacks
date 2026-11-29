@@ -64,7 +64,6 @@ open scoped TensorProduct ChangeOfRings
 open DiagonalModel
 
 section AdjunctionComparison
-set_option backward.isDefEq.respectTransparency false
 
 /-- Changing the left adjoint conjugates the unit-induced comparison
 by the canonical isomorphism of left adjoints. -/
@@ -394,7 +393,6 @@ private noncomputable def tensorSingleIso {R : Type u} [CommRing R]
 
 open scoped TensorProduct
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Extension followed by restriction is tensoring with the underlying target ring. -/
 private def extensionRestrictionIso
     {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A) :

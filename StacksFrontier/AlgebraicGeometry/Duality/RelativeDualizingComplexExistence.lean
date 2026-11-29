@@ -853,7 +853,8 @@ theorem IsRelativeDualizingComplex.isPerfectRelativeTo_of_iso (U : X.Opens) (K :
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U) KU ξ)
     (σ : (pull U.ι).obj K ≅ KU) :
-    (U.ι ≫ f).IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
+    (U.ι ≫ f).IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base))
       ((derivedPullback U.ι.toLRSHom.toShHom).obj K) := by
   obtain ⟨⟨P, hP, ⟨g⟩⟩, h₂⟩ := hKU.isPerfectRelativeTo
   exact ⟨⟨P, hP, ⟨g ≪≫ σ.symm⟩⟩,
@@ -897,10 +898,11 @@ theorem isPerfectRelativeTo_of_charts (K : Std X) {KU : ∀ U ∈ chartOpens f, 
         (RingedSpace.inverseImage S.toRingedSpace (U.ι ≫ f).base)) (D.opensRestrict U)
         (KU U hU) (ξU U hU))
     (σ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f), (pull U.ι).obj K ≅ KU U hU) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _) K := by
-  refine isPerfectRelativeTo_of_openImmersion_cover f (fun U : chartOpens f => U.1.toScheme)
-    (fun U => U.1.ι) (fun x => ?_) K (fun U =>
-      (hKU U.1 U.2).isPerfectRelativeTo_of_iso D U.1 K (σ U.1 U.2))
+    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage S.toRingedSpace f.base)) K := by
+  refine isPerfectRelativeTo_of_openImmersion_cover f (fun U : chartOpens f => U.val.toScheme)
+    (fun U => U.val.ι) (fun x => ?_) K (fun U =>
+      (hKU U.val U.property).isPerfectRelativeTo_of_iso D U.val K (σ U.val U.property))
   obtain ⟨U, hU, hxU⟩ := DiagonalOpen.exists_mem_chartOpens (f := f) x
   exact ⟨⟨U, hU⟩, by rw [Scheme.Opens.range_ι]; exact hxU⟩
 
@@ -919,9 +921,9 @@ theorem isIso_diagonalAction_of_charts (K : Std X) {KU : ∀ U ∈ chartOpens f,
     (hψ : ∀ (U : X.Opens) (hU : U ∈ chartOpens f),
       (pull (D.squareOpens U).ι).map ψ = D.chartHom U K (ξU U hU) (σ U hU)) :
     IsIso (D.diagonalAction K ψ) := by
-  refine D.isIso_diagonalAction_of_cover K ψ (fun U : chartOpens f => (D.squareOpens U.1).ι)
-    (fun x => ?_) (fun U => (hKU U.1 U.2).isIso_pull_diagonalAction_of_chartHom D U.1 K
-      (σ U.1 U.2) ψ (hψ U.1 U.2))
+  refine D.isIso_diagonalAction_of_cover K ψ (fun U : chartOpens f => (D.squareOpens U.val).ι)
+    (fun x => ?_) (fun U => (hKU U.val U.property).isIso_pull_diagonalAction_of_chartHom D U.val K
+      (σ U.val U.property) ψ (hψ U.val U.property))
   obtain ⟨U, hU, hxU⟩ := DiagonalOpen.exists_mem_chartOpens (f := f) x
   exact ⟨⟨U, hU⟩, by rw [Scheme.Opens.range_ι]; exact (D.diag_mem_squareOpens_iff x).2 hxU⟩
 

@@ -133,16 +133,17 @@ theorem locallyOfFiniteType_quotientMap_stage [LocallyOfFiniteType s] (E : Quoti
     (φ : ContinuousHom E (adicQuotientSystem B S hS hR s I I.fg_of_isNoetherianRing))
     (J : {J : Ideal C₀ // TopologicalRing.IsWeakIdealOfDefinition J})
     (K : {K : Ideal (AdicCompletion I R) // TopologicalRing.IsWeakIdealOfDefinition K})
-    (hJK : J.1 ≤ Ideal.comap φ.toRingHom K.1) :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 φ.toRingHom hJK))) := by
-  let ρ : R →+* AdicCompletion I R ⧸ K.1 :=
-    (Ideal.Quotient.mk K.1).comp (algebraMap R (AdicCompletion I R))
-  let q := Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 φ.toRingHom hJK))
+    (hJK : J.val ≤ Ideal.comap φ.toRingHom K.val) :
+    LocallyOfFiniteType (Spec.map
+        (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJK))) := by
+  let ρ : R →+* AdicCompletion I R ⧸ K.val :=
+    (Ideal.Quotient.mk K.val).comp (algebraMap R (AdicCompletion I R))
+  let q := Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJK))
   have hover : q ≫ E.overS J = Spec.map (CommRingCat.ofHom ρ) ≫ s := φ.overS J K hJK
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom ρ) ≫ s) := by
     have : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom ρ)) :=
       AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
-        (adicCompletion_quotient_surjective I I.fg_of_isNoetherianRing ⟨K.1, K.2.1⟩)
+        (adicCompletion_quotient_surjective I I.fg_of_isNoetherianRing ⟨K.val, K.property.1⟩)
     infer_instance
   have : LocallyOfFiniteType (q ≫ E.overS J) := by
     rw [hover]
@@ -275,8 +276,8 @@ omit [IsLinearTopology C₀ C₀] in
 /-- An open ideal of `C₀` contains a power `bⁿ⁺¹` of an ideal of definition `b`. -/
 theorem exists_pow_succ_le_of_isAdic {b : Ideal C₀} (hb : _root_.IsAdic b)
     (J : { J : Ideal C₀ // TopologicalRing.IsWeakIdealOfDefinition J }) :
-    ∃ n : ℕ, b ^ (n + 1) ≤ J.1 := by
-  obtain ⟨n, hn⟩ := (isAdic_iff.mp hb).2 J.1 (J.2.1.mem_nhds J.1.zero_mem)
+    ∃ n : ℕ, b ^ (n + 1) ≤ J.val := by
+  obtain ⟨n, hn⟩ := (isAdic_iff.mp hb).2 J.val (J.property.1.mem_nhds J.val.zero_mem)
   exact ⟨n, (Ideal.pow_le_pow_right (Nat.le_succ n)).trans hn⟩
 
 /-- Precomposing a pullback square with an isomorphism into the base gives a pullback square. -/
@@ -352,7 +353,7 @@ theorem liftsAtCompletion_of_forall_smoothAt_stage [LocallyOfFiniteType s] [IsNo
     exact isPullback_comp_of_isIso cmp hsq
   have : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj (incl.obj (E.stage J))) :=
-    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Spec (.of (C₀ ⧸ J.1))))
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (Spec (.of (C₀ ⧸ J.val))))
   have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (incl.map (φ.stageMap J K hJK))) :=
     locallyOfFiniteType_quotientMap_stage B S hS hR s I E φ J K hJK
   exact exists_lift_of_isPullback_of_smoothAt B S hS (c := quotientStageToAffine B S hS hR s I Dq
@@ -424,7 +425,7 @@ theorem hasPropertyULift_isSmoothULift_of_forall_liftsAtCompletion [LocallyOfFin
   apply InfinitesimalLifting.smooth_of_forall_smoothAt
   intro x
   exact smoothAt_stageMap_of_liftsAtCompletion B S hS hR s I hC₀.isWeaklyAdmissible E G φ hφ J' K
-    hJK hsq _ (hlift _ (le_asIdeal_comap_of_isOpen I K.1 hw.1 x)) x rfl
+    hJK hsq _ (hlift _ (le_asIdeal_comap_of_isOpen I K.val hw.1 x)) x rfl
 
 omit [IsNoetherianRing R] in
 /-- The preimage of `V(I)` under the map of represented presheaves induced by `R → R'` is

@@ -127,7 +127,7 @@ public theorem topologicalKrullDim_le_of_slice_le_of_isLocallyClosed {m : ℕ}
     intro x
     rw [hSO]
     refine ⟨hrange ▸ Set.mem_range_self _, ?_⟩
-    exact x.2
+    exact x.property
   -- the fibre over a closed point of the line is bounded by the slice
   have hfib : ∀ lam : movingLine k V L, IsClosed ({lam} : Set (movingLine k V L)) →
       topologicalKrullDim (p.fiber lam) ≤ (m : WithBot ℕ∞) := by
@@ -136,9 +136,9 @@ public theorem topologicalKrullDim_le_of_slice_le_of_isLocallyClosed {m : ℕ}
       (p.base ⁻¹' {lam}) le_rfl (le_trans ?_ (h lam hlam))
     refine Topology.IsInducing.topologicalKrullDim_le
       (f := fun z : ↥(p.base ⁻¹' {lam}) =>
-        (⟨I.subschemeι.base (U.ι.base z.1), hmemS z.1, z.2⟩ :
+        (⟨I.subschemeι.base (U.ι.base z.val), hmemS z.val, z.property⟩ :
           ↥(S ∩ (ambLine k V L).base ⁻¹' {lam}))) ?_
-    refine Topology.IsInducing.of_comp (by fun_prop) continuous_subtype_val ?_
+    refine Topology.IsInducing.of_comp (by fun_prop) continuous_subtypeVal ?_
     exact (I.subschemeι.isClosedEmbedding.isInducing.comp
       U.ι.isOpenEmbedding.isInducing).comp Topology.IsInducing.subtypeVal
   have hdimU : topologicalKrullDim U.toScheme ≤ 1 + (m : WithBot ℕ∞) :=

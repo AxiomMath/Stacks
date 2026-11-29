@@ -58,7 +58,7 @@ public theorem not_pow_le_pow_succ_of_isEffectiveCartierDivisor {X : Scheme.{u}}
     exact hle ⟨U, hU⟩ (by rw [hpow n]; exact Ideal.mem_span_singleton_self _)
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hmem
   have hgc : g * c = 1 := by
-    refine (hg.pow n).1 ?_
+    refine (hg.pow n).left ?_
     change g ^ n * (g * c) = g ^ n * 1
     rw [mul_one]
     nth_rewrite 2 [← hc]

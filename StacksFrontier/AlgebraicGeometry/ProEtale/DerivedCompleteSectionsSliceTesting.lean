@@ -172,9 +172,6 @@ private theorem terminalScalarHomOfSize_evaluation
   exact Stacks.SheafOfModules.terminalSectionToEnd_apply (R.over U) (Over.mk (𝟙 U))
     Over.mkIdTerminal f M (op V) x
 
-set_option maxHeartbeats 1000000 in
--- the statement and proof stack local `Linear`/`Algebra` instances and `change` steps through
--- `SheafOfModules.evaluation` on the slice site
 private theorem overEvaluation_linear_ofSize
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (R : Sheaf J RingCat.{max u v w}) (U : C)
@@ -244,9 +241,19 @@ private noncomputable def overEvaluationMapDerivedCategoryIsoOfSize
     [PreservesFiniteColimits (SheafOfModules.evaluation.{max u v w} (R.over U) (op V))]
     [hEvalLim : PreservesFiniteLimits (SheafOfModules.evaluation.{max u v w} R (op V.left))]
     [hEvalColim : PreservesFiniteColimits (SheafOfModules.evaluation.{max u v w} R (op V.left))] :
+    haveI := AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{u, v, max u v w} J
+    haveI := AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{max u v, v, max u v w} (J.over U)
+    haveI :=
+      AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
+        (J.over U)
     (SheafOfModules.overFunctor.{max u v w} R U).mapDerivedCategory ⋙
         (SheafOfModules.evaluation.{max u v w} (R.over U) (op V)).mapDerivedCategory ≅
       (SheafOfModules.evaluation.{max u v w} R (op V.left)).mapDerivedCategory := by
+  haveI := AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{u, v, max u v w} J
+  haveI := AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{max u v, v, max u v w} (J.over U)
+  haveI :=
+    AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
+      (J.over U)
   let F := SheafOfModules.overFunctor.{max u v w} R U
   let G := SheafOfModules.evaluation.{max u v w} (R.over U) (op V)
   letI : F.Additive := SheafOfModules.overFunctor_additive R U
@@ -269,7 +276,7 @@ private theorem evaluationFamily_jointlyReflectsIsomorphisms_of_sliceTestingFami
     (h : Stacks.WeaklyContractible.SliceTestingFamily.{max u v w} C J) :
     JointlyReflectIsomorphisms
       (fun V : {U : C // h.B U} =>
-        SheafOfModules.evaluation.{max u v w} R (op V.1)) := by
+        SheafOfModules.evaluation.{max u v w} R (op V.val)) := by
   let : Abelian (SheafOfModules.{max u v w} R) := SheafOfModules.instAbelian R
   let : HasZeroObject (SheafOfModules.{max u v w} R) := by infer_instance
   let : Balanced (SheafOfModules.{max u v w} R) := by infer_instance
@@ -345,16 +352,20 @@ private theorem overFunctor_preservesFiniteColimits_of_sliceTestingFamily
     (R : Sheaf J RingCat.{max u v w})
     (h : Stacks.WeaklyContractible.SliceTestingFamily.{max u v w} C J) (U : C) :
     PreservesFiniteColimits (SheafOfModules.overFunctor.{max u v w} R U) := by
+  have := AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{max u v, v, max u v w} (J.over U)
+  have :=
+    AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
+      (J.over U)
   let : Abelian (SheafOfModules.{max u v w} R) := SheafOfModules.instAbelian R
   let hOver := Stacks.WeaklyContractible.SliceTestingFamily.over J h U
   let E := fun V : {V : Over U // hOver.B V} =>
-    SheafOfModules.evaluation (R.over U) (op V.1)
+    SheafOfModules.evaluation (R.over U) (op V.val)
   let : ∀ V, PreservesFiniteColimits (E V) := fun V =>
-    evaluation_preservesFiniteColimits_of_sliceTestingFamily (R.over U) hOver V.1 V.2
+    evaluation_preservesFiniteColimits_of_sliceTestingFamily (R.over U) hOver V.val V.property
   let : ∀ V, PreservesFiniteColimits (SheafOfModules.overFunctor.{max u v w} R U ⋙ E V) :=
     fun V => by
-      change PreservesFiniteColimits (SheafOfModules.evaluation R (op V.1.left))
-      exact evaluation_preservesFiniteColimits_of_sliceTestingFamily R h V.1.left V.2
+      change PreservesFiniteColimits (SheafOfModules.evaluation R (op V.val.left))
+      exact evaluation_preservesFiniteColimits_of_sliceTestingFamily R h V.val.left V.property
   exact preservesFiniteColimits_of_jointlyReflects (SheafOfModules.overFunctor.{max u v w} R U) E
     (evaluationFamily_jointlyReflectsIsomorphisms_of_sliceTestingFamily (R.over U) hOver)
 
@@ -366,6 +377,10 @@ private theorem overFunctor_preservesFiniteLimits_of_sliceTestingFamily
     (R : Sheaf J RingCat.{max u v w})
     (h : Stacks.WeaklyContractible.SliceTestingFamily.{max u v w} C J) (U : C) :
     PreservesFiniteLimits (SheafOfModules.overFunctor.{max u v w} R U) := by
+  have := AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{max u v, v, max u v w} (J.over U)
+  have :=
+    AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
+      (J.over U)
   let F := SheafOfModules.overFunctor.{max u v w} R U
   let : F.Additive := SheafOfModules.overFunctor_additive R U
   let hOver := Stacks.WeaklyContractible.SliceTestingFamily.over J h U
@@ -410,9 +425,11 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
     (X : AlgebraicGeometry.RingedSite.{u, v, max u v w})
     (h : Stacks.WeaklyContractible.SliceTestingFamily.{max u v w} X.C X.J)
     (I : SheafOfModules.Submodule
-      (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (K : DerivedCategory
-      (SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
+      (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
+    haveI := AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{u, v, max u v w} X.J
+    haveI := AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{u, v, max u v w} X.J
+    ∀ (K : DerivedCategory
+      (SheafOfModules.{max u v w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))),
     AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, v, max u v w, max u v w} X I K ↔
       ∀ (U : X.C), h.B U →
         let R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op U)
@@ -431,6 +448,9 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
           letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{max u v w} R)) := hProd
           ∀ f : R, f ∈ I.toSubmodule.obj (op U) →
             IsDerivedCompleteAt (F.mapDerivedCategory.obj K) f := by
+  have := AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{u, v, max u v w} X.J
+  have := AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{u, v, max u v w} X.J
+  intro K
   rw [AlgebraicGeometry.RingedSite.isDerivedComplete_iff]
   constructor
   · intro hCompleteAll U hU
@@ -455,6 +475,11 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
     intro f hf
     obtain ⟨hSliceAdd, hSliceLim, hSliceColim, hSliceProd, hSliceComplete⟩ :=
       hCompleteAll U f hf
+    have :=
+      AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{max u v, v, max u v w} (X.J.over U)
+    have :=
+      AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
+        (X.J.over U)
     let ROver := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U
     let A := SheafOfModules.{max u v w} ROver
     let F := SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
@@ -490,48 +515,46 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
         intro Y Z g
         rfl
       exact (isDerivedCompleteAt_ringHom f (φ f) K' hsmul).mpr hSliceCompleteCenter
-    let : HasSheafify (X.J.over U) AddCommGrpCat.{max u v w} := inferInstance
-    let : (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v w} := inferInstance
     let : HasExactLimitsOfShape (Discrete ℕ) A :=
       exactProducts_sheafOfModules_of_sliceTestingFamily ROver hOver
     let hJoint : JointlyReflectIsomorphisms
         (fun V : {V : Over U // hOver.B V} =>
-          SheafOfModules.evaluation.{max u v w} ROver (op V.1)) :=
+          SheafOfModules.evaluation.{max u v w} ROver (op V.val)) :=
       evaluationFamily_jointlyReflectsIsomorphisms_of_sliceTestingFamily ROver hOver
     let Eval := fun V : {V : Over U // hOver.B V} =>
-      SheafOfModules.evaluation.{max u v w} ROver (op V.1)
+      SheafOfModules.evaluation.{max u v w} ROver (op V.val)
     let : ∀ V : {V : Over U // hOver.B V},
-        Algebra R (ROver.obj.obj (op V.1)) := fun V => by
-      let ρ : R →+* ROver.obj.obj (op V.1) :=
-        (ROver.obj.map (Over.mkIdTerminal.from V.1).op).hom
+        Algebra R (ROver.obj.obj (op V.val)) := fun V => by
+      let ρ : R →+* ROver.obj.obj (op V.val) :=
+        (ROver.obj.map (Over.mkIdTerminal.from V.val).op).hom
       exact ρ.toAlgebra
     let evaluationLinear : ∀ V : {V : Over U // hOver.B V}, Linear R
-        (ModuleCat.{max u v w} (ROver.obj.obj (op V.1))) := fun V => by
-      let B := ROver.obj.obj (op V.1)
+        (ModuleCat.{max u v w} (ROver.obj.obj (op V.val))) := fun V => by
+      let B := ROver.obj.obj (op V.val)
       let : CommSemiring B := inferInstance
       let ρ : R →+* B :=
-        (ROver.obj.map (Over.mkIdTerminal.from V.1).op).hom
+        (ROver.obj.map (Over.mkIdTerminal.from V.val).op).hom
       let : Algebra R B := ρ.toAlgebra
       exact @ModuleCat.Algebra.instLinear R (inferInstance : CommSemiring R) B
         (inferInstance : Ring B) (ρ.toAlgebra)
     let : ∀ V : {V : Over U // hOver.B V}, (Eval V).Additive :=
-      fun V => evaluation_additive_ofSize ROver V.1
+      fun V => evaluation_additive_ofSize ROver V.val
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteLimits (Eval V) :=
       fun V => inferInstance
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteColimits (Eval V) := fun V =>
-      evaluation_preservesFiniteColimits_of_sliceTestingFamily ROver hOver V.1 V.2
+      evaluation_preservesFiniteColimits_of_sliceTestingFamily ROver hOver V.val V.property
     let : ∀ V : {V : Over U // hOver.B V}, Functor.Linear R (Eval V) := fun V => by
       change Functor.Linear R
         (SheafOfModules.evaluation
-          ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) (op V.1))
-      exact overEvaluation_linear_ofSize (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.1
+          ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) (op V.val))
+      exact overEvaluation_linear_ofSize (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.val
     let : ∀ V : {V : Over U // hOver.B V},
         PreservesLimitsOfShape (Discrete ℕ) (Eval V) := fun V => inferInstance
     let : ∀ V : {V : Over U // hOver.B V}, HasExactLimitsOfShape (Discrete ℕ)
-        (ModuleCat.{max u v w} (ROver.obj.obj (op V.1))) := fun V =>
+        (ModuleCat.{max u v w} (ROver.obj.obj (op V.val))) := fun V =>
       moduleCat_hasExactLimitsOfShape_discrete.{max u v w} _ ℕ
     let : ∀ V : {V : Over U // hOver.B V}, HasProductsOfShape ℕ
-        (DerivedCategory (ModuleCat.{max u v w} (ROver.obj.obj (op V.1)))) := fun V =>
+        (DerivedCategory (ModuleCat.{max u v w} (ROver.obj.obj (op V.val)))) := fun V =>
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     let EV := fun V => (Eval V).mapDerivedCategory
     let : ∀ V : {V : Over U // hOver.B V},
@@ -587,6 +610,11 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
       exact (DerivedCompleteRecurrence.isDerivedCompleteAt_iff_of_iso hIso f).mp hAtNative
     exact hglobal
   · intro hSections U f hf
+    have :=
+      AlgebraicGeometry.RingedSite.hasSheafifyAddCommGroup.{max u v, v, max u v w} (X.J.over U)
+    have :=
+      AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveAddCommGroup.{max u v, v, max u v w}
+        (X.J.over U)
     let ROver := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U
     let A := SheafOfModules.{max u v w} ROver
     let F := SheafOfModules.overFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U
@@ -622,26 +650,26 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
       intro M N morphism
       rfl)).mp
     let Eval := fun V : {V : Over U // hOver.B V} =>
-      SheafOfModules.evaluation.{max u v w} ROver (op V.1)
+      SheafOfModules.evaluation.{max u v w} ROver (op V.val)
     let : ∀ V : {V : Over U // hOver.B V},
-        Algebra R (ROver.obj.obj (op V.1)) := fun V =>
-      (ROver.obj.map (Over.mkIdTerminal.from V.1).op).hom.toAlgebra
+        Algebra R (ROver.obj.obj (op V.val)) := fun V =>
+      (ROver.obj.map (Over.mkIdTerminal.from V.val).op).hom.toAlgebra
     let : ∀ V : {V : Over U // hOver.B V}, Linear R
-        (ModuleCat.{max u v w} (ROver.obj.obj (op V.1))) := fun V =>
+        (ModuleCat.{max u v w} (ROver.obj.obj (op V.val))) := fun V =>
       ModuleCat.Algebra.instLinear
     let : ∀ V : {V : Over U // hOver.B V}, (Eval V).Additive :=
-      fun V => evaluation_additive_ofSize ROver V.1
+      fun V => evaluation_additive_ofSize ROver V.val
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteLimits (Eval V) :=
       fun V => inferInstance
     let : ∀ V : {V : Over U // hOver.B V}, PreservesFiniteColimits (Eval V) := fun V =>
-      evaluation_preservesFiniteColimits_of_sliceTestingFamily ROver hOver V.1 V.2
+      evaluation_preservesFiniteColimits_of_sliceTestingFamily ROver hOver V.val V.property
     let : ∀ V : {V : Over U // hOver.B V}, Functor.Linear R (Eval V) := fun V =>
-      overEvaluation_linear_ofSize (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.1
+      overEvaluation_linear_ofSize (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.val
     let : ∀ V : {V : Over U // hOver.B V}, HasExactLimitsOfShape (Discrete ℕ)
-        (ModuleCat.{max u v w} (ROver.obj.obj (op V.1))) := fun V =>
+        (ModuleCat.{max u v w} (ROver.obj.obj (op V.val))) := fun V =>
       moduleCat_hasExactLimitsOfShape_discrete.{max u v w} _ ℕ
     let : ∀ V : {V : Over U // hOver.B V}, HasProductsOfShape ℕ
-        (DerivedCategory (ModuleCat.{max u v w} (ROver.obj.obj (op V.1)))) := fun V =>
+        (DerivedCategory (ModuleCat.{max u v w} (ROver.obj.obj (op V.val)))) := fun V =>
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     let EV := fun V => (Eval V).mapDerivedCategory
     let : ∀ V : {V : Over U // hOver.B V},
@@ -652,28 +680,28 @@ public theorem isDerivedComplete_iff_derivedSections_of_sliceTestingFamily
         (evaluationFamily_jointlyReflectsIsomorphisms_of_sliceTestingFamily ROver hOver)
     apply (isDerivedCompleteAt_iff_of_jointlyReflects EV hJointD).mpr
     intro V
-    obtain ⟨hAdd, hLim, hColim, hProd, hComplete⟩ := hSections V.1.left V.2
+    obtain ⟨hAdd, hLim, hColim, hProd, hComplete⟩ := hSections V.val.left V.property
     let E := SheafOfModules.evaluation
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op V.1.left)
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (op V.val.left)
     let : E.Additive := hAdd
     let : PreservesFiniteLimits E := hLim
     let : PreservesFiniteColimits E := hColim
     let : HasProductsOfShape ℕ
-        (DerivedCategory (ModuleCat.{max u v w} (ROver.obj.obj (op V.1)))) := hProd
-    let b := ROver.obj.map (Over.mkIdTerminal.from V.1).op f
-    have hb : b ∈ I.toSubmodule.obj (op V.1.left) := by
-      have hmem := I.toSubmodule.map_mem V.1.hom.op hf
-      change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map V.1.hom.op f ∈
-        I.toSubmodule.obj (op V.1.left) at hmem
+        (DerivedCategory (ModuleCat.{max u v w} (ROver.obj.obj (op V.val)))) := hProd
+    let b := ROver.obj.map (Over.mkIdTerminal.from V.val).op f
+    have hb : b ∈ I.toSubmodule.obj (op V.val.left) := by
+      have hmem := I.toSubmodule.map_mem V.val.hom.op hf
+      change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map V.val.hom.op f ∈
+        I.toSubmodule.obj (op V.val.left) at hmem
       change (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map
-        ((Over.mkIdTerminal.from V.1).left).op f ∈ I.toSubmodule.obj (op V.1.left)
+        ((Over.mkIdTerminal.from V.val).left).op f ∈ I.toSubmodule.obj (op V.val.left)
       rw [Over.mkIdTerminal_from_left]
       exact hmem
     have hAt := hComplete b hb
-    let : Linear (ROver.obj.obj (op V.1))
-        (ModuleCat.{max u v w} (ROver.obj.obj (op V.1))) := ModuleCat.instLinear
+    let : Linear (ROver.obj.obj (op V.val))
+        (ModuleCat.{max u v w} (ROver.obj.obj (op V.val))) := ModuleCat.instLinear
     let e := overEvaluationMapDerivedCategoryIsoOfSize
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.1
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U V.val
     have hAtSlice : IsDerivedCompleteAt ((EV V).obj K') b :=
       (DerivedCompleteRecurrence.isDerivedCompleteAt_iff_of_iso (e.app K) b).mpr hAt
     apply (isDerivedCompleteAt_ringHom f b ((EV V).obj K') ?_).mpr hAtSlice

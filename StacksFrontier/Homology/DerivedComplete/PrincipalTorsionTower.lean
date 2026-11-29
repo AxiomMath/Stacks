@@ -184,7 +184,7 @@ private lemma homologyMap_smul_id
   rw [HomologicalComplex.homologyMap]
   have h : (HomologicalComplex.shortComplexFunctor (ModuleCat R) (.up ℤ) p).map
       (r • 𝟙 C) = r • 𝟙 _ := by
-    ext <;> simp <;> rfl
+    ext <;> simp
   rw [h, ShortComplex.homologyMap_smul, ShortComplex.homologyMap_id]
   rfl
 

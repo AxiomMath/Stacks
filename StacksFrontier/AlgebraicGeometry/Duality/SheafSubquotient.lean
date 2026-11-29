@@ -365,8 +365,8 @@ def cokLiftIso₃ (S : ShortComplex X.Modules) :
         subHom (imageSubmodule_le_kernelSubmodule S.f S.g S.zero)) ≅
       subq (imageSubmodule S.f) (Stacks.Algebraization.kernelSubmodule S.g)
         (imageSubmodule_le_kernelSubmodule S.f S.g S.zero) :=
-  cokernelEpiComp (C := X.Modules) (toImageSubmodule S.f)
-    (subHom (imageSubmodule_le_kernelSubmodule S.f S.g S.zero))
+  cokernelEpiComp (C := X.Modules) (subHom (imageSubmodule_le_kernelSubmodule S.f S.g S.zero))
+    (toImageSubmodule S.f)
 
 /-- The homology of a short complex of modules on a scheme is the subquotient of its middle term
 cut out by the sectionwise image of the first map inside the sectionwise kernel of the second. -/
@@ -471,8 +471,8 @@ lemma imageSubmodule_subι_comp_kernelSubmodule_subι {C₂ : X.Modules} (Q : L.
   rw [imageSubmodule_subι_comp_obj (subι Q) (mono_subι Q)]
   refine le_antisymm (fun s hs => ?_) (fun s hs => ?_)
   · obtain ⟨t, rfl⟩ := hs
-    have ht := (mem_kernelSubmodule_iff (subι Q ≫ k) W t.1).1 t.2
-    exact ⟨t.1.2, (mem_kernelSubmodule_iff k W _).2 ht⟩
+    have ht := (mem_kernelSubmodule_iff (subι Q ≫ k) W t.val).1 t.property
+    exact ⟨t.val.property, (mem_kernelSubmodule_iff k W _).2 ht⟩
   · obtain ⟨hsQ, hsk⟩ := hs
     refine ⟨⟨⟨s, hsQ⟩, (mem_kernelSubmodule_iff (subι Q ≫ k) W _).2 ?_⟩, rfl⟩
     exact (mem_kernelSubmodule_iff k W s).1 hsk

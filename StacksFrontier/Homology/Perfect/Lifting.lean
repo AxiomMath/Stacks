@@ -486,7 +486,6 @@ private noncomputable def reductionCone_homotopy
   simpa only [Category.assoc, hr, Preadditive.comp_neg, Category.id_comp] using
     H.symm.compLeft c
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Unshift the homotopy of `reductionCone_homotopy` into an equality in the derived category. -/
 private theorem map_unshift_homotopy
     {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]

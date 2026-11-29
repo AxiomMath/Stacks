@@ -470,7 +470,7 @@ public theorem pushforwardTwistMap_degreeZeroToSection
         (degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 n) f z) =
       degreeZeroToSection ℬ (twistGrading (S := B) ℬ n) (ψ f)
         (twistDegreeZeroMap 𝒜 ℬ ψ f n z) :=
-  Subtype.ext (funext fun y => sectionsMap_degreeZeroToSection_val 𝒜 ℬ ψ hψ n z y y.2)
+  Subtype.ext (funext fun y => sectionsMap_degreeZeroToSection_val 𝒜 ℬ ψ hψ n z y y.property)
 
 /-- **The explicit pointwise comparison is the algebraic map, in degree-zero coordinates.** -/
 public theorem standardOpenEquiv_pushforwardTwistMap

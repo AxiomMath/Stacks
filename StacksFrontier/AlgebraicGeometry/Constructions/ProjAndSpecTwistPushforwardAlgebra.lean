@@ -118,7 +118,8 @@ def twistPieceToLocalization (hf : f ∈ 𝒜 d) (i : ℤ) :
 theorem twistPieceToLocalization_injective (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ) :
     Function.Injective (twistPieceToLocalization 𝒜 hf i) := by
   refine (injective_iff_map_eq_zero _).mpr fun z hz => Subtype.ext ?_
-  exact locToLocalization_injOn_locPiece hf hd i (mem_locPiece_of_mem_awayGrading 𝒜 hf hd i z.2)
+  exact locToLocalization_injOn_locPiece hf hd i
+      (mem_locPiece_of_mem_awayGrading 𝒜 hf hd i z.property)
     (show locToLocalization 𝒜 (z : Localization.Away (psi 𝒜 f)) = 0 from hz)
 
 /-- **For `m ≥ i`, every element of `(A[1/f])_m` comes from `(B[1/ψ f])_i`**, by the equality
@@ -139,7 +140,7 @@ theorem twistPieceToLocalization_mem_iSup (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : 
     (z : Stacks.ProjectiveCohomology.awayGrading (grading 𝒜) ((psi 𝒜).map_mem hf) i) :
     twistPieceToLocalization 𝒜 hf i z ∈ ⨆ (m : ℤ) (_ : i ≤ m), awayPieceInt 𝒜 d hf hd m := by
   rw [← map_locPiece_eq_iSup_awayPieceInt]
-  exact ⟨_, mem_locPiece_of_mem_awayGrading 𝒜 hf hd i z.2, rfl⟩
+  exact ⟨_, mem_locPiece_of_mem_awayGrading 𝒜 hf hd i z.property, rfl⟩
 
 /-- For `m ≥ i`, the inclusion `(A[1/f])_m → (B[1/ψ f])_i`: the unique lift along the injective
 map `twistPieceToLocalization`. -/
@@ -147,7 +148,7 @@ def twistPieceIncl (hf : f ∈ 𝒜 d) (hd : 0 < d) {i m : ℤ} (him : i ≤ m) 
     Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m →+
       Stacks.ProjectiveCohomology.awayGrading (grading 𝒜) ((psi 𝒜).map_mem hf) i where
   toFun z := (AddMonoidHom.ofInjective (twistPieceToLocalization_injective 𝒜 hf hd i)).symm
-    ⟨(z : LocalizedModule.Away f A), mem_range_twistPieceToLocalization 𝒜 hf hd him z.2⟩
+    ⟨(z : LocalizedModule.Away f A), mem_range_twistPieceToLocalization 𝒜 hf hd him z.property⟩
   map_zero' := by
     rw [← map_zero (AddMonoidHom.ofInjective (twistPieceToLocalization_injective 𝒜 hf hd i)).symm]
     rfl
@@ -162,26 +163,26 @@ def twistPieceIncl (hf : f ∈ 𝒜 d) (hd : 0 < d) {i m : ℤ} (him : i ≤ m) 
       (z : LocalizedModule.Away f A) :=
   congrArg Subtype.val ((AddMonoidHom.ofInjective
     (twistPieceToLocalization_injective 𝒜 hf hd i)).apply_symm_apply
-      ⟨(z : LocalizedModule.Away f A), mem_range_twistPieceToLocalization 𝒜 hf hd him z.2⟩)
+      ⟨(z : LocalizedModule.Away f A), mem_range_twistPieceToLocalization 𝒜 hf hd him z.property⟩)
 
 /-- The inclusions `(A[1/f])_m → (B[1/ψ f])_i`, `m ≥ i`, summed over `m`. -/
 def twistPieceSum (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ) :
-    (DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) →+
+    (DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) →+
       Stacks.ProjectiveCohomology.awayGrading (grading 𝒜) ((psi 𝒜).map_mem hf) i :=
-  DirectSum.toAddMonoid fun m => twistPieceIncl 𝒜 hf hd m.2
+  DirectSum.toAddMonoid fun m => twistPieceIncl 𝒜 hf hd m.property
 
 /-- `twistPieceSum` on the `m`-th summand is the inclusion `twistPieceIncl`. -/
 @[simp] theorem twistPieceSum_of (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ) (m : {m : ℤ // i ≤ m})
-    (z : Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) :
-    twistPieceSum 𝒜 hf hd i (DirectSum.of _ m z) = twistPieceIncl 𝒜 hf hd m.2 z :=
+    (z : Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) :
+    twistPieceSum 𝒜 hf hd i (DirectSum.of _ m z) = twistPieceIncl 𝒜 hf hd m.property z :=
   DirectSum.toAddMonoid_of _ _ _
 
 /-- Read in `A[1/f]`, `twistPieceSum` is the sum of the homogeneous components. -/
 theorem twistPieceToLocalization_twistPieceSum (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ)
-    (x : DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) :
+    (x : DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) :
     twistPieceToLocalization 𝒜 hf i (twistPieceSum 𝒜 hf hd i x) =
       DirectSum.coeAddMonoidHom (fun m : {m : ℤ // i ≤ m} =>
-        Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) x := by
+        Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) x := by
   induction x using DirectSum.induction_on with
   | zero => simp
   | of m z => rw [twistPieceSum_of, twistPieceToLocalization_twistPieceIncl,
@@ -190,19 +191,19 @@ theorem twistPieceToLocalization_twistPieceSum (hf : f ∈ 𝒜 d) (hd : 0 < d) 
 
 /-- The homogeneous parts `(A[1/f])_m`, `m ≥ i`, are independent. -/
 theorem iSupIndep_awayGrading_ge (hf : f ∈ 𝒜 d) (i : ℤ) :
-    iSupIndep (fun m : {m : ℤ // i ≤ m} => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) :=
+    iSupIndep (fun m : {m : ℤ // i ≤ m} => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) :=
   (Stacks.ProjectiveCohomology.iSupIndep_awayGrading 𝒜 hf).comp Subtype.val_injective
 
 /-- The sum of the homogeneous parts `(A[1/f])_m`, `m ≥ i`, is injective. -/
 theorem coeAddMonoidHom_awayGrading_ge_injective (hf : f ∈ 𝒜 d) (i : ℤ) :
     Function.Injective (DirectSum.coeAddMonoidHom (fun m : {m : ℤ // i ≤ m} =>
-      Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1)) := by
+      Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val)) := by
   have h := (iSupIndep_awayGrading_ge 𝒜 hf i).dfinsupp_lsum_injective
   refine fun x y hxy => h ?_
   have hc : ∀ z, DFinsupp.lsum ℕ (fun m : {m : ℤ // i ≤ m} =>
-      (Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1).subtype) z =
+      (Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val).subtype) z =
       DirectSum.coeAddMonoidHom (fun m : {m : ℤ // i ≤ m} =>
-        Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) z := by
+        Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) z := by
     intro z
     induction z using DirectSum.induction_on with
     | zero => simp
@@ -219,7 +220,7 @@ written as `Stacks.ProjectiveCohomology.awayGrading`. -/
 @[stacks 0EKF "the equality of homogeneous parts (B[1/g])_{i} = ⨁_{m ≥ i} (A[1/f])_m, g = ψ(f), \
 as an additive equivalence onto the degree-i part"]
 def twistPieceSumEquiv (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ) :
-    (DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) ≃+
+    (DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) ≃+
       Stacks.ProjectiveCohomology.awayGrading (grading 𝒜) ((psi 𝒜).map_mem hf) i :=
   AddEquiv.ofBijective (twistPieceSum 𝒜 hf hd i) <| by
     refine ⟨fun x y hxy => coeAddMonoidHom_awayGrading_ge_injective 𝒜 hf i ?_, fun w => ?_⟩
@@ -228,10 +229,10 @@ def twistPieceSumEquiv (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ) :
     · have hw := twistPieceToLocalization_mem_iSup 𝒜 hf hd i w
       have hle : (⨆ (m : ℤ) (_ : i ≤ m), awayPieceInt 𝒜 d hf hd m) ≤
           (DirectSum.coeAddMonoidHom (fun m : {m : ℤ // i ≤ m} =>
-            Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1)).range := by
+            Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val)).range := by
         refine iSup₂_le fun m him z hz => ?_
         exact ⟨DirectSum.of (fun m : {m : ℤ // i ≤ m} =>
-            Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) ⟨m, him⟩
+            Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) ⟨m, him⟩
             ⟨(z : LocalizedModule.Away f A), mem_awayGrading_of_mem_awayPieceInt 𝒜 hf hd m hz⟩,
           DirectSum.coeAddMonoidHom_of _ _ _⟩
       obtain ⟨x, hx⟩ := hle hw
@@ -241,7 +242,7 @@ def twistPieceSumEquiv (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ) :
 
 /-- `twistPieceSumEquiv` is `twistPieceSum`. -/
 @[simp] theorem twistPieceSumEquiv_apply (hf : f ∈ 𝒜 d) (hd : 0 < d) (i : ℤ)
-    (x : DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.1) :
+    (x : DirectSum {m : ℤ // i ≤ m} fun m => Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m.val) :
     twistPieceSumEquiv 𝒜 hf hd i x = twistPieceSum 𝒜 hf hd i x :=
   rfl
 

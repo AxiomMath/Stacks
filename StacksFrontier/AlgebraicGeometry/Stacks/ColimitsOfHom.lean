@@ -150,15 +150,6 @@ universe u u₁ v₁
 
 variable {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{u} C]
 
-/-- The equivalence between a model of `C` in the universe `u` and `C` itself, in the direction
-in which the model is the source. -/
-noncomputable def equivalence : SmallModel.{u} C ≌ C where
-  functor := (equivSmallModel.{u} C).inverse
-  inverse := (equivSmallModel.{u} C).functor
-  unitIso := (equivSmallModel.{u} C).counitIso.symm
-  counitIso := (equivSmallModel.{u} C).unitIso.symm
-  functor_unitIso_comp _ := by simp
-
 variable (J : GrothendieckTopology C)
 
 /-- The topology on a model of `C` in the universe `u` induced from `J`. -/
@@ -201,15 +192,19 @@ noncomputable def ringedSite : RingedSite.{u, u, u} where
 
 /-- Continuity of the model equivalence, restated for the topology of
 `Stacks.SheafOfModules.SmallModelSite.ringedSite`, which instance search does not unfold. -/
-instance ringedSite_functor_isContinuous :
+theorem ringedSite_functor_isContinuous :
     (equivalence.{u} (C := C)).functor.IsContinuous (ringedSite.{u} J O).J J :=
   functor_isContinuous.{u} J
 
+attribute [local instance] Stacks.SheafOfModules.SmallModelSite.ringedSite_functor_isContinuous
+
 /-- Continuity of the inverse of the model equivalence, restated for the topology of
 `Stacks.SheafOfModules.SmallModelSite.ringedSite`. -/
-instance ringedSite_inverse_isContinuous :
+theorem ringedSite_inverse_isContinuous :
     (equivalence.{u} (C := C)).inverse.IsContinuous J (ringedSite.{u} J O).J :=
   inverse_isContinuous.{u} J
+
+attribute [local instance] Stacks.SheafOfModules.SmallModelSite.ringedSite_inverse_isContinuous
 
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 
@@ -232,11 +227,6 @@ noncomputable def modulesEquivalence :
           (ringedSite.{u} J O).O) :=
   Stacks.SheafOfModules.reindexEquivalence (equivalence.{u} (C := C))
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
-
-/-- The model has fibre products, transported from the given site along the model
-equivalence. -/
-instance hasPullbacks_smallModel [HasPullbacks C] : HasPullbacks (SmallModel.{u} C) :=
-  Adjunction.hasLimitsOfShape_of_equivalence (equivalence.{u} (C := C)).functor
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Finite presentation is carried to the equi-universe model.** If a sheaf of modules on the
@@ -303,6 +293,10 @@ theorem preservesColimitsOfShape_coyoneda_of_isFinitePresentation_model
   preservesColimitsOfShape_coyoneda_of_model.{u} J O G K
 
 end Stacks.SheafOfModules.SmallModelSite
+
+attribute [local instance] Stacks.SheafOfModules.SmallModelSite.ringedSite_functor_isContinuous
+
+attribute [local instance] Stacks.SheafOfModules.SmallModelSite.ringedSite_inverse_isContinuous
 
 /-! ### Hom out of a fixed object of a full subcategory -/
 

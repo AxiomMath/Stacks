@@ -187,7 +187,7 @@ theorem cycleDegree_cycleAssociatedToClosedSubscheme_eq_finrank_globalSections (
   -- each summand is the dimension of the stalk
   have hterm : ∀ z : I.subscheme,
       (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (I.subschemeι ≫ p)
-            (𝟙 I.subscheme) 0).1 z *
+            (𝟙 I.subscheme) 0).val z *
           (if relativeDimension (fieldChowSituation k).dimensionFunction (I.subschemeι ≫ p) z =
               relativeDimension (fieldChowSituation k).dimensionFunction
                 (𝟙 (fieldChowSituation k).S) ((I.subschemeι ≫ p).base z) then
@@ -205,7 +205,7 @@ theorem cycleDegree_cycleAssociatedToClosedSubscheme_eq_finrank_globalSections (
       rw [relativeDimension_id]
       rfl
     have hcoeff : (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (I.subschemeι ≫ p)
-        (𝟙 I.subscheme) 0).1 z =
+        (𝟙 I.subscheme) 0).val z =
         ((Module.length (I.subscheme.presheaf.stalk z) (I.subscheme.presheaf.stalk z)).toNat :
           ℤ) := by
       have hgen : z ∈ genericPoints I.subscheme := mem_genericPoints_of_discreteTopology z

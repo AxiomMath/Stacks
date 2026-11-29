@@ -126,7 +126,6 @@ namespace AlgebraicGeometry.Space.ProperFlatLift
 
 open Deformation.Artin
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 -- One standard-model line, scoped to this file: the base declaration
 -- `AlgebraicGeometry.Space.tensorPullbackComplex` and the instances it is used with in
 -- `StacksFrontier/AlgebraicGeometry/Spaces/Perfect/TensorPullbackComplexShortExact.lean` are stated

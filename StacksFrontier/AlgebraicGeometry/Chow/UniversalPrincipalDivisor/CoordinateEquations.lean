@@ -58,8 +58,8 @@ namespace Stacks.Chow
 the image of every affine open. -/
 private theorem ideal_image_eq_of_comap_eq {X A : Scheme.{u}} (a : A ⟶ X) [IsOpenImmersion a]
     {I J : X.IdealSheafData} (h : I.comap a = J.comap a) (V : A.affineOpens) :
-    I.ideal ⟨a ''ᵁ V.1, V.2.image_of_isOpenImmersion a⟩ =
-      J.ideal ⟨a ''ᵁ V.1, V.2.image_of_isOpenImmersion a⟩ := by
+    I.ideal ⟨a ''ᵁ V.val, V.property.image_of_isOpenImmersion a⟩ =
+      J.ideal ⟨a ''ᵁ V.val, V.property.image_of_isOpenImmersion a⟩ := by
   have h1 := Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion I a V
   have h2 := Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion J a V
   rw [h, h2] at h1
@@ -73,8 +73,8 @@ theorem ext_of_comap_eq_of_range_union {X A B : Scheme.{u}} (a : A ⟶ X) (b : B
     {I J : X.IdealSheafData} (ha : I.comap a = J.comap a) (hb : I.comap b = J.comap b) :
     I = J := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top (ι := A.affineOpens ⊕ B.affineOpens)
-    (Sum.elim (fun V => ⟨a ''ᵁ V.1, V.2.image_of_isOpenImmersion a⟩)
-      (fun V => ⟨b ''ᵁ V.1, V.2.image_of_isOpenImmersion b⟩)) ?_ ?_
+    (Sum.elim (fun V => ⟨a ''ᵁ V.val, V.property.image_of_isOpenImmersion a⟩)
+      (fun V => ⟨b ''ᵁ V.val, V.property.image_of_isOpenImmersion b⟩)) ?_ ?_
   · refine eq_top_iff.mpr fun x _ => ?_
     have hx : x ∈ Set.range a ∪ Set.range b := hab ▸ Set.mem_univ x
     rcases hx with ⟨y, rfl⟩ | ⟨y, rfl⟩

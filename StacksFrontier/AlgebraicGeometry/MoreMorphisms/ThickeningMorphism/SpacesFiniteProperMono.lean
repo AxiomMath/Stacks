@@ -121,7 +121,7 @@ theorem isFinite_iff (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS
   ((isFinite_tfae B S hS T.sourceThickening.1.1 T.targetThickening.1.1 T.f).out 1 2).trans
     ((and_congr T.isProper_iff
         (isLocallyQuasiFinite_iff_of_cartesianMorphismOfThickenings B S hS T)).trans
-      ((isFinite_tfae B S hS T.X'.2 T.Y'.2 T.f').out 1 2).symm)
+      ((isFinite_tfae B S hS T.X'.property T.Y'.property T.f').out 1 2).symm)
 
 /-! ### Closed immersions -/
 
@@ -141,12 +141,13 @@ transfers the closed immersion property to the first projection. -/
 theorem mono_pullback_fst_of_mono (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS)
     (hf : Mono T.f) : Mono (pullback.fst T.f' T.f') := by
   let P : AlgebraicSpaces B S hS :=
-    ⟨pullback T.f' T.f', isAlgebraicSpace_pullback B S hS T.f' T.f' T.X'.2 T.X'.2 T.Y'.2⟩
+    ⟨pullback T.f' T.f',
+        isAlgebraicSpace_pullback B S hS T.f' T.f' T.X'.property T.X'.property T.Y'.property⟩
   let p₁ : P ⟶ T.X' := ObjectProperty.homMk (pullback.fst T.f' T.f')
-  let Z : Subfunctor P.1 := T.X.preimage (pullback.fst T.f' T.f')
+  let Z : Subfunctor P.obj := T.X.preimage (pullback.fst T.f' T.f')
   have hfstft : IsLocallyOfFiniteType B S hS (pullback.fst T.f' T.f') :=
-    IsLocallyOfFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback T.f' T.f') T.X'.2
-      T.Y'.2 T.locallyOfFiniteType_right
+    IsLocallyOfFiniteType.of_isPullback B S hS (IsPullback.of_hasPullback T.f' T.f') T.X'.property
+      T.Y'.property T.locallyOfFiniteType_right
   let N : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS :=
     { X' := P
       Y' := T.X'
@@ -158,7 +159,8 @@ theorem mono_pullback_fst_of_mono (T : CartesianLocallyFiniteTypeMorphismOfThick
         (pullback.fst T.f' T.f') (Subfunctor.fromPreimage_ι T.X _)
       locallyOfFiniteType_left :=
         IsLocallyOfFiniteType.of_isPullback B S hS
-          (Subfunctor.isPullback_preimage (pullback.fst T.f' T.f') T.X) P.2 T.X'.2 hfstft
+          (Subfunctor.isPullback_preimage (pullback.fst T.f' T.f')
+              T.X) P.property T.X'.property hfstft
       locallyOfFiniteType_right := hfstft
       cartesian := Subfunctor.isPullback_preimage (pullback.fst T.f' T.f') T.X }
   -- The diagonal of `f'` on `X` lands in `Z`.

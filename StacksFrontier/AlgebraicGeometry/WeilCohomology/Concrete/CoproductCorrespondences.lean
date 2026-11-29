@@ -112,16 +112,16 @@ theorem preimage_dimPart_eq_top_of_isOpenImmersion (d : ℕ) :
   simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
   change ((dimPart sX d).ι ≫ f) x ∈ dimPart sP d
   rw [Scheme.Hom.comp_apply, ← mem_dimPart_iff_of_isOpenImmersion sX sP f hf]
-  exact x.2
+  exact x.property
 
 include hf in
 /-- Along an open immersion over the base, the part `X_e` meets no part `P_d` with `d ≠ e`. -/
 theorem isEmpty_preimage_dimPart_of_isOpenImmersion {d e : ℕ} (hde : d ≠ e) :
     IsEmpty (((dimPart sX e).ι ≫ f) ⁻¹ᵁ dimPart sP d).toScheme := by
   refine ⟨fun x ↦ ?_⟩
-  have hx : ((dimPart sX e).ι ≫ f) x.1 ∈ dimPart sP d := x.2
+  have hx : ((dimPart sX e).ι ≫ f) x.val ∈ dimPart sP d := x.property
   rw [Scheme.Hom.comp_apply, ← mem_dimPart_iff_of_isOpenImmersion sX sP f hf] at hx
-  exact hde ((isClopenDecomposition_dimPart sX).eq_of_mem hx x.1.2)
+  exact hde ((isClopenDecomposition_dimPart sX).eq_of_mem hx x.val.property)
 
 end Parts
 
@@ -349,7 +349,7 @@ theorem composition_cographBlock_graphBlock_of_disjoint [IsProper sP] (f : X ⟶
         rw [deltaDimension_congr (graphPiece_prodBase k sP sZ g hg d e), sub_zero]
         exact deltaDimension_irreducibleComponent_of_relativeDimension k _ e hrelZ T)
       (schemeDeltaDimension_le_of_forall_irreducibleComponent _ fun V ↦
-        isEmptyElim (V.2.1.nonempty.some))
+        isEmptyElim (V.property.1.nonempty.some))
       (fun w ↦ isEmptyElim w),
     cycleAssociatedToClosedSubscheme_eq_zero_of_isEmpty, QuotientAddGroup.mk_zero,
     TensorProduct.tmul_zero]
@@ -498,7 +498,7 @@ theorem cographBlock_eq_zero (f : X ⟶ P) (hf : f ≫ sP = sX) {e d : ℕ}
     (h : ∀ x : X, x ∈ dimPart sX e → f x ∉ dimPart sP d) :
     cographBlock k sX sP f hf e d = 0 := by
   have : IsEmpty (((dimPart sX e).ι ≫ f) ⁻¹ᵁ dimPart sP d).toScheme :=
-    ⟨fun x ↦ h x.1.1 x.1.2 x.2⟩
+    ⟨fun x ↦ h x.val.val x.val.property x.property⟩
   rw [cographBlock, cycleAssociatedToClosedSubscheme_eq_zero_of_isEmpty, QuotientAddGroup.mk_zero,
     TensorProduct.tmul_zero]
 

@@ -123,8 +123,6 @@ theorem comparison_obj_ofSection (T : SheafTorsors G.obj)
 
 /-! ### Hypothesis (2) of Stacks 046N -/
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search in the fibred categories of torsors over the big fppf site
 /-- Hypothesis (2) of Stacks 046N for the comparison functor `G-Torsors ⥤ 𝒢/ℬ-Torsors`: every
 object of every fibre of `𝒢/ℬ-Torsors` is, locally on its base, in the essential image of the
 comparison functor on fibres. -/
@@ -324,7 +322,7 @@ theorem isAlgebraicSpace_total_of_isEquivalenceOver
     (⟨T, rfl⟩ : (SheafTorsors.projection G.obj).Fiber T.base)
   exact isAlgebraicSpace_of_iso 𝒞 S hS
     (totalIsoOfIso (hB := hB) (G := G) (Functor.Fiber.fiberInclusion.mapIso e))
-    X.1.isAlgebraicSpace
+    X.val.isAlgebraicSpace
 
 /-- If every descent datum of fppf torsors of algebraic spaces along a covering sieve of the big
 fppf site of `S` is effective, then every torsor of sheaves has an algebraic space as total

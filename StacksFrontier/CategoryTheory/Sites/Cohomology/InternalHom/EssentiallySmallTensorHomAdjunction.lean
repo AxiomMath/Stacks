@@ -62,8 +62,6 @@ universe u v w
 
 namespace Stacks.PresheafOfModules.InternalHom
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 
 variable {C : Type u} [Category.{v} C] (O : Cᵒᵖ ⥤ CommRingCat.{w})
 

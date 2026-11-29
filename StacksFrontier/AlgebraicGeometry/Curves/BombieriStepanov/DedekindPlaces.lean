@@ -1,7 +1,8 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Curves.BombieriStepanov.ValuationCenter
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 /-!
 # Maximal ideals of a Dedekind subring of the function field as places
@@ -85,7 +86,7 @@ theorem exists_curvePlace_eq_localization [UniversallyClosed p] [IsCurve F p]
       ∃ a : A, algebraMap A X.functionField a = (fieldToStalk p (genericPoint X)).hom c)
     (P : Ideal A) [P.IsMaximal] (hP : P ≠ ⊥) :
     ∃ x : CurvePlace X, ∀ f : X.functionField,
-      (∃ s : X.presheaf.stalk x.1, algebraMap _ X.functionField s = f) ↔
+      (∃ s : X.presheaf.stalk x.val, algebraMap _ X.functionField s = f) ↔
         ∃ a t : A, t ∉ P ∧ f = algebraMap A X.functionField a * (algebraMap A _ t)⁻¹ := by
   set v : HeightOneSpectrum A := ⟨P, inferInstance, hP⟩
   have hk : ∀ c : F, (fieldToStalk p (genericPoint X)).hom c ∈

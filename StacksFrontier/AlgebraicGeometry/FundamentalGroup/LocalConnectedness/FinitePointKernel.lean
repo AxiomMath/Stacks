@@ -88,7 +88,7 @@ variable {G₂ G₁ G₀ : Type*}
 /-- A subgroup of a topological group, included in it as a continuous homomorphism. -/
 def subtypeContinuousMonoidHom (H : Subgroup G₂) : H →ₜ* G₂ where
   toMonoidHom := H.subtype
-  continuous_toFun := continuous_subtype_val
+  continuous_toFun := continuous_subtypeVal
 
 omit [IsTopologicalGroup G₂] in
 /-- The range of the inclusion of a subgroup is the subgroup. -/
@@ -392,7 +392,7 @@ theorem preimage_chainRemoved_eq_singleton (hinj : Function.Injective x) (i : Fi
   · obtain ⟨k, hk, hxk⟩ := Set.mem_preimage.mp hp
     simp only [Set.mem_ofPred_eq] at hk
     have hp2 : (chainOpen x hclosed ((i : ℕ) + 1)).ι.base p ∉
-        chainRemoved x ((i : ℕ) + 1) := p.2
+        chainRemoved x ((i : ℕ) + 1) := p.property
     have hki : (k : ℕ) = (i : ℕ) := by
       by_contra hne
       exact hp2 ⟨k, by simp only [Set.mem_ofPred_eq]; omega, hxk⟩
@@ -535,7 +535,7 @@ theorem range_chainLocal_subset_range_chainOpen_zero :
   refine range_comp_ι_subset_range_chainOpen_zero x hclosed hinj i _ (fun a ↦ ?_) (fun a ↦ ?_)
   · have h : (chainLocalHom x hclosed hinj i Ash).base
         ((chainLocalPunctured x hclosed hinj i Ash).ι.base a) ∈
-        puncturedOpen (isClosed_chainRemovedPoint x hclosed hinj i) := a.2
+        puncturedOpen (isClosed_chainRemovedPoint x hclosed hinj i) := a.property
     rw [Scheme.Hom.comp_apply]
     simpa [puncturedOpen] using h
   · have hm : ((chainLocalPunctured x hclosed hinj i Ash).ι ≫

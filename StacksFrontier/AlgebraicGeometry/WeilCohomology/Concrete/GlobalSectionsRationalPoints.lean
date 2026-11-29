@@ -137,10 +137,10 @@ theorem pullHom_ofOverFieldSection_eq [CharZero F] (hA : W.PoincareDuality) (hB 
             (a * H0.pullHom W (ofOverFieldToSpec (k := k) q hq) c) := fun z hz ↦ by
       rw [map_mul, ← AlgHom.comp_apply, pullHom_section_comp_pullHom_toSpec, AlgHom.id_apply]
     rw [e y hy, e y' hy', ← key, ← key, hγ]
-  have huu : (u : W.H _) = u' := eq_of_traceZero_mul_eq hA.perfectPairing hZ u.2 u'.2
+  have huu : (u : W.H _) = u' := eq_of_traceZero_mul_eq hA.perfectPairing hZ u.property u'.property
     (fun c hc ↦ by
-      have h1 := htr ⟨c * u, mul_mem_grade_zero hc u.2⟩
-      have h2 := htr ⟨c * u', mul_mem_grade_zero hc u'.2⟩
+      have h1 := htr ⟨c * u, mul_mem_grade_zero hc u.property⟩
+      have h2 := htr ⟨c * u', mul_mem_grade_zero hc u'.property⟩
       have h3 := hmul ⟨c, hc⟩
       rw [mul_comm u, mul_comm u'] at h3
       exact h1.trans (h3.trans h2.symm))

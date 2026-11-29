@@ -70,7 +70,7 @@ theorem exists_theta_section (V : X.Opens) (hV : V ≤ U) (t : Γ(X, V)) :
   · have : Nonempty V := ⟨⟨_, hη⟩⟩
     obtain ⟨t', ht'⟩ := exists_germToFunctionField_eq_of_forall_mem_range X V
       (θ (X.germToFunctionField V t)) fun x => by
-        obtain ⟨b, hb⟩ := hθ x.1 (hV x.2) (X.presheaf.germ V x.1 x.2 t)
+        obtain ⟨b, hb⟩ := hθ x.val (hV x.property) (X.presheaf.germ V x.val x.property t)
         exact ⟨b, by rw [hb, X.algebraMap_germ_eq_germToFunctionField]⟩
     exact ⟨t', fun _ => ht'⟩
   · exact ⟨0, fun h => absurd h hη⟩

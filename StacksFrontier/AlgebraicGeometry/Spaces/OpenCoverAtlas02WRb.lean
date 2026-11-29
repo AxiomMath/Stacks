@@ -3,6 +3,7 @@ module
 public import StacksFrontier.AlgebraicGeometry.Spaces.OpenCoverAtlas02WR
 public import StacksFrontier.AlgebraicGeometry.Spaces.SiteGluingBySize
 public import StacksFrontier.AlgebraicGeometry.Spaces.ZariskiGluingInSite
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Gluing algebraic spaces along an open covering, with no bound on the index type
@@ -167,9 +168,9 @@ theorem exists_subfamily_le_size
       ((BigFppfOver.toScheme B S hS).map ((hc i).rep.snd a)) := (hc i).property_snd a
     exact h.base_open.isOpen_range
   refine ⟨{W : ((BigFppfOver.toScheme B S hS).obj V).affineOpens //
-      ∃ i, (W.1 : Set ((BigFppfOver.toScheme B S hS).obj V)) ⊆
+      ∃ i, (W.val : Set ((BigFppfOver.toScheme B S hS).obj V)) ⊆
         Set.range ((BigFppfOver.toScheme B S hS).map ((hc i).rep.snd a)).base},
-    fun j => j.2.choose,
+    fun j => j.property.choose,
     (Cardinal.mk_subtype_le _).trans
       (Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj V)), fun y => ?_⟩
   obtain ⟨i, hi⟩ := hI y
@@ -178,8 +179,9 @@ theorem exists_subfamily_le_size
       hi (hropen i)
   exact ⟨⟨⟨W, hW⟩, i, hVle⟩, (⟨⟨W, hW⟩, i, hVle⟩ :
     {W : ((BigFppfOver.toScheme B S hS).obj V).affineOpens //
-      ∃ i, (W.1 : Set ((BigFppfOver.toScheme B S hS).obj V)) ⊆
-        Set.range ((BigFppfOver.toScheme B S hS).map ((hc i).rep.snd a)).base}).2.choose_spec hyV⟩
+      ∃ i, (W.val : Set ((BigFppfOver.toScheme B S hS).obj V)) ⊆
+        Set.range ((BigFppfOver.toScheme B S hS).map
+            ((hc i).rep.snd a)).base}).property.choose_spec hyV⟩
 
 /-! ### Local surjectivity of an atlas -/
 

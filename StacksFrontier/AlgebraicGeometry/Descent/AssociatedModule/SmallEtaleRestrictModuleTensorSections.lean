@@ -68,8 +68,8 @@ section Transport
 
 universe w w' v u₁ v' u'
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u₁, w}}
-    {Y : AlgebraicGeometry.RingedTopos.{v', u', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v, w}}
+    {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -169,7 +169,7 @@ end Transport
 /-- Two tensored morphisms applied one after the other to the sheafification-unit image of a pure
 tensor: `(g₁ ⊗ 𝟙) ∘ (𝟙 ⊗ g₂)` sends the image of `a ⊗ b` to the image of `g₁ a ⊗ g₂ b`. -/
 private theorem sheafTensor_map_obj_map_val_app_unit_tmul_forget₂.{w, v, u₁}
-    {X : AlgebraicGeometry.RingedTopos.{v, u₁, w}}
+    {X : AlgebraicGeometry.RingedSite.{u₁, v, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     {A B M N : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)} (g₁ : A ⟶ M) (g₂ : B ⟶ N)

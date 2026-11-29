@@ -35,6 +35,8 @@ images, adjoint to the composition law of derived pullbacks.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

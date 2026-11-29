@@ -109,9 +109,11 @@ preparation of the pair, and Stacks 0EAR makes the choice irrelevant. -/
 theorem tameSymbolValue_eq_tameSymbolFormula (hdim : ringKrullDim A = 1)
     (x y : nonZeroDivisors A) :
     tameSymbolValue x y = tameSymbolFormula hdim (x : A) (y : A)
-      (isRegular_iff_mem_nonZeroDivisors.mpr x.2) (isRegular_iff_mem_nonZeroDivisors.mpr y.2) := by
+      (isRegular_iff_mem_nonZeroDivisors.mpr x.property)
+          (isRegular_iff_mem_nonZeroDivisors.mpr y.property) := by
   obtain ⟨E⟩ := nonempty_preparedTameSymbolExtension hdim
-    (isRegular_iff_mem_nonZeroDivisors.mpr x.2) (isRegular_iff_mem_nonZeroDivisors.mpr y.2)
+    (isRegular_iff_mem_nonZeroDivisors.mpr x.property)
+        (isRegular_iff_mem_nonZeroDivisors.mpr y.property)
   let : Fintype (MaximalSpectrum E.extension) :=
     @Fintype.ofFinite _ E.preparation.finite_maximalSpectrum
   let : ∀ q : MaximalSpectrum E.extension,
@@ -124,8 +126,8 @@ theorem formulaTameSymbol_regularFractionUnit_eq_tameSymbolFormula (hdim : ringK
     (Q : Type v) [CommRing Q] [Algebra A Q] [IsFractionRing A Q] (x y : nonZeroDivisors A) :
     formulaTameSymbol hdim Q (regularFractionUnit x) (regularFractionUnit y) =
       tameSymbolFormula hdim (x : A) (y : A)
-        (isRegular_iff_mem_nonZeroDivisors.mpr x.2)
-        (isRegular_iff_mem_nonZeroDivisors.mpr y.2) := by
+        (isRegular_iff_mem_nonZeroDivisors.mpr x.property)
+        (isRegular_iff_mem_nonZeroDivisors.mpr y.property) := by
   rw [formulaTameSymbol_regularFractionUnit, tameSymbolValue_eq_tameSymbolFormula]
 
 /-- **Stacks 0EAH.** Let `(A, 𝔪)` be a Noetherian local ring of dimension one with total ring of
@@ -148,8 +150,8 @@ theorem formulaTameSymbol_isTameSymbol (hdim : ringKrullDim A = 1) (Q : Type v) 
       ∀ x y : nonZeroDivisors A,
         formulaTameSymbol hdim Q (regularFractionUnit x) (regularFractionUnit y) =
           tameSymbolFormula hdim (x : A) (y : A)
-            (isRegular_iff_mem_nonZeroDivisors.mpr x.2)
-            (isRegular_iff_mem_nonZeroDivisors.mpr y.2) := by
+            (isRegular_iff_mem_nonZeroDivisors.mpr x.property)
+            (isRegular_iff_mem_nonZeroDivisors.mpr y.property) := by
   refine ⟨⟨(formulaTameSymbol hdim Q).map_mul_right, (formulaTameSymbol hdim Q).skew,
     fun f g hg => (formulaTameSymbol hdim Q).steinberg f g (by rw [hg]; ring),
     fun a a' b => ?_, fun a b b' => ?_, fun b => ?_, fun a b u hu => ?_,

@@ -218,7 +218,7 @@ theorem exists_lift_of_fppf_chart
   obtain ⟨C₁, f₁, hf₁s, hf₁e, Q, _, _, b, hb, sV, tV, hsV, htV, ε, hε⟩ :=
     exists_arrowChart_finitePresentation a ι h𝒳 f hf (sameImage_pairObj f τ hιZ)
       (sectionsMap m'' hm''s).hom.hom
-  have hC : Cardinal.mk C₁.obj < B.cutoff := C₁.2
+  have hC : Cardinal.mk C₁.obj < B.cutoff := C₁.property
   obtain ⟨_, _⟩ :=
     faithfullyFlat_finitePresentation_of_etale_cover f₁ (r ≫ g) k (Category.assoc _ _ _)
   let q := (thk (kerIdeal i) hI (descNerve T' hC 0)).q

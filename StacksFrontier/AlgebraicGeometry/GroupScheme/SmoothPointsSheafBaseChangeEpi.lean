@@ -94,11 +94,12 @@ theorem exists_baseChangeFst_comp_eq_of_smooth (G : Over S) [Smooth G.hom]
 /-- The affine opens of an object of the big fppf site of `S` generate a covering sieve. -/
 theorem ofArrows_opensObjectι_affineOpens_mem_topology (T : BigFppfOver B S hS) :
     Sieve.ofArrows
-      (fun W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens => Space.opensObject B S hS T W.1)
-      (fun W => Space.opensObjectι B S hS T W.1) ∈ BigFppfOver.topology B S hS T := by
+      (fun W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens =>
+          Space.opensObject B S hS T W.val)
+      (fun W => Space.opensObjectι B S hS T W.val) ∈ BigFppfOver.topology B S hS T := by
   refine BigFppfOver.sieve_ofArrows_mem_topology_of_jointlySurjective B S hS _ _ _
     (fun W => ?_) (fun y => ?_)
-  · exact inferInstanceAs (IsOpenImmersion W.1.ι)
+  · exact inferInstanceAs (IsOpenImmersion W.val.ι)
   · obtain ⟨W, hW, hyW, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       ((BigFppfOver.toScheme B S hS).obj T).isBasis_affineOpens)
       (show y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) from trivial)
@@ -141,9 +142,9 @@ theorem exists_mem_topology_toBaseChangePushforward_pointsSheaf_eq (G : Over S) 
   rintro Y h ⟨Y', k, l, ⟨i⟩, rfl⟩
   exact Sieve.downward_closed _
     (exists_toBaseChangePushforward_pointsSheaf_eq B hS hZ z G hG
-      (T := Space.opensObject B S hS T i.1) (i.2 : IsAffineOpen i.1)
+      (T := Space.opensObject B S hS T i.val) (i.property : IsAffineOpen i.val)
       (isFirstOrderThickening_baseChangeFst_of_hom B hS hZ z
-        (Space.opensObjectι B S hS T i.1 ≫ g) hU) _) k
+        (Space.opensObjectι B S hS T i.val ≫ g) hU) _) k
 
 /-- If `U ×_S Z ⟶ U` is a first-order thickening, the restriction map `G(T) ⟶ G(T ×_S Z)` of
 the sheaf of points of a smooth commutative group scheme `G` over `S` is an epimorphism of

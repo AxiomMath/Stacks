@@ -265,13 +265,13 @@ theorem exists_eval_sectionPow'_eq_zero_of_nonvanishingLocus_eq_empty [CompactSp
     (fun x : X => (V x : Set X)) (fun x => (V x).isOpen)
     (fun y _ => Set.mem_iUnion.2 ⟨y, hxV y⟩)
   refine ⟨max 1 (σ.sup N), le_max_left _ _, ?_⟩
-  refine eval_eq_zero_of_iSup_eq_top _ (fun i : (σ : Set X) => V i.1) ?_ ?_
+  refine eval_eq_zero_of_iSup_eq_top _ (fun i : (σ : Set X) => V i.val) ?_ ?_
   · refine le_antisymm le_top (fun y _ => Opens.mem_iSup.2 ?_)
     obtain ⟨x, hxσ, hyx⟩ : ∃ x ∈ σ, y ∈ V x := by
       have h := hσ (Set.mem_univ y)
       simpa using h
     exact ⟨⟨x, hxσ⟩, hyx⟩
-  · exact fun i => hNspec i.1 _ (le_trans (Finset.le_sup i.2) (le_max_right _ _))
+  · exact fun i => hNspec i.val _ (le_trans (Finset.le_sup i.property) (le_max_right _ _))
 
 end AlgebraicGeometry.Scheme.Modules
 

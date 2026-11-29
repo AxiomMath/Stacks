@@ -208,7 +208,7 @@ public theorem toQuotientLimit_injective {A B : Type*}
   intro a b hab
   have hmem (n : ℕ) : a - b ∈ targetIdeal f J n :=
     (Ideal.Quotient.mk_eq_mk_iff_sub_mem a b).mp
-      (congrArg (fun x : quotientLimit f J hJ ↦ x.1 n) hab)
+      (congrArg (fun x : quotientLimit f J hJ ↦ x.val n) hab)
   have hzero : a - b = 0 := by
     by_contra hne
     have ho : ({a - b}ᶜ : Set A) ∈ nhds (0 : A) :=
@@ -230,11 +230,11 @@ public theorem toQuotientLimit_surjective {A B : Type*}
   intro x
   let K : ℕ → Ideal A := targetIdeal f J
   have hK : Antitone K := fun m n hmn ↦ closure_mono (Ideal.map_mono (hJ hmn))
-  choose a ha using (fun n ↦ Ideal.Quotient.mk_surjective (x.1 n))
+  choose a ha using (fun n ↦ Ideal.Quotient.mk_surjective (x.val n))
   have hstage (m n : ℕ) (hmn : m ≤ n) :
-      Ideal.Quotient.mk (K m) (a n) = x.1 m := by
-    have hc : x.1 m = Ideal.Quotient.factor (hK hmn) (x.1 n) :=
-      Ideal.Quotient.eq_factor_of_eq_factor_succ hK x.1 (fun k ↦ (x.2 k).symm) hmn
+      Ideal.Quotient.mk (K m) (a n) = x.val m := by
+    have hc : x.val m = Ideal.Quotient.factor (hK hmn) (x.val n) :=
+      Ideal.Quotient.eq_factor_of_eq_factor_succ hK x.val (fun k ↦ (x.property k).symm) hmn
     rw [hc, ← ha n]
     rfl
   let : UniformSpace A := IsTopologicalAddGroup.rightUniformSpace A
@@ -257,7 +257,7 @@ public theorem toQuotientLimit_surjective {A B : Type*}
   let : DiscreteTopology (A ⧸ K n) := targetQuotient_discrete f J hopen n
   have hcont : Continuous (Ideal.Quotient.mk (K n) : A → A ⧸ K n) := continuous_quot_mk
   have hconst : Tendsto (fun m ↦ Ideal.Quotient.mk (K n) (a m))
-      Filter.atTop (nhds (x.1 n)) := by
+      Filter.atTop (nhds (x.val n)) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop n] with m hm
     exact (hstage n m hm).symm
@@ -293,14 +293,15 @@ public theorem quotientLimit_equiv {A B : Type*}
     intro n _
     let : DiscreteTopology (A ⧸ targetIdeal f J n) :=
       targetQuotient_discrete f J hopen n
-    have ho : {x : quotientLimit f J hJ | x.1 n = 0} ∈ nhds (0 : quotientLimit f J hJ) :=
+    have ho : {x : quotientLimit f J hJ | x.val n = 0} ∈ nhds (0 : quotientLimit f J hJ) :=
       ((isOpen_discrete {0}).preimage
-        ((continuous_apply n).comp continuous_subtype_val)).mem_nhds (by simp)
+        ((continuous_apply n).comp continuous_subtypeVal)).mem_nhds (by simp)
     apply Filter.mem_of_superset ho
     intro x hx
+    simp only [Set.mem_ofPred_eq, SetLike.mem_coe]
     apply Ideal.Quotient.eq_zero_iff_mem.mp
-    have heq := congrArg (fun y : quotientLimit f J hJ ↦ y.1 n) (e.apply_symm_apply x)
-    change Ideal.Quotient.mk (targetIdeal f J n) (e.symm x) = x.1 n at heq
+    have heq := congrArg (fun y : quotientLimit f J hJ ↦ y.val n) (e.apply_symm_apply x)
+    change Ideal.Quotient.mk (targetIdeal f J n) (e.symm x) = x.val n at heq
     exact heq.trans hx
   · exact fun _ _ ↦ rfl
 
@@ -417,7 +418,7 @@ private theorem isTaut_of_isQuotientDiagram {A B : Type*}
     have : (π n : A → Aₙ n) = (fun x : diagramLimit t ↦ (x : ∀ n, Aₙ n) n) ∘ e :=
       funext fun a ↦ (heπ a n).symm
     rw [this]
-    exact ((continuous_apply n).comp continuous_subtype_val).comp he
+    exact ((continuous_apply n).comp continuous_subtypeVal).comp he
   have hIopen (n : ℕ) : IsOpen (I n : Set A) :=
     (isOpen_discrete ({0} : Set (Aₙ n))).preimage (hπc n)
   have hIclosed (n : ℕ) : IsClosed (I n : Set A) :=

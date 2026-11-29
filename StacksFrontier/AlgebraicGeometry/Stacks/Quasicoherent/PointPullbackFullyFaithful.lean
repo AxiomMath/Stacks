@@ -44,9 +44,6 @@ the units `M ⟶ g_* g^* M`). Composing with the arrow `x₁ ⟶ x₀₁` given 
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry

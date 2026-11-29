@@ -103,7 +103,7 @@ private theorem homEquiv_symm_comp_conjugate {C : Type*} [Category C] {D : Type*
 
 section Transport
 
-variable {X Z : AlgebraicGeometry.RingedTopos.{v, u₁, w}}
+variable {X Z : AlgebraicGeometry.RingedSite.{u₁, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Z.J.HasSheafCompose (forget RingCat.{w})]

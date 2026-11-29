@@ -38,7 +38,7 @@ theorem appTop_puncturedFunction_eq_appLE {U₀ U Z : Scheme.{u}} (j : U₀ ⟶ 
       (φ ≫ pullback.fst O.ι j ≫ O.ι).appLE O ⊤ (by
         intro p _
         change O.ι ((pullback.fst O.ι j) (φ p)) ∈ O
-        exact ((pullback.fst O.ι j) (φ p)).2) t := by
+        exact ((pullback.fst O.ι j) (φ p)).property) t := by
   rw [← Stacks.AlgebraicGeometry.GlobalSectionsBaseChange.appLE_top_top _ le_top]
   exact congrArg (fun ψ => ψ.hom t)
     (Scheme.Hom.appLE_comp_appLE φ (puncturedOpenHom j O) O ⊤ ⊤ _ _)

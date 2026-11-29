@@ -651,7 +651,7 @@ theorem formallySmoothScheme_of_smooth {X S : Scheme.{u}} (f : X ⟶ S)
     have e4 := hspecj bb
     have e5 := hθ x bb
     have e6 := hspeck bb
-    simp only [Derivation.zero_apply, e1, e2, e3, ← e4, ← e5, ← e6, e7, LinearMap.sub_apply]
+    simp only [zero_apply, e1, e2, e3, ← e4, ← e5, ← e6, e7, LinearMap.sub_apply]
     abel
   refine exists_lift_of_isOpenCover f i a h (fun c : Fin 1 → Fin n ↦ T'.basicOpen (cechSection g c))
     ?_ b' hb'f hb'a ?_

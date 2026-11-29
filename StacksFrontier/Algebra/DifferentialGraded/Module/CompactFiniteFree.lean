@@ -662,17 +662,17 @@ private theorem exists_mem_grading_apply_eq_of_surjective
   let := hM.isInternal.chooseDecomposition
   let := hN.isInternal.chooseDecomposition
   obtain ⟨x, rfl⟩ := hf y
-  refine ⟨DirectSum.decompose M.grading x n, (DirectSum.decompose M.grading x n).2, ?_⟩
+  refine ⟨DirectSum.decompose M.grading x n, (DirectSum.decompose M.grading x n).property, ?_⟩
   have hsum := DirectSum.sum_support_decompose M.grading x
   rw [← DirectSum.decompose_of_mem_same N.grading hy,
     ← DirectSum.decompose_of_mem_same N.grading
-      (f.map_grading n _ (DirectSum.decompose M.grading x n).2)]
+      (f.map_grading n _ (DirectSum.decompose M.grading x n).property)]
   conv_rhs => rw [← hsum]
   rw [map_sum, DirectSum.decompose_sum, DFinsupp.finsetSum_apply, AddSubgroup.val_finsetSum]
   symm
   refine Finset.sum_eq_single n (fun i _ hin => ?_) (fun hn => ?_)
   · exact DirectSum.decompose_of_mem_ne N.grading
-      (f.map_grading i _ (DirectSum.decompose M.grading x i).2) hin
+      (f.map_grading i _ (DirectSum.decompose M.grading x i).property) hin
   · rw [DFinsupp.notMem_support_iff.1 hn]
     simp
 

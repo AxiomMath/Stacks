@@ -79,9 +79,9 @@ private theorem mono_split_from_connected_decomp (F : D ⥤ Type wX)
   let P (j : ι) := pullback i (f j)
   let S : Set ι := {j : ι | IsEmpty (F.obj (P j))}
   let J := {j : ι // j ∈ S}
-  let : Finite J := Finite.of_injective (fun j : J => j.1) Subtype.val_injective
-  let Z : D := colimit (Discrete.functor (fun j : J => A j.1))
-  let uX : Z ⟶ Y := Sigma.desc fun j : J => f j.1
+  let : Finite J := Finite.of_injective (fun j : J => j.val) Subtype.val_injective
+  let Z : D := colimit (Discrete.functor (fun j : J => A j.val))
+  let uX : Z ⟶ Y := Sigma.desc fun j : J => f j.val
   let g : X ⨿ Z ⟶ Y := coprod.desc i uX
   let eYcofan : Cofan (fun j : ι => F.obj (A j)) :=
     Cofan.mk (F.obj Y) (fun j => F.map (f j))
@@ -90,13 +90,13 @@ private theorem mono_split_from_connected_decomp (F : D ⥤ Type wX)
   let eY : (Σ j : ι, F.obj (A j)) ≃ F.obj Y :=
     CofanTypes.equivOfIsColimit ((Cofan.isColimit_cofanTypes_iff eYcofan).2 ⟨heYcofan⟩)
   have eY_apply (j : ι) (a : F.obj (A j)) : eY ⟨j, a⟩ = F.map (f j) a := rfl
-  let eZcofan : Cofan (fun j : J => F.obj (A j.1)) :=
-    Cofan.mk (F.obj Z) (fun j => F.map (Sigma.ι (fun j : J => A j.1) j))
+  let eZcofan : Cofan (fun j : J => F.obj (A j.val)) :=
+    Cofan.mk (F.obj Z) (fun j => F.map (Sigma.ι (fun j : J => A j.val) j))
   have heZcofan : IsColimit eZcofan :=
-    Cofan.isColimitMapCoconeEquiv F (fun j : J => A j.1)
-      (Cofan.mk Z (fun j => Sigma.ι (fun j : J => A j.1) j))
-      (isColimitOfPreserves F (coproductIsCoproduct (fun j : J => A j.1)))
-  let eZ : (Σ j : J, F.obj (A j.1)) ≃ F.obj Z :=
+    Cofan.isColimitMapCoconeEquiv F (fun j : J => A j.val)
+      (Cofan.mk Z (fun j => Sigma.ι (fun j : J => A j.val) j))
+      (isColimitOfPreserves F (coproductIsCoproduct (fun j : J => A j.val)))
+  let eZ : (Σ j : J, F.obj (A j.val)) ≃ F.obj Z :=
     CofanTypes.equivOfIsColimit ((Cofan.isColimit_cofanTypes_iff eZcofan).2 ⟨heZcofan⟩)
   let eXZ : F.obj X ⊕ F.obj Z ≅ F.obj (X ⨿ Z) :=
     (Types.binaryCoproductIso (F.obj X) (F.obj Z)).symm ≪≫ PreservesColimitPair.iso F X Z
@@ -121,11 +121,11 @@ private theorem mono_split_from_connected_decomp (F : D ⥤ Type wX)
   have hm_inr (z : F.obj Z) : m (Sum.inr z) = F.map uX z := by
     change F.map g (eXZ.hom (Sum.inr z)) = _
     rw [eXZ_inr, ← ConcreteCategory.comp_apply, ← F.map_comp, coprod.inr_desc]
-  have hu_component (j : J) (a : F.obj (A j.1)) :
-      F.map uX (F.map (Sigma.ι (fun j : J => A j.1) j) a) = F.map (f j.1) a := by
+  have hu_component (j : J) (a : F.obj (A j.val)) :
+      F.map uX (F.map (Sigma.ι (fun j : J => A j.val) j) a) = F.map (f j.val) a := by
     rw [← ConcreteCategory.comp_apply, ← F.map_comp, Sigma.ι_comp_desc]
-  have hm_component (j : J) (a : F.obj (A j.1)) :
-      m (Sum.inr (F.map (Sigma.ι (fun j : J => A j.1) j) a)) = eY ⟨j.1, a⟩ := by
+  have hm_component (j : J) (a : F.obj (A j.val)) :
+      m (Sum.inr (F.map (Sigma.ι (fun j : J => A j.val) j) a)) = eY ⟨j.val, a⟩ := by
     rw [hm_inr, hu_component, eY_apply]
   have pullbackEquiv (j : ι) : F.obj (P j) ≃
       {q : F.obj X × F.obj (A j) // F.map i q.1 = F.map (f j) q.2} :=
@@ -140,13 +140,13 @@ private theorem mono_split_from_connected_decomp (F : D ⥤ Type wX)
     intro hinit
     have hempty := (isInitial_iff_isEmpty_fiber F (P j)).mp ⟨hinit⟩
     exact hempty.false (Classical.choice hp)
-  have hz_repr (z : F.obj Z) : ∃ (j : J) (a : F.obj (A j.1)),
-      F.map (Sigma.ι (fun j : J => A j.1) j) a = z :=
+  have hz_repr (z : F.obj Z) : ∃ (j : J) (a : F.obj (A j.val)),
+      F.map (Sigma.ι (fun j : J => A j.val) j) a = z :=
     ⟨(eZ.symm z).1, (eZ.symm z).2, eZ.apply_symm_apply z⟩
   have hm_inl_ne_inr (x : F.obj X) (z : F.obj Z) : m (Sum.inl x) ≠ m (Sum.inr z) := by
     intro hst
     obtain ⟨j, a, rfl⟩ := hz_repr z
-    exact j.2.false (Classical.choice (pullback_nonempty j.1 x a
+    exact j.property.false (Classical.choice (pullback_nonempty j.val x a
       ((hm_inl x).symm.trans (hst.trans (hm_component j a)))))
   have hm_injective : Function.Injective m := by
     rintro (x | z) (y | z') hst
@@ -157,7 +157,7 @@ private theorem mono_split_from_connected_decomp (F : D ⥤ Type wX)
     · exact (hm_inl_ne_inr y z hst.symm).elim
     · obtain ⟨j, a, rfl⟩ := hz_repr z
       obtain ⟨k, b, rfl⟩ := hz_repr z'
-      have hsig : (⟨j.1, a⟩ : Σ j : ι, F.obj (A j)) = ⟨k.1, b⟩ :=
+      have hsig : (⟨j.val, a⟩ : Σ j : ι, F.obj (A j)) = ⟨k.val, b⟩ :=
         eY.injective ((hm_component j a).symm.trans (hst.trans (hm_component k b)))
       obtain rfl : j = k := Subtype.ext (congrArg Sigma.fst hsig)
       cases hsig
@@ -167,7 +167,7 @@ private theorem mono_split_from_connected_decomp (F : D ⥤ Type wX)
     let q := eY.symm y
     by_cases hq : q.1 ∈ S
     · let j : J := ⟨q.1, hq⟩
-      refine ⟨Sum.inr (F.map (Sigma.ι (fun j : J => A j.1) j) q.2), ?_⟩
+      refine ⟨Sum.inr (F.map (Sigma.ι (fun j : J => A j.val) j) q.2), ?_⟩
       rw [hm_component]
       change eY ⟨q.1, q.2⟩ = y
       exact eY.apply_symm_apply y

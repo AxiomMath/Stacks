@@ -78,9 +78,6 @@ pattern.  This is the idiom recorded in the implementation notes of
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 open Stacks.RingedSpace (pullbackFunctor commStalkGermMap commStalkBaseChange

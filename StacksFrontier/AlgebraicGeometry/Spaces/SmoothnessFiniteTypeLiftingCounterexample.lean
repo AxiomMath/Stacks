@@ -299,8 +299,8 @@ theorem not_smooth_zeroSection :
   have hc : _root_.IsRegular c := by
     have hX : _root_.IsRegular (ψ c) := hψc ▸ MvPolynomial.isRegular_X
     constructor <;> intro a b hab <;> apply hψinj
-    · exact hX.1 (by simpa only [map_mul] using congrArg ψ hab)
-    · exact hX.2 (by simpa only [map_mul] using congrArg ψ hab)
+    · exact hX.left (by simpa only [map_mul] using congrArg ψ hab)
+    · exact hX.right (by simpa only [map_mul] using congrArg ψ hab)
   have hreg := Module.Flat.isSMulRegular_of_isRegular (M := Γ(Spec (.of k), ⊤)) hc
   have hz : z.appTop c = 0 := linePoint_appTop_coord k B hS (baseObj k B hS) 0
   have h10 : (1 : Γ(Spec (.of k), ⊤)) = 0 :=

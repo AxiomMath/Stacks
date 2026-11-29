@@ -136,7 +136,7 @@ def coherentSiteProjection (cd : CoherentCategoryData hc D) :
     CoherentObject D ⥤ BigFppfOver B S hS :=
   letI : Category.{u + 1} (CoherentObject D) := cd.category
   { obj := fun A => A.T.left
-    map := fun {A A'} m => ((Equiv.cast (cd.hom_type A A')) m).base.left
+    map := fun {A A'} m => (cd.homEquiv m).base.left
     map_id := fun A => by rw [cd.identity]; rfl
     map_comp := fun {A A' A''} m n => by rw [cd.composition]; rfl }
 
@@ -175,7 +175,7 @@ def coherentToBaseFunctor (cd : CoherentCategoryData hc D) :
     CoherentObject D ⥤ BaseObjects D.Y :=
   letI : Category.{u + 1} (CoherentObject D) := cd.category
   { obj := fun A => ULiftHom.objUp A.T
-    map := fun {A A'} m => ULift.up ((Equiv.cast (cd.hom_type A A')) m).base
+    map := fun {A A'} m => ULift.up (cd.homEquiv m).base
     map_id := fun A => by rw [cd.identity]; rfl
     map_comp := fun {A A' A''} m n => by rw [cd.composition]; rfl }
 
@@ -199,7 +199,7 @@ theorem coherentToBase_obj (cd : CoherentCategoryData hc D) (A : CoherentObject 
 @[simp]
 theorem coherentToBase_map (cd : CoherentCategoryData hc D) {A A' : CoherentObject D}
     (m : letI : Category.{u + 1} (CoherentObject D) := cd.category; A ⟶ A') :
-    (coherentToBase cd).map m = ULift.up ((Equiv.cast (cd.hom_type A A')) m).base :=
+    (coherentToBase cd).map m = ULift.up (cd.homEquiv m).base :=
   rfl
 
 /-- **The projection to the base is the projection of Stacks 08KB.**  Composing it with the

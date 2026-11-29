@@ -399,17 +399,17 @@ noncomputable def diagonalKernelCoordinateMap
     rw [hfstMap] at he
     exact he
   refine {
-    toFun := fun k => (φ k.1).snd
+    toFun := fun k => (φ k.val).snd
     map_add' := ?_
     map_smul' := ?_ }
   · intro k l
-    change (φ (k.1 + l.1)).snd = (φ k.1).snd + (φ l.1).snd
+    change (φ (k.val + l.val)).snd = (φ k.val).snd + (φ l.val).snd
     rw [map_add, TrivSqZeroExt.snd_add]
   · intro a k
-    change (φ (a * k.1)).snd = q a • (φ k.1).snd
+    change (φ (a * k.val)).snd = q a • (φ k.val).snd
     rw [map_mul]
-    have hkfst : (φ k.1).fst = 0 := by
-      rw [hfst, RingHom.mem_ker.mp k.2]
+    have hkfst : (φ k.val).fst = 0 := by
+      rw [hfst, RingHom.mem_ker.mp k.property]
     rw [TrivSqZeroExt.snd_mul, hkfst]
     rw [hfst]
     simp

@@ -188,8 +188,8 @@ sections. -/
 theorem torsorCohomologyClass_mk (hE : E.sieve₀ ∈ K U)
     (G : Sheaf K AddCommGrpCat.{max a u v w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (G.over U))
-    (hF : ∀ i, Nonempty (F.1.presheaf.obj (op (Over.mk (E.f i)))))
-    (s : ∀ i, F.1.presheaf.obj (op (Over.mk (E.f i)))) :
+    (hF : ∀ i, Nonempty (F.val.presheaf.obj (op (Over.mk (E.f i)))))
+    (s : ∀ i, F.val.presheaf.obj (op (Over.mk (E.f i)))) :
     torsorCohomologyClass.{a} K E hE G
         ⟨Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid (G.over U)) F, ⟨F, rfl, hF⟩⟩ =
       cechH1ToCohomology.{a} K E hE G
@@ -215,8 +215,8 @@ vanishes.** -/
 theorem isTrivial_iff_torsorCohomologyClass_eq_zero (hE : E.sieve₀ ∈ K U)
     (G : Sheaf K AddCommGrpCat.{max a u v w})
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (G.over U))
-    (hF : ∀ i, Nonempty (F.1.presheaf.obj (op (Over.mk (E.f i))))) :
-    F.1.IsTrivial ↔
+    (hF : ∀ i, Nonempty (F.val.presheaf.obj (op (Over.mk (E.f i))))) :
+    F.val.IsTrivial ↔
       torsorCohomologyClass.{a} K E hE G
         ⟨Quotient.mk (Stacks.Cohomology.Torsors.torsorSetoid (G.over U)) F, ⟨F, rfl, hF⟩⟩ = 0 :=
   (Stacks.Cohomology.Torsors.isTrivial_iff_cechClass_eq_zero E G hE F hF).trans
@@ -279,7 +279,7 @@ is its image under `Stacks.CechSite.torsorCohomologyClass`. -/
 theorem locallyTrivialClassEquivRangeCohomology_apply_coe (hE : E.sieve₀ ∈ K U)
     (G : Sheaf K AddCommGrpCat.{max a u v w})
     (c : Stacks.Cohomology.Torsors.LocallyTrivialClass E G) :
-    (locallyTrivialClassEquivRangeCohomology.{a} K E hE G c).1 =
+    (locallyTrivialClassEquivRangeCohomology.{a} K E hE G c).val =
       torsorCohomologyClass.{a} K E hE G c :=
   rfl
 

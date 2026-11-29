@@ -85,8 +85,8 @@ def canonicalSections : GradedSections (grading M) M where
       (natTensorPow M n)).toAddMonoidHom.comp
     (Stacks.ExternalGrading.summandEquiv (powSections M) n).symm.toAddMonoidHom
   map_mul n m a b ab hab := by
-    obtain ⟨a', ha⟩ := a.2
-    obtain ⟨b', hb⟩ := b.2
+    obtain ⟨a', ha⟩ := a.property
+    obtain ⟨b', hb⟩ := b.property
     have hab' : (ab : sectionRing M) = DirectSum.of (powSections M) (n + m) (mul a' b') := by
       rw [hab, ← ha, ← hb, Stacks.SectionRingChartMap.of_mul_eq]
     change globalSection Y _ ((ab : sectionRing M) (n + m))

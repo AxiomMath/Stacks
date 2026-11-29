@@ -43,7 +43,7 @@ public theorem comp_pow_comp_of_comm {R V W : Type*} [CommRing R] [AddCommGroup 
       refine LinearMap.ext fun v => ?_
       have h1 := LinearMap.congr_fun ih (B v)
       have h2 := LinearMap.congr_fun hB v
-      simp only [LinearMap.comp_apply, pow_succ, Module.End.mul_apply] at h1 h2 ⊢
+      simp only [LinearMap.comp_apply, pow_succ, mul_apply_eq_comp] at h1 h2 ⊢
       rw [h1, h2]
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
@@ -66,8 +66,8 @@ public theorem inverseImageStalkEquiv_stalkMap {F G : LAdicSheaf B Y ℓ} (φ : 
         (LAdicSheaf.stalkMap (LAdicSheaf.inverseImageMap f φ) x v) =
       LAdicSheaf.stalkMap φ (x.map (B.inclusion.map f)) (inverseImageStalkEquiv B f F x v) :=
   let : ∀ n : ℕ, HasProducts.{u} (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) :=
-    fun _ _ => ModuleCat.hasLimitsOfShape
-  Subtype.ext (funext fun n => congrArg (fun g => g.hom (v.1 n))
+    fun _ => ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
+  Subtype.ext (funext fun n => congrArg (fun g => g.hom (v.val n))
     ((smallEtalePullbackSheafFiberIso B f x (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).hom.naturality
       (φ.app n)))
 

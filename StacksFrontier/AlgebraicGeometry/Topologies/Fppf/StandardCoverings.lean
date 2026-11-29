@@ -119,7 +119,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_of_sources_iso
     · refine map_exists_iso_of_eqToHom _ W.toShrink.s₀ (fun i ↦ rfl) fun i ↦ ?_
       exact W.toShrink.w₀ i
     · refine map_exists_iso_of_eqToHom _ W.fromShrink.s₀
-        (fun i ↦ (Presieve.ofArrows_surj W.f i.1.2 i.2).choose_spec.1.symm) fun i ↦ ?_
+        (fun i ↦ (Presieve.ofArrows_surj W.f i.val.2 i.property).choose_spec.1.symm) fun i ↦ ?_
       exact W.fromShrink.w₀ i
   have hWs : (W.shrink.map B.inclusion).presieve₀ ∈
       Scheme.fppfPrecoverage (B.inclusion.obj T) :=
@@ -158,7 +158,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_standardFppfCovering
   let : LocallyOfFinitePresentation (U.f i) := (hstandard.finite_presentation i).1
   let : LocallyOfFiniteType (U.f i) := inferInstance
   let : QuasiCompact (U.f i) := (hstandard.finite_presentation i).2.1
-  exact ⟨⟨U.X i, Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (U.f i) T.2⟩,
+  exact ⟨⟨U.X i, Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (U.f i) T.property⟩,
     ⟨U.f i⟩, Iso.refl _, rfl⟩
 
 /-- A Zariski covering of an object of a big fppf site is tautologically equivalent to a
@@ -173,7 +173,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_openCover
           (V.map B.inclusion) :=
   exists_isCovering_tautologicallyEquivalent_of_sources_iso B T
     U.toPreZeroHypercover (Scheme.zariskiPrecoverage_le_fppfPrecoverage _ U.mem₀)
-    (fun i => ⟨⟨U.X i, Scheme.size_lt_of_isOpenImmersion (U.f i) T.2⟩,
+    (fun i => ⟨⟨U.X i, Scheme.size_lt_of_isOpenImmersion (U.f i) T.property⟩,
       ⟨U.f i⟩, Iso.refl _, rfl⟩)
 
 /-- Every point of the source of a morphism has an affine open neighbourhood mapping into
@@ -234,7 +234,7 @@ public theorem exists_isCovering_refining_fppfCovering
     let : IsAffineHom q := inferInstance
     let : QuasiCompact q := inferInstance
     exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact q
-      (Scheme.size_lt_of_isOpenImmersion (W z.down).ι T.2)
+      (Scheme.size_lt_of_isOpenImmersion (W z.down).ι T.property)
   obtain ⟨V, hV, htaut⟩ :=
     exists_isCovering_tautologicallyEquivalent_of_sources_iso B T E' hE'
       (fun z => ⟨⟨E'.X z, hsize z⟩, ⟨E'.f z⟩, Iso.refl _, rfl⟩)

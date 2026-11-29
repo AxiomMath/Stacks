@@ -99,13 +99,13 @@ theorem Scheme.IdealSheafData.shortExact_coimage_restriction (Z Y : X.IdealSheaf
 
 /-- Tensoring with an invertible module is an equivalence. -/
 private theorem isEquivalence_tensorLeft_of_isInvertible (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     (Scheme.Modules.tensorLeft L).IsEquivalence :=
   (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ L).mp hL
 
 /-- Tensoring a coherent module with an invertible module gives a coherent module. -/
 private theorem isCoherent_tensorLeft_obj_of_isInvertible [IsLocallyNoetherian X] (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] {M : X.Modules}
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {M : X.Modules}
     (hM : M.IsCoherent) : ((Scheme.Modules.tensorLeft L).obj M).IsCoherent :=
   @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace L M
     (Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L) hM
@@ -116,7 +116,7 @@ characteristic of `ℒ|_Y` by the projection formula, and the last one that of `
 whose global sections have dimension `deg(Z ∩ Y)` ([Stacks, Tag 0AYT]). -/
 theorem eulerCharacteristic_tensorLeft_coimage_idealToClosedSubscheme {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (Z Y : X.IdealSheafData)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (Z Y : X.IdealSheafData)
     (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (hC : ((Scheme.Modules.tensorLeft L).obj
       (Abelian.coimage (Scheme.IdealSheafData.idealToClosedSubscheme Z Y))).IsCoherent) :
@@ -299,7 +299,7 @@ The twist `ℐ_Z ⟶ ℒ^{-1} ⊗ ω_X` of `φ` gives `T`
 `χ(ℒ ⊗ ℐ𝒪_Y) = χ(Y, ℒ|_Y) - deg(Z ∩ Y)`. -/
 theorem exists_le_invertibleCurveDegree_le_of_ne_zero {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (Z : X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (T₀ : TopologicalSpace.Closeds X)
     (φ : (Scheme.Modules.tensorLeft L).obj
@@ -452,7 +452,7 @@ module, `X` being reduced, and
 theorem exists_subcurve_invertibleCurveDegree_le_of_not_isZero_cohomology_idealTwist
     {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsProper f] [IsReduced X]
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (Z : X.IdealSheafData) (hZ : topologicalKrullDim Z.subscheme ≤ 0)
     (h : ¬ IsZero (cohomologyOverField k f
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}

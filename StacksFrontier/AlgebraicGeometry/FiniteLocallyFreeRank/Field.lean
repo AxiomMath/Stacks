@@ -63,14 +63,14 @@ theorem bijective_mkLinearMap_of_le_isUnitSubmonoid {R : Type u} [CommRing R] {M
     rw [LocalizedModule.mkLinearMap_apply, LocalizedModule.mkLinearMap_apply,
       LocalizedModule.mk_eq] at hab
     obtain ⟨u, hu⟩ := hab
-    obtain ⟨w, hw⟩ := hS u.2
+    obtain ⟨w, hw⟩ := hS u.property
     have h : ((w : R)) • a = ((w : R)) • b := by
       rw [hw]; simpa only [one_smul, Submonoid.smul_def] using hu
     simpa [smul_smul] using congrArg ((↑w⁻¹ : R) • ·) h
   · intro x
     induction x using LocalizedModule.induction_on with
     | _ m s =>
-      obtain ⟨w, hw⟩ := hS s.2
+      obtain ⟨w, hw⟩ := hS s.property
       refine ⟨(↑w⁻¹ : R) • m, ?_⟩
       rw [LocalizedModule.mkLinearMap_apply, LocalizedModule.mk_eq]
       refine ⟨1, ?_⟩

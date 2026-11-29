@@ -49,7 +49,7 @@ theorem flat_ker_of_surjective {R : Type u} [CommRing R] {A B : Type v} [AddComm
   let S : ShortComplex (ModuleCat.{v} R) :=
     ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker f).subtype) (ModuleCat.ofHom f) (by
       ext x
-      exact x.2)
+      exact x.property)
   have hS : S.ShortExact :=
     { exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact S).2
         (LinearMap.exact_subtype_ker_map f)

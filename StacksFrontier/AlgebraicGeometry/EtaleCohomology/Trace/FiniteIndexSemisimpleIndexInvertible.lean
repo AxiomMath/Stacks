@@ -78,13 +78,13 @@ public theorem exists_isCompl_of_equivariant_projection (ρ : G →* Module.End 
     (hcomm : ∀ g, ρ g * P = P * ρ g) :
     ∃ W', IsCompl W W' ∧ ∀ g, W' ≤ W'.comap (ρ g) := by
   let P' : V →ₗ[L] W := P.codRestrict W hPW
-  refine ⟨LinearMap.ker P', LinearMap.isCompl_of_proj fun x => Subtype.ext (hP x x.2),
+  refine ⟨LinearMap.ker P', LinearMap.isCompl_of_proj fun x => Subtype.ext (hP x x.property),
     fun g v hv => ?_⟩
   have hv' : P v = 0 := congrArg Subtype.val (LinearMap.mem_ker.mp hv)
   rw [Submodule.mem_comap, LinearMap.mem_ker]
   apply Subtype.ext
   change P (ρ g v) = 0
-  rw [← Module.End.mul_apply P, ← hcomm, Module.End.mul_apply, hv', map_zero]
+  rw [← mul_apply_eq_comp P, ← hcomm, mul_apply_eq_comp, hv', map_zero]
 
 /-- **Averaging over a normal subgroup of index invertible in the field**: if the restriction
 of `ρ` to a normal subgroup `N` of finite index `[G : N]` invertible in `L` is semisimple, every

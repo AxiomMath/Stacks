@@ -231,18 +231,18 @@ theorem associatedSelfExtension_of_iso
   cases hybase
   let : Module (DualNumber k) U := hmodU
   let : Module (DualNumber k) W := hmodW
-  let a := i.hom.1.left
-  let b := i.inv.1.left
+  let a := i.hom.val.left
+  let b := i.inv.val.left
   have hab (z : U) : b.map (a.map z) = z :=
-    congrArg (fun q ↦ q.1.left.map z) i.hom_inv_id
+    congrArg (fun q ↦ q.val.left.map z) i.hom_inv_id
   have hba (z : W) : a.map (b.map z) = z :=
-    congrArg (fun q ↦ q.1.left.map z) i.inv_hom_id
+    congrArg (fun q ↦ q.val.left.map z) i.inv_hom_id
   let eUW : U ≃+ W :=
     { a.map with invFun := b.map, left_inv := hab, right_inv := hba }
   have habase : a.base = 𝟙 _ := by
-    have := i.hom.2
+    have := i.hom.property
     have h := IsHomLift.fac (deformationCategoryProjection (Λ := Λ) V ρ₀)
-      (𝟙 (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))) i.hom.1
+      (𝟙 (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))) i.hom.val
     simpa [a, deformationCategoryProjection, representationProjection] using h.symm
   have hasmul (r : DualNumber k) (z : U) : a.map (r • z) = r • a.map z := by
     have h := a.map_smul r z
@@ -255,7 +255,7 @@ theorem associatedSelfExtension_of_iso
   · intro γ z
     exact (congrArg a.map (heΓ γ z)).trans (a.equivariant γ _)
   · intro z
-    have h := congrArg (fun q ↦ q.map (e z)) i.hom.1.w
+    have h := congrArg (fun q ↦ q.map (e z)) i.hom.val.w
     exact (heq z).trans h.symm
   · intro z
     exact (congrArg a.map (heε z)).trans (hasmul _ _)
@@ -307,13 +307,13 @@ theorem associatedSelfExtension_extClass_smul_of_hom
     (ρ₀ : Representation k Γ V)
     {x y : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
       (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))}
-    (a : k) (b : x.1 ⟶ y.1)
-    (hb₁ : let hxbase : x.1.left.base = Deformation.augmentedDualNumbers := x.2
-      let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+    (a : k) (b : x.val ⟶ y.val)
+    (hb₁ : let hxbase : x.val.left.base = Deformation.augmentedDualNumbers := x.property
+      let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
       ∀ c : k, b.left.base.hom (hxbase.symm ▸ (TrivSqZeroExt.inl c : DualNumber k)) =
         hybase.symm ▸ (TrivSqZeroExt.inl c : DualNumber k))
-    (hbε : let hxbase : x.1.left.base = Deformation.augmentedDualNumbers := x.2
-      let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+    (hbε : let hxbase : x.val.left.base = Deformation.augmentedDualNumbers := x.property
+      let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
       b.left.base.hom (hxbase.symm ▸ (DualNumber.eps : DualNumber k)) =
         (hybase.symm ▸ (TrivSqZeroExt.inl a : DualNumber k)) *
           (hybase.symm ▸ (DualNumber.eps : DualNumber k)))
@@ -618,26 +618,26 @@ theorem associatedPairExtension_shortComplexHom
         (FGModuleCat.of k (k × k)))}
     {y : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
       (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))}
-    (a c : k) (b : x.1 ⟶ y.1)
-    (hb₁ : let hxbase : (x.1.left.base =
+    (a c : k) (b : x.val ⟶ y.val)
+    (hb₁ : let hxbase : (x.val.left.base =
         (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
-          (FGModuleCat.of k (k × k))) := x.2
-      let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+          (FGModuleCat.of k (k × k))) := x.property
+      let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
       ∀ d : k, b.left.base.hom (hxbase.symm ▸
         (TrivSqZeroExt.inl d : TrivSqZeroExt k (k × k))) =
         hybase.symm ▸ (TrivSqZeroExt.inl d : DualNumber k))
-    (hbε₁ : let hxbase : (x.1.left.base =
+    (hbε₁ : let hxbase : (x.val.left.base =
         (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
-          (FGModuleCat.of k (k × k))) := x.2
-      let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+          (FGModuleCat.of k (k × k))) := x.property
+      let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
       b.left.base.hom (hxbase.symm ▸
         (TrivSqZeroExt.inr (1, 0) : TrivSqZeroExt k (k × k))) =
         (hybase.symm ▸ (TrivSqZeroExt.inl a : DualNumber k)) *
           (hybase.symm ▸ (DualNumber.eps : DualNumber k)))
-    (hbε₂ : let hxbase : (x.1.left.base =
+    (hbε₂ : let hxbase : (x.val.left.base =
         (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
-          (FGModuleCat.of k (k × k))) := x.2
-      let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+          (FGModuleCat.of k (k × k))) := x.property
+      let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
       b.left.base.hom (hxbase.symm ▸
         (TrivSqZeroExt.inr (0, 1) : TrivSqZeroExt k (k × k))) =
         (hybase.symm ▸ (TrivSqZeroExt.inl c : DualNumber k)) *

@@ -180,7 +180,7 @@ lemma eq_top_of_range_imageCone_π_le (G : GoodDiagram B S hS hZ D pX)
   have himg := schemeTheoreticImageSubfunctor_le B S hS (stageMap G j) hcl hrange
   refine le_antisymm le_top ?_
   intro U x _
-  obtain ⟨z, hz⟩ := himg U x.2
+  obtain ⟨z, hz⟩ := himg U x.property
   have hzx : z.val = x := Subtype.ext hz
   exact hzx ▸ z.property
 

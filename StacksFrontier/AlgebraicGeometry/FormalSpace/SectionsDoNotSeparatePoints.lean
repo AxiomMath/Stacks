@@ -479,7 +479,7 @@ private theorem mk_polynomial_le_power (R : Type u) [Semiring R] :
     Cardinal.mk R[X] ≤ Cardinal.mk R ^ Cardinal.aleph0 := by
   simpa only [Cardinal.mk_arrow, Cardinal.mk_nat, Cardinal.lift_uzero, Cardinal.lift_aleph0] using
     Cardinal.mk_le_of_injective (f := fun p : R[X] => (⇑p.coeff : ℕ → R))
-      (fun p q h => Polynomial.ext fun n => congrArg (fun c => c n) h)
+      (fun _ _ h => AddMonoidAlgebra.ext (DFunLike.coe_injective h))
 
 private theorem mk_sparseEmbedding_le_power {α : Type u} (s : CountableSubset α) :
     Cardinal.mk (SparseEmbedding s) ≤ Cardinal.aleph0 ^ Cardinal.mk s.val := by

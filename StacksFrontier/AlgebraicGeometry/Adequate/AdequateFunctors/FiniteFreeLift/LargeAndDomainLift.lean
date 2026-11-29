@@ -186,7 +186,7 @@ private lemma map_linearMapOfTuple_tupleTensorFiniteFree {n : ℕ} (A : Type u) 
 /-- The lifting property of Tag 06V0, with the module in a universe containing the ring's. -/
 private theorem exists_lift_from_finite_free_kernel_large
     (A : Type u) [CommRing A] (M : Type (max u w)) [AddCommGroup M] [Module A M]
-    (n m : ℕ) (L : ModuleValuedFunctor.{max u v w, v} A)
+    (n m : ℕ) (L : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))
     (i : L ⟶ moduleExtensionOfCarrier A (finiteFreeModule.{w} A n))
     (d : moduleExtensionOfCarrier A (finiteFreeModule.{w} A n) ⟶
       moduleExtensionOfCarrier A (finiteFreeModule.{w} A m))
@@ -251,7 +251,7 @@ module-valued functors to a module-valued functor extends to the middle finite f
 @[stacks 06V0]
 public theorem exists_lift_from_finite_free_kernel
     (A : Type u) [CommRing A] (M : Type (max u w)) [AddCommGroup M] [Module A M]
-    (n m : ℕ) (L : ModuleValuedFunctor.{max u v w, v} A)
+    (n m : ℕ) (L : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A))
     (i : L ⟶ moduleExtensionOfCarrier A (finiteFreeModule.{w} A n))
     (d : moduleExtensionOfCarrier A (finiteFreeModule.{w} A n) ⟶
       moduleExtensionOfCarrier A (finiteFreeModule.{w} A m))

@@ -178,8 +178,8 @@ private lemma finiteGlobalGenerators_local_span (M : SheafOfModules.{m} R)
 section over the restricted object. -/
 private lemma app_eq_zero_of_map_app_eq_zero {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat}
     {M N : PresheafOfModules R} (q : M ⟶ N) (s : M.sections) {X Y : Cᵒᵖ} (g : X ⟶ Y)
-    (h : N.map g (q.app X (s.1 X)) = 0) : q.app Y (s.1 Y) = 0 := by
-  exact (congrArg (fun x => q.app Y x) (s.2 g)).symm.trans
+    (h : N.map g (q.app X (s.val X)) = 0) : q.app Y (s.val Y) = 0 := by
+  exact (congrArg (fun x => q.app Y x) (s.property g)).symm.trans
     ((PresheafOfModules.naturality_apply q g _).trans h)
 
 /-- If a locally surjective morphism of sheaves of modules kills finitely many sections which

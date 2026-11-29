@@ -39,8 +39,8 @@ section Comparison
 
 variable {A : AlgebraicSpaces B S hS} (Γ : GroupoidInAlgebraicSpaces B S hS A)
   {X Z V : AlgebraicSpaces B S hS} (φ : Γ.objects ⟶ X)
-  (hφ : Γ.target ≫ φ = Γ.source ≫ φ) (N : Modules.{u, u} B S hS X.1 X.2)
-  (hN : N.IsQuasicoherentOnSite) (ρ : Γ.objects ⟶ Z) (M : Modules.{u, u} B S hS Z.1 Z.2)
+  (hφ : Γ.target ≫ φ = Γ.source ≫ φ) (N : Modules.{u, u} B S hS X.obj X.property)
+  (hN : N.IsQuasicoherentOnSite) (ρ : Γ.objects ⟶ Z) (M : Modules.{u, u} B S hS Z.obj Z.property)
   (hM : M.IsQuasicoherentOnSite) {a b : V ⟶ Z}
   (α : (modulePullback B S hS a).obj M ⟶ (modulePullback B S hS b).obj M)
   (τ : Γ.arrows ⟶ V) (ha : Γ.target ≫ ρ = τ ≫ a) (hb : τ ≫ b = Γ.source ≫ ρ)
@@ -105,8 +105,8 @@ theorem eq_comp_of_comp_eq {C : Type*} [Category C] {X Y Z W : C} {i : X ⟶ Y} 
 
 /-- Flattening a conjugate of an unflattening. -/
 theorem modulePullbackFlatten_map_comp_unflatten_comp_map {P Q : AlgebraicSpaces B S hS}
-    {a b : P ⟶ Q} {ρ' : Q ⟶ Z} {φ' : Q ⟶ X} {M' : Modules.{u, u} B S hS Z.1 Z.2}
-    {N' : Modules.{u, u} B S hS X.1 X.2}
+    {a b : P ⟶ Q} {ρ' : Q ⟶ Z} {φ' : Q ⟶ X} {M' : Modules.{u, u} B S hS Z.obj Z.property}
+    {N' : Modules.{u, u} B S hS X.obj X.property}
     (ι : (modulePullback B S hS ρ').obj M' ≅ (modulePullback B S hS φ').obj N')
     (x : (modulePullback B S hS (a ≫ φ')).obj N' ⟶ (modulePullback B S hS (b ≫ φ')).obj N') :
     modulePullbackFlatten ρ' ((modulePullback B S hS a).map ι.hom ≫

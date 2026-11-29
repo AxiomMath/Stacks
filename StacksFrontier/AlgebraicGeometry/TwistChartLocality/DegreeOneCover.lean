@@ -61,9 +61,8 @@ open AlgebraicGeometry CategoryTheory HomogeneousIdeal
 
 namespace Stacks.AlgebraicGeometry.TwistChartLocality
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 universe u

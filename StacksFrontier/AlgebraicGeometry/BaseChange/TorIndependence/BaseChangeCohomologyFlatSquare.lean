@@ -505,7 +505,7 @@ def baseSquareComparison :
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R B)).comparison
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).comparison
     (totalDerivedExtensionScalars.{u, u, u} (algebraMap R B)).isLeftDerived
-    (totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).isLeftDerived).2.1
+    (totalDerivedExtensionScalars.{u, u, u} (algebraMap R' (R' ⊗[R] B))).isLeftDerived).2.val
 
 /-- **The comparison of the base square is invertible**, `R → R'` being flat (Stacks 0661). -/
 instance isIso_baseSquareComparison [Module.Flat R R'] :

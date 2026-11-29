@@ -20,6 +20,19 @@ Stacks 0794) from resolutions by `P`-cellular complexes, `P` the class of direct
   `j_{x!} ℤ_x`.
 -/
 
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.abelianInverseImage_isRightAdjoint
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.abelianLowerShriek_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.abelianLowerShriek_preservesFiniteColimits
+open Stacks.Sites.FibredCategory.FibredCategorySituation in
+attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
+attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyTopology
+attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.isContinuous
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -120,7 +133,7 @@ lemma isIso_derivedAbelianLowerShriekComparison_app
   have :=
     StacksDraft.UnboundedLeftDerivedFunctor.isLeftDerivabilityStructure_cellularLocalizerMorphism
       _ hres
-  exact CategoryTheory.LeftDerivedByResolutions.isIso_app_of_derives _ _ h DerivedCategory.Qh _ _
+  exact h.isIso' _
     ⟨(HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K,
       ⟨K, CochainComplex.isPCellular_of_isStrictlyLE _ K hK, ⟨Iso.refl _⟩⟩⟩
 

@@ -96,10 +96,10 @@ groups: it is bijective on automorphisms, and verticality is reflected. -/
 theorem bijective_verticalAutMap_of_fullyFaithful (F : X ⥤ Y) (hF : F ⋙ pY = pX)
     (h : F.FullyFaithful) (a : X) : Function.Bijective (verticalAutMap F hF a) := by
   refine ⟨fun α β hab => Subtype.ext (Aut.ext (Iso.ext
-      (h.map_injective (congrArg (fun z => z.1.asIso.hom) hab)))),
+      (h.map_injective (congrArg (fun z => z.val.asIso.hom) hab)))),
     fun β => ?_⟩
-  have hpre : F.map (h.preimageIso β.1.asIso).hom = β.1.asIso.hom := h.map_preimage _
-  refine ⟨⟨.of (h.preimageIso β.1.asIso), mem_verticalAut_of_map_mem F hF _ ?_⟩,
+  have hpre : F.map (h.preimageIso β.val.asIso).hom = β.val.asIso.hom := h.map_preimage _
+  refine ⟨⟨.of (h.preimageIso β.val.asIso), mem_verticalAut_of_map_mem F hF _ ?_⟩,
     Subtype.ext (Aut.ext (Iso.ext hpre))⟩
   rw [hpre]
   exact verticalAut.cond β
@@ -153,7 +153,7 @@ private theorem exists_aut_fst_eq (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 =
       exact (p𝒮.mapIso P.iso).inv_hom_id)
   obtain ⟨⟨β, hβmem⟩, hβ⟩ := h ⟨_, hγ⟩
   have hβ' : G.map β.asIso.hom = P.iso.inv ≫ F.map α.asIso.hom ≫ P.iso.hom :=
-    congrArg (fun z => z.1.asIso.hom) hβ
+    congrArg (fun z => z.val.asIso.hom) hβ
   have hbase : eqToHom P.hy.symm ≫ p𝒴.map β.asIso.hom ≫ eqToHom P.hy =
       eqToHom P.hx.symm ≫ p𝒳.map α.asIso.hom ≫ eqToHom P.hx := by
     rw [hαc, (Functor.mem_verticalAut_iff p𝒴 β).mp hβmem]
@@ -186,7 +186,7 @@ theorem bijective_verticalAutMap_fst (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
     Function.Bijective (Functor.verticalAutMap (fst p𝒳 p𝒴 p𝒮 F G) fst_comp_eq P) := by
   constructor
   · rintro ⟨Φ, hΦ⟩ ⟨Ψ, hΨ⟩ hΦΨ
-    have ha : Φ.asIso.hom.a = Ψ.asIso.hom.a := congrArg (fun z => z.1.asIso.hom) hΦΨ
+    have ha : Φ.asIso.hom.a = Ψ.asIso.hom.a := congrArg (fun z => z.val.asIso.hom) hΦΨ
     have hGb : G.map Φ.asIso.hom.b = G.map Ψ.asIso.hom.b := by
       refine (cancel_epi P.iso.hom).1 ?_
       rw [← Φ.asIso.hom.w, ← Ψ.asIso.hom.w, ha]
@@ -196,9 +196,9 @@ theorem bijective_verticalAutMap_fst (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
           (Functor.verticalAutMap (snd p𝒳 p𝒴 p𝒮 F G) snd_comp_eq P ⟨Ψ, hΨ⟩) :=
       Subtype.ext (Aut.ext (Iso.ext hGb))
     exact Subtype.ext (Aut.ext (Iso.ext
-      (Hom.ext' ha (congrArg (fun z => z.1.asIso.hom) (h.1 key)))))
+      (Hom.ext' ha (congrArg (fun z => z.val.asIso.hom) (h.1 key)))))
   · intro α
-    obtain ⟨Φ, hΦmem, hΦa⟩ := exists_aut_fst_eq hF hG P h.2 α.1 α.2
+    obtain ⟨Φ, hΦmem, hΦa⟩ := exists_aut_fst_eq hF hG P h.2 α.val α.property
     exact ⟨⟨Φ, hΦmem⟩, Subtype.ext (Aut.ext (Iso.ext hΦa))⟩
 
 end CategoryTheory.TwoFibreProductOver

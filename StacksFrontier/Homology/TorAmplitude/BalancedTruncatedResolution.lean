@@ -672,7 +672,7 @@ theorem isTruncatedFreeResolution_stupidTrunc (K : CochainComplex (ModuleCat.{v}
         ModuleCat.isZero_iff_subsingleton.mp
           (CochainComplex.isZero_of_isStrictlyGE _ (-(m : ℤ)) q (by omega))
       exact ⟨inferInstance, inferInstance⟩
-  · have := StacksDraft.StupidTruncation.isIso_homologyMap_ιStupidTruncGE K (-(m : ℤ)) q hq₁
+  · have := K.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE (-(m : ℤ)) q hq₁
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
     exact ((HomologicalComplex.exactAt_iff_isZero_homology _ _).1 (hex q hq₂)).of_iso
       (asIso (HomologicalComplex.homologyMap
@@ -699,8 +699,6 @@ theorem isZero_homology_mapBifunctor_single_of_truncated [Finite Λ]
   have hm : b - a + 2 ≤ ((b - a + 2).toNat : ℤ) := Int.self_le_toNat _
   set m := (b - a + 2).toNat
   have hRz := hT _ m hm (isTruncatedFreeResolution_stupidTrunc K hK hex m)
-  have := StacksDraft.StupidTruncation.mono_ιStupidTrunc K
-    (ComplexShape.embeddingUpIntGE (-(m : ℤ)))
   let S := ShortComplex.mk (HomologicalComplex.ιStupidTrunc K
     (ComplexShape.embeddingUpIntGE (-(m : ℤ)))) (cokernel.π _) (cokernel.condition _)
   have hS : S.ShortExact := { exact := ShortComplex.exact_cokernel _ }

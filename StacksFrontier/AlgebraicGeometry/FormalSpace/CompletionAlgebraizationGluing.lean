@@ -201,12 +201,12 @@ private theorem familyImageSieve_completionSubfunctorMap_mem
     (V : BigFppfOver B S hS) (x : (completionSubfunctor B S hS Y T).toFunctor.obj (op V)) :
     familyImageSieve (fun i => completionSubfunctorMap B S hS (a i) (TX i) T (ha i)) x ∈
       BigFppfOver.topology B S hS V := by
-  refine (BigFppfOver.topology B S hS).superset_covering ?_ (hlift V x.1.down)
+  refine (BigFppfOver.topology B S hS).superset_covering ?_ (hlift V x.val.down)
   intro W' k hk
   simp only [iSup, Sieve.sSup_apply, Set.mem_range] at hk
   obtain ⟨_, ⟨i, rfl⟩, t, ht⟩ := hk
-  have hx : HasImageIn B S hS Y T W' (Y.map k.op x.1.down) :=
-    ((completionSubfunctor B S hS Y T).toFunctor.map k.op x).2
+  have hx : HasImageIn B S hS Y T W' (Y.map k.op x.val.down) :=
+    ((completionSubfunctor B S hS Y T).toFunctor.map k.op x).property
   refine ⟨i, ⟨ULift.up t, hasImageIn_of_hasImageIn_app (a i) (hTX i) (ht ▸ hx)⟩, ?_⟩
   apply Subtype.ext
   apply ULift.ext
@@ -220,15 +220,15 @@ private theorem familyImageSieve_fromPreimage_mem
     (U : Subfunctor Y₀) (V : BigFppfOver B S hS) (x : U.toFunctor.obj (op V)) :
     familyImageSieve (fun i => U.fromPreimage (e i)) x ∈ BigFppfOver.topology B S hS V := by
   obtain ⟨R, hR, hlift⟩ := exists_sieve_factorization_of_isFppfCovering B S hS X e hcov V
-    (yonedaEquiv.symm x.1)
+    (yonedaEquiv.symm x.val)
   refine (BigFppfOver.topology B S hS).superset_covering ?_ hR
   intro W' k hk
   obtain ⟨i, η, hη⟩ := hlift k hk
-  have h1 := app_yonedaEquiv_eq_map (e i) k x.1 η hη
+  have h1 := app_yonedaEquiv_eq_map (e i) k x.val η hη
   have hmem : yonedaEquiv η ∈ (U.preimage (e i)).obj (op W') := by
     change (e i).app _ (yonedaEquiv η) ∈ U.obj (op W')
     rw [h1]
-    exact U.map k.op x.2
+    exact U.map k.op x.property
   exact ⟨i, ⟨yonedaEquiv η, hmem⟩, Subtype.ext h1⟩
 
 /-! ### The gluing step -/
@@ -380,7 +380,7 @@ theorem label_injective (i : ι) {V : BigFppfOver B S hS}
       (pointsMap B S hS ((Over.map (e i)).obj (M i)).left ((Over.map (e i)).obj (M i)).hom ⁻¹'
         T)).toFunctor.obj (op V)}
     (h₁ : (label g hM γ i).app _ x₁ = (label g hM γ i).app _ x₂)
-    (h₂ : (M i).hom.app _ x₁.1.down = (M i).hom.app _ x₂.1.down) : x₁ = x₂ := by
+    (h₂ : (M i).hom.app _ x₁.val.down = (M i).hom.app _ x₂.val.down) : x₁ = x₂ := by
   set c := (completionSheafIsoSubfunctor B S hS (X := ((Over.map (e i)).obj (M i)).left)
     (hM i).1.1.isSheaf
     (pointsMap B S hS ((Over.map (e i)).obj (M i)).left ((Over.map (e i)).obj (M i)).hom ⁻¹'
@@ -528,7 +528,7 @@ theorem label_eq_of_gluedProj_eq {i j : ι} {V : BigFppfOver B S hS}
   obtain ⟨⟨b'⟩, hb'⟩ := t
   have hι : (gluedInclusion g hT hY₀ hX hXnoeth he hM γ hγ hcov i).left.app _ a =
       (gluedInclusion g hT hY₀ hX hXnoeth he hM γ hγ hcov j).left.app _ b' :=
-    congrArg (fun x => x.1.down) h
+    congrArg (fun x => x.val.down) h
   have hY : (e i).app _ ((M i).hom.app _ a) = (e j).app _ ((M j).hom.app _ b') := by
     rw [← app_gluedInclusion_hom, ← app_gluedInclusion_hom, hι]
   obtain ⟨b, hb₁, hb₂, hb₃⟩ := exists_move_section g hT hY₀ hX hXnoeth he hM γ hγ hcov a
@@ -559,7 +559,7 @@ theorem gluedProj_eq_of_label_eq {i j : ι} {V : BigFppfOver B S hS}
   obtain ⟨⟨a⟩, ha⟩ := s
   obtain ⟨⟨b'⟩, hb'⟩ := t
   have hY : (e i).app _ ((M i).hom.app _ a) = (e j).app _ ((M j).hom.app _ b') :=
-    congrArg (fun x => x.1.down) e4
+    congrArg (fun x => x.val.down) e4
   obtain ⟨b, hb₁, hb₂, hb₃⟩ := exists_move_section g hT hY₀ hX hXnoeth he hM γ hγ hcov a
     ((M j).hom.app _ b') hY
   have hbT : HasImageIn B S hS ((Over.map (e j)).obj (M j)).left
@@ -569,7 +569,7 @@ theorem gluedProj_eq_of_label_eq {i j : ι} {V : BigFppfOver B S hS}
       (congrArg ((e j).app _) hb₁) hb'
   have hbb := label_injective g hM γ hγ j (x₁ := ⟨ULift.up b, hbT⟩) (x₂ := ⟨ULift.up b', hb'⟩)
     ((hb₃ ha hbT).trans h) hb₁
-  obtain rfl : b = b' := congrArg (fun x => x.1.down) hbb
+  obtain rfl : b = b' := congrArg (fun x => x.val.down) hbb
   exact Subtype.ext (congrArg ULift.up hb₂.symm)
 
 /-- Sections of the completion of the glued space lift locally to the completions of the
@@ -592,14 +592,14 @@ private theorem familyImageSieve_label_mem (V : BigFppfOver B S hS) (w : W.obj.o
   set cY := completionSheafIsoSubfunctor B S hS hY₀.isSheaf T
   set xh := (g.hom ≫ cY.hom).app (op V) w
   obtain ⟨R, hR, hlift⟩ := exists_sieve_factorization_of_isFppfCovering B S hS X e hcov V
-    (yonedaEquiv.symm xh.1.down)
+    (yonedaEquiv.symm xh.val.down)
   refine (BigFppfOver.topology B S hS).superset_covering ?_ hR
   intro W' k hk
   obtain ⟨i, η, hη⟩ := hlift k hk
-  have hηY := app_yonedaEquiv_eq_map (e i) k xh.1.down η hη
+  have hηY := app_yonedaEquiv_eq_map (e i) k xh.val.down η hη
   have hc₀ : HasImageIn B S hS (X i) (pointsMap B S hS (X i) (e i) ⁻¹' T) W' (yonedaEquiv η) :=
     hasImageIn_of_hasImageIn_app (e i) subset_rfl
-      (hηY ▸ ((completionSubfunctor B S hS Y₀ T).toFunctor.map k.op xh).2)
+      (hηY ▸ ((completionSubfunctor B S hS Y₀ T).toFunctor.map k.op xh).property)
   set cX := completionSheafIsoSubfunctor B S hS (hX i).isSheaf (pointsMap B S hS (X i) (e i) ⁻¹' T)
   let c := cX.inv.app (op W') ⟨ULift.up (yonedaEquiv η), hc₀⟩
   have hcond : g.hom.app (op W') (W.obj.map k.op w) =
@@ -617,7 +617,7 @@ private theorem familyImageSieve_label_mem (V : BigFppfOver B S hS) (w : W.obj.o
     rw [h1, h2]
     apply Subtype.ext
     apply ULift.ext
-    change Y₀.map k.op xh.1.down = (e i).app _ (cX.hom.app (op W') c).1.down
+    change Y₀.map k.op xh.val.down = (e i).app _ (cX.hom.app (op W') c).val.down
     have h3 : cX.hom.app (op W') c = ⟨ULift.up (yonedaEquiv η), hc₀⟩ :=
       congrArg (fun φ => φ.app (op W') ⟨ULift.up (yonedaEquiv η), hc₀⟩) cX.inv_hom_id
     rw [h3]
@@ -684,7 +684,7 @@ theorem exists_completion_iso_of_cover
     ext V x
     apply Subtype.ext
     apply ULift.ext
-    exact (app_gluedInclusion_hom g hT hY₀ hX hXnoeth he hM γ hγ hcov i x.1.down).symm
+    exact (app_gluedInclusion_hom g hT hY₀ hX hXnoeth he hM γ hγ hcov i x.val.down).symm
   have hΦ : Φ.hom ≫ g = completionSheafMap B S hS F.hom T := by
     apply ObjectProperty.hom_ext
     rw [ObjectProperty.FullSubcategory.comp_hom, ← cancel_mono
@@ -704,8 +704,6 @@ end CompletionAlgebraization
 
 namespace CompletionAlgebraization
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over pullbacks of presheaves on the big fppf site needs the larger budget
 /-- **Essential surjectivity of the functor of Stacks 0AR5, from algebraizations over a
 covering.** Let `Y₀` be a locally Noetherian algebraic space, `T ⊆ |Y₀|` closed and
 `g : W ⟶ Y₀_{/T}` an object of the right-hand collection of Stacks 0AR5. If, over each member

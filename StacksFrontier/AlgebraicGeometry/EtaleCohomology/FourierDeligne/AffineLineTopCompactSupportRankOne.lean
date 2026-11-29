@@ -104,7 +104,7 @@ theorem surjective_compactSupportSheafCohomology_two_map_constantSheaf_of_surjec
   let F := affineLineConstantSheaf k Λ
   have := preservesFiniteColimits_affineLineConstantSheaf k Λ
   let K := LinearMap.ker g.hom
-  let T := ModuleCat.shortComplexOfCompEqZero K.subtype g.hom (by ext x; exact x.2)
+  let T := ModuleCat.shortComplexOfCompEqZero K.subtype g.hom (by ext x; exact x.property)
   have hT : T.ShortExact := ModuleCat.shortComplex_shortExact T
     (LinearMap.exact_subtype_ker_map g.hom) K.injective_subtype hg
   have : Finite T.X₁ := inferInstanceAs (Finite K)
@@ -150,7 +150,7 @@ theorem nonempty_linearEquiv_compactSupportSheafCohomology_two_constantSheaf_aff
     exact Finset.sum_congr rfl fun a _ => rfl
   have hpN : ∀ w, pM.hom w ∈ N := fun w => by
     rw [hpM]
-    exact Submodule.sum_mem _ fun a _ => ⟨(a : Λ) * (w a).down, 𝔪.mul_mem_right _ a.2, rfl⟩
+    exact Submodule.sum_mem _ fun a _ => ⟨(a : Λ) * (w a).down, 𝔪.mul_mem_right _ a.property, rfl⟩
   let p' : (𝔪 → ULift.{u + 1} Λ) →ₗ[Λ] N := LinearMap.codRestrict N pM.hom hpN
   have hp' : Function.Surjective p' := by
     rintro ⟨y, b, hb, rfl⟩
@@ -185,7 +185,7 @@ theorem nonempty_linearEquiv_compactSupportSheafCohomology_two_constantSheaf_aff
     rw [hmap, ModuleCat.hom_sum, LinearMap.sum_apply]
     refine Submodule.sum_mem _ fun a _ => ?_
     rw [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_smul, LinearMap.smul_apply]
-    exact Submodule.smul_mem_smul a.2 Submodule.mem_top
+    exact Submodule.smul_mem_smul a.property Submodule.mem_top
   -- `E / Im H²_c(ι) ≅ H²_c(Λ/𝔪)`
   let T := ModuleCat.shortComplexOfCompEqZero N.subtype N.mkQ (by ext; simp)
   have hT : T.ShortExact := ModuleCat.shortComplex_shortExact T (LinearMap.exact_subtype_mkQ N)

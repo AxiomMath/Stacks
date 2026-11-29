@@ -126,14 +126,14 @@ private lemma finite_residueField_tensor {X Y S : Scheme.{u}} {f : X ⟶ S} {g :
     (t : Scheme.Pullback.Triplet f g)
     (hx : letI := (f.residueFieldMap t.x).hom.toAlgebra
       Module.Finite (S.residueField (f t.x)) (X.residueField t.x)) (p : Spec t.tensor) :
-    letI : p.asIdeal.IsPrime := p.2
+    letI : p.asIdeal.IsPrime := p.isPrime
     letI := ((algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom).toAlgebra
     Module.Finite (Y.residueField t.y) p.asIdeal.ResidueField := by
   let B := Y.residueField t.y
   let : Algebra B t.tensor := t.tensorInr.hom.toAlgebra
   have hfinC : Module.Finite B t.tensor := finite_tensor_residueField t hx
   let : IsArtinianRing t.tensor := IsArtinianRing.of_finite B t.tensor
-  let : p.asIdeal.IsPrime := p.2
+  let : p.asIdeal.IsPrime := p.isPrime
   let : p.asIdeal.IsMaximal := IsArtinianRing.isMaximal_of_isPrime p.asIdeal
   let b : B →+* p.asIdeal.ResidueField :=
     (algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom
@@ -148,12 +148,12 @@ the second projection at the corresponding point of the fibre product, followed 
 isomorphism onto `κ(p)`, is the map `κ(y) → κ(p)` through the tensor product. -/
 private lemma residueFieldMap_snd_specTensorTo {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
     (t : Scheme.Pullback.Triplet f g) (p : Spec t.tensor) :
-    letI : p.asIdeal.IsPrime := p.2
+    letI : p.asIdeal.IsPrime := p.isPrime
     (t.SpecTensorTo.residueFieldMap p ≫ (Scheme.Spec.residueFieldIso t.tensor p).hom).hom.comp
         ((Y.residueFieldCongr (t.snd_SpecTensorTo_apply p).symm).hom ≫
           (pullback.snd f g).residueFieldMap (t.SpecTensorTo p)).hom =
       (algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom := by
-  let : p.asIdeal.IsPrime := p.2
+  let : p.asIdeal.IsPrime := p.isPrime
   let y := t.y
   let B := Y.residueField y
   let z0 := t.SpecTensorTo p
@@ -216,7 +216,7 @@ private lemma finite_pullback_residueField
   let t := Scheme.Pullback.Triplet.ofPoint z
   let B := Y.residueField t.y
   let p : ↑(Spec t.tensor) := Scheme.Pullback.SpecOfPoint z
-  let : p.asIdeal.IsPrime := p.2
+  let : p.asIdeal.IsPrime := p.isPrime
   let b : B →+* p.asIdeal.ResidueField :=
     (algebraMap t.tensor p.asIdeal.ResidueField).comp t.tensorInr.hom
   let : Algebra B p.asIdeal.ResidueField := b.toAlgebra
@@ -376,10 +376,10 @@ private lemma quasiFiniteAt_isPullback_of_isAffine {P X Y Z : Scheme.{u}} {fst :
   have hY : IsAffineOpen (⊤ : Y.Opens) := isAffineOpen_top Y
   have hZ : IsAffineOpen (⊤ : Z.Opens) := isAffineOpen_top Z
   have hP : IsAffineOpen (⊤ : P.Opens) := isAffineOpen_top P
-  let R := (Γ(Z, ⊤)).1
-  let A := (Γ(X, ⊤)).1
-  let B := (Γ(Y, ⊤)).1
-  let C := (Γ(P, ⊤)).1
+  let R := (Γ(Z, ⊤)).carrier
+  let A := (Γ(X, ⊤)).carrier
+  let B := (Γ(Y, ⊤)).carrier
+  let C := (Γ(P, ⊤)).carrier
   let qA : Ideal A := (hX.primeIdealOf ⟨fst p, by simp⟩).asIdeal
   let qC : Ideal C := (hP.primeIdealOf ⟨p, by simp⟩).asIdeal
   algebraize [f.appTop.hom, g.appTop.hom, fst.appTop.hom, snd.appTop.hom]
@@ -423,9 +423,9 @@ private lemma quasiFiniteAt_isPullback_iff {X S S' X' : Scheme.{u}} {f : X ⟶ S
     change g (f' x') ∈ U
     exact hsquare ▸ hsU
   obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hsU (f ⁻¹ᵁ U).2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hsU (f ⁻¹ᵁ U).is_open'
   obtain ⟨-, ⟨W, hW, rfl⟩, hs'W, hWU⟩ :=
-    S'.isBasis_affineOpens.exists_subset_of_mem_open hs'U (g ⁻¹ᵁ U).2
+    S'.isBasis_affineOpens.exists_subset_of_mem_open hs'U (g ⁻¹ᵁ U).is_open'
   let V' : X'.Opens := g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W
   have hxV' : x' ∈ V' := ⟨hxV, hs'W⟩
   let pV : Scheme.Opens.toScheme V := ⟨g' x', hxV⟩

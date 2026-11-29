@@ -82,8 +82,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` of presheaves on the big fppf site is a deep instance search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_QuasiSeparatedTransfer :
@@ -140,7 +138,7 @@ end Square
 
 section Thickening
 
-variable {X Y : AlgebraicSpaces B S hS} {G : Subfunctor X.1} {H : Subfunctor Y.1}
+variable {X Y : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} {H : Subfunctor Y.obj}
 
 /-- **Stacks 09ZY, the quasi-separated half of part (6).** In a morphism of thickenings of
 algebraic spaces over `S` the morphism on the closed subspaces is quasi-separated if and only if
@@ -154,8 +152,8 @@ theorem isQuasiSeparated_iff_isQuasiSeparated_of_isThickening
     (hG : IsThickening B S hS X G) (hH : IsThickening B S hS Y H)
     (f : Arrow.mk G.ι ⟶ Arrow.mk H.ι) :
     IsQuasiSeparated B S hS f.left ↔ IsQuasiSeparated B S hS f.right :=
-  isQuasiSeparated_iff_isQuasiSeparated_of_isClosedImmersion_square B S hS hG.1.1 X.2
-    hH.1.1 Y.2 f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
+  isQuasiSeparated_iff_isQuasiSeparated_of_isClosedImmersion_square B S hS hG.1.1 X.property
+    hH.1.1 Y.property f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
 
 end Thickening
 

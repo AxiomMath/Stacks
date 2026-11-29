@@ -94,7 +94,6 @@ transparency those tactics re-check at, and `simp only` reports no error when th
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry TopologicalSpace
 

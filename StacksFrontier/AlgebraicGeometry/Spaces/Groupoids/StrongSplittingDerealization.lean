@@ -291,7 +291,7 @@ def splittingSubfunctor : Subfunctor (yoneda.obj (schemeSiteObject C hS hRA)) :=
 /-- The subfunctor cut out by an open finite subgroupoid is an open subspace. -/
 theorem isOpenSubspace_splittingSubfunctor :
     IsOpenSubspace C S hS (splittingSubfunctor G C hS hU hR hP hX p hA hB hRA Rs P) :=
-  isOpenSubspace_preimage C S hS _ _ Rs.groupoid.arrows.2
+  isOpenSubspace_preimage C S hS _ _ Rs.groupoid.arrows.property
     (isAlgebraicSpace_yoneda C S hS _) P.arrows_open
 
 /-- **The open of the arrow scheme cut out by a splitting.** -/

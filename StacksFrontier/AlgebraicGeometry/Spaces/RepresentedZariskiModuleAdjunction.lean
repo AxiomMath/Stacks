@@ -28,6 +28,9 @@ is an equivalence on quasi-coherent modules.
   that restriction followed by `AlgebraicGeometry.SmallEtale.restrictModule`.
 -/
 
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
+attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

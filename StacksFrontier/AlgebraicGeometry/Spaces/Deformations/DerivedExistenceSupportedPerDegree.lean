@@ -49,6 +49,13 @@ Take `Tᵢ = ⋃_{j ≥ i} Supp Hʲ(K)` for `K = DQ_X(R lim Kₙ)`.
 * [Stacks Project, Tag 0DIR](https://stacks.math.columbia.edu/tag/0DIR)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -58,9 +65,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] pointTopology
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
@@ -75,22 +79,24 @@ containing the support of `Hⁱ(K)`: `T = ⋃_{j ≥ i} Supp Hʲ(K)` is closed, 
 `Z₀`, and each of its points specializes into `|X₀|`. -/
 theorem exists_isProperOver_supportOfSheaf_homology_quasicoherentLimit_subset_of_separated
     (i : ℤ) :
-    ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1))
+    ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
       (hT : IsClosed T),
-      IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.2
-          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2 D.X.hom.hom
+      IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
+          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
             D.containsLimitBase D.finitePresentation.1) T hT ∧
-        supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+        supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
           ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-              D.X.left.2).O)).obj
+            (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+              D.X.left.property).O)).obj
             ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-              D.containsLimitBase D.X.left.1 D.X.left.2) i).obj
+              D.containsLimitBase D.X.left.obj D.X.left.property) i).obj
               ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
                 D.X.left).ι.obj D.quasicoherentLimit))) ⊆ T := by
   have hT := D.isClosed_iUnion_supportOfSheaf_homology_quasicoherentLimit i
-  refine ⟨_, hT, D.1.isProperOver_of_forall_specializes (D.support 0) (D.isClosed_support 0)
+  refine ⟨_, hT,
+      D.toSeparatedDerivedExistenceSystem.isProperOver_of_forall_specializes (D.support 0)
+      (D.isClosed_support 0)
     (D.isProperOver_support 0) _ hT ?_ ?_, fun x hx => Set.mem_iUnion₂.2 ⟨i, le_rfl, hx⟩⟩
   · rintro x ⟨hx, hx₀⟩
     obtain ⟨j, -, hj⟩ := Set.mem_iUnion₂.1 hx
@@ -105,18 +111,18 @@ theorem exists_isProperOver_supportOfSheaf_homology_subset_of_eq_of_separated
     (K : D.limitDerivedCategory)
     (hK : K = (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
       D.quasicoherentLimit) (i : ℤ) :
-    ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1))
+    ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
       (hT : IsClosed T),
-      IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.2
-          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2 D.X.hom.hom
+      IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
+          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
             D.containsLimitBase D.finitePresentation.1) T hT ∧
-        supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+        supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
           ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-              D.X.left.2).O)).obj
+            (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+              D.X.left.property).O)).obj
             ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-              D.containsLimitBase D.X.left.1 D.X.left.2) i).obj K)) ⊆ T := by
+              D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T := by
   subst hK
   exact D.exists_isProperOver_supportOfSheaf_homology_quasicoherentLimit_subset_of_separated i
 
@@ -135,27 +141,27 @@ theorem exists_isRelativelyPseudoCoherent_stageDerivedPullback_iso_isProperOver_
     ∃ (K : D.limitDerivedCategory)
       (ψ : ∀ n : ℕ, (D.stageDerivedPullback n).obj K ≅ D.K n)
       (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-          D.X.left.2 D.X.hom.hom
+      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+          D.X.left.property D.X.hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
             D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
         (∀ n : ℕ, (ψ n).hom = (D.stageDerivedPullbackCompIso n).inv.app K ≫
           (transitionDerivedPullback D.system D.B D.containsLimitBase D.containsBaseAt D.X n).map
             (ψ (n + 1)).hom ≫ D.φ n) ∧
-        ∀ i : ℤ, ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1))
+        ∀ i : ℤ, ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
           (hT : IsClosed T),
-          IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.2
-              (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2 D.X.hom.hom
+          IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
+              (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
               (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
                 D.containsLimitBase D.finitePresentation.1) T hT ∧
-            supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+            supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
               ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-                  D.X.left.2).O)).obj
+                (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+                  D.X.left.property).O)).obj
                 ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-                  D.containsLimitBase D.X.left.1 D.X.left.2) i).obj K)) ⊆ T := by
+                  D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T := by
   obtain ⟨K, ψ, hKeq, hKpc, hψ⟩ :=
-    D.1.exists_eq_quasicoherentLimit_isPseudoCoherentOnLimit_stageDerivedPullback_iso
+    D.exists_eq_quasicoherentLimit_isPseudoCoherentOnLimit_stageDerivedPullback_iso
       D.stageSectionsPseudoCoherent
   have hK := derivedCategoryB_of_isPseudoCoherent_unconditional D.B (limitBase D.system)
     D.containsLimitBase _ _ K hKpc
@@ -187,25 +193,25 @@ theorem exists_isRelativelyPseudoCoherent_stageDerivedPullback_iso_isProperOver_
     ∃ (K : (D.toSupported hflat).limitDerivedCategory)
       (ψ : ∀ n : ℕ, ((D.toSupported hflat).stageDerivedPullback n).obj K ≅ D.K n)
       (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-          D.X.left.2 D.X.hom.hom
+      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+          D.X.left.property D.X.hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
             D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
         (∀ n : ℕ, (ψ n).hom = ((D.toSupported hflat).stageDerivedPullbackCompIso n).inv.app K ≫
           (transitionDerivedPullback D.system D.B D.containsLimitBase D.containsBaseAt D.X n).map
             (ψ (n + 1)).hom ≫ D.φ n) ∧
-        ∀ i : ℤ, ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1))
+        ∀ i : ℤ, ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
           (hT : IsClosed T),
-          IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.2
-              (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2 D.X.hom.hom
+          IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
+              (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
               (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
                 D.containsLimitBase D.finitePresentation.1) T hT ∧
-            supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+            supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
               ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-                (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-                  D.X.left.2).O)).obj
+                (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+                  D.X.left.property).O)).obj
                 ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-                  D.containsLimitBase D.X.left.1 D.X.left.2) i).obj K)) ⊆ T :=
+                  D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T :=
   (D.toSupported
     hflat).exists_isRelativelyPseudoCoherent_stageDerivedPullback_iso_isProperOver_supportOfSheaf
 

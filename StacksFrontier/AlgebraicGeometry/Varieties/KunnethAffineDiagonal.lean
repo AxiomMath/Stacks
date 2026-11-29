@@ -78,8 +78,8 @@ theorem nonempty_kunnethIso_of_isAffineHom_diagonal
       (cohomologyOverField k (pullback.fst f g ≫ f) (externalTensorSheaf f g F G) n ≅
         ModuleCat.of k
           (⨁ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n},
-            TensorProduct k (cohomologyOverField k f F pq.1.1)
-              (cohomologyOverField k g G pq.1.2))) :=
+            TensorProduct k (cohomologyOverField k f F pq.val.1)
+              (cohomologyOverField k g G pq.val.2))) :=
   ⟨KunnethQcqs.kunnethIso f g F G n⟩
 
 /-- **The Künneth formula, I, for separated schemes.** The diagonal of a separated scheme is a
@@ -94,8 +94,8 @@ theorem nonempty_kunnethIso_of_isSeparated
       (cohomologyOverField k (pullback.fst f g ≫ f) (externalTensorSheaf f g F G) n ≅
         ModuleCat.of k
           (⨁ pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n},
-            TensorProduct k (cohomologyOverField k f F pq.1.1)
-              (cohomologyOverField k g G pq.1.2))) :=
+            TensorProduct k (cohomologyOverField k f F pq.val.1)
+              (cohomologyOverField k g G pq.val.2))) :=
   nonempty_kunnethIso_of_isAffineHom_diagonal k f g F G n
 
 end AlgebraicGeometry

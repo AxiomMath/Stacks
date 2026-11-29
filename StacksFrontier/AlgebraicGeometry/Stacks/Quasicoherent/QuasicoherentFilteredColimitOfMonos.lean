@@ -37,9 +37,6 @@ to the flat-fppf site is a left adjoint, so a colimit of parasitic modules is pa
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.FibredSite
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks

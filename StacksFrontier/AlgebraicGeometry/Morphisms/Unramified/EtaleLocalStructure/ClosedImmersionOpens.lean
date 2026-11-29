@@ -105,7 +105,7 @@ unramified over the target. In particular this applies to the open unramified lo
 public theorem unramified_ι_comp_of_forall_unramifiedAt {X S : Scheme.{u}} (f : X ⟶ S)
     (W : X.Opens) (hW : ∀ x ∈ W, UnramifiedAt f x) : Unramified (W.ι ≫ f) := by
   classical
-  choose A hA hAmem B hB hAB hAlg using fun y : W.toScheme => hW y.1 y.2
+  choose A hA hAmem B hB hAB hAlg using fun y : W.toScheme => hW y.val y.property
   have : IsZariskiLocalAtSource (@Unramified.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
   refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @Unramified.{u})
@@ -113,7 +113,7 @@ public theorem unramified_ι_comp_of_forall_unramifiedAt {X S : Scheme.{u}} (f :
   · exact top_le_iff.mp fun z _ => Opens.mem_iSup.mpr ⟨z, hAmem z⟩
   · have hrange : Set.range ((W.ι ⁻¹ᵁ A y).ι ≫ W.ι) ⊆ Set.range (A y).ι := by
       rintro - ⟨z, rfl⟩
-      exact ⟨⟨W.ι ((W.ι ⁻¹ᵁ A y).ι z), z.2⟩, rfl⟩
+      exact ⟨⟨W.ι ((W.ι ⁻¹ᵁ A y).ι z), z.property⟩, rfl⟩
     rw [← Category.assoc, ← IsOpenImmersion.lift_fac (A y).ι _ hrange, Category.assoc]
     exact IsZariskiLocalAtSource.comp
       (unramified_ι_comp_of_appLE f (hA y) (hB y) (hAB y) (hAlg y)) _

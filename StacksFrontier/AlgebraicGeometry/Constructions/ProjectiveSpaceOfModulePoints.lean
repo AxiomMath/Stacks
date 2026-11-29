@@ -124,10 +124,10 @@ field is `k`. -/
 @[ega "I 3.4.5", ega "II 7.3.2" "more general"]
 def sectionEquivIsRationalPoint :
     { p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 (Spec (.of k)) } ≃ { x : X // IsRationalPoint f x } where
-  toFun p := ⟨p.1.base default, isRationalPoint_base_of_comp_eq_id f p.2 default⟩
-  invFun x := ⟨ptOfIsRationalPoint f x.1 x.2, ptOfIsRationalPoint_comp f x.1 x.2⟩
-  left_inv p := Subtype.ext (ptOfIsRationalPoint_base_of_comp_eq_id f p.2 default)
-  right_inv x := Subtype.ext (ptOfIsRationalPoint_apply f x.1 x.2 default)
+  toFun p := ⟨p.val.base default, isRationalPoint_base_of_comp_eq_id f p.property default⟩
+  invFun x := ⟨ptOfIsRationalPoint f x.val x.property, ptOfIsRationalPoint_comp f x.val x.property⟩
+  left_inv p := Subtype.ext (ptOfIsRationalPoint_base_of_comp_eq_id f p.property default)
+  right_inv x := Subtype.ext (ptOfIsRationalPoint_apply f x.val x.property default)
 
 /-- The rational point attached to a section of a scheme over `Spec k` is the image of the
 closed point of `Spec k`. -/

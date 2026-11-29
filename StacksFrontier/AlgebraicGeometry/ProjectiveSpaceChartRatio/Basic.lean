@@ -130,7 +130,7 @@ def coordFracAt (i j : Fin (n + 1)) : Away (polyGrading k n) (MvPolynomial.X i) 
 
 /-- For `j ≠ i` the fraction `T_j / T_i` is the affine coordinate of the chart. -/
 theorem coordFracAt_eq_chartCoord (i : Fin (n + 1)) (j : {j : Fin (n + 1) // j ≠ i}) :
-    coordFracAt k n i j.1 = chartCoord k n i j := rfl
+    coordFracAt k n i j.val = chartCoord k n i j := rfl
 
 /-- The integral fraction `T_j / T_i`. -/
 theorem coordFrac_eq_coordFracAt (i j : Fin (n + 1)) :
@@ -377,7 +377,7 @@ the same for the integral model `ℙⁿ_ℤ`. -/
 theorem chartPullback_eq (i : Fin (n + 1)) :
     chartPullback s hs f i =
       MvPolynomial.eval₂Hom (chartBaseHom s f i)
-        (fun j : {j : Fin (n + 1) // j ≠ i} => Stacks.ProjectiveFromSections.ratio s i j.1) := by
+        (fun j : {j : Fin (n + 1) // j ≠ i} => Stacks.ProjectiveFromSections.ratio s i j.val) := by
   refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
   · rw [chartPullback, RingHom.comp_apply, RingHom.comp_apply,
       Stacks.AlgebraicGeometry.ProjPolyChart.chartHom_C, MvPolynomial.eval₂Hom_C]
@@ -385,7 +385,7 @@ theorem chartPullback_eq (i : Fin (n + 1)) :
   · rw [chartPullback, RingHom.comp_apply, RingHom.comp_apply,
       Stacks.AlgebraicGeometry.ProjPolyChart.chartHom_X, MvPolynomial.eval₂Hom_X',
       ← coordFracAt_eq_chartCoord k n i j]
-    exact appLE_coordFracAt_chart s hs f i j.1
+    exact appLE_coordFracAt_chart s hs f i j.val
 
 /-- **The morphism `φ_{ℒ,ψ} : X ⟶ 𝐏(V)` of [Stacks, Tag 0FCY], read in the polynomial model.**
 A basis of `V` identifies `𝐏(V)` with `ℙⁿ_k`, and `φ_{ℒ,ψ}` read through that identification is

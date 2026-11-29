@@ -197,7 +197,7 @@ theorem ord_spec_polynomial_eq_ordAt {p : Polynomial k} (hp : Irreducible p)
       Stacks.Chow.ordAt p (affineLineFunctionFieldEquiv k g) := by
   by_cases hg : g = 0
   · subst hg; simp
-  have hxp : x.asIdeal.IsPrime := x.2
+  have hxp : x.asIdeal.IsPrime := x.isPrime
   have hxT : x ∈ (⊤ : (Spec (.of (Polynomial k))).Opens) := trivial
   have hcoh : Order.coheight x = 1 := by
     rw [← AlgebraicGeometry.idealHeight_eq_coheight, hxId]
@@ -299,7 +299,7 @@ theorem residueDegree_projectiveLineAffineStructureMorphism_eq_natDegree
   have hzb : z.asIdeal = ⊥ := by
     rcases Ideal.eq_bot_or_top z.asIdeal with h | h
     · exact h
-    · exact absurd h z.2.ne_top
+    · exact absurd h z.isPrime.ne_top
   have hbase : (Spec.map φ).base z = x := by
     refine PrimeSpectrum.ext ?_
     change z.asIdeal.comap (Ideal.Quotient.mk (Ideal.span {p})) = x.asIdeal

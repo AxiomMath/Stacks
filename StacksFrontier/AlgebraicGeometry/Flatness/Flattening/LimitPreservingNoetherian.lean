@@ -122,9 +122,9 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
     (X : LocallyNoetherianOver B S hS)
     (hX : LimitPreserving.{u, u, u, u, u + 1, u}
       (LocallyNoetherianOver.toScheme B S hS) (yoneda.obj X)) :
-    LocallyOfFinitePresentation (B.inclusion.map X.1.hom) := by
+    LocallyOfFinitePresentation (B.inclusion.map X.obj.hom) := by
   let Y := (LocallyNoetherianOver.toScheme B S hS).obj X
-  let f : Y ⟶ S := B.inclusion.map X.1.hom
+  let f : Y ⟶ S := B.inclusion.map X.obj.hom
   change LocallyOfFinitePresentation f
   have hlfp : LocallyOfFinitePresentation f := by
     rw [locallyOfFinitePresentation_iff]
@@ -207,7 +207,7 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
       calc
         (Spec A).size = (V : Scheme).size := Scheme.size_congr hV.isoSpec.symm
         _ ≤ Y.size := Scheme.size_coe_opens_le Y V
-        _ < B.cutoff := X.1.left.property
+        _ < B.cutoff := X.obj.left.property
     let ZB : Λᵒᵖ ⥤ B.Schemes :=
       { obj i := B.obj (hsmall i.unop)
         map {i j} m := ⟨Z.map m⟩
@@ -299,7 +299,7 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
       have hIf : aI ≫ f =
           Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
             (algebraMap ↑R (G i.unop)))) ≫ hU.fromSpec :=
-        congrArg (fun q => B.inclusion.map q) (Over.w m.1)
+        congrArg (fun q => B.inclusion.map q) (Over.w m.hom)
       calc
         aK ≫ f = (Z.map fki ≫ Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
             (algebraMap ↑R (G i.unop))))) ≫ hU.fromSpec := by

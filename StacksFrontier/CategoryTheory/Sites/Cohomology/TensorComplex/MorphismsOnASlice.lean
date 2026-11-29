@@ -117,7 +117,7 @@ variable {I J : Type*} {C D : Type*} [Category C] [Category D]
 decomposition of `Z.mapObj p j` to a coproduct decomposition of its image. -/
 def isColimitMapCofanMapObj :
     IsColimit (Cofan.mk (G.obj (Z.mapObj p j))
-      (fun i : p ⁻¹' {j} => G.map (Z.ιMapObj p i.1 j i.2))) :=
+      (fun i : p ⁻¹' {j} => G.map (Z.ιMapObj p i.val j i.property))) :=
   Limits.isColimitCofanMkObjOfIsColimit G _ _ (Z.isColimitCofanMapObj p j)
 
 variable {A : D}

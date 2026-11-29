@@ -181,7 +181,7 @@ include hℱ in
 /-- On an affine open the transition maps of the quotient tower are surjective on sections. -/
 lemma surjective_quotientTowerModules_map_succ_app (U : X.affineOpens) (n : ℕ) :
     Function.Surjective
-      ((((quotientTowerModules X ρ f ℱ).map (homOfLE (Nat.le_succ n)).op).app U.1).hom) :=
+      ((((quotientTowerModules X ρ f ℱ).map (homOfLE (Nat.le_succ n)).op).app U.val).hom) :=
   @Stacks.Algebraization.surjective_app_of_epi_of_isAffineOpen X _ _
     (isQuasicoherent_quotientTower_obj X ρ f ℱ hℱ (op (Nat.succ n)))
     (isQuasicoherent_quotientTower_obj X ρ f ℱ hℱ (op n))

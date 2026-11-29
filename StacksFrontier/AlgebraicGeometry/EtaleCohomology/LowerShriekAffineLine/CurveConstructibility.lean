@@ -286,7 +286,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_restrictOpen_ofI
       have :=
         isIrreducible_iff_irreducibleSpace.1 (isIrreducible_preimage_singleton_of_smooth qbar s)
       obtain ⟨y, hy⟩ := hjU s
-      exact IsOpen.dense (jU.opensRange.isOpen.preimage continuous_subtype_val)
+      exact IsOpen.dense (jU.opensRange.isOpen.preimage continuous_subtypeVal)
         ⟨⟨jU y, hy⟩, ⟨y, rfl⟩⟩
     have : LocallyQuasiFinite (iZ ≫ qbar) :=
       locallyQuasiFinite_comp_of_dense_fiber qbar hqd jU.opensRange hdense iZ (by
@@ -361,9 +361,9 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_of_curveDiagram
   · -- the open part: through the thickening `ν⁻¹(W) ⟶ W` and the compactification `Ȳ`
     let τ := ν ∣_ W
     have hτs : Function.Surjective τ.base := fun w ↦ by
-      obtain ⟨y, hy⟩ := ν.surjective w.1
-      exact ⟨⟨y, show ν y ∈ W from hy ▸ w.2⟩, Subtype.ext
-        ((morphismRestrict_base_coe ν W ⟨y, show ν y ∈ W from hy ▸ w.2⟩).trans hy)⟩
+      obtain ⟨y, hy⟩ := ν.surjective w.val
+      exact ⟨⟨y, show ν y ∈ W from hy ▸ w.property⟩, Subtype.ext
+        ((morphismRestrict_base_coe ν W ⟨y, show ν y ∈ W from hy ▸ w.property⟩).trans hy)⟩
     let JW := JV.restrictOpen W.ι
     let jU := (ν ⁻¹ᵁ W).ι ≫ jY
     have hg : τ ≫ W.ι ≫ pV = jU ≫ qbar ≫ t := by

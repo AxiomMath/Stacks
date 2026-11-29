@@ -602,7 +602,7 @@ theorem exists_stage_of_gen {k Λ : Type u} [Field k] [CommRing Λ] [Algebra k �
   -- the residue field of the stage is exactly the coefficient field
   set ρ : A →+* F := RingHom.codRestrict ((residue Λ).comp A.val.toRingHom) F
     (fun y => residue_mem_of_mem_coefficientStage C.σ C.residue_σ C.gen hxm F
-      ((hAmem _).1 y.2)) with hρdef
+      ((hAmem _).1 y.property)) with hρdef
   have hρcoe : ∀ y : A, ((ρ y : F) : ResidueField Λ) = residue Λ (y : Λ) := fun _ => rfl
   have hρsurj : Function.Surjective ρ := by
     intro c

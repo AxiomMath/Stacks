@@ -196,7 +196,7 @@ def kernelShortComplex (t : DeformationSituation B S hS a) :
         (ModuleCat.restrictScalars t.hom.ringMap).obj (ModuleCat.of a.carrier a.carrier)) <| by
     ext z
     change t.hom.ringMap (t.kernelVal z) = 0
-    exact RingHom.mem_ker.mp z.2
+    exact RingHom.mem_ker.mp z.property
 
 /-- The first term of `kernelShortComplex` is the kernel, with scalars restricted along
 `A' → A`. -/
@@ -224,7 +224,7 @@ theorem kernelShortComplex_shortExact (t : DeformationSituation B S hS a) :
     (fun y => by
       change t.hom.ringMap y = 0 ↔ y ∈ Set.range t.kernelVal
       exact ⟨fun hy => ⟨⟨y, RingHom.mem_ker.mpr hy⟩, rfl⟩,
-        fun ⟨z, hz⟩ => hz ▸ RingHom.mem_ker.mp z.2⟩)
+        fun ⟨z, hz⟩ => hz ▸ RingHom.mem_ker.mp z.property⟩)
     (fun _ _ h => Subtype.val_injective h) t.surjective
 
 end Thickening
@@ -456,9 +456,9 @@ theorem pushforwardTensorSheafIsoGen_hom_naturality [IsClosedImmersion i]
       (pushforwardTensorSheafIsoGen φ π' π i hsq F' F e M).hom ≫
         (Scheme.Modules.pushforward i).map ((tensorSheafFunctor π F).map f) := by
   exact tensorChain_naturality
-    (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+    (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩))
-    (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+    (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩))
     (Scheme.Modules.pushforward i)
     ((Scheme.Modules.pullback π').map
@@ -783,7 +783,7 @@ theorem tensorSheafFunctorObjSelf_inv_eq {R : CommRingCat.{u}} {Y : Scheme.{u}}
           ((modulePullbackObjUnitIso ρ.toLRSHom.toShHom).inv ×ₘ 𝟙 G) ≫
         eqToHom (tensorSheafFunctor_obj_eq ρ G (ModuleCat.of R R)).symm :=
   iso_inv_eq_of_eqToHom_comp
-    (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+    (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨(Y.toRingedSpace).presheaf, (Y.toRingedSpace).IsSheaf⟩))
     (tensorSheafFunctorObjSelf ρ G)
     (modulePullbackObjUnitIso ρ.toLRSHom.toShHom) (tensorSheafUnitLeftIso Y.toRingedSpace G)
@@ -804,9 +804,9 @@ theorem thirdMap_eq [IsClosedImmersion i] :
       (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F' ≫
         (Scheme.Modules.pushforward i).map e.hom :=
   (comp_eq_of_thirdMap_factors
-      (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+      (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(X'.toRingedSpace).presheaf, (X'.toRingedSpace).IsSheaf⟩))
-      (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
+      (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(X.toRingedSpace).presheaf, (X.toRingedSpace).IsSheaf⟩))
       (Scheme.Modules.pushforward i) _ _ _ _ _ _ _ _ _ e.hom _ _ _ _ _ _ _
       ((eqToHom_trans _ _).trans (eqToHom_refl _ _))

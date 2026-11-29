@@ -123,9 +123,9 @@ end Algebra
 
 /-- A quasi-compact open is covered by finitely many of the affine opens it contains. -/
 theorem exists_finite_affineOpensIn {X : Scheme.{u}} (U : X.Opens) (hU : IsCompact (U : Set X)) :
-    ∃ s : Finset (affineOpensIn U), U ≤ ⨆ a : s, ((a : affineOpensIn U).1 : X.Opens) := by
-  obtain ⟨s, hs⟩ := hU.elim_finite_subcover (fun a : affineOpensIn U => ((a.1 : X.Opens) : Set X))
-    (fun a => (a.1 : X.Opens).isOpen) (fun x hx => by
+    ∃ s : Finset (affineOpensIn U), U ≤ ⨆ a : s, ((a : affineOpensIn U).val : X.Opens) := by
+  obtain ⟨s, hs⟩ := hU.elim_finite_subcover (fun a : affineOpensIn U => ((a.val : X.Opens) : Set X))
+    (fun a => (a.val : X.Opens).isOpen) (fun x hx => by
       obtain ⟨a, ha⟩ := Opens.mem_iSup.mp (le_iSup_affineOpensIn U hx)
       exact Set.mem_iUnion.mpr ⟨a, ha⟩)
   refine ⟨s, fun x hx => ?_⟩
@@ -165,8 +165,8 @@ theorem injective_sectionsBaseChangeMap_of_flat (H : IsPullback p k iX q) [IsAff
   have : Module.Flat Γ(S, ⊤) Γ(T, ⊤) := hq
   obtain ⟨s, hs⟩ := exists_finite_affineOpensIn U hU
   set ι := (s : Type u)
-  set V : ι → X.Opens := fun a => ((a : affineOpensIn U).1 : X.Opens)
-  have hVle : ∀ a : ι, V a ≤ U := fun a => (a : affineOpensIn U).2
+  set V : ι → X.Opens := fun a => ((a : affineOpensIn U).val : X.Opens)
+  have hVle : ∀ a : ι, V a ≤ U := fun a => (a : affineOpensIn U).property
   set r : Γ(F, U) →ₗ[Γ(S, ⊤)] (∀ a : ι, Γ(F, V a)) :=
     LinearMap.pi (fun a => baseResHom iX F (hVle a)) with hrdef
   have hr : Function.Injective r := fun s t hst =>
@@ -178,7 +178,7 @@ theorem injective_sectionsBaseChangeMap_of_flat (H : IsPullback p k iX q) [IsAff
   rw [map_zero]
   refine lTensor_pi_eq_zero_of_forall (fun a : ι => ↑Γ(F, V a)) _ _ fun a => ?_
   refine (bijective_sectionsBaseChangeMap_of_isAffineOpen H F
-    ((a : affineOpensIn U).1.2)).1 ?_
+    ((a : affineOpensIn U).val.property)).1 ?_
   rw [map_zero, sectionsBaseChangeMap_comm_res H F (hVle a) z, hz, map_zero]
 
 /-- **Local preimages of a section form a cocycle**, for a flat `Γ(S, ⊤) ⟶ Γ(T, ⊤)` and a scheme
@@ -241,13 +241,13 @@ theorem bijective_sectionsBaseChangeMap_of_flat (H : IsPullback p k iX q) [IsAff
   refine ⟨injective_sectionsBaseChangeMap_of_flat H F hq U (hX U), fun t => ?_⟩
   obtain ⟨s, hs⟩ := exists_finite_affineOpensIn U (hX U)
   set ι := (s : Type u)
-  set V : ι → X.Opens := fun a => ((a : affineOpensIn U).1 : X.Opens)
-  have hVle : ∀ a : ι, V a ≤ U := fun a => (a : affineOpensIn U).2
+  set V : ι → X.Opens := fun a => ((a : affineOpensIn U).val : X.Opens)
+  have hVle : ∀ a : ι, V a ≤ U := fun a => (a : affineOpensIn U).property
   have hcover : p ⁻¹ᵁ U ≤ ⨆ a : ι, p ⁻¹ᵁ V a := by
     rw [← Scheme.Hom.preimage_iSup]
     exact Scheme.Hom.preimage_mono p hs
   choose z hz using fun a : ι =>
-    (bijective_sectionsBaseChangeMap_of_isAffineOpen H F ((a : affineOpensIn U).1.2)).2
+    (bijective_sectionsBaseChangeMap_of_isAffineOpen H F ((a : affineOpensIn U).val.property)).2
       (pullbackBaseResHom k p F (hVle a) t)
   obtain ⟨w₀, rfl⟩ := (bijective_piRightHom_of_finite (A := Γ(S, ⊤)) (B := Γ(T, ⊤))
     (fun a : ι => ↑Γ(F, V a))).2 z

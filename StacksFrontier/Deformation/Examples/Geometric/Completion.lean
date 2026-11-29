@@ -336,9 +336,8 @@ private theorem isNilpotent_ker_map
     IsNilpotent (RingHom.ker X.hom.map.hom) := by
   rw [(specialFiberMap_surjective P X).2]
   have hbaseNil : IsNilpotent (RingHom.ker X.hom.base.hom.toRingHom) := by
-    rw [ker_base_eq_maximalIdeal P X, ← IsLocalRing.ringJacobson_eq_maximalIdeal,
-      ← Ideal.jacobson_bot]
-    exact IsArtinianRing.isNilpotent_jacobson_bot
+    rw [ker_base_eq_maximalIdeal P X, ← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson _
   obtain ⟨n, hn⟩ := hbaseNil
   exact ⟨n, by rw [← Ideal.map_pow, hn]; simp⟩
 
@@ -1068,7 +1067,7 @@ completions; this is one such datum, chosen from the base-compatible ones so tha
 @[stacks 0DYV]
 public noncomputable def adicCompletionFunctor [IsNoetherianRing P] :
     AdicCompletionFunctorData (Λ := Λ) (k := k) P J :=
-  (baseCompatibleAdicCompletionFunctor P J).1
+  (baseCompatibleAdicCompletionFunctor P J).val
 
 /-- **The completion functor is base-compatible.** Its fibre identification carries the
 structural map of the Artinian base of the completed deformation to that of the deformation
@@ -1076,6 +1075,6 @@ itself; `Deformation.Examples.adicCompletionFunctor` is chosen from the subtype 
 clause, so this is its second component. -/
 public theorem isBaseCompatible_adicCompletionFunctor [IsNoetherianRing P] :
     (adicCompletionFunctor (Λ := Λ) (k := k) P J).IsBaseCompatible :=
-  (baseCompatibleAdicCompletionFunctor P J).2
+  (baseCompatibleAdicCompletionFunctor P J).property
 
 end Deformation.Examples

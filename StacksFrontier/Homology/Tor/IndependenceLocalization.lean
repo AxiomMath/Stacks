@@ -186,10 +186,10 @@ public def localizedModuleTorEquiv
       refine ⟨(u : A) ⊗ₜ[R] (v : B), ?_, a ⊗ₜ[R] b, ?_⟩
       · have hu : (u : A) ⊗ₜ[R] (1 : B) ∈ s.asIdeal.primeCompl := by
           intro h
-          exact u.2 ((SetLike.ext_iff.mp hp _).mpr h)
+          exact u.property ((SetLike.ext_iff.mp hp _).mpr h)
         have hv : (1 : A) ⊗ₜ[R] (v : B) ∈ s.asIdeal.primeCompl := by
           intro h
-          exact v.2 ((SetLike.ext_iff.mp hq _).mpr h)
+          exact v.property ((SetLike.ext_iff.mp hq _).mpr h)
         simpa [Algebra.TensorProduct.tmul_mul_tmul] using s.asIdeal.primeCompl.mul_mem hu hv
       · change f _ * _ = f _
         simp only [f, TorChangeOfRings.tensorProductMap, AlgHom.toRingHom_eq_coe,

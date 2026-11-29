@@ -416,8 +416,7 @@ public theorem zeroLocus_fiber_eq_sUnion_irreducibleComponents (g : B) (p : Prim
       restriction.rangeRestrict_surjective
   have : IsNoetherianRing A₀ := Algebra.FiniteType.isNoetherianRing ℤ _
   have : IsNoetherianRing restriction.range := Algebra.FiniteType.isNoetherianRing A₀ _
-  have : FaithfulSMul A₀ restriction.range :=
-    (faithfulSMul_iff_algebraMap_injective _ _).mpr fun x y hxy =>
+  have := (faithfulSMul_iff_algebraMap_injective A₀ restriction.range).mpr fun x y hxy =>
       Subtype.ext (FaithfulSMul.algebraMap_injective A B
         (show algebraMap A B (x : A) = algebraMap A B (y : A) from congrArg Subtype.val hxy))
   have : FaithfulSMul A₀ A :=

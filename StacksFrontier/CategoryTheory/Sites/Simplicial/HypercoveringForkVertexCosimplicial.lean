@@ -8,6 +8,7 @@ public import StacksFrontier.CategoryTheory.Sites.Simplicial.AbelianCechDiagramR
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.AugmentationCechTransitionInverseImage
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.CartesianSections
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.HypercoveringLocalizationTransition
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The fork vertices of a simplicial semi-representable object, cosimplicially

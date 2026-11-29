@@ -33,6 +33,8 @@ identification `𝒪_X(ε Z) = 𝒪_{X₀}(Z)`.
   `c(ρ t) = 0` restricts to `0` on a covering, and so does `ρ t`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sheaves.ToposPushforward

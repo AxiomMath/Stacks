@@ -140,14 +140,14 @@ private theorem isZero_restrictComplex_X (A : CochainComplex (KFlatDerivedPullba
     (hA : A.IsStrictlyLE a) (W : Opens X.carrier) (j : ℤ) (hj : a < j) :
     IsZero ((restrictComplex A W).X j) := by
   have := hA
-  exact (restrictModules X W).isZero_obj (A.isZero_of_isStrictlyLE a j hj)
+  exact (restrictModules X W).map_isZero (A.isZero_of_isStrictlyLE a j hj)
 
 /-- Restriction between opens preserves a bound on the degrees of the nonzero terms. -/
 private theorem isZero_restrictModulesOfLE_X {U W : Opens X.carrier} (h : W ≤ U)
     (P : CochainComplex (OXMod.{u, u} (X.restrict U.isOpenEmbedding)) ℤ) (c : ℤ)
     (hP : ∀ j : ℤ, c < j → IsZero (P.X j)) (j : ℤ) (hj : c < j) :
     IsZero ((((restrictModulesOfLE X h).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).X j) :=
-  (restrictModulesOfLE X h).isZero_obj (hP j hj)
+  (restrictModulesOfLE X h).map_isZero (hP j hj)
 
 /-- **A strictly perfect approximation over `U` restricts to one over any smaller open `W`.**
 Restriction to an open subspace is exact, so it preserves both cohomological conditions, and

@@ -368,9 +368,9 @@ public theorem socleRing_depth (k : Type u) [Field k] :
   have hsat :
       IsLocalRing.maximalIdeal A • (⊤ : Submodule A A) ≠ ⊤ := by
     intro h
-    exact top_ne_bot (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+    exact top_ne_bot (Submodule.eq_bot_of_le_smul_of_le_jacobson
       (IsLocalRing.maximalIdeal A) ⊤ Module.Finite.fg_top (by rw [h])
-      (by rw [IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) bot_ne_top]))
+      (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge)
   have hno : ∀ rs : List A,
       (∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal A) →
       RingTheory.Sequence.IsRegular A rs → rs = [] := by

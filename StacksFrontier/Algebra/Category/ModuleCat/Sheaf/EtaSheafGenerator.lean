@@ -52,9 +52,6 @@ cannot take is written out as a chain of ground equations closed by `Eq.trans` a
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 open Stacks.SheafOfModules.Invertible (tensorPowerEquivalence

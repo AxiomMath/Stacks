@@ -315,7 +315,7 @@ theorem isRegularMeromorphicSection_restrictMeromorphicSection
     IsRegularMeromorphicSection U.sheaf (L.restrict j) (restrictMeromorphicSection j L s) := by
   have : L.IsQuasicoherent := isQuasicoherent_of_isInvertible _
   have : (L.restrict j).IsQuasicoherent := isQuasicoherent_of_isInvertible _
-  have : SheafOfModules.IsInvertible U.presheaf U.ringCatSheaf.2 (L.restrict j) :=
+  have : SheafOfModules.IsInvertible U.presheaf U.ringCatSheaf.property (L.restrict j) :=
     isInvertible_restrict_openImmersion j L
   exact isRegularMeromorphicSection_of_span_eq_top_genericPoint U (L.restrict j)
     (span_singleton_genericStalkRestrictAddEquiv_symm_eq_top j L _

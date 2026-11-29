@@ -286,11 +286,14 @@ private theorem exists_chartPoint_encard_irreducibleComponentsThrough_eq
     exists_smallEtale_refinement_of_etaleNeighborhood B S hS F
       ⟨CostructuredArrow.mk a, (isEtale_iff_presheaf_of_yoneda B S hS a).mp ha⟩ p N
   have : _root_.AlgebraicGeometry.IsOpenImmersion j := hj
-  have hcomp := Set.encard_congr (componentsThroughEquivOfIsOpenEmbedding j.isOpenEmbedding
-    (schemePoint B S hS V.1.left q))
+  have hcomp := Set.encard_congr
+    (s := {C ∈ irreducibleComponents ((BigFppfOver.toScheme B S hS).obj V.obj.left) |
+      schemePoint B S hS V.obj.left q ∈ C})
+    (t := {D ∈ irreducibleComponents N.scheme | j (schemePoint B S hS V.obj.left q) ∈ D})
+    (componentsThroughEquivOfIsOpenEmbedding j.isOpenEmbedding (schemePoint B S hS V.obj.left q))
   rw [hjq] at hcomp
-  exact ⟨V.1.left, V.1.hom, schemePoint B S hS V.1.left q,
-    (isEtale_iff_presheaf_of_yoneda B S hS V.1.hom).mpr V.2, ⟨q, rfl, hclass.trans hp⟩,
+  exact ⟨V.obj.left, V.obj.hom, schemePoint B S hS V.obj.left q,
+    (isEtale_iff_presheaf_of_yoneda B S hS V.obj.hom).mpr V.property, ⟨q, rfl, hclass.trans hp⟩,
     hcomp.symm⟩
 
 /-! ### Conditions (2) and (3) -/
@@ -356,7 +359,7 @@ private theorem exists_chartPoint_encard_eq_of_numberOfBranches_eq (x : points B
   let I := {N : _root_.AlgebraicGeometry.EtaleNeighborhood X (schemePoint B S hS U p) //
     N.IsElementary}
   let c : I → ℕ∞ := fun N ↦
-    Set.encard {Z ∈ irreducibleComponents N.1.scheme | N.1.point ∈ Z}
+    Set.encard {Z ∈ irreducibleComponents N.val.scheme | N.val.point ∈ Z}
   have : Nonempty I :=
     ⟨⟨_root_.AlgebraicGeometry.EtaleNeighborhood.self X (schemePoint B S hS U p),
       _root_.AlgebraicGeometry.EtaleNeighborhood.isElementary_self X
@@ -369,7 +372,7 @@ private theorem exists_chartPoint_encard_eq_of_numberOfBranches_eq (x : points B
       (f := fun N _ ↦ Set.encard {Z ∈ irreducibleComponents N.scheme | N.point ∈ Z})).symm
   obtain ⟨N, hN⟩ := ENat.exists_eq_iSup_of_lt_top (hsup.trans_lt (ENat.natCast_lt_top n))
   obtain ⟨V, b, v, hb, hv, heq⟩ :=
-    exists_chartPoint_encard_irreducibleComponentsThrough_eq B S hS x U a ha p hp N.1
+    exists_chartPoint_encard_irreducibleComponentsThrough_eq B S hS x U a ha p hp N.val
   exact ⟨V, b, v, hb, hv, heq.symm.trans (hN.trans hsup)⟩
 
 /-- **Stacks 0DQ3, conditions (2) and (3).** A point of a presheaf on the big fppf site has

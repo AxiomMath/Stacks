@@ -92,7 +92,7 @@ private theorem length_lt_of_surjective_of_le {L W : Ideal R} (hLW : L ≤ W) (h
     Module.length R P < Module.length R (R ⧸ L) := by
   set q : ↥W →ₗ[R] ↥(Submodule.map (Submodule.mkQ (L : Submodule R R)) (W : Submodule R R)) :=
     { toFun := fun a => ⟨Submodule.mkQ (L : Submodule R R) (a : R),
-        Submodule.mem_map_of_mem a.2⟩
+        Submodule.mem_map_of_mem a.property⟩
       map_add' := fun a b => Subtype.ext (map_add (Submodule.mkQ (L : Submodule R R)) _ _)
       map_smul' := fun c a =>
         Subtype.ext (map_smul (Submodule.mkQ (L : Submodule R R)) c (a : R)) }
@@ -305,7 +305,7 @@ of the ideal `W` of `R` becomes, after division by `w` in `K`, an element of the
 then that division is an `R`-linear map from `W` to `S`. -/
 private def divPow (W : Ideal R) (S : Subalgebra R K) (w : K)
     (h : ∀ a ∈ W, w⁻¹ * algebraMap R K a ∈ S) : ↥W →ₗ[R] ↥S where
-  toFun a := ⟨w⁻¹ * algebraMap R K (a : R), h (a : R) a.2⟩
+  toFun a := ⟨w⁻¹ * algebraMap R K (a : R), h (a : R) a.property⟩
   map_add' a b := Subtype.ext (by simp [mul_add])
   map_smul' c a := Subtype.ext (by simp [Algebra.smul_def, mul_left_comm])
 

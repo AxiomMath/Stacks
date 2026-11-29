@@ -213,24 +213,24 @@ theorem pullbackUnitSections_naturality (p : Y ⟶ X) (F : X.Modules) {U V : X.O
 
 /-- Two sections of a sheaf agreeing on the intersection glue over the union. -/
 theorem sheaf_glue_pair {Z : TopCat.{u}} (sh : TopCat.Sheaf Ab.{u} Z) (U₁ U₂ : Opens Z)
-    (x₁ : sh.1.obj (op U₁)) (x₂ : sh.1.obj (op U₂))
-    (hx : sh.1.map (homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁)).op x₁ =
-      sh.1.map (homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂)).op x₂) :
-    ∃ y : sh.1.obj (op (U₁ ⊔ U₂)),
-      sh.1.map (homOfLE (le_sup_left : U₁ ≤ U₁ ⊔ U₂)).op y = x₁ ∧
-      sh.1.map (homOfLE (le_sup_right : U₂ ≤ U₁ ⊔ U₂)).op y = x₂ := by
+    (x₁ : sh.obj.obj (op U₁)) (x₂ : sh.obj.obj (op U₂))
+    (hx : sh.obj.map (homOfLE (inf_le_left : U₁ ⊓ U₂ ≤ U₁)).op x₁ =
+      sh.obj.map (homOfLE (inf_le_right : U₁ ⊓ U₂ ≤ U₂)).op x₂) :
+    ∃ y : sh.obj.obj (op (U₁ ⊔ U₂)),
+      sh.obj.map (homOfLE (le_sup_left : U₁ ≤ U₁ ⊔ U₂)).op y = x₁ ∧
+      sh.obj.map (homOfLE (le_sup_right : U₂ ≤ U₁ ⊔ U₂)).op y = x₂ := by
   classical
   have hcover : U₁ ⊔ U₂ ≤ ⨆ b : Bool, cond b U₂ U₁ := by
     rw [iSup_bool_eq]
     exact le_of_eq (sup_comm U₁ U₂)
   have hle : ∀ b : Bool, cond b U₂ U₁ ≤ U₁ ⊔ U₂ := fun b => by cases b <;> simp
   have key : ∀ (V W : Opens Z) (_ : V ⊓ W ≤ U₁ ⊓ U₂) (h₁ : V ⊓ W ≤ U₁) (h₂ : V ⊓ W ≤ U₂),
-      sh.1.map (homOfLE h₁).op x₁ = sh.1.map (homOfLE h₂).op x₂ := by
+      sh.obj.map (homOfLE h₁).op x₁ = sh.obj.map (homOfLE h₂).op x₂ := by
     intro V W hV h₁ h₂
-    have e := congrArg (sh.1.map (homOfLE hV).op) hx
-    rwa [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← sh.1.map_comp,
-      ← sh.1.map_comp] at e
-  have hcpt : TopCat.Presheaf.IsCompatible sh.1 (fun b : Bool => cond b U₂ U₁)
+    have e := congrArg (sh.obj.map (homOfLE hV).op) hx
+    rwa [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← sh.obj.map_comp,
+      ← sh.obj.map_comp] at e
+  have hcpt : TopCat.Presheaf.IsCompatible sh.obj (fun b : Bool => cond b U₂ U₁)
       (fun b => match b with | true => x₂ | false => x₁) := by
     intro b₁ b₂
     cases b₁ <;> cases b₂
@@ -289,10 +289,10 @@ private theorem exists_finite_affine_cover {U : X.Opens} (hU : IsCompact (X := X
     ∃ (ι : Type u) (_ : Finite ι) (V : ι → X.Opens),
       (∀ i, IsAffineOpen (V i)) ∧ (∀ i, V i ≤ U) ∧ U ≤ ⨆ i, V i := by
   obtain ⟨I, hI, e⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
-  refine ⟨I, hI.to_subtype, fun i => i.1, fun i => i.1.2, fun i => ?_,
+  refine ⟨I, hI.to_subtype, fun i => i.val, fun i => i.val.property, fun i => ?_,
     le_of_eq (by rw [e, iSup_subtype'])⟩
   rw [e]
-  exact le_iSup_of_le i.1 (le_iSup_of_le i.2 le_rfl)
+  exact le_iSup_of_le i.val (le_iSup_of_le i.property le_rfl)
 
 /-- **Stacks Project, Tag 02KH, part (2), in degree zero.** Let
 
@@ -442,20 +442,22 @@ theorem exists_linearEquiv_sections_baseChange
         intro U cov hcov hU x hx
         refine TopCat.Sheaf.eq_of_locally_eq' (⟨F.presheaf, F.isSheaf⟩ : TopCat.Sheaf Ab.{u} _)
           (fun V : {V : X.Opens // V ∈ cov} => (V : X.Opens)) U
-          (fun V => homOfLE (hcov V.1 V.2)) (by rw [← sSup_eq_iSup']; exact hU) x 0 (fun V => ?_)
+          (fun V => homOfLE (hcov V.val V.property)) (by rw [← sSup_eq_iSup']; exact hU) x 0
+          (fun V => ?_)
         rw [map_zero]
-        exact hx V.1 V.2
+        exact hx V.val V.property
       sepN := by
         intro U cov hcov hU y hy
         refine TopCat.Sheaf.eq_of_locally_eq'
           (⟨((Scheme.Modules.pullback p).obj F).presheaf,
             ((Scheme.Modules.pullback p).obj F).isSheaf⟩ : TopCat.Sheaf Ab.{u} _)
           (fun V : {V : X.Opens // V ∈ cov} => p ⁻¹ᵁ (V : X.Opens)) (p ⁻¹ᵁ U)
-          (fun V => homOfLE (Scheme.Hom.preimage_mono p (hcov V.1 V.2))) ?_ y 0 (fun V => ?_)
+          (fun V => homOfLE (Scheme.Hom.preimage_mono p (hcov V.val V.property))) ?_ y 0
+            (fun V => ?_)
         · rw [← Scheme.Hom.preimage_iSup]
           exact Scheme.Hom.preimage_mono p (by rw [← sSup_eq_iSup']; exact hU)
         · rw [map_zero]
-          exact hy V.1 V.2
+          exact hy V.val V.property
       glueM := by
         intro U₁ U₂ x₁ x₂ hx
         exact sheaf_glue_pair (⟨F.presheaf, F.isSheaf⟩ : TopCat.Sheaf Ab.{u} _) U₁ U₂ x₁ x₂ hx }

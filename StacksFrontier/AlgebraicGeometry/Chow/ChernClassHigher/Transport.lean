@@ -76,7 +76,7 @@ theorem properPushforward_id (k : ℤ) (α : CycleGroup C sA k) :
   apply Subtype.ext
   apply Function.locallyFinsuppWithin.ext
   intro z
-  rw [show (properPushforward C sA sA (𝟙 A) (Category.id_comp sA) k α).1 z = _ from
+  rw [show (properPushforward C sA sA (𝟙 A) (Category.id_comp sA) k α).val z = _ from
     properPushforward_apply C sA sA (𝟙 A) (Category.id_comp sA) k α z]
   simp
 

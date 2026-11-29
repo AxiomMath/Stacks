@@ -116,12 +116,12 @@ theorem isIso_unit_app_of_isQuasicoherent [IsAffineHom f]
     have := hG
     QcohOverAlgebra.isQuasicoherent_restrictScalars_pushforwardModules f G
   refine QcohRestrictEquiv.isIso_unit_of_isIso_unit_affineOpens f G fun U ↦ ?_
-  have hV : IsAffine (U : S.Opens).toScheme := U.2
-  have hU : IsAffine (f ⁻¹ᵁ (U : S.Opens)).toScheme := U.2.preimage f
+  have hV : IsAffine (U : S.Opens).toScheme := U.property
+  have hU : IsAffine (f ⁻¹ᵁ (U : S.Opens)).toScheme := U.property.preimage f
   have haff : IsAffineHom (resPreimage f (U : S.Opens)) :=
     @isAffineHom_of_isAffine _ _ (resPreimage f (U : S.Opens)) hU hV
   exact @PushforwardColimits.isIso_unit_app_of_presentation _ _ _ haff _
-    (presentationPushforwardRestrictCompareRing f G hqcG U.2)
+    (presentationPushforwardRestrictCompareRing f G hqcG U.property)
 
 end Stacks.AlgebraicGeometry.AffineQcohUnit
 

@@ -218,8 +218,8 @@ end Level
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
-  {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ} {ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]}
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+  {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ} {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]}
   (hρ : Continuous ρ) (A : Matrix (Fin r) (Fin r) ℤ_[ℓ]) (hA : ∀ g, A * (ρ g).val = (ρ g).val * A)
 
 /-- **On the level sheaves, the lisse sheaf of the endomorphism of the level module given by an

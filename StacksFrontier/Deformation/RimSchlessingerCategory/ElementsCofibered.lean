@@ -82,7 +82,7 @@ source to the value of its target. -/
 theorem elementsFiberValue_map {𝒞 : Type u} [Category.{v} 𝒞]
     (G : 𝒞 ⥤ Type u₁) {A B : 𝒞} (f : A ⟶ B)
     (x : Functor.Fiber (Functor.Elements.π G) A)
-    (y : Functor.Fiber (Functor.Elements.π G) B) (m : x.1 ⟶ y.1)
+    (y : Functor.Fiber (Functor.Elements.π G) B) (m : x.val ⟶ y.val)
     (hm : (Functor.Elements.π G).IsHomLift f m) :
     G.map f (elementsFiberValue G A x) = elementsFiberValue G B y := by
   rcases x with ⟨@⟨X, x⟩, hx⟩

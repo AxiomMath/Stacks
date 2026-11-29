@@ -89,18 +89,18 @@ to `Y`. -/
 private theorem finiteOpenSubspaceMap_comp_baseMap {X' X Y : AlgebraicSpaces B S hS}
     (j : X' ⟶ X) (f' : X' ⟶ Y) (f : X ⟶ Y) (hjf : j ≫ f = f')
     (hj : IsOpenImmersion B S hS j.hom) :
-    (finiteOpenSubspaceMap B S hS j f' f hjf hj).1 ≫
+    (finiteOpenSubspaceMap B S hS j f' f hjf hj).val ≫
         (finiteOpenSubspacePresheaf B S hS f).baseMap =
       (finiteOpenSubspacePresheaf B S hS f').baseMap := by
   ext T x
   apply yonedaEquiv.symm.injective
   change yonedaEquiv.symm ((finiteOpenSubspacePresheaf B S hS f).baseMap.app T
-      ((finiteOpenSubspaceMap B S hS j f' f hjf hj).1.app T x)) =
+      ((finiteOpenSubspaceMap B S hS j f' f hjf hj).val.app T x)) =
     yonedaEquiv.symm ((finiteOpenSubspacePresheaf B S hS f').baseMap.app T x)
   rw [(finiteOpenSubspacePresheaf B S hS f).baseMap_spec T.unop,
     (finiteOpenSubspacePresheaf B S hS f').baseMap_spec T.unop]
   exact (congrArg (fun t => t.hom)
-    ((finiteOpenSubspaceMap B S hS j f' f hjf hj).2.2 T.unop x).1).symm
+    ((finiteOpenSubspaceMap B S hS j f' f hjf hj).property.2 T.unop x).1).symm
 
 /-- An étale chart of the finite part of the restriction of `f` to the maximal locally
 quasi-finite open subspace of its source is an étale chart of the finite part of `f`, and its

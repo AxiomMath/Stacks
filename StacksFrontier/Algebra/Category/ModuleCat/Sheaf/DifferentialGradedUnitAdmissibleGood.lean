@@ -158,7 +158,7 @@ noncomputable def splitLiftCocycle : Cocycle S.X₂ (S.X₃⟦(-1 : ℤ)⟧) 1 :
 omit σ [HasBinaryBiproducts D] in
 /-- The components of `splitLiftCocycle` are the second map, up to `XIsoOfEq`. -/
 theorem splitLiftCocycle_v (p q : ℤ) (hpq : p + 1 = q) :
-    (splitLiftCocycle S hM).1.v p q hpq =
+    (splitLiftCocycle S hM).val.v p q hpq =
       S.g.f p ≫ (S.X₃.XIsoOfEq (by omega : p = q + -1)).hom :=
   rfl
 
@@ -166,7 +166,7 @@ omit [HasBinaryBiproducts D] in
 /-- The differential of the cochain of retractions plus the composite of `splitLiftCocycle` with
 `splitConnecting` is zero. -/
 theorem splitLift_eq :
-    δ 0 1 (Cochain.ofHoms fun p => splR S σ p) + (splitLiftCocycle S hM).1.comp
+    δ 0 1 (Cochain.ofHoms fun p => splR S σ p) + (splitLiftCocycle S hM).val.comp
       (Cochain.ofHom (splitConnecting S σ hM)) (add_zero 1) = 0 := by
   refine Cochain.ext _ _ fun p q hpq => ?_
   obtain rfl : q = p + 1 := by omega
@@ -240,7 +240,7 @@ namespace SheafOfModules
 
 open CochainComplex DifferentialGradedModule
 
-variable {Y : AlgebraicGeometry.RingedTopos.{v₂, u₂, w}}
+variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]

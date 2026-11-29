@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.ClosedImmersionProper
 public import StacksFrontier.AlgebraicGeometry.Spaces.FinitePresentationBaseChange
 public import StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Separatedness, properness, universal closedness and quasi-compactness as morphism properties

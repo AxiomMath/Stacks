@@ -68,7 +68,7 @@ private theorem affine_locallyOfFiniteType_size_lt
     (hS : B.Contains S) {T : Scheme.{u}} [IsAffine T]
     (f : T ⟶ S) [LocallyOfFiniteType f] : T.size < B.cutoff := by
   let V : PUnit → T.affineOpens := fun _ => ⟨⊤, isAffineOpen_top _⟩
-  have hcov : ⨆ i, (V i).1 = ⊤ := by simp [V]
+  have hcov : ⨆ i, (V i).val = ⊤ := by simp [V]
   have hI : Cardinal.mk PUnit ≤ S.size ^ ℵ₀ := by
     calc
       Cardinal.mk PUnit = 1 := by simp

@@ -69,13 +69,14 @@ required (`CategoryTheory.IsGrothendieckAbelian.exists_family_isFiltered_isColim
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 universe w u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 namespace AlgebraicGeometry.Space
 
@@ -97,7 +98,7 @@ variable {T X : AlgebraicSpaces B S hS}
 /-- Two canonical identifications of inverse images compose to the one along the composite
 equality. -/
 @[reassoc]
-theorem pullbackTransport_trans (F : Modules.{u, u} B S hS X.1 X.2) {f g k : T ⟶ X}
+theorem pullbackTransport_trans (F : Modules.{u, u} B S hS X.obj X.property) {f g k : T ⟶ X}
     (h₁ : f = g) (h₂ : g = k) :
     pullbackTransport F h₁ ≫ pullbackTransport F h₂ = pullbackTransport F (h₁.trans h₂) := by
   subst h₁ h₂
@@ -105,13 +106,14 @@ theorem pullbackTransport_trans (F : Modules.{u, u} B S hS X.1 X.2) {f g k : T �
 
 /-- The canonical identification along an equality of a morphism with itself is the
 identity. -/
-theorem pullbackTransport_self (F : Modules.{u, u} B S hS X.1 X.2) {f : T ⟶ X} (h : f = f) :
+theorem pullbackTransport_self (F : Modules.{u, u} B S hS X.obj
+    X.property) {f : T ⟶ X} (h : f = f) :
     pullbackTransport F h = 𝟙 _ := by
   simp [pullbackTransport]
 
 /-- The reindexing of a morphism between two inverse images, written out. -/
 theorem modulePullbackReindex_eq {Y Z : AlgebraicSpaces B S hS} (f : T ⟶ Y) {a b : Y ⟶ Z}
-    {M : Modules.{u, u} B S hS Z.1 Z.2}
+    {M : Modules.{u, u} B S hS Z.obj Z.property}
     (α : (modulePullback B S hS a).obj M ⟶ (modulePullback B S hS b).obj M) :
     modulePullbackReindex f α = (modulePullbackCompIso B S hS f a).inv.app M ≫
       (modulePullback B S hS f).map α ≫ (modulePullbackCompIso B S hS f b).hom.app M := by
@@ -120,7 +122,7 @@ theorem modulePullbackReindex_eq {Y Z : AlgebraicSpaces B S hS} (f : T ⟶ Y) {a
 /-- **Flattening a morphism between two inverse images of an inverse image is natural in the
 module.** -/
 theorem modulePullbackFlatten_naturality {Y : AlgebraicSpaces B S hS} (g : Y ⟶ X)
-    {a b : T ⟶ Y} {M N : Modules.{u, u} B S hS X.1 X.2} (f : M ⟶ N)
+    {a b : T ⟶ Y} {M N : Modules.{u, u} B S hS X.obj X.property} (f : M ⟶ N)
     (ζ : (modulePullback B S hS a).obj ((modulePullback B S hS g).obj M) ⟶
       (modulePullback B S hS b).obj ((modulePullback B S hS g).obj M))
     (ξ : (modulePullback B S hS a).obj ((modulePullback B S hS g).obj N) ⟶
@@ -140,7 +142,7 @@ end Transport
 a morphism `ι : ℰ ⟶ 𝒩` and `β : a^*ℰ ⟶ b^*ℰ`, `γ : a^*𝒩 ⟶ b^*𝒩`, the square
 `β ≫ b^*ι = a^*ι ≫ γ`. -/
 def IsTransitionSquare {V W : AlgebraicSpaces B S hS} (a b : V ⟶ W)
-    {N EW : Modules.{u, u} B S hS W.1 W.2} (ι : EW ⟶ N)
+    {N EW : Modules.{u, u} B S hS W.obj W.property} (ι : EW ⟶ N)
     (β : (modulePullback B S hS a).obj EW ⟶ (modulePullback B S hS b).obj EW)
     (γ : (modulePullback B S hS a).obj N ⟶ (modulePullback B S hS b).obj N) : Prop :=
   β ≫ (modulePullback B S hS b).map ι = (modulePullback B S hS a).map ι ≫ γ
@@ -157,7 +159,7 @@ with `t` and `s` lift along `φ : W ⟶ U` to `t_W, s_W : R_W ⟶ W`, as a morph
 The body is written at `CategoryTheory.comp₃`, for the reason given at
 `AlgebraicGeometry.Space.transitionPair`: a consumer must be able to see through the definition
 without the kernel unfolding the transports. -/
-def chartTransition (F : Modules.{u, u} B S hS U.1 U.2)
+def chartTransition (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) :
     (modulePullback B S hS tw).obj ((modulePullback B S hS φ).obj F) ⟶
       (modulePullback B S hS sw).obj ((modulePullback B S hS φ).obj F) :=
@@ -166,14 +168,14 @@ def chartTransition (F : Modules.{u, u} B S hS U.1 U.2)
 
 /-- Flattened, the transition morphism read on a chart is the reindexing of `α` along `ψ`, as a
 row composite. -/
-theorem modulePullbackFlatten_chartTransition₃ (F : Modules.{u, u} B S hS U.1 U.2)
+theorem modulePullbackFlatten_chartTransition₃ (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) :
     modulePullbackFlatten φ (chartTransition ha hb F α) =
       comp₃ (pullbackTransport F ha) (modulePullbackReindex ψ α) (pullbackTransport F hb) :=
   modulePullbackFlatten_unflatten φ _
 
 /-- Flattened, the transition morphism read on a chart is the reindexing of `α` along `ψ`. -/
-theorem modulePullbackFlatten_chartTransition (F : Modules.{u, u} B S hS U.1 U.2)
+theorem modulePullbackFlatten_chartTransition (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) :
     modulePullbackFlatten φ (chartTransition ha hb F α) =
       pullbackTransport F ha ≫ modulePullbackReindex ψ α ≫ pullbackTransport F hb :=
@@ -182,7 +184,7 @@ theorem modulePullbackFlatten_chartTransition (F : Modules.{u, u} B S hS U.1 U.2
 /-- `ψ^*α` read through the comparisons `ψ^* t^* ≅ (ψ ≫ t)^*` and `ψ^* s^* ≅ (ψ ≫ s)^*` of
 Stacks 03LU is the reindexing of `α` along `ψ`. -/
 theorem comparisonTransition_compIso {V : AlgebraicSpaces B S hS} (f : V ⟶ R)
-    (F : Modules.{u, u} B S hS U.1 U.2)
+    (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) :
     comparisonTransition (modulePullbackCompIso B S hS f t) (modulePullbackCompIso B S hS f s) α =
       modulePullbackReindex f α := by
@@ -193,7 +195,8 @@ theorem comparisonTransition_compIso {V : AlgebraicSpaces B S hS} (f : V ⟶ R)
 along `ψ`, `ψ^*` is faithful and `s^*ι` is a monomorphism, then `t^*ι ≫ α` factors through
 `s^*ι`. -/
 theorem exists_comp_eq_of_chart [(modulePullback B S hS ψ).Faithful]
-    {E F : Modules.{u, u} B S hS U.1 U.2} (ι : E ⟶ F) [Mono ((modulePullback B S hS s).map ι)]
+    {E F : Modules.{u, u} B S hS U.obj U.property} (ι : E ⟶
+        F) [Mono ((modulePullback B S hS s).map ι)]
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F)
     (β' : (modulePullback B S hS (tw ≫ φ)).obj E ⟶ (modulePullback B S hS (sw ≫ φ)).obj E)
     (hβ' : β' ≫ (modulePullback B S hS (sw ≫ φ)).map ι =
@@ -219,7 +222,7 @@ variable {R₀ : AlgebraicSpaces B S hS} {t₀ s₀ : R₀ ⟶ W} (k : R₀ ⟶ 
 include hxe in
 /-- The reindexing of `α` along a morphism `n` factoring through the unit `e` is a transport, by
 the unit condition `e^*α = 1`. -/
-theorem modulePullbackReindex_eq_transport_of_unit (F : Modules.{u, u} B S hS U.1 U.2)
+theorem modulePullbackReindex_eq_transport_of_unit (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F)
     (het : e ≫ t = e ≫ s) (hu : modulePullbackReindex e α = pullbackTransport F het)
     (hns : n ≫ t = n ≫ s) :
@@ -246,7 +249,7 @@ The computation is carried out with the named flattening
 `AlgebraicGeometry.Space.modulePullbackFlatten'`, which keeps every composite along `φ` out of
 the objects of the module categories; see the implementation notes of
 `StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/EquivariantQuasicoherentPullback.lean`. -/
-theorem chartTransition_reindex_eq_unflatten (F : Modules.{u, u} B S hS U.1 U.2)
+theorem chartTransition_reindex_eq_unflatten (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F)
     (het : e ≫ t = e ≫ s) (hu : modulePullbackReindex e α = pullbackTransport F het) :
     pullbackTransport ((modulePullback B S hS φ).obj F) hkt.symm ≫
@@ -273,10 +276,10 @@ theorem chartTransition_reindex_eq_unflatten (F : Modules.{u, u} B S hS U.1 U.2)
 include hkt hks hφ hn hxe in
 /-- **A submodule invariant under the transition morphism read on a chart is invariant under the
 canonical descent datum.** -/
-theorem exists_descentTransition_of_chartTransition (F : Modules.{u, u} B S hS U.1 U.2)
+theorem exists_descentTransition_of_chartTransition (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F)
     (het : e ≫ t = e ≫ s) (hu : modulePullbackReindex e α = pullbackTransport F het)
-    {EW : Modules.{u, u} B S hS W.1 W.2} (ιW : EW ⟶ (modulePullback B S hS φ).obj F)
+    {EW : Modules.{u, u} B S hS W.obj W.property} (ιW : EW ⟶ (modulePullback B S hS φ).obj F)
     (βW : (modulePullback B S hS tw).obj EW ⟶ (modulePullback B S hS sw).obj EW)
     (hβW : βW ≫ (modulePullback B S hS sw).map ιW =
       (modulePullback B S hS tw).map ιW ≫ chartTransition ha hb F α) :
@@ -296,15 +299,15 @@ include hkt hks hφ hn hxe in
 /-- `AlgebraicGeometry.Space.exists_descentTransition_of_chartTransition`, with the module `φ^*ℱ`,
 the transition morphism read on the chart and the descent datum given through equations, so that
 it applies whatever their spelling. -/
-theorem exists_descentTransition_of_chartTransition' (F : Modules.{u, u} B S hS U.1 U.2)
+theorem exists_descentTransition_of_chartTransition' (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F)
     (het : e ≫ t = e ≫ s) (hu : modulePullbackReindex e α = pullbackTransport F het)
-    {N : Modules.{u, u} B S hS W.1 W.2} (hN : N = (modulePullback B S hS φ).obj F)
+    {N : Modules.{u, u} B S hS W.obj W.property} (hN : N = (modulePullback B S hS φ).obj F)
     {αW : (modulePullback B S hS tw).obj N ⟶ (modulePullback B S hS sw).obj N}
     (hαW : HEq αW (chartTransition ha hb F α))
     {αD : (modulePullback B S hS t₀).obj N ⟶ (modulePullback B S hS s₀).obj N}
     (hαD : HEq αD (modulePullbackUnflatten φ (pullbackTransport F hφ)))
-    {EW : Modules.{u, u} B S hS W.1 W.2} (ιW : EW ⟶ N)
+    {EW : Modules.{u, u} B S hS W.obj W.property} (ιW : EW ⟶ N)
     (βW : (modulePullback B S hS tw).obj EW ⟶ (modulePullback B S hS sw).obj EW)
     (hβW : IsTransitionSquare tw sw ιW βW αW) :
     ∃ β₀ : (modulePullback B S hS t₀).obj EW ⟶ (modulePullback B S hS s₀).obj EW,
@@ -489,10 +492,12 @@ def objectsFunctor :
 
 /-- **Stacks 03M3** for the chosen presentation of the space of objects: the functor
 `ℱ ↦ (φ^*ℱ, can)` is an equivalence. -/
-instance isEquivalence_objectsFunctor : (objectsFunctor G).IsEquivalence :=
+theorem isEquivalence_objectsFunctor : (objectsFunctor G).IsEquivalence :=
   isEquivalence_quasicoherentFromSpaceBase B S hS (objectsGroupoid G) (objectsAtlas G)
     (presentationAtlas_isEtale _) (presentationAtlas_comm _) (presentationAtlas_isEtaleCovering _)
     (presentationAtlas_relativelyRepresentable _) (presentationGroupoid_isPullback _)
+
+attribute [local instance] AlgebraicGeometry.Space.isEquivalence_objectsFunctor
 
 /-- The transition morphism of `(φ^*ℱ, can)` is the canonical descent datum. -/
 theorem objectsFunctor_obj_alpha
@@ -514,6 +519,8 @@ abbrev chartCardinal : Cardinal.{u} :=
   arrowAtlasCardinal (chartArrows G) (objectsPresentation G).U
 
 end Chart
+
+attribute [local instance] AlgebraicGeometry.Space.isEquivalence_objectsFunctor
 
 /-! ### Bounded submodules and a separating family -/
 
@@ -540,10 +547,10 @@ theorem exists_small_reps (G : GroupoidInAlgebraicSpaces B S hS A) {I : Type w} 
       ∃ (Y : QuasicoherentModule B S hS G) (e : Y.F.obj ≅ W z), transportedTransition Y e = a}
   let Ind := Σ z : I, Aset z
   have : Small.{u} Ind := inferInstance
-  let rep : Ind → QuasicoherentModule B S hS G := fun i => Classical.choose i.2.2
+  let rep : Ind → QuasicoherentModule B S hS G := fun i => Classical.choose i.2.property
   refine ⟨Shrink.{u} Ind, fun b => rep ((equivShrink Ind).symm b), fun Y z e => ?_⟩
   let i : Ind := ⟨z, ⟨transportedTransition Y e, Y, e, rfl⟩⟩
-  obtain ⟨e₀, h₀⟩ := Classical.choose_spec i.2.2
+  obtain ⟨e₀, h₀⟩ := Classical.choose_spec i.2.property
   exact ⟨equivShrink Ind i, ⟨eqToIso (congrArg rep ((equivShrink Ind).symm_apply_apply i)) ≪≫
     isoOfTransportedTransitionEq e₀ e h₀⟩⟩
 
@@ -868,7 +875,7 @@ theorem app_eq_of_separating_bounded (hs : IsFlat B S hS G.source.hom)
     {Ind₀ : Type u} {rep₀ : Ind₀ → QuasicoherentModule B S hS (objectsGroupoid G)}
     (hrep₀ : ∀ (Y : QuasicoherentModule B S hS (objectsGroupoid G)) (z : Subtype Q)
       (_ : Y.F.obj ≅ (objectsAssociatedModuleFunctor (T := (objectsPresentation G).U)
-        (U := (objectsGroupoid G).objects) rfl).obj z.1),
+        (U := (objectsGroupoid G).objects) rfl).obj z.val),
         ∃ i : Ind₀, Nonempty (rep₀ i ≅ Y))
     {Ind : Type u} {rep : Ind → QuasicoherentModule B S hS G}
     (hrep : ∀ (Y : QuasicoherentModule B S hS G) (i₀ : Ind₀)
@@ -911,7 +918,7 @@ theorem eq_of_separating_bounded (hs : IsFlat B S hS G.source.hom)
     {Ind₀ : Type u} {rep₀ : Ind₀ → QuasicoherentModule B S hS (objectsGroupoid G)}
     (hrep₀ : ∀ (Y : QuasicoherentModule B S hS (objectsGroupoid G)) (z : Subtype Q)
       (_ : Y.F.obj ≅ (objectsAssociatedModuleFunctor (T := (objectsPresentation G).U)
-        (U := (objectsGroupoid G).objects) rfl).obj z.1),
+        (U := (objectsGroupoid G).objects) rfl).obj z.val),
         ∃ i : Ind₀, Nonempty (rep₀ i ≅ Y))
     {Ind : Type u} {rep : Ind → QuasicoherentModule B S hS G}
     (hrep : ∀ (Y : QuasicoherentModule B S hS G) (i₀ : Ind₀)
@@ -950,7 +957,7 @@ theorem exists_isSeparating (hs : IsFlat B S hS G.source.hom) :
   have := hQsmall
   obtain ⟨Ind₀, rep₀, hrep₀⟩ := exists_small_reps (objectsGroupoid G)
     (fun z : Subtype Q => (objectsAssociatedModuleFunctor (T := P.U)
-      (U := (objectsGroupoid G).objects) rfl).obj z.1)
+      (U := (objectsGroupoid G).objects) rfl).obj z.val)
   obtain ⟨Ind, rep, hrep⟩ := exists_small_reps G
     (fun i : Ind₀ => ((objectsFunctor G).objPreimage (rep₀ i)).obj)
   exact ⟨Ind, rep, fun M M' a b hab =>

@@ -211,27 +211,27 @@ theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_forall_isNoetheri
       IsBigSiteConstructibleEtaleModule B S' (ZMod ℓ) (rightDerivedConstantUnit f' q (ZMod ℓ))) :
     IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)) := by
   let U : S.obj.affineOpens → B.Scheme := fun k =>
-    B.obj k.1 (Scheme.size_lt_of_isOpenImmersion k.1.ι S.property)
-  let ι : ∀ k, U k ⟶ S := fun k => ObjectProperty.homMk k.1.ι
+    B.obj k.val (Scheme.size_lt_of_isOpenImmersion k.val.ι S.property)
+  let ι : ∀ k, U k ⟶ S := fun k => ObjectProperty.homMk k.val.ι
   refine isConstructibleModuleSheaf_of_openCover B (ZMod ℓ) S _ U ι
-    (fun k => inferInstanceAs (IsOpenImmersion k.1.ι)) ?_ (fun k => ?_)
+    (fun k => inferInstanceAs (IsOpenImmersion k.val.ι)) ?_ (fun k => ?_)
   · refine (Set.eq_univ_of_forall fun s => ?_).symm
     have hs : s ∈ (⨆ k : S.obj.affineOpens, (k : S.obj.Opens)) := by
       rw [iSup_affineOpens_eq_top]
       trivial
     obtain ⟨k, hk⟩ := TopologicalSpace.Opens.mem_iSup.1 hs
     exact Set.mem_iUnion.2 ⟨k, by
-      change s ∈ Set.range k.1.ι
+      change s ∈ Set.range k.val.ι
       rwa [Scheme.Opens.range_ι]⟩
-  · have : IsAffine (U k).obj := k.2
-    have hXk : B.Contains (pullback f k.1.ι) :=
-      Scheme.size_lt_of_isOpenImmersion (pullback.fst f k.1.ι) X.property
-    let fk : (B.obj _ hXk).obj ⟶ (U k).obj := pullback.snd f k.1.ι
+  · have : IsAffine (U k).obj := k.property
+    have hXk : B.Contains (pullback f k.val.ι) :=
+      Scheme.size_lt_of_isOpenImmersion (pullback.fst f k.val.ι) X.property
+    let fk : (B.obj _ hXk).obj ⟶ (U k).obj := pullback.snd f k.val.ι
     have hdimk : ∀ s, topologicalKrullDim (fk.fiber s) ≤ 1 := fun s => by
-      exact_mod_cast topologicalKrullDim_fiber_pullbackSnd_le_of_isImmersion f k.1.ι
+      exact_mod_cast topologicalKrullDim_fiber_pullbackSnd_le_of_isImmersion f k.val.ι
         (fun s => by exact_mod_cast hdim s) s
     exact isConstructibleModuleSheaf_pullback_rightDerivedConstantUnit B f ℓ q (ι k)
-      (pullback.fst f k.1.ι) fk (IsPullback.of_hasPullback f k.1.ι)
+      (pullback.fst f k.val.ι) fk (IsPullback.of_hasPullback f k.val.ι)
       (isConstructibleEtaleModule_rightDerivedConstantUnit_of_isAffine_of_forall_isNoetherian B
         fk hdimk ℓ q hN)
 

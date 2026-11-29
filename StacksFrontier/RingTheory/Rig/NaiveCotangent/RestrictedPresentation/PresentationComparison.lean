@@ -280,10 +280,10 @@ private theorem presentationConormalMap_mk
     (F : P.ring →ₐ[A] Q.ring) (hF : Q.toAlgHom.comp F = P.toAlgHom)
     (g : P.extension.ker) :
     presentationConormalMap F hF (Algebra.Extension.Cotangent.mk g) =
-      Algebra.Extension.Cotangent.mk ⟨F g.1, by
-        change Q.toAlgHom (F g.1) = 0
+      Algebra.Extension.Cotangent.mk ⟨F g.val, by
+        change Q.toAlgHom (F g.val) = 0
         rw [← AlgHom.comp_apply, hF]
-        exact g.2⟩ :=
+        exact g.property⟩ :=
   by
     exact Algebra.Extension.Cotangent.map_mk (presentationExtensionHom F hF) g
 
@@ -314,7 +314,7 @@ private theorem presentationConormalMap_differential
   simp only [LinearMap.comp_apply]
   rw [presentationConormalMap_mk, L.differential_mk, K.differential_mk]
   rw [presentationDifferentialsMap_apply]
-  change Q.toAlgHom (L.partialDeriv j (F g.1)) = _
+  change Q.toAlgHom (L.partialDeriv j (F g.val)) = _
   rw [restrictedSubstitution_chainRule K L F hcont]
   simp only [map_sum, map_mul]
   apply Finset.sum_congr rfl
@@ -402,26 +402,26 @@ private theorem presentationHomotopyMap_differential
     K.differential_mk z]
   rw [presentationHomotopyMap_apply]
   have hsm (i : Fin P.variableCount) :
-      P.toAlgHom (K.partialDeriv i z.1) •
+      P.toAlgHom (K.partialDeriv i z.val) •
           Algebra.Extension.Cotangent.mk (presentationDifference F G hF hG i) =
         Algebra.Extension.Cotangent.mk
-          ((show Q.extension.Ring from G (K.partialDeriv i z.1)) •
+          ((show Q.extension.Ring from G (K.partialDeriv i z.val)) •
             presentationDifference F G hF hG i) := by
-    have hc := DFunLike.congr_fun hG (K.partialDeriv i z.1)
-    change Q.toAlgHom (G (K.partialDeriv i z.1)) = _ at hc
+    have hc := DFunLike.congr_fun hG (K.partialDeriv i z.val)
+    change Q.toAlgHom (G (K.partialDeriv i z.val)) = _ at hc
     rw [← hc]
     exact (cotangentMk_smul Q.extension _ _).symm
   simp_rw [hsm]
   rw [← map_sum, ← map_sub]
   apply (Algebra.Extension.Cotangent.mk_eq_mk_iff_sub_mem _ _).mpr
   have ht := presentationMap_sub_sub_mem_sq K F G hFc hGc Q.ker
-    (fun i => (presentationDifference F G hF hG i).2) z.1
+    (fun i => (presentationDifference F G hF hG i).property) z.val
   simp only [Submodule.coe_sum, SetLike.val_smul, smul_eq_mul, presentationDifference] at *
-  change (∑ i, G (K.partialDeriv i z.1) * (F (P.var i) - G (P.var i))) -
-      (F z.1 - G z.1) ∈ Q.ker ^ 2
-  rw [show (∑ i, G (K.partialDeriv i z.1) * (F (P.var i) - G (P.var i))) - (F z.1 - G z.1) =
-    -(F z.1 - G z.1 -
-      ∑ i, G (K.partialDeriv i z.1) * (F (P.var i) - G (P.var i))) from by ring]
+  change (∑ i, G (K.partialDeriv i z.val) * (F (P.var i) - G (P.var i))) -
+      (F z.val - G z.val) ∈ Q.ker ^ 2
+  rw [show (∑ i, G (K.partialDeriv i z.val) * (F (P.var i) - G (P.var i))) - (F z.val - G z.val) =
+    -(F z.val - G z.val -
+      ∑ i, G (K.partialDeriv i z.val) * (F (P.var i) - G (P.var i))) from by ring]
   exact neg_mem ht
 
 private theorem differential_presentationHomotopyMap
@@ -712,10 +712,10 @@ public structure RestrictedPresentationComparison
   conormal_mk : ∀ g : P.extension.ker,
     equiv.hom.f (-1)
         (K.degreeNegOneIso.inv (ULift.up (Algebra.Extension.Cotangent.mk g))) =
-      L.degreeNegOneIso.inv (ULift.up (Algebra.Extension.Cotangent.mk ⟨map g.1, by
-        change Q.toAlgHom (map g.1) = 0
+      L.degreeNegOneIso.inv (ULift.up (Algebra.Extension.Cotangent.mk ⟨map g.val, by
+        change Q.toAlgHom (map g.val) = 0
         rw [← AlgHom.comp_apply, commutes]
-        exact g.2⟩))
+        exact g.property⟩))
   /-- In degree `0` it is `dxᵢ ↦ ∑ j, (∂gᵢ/∂y_j) dy_j`. -/
   free_apply : ∀ v : Fin P.variableCount → B,
     equiv.hom.f 0 (K.degreeZeroIso.inv (ULift.up v)) =

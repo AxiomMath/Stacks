@@ -301,7 +301,6 @@ theorem quasiIsoAt_zero_sections_zariskiCechAugmentation (hU : ⨆ i, U i = ⊤)
   have hf : (((F.mapHomologicalComplex _).map (zariskiCechAugmentation X U))).f 0 =
       F.map (zariskiCechAugmentationZero X U) := by
     rw [Functor.mapHomologicalComplex_map_f, zariskiCechAugmentation_f_zero]
-    rfl
   let S₁ : ShortComplex AddCommGrpCat.{u + 1} :=
     ShortComplex.mk (u.hom ≫ aug U (pullbackSectionsPresheaf W.hom) terminalIsTerminal)
       (((cechComplexFunctor U).obj (pullbackSectionsPresheaf W.hom)).d 0 1)

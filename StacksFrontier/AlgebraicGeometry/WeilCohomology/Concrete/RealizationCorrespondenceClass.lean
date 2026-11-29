@@ -299,10 +299,10 @@ theorem traceProj_corrClass_closedSubscheme (hA : W.PoincareDuality) (hB : W.Kun
         (by push_cast; ring) ((W.twCoord _ (2 * (e : ℤ)) e).symm ⟨v, hvm⟩) (W.unitTw T 0 0 rfl)
       rw [pairingTw_eq_traceProj, pairingTw_eq_traceProj, twCoord_pullTw, coe_pullDeg,
         LinearEquiv.apply_symm_apply, coe_twCoord_unitTw, mul_one] at h
-      rw [h, mul_comm_of_mem_grade_two_mul (W.twCoord _ (2 * (d : ℤ)) d _).2]
+      rw [h, mul_comm_of_mem_grade_two_mul (W.twCoord _ (2 * (d : ℤ)) d _).property]
     · rw [W.traceProj_of_mem_ne T e hT (W.pull_grade Γ m v hvm) hm,
         W.traceProj_of_mem_ne _ _ hXY (SetLike.GradedMul.mul_mem
-          (W.twCoord _ (2 * (d : ℤ)) d _).2 hvm) (by push_cast; omega)]
+          (W.twCoord _ (2 * (d : ℤ)) d _).property hvm) (by push_cast; omega)]
 
 omit [CharZero F] in
 /-- **The class of a tensor product, on integral classes.** -/

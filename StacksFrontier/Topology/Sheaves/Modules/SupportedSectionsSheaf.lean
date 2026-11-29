@@ -220,13 +220,13 @@ noncomputable def supportedSectionsSheaf {X : RingedSpace.{u, u}}
         (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F)).ι.app U) ↔ _
       refine ⟨?_, fun hs => ⟨⟨s, hs⟩, rfl⟩⟩
       rintro ⟨t, rfl⟩
-      exact t.2⟩⟩
+      exact t.property⟩⟩
 
 /-- The canonical inclusion of the supported-sections sheaf into the original sheaf. -/
 noncomputable def supportedSectionsSheafι {X : RingedSpace.{u, u}}
     (Z : Set X.carrier) (F : _root_.SheafOfModules.{u} (structureSheafRing X)) :
     (supportedSectionsSheaf Z F).1 ⟶ F :=
-  (supportedSectionsSheaf Z F).2.1
+  (supportedSectionsSheaf Z F).2.val
 
 /-- On sections, the inclusion of the supported-sections sheaf is the inclusion of a
 submodule. -/
@@ -235,7 +235,7 @@ theorem supportedSectionsSheafι_app {X : RingedSpace.{u, u}}
     (Z : Set X.carrier) (F : _root_.SheafOfModules.{u} (structureSheafRing X))
     (U : (Opens X.carrier)ᵒᵖ)
     (s : (supportedSectionsSheaf Z F).1.val.obj U) :
-    ((supportedSectionsSheafι Z F).val.app U) s = s.1 :=
+    ((supportedSectionsSheafι Z F).val.app U) s = s.val :=
   rfl
 
 /-- A section of `F` over `U` lies in the range of the inclusion exactly when its support is
@@ -246,7 +246,7 @@ theorem mem_supportedSectionsSheafι_range_iff {X : RingedSpace.{u, u}}
     s ∈ Set.range ((supportedSectionsSheafι Z F).val.app U) ↔
       (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).suppSection (unop U) s ⊆
         Z ∩ ((unop U : Opens X.carrier) : Set X.carrier) :=
-  (supportedSectionsSheaf Z F).2.2.2 U s
+  (supportedSectionsSheaf Z F).2.property.2 U s
 
 /-- **Stacks 0G6N.** The sections supported on `Z` form a *submodule* sheaf of `F`: their
 inclusion is a monomorphism of sheaves of modules. -/
@@ -270,7 +270,8 @@ theorem supportedSectionsSheaf_supp_subset {X : RingedSpace.{u, u}}
     (F := AlgebraicGeometry.SheafOfModules.moduleSheafOfModules
       (supportedSectionsSheaf Z F).1)
     (G := AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F)
-    (supportedSectionsSheafι Z F).val (fun V => (supportedSectionsSheaf Z F).2.2.1 (op V)) U s hs
+    (supportedSectionsSheafι Z
+        F).val (fun V => (supportedSectionsSheaf Z F).2.property.1 (op V)) U s hs
   exact ((mem_supportedSectionsSheafι_range_iff Z F (op U)
     ((supportedSectionsSheafι Z F).val.app (op U) s)).mp ⟨s, rfl⟩ h).1
 

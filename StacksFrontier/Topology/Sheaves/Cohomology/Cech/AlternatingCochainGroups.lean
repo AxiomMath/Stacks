@@ -215,7 +215,7 @@ abbrev OrdIndex (p : ℕ) : Type _ := {i : Fin (p + 1) → I // StrictMono i}
 /-- A degree-`p` ordered Čech cochain (Definition 3): a section of `ℱ` on every
 `(p+1)`-fold intersection coming from a strictly increasing tuple. -/
 def OrdCochain (p : ℕ) : Type _ :=
-  (i : OrdIndex (I := I) p) → (ℱ.obj (op (inter U i.1)) : Type _)
+  (i : OrdIndex (I := I) p) → (ℱ.obj (op (inter U i.val)) : Type _)
 
 /-- Ordered Čech cochains form an abelian group under pointwise operations. -/
 instance (p : ℕ) : AddCommGroup (OrdCochain U ℱ p) := by
@@ -245,7 +245,7 @@ def ordD (p : ℕ) : OrdCochain U ℱ p →+ OrdCochain U ℱ (p + 1) where
   toFun s := fun i =>
     ∑ j : Fin (p + 2),
       ((-1 : ℤ) ^ (j : ℕ)) •
-        restr ℱ (inter_le_omit U i.1 j) (s ⟨i.1 ∘ j.succAbove, strictMono_omit i.2 j⟩)
+        restr ℱ (inter_le_omit U i.val j) (s ⟨i.val ∘ j.succAbove, strictMono_omit i.property j⟩)
   map_zero' := by
     funext i
     rw [OrdCochain.zero_apply]
@@ -292,13 +292,13 @@ noncomputable def c (p : ℕ) : OrdCochain U ℱ p →+ Cochain U ℱ p where
 /-- The projection `π : Č^p → Č_ord^p` restricting a cochain to strictly increasing
 tuples (the candidate inverse to `c`), as a group homomorphism. -/
 def pi (p : ℕ) : Cochain U ℱ p →+ OrdCochain U ℱ p where
-  toFun t := fun i => t i.1
+  toFun t := fun i => t i.val
   map_zero' := by funext i; rfl
   map_add' s t := by funext i; rfl
 
 /-- Transport of a section along equal ordered tuples. -/
 theorem map_eqToHom_ordIndex {p : ℕ} (s : OrdCochain U ℱ p) (j j' : OrdIndex (I := I) p)
-    (h : j = j') (e : inter U j.1 = inter U j'.1) :
+    (h : j = j') (e : inter U j.val = inter U j'.val) :
     ℱ.map (eqToHom (by rw [e])).op (s j) = s j' := by
   subst h
   simp
@@ -321,7 +321,7 @@ theorem c_apply_not_injective {p : ℕ} (s : OrdCochain U ℱ p) (i : Fin (p + 1
 /-- Transport of equal sections along (proof-irrelevant) open equalities. -/
 theorem sect_transport {p : ℕ} (s : OrdCochain U ℱ p) (A : Opens X)
     (j j' : OrdIndex (I := I) p) (h : j = j')
-    (e : A = inter U j.1) (e' : A = inter U j'.1) :
+    (e : A = inter U j.val) (e' : A = inter U j'.val) :
     ℱ.map (eqToHom e).op (s j) = ℱ.map (eqToHom e').op (s j') := by
   subst h
   rfl
@@ -497,9 +497,9 @@ cochain complexes the source asserts by `Stacks.Cech.orderedIsoAlternatingCechCo
 @[stacks 01FJ "the degreewise isomorphism"]
 noncomputable def cAddEquiv (p : ℕ) : OrdCochain U ℱ p ≃+ alternatingSubgroup U ℱ p where
   toFun s := ⟨c U ℱ p s, c_isAlternating U ℱ p s⟩
-  invFun t := pi U ℱ p t.1
+  invFun t := pi U ℱ p t.val
   left_inv s := pi_c U ℱ p s
-  right_inv t := Subtype.ext (c_pi_of_isAlternating U ℱ p t.1 t.2)
+  right_inv t := Subtype.ext (c_pi_of_isAlternating U ℱ p t.val t.property)
   map_add' s t := Subtype.ext (map_add (c U ℱ p) s t)
 
 /-! ## Complex / subcomplex structure -/
@@ -583,39 +583,39 @@ theorem ordD_ordD (p : ℕ) (s : OrdCochain U ℱ p) :
   funext i
   rw [OrdCochain.zero_apply]
   change (∑ k : Fin (p + 3),
-      ((-1 : ℤ) ^ (k : ℕ)) • restr ℱ (inter_le_omit U i.1 k)
-        ((ordD U ℱ p s) ⟨i.1 ∘ k.succAbove, strictMono_omit i.2 k⟩)) = 0
+      ((-1 : ℤ) ^ (k : ℕ)) • restr ℱ (inter_le_omit U i.val k)
+        ((ordD U ℱ p s) ⟨i.val ∘ k.succAbove, strictMono_omit i.property k⟩)) = 0
   -- Unfold the inner differential and merge the two nested restrictions.
   have step1 : ∀ k : Fin (p+3),
-      ((-1 : ℤ) ^ (k : ℕ)) • restr ℱ (inter_le_omit U i.1 k)
-        ((ordD U ℱ p s) ⟨i.1 ∘ k.succAbove, strictMono_omit i.2 k⟩)
+      ((-1 : ℤ) ^ (k : ℕ)) • restr ℱ (inter_le_omit U i.val k)
+        ((ordD U ℱ p s) ⟨i.val ∘ k.succAbove, strictMono_omit i.property k⟩)
       = ∑ j : Fin (p+2),
           (((-1:ℤ)^(k:ℕ)) * ((-1:ℤ)^(j:ℕ))) •
-            restr ℱ ((inter_le_omit U i.1 k).trans
-                (inter_le_omit U (i.1 ∘ k.succAbove) j))
-              (s ⟨(i.1 ∘ k.succAbove) ∘ j.succAbove,
-                strictMono_omit (strictMono_omit i.2 k) j⟩) := by
+            restr ℱ ((inter_le_omit U i.val k).trans
+                (inter_le_omit U (i.val ∘ k.succAbove) j))
+              (s ⟨(i.val ∘ k.succAbove) ∘ j.succAbove,
+                strictMono_omit (strictMono_omit i.property k) j⟩) := by
     intro k
-    change ((-1 : ℤ) ^ (k : ℕ)) • restr ℱ (inter_le_omit U i.1 k)
+    change ((-1 : ℤ) ^ (k : ℕ)) • restr ℱ (inter_le_omit U i.val k)
         (∑ j : Fin (p + 2),
-          ((-1 : ℤ) ^ (j : ℕ)) • restr ℱ (inter_le_omit U (i.1 ∘ k.succAbove) j)
-            (s ⟨(i.1 ∘ k.succAbove) ∘ j.succAbove,
-              strictMono_omit (strictMono_omit i.2 k) j⟩)) = _
+          ((-1 : ℤ) ^ (j : ℕ)) • restr ℱ (inter_le_omit U (i.val ∘ k.succAbove) j)
+            (s ⟨(i.val ∘ k.succAbove) ∘ j.succAbove,
+              strictMono_omit (strictMono_omit i.property k) j⟩)) = _
     rw [map_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_zsmul, restr_restr, smul_smul]
   rw [Finset.sum_congr rfl (fun k _ => step1 k)]
   refine sum_sign_smul_eq_zero
-    (fun k j => restr ℱ ((inter_le_omit U i.1 k).trans
-        (inter_le_omit U (i.1 ∘ k.succAbove) j))
-      (s ⟨(i.1 ∘ k.succAbove) ∘ j.succAbove,
-        strictMono_omit (strictMono_omit i.2 k) j⟩)) fun k j => ?_
-  exact restr_congr ℱ (fun i : OrdIndex (I := I) p => inter U i.1) s
-    (a := ⟨(i.1 ∘ (k.succAbove j).succAbove) ∘ (j.predAbove k).succAbove,
-      strictMono_omit (strictMono_omit i.2 _) _⟩)
-    (b := ⟨(i.1 ∘ k.succAbove) ∘ j.succAbove, strictMono_omit (strictMono_omit i.2 k) j⟩)
+    (fun k j => restr ℱ ((inter_le_omit U i.val k).trans
+        (inter_le_omit U (i.val ∘ k.succAbove) j))
+      (s ⟨(i.val ∘ k.succAbove) ∘ j.succAbove,
+        strictMono_omit (strictMono_omit i.property k) j⟩)) fun k j => ?_
+  exact restr_congr ℱ (fun i : OrdIndex (I := I) p => inter U i.val) s
+    (a := ⟨(i.val ∘ (k.succAbove j).succAbove) ∘ (j.predAbove k).succAbove,
+      strictMono_omit (strictMono_omit i.property _) _⟩)
+    (b := ⟨(i.val ∘ k.succAbove) ∘ j.succAbove, strictMono_omit (strictMono_omit i.property k) j⟩)
     (Subtype.ext (funext fun x =>
-      congrArg i.1 (Fin.succAbove_succAbove_succAbove_predAbove k j x))) _ _
+      congrArg i.val (Fin.succAbove_succAbove_succAbove_predAbove k j x))) _ _
 
 /-- **Simplicial face-permutation helper_01fj.**  Pre-composing a permutation `w` of the
 `p+2` positions with the `j`-th face map `j.succAbove` equals the `(w j)`-th face map
@@ -791,7 +791,7 @@ theorem c_injective {p : ℕ} : Function.Injective (c U ℱ p) :=
 there (a restatement of `pi_c`).  This is because on an already-sorted tuple the sorting
 permutation is the identity, the sign is `+1`, and the `eqToHom` transport is trivial. -/
 theorem c_on_ord {p : ℕ} (s : OrdCochain U ℱ p) (j : OrdIndex (I := I) p) :
-    (c U ℱ p s) j.1 = s j := by
+    (c U ℱ p s) j.val = s j := by
   simpa [pi] using congrFun (pi_c U ℱ p s) j
 
 /-- (1) **[Stacks, Tag 01FJ], the chain-map clause.** `c` is a chain map: `c ∘ d = d ∘ c`.
@@ -853,9 +853,9 @@ theorem c_chainMap (p : ℕ) (s : OrdCochain U ℱ p) :
   obtain ⟨i, hi⟩ := i
   change (∑ j : Fin (p + 2),
         ((-1 : ℤ) ^ (j : ℕ)) •
-          restr ℱ (inter_le_omit U (⟨i, hi⟩ : OrdIndex (I := I) (p + 1)).1 j)
-            (s ⟨(⟨i, hi⟩ : OrdIndex (I := I) (p + 1)).1 ∘ j.succAbove,
-                strictMono_omit (⟨i, hi⟩ : OrdIndex (I := I) (p + 1)).2 j⟩))
+          restr ℱ (inter_le_omit U (⟨i, hi⟩ : OrdIndex (I := I) (p + 1)).val j)
+            (s ⟨(⟨i, hi⟩ : OrdIndex (I := I) (p + 1)).val ∘ j.succAbove,
+                strictMono_omit (⟨i, hi⟩ : OrdIndex (I := I) (p + 1)).property j⟩))
       = ∑ j : Fin (p + 2),
         ((-1 : ℤ) ^ (j : ℕ)) • restr ℱ (inter_le_omit U i j)
           ((c U ℱ p s) (i ∘ j.succAbove))

@@ -238,23 +238,23 @@ noncomputable def quotientStackTwoArrowModulePullbackIso
     modulePullback.{u, u + 1, u, m, u + 1, u + 1} C S hS
         (fibredCategory C S hS G.arrows.obj).val.p (quotientStack G).p
         (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_quotientStack G)
-        (BasedFunctor.comp (associatedMap C S hS G.target.hom).1.hom
+        (BasedFunctor.comp (associatedMap C S hS G.target.hom).val.hom
           (quotientStackProjection G)).toFunctor
-        (BasedFunctor.comp (associatedMap C S hS G.target.hom).1.hom
+        (BasedFunctor.comp (associatedMap C S hS G.target.hom).val.hom
           (quotientStackProjection G)).w τ hτ ≅
       modulePullback.{u, u + 1, u, m, u + 1, u + 1} C S hS
         (fibredCategory C S hS G.arrows.obj).val.p (quotientStack G).p
         (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_quotientStack G)
-        (BasedFunctor.comp (associatedMap C S hS G.source.hom).1.hom
+        (BasedFunctor.comp (associatedMap C S hS G.source.hom).val.hom
           (quotientStackProjection G)).toFunctor
-        (BasedFunctor.comp (associatedMap C S hS G.source.hom).1.hom
+        (BasedFunctor.comp (associatedMap C S hS G.source.hom).val.hom
           (quotientStackProjection G)).w τ hτ :=
   modulePullbackTwoMorphismIso.{u, u + 1, u, m, u + 1, u + 1} C S hS
     (fibredCategory C S hS G.arrows.obj).val.p (quotientStack G).p
     (fibredCategory C S hS G.arrows.obj).property (isFiberedInGroupoids_quotientStack G)
-    (BasedFunctor.comp (associatedMap C S hS G.source.hom).1.hom
+    (BasedFunctor.comp (associatedMap C S hS G.source.hom).val.hom
       (quotientStackProjection G)).w
-    (BasedFunctor.comp (associatedMap C S hS G.target.hom).1.hom
+    (BasedFunctor.comp (associatedMap C S hS G.target.hom).val.hom
       (quotientStackProjection G)).w
     (quotientStackTwoArrow G).toNatTrans (quotientStackTwoArrow G).isHomLift' τ hτ
 

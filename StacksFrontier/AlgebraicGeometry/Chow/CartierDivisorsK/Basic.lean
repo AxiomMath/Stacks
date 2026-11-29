@@ -140,7 +140,7 @@ private lemma maximalIdeal_notMem_associatedPrimes
   have hmin := associated_is_minimal_support hM hp
   have hpM : p ∈ Module.support R M := hsupp ▸ Set.mem_univ p
   have hkey : ∀ c : Module.support R M, c = ⟨p, hpM⟩ := fun c =>
-    Subtype.ext (le_antisymm le_top (hmin.2 c.2 le_top))
+    Subtype.ext (le_antisymm le_top (hmin.2 c.property le_top))
   have hdimzero : Module.supportDim R M = 0 := by
     change Order.krullDim (Module.support R M) = 0
     have : Nonempty (Module.support R M) := ⟨⟨p, hpM⟩⟩
@@ -227,9 +227,9 @@ private lemma length_quotSMulTop_ne_top_of_one_dim
     have : OrderTop (Module.support R (QuotSMulTop x M)) :=
       { top := ⟨IsLocalRing.closedPoint R, hcp⟩
         le_top := fun q => by
-          change q.1 ≤ IsLocalRing.closedPoint R
+          change q.val ≤ IsLocalRing.closedPoint R
           exact (PrimeSpectrum.asIdeal_le_asIdeal _ _).mpr
-            (IsLocalRing.le_maximalIdeal_of_isPrime q.1.asIdeal) }
+            (IsLocalRing.le_maximalIdeal_of_isPrime q.val.asIdeal) }
     have hsub : Subsingleton (Module.support R (QuotSMulTop x M)) :=
       (Order.krullDim_eq_zero_iff_of_orderTop).mp (by simpa [Module.supportDim] using hdimq)
     have hsupport : Module.support R (QuotSMulTop x M) = {IsLocalRing.closedPoint R} :=

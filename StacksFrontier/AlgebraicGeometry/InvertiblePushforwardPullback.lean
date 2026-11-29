@@ -62,7 +62,7 @@ public theorem isIso_restrictFunctor_map_of_bijective_smul {Y Z : Scheme.{u}} (f
     intro U
     have hW : (g ≫ f) ''ᵁ U ≤ K z := by
       rintro _ ⟨w, -, rfl⟩
-      exact w.2
+      exact w.property
     obtain ⟨hp, hq⟩ := ha z _ hW
     change IsIso (φ.app ((g ≫ f) ''ᵁ U))
     rw [ConcreteCategory.isIso_iff_bijective]

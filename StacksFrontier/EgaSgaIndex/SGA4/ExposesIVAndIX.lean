@@ -11,6 +11,8 @@ import Mathlib.AlgebraicGeometry.Sites.Proetale
 import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 import Mathlib.CategoryTheory.EquivalenceRelation
 import Mathlib.CategoryTheory.Functor.FunctorHom
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda
+import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 import Mathlib.CategoryTheory.Generator.Sheaf
 import Mathlib.CategoryTheory.Idempotents.FunctorExtension
 import Mathlib.CategoryTheory.Limits.Preserves.Over
@@ -254,11 +256,9 @@ add_to_sga "4 IV 4.6.1" "partial"
   CategoryTheory.Presheaf.instIsLeftKanExtensionOppositeObjFunctorTypeYonedaYonedaMap
 open CategoryTheory.Presheaf in
 add_to_sga "4 IV 4.6.1" "partial"
-  instUniqueHomLeftExtensionOppositeOpObjFunctorTypeUliftYonedaMkUliftYonedaMap
-add_to_sga "4 IV 4.6.1" "partial"
-  CategoryTheory.Presheaf.instUniqueHomLeftExtensionOppositeOpObjFunctorTypeYonedaMkYonedaMap
-add_to_sga "4 IV 4.6.1" "more general" CategoryTheory.Presheaf.isExtensionAlongULiftYoneda
-add_to_sga "4 IV 4.6.1" "more general" CategoryTheory.Presheaf.uliftYonedaAdjunction
+  instUniqueHomLeftExtensionOppositeOpObjFunctorTypeShrinkYonedaMkShrinkYonedaMap
+add_to_sga "4 IV 4.6.1" "more general" CategoryTheory.Presheaf.isIso_of_isLeftKanExtension
+add_to_sga "4 IV 4.6.1" "more general" CategoryTheory.Presheaf.restrictedULiftYonedaAdjunction
 add_to_sga "4 IV 4.6.2" "From u" CategoryTheory.Functor.sheafPushforwardContinuousNatTrans
 add_to_sga "4 IV 4.6.2" "partial" CategoryTheory.GrothendieckTopology.pointBotFunctor
 add_to_sga "4 IV 4.6.2" "more general" CategoryTheory.mateEquiv
@@ -338,12 +338,11 @@ add_to_sga "4 IV 5.11.1" "special case" CategoryTheory.Over.isLimitLiftCone
 add_to_sga "4 IV 5.11.1" "special case" CategoryTheory.Over.sections
 add_to_sga "4 IV 5.11.2" CategoryTheory.LeftExactFunctor
 add_to_sga "4 IV 5.11.2" "partial" CategoryTheory.Limits.PreservesFiniteLimits
-add_to_sga "4 IV 5.11.2" "partial" CategoryTheory.leftExactFunctor
+add_to_sga "4 IV 5.11.2" "partial" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "4 IV 6.2" "Clause of Definition 6.2" CategoryTheory.Limits.PreservesColimits
 add_to_sga "4 IV 6.2" "Clause of Definition 6.2" CategoryTheory.Limits.PreservesFiniteLimits
 add_to_sga "4 IV 6.3" CategoryTheory.CategoryOfElements.costructuredArrowULiftYonedaEquivalence
-add_to_sga "4 IV 6.3" "Presheaf case"
-  CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip
+add_to_sga "4 IV 6.3" "Presheaf case" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCocone
 add_to_sga "4 IV 6.3" "more general"
   CategoryTheory.GrothendieckTopology.Point.instIsIsoMapFunctorOppositePresheafFiberToSheafify
 add_to_sga "4 IV 6.3" "left exactness"
@@ -351,7 +350,7 @@ add_to_sga "4 IV 6.3" "left exactness"
 add_to_sga "4 IV 6.3" "more general"
   CategoryTheory.GrothendieckTopology.Point.presheafToSheafCompSheafFiberIso
 add_to_sga "4 IV 6.3" CategoryTheory.GrothendieckTopology.Point.sheafFiber
-add_to_sga "4 IV 6.3" "special case" CategoryTheory.Presheaf.colimitOfRepresentable
+add_to_sga "4 IV 6.3" "special case" CategoryTheory.Functor.Elements.isColimitUliftYonedaCocone
 add_to_sga "4 IV 6.3" CategoryTheory.Functor.Elements.instCategory
 add_to_sga "4 IV 6.4.0" "special case" CategoryTheory.Functor.ReflectsIsomorphisms
 add_to_sga "4 IV 6.4.0" "partial" CategoryTheory.HasSubobjectClassifier.reflectsIsomorphisms
@@ -584,7 +583,7 @@ add_to_sga "4 IV 9.3.3" CategoryTheory.Limits.PreservesColimitsOfShape
 add_to_sga "4 IV 9.3.3" CategoryTheory.Limits.PreservesFilteredColimits
 add_to_sga "4 IV 9.3.3" CategoryTheory.Limits.PreservesFilteredColimitsOfSize
 add_to_sga "4 IV 9.3.3" CategoryTheory.Limits.PreservesFiniteLimits
-add_to_sga "4 IV 9.3.3" CategoryTheory.leftExactFunctor
+add_to_sga "4 IV 9.3.3" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "4 IV 9.5.1" "more general" CategoryTheory.Comma
 add_to_sga "4 IV 9.5.1" "partial" CategoryTheory.Comma.comp_right
 add_to_sga "4 IV 9.5.1" "more general" CategoryTheory.Comma.mk

@@ -274,6 +274,7 @@ noncomputable def augZero (F : SheafOfModules.{w} R) :
 
 /-- `augZero` unfolded. -/
 theorem augZero_eq (F : SheafOfModules.{w} R) :
+    haveI := hasProducts_enlarged.{u, v, w, t} X R
     augZero.{u, v, w, t} X R U F =
       infUnit.{u, v, w, t} X R F (⊤_ (Opens X)) ≫
         aug U (infPushforwardOpens.{u, v, w, t} X R F) terminalIsTerminal := rfl
@@ -287,6 +288,7 @@ type-correct at the `instances` transparency at which `rw` builds its motive, an
 `rewrite` after an unfolding step fails. Term-mode `Eq.trans` has no motive to build. -/
 theorem augZero_comp_d (F : SheafOfModules.{w} R) :
     augZero.{u, v, w, t} X R U F ≫ ((coveringComplex.{u, v, w, t} X R U).obj F).d 0 1 = 0 :=
+  have := hasProducts_enlarged.{u, v, w, t} X R
   (Category.assoc _ _ _).trans
     ((congrArg (fun z => infUnit.{u, v, w, t} X R F (⊤_ (Opens X)) ≫ z)
         (aug_comp_d U (infPushforwardOpens.{u, v, w, t} X R F) terminalIsTerminal)).trans
@@ -296,6 +298,7 @@ theorem augZero_comp_d (F : SheafOfModules.{w} R) :
 theorem augZero_naturality {F G : SheafOfModules.{w} R} (φ : F ⟶ G) :
     (moduleUniverseLift.{u, v, w, t} X R).map φ ≫ augZero.{u, v, w, t} X R U G =
       augZero.{u, v, w, t} X R U F ≫ ((coveringComplex.{u, v, w, t} X R U).map φ).f 0 :=
+  have := hasProducts_enlarged.{u, v, w, t} X R
   ((Category.assoc _ _ _).symm.trans
       (congrArg (fun z => z ≫ aug U (infPushforwardOpens.{u, v, w, t} X R G) terminalIsTerminal)
         (infUnit_naturality.{u, v, w, t} X R φ (⊤_ (Opens X))))).trans
@@ -369,11 +372,13 @@ instead evaluated at the section `(infUnit …).val.app (op V) x`, where every t
 determined. -/
 theorem augZero_comp_π_down (F : SheafOfModules.{w} R) (V : Opens X) (s : Fin 1 → ι)
     (x : ((moduleUniverseLift.{u, v, w, t} X R).obj F).val.obj (op V)) :
+    haveI := hasProducts_enlarged.{u, v, w, t} X R
     ((π U (infPushforwardOpens.{u, v, w, t} X R F) 0 s).val.app (op V)
         ((augZero.{u, v, w, t} X R U F).val.app (op V) x)).down =
       F.val.map (homOfLE (inf_le_inf_left V
           (leOfHom (terminal.from (inter U s))))).op
         (F.val.map (homOfLE (inf_le_left : V ⊓ (⊤_ (Opens X)) ≤ V)).op x.down) :=
+  have := hasProducts_enlarged.{u, v, w, t} X R
   congrArg ULift.down
     (hom_val_app_congr X R
       (aug_comp_π U (infPushforwardOpens.{u, v, w, t} X R F) terminalIsTerminal s) V

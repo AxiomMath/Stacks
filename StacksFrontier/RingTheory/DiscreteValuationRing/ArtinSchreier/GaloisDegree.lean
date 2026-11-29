@@ -2,7 +2,7 @@ module
 
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
-public import Mathlib.NumberTheory.RamificationInertia.Valuation
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 public import Mathlib.RingTheory.DedekindDomain.Different
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.Localization.Submodule
@@ -183,6 +183,7 @@ theorem ramification_cases_of_isGalois_of_finrank_dvd_prime
       refine ⟨inferInstance, hram m hm, ?_⟩
       have hd : Module.finrank (A ⧸ mA) (B ⧸ m) = 1 := (hres m hm).trans hf1
       refine ⟨fun x ↦ ?_⟩
+      have : Module.Free (A ⧸ mA) (B ⧸ m) := Module.Free.of_divisionRing _ _
       obtain ⟨a, rfl⟩ := ((Algebra.finrank_eq_one_iff_bijective_algebraMap).mp hd).2 x
       exact isSeparable_algebraMap a
     · have hn1 : (mA.primesOver B).ncard = 1 := by nlinarith [hnef, hp.pos]
@@ -224,9 +225,7 @@ theorem ramification_cases_of_isGalois_of_finrank_dvd_prime
     refine ⟨m, hm, hOver m hm, fun m' hm' _ ↦ huniq m' hm', ?_⟩
     let := hm
     let := hOver m hm
-    have hinert : m.inertiaDeg A = 1 := (hef ⟨m, hm.isPrime, inferInstance⟩).2.trans hf1
-    rw [Ideal.inertiaDeg_eq_of_isMaximal mA m] at hinert
-    simpa using hinert
+    exact (hef ⟨m, hm.isPrime, inferInstance⟩).2.trans hf1
 
 
 private theorem finite_artin_schreier
@@ -254,9 +253,7 @@ private theorem splits_artin_schreier
     ((X ^ p - X - C ξ : K[X]).map (algebraMap K L)).Splits := by
   let : Fact p.Prime := ⟨hp⟩
   let : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
-  let : Algebra (ZMod p) L := ZMod.algebra L p
-  have hbase : (X ^ p - X : L[X]).Splits := by
-    simpa using (GaloisField.splits_zmod_X_pow_sub_X p).map (algebraMap (ZMod p) L)
+  have hbase : (X ^ p - X : L[X]).Splits := Polynomial.splits_X_pow_char_sub_X L p
   have hshift := hbase.comp_X_sub_C z
   have heq : (X ^ p - X - C ξ : K[X]).map (algebraMap K L) =
       (X ^ p - X : L[X]).comp (X - C z) := by

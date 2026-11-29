@@ -53,7 +53,7 @@ public theorem isIso_of_bijective_app_basis {Y : Scheme.{u}} {M N : Y.Modules} (
       ⟨N.presheaf, N.isSheaf⟩ := ⟨φ.mapPresheaf⟩
   have hψ : IsIso ψ := TopCat.Sheaf.isIso_iff_isIso_basis (B := (Subtype.val : B → Y.Opens))
     (by simpa using hB) fun i =>
-      (ConcreteCategory.isIso_iff_bijective (ψ.hom.app (.op i.1))).2 (h i.1 i.2)
+      (ConcreteCategory.isIso_iff_bijective (ψ.hom.app (.op i.val))).2 (h i.val i.property)
   exact @Functor.map_isIso _ _ _ _ _ _ (TopCat.Sheaf.forget Ab.{u} Y.toTopCat) ψ hψ
 
 /-- **A sheaf of modules on a scheme whose sections over every member of a basis of opens are
@@ -109,7 +109,7 @@ public theorem bijective_psi_app {n : ℕ} (hn : 0 < n) {V : S.Opens} (hV : IsAf
     ⟨fun a a' h => DirectSum.of_injective k (congrArg Subtype.val h),
       fun z => by
         obtain ⟨a, ha⟩ :=
-          ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).mem_grading_iff V z.1).mp z.2
+          ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).mem_grading_iff V z.val).mp z.property
         exact ⟨a, Subtype.ext ha⟩⟩
   refine (Function.Bijective.of_comp_iff' (bijective_eqRec
     (fun W => (D.algebra.piece (k : ℤ)).val.obj (op W)) (D.chartData.chart_range V hV).symm)

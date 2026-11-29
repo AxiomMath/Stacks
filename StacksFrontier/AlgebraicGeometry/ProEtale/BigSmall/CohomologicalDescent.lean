@@ -111,7 +111,8 @@ public theorem projectionDirectImage_exact :
   have hp : (bigProetaleToSmallProetaleMorphism B S hS).pushforward.PreservesEpimorphisms :=
     Functor.PreservesEpimorphisms.of_iso
       (inclusionInverseImageIsoProjectionPushforward B S hS)
-  exact abelianPushforward_exact _ _ (Or.inl hp)
+  exact abelianPushforward_exact (BigProetaleOver.topology B S hS)
+    (bigProetaleToSmallProetaleMorphism B S hS) (Or.inl hp)
 
 /-- The inverse image of abelian sheaves along the pro-étale projection is left adjoint to the
 direct image. -/

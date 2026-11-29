@@ -129,16 +129,12 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the default instance search for limits of presheaves on the big fppf site times out
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_presheaf_ImpurityAffineLimitDescent
     (J : Type u) [Category.{u} J] :
     HasLimitsOfShape J ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the default instance search for pullbacks of presheaves on the big fppf site times out
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ImpurityAffineLimitDescent :

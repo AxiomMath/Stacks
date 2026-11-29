@@ -62,7 +62,7 @@ on `Z`, read as a morphism between their inverse images along `p ≫ κ`, restri
 reading of the restriction of `y` along `g`. -/
 theorem moduleHomRestrict_regroup {Z Z' P Q : AlgebraicSpaces B S hS} (κ : Z' ⟶ Z)
     (g : Q ⟶ P) (p : P ⟶ Z') (r : Q ⟶ Z') (h : g ≫ p = r)
-    {M N : Modules.{u, u} B S hS Z.1 Z.2}
+    {M N : Modules.{u, u} B S hS Z.obj Z.property}
     (y : (modulePullback B S hS p).obj ((modulePullback B S hS κ).obj M) ⟶
       (modulePullback B S hS p).obj ((modulePullback B S hS κ).obj N))
     (h' : g ≫ p ≫ κ = r ≫ κ) :
@@ -82,7 +82,8 @@ theorem moduleHomRestrict_regroup {Z Z' P Q : AlgebraicSpaces B S hS} (κ : Z' �
   rw [reassoc_of% t₁, t₂]
 
 /-- Restricting an identity gives an identity. -/
-theorem moduleHomRestrict_id {Z P Q : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS Z.1 Z.2)
+theorem moduleHomRestrict_id {Z P Q : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS Z.obj
+    Z.property)
     (g : Q ⟶ P) (p : P ⟶ Z) (q : Q ⟶ Z) (h : g ≫ p = q) :
     moduleHomRestrict M M g p q h (𝟙 _) = 𝟙 _ := by
   simp [moduleHomRestrict]
@@ -125,13 +126,13 @@ Stacks 07V7. Inverse image along the morphisms `X_T ⟶ X_{T_j}` of base changes
 
 on finitely presented modules. -/
 theorem finitePresentationModule_isColimit_baseChange :
-    (∀ (j : J) (M N : Modules.{u, u} B S hS (D.space (F.obj j)).1 (D.space (F.obj j)).2),
+    (∀ (j : J) (M N : Modules.{u, u} B S hS (D.space (F.obj j)).obj (D.space (F.obj j)).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite → ∀ φ ψ : M ⟶ N,
         (modulePullback B S hS (D.relativeMap (cT.π.app j))).map φ =
           (modulePullback B S hS (D.relativeMap (cT.π.app j))).map ψ →
         ∃ (k : J) (e : k ⟶ j), (modulePullback B S hS (D.relativeMap (F.map e))).map φ =
           (modulePullback B S hS (D.relativeMap (F.map e))).map ψ) ∧
-    (∀ (j : J) (M N : Modules.{u, u} B S hS (D.space (F.obj j)).1 (D.space (F.obj j)).2),
+    (∀ (j : J) (M N : Modules.{u, u} B S hS (D.space (F.obj j)).obj (D.space (F.obj j)).property),
       M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
       ∀ χ : (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj M ⟶
           (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj N,
@@ -139,15 +140,15 @@ theorem finitePresentationModule_isColimit_baseChange :
             (modulePullback B S hS (D.relativeMap (F.map e))).obj N),
           moduleHomRestrict M N (D.relativeMap (cT.π.app k)) (D.relativeMap (F.map e))
             (D.relativeMap (cT.π.app j)) (D.relativeMap_cone_comp F cT e) ψ = χ) ∧
-    (∀ P : Modules.{u, u} B S hS (D.space cT.pt).1 (D.space cT.pt).2,
+    (∀ P : Modules.{u, u} B S hS (D.space cT.pt).obj (D.space cT.pt).property,
       P.IsFinitePresentationOnSite →
-        ∃ (k : J) (Q : Modules.{u, u} B S hS (D.space (F.obj k)).1 (D.space (F.obj k)).2),
+        ∃ (k : J) (Q : Modules.{u, u} B S hS (D.space (F.obj k)).obj (D.space (F.obj k)).property),
           Q.IsFinitePresentationOnSite ∧
             Nonempty (P ≅ (modulePullback B S hS (D.relativeMap (cT.π.app k))).obj Q)) := by
   let G := testBaseChangeSystem D.f F
-  have hD : ∀ j, IsAlgebraicSpace B S hS (G.obj j) := fun j => (D.space (F.obj j)).2
+  have hD : ∀ j, IsAlgebraicSpace B S hS (G.obj j) := fun j => (D.space (F.obj j)).property
   let cX := (baseChangeOver D.f ⋙ Over.forget D.X ⋙ ObjectProperty.ι _).mapCone cT
-  have hX : IsAlgebraicSpace B S hS cX.pt := (D.space cT.pt).2
+  have hX : IsAlgebraicSpace B S hS cX.pt := (D.space cT.pt).property
   obtain ⟨h₁, h₂, h₃⟩ :=
     finitePresentationModule_isColimit_of_isLimit B S hS hZ G hD cX hX hAff hQc hQs hc hL
   -- the identifications of the stage spaces of Stacks 07V7 with the base changes
@@ -248,7 +249,7 @@ include hZ hAff hQc hQs hc hL in
 images to `X_T` of two finitely presented modules on `X_{T_j}` is, at a later stage `T_k`, the
 restriction of an isomorphism between the inverse images to `X_{T_k}`. -/
 theorem exists_stage_iso_of_cone (j : J)
-    (M N : Modules.{u, u} B S hS (D.space (F.obj j)).1 (D.space (F.obj j)).2)
+    (M N : Modules.{u, u} B S hS (D.space (F.obj j)).obj (D.space (F.obj j)).property)
     (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
     (χ : (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj M ≅
       (modulePullback B S hS (D.relativeMap (cT.π.app j))).obj N) :

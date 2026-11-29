@@ -237,7 +237,8 @@ private theorem exists_finsupp_relations_of_isCartesianBetweenAffines
     ∃ d : Module.BaseChange.Relations (fibredSectionRing B S hS p x) (F.val.obj (op x)) →₀
         fibredSectionRing B S hS p y,
       c.mapRange (fibredSectionRestrict g) (map_zero _) = d.sum fun k r ↦
-        r • k.1.mapRange (algebraMap (fibredSectionRing B S hS p x) (fibredSectionRing B S hS p y))
+        r • k.val.mapRange (algebraMap (fibredSectionRing B S hS p x)
+            (fibredSectionRing B S hS p y))
           (map_zero _) := by
   subst hk
   let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := p) (g ≫ f)
@@ -293,7 +294,7 @@ theorem isPresentedByGlobalSections_modulePullback_overForget
     (Stacks.SheafOfModules.FreeSheafification.isPresentedByGlobalSections_pushforward_of_terminal
       Fn hR M t ht (F.val.obj (op z))
       (Module.BaseChange.Relations (fibredSectionRing B S hS p z) (F.val.obj (op z)))
-      (fun i ↦ i) (fun k ↦ k.1) (fun k ↦ k.2) ?_ ?_).1
+      (fun i ↦ i) (fun k ↦ k.val) (fun k ↦ k.property) ?_ ?_).1
   · intro V x
     obtain ⟨Ic, y, φ, haff, -, -, hcov⟩ := exists_affine_etale_ofArrows B S hS q hq V
     refine ⟨Presieve.ofArrows y φ, hcov, ?_⟩
@@ -320,15 +321,15 @@ theorem hasFlatBaseChangePropertySheaf_of_isCartesianBetweenAffines
       (etaleModuleOfFppf B S hS p hp F) := by
   refine hasFlatBaseChangePropertySheaf_of_etaleLocal B E h S hS p hp
     (ι := {z : 𝒳 // IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z)})
-    (fun i ↦ Over.forget i.1)
-    (fun i ↦ isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp i.1)
+    (fun i ↦ Over.forget i.val)
+    (fun i ↦ isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp i.val)
     (fun y ↦ ?_) _ (fun i ↦ ?_)
   · obtain ⟨I, yy, φ, haff, het, hsurj, -⟩ := exists_affine_etale_ofArrows B S hS p hp y
     exact ⟨I, fun j ↦ ⟨yy j, haff j⟩, fun j ↦ Over.mk (𝟙 (yy j)), φ, het, hsurj⟩
   · exact hasFlatBaseChangePropertySheaf_of_isPresentedByGlobalSections B E h S hS
-      (Over.forget i.1 ⋙ p)
-      (isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp i.1)
-      (isPresentedByGlobalSections_modulePullback_overForget B S hS p hp F hF i.2)
+      (Over.forget i.val ⋙ p)
+      (isFiberedInGroupoids_overForget_comp_of_isFiberedInGroupoids B S hS p hp i.val)
+      (isPresentedByGlobalSections_modulePullback_overForget B S hS p hp F hF i.property)
 
 end Cartesian
 

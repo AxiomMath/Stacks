@@ -364,7 +364,7 @@ noncomputable abbrev syzygy : Submodule A (M →₀ A) := LinearMap.ker (freeπ 
 /-- The composite of the inclusion of `syzygy M` with `freeπ M` is zero. -/
 theorem freeπ_comp_syzygy_subtype : freeπ (A := A) M ∘ₗ (syzygy M).subtype = 0 := by
   ext x
-  exact LinearMap.mem_ker.mp x.2
+  exact LinearMap.mem_ker.mp x.property
 
 /-- The sequence `syzygy M → (M →₀ A) → M` is exact. -/
 theorem exact_syzygy_subtype_freeπ :

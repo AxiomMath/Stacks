@@ -63,10 +63,7 @@ namespace Stacks.PuncturedSpectrumPicard
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible]
-  TopCat.Sheaf
-  structureSheafRing
-  SheafOfModules.toSheaf
+attribute [local implicit_reducible]structureSheafRing SheafOfModules.toSheaf
 
 /-- `Ext`-groups of abelian sheaves on a topological space are computed in the universe of the
 sections, because the category of abelian sheaves has enough injectives. This repeats the local
@@ -135,7 +132,7 @@ theorem ideal_ker_liftCoborder_puncturedPrincipal
       Ideal.span
         {globalRestrict
           (puncturedPrincipalImmersion A f).coborderRange.toScheme
-          (puncturedPrincipalScalar A f) V.1} := by
+          (puncturedPrincipalScalar A f) V.val} := by
   rw [ker_liftCoborder_puncturedPrincipal, baseIdealSheaf_ideal, baseIdeal, Ideal.map_span,
     Set.image_singleton, Ideal.map_span, Set.image_singleton]
 
@@ -179,13 +176,13 @@ a localization is flat. This is the hypothesis `hf` of
 theorem mem_nonZeroDivisors_puncturedPrincipalScalar (hreg : IsSMulRegular A f)
     (V : (puncturedPrincipalImmersion A f).coborderRange.toScheme.affineOpens) :
     globalRestrict (puncturedPrincipalImmersion A f).coborderRange.toScheme
-        (puncturedPrincipalScalar A f) V.1 ∈
+        (puncturedPrincipalScalar A f) V.val ∈
       nonZeroDivisors
-        Γ((puncturedPrincipalImmersion A f).coborderRange.toScheme, V.1) :=
+        Γ((puncturedPrincipalImmersion A f).coborderRange.toScheme, V.val) :=
   mem_nonZeroDivisors_of_isSMulRegular
     (Stacks.Algebraization.isSMulRegular_structureSheafSections A hreg
       ((Stacks.Divisors.puncturedSpectrum A).ι ''ᵁ
-        ((puncturedPrincipalImmersion A f).coborderRange.ι ''ᵁ V.1)))
+        ((puncturedPrincipalImmersion A f).coborderRange.ι ''ᵁ V.val)))
 
 /-! ### The first half of the tag -/
 

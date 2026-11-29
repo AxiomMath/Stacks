@@ -96,7 +96,7 @@ def awayToLocalLift (g : PBase) : Localization.Away g →+* LocalLift g :=
   IsLocalization.lift (M := Submonoid.powers g)
     (g := (algebraMap NOne (LocalLift g)).comp pBaseToNOne) (by
       intro y
-      obtain ⟨k, hk⟩ := y.2
+      obtain ⟨k, hk⟩ := y.property
       have hval : ((algebraMap NOne (LocalLift g)).comp pBaseToNOne) (y : PBase) =
           (algebraMap NOne (LocalLift g) (pBaseToNOne g)) ^ k := by
         rw [← hk, RingHom.comp_apply, map_pow, map_pow]

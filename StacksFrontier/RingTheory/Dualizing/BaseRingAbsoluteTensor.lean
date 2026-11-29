@@ -87,9 +87,9 @@ arbitrary target index, which is the shape the balancing relation of Tag 09LM us
 theorem leftAction_v_coe_eq_smul (M : Bimodule (baseAlgebra R) B) {n : ℤ}
     (a : (baseAlgebra R).grading n) (p q : ℤ) (h : p + n = q) (x : M.rightModule.grading p) :
     ((show M.rightModule.grading q from
-        ((M.leftAction.1.action n a).v p q h) x) : M.rightModule.M) =
+        ((M.leftAction.val.action n a).v p q h) x) : M.rightModule.M) =
       (a : R) • (x : M.rightModule.M) := by
-  rw [baseLeftAction_unique M.rightModule.toCochainComplex M.leftAction.1]
+  rw [baseLeftAction_unique M.rightModule.toCochainComplex M.leftAction.val]
   exact baseLeftAction_v_coe B M.rightModule a p q h x
 
 /-! ### The relative tensor product over the base ring in degree zero -/

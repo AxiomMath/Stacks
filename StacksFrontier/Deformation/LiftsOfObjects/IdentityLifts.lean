@@ -81,7 +81,7 @@ public abbrev identityAutomorphismLifts
     {F : Type u₁} [Category.{v₁} F] {C : Type u} [Category.{v} C]
     {p : F ⥤ C} {A' A : C} {x' : p.Fiber A'} {x : p.Fiber A}
     (hp : IsCofiberedInGroupoids p)
-    (g : A' ⟶ A) (f : x'.1 ⟶ x.1) (hf : p.IsHomLift g f) :=
+    (g : A' ⟶ A) (f : x'.val ⟶ x.val) (hf : p.IsHomLift g f) :=
   (Discrete.functor (fun a : Aut x' =>
     (⟨pushforwardAutomorphismHom hp g f hf a⟩ :
       Discrete (Aut x)))).Fiber (⟨1⟩ : Discrete (Aut x))
@@ -93,20 +93,20 @@ public noncomputable def relativeInfinitesimalAutomorphismsEquivIdentityLifts
     {F : Type u₁} [Category.{v₁} F] {C : Type u} [Category.{v} C]
     {p : F ⥤ C} {A' A : C} {x' : p.Fiber A'} {x : p.Fiber A}
     (hp : IsCofiberedInGroupoids p)
-    (g : A' ⟶ A) (f : x'.1 ⟶ x.1) (hf : p.IsHomLift g f) :
+    (g : A' ⟶ A) (f : x'.val ⟶ x.val) (hf : p.IsHomLift g f) :
     relativeInfinitesimalAutomorphisms hp g f hf ≃
       identityAutomorphismLifts hp g f hf := by
   let φ := pushforwardAutomorphismHom hp g f hf
   refine {
-    toFun := fun a => ⟨⟨a.1⟩, ?_⟩
+    toFun := fun a => ⟨⟨a.val⟩, ?_⟩
     invFun := fun b => ⟨b.val.as, ?_⟩
     left_inv := ?_
     right_inv := ?_ }
-  · change Discrete.mk (φ a.1) = Discrete.mk 1
+  · change Discrete.mk (φ a.val) = Discrete.mk 1
     exact congrArg Discrete.mk
-      ((mem_relativeInfinitesimalAutomorphisms hp g f hf a.1).mp a.2)
+      ((mem_relativeInfinitesimalAutomorphisms hp g f hf a.val).mp a.property)
   · apply (mem_relativeInfinitesimalAutomorphisms hp g f hf _).mpr
-    have hb := congrArg Discrete.as b.2
+    have hb := congrArg Discrete.as b.property
     change φ b.val.as = 1
     exact hb
   · intro a
@@ -128,12 +128,12 @@ public noncomputable def infinitesimalAutomorphismsEquivIdentityLifts
     (hp : IsCofiberedInGroupoids p)
     (g : A₀ ⟶ Aε) (e : Aε ⟶ A₀)
     (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i) :
+    (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i) :
     let r := canonicalRetraction hp g e hpair.split i hi
     infinitesimalAutomorphisms hp g e hpair i hi ≃
-      identityAutomorphismLifts hp e r.1 r.2.1 := by
+      identityAutomorphismLifts hp e r.val r.property.1 := by
   let r := canonicalRetraction hp g e hpair.split i hi
-  exact relativeInfinitesimalAutomorphismsEquivIdentityLifts hp e r.1 r.2.1
+  exact relativeInfinitesimalAutomorphismsEquivIdentityLifts hp e r.val r.property.1
 
 /-- At a point over the residue field, infinitesimal automorphisms are the
 fibre over the identity of the automorphism functor at the dual numbers. -/
@@ -163,22 +163,22 @@ public theorem infinitesimalAutomorphisms_eq_tangentFiber
   let i := P.map j
   have hU₀ : U₀.right = A₀ := rfl
   have hUε : Uε.right = Aε := rfl
-  let ha : p.obj (P.obj U₀).1 = A₀ := (P.obj U₀).2.trans hU₀
-  let hb : p.obj (P.obj Uε).1 = Aε := (P.obj Uε).2.trans hUε
+  let ha : p.obj (P.obj U₀).val = A₀ := (P.obj U₀).property.trans hU₀
+  let hb : p.obj (P.obj Uε).val = Aε := (P.obj Uε).property.trans hUε
   have hi : p.IsHomLift g i := by
     apply IsHomLift.of_fac p g i ha hb
     simpa [i, j, U₀, Uε, ha, hb] using IsHomLift.fac p j.right i
   let ret := canonicalRetraction hp g e hpair.split i hi
-  have hret : ret.1 = P.map r := by
+  have hret : ret.val = P.map r := by
     let _ := isStronglyCocartesian_of_isCofiberedInGroupoids hp g i hi
     let _ : p.IsHomLift e (P.map r) := P.map_isHomLift r
-    let _ : p.IsHomLift e ret.1 := ret.2.1
+    let _ : p.IsHomLift e ret.val := ret.property.1
     apply Functor.IsStronglyCocartesian.ext (p := p) (f := g) (φ := i) (g := e)
     have hjr : j ≫ r = 𝟙 U₀ := by
       apply Under.UnderMorphism.ext
       simp [j, r, U₀, Uε, hpair.split]
     calc
-      i ≫ ret.1 = 𝟙 (P.obj U₀).1 := ret.2.2
+      i ≫ ret.val = 𝟙 (P.obj U₀).val := ret.property.2
       _ = i ≫ P.map r := by
         dsimp [i]
         rw [← P.map_comp j r, hjr, P.map_id]
@@ -194,20 +194,20 @@ public theorem infinitesimalAutomorphisms_eq_tangentFiber
     apply Aut.ext
     apply Iso.ext
     apply Functor.Fiber.hom_ext
-    change P.transportHom r a = 𝟙 (P.obj U₀).1
+    change P.transportHom r a = 𝟙 (P.obj U₀).val
     let _ := P.map_cocartesian r
     let _ := P.transportHom_isHomLift r a
-    let _ : p.IsHomLift (𝟙 U₀.right) (𝟙 (P.obj U₀).1) :=
-      IsHomLift.id (P.obj U₀).2
+    let _ : p.IsHomLift (𝟙 U₀.right) (𝟙 (P.obj U₀).val) :=
+      IsHomLift.id (P.obj U₀).property
     apply Functor.IsStronglyCocartesian.ext (p := p) (f := r.right)
       (φ := P.map r) (g := 𝟙 U₀.right)
     calc
       P.map r ≫ P.transportHom r a = a.asIso.hom.val ≫ P.map r := P.map_transportHom r a
       _ = P.map r := h
-      _ = P.map r ≫ 𝟙 (P.obj U₀).1 := (Category.comp_id _).symm
+      _ = P.map r ≫ 𝟙 (P.obj U₀).val := (Category.comp_id _).symm
   · intro h
     have hh := congrArg (fun z : Aut (P.obj U₀) => z.asIso.hom.val) h
-    change P.transportHom r a = 𝟙 (P.obj U₀).1 at hh
+    change P.transportHom r a = 𝟙 (P.obj U₀).val at hh
     have hsq := P.map_transportHom r a
     rw [hh, Category.comp_id] at hsq
     exact hsq.symm
@@ -593,7 +593,7 @@ public theorem elementSliceExtract_eq_of_iso
   change A' = D at hy'
   cases hy'
   change a = a'
-  let _ := i.hom.2
+  let _ := i.hom.property
   have hbase : i.hom.val.left.hom = 𝟙 D := by
     have h := IsHomLift.fac' (elementSliceProjection G b) (𝟙 D) i.hom.val
     simpa [elementSliceProjection, Functor.Elements.π] using h
@@ -608,8 +608,8 @@ public noncomputable def elementSliceRepresentative
     (G : C ⥤ Type u₂) {B D : C} (b : G.obj B) (r : D ⟶ B)
     (a : {z : G.obj D // G.map r z = b}) :
     (elementSliceProjection G b).Fiber D := by
-  let x := G.elementsMk D a.1
-  let m : x ⟶ G.elementsMk B b := Functor.Elements.homMk (x := x) r a.2
+  let x := G.elementsMk D a.val
+  let m : x ⟶ G.elementsMk B b := Functor.Elements.homMk (x := x) r a.property
   exact ⟨Over.mk m, rfl⟩
 
 /-- When `D ⟶ B` is unique, isomorphism classes in the fibre of the slice over `D` are the
@@ -644,8 +644,8 @@ public noncomputable def elementSliceKernelEquiv
         change A = D at hA
         cases hA
         dsimp [a, toKernel, elementSliceRepresentative, elementSliceExtract]
-        have hx : x = a.1 := rfl
-        have h2 : G.map r x = b := by rw [hx]; exact a.2
+        have hx : x = a.val := rfl
+        have h2 : G.map r x = b := by rw [hx]; exact a.property
         have hm : m.hom = r := hr m.hom
         have hm' : m = Functor.Elements.homMk (x := G.elementsMk D x)
             (y := G.elementsMk B b) r h2 :=
@@ -765,7 +765,7 @@ public noncomputable def infinitesimalAutomorphismsEquivTangentSpaceAtIdentity
     (automorphismFunctorCategory_isCofiberedInGroupoids P baseChange) identityPoint
   let hq := automorphismFunctorCategory_isCofiberedInGroupoids P baseChange
   let tangentCategory := BasedCategory.ofFunctor
-    (objectsOverFunctor q identityPoint.1)
+    (objectsOverFunctor q identityPoint.val)
   have hclass :
       tangentSpaceAtPoint q hq identityPoint =
         Quotient (isIsomorphicSetoid (tangentCategory.p.Fiber D)) := by
@@ -997,18 +997,18 @@ public noncomputable def infinitesimalAutomorphismsEquivTangentSpaceAtIdentity
     have hinf := infinitesimalAutomorphisms_eq_tangentFiber hp P g e hpair hbase
     change _ = MonoidHom.ker (P.transportAutHom r) at hinf
     refine {
-      toFun := fun a => ⟨P.transportAutHom m.hom a.1, ?_⟩
-      invFun := fun b => ⟨P.transportAutHom m.inv b.1, ?_⟩
+      toFun := fun a => ⟨P.transportAutHom m.hom a.val, ?_⟩
+      invFun := fun b => ⟨P.transportAutHom m.inv b.val, ?_⟩
       left_inv := ?_
       right_inv := ?_ }
-    · have ha : P.transportAutHom r a.1 = 1 := by
-        change a.1 ∈ MonoidHom.ker (P.transportAutHom r)
+    · have ha : P.transportAutHom r a.val = 1 := by
+        change a.val ∈ MonoidHom.ker (P.transportAutHom r)
         rw [← hinf]
-        exact a.2
-      change P.transportAutHom d (P.transportAutHom m.hom a.1) = 1
+        exact a.property
+      change P.transportAutHom d (P.transportAutHom m.hom a.val) = 1
       rw [htransport, ha]
       simp
-    · have hb : P.transportAutHom d b.1 = 1 := b.2
+    · have hb : P.transportAutHom d b.val = 1 := b.property
       have hback (z : Aut (P.obj Vε)) :
           P.transportAutHom r (P.transportAutHom m.inv z) =
             P.transportAutHom m₀.inv (P.transportAutHom d z) := by
@@ -1024,17 +1024,17 @@ public noncomputable def infinitesimalAutomorphismsEquivTangentSpaceAtIdentity
           _ = d := by simp
           _ = (d ≫ m₀.inv) ≫ m₀.hom := by simp
       rw [hinf]
-      change P.transportAutHom r (P.transportAutHom m.inv b.1) = 1
+      change P.transportAutHom r (P.transportAutHom m.inv b.val) = 1
       rw [hback, hb]
       simp
     · intro a
       apply Subtype.ext
-      change P.transportAut m.inv (P.transportAut m.hom a.1) = a.1
+      change P.transportAut m.inv (P.transportAut m.hom a.val) = a.val
       rw [← P.transportAut_comp]
       simp
     · intro b
       apply Subtype.ext
-      change P.transportAut m.hom (P.transportAut m.inv b.1) = b.1
+      change P.transportAut m.hom (P.transportAut m.inv b.val) = b.val
       rw [← P.transportAut_comp]
       simp
   exact eKernel.trans htangentKernel.symm

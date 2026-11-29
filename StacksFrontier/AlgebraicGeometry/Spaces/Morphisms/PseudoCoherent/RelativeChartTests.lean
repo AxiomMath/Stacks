@@ -68,6 +68,10 @@ applied to a covering with one member.
 * [Stacks Project, Tag 09VF](https://stacks.math.columbia.edu/tag/09VF)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -76,8 +80,6 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 universe w u
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 

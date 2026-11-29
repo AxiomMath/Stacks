@@ -90,12 +90,6 @@ def constantModuleFunctor :
   Stacks.SheafOfModules.Constant.constantModuleSheafFunctor J (R := Λ) ⋙
     SheafOfModules.restrictScalars (constantRingSheafIso' J Λ).symm.inv
 
-/-- Restriction of scalars along the inverse of `constantRingSheafIso'` is an equivalence of
-categories of sheaves of modules. -/
-instance :
-    (SheafOfModules.restrictScalars.{u} (constantRingSheafIso' J Λ).symm.inv).IsEquivalence :=
-  Stacks.SheafOfModules.isEquivalence_restrictScalars_inv _
-
 /-- The constant sheaf of modules functor is left exact. -/
 instance : PreservesFiniteLimits (constantModuleFunctor J Λ) := by
   have h2 : PreservesFiniteLimits
@@ -106,15 +100,21 @@ instance : PreservesFiniteLimits (constantModuleFunctor J Λ) := by
     (Stacks.SheafOfModules.Constant.preservesFiniteLimits_constantModuleSheafFunctor J (R := Λ)) h2
 
 /-- The constant sheaf of modules functor is right exact. -/
-instance : PreservesFiniteColimits (constantModuleFunctor J Λ) :=
+theorem preservesFiniteColimits_constantModuleFunctor :
+    PreservesFiniteColimits (constantModuleFunctor J Λ) :=
   @comp_preservesFiniteColimits _ _ _ _ _ _ _ _
     (Stacks.SheafOfModules.Constant.preservesFiniteColimits_constantModuleSheafFunctor J (R := Λ))
     (Stacks.SheafOfModules.preservesFiniteColimits_restrictScalars_inv _)
 
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantModuleFunctor
+
 /-- The constant sheaf of modules functor is additive. -/
-instance : (constantModuleFunctor J Λ).Additive :=
+theorem additive_constantModuleFunctor : (constantModuleFunctor J Λ).Additive :=
   letI := preservesBinaryBiproducts_of_preservesBinaryCoproducts (constantModuleFunctor J Λ)
   Functor.additive_of_preservesBinaryBiproducts (constantModuleFunctor J Λ)
+
+attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
 
 /-- **`Λ̲` is the constant sheaf of modules on `Λ`.** -/
 def constantModuleFunctorUnitIso :
@@ -254,8 +254,8 @@ theorem constantIdealSheaf_le_idealOfGlobalSections (I : Ideal Λ) {r : ℕ} (g 
   refine SheafOfModules.Submodule.generatedBy_le
     (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (constant J Λ).O))
     (fun p : I × Cᵒᵖ => p.2) (fun p => constantSectionRingHom J Λ p.2 p.1) fun p => ?_
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun Λ).1 (hg p.1.2)
-  have h : constantSectionRingHom J Λ p.2 p.1.1 ∈ Ideal.span (Set.range
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun Λ).1 (hg p.1.property)
+  have h : constantSectionRingHom J Λ p.2 p.1.val ∈ Ideal.span (Set.range
       (restrictGlobalSections (constant J Λ) (fun i => constantGlobalSection J Λ (g i)) p.2)) := by
     rw [← hc]
     simp only [smul_eq_mul, map_sum, map_mul]

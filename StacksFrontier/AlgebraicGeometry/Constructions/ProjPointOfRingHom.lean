@@ -175,7 +175,7 @@ theorem point_comp_map {A' τ : Type u} [CommRing A'] [SetLike τ A'] [AddSubgro
     {ℬ : ℕ → τ} [GradedRing ℬ] (f : 𝒜 →+*ᵍ ℬ)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f)
     (φ : A' →+* B) (s : A) {d : ℕ} (hs : s ∈ 𝒜 d) (hd : 0 < d) (hu : IsUnit (φ (f s))) :
-    point ℬ φ (f s) (f.2 hs) hd hu ≫ Proj.map f hf =
+    point ℬ φ (f s) (f.map_mem hs) hd hu ≫ Proj.map f hf =
       point 𝒜 (φ.comp (f : A →+* A')) s hs hd hu := by
   unfold point
   rw [Category.assoc, Proj.awayι_comp_map f hf hd s hs, ← Category.assoc,

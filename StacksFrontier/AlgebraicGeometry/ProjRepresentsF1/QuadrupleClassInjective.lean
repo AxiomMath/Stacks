@@ -86,7 +86,6 @@ namespace Stacks.AlgebraicGeometry.ProjRepresentsF1
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 /-! ### The two cancellations, in an arbitrary category -/
 

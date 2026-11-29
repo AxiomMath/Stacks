@@ -99,12 +99,12 @@ theorem positiveWeilIdeal_stalk_genericPoint_eq_top [IsIntegral X] (D : WeilDivi
   obtain ⟨W, hW, hηW, -⟩ :=
     exists_isAffineOpen_mem_and_subset (U := ⊤) (x := genericPoint X) trivial
   rw [IdealSheafData.stalk_eq_map_germ _ (genericPoint X) ⟨W, hW⟩ hηW, positiveWeilIdeal_ideal,
-    show Ideal.map (X.presheaf.germ (⟨W, hW⟩ : X.affineOpens).1 (genericPoint X) hηW).hom
+    show Ideal.map (X.presheaf.germ (⟨W, hW⟩ : X.affineOpens).val (genericPoint X) hηW).hom
         (∏ Z ∈ (finite_primeDivisors_meeting_affine D ⟨W, hW⟩).toFinset,
           Z.idealSheaf.ideal ⟨W, hW⟩ ^ (D.val Z).toNat) =
         ∏ Z ∈ (finite_primeDivisors_meeting_affine D ⟨W, hW⟩).toFinset,
           (Z.idealSheaf.ideal ⟨W, hW⟩ ^ (D.val Z).toNat).map
-            (X.presheaf.germ (⟨W, hW⟩ : X.affineOpens).1 (genericPoint X) hηW).hom from
+            (X.presheaf.germ (⟨W, hW⟩ : X.affineOpens).val (genericPoint X) hηW).hom from
       map_prod (Ideal.mapHom _) _ _]
   refine (Finset.prod_eq_one fun Z _ => ?_).trans Ideal.one_eq_top
   rw [Ideal.map_pow,
@@ -215,7 +215,7 @@ theorem weilDivisorClassOfInvertibleSheaf_comap_positiveWeilIdeal (D : WeilDivis
     Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk
       W.coheight_genericPoint
   rw [weilDivisorRestrictEquiv_apply_val, positiveWeilDivisor_apply]
-  exact (ord_algebraMap_eq_of_span_eq_maximalIdeal_pow W.genericPoint W.coheight_genericPoint c _
+  exact (ord_algebraMap_eq_of_span_eq_maximalIdeal_pow W.genericPoint c _
     (hc.symm.trans (stalk_comap_positiveWeilIdeal_genericPoint U hU D W))).symm
 
 end CodimensionTwoComplement

@@ -97,7 +97,7 @@ theorem isRelativeCycle_of_relativeCycleWeight_eq_nsmul {X S : Scheme.{u}} (f : 
     (α' (genericPoint (Spec (.of R))))
   set β := cycleClassMap f' 0 b with hβdef
   have hβrel : IsRelativeCycle f' 0 β := by
-    have h1 := (relativeCycleClassMap (r := 0) f' b).2
+    have h1 := (relativeCycleClassMap (r := 0) f' b).property
     rw [mem_relativeCycles] at h1
     rwa [relativeCycleClassMap_val f' b] at h1
   -- `w_β - n · (w ∘ p)` is a weighting vanishing above the generic point, hence zero.

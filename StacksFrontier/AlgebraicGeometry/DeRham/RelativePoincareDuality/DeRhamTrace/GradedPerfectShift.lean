@@ -13,6 +13,10 @@ shift followed by the shift of the pairing induced by `h`. This file is kept lig
 complex-level shift isomorphisms are expensive to elaborate next to the duality files.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -25,9 +29,7 @@ universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
 
-attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
 
 variable (D : RelativeDualitySituation.{u})
 

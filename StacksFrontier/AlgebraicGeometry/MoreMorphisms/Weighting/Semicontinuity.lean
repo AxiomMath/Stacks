@@ -148,7 +148,7 @@ theorem lowerSemicontinuous_separableDegreeWeightedFiberSum
     fun i j hij ↦ hdisj (Set.mem_univ i) (Set.mem_univ j) hij
   have hcover' : ∀ p : P, ∃ k, p ∈ D k := by
     intro p
-    have hp : p ∈ ⋃ k : Option A, (D k).1 := by rw [hcover]; trivial
+    have hp : p ∈ ⋃ k : Option A, (D k).carrier := by rw [hcover]; trivial
     exact Set.mem_iUnion.mp hp
   have hfiniteP : ∀ u, (π ⁻¹' {u}).Finite := fun u ↦
     finite_preimage_singleton_of_isPullback f fst π U.toBase

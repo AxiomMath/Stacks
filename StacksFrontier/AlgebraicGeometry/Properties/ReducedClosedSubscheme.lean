@@ -76,8 +76,8 @@ theorem eq_vanishingIdeal_of_isReduced_subscheme {X : Scheme.{u}}
   apply Scheme.IdealSheafData.ext
   funext U
   change I.ideal U = (I.ideal U).radical
-  let V : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ U.1
-  have hVaff : IsAffineOpen V := IsAffineOpen.preimage U.2 I.subschemeι
+  let V : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ U.val
+  have hVaff : IsAffineOpen V := IsAffineOpen.preimage U.property I.subschemeι
   have : IsReduced (V : Scheme) := isReduced_of_isOpenImmersion V.ι
   have : _root_.IsReduced Γ(I.subscheme, V) :=
     (affine_isReduced_iff (.of Γ(I.subscheme, V))).mp

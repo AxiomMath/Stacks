@@ -376,8 +376,8 @@ private theorem idealSheafData_stalk_of_subsingleton {K : Type u} [Field K]
         (I.ideal ⟨⊤, isAffineOpen_top T⟩) := by
   classical
   let Utop : T.affineOpens := ⟨⊤, isAffineOpen_top T⟩
-  change (⨆ U : T.affineOpens, ⨆ h : t ∈ U.1,
-    Ideal.map (T.presheaf.germ U.1 t h).hom (I.ideal U)) = _
+  change (⨆ U : T.affineOpens, ⨆ h : t ∈ U.val,
+    Ideal.map (T.presheaf.germ U.val t h).hom (I.ideal U)) = _
   apply le_antisymm
   · apply iSup_le
     intro U
@@ -385,7 +385,7 @@ private theorem idealSheafData_stalk_of_subsingleton {K : Type u} [Field K]
     intro h
     have hU' : U = Utop := Subtype.ext (opens_eq_top_of_mem_of_subsingleton h)
     subst U
-    have : h = (by simp [Utop] : t ∈ Utop.1) := Subsingleton.elim _ _
+    have : h = (by simp [Utop] : t ∈ Utop.val) := Subsingleton.elim _ _
     subst h
     rfl
   · exact le_iSup_of_le Utop (le_iSup_of_le (by simp [Utop]) le_rfl)

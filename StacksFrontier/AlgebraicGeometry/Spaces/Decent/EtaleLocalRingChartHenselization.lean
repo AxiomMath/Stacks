@@ -246,7 +246,7 @@ by an elementary étale neighborhood is taken is the distinguished point of that
 the lift of the geometric point factors through the residue-field point of it. -/
 theorem chartPoint_smallEtaleNeighborhood (hxbar : xbar.LiesOver x) :
     chartPoint B S hS X (U.smallEtaleNeighborhood xbar hxbar) = U.point := by
-  have h : (U.scheme.left.1.fromSpecResidueField U.point).base
+  have h : (U.scheme.left.obj.fromSpecResidueField U.point).base
       (((BigFppfOver.toScheme B S hS).map (U.liftResidueField xbar hxbar)).base
         (closedPoint xbar.val.carrier)) = U.point :=
     Scheme.fromSpecResidueField_apply _ _
@@ -260,14 +260,14 @@ field of that local ring. -/
 stalk"]
 theorem exists_algebra_isHenselization_etaleLocalRing_elementary (hxbar : xbar.LiesOver x)
     (κsep : Type u) [Field κsep]
-    [instAlg : Algebra (ResidueField (U.scheme.left.1.presheaf.stalk U.point : Type u)) κsep]
-    [instSep : IsSepClosure (ResidueField (U.scheme.left.1.presheaf.stalk U.point : Type u))
+    [instAlg : Algebra (ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u)) κsep]
+    [instSep : IsSepClosure (ResidueField (U.scheme.left.obj.presheaf.stalk U.point : Type u))
       κsep] :
     letI : IsLocalRing (etaleLocalRing B S hS X xbar : Type (u + 1)) :=
       isLocalRing_etaleLocalRing B S hS X hX xbar
-    ∃ alg : Algebra (U.scheme.left.1.presheaf.stalk U.point : Type u)
+    ∃ alg : Algebra (U.scheme.left.obj.presheaf.stalk U.point : Type u)
         (etaleLocalRing B S hS X xbar : Type (u + 1)),
-      @IsHenselization (U.scheme.left.1.presheaf.stalk U.point : Type u) _ _ κsep _ _
+      @IsHenselization (U.scheme.left.obj.presheaf.stalk U.point : Type u) _ _ κsep _ _
         (etaleLocalRing B S hS X xbar : Type (u + 1)) _
         (isLocalRing_etaleLocalRing B S hS X hX xbar) alg :=
   @exists_algebra_isHenselization_etaleLocalRing_chart B S hS X hX xbar

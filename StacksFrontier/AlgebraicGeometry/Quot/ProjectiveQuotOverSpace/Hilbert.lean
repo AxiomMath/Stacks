@@ -65,7 +65,7 @@ local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBa
 /-- **The reading on `ℙⁿ_T` of a module on the base change `X_T`**: pull back along
 `h_{ℙⁿ_T} ≅ X_T` and take the Zariski reading on the scheme `ℙⁿ_T`. -/
 abbrev reading (T : Space.SchemesOver D.Y) :
-    Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).1 (D.space T).2 ⥤
+    Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).obj (D.space T).property ⥤
       ((𝒯).obj (projectiveSite B n T.left)).Modules :=
   Space.modulePullback B integerBase B.contains_integerBase (spaceIso E T).hom ⋙
     ((Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
@@ -75,7 +75,8 @@ abbrev reading (T : Space.SchemesOver D.Y) :
 
 /-- The pullback of a quasi-coherent module on `X_T` along `h_{ℙⁿ_T} ≅ X_T` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modulePullback_spaceIso (T : Space.SchemesOver D.Y)
-    (M : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).1 (D.space T).2)
+    (M : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).obj
+        (D.space T).property)
     (hM : M.IsQuasicoherentOnSite) :
     ((Space.modulePullback B integerBase B.contains_integerBase (spaceIso E T).hom).obj
       M).IsQuasicoherentOnSite :=
@@ -84,7 +85,8 @@ theorem isQuasicoherentOnSite_modulePullback_spaceIso (T : Space.SchemesOver D.Y
 
 /-- **Finite presentation passes to the reading** (Stacks 05VG). -/
 theorem isFinitePresentation_reading (T : Space.SchemesOver D.Y)
-    (M : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).1 (D.space T).2)
+    (M : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).obj
+        (D.space T).property)
     (hM : M.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite M) :
     ((reading E T).obj M).IsFinitePresentation := by
   have hN := isQuasicoherentOnSite_modulePullback_spaceIso E T M hM
@@ -99,7 +101,8 @@ theorem isFinitePresentation_reading (T : Space.SchemesOver D.Y)
 quasi-coherent module `M` on `X_T`, the reading on `ℙⁿ_{T'}` of `(X_{T'} ⟶ X_T)^* M` is the
 inverse image along `ℙⁿ_{T'} ⟶ ℙⁿ_T` of the reading of `M`. -/
 def readingPullbackIso {T' T : Space.SchemesOver D.Y} (h : T' ⟶ T)
-    (M : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).1 (D.space T).2)
+    (M : Space.Modules.{u, u} B integerBase B.contains_integerBase (D.space T).obj
+        (D.space T).property)
     (hM : M.IsQuasicoherentOnSite) :
     (reading E T').obj ((Space.modulePullback B integerBase B.contains_integerBase
         (D.relativeMap h)).obj M) ≅

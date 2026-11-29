@@ -73,11 +73,11 @@ public def degreeZeroDerivations {k : Type w} {P : Type (max w m)}
     simp
   add_mem' := by
     intro D E hD hE d x hx
-    rw [Derivation.add_apply]
+    rw [add_apply]
     exact (grading d).add_mem (hD d x hx) (hE d x hx)
   neg_mem' := by
     intro D hD d x hx
-    rw [Derivation.neg_apply]
+    rw [neg_apply]
     exact (grading d).neg_mem (hD d x hx)
 
 /-! ### Derivations and automorphisms of the dual numbers -/
@@ -350,17 +350,17 @@ private theorem residueFiber_hom_map_bijective
       (ProjectiveGradedAlgebra.projection.{u, w, w, max w m} (Λ := Λ) (k := k))
       (specialFiber (Λ := Λ) P grading)).Fiber
         (residueFieldObject.{u, w, w} Λ k)} :
-    Function.Bijective x₀.1.hom.map := by
-  let X := x₀.1.left
+    Function.Bijective x₀.val.hom.map := by
+  let X := x₀.val.left
   let Y := specialFiber (Λ := Λ) P grading
-  have hbase : X.base = residueFieldObject.{u, w, w} Λ k := x₀.2
+  have hbase : X.base = residueFieldObject.{u, w, w} Λ k := x₀.property
   have hX : IsField X.base := by
     rw [hbase]
     exact isField_residueFieldObject
   have hY : IsField Y.base := by
     dsimp [Y, specialFiber]
     exact Field.toIsField k
-  exact gradedHom_map_bijective_of_field_bases hX hY x₀.1.hom
+  exact gradedHom_map_bijective_of_field_bases hX hY x₀.val.hom
 
 /-- An identification of a graded algebra with the special fibre, along a morphism to it, sends
 homogeneous elements back to homogeneous elements of the same degree. -/
@@ -473,18 +473,18 @@ private def gradedFiberAut
     {Z : ProjectiveGradedAlgebra.{u, w, w, max w m} Λ k}
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection Z).Fiber A)
-    (a : x.1.left.carrier ≃ₐ[x.1.left.base] x.1.left.carrier)
-    (ha : ∀ d y, a y ∈ x.1.left.grading d ↔ y ∈ x.1.left.grading d)
-    (hr : ∀ y, x.1.hom.map (a y) = x.1.hom.map y) : Aut x := by
-  let mk (a' : x.1.left.carrier ≃ₐ[x.1.left.base] x.1.left.carrier)
-      (ha' : ∀ d y, y ∈ x.1.left.grading d → a' y ∈ x.1.left.grading d)
-      (hr' : ∀ y, x.1.hom.map (a' y) = x.1.hom.map y) :
+    (a : x.val.left.carrier ≃ₐ[x.val.left.base] x.val.left.carrier)
+    (ha : ∀ d y, a y ∈ x.val.left.grading d ↔ y ∈ x.val.left.grading d)
+    (hr : ∀ y, x.val.hom.map (a y) = x.val.hom.map y) : Aut x := by
+  let mk (a' : x.val.left.carrier ≃ₐ[x.val.left.base] x.val.left.carrier)
+      (ha' : ∀ d y, y ∈ x.val.left.grading d → a' y ∈ x.val.left.grading d)
+      (hr' : ∀ y, x.val.hom.map (a' y) = x.val.hom.map y) :
       x ⟶ x := by
-    let f := gradedAlgEquivHom x.1.left a' ha'
-    have hf : f ≫ x.1.hom = x.1.hom :=
+    let f := gradedAlgEquivHom x.val.left a' ha'
+    have hf : f ≫ x.val.hom = x.val.hom :=
       ProjectiveGradedAlgebra.Hom.ext (Category.id_comp _) (RingHom.ext hr')
     refine ⟨Over.homMk f hf, ?_⟩
-    apply IsHomLift.of_fac' _ _ _ x.2 x.2
+    apply IsHomLift.of_fac' _ _ _ x.property x.property
     simp [f, gradedAlgEquivHom, ProjectiveGradedAlgebra.projection]
   refine ⟨mk a (fun d y hy => (ha d y).2 hy) hr,
     mk a.symm (fun d y hy => (ha d (a.symm y)).1 (by simpa using hy))
@@ -498,7 +498,7 @@ private theorem gradedFiberAut_base
     {Z : ProjectiveGradedAlgebra.{u, w, w, max w m} Λ k}
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection Z).Fiber A) (a : Aut x) :
-    a.asIso.hom.val.left.base = 𝟙 x.1.left.base := by
+    a.asIso.hom.val.left.base = 𝟙 x.val.left.base := by
   have := a.asIso.hom.property
   simpa [ProjectiveGradedAlgebra.projection] using
     IsHomLift.fac' (objectsOverFunctor ProjectiveGradedAlgebra.projection Z) (𝟙 A) a.asIso.hom.val
@@ -509,9 +509,9 @@ private theorem gradedFiberAut_map_algebraMap
     {Z : ProjectiveGradedAlgebra.{u, w, w, max w m} Λ k}
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection Z).Fiber A) (a : Aut x)
-    (s : x.1.left.base) :
-    a.asIso.hom.val.left.map (algebraMap x.1.left.base x.1.left.carrier s) =
-      algebraMap x.1.left.base x.1.left.carrier s := by
+    (s : x.val.left.base) :
+    a.asIso.hom.val.left.map (algebraMap x.val.left.base x.val.left.carrier s) =
+      algebraMap x.val.left.base x.val.left.carrier s := by
   have hh := a.asIso.hom.val.left.map_smul s 1
   rw [gradedFiberAut_base x a] at hh
   simpa [Algebra.smul_def] using hh
@@ -592,50 +592,50 @@ private theorem coordinates_of_lift
     (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
     (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
     (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1)
+    (i : x₀.val ⟶ xε.val)
     (hi : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).IsHomLift g i) :
-    ∃ (E : xε.1.left.carrier ≃+* DualNumber P) (c : xε.1.left.base ≃+* DualNumber k),
+    ∃ (E : xε.val.left.carrier ≃+* DualNumber P) (c : xε.val.left.base ≃+* DualNumber k),
       (∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y) ∧
-      (∀ d y, y ∈ xε.1.left.grading d ↔
+      (∀ d y, y ∈ xε.val.left.grading d ↔
         (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d) ∧
-      (∀ y, (E y).fst = xε.1.hom.map y) ∧
-      (∀ t, (c t).fst = xε.1.left.base.residueEquiv (IsLocalRing.residue _ t)) ∧
+      (∀ y, (E y).fst = xε.val.hom.map y) ∧
+      (∀ t, (c t).fst = xε.val.left.base.residueEquiv (IsLocalRing.residue _ t)) ∧
       (∀ q, ∃ x, E (i.left.map x) = TrivSqZeroExt.inl q) := by
-  let a : x₀.1.left.carrier ≃+* P :=
-    RingEquiv.ofBijective x₀.1.hom.map (residueFiber_hom_map_bijective P grading)
-  have hb₀ : x₀.1.left.base = residueFieldObject.{u, w, w} Λ k := x₀.2
-  have hbε : xε.1.left.base = Aε := xε.2
-  have hfield : IsField x₀.1.left.base := by
+  let a : x₀.val.left.carrier ≃+* P :=
+    RingEquiv.ofBijective x₀.val.hom.map (residueFiber_hom_map_bijective P grading)
+  have hb₀ : x₀.val.left.base = residueFieldObject.{u, w, w} Λ k := x₀.property
+  have hbε : xε.val.left.base = Aε := xε.property
+  have hfield : IsField x₀.val.left.base := by
     rw [hb₀]
     exact isField_residueFieldObject
-  let b : x₀.1.left.base ≃+* k := RingEquiv.ofBijective x₀.1.hom.base.hom.toRingHom
-    (artinianLocalAlgHom_bijective_of_isField _ _ hfield (Field.toIsField k) x₀.1.hom.base)
+  let b : x₀.val.left.base ≃+* k := RingEquiv.ofBijective x₀.val.hom.base.hom.toRingHom
+    (artinianLocalAlgHom_bijective_of_isField _ _ hfield (Field.toIsField k) x₀.val.hom.base)
   obtain ⟨b₀, bε, hg, he, _⟩ := hpair
   let B := (ringEquivOfIso (eqToIso hb₀)).trans b₀.toRingEquiv
   let C := (ringEquivOfIso (eqToIso hbε)).trans bε.toRingEquiv
-  have hC (r : x₀.1.left.base) : C (i.left.base.hom r) = TrivSqZeroExt.inl (B r) := by
+  have hC (r : x₀.val.left.base) : C (i.left.base.hom r) = TrivSqZeroExt.inl (B r) := by
     have := hi
     have hh := (IsHomLift.commSq
       (objectsOverFunctor ProjectiveGradedAlgebra.projection
         (specialFiber (Λ := Λ) P grading)) g i).w
     have hh' : i.left.base ≫ eqToHom hbε = eqToHom hb₀ ≫ g := hh
-    have hh'' := congrArg (fun f : x₀.1.left.base ⟶ Aε => f.hom r) hh'
+    have hh'' := congrArg (fun f : x₀.val.left.base ⟶ Aε => f.hom r) hh'
     change (eqToHom hbε).hom (i.left.base.hom r) = g.hom ((eqToHom hb₀).hom r) at hh''
     change bε ((eqToHom hbε).hom (i.left.base.hom r)) = _
     rw [hh'']
     exact AlgHom.congr_fun hg ((eqToHom hb₀).hom r)
   let c := C.trans (dualNumberRingEquiv (B.symm.trans b))
-  have hc (r : x₀.1.left.base) : c (i.left.base.hom r) = TrivSqZeroExt.inl (b r) := by
+  have hc (r : x₀.val.left.base) : c (i.left.base.hom r) = TrivSqZeroExt.inl (b r) := by
     change dualNumberRingEquiv (B.symm.trans b) (C (i.left.base.hom r)) = _
     rw [hC]
     ext <;> simp [dualNumberRingEquiv, dualNumberRingHom]
-  obtain ⟨E, hf, hs, hm⟩ := gradedHom_coordinates P grading i.left x₀.1.hom
+  obtain ⟨E, hf, hs, hm⟩ := gradedHom_coordinates P grading i.left x₀.val.hom
     a (fun _ => rfl) b (fun _ => rfl) c hc
-  have hres (t : xε.1.left.base) :
-      (c t).fst = xε.1.left.base.residueEquiv (IsLocalRing.residue _ t) := by
-    let F : xε.1.left.base ⟶ residueFieldBase Λ k :=
-      eqToHom hbε ≫ e ≫ eqToHom hb₀.symm ≫ x₀.1.hom.base
+  have hres (t : xε.val.left.base) :
+      (c t).fst = xε.val.left.base.residueEquiv (IsLocalRing.residue _ t) := by
+    let F : xε.val.left.base ⟶ residueFieldBase Λ k :=
+      eqToHom hbε ≫ e ≫ eqToHom hb₀.symm ≫ x₀.val.hom.base
     have hF : (c t).fst = F.hom t := by
       change (dualNumberRingHom (B.symm.trans b).toRingHom (C t)).fst = _
       rw [dualNumberRingHom_fst]
@@ -657,7 +657,7 @@ private theorem coordinates_of_lift
       rfl
     rw [hF]
     exact (residueFieldBase_residueEquiv_residue Λ k (F.hom t)).symm.trans (F.residue_comm t)
-  exact ⟨E, c, hs, hm, gradedHom_coordinates_reduction P grading i.left x₀.1.hom xε.1.hom i.w
+  exact ⟨E, c, hs, hm, gradedHom_coordinates_reduction P grading i.left x₀.val.hom xε.val.hom i.w
     a (fun _ => rfl) b (fun _ => rfl) c hc E hf hs, hres,
     fun q => ⟨a.symm q, by rw [hf, a.apply_symm_apply]⟩⟩
 
@@ -678,18 +678,18 @@ private noncomputable def coordinateDerivationAut
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).Fiber A)
-    (E : x.1.left.carrier ≃+* DualNumber P)
-    (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.carrier ≃+* DualNumber P)
+    (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hm : ∀ d y, y ∈ x.1.left.grading d ↔
+    (hm : ∀ d y, y ∈ x.val.left.grading d ↔
       (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d)
-    (hr : ∀ y, (E y).fst = x.1.hom.map y)
+    (hr : ∀ y, (E y).fst = x.val.hom.map y)
     (D : degreeZeroDerivations grading) : Aut x := by
   let ar := (E.trans (derivationDualNumberAlgEquiv D.val).toRingEquiv).trans E.symm
-  have har (y : x.1.left.carrier) :
+  have har (y : x.val.left.carrier) :
       E (ar y) = derivationDualNumberAlgHom D.val (E y) :=
     E.apply_symm_apply _
-  let a : x.1.left.carrier ≃ₐ[x.1.left.base] x.1.left.carrier :=
+  let a : x.val.left.carrier ≃ₐ[x.val.left.base] x.val.left.carrier :=
     { ar with
       commutes' := fun s => by
         apply E.injective
@@ -717,13 +717,13 @@ private theorem coordinateDerivationAut_apply
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).Fiber A)
-    (E : x.1.left.carrier ≃+* DualNumber P)
-    (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.carrier ≃+* DualNumber P)
+    (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hm : ∀ d y, y ∈ x.1.left.grading d ↔
+    (hm : ∀ d y, y ∈ x.val.left.grading d ↔
       (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d)
-    (hr : ∀ y, (E y).fst = x.1.hom.map y)
-    (D : degreeZeroDerivations grading) (y : x.1.left.carrier) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map y)
+    (D : degreeZeroDerivations grading) (y : x.val.left.carrier) :
     E ((coordinateDerivationAut P grading x E c hs hm hr D).asIso.hom.val.left.map y) =
       derivationDualNumberAlgHom D.val (E y) := E.apply_symm_apply _
 
@@ -736,12 +736,12 @@ private theorem coordinateDerivationAut_injective
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).Fiber A)
-    (E : x.1.left.carrier ≃+* DualNumber P)
-    (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.carrier ≃+* DualNumber P)
+    (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hm : ∀ d y, y ∈ x.1.left.grading d ↔
+    (hm : ∀ d y, y ∈ x.val.left.grading d ↔
       (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d)
-    (hr : ∀ y, (E y).fst = x.1.hom.map y) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map y) :
     Function.Injective (coordinateDerivationAut P grading x E c hs hm hr) := by
   intro D D' he
   apply Subtype.ext
@@ -766,16 +766,16 @@ private theorem exists_coordinateDerivationAut_eq
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).Fiber A)
-    (E : x.1.left.carrier ≃+* DualNumber P)
-    (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.carrier ≃+* DualNumber P)
+    (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hm : ∀ d y, y ∈ x.1.left.grading d ↔
+    (hm : ∀ d y, y ∈ x.val.left.grading d ↔
       (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d)
-    (hr : ∀ y, (E y).fst = x.1.hom.map y) (a : Aut x) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map y) (a : Aut x) :
     ∃ D, coordinateDerivationAut P grading x E c hs hm hr D = a := by
   let fr : DualNumber P →+* DualNumber P :=
     E.toRingHom.comp (a.asIso.hom.val.left.map.comp E.symm.toRingHom)
-  have hbase (s : x.1.left.base) : fr (dualNumberRingHom (algebraMap k P) (c s)) =
+  have hbase (s : x.val.left.base) : fr (dualNumberRingHom (algebraMap k P) (c s)) =
       dualNumberRingHom (algebraMap k P) (c s) := by
     rw [← map_algebraMap_of_map_smul E _ hs]
     change E (a.asIso.hom.val.left.map (E.symm (E (algebraMap _ _ s)))) = _
@@ -790,8 +790,8 @@ private theorem exists_coordinateDerivationAut_eq
         DualNumber.eps := by ext <;> simp [dualNumberRingHom]
     change fr DualNumber.eps = DualNumber.eps
     simpa only [hh'] using hbase (c.symm DualNumber.eps)
-  have hared (y : x.1.left.carrier) :
-      x.1.hom.map (a.asIso.hom.val.left.map y) = x.1.hom.map y :=
+  have hared (y : x.val.left.carrier) :
+      x.val.hom.map (a.asIso.hom.val.left.map y) = x.val.hom.map y :=
     RingHom.congr_fun (congrArg ProjectiveGradedAlgebra.Hom.map a.asIso.hom.val.w) y
   have hred (p : P) : (f (TrivSqZeroExt.inl p)).fst = p := by
     change (E (a.asIso.hom.val.left.map (E.symm (TrivSqZeroExt.inl p)))).fst = p
@@ -829,12 +829,12 @@ private noncomputable def coordinateAutEquiv
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).Fiber A)
-    (E : x.1.left.carrier ≃+* DualNumber P)
-    (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.carrier ≃+* DualNumber P)
+    (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hm : ∀ d y, y ∈ x.1.left.grading d ↔
+    (hm : ∀ d y, y ∈ x.val.left.grading d ↔
       (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d)
-    (hr : ∀ y, (E y).fst = x.1.hom.map y) :
+    (hr : ∀ y, (E y).fst = x.val.hom.map y) :
     Multiplicative (degreeZeroDerivations grading) ≃* Aut x := by
   let F : Multiplicative (degreeZeroDerivations grading) →* Aut x :=
     { toFun := fun D => coordinateDerivationAut P grading x E c hs hm hr D.toAdd
@@ -873,19 +873,19 @@ private theorem coordinateDerivationAut_pushforward
     {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
     (x : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).Fiber A)
-    (E : x.1.left.carrier ≃+* DualNumber P)
-    (c : x.1.left.base ≃+* DualNumber k)
+    (E : x.val.left.carrier ≃+* DualNumber P)
+    (c : x.val.left.base ≃+* DualNumber k)
     (hs : ∀ s y, E (s • y) = dualNumberRingHom (algebraMap k P) (c s) * E y)
-    (hm : ∀ d y, y ∈ x.1.left.grading d ↔
+    (hm : ∀ d y, y ∈ x.val.left.grading d ↔
       (E y).fst ∈ grading d ∧ (E y).snd ∈ grading d)
-    (hr : ∀ y, (E y).fst = x.1.hom.map y)
-    (hres : ∀ t, (c t).fst = x.1.left.base.residueEquiv (IsLocalRing.residue _ t))
-    (s : A ⟶ A) (j : x.1 ⟶ x.1)
+    (hr : ∀ y, (E y).fst = x.val.hom.map y)
+    (hres : ∀ t, (c t).fst = x.val.left.base.residueEquiv (IsLocalRing.residue _ t))
+    (s : A ⟶ A) (j : x.val ⟶ x.val)
     (hj : (objectsOverFunctor ProjectiveGradedAlgebra.projection
       (specialFiber (Λ := Λ) P grading)).IsHomLift s j)
-    (lam : k) (c' : x.1.left.base)
-    (hc' : x.1.left.base.residueEquiv (IsLocalRing.residue _ c') = lam)
-    (hjbase : ∀ t ∈ IsLocalRing.maximalIdeal x.1.left.base, j.left.base.hom t = c' * t)
+    (lam : k) (c' : x.val.left.base)
+    (hc' : x.val.left.base.residueEquiv (IsLocalRing.residue _ c') = lam)
+    (hjbase : ∀ t ∈ IsLocalRing.maximalIdeal x.val.left.base, j.left.base.hom t = c' * t)
     (hjinl : ∀ q, E (j.left.map (E.symm (TrivSqZeroExt.inl q))) = TrivSqZeroExt.inl q)
     (D D' : degreeZeroDerivations grading) (hD' : D'.val = lam • D.val) :
     pushforwardAutomorphismHom
@@ -893,10 +893,10 @@ private theorem coordinateDerivationAut_pushforward
         (coordinateDerivationAut P grading x E c hs hm hr D) =
       coordinateDerivationAut P grading x E c hs hm hr D' := by
   let J : DualNumber P → DualNumber P := fun z => E (j.left.map (E.symm z))
-  let t₀ : x.1.left.base := c.symm DualNumber.eps
-  have ht₀ : t₀ ∈ IsLocalRing.maximalIdeal x.1.left.base := by
+  let t₀ : x.val.left.base := c.symm DualNumber.eps
+  have ht₀ : t₀ ∈ IsLocalRing.maximalIdeal x.val.left.base := by
     rw [← IsLocalRing.residue_eq_zero_iff]
-    apply (ArtinianLocalAlgCat.residueEquiv x.1.left.base).injective
+    apply (ArtinianLocalAlgCat.residueEquiv x.val.left.base).injective
     rw [← hres, map_zero]
     change (c (c.symm DualNumber.eps)).fst = 0
     rw [RingEquiv.apply_symm_apply]
@@ -939,7 +939,7 @@ private theorem coordinateDerivationAut_pushforward
   change pushforwardEndomorphism hp.cofibered s j hj a = b.asIso.hom.val
   let := hj
   let := isStronglyCocartesian_of_isCofiberedInGroupoids hp.cofibered s j hj
-  have : p.IsHomLift (𝟙 A) b.asIso.hom.val := b.asIso.hom.2
+  have : p.IsHomLift (𝟙 A) b.asIso.hom.val := b.asIso.hom.property
   apply Functor.IsStronglyCocartesian.ext p s j (𝟙 A)
   rw [← hom_comp_eq_comp_pushforwardEndomorphism hp.cofibered s j hj a]
   apply Over.OverMorphism.ext
@@ -979,7 +979,7 @@ public noncomputable def infinitesimalAutomorphismGroupEquivDegreeZeroDerivation
     (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
     (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
     (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1)
+    (i : x₀.val ⟶ xε.val)
     (hi : (objectsOverFunctor
       (ProjectiveGradedAlgebra.projection.{u, w, w, max w m} (Λ := Λ) (k := k))
       (specialFiber (Λ := Λ) P grading)).IsHomLift g i) :
@@ -1020,7 +1020,7 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquiv_pushforward_eq_smul
     (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
     (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
     (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1)
+    (i : x₀.val ⟶ xε.val)
     (hi : (objectsOverFunctor
       (ProjectiveGradedAlgebra.projection.{u, w, w, max w m} (Λ := Λ) (k := k))
       (specialFiber (Λ := Λ) P grading)).IsHomLift g i) :
@@ -1032,7 +1032,7 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquiv_pushforward_eq_smul
           (∀ t : Aε, (φ t).1 = Aε.residueEquiv (IsLocalRing.residue Aε t)) ∧
           (∀ t : k, φ (s.hom (φ.symm (TrivSqZeroExt.inl t))) = TrivSqZeroExt.inl t) ∧
           φ (s.hom (φ.symm DualNumber.eps)) = c • DualNumber.eps) →
-        ∀ (j : xε.1 ⟶ xε.1) (hj : (objectsOverFunctor
+        ∀ (j : xε.val ⟶ xε.val) (hj : (objectsOverFunctor
             (ProjectiveGradedAlgebra.projection.{u, w, w, max w m} (Λ := Λ) (k := k))
             (specialFiber (Λ := Λ) P grading)).IsHomLift s j),
           i ≫ j = i →
@@ -1061,7 +1061,7 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquiv_pushforward_eq_smul
       rw [← map_mul, ← map_mul, ← hye, AlgEquiv.symm_apply_apply]
     rw [hsy, map_mul, h2, h3, map_mul, AlgEquiv.apply_symm_apply, hye]
     ext <;> simp
-  have hbε : xε.1.left.base = Aε := xε.2
+  have hbε : xε.val.left.base = Aε := xε.property
   have hw : j.left.base ≫ eqToHom hbε = eqToHom hbε ≫ s := by
     have := hj
     exact (IsHomLift.commSq (objectsOverFunctor ProjectiveGradedAlgebra.projection
@@ -1082,14 +1082,14 @@ public theorem exists_infinitesimalAutomorphismGroupMulEquiv_pushforward_eq_smul
     intro q
     obtain ⟨y, hy⟩ := hinl q
     rw [← hy, E.symm_apply_apply]
-    have hy' := congrArg (fun f : x₀.1 ⟶ xε.1 => f.left.map y) hij
+    have hy' := congrArg (fun f : x₀.val ⟶ xε.val => f.left.map y) hij
     change j.left.map (i.left.map y) = i.left.map y at hy'
     rw [hy']
   let D := Multiplicative.toAdd (Φ a)
   have ha : a.val = coordinateDerivationAut P grading xε E cc hs hm hr D := (hΦ a).symm
   let D' : degreeZeroDerivations grading := ⟨c • D.val, fun d y hy => by
-    rw [Derivation.smul_apply]
-    exact (grading d).smul_mem c (D.2 d y hy)⟩
+    rw [smul_apply]
+    exact (grading d).smul_mem c (D.property d y hy)⟩
   have hpush := coordinateDerivationAut_pushforward P grading xε E cc hs hm hr hres s j hj
     c c' hc' hjbase hjinl D D' rfl
   refine ⟨⟨pushforwardAutomorphismHom

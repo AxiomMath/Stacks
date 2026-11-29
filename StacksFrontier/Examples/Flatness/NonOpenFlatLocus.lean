@@ -462,7 +462,7 @@ public theorem fstEv_eq (i : ℤ) : fstEv i = ev i := by
 `ev i a`: writing `a = c(t) + Σ c_{j,b} u_j^b`, the `i`-th coordinate is
 `c(i) + Σ_b c_{i,b} X^b`. -/
 public theorem coeff_zero_cmp (i : ℤ) (a : A) : (cmp i a).coeff 0 = ev i a := by
-  have h := (nfHom a).2.1 i
+  have h := (nfHom a).property.1 i
   rw [cmp_apply, h, ← fstEv_eq i]
   simp [fstEv]
 
@@ -692,7 +692,8 @@ public theorem u_notMem_sq (m : ℤ) :
     linear_combination (algebraMap A (Aloc m) (u m) * algebraMap A (Aloc m) (u m)) * hspec -
       algebraMap A (Aloc m) (s : A) * hz'
   obtain ⟨s', hs'⟩ := (IsLocalization.map_eq_zero_iff (pIdeal m).primeCompl (Aloc m) _).mp hzero
-  exact key (fun hc ↦ s.2 (mem_pIdeal_iff.mpr hc)) (fun hc ↦ s'.2 (mem_pIdeal_iff.mpr hc)) hs'
+  exact key (fun hc ↦ s.property (mem_pIdeal_iff.mpr hc))
+    (fun hc ↦ s'.property (mem_pIdeal_iff.mpr hc)) hs'
 
 /-! ### Flatness of the localized fibre -/
 
@@ -752,7 +753,7 @@ public theorem pt_zero_mem_closure : pt 0 ∈ closure (pt '' {m : ℤ | 1 ≤ m}
   have hcroot : ∀ m : ℤ, 1 ≤ m → ((nfHom a : Amb).1).IsRoot ((m : ℤ) : ℚ) := by
     intro m hm
     have h1 : (cmp m a).coeff 0 = ev m a := coeff_zero_cmp m a
-    have h2 : (cmp m a).coeff 0 = ((nfHom a : Amb).1).eval ((m : ℤ) : ℚ) := (nfHom a).2.1 m
+    have h2 : (cmp m a).coeff 0 = ((nfHom a : Amb).1).eval ((m : ℤ) : ℚ) := (nfHom a).property.1 m
     rw [Polynomial.IsRoot, ← h2, h1, hev m hm]
   have hinf : {x : ℚ | ((nfHom a : Amb).1).IsRoot x}.Infinite :=
     Set.Infinite.mono (s := (fun m : ℤ ↦ ((m : ℤ) : ℚ)) '' {m : ℤ | 1 ≤ m})
@@ -760,7 +761,7 @@ public theorem pt_zero_mem_closure : pt 0 ∈ closure (pt '' {m : ℤ | 1 ≤ m}
       (Set.Infinite.image (fun x _ y _ h ↦ by exact_mod_cast h) (Set.Ici_infinite (1 : ℤ)))
   have hc0 : (nfHom a : Amb).1 = 0 :=
     Polynomial.eq_zero_of_infinite_isRoot _ hinf
-  have h2 : (cmp 0 a).coeff 0 = ((nfHom a : Amb).1).eval ((0 : ℤ) : ℚ) := (nfHom a).2.1 0
+  have h2 : (cmp 0 a).coeff 0 = ((nfHom a : Amb).1).eval ((0 : ℤ) : ℚ) := (nfHom a).property.1 0
   exact mem_pIdeal_iff.mpr (by rw [← coeff_zero_cmp 0 a, h2, hc0, Polynomial.eval_zero])
 
 /-! ### Statement 5: the flat locus is not open -/
@@ -779,17 +780,17 @@ public def ptSet : Set (PrimeSpectrum A) := Set.range pt
 
 /-- **Statement 5.** The flat locus of `F` is **not open** in the subspace
 `{p_m : m : ℤ}` of `Spec A`. -/
-public theorem not_isOpen_flatLocus : ¬ IsOpen {x : ptSet | IsFlatAt x.1} := by
+public theorem not_isOpen_flatLocus : ¬ IsOpen {x : ptSet | IsFlatAt x.val} := by
   intro hopen
   obtain ⟨V, hV, hVW⟩ := isOpen_induced_iff.mp hopen
-  have h0 : (⟨pt 0, ⟨0, rfl⟩⟩ : ptSet) ∈ {x : ptSet | IsFlatAt x.1} :=
+  have h0 : (⟨pt 0, ⟨0, rfl⟩⟩ : ptSet) ∈ {x : ptSet | IsFlatAt x.val} :=
     isFlatAt_pt_of_nonpos le_rfl
   have h0V : pt 0 ∈ V := by
     rw [← hVW] at h0
     exact h0
   obtain ⟨x, hxV, m, hm, hxm⟩ := mem_closure_iff.mp pt_zero_mem_closure V hV h0V
   have hmV : pt m ∈ V := by rw [hxm]; exact hxV
-  have hmem : (⟨pt m, ⟨m, rfl⟩⟩ : ptSet) ∈ {x : ptSet | IsFlatAt x.1} := by
+  have hmem : (⟨pt m, ⟨m, rfl⟩⟩ : ptSet) ∈ {x : ptSet | IsFlatAt x.val} := by
     rw [← hVW]
     exact hmV
   exact not_isFlatAt_pt_of_pos hm hmem

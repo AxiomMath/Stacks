@@ -202,10 +202,10 @@ theorem contractRight_comp_gradedProj {z : 𝔇.H X ⊗[F] 𝔇.H X} {N m : ℤ}
     by_cases hm : s.2 = m
     · have h1 : s.1 = N - m := by omega
       rw [LinearMap.comp_apply, LinearMap.comp_apply, Submodule.subtype_apply,
-        hproj (hm ▸ b.2), ← h1, hproj a.2]
-    · rw [LinearMap.comp_apply, LinearMap.comp_apply, hproj0 b.2 hm]
+        hproj (hm ▸ b.property), ← h1, hproj a.property]
+    · rw [LinearMap.comp_apply, LinearMap.comp_apply, hproj0 b.property hm]
       have h1 : s.1 ≠ N - m := by omega
-      rw [hproj0 a.2 h1]
+      rw [hproj0 a.property h1]
       simp
 
 end Coordinate

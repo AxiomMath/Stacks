@@ -32,6 +32,13 @@ family of coordinate functionals (`Crystalline.IsCoordinateDual`), write
   crystals in quasi-coherent modules is determined by the map it induces on `M = lim_e Γ(T_e, ℱ)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open scoped TensorProduct

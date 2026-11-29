@@ -152,8 +152,9 @@ private theorem isAffine_of_irreducibleSpace_of_not_isProper {k : Type u} [Field
   refine
     Stacks.AffineNoProperComponent.isAffine_of_topologicalKrullDim_le_one_of_forall_not_isProper
       k g hdim fun Z _ hP ↦ hg ?_
-  have hZ : Z.1 = Set.univ :=
-    Set.eq_univ_of_univ_subset (Z.2.2 (IrreducibleSpace.isIrreducible_univ _) (Set.subset_univ _))
+  have hZ : Z.val = Set.univ :=
+    Set.eq_univ_of_univ_subset (Z.property.2 (IrreducibleSpace.isIrreducible_univ _)
+        (Set.subset_univ _))
   have : Surjective (Stacks.AffineNoProperComponent.componentIdealSheafData Z).subschemeι := by
     rw [surjective_iff, ← Set.range_eq_univ,
       Stacks.AffineNoProperComponent.range_subschemeι_componentIdealSheafData, hZ]

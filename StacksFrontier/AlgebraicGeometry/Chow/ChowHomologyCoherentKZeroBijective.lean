@@ -252,7 +252,7 @@ theorem surjective_liftBaseChange (h1 : IsDimensionTriangular C f ch)
           smul_eq_mul, mul_one]
       · rw [LinearMap.liftBaseChange_tmul]
         change q • (ch (x : CoherentKZero X)) j = 0
-        rw [h1.apply_eq_zero ch hj x.2, smul_zero]
+        rw [h1.apply_eq_zero ch hj x.property, smul_zero]
     | add a b ha hb =>
       obtain ⟨v, hv1, hv2⟩ := ha
       obtain ⟨w, hw1, hw2⟩ := hb

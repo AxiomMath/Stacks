@@ -70,7 +70,7 @@ theorem exists_hom_nonpositiveEndomorphismDGA_bijective_cohomologyMap_algebraHom
             (DGCategory.nonpositive (dgCategory.{u, u, u} B)) Q).algebra.grading n),
           endomorphismAlgebraHom B Q n ⟨φ.toAlgebraHom a, φ.map_grading n a a.property⟩ =
             ((DGCategory.homRepresentation
-              (DGCategory.nonpositive (dgCategory.{u, u, u} B)) Q).algebraHom n a).1 := by
+              (DGCategory.nonpositive (dgCategory.{u, u, u} B)) Q).algebraHom n a).val := by
   refine DGCategory.exists_hom_nonpositive_bijective_cohomologyMap_algebraHom
     (dgCategory.{u, u, u} B) Q (endomorphismRepresentation B Q) ?_
   intro n hn a ha

@@ -223,7 +223,7 @@ private lemma hasCentredDominatingTail_of_transcendental_residue (n : ℕ)
       (contractedPoints l).ncard ≤ n → HasCentredDominatingTail W l := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ihm =>
+  | ind m ihm =>
     intro S T _ _ _ _ hNagataS hdimS hlocalS l _ hl hdimT W hW y hy hly e a b hb hab hu hm hcard
     obtain ⟨S', q, _, _, _, hNagataS', hlocalS', hqbir, hdimS', hs, hprincipal⟩ :=
       exists_normalizedBlowUpOutside_at_closed_point hNagataS hdimS hlocalS (l y) hly
@@ -269,7 +269,7 @@ private theorem hasCentredDominatingTail_of_normal
   classical
   generalize hn : (contractedPoints f).ncard = n
   induction n using Nat.strong_induction_on generalizing X Y with
-  | h n ih =>
+  | ind n ih =>
     by_cases hbad : (contractedPoints f).Nonempty
     · obtain ⟨y, hy, hfy⟩ := hbad
       have hycodim := codimension_eq_one_of_nonclosed_of_not_generic hdimY y hy

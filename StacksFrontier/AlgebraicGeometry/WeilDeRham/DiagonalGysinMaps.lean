@@ -27,6 +27,10 @@ retraction. This file packages the three composites as maps
   `Stacks.WeilDeRham.sectionSndGysin`: the Gysin maps of `Δ`, `j` and `j'` on classes of `X`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite

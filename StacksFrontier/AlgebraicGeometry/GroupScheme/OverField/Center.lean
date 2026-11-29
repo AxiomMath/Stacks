@@ -96,7 +96,7 @@ points with that domain. -/
 @[sga "3 I 2.3.6" "special case", sga "3 VIII 6.5" "partial, special case"]
 private def centralPointSubgroup {S : Scheme.{u}} (G : Grp (Over S)) (T : Over S) :
     Subgroup (T ⟶ G.X) where
-  carrier := IsCentralPoint G
+  carrier := {h | IsCentralPoint G h}
   one_mem' := fun U f x ↦ by simp
   mul_mem' := by
     intro h₁ h₂ hh₁ hh₂ U f x

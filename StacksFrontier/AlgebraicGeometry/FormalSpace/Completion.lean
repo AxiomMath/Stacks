@@ -145,23 +145,23 @@ def completionMap {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ X)
     (T : Set (points B S hS X)) :
     (completionSubfunctor B S hS X' (pointsMap B S hS X' f ⁻¹' T)).toFunctor ⟶
       (completionSubfunctor B S hS X T).toFunctor where
-  app U := ↾fun x => ⟨ULift.up (f.app U x.1.down), by
-    change HasImageIn B S hS X T U.unop (f.app U x.1.down)
+  app U := ↾fun x => ⟨ULift.up (f.app U x.val.down), by
+    change HasImageIn B S hS X T U.unop (f.app U x.val.down)
     intro p
-    have hp := x.2 p
+    have hp := x.property p
     change pointsMap B S hS X' f
-      ((⟨p.carrier, p.contained, p.toBase, X'.map p.value.op x.1.down⟩ :
+      ((⟨p.carrier, p.contained, p.toBase, X'.map p.value.op x.val.down⟩ :
         FieldValuedPoint B S hS X').class B S hS X') ∈ T at hp
     rw [pointsMap_class] at hp
     convert hp using 1
     congr 1
     congr 1
-    exact (NatTrans.naturality_apply f p.value.op x.1.down).symm⟩
+    exact (NatTrans.naturality_apply f p.value.op x.val.down).symm⟩
   naturality U V i := by
     ext x
     apply Subtype.ext
     apply ULift.ext
-    exact NatTrans.naturality_apply f i x.1.down
+    exact NatTrans.naturality_apply f i x.val.down
 
 /-- The morphism of completions `X'_{/|f|⁻¹ T} ⟶ X_{/T}` induced by a morphism
 `f : X' ⟶ X`. -/
@@ -216,9 +216,9 @@ private theorem completionSubfunctor_square_isPullback
     (b := (NatTrans.app ((completionSubfunctor B S hS X T).ι) U))).2
   refine ⟨by ext z; rfl, fun a b h => Subtype.ext h.left, ?_⟩
   intro x y h
-  have hval : f.app U x.down = y.1.down := congrArg ULift.down h
+  have hval : f.app U x.down = y.val.down := congrArg ULift.down h
   refine ⟨⟨x, ?_⟩, ?_, ?_⟩
-  · exact (hasImageIn_preimage_iff B S hS f T U.unop x.down).2 (hval ▸ y.2)
+  · exact (hasImageIn_preimage_iff B S hS f T U.unop x.down).2 (hval ▸ y.property)
   · rfl
   · exact Subtype.ext (ULift.ext hval)
 

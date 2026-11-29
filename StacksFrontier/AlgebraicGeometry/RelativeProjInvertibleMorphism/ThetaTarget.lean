@@ -377,7 +377,7 @@ theorem targetOpen_le (V : S.Opens) (hV : IsAffineOpen V)
     obtain ⟨w, -, hw⟩ := hy
     exact ⟨w, hw⟩)
   change (P.coveringOpen.ι ≫ f).base ((P.toBase ⁻¹ᵁ V).ι.base p) ∈ V
-  exact p.2
+  exact p.property
 
 /-- The preimage of the target open in `f^{-1}(V)` lies in the source open. -/
 theorem preimage_targetOpen_le (V : S.Opens) (hV : IsAffineOpen V)

@@ -137,7 +137,7 @@ noncomputable def restrictModuleToSmallEtaleInverseImageForgetIso :
 /-- The map on sections of `restrictModuleToSmallEtaleInverseImageForgetIso`, at one small étale
 object. -/
 noncomputable def restrictModuleToSmallEtaleInverseImageMap
-    (W : (SmallEtale E (q.obj (f.obj x)).left.1
+    (W : (SmallEtale E (q.obj (f.obj x)).left.obj
       (contains_base B E h S hS q (f.obj x)))ᵒᵖ) :
     ↥((restrictModuleToSmallEtale B E h S hS (f ⋙ q) hp x (etaleTopology B)
         (etaleTopology_le_topology B)
@@ -149,7 +149,7 @@ noncomputable def restrictModuleToSmallEtaleInverseImageMap
 
 /-- The map on sections is the component of `restrictModuleToSmallEtaleInverseImageForgetIso`. -/
 theorem restrictModuleToSmallEtaleInverseImageMap_eq
-    (W : (SmallEtale E (q.obj (f.obj x)).left.1
+    (W : (SmallEtale E (q.obj (f.obj x)).left.obj
       (contains_base B E h S hS q (f.obj x)))ᵒᵖ)
     (a : (restrictModuleToSmallEtale B E h S hS (f ⋙ q) hp x (etaleTopology B)
       (etaleTopology_le_topology B)
@@ -163,7 +163,7 @@ theorem restrictModuleToSmallEtaleInverseImageMap_eq
 /-- On sections over `W`, `restrictModuleToSmallEtaleInverseImageMap` is restriction of sections
 of `G` along the comparison arrow of `existsUnique_inverseImageComparisonLift`. -/
 private theorem restrictModuleToSmallEtaleInverseImageMap_eq_map
-    (W : (SmallEtale E (q.obj (f.obj x)).left.1
+    (W : (SmallEtale E (q.obj (f.obj x)).left.obj
       (contains_base B E h S hS q (f.obj x)))ᵒᵖ)
     (y : (restrictModuleToSmallEtale B E h S hS (f ⋙ q) hp x (etaleTopology B)
       (etaleTopology_le_topology B)
@@ -186,7 +186,7 @@ private theorem restrictModuleToSmallEtaleInverseImageMap_eq_map
 
 /-- The map `restrictModuleToSmallEtaleInverseImageMap` on sections is additive. -/
 theorem restrictModuleToSmallEtaleInverseImageMap_add
-    (W : (SmallEtale E (q.obj (f.obj x)).left.1
+    (W : (SmallEtale E (q.obj (f.obj x)).left.obj
       (contains_base B E h S hS q (f.obj x)))ᵒᵖ)
     (a b : (restrictModuleToSmallEtale B E h S hS (f ⋙ q) hp x (etaleTopology B)
       (etaleTopology_le_topology B)
@@ -204,9 +204,9 @@ theorem restrictModuleToSmallEtaleInverseImageMap_add
 /-- The map `restrictModuleToSmallEtaleInverseImageMap` on sections is compatible with the scalar
 actions. -/
 theorem restrictModuleToSmallEtaleInverseImageMap_smul
-    (W : (SmallEtale E (q.obj (f.obj x)).left.1
+    (W : (SmallEtale E (q.obj (f.obj x)).left.obj
       (contains_base B E h S hS q (f.obj x)))ᵒᵖ)
-    (r : (SmallEtale.structureSheaf E (q.obj (f.obj x)).left.1
+    (r : (SmallEtale.structureSheaf E (q.obj (f.obj x)).left.obj
       (contains_base B E h S hS q (f.obj x))).obj.obj W)
     (a : (restrictModuleToSmallEtale B E h S hS (f ⋙ q) hp x (etaleTopology B)
       (etaleTopology_le_topology B)
@@ -222,7 +222,7 @@ theorem restrictModuleToSmallEtaleInverseImageMap_smul
     isEquivalence_overPost B S hS q hq (f.obj x)
   have hQeq : (Over.post (X := x) ((f ⋙ q) ⋙ Over.forget (B.obj hS))).IsEquivalence :=
     isEquivalence_overPost B S hS (f ⋙ q) hp x
-  let V := (smallEtaleInclusion B E h (q.obj (f.obj x)).left.1
+  let V := (smallEtaleInclusion B E h (q.obj (f.obj x)).left.obj
     (contains_base B E h S hS q (f.obj x))).obj W.unop
   let bb := (Over.post (X := x) ((f ⋙ q) ⋙ Over.forget (B.obj hS))).inv.obj V
   let Isrc := localStructurePresheafIso B E h S hS (f ⋙ q) hp x (etaleTopology B)
@@ -309,10 +309,10 @@ theorem isLocallyQuasicoherent_modulePullback
   · intro y
     let eModule := restrictModuleToSmallEtaleInverseImageIso.{u, v, w, v', w', m}
       B E h S hS q hq f hp G hG.1 hf y
-    let Rsmall := SmallEtale.structureSheaf E (q.obj (f.obj y)).left.1
+    let Rsmall := SmallEtale.structureSheaf E (q.obj (f.obj y)).left.obj
       (contains_base B E h S hS q (f.obj y))
     obtain ⟨hMtar, hQCtar⟩ := hG.2 (f.obj y)
-    have hMsrc : Presheaf.IsSheaf (SmallEtale.topology E (q.obj (f.obj y)).left.1
+    have hMsrc : Presheaf.IsSheaf (SmallEtale.topology E (q.obj (f.obj y)).left.obj
         (contains_base B E h S hS q (f.obj y)))
         (restrictModuleToSmallEtale B E h S hS (f ⋙ q) hp y (etaleTopology B)
           (etaleTopology_le_topology B)

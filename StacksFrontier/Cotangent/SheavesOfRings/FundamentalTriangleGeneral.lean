@@ -38,6 +38,14 @@ extensions of scalars. The product `B × D` is written `prodObj J B D` in the co
 * [Stacks Project, Tag 08SY](https://stacks.math.columbia.edu/tag/08SY)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
+  CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite Simplicial
@@ -126,7 +134,11 @@ lemma prodSndSummandComplex_map_eq_zero
 `e_D L_{prodObj J B D/A'} ⟶ L_{D/A'}` is a quasi-isomorphism. -/
 theorem quasiIso_prodSndCotangentComparison (f₀ : A' ⟶ prodObj J B D) (g₁ : A' ⟶ B) (g' : A' ⟶ D)
     (hf₀ : f₀ = prodRingHom J g₁ g') (hsq : f₀ ≫ (prodSndHom J B D) = 𝟙 A' ≫ g') :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     QuasiIso (prodSndCotangentComparison.{u, v, w} J f₀ g' hsq) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   subst hf₀
   have hbp : ∀ (P : Sheaf J CommRingCat.{max u v w})
       (X Y : CochainComplex (targetModules.{u, v, w} J P) ℤ), HasBinaryBiproduct X Y :=
@@ -563,12 +575,18 @@ summand functor `Mod(B × D) ⥤ Mod(D)` carries it to the triangle of `A ⟶ B 
 ⊗^L_B D)[1]` with the canonical first two arrows, in `D(D)`, on any site; the first vertex is
 identified with `L_{B/A} ⊗^L_B D` by `CategoryTheory.Sheaf.baseChangedCotangentComplexDerivedIso`"]
 theorem exists_distTriang_towerCotangent
-    [HasDerivedCategory.{t} (targetModules.{u, v, w} J D)] :
+    [haveI := hasSheafifyAddCommGrpCat.{u, v, w} J;
+     haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J;
+     HasDerivedCategory.{t} (targetModules.{u, v, w} J D)] :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ∃ δ : cotangentComplexDerived.{u, v, w, t} J h ⟶
         (DerivedCategory.Q.obj (baseChangedCotangentComplex.{u, v, w} J g h))⟦(1 : ℤ)⟧,
       Triangle.mk (DerivedCategory.Q.map (towerCotangentBaseChange.{u, v, w} J g h))
           (DerivedCategory.Q.map (towerCotangentChangeOfBase.{u, v, w} J g h)) δ ∈
         distTriang (DerivedCategory (targetModules.{u, v, w} J D)) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   let := HasDerivedCategory.standard (targetModules.{u, v, w} J (prodObj J B D))
   obtain ⟨δ', hT'⟩ := exists_distTriang_towerCotangent_of_injective J g (prodGraph J h)
     (injective_prodGraph J h)

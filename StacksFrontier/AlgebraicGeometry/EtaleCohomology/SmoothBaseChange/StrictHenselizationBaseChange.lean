@@ -76,7 +76,7 @@ theorem isPushout_strictHenselizationBaseChange :
   let s := x.map f
   let p : ∀ a : etaleNeighborhoodAffineIndex B S hS s,
       (etaleNeighborhoodAffineDiagram B S hS s).obj a ⟶ S :=
-    fun a => B.inclusion.map ((etaleNeighborhoodAffineInclusion B S hS s).obj a).1.obj.hom
+    fun a => B.inclusion.map ((etaleNeighborhoodAffineInclusion B S hS s).obj a).obj.obj.hom
   have : ∀ a, LocallyOfFiniteType (p a) := fun a => inferInstance
   have : ∀ a, LocallyQuasiFinite (p a) := fun a => (locallyQuasiFinite_of_etale (p a)).2
   exact isPushout_etaleLocalRingHom_of_limit B hX hS
@@ -85,7 +85,7 @@ theorem isPushout_strictHenselizationBaseChange :
     (IsPullback.of_hasPullback f (strictHenselizationToBase B S hS s)) p
     (strictHenselizationAffineCone_π_comp_hom_eq B S hS s)
     (fun {i j} a => (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map
-      ((etaleNeighborhoodAffineInclusion B S hS s).map a).1.hom.w))
+      ((etaleNeighborhoodAffineInclusion B S hS s).map a).hom.hom.w))
     (strictHenselizationBaseChangePoint B hS f x)
 
 /-! ### The strict henselizations of the base agree -/

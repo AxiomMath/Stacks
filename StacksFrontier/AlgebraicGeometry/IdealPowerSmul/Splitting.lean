@@ -92,7 +92,7 @@ theorem hasSupportSplitting (X : Scheme.{u}) [IsNoetherian X] :
     refine notMem_supp_cokernel (closedIdeal Z) n F
       (U := ⟨(Z₂ : Set X)ᶜ, hZ₂.isOpen_compl⟩) x hxZ ?_ hx
     intro W hW
-    have hemp : W.2.fromSpec ⁻¹' (Z : Set X) = ∅ :=
+    have hemp : W.property.fromSpec ⁻¹' (Z : Set X) = ∅ :=
       Set.eq_empty_iff_forall_notMem.mpr fun p hp ↦ hW (fromSpec_mem W p) hp
     exact (congrArg PrimeSpectrum.vanishingIdeal hemp).trans PrimeSpectrum.vanishingIdeal_empty
 

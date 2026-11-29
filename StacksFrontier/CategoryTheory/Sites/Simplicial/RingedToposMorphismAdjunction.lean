@@ -78,7 +78,7 @@ end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedTopos.{u, u, u}} {Y : RingedTopos.{u, u, u}}
+variable {X : RingedSite.{u, u, u}} {Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

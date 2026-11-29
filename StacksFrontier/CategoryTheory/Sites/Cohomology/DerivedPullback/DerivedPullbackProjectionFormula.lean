@@ -149,7 +149,7 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 universe c c'
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
-variable {X : RingedTopos.{u, c, u}} {Y : RingedTopos.{u, c', u}}
+variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -451,8 +451,8 @@ private theorem gmf_lchase {C : Type*} [Category C] {A0 A1 A2 A3 A4 B0 B1 B2 B3 
 
 section GMF
 
-variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X.toRingedSite)
-  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y.toRingedSite)
+variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X)
+  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y)
 
 /-- The left side of `derivedPullbackTensorIso_hom_app_comp_comparisonRight`. -/
 private abbrev gmfLeft
@@ -704,8 +704,8 @@ end GMF
 
 section Main
 
-variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X.toRingedSite)
-  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y.toRingedSite)
+variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X)
+  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y)
   {E : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O) ⥤
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)}
   [hEa : E.Additive] [hEl : PreservesFiniteLimits E] [hEc : PreservesFiniteColimits E]
@@ -827,7 +827,7 @@ private abbrev kMap
     (TX.tensor.obj
         (G.mapDerivedCategory.obj (E.mapDerivedCategory.obj (DerivedCategory.Q.obj W)))).obj
         (G.mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ⟶
-      DerivedCategory.Q.obj (((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      DerivedCategory.Q.obj (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj
           ((E.mapHomologicalComplex (ComplexShape.up ℤ)).obj W))).obj
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=

@@ -48,17 +48,17 @@ variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
+  [IsNoetherian X.obj]
   {O O' : Type} [CommRing O] [Algebra ℤ_[ℓ] O] [CommRing O'] [Algebra ℤ_[ℓ] O']
   (F : LAdicSheaf.CoefficientSheaf B X ℓ O) (F' : LAdicSheaf.CoefficientSheaf B X ℓ O')
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
   (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [Algebra O E] [Algebra O' E]
@@ -136,8 +136,8 @@ theorem rationalIsogeny_rationalRingHom (e : E)
       G.rationalRingHom f j kbar i E (e * (ℓ : E) ^ m) w =
         (ℓ ^ m : ℕ) • G.rationalRingHom f j kbar i E e w := by
     intro R _ _ _ _ G w
-    rw [map_mul, Module.End.mul_apply, map_pow, map_natCast, ← Nat.cast_pow,
-      Module.End.natCast_apply, map_nsmul]
+    rw [map_mul, mul_apply_eq_comp, map_pow, map_natCast, ← Nat.cast_pow,
+      natCast_apply_eq_smul, map_nsmul]
   have hmain : (ℓ ^ m : ℕ) • c (F.rationalRingHom f j kbar i E e v) =
       (ℓ ^ m : ℕ) • F'.rationalRingHom f j kbar i E e (c v) := by
     rw [← map_nsmul c, ← hR F v, ← hR F' (c v), ho]

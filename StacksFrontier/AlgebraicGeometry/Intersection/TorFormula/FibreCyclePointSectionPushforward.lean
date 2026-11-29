@@ -245,7 +245,7 @@ theorem properPushforward_intersectionProductCycle_eq_pointFiberCycle
     [IsIntegral W.subscheme] (d : ℕ) (hY : IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase p W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt)) :
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
@@ -298,7 +298,7 @@ proper pushforward along `pr : X ×_S ℙ¹_S ⟶ X` of the Section 43.14 inters
 theorem properPushforward_intersectionProductCycle_eq_pointFiberCycle_of_isRegular
     (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase p W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt)) :
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=

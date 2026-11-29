@@ -75,6 +75,10 @@ Stacks 089P (1) built on it is
 * [Stacks Project, Tag 087X](https://stacks.math.columbia.edu/tag/087X)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderExtensions
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite ZeroObject
@@ -171,9 +175,11 @@ theorem isZero_coherentAdicZero : IsZero (coherentAdicZero B S hS F hF 𝓘) := 
 
 /-- **The category `Coh(F, 𝓘)` of coherent adic systems on an algebraic space has a zero
 object.** -/
-instance hasZeroObject_coherentAdicSystems :
+theorem hasZeroObject_coherentAdicSystems :
     HasZeroObject (CoherentAdicSystems B S hS F hF 𝓘) :=
   (isZero_coherentAdicZero B S hS F hF 𝓘).hasZeroObject
+
+attribute [local instance] AlgebraicGeometry.Space.hasZeroObject_coherentAdicSystems
 
 /-! ### Sections of a biproduct -/
 
@@ -340,19 +346,21 @@ end Biprod
 
 /-- **Two coherent adic systems have a biproduct in `Coh(F, 𝓘)`**, namely their levelwise
 biproduct. -/
-instance hasBinaryBiproduct_coherentAdicSystems (E E' : CoherentAdicSystems B S hS F hF 𝓘) :
+theorem hasBinaryBiproduct_coherentAdicSystems (E E' : CoherentAdicSystems B S hS F hF 𝓘) :
     HasBinaryBiproduct E E' :=
   hasBinaryBiproduct_of_total (coherentAdicBiprodBicone B S hS F hF 𝓘 E E')
     (coherentAdicBiprodBicone_total B S hS F hF 𝓘 E E')
 
 /-- **`Coh(F, 𝓘)` has binary biproducts.** -/
-instance hasBinaryBiproducts_coherentAdicSystems :
+theorem hasBinaryBiproducts_coherentAdicSystems :
     HasBinaryBiproducts (CoherentAdicSystems B S hS F hF 𝓘) where
   has_binary_biproduct E E' := hasBinaryBiproduct_coherentAdicSystems B S hS F hF 𝓘 E E'
 
+attribute [local instance] AlgebraicGeometry.Space.hasBinaryBiproducts_coherentAdicSystems
+
 /-- **`Coh(F, 𝓘)` has all finite products.**  It has binary products, those being the levelwise
 biproducts, and a terminal object, namely its zero object. -/
-instance hasFiniteProducts_coherentAdicSystems :
+theorem hasFiniteProducts_coherentAdicSystems :
     HasFiniteProducts (CoherentAdicSystems B S hS F hF 𝓘) :=
   haveI : HasBinaryProducts (CoherentAdicSystems B S hS F hF 𝓘) :=
     hasBinaryProducts_of_hasBinaryBiproducts
@@ -360,8 +368,10 @@ instance hasFiniteProducts_coherentAdicSystems :
     (isZero_zero (CoherentAdicSystems B S hS F hF 𝓘)).isTerminal.hasTerminal
   hasFiniteProducts_of_has_binary_and_terminal
 
+attribute [local instance] AlgebraicGeometry.Space.hasFiniteProducts_coherentAdicSystems
+
 /-- **`Coh(F, 𝓘)` has all finite biproducts.** -/
-instance hasFiniteBiproducts_coherentAdicSystems :
+theorem hasFiniteBiproducts_coherentAdicSystems :
     HasFiniteBiproducts (CoherentAdicSystems B S hS F hF 𝓘) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 

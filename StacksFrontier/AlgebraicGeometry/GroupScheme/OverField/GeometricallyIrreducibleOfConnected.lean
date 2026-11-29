@@ -68,7 +68,8 @@ theorem geometricallyIrreducible_of_irreducibleSpace {k : Type u} [Field k]
   have h := geometricallyIrreducible_irreducibleComponent_of_identity k G.left G.hom Z
     (Set.subset_univ _)
   set I := Scheme.IdealSheafData.vanishingIdeal
-    (⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩ : TopologicalSpace.Closeds G.left)
+    (⟨Z.val,
+        isClosed_of_mem_irreducibleComponents Z.val Z.property⟩ : TopologicalSpace.Closeds G.left)
   have : Surjective I.subschemeι := ⟨fun x => by
     change x ∈ Set.range I.subschemeι
     rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]

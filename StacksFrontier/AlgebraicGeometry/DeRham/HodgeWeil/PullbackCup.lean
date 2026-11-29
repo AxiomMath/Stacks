@@ -114,9 +114,8 @@ universe u
 
 namespace Stacks.HodgeWeil
 
-attribute [local implicit_reducible] TopCat.Sheaf StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
+  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
@@ -860,17 +859,17 @@ theorem hodgePullback_reindexHodgeDeg {p : ℕ} {q q' : ℤ} (h : q = q')
 `hodgePullback` on each summand `H^q(X, Ω^p_{X/S})`. -/
 def hodgePiecePullback (n : ℤ) :
     hodgePiece (formsAlgebras f) n →+ hodgePiece (formsAlgebras f') n :=
-  DirectSum.map fun i => (hodgePullback g' f' f g w i.1.1 (i.1.2 : ℤ)).toAddMonoidHom
+  DirectSum.map fun i => (hodgePullback g' f' f g w i.val.1 (i.val.2 : ℤ)).toAddMonoidHom
 
 /-- On a class of pure bidegree the pullback on `H^n_{Hodge}` is the pullback `hodgePullback`. -/
 theorem hodgePiecePullback_of (n : ℤ) (i : HodgeBidegreeInt n)
-    (x : hodgeCohomologyComponent (formsAlgebras f) i.1.1 (i.1.2 : ℤ)) :
+    (x : hodgeCohomologyComponent (formsAlgebras f) i.val.1 (i.val.2 : ℤ)) :
     hodgePiecePullback g' f' f g w n (DirectSum.of _ i x) =
       DirectSum.of (fun k : HodgeBidegreeInt n =>
-          (hodgeCohomologyComponent (formsAlgebras f') k.1.1 (k.1.2 : ℤ) : Type u)) i
-        (hodgePullback g' f' f g w i.1.1 (i.1.2 : ℤ) x) :=
+          (hodgeCohomologyComponent (formsAlgebras f') k.val.1 (k.val.2 : ℤ) : Type u)) i
+        (hodgePullback g' f' f g w i.val.1 (i.val.2 : ℤ) x) :=
   DirectSum.map_of (fun i : HodgeBidegreeInt n =>
-    (hodgePullback g' f' f g w i.1.1 (i.1.2 : ℤ)).toAddMonoidHom) i x
+    (hodgePullback g' f' f g w i.val.1 (i.val.2 : ℤ)).toAddMonoidHom) i x
 
 /-- The pullback on `H^n_{Hodge}` is semilinear over the ring map of the square. -/
 theorem hodgePiecePullback_smul (n : ℤ) (a : hodgeBaseRing f)
@@ -884,8 +883,8 @@ theorem hodgePiecePullback_smul (n : ℤ) (a : hodgeBaseRing f)
     exact (congrArg (hodgePiecePullback g' f' f g w n) (DirectSum.of_smul _ i a ξ).symm).trans
       ((hodgePiecePullback_of g' f' f g w n i (a • ξ)).trans
         ((congrArg (DirectSum.of (fun k : HodgeBidegreeInt n => (hodgeCohomologyComponent
-            (formsAlgebras f') k.1.1 (k.1.2 : ℤ) : Type u)) i)
-          ((hodgePullback g' f' f g w i.1.1 (i.1.2 : ℤ)).map_smulₛₗ a ξ)).trans
+            (formsAlgebras f') k.val.1 (k.val.2 : ℤ) : Type u)) i)
+          ((hodgePullback g' f' f g w i.val.1 (i.val.2 : ℤ)).map_smulₛₗ a ξ)).trans
           ((DirectSum.of_smul _ i _ _).trans
             (congrArg (hodgeBaseRingHom g' f' f g w a • ·)
               (hodgePiecePullback_of g' f' f g w n i ξ).symm))))
@@ -909,7 +908,7 @@ theorem hodgePiecePullback_mul (n m : ℤ) (x : hodgePiece (formsAlgebras f) n)
       (hodgePieceMul_of (formsAlgebras f) i j ξ ζ)).trans
     ((hodgePiecePullback_of g' f' f g w (n + m) _ _).trans
       ((congrArg (DirectSum.of (fun k : HodgeBidegreeInt (n + m) => (hodgeCohomologyComponent
-          (formsAlgebras f') k.1.1 (k.1.2 : ℤ) : Type u)) ⟨_, hodgeBidegreeInt_add i j⟩)
+          (formsAlgebras f') k.val.1 (k.val.2 : ℤ) : Type u)) ⟨_, hodgeBidegreeInt_add i j⟩)
         ((hodgePullback_reindexHodgeDeg g' f' f g w _ _).trans
         (congrArg (reindexHodgeDeg (formsAlgebras f') _)
           (hodgePullback_hodgeCohomologyCup g' f' f g w _ _ _ _ ξ ζ)))).trans
@@ -924,7 +923,7 @@ theorem hodgePiecePullback_one :
       hodgePieceOne (formsAlgebras f') :=
   (hodgePiecePullback_of g' f' f g w 0 ⟨(0, 0), rfl⟩ (hodgeOne (formsAlgebras f))).trans
     (congrArg (DirectSum.of (fun k : HodgeBidegreeInt 0 => (hodgeCohomologyComponent
-        (formsAlgebras f') k.1.1 (k.1.2 : ℤ) : Type u)) ⟨(0, 0), rfl⟩)
+        (formsAlgebras f') k.val.1 (k.val.2 : ℤ) : Type u)) ⟨(0, 0), rfl⟩)
         (hodgePullback_hodgeOne g' f' f g w))
 
 /-- **The pullback `g'^* : H^*_{Hodge}(X/S) ⟶ H^*_{Hodge}(X'/S')` is a homomorphism of rings.** -/
@@ -1007,7 +1006,7 @@ theorem hodgePiecePullback_id (f : X ⟶ S) (w : 𝟙 X ≫ f = f ≫ 𝟙 S) (n
   | of i ξ =>
     exact (hodgePiecePullback_of (𝟙 X) f f (𝟙 S) w n i ξ).trans
       (congrArg (DirectSum.of (fun k : HodgeBidegreeInt n => (hodgeCohomologyComponent
-          (formsAlgebras f) k.1.1 (k.1.2 : ℤ) : Type u)) i) (hodgePullback_id f w _ _ ξ))
+          (formsAlgebras f) k.val.1 (k.val.2 : ℤ) : Type u)) i) (hodgePullback_id f w _ _ ξ))
 
 /-- **The identity square induces the identity on `H^*_{Hodge}(X/S)`.** -/
 theorem hodgeAlgebraPullback_id (f : X ⟶ S) (w : 𝟙 X ≫ f = f ≫ 𝟙 S) :
@@ -1031,7 +1030,7 @@ theorem hodgePiecePullback_comp (n : ℤ) (x : hodgePiece (formsAlgebras f) n) :
   | of i ξ =>
     exact (hodgePiecePullback_of _ _ _ _ w'' n i ξ).trans
       ((congrArg (DirectSum.of (fun k : HodgeBidegreeInt n => (hodgeCohomologyComponent
-          (formsAlgebras f'') k.1.1 (k.1.2 : ℤ) : Type u)) i)
+          (formsAlgebras f'') k.val.1 (k.val.2 : ℤ) : Type u)) i)
           (hodgePullback_comp g' f' f g w g'' f'' h w' w'' _ _ ξ)).trans
         ((hodgePiecePullback_of g'' f'' f' h w' n i _).symm.trans
           (congrArg (hodgePiecePullback g'' f'' f' h w' n)

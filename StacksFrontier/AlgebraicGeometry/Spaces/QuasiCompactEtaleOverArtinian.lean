@@ -139,7 +139,7 @@ theorem exists_iso_yoneda_isAffine_of_etale_over_isLocallyArtinian
   obtain ⟨A₀, _, g, π, hsize, hflfπ, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hA₀ : B.Contains (Spec (CommRingCat.of A₀)) := lt_of_le_of_lt hsize A.left.2
+  have hA₀ : B.Contains (Spec (CommRingCat.of A₀)) := lt_of_le_of_lt hsize A.left.property
   have _ := hflfπ
   obtain ⟨-, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hW a t s hR hasurj haet'

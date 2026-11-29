@@ -111,7 +111,7 @@ private lemma exists_comp_eq_ι_comp {A R T : Scheme.{u}} (a : A ⟶ R) [IsOpenI
     ∃ u : U.toScheme ⟶ A, u ≫ a = U.ι ≫ φ := by
   refine ⟨IsOpenImmersion.lift a (U.ι ≫ φ) ?_, IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨y, rfl⟩
-  exact hU y.2
+  exact hU y.property
 
 section Pushout
 

@@ -239,13 +239,13 @@ theorem exists_lift_quotientStackMap (f : GroupoidInAlgebraicSpaces.Hom G H)
       fun u hu => by
         have := hu
         exact Functor.isHomLift_map_of_comp_eq M.w (𝟙 V) u
-    exact isHomLift_id_comp_id _ _ _ hc₁ (isHomLift_id_comp_id _ _ _ (hj _ ι₁.hom.2)
-      (isHomLift_id_comp_id _ _ _ hβ (isHomLift_id_comp_id _ _ _ (hj _ ι₂.inv.2) hc₂)))
+    exact isHomLift_id_comp_id _ _ _ hc₁ (isHomLift_id_comp_id _ _ _ (hj _ ι₁.hom.property)
+      (isHomLift_id_comp_id _ _ _ hβ (isHomLift_id_comp_id _ _ _ (hj _ ι₂.inv.property) hc₂)))
   obtain ⟨arr, harr⟩ := exists_evaluationArrow H V _ _ m hm
   obtain ⟨ε, rfl⟩ := hfull.map_surjective arr
   refine ⟨Functor.Fiber.fiberInclusion.map
     (ι₁.inv ≫ (pointwiseToQuotientStackFiber G V).map ε ≫ ι₂.hom),
-    (ι₁.inv ≫ (pointwiseToQuotientStackFiber G V).map ε ≫ ι₂.hom).2, ?_⟩
+    (ι₁.inv ≫ (pointwiseToQuotientStackFiber G V).map ε ≫ ι₂.hom).property, ?_⟩
   have hnat := quotientStackMap_commutes_naturality f
     ((CoGrothendieck.ι (evaluationGroupoidFunctor G.toGroupoidInFunctors ⋙
       Grpd.forgetToCat).toPseudofunctor' V).map ε)
@@ -294,7 +294,7 @@ theorem full_evaluation_trivialActionGroupoidHom (φ : G₁ ⟶ G₂) (V : BigFp
   have hsub : ∀ a b : (Space.terminalSpace C S hS).obj.obj (op V), a = b := fun _ _ =>
     @Subsingleton.elim _ (subsingleton_terminalSpace_obj (op V)) _ _
   let X := 𝟙_ (Over (Space.terminalSpace C S hS).obj)
-  let r₂ := ((trivialActionGroupoid G₂).toGroupoidInFunctors.evaluationArrowEquiv (op V) _ _ γ).1
+  let r₂ := ((trivialActionGroupoid G₂).toGroupoidInFunctors.evaluationArrowEquiv (op V) _ _ γ).val
   obtain ⟨z, hz⟩ := hV (yonedaEquiv.symm ((fst G₂.obj.X X).left.app (op V) r₂))
   let Z : Over (Space.terminalSpace C S hS).obj := Over.mk (z ≫ G₁.obj.X.hom)
   let l : Z ⟶ G₁.obj.X ⊗ X := lift (Over.homMk z) (toUnit Z)

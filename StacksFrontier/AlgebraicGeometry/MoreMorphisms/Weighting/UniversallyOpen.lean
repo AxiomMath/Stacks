@@ -115,7 +115,7 @@ private theorem isOpenMap_of_positive_weighting {X Y : Scheme.{u}} (f : X ⟶ Y)
     ext y
     constructor
     · rintro ⟨x, rfl⟩
-      exact ⟨O.ι x, x.2, rfl⟩
+      exact ⟨O.ι x, x.property, rfl⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   exact hrange_eq ▸ hrange

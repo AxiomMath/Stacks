@@ -170,23 +170,23 @@ public theorem map_finiteProjectiveLocalCharSeries_sheafBaseChange
       finiteProjectiveLocalCharSeries B X (Λ ⧸ Ideal.span {1 - e})
         ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F)
         f hfin' hproj' x := by
-  have := finite_residueField f x.1 x.2
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.1) F (hfin _)
-  have := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.1) (hproj _)
-  have := finite_sheafFiber_sheafEquiv B X (Λ ⧸ Ideal.span {1 - e}) (geometricPointAt X.obj x.1)
+  have := finite_residueField f x.val x.property
+  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
+  have := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.val) (hproj _)
+  have := finite_sheafFiber_sheafEquiv B X (Λ ⧸ Ideal.span {1 - e}) (geometricPointAt X.obj x.val)
     _ (hfin' _)
   have := projective_sheafFiber_sheafEquiv B X (Λ ⧸ Ideal.span {1 - e}) _
-    (geometricPointAt X.obj x.1) (hproj' _)
-  let ψ := (frobeniusStalkModuleSheafBaseChangeIso B X he F x.1).toLinearEquiv
+    (geometricPointAt X.obj x.val) (hproj' _)
+  let ψ := (frobeniusStalkModuleSheafBaseChangeIso B X he F x.val).toLinearEquiv
   have hconj : ψ.conj (closedPointFrobenius B X (Λ ⧸ Ideal.span {1 - e})
       ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F) f x) =
       (closedPointFrobenius B X Λ F f x).baseChange (Λ ⧸ Ideal.span {1 - e}) := by
     refine LinearMap.ext fun y => ?_
     rw [LinearEquiv.conj_apply_apply]
-    have := congrArg (fun g => g.hom (ψ.symm y)) (frobeniusStalk_sheafBaseChange B X he F x.1)
+    have := congrArg (fun g => g.hom (ψ.symm y)) (frobeniusStalk_sheafBaseChange B X he F x.val)
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
     refine this.trans ?_
-    rw [show (frobeniusStalkModuleSheafBaseChangeIso B X he F x.1).hom (ψ.symm y) = y from
+    rw [show (frobeniusStalkModuleSheafBaseChangeIso B X he F x.val).hom (ψ.symm y) = y from
       ψ.apply_symm_apply y]
     rfl
   rw [finiteProjectiveLocalCharSeries, finiteProjectiveLocalCharSeries,
@@ -221,7 +221,7 @@ public theorem map_constructibleFlatLFunction_sheafBaseChange
         (isConstructibleFlatModuleSheaf_sheafBaseChange B X he hF) := by
   ext j
   let t := (finite_setOf_closedPoints_residueDegree_le f j).toFinset
-  have ht : ∀ x : closedPoints X.obj, residueDegree f x.1 ≤ j → x ∈ t := fun x hx => by simpa [t]
+  have ht : ∀ x : closedPoints X.obj, residueDegree f x.val ≤ j → x ∈ t := fun x hx => by simpa [t]
   rw [PowerSeries.coeff_map, coeff_constructibleFlatLFunction_eq B X Λ F f hF ht,
     coeff_constructibleFlatLFunction_eq B X _ _ f _ ht,
     ← PowerSeries.coeff_map (algebraMap Λ (Λ ⧸ Ideal.span {1 - e})), map_prod]

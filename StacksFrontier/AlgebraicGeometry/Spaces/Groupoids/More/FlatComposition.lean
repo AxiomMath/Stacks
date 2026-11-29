@@ -86,8 +86,6 @@ private theorem isFlat_conjugate {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for pullbacks of presheaves on the big fppf site times out at the default budget
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_FlatComposition :

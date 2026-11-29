@@ -282,7 +282,7 @@ public lemma exists_pow_mem_range_of_splits {F E L M : Type*} [Field F] [Field E
     rw [Polynomial.map_map, hχ, Polynomial.eval_map, ← Polynomial.hom_eval₂,
       ← Polynomial.aeval_def, minpoly.aeval, map_zero]
   obtain ⟨y, hy⟩ :=
-    mem_range_of_eval_map_eq_zero χ hmonic (hL _ (mem_separableClosure_iff.mp β.2)) hroot
+    mem_range_of_eval_map_eq_zero χ hmonic (hL _ (mem_separableClosure_iff.mp β.property)) hroot
   rw [← map_pow, ← hβ]
   exact ⟨y, by simpa using hy⟩
 

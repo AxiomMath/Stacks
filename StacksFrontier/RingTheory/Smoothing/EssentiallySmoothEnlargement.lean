@@ -293,7 +293,7 @@ private lemma isLocalHom_includeLeft_tensorProduct_right
     IsLocalHom (Algebra.TensorProduct.includeLeftRingHom :
       D →+* TensorProduct (ResidueField D) D L) :=
   have := isLocalRing_tensorProduct_right D L hsec
-  ((IsLocalRing.local_hom_TFAE _).out 3 1).mp
+  ((IsLocalRing.local_hom_tfae _).out 3 1).mp
     (IsLocalRing.le_maximalIdeal (isMaximal_map_maximalIdeal_includeLeft D L hsec).ne_top)
 
 end BaseChange
@@ -488,7 +488,7 @@ private lemma exists_tensorProduct_enlargement
   have hmax : ((maximalIdeal D).map c).IsMaximal := isMaximal_map_maximalIdeal_includeLeft D L hσ
   have hm : (maximalIdeal D).map c = maximalIdeal U := IsLocalRing.eq_maximalIdeal hmax
   let : IsLocalHom (bU.comp c) := hbc ▸ ‹IsLocalHom b›
-  let : IsLocalHom bU := (IsLocalRing.local_hom_TFAE bU).out 3 1 |>.mp <| by
+  let : IsLocalHom bU := (IsLocalRing.local_hom_tfae bU).out 3 1 |>.mp <| by
     rw [← hm, Ideal.map_map]
     exact IsLocalRing.map_maximalIdeal_le (bU.comp c)
   have hcsmooth : RingHom.IsEssentiallySmooth c := by

@@ -536,8 +536,8 @@ theorem isPullback_reductionSheaf (i : I) :
         (mono_iff_injective _).1) hab
     · intro y x hxy
       obtain ⟨z, hz⟩ := (app_mem_reductionSubfunctor_iff hrep het hr i y).1 (by
-        rw [show (f i).hom.app U y = x.1 from hxy]
-        exact x.2)
+        rw [show (f i).hom.app U y = x.val from hxy]
+        exact x.property)
       exact ⟨z, hz, Subtype.ext ((congrArg ((f i).hom.app U) hz).trans hxy)⟩
   exact IsPullback.of_map (sheafToPresheaf J (Type (u + 1)))
     ((sheafToPresheaf J (Type (u + 1))).map_injective hpre.w) hpre

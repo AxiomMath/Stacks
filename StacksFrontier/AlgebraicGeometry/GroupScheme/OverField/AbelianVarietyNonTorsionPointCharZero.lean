@@ -110,7 +110,7 @@ lemma exists_isAffineOpen_infinite_algHom [QuasiCompact 𝒜.hom] {k : Type u} [
     have : QuasiCompact (𝒜.hom ≫ terminal.from _) := inferInstance
     exact (quasiCompact_iff_compactSpace _).mp ‹_›
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
-    (fun U : 𝒜.left.affineOpens => (U : Set 𝒜.left)) (fun U => U.1.2) (fun x _ => by
+    (fun U : 𝒜.left.affineOpens => (U : Set 𝒜.left)) (fun U => U.val.is_open') (fun x _ => by
       obtain ⟨W, hW, hx, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
       exact Set.mem_iUnion.2 ⟨⟨W, hW⟩, hx⟩)
   by_contra hcon
@@ -118,12 +118,12 @@ lemma exists_isAffineOpen_infinite_algHom [QuasiCompact 𝒜.hom] {k : Type u} [
   have hfinV : ∀ V : 𝒜.left.affineOpens,
       {p : specOver R k ⟶ 𝒜 | p.left (IsLocalRing.closedPoint k) ∈ (V : Set 𝒜.left)}.Finite := by
     intro V
-    let := (affineSectionsRingHom 𝒜 V.2).hom.toAlgebra
-    have := hcon V.1 V.2
+    let := (affineSectionsRingHom 𝒜 V.property).hom.toAlgebra
+    have := hcon V.val V.property
     have hσ : ∀ p : {p : specOver R k ⟶ 𝒜 |
         p.left (IsLocalRing.closedPoint k) ∈ (V : Set 𝒜.left)},
-        ∃ σ : Γ(𝒜.left, V.1) →ₐ[R] k, specOverMap σ ≫ affineChart 𝒜 V.2 = p.1 :=
-      fun p => exists_algHom_of_mem 𝒜 V.2 p.1 p.2
+        ∃ σ : Γ(𝒜.left, V.val) →ₐ[R] k, specOverMap σ ≫ affineChart 𝒜 V.property = p.val :=
+      fun p => exists_algHom_of_mem 𝒜 V.property p.val p.property
     choose σ hσ using hσ
     exact Set.finite_coe_iff.mp (Finite.of_injective σ fun p q h =>
       Subtype.ext ((hσ p).symm.trans (h ▸ hσ q)))
@@ -232,10 +232,10 @@ theorem exists_not_isOfFinAddOrder_of_charZero {k : Type u} [Field k] [IsAlgClos
     have hfin := finite_torsionBy_of_ne_zero A N hN
     refine Set.finite_coe_iff.mp (Finite.of_injective
       (fun x : {x : Additive (specOver R k ⟶ 𝒜.X) | N • x = 0} =>
-        (⟨Additive.ofMul (ψ x.1.toMul), ?_⟩ : Submodule.torsionBy ℤ
+        (⟨Additive.ofMul (ψ x.val.toMul), ?_⟩ : Submodule.torsionBy ℤ
           (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (N : ℤ))) ?_)
     · rw [Submodule.mem_torsionBy_iff, natCast_zsmul]
-      have := congrArg (fun y => Additive.ofMul (ψ y.toMul)) x.2
+      have := congrArg (fun y => Additive.ofMul (ψ y.toMul)) x.property
       simpa [toMul_nsmul, map_pow] using this
     · intro x y h
       exact Subtype.ext (Additive.toMul.injective (hψi (Additive.ofMul.injective

@@ -117,7 +117,8 @@ theorem topologicalKrullDim_reducedComponent_eq_one (hequi : Equidimensional X)
     _ = topologicalKrullDim (Z : Set X) :=
       IsHomeomorph.topologicalKrullDim_eq _
         (Homeomorph.setCongr (X.range_reducedComponentι Z)).isHomeomorph
-    _ = 1 := topologicalKrullDim_irreducibleComponent_eq_one (X ↘ Spec (.of k)) hequi hdim _ Z.2
+    _ = 1 := topologicalKrullDim_irreducibleComponent_eq_one (X ↘ Spec
+        (.of k)) hequi hdim _ Z.property
 
 /-- A node of `X` lying on a component and off the closure of its complement is a node of the
 reduced component. -/
@@ -380,7 +381,7 @@ theorem three_le_two_mul_genus_add_encard_nodePoints [IsAlgClosed k]
     have hZu : (Z : Set X) = Set.univ := by
       by_contra hZ
       obtain ⟨w⟩ := nonempty_intersectionWithComplementaryCurve_of_connectedSpace C
-        (by rw [hCsupp]; exact Z.2.1.nonempty) (by rw [hCsupp]; exact hZ)
+        (by rw [hCsupp]; exact Z.property.1.nonempty) (by rw [hCsupp]; exact hZ)
       have hw : (intersectionWithComplementaryCurveIdeal C).subschemeι w ∈
           ((intersectionWithComplementaryCurveIdeal C).support : Set X) := by
         rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨w, rfl⟩
@@ -441,7 +442,7 @@ theorem three_le_two_mul_genus_add_encard_nodePoints [IsAlgClosed k]
     have : (2 : ℤ) ≤ genus (X ↘ Spec (.of k)) := by exact_mod_cast hg
     omega
   · -- `Z` meets the rest of the curve
-    obtain ⟨a, haZ, ha'⟩ := Set.nonempty_iff_ne_empty.mpr hA
+    obtain ⟨a, haZ, ha'⟩ := Set.ne_empty_iff_nonempty.mp hA
     have haC : a ∈ (C.support : Set X) := hCsupp ▸ haZ
     have ha : IsNode k X a :=
       isNode_of_mem_support_of_mem_support_complementaryCurveIdeal hequi hdim hnodal C hCeq

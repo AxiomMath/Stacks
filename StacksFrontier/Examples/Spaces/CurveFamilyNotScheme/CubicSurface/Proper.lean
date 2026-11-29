@@ -83,7 +83,7 @@ theorem bijective_cubicDegreeZero : Function.Bijective (cubicDegreeZero k) := by
   · have h := congrArg (fun z : cubicGrading k 0 => cubicEvalPoint k (z : cubicRing k)) hab
     simp only [coe_cubicDegreeZero] at h
     rwa [cubicEvalPoint_algebraMap, cubicEvalPoint_algebraMap] at h
-  · obtain ⟨p, hp, hpx⟩ := (mem_quotientGrading_iff _ _).mp x.2
+  · obtain ⟨p, hp, hpx⟩ := (mem_quotientGrading_iff _ _).mp x.property
     rw [mem_homogeneousSubmodule, ← totalDegree_zero_iff_isHomogeneous,
       totalDegree_eq_zero_iff_eq_C] at hp
     refine ⟨p.coeff 0, Subtype.ext ?_⟩

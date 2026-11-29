@@ -304,8 +304,8 @@ private noncomputable abbrev tensorDegreeSummands
     CochainComplex (ModuleCat.{u} R) ℤ ⥤
       Discrete {p : ℤ × ℤ // p.1 + p.2 = i} ⥤ ModuleCat.{u} R :=
   (Discrete.functor (fun p : {p : ℤ × ℤ // p.1 + p.2 = i} =>
-    HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) p.1.1 ⋙
-      CategoryTheory.MonoidalCategory.tensorRight (P.X p.1.2))).flip
+    HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) p.val.1 ⋙
+      CategoryTheory.MonoidalCategory.tensorRight (P.X p.val.2))).flip
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The degree of a tensor total complex is the coproduct of its tensor summands. -/
@@ -317,7 +317,7 @@ private noncomputable def tensorDegreeIso
   NatIso.ofComponents (fun (K : CochainComplex (ModuleCat.{u} R) ℤ) => by
     let : HasColimit ((tensorDegreeSummands P i).obj K) := inferInstance
     change colimit (Discrete.functor (fun p : {p : ℤ × ℤ // p.1 + p.2 = i} =>
-      ModuleCat.of R (TensorProduct R (K.X p.1.1) (P.X p.1.2)))) ≅
+      ModuleCat.of R (TensorProduct R (K.X p.val.1) (P.X p.val.2)))) ≅
         colimit ((tensorDegreeSummands P i).obj K)
     exact HasColimit.isoOfNatIso (Discrete.natIso (fun p => Iso.refl _))) (by
     intro K L f
@@ -326,7 +326,7 @@ private noncomputable def tensorDegreeIso
     dsimp only [id]
     change HomologicalComplex.ιMapBifunctor K P
         (CategoryTheory.MonoidalCategory.curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ)
-        p.1.1 p.1.2 i p.2 ≫
+        p.val.1 p.val.2 i p.property ≫
       (HomologicalComplex.mapBifunctorMap f (𝟙 P)
         (CategoryTheory.MonoidalCategory.curriedTensor (ModuleCat.{u} R))
           (ComplexShape.up ℤ)).f i ≫ _ = _
@@ -348,8 +348,8 @@ private lemma tensorRightComplex_preservesColimitsOfShape
     apply preservesColimitsOfShape_of_evaluation
     intro p
     change PreservesColimitsOfShape J
-      (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) p.as.1.1 ⋙
-        CategoryTheory.MonoidalCategory.tensorRight (P.X p.as.1.2))
+      (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) p.as.val.1 ⋙
+        CategoryTheory.MonoidalCategory.tensorRight (P.X p.as.val.2))
     infer_instance
   have : PreservesColimitsOfShape J (tensorDegreeSummands P i ⋙ colim) := inferInstance
   exact preservesColimitsOfShape_of_natIso (tensorDegreeIso P i).symm
@@ -382,8 +382,6 @@ private lemma derivedBaseChangeHomology_preservesFilteredColimits
   infer_instance
 
 section RingEquivTransport
-
-set_option backward.isDefEq.respectTransparency false
 
 variable {R : Type t} {S : Type w} [CommRing R] [CommRing S] (e : R ≃+* S)
 
@@ -427,8 +425,6 @@ private lemma restrictScalarsDerived_isEquivalence :
 end RingEquivTransport
 
 section UliftTransport
-
-set_option backward.isDefEq.respectTransparency false
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B)
 
@@ -596,7 +592,6 @@ private noncomputable abbrev freeResolutionComplex {R : Type u} [Ring R] (M : Mo
   ((isProjective (ModuleCat.{u} R)).ι.mapHomologicalComplex _).obj
     ((ModuleCat.projectiveResolution R).chainComplex M)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The functorial free resolution, with its augmentation as a projective resolution. -/
 private noncomputable def freeProjectiveResolution {R : Type u} [Ring R] (M : ModuleCat.{u} R) :
     ProjectiveResolution M := by
@@ -649,7 +644,6 @@ private noncomputable def freeProjectiveResolution {R : Type u} [Ring R] (M : Mo
     · exact Λ.exactAt_map_chainComplex_succ M n
     · exact ChainComplex.exactAt_succ_single_obj _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The terms of the functorial free resolution satisfy the natural infinite cardinal bound. -/
 private lemma mk_freeResolutionComplex_term_le
     {R : Type u} [Ring R] (M : ModuleCat.{u} R)
@@ -693,7 +687,6 @@ section ResolutionComparison
 
 open CategoryTheory.MonoidalCategory
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def extendHomotopyEquiv
     {C : Type*} [Category* C] [HasZeroObject C] [Preadditive C]
     {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
@@ -755,7 +748,6 @@ private lemma mk_derivedBaseChange_homology_le
   exact mk_tensor_projectiveResolution_homology_le K
     ((ModuleCat.restrictScalars f).obj (ModuleCat.of B B)) hκ hA hB hK i
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The uniform homology bound allows independent ring and module universes. -/
 lemma mk_derivedBaseChange_homology_le_ulift
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B)

@@ -216,7 +216,7 @@ def IsTraceElement
     ∃ (hmfinite : Module.Finite F₁.middle C)
       (hmprojective : Module.Projective F₁.middle C),
     (finiteFactorRestriction F A₁ C D e (by intro; rfl) hfinite hprojective
-      hmfinite hmprojective).1
+      hmfinite hmprojective).val
         (dualizingModule.baseChange F A₁ τ) =
         (finiteProjectiveTrace A₁ C).comp
           (Algebra.lmul A₁ C).toLinearMap

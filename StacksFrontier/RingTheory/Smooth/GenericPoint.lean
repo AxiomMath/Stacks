@@ -14,15 +14,15 @@ has `S_g` smooth over `R` (Definition 00TB) — if and only if `L/K` is separabl
 
 ## Main results
 
-* `Algebra.smoothAt_bot_iff_isSeparableExtension`: Stacks 07ND.
+* `Algebra.smoothAt_bot_iff_isTranscendentalSeparable`: Stacks 07ND.
 
 ## Implementation notes
 
 Smoothness at `(0)` is `Algebra.SmoothAt R S ⊥`, Definition 00TB, which asks for some `S_g`,
 `g ≠ 0`, smooth — in particular of finite presentation — over `R`. The formal-smoothness form, in
 which smoothness at `(0)` is Mathlib's `Algebra.IsSmoothAt R ⊥`, that is formal smoothness of
-`S_{(0)} = L` over `R`, is `Algebra.isSmoothAt_bot_iff_isSeparableExtension`; this file transports
-it to Definition 00TB.
+`S_{(0)} = L` over `R`, is `Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable`; this file
+transports it to Definition 00TB.
 
 * `⇒`: Definition 00TB implies formal smoothness of the local ring
   (`Algebra.isSmoothAt_of_smoothAt`).
@@ -38,8 +38,8 @@ it to Definition 00TB.
 The source's proof of `⇐` instead reduces to `K → S ⊗_R K` and uses Lemmas 00TG and 00TV; the
 argument through formal smoothness of `L` is described in `StacksFrontier.RingTheory.Smooth.Field`.
 
-The hypotheses are those of `Algebra.isSmoothAt_bot_iff_isSeparableExtension`: the fraction fields
-are abstract, pinned by `IsFractionRing`, and the injectivity of `R → S` is implied by the
+The hypotheses are those of `Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable`: the fraction
+fields are abstract, pinned by `IsFractionRing`, and the injectivity of `R → S` is implied by the
 compatible `K`-algebra structure on `L` (`IsScalarTower R S L`, `IsScalarTower R K L`) rather than
 assumed.
 
@@ -104,18 +104,18 @@ be injective. Then `R → S` is smooth at `𝔮 = (0)` in the sense of Definitio
 @[stacks 07ND "Smoothness at `(0)` is Definition 00TB, `Algebra.SmoothAt R S (⊥ : Ideal S)`: some
 `g ∉ (0)` with `Localization.Away g` smooth (so of finite presentation) over `R`, not Mathlib's
 `Algebra.IsSmoothAt`, which is only formal smoothness of `S_{(0)}`; the formal-smoothness form is
-`Algebra.isSmoothAt_bot_iff_isSeparableExtension`, and the passage to 00TB uses generic finite
+`Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable`, and the passage to 00TB uses generic finite
 presentation (00FG). Separability of the possibly transcendental extension `L/K` is
-`Algebra.IsSeparableExtension`, Definition 030O (2), not `Algebra.IsSeparable`. The fraction fields
-are abstract, pinned by `IsFractionRing`, and the source's injectivity of `R → S` is implied by
-the compatible `K`-algebra structure on `L` rather than assumed. See the module docstring."]
-public theorem Algebra.smoothAt_bot_iff_isSeparableExtension (R S K L : Type*)
+`Algebra.IsTranscendentalSeparable`, Definition 030O (2), not `Algebra.IsSeparable`. The fraction
+fields are abstract, pinned by `IsFractionRing`, and the source's injectivity of `R → S` is implied
+by the compatible `K`-algebra structure on `L` rather than assumed. See the module docstring."]
+public theorem Algebra.smoothAt_bot_iff_isTranscendentalSeparable (R S K L : Type*)
     [CommRing R] [CommRing S] [Field K] [Field L] [IsDomain R] [IsDomain S]
     [Algebra R S] [Algebra.FiniteType R S] [Algebra R K] [IsFractionRing R K]
     [Algebra S L] [IsFractionRing S L] [Algebra R L] [Algebra K L]
     [IsScalarTower R S L] [IsScalarTower R K L] :
-    Algebra.SmoothAt R S (⊥ : Ideal S) ↔ Algebra.IsSeparableExtension K L := by
-  refine ⟨fun h ↦ (Algebra.isSmoothAt_bot_iff_isSeparableExtension R S K L).1
+    Algebra.SmoothAt R S (⊥ : Ideal S) ↔ Algebra.IsTranscendentalSeparable K L := by
+  refine ⟨fun h ↦ (Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S K L).1
     (Algebra.isSmoothAt_of_smoothAt R S h), fun hsep ↦ ?_⟩
   have hinj : Function.Injective (algebraMap R S) := by
     refine Function.Injective.of_comp (f := algebraMap S L) ?_
@@ -128,7 +128,7 @@ public theorem Algebra.smoothAt_bot_iff_isSeparableExtension (R S K L : Type*)
     exact hfp.comp
       (RingHom.finitePresentation_algebraMap.2 (IsLocalization.Away.finitePresentation f))
   exact Stacks.Smooth.GenericPointSmoothAt.smoothAt_of_isSmoothAt_of_finitePresentation_away ⊥
-    ((Algebra.isSmoothAt_bot_iff_isSeparableExtension R S K L).2 hsep)
+    ((Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S K L).2 hsep)
     (h := algebraMap R S f * g)
     (by simpa using mul_ne_zero ((map_ne_zero_iff _ hinj).2 hf) hg)
 

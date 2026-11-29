@@ -142,7 +142,7 @@ private lemma isFractionRing_of_subring_le {K : Type*} [Field K] {A O : Subring 
   apply IsFractionRing.of_field
   intro z
   obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective A z
-  exact ⟨⟨a.1, hAO a.2⟩, ⟨b.1, hAO b.2⟩, hab.symm⟩
+  exact ⟨⟨a.val, hAO a.property⟩, ⟨b.val, hAO b.property⟩, hab.symm⟩
 
 /-- A ring isomorphism is a local homomorphism. -/
 private lemma ringEquiv_toRingHom_isLocalHom {R S : Type*} [CommRing R] [CommRing S]
@@ -192,22 +192,22 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one
     have hrange : (Set.range x).Finite := Set.finite_range x
     let : Fintype (Set.range x) := hrange.fintype
     let : Finite J := Finite.of_injective
-      (fun y : J => (⟨y.1, y.2.1⟩ : Set.range x))
+      (fun y : J => (⟨y.val, y.property.1⟩ : Set.range x))
       fun _ _ hyz => Subtype.ext (congrArg (fun q : Set.range x => (q : X)) hyz)
-    let x' : J → X := fun y => y.1
+    let x' : J → X := fun y => y.val
     have hJne : Nonempty J := by
       obtain ⟨i, hi⟩ := not_forall.mp hgeneric
       exact ⟨⟨x i, ⟨⟨i, rfl⟩, hi⟩⟩⟩
     let K := X.functionField
     let B : J → Subring K := fun j => (algebraMap (X.presheaf.stalk (x' j)) K).range
     have hstalkN (j : J) : IsNoetherianRing (X.presheaf.stalk (x' j)) := by
-      obtain ⟨i, hi⟩ := j.2.1
-      change IsNoetherianRing (X.presheaf.stalk j.1)
+      obtain ⟨i, hi⟩ := j.property.1
+      change IsNoetherianRing (X.presheaf.stalk j.val)
       rw [← hi]
       exact h_noetherian i
     have hstalkDim (j : J) : Ring.KrullDimLE 1 (X.presheaf.stalk (x' j)) := by
-      obtain ⟨i, hi⟩ := j.2.1
-      change Ring.KrullDimLE 1 (X.presheaf.stalk j.1)
+      obtain ⟨i, hi⟩ := j.property.1
+      change Ring.KrullDimLE 1 (X.presheaf.stalk j.val)
       rw [← hi]
       exact h_dimension i
     have (j : J) : IsFractionRing (B j) K := isFractionRing_range_algebraMap
@@ -221,7 +221,7 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one
       calc
         ringKrullDim (B j) = ringKrullDim (X.presheaf.stalk (x' j)) :=
           (ringKrullDim_eq_of_ringEquiv (stalkRangeEquiv X (x' j))).symm
-        _ = 1 := stalk_ringKrullDim_eq_one_of_not_genericPoint X j.2.2 (hstalkDim j)
+        _ = 1 := stalk_ringKrullDim_eq_one_of_not_genericPoint X j.property.2 (hstalkDim j)
     have hsurj : ∀ j k : J, j ≠ k → Function.Surjective
         (Algebra.TensorProduct.lift (B := B k) (B j).subtype.toIntAlgHom
           (B k).subtype.toIntAlgHom (fun _ _ ↦ Commute.all _ _)) := by
@@ -487,7 +487,7 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one
     have hηU : genericPoint X ∈ U := by
       obtain ⟨j⟩ := hJne
       have hx : x' j ∈ U := hpoint j ▸ hUt j
-      exact ((genericPoint_spec X).specializes trivial).mem_open U.2 hx
+      exact ((genericPoint_spec X).specializes trivial).mem_open U.is_open' hx
     refine ⟨U, hUaff, fun i => ?_⟩
     by_cases hi : x i = genericPoint X
     · simpa [hi] using hηU

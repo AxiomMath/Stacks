@@ -212,11 +212,11 @@ theorem isEffectiveCartierDivisor_hasPropertySk
       (Spec.map (CommRingCat.ofHom mk)).base.hom ((e.hom).base.hom z)
     simpa [Scheme.Hom.comp_base, TopCat.coe_comp] using hh
   let p : Ideal A := qpt.asIdeal.comap mk
-  let _ : p.IsPrime := (qpt.comap mk).2
+  let _ : p.IsPrime := (qpt.comap mk).isPrime
   let _ : IsNoetherianRing A :=
     (inferInstance : IsLocallyNoetherian X).component_noetherian ⟨U, hU⟩
   let _ : Algebra A (X.presheaf.stalk (u : X)) :=
-    X.presheaf.algebra_section_stalk ⟨(u : X), u.2⟩
+    X.presheaf.algebra_section_stalk ⟨(u : X), u.property⟩
   let _ : IsLocalization.AtPrime (X.presheaf.stalk (u : X)) p := by
     change IsLocalization.AtPrime (X.presheaf.stalk (u : X)) (qpt.comap mk).asIdeal
     simpa only [← hspec] using hU.isLocalization_stalk u
@@ -265,16 +265,17 @@ theorem hasPropertySk_two_of_isNormal (X : Scheme.{u}) [IsLocallyNoetherian X] [
   have hS2 :=
     (isDomain_and_isIntegrallyClosed_atPrime_iff_isRegularLocalRing_and_min_two_le_depth
       (R := Γ(X, U))).mp (isNormalRing_iff.mp hnormal) |>.2
-  have hprime : (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal.IsPrime :=
-    (U.2.primeIdealOf ⟨x, hxU⟩).isPrime
-  let _ := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U.1)
+  have hprime : (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal.IsPrime :=
+    (U.property.primeIdealOf ⟨x, hxU⟩).isPrime
+  let _ := X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U.val)
   have _ : IsLocalization.AtPrime (X.presheaf.stalk x)
-      (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal := U.2.isLocalization_stalk ⟨x, hxU⟩
-  have e : Localization.AtPrime (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal ≃+* X.presheaf.stalk x :=
-    (IsLocalization.algEquiv (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
-      (Localization.AtPrime (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
+      (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal := U.property.isLocalization_stalk ⟨x, hxU⟩
+  have e : Localization.AtPrime (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal ≃+* X.presheaf.stalk x :=
+    (IsLocalization.algEquiv (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
+      (Localization.AtPrime (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal)
+          (X.presheaf.stalk x)).toRingEquiv
   refine (hasPropertySkAt_iff_of_ringEquiv 2 e).mp ?_
-  simpa using hS2 (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal
+  simpa using hS2 (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal
 
 /-- **Stacks Project, Tag 0B3S.**  An effective Cartier divisor on a locally Noetherian normal
 scheme satisfies Serre's condition `(S₁)`: the scheme satisfies `(S₂)` by Serre's criterion, and

@@ -93,9 +93,8 @@ theorem Ideal.eq_span_of_span_range_toCotangent_eq_top {R : Type u} [CommRing R]
     rw [pow_two, Ideal.smul_eq_mul]
     exact Ideal.mul_mono hIm le_rfl
   refine le_antisymm ?_ (Ideal.span_le.mpr ?_)
-  · refine Submodule.le_of_le_smul_of_le_jacobson_bot
-      (I := IsLocalRing.maximalIdeal R) hfg
-      (le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal R) bot_ne_top).symm)
+  · refine Submodule.le_of_le_smul_of_le_jacobson
+      (I := IsLocalRing.maximalIdeal R) hfg (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
       fun a ha => ?_
     have hmem : I.toCotangent ⟨a, ha⟩ ∈ Submodule.span R
         (Set.range fun b => I.toCotangent (f b)) := by
@@ -117,7 +116,7 @@ theorem Ideal.eq_span_of_span_range_toCotangent_eq_top {R : Type u} [CommRing R]
     exact Submodule.sum_mem _ fun b _ =>
       Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨b, rfl⟩)
   · rintro _ ⟨b, rfl⟩
-    exact (f b).2
+    exact (f b).property
 
 namespace Stacks.AlgebraicGeometry.ConormalEquations
 

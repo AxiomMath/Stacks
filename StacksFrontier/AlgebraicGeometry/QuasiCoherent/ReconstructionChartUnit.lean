@@ -243,10 +243,9 @@ instance search, which works at `reducible` transparency, sees through neither. 
 is declared in `StacksFrontier/AlgebraicGeometry/QuasiCoherent/AffineReconstruction.lean`;
 `AlgebraicGeometry.Scheme.unitModule` is the third such chain, for the structure sheaf read as a
 module over itself. -/
-attribute [local implicit_reducible] AlgebraicGeometry.SheafedSpace.sheaf
-  AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.Hom
-  AlgebraicGeometry.Scheme.Modules.instCategory CategoryTheory.sheafCompose TopCat.Sheaf
-  TopCat.Presheaf.IsSheaf AlgebraicGeometry.Scheme.unitModule
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
+  AlgebraicGeometry.Scheme.Modules.Hom AlgebraicGeometry.Scheme.Modules.instCategory
+  AlgebraicGeometry.Scheme.unitModule
 
 /-- **The right unitor `L ⊗ 𝒪_Y ≅ L` is natural in `L`.**  For an isomorphism `e : N ≅ N'` of
 sheaves of `𝒪_Y`-modules, the native tensor bifunctor's `mapIso e` read at the structure sheaf
@@ -262,7 +261,7 @@ theorem tensorLeftFunctorObjUnitSchemeIso_naturality {Y : Scheme.{u}} {N N' : Y.
           (SheafOfModules.unit Y.ringCatSheaf) ≫
         (tensorLeftFunctorObjUnitSchemeIso N').hom =
       (tensorLeftFunctorObjUnitSchemeIso N).hom ≫ e.hom :=
-  ReconstructionUnitor.swap_unitIso_naturality Y.presheaf Y.ringCatSheaf.2 e
+  ReconstructionUnitor.swap_unitIso_naturality Y.presheaf Y.ringCatSheaf.property e
 
 /-- **The comparison between restriction and inverse image carries the structure sheaf to the
 structure sheaf.**  Along an open immersion `f`, identifying `f^*𝒪_X` with `𝒪_X|_W`
@@ -316,7 +315,8 @@ the ringed site of a scheme. -/
 theorem tensorLeftFunctorObjUnitSchemeIso_hom {Y : Scheme.{u}} (L : Y.Modules) :
     (tensorLeftFunctorObjUnitSchemeIso L).hom =
       (Stacks.RingedSpace.tensorSheafUnitRightIso Y.toRingedSpace L).hom :=
-  ReconstructionUnitor.braidedLeftUnitor_eq_tensorSheafUnitRightIso Y.presheaf Y.ringCatSheaf.2 L
+  ReconstructionUnitor.braidedLeftUnitor_eq_tensorSheafUnitRightIso Y.presheaf
+    Y.ringCatSheaf.property L
 
 /-- **The comparison of [Stacks, Tag 01CD] is compatible with the right unitor.**  For
 `q : W ⟶ V` and a sheaf `M` of `𝒪_V`-modules, identifying `q^*(M ⊗ 𝒪_V)` with
@@ -334,7 +334,8 @@ are the same morphism, by `Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map`
 of one presheaf-level `tensorHom`; that identification is `bifunctor` below. -/
 theorem tensorLeftFunctorCompPullback_hom_app_unit {V W : Scheme.{u}} (q : W ⟶ V)
     (M : V.Modules) :
-    ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.2 V.ringCatSheaf.2
+    ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
+        V.ringCatSheaf.property
             M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj
             ((Scheme.Modules.pullback q).obj M)).map
@@ -346,15 +347,15 @@ theorem tensorLeftFunctorCompPullback_hom_app_unit {V W : Scheme.{u}} (q : W ⟶
     (Stacks.SheafOfModules.Tensor.sheafTensor_obj_map.{u, u, u, u, u} W.sheaf
       ((Scheme.Modules.pullback q).obj M) (Scheme.Modules.pullbackUnitIso q).hom).symm
   exact (congrArg
-      (fun k ↦ ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.2
-            V.ringCatSheaf.2 M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫
+      (fun k ↦ ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
+            V.ringCatSheaf.property M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj
               ((Scheme.Modules.pullback q).obj M)).map
             (Scheme.Modules.pullbackUnitIso q).hom ≫ k)
       (tensorLeftFunctorObjUnitSchemeIso_hom ((Scheme.Modules.pullback q).obj M))).trans
     ((congrArg
-        (fun k ↦ ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.2
-              V.ringCatSheaf.2 M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫ k ≫
+        (fun k ↦ ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
+              V.ringCatSheaf.property M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫ k ≫
             (Stacks.RingedSpace.tensorSheafUnitRightIso W.toRingedSpace
               ((Scheme.Modules.pullback q).obj M)).hom)
         bifunctor.symm).trans
@@ -408,7 +409,8 @@ theorem pullbackTensorFunctorPullbackIso_hom_app {S V W : Scheme.{u}} (g : V ⟶
     (L : SheafOfModules.{u} V.ringCatSheaf)
     (A : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
     (pullbackTensorFunctorPullbackIso g q L).hom.app A =
-      (tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.2 V.ringCatSheaf.2
+      (tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
+          V.ringCatSheaf.property
             L).hom.app ((Scheme.Modules.pullback g).obj A.obj) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj
             ((Scheme.Modules.pullback q).obj L)).map

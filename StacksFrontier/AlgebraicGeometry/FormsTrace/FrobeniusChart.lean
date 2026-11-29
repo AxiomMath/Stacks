@@ -146,7 +146,7 @@ theorem exists_isPullback_relativeFrobenius_affineSpace
     rintro _ ⟨z, rfl⟩
     change (j ≫ ((frobeniusTwist S p hS).obj X).hom) z ∈ V
     rw [hjg, hsndV, ← Category.assoc, Scheme.Hom.comp_apply]
-    exact ((e.inv ≫ ((frobeniusTwist V.toScheme p hV').obj X₀).hom) z).2
+    exact ((e.inv ≫ ((frobeniusTwist V.toScheme p hV').obj X₀).hom) z).property
   have : IsAffine ((frobeniusTwist S p hS).obj X₁).left := by
     have : IsAffine ((frobeniusTwist V.toScheme p hV').obj X₀).left := by
       change IsAffine (pullback (X.hom.resLE V U hUV) _)

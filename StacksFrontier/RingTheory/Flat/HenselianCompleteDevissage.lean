@@ -57,7 +57,7 @@ theorem exists_isLocalization_away_of_etale_retraction {A : Type u} {R' : Type v
   refine ⟨1 - e₀, hone, hσa, hkill, ?_⟩
   refine (_root_.isLocalization_iff (M := Submonoid.powers (1 - e₀)) (S := A)).mpr
     ⟨fun y ↦ ?_, fun z ↦ ?_, fun {y z} h ↦ ⟨⟨1 - e₀, Submonoid.mem_powers _⟩, ?_⟩⟩
-  · obtain ⟨n, hn⟩ := y.2
+  · obtain ⟨n, hn⟩ := y.property
     rw [hmap, ← hn, map_pow, hσa, one_pow]
     exact isUnit_one
   · obtain ⟨r, hr⟩ := hsurj z

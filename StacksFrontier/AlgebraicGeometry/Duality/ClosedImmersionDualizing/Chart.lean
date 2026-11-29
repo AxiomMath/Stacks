@@ -142,9 +142,9 @@ dualizing models by `hasDualizingModelOn_rhom`, and [Stacks, Tag 0A86] concludes
 theorem isDualizingComplex_rhom [IsLocallyNoetherian W] [IsLocallyNoetherian Z]
     (K : DerivedCategory W.Modules) (hK : IsDualizingComplex K) :
     IsDualizingComplex ((rhom i).obj K) :=
-  isDualizingComplex_of_hasDualizingModelOn_cover (fun V : W.affineOpens => i ⁻¹ᵁ V.1)
-    (fun V => V.2.preimage i)
+  isDualizingComplex_of_hasDualizingModelOn_cover (fun V : W.affineOpens => i ⁻¹ᵁ V.val)
+    (fun V => V.property.preimage i)
     (by rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top, Scheme.Hom.preimage_top])
-    (fun V => hasDualizingModelOn_rhom i K V.1 V.2 (hK V.1 V.2))
+    (fun V => hasDualizingModelOn_rhom i K V.val V.property (hK V.val V.property))
 
 end Stacks.Duality.ClosedImmersionDualizing

@@ -178,7 +178,7 @@ variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Conta
 site `B`. -/
 lemma contains_toScheme_obj (Z : AlgebraicGeometry.SmallAffineEtale B S hS) :
     B.Contains ((AlgebraicGeometry.SmallAffineEtale.toScheme B S hS).obj Z) :=
-  Z.obj.obj.left.2
+  Z.obj.obj.left.property
 
 /-- A morphism of schemes over `S` between the schemes of two objects is a morphism of the
 small affine etale site. -/
@@ -324,7 +324,7 @@ theorem ofObjects_mem_topology_of_mem
   have hrange : Set.range (structMap B S hS (objOfOpenOver B S hS Z A hA)) ⊆ (O k : Set S) := by
     rw [structMap_objOfOpenOver B S hS Z A hA]
     rintro - ⟨a, rfl⟩
-    exact hle a.2
+    exact hle a.property
   obtain ⟨ιk⟩ := hlift k (objOfOpenOver B S hS Z A hA) hrange
   let ι₀ : objOfOpenOver B S hS Z A hA ⟶ Z :=
     homOfSchemeHom B S hS (Z := objOfOpenOver B S hS Z A hA) (W := Z) A.ι

@@ -66,6 +66,13 @@ the base-changed modules are transported from the cosimplicial side.
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory DividedPowers Simplicial
@@ -91,7 +98,7 @@ theorem presTowerReindexHom_psi {m n : SimplexCategory} (φ : m ⟶ n) (a : ℕ)
     (presTowerReindexHom s f₀ hf₀ φ).psi a x =
       (envelopeDPAlgebra s (f₀)).formsMapCompleted s.p φ a x :=
   FormsData.Hom.ofCompletion_psi_eq s.p s.A _ _ _ _ _ _
-    (envelopeReindexAlgHomOfSimplex s _ φ) (envelopeReindex s _ φ).1.isDPMorphism
+    (envelopeReindexAlgHomOfSimplex s _ φ) (envelopeReindex s _ φ).val.isDPMorphism
     (completedReindex_of s _ φ) a x
 
 end Canonical

@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Tor
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import StacksFrontier.CategoryTheory.Abelian.Projective.Horseshoe
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
 /-!
 # Base change of the kernel of a two-term complex under `Tor` vanishing
@@ -162,7 +163,7 @@ theorem lTensor_injective_of_retract_of_exact_of_projective {K' F' Q' Q : Type*}
     · intro hec
       have hge : g e = 0 := by
         have := congrArg b hec
-        rwa [map_add, hba, LinearMap.mem_ker.1 c.2, add_zero, map_zero] at this
+        rwa [map_add, hba, LinearMap.mem_ker.1 c.property, add_zero, map_zero] at this
       obtain ⟨k, hk⟩ := (h e).1 hge
       refine ⟨k, Prod.ext hk ?_⟩
       rw [hge, map_zero, zero_add] at hec
@@ -294,7 +295,7 @@ theorem lTensor_ker_subtype_injective_and_range_eq_of_isZero_tor' {N₁ N₀ : T
       M.injective_subtype (LinearMap.exact_subtype_ker_map p) hp
   let d' : N₁ →ₗ[S] M := d.codRestrict M fun x => hdp.apply_apply_eq_zero x
   have hd' : Surjective d' := fun m => by
-    obtain ⟨x, hx⟩ := (hdp m).1 m.2
+    obtain ⟨x, hx⟩ := (hdp m).1 m.property
     exact ⟨x, Subtype.ext hx⟩
   have hexd' : Exact (LinearMap.ker d).subtype d' := by
     rw [LinearMap.exact_iff, Submodule.range_subtype]
@@ -308,14 +309,14 @@ theorem lTensor_ker_subtype_injective_and_range_eq_of_isZero_tor' {N₁ N₀ : T
   have hpα : ∀ y, p (α y) = q y := fun y => LinearMap.congr_fun hα y
   let a : M →ₗ[S] K₀ × N₀ := LinearMap.prod
     ((β ∘ₗ M.subtype).codRestrict K₀ fun m => by
-      rw [LinearMap.mem_ker, LinearMap.comp_apply, hqβ]; exact m.2)
+      rw [LinearMap.mem_ker, LinearMap.comp_apply, hqβ]; exact m.property)
     M.subtype
   let b₀ : K₀ × N₀ →ₗ[S] N₀ := LinearMap.coprod (α ∘ₗ K₀.subtype) (LinearMap.id - α ∘ₗ β)
   let b : K₀ × N₀ →ₗ[S] M := b₀.codRestrict M fun kx => by
     rw [LinearMap.mem_ker]
     simp only [b₀, LinearMap.coprod_apply, LinearMap.comp_apply, Submodule.coe_subtype,
       LinearMap.sub_apply, LinearMap.id_apply, map_add, map_sub, hpα, hqβ,
-      LinearMap.mem_ker.1 kx.1.2, zero_add, sub_self]
+      LinearMap.mem_ker.1 kx.1.property, zero_add, sub_self]
   have hab : b ∘ₗ a = LinearMap.id := by
     ext m
     simp [a, b, b₀]
@@ -333,7 +334,7 @@ theorem lTensor_ker_subtype_injective_and_range_eq_of_isZero_tor' {N₁ N₀ : T
     · rintro ⟨z, hz⟩
       obtain rfl : (z : K₀ →₀ S) = y := congrArg Prod.fst hz
       obtain rfl : (0 : N₀) = x := congrArg Prod.snd hz
-      exact Prod.ext z.2 rfl
+      exact Prod.ext z.property rfl
   have hf' : Surjective f' := fun ⟨k, x⟩ => by
     obtain ⟨y, hy⟩ := he k
     exact ⟨(y, x), by simp [f', hy]⟩

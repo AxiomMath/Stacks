@@ -71,7 +71,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Pinned
 
-variable (W : RingedTopos.{u, u, u})
+variable (W : RingedSite.{u, u, u})
   [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).obj M).Additive]

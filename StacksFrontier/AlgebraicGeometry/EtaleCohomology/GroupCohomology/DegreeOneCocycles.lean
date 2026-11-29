@@ -203,8 +203,8 @@ theorem isZero_continuousGroupCohomology_one_of_forall_isCoboundary
     (continuousGModuleInvariants.{u, max u v} G) hS P.injective ?_
   rw [AddCommGrpCat.epi_iff_surjective]
   intro y
-  obtain ⟨x, hx⟩ := hgsurj y.1
-  have hyinv : ∀ g : G, ((cokernel P.f).obj.obj.ρ g).asHom.hom y.1 = y.1 := fun g ↦ y.2 g
+  obtain ⟨x, hx⟩ := hgsurj y.val
+  have hyinv : ∀ g : G, ((cokernel P.f).obj.obj.ρ g).asHom.hom y.val = y.val := fun g ↦ y.property g
   have hker : ∀ g : G, ∃ m : M.obj.obj.V, fl m = (P.J.obj.obj.ρ g).asHom.hom x - x := by
     intro g
     refine hexact _ ?_
@@ -225,7 +225,7 @@ theorem isZero_continuousGroupCohomology_one_of_forall_isCoboundary
     rw [map_sub, ← hfeq, hmg, map_add, hc]
     abel
   refine ⟨⟨x - fl m₀, hfix⟩, Subtype.ext ?_⟩
-  change gl (x - fl m₀) = y.1
+  change gl (x - fl m₀) = y.val
   rw [map_sub, hgfl, hx]
   exact sub_zero _
 

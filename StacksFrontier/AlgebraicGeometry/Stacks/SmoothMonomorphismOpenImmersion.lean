@@ -229,7 +229,7 @@ theorem isOpenImmersion_of_isRelativelySmooth_of_isMonomorphism (f : 𝒳 ⟶ �
   refine ⟨hmono.1, fun U y hy F hF hne => ?_⟩
   have hmg := hmono.2 U y hy F hF hne
   exact Space.isOpenImmersion_of_isSmooth_of_mono B S hS _
-    ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩).property
+    ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩).property
     (isAlgebraicSpace_yoneda B S hS (Over.mk U.hom)) (hP U y hy F hF hne)
     ((Space.mono_hom_iff_mono B S hS _).mpr hmg)
 

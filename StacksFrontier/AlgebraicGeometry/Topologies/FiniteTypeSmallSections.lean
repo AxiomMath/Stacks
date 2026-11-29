@@ -53,7 +53,7 @@ theorem small_sections_of_isFiniteType [EssentiallySmall.{w} C]
   let ι : SmallModel.{w} C → C := fun d ↦ e.inverse.obj d
   -- the representatives of the members of the covering family, with a chosen member each
   let T : Set (SmallModel.{w} C) := {d | ∃ i, Nonempty (ι d ≅ U i)}
-  choose i₀ φ using fun d : T ↦ (show ∃ i, Nonempty (ι d ≅ U i) from d.2)
+  choose i₀ φ using fun d : T ↦ (show ∃ i, Nonempty (ι d ≅ U i) from d.property)
   -- the small set of linear combinations of restrictions of the chosen generators
   let A : (W : C) → Set (M.val.obj (op W)) := fun W ↦ Set.range
     (fun p : Σ (d : T), Σ (_ : W ⟶ U (i₀ d)), Fin (n (i₀ d)) → R.obj.obj (op W) ↦

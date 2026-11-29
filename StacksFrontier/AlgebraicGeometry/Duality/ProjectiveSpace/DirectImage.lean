@@ -181,12 +181,12 @@ instance uniqueNegativeLaurentMonomials :
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     push_cast; ring⟩
   uniq e := by
-    obtain ⟨hsum, hneg⟩ := e.2
-    have h0 : ∑ i, (e.1 i + 1) = 0 := by
+    obtain ⟨hsum, hneg⟩ := e.property
+    have h0 : ∑ i, (e.val i + 1) = 0 := by
       rw [Finset.sum_add_distrib, hsum]
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
       push_cast; ring
-    have hle : ∀ i ∈ Finset.univ, e.1 i + 1 ≤ 0 := fun i _ => by have := hneg i; omega
+    have hle : ∀ i ∈ Finset.univ, e.val i + 1 ≤ 0 := fun i _ => by have := hneg i; omega
     have := (Finset.sum_eq_zero_iff_of_nonpos hle).1 h0
     exact Subtype.ext (funext fun i => by have := this i (Finset.mem_univ _); simp; omega)
 

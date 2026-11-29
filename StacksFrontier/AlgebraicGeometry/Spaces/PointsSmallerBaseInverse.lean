@@ -79,7 +79,7 @@ noncomputable def smallerBaseInverseRelocalizeEquiv
     ((OverShriek.relocalizePresheafFunctor g).obj
         ((smallerBasePresheafEquivalence B V S hV hS g).inverse.obj X)).obj T ≃ X.left.obj T :=
     { toFun := fun y => X.left.map
-        (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)).op y.1.2.1
+        (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)).op y.val.2.val
       invFun := fun t => OverShriek.relocalizeMk g _ (X.hom.app T t).left
         ⟨X.left.map (smallerBaseFactorHomInv B V S hV hS g (Over.w (X.hom.app T t))).op t,
           (NatTrans.naturality_apply X.hom
@@ -89,23 +89,23 @@ noncomputable def smallerBaseInverseRelocalizeEquiv
       left_inv := by
         rintro ⟨⟨ψ, s⟩, hψ⟩
         have hψ0 : ψ ≫ g = T.unop.hom := hψ
-        have h1 : X.hom.app T (X.left.map (smallerBaseFactorHom B V S hV hS g hψ0).op s.1) =
-            smallerBaseFactorHom B V S hV hS g hψ0 ≫ X.hom.app _ s.1 :=
-          NatTrans.naturality_apply X.hom (smallerBaseFactorHom B V S hV hS g hψ0).op s.1
-        have h2 : (X.hom.app _ s.1).left = ψ := congrArg Over.Hom.left s.2
+        have h1 : X.hom.app T (X.left.map (smallerBaseFactorHom B V S hV hS g hψ0).op s.val) =
+            smallerBaseFactorHom B V S hV hS g hψ0 ≫ X.hom.app _ s.val :=
+          NatTrans.naturality_apply X.hom (smallerBaseFactorHom B V S hV hS g hψ0).op s.val
+        have h2 : (X.hom.app _ s.val).left = ψ := congrArg Over.Hom.left s.property
         have hψ' : (X.hom.app T (X.left.map
-            (smallerBaseFactorHom B V S hV hS g hψ0).op s.1)).left = ψ := by
+            (smallerBaseFactorHom B V S hV hS g hψ0).op s.val)).left = ψ := by
           rw [h1, Over.comp_left]
           exact (congrArg (fun k => 𝟙 _ ≫ k) h2).trans (Category.id_comp ψ)
         let e : (Over.mk (X.hom.app T (X.left.map
-            (smallerBaseFactorHom B V S hV hS g hψ0).op s.1)).left : Over (B.obj hV)) ⟶
+            (smallerBaseFactorHom B V S hV hS g hψ0).op s.val)).left : Over (B.obj hV)) ⟶
             Over.mk ψ := Over.homMk (𝟙 _) ((Category.id_comp ψ).trans hψ'.symm)
         apply Subtype.ext
         refine Eq.trans ?_ (OverShriek.sigmaMk_eq_self _ s e rfl)
         refine congrArg (Sigma.mk _) (Subtype.ext ?_)
         refine (X.left.map_comp_apply
-          (smallerBaseFactorHom B V S hV hS g hψ0).op _ s.1).symm.trans
-          (congrArg (fun k => X.left.map k s.1) (Quiver.Hom.unop_inj (Over.OverMorphism.ext ?_)))
+          (smallerBaseFactorHom B V S hV hS g hψ0).op _ s.val).symm.trans
+          (congrArg (fun k => X.left.map k s.val) (Quiver.Hom.unop_inj (Over.OverMorphism.ext ?_)))
         rfl
       right_inv := by
         intro t
@@ -130,9 +130,9 @@ noncomputable def smallerBaseInverseRelocalizeIso
     (by
       intro T T' f
       ext ⟨⟨ψ, s⟩, hψ⟩
-      refine (X.left.map_comp_apply _ _ s.1).symm.trans
-        (Eq.trans ?_ (X.left.map_comp_apply _ f s.1))
-      refine congrArg (fun k => X.left.map k s.1) (Quiver.Hom.unop_inj ?_)
+      refine (X.left.map_comp_apply _ _ s.val).symm.trans
+        (Eq.trans ?_ (X.left.map_comp_apply _ f s.val))
+      refine congrArg (fun k => X.left.map k s.val) (Quiver.Hom.unop_inj ?_)
       refine Over.OverMorphism.ext ?_
       change 𝟙 _ ≫ f.unop.left = f.unop.left ≫ 𝟙 _
       rw [Category.id_comp, Category.comp_id])
@@ -147,7 +147,7 @@ theorem smallerBaseInverseRelocalizeIso_hom_app
       ((smallerBasePresheafEquivalence B V S hV hS g).inverse.obj X)).obj T) :
     (smallerBaseInverseRelocalizeIso B V S hV hS g X).hom.app T y =
       X.left.map
-        (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)).op y.1.2.1 :=
+        (smallerBaseFactorHom B V S hV hS g (OverShriek.relocalizeFactors g _ y)).op y.val.2.val :=
   rfl
 
 /-- **The points of a presheaf over a smaller base.** For a presheaf `X` on the big fppf site of

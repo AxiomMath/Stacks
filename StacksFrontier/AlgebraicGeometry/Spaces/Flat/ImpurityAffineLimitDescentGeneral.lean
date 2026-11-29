@@ -283,14 +283,14 @@ end AffineLimitSystem
 section is determined by its restrictions to the affine opens. -/
 theorem _root_.AlgebraicGeometry.Scheme.mk_Γ_top_le_size_power (X : Scheme.{u}) :
     #Γ(X, ⊤) ≤ X.size ^ X.size := by
-  let r : Γ(X, ⊤) → ∀ U : X.affineOpens, Γ(X, U.1) :=
+  let r : Γ(X, ⊤) → ∀ U : X.affineOpens, Γ(X, U.val) :=
     fun s U ↦ X.presheaf.map (homOfLE le_top).op s
   have hr : Function.Injective r := fun s t hst ↦
-    TopCat.Sheaf.eq_of_locally_eq' X.sheaf (fun U : X.affineOpens ↦ U.1) ⊤
+    TopCat.Sheaf.eq_of_locally_eq' X.sheaf (fun U : X.affineOpens ↦ U.val) ⊤
       (fun _ ↦ homOfLE le_top) (iSup_affineOpens_eq_top X).ge s t
       fun U ↦ congrFun hst U
-  calc #Γ(X, ⊤) ≤ #(∀ U : X.affineOpens, Γ(X, U.1)) := mk_le_of_injective hr
-    _ = Cardinal.prod fun U : X.affineOpens ↦ #Γ(X, U.1) := mk_pi _
+  calc #Γ(X, ⊤) ≤ #(∀ U : X.affineOpens, Γ(X, U.val)) := mk_le_of_injective hr
+    _ = Cardinal.prod fun U : X.affineOpens ↦ #Γ(X, U.val) := mk_pi _
     _ ≤ Cardinal.prod fun _ : X.affineOpens ↦ X.size := prod_le_prod _ _ X.mk_sections_le_size
     _ = X.size ^ #X.affineOpens := prod_const' _ _
     _ ≤ X.size ^ X.size :=
@@ -303,11 +303,11 @@ section MinClosure
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
 
 /-- One step of the closure: adjoin a chosen common lower bound of every pair. -/
-def cofilteredMinStep (s : Set J) : Set J :=
+noncomputable def cofilteredMinStep (s : Set J) : Set J :=
   s ∪ Set.image2 (fun a b ↦ IsCofiltered.min a b) s s
 
 /-- The closure of a set of objects under the chosen binary minima. -/
-def cofilteredMinClosure (s : Set J) : Set J :=
+noncomputable def cofilteredMinClosure (s : Set J) : Set J :=
   ⋃ n : ℕ, cofilteredMinStep^[n] s
 
 theorem iterate_cofilteredMinStep_mono (s : Set J) : Monotone fun n : ℕ ↦ cofilteredMinStep^[n] s :=
@@ -555,7 +555,7 @@ stage, together with one further index. -/
 noncomputable def coverSeed : Set A.J :=
   insert (Classical.arbitrary A.J)
     (Set.range fun r : {r : Γ((BigFppfOver.toScheme B S hS).obj D.T, ⊤) //
-      ∃ j, r ∈ A.stageImage j} ↦ r.2.choose)
+      ∃ j, r ∈ A.stageImage j} ↦ r.property.choose)
 
 /-- The chosen indices, closed under binary minima. -/
 noncomputable abbrev shrunkSet : Set A.J := cofilteredMinClosure A.coverSeed
@@ -569,12 +569,12 @@ structure ShrunkIndex : Type u where
   mem : val ∈ A.shrunkSet
 
 instance : Preorder A.ShrunkIndex where
-  le i j := Nonempty (i.1 ⟶ j.1)
+  le i j := Nonempty (i.val ⟶ j.val)
   le_refl i := ⟨𝟙 _⟩
   le_trans _ _ _ h h' := ⟨h.some ≫ h'.some⟩
 
 instance : IsCodirectedOrder A.ShrunkIndex where
-  directed i j := ⟨⟨IsCofiltered.min i.1 j.1, min_mem_cofilteredMinClosure i.2 j.2⟩,
+  directed i j := ⟨⟨IsCofiltered.min i.val j.val, min_mem_cofilteredMinClosure i.mem j.mem⟩,
     ⟨IsCofiltered.minToLeft _ _⟩, ⟨IsCofiltered.minToRight _ _⟩⟩
 
 instance : Nonempty A.ShrunkIndex :=
@@ -583,7 +583,7 @@ instance : Nonempty A.ShrunkIndex :=
 theorem mk_shrunkIndex_le :
     #A.ShrunkIndex ≤ ((BigFppfOver.toScheme B S hS).obj D.T).size ^
       ((BigFppfOver.toScheme B S hS).obj D.T).size := by
-  refine (mk_le_of_injective (f := fun i : A.ShrunkIndex ↦ (⟨i.1, i.2⟩ : A.shrunkSet))
+  refine (mk_le_of_injective (f := fun i : A.ShrunkIndex ↦ (⟨i.val, i.mem⟩ : A.shrunkSet))
     fun i j h ↦ by cases i; cases j; cases h; rfl).trans ?_
   refine mk_cofilteredMinClosure_le aleph0_le_power_size ?_
   refine mk_insert_le.trans ?_
@@ -595,15 +595,15 @@ theorem mk_shrunkIndex_le :
 
 /-- Every section in the image of a stage lies in the image of a chosen stage. -/
 theorem exists_mem_stageImage_shrunk {j : A.J} {x : Γ((BigFppfOver.toScheme B S hS).obj D.T, ⊤)}
-    (hx : x ∈ A.stageImage j) : ∃ i : A.ShrunkIndex, x ∈ A.stageImage i.1 :=
+    (hx : x ∈ A.stageImage j) : ∃ i : A.ShrunkIndex, x ∈ A.stageImage i.val :=
   ⟨⟨_, subset_cofilteredMinClosure _ (Set.mem_insert_of_mem _ ⟨⟨x, j, hx⟩, rfl⟩)⟩,
-    (⟨x, j, hx⟩ : {r // ∃ j, r ∈ A.stageImage j}).2.choose_spec⟩
+    (⟨x, j, hx⟩ : {r // ∃ j, r ∈ A.stageImage j}).property.choose_spec⟩
 
-theorem stageImage_le_iSup (j : A.J) : A.stageImage j ≤ ⨆ i : A.ShrunkIndex, A.stageImage i.1 :=
+theorem stageImage_le_iSup (j : A.J) : A.stageImage j ≤ ⨆ i : A.ShrunkIndex, A.stageImage i.val :=
   fun _ hx ↦ let ⟨i, hi⟩ := A.exists_mem_stageImage_shrunk hx; le_iSup (fun i : A.ShrunkIndex ↦
-    A.stageImage i.1) i hi
+    A.stageImage i.val) i hi
 
-theorem directed_stageImage : Directed (· ≤ ·) fun i : A.ShrunkIndex ↦ A.stageImage i.1 :=
+theorem directed_stageImage : Directed (· ≤ ·) fun i : A.ShrunkIndex ↦ A.stageImage i.val :=
   fun i j ↦ let ⟨c, hci, hcj⟩ := directed_of (· ≥ ·) i j
     ⟨c, A.stageImage_le hci.some, A.stageImage_le hcj.some⟩
 
@@ -611,7 +611,7 @@ theorem directed_stageImage : Directed (· ≤ ·) fun i : A.ShrunkIndex ↦ A.s
 
 /-- **The system `i ↦ Zᵢ`** over the small index category. -/
 noncomputable abbrev shrunkStage : A.ShrunkIndex ⥤ BigFppfOver B S hS where
-  obj i := A.imageObj i.1
+  obj i := A.imageObj i.val
   map f := A.imageHom f.le.some
   map_id i := (BigFppfOver.toScheme B S hS).map_injective (by
     rw [CategoryTheory.Functor.map_id, toScheme_map_imageHom]
@@ -620,7 +620,7 @@ noncomputable abbrev shrunkStage : A.ShrunkIndex ⥤ BigFppfOver B S hS where
     rw [Functor.map_comp, toScheme_map_imageHom, toScheme_map_imageHom, toScheme_map_imageHom]
     exact (A.imageMap_comp _ _).symm)
 
-@[simp] theorem shrunkStage_obj (i : A.ShrunkIndex) : A.shrunkStage.obj i = A.imageObj i.1 :=
+@[simp] theorem shrunkStage_obj (i : A.ShrunkIndex) : A.shrunkStage.obj i = A.imageObj i.val :=
   rfl
 
 @[simp] theorem shrunkStage_map {i j : A.ShrunkIndex} (f : i ⟶ j) :
@@ -631,7 +631,7 @@ noncomputable abbrev shrunkStage : A.ShrunkIndex ⥤ BigFppfOver B S hS where
 noncomputable abbrev shrunkCone : Cone A.shrunkStage where
   pt := D.T
   π :=
-    { app := fun i ↦ A.toImageHom i.1
+    { app := fun i ↦ A.toImageHom i.val
       naturality := fun i j f ↦ (Category.id_comp _).trans <|
         (BigFppfOver.toScheme B S hS).map_injective (by
           rw [Functor.map_comp, toScheme_map_toImageHom, toScheme_map_toImageHom, shrunkStage_map,
@@ -675,8 +675,8 @@ variable (s : Cone A.shrunkStage)
 
 /-- The ring map `Γ(Zᵢ) ⟶ Γ(U)` of a leg of a cone on the system `Zᵢ`. -/
 noncomputable def coneRingHom (i : A.ShrunkIndex) :
-    A.stageImage i.1 →ₐ[ℤ] Γ((BigFppfOver.toScheme B S hS).obj s.pt, ⊤) :=
-  ((Scheme.ΓSpecIso (.of (A.stageImage i.1))).inv ≫
+    A.stageImage i.val →ₐ[ℤ] Γ((BigFppfOver.toScheme B S hS).obj s.pt, ⊤) :=
+  ((Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
     ((BigFppfOver.toScheme B S hS).map (s.π.app i)).appTop).hom.toIntAlgHom
 
 theorem coneRingHom_eq_comp {k i : A.ShrunkIndex} (f : k ⟶ i) :
@@ -685,17 +685,17 @@ theorem coneRingHom_eq_comp {k i : A.ShrunkIndex} (f : k ⟶ i) :
   have h1 : (BigFppfOver.toScheme B S hS).map (s.π.app k) ≫ A.imageMap (A.stageImage_le f.le.some) =
       (BigFppfOver.toScheme B S hS).map (s.π.app i) := by
     rw [← s.w f, Functor.map_comp]; rfl
-  have h2 : (Scheme.ΓSpecIso (.of (A.stageImage i.1))).inv ≫
+  have h2 : (Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
         ((BigFppfOver.toScheme B S hS).map (s.π.app i)).appTop =
       CommRingCat.ofHom (Subalgebra.inclusion (A.stageImage_le f.le.some)).toRingHom ≫
-        (Scheme.ΓSpecIso (.of (A.stageImage k.1))).inv ≫
+        (Scheme.ΓSpecIso (.of (A.stageImage k.val))).inv ≫
           ((BigFppfOver.toScheme B S hS).map (s.π.app k)).appTop := by
     rw [← h1, Scheme.Hom.comp_appTop, imageMap, ← Category.assoc,
       ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   ext x
   exact congrArg (fun g ↦ g.hom x) h2
 
-theorem coneRingHom_compat (i j : A.ShrunkIndex) (h : A.stageImage i.1 ≤ A.stageImage j.1) :
+theorem coneRingHom_compat (i j : A.ShrunkIndex) (h : A.stageImage i.val ≤ A.stageImage j.val) :
     A.coneRingHom s i = (A.coneRingHom s j).comp (Subalgebra.inclusion h) := by
   obtain ⟨c, hci, hcj⟩ := directed_of (· ≥ ·) i j
   rw [A.coneRingHom_eq_comp s (homOfLE hci), A.coneRingHom_eq_comp s (homOfLE hcj),
@@ -706,26 +706,26 @@ theorem coneRingHom_compat (i j : A.ShrunkIndex) (h : A.stageImage i.1 ≤ A.sta
 index `j` of the given system. -/
 noncomputable def liftRingHom (j : A.J) :
     A.stageImage j →ₐ[ℤ] Γ((BigFppfOver.toScheme B S hS).obj s.pt, ⊤) :=
-  Subalgebra.iSupLift (fun i : A.ShrunkIndex ↦ A.stageImage i.1) A.directed_stageImage
+  Subalgebra.iSupLift (fun i : A.ShrunkIndex ↦ A.stageImage i.val) A.directed_stageImage
     (A.coneRingHom s) (A.coneRingHom_compat s) (A.stageImage j) (A.stageImage_le_iSup j)
 
 theorem liftRingHom_mk (j : A.J) {x : Γ((BigFppfOver.toScheme B S hS).obj D.T, ⊤)}
-    (hxj : x ∈ A.stageImage j) (i : A.ShrunkIndex) (hxi : x ∈ A.stageImage i.1) :
+    (hxj : x ∈ A.stageImage j) (i : A.ShrunkIndex) (hxi : x ∈ A.stageImage i.val) :
     A.liftRingHom s j ⟨x, hxj⟩ = A.coneRingHom s i ⟨x, hxi⟩ :=
-  Subalgebra.iSupLift_mk (K := fun i : A.ShrunkIndex ↦ A.stageImage i.1) (i := i) ⟨x, hxi⟩ hxj
+  Subalgebra.iSupLift_mk (K := fun i : A.ShrunkIndex ↦ A.stageImage i.val) (i := i) ⟨x, hxi⟩ hxj
 
 theorem liftRingHom_comp_inclusion {j k : A.J} (h : A.stageImage k ≤ A.stageImage j) :
     (A.liftRingHom s j).comp (Subalgebra.inclusion h) = A.liftRingHom s k := by
   ext x
-  obtain ⟨i, hi⟩ := A.exists_mem_stageImage_shrunk x.2
-  exact (A.liftRingHom_mk s j (h x.2) i hi).trans (A.liftRingHom_mk s k x.2 i hi).symm
+  obtain ⟨i, hi⟩ := A.exists_mem_stageImage_shrunk x.property
+  exact (A.liftRingHom_mk s j (h x.property) i hi).trans (A.liftRingHom_mk s k x.property i hi).symm
 
 theorem liftRingHom_shrunk (i : A.ShrunkIndex) :
-    CommRingCat.ofHom (A.liftRingHom s i.1).toRingHom =
-      (Scheme.ΓSpecIso (.of (A.stageImage i.1))).inv ≫
+    CommRingCat.ofHom (A.liftRingHom s i.val).toRingHom =
+      (Scheme.ΓSpecIso (.of (A.stageImage i.val))).inv ≫
         ((BigFppfOver.toScheme B S hS).map (s.π.app i)).appTop := by
   ext x
-  exact A.liftRingHom_mk s i.1 x.2 i x.2
+  exact A.liftRingHom_mk s i.val x.property i x.property
 
 /-- The morphism `U ⟶ Tⱼ` induced by the cone, for any index `j` of the given system. -/
 noncomputable def liftScheme (j : A.J) :
@@ -740,17 +740,18 @@ theorem liftScheme_comp {j k : A.J} (a : j ⟶ k) :
   rfl
 
 theorem liftScheme_shrunk (i : A.ShrunkIndex) :
-    A.liftScheme s i.1 = (BigFppfOver.toScheme B S hS).map (s.π.app i) ≫ A.imageToStage i.1 := by
+    A.liftScheme s i.val = (BigFppfOver.toScheme B S hS).map (s.π.app
+        i) ≫ A.imageToStage i.val := by
   rw [liftScheme, A.liftRingHom_shrunk s i, ← Category.assoc,
     Scheme.toSpecΓ_comp_Spec_map_ΓSpecIso_inv_appTop]
 
 theorem liftScheme_comp_hom (j : A.J) :
     A.liftScheme s j ≫ B.inclusion.map (A.stage.obj j).hom = B.inclusion.map s.pt.hom := by
   let i₀ : A.ShrunkIndex := Classical.arbitrary _
-  let k := IsCofiltered.min j i₀.1
-  rw [← A.liftScheme_comp s (IsCofiltered.minToLeft j i₀.1), Category.assoc,
+  let k := IsCofiltered.min j i₀.val
+  rw [← A.liftScheme_comp s (IsCofiltered.minToLeft j i₀.val), Category.assoc,
     BigFppfOver.toScheme_map_comp_hom,
-    ← BigFppfOver.toScheme_map_comp_hom (A.stage.map (IsCofiltered.minToRight j i₀.1)),
+    ← BigFppfOver.toScheme_map_comp_hom (A.stage.map (IsCofiltered.minToRight j i₀.val)),
     ← Category.assoc, A.liftScheme_comp s, A.liftScheme_shrunk s i₀, Category.assoc]
   exact BigFppfOver.toScheme_map_comp_hom (s.π.app i₀)
 
@@ -769,10 +770,10 @@ noncomputable abbrev liftCone : Cone A.stage where
 the stages. -/
 theorem appTop_apply_of_comp_eq (n : s.pt ⟶ D.T)
     (hn : ∀ i, n ≫ A.shrunkCone.π.app i = s.π.app i) (i : A.ShrunkIndex)
-    (x : A.stageImage i.1) :
+    (x : A.stageImage i.val) :
     ((BigFppfOver.toScheme B S hS).map n).appTop x = A.coneRingHom s i x := by
-  have h := A.ΓSpecIso_inv_comp_appTop_toImage ((BigFppfOver.toScheme B S hS).map n) i.1
-  have h' : (BigFppfOver.toScheme B S hS).map n ≫ A.toImage i.1 =
+  have h := A.ΓSpecIso_inv_comp_appTop_toImage ((BigFppfOver.toScheme B S hS).map n) i.val
+  have h' : (BigFppfOver.toScheme B S hS).map n ≫ A.toImage i.val =
       (BigFppfOver.toScheme B S hS).map (s.π.app i) := by
     rw [← hn i, Functor.map_comp]; rfl
   rw [h'] at h
@@ -786,10 +787,10 @@ noncomputable def isLimitShrunkCone : IsLimit A.shrunkCone :=
     have hfac : ∀ i, A.isLimitCone.lift (A.liftCone s) ≫ A.shrunkCone.π.app i = s.π.app i := by
       intro i
       refine (BigFppfOver.toScheme B S hS).map_injective ?_
-      rw [← cancel_mono (A.imageToStage i.1), Functor.map_comp]
-      change _ ≫ A.toImage i.1 ≫ A.imageToStage i.1 = _
+      rw [← cancel_mono (A.imageToStage i.val), Functor.map_comp]
+      change _ ≫ A.toImage i.val ≫ A.imageToStage i.val = _
       rw [A.toImage_comp_imageToStage, ← A.liftScheme_shrunk s i, ← Functor.map_comp,
-        A.isLimitCone.fac (A.liftCone s) i.1]
+        A.isLimitCone.fac (A.liftCone s) i.val]
       rfl
     refine ⟨A.isLimitCone.lift (A.liftCone s), hfac, fun m hm ↦ ?_⟩
     refine A.isLimitCone.hom_ext fun j ↦ (BigFppfOver.toScheme B S hS).map_injective ?_
@@ -810,14 +811,14 @@ noncomputable def shrunkPresentation : AffineLimitPresentation D where
   stage := A.shrunkStage
   bound := Or.inr (Or.inr ⟨A.mk_shrunkIndex_le.trans_lt power_size_lt_cutoff, 1,
     one_lt_aleph0.trans B.aleph0_lt_cutoff, fun _ _ ↦ le_one_iff_subsingleton.2 inferInstance,
-    _, power_size_lt_cutoff, fun i ↦ A.size_Spec_stageImage_le i.1⟩)
+    _, power_size_lt_cutoff, fun i ↦ A.size_Spec_stageImage_le i.val⟩)
   isAffine := fun i ↦ inferInstanceAs (IsAffine (Spec _))
-  proj := fun i ↦ A.toImageHom i.1
+  proj := fun i ↦ A.toImageHom i.val
   proj_comp := fun f ↦ A.shrunkCone.w f
-  base := fun i ↦ yoneda.map (A.imageToStageHom i.1) ≫ A.base i.1
+  base := fun i ↦ yoneda.map (A.imageToStageHom i.val) ≫ A.base i.val
   base_comp := fun {i j} f ↦ by
     rw [← Category.assoc, ← Functor.map_comp]
-    change yoneda.map (A.imageHom f.le.some ≫ A.imageToStageHom j.1) ≫ _ = _
+    change yoneda.map (A.imageHom f.le.some ≫ A.imageToStageHom j.val) ≫ _ = _
     rw [A.imageHom_comp_imageToStageHom, Functor.map_comp, Category.assoc, A.base_comp]
   proj_base := fun i ↦ by
     rw [← Category.assoc, ← Functor.map_comp, A.toImageHom_comp_imageToStageHom, A.proj_base]
@@ -844,11 +845,12 @@ theorem exists_isImpurity_stageDiagram {P : PrePureSituation.{u, u} B S hS}
     {D : ImpurityDiagram P} (A : AffineLimitSystem D) (hD : D.IsImpurity) :
     ∃ i : A.J, (A.stageDiagram i).IsImpurity := by
   obtain ⟨i, hi⟩ := A.shrunkPresentation.exists_isImpurity_stageDiagram hD
-  exact ⟨i.1, D.isImpurity_push_of_isClosedImmersion (A.toImageHom i.1) _
+  exact ⟨i.val, D.isImpurity_push_of_isClosedImmersion (A.toImageHom i.val) _
     (A.shrunkPresentation.proj_base i)
-    (A.imageToStageHom i.1) (A.proj i.1) (A.toImageHom_comp_imageToStageHom i.1) (A.base i.1)
-    rfl (A.proj_base i.1)
-    (inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion (A.imageToStage i.1))) hD.1 hi⟩
+    (A.imageToStageHom i.val) (A.proj i.val) (A.toImageHom_comp_imageToStageHom i.val)
+        (A.base i.val)
+    rfl (A.proj_base i.val)
+    (inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion (A.imageToStage i.val))) hD.1 hi⟩
 
 end AffineLimitSystem
 

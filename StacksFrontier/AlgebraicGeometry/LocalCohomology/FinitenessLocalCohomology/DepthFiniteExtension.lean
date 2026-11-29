@@ -194,7 +194,7 @@ private theorem localizedModule_comp_of_localization
     have hvK : IsUnit (algebraMap S K (v : S)) :=
       IsLocalization.map_units (R := S) (M := V) K v
     have htK : IsUnit (algebraMap R K (t : R)) :=
-      IsLocalization.map_units (R := R) (M := U) K ⟨t, hTU t.2⟩
+      IsLocalization.map_units (R := R) (M := U) K ⟨t, hTU t.property⟩
     refine ⟨b, t, hbt, (hunit b).mp ?_⟩
     rw [IsScalarTower.algebraMap_apply R S K b, ← hbt, map_mul,
       ← IsScalarTower.algebraMap_apply R S K t]
@@ -202,7 +202,7 @@ private theorem localizedModule_comp_of_localization
   refine ⟨?_, ?_, ?_⟩
   · intro x
     change IsUnit (algebraMap R (Module.End R Y) x)
-    have hxK : IsUnit (algebraMap R K x) := (hunit x).mpr x.2
+    have hxK : IsUnit (algebraMap R K x) := (hunit x).mpr x.property
     have heq : algebraMap R (Module.End R Y) x =
         (Module.toModuleEnd R Y) (algebraMap R K x) := by
       ext y
@@ -215,7 +215,7 @@ private theorem localizedModule_comp_of_localization
     obtain ⟨⟨x, v⟩, hv⟩ := IsLocalizedModule.surj V g y
     obtain ⟨b, t, hbt, hbU⟩ := hclear v
     obtain ⟨⟨m, s⟩, hs⟩ := IsLocalizedModule.surj T f x
-    refine ⟨⟨t • m, ⟨b * s, U.mul_mem hbU (hTU s.2)⟩⟩, ?_⟩
+    refine ⟨⟨t • m, ⟨b * s, U.mul_mem hbU (hTU s.property)⟩⟩, ?_⟩
     change (b * s : R) • y = g (f (t • m))
     have hsS : algebraMap R S (s : R) • x = f m := by
       calc
@@ -269,7 +269,7 @@ private theorem localizedModule_comp_of_localization
           (smul_eq_algebraMap (R := R) (S := S) (M := X) b (f m₂)).symm
         _ = f (b • m₂) := (f.map_smul _ _).symm
     obtain ⟨s, hs⟩ := IsLocalizedModule.exists_of_eq (S := T) (f := f) hbf
-    refine ⟨⟨s * b, U.mul_mem (hTU s.2) hbU⟩, ?_⟩
+    refine ⟨⟨s * b, U.mul_mem (hTU s.property) hbU⟩, ?_⟩
     change (s * b : R) • m₁ = (s * b : R) • m₂
     calc
       (s * b : R) • m₁ = s • (b • m₁) := (smul_smul _ _ _).symm

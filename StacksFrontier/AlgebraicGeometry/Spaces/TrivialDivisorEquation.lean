@@ -48,11 +48,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 cut out by one global regular function `g`: on every affine étale chart the points over `D`
 are the zero locus of the restriction of `g`. -/
 theorem exists_globalFunctions_zeroLocus_of_isTrivial (X : AlgebraicSpaces B S hS)
-    (D : ClosedSubspaces B S hS X.1) (hD : IsEffectiveCartierDivisor B S hS X D)
+    (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D)
     (htriv : AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property (associatedInvertibleSheaf B S hS X D hD)) :
-    ∃ g : globalFunctions B S hS X.1, ∀ c : SmallEtale B S hS X.1, IsAffine (chartScheme c) →
-      chartPointsMap c ⁻¹' Set.range (pointsMap B S hS D.1.toFunctor D.1.ι) =
+    ∃ g : globalFunctions B S hS X.obj, ∀ c : SmallEtale B S hS X.obj, IsAffine (chartScheme c) →
+      chartPointsMap c ⁻¹' Set.range (pointsMap B S hS D.val.toFunctor D.val.ι) =
         (chartScheme c).zeroLocus (U := ⊤) {globalFunctionsChartRestriction B S hS X c g} := by
   obtain ⟨e⟩ := htriv
   let s : (SheafOfModules.unit (structureRingSheaf B S hS X)).sections :=

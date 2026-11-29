@@ -143,7 +143,7 @@ theorem contains_spec_relativeAdjoinFinset
       (i : Set Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))))) := by
   let := relativeAffineSiteAlgebra B S hS m
   set X := (BigFppfOver.toScheme B S hS).obj T
-  have hX : X.size < B.cutoff := T.left.2
+  have hX : X.size < B.cutoff := T.left.property
   have hR : Cardinal.mk Γ(X, ⊤) < B.cutoff := by
     have h := Scheme.size_congr X.isoSpec
     rw [Scheme.size_Spec] at h

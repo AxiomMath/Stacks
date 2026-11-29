@@ -747,6 +747,10 @@ noncomputable def inverseImageCotangentComplexIso :
     ((inverseImageTargetModules.{u, v, w, u', v', w'} J K f).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (cotangentComplex.{u', v', w'} K a) ≅
       cotangentComplex.{u, v, w} J (f.inverseImageRing.map a) := by
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+  haveI := hasSheafifyAddCommGrpCat.{u', v', w'} K
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u', v', w'} K
   refine (HomologicalComplex.mapHomologicalComplexExtendIso
       (inverseImageTargetModules.{u, v, w, u', v', w'} J K f)
       ((AlgebraicTopology.alternatingFaceMapComplex

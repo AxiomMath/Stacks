@@ -27,6 +27,8 @@ free kernel splitting.
   isomorphism for a bottom model whose matrix has a free kernel splitting.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,7 +50,7 @@ instance preservesFiniteColimits_pb {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ 
 
 /-- Pullback along an étale chart is exact. -/
 theorem preservesFiniteLimits_pb_chartToSpace (Y : AlgebraicSpaces B S hS)
-    (V : SmallEtale B S hS Y.1) : PreservesFiniteLimits (pb (chartToSpace B S hS Y V)) := by
+    (V : SmallEtale B S hS Y.obj) : PreservesFiniteLimits (pb (chartToSpace B S hS Y V)) := by
   let a := chartToSpace B S hS Y V
   let ha := isEtale_chartToSpace B S hS Y V
   have : PreservesFiniteLimits (etaleModulePullback.{u, u} B S hS a ha) :=

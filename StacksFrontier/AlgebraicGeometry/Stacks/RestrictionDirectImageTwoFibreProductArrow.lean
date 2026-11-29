@@ -125,7 +125,7 @@ noncomputable def twoFibreProductMkOver (Z : 𝒳)
     (κ : f.obj Z ⟶ (restrictionFunctor B S hS G q eG).obj V) :
     Over ((SmallEtale.toOver B S hS G).obj V) :=
   Over.mk (eqToHom (obj_eq_obj_map B S hS p q f hf Z) ≫ q.map κ ≫
-    eqToHom (chartFiberObj B S hS G q eG V).2)
+    eqToHom (chartFiberObj B S hS G q eG V).property)
 
 include hf in
 /-- The morphism of `𝒴` of a pair lies over the structure morphism of the first factor the pair
@@ -134,7 +134,7 @@ theorem isHomLift_twoFibreProductMkOver_hom (Z : 𝒳)
     (κ : f.obj Z ⟶ (restrictionFunctor B S hS G q eG).obj V) :
     q.IsHomLift (twoFibreProductMkOver B S hS G p q eG f hf V Z κ).hom κ :=
   CategoryTheory.IsHomLift.of_fac q _ κ
-    (obj_eq_obj_map B S hS p q f hf Z).symm (chartFiberObj B S hS G q eG V).2 rfl
+    (obj_eq_obj_map B S hS p q f hf Z).symm (chartFiberObj B S hS G q eG V).property rfl
 
 include hf in
 /-- The comparison morphism of the object of the 2-fibre product attached to a pair: the unique

@@ -55,7 +55,7 @@ public theorem IsOpen.isOpenEmbedding_inclusion {X : Type*} [TopologicalSpace X]
       ext ⟨x, hx⟩
       simp [Set.inclusion, Set.range, Subtype.ext_iff]
     rw [hrange]
-    exact hU.preimage continuous_subtype_val
+    exact hU.preimage continuous_subtypeVal
 
 namespace Stacks.ProjStandardOpenBaseChange
 

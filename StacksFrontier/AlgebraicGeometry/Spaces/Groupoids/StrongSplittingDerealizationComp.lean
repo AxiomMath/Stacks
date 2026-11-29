@@ -370,7 +370,7 @@ theorem mem_splittingOpens_restrictionComposition (z : (restrictionComposablePai
           (Opposite.op q.siteObject) q.value⟩
     refine (hc.trans (splittingArrowHom_compose_eq G C hS hU hR hP hX p hA hB hRA hCP Rs
       (Opposite.op q.siteObject) q.value)) ▸ ?_
-    exact (P.comp.app (Opposite.op q.siteObject) _).2
+    exact (P.comp.app (Opposite.op q.siteObject) _).property
   have hrz : pointsToScheme C S hS (schemeSiteObject C hS hRA)
       (pointsMap C S hS (yoneda.obj (schemeSiteObject C hS hCP))
         (yoneda.map (schemeSiteMap C hS hCP hRA (restrictionComposition G p)))

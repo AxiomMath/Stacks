@@ -78,8 +78,6 @@ def terminalHomMk {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ}
 abbrev terminalObj {X : Scheme.{u}} (hX : B.Contains X) : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
   BigFppfOver.mk B _ hZ hX (terminal.from X)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is heavy
 /-- Pullbacks of presheaves on the big fppf site over the terminal scheme (instance search
 times out without this shortcut). -/
 private instance hasPullbacks_presheaf_AffineOfCartesianChart :

@@ -138,7 +138,7 @@ private theorem isReduced_of_away_cover {B : Type*} [CommRing B] (s : Finset B)
     (hred a ha).eq_zero _ (hx.map (algebraMap B (Localization.Away a)))
   obtain ⟨m, hm⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers a)
     (Localization.Away a) x).mp hloc
-  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff (m : B) a).mp m.2
+  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff (m : B) a).mp m.property
   have hm' : a ^ n * x = 0 := by rw [hn]; exact hm
   have hu : IsUnit (algebraMap B (Localization.AtPrime J) a) :=
     IsLocalization.map_units (Localization.AtPrime J) (⟨a, haJ⟩ : J.primeCompl)

@@ -41,7 +41,7 @@ namespace AlgebraicGeometry.ProEtale
 with the same source object and the same morphism. -/
 private theorem exists_eq_of_mem_shrink
     {C : Type*} [Category C] {T : C} (E : PreZeroHypercover T) (p : E.shrink.I₀) :
-    ∃ i, (⟨E.X i, E.f i⟩ : Σ Y : C, Y ⟶ T) = p.1 := by
+    ∃ i, (⟨E.X i, E.f i⟩ : Σ Y : C, Y ⟶ T) = p.val := by
   obtain ⟨⟨Y, f⟩, hf⟩ := p
   obtain ⟨i⟩ := hf
   exact ⟨i, rfl⟩
@@ -68,11 +68,11 @@ private theorem mk_shrink_I₀_le {C : Type u₁} [Category.{v₁} C] {T : C}
     intro p q hpq
     apply Subtype.ext
     calc
-      p.1 = ⟨E.X (rep p), E.f (rep p)⟩ :=
+      p.val = ⟨E.X (rep p), E.f (rep p)⟩ :=
         (Classical.choose_spec (exists_eq_of_mem_shrink E p)).symm
       _ = ⟨E.X (rep q), E.f (rep q)⟩ :=
         pair_eq_of_combIndex_eq α hX hf (rep p) (rep q) hpq
-      _ = q.1 := Classical.choose_spec (exists_eq_of_mem_shrink E q)
+      _ = q.val := Classical.choose_spec (exists_eq_of_mem_shrink E q)
   exact Cardinal.mk_le_of_injective hm
 
 /-- Transporting a family built from preimages of morphisms under the inclusion of the big site

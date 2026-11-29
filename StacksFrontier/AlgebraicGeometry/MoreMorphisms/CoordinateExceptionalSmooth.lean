@@ -116,7 +116,7 @@ public theorem dropVar_rename_val (p : MvPolynomial {v : σ // v ≠ v₀} R) :
   have hfun : (fun v : σ ↦ if h : v = v₀ then (0 : MvPolynomial {v : σ // v ≠ v₀} R)
       else X ⟨v, h⟩) ∘ (Subtype.val : {v : σ // v ≠ v₀} → σ) = X := by
     funext w
-    rw [Function.comp_apply, dite_eq_right w.2]
+    rw [Function.comp_apply, dite_eq_right w.property]
   rw [dropVar, aeval_rename, hfun]
   exact aeval_X_left_apply p
 

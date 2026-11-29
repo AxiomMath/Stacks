@@ -929,7 +929,7 @@ def smallSelfProductRestrictIdeal (h : IsLimit (BinaryFan.mk pr₀ pr₁))
     ↥(smallSelfProductDiagonalIdeal h (smallSelfProductOpen pr₀ pr₁ V)) →+
       ↥(smallSelfProductDiagonalIdeal h (smallSelfProductOpen pr₀ pr₁ V')) where
   toFun y := ⟨smallSelfProductRestrict pr₀ pr₁ hle y,
-    smallSelfProductRestrict_mem_diagonalIdeal h hle y.2⟩
+    smallSelfProductRestrict_mem_diagonalIdeal h hle y.property⟩
   map_zero' := Subtype.ext (map_zero _)
   map_add' _ _ := Subtype.ext (map_add _ _ _)
 

@@ -223,7 +223,7 @@ morphism from the kernel pair of `W₁ ⟶ W'` to the relation of the atlas is p
 that morphism as a base change of `cQ`, and no composite of `χ` and `W₁ ⟶ W'` sees `cQ`. -/
 theorem exists_flat_chart_pullback_of_isFlat
     {P₀ : BigFppfOver B S hS} {E : AlgebraicSpaces B S hS}
-    (qm : yoneda.obj P₀ ⟶ E.1)
+    (qm : yoneda.obj P₀ ⟶ E.obj)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
@@ -232,7 +232,7 @@ theorem exists_flat_chart_pullback_of_isFlat
       (BigFppfOver.toScheme B S hS))) qm)
     {W' : AlgebraicSpaces B S hS} (w : W' ⟶ E) (hw : IsFlat B S hS w.hom) :
     ∃ (Qpsh : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (qQ : Qpsh ⟶ yoneda.obj P₀)
-      (pQ : Qpsh ⟶ W'.1) (W₁ : BigFppfOver B S hS) (cQ : yoneda.obj W₁ ⟶ Qpsh)
+      (pQ : Qpsh ⟶ W'.obj) (W₁ : BigFppfOver B S hS) (cQ : yoneda.obj W₁ ⟶ Qpsh)
       (χ : W₁ ⟶ P₀),
       IsPullback qQ pQ qm w.hom ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -272,7 +272,7 @@ theorem exists_flat_chart_pullback_of_isFlat
       yoneda.map χ = cQ ≫ (Limits.pullback.fst qmSp w).hom :=
     ⟨yoneda.preimage (show yoneda.obj W₁ ⟶ yoneda.obj P₀ from
       cQ ≫ (Limits.pullback.fst qmSp w).hom), yoneda.map_preimage _⟩
-  refine ⟨(Limits.pullback qmSp w).1, (Limits.pullback.fst qmSp w).hom,
+  refine ⟨(Limits.pullback qmSp w).obj, (Limits.pullback.fst qmSp w).hom,
     (Limits.pullback.snd qmSp w).hom, W₁, cQ, χ, hQh,
     hbcS.of_isPullback hQh hqmS, hbcE.of_isPullback hQh hqmE, hcS, hcE, hχ.symm, ?_⟩
   refine hflatQ W₁ P₀ cQ (𝟙 (yoneda.obj P₀)) χ hcE ?_ ?_
@@ -356,7 +356,7 @@ site by construction of the atlas. -/
 theorem exists_flat_chart_of_thickeningAffineAtlas
     {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
     (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS}
-    (qm : yoneda.obj A.P ⟶ E.1)
+    (qm : yoneda.obj A.P ⟶ E.obj)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
@@ -364,7 +364,7 @@ theorem exists_flat_chart_of_thickeningAffineAtlas
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) qm)
     {W' : AlgebraicSpaces B S hS} (w : W' ⟶ E) (hw : IsFlat B S hS w.hom) :
-    ∃ (W₁ : BigFppfOver B S hS) (χ : W₁ ⟶ A.P) (pW : yoneda.obj W₁ ⟶ W'.1),
+    ∃ (W₁ : BigFppfOver B S hS) (χ : W₁ ⟶ A.P) (pW : yoneda.obj W₁ ⟶ W'.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) pW ∧
@@ -441,7 +441,7 @@ relation span `(A.kR, A.gR)`, whose pushout is `A.Rel`. -/
 theorem isPullback_R'_of_thickeningAffineAtlas
     {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
     (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS}
-    {aY : X' ⟶ E} {qm : yoneda.obj A.P ⟶ E.1}
+    {aY : X' ⟶ E} {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (haX' : IsPullback (yoneda.map A.a) A.p' qm aY.hom) :
     IsPullback (yoneda.map A.aR) (yoneda.map A.s' ≫ A.p')
@@ -463,7 +463,7 @@ to `A.Rel`. -/
 theorem isPullback_T_of_thickeningAffineAtlas
     {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
     (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS}
-    {bY : Y ⟶ E} {qm : yoneda.obj A.P ⟶ E.1}
+    {bY : Y ⟶ E} {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hbY : IsPullback (yoneda.map A.b) A.q qm bY.hom) :
     IsPullback (yoneda.map A.bR) (yoneda.map A.sY ≫ A.q)
@@ -553,7 +553,7 @@ theorem exists_thickeningAffineAtlas_of_isFlat
     {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
     (A : ThickeningAffineAtlas B S hS i f)
     {E : AlgebraicSpaces B S hS} {aY : X' ⟶ E} {bY : Y ⟶ E}
-    {qm : yoneda.obj A.P ⟶ E.1}
+    {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
@@ -572,7 +572,7 @@ theorem exists_thickeningAffineAtlas_of_isFlat
     (hjYsq : IsPullback jY.hom pX.hom pY.hom f.hom)
     (hjX'w : jX'.hom ≫ pX'.hom = pX.hom ≫ i.hom)
     (hsides : jY.hom ≫ cY.hom = jX'.hom ≫ cX'.hom) :
-    ∃ (A₂ : ThickeningAffineAtlas B S hS jX' jY) (pW : yoneda.obj A₂.P ⟶ W'.1),
+    ∃ (A₂ : ThickeningAffineAtlas B S hS jX' jY) (pW : yoneda.obj A₂.P ⟶ W'.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) pW ∧
@@ -601,7 +601,7 @@ theorem exists_thickeningAffineAtlas_of_isFlat
   obtain ⟨Qpsh, qQ, pQ, W₁, cQ, χ, hQ, hpQS, hpQE, hcQS, hcQE, hcq, hflatχ⟩ :=
     exists_flat_chart_pullback_of_isFlat B S hS (P₀ := A.P) qm hqmS hqmE w hw
   obtain ⟨pW, hpWS, hpWE, hχqm, hcqp⟩ :
-      ∃ pW : yoneda.obj W₁ ⟶ W'.1,
+      ∃ pW : yoneda.obj W₁ ⟶ W'.obj,
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
           (BigFppfOver.toScheme B S hS))) pW ∧
@@ -986,7 +986,7 @@ theorem isPushout_of_isFlat_of_thickeningAffineAtlas
     {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
     (A : ThickeningAffineAtlas B S hS i f)
     {E : AlgebraicSpaces B S hS} {aY : X' ⟶ E} {bY : Y ⟶ E}
-    {qm : yoneda.obj A.P ⟶ E.1}
+    {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
@@ -1015,10 +1015,10 @@ theorem isPushout_of_isFlat_of_thickeningAffineAtlas
     E₂.property.isSheaf qm₂ hqm₂ hqm₂S hqm₂E W'.property.isSheaf pW hkp.w
   obtain ⟨δ, hδ, -⟩ := existsUnique_desc_of_surjective_etale_atlas B S hS
     W'.property.isSheaf pW hkp hpWS hpWE E₂.property.isSheaf qm₂ hqm₂.w
-  have hεδ : ε ≫ δ = 𝟙 E₂.1 :=
+  have hεδ : ε ≫ δ = 𝟙 E₂.obj :=
     hom_ext_of_etale_atlas B S hS E₂.property.isSheaf E₂.property.isSheaf qm₂ hqm₂S hqm₂E
       (by rw [← Category.assoc, hε, hδ, Category.comp_id])
-  have hδε : δ ≫ ε = 𝟙 W'.1 :=
+  have hδε : δ ≫ ε = 𝟙 W'.obj :=
     hom_ext_of_etale_atlas B S hS W'.property.isSheaf W'.property.isSheaf pW hpWS hpWE
       (by rw [← Category.assoc, hδ, hε, Category.comp_id])
   let εsp : E₂ ⟶ W' := ObjectProperty.homMk ε
@@ -1077,7 +1077,7 @@ theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
   obtain ⟨Epo, aY, bY, qm, hpush, hqm, hqmS, hqmE, haX', hbYc⟩ :=
     exists_pushout_chart_of_thickeningAffineAtlas B S hS A hi
   -- transport the chart of the pushout to the canonical pushout `Limits.pushout i f`
-  let eP : Epo.1 ≅ (Limits.pushout i f).1 :=
+  let eP : Epo.obj ≅ (Limits.pushout i f).obj :=
     { hom := hpush.isoPushout.hom.hom
       inv := hpush.isoPushout.inv.hom
       hom_inv_id := congrArg (fun φ => φ.hom) hpush.isoPushout.hom_inv_id

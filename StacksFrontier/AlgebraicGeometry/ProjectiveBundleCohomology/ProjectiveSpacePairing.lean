@@ -37,8 +37,6 @@ open Stacks.AlgebraicGeometry.ProjTrivialization
 universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 namespace Stacks.AlgebraicGeometry.ProjectiveBundleCohomology.ProjectiveSpacePairing
 
@@ -132,8 +130,8 @@ theorem isZero_Hgroup_twistingSheaf_of_lt (e : ℤ) (he : e < 0) (q : ℕ) (hq :
 /-- The degree `j` of a nonempty term of the Koszul complex on `m + 2` coordinates satisfies
 `0 ≤ j ≤ m + 2`. -/
 theorem card_le_of_koszulIndex {j : ℤ} (s : koszulIndex (m + 2) j) : 0 ≤ j ∧ j ≤ m + 2 := by
-  have h1 := s.2
-  have h2 : s.1.card ≤ m + 2 := (Finset.card_le_univ s.1).trans (by simp)
+  have h1 := s.property
+  have h2 : s.val.card ≤ m + 2 := (Finset.card_le_univ s.val).trans (by simp)
   omega
 
 /-- The term of the Koszul complex in degree `j` is zero for `j < 0` or `j > n + 1`. -/
@@ -191,11 +189,11 @@ def singleIndex (i : Fin (m + 1 + 1)) : koszulIndex (m + 1 + 1) 1 := ⟨{i}, by 
 
 /-- `emptyIndex` is the only index of the zeroth term of the Koszul complex. -/
 theorem eq_emptyIndex (s : koszulIndex (m + 1 + 1) 0) : s = emptyIndex :=
-  Subtype.ext (Finset.card_eq_zero.mp (by have := s.2; omega))
+  Subtype.ext (Finset.card_eq_zero.mp (by have := s.property; omega))
 
 /-- Every index of the first term of the Koszul complex is `singleIndex i` for a coordinate `i`. -/
 theorem exists_eq_singleIndex (t : koszulIndex (m + 1 + 1) 1) : ∃ i, t = singleIndex i := by
-  obtain ⟨i, hi⟩ := Finset.card_eq_one.mp (by have := t.2; omega : t.1.card = 1)
+  obtain ⟨i, hi⟩ := Finset.card_eq_one.mp (by have := t.property; omega : t.val.card = 1)
   exact ⟨i, Subtype.ext hi⟩
 
 /-- The Koszul sign of inserting a coordinate into the empty set is `1`. -/
@@ -207,7 +205,7 @@ multiplication by `Xᵢ`. -/
 theorem koszulCoeff_emptyIndex_singleIndex (a : ℤ) (i : Fin (m + 1 + 1)) :
     koszulCoeff A (m + 1) a 0 emptyIndex (singleIndex i) =
       twistMulX A (m + 1) i (a + 0) (a + (0 + 1)) (by ring) := by
-  have hs : koszulSign i (emptyIndex (m := m)).1 = 1 := koszulSign_empty i
+  have hs : koszulSign i (emptyIndex (m := m)).val = 1 := koszulSign_empty i
   have h := koszulCoeff_eq A (m + 1) a 0 emptyIndex (singleIndex i) (i := i)
     (Finset.notMem_empty i) (LawfulSingleton.insert_empty_eq i).symm
   exact h.trans ((congrArg (fun z : ℤ => z • twistMulX A (m + 1) i (a + 0) (a + (0 + 1))
@@ -291,7 +289,7 @@ theorem zsmul_hom_apply {X Y : AddCommGrpCat.{u}} (z : ℤ) (φ : X ⟶ Y) (x : 
 /-- For `u = {j, i}` with `j ≠ i`, the component of the second Koszul differential from
 `singleIndex i` to `u` is `koszulSign j {i}` times multiplication by `Xⱼ`. -/
 theorem koszulCoeff_singleIndex_of_mem (a : ℤ) (u : koszulIndex (m + 1 + 1) 2)
-    {i j : Fin (m + 1 + 1)} (hij : j ≠ i) (hu : u.1 = insert j {i}) :
+    {i j : Fin (m + 1 + 1)} (hij : j ≠ i) (hu : u.val = insert j {i}) :
     koszulCoeff A (m + 1) a 1 (singleIndex i) u =
       koszulSign j {i} • twistMulX A (m + 1) j (a + 1) (a + (1 + 1)) (by ring) :=
   koszulCoeff_eq A (m + 1) a 1 (singleIndex i) u (i := j)
@@ -300,19 +298,19 @@ theorem koszulCoeff_singleIndex_of_mem (a : ℤ) (u : koszulIndex (m + 1 + 1) 2)
 /-- The component of the second Koszul differential from `l` to `u` vanishes when the coordinate
 of `l` does not lie in `u`. -/
 theorem koszulCoeff_singleIndex_of_notMem (a : ℤ) (u : koszulIndex (m + 1 + 1) 2)
-    (l : koszulIndex (m + 1 + 1) 1) (hl : singleIndexElt l ∉ u.1) :
+    (l : koszulIndex (m + 1 + 1) 1) (hl : singleIndexElt l ∉ u.val) :
     koszulCoeff A (m + 1) a 1 l u = 0 := by
   refine koszulCoeff_eq_zero A (m + 1) a 1 l u fun x _ hx => hl ?_
   rw [hx]
-  have h2 : singleIndexElt l ∈ l.1 :=
-    (congrArg (fun t : koszulIndex (m + 1 + 1) 1 => singleIndexElt l ∈ t.1)
+  have h2 : singleIndexElt l ∈ l.val :=
+    (congrArg (fun t : koszulIndex (m + 1 + 1) 1 => singleIndexElt l ∈ t.val)
       (singleIndex_singleIndexElt l)).mp (Finset.mem_singleton_self _)
   exact Finset.mem_insert_of_mem h2
 
 /-- On top cohomology, the component of the second Koszul differential from `l` to `u` sends
 every class to zero when the coordinate of `l` does not lie in `u`. -/
 theorem topH_map_koszulCoeff_eq_zero (a : ℤ) (u : koszulIndex (m + 1 + 1) 2)
-    (l : koszulIndex (m + 1 + 1) 1) (hl : singleIndexElt l ∉ u.1)
+    (l : koszulIndex (m + 1 + 1) 1) (hl : singleIndexElt l ∉ u.val)
     (x : (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1))) :
     ((topH A m).map (koszulCoeff A (m + 1) a 1 l u)).hom x = 0 := by
   rw [koszulCoeff_singleIndex_of_notMem a u l hl, Functor.map_zero]
@@ -338,7 +336,7 @@ private theorem topH_map_koszulCoeff_pair_add_eq_zero (a : ℤ) (hf : 1 + (a + 1
     (c : Fin (m + 1 + 1) → (topH A m).obj (twistingSheaf (polyGrading A (m + 1)) (a + 1)))
     (hc : ∀ i j, ((topH A m).map (twistMulX A (m + 1) j (a + 1) (a + (1 + 1)) hf)).hom (c i) =
       ((topH A m).map (twistMulX A (m + 1) i (a + 1) (a + (1 + 1)) hf)).hom (c j))
-    (u : koszulIndex (m + 1 + 1) 2) {i j : Fin (m + 1 + 1)} (hij : i ≠ j) (hu : u.1 = {i, j}) :
+    (u : koszulIndex (m + 1 + 1) 2) {i j : Fin (m + 1 + 1)} (hij : i ≠ j) (hu : u.val = {i, j}) :
     ((topH A m).map (koszulCoeff A (m + 1) a 1 (singleIndex i) u)).hom
         (c (singleIndexElt (singleIndex i))) +
       ((topH A m).map (koszulCoeff A (m + 1) a 1 (singleIndex j) u)).hom
@@ -396,7 +394,7 @@ theorem d_koszulOneElement (a : ℤ) (hf : 1 + (a + 1) = a + (1 + 1))
   classical
   set y := koszulOneElement a c
   refine ext_biproduct (koszulFamily A (m + 1) a 2) (topH A m) fun u => ?_
-  obtain ⟨i, j, hij, hu⟩ := Finset.card_eq_two.mp (by have := u.2; omega : u.1.card = 2)
+  obtain ⟨i, j, hij, hu⟩ := Finset.card_eq_two.mp (by have := u.property; omega : u.val.card = 2)
   refine Eq.trans ?_ (map_zero _).symm
   have hsum : ((topH A m).map (biproduct.π (koszulFamily A (m + 1) a 2) u)).hom
       (((topH A m).map ((koszulComplex A (m + 1) a).d 1 2)).hom y) =
@@ -406,7 +404,7 @@ theorem d_koszulOneElement (a : ℤ) (hf : 1 + (a + 1) = a + (1 + 1))
   refine hsum.trans ?_
   refine (Fintype.sum_eq_add (singleIndex i) (singleIndex j)
     (fun h => hij (singleIndex_injective h)) fun l hl => ?_).trans ?_
-  · have hl' : singleIndexElt l ∉ u.1 := by
+  · have hl' : singleIndexElt l ∉ u.val := by
       rw [hu]
       intro hm
       rcases Finset.mem_insert.mp hm with h | h
@@ -466,8 +464,9 @@ abbrev Monomials (m k : ℕ) := {α : Fin (m + 1 + 1) →₀ ℕ // α.degree = 
 
 /-- The monomial `X^α`, as a homogeneous element of degree `k`. -/
 def monomialElt {k : ℕ} (α : Monomials m k) : polyGrading A (m + 1) k :=
-  ⟨MvPolynomial.monomial α.1 1,
-    (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_monomial 1 α.2)⟩
+  ⟨MvPolynomial.monomial α.val 1,
+    (MvPolynomial.mem_homogeneousSubmodule _ _).2
+        (MvPolynomial.isHomogeneous_monomial 1 α.property)⟩
 
 /-- **Multiplication by `X^α`**, `𝒪(d) ⟶ 𝒪(e)` for `e = k + d`. -/
 def mulMonomial {k : ℕ} (α : Monomials m k) (d e : ℤ) (he : (k : ℤ) + d = e) :
@@ -477,7 +476,7 @@ def mulMonomial {k : ℕ} (α : Monomials m k) (d e : ℤ) (he : (k : ℤ) + d =
 /-- `α + eᵢ`, a monomial of degree `k + 1`. -/
 def Monomials.addSingle {k : ℕ} (α : Monomials m k) (i : Fin (m + 1 + 1)) :
     Monomials m (k + 1) :=
-  ⟨α.1 + Finsupp.single i 1, by rw [map_add, α.2, Finsupp.degree_single]⟩
+  ⟨α.val + Finsupp.single i 1, by rw [map_add, α.property, Finsupp.degree_single]⟩
 
 /-- Multiplication by `Xᵢ` followed by multiplication by `X^β` is multiplication by
 `X^(β + eᵢ)`. -/
@@ -490,19 +489,19 @@ theorem mulMonomial_comp_twistMulX {k : ℕ} (β : Monomials m k) (i : Fin (m + 
     (monomialElt β) d e g he' hg).trans ?_
   refine congrArg (fun x : polyGrading A (m + 1) (k + 1) =>
     twistMulLeftIntOf (polyGrading A (m + 1)) x d g _) (Subtype.ext ?_)
-  change MvPolynomial.monomial β.1 (1 : A) * MvPolynomial.X i =
-    MvPolynomial.monomial (β.1 + Finsupp.single i 1) 1
+  change MvPolynomial.monomial β.val (1 : A) * MvPolynomial.X i =
+    MvPolynomial.monomial (β.val + Finsupp.single i 1) 1
   rw [MvPolynomial.X, MvPolynomial.monomial_mul_monomial, one_mul]
 
 /-- Multiplication by the monomial of degree `0` is the identity of `𝒪(d)`. -/
 theorem mulMonomial_zero (d : ℤ) (he : ((0 : ℕ) : ℤ) + d = d)
     (α : Monomials m 0) : mulMonomial (A := A) α d d he = 𝟙 _ := by
-  have hα : α.1 = 0 := (Finsupp.degree_eq_zero_iff _).mp α.2
+  have hα : α.val = 0 := (Finsupp.degree_eq_zero_iff _).mp α.property
   have hφ : LinearMap.mulLeft (MvPolynomial (Fin (m + 1 + 1)) A)
       ((monomialElt (A := A) α : polyGrading A (m + 1) 0) : MvPolynomial (Fin (m + 1 + 1)) A) =
       LinearMap.id := by
     refine LinearMap.ext fun x => ?_
-    change MvPolynomial.monomial α.1 1 * x = x
+    change MvPolynomial.monomial α.val 1 * x = x
     rw [hα, MvPolynomial.monomial_zero', MvPolynomial.C_1, one_mul]
   unfold mulMonomial twistMulLeftIntOf
   rw [← Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap_id]
@@ -545,18 +544,18 @@ theorem monomialPairing_twistMulX (k : ℕ) (d : ℤ)
 /-- Every monomial of degree `k + 1` is `β + eᵢ` for a monomial `β` of degree `k`. -/
 theorem exists_eq_addSingle {k : ℕ} (α : Monomials m (k + 1)) :
     ∃ (i : Fin (m + 1 + 1)) (β : Monomials m k), α = β.addSingle i := by
-  have hne : α.1 ≠ 0 := by
+  have hne : α.val ≠ 0 := by
     intro h
-    have := α.2
+    have := α.property
     rw [h, map_zero] at this
     omega
   obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hne
-  have hle : Finsupp.single i 1 ≤ α.1 := by
+  have hle : Finsupp.single i 1 ≤ α.val := by
     rw [Finsupp.single_le_iff]
     exact Nat.one_le_iff_ne_zero.mpr hi
-  have hsum : α.1 - Finsupp.single i 1 + Finsupp.single i 1 = α.1 := tsub_add_cancel_of_le hle
-  refine ⟨i, ⟨α.1 - Finsupp.single i 1, ?_⟩, Subtype.ext hsum.symm⟩
-  have h := α.2
+  have hsum : α.val - Finsupp.single i 1 + Finsupp.single i 1 = α.val := tsub_add_cancel_of_le hle
+  refine ⟨i, ⟨α.val - Finsupp.single i 1, ?_⟩, Subtype.ext hsum.symm⟩
+  have h := α.property
   rw [← hsum, map_add, Finsupp.degree_single] at h
   omega
 
@@ -607,7 +606,7 @@ theorem surjective_monomialPairing (k : ℕ) :
     intro d hd f
     obtain rfl : d = -((m + 1 : ℕ) : ℤ) - 1 := by omega
     refine ⟨f ⟨0, map_zero _⟩, funext fun α => ?_⟩
-    have hα : α = ⟨0, map_zero _⟩ := Subtype.ext ((Finsupp.degree_eq_zero_iff _).mp α.2)
+    have hα : α = ⟨0, map_zero _⟩ := Subtype.ext ((Finsupp.degree_eq_zero_iff _).mp α.property)
     rw [hα]
     exact eq_of_heq (monomialPairing_zero _ hd _ _)
   | succ k ih =>

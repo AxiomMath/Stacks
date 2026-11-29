@@ -437,13 +437,13 @@ private noncomputable def dualNumberLift_endEquivOfReductionIdentity
   classical
   let F := fun (f : {f : X.carrier ≃ₗ[DualNumber k] X.carrier //
       ∀ m, X.reduction (f m) = X.reduction m}) =>
-    Classical.choose (dualNumberLift_exists_endomorphism X f.1 f.2)
+    Classical.choose (dualNumberLift_exists_endomorphism X f.val f.property)
   refine Equiv.ofBijective F ⟨fun f g hfg => ?_, fun ψ => ?_⟩
   · refine Subtype.ext (LinearEquiv.ext fun m => ?_)
     obtain ⟨nf, hnf, hfm⟩ := Classical.choose_spec
-      (dualNumberLift_exists_endomorphism X f.1 f.2) m
+      (dualNumberLift_exists_endomorphism X f.val f.property) m
     obtain ⟨ng, hng, hgm⟩ := Classical.choose_spec
-      (dualNumberLift_exists_endomorphism X g.1 g.2) m
+      (dualNumberLift_exists_endomorphism X g.val g.property) m
     change X.reduction nf = F f (X.reduction m) at hnf
     change X.reduction ng = F g (X.reduction m) at hng
     rw [hfm, hgm, smul_eq_smul_of_map_eq _ X.reduction
@@ -459,7 +459,7 @@ private def dualNumberLift_reductionIdentitySubgroup
     {k : Type w} [Field k] {V : Type t} [AddCommGroup V] [Module k V]
     (X : DualNumberLift.{w, v, t} (k := k) V) :
     Subgroup (X.carrier ≃ₗ[DualNumber k] X.carrier) where
-  carrier f := ∀ m, X.reduction (f m) = X.reduction m
+  carrier := {f | ∀ m, X.reduction (f m) = X.reduction m}
   one_mem' := fun _ => rfl
   mul_mem' := by
     intro f g hf hg m
@@ -489,17 +489,17 @@ private lemma dualNumberLift_reductionIdentityEquiv_mul
         dualNumberLift_reductionIdentityEquiv X g := by
   classical
   let E := dualNumberLift_reductionIdentityEquiv X
-  refine dualNumberLift_endomorphism_unique X (f.1 * g.1) (E (f * g)) (E f + E g)
-    (Classical.choose_spec (dualNumberLift_exists_endomorphism X (f.1 * g.1) (f * g).2))
+  refine dualNumberLift_endomorphism_unique X (f.val * g.val) (E (f * g)) (E f + E g)
+    (Classical.choose_spec (dualNumberLift_exists_endomorphism X (f.val * g.val) (f * g).property))
     fun m => ?_
   obtain ⟨ng, hrng, hg⟩ := Classical.choose_spec
-    (dualNumberLift_exists_endomorphism X g.1 g.2) m
+    (dualNumberLift_exists_endomorphism X g.val g.property) m
   obtain ⟨nf, hrnf, hf⟩ := Classical.choose_spec
-    (dualNumberLift_exists_endomorphism X f.1 f.2) (g.1 m)
+    (dualNumberLift_exists_endomorphism X f.val f.property) (g.val m)
   refine ⟨ng + nf, ?_, ?_⟩
-  · rw [map_add, hrng, hrnf, g.2, LinearMap.add_apply]
+  · rw [map_add, hrng, hrnf, g.property, LinearMap.add_apply]
     exact add_comm _ _
-  · change f.1 (g.1 m) = m + (DualNumber.eps : DualNumber k) • (ng + nf)
+  · change f.val (g.val m) = m + (DualNumber.eps : DualNumber k) • (ng + nf)
     rw [hf, hg, smul_add]
     abel
 
@@ -794,35 +794,36 @@ private lemma exists_fiberAut_of_linearEquiv
     letI := 𝓖.category
     let S := specialFiber (Λ := Λ) (k := k) V
     let p := objectsOverFunctor 𝓖.projection S
-    ∀ (xε : p.Fiber Aε) (L : xε.1.left.carrier ≃ₗ[xε.1.left.base] xε.1.left.carrier),
-      (∀ m, (𝓖.homEquiv xε.1.left S xε.1.hom).linear (L m) =
-        (𝓖.homEquiv xε.1.left S xε.1.hom).linear m) →
-      ∃ c : Aut xε, 𝓖.homEquiv xε.1.left xε.1.left c.asIso.hom.val.left = homOfLinearEquiv L := by
+    ∀ (xε : p.Fiber Aε) (L : xε.val.left.carrier ≃ₗ[xε.val.left.base] xε.val.left.carrier),
+      (∀ m, (𝓖.homEquiv xε.val.left S xε.val.hom).linear (L m) =
+        (𝓖.homEquiv xε.val.left S xε.val.hom).linear m) →
+      ∃ c : Aut xε,
+        𝓖.homEquiv xε.val.left xε.val.left c.asIso.hom.val.left = homOfLinearEquiv L := by
   dsimp only
   intro xε L hL
   let 𝓖 := FiniteProjectiveModule.family.{u, w, t} (Λ := Λ) (k := k)
   let := 𝓖.category
   let S := specialFiber (Λ := Λ) (k := k) V
   let p := objectsOverFunctor 𝓖.projection S
-  let M := xε.1.left
+  let M := xε.val.left
   let a := autOfLinearEquiv 𝓖 M L
   have ha : 𝓖.homEquiv M M a.asIso.hom = homOfLinearEquiv L := by
     change (𝓖.homEquiv M M)
       ((𝓖.homEquiv M M).symm (homOfLinearEquiv L)) = _
     exact (𝓖.homEquiv M M).apply_symm_apply _
-  have hfix : a.asIso.hom ≫ xε.1.hom = xε.1.hom := by
+  have hfix : a.asIso.hom ≫ xε.val.hom = xε.val.hom := by
     apply (𝓖.homEquiv M S).injective
-    have hb : (𝓖.homEquiv M S (a.asIso.hom ≫ xε.1.hom)).base =
-        (𝓖.homEquiv M S xε.1.hom).base := by
+    have hb : (𝓖.homEquiv M S (a.asIso.hom ≫ xε.val.hom)).base =
+        (𝓖.homEquiv M S xε.val.hom).base := by
       rw [𝓖.comp_base, ha]
       simp [homOfLinearEquiv]
       rfl
     apply FiniteProjectiveModule.Hom.ext_of_base_eq _ _ hb
     intro m
     rw [𝓖.comp_linear, ha]
-    change (𝓖.homEquiv M S xε.1.hom).linear (L m) = (𝓖.homEquiv M S xε.1.hom).linear m
+    change (𝓖.homEquiv M S xε.val.hom).linear (L m) = (𝓖.homEquiv M S xε.val.hom).linear m
     exact hL m
-  let b : xε.1 ≅ xε.1 := Over.isoMk a.asIso hfix
+  let b : xε.val ≅ xε.val := Over.isoMk a.asIso hfix
   have hblift : p.IsHomLift (𝟙 Aε) b.hom := by
     have hmap : 𝓖.projection.map a.asIso.hom = 𝟙 (𝓖.projection.obj M) := by
       have hh := 𝓖.projection_map a.asIso.hom
@@ -833,9 +834,9 @@ private lemma exists_fiberAut_of_linearEquiv
         eqToHom (𝓖.projection_obj M) ≫ q ≫
           eqToHom (𝓖.projection_obj M).symm) hh
       simpa [Category.assoc] using h
-    apply IsHomLift.of_fac' p (𝟙 Aε) b.hom xε.2 xε.2
+    apply IsHomLift.of_fac' p (𝟙 Aε) b.hom xε.property xε.property
     change 𝓖.projection.map a.asIso.hom =
-      eqToHom xε.2 ≫ 𝟙 Aε ≫ eqToHom xε.2.symm
+      eqToHom xε.property ≫ 𝟙 Aε ≫ eqToHom xε.property.symm
     rw [hmap]
     simp only [Category.id_comp, eqToHom_trans,
       eqToHom_refl,
@@ -875,14 +876,14 @@ public theorem nonempty_infinitesimalAutomorphismsEquivEnd
       (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
       (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
       (hpair : IsCanonicalDualNumberPair g e)
-      (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i),
+      (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i),
       let iε : Aε ≃ₐ[Λ] DualNumber k :=
         Classical.choose (Classical.choose_spec hpair)
-      let M := xε.1.left
-      let hbase : M.base = Aε := (𝓖.projection_obj xε.1.left).symm.trans xε.2
+      let M := xε.val.left
+      let hbase : M.base = Aε := (𝓖.projection_obj xε.val.left).symm.trans xε.property
       let ε : M.base := (eqToHom hbase.symm).hom (iε.symm DualNumber.eps)
       let r := 𝓖.homEquiv M
-        (specialFiber (Λ := Λ) (k := k) V) xε.1.hom
+        (specialFiber (Λ := Λ) (k := k) V) xε.val.hom
       { E : infinitesimalAutomorphismGroup hp g e hpair i hi ≃*
           Multiplicative (Module.End k V) //
         ∀ (γ : infinitesimalAutomorphismGroup hp g e hpair i hi) (m : M.carrier),
@@ -898,10 +899,10 @@ public theorem nonempty_infinitesimalAutomorphismsEquivEnd
   let := 𝓖.category
   let S := specialFiber (Λ := Λ) (k := k) V
   let p := objectsOverFunctor 𝓖.projection S
-  let M := xε.1.left
+  let M := xε.val.left
   let : AddCommGroup M.carrier := M.addCommGroup
   let : Module M.base M.carrier := M.module
-  let hbase : M.base = Aε := (𝓖.projection_obj xε.1.left).symm.trans xε.2
+  let hbase : M.base = Aε := (𝓖.projection_obj xε.val.left).symm.trans xε.property
   let hD := isDeformationCategory_deformationCategory (Λ := Λ) (k := k) V
   let hp : IsPredeformationCategory
       (objectsOverFunctor 𝓖.projection S) :=
@@ -909,7 +910,7 @@ public theorem nonempty_infinitesimalAutomorphismsEquivEnd
   let iε : Aε ≃ₐ[Λ] DualNumber k := Classical.choose (Classical.choose_spec hpair)
   let iεM : M.base ≃ₐ[Λ] DualNumber k := hbase ▸ iε
   let jεM := normalizedDualNumberEquiv iεM
-  let r := 𝓖.homEquiv M S xε.1.hom
+  let r := 𝓖.homEquiv M S xε.val.hom
   let X := dualNumberLiftOfHomToSpecialFiber M r jεM
     (normalizedDualNumberEquiv_symm_compat M.base r.base iεM)
   have heps : jεM.symm DualNumber.eps = iεM.symm DualNumber.eps :=
@@ -933,16 +934,16 @@ public theorem nonempty_infinitesimalAutomorphismsEquivEnd
     let a := 𝓖.homEquiv M M overHom.left
     have hmember := γ.property
     rw [mem_infinitesimalAutomorphisms_iff] at hmember
-    let ret := (canonicalRetraction hp.cofibered g e hpair.split i hi).1
-    have hret : ret.left ≫ x₀.1.hom = xε.1.hom := ret.w
+    let ret := (canonicalRetraction hp.cofibered g e hpair.split i hi).val
+    have hret : ret.left ≫ x₀.val.hom = xε.val.hom := ret.w
     have hleft : overHom.left ≫ ret.left = ret.left := by
       simpa only [Over.comp_left] using
-        congrArg (fun q : xε.1 ⟶ x₀.1 => q.left) hmember
-    have hfix : overHom.left ≫ xε.1.hom = xε.1.hom := by
+        congrArg (fun q : xε.val ⟶ x₀.val => q.left) hmember
+    have hfix : overHom.left ≫ xε.val.hom = xε.val.hom := by
       rw [← hret, ← Category.assoc, hleft]
     have hred : ∀ z, X.reduction (a.linear z) = X.reduction z := by
       intro z
-      have hcomp := 𝓖.comp_linear overHom.left xε.1.hom z
+      have hcomp := 𝓖.comp_linear overHom.left xε.val.hom z
       rw [hfix] at hcomp
       change r.linear z = r.linear (a.linear z) at hcomp
       change r.linear (a.linear z) = r.linear z
@@ -991,26 +992,26 @@ public theorem nonempty_infinitesimalAutomorphismsEquivEnd
         apply FiniteProjectiveModule.Hom.ext_of_base_eq _ _
           ((hbase_aut γ).trans (hbase_aut δ).symm)
         intro m
-        exact congrArg (fun q : dualNumberLift_reductionIdentitySubgroup X => q.1 m) h
+        exact congrArg (fun q : dualNumberLift_reductionIdentitySubgroup X => q.val m) h
       · intro f
         let : Module M.base X.carrier := M.module
         let : Module (DualNumber k) X.carrier :=
           Module.compHom X.carrier jεM.symm.toRingHom
         let L : M.carrier ≃ₗ[M.base] M.carrier :=
           LinearEquiv.ofBijective
-            ({ toFun := f.1
-               map_add' := f.1.map_add
+            ({ toFun := f.val
+               map_add' := f.val.map_add
                map_smul' := by
                  intro c m
-                 have hm := f.1.map_smul (jεM c) m
-                 change f.1 (jεM.symm (jεM c) • m) =
-                   jεM.symm (jεM c) • f.1 m at hm
+                 have hm := f.val.map_smul (jεM c) m
+                 change f.val (jεM.symm (jεM c) • m) =
+                   jεM.symm (jεM c) • f.val m at hm
                  rw [jεM.symm_apply_apply] at hm
-                 change f.1 (c • m) = c • f.1 m
+                 change f.val (c • m) = c • f.val m
                  exact hm } :
               M.carrier →ₗ[M.base] M.carrier)
-            f.1.bijective
-        obtain ⟨c, hcL⟩ := exists_fiberAut_of_linearEquiv V xε L fun m => f.2 m
+            f.val.bijective
+        obtain ⟨c, hcL⟩ := exists_fiberAut_of_linearEquiv V xε L fun m => f.property m
         have hs : Subsingleton (Aut x₀) :=
           let ⟨Q⟩ := hp.specialFiber
           ⟨fun d e => Aut.ext (Iso.ext (Q.functor.map_injective (Subsingleton.elim _ _)))⟩
@@ -1020,13 +1021,13 @@ public theorem nonempty_infinitesimalAutomorphismsEquivEnd
           rw [mem_relativeInfinitesimalAutomorphisms]
           exact hs.elim _ _
         refine ⟨⟨c, hc⟩, Subtype.ext (LinearEquiv.ext fun m => ?_)⟩
-        change (𝓖.homEquiv M M c.asIso.hom.val.left).linear m = f.1 m
+        change (𝓖.homEquiv M M c.asIso.hom.val.left).linear m = f.val m
         rw [hcL]
         rfl)).trans
       (dualNumberLift_reductionIdentityMulEquiv X)
   refine ⟨E, fun γ m => ?_⟩
   obtain ⟨n, hnred, hnform⟩ := Classical.choose_spec
-    (dualNumberLift_exists_endomorphism X (F γ).1 (F γ).2) m
+    (dualNumberLift_exists_endomorphism X (F γ).val (F γ).property) m
   let nM : M.carrier := n
   refine ⟨nM, hnred, ?_⟩
   let : Module M.base X.carrier := M.module
@@ -1055,14 +1056,14 @@ public noncomputable def infinitesimalAutomorphismsEquivEnd
       (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
       (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
       (hpair : IsCanonicalDualNumberPair g e)
-      (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i),
+      (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i),
       let iε : Aε ≃ₐ[Λ] DualNumber k :=
         Classical.choose (Classical.choose_spec hpair)
-      let M := xε.1.left
-      let hbase : M.base = Aε := (𝓖.projection_obj xε.1.left).symm.trans xε.2
+      let M := xε.val.left
+      let hbase : M.base = Aε := (𝓖.projection_obj xε.val.left).symm.trans xε.property
       let ε : M.base := (eqToHom hbase.symm).hom (iε.symm DualNumber.eps)
       let r := 𝓖.homEquiv M
-        (specialFiber (Λ := Λ) (k := k) V) xε.1.hom
+        (specialFiber (Λ := Λ) (k := k) V) xε.val.hom
       { E : infinitesimalAutomorphismGroup hp g e hpair i hi ≃*
           Multiplicative (Module.End k V) //
         ∀ (γ : infinitesimalAutomorphismGroup hp g e hpair i hi) (m : M.carrier),
@@ -1094,14 +1095,14 @@ public theorem exists_infinitesimalAutomorphismsLinearEquivEnd
       (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
       (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
       (hpair : IsCanonicalDualNumberPair g e)
-      (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i),
+      (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i),
       let iε : Aε ≃ₐ[Λ] DualNumber k :=
         Classical.choose (Classical.choose_spec hpair)
-      let M := xε.1.left
-      let hbase : M.base = Aε := (𝓖.projection_obj xε.1.left).symm.trans xε.2
+      let M := xε.val.left
+      let hbase : M.base = Aε := (𝓖.projection_obj xε.val.left).symm.trans xε.property
       let ε : M.base := (eqToHom hbase.symm).hom (iε.symm DualNumber.eps)
       let r := 𝓖.homEquiv M
-        (specialFiber (Λ := Λ) (k := k) V) xε.1.hom
+        (specialFiber (Λ := Λ) (k := k) V) xε.val.hom
       ∃ A : AddCommGroup (infinitesimalAutomorphismGroup hp g e hpair i hi),
         letI := A
         ∃ Mo : Module k (infinitesimalAutomorphismGroup hp g e hpair i hi),
@@ -1128,11 +1129,11 @@ public theorem exists_infinitesimalAutomorphismsLinearEquivEnd
   let p := objectsOverFunctor 𝓖.projection S
   let hD := isDeformationCategory_deformationCategory (Λ := Λ) (k := k) V
   let hp : IsPredeformationCategory p := hD.predeformation
-  let M := xε.1.left
-  let hbase : M.base = Aε := (𝓖.projection_obj xε.1.left).symm.trans xε.2
+  let M := xε.val.left
+  let hbase : M.base = Aε := (𝓖.projection_obj xε.val.left).symm.trans xε.property
   let iε : Aε ≃ₐ[Λ] DualNumber k := Classical.choose (Classical.choose_spec hpair)
   let iεM : M.base ≃ₐ[Λ] DualNumber k := hbase ▸ iε
-  let r := 𝓖.homEquiv M S xε.1.hom
+  let r := 𝓖.homEquiv M S xε.val.hom
   have hepsBase : (eqToHom hbase.symm).hom (iε.symm DualNumber.eps) =
       iεM.symm DualNumber.eps :=
     eqToHom_symm_hom_symm_apply hbase iε DualNumber.eps
@@ -1144,8 +1145,8 @@ public theorem exists_infinitesimalAutomorphismsLinearEquivEnd
     rw [hepsBase]
     exact hepsZero z
   let EE := infinitesimalAutomorphismsEquivEnd (Λ := Λ) (k := k) V g e hpair i hi
-  let EM := EE.1
-  have hEM := EE.2
+  let EM := EE.val
+  have hEM := EE.property
   let eqv : infinitesimalAutomorphismGroup hp g e hpair i hi ≃ Module.End k V :=
     EM.toEquiv.trans Multiplicative.toAdd
   let A : AddCommGroup (infinitesimalAutomorphismGroup hp g e hpair i hi) :=

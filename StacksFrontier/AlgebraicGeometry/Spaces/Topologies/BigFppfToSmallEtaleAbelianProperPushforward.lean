@@ -101,9 +101,9 @@ theorem isIso_fppfToSmallEtaleAbelianBaseChange_of_isProper
   have : IsIso (TwoSquare.mk _ _ _ _
       (fppfToSmallEtale_comp_fppfAbelianPushforwardIso T E h f).inv) :=
     inferInstanceAs (IsIso (fppfToSmallEtale_comp_fppfAbelianPushforwardIso T E h f).inv)
-  have := Stacks.Adjunction.isIso_unit_of_comp_iso_id (fppfToSmallEtaleAbelianAdjunction T E h Y)
+  have := CategoryTheory.Adjunction.isIso_unit_of_iso (fppfToSmallEtaleAbelianAdjunction T E h Y)
     (fppfToSmallEtale_abelianInverseImage_comp_restrictionIso T E h Y)
-  have := Stacks.Adjunction.isIso_unit_of_comp_iso_id (fppfToSmallEtaleAbelianAdjunction T E h X)
+  have := CategoryTheory.Adjunction.isIso_unit_of_iso (fppfToSmallEtaleAbelianAdjunction T E h X)
     (fppfToSmallEtale_abelianInverseImage_comp_restrictionIso T E h X)
   rw [NatTrans.isIso_iff_isIso_app]
   intro F

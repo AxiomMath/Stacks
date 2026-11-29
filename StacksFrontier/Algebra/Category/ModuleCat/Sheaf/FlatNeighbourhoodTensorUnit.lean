@@ -74,7 +74,7 @@ universe v u w
 
 open AlgebraicGeometry.SheafOfModules
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose PresheafOfModules.unit
+attribute [local instance_reducible] PresheafOfModules.unit
 
 namespace Stacks.Sheaves.FlatNeighbourhood
 

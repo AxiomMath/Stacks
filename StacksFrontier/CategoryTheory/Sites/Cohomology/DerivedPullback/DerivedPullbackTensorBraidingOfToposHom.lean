@@ -113,7 +113,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -418,7 +418,7 @@ written as the flip isomorphism of total tensor complexes.** This is
 `Stacks.SheafOfModules.DerivedMonoidal.complexBraidingHom` rewritten by
 `Stacks.SheafOfModules.Tensor.koszulBraiding_eq_tensorComplexFlipIso`. That is the spelling in
 which the comparison of total tensor complexes of Tag 03EL is braided. -/
-theorem canonicalComparison_braiding_flip (Z : RingedTopos.{u, u, u})
+theorem canonicalComparison_braiding_flip (Z : RingedSite.{u, u, u})
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [(sheafTensor.{u, u, u, u, u} Z.O).Additive]

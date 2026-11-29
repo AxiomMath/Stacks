@@ -296,7 +296,7 @@ is registered. -/
 theorem curveDegree_exteriorPower_self_eq_invertibleCurveDegree (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Scheme.Modules.exteriorPower E (n : ℤ))] :
     @curveDegree k _ X f _ hdim (Scheme.Modules.exteriorPower E (n : ℤ)) 1
         (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self E n) =

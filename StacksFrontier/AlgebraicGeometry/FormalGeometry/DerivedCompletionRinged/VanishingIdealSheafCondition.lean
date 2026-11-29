@@ -88,6 +88,10 @@ two agree by definition.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -107,7 +111,7 @@ This is the shape in which the locality statements for the slice topology, such 
 theorem coversTop_over_of_mem {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     {U : C} (S : Sieve U) (hS : S ∈ J U) :
     (J.over U).CoversTop
-      (fun i : Σ V : C, { a : V ⟶ U // S.arrows a } ↦ (Over.mk i.2.1 : Over U)) := by
+      (fun i : Σ V : C, { a : V ⟶ U // S.arrows a } ↦ (Over.mk i.2.val : Over U)) := by
   rw [coversTop_iff_of_isTerminal _ (Over.mk (𝟙 U)) Over.mkIdTerminal, J.mem_over_iff]
   refine J.superset_covering (fun Z a ha ↦ ?_) hS
   rw [Sieve.overEquiv_iff]
@@ -227,6 +231,9 @@ products of the derived categories. -/
 theorem isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection
     (U : X.C) (W : Over U) (g : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.obj (op W.left))
     (hg : IsDerivedCompleteAtSection X K W.left g) :
+    haveI : PreservesFiniteColimits (SheafOfModules.overFunctor.{u}
+        ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W) :=
+      Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits W
     IsDerivedCompleteAt
       ((SheafOfModules.overFunctor.{u}
           (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U) W).mapDerivedCategory.obj
@@ -238,6 +245,9 @@ theorem isDerivedCompleteAt_overFunctor_of_isDerivedCompleteAtSection
           CatCenter
             (SheafOfModules.{u}
               ((((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).over U).over W))) := by
+  have : PreservesFiniteColimits (SheafOfModules.overFunctor.{u}
+      ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W) :=
+    Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits W
   let E := Stacks.SheafOfModules.InternalHom.sliceModulesEquiv.{u, u, u, u} X U W
   let Φ := E.functor
   have : Φ.Additive :=
@@ -295,17 +305,6 @@ theorem IsDerivedCompleteAtSection.of_sieve {U : X.C}
       IsDerivedCompleteAtSection X K V
         (((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map a.op f)) :
     IsDerivedCompleteAtSection X K U f := by
-  have := Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u, u, u}
-    (J := X.J.over U)
-  have := Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u, u, u}
-    (J := X.J.over U)
-  have : ∀ W : Over U, HasSheafify ((X.J.over U).over W) AddCommGrpCat.{u} := fun W ↦
-    Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u, u, u}
-      (J := (X.J.over U).over W)
-  have : ∀ W : Over U,
-      ((X.J.over U).over W).WEqualsLocallyBijective AddCommGrpCat.{u} := fun W ↦
-    Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u, u, u}
-      (J := (X.J.over U).over W)
   have : ∀ W : Over U, PreservesLimitsOfShape (Discrete ℕ)
       (SheafOfModules.overFunctor.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over U) W).mapDerivedCategory := fun W ↦

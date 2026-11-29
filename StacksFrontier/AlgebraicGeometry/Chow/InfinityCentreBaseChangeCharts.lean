@@ -55,11 +55,11 @@ theorem affineYChart_comp_projectiveLineBaseChange :
 
 section Charts
 
-variable {U : X.affineOpens} {U' : X'.affineOpens} (hUU' : U'.1 ≤ f ⁻¹ᵁ U.1)
+variable {U : X.affineOpens} {U' : X'.affineOpens} (hUU' : U'.val ≤ f ⁻¹ᵁ U.val)
 
 /-- The ring map `Γ(X, U) ⟶ Γ(X', U')` induced by `f`, for affine opens with `f(U') ⊆ U`. -/
-abbrev affineBaseChangeMap : Γ(X, U.1) →+* Γ(X', U'.1) :=
-  (f.appLE U.1 U'.1 hUU').hom
+abbrev affineBaseChangeMap : Γ(X, U.val) →+* Γ(X', U'.val) :=
+  (f.appLE U.val U'.val hUU').hom
 
 /-- **The charts at infinity are compatible with base change**: `Spec` of the polynomial map of
 `Γ(X, U) ⟶ Γ(X', U')`, followed by the chart at infinity over `U`, is the chart at infinity over
@@ -76,7 +76,7 @@ theorem specMap_map_infinityChartOver_baseChange :
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, infinityChartBase_fst, Category.assoc, affineLineOverMap_fst,
       ← Category.assoc (infinityChartBase U'), infinityChartBase_fst, Category.assoc,
-      ← IsAffineOpen.SpecMap_appLE_fromSpec f U.2 U'.2 hUU', ← Category.assoc,
+      ← IsAffineOpen.SpecMap_appLE_fromSpec f U.property U'.property hUU', ← Category.assoc,
       ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
     congr 2
     apply CommRingCat.hom_ext
@@ -98,20 +98,20 @@ theorem map_ideal_ker_le {Z Z' : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
   intro a ha
   rw [Scheme.Hom.ker_apply] at ha
   rw [Ideal.mem_comap, Scheme.Hom.ker_apply, RingHom.mem_ker]
-  have hle : i' ⁻¹ᵁ U'.1 ≤ (g ≫ i) ⁻¹ᵁ U.1 := by
+  have hle : i' ⁻¹ᵁ U'.val ≤ (g ≫ i) ⁻¹ᵁ U.val := by
     rw [← hcomm]
     exact fun x hx => hUU' hx
-  have key : ∀ (p : Z' ⟶ X) (hp : i' ⁻¹ᵁ U'.1 ≤ p ⁻¹ᵁ U.1),
-      p = g ≫ i → (p.appLE U.1 (i' ⁻¹ᵁ U'.1) hp).hom a = 0 := by
+  have key : ∀ (p : Z' ⟶ X) (hp : i' ⁻¹ᵁ U'.val ≤ p ⁻¹ᵁ U.val),
+      p = g ≫ i → (p.appLE U.val (i' ⁻¹ᵁ U'.val) hp).hom a = 0 := by
     rintro p hp rfl
-    rw [← Scheme.Hom.appLE_comp_appLE g i U.1 (i ⁻¹ᵁ U.1) _ le_rfl
+    rw [← Scheme.Hom.appLE_comp_appLE g i U.val (i ⁻¹ᵁ U.val) _ le_rfl
       (fun x hx => hp hx), CommRingCat.comp_apply, Scheme.Hom.appLE_eq_app]
-    change g.appLE _ _ _ ((i.app U.1).hom a) = 0
+    change g.appLE _ _ _ ((i.app U.val).hom a) = 0
     rw [RingHom.mem_ker.mp ha, map_zero]
-  have hsplit : f.appLE U.1 U'.1 hUU' ≫ i'.app U'.1 =
-      (i' ≫ f).appLE U.1 (i' ⁻¹ᵁ U'.1) (by rw [hcomm]; exact hle) := by
+  have hsplit : f.appLE U.val U'.val hUU' ≫ i'.app U'.val =
+      (i' ≫ f).appLE U.val (i' ⁻¹ᵁ U'.val) (by rw [hcomm]; exact hle) := by
     rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
-  change (i'.app U'.1).hom ((f.appLE U.1 U'.1 hUU').hom a) = 0
+  change (i'.app U'.val).hom ((f.appLE U.val U'.val hUU').hom a) = 0
   rw [← CommRingCat.comp_apply, hsplit]
   exact key _ _ hcomm
 
@@ -159,15 +159,15 @@ section NormalCone
 variable {S : Scheme.{u}} (sX : X ⟶ S) {Z Z' : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
   (i' : Z' ⟶ X') [IsClosedImmersion i'] (g : Z' ⟶ Z) (hcomm : i' ≫ f = g ≫ i)
   (hker : i'.ker = i.ker.comap f)
-  {U : X.affineOpens} {U' : X'.affineOpens} (hUU' : U'.1 ≤ f ⁻¹ᵁ U.1)
+  {U : X.affineOpens} {U' : X'.affineOpens} (hUU' : U'.val ≤ f ⁻¹ᵁ U.val)
 
 /-- **The comparison of the conormal algebras on the charts over `U'` and `U`**: the ring map
 `Γ(Z ∩ U, 𝒞_{Z/X,*}) ⟶ Γ(Z' ∩ U', 𝒞_{Z'/X',*})` which, read through
 `Γ(Z ∩ U, 𝒞_{Z/X,*}) ≅ A[s][J/s] ⧸ (s)` (Stacks 0FBH), is the map of fibres of the charts
 `D₊(S)` induced by `φ : Γ(X, U) ⟶ Γ(X', U')`. -/
 def conormalSectionsBaseChange :
-    (conormalSituation i).algebra.sections (subschemeAffineOpen i U).1 ⟶
-      (conormalSituation i').algebra.sections (subschemeAffineOpen i' U').1 :=
+    (conormalSituation i).algebra.sections (subschemeAffineOpen i U).val ⟶
+      (conormalSituation i').algebra.sections (subschemeAffineOpen i' U').val :=
   (exceptionalChartSectionsIso i U).inv ≫
     CommRingCat.ofHom (infinityChartFibreMap (affineBaseChangeMap f hUU')
       (map_ideal_ker_le f hUU' i i' g hcomm)) ≫

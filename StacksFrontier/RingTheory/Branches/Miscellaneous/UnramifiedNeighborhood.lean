@@ -164,8 +164,8 @@ private lemma exists_notMem_annihilates_ker_localizationAtPrime
     ∃ s : R, s ∉ q ∧ ∀ x : R, algebraMap R (Localization.AtPrime q) x = 0 → s * x = 0 := by
   classical
   let t := hfin.toFinset.filter (fun r => ¬ r ≤ q)
-  have hex (r : {r // r ∈ t}) : ∃ a : R, a ∈ r.1 ∧ a ∉ q :=
-    IsConcreteLE.not_le_iff_exists.mp (Finset.mem_filter.mp r.2).2
+  have hex (r : {r // r ∈ t}) : ∃ a : R, a ∈ r.val ∧ a ∉ q :=
+    IsConcreteLE.not_le_iff_exists.mp (Finset.mem_filter.mp r.property).2
   choose a ha using hex
   let s := ∏ r : {r // r ∈ t}, a r
   refine ⟨s, ?_, ?_⟩

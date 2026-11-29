@@ -98,22 +98,22 @@ theorem prop {n : ℕ} (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
     {T X : Scheme.{u}} {p : T ⟶ X} (hp : IsAffineSpaceBundle n p) : P p := by
   refine IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) fun V => ?_
-  have hVaff : IsAffine (V.1 : Scheme.{u}) := V.2
-  obtain ⟨e⟩ := hp (V.1 : Scheme.{u}) hVaff V.1.ι
-  have : IsIso e.hom.left := ((Over.forget (V.1 : Scheme.{u})).mapIso e).isIso_hom
-  have hw : e.hom.left ≫ (𝔸(ULift.{u} (Fin n); (V.1 : Scheme.{u})) ↘ (V.1 : Scheme.{u})) =
-      pullback.fst V.1.ι p := Over.w e.hom
-  have hfst : P (pullback.fst V.1.ι p) := by
+  have hVaff : IsAffine (V.val : Scheme.{u}) := V.property
+  obtain ⟨e⟩ := hp (V.val : Scheme.{u}) hVaff V.val.ι
+  have : IsIso e.hom.left := ((Over.forget (V.val : Scheme.{u})).mapIso e).isIso_hom
+  have hw : e.hom.left ≫ (𝔸(ULift.{u} (Fin n); (V.val : Scheme.{u})) ↘ (V.val : Scheme.{u})) =
+      pullback.fst V.val.ι p := Over.w e.hom
+  have hfst : P (pullback.fst V.val.ι p) := by
     rw [← hw]
     exact (MorphismProperty.cancel_left_of_respectsIso (P := P) e.hom.left _).mpr
       (hP _ hVaff)
-  have hsnd : P (pullback.snd p V.1.ι) := by
-    rw [← pullbackSymmetry_hom_comp_fst p V.1.ι]
+  have hsnd : P (pullback.snd p V.val.ι) := by
+    rw [← pullbackSymmetry_hom_comp_fst p V.val.ι]
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (P := P) (pullbackSymmetry p V.1.ι).hom _).mpr hfst
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict p V.1] at hsnd
+      (P := P) (pullbackSymmetry p V.val.ι).hom _).mpr hfst
+  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict p V.val] at hsnd
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (P := P) (pullbackRestrictIsoRestrict p V.1).hom _).mp hsnd
+    (P := P) (pullbackRestrictIsoRestrict p V.val).hom _).mp hsnd
 
 /-- `prop` for a base-change stable property given by a local ring-hom property. -/
 private theorem prop_of_hasRingHomProperty {n : ℕ} (P : MorphismProperty Scheme.{u})

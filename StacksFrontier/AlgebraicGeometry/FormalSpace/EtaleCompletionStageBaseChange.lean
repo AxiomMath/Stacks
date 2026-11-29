@@ -84,7 +84,7 @@ private theorem etale_quotientMap_ker_projection (f : B →+* A) (hf : f.Etale)
     (J : TopologicalRing.WeakIdealOfDefinitionIndex B)
     (K : Ideal (TopologicalRing.CompletionOver f))
     (hK : K = RingHom.ker (TopologicalRing.CompletionOver.projection f J))
-    (hJK : J.1 ≤ Ideal.comap (TopologicalRing.CompletionOver.canonicalMap f) K) :
+    (hJK : J.val ≤ Ideal.comap (TopologicalRing.CompletionOver.canonicalMap f) K) :
     RingHom.Etale
       (Ideal.quotientMap K (TopologicalRing.CompletionOver.canonicalMap f) hJK) := by
   subst hK
@@ -110,20 +110,20 @@ theorem etale_stageMap_canonicalMap (f : B →+* A) (hf : f.Etale)
     (J : { J : Ideal B // TopologicalRing.IsWeakIdealOfDefinition J })
     (K : { K : Ideal (TopologicalRing.CompletionOver f) //
       TopologicalRing.IsWeakIdealOfDefinition K })
-    (hK : K.1 = (J.1.map g.toRingHom).closure)
-    (hJK : J.1 ≤ Ideal.comap g.toRingHom K.1) :
+    (hK : K.val = (J.val.map g.toRingHom).closure)
+    (hJK : J.val ≤ Ideal.comap g.toRingHom K.val) :
     AlgebraicGeometry.Etale ((BigFppfOver.toScheme 𝔅 S hS).map
       ((BigAffineFppf.inclusion 𝔅 S hS).map (g.stageMap J K hJK))) := by
-  have hker : K.1 = RingHom.ker (TopologicalRing.CompletionOver.projection f J) := by
+  have hker : K.val = RingHom.ker (TopologicalRing.CompletionOver.projection f J) := by
     rw [hK, hg, TopologicalRing.CompletionOver.ker_projection_eq_closure]
-  have hJK' : J.1 ≤
-      Ideal.comap (TopologicalRing.CompletionOver.canonicalMap f) K.1 := hg ▸ hJK
+  have hJK' : J.val ≤
+      Ideal.comap (TopologicalRing.CompletionOver.canonicalMap f) K.val := hg ▸ hJK
   change AlgebraicGeometry.Etale
-    (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 g.toRingHom hJK)))
+    (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hJK)))
   refine (AlgebraicGeometry.HasRingHomProperty.Spec_iff
     (P := @AlgebraicGeometry.Etale.{u})).mpr ?_
-  change RingHom.Etale (Ideal.quotientMap K.1 g.toRingHom hJK)
-  simpa only [hg] using etale_quotientMap_ker_projection f hf J K.1 hker hJK'
+  change RingHom.Etale (Ideal.quotientMap K.val g.toRingHom hJK)
+  simpa only [hg] using etale_quotientMap_ker_projection f hf J K.val hker hJK'
 
 /-- **Stacks 0AN8**, the base change over a quotient stage. For an étale `f : B →+* A` and a
 point `U ⟶ Spec (B ⧸ J) ⟶ Spf B` of the formal spectrum, the base change of
@@ -159,10 +159,10 @@ theorem exists_isPullback_etale_formalSpectrumMap_completionOver_of_factorsThrou
       TopologicalRing.IsWeakIdealOfDefinition K } :=
     ⟨RingHom.ker (TopologicalRing.CompletionOver.projection f J),
       TopologicalRing.projection_ker_isWeakIdealOfDefinition f J⟩ with hKdef
-  have hKeq : K.1 = (J.1.map g.toRingHom).closure := by
+  have hKeq : K.val = (J.val.map g.toRingHom).closure := by
     rw [hKdef, hg]
     exact TopologicalRing.CompletionOver.ker_projection_eq_closure f J
-  have hJK : J.1 ≤ Ideal.comap g.toRingHom K.1 := by
+  have hJK : J.val ≤ Ideal.comap g.toRingHom K.val := by
     rw [hKeq]
     exact Ideal.map_le_iff_le_comap.mp subset_closure
   have hsq := isPullback_formalSpectrumMap_stage 𝔅 S hS hB

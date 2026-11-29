@@ -141,7 +141,7 @@ lemma restrictBasicOpenHom_comp_ι {Y Z : Scheme.{u}} (h : Y ⟶ Z) (a : Γ(Z, �
 @[simp]
 lemma restrictBasicOpenHom_apply {Y Z : Scheme.{u}} (h : Y ⟶ Z) (a : Γ(Z, ⊤))
     (y : (Y.basicOpen (h.appTop.hom a)).toScheme) :
-    (restrictBasicOpenHom h a y).1 = h y.1 :=
+    (restrictBasicOpenHom h a y).val = h y.val :=
   Scheme.Hom.coe_resLE_apply h _ y
 
 /-- Restricting a global function on `Z` to `D(a)` and pulling it back along the restricted

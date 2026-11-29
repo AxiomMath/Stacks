@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ExtendScalarsCancelTensor
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ExtendScalarsRestrictTensor
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatChangeOfRingsComparison
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatSquareZeroThickening
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.PullbackTensor
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.PowerPresentationSequences
@@ -35,6 +36,9 @@ of ringed topoi splits into the inverse-image factor and the factor treated here
 * `Stacks.ExtendScalarsProjection.extendScalarsProjectionMap`: the projection-formula map above.
 * `Stacks.ExtendScalarsProjection.restrictScalarsTensorSheafificationIso`: restriction of scalars
   commutes with the sealed sheafification `Stacks.SheafOfModules.Tensor.sheafification`.
+* `Stacks.ExtendScalarsProjection.flatExtendScalarsIsoExtendScalars`: the extension of scalars
+  `Stacks.FlatChangeOfRings.extendScalars` of the cancellation is isomorphic to the extension of
+  scalars `Stacks.Sheaves.RingedToposModules.extendScalars` of Stacks 03CZ.
 
 ## Main results
 
@@ -42,7 +46,8 @@ of ringed topoi splits into the inverse-image factor and the factor treated here
   sheafification of the presheaf-level cancellation comparison is an isomorphism.
 * `ExtendScalarsProjection.extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso`: the
   projection-formula map **is** the cancellation of the base change, read through the commutation
-  of restriction of scalars with sheafification.
+  of restriction of scalars with sheafification and the comparison of the two extensions of
+  scalars.
 * `Stacks.ExtendScalarsProjection.isIso_extendScalarsProjectionMap`: **the projection-formula map
   is an isomorphism.**
 
@@ -82,6 +87,16 @@ the sealed sheafification unit over `O₂` to the one over `O₁`
 `Stacks.SheafOfModules.ExtendScalarsTensor.sheafifyRestrictIso` is the same comparison for
 Mathlib's sheafification under the stronger `HasSheafify` hypothesis of its section, which is why
 the weaker spelling is the one used here.
+
+Nor do they extend scalars by the same functor. The cancellation is stated for
+`Stacks.FlatChangeOfRings.extendScalars`, which sheafifies the sectionwise tensor product with
+Mathlib's sheafification, and the projection-formula map is built from the adjunction of
+`Stacks.Sheaves.RingedToposModules.extendScalars`, which sheafifies it with the sealed one. The
+comparison of the two is `flatExtendScalarsIsoExtendScalars`, the inverse of
+`Stacks.Sheaves.RingedToposModules.extendScalarsIsoFlatExtendScalars`; on sections it carries
+Mathlib's sheafification unit to the sealed one
+(`Stacks.Sheaves.RingedToposModules.extendScalarsIsoFlatExtendScalars_inv_app_unit`), so it is
+applied to the cancellation in its first factor, where the image of `1 ⊗ a` sits.
 
 **Why the computation is a term and not a rewrite.** The two spellings of the sheaf of rings
 underlying a sheaf of commutative rings — `CategoryTheory.sheafCompose` applied to it, and the
@@ -350,6 +365,32 @@ lemma restrictScalarsTensorSheafificationIso_hom_app_unit
     (sheafificationIso_hom_app_unit_apply O₁
       ((PresheafOfModules.restrictScalars (ringSheafMap α).hom).obj P) U z)))
 
+/-- **The two extensions of scalars along `α` met here are isomorphic**:
+`Stacks.FlatChangeOfRings.extendScalars`, the one the cancellation comparison
+`Stacks.FlatChangeOfRings.presheafCancelComparison'` is stated for, and
+`Stacks.Sheaves.RingedToposModules.extendScalars`, the left adjoint of Stacks 03CZ that the
+projection-formula map is built from. Both are the sectionwise tensor product `O₂ ⊗_{O₁} -`
+followed by sheafification, the first by Mathlib's and the second by the sealed
+`Stacks.SheafOfModules.Tensor.sheafification`: the isomorphism is the inverse of the comparison
+`Stacks.Sheaves.RingedToposModules.extendScalarsIsoFlatExtendScalars` at `α`. -/
+def flatExtendScalarsIsoExtendScalars :
+    Stacks.FlatChangeOfRings.extendScalars α ≅
+      Stacks.Sheaves.RingedToposModules.extendScalars J α.hom (isSheaf_ringPresheaf_obj O₁)
+        (isSheaf_ringPresheaf_obj O₂) :=
+  (Stacks.Sheaves.RingedToposModules.extendScalarsIsoFlatExtendScalars α).symm
+
+/-- On sections, `flatExtendScalarsIsoExtendScalars` carries the image of a section under
+Mathlib's sheafification unit `Stacks.FlatChangeOfRings.toExtendScalarsVal` to its image under the
+unit of the sealed sheafification, which is the one the unit of Stacks 03CZ ends with. -/
+private lemma flatExtendScalarsIsoExtendScalars_hom_app_toExtendScalarsVal_apply
+    (H : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₁)) (U : Cᵒᵖ)
+    (z : ((Stacks.FlatChangeOfRings.presheafExtendScalars α).obj H.val).obj U) :
+    PresheafOfModules.Hom.app ((flatExtendScalarsIsoExtendScalars α).hom.app H).val U
+        (PresheafOfModules.Hom.app (toExtendScalarsVal α H) U z) =
+      PresheafOfModules.Hom.app ((commRingSheafificationAdjunction J O₂.obj
+        (isSheaf_ringPresheaf_obj O₂)).unit.app ((changeOfRings α.hom).obj H.val)) U z :=
+  Stacks.Sheaves.RingedToposModules.extendScalarsIsoFlatExtendScalars_inv_app_unit α H U z
+
 open Stacks.SheafOfModules.RingedToposPullback in
 /-- **The projection-formula map of Stacks 03CZ is the cancellation of a base change.** Composed
 with the comparison `restrictScalarsTensorSheafificationIso` of restriction of scalars with the
@@ -359,7 +400,9 @@ sealed sheafification, the map
 
 is the sheafification of `Stacks.FlatChangeOfRings.presheafCancelComparison'`, whose underlying
 morphism of sheaves of abelian groups is
-`Stacks.FlatChangeOfRings.cancelExtendScalarsTensorSheafIso'`.
+`Stacks.FlatChangeOfRings.cancelExtendScalarsTensorSheafIso'`, followed in the factor `O₂ ⊗_{O₁} H`
+by the comparison `flatExtendScalarsIsoExtendScalars` of the extension of scalars that cancellation
+is stated for with the one the projection-formula map is built from.
 
 Both sides are morphisms out of a tensor product sheaf, so it is enough to compare them on the
 image of a pure tensor `x ⊗ y` of local sections. There the left-hand side is the unit of
@@ -371,7 +414,10 @@ theorem extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso
     (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₂)) :
     extendScalarsProjectionMap α H G ≫ (restrictScalarsTensorSheafificationIso α _).hom =
       (Stacks.SheafOfModules.Tensor.sheafification O₁).map
-        (presheafCancelComparison' α H G) := by
+        (presheafCancelComparison' α H G ≫
+          (PresheafOfModules.restrictScalars (ringSheafMap α).hom).map
+            ((tensorRightOf O₂ G.val).map
+              ((flatExtendScalarsIsoExtendScalars α).hom.app H).val)) := by
   refine Stacks.SheafOfModules.FlatSquareZero.tensorSheaf_hom_ext O₁ H
     ((SheafOfModules.restrictScalars (commRingSheafMap J α.hom
       (isSheaf_ringPresheaf_obj O₁) (isSheaf_ringPresheaf_obj O₂))).obj G) _ ?_
@@ -409,13 +455,15 @@ theorem extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso
         (isSheaf_ringPresheaf_obj O₂)).right_triangle_components G)
   have e4 := (extendRestrictScalarsAdjunction_unit_val_app α.hom
       (isSheaf_ringPresheaf_obj O₁) (isSheaf_ringPresheaf_obj O₂) H U x).trans
-    (congrArg (fun z ↦ ((PresheafOfModules.sheafificationAdjunction
-        (R := commRingSheaf J O₂.obj (isSheaf_ringPresheaf_obj O₂)) (𝟙 _)).unit.app
-      ((changeOfRings α.hom).obj H.val)).app U z)
-      (changeOfRingsAdjunction_unit_app_apply α.hom H.val U x))
+    ((congrArg (fun z ↦ ((commRingSheafificationAdjunction J O₂.obj
+        (isSheaf_ringPresheaf_obj O₂)).unit.app ((changeOfRings α.hom).obj H.val)).app U z)
+      (changeOfRingsAdjunction_unit_app_apply α.hom H.val U x)).trans
+    (flatExtendScalarsIsoExtendScalars_hom_app_toExtendScalarsVal_apply α H U _).symm)
   have e5 := congrArg (fun m ↦ m.app U (x ⊗ₜ[O₁.obj.obj U] y))
     ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction O₁).unit.naturality
-      (presheafCancelComparison' α H G))
+      (presheafCancelComparison' α H G ≫
+        (PresheafOfModules.restrictScalars (ringSheafMap α).hom).map
+          ((tensorRightOf O₂ G.val).map ((flatExtendScalarsIsoExtendScalars α).hom.app H).val)))
   have e6 := presheafCancelComparison'_apply α H G U x y
   have chain := ((((congrArg (fun z ↦ (((Stacks.SheafOfModules.Tensor.sheafTensor (J := J) O₂).obj
                 ((Stacks.Sheaves.RingedToposModules.extendScalars J α.hom
@@ -443,7 +491,10 @@ theorem extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso
           (PresheafOfModules.tensorObj (O := O₂.obj)
             ((Stacks.Sheaves.RingedToposModules.extendScalars J α.hom
               (isSheaf_ringPresheaf_obj O₁)
-              (isSheaf_ringPresheaf_obj O₂)).obj H).val G.val)).app U z)
+              (isSheaf_ringPresheaf_obj O₂)).obj H).val G.val)).app U
+            (((PresheafOfModules.restrictScalars (ringSheafMap α).hom).map
+              ((tensorRightOf O₂ G.val).map
+                ((flatExtendScalarsIsoExtendScalars α).hom.app H).val)).app U z))
         e6.symm))
   exact (congrArg (fun z ↦ (restrictScalarsTensorSheafificationIso α _).hom.val.app U z)
       chain).trans ((restrictScalarsTensorSheafificationIso_hom_app_unit α _ U _).trans e5)
@@ -457,22 +508,26 @@ none on `H` or `G` enters; sectionwise this is
 `TensorProduct.AlgebraTensorModule.cancelBaseChange`.
 
 By `extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso` the map becomes, after
-composition with an isomorphism, the sheafification of the cancellation comparison, which is
-invertible by `isIso_sheafification_map_presheafCancelComparison'`. -/
+composition with an isomorphism, the sheafification of the cancellation comparison followed by
+the sheafification of the comparison `flatExtendScalarsIsoExtendScalars` of the two extensions of
+scalars; the first is invertible by `isIso_sheafification_map_presheafCancelComparison'`, and the
+second is the image of an isomorphism. -/
 theorem isIso_extendScalarsProjectionMap
     (H : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₁))
     (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₂)) :
     IsIso (extendScalarsProjectionMap α H G) := by
-  have hiso : IsIso ((Stacks.SheafOfModules.Tensor.sheafification O₁).map
-        (presheafCancelComparison' α H G)) :=
-    isIso_sheafification_map_presheafCancelComparison' α H G
-  obtain ⟨e, he⟩ : ∃ e : _ ≅ _, extendScalarsProjectionMap α H G ≫ e.hom =
-      (Stacks.SheafOfModules.Tensor.sheafification O₁).map
-        (presheafCancelComparison' α H G) :=
-    ⟨_, extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso α H G⟩
-  have he' : IsIso e.hom := e.isIso_hom
-  have h1 : IsIso (extendScalarsProjectionMap α H G ≫ e.hom) := by rw [he]; exact hiso
-  exact IsIso.of_isIso_comp_right _ e.hom
+  have h1 : IsIso (extendScalarsProjectionMap α H G ≫
+      (restrictScalarsTensorSheafificationIso α _).hom) := by
+    rw [extendScalarsProjectionMap_comp_restrictScalarsSheafificationIso, Functor.map_comp]
+    exact IsIso.comp_isIso' (isIso_sheafification_map_presheafCancelComparison' α H G)
+      ((Stacks.SheafOfModules.Tensor.sheafification O₁).mapIso
+        ((PresheafOfModules.restrictScalars (ringSheafMap α).hom).mapIso
+          ((tensorRightOf O₂ G.val).mapIso ((SheafOfModules.forget _).mapIso
+            ((flatExtendScalarsIsoExtendScalars α).app H))))).isIso_hom
+  -- `IsIso` of the comparison is passed explicitly: the projection-formula map and the comparison
+  -- are typed over two spellings of the sheaf of rings of `O₁`, which instance search does not
+  -- identify
+  exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ (Iso.isIso_hom _) h1
 
 end Stacks.ExtendScalarsProjection
 

@@ -141,7 +141,7 @@ local instance ringSections_isMulCommutative :
 
 /-- The structure sheaf of a ringed site is invertible as a module over itself. -/
 instance isInvertible_unit_ringSheaf :
-    IsInvertible X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).2
+    IsInvertible X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   Stacks.SheafOfModules.isInvertible_unit _ _
 
@@ -153,9 +153,9 @@ def unitPowIso :
   | 0 => Iso.refl _
   | k + 1 =>
     (tpowSuccIso X (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k).symm ≪≫
-      tensorProductIso X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).2 (unitPowIso k)
+      tensorProductIso X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property (unitPowIso k)
           (Iso.refl (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ≪≫
-        tensorProductRightUnitor X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).2
+        tensorProductRightUnitor X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- A unit of the sections of the structure sheaf over an object is a local generator of the
@@ -562,9 +562,9 @@ def fiberToUnitPair :
   app U := ↾(fun y : (fiberPresheaf (kummerSequence J F h n)
       (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
         (unitsSection F T a⁻¹))).obj U =>
-    unitPairOfUnit (schemeFunctionsRingedSite J F hO) hT n a U (Additive.toMul y.1)
-      ((pow_eq_restrictUnit_inv_iff F n hT a U (Additive.toMul y.1)).1
-        ((kummerFiber_mem_iff J F h n hT a U (Additive.toMul y.1)).1 y.2)))
+    unitPairOfUnit (schemeFunctionsRingedSite J F hO) hT n a U (Additive.toMul y.val)
+      ((pow_eq_restrictUnit_inv_iff F n hT a U (Additive.toMul y.val)).1
+        ((kummerFiber_mem_iff J F h n hT a U (Additive.toMul y.val)).1 y.property)))
   naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun _ => Subtype.ext rfl
 
 /-- **The trivializations of the unit pair at `a` are the `n`-th roots of `a⁻¹`.** -/
@@ -605,7 +605,7 @@ def trivializationTorsorHomFiber :
         (SheafOfModules.unit
           (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
         (isInvertible_unit_ringSheaf (schemeFunctionsRingedSite J F hO))
-        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).1.Hom
+        (unitPairTrivialization (schemeFunctionsRingedSite J F hO) hT n a)).val.Hom
       (fiberPseudoTorsor (kummerSequence J F h n) hS
         (terminalSectionMorphism (kummerSequence J F h n).X₃.obj hT
           (unitsSection F T a⁻¹))) where

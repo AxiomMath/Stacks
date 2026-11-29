@@ -111,7 +111,6 @@ namespace Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible] AlgebraicGeometry.projectiveSpaceAtUniverse
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 /-! ### The degree-`d` monomials in `n + 1` variables -/
 
@@ -123,7 +122,7 @@ abbrev MonomialIndex (n : ℕ) (d : ℤ) : Type u :=
 
 /-- There is no monomial of negative total degree. -/
 theorem isEmpty_monomialIndex (n : ℕ) {d : ℤ} (hd : d < 0) : IsEmpty (MonomialIndex.{u} n d) :=
-  ⟨fun e => by have := e.2; omega⟩
+  ⟨fun e => by have := e.property; omega⟩
 
 /-- Relabelling the variables along `Equiv.ulift` does not change the total degree. -/
 theorem degree_equivMapDomain_ulift {n : ℕ} (e : ULift.{u} (Fin (n + 1)) →₀ ℕ) :
@@ -141,13 +140,13 @@ def MonomialIndex.natEquiv (n m : ℕ) :
 /-- The degree-`d` monomial `T^e` of the homogeneous coordinate ring of `ℙⁿ_ℤ`. -/
 def coordMonomial {n : ℕ} {d : ℤ} (e : MonomialIndex.{u} n d) :
     MvPolynomial (Fin (n + 1)) (ULift.{u} ℤ) :=
-  MvPolynomial.monomial (Finsupp.equivMapDomain Equiv.ulift e.1) 1
+  MvPolynomial.monomial (Finsupp.equivMapDomain Equiv.ulift e.val) 1
 
 /-- `T^e` is homogeneous of degree the total degree of `e`. -/
 theorem coordMonomial_mem {n : ℕ} {d : ℤ} (e : MonomialIndex.{u} n d) :
     coordMonomial e ∈
-      MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) e.1.degree :=
-  MvPolynomial.isHomogeneous_monomial 1 (degree_equivMapDomain_ulift e.1)
+      MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) e.val.degree :=
+  MvPolynomial.isHomogeneous_monomial 1 (degree_equivMapDomain_ulift e.val)
 
 /-! ### The monomials as global sections of the twists -/
 
@@ -156,8 +155,8 @@ homogeneous element of degree `d` is a global section of the degree-`d` twist, b
 `AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection`. -/
 def monomialSectionAtUniverse {n : ℕ} {d : ℤ} (e : MonomialIndex.{u} n d) :
     Γ(projectiveSpaceAtUniverseTwistingSheaf.{u} n d, ⊤) :=
-  (eqToHom (congrArg (projectiveSpaceAtUniverseTwistingSheaf.{u} n) e.2)).app ⊤
-    (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) e.1.degree
+  (eqToHom (congrArg (projectiveSpaceAtUniverseTwistingSheaf.{u} n) e.property)).app ⊤
+    (degreeSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) e.val.degree
       ⟨coordMonomial e, coordMonomial_mem e⟩)
 
 /-- `T^e` as a global section of `𝒪(d)` on `ℙⁿ_S`: the twist on `ℙⁿ_S` is the pullback of the

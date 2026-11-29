@@ -69,7 +69,7 @@ theorem toIntegralClosure_bijective_of_etale [Algebra.Etale R S] :
     exact ⟨1 ⊗ₜ ⟨y, hy⟩, by simp⟩
   choose f hfm hf using this
   refine toIntegralClosure_bijective_of_isLocalizationAway (R := R)
-    (s := Set.range f) (B := B) ?_ (Localization.Away ·.1) (Set.forall_subtype_range_iff.mpr hf)
+    (s := Set.range f) (B := B) ?_ (Localization.Away ·.val) (Set.forall_subtype_range_iff.mpr hf)
   by_contra H
   obtain ⟨m, hm, e⟩ := Ideal.exists_le_maximal _ H
   exact hfm ⟨m, inferInstance⟩ (e (Ideal.subset_span (Set.mem_range_self ⟨m, inferInstance⟩)) :)

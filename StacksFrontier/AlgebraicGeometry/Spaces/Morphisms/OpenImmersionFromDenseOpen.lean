@@ -56,8 +56,6 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs the larger budget
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_OpenImmersionFromDenseOpen
@@ -93,15 +91,15 @@ private theorem dense_of_isSchemeTheoreticallyDense {Z : Scheme.{u}} (W : Z.Open
   by_contra hdis
   let UO : Z.Opens := ⟨O, hO⟩
   have hbot : UO.ι ⁻¹ᵁ W = ⊥ :=
-    le_antisymm (fun y hy => (hdis ⟨y.1, y.2, hy⟩).elim) bot_le
+    le_antisymm (fun y hy => (hdis ⟨y.val, y.property, hy⟩).elim) bot_le
   have hdom := hW UO
   rw [hbot] at hdom
   have : QuasiCompact (⊥ : UO.toScheme.Opens).ι := ⟨fun _ _ _ => by
     convert isCompact_empty (X := (⊥ : UO.toScheme.Opens).toScheme) using 1
-    exact Set.eq_empty_iff_forall_notMem.mpr fun z _ => z.2.elim⟩
+    exact Set.eq_empty_iff_forall_notMem.mpr fun z _ => z.property.elim⟩
   have : Nonempty UO.toScheme := ⟨⟨x, hx⟩⟩
   obtain ⟨z⟩ := (IsDominant.denseRange (f := (⊥ : UO.toScheme.Opens).ι)).nonempty
-  exact z.2.elim
+  exact z.property.elim
 
 /-- A scheme-theoretically dense open subspace of an algebraic space has topologically dense
 point set. -/

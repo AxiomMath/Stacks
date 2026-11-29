@@ -319,7 +319,6 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.UliftTensor
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
 
 variable (X : AlgebraicGeometry.RingedSite.{u + 1, u, u})
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

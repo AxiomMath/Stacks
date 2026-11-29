@@ -322,7 +322,7 @@ theorem exists_cechD_eq_cochainPullback
         (fun k => q' ⁻¹ᵁ W k) π
         (Stacks.Cech.preimage_le_preimage_of_comm a q q' a₀ hcomm U W π hWU)
         ((Scheme.Modules.pullback q).obj F) 1
-        ((fibreTransport χ hsq F U hU hUaff 1).hom x).1 := by
+        ((fibreTransport χ hsq F U hU hUaff 1).hom x).val := by
   set e := Stacks.Cech.pullbackSquareIso a q q' a₀ hcomm F
   set W₀ : I' → X'₀.Opens := fun k => q' ⁻¹ᵁ W k
   set T' := fibreTransport χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff
@@ -338,14 +338,15 @@ theorem exists_cechD_eq_cochainPullback
       hWaff π hWU F 1 x]
     exact (congrArg (T' 1).hom hy).trans
       (fibreTransport_d_apply χ hsq' ((Scheme.Modules.pullback a).obj F) W hW hWaff 0 y)
-  refine ⟨(Stacks.Cech.alternatingCechModuleObjMap f'₀ W₀ e.inv 0 Y).1, ?_⟩
+  refine ⟨(Stacks.Cech.alternatingCechModuleObjMap f'₀ W₀ e.inv 0 Y).val, ?_⟩
   have hc := congr($((Stacks.Cech.alternatingCechModuleComplexMap f'₀ W₀ e.inv).comm 0 1) Y)
   simp only at hc
-  have h1 : CechCochains.cechD W₀ _ 0 (Stacks.Cech.alternatingCechModuleObjMap f'₀ W₀ e.inv 0 Y).1 =
+  have h1 : CechCochains.cechD W₀ _ 0 (Stacks.Cech.alternatingCechModuleObjMap f'₀ W₀ e.inv
+      0 Y).val =
       ((Stacks.Cech.alternatingCechModuleComplexMap f'₀ W₀ e.inv).f 1
         ((Stacks.Cech.alternatingCechModuleComplex f'₀ W₀
           ((Scheme.Modules.pullback q').obj
-            ((Scheme.Modules.pullback a).obj F))).d 0 1 Y)).1 :=
+            ((Scheme.Modules.pullback a).obj F))).d 0 1 Y)).val :=
     congrArg Subtype.val hc
   rw [h1, ← hY]
   funext k
@@ -574,7 +575,7 @@ theorem exists_section_pullback_ne_zero (H : IsPullback r q fX fY)
     intro x hx y₁ y₂ hy₁ hy₂
     set T := fibreTransport χ hsqP L W hW hWaff
     set Z := (T 1).hom x
-    have hZ : CechCochains.cechD W₀ ((Scheme.Modules.pullback gP).obj L).presheaf 1 Z.1 = 0 := by
+    have hZ : CechCochains.cechD W₀ ((Scheme.Modules.pullback gP).obj L).presheaf 1 Z.val = 0 := by
       have h := fibreTransport_d_apply χ hsqP L W hW hWaff 1 x
       have hx' : (StacksDraft.Perfect.extendScalarsCx χ C).d ((1 : ℕ) : ℤ) ((1 + 1 : ℕ) : ℤ) x =
         0 := hx
@@ -590,7 +591,7 @@ theorem exists_section_pullback_ne_zero (H : IsPullback r q fX fY)
       σ₀ hσ₀ a₀ ha₀' j₁₀ hj₁₀r hj₁₀q τ₀ hτ₀ b₀ hb₀' j₂₀ hj₂₀r hj₂₀q
       (Stacks.Cech.preimage_le_preimage_of_comm j₁ gP gY j₁₀ hj₁₀g W V (fun b => (a₀, b)) hWU₁)
       (Stacks.Cech.preimage_le_preimage_of_comm j₂ gP gX j₂₀ hj₂₀g W U (fun a => (a, b₀)) hWU₂)
-      ((Scheme.Modules.pullback gP).obj L) e₀ Z.1 hZ ht₁ ht₂
+      ((Scheme.Modules.pullback gP).obj L) e₀ Z.val hZ ht₁ ht₂
     refine ⟨(T 0).inv ⟨e', isAlternating_zero W₀ _ e'⟩, ?_⟩
     apply (ConcreteCategory.bijective_of_isIso (T 1).hom).1
     change (T (0 + 1)).hom ((StacksDraft.Perfect.extendScalarsCx χ C).d ((0 : ℕ) : ℤ)

@@ -379,28 +379,28 @@ variable {X Y : AlgebraicSpaces B S hS}
 
 /-- The projection `chartProjection` agrees with the corresponding leg of the limit cone of the
 right Kan extension along `comparisonFunctor`. -/
-theorem chartProjection_app_apply_general (f : X ⟶ Y) (V : SmallEtale B S hS Y.1)
+theorem chartProjection_app_apply_general (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-    (E : Sheaf (SmallEtale.topology B S hS X.1) (Type u))
+    (E : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
     (a : ((comparisonFunctor B S hS X).op.ran.obj E.obj).obj
       (op (chartBaseChange B S hS f V))) :
     (chartProjection B S hS f V j).app E a =
       ((Functor.RightExtension.mk _ ((comparisonFunctor B S hS X).op.ranCounit.app E.obj)).coneAt
         (op (chartBaseChange B S hS f V))).π.app j a := by
   have h : (((comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
-        (SmallEtale.topology B S hS X.1) (SpacesEtale.topology B S hS X)).counit.app E).hom =
+        (SmallEtale.topology B S hS X.obj) (SpacesEtale.topology B S hS X)).counit.app E).hom =
       (comparisonFunctor B S hS X).op.ranCounit.app E.obj := by
     rw [Functor.sheafAdjunctionCocontinuous_counit_app_hom, Functor.ranAdjunction_counit]
   change (((comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
-        (SmallEtale.topology B S hS X.1) (SpacesEtale.topology B S hS X)).counit.app E).hom.app
+        (SmallEtale.topology B S hS X.obj) (SpacesEtale.topology B S hS X)).counit.app E).hom.app
       j.right (((comparisonFunctor B S hS X).op.ran.obj E.obj).map j.hom a) = _
   rw [h]
   rfl
 
 /-- Two sections over `chartBaseChange f V` of the right Kan extension of a sheaf `E` along
 `comparisonFunctor` are equal if all their projections `chartProjection` agree. -/
-theorem chartProjection_ext_general (f : X ⟶ Y) (V : SmallEtale B S hS Y.1)
-    {E : Sheaf (SmallEtale.topology B S hS X.1) (Type u)}
+theorem chartProjection_ext_general (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
+    {E : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
     {a b : ((comparisonFunctor B S hS X).op.ran.obj E.obj).obj
       (op (chartBaseChange B S hS f V))}
     (h : ∀ j, (chartProjection B S hS f V j).app E a = (chartProjection B S hS f V j).app E b) :
@@ -473,8 +473,8 @@ theorem schemeEtaleDifferential_chartPullback (V' : SmallEtale B S hS (yoneda.ob
       ((representedSmallEtaleEquivalence B S hS U).functor.op.obj j.right)
       (chartPullback B S hS (schemeSpaceMap ψ) V' j b) = 0 := by
   have hc := chartBaseChangeMap_comm B S hS (schemeSpaceMap ψ) j.right.unop V' j.hom.unop
-  have hk : chartBaseChangeMap B S hS (schemeSpaceMap ψ) V' j ≫ yonedaEquiv V'.1.hom =
-      yonedaEquiv j.right.unop.1.hom ≫ ψ := by
+  have hk : chartBaseChangeMap B S hS (schemeSpaceMap ψ) V' j ≫ yonedaEquiv V'.obj.hom =
+      yonedaEquiv j.right.unop.obj.hom ≫ ψ := by
     apply yoneda.map_injective
     exact ((yoneda.map_comp _ _).trans ((congrArg₂ (· ≫ ·) rfl
       (yoneda_map_yonedaEquiv_bigFppf B S hS _)).trans (hc.symm.trans (congrArg₂ (· ≫ ·)
@@ -482,7 +482,7 @@ theorem schemeEtaleDifferential_chartPullback (V' : SmallEtale B S hS (yoneda.ob
   exact @Scheme.Hom.overEtaleDifferential_appTop_eq_zero _ _ ((BigFppfOver.toScheme B S hS).map ψ)
     ((representedToOver B S hS).obj j.right.unop) (etale_representedToOver_hom B S hS _) _
     ((BigFppfOver.toScheme B S hS).map (chartBaseChangeMap B S hS (schemeSpaceMap ψ) V' j))
-    ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.1.hom))
+    ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V'.obj.hom))
     (etale_representedToOver_hom B S hS (U := V) V')
     (((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans ((congrArg _ hk).trans
       ((BigFppfOver.toScheme B S hS).map_comp _ _))) b

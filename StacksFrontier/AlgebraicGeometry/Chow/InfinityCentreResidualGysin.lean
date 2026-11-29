@@ -447,26 +447,26 @@ theorem gysinHomomorphismOfInvertible_eq_of_eq_off_zeroScheme
       ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme T L s).subschemeι).obj L))
     (α β : CycleGroup C p (k + 1))
     (hαβ : ∀ t ∉ Set.range (Stacks.Divisors.zeroScheme T L s).subschemeι.base,
-      α.1 t = β.1 t) :
+      α.val t = β.val t) :
     gysinHomomorphismOfInvertible C p k L s α = gysinHomomorphismOfInvertible C p k L s β := by
   set D := Stacks.Divisors.zeroScheme T L s
   have hδ : α - β = properPushforward C (D.subschemeι ≫ p) p D.subschemeι rfl (k + 1)
-      ⟨cycleComap D.subschemeι D.subschemeι.isClosedEmbedding.injective (α - β).1,
+      ⟨cycleComap D.subschemeι D.subschemeι.isClosedEmbedding.injective (α - β).val,
         cycleComap_mem_cyclesOfDimension_of_isClosedImmersion C p _ D.subschemeι rfl (k + 1)
-          (α - β).2⟩ := by
+          (α - β).property⟩ := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun t => ?_)
     by_cases ht : t ∈ Set.range D.subschemeι.base
     · obtain ⟨y, rfl⟩ := ht
       exact (properPushforward_cycleComap_apply_of_isClosedImmersion C p _ D.subschemeι rfl
         (α - β) y).symm
     · have h0 : (properPushforward C (D.subschemeι ≫ p) p D.subschemeι rfl (k + 1)
-          ⟨cycleComap D.subschemeι D.subschemeι.isClosedEmbedding.injective (α - β).1,
+          ⟨cycleComap D.subschemeι D.subschemeι.isClosedEmbedding.injective (α - β).val,
             cycleComap_mem_cyclesOfDimension_of_isClosedImmersion C p _ D.subschemeι rfl (k + 1)
-              (α - β).2⟩).1 t = 0 := by
+              (α - β).property⟩).val t = 0 := by
         by_contra hne
         exact ht (support_properPushforward_subset C _ p D.subschemeι rfl (k + 1) _ hne)
       rw [h0]
-      change α.1 t - β.1 t = 0
+      change α.val t - β.val t = 0
       rw [hαβ t ht, sub_self]
   rw [← sub_eq_zero, ← map_sub, hδ]
   exact gysinHomomorphismOfInvertible_properPushforward_zeroSchemeι_eq_zero C p k L s htriv _
@@ -524,7 +524,7 @@ theorem closedSubschemeCycleCoeff_residualZeroSchemeAtInfinity (k : ℤ)
     change (cycleAssociatedToClosedSubscheme C
       ((strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToBase ℐZ ≫ sX)
       (strictTransformToResidualZeroScheme iY h ℐ' hℐ' ≫
-        (residualZeroSchemeAtInfinity h).subschemeι) k).1 x = _
+        (residualZeroSchemeAtInfinity h).subschemeι) k).val x = _
     rw [cycleAssociatedToClosedSubscheme_congr C _ _
         (strictTransformComplAtInfinityComap iY ℐZ ℐ' hℐ')
         (strictTransformToResidualZeroScheme_subschemeι iY h ℐ' hℐ') k,
@@ -590,12 +590,12 @@ theorem gysinSystemOfInvertible_lineInfinityModule_residualZeroSchemeAtInfinity 
               (strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToBase ℐZ ≫ sX) k) := by
   have hoff : ∀ a ∉ Set.range (residualFibreAtInfinity h).subschemeι.base,
       (fundamentalCycle C ((residualZeroSchemeAtInfinity h).subschemeι ≫
-        (strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToBase ℐZ ≫ sX) (k + 1)).1 a =
+        (strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToBase ℐZ ≫ sX) (k + 1)).val a =
         (properPushforward C _ _ (strictTransformToResidualZeroScheme iY h ℐ' hℐ') rfl (k + 1)
           (fundamentalCycle C (strictTransformToResidualZeroScheme iY h ℐ' hℐ' ≫
             (residualZeroSchemeAtInfinity h).subschemeι ≫
               (strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToBase ℐZ ≫ sX)
-            (k + 1))).1 a := by
+            (k + 1))).val a := by
     intro a ha
     rw [fundamentalCycle, fundamentalCycle, properPushforward_cycleAssociatedToClosedSubscheme_id]
     change closedSubschemeCycleCoeff C _ (𝟙 _) (k + 1) a =
@@ -606,7 +606,7 @@ theorem gysinSystemOfInvertible_lineInfinityModule_residualZeroSchemeAtInfinity 
         (residualZeroSchemeAtInfinity h).subschemeι rfl]
     have hid := congrArg (fun c : CycleGroup C
         ((strictTransformComplAtInfinity ℐZ).ι ≫ blowupAtInfinityToBase ℐZ ≫ sX) (k + 1) =>
-          c.1 ((residualZeroSchemeAtInfinity h).subschemeι.base a))
+          c.val ((residualZeroSchemeAtInfinity h).subschemeι.base a))
       (cycleAssociatedToClosedSubscheme_congr C _ _ (residualZeroSchemeAtInfinity h).subschemeι
         (Category.id_comp _) (k + 1))
     exact hid.trans (closedSubschemeCycleCoeff_residualZeroSchemeAtInfinity C sX iY h ℐ' hℐ'

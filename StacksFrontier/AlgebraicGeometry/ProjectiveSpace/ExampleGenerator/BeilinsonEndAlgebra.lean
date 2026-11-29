@@ -34,9 +34,6 @@ universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace Stacks.AlgebraicGeometry.Beilinson
 
 variable (A : Type u) [CommRing A] (n : ℕ)
@@ -90,7 +87,7 @@ theorem endAlgebra_grading_eq_bot {m : ℤ} (hm : m ≠ 0) : (endAlgebra A n).gr
   rw [eq_bot_iff]
   intro a ha
   let f := (RingedSite.Rep.{u, u, u, u, u, 0} (site A n) ℤ (generator A n)).algebraHom m
-  exact (Submodule.mem_bot ℤ).2 (show (⟨a, ha⟩ : (endAlgebra A n).grading m).1 = 0 from
+  exact (Submodule.mem_bot ℤ).2 (show (⟨a, ha⟩ : (endAlgebra A n).grading m).val = 0 from
     congrArg Subtype.val
       (f.injective (@Subsingleton.elim _ (subsingleton_cochain A n hm) (f ⟨a, ha⟩) (f 0))))
 
@@ -100,8 +97,8 @@ theorem endAlgebra_mem_grading_zero (a : (endAlgebra A n).A) : a ∈ (endAlgebra
     (fun {i} x => ?_) (fun _ _ => add_mem) a
   by_cases hi : i = 0
   · subst hi
-    exact x.2
-  · rw [(Submodule.eq_bot_iff _).1 (endAlgebra_grading_eq_bot A n hi) x x.2]
+    exact x.property
+  · rw [(Submodule.eq_bot_iff _).1 (endAlgebra_grading_eq_bot A n hi) x x.property]
     exact zero_mem _
 
 /-- **The differential of `Hom^dg(P, P)` vanishes.** -/
@@ -122,7 +119,7 @@ def endAlgebraToEnd (a : (endAlgebra A n).A) :
 
 /-- `endAlgebraToEnd a` only depends on `a` as an element of the degree-zero part. -/
 private theorem endAlgebraToEnd_eq_of_val_eq (a : (endAlgebra A n).A)
-    (c : (endAlgebra A n).grading 0) (hc : c.1 = a) :
+    (c : (endAlgebra A n).grading 0) (hc : c.val = a) :
     endAlgebraToEnd A n a = End.of ((liftedGeneratorXZeroIso A n).hom ≫
       (((RingedSite.Rep.{u, u, u, u, u, 0} (site A n) ℤ (generator A n)).algebraHom 0) c :
         Cochain (liftedGenerator A n) (liftedGenerator A n) 0).v 0 0 (add_zero 0) ≫
@@ -181,8 +178,8 @@ theorem endAlgebraToEnd_bijective : Function.Bijective (endAlgebraToEnd A n) := 
     exact congrArg Subtype.val (α.injective (cochain_zero_ext A n _ _ h1))
   · let z : Cochain (liftedGenerator A n) (liftedGenerator A n) 0 :=
       Cochain.single (p := 0) (q := 0) (ι.inv ≫ f.asHom ≫ ι.hom) 0
-    refine ⟨(α.symm z).1, ?_⟩
-    have h : (⟨(α.symm z).1, endAlgebra_mem_grading_zero A n _⟩ : (endAlgebra A n).grading 0) =
+    refine ⟨(α.symm z).val, ?_⟩
+    have h : (⟨(α.symm z).val, endAlgebra_mem_grading_zero A n _⟩ : (endAlgebra A n).grading 0) =
       α.symm z := rfl
     rw [endAlgebraToEnd, h, LinearEquiv.apply_symm_apply]
     apply End.ext

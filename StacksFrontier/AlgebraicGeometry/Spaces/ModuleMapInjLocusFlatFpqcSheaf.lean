@@ -81,7 +81,7 @@ theorem isInjectiveAt_of_flatMorphisms {T T' : D.SchemesOver} (g : T' ⟶ T)
   have := preservesFiniteLimits_modulePullback_of_isFlat_hom B S hS (D.baseChangeMap g) hflat
   have : Mono (D.baseChangeHom (modulePullbackSystem B S hS) T) := h
   exact (D.mono_baseChangeMap_map_iff (modulePullbackSystem B S hS) g).1
-    ((modulePullback B S hS (D.baseChangeMap g)).map_mono _)
+    (preserves_mono_of_preservesLimit (modulePullback B S hS (D.baseChangeMap g)) _)
 
 /-- **The injectivity functor `F_inj` of Stacks 083F.**  Its value at a test scheme `T` over `Y`
 is a one-point set when the base change `u_T` is injective and is empty otherwise.  Injectivity
@@ -89,7 +89,7 @@ is not stable under arbitrary base change, so, as in Stacks 05MJ, this is a func
 schemes over `Y` with flat morphisms. -/
 def flatInjFunctor : (FlatSchemesOver D.Y)ᵒᵖ ⥤ Type u where
   obj T := {x : PUnit.{u + 1} // D.IsInjectiveAt T.unop.obj}
-  map g := ↾fun x => ⟨x.1, D.isInjectiveAt_of_flatMorphisms g.unop.1 g.unop.2 x.2⟩
+  map g := ↾fun x => ⟨x.val, D.isInjectiveAt_of_flatMorphisms g.unop.hom g.unop.property x.property⟩
   map_id := by
     intro T
     apply ConcreteCategory.hom_ext
@@ -114,7 +114,7 @@ there is injective. -/
 theorem nonempty_flatInjFunctor_obj_iff (T : FlatSchemesOver D.Y) :
     Nonempty (D.flatInjFunctor.obj (op T)) ↔
       Mono (D.baseChangeHom (modulePullbackSystem B S hS) T.obj) :=
-  ⟨fun ⟨x⟩ => x.2, fun h => ⟨⟨PUnit.unit, h⟩⟩⟩
+  ⟨fun ⟨x⟩ => x.property, fun h => ⟨⟨PUnit.unit, h⟩⟩⟩
 
 /-- **Stacks 083H**, injectivity clause.  The functor `F_inj` of test schemes over `Y` on which
 the base change of `u` is injective, a functor on the test schemes over `Y` with flat morphisms,
@@ -137,17 +137,17 @@ theorem isSheaf_flatInjFunctor :
   rw [Presieve.isSheafFor_iff_nonempty_of_subsingleton]
   intro hne
   obtain ⟨I, T, k, rfl⟩ := R.exists_eq_ofArrows
-  have hRK : Presieve.ofArrows (fun i => (T i).obj) (fun i => (k i).1) ∈
+  have hRK : Presieve.ofArrows (fun i => (T i).obj) (fun i => (k i).hom) ∈
       (Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)) X.obj := by
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hR ⊢
     exact hR
-  let P (i : I) : D.SchemesOver := pullback (k i).1 f.1
-  let p₁ (i : I) : P i ⟶ Z.obj := pullback.snd (k i).1 f.1
-  let p₂ (i : I) : P i ⟶ (T i).obj := pullback.fst (k i).1 f.1
-  have hsq (i : I) : IsPullback (p₂ i) (p₁ i) (k i).1 f.1 := IsPullback.of_hasPullback _ _
+  let P (i : I) : D.SchemesOver := pullback (k i).hom f.hom
+  let p₁ (i : I) : P i ⟶ Z.obj := pullback.snd (k i).hom f.hom
+  let p₂ (i : I) : P i ⟶ (T i).obj := pullback.fst (k i).hom f.hom
+  have hsq (i : I) : IsPullback (p₂ i) (p₁ i) (k i).hom f.hom := IsPullback.of_hasPullback _ _
   have hPK : Presieve.ofArrows P p₁ ∈
       (Scheme.fpqcPrecoverage.comap (testSchemeFunctor D.Y)) Z.obj :=
-    Precoverage.mem_coverings_of_isPullback _ hRK f.1 p₁ p₂ fun i => (hsq i).flip
+    Precoverage.mem_coverings_of_isPullback _ hRK f.hom p₁ p₂ fun i => (hsq i).flip
   have hPs : Presieve.ofArrows (fun i => (testSchemeFunctor D.Y).obj (P i))
       (fun i => (testSchemeFunctor D.Y).map (p₁ i)) ∈
         Scheme.fpqcPrecoverage ((testSchemeFunctor D.Y).obj Z.obj) := by
@@ -158,7 +158,7 @@ theorem isSheaf_flatInjFunctor :
   have hp₁ (i : I) : flatMorphisms D.Y (p₁ i) := (flatMorphisms_iff _).2 (hcov.2 i)
   have hp₂ (i : I) : flatMorphisms D.Y (p₂ i) :=
     (flatMorphisms_iff _).2 (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      ((hsq i).flip.map (testSchemeFunctor D.Y)) ((flatMorphisms_iff _).1 f.2))
+      ((hsq i).flip.map (testSchemeFunctor D.Y)) ((flatMorphisms_iff _).1 f.property))
   have hmono (i : I) : Mono (D.baseChangeHom (modulePullbackSystem B S hS) (P i)) := by
     refine (D.nonempty_flatInjFunctor_obj_iff ⟨P i⟩).1
       (hne (⟨p₁ i, hp₁ i⟩ : (⟨P i⟩ : FlatSchemesOver D.Y) ⟶ Z) ?_)

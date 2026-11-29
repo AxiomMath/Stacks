@@ -118,7 +118,7 @@ theorem flatPullbackMap_comp_of_isIso (k m : ℤ) (h : k + (n : ℤ) = m) (α : 
       flatPullbackMap D sP' hP' sX hX π' hπB' n hflat' hrel' k m h α := by
   have hφ := isFlat_and_hasRelativeDimension_zero_of_isIso D sP hP φ
   refine Subtype.ext ?_
-  have h1 := congrArg (fun ψ => (ψ α).1)
+  have h1 := congrArg (fun ψ => (ψ α).val)
     (flatPullbackMap_comp D sP' hP' sP hP sX hX φ π hφB hπB 0 n hφ.1 hφ.2 hflat hrel k m
       (by push_cast; omega))
   refine (Eq.trans ?_ h1.symm).trans (flatPullbackMap_coe_congr D sP' hP' sX hX hφπ _ _
@@ -251,7 +251,7 @@ theorem BundleFormulaSurjective.of_iso
   congr 1
   have hid := isFlat_and_hasRelativeDimension_zero_of_isIso D sP' hP' (𝟙 P')
   refine Subtype.ext ?_
-  have h1 := congrArg (fun ψ => (ψ β').1)
+  have h1 := congrArg (fun ψ => (ψ β').val)
     (flatPullbackMap_comp D sP' hP' sP hP sP' hP' φ (inv φ) hφB hψB 0 0 hφ.1 hφ.2 hψ.1 hψ.2 N N
       (by simp))
   refine (Eq.trans ?_ h1.symm).trans ((flatPullbackMap_coe_congr D sP' hP' sP' hP'

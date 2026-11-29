@@ -185,13 +185,13 @@ public abbrev SubcomplexFamily {R : Type u} [Ring R] {ι : Type w} {c : ComplexS
 public abbrev SubcomplexFamily.toComplex
     {R : Type u} [Ring R] {ι : Type w} {c : ComplexShape ι}
     {M : HomologicalComplex (ModuleCat.{v} R) c} (P : SubcomplexFamily M) :=
-  complexOfSubmodules M P.1 P.2
+  complexOfSubmodules M P.val P.property
 
 /-- The inclusion of the subcomplex cut out by a submodule family. -/
 public abbrev SubcomplexFamily.ι
     {R : Type u} [Ring R] {ι : Type w} {c : ComplexShape ι}
     {M : HomologicalComplex (ModuleCat.{v} R) c} (P : SubcomplexFamily M) :=
-  complexOfSubmodulesι M P.1 P.2
+  complexOfSubmodulesι M P.val P.property
 
 /-- The map of complexes associated to an inclusion of submodule families. -/
 public def SubcomplexFamily.map
@@ -287,7 +287,7 @@ public noncomputable def familyIsColimit
     {R : Type u} [Ring R] {J : Type v} [Preorder J] [IsFiltered J]
     {M : CochainComplex (ModuleCat.{v} R) ℤ}
     (P : J → SubcomplexFamily M) (hP : Monotone P)
-    (hcover : ∀ i (x : M.X i), ∃ j, x ∈ (P j).1 i) :
+    (hcover : ∀ i (x : M.X i), ∃ j, x ∈ (P j).val i) :
     IsColimit (familyCocone P hP) := by
   apply HomologicalComplex.isColimitOfEval
   intro i

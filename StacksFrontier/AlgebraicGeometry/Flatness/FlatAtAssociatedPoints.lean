@@ -225,7 +225,7 @@ theorem isFlatOverAt_of_forall_isAssociatedPoint_specializes {X S : Scheme.{u}} 
       IsLocalizedModule.mk'_eq_zero']
     refine ⟨fun ⟨c, hc⟩ => ?_, fun hb => ⟨1, by rw [one_smul, ← key]; exact hb⟩⟩
     rw [Submonoid.smul_def, smul_smul, ← key] at hc
-    exact (Ideal.IsPrime.mem_or_mem inferInstance hc).resolve_left c.2
+    exact (Ideal.IsPrime.mem_or_mem inferInstance hc).resolve_left c.property
   rw [hL] at hass'
   have hassw : x' ∈ Stacks.Divisors.associatedPoints
       ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) :=

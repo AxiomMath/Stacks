@@ -131,8 +131,8 @@ private theorem exists_factorisation_of_mono
   let a : W ⟶ Zs := ObjectProperty.homMk (pullback.fst f gs.hom)
   let b : W ⟶ Ts := ObjectProperty.homMk (pullback.snd f gs.hom)
   have sq : IsPullback a b fs gs := AlgebraicSpaces.isPullback_fiberProduct B S hS fs gs
-  have hcompat : pointsMap B S hS Zs.1 fs.hom z =
-      pointsMap B S hS Ts.1 gs.hom
+  have hcompat : pointsMap B S hS Zs.obj fs.hom z =
+      pointsMap B S hS Ts.obj gs.hom
         ((selfFieldValuedPoint B S hS p).class B S hS (yoneda.obj T)) :=
     hz.trans (FieldValuedPoint.pointsMap_eq_class B S hS p _).symm
   obtain ⟨w, -, -⟩ := exists_point_of_isPullback B S hS sq z

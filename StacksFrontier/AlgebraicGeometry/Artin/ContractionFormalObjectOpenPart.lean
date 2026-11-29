@@ -196,7 +196,7 @@ theorem exists_effective_of_Z_eq_empty (A : FormalBase S)
   set hRS := A.contains_spec_of_contains_truncation hA
   let e : ∀ n, c.U'.obj (op (truncationOver B S hS A hA n)) := fun n =>
     (ξ n).u.app (op _) ⟨𝟙 _, (ξ n).id_mem_openSubspace (h n)⟩
-  have he : ∀ n, c.X'.map (truncationOverSucc B S hS A hA n).op (e (n + 1)).1 = (e n).1 := by
+  have he : ∀ n, c.X'.map (truncationOverSucc B S hS A hA n).op (e (n + 1)).val = (e n).val := by
     intro n
     have h' : (mapTriple c (truncationOverSucc B S hS A hA n) (ξ (n + 1))).Z = ∅ :=
       (congrArg Triple.Z (hξ n)).trans (h n)
@@ -215,9 +215,9 @@ theorem exists_effective_of_Z_eq_empty (A : FormalBase S)
     (baseOver B S hS A hRS) (Iso.refl _) (fun n => truncationOver B S hS A hA n)
     (fun n => Iso.refl _) (fun n => restrictionToBase B S hS A hRS hA n)
     (fun n => by simp only [Iso.refl_hom]; rfl)
-    (fun n => truncationOverSucc B S hS A hA n) hτ (fun n => (e n).1) he
+    (fun n => truncationOverSucc B S hS A hA n) hτ (fun n => (e n).val) he
   have hyU : y ∈ c.U'.obj (op (baseOver B S hS A hRS)) :=
-    c.mem_U'_of_restrict_mem A hA y (by convert (e 0).2 using 1; exact hy 0)
+    c.mem_U'_of_restrict_mem A hA y (by convert (e 0).property using 1; exact hy 0)
   let u : yoneda.obj (baseOver B S hS A hRS) ⟶ c.U'.toFunctor := yonedaEquiv.symm ⟨y, hyU⟩
   refine ⟨c.emptyTriple _ u, fun n => ?_⟩
   change mapTriple c (restrictionToBase B S hS A hRS hA n) (c.emptyTriple _ u) = ξ n

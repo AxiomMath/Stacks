@@ -824,7 +824,8 @@ private theorem sq_zero_ker_compAlgHom
   refine AdicCompletion.ext fun n => ?_
   obtain ⟨w, hw⟩ := key u' n
   obtain ⟨w', hw'⟩ := key v' n
-  rw [AdicCompletion.val_mul, hw, hw', ← quotMk_mul, mul_eq_zero_of_sq_eq_bot hK2 w.2 w'.2]
+  rw [AdicCompletion.val_mul, hw, hw', ← quotMk_mul,
+      mul_eq_zero_of_sq_eq_bot hK2 w.property w'.property]
   simp
 
 include hIJ hs in
@@ -853,7 +854,7 @@ private theorem exists_extension_abstract
     fun _ => RingHom.mem_ker
   let smulInst : SMul (AdicCompletion JB B) (RingHom.ker Θ.toRingHom) :=
     ⟨fun d x => ⟨Function.surjInv hΘs d * (x : AdicCompletion I C),
-      Ideal.mul_mem_left _ _ x.2⟩⟩
+      Ideal.mul_mem_left _ _ x.property⟩⟩
   have hsmul : ∀ (c : AdicCompletion I C) (x : RingHom.ker Θ.toRingHom),
       Θ.toRingHom c • x = c • x := by
     intro c x
@@ -861,7 +862,7 @@ private theorem exists_extension_abstract
     have h1 : Θ (Function.surjInv hΘs (Θ c)) = Θ c := Function.surjInv_eq hΘs (Θ c)
     have h2 : Function.surjInv hΘs (Θ c) - c ∈ RingHom.ker Θ.toRingHom := by
       rw [hmem, map_sub, h1, sub_self]
-    have h3 := mul_eq_zero_of_sq_eq_bot hΘsq h2 x.2
+    have h3 := mul_eq_zero_of_sq_eq_bot hΘsq h2 x.property
     rw [sub_mul, sub_eq_zero] at h3
     exact h3
   let modInst : Module (AdicCompletion JB B) (RingHom.ker Θ.toRingHom) :=
@@ -914,7 +915,7 @@ private theorem exists_extension_abstract
            toB_smul_kernel := fun b' x => hsmul b' x
            kernelEquiv := E
            map_I := fun i => by
-             have hi : (i : k) = 0 := i.2
+             have hi : (i : k) = 0 := i.property
              have h5 : (i : ↥(⊥ : Ideal k)) = 0 := Subtype.ext hi
              rw [h5]
              simp only [map_zero, Submodule.coe_zero] },

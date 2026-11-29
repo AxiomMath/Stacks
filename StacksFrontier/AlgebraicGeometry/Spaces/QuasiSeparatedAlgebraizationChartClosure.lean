@@ -160,17 +160,17 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
     fun n => adicFibreProdMap (fQ := πb ≫ fY) p n (u n)
   have hh := adicFibreSucc_adicFibreProdMap (fQ := πb ≫ fY) p u hu
   have hM : IsAlgebraicSpace B _ hS (pullback fF (yoneda.map p)) :=
-    isAlgebraicSpace_pullback B _ hS _ _ Fs.2 hPyo hbase
+    isAlgebraicSpace_pullback B _ hS _ _ Fs.property hPyo hbase
   let fM := pullback.fst fF (yoneda.map p) ≫ fF
   have hfstM : IsProper B _ hS (pullback.fst fF (yoneda.map p)) :=
-    isProper_pullback_fst B _ hS hPyo hbase Fs.2 (yoneda.map p) fF hp
-  have hfM : IsProper B _ hS fM := isProper_comp' B _ hS _ _ Fs.2 hbase hfstM hπprop
+    isProper_pullback_fst B _ hS hPyo hbase Fs.property (yoneda.map p) fF hp
+  have hfM : IsProper B _ hS fM := isProper_comp' B _ hS _ _ Fs.property hbase hfstM hπprop
   have hMn : ∀ n, IsAlgebraicSpace B _ hS
       (adicFibre A I B hS (contains_adicThickening A I B hS) fM n) :=
     isAlgebraicSpace_adicFibre A I B hS _ hM fM
   have hFn : ∀ n, IsAlgebraicSpace B _ hS
       (adicFibre A I B hS (contains_adicThickening A I B hS) fF n) :=
-    isAlgebraicSpace_adicFibre A I B hS _ Fs.2 fF
+    isAlgebraicSpace_adicFibre A I B hS _ Fs.property fF
   have hVbP : IsAlgebraicSpace B _ hS (pullback (πb ≫ fY) (yoneda.map p)) :=
     isAlgebraicSpace_pullback B _ hS _ _ hVb hPyo hbase
   have hZ' : ∀ n, IsAlgebraicSpace B _ hS (pullback (h n) c) := fun n =>
@@ -208,7 +208,7 @@ theorem exists_algebraization_chartClosure [IsNoetherianRing A] [IsAdicComplete 
     exists_isClosedImmersion_adicFibre_iso A I B hS (contains_adicThickening A I B hS) hM fM
       hfM.2.1 hfM.1 (fun n => pullback (h n) c) hZ' (fun n => pullback.fst (h n) c)
       (fibreTowerSucc h hh c) (isPullback_fibreTowerSucc h hh c) hj0 hprop'
-  exact ⟨Fs.1, Fs.2, π.hom, u, hπfin, hπprop, hsqu, hu, W, hW, i, hi, hWp, e', he'1, he'2⟩
+  exact ⟨Fs.obj, Fs.property, π.hom, u, hπfin, hπprop, hsqu, hu, W, hW, i, hi, hWp, e', he'1, he'2⟩
 
 end AlgebraicGeometry.Space
 

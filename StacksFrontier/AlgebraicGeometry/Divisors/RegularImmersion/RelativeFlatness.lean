@@ -69,7 +69,7 @@ theorem flat_of_regular_quotient_flat
       map_add' := by intro x y; simp [mul_add]
       map_smul' := by intro a b; simp [Algebra.smul_def, mul_assoc, mul_comm] }
   let q : B →ₗ[A] B ⧸ J := (Ideal.Quotient.mkₐ B J).toLinearMap.restrictScalars A
-  have hμ : Function.Injective μ := (isRegular_iff_mem_nonZeroDivisors.mpr hh).1
+  have hμ : Function.Injective μ := (isRegular_iff_mem_nonZeroDivisors.mpr hh).left
   have hmq : Function.Exact μ q := by
     intro b
     change Ideal.Quotient.mk J b = 0 ↔ _
@@ -120,8 +120,9 @@ theorem flat_of_regular_quotient_flat
     rw [← hy, hμsmul]
     exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self h) hyK
   have hKzero : K = ⊥ :=
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ K hKfg hKsmul
-      (((Ideal.span_singleton_le_iff_mem _).mpr hm).trans (IsLocalRing.maximalIdeal_le_jacobson ⊥))
+    Submodule.eq_bot_of_le_smul_of_le_jacobson _ K hKfg hKsmul
+      (((Ideal.span_singleton_le_iff_mem _).mpr hm).trans
+        (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge)
   refine (f.lTensor_inj_iff_rTensor_inj B).mp fun a b hab => LinearMap.ker_eq_bot.mp hKzero ?_
   simpa [fB, TensorProduct.AlgebraTensorModule.coe_lTensor] using hab
 
@@ -153,7 +154,7 @@ private theorem flat_of_regularSequence_quotient_flat_aux (n : ℕ) :
       (∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal B) →
       Module.Flat A (B ⧸ Ideal.ofList rs) → Module.Flat A B := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro A B _ _ _ _ _ rs hlen hreg hmax hflat
     cases rs with
     | nil =>
@@ -235,7 +236,7 @@ theorem mem_idealQuotientSupport_definingIdealOfHom {Z X : Scheme.{u}} (i : Z �
   let φ := SheafOfModules.unitToPushforwardObjUnit (structureSheafHom i.toLRSHom.toShHom)
   have hzero : J.ι ≫ φ = (0 : J.toSheafOfModules ⟶ _) := by
     ext U s
-    exact s.2
+    exact s.property
   let d := cokernel.desc J.ι φ hzero
   let F : RingedSpace.ModuleSheaf X.toRingedSpace :=
     ⟨(idealQuotient X.toRingedSpace J).val, (idealQuotient X.toRingedSpace J).isSheaf⟩
@@ -344,16 +345,16 @@ theorem exists_regularSequence_ker_stalkMap {Z X : Scheme.{u}} (i : Z ⟶ X) [Is
     (isQuasiRegularIdealSheaf_iff_exists_affine_generators X (definingIdealOfHom i)).mp hi
       (i z) (mem_idealQuotientSupport_definingIdealOfHom i z)
   let B := X.presheaf.stalk (i z)
-  let _ : Algebra Γ(X, U.1) B := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨i z, hxU⟩
-  let _ : IsLocalization.AtPrime B (U.2.primeIdealOf ⟨i z, hxU⟩).asIdeal :=
-    U.2.isLocalization_stalk ⟨i z, hxU⟩
-  let _ : Module.Flat Γ(X, U.1) B :=
-    IsLocalization.flat B (U.2.primeIdealOf ⟨i z, hxU⟩).asIdeal.primeCompl
-  let rs := (List.ofFn f).map (algebraMap Γ(X, U.1) B)
+  let _ : Algebra Γ(X, U.val) B := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨i z, hxU⟩
+  let _ : IsLocalization.AtPrime B (U.property.primeIdealOf ⟨i z, hxU⟩).asIdeal :=
+    U.property.isLocalization_stalk ⟨i z, hxU⟩
+  let _ : Module.Flat Γ(X, U.val) B :=
+    IsLocalization.flat B (U.property.primeIdealOf ⟨i z, hxU⟩).asIdeal.primeCompl
+  let rs := (List.ofFn f).map (algebraMap Γ(X, U.val) B)
   have hqr : RingTheory.Sequence.IsQuasiRegular B rs :=
-    hquasi.of_flat_of_isBaseChange (IsBaseChange.linearMap Γ(X, U.1) B)
+    hquasi.of_flat_of_isBaseChange (IsBaseChange.linearMap Γ(X, U.val) B)
   have hker : Ideal.ofList rs = RingHom.ker (i.stalkMap z).hom := by
-    rw [ker_stalkMap_eq_span_of_isGeneratedByOn i z U.1 hxU f hgen]
+    rw [ker_stalkMap_eq_span_of_isGeneratedByOn i z U.val hxU f hgen]
     simp only [rs, Ideal.ofList, List.mem_map, List.mem_ofFn]
     congr 1
     ext b

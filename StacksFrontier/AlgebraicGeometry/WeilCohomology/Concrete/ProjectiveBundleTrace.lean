@@ -251,7 +251,7 @@ theorem bundleFormulaEquiv_symm_mem (hA3 : 𝔇.ProjectiveBundleAxiom) {m : ℤ}
   have : b' = b := (𝔇.bundleFormulaEquiv X E r hA3).injective (by
     rw [bundleFormulaEquiv_apply, bundleFormulaEquiv_apply, hb', hyb])
   rw [← this]
-  exact (decompose (𝔇.grade X) (b i) _).2
+  exact (decompose (𝔇.grade X) (b i) _).property
 
 /-- If `∫_X` vanishes off degree `N`, the candidate trace vanishes off degree `N + 2r`. -/
 theorem bundleTrace_eq_zero_of_mem (hA3 : 𝔇.ProjectiveBundleAxiom) (intX : 𝔇.H X →ₗ[F] F)

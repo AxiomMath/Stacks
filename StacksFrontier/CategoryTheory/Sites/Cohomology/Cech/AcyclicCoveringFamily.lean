@@ -455,7 +455,6 @@ lemma comparisonMapP_totalFlipIso_f
   rw [HomologicalComplex.comp_f, comparisonMapP_f, Category.assoc,
     HomologicalComplex₂.ιTotal_totalFlipIso_f_hom]
   simp only [rowZero_X, cechBetaRow_f, σ_def, zero_mul, Int.negOnePow_zero, one_smul]
-  rfl
 
 /-- **The augmentation `β` of [Stacks, Tag 03AX] is the comparison map of [Stacks, Tag 0133] for
 the rows.** Both are given in Čech degree `p` by the `p`-cochains of `F ⟶ J^0`, landing in the

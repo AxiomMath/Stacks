@@ -145,7 +145,7 @@ lemma HasLocalDecomp.comp {T T' : Scheme.{u}} {K : T ⟶ Y} {A : Y.Modules}
   have hrange : Set.range (W''.ι ≫ v) ⊆ Set.range W.ι := by
     rintro _ ⟨y, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact hle y.2
+    exact hle y.property
   exact ⟨W'', ⟨hW'⟩, hxW', ⟨D.homRes (IsOpenImmersion.lift W.ι _ hrange)
     (by rw [← Category.assoc, IsOpenImmersion.lift_fac, Category.assoc])⟩⟩
 
@@ -417,8 +417,8 @@ theorem exists_homRes_eq_twistIter_of_qcqs {T X' : Scheme.{u}} [CompactSpace T]
       rintro _ ⟨y, rfl⟩
       rw [Scheme.Opens.range_ι]
       refine ⟨?_, ?_⟩
-      · exact (gk.left y).2
-      · rw [hkl']; exact (gl.left y).2
+      · exact (gk.left y).property
+      · rw [hkl']; exact (gl.left y).property
     let z := IsOpenImmersion.lift (W k ⊓ W l).ι (gk.left ≫ (W k).ι) hrange
     have hz : z ≫ (W k ⊓ W l).ι = gk.left ≫ (W k).ι := IsOpenImmersion.lift_fac _ _ _
     have hzk : gk.left ≫ 𝟙 _ = z ≫ T.homOfLE (inf_le_left : W k ⊓ W l ≤ W k) := by

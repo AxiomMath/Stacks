@@ -292,7 +292,7 @@ theorem nonempty_isLimit_localCohomologyAdicCone_of_isAlgebraizationIdeal {I a :
         change H.map (p n) = inv (H.map un) ≫ c.π.app (op n)
         rw [hc n, IsIso.inv_hom_id_assoc])
   exact ⟨IsLimit.mapConeEquiv (β i)
-    ((IsLimit.postcomposeHomEquiv eT (Φ.mapCone (idealPowerQuotientCone.{u, u} I M))).1
+    ((IsLimit.postcomposeHomEquiv eT (Φ.mapCone (idealPowerQuotientCone.{u, u} I M))).toFun
       (hlimp.ofIsoLimit ec))⟩
 
 end Stacks.LocalCohomology

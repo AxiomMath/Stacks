@@ -195,7 +195,7 @@ def sigmaYonedaHomotopy (V : C) :
       (ite_eq_right (show ¬ ((1 : Fin 2) = 0) by decide))
   rel := by
     ext n z
-    exact z.1.2.elim
+    exact z.1.property.elim
 
 /-- **The projection of the fibre over `V` to `∐_i Mor(V, U_i)` is a homotopy equivalence**: the
 last vertices give a section, and contracting each simplex `Δ[x_i]` onto its last vertex is a

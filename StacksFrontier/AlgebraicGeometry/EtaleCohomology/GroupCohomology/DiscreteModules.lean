@@ -134,8 +134,8 @@ def homEquiv (X Y : Stacks.Injectives.ContinuousModule.{u, v, w} R G) :
       f ((X.obj.obj.ρ g).asHom.hom x) = (Y.obj.obj.ρ g).asHom.hom (f x)} where
   toFun f := ⟨f.hom.hom.hom.hom, fun g x => ConcreteCategory.congr_hom (f.hom.hom.comm g) x⟩
   invFun f := ObjectProperty.homMk (ObjectProperty.homMk
-    { hom := ModuleCat.ofHom f.1
-      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun x => f.2 g x) })
+    { hom := ModuleCat.ofHom f.val
+      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun x => f.property g x) })
   left_inv f := by
     apply ObjectProperty.hom_ext
     apply ObjectProperty.hom_ext
@@ -197,8 +197,8 @@ def gModuleHomEquiv (X Y : Stacks.Injectives.ContinuousModule.{0, v, w} ℤ G) :
   toFun f := ⟨f.hom.hom.hom.hom.toAddMonoidHom,
     fun g x => ConcreteCategory.congr_hom (f.hom.hom.comm g) x⟩
   invFun f := ObjectProperty.homMk (ObjectProperty.homMk
-    { hom := ModuleCat.ofHom (intLinearMapOfAddMonoidHom f.1)
-      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun x => f.2 g x) })
+    { hom := ModuleCat.ofHom (intLinearMapOfAddMonoidHom f.val)
+      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun x => f.property g x) })
   left_inv f := by
     apply ObjectProperty.hom_ext
     apply ObjectProperty.hom_ext

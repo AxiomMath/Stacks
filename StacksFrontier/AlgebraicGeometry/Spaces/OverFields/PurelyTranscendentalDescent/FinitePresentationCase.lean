@@ -351,8 +351,8 @@ private noncomputable def affineOpenObject
     (U : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X).affineOpens) :
     AlgebraicGeometry.BigFppfOver B S hS := by
   let Vsite : B.Schemes :=
-    ⟨U.1.toScheme, (Scheme.size_coe_opens_le _ U.1).trans_lt X.left.2⟩
-  let i : Vsite ⟶ X.left := ObjectProperty.homMk (Scheme.Opens.ι U.1)
+    ⟨U.val.toScheme, (Scheme.size_coe_opens_le _ U.val).trans_lt X.left.property⟩
+  let i : Vsite ⟶ X.left := ObjectProperty.homMk (Scheme.Opens.ι U.val)
   exact Over.mk (i ≫ X.hom)
 
 private noncomputable def affineOpenInclusion
@@ -361,8 +361,8 @@ private noncomputable def affineOpenInclusion
     (U : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X).affineOpens) :
     affineOpenObject B S hS X U ⟶ X := by
   let Vsite : B.Schemes :=
-    ⟨U.1.toScheme, (Scheme.size_coe_opens_le _ U.1).trans_lt X.left.2⟩
-  let i : Vsite ⟶ X.left := ObjectProperty.homMk (Scheme.Opens.ι U.1)
+    ⟨U.val.toScheme, (Scheme.size_coe_opens_le _ U.val).trans_lt X.left.property⟩
+  let i : Vsite ⟶ X.left := ObjectProperty.homMk (Scheme.Opens.ι U.val)
   exact Over.homMk i (by simp [affineOpenObject, Vsite, i])
 
 /-- Let `j : V ⟶ U` be an open immersion and `p` a field-valued point of `U` whose underlying

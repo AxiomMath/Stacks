@@ -46,7 +46,7 @@ attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.f
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
   (V : AlgebraicGeometry.BigFppfOver B S hS)
-  (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤
+  (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
     (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
   (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
@@ -61,7 +61,7 @@ theorem hasAgreementLoci_diagonalFibre
         (CatFiberedInGroupoids.product 𝒳 𝒳)
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳)))
     (h3 : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳) :
-    HasAgreementLoci B V.left.1 V.left.2
+    HasAgreementLoci B V.left.obj V.left.property
       (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
         (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) := by
@@ -69,15 +69,16 @@ theorem hasAgreementLoci_diagonalFibre
   intro x ξ' hxl _
   have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := hp.isFibered
-  let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.1 V.left.2
+  let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.obj V.left.property
   have hY₁ : Y₁' y ⋙ 𝒳.val.p = Over.map V.hom := h1' hy
   have hY₂ : Y₂' y ⋙ 𝒳.val.p = Over.map V.hom := h2' hy
-  let fU : VV.obj x.x ⟶ V.left.1 := B.inclusion.map x.x.hom
-  let fU' : VV.obj ξ'.x ⟶ V.left.1 := B.inclusion.map ξ'.x.hom
+  let fU : VV.obj x.x ⟶ V.left.obj := B.inclusion.map x.x.hom
+  let fU' : VV.obj ξ'.x ⟶ V.left.obj := B.inclusion.map ξ'.x.hom
   have hPc : B.Contains (pullback fU fU') :=
-    Scheme.size_pullback_lt fU fU' x.x.left.2 ξ'.x.left.2
-  let P : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 :=
-    Over.mk (ObjectProperty.homMk (X := B.obj hPc) (Y := B.obj V.left.2) (pullback.fst fU fU' ≫ fU))
+    Scheme.size_pullback_lt fU fU' x.x.left.property ξ'.x.left.property
+  let P : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
+    Over.mk (ObjectProperty.homMk (X := B.obj hPc) (Y := B.obj V.left.property)
+        (pullback.fst fU fU' ≫ fU))
   let pr₁ : P ⟶ x.x := Over.homMk (ObjectProperty.homMk (pullback.fst fU fU')) (by
     apply ObjectProperty.hom_ext
     rfl)
@@ -91,12 +92,12 @@ theorem hasAgreementLoci_diagonalFibre
   let s₁ := VertHom.restrict hp hY₁ hY₂ pr₁ σx
   let s₂ := VertHom.restrict hp hY₁ hY₂ pr₂ σξ
   have := isIso_vertHom P s₂ hp
-  let θ : (Y₁' y).obj P ⟶ (Y₁' y).obj P := s₁.1 ≫ CategoryTheory.inv s₂.1
+  let θ : (Y₁' y).obj P ⟶ (Y₁' y).obj P := s₁.val ≫ CategoryTheory.inv s₂.val
   have hθ : 𝒳.val.p.map θ = 𝟙 _ := by
-    have := s₁.2
-    have := s₂.2
-    have : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj P)) (CategoryTheory.inv s₂.1) :=
-      IsHomLift.lift_id_inv_isIso 𝒳.val.p _ s₂.1
+    have := s₁.property
+    have := s₂.property
+    have : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj P)) (CategoryTheory.inv s₂.val) :=
+      IsHomLift.lift_id_inv_isIso 𝒳.val.p _ s₂.val
     have : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj P)) θ := by
       have : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj P) ≫ 𝟙 ((Over.map V.hom).obj P)) θ :=
         inferInstance
@@ -113,7 +114,7 @@ theorem hasAgreementLoci_diagonalFibre
   have : Mono ι' := inferInstance
   have : LocallyOfFiniteType ι' := inferInstance
   have : LocallyOfFiniteType fU := hxl
-  have key : ∀ (T : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2) (h : T ⟶ P),
+  have key : ∀ (T : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property) (h : T ⟶ P),
       (∃ g : VV.obj T ⟶ Z, g ≫ ι' = VV.map h) ↔
         VertHom.restrict hp hY₁ hY₂ h s₁ = VertHom.restrict hp hY₁ hY₂ h s₂ := by
     intro T h
@@ -152,18 +153,18 @@ theorem hasAgreementLoci_diagonalFibre
         VertHom.isHomLift_map hY₂ h
       have : 𝒳.val.p.IsStronglyCartesian ((Over.map V.hom).map h) ((Y₂' y).map h) :=
         hp.isStronglyCartesian_homLift _ _
-      have hr₁ := (VertHom.restrict hp hY₁ hY₂ h s₁).2
-      have hr₂ := (VertHom.restrict hp hY₁ hY₂ h s₂).2
+      have hr₁ := (VertHom.restrict hp hY₁ hY₂ h s₁).property
+      have hr₂ := (VertHom.restrict hp hY₁ hY₂ h s₂).property
       refine Functor.IsStronglyCartesian.ext 𝒳.val.p ((Over.map V.hom).map h) ((Y₂' y).map h)
         (𝟙 _) ?_
       rw [e₁, e₂]
-      have h'' : (Y₁' y).map h ≫ s₁.1 ≫ CategoryTheory.inv s₂.1 = (Y₁' y).map h := h'
-      rw [← cancel_mono s₂.1] at h''
+      have h'' : (Y₁' y).map h ≫ s₁.val ≫ CategoryTheory.inv s₂.val = (Y₁' y).map h := h'
+      rw [← cancel_mono s₂.val] at h''
       simpa using h''
     · intro h'
       have e₁ := VertHom.restrict_fac hp hY₁ hY₂ h s₁
       have e₂ := VertHom.restrict_fac hp hY₁ hY₂ h s₂
-      change (Y₁' y).map h ≫ s₁.1 ≫ CategoryTheory.inv s₂.1 = (Y₁' y).map h
+      change (Y₁' y).map h ≫ s₁.val ≫ CategoryTheory.inv s₂.val = (Y₁' y).map h
       rw [← Category.assoc, ← e₁, h', e₂, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   refine ⟨Z, ι' ≫ pullback.fst fU fU', ι' ≫ pullback.snd fU fU', ⟨?_, ?_, ?_, ?_⟩, inferInstance⟩
   · change (ι' ≫ pullback.fst fU fU') ≫ fU = (ι' ≫ pullback.snd fU fU') ≫ fU'
@@ -232,10 +233,10 @@ theorem hasAgreementLoci_diagonalFibre
     have hm : m = VertHom.restrict hp hY₁ hY₂ (h ≫ pr₂) σξ :=
       (VertHom.restrict_comp hp hY₁ hY₂ h pr₁ σx).trans
         (((key T h).mp ⟨g, rfl⟩).trans (VertHom.restrict_comp hp hY₁ hY₂ h pr₂ σξ).symm)
-    have hz₁ : sectOf zT ≫ (Y₂' y).map (h ≫ pr₁) = (Y₁' y).map (h ≫ pr₁) ≫ σx.1 :=
+    have hz₁ : sectOf zT ≫ (Y₂' y).map (h ≫ pr₁) = (Y₁' y).map (h ≫ pr₁) ≫ σx.val :=
       (congrArg (· ≫ (Y₂' y).map (h ≫ pr₁)) (sectOf_objOf hy T m hp)).trans
         (VertHom.restrict_fac hp hY₁ hY₂ _ _)
-    have hz₂ : sectOf zT ≫ (Y₂' y).map (h ≫ pr₂) = (Y₁' y).map (h ≫ pr₂) ≫ σξ.1 :=
+    have hz₂ : sectOf zT ≫ (Y₂' y).map (h ≫ pr₂) = (Y₁' y).map (h ≫ pr₂) ≫ σξ.val :=
       (congrArg (· ≫ (Y₂' y).map (h ≫ pr₂)) ((sectOf_objOf hy T m hp).trans
         (congrArg Subtype.val hm))).trans (VertHom.restrict_fac hp hY₁ hY₂ _ _)
     obtain ⟨d, hd⟩ := exists_hom_of_sectOf hp hy (A := zT) (B := x) (h ≫ pr₁) hz₁

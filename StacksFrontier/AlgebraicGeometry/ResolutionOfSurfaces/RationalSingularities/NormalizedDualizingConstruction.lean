@@ -164,7 +164,7 @@ theorem exists_preimage_eq_of_le_preimage_puncturedSpectrumOpen (W : S.X.Opens)
     have hxU : x ∈ S.f ⁻¹ᵁ S.puncturedSpectrumOpen := by
       change S.f x ∈ S.puncturedSpectrumOpen
       rw [← hxy]
-      exact y.2
+      exact y.property
     obtain rfl : y = ⟨x, hxU⟩ := h.isOpenEmbedding.injective hxy
     exact hy
   · exact fun hx => ⟨⟨x, hW hx⟩, hx, rfl⟩

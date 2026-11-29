@@ -101,7 +101,7 @@ public theorem isFiniteTypePoint_of_locallyOfFiniteType (g : Spec (.of k) ⟶ X)
   obtain ⟨U, -, y, hy, hyc, -⟩ := ((finiteType_specField_tfae g).out 2 4).mp hg
   refine ⟨U, ?_, y, ?_, hyc, ?_⟩
   · refine (Scheme.preimage_eq_top_of_closedPoint_mem g' ?_).ge
-    change ((Scheme.SpecToEquivOfField k' X) g').1 ∈ U.1
+    change ((Scheme.SpecToEquivOfField k' X) g').1 ∈ U.val
     rw [hg', ← hy]
     exact y.property
   · simpa only [hg'] using hy

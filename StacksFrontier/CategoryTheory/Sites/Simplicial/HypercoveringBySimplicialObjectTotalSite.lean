@@ -146,7 +146,7 @@ def homEquivCommSq (A B : Grothendieck (slices U)) :
       p.2 ≫ (B.fiber : Over (U.obj B.base)).hom = (A.fiber : Over (U.obj A.base)).hom ≫ U.map p.1}
     where
   toFun f := ⟨(f.base, f.fiber.left), Over.w f.fiber⟩
-  invFun p := ⟨p.1.1, Over.homMk p.1.2 p.2⟩
+  invFun p := ⟨p.val.1, Over.homMk p.val.2 p.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

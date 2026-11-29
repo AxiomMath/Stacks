@@ -195,7 +195,7 @@ private theorem exists_coefficientProjection_pow_eq (I : Ideal A) (σ : Type v) 
       (MvPolynomial.C (Ideal.Quotient.mk (I ^ n) f) : MvPolynomial σ (A ⧸ I ^ n))) :
     ∃ k : ℕ, RestrictedPowerSeries.coefficientProjection I σ n
       (RestrictedPowerSeries.coefficientRingHom I σ f ^ k) = t := by
-  obtain ⟨k, hk⟩ := t.2
+  obtain ⟨k, hk⟩ := t.property
   exact ⟨k, by rw [map_pow, coefficientProjection_coefficientRingHom]; exact hk⟩
 
 /-- **The level `n` component of `A{σ}[1/f] → (A[1/f]){σ}` is surjective.**  Every polynomial

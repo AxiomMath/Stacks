@@ -426,11 +426,11 @@ public theorem conormalToH1Cotangent_comp
       (Algebra.Generators.self A k)).toExtensionHom
   let zP := (surjectiveConormalEquiv h) (I.toCotangent y)
   let zQ := (surjectiveConormalEquiv hg)
-    (J.toCotangent ⟨algebraMap Λ A y, hle y.2⟩)
+    (J.toCotangent ⟨algebraMap Λ A y, hle y.property⟩)
   have hbridge : Algebra.Extension.H1Cotangent.map t zP = zQ := by
     apply Subtype.ext
     change Algebra.Extension.Cotangent.map t (Algebra.Extension.Cotangent.of (I.toCotangent y)) =
-      Algebra.Extension.Cotangent.of (J.toCotangent ⟨algebraMap Λ A y, hle y.2⟩)
+      Algebra.Extension.Cotangent.of (J.toCotangent ⟨algebraMap Λ A y, hle y.property⟩)
     apply Algebra.Extension.Cotangent.ext
     change Ideal.mapCotangent I J (Algebra.ofId Λ A) hle (I.toCotangent y) = _
     rw [Ideal.mapCotangent_toCotangent]

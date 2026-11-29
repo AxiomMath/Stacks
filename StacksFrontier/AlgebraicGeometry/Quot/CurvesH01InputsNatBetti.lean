@@ -94,7 +94,7 @@ theorem isOpenCurvesLocus_isH01CurveFamily_of_natH0FibreRank
     (hstruct : ∀ {X Y : AlgebraicSpaces B integerBase hZ} (f : X ⟶ Y),
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
-      (∀ p : Space.FieldValuedPoint B integerBase hZ Y.1, Function.Bijective
+      (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
         (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧

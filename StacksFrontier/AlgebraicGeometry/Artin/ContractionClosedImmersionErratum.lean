@@ -143,7 +143,7 @@ theorem range_pointsMap_openToTerminal (O : S.Opens) :
       (Space.schemePointsHomeomorph B S hS (openSiteObject B S hS O)).symm.surjective q
     change terminalPointsHomeomorph B S hS _ ∈ (O : Set S)
     rw [terminalPointsHomeomorph_pointsMap_openToTerminal, Space.toScheme_map_openSubHom]
-    exact x.2
+    exact x.property
   · intro hp
     let x : (BigFppfOver.toScheme B S hS).obj (openSiteObject B S hS O) :=
       ⟨terminalPointsHomeomorph B S hS p, hp⟩
@@ -285,10 +285,10 @@ instance isIso_openSituationU (hSN : IsLocallyNoetherian S) (O : S.Opens) :
   have hinj : Function.Injective ((openToTerminal (B := B) (hS := hS) O).app V) :=
     (mono_iff_injective _).1 ((NatTrans.mono_iff_mono_app _).1 hmono V)
   refine ⟨fun x y hxy => Subtype.ext (hinj (congrArg Subtype.val hxy)), fun y => ?_⟩
-  have hy : y.1 ∈ (Subfunctor.range (openToTerminal (B := B) (hS := hS) O)).obj V := by
+  have hy : y.val ∈ (Subfunctor.range (openToTerminal (B := B) (hS := hS) O)).obj V := by
     rw [Space.range_eq_openSubspaceOfPoints_of_isOpenImmersion B S hS _ hk,
       ← compl_complPoints]
-    exact y.2
+    exact y.property
   obtain ⟨x, hx⟩ := hy
   exact ⟨⟨x, fun z _ => Set.notMem_empty z⟩, Subtype.ext hx⟩
 
@@ -306,9 +306,9 @@ instance isIso_completionSubfunctorRestrict_emptyToOpen (O : S.Opens) :
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ (fun V => ?_)
   rw [isIso_iff_bijective]
   refine ⟨fun x y _ => ?_, fun y => ?_⟩
-  · have := isEmpty_toScheme_of_hom_emptySiteObject x.1.down
+  · have := isEmpty_toScheme_of_hom_emptySiteObject x.val.down
     exact Subtype.ext (ULift.ext (hom_ext_of_isEmpty _ _))
-  · have := isEmpty_toScheme_of_hasImageIn_empty y.2
+  · have := isEmpty_toScheme_of_hasImageIn_empty y.property
     exact ⟨⟨ULift.up (homOfIsEmpty _ _), hasImageIn_empty_of_isEmpty _⟩,
       Subtype.ext (ULift.ext (hom_ext_of_isEmpty _ _))⟩
 

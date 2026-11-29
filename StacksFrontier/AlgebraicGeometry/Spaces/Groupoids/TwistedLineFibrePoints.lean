@@ -458,9 +458,9 @@ def twistedFibreEquivInt [CharZero K] : twistedFibreSet hS hK hL s σ hs ≃ ℤ
         twistedFibrePoint_mem hS hK hL s σ hs n⟩ : twistedFibreSet hS hK hL s σ hs))
     ⟨fun _ _ h ↦ twistedFibrePoint_injective hS hK hL s σ hs (Subtype.ext_iff.mp h),
       fun w ↦ by
-        obtain ⟨n, hn⟩ : w.1 ∈ Set.range (twistedFibrePoint hS hK hL s σ hs) := by
+        obtain ⟨n, hn⟩ : w.val ∈ Set.range (twistedFibrePoint hS hK hL s σ hs) := by
           rw [← twistedFibreSet_eq_range hS hK hL s σ hs]
-          exact w.2
+          exact w.property
         exact ⟨n, Subtype.ext hn⟩⟩).symm
 
 end Fibre

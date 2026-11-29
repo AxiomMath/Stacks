@@ -63,10 +63,10 @@ def characterRepresentation [Module R M] (ρ : Representation R G M) :
   toFun g := CharacterModule.dualMulOpposite (ρ g⁻¹)
   map_one' := LinearMap.ext fun c ↦ DFunLike.ext _ _ fun m ↦ by
     change c (ρ 1⁻¹ m) = c m
-    rw [inv_one, map_one, Module.End.one_apply]
+    rw [inv_one, map_one, one_apply_eq_self]
   map_mul' g h := LinearMap.ext fun c ↦ DFunLike.ext _ _ fun m ↦ by
     change c (ρ (g * h)⁻¹ m) = c (ρ h⁻¹ (ρ g⁻¹ m))
-    rw [mul_inv_rev, map_mul, Module.End.mul_apply]
+    rw [mul_inv_rev, map_mul, mul_apply_eq_comp]
 
 /-- The contragredient representation sends a character `c` to `m ↦ c(g⁻¹ • m)`. -/
 lemma characterRepresentation_apply [Module R M] (ρ : Representation R G M) (g : G)
@@ -80,10 +80,10 @@ def characterRepresentationOfMulOpposite [Module Rᵐᵒᵖ M] (ρ : Representat
   toFun g := CharacterModule.dualOfMulOpposite (ρ g⁻¹)
   map_one' := LinearMap.ext fun c ↦ DFunLike.ext _ _ fun m ↦ by
     change c (ρ 1⁻¹ m) = c m
-    rw [inv_one, map_one, Module.End.one_apply]
+    rw [inv_one, map_one, one_apply_eq_self]
   map_mul' g h := LinearMap.ext fun c ↦ DFunLike.ext _ _ fun m ↦ by
     change c (ρ (g * h)⁻¹ m) = c (ρ h⁻¹ (ρ g⁻¹ m))
-    rw [mul_inv_rev, map_mul, Module.End.mul_apply]
+    rw [mul_inv_rev, map_mul, mul_apply_eq_comp]
 
 /-- The contragredient representation sends a character `c` to `m ↦ c(g⁻¹ • m)`. -/
 lemma characterRepresentationOfMulOpposite_apply [Module Rᵐᵒᵖ M] (ρ : Representation Rᵐᵒᵖ G M)

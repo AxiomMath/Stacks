@@ -59,6 +59,13 @@ free module.  This module carries the equivalence out in that generality.
 * [Stacks Project, Proposition 60.17.4, Tag 07JH](https://stacks.math.columbia.edu/tag/07JH)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -659,7 +666,7 @@ theorem isTopologicallyQuasiNilpotent_of_horizontalEquiv
       rw [← he, LinearEquiv.apply_symm_apply]
     rw [hz]
     convert hmap using 1
-    all_goals try rfl
+    all_goals rfl
   intro thetaN hθN z
   rw [eq_of_isCoordinateExpansion_of_isCoordinateDual p D Omega N hθN hθ' hc hN.toIsHausdorff]
   have hiter : ∀ (i : ι) (k : ℕ) (y : N), (theta' i)^[k] y = e ((theta i)^[k] (e.symm y)) := by
@@ -1184,7 +1191,7 @@ theorem roundTripValues_tmul_dx (M : Type u) [AddCommGroup M] [Module (D : Type 
   simp only [roundTripValues, AddMonoidHom.coe_comp, Function.comp_apply,
     LinearMap.toAddMonoidHom_coe, CompletedConnection.baseChangeValues_of_tmul]
   rw [R.psiA_diff, R.psiB_diff]
-  try rfl
+  rfl
 
 /-- **The first-order coordinates of `G(F(M))` on `1 ⊗ (1 ⊗ y)`, modulo `pⁿ`**:
 `θ^N_k(ι y) ≡ ∑_i c_k(d ρ(x_i)) ι(θ_i y)` over any finset outside which `θ_i y ∈ pⁿ M`. -/

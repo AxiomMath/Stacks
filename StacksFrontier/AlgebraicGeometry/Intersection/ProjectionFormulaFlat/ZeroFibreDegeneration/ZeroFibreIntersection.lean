@@ -95,7 +95,7 @@ theorem relativeDimension_add_le_of_mem_zeroFiber (d p r : ℕ)
     (hnot : ¬ Set.range C'.subschemeι.base ⊆ Set.range (zeroSection sP).base)
     (h3 : AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-        (zeroFiber sP C').subschemeι (r : ℤ)).1
+        (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ)))
     (t : P) (ht : t ∈ ((zeroFiber sP C').support : Set P)) (htX : t ∈ Set.range ι.base) :
     relativeDimension (fieldChowSituation K).dimensionFunction sP t + p ≤ r + d := by
@@ -111,14 +111,14 @@ theorem relativeDimension_add_le_of_mem_zeroFiber (d p r : ℕ)
   obtain ⟨s, rfl⟩ := ht
   obtain ⟨Z, hZ, hsZ⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     (closure ({s} : Set D.subscheme)) isIrreducible_singleton.closure
-  set ξ : D.subscheme := (genericPoints.ofComponent ⟨Z, hZ⟩).1
+  set ξ : D.subscheme := (genericPoints.ofComponent ⟨Z, hZ⟩).val
   have hξ : IsGenericPoint ξ Z := genericPoints.isGenericPoint_ofComponent ⟨Z, hZ⟩
-  have hξgen : ξ ∈ genericPoints D.subscheme := (genericPoints.ofComponent ⟨Z, hZ⟩).2
+  have hξgen : ξ ∈ genericPoints D.subscheme := (genericPoints.ofComponent ⟨Z, hZ⟩).property
   -- the component has dimension `r`
   have hdelta := deltaDimension_irreducibleComponent_isEffectiveCartierDivisor
     (fieldChowSituation K) (familyBase sP C') D hD ⟨Z, hZ⟩
   rw [hC'r, deltaDimension] at hdelta
-  have hgenZ : (⟨Z, (⟨Z, hZ⟩ : irreducibleComponents D.subscheme).2.1,
+  have hgenZ : (⟨Z, (⟨Z, hZ⟩ : irreducibleComponents D.subscheme).property.1,
       isClosed_of_mem_irreducibleComponents (Z : Set D.subscheme) hZ⟩ :
         IrreducibleCloseds D.subscheme).isIrreducible.genericPoint = ξ :=
     ((hZ.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents Z hZ)).eq hξ)
@@ -135,7 +135,7 @@ theorem relativeDimension_add_le_of_mem_zeroFiber (d p r : ℕ)
     rw [← relativeDimension_comp_closedImmersion, hψs, hrelξ]
   -- it occurs in `[C'_0]_r`
   have hcoef : (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-      (zeroFiber sP C').subschemeι (r : ℤ)).1 (ψ.base ξ) ≠ 0 := by
+      (zeroFiber sP C').subschemeι (r : ℤ)).val (ψ.base ξ) ≠ 0 := by
     have hcyc : cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
         (zeroFiber sP C').subschemeι (r : ℤ) =
         cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP ψ (r : ℤ) := by
@@ -226,7 +226,7 @@ theorem relativeDimension_add_le_of_mem_closure_zeroSection (d p r : ℕ)
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
     (h3 : AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-        (zeroFiber sP C').subschemeι (r : ℤ)).1
+        (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ)))
     (e : projectiveLineProduct (ι ≫ sP))
     (he : (familyBaseChange sP ι).base e ∈ (C'.support : Set (projectiveLineProduct sP)))
@@ -261,7 +261,7 @@ theorem topologicalKrullDim_support_zeroFiber_inter_range_le (d p r n : ℕ)
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
     (h3 : AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-        (zeroFiber sP C').subschemeι (r : ℤ)).1
+        (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ))) :
     topologicalKrullDim (↥(((zeroFiber sP C').support : Set P) ∩ Set.range ι.base)) ≤
       (n : WithBot ℕ∞) := by
@@ -285,7 +285,7 @@ theorem topologicalKrullDim_inter_zeroSection_familyBaseChange_add_le (d p r n :
     (h1 : topologicalKrullDim ((zeroFiber sP C').support : Set P) = (r : WithBot ℕ∞))
     (h3 : AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-        (zeroFiber sP C').subschemeι (r : ℤ)).1
+        (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ))) :
     topologicalKrullDim
       (↥(closure ({C'.subschemeι.base (genericPoint C'.subscheme)} :
@@ -328,15 +328,15 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
         topologicalKrullDim (Set.range (familyBaseChange sP ι).base))
     (h3 : AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-        (zeroFiber sP C').subschemeι (r : ℤ)).1
+        (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ)))
     (α : CycleGroup (fieldChowSituation K) (ι ≫ sP) (n : ℤ))
     (β : CycleGroup (fieldChowSituation K)
       (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
       ((n : ℤ) + 1))
-    (hβ1 : ∀ e, β.1 e ≠ 0 → ¬ Set.range (integralComponentAt e).subschemeι.base ⊆
+    (hβ1 : ∀ e, β.val e ≠ 0 → ¬ Set.range (integralComponentAt e).subschemeι.base ⊆
       Set.range (zeroSection (ι ≫ sP)).base)
-    (hβ2 : ∀ e, β.1 e ≠ 0 → ¬ Set.range
+    (hβ2 : ∀ e, β.val e ≠ 0 → ¬ Set.range
       (integralComponentAt ((familyBaseChange sP ι).base e)).subschemeι.base ⊆
         Set.range (zeroSection sP).base) :
     letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
@@ -344,14 +344,14 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
       isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
     letI : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
       isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
-    (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).1 =
+    (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).val =
         torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ)
           (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-            (zeroFiber sP C').subschemeι (r : ℤ)).1
+            (zeroFiber sP C').subschemeι (r : ℤ)).val
           (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1) →
       (properPushforward (fieldChowSituation K) _
           (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
-          (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).1 =
+          (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).val =
         torFormulaCycleIntersectionProduct (fieldChowSituation K)
           (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
           (isRegular_projectiveLineProduct sP hP) ((n : ℤ) + 1)
@@ -366,7 +366,7 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
         ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K)
             (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫
               ι ≫ sP)
-            (isRegular_projectiveLineProduct (ι ≫ sP) hX) (n : ℤ) β.1
+            (isRegular_projectiveLineProduct (ι ≫ sP) hX) (n : ℤ) β.val
             (Function.locallyFinsuppWithin.single
               ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ := by
@@ -470,7 +470,7 @@ theorem eq_properPushforward_product_zeroSection (hX : IsRegular X) (hP : IsRegu
   rw [hα, hG, hM4, hβ]
   exact congrArg (fun c => (properPushforward (fieldChowSituation K)
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
-    (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl (n : ℤ) c).1)
+    (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl (n : ℤ) c).val)
     (Subtype.ext hswap)
 
 end ZeroFibre
@@ -515,7 +515,7 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
         topologicalKrullDim (Set.range (familyBaseChange sP ι).base))
     (h3 : AlgebraicCycle.IntersectProperly
       (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-        (zeroFiber sP C').subschemeι (r : ℤ)).1
+        (zeroFiber sP C').subschemeι (r : ℤ)).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) (1 : ℤ))) :
     letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
@@ -523,17 +523,17 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
     letI : IsLocallyNoetherian (projectiveLineProduct (ι ≫ sP)) :=
       isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct (ι ≫ sP) hX)
     (∃ α : CycleGroup (fieldChowSituation K) (ι ≫ sP) ((r : ℤ) + d - p),
-        (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).1 =
+        (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).val =
           torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP ((r : ℤ) + d - p)
             (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-              (zeroFiber sP C').subschemeι (r : ℤ)).1
+              (zeroFiber sP C').subschemeι (r : ℤ)).val
             (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1)) ∧
       (∃ β : CycleGroup (fieldChowSituation K)
           (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
           ((r : ℤ) + d - p + 1),
         (properPushforward (fieldChowSituation K) _
             (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
-            (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).1 =
+            (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).val =
           torFormulaCycleIntersectionProduct (fieldChowSituation K)
             (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
             (isRegular_projectiveLineProduct sP hP) ((r : ℤ) + d - p + 1)
@@ -546,14 +546,14 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
         (β : CycleGroup (fieldChowSituation K)
           (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
           ((r : ℤ) + d - p + 1)),
-        (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).1 =
+        (properPushforward (fieldChowSituation K) (ι ≫ sP) sP ι rfl _ α).val =
           torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP ((r : ℤ) + d - p)
             (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-              (zeroFiber sP C').subschemeι (r : ℤ)).1
+              (zeroFiber sP C').subschemeι (r : ℤ)).val
             (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1) →
         (properPushforward (fieldChowSituation K) _
             (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
-            (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).1 =
+            (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).val =
           torFormulaCycleIntersectionProduct (fieldChowSituation K)
             (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
             (isRegular_projectiveLineProduct sP hP) ((r : ℤ) + d - p + 1)
@@ -561,7 +561,7 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
               (C'.subschemeι.base (genericPoint C'.subscheme)) 1)
             (Function.locallyFinsuppWithin.single
               ((familyBaseChange sP ι).base (genericPoint (projectiveLineProduct (ι ≫ sP)))) 1) →
-        AlgebraicCycle.IntersectProperly β.1
+        AlgebraicCycle.IntersectProperly β.val
             (Function.locallyFinsuppWithin.single
               ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1) ∧
           α = properPushforward (fieldChowSituation K)
@@ -571,7 +571,7 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
             ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K)
                 (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫
                   ι ≫ sP)
-                (isRegular_projectiveLineProduct (ι ≫ sP) hX) ((r : ℤ) + d - p) β.1
+                (isRegular_projectiveLineProduct (ι ≫ sP) hX) ((r : ℤ) + d - p) β.val
                 (Function.locallyFinsuppWithin.single
                   ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1),
               torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ := by
@@ -609,11 +609,11 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
   generalize hm : (r : ℤ) + d - p = m
   intro α β hα hβ
   -- the components of `β`
-  have hrelβ : ∀ e, β.1 e ≠ 0 → relativeDimension (fieldChowSituation K).dimensionFunction
+  have hrelβ : ∀ e, β.val e ≠ 0 → relativeDimension (fieldChowSituation K).dimensionFunction
       (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
       e = m + 1 := fun e he =>
-    (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) _ _ β.1).1 β.2 e he
-  have hcomp : ∀ e, β.1 e ≠ 0 →
+    (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) _ _ β.val).1 β.property e he
+  have hcomp : ∀ e, β.val e ≠ 0 →
       (familyBaseChange sP ι).base e ∈ (C'.support : Set (projectiveLineProduct sP)) := by
     intro e he
     have hBe : torFormulaCycleIntersectionProduct (fieldChowSituation K)
@@ -625,14 +625,14 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
       rw [← hβ, properPushforward_apply_image_of_isClosedImmersion]; exact he
     rw [← hc'cl]
     exact (mem_inter_of_torFormula_single_single_ne_zero K _ hQ hdQ _ _ _ _ hBe).1.1
-  have hsmall : ∀ e, β.1 e ≠ 0 → ∀ t ∈ closure ({e} : Set (projectiveLineProduct (ι ≫ sP))),
+  have hsmall : ∀ e, β.val e ≠ 0 → ∀ t ∈ closure ({e} : Set (projectiveLineProduct (ι ≫ sP))),
       t ∈ Set.range (zeroSection (ι ≫ sP)).base →
       relativeDimension (fieldChowSituation K).dimensionFunction
         (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
         t + p ≤ r + d := fun e he t ht htσ =>
     relativeDimension_add_le_of_mem_closure_zeroSection sP ι C' d p r hd hp hC' h1 h3 e
       (hcomp e he) t ht htσ
-  have hβ0 : ∀ e, β.1 e ≠ 0 → e ∉ Set.range (zeroSection (ι ≫ sP)).base := by
+  have hβ0 : ∀ e, β.val e ≠ 0 → e ∉ Set.range (zeroSection (ι ≫ sP)).base := by
     intro e he hee
     have := hsmall e he e (subset_closure rfl) hee
     rw [hrelβ e he] at this
@@ -641,10 +641,10 @@ theorem intersectionProduct_zeroFibre_eq_properPushforward_zeroSection
       e ∈ Set.range (integralComponentAt e).subschemeι.base := fun e => by
     rw [Scheme.IdealSheafData.range_subschemeι, coe_support_integralComponentAt]
     exact subset_closure rfl
-  have hβ1 : ∀ e, β.1 e ≠ 0 → ¬ Set.range (integralComponentAt e).subschemeι.base ⊆
+  have hβ1 : ∀ e, β.val e ≠ 0 → ¬ Set.range (integralComponentAt e).subschemeι.base ⊆
       Set.range (zeroSection (ι ≫ sP)).base :=
     fun e he hsub => hβ0 e he (hsub (hmemc e))
-  have hβ2 : ∀ e, β.1 e ≠ 0 → ¬ Set.range
+  have hβ2 : ∀ e, β.val e ≠ 0 → ¬ Set.range
       (integralComponentAt ((familyBaseChange sP ι).base e)).subschemeι.base ⊆
         Set.range (zeroSection sP).base := by
     intro e he hsub

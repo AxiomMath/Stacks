@@ -98,10 +98,8 @@ end Presentations
 
 section ProjGraded
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] PresheafOfModules.presheaf SheafOfModules.toSheaf
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 universe v w t r
 
@@ -264,7 +262,7 @@ public instance associatedModuleSheaf_isQuasicoherent :
     convert! Ideal.zero_mem _
     subst hc0
     exact hz
-  · exact fun j => presentationOverBasicOpen 𝒜 𝒨 j.2.2 j.1.2
+  · exact fun j => presentationOverBasicOpen 𝒜 𝒨 j.2.property j.1.property
 
 end
 

@@ -216,7 +216,7 @@ theorem gluingCounit_isIso_of_flat {X X' Y : Scheme.{u}}
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
       W'.left.isBasis_affineOpens.exists_subset_of_mem_open
         (a := x) (by change x ∈ W'.hom ⁻¹ᵁ V; exact hyV)
-        (W'.hom ⁻¹ᵁ V).2
+        (W'.hom ⁻¹ᵁ V).is_open'
     exact ⟨U, hxU, (isIso_morphismRestrict_iff_isIso_app c.left hU).2
       (gluingCounit_app_isIso_of_flat i f hi W' hV hU hUV)⟩
   have : IsIso c.left := IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict hLocal

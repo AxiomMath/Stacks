@@ -278,7 +278,7 @@ theorem homOfLE_globalMorphism_changeTarget :
   have hq : (toGradedPowerMap (changeTarget A hs Φ hΦ χ)).coveringOpen.ι ⁻¹ᵁ
       (toGradedPowerMap χ).coveringOpen = ⊤ := by
     rw [← coveringOpen_changeTarget A hs Φ hΦ χ]
-    exact top_unique fun y _ => y.2
+    exact top_unique fun y _ => y.property
   have h1 : liftOfPreimageEqTop _ (toGradedPowerMap (changeTarget A hs Φ hΦ χ)).coveringOpen.ι hq =
       T.homOfLE (coveringOpen_changeTarget A hs Φ hΦ χ).le := by
     rw [← cancel_mono (toGradedPowerMap χ).coveringOpen.ι, liftOfPreimageEqTop_ι,

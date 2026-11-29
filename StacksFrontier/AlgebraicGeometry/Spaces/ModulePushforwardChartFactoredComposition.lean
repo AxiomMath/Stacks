@@ -125,8 +125,8 @@ theorem smallBaseChangeSharp_factoredCompInv (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X
           (smallBaseChangeSharp B S hS f hf) ≫
         (Functor.sheafPushforwardContinuousNatTrans
           (smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv RingCat.{u}
-          (SmallEtale.topology B S hS Z.1) (SmallEtale.topology B S hS X.1)).app
-          (smallEtaleRingSheaf B S hS X.1 X.2) =
+          (SmallEtale.topology B S hS Z.obj) (SmallEtale.topology B S hS X.obj)).app
+          (smallEtaleRingSheaf B S hS X.obj X.property) =
       smallBaseChangeSharp B S hS fg hfg := by
   subst w
   have h := smallBaseChangeSharp_comp B S hS f g hf hg hfg

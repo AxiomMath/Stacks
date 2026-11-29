@@ -179,12 +179,12 @@ theorem isFirstOrderThickening_of_appTop {X Y : Scheme.{u}} [IsAffine X] [IsAffi
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
   (V : AlgebraicGeometry.BigFppfOver B S hS)
-  (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤
+  (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
     (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
   (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
 
 /-- The affine opens of `V` whose image in `S` lies in an affine open of `S`. -/
-abbrev IsAffineOpenOverAffineOpen (W : V.left.1.Opens) : Prop :=
+abbrev IsAffineOpenOverAffineOpen (W : V.left.obj.Opens) : Prop :=
   IsAffineOpen W ∧ ∃ G : S.Opens, IsAffineOpen G ∧
     Set.range (W.ι ≫ B.inclusion.map V.hom).base ⊆ (G : Set S)
 
@@ -227,7 +227,7 @@ Stacks 0CXV, then towers of first-order thickenings in the 2-fibre product
 effective, in the sense of `Deformation.Artin.HasEffectiveThickeningTowers`. -/
 theorem hasEffectiveThickeningTowers_diagonalFibre
     (h4 : IsFullyFaithfulOnSquareZeroTowers B S hS 𝒳.val.p) :
-    HasEffectiveThickeningTowers B V.left.1 V.left.2
+    HasEffectiveThickeningTowers B V.left.obj V.left.property
       (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
         (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
@@ -240,7 +240,7 @@ theorem hasEffectiveThickeningTowers_diagonalFibre
     (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
     (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
   have : q.Faithful := faithful_fst
-  let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.1 V.left.2
+  let VV := AlgebraicGeometry.BigFppfOver.toScheme B V.left.obj V.left.property
   let VS := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have hY₁ : Y₁' y ⋙ 𝒳.val.p = Over.map V.hom := h1' hy
   have hY₂ : Y₂' y ⋙ 𝒳.val.p = Over.map V.hom := h2' hy
@@ -264,7 +264,7 @@ theorem hasEffectiveThickeningTowers_diagonalFibre
       rw [Functor.comp_map, hXs]
       exact hstep n) f
   -- every stage lies over `W`
-  let fx : VV.obj (q.obj x) ⟶ V.left.1 := B.inclusion.map (q.obj x).hom
+  let fx : VV.obj (q.obj x) ⟶ V.left.obj := B.inclusion.map (q.obj x).hom
   have hfT : ∀ n, VV.map (q.map (g n)) ≫ B.inclusion.map (Tn.obj n).hom = fx := fun n =>
     (B.inclusion.map_comp (q.map (g n)).left (Tn.obj n).hom).symm.trans
       (congrArg B.inclusion.map (Over.w (q.map (g n))))
@@ -296,7 +296,7 @@ theorem hasEffectiveThickeningTowers_diagonalFibre
   have hFc : ∀ n : ℕᵒᵖ, B.Contains (Spec (F.obj n)) := by
     intro n
     have : IsAffine (VV.obj (Tn.obj n.unop)) := hTaff n.unop
-    have h : Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.2
+    have h : Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.property
     rw [Scheme.size_of_isAffine] at h
     change Scheme.size (Spec (F.obj n)) < B.cutoff
     rw [Scheme.size_Spec]
@@ -309,9 +309,9 @@ theorem hasEffectiveThickeningTowers_diagonalFibre
                change 𝟙 _ ≫ (τ b.unop).appTop =
                  (τ a.unop).appTop ≫ (VV.map (Tn.map f.unop)).appTop
                rw [Category.id_comp, ← Scheme.Hom.comp_appTop, hτmap] } }
-  let toV : Spec R ⟶ V.left.1 := Spec.map lam ≫ (W : Scheme.{u}).isoSpec.inv ≫ W.ι
-  let Tlim : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 :=
-    Over.mk (ObjectProperty.homMk (X := B.obj hRc) (Y := B.obj V.left.2) toV)
+  let toV : Spec R ⟶ V.left.obj := Spec.map lam ≫ (W : Scheme.{u}).isoSpec.inv ≫ W.ι
+  let Tlim : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
+    Over.mk (ObjectProperty.homMk (X := B.obj hRc) (Y := B.obj V.left.property) toV)
   let πn : ∀ n, R ⟶ Γ(VV.obj (Tn.obj n), ⊤) := fun n => limit.π F (Opposite.op n)
   have hπlam : ∀ n, lam ≫ πn n = (τ n).appTop := fun n => limit.lift_π _ _
   have hπw : ∀ {i j : ℕ} (f : i ⟶ j), πn j ≫ (VV.map (Tn.map f)).appTop = πn i := fun f =>

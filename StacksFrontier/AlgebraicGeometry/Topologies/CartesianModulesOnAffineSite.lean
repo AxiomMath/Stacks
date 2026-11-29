@@ -154,10 +154,10 @@ theorem exists_finite_flat_refinement
     exact ⟨R, hP R hR, Sieve.le_generate R⟩
   obtain ⟨R, hR, hRS⟩ := (Pretopology.mem_toGrothendieck K U S).mp (hle U hS)
   let E : PreZeroHypercover U :=
-    { I₀ := R.uncurry, X := fun i => i.1.1, f := fun i => i.1.2 }
+    { I₀ := R.uncurry, X := fun i => i.val.1, f := fun i => i.val.2 }
   have he : E.presieve₀ = R := by
     funext V f
-    exact propext ⟨fun ⟨i⟩ => i.2, fun hf => Presieve.ofArrows.mk (⟨⟨V, f⟩, hf⟩ : R.uncurry)⟩
+    exact propext ⟨fun ⟨i⟩ => i.property, fun hf => Presieve.ofArrows.mk (⟨⟨V, f⟩, hf⟩ : R.uncurry)⟩
   refine ⟨E, hR.1.to_subtype, ?_, ?_⟩
   · rw [PreZeroHypercover.presieve₀_map, he]
     exact hR.2

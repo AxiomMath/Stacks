@@ -1097,24 +1097,24 @@ private lemma exists_finite_projective_homology_cover
   let H := DerivedCategory.homologyFunctor (ModuleCat.{u} R)
   have hcover (i : Finset.Icc a b) :
       ∃ (M : ModuleCat.{u} R), Module.Finite R M ∧ Projective M ∧
-        ∃ f : (DerivedCategory.singleFunctor (ModuleCat.{u} R) i.1).obj M ⟶ K,
-          Epi ((H i.1).map f) := by
-    have := hfin i.1
-    obtain ⟨m, p, hp⟩ := Module.Finite.exists_fin' R ((H i.1).obj K)
+        ∃ f : (DerivedCategory.singleFunctor (ModuleCat.{u} R) i.val).obj M ⟶ K,
+          Epi ((H i.val).map f) := by
+    have := hfin i.val
+    obtain ⟨m, p, hp⟩ := Module.Finite.exists_fin' R ((H i.val).obj K)
     let M := ModuleCat.of R (Fin m → R)
     have : Projective M := ModuleCat.projective_of_categoryTheory_projective M
-    let p' : M ⟶ (H i.1).obj K := ModuleCat.ofHom p
+    let p' : M ⟶ (H i.val).obj K := ModuleCat.ofHom p
     have : Epi p' := (ModuleCat.epi_iff_surjective _).mpr hp
-    obtain ⟨f, hf⟩ := exists_hom_single_epi_homology K M i.1 p'
+    obtain ⟨f, hf⟩ := exists_hom_single_epi_homology K M i.val p'
     exact ⟨M, inferInstance, inferInstance, f, hf⟩
   choose M hMfin hMproj f hf using hcover
   let F : Finset.Icc a b → DerivedCategory (ModuleCat.{u} R) := fun i =>
-    (DerivedCategory.singleFunctor (ModuleCat.{u} R) i.1).obj (M i)
+    (DerivedCategory.singleFunctor (ModuleCat.{u} R) i.val).obj (M i)
   let φ : (⨁ F) ⟶ K := biproduct.desc f
   refine ⟨⨁ F, φ, triangEnvelopeIter_zero_biproduct _ F (fun i => ?_), ?_, ?_⟩
   · have := hMfin i
     have := hMproj i
-    exact triangEnvelopeIter_zero_single_of_finite_of_projective (M i) i.1
+    exact triangEnvelopeIter_zero_single_of_finite_of_projective (M i) i.val
   · intro i
     by_cases hi : i ∈ Finset.Icc a b
     · have := hf ⟨i, hi⟩
@@ -1131,7 +1131,7 @@ private lemma exists_finite_projective_homology_cover
   · intro i
     have hproj (j : Finset.Icc a b) : Projective ((H i).obj (F j)) := by
       have := hMproj j
-      exact projective_homology_single (M j) j.1 i
+      exact projective_homology_single (M j) j.val i
     apply Projective.of_iso ((H i).mapBiproduct F).symm
     refine ⟨fun p q _ => ?_⟩
     refine ⟨biproduct.desc (fun j => ?_), ?_⟩
@@ -1201,10 +1201,10 @@ private lemma triangEnvelopeIter_of_isPerfect_of_hasProjectiveDimensionLE_homolo
       apply (P.triangEnvelopeIter 0).prop_of_iso e.symm
       apply triangEnvelopeIter_zero_biproduct G
       intro i
-      have := hfin i.1
-      have : Projective ((H i.1).obj K) :=
-        (projective_iff_hasProjectiveDimensionLE_zero _).mpr (hpd i.1)
-      exact triangEnvelopeIter_zero_single_of_finite_of_projective _ i.1
+      have := hfin i.val
+      have : Projective ((H i.val).obj K) :=
+        (projective_iff_hasProjectiveDimensionLE_zero _).mpr (hpd i.val)
+      exact triangEnvelopeIter_zero_single_of_finite_of_projective _ i.val
   | succ d ih =>
       obtain ⟨⟨a, ha⟩, ⟨b, hb⟩, hfin⟩ :=
         bounded_and_finite_homology_of_isPerfect K hK

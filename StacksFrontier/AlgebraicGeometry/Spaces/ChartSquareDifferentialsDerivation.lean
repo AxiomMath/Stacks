@@ -73,7 +73,7 @@ theorem universalDerivation_chartSquareDifferentialsAssociatedIso (q : Y ⟶ Bb)
     (w : schemeSpace W ⟶ Y) (v : schemeSpace V ⟶ Bb) (k : W ⟶ V)
     (hw : IsEtale B S hS w.hom) (hv : IsEtale B S hS v.hom)
     (hsq : w ≫ q = schemeSpaceMap k ≫ v)
-    {E : (SmallEtale B S hS (schemeSpace W).1)ᵒᵖ}
+    {E : (SmallEtale B S hS (schemeSpace W).obj)ᵒᵖ}
     (x : (structureRingSheaf B S hS (schemeSpace W)).obj.obj E) :
     (derivationEtalePullbackEquiv B S hS w hw q
         ((representedAssociatedModule B S hS W (schemeSpace W).property).obj

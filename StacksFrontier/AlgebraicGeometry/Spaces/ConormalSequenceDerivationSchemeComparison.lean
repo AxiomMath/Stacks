@@ -282,7 +282,7 @@ of the section — now with the target the associated module of the Zariski `Ω_
 the module the scheme-level transpose is a morphism into. -/
 theorem kernelIdealUnitDifferential_val_app_apply_representedAssociatedDifferentialsIso
     (α : U ⟶ V) {X' : AlgebraicSpaces B S hS} (φ : X' ⟶ schemeSpace U)
-    (W : (SmallEtale B S hS (schemeSpace U).1)ᵒᵖ)
+    (W : (SmallEtale B S hS (schemeSpace U).obj)ᵒᵖ)
     (x : (kernelIdealSheaf B S hS φ).toSheafOfModules.val.obj W) :
     (ModuleCat.Hom.hom (((modulePushforward B S hS φ).map
           ((modulePullback B S hS φ).map
@@ -293,9 +293,9 @@ theorem kernelIdealUnitDifferential_val_app_apply_representedAssociatedDifferent
             ((representedAssociatedModule B S hS U (schemeSpace U).property).obj
               (Scheme.Hom.relativeDifferentials
                 ((BigFppfOver.toScheme B S hS).map α)))).val.app W))
-        ((transportedAssociatedDerivation B S hS α).d x.1) :=
+        ((transportedAssociatedDerivation B S hS α).d x.val) :=
   PresheafOfModulesOfCommRing.Derivation.congr_d
-    (pullbackUnitDerivation_postcomp_representedAssociatedDifferentialsIso B S hS α φ) x.1
+    (pullbackUnitDerivation_postcomp_representedAssociatedDifferentialsIso B S hS α φ) x.val
 
 end AlgebraicGeometry.Space
 

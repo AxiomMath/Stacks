@@ -95,7 +95,7 @@ lemma supportedSections_restriction_shortExact (Z : Set X) (hZ : IsClosed Z)
   change _ = 0 ↔ ∃ t : supportedSections Z F (op W), t.val = s
   refine ⟨fun hs => ⟨⟨s, (mem_supportedSections_iff_restrict_eq_zero Z hZ F W s).2 hs⟩, rfl⟩, ?_⟩
   rintro ⟨t, rfl⟩
-  exact (mem_supportedSections_iff_restrict_eq_zero Z hZ F W t.val).1 t.2
+  exact (mem_supportedSections_iff_restrict_eq_zero Z hZ F W t.val).1 t.property
 
 end ClosedImmersionSheaves
 

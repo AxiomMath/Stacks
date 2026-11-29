@@ -150,7 +150,7 @@ variable {R : Type u} [CommRing R] (I : Ideal R)
 /-- A homogeneous element of degree `k` of the Rees algebra is `monomial k r` with `r ∈ Iᵏ`. -/
 theorem exists_eq_reesMonomial {k : ℕ} {s : reesAlgebra I} (hs : s ∈ reesGrading I k) :
     ∃ r : (I ^ k : Ideal R), s = (reesMonomial I k r : reesAlgebra I) :=
-  ⟨⟨((s : Polynomial R)).coeff k, s.2 k⟩, Subtype.ext (coe_eq_monomial I hs)⟩
+  ⟨⟨((s : Polynomial R)).coeff k, s.property k⟩, Subtype.ext (coe_eq_monomial I hs)⟩
 
 /-- If `I² ≤ (a, b) I`, then `Iᵏ⁺¹ ≤ (a, b) Iᵏ` for every `k ≥ 1`. -/
 theorem pow_succ_le_span_mul_pow {a b : R} (hsq : I ^ 2 ≤ Ideal.span {a, b} * I) :
@@ -176,8 +176,8 @@ theorem reesGrading_reduction {a b : R} (ha : a ∈ I) (hb : b ∈ I)
   obtain ⟨r₁, hr₁, r₂, hr₂, rfl⟩ := hr'
   obtain ⟨t₁, ht₁, rfl⟩ := Ideal.mem_span_singleton_mul.1 hr₁
   obtain ⟨t₂, ht₂, rfl⟩ := Ideal.mem_span_singleton_mul.1 hr₂
-  refine ⟨reesMonomial I k ⟨t₁, ht₁⟩, (reesMonomial I k ⟨t₁, ht₁⟩).2,
-    reesMonomial I k ⟨t₂, ht₂⟩, (reesMonomial I k ⟨t₂, ht₂⟩).2, ?_⟩
+  refine ⟨reesMonomial I k ⟨t₁, ht₁⟩, (reesMonomial I k ⟨t₁, ht₁⟩).property,
+    reesMonomial I k ⟨t₂, ht₂⟩, (reesMonomial I k ⟨t₂, ht₂⟩).property, ?_⟩
   apply Subtype.ext
   simp only [coe_reesMonomial, Subalgebra.coe_add, Subalgebra.coe_mul, coe_reesDegOne,
     Polynomial.monomial_mul_monomial, ← map_add]
@@ -204,15 +204,15 @@ theorem isZero_Hgroup_one_proj_reesGrading_of_sq_le {a b : R} (ha : a ∈ I) (hb
   let U₀ : (AlgebraicGeometry.Proj (reesGrading I)).Opens := Proj.basicOpen (reesGrading I) f
   let U₁ : (AlgebraicGeometry.Proj (reesGrading I)).Opens := Proj.basicOpen (reesGrading I) g
   have htop : U₀ ⊔ U₁ = ⊤ := by
-    have hgen := adjoin_range_reesDegOne_eq_top I (g := fun x : I => (x : R)) (fun x => x.2)
+    have hgen := adjoin_range_reesDegOne_eq_top I (g := fun x : I => (x : R)) (fun x => x.property)
       (by simp)
     have h := Proj.iSup_basicOpen_eq_top' (reesGrading I)
-      (fun x : I => (reesDegOne I x.2 : reesAlgebra I))
+      (fun x : I => (reesDegOne I x.property : reesAlgebra I))
       (fun x => ⟨1, reesDegOne_mem_reesGrading I _⟩) hgen
     refine top_le_iff.mp (h.symm.le.trans (iSup_le fun x => ?_))
     -- the square of a degree-one element lies in `(f, g)`
-    obtain ⟨p, -, q, -, hpq⟩ := hred 1 le_rfl ((reesDegOne I x.2) ^ 2)
-      (by simpa using SetLike.pow_mem_graded 2 (reesDegOne_mem_reesGrading I x.2))
+    obtain ⟨p, -, q, -, hpq⟩ := hred 1 le_rfl ((reesDegOne I x.property) ^ 2)
+      (by simpa using SetLike.pow_mem_graded 2 (reesDegOne_mem_reesGrading I x.property))
     intro z hz
     rw [← Proj.basicOpen_pow (reesGrading I) _ 2 two_pos, Proj.mem_basicOpen, hpq] at hz
     by_contra hcon

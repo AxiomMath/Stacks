@@ -94,8 +94,8 @@ variable (k' : Type u) [Field k'] [Fintype k'] (B : BigEtaleSite.{u})
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
 
 /-- **`R¹pr₁! ℱ_{ρ₀ mod ℓ} = 0`** on `𝔸² = Spec k'[x][t]`, `ℓ ∤ #k'`, for a continuous
 `ρ₀ : π₁(𝔸², z̄) → GL_r(ℤ_ℓ)` whose rational matrices on the kernel of `pr₁_*` are `N(χ)`, `χ` the
@@ -125,12 +125,12 @@ theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
             (ZMod (ℓ ^ (0 + 1)))).obj (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (0 + 1)))))) := by
   have : NeZero (ℓ ^ (0 + 1)) := ⟨pow_ne_zero _ (Fact.out : ℓ.Prime).ne_zero⟩
   let X := specObject (Polynomial (Polynomial k')) B hS
-  have : IsNoetherian X.1 :=
+  have : IsNoetherian X.obj :=
     inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let G :=
     (lisseEtaleSheaf B X z (ZMod (ℓ ^ (0 + 1)))).obj (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (0 + 1))
   let K :=
-    (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} (ZMod (ℓ ^ (0 + 1))) X.1) 0).obj G
+    (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} (ZMod (ℓ ^ (0 + 1))) X.obj) 0).obj G
   have hK : Nat.card (ZMod (ℓ ^ (0 + 1))) • 𝟙 K = 0 := by
     rw [← CategoryTheory.Functor.map_id, ← Functor.map_nsmul, natCard_nsmul_id_etaleModules,
       Functor.map_zero]
@@ -153,7 +153,7 @@ theorem isZero_homology_one_derivedLowerShriek_lisseEtaleSheaf_laumonFamilyPr₁
     GeometricPoint.ofPoint _ (Classical.arbitrary _)
   obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (x := z) (x' := y'.map u)
   let eB := representationLAdicSheafBasePointIso B X t hρ₀
-  let e₁ := (SmallEtale.sheafEquiv B X.1 X.property
+  let e₁ := (SmallEtale.sheafEquiv B X.obj X.property
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (0 + 1))))).functor.mapIso
     { hom := eB.hom.app 0
       inv := eB.inv.app 0
@@ -213,10 +213,10 @@ restriction of scalars to `ℤ_ℓ`, and on the kernel of `pr₁_*` the rational
 public theorem laumonFamilyFirstProjectionVanishingInput' :
     LaumonFamilyFirstProjectionVanishingInput'.{u} := by
   intro B ℓ _ _ _ _ k' _ _ hℓ hS hL E _ _ _ d b ψ' hψ' n₀ c hh z p₀ m σ₁ hσ₁ jg₁
-  have : IsNoetherian (specObject (Polynomial (Polynomial k')) B hS).1 :=
+  have : IsNoetherian (specObject (Polynomial (Polynomial k')) B hS).obj :=
     inferInstanceAs (IsNoetherian (Spec (.of (Polynomial (Polynomial k')))))
   let X := specObject (Polynomial (Polynomial k')) B hS
-  have := compactSpace_etaleFundamentalGroup X.1 z
+  have := compactSpace_etaleFundamentalGroup X.obj z
   let ρ := restrictScalarsRep b (laumonFamilyRep k' ψ' n₀ c z p₀ σ₁)
   have hρ : Continuous ρ := continuous_restrictScalarsRep_laumonFamilyRep k' b ψ' n₀ c z p₀ σ₁ hσ₁
   let ρ₀ := integralModel ρ hρ
@@ -259,12 +259,12 @@ public theorem laumonFamilyFirstProjectionVanishingInput' :
     (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)) jg₁
     ((lisseEtaleSheaf B X z (ZMod (ℓ ^ (0 + 1)))).obj (levelModule.{u + 1, u + 1} ρ₀ hρ₀ (0 + 1))) 1
   have hres := Functor.map_isZero (etaleModuleRestrictScalars (PadicInt.toZModPow (p := ℓ) (0 + 1))
-    (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).1) hG1
+    (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj) hG1
   let e0 := representationLAdicSheafFlatModelLevelZeroIso B X z ρ₀ hρ₀
   exact (hres.of_iso eC).of_iso ((DerivedCategory.Plus.homologyFunctor _ 1).mapIso
     ((derivedLowerShriek.{u, 0} (B.inclusion.map (laumonFamilyFirstProjection k' B hS hL)) jg₁
       ℤ_[ℓ]).mapIso (((StacksDraft.DerivedSectionsComparison.singlePlusQIso
-        (EtaleModules.{u, 0} ℤ_[ℓ] X.1)).app _) ≪≫
+        (EtaleModules.{u, 0} ℤ_[ℓ] X.obj)).app _) ≪≫
           (DerivedCategory.Plus.singleFunctor _ 0).mapIso e0)))
 
 /-- **(H2) for `ℓ ≠ char k'`** ([Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)): the primed

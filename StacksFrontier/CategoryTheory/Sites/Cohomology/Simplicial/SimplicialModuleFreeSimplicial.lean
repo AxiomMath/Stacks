@@ -78,7 +78,7 @@ instance hasCoproducts_zero_sheafOfModules {E : Type w} [SmallCategory E]
     {L : GrothendieckTopology E} (R : Sheaf L RingCat.{w})
     [HasWeakSheafify L AddCommGrpCat.{w}] [L.WEqualsLocallyBijective AddCommGrpCat.{w}] :
     HasCoproducts.{0} (SheafOfModules.{w} R) :=
-  fun ι => hasColimitsOfShape_discrete_type_sheafOfModules R ι
+  ⟨fun ι => hasColimitsOfShape_discrete_type_sheafOfModules R ι⟩
 
 /-- `(i_m)_!`, the lower-shriek functor of the fibre inclusion on sheaves of modules: the left
 adjoint of evaluation in degree `m`. Its structure map of sheaves of rings is the identity, by

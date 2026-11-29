@@ -244,7 +244,7 @@ public theorem injective_globalSectionsComparison_app_closedFibre_of_henselianPa
     Function.Injective ((globalSectionsSmallEtaleInverseImageComparison.{u, v}
       (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).val.app F) := by
   rw [(globalSectionsSmallEtaleInverseImageComparison.{u, v}
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).2 F
+    (pullback.fst f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).property F
       ((isTerminalSmallEtaleBaseChangeObj _ terminalIsTerminal).from _)]
   exact injective_smallEtaleGlobalSectionsMapAt_closedFibre_of_henselianPair.{u, v} I f hI _ F
 

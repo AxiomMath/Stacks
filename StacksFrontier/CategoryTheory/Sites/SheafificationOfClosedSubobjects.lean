@@ -306,8 +306,8 @@ theorem hasWeakSheafify_of_closedSubobjects [HasClosedSubobjects A] [inst : HasS
     obtain ⟨κ, hκ⟩ := exists_bounded_subsheaf_factorization_of_closedSubobjects (J := J) F
     let ι : Type (max u v w) := Σ S : ModelPresheaf (C := C) (A := A) κ,
       {f : F ⟶ S.toPresheaf // Presheaf.IsSheaf J S.toPresheaf}
-    let B : ι → Sheaf J A := fun i => ⟨i.1.toPresheaf, i.2.2⟩
-    let f₀ : ∀ i, F ⟶ G.obj (B i) := fun i => i.2.1
+    let B : ι → Sheaf J A := fun i => ⟨i.1.toPresheaf, i.2.property⟩
+    let f₀ : ∀ i, F ⟶ G.obj (B i) := fun i => i.2.val
     refine ⟨ι, B, f₀, fun H f => ?_⟩
     obtain ⟨H', m, -, hsize, f', hf'⟩ := hκ H f
     choose mo hmo using fun X : Cᵒᵖ => inst.exists_iso κ (H'.obj.obj X) (hsize X)

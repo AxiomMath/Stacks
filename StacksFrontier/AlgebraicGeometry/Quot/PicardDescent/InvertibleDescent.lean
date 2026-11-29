@@ -55,7 +55,7 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
   refine (isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one F).2 ?_
   refine (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover
       (smallEtaleRingedSite B S hS X.obj X.property) F 1).2
-    ⟨{T : SmallEtale B S hS X.obj // IsAffine (chartScheme T)}, fun T ↦ T.1,
+    ⟨{T : SmallEtale B S hS X.obj // IsAffine (chartScheme T)}, fun T ↦ T.val,
       SmallEtale.coversTop_affineCharts B S hS X.obj, ?_⟩
   rintro ⟨A, hA⟩
   refine isFiniteLocallyFreeOfRank_over_of_isFiniteLocallyFreeOfRank_chartSchemeModule B S hS X
@@ -63,7 +63,7 @@ theorem isInvertibleModule_of_pullback_isFpqcCovering
   have : SheafOfModules.IsQuasicoherent (chartSchemeModule B S hS X F hF A) :=
     isQuasicoherent_chartSchemeModule B S hS X F hF A
   have hMinv : Stacks.SheafOfModules.IsInvertible (chartScheme A).presheaf
-      (chartScheme A).ringCatSheaf.2 (chartSchemeModule B S hS X F hF A) := by
+      (chartScheme A).ringCatSheaf.property (chartSchemeModule B S hS X F hF A) := by
     obtain ⟨E, _, hmem, hfactor⟩ :=
       hf.2 (⟨(SmallEtale.toOver B S hS X.obj).obj A, hA⟩ : BigAffineFppf B S hS) A.obj.hom
     have hmem' : (E.map (BigAffineFppf.toScheme B S hS)).presieve₀ ∈

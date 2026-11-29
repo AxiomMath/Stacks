@@ -118,7 +118,7 @@ public theorem exists_fin_homogeneous_span {A : Type u} [CommRing A] {σ : Type 
     intro p hp
     simp only [hP, Finset.mem_biUnion, Finset.mem_image] at hp
     obtain ⟨x, -, i, -, rfl⟩ := hp
-    exact (DirectSum.decompose 𝒜 x i).2
+    exact (DirectSum.decompose 𝒜 x i).property
   have hspan : Ideal.span (Prod.snd '' (P : Set (ℕ × A))) = J := by
     refine le_antisymm (Ideal.span_le.2 ?_) ?_
     · rintro y ⟨p, hp, rfl⟩
@@ -131,12 +131,12 @@ public theorem exists_fin_homogeneous_span {A : Type u} [CommRing A] {σ : Type 
       refine Submodule.sum_mem _ fun i hi => Ideal.subset_span ⟨(i, _), ?_, rfl⟩
       simp only [Finset.mem_coe, hP, Finset.mem_biUnion]
       exact ⟨x, hx, Finset.mem_image.mpr ⟨i, hi, rfl⟩⟩
-  refine ⟨P.card, fun i => (P.equivFin.symm i).1.2, fun i => (P.equivFin.symm i).1.1,
-    fun i => hmem _ (P.equivFin.symm i).2, ?_⟩
+  refine ⟨P.card, fun i => (P.equivFin.symm i).val.2, fun i => (P.equivFin.symm i).val.1,
+    fun i => hmem _ (P.equivFin.symm i).property, ?_⟩
   rw [← hspan]
   refine congrArg Ideal.span (Set.ext fun y => ⟨?_, ?_⟩)
   · rintro ⟨i, rfl⟩
-    exact ⟨(P.equivFin.symm i).1, (P.equivFin.symm i).2, rfl⟩
+    exact ⟨(P.equivFin.symm i).val, (P.equivFin.symm i).property, rfl⟩
   · rintro ⟨p, hp, rfl⟩
     exact ⟨P.equivFin ⟨p, hp⟩, by simp⟩
 
@@ -187,7 +187,7 @@ public theorem injective_complementSectionsCech (hIf : Ideal.span (Set.range f) 
 public theorem complementSectionsCech_mem_ker (hIf : Ideal.span (Set.range f) = I)
     (s : complementGlobalSections A I (complementTilde A I M)) :
     complementSectionsCech I f hIf s ∈ LinearMap.ker (Cech.cechD f (M : Type _) 1) :=
-  ((kerCechDOneEquivComplementGlobalSections I M f hIf).symm s).2
+  ((kerCechDOneEquivComplementGlobalSections I M f hIf).symm s).property
 
 /-- Every degree-one cocycle is the cochain of a section. -/
 public theorem exists_complementSectionsCech_eq (hIf : Ideal.span (Set.range f) = I)
@@ -291,7 +291,7 @@ public theorem isInternal_complementPiece (hc : ∀ i, f i ∈ 𝒜 (c i)) :
     · refine Subtype.ext (eq_zero_of_sum_mem_complementPiece_eq_zero 𝒜 𝒨 f I hIf hc
         (DFinsupp.support ζ)
         (fun e => ((ζ e : complementGlobalSections A I (complementTilde A I M))))
-        (fun e _ => (ζ e).2) ?_ he)
+        (fun e _ => (ζ e).property) ?_ he)
       rwa [← hval ζ]
     · exact DFinsupp.notMem_support_iff.1 he
   · obtain ⟨t, y, hy, -, hsum⟩ := exists_sum_mem_complementPiece 𝒜 𝒨 f I hIf hc s
@@ -495,7 +495,7 @@ public theorem mem_complementPiece_of_comp_complementRes
         (smul_mem_complementPiece 𝒜 𝒩 f I hIf hc ha hs)
     rw [← map_smul t a s, ← hcomp, ht]
     exact complementRes_mem_complementPiece 𝒜 𝒬 f I hIf hc
-      (hφ _ _ (DirectSum.decompose 𝒩 m ((i : ℤ) + d)).2)
+      (hφ _ _ (DirectSum.decompose 𝒩 m ((i : ℤ) + d)).property)
 
 end Transition
 

@@ -106,8 +106,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.SmallEtale
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)

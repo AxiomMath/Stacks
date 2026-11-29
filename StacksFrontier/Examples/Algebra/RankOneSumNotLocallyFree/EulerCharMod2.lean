@@ -379,7 +379,7 @@ theorem partialSup_pointIdeal_eq_ker (r : ℕ) :
       RingHom.ker (evalAll (Fin r)) := by
   rw [partialSup_pointIdeal r r le_rfl, ker_evalAll]
   refine iSup_congr fun j => ?_
-  rw [iSup_pos j.2, iSup_pos (Set.mem_univ j)]
+  rw [iSup_pos j.isLt, iSup_pos (Set.mem_univ j)]
 
 /-- **The value at the point**: `φ(torus (Fin r) ⧸ (I_0 + ⋯ + I_{r-1})) = 1`, since the quotient
 is `ℚ`. -/

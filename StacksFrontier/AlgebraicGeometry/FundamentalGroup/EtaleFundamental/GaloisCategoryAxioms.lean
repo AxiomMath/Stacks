@@ -226,7 +226,7 @@ private noncomputable def fiberIsoCoyoneda {X : Scheme.{u}} (x : GeometricPoint 
       finiteEtaleOverForgetOver X ⋙ coyoneda.obj (Opposite.op (Over.mk x.hom)) :=
   NatIso.ofComponents (fun Y =>
     (Equiv.ofBijective
-      (fun (p : finiteEtaleFiber x Y) => Over.homMk p.1 p.2)
+      (fun (p : finiteEtaleFiber x Y) => Over.homMk p.val p.property)
       ⟨fun _ _ hp => Subtype.ext (by exact congrArg CommaMorphism.left hp),
         fun f => ⟨⟨f.left, Over.w f⟩, by ext; rfl⟩⟩).toIso) (by
     intro Y Z f
@@ -313,9 +313,9 @@ private def fiberPointHomEquiv {X : Scheme.{u}} (x : GeometricPoint X) (Y : Fini
     finiteEtaleFiber x Y ≃
       (finiteEtalePointId x.residueField ⟶ (finiteEtaleBaseChange x.hom).obj Y) where
   toFun p := MorphismProperty.Over.homMk
-    (pullback.lift p.1 (𝟙 _)
-      (by change p.1 ≫ Y.hom = (𝟙 x.source) ≫ x.hom
-          simpa using p.2))
+    (pullback.lift p.val (𝟙 _)
+      (by change p.val ≫ Y.hom = (𝟙 x.source) ≫ x.hom
+          simpa using p.property))
     (pullback.lift_snd _ _ _)
   invFun f := ⟨f.left ≫ pullback.fst Y.hom x.hom, by
     have hf := MorphismProperty.Over.w f
@@ -347,8 +347,8 @@ private def fiberIsoPointCoyoneda {X : Scheme.{u}} (x : GeometricPoint X) :
     let a := (fiberPointHomEquiv x Y p).left
     let b := ((finiteEtaleBaseChange x.hom).map f).left
     let c := (fiberPointHomEquiv x Z ((finiteEtaleFiberFunctor x).map f p)).left
-    have ha₁ : a ≫ pullback.fst Y.hom x.hom = p.1 := by
-      change pullback.lift _ _ _ ≫ pullback.fst Y.hom x.hom = p.1
+    have ha₁ : a ≫ pullback.fst Y.hom x.hom = p.val := by
+      change pullback.lift _ _ _ ≫ pullback.fst Y.hom x.hom = p.val
       exact pullback.lift_fst _ _ _
     have ha₂ : a ≫ pullback.snd Y.hom x.hom = 𝟙 x.source :=
       MorphismProperty.Over.w (fiberPointHomEquiv x Y p)
@@ -358,7 +358,7 @@ private def fiberIsoPointCoyoneda {X : Scheme.{u}} (x : GeometricPoint X) :
     have hb₂ : b ≫ pullback.snd Z.hom x.hom = pullback.snd Y.hom x.hom := by
       change pullback.lift _ _ _ ≫ pullback.snd Z.hom x.hom = _
       exact pullback.lift_snd _ _ _
-    have hc₁ : c ≫ pullback.fst Z.hom x.hom = p.1 ≫ f.left := by
+    have hc₁ : c ≫ pullback.fst Z.hom x.hom = p.val ≫ f.left := by
       change pullback.lift _ _ _ ≫ pullback.fst Z.hom x.hom = _
       exact pullback.lift_fst _ _ _
     have hc₂ : c ≫ pullback.snd Z.hom x.hom = 𝟙 x.source :=

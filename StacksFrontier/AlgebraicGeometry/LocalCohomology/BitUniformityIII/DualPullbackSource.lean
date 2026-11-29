@@ -399,7 +399,7 @@ theorem cokernel_map_pullbackModuleDualMap_eq_zero {M : ModuleCat.{u} R} (e : M 
     cokernel.map (pullbackModuleDualMap f M) (pullbackModuleDualMap f M)
         ((ringedSitePullback f).map ((specTilde R).map ((moduleDual R).map e.op)))
         (dualModuleSheafMap X ((ringedSitePullback f).map ((specTilde R).map e)))
-        (pullbackModuleDualMap_naturality f e).symm = 0 := by
+        (pullbackModuleDualMap_naturality f e) = 0 := by
   rw [← cancel_epi (cokernel.π (pullbackModuleDualMap f M)), cokernel.π_desc, comp_zero]
   exact pullbackModuleDualMap_comp_cokernel_π_eq_zero f e he
 
@@ -449,7 +449,7 @@ theorem kernel_map_congr {C : Type*} [Category C] [HasZeroMorphisms C] [HasKerne
 /-- `cokernel.map` depends only on its two maps, not on the proof of commutation. -/
 theorem cokernel_map_congr {C : Type*} [Category C] [HasZeroMorphisms C] [HasCokernels C]
     {X₁ X₂ Y₁ Y₂ : C} (u : X₁ ⟶ Y₁) (v : X₂ ⟶ Y₂) {p p' : X₁ ⟶ X₂} {q q' : Y₁ ⟶ Y₂}
-    (hp : p = p') (hq : q = q') (w : u ≫ q = p ≫ v) (w' : u ≫ q' = p' ≫ v) :
+    (hp : p = p') (hq : q = q') (w : p ≫ v = u ≫ q) (w' : p' ≫ v = u ≫ q') :
     cokernel.map u v p q w = cokernel.map u v p' q' w' := by
   subst hp hq
   rfl
@@ -506,10 +506,10 @@ theorem cokernel_map_pullbackModuleDualMap_smul_eq_zero (M : ModuleCat.{u} R) (a
     cokernel.map (pullbackModuleDualMap f M) (pullbackModuleDualMap f M)
         ((ringedSitePullback f).map (a • 𝟙 ((specTilde R).obj ((moduleDual R).obj (op M)))))
         (dualModuleSheafMap X ((ringedSitePullback f).map (a • 𝟙 ((specTilde R).obj M))))
-        (pullbackModuleDualMap_smul_naturality f M a) = 0 := by
+        (pullbackModuleDualMap_smul_naturality f M a).symm = 0 := by
   rw [cokernel_map_congr _ _ (pullbackModuleDualMap_map_smul_source f M a)
     (pullbackModuleDualMap_map_smul_target f M a) _
-    (pullbackModuleDualMap_naturality f (a • 𝟙 M)).symm]
+    (pullbackModuleDualMap_naturality f (a • 𝟙 M))]
   exact cokernel_map_pullbackModuleDualMap_eq_zero f _ he
 
 end Stacks.LocalCohomology.UniformityIII
@@ -552,7 +552,7 @@ theorem IsANCModule.cokernel_map_pullbackModuleDualMap_eq_zero {X : RingedSite.{
           ((moduleDual (CommRingCat.of (A ⧸ I ^ n))).obj (op M)))))
         (dualModuleSheafMap X ((ringedSitePullback f).map
           (a • 𝟙 ((specTilde (CommRingCat.of (A ⧸ I ^ n))).obj M))))
-        (pullbackModuleDualMap_smul_naturality f M a) = 0 :=
+        (pullbackModuleDualMap_smul_naturality f M a).symm = 0 :=
   cokernel_map_pullbackModuleDualMap_smul_eq_zero f M a (hM.exists_finFree_factorization ha)
 
 end Stacks.LocalCohomology.UniformityIII

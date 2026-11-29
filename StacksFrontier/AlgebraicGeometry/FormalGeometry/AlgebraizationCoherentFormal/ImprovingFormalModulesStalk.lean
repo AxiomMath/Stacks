@@ -297,7 +297,7 @@ theorem mem_germSpan_iff (n : ℕ) (W : Submodule Γ(X, U) ((sectionsTower F U).
       have := hU.isLocalization_stalk ⟨y, hy⟩
       obtain ⟨⟨r, s⟩, hrs⟩ := IsLocalization.surj (hU.primeIdealOf ⟨y, hy⟩).asIdeal.primeCompl b
       refine ⟨r • w, W.smul_mem _ hw, s * c,
-        (hU.primeIdealOf ⟨y, hy⟩).isPrime.mul_notMem s.2 hc, ?_⟩
+        (hU.primeIdealOf ⟨y, hy⟩).isPrime.mul_notMem s.property hc, ?_⟩
       rw [sectionGerm_smul, ← hcw, smul_smul, smul_smul]
       congr 1
       change algebraMap _ _ ((s : Γ(X, U)) * c) * b = algebraMap _ _ r * algebraMap _ _ c

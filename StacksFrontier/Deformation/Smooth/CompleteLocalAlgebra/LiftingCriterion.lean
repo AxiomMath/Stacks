@@ -441,8 +441,8 @@ private theorem formallySmooth_flat_specialFibre_tfae
     formallySmoothNAdic_iff_localizationBase
       (M := p.primeCompl) (T := T) (algebraMap Λ R) (maximalIdeal R)
       (localizedStructureMap R rfl) (localizedStructureMap_comp R rfl) fun s =>
-        structureMap_isUnit_of_not_mem_residueKernel R.residueEquiv s.1
-          (fun hz => s.2 (RingHom.mem_ker.mpr hz))
+        structureMap_isUnit_of_not_mem_residueKernel R.residueEquiv s.val
+          (fun hz => s.property (RingHom.mem_ker.mpr hz))
   let : IsLocalHom (localizedStructureMap R rfl) :=
     localizedStructureMap_isLocalHom R rfl
   have h07 := flat_geometricallyRegular_specialFiber_formallySmooth_tfae
@@ -686,7 +686,7 @@ public theorem smooth_formallySmooth_flat_specialFibre_tfae
       exact (formallySmoothNAdic_iff_localizationBase p.primeCompl
         (algebraMap Λ R) (maximalIdeal R) (localizedStructureMap R rfl)
         (localizedStructureMap_comp R rfl) fun s =>
-          structureMap_isUnit_of_not_mem_residueKernel R.residueEquiv s s.2).mpr hlocal
+          structureMap_isUnit_of_not_mem_residueKernel R.residueEquiv s s.property).mpr hlocal
     · intro hf
       exact (restrictedCoyonedaProjection_smallLifts R).mpr
         (formallySmoothNAdic_smallLifts R hf)

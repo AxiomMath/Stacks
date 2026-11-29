@@ -5,6 +5,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoproductPullback
 public import StacksFrontier.AlgebraicGeometry.Spaces.Descent.SpacesOverSpaces.CoproductAlgebraicityFull
 public import StacksFrontier.AlgebraicGeometry.Spaces.Descent.SpacesOverSpaces.FamilyPullbackFunctor
 public import StacksFrontier.AlgebraicGeometry.Spaces.Descent.SpacesOverSpaces.HomDescent
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The pullback functor for a morphism of families is the pullback functor for the coproducts

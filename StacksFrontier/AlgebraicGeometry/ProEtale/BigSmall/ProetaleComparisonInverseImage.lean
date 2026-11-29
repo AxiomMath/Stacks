@@ -2,6 +2,8 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
+public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
+public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 public import Mathlib.CategoryTheory.Limits.Elements
 public import Mathlib.CategoryTheory.Limits.Sifted
 public import Mathlib.CategoryTheory.Limits.Yoneda
@@ -15,6 +17,7 @@ public import StacksFrontier.AlgebraicGeometry.ProEtale.SiteFunctoriality.SmallT
 public import StacksFrontier.AlgebraicGeometry.ProEtale.WeaklyContractible.ClopenRefinement
 public import StacksFrontier.CategoryTheory.Sites.WeaklyContractible
 public import StacksCore.Tactic.StacksAttribute
+public import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.ExactColimits
 
 /-!
 # Sections of a small pro-étale inverse image at a weakly contractible object
@@ -68,17 +71,17 @@ private lemma lan_preservesFiniteProducts
   have : P.IsClosedUnderColimitsOfShape F.Elementsᵒᵖ :=
     ObjectProperty.IsClosedUnderColimitsOfShape.of_equivalence e
   apply P.prop_of_isColimit
-    (isColimitOfPreserves G.op.lan (Presheaf.colimitOfRepresentable.{max u v} F))
+    (isColimitOfPreserves G.op.lan (Functor.Elements.isColimitUliftYonedaCocone.{max u v} F))
   intro j
   change PreservesLimitsOfShape (Discrete (Fin n))
-    (G.op.lan.obj (uliftYoneda.{max u v}.obj j.unop.1.unop))
+    (G.op.lan.obj (uliftYoneda.{max u v}.obj j.unop.obj.unop))
   have : PreservesLimitsOfShape (Discrete (Fin n))
-      (uliftYoneda.{max u v}.obj (G.obj j.unop.1.unop)) := by
+      (uliftYoneda.{max u v}.obj (G.obj j.unop.obj.unop)) := by
     dsimp [uliftYoneda]
     infer_instance
-  let e : uliftYoneda.{max u v}.obj (G.obj j.unop.1.unop) ≅
-      G.op.lan.obj (uliftYoneda.{max u v}.obj j.unop.1.unop) :=
-    (Presheaf.compULiftYonedaIsoULiftYonedaCompLan.{max u v} G).app j.unop.1.unop
+  let e : uliftYoneda.{max u v}.obj (G.obj j.unop.obj.unop) ≅
+      G.op.lan.obj (uliftYoneda.{max u v}.obj j.unop.obj.unop) :=
+    (Presheaf.compULiftYonedaIsoULiftYonedaCompLan.{max u v} G).app j.unop.obj.unop
   exact preservesLimitsOfShape_of_natIso e
 
 private lemma finite_coproduct_size (B : BigProetaleSite.{u})

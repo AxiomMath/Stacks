@@ -263,8 +263,9 @@ theorem stalkIdeal_le_comap_maximalIdeal {X : Scheme.{u}} (I : X.IdealSheafData)
   obtain ⟨z, rfl⟩ := (I.range_subschemeι ▸ hy : y ∈ Set.range I.subschemeι)
   refine iSup_le fun U ↦ Ideal.map_le_iff_le_comap.2 fun a ha ↦ ?_
   rw [Ideal.mem_comap, Ideal.mem_comap,
-    Stacks.ModuleStalkSpecialization.ringGerm_stalkSpecializes_apply U.2 h a]
-  exact stalkIdeal_le_maximalIdeal I z (I.germ_mem_stalkIdeal U.1 (h.mem_open U.1.1.2 U.2) ha)
+    Stacks.ModuleStalkSpecialization.ringGerm_stalkSpecializes_apply U.property h a]
+  exact stalkIdeal_le_maximalIdeal I z (I.germ_mem_stalkIdeal U.val
+      (h.mem_open U.val.val.is_open' U.property) ha)
 
 /-- **The radical hypothesis at the canonical prime of a generic point of `V(I)`.** For `y` in the
 support of `I` generalizing the image `x` of `z`, the prime of `𝒪_{X,x}` obtained by contracting

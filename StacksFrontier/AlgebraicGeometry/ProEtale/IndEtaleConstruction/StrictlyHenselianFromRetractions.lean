@@ -91,7 +91,7 @@ private theorem isolate_prime_in_quasiFinite_fiber {R S : Type*}
       ∃ x : S, x ∈ (t : Ideal S) ∧ x ∉ q := by
     have hnot : ¬(t : Ideal S) ≤ q := fun hle ↦
       ht (Subtype.ext (Algebra.QuasiFiniteAt.eq_of_le_of_under_eq (R := R) hle
-        ((t.1.over_def p).symm.trans (q.over_def p))))
+        ((t.val.over_def p).symm.trans (q.over_def p))))
     exact IsConcreteLE.not_le_iff_exists.mp hnot
   let f (t : p.primesOver S) : S :=
     if ht : t = q₀ then 1 else Classical.choose (hsel t ht)
@@ -351,8 +351,8 @@ private theorem localAlgHom_of_isolated_prime {A B : Type*}
     intro hmem
     exact (mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal _).mp hmem)) hu
   have hQ : Q = q := by_contra fun hne ↦ hgQ (hgone Q hne)
-  have hunits : ∀ s : q.primeCompl, IsUnit (θ s.1) := fun s ↦ by_contra fun hnu ↦
-    (show s.1 ∉ Q from hQ.symm ▸ s.2)
+  have hunits : ∀ s : q.primeCompl, IsUnit (θ s.val) := fun s ↦ by_contra fun hnu ↦
+    (show s.val ∉ Q from hQ.symm ▸ s.property)
       ((IsLocalRing.mem_maximalIdeal _).mpr (mem_nonunits_iff.mpr hnu))
   let φ : Bq →ₐ[A] R := IsLocalization.liftAlgHom (M := q.primeCompl) (f := θ) hunits
   let : Algebra B R := θ.toRingHom.toAlgebra

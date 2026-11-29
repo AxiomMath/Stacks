@@ -145,7 +145,7 @@ public theorem geometricGenus_eq_geometricGenus_pullback_snd (k : Type u) [Field
   refine Finset.sum_congr rfl fun Z _ => ?_
   have hirr : IrreducibleSpace (irreducibleComponentIdeal Z).subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme _ _
-      ((Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _).symm ▸ Z.2.1)
+      ((Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _).symm ▸ Z.property.1)
   have hdimZ : topologicalKrullDim ((irreducibleComponentIdeal Z).subscheme : Type u) ≤ 1 :=
     le_trans (irreducibleComponentIdeal
       Z).subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le hdimY

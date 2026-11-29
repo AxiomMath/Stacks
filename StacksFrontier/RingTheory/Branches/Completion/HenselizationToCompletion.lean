@@ -245,7 +245,7 @@ private theorem formallyEtale_of_ind_etale (R : Type u) (S : Type (max u v))
     intro B _ _ I hI g
     have hnil : IsNilpotent I := ⟨2, by rw [hI]; rfl⟩
     have hfe (i : J) : Algebra.FormallyEtale R (pres.diag.obj i) :=
-      (Algebra.formallyEtale_iff_etale R _ (het i).2).2 (het i)
+      (Algebra.formallyEtale_iff_etale R _ (het i).finitePresentation).2 (het i)
     have hfs (i : J) : Algebra.FormallySmooth R (pres.diag.obj i) :=
       let _ := hfe i
       inferInstance
@@ -340,7 +340,7 @@ public theorem isLocalHom_of_isHenselization_algHom
     exact congrArg (fun g : A →+* B => (maximalIdeal A).map g) f.comp_algebraMap
   have hle : (maximalIdeal Ah).map f.toRingHom ≤ maximalIdeal B := by
     rw [hm, Ideal.map_le_iff_le_comap, maximalIdeal_comap]
-  exact ((local_hom_TFAE f.toRingHom).out 4 1).mp
+  exact ((local_hom_tfae f.toRingHom).out 4 1).mp
     (fun x hx => hle (Ideal.mem_map_of_mem _ hx))
 
 private theorem map_algebraMap_quotient_map_eq_bot {A D : Type*} [CommRing A] [CommRing D]
@@ -486,7 +486,7 @@ private theorem isUnramifiedAt_of_surjective_quotient
     rw [IsScalarTower.algebraMap_eq A D L, ← Ideal.map_map, ← hm]
     exact IsLocalization.AtPrime.map_eq_maximalIdeal (Rₚ := L) m
   have : IsLocalHom (algebraMap A L) :=
-    ((local_hom_TFAE (algebraMap A L)).out 4 1).mp fun x hx =>
+    ((local_hom_tfae (algebraMap A L)).out 4 1).mp fun x hx =>
       hmL ▸ Ideal.mem_map_of_mem _ hx
   have hres : Function.Surjective (algebraMap A (ResidueField L)) := by
     intro x
@@ -578,7 +578,8 @@ private theorem isAdicComplete_quotient
     {R : Type*} [CommRing R] [IsNoetherianRing R] (I J : Ideal R)
     [IsAdicComplete I R] (hI : I ≤ (⊥ : Ideal R).jacobson) :
     IsAdicComplete I (R ⧸ J) := by
-  have : IsHausdorff I (R ⧸ J) := IsHausdorff.of_le_jacobson I (R ⧸ J) hI
+  have : IsHausdorff I (R ⧸ J) :=
+    IsHausdorff.of_le_jacobson I (R ⧸ J) (hI.trans_eq Ideal.jacobson_bot)
   have : IsPrecomplete I (R ⧸ J) := AdicCompletion.of_surjective_iff.mp (by
     intro z
     obtain ⟨x, hx⟩ := AdicCompletion.map_surjective (I := I)
@@ -587,7 +588,6 @@ private theorem isAdicComplete_quotient
     exact ⟨Ideal.Quotient.mk J r, (AdicCompletion.map_of I _ r).symm.trans hx⟩)
   exact {}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An ideal of the completion whose quotient is algebraizable is extended from the
 henselization. -/
 theorem exists_ideal_map_eq_of_algebraization

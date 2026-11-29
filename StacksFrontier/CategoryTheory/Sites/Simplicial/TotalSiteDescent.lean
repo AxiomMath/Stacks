@@ -1009,9 +1009,9 @@ at the vertex arrow of the identity. -/
 theorem isDescent_sections_totalSiteDescent (s : (arrowDiagramTotalSiteDescent G x).sections)
     (A : StructuredArrow (op ((totalForget K).obj x)) (totalForget K).op) :
     IsSectionDescent G (vertexChartTotalSiteDescent x)
-      (s.1 (vertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x)))
+      (s.val (vertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x)))
       (vertexChartTotalSiteDescent A.right.unop)
-      A.hom.unop (s.1 (vertexArrowTotalSiteDescent x A)) := by
+      A.hom.unop (s.val (vertexArrowTotalSiteDescent x A)) := by
   intro N W c t t' h
   let B : StructuredArrow (op ((totalForget K).obj x)) (totalForget K).op :=
     StructuredArrow.mk (Y := op (chartObjTotalSiteCharts K (op ⦋N⦌) c)) ((totalForget K).map t').op
@@ -1022,7 +1022,7 @@ theorem isDescent_sections_totalSiteDescent (s : (arrowDiagramTotalSiteDescent G
     StructuredArrow.homMk t'.op (by
     change 𝟙 _ ≫ ((totalForget K).map t').op = ((totalForget K).map t').op
     exact Category.id_comp _)
-  exact (s.2 g).trans (s.2 g').symm
+  exact (s.property g).trans (s.property g').symm
 
 variable {G}
 
@@ -1030,24 +1030,24 @@ variable {G}
 theorem sections_ext_totalSiteDescent (hG : (situation J K).IsCartesianSheaf G)
     (hE : HasLocalEdgesTotalSiteDescent J K)
     {s s' : (arrowDiagramTotalSiteDescent G x).sections}
-    (h : s.1 (idArrowTotalSiteDescent x) = s'.1 (idArrowTotalSiteDescent x)) : s = s' := by
-  have h₀ : s.1 (vertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x)) =
-      s'.1 (vertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x)) :=
+    (h : s.val (idArrowTotalSiteDescent x) = s'.val (idArrowTotalSiteDescent x)) : s = s' := by
+  have h₀ : s.val (vertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x)) =
+      s'.val (vertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x)) :=
     (bijective_map_vertexHom_totalSiteDescent G hG x).1
-      ((s.2 (toVertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x))).trans
-      (h.trans (s'.2 (toVertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x))).symm))
+      ((s.property (toVertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x))).trans
+      (h.trans (s'.property (toVertexArrowTotalSiteDescent x (idArrowTotalSiteDescent x))).symm))
   refine Subtype.ext (funext fun A => ?_)
   have hs' := isDescent_sections_totalSiteDescent G x s' A
   rw [← h₀] at hs'
   have hA := IsSectionDescent.unique hG hE (isDescent_sections_totalSiteDescent G x s A) hs'
-  exact (s.2 (toVertexArrowTotalSiteDescent x A)).symm.trans
-    ((congrArg _ hA).trans (s'.2 (toVertexArrowTotalSiteDescent x A)))
+  exact (s.property (toVertexArrowTotalSiteDescent x A)).symm.trans
+    ((congrArg _ hA).trans (s'.property (toVertexArrowTotalSiteDescent x A)))
 
 /-- **Every section over `x` extends to a section of the comma diagram.** -/
 theorem exists_sections_totalSiteDescent (hG : (situation J K).IsCartesianSheaf G)
     (hE : HasLocalEdgesTotalSiteDescent J K)
     (hT : HasLocalTrianglesTotalSiteDescent J K) (z : G.obj.obj (op x)) :
-    ∃ s : (arrowDiagramTotalSiteDescent G x).sections, s.1 (idArrowTotalSiteDescent x) = z := by
+    ∃ s : (arrowDiagramTotalSiteDescent G x).sections, s.val (idArrowTotalSiteDescent x) = z := by
   obtain ⟨z₀, hz₀⟩ := (bijective_map_vertexHom_totalSiteDescent G hG x).2 z
   have hd := fun A : StructuredArrow (op ((totalForget K).obj x)) (totalForget K).op =>
     exists_isDescent_totalSiteDescent (a := vertexChartTotalSiteDescent x) (z := z₀) hG hE hT

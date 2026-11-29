@@ -192,17 +192,17 @@ theorem isInternal_symmetricPowerInt :
     DirectSum.Decomposition.isInternal _
   refine DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top ?_ ?_
   · rw [← iSupIndep_ne_bot]
-    let g : {i : ℤ // symmetricPowerInt i R M ≠ ⊥} → ℕ := fun i => i.1.toNat
-    have hnn : ∀ i : {i : ℤ // symmetricPowerInt i R M ≠ ⊥}, 0 ≤ i.1 := fun i =>
-      not_lt.1 fun h => i.2 (symmetricPowerInt_eq_bot_of_neg R M h)
+    let g : {i : ℤ // symmetricPowerInt i R M ≠ ⊥} → ℕ := fun i => i.val.toNat
+    have hnn : ∀ i : {i : ℤ // symmetricPowerInt i R M ≠ ⊥}, 0 ≤ i.val := fun i =>
+      not_lt.1 fun h => i.property (symmetricPowerInt_eq_bot_of_neg R M h)
     have hg : Function.Injective g := fun i j hij => by
       refine Subtype.ext ?_
       rw [← Int.toNat_of_nonneg (hnn i), ← Int.toNat_of_nonneg (hnn j)]
       exact congrArg _ hij
-    have hfun : (fun i : {i : ℤ // symmetricPowerInt i R M ≠ ⊥} => symmetricPowerInt i.1 R M) =
+    have hfun : (fun i : {i : ℤ // symmetricPowerInt i R M ≠ ⊥} => symmetricPowerInt i.val R M) =
         (fun n : ℕ => symmetricPower n R M) ∘ g := by
       funext i
-      change symmetricPowerInt i.1 R M = symmetricPowerInt (i.1.toNat : ℤ) R M
+      change symmetricPowerInt i.val R M = symmetricPowerInt (i.val.toNat : ℤ) R M
       rw [Int.toNat_of_nonneg (hnn i)]
     rw [hfun]
     exact hN.submodule_iSupIndep.comp hg
@@ -313,14 +313,15 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- `F` read as a presheaf of modules over the structure presheaf of commutative rings, the form
 in which the sectionwise symmetric powers take it. -/
 abbrev Fv :
-    PresheafOfModules.{u} ((structureSheaf B S hS W.1 W.2).obj ⋙ forget₂ CommRingCat RingCat) :=
+    PresheafOfModules.{u} ((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ CommRingCat
+        RingCat) :=
   F.val
 
 /-- The sectionwise symmetric algebra `U ↦ Sym_{𝒪(U)}(F(U))`, as a graded algebra of presheaves
 of modules; `Sym(F)` is its degreewise sheafification. -/
 abbrev sectionwiseGraded :=
   PresheafOfModules.symPowIntGradedAlgebra.{u, u + 1, u, u}
-    (O := (structureSheaf B S hS W.1 W.2).obj) (Fv B S hS W F)
+    (O := (structureSheaf B S hS W.obj W.property).obj) (Fv B S hS W F)
 
 /-- The sheafification units of the homogeneous pieces, as a unital homomorphism from the
 sectionwise symmetric algebra to the graded algebra of presheaves underlying `Sym(F)`. -/
@@ -328,14 +329,14 @@ def sheafifyUnitHom :
     Stacks.GradedAlgebra.UnitalHom (sectionwiseGraded B S hS W F)
       (symmetricAlgebra B S hS W F).toPresheafGradedAlgebra where
   app n := @PresheafOfModules.sheafifyUnit.{u, u + 1, u, u} _ _
-    (SmallEtale.topology B S hS W.1) _ (structureRingSheaf B S hS W)
+    (SmallEtale.topology B S hS W.obj) _ (structureRingSheaf B S hS W)
     (𝟙 (structureRingSheaf B S hS W).obj) (isLocallyInjective_id_structureRingSheaf B S hS W)
     (isLocallySurjective_id_structureRingSheaf B S hS W)
     (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W)
     (PresheafOfModules.symPowInt n (Fv B S hS W F))
   map_mul i j X x y :=
     (@Stacks.GradedAlgebra.sheafify_mul_unit.{u, u + 1, u, u} _ _
-      (SmallEtale.topology B S hS W.1) _ (structureRingSheaf B S hS W)
+      (SmallEtale.topology B S hS W.obj) _ (structureRingSheaf B S hS W)
       (𝟙 (structureRingSheaf B S hS W).obj) (isLocallyInjective_id_structureRingSheaf B S hS W)
       (isLocallySurjective_id_structureRingSheaf B S hS W)
       (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W) _
@@ -343,22 +344,23 @@ def sheafifyUnitHom :
   map_one _ := rfl
 
 /-- The ring of sections of the structure sheaf over a chart. -/
-abbrev chartO (X : (SmallEtale B S hS W.1)ᵒᵖ) : RingCat.{u} :=
-  ((structureSheaf B S hS W.1 W.2).obj ⋙ forget₂ CommRingCat RingCat).obj X
+abbrev chartO (X : (SmallEtale B S hS W.obj)ᵒᵖ) : RingCat.{u} :=
+  ((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ CommRingCat RingCat).obj X
 
 /-- **The presheaf of sectionwise symmetric algebras** `U ↦ Sym_{𝒪(U)}(F(U))`, as a presheaf of
 commutative rings, with the symmetric algebras of the restriction maps of `F`. -/
-def sectionwiseSym : (SmallEtale B S hS W.1)ᵒᵖ ⥤ CommRingCat.{u} where
+def sectionwiseSym : (SmallEtale B S hS W.obj)ᵒᵖ ⥤ CommRingCat.{u} where
   obj X := CommRingCat.of (SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X))
   map {X Y} f := CommRingCat.ofHom
-    (SymmetricAlgebra.mapₛₗ (((structureSheaf B S hS W.1 W.2).obj ⋙ forget₂ _ RingCat).map f).hom
+    (SymmetricAlgebra.mapₛₗ
+        (((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ _ RingCat).map f).hom
       ((Fv B S hS W F).restrictₛₗ f))
   map_id X := by
     ext x
     exact SymmetricAlgebra.mapₛₗ_eq_self ((Fv B S hS W F).restrictₛₗ (𝟙 X))
       (fun r => congrArg (fun φ : chartO B S hS W X ⟶ chartO B S hS W X =>
         (ConcreteCategory.hom φ) r)
-        (((structureSheaf B S hS W.1 W.2).obj ⋙ forget₂ _ RingCat).map_id X))
+        (((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ _ RingCat).map_id X))
       (fun m => (Fv B S hS W F).map_id_apply_ungraded X m) x
   map_comp {X _ Z} f g := by
     ext x
@@ -367,19 +369,19 @@ def sectionwiseSym : (SmallEtale B S hS W.1)ᵒᵖ ⥤ CommRingCat.{u} where
       ((Fv B S hS W F).restrictₛₗ (f ≫ g))
       (fun r => congrArg (fun φ : chartO B S hS W X ⟶ chartO B S hS W Z =>
         (ConcreteCategory.hom φ) r)
-        (((structureSheaf B S hS W.1 W.2).obj ⋙ forget₂ _ RingCat).map_comp f g))
+        (((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ _ RingCat).map_comp f g))
       (fun m => (Fv B S hS W F).map_comp_apply f g m) x
 
 /-- The sum of the homogeneous components: the sections of the ungraded realization of the
 sectionwise symmetric algebra, read in the symmetric algebra of the sections. -/
-def sigmaAdd (X : (SmallEtale B S hS W.1)ᵒᵖ) :
+def sigmaAdd (X : (SmallEtale B S hS W.obj)ᵒᵖ) :
     (sectionwiseGraded B S hS W F).Total X →+
       SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X) :=
   DirectSum.coeAddMonoidHom fun n : ℤ => SymPow.symmetricPowerInt n (chartO B S hS W X)
     ((Fv B S hS W F).obj X)
 
 /-- The sum of the homogeneous components of a homogeneous section is that section. -/
-theorem sigmaAdd_incl (X : (SmallEtale B S hS W.1)ᵒᵖ) (n : ℤ)
+theorem sigmaAdd_incl (X : (SmallEtale B S hS W.obj)ᵒᵖ) (n : ℤ)
     (y : (PresheafOfModules.symPowInt n (Fv B S hS W F)).obj X) :
     sigmaAdd B S hS W F X ((sectionwiseGraded B S hS W F).incl n y) =
       PresheafOfModules.symPowIntVal y :=
@@ -387,13 +389,13 @@ theorem sigmaAdd_incl (X : (SmallEtale B S hS W.1)ᵒᵖ) (n : ℤ)
 
 /-- The sum of the homogeneous components is bijective: the symmetric algebra is the direct sum of
 its symmetric powers. -/
-theorem sigmaAdd_bijective (X : (SmallEtale B S hS W.1)ᵒᵖ) :
+theorem sigmaAdd_bijective (X : (SmallEtale B S hS W.obj)ᵒᵖ) :
     Function.Bijective (sigmaAdd B S hS W F X) :=
   SymPow.isInternal_symmetricPowerInt _ _
 
 /-- Additive maps out of the sections of the ungraded realization agree when they agree on
 homogeneous sections. -/
-private theorem total_addHom_ext {X : (SmallEtale B S hS W.1)ᵒᵖ} {N : Type*} [AddCommMonoid N]
+private theorem total_addHom_ext {X : (SmallEtale B S hS W.obj)ᵒᵖ} {N : Type*} [AddCommMonoid N]
     (f g : (sectionwiseGraded B S hS W F).Total X →+ N)
     (h : ∀ (i : ℤ) (x : (PresheafOfModules.symPowInt i (Fv B S hS W F)).obj X),
       f ((sectionwiseGraded B S hS W F).incl i x) = g ((sectionwiseGraded B S hS W F).incl i x)) :
@@ -401,7 +403,7 @@ private theorem total_addHom_ext {X : (SmallEtale B S hS W.1)ᵒᵖ} {N : Type*}
   DirectSum.addHom_ext h
 
 /-- The sum of the homogeneous components is multiplicative. -/
-theorem sigmaAdd_mul (X : (SmallEtale B S hS W.1)ᵒᵖ)
+theorem sigmaAdd_mul (X : (SmallEtale B S hS W.obj)ᵒᵖ)
     (a b : (sectionwiseGraded B S hS W F).Total X) :
     sigmaAdd B S hS W F X (a * b) = sigmaAdd B S hS W F X a * sigmaAdd B S hS W F X b := by
   let M₁ : (sectionwiseGraded B S hS W F).Total X →+ (sectionwiseGraded B S hS W F).Total X →+
@@ -421,14 +423,14 @@ theorem sigmaAdd_mul (X : (SmallEtale B S hS W.1)ᵒᵖ)
   exact DFunLike.congr_fun (DFunLike.congr_fun hM a) b
 
 /-- The sum of the homogeneous components sends one to one. -/
-theorem sigmaAdd_one (X : (SmallEtale B S hS W.1)ᵒᵖ) :
+theorem sigmaAdd_one (X : (SmallEtale B S hS W.obj)ᵒᵖ) :
     sigmaAdd B S hS W F X 1 = 1 := by
   rw [Stacks.GradedAlgebra.one_eq_incl, sigmaAdd_incl]
   rfl
 
 /-- **The sections of the ungraded realization of the sectionwise symmetric algebra are the
 symmetric algebra of the sections**, as rings. -/
-def sigma (X : (SmallEtale B S hS W.1)ᵒᵖ) :
+def sigma (X : (SmallEtale B S hS W.obj)ᵒᵖ) :
     (sectionwiseGraded B S hS W F).Total X ≃+*
       SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X) :=
   RingEquiv.ofBijective
@@ -442,19 +444,19 @@ def sigma (X : (SmallEtale B S hS W.1)ᵒᵖ) :
     (sigmaAdd_bijective B S hS W F X)
 
 /-- The ring isomorphism `sigma` is the sum of the homogeneous components. -/
-theorem sigma_apply (X : (SmallEtale B S hS W.1)ᵒᵖ) (a : (sectionwiseGraded B S hS W F).Total X) :
+theorem sigma_apply (X : (SmallEtale B S hS W.obj)ᵒᵖ) (a : (sectionwiseGraded B S hS W F).Total X) :
     sigma B S hS W F X a = sigmaAdd B S hS W F X a :=
   rfl
 
 /-- `sigma` sends a homogeneous section to itself in the symmetric algebra of the sections. -/
-theorem sigma_incl (X : (SmallEtale B S hS W.1)ᵒᵖ) (n : ℤ)
+theorem sigma_incl (X : (SmallEtale B S hS W.obj)ᵒᵖ) (n : ℤ)
     (y : (PresheafOfModules.symPowInt n (Fv B S hS W F)).obj X) :
     sigma B S hS W F X ((sectionwiseGraded B S hS W F).incl n y) =
       PresheafOfModules.symPowIntVal y :=
   sigmaAdd_incl B S hS W F X n y
 
 /-- `sigma` commutes with restriction along a morphism of charts. -/
-theorem sigma_naturality {X Y : (SmallEtale B S hS W.1)ᵒᵖ} (f : X ⟶ Y)
+theorem sigma_naturality {X Y : (SmallEtale B S hS W.obj)ᵒᵖ} (f : X ⟶ Y)
     (a : (sectionwiseGraded B S hS W F).Total X) :
     sigma B S hS W F Y ((sectionwiseGraded B S hS W F).totalRestrict f a) =
       ((sectionwiseSym B S hS W F).map f).hom (sigma B S hS W F X a) := by
@@ -470,7 +472,7 @@ theorem sigma_naturality {X Y : (SmallEtale B S hS W.1)ᵒᵖ} (f : X ⟶ Y)
   rfl
 
 /-- `sigma` is linear over the ring of sections of the structure sheaf. -/
-theorem sigma_smul (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S hS W X)
+theorem sigma_smul (X : (SmallEtale B S hS W.obj)ᵒᵖ) (r : chartO B S hS W X)
     (a : (sectionwiseGraded B S hS W F).Total X) :
     sigma B S hS W F X (r • a) = r • sigma B S hS W F X a := by
   refine DFunLike.congr_fun (total_addHom_ext B S hS W F
@@ -484,7 +486,8 @@ theorem sigma_smul (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S hS W X)
 /-! ### The sectionwise symmetric algebra is a sheaf on the affine charts -/
 
 /-- The structure map of the sectionwise symmetric algebra. -/
-def toSectionwiseSym : (structureSheaf B S hS W.1 W.2).obj ⟶ sectionwiseSym B S hS W F where
+def toSectionwiseSym : (structureSheaf B S hS W.obj
+    W.property).obj ⟶ sectionwiseSym B S hS W F where
   app X := CommRingCat.ofHom
     (algebraMap (chartO B S hS W X) (SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X)))
   naturality X Y f := by
@@ -492,28 +495,28 @@ def toSectionwiseSym : (structureSheaf B S hS W.1 W.2).obj ⟶ sectionwiseSym B 
     exact (SymmetricAlgebra.mapₛₗ_algebraMap _ _ r).symm
 
 /-- The sectionwise symmetric algebra on the affine charts. -/
-abbrev affineSym : (AffineEtale B S hS W.1)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (AffineEtale.inclusion B S hS W.1).op ⋙ sectionwiseSym B S hS W F
+abbrev affineSym : (AffineEtale B S hS W.obj)ᵒᵖ ⥤ CommRingCat.{u} :=
+  (AffineEtale.inclusion B S hS W.obj).op ⋙ sectionwiseSym B S hS W F
 
 /-- The sectionwise symmetric algebra on the affine charts, as a presheaf of modules over the
 chart rings. -/
 noncomputable abbrev affineSymModule :
     PresheafOfModules.{u}
-      (affineEtaleChartRings B S hS W.1 ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
+      (affineEtaleChartRings B S hS W.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
   Stacks.PresheafOfModules.algModule _ (affineSym B S hS W F)
-    ((AffineEtale.inclusion B S hS W.1).op.whiskerLeft (toSectionwiseSym B S hS W F))
+    ((AffineEtale.inclusion B S hS W.obj).op.whiskerLeft (toSectionwiseSym B S hS W F))
 
 open Stacks.PresheafOfModules in
 /-- **The sectionwise symmetric algebra of a quasi-coherent module is cartesian over every morphism
 of affine étale charts.** -/
 theorem isIso_restrictionBaseChange_affineSymModule (hF : F.IsQuasicoherentOnSite)
-    {X Y : (AffineEtale B S hS W.1)ᵒᵖ} (f : X ⟶ Y) :
+    {X Y : (AffineEtale B S hS W.obj)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange (affineSymModule B S hS W F) f) := by
   let g : Y.unop.obj ⟶ X.unop.obj := f.unop.hom
-  let := chartAlgebra (hF := W.2) g
+  let := chartAlgebra (hF := W.property) g
   let := chartSectionsModule F g
   have := chartSections_isScalarTower F g
-  have hu := bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS W.1 W.2 F hF
+  have hu := bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS W.obj W.property F hF
     X.unop.property Y.unop.property g
   let E := SymPow.symBaseChangeOfBijective (chartRestrictLinear F g) hu
   have key : ∀ z, restrictionBaseChange (affineSymModule B S hS W F) f z = E z := by
@@ -535,16 +538,16 @@ open Stacks.PresheafOfModules in
 /-- **The sectionwise symmetric algebra of a quasi-coherent module is a sheaf of sets on the
 affine étale charts.** -/
 theorem isSheaf_affineSym (hF : F.IsQuasicoherentOnSite) :
-    Presieve.IsSheaf (AffineEtale.topology B S hS W.1)
+    Presieve.IsSheaf (AffineEtale.topology B S hS W.obj)
       (affineSym B S hS W F ⋙ CategoryTheory.forget CommRingCat.{u}) := by
-  have hcart : ∀ {Z V : (AffineEtale B S hS W.1)ᵒᵖ} (f : Z ⟶ V),
+  have hcart : ∀ {Z V : (AffineEtale B S hS W.obj)ᵒᵖ} (f : Z ⟶ V),
       IsIso (restrictionBaseChange.{u + 1, u, u, u + 1}
         ((affineSymModule B S hS W F).uliftSections.{u + 1}) f) := fun f =>
     isIso_restrictionBaseChange_uliftSections.{u + 1, u + 1, u, u, u} _ f
       (isIso_restrictionBaseChange_affineSymModule B S hS W F hF f)
-  have hsheaf := isSheaf_of_cartesian_affineEtaleChart.{u, u} B S hS W.1
+  have hsheaf := isSheaf_of_cartesian_affineEtaleChart.{u, u} B S hS W.obj
     ((affineSymModule B S hS W F).uliftSections.{u + 1}) hcart
-  rw [Presheaf.isSheaf_iff_isSheaf_comp (AffineEtale.topology B S hS W.1) _
+  rw [Presheaf.isSheaf_iff_isSheaf_comp (AffineEtale.topology B S hS W.obj) _
     (CategoryTheory.forget AddCommGrpCat.{u + 1})] at hsheaf
   replace hsheaf := (isSheaf_iff_isSheaf_of_type _ _).1 hsheaf
   have e : ((affineSymModule B S hS W F).uliftSections.{u + 1}).presheaf ⋙
@@ -552,26 +555,26 @@ theorem isSheaf_affineSym (hF : F.IsQuasicoherentOnSite) :
       (affineSym B S hS W F ⋙ CategoryTheory.forget CommRingCat.{u}) ⋙
         CategoryTheory.uliftFunctor.{u + 1, u} :=
     NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
-  exact (Presieve.isSheaf_comp_uliftFunctor_iff (J := AffineEtale.topology B S hS W.1)).mp
+  exact (Presieve.isSheaf_comp_uliftFunctor_iff (J := AffineEtale.topology B S hS W.obj)).mp
     (Presieve.isSheaf_iso _ e hsheaf)
 
 /-- The ungraded realization of the sectionwise symmetric algebra, as a presheaf of sets on the
 affine charts, is the sectionwise symmetric algebra. -/
 def affineTotalIso :
-    (AffineEtale.inclusion B S hS W.1).op ⋙ (sectionwiseGraded B S hS W F).totalPresheaf ⋙
+    (AffineEtale.inclusion B S hS W.obj).op ⋙ (sectionwiseGraded B S hS W F).totalPresheaf ⋙
         CategoryTheory.forget RingCat.{u} ≅
       affineSym B S hS W F ⋙ CategoryTheory.forget CommRingCat.{u} :=
   NatIso.ofComponents
-    (fun X => (sigma B S hS W F ((AffineEtale.inclusion B S hS W.1).op.obj X)).toEquiv.toIso)
+    (fun X => (sigma B S hS W F ((AffineEtale.inclusion B S hS W.obj).op.obj X)).toEquiv.toIso)
     fun {X Y} f => by
       ext a
-      exact sigma_naturality B S hS W F ((AffineEtale.inclusion B S hS W.1).op.map f) a
+      exact sigma_naturality B S hS W F ((AffineEtale.inclusion B S hS W.obj).op.map f) a
 
 /-- **The ungraded realization of the sectionwise symmetric algebra of a quasi-coherent module is
 a sheaf of sets on the affine étale charts.** -/
 theorem isSheaf_affineTotal (hF : F.IsQuasicoherentOnSite) :
-    Presieve.IsSheaf (AffineEtale.topology B S hS W.1)
-      ((AffineEtale.inclusion B S hS W.1).op ⋙ (sectionwiseGraded B S hS W F).totalPresheaf ⋙
+    Presieve.IsSheaf (AffineEtale.topology B S hS W.obj)
+      ((AffineEtale.inclusion B S hS W.obj).op ⋙ (sectionwiseGraded B S hS W F).totalPresheaf ⋙
         CategoryTheory.forget RingCat.{u}) :=
   Presieve.isSheaf_iso _ (affineTotalIso B S hS W F).symm (isSheaf_affineSym B S hS W F hF)
 
@@ -583,60 +586,60 @@ unit of the ungraded realization. -/
 def psiCmp :
     (sectionwiseGraded B S hS W F).totalPresheaf ⟶
       ((symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.totalSheaf
-        (SmallEtale.topology B S hS W.1)).obj :=
+        (SmallEtale.topology B S hS W.obj)).obj :=
   Stacks.GradedAlgebra.totalPresheafMap (sheafifyUnitHom B S hS W F) ≫
     (symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.toTotalSheaf
-      (SmallEtale.topology B S hS W.1)
+      (SmallEtale.topology B S hS W.obj)
 
 /-- The comparison from the ungraded realization of the sectionwise symmetric algebra to the
 sections of `Sym(F)` is locally surjective. -/
 theorem isLocallySurjective_psiCmp :
-    Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.1) (psiCmp B S hS W F) := by
-  have h₁ : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.1)
+    Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.obj) (psiCmp B S hS W F) := by
+  have h₁ : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.obj)
       (Stacks.GradedAlgebra.totalPresheafMap (sheafifyUnitHom B S hS W F)) :=
     Stacks.GradedAlgebra.isLocallySurjective_totalPresheafMap _ _ fun i =>
-      ⟨fun s => @Stacks.liftSieve_mem.{u, u + 1, u, u} _ _ (SmallEtale.topology B S hS W.1) _
+      ⟨fun s => @Stacks.liftSieve_mem.{u, u + 1, u, u} _ _ (SmallEtale.topology B S hS W.obj) _
         (structureRingSheaf B S hS W) (𝟙 (structureRingSheaf B S hS W).obj)
         (isLocallyInjective_id_structureRingSheaf B S hS W)
         (isLocallySurjective_id_structureRingSheaf B S hS W)
         (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W)
         (PresheafOfModules.symPowInt i (Fv B S hS W F)) _ s⟩
-  have h₂ : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.1)
+  have h₂ : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.obj)
       ((symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.toTotalSheaf
-        (SmallEtale.topology B S hS W.1)) :=
+        (SmallEtale.topology B S hS W.obj)) :=
     GrothendieckTopology.W.isLocallySurjective (CA := fun R : RingCat.{u} => ToType R)
-      ((SmallEtale.topology B S hS W.1).W_toSheafify _)
+      ((SmallEtale.topology B S hS W.obj).W_toSheafify _)
   exact @Presheaf.isLocallySurjective_comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ h₁ h₂
 
 /-- The comparison from the ungraded realization of the sectionwise symmetric algebra to the
 sections of `Sym(F)` is locally injective. -/
 theorem isLocallyInjective_psiCmp :
-    Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.1) (psiCmp B S hS W F) := by
-  have h₁ : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.1)
+    Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.obj) (psiCmp B S hS W F) := by
+  have h₁ : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.obj)
       (Stacks.GradedAlgebra.totalPresheafMap (sheafifyUnitHom B S hS W F)) :=
     Stacks.GradedAlgebra.isLocallyInjective_totalPresheafMap _ _ fun i =>
       @Stacks.GradedAlgebra.isLocallyInjective_sheafifyUnit.{u, u + 1, u} _ _
-        (SmallEtale.topology B S hS W.1) _ (structureRingSheaf B S hS W)
+        (SmallEtale.topology B S hS W.obj) _ (structureRingSheaf B S hS W)
         (𝟙 (structureRingSheaf B S hS W).obj) (isLocallyInjective_id_structureRingSheaf B S hS W)
         (isLocallySurjective_id_structureRingSheaf B S hS W)
         (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W)
         (PresheafOfModules.symPowInt i (Fv B S hS W F))
-  have h₂ : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.1)
+  have h₂ : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.obj)
       ((symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.toTotalSheaf
-        (SmallEtale.topology B S hS W.1)) :=
+        (SmallEtale.topology B S hS W.obj)) :=
     GrothendieckTopology.W.isLocallyInjective (CA := fun R : RingCat.{u} => ToType R)
-      ((SmallEtale.topology B S hS W.1).W_toSheafify _)
+      ((SmallEtale.topology B S hS W.obj).W_toSheafify _)
   exact @Presheaf.isLocallyInjective_comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ h₁ h₂
 
 /-- **The comparison of the sectionwise symmetric algebra with `Sym(F)`, over one chart**: the
 ring homomorphism `Sym_{𝒪(U)}(F(U)) → Sym(F)(U)`. -/
-def symSections (X : (SmallEtale B S hS W.1)ᵒᵖ) :
+def symSections (X : (SmallEtale B S hS W.obj)ᵒᵖ) :
     SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X) →+*
       (symmetricAlgebraSheaf B S hS W F).right.obj.obj X :=
   ((psiCmp B S hS W F).app X).hom.comp (sigma B S hS W F X).symm.toRingHom
 
 /-- On the image of a section under `sigma`, the comparison `symSections` is `psiCmp`. -/
-theorem symSections_apply_sigma (X : (SmallEtale B S hS W.1)ᵒᵖ)
+theorem symSections_apply_sigma (X : (SmallEtale B S hS W.obj)ᵒᵖ)
     (a : (sectionwiseGraded B S hS W F).Total X) :
     symSections B S hS W F X (sigma B S hS W F X a) = (psiCmp B S hS W F).app X a := by
   change ((psiCmp B S hS W F).app X).hom ((sigma B S hS W F X).symm (sigma B S hS W F X a)) = _
@@ -644,21 +647,21 @@ theorem symSections_apply_sigma (X : (SmallEtale B S hS W.1)ᵒᵖ)
 
 /-- **Over an affine chart, the sections of the symmetric algebra of a quasi-coherent module are
 the symmetric algebra of its sections**: `Sym_{𝒪(U)}(F(U)) → Sym(F)(U)` is bijective. -/
-theorem symSections_bijective (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS W.1)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.1 ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+theorem symSections_bijective (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS W.obj)
+    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Bijective (symSections B S hS W F (op U)) := by
   let τ := Functor.whiskerRight (psiCmp B S hS W F) (CategoryTheory.forget RingCat.{u})
-  have hi : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.1) τ :=
+  have hi : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS W.obj) τ :=
     (Presheaf.isLocallyInjective_forget_iff _ _).2 (isLocallyInjective_psiCmp B S hS W F)
-  have hs : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.1) τ :=
+  have hs : Presheaf.IsLocallySurjective (SmallEtale.topology B S hS W.obj) τ :=
     (Presheaf.isLocallySurjective_iff_whisker_forget _ _).1 (isLocallySurjective_psiCmp B S hS W F)
-  have hQ : Presieve.IsSheaf (SmallEtale.topology B S hS W.1)
+  have hQ : Presieve.IsSheaf (SmallEtale.topology B S hS W.obj)
       ((symmetricAlgebraSheaf B S hS W F).right.obj ⋙ CategoryTheory.forget CommRingCat.{u}) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
-      ((sheafCompose (SmallEtale.topology B S hS W.1)
+      ((sheafCompose (SmallEtale.topology B S hS W.obj)
         (CategoryTheory.forget CommRingCat.{u})).obj
           (symmetricAlgebraSheaf B S hS W F).right).property
-  have hb := bijective_app_of_isLocallyBijective B S hS W.1 W.2 τ
+  have hb := bijective_app_of_isLocallyBijective B S hS W.obj W.property τ
     (isSheaf_affineTotal B S hS W F hF) hQ ⟨U, hU⟩
   exact hb.comp (sigma B S hS W F (op U)).symm.bijective
 
@@ -666,7 +669,7 @@ theorem symSections_bijective (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S
 
 /-- `sigma` sends the structure map of the sectionwise graded algebra to the algebra map of the
 symmetric algebra. -/
-theorem sigma_structureMap (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S hS W X) :
+theorem sigma_structureMap (X : (SmallEtale B S hS W.obj)ᵒᵖ) (r : chartO B S hS W X) :
     sigma B S hS W F X ((sectionwiseGraded B S hS W F).structureMap X r) =
       algebraMap (chartO B S hS W X)
         (SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X)) r := by
@@ -675,13 +678,13 @@ theorem sigma_structureMap (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S h
 
 /-- `psiCmp` sends the structure map of the sectionwise graded algebra to the algebra map of
 `Sym(F)`. -/
-theorem psiCmp_structureMap (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S hS W X) :
+theorem psiCmp_structureMap (X : (SmallEtale B S hS W.obj)ᵒᵖ) (r : chartO B S hS W X) :
     ((psiCmp B S hS W F).app X).hom ((sectionwiseGraded B S hS W F).structureMap X r) =
       (symmetricAlgebraSheaf B S hS W F).algebraMap X r := by
   have h := congrArg (fun φ => (φ.app X).hom r)
     (Stacks.GradedAlgebra.structureHom_totalPresheafMap (sheafifyUnitHom B S hS W F))
   change ((symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.totalUnit
-      (SmallEtale.topology B S hS W.1) X)
+      (SmallEtale.topology B S hS W.obj) X)
       ((Stacks.GradedAlgebra.totalPresheafMap (sheafifyUnitHom B S hS W F)).app X
         ((sectionwiseGraded B S hS W F).structureMap X r)) = _
   have h' : (Stacks.GradedAlgebra.totalPresheafMap (sheafifyUnitHom B S hS W F)).app X
@@ -691,7 +694,7 @@ theorem psiCmp_structureMap (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S 
   rfl
 
 /-- **The comparison `Sym_{𝒪(U)}(F(U)) → Sym(F)(U)` is a homomorphism of `𝒪(U)`-algebras.** -/
-theorem symSections_algebraMap (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B S hS W X) :
+theorem symSections_algebraMap (X : (SmallEtale B S hS W.obj)ᵒᵖ) (r : chartO B S hS W X) :
     symSections B S hS W F X
         (algebraMap (chartO B S hS W X)
           (SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X)) r) =
@@ -700,7 +703,7 @@ theorem symSections_algebraMap (X : (SmallEtale B S hS W.1)ᵒᵖ) (r : chartO B
   exact psiCmp_structureMap B S hS W F X r
 
 /-- **The comparison `Sym_{𝒪(U)}(F(U)) → Sym(F)(U)` is natural in `U`.** -/
-theorem symSections_naturality {X Y : (SmallEtale B S hS W.1)ᵒᵖ} (f : X ⟶ Y)
+theorem symSections_naturality {X Y : (SmallEtale B S hS W.obj)ᵒᵖ} (f : X ⟶ Y)
     (x : SymmetricAlgebra (chartO B S hS W X) ((Fv B S hS W F).obj X)) :
     symSections B S hS W F Y (((sectionwiseSym B S hS W F).map f).hom x) =
       ((symmetricAlgebraSheaf B S hS W F).right.obj.map f).hom (symSections B S hS W F X x) := by
@@ -710,13 +713,13 @@ theorem symSections_naturality {X Y : (SmallEtale B S hS W.1)ᵒᵖ} (f : X ⟶ 
 
 /-- `F`, read as an `𝒪_W`-module in the spelling of `AlgebraicGeometry.Space.Modules`, the one
 on which the chart rings `AlgebraicGeometry.Space.chartRing` act. -/
-abbrev FM : Modules.{u, u} B S hS W.1 W.2 := F
+abbrev FM : Modules.{u, u} B S hS W.obj W.property := F
 
 /-- The comparison `Sym_{𝒪(U)}(F(U)) → Sym(F)(U)` as a map of `𝒪(U)`-modules, the target with
 the module structure of the underlying `𝒪_W`-module of `Sym(F)`. -/
-def symSectionsLinear (U : SmallEtale B S hS W.1) :
-    SymmetricAlgebra (chartRing B S hS W.1 W.2 U) ((FM B S hS W F).val.obj (op U)) →ₗ[
-      chartRing B S hS W.1 W.2 U]
+def symSectionsLinear (U : SmallEtale B S hS W.obj) :
+    SymmetricAlgebra (chartRing B S hS W.obj W.property U) ((FM B S hS W F).val.obj (op U)) →ₗ[
+      chartRing B S hS W.obj W.property U]
       (AlgebraSheaf.underlyingModule (symmetricAlgebraSheaf B S hS W F)).val.obj (op U) where
   toFun := symSections B S hS W F (op U)
   map_add' := map_add _
@@ -728,8 +731,8 @@ def symSectionsLinear (U : SmallEtale B S hS W.1) :
     exact congrArg (· * _) (symSections_algebraMap B S hS W F (op U) r)
 
 /-- The linear comparison `symSectionsLinear` is `symSections`. -/
-theorem symSectionsLinear_apply (U : SmallEtale B S hS W.1)
-    (x : SymmetricAlgebra (chartRing B S hS W.1 W.2 U) ((FM B S hS W F).val.obj (op U))) :
+theorem symSectionsLinear_apply (U : SmallEtale B S hS W.obj)
+    (x : SymmetricAlgebra (chartRing B S hS W.obj W.property U) ((FM B S hS W F).val.obj (op U))) :
     symSectionsLinear B S hS W F U x = symSections B S hS W F (op U) x := rfl
 
 /-- **The symmetric algebra of a quasi-coherent module is cartesian on affine charts**: over a
@@ -738,18 +741,19 @@ theorem isCartesianOnAffineCharts_symmetricAlgebraSheaf (hF : F.IsQuasicoherentO
     IsCartesianOnAffineCharts
       (AlgebraSheaf.underlyingModule (symmetricAlgebraSheaf B S hS W F)) := by
   intro U V hU hV g
-  let := chartAlgebra (hF := W.2) g
+  let := chartAlgebra (hF := W.property) g
   let := chartSectionsModule (FM B S hS W F) g
   have := chartSections_isScalarTower (FM B S hS W F) g
   let := chartSectionsModule (AlgebraSheaf.underlyingModule (symmetricAlgebraSheaf B S hS W F)) g
-  have hu := bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS W.1 W.2
+  have hu := bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS W.obj W.property
     (FM B S hS W F) hF hU hV g
   let E := SymPow.symBaseChangeOfBijective (chartRestrictLinear (FM B S hS W F) g) hu
   let L := symSectionsLinear B S hS W F U
   have hL : Function.Bijective L := symSections_bijective B S hS W F hF U hU
-  let T := LinearMap.lTensor (chartRing B S hS W.1 W.2 V) L
+  let T := LinearMap.lTensor (chartRing B S hS W.obj W.property V) L
   have hT : Function.Bijective T :=
-    (LinearEquiv.lTensor (chartRing B S hS W.1 W.2 V) (LinearEquiv.ofBijective L hL)).bijective
+    (LinearEquiv.lTensor (chartRing B S hS W.obj W.property V)
+        (LinearEquiv.ofBijective L hL)).bijective
   let G := AlgebraSheaf.underlyingModule (symmetricAlgebraSheaf B S hS W F)
   have key : ∀ z, sectionsBaseChange G g (T z) = symSectionsLinear B S hS W F V (E z) := by
     intro z
@@ -782,18 +786,19 @@ theorem isFinitePresentation_symmetricAlgebraSheaf (hF : F.IsQuasicoherentOnSite
     (hfp : SheafOfModules.IsFinitePresentationOnSite (FM B S hS W F)) :
     (symmetricAlgebraSheaf B S hS W F).IsFinitePresentation := by
   intro U hU
-  have : Module.FinitePresentation (chartRing B S hS W.1 W.2 U)
+  have : Module.FinitePresentation (chartRing B S hS W.obj W.property U)
       ((FM B S hS W F).val.obj (op U)) :=
     module_finitePresentation_sections_of_isFinitePresentationOnSite
       (FM B S hS W F) hF hfp U hU
-  have hSym : (algebraMap (chartRing B S hS W.1 W.2 U)
-      (SymmetricAlgebra (chartRing B S hS W.1 W.2 U)
+  have hSym : (algebraMap (chartRing B S hS W.obj W.property U)
+      (SymmetricAlgebra (chartRing B S hS W.obj W.property U)
         ((FM B S hS W F).val.obj (op U)))).FinitePresentation :=
-    Stacks.SymAlg.finitePresentation (chartRing B S hS W.1 W.2 U)
+    Stacks.SymAlg.finitePresentation (chartRing B S hS W.obj W.property U)
       ((FM B S hS W F).val.obj (op U))
   have hcomp : (symmetricAlgebraSheaf B S hS W F).algebraMap (op U) =
-      (symSections B S hS W F (op U)).comp (algebraMap (chartRing B S hS W.1 W.2 U)
-        (SymmetricAlgebra (chartRing B S hS W.1 W.2 U) ((FM B S hS W F).val.obj (op U)))) :=
+      (symSections B S hS W F (op U)).comp (algebraMap (chartRing B S hS W.obj W.property U)
+        (SymmetricAlgebra (chartRing B S hS W.obj W.property U)
+            ((FM B S hS W F).val.obj (op U)))) :=
     RingHom.ext fun r => (symSections_algebraMap B S hS W F (op U) r).symm
   rw [hcomp]
   exact (RingHom.FinitePresentation.of_bijective
@@ -801,21 +806,21 @@ theorem isFinitePresentation_symmetricAlgebraSheaf (hF : F.IsQuasicoherentOnSite
 
 /-- The comparison `Sym_{𝒪(U)}(F(U)) → Sym(F)(U)` as a ring homomorphism, in the spelling of the
 chart rings. -/
-def symSectionsRingHom (U : SmallEtale B S hS W.1) :
-    SymmetricAlgebra (chartRing B S hS W.1 W.2 U) ((FM B S hS W F).val.obj (op U)) →+*
+def symSectionsRingHom (U : SmallEtale B S hS W.obj) :
+    SymmetricAlgebra (chartRing B S hS W.obj W.property U) ((FM B S hS W F).val.obj (op U)) →+*
       (symmetricAlgebraSheaf B S hS W F).right.obj.obj (op U) :=
   symSections B S hS W F (op U)
 
 /-- Over an affine chart, `symSectionsRingHom` is bijective. -/
-theorem symSectionsRingHom_bijective (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS W.1)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.1 ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+theorem symSectionsRingHom_bijective (hF : F.IsQuasicoherentOnSite) (U : SmallEtale B S hS W.obj)
+    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Bijective (symSectionsRingHom B S hS W F U) :=
   symSections_bijective B S hS W F hF U hU
 
 /-- `symSectionsRingHom` is compatible with the algebra maps from the chart ring. -/
-theorem symSectionsRingHom_comp_algebraMap (U : SmallEtale B S hS W.1) :
-    (symSectionsRingHom B S hS W F U).comp (algebraMap (chartRing B S hS W.1 W.2 U)
-      (SymmetricAlgebra (chartRing B S hS W.1 W.2 U) ((FM B S hS W F).val.obj (op U)))) =
+theorem symSectionsRingHom_comp_algebraMap (U : SmallEtale B S hS W.obj) :
+    (symSectionsRingHom B S hS W F U).comp (algebraMap (chartRing B S hS W.obj W.property U)
+      (SymmetricAlgebra (chartRing B S hS W.obj W.property U) ((FM B S hS W F).val.obj (op U)))) =
       (symmetricAlgebraSheaf B S hS W F).algebraMap (op U) :=
   RingHom.ext fun r => symSections_algebraMap B S hS W F (op U) r
 

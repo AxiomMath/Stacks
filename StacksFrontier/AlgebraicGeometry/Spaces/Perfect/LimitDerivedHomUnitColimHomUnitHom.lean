@@ -64,8 +64,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 attribute [local instance 10000] HasDerivedCategory.standard

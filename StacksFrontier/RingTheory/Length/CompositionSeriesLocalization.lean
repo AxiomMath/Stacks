@@ -69,12 +69,12 @@ theorem length_eq_and_subQuot_isSimpleModule_and_exists_quot_maximal_and_ncard_e
     let r' : PrimeSpectrum R := ⟨r, hrm.isPrime⟩
     have hr' : Minimal (· ∈ Module.support R M) r' :=
       ⟨Module.mem_support_iff_of_finite.mpr hrm.1.2, fun y hy hyr =>
-        hrm.2 ⟨y.2, Module.mem_support_iff_of_finite.mp hy⟩ hyr⟩
+        hrm.2 ⟨y.isPrime, Module.mem_support_iff_of_finite.mp hy⟩ hyr⟩
     have : r' ∈ {q | Minimal (· ∈ Set.range p) q} := hmin ▸ hr'
     obtain ⟨i, hi⟩ := this.1
     refine ⟨i, PrimeSpectrum.ext ?_⟩
     have hir : 𝔪s i = r := congrArg PrimeSpectrum.asIdeal hi
-    exact (h𝔪s i).1.eq_of_le q.2.ne_top (hir ▸ hrq)
+    exact (h𝔪s i).1.eq_of_le q.isPrime.ne_top (hir ▸ hrq)
   let q : PrimeSpectrum R := ⟨𝔪, inferInstance⟩
   have hset : {i | 𝔪s i = 𝔪} = {i | p i = q} := by
     ext i

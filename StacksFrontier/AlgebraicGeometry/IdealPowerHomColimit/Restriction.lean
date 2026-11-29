@@ -76,10 +76,10 @@ variable {X : Scheme.{u}}
 /-- On an affine open disjoint from the support of a quasi-coherent sheaf of ideals, the ideal
 is the unit ideal: its zero locus in the spectrum of the sections is empty. -/
 public lemma ideal_eq_top_of_disjoint_support (I : X.IdealSheafData) (U : X.affineOpens)
-    (hU : Disjoint (U.1 : Set X) (I.support : Set X)) : I.ideal U = ⊤ := by
+    (hU : Disjoint (U.val : Set X) (I.support : Set X)) : I.ideal U = ⊤ := by
   apply PrimeSpectrum.zeroLocus_empty_iff_eq_top.mp
-  apply (Set.image_eq_empty (f := U.2.fromSpec)).mp
-  rw [U.2.fromSpec_image_zeroLocus, ← I.coe_support_inter]
+  apply (Set.image_eq_empty (f := U.property.fromSpec)).mp
+  rw [U.property.fromSpec_image_zeroLocus, ← I.coe_support_inter]
   ext x
   simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false]
   exact fun h => Set.disjoint_left.mp hU h.2 h.1
@@ -121,7 +121,7 @@ public lemma isIso_restrict_idealPowerMultiple_ι (I : X.IdealSheafData) (n : �
       refine ⟨⟨s, mem_idealPowerMultiple_of_disjoint_support I n M (V.ι ''ᵁ W.unop)
         (fun x hx => ?_) s⟩, rfl⟩
       obtain ⟨y, -, rfl⟩ := hx
-      exact hV _ y.2
+      exact hV _ y.property
     exact NatIso.isIso_of_isIso_app _
   exact isIso_of_reflects_iso q (Scheme.Modules.toPresheaf V.toScheme)
 

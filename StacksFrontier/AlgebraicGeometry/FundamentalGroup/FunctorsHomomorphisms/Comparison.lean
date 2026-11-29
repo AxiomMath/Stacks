@@ -138,7 +138,7 @@ public noncomputable def quotientContAction
   have htop : (inferInstance : TopologicalSpace (G ⧸ U.toSubgroup)) = ⊥ :=
     DiscreteTopology.eq_bot
   change QuotientGroup.instTopologicalSpace U.toSubgroup = ⊥ at htop
-  have hcont := (inferInstance : ContinuousSMul G (G ⧸ U.toSubgroup)).1
+  have hcont := (inferInstance : ContinuousSMul G (G ⧸ U.toSubgroup)).continuous_smul
   rw [htop] at hcont
   letI : TopologicalSpace (G ⧸ U.toSubgroup) := ⊥
   have hc : Action.IsContinuous Q := by
@@ -158,7 +158,8 @@ public noncomputable def quotientContActionSwitch
       change Continuous ((fun p => (FintypeCat.uSwitchEquiv X.obj.V).symm p) ∘
         (fun p : G × _ => (X.obj.ρ p.1).asHom.hom p.2) ∘
         (fun p : G × _ => (p.1, FintypeCat.uSwitchEquiv _ p.2)))
-      exact Continuous.comp (by fun_prop) (Continuous.comp X.2.1 (by fun_prop)))).obj
+      exact Continuous.comp (by fun_prop)
+        (Continuous.comp X.property.continuous_smul (by fun_prop)))).obj
     (quotientContAction U)
 
 /-- An element of an open subgroup acts trivially on the base point of the quotient. -/

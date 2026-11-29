@@ -266,7 +266,7 @@ noncomputable def reflexiveHullAdjunction_of_isCoherent_dualSheaf (X : Scheme.{u
       ∀ F : ReflexiveHull.CoherentModules X,
         ∃ h : (p.1.obj F).obj.obj = ReflexiveModules.reflexiveHull F.obj,
           (p.2.unit.app F).hom ≫ eqToHom h =
-            (ReflexiveModules.toReflexiveHull F.obj).1 } :=
+            (ReflexiveModules.toReflexiveHull F.obj).val } :=
   ReflexiveHullCriterion.reflexiveHullAdjunction_of_dualSheaf X
     (fun F hF => isCoherent_and_isReflexive_dualSheaf hcd F hF)
 

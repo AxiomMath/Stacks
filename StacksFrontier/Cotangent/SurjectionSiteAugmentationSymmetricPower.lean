@@ -334,7 +334,7 @@ lemma smallPolynomialAugmentationSymProd_mem_pow
     have hy : (y : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
         smallPolynomialAugmentationIdeal A B κ X := by
       have : (y : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-          smallPolynomialAugmentationIdeal A B κ X ^ 1 := y.2
+          smallPolynomialAugmentationIdeal A B κ X ^ 1 := y.property
       rwa [pow_one] at this
     rw [map_mul, pow_succ']
     refine Ideal.mul_mem_mul ?_ ih
@@ -430,10 +430,10 @@ lemma smallPolynomialAugmentationSymPowToGraded_symMulMap (n : ℕ)
     refine (Submodule.Quotient.mk_eq_zero _).2 ?_
     have hm : ((m : ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X)) :
         ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-        smallPolynomialAugmentationIdeal A B κ X ^ 2 := m.2
+        smallPolynomialAugmentationIdeal A B κ X ^ 2 := m.property
     have hy : smallPolynomialAugmentationSymProd A B κ X y ∈
         smallPolynomialAugmentationIdeal A B κ X ^ n :=
-      smallPolynomialAugmentationSymProd_mem_pow A B κ X n y.2
+      smallPolynomialAugmentationSymProd_mem_pow A B κ X n y.property
     change smallPolynomialAugmentationSymProd A B κ X
         (SymmetricAlgebra.ι (B : Type u) _
           ((smallPolynomialAugmentationIdealSqSubmodule A B κ X).subtype m) *
@@ -463,7 +463,7 @@ lemma ker_symMap_le_ker_smallPolynomialAugmentationSymPowToGraded (n : ℕ)
           ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X))) := by
       have hle : SymPow.symmetricPower 0 (B : Type u)
           ↥(smallPolynomialAugmentationIdealPowSubmodule A B κ 1 X) ≤ 1 := le_of_eq (pow_zero _)
-      exact hle x.2
+      exact hle x.property
     obtain ⟨r, hr⟩ := Submodule.mem_one.mp hx1
     have hzero : (algebraMap (B : Type u) (SymmetricAlgebra (B : Type u)
         (smallPolynomialAugmentationGradedSections A B κ 1 X))) r = 0 := by
@@ -1170,7 +1170,7 @@ lemma prod_mem_augmentationIdeal_pow (n : ℕ)
       MvPolynomial.augmentationIdeal (smallSitePoint A B κ X) ^ n := by
   refine Stacks.prod_mem_pow _ n _ fun i => ?_
   have h : (y i : ((smallPolynomialQuotientAlgebra A B κ).obj X : Type u)) ∈
-      smallPolynomialAugmentationIdeal A B κ X ^ 1 := (y i).2
+      smallPolynomialAugmentationIdeal A B κ X ^ 1 := (y i).property
   rw [pow_one, smallPolynomialAugmentationIdeal_eq_comap, Ideal.mem_comap] at h
   exact h
 

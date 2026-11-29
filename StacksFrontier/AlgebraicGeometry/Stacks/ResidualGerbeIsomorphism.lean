@@ -191,7 +191,7 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
   -- the good objects of `𝒳`: `f` is bijective on the fibre morphisms between any two objects
   -- mapping to them
   let Good : 𝒳.val.val.obj → Prop := fun ξ => ∀ (W : BigFppfOver B S hS)
-    (a b : 𝒳.val.val.p.Fiber W), Nonempty (a.1 ⟶ ξ) → Nonempty (b.1 ⟶ ξ) →
+    (a b : 𝒳.val.val.p.Fiber W), Nonempty (a.val ⟶ ξ) → Nonempty (b.val ⟶ ξ) →
       Function.Bijective (fun m : a ⟶ b => (fibreFunctor B S hS 𝒳.val 𝒴.val f.hom.hom W).map m)
   have good_of_hom : ∀ {ξ ξ' : 𝒳.val.val.obj}, (ξ' ⟶ ξ) → Good ξ → Good ξ' :=
     fun e hξ W a b ⟨φa⟩ ⟨φb⟩ => hξ W a b ⟨φa ≫ e⟩ ⟨φb ≫ e⟩
@@ -257,7 +257,7 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
     exact essImage_fiberFunctor_of_hom B S hS 𝒵.val c.hom.hom _ x₀
       (Functor.IsStronglyCartesian.map 𝒵.val.val.p k α (g := 𝟙 V) (f' := k)
         (Category.id_comp k).symm
-        (Functor.IsPreFibered.pullbackMap y.2 k))
+        (Functor.IsPreFibered.pullbackMap y.property k))
   -- on base changes of the cover, `ι ≫ f` is bijective on fibre morphisms
   have hbij : ∀ {V : BigFppfOver B S hS} {z y : 𝒵.val.val.p.Fiber V},
       (Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage z →
@@ -266,21 +266,21 @@ theorem full_and_faithful_comp_of_hasSelfProductEquivalenceAt
     intro V z y hz hy
     have hto : ∀ {w : 𝒵.val.val.p.Fiber V},
         (Functor.fiberFunctorOfCompEq hG.comp_eq V).essImage w →
-          Nonempty (((fibreFunctor B S hS 𝒵.val 𝒳.val ι.hom.hom V).obj w).1 ⟶ pk.obj) := by
+          Nonempty (((fibreFunctor B S hS 𝒵.val 𝒳.val ι.hom.hom V).obj w).val ⟶ pk.obj) := by
       rintro w ⟨a, ⟨i⟩⟩
-      exact ⟨ι.hom.hom.map (i.inv.1 ≫ c.hom.hom.map
-        (Over.homMk a.1.hom (Category.comp_id _) : a.1 ⟶ c₀))⟩
+      exact ⟨ι.hom.hom.map (i.inv.val ≫ c.hom.hom.map
+        (Over.homMk a.val.hom (Category.comp_id _) : a.val ⟶ c₀))⟩
     have hι : Function.Bijective (fun m : z ⟶ y =>
         (fibreFunctor B S hS 𝒵.val 𝒳.val ι.hom.hom V).map m) := by
       refine ⟨fun m₁ m₂ hm => Functor.Fiber.hom_ext
         (ι.hom.hom.toFunctor.map_injective (congrArg Subtype.val hm)), fun n => ?_⟩
       have hn : 𝒳.val.val.p.IsHomLift (𝟙 V) (ι.hom.hom.toFunctor.map
-          (ι.hom.hom.toFunctor.preimage n.1)) := by
+          (ι.hom.hom.toFunctor.preimage n.val)) := by
         rw [Functor.map_preimage]
-        exact n.2
-      exact ⟨⟨ι.hom.hom.toFunctor.preimage n.1,
+        exact n.property
+      exact ⟨⟨ι.hom.hom.toFunctor.preimage n.val,
         Functor.isHomLift_of_isHomLift_map_of_comp_eq ι.hom.hom.w _ _ hn⟩,
-        Functor.Fiber.hom_ext (ι.hom.hom.toFunctor.map_preimage n.1)⟩
+        Functor.Fiber.hom_ext (ι.hom.hom.toFunctor.map_preimage n.val)⟩
     exact (goodk V _ _ (hto hz) (hto hy)).comp hι
   have hfib : ∀ (U : BigFppfOver B S hS) (z z' : 𝒵.val.val.p.Fiber U),
       Function.Bijective (fun m : z ⟶ z' => (Functor.fiberFunctorOfCompEq hH.comp_eq U).map m) := by

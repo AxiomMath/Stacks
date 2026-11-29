@@ -271,8 +271,8 @@ private theorem chartOpenImage_points
       (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a) :
     Set.range (pointsMap B S hS
-      (chartOpenImage B S hS hX U a W ha).1.toFunctor
-      (chartOpenImage B S hS hX U a W ha).1.ι) =
+      (chartOpenImage B S hS hX U a W ha).val.toFunctor
+      (chartOpenImage B S hS hX U a W ha).val.ι) =
       Set.range (pointsMap B S hS
         (yoneda.obj (opensSiteObject B S hS U W))
         (yoneda.map (opensSiteObjectInclusion B S hS U W) ≫ a)) := by
@@ -281,15 +281,15 @@ private theorem chartOpenImage_points
   let e := openSubspacesOrderIso B S hS X hX
   calc
     Set.range (pointsMap B S hS
-        (chartOpenImage B S hS hX U a W ha).1.toFunctor
-        (chartOpenImage B S hS hX U a W ha).1.ι) =
-        (e (chartOpenImage B S hS hX U a W ha)).1 :=
+        (chartOpenImage B S hS hX U a W ha).val.toFunctor
+        (chartOpenImage B S hS hX U a W ha).val.ι) =
+        (e (chartOpenImage B S hS hX U a W ha)).carrier :=
       (openSubspacesOrderIso_apply B S hS X hX (chartOpenImage B S hS hX U a W ha)).symm
     _ = Set.range (pointsMap B S hS
         (yoneda.obj (opensSiteObject B S hS U W))
         (yoneda.map (opensSiteObjectInclusion B S hS U W) ≫ a)) := by
           dsimp [chartOpenImage]
-          exact congrArg (fun O : TopologicalSpace.Opens _ => O.1) (e.apply_symm_apply
+          exact congrArg (fun O : TopologicalSpace.Opens _ => O.carrier) (e.apply_symm_apply
             ⟨_, chartOpenImage_rangeOpen B S hS hX U a W ha⟩)
 
 /-- A field-valued point whose closed point lies in `W` factors through the open subobject. -/
@@ -405,12 +405,12 @@ private theorem exists_open_chart_factorization
     pointTopology B S hS (yoneda.obj U)
   let s := Set.range (pointsMap B S hS Z.toFunctor Z.ι)
   let e := openSubspacesOrderIso B S hS X hX
-  have heq : (e ⟨Z, hZ⟩).1 = s := by
+  have heq : (e ⟨Z, hZ⟩).carrier = s := by
     simpa [s, e] using openSubspacesOrderIso_apply
       B S hS X hX ⟨Z, hZ⟩
   have hs : @IsOpen _ (pointTopology B S hS X) s := by
     rw [← heq]
-    exact (e ⟨Z, hZ⟩).2
+    exact (e ⟨Z, hZ⟩).is_open'
   let pre := (pointsMap B S hS (yoneda.obj U) a) ⁻¹' s
   have hcont := continuous_pointsMap B S hS a
   have hpre : @IsOpen _ (pointTopology B S hS (yoneda.obj U)) pre :=
@@ -538,17 +538,17 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
     have hImage := chartOpenImage_points B S hS hX c.U c.a W c.a_etale
     let O := chartOpenImage B S hS hX c.U c.a W c.a_etale
     let V := opensSiteObject B S hS c.U W
-    let aO := factorThroughEtaleImage B S hS hX V aW O.1 O.2 hImage
-    have hfac : aO ≫ O.1.ι = aW :=
-      factorThroughEtaleImage_comp B S hS hX V aW O.1 O.2 hImage
+    let aO := factorThroughEtaleImage B S hS hX V aW O.val O.property hImage
+    have hfac : aO ≫ O.val.ι = aW :=
+      factorThroughEtaleImage_comp B S hS hX V aW O.val O.property hImage
     have haO := etale_factor_through_etaleImage
       (B := B) (S := S) (hS := hS) (U := V) (f := aW)
-      (X' := O.1) (hX' := O.2) haW aO hfac
+      (X' := O.val) (hX' := O.property) haW aO hfac
     have hsurj := surjective_factor_through_etaleImage
       (B := B) (S := S) (hS := hS) (U := V) (f := aW)
-      (X' := O.1) (hX' := O.2) (hX'image := hImage) aO hfac
-    have hcomm : yoneda.map hW ≫ c.b = aO ≫ O.1.ι ≫ f :=
-      yoneda_map_comp_comm B S hS _ c.h c.a c.b f aO O.1.ι c.comm hfac
+      (X' := O.val) (hX' := O.property) (hX'image := hImage) aO hfac
+    have hcomm : yoneda.map hW ≫ c.b = aO ≫ O.val.ι ≫ f :=
+      yoneda_map_comp_comm B S hS _ c.h c.a c.b f aO O.val.ι c.comm hfac
     have hPchart : P (T.map hW) := by
       have h0 : P ((T.obj c.U).homOfLE hWr0 ≫ r0.hom) := hPW'
       -- The restricted representative is the restriction of the chart morphism.
@@ -561,9 +561,9 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
       rw [← heq]
       exact h0
     have hGlobal : HoldsOnEveryEtaleChart B S hS P
-        (O.1.ι ≫ f) := by
+        (O.val.ι ≫ f) := by
       apply (holdsOnEveryEtaleChart_iff_surjectiveChart
-        B S hS P hP O.2.1 hY (O.1.ι ≫ f)).2
+        B S hS P hP O.property.1 hY (O.val.ι ≫ f)).2
       exact ⟨opensSiteObject B S hS c.U W, c.V, aO, c.b, hW,
         haO, c.b_etale, hsurj, hcomm, hPchart⟩
     have hclosed : T.map c.representative.value
@@ -578,7 +578,7 @@ theorem holdsOnEveryEtaleChartAtPoint_iff_exists_open
       rw [pointsMap_open_inclusion_fieldPointOnOpen B S hS c.U W
         c.representative hclosed]
       exact c.maps_to
-    refine ⟨O.1, O.2, ?_, hGlobal⟩
+    refine ⟨O.val, O.property, ?_, hGlobal⟩
     rw [hImage]
     exact ⟨pOpen.class B S hS (yoneda.obj (opensSiteObject B S hS c.U W)), hclass⟩
   · rintro ⟨Uo, hUo, hxU, hGlobal⟩

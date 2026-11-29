@@ -176,7 +176,7 @@ private theorem inverseImageSectionFamily_map_app_preimage {X Y : TopCat.{u}} {f
     {F : CategoryTheory.Sheaf (Opens.grothendieckTopology Y) (Type (max u v))}
     {G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type (max u v))}
     (ξ : TopCat.Sheaf.InverseImageSectionFamily.{u, v} f F G)
-    {U : Opens X} {V : Opens Y} (hUV : U ≤ (Opens.map f).obj V) (s : F.1.obj (op V)) :
+    {U : Opens X} {V : Opens Y} (hUV : U ≤ (Opens.map f).obj V) (s : F.obj.obj (op V)) :
     G.obj.map (homOfLE hUV).op (ξ.app ((Opens.map f).obj V) V le_rfl s) = ξ.app U V hUV s := by
   simpa using (ξ.naturality (homOfLE hUV) (𝟙 V) le_rfl hUV s).symm
 
@@ -186,7 +186,7 @@ public theorem TopCat.Sheaf.inverseImageSectionFamilyHom_sectionFamily {X Y : To
     (G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type (max u v)))
     (ξ : TopCat.Sheaf.InverseImageSectionFamily.{u, v} f F G)
     (U : Opens X) (V : Opens Y) (hUV : U ≤ (Opens.map f).obj V)
-    (s : F.1.obj (op V)) :
+    (s : F.obj.obj (op V)) :
     (TopCat.Sheaf.inverseImageSectionFamily f F G
         (TopCat.Sheaf.inverseImageSectionFamilyHom f F G ξ)).app U V hUV s =
       ξ.app U V hUV s := by
@@ -206,7 +206,7 @@ morphism itself. -/
 public theorem TopCat.Sheaf.inverseImageSectionFamily_app_preimage {X Y : TopCat.{u}}
     (f : X ⟶ Y) (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Y) (Type (max u v)))
     (G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type (max u v)))
-    (α : (TopCat.Sheaf.inverseImage.{u, v} f).obj F ⟶ G) (V : Opens Y) (s : F.1.obj (op V)) :
+    (α : (TopCat.Sheaf.inverseImage.{u, v} f).obj F ⟶ G) (V : Opens Y) (s : F.obj.obj (op V)) :
     (TopCat.Sheaf.inverseImageSectionFamily f F G α).app ((Opens.map f).obj V) V le_rfl s =
       ((TopCat.Sheaf.inverseImagePushforwardAdjunction.{u, v} f).homEquiv F G α).hom.app
         (op V) s := by
@@ -221,10 +221,10 @@ public theorem TopCat.Sheaf.inverseImageSectionFamilyHom_unit_app {X Y : TopCat.
     (f : X ⟶ Y) (F : CategoryTheory.Sheaf (Opens.grothendieckTopology Y) (Type (max u v)))
     (G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type (max u v)))
     (ξ : TopCat.Sheaf.InverseImageSectionFamily.{u, v} f F G) (V : Opens Y)
-    (s : F.1.obj (op V)) :
-    ((TopCat.Sheaf.inverseImageSectionFamilyHom f F G ξ).1.app
+    (s : F.obj.obj (op V)) :
+    ((TopCat.Sheaf.inverseImageSectionFamilyHom f F G ξ).hom.app
         (op ((Opens.map f).obj V)))
-        ((((TopCat.Sheaf.inverseImagePushforwardAdjunction.{u, v} f).unit.app F).1.app
+        ((((TopCat.Sheaf.inverseImagePushforwardAdjunction.{u, v} f).unit.app F).hom.app
           (op V)) s) =
       ξ.app ((Opens.map f).obj V) V le_rfl s := by
   let adj := TopCat.Sheaf.inverseImagePushforwardAdjunction.{u, v} f
@@ -234,7 +234,7 @@ public theorem TopCat.Sheaf.inverseImageSectionFamilyHom_unit_app {X Y : TopCat.
   change (ConcreteCategory.hom ((adj.homEquiv F G α).hom.app (op V))) s =
     (ConcreteCategory.hom (α.hom.app (op ((Opens.map f).obj V))))
       ((ConcreteCategory.hom ((adj.unit.app F).hom.app (op V))) s) at hunit'
-  have hfamily : ((adj.homEquiv F G α).1.app (op V)) s =
+  have hfamily : ((adj.homEquiv F G α).hom.app (op V)) s =
       ξ.app ((Opens.map f).obj V) V le_rfl s :=
     (TopCat.Sheaf.inverseImageSectionFamily_app_preimage f F G α V s).symm.trans
       (TopCat.Sheaf.inverseImageSectionFamilyHom_sectionFamily f F G ξ _ V le_rfl s)
@@ -247,7 +247,7 @@ public theorem TopCat.Sheaf.inverseImageSectionFamily_ext {X Y : TopCat.{u}}
     (G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type (max u v)))
     {α β : (TopCat.Sheaf.inverseImage.{u, v} f).obj F ⟶ G}
     (h : ∀ (U : Opens X) (V : Opens Y) (hUV : U ≤ (Opens.map f).obj V)
-      (s : F.1.obj (op V)),
+      (s : F.obj.obj (op V)),
         (TopCat.Sheaf.inverseImageSectionFamily f F G α).app U V hUV s =
           (TopCat.Sheaf.inverseImageSectionFamily f F G β).app U V hUV s) : α = β := by
   apply ((TopCat.Sheaf.inverseImagePushforwardAdjunction.{u, v} f).homEquiv F G).injective

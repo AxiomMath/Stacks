@@ -3,6 +3,7 @@ module
 public import StacksFrontier.Algebra.Homology.DerivedCategory.ExactFunctorBoundedBelow
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.Cohomology
 public import StacksFrontier.Homology.DerivedIndexing.Basic
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Hypercohomology of abelian sheaves on a site

@@ -20,6 +20,8 @@ ringed-topos unit at the transported complex.
   namespace `Stacks.EtaleCohomology`.
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry

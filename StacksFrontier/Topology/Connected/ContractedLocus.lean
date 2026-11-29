@@ -163,7 +163,7 @@ private theorem IsPreconnected.subset_contractedLocus
   have hzc : IsClosed ({z} : Set X) := hzS T₀ hT₀ hzT₀ ▸ hSc T₀ hT₀
   set B := ⋃₀ {T | T ∈ S ∧ z ∉ T}
   have hBc : IsClosed B :=
-    (hSfin.subset fun _ h ↦ h.1).isClosed_sUnion fun T hT ↦ hSc T hT.1
+    (hSfin.subset (sep_subset S (z ∉ ·))).isClosed_sUnion fun T hT ↦ hSc T hT.1
   have hcover : F ⊆ {z} ∪ B := by
     intro w hw
     rw [hFS] at hw

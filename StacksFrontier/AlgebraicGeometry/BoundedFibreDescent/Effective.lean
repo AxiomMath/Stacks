@@ -207,7 +207,7 @@ private lemma groupoidClass_subset_range (v : E.over.left) :
     groupoidClass E v ⊆
       Set.range (fun w : {w : (pullback f (E.over.hom ≫ f) : Scheme.{u}) //
           (pullback.snd f (E.over.hom ≫ f)) w = v} =>
-        pullback.fst (E.over.hom ≫ f) f (E.transitionPullbackIso.inv w.1)) := by
+        pullback.fst (E.over.hom ≫ f) f (E.transitionPullbackIso.inv w.val)) := by
   rintro x ⟨r, hr, rfl⟩
   have hsrc := descentDatumGroupoid_source_left_apply E r
   have htgt := descentDatumGroupoid_target_left_apply E r
@@ -278,7 +278,7 @@ private lemma exists_isTransitionInvariant_isAffineOpen_mem {d : ℕ} [IsFiniteL
       ∃ g : Fin d → E.over.left, (∀ i, g i ∈ groupoidClass E v) ∧
         ∀ t ∈ groupoidClass E v, ∃ i, g i = t := by
     refine ⟨fun i => ((Function.invFun emb (ULift.up i) : groupoidClass E v) : E.over.left),
-      fun i => (Function.invFun emb (ULift.up i)).2, fun t ht => ⟨(emb ⟨t, ht⟩).down, ?_⟩⟩
+      fun i => (Function.invFun emb (ULift.up i)).property, fun t ht => ⟨(emb ⟨t, ht⟩).down, ?_⟩⟩
     change ((Function.invFun emb (emb ⟨t, ht⟩) : groupoidClass E v) : E.over.left) = t
     rw [Function.leftInverse_invFun emb.injective ⟨t, ht⟩]
   obtain ⟨U, hUaff, hUmem⟩ :=
@@ -346,7 +346,7 @@ theorem exists_isTransitionInvariant_isAffineOpen_mem_le_preimage
     intro y w hw
     obtain ⟨U, hUaff, hUmem⟩ := hV y (fun i => V₀.ι.base (w i)) hw
     obtain ⟨r, hr1, hr2⟩ := hUaff.exists_basicOpen_subset_of_finite (Set.finite_range _)
-      (Set.range_subset_iff.2 hUmem) V₀ (Set.range_subset_iff.2 fun i => (w i).2)
+      (Set.range_subset_iff.2 hUmem) V₀ (Set.range_subset_iff.2 fun i => (w i).property)
     refine ⟨V₀.ι ⁻¹ᵁ D.over.left.basicOpen r,
       (hUaff.basicOpen r).preimage_of_isOpenImmersion V₀.ι ?_, fun i => hr1 ⟨i, rfl⟩⟩
     rwa [Scheme.Opens.opensRange_ι]
@@ -529,7 +529,7 @@ theorem isEffective_of_cardinalMk_geometricFibre_le
   have : IsAffine (D.restrictOpen W hW).over.left := hWaff
   refine isEffective_of_isAffine_of_le_preimage ‹Surjective f› hflat
     (D.restrictOpen W hW) Y₀ hY₀ ?_
-  exact top_le_iff.mp fun z _ => hWle z.2
+  exact top_le_iff.mp fun z _ => hWle z.property
 
 /-! ### Removing the bound on the fibres -/
 
@@ -613,7 +613,7 @@ theorem isEffective_of_forall_exists_isAffineOpen
   set E : DescentDatum f := D.restrictOpen V₀ hV₀
   have : IsClosedImmersion V₀.ι := isClosedImmersion_ι_preimage (D.over.hom ≫ f) (Z d) (hZclosed d)
   refine isEffective_of_le_preimage_of_isFiniteLocallyFreeOfRank E (Z d) d (hZclosed d)
-    (hZrank d) (top_le_iff.mp fun t _ => t.2) fun y w hw => ?_
+    (hZrank d) (top_le_iff.mp fun t _ => t.property) fun y w hw => ?_
   obtain ⟨U, hU, hUmem⟩ := hV d y (fun i => V₀.ι.base (w i)) hw
   exact ⟨V₀.ι ⁻¹ᵁ U, hU.preimage V₀.ι, hUmem⟩
 

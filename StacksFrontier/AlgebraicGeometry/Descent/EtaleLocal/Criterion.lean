@@ -137,7 +137,7 @@ affine schemes is an affine open. -/
 private theorem etale_diagonal_complement_isAffine
     {Y Z : Scheme.{u}} (g : Y ⟶ Z) [IsAffine Y] [IsAffine Z] [Etale g] :
     ∃ U : (Limits.pullback.diagonalObj (C := Scheme) g).Opens,
-      U.1 =
+      U.carrier =
         (Set.range (Limits.pullback.diagonal g).base)ᶜ ∧ IsAffine U.toScheme :=
   clopen_range_complement_isAffine (Limits.pullback.diagonal g) (etale_diagonal_range_isClopen g)
 
@@ -160,7 +160,7 @@ private theorem etale_diagonal_complement_bounds
     {Y Z : Scheme.{u}} (g : Y ⟶ Z) [IsAffine Y] [IsAffine Z] [Etale g]
     (n : ℕ) (h : BoundsFiberDegrees g (n : ℤ)) :
     ∃ U : (Limits.pullback.diagonalObj g).Opens,
-      U.1 = (Set.range (Limits.pullback.diagonal g).base)ᶜ ∧ IsAffine U.toScheme ∧
+      U.carrier = (Set.range (Limits.pullback.diagonal g).base)ᶜ ∧ IsAffine U.toScheme ∧
       BoundsFiberDegrees (U.ι ≫ Limits.pullback.snd g g) ((n - 1 : ℕ) : ℤ) := by
   classical
   obtain ⟨U, hU, hUA⟩ := etale_diagonal_complement_isAffine g
@@ -189,7 +189,8 @@ private theorem etale_diagonal_complement_bounds
     have hFp := etale_boundsFiberDegrees_fieldFibers p n hp K z
     let p₀ : F → Prop := fun x => x = x₀
     have hp₀ : ∃ x, p₀ x := ⟨x₀, rfl⟩
-    have hsub : Subsingleton {x : F // p₀ x} := ⟨fun a b => Subtype.ext (a.2.trans b.2.symm)⟩
+    have hsub : Subsingleton {x : F // p₀ x} := ⟨fun a b =>
+        Subtype.ext (a.property.trans b.property.symm)⟩
     have hne : ∀ x : F', j.base x ≠ x₀ := by
       intro x hx
       have heq : U.ι.base (Limits.pullback.snd z q x) =
@@ -244,7 +245,7 @@ private theorem etale_affine_universallyInjective_of_bound_one
   have hEmpty : IsEmpty U.toScheme := etale_bounds_zero_source_isEmpty _ (by simpa using hq)
   refine (UniversallyInjective.iff_diagonal g).2 ⟨fun x => ?_⟩
   by_contra hx
-  have hxU : x ∈ U.1 := by
+  have hxU : x ∈ U.carrier := by
     rw [hU]
     simpa using hx
   exact hEmpty.false ⟨x, hxU⟩
@@ -308,7 +309,7 @@ private theorem exists_surjective_etale_comp_ι_eq
   refine ⟨O, _, ?_, ⟨fun z => ?_⟩, hgOι⟩
   · have : Etale (g.resLE O ⊤ hgRange) := inferInstance
     infer_instance
-  · obtain ⟨y, hy⟩ := z.2
+  · obtain ⟨y, hy⟩ := z.property
     exact ⟨y, Subtype.ext ((congrArg (fun a : Y ⟶ Z => a y) hgOι).trans hy)⟩
 
 /-- For a property étale local on both source and target separately and stable under
@@ -323,7 +324,7 @@ private theorem postcomp_etale_affine_bound
     (f : X ⟶ Y) (hf : P f) (g : Y ⟶ Z) [Etale g]
     (n : ℕ) (hn : BoundsFiberDegrees g (n : ℤ)) : P (f ≫ g) := by
   induction n using Nat.strong_induction_on generalizing X Y Z f g with
-  | h n ih =>
+  | ind n ih =>
     obtain rfl | rfl | hn2 : n = 0 ∨ n = 1 ∨ 2 ≤ n := by omega
     · have hEmpty : IsEmpty Y := etale_bounds_zero_source_isEmpty g (by simpa using hn)
       have : IsEmpty X := ⟨fun x => hEmpty.false (f x)⟩
@@ -353,7 +354,7 @@ private theorem postcomp_etale_affine_bound
           by_cases ht : t ∈ Set.range d.base
           · obtain ⟨y, hy⟩ := ht
             exact ⟨false, y, hy⟩
-          · have htu : t ∈ U.1 := by
+          · have htu : t ∈ U.carrier := by
               rw [hU]
               simpa using ht
             exact ⟨true, ⟨t, htu⟩, rfl⟩)

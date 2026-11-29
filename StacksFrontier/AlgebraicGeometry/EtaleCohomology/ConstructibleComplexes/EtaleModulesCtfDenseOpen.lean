@@ -91,10 +91,10 @@ theorem isFiniteProjectiveLocallyConstant_of_jointlySurjective {S : B.Scheme} {�
             (ModuleCat.{max (u + 1) r} Λ) (X' p)).obj H) := by
     rintro ⟨i, k⟩
     obtain ⟨E, hfin, hproj, ⟨e⟩⟩ := hc i k
-    have : HasWeakSheafify (SmallEtale.topology B (V i k).obj.left.1 (V i k).obj.left.property)
+    have : HasWeakSheafify (SmallEtale.topology B (V i k).obj.left.obj (V i k).obj.left.property)
         (ModuleCat.{max (u + 1) r} Λ) :=
       hasWeakSheafify_smallEtale_of_over B (T i).obj (T i).property (V i k) _
-    have : HasWeakSheafify (SmallEtale.topology B (X' ⟨i, k⟩).obj.left.1
+    have : HasWeakSheafify (SmallEtale.topology B (X' ⟨i, k⟩).obj.left.obj
         (X' ⟨i, k⟩).obj.left.property) (ModuleCat.{max (u + 1) r} Λ) :=
       hasWeakSheafify_smallEtale_of_over B S.obj S.property (X' ⟨i, k⟩) _
     obtain ⟨c⟩ := (nonempty_constantSheafIso_over_iff B (T i).obj (T i).property (V i k) _ _
@@ -126,7 +126,7 @@ theorem exists_dense_isOpenImmersion_isFiniteProjectiveLocallyConstant (X : B.Sc
             (SmallEtale.topology B O.obj O.property)).obj (G j)) := by
   choose O o ho hηo hloc using fun (η : genericPoints X.obj) (j : ι) =>
     exists_isOpenImmersion_isFiniteProjectiveLocallyConstant_of_isConstructibleFlatModuleSheaf
-      B Λ X (G j) (hG j) η.2
+      B Λ X (G j) (hG j) η.property
   let P : genericPoints X.obj → X.obj.Opens := fun η =>
     ⟨⋂ j, Set.range (B.inclusion.map (o η j)).base,
       isOpen_iInter_of_finite fun j => IsOpenImmersion.isOpen_range (B.inclusion.map (o η j))⟩
@@ -149,8 +149,8 @@ theorem exists_dense_isOpenImmersion_isFiniteProjectiveLocallyConstant (X : B.Sc
     inferInstanceAs (Etale (X.obj.homOfLE (hPV η)))
   refine isFiniteProjectiveLocallyConstant_of_jointlySurjective B Λ (fun η => Ob (P η)) g
     (fun x => ?_) _ (fun η => ?_)
-  · obtain ⟨η, hη⟩ := Set.mem_iUnion.1 x.2
-    exact ⟨η, ⟨x.1, hη⟩, Subtype.ext (Scheme.homOfLE_apply (X := X.obj) (hPV η) ⟨x.1, hη⟩)⟩
+  · obtain ⟨η, hη⟩ := Set.mem_iUnion.1 x.property
+    exact ⟨η, ⟨x.val, hη⟩, Subtype.ext (Scheme.homOfLE_apply (X := X.obj) (hPV η) ⟨x.val, hη⟩)⟩
   · have hsub : Set.range (P η).ι.base ⊆ Set.range (B.inclusion.map (o η j)).base := by
       intro x hx
       have hx' : x ∈ (P η : Set X.obj) := (Scheme.Opens.range_ι (P η)) ▸ hx

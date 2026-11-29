@@ -68,37 +68,6 @@ open HomologicalComplex ComplexShape
 
 universe u
 
-namespace StacksDraft.StupidTruncation
-
-variable {A : Type*} [Category* A] [Abelian A]
-
-/-- **The inclusion of a brutal truncation is an epimorphism on cohomology in the truncation
-degree.** The cycles of `σ^{≥a}K` and of `K` in degree `a` agree, and the cohomology of `σ^{≥a}K`
-in degree `a` is all of its cycles. -/
-theorem epi_homologyMap_ιStupidTruncGE (K : CochainComplex A ℤ) (a : ℤ) :
-    Epi (HomologicalComplex.homologyMap (ιStupidTrunc K (embeddingUpIntGE a)) a) := by
-  have h₂ : IsIso ((ιStupidTrunc K (embeddingUpIntGE a)).f a) := by
-    rw [ιStupidTruncGE_f K a a le_rfl]
-    infer_instance
-  have h₃ : IsIso ((ιStupidTrunc K (embeddingUpIntGE a)).f (a + 1)) := by
-    rw [ιStupidTruncGE_f K a (a + 1) (by omega)]
-    infer_instance
-  have hc : IsIso (HomologicalComplex.cyclesMap (ιStupidTrunc K (embeddingUpIntGE a)) a) := by
-    refine ShortComplex.isIso_cyclesMap_of_isIso_of_mono'
-      ((HomologicalComplex.shortComplexFunctor A (ComplexShape.up ℤ) a).map
-        (ιStupidTrunc K (embeddingUpIntGE a))) h₂ ?_
-    change Mono ((ιStupidTrunc K (embeddingUpIntGE a)).f ((ComplexShape.up ℤ).next a))
-    rw [CochainComplex.next]
-    infer_instance
-  have : Epi (HomologicalComplex.homologyπ (K.stupidTrunc (embeddingUpIntGE a)) a ≫
-      HomologicalComplex.homologyMap (ιStupidTrunc K (embeddingUpIntGE a)) a) := by
-    rw [HomologicalComplex.homologyπ_naturality]
-    infer_instance
-  exact epi_of_epi (HomologicalComplex.homologyπ _ a) _
-
-end StacksDraft.StupidTruncation
-
-
 namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.DerivedMonoidal
@@ -239,9 +208,9 @@ theorem isPseudoCoherentFrom_Q_of_stupidTruncGE
   refine ⟨P, hP, α ≫ Fc.map ι, isIso_and_epi_homologyMap_comp _ _ k ⟨hα, hαk⟩ ⟨fun i hi => ?_, ?_⟩⟩
   · have : QuasiIsoAt ι i :=
       (quasiIsoAt_iff_isIso_homologyMap _ _).2
-        (StacksDraft.StupidTruncation.isIso_homologyMap_ιStupidTruncGE K k i hi)
+        (K.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE k i hi)
     exact (quasiIsoAt_iff_isIso_homologyMap _ _).1 inferInstance
-  · have hι := StacksDraft.StupidTruncation.epi_homologyMap_ιStupidTruncGE K k
+  · have hι := K.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE k
     change Epi ((F.mapShortComplex ⋙ ShortComplex.homologyFunctor _).map
       ((HomologicalComplex.shortComplexFunctor _ _ k).map ι))
     rw [epi_map_iff_of_natIso (ShortComplex.homologyFunctorIso F)]
@@ -529,8 +498,8 @@ theorem isPseudoCoherentFrom_sub_one_of_isPseudoCoherentFrom
       (by rw [ComplexShape.notMem_range_embeddingUpIntGE_iff]; lia)
   let β := ιStupidTrunc P (embeddingUpIntGE m) ≫ α
   have hβ := isIso_and_epi_homologyMap_comp (ιStupidTrunc P (embeddingUpIntGE m)) α m
-    ⟨StacksDraft.StupidTruncation.isIso_homologyMap_ιStupidTruncGE P m,
-      StacksDraft.StupidTruncation.epi_homologyMap_ιStupidTruncGE P m⟩ ⟨hα, hαm⟩
+    ⟨P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE m,
+      P.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE m⟩ ⟨hα, hαm⟩
   refine isPseudoCoherentFrom_sub_one_of_approximation (X.over V)
     ((restriction X V).mapDerivedCategory.obj M) ((restriction X V).mapDerivedCategory.obj N)
     (exactPairingRestrict X V M N pair) m E

@@ -428,36 +428,36 @@ public theorem automorphismsLiftAlong_continuousDeformationCategory
     (continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀)
   intro source target ringMap hsurjective first second arrow harrow automorphism
   let := harrow
-  let := automorphism.hom.2
-  have hvertical : automorphism.hom.1.left.hom.base = 𝟙 _ := by
-    have hv := IsHomLift.fac' p (𝟙 target) automorphism.hom.1
-    change automorphism.hom.1.left.hom.base =
-      eqToHom second.2 ≫ 𝟙 target ≫ eqToHom second.2.symm at hv
+  let := automorphism.hom.property
+  have hvertical : automorphism.hom.val.left.hom.base = 𝟙 _ := by
+    have hv := IsHomLift.fac' p (𝟙 target) automorphism.hom.val
+    change automorphism.hom.val.left.hom.base =
+      eqToHom second.property ≫ 𝟙 target ≫ eqToHom second.property.symm at hv
     exact hv.trans (by
       rw [Category.id_comp]
       exact (eqToHom_trans _ _).trans (eqToHom_refl _ _))
   obtain ⟨scalar, hmap, hresidue⟩ := scalar_of_vertical_deformationHom
-    ρ₀ hρ₀ h second.1 automorphism.hom.1 hvertical
-  have hunit : IsUnit scalar := isUnit_of_map_unit second.1.hom.hom.base.hom scalar
+    ρ₀ hρ₀ h second.val automorphism.hom.val hvertical
+  have hunit : IsUnit scalar := isUnit_of_map_unit second.val.hom.hom.base.hom scalar
     (hresidue.symm ▸ isUnit_one)
   have hsurj : Function.Surjective arrow.left.hom.base.hom :=
     surjective_map_of_lift p ringMap arrow hsurjective
   obtain ⟨liftedScalar, hlifted⟩ := hsurj scalar
   have hliftedUnit : IsUnit liftedScalar :=
     isUnit_of_map_unit arrow.left.hom.base.hom liftedScalar (hlifted.symm ▸ hunit)
-  have hliftedResidue : first.1.hom.hom.base.hom liftedScalar = 1 := by
+  have hliftedResidue : first.val.hom.hom.base.hom liftedScalar = 1 := by
     have hw := congrArg (fun morphism => morphism.hom.base.hom liftedScalar) arrow.w
-    change second.1.hom.hom.base.hom (arrow.left.hom.base.hom liftedScalar) =
-      first.1.hom.hom.base.hom liftedScalar at hw
+    change second.val.hom.hom.base.hom (arrow.left.hom.base.hom liftedScalar) =
+      first.val.hom.hom.base.hom liftedScalar at hw
     rw [hlifted, hresidue] at hw
     exact hw.symm
-  let liftedHom := scalarDeformationHom ρ₀ hρ₀ first.1 hliftedUnit.unit hliftedResidue
+  let liftedHom := scalarDeformationHom ρ₀ hρ₀ first.val hliftedUnit.unit hliftedResidue
   have hprojection : p.map liftedHom = 𝟙 _ := rfl
   let : p.IsHomLift (𝟙 source) liftedHom :=
-    IsHomLift.of_fac p (𝟙 source) liftedHom first.2 first.2 (by simp [hprojection])
+    IsHomLift.of_fac p (𝟙 source) liftedHom first.property first.property (by simp [hprojection])
   let fiberHom : first ⟶ first := ⟨liftedHom, inferInstance⟩
   have : IsIso liftedHom :=
-    isIso_scalarDeformationHom V ρ₀ hρ₀ first.1 hliftedUnit.unit hliftedResidue
+    isIso_scalarDeformationHom V ρ₀ hρ₀ first.val hliftedUnit.unit hliftedResidue
   let : p.IsHomLift (𝟙 source) (inv liftedHom) := by
     simpa using IsHomLift.inv p (𝟙 source) liftedHom
   let fiberInverse : first ⟶ first := ⟨inv liftedHom, inferInstance⟩
@@ -467,11 +467,11 @@ public theorem automorphismsLiftAlong_continuousDeformationCategory
   apply ObjectProperty.hom_ext
   apply Hom.ext
   · change (𝟙 _ ≫ arrow.left.hom.base) =
-      arrow.left.hom.base ≫ automorphism.hom.1.left.hom.base
+      arrow.left.hom.base ≫ automorphism.hom.val.left.hom.base
     simp [hvertical]
   · ext vector
     change arrow.left.hom.map (liftedScalar • vector) =
-      automorphism.hom.1.left.hom.map (arrow.left.hom.map vector)
+      automorphism.hom.val.left.hom.map (arrow.left.hom.map vector)
     rw [arrow.left.hom.map_smul, hlifted, hmap]
 
 /-- **The functor of isomorphism classes of deformations of a continuous representation is a

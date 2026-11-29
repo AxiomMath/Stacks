@@ -199,11 +199,11 @@ end Stacks.SheafOfModules.Strict
 
 namespace Stacks.SheafOfModules.RingedToposPullback
 
-open _root_.AlgebraicGeometry (RingedTopos)
+open _root_.AlgebraicGeometry (RingedSite)
 open _root_.Stacks.Sheaves.RingedToposModules (RingedToposHom)
 open _root_.Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
-variable {Xt : RingedTopos.{v, u, w}} {Yt : RingedTopos.{v', u', w'}}
+variable {Xt : RingedSite.{u, v, w}} {Yt : RingedSite.{u', v', w'}}
   [Xt.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Yt.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Xt.J.HasSheafCompose (forget RingCat.{w})] [Yt.J.HasSheafCompose (forget RingCat.{w'})]
@@ -250,7 +250,7 @@ theorem baseTensorComparison_braiding (τ : SiteKind) (M N : S.Modules) :
         baseTensorComparison B S hS τ N M =
       baseTensorComparison B S hS τ M N ≫
         (tensorProductBraiding (baseRingedSite B S hS τ).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2
+          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property
           ((basePullbackModules B S hS τ).obj M)
           ((basePullbackModules B S hS τ).obj N)).hom :=
   Stacks.SheafOfModules.RingedToposPullback.pullbackTensorComparison_braiding'
@@ -268,7 +268,7 @@ theorem baseAssociatedModuleTensorIso'_hom' (τ : SiteKind) (M N : S.Modules) :
               (zariskiStructureIsSheaf S)⟩).obj M).obj N)) ≫
         baseTensorComparison B S hS τ M N ≫
         (tensorProductBifunctor (baseRingedSite B S hS τ).O.obj
-              (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2).map
+              (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property).map
           (X := ((basePullbackModules B S hS τ).obj M, (basePullbackModules B S hS τ).obj N))
           (Y := ((baseAssociatedModule B S hS τ).obj M, (baseAssociatedModule B S hS τ).obj N))
           ((pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app M,
@@ -292,7 +292,7 @@ matched here exhausts the heartbeat budget at `whnf`, while each crossing on its
 public theorem baseAssociatedModuleTensorIso'_braiding (τ : SiteKind) :
     Stacks.SheafOfModules.TensorPowerTransport.TensorIsoBraiding S.presheaf
       (zariskiStructureIsSheaf S) (baseRingedSite B S hS τ).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2
+      (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property
       (baseAssociatedModule B S hS τ)
       (baseAssociatedModuleTensorIso' B S hS τ) :=
   fun A D =>
@@ -305,22 +305,22 @@ public theorem baseAssociatedModuleTensorIso'_braiding (τ : SiteKind) :
         ⟨(baseRingedSite B S hS τ).O.obj,
           Presheaf.isSheaf_of_isSheaf_comp _ (baseRingedSite B S hS τ).O.obj
             (forget₂ CommRingCat RingCat)
-            (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2⟩).obj
+            (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property⟩).obj
           tensorLeft).obj tensorRight)))
       (fun X X' Y Y' u v =>
         (tensorProductBifunctor (baseRingedSite B S hS τ).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2).map
+          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property).map
             (X := (X, Y)) (Y := (X', Y')) (u, v))
       (tensorProductBraiding S.presheaf (zariskiStructureIsSheaf S))
       (tensorProductBraiding (baseRingedSite B S hS τ).O.obj
-        (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property)
       (baseTensorComparison B S hS τ)
       (fun M N => (baseAssociatedModuleTensorIso' B S hS τ M N).hom)
       (baseAssociatedModuleTensorIso'_hom' B S hS τ)
       (fun _ _ _ _ u v =>
         Stacks.SheafOfModules.Invertible.tensorProductBraiding_naturality_bifunctorMap
           (baseRingedSite B S hS τ).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2 u v)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property u v)
       (baseTensorComparison_braiding B S hS τ)
       A D
 

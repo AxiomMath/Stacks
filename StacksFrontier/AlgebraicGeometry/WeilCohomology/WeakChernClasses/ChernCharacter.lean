@@ -66,7 +66,7 @@ structure IsChernCharacter (𝔚 : ChernSetup.{u, v, v₁, w} C S)
   coefficientwise. -/
   invertible : ∀ (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (n : ℕ),
+      (S.obj X).ringCatSheaf.property L) (n : ℕ),
     ch X (VectorBundleKZero.classOf (S.obj X) L) n =
       algebraMap ℚ (𝔚.A X) ((n.factorial : ℚ)⁻¹) *
         𝔚.c₁ X (picardClassOf (S.obj X) L hL) ^ n

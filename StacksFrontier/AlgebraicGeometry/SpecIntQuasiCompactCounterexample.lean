@@ -230,9 +230,9 @@ private theorem primeLocalizationToSpecInt_factors (A : Set Nat.Primes)
     primeLocalizationAwayMap_comp A p hp]
 
 private noncomputable def closedPrimePoint (p : Nat.Primes) : PrimeSpectrum ℤ := by
-  have hnz : (p.val : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr p.2.ne_zero
+  have hnz : (p.val : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr p.property.ne_zero
   have hp : Prime (p.val : ℤ) :=
-    (Nat.prime_iff_prime_int (p := (p.val : ℕ))).mp p.2
+    (Nat.prime_iff_prime_int (p := (p.val : ℕ))).mp p.property
   have hI : (Ideal.span {(p.val : ℤ)}).IsPrime :=
     (Ideal.span_singleton_prime hnz).2 hp
   exact ⟨Ideal.span {(p.val : ℤ)}, hI⟩
@@ -281,8 +281,8 @@ private abbrev primeLocalizationOver (R : Type*) [CommRing R] [Algebra ℤ R]
 private theorem false_of_ne_primes_mem_prime {R : Type*} [CommRing R] [Algebra ℤ R]
     {x : PrimeSpectrum R} {p q : Nat.Primes} (hpq : p ≠ q)
     (hp : algebraMap ℤ R p.val ∈ x.asIdeal) (hq : algebraMap ℤ R q.val ∈ x.asIdeal) : False :=
-  x.2.notMem_of_isCoprime_of_mem
-    (((Nat.coprime_primes p.2 q.2).2 fun h => hpq (Subtype.ext h)).isCoprime.map
+  x.isPrime.notMem_of_isCoprime_of_mem
+    (((Nat.coprime_primes p.property q.property).2 fun h => hpq (Subtype.ext h)).isCoprime.map
       (algebraMap ℤ R)) hp hq
 
 private theorem finite_primes_mem_prime_over {R : Type*} [CommRing R] [Algebra ℤ R]
@@ -307,7 +307,7 @@ private theorem primeLocalizationOver_range {R : Type*} [CommRing R] [Algebra �
   ext x
   rw [PrimeSpectrum.localization_comap_range (primeLocalizationOver R A)
     (primeLocalizationSubmonoidOver R A)]
-  let : x.asIdeal.IsPrime := x.2
+  let : x.asIdeal.IsPrime := x.isPrime
   constructor
   · intro h p hp
     apply Set.disjoint_left.mp h
@@ -350,7 +350,7 @@ private theorem isClosed_of_primeLocalizationOver_preimage {R : Type*} [CommRing
   have hV (p) : @IsOpen _ (constructibleTopology (PrimeSpectrum R)) (V p) := by
     rw [hVeq]
     exact (@IsClopen.compl _ (constructibleTopology (PrimeSpectrum R)) _
-      ((PrimeSpectrum.isCompact_basicOpen _).isClopen_constructibleTopology
+      ((PrimeSpectrum.isCompact_basicOpen _).isClopen_constructibleTopology_of_isOpen
         (PrimeSpectrum.basicOpen _).isOpen)).2
   have hd : Pairwise fun p q => Disjoint (V p) (V q) := fun p q hpq =>
     Set.disjoint_left.2 fun _ hp hq => false_of_ne_primes_mem_prime hpq hp hq
@@ -467,12 +467,12 @@ private theorem exists_eq_mk_of_fraction_on_primeLocalizationOver
     rw [hrep q (submonoid_le_primeCompl_comap (primeLocalizationSubmonoidOver R A.val) z)]
     exact LocalizedModule.mk_eq.mpr ⟨⟨t.val, ht'⟩, ht⟩
   let sectionTop : (structureSheafInType R M).obj.obj (Opposite.op ⊤) :=
-    ⟨fun x => v x.1, by
+    ⟨fun x => v x.val, by
       intro x
-      obtain ⟨A, hle⟩ := exists_index_submonoid_le_primeCompl x.1
+      obtain ⟨A, hle⟩ := exists_index_submonoid_le_primeCompl x.val
       obtain ⟨m, s, hs, hrep⟩ := hv A
       let W : TopologicalSpace.Opens (PrimeSpectrum R) := ⟨E m s, hE m s⟩
-      refine ⟨W, ⟨hle hs, hrep x.1 hle⟩, homOfLE le_top, m, s, ?_⟩
+      refine ⟨W, ⟨hle hs, hrep x.val hle⟩, homOfLE le_top, m, s, ?_⟩
       intro z
       exact z.property⟩
   obtain ⟨m, hm⟩ := StructureSheaf.toOpenₗ_top_bijective.surjective sectionTop

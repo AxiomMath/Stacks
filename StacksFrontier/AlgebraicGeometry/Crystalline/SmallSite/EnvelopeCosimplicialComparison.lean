@@ -50,6 +50,13 @@ two.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -234,9 +241,9 @@ theorem envelopeCosimplicialRingMapThickening_coprojection {n m : SimplexCategor
         ((completedEnvelopeThickening s g hg).presentationMap p)) =
     (completedEnvelopeCoprojection s g hg m.len (φ.toOrderHom j)).hom.toRingHom
       ((completedEnvelopeThickening s g hg).presentationMap p)
-  rw [(completedEnvelopeCoprojections s g hg n.len).2 j p,
+  rw [(completedEnvelopeCoprojections s g hg n.len).property j p,
     envelopeCosimplicialRingMapHom_presentationMap,
-    (completedEnvelopeCoprojections s g hg m.len).2 (φ.toOrderHom j) p,
+    (completedEnvelopeCoprojections s g hg m.len).property (φ.toOrderHom j) p,
     rename_simplexVariableMap_mvPolynomialCoprojection]
 
 /-- **The structure map of `Crystalline.envelopeCosimplicial` is the transported structure map of

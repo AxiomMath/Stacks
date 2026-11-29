@@ -89,7 +89,7 @@ lemma isContinuous_homDualRepresentation (M : Stacks.Injectives.ContinuousModule
     { carrier := {γ | homDualRepresentation R A M γ ψ = ψ}
       mul_mem' := fun {a b} ha hb ↦ by
         change homDualRepresentation R A M (a * b) ψ = ψ
-        rw [map_mul, Module.End.mul_apply, show homDualRepresentation R A M b ψ = ψ from hb, ha]
+        rw [map_mul, mul_apply_eq_comp, show homDualRepresentation R A M b ψ = ψ from hb, ha]
       one_mem' := by
         change homDualRepresentation R A M 1 ψ = ψ
         rw [map_one]
@@ -97,7 +97,7 @@ lemma isContinuous_homDualRepresentation (M : Stacks.Injectives.ContinuousModule
       inv_mem' := fun {a} ha ↦ by
         change homDualRepresentation R A M a⁻¹ ψ = ψ
         conv_lhs => rw [← (show homDualRepresentation R A M a ψ = ψ from ha)]
-        rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+        rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]
         rfl }
   change IsOpen (H : Set Γ)
   let O : Set Γ := ⋂ m : M.obj.obj.V, ({γ | (M.obj.obj.ρ γ).asHom.hom m = m} ∩

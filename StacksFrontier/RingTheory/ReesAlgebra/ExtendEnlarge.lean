@@ -104,8 +104,8 @@ public lemma degreeMap_of_restrictsSplitting (J : Ideal A) {c d : ℕ} (hcd : c 
       have hval : ((phiOnPow (J ^ d) ψ j n ⟨x, hxd⟩ : ↥((J ^ d : Ideal A) ^ n)) : A) =
           ((phiOnPow (J ^ c) φ j n ⟨x, hxc⟩ : ↥((J ^ c : Ideal A) ^ n)) : A) :=
         h j x (Ideal.pow_le_self (by omega) hxd)
-      refine congrArg (· * MvPolynomial.X j) ((ih _ (phiOnPow _ ψ j n ⟨x, hxd⟩).2
-        (hval ▸ (phiOnPow _ φ j n ⟨x, hxc⟩).2)).trans (congrArg _ (Subtype.ext hval)))
+      refine congrArg (· * MvPolynomial.X j) ((ih _ (phiOnPow _ ψ j n ⟨x, hxd⟩).property
+        (hval ▸ (phiOnPow _ φ j n ⟨x, hxc⟩).property)).trans (congrArg _ (Subtype.ext hval)))
 
 /-- **The extension is unchanged by an enlargement of the exponent**, on an element of the Rees
 algebra supported in a single degree. -/
@@ -134,7 +134,7 @@ public def extendCoeff (J : Ideal A) (d n : ℕ) (φ : Fin r → (J ^ d : Ideal 
     rw [map_add (degreeMap (J ^ d) φ n), AddMonoidAlgebra.coeff_add]
     rfl
   map_smul' a x := by
-    rw [map_smul (degreeMap (J ^ d) φ n), MvPolynomial.coeff_smul]
+    rw [map_smul (degreeMap (J ^ d) φ n), AddMonoidAlgebra.coeff_smul_apply]
     rfl
 
 /-- `Stacks.ReesAlgebra.extendCoeff` is the coefficient of the extension that it is meant to

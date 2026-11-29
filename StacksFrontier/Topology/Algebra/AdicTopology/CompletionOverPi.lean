@@ -73,11 +73,11 @@ abbrev stageComponent (J : WeakIdealOfDefinitionIndex B) (s : σ) :
 
 /-- The map from the completion of the product to the completion of one factor. -/
 def toComponent (s : σ) : CompletionOver (RingHom.pi g) →+* CompletionOver (g s) where
-  toFun x := ⟨fun J ↦ stageComponent g J s (x.1 J), by
+  toFun x := ⟨fun J ↦ stageComponent g J s (x.val J), by
     intro J K h
     dsimp only
-    rw [← x.2 J K h]
-    obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (x.1 J)
+    rw [← x.property J K h]
+    obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (x.val J)
     rw [← hy]
     rfl⟩
   map_one' := Subtype.ext (funext fun J ↦ map_one _)
@@ -94,31 +94,31 @@ omit [Finite σ] in
 of `x`. -/
 theorem toPi_apply_apply (x : CompletionOver (RingHom.pi g)) (s : σ)
     (J : WeakIdealOfDefinitionIndex B) :
-    ((toPi g x) s).1 J = stageComponent g J s (x.1 J) := rfl
+    ((toPi g x) s).val J = stageComponent g J s (x.val J) := rfl
 
 /-- The map from the completion of the product to the product of the completions is injective. -/
 theorem injective_toPi : Function.Injective (toPi g) := by
   refine (injective_iff_map_eq_zero _).mpr fun x hx ↦ Subtype.ext (funext fun J ↦ ?_)
-  obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (x.1 J)
-  have h : ∀ s, y s ∈ J.1.map (g s) := fun s ↦ by
-    have := congrArg (fun z ↦ (z s).1 J) hx
+  obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (x.val J)
+  have h : ∀ s, y s ∈ J.val.map (g s) := fun s ↦ by
+    have := congrArg (fun z ↦ (z s).val J) hx
     simp only [toPi_apply_apply, ← hy] at this
     exact Ideal.Quotient.eq_zero_iff_mem.mp this
-  change x.1 J = 0
+  change x.val J = 0
   rw [← hy]
-  exact Ideal.Quotient.eq_zero_iff_mem.mpr ((mem_map_pi_iff g J.1 y).mpr h)
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr ((mem_map_pi_iff g J.val y).mpr h)
 
 /-- The `J`-th stage of a preimage under `toPi`. -/
 def ofPiStage (y : ∀ s, CompletionOver (g s)) (J : WeakIdealOfDefinitionIndex B) :
     (∀ s, A s) ⧸ extendedIdeal (RingHom.pi g) J :=
-  Ideal.Quotient.mk _ fun s ↦ ((y s).1 J).out
+  Ideal.Quotient.mk _ fun s ↦ ((y s).val J).out
 
 omit [Finite σ] in
 /-- The components of `ofPiStage g y J` are the `J`-th stages of the `y s`. -/
 theorem stageComponent_ofPiStage (y : ∀ s, CompletionOver (g s))
     (J : WeakIdealOfDefinitionIndex B) (s : σ) :
-    stageComponent g J s (ofPiStage g y J) = (y s).1 J := by
-  change Ideal.Quotient.mk _ (((y s).1 J).out) = _
+    stageComponent g J s (ofPiStage g y J) = (y s).val J := by
+  change Ideal.Quotient.mk _ (((y s).val J).out) = _
   exact Quotient.out_eq _
 
 /-- An element of a stage of the completion of the product is determined by its components. -/
@@ -127,7 +127,7 @@ theorem stage_ext (J : WeakIdealOfDefinitionIndex B)
     (h : ∀ s, stageComponent g J s z = stageComponent g J s w) : z = w := by
   obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective z
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective w
-  exact Ideal.Quotient.eq.mpr ((mem_map_pi_iff g J.1 _).mpr fun s ↦ Ideal.Quotient.eq.mp (h s))
+  exact Ideal.Quotient.eq.mpr ((mem_map_pi_iff g J.val _).mpr fun s ↦ Ideal.Quotient.eq.mp (h s))
 
 /-- The map from the completion of the product to the product of the completions is
 surjective. -/
@@ -135,7 +135,7 @@ theorem surjective_toPi : Function.Surjective (toPi g) := by
   intro y
   have hstage := stage_ext g
   refine ⟨⟨ofPiStage g y, fun J K hJK ↦ hstage K _ _ fun s ↦ ?_⟩, ?_⟩
-  · rw [stageComponent_ofPiStage, ← (y s).2 J K hJK, ← stageComponent_ofPiStage g y J s]
+  · rw [stageComponent_ofPiStage, ← (y s).property J K hJK, ← stageComponent_ofPiStage g y J s]
     obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (ofPiStage g y J)
     rw [← hz]
     rfl
@@ -159,9 +159,9 @@ theorem continuous_piRingEquiv : Continuous (piRingEquiv g) := by
       DiscreteTopology ((∀ s, A s) ⧸ extendedIdeal (RingHom.pi g) J) :=
     fun _ ↦ discreteTopology_bot _
   refine continuous_pi fun s ↦ continuous_induced_rng.mpr (continuous_pi fun J ↦ ?_)
-  change Continuous ((stageComponent g J s) ∘ (fun x : CompletionOver (RingHom.pi g) ↦ x.1 J))
+  change Continuous ((stageComponent g J s) ∘ (fun x : CompletionOver (RingHom.pi g) ↦ x.val J))
   exact continuous_of_discreteTopology.comp
-    ((continuous_apply J).comp continuous_subtype_val)
+    ((continuous_apply J).comp continuous_subtypeVal)
 
 /-- The inverse of the isomorphism `piRingEquiv g` is continuous. -/
 theorem continuous_piRingEquiv_symm : Continuous (piRingEquiv g).symm := by
@@ -173,23 +173,23 @@ theorem continuous_piRingEquiv_symm : Continuous (piRingEquiv g).symm := by
   have : ∀ (J : WeakIdealOfDefinitionIndex B) (s : σ),
       DiscreteTopology (A s ⧸ extendedIdeal (g s) J) :=
     fun _ _ ↦ discreteTopology_bot _
-  have hsymm : ∀ y, ((piRingEquiv g).symm y).1 = ofPiStage g y := by
+  have hsymm : ∀ y, ((piRingEquiv g).symm y).val = ofPiStage g y := by
     intro y
     have h := (piRingEquiv g).apply_symm_apply y
     funext J
     refine stage_ext g J _ _ fun s ↦ ?_
     rw [stageComponent_ofPiStage, ← toPi_apply_apply, ← piRingEquiv_apply, h]
   refine continuous_induced_rng.mpr (continuous_pi fun J ↦ ?_)
-  have hcomp : (fun y ↦ ((piRingEquiv g).symm y).1 J) =
+  have hcomp : (fun y ↦ ((piRingEquiv g).symm y).val J) =
       (fun t : ∀ s, A s ⧸ extendedIdeal (g s) J ↦
         (Ideal.Quotient.mk (extendedIdeal (RingHom.pi g) J) fun s ↦ (t s).out)) ∘
-        (fun y : ∀ s, CompletionOver (g s) ↦ fun s ↦ (y s).1 J) := by
+        (fun y : ∀ s, CompletionOver (g s) ↦ fun s ↦ (y s).val J) := by
     funext y
     exact congrFun (hsymm y) J
-  change Continuous (fun y ↦ ((piRingEquiv g).symm y).1 J)
+  change Continuous (fun y ↦ ((piRingEquiv g).symm y).val J)
   rw [hcomp]
   exact continuous_of_discreteTopology.comp
-    (continuous_pi fun s ↦ ((continuous_apply J).comp continuous_subtype_val).comp
+    (continuous_pi fun s ↦ ((continuous_apply J).comp continuous_subtypeVal).comp
       (continuous_apply s))
 
 /-- The isomorphism is compatible with the canonical maps from `B`. -/

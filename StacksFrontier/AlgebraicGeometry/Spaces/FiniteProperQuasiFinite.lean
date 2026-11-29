@@ -130,8 +130,6 @@ attribute [local instance] pointTopology
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site is not found within the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_FiniteProperQuasiFinite :
@@ -315,7 +313,7 @@ private theorem exists_etale_isFinite_pullback_snd_of_isProper
   obtain ⟨n, ⟨enum⟩⟩ := Finite.exists_equiv_fin (setFibre B S hS f p)
   have hx : ∀ i : Fin n,
       pointsMap B S hS X f ((enum.symm i : points B S hS X)) = p.class B S hS Y :=
-    fun i ↦ (enum.symm i).2
+    fun i ↦ (enum.symm i).property
   have hxall : ∀ z : points B S hS X, pointsMap B S hS X f z = p.class B S hS Y →
       ∃ i : Fin n, z = ((enum.symm i : points B S hS X)) := fun z hz ↦
     ⟨enum ⟨z, hz⟩, by rw [Equiv.symm_apply_apply]⟩

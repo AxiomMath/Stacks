@@ -91,6 +91,11 @@ of charts needed in the argument are just morphisms of schemes over `Spec k`.
 * [Stacks Project, Tag 03QV](https://stacks.math.columbia.edu/tag/03QV)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -617,8 +622,6 @@ end Exact
 
 section Vanishing
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 variable {B S hS K V}
 variable (hV : IsAlgebraicSpace B S hS (yoneda.obj V))
 
@@ -664,8 +667,8 @@ For every morphism of algebraic spaces `f : X ⟶ Spec k` and every `𝒪_X`-mod
 hypothesis `AlgebraicGeometry.Space.AcyclicHigherDirectImages` holds: every `𝒪_{Spec k}`-module
 has vanishing higher cohomology. -/
 theorem acyclicHigherDirectImages_of_field {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V)
-    (F : Modules.{u, u} B S hS X.1 X.2) : AcyclicHigherDirectImages B S hS f F :=
-  fun _ n hn => isZero_rightDerived_globalSectionsFunctor_of_field e (schemeSpace V).2 _ n hn
+    (F : Modules.{u, u} B S hS X.obj X.property) : AcyclicHigherDirectImages B S hS f F :=
+  fun _ n hn => isZero_rightDerived_globalSectionsFunctor_of_field e (schemeSpace V).property _ n hn
 
 end Vanishing
 

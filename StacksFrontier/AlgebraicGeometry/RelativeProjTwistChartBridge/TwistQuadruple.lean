@@ -142,28 +142,29 @@ affine open of the base it is `epi_pullback_twistTwisting_app_one`. -/
 theorem epi_twistTwisting_app_one_rfl :
     Epi ((twistTwisting D d r hg rfl).app 1) := by
   have hloc : ∀ a : {U : S.Opens // IsAffineOpen U},
-      Epi ((Scheme.Modules.pullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι).map
+      Epi ((Scheme.Modules.pullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι).map
         ((twistTwisting D d r hg rfl).app 1)) := by
     intro a
-    have h1 := epi_pullback_twistTwisting_app_one D d r hg a.1 a.2
-    have h2 : Epi ((pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι)).map
+    have h1 := epi_pullback_twistTwisting_app_one D d r hg a.val a.property
+    have h2 : Epi ((pullbackFunctor
+        (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι)).map
         ((twistTwisting D d r hg rfl).app 1) ≫
-        laurentPullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι (twistLine D d r) 1) :=
-      @epi_of_epi _ _ _ _ _ (compComparison ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι
+        laurentPullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι (twistLine D d r) 1) :=
+      @epi_of_epi _ _ _ _ _ (compComparison ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι
         (r ≫ (relativeProj A).toBase) ((situationAlgebra A).piece (1 * (d : ℤ)))) _ h1
-    have h3 : (pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι)).map
+    have h3 : (pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι)).map
         ((twistTwisting D d r hg rfl).app 1) =
-        ((pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι)).map
+        ((pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι)).map
           ((twistTwisting D d r hg rfl).app 1) ≫
-          laurentPullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι (twistLine D d r) 1) ≫
-        inv (laurentPullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι (twistLine D d r) 1) := by
+          laurentPullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι (twistLine D d r) 1) ≫
+        inv (laurentPullback ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι (twistLine D d r) 1) := by
       rw [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
-    change Epi ((pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι)).map
+    change Epi ((pullbackFunctor (ringedSpaceHom ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι)).map
         ((twistTwisting D d r hg rfl).app 1))
     rw [h3]
     exact epi_comp _ _
   refine Stacks.Descent.epi_of_pullback_map_epi
-    (fun a : {U : S.Opens // IsAffineOpen U} => ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.1).ι)
+    (fun a : {U : S.Opens // IsAffineOpen U} => ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ a.val).ι)
     ?_ ((twistTwisting D d r hg rfl).app 1) hloc
   refine top_unique fun x _ => ?_
   obtain ⟨a, ha⟩ := exists_mem_preimage_affineOpen (r ≫ (relativeProj A).toBase) x

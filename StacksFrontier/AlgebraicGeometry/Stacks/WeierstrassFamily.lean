@@ -223,7 +223,7 @@ theorem bijective_toGradingZeroOf : Function.Bijective (toGradingZeroOf C) := by
   refine ⟨fun a b hab => ?_, fun x => ?_⟩
   · have h := congrArg (fun y : gradingOf C 0 => evalZeroOf C (y : coordRingOf C)) hab
     rwa [evalZeroOf_toGradingZeroOf, evalZeroOf_toGradingZeroOf] at h
-  · obtain ⟨p, hp, hpx⟩ := (Stacks.HomogeneousIdeal.mem_quotientGrading_iff _ x.1).mp x.2
+  · obtain ⟨p, hp, hpx⟩ := (Stacks.HomogeneousIdeal.mem_quotientGrading_iff _ x.val).mp x.property
     rw [mem_homogeneousSubmodule, ← totalDegree_zero_iff_isHomogeneous,
       totalDegree_eq_zero_iff_eq_C] at hp
     refine ⟨p.coeff 0, Subtype.ext ?_⟩

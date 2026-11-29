@@ -211,21 +211,6 @@ products. -/
 instance (X : AlgebraicSpaces B S hS) : PreservesFiniteProducts (restrictSheaf h hS' X) :=
   inferInstance
 
-/-- The inverse image functor of the small étale topos morphism of `f` preserves finite
-products. -/
-instance : PreservesFiniteProducts (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImage :=
-  haveI := (smallEtaleRingedToposHom B S hS f).toToposHom.preservesFiniteLimits
-  inferInstance
-
-/-- The inverse image functor of the small étale topos morphism of `f'` preserves finite
-products. -/
-instance : PreservesFiniteProducts
-    (smallEtaleRingedToposHom B' S hS'
-      ((changeBigSite B B' h S hS).map f)).toToposHom.inverseImage :=
-  haveI := (smallEtaleRingedToposHom B' S hS'
-    ((changeBigSite B B' h S hS).map f)).toToposHom.preservesFiniteLimits
-  inferInstance
-
 /-- **The inverse image of the structure sheaf of `Y` is the restriction of the inverse image of
 the structure sheaf of `Y'`**, as sheaves of commutative rings on the small étale site of `X`: the
 comparison of inverse images of sheaves of sets, carrying the ring operations along. -/

@@ -255,8 +255,8 @@ theorem formal_restriction_iso
     (i : siteObject B S hS hN (A.truncationToS n) ⟶
       Deformation.Artin.baseOver B S hS A hA)
     (hi : i.left.hom = AlgebraicGeometry.adicThickeningι A.R (maximalIdeal A.R) n)
-    (r : y.1 ⟶ x) (hr : p.IsHomLift i r) :
-    ∃ e : Y.level n ≅ y.1, e.hom ≫ r = t ∧
+    (r : y.val ⟶ x) (hr : p.IsHomLift i r) :
+    ∃ e : Y.level n ≅ y.val, e.hom ≫ r = t ∧
       p.IsHomLift (𝟙 (siteObject B S hS hN (A.truncationToS n))) e.hom := by
   have htt := formal_restriction_isHomLift Y A hbase hA n hN x hx t ht i hi
   simpa using exists_iso_of_isHomLift_of_baseIso hp (Iso.refl _) i i (by simp) r t hr htt
@@ -283,7 +283,7 @@ theorem exists_chosenBase_ringEquiv
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
     (x : Deformation.Artin.CompleteLocalObjectsFull B S hS p)
     (A : Deformation.Artin.FormalBase S) (hA : B.Contains (Spec (.of A.R)))
-    (hx : p.obj x.1 = Deformation.Artin.baseOver B S hS A hA) :
+    (hx : p.obj x.obj = Deformation.Artin.baseOver B S hS A hA) :
     ∃ e : A.R ≃+* (Deformation.Artin.chosenBase B S hS p x).R,
       Spec.map (CommRingCat.ofHom e.toRingHom) =
         (eqToHom (Deformation.Artin.chosenBase_eq B S hS p x).symm ≫ eqToHom hx).left.hom := by

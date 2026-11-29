@@ -134,7 +134,7 @@ theorem surjective_mkLinearMap_powers_of_isIdempotentElem {t : A} (ht : IsIdempo
   intro z
   induction z using LocalizedModule.induction_on with
   | h m s =>
-    obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff _ _).1 s.2
+    obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff _ _).1 s.property
     refine ⟨m, LocalizedModule.mk_eq.2 ⟨s, ?_⟩⟩
     have hs : (s : A) = t ^ n := hn.symm
     simp only [Submonoid.smul_def, one_smul, smul_smul, hs]
@@ -155,11 +155,11 @@ theorem surjective_cechD_zero_singleton_of_isIdempotentElem {t : A} (ht : IsIdem
   have h1 : ∀ s : {s : Finset (Fin 1) // s.card = 1}, s = ⟨{0}, rfl⟩ := by
     intro s
     refine Subtype.ext ?_
-    obtain ⟨a, ha⟩ := Finset.card_eq_one.1 s.2
+    obtain ⟨a, ha⟩ := Finset.card_eq_one.1 s.property
     rw [ha, Fin.fin_one_eq_zero a]
   have hatt : (∅ : Finset (Fin 1))ᶜ.attach = {⟨0, by simp⟩} := by
     refine Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_attach _ _, fun x _ => ?_⟩
-    exact Subtype.ext (Fin.fin_one_eq_zero x.1)
+    exact Subtype.ext (Fin.fin_one_eq_zero x.val)
   intro y
   have hy : y = DirectSum.lof A _ _ (⟨{0}, rfl⟩ : {s : Finset (Fin 1) // s.card = 1})
       (y ⟨{0}, rfl⟩) := by

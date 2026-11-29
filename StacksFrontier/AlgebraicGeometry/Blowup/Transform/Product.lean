@@ -88,7 +88,7 @@ theorem isTerminal_sequentialBlowUpOver :
     intro Z
     have hprod : Stacks.Divisors.IsEffectiveCartierDivisor
         (I.comap Z.obj.hom * J.comap Z.obj.hom) := by
-      have h : Stacks.Divisors.IsEffectiveCartierDivisor ((I * J).comap Z.obj.hom) := Z.2
+      have h : Stacks.Divisors.IsEffectiveCartierDivisor ((I * J).comap Z.obj.hom) := Z.property
       rwa [comap_mul] at h
     exact ⟨isEffectiveCartierDivisor_left_of_mul _ _ hprod,
       isEffectiveCartierDivisor_right_of_mul _ _ hprod⟩

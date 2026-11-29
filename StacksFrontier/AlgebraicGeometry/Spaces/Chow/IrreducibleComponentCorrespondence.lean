@@ -75,7 +75,7 @@ theorem bijective_closure_genericPoint_irreducibleComponents (hf : D.IsGood f)
     Function.Bijective
       (fun ξ : {ξ : points D.site D.base D.base_mem Y.toFunctor //
           closure {ξ} ∈ irreducibleComponents (points D.site D.base D.base_mem Y.toFunctor)} =>
-        (⟨closure {ξ.1}, ξ.2⟩ :
+        (⟨closure {ξ.val}, ξ.property⟩ :
           irreducibleComponents (points D.site D.base D.base_mem Y.toFunctor))) := by
   have hdec := isDecentSpace_of_isClosedSubspace_of_isGood D f hf hY
   have : T0Space (points D.site D.base D.base_mem Y.toFunctor) :=
@@ -84,9 +84,9 @@ theorem bijective_closure_genericPoint_irreducibleComponents (hf : D.IsGood f)
     quasiSober_points_of_isDecentSpace D.site D.base D.base_mem hY.1 hdec
   refine ⟨fun ξ η h => Subtype.ext ?_, fun T => ?_⟩
   · exact (inseparable_iff_closure_eq.2 (congrArg Subtype.val h)).eq
-  · obtain ⟨ξ, hξ⟩ := QuasiSober.sober (T.2.1)
-      (isClosed_of_mem_irreducibleComponents _ T.2)
-    exact ⟨⟨ξ, hξ.def ▸ T.2⟩, Subtype.ext hξ.def⟩
+  · obtain ⟨ξ, hξ⟩ := QuasiSober.sober (T.property.1)
+      (isClosed_of_mem_irreducibleComponents _ T.property)
+    exact ⟨⟨ξ, hξ.def ▸ T.property⟩, Subtype.ext hξ.def⟩
 
 /-- The integral closed subspace of `Y` underlying an irreducible component of `Y`. -/
 def IsIrreducibleComponent.toIntegralClosedSubspace
@@ -136,12 +136,13 @@ theorem bijective_range_irreducibleComponent (hf : D.IsGood f)
     Function.Bijective
       (fun Z : {Z : Subfunctor Y.toFunctor //
           IsIrreducibleComponent D.site D.base D.base_mem hY.1 Z} =>
-        (⟨Set.range (pointsMap D.site D.base D.base_mem Z.1.toFunctor Z.1.ι), Z.2.2.2⟩ :
+        (⟨Set.range (pointsMap D.site D.base D.base_mem Z.val.toFunctor Z.val.ι), Z.property.2.2⟩ :
           irreducibleComponents (points D.site D.base D.base_mem Y.toFunctor))) := by
   refine ⟨fun Z₁ Z₂ h => Subtype.ext ?_, fun T => ?_⟩
-  · obtain ⟨W, -, hW⟩ := existsUnique_isIrreducibleComponent_range_eq D f hf hY Z₂.2.2.2
-    exact (hW Z₁.1 ⟨Z₁.2, congrArg Subtype.val h⟩).trans (hW Z₂.1 ⟨Z₂.2, rfl⟩).symm
-  · obtain ⟨Z, ⟨hZ, hZT⟩, -⟩ := existsUnique_isIrreducibleComponent_range_eq D f hf hY T.2
+  · obtain ⟨W, -, hW⟩ := existsUnique_isIrreducibleComponent_range_eq D f hf hY Z₂.property.2.2
+    exact (hW Z₁.val ⟨Z₁.property, congrArg Subtype.val h⟩).trans (hW Z₂.val
+        ⟨Z₂.property, rfl⟩).symm
+  · obtain ⟨Z, ⟨hZ, hZT⟩, -⟩ := existsUnique_isIrreducibleComponent_range_eq D f hf hY T.property
     exact ⟨⟨Z, hZ⟩, Subtype.ext hZT⟩
 
 /-- **Stacks 0EE8, (3) to (2).** An irreducible component of a closed subspace `Y` of a good

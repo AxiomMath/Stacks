@@ -164,7 +164,7 @@ theorem cycleGroupEquivScheme_closedSubspaceCycle (h : IsDeltaCompatible D U sX 
   apply Subtype.ext
   apply Function.locallyFinsuppWithin.ext
   intro x
-  change (closedSubspaceCycle D sX hX Y hY k hdim).1 (eU.symm x) =
+  change (closedSubspaceCycle D sX hX Y hY k hdim).val (eU.symm x) =
     Stacks.Chow.closedSubschemeCycleCoeff C s₀ i₀ k x
   by_cases hx : x ∈ Set.range i₀
   · obtain ⟨ζ, rfl⟩ := hx
@@ -178,7 +178,7 @@ theorem cycleGroupEquivScheme_closedSubspaceCycle (h : IsDeltaCompatible D U sX 
     by_cases hgen : ζ ∈ genericPoints ((BigFppfOver.toScheme D.site D.base D.base_mem).obj Z)
     · by_cases hk : Stacks.Chow.relativeDimension C.dimensionFunction s₀ (i₀ ζ) = k
       · have hex : ∃ ξ : genericPoints ((BigFppfOver.toScheme D.site D.base D.base_mem).obj Z),
-            i₀ ξ.1 = i₀ ζ ∧ Stacks.Chow.relativeDimension C.dimensionFunction s₀ (i₀ ζ) = k :=
+            i₀ ξ.val = i₀ ζ ∧ Stacks.Chow.relativeDimension C.dimensionFunction s₀ (i₀ ζ) = k :=
           ⟨⟨ζ, hgen⟩, rfl, hk⟩
         have hch : Classical.choose hex = ⟨ζ, hgen⟩ :=
           Subtype.ext (i₀.isClosedEmbedding.injective (Classical.choose_spec hex).1)
@@ -186,7 +186,7 @@ theorem cycleGroupEquivScheme_closedSubspaceCycle (h : IsDeltaCompatible D U sX 
           Stacks.Chow.componentMultiplicity_eq_length_stalk]
       · rw [ite_eq_right hk, dite_eq_right (fun ⟨_, _, h⟩ => hk h)]
     · rw [dite_eq_right fun ⟨ξ, hξ, _⟩ =>
-        hgen (by rw [← i₀.isClosedEmbedding.injective hξ]; exact ξ.2)]
+        hgen (by rw [← i₀.isClosedEmbedding.injective hξ]; exact ξ.property)]
       have htop :
           Module.length (((BigFppfOver.toScheme D.site D.base D.base_mem).obj Z).presheaf.stalk ζ)
             (((BigFppfOver.toScheme D.site D.base D.base_mem).obj Z).presheaf.stalk ζ) = ⊤ := by
@@ -203,7 +203,7 @@ theorem cycleGroupEquivScheme_closedSubspaceCycle (h : IsDeltaCompatible D U sX 
       · rfl
   · rw [closedSubspaceCycle_apply_eq_zero_of_forall_ne]
     · unfold Stacks.Chow.closedSubschemeCycleCoeff
-      rw [dite_eq_right (fun ⟨ξ, hξ, _⟩ => hx ⟨ξ.1, hξ⟩)]
+      rw [dite_eq_right (fun ⟨ξ, hξ, _⟩ => hx ⟨ξ.val, hξ⟩)]
     · intro W' hW'
       apply hx
       obtain ⟨V, rfl⟩ := Φ.surjective W'
@@ -337,7 +337,7 @@ theorem flatPullbackMult_equivSchemePoints_symm
       (isClosedSubspace_preimage_integralClosedSubspace D sX hX sY hY (yoneda.map f) W)
       (deltaDimension D sY W + (r : ℤ))
       (deltaDimensionSubspace_preimage_integralClosedSubspace_le D sX hX sY hY (yoneda.map f)
-        hbase r hflat hr W))).1 x = _
+        hbase r hflat hr W))).val x = _
   rw [cycleGroupEquivScheme_closedSubspaceCycle hX hδX j' _ _ hYi]
   obtain ⟨ε, hε⟩ := Stacks.Chow.exists_iso_of_ker_eq
     ((BigFppfOver.toScheme D.site D.base D.base_mem).map j')
@@ -406,10 +406,10 @@ theorem cycleGroupEquivScheme_flatPullbackMap
   intro x
   rw [Stacks.Chow.flatPullback_apply, cycleGroupEquivScheme_apply, cycleGroupEquivScheme_apply,
     flatPullbackMap_apply, finsum_eq_single _ (eV.symm (f₀ x))]
-  · by_cases hα : α.1 (eV.symm (f₀ x)) = 0
+  · by_cases hα : α.val (eV.symm (f₀ x)) = 0
     · rw [hα, zero_mul, zero_mul]
     · rw [flatPullbackMult_equivSchemePoints_symm hX hY f hbase r hflat hr hδX,
-        IntegralClosedSubspace.schemeGenericPoint_equivSchemePoints_symm, α.2.2 _ hα]
+        IntegralClosedSubspace.schemeGenericPoint_equivSchemePoints_symm, α.property.2 _ hα]
       rfl
   · intro W hW
     rw [flatPullbackMult_equivSchemePoints_symm hX hY f hbase r hflat hr hδX,

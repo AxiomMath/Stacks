@@ -86,7 +86,7 @@ theorem isRelativelyAmple_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) (L :
   have hinv : IsInvertibleModule (f ⁻¹ᵁ V).toScheme (pullbackModule (f ⁻¹ᵁ V).ι L) :=
     inferInstance
   have : AlgebraicGeometry.SheafOfModules.IsInvertible (f ⁻¹ᵁ V).toScheme.presheaf
-      (f ⁻¹ᵁ V).toScheme.ringCatSheaf.2 ((Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj L) := hinv
+      (f ⁻¹ᵁ V).toScheme.ringCatSheaf.property ((Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj L) := hinv
   exact (Stacks.AmpleBridge.isRelativelyAmple_iff_isRelativelyAmple _ _).mpr
     (Stacks.AmpleBridge.relativelyAmpleBaseChange (isPullback_morphismRestrict f V).flip L
       ((Stacks.AmpleBridge.isRelativelyAmple_iff_isRelativelyAmple f L).mp hL))

@@ -169,7 +169,7 @@ public theorem isZero_restrictFunctor_of_sections_eq_zero {X : Scheme.{u}} (V : 
   have hle : V.ι ''ᵁ W ≤ V := by
     intro x hx
     obtain ⟨y, -, rfl⟩ := hx
-    exact y.2
+    exact y.property
   have hinj : Function.Injective (M.restrictAppIso V.ι W).addCommGroupIsoToAddEquiv :=
     (M.restrictAppIso V.ι W).addCommGroupIsoToAddEquiv.injective
   refine hinj ?_
@@ -220,7 +220,7 @@ private theorem exists_closeds_image_subset_of_isProperOver {X S : Scheme.{u}} (
   obtain ⟨W', hW'eq, hW'p⟩ := exists_closeds_image_isProperOver U.ι p W hW
   refine ⟨W', ?_, hW'p, fun T hT => ?_⟩ <;> rw [hW'eq]
   · rintro x ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   · exact Set.image_mono hT
 
 /-- **The direct image along the inclusion of an open of a coherent module whose support is
@@ -243,7 +243,7 @@ public theorem isCoherent_pushforward_opens_of_isProperOver {X S : Scheme.{u}}
     ((Scheme.Modules.pushforward U.ι).obj N).IsCoherent := by
   obtain ⟨W', hW'U, -, himg⟩ := exists_closeds_image_subset_of_isProperOver U p W hW
   exact Stacks.AlgebraicGeometry.CoherentPushforward.isCoherent_pushforward_of_supp_subset
-    U (W' : Set X) W'.2 hW'U N (himg _ hNW)
+    U (W' : Set X) W'.isClosed' hW'U N (himg _ hNW)
 
 /-- **The direct image along the inclusion of an open of a coherent module whose support is
 proper over the base again has support proper over the base.** The closed set carrying the
@@ -263,7 +263,7 @@ public theorem hasProperSupport_pushforward_opens_of_isProperOver {X S : Scheme.
   obtain ⟨W', -, hW'p, himg⟩ := exists_closeds_image_subset_of_isProperOver U p W hW
   exact ⟨⟨_root_.SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N),
     _root_.SheafOfModules.isClosed_supp _⟩, rfl, isProperOver_of_le p
-    (supp_pushforward_subset_of_isClosed U (W' : Set X) W'.2 N (himg _ hNW)) hW'p⟩
+    (supp_pushforward_subset_of_isClosed U (W' : Set X) W'.isClosed' N (himg _ hNW)) hW'p⟩
 
 /-! ### All terms of a coherent adic system have the same support -/
 
@@ -550,7 +550,7 @@ public theorem isCoherentAdicSystem_pushforward_opens_of_isProperOver {X S : Sch
     have : IsIso (C := X.Modules)
         (Stacks.Coherent.directImageQuotientComparison U.ι I (n + 1) (F.obj (op (n + 1)))) :=
       isIso_directImageQuotientComparison_of_supp_subset U I n (F.obj (op (n + 1)))
-        (W' : Set X) W'.2 hW'U (himg _ (hsupp (n + 1)))
+        (W' : Set X) W'.isClosed' hW'U (himg _ (hsupp (n + 1)))
     refine ⟨asIso (Stacks.Coherent.directImageQuotientComparison U.ι I (n + 1)
         (F.obj (op (n + 1)))) ≪≫
       (Scheme.Modules.pushforward U.ι).mapIso (hF.quotientIso n), ?_⟩
@@ -779,7 +779,7 @@ public theorem exists_hasProperSupport_iso_completionFunctor_of_isProjectiveMorp
   have : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op 0)) := 𝓖.property.isCoherent 0
   have hpushU : _root_.SheafOfModules.supp
       ((Scheme.Modules.pushforward U.ι).obj (𝓖.obj.obj (op 0))) ⊆ (U : Set Y') :=
-    (supp_pushforward_subset_of_isClosed U (W' : Set Y') W'.2 (𝓖.obj.obj (op 0))
+    (supp_pushforward_subset_of_isClosed U (W' : Set Y') W'.isClosed' (𝓖.obj.obj (op 0))
       (himg _ hGW)).trans hW'U
   -- the escape of the support
   have hescape : _root_.SheafOfModules.supp G'.obj ⊆ (U : Set Y') := by

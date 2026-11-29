@@ -58,9 +58,9 @@ variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
 morphisms of `F` between the underlying objects lying over `𝟙 U`. -/
 @[stacks 06GK "(2) the fibre category F(U): objects of F over U, morphisms of F over id_U"]
 def fiberHomEquiv (p : F ⥤ C) (U : C) (x y : p.Fiber U) :
-    (x ⟶ y) ≃ {φ : x.1 ⟶ y.1 // p.IsHomLift (𝟙 U) φ} where
-  toFun φ := ⟨Fiber.fiberInclusion.map φ, φ.2⟩
-  invFun φ := ⟨φ.1, φ.2⟩
+    (x ⟶ y) ≃ {φ : x.val ⟶ y.val // p.IsHomLift (𝟙 U) φ} where
+  toFun φ := ⟨Fiber.fiberInclusion.map φ, φ.property⟩
+  invFun φ := ⟨φ.val, φ.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -72,8 +72,8 @@ every morphism of `p.Fiber U` is an isomorphism (Categories, Lemma 003V). -/
 theorem isGroupoid_fiber {p : F ⥤ C} (hp : IsCofiberedInGroupoids p) (U : C) :
     IsGroupoid (p.Fiber U) := by
   refine ⟨fun {x y} φ ↦ ?_⟩
-  let φ₀ : x.1 ⟶ y.1 := Fiber.fiberInclusion.map φ
-  have hφ₀ : p.IsHomLift (𝟙 U) φ₀ := φ.2
+  let φ₀ : x.val ⟶ y.val := Fiber.fiberInclusion.map φ
+  have hφ₀ : p.IsHomLift (𝟙 U) φ₀ := φ.property
   have : IsIso φ₀ := isIso_of_isHomLift_id hp φ₀ hφ₀
   let ψ : y ⟶ x := ⟨inv φ₀, inferInstance⟩
   refine ⟨ψ, Fiber.hom_ext ?_, Fiber.hom_ext ?_⟩
@@ -118,7 +118,7 @@ structure ChoiceOfPushforwards (p : F ⥤ C) where
   /-- The chosen pushforward `f_* x` of `x` along `f`. -/
   obj : ∀ {U V : C} (_ : U ⟶ V), p.Fiber U → p.Fiber V
   /-- The chosen arrow `x ⟶ f_* x`. -/
-  hom : ∀ {U V : C} (f : U ⟶ V) (x : p.Fiber U), x.1 ⟶ (obj f x).1
+  hom : ∀ {U V : C} (f : U ⟶ V) (x : p.Fiber U), x.val ⟶ (obj f x).val
   /-- The chosen arrow lies over `f`. -/
   isHomLift : ∀ {U V : C} (f : U ⟶ V) (x : p.Fiber U), p.IsHomLift f (hom f x)
 
@@ -126,9 +126,9 @@ structure ChoiceOfPushforwards (p : F ⥤ C) where
 and `Deformation.chosenPushforwardMap`. -/
 noncomputable def ChoiceOfPushforwards.ofIsCofiberedInGroupoids {p : F ⥤ C}
     (hp : IsCofiberedInGroupoids p) : ChoiceOfPushforwards p where
-  obj f x := ⟨pushforwardObj hp f x.1 x.2, pushforwardObj_eq hp f x.1 x.2⟩
-  hom f x := chosenPushforwardMap hp f x.1 x.2
-  isHomLift f x := chosenPushforwardMap_lift hp f x.1 x.2
+  obj f x := ⟨pushforwardObj hp f x.val x.property, pushforwardObj_eq hp f x.val x.property⟩
+  hom f x := chosenPushforwardMap hp f x.val x.property
+  isHomLift f x := chosenPushforwardMap_lift hp f x.val x.property
 
 /-- **Stacks 06GK (5).** A category cofibered in groupoids admits a choice of pushforwards,
 by the axiom of choice. -/
@@ -142,12 +142,12 @@ theorem nonempty_choiceOfPushforwards {p : F ⥤ C} (hp : IsCofiberedInGroupoids
 of the chosen cartesian lift of `f.op` with target `op x`. -/
 noncomputable def ChoiceOfPushforwards.ofIsFibered (p : F ⥤ C) [p.op.IsFibered] :
     ChoiceOfPushforwards p where
-  obj f x := ⟨(IsPreFibered.pullbackObj (p := p.op) (a := Opposite.op x.1)
-    (congrArg Opposite.op x.2) f.op).unop,
+  obj f x := ⟨(IsPreFibered.pullbackObj (p := p.op) (a := Opposite.op x.val)
+    (congrArg Opposite.op x.property) f.op).unop,
       congrArg Opposite.unop (IsPreFibered.pullbackObj_proj (p := p.op)
-        (congrArg Opposite.op x.2) f.op)⟩
-  hom f x := (IsPreFibered.pullbackMap (p := p.op) (a := Opposite.op x.1)
-    (congrArg Opposite.op x.2) f.op).unop
+        (congrArg Opposite.op x.property) f.op)⟩
+  hom f x := (IsPreFibered.pullbackMap (p := p.op) (a := Opposite.op x.val)
+    (congrArg Opposite.op x.property) f.op).unop
   isHomLift f _ := isHomLift_unop p f.op _
 
 /-! ### (6) The associated pseudofunctor -/
@@ -176,10 +176,10 @@ theorem pushforwardPseudofunctor_map_obj {p : F ⥤ C} (hp : IsCofiberedInGroupo
     (f : U ⟶ V) (x : p.op.Fiber (Opposite.op U)) :
     letI : p.op.IsFibered := IsFiberedInGroupoids.isFibered hp
     ((pushforwardPseudofunctor hp).map (⟨f⟩ : (⟨U⟩ : LocallyDiscrete C) ⟶ ⟨V⟩)).toFunctor.obj x =
-      ⟨Opposite.op ((ChoiceOfPushforwards.ofIsFibered p).obj f ⟨x.1.unop,
-        congrArg Opposite.unop x.2⟩).1,
-        congrArg Opposite.op ((ChoiceOfPushforwards.ofIsFibered p).obj f ⟨x.1.unop,
-          congrArg Opposite.unop x.2⟩).2⟩ :=
+      ⟨Opposite.op ((ChoiceOfPushforwards.ofIsFibered p).obj f ⟨x.val.unop,
+        congrArg Opposite.unop x.property⟩).val,
+        congrArg Opposite.op ((ChoiceOfPushforwards.ofIsFibered p).obj f ⟨x.val.unop,
+          congrArg Opposite.unop x.property⟩).property⟩ :=
   rfl
 
 /-- The values of the pseudofunctor of a category cofibered in groupoids are groupoids. -/

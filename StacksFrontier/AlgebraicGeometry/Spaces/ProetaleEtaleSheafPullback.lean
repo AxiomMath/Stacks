@@ -5,10 +5,10 @@ public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.AlgebraicGeometry.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
+public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
-public import Mathlib.CategoryTheory.Limits.Presheaf
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
@@ -20,6 +20,10 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeContinuous
 public import StacksFrontier.AlgebraicGeometry.Spaces.ProetaleComparison
 public import StacksFrontier.CategoryTheory.Sites.Continuous
+-- Imported for the `HasSheafify` instance
+-- `AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology`; see
+-- `StacksFrontier.AlgebraicGeometry.EtaleCohomology.HenselianPairRestriction`.
+public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Sheafification.SmallEtaleAbelian
 
 /-!
 # The inverse image of an étale sheaf on the small pro-étale site
@@ -316,18 +320,18 @@ private lemma subterminal_etale_open (S : Scheme.{u})
       Nonempty (F.obj.obj (Opposite.op U)) ↔ Set.range U.hom ⊆ (W : Set S) := by
   classical
   let I := {U : S.Etale // Nonempty (F.obj.obj (Opposite.op U))}
-  let W : S.Opens := ⨆ i : I, ⟨Set.range i.1.hom, (i.1.hom.isOpenMap).isOpen_range⟩
+  let W : S.Opens := ⨆ i : I, ⟨Set.range i.val.hom, (i.val.hom.isOpenMap).isOpen_range⟩
   refine ⟨W, fun U => ⟨?_, ?_⟩⟩
   · intro h
     exact fun x hx => TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨U, h⟩, hx⟩
   · intro hU
     let V (i : I) : S.Etale :=
-      MorphismProperty.Over.mk ⊤ (pullback.fst U.hom i.1.hom ≫ U.hom) inferInstance
+      MorphismProperty.Over.mk ⊤ (pullback.fst U.hom i.val.hom ≫ U.hom) inferInstance
     let a (i : I) : V i ⟶ U := MorphismProperty.Over.homMk (pullback.fst _ _) (by rfl)
-    let b (i : I) : V i ⟶ i.1 := MorphismProperty.Over.homMk
+    let b (i : I) : V i ⟶ i.val := MorphismProperty.Over.homMk
       (pullback.snd _ _) (by
         simp only [V]
-        exact (pullback.condition (f := U.hom) (g := i.1.hom)).symm)
+        exact (pullback.condition (f := U.hom) (g := i.val.hom)).symm)
     have hcover : Sieve.ofArrows V a ∈ S.smallEtaleTopology U := by
       rw [Scheme.ofArrows_mem_smallEtaleTopology_iff]
       apply Set.eq_univ_of_forall
@@ -335,10 +339,10 @@ private lemma subterminal_etale_open (S : Scheme.{u})
       obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hU (Set.mem_range_self x))
       apply Set.mem_iUnion.mpr
       refine ⟨i, ?_⟩
-      change x ∈ Set.range (pullback.fst U.hom i.1.hom)
+      change x ∈ Set.range (pullback.fst U.hom i.val.hom)
       rw [Scheme.Pullback.range_fst]
       exact hi
-    let s (i : I) := F.obj.map (b i).op (Classical.choice i.2)
+    let s (i : I) := F.obj.map (b i).op (Classical.choice i.property)
     have hs : Presieve.Arrows.Compatible F.obj a s := by
       intro i j Z p q hpq
       exact @Subsingleton.elim _ (hF Z) _ _

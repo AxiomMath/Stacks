@@ -133,7 +133,7 @@ private theorem exists_section_restrict {U Z : Scheme.{u}} (W : U.Opens) (p : Z 
       s ≫ (p ⁻¹ᵁ W).ι = e ∧ s ≫ (p ∣_ W) = 𝟙 W.toScheme := by
   have hsub := range_subset_range_ι_preimage p W e fun w => by
     rw [comp_base_apply_eq he]
-    exact w.2
+    exact w.property
   refine ⟨IsOpenImmersion.lift _ e hsub, inferInstance, IsOpenImmersion.lift_fac _ _ _, ?_⟩
   apply (cancel_mono W.ι).1
   rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, IsOpenImmersion.lift_fac, he,
@@ -143,7 +143,7 @@ private theorem exists_section_restrict {U Z : Scheme.{u}} (W : U.Opens) (p : Z 
 theorem dense_of_dense_intersection {X : Scheme.{u}}
     (U₁ U₂ : X.Opens) (hdense : Dense (↑(U₁ ⊓ U₂) : Set X)) :
     Dense (U₁ : Set X) ∧ Dense (U₂ : Set X) :=
-  ⟨hdense.mono fun _ hx => hx.1, hdense.mono fun _ hx => hx.2⟩
+  ⟨hdense.mono (SetLike.coe_mono inf_le_left), hdense.mono (SetLike.coe_mono inf_le_right)⟩
 
 /-- The graph of a proper morphism `p : V ⟶ U` defined on an open `V` of a scheme `Y` separated
 over `S` is a closed immersion into `U ×_S Y`: it is proper because its composite with the first
@@ -327,7 +327,7 @@ theorem isIso_restrict_proper_extension_image
   have hsub : Set.range a.toImage.base ⊆ Set.range O.ι.base :=
     range_subset_range_ι_preimage i V a.toImage fun x => by
       rw [comp_base_apply_eq (Scheme.Hom.toImage_imageι a)]
-      exact (e.base x).2
+      exact (e.base x).property
   let eE : W.toScheme ⟶ O.toScheme := IsOpenImmersion.lift O.ι a.toImage hsub
   have heEO : eE ≫ O.ι = a.toImage := IsOpenImmersion.lift_fac _ _ _
   have : IsOpenImmersion (eE ≫ O.ι) := by rw [heEO]; infer_instance
@@ -511,7 +511,7 @@ theorem preimage_image_transport {U Y Y' : Scheme.{u}}
   · rintro ⟨v, hvT, hvx⟩
     have hxV : c.base x ∈ (V : Set Y) := by
       rw [← hvx]
-      exact v.2
+      exact v.property
     have hxV' : x ∈ (V' : Set Y') := by
       rw [hV']
       exact hxV
@@ -600,7 +600,7 @@ theorem section_range_disjoint_boundary_closure
       simpa only [Scheme.Hom.comp_base, TopCat.hom_comp,
         ContinuousMap.coe_comp, Function.comp_apply] using hzY
     have hzx : z = e.base x := V.ι.isOpenEmbedding.injective hzY'
-    exact hzW (by rw [hzx, comp_base_apply_eq he]; exact x.2)
+    exact hzW (by rw [hzx, comp_base_apply_eq he]; exact x.property)
   exact hEB.closure_right hE
 
 /-- The part of `V` lying in the open complement of the closure of the boundary lies over

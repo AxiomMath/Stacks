@@ -119,7 +119,7 @@ theorem isSurjective_of_isLocallySurjective {F : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   obtain ⟨c, g, ⟨t, ht⟩, z, -⟩ := BigFppfOver.exists_mem_arrows_mem_range B S hS
     (Presheaf.imageSieve_mem (BigFppfOver.topology B S hS) f
       (U := op (FieldValuedPoint.siteObject B S hS G q)) q.value) (Classical.arbitrary _)
-  obtain ⟨Ω, instΩ, hΩ, ρ, -⟩ := exists_fieldSpec_at_point B c.left.2 z
+  obtain ⟨Ω, instΩ, hΩ, ρ, -⟩ := exists_fieldSpec_at_point B c.left.property z
   set W : BigFppfOver B S hS := Over.mk (⟨ρ ≫ c.hom.hom⟩ : B.obj hΩ ⟶ B.obj hS) with hW
   set σ : W ⟶ c := Over.homMk (⟨ρ⟩ : B.obj hΩ ⟶ c.left) (by ext; rfl) with hσ
   refine ⟨FieldValuedPoint.class B S hS F

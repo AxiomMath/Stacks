@@ -140,7 +140,7 @@ private lemma maximalIdeal_notMem_associatedPrimes_quotient_primaryComponent
     refine ⟨1, ?_⟩
     rw [Submodule.mem_torsionBySet_iff]
     intro a
-    have ha : (a : A) ∈ IsLocalRing.maximalIdeal A := by simpa using a.2
+    have ha : (a : A) ∈ IsLocalRing.maximalIdeal A := by simpa using a.property
     have ha' : (a : A) ∈ Submodule.colon (⊥ : Submodule A Q) ({x} : Set Q) := by
       rw [← hxann]
       exact ha
@@ -310,7 +310,7 @@ private lemma primaryComponent_torsion
     [AddCommGroup M] [Module A M] :
     IsIPowerTorsion A (Ideal.primaryComponent M I) I := by
   intro x
-  obtain ⟨n, hn⟩ := (Ideal.primaryComponent_mem M I x.1).mp x.2
+  obtain ⟨n, hn⟩ := (Ideal.primaryComponent_mem M I x.val).mp x.property
   refine ⟨n + 1, Nat.succ_pos _, ?_⟩
   intro a ha
   apply Subtype.ext
@@ -393,9 +393,9 @@ private lemma finiteSocle_of_artinian_smulKernel
   let f : S →ₗ[A] K := LinearMap.codRestrict K S.subtype (by
     intro z
     apply LinearMap.mem_ker.mpr
-    change x • z.1 = 0
-    exact (Submodule.mem_torsionBySet_iff _ _).mp z.2 ⟨x, hx⟩)
-  have hf : Function.Injective f := fun _ _ h => Subtype.ext (congrArg (fun y : K => (y.1 : N)) h)
+    change x • z.val = 0
+    exact (Submodule.mem_torsionBySet_iff _ _).mp z.property ⟨x, hx⟩)
+  have hf : Function.Injective f := fun _ _ h => Subtype.ext (congrArg (fun y : K => (y.val : N)) h)
   have : IsArtinian A K := hK
   exact ((IsArtinianRing.tfae (R := IsLocalRing.ResidueField A) (M := S)).out 3 1).mp
     (isArtinian_of_tower A (isArtinian_of_injective f hf))
@@ -448,7 +448,7 @@ private theorem isArtinian_localCohomology_of_supportDim
           (IsLocalRing.maximalIdeal A) (IsLocalRing.maximalIdeal A).fg_of_isNoetherianRing
           M i) := by
   induction e using Nat.strong_induction_on with
-  | h e ih =>
+  | ind e ih =>
     intro M hM hdim i
     let : Module.Finite A M := hM
     by_cases hiNeg : i < 0

@@ -155,8 +155,8 @@ theorem exists_presieve_subordinate {ι : Type u} (V : ι → S.Opens)
   let E : PreZeroHypercover.{u + 1} Z :=
     { I₀ := ULift.{u + 1} {x // x ∈ t}
       X := fun i => objOfAffineOpenOver B S hS (contains_toScheme_obj B hS Z.obj)
-        (structMap B S hS Z) (OO i.down.1) (hOOaff i.down.1)
-      f := fun i => toAmbient B S hS Z (OO i.down.1) (hOOaff i.down.1) }
+        (structMap B S hS Z) (OO i.down.val) (hOOaff i.down.val)
+      f := fun i => toAmbient B S hS Z (OO i.down.val) (hOOaff i.down.val) }
   refine ⟨E.presieve₀, ?_, ?_⟩
   · refine (mem_smallAffineEtale_precoverage_iff B S hS Z _).mpr
       ⟨Precoverage.ofArrows_mem_finite _ _, ?_⟩
@@ -164,11 +164,11 @@ theorem exists_presieve_subordinate {ι : Type u} (V : ι → S.Opens)
     refine (Scheme.presieve₀_mem_precoverage_iff _).mpr ⟨fun x => ?_, fun i => ?_⟩
     · obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
       exact ⟨ULift.up ⟨y, hy⟩, ⟨x, hxy⟩, rfl⟩
-    · change AlgebraicGeometry.Etale (OO i.down.1).ι
+    · change AlgebraicGeometry.Etale (OO i.down.val).ι
       infer_instance
   · rintro Y q ⟨i⟩
-    exact ⟨mm i.down.1, ⟨toAffineOpenOfLE B S hS Z (OO i.down.1) (hOOaff i.down.1)
-      (V (mm i.down.1)) (hVaff _) (hOOle i.down.1)⟩⟩
+    exact ⟨mm i.down.val, ⟨toAffineOpenOfLE B S hS Z (OO i.down.val) (hOOaff i.down.val)
+      (V (mm i.down.val)) (hVaff _) (hOOle i.down.val)⟩⟩
 
 /-- **A family of affine opens covering `S` covers the terminal sheaf of the small affine etale
 site.** The first obligation of `IsTopOneHypercoverOn`. -/
@@ -282,7 +282,7 @@ theorem base_mem_of_hom (U : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (x : (AlgebraicGeometry.SmallAffineEtale.toScheme B S hS).obj Z) :
     (structMap B S hS Z).base x ∈ U := by
   rw [← toScheme_map_comp_ι B S hS U hU Z f]
-  exact ((AlgebraicGeometry.SmallAffineEtale.toScheme B S hS).map f |>.base x).2
+  exact ((AlgebraicGeometry.SmallAffineEtale.toScheme B S hS).map f |>.base x).property
 
 /-- **An object whose structure morphism is the base change of an affine open is the object of
 the preimage of that open.** If the structure morphism of `W` sits in a fibre-product square over

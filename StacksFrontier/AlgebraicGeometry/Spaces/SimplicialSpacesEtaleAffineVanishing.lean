@@ -38,9 +38,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 section Pullbacks
@@ -151,8 +148,6 @@ local instance hasExt_degreeModules :
 local instance additive_degreeRestrictModules : (degreeRestrictModules (U := U) n).Additive where
   map_add := by intros; rfl
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limit preservation through the module restriction functor is deep
 /-- Restriction of modules to degree `n` is left exact: it is a right adjoint. -/
 local instance preservesFiniteLimits_degreeRestrictModules :
     PreservesFiniteLimits (degreeRestrictModules (U := U) n) :=

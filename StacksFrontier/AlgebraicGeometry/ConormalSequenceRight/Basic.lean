@@ -306,14 +306,14 @@ noncomputable def idealDerivationHom (j : Z ⟶ W) (q : W ⟶ S) (F : Z.Modules)
   ⟨{ app := fun V => ModuleCat.ofHom
        (X := (definingIdealOfHom j).toSheafOfModules.val.obj V)
        (Y := ((Scheme.Modules.pushforward j).obj F).val.obj V)
-       { toFun := fun f => D.d f.1
-         map_add' := fun f g => D.d.map_add f.1 g.1
+       { toFun := fun f => D.d f.val
+         map_add' := fun f g => D.d.map_add f.val g.val
          map_smul' := fun r f =>
-           derivation_d_mul_of_smul_eq_zero D r f.1
-             (fun m => smul_restrictScalars_eq_zero _ f.1 f.2 m) }
+           derivation_d_mul_of_smul_eq_zero D r f.val
+             (fun m => smul_restrictScalars_eq_zero _ f.val f.property m) }
      naturality := fun {V V'} α => by
        ext f
-       exact D.d_map α f.1 }⟩
+       exact D.d_map α f.val }⟩
 
 /-- On sections, the restriction of a derivation to the defining ideal sheaf is the
 derivation. -/
@@ -321,7 +321,7 @@ theorem idealDerivationHom_val_app (j : Z ⟶ W) (q : W ⟶ S) (F : Z.Modules)
     (D : AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap q)
       ((Scheme.Modules.pushforward j).obj F)) (V : (Opens W)ᵒᵖ)
     (f : (definingIdealOfHom j).toSheafOfModules.val.obj V) :
-    ((idealDerivationHom j q F D).val.app V).hom f = D.d f.1 :=
+    ((idealDerivationHom j q F D).val.app V).hom f = D.d f.val :=
   rfl
 
 variable {X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (p : X ⟶ S)
@@ -370,7 +370,7 @@ theorem conormalDifferentialTranspose_val_app (V : (Opens i.coborderRange.toSche
             (Scheme.Hom.relativeDifferentials (i.coborderRange.ι ≫ p)) ≫
           (Scheme.Modules.pushforward i.liftCoborder).map
             (coborderPullbackDifferentialsIso i p).hom).val.app V).hom
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.1) :=
+        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val) :=
   rfl
 
 /-- **[Stacks, Tag 01UZ], the first arrow.** For an immersion `i : Z ⟶ X` of schemes over `S`,
@@ -465,15 +465,15 @@ theorem conormalDifferentialTranspose_comp_val_app_eq_zero
       (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).homEquiv _ _
         (Scheme.Hom.relativeDifferentialsMap i.liftCoborder (i.coborderRange.ι ≫ p) (i ≫ p)
           (𝟙 S) (liftCoborder_comp_coborderRange_ι_comp i p))).val.app (op V)).hom
-        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.1) :=
+        ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val) :=
     congrArg (fun m => (m.val.app (op V)).hom
-      ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.1))
+      ((Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d f.val))
       (unit_comp_coborderPullbackDifferentialsIso_comp i p)
   rw [h1]
   refine Eq.trans (Scheme.Hom.relativeDifferentialsMap_app_d (f := i.liftCoborder)
     (p := i.coborderRange.ι ≫ p) (p' := i ≫ p) (𝟙 S)
-    (liftCoborder_comp_coborderRange_ι_comp i p) V f.1) ?_
-  rw [show (i.liftCoborder.app V).hom f.1 = 0 from f.2]
+    (liftCoborder_comp_coborderRange_ι_comp i p) V f.val) ?_
+  rw [show (i.liftCoborder.app V).hom f.val = 0 from f.property]
   exact map_zero _
 
 /-- The transpose of the first arrow, followed by the second arrow, is the transpose of the

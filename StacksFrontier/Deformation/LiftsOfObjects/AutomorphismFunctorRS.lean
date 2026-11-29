@@ -78,10 +78,10 @@ public theorem automorphismFunctor_satisfiesRS
   rcases hc with ⟨hc⟩
   let F₁ := P.map f₁
   let F₂ := P.map f₂
-  let hA₁ := (P.obj A₁).2
-  let hA₂ := (P.obj A₂).2
-  let hB := (P.obj B).2
-  let hT := (P.obj c.pt).2
+  let hA₁ := (P.obj A₁).property
+  let hA₂ := (P.obj A₂).property
+  let hB := (P.obj B).property
+  let hT := (P.obj c.pt).property
   have hF₁ := IsHomLift.fac' p f₁.right F₁
   have hF₂ := IsHomLift.fac' p f₂.right F₂
   have hf₂' : Function.Surjective (p.map F₂).hom := by
@@ -104,8 +104,8 @@ public theorem automorphismFunctor_satisfiesRS
     PullbackCone.mk (P.inclusion A₁) (P.inclusion A₂) (by
       rw [P.inclusion_map f₁, P.inclusion_map f₂])
   let m : x ⟶ d.pt := hd.lift s₀
-  have hm : ∀ (A' : Under (p.obj x)) (π : d.pt ⟶ (P.obj A').1), m ≫ π = P.inclusion A' →
-      p.map m ≫ p.map π = A'.hom ≫ eqToHom (P.obj A').2.symm := by
+  have hm : ∀ (A' : Under (p.obj x)) (π : d.pt ⟶ (P.obj A').val), m ≫ π = P.inclusion A' →
+      p.map m ≫ p.map π = A'.hom ≫ eqToHom (P.obj A').property.symm := by
     intro A' π h
     let _ := P.inclusion_cocartesian A'
     rw [← Functor.map_comp, h]
@@ -143,7 +143,7 @@ public theorem automorphismFunctor_satisfiesRS
     rw [← P.map_comp, ← P.map_comp, c.condition]
   let cF : PullbackCone F₁ F₂ :=
     PullbackCone.mk (P.map c.fst) (P.map c.snd) hcFcond
-  let e : (P.obj c.pt).1 ⟶ d.pt := hd.lift cF
+  let e : (P.obj c.pt).val ⟶ d.pt := hd.lift cF
   have he₁ : e ≫ d.fst = P.map c.fst := hd.fac cF WalkingCospan.left
   have he₂ : e ≫ d.snd = P.map c.snd := hd.fac cF WalkingCospan.right
   have hme : P.inclusion c.pt ≫ e = m := by
@@ -165,12 +165,12 @@ public theorem automorphismFunctor_satisfiesRS
     congrArg Under.Hom.right (hc.fac dC WalkingCospan.left)
   have hu₂ : u.right ≫ c.snd.right = p.map d.snd ≫ eqToHom hA₂ :=
     congrArg Under.Hom.right (hc.fac dC WalkingCospan.right)
-  have hproj : ∀ {A' : Under (p.obj x)} (g : c.pt ⟶ A') (π : d.pt ⟶ (P.obj A').1),
-      e ≫ π = P.map g → u.right ≫ g.right = p.map π ≫ eqToHom (P.obj A').2 →
+  have hproj : ∀ {A' : Under (p.obj x)} (g : c.pt ⟶ A') (π : d.pt ⟶ (P.obj A').val),
+      e ≫ π = P.map g → u.right ≫ g.right = p.map π ≫ eqToHom (P.obj A').property →
       u.right ≫ (eqToHom hT.symm ≫ p.map e) ≫ p.map π = p.map π ∧
         (eqToHom hT.symm ≫ p.map e) ≫ u.right ≫ g.right = g.right := by
     intro A' g π he hu
-    have hbase : p.map (P.map g) = eqToHom hT ≫ g.right ≫ eqToHom (P.obj A').2.symm := by
+    have hbase : p.map (P.map g) = eqToHom hT ≫ g.right ≫ eqToHom (P.obj A').property.symm := by
       let _ := P.map_cocartesian g
       exact IsHomLift.fac' p g.right (P.map g)
     constructor
@@ -184,7 +184,7 @@ public theorem automorphismFunctor_satisfiesRS
     Under.UnderMorphism.ext (PullbackCone.IsLimit.hom_ext hdp hp₁.1 hp₂.1)
   have hvc : v ≫ u = 𝟙 c.pt :=
     PullbackCone.IsLimit.hom_ext hc (Under.UnderMorphism.ext hp₁.2) (Under.UnderMorphism.ext hp₂.2)
-  let eBase : p.obj (P.obj c.pt).1 ≅ p.obj d.pt :=
+  let eBase : p.obj (P.obj c.pt).val ≅ p.obj d.pt :=
     { hom := p.map e
       inv := u.right ≫ eqToHom hT.symm
       hom_inv_id := by
@@ -208,7 +208,7 @@ public theorem automorphismFunctor_satisfiesRS
     have : p.IsStronglyCocartesian (p.map e) e :=
       isStronglyCocartesian_of_isCofiberedInGroupoids hp.1 (p.map e) e inferInstance
     exact Functor.IsStronglyCocartesian.isIso_of_base_isIso p (p.map e) e
-  let eIso : (P.obj c.pt).1 ≅ d.pt := asIso e
+  let eIso : (P.obj c.pt).val ≅ d.pt := asIso e
   have i : cF ≅ d := PullbackCone.ext eIso he₁.symm he₂.symm
   have hcf : IsLimit cF := hd.ofIsoLimit i.symm
   have ip : cF.map p ≅ d.map p := PullbackCone.ext (p.mapIso eIso)
@@ -252,14 +252,14 @@ public theorem automorphismFunctor_satisfiesRS
     have hz₁' : z' ≫ cF.fst = cF.fst ≫ (a₁⁻¹).asIso.hom.val := hcf.fac t' WalkingCospan.left
     have hz₂' : z' ≫ cF.snd = cF.snd ≫ (a₂⁻¹).asIso.hom.val := hcf.fac t' WalkingCospan.right
     have hfib : ∀ {S : ArtinianLocalAlgCat.{u, v, w} Λ k} {X : p.Fiber S} (φ : X ⟶ X),
-        p.map φ.val = 𝟙 (p.obj X.1) := fun {S} _ φ => by
-      let _ : p.IsHomLift (𝟙 S) φ.val := φ.2
+        p.map φ.val = 𝟙 (p.obj X.val) := fun {S} _ φ => by
+      let _ : p.IsHomLift (𝟙 S) φ.val := φ.property
       simpa using IsHomLift.fac' p (𝟙 S) φ.val
     have hlift : ∀ (w : cF.pt ⟶ cF.pt) (b₁ : P.obj A₁ ⟶ P.obj A₁) (b₂ : P.obj A₂ ⟶ P.obj A₂),
         w ≫ cF.fst = cF.fst ≫ b₁.val → w ≫ cF.snd = cF.snd ≫ b₂.val →
         p.IsHomLift (𝟙 c.pt.right) w := by
       intro w b₁ b₂ h₁ h₂
-      have leg : ∀ {S} {X : p.Fiber S} (π : cF.pt ⟶ X.1) (b : X ⟶ X), w ≫ π = π ≫ b.val →
+      have leg : ∀ {S} {X : p.Fiber S} (π : cF.pt ⟶ X.val) (b : X ⟶ X), w ≫ π = π ≫ b.val →
           p.map w ≫ p.map π = 𝟙 _ ≫ p.map π := fun π b h => by
         rw [← Functor.map_comp, h, Functor.map_comp, hfib b, Category.comp_id, Category.id_comp]
       have hw : p.map w = 𝟙 _ :=
@@ -270,9 +270,11 @@ public theorem automorphismFunctor_satisfiesRS
       exact IsHomLift.of_fac' p (𝟙 c.pt.right) w hT hT hfac
     let zm : P.obj c.pt ⟶ P.obj c.pt := ⟨z, hlift z a₁.asIso.hom a₂.asIso.hom hz₁ hz₂⟩
     let zm' : P.obj c.pt ⟶ P.obj c.pt := ⟨z', hlift z' a₁⁻¹.asIso.hom a₂⁻¹.asIso.hom hz₁' hz₂'⟩
-    have hinv : ∀ {S} {X : p.Fiber S} (a : Aut X), a.asIso.hom.val ≫ (a⁻¹).asIso.hom.val = 𝟙 X.1 :=
+    have hinv : ∀ {S} {X : p.Fiber S} (a : Aut X),
+        a.asIso.hom.val ≫ (a⁻¹).asIso.hom.val = 𝟙 X.val :=
       fun a => congrArg (fun g => Functor.Fiber.fiberInclusion.map g) a.asIso.hom_inv_id
-    have hinv' : ∀ {S} {X : p.Fiber S} (a : Aut X), (a⁻¹).asIso.hom.val ≫ a.asIso.hom.val = 𝟙 X.1 :=
+    have hinv' : ∀ {S} {X : p.Fiber S} (a : Aut X),
+        (a⁻¹).asIso.hom.val ≫ a.asIso.hom.val = 𝟙 X.val :=
       fun a => congrArg (fun g => Functor.Fiber.fiberInclusion.map g) (a⁻¹).asIso.hom_inv_id
     have hcomp : ∀ {X : F} (w w' : cF.pt ⟶ cF.pt) (π : cF.pt ⟶ X) (b b' : X ⟶ X),
         w ≫ π = π ≫ b → w' ≫ π = π ≫ b' → b ≫ b' = 𝟙 X → (w ≫ w') ≫ π = 𝟙 cF.pt ≫ π :=
@@ -296,7 +298,7 @@ public theorem automorphismFunctor_satisfiesRS
     let _ := P.map_cocartesian g
     change P.transportHom g G = a'.asIso.hom.val
     let _ : p.IsHomLift (𝟙 A'.right) (P.transportHom g G) := P.transportHom_isHomLift g G
-    let _ : p.IsHomLift (𝟙 A'.right) a'.asIso.hom.val := a'.asIso.hom.2
+    let _ : p.IsHomLift (𝟙 A'.right) a'.asIso.hom.val := a'.asIso.hom.property
     apply Functor.IsStronglyCocartesian.ext p g.right (P.map g) (𝟙 A'.right)
     exact (P.map_transportHom g G).trans h
   have glue_fst (a₁ : Aut (P.obj A₁)) (a₂ : Aut (P.obj A₂))

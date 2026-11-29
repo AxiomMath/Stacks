@@ -107,7 +107,7 @@ theorem presheafToDiscreteTypes_comp_forget :
 pointwise product presheaf, which is a sheaf by Example 006X. -/
 theorem isSheaf_presheafToDiscreteTypes_comp_forget :
     TopCat.Presheaf.IsSheaf (presheafToDiscreteTypes X A ⋙ forget TopCat) :=
-  presheafToDiscreteTypes_comp_forget X A ▸ presheafToTypes_isSheaf A
+  presheafToDiscreteTypes_comp_forget X A ▸ TopCat.Presheaf.toTypes_isSheaf X A
 
 /-- **The counterexample of Stacks 0075.** If `X` is an infinite discrete space and every `A x`
 is a discrete space with at least two points, then the presheaf of topological spaces
@@ -131,7 +131,7 @@ theorem not_isSheaf_presheafToDiscreteTypes [DiscreteTopology X] [Infinite X]
   have hcont : ∀ i : X,
       @Continuous (∀ j : X, A j) (∀ x : ↥(U i), A ↑x) inferInstance ⊥
         (fun w x => w ↑x) := fun i =>
-    continuous_bot_pi_of_finite fun x => continuous_apply (A := A) x.1
+    continuous_bot_pi_of_finite fun x => continuous_apply (A := A) x.val
   set κ : ∀ i : X, W ⟶ F.obj (op (U i)) := fun i =>
     ConcreteCategory.ofHom ⟨fun w x => w ↑x, hcont i⟩
   -- the sheaf condition of `F` for the test object `W` is the sheaf condition of the
@@ -205,7 +205,7 @@ theorem not_reflectsIsomorphisms_forget_topCat :
   have himage : (fun x => f x) '' {ULift.up true} = {ULift.up true} := Set.image_singleton
   rw [himage] at hopen
   rcases (TopologicalSpace.isOpen_top_iff _).1 hopen with h | h
-  · exact Set.singleton_ne_empty _ h
+  · exact (Set.singleton_nonempty _).ne_empty h
   · have hmem : (ULift.up false : ULift.{u} Bool) ∈
         ({ULift.up true} : Set (TopCat.trivial.obj (ULift.{u} Bool))) := h ▸ Set.mem_univ _
     exact Bool.false_ne_true (congrArg ULift.down (Set.mem_singleton_iff.1 hmem))

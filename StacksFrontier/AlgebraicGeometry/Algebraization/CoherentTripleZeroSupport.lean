@@ -112,7 +112,7 @@ public theorem nonempty_iso_unitModule_closedFibre {A : Type u} [CommRing A] [Is
   let := isLocalRing_quotient_span (A := A) (f := f) hf
   have : AlgebraicGeometry.SheafOfModules.IsInvertible
       (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).presheaf
-      (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).ringCatSheaf.2 M :=
+      (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).ringCatSheaf.property M :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ M).1 ‹_›
   exact AlgebraicGeometry.nonempty_iso_unit_of_isInvertible_spec_isLocalRing
     (A ⧸ Ideal.span {f}) M

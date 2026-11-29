@@ -41,7 +41,7 @@ variable (N : ℕ) [NeZero N]
 abbrev rootSectionValue {U : X.Etale}
     (z : ToType ((rootsOfUnityModule.{u, 0} X N).obj.obj (op U))) :
     Γ(U.left, ⊤) :=
-  ((rootsOfUnitySection.{u, 0} X N (op U) z).1 : Γ(U.left, ⊤))
+  ((rootsOfUnitySection.{u, 0} X N (op U) z).val : Γ(U.left, ⊤))
 
 /-- The morphism `Spec Ω ⟶ U` underlying a lift of the geometric point to `U`. -/
 abbrev fiberLift {U : X.Etale} (u : (Scheme.pointSmallEtale s).fiber.obj U) :

@@ -92,7 +92,7 @@ theorem Conv.rep_limitProjection (i : I) :
 variable {j : I} (T : SmallEtale B S hS (D.obj j))
 
 /-- The base change of an étale chart of a stage to the limit. -/
-abbrev Conv.limChart : SmallEtale B S hS (convLimitSpace B S hS D hconv hQcL hD hAffine).1
+abbrev Conv.limChart : SmallEtale B S hS (convLimitSpace B S hS D hconv hQcL hD hAffine).obj
     :=
   (smallBaseChange B S hS (convLimitProjection B S hS D hconv hQcL hD hAffine j)
     (Conv.rep_limitProjection B S hS D hconv hQcL hD hAffine j)).obj T
@@ -150,7 +150,7 @@ theorem Conv.limToStage_stageToStage {s s' : Over j} (d : s' ⟶ s) :
 
 /-- The base change to the limit of the base change to a stage. -/
 abbrev Conv.stageLimChart (s : Over j) :
-    SmallEtale B S hS (convLimitSpace B S hS D hconv hQcL hD hAffine).1 :=
+    SmallEtale B S hS (convLimitSpace B S hS D hconv hQcL hD hAffine).obj :=
   (smallBaseChange B S hS (convLimitProjection B S hS D hconv hQcL hD hAffine s.left)
     (Conv.rep_limitProjection B S hS D hconv hQcL hD hAffine s.left)).obj
     (laterStageChart B S hS D hD hAffine T s)
@@ -366,7 +366,7 @@ theorem Conv.exists_gpb_limToStage_eq
     (stageChartDiagram_alg B S hS D hD T) (stageChartDiagram_qc B S hS D hD T hZ hQc hQs hTqc)
     (stageChartDiagram_qs B S hS D hD hAffine T hZ hTqs)
     (stageChartDiagram_affine B S hS D hAffine T)
-    (isAlgebraicSpace_pullback B S hS _ _ ((convLimitSpace B S hS D hconv hQcL hD hAffine).2)
+    (isAlgebraicSpace_pullback B S hS _ _ ((convLimitSpace B S hS D hconv hQcL hD hAffine).property)
       (isAlgebraicSpace_yoneda B S hS _) (hD j))
     (isAlgebraicSpace_yoneda B S hS (affineLineBigFppfOver B S hS))
     (isAlgebraicSpace_yoneda B S hS (baseTerminal B S hS))
@@ -416,7 +416,7 @@ theorem Conv.exists_gpb_stageToStage_eq {s : Over j}
     (stageChartDiagram_alg B S hS D hD T) (stageChartDiagram_qc B S hS D hD T hZ hQc hQs hTqc)
     (stageChartDiagram_qs B S hS D hD hAffine T hZ hTqs)
     (stageChartDiagram_affine B S hS D hAffine T)
-    (isAlgebraicSpace_pullback B S hS _ _ ((convLimitSpace B S hS D hconv hQcL hD hAffine).2)
+    (isAlgebraicSpace_pullback B S hS _ _ ((convLimitSpace B S hS D hconv hQcL hD hAffine).property)
       (isAlgebraicSpace_yoneda B S hS _) (hD j))
     (isAlgebraicSpace_yoneda B S hS (affineLineBigFppfOver B S hS))
     (isAlgebraicSpace_yoneda B S hS (baseTerminal B S hS))

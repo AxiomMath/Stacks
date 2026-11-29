@@ -185,7 +185,7 @@ theorem isQuasiAffine_nvOpen (hL : IsAmple X L) {d : ℕ} (hd : 1 ≤ d) (a : po
       (Stacks.TensorPowers.natTensorPow L d) (globalSection X _ a)
   have hc : CompactSpace (nvOpen L a).toScheme := isCompact_iff_compactSpace.mp hcpt
   refine AlgebraicGeometry.Scheme.IsQuasiAffine.of_forall_exists_mem_basicOpen _ fun x => ?_
-  obtain ⟨f, haff, hxf⟩ := exists_affine_basicOpen_mem L hL hd a x.2
+  obtain ⟨f, haff, hxf⟩ := exists_affine_basicOpen_mem L hL hd a x.property
   have h1 := Scheme.Opens.ι_image_basicOpen_topIso_inv (nvOpen L a) f
   refine ⟨(nvOpen L a).topIso.inv f, ?_, ?_⟩
   · rwa [← Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion (nvOpen L a).ι, h1]

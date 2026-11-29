@@ -182,11 +182,11 @@ theorem exists_integralChart_of_finiteLocallyFreeRefinement
         (Θ : Set Z) ⊆ (e ⁻¹ᵁ ((𝒲 j).f k).opensRange : Set Z) := by
       obtain ⟨_, ⟨Θ₀, hΘ₀, rfl⟩, h₁, h₂⟩ :=
         Z.isBasis_affineOpens.exists_subset_of_mem_open hζopen
-          (e ⁻¹ᵁ ((𝒲 j).f k).opensRange).2
+          (e ⁻¹ᵁ ((𝒲 j).f k).opensRange).is_open'
       exact ⟨Θ₀, hΘ₀, h₁, h₂⟩
     obtain ⟨θk, hθk⟩ := exists_comp_eq_of_range_subset ((𝒲 j).f k) (Θ.ι ≫ e) (by
       rintro _ ⟨p, rfl⟩
-      exact hΘle p.2)
+      exact hΘle p.property)
     have hΘaffine : IsAffine Θ.toScheme := hΘaff
     refine ⟨(Θ.ι ≫ d).opensRange, ⟨⟨ζ, hζΘ⟩, rfl⟩,
       quasiCompact_ι_of_isCompact (Θ.ι ≫ d).opensRange
@@ -229,7 +229,7 @@ theorem exists_factorization_of_integralChart {I : Type v} {S : Scheme.{u}}
       rw [← Scheme.Hom.comp_apply, Category.assoc, hpB, Scheme.Hom.comp_apply]
     change b (((pA ⁻¹ᵁ V).ι ≫ pB) p) ∈ V
     rw [hb]
-    exact p.2
+    exact p.property
   obtain ⟨loc, hloc⟩ := exists_comp_eq_of_range_subset dd _ hrange
   refine ⟨loc ≫ l, ?_⟩
   rw [Category.assoc, hl, ← reassoc_of% hddcomp, reassoc_of% hloc, reassoc_of% hpB, hpA]

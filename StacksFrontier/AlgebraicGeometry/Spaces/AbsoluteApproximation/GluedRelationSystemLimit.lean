@@ -225,7 +225,7 @@ noncomputable def overWSndS :
   IsOpenImmersion.lift ((BigFppfOver.toScheme B S hS).map L.inclL)
     (L.overW.ι ≫ (BigFppfOver.toScheme B S hS).map L.kernelSnd) (by
     rintro _ ⟨x, rfl⟩
-    exact x.2)
+    exact x.property)
 
 /-- The second projection `W ×_X W ⟶ W` followed by `W ⟶ V` is the second projection of `K`
 restricted to `W ×_X W`. -/

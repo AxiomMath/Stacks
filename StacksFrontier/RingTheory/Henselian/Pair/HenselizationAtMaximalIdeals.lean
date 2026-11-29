@@ -76,7 +76,7 @@ public theorem isUnit_map_of_notMem_maximal {R C : Type*} [CommRing R] [CommRing
   have hmem : f r * f s - 1 ∈ (⊥ : Ideal C).jacobson := by
     rw [← hrel]
     simpa using Submodule.neg_mem _ (hJ (hf ha))
-  exact (IsUnit.mul_iff.mp (Ideal.isUnit_of_sub_one_mem_jacobson_bot _ hmem)).2
+  exact (IsUnit.mul_iff.mp (Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le hmem))).2
 
 /-- A self-map of a henselization that fixes the image of the ring is the identity. -/
 private theorem henselization_ringHom_eq_id {R : Type u} [CommRing R] {I : Ideal R}

@@ -174,14 +174,14 @@ private theorem stalk_smul_of_germ {R' : Type*} [Ring R'] {A : Type*} [AddCommGr
   obtain ⟨V, yV, a, rfl⟩ := p.toPresheafFiber_jointly_surjective (P := O.obj) r
   obtain ⟨W, f, g, -⟩ :=
     IsCofilteredOrEmpty.cone_objs (p.fiber.elementsMk U xU) (p.fiber.elementsMk V yV)
-  set a' : (commRingSheafToRingSheaf O).obj.obj (op W.1) := O.obj.map g.1.op a with ha'
-  set s' : M.obj (op W.1) := M.map f.1.op s with hs'
-  have hr : p.toPresheafFiber W.1 W.2 O.obj a' = p.toPresheafFiber V yV O.obj a := by
-    rw [ha', p.toPresheafFiber_w_apply g.1 W.2 O.obj a, g.2]
-  have hz : γ W.1 W.2 s' = γ U xU s := by rw [hs', hγw, f.2]
+  set a' : (commRingSheafToRingSheaf O).obj.obj (op W.obj) := O.obj.map g.hom.op a with ha'
+  set s' : M.obj (op W.obj) := M.map f.hom.op s with hs'
+  have hr : p.toPresheafFiber W.obj W.val O.obj a' = p.toPresheafFiber V yV O.obj a := by
+    rw [ha', p.toPresheafFiber_w_apply g.hom W.val O.obj a, g.map_val]
+  have hz : γ W.obj W.val s' = γ U xU s := by rw [hs', hγw, f.map_val]
   calc D (p.toPresheafFiber V yV O.obj a • γ U xU s)
-      = D (γ W.1 W.2 (a' • s')) := by rw [hγsmul, hr, hz]
-    _ = θ (p.toPresheafFiber W.1 W.2 O.obj a') • D (γ W.1 W.2 s') := by rw [hD, hsmul, hD]
+      = D (γ W.obj W.val (a' • s')) := by rw [hγsmul, hr, hz]
+    _ = θ (p.toPresheafFiber W.obj W.val O.obj a') • D (γ W.obj W.val s') := by rw [hD, hsmul, hD]
     _ = θ (p.toPresheafFiber V yV O.obj a) • D (γ U xU s) := by rw [hr, hz]
 
 /-! ### Descending a family of maps on the sections of the sheaf itself -/

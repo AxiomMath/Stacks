@@ -107,7 +107,7 @@ private theorem eq_transport_of_evaluationArrowEquiv_eq {C : Type u} [Category.{
     (H : GroupoidInFunctors.{u, v, w} C) (T : C)
     {x x' y y' : H.Evaluation T} (hx : x = x') (hy : y' = y)
     (a : x ⟶ y) (b : x' ⟶ y')
-    (h : (H.evaluationArrowEquiv T x y a).1 = (H.evaluationArrowEquiv T x' y' b).1) :
+    (h : (H.evaluationArrowEquiv T x y a).val = (H.evaluationArrowEquiv T x' y' b).val) :
     a = eqToHom hx ≫ b ≫ eqToHom hy := by
   subst hx hy
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
@@ -233,9 +233,9 @@ public theorem Hom.mapArrows_app_bijective {C : Type u} [Category.{v} C]
     let y : G.Evaluation T := G.target.app T a
     let αa : x ⟶ y := (G.evaluationArrowEquiv T x y).symm ⟨a, rfl, rfl⟩
     let αb : x ⟶ y := (G.evaluationArrowEquiv T x y).symm ⟨b, hs.symm, ht.symm⟩
-    have hαa : (G.evaluationArrowEquiv T x y αa).1 = a :=
+    have hαa : (G.evaluationArrowEquiv T x y αa).val = a :=
       G.evaluationArrowEquiv_symm_val T ⟨a, rfl, rfl⟩
-    have hαb : (G.evaluationArrowEquiv T x y αb).1 = b :=
+    have hαb : (G.evaluationArrowEquiv T x y αb).val = b :=
       G.evaluationArrowEquiv_symm_val T ⟨b, hs.symm, ht.symm⟩
     have hmap : (F.evaluation T).map αa = (F.evaluation T).map αb := by
       refine (H.evaluationArrowEquiv T _ _).injective (Subtype.ext ?_)
@@ -246,7 +246,7 @@ public theorem Hom.mapArrows_app_bijective {C : Type u} [Category.{v} C]
     obtain ⟨α, hα⟩ := (F.evaluation T).map_surjective
       ((H.evaluationArrowEquiv T ((F.evaluation T).obj x) ((F.evaluation T).obj y)).symm
         ⟨b, hx.symm, hy.symm⟩)
-    refine ⟨(G.evaluationArrowEquiv T x y α).1, ?_⟩
+    refine ⟨(G.evaluationArrowEquiv T x y α).val, ?_⟩
     rw [← Hom.evaluation_map_arrow F T α, hα]
     exact H.evaluationArrowEquiv_symm_val T ⟨b, hx.symm, hy.symm⟩
 
@@ -319,8 +319,8 @@ public theorem classOf_quotientFiberObject_of_full {C : Type u} [Category.{v} C]
     ((G.evaluationArrowEquiv A ((Hom.evaluation f A).obj x)
       ((Hom.evaluation f A).obj y)).symm ⟨r, hrs, hrt⟩)
   exact classOf_eq_of_isIsomorphic _ (quotientProjection_cofibered G) _ _
-    ⟨quotientFiberIsoOfArrow G A (G.evaluationArrowEquiv A x y a).1
-      (G.evaluationArrowEquiv A x y a).2.1 (G.evaluationArrowEquiv A x y a).2.2⟩
+    ⟨quotientFiberIsoOfArrow G A (G.evaluationArrowEquiv A x y a).val
+      (G.evaluationArrowEquiv A x y a).property.1 (G.evaluationArrowEquiv A x y a).property.2⟩
 
 end GroupoidInFunctors
 

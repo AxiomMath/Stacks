@@ -167,12 +167,13 @@ theorem range_pointsMap_openChart_basicOpen_subset (Z : Subfunctor F)
     (hg : chartPointsMap V ⁻¹' Set.range (pointsMap B S hS Z.toFunctor Z.ι) =
       (chartScheme V).zeroLocus (U := ⊤) (Set.range g)) (i : ι) :
     Set.range (pointsMap B S hS _
-        (openChart B S hS F V ((chartScheme V).basicOpen (g i))).1.hom) ⊆
+        (openChart B S hS F V ((chartScheme V).basicOpen (g i))).obj.hom) ⊆
       Set.range
         (pointsMap B S hS (openComplement B S hS Z).toFunctor (openComplement B S hS Z).ι) := by
   rw [range_pointsMap_ι_openComplement B S hS Z]
   rintro _ ⟨w, rfl⟩ hw
-  have hval : pointsMap B S hS _ (openChart B S hS F V ((chartScheme V).basicOpen (g i))).1.hom w =
+  have hval : pointsMap B S hS _ (openChart B S hS F V
+      ((chartScheme V).basicOpen (g i))).obj.hom w =
       chartPointsMap V (((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS F).map (openChartInclusion B S hS F V
           ((chartScheme V).basicOpen (g i))))) (schemePointsHomeomorph B S hS _ w)) := by

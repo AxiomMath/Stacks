@@ -155,7 +155,7 @@ theorem zeroSubmodule_eq_zero_of_mem (U : X.C)
 theorem isZero_zeroSubmodule : IsZero ((zeroSubmodule X).toSheafOfModules) := by
   rw [IsZero.iff_id_eq_zero]
   ext U x
-  have hx : x = 0 := Subtype.ext ((Submodule.mem_bot _).mp x.2)
+  have hx : x = 0 := Subtype.ext ((Submodule.mem_bot _).mp x.property)
   simp [hx, show ((0 : (zeroSubmodule X).toSheafOfModules ⟶
     (zeroSubmodule X).toSheafOfModules)).val = 0 from rfl]
 
@@ -289,11 +289,6 @@ def chaoticPoint : RingedSite.{u, u, u} where
   J := GrothendieckTopology.trivial (Discrete PUnit.{u + 1})
   O := (sheafBotEquivalence (C := Discrete PUnit.{u + 1}) CommRingCat.{u}).inverse.obj
     ((Functor.const (Discrete PUnit.{u + 1})ᵒᵖ).obj (CommRingCat.of PUnit.{u + 1}))
-
-/-- The hypothesis of [Stacks, Tag 099F] is inhabited at a concrete ringed site. -/
-instance isFiniteType_zeroSubmodule_chaoticPoint :
-    ((zeroSubmodule chaoticPoint.{u}).toSheafOfModules).IsFiniteType :=
-  isFiniteType_zeroSubmodule _
 
 /-- The conclusion of [Stacks, Tag 099F] holds at a concrete ringed site, for a concrete sheaf
 of ideals satisfying its finite type hypothesis. -/

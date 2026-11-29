@@ -158,7 +158,7 @@ theorem exists_integral_mem_of_ne_bot [Finite ι] {W : Submodule E (ι → E)} (
       funext i
       simp
     exact (smul_eq_zero.1 this).resolve_left
-      (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.2)
+      (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.property)
   · rw [hvw]
     exact W.smul_mem _ hw
 
@@ -201,7 +201,7 @@ theorem exists_primitive_integral_form_of_ne_top {ℓ : O} (hℓ0 : ℓ ≠ 0) (
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors O) fc
   choose g hg using hb
   have hb0 : algebraMap O E (b : O) ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.2
+    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.property
   have hfc0 : ∀ i, g i = 0 → fc i = 0 := fun i hi => by
     have := hg i
     rw [hi, map_zero, Algebra.smul_def] at this
@@ -301,9 +301,9 @@ theorem exists_levelDichotomy_of_absIrr_pow (K : Type*) [Field K] [IsAlgClosed K
       (∀ r : R, ℓ ^ N • r ≠ 0 → ∃ t : R, algebraMap O R ℓ ^ (a + 1) = r * t) →
       ∀ S : Submodule R (ι → R), (∀ M ∈ S₀, ∀ v ∈ S, M.map (algebraMap O R) *ᵥ v ∈ S) →
         (∃ x ∈ S, ℓ ^ N • x ≠ 0) → ∀ w : ι → R, ℓ ^ (c₀ + a) • w ∈ S := by
-  have hspan : Submodule.span E (Set.range fun a : S₀ => a.1.map (algebraMap O E)) = ⊤ :=
-    span_range_eq_top_of_forall_mulVec_map_mem (K := K) (fun a : S₀ => a.1.map (algebraMap O E))
-      (fun a b => ⟨⟨a.1 * b.1, hmul a.1 a.2 b.1 b.2⟩, (Matrix.map_mul).symm⟩)
+  have hspan : Submodule.span E (Set.range fun a : S₀ => a.val.map (algebraMap O E)) = ⊤ :=
+    span_range_eq_top_of_forall_mulVec_map_mem (K := K) (fun a : S₀ => a.val.map (algebraMap O E))
+      (fun a b => ⟨⟨a.val * b.val, hmul a.val a.property b.val b.property⟩, (Matrix.map_mul).symm⟩)
       ⟨⟨1, hone⟩, Matrix.map_one _ (map_zero _) (map_one _)⟩
       (fun W hW => hirr W fun a ha v hv => hW ⟨a, ha⟩ v hv)
   obtain ⟨d, hd, hdS⟩ := exists_ne_zero_smul_mem_span_of_span_map_eq_top E S₀ hspan

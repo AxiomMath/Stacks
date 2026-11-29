@@ -62,8 +62,8 @@ private theorem exists_openSubspace_of_isOpen
     ∃ (G : Subfunctor F) (_hG : IsOpenSubspace B S hS G),
       Set.range (pointsMap B S hS G.toFunctor G.ι) = T := by
   let : TopologicalSpace (points B S hS F) := pointTopology B S hS F
-  refine ⟨((openSubspacesOrderIso B S hS F hF).symm ⟨T, hT⟩).1,
-    ((openSubspacesOrderIso B S hS F hF).symm ⟨T, hT⟩).2, ?_⟩
+  refine ⟨((openSubspacesOrderIso B S hS F hF).symm ⟨T, hT⟩).val,
+    ((openSubspacesOrderIso B S hS F hF).symm ⟨T, hT⟩).property, ?_⟩
   rw [← openSubspacesOrderIso_apply B S hS F hF
     ((openSubspacesOrderIso B S hS F hF).symm ⟨T, hT⟩)]
   simp
@@ -128,7 +128,7 @@ private theorem open_le_of_points
     pointTopology B S hS X
   let e := openSubspacesOrderIso B S hS X hX
   have hle : e ⟨U, hU⟩ ≤ e ⟨V, hV⟩ := by
-    change (e ⟨U, hU⟩).1 ⊆ (e ⟨V, hV⟩).1
+    change (e ⟨U, hU⟩).carrier ⊆ (e ⟨V, hV⟩).carrier
     simpa only [e, openSubspacesOrderIso_apply] using hpoints
   exact e.le_iff_le.mp hle
 
@@ -261,7 +261,7 @@ private theorem isElementaryDistinguishedSquare_openEnlargement
     apply isClosed_compl_iff.mpr
     rw [← openSubspacesOrderIso_apply
       B S hS D.toFunctor hD.1 ⟨Left, hLeft⟩]
-    exact (eD ⟨Left, hLeft⟩).2
+    exact (eD ⟨Left, hLeft⟩).is_open'
   let CD := reducedClosedSubspace B S hS D.toFunctor hD.1
     (Set.range (pointsMap B S hS Left.toFunctor Left.ι))ᶜ hclosed
   have hCDclosed : IsClosedSubspace B S hS CD :=

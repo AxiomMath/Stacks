@@ -161,13 +161,13 @@ def dualRangeSequence (k : Type u) [Field k] (a : kˣ) :
 /-- That sequence spans the image. -/
 private lemma dualRangeSequence_span_top (k : Type u) [Field k] (a : kˣ) :
     Submodule.span (DualNumber k)
-      (Set.range (dualRangeSequence k a).1) = ⊤ := by
+      (Set.range (dualRangeSequence k a).val) = ⊤ := by
   apply top_unique
   intro x _
   have hxspan : (x : DualNumber k) ∈ Ideal.span {DualNumber.eps} := by
     simpa [range_unitMulT] using x.property
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.mp hxspan
-  let e : LinearMap.range (unitMulT k a) := dualRangeSequence k a |>.1 ⟨0, by
+  let e : LinearMap.range (unitMulT k a) := dualRangeSequence k a |>.val ⟨0, by
     simp [dualRange_moduleLength]⟩
   have hxeq : x = c • e := by
     apply Subtype.ext
@@ -279,7 +279,7 @@ private lemma periodicGamma_dual_value (k : Type u) [Field k] (a b : kˣ)
     (symbol_ne_zero_of_span_top hA eA (dualRangeSequence_span_top k a)) f
     fun _ ↦ Subtype.ext (unitMulT_preimage k a)
   let out : Fin (moduleLength R R) → R :=
-    fun j ↦ Fin.append (fun q ↦ (i (eB.1 q) : R)) f (Fin.cast hlen j)
+    fun j ↦ Fin.append (fun q ↦ (i (eB.val q) : R)) f (Fin.cast hlen j)
   let eOut : AdmissibleSequence R R := ⟨out, hadm⟩
   let j0 : Fin (moduleLength R R) := ⟨0, by rw [dualNumber_moduleLength]; omega⟩
   let j1 : Fin (moduleLength R R) := ⟨1, by rw [dualNumber_moduleLength]; omega⟩
@@ -296,22 +296,22 @@ private lemma periodicGamma_dual_value (k : Type u) [Field k] (a b : kˣ)
       dualRange_moduleLength k b
     exact Fin.ext (by simp [j1, qA0, hcastb])
   have hentry : out j1 = algebraMap k R ((a⁻¹ : kˣ) : k) := by
-    change Fin.append (fun q ↦ (i (eB.1 q) : R)) f (Fin.cast hlen j1) = _
+    change Fin.append (fun q ↦ (i (eB.val q) : R)) f (Fin.cast hlen j1) = _
     rw [hcast1, Fin.append_right]
-  have hupdate : Function.update out j1 1 = (dualNumberSequence k).1 := by
+  have hupdate : Function.update out j1 1 = (dualNumberSequence k).val := by
     funext j
     rcases j with ⟨j, hj⟩
     rw [dualNumber_moduleLength] at hj
     interval_cases j
-    · change Function.update out j1 1 j0 = (dualNumberSequence k).1 j0
+    · change Function.update out j1 1 j0 = (dualNumberSequence k).val j0
       rw [Function.update_of_ne (fun h ↦ by simpa [j0, j1] using congrArg Fin.val h)]
-      change Fin.append (fun q ↦ (i (eB.1 q) : R)) f (Fin.cast hlen j0) = _
+      change Fin.append (fun q ↦ (i (eB.val q) : R)) f (Fin.cast hlen j0) = _
       rw [hcast0, Fin.append_left]
-      change DualNumber.eps = (dualNumberSequence k).1 j0
+      change DualNumber.eps = (dualNumberSequence k).val j0
       simp [dualNumberSequence, j0]
-    · change Function.update out j1 1 j1 = (dualNumberSequence k).1 j1
+    · change Function.update out j1 1 j1 = (dualNumberSequence k).val j1
       rw [Function.update_self]
-      change (1 : DualNumber k) = (dualNumberSequence k).1 j1
+      change (1 : DualNumber k) = (dualNumberSequence k).val j1
       simp [dualNumberSequence, j1]
   have hupdAdm : IsAdmissibleSequence (R := R) (Function.update out j1 1) :=
     hupdate ▸ (dualNumberSequence k).property
@@ -323,7 +323,7 @@ private lemma periodicGamma_dual_value (k : Type u) [Field k] (a b : kˣ)
       (symbol eB ⊗ₜ[IsLocalRing.ResidueField R] symbol eA) = _
   rw [periodicGamma, hval]
   change symbol eOut = _
-  rw [hchange, show (⟨Function.update eOut.1 j1 1, hupdAdm⟩ : AdmissibleSequence R R) =
+  rw [hchange, show (⟨Function.update eOut.val j1 1, hupdAdm⟩ : AdmissibleSequence R R) =
     dualNumberSequence k from Subtype.ext hupdate]
 
 /-- **Stacks Project, Tag 02PP.** The symbol `[ε, 1]` of the admissible sequence `(ε, 1)` of the

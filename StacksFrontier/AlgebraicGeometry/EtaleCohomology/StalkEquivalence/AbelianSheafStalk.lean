@@ -539,7 +539,7 @@ neighbourhood, as an element of the abelian stalk. -/
 def abelianEtaleStalkGerm
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{max u v})
     (U : (geometricPointFiber B S hS s).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)) :
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)) :
     (abelianEtaleStalkFunctor.{u, v} B S hS s).obj F :=
   ConcreteCategory.hom (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
     (sheafToPresheaf _ _).obj F) (op U)) t
@@ -560,7 +560,7 @@ def abelianEtaleStalkForgetIso :
 theorem abelianEtaleStalkForgetIso_germ
     (F : Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{max u v})
     (U : (geometricPointFiber B S hS s).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)) :
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)) :
     (abelianEtaleStalkForgetIso.{u, v} B S hS s).hom.app F
         (etaleStalkGerm.{u, v} B S hS s
           ((sheafCompose (SmallEtale.topology B S hS)
@@ -654,7 +654,7 @@ def abelianEtaleStalkEquivalenceForgetIso :
   Functor.isoWhiskerLeft
       (sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
         (CategoryTheory.forget AddCommGrpCat.{max u v}))
-      (etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.1 ≪≫
+      (etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.val ≪≫
     abelianEtaleStalkForgetIso.{u, v} B (Spec (.of K)) hK sbar
 
 /-- **The abelian stalk equivalence is given by taking stalks.** -/
@@ -679,7 +679,7 @@ theorem abelianEtaleStalkEquivalenceForgetIso_app_hom_apply
       ConcreteCategory.hom
         ((abelianEtaleStalkForgetIso.{u, v} B (Spec (.of K)) hK sbar).app F).hom
         (ConcreteCategory.hom
-          (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.1).app
+          (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.val).app
             ((sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
               (CategoryTheory.forget AddCommGrpCat.{max u v})).obj F)).hom x) := rfl
 
@@ -691,7 +691,7 @@ theorem abelianEtaleStalkEquivalenceForgetIso_app_inv_apply
     ConcreteCategory.hom
         ((abelianEtaleStalkEquivalenceForgetIso.{u, v} B K hK sbar).app F).inv y =
       ConcreteCategory.hom
-        (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.1).app
+        (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.val).app
           ((sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
             (CategoryTheory.forget AddCommGrpCat.{max u v})).obj F)).inv
         (ConcreteCategory.hom
@@ -748,9 +748,9 @@ def abelianEtaleSheafStalkEquivalence :
             (_hτ : ∀ a : GeometricPoint.separableClosure sbar,
               (σ a : sbar.residueField) = τ (a : sbar.residueField))
             (U : (geometricPointFiber B (Spec (.of K)) hK sbar).Elements)
-            (q : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U.1)
-            (_hq : q.1 = Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.2.1)
-            (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)),
+            (q : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U.obj)
+            (_hq : q.val = Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.val.val)
+            (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)),
             let V : (geometricPointFiber B (Spec (.of K)) hK sbar).Elements := ⟨q⟩
             ConcreteCategory.hom (α.app F).hom
                 (ConcreteCategory.hom ((e.functor.obj F).obj.obj.ρ σ).asHom
@@ -760,7 +760,7 @@ def abelianEtaleSheafStalkEquivalence :
   refine ⟨abelianEtaleStalkEquivalence.{u, v} B K hK sbar,
     abelianEtaleStalkEquivalenceIso.{u, v} B K hK sbar, ?_⟩
   intro F σ τ hτ U q hq t
-  have h := (etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.2
+  have h := (etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.property
     ((sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
       (CategoryTheory.forget AddCommGrpCat.{max u v})).obj F) σ τ hτ U q hq t
   have hU := abelianEtaleStalkForgetIso_germ.{u, v} B (Spec (.of K)) hK sbar F U t
@@ -786,7 +786,7 @@ def abelianEtaleSheafStalkEquivalence :
       ((abelianEtaleStalkEquivalenceIso.{u, v} B K hK sbar).app F).inv
       (abelianEtaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F U t) =
         ConcreteCategory.hom
-          (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.1).app
+          (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.val).app
             ((sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
               (CategoryTheory.forget AddCommGrpCat.{max u v})).obj F)).inv
           (etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar
@@ -795,7 +795,7 @@ def abelianEtaleSheafStalkEquivalence :
     (abelianEtaleStalkEquivalenceIso_app_inv_apply.{u, v} B K hK sbar F _).trans
       ((abelianEtaleStalkEquivalenceForgetIso_app_inv_apply.{u, v} B K hK sbar F _).trans
         (congrArg (fun z ↦ ConcreteCategory.hom
-          (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.1).app
+          (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.val).app
             ((sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
               (CategoryTheory.forget AddCommGrpCat.{max u v})).obj F)).inv z) hcinv))
   have hmid := (congrArg (fun z ↦ ConcreteCategory.hom
@@ -807,7 +807,7 @@ def abelianEtaleSheafStalkEquivalence :
   refine Eq.trans (congrArg (fun z ↦ ConcreteCategory.hom
       ((abelianEtaleStalkForgetIso.{u, v} B (Spec (.of K)) hK sbar).app F).hom
       (ConcreteCategory.hom
-        (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.1).app
+        (((etaleSheafStalkEquivalence.{u, v} B K hK sbar).2.val).app
           ((sheafCompose (SmallEtale.topology B (Spec (.of K)) hK)
             (CategoryTheory.forget AddCommGrpCat.{max u v})).obj F)).hom z)) hmid) ?_
   exact Eq.trans (congrArg (fun z ↦ ConcreteCategory.hom

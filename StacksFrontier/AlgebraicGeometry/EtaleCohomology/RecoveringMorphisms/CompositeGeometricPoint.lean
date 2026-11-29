@@ -136,7 +136,7 @@ Both halves are available: direction (1) ⇒ (3) of Stacks 04H9 for a morphism o
 `AlgebraicGeometry.RingedToposHom.reflectsUnitsObj_of_isLocallyRinged`, applied to the geometric
 stalk functor, which is left exact because it is the inverse image of a point of the site; and the
 passage from reflection of units to locality of the stalk map is
-`AlgebraicGeometry.RingedTopos.isLocalHom_sheafFiber_of_reflectsUnitsObj`. -/
+`AlgebraicGeometry.RingedSite.isLocalHom_sheafFiber_of_reflectsUnitsObj`. -/
 @[sga "4 IV 13.9" "c), special case"]
 theorem isLocalHom_geometricSheafFiber_fSharpInverseImage {X Y : B.Scheme}
     (g : RingedToposHom
@@ -145,7 +145,7 @@ theorem isLocalHom_geometricSheafFiber_fSharpInverseImage {X Y : B.Scheme}
     (hg : g.IsLocallyRinged) (x : GeometricPoint X.obj) :
     IsLocalHom (((geometricPointSitePoint B X.obj X.property x).sheafFiber
       (A := CommRingCat.{u})).map g.fSharpInverseImage).hom :=
-  RingedTopos.isLocalHom_sheafFiber_of_reflectsUnitsObj _ _
+  RingedSite.isLocalHom_sheafFiber_of_reflectsUnitsObj _ _
     (g.reflectsUnitsObj_of_isLocallyRinged hg
       ((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)))
 

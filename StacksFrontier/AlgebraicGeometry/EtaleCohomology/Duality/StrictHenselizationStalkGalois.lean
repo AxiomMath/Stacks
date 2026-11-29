@@ -38,6 +38,10 @@ in the section `Standard`.
   combined.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
@@ -213,7 +217,7 @@ theorem nsmul_homology_strictHenselization_zero_eq_zero (B : BigEtaleSite.{u}) {
     (GeometricPoint.absoluteGaloisGroup sbar) M
   have hw : ∀ w : (continuousGModuleInvariants.{u, u + 1}
       (GeometricPoint.absoluteGaloisGroup sbar)).obj M, c • w = 0 :=
-    fun w => Subtype.ext (hM w.1 fun g => w.2 g)
+    fun w => Subtype.ext (hM w.val fun g => w.property g)
   let x : Sheaf.H.{u + 1, u + 1} F' 0 := E.hom z
   obtain ⟨w, hw'⟩ : ∃ w, ψ.hom w = φ x :=
     ⟨ψ.inv _, ConcreteCategory.congr_hom ψ.inv_hom_id _⟩

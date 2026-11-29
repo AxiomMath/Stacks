@@ -483,7 +483,7 @@ theorem dimensionLayerCycle_add_of_shortExact (A₁ A₂ A₃ : CoherentModulesD
 object of `Coh_{≤k}(X)` is the length of the stalk there. -/
 theorem dimensionLayerCycle_apply_of_relativeDimension_eq (A : CoherentModulesDimLE C f k)
     {x : X} (hx : relativeDimension C.dimensionFunction f x = k) :
-    (dimensionLayerCycle C f k A).1 x = sheafMultiplicity A.obj.obj x := by
+    (dimensionLayerCycle C f k A).val x = sheafMultiplicity A.obj.obj x := by
   have := isCoherent_obj_obj C f k A
   exact cycleAssociatedToCoherentSheaf_apply_of_relativeDimension_eq C f A.obj.obj k A.property hx
 
@@ -557,13 +557,13 @@ def cycleStructureSheafPointIso (ξ : X) :
 
 /-- The `k`-cycle with a given nonnegative coefficient function. -/
 def dimensionCoefficientsCycle (p : DimensionCoefficients C f k) : CycleGroup C f k := by
-  refine ⟨⟨fun x => (p.1 x : ℤ), fun x _ => Set.mem_univ x, fun z _ => ?_⟩, ?_⟩
-  · obtain ⟨t, ht, hfin⟩ := p.2.1 z
+  refine ⟨⟨fun x => (p.val x : ℤ), fun x _ => Set.mem_univ x, fun z _ => ?_⟩, ?_⟩
+  · obtain ⟨t, ht, hfin⟩ := p.property.1 z
     refine ⟨t, ht, hfin.subset fun y hy => ⟨hy.1, ?_⟩⟩
-    have hy2 : ((p.1 y : ℤ)) ≠ 0 := hy.2
+    have hy2 : ((p.val y : ℤ)) ≠ 0 := hy.2
     simpa only [Function.mem_support, ne_eq, Nat.cast_eq_zero] using hy2
-  · refine (mem_cyclesOfDimension_iff_forall_point C f k _).2 fun x hx => p.2.2 x ?_
-    have hx' : ((p.1 x : ℤ)) ≠ 0 := hx
+  · refine (mem_cyclesOfDimension_iff_forall_point C f k _).2 fun x hx => p.property.2 x ?_
+    have hx' : ((p.val x : ℤ)) ≠ 0 := hx
     simpa only [ne_eq, Nat.cast_eq_zero] using hx'
 
 /-- The class of a locally finite direct sum `⨁_x 𝒪_{closure {x}}^{⊕ n x}` lies in the image of
@@ -575,11 +575,11 @@ theorem cycleStructureSheafClass_mem_range (p : DimensionCoefficients C f k) :
   have hpos : cyclePositivePart C f k (dimensionCoefficientsCycle C f k p) = p := by
     refine DimensionCoefficients.ext C f k ?_
     funext x
-    change ((p.1 x : ℤ)).toNat = p.1 x
+    change ((p.val x : ℤ)).toNat = p.val x
     omega
-  have hneg : (cycleNegativePart C f k (dimensionCoefficientsCycle C f k p)).1 = 0 := by
+  have hneg : (cycleNegativePart C f k (dimensionCoefficientsCycle C f k p)).val = 0 := by
     funext x
-    change (-(p.1 x : ℤ)).toNat = 0
+    change (-(p.val x : ℤ)).toNat = 0
     omega
   rw [cycleDimensionLayerHom_apply]
   change cycleStructureSheafClass C f k (cyclePositivePart C f k _) -
@@ -764,10 +764,10 @@ theorem dimensionLayerClassMemRange_pushforward_integralIdeal
             (i (genericPoint Z)) +
           sheafMultiplicity (cokernel ((Scheme.Modules.pushforward i).map I.ι))
             (i (genericPoint Z)) := by
-      have h : (dimensionLayerCycle C f k (dimLEObj C f k _ hOc hOdim)).1
+      have h : (dimensionLayerCycle C f k (dimLEObj C f k _ hOc hOdim)).val
             (i (genericPoint Z)) =
-          (dimensionLayerCycle C f k (dimLEObj C f k _ hc hsupp)).1 (i (genericPoint Z)) +
-            (dimensionLayerCycle C f k (dimLEObj C f k _ hQc hQdim0)).1
+          (dimensionLayerCycle C f k (dimLEObj C f k _ hc hsupp)).val (i (genericPoint Z)) +
+            (dimensionLayerCycle C f k (dimLEObj C f k _ hQc hQdim0)).val
               (i (genericPoint Z)) := by
         rw [hadd]
         rfl

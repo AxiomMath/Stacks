@@ -139,7 +139,7 @@ abbrev ofHom (f : M →ₜ+ N) (hf : ∀ (g : G) (m : M), f (g • m) = g • f 
 /-- The morphisms of compact `G`-modules are the equivariant continuous homomorphisms. -/
 def homEquiv (M N : CompactGModule.{u, v} G) : (M ⟶ N) ≃ equivariantHoms M N where
   toFun f := ⟨f.hom, f.map_smul⟩
-  invFun f := ⟨f.1, f.2⟩
+  invFun f := ⟨f.val, f.property⟩
 
 instance (M N : CompactGModule.{u, v} G) : AddCommGroup (M ⟶ N) :=
   (homEquiv M N).addCommGroup

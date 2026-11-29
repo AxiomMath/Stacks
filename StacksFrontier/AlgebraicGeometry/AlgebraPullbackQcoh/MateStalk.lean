@@ -60,7 +60,7 @@ namespace Stacks.AlgebraPullbackQcoh
 section Skyscraper
 
 attribute [local instance] Classical.propDecidable
-attribute [local implicit_reducible] TopCat.Sheaf TopCat.Presheaf.stalk TopCat.Sheaf.forget
+attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Sheaf.forget
   skyscraperSheafFunctor skyscraperSheaf skyscraperPresheaf
 
 variable {C : Type u} [Category.{v} C] [HasTerminal C] [HasColimits C] {X : TopCat.{v}}
@@ -109,7 +109,7 @@ end Skyscraper
 section StalkPullback
 
 attribute [local instance] Classical.propDecidable
-attribute [local implicit_reducible] TopCat.Sheaf TopCat.Presheaf.stalk TopCat.Sheaf.forget
+attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Sheaf.forget
   skyscraperSheafFunctor skyscraperSheaf skyscraperPresheaf
 
 variable (A : Type u) [Category.{v} A] {FA : A → A → Type*} {CA : A → Type v}
@@ -164,7 +164,7 @@ end StalkPullback
 
 section Schemes
 
-attribute [local implicit_reducible] TopCat.Sheaf TopCat.Presheaf.stalk TopCat.Sheaf.forget
+attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Sheaf.forget
 
 variable {T S : Scheme.{u}} (g : T ⟶ S) (t : T)
 

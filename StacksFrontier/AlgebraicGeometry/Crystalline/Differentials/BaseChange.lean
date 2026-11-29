@@ -421,6 +421,7 @@ private theorem baseChangeExteriorPowerMap_comp_pi (hpsi : ∀ b : B,
   intro x
   exact LinearMap.congr_fun hfg x
 
+omit [SMulCommClass A' B B'] in
 private theorem baseChangeSourceDeRhamDifferential_commutes (p : ℕ) :
     ∀ x : ⋀[B]^p (Ω[B⁄A]),
       baseChangeExteriorPowerMap kaehlerBaseChangeMap (p + 1) (sourceDifferential S p x) =

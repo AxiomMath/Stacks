@@ -123,10 +123,10 @@ section TensorCongr
 def tensorLeftFunctorSchemeIsoOfIso (P : Scheme.{u}) {K K' : P.Modules} (e : K ≅ K') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-          (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K)) ≅
+          (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K)) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨P.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (P.presheaf)
-          (forget₂ CommRingCat RingCat) (P.ringCatSheaf.2)⟩).obj (K')) :=
+          (forget₂ CommRingCat RingCat) (P.ringCatSheaf.property)⟩).obj (K')) :=
   (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} _).mapIso e
 
 end TensorCongr
@@ -150,13 +150,14 @@ def integralTransformIntegrandSourceChangeIso (R : Type u) [CommRing R]
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨(pullback X.hom Y.hom).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           ((pullback X.hom Y.hom).presheaf) (forget₂ CommRingCat RingCat)
-          ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj (K.obj))) ≪≫
+          ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))) ≪≫
     Functor.isoWhiskerLeft
       ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
         Scheme.Modules.pullback (pullback.fst X'.hom Y.hom) ⋙
           Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
       ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-        ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.2 (K.obj))) ≪≫
+        ((pullback X.hom Y.hom)).presheaf ((pullback X.hom Y.hom)).ringCatSheaf.property
+            (K.obj))) ≪≫
     projectionFormulaSourceIsoOfFunctor (sourceChangeMap R X X' Y f) K.obj K.property
       ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
         Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
@@ -166,7 +167,7 @@ def integralTransformIntegrandSourceChangeIso (R : Type u) [CommRing R]
         ((SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι ⋙
           Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
         ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-          ((pullback X'.hom Y.hom)).presheaf ((pullback X'.hom Y.hom)).ringCatSheaf.2
+          ((pullback X'.hom Y.hom)).presheaf ((pullback X'.hom Y.hom)).ringCatSheaf.property
           (((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).obj K.obj)))).symm)
       (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
 

@@ -122,11 +122,11 @@ theorem properOver_preimage_iso
     [LocallyOfFiniteType p] (T : TopologicalSpace.Closeds C) :
     IsProperOver p T ↔
       IsProperOver (e.hom ≫ p)
-        ⟨e.hom.base ⁻¹' (T : Set C), T.2.preimage (Scheme.Hom.continuous e.hom)⟩ := by
+        ⟨e.hom.base ⁻¹' (T : Set C), T.isClosed'.preimage (Scheme.Hom.continuous e.hom)⟩ := by
   classical
   have : LocallyOfFiniteType (e.hom ≫ p) := by infer_instance
   let T' : TopologicalSpace.Closeds A :=
-    ⟨e.hom.base ⁻¹' (T : Set C), T.2.preimage (Scheme.Hom.continuous e.hom)⟩
+    ⟨e.hom.base ⁻¹' (T : Set C), T.isClosed'.preimage (Scheme.Hom.continuous e.hom)⟩
   let I := Scheme.IdealSheafData.vanishingIdeal T
   let K := I.comap e.hom
   let J := Scheme.IdealSheafData.vanishingIdeal T'
@@ -328,7 +328,7 @@ theorem baseChange_square {C : Type*} [Category C]
       _ = c.fst ≫ pullback.fst b f ≫ b := by
         simpa only [Category.assoc] using congrArg (fun k => k ≫ b) c.condition.symm
       _ = c.fst ≫ pullback.snd b f ≫ f := by rw [pullback.condition]
-    all_goals simp only [Category.assoc]
+    simp only [Category.assoc]
   · intro c
     apply pullback.hom_ext
     · simpa only [Category.assoc, pullback.lift_fst_assoc, pullback.lift_fst] using
@@ -375,7 +375,7 @@ theorem smallEtaleBaseChange_isOpenImmersion
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
     (U V : SmallEtale B S.obj S.property) (j : V ⟶ U)
     [IsOpenImmersion ((SmallEtale.toScheme B S.obj S.property).map j)] :
-    IsOpenImmersion ((SmallEtale.toScheme B T.1 T.property).map
+    IsOpenImmersion ((SmallEtale.toScheme B T.obj T.property).map
       ((smallEtaleBaseChange B f).map j)) := by
   let := hasPullbacks_bigEtaleSite B
   let := preservesPullbacks_bigEtaleSiteInclusion B
@@ -395,9 +395,9 @@ theorem smallEtaleBaseChange_openRange
     (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
     (U V : SmallEtale B S.obj S.property) (j : V ⟶ U)
     [IsOpenImmersion ((SmallEtale.toScheme B S.obj S.property).map j)]
-    [IsOpenImmersion ((SmallEtale.toScheme B T.1 T.property).map
+    [IsOpenImmersion ((SmallEtale.toScheme B T.obj T.property).map
       ((smallEtaleBaseChange B f).map j))] :
-    ((SmallEtale.toScheme B T.1 T.property).map
+    ((SmallEtale.toScheme B T.obj T.property).map
       ((smallEtaleBaseChange B f).map j)).opensRange =
       B.inclusion.map (CategoryTheory.Limits.pullback.fst U.obj.hom f) ⁻¹ᵁ
         ((SmallEtale.toScheme B S.obj S.property).map j).opensRange := by
@@ -819,7 +819,7 @@ public noncomputable def properSupportSheaf_compIso
             B X.obj X.property F VComp x
         exact hsupportIso
       let Tpre : TopologicalSpace.Closeds ((SmallEtale.toScheme B X.obj X.property).obj VX) :=
-        ⟨aScheme.base ⁻¹' (Tcomp : Set _), Tcomp.2.preimage (Scheme.Hom.continuous aScheme)⟩
+        ⟨aScheme.base ⁻¹' (Tcomp : Set _), Tcomp.isClosed'.preimage (Scheme.Hom.continuous aScheme)⟩
       have hTseq : Tseq = Tpre := TopologicalSpace.Closeds.ext hTset
       have hpbQ : IsPullback
           (B.inclusion.map (CategoryTheory.Limits.pullback.fst V.obj.hom g))

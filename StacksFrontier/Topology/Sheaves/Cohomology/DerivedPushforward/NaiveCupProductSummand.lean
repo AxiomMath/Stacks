@@ -59,8 +59,7 @@ attribute [local instance]
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback StacksDraft.KFlat.modulePushforward
-  Stacks.SheafOfModules.Tensor.ringSheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf TopCat.Sheaf
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- The total tensor complex, on a pair of morphisms of complexes of `𝒪_X`-modules, restricted
 to the summand indexed by `(i, j)`: it is the tensor product of the two components followed by

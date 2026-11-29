@@ -186,7 +186,7 @@ theorem exists_idempotent_prodEquiv_of_isLocalizationAway
   have hsurj : Function.Surjective f := by
     intro c
     obtain ⟨⟨x, m⟩, hrep⟩ := IsLocalization.surj (Submonoid.powers s) (e.symm (c, 0))
-    obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff m.1 s).mp m.2
+    obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff m.val s).mp m.property
     rw [← hn] at hrep
     have hcfspow : c * (f s) ^ n = f x := by simpa [f] using congrArg Prod.fst (congrArg e hrep)
     refine ⟨x * t ^ n, ?_⟩
@@ -208,7 +208,7 @@ theorem exists_idempotent_prodEquiv_of_isLocalizationAway
         exact Prod.ext (by simp [hqpair, hr']) (by simp [hqpair])
       obtain ⟨m, hm⟩ :=
         (IsLocalization.map_eq_zero_iff (Submonoid.powers s) Rg (qC * x)).mp hzero
-      obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff m.1 s).mp m.2
+      obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff m.val s).mp m.property
       rw [← hn] at hm
       have hqrmul : qC * x = 0 := by
         cases n with
@@ -356,16 +356,16 @@ theorem isTraceElement_localization
     let restrictBase := finiteFactorRestriction F A₁ C
       ((A₁ ⊗[A] B) ⧸ Ideal.span {1 - idem}) e₁ (fun _ => rfl) hfinite hp hmfS hmpS
     have hbridge : ∀ ω : dualizingModule F,
-        restrictLoc.1 (dualizingModule.baseChange H A₁
+        restrictLoc.val (dualizingModule.baseChange H A₁
             (localizedModule_dualizingModule_equiv g F H localizationMap hM
               (localizationMap ω))) =
-          restrictBase.1 (dualizingModule.baseChange F A₁ ω) := by
+          restrictBase.val (dualizingModule.baseChange F A₁ ω) := by
       intro ω
       refine dualizingModule.induction_on F (motive := fun ω =>
-        restrictLoc.1 (dualizingModule.baseChange H A₁
+        restrictLoc.val (dualizingModule.baseChange H A₁
             (localizedModule_dualizingModule_equiv g F H localizationMap hM
               (localizationMap ω))) =
-          restrictBase.1 (dualizingModule.baseChange F A₁ ω)) ω ?_ ?_
+          restrictBase.val (dualizingModule.baseChange F A₁ ω)) ω ?_ ?_
       · intro φ b
         have hcoeff : (e₁ ((1 : A₁) ⊗ₜ[A] b)).1 =
             (e ((1 : A₁) ⊗ₜ[A] algebraMap B Bg b)).1 := by
@@ -383,9 +383,9 @@ theorem isTraceElement_localization
           rw [hcoeff]
           exact (congrArg (Module.Dual.baseChange A₁ φ) (htrace _)).symm
         rw [hloc]
-        exact (restrictLoc.2 (Module.Dual.baseChange A₁ φ)
+        exact (restrictLoc.property (Module.Dual.baseChange A₁ φ)
             ((1 : A₁) ⊗ₜ[A] algebraMap B Bg b) value).trans
-          (hstep.trans (restrictBase.2 (Module.Dual.baseChange A₁ φ)
+          (hstep.trans (restrictBase.property (Module.Dual.baseChange A₁ φ)
             ((1 : A₁) ⊗ₜ[A] b) value).symm)
       · intro ω₁ ω₂ h₁ h₂
         simp only [map_add, h₁, h₂]

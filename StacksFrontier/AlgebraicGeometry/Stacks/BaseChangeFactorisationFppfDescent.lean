@@ -453,7 +453,7 @@ theorem exists_fiber_iso_factorisationMediatingMap (π : 𝒳 ⟶ 𝒰) (hx : x 
       hx := P.hx
       hy := P.hx
       iso := Functor.Fiber.fiberInclusion.mapIso (φ ≪≫ βX.symm ≪≫ δ)
-      vertical := (φ ≪≫ βX.symm ≪≫ δ).hom.2 }
+      vertical := (φ ≪≫ βX.symm ≪≫ δ).hom.property }
   have hwf : φ.hom = ((φ ≪≫ βX.symm ≪≫ δ).hom ≫ δ.inv) ≫ βX.hom := by simp
   have hwf2 : (φ ≪≫ βX.symm ≪≫ δ).hom ≫ δ.inv = φ.hom ≫ βX.inv := by simp
   have hw : q.hom.hom.toFunctor.map (𝟙 P.x) ≫ P.iso.hom =
@@ -471,14 +471,14 @@ theorem exists_fiber_iso_factorisationMediatingMap (π : 𝒳 ⟶ 𝒰) (hx : x 
       a := 𝟙 P.x
       b := βU.hom
       ha := CategoryTheory.IsHomLift.id P.hx
-      hb := β.hom.2
+      hb := β.hom.property
       w := hw }
   let mi : P ⟶ ((factorisationMediatingMap B S hS γ hγ).hom.hom.toFunctor.obj W) :=
     { hbase := 𝟙 P.base
       a := 𝟙 P.x
       b := βU.inv
       ha := CategoryTheory.IsHomLift.id P.hx
-      hb := β.inv.2
+      hb := β.inv.property
       w := hw2 }
   refine ⟨⟨W, rfl⟩, ⟨{
     hom := ⟨m, TwoFibreProductOver.structureFunctor_isHomLift m (𝟙 P.base)

@@ -41,7 +41,7 @@ namespace Stacks.RigidifiedPicard
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ e V)
 
 omit [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f] in
@@ -63,14 +63,14 @@ open Stacks.Picard
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ e V)
 
 /-- The Stacks-style invertibility of `L₀` gives the `AlgebraicGeometry` one. -/
 private theorem isInvertible_sheaf_of_stacks
     (f : X ⟶ Spec (.of k)) {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
     (hL₀ : Stacks.SheafOfModules.IsInvertible
-      (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀) :
+      (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀) :
     SheafOfModules.IsInvertible (bc f B₀).sheaf.obj (bc f B₀).ringCatSheaf.property L₀ :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp hL₀
 
@@ -78,7 +78,8 @@ private theorem isInvertible_sheaf_of_stacks
 private theorem isInvertible_sheaf_pullback
     (f : X ⟶ Spec (.of k)) {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
     (hL₀ : Stacks.SheafOfModules.IsInvertible
-      (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀) {T : Over (Spec (.of k))} (v : T ⟶ B₀) :
+      (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property
+          L₀) {T : Over (Spec (.of k))} (v : T ⟶ B₀) :
     SheafOfModules.IsInvertible (bc f T).sheaf.obj (bc f T).ringCatSheaf.property
       ((Scheme.Modules.pullback (bcMap f v)).obj L₀) :=
   (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mp
@@ -146,7 +147,7 @@ open Stacks.Picard
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 f] [IsProper f] [GeometricallyIrreducible f]
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ e V)
 
 /-- Functions without common zero on an affine scheme span the unit ideal. -/
@@ -277,7 +278,7 @@ open Stacks.Picard
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {n : ℕ} (e : Fin n → Γ(L₀, ⊤))
 
 include hL₀ in

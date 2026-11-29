@@ -993,7 +993,7 @@ theorem offBothOfPre_comp_homOfLe_offCenter (hU : d.preZ₁ φ ∪ d.preZ₂ φ 
       Space.openSubspaceOfPointsRestrict B S hS (yoneda.map φ) (d.preZ φ)ᶜ d.Zᶜ
         (by intro x hx hmem; exact hx hmem) := by
   exact Space.openSubspaceOfPointsRestrict_comp_homOfLe B S hS _ _ _ _
-    (Set.compl_subset_compl.2 fun _ h => Or.inl h.1) _ _
+    (Set.compl_subset_compl.2 fun x (h : x ∈ d.Z) => Or.inl h.1) _ _
 
 /-- **Assertion (5)(b), first condition**: the morphism `A ∖ φ⁻¹(Z) ⟶ V ∖ Z` factors through
 `E' ×_V (V ∖ Z)`. -/

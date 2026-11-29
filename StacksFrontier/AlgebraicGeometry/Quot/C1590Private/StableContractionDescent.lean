@@ -91,7 +91,7 @@ theorem isStableContraction_of_isPullback_spec {K K' : Type u} [Field K] [Field 
   have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (W ↘ Spec (.of K)).appTop) :=
     inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ gW.appTop))
   have : ConnectedSpace W := connectedSpace_of_isIso_globalSections K gW
-  have hω : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.2
+  have hω : AlgebraicGeometry.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField gW) :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K W hdimW hnodal
   have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace gW

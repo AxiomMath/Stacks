@@ -465,7 +465,7 @@ noncomputable def cocycleHom (F : Cᵒᵖ ⥤ Ab.{max a u v w}) (z : cocycles1 E
 lemma cocycleHom_comp_d (F : Cᵒᵖ ⥤ Ab.{max a u v w}) (z : cocycles1 E F) :
     cocycleHom.{a} E F z ≫ (cechComplex E F).d 1 2 = 0 :=
   uliftZMultiplesHom_comp_eq_zero _ _ ((productAddEquiv_mem_cocycles1_iff E F _).1
-    (by simpa only [AddEquiv.apply_symm_apply] using z.2))
+    (by simpa only [AddEquiv.apply_symm_apply] using z.property))
 
 /-- The morphism out of `ℤ` given by a Čech `1`-cocycle of a sheaf `G`, transported through
 `cechIntXIsoPre` to the complex `(cechComplexIntFunctor K E).obj G`, is killed by its

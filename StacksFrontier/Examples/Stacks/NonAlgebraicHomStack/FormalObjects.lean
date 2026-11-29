@@ -297,12 +297,12 @@ system on the thickenings `Xₙ`. -/
 def prodTruncationSystem (c : CompatibleSystem B hS fX hXn 𝒜) (n : ℕ) :
     ((baseChangeFunctor (totalObj B hS fX hX)).op ⋙ h1Presheaf B hS 𝒜).obj
       (op (truncationObj B hS n)) :=
-  (h1Presheaf B hS 𝒜).map (prodTruncationIso B hS fX hX hXn n).hom.op (c.1 n)
+  (h1Presheaf B hS 𝒜).map (prodTruncationIso B hS fX hX hXn n).hom.op (c.val n)
 
 /-- The compatibility of a system on the thickenings, read in the presheaf `h1Presheaf`. -/
 lemma h1Presheaf_map_thickeningObjSucc (c : CompatibleSystem B hS fX hXn 𝒜) (n : ℕ) :
-    (h1Presheaf B hS 𝒜).map (thickeningObjSucc B hS fX hXn n).op (c.1 (n + 1)) = c.1 n :=
-  c.2 n
+    (h1Presheaf B hS 𝒜).map (thickeningObjSucc B hS fX hXn n).op (c.val (n + 1)) = c.val n :=
+  c.property n
 
 lemma prodTruncationSystem_succ (c : CompatibleSystem B hS fX hXn 𝒜) (n : ℕ) :
     ((baseChangeFunctor (totalObj B hS fX hX)).op ⋙ h1Presheaf B hS 𝒜).map
@@ -354,9 +354,9 @@ lemma exists_ne_prodTruncationSystem (c : CompatibleSystem B hS fX hXn 𝒜)
             (powerSeriesFormalBase k) hS (powerSeriesFormalBase_contains B hS) n)).op y) :=
         Functor.map_comp_apply _ _ _ _
     _ = (h1Presheaf B hS 𝒜).map (prodTruncationIso B hS fX hX hXn n).inv.op
-          ((h1Presheaf B hS 𝒜).map (prodTruncationIso B hS fX hX hXn n).hom.op (c.1 n)) :=
+          ((h1Presheaf B hS 𝒜).map (prodTruncationIso B hS fX hX hXn n).hom.op (c.val n)) :=
         congrArg _ (hall n)
-    _ = c.1 n := by
+    _ = c.val n := by
         rw [← Functor.map_comp_apply, ← op_comp, Iso.inv_hom_id, op_id,
           Functor.map_id_apply]
 

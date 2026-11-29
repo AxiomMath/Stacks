@@ -70,7 +70,7 @@ theorem prime_affineSpace_coord (j : ULift.{u} (Fin n)) :
   rw [← MulEquiv.prime_iff (affineSpaceGlobalSectionsEquiv K n).toMulEquiv]
   change Prime (affineSpaceGlobalSectionsEquiv K n (AffineSpace.coord _ j))
   rw [affineSpaceGlobalSectionsEquiv_coord]
-  exact MvPolynomial.X_prime
+  exact MvPolynomial.prime_X
 
 /-- Every unit of `K[x_0, …, x_{n-1}]` is an `ℓ`-th power, `K` being algebraically closed. -/
 theorem exists_pow_eq_units_affineSpace [IsAlgClosed K] {ℓ : ℕ} (hℓ : 0 < ℓ)

@@ -333,14 +333,14 @@ private def representableFiber
     (Over U)ᵒᵖ ⥤ Type (max v t) where
   obj W := {s : F.obj (Opposite.op W.unop.left) //
     i.app (Opposite.op W.unop.left) s = ULift.up W.unop.hom}
-  map {W W'} g := TypeCat.ofHom fun s => ⟨F.map g.unop.left.op s.1, by
-    rw [NatTrans.naturality_apply, s.2]
+  map {W W'} g := TypeCat.ofHom fun s => ⟨F.map g.unop.left.op s.val, by
+    rw [NatTrans.naturality_apply, s.property]
     exact congrArg ULift.up (Over.w g.unop)⟩
   map_id _ := by ext s; simp
   map_comp f g := by
     ext s
-    change F.map (f.unop.left.op ≫ g.unop.left.op) s.1 =
-      F.map g.unop.left.op (F.map f.unop.left.op s.1)
+    change F.map (f.unop.left.op ≫ g.unop.left.op) s.val =
+      F.map g.unop.left.op (F.map f.unop.left.op s.val)
     exact F.map_comp_apply _ _ _
 
 /-- The fibre presheaf includes into the restriction of `F` to the slice. -/
@@ -369,11 +369,11 @@ private theorem isSheaf_representableFiber
     calc
       _ = i.app _ (F.obj.map f.left.op s) :=
         (i.naturality_apply f.left.op s).symm
-      _ = i.app _ (x f hf).1 := congrArg (i.app _) (hs f hf)
-      _ = ULift.up Y.hom := (x f hf).2
+      _ = i.app _ (x f hf).val := congrArg (i.app _) (hs f hf)
+      _ = ULift.up Y.hom := (x f hf).property
       _ = _ := congrArg ULift.up (Over.w f).symm
   refine ⟨⟨s, hm⟩, fun _ f hf => Subtype.ext (hs f hf), fun y hy => Subtype.ext ?_⟩
-  exact hsu y.1 (fun _ f hf => congrArg Subtype.val (hy f hf))
+  exact hsu y.val (fun _ f hf => congrArg Subtype.val (hy f hf))
 
 /-- The fibre of a map of sheaves to a representable sheaf, as a sheaf on the slice site. -/
 private def representableFiberSheaf
@@ -402,7 +402,7 @@ private theorem isSubterminal_representableFiberSheaf
   intro T a b
   ext W s
   exact Subtype.ext (injective_app_of_mono_sheaf J i (Opposite.op W.unop.left)
-    (((a.hom.app W s).2).trans ((b.hom.app W s).2).symm))
+    (((a.hom.app W s).property).trans ((b.hom.app W s).property).symm))
 
 /-- If a faithful functor sends `A` to a subobject of a subterminal object, `A` is subterminal. -/
 private theorem isSubterminal_of_faithful_of_mono
@@ -440,14 +440,14 @@ private def representableIsoOfFiber
   have : Mono V.hom := ⟨fun a b h => congrArg Over.Hom.left
     (hV (Over.homMk a (by rfl) : Over.mk (a ≫ V.hom) ⟶ V) (Over.homMk b h.symm))⟩
   let s := e.inv.hom.app (Opposite.op V) (ULift.up (𝟙 V))
-  let k : J.uliftYoneda.{t}.obj V.left ⟶ F := J.uliftYonedaEquiv.symm s.1
+  let k : J.uliftYoneda.{t}.obj V.left ⟶ F := J.uliftYonedaEquiv.symm s.val
   have hk : k ≫ i = J.uliftYoneda.map V.hom := by
     ext T a
     change ULift.{t} (T.unop ⟶ V.left) at a
-    change i.hom.app T (F.obj.map a.down.op s.1) = ULift.up (a.down ≫ V.hom)
+    change i.hom.app T (F.obj.map a.down.op s.val) = ULift.up (a.down ≫ V.hom)
     rw [i.hom.naturality_apply]
     exact congrArg (fun z : ULift.{t} (V.left ⟶ U) =>
-      ULift.up (a.down ≫ z.down)) s.2
+      ULift.up (a.down ≫ z.down)) s.property
   have : Mono k := mono_of_mono_fac hk
   have (T : Cᵒᵖ) : IsIso (k.hom.app T) := by
     apply (CategoryTheory.isIso_iff_bijective _).2

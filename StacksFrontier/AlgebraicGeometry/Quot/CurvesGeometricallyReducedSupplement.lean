@@ -44,8 +44,6 @@ namespace AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site is found by a deep instance search
 /-- Pullbacks of presheaves on the big fppf site over `integerBase` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_curvesGeometricallyReducedSupplement :

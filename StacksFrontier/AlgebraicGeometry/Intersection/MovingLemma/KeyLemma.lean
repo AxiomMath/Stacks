@@ -204,7 +204,7 @@ private theorem eq_of_subset_of_topologicalKrullDim_eq {T : Type*} [TopologicalS
     (h : topologicalKrullDim ↥W = topologicalKrullDim ↥Z) (hfin : topologicalKrullDim ↥Z < ⊤) :
     W = Z := by
   have : IrreducibleSpace ↥Z := Subtype.irreducibleSpace hZ
-  have huniv := eq_univ_of_topologicalKrullDim_eq (hW.preimage continuous_subtype_val)
+  have huniv := eq_univ_of_topologicalKrullDim_eq (hW.preimage continuous_subtypeVal)
     (by rw [topologicalKrullDim_preimage_val Z W hsub, h]) hfin
   rw [Set.preimage_eq_univ_iff, Subtype.range_coe] at huniv
   exact Set.Subset.antisymm hsub huniv
@@ -622,11 +622,11 @@ public theorem exists_isFinite_projection_excess_clauses_of_isOpenImmersion
   have hbUZ : ∀ s, bU s ∈ ZU := by
     rintro (s | ⟨i, y⟩)
     · exact hp₀Z
-    · exact (htsub i y.2).1
+    · exact (htsub i y.property).1
   have hbUcl : ∀ s, IsClosed ({bU s} : Set Y) := by
     rintro (s | ⟨i, y⟩)
     · exact hp₀cl
-    · exact htcl i _ y.2
+    · exact htcl i _ y.property
   set b : Unit ⊕ (Σ i : ι, ↥(t i)) → X := fun s => j₀.base (bU s) with hbdef
   have hbZ : ∀ s, b s ∈ Z := fun s => hbUZ s
   have hbcl : ∀ s, IsClosed ({b s} : Set X) := fun s => hclX _ (hbUcl s)
@@ -702,7 +702,7 @@ public theorem exists_isFinite_projection_excess_clauses_of_isOpenImmersion
     have hAne : A.Nonempty := by
       rcases Set.eq_empty_or_nonempty A with hempty | hne
       · have hbot : topologicalKrullDim ↥A = ⊥ := by
-          have : IsEmpty ↥A := ⟨fun z => (hempty ▸ z.2 : (z : Y) ∈ (∅ : Set _))⟩
+          have : IsEmpty ↥A := ⟨fun z => (hempty ▸ z.property : (z : Y) ∈ (∅ : Set _))⟩
           exact (topologicalKrullDim_eq_bot_iff_isEmpty _).mpr inferInstance
         rw [hbot, WithBot.bot_add] at hlt
         exact absurd hlt not_lt_bot

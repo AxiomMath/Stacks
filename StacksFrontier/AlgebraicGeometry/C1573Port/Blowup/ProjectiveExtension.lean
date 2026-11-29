@@ -95,10 +95,10 @@ theorem C1573.exists_lift_inf {Q T : Scheme.{u}} (O W : Q.Opens) (a : T ⟶ O.to
   have hr : Set.range (a ≫ O.ι).base ⊆ Set.range (O ⊓ W : Q.Opens).ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨t, rfl⟩
-    refine ⟨(a t).2, ?_⟩
+    refine ⟨(a t).property, ?_⟩
     change (a ≫ O.ι).base t ∈ W
     rw [hab]
-    exact (b t).2
+    exact (b t).property
   refine ⟨IsOpenImmersion.lift (O ⊓ W : Q.Opens).ι (a ≫ O.ι) hr, ?_, ?_⟩
   · rw [← cancel_mono O.ι, Category.assoc, Scheme.homOfLE_ι, IsOpenImmersion.lift_fac]
   · rw [← cancel_mono W.ι, Category.assoc, Scheme.homOfLE_ι, IsOpenImmersion.lift_fac, hab]

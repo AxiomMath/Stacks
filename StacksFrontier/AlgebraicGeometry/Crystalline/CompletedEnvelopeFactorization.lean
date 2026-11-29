@@ -81,7 +81,7 @@ presentation, as a divided power ring. -/
 public def envelopeCompletion : DividedPowerRing.{u} :=
   .of (AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) (E.object : Type u))
     (completionIdeal E.object.ideal p hp)
-    (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).1
+    (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val
 
 /-- `D` is `p`-adically complete, being a `p`-adic completion. -/
 public theorem isAdicCompleteEnvelopeCompletion :
@@ -148,19 +148,19 @@ public theorem existsUnique_dPMorphism_from_envelopeCompletion [Fact p.Prime]
     ⟨IdealPair.Hom.ofRingHom (MvPolynomial.eval₂Hom a.toRingHom v) hv,
       IdealPair.Hom.ext_toRingHom _ _ hcomp⟩
   set q := (E.homEquiv T a).symm t
-  have hqalg : q.1.toRingHom.comp E.algebraMap.toRingHom =
+  have hqalg : q.val.toRingHom.comp E.algebraMap.toRingHom =
       MvPolynomial.eval₂Hom a.toRingHom v := by
     have hval := E.homEquiv_apply T a q
     rw [(E.homEquiv T a).apply_symm_apply t] at hval
     exact (congrArg IdealPair.Hom.toRingHom hval).symm
   obtain ⟨g, hg, hguniq⟩ := existsUnique_dPMorphism_comp_completionDPMorphism
-    E.object.ideal E.object.dividedPowers T.ideal T.dividedPowers p hp hpT q.1
-  have hgval (x : E.object) : g (envelopeCompletionInclusion E p hp x) = q.1 x :=
+    E.object.ideal E.object.dividedPowers T.ideal T.dividedPowers p hp hpT q.val
+  have hgval (x : E.object) : g (envelopeCompletionInclusion E p hp x) = q.val x :=
     DFunLike.congr_fun hg x
   refine ⟨g, ⟨?_, fun i ↦ ?_⟩, ?_⟩
   · apply DPMorphism.ext
     funext x
-    exact (hgval (E.structureMap x)).trans (DFunLike.congr_fun q.2 x)
+    exact (hgval (E.structureMap x)).trans (DFunLike.congr_fun q.property x)
   · refine (hgval (E.algebraMap.toRingHom (MvPolynomial.X i))).trans ?_
     simpa using congrArg (fun r : MvPolynomial ι A →+* T ↦ r (MvPolynomial.X i)) hqalg
   · rintro g' ⟨hgstr, hgcoord⟩
@@ -190,7 +190,7 @@ public theorem existsUnique_dPMorphism_from_envelopeCompletion [Fact p.Prime]
       apply IdealPair.Hom.ext_toRingHom
       rw [E.homEquiv_apply T a ⟨_, hq'str⟩, E.homEquiv_apply T a q]
       change (g'.comp (envelopeCompletionInclusion E p hp)).toRingHom.comp
-          E.algebraMap.toRingHom = q.1.toRingHom.comp E.algebraMap.toRingHom
+          E.algebraMap.toRingHom = q.val.toRingHom.comp E.algebraMap.toRingHom
       rw [hq'alg, hqalg]
     exact congrArg Subtype.val ((E.homEquiv T a).injective himg)
 
@@ -346,7 +346,7 @@ public abbrev envelopeCompletionVariableRing : DividedPowerRing.{u} :=
     (completedDividedPowers (dividedPowerPolynomialIdeal (envelopeCompletion E p hp).ideal ι)
       (setIndexedDividedPowerPolynomialDividedPowers (envelopeCompletion E p hp) ι) p
       (isNilpotent_mk_dividedPowerPolynomialIdeal (envelopeCompletion E p hp) ι p
-        (isNilpotent_mk_envelopeCompletion E p hp))).1
+        (isNilpotent_mk_envelopeCompletion E p hp))).val
 
 /-- `p` is nilpotent modulo the divided power ideal of `D⟨ξ_i⟩^∧`. -/
 public theorem isNilpotent_mk_envelopeCompletionVariableRing :

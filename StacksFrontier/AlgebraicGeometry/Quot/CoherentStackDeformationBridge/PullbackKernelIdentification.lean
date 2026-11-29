@@ -29,11 +29,10 @@ kernels of a morphism of split thickenings of algebraic spaces through the retra
 
 open CategoryTheory CategoryTheory.Limits
 open Deformation.ToposThickening
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
-attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 
 -- At a lower priority, instance search for `(smallEtaleRingedTopos X).J.HasSheafCompose
@@ -50,8 +49,8 @@ section IdealTensorMapOver
 
 universe vX uX vY₁ uY₁ vY₂ uY₂ wM
 
-variable {X : RingedTopos.{vX, uX, wM}} {Y₁ : RingedTopos.{vY₁, uY₁, wM}}
-  {Y₂ : RingedTopos.{vY₂, uY₂, wM}}
+variable {X : RingedSite.{uX, vX, wM}} {Y₁ : RingedSite.{uY₁, vY₁, wM}}
+  {Y₂ : RingedSite.{uY₂, vY₂, wM}}
   [X.J.HasSheafCompose (forget RingCat.{wM})] [Y₁.J.HasSheafCompose (forget RingCat.{wM})]
   [Y₂.J.HasSheafCompose (forget RingCat.{wM})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{wM} RingCat.{wM})]
@@ -117,12 +116,12 @@ theorem f_comp_eq_restrictIdealTensorMapOver_comp
     (E₁ : Abelian.YonedaExtension ((structureRestrict i₁).obj F₁)
       ((structureRestrict i₁).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₁)).flip.obj F₁).obj hi₁.I)) 0)
-    (hE₁ : (extensionActionMap hi₁ E₁).1 =
+    (hE₁ : (extensionActionMap hi₁ E₁).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₁)).flip.obj F₁).obj hi₁.I))
     (E₂ : Abelian.YonedaExtension ((structureRestrict i₂).obj F₂)
       ((structureRestrict i₂).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₂)).flip.obj F₂).obj hi₂.I)) 0)
-    (hE₂ : (extensionActionMap hi₂ E₂).1 =
+    (hE₂ : (extensionActionMap hi₂ E₂).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i₂)).flip.obj F₂).obj hi₂.I))
     (u : E₁.Z.left ⟶ D.j.pushforwardModules.obj E₂.Z.left)
     (hu : u ≫ D.j.pushforwardModules.map E₂.g ≫ (D.restrictIso F₂).hom =

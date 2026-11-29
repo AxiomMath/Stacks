@@ -318,13 +318,13 @@ theorem globalMorphism_baseDescent (ψ : Twisting q (situationAlgebra A) 1 L) :
   have hO : IsOpenCover O := by
     refine eq_top_iff.2 fun y _ => ?_
     obtain ⟨p, hp⟩ :=
-      (toGradedPowerMap ψ).exists_mem_openOfPositiveSection_of_mem_coveringOpen y.2
+      (toGradedPowerMap ψ).exists_mem_openOfPositiveSection_of_mem_coveringOpen y.property
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨p, hp⟩
   refine Scheme.Cover.hom_ext (U.toScheme.openCoverOfIsOpenCover O hO) _ _ fun p => ?_
   change (O p).ι ≫ _ = (O p).ι ≫ _
   let q₀ : (O p).toScheme ⟶ X := (O p).ι ≫ U.ι
   have : Epi ((ψ.pullback q₀).app ((p.deg + 1 : ℕ) : ℤ)) :=
-    epi_pullback_app_of_preimage_eq_top ψ q₀ p (top_unique fun w _ => w.2)
+    epi_pullback_app_of_preimage_eq_top ψ q₀ p (top_unique fun w _ => w.property)
   have : Epi (((baseDescent q Φ ψ).pullback q₀).app ((p.deg + 1 : ℕ) : ℤ)) :=
     (epi_baseDescent_pullback_app_iff q Φ hΦ ψ q₀ _).2 inferInstance
   have : Epi (((ψ.pullback q₀).pullback (⊤ : (O p).toScheme.Opens).ι).app

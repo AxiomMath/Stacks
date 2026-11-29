@@ -85,7 +85,8 @@ public lemma smul_mem_idealPowerMultiple (M : X.Modules) (V : (Opens X)ᵒᵖ)
   let ι := (idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).ι
   let a' := ((idealPowerSheaf I n).val.map f).hom a
   have h1 : (ι.val.app (op W)).hom a' ∈
-      (idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op W) := a'.2
+      (idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op
+          W) := a'.property
   rw [Stacks.AlgebraicGeometry.IdealPowerComparison.obj_idealPowerMultiple I n
       (SheafOfModules.unit X.ringCatSheaf) ⟨W, hWaff⟩] at h1
   have hnat : (ι.val.app (op W)).hom a' =

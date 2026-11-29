@@ -37,7 +37,8 @@ the four morphisms involved is a sheafification of a morphism of presheaves of m
 with a sheafification unit, and the section formulas the tree already carries are exactly what is
 needed:
 `Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction_unit_app_val_app_apply`
-(the adjunction unit is `n ↦ 1 ⊗ n`, read through Mathlib's sheafification unit),
+(the adjunction unit is `n ↦ 1 ⊗ n`, read through the unit of the sealed sheafification
+`Stacks.SheafOfModules.Tensor.sheafification`, which extension of scalars ends with),
 `Stacks.SheafOfModules.tensorSheafUnitRightIso_inv_app` (the inverse right unitor is
 `n ↦ n ⊗ 1`, read through the unit of the sealed sheafification
 `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`) and
@@ -50,11 +51,12 @@ tensor by `rfl`, and the only remaining content is that the structure map sends 
 **Where the two sheafifications meet.** `restrictExtensionIsoTensorRight` is
 `Deformation.ComplexLift.restrictExtensionIsoSheafifyLeftTensor`, then the comparison
 `Stacks.SheafOfModules.Tensor.sheafificationIso` of Mathlib's sheafification with the sealed one
-inside the tensor product, then the braiding. The first factor is `PresheafOfModules.homMk`
-applied to the identity of the common underlying abelian presheaf, so on sections it is the
-identity, and the sheafification unit of the presheaf extension of scalars is Mathlib's
-sheafification unit of `O₀|_O ⊗_{p, O} N`. The comparison carries that unit to the sealed one
-(`Stacks.SheafOfModules.Tensor.unit_comp_sheafificationIso_hom_app`), which is where the
+inside the tensor product, then the braiding. The first factor passes from the sealed
+sheafification over `O₀` to Mathlib's (`Deformation.ComplexLift.extensionOfScalarsIsoChangeOfRings`)
+and is then `PresheafOfModules.homMk` applied to the identity of the common underlying abelian
+presheaf, so the sealed unit of the presheaf extension of scalars goes to Mathlib's
+sheafification unit of `O₀|_O ⊗_{p, O} N`, which the comparison carries to the sealed one
+(`Deformation.ComplexLift.restrictExtensionIsoLeftTensor_hom_app_val_app_unit`). That is where the
 adjunction-unit formula meets the unitor formula; `restrictExtensionIsoTensorRight_toSheafify_apply`
 below records this, followed by naturality of the sealed unit for the braiding.
 
@@ -94,24 +96,29 @@ variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrp
 variable {O O₀ : Sheaf J CommRingCat.{u}} (f : O ⟶ O₀)
 
 /-- The comparison `(O₀ ⊗_O N)|_O ≅ N ⊗_O O₀|_O` on the image of a local section under the
-sheafification unit of the presheaf extension of scalars: the unit of the sealed sheafification
-of `N ⊗_O O₀|_O` at the braided section. The comparison `sheafificationIso` carries Mathlib's
-sheafification unit to the sealed one, and the braiding moves past the sealed unit by its
-naturality. -/
+unit of the sealed sheafification of the presheaf extension of scalars, spelled
+`Stacks.Sheaves.RingedToposModules.commRingSheafificationAdjunction` as in the unit of extension
+of scalars: the unit of the sealed sheafification of `N ⊗_O O₀|_O` at the braided section. The
+first factor `Deformation.ComplexLift.restrictExtensionIsoLeftTensor` carries the section to its
+image under the sealed unit of `O₀|_O ⊗_{p, O} N`
+(`Deformation.ComplexLift.restrictExtensionIsoLeftTensor_hom_app_val_app_unit`, read through
+`Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply`), and the
+braiding moves past the sealed unit by its naturality. -/
 private theorem restrictExtensionIsoTensorRight_toSheafify_apply
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) (V : Cᵒᵖ)
     (y : ((restrictUnitOf f).val ⊗ N.val).obj V) :
     (((restrictExtensionIsoTensorRight f).hom.app N).val.app V)
-        ((CategoryTheory.toSheafify J (PresheafOfModules.presheaf
-          ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings f.hom).obj N.val))).app V y) =
+        (((Stacks.Sheaves.RingedToposModules.commRingSheafificationAdjunction J O₀.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf O₀).property).unit.app
+            ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRings f.hom).obj N.val)).app V y) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction O).unit.app
           (N.val ⊗ (restrictUnitOf f).val)).app V
         ((β_ (restrictUnitOf f).val N.val).hom.app V y) :=
   (congrArg (fun z ↦ ((((Stacks.SheafOfModules.Tensor.sheafTensorBraiding.{u', v', u} O).app
           (restrictUnitOf f)).hom.app N).val.app V) z)
-      (PresheafOfModules.hom_congr_apply'
-        (Stacks.SheafOfModules.Tensor.unit_comp_sheafificationIso_hom_app O
-          ((restrictUnitOf f).val ⊗ N.val)) V y)).trans
+      ((restrictExtensionIsoLeftTensor_hom_app_val_app_unit f N V y).trans
+        (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply
+          O _ V y))).trans
     (Stacks.SheafOfModules.Tensor.unit_naturality_apply (β_ (restrictUnitOf f).val N.val).hom V y)
 
 /-- **The unit of extension of scalars is the tensor product with the structure map.** Read

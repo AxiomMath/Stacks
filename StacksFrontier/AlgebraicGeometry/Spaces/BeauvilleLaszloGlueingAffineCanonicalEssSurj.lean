@@ -870,7 +870,7 @@ public theorem canonicalAffineGlueableRestriction_essSurj {R R' : Type u} [CommR
           CommRingCat.ofHom
             (algebraMap ↥(BeauvilleLaszlo.glueingSubalgebra R ↥A' ↥A₁ ↥A'') ↥A') ≫ ψ₂ := by
         ext x
-        exact ((BeauvilleLaszlo.mem_glueingSubalgebra R ↥A' ↥A₁ ↥A'').mp x.2).symm
+        exact ((BeauvilleLaszlo.mem_glueingSubalgebra R ↥A' ↥A₁ ↥A'').mp x.property).symm
       refine section_square_of_section_comp B _ _ _ _ hU' hU hX' hX (canGU g f B hU' hU)
         (canGX' g f B hU' hX') (canJU f B hU hX) (canJX' g B hX' hX) hcomm _ _ _ _
         I₁ I₂ K₁ K₂ _ rfl ?_

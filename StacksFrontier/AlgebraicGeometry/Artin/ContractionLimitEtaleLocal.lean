@@ -320,7 +320,7 @@ theorem exists_stage_of_localLift (ξ : Triple c κ.pt.obj)
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover _ fun v => (hopen v).mem_nhds (hL₀ v)
   -- a common stage
   obtain ⟨k, hk⟩ := IsCofiltered.inf_objs_exists (t.image i₀)
-  have φ : ∀ v : t, k ⟶ i₀ v := fun v => (hk (Finset.mem_image_of_mem i₀ v.2)).some
+  have φ : ∀ v : t, k ⟶ i₀ v := fun v => (hk (Finset.mem_image_of_mem i₀ v.property)).some
   let L₁ : ∀ v : t, LocalLift c κ ξ k := fun v => (L₀ v).baseChange (φ v) hD
   have hcov₁ : ∀ x : (LocallyNoetherianOver.toScheme B S hS).obj κ.pt, ∃ v : t,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map

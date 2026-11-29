@@ -78,7 +78,7 @@ theorem isDualizingRingModule_map_ringEquiv {B C C' : Type u} [CommRing B] [Comm
     rw [hmap, Ideal.map_comap_of_equiv, Ideal.mem_comap]
     simp
   let g : (J.map φ) ≃+ (J.map ((σ : C →+* C').comp φ)) :=
-    { toFun := fun x => ⟨σ x, (hmem x).1 x.2⟩
+    { toFun := fun x => ⟨σ x, (hmem x).1 x.property⟩
       invFun := fun y => ⟨σ.symm y, (hmem _).2 (by simp)⟩
       left_inv := fun x => Subtype.ext (σ.symm_apply_apply (x : C))
       right_inv := fun y => Subtype.ext (σ.apply_symm_apply (y : C'))

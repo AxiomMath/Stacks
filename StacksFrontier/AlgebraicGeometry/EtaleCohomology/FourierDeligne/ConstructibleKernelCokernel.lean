@@ -71,7 +71,7 @@ theorem exists_opens_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule {
   have hTB : B.Contains T := BigEtaleSite.contains_containing T
   have : IsReduced (B.obj T hTB).obj := ‹IsReduced T›
   obtain ⟨η, hη⟩ : (genericPoints T).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro he
     have h' := genericPoints.closure (α := T)
     rw [he, closure_empty] at h'

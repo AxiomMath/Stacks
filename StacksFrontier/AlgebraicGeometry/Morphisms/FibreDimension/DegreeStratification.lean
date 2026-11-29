@@ -295,8 +295,8 @@ private theorem fiberMapOfCompl_isIso {B S : Scheme.{u}} (g : B ⟶ S) (s : S)
     (isCompl_coe_of_isCompl hcompl).sup_eq_top
   have hsurj : Function.Surjective (fiberMapOfSourceHom V.ι g s).base := by
     intro z
-    let b := (g.fiberHomeo s z).1
-    have hgb : g b = s := (g.fiberHomeo s z).2
+    let b := (g.fiberHomeo s z).val
+    have hgb : g b = s := (g.fiberHomeo s z).property
     have hb : b ∈ (W : Set B) ∪ (V : Set B) := by rw [hcover]; simp
     rcases hb with hWb | hVb
     · exact (hW.false (((W.ι ≫ g).fiberHomeo s).symm ⟨⟨b, hWb⟩, hgb⟩)).elim
@@ -1084,16 +1084,16 @@ private lemma isRetrocompact_of_local_affine {S : Scheme.{u}} {E V : Set S} (hEV
   intro K hKcompact hKopen
   let A : S.Opens := ⟨V ∩ K, hVopen.inter hKopen⟩
   let ι := {W : S.Opens // IsAffineOpen W ∧ (W : Set S) ⊆ A}
-  let O : ι → Set S := fun W => W.1
+  let O : ι → Set S := fun W => W.val
   have hcover : V ∩ K ⊆ ⋃ W : ι, O W := by
     intro s hs
     obtain ⟨W, hWa, hsW, hWA⟩ := exists_isAffineOpen_mem_and_subset (U := A) hs
     exact Set.mem_iUnion.mpr ⟨⟨W, hWa, hWA⟩, hsW⟩
-  have hopen (W : ι) : IsOpen (O W) := W.1.2
+  have hopen (W : ι) : IsOpen (O W) := W.val.is_open'
   obtain ⟨F, hF⟩ := (hVretro hKcompact hKopen).elim_finite_subcover O hopen hcover
   have hcompact (W : ι) : IsCompact (O W ∩ E) := by
-    have hW := hlocal W.1 W.2.1 (W.2.2.trans Set.inter_subset_left)
-    have himage := hW.image W.1.ι.continuous
+    have hW := hlocal W.val W.property.1 (W.property.2.trans Set.inter_subset_left)
+    have himage := hW.image W.val.ι.continuous
     simpa [O, Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι, Set.inter_comm]
       using himage
   have heq : E ∩ K = ⋃ W ∈ F, O W ∩ E := by
@@ -1104,7 +1104,7 @@ private lemma isRetrocompact_of_local_affine {S : Scheme.{u}} {E V : Set S} (hEV
       exact Set.mem_iUnion₂.mpr ⟨W, hWF, hsW, hsE⟩
     · intro hs
       obtain ⟨W, -, hsW, hsE⟩ := Set.mem_iUnion₂.mp hs
-      exact ⟨hsE, (W.2.2 hsW).2⟩
+      exact ⟨hsE, (W.property.2 hsW).2⟩
   rw [heq]
   exact F.isCompact_biUnion fun W _ => hcompact W
 

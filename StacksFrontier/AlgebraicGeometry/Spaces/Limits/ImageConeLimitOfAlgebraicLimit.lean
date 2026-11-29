@@ -58,8 +58,6 @@ lemma isAffineHom_limitCone_π_of_algebraicLimit {hZ : B.Contains (⊤_ Scheme.{
 
 end Helpers
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` instance search for presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ImageConeLimitOfAlgebraicLimit {B : BigFppfSite.{u}}

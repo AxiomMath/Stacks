@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.SmallerBaseRestriction
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The étale-chart condition and a change of base scheme (Stacks 03I5 (2), 03MJ, 04SG)
@@ -566,8 +567,8 @@ instance isIso_relocalizeToYoneda_yonedaId :
     · rfl
     · apply heq_of_eq
       apply Over.OverMorphism.ext
-      change x.1.1 = Over.Hom.left x.1.2
-      simpa using (Over.w x.1.2).symm
+      change x.val.1 = Over.Hom.left x.val.2
+      simpa using (Over.w x.val.2).symm
   · ext V k
     exact Over.OverMorphism.ext rfl
 
@@ -629,9 +630,9 @@ theorem Space.holdsOnEveryEtaleChart_spacesOverSmallerBaseFunctor_iff
     (u : B.obj hW ⟶ B.obj hS') (hg : h ≫ g = u) (P : MorphismProperty Scheme.{u})
     (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B W hW F) :
     Space.HoldsOnEveryEtaleChart B S' hS' P
-        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).1.hom) ↔
+        (((spacesOverSmallerBaseFunctor B W S' hW hS' u).obj ⟨F, hF⟩).obj.hom) ↔
       Space.HoldsOnEveryEtaleChart B S hS P
-        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).1.hom) := by
+        (((spacesOverSmallerBaseFunctor B W S hW hS h).obj ⟨F, hF⟩).obj.hom) := by
   subst hg
   have h1 := Space.relocalizeToYoneda_eq B W S hW hS h ⟨F, hF⟩
   have h2 := Space.relocalizeToYoneda_eq B W S' hW hS' (h ≫ g) ⟨F, hF⟩

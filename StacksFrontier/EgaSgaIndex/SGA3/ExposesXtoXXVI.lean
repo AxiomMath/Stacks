@@ -63,7 +63,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Normalization
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
+import Mathlib.AlgebraicGeometry.OrderOfVanishing.DVR
 import Mathlib.AlgebraicGeometry.ResidueField
 import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib.AlgebraicGeometry.Sites.BigZariski
@@ -594,7 +595,7 @@ add_to_sga "3 XXI 1.1.1" "partial" LinearMap.toPerfPair
 add_to_sga "3 XXI 1.1.1" "partial" Module.Dual
 add_to_sga "3 XXI 1.1.1" "partial" Module.Finite
 add_to_sga "3 XXI 1.1.1" "partial" Module.Free
-add_to_sga "3 XXI 1.1.1" Module.dualPairing
+add_to_sga "3 XXI 1.1.1" LinearMap.id
 add_to_sga "3 XXI 1.1.1" "more general" Module.preReflection
 add_to_sga "3 XXI 1.1.1" RootDatum
 add_to_sga "3 XXI 1.1.1" "more general" RootPairing

@@ -83,7 +83,7 @@ private theorem exists_algHom_lift_to_separableClosure
   have hlmap_surj : Function.Surjective lmap := by
     intro y
     have hy : (y : Ω) ∈ (separableClosure K L).map
-        (IsScalarTower.toAlgHom K L Ω) := by rw [hmap]; exact y.2
+        (IsScalarTower.toAlgHom K L Ω) := by rw [hmap]; exact y.property
     obtain ⟨x, hx, hxy⟩ := (IntermediateField.mem_map (separableClosure K L)).1 hy
     exact ⟨x, Subtype.ext hxy⟩
   let e : L ≃ₐ[K] M := AlgEquiv.ofBijective lmap
@@ -300,12 +300,12 @@ private theorem finite_points_of_finite_index
   let P := {p : Spec (.of L) ⟶ U //
       p ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K L))}
   let r : P → (CommRingCat.of A ⟶ CommRingCat.of L) := fun p =>
-    Spec.homEquiv (p.1 ≫ e'.hom)
+    Spec.homEquiv (p.val ≫ e'.hom)
   have hr (p : P) :
       CommRingCat.ofHom (algebraMap K A) ≫ r p =
         CommRingCat.ofHom (algebraMap K L) := by
-    have hp : (p.1 ≫ e'.hom) ≫ g = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
-      rw [Category.assoc, hf]; exact p.2
+    have hp : (p.val ≫ e'.hom) ≫ g = Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+      rw [Category.assoc, hf]; exact p.property
     rw [← Spec.map_inj]
     simpa [r, g, Spec.homEquiv] using hp
   let q : P → A →ₐ[K] L := fun p =>
@@ -354,10 +354,10 @@ public def extendSeparablePoint
     {g : Spec (.of Ω) ⟶ U //
       g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K Ω))} := by
   let a := Spec.map (CommRingCat.ofHom (algebraMap L Ω))
-  refine ⟨a ≫ p.1, ?_⟩
+  refine ⟨a ≫ p.val, ?_⟩
   calc
-    a ≫ p.1 ≫ f = a ≫ (p.1 ≫ f) := by simp
-    _ = a ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) := by rw [p.2]
+    a ≫ p.val ≫ f = a ≫ (p.val ≫ f) := by simp
+    _ = a ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) := by rw [p.property]
     _ = Spec.map (CommRingCat.ofHom (algebraMap K Ω)) := by
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Spec.map_inj]
       apply CommRingCat.hom_ext
@@ -381,14 +381,14 @@ theorem point_extension_injective_with_decomposition
   classical
   obtain ⟨e', -⟩ := exists_iso_spec_pi_of_decomposition K f I E e _he
   have hmaps : Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
-        (p.1 ≫ e'.hom) =
+        (p.val ≫ e'.hom) =
       Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
-        (q.1 ≫ e'.hom) := by
+        (q.val ≫ e'.hom) := by
     have hh := congrArg Subtype.val h
     simpa [extendSeparablePoint, Category.assoc] using
       congrArg (fun g : Spec (.of Ω) ⟶ U => g ≫ e'.hom) hh
-  let rp := Spec.homEquiv (p.1 ≫ e'.hom)
-  let rq := Spec.homEquiv (q.1 ≫ e'.hom)
+  let rp := Spec.homEquiv (p.val ≫ e'.hom)
+  let rq := Spec.homEquiv (q.val ≫ e'.hom)
   have hr : rp ≫ CommRingCat.ofHom (algebraMap L Ω) =
       rq ≫ CommRingCat.ofHom (algebraMap L Ω) := by
     simpa [rp, rq, Spec.homEquiv, Spec.preimage_comp] using
@@ -471,8 +471,8 @@ theorem point_extension_surjective_with_decomposition
   classical
   obtain ⟨e', hf⟩ := exists_iso_spec_pi_of_decomposition K f I E e he
   obtain ⟨y, hy, hyx⟩ := exists_spec_point_lift_of_algHom_lift K L Ω (∀ i, E i)
-    (exists_algHom_pi_lift_to_separableClosure K L Ω I E) (p.1 ≫ e'.hom)
-    (by rw [Category.assoc, hf]; exact p.2)
+    (exists_algHom_pi_lift_to_separableClosure K L Ω I E) (p.val ≫ e'.hom)
+    (by rw [Category.assoc, hf]; exact p.property)
   refine ⟨⟨y ≫ e'.inv, by rw [Category.assoc, ← hf, Iso.inv_hom_id_assoc]; exact hy⟩,
     Subtype.ext ?_⟩
   rw [← cancel_mono e'.hom]
@@ -512,7 +512,7 @@ the structure maps. -/
 public def overHomPointEquiv {S : Scheme.{u}} (P Q : Over S) :
     (P ⟶ Q) ≃ {f : P.left ⟶ Q.left // f ≫ Q.hom = P.hom} where
   toFun g := ⟨g.left, g.w⟩
-  invFun f := Over.homMk f.1 f.2
+  invFun f := Over.homMk f.val f.property
   left_inv _ := Over.OverMorphism.ext rfl
   right_inv _ := Subtype.ext rfl
 
@@ -643,7 +643,7 @@ public def finiteEtaleToEtaleFinite (X : Scheme.{u}) :
 over `X`. -/
 public def etaleFiniteToFiniteEtale (X : Scheme.{u}) :
     finiteEtaleObjectsInEtaleSite X ⥤ FiniteEtaleOver X where
-  obj Y := MorphismProperty.Over.mk _ Y.1.hom ⟨Y.2, Y.1.prop⟩
+  obj Y := MorphismProperty.Over.mk _ Y.obj.hom ⟨Y.property, Y.obj.prop⟩
   map f := MorphismProperty.Over.homMk f.hom.left f.hom.w
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl
@@ -658,7 +658,7 @@ public def finiteEtaleEtaleEquivalence (X : Scheme.{u}) :
     MorphismProperty.Over.isoMk (P := finiteEtale) (Q := ⊤)
       (Iso.refl Y.left)) (by intro Y Z f; ext; rfl)
   counitIso := NatIso.ofComponents (fun Y =>
-    ObjectProperty.isoMk _ (Iso.refl Y.1)) (by intro Y Z f; ext; rfl)
+    ObjectProperty.isoMk _ (Iso.refl Y.obj)) (by intro Y Z f; ext; rfl)
   functor_unitIso_comp := by intro Y; ext; rfl
 
 private theorem finiteEtale_of_finite_separablePoints
@@ -687,7 +687,7 @@ public def finiteEtaleSiteToFiniteGSet
       FiniteContinuousGSet Gal(L/K) :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ E.functor) (by
     intro Y
-    exact finite_etaleActionCarrier K L E pointIso Y.1.hom Y.2)
+    exact finite_etaleActionCarrier K L E pointIso Y.obj.hom Y.property)
 
 /-- The restriction of the inverse of an equivalence between the small étale site of `Spec K`
 and continuous `Gal(L/K)`-sets to finite continuous `Gal(L/K)`-sets, landing in the finite
@@ -703,27 +703,27 @@ public def finiteGSetToFiniteEtaleSite
       finiteEtaleObjectsInEtaleSite (Spec (.of K)) :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ E.inverse) (by
     intro X
-    let α := (E.functor.obj (E.inverse.obj X.1)).obj.obj.V
-    let β := X.1.obj.obj.V
-    let f : α → β := (E.counitIso.app X.1).hom.hom.hom.hom
-    let g : β → α := (E.counitIso.app X.1).inv.hom.hom.hom.hom
+    let α := (E.functor.obj (E.inverse.obj X.obj)).obj.obj.V
+    let β := X.obj.obj.obj.V
+    let f : α → β := (E.counitIso.app X.obj).hom.hom.hom.hom
+    let g : β → α := (E.counitIso.app X.obj).inv.hom.hom.hom.hom
     have hfg : Function.LeftInverse g f := by
       intro a
       have h := congrArg (fun k => k.hom.hom.hom.hom)
-        (E.counitIso.app X.1).hom_inv_id
+        (E.counitIso.app X.obj).hom_inv_id
       change g (f a) = a
       exact congrArg (fun k => k a) h
     have hgf : Function.RightInverse g f := by
       intro b
       have h := congrArg (fun k => k.hom.hom.hom.hom)
-        (E.counitIso.app X.1).inv_hom_id
+        (E.counitIso.app X.obj).inv_hom_id
       change f (g b) = b
       exact congrArg (fun k => k b) h
-    let : Finite β := X.2
+    let : Finite β := X.property
     have hfinite : Finite α := Finite.of_equiv β ⟨g, f, hgf, hfg⟩
-    change IsFinite (E.inverse.obj X.1).hom
+    change IsFinite (E.inverse.obj X.obj).hom
     exact finiteEtale_of_finite_separablePoints K L E pointIso
-      (E.inverse.obj X.1) hfinite)
+      (E.inverse.obj X.obj) hfinite)
 
 end AlgebraicGeometry
 

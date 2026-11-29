@@ -36,12 +36,13 @@ image, it turns `T²_{X/A}(I)` into `Hom(Lj_m^* L_{X/A}, (𝒪_{X₀} ⊗_k I_k)
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin
-
-attribute [-instance] AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 universe u
 
@@ -66,7 +67,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Algebra
 /-- The two presentations of the Comparison Lemma for `𝒪_X`-modules and the model have the same
 functor: restriction along the comparison of the model with the small étale site. -/
 def modulesEquivModelModulesFunctorIso :
-    (modulesEquivModelModules B S hS X.1 X.2).functor ≅
+    (modulesEquivModelModules B S hS X.obj X.property).functor ≅
       (smallEtaleModelModulesEquiv B S hS X).functor :=
   Iso.refl _
 
@@ -244,13 +245,15 @@ section ObstructionGroups
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The derived pullback along `j_m` exists (Stacks 06YY). -/
-instance hasLeftDerivedFunctor_pullbackOnHomotopy_specialFibreModelHom :
+theorem hasLeftDerivedFunctor_pullbackOnHomotopy_specialFibreModelHom :
     (Stacks.Cohomology.DerivedPullbackOfToposHom.pullbackOnHomotopy
       (specialFibreModelHom a)).HasLeftDerivedFunctor
       (Stacks.Cohomology.DerivedPullbackOfToposHom.quasiIsoTarget
         (Y := Space.modelTopos a.point.obj.obj.left)) :=
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
     (specialFibreModelHom a)
+
+attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_specialFibreModelHom
 
 /-- **`T²_{X/A}(I) = Hom(Lj_m^* L_{X/A}, (𝒪_{X₀} ⊗_k I_k)[2])`** for an `A`-module `I` killed by
 `𝔪_A`: `T²_{X/A}(I) = Ext²(L_{X/A}, 𝒪_X ⊗_A I)`

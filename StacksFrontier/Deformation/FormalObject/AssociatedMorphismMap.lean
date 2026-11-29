@@ -146,11 +146,11 @@ public lemma transitionTo_comp_app_eqToHom {ξ η : FormalObject p} (a : ξ ⟶ 
 private lemma formalFactor_comp
     {ξ η : FormalObject p}
     (a : ξ ⟶ η) {α : (restrictedCoyoneda η.base).Elements} {n m : ℕ}
-    (bX : AdicTruncation.obj ξ.base n ⟶ α.1)
-    (bY : AdicTruncation.obj η.base m ⟶ α.1) (h : n = m)
+    (bX : AdicTruncation.obj ξ.base n ⟶ α.obj)
+    (bY : AdicTruncation.obj η.base m ⟶ α.obj) (h : n = m)
     (hx : bX.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) =
-      α.2.hom.comp a.base.hom)
-    (hy : bY.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal η.base m)) = α.2.hom) :
+      α.val.hom.comp a.base.hom)
+    (hy : bY.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal η.base m)) = α.val.hom) :
     AdicTruncation.map a.base n ≫
       eqToHom (congrArg (AdicTruncation.obj η.base) h) ≫ bY = bX := by
   cases h
@@ -165,16 +165,16 @@ private lemma formalFactor_comp
   rw [adicTruncationMap_mk]
   calc
     bY.hom (Ideal.Quotient.mk (AdicTruncation.ideal η.base n) (a.base.hom r)) =
-        α.2.hom (a.base.hom r) := by
+        α.val.hom (a.base.hom r) := by
           have hh := DFunLike.congr_fun hy (a.base.hom r)
           change bY.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal η.base n)
-            (a.base.hom r)) = α.2.hom (a.base.hom r) at hh
+            (a.base.hom r)) = α.val.hom (a.base.hom r) at hh
           simpa only [Ideal.Quotient.mkₐ_eq_mk, artinianToComplete] using hh
     _ = bX.hom (Ideal.Quotient.mk (AdicTruncation.ideal ξ.base n) r) := by
       symm
       have hh := DFunLike.congr_fun hx r
       change bX.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n) r) =
-        α.2.hom (a.base.hom r) at hh
+        α.val.hom (a.base.hom r) at hh
       simpa only [Ideal.Quotient.mkₐ_eq_mk, artinianToComplete] using hh
 
 private lemma formalLevel_cast_lift
@@ -187,9 +187,6 @@ private lemma formalLevel_cast_lift
   rw [CategoryTheory.eqToHom_map p]
   simp [eqToHom_trans]
 
-set_option maxHeartbeats 4000000 in
--- The kernel typechecking of the assembled naturality proof of this component square exceeds
--- the default heartbeat budget.
 /-- A morphism of formal objects gives the canonical 2-cell between the
 associated morphisms of restricted representable categories. Its component
 at an Artinian point is characterized by the square with the corresponding
@@ -230,7 +227,7 @@ public theorem associatedMorphism_map
     have hY := (Y.factor_spec α).2.2
     change (X.factor (f.obj α)).hom.comp
         (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base (X.level (f.obj α)))) =
-      α.2.hom.comp a.base.hom at hX
+      α.val.hom.comp a.base.hom at hX
     have hfactor :=
       formalFactor_comp a (X.factor (f.obj α)) (Y.factor α) (hlevel α) hX hY
     have hfirst : p.IsHomLift
@@ -268,15 +265,15 @@ public theorem associatedMorphism_map
     have := associatedPointInclusion_stronglyCocartesian hp pushforwards X (f.obj α)
     have := htarget α
     Functor.IsStronglyCocartesian.map p (X.factor (f.obj α))
-      (X.pointInclusion (f.obj α)) (g := 𝟙 (f.obj α).1)
+      (X.pointInclusion (f.obj α)) (g := 𝟙 (f.obj α).obj)
       (f' := X.factor (f.obj α)) (by simp)
       (a.app (X.level (f.obj α)) ≫ eqToHom (congrArg η.level (hlevel α)) ≫
         Y.pointInclusion α)
   have ht_lift (α : (restrictedCoyoneda η.base).Elements) :
-      p.IsHomLift (𝟙 α.1) (t α) := by
+      p.IsHomLift (𝟙 α.obj) (t α) := by
     -- `t α` lies over the identity of `(f.obj α).1`, which is the identity of `α.1` only
     -- after unfolding `f`; stating the goal that way lets the `map` instance apply.
-    change p.IsHomLift (𝟙 (f.obj α).1) (t α)
+    change p.IsHomLift (𝟙 (f.obj α).obj) (t α)
     dsimp only [t]
     infer_instance
   have ht_fac (α : (restrictedCoyoneda η.base).Elements) :
@@ -452,13 +449,13 @@ public theorem associatedMorphism_map_unique
     -- the one carried by `BasedCategory.ofFunctor p`; those are the same up to unfolding,
     -- but only the former is the instance `IsStronglyCocartesian.ext` looks for.
     have cancel : ∀ ψ ψ' : X.toBasedFunctor.obj (f.obj α) ⟶ Y.toBasedFunctor.obj α,
-        p.IsHomLift (𝟙 (f.obj α).1) ψ → p.IsHomLift (𝟙 (f.obj α).1) ψ' →
+        p.IsHomLift (𝟙 (f.obj α).obj) ψ → p.IsHomLift (𝟙 (f.obj α).obj) ψ' →
         X.pointInclusion (f.obj α) ≫ ψ = X.pointInclusion (f.obj α) ≫ ψ' → ψ = ψ' := by
       intro ψ ψ' hψ hψ' hfac
       have := hψ
       have := hψ'
       exact Functor.IsStronglyCocartesian.ext p (X.factor (f.obj α))
-        (X.pointInclusion (f.obj α)) (𝟙 (f.obj α).1) hfac
+        (X.pointInclusion (f.obj α)) (𝟙 (f.obj α).obj) hfac
     exact cancel _ _ (τ.hom.isHomLift' α) (σ.hom.isHomLift' α) hsquare
   apply Iso.ext
   apply BasedNatTrans.ext

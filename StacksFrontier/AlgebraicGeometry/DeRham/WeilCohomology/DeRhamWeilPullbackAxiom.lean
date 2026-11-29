@@ -80,7 +80,7 @@ theorem pullbackPiece_firstChernClassPiece (f : X ⟶ Y)
 /-- Pullback of Picard classes is pullback of invertible modules. -/
 theorem schemePullbackClassHom_picardClassOf (f : X ⟶ Y) (L : ((toScheme k).obj Y).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj Y).presheaf
-      ((toScheme k).obj Y).ringCatSheaf.2 L) :
+      ((toScheme k).obj Y).ringCatSheaf.property L) :
     Stacks.Picard.schemePullbackClassHom ((toScheme k).map f) (picardClassOf _ L hL) =
       picardClassOf _ ((Scheme.Modules.pullback ((toScheme k).map f)).obj L)
         (isInvertible_pullback_obj _ L hL) :=

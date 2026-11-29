@@ -85,7 +85,7 @@ the target is an isomorphism is an isomorphism.**  Given a cartesian square
 `f : Y ⟶ X` is an isomorphism: the chart is an fppf covering of `X`, and being an isomorphism is
 fppf local on the target (Stacks 041Y). -/
 theorem isIso_of_isPullback_of_isIso_of_surjective_of_etale {Y : AlgebraicSpaces B S hS}
-    (f : Y ⟶ X) {U P : BigFppfOver B S hS} {c : yoneda.obj U ⟶ X.1} {c' : yoneda.obj P ⟶ Y.1}
+    (f : Y ⟶ X) {U P : BigFppfOver B S hS} {c : yoneda.obj U ⟶ X.obj} {c' : yoneda.obj P ⟶ Y.obj}
     {p : P ⟶ U}
     (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
@@ -103,20 +103,20 @@ theorem isIso_of_isPullback_of_isIso_of_surjective_of_etale {Y : AlgebraicSpaces
 
 section RankOne
 
-variable (E : Modules.{u, u} B S hS X.1 X.2) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
 
 /-- Over an étale chart, the projection of the chart bundle of a module of rank one is an
 isomorphism. -/
 theorem isIso_chartBundleToChart_of_rank_one
-    (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.1 X.2) E 1)
-    (V : SmallEtale B S hS X.1) : IsIso (chartBundleToChart E V) :=
+    (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E 1)
+    (V : SmallEtale B S hS X.obj) : IsIso (chartBundleToChart E V) :=
   Stacks.ProjectiveBundle.isIso_of_isLocallyProjectiveSpace_zero
     (isLocallyProjectiveSpace_chartBundleToChart E 0 hr V)
 
 /-- **The projection of the projective bundle of a module of rank one is an isomorphism**:
 `𝐏(ℒ) = X`. -/
 theorem isIso_projectiveBundleProj_of_rank_one
-    (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.1 X.2) E 1)
+    (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E 1)
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
     IsIso (projectiveBundleProj E hfree) := by
   have : IsIso ((BigFppfOver.toScheme B S hS).map
@@ -136,7 +136,7 @@ end RankOne
 
 section Invertible
 
-variable (L : Modules.{u, u} B S hS X.1 X.2) [hLq : L.IsQuasicoherentOnSite]
+variable (L : Modules.{u, u} B S hS X.obj X.property) [hLq : L.IsQuasicoherentOnSite]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite L) (hL : IsInvertibleModule X L)
 
 include hL

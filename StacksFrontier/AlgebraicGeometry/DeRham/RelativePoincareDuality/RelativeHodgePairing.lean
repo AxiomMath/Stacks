@@ -61,6 +61,10 @@ tensor–internal-Hom bijection are those of
 * [Stacks Project, Tag 0G81](https://stacks.math.columbia.edu/tag/0G81)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens

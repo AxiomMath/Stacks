@@ -57,31 +57,31 @@ theorem exists_presentation_exteriorPower {I : Type*} [DecidableEq I] (x : I →
        (π : ⨂[R]^(n + 2) M →ₗ[R] ⋀[R]^(n + 2) M),
         (∀ (jp : SlotPair n) (i₁ i₂ : I) (f : Fin n → M),
           Φ (DirectSum.lof R _ _ (Sum.inl (jp, i₁, i₂)) (⨂ₜ[R] k, f k))
-            = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) f k)
-              + (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) f k)) ∧
+            = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) f k)
+              + (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x i₁) f k)) ∧
         (∀ (jp : SlotPair n) (i : I) (f : Fin n → M),
           Φ (DirectSum.lof R _ _ (Sum.inr (jp, i)) (⨂ₜ[R] k, f k))
-            = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i) (x i) f k)) ∧
+            = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i) (x i) f k)) ∧
         (∀ f : Fin (n + 2) → M, π (⨂ₜ[R] k, f k) = exteriorPower.ιMulti R (n + 2) f) ∧
         Function.Exact Φ π ∧ Function.Surjective π := by
   let Φ : DirectSum ((SlotPair n × I × I) ⊕ (SlotPair n × I)) (fun _ => ⨂[R]^n M)
       →ₗ[R] ⨂[R]^(n + 2) M :=
     DirectSum.toModule R _ _ fun c => Sum.elim
       (fun p : SlotPair n × I × I => PiTensorProduct.lift
-        (insTwoTprod R p.1.1.1 p.1.1.2 p.1.2 (x p.2.1) (x p.2.2)
-          + insTwoTprod R p.1.1.1 p.1.1.2 p.1.2 (x p.2.2) (x p.2.1)))
+        (insTwoTprod R p.1.val.1 p.1.val.2 p.1.property (x p.2.1) (x p.2.2)
+          + insTwoTprod R p.1.val.1 p.1.val.2 p.1.property (x p.2.2) (x p.2.1)))
       (fun p : SlotPair n × I => PiTensorProduct.lift
-        (insTwoTprod R p.1.1.1 p.1.1.2 p.1.2 (x p.2) (x p.2))) c
+        (insTwoTprod R p.1.val.1 p.1.val.2 p.1.property (x p.2) (x p.2))) c
   let π : ⨂[R]^(n + 2) M →ₗ[R] ⋀[R]^(n + 2) M :=
     PiTensorProduct.lift (exteriorPower.ιMulti R (n + 2)).toMultilinearMap
   have hΦ₁ (jp : SlotPair n) (i₁ i₂ : I) (f : Fin n → M) :
       Φ (DirectSum.lof R _ _ (Sum.inl (jp, i₁, i₂)) (⨂ₜ[R] k, f k))
-        = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) f k)
-          + (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) f k) := by
+        = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) f k)
+          + (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x i₁) f k) := by
     simp [Φ]
   have hΦ₂ (jp : SlotPair n) (i : I) (f : Fin n → M) :
       Φ (DirectSum.lof R _ _ (Sum.inr (jp, i)) (⨂ₜ[R] k, f k))
-        = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i) (x i) f k) := by
+        = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i) (x i) f k) := by
     simp [Φ]
   have hπ (f : Fin (n + 2) → M) : π (⨂ₜ[R] k, f k) = exteriorPower.ιMulti R (n + 2) f := by
     simp [π]
@@ -102,12 +102,12 @@ theorem exists_presentation_exteriorPower {I : Type*} [DecidableEq I] (x : I →
       exact (Submodule.Quotient.mk_eq_zero _).1 hz'.symm
     · rintro (⟨jp, i₁, i₂⟩ | ⟨jp, i⟩) g
       · have := (exteriorPower.ιMulti R (n + 2)).map_swap_add
-          (v := insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) g) jp.2.ne
+          (v := insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) g) jp.property.ne
         rw [insTwo_comp_swap] at this
         simpa [hΦ₁, hπ, add_comm] using this
       · simpa [hΦ₂, hπ] using (exteriorPower.ιMulti R (n + 2)).map_eq_zero_of_eq
-          (insTwo jp.1.1 jp.1.2 jp.2 (x i) (x i) g)
-          ((insTwo_apply_fst _ _ _).trans (insTwo_apply_snd _ _ _).symm) jp.2.ne
+          (insTwo jp.val.1 jp.val.2 jp.property (x i) (x i) g)
+          ((insTwo_apply_fst _ _ _).trans (insTwo_apply_snd _ _ _).symm) jp.property.ne
   · rw [← LinearMap.range_eq_top, eq_top_iff, ← exteriorPower.ιMulti_span R (n + 2) M,
       Submodule.span_le]
     rintro _ ⟨f, rfl⟩
@@ -126,14 +126,14 @@ theorem exists_presentation_symmetricPower {I : Type*} [DecidableEq I] (x : I �
        (ρ : ⨂[R]^(n + 2) M →ₗ[R] SymmetricPower R (ULift.{u} (Fin (n + 2))) M),
         (∀ (jp : SlotPair n) (i₁ i₂ : I) (f : Fin n → M),
           Ψ (DirectSum.lof R _ _ (jp, i₁, i₂) (⨂ₜ[R] k, f k))
-            = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) f k)
-              - (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) f k)) ∧
+            = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) f k)
+              - (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x i₁) f k)) ∧
         (∀ f : Fin (n + 2) → M, ρ (⨂ₜ[R] k, f k) = ⨂ₛ[R] k, f k.down) ∧
         Function.Exact Ψ ρ ∧ Function.Surjective ρ := by
   let Ψ : DirectSum (SlotPair n × I × I) (fun _ => ⨂[R]^n M) →ₗ[R] ⨂[R]^(n + 2) M :=
     DirectSum.toModule R _ _ fun p => PiTensorProduct.lift
-      (insTwoTprod R p.1.1.1 p.1.1.2 p.1.2 (x p.2.1) (x p.2.2)
-        - insTwoTprod R p.1.1.1 p.1.1.2 p.1.2 (x p.2.2) (x p.2.1))
+      (insTwoTprod R p.1.val.1 p.1.val.2 p.1.property (x p.2.1) (x p.2.2)
+        - insTwoTprod R p.1.val.1 p.1.val.2 p.1.property (x p.2.2) (x p.2.1))
   let e : ⨂[R]^(n + 2) M ≃ₗ[R] ⨂[R] _ : ULift.{u} (Fin (n + 2)), M :=
     PiTensorProduct.reindex R (fun _ => M) Equiv.ulift.symm
   have he (f : Fin (n + 2) → M) : e (⨂ₜ[R] k, f k) = ⨂ₜ[R] k, f k.down := by
@@ -144,8 +144,8 @@ theorem exists_presentation_symmetricPower {I : Type*} [DecidableEq I] (x : I �
   let ρ := SymmetricPower.mk R (ULift.{u} (Fin (n + 2))) M ∘ₗ e.toLinearMap
   have hΨ (jp : SlotPair n) (i₁ i₂ : I) (f : Fin n → M) :
       Ψ (DirectSum.lof R _ _ (jp, i₁, i₂) (⨂ₜ[R] k, f k))
-        = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) f k)
-          - (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) f k) := by
+        = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) f k)
+          - (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x i₁) f k) := by
     simp [Ψ]
   have hρ (f : Fin (n + 2) → M) : ρ (⨂ₜ[R] k, f k) = ⨂ₛ[R] k, f k.down := by
     simp [ρ, he, SymmetricPower.tprod]
@@ -168,10 +168,12 @@ theorem exists_presentation_symmetricPower {I : Type*} [DecidableEq I] (x : I �
       simpa using (AddCon.ker_rel _).1 (hle hrel)
     · rintro ⟨jp, i₁, i₂⟩ g
       have := SymmetricPower.tprod_equiv (R := R)
-        (Equiv.ulift.trans ((Equiv.swap jp.1.1 jp.1.2).trans Equiv.ulift.symm))
-        (fun k : ULift.{u} (Fin (n + 2)) => insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) g k.down)
-      have hsw (k : Fin (n + 2)) : insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) g
-          (Equiv.swap jp.1.1 jp.1.2 k) = insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) g k :=
+        (Equiv.ulift.trans ((Equiv.swap jp.val.1 jp.val.2).trans Equiv.ulift.symm))
+        (fun k : ULift.{u} (Fin (n + 2)) =>
+          insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) g k.down)
+      have hsw (k : Fin (n + 2)) : insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) g
+          (Equiv.swap jp.val.1 jp.val.2 k) = insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x
+              i₁) g k :=
         congrFun (insTwo_comp_swap (x i₁) (x i₂) g) k
       simp only [Equiv.trans_apply, Equiv.ulift_symm_down, hsw] at this
       simpa [hΨ, hρ, sub_eq_zero] using this.symm
@@ -197,19 +199,19 @@ theorem exists_presentation_exteriorPower_and_symmetricPower_univ {I : Type*} [D
        (π : ⨂[R]^(n + 2) M →ₗ[R] ⋀[R]^(n + 2) M),
         (∀ (jp : SlotPair n) (i₁ i₂ : I) (f : Fin n → M),
           Φ (DirectSum.lof R _ _ (Sum.inl (jp, i₁, i₂)) (⨂ₜ[R] k, f k))
-            = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) f k)
-              + (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) f k)) ∧
+            = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) f k)
+              + (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x i₁) f k)) ∧
         (∀ (jp : SlotPair n) (i : I) (f : Fin n → M),
           Φ (DirectSum.lof R _ _ (Sum.inr (jp, i)) (⨂ₜ[R] k, f k))
-            = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i) (x i) f k)) ∧
+            = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i) (x i) f k)) ∧
         (∀ f : Fin (n + 2) → M, π (⨂ₜ[R] k, f k) = exteriorPower.ιMulti R (n + 2) f) ∧
         Function.Exact Φ π ∧ Function.Surjective π) ∧
     (∃ (Ψ : DirectSum (SlotPair n × I × I) (fun _ => ⨂[R]^n M) →ₗ[R] ⨂[R]^(n + 2) M)
        (ρ : ⨂[R]^(n + 2) M →ₗ[R] SymmetricPower R (ULift.{u} (Fin (n + 2))) M),
         (∀ (jp : SlotPair n) (i₁ i₂ : I) (f : Fin n → M),
           Ψ (DirectSum.lof R _ _ (jp, i₁, i₂) (⨂ₜ[R] k, f k))
-            = (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₁) (x i₂) f k)
-              - (⨂ₜ[R] k, insTwo jp.1.1 jp.1.2 jp.2 (x i₂) (x i₁) f k)) ∧
+            = (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₁) (x i₂) f k)
+              - (⨂ₜ[R] k, insTwo jp.val.1 jp.val.2 jp.property (x i₂) (x i₁) f k)) ∧
         (∀ f : Fin (n + 2) → M, ρ (⨂ₜ[R] k, f k) = ⨂ₛ[R] k, f k.down) ∧
         Function.Exact Ψ ρ ∧ Function.Surjective ρ) :=
   ⟨exists_presentation_exteriorPower x hx n, exists_presentation_symmetricPower x hx n⟩

@@ -86,8 +86,6 @@ open Stacks.Duality.Supported (complementOpenOfIsClosed)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 universe u
 
 namespace AlgebraicGeometry

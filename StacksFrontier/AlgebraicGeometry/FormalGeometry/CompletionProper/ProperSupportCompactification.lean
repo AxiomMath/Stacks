@@ -103,7 +103,7 @@ open Stacks.Cohomology.FormalFunctions
 /-! ### The completeness step -/
 
 /-- **Over an `I`-adically complete ring every nonempty closed subset of the prime spectrum meets
-`V(I)`.** Completeness enters through `IsAdicComplete.le_jacobson_bot`: the ideal `I` lies in the
+`V(I)`.** Completeness enters through `IsAdicComplete.le_jacobson`: the ideal `I` lies in the
 Jacobson radical, hence in every maximal ideal, and a nonempty closed subset
 `Z = V(vanishingIdeal Z)` has `vanishingIdeal Z ≠ ⊤`, so it contains a maximal ideal.
 
@@ -124,9 +124,7 @@ public theorem nonempty_inter_zeroLocus_of_isAdicComplete (A : Type u) [CommRing
   refine ⟨⟨m, hm.isPrime⟩, ?_, ?_⟩
   · rw [hZeq]
     exact hJm
-  · refine (IsAdicComplete.le_jacobson_bot I).trans ?_
-    rw [Ideal.jacobson_bot]
-    exact Ring.jacobson_le_of_isMaximal m
+  · exact (IsAdicComplete.le_jacobson I).trans (Ring.jacobson_le_of_isMaximal m)
 
 /-! ### Support does not escape over a universally closed base -/
 

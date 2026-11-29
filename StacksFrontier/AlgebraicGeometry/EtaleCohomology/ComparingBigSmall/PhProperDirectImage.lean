@@ -95,8 +95,8 @@ public theorem isIso_bigPHSmallEtaleDirectImageBaseChange [IsProper (B.inclusion
   let E := phAssociatedBigEtaleSite B
   let εX := phToBigEtaleMorphism B X
   let εY := phToBigEtaleMorphism B Y
-  let πX := bigEtaleToSmallEtaleMorphism E X.1 X.2
-  let πY := bigEtaleToSmallEtaleMorphism E Y.1 Y.2
+  let πX := bigEtaleToSmallEtaleMorphism E X.obj X.property
+  let πY := bigEtaleToSmallEtaleMorphism E Y.obj Y.property
   let s := phSmallEtaleMorphism B f
   let e := bigEtaleMorphism E X Y f
   let b := bigPHMorphism B X Y f
@@ -114,7 +114,7 @@ public theorem isIso_bigPHSmallEtaleDirectImageBaseChange [IsProper (B.inclusion
     change ((mateEquiv (πX.adj.comp εX.adj) (πY.adj.comp εY.adj)).symm (wε ≫ₕ wπ)) = _
     rw [← h, Equiv.symm_apply_apply]
   -- the base change map of `π` is that of Stacks 0DDJ (1), invertible by Stacks 0A3U
-  have hπ (c : Sheaf (SmallEtale.topology E X.1 X.2) (Type (u + 1))) :
+  have hπ (c : Sheaf (SmallEtale.topology E X.obj X.property) (Type (u + 1))) :
       IsIso (γπ.app c) := by
     have h0DDJ : IsIso (bigSmallEtaleBaseChange E (Type (u + 1)) f
         (bigEtaleProjectionAdjunction E X) (bigEtaleProjectionAdjunction E Y)) :=
@@ -146,19 +146,19 @@ public theorem isIso_bigPHSmallEtaleDirectImageBaseChange [IsProper (B.inclusion
     rw [hγ, happ]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ hβ inferInstance
   -- the base change map of `ε` is invertible at `π_X⁻¹F`, a ph sheaf by Stacks 0DDW
-  have hε (c : Sheaf (SmallEtale.topology E X.1 X.2) (Type (u + 1))) :
+  have hε (c : Sheaf (SmallEtale.topology E X.obj X.property) (Type (u + 1))) :
       IsIso (γε.app (πX.inverseImage.obj c)) := by
     -- `ε_{Y,*}` is fully faithful, so the counit of `ε_Y⁻¹ ⊣ ε_{Y,*}` is invertible
     have hcounit : IsIso εY.adj.counit := by
       have := (Stacks.Sites.sheafPushforwardIdFullyFaithful
-        (BigEtaleOver.topology E Y.1 Y.2) (B.topology.over Y)).full
+        (BigEtaleOver.topology E Y.obj Y.property) (B.topology.over Y)).full
       have := (Stacks.Sites.sheafPushforwardIdFullyFaithful
-        (BigEtaleOver.topology E Y.1 Y.2) (B.topology.over Y)).faithful
+        (BigEtaleOver.topology E Y.obj Y.property) (B.topology.over Y)).faithful
       have : εY.pushforward.Full := ‹_›
       have : εY.pushforward.Faithful := ‹_›
       infer_instance
     have hunit : IsIso (εX.adj.unit.app (πX.inverseImage.obj c)) :=
-      (smallEtaleInverseImage_isSheaf_ph B X.1 X.2 c).2
+      (smallEtaleInverseImage_isSheaf_ph B X.obj X.property c).2
     have hc : γε.app (πX.inverseImage.obj c) =
         εY.inverseImage.map (e.pushforward.map (εX.adj.unit.app (πX.inverseImage.obj c))) ≫
           εY.inverseImage.map (wε.app _) ≫ εY.adj.counit.app _ := by

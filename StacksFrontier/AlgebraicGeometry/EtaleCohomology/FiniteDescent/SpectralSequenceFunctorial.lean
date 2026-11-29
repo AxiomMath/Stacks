@@ -73,6 +73,10 @@ identifications of [Stacks, Tag 09Z2] natural as well:
 * [Stacks Project, Tag 04C2](https://stacks.math.columbia.edu/tag/04C2)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -96,7 +100,7 @@ universes pinned to the convention of this namespace; its value at a sheaf is
 @[sga "4 VII 1.3"]
 public abbrev sheafHFunctor (Y : Scheme.{u}) (q : ℕ) :
     Sheaf (smallEtaleTopology Y) Ab.{u + 1} ⥤ AddCommGrpCat.{u + 1} :=
-  Sheaf.functorH (smallEtaleTopology Y) q
+  Sheaf.functorH.{u + 1, u + 1} (smallEtaleTopology Y) q
 
 /-- The value of `Stacks.EtaleCohomology.sheafHFunctor` is the étale cohomology group it is named
 for. -/
@@ -180,8 +184,8 @@ public def sheafHPushforwardNatIso {W Y : Scheme.{u}} (g : W ⟶ Y) [IsIntegralH
   let : ((smallEtaleBaseChange g).sheafPushforwardContinuous Ab.{u + 1}
       (smallEtaleTopology Y) (smallEtaleTopology W)).PreservesInjectiveObjects :=
     smallEtalePushforwardAb_preservesInjectiveObjects g
-  (Stacks.Cohomology.BiggerSite.sheafCohomologyIso (smallEtaleTopology Y)
-    (smallEtaleTopology W) (smallEtaleBaseChange g) terminalIsTerminal
+  (Stacks.Cohomology.BiggerSite.sheafCohomologyIso.{u + 1, u, u, u + 1}
+    (smallEtaleTopology Y) (smallEtaleTopology W) (smallEtaleBaseChange g) terminalIsTerminal
     (isTerminalSmallEtaleBaseChangeObj g terminalIsTerminal) rfl q).symm
 
 /-! ### The spectral sequence as a functor -/

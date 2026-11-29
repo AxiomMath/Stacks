@@ -159,15 +159,11 @@ section Main
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (hZ : B.Contains (⊤_ Scheme.{u}))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves on the big fppf site exceeds the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_eventualFiniteness :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasProducts` on presheaves on the big fppf site exceeds the default limit
 /-- Small products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasProducts_presheaf_eventualFiniteness :
@@ -297,10 +293,10 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
   have : Nonempty Tail := ⟨⟨i₀, le_rfl⟩⟩
   have : IsDirected Tail (· ≤ ·) := by
     refine ⟨fun a b => ?_⟩
-    obtain ⟨k, hak, hbk⟩ := IsDirected.directed (r := (· ≤ ·)) a.1 b.1
-    exact ⟨⟨k, a.2.trans hak⟩, hak, hbk⟩
+    obtain ⟨k, hak, hbk⟩ := IsDirected.directed (r := (· ≤ ·)) a.val b.val
+    exact ⟨⟨k, a.property.trans hak⟩, hak, hbk⟩
   let tailInclusion : Tail ⥤ I :=
-    { obj i := i.1
+    { obj i := i.val
       map g := homOfLE (leOfHom g)
       map_id := fun i => Subsingleton.elim _ _
       map_comp := fun g h => Subsingleton.elim _ _ }
@@ -317,8 +313,8 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
   have heConeTail : IsLimit eConeTail :=
     (Functor.Initial.isLimitWhiskerEquiv tailOp eCone).symm heCone
   have hETailAff (j : Tailᵒᵖ) : IsAffineSpace B S hS (ETail.obj j) := by
-    change IsAffineSpace B S hS (E.obj (op j.unop.1))
-    exact IsAffineHom.isAffineSpace_source (hEaff (homOfLE j.unop.2).op) hi₀aff
+    change IsAffineSpace B S hS (E.obj (op j.unop.val))
+    exact IsAffineHom.isAffineSpace_source (hEaff (homOfLE j.unop.property).op) hi₀aff
   have hETailRep (j : Tailᵒᵖ) : (ETail.obj j).IsRepresentable := by
     obtain ⟨V, -, ⟨e⟩⟩ := hETailAff j
     exact Functor.IsRepresentable.mk' e.symm
@@ -423,7 +419,7 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
   have : ∀ j : Tail, QuasiSeparatedSpace (schemeTail.obj (op j)) := fun j =>
     have := hSchemeAff j; inferInstance
   have hstageLft (j : Tailᵒᵖ) : LocallyOfFiniteType (T.map (stageToU j)) := by
-    let i := j.unop.1
+    let i := j.unop.val
     let fstPull := pullback.fst (p.app (op i)) chart
     let sndPull := pullback.snd (p.app (op i)) chart
     have hfstEtale : QEtale.presheaf fstPull :=
@@ -459,13 +455,13 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
   have hyonedaMapAffine {j k : Tailᵒᵖ} (g : j ⟶ k) :
       _root_.AlgebraicGeometry.IsAffineHom (schemeTail.map g) := by
     have hdata := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS (ETail.map g)
-      (hEalg j.unop.1) (hEalg k.unop.1)).out 2 1).mp (hEaff (tailOp.map g))
+      (hEalg j.unop.val) (hEalg k.unop.val)).out 2 1).mp (hEaff (tailOp.map g))
     exact (presheaf_iff_of_arrow_iso B S hS Paff _ _ (harrTail g)).mp hdata.2
   have hyonedaMapFinite {j k : Tailᵒᵖ} (g : j ⟶ k) :
       _root_.AlgebraicGeometry.IsFinite (schemeTail.map g) := by
     have hlocalE : Pfin.presheaf (ETail.map g) :=
-      ((isFinite_iff_representable B S hS (ETail.map g) (hEalg j.unop.1)
-        (hEalg k.unop.1)).mp (hEfinite (leOfHom (tailOp.map g).unop))).2
+      ((isFinite_iff_representable B S hS (ETail.map g) (hEalg j.unop.val)
+        (hEalg k.unop.val)).mp (hEfinite (leOfHom (tailOp.map g).unop))).2
     exact (presheaf_iff_of_arrow_iso B S hS Pfin _ _ (harrTail g)).mp hlocalE
   let Pint := MorphismProperty.inverseImage
     (@AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u}) T
@@ -486,8 +482,8 @@ theorem eventually_isFinite_of_isLimit_of_isIntegral
     (fun _ => hyonedaMapAffine _) (fun _ => hyonedaMapFinite _)
   -- Descend finiteness over `W` to finiteness over `Y`: Stacks 03ZQ.
   obtain ⟨j₀, hj₀⟩ := Filter.eventually_atTop.1 hEventually
-  refine Filter.eventually_atTop.2 ⟨j₀.1, fun i hi => ?_⟩
-  let j : Tail := ⟨i, j₀.2.trans hi⟩
+  refine Filter.eventually_atTop.2 ⟨j₀.val, fun i hi => ?_⟩
+  let j : Tail := ⟨i, j₀.property.trans hi⟩
   have hPullbackFinite : Pfin.presheaf (pullback.snd (p.app (op i)) chart) :=
     (presheaf_iff_of_arrow_iso B S hS Pfin _ _
       (arrowIsoYonedaPreimage B S hS (repETail.app (op j)) (pullback.snd (p.app (op i)) chart))).mpr

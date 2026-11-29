@@ -176,11 +176,11 @@ element of `M[1/a]` into the fibre at the point below and comparing is applying 
 numerator and `ψ` to a denominator and then pushing into the fibre. -/
 public theorem fibreMap_moduleToFiber {a : A}
     (y : ↥((ProjectiveSpectrum.basicOpen 𝒜 a).comap (ProjectiveSpectrum.comap ψ hψ)))
-    (hy : y.1 ∈ ProjectiveSpectrum.basicOpen ℬ (ψ a))
+    (hy : y.val ∈ ProjectiveSpectrum.basicOpen ℬ (ψ a))
     (w : LocalizedModule.Away (R := A) a M) :
-    Stacks.ProjModuleComparison.fibreMap ψ hψ f y.1
-        (moduleToFiber (M := M) 𝒜 a ⟨ProjectiveSpectrum.comapFun ψ hψ y.1, y.2⟩ w) =
-      moduleToFiber (M := N) ℬ (ψ a) ⟨y.1, hy⟩ (moduleAwayMap ψ f a w) := by
+    Stacks.ProjModuleComparison.fibreMap ψ hψ f y.val
+        (moduleToFiber (M := M) 𝒜 a ⟨ProjectiveSpectrum.comapFun ψ hψ y.val, y.property⟩ w) =
+      moduleToFiber (M := N) ℬ (ψ a) ⟨y.val, hy⟩ (moduleAwayMap ψ f a w) := by
   induction w using LocalizedModule.induction_on with
   | h m s =>
     rw [moduleToFiber_mk, Stacks.ProjModuleComparison.fibreMap_mk, moduleAwayMap_mk,
@@ -194,7 +194,7 @@ public theorem pushforwardModuleMap_degreeZeroToSection {a : A}
     Scheme.Modules.Hom.app (Stacks.ProjModuleComparison.pushforwardModuleMap ψ hψ f hf)
         (AlgebraicGeometry.Proj.basicOpen 𝒜 a) (degreeZeroToSection 𝒜 𝒨 a z) =
       degreeZeroToSection ℬ 𝒩 (ψ a) (moduleDegreeZeroMap ψ f hf a z) :=
-  Subtype.ext (funext fun y => fibreMap_moduleToFiber ψ hψ f y y.2 z.1)
+  Subtype.ext (funext fun y => fibreMap_moduleToFiber ψ hψ f y y.property z.val)
 
 /-- **The explicit pointwise comparison is the algebraic map, in degree-zero coordinates.** -/
 public theorem standardOpenEquiv_pushforwardModuleMap

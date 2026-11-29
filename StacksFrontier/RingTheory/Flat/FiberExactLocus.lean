@@ -246,10 +246,10 @@ public theorem isOpen_setOf_baseChangeExact_localization {S : Type*} [CommRing S
       (Module.support S ↥(LinearMap.ker (φ e)))ᶜ ∩
         ⋂ k : Fin e,
           (Module.support S
-              (↥(LinearMap.ker (φ k.1)) ⧸
+              (↥(LinearMap.ker (φ k.val)) ⧸
                 LinearMap.range
-                  (LinearMap.codRestrict (LinearMap.ker (φ k.1)) (φ (k.1 + 1))
-                    (hmem k.1 k.2))))ᶜ := by
+                  (LinearMap.codRestrict (LinearMap.ker (φ k.val)) (φ (k.val + 1))
+                    (hmem k.val k.isLt))))ᶜ := by
     ext q
     simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff, Set.mem_ofPred_eq,
       notMem_support_iff_subsingleton_tensor]
@@ -257,7 +257,7 @@ public theorem isOpen_setOf_baseChangeExact_localization {S : Type*} [CommRing S
     refine and_congr Iff.rfl ?_
     constructor
     · intro h k
-      exact (exact_lTensor_iff_subsingleton _ _ _ (hmem k.1 k.2)).mp (h k.1 k.2)
+      exact (exact_lTensor_iff_subsingleton _ _ _ (hmem k.val k.isLt)).mp (h k.val k.isLt)
     · intro h k hk
       exact (exact_lTensor_iff_subsingleton _ _ _ (hmem k hk)).mpr (h ⟨k, hk⟩)
   rw [hset]
@@ -1090,16 +1090,16 @@ private theorem exists_basicOpen_subset_setOf_baseChangeExact_fiber_std {R S : T
     IsOpen
       ({q' : PrimeSpectrum S |
           BaseChangeExact (F := fun i => Fin (n i) → S) (Localization.AtPrime q'.asIdeal) e φ} ∩
-        ⋂ k : Fin (e + 1), ↑(PrimeSpectrum.basicOpen (G k.1))) :=
-    hUopen.inter (isOpen_iInter_of_finite fun k => (PrimeSpectrum.basicOpen (G k.1)).isOpen)
+        ⋂ k : Fin (e + 1), ↑(PrimeSpectrum.basicOpen (G k.val))) :=
+    hUopen.inter (isOpen_iInter_of_finite fun k => (PrimeSpectrum.basicOpen (G k.val)).isOpen)
   have hqW :
     q ∈
       ({q' : PrimeSpectrum S |
           BaseChangeExact (F := fun i => Fin (n i) → S) (Localization.AtPrime q'.asIdeal) e φ} ∩
-        ⋂ k : Fin (e + 1), ↑(PrimeSpectrum.basicOpen (G k.1))) :=
+        ⋂ k : Fin (e + 1), ↑(PrimeSpectrum.basicOpen (G k.val))) :=
     ⟨hqU,
       Set.mem_iInter.mpr fun k =>
-        PrimeSpectrum.mem_basicOpen _ _ |>.mpr (hGq k.1 (Nat.lt_succ_iff.mp k.2))⟩
+        PrimeSpectrum.mem_basicOpen _ _ |>.mpr (hGq k.val (Nat.lt_succ_iff.mp k.isLt))⟩
   obtain ⟨g, hgq, hgW⟩ := exists_basicOpen_subset_of_isOpen hWopen hqW
   refine ⟨g, hgq, fun q' hq' => ?_⟩
   obtain ⟨hq'U, hq'G⟩ := hgW hq'

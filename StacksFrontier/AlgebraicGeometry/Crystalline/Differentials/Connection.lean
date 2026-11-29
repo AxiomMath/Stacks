@@ -98,7 +98,7 @@ public noncomputable def leftWedge (p : ℕ) :
       exact SetLike.mul_mem_graded
         (show ExteriorAlgebra.ι B x ∈ ⋀[B]^1 Omega by
           simpa only [pow_one] using LinearMap.mem_range_self (ExteriorAlgebra.ι B) x)
-        y.2⟩)
+        y.property⟩)
     (fun x₁ x₂ y ↦ Subtype.ext (by push_cast; rw [map_add, add_mul]))
     (fun c x y ↦ Subtype.ext (by push_cast; rw [map_smul, smul_mul_assoc]))
     (fun x y₁ y₂ ↦ Subtype.ext (by push_cast; rw [mul_add]))

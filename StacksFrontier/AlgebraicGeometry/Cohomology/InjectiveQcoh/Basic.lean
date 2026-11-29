@@ -92,10 +92,10 @@ unit ideal: the zero locus of its ideal of sections there is empty. -/
 public lemma ideal_eq_top_of_le_compl_support (I : X.IdealSheafData) (V : X.affineOpens)
     (hV : (V : Set X) ⊆ ((I.support : Set X))ᶜ) : I.ideal V = ⊤ := by
   refine PrimeSpectrum.zeroLocus_empty_iff_eq_top.mp (Set.eq_empty_of_forall_notMem fun p hp => ?_)
-  have himg : V.2.fromSpec p ∈
+  have himg : V.property.fromSpec p ∈
       X.zeroLocus ((I.ideal V : Ideal Γ(X, V)) : Set Γ(X, V)) ∩ (V : Set X) :=
-    (V.2.fromSpec_image_zeroLocus _) ▸ ⟨p, hp, rfl⟩
-  have hsupp : V.2.fromSpec p ∈ (I.support : Set X) ∩ (V : Set X) :=
+    (V.property.fromSpec_image_zeroLocus _) ▸ ⟨p, hp, rfl⟩
+  have hsupp : V.property.fromSpec p ∈ (I.support : Set X) ∩ (V : Set X) :=
     (I.coe_support_inter V) ▸ himg
   exact hV hsupp.2 hsupp.1
 
@@ -117,7 +117,7 @@ public lemma one_mem_idealPowerMultiple_unit_of_subset_compl_support (I : X.Idea
   rw [Opens.mem_grothendieckTopology]
   intro x hx
   obtain ⟨_, ⟨W, hWaff, rfl⟩, hxW, hWU⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   let Wa : X.affineOpens := ⟨W, hWaff⟩
   replace hWU : (Wa : X.Opens) ≤ U := hWU
   have hWS : ((Wa : X.Opens) : Set X) ⊆ ((I.support : Set X))ᶜ := fun y hy => hU (hWU hy)
@@ -126,10 +126,10 @@ public lemma one_mem_idealPowerMultiple_unit_of_subset_compl_support (I : X.Idea
     (Ideal.eq_top_iff_one _).mp (by
       rw [ideal_eq_top_of_le_compl_support I Wa hWS, Ideal.top_pow])
   have hle := le_idealPowerMultiple_obj I n (SheafOfModules.unit X.ringCatSheaf) Wa
-  rw [ideal_smul_top_unit Wa.1 (I.ideal Wa ^ n)] at hle
+  rw [ideal_smul_top_unit Wa.val (I.ideal Wa ^ n)] at hle
   change ((SheafOfModules.unit X.ringCatSheaf).val.map (homOfLE hWU).op).hom
       (1 : Γ(X, U)) ∈
-    (idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op Wa.1)
+    (idealPowerMultiple I n (SheafOfModules.unit X.ringCatSheaf)).toSubmodule.obj (op Wa.val)
   rw [unit_map_one_of_le hWU]
   exact hle hmemJ
 

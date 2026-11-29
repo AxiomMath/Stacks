@@ -32,6 +32,10 @@ pairing `(a, b) ↦ θ(a) ⊠ ψ(b)` is a box pairing in the sense of
 * [Stacks Project, Section 0G07](https://stacks.math.columbia.edu/tag/0G07)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory

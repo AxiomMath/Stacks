@@ -389,7 +389,8 @@ theorem exists_schemeQuotient (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
   -- the charts
   choose Vo Xo v c f hsz hoi hrng hpo hflf hsrj hsq using
     fun i : invariantAffineIndex G =>
-      exists_chart_of_isInvariantAffineOpen B S hS G hU (i : G.objects.left.Opens) i.2 i.1.2
+      exists_chart_of_isInvariantAffineOpen B S hS G hU (i : G.objects.left.Opens) i.property
+        i.val.property
   -- the charts cover the object scheme
   have hcovU : ∀ x : (BigFppfOver.toScheme B S hS).obj (objectsSite B S hS G hU),
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (v i)).base := by

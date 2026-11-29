@@ -97,7 +97,7 @@ theorem exists_finite_affine_flat_refinement {Y : BigFppfOver B S hS}
   obtain ⟨m, a, V, hVaff, hVcov⟩ := QuasiCompactCover.exists_isAffineOpen_of_isCompact E
     (U := ⊤) (isAffineOpen_top ((toScheme B S hS).obj Y)).isCompact
   let Wo : Fin m → BigFppfOver B S hS := fun i => Over.mk (Y := (⟨((V i : Scheme.{u})),
-      Scheme.size_lt_of_isOpenImmersion (V i).ι (Z (a i)).left.2⟩ : B.Schemes))
+      Scheme.size_lt_of_isOpenImmersion (V i).ι (Z (a i)).left.property⟩ : B.Schemes))
         (ObjectProperty.homMk ((V i).ι ≫ (Z (a i)).hom.hom))
   let v : ∀ i, Wo i ⟶ Z (a i) := fun i => Over.homMk (ObjectProperty.homMk (V i).ι)
     (by apply ObjectProperty.hom_ext; rfl)

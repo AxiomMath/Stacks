@@ -63,7 +63,7 @@ namespace AlgebraicGeometry
 /-- A morphism out of the empty open subscheme is finite. -/
 private lemma isFinite_bot_ι_comp {Y U : Scheme.{u}} (h : Y ⟶ U) :
     IsFinite ((⊥ : Y.Opens).ι ≫ h) := by
-  have : IsEmpty ((⊥ : Y.Opens) : Type u) := ⟨fun z => absurd z.2 (by simp)⟩
+  have : IsEmpty ((⊥ : Y.Opens) : Type u) := ⟨fun z => absurd z.property (by simp)⟩
   infer_instance
 
 /-- If two open immersions into `Y` have complementary open ranges and both become finite after
@@ -151,7 +151,7 @@ private lemma exists_isCompl_isFinite_of_isIso_sigmaDesc {n : ℕ} {Y T : Scheme
       rwa [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, Sigma.ι_comp_desc]
     obtain ⟨rfl⟩ := (sigmaι_eq_iff _ _ _ _ _).mp ((Sigma.desc j).homeomorph.injective e')
     exact hab rfl
-  refine ⟨⨆ i : Fin n, (j (some i)).opensRange, (j none).opensRange, ?_, ?_, fun w => w.2⟩
+  refine ⟨⨆ i : Fin n, (j (some i)).opensRange, (j none).opensRange, ?_, ?_, fun w => w.property⟩
   · constructor
     · rw [← TopologicalSpace.Opens.coe_disjoint, Set.disjoint_left]
       rintro y hyV ⟨w, hw⟩

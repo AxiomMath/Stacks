@@ -154,16 +154,12 @@ private theorem finitePartBigFppfOverHasPullbacks (B : BigFppfSite.{u})
 
 attribute [local instance] finitePartBigFppfOverHasPullbacks
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits in presheaves on `BigFppfOver B S hS` exceeds the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance finitePartPresheafHasPullbacks (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits in presheaves on `BigFppfOver B S hS` exceeds the default budget
 /-- Products of presheaves on the big fppf site over `S` indexed by a small type (instance
 search times out without this shortcut). -/
 local instance finitePartPresheafHasLimitsOfShapeDiscrete (B : BigFppfSite.{u})
@@ -389,22 +385,22 @@ private lemma exists_finite_affine_cover_of_fppf (B : BigFppfSite.{u}) (S : Sche
   let J₀ := {x // x ∈ s}
   let U : PreZeroHypercover.{u + 1} A := {
     I₀ := ULift.{u + 1} J₀
-    X := fun x => finitePartAffineOpenOver B S hS (P (i x.down.1)) (W x.down.1) (hW x.down.1)
+    X := fun x => finitePartAffineOpenOver B S hS (P (i x.down.val)) (W x.down.val) (hW x.down.val)
     f := fun x => ObjectProperty.homMk
-      (finitePartAffineOpenOverMap B S hS (P (i x.down.1)) (W x.down.1) (hW x.down.1) ≫
-        p (i x.down.1)) }
+      (finitePartAffineOpenOverMap B S hS (P (i x.down.val)) (W x.down.val) (hW x.down.val) ≫
+        p (i x.down.val)) }
   let : Fintype J₀ := Fintype.ofFinset s fun _ => Iff.rfl
-  refine ⟨U, Finite.of_fintype (ULift.{u + 1} J₀), ?_, fun x => ⟨i x.down.1, _, rfl⟩⟩
+  refine ⟨U, Finite.of_fintype (ULift.{u + 1} J₀), ?_, fun x => ⟨i x.down.val, _, rfl⟩⟩
   apply Scheme.fppfPrecoverage_le_fpqcPrecoverage
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows,
     Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun z => ?_, fun x => ?_⟩
   · obtain ⟨x, hxS, y, hy⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ z))
     exact ⟨ULift.up ⟨x, hxS⟩, y, hy⟩
-  · have := (hp (i x.down.1)).1
-    have := (hp (i x.down.1)).2
-    change Flat ((W x.down.1).ι ≫ G.map (p (i x.down.1))) ∧
-      LocallyOfFinitePresentation ((W x.down.1).ι ≫ G.map (p (i x.down.1)))
+  · have := (hp (i x.down.val)).1
+    have := (hp (i x.down.val)).2
+    change Flat ((W x.down.val).ι ≫ G.map (p (i x.down.val))) ∧
+      LocallyOfFinitePresentation ((W x.down.val).ι ≫ G.map (p (i x.down.val)))
     exact ⟨inferInstance, inferInstance⟩
 
 private theorem isFpqcCovering_of_schemeFppfPresieve
@@ -693,8 +689,8 @@ private lemma openSubspace_ext_of_cover
   let Wi i : {W : Subfunctor (Ti i).obj // IsOpenSubspace B S hS W} :=
     ⟨W.preimage (p i).hom,
       isOpenSubspace_preimage B S hS (p i).hom W T.property (Ti i).property hW⟩
-  have hWi i j : (Wi i).1.preimage (pullback.fst (p i).hom (p j).hom) =
-      (Wi j).1.preimage (pullback.snd (p i).hom (p j).hom) := by
+  have hWi i j : (Wi i).val.preimage (pullback.fst (p i).hom (p j).hom) =
+      (Wi j).val.preimage (pullback.snd (p i).hom (p j).hom) := by
     dsimp only [Wi]
     rw [← Subfunctor.preimage_comp, ← Subfunctor.preimage_comp, pullback.condition]
   obtain ⟨A, _, hA⟩ := existsUnique_openSubspace_of_fpqcCovering

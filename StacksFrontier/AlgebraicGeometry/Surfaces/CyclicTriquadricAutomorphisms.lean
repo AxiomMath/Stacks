@@ -87,8 +87,8 @@ namespace WehlerRelations
 
 variable {k : Type u} [Field k] {S : Scheme.{u}} {p : S ⟶ Spec (.of k)} [IsProper p]
   [IsIntegral S] {hS : topologicalKrullDim S = (2 : ℕ)} {H : Fin 3 → S.Modules}
-  [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 (H i)] {A : S.Modules}
-  [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A] {ρ σ : Aut S}
+  [∀ i, SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property (H i)] {A : S.Modules}
+  [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A] {ρ σ : Aut S}
 
 /-- **The automorphisms over `k` of a surface with Wehler relations form an infinite set**: the
 powers of `τ = σ ∘ ρ` are pairwise distinct. -/
@@ -189,8 +189,8 @@ Hilbert function of `𝓐`, while `χ(𝓐 ⊗ (τ^n)^*𝓐) = (𝓐 · (τ^n)^*
 unbounded. -/
 theorem not_exists_hilbertFunction_bound (h : WehlerRelations k p hS H A ρ σ) :
     ¬ ∃ Φ : (ℕ → ℤ) → (ℕ → ℤ) → ℕ → ℤ, ∀ (N L : S.Modules)
-      [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 N]
-      [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 L],
+      [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property N]
+      [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property L],
       Scheme.Modules.IsAmple S N → Scheme.Modules.IsAmple S L → ∀ n : ℕ,
         hilbertFunction k p (Scheme.Modules.tensorObj N L) n ≤
           Φ (hilbertFunction k p N) (hilbertFunction k p L) n := by
@@ -355,8 +355,10 @@ theorem not_isOfFinOrder_cyclicTriquadricAutomorphism :
 modules `𝓝`, `𝓛` on the cyclically symmetric triquadric. -/
 theorem not_exists_hilbertFunction_bound_cyclicTriquadric :
     ¬ ∃ Φ : (ℕ → ℤ) → (ℕ → ℤ) → ℕ → ℤ, ∀ (N L : cyclicTriquadric.Modules)
-      [SheafOfModules.IsInvertible cyclicTriquadric.presheaf cyclicTriquadric.ringCatSheaf.2 N]
-      [SheafOfModules.IsInvertible cyclicTriquadric.presheaf cyclicTriquadric.ringCatSheaf.2 L],
+      [SheafOfModules.IsInvertible cyclicTriquadric.presheaf
+          cyclicTriquadric.ringCatSheaf.property N]
+      [SheafOfModules.IsInvertible cyclicTriquadric.presheaf
+          cyclicTriquadric.ringCatSheaf.property L],
       Scheme.Modules.IsAmple cyclicTriquadric N → Scheme.Modules.IsAmple cyclicTriquadric L →
         ∀ n : ℕ, hilbertFunction ℚ cyclicTriquadricToBase (Scheme.Modules.tensorObj N L) n ≤
           Φ (hilbertFunction ℚ cyclicTriquadricToBase N)
@@ -402,13 +404,13 @@ surfaces is not formalized. -/
 theorem exists_surface_not_bounded :
     ∃ (S : Scheme.{0}) (p : S ⟶ Spec (.of ℚ)) (_ : IsProper p) (_ : IsIntegral S)
       (hS : topologicalKrullDim S = (2 : ℕ)),
-      (∃ A : S.Modules, ∃ (_ : SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 A),
+      (∃ A : S.Modules, ∃ (_ : SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property A),
         Scheme.Modules.IsAmple S A) ∧
       (∃ τ : Aut S, τ.asIso.hom ≫ p = p ∧ ¬ IsOfFinOrder τ) ∧
       {g : Aut S | g.asIso.hom ≫ p = p}.Infinite ∧
       (¬ ∃ Φ : (ℕ → ℤ) → (ℕ → ℤ) → ℕ → ℤ, ∀ (N L : S.Modules)
-        [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 N]
-        [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 L],
+        [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property N]
+        [SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property L],
         Scheme.Modules.IsAmple S N → Scheme.Modules.IsAmple S L →
           ∀ n : ℕ, hilbertFunction ℚ p (Scheme.Modules.tensorObj N L) n ≤
             Φ (hilbertFunction ℚ p N) (hilbertFunction ℚ p L) n) ∧

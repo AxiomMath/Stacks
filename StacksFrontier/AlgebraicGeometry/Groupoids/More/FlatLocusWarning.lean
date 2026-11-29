@@ -133,7 +133,7 @@ public theorem flat_maximal_locus_warning :
           IsGreatest {W' : X'.Opens | Flat (W'.ι ≫ f')} (p ⁻¹ᵁ V)) ∧
     ∃ (X Y : Scheme.{u}) (f : X ⟶ Y) (W : X.Opens),
       IsGreatest {V : X.Opens | Flat (V.ι ≫ f)} W ∧
-        (W.1 : Set X) ⊂ {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
+        (W.carrier : Set X) ⊂ {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
   ⟨fun _ _ _ _ => trivial, inferInstance, top_isStableUnderBaseChange,
     fun f => ⟨_, isGreatest_maximalFlatOpen f⟩,
     fun _ _ hp _ hV => isGreatest_preimage_of_isPullback hp hV, exists_flat_locus_not_open⟩

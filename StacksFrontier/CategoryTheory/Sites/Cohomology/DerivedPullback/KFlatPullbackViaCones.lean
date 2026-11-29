@@ -93,7 +93,7 @@ to delete the `hpf` binder and apply 05VD in its place.
 
 ## Universes
 
-Both ringed topoi are at `AlgebraicGeometry.RingedTopos.{u, u, u}`: the object, morphism and
+Both ringed topoi are at `AlgebraicGeometry.RingedSite.{u, u, u}`: the object, morphism and
 section universes agree, and `AlgebraicGeometry.RingedToposSiteHom` presents the geometric
 morphism by a continuous functor between the underlying sites.  Neither narrowing is chosen
 here.  The universe collapse is forced **four** independent ways on this chain —
@@ -121,7 +121,7 @@ universe u
 
 namespace Stacks.Sheaves.DerivedPullback.KFlatPullback
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]

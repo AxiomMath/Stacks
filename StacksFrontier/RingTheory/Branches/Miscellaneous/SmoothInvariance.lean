@@ -131,7 +131,7 @@ private theorem isDomain_of_isUnibranch_of_normal_tensorProduct
       isIntegrallyClosed_of_isLocalization (S := Localization.AtPrime p)
         p.primeCompl p.primeCompl_le_nonZeroDivisors⟩
   have hRredC : IsLocalHom (algebraMap Rred C) :=
-    ((local_hom_TFAE (algebraMap Rred C)).out 5 1).mp <| (maximal_ideal_unique Rred).unique
+    ((local_hom_tfae (algebraMap Rred C)).out 5 1).mp <| (maximal_ideal_unique Rred).unique
       (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := Rred) (maximalIdeal C)) inferInstance
   have hRC : IsLocalHom (algebraMap R C) := by
     rw [IsScalarTower.algebraMap_eq R Rred C]
@@ -198,7 +198,6 @@ private theorem isPurelyInseparable_of_commutative_square
     eK.symm.surjective).comp hf).comp
     (RingHom.isPurelyInseparable_of_surjective eL.toRingHom eL.surjective)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem isPrime_map_of_normal_tensorProduct
     {R : Type u} {B : Type v} [CommRing R] [HenselianLocalRing R]
     [CommRing B] [IsLocalRing B] [Algebra R B] [IsLocalHom (algebraMap R B)]
@@ -286,7 +285,6 @@ private theorem encard_minimalPrimes_eq_of_normal_tensorProduct
   have : (q.comap (algebraMap R B)).IsPrime := hq.isPrime.comap _
   exact isPrime_map_of_normal_tensorProduct _ hi hn
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem isNormalRing_tensorProduct_of_henselization_baseChange
     {A R : Type u} {B H : Type v} {L : Type*}
     [CommRing A] [CommRing R] [CommRing B] [CommRing H]

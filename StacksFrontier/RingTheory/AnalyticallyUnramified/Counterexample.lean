@@ -92,7 +92,7 @@ private theorem exists_transcendental_series [Countable k] :
     ∃ f : PowerSeries k, Transcendental (RatFunc k) (f : LaurentSeries k) := by
   have : Uncountable (ℕ → k) := uncountable_sequences k
   by_contra! h
-  have : Countable k[X] := Function.Injective.countable Polynomial.coeff_injective
+  have : Countable k[X] := Function.Injective.countable AddMonoidAlgebra.coeff_injective
   have : Countable (RatFunc k) := Function.Surjective.countable
     (f := fun pq : k[X] × k[X] => algebraMap k[X] (RatFunc k) pq.1 /
       algebraMap k[X] (RatFunc k) pq.2)
@@ -306,7 +306,7 @@ private theorem bad_ring_of_square_root {D K : Type v} [CommRing D] [IsDomain D]
   let R := AdjoinRoot (X ^ 2 - C a)
   have : IsDomain R := isDomain_adjoinRoot_of_monic (K := K)
     (monic_X_pow_sub_C a (by decide)) (by
-      simpa using X_pow_sub_C_irreducible_of_prime Nat.prime_two hK)
+      simpa using irreducible_X_pow_sub_C_of_prime Nat.prime_two hK)
   have : IsLocalRing R := isLocalRing_adjoinRoot (p := 2) a
   have : CharP R 2 := charP_of_injective_algebraMap
     (algebraMap_adjoinRoot_injective (by decide) a) 2

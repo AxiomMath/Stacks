@@ -70,7 +70,7 @@ public theorem isIso_homologyMap_mkHomFromDouble_zero {C : Type u} [Category.{v}
   have hrel : c.Rel (c.prev 0) 0 := by
     dsimp [c]
     rw [CochainComplex.prev]
-    simp [ComplexShape.up]
+    simp
   have hne : c.prev 0 ≠ 0 := by
     change (ComplexShape.up ℤ).prev 0 ≠ 0
     rw [CochainComplex.prev]

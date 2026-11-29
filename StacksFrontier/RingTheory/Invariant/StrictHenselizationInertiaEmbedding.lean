@@ -103,7 +103,7 @@ theorem exists_ringHom_fractionRing_range_eq_inertiaFixedField
   · ext z
     refine ⟨?_, fun hz => ⟨e.symm ⟨z, hz⟩, by simp⟩⟩
     rintro ⟨w, rfl⟩
-    exact (e w).2
+    exact (e w).property
 
 end Embedding
 
@@ -123,7 +123,7 @@ theorem residue_localizedSubringEquivOfStabilizes (σ : Gal(L/K)) (hσ : σ • 
     residue (localizedSubring q) (localizedSubringEquivOfStabilizes A K L q hσ x) =
       residue (localizedSubring q) x ^ Q := by
   rw [← map_pow, ← sub_eq_zero, ← map_sub, residue_eq_zero_iff]
-  obtain ⟨b, s, hs, hbs⟩ := x.2
+  obtain ⟨b, s, hs, hbs⟩ := x.property
   have hs' : s ^ Q - σ • s ∈ q := by simpa using q.neg_mem (hFr s)
   have hσbs : σ (x : L) * σ (s : L) = σ (b : L) := by rw [← map_mul, hbs]
   refine mem_maximalIdeal_localizedSubring q
@@ -192,7 +192,7 @@ instance isLocalHom_inertiaInvariantsToLocalizedSubring :
   have hfix : ∀ σ ∈ q.inertia Gal(L/K), σ ((↑(v⁻¹) : localizedSubring q) : L) =
       ((↑(v⁻¹) : localizedSubring q) : L) := fun σ hσ => by
     rw [eq_inv_of_mul_eq_one_right h1, map_inv₀, hv,
-      (mem_inertiaInvariants_iff A K L q _).mp z.2 σ hσ]
+      (mem_inertiaInvariants_iff A K L q _).mp z.property σ hσ]
   let w : inertiaInvariants A K L q :=
     ⟨(↑(v⁻¹) : localizedSubring q), (mem_inertiaInvariants_iff A K L q _).mpr hfix⟩
   refine ⟨⟨z, w, Subtype.ext ?_, Subtype.ext ?_⟩, rfl⟩

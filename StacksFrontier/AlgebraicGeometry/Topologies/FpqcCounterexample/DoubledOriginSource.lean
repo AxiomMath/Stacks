@@ -158,7 +158,7 @@ private lemma origin_eq_of_variables_mem (S : DoubledOriginSource.{u})
     ← RingHom.ker_eq_comap_bot]
   symm
   apply (RingHom.ker_isMaximal_of_surjective (MvPolynomial.eval (0 : ℕ → S.k))
-    fun a => ⟨MvPolynomial.C a, by simp⟩).eq_of_le p.2.ne_top
+    fun a => ⟨MvPolynomial.C a, by simp⟩).eq_of_le p.isPrime.ne_top
   rw [eval_zero_ker_eq_span_X]
   refine Ideal.span_le.2 ?_
   rintro _ ⟨i, -, rfl⟩

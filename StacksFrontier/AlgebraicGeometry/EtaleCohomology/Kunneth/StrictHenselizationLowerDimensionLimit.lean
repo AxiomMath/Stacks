@@ -134,11 +134,11 @@ theorem topologicalKrullDim_lt_of_isIntegral_residueFieldMap (K L : Type u) [Fie
       (toENat_trdeg_residueField_le_topologicalKrullDim K X gX x)
   · obtain ⟨z₀, hz₀⟩ := exists_eq_ciSup_of_finite (ι := genericPoints Z)
       (f := fun z : genericPoints Z =>
-        let : Algebra L (Z.residueField z.1) :=
-          ((Scheme.ΓSpecIso (.of L)).inv ≫ gZ.appTop ≫ Z.Γevaluation z.1).hom.toAlgebra
-        (Cardinal.toENat (Algebra.trdeg L (Z.residueField z.1)) : WithBot ℕ∞))
+        let : Algebra L (Z.residueField z.val) :=
+          ((Scheme.ΓSpecIso (.of L)).inv ≫ gZ.appTop ≫ Z.Γevaluation z.val).hom.toAlgebra
+        (Cardinal.toENat (Algebra.trdeg L (Z.residueField z.val)) : WithBot ℕ∞))
     rw [← hz₀]
-    exact toENat_trdeg_residueField_lt_of_isIntegral K L gX gZ π hgZ hint hL z₀.1
+    exact toENat_trdeg_residueField_lt_of_isIntegral K L gX gZ π hgZ hint hL z₀.val
 
 variable (B : BigEtaleSite.{u})
 
@@ -233,7 +233,7 @@ theorem exists_isLimit_strictHenselization_of_topologicalKrullDim_lt {K : Type u
   let D : (QFSubalgebras (R := Γ(Tsch, ⊤)) T₀)ᵒᵖ ⥤ Scheme.{u} := levelSchemeDiagram Tsch T₀ ψ
   let π : D ⟶ (Functor.const _).obj X := levelStructure Tsch T₀ ψ ≫ (Functor.const _).map V.ι
   let gL : D ⟶ (Functor.const _).obj (Spec (.of L)) :=
-    { app := fun i => Spec.map (CommRingCat.ofHom (levelAlgField ψ i.unop.1))
+    { app := fun i => Spec.map (CommRingCat.ofHom (levelAlgField ψ i.unop.val))
       naturality := fun i j a => by
         change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ 𝟙 _
         rw [Category.comp_id, ← Spec.map_comp]
@@ -255,9 +255,9 @@ theorem exists_isLimit_strictHenselization_of_topologicalKrullDim_lt {K : Type u
     exact hl
   have hgL : ∀ i, gL.app i ≫ Spec.map (CommRingCat.ofHom (algebraMap K L)) = π.app i ≫ gX := by
     intro i
-    change Spec.map (CommRingCat.ofHom (levelAlgField ψ i.unop.1)) ≫
+    change Spec.map (CommRingCat.ofHom (levelAlgField ψ i.unop.val)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap K L)) =
-      ((Spec.map (CommRingCat.ofHom (algebraMap Γ(Tsch, ⊤) (levelAlg ψ i.unop.1))) ≫
+      ((Spec.map (CommRingCat.ofHom (algebraMap Γ(Tsch, ⊤) (levelAlg ψ i.unop.val))) ≫
         Tsch.isoSpec.inv) ≫ V.ι) ≫ gX
     rw [Category.assoc, Category.assoc, ← Category.assoc Tsch.isoSpec.inv]
     change _ = _ ≫ Tsch.isoSpec.inv ≫ gT
@@ -268,7 +268,7 @@ theorem exists_isLimit_strictHenselization_of_topologicalKrullDim_lt {K : Type u
     exact hKO k
   have hfin : ∀ i, LocallyOfFiniteType (gL.app i) := fun i =>
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2
-      (finiteType_levelAlg ψ K hKO i.unop.1 i.unop.2.1)
+      (finiteType_levelAlg ψ K hKO i.unop.val i.unop.property.1)
   have : Nonempty X := ⟨y⟩
   refine ⟨L, inferInstance, inferInstance, inferInstance, _, inferInstance, inferInstance,
     inferInstance, D, π, gL, p, ⟨hp⟩, hπ, fun i => inferInstanceAs (IsAffine (Spec _)),

@@ -350,7 +350,7 @@ private theorem isRegularLocalRing_and_stalk_eq_prod_take
   set t : Fin (n + 1) → Fin m := fun k => (S.orderIsoOfFin hn k : Fin m) with hT
   have ht : Function.Injective t := fun a b hab =>
     (S.orderIsoOfFin hn).injective (Subtype.ext hab)
-  have htS : ∀ k, t k ∈ S := fun k => (S.orderIsoOfFin hn k).2
+  have htS : ∀ k, t k ∈ S := fun k => (S.orderIsoOfFin hn k).property
   have htsurj : ∀ j ∈ S, ∃ k, t k = j := by
     intro j hj
     obtain ⟨k, hk⟩ := (S.orderIsoOfFin hn).surjective ⟨j, hj⟩

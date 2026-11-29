@@ -186,8 +186,8 @@ public theorem exists_tameInertiaCharacter_finiteLevel
     let p := ringChar (IsLocalRing.ResidueField A)
     let N := {n : ℕ // 0 < n ∧ (p = 0 ∨ Nat.Coprime n p)}
     ∃ θ : I →* (∀ _ : N, (B ⧸ P)ˣ),
-      (∀ σ : I, ∀ n : N, (θ σ n) ^ n.1 = 1) ∧
-      (∀ σ : I, ∀ n m : N, n.1 ∣ m.1 → (θ σ m) ^ (m.1 / n.1) = θ σ n) ∧
+      (∀ σ : I, ∀ n : N, (θ σ n) ^ n.val = 1) ∧
+      (∀ σ : I, ∀ n m : N, n.val ∣ m.val → (θ σ m) ^ (m.val / n.val) = θ σ n) ∧
       (∀ τ : D, ∀ σ : I, ∃ ρ : I,
           (ρ : Gal(L/K)) = (τ : Gal(L/K)) * (σ : Gal(L/K)) * (τ : Gal(L/K))⁻¹ ∧
           ∀ n : N, θ ρ n =
@@ -196,7 +196,7 @@ public theorem exists_tameInertiaCharacter_finiteLevel
               τ.property.symm).toMulEquiv (θ σ n)) ∧
       (∀ n : N, ∃ U : OpenSubgroup Gal(L/K), ∀ σ : I, (σ : Gal(L/K)) ∈ U → θ σ n = 1) ∧
       (∀ (σ : I) (U : OpenSubgroup Gal(L/K)), ∃ e : ℕ, 0 < e ∧ e.Coprime p ∧
-        ∀ n : N, n.1 ∣ e → θ σ n = 1 → ∃ c : ℕ, (σ : Gal(L/K)) ^ (e / n.1 * p ^ c) ∈ U) := by
+        ∀ n : N, n.val ∣ e → θ σ n = 1 → ∃ c : ℕ, (σ : Gal(L/K)) ^ (e / n.val * p ^ c) ∈ U) := by
   classical
   intro B I D p N
   let : MulSemiringAction Gal(L/K) B := IsIntegralClosure.MulSemiringAction A K L B
@@ -209,12 +209,13 @@ public theorem exists_tameInertiaCharacter_finiteLevel
       σ ∈ (F : IntermediateField K L).fixingSubgroup →
         AlgEquiv.restrictNormal σ (F : IntermediateField K L) = 1 := fun F σ hσ =>
     AlgEquiv.ext fun x => Subtype.ext ((AlgEquiv.restrictNormal_commutes σ _ x).trans
-      ((IntermediateField.mem_fixingSubgroup_iff _ _).1 hσ _ x.2))
+      ((IntermediateField.mem_fixingSubgroup_iff _ _).1 hσ _ x.property))
   -- local constancy of the components of the tame character
   have hLC : ∀ n : N, ∃ F : FiniteGaloisIntermediateField K L, ∀ σ : I,
       (σ : Gal(L/K)) ∈ (F : IntermediateField K L).fixingSubgroup → θ σ n = 1 := by
     intro n
-    obtain ⟨F, hq, hdiv⟩ := primeToChar_divides_tameRamificationIndex A K L P n.1 n.2.1 n.2.2
+    obtain ⟨F, hq, hdiv⟩ :=
+      primeToChar_divides_tameRamificationIndex A K L P n.val n.property.1 n.property.2
     refine ⟨F, fun σ hσ => ?_⟩
     let C := integralClosure A F
     let : IsScalarTower A F L := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -230,7 +231,7 @@ public theorem exists_tameInertiaCharacter_finiteLevel
   -- tame character of order dividing the tame ramification index `e` of a finite level vanish
   -- has, modulo the open subgroup, order dividing `e / n` times a power of `p`
   have hKey : ∀ (σ : I) (U : OpenSubgroup Gal(L/K)), ∃ e : ℕ, 0 < e ∧ e.Coprime p ∧
-      ∀ n : N, n.1 ∣ e → θ σ n = 1 → ∃ c : ℕ, (σ : Gal(L/K)) ^ (e / n.1 * p ^ c) ∈ U := by
+      ∀ n : N, n.val ∣ e → θ σ n = 1 → ∃ c : ℕ, (σ : Gal(L/K)) ^ (e / n.val * p ^ c) ∈ U := by
     intro σ U
     obtain ⟨E, hEfin, hEnorm, hEU⟩ :=
       (krullTopology_mem_nhds_one_iff_of_normal K L _).1 (U.isOpen.mem_nhds U.one_mem)
@@ -254,7 +255,7 @@ public theorem exists_tameInertiaCharacter_finiteLevel
     obtain ⟨σF, hσF, hval⟩ := hfinite F n hn σ
     let : Field (C ⧸ qF) := Ideal.Quotient.field qF
     have h1 : IsDiscreteValuationRing.canonicalInertiaCharacter A K F qF
-        (σF ^ (IsDiscreteValuationRing.tameRamificationIndex A F qF / n.1)) = 1 := by
+        (σF ^ (IsDiscreteValuationRing.tameRamificationIndex A F qF / n.val)) = 1 := by
       refine Subtype.ext (Units.ext ((Ideal.quotientMap P f.toRingHom le_rfl).injective ?_))
       rw [map_pow]
       simp only [SubmonoidClass.coe_pow, Units.val_pow_eq_pow_val, OneMemClass.coe_one,
@@ -264,7 +265,7 @@ public theorem exists_tameInertiaCharacter_finiteLevel
       hp.pos σF _ h1
     refine ⟨c, hEU ?_⟩
     have : Normal K E := hEnorm
-    have hker : (σ : Gal(L/K)) ^ (IsDiscreteValuationRing.tameRamificationIndex A F qF / n.1 *
+    have hker : (σ : Gal(L/K)) ^ (IsDiscreteValuationRing.tameRamificationIndex A F qF / n.val *
         p ^ c) ∈ (AlgEquiv.restrictNormalHom E : Gal(L/K) →* Gal(E/K)).ker := by
       rw [MonoidHom.mem_ker, map_pow]
       change (AlgEquiv.restrictNormal (σ : Gal(L/K)) (F : IntermediateField K L)) ^ _ = 1
@@ -332,7 +333,7 @@ public theorem exists_ladicTameCharacter
   have hu : ∀ σ k, u σ k ^ (ℓ ^ k) = 1 := fun σ k => horder σ (nk k)
   have huc : ∀ σ k, u σ (k + 1) ^ ℓ = u σ k := fun σ k => by
     have h := hcompat σ (nk k) (nk (k + 1)) (pow_dvd_pow ℓ k.le_succ)
-    rwa [show (nk (k + 1)).1 / (nk k).1 = ℓ by
+    rwa [show (nk (k + 1)).val / (nk k).val = ℓ by
       simp only [nk, pow_succ, Nat.mul_div_cancel_left _ (pow_pos (Fact.out : ℓ.Prime).pos k)]] at h
   let t : I →* Multiplicative ℤ_[ℓ] := ladicCharacter hζ hζc u hu huc
   have ht1 : ∀ σ : I, t σ = 1 ↔ ∀ k, θ σ (nk k) = 1 :=
@@ -354,7 +355,7 @@ public theorem exists_ladicTameCharacter
     obtain ⟨U, hF⟩ := hLC (nk k)
     refine Subgroup.isOpen_of_mem_nhds _ (g := 1) ?_
     have hopen : IsOpen ((↑) ⁻¹' (U : Set Gal(L/K)) : Set I) :=
-      U.isOpen.preimage continuous_subtype_val
+      U.isOpen.preimage continuous_subtypeVal
     filter_upwards [hopen.mem_nhds (by simp [one_mem])] with σ hσ
     exact hF σ hσ
   refine ⟨t, hcont, fun σ hσ U => ?_, fun Fr hFrD hFr σ => ?_, ?_⟩
@@ -383,7 +384,7 @@ public theorem exists_ladicTameCharacter
     refine ⟨τ, ?_, (ht1 τ).2 fun k => congrFun hθτ (nk k), fun U => ?_⟩
     · rw [hτ, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow, hρ]
     · obtain ⟨e, he0, hecop, hK⟩ := hKey τ U
-      obtain ⟨n₀, hn₀⟩ : ∃ n₀ : N, n₀.1 = e := ⟨⟨e, he0, Or.inr hecop⟩, rfl⟩
+      obtain ⟨n₀, hn₀⟩ : ∃ n₀ : N, n₀.val = e := ⟨⟨e, he0, Or.inr hecop⟩, rfl⟩
       obtain ⟨c, hc⟩ := hK n₀ (hn₀ ▸ dvd_refl _) (congrFun hθτ n₀)
       exact ⟨c, by rwa [hn₀, Nat.div_self he0, one_mul] at hc⟩
   · exact exists_mem_stabilizer_smul_sub_pow_mem A K L P

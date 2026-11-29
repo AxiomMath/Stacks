@@ -94,6 +94,7 @@ open Stacks.Perfect.CechDerivedSupport
 open Stacks.Perfect.ExtendedAlternatingCech
 open Stacks.Perfect.ExtendedAlternatingCech.Augmentation
 open scoped AlgebraicGeometry
+open ComplexShape (embeddingUpNat_f)
 
 universe u
 

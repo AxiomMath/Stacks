@@ -270,7 +270,7 @@ theorem exists_isPullback_quotientChart
   have hR := Stacks.Groupoids.contains_left_of_isEtaleEquivalenceRelation B S hS U j
   have hW : B.Contains (pullback j.target.left
       ((Over.post B.inclusion).map x).left) :=
-    Scheme.size_pullback_lt _ _ hR c.left.2
+    Scheme.size_pullback_lt _ _ hR c.left.property
   have hx : ((Over.post B.inclusion).map x).left ≫ ((Over.post B.inclusion).obj U).hom =
       ((Over.post B.inclusion).obj c).hom := Over.w ((Over.post B.inclusion).map x)
   have hjt : j.target.left ≫ ((Over.post B.inclusion).obj U).hom = R.hom := Over.w j.target
@@ -477,7 +477,7 @@ theorem exists_isPullback_diag_quotientSheaf
   have hxyt : xy.target = (Over.post B.inclusion).map x := prod.lift_fst _ _
   have hxys : xy.source = (Over.post B.inclusion).map y := prod.lift_snd _ _
   have hW : B.Contains (pullback j.left xy.left) :=
-    Scheme.size_pullback_lt _ _ hR a.left.2
+    Scheme.size_pullback_lt _ _ hR a.left.property
   set ch := quotientChart (BigFppfOver.topology B S hS) (Over.post B.inclusion) U j with hch
   set d : BigFppfOver B S hS := BigFppfOver.mk B S hS hW
     (pullback.snd j.left xy.left ≫ ((Over.post B.inclusion).obj a).hom) with hd

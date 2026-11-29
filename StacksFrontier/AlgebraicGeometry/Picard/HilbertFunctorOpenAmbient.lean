@@ -350,7 +350,7 @@ theorem isClosed_range_of_isFinite_comp_structureMorphism (X : Over S) (T : Over
     exact hfibU z hzq
   -- The locus in the base over which `Z` fails to land in `W` is closed and misses `p x`.
   have hCclosed : IsClosed (q '' ((g ⁻¹' (W : Set _))ᶜ)) :=
-    q.isClosedMap _ (isClosed_compl_iff.mpr (W.2.preimage g.continuous))
+    q.isClosedMap _ (isClosed_compl_iff.mpr (W.is_open'.preimage g.continuous))
   have hxC : p x ∉ q '' ((g ⁻¹' (W : Set _))ᶜ) := by
     rintro ⟨z, hz, hzx⟩
     exact hz (hfibW hzx)
@@ -367,7 +367,7 @@ theorem isClosed_range_of_isFinite_comp_structureMorphism (X : Over S) (T : Over
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     rw [Scheme.Hom.comp_apply]
-    exact hpreim.ge z.2
+    exact hpreim.ge z.property
   set gO := IsOpenImmersion.lift O.ι ((q ⁻¹ᵁ T').ι ≫ g) hrange with hgO
   have hgOfac : gO ≫ O.ι = (q ⁻¹ᵁ T').ι ≫ g := IsOpenImmersion.lift_fac _ _ hrange
   -- `O` is separated over `T'`: it sits inside `W`, which is `U ×_S T` with `U` affine.
@@ -375,7 +375,7 @@ theorem isClosed_range_of_isFinite_comp_structureMorphism (X : Over S) (T : Over
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     rw [Scheme.Hom.comp_apply]
-    exact z.2.2
+    exact z.property.2
   set rO := IsOpenImmersion.lift T'.ι (O.ι ≫ p) hrange' with hrO
   have hrOfac : rO ≫ T'.ι = O.ι ≫ p := IsOpenImmersion.lift_fac _ _ hrange'
   have hrangeW : Set.range O.ι ⊆ Set.range (openAmbientMap X U T) := by
@@ -407,7 +407,7 @@ theorem isClosed_range_of_isFinite_comp_structureMorphism (X : Over S) (T : Over
       have hzO : z ∈ (q ⁻¹ᵁ T' : Z.Opens) := by
         refine hpreim.le ?_
         rw [Set.mem_preimage, hz]
-        exact y.2
+        exact y.property
       refine ⟨⟨z, hzO⟩, O.ι.isOpenEmbedding.injective ?_⟩
       rw [hgOapply ⟨z, hzO⟩]
       exact hz
@@ -767,11 +767,11 @@ proof of Stacks Tag 0B9A; naturality in `T` is
 def supportedInEquivOpenAmbient (hX : FamiliesClosedInAmbient X)
     (U : X.left.Opens) (d : ℕ) (T : Over S) :
     {Z : HilbertFamily X T d // Z.SupportedIn U} ≃ HilbertFamily (openAmbient X U) T d where
-  toFun Z := Z.1.restrictToOpenAmbient Z.2
+  toFun Z := Z.val.restrictToOpenAmbient Z.property
   invFun W := ⟨HilbertFamily.extendToAmbient hX W,
     HilbertFamily.extendToAmbient_supportedIn hX W⟩
   left_inv Z := Subtype.ext
-    (HilbertFamily.extendToAmbient_restrictToOpenAmbient hX Z.1 Z.2)
+    (HilbertFamily.extendToAmbient_restrictToOpenAmbient hX Z.val Z.property)
   right_inv W := HilbertFamily.restrictToOpenAmbient_extendToAmbient hX W
 
 /-- The identification `F_U = Hilb^d_{U/S}` sends a family supported in `U` to its
@@ -780,7 +780,7 @@ restriction. -/
 theorem supportedInEquivOpenAmbient_apply (hX : FamiliesClosedInAmbient X)
     (U : X.left.Opens) (d : ℕ) (T : Over S)
     (Z : {Z : HilbertFamily X T d // Z.SupportedIn U}) :
-    supportedInEquivOpenAmbient hX U d T Z = Z.1.restrictToOpenAmbient Z.2 :=
+    supportedInEquivOpenAmbient hX U d T Z = Z.val.restrictToOpenAmbient Z.property :=
   rfl
 
 /-- **The identification `F_U = Hilb^d_{U/S}` is natural in the base.** Restricting to `U ×_S T`
@@ -788,7 +788,7 @@ commutes with base change of `T`. -/
 theorem supportedInEquivOpenAmbient_naturality (hX : FamiliesClosedInAmbient X)
     (U : X.left.Opens) (d : ℕ) {T' T : Over S} (g : T' ⟶ T)
     (Z : {Z : HilbertFamily X T d // Z.SupportedIn U}) :
-    supportedInEquivOpenAmbient hX U d T' ⟨baseChange X g Z.1, Z.2.baseChange g⟩ =
+    supportedInEquivOpenAmbient hX U d T' ⟨baseChange X g Z.val, Z.property.baseChange g⟩ =
       baseChange (openAmbient X U) g (supportedInEquivOpenAmbient hX U d T Z) := by
   refine HilbertFamily.ext ?_
   rw [supportedInEquivOpenAmbient_apply, supportedInEquivOpenAmbient_apply,

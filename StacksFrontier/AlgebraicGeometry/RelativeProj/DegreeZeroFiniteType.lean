@@ -161,7 +161,7 @@ theorem isDegreeZeroFiniteType_iff_isFiniteType :
   let F : s.base.Modules := s.algebra.piece 0
   let : F.IsQuasicoherent := s.isQuasicoherent 0
   exact Stacks.AlgebraicGeometry.FiniteTypeBridge.isFiniteType_of_finite_sections F
-    fun V => (finite_sectionRingZeroMap_iff V.1).mp (h V.1 V.2)
+    fun V => (finite_sectionRingZeroMap_iff V.val).mp (h V.val V.property)
 
 /-! ### Stacks 0800 -/
 

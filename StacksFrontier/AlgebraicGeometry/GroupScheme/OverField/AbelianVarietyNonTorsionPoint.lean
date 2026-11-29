@@ -63,7 +63,7 @@ theorem cardinalMk_le_points [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety
     (hA : 0 < topologicalKrullDim A.left) :
     Cardinal.mk k ≤ Cardinal.mk (𝟙_ (Over (Spec (.of k))) ⟶ A) := by
   refine (AlgebraicGeometry.cardinalMk_le_sections A.hom hA).trans
-    (Cardinal.mk_le_of_injective (f := fun s => Over.homMk s.1 (by simpa using s.2)) ?_)
+    (Cardinal.mk_le_of_injective (f := fun s => Over.homMk s.val (by simpa using s.property)) ?_)
   intro s t h
   exact Subtype.ext (congrArg CommaMorphism.left h)
 
@@ -83,19 +83,19 @@ theorem finite_torsionBy_of_ne_zero [IsAlgClosed k] [AlgebraicGeometry.IsAbelian
   change Finite (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (n : ℤ))
   rw [(torsionKernelEquiv k A n).finite_iff]
   refine Finite.of_injective (β := ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left ⁻¹' {e})
-    (fun p => ⟨(p.1.left : Spec (.of k) ⟶ A.left) pk, ?_⟩) ?_
+    (fun p => ⟨(p.val.left : Spec (.of k) ⟶ A.left) pk, ?_⟩) ?_
   · exact congrArg (fun f : 𝟙_ (Over (Spec (.of k))) ⟶ A => (f.left : Spec (.of k) ⟶ A.left) pk)
-      p.2
+      p.property
   · intro p q hpq
     apply Subtype.ext
-    have hci : IsClosedImmersion p.1.left :=
-      AlgebraicGeometry.isClosedImmersion_of_comp_eq_id A.hom p.1.left (by simp)
-    have hc : IsClosed {(p.1.left : Spec (.of k) ⟶ A.left) pk} := by
+    have hci : IsClosedImmersion p.val.left :=
+      AlgebraicGeometry.isClosedImmersion_of_comp_eq_id A.hom p.val.left (by simp)
+    have hc : IsClosed {(p.val.left : Spec (.of k) ⟶ A.left) pk} := by
       have hpk : IsClosed ({pk} : Set (Spec (.of k))) := isClosed_discrete _
-      have h := p.1.left.isClosedMap _ hpk
+      have h := p.val.left.isClosedMap _ hpk
       rwa [Set.image_singleton] at h
     exact Over.OverMorphism.ext (AlgebraicGeometry.ext_of_apply_closedPoint_eq_of_comp_eq A.hom hc
-      rfl (congrArg Subtype.val hpq).symm ((Over.w p.1).trans (Over.w q.1).symm))
+      rfl (congrArg Subtype.val hpq).symm ((Over.w p.val).trans (Over.w q.val).symm))
 
 /-- **The torsion points of `A(k)` form a countable set**, `k` algebraically closed: they are the
 union over `n ≥ 1` of the finite groups `A(k)[n]`. -/

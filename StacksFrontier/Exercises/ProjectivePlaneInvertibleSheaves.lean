@@ -48,8 +48,6 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace Stacks.ProjectiveSpace.Cohomology
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
@@ -71,7 +69,7 @@ theorem coe_chartElt_singleton_eq_zero_of_neg (hn : 0 < n) {d : ℤ} (hd : d < 0
   have hchart : ∀ j : Fin (n + 1),
       ((chartElt R n d Finset.univ huniv σ) : (Fin (n + 1) → ℤ) →₀ R)
         ∈ twistChart R n d (↑({j} : Finset (Fin (n + 1))) : Set (Fin (n + 1))) :=
-    fun j => (hcoe j).symm ▸ (chartElt R n d {j} (hsi j) σ).2
+    fun j => (hcoe j).symm ▸ (chartElt R n d {j} (hsi j) σ).property
   have hv0 : ((chartElt R n d Finset.univ huniv σ) : (Fin (n + 1) → ℤ) →₀ R)
       ∈ twistChart R n d (∅ : Set (Fin (n + 1))) := by
     rw [← twistChart_iInf_singleton n hn d]
@@ -99,8 +97,8 @@ def homogeneousAddEquivIntegerGrading (k : ℕ) :
   (show MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R k ≃+
       homogeneousSubmodule (S := MvPolynomial (Fin (n + 1)) R)
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) k from
-    { toFun := fun a => ⟨a.1, a.2⟩
-      invFun := fun a => ⟨a.1, a.2⟩
+    { toFun := fun a => ⟨a.val, a.property⟩
+      invFun := fun a => ⟨a.val, a.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl }).trans

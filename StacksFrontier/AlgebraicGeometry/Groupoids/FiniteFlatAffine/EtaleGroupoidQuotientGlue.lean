@@ -155,7 +155,7 @@ theorem overlap_self (i : I) : overlap G' Q hQ hQa i i = ⊤ := by
   refine top_le_iff.mp fun m _ => ?_
   obtain ⟨_, _, _, _⟩ := piece_instances G' Q hQ hQa i
   obtain ⟨x, rfl⟩ := surjective_objectsToInvariantSpectrum (piece G' Q hQ i) m
-  exact (mem_overlap_iff G' Q hQ hQa i i x).2 x.2
+  exact (mem_overlap_iff G' Q hQ hQa i i x).2 x.property
 
 /-- The points of `W` over an open `X ⊆ V_ij` of `N_i` lie in the `j`-th invariant open. -/
 private theorem range_preimage_subset_range_pieceIncl (hQa : ∀ i, IsAffineOpen (Q i)) (i j : I)
@@ -207,7 +207,7 @@ abbrev overlapArrowIncl (i j : I) :
     refine ⟨⟨_, ?_⟩, rfl⟩
     have hr : (piece G' Q hQ i).source.left
         ((quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).ι r) ∈
-          overlapPreimage G' Q hQ hQa i j := r.2
+          overlapPreimage G' Q hQ hQa i j := r.property
     have hr2 : (piece G' Q hQ i).source.left
         ((quotientPreimageArrows (piece G' Q hQ i) (overlap G' Q hQ hQa i j)).ι r) ∈
           interOpen G' Q hQ i j := (quotientPreimage_overlap G' Q hQ hQa i j) ▸ hr

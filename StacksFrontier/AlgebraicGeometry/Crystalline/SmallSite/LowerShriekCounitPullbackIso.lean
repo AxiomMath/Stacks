@@ -57,6 +57,16 @@ through a covering of every object of `Cris(X/S)`.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite
@@ -269,7 +279,7 @@ theorem range_restrictOpen_toBase_comp_subset {S' : GlobalCrystallineSituation.{
     {V : S'.S.scheme.Opens} (h : W ≤ (a.toBase ≫ g).hom ⁻¹ᵁ V) :
     Set.range ((a.restrictOpen W).toBase ≫ g).hom.base ⊆ V := by
   rintro _ ⟨z, rfl⟩
-  exact h z.2
+  exact h z.property
 
 /-- The image of the thickened scheme of a restriction `A|_W` in a scheme `X'` lies in an open
 `V` as soon as every point of the thickened scheme over `W` maps into `V`. -/
@@ -279,7 +289,7 @@ theorem range_restrictOpen_toX_comp_subset {S' : GlobalCrystallineSituation.{u}}
     (h : ∀ y, a.thickening.immersion.base y ∈ W → (a.toX ≫ g).base y ∈ V) :
     Set.range ((a.restrictOpen W).toX ≫ g).base ⊆ V := by
   rintro _ ⟨z, rfl⟩
-  exact h z.1 z.2
+  exact h z.val z.property
 
 variable {S' : GlobalCrystallineSituation.{u}} (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
   (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)

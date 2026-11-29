@@ -362,9 +362,8 @@ section General
 
 open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose _root_.AlgebraicGeometry.Proj
+attribute [local implicit_reducible] _root_.AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {A B : Type u} {σ τ : Type u}
   [CommRing A] [CommRing B] [SetLike σ A] [AddSubgroupClass σ A]
@@ -392,7 +391,7 @@ theorem not_isIso_twistMap_of_map_eq_zero
     refine (restrictTwistMap_degreeSection 𝒜 ℬ ψ hψ hdom k a ⊤).trans ?_
     apply Subtype.ext
     funext y
-    change (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.2⟩).1 ⟨y.1, trivial⟩ = 0
+    change (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩).val ⟨y.val, trivial⟩ = 0
     rw [Stacks.AlgebraicGeometry.ProjTwistSections.degreeSection_apply]
     simp only [ha]
     exact LocalizedModule.zero_mk _
@@ -409,8 +408,8 @@ theorem not_isIso_twistMap_of_map_eq_zero
       rw [IsIso.inv_hom_id]
       rfl
     exact h
-  have hval := congrArg (fun t => t.1 ⟨w, hw⟩) hs
-  change (degreeSection 𝒜 k a).1 ⟨w, trivial⟩ = 0 at hval
+  have hval := congrArg (fun t => t.val ⟨w, hw⟩) hs
+  change (degreeSection 𝒜 k a).val ⟨w, trivial⟩ = 0 at hval
   rw [Stacks.AlgebraicGeometry.ProjTwistSections.degreeSection_apply] at hval
   exact hz hval
 
@@ -427,7 +426,7 @@ theorem mk_ne_zero_of_mul_self_eq_zero (a : A) (h₂ : a * a = 0)
   have hua : (u : A) * a = 0 := hu
   have hx : a ∈ p.asHomogeneousIdeal.toIdeal :=
     p.isPrime.mem_of_pow_mem 2 (by rw [pow_two, h₂]; exact zero_mem _)
-  exact u.2 ((Ideal.span_singleton_le_iff_mem _).2 hx (hann _ hua))
+  exact u.property ((Ideal.span_singleton_le_iff_mem _).2 hx (hann _ hua))
 
 end General
 
@@ -494,7 +493,7 @@ theorem surjective_and_not_isIso_projMapData_twistMap :
       Function.Surjective (psi R) ∧
       ¬ IsIso ((projMapData (gradA R) (gradB R) (psi R)).twistMap ((1 : ℕ) : ℤ)) := by
   refine ⟨fun d b => ?_, surjective_psi R, ?_⟩
-  · obtain ⟨a, ha, hab⟩ := surjOn_psi R d b.2
+  · obtain ⟨a, ha, hab⟩ := surjOn_psi R d b.property
     exact ⟨⟨a, ha⟩, Subtype.ext (by rw [GradedRingHom.gradedAddHom_apply_coe]; exact hab)⟩
   · rw [projMapData_twistMap]
     exact not_isIso_twistMap R

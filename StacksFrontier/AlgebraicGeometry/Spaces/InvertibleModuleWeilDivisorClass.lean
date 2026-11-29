@@ -161,10 +161,10 @@ inside the domain of a representative, the coordinate of that representative the
 (`AlgebraicGeometry.Space.meromorphicOfPartial_val`), and a meromorphic function is determined
 by its value at a generic chart. -/
 theorem rationalToMeromorphic_eq_of_presentation {X : AlgebraicSpaces B S hS}
-    (P P' : CodimensionZeroPresentation B S hS X.1)
+    (P P' : CodimensionZeroPresentation B S hS X.obj)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
-    (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.1)
-    (x : rationalFunctions B S hS X.2) :
+    (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
+    (x : rationalFunctions B S hS X.property) :
     rationalToMeromorphic P hwa hfin x = rationalToMeromorphic P' hwa hfin x := by
   obtain ⟨f, rfl⟩ := Quotient.exists_rep x
   change meromorphicOfPartial P hwa hfin f = meromorphicOfPartial P' hwa hfin f

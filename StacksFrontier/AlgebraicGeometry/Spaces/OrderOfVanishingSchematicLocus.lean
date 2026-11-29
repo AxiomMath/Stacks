@@ -81,11 +81,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 the function field of an integral affine étale chart: a rational function is read in the total
 ring of fractions of the global sections of the chart, which maps to the function field of the
 chart. -/
-noncomputable def rationalFunctionsToFunctionField (W : BigFppfOver B S hS) [IsAffine W.left.1]
-    [AlgebraicGeometry.IsIntegral W.left.1] [IsLocallyNoetherian W.left.1] (w : W.left.1)
+noncomputable def rationalFunctionsToFunctionField (W : BigFppfOver B S hS) [IsAffine W.left.obj]
+    [AlgebraicGeometry.IsIntegral W.left.obj] [IsLocallyNoetherian W.left.obj] (w : W.left.obj)
     (c : yoneda.obj W ⟶ X) (hc : IsEtale B S hS c) :
-    rationalFunctions B S hS hX →+* ↥W.left.1.functionField :=
-  (W.left.1.totalFractionRingToFunctionField w).comp
+    rationalFunctions B S hS hX →+* ↥W.left.obj.functionField :=
+  (W.left.obj.totalFractionRingToFunctionField w).comp
     (rationalFunctionsToTotalFractionRing B S hS hX W c hc)
 
 /-! ### The affine shrinking of the schematic locus -/
@@ -109,17 +109,17 @@ theorem PrimeDivisor.exists_affine_schematic_neighborhood
     (hmeet : (Z.support B S hS X ∩
       subspacePointSet B S hS X (schematicLocus B S hS X)).Nonempty) :
     ∃ U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X),
-      IsAffine U.scheme.left.1 ∧
-      AlgebraicGeometry.IsIntegral U.scheme.left.1 ∧
-      IsLocallyNoetherian U.scheme.left.1 ∧
+      IsAffine U.scheme.left.obj ∧
+      AlgebraicGeometry.IsIntegral U.scheme.left.obj ∧
+      IsLocallyNoetherian U.scheme.left.obj ∧
       coheight U.point = 1 := by
   obtain ⟨V, -, hVint, hVN, hVcoh⟩ :=
     Z.exists_schematic_neighborhood B S hS hX hInt hN hmeet
-  obtain ⟨W, hW, hvW⟩ : ∃ W : V.scheme.left.1.Opens, IsAffineOpen W ∧ V.point ∈ W := by
+  obtain ⟨W, hW, hvW⟩ : ∃ W : V.scheme.left.obj.Opens, IsAffineOpen W ∧ V.point ∈ W := by
     obtain ⟨-, ⟨W, hW, rfl⟩, hvW, -⟩ :=
-      V.scheme.left.1.isBasis_affineOpens.exists_subset_of_mem_open
-        (show V.point ∈ (⊤ : V.scheme.left.1.Opens) from trivial)
-        (⊤ : V.scheme.left.1.Opens).2
+      V.scheme.left.obj.isBasis_affineOpens.exists_subset_of_mem_open
+        (show V.point ∈ (⊤ : V.scheme.left.obj.Opens) from trivial)
+        (⊤ : V.scheme.left.obj.Opens).is_open'
     exact ⟨W, hW, hvW⟩
   have := hVint
   have := hVN
@@ -146,26 +146,26 @@ define the embedding of Stacks 0ENK. -/
 theorem PrimeDivisor.functionFieldToTotalFractionRing_totalFractionRingToFunctionField
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.1] [AlgebraicGeometry.IsIntegral U.scheme.left.1]
-    (b : FractionRing Γ(U.scheme.left.1, ⊤)) :
+    [IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsIntegral U.scheme.left.obj]
+    (b : FractionRing Γ(U.scheme.left.obj, ⊤)) :
     Z.functionFieldToTotalFractionRing B S hS hX hdec U
-        (U.scheme.left.1.totalFractionRingToFunctionField U.point b) =
+        (U.scheme.left.obj.totalFractionRingToFunctionField U.point b) =
       Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U b := by
   have key : (Z.functionFieldToTotalFractionRing B S hS hX hdec U).comp
-      (U.scheme.left.1.totalFractionRingToFunctionField U.point) =
+      (U.scheme.left.obj.totalFractionRingToFunctionField U.point) =
       Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U := by
-    refine IsLocalization.ringHom_ext (Γ(U.scheme.left.1, ⊤))⁰ ?_
+    refine IsLocalization.ringHom_ext (Γ(U.scheme.left.obj, ⊤))⁰ ?_
     ext a
     have h1 : Z.functionFieldToTotalFractionRing B S hS hX hdec U
-        (algebraMap ↥(U.scheme.left.1.presheaf.stalk U.point) ↥U.scheme.left.1.functionField
-          ((U.scheme.left.1.presheaf.germ ⊤ U.point trivial) a)) =
+        (algebraMap ↥(U.scheme.left.obj.presheaf.stalk U.point) ↥U.scheme.left.obj.functionField
+          ((U.scheme.left.obj.presheaf.germ ⊤ U.point trivial) a)) =
         algebraMap ↥(Z.genericHenselianLocalRing B S hS hX hdec)
           (Z.genericTotalFractionRing B S hS hX hdec)
           (stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec U
-            ((U.scheme.left.1.presheaf.germ ⊤ U.point trivial) a)) :=
+            ((U.scheme.left.obj.presheaf.germ ⊤ U.point trivial) a)) :=
       IsLocalization.map_eq _ _
     have h2 : Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U
-        (algebraMap Γ(U.scheme.left.1, ⊤) (FractionRing Γ(U.scheme.left.1, ⊤)) a) =
+        (algebraMap Γ(U.scheme.left.obj, ⊤) (FractionRing Γ(U.scheme.left.obj, ⊤)) a) =
         algebraMap ↥(Z.genericHenselianLocalRing B S hS hX hdec)
           (Z.genericTotalFractionRing B S hS hX hdec)
           (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U a) :=
@@ -184,11 +184,11 @@ of `X` is the order of vanishing at `u` of the pullback of `f` to the function f
 sense of Divisors, Definition 02RJ. -/
 theorem PrimeDivisor.ord_eq_scheme_ord_of_chart
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.1] [AlgebraicGeometry.IsIntegral U.scheme.left.1]
-    [IsLocallyNoetherian U.scheme.left.1] (hcoh : coheight U.point = 1)
+    [IsAffine U.scheme.left.obj] [AlgebraicGeometry.IsIntegral U.scheme.left.obj]
+    [IsLocallyNoetherian U.scheme.left.obj] (hcoh : coheight U.point = 1)
     (f : (rationalFunctions B S hS hX)ˣ) :
     (genericFractionEmbedding B S hS hX hdec hInt hN).ord f Z =
-      U.scheme.left.1.ord
+      U.scheme.left.obj.ord
         (rationalFunctionsToFunctionField B S hS hX U.scheme U.point U.toSpace U.etale_toSpace
           (f : rationalFunctions B S hS hX)) U.point := by
   have : IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
@@ -218,7 +218,7 @@ theorem PrimeDivisor.ord_eq_scheme_ord_of_chart
           (f.isUnit.map ((genericFractionEmbedding B S hS hX hdec hInt hN).emb Z)) := rfl
     _ = Z.ord B S hS hX hdec (Z.functionFieldToTotalFractionRing B S hS hX hdec U g)
           ((isUnit_iff_ne_zero.mpr hg).map _) := Z.ord_congr B S hS hX hdec _ _ himage
-    _ = U.scheme.left.1.ord g U.point :=
+    _ = U.scheme.left.obj.ord g U.point :=
         Z.ord_functionFieldToTotalFractionRing B S hS hX hdec U hcoh g hg
 
 include hX hInt hN in
@@ -247,11 +247,11 @@ theorem PrimeDivisor.ord_eq_scheme_ord
       subspacePointSet B S hS X (schematicLocus B S hS X)).Nonempty)
     (f : (rationalFunctions B S hS hX)ˣ) :
     ∃ (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-      (_ : IsAffine U.scheme.left.1) (_ : AlgebraicGeometry.IsIntegral U.scheme.left.1)
-      (_ : IsLocallyNoetherian U.scheme.left.1),
+      (_ : IsAffine U.scheme.left.obj) (_ : AlgebraicGeometry.IsIntegral U.scheme.left.obj)
+      (_ : IsLocallyNoetherian U.scheme.left.obj),
       coheight U.point = 1 ∧
         (genericFractionEmbedding B S hS hX (hInt.isDecentSpace B S hS X) hInt hN).ord f Z =
-          U.scheme.left.1.ord
+          U.scheme.left.obj.ord
             (rationalFunctionsToFunctionField B S hS hX U.scheme U.point U.toSpace
               U.etale_toSpace (f : rationalFunctions B S hS hX)) U.point := by
   obtain ⟨U, hAff, hUint, hUN, hUcoh⟩ :=

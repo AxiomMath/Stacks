@@ -154,7 +154,7 @@ theorem primedFiber_preimage_subset_affine
   have hKU : Set.range fiberMap ⊆ (d.f ⁻¹ᵁ U : Set d.X') := by
     rintro x ⟨w, rfl⟩
     have hzj : d.j' (d.j'.fiberι y' w) = y' := by
-      simpa using (d.j'.fiberHomeo y' w).2
+      simpa using (d.j'.fiberHomeo y' w).property
     have hleft : d.f (d.i' (d.j'.fiberι y' w)) = s.i (d.h (d.j'.fiberι y' w)) := by
       simpa only [Scheme.Hom.comp_apply] using
         apply_eq_apply_of_eq d.left_isPullback.w (d.j'.fiberι y' w)
@@ -165,7 +165,7 @@ theorem primedFiber_preimage_subset_affine
     rw [hleft]
     exact hfiber (d.h (d.j'.fiberι y' w)) (hright.trans (congrArg d.g hzj))
   obtain ⟨W, hWc, hWo, hKW, hWU⟩ :=
-    PrespectralSpace.exists_isCompact_and_isOpen_between hK (d.f ⁻¹ᵁ U).2 hKU
+    PrespectralSpace.exists_isCompact_and_isOpen_between hK (d.f ⁻¹ᵁ U).is_open' hKU
   set U' : d.X'.Opens := ⟨W, hWo⟩ with hU'
   have hU'le : U' ≤ d.f ⁻¹ᵁ U := hWU
   have : CompactSpace U'.toScheme := isCompact_iff_compactSpace.mp hWc

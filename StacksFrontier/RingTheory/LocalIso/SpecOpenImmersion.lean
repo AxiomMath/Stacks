@@ -11,20 +11,16 @@ import StacksCore.Tactic.StacksAttribute
 
 A ring map `A → B` is a *local isomorphism* in the sense of Stacks if for every prime `𝔮` of `B`
 there is `g ∈ B`, `g ∉ 𝔮`, such that `Spec(B_g) → Spec(A)` is an open immersion. This file
-states that definition and identifies it with Mathlib's `Algebra.IsLocalIso`, which asks instead
-that each such `B_g` be a *standard* open immersion over `A`, i.e. a localization `A_f`.
-
-## Main definitions
-
-* `Algebra.IsLocalIsomorphism`: part (1) of Stacks 096E, as stated in the source.
+identifies that definition with Mathlib's `Algebra.IsLocalIso`, which asks instead that each such
+`B_g` be a *standard* open immersion over `A`, i.e. a localization `A_f`.
 
 ## Main results
 
 * `Algebra.isStandardOpenImmersion_of_isOpenImmersion`: if `Spec(C) → Spec(A)` is an open
   immersion whose image contains the basic open `D(a)`, then `C_a` is a standard open immersion
   over `A`; it is isomorphic to `A_a`.
-* `Algebra.isLocalIsomorphism_iff_isLocalIso`: the Stacks definition agrees with
-  `Algebra.IsLocalIso`.
+* `Algebra.IsLocalIso.iff_exists_notMem_isOpenImmersion`: part (1) of Stacks 096E, the source's
+  definition of a local isomorphism, as a characterisation of `Algebra.IsLocalIso`.
 
 ## Implementation notes
 
@@ -47,15 +43,6 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 namespace Algebra
-
-/-- A ring map `A → B` is a *local isomorphism* if for every prime `q` of `B` there is `g ∉ q`
-such that `Spec(B_g) → Spec(A)` is an open immersion. This is the definition as stated in the
-source; `Algebra.isLocalIsomorphism_iff_isLocalIso` identifies it with `Algebra.IsLocalIso`. -/
-@[stacks 096E "part (1): local isomorphism, as stated in the source; equivalent to
-`Algebra.IsLocalIso` by `Algebra.isLocalIsomorphism_iff_isLocalIso`"]
-def IsLocalIsomorphism (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] : Prop :=
-  ∀ (q : Ideal B) [q.IsPrime], ∃ g ∉ q,
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))))
 
 /-- If `Spec(C) → Spec(A)` is an open immersion whose image contains the basic open `D(a)`,
 then the localization of `C` at the image of `a` is a standard open immersion over `A`. -/
@@ -92,16 +79,20 @@ theorem isStandardOpenImmersion_of_isOpenImmersion {A C D : Type u} [CommRing A]
   change φ.hom (algebraMap A (Localization.Away a) x) = algebraMap A D x
   exact congrArg (fun h ↦ h.hom x) hc
 
-/-- **Stacks 096E, part (1).** The source's definition of a local isomorphism, asking that each
-`Spec(B_g) → Spec(A)` be an open immersion, agrees with Mathlib's `Algebra.IsLocalIso`, asking
-that each `B_g` be a standard open immersion over `A`. -/
-@[stacks 096E "part (1): the source's local isomorphism is `Algebra.IsLocalIso`"]
-theorem isLocalIsomorphism_iff_isLocalIso {A B : Type u} [CommRing A] [CommRing B]
-    [Algebra A B] : IsLocalIsomorphism A B ↔ IsLocalIso A B := by
-  constructor
-  · intro h
-    refine ⟨fun q hqp ↦ ?_⟩
-    obtain ⟨g, hg, _⟩ := h q
+/-- **Stacks 096E, part (1)**, as stated in the source: a ring map `A → B` is a *local
+isomorphism* if for every prime `q` of `B` there is `g ∉ q` such that `Spec(B_g) → Spec(A)` is
+an open immersion. This agrees with Mathlib's `Algebra.IsLocalIso`, which asks that each `B_g` be
+a standard open immersion over `A`. -/
+@[stacks 096E "part (1): the source's local isomorphism, as an iff for `Algebra.IsLocalIso`"]
+theorem IsLocalIso.iff_exists_notMem_isOpenImmersion {A B : Type u} [CommRing A] [CommRing B]
+    [Algebra A B] :
+    IsLocalIso A B ↔ ∀ (q : Ideal B) [q.IsPrime], ∃ g ∉ q,
+      IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))) := by
+  refine ⟨fun h q _ ↦ ?_, fun h ↦ ⟨fun q hqp ↦ ?_⟩⟩
+  · obtain ⟨g, hg, hstd⟩ := h.exists_notMem_isStandardOpenImmersion q
+    obtain ⟨r, _⟩ := IsStandardOpenImmersion.exists_away A (Localization.Away g)
+    exact ⟨g, hg, IsOpenImmersion.of_isLocalization r⟩
+  · obtain ⟨g, hg, _⟩ := h q
     have hq : (⟨q, hqp⟩ : PrimeSpectrum B) ∈
         Set.range (PrimeSpectrum.comap (algebraMap B (Localization.Away g))) := by
       rw [PrimeSpectrum.localization_away_comap_range (Localization.Away g) g]
@@ -130,10 +121,6 @@ theorem isLocalIsomorphism_iff_isLocalIso {A B : Type u} [CommRing A] [CommRing 
       isStandardOpenImmersion_of_isOpenImmersion (C := Localization.Away g) a hsub
     exact .of_algEquiv ((IsLocalization.algEquiv (.powers (g * algebraMap A B a)) D
       (Localization.Away (g * algebraMap A B a))).restrictScalars A)
-  · intro h q _
-    obtain ⟨g, hg, hstd⟩ := h.exists_notMem_isStandardOpenImmersion q
-    obtain ⟨r, _⟩ := IsStandardOpenImmersion.exists_away A (Localization.Away g)
-    exact ⟨g, hg, IsOpenImmersion.of_isLocalization r⟩
 
 end Algebra
 

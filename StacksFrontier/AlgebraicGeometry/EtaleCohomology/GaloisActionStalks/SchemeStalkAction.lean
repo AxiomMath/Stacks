@@ -273,27 +273,29 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (sbar : Geo
 `σ` of `κ(s̄)` over `κ(s)`. -/
 def autNeighborhood (σ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
     (U : (geometricPointFiber B S hS sbar).Elements) : (geometricPointFiber B S hS sbar).Elements :=
-  Functor.elementsMk _ U.1 ⟨Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ U.2.1, by
-    rw [Category.assoc, U.2.2]
+  Functor.elementsMk _ U.obj ⟨Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ U.val.val, by
+    rw [Category.assoc, U.val.property]
     exact sbar.specMap_algEquiv_comp_hom σ⟩
 
 /-- The neighbourhood `(U, ū ∘ Spec σ)` lies over the same étale scheme as `(U, ū)`. -/
 @[simp]
 theorem autNeighborhood_fst (σ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
-    (U : (geometricPointFiber B S hS sbar).Elements) : (autNeighborhood B S hS sbar σ U).1 = U.1 :=
+    (U : (geometricPointFiber B S hS sbar).Elements) : (autNeighborhood B S hS sbar σ
+        U).obj = U.obj :=
   rfl
 
 /-- The lift of `(U, ū ∘ Spec σ)` is `ū ∘ Spec σ`. -/
 theorem autNeighborhood_snd_coe (σ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
     (U : (geometricPointFiber B S hS sbar).Elements) :
-    (autNeighborhood B S hS sbar σ U).2.1 = Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ U.2.1 :=
+    (autNeighborhood B S hS sbar σ U).val.val = Spec.map (CommRingCat.ofHom
+        σ.toRingHom) ≫ U.val.val :=
   rfl
 
 /-- Two maps out of an étale stalk agree if they agree on germs. -/
 theorem etaleStalk_hom_ext {F : smallEtaleTopos.{u, max u v} B S hS} {Y : Type (max u v)}
     {f g : (etaleStalkFunctor.{u, v} B S hS sbar).obj F ⟶ Y}
     (h : ∀ (U : (geometricPointFiber B S hS sbar).Elements)
-      (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)),
+      (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)),
       ConcreteCategory.hom f (etaleStalkGerm.{u, v} B S hS sbar F U t) =
         ConcreteCategory.hom g (etaleStalkGerm.{u, v} B S hS sbar F U t)) : f = g := by
   ext x
@@ -306,7 +308,7 @@ variable (F : smallEtaleTopos.{u, max u v} B S hS)
 
 /-- Germs over the same étale scheme at equal lifts agree. -/
 theorem etaleStalkGerm_congr (U : SmallEtale B S hS)
-    (p p' : (geometricPointFiber B S hS sbar).obj U) (h : p.1 = p'.1)
+    (p p' : (geometricPointFiber B S hS sbar).obj U) (h : p.val = p'.val)
     (t : ((sheafToPresheaf _ _).obj F).obj (op U)) :
     etaleStalkGerm.{u, v} B S hS sbar F (Functor.elementsMk _ U p) t =
       etaleStalkGerm.{u, v} B S hS sbar F (Functor.elementsMk _ U p') t := by
@@ -322,7 +324,7 @@ def etaleStalkAut (σ : Gal(sbar.residueField/S.residueField (sbar.hom default))
 /-- **The rule 59.56.0.1.** The germ of `(U, ū, t)` goes to the germ of `(U, ū ∘ Spec σ, t)`. -/
 theorem etaleStalkAut_germ (σ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
     (U : (geometricPointFiber B S hS sbar).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)) :
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)) :
     ConcreteCategory.hom (etaleStalkAut.{u, v} B S hS sbar F σ)
         (etaleStalkGerm.{u, v} B S hS sbar F U t) =
       etaleStalkGerm.{u, v} B S hS sbar F (autNeighborhood B S hS sbar σ U) t :=
@@ -334,9 +336,9 @@ theorem etaleStalkAut_germ (σ : Gal(sbar.residueField/S.residueField (sbar.hom 
 theorem etaleStalkAut_one : etaleStalkAut.{u, v} B S hS sbar F 1 = 𝟙 _ := by
   refine etaleStalk_hom_ext B S hS sbar (fun U t => ?_)
   rw [etaleStalkAut_germ]
-  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.1 (autNeighborhood B S hS sbar 1 U).2 U.2
+  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.obj (autNeighborhood B S hS sbar 1 U).val U.val
     ?_ t
-  change Spec.map (CommRingCat.ofHom (RingHom.id sbar.residueField)) ≫ U.2.1 = U.2.1
+  change Spec.map (CommRingCat.ofHom (RingHom.id sbar.residueField)) ≫ U.val.val = U.val.val
   rw [show CommRingCat.ofHom (RingHom.id sbar.residueField) = 𝟙 (CommRingCat.of _) from rfl,
     Spec.map_id, Category.id_comp]
 
@@ -349,10 +351,10 @@ theorem etaleStalkAut_mul (σ τ : Gal(sbar.residueField/S.residueField (sbar.ho
   rw [ConcreteCategory.comp_apply, etaleStalkAut_germ, etaleStalkAut_germ]
   refine Eq.trans ?_
     (etaleStalkAut_germ.{u, v} B S hS sbar F σ (autNeighborhood B S hS sbar τ U) t).symm
-  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.1 (autNeighborhood B S hS sbar (σ * τ) U).2
-    (autNeighborhood B S hS sbar σ (autNeighborhood B S hS sbar τ U)).2 ?_ t
-  change Spec.map (CommRingCat.ofHom (σ.toRingHom.comp τ.toRingHom)) ≫ U.2.1 =
-    Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.2.1
+  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.obj (autNeighborhood B S hS sbar (σ * τ) U).val
+    (autNeighborhood B S hS sbar σ (autNeighborhood B S hS sbar τ U)).val ?_ t
+  change Spec.map (CommRingCat.ofHom (σ.toRingHom.comp τ.toRingHom)) ≫ U.val.val =
+    Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.val.val
   rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
 
 /-- **The action of `Aut(κ(s̄)/κ(s))` on the stalk is functorial in the sheaf.** -/
@@ -380,9 +382,10 @@ theorem etaleStalkAut_eq_of_forall_eq
     etaleStalkAut.{u, v} B S hS sbar F σ = etaleStalkAut.{u, v} B S hS sbar F τ := by
   refine etaleStalk_hom_ext B S hS sbar (fun U t => ?_)
   rw [etaleStalkAut_germ, etaleStalkAut_germ]
-  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.1 (autNeighborhood B S hS sbar σ U).2
-    (autNeighborhood B S hS sbar τ U).2 ?_ t
-  exact sbar.specMap_comp_eq_of_forall_eq (B.inclusion.map U.1.obj.hom) U.2.1 U.2.2 _ _ h
+  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.obj (autNeighborhood B S hS sbar σ U).val
+    (autNeighborhood B S hS sbar τ U).val ?_ t
+  exact sbar.specMap_comp_eq_of_forall_eq (B.inclusion.map
+      U.obj.obj.hom) U.val.val U.val.property _ _ h
 
 /-- **Statement (1) of Section 03QW.** An automorphism of `κ(s̄)` over the separable closure
 `κ(s)^sep` acts trivially on the stalk. -/
@@ -417,7 +420,7 @@ theorem etaleStalkGalSmul_germ (σ : GeometricPoint.absoluteGaloisGroup sbar)
     (τ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
     (h : ∀ a : GeometricPoint.separableClosure sbar, τ (a : sbar.residueField) = (σ a : _))
     (U : (geometricPointFiber B S hS sbar).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)) :
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)) :
     ConcreteCategory.hom (etaleStalkGalSmul.{u, v} B S hS sbar F σ)
         (etaleStalkGerm.{u, v} B S hS sbar F U t) =
       etaleStalkGerm.{u, v} B S hS sbar F (autNeighborhood B S hS sbar τ U) t := by
@@ -450,29 +453,30 @@ image of `ū^♯ : κ(u) → κ(s̄)`. Every element of `Gal(κ(s)^sep/K)`, that
 `Gal_{κ(s)}` fixing `K` pointwise, fixes `ξ`. -/
 theorem etaleStalkGalSmul_germ_eq_of_forall (σ : GeometricPoint.absoluteGaloisGroup sbar)
     (U : (geometricPointFiber B S hS sbar).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1))
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj))
     (h : ∀ a : GeometricPoint.separableClosure sbar,
-      (a : sbar.residueField) ∈ Set.range (GeometricPoint.residueFieldHom (sbar.ofLift U.2.1)) →
+      (a : sbar.residueField) ∈ Set.range (GeometricPoint.residueFieldHom (sbar.ofLift U.val.val)) →
         σ a = a) :
     ConcreteCategory.hom (etaleStalkGalSmul.{u, v} B S hS sbar F σ)
         (etaleStalkGerm.{u, v} B S hS sbar F U t) =
       etaleStalkGerm.{u, v} B S hS sbar F U t := by
   rw [etaleStalkGalSmul_germ.{u, v} B S hS sbar F σ (sbar.galLift σ)
     (sbar.galLift_apply σ) U t]
-  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.1
-    (autNeighborhood B S hS sbar (sbar.galLift σ) U).2 U.2 ?_ t
-  have hι : (sbar.galLift σ).toRingHom.comp (GeometricPoint.residueFieldHom (sbar.ofLift U.2.1)) =
-      GeometricPoint.residueFieldHom (sbar.ofLift U.2.1) := by
+  refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.obj
+    (autNeighborhood B S hS sbar (sbar.galLift σ) U).val U.val ?_ t
+  have hι : (sbar.galLift σ).toRingHom.comp (GeometricPoint.residueFieldHom
+      (sbar.ofLift U.val.val)) =
+      GeometricPoint.residueFieldHom (sbar.ofLift U.val.val) := by
     refine RingHom.ext fun x => ?_
     have hx := GeometricPoint.residueFieldHom_mem_separableClosure sbar
-      (B.inclusion.map U.1.obj.hom) U.2.1 U.2.2 x
+      (B.inclusion.map U.obj.obj.hom) U.val.val U.val.property x
     have := sbar.galLift_apply σ ⟨_, hx⟩
     rw [h ⟨_, hx⟩ ⟨x, rfl⟩] at this
     exact this
-  change Spec.map (CommRingCat.ofHom (sbar.galLift σ).toRingHom) ≫ U.2.1 = U.2.1
-  refine ((sbar.ofLift U.2.1).specMap_comp_hom_eq _).trans ?_
+  change Spec.map (CommRingCat.ofHom (sbar.galLift σ).toRingHom) ≫ U.val.val = U.val.val
+  refine ((sbar.ofLift U.val.val).specMap_comp_hom_eq _).trans ?_
   rw [hι]
-  exact (sbar.ofLift U.2.1).specMap_residueFieldHom_comp_fromSpecResidueField
+  exact (sbar.ofLift U.val.val).specMap_residueFieldHom_comp_fromSpecResidueField
 
 /-- The absolute Galois group `Gal_{κ(s)}` acts on the étale stalk at `s̄`. -/
 @[instance_reducible]
@@ -500,7 +504,7 @@ theorem continuousSMul_etaleStalkGal :
     (F := (Functor.Elements.π (geometricPointFiber B S hS sbar)).op ⋙
       (sheafToPresheaf _ _).obj F) x
   obtain ⟨E, hE, hsub⟩ := GeometricPoint.exists_finiteDimensional_residueFieldHom sbar
-    (B.inclusion.map V.unop.1.obj.hom) V.unop.2.1 V.unop.2.2
+    (B.inclusion.map V.unop.obj.obj.hom) V.unop.val.val V.unop.val.property
   have hle : E.fixingSubgroup ≤ MulAction.stabilizer (GeometricPoint.absoluteGaloisGroup sbar)
       (etaleStalkGerm.{u, v} B S hS sbar F V.unop t) := by
     intro σ hσ

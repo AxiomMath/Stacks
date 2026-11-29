@@ -206,7 +206,7 @@ followed by the inclusion of the factor indexed by `S`. This is the companion of
 `CategoryTheory.AlternatingCech.mapX_comp_pi`, which reads the same map in the projection
 basis. -/
 theorem termι_comp_mapX (α : F ⟶ G) {p : ℤ} (S : Idx r p) :
-    termι F S ≫ mapX α p = α.app S.1 ≫ termι G S := by
+    termι F S ≫ mapX α p = α.app S.val ≫ termι G S := by
   refine Pi.hom_ext _ _ fun T ↦ ?_
   rw [Category.assoc, mapX_comp_pi, Category.assoc, ← Category.assoc (termι F S)]
   by_cases h : S = T
@@ -246,13 +246,6 @@ theorem koszulTwist_mul_self (S : Finset (Fin r)) : koszulTwist S * koszulTwist 
 /-- `(-1)^{|m|}` is `Int.negOnePow m`: `Int.natAbs` preserves parity. -/
 theorem coe_negOnePow_natAbs (m : ℤ) : ((m.negOnePow : ℤ)) = (-1 : ℤ) ^ m.natAbs := by
   rw [← Int.coe_negOnePow_natCast, Int.natCast_natAbs, Int.negOnePow_abs]
-
-/-- `(-1)^{|m|}` in a ring is the image of `Int.negOnePow m`. -/
-theorem cast_negOnePow_natAbs (R : Type*) [Ring R] (m : ℤ) :
-    (((m.negOnePow : ℤ) : R)) = (-1 : R) ^ m.natAbs := by
-  rw [coe_negOnePow_natAbs]
-  push_cast
-  rfl
 
 /-- **The sign identity behind the twist.** Mathlib's `δ` carries the sign `(-1)^{t+1}` out of
 degree `t`, while `KoszulCoefficientTower.coefficientKoszulDifferential` carries
@@ -348,7 +341,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] in
 by a subset `S` sits in degree `#S`, and the Čech differential presents it in degree `#S' + 1`
 for `S = S' ∪ \{i\}`; the two spellings of the degree are equal but not identical. -/
 theorem koszulFactorι_congr {p p' : ℤ} (T : AlternatingCech.Idx r p)
-    (T' : AlternatingCech.Idx r p') (hp : p = p') (hT : (T.1 : Finset (Fin r)) = T'.1) :
+    (T' : AlternatingCech.Idx r p') (hp : p = p') (hT : (T.val : Finset (Fin r)) = T'.val) :
     koszulFactorι X A ρ a n T ≫
         eqToHom (congrArg
           (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).X hp) =
@@ -365,15 +358,15 @@ indexed by `T ∪ \{i\}`. This is `CategoryTheory.AlternatingCech.termι_comp_d`
 theorem koszulFactorι_comp_d {p : ℤ} (T : AlternatingCech.Idx r p) :
     koszulFactorι X A ρ a n T ≫
         (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n).d p (p + 1) =
-      ∑ i : {i : Fin r // i ∉ T.1}, Cech.cechSign T.1 i.1 •
+      ∑ i : {i : Fin r // i ∉ T.val}, Cech.cechSign T.val i.val •
         (koszulScalar X (fun j ↦ globalSectionOfSections (ρ (a j)))
-            (koszulExp n T.1 (insert i.1 T.1)) ≫
+            (koszulExp n T.val (insert i.val T.val)) ≫
           koszulFactorι X A ρ a n (AlternatingCech.insertIdx T i)) := by
   refine Eq.trans (congrArg (fun φ ↦ koszulFactorι X A ρ a n T ≫ φ)
     (AlternatingCech.complex_d
       (koszulPowerFunctor X (fun i ↦ globalSectionOfSections (ρ (a i))) n) p)) ?_
   refine Eq.trans (AlternatingCech.termι_comp_d T) (Finset.sum_congr rfl fun i _ ↦ ?_)
-  rw [show Cech.cechSign (AlternatingCech.insertIdx T i).1 i.1 = Cech.cechSign T.1 i.1 from
+  rw [show Cech.cechSign (AlternatingCech.insertIdx T i).val i.val = Cech.cechSign T.val i.val from
     Cech.cechSign_insert _ _]
   rfl
 
@@ -426,8 +419,8 @@ def koszulHomOfComponents (t : ℤ)
     (g : ∀ S : Finset (Fin r),
       SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ J.X (t + (S.card : ℤ))) :
     Cochain (koszulPowerComplex X (fun i ↦ globalSectionOfSections (ρ (a i))) n) J t :=
-  Cochain.mk fun p q h ↦ koszulFactorDesc X A ρ a n (p := p) fun T ↦ koszulTwist T.1 •
-    (g T.1 ≫ eqToHom (congrArg J.X (show t + (T.1.card : ℤ) = q by have := T.2; omega)))
+  Cochain.mk fun p q h ↦ koszulFactorDesc X A ρ a n (p := p) fun T ↦ koszulTwist T.val •
+    (g T.val ≫ eqToHom (congrArg J.X (show t + (T.val.card : ℤ) = q by have := T.property; omega)))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The component of `koszulHomOfComponents` from degree `p` to degree `q` is assembled from
@@ -437,9 +430,9 @@ theorem koszulHomOfComponents_v (t : ℤ)
       SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶ J.X (t + (S.card : ℤ)))
     (p q : ℤ) (h : p + t = q) :
     (koszulHomOfComponents X A ρ a J n t g).v p q h =
-      koszulFactorDesc X A ρ a n (p := p) (fun T ↦ koszulTwist T.1 •
-        (g T.1 ≫ eqToHom (congrArg J.X (show t + (T.1.card : ℤ) = q by
-          have := T.2; omega)))) :=
+      koszulFactorDesc X A ρ a n (p := p) (fun T ↦ koszulTwist T.val •
+        (g T.val ≫ eqToHom (congrArg J.X (show t + (T.val.card : ℤ) = q by
+          have := T.property; omega)))) :=
   rfl
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -543,29 +536,29 @@ theorem koszulFactorι_insertIdx_comp_v (t : ℤ)
     koszulFactorι X A ρ a n
         (AlternatingCech.insertIdx (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)) i) ≫
           z.v ((S.card : ℤ) + 1) (t + 1 + (S.card : ℤ)) (by ring) =
-      koszulTwist (insert i.1 S) • (koszulHomComponent X A ρ a J n t z (insert i.1 S) ≫
-        eqToHom (congrArg J.X (koszulInsertDegree t S i.2))) := by
+      koszulTwist (insert i.val S) • (koszulHomComponent X A ρ a J n t z (insert i.val S) ≫
+        eqToHom (congrArg J.X (koszulInsertDegree t S i.property))) := by
   rw [← koszulFactorι_congr X A ρ a n
-      (⟨insert i.1 S, rfl⟩ : AlternatingCech.Idx r ((insert i.1 S).card : ℤ))
+      (⟨insert i.val S, rfl⟩ : AlternatingCech.Idx r ((insert i.val S).card : ℤ))
       (AlternatingCech.insertIdx (⟨S, rfl⟩ : AlternatingCech.Idx r (S.card : ℤ)) i)
-      (by rw [Finset.card_insert_of_notMem i.2]; push_cast; ring) rfl,
+      (by rw [Finset.card_insert_of_notMem i.property]; push_cast; ring) rfl,
     Category.assoc,
-    Cochain.eqToHom_comp_v z ((insert i.1 S).card : ℤ) ((S.card : ℤ) + 1)
+    Cochain.eqToHom_comp_v z ((insert i.val S).card : ℤ) ((S.card : ℤ) + 1)
       (t + 1 + (S.card : ℤ)) (by ring)
-      (by rw [Finset.card_insert_of_notMem i.2]; push_cast; ring) _,
+      (by rw [Finset.card_insert_of_notMem i.property]; push_cast; ring) _,
     koszulHomComponent_def, Preadditive.zsmul_comp, smul_smul, koszulTwist_mul_self, one_smul,
     Category.assoc,
-    Cochain.v_comp_eqToHom z ((insert i.1 S).card : ℤ) (t + ((insert i.1 S).card : ℤ))
-      (t + 1 + (S.card : ℤ)) (add_comm _ _) (koszulInsertDegree t S i.2) _]
+    Cochain.v_comp_eqToHom z ((insert i.val S).card : ℤ) (t + ((insert i.val S).card : ℤ))
+      (t + 1 + (S.card : ℤ)) (add_comm _ _) (koszulInsertDegree t S i.property) _]
 
 /-- The combined sign of the contraction term. -/
 theorem koszulTwist_cechSign (t : ℤ) (S : Finset (Fin r)) (i : {i : Fin r // i ∉ S}) :
-    koszulTwist S * ((t + 1).negOnePow : ℤ) * Cech.cechSign S i.1 *
-        koszulTwist (insert i.1 S) =
+    koszulTwist S * ((t + 1).negOnePow : ℤ) * Cech.cechSign S i.val *
+        koszulTwist (insert i.val S) =
       (-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs *
-        (-1 : ℤ) ^ (S.filter (· < i.1)).card := by
-  rw [show Cech.cechSign S i.1 = (-1 : ℤ) ^ (S.filter (· < i.1)).card from rfl,
-    ← koszulTwist_mul_negOnePow S i.1 i.2 t]
+        (-1 : ℤ) ^ (S.filter (· < i.val)).card := by
+  rw [show Cech.cechSign S i.val = (-1 : ℤ) ^ (S.filter (· < i.val)).card from rfl,
+    ← koszulTwist_mul_negOnePow S i.val i.property t]
   ring
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -587,11 +580,11 @@ theorem koszulHomComponent_delta (t : ℤ)
       koszulHomComponent X A ρ a J n t z S ≫ J.d (t + (S.card : ℤ)) (t + 1 + (S.card : ℤ)) +
         ∑ i : {i : Fin r // i ∉ S},
           ((-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs *
-            (-1 : ℤ) ^ (S.filter (· < i.1)).card) •
+            (-1 : ℤ) ^ (S.filter (· < i.val)).card) •
             (koszulScalar X (fun j ↦ globalSectionOfSections (ρ (a j)))
-                (koszulExp n S (insert i.1 S)) ≫
-              koszulHomComponent X A ρ a J n t z (insert i.1 S) ≫
-                eqToHom (congrArg J.X (koszulInsertDegree t S i.2))) := by
+                (koszulExp n S (insert i.val S)) ≫
+              koszulHomComponent X A ρ a J n t z (insert i.val S) ≫
+                eqToHom (congrArg J.X (koszulInsertDegree t S i.property))) := by
   rw [koszulHomComponent_def,
     δ_v t (t + 1) rfl z (S.card : ℤ) (t + 1 + (S.card : ℤ)) (add_comm _ _)
       (t + (S.card : ℤ)) ((S.card : ℤ) + 1) (by ring) rfl,
@@ -675,32 +668,33 @@ theorem koszulHomComponent_coefficientKoszulDifferential (t : ℤ)
     LinearMap.coe_mk, AddHom.coe_mk]
   refine congrArg (fun w ↦ _ + w) (Finset.sum_congr rfl fun i _ ↦ ?_)
   rw [show ((-1 : A) ^ (t + (S.card : ℤ) + 1).natAbs *
-        (-1 : A) ^ (S.filter (· < i.1)).card * a i.1 ^ (n + 1)) =
+        (-1 : A) ^ (S.filter (· < i.val)).card * a i.val ^ (n + 1)) =
       ((((-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs *
-          (-1 : ℤ) ^ (S.filter (· < i.1)).card : ℤ) : A) *
-        moduleKoszulValue a (koszulExp n S (insert i.1 S))) from by
-      rw [moduleKoszulValue_koszulExp_insert A a n i.2]; push_cast; ring,
+          (-1 : ℤ) ^ (S.filter (· < i.val)).card : ℤ) : A) *
+        moduleKoszulValue a (koszulExp n S (insert i.val S))) from by
+      rw [moduleKoszulValue_koszulExp_insert A a n i.property]; push_cast; ring,
     mul_smul ((((-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs *
-        (-1 : ℤ) ^ (S.filter (· < i.1)).card : ℤ) : A))
-      (moduleKoszulValue a (koszulExp n S (insert i.1 S))),
-    smul_eq_koszulScalar_comp X A ρ a (koszulExp n S (insert i.1 S))
+        (-1 : ℤ) ^ (S.filter (· < i.val)).card : ℤ) : A))
+      (moduleKoszulValue a (koszulExp n S (insert i.val S))),
+    smul_eq_koszulScalar_comp X A ρ a (koszulExp n S (insert i.val S))
       (J.X (t + 1 + (S.card : ℤ)))]
   have hdeg : (((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj J).X (t + ((insert i.1 S).card : ℤ)) =
+        (ComplexShape.up ℤ)).obj J).X (t + ((insert i.val S).card : ℤ)) =
       (((moduleGlobalSectionsOver X A ρ).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj J).X (t + 1 + (S.card : ℤ)) :=
-    congrArg _ (koszulInsertDegree t S i.2)
+    congrArg _ (koszulInsertDegree t S i.property)
   exact Eq.trans
     (congrArg (fun u : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
           J.X (t + 1 + (S.card : ℤ)) ↦
         (((-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs *
-            (-1 : ℤ) ^ (S.filter (· < i.1)).card) •
+            (-1 : ℤ) ^ (S.filter (· < i.val)).card) •
           (koszulScalar X (fun j ↦ globalSectionOfSections (ρ (a j)))
-            (koszulExp n S (insert i.1 S)) ≫ u)))
-      (moduleGlobalSectionsOverComplex_eqToHom_apply X A ρ J (koszulInsertDegree t S i.2) hdeg
-        (koszulHomComponent X A ρ a J n t z (insert i.1 S))).symm)
+            (koszulExp n S (insert i.val S)) ≫ u)))
+      (moduleGlobalSectionsOverComplex_eqToHom_apply X A ρ J
+          (koszulInsertDegree t S i.property) hdeg
+        (koszulHomComponent X A ρ a J n t z (insert i.val S))).symm)
     (intCast_smul_moduleGlobalSectionsOver X A ρ
-      ((-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs * (-1 : ℤ) ^ (S.filter (· < i.1)).card)
+      ((-1 : ℤ) ^ (t + (S.card : ℤ) + 1).natAbs * (-1 : ℤ) ^ (S.filter (· < i.val)).card)
       (J.X (t + 1 + (S.card : ℤ))) _).symm
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -782,7 +776,7 @@ theorem koszulFactorι_comp_koszulPowerComplexMap {p : ℤ} (T : AlternatingCech
     koszulFactorι X A ρ a n T ≫
         (koszulPowerComplexMap X (fun i ↦ globalSectionOfSections (ρ (a i))) n).f p =
       koszulScalar X (fun i ↦ globalSectionOfSections (ρ (a i)))
-          (fun i ↦ if i ∈ T.1 then 1 else 0) ≫
+          (fun i ↦ if i ∈ T.val then 1 else 0) ≫
         koszulFactorι X A ρ a (n + 1) T :=
   AlternatingCech.termι_comp_mapX
     (koszulPowerTrans X (fun i ↦ globalSectionOfSections (ρ (a i))) n) T

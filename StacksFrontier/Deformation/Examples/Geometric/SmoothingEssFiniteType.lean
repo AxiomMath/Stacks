@@ -220,7 +220,7 @@ private theorem fittingIdeal_kaehler_eq_top_of_smooth_dim
           let U : {U : Set (PrimeSpectrum T) // x ∈ U ∧ IsOpen U} :=
             ⟨Set.univ, ⟨Set.mem_univ _, isOpen_univ⟩⟩
           calc
-            _ ≤ topologicalKrullDim (↥U.1) := iInf_le _ U
+            _ ≤ topologicalKrullDim (↥U.val) := iInf_le _ U
             _ = topologicalKrullDim (PrimeSpectrum T) :=
               IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ _).isHomeomorph
         _ = ringKrullDim T := PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim T
@@ -609,7 +609,7 @@ private theorem exists_pow_X_mem_fittingIdeal_of_smooth_genericFiber
         (omega_localization_total R' Q MX T)).equiv
   have : Monoid.FG MX := by
     change Monoid.FG (Submonoid.powers (algebraMap R' Q PowerSeries.X))
-    exact Monoid.powers_fg (algebraMap R' Q PowerSeries.X)
+    infer_instance
   have : Algebra.FiniteType Q T := IsLocalization.finiteType_of_monoid_fg (M := MX) (S := T)
   have : Algebra.FiniteType R' T := Algebra.FiniteType.trans (S := Q) inferInstance inferInstance
   have : Module.Finite T (KaehlerDifferential κQ T) := Module.Finite.equiv eΩ.symm

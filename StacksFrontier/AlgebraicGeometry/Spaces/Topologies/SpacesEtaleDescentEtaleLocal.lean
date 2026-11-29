@@ -178,8 +178,6 @@ end
 
 /-! ### Chosen fibre products and the inverse-image adjunction -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Presheaves of types on the big fppf site of `S` have pullbacks (instance search times out
 at the default budget without this shortcut). -/
 theorem hasPullbacksPresheaf_descentEtaleLocal :
@@ -270,7 +268,7 @@ theorem isIso_singletonPullFunctor_map_counit_of_isEtale
 /-! ### The étale-local criterion -/
 
 variable {I : Type t} (f : X ⟶ Y) (Ycov : I → AlgebraicSpaces B S hS) (g : ∀ i, Ycov i ⟶ Y)
-  (hg : IsEtaleCovering B S hS (fun i => (Ycov i).1) (fun i => (g i).hom))
+  (hg : IsEtaleCovering B S hS (fun i => (Ycov i).obj) (fun i => (g i).hom))
 
 include hg in
 /-- **Stacks 041F for the chosen fibre products.** The first projections of the fibre products
@@ -278,9 +276,9 @@ of an étale covering with a morphism `t` into its target form an étale coverin
 of `t`. -/
 theorem isEtaleCovering_spacesChosenPullback_p₁ {T : AlgebraicSpaces B S hS} (t : T ⟶ Y) :
     IsEtaleCovering B S hS
-      (fun i => ((spacesChosenPullback B S hS t (g i)).pullback).1)
+      (fun i => ((spacesChosenPullback B S hS t (g i)).pullback).obj)
       (fun i => ((spacesChosenPullback B S hS t (g i)).p₁).hom) :=
-  isEtaleCovering_pullback B S hS t.hom T.property (fun i => (Ycov i).1)
+  isEtaleCovering_pullback B S hS t.hom T.property (fun i => (Ycov i).obj)
     (fun i => (g i).hom) hg
 
 include hg in

@@ -339,7 +339,7 @@ private theorem locallyOfFinitePresentation_of_firstOrder
       (pY' ⁻¹ᵁ (W' : S'.Opens)).isOpen
   let O : X'.Opens := pX' ⁻¹ᵁ (W' : S'.Opens) ⊓ f' ⁻¹ᵁ (U' : Y'.Opens)
   obtain ⟨_, ⟨V', hV', rfl⟩, hxV', hVO⟩ :=
-    X'.isBasis_affineOpens.exists_subset_of_mem_open (show x' ∈ O from ⟨hxW, hxU'⟩) O.2
+    X'.isBasis_affineOpens.exists_subset_of_mem_open (show x' ∈ O from ⟨hxW, hxU'⟩) O.is_open'
   have hV'U : (V' : X'.Opens) ≤ f' ⁻¹ᵁ (U' : Y'.Opens) := hVO.trans inf_le_right
   exact ⟨⟨U', hU'⟩, ⟨V', hV'⟩, hxV', hV'U,
     appLE_finitePresentation_of_firstOrder iX iY iS pX pX' pY pY' f f' hiS hcartX hcartY hfpX'

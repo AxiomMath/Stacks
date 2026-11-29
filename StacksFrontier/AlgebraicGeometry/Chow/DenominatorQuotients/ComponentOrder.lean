@@ -119,7 +119,7 @@ affine opens containing the point, the other the same supremum written as an ite
 theorem stalkIdeal_eq_stalk (I : X.IdealSheafData) (x : X) :
     I.stalkIdeal x = AlgebraicGeometry.IdealSheafData.stalk I x :=
   le_antisymm
-    (iSup_le fun U => le_iSup_of_le U.1 (le_iSup_of_le U.2 le_rfl))
+    (iSup_le fun U => le_iSup_of_le U.val (le_iSup_of_le U.property le_rfl))
     (iSup_le fun U => iSup_le fun hx => le_iSup_of_le ⟨U, hx⟩ le_rfl)
 
 end AlgebraicGeometry.Scheme.IdealSheafData

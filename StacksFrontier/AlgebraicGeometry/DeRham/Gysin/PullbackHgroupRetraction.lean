@@ -19,6 +19,10 @@ fact that pulling a form back along `G` and then along `i` is pulling it back al
 `i ≫ G = 𝟙 X`, which does nothing (`relativeDifferentialFormsPullback_id`).
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite

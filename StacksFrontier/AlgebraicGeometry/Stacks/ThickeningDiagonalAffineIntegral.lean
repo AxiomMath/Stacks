@@ -288,8 +288,8 @@ theorem isAffineHom_relativeDiagonal_iff
   exact hasRelativeProperty_relativeDiagonal_iff B S hS m (Space.affineMorphismProperty B S hS)
     (fun {A C D} a b hab hci hsurj =>
       (Space.isAffineHom_iff_isAffineHom_of_isClosedImmersion_square B S hS
-        A.2 C.2 D.2 (i := a.hom) (j := 𝟙 D.1) (a.hom ≫ b.hom) b.hom hci hsurj
-        (Space.isClosedImmersion_id B S hS D.1) (Category.comp_id _)
+        A.property C.property D.property (i := a.hom) (j := 𝟙 D.obj) (a.hom ≫ b.hom) b.hom hci hsurj
+        (Space.isClosedImmersion_id B S hS D.obj) (Category.comp_id _)
         h09YA h07SQ hFinitePresentation).1 hab)
     (isAffineHom_of_isThickening B S hS (isThickening_selfProductDiagonalMap B S hS m))
 
@@ -331,8 +331,9 @@ theorem isIntegralHom_relativeDiagonal_iff
   hasRelativeProperty_relativeDiagonal_iff B S hS m (Space.integralMorphismProperty B S hS)
     (fun {A C D} a b hab hci hsurj =>
       (Space.isIntegralHom_iff_isIntegralHom_of_isClosedImmersion_square B S hS
-        A.2 C.2 D.2 D.2 (i := a.hom) (j := 𝟙 D.1) (a.hom ≫ b.hom) b.hom hci hsurj
-        (Space.isClosedImmersion_id B S hS D.1) (Category.comp_id _)
+        A.property C.property D.property D.property (i := a.hom) (j := 𝟙 D.obj) (a.hom ≫ b.hom)
+            b.hom hci hsurj
+        (Space.isClosedImmersion_id B S hS D.obj) (Category.comp_id _)
         h09YA h07SQ hFinitePresentation).1 hab)
     (hasRelativeProperty_integral_of_isThickening B S hS
       (isThickening_selfProductDiagonalMap B S hS m))

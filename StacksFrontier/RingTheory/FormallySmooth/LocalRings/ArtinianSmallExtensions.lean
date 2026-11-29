@@ -81,9 +81,9 @@ private theorem ringHom_retract_of_squareZero_ker
   let : Module A K := Module.compHom K e
   let : IsSemisimpleModule A K := hsem
   let i : J →ₗ[A] K :=
-    { toFun := fun x => ⟨e x.1, by
-        change p (e x.1) = 0
-        have hx : q x.1 = 0 := x.2
+    { toFun := fun x => ⟨e x.val, by
+        change p (e x.val) = 0
+        have hx : q x.val = 0 := x.property
         rw [← hcomm] at hx
         exact hx⟩
       map_add' := by
@@ -97,7 +97,7 @@ private theorem ringHom_retract_of_squareZero_ker
     exact Subtype.ext (he (congrArg Subtype.val hxy))
   obtain ⟨l, hl⟩ := IsSemisimpleModule.extension_property i hi (LinearMap.id)
   have hki (x y : K) : (x : B) * (y : B) = 0 := by
-    have hmem : (x : B) * (y : B) ∈ K * K := Ideal.mul_mem_mul x.2 y.2
+    have hmem : (x : B) * (y : B) ∈ K * K := Ideal.mul_mem_mul x.property y.property
     simpa only [← pow_two, K, hsq, Submodule.mem_bot] using hmem
   have hdec (b : B) : ∃ a : A, ∃ k : K, b = e a + k := by
     obtain ⟨a, ha⟩ := hq (p b)
@@ -133,7 +133,7 @@ private theorem ringHom_retract_of_squareZero_ker
       rw [← hcomm]
       change p (e (a - a')) = 0
       rw [← hk]
-      exact k.2
+      exact k.property
     have hik : i ⟨a - a', haJ⟩ = k := by
       exact Subtype.ext hk.symm
     have hli : l (i ⟨a - a', haJ⟩) = ⟨a - a', haJ⟩ := by
@@ -147,11 +147,11 @@ private theorem ringHom_retract_of_squareZero_ker
     intro z
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
     obtain ⟨a, k, hb⟩ := hdec b
-    refine ⟨a + (l k).1, ?_⟩
+    refine ⟨a + (l k).val, ?_⟩
     apply Ideal.Quotient.eq.mpr
-    change e (a + (l k).1) - b ∈ M
+    change e (a + (l k).val) - b ∈ M
     refine ⟨i (l k) - k, ?_, ?_⟩
-    · change e (l k).1 - (k : B) = e (a + (l k).1) - b
+    · change e (l k).val - (k : B) = e (a + (l k).val) - b
       rw [hb, map_add]
       ring
     · have := congrArg (fun f : J →ₗ[A] J => f (l k)) hl
@@ -168,7 +168,7 @@ private theorem ringHom_retract_of_squareZero_ker
     intro b hb
     obtain ⟨k, hk, _⟩ := hb
     rw [RingHom.mem_ker, ← hk]
-    exact k.2
+    exact k.property
   have hMp (b : B) (hb : b ∈ M) : p b = 0 := RingHom.mem_ker.mp (hMker hb)
   let p' : B ⧸ M →+* C := Ideal.Quotient.lift M p hMp
   have hp'e (a : A) : p' (E a) = q a := by
@@ -200,8 +200,8 @@ private theorem simple_ker_factor
   have hIJ : I ≤ J := Submodule.map_subtype_le J K
   let p : A ⧸ I →+* A ⧸ J := Ideal.Quotient.factor hIJ
   let q : J →ₛₗ[Ideal.Quotient.mk I] RingHom.ker p :=
-    { toFun := fun x => ⟨(Ideal.Quotient.mk I) x.1, by
-        change p ((Ideal.Quotient.mk I) x.1) = 0
+    { toFun := fun x => ⟨(Ideal.Quotient.mk I) x.val, by
+        change p ((Ideal.Quotient.mk I) x.val) = 0
         rw [← RingHom.comp_apply, Ideal.Quotient.factor_comp_mk]
         exact (Ideal.Quotient.eq_zero_iff_mem (I := J)).mpr x.property⟩
       map_add' := by
@@ -405,12 +405,12 @@ theorem lift_of_smallExtensions_artinian_squareZero_annihilated.{u, v, w}
       (Ideal.Quotient.mk J).comp g = gbar := by
   classical
   let ι := {K : Submodule A J // IsCoatom K}
-  let I (i : ι) : Ideal A := Submodule.map J.subtype i.1
-  have hIJ (i : ι) : I i ≤ J := Submodule.map_subtype_le J i.1
+  let I (i : ι) : Ideal A := Submodule.map J.subtype i.val
+  have hIJ (i : ι) : I i ≤ J := Submodule.map_subtype_le J i.val
   let pᵢ (i : ι) : A ⧸ I i →+* A ⧸ J := Ideal.Quotient.factor (hIJ i)
   have hLift (i : ι) : ∃ g : S →+* A ⧸ I i,
       g.comp φ = (Ideal.Quotient.mk (I i)).comp f ∧ (pᵢ i).comp g = gbar :=
-    lift_to_coatom_quotient φ hsmall J hJ hnil f gbar hcomm hbij i.1 i.2
+    lift_to_coatom_quotient φ hsmall J hJ hnil f gbar hcomm hbij i.val i.property
   let gᵢ (i : ι) : S →+* A ⧸ I i := Classical.choose (hLift i)
   have hgφ (i : ι) : (gᵢ i).comp φ = (Ideal.Quotient.mk (I i)).comp f :=
     (Classical.choose_spec (hLift i)).1
@@ -457,27 +457,27 @@ theorem lift_of_smallExtensions_artinian_squareZero_annihilated.{u, v, w}
     isSemisimpleModule_ideal_of_maximalIdeal_mul_eq_bot J hann
   have he : Function.Injective e := by
     intro a b hab
-    have hq : q a = q b := congrArg (fun x : P => x.1.1) hab
+    have hq : q a = q b := congrArg (fun x : P => x.val.1) hab
     have hi (i : ι) : (Ideal.Quotient.mk (I i)) a =
         (Ideal.Quotient.mk (I i)) b :=
-      congrArg (fun x : P => x.1.2 i) hab
+      congrArg (fun x : P => x.val.2 i) hab
     have habJ : a - b ∈ J := (Ideal.Quotient.eq).mp hq
-    have hk (i : ι) : (⟨a - b, habJ⟩ : J) ∈ i.1 :=
-      (mem_map_subtype_iff i.1 _).mp ((Ideal.Quotient.eq).mp (hi i))
+    have hk (i : ι) : (⟨a - b, habJ⟩ : J) ∈ i.val :=
+      (mem_map_subtype_iff i.val _).mp ((Ideal.Quotient.eq).mp (hi i))
     have hrad : (⟨a - b, habJ⟩ : J) ∈ Module.jacobson A J := by
       rw [Module.jacobson, Submodule.mem_sInf]
       intro K hK
       exact hk ⟨K, hK⟩
     rw [IsSemisimpleModule.jacobson_eq_bot A J] at hrad
     exact sub_eq_zero.mp (congrArg Subtype.val (show (⟨a - b, habJ⟩ : J) = 0 by simpa using hrad))
-  have hcompat (z : P) (i : ι) : z.1.1 = (pᵢ i) (z.1.2 i) := by
+  have hcompat (z : P) (i : ι) : z.val.1 = (pᵢ i) (z.val.2 i) := by
     have hh := congrArg (fun t : (i : ι) → A ⧸ J => t i) z.property
     exact hh
   let K : Ideal P := RingHom.ker p
-  have hkerPi (z : K) (i : ι) : (z.1 : P).1.2 i ∈ RingHom.ker (pᵢ i) := by
+  have hkerPi (z : K) (i : ι) : (z.val : P).val.2 i ∈ RingHom.ker (pᵢ i) := by
     rw [RingHom.mem_ker]
-    have hz : (z.1 : P).1.1 = 0 := z.property
-    rw [← hcompat z.1 i, hz]
+    have hz : (z.val : P).val.1 = 0 := z.property
+    rw [← hcompat z.val i, hz]
   have hkerPi_sq (i : ι) : (RingHom.ker (pᵢ i)) ^ 2 = ⊥ := by
     rw [Ideal.Quotient.factor_ker (hIJ i), ← Ideal.map_pow, hJ]
     simp
@@ -488,11 +488,11 @@ theorem lift_of_smallExtensions_artinian_squareZero_annihilated.{u, v, w}
     change x * y = 0
     apply Subtype.ext
     apply Prod.ext
-    · have hx0 : (x : P).1.1 = 0 := hx
-      change (x : P).1.1 * (y : P).1.1 = 0
+    · have hx0 : (x : P).val.1 = 0 := hx
+      change (x : P).val.1 * (y : P).val.1 = 0
       simp [hx0]
     · funext i
-      have hm : (x : P).1.2 i * (y : P).1.2 i ∈
+      have hm : (x : P).val.2 i * (y : P).val.2 i ∈
           (RingHom.ker (pᵢ i)) ^ 2 := by
         rw [pow_two]
         exact Ideal.mul_mem_mul (hkerPi ⟨x, hx⟩ i) (hkerPi ⟨y, hy⟩ i)
@@ -504,8 +504,8 @@ theorem lift_of_smallExtensions_artinian_squareZero_annihilated.{u, v, w}
     apply Subtype.ext
     apply Subtype.ext
     apply Prod.ext
-    · have hz : (z.1 : P).1.1 = 0 := z.property
-      change (q a) * (z.1 : P).1.1 = 0
+    · have hz : (z.val : P).val.1 = 0 := z.property
+      change (q a) * (z.val : P).val.1 = 0
       simp [hz]
     · funext i
       have hm := hkerPi z i
@@ -517,7 +517,7 @@ theorem lift_of_smallExtensions_artinian_squareZero_annihilated.{u, v, w}
         have hh : a * j ∈ IsLocalRing.maximalIdeal A * J :=
           Ideal.mul_mem_mul ha hj
         simpa [hann] using hh
-      change (Ideal.Quotient.mk (I i)) a * (z.1 : P).1.2 i = 0
+      change (Ideal.Quotient.mk (I i)) a * (z.val : P).val.2 i = 0
       rw [← hrep, ← map_mul, hz, map_zero]
   obtain ⟨r, hre, hrp⟩ := ringHom_retract_of_squareZero_ker
     e p q hpe hp Ideal.Quotient.mk_surjective he hsq hsem

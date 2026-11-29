@@ -360,7 +360,7 @@ theorem completedStalkChartAddEquiv_smul
     have h2 := (algebraMap_mem_adicPrimeOver_iff f (S.I.map (algebraMap S.A (Localization.Away f)))
       (Ideal.map_mono hI) (s : S.A)).mp hmem
     rw [comap_chartPrimeOfPoint S y f hf] at h2
-    exact s.2 h2
+    exact s.property h2
   rw [IsScalarTower.algebraMap_apply S.A (AdicCompletion (S.I.map (algebraMap S.A
     (Localization.Away f))) (Localization.Away f)) Rq]
   exact IsLocalization.map_units Rq ⟨_, hs⟩

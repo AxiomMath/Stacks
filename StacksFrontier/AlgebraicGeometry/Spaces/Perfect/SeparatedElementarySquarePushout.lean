@@ -45,8 +45,6 @@ namespace AlgebraicGeometry.Space
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `inferInstance` search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_SeparatedElementarySquarePushout :
@@ -99,7 +97,7 @@ theorem mem_range_diagonal_or_mem_range_pullbackMap (k : points B S hS (pullback
       rw [yonedaEquiv_comp]
       have e1 := (yonedaEquiv (X := T) (F := Uw.toFunctor)).apply_symm_apply
         ⟨yonedaEquiv (a ≫ fW), h⟩
-      change (yonedaEquiv x').1 = _
+      change (yonedaEquiv x').val = _
       rw [e1]
     have hx'' : (x' ≫ inv e) ≫ (e ≫ Uw.ι) = a ≫ fW := by
       rw [Category.assoc, IsIso.inv_hom_id_assoc, hx']

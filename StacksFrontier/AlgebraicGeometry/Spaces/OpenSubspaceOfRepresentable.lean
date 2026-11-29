@@ -100,7 +100,7 @@ theorem isRepresentable_subspaceOfOpens (V : BigFppfOver B S hS)
 image of its set of points under the comparison
 `AlgebraicGeometry.Space.pointsToScheme`, which is open by
 `AlgebraicGeometry.Space.isOpen_pointTopology_yoneda_iff_isOpen_image`. -/
-def opensOfOpenSubspace (V : BigFppfOver B S hS) (A : Subfunctor (yoneda.obj V))
+noncomputable def opensOfOpenSubspace (V : BigFppfOver B S hS) (A : Subfunctor (yoneda.obj V))
     (hA : IsOpenSubspace B S hS A) : ((BigFppfOver.toScheme B S hS).obj V).Opens where
   carrier := pointsToScheme B S hS V '' Set.range (pointsMap B S hS A.toFunctor A.ι)
   is_open' := by

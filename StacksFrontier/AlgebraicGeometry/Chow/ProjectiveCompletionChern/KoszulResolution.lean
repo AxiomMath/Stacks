@@ -58,7 +58,6 @@ namespace Stacks.Chow.ProjectiveCompletion
 variable {X : Scheme.{u}} (𝒞 : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒞]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 /-- The comparison `(⋀ⁿ 𝒦)_ξ ≅ ⋀ⁿ(𝒦_ξ)` of Tag 01CH. -/
 abbrev wedgeStalk (n : ℕ) (ξ : space 𝒞) :=

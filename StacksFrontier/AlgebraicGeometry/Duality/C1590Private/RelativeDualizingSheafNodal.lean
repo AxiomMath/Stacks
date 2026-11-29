@@ -44,7 +44,7 @@ theorem topologicalKrullDimAt_fiber_eq_of_forall {X S : Scheme.{u}} (f : X ⟶ S
     (h : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = d) (s : S)
     (w : f.fiber s) : topologicalKrullDimAt (f.fiber s) w = d := by
   let z := f.fiberι s w
-  have hz : f z = s := (f.fiberHomeo s w).2
+  have hz : f z = s := (f.fiberHomeo s w).property
   rw [topologicalKrullDimAt_fiber_eq_preimage f s w, ← h z,
     topologicalKrullDimAt_fiber_asFiber_eq_preimage f z]
   exact topologicalKrullDimAt_preimage_congr f hz.symm z hz rfl

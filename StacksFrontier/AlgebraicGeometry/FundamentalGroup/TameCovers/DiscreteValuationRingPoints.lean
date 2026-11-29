@@ -135,8 +135,8 @@ theorem eq_one_of_pow_eq_of_span_eq_maximalIdeal {S : Type u} [CommRing S] [IsLo
       ← Nat.sub_add_cancel he2, pow_add, pow_two]
     exact Ideal.mul_mem_left _ _ (Ideal.mul_mem_mul hcm hcm)
   have hfg : (IsLocalRing.maximalIdeal S).FG := hspan ▸ Submodule.fg_span_singleton a
-  exact hne (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ hfg hle
-    (IsLocalRing.maximalIdeal_le_jacobson ⊥))
+  exact hne (Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ hfg hle
+    (IsLocalRing.ringJacobson_eq_maximalIdeal S).ge)
 
 /-- An open set of the target of `g : Spec R ⟶ Z`, `R` local, containing the image of the closed
 point contains the image of `Spec R`. -/
@@ -498,12 +498,12 @@ theorem exists_opens_etale_fromNormalization {X : Scheme.{u}} [IsLocallyNoetheri
   let V : X.Opens := ⟨(π '' {y | ¬ EtaleAt π y})ᶜ,
     (π.isClosedMap _ (isOpen_setOf_etaleAt π).isClosed_compl).isOpen_compl⟩
   have hsV : t s ∈ V := fun ⟨z, hz, hzt⟩ ↦ hz (hC z hzt)
-  refine ⟨V, apply_mem_of_closedPoint_mem t V.2 hsV, inferInstance, ?_⟩
+  refine ⟨V, apply_mem_of_closedPoint_mem t V.is_open' hsV, inferInstance, ?_⟩
   rw [etale_iff_forall_etaleAt]
   intro y
   rw [← etaleAt_iff_of_isPullback (isPullback_morphismRestrict π V).flip (Or.inr inferInstance)]
   by_contra hy
-  exact y.2 ⟨_, hy, rfl⟩
+  exact y.property ⟨_, hy, rfl⟩
 
 end
 

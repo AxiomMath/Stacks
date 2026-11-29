@@ -142,7 +142,7 @@ theorem bijective_smul_unitSec :
     simp only [hχ] at h'
     exact (chartFunctionsEquiv L hL hd a).symm.injective (hinj h')
   · obtain ⟨w, hw⟩ := hsurj (chartMap L hL hd a 1 σ)
-      (chartSectionsEquiv L hL hd a 1 σ).2
+      (chartSectionsEquiv L hL hd a 1 σ).property
     refine ⟨chartFunctionsEquiv L hL hd a w, chartMap_injective L hL hd a 1 ?_⟩
     rw [hχ, RingEquiv.symm_apply_apply, hw]
 
@@ -298,7 +298,7 @@ theorem exists_eq_chartEquation_pow_smul_of_chartQuotientReduction_eq_zero (s : 
   set g := (Stacks.LocalCohomology.powerQuotientShortComplex f
     (sectionRingModule (L := L)) (n + 1)).g
   obtain ⟨N, i, x, hi, hx, hχ⟩ := exists_mk_of_mem_gradedPiece (grading L) hA₀
-    (Int.natCast_nonneg m) (chartSectionsEquiv L hL hd a m σ).2
+    (Int.natCast_nonneg m) (chartSectionsEquiv L hL hd a m σ).property
   have h0 : LocalizedModule.mk (g x) (⟨A₀ ^ N, N, rfl⟩ : Submonoid.powers A₀) = 0 :=
     (LocalizedModule.map_mk _ g.hom x _).symm.trans ((congrArg _ hχ).symm.trans h)
   obtain ⟨M', hM'⟩ := LocalizedModule.exists_pow_smul_eq_zero_of_mk_eq_zero h0
@@ -349,7 +349,7 @@ theorem chartQuotientReduction_chartEquation_pow_smul (s : Γ(L, ⊤)) (m n : �
   set g := (Stacks.LocalCohomology.powerQuotientShortComplex f
     (sectionRingModule (L := L)) (n + 1)).g
   obtain ⟨N, i, x, -, -, hχ⟩ := exists_mk_of_mem_gradedPiece (grading L) hA₀
-    (Int.natCast_nonneg m) (chartSectionsEquiv L hL hd a m σ').2
+    (Int.natCast_nonneg m) (chartSectionsEquiv L hL hd a m σ').property
   have e1 := chartSectionsEquiv_smul L hL hd a m
     (chartFunctionsEquiv L hL hd a (chartEquation L a hc hk s) ^ (n + 1)) σ'
   rw [chartScalar_pow_val L hL hd a hc hk s n, hχ, LocalizedModule.mk_smul_mk] at e1

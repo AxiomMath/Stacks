@@ -299,9 +299,9 @@ theorem finite_setOf_aeval_eq_zero_of_isHenselization (R : Type u) [CommRing R] 
   -- Hence finitely many roots in the product, and so in `Rh`.
   let Φ : {g : Rh // Polynomial.aeval g p = 0} →
       ∀ i : Fin r, {y : (q i).ResidueField // Polynomial.aeval y P = 0} := fun g i =>
-    ⟨e (j g.1) i, by
-      simpa [hroot g.1 g.2] using Polynomial.aeval_algHom_apply
-        ((Pi.evalAlgHom K (fun i => (q i).ResidueField) i).comp e.toAlgHom) (j g.1) P⟩
+    ⟨e (j g.val) i, by
+      simpa [hroot g.val g.property] using Polynomial.aeval_algHom_apply
+        ((Pi.evalAlgHom K (fun i => (q i).ResidueField) i).comp e.toAlgHom) (j g.val) P⟩
   have hΦ : Function.Injective Φ := fun g g' h =>
     Subtype.ext (hj (e.injective (funext fun i => congrArg Subtype.val (congrFun h i))))
   exact Set.finite_coe_iff.mp (Finite.of_injective Φ hΦ)

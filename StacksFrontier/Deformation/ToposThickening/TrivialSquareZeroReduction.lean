@@ -243,15 +243,15 @@ def sqZeroExtIdealKernelIso :
   hom := SheafOfModules.kerLift (sqZeroExtIdealInclusion M) (sqZeroExtIdealInclusion_comp M)
   inv := ⟨PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom (AddMonoidHom.mk'
-        (fun x => sqZeroExtSndAnySite (M := M.val) (U := U) x.1) (fun _ _ => rfl))
+        (fun x => sqZeroExtSndAnySite (M := M.val) (U := U) x.val) (fun _ _ => rfl))
       naturality {U V} i := by
         ext x
         rfl }
     (fun U r x => by
-      have hx : sqZeroExtFstAnySite (M := M.val) (U := U) x.1 = 0 :=
-        (structureModuleMap_val_app (sqZeroExtSheafAnySiteProj M) U x.1).symm.trans x.2
-      change sqZeroExtFstAnySite (M := M.val) r • sqZeroExtSndAnySite (M := M.val) x.1 +
-        sqZeroExtFstAnySite (M := M.val) x.1 • sqZeroExtSndAnySite r = _
+      have hx : sqZeroExtFstAnySite (M := M.val) (U := U) x.val = 0 :=
+        (structureModuleMap_val_app (sqZeroExtSheafAnySiteProj M) U x.val).symm.trans x.property
+      change sqZeroExtFstAnySite (M := M.val) r • sqZeroExtSndAnySite (M := M.val) x.val +
+        sqZeroExtFstAnySite (M := M.val) x.val • sqZeroExtSndAnySite r = _
       rw [hx, zero_smul, add_zero]
       rfl)⟩
   hom_inv_id := by
@@ -259,8 +259,8 @@ def sqZeroExtIdealKernelIso :
     rfl
   inv_hom_id := by
     ext U x
-    have hx : sqZeroExtFstAnySite (M := M.val) (U := U) x.1 = 0 :=
-      (structureModuleMap_val_app (sqZeroExtSheafAnySiteProj M) U x.1).symm.trans x.2
+    have hx : sqZeroExtFstAnySite (M := M.val) (U := U) x.val = 0 :=
+      (structureModuleMap_val_app (sqZeroExtSheafAnySiteProj M) U x.val).symm.trans x.property
     exact Subtype.ext (sqZeroExt_ext_anySite hx.symm rfl)
 
 omit [HasSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in

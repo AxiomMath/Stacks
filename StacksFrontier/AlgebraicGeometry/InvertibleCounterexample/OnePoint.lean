@@ -80,7 +80,7 @@ abbrev sectionRing (U : (Opens space.{u})ᵒᵖ) : Type u := ↥(unop U) → R
 /-- The restriction map of the structure sheaf: precomposition with the inclusion of opens. -/
 def restrictionHom {U V : (Opens space.{u})ᵒᵖ} (i : U ⟶ V) : sectionRing R U →+* sectionRing R V
     where
-  toFun f x := f ⟨x.1, i.unop.le x.2⟩
+  toFun f x := f ⟨x.val, i.unop.le x.property⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -98,7 +98,7 @@ abbrev ringPresheaf : (Opens space.{u})ᵒᵖ ⥤ RingCat.{u} :=
   Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf (structurePresheaf R)
 
 /-- The empty open of the one-point space has no points. -/
-instance : IsEmpty ↥(⊥ : Opens space.{u}) := ⟨fun x => x.2⟩
+instance : IsEmpty ↥(⊥ : Opens space.{u}) := ⟨fun x => x.property⟩
 
 /-- The ring of sections of the structure sheaf over the empty open is trivial. -/
 instance subsingleton_sectionRing_bot :
@@ -171,7 +171,7 @@ noncomputable def modulePresheaf : PresheafOfModules.{u} (ringPresheaf R) where
   map {_U V} i := ModuleCat.ofHom
       (Y := (ModuleCat.restrictScalars ((ringPresheaf R).map i).hom).obj
         (ModuleCat.of ((ringPresheaf R).obj V) (moduleSections M V)))
-    { toFun := fun f x => f ⟨x.1, i.unop.le x.2⟩
+    { toFun := fun f x => f ⟨x.val, i.unop.le x.property⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   map_id _ := rfl

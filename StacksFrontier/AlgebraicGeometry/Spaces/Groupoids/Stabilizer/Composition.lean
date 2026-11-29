@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.QuasicoherentModules
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Stabilizer.Basic
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Composition of generalized arrows of a groupoid in algebraic spaces
@@ -257,7 +258,7 @@ represents that element. -/
 private theorem evaluationArrowEquiv_symm_val {D : Type*} [Category D]
     (K : Deformation.GroupoidInFunctors D) (T : D) (f : K.arrows.obj T) :
     (K.evaluationArrowEquiv T (K.source.app T f) (K.target.app T f)
-      ((K.evaluationArrowEquiv T _ _).symm ⟨f, rfl, rfl⟩)).1 = f :=
+      ((K.evaluationArrowEquiv T _ _).symm ⟨f, rfl, rfl⟩)).val = f :=
   congrArg Subtype.val (Equiv.apply_symm_apply (K.evaluationArrowEquiv T _ _) ⟨f, rfl, rfl⟩)
 
 /-- The inverse morphism at a point is the inverse in the evaluated groupoid. -/
@@ -267,7 +268,7 @@ private theorem evaluationArrowEquiv_inv_val (G : GroupoidInAlgebraicSpaces C S 
     (G.toGroupoidInFunctors.evaluationArrowEquiv V (G.toGroupoidInFunctors.target.app V f)
       (G.toGroupoidInFunctors.source.app V f) (Groupoid.inv
         ((G.toGroupoidInFunctors.evaluationArrowEquiv V (G.toGroupoidInFunctors.source.app V f)
-          (G.toGroupoidInFunctors.target.app V f)).symm ⟨f, rfl, rfl⟩))).1 =
+          (G.toGroupoidInFunctors.target.app V f)).symm ⟨f, rfl, rfl⟩))).val =
       (groupoidInverse G).app V f := by
   rw [groupoidInverse_app]
   unfold Deformation.inverseArrow
@@ -317,11 +318,11 @@ theorem groupoidCompose_leftIdentity (G : GroupoidInAlgebraicSpaces C S hS B)
   let y := H.target.app V f
   let q := (H.evaluationArrowEquiv V x y).symm ⟨f, rfl, rfl⟩
   have wid : H.source.app V (H.identity V y) = H.target.app V f :=
-    (H.evaluationArrowEquiv V y y (𝟙 y)).2.1
+    (H.evaluationArrowEquiv V y y (𝟙 y)).property.1
   have hid : (identityAfterTarget G a).app V t = H.identity V y := identityAfterTarget_app G a V t
   have hunit : H.compose V (H.identity V y) f wid = f := by
     have hcomp := H.evaluationArrowEquiv_comp V q (𝟙 y)
-    have hq : (H.evaluationArrowEquiv V x y q).1 = f := evaluationArrowEquiv_symm_val H V f
+    have hq : (H.evaluationArrowEquiv V x y q).val = f := evaluationArrowEquiv_symm_val H V f
     simpa only [Deformation.GroupoidInFunctors.identity, hq, Category.comp_id] using hcomp.symm
   have he' : (groupoidCompose G (identityAfterTarget G a) a
       (identityAfterTarget_composable G a)).app V t =
@@ -342,11 +343,11 @@ theorem groupoidCompose_rightIdentity (G : GroupoidInAlgebraicSpaces C S hS B)
   let y := H.target.app V f
   let q := (H.evaluationArrowEquiv V x y).symm ⟨f, rfl, rfl⟩
   have wid : H.source.app V f = H.target.app V (H.identity V x) :=
-    (H.evaluationArrowEquiv V x x (𝟙 x)).2.2.symm
+    (H.evaluationArrowEquiv V x x (𝟙 x)).property.2.symm
   have hid : (identityAfterSource G a).app V t = H.identity V x := identityAfterSource_app G a V t
   have hunit : H.compose V f (H.identity V x) wid = f := by
     have hcomp := H.evaluationArrowEquiv_comp V (𝟙 x) q
-    have hq : (H.evaluationArrowEquiv V x y q).1 = f := evaluationArrowEquiv_symm_val H V f
+    have hq : (H.evaluationArrowEquiv V x y q).val = f := evaluationArrowEquiv_symm_val H V f
     simpa only [Deformation.GroupoidInFunctors.identity, hq, Category.id_comp] using hcomp.symm
   have he' : (groupoidCompose G a (identityAfterSource G a)
       (identityAfterSource_composable G a)).app V t =
@@ -376,15 +377,15 @@ theorem groupoidCompose_inverseLeft (G : GroupoidInAlgebraicSpaces C S hS B)
   let qi := Groupoid.inv q
   have wpoint : H.source.app V f = H.target.app V ((groupoidInverse G).app V f) :=
     (congrArg (fun k => (k.app V) f) (groupoidInverse_target G)).symm
-  have hq : (H.evaluationArrowEquiv V x y q).1 = f := evaluationArrowEquiv_symm_val H V f
-  have hi : (H.evaluationArrowEquiv V y x qi).1 = (groupoidInverse G).app V f :=
+  have hq : (H.evaluationArrowEquiv V x y q).val = f := evaluationArrowEquiv_symm_val H V f
+  have hi : (H.evaluationArrowEquiv V y x qi).val = (groupoidInverse G).app V f :=
     evaluationArrowEquiv_inv_val G V f
   have hc' : H.compose V f ((groupoidInverse G).app V f) wpoint =
-      (H.evaluationArrowEquiv V y y (qi ≫ q)).1 := by
+      (H.evaluationArrowEquiv V y y (qi ≫ q)).val := by
     simpa only [hq, hi] using (H.evaluationArrowEquiv_comp V qi q).symm
-  have hcId : (H.evaluationArrowEquiv V y y (qi ≫ q)).1 =
-      (H.evaluationArrowEquiv V y y (𝟙 y)).1 :=
-    congrArg (fun e => (H.evaluationArrowEquiv V y y e).1) (Groupoid.inv_comp q)
+  have hcId : (H.evaluationArrowEquiv V y y (qi ≫ q)).val =
+      (H.evaluationArrowEquiv V y y (𝟙 y)).val :=
+    congrArg (fun e => (H.evaluationArrowEquiv V y y e).val) (Groupoid.inv_comp q)
   have he' : (groupoidCompose G a (a ≫ groupoidInverse G) w).app V t =
       H.compose V f ((groupoidInverse G).app V f) wpoint := by
     simpa only [H, toGroupoidInFunctors, NatTrans.comp_app,
@@ -413,15 +414,15 @@ theorem groupoidCompose_inverseRight (G : GroupoidInAlgebraicSpaces C S hS B)
   let qi := Groupoid.inv q
   have wpoint : H.source.app V ((groupoidInverse G).app V f) = H.target.app V f :=
     congrArg (fun k => (k.app V) f) (groupoidInverse_source G)
-  have hq : (H.evaluationArrowEquiv V x y q).1 = f := evaluationArrowEquiv_symm_val H V f
-  have hi : (H.evaluationArrowEquiv V y x qi).1 = (groupoidInverse G).app V f :=
+  have hq : (H.evaluationArrowEquiv V x y q).val = f := evaluationArrowEquiv_symm_val H V f
+  have hi : (H.evaluationArrowEquiv V y x qi).val = (groupoidInverse G).app V f :=
     evaluationArrowEquiv_inv_val G V f
   have hc' : H.compose V ((groupoidInverse G).app V f) f wpoint =
-      (H.evaluationArrowEquiv V x x (q ≫ qi)).1 := by
+      (H.evaluationArrowEquiv V x x (q ≫ qi)).val := by
     simpa only [hi, hq] using (H.evaluationArrowEquiv_comp V q qi).symm
-  have hcId : (H.evaluationArrowEquiv V x x (q ≫ qi)).1 =
-      (H.evaluationArrowEquiv V x x (𝟙 x)).1 :=
-    congrArg (fun e => (H.evaluationArrowEquiv V x x e).1) (Groupoid.comp_inv q)
+  have hcId : (H.evaluationArrowEquiv V x x (q ≫ qi)).val =
+      (H.evaluationArrowEquiv V x x (𝟙 x)).val :=
+    congrArg (fun e => (H.evaluationArrowEquiv V x x e).val) (Groupoid.comp_inv q)
   have he' : (groupoidCompose G (a ≫ groupoidInverse G) a w).app V t =
       H.compose V ((groupoidInverse G).app V f) f wpoint := by
     simpa only [H, toGroupoidInFunctors, NatTrans.comp_app,

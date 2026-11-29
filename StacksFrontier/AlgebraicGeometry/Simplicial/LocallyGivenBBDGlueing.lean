@@ -56,10 +56,24 @@ degree-one summand give the compatibility directly.
 * [Stacks Project, Tag 0DA2](https://stacks.math.columbia.edu/tag/0DA2)
 -/
 
+attribute [local instance]
+  CategoryTheory.SimplicialSemiRepresentable.hasLeftDerivedFunctor_transition
+attribute [local instance] CategoryTheory.SimplicialSemiRepresentable.summandRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable Stacks.CategoryTheory.Hypercovering Simplicial
+
+attribute [local instance] isIso_structureAugmentation_fSharpInverseImage_pretopology
 
 universe u uB vB
 

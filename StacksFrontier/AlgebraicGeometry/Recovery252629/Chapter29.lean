@@ -89,7 +89,7 @@ private noncomputable def basicAddNatTrans (A : CommRingCat.{u})
         congrArg ULift.up (map_add (d a.unop) x.down y.down))
   · intro a b i
     ext x
-    exact congrArg ULift.up (hd i.1.hom.le x.down)
+    exact congrArg ULift.up (hd i.unop.hom.le x.down)
 
 private noncomputable def extendBasicAddMap (A : CommRingCat.{u})
     (F : SheafOfModules.{v} (SheafOfModules.underlyingRingSheaf (Spec A).sheaf))

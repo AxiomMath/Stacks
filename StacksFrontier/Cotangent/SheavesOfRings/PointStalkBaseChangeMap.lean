@@ -52,6 +52,9 @@ complexes.
 * [Stacks Project, Tag 09DM](https://stacks.math.columbia.edu/tag/09DM)
 -/
 
+attribute [local instance high] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
+  CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

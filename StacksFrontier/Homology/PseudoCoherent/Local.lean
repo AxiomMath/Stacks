@@ -64,9 +64,6 @@ distinguished triangle (Stacks 064R) then propagates the conclusion back.
 
 @[expose] public section
 
--- The change-of-rings functors below elaborate deep instance problems.
-set_option maxRecDepth 4096
-
 open CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings
 

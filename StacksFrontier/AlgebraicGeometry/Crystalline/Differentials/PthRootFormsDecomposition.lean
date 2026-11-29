@@ -153,7 +153,7 @@ public def primeFormsComparisonLinear (hp : p ≠ 0) :
     (primeBaseDerivation A B p lam hp).liftKaehlerDifferential (by
       refine Submodule.span_le.2 ?_
       rintro _ ⟨⟨x, n⟩, rfl⟩
-      have hx : (x : (B : Type u)) ∈ B.ideal := x.2
+      have hx : (x : (B : Type u)) ∈ B.ideal := x.property
       have hmem : algebraMap (B : Type u) (primeRing B p lam) (x : (B : Type u)) ∈
           primeIdeal B p lam :=
         (isDPMorphism_algebraMap_primeDividedPowers B p lam hp).ideal_comp
@@ -342,7 +342,7 @@ public def primeFormsPolyMap :
       (LinearMap.smulRight
         (LinearMap.id : Polynomial (XiAlg B) →ₗ[Polynomial (XiAlg B)] Polynomial (XiAlg B))
         ((0, 1) : primeFormsTarget A B p lam))).comp
-    (primePolyFormsData A B).1.toLinearMap
+    (primePolyFormsData A B).val.toLinearMap
 
 /-- The differential of a constant polynomial is read through `primeFormsXiMap`. -/
 public theorem primeFormsPolyMap_C (b : XiAlg B) :
@@ -350,8 +350,8 @@ public theorem primeFormsPolyMap_C (b : XiAlg B) :
         (dividedPowerDifferential (A := A) (zPolyDPRing B).dividedPowers (Polynomial.C b)) =
       primeFormsXiMap A B p lam
         (dividedPowerDifferential (A := A) (xiDPRing B).dividedPowers b) := by
-  change (LinearMap.coprod _ _) ((primePolyFormsData A B).1 _) = _
-  rw [(primePolyFormsData A B).2.1 b]
+  change (LinearMap.coprod _ _) ((primePolyFormsData A B).val _) = _
+  rw [(primePolyFormsData A B).property.1 b]
   simp
 
 /-- The differential of `z` is the generator of the free summand. -/
@@ -359,8 +359,8 @@ public theorem primeFormsPolyMap_X :
     primeFormsPolyMap A B p lam
         (dividedPowerDifferential (A := A) (zPolyDPRing B).dividedPowers Polynomial.X) =
       (0, 1) := by
-  change (LinearMap.coprod _ _) ((primePolyFormsData A B).1 _) = _
-  rw [(primePolyFormsData A B).2.2]
+  change (LinearMap.coprod _ _) ((primePolyFormsData A B).val _) = _
+  rw [(primePolyFormsData A B).property.2]
   simp
 
 
@@ -562,7 +562,7 @@ public def primeFormsForward :
               KaehlerDifferential.D A (primeRing B p lam) (y : primeRing B p lam)) = 0
       rw [map_sub, map_smul, Derivation.liftKaehlerDifferential_comp_D,
         Derivation.liftKaehlerDifferential_comp_D,
-        primeExtensionDerivation_dpow A B p lam hp n (y : primeRing B p lam) y.2, sub_self])
+        primeExtensionDerivation_dpow A B p lam hp n (y : primeRing B p lam) y.property, sub_self])
 
 /-- The forward map sends the universal differential to the descended derivation. -/
 public theorem primeFormsForward_dividedPowerDifferential (x : primeRing B p lam) :

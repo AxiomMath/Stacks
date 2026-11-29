@@ -120,29 +120,6 @@ variable {R : Type u} [CommRing R]
 
 attribute [local instance] CochainComplex.DerivedTensor.kFlatHomotopyQ_isLocalization
 
-private def tensorSingleIso (K : CochainComplex (ModuleCat.{u} R) ℤ) :
-    AdicCompletionTor.complexTensorRight R K ≅
-      CochainComplex.singleFunctor (ModuleCat.{u} R) 0 ⋙ TleftCochain K := by
-  have := fun N => AdicCompletionTor.tensorSingleInclusion_isIso N K
-  refine NatIso.ofComponents (fun N => asIso (AdicCompletionTor.tensorSingleInclusion N K)) ?_
-  intro N N' g
-  ext n : 1
-  change ((AdicCompletionTor.complexTensorRight R K).map g).f n ≫
-      HomologicalComplex.ιMapBifunctor K
-        ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj N')
-        (curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ) n 0 n (add_zero n) =
-    HomologicalComplex.ιMapBifunctor K
-        ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj N)
-        (curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ) n 0 n (add_zero n) ≫
-      (HomologicalComplex.mapBifunctorMap (𝟙 K)
-        ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).map g)
-        (curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ)).f n
-  rw [HomologicalComplex.ι_mapBifunctorMap]
-  simp [AdicCompletionTor.complexTensorRight, CochainComplex.singleFunctor,
-    HomologicalComplex.single_map_f_self,
-    HomologicalComplex.singleObjXSelf, HomologicalComplex.singleObjXIsoOfEq]
-  rfl
-
 private def quotientSystemIso {A : Type u} [CommRing A] (I : Ideal A) :
     NoetherianAdicCompletion.idealPowerQuotientSystem I ≅
       AdicCompletionTor.idealPowerQuotientModuleSystem I ⋙

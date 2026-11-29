@@ -84,7 +84,7 @@ theorem pow_X_mul_one_sub_mul_ne_zero {k : Type u} [CommRing k] [Nontrivial k] (
       (1 - Polynomial.X * b).coeff 0 :=
     Polynomial.coeff_mul_X_pow _ _ _
   have hone : (1 - Polynomial.X * b).coeff 0 = (1 : k) := by
-    simp [Polynomial.coeff_sub, Polynomial.mul_coeff_zero]
+    simp [Polynomial.mul_coeff_zero]
   rw [hcomm, Polynomial.coeff_zero, hone] at hcoeff
   exact zero_ne_one hcoeff
 
@@ -152,7 +152,7 @@ theorem exists_app_eq_of_isLimit {ι : Type} {F : ι → SheafOfModules.{m} R}
       have hij : i = j := Discrete.ext (Discrete.eq_of_hom f)
       subst hij
       rw [Subsingleton.elim f (𝟙 i), CategoryTheory.Functor.map_id]
-      all_goals rfl⟩
+      rfl⟩
   exact ⟨(Types.isLimitEquivSections hc').symm x, fun j =>
     Types.isLimitEquivSections_symm_apply hc' x ⟨j⟩⟩
 
@@ -169,9 +169,9 @@ transport along the localization equivalence of Stacks 06W0 and forget the map t
 the functor along which `AlgebraicGeometry.Stack.restrictModuleToSmallEtale` restricts. -/
 noncomputable def smallEtaleToFibred {𝒳 : Type v} [Category.{w} 𝒳]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳) :
-    SmallEtale E (p.obj x).left.1 (contains_base B E h S hS p x) ⥤ 𝒳 :=
+    SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) ⥤ 𝒳 :=
   letI _ := isEquivalence_overPost B S hS p hp x
-  smallEtaleInclusion B E h (p.obj x).left.1 (contains_base B E h S hS p x) ⋙
+  smallEtaleInclusion B E h (p.obj x).left.obj (contains_base B E h S hS p x) ⋙
     (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.forget x
 
 /-- **A product of copies of the structure sheaf is not locally quasi-coherent**, presheaf
@@ -191,27 +191,27 @@ theorem not_isLocallyQuasicoherent_of_forall_exists_app_eq {𝒳 : Type v} [Cate
       (ringStructureSheafCore B S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B))).val.obj z),
       ∃ s : F.obj z, ∀ j, (π j).app z s = a j)
-    (x : 𝒳) (hx : IsAffine (p.obj x).left.1) (r : Γ((p.obj x).left.1, ⊤))
-    (hr : ∀ (j : ℕ) (b : Γ((p.obj x).left.1, ⊤)), r ^ j * (1 - r * b) ≠ 0) :
+    (x : 𝒳) (hx : IsAffine (p.obj x).left.obj) (r : Γ((p.obj x).left.obj, ⊤))
+    (hr : ∀ (j : ℕ) (b : Γ((p.obj x).left.obj, ⊤)), r ^ j * (1 - r * b) ≠ 0) :
     ¬ IsLocallyQuasicoherent B E h S hS p hp F := by
   intro hF
   have := hx
   obtain ⟨hM, hqc⟩ := hF.2 x
   -- the final object `X₀` of the small étale site and its basic open `Y₀ = D(r)`
-  let X₀ : SmallEtale E (p.obj x).left.1 (contains_base B E h S hS p x) :=
-    SmallEtale.final E (p.obj x).left.1 (contains_base B E h S hS p x)
-  let W : ((p.obj x).left.1).Opens := ((p.obj x).left.1).basicOpen r
+  let X₀ : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) :=
+    SmallEtale.final E (p.obj x).left.obj (contains_base B E h S hS p x)
+  let W : ((p.obj x).left.obj).Opens := ((p.obj x).left.obj).basicOpen r
   have hW : E.Contains W.toScheme :=
     lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) (contains_base B E h S hS p x)
-  let Y₀ : SmallEtale E (p.obj x).left.1 (contains_base B E h S hS p x) :=
+  let Y₀ : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) :=
     SmallEtale.openObj X₀ W hW
   let ι₀ : Y₀ ⟶ X₀ := SmallEtale.openObjHom X₀ W hW
   have hX₀ : IsAffine ((SmallEtale.toScheme E _ (contains_base B E h S hS p x)).obj X₀) := hx
   have hY₀ : IsAffine ((SmallEtale.toScheme E _ (contains_base B E h S hS p x)).obj Y₀) :=
-    (isAffineOpen_top ((p.obj x).left.1)).basicOpen r
+    (isAffineOpen_top ((p.obj x).left.obj)).basicOpen r
   have hbij :=
     SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse.{u, 0}
-      E (p.obj x).left.1 (contains_base B E h S hS p x) ⟨_, hM⟩ hqc hY₀ hX₀ ι₀
+      E (p.obj x).left.obj (contains_base B E h S hS p x) ⟨_, hM⟩ hqc hY₀ hX₀ ι₀
   -- the ring map `Γ(X₀) ⟶ Γ(Y₀)` is a localization away from `r`
   let φ := (SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x)).map ι₀.op
   let r' : (SmallEtale.commStructurePresheaf E _ (contains_base B E h S hS p x)).obj (op X₀) := r
@@ -291,9 +291,9 @@ theorem not_isLocallyQuasicoherent_of_forall_exists_app_eq {𝒳 : Type v} [Cate
   have hmul : (α.app (op Y₀)).hom (ψ (r'' * c)) = (α.app (op Y₀)).hom 1 := by
     rw [map_mul, map_mul, hmain, map_one]
     exact hv.mul_val_inv
-  let c₀ : Γ((p.obj x).left.1, ⊤) := c
-  have hφ1 : algebraMap Γ((p.obj x).left.1, ⊤) Γ(W.toScheme, ⊤) (r * c₀) =
-      algebraMap Γ((p.obj x).left.1, ⊤) Γ(W.toScheme, ⊤) 1 := by
+  let c₀ : Γ((p.obj x).left.obj, ⊤) := c
+  have hφ1 : algebraMap Γ((p.obj x).left.obj, ⊤) Γ(W.toScheme, ⊤) (r * c₀) =
+      algebraMap Γ((p.obj x).left.obj, ⊤) Γ(W.toScheme, ⊤) 1 := by
     rw [map_one]
     exact (α.app (op Y₀)).ringCatIsoToRingEquiv.injective hmul
   obtain ⟨⟨_, k, rfl⟩, hk⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers r) _).1 hφ1
@@ -310,8 +310,8 @@ theorem not_isLocallyQuasicoherent_of_isLimit {𝒳 : Type v} [Category.{w} 𝒳
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     {c : Fan fun _ : ℕ =>
       Stacks.SheafOfModules.uliftUnit.{u + 1} (ringStructureSheafCore B S hS p hp τ hτ)}
-    (hc : IsLimit c) (x : 𝒳) (hx : IsAffine (p.obj x).left.1) (r : Γ((p.obj x).left.1, ⊤))
-    (hr : ∀ (j : ℕ) (b : Γ((p.obj x).left.1, ⊤)), r ^ j * (1 - r * b) ≠ 0) :
+    (hc : IsLimit c) (x : 𝒳) (hx : IsAffine (p.obj x).left.obj) (r : Γ((p.obj x).left.obj, ⊤))
+    (hr : ∀ (j : ℕ) (b : Γ((p.obj x).left.obj, ⊤)), r ^ j * (1 - r * b) ≠ 0) :
     ¬ IsLocallyQuasicoherent B E h S hS p hp c.pt.val :=
   not_isLocallyQuasicoherent_of_forall_exists_app_eq B E h S hS p hp c.pt.val
     (fun j => (c.π.app ⟨j⟩).val) (fun z a => SheafOfModules.exists_app_eq_of_isLimit hc z a)

@@ -167,7 +167,7 @@ private theorem exists_open_natCard_fiber_components_ge_of_partition {X Y : Sche
   have hZeq : ∀ i, Z i = closure (f.fiberι η '' C i) := fun i => by
     change ((componentClosureSubscheme f η (C i)).support : Set X) = _
     rw [componentClosureSubscheme_support]
-  have hZclosed : ∀ i, IsClosed (Z i) := fun i => (I i).support.2
+  have hZclosed : ∀ i, IsClosed (Z i) := fun i => (I i).support.isClosed'
   have hZgeneric : ∀ i, f.fiberι η ⁻¹' Z i = C i := fun i =>
     componentClosureSubscheme_preimage_support f η (C i) (hCclosed i)
   obtain ⟨Vcover, hVcoverOpen, hVcoverNonempty, hVcover⟩ :=
@@ -186,7 +186,7 @@ private theorem exists_open_natCard_fiber_components_ge_of_partition {X Y : Sche
     obtain ⟨W, hηW, hW⟩ := exists_open_fibers_disjoint_of_generic_disjoint f η hη
       (Z p.1) (Z p.2) (hZclosed p.1) (hZclosed p.2)
       (by simpa only [hZgeneric] using hCdisjoint p.1 p.2 hp)
-    exact ⟨(W : Set Y), W.2, hηW, fun _ y hy => hW y hy⟩
+    exact ⟨(W : Set Y), W.is_open', hηW, fun _ y hy => hW y hy⟩
   choose W hWOpen hηW hWDisjoint using hpair
   refine ⟨(Vcover ∩ ⋂ i, Vi i) ∩ ⋂ p : ι × ι, W p, ?_, ⟨η, ?_⟩, ?_⟩
   · exact (hVcoverOpen.inter (isOpen_iInter_of_finite hViOpen)).inter

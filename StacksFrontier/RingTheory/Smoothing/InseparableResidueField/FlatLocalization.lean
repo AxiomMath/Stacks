@@ -140,7 +140,7 @@ theorem exists_fin_span_eq_maximalIdeal_localization {Λ : Type*} [CommRing Λ]
   obtain ⟨s, hcard, hspan⟩ := Submodule.FG.exists_span_finset_card_eq_spanFinrank
     (IsNoetherian.noetherian (maximalIdeal (Localization.AtPrime 𝔮)))
   have hmem : ∀ x : s, (x : Localization.AtPrime 𝔮) ∈ maximalIdeal (Localization.AtPrime 𝔮) :=
-    fun x => hspan ▸ Ideal.subset_span x.2
+    fun x => hspan ▸ Ideal.subset_span x.property
   choose a ha u hu hau using fun x : s => exists_mem_unit_mul_eq_algebraMap 𝔮 (hmem x)
   refine ⟨s.card, fun j => a (s.equivFin.symm j), fun j => ha _, ?_, hcard.symm⟩
   have hrange : (Set.range fun j : Fin s.card =>
@@ -153,7 +153,7 @@ theorem exists_fin_span_eq_maximalIdeal_localization {Λ : Type*} [CommRing Λ]
   · change algebraMap Λ (Localization.AtPrime 𝔮) (a x)
       ∈ Ideal.span (s : Set (Localization.AtPrime 𝔮))
     rw [hau x]
-    exact Ideal.mul_mem_left _ _ (Ideal.subset_span (Finset.mem_coe.mpr x.2))
+    exact Ideal.mul_mem_left _ _ (Ideal.subset_span (Finset.mem_coe.mpr x.property))
   · change z ∈ Ideal.span (Set.range fun x : s => algebraMap Λ (Localization.AtPrime 𝔮) (a x))
     have hzs : z ∈ s := Finset.mem_coe.mp hz
     rw [← Ideal.unit_mul_mem_iff_mem _ (hu ⟨z, hzs⟩), ← hau ⟨z, hzs⟩]
@@ -272,7 +272,7 @@ theorem exists_mvPolynomial_flat_localization {k Λ : Type u} [Field k] [CommRin
   have hunit : ∀ y : 𝔭.primeCompl, IsUnit
       (((algebraMap Λ (Localization.AtPrime 𝔮)).comp φ.toRingHom) (y : _)) := by
     intro y
-    have hy : (y : MvPolynomial (Fin r) k) ∉ 𝔭 := Ideal.mem_primeCompl_iff.mp y.2
+    have hy : (y : MvPolynomial (Fin r) k) ∉ 𝔭 := Ideal.mem_primeCompl_iff.mp y.property
     have hc : φ.toRingHom (y : MvPolynomial (Fin r) k) ∈ 𝔮.primeCompl :=
       Ideal.mem_primeCompl_iff.mpr fun hmem =>
         hy (h𝔭def.ge (Ideal.mem_comap.mpr hmem))
@@ -313,7 +313,7 @@ theorem exists_mvPolynomial_flat_localization {k Λ : Type u} [Field k] [CommRin
         RingHom.ext hgalg, hmapeq']
   have hlocalhom : IsLocalHom
       (algebraMap (Localization.AtPrime 𝔭) (Localization.AtPrime 𝔮)) := by
-    exact ((local_hom_TFAE _).out 3 1).mp hmaxmap.le
+    exact ((local_hom_tfae _).out 3 1).mp hmaxmap.le
   -- the dimension count
   have hheight : 𝔭.height ≤ (r : ℕ∞) := by
     refine (Ideal.height_le_spanFinrank 𝔭 h𝔭prime.ne_top).trans ?_
@@ -384,7 +384,7 @@ theorem exists_fin_span_eq_maximalIdeal_quotient {Λ : Type*} [CommRing Λ]
       ∈ Ideal.map (Ideal.Quotient.mk I) (maximalIdeal (Localization.AtPrime 𝔮)) := by
     intro c
     rw [← maximalIdeal_quotient_of_eq_pow, ← hspan]
-    exact Ideal.subset_span c.2
+    exact Ideal.subset_span c.property
   choose z hz hzc using fun c : s => (Ideal.mem_map_iff_of_surjective (Ideal.Quotient.mk I)
     Ideal.Quotient.mk_surjective).mp (hmem c)
   choose a ha u hu hau using fun c : s => exists_mem_unit_mul_eq_algebraMap 𝔮 (hz c)
@@ -502,7 +502,7 @@ theorem exists_basis_kaehlerDifferential_top {k K : Type*} [Field k] [Field K]
   obtain ⟨t, b, wmap, hb⟩ := exists_basis_fin_range _ hspanD
   have hmem : ∀ j, ∃ y : R, g y = ((wmap j : K)) := by
     intro j
-    obtain ⟨y, _, hyeq⟩ := (wmap j).2
+    obtain ⟨y, _, hyeq⟩ := (wmap j).property
     exact ⟨y, hyeq⟩
   choose lam hlameq using hmem
   refine ⟨t, lam, b, fun j => ?_⟩
@@ -534,12 +534,6 @@ theorem subsingleton_kaehlerDifferential_of_span {k F K : Type*} [Field k] [Fiel
   obtain ⟨a', rfl⟩ := hsurj a
   obtain ⟨d', rfl⟩ := hsurj d
   rw [hz, hz]
-
-/-- The quotient map onto a quotient of a local ring which is again local is a local
-homomorphism. -/
-theorem isLocalHom_quotientMk {R : Type*} [CommRing R] [IsLocalRing R] {I : Ideal R}
-    [IsLocalRing (R ⧸ I)] : IsLocalHom (Ideal.Quotient.mk I) := by
-  exact ((local_hom_TFAE _).out 3 1).mp maximalIdeal_quotient_of_eq_pow.ge
 
 /-! ### Essential smoothness of the map on prime-power quotients -/
 
@@ -601,7 +595,7 @@ theorem exists_quotient_flat_map_maximalIdeal_eq {A L : Type*} [CommRing A]
     rw [maximalIdeal_quotient_of_eq_pow, maximalIdeal_quotient_of_eq_pow, Ideal.map_map, hucomp,
       ← Ideal.map_map, hmax]
   have hlocu : IsLocalHom u := by
-    exact ((local_hom_TFAE _).out 3 1).mp hmaxu.le
+    exact ((local_hom_tfae _).out 3 1).mp hmaxu.le
   exact ⟨u, hu, hflatu, hlocR, hlocQ, hmaxu, hlocu⟩
 
 /-- **The closing step of Stacks 07FH.** Let `A → L` be a flat local homomorphism of Noetherian
@@ -633,8 +627,8 @@ theorem isEssentiallySmooth_quotient_of_flat {k A L : Type u} [Field k] [CommRin
   refine ⟨u, hu, ?_⟩
   have hucomp : u.comp (Ideal.Quotient.mk I) = (Ideal.Quotient.mk J).comp (algebraMap A L) :=
     RingHom.ext hu
-  have hlocmkA : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_quotientMk
-  have hlocmkL : IsLocalHom (Ideal.Quotient.mk J) := isLocalHom_quotientMk
+  have hlocmkA : IsLocalHom (Ideal.Quotient.mk I) := .of_surjective _ Ideal.Quotient.mk_surjective
+  have hlocmkL : IsLocalHom (Ideal.Quotient.mk J) := .of_surjective _ Ideal.Quotient.mk_surjective
   -- the residue fields of the quotients
   have hsurjA := residueField_map_mk_surjective I
   have hsurjL := residueField_map_mk_surjective J

@@ -134,11 +134,11 @@ theorem isIso_morphismRestrict_compl_contraction_bridge
     isIso_morphismRestrict_of_isPushout_of_preimage_eq_bot hpo V hb
   have : Surjective (complementaryCurveι C ∣_ c ⁻¹ᵁ V) := by
     refine ⟨fun x => ?_⟩
-    have hx : x.1 ∉ (C.support : Set X) := fun h => x.2 ⟨x.1, h, rfl⟩
+    have hx : x.val ∉ (C.support : Set X) := fun h => x.property ⟨x.val, h, rfl⟩
     obtain ⟨z, hz⟩ := exists_complementaryCurveι_eq_of_notMem hx
     have hzV : z ∈ complementaryCurveι C ⁻¹ᵁ c ⁻¹ᵁ V := by
       change (complementaryCurveι C).base z ∈ c ⁻¹ᵁ V
-      rw [hz]; exact x.2
+      rw [hz]; exact x.property
     exact ⟨⟨z, hzV⟩, Subtype.ext ((morphismRestrict_base_coe _ _ _).trans hz)⟩
   have : IsIso (complementaryCurveι C ∣_ c ⁻¹ᵁ V) :=
     isIso_of_isClosedImmersion_of_surjective _
@@ -230,8 +230,8 @@ theorem exists_pullback_iso_of_trivial_near_contraction_bridge
   have : IsIso (c ∣_ V) := isIso_morphismRestrict_compl_contraction_bridge hdim hnodal hc
   have : Subsingleton (Vᶜ : Set Y) := by
     refine ⟨fun p q => Subtype.ext ?_⟩
-    have hp : p.1 ∈ c.base '' (C.support : Set X) := by simpa [hV] using p.2
-    have hq : q.1 ∈ c.base '' (C.support : Set X) := by simpa [hV] using q.2
+    have hp : p.val ∈ c.base '' (C.support : Set X) := by simpa [hV] using p.property
+    have hq : q.val ∈ c.base '' (C.support : Set X) := by simpa [hV] using q.property
     exact subsingleton_image_contraction_bridge hc hp hq
   have : DiscreteTopology (Vᶜ : Set Y) := inferInstance
   refine Stacks.PicFinite.exists_isInvertible_modulePullback_iso_of_hasTrivializingTargetCover
@@ -239,21 +239,21 @@ theorem exists_pullback_iso_of_trivial_near_contraction_bridge
   by_cases hz : z ∈ V
   · obtain ⟨P, hP, ePmem⟩ := Stacks.Modules.exists_restrict_iso_unit_of_isInvertible L
     obtain ⟨x', hx'⟩ := (c ∣_ V).homeomorph.surjective ⟨z, hz⟩
-    obtain ⟨y₀, hy₀⟩ := Opens.mem_iSup.mp (hP.ge (Set.mem_univ x'.1))
+    obtain ⟨y₀, hy₀⟩ := Opens.mem_iSup.mp (hP.ge (Set.mem_univ x'.val))
     set U : Y.Opens := V.ι ''ᵁ ((c ∣_ V) ''ᵁ ((c ⁻¹ᵁ V).ι ⁻¹ᵁ P y₀)) with hU
     refine ⟨U, ⟨⟨z, hz⟩, ⟨x', hy₀, hx'⟩, rfl⟩, ?_⟩
     refine ⟨Stacks.SheafOfModules.restrictIsoUnitOfLE L (A := P y₀) ?_ (ePmem y₀).some⟩
     rintro x ⟨w, ⟨w', hw', hww'⟩, hw⟩
     have hxV : x ∈ c ⁻¹ᵁ V := by
       change c x ∈ V
-      rw [← hw]; exact w.2
+      rw [← hw]; exact w.property
     have hinj : (⟨x, hxV⟩ : c ⁻¹ᵁ V) = w' := by
       refine (c ∣_ V).homeomorph.injective (Subtype.ext ?_)
-      change ((c ∣_ V) ⟨x, hxV⟩).1 = ((c ∣_ V) w').1
-      calc ((c ∣_ V) ⟨x, hxV⟩).1 = c x := morphismRestrict_base_coe c V _
-        _ = w.1 := hw.symm
-        _ = ((c ∣_ V) w').1 := by rw [← hww']; rfl
-    have : x = w'.1 := congrArg Subtype.val hinj
+      change ((c ∣_ V) ⟨x, hxV⟩).val = ((c ∣_ V) w').val
+      calc ((c ∣_ V) ⟨x, hxV⟩).val = c x := morphismRestrict_base_coe c V _
+        _ = w.val := hw.symm
+        _ = ((c ∣_ V) w').val := by rw [← hww']; rfl
+    have : x = w'.val := congrArg Subtype.val hinj
     rw [this]
     exact hw'
   · refine ⟨W, hW ?_, ⟨Stacks.SheafOfModules.restrictIsoUnitOfLE L le_rfl eW.some⟩⟩

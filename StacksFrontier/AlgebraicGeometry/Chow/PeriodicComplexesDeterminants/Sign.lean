@@ -46,7 +46,7 @@ private theorem tensorProduct_comm_eq_id_of_finrank_eq_one
     (TensorProduct.comm K V V).toLinearMap = LinearMap.id := by
   have : Nontrivial V := Module.nontrivial_of_finrank_eq_succ (by simpa using hV)
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
-  have hvspan := (finrank_eq_one_iff_of_nonzero' v hv).mp hV
+  have hvspan := (finrank_eq_one_iff_of_ne_zero' v hv).mp hV
   refine LinearMap.ext fun z => ?_
   induction z using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]

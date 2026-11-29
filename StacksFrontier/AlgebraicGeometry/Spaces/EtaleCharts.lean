@@ -10,6 +10,7 @@ public import StacksFrontier.AlgebraicGeometry.Etale.Descent
 public import StacksFrontier.AlgebraicGeometry.Spaces.Category
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.RelativeProperties
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.FibreProducts
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Étale charts of an algebraic space (Stacks 03EC, 02X1)

@@ -360,7 +360,7 @@ theorem exists_isRegular_fibre_of_smooth_of_syntomic
     intro c
     obtain ⟨t, rfl⟩ := Ideal.Quotient.mk_surjective c
     obtain ⟨⟨b, s⟩, hbs⟩ := IsLocalization.surj q.primeCompl t
-    refine ⟨s, s.2, b, ?_⟩
+    refine ⟨s, s.property, b, ?_⟩
     have hb := congrArg (Ideal.Quotient.mk
       ((q.comap (algebraMap A B)).map (algebraMap A (Localization.AtPrime q)))) hbs
     rw [map_mul] at hb

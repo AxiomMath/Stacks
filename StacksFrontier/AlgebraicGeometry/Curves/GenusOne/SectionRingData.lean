@@ -252,7 +252,7 @@ attribute [local instance]
 /-- **The `m`-th graded piece is `Γ(X, L ^⊗ m)`**, `k`-linearly. -/
 def gradingKEquivSections (m : ℕ) : gradingK L k m ≃ₗ[k] Γ(natTensorPow L m, ⊤) :=
   { toFun := fun a => globalSection X (natTensorPow L m)
-      ((Stacks.ExternalGrading.summandEquiv (powSections L) m).symm ⟨a.1, a.2⟩)
+      ((Stacks.ExternalGrading.summandEquiv (powSections L) m).symm ⟨a.val, a.property⟩)
     invFun := fun y => ⟨DirectSum.of (powSections L) m
       ((Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X (natTensorPow L m)).symm y),
         ⟨_, rfl⟩⟩
@@ -274,7 +274,7 @@ def gradingKEquivSections (m : ℕ) : gradingK L k m ≃ₗ[k] Γ(natTensorPow L
       rw [AddEquiv.symm_apply_apply, AddEquiv.apply_symm_apply]
     map_add' := fun a b => by
       change globalSection X _ ((Stacks.ExternalGrading.summandEquiv (powSections L) m).symm
-        (⟨a.1, a.2⟩ + ⟨b.1, b.2⟩)) = _
+        (⟨a.val, a.property⟩ + ⟨b.val, b.property⟩)) = _
       rw [map_add]
       exact map_add (Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X _) _ _
     map_smul' := fun c a => by

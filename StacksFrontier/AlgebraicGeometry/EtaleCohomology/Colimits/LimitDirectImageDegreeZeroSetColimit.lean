@@ -167,9 +167,10 @@ theorem existsUnique_setLevelMap
         (geIndexToBase i₀ j) (geIndexToBase i₀ k) (Subsingleton.elim _ _)))
     _ ?_ ?_ ?_ ?_ _ ?_
   · intro j j'
-    obtain ⟨m, h₁, h₂⟩ := directed_of (· ≤ ·) j.unop.1 j'.unop.1
-    exact ⟨op ⟨m, j.unop.2.trans h₁⟩, (homOfLE (show j.unop ≤ ⟨m, j.unop.2.trans h₁⟩ from h₁)).op,
-      (homOfLE (show j'.unop ≤ ⟨m, j.unop.2.trans h₁⟩ from h₂)).op, trivial⟩
+    obtain ⟨m, h₁, h₂⟩ := directed_of (· ≤ ·) j.unop.val j'.unop.val
+    exact ⟨op ⟨m, j.unop.property.trans h₁⟩,
+        (homOfLE (show j.unop ≤ ⟨m, j.unop.property.trans h₁⟩ from h₁)).op,
+      (homOfLE (show j'.unop ≤ ⟨m, j.unop.property.trans h₁⟩ from h₂)).op, trivial⟩
   · intro j k b
     refine ((smallEtalePushforward (γ.app (op i₀)) (Type (max u v + 1))).map_comp _
       _).symm.trans (congrArg (smallEtalePushforward (γ.app (op i₀))
@@ -362,10 +363,10 @@ theorem existsUnique_presentationLevel (i₀ : I) :
       (Subsingleton.elim _ _))
     (fun k => shiftLeg (c := c) x (geIndexToBase i₀ k))
     (fun j j' => by
-      obtain ⟨m, h₁, h₂⟩ := directed_of (· ≤ ·) j.unop.1 j'.unop.1
-      exact ⟨op ⟨m, j.unop.2.trans h₁⟩,
-        (homOfLE (show j.unop ≤ ⟨m, j.unop.2.trans h₁⟩ from h₁)).op,
-        (homOfLE (show j'.unop ≤ ⟨m, j.unop.2.trans h₁⟩ from h₂)).op, trivial⟩)
+      obtain ⟨m, h₁, h₂⟩ := directed_of (· ≤ ·) j.unop.val j'.unop.val
+      exact ⟨op ⟨m, j.unop.property.trans h₁⟩,
+        (homOfLE (show j.unop ≤ ⟨m, j.unop.property.trans h₁⟩ from h₁)).op,
+        (homOfLE (show j'.unop ≤ ⟨m, j.unop.property.trans h₁⟩ from h₂)).op, trivial⟩)
     (fun {j k} b => shiftTransition_comp_shiftLeg F.mapTranspose x hx _ _ _ _)
     (fun V s => (hsec i₀ V).1 s) (fun V k t t' ht => (hsec i₀ V).2 k t t' ht)
     (fun k => shiftLeg (c := c) τ (geIndexToBase i₀ k))

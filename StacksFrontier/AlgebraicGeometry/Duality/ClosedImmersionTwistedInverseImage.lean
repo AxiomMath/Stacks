@@ -135,7 +135,7 @@ theorem isQuasicoherent_homology_derivedPushforward_of_isAffineHom {Z W : Scheme
     [IsAffineHom i] (K : quasiCoherentDerivedCategory Z) (n : ℤ) :
     ((DerivedCategory.homologyFunctor W.Modules n).obj
       ((derivedPushforward i).obj K.obj)).IsQuasicoherent :=
-  AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom i K.obj K.2 n
+  AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_isAffineHom i K.obj K.property n
 
 /-- **The restriction of `Ri_*` to `D_QCoh` for an affine morphism of schemes**, with no
 quasi-coherence hypothesis supplied: it is discharged by

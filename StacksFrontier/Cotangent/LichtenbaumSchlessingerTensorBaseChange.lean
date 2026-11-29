@@ -169,13 +169,6 @@ theorem lsFreeBasis_apply (t : T') :
     Finsupp.coe_basisSingleOne]
   exact (lichtenbaumSchlessingerComplex Q).freeIso.inv_hom_id_apply _
 
-/-- The basis vector of `Ω_{R[X]/R}` of index `x` is `d x`. -/
-theorem mvPolynomialBasis_apply (x : X') :
-    KaehlerDifferential.mvPolynomialBasis R' X' x =
-      KaehlerDifferential.D R' (MvPolynomial X' R') (MvPolynomial.X x) :=
-  (KaehlerDifferential.mvPolynomialBasis R' X').repr.injective (by
-    rw [Module.Basis.repr_self, KaehlerDifferential.mvPolynomialBasis_repr_D_X])
-
 /-- The basis `1 ⊗ d x` of the term `S ⊗_P Ω_{P/R}` of the Lichtenbaum–Schlessinger complex in
 degree `0`. -/
 def lsDifferentialBasis :
@@ -189,7 +182,7 @@ theorem lsDifferentialBasis_apply (x : X') :
     (lichtenbaumSchlessingerComplex Q).differentialIso.hom (lsDifferentialBasis Q x) =
       (1 : S') ⊗ₜ[Q.Ring] KaehlerDifferential.D R' Q.Ring (MvPolynomial.X x) := by
   rw [lsDifferentialBasis, Module.Basis.map_apply, Algebra.TensorProduct.basis_apply,
-    mvPolynomialBasis_apply]
+    KaehlerDifferential.mvPolynomialBasis_apply]
   exact (lichtenbaumSchlessingerComplex Q).differentialIso.inv_hom_id_apply _
 
 /-- The terms of the Lichtenbaum–Schlessinger complex in degrees `> -2` are projective. -/

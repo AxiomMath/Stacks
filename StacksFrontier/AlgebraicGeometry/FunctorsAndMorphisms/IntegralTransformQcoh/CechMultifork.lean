@@ -387,7 +387,8 @@ abbrev pullbackTensorKernel :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
       ⟨(pullback X.hom Y.hom).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj (K.obj))
+          (forget₂ CommRingCat RingCat)
+              ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj (K.obj))
 
 /-- **`pr_1^*(−) ⊗ K` restricted to `pr_1^{-1}(U)` only sees the restriction to `U`.** -/
 def pullbackTensorKernelRestrictIso (U : X.left.Opens) :
@@ -401,7 +402,7 @@ def pullbackTensorKernelRestrictIso (U : X.left.Opens) :
               Presheaf.isSheaf_of_isSheaf_comp _
                 ((pullback.fst X.hom Y.hom ⁻¹ᵁ U).toScheme.presheaf)
                 (forget₂ CommRingCat RingCat)
-                ((pullback.fst X.hom Y.hom ⁻¹ᵁ U).toScheme.ringCatSheaf.2)⟩).obj
+                ((pullback.fst X.hom Y.hom ⁻¹ᵁ U).toScheme.ringCatSheaf.property)⟩).obj
             (((Scheme.Modules.pullback (pullback.fst X.hom Y.hom ⁻¹ᵁ U).ι).obj K.obj))) :=
   Functor.isoWhiskerLeft (pullbackTensorKernel R X Y K)
       (Scheme.Modules.restrictFunctorIsoPullback (pullback.fst X.hom Y.hom ⁻¹ᵁ U).ι) ≪≫
@@ -421,7 +422,7 @@ def pullbackTensorKernelRestrictIso (U : X.left.Opens) :
             Presheaf.isSheaf_of_isSheaf_comp _
               ((pullback.fst X.hom Y.hom ⁻¹ᵁ U).toScheme.presheaf)
               (forget₂ CommRingCat RingCat)
-              ((pullback.fst X.hom Y.hom ⁻¹ᵁ U).toScheme.ringCatSheaf.2)⟩).obj
+              ((pullback.fst X.hom Y.hom ⁻¹ᵁ U).toScheme.ringCatSheaf.property)⟩).obj
           (((Scheme.Modules.pullback (pullback.fst X.hom Y.hom ⁻¹ᵁ U).ι).obj K.obj)))))
 
 variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]

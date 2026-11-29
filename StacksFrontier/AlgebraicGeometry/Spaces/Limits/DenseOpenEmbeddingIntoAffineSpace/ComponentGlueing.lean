@@ -25,8 +25,6 @@ namespace AlgebraicGeometry.Space
 attribute [local instance]
   AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` of presheaves on the big fppf site is a deep search
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ComponentGlueing
@@ -377,7 +375,7 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
   have : Finite I := Set.finite_coe_iff.mpr
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
   have hpieces := fun C : I => exists_component_affine_open_factor_through_scheme
-    B S hS hZ f hY hX hYN.2.1 hXN.2.1 inferInstance inferInstance C.1 C.2
+    B S hS hZ f hY hX hYN.2.1 hXN.2.1 inferInstance inferInstance C.val C.property
   choose A j hA hj hsupport U a b hb hfac using hpieces
   have himmersions := fun c => exists_affineSpace_immersion_of_affine_open_factorization
     B S hS f hY hX
@@ -408,7 +406,7 @@ public theorem exists_denseOpen_isImmersion_affineSpaceOver
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A c)) (j c)))
       (Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A d)) (j d)))) := by
     intro c d hcd
-    exact (componentGenericOpen_disjoint c.2 (Subtype.val_injective.ne hcd)).mono
+    exact (componentGenericOpen_disjoint c.property (Subtype.val_injective.ne hcd)).mono
       (hsupport c).1 (hsupport d).1
   have hdense : Dense (⋃ c : I,
       Set.range (AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj (A c)) (j c))) := by

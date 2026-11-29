@@ -426,7 +426,7 @@ theorem codimensionGysin_diagonal_eq_point {X P : Scheme.{u}}
   by_cases he' : e' = e + e
   swap
   · have : IsEmpty (dimPartPiece sX (p ≫ sX) j e e').toScheme :=
-      ⟨fun y ↦ he' (eq_of_mem_dimPart (p ≫ sX) hPd y.2)⟩
+      ⟨fun y ↦ he' (eq_of_mem_dimPart (p ≫ sX) hPd y.property)⟩
     exact (subsingleton_chowGroup_of_isEmpty _ _ _).elim _ _
   subst he'
   exact dimPartPieceGysin_diagonal_eq_point sX hd x hx hP hδp hδq hjp hjq

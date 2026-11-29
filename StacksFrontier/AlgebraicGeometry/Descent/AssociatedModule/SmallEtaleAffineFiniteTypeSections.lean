@@ -173,7 +173,7 @@ theorem module_finite_sections_affineChartModule_of_isFiniteTypeOnSite
     (affineChartPresheaf B S hS G)
     (fun a => bijective_restrictionBaseChange_affineChartModule B S hS G hG a)
     (I := Σ X : SmallAffineEtale B S hS, {g : X ⟶ W // T.arrows g})
-    (V := fun x => x.1) (f := fun x => x.2.1) ?_ ?_
+    (V := fun x => x.1) (f := fun x => x.2.val) ?_ ?_
   · refine (SmallAffineEtale.topology B S hS).superset_covering ?_ hTmem
     intro Z g hg
     exact Sieve.ofArrows_mk _ _ (⟨Z, g, hg⟩ :

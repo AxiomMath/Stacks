@@ -425,8 +425,8 @@ theorem exists_dense_isOpenSubspace_isIso_of_isBirational
   let T := BigFppfOver.toScheme B S hS
   let hdenseX := hasDenseRepresentableOpenSubspace_of_isDecentSpace B S hS hX hdecentX
   let hdenseY := hasDenseRepresentableOpenSubspace_of_isDecentSpace B S hS hY hdecentY
-  have hsoberX := stacksSober_points_of_isDecentSpace B S hS hX hdecentX
-  have _ : QuasiSober (points B S hS X) := (stacksSober_iff_t0_and_quasiSober.mp hsoberX).2
+  have hsoberX := t0Space_and_quasiSober_points_of_isDecentSpace B S hS hX hdecentX
+  have _ : QuasiSober (points B S hS X) := hsoberX.2
   -- The two dense representable open charts.
   obtain ⟨A₀, u₀, hu₀, hu₀dense⟩ := exists_isOpenImmersion_denseRange B S hS hdenseX
   obtain ⟨C, v, hv, hvdense⟩ := exists_isOpenImmersion_denseRange B S hS hdenseY

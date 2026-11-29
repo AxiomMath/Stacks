@@ -526,7 +526,7 @@ private lemma not_isPrecomplete_m' (hchar : ∀ i : ℕ, ((blockDeg i : ℕ) : T
     rw [SModEq.sub_mem]
     have hdif : blockPoly T M - blockPoly T M' ∈ T.m ^ M := by
       refine (MvPolynomial.mem_pow_idealOfVars_iff' M _).2 fun ν hν => ?_
-      rw [MvPolynomial.coeff_sub, coeff_blockPoly_eq_coeff_blockSeries T M hν,
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_blockPoly_eq_coeff_blockSeries T M hν,
         coeff_blockPoly_eq_coeff_blockSeries T M' (by omega), sub_self]
     have hsub : blockApprox T M - blockApprox T M' =
         AdicCompletion.of T.n T.A

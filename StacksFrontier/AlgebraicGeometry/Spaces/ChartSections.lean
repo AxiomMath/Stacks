@@ -129,7 +129,8 @@ noncomputable abbrev chartRing (U : SmallEtale B S hS F) : Type u :=
 
 Only `mul_comm` is added to the ambient `Ring` instance, so that instance remains syntactically
 the one over which the module sections of an `𝒪_F`-module are modules. -/
-noncomputable instance chartRing_commRing (U : SmallEtale B S hS F) :
+@[instance_reducible]
+noncomputable def chartRing_commRing (U : SmallEtale B S hS F) :
     CommRing (chartRing B S hS F hF U) :=
   letI r : Ring (chartRing B S hS F hF U) := inferInstance
   { r with

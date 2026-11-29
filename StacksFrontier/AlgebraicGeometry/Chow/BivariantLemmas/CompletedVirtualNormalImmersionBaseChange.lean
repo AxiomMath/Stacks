@@ -147,7 +147,7 @@ theorem completedVirtualNormalGysinClassOfOpen_cap_baseChange (V : X'.Opens)
     rw [Scheme.Opens.range_ι]
     change (i₂ ≫ f).base z ∈ U
     rw [sq.w, ← hU]
-    exact ((g' ≫ i').base z).2
+    exact ((g' ≫ i').base z).property
   let iW : Z' ⟶ (f ⁻¹ᵁ U).toScheme := IsOpenImmersion.lift (f ⁻¹ᵁ U).ι i₂ hrange
   have hW : iW ≫ (f ⁻¹ᵁ U).ι = i₂ := IsOpenImmersion.lift_fac _ _ _
   have commW : iW ≫ f ∣_ U = g' ≫ i' := by

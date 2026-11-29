@@ -119,7 +119,7 @@ structure IrreducibleOverScheme.Hom {S : Scheme.{u}} (X Y : IrreducibleOverSchem
   /-- The rational map is dominant. -/
   [isDominant : toRationalMap.IsDominant]
   /-- The rational map is an `S`-rational map. -/
-  [isOver : toRationalMap.IsOver S]
+  [isOver : toRationalMap.IsOver (X.toScheme ↘ S) (Y.toScheme ↘ S)]
 
 attribute [instance] IrreducibleOverScheme.Hom.isDominant IrreducibleOverScheme.Hom.isOver
 
@@ -137,8 +137,12 @@ maps, with composition of rational maps. -/
 noncomputable instance IrreducibleOverScheme.instCategory (S : Scheme.{u}) :
     Category (IrreducibleOverScheme S) where
   Hom := IrreducibleOverScheme.Hom
-  id X := ⟨Scheme.RationalMap.id X.toScheme⟩
-  comp f g := ⟨f.toRationalMap.comp g.toRationalMap⟩
+  id X :=
+    { toRationalMap := Scheme.RationalMap.id X.toScheme
+      isOver := Scheme.RationalMap.isOver_iff.mpr (Scheme.RationalMap.id_compHom _) }
+  comp f g :=
+    { toRationalMap := f.toRationalMap.comp g.toRationalMap
+      isOver := Scheme.RationalMap.isOver_comp _ f.isOver _ g.isOver }
   id_comp f := IrreducibleOverScheme.Hom.ext _ _ (Scheme.RationalMap.id_comp f.toRationalMap)
   comp_id f := IrreducibleOverScheme.Hom.ext _ _ (Scheme.RationalMap.comp_id f.toRationalMap)
   assoc f g h := IrreducibleOverScheme.Hom.ext _ _
@@ -180,12 +184,13 @@ dominant `S`-rational maps. -/
 theorem dominantBirationalOver_iff [X.Over S] [Y.Over S] [IrreducibleSpace X]
     [IrreducibleSpace Y] :
     DominantBirationalOver S X Y ↔
-      ∃ (f : X ⤏ Y) (g : Y ⤏ X) (_ : f.IsDominant) (_ : g.IsDominant) (_ : f.IsOver S)
-        (_ : g.IsOver S), f.comp g = RationalMap.id X ∧ g.comp f = RationalMap.id Y := by
+      ∃ (f : X ⤏ Y) (g : Y ⤏ X) (_ : f.IsDominant) (_ : g.IsDominant)
+        (_ : f.IsOver (X ↘ S) (Y ↘ S)) (_ : g.IsOver (Y ↘ S) (X ↘ S)),
+        f.comp g = RationalMap.id X ∧ g.comp f = RationalMap.id Y := by
   constructor
   · rintro ⟨e⟩
     exact ⟨e.hom.toRationalMap, e.inv.toRationalMap, inferInstance, inferInstance,
-      inferInstance, inferInstance,
+      e.hom.isOver, e.inv.isOver,
       congrArg IrreducibleOverScheme.Hom.toRationalMap e.hom_inv_id,
       congrArg IrreducibleOverScheme.Hom.toRationalMap e.inv_hom_id⟩
   · rintro ⟨f, g, _, _, _, _, h₁, h₂⟩
@@ -237,15 +242,8 @@ theorem dominantBirationalOver_of_partialIso [X.Over S] [Y.Over S] [IrreducibleS
     DominantBirationalOver S X Y := by
   have := p.isDominant_toPartialMap_hom
   have := p.symm.isDominant_toPartialMap_hom
-  have : p.toPartialMap.IsOver S :=
-    ⟨show (p.iso.hom ≫ p.target.ι) ≫ Y ↘ S = p.source.toScheme ↘ S by
-      simpa [PartialIso.IsOver] using hp⟩
-  have : p.symm.toPartialMap.IsOver S :=
-    ⟨show (p.iso.inv ≫ p.source.ι) ≫ X ↘ S = p.target.toScheme ↘ S by
-      have hp' : p.iso.hom ≫ p.target.ι ≫ Y ↘ S = p.source.ι ≫ X ↘ S := hp
-      have h : p.iso.inv ≫ p.source.ι ≫ X ↘ S = p.target.ι ≫ Y ↘ S := by
-        rw [← hp', Iso.inv_hom_id_assoc]
-      simpa using h⟩
+  have : p.toPartialMap.IsOver (X ↘ S) (Y ↘ S) := ⟨(Category.assoc _ _ _).trans hp⟩
+  have : p.symm.toPartialMap.IsOver (Y ↘ S) (X ↘ S) := ⟨(Category.assoc _ _ _).trans hp.symm⟩
   exact dominantBirationalOver_iff.2 ⟨p.toRationalMap, p.symm.toRationalMap, inferInstance,
     inferInstance, inferInstance, inferInstance, p.toRationalMap_comp_symm,
     p.symm.toRationalMap_comp_symm⟩
@@ -310,7 +308,7 @@ private theorem exists_iso_of_retractions {A : X.Opens} {B : Y.Opens}
   have rα : Set.range (X.homOfLE hUW ≫ a ≫ B.ι) ⊆ Set.range V.ι := by
     rintro _ ⟨x, rfl⟩
     rw [V.range_ι]
-    obtain ⟨z, hz, hzx⟩ := x.2.2
+    obtain ⟨z, hz, hzx⟩ := x.property.2
     have e1 : (X.homOfLE hU ≫ A.ι) x = U.ι x := by rw [homOfLE_ι]
     have hz' : X.homOfLE hU x = z := A.ι.isOpenEmbedding.injective
       ((Scheme.Hom.comp_apply _ _ _).symm.trans (e1.trans hzx.symm))
@@ -322,11 +320,11 @@ private theorem exists_iso_of_retractions {A : X.Opens} {B : Y.Opens}
     · refine ⟨a (X.homOfLE hUW x), ?_, by simp⟩
       change ψ (a _) ∈ W₁
       rw [pa']
-      exact (X.homOfLE hUW x).2
+      exact (X.homOfLE hUW x).property
   have rβ : Set.range (Y.homOfLE hVW ≫ b ≫ A.ι) ⊆ Set.range U.ι := by
     rintro _ ⟨y, rfl⟩
     rw [U.range_ι]
-    obtain ⟨z, hz, hzy⟩ := y.2.2
+    obtain ⟨z, hz, hzy⟩ := y.property.2
     have e1 : (Y.homOfLE hV ≫ B.ι) y = V.ι y := by rw [homOfLE_ι]
     have hz' : Y.homOfLE hV y = z := B.ι.isOpenEmbedding.injective
       ((Scheme.Hom.comp_apply _ _ _).symm.trans (e1.trans hzy.symm))
@@ -338,7 +336,7 @@ private theorem exists_iso_of_retractions {A : X.Opens} {B : Y.Opens}
     · refine ⟨b (Y.homOfLE hVW y), ?_, by simp⟩
       change φ (b _) ∈ W₂
       rw [pb']
-      exact (Y.homOfLE hVW y).2
+      exact (Y.homOfLE hVW y).property
   set α := IsOpenImmersion.lift V.ι _ rα
   set β := IsOpenImmersion.lift U.ι _ rβ
   have hα : α ≫ V.ι = X.homOfLE hUW ≫ a ≫ B.ι := IsOpenImmersion.lift_fac _ _ _
@@ -372,15 +370,15 @@ private theorem exists_partialIso_of_comp_eq_id [IrreducibleSpace X] [Irreducibl
   obtain ⟨V, hU, e, he⟩ := exists_iso_of_retractions F.hom G.hom k₁ a ha ha' k₂ b hb hb'
   have hpre : ((F.hom ⁻¹ᵁ W₂ : F.domain.toScheme.Opens) : Set F.domain.toScheme).Nonempty := by
     obtain ⟨_, hz, ⟨z, rfl⟩⟩ :=
-      F.hom.denseRange.inter_open_nonempty _ W₂.2 hW₂.nonempty
+      F.hom.denseRange.inter_open_nonempty _ W₂.is_open' hW₂.nonempty
     exact ⟨z, hz⟩
   have hUne : ((W₁ ⊓ F.domain.ι ''ᵁ F.hom ⁻¹ᵁ W₂ : X.Opens) : Set X).Nonempty := by
-    obtain ⟨x, hx₁, hx₂⟩ := hW₁.inter_open_nonempty _ (F.domain.ι ''ᵁ F.hom ⁻¹ᵁ W₂).2
+    obtain ⟨x, hx₁, hx₂⟩ := hW₁.inter_open_nonempty _ (F.domain.ι ''ᵁ F.hom ⁻¹ᵁ W₂).is_open'
       (hpre.image _)
     exact ⟨x, hx₂, hx₁⟩
   obtain ⟨x, hx⟩ := hUne
-  have hVne : (V : Set Y).Nonempty := ⟨_, (e.hom ⟨x, hx⟩).2⟩
-  exact ⟨⟨_, (TopologicalSpace.Opens.isOpen _).dense ⟨x, hx⟩, V, V.2.dense hVne, e⟩, hU, he⟩
+  have hVne : (V : Set Y).Nonempty := ⟨_, (e.hom ⟨x, hx⟩).property⟩
+  exact ⟨⟨_, (TopologicalSpace.Opens.isOpen _).dense ⟨x, hx⟩, V, V.is_open'.dense hVne, e⟩, hU, he⟩
 
 /-- For irreducible schemes, birationality in the sense of mutually inverse dominant rational
 maps agrees with the existence of an isomorphism of dense open subschemes. -/
@@ -401,10 +399,10 @@ theorem dominantBirationalOver_iff_birationalOver [X.Over S] [Y.Over S] [Irreduc
     DominantBirationalOver S X Y ↔ BirationalOver (X ↘ S) (Y ↘ S) := by
   refine ⟨fun h => ?_, fun ⟨p, hp⟩ => dominantBirationalOver_of_partialIso p hp⟩
   obtain ⟨f, g, _, _, _, _, h₁, h₂⟩ := dominantBirationalOver_iff.1 h
-  obtain ⟨F, hF, rfl⟩ := f.exists_partialMap_over S
+  obtain ⟨F, hF, rfl⟩ := f.exists_partialMap_over (X ↘ S) (Y ↘ S)
   obtain ⟨G, rfl⟩ := PartialMap.toRationalMap_surjective g
   obtain ⟨p, hp, hpF⟩ := exists_partialIso_of_comp_eq_id F G h₁ h₂
-  have hF' : F.hom ≫ Y ↘ S = F.domain.ι ≫ X ↘ S := PartialMap.isOver_iff.1 hF
+  have hF' : F.hom ≫ Y ↘ S = F.domain.ι ≫ X ↘ S := hF.over
   refine ⟨p, ?_⟩
   change p.iso.hom ≫ p.target.ι ≫ Y ↘ S = p.source.ι ≫ X ↘ S
   rw [← Category.assoc, hpF, Category.assoc, hF', ← Category.assoc, homOfLE_ι]

@@ -107,8 +107,8 @@ theorem adicFiltration_le_comap_globalSmul (F : X.Modules) (j e : ℕ) :
         (adicFiltration p (Ideal.span {π}) (j + e) F) := by
   refine (idealPowerMultiple_le_iff _ j F _).2 fun U => ?_
   intro x hx
-  change (globalSmul (baseScalarMap p π ^ e) F).app U.1 x ∈
-    (adicFiltration p (Ideal.span {π}) (j + e) F).toSubmodule.obj (op U.1)
+  change (globalSmul (baseScalarMap p π ^ e) F).app U.val x ∈
+    (adicFiltration p (Ideal.span {π}) (j + e) F).toSubmodule.obj (op U.val)
   rw [globalSmul_app]
   have hmem := restrictMemIdealPow_baseScalarMap p e
     (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self π) e) U

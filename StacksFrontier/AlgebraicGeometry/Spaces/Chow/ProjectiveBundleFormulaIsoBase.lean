@@ -41,7 +41,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
 /-- **Proper pushforward along the identity is the identity**, on coefficient families. -/
 theorem properCyclePushforward_id_coe (hB : 𝟙 X ≫ sX = sX)
     (hq : IsQuasiCompact D.site D.base D.base_mem (𝟙 X)) (k : ℤ) (α : CycleGroup D sX k) :
-    (properCyclePushforward D sX hX sX hX hB hq k α).1 = α.1 := by
+    (properCyclePushforward D sX hX sX hX hB hq k α).val = α.val := by
   classical
   funext Z'
   have hc := IntegralClosedSubspace.closureImage_id D hX.1 (D.isDecentSpace_of_isGood sX hX)
@@ -104,7 +104,7 @@ theorem bundleFormulaSurjective_of_isIso :
   change chowClassCanonical.{u + 1} D sP hP N _ = chowClassCanonical.{u + 1} D sP hP N β
   congr 1
   refine Subtype.ext ?_
-  have h1 := congrArg (fun ψ => (ψ β).1)
+  have h1 := congrArg (fun ψ => (ψ β).val)
     (flatPullbackMap_comp D sP hP sX hX sP hP π (inv π) hπB hψB 0 0 hflat hrel hψ.1 hψ.2 N N
       (by simp))
   refine (Eq.trans ?_ h1.symm).trans ((flatPullbackMap_coe_congr D sP hP sP hP

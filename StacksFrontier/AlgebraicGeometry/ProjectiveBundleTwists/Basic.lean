@@ -246,7 +246,8 @@ def projectiveBundleTwistDataOfQuasicoherent :
 theorem isInvertible_projectiveBundleTwistOfQuasicoherent (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (schemeProjectiveBundle E (isQuasicoherentPieces_of_isQuasicoherent E)).scheme.presheaf
-      (schemeProjectiveBundle E (isQuasicoherentPieces_of_isQuasicoherent E)).scheme.ringCatSheaf.2
+      (schemeProjectiveBundle E
+          (isQuasicoherentPieces_of_isQuasicoherent E)).scheme.ringCatSheaf.property
       (projectiveBundleTwist E (isQuasicoherentPieces_of_isQuasicoherent E) n) :=
   isInvertible_projectiveBundleTwist E (isQuasicoherentPieces_of_isQuasicoherent E) n
 
@@ -292,7 +293,7 @@ over its degree-zero part on every affine open. -/
 theorem isInvertible_twistOfQuasicoherent (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (projectiveBundleOfQuasicoherent E).presheaf
-      (projectiveBundleOfQuasicoherent E).ringCatSheaf.2 (twistOfQuasicoherent E n) :=
+      (projectiveBundleOfQuasicoherent E).ringCatSheaf.property (twistOfQuasicoherent E n) :=
   isInvertible_projectiveBundleTwistOfQuasicoherent E n
 
 end Definition01OB
@@ -335,7 +336,7 @@ def bundleTwist (n : ℤ) : (Stacks.RelativeProj.projectiveBundle X E).Modules :
 theorem isInvertible_bundleTwist (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.RelativeProj.projectiveBundle X E).presheaf
-      (Stacks.RelativeProj.projectiveBundle X E).ringCatSheaf.2 (bundleTwist E hqc n) :=
+      (Stacks.RelativeProj.projectiveBundle X E).ringCatSheaf.property (bundleTwist E hqc n) :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
     (@Stacks.Modules.isInvertible_pullback _ _ (bundleComparison E hqc).inv
       (projectiveBundleTwist E hqc n) (stacksIsInvertible_projectiveBundleTwist E hqc n))

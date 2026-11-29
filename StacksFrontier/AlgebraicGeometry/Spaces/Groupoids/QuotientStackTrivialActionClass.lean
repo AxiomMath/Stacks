@@ -135,12 +135,12 @@ under its restriction `f^* H` to the site localized at `X`, and let `α` identif
 Then the class of `F` in `H¹(f^* H)` is the restriction of the class of `P` in `H¹(H)`. -/
 theorem torsorIsoClassesEquivH1_eq_overMapH1Restrict (H : Sheaf (J.over Y) AddCommGrpCat.{t})
     (P : AbelianTorsor H) (F : AbelianTorsor ((J.overMapPullback AddCommGrpCat.{t} f).obj H))
-    (α : F.1.presheaf ⟶ (Over.map f).op ⋙ P.1.presheaf)
+    (α : F.val.presheaf ⟶ (Over.map f).op ⋙ P.val.presheaf)
     (hα : ∀ W, Function.Bijective (α.app W))
     (hact : ∀ (W : (Over X)ᵒᵖ) (h : H.obj.obj ((Over.map f).op.obj W))
-      (s : F.1.presheaf.obj W),
-      α.app W (F.1.act W (Multiplicative.ofAdd h) s) =
-        P.1.act ((Over.map f).op.obj W) (Multiplicative.ofAdd h) (α.app W s)) :
+      (s : F.val.presheaf.obj W),
+      α.app W (F.val.act W (Multiplicative.ofAdd h) s) =
+        P.val.act ((Over.map f).op.obj W) (Multiplicative.ofAdd h) (α.app W s)) :
     torsorIsoClassesEquivH1 _ (Quotient.mk (torsorSetoid _) F) =
       overMapH1Restrict J f H 1 (torsorIsoClassesEquivH1 H (Quotient.mk (torsorSetoid H) P)) := by
   let L := J.overMapPullback AddCommGrpCat.{t} f
@@ -178,7 +178,7 @@ bijection of Stacks 03AJ sends the trivial torsor to `0`. -/
 theorem torsorIsoClassesEquivH1_eq_zero_iff (H : Sheaf J AddCommGrpCat.{t})
     (F : AbelianTorsor H) :
     torsorIsoClassesEquivH1 H (Quotient.mk (torsorSetoid H) F) = 0 ↔
-      Nonempty (GlobalSections F.1.presheaf) := by
+      Nonempty (GlobalSections F.val.presheaf) := by
   constructor
   · intro h
     exact (torsor_class_eq_trivial_iff H F).1
@@ -460,26 +460,26 @@ def abelianTorsor (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
 /-- The sections of the torsor attached to an fppf `G`-torsor are the sections of its total
 space lying over the tautological section. -/
 theorem abelianTorsor_presheaf (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
-    T.abelianTorsor.1.presheaf = sliceSection T.total :=
+    T.abelianTorsor.val.presheaf = sliceSection T.total :=
   rfl
 
 /-- A morphism of fppf `G`-torsors identifies the sections of the source over a test object `W`
 of `(Sch/U)_fppf` with the sections of the target over `f_* W`. -/
 def Hom.sliceSectionsMap {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T ⟶ T') :
-    T.abelianTorsor.1.presheaf ⟶ (Over.map m.f).op ⋙ T'.abelianTorsor.1.presheaf where
-  app W := ↾fun s => ⟨m.g.app (op W.unop.left) s.1,
-    (ConcreteCategory.congr_hom (NatTrans.congr_app m.isPullback.w _) s.1).trans
-      (congrArg (· ≫ m.f) s.2)⟩
+    T.abelianTorsor.val.presheaf ⟶ (Over.map m.f).op ⋙ T'.abelianTorsor.val.presheaf where
+  app W := ↾fun s => ⟨m.g.app (op W.unop.left) s.val,
+    (ConcreteCategory.congr_hom (NatTrans.congr_app m.isPullback.w _) s.val).trans
+      (congrArg (· ≫ m.f) s.property)⟩
   naturality {W W'} k := by
     ext s
     refine Subtype.ext ?_
-    change m.g.app (op W'.unop.left) (T.total.left.map k.unop.left.op s.1) =
-      T'.total.left.map k.unop.left.op (m.g.app (op W.unop.left) s.1)
-    exact NatTrans.naturality_apply m.g k.unop.left.op s.1
+    change m.g.app (op W'.unop.left) (T.total.left.map k.unop.left.op s.val) =
+      T'.total.left.map k.unop.left.op (m.g.app (op W.unop.left) s.val)
+    exact NatTrans.naturality_apply m.g k.unop.left.op s.val
 
 theorem Hom.sliceSectionsMap_app_val {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
-    (m : T ⟶ T') (W : (Over T.U)ᵒᵖ) (s : T.abelianTorsor.1.presheaf.obj W) :
-    ((Hom.sliceSectionsMap m).app W s).1 = m.g.app (op W.unop.left) s.1 :=
+    (m : T ⟶ T') (W : (Over T.U)ᵒᵖ) (s : T.abelianTorsor.val.presheaf.obj W) :
+    ((Hom.sliceSectionsMap m).app W s).val = m.g.app (op W.unop.left) s.val :=
   rfl
 
 /-- The identification of sections along a morphism of fppf `G`-torsors is bijective: the total
@@ -489,8 +489,8 @@ theorem Hom.sliceSectionsMap_bijective {T T' : TorsorObj (isAlgebraicSpace_baseS
   have hpb := m.isPullback.map
     ((evaluation (BigFppfOver 𝒞 S hS)ᵒᵖ (Type u)).obj (op W.unop.left))
   refine ⟨fun s s' h => Subtype.ext (Types.ext_of_isPullback hpb (congrArg Subtype.val h)
-    (s.2.trans s'.2.symm)), fun y => ?_⟩
-  obtain ⟨s, hs1, hs2⟩ := Types.exists_of_isPullback hpb y.1 W.unop.hom y.2
+    (s.property.trans s'.property.symm)), fun y => ?_⟩
+  obtain ⟨s, hs1, hs2⟩ := Types.exists_of_isPullback hpb y.val W.unop.hom y.property
   exact ⟨⟨s, hs2⟩, Subtype.ext hs1⟩
 
 /-- The identification of the acting groups commutes with base change along a morphism of fppf
@@ -499,10 +499,10 @@ theorem Hom.actingGroupSectionEquiv_baseChange
     {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T ⟶ T') (W : (Over T.U)ᵒᵖ)
     (h : ((GroupAlgebraicSpace.pointsSheaf G).over T'.U).obj.obj ((Over.map m.f).op.obj W)) :
     ((GroupAlgebraicSpace.actingGroupSectionEquiv G T'.U T'.b).equiv ((Over.map m.f).op.obj W)
-        (Multiplicative.ofAdd h)).1 =
+        (Multiplicative.ofAdd h)).val =
       (groupBaseChange m.f m.comp_b).app (op W.unop.left)
         ((GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b).equiv W
-          (Multiplicative.ofAdd h)).1 := by
+          (Multiplicative.ofAdd h)).val := by
   let x := GroupAlgebraicSpace.sectionsMulEquiv G W.unop.left
     (GroupAlgebraicSpace.pointsOverMulEquiv G T.U W (Multiplicative.ofAdd h))
   change yonedaEquiv (pbLeft G (GroupAlgebraicSpace.pointsSliceMulEquiv G T'.U T'.b
@@ -516,17 +516,17 @@ theorem Hom.actingGroupSectionEquiv_baseChange
 theorem Hom.sliceSectionsMap_act {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
     (m : T ⟶ T') (W : (Over T.U)ᵒᵖ)
     (h : ((GroupAlgebraicSpace.pointsSheaf G).over T'.U).obj.obj ((Over.map m.f).op.obj W))
-    (s : T.abelianTorsor.1.presheaf.obj W) :
-    (Hom.sliceSectionsMap m).app W (T.abelianTorsor.1.act W (Multiplicative.ofAdd h) s) =
-      T'.abelianTorsor.1.act ((Over.map m.f).op.obj W) (Multiplicative.ofAdd h)
+    (s : T.abelianTorsor.val.presheaf.obj W) :
+    (Hom.sliceSectionsMap m).app W (T.abelianTorsor.val.act W (Multiplicative.ofAdd h) s) =
+      T'.abelianTorsor.val.act ((Over.map m.f).op.obj W) (Multiplicative.ofAdd h)
         ((Hom.sliceSectionsMap m).app W s) := by
   refine Subtype.ext ?_
   refine (Hom.map_smulSection m _ _
     ((((GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b).equiv W
-      (Multiplicative.ofAdd h)).2).trans s.2.symm)).trans ?_
+      (Multiplicative.ofAdd h)).property).trans s.property.symm)).trans ?_
   exact smulSection_congr (h' := (((GroupAlgebraicSpace.actingGroupSectionEquiv G T'.U T'.b).equiv
-      ((Over.map m.f).op.obj W) (Multiplicative.ofAdd h)).2).trans
-        ((Hom.sliceSectionsMap m).app W s).2.symm) _ _
+      ((Over.map m.f).op.obj W) (Multiplicative.ofAdd h)).property).trans
+        ((Hom.sliceSectionsMap m).app W s).property.symm) _ _
     (Hom.actingGroupSectionEquiv_baseChange m W h).symm rfl
 
 variable [∀ U : BigFppfOver 𝒞 S hS,
@@ -547,16 +547,16 @@ theorem h1Class_eq_zero_iff (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G)
   rw [h1Class, torsorIsoClassesEquivH1_eq_zero_iff, nonempty_globalSections_iff_sectionFamily]
   constructor
   · rintro ⟨s, -⟩
-    exact ⟨(s (op (Over.mk (𝟙 T.U)))).1, (s (op (Over.mk (𝟙 T.U)))).2⟩
+    exact ⟨(s (op (Over.mk (𝟙 T.U)))).val, (s (op (Over.mk (𝟙 T.U)))).property⟩
   · rintro ⟨x, hx⟩
-    let x' : T.abelianTorsor.1.presheaf.obj (op (Over.mk (𝟙 T.U))) := ⟨x, hx⟩
-    refine ⟨fun W => T.abelianTorsor.1.presheaf.map (Over.mkIdTerminal.from W.unop).op x', ?_⟩
+    let x' : T.abelianTorsor.val.presheaf.obj (op (Over.mk (𝟙 T.U))) := ⟨x, hx⟩
+    refine ⟨fun W => T.abelianTorsor.val.presheaf.map (Over.mkIdTerminal.from W.unop).op x', ?_⟩
     intro W W' k
-    change T.abelianTorsor.1.presheaf.map k
-        (T.abelianTorsor.1.presheaf.map (Over.mkIdTerminal.from W.unop).op x') =
-      T.abelianTorsor.1.presheaf.map (Over.mkIdTerminal.from W'.unop).op x'
+    change T.abelianTorsor.val.presheaf.map k
+        (T.abelianTorsor.val.presheaf.map (Over.mkIdTerminal.from W.unop).op x') =
+      T.abelianTorsor.val.presheaf.map (Over.mkIdTerminal.from W'.unop).op x'
     rw [← Functor.map_comp_apply]
-    exact congrArg (fun g => T.abelianTorsor.1.presheaf.map g x')
+    exact congrArg (fun g => T.abelianTorsor.val.presheaf.map g x')
       (Quiver.Hom.unop_inj (Over.mkIdTerminal.hom_ext _ _))
 
 attribute [local instance] Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overMapPullback
@@ -633,7 +633,7 @@ def quotientStackToTorsors :
         (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).obj ⥤
       TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G :=
   (quotientStackTorsorEquivalence (isAlgebraicSpace_baseS 𝒞 S hS) G
-      (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).1.hom.functor ⋙
+      (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).val.hom.functor ⋙
     TorsorWithMap.forget (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
 
 /-- The functor from `[S/G]` to fppf `G`-torsors lies over the big fppf site. -/
@@ -642,7 +642,7 @@ theorem quotientStackToTorsors_comp_torsorProjection :
       (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
         (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p :=
   (quotientStackTorsorEquivalence (isAlgebraicSpace_baseS 𝒞 S hS) G
-    (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).1.hom.w
+    (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).val.hom.w
 
 variable [G.IsCommutative]
   [∀ U : BigFppfOver 𝒞 S hS,

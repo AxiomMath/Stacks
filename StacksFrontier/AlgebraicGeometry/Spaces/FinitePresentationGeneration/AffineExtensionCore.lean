@@ -31,6 +31,15 @@ generate the relations among them (again 03DX(2)), while the sections of `H` ove
 cokernel of the sections of the two free modules, which gives bijectivity.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -280,7 +289,7 @@ theorem exists_isFinitePresentation_bijective_of_isTerminal
       rw [h00]
       exact PresheafOfModules.map_id_apply Q.val (op T₀) y
     rw [hmr, funext fun i : Xs => hres0 (i : Q.val.obj (op T₀))]
-    exact hR k k.2
+    exact hR k k.property
   refine ⟨cokernel ρ, Stacks.SheafOfModules.LocalCokernel.isFinitePresentation_cokernel
       (smallEtaleRingedSite B S hS X hX) ρ, cokernel.desc ρ φS hcond,
     SheafOfModules.sectionsMap (cokernel.π ρ)

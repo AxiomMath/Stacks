@@ -65,7 +65,7 @@ inclusion `A → A[∏ Mₙ]`. -/
 theorem difference_comp_limitIncl :
     (difference f hf hsq).comp (limitIncl f) =
       (TrivSqZeroExt.inlHom (R 0) (kernelProduct f hf hsq)).comp (limitBase f) :=
-  RingHom.ext fun r => (difference_eq_inl_iff f hf hsq (limitIncl f r)).2 r.2
+  RingHom.ext fun r => (difference_eq_inl_iff f hf hsq (limitIncl f r)).2 r.property
 
 /-- **`lim Rₙ = R̃ ×_{A[∏ Mₙ]} A`.** The inverse limit is the fibre product of the difference map
 `R̃ → A[∏ Mₙ]` and the inclusion `A → A[∏ Mₙ]`. -/

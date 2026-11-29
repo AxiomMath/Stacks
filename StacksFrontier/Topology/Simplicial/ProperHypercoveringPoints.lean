@@ -53,9 +53,9 @@ noncomputable def pullbackSelfHomeo {A B : LocallyQuasiCompactHausdorff.{u}} (f 
 /-- The presentation of the fibre product records the two projections. -/
 theorem pullbackSelfHomeo_apply {A B : LocallyQuasiCompactHausdorff.{u}} (f : A ⟶ B)
     (z : (pullback f f).obj) :
-    (pullbackSelfHomeo f z).1 = ((pullback.fst f f : _ → _) z, (pullback.snd f f : _ → _) z) := by
+    (pullbackSelfHomeo f z).val = ((pullback.fst f f : _ → _) z, (pullback.snd f f : _ → _) z) := by
   let hc := (IsPullback.of_hasPullback f f).map locallyQuasiCompactHausdorffToTop
-  change ((TopCat.pullbackIsoProdSubtype _ _).hom (hc.isoPullback.hom z)).1 = _
+  change ((TopCat.pullbackIsoProdSubtype _ _).hom (hc.isoPullback.hom z)).val = _
   rw [TopCat.pullbackIsoProdSubtype_hom_apply]
   have h1 := ConcreteCategory.congr_hom hc.isoPullback_hom_fst z
   have h2 := ConcreteCategory.congr_hom hc.isoPullback_hom_snd z
@@ -70,13 +70,11 @@ proper. -/
 theorem isProperMap_firstMatchingArrow :
     _root_.IsProperMap ((SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom :
       _ → _) :=
-  isProperMap_of_isProperMap
-    (ConcreteCategory.hom (SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom).continuous
-    hyp.map_one.1
+  hyp.map_one.1
 
 /-- The augmentation in degree zero of a proper hypercovering, in Mathlib's sense of proper. -/
 theorem isProperMap_app_zero : _root_.IsProperMap (a.app (op ⦋0⦌) : _ → _) :=
-  isProperMap_of_isProperMap (ConcreteCategory.hom (a.app (op ⦋0⦌))).continuous hyp.map_zero.1
+  hyp.map_zero.1
 
 omit hyp in
 /-- The face `δ j` of a `1`-simplex is its vertex `1 - j`. -/
@@ -95,7 +93,7 @@ omit hyp in
 a subspace of `U_0 × U_0`, is the pair of vertex maps. -/
 theorem pullbackSelfHomeo_firstMatchingArrow (w : (Y.obj (op ⦋1⦌)).obj) :
     (pullbackSelfHomeo (a.app (op ⦋0⦌))
-      ((SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom w)).1 =
+      ((SimplicialObject.Augmented.firstMatchingArrow ⟨Y, X, a⟩).hom w)).val =
       (vertex (U Y) 0 w, vertex (U Y) 1 w) := by
   rw [pullbackSelfHomeo_apply]
   have h1 := ConcreteCategory.congr_hom
@@ -118,7 +116,7 @@ theorem isClosedMap_vertices :
     funext w
     exact (pullbackSelfHomeo_firstMatchingArrow w).symm
   rw [e]
-  exact hP.isClosedMap_subtype_val.comp ((pullbackSelfHomeo _).isClosedMap.comp
+  exact hP.isClosedMap_subtypeVal.comp ((pullbackSelfHomeo _).isClosedMap.comp
     (isProperMap_firstMatchingArrow hyp).isClosedMap)
 
 /-- Two points of `U_0` with the same image in `X` are the vertices of a `1`-simplex. -/

@@ -231,14 +231,14 @@ private lemma localized_submodule_of_spanning
           obtain ⟨t, m, hm⟩ := hy
           obtain ⟨u, n, hn⟩ := hz
           refine ⟨u * t, ⟨(u : R) • m + (t : R) • n, ?_⟩, ?_⟩
-          · exact add_mem (M₀.smul_mem _ m.2) (M₀.smul_mem _ n.2)
+          · exact add_mem (M₀.smul_mem _ m.property) (M₀.smul_mem _ n.property)
           · change ((u : R) * (t : R)) • (y + z) = _
             rw [mul_smul, smul_add, smul_add, hm]
             rw [smul_comm (u : R) (t : R) z, hn]
       | smul a y _ hy =>
           obtain ⟨⟨b, t⟩, hbt⟩ := IsLocalization.surj T a
           obtain ⟨u, m, hm⟩ := hy
-          refine ⟨t * u, ⟨(b : R) • m, M₀.smul_mem _ m.2⟩, ?_⟩
+          refine ⟨t * u, ⟨(b : R) • m, M₀.smul_mem _ m.property⟩, ?_⟩
           change ((t * u : T) : R) • (a • y) = _
           calc
             ((t * u : T) : R) • (a • y) =
@@ -275,10 +275,10 @@ private lemma localizedModule_of_localUnits
   refine ⟨fun r => (Module.End.isUnit_iff _).2 (hunit r), ?_, ?_⟩
   · intro y
     obtain ⟨⟨x, s⟩, hs⟩ := IsLocalizedModule.surj S f y
-    exact ⟨⟨x, ⟨s, hS s.2⟩⟩, hs⟩
+    exact ⟨⟨x, ⟨s, hS s.property⟩⟩, hs⟩
   · intro x y hxy
     obtain ⟨s, hs⟩ := IsLocalizedModule.exists_of_eq (S := S) (f := f) hxy
-    exact ⟨⟨s, hS s.2⟩, hs⟩
+    exact ⟨⟨s, hS s.property⟩, hs⟩
 
 private lemma isLocalizedModule_of_bijective_smul
     {R : Type*} [CommRing R] {M M' : Type*} [AddCommGroup M] [Module R M]

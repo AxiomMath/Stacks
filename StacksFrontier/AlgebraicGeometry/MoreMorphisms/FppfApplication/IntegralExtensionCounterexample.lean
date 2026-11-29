@@ -234,7 +234,7 @@ lemma D_ovl_le_D_pows (n : ℕ) : D.{u} (ovl n) ≤ D.{u} pows := by
   intro x hx
   rw [mem_D] at hx ⊢
   intro hp
-  exact hx (((show PrimeSpectrum Base.{u} from x).2.pow_mem_iff_mem (n + 1)
+  exact hx (((show PrimeSpectrum Base.{u} from x).isPrime.pow_mem_iff_mem (n + 1)
     (Nat.succ_pos n)).mp (pows_mul_ovl n ▸ Ideal.mul_mem_right _ _ hp))
 
 /-- The element `pows` is invertible on the overlap `Df ⊓ Wo`. -/
@@ -251,7 +251,7 @@ lemma le_of_eq_scale_pows {n N : ℕ} (L : Type u) [CommRing L] [Algebra (Sq Bas
     n ≤ N := by
   obtain ⟨c, hc⟩ := IsLocalization.exists_of_eq (M := Submonoid.powers
     (algebraMap Base.{u} (Sq Base.{u}) (ovl n))) hy
-  obtain ⟨k, hk⟩ := c.2
+  obtain ⟨k, hk⟩ := c.property
   rw [← hk] at hc
   have hsnd := congrArg Ext.snd hc
   simp only [Stacks.SqZero.algebraMap_pow_eq, Stacks.SqZero.snd_mul, Ext.fst_mk, Ext.snd_mk,

@@ -14,6 +14,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.Monomorphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.Points
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsBaseChange
 public import StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Finiteness of the relation fibres of an algebraic space above a point
@@ -366,14 +367,14 @@ private theorem isOpenImmersion_of_mono_of_etale_over_field {k : Type u} [Field 
   have : Mono (g ≫ e.hom) := inferInstance
   obtain ⟨J, eT, hfac⟩ := exists_iso_coproduct_spec_of_mono K (g ≫ e.hom)
   have hinc : _root_.AlgebraicGeometry.IsOpenImmersion
-      (Sigma.desc fun j : J ↦ Sigma.ι (fun i : I ↦ Spec (.of (K i))) j.1) := by
+      (Sigma.desc fun j : J ↦ Sigma.ι (fun i : I ↦ Spec (.of (K i))) j.val) := by
     apply isOpenImmersion_sigmaDesc
     intro i j hij
     simpa [Function.onFun_apply, disjoint_iff, TopologicalSpace.Opens.ext_iff] using
-      disjoint_opensRange_sigmaι (fun i : I ↦ Spec (.of (K i))) i.1 j.1
+      disjoint_opensRange_sigmaι (fun i : I ↦ Spec (.of (K i))) i.val j.val
         fun h ↦ hij (Subtype.ext h)
   have hcomp : eT.hom ≫ (Sigma.desc fun j : J ↦
-      Sigma.ι (fun i : I ↦ Spec (.of (K i))) j.1) ≫ e.inv = g := by
+      Sigma.ι (fun i : I ↦ Spec (.of (K i))) j.val) ≫ e.inv = g := by
     rw [← Category.assoc, hfac, Category.assoc, e.hom_inv_id, Category.comp_id]
   rw [← hcomp]
   infer_instance

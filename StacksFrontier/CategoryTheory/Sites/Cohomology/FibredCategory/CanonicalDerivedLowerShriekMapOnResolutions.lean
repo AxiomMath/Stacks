@@ -42,6 +42,51 @@ the underived ones.
 * [Stacks Project, Tag 08PD](https://stacks.math.columbia.edu/tag/08PD)
 -/
 
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.abelianInverseImage_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.abelianInverseImage_isRightAdjoint
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.abelianInverseImage_preservesFiniteColimits'
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.abelianLowerShriek_additive
+open Stacks.Sites.FibredCategory.MorphismSituation in
+attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
+  hasPointwiseLeftDerivedFunctor_sourceAbelianLowerShriekOnHomotopy
+  hasPointwiseLeftDerivedFunctor_totalAbelianLowerShriekOnHomotopy
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifyBaseTopology
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifySourceTopology
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifyTotalTopology
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.hasWeakSheafifyTotalTopology
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.isGrothendieckAbelian_baseSheaves
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.isGrothendieckAbelian_totalSheaves
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.p'Cocontinuous
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.p'Continuous
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.p'InverseImage_isRightAdjoint
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.pCocontinuous
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.pContinuous
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.pInverseImage_isRightAdjoint
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.small_source
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.small_total
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.sourceAbelianInverseImage_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.sourceAbelianInverseImage_preservesFiniteColimits
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.sourceAbelianLowerShriek_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.totalAbelianInverseImage_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.totalAbelianInverseImage_preservesFiniteColimits
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.totalAbelianLowerShriek_additive
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.uCocontinuous
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.uContinuous
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
@@ -246,8 +291,7 @@ theorem liftCondition_extendLift (R : A ⥤ A') [R.Additive] {F : A} {F' : A'} (
         P'.π.f 0 ≫ t ≫ R.map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).inv :=
       (congrArg (ψ.f 0 ≫ ·) (R.map_comp _ _)).trans
         ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h0).trans (Category.assoc _ _ _)))
-    exact (congrArg (_ ≫ ·) h1).trans (congrArg (_ ≫ ·)
-      ((congrArg (P'.π.f 0 ≫ ·) (Iso.inv_hom_id_assoc _ _).symm).trans (Category.assoc _ _ _).symm))
+    rw [← h1, R.map_comp]
   · exact (R.map_isZero (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 F n
       hn)).eq_of_tgt _ _
 

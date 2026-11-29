@@ -186,9 +186,9 @@ public theorem exists_properRefinement (U : B.Schemes) (R : Presieve U)
     obtain ⟨J, W₀, p, V, j, hJ, hp, hps, hpfp, -, hj, hcov, hfac⟩ :=
       exists_finitePresentation_proper_refinement_of_isHCovering _ _ hpb
     have hW : W₀.size < B.cutoff := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p
-      (Scheme.size_lt_of_isOpenImmersion O.ι U.2)
+      (Scheme.size_lt_of_isOpenImmersion O.ι U.property)
     let W : B.Schemes := ⟨W₀, hW⟩
-    let f : W ⟶ B.obj O.toScheme (Scheme.size_lt_of_isOpenImmersion O.ι U.2) := ⟨p⟩
+    let f : W ⟶ B.obj O.toScheme (Scheme.size_lt_of_isOpenImmersion O.ι U.property) := ⟨p⟩
     refine ⟨W, f, hp, ?_, J, V, j, hj, hcov, fun k => ?_⟩
     · have hs : (PreZeroHypercover.singleton.{u + 1} f).presieve₀ = Presieve.singleton f := by
         simp

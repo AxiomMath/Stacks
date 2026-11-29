@@ -497,7 +497,7 @@ def fieldStageDirectImageHom (l : FExt k K) :
     (smallEtaleBaseChange i.left).obj ((fieldStageSystem Yb K).obj (op l)) ⟶
       (fieldStageSystem Y K).obj (op l) :=
   MorphismProperty.Over.homMk
-    (pullback.lift (pullback.fst _ i.left ≫ pullback.fst (spectrumMap k l.1) Yb.hom)
+    (pullback.lift (pullback.fst _ i.left ≫ pullback.fst (spectrumMap k l.val) Yb.hom)
       (pullback.snd _ i.left) (by
         have chain : ∀ {A B C D E F : Scheme.{u}} {f₁ : A ⟶ B} {f₂ : B ⟶ C} {s : C ⟶ D}
             {w : B ⟶ E} {y : E ⟶ D} {s₁ : A ⟶ F} {ι : F ⟶ E} {yh : F ⟶ D},
@@ -513,11 +513,11 @@ def fieldStageDirectImageInv (l : FExt k K) :
       (smallEtaleBaseChange i.left).obj ((fieldStageSystem Yb K).obj (op l)) :=
   MorphismProperty.Over.homMk
     (pullback.lift
-      (pullback.lift (pullback.fst (spectrumMap k l.1) Y.hom)
-        (pullback.snd (spectrumMap k l.1) Y.hom ≫ i.left)
+      (pullback.lift (pullback.fst (spectrumMap k l.val) Y.hom)
+        (pullback.snd (spectrumMap k l.val) Y.hom ≫ i.left)
         (pullback.condition.trans ((Category.assoc _ _ _).trans
           (congrArg (_ ≫ ·) (Over.w i))).symm))
-      (pullback.snd (spectrumMap k l.1) Y.hom) (pullback.lift_snd _ _ _))
+      (pullback.snd (spectrumMap k l.val) Y.hom) (pullback.lift_snd _ _ _))
     (pullback.lift_snd _ _ _) trivial
 
 /-- `Ȳ_E ×_Ȳ Y ⟶ Y_E ⟶ Ȳ_E ×_Ȳ Y` is the identity. -/

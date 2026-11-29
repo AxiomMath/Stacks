@@ -150,7 +150,7 @@ public lemma sectionsToCochain_π (F : Cᵒᵖ ⥤ AddCommGrpCat.{a}) (s : F.obj
 the family of its restrictions. -/
 public lemma d_sectionsToCochain (F : Cᵒᵖ ⥤ AddCommGrpCat.{a}) (s : F.obj (op X)) :
     (cechComplex E F).d 0 1 (sectionsToCochain E F s) = 0 :=
-  (differential_eq_zero_iff E F _).2 (cechRestriction E F s).2
+  (differential_eq_zero_iff E F _).2 (cechRestriction E F s).property
 
 /-- Restriction to the degree-zero Čech cochain group is natural in the abelian presheaf. -/
 public lemma sectionsToCochain_naturality {F G : Cᵒᵖ ⥤ AddCommGrpCat.{a}} (φ : F ⟶ G) :
@@ -306,7 +306,7 @@ public noncomputable def cechCohomologyZeroFunctorIso (hE : E.sieve₀ ∈ J U) 
     Stacks.CechComparison.sheafIncl J ⋙ cechCohomologyZeroFunctor.{u, u, u, u} E ≅
       Stacks.CechComparison.sheafIncl J ⋙ sectionsFunctor U :=
   Functor.isoWhiskerLeft (Stacks.CechComparison.sheafIncl J)
-      (eqToIso ((cechCohomologyDeltaFunctor.{u, u, u, u} E).2 0)) ≪≫
+      (eqToIso ((cechCohomologyDeltaFunctor.{u, u, u, u} E).property 0)) ≪≫
     (cechAugmentationIso.{u, u, u, u} E J hE).symm
 
 /-- **The abutment of the Čech-to-cohomology spectral sequence.** The right derived functors

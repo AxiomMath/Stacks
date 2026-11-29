@@ -132,13 +132,14 @@ the fibre category over `U` is the disjoint union over the morphisms `b : U ⟶ 
 categories of invertible modules on `X_U`. -/
 theorem picardStackBasedCategory_fiber_hom_structure {U : BigFppfOver B S hS}
     {A C : (picardStackBasedCategory s).p.Fiber U} (φ : A ⟶ C) :
-    (schemeSpaceFunctor B S hS).map (eqToHom (A.2.trans C.2.symm)) ≫ (C.1 : PicardObject s).T.hom =
-      (A.1 : PicardObject s).T.hom := by
-  have hφ : (picardStackBasedCategory s).p.IsHomLift (𝟙 U) φ.1 := φ.2
-  have h := IsHomLift.fac' (picardStackBasedCategory s).p (𝟙 U) φ.1
+    (schemeSpaceFunctor B S hS).map (eqToHom
+        (A.property.trans C.property.symm)) ≫ (C.val : PicardObject s).T.hom =
+      (A.val : PicardObject s).T.hom := by
+  have hφ : (picardStackBasedCategory s).p.IsHomLift (𝟙 U) φ.val := φ.property
+  have h := IsHomLift.fac' (picardStackBasedCategory s).p (𝟙 U) φ.val
   simp only [Category.id_comp, eqToHom_trans] at h
-  rw [← CostructuredArrow.w (show PicardHom A.1 C.1 from φ.1).base]
-  exact congrArg (fun k ↦ (schemeSpaceFunctor B S hS).map k ≫ (C.1 : PicardObject s).T.hom) h.symm
+  rw [← CostructuredArrow.w (show PicardHom A.val C.val from φ.val).base]
+  exact congrArg (fun k ↦ (schemeSpaceFunctor B S hS).map k ≫ (C.val : PicardObject s).T.hom) h.symm
 
 /-- **Section 0372, the fibre categories of `Picardstack_{X/B}` are groupoids.**  Every morphism
 of the fibre of `p : Picardstack_{X/B} ⟶ (Sch/S)_fppf` over a scheme `U` is an isomorphism. -/

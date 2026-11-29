@@ -312,7 +312,7 @@ theorem opensRange_exceptionalComplToModificationFibreAtInfinity :
   · rintro ⟨y, rfl⟩
     rw [← Scheme.Hom.comp_apply, exceptionalComplToModificationFibreAtInfinity_inclusion,
       Scheme.Hom.comp_apply]
-    exact y.2
+    exact y.property
   · intro hx
     have hx' : (modificationFibreAtInfinityIso ℐ f).hom x ∈
         Set.range ((fibreIdealAtInfinity ℐ).subschemeι ⁻¹ᵁ strictTransformComplAtInfinity ℐ).ι := by

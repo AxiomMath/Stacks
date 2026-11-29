@@ -92,7 +92,7 @@ theorem presheafSection_injective {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     congrArg (fun ψ => ψ.app (op U) ⟨ULift.up y, hy⟩) e.inv_hom_id
   have := congrArg (e.hom.app (op U)) h
   rw [hx', hy'] at this
-  exact congrArg (fun s => s.1.down) this
+  exact congrArg (fun s => s.val.down) this
 
 /-- A section over an object of the site with a single point has point-set image in `T` as soon
 as the image of that point lies in `T`. -/
@@ -239,9 +239,9 @@ theorem CompatibilityWitness.liftsAt_x' {V : BigFppfOver B S hS} {t : Triple c V
     (FormalSpace.presheafSection B S hS β₀ hβ) hval
   let E := Space.completionSheafIsoSubfunctor B S hS w.isAlgebraicSpace_V'.isSheaf
     (Space.pointsMap B S hS w.V' w.p ⁻¹' t.Z)
-  let γ₀ := (E.hom.app (op T') s').1.down
+  let γ₀ := (E.hom.app (op T') s').val.down
   have hγ₀ : Space.HasImageIn B S hS w.V' (Space.pointsMap B S hS w.V' w.p ⁻¹' t.Z) T' γ₀ :=
-    (E.hom.app (op T') s').2
+    (E.hom.app (op T') s').property
   have hsγ : FormalSpace.presheafSection B S hS γ₀ hγ₀ = s' :=
     congrArg (fun ψ => ψ.app (op T') s') E.hom_inv_id
   have hx'γ : Space.HasImageIn B S hS c.X' c.T' T' (w.x'.app (op T') γ₀) := by

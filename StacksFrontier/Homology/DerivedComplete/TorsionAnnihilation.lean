@@ -322,7 +322,7 @@ private theorem exists_shortExact_isAdicComplete_of_isDerivedCompleteModule
   let p : L ⟶ M := ModuleCat.ofHom φ
   have w : i ≫ p = 0 := by
     ext x
-    exact x.2
+    exact x.property
   have hS : (ShortComplex.mk i p w).ShortExact := by
     refine ShortComplex.ShortExact.mk' ?_ ?_ ?_
     · rw [ShortComplex.ShortExact.moduleCat_exact_iff_function_exact]

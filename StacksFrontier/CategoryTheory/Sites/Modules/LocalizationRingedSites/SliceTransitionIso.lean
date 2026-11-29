@@ -205,7 +205,7 @@ theorem isIso_siteTransitionPullback_app_of_locally
   exact f.isIso_siteTransitionPullback_app_of_coversTop R τ ψ ψ' hτ hunit M
     (GrothendieckTopology.coversTop_obj_subtype f.u Y.J X.J
       (Stacks.Sites.coversTop_obj_of_preservesFiniteLimits f.u Y.J X.J) _ hM)
-    (fun i ↦ i.2)
+    (fun i ↦ i.property)
 
 end AlgebraicGeometry.RingedSite.Hom
 

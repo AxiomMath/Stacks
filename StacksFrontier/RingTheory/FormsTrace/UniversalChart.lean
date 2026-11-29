@@ -235,7 +235,7 @@ private theorem factorsThrough_iff_range {T : Scheme.{u}} (U : (scheme.{u} d).Op
   constructor
   · rintro ⟨ĝ, rfl⟩ t
     rw [Scheme.Hom.comp_apply]
-    exact (ĝ t).2
+    exact (ĝ t).property
   · intro h
     have hr : Set.range f ⊆ Set.range U.ι := by
       rw [Scheme.Opens.range_ι]

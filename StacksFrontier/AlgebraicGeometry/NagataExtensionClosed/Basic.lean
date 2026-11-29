@@ -287,7 +287,7 @@ theorem image_mem_of_partialMap
   have hrange : Set.range (U.ι ≫ V.ι) ⊆ Set.range W.ι := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
-    exact hVW ⟨z.1.2, fun h ↦ z.2 (Subtype.ext h)⟩
+    exact hVW ⟨z.val.property, fun h ↦ z.property (Subtype.ext h)⟩
   let j : U.toScheme ⟶ W.toScheme := IsOpenImmersion.lift W.ι (U.ι ≫ V.ι) hrange
   have hj : j ≫ W.ι = U.ι ≫ V.ι := IsOpenImmersion.lift_fac _ _ _
   have hjaf : (j ≫ a) ≫ f = U.ι ≫ (V.ι ≫ q) := by
@@ -632,12 +632,12 @@ theorem exists_covBy_mem_of_mem_closure
     ⟨⟨x', hxU⟩, by change jj x' ∈ E; rw [hx']; exact hxE⟩
   obtain ⟨t, htE, htc⟩ := exists_closedPoint_mem_of_isConstructible hEU hne
   have hjm : jj m = y := Scheme.fromSpecStalk_closedPoint
-  have hty : jj t.1 ⤳ y :=
-    ((IsLocalRing.specializes_closedPoint t.1).map jj.continuous).trans (specializes_of_eq hjm)
-  have hne' : jj t.1 ≠ y := by
+  have hty : jj t.val ⤳ y :=
+    ((IsLocalRing.specializes_closedPoint t.val).map jj.continuous).trans (specializes_of_eq hjm)
+  have hne' : jj t.val ≠ y := by
     intro h
     exact hyE (h ▸ htE)
-  refine ⟨jj t.1, htE, ⟨⟨hty, ?_⟩, ?_⟩⟩
+  refine ⟨jj t.val, htE, ⟨⟨hty, ?_⟩, ?_⟩⟩
   · intro h
     exact hne' (hty.antisymm h).eq
   · intro z hyz hzt
@@ -651,7 +651,7 @@ theorem exists_covBy_mem_of_mem_closure
       Topology.IsInducing.subtypeVal.specializes_iff.mp
         (jj.isEmbedding.isInducing.specializes_iff.mp (hz'.symm ▸ hzt.le))
     have hzeq : (⟨z', hzU⟩ : U) = t := htc.stableUnderSpecialization htz rfl
-    have : z = jj t.1 := by rw [← hz', ← congrArg Subtype.val hzeq]
+    have : z = jj t.val := by rw [← hz', ← congrArg Subtype.val hzeq]
     exact hzt.ne this
 
 /-- The image of a closed set under a morphism is the image of its preimage along a base
@@ -707,14 +707,14 @@ theorem isClosedMap_of_extension_of_noetherianSpace
   change IsClosed ({x'} : Set U.toScheme) at hxc
   have hNU : IsNagataScheme U.toScheme := isNagataScheme_of_locallyOfFiniteType U.ι hNag
   obtain ⟨W, hxW, hW⟩ := hNU x'
-  let R := Γ(U.toScheme, W.1)
-  let a : Spec R ⟶ U.toScheme := W.2.fromSpec
+  let R := Γ(U.toScheme, W.val)
+  let a : Spec R ⟶ U.toScheme := W.property.fromSpec
   let g : Spec R ⟶ Y := a ≫ U.ι
-  have : IsOpenImmersion a := W.2.isOpenImmersion_fromSpec
+  have : IsOpenImmersion a := W.property.isOpenImmersion_fromSpec
   have : IsOpenImmersion g := by dsimp [g]; infer_instance
-  have hxrange : x' ∈ Set.range a := W.2.range_fromSpec.symm ▸ hxW
+  have hxrange : x' ∈ Set.range a := W.property.range_fromSpec.symm ▸ hxW
   obtain ⟨y, hy⟩ := hxrange
-  have hyg : g y = x.1 := congrArg U.ι hy
+  have hyg : g y = x.val := congrArg U.ι hy
   have hyclosed : IsClosed ({y} : Set (Spec R)) :=
     isClosed_singleton_of_injective a.continuous a.isOpenEmbedding.injective (hy ▸ hxc)
   have : IsNoetherianRing R := hW.isNoetherianRing
@@ -745,8 +745,8 @@ theorem isClosedMap_of_extension
     (hY : Y ⟶ S) [LocallyOfFiniteType hY] [IsLocallyNoetherian Y]
     (hNag : IsNagataScheme Y)
     (hext : HasEssentiallyFiniteTypeValuativeExtension f hY) : IsClosedMap f := by
-  have hcover : IsOpenCover (fun U : Y.affineOpens ↦ U.1) := by
-    apply IsOpenCover.of_sets (fun U ↦ U.1.isOpen)
+  have hcover : IsOpenCover (fun U : Y.affineOpens ↦ U.val) := by
+    apply IsOpenCover.of_sets (fun U ↦ U.val.isOpen)
     ext y
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
@@ -754,13 +754,13 @@ theorem isClosedMap_of_extension
     exact ⟨⟨U, hU⟩, hyU⟩
   apply hcover.isClosedMap_iff_restrictPreimage.mpr
   intro U
-  have : IsAffine U.1.toScheme := U.2
-  have : IsNoetherian U.1.toScheme := ⟨⟩
-  have h := isClosedMap_of_extension_of_noetherianSpace (f ∣_ U.1) (U.1.ι ≫ hY)
-    (isNagataScheme_of_locallyOfFiniteType U.1.ι hNag)
-    (extension_of_isPullback hY f hext (f ∣_ U.1) (f ⁻¹ᵁ U.1).ι U.1.ι
-      (isPullback_morphismRestrict f U.1))
-  change IsClosedMap (f ∣_ U.1).base at h
+  have : IsAffine U.val.toScheme := U.property
+  have : IsNoetherian U.val.toScheme := ⟨⟩
+  have h := isClosedMap_of_extension_of_noetherianSpace (f ∣_ U.val) (U.val.ι ≫ hY)
+    (isNagataScheme_of_locallyOfFiniteType U.val.ι hNag)
+    (extension_of_isPullback hY f hext (f ∣_ U.val) (f ⁻¹ᵁ U.val).ι U.val.ι
+      (isPullback_morphismRestrict f U.val))
+  change IsClosedMap (f ∣_ U.val).base at h
   rwa [morphismRestrict_base] at h
 
 /-- The named implication of the reduction module is true: over a Nagata base, the

@@ -25,6 +25,10 @@ Let `X` be an algebraic space and `Z ⊆ |X|` closed. If `K ∈ D(𝒪_X)` is su
 * [Stacks Project, Tag 08GF](https://stacks.math.columbia.edu/tag/08GF)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -33,8 +37,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback pointTopology
@@ -44,10 +46,10 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- **The restriction of `E ⊗^L K` along an étale morphism missing the support of `K`
 vanishes.** -/
 theorem isZero_etaleModulePullback_derivedTensor_of_disjoint {X Y : AlgebraicSpaces B S hS}
-    (g : Y ⟶ X) (hg : IsEtale B S hS g.hom) (Z : Set (points B S hS X.1))
-    (E K : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hK : CohomologySupportedOn B S hS X.1 X.2 Z K)
-    (hdisj : Disjoint (Set.range (pointsMap B S hS Y.1 g.hom)) Z) :
+    (g : Y ⟶ X) (hg : IsEtale B S hS g.hom) (Z : Set (points B S hS X.obj))
+    (E K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hK : CohomologySupportedOn B S hS X.obj X.property Z K)
+    (hdisj : Disjoint (Set.range (pointsMap B S hS Y.obj g.hom)) Z) :
     IsZero ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategory.obj
       (((smallEtaleDerivedTensor B S hS X).obj E).obj K)) := by
   have hK1 : IsZero ((smallEtaleDerivedModulePullback B S hS g).obj K) :=
@@ -68,15 +70,16 @@ theorem isZero_etaleModulePullback_derivedTensor_of_disjoint {X Y : AlgebraicSpa
 the open complement of `Z` vanishes, by
 `AlgebraicGeometry.Space.isZero_etaleModulePullback_derivedTensor_of_disjoint`. -/
 theorem cohomologySupportedOn_smallEtaleDerivedTensor_of_right {X : AlgebraicSpaces B S hS}
-    (Z : Set (points B S hS X.1)) (hZ : IsClosed Z)
-    (E K : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hK : CohomologySupportedOn B S hS X.1 X.2 Z K) :
-    CohomologySupportedOn B S hS X.1 X.2 Z (((smallEtaleDerivedTensor B S hS X).obj E).obj K) := by
-  let O := (openSubspacesOrderIso B S hS X.1 X.2).symm ⟨Zᶜ, hZ.isOpen_compl⟩
-  let U : AlgebraicSpaces B S hS := ⟨O.1.toFunctor, O.2.1⟩
-  let g : U ⟶ X := ObjectProperty.homMk O.1.ι
-  have hg : IsEtale B S hS g.hom := isEtale_of_isOpenImmersion B S hS O.2.2
-  have hrange : Set.range (pointsMap B S hS U.1 g.hom) = Zᶜ :=
+    (Z : Set (points B S hS X.obj)) (hZ : IsClosed Z)
+    (E K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hK : CohomologySupportedOn B S hS X.obj X.property Z K) :
+    CohomologySupportedOn B S hS X.obj X.property Z (((smallEtaleDerivedTensor B S hS X).obj
+        E).obj K) := by
+  let O := (openSubspacesOrderIso B S hS X.obj X.property).symm ⟨Zᶜ, hZ.isOpen_compl⟩
+  let U : AlgebraicSpaces B S hS := ⟨O.val.toFunctor, O.property.1⟩
+  let g : U ⟶ X := ObjectProperty.homMk O.val.ι
+  have hg : IsEtale B S hS g.hom := isEtale_of_isOpenImmersion B S hS O.property.2
+  have hrange : Set.range (pointsMap B S hS U.obj g.hom) = Zᶜ :=
     range_pointsMap_openSubspacesOrderIso_symm (X := X) Z hZ
   have h0 := isZero_etaleModulePullback_derivedTensor_of_disjoint g hg Z E K hK
     (by rw [hrange]; exact disjoint_compl_left)
@@ -85,9 +88,9 @@ theorem cohomologySupportedOn_smallEtaleDerivedTensor_of_right {X : AlgebraicSpa
   have := preservesFiniteColimits_etaleModulePullback B S hS g hg
   intro i x hx
   by_contra hxZ
-  obtain ⟨y, rfl⟩ : x ∈ Set.range (pointsMap B S hS U.1 g.hom) := hrange ▸ hxZ
+  obtain ⟨y, rfl⟩ : x ∈ Set.range (pointsMap B S hS U.obj g.hom) := hrange ▸ hxZ
   have hH : IsZero ((etaleModulePullback.{u, u} B S hS g hg).obj
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.1 X.2) i).obj
+      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
         (((smallEtaleDerivedTensor B S hS X).obj E).obj K))) :=
     (Functor.map_isZero (DerivedCategory.homologyFunctor _ i) h0).of_iso
       (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso i).app _).symm

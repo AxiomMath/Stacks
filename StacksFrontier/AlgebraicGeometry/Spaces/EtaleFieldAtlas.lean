@@ -332,7 +332,7 @@ theorem exists_iso_yoneda_spec_of_surjective_etale_fieldSpec
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hk' : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.2
+  have hk' : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
   set U' : BigFppfOver B S hS := Over.mk (⟨g⟩ : B.obj hk' ⟶ B.obj hS) with hU'def
   let eU' : (BigFppfOver.toScheme B S hS).obj U' ≅ Spec (CommRingCat.of A) := Iso.refl _
   obtain ⟨m, e, hmπ, he⟩ :=

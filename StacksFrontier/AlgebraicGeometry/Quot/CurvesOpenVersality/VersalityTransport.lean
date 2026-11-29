@@ -72,8 +72,6 @@ attribute [local instance] MorphismProperty.IsMultiplicative.toContainsIdentitie
 attribute [local instance] relocalizePreservesPullbacks
 attribute [local instance] relocalize_faithful
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` search for presheaves on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_VersalityTransport
@@ -86,14 +84,10 @@ local instance (priority := high) hasPullback_presheaf_VersalityTransport
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` search for presheaves on `Over T`
 /-- Pullbacks of presheaves on `Over T` (instance search times out without this shortcut). -/
 local instance hasPullbacks_overPresheaf_VersalityTransport (T : Scheme.{u}) :
     HasPullbacks ((Over T)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape (Discrete J)` search for presheaves on `Over T`
 /-- Small products of presheaves on `Over T` (instance search times out without this
 shortcut). -/
 local instance hasLimitsOfShape_discrete_overPresheaf_VersalityTransport (T : Scheme.{u})
@@ -432,7 +426,7 @@ private noncomputable def curveOverS_preimage
     (k : (curveOverS_toProperFlatCurves B hZ S hS).obj X ⟶
       (curveOverS_toProperFlatCurves B hZ S hS).obj Y) : X ⟶ Y := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let e := (smallerBaseEquivalenceData B S
     integerBase hS hZ g).1
   let m := k.hom.hom.hom
@@ -505,7 +499,7 @@ private theorem curveOverS_map_preimage
       (curveOverS_toProperFlatCurves B hZ S hS).obj Y) :
     (curveOverS_toProperFlatCurves B hZ S hS).map (curveOverS_preimage B hZ S hS k) = k := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let e := (smallerBaseEquivalenceData B S
     integerBase hS hZ g).1
   apply properFlatCurves_hom_ext
@@ -537,7 +531,7 @@ private theorem curveOverS_faithful
   intro X Y f k h
   let e := (smallerBaseEquivalenceData B S
     integerBase hS hZ
-      (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1))).1
+      (B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj))).1
   have ht := congrArg (fun m => m.hom.hom.hom.left) h
   change e.inverse.map (curveOverS_totalOverSmallerBaseMap B hZ S hS f) =
     e.inverse.map (curveOverS_totalOverSmallerBaseMap B hZ S hS k) at ht
@@ -586,7 +580,7 @@ private noncomputable def properFlatCurveOverS
     (S : Scheme.{u}) (hS : B.Contains S) (X : ProperFlatCurves B S hS) :
     CostructuredArrow (AlgebraicGeometry.curvesProjection B hZ ⋙ 𝟭 B.Schemes) (B.obj hS) := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let C := X.obj.obj.obj
   let D := spaceFamilyOverSmallerBase B S integerBase hS hZ g C
   let t : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
@@ -632,7 +626,7 @@ private noncomputable def properFlatCurveOverS_iso
     (S : Scheme.{u}) (hS : B.Contains S) (X : ProperFlatCurves B S hS) :
     (curveOverS_toProperFlatCurves B hZ S hS).obj (properFlatCurveOverS B hZ S hS X) ≅ X := by
   let g : B.obj hS ⟶ B.obj hZ :=
-    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).1)
+    B.inclusion.preimage (specULiftZIsTerminal.from (B.obj hS).obj)
   let e := (smallerBaseEquivalenceData B S
     integerBase hS hZ g).1
   let C := X.obj.obj.obj

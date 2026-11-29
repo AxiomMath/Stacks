@@ -116,7 +116,7 @@ theorem exists_isDiscreteValuationRing_isLocalization_atPrime (R K L : Type u) [
       A
   have hunit : ∀ y : m.primeCompl, IsUnit (algebraMap (integralClosure R L) L y) := fun y =>
     isUnit_iff_ne_zero.mpr fun h0 =>
-      y.2 (by
+      y.property (by
         rw [(IsFractionRing.injective (integralClosure R L) L).eq_iff.mp
           (h0.trans (map_zero _).symm)]
         exact m.zero_mem)

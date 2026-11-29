@@ -537,7 +537,7 @@ theorem hasDepthDimensionAt_two_iff_forall_depth_stalk (G : S.U.toScheme.Modules
             (q.asIdeal.map (Ideal.Quotient.mk (underlyingPrime S y).asIdeal)).height := by
   have hcast : ((2 : ℕ) : ℕ∞) = (2 : ℕ∞) := by norm_num
   refine ⟨fun h y hI q hqa hpq ↦ ?_, fun h p q hpa hqa hpq hnt ↦ ?_⟩
-  · have hya : ¬ S.a ≤ (underlyingPrime S y).asIdeal := y.2
+  · have hya : ¬ S.a ≤ (underlyingPrime S y).asIdeal := y.property
     rw [depth_stalk_eq_depth_localizedModule_of_iso_restrict S G M e y _ rfl]
     rcases subsingleton_or_nontrivial
         (LocalizedModule (underlyingPrime S y).asIdeal.primeCompl M) with hsub | hnt
@@ -600,7 +600,7 @@ theorem finite_lowDegreeCohomology_iff_depthDimension_of_isDualizingComplex
   have htors : Module.IsTorsionBySet S.A M (S.I : Set S.A) := by
     intro x a
     have hmem : (a : S.A) • x ∈ S.I • (⊤ : Submodule S.A M) :=
-      Submodule.smul_mem_smul a.2 trivial
+      Submodule.smul_mem_smul a.property trivial
     rwa [hMI, Submodule.mem_bot] at hmem
   let : Module (S.A ⧸ S.I) M := htors.module
   let N : ModuleCat.{u} (CommRingCat.of (S.A ⧸ S.I)) := ModuleCat.of (S.A ⧸ S.I) M

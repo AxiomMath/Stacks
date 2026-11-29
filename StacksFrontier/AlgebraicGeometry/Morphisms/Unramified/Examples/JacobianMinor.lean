@@ -78,7 +78,7 @@ private theorem exists_jacobianMinor_notMem_prime (S : FullRankJacobianSystem R 
   let M : Matrix (Fin m) (Fin n) K := fun i j =>
     algebraMap (MvPolynomial (Fin n) R) K (MvPolynomial.pderiv j (S.equations i))
   have hrank : Module.finrank K (Submodule.span K (Set.range M.row)) = n := by
-    rw [← Matrix.rank_eq_finrank_span_row M]
+    rw [Matrix.finrank_span_range_row M]
     exact S.jacobian_rank
   obtain ⟨f₀, hfmem₀, hfspan, hli₀⟩ :=
     Submodule.exists_fun_fin_finrank_span_eq (K := K) (s := Set.range M.row)

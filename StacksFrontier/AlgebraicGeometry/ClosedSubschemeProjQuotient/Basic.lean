@@ -264,7 +264,7 @@ theorem quotientMk_coe_eq_zero_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClo
         (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) = 0 := by
   classical
   have hsame : (DirectSum.decompose 𝒮 (a : S)) n = a :=
-    Subtype.ext (DirectSum.decompose_of_mem_same 𝒮 a.2)
+    Subtype.ext (DirectSum.decompose_of_mem_same 𝒮 a.property)
   rw [quotientMk_eq_zero_iff]
   refine ⟨fun h => ?_, fun h k => ?_⟩
   · have := h n
@@ -273,7 +273,7 @@ theorem quotientMk_coe_eq_zero_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClo
     · subst k
       rwa [hsame]
     · have hzero : (DirectSum.decompose 𝒮 (a : S)) k = 0 :=
-        Subtype.ext (DirectSum.decompose_of_mem_ne 𝒮 a.2 (Ne.symm hk))
+        Subtype.ext (DirectSum.decompose_of_mem_ne 𝒮 a.property (Ne.symm hk))
       change equationHom 𝒮 i k ((DirectSum.decompose 𝒮 (a : S)) k) = 0
       rw [hzero]
       exact map_zero _

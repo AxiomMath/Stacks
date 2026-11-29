@@ -173,7 +173,7 @@ private theorem deformation_minors_span_good_open {k : Type u} [Field k]
     letI : Algebra S T := inferInstance
     Ideal.span (Set.range fun a : injectiveColumnSelections n c =>
       algebraMap (deformedCoordinateRing k n c f) T
-        (deformationPresentation f a.1 a.2).jacobian) = ⊤ := by
+        (deformationPresentation f a.val a.property).jacobian) = ⊤ := by
   classical
   dsimp
   let R := parameterRing k n c
@@ -196,7 +196,7 @@ private theorem deformation_minors_span_good_open {k : Type u} [Field k]
   let : CommRing T := inferInstance
   let : IsScalarTower R S T := inferInstance
   let JI : Ideal T := Ideal.span (Set.range fun a : injectiveColumnSelections n c =>
-    algebraMap S T (deformationPresentation f a.1 a.2).jacobian)
+    algebraMap S T (deformationPresentation f a.val a.property).jacobian)
   by_contra htop
   have hproper : JI ≠ ⊤ := by simpa [JI] using htop
   obtain ⟨m, hmmax, hle⟩ := Ideal.exists_le_maximal JI hproper
@@ -358,23 +358,23 @@ private theorem localized_deformation_algebra_smooth {k : Type u} [Field k]
     Localization.tensorRightAlgEquiv (Submonoid.powers p) A
   let P : injectiveColumnSelections n c →
       Algebra.PreSubmersivePresentation Q T (Fin n) (Fin c) := fun i =>
-    ((deformationPresentation f i.1 i.2).baseChange Q).ofAlgEquiv e
+    ((deformationPresentation f i.val i.property).baseChange Q).ofAlgEquiv e
   have hspan : Ideal.span (Set.range fun i : injectiveColumnSelections n c =>
       (P i).jacobian) = ⊤ := by
     have h := deformation_minors_span_good_open hc hcn f
     have hjac (i : injectiveColumnSelections n c) :
-        (P i).jacobian = algebraMap A T (deformationPresentation f i.1 i.2).jacobian := by
+        (P i).jacobian = algebraMap A T (deformationPresentation f i.val i.property).jacobian := by
       calc
-        (P i).jacobian = e ((deformationPresentation f i.1 i.2).baseChange Q).jacobian :=
+        (P i).jacobian = e ((deformationPresentation f i.val i.property).baseChange Q).jacobian :=
           Algebra.PreSubmersivePresentation.jacobian_ofAlgEquiv _ e
-        _ = e (1 ⊗ₜ[R] (deformationPresentation f i.1 i.2).jacobian) := by
+        _ = e (1 ⊗ₜ[R] (deformationPresentation f i.val i.property).jacobian) := by
           rw [Algebra.PreSubmersivePresentation.baseChange_jacobian]
-        _ = algebraMap A T (deformationPresentation f i.1 i.2).jacobian :=
+        _ = algebraMap A T (deformationPresentation f i.val i.property).jacobian :=
           Localization.tensorRightAlgEquiv_apply_one_tmul
-            (Submonoid.powers p) (deformationPresentation f i.1 i.2).jacobian
+            (Submonoid.powers p) (deformationPresentation f i.val i.property).jacobian
     have hset : Set.range (fun i : injectiveColumnSelections n c => (P i).jacobian) =
         Set.range (fun i : injectiveColumnSelections n c =>
-          algebraMap A T (deformationPresentation f i.1 i.2).jacobian) := by
+          algebraMap A T (deformationPresentation f i.val i.property).jacobian) := by
       ext z
       constructor
       · rintro ⟨i, hi⟩

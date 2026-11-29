@@ -114,7 +114,7 @@ def weierstrassGradedInv (hk : ∀ c : k, algebraMap k A c ∈ ℬ 0)
     change (RingEquiv.ofBijective _ (bijective_weierstrassRingHom C φ hker hsurj)).symm
       ((RingEquiv.ofBijective _ (bijective_weierstrassRingHom C φ hker hsurj)) a) ∈ _
     rw [RingEquiv.symm_apply_apply]
-    exact a.2
+    exact a.property
 
 /-- **The induced morphism `Proj A ⟶ Proj (k[x, y, z]/(F))` is an isomorphism.** -/
 theorem isIso_map_weierstrassGradedHom (hk : ∀ c : k, algebraMap k A c ∈ ℬ 0)

@@ -242,7 +242,7 @@ theorem projMapTwist_degreeSection (φ : 𝒮 →+*ᵍ ℬ)
     (projMapTwist φ hφ (n : ℤ)).val.app (op ⊤)
         (Stacks.AlgebraicGeometry.PullbackUnit.pullbackSection (AlgebraicGeometry.Proj.map φ hφ)
           (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨φ a, φ.map_mem a.2⟩ :=
+      degreeSection ℬ n ⟨φ a, φ.map_mem a.property⟩ :=
   Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.composite_degreeSection φ hφ _ n a
 
 end Theta
@@ -383,7 +383,6 @@ section Chart
 
 open Stacks.AlgebraicGeometry.RelativeProjTwistGlue
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {X X' : Scheme.{u}} {E : X.Modules} {E' : X'.Modules}
   (hqc : IsQuasicoherentPieces E) (hqc' : IsQuasicoherentPieces E')
@@ -430,7 +429,7 @@ private theorem top_le_chart_preimage_toBase (E : X.Modules) (hqc : IsQuasicoher
   change (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU y) ∈ U
   rw [Stacks.AlgebraicGeometry.RelativeProjMapDomain.toBase_chart_apply]
-  exact (projInclusionToOpen _ U hU y).2
+  exact (projInclusionToOpen _ U hU y).property
 
 /-- On the chart over `U`, the restricted degree-one value attached to `x` is the inverse chart
 identification applied to the degree-one section attached to the degree-one element of `x`. -/

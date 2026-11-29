@@ -127,10 +127,10 @@ the algebraic stack of the algebraic space `Y`, which satisfies (RS) by Stacks 0
 theorem baseBasedCategory_satisfiesRS :
     SatisfiesRS B S hS (baseProj Y) (baseProj_isFiberedInGroupoids Y) :=
   satisfiesRS_of_equivalenceOver B S hS
-    (Stack.algebraicSpaceStack.{u, u + 1} B S hS Y.obj Y.2).val.isFiberedInGroupoids
+    (Stack.algebraicSpaceStack.{u, u + 1} B S hS Y.obj Y.property).val.isFiberedInGroupoids
     (baseProj_isFiberedInGroupoids Y)
     (satisfiesRS_of_isAlgebraicStack B S hS
-      (Stack.algebraicSpaceStack.{u, u + 1} B S hS Y.obj Y.2))
+      (Stack.algebraicSpaceStack.{u, u + 1} B S hS Y.obj Y.property))
     (baseBasedElementsEquivalenceOver Y).symm
 
 /-- **`𝒮_Y` satisfies (RS\*).** It is equivalent over the site to the category of elements of
@@ -141,7 +141,7 @@ theorem baseProj_satisfiesRSStar :
   satisfiesRSStar_of_equivalenceOver B S hS
     (Stack.fibredCategory B S hS Y.obj).isFiberedInGroupoids (baseProj_isFiberedInGroupoids Y)
     (satisfiesRSStar_of_isAlgebraicStack B S hS (Stack.fibredCategory B S hS Y.obj).val
-      (Stack.isAlgebraicStack_fibredCategory.{u, u + 1} B S hS Y.obj Y.2) _)
+      (Stack.isAlgebraicStack_fibredCategory.{u, u + 1} B S hS Y.obj Y.property) _)
     (baseBasedElementsEquivalenceOver Y).symm
 
 /-- **`𝒮_Y` has no infinitesimal automorphisms.** Its structure functor is faithful, so the
@@ -206,9 +206,10 @@ theorem finiteDimensional_tangentModuleAt_baseBasedCategory_of_isOpenImmersion
   have hy' := (transport_obj_eq B hS (baseProj Y) (Stack.fibredCategory B S hS Y.obj).val.p
     Φ hΦ y).trans hy
   obtain ⟨hp, hT, -⟩ := Stack.isFiniteDimensionalDeformationCategory_of_versalSituation
-    { B := B, S := S, hS := hS, 𝒳 := Stack.algebraicSpaceStack.{u, u} B S hS Y.obj Y.2
+    { B := B, S := S, hS := hS, 𝒳 := Stack.algebraicSpaceStack.{u, u} B S hS Y.obj Y.property
       locallyFiniteType :=
-        Stack.isLocallyOfFiniteType_structureMorphism_algebraicSpaceStack B S hS Y.obj Y.2 hft }
+        Stack.isLocallyOfFiniteType_structureMorphism_algebraicSpaceStack B S hS Y.obj Y.property
+          hft }
     iΛ hiΛ (Φ.obj y) hy' ⟨hfinite, hqc⟩
   let := (predeformationCategory iΛ
     ((Stack.fibredCategory B S hS Y.obj).val.p ⋙ Over.post B.inclusion) (Φ.obj y) hy').category
@@ -334,13 +335,13 @@ variable (Y : AlgebraicSpaces B S hS) (V : BigFppfOver B S hS)
   (g : (schemeSpaceFunctor B S hS).obj V ⟶ Y)
 
 /-- The structure morphism `T ⟶ V` of a scheme over `V`, as a morphism of the site over `S`. -/
-abbrev overMapHom (t : BigFppfOver B V.left.1 V.left.2) : (Over.map V.hom).obj t ⟶ V :=
+abbrev overMapHom (t : BigFppfOver B V.left.obj V.left.property) : (Over.map V.hom).obj t ⟶ V :=
   Over.homMk t.hom
 
 /-- **The 1-morphism `(Sch/V) ⟶ 𝒮_Y` of a point `g : V ⟶ Y`**: a scheme `t : T ⟶ V` over `V`
 goes to the test scheme `(T, g ∘ t)` over `Y`. It lies over the site on the nose
 (`AlgebraicGeometry.Space.schemePointToBase_comp`). -/
-def schemePointToBase : BigFppfOver B V.left.1 V.left.2 ⥤ BaseObjects Y where
+def schemePointToBase : BigFppfOver B V.left.obj V.left.property ⥤ BaseObjects Y where
   obj t := ULiftHom.objUp.{u + 1, u + 1} (CostructuredArrow.mk
     ((schemeSpaceFunctor B S hS).map (overMapHom V t) ≫ g))
   map {t t'} f := ULift.up (CostructuredArrow.homMk ((Over.map V.hom).map f) (by

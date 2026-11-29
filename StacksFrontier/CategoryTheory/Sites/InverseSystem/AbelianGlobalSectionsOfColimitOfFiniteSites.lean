@@ -264,7 +264,7 @@ theorem abelianGlobalSections_colimit_pullback_of_colimit :
     refine ⟨j, a, t, (CategoryTheory.Iso.toEquiv (asIso
       ((forgetSheaf K.toGrothendieck 𝒢).obj.map
         (eqToHom (congrArg op (Functor.congr_obj (hu a) X)))))).injective ?_⟩
-    exact ht.trans (s.2 (eqToHom (congrArg op (Functor.congr_obj (hu a) X)))).symm
+    exact ht.trans (s.property (eqToHom (congrArg op (Functor.congr_obj (hu a) X)))).symm
   have hsep : ∀ (i : D.I) (X : D.C i) (j : D.I) (a : j ⟶ i)
       (t t' : (forgetSheaf (D.J j) (F.obj j)).obj.obj (op ((D.u a).obj X))),
       (Functor.whiskerRight (ι j) (forget Ab.{max u₁ u₂ w})).app (op ((D.u a).obj X)) t =

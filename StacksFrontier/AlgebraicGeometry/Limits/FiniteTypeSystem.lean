@@ -124,7 +124,8 @@ closed subscheme through which the morphism factors. -/
 lemma Hom.ker_toImage {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] :
     f.toImage.ker = ⊥ := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
-    (fun V : Y.affineOpens ↦ ⟨f.imageι ⁻¹ᵁ V.1, (V.2 : IsAffineOpen V.1).preimage f.imageι⟩)
+    (fun V : Y.affineOpens ↦
+        ⟨f.imageι ⁻¹ᵁ V.val, (V.property : IsAffineOpen V.val).preimage f.imageι⟩)
     ?_ ?_
   · rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top]
     simp

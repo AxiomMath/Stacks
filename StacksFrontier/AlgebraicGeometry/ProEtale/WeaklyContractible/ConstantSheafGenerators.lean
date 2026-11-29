@@ -163,7 +163,7 @@ theorem exists_epi_biproduct_constantSheaf_of_isFiniteTypeLocallyConstant [IsAff
   refine ⟨S, hS, fun W g hg => ?_⟩
   have hr : (Set.range fun i => (G.obj.map (Scheme.ProEt.toMkId W).op).hom
       ((s i).eval (op (Scheme.ProEt.mk (𝟙 X))))) = Set.range fun i => (s i).eval (op W) :=
-    congrArg Set.range (funext fun i => (s i).2 (Scheme.ProEt.toMkId W).op)
+    congrArg Set.range (funext fun i => (s i).property (Scheme.ProEt.toMkId W).op)
   rw [hr]
   exact h g hg
 

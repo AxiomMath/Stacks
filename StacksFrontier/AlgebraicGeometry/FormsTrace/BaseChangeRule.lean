@@ -190,7 +190,7 @@ theorem IsLocalTrace.isBaseChange (hΘ : Θ.IsLocalTrace) : Θ.IsBaseChange := b
   let ι := {W' : X'.Opens // W' ≤ U' ∧ Stacks.FormsTrace.IsFramedOpen f' W' ∧
     ∃ W : X.Opens, Stacks.FormsTrace.IsFramedOpen f W ∧ W ≤ U ∧ W' ≤ a ⁻¹ᵁ W}
   refine Stacks.BasisRestriction.moduleSheafSection_ext_of_cover
-    (Scheme.absoluteDifferentialForms X' p) (fun i : ι => i.1) (fun i => i.2.1) ?_ _ _ ?_
+    (Scheme.absoluteDifferentialForms X' p) (fun i : ι => i.val) (fun i => i.property.1) ?_ _ _ ?_
   · intro x hx
     obtain ⟨W, hW, hxW, hWU⟩ := (Opens.isBasis_iff_nbhd.mp
       (Stacks.FormsTrace.isBasis_framedOpens f hf)) (hU hx)

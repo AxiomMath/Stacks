@@ -159,7 +159,7 @@ private theorem isGeometricallyReduced_reducedTensorProduct_of_extension
     [Algebra k k₀] [IsPurelyInseparable k k₀] [Algebra k K]
     [Algebra k K₁] [Algebra K K₁] [IsScalarTower k K K₁]
     [Algebra k₀ K₁] [IsScalarTower k k₀ K₁]
-    [Algebra.IsSeparableExtension k₀ K₁]
+    [Algebra.IsTranscendentalSeparable k₀ K₁]
     [Algebra k F] [Algebra k₀ F] [IsScalarTower k k₀ F]
     [Algebra.IsAlgebraic k₀ F] [IsPurelyInseparable k₀ F]
     [IsPurelyInseparable k F] :
@@ -180,8 +180,8 @@ private theorem isGeometricallyReduced_reducedTensorProduct_of_extension
       IsScalarTower.algebraMap_apply k k₀ F]
   let : IsScalarTower k k₀ B := IsScalarTower.of_algebraMap_eq' hmap
   have hred : _root_.IsReduced (K₁ ⊗[k₀] F) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated
-      (Or.inl (inferInstance : Algebra.IsSeparableExtension k₀ K₁))
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
+      (Or.inl (inferInstance : Algebra.IsTranscendentalSeparable k₀ K₁))
   have hspec : Subsingleton (PrimeSpectrum (K₁ ⊗[k₀] F)) :=
     ⟨fun x y => (PrimeSpectrum.isHomeomorph_comap_of_isPurelyInseparable k₀ F K₁).injective
       (Subsingleton.elim _ _)⟩
@@ -190,7 +190,7 @@ private theorem isGeometricallyReduced_reducedTensorProduct_of_extension
       (Algebra.TensorProduct.comm k₀ K₁ F).symm.toRingEquiv.toMulEquiv
   let : Field B := hfield.toField
   have hKgeo : Algebra.IsGeometricallyReduced k₀ K₁ :=
-    Stacks.FormallySmooth.SeparableTFAE.isGeometricallyReduced_of_isSeparableExtension k₀ K₁
+    Stacks.FormallySmooth.SeparableTFAE.isGeometricallyReduced_of_isTranscendentalSeparable k₀ K₁
   have hBgeo : Algebra.IsGeometricallyReduced F B :=
     isGeometricallyReduced_baseChange_of_algebraic k₀ F K₁ hKgeo
   let f₁ : F →ₐ[k] B := IsScalarTower.toAlgHom k F B
@@ -313,7 +313,7 @@ private structure GeometricFieldWitness (k K : Type*) [Field k] [Field K]
   /-- `k'` and `G` are isomorphic over `k`. -/
   e : Nonempty (↥k' ≃ₐ[k] ↥G)
   /-- `K'` is a separable extension of `k'`. -/
-  hsep : Algebra.IsSeparableExtension ↥k' ↥K'
+  hsep : Algebra.IsTranscendentalSeparable ↥k' ↥K'
 
 /-- Every essentially finite type field extension carries such data. -/
 private theorem exists_geometricFieldWitness
@@ -322,7 +322,7 @@ private theorem exists_geometricFieldWitness
   let Ω := AlgebraicClosure K
   let : IsScalarTower k K Ω := inferInstance
   obtain ⟨K', k', _, _, hkfin, hkpi, hsep, _⟩ :=
-    exists_isPurelyInseparable_and_isSeparableExtension_of_essFiniteType k K Ω
+    exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType k K Ω
   obtain ⟨G, hGfin, hGpi, ⟨e⟩⟩ :=
     exists_embedding_finite_purelyInseparable_extension k ↥k'
   exact ⟨⟨K', k', G, hkpi, hGfin, hGpi, ⟨e⟩, hsep⟩⟩
@@ -360,7 +360,7 @@ private theorem exists_finite_common_purelyInseparable_extension_geometricallyRe
       (φ.commutes x).symm
   let : IsPurelyInseparable ↥Wi.k' ↥F := IsPurelyInseparable.tower_top k ↥Wi.k' ↥F
   let : Algebra.IsAlgebraic ↥Wi.k' ↥F := IsPurelyInseparable.isAlgebraic ↥Wi.k' ↥F
-  let : Algebra.IsSeparableExtension ↥Wi.k' ↥Wi.K' := Wi.hsep
+  let : Algebra.IsTranscendentalSeparable ↥Wi.k' ↥Wi.K' := Wi.hsep
   exact isGeometricallyReduced_reducedTensorProduct_of_extension
     k ↥Wi.k' (K i) ↥Wi.K' ↥F
 

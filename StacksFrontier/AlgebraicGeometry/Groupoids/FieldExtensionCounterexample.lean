@@ -182,7 +182,7 @@ theorem mem_algCoeffs_iff {P : K[X]} :
   refine forall_congr' fun n => ⟨?_, fun h => ⟨⟨_, h⟩, rfl⟩⟩
   rintro ⟨y, hy⟩
   rw [← hy]
-  exact y.2
+  exact y.property
 
 theorem C_mem_algCoeffs {x : K} (hx : x ∈ algebraicClosure ℚ K) : C x ∈ algCoeffs K := by
   rw [mem_algCoeffs_iff]
@@ -532,17 +532,9 @@ noncomputable def graphPoint : groupoid.arrows.left :=
   arrowsIso.inv (⟨RingHom.ker graphHom.toRingHom, RingHom.ker_isPrime _⟩ :
     PrimeSpectrum (RatFunc ℚ ⊗[ℚ] RatFunc ℚ))
 
-theorem hom_inv_apply {X Y : Scheme.{0}} (e : X ≅ Y) (y : Y) : e.hom (e.inv y) = y := by
-  rw [← Scheme.Hom.comp_apply, e.inv_hom_id]
-  rfl
-
-theorem inv_hom_apply {X Y : Scheme.{0}} (e : X ≅ Y) (x : X) : e.inv (e.hom x) = x := by
-  rw [← Scheme.Hom.comp_apply, e.hom_inv_id]
-  rfl
-
 theorem inv_apply_injective {X Y : Scheme.{0}} (e : X ≅ Y) :
     Function.Injective fun y : Y => e.inv y := fun a b h => by
-  simpa only [hom_inv_apply] using congrArg (fun x => e.hom x) h
+  simpa only [Scheme.inv_hom_apply] using congrArg (fun x => e.hom x) h
 
 /-- **The counterexample to Tag 04LP.**  For every field extension `K` of `ℚ(T)` there is no
 point `r₁` of `R ×_{s, Spec ℚ(T)} Spec K` over the point `t = s` of the coarse groupoid `R`, and
@@ -652,7 +644,7 @@ theorem not_exists_iso_self_mapping (K : Type) [Field K] [Algebra (RatFunc ℚ) 
       ⟨RingHom.ker graphHom.toRingHom, RingHom.ker_isPrime _⟩ := by
     rw [hfst, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at h₂
     have hψp : ιX.hom (φ.hom.left r₁) = Spec.map F (ιX.hom r₁) := by
-      rw [hF, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, inv_hom_apply]
+      rw [hF, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, Scheme.hom_inv_apply]
     rw [hψp] at h₂
     exact inv_apply_injective arrowsIso h₂
   have m₁ : coordU K - algebraMap K _ (algebraMap (RatFunc ℚ) K varT) ∈

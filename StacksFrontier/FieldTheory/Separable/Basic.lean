@@ -17,9 +17,9 @@ finitely generated subextension `L/k` there is a finite separating transcendence
 
 ## Main results
 
-* `Algebra.isSeparableExtension_tower_bot_of_isSeparableExtension`,
-  `IntermediateField.isSeparableExtension_tower_bot`: a subextension of a separable extension is
-  separable, separability being that of Definition 030O (2) [stacks, 030P].
+* `Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable`,
+  `IntermediateField.isTranscendentalSeparable_tower_bot`: a subextension of a separable extension
+  is separable, separability being that of Definition 030O (2) [stacks, 030P].
 * `exists_isTranscendenceBasis_and_isSeparable_of_isSeparable_adjoin_of_essFiniteType`: if `K/k`
   has a separating transcendence basis and `k ⊆ L ⊆ K` with `L/k` finitely generated, then `L/k`
   has a finite separating transcendence basis.
@@ -46,18 +46,18 @@ field `K'` in a tower `k → K' → K`. A subextension `L` of `K'/k` finitely ge
 isomorphic over `k` to its image in `K`, which is finitely generated over `k`, hence separably
 generated over `k`; a separating transcendence basis of the image transports back along the
 isomorphism. -/
-@[stacks 030P "tower form; separable is `Algebra.IsSeparableExtension`, Definition 030O (2)"]
-public theorem Algebra.isSeparableExtension_tower_bot_of_isSeparableExtension
+@[stacks 030P "tower form; separable is `Algebra.IsTranscendentalSeparable`, Definition 030O (2)"]
+public theorem Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable
     (k K' K : Type*) [Field k] [Field K'] [Field K] [Algebra k K'] [Algebra k K] [Algebra K' K]
-    [IsScalarTower k K' K] [Algebra.IsSeparableExtension k K] :
-    Algebra.IsSeparableExtension k K' := by
+    [IsScalarTower k K' K] [Algebra.IsTranscendentalSeparable k K] :
+    Algebra.IsTranscendentalSeparable k K' := by
   refine ⟨fun L _ ↦ ?_⟩
   let f : K' →ₐ[k] K := IsScalarTower.toAlgHom k K' K
   let e : L.map f ≃ₐ[k] L := (L.equivMap f).symm
   have : Algebra.EssFiniteType k (L.map f) :=
     (Algebra.EssFiniteType.iff_of_algEquiv e).mpr ‹_›
   obtain ⟨s, hs, hsep⟩ :=
-    (Algebra.IsSeparableExtension.isSeparablyGenerated (k := k) (L.map f)
+    (Algebra.IsTranscendentalSeparable.isSeparablyGenerated (k := k) (L.map f)
       ).isSeparable
   have hmap : (IntermediateField.adjoin k s).map (e : L.map f →ₐ[k] L)
       = IntermediateField.adjoin k (e '' s) := IntermediateField.adjoin_map k s _
@@ -69,11 +69,11 @@ public theorem Algebra.isSeparableExtension_tower_bot_of_isSeparableExtension
 
 /-- Tag 030P: if `K/k` is separable in the sense of Definition 030O (2), then for every
 subextension `K/K'/k` the extension `K'/k` is separable. -/
-@[stacks 030P "separable is `Algebra.IsSeparableExtension`, Definition 030O (2)"]
-public theorem IntermediateField.isSeparableExtension_tower_bot {k K : Type*} [Field k] [Field K]
-    [Algebra k K] [Algebra.IsSeparableExtension k K] (K' : IntermediateField k K) :
-    Algebra.IsSeparableExtension k K' :=
-  Algebra.isSeparableExtension_tower_bot_of_isSeparableExtension k K' K
+@[stacks 030P "separable is `Algebra.IsTranscendentalSeparable`, Definition 030O (2)"]
+public theorem IntermediateField.isTranscendentalSeparable_tower_bot {k K : Type*} [Field k]
+    [Field K] [Algebra k K] [Algebra.IsTranscendentalSeparable k K] (K' : IntermediateField k K) :
+    Algebra.IsTranscendentalSeparable k K' :=
+  Algebra.isTranscendentalSeparable_tower_bot_of_isTranscendentalSeparable k K' K
 
 namespace Stacks.Separable.SeparablyGenerated
 
@@ -87,7 +87,7 @@ private theorem exists_isTranscendenceBasis_and_isSeparable_of_isGeometricallyRe
         Algebra.IsSeparable (IntermediateField.adjoin k (t : Set L)) L := by
   obtain ⟨p, hp⟩ := ExpChar.exists k
   obtain hp' | rfl := expChar_is_prime_or_one (R := k) p
-  · have H := ((Algebra.isSeparableExtension_tfae k L p).out 4 2).mp ‹_›
+  · have H := ((Algebra.isTranscendentalSeparable_tfae k L p).out 4 2).mp ‹_›
     exact
       exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow_of_essFiniteType p hp'
         fun t ht ↦ H _ ht

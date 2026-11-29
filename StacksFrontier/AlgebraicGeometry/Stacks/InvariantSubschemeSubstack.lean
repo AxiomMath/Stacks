@@ -142,7 +142,7 @@ factor `V` can be replaced by `U`, because `i` is a monomorphism and every lift 
 object of the substack factors through `i`. -/
 theorem nonempty_equivalenceOver_restrictedChart_baseChange [P.IsClosedUnderIsomorphisms]
     (hi : Mono i) (T : BigFppfOver B S hS)
-    (y : BigFppfOver B T.left.1 T.left.2 ⥤ (fullSubcategoryBased 𝒳 P).obj)
+    (y : BigFppfOver B T.left.obj T.left.property ⥤ (fullSubcategoryBased 𝒳 P).obj)
     (hy : y ⋙ (fullSubcategoryBased 𝒳 P).p = Over.map T.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (TwoFibreProductOver.fst (Over.map T.hom)
@@ -379,9 +379,9 @@ theorem invariantSubschemeProperty_of_sieve (hZ : _root_.AlgebraicGeometry.IsImm
     (hRy : ∀ ⦃V : BigFppfOver B S hS⦄ (k : V ⟶ U'), R k →
       k ∈ (objSubfunctor (fun φ hb => invariantSubschemeProperty_of_hom B S hS a Z φ hb)
         y).obj (op V)) :
-    invariantSubschemeProperty B S hS a Z y.1 := by
+    invariantSubschemeProperty B S hS a Z y.val := by
   intro W h ψ
-  obtain ⟨j, hψ⟩ := exists_isHomLift_of_hom B S hS a h ψ y.2
+  obtain ⟨j, hψ⟩ := exists_isHomLift_of_hom B S hS a h ψ y.property
   apply mem_subschemePoints_of_sieve B S hS Z hZ h
   refine (BigFppfOver.topology B S hS).superset_covering ?_
     ((BigFppfOver.topology B S hS).pullback_stable j hR)
@@ -470,7 +470,7 @@ def invariantSubschemeChart :
 
 /-- **The base change of the chart of the substack is the base change of `a`.** -/
 theorem nonempty_equivalenceOver_invariantSubschemeChart_baseChange (T : BigFppfOver B S hS)
-    (y : BigFppfOver B T.left.1 T.left.2 ⥤
+    (y : BigFppfOver B T.left.obj T.left.property ⥤
       (fullSubcategoryBased 𝒳 (invariantSubschemeProperty B S hS a Z)).obj)
     (hy : y ⋙ (fullSubcategoryBased 𝒳 (invariantSubschemeProperty B S hS a Z)).p =
       Over.map T.hom) :

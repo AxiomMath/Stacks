@@ -138,7 +138,7 @@ theorem nonempty_linearEquiv_residueField_of_pi_linearEquiv (m : Ideal A) [m.IsM
   have hVtors : Module.IsTorsionBySet A V (m : Set A) := by
     intro x a
     have hx : ((a : A) • (fun _ ↦ x : Fin n → V)) = 0 :=
-      ψ.map_eq_zero_iff.mp (by rw [map_smul]; exact smul_eq_zero_of_mem m n _ _ a.2)
+      ψ.map_eq_zero_iff.mp (by rw [map_smul]; exact smul_eq_zero_of_mem m n _ _ a.property)
     simpa using congrFun hx ⟨0, hn⟩
   let : Module (A ⧸ m) V := hVtors.module
   let : IsScalarTower A (A ⧸ m) V := hVtors.isScalarTower

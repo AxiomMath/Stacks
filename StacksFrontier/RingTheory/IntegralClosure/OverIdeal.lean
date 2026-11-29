@@ -269,7 +269,7 @@ theorem isIntegralElemOverIdeal_of_isIntegralElem (φ : R →+* S) (I : Ideal R)
   · rw [Monic, leadingCoeff, hq, hq1]
   · rw [hq, hqc]
     split_ifs
-    · exact (p.coeff j).2 (p.natDegree - j)
+    · exact (p.coeff j).property (p.natDegree - j)
     · exact Submodule.zero_mem _
   · replace e := congr(($e).coeff p.natDegree)
     rw [eval₂_eq_sum_range, finsetSum_coeff, coeff_zero] at e

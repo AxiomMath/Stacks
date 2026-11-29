@@ -253,7 +253,7 @@ theorem relativeDimension_closureSubschemeMap
   let x : h.fiber t := genericPoints.ofComponent ⟨Z, hZ⟩
   have hxgen : IsGenericPoint x Z := genericPoints.isGenericPoint_ofComponent ⟨Z, hZ⟩
   have hι : g.fiberι (T.subschemeι t) (e x) = h.fiberι t x := by
-    change ((g.fiberHomeo (T.subschemeι t)) (e x)).1 = ((h.fiberHomeo t) x).1
+    change ((g.fiberHomeo (T.subschemeι t)) (e x)).val = ((h.fiberHomeo t) x).val
     simp [e, fiberHomeomorphOfFactor, Homeomorph.setCongr]
   have hegen : IsGenericPoint (e x) (e '' Z) := by
     simpa only [(e.isClosedMap Z (isClosed_of_mem_irreducibleComponents Z hZ)).closure_eq]

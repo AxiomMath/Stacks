@@ -82,8 +82,8 @@ public theorem evaluationArrowEquiv_val_transport
     {C : Type u} [Category.{v} C]
     (G : GroupoidInFunctors.{u, v, w} C) (T : C)
     {x x' y y' : G.Evaluation T} (hx : x = x') (hy : y = y') (f : x ⟶ y) :
-    (G.evaluationArrowEquiv T x' y' (eqToHom hx.symm ≫ f ≫ eqToHom hy)).1 =
-      (G.evaluationArrowEquiv T x y f).1 := by
+    (G.evaluationArrowEquiv T x' y' (eqToHom hx.symm ≫ f ≫ eqToHom hy)).val =
+      (G.evaluationArrowEquiv T x y f).val := by
   cases hx
   cases hy
   simp
@@ -118,14 +118,14 @@ private theorem inverseArrow_involutive
     simp only [Equiv.apply_symm_apply]
     change inverseArrow G T a =
       (E₂' (eqToHom hs ≫
-        (E₂.symm ⟨inverseArrow G T a, hs, ht⟩) ≫ eqToHom ht.symm)).1
+        (E₂.symm ⟨inverseArrow G T a, hs, ht⟩) ≫ eqToHom ht.symm)).val
     rw [evaluationArrowEquiv_val_transport G T hs.symm ht.symm
       (E₂.symm ⟨inverseArrow G T a, hs, ht⟩)]
     exact (congrArg Subtype.val (Equiv.apply_symm_apply E₂
       ⟨inverseArrow G T a, hs, ht⟩)).symm
   change (E₁' (Groupoid.inv
-    (E₂'.symm ⟨inverseArrow G T a, rfl, rfl⟩))).1 = a
-  have hfinal : (E₁' (eqToHom ht ≫ α ≫ eqToHom hs.symm)).1 = a := by
+    (E₂'.symm ⟨inverseArrow G T a, rfl, rfl⟩))).val = a
+  have hfinal : (E₁' (eqToHom ht ≫ α ≫ eqToHom hs.symm)).val = a := by
     have he : eqToHom ht = eqToHom ht.symm.symm := rfl
     rw [he, evaluationArrowEquiv_val_transport G T ht.symm hs.symm α]
     exact congrArg Subtype.val (Equiv.apply_symm_apply E₁ ⟨a, rfl, rfl⟩)
@@ -234,9 +234,9 @@ private theorem source_isSmooth_implies_quotient
   let hfiber : (evaluationMap G f₀).obj y₀ ⟶ x₀ := g.fiber
   let e₀ := G.evaluationArrowEquiv A₀ ((evaluationMap G f₀).obj y₀) x₀
   let aa := e₀ hfiber
-  let a₀ := aa.1
-  have ha₀ : G.source.app A₀ a₀ = G.objects.map f₀ y₀ := aa.2.1
-  have ht₀ : G.target.app A₀ a₀ = x₀ := aa.2.2
+  let a₀ := aa.val
+  have ha₀ : G.source.app A₀ a₀ = G.objects.map f₀ y₀ := aa.property.1
+  have ht₀ : G.target.app A₀ a₀ = x₀ := aa.property.2
   let g' := Functor.Elements.homMk (x := G.objects.elementsMk B₀ y₀)
     (y := G.objects.elementsMk A₀ (G.source.app A₀ a₀)) f₀ (by simp [ha₀])
   have hg' : (Functor.Elements.π G.objects).IsHomLift f₀ g' :=
@@ -355,11 +355,11 @@ private theorem quotient_isSmooth_implies_target
         ((quotientBasedFunctor G).obj (G.objects.elementsMk B₀ z₀)).fiber := by
     simp [quotientBasedFunctor, quotientMorphism, evaluationFunctor, evaluationMap, hcbase]
   let δ : z₀ ⟶ y₀ := eqToHom hsourceFiber ≫ c.fiber
-  let b₀ := (G.evaluationArrowEquiv B₀ z₀ y₀ δ).1
+  let b₀ := (G.evaluationArrowEquiv B₀ z₀ y₀ δ).val
   have hbsource : G.source.app B₀ b₀ = z₀ :=
-    (G.evaluationArrowEquiv B₀ z₀ y₀ δ).2.1
+    (G.evaluationArrowEquiv B₀ z₀ y₀ δ).property.1
   have hbtgt : G.target.app B₀ b₀ = y₀ :=
-    (G.evaluationArrowEquiv B₀ z₀ y₀ δ).2.2
+    (G.evaluationArrowEquiv B₀ z₀ y₀ δ).property.2
   have hcomm' : (quotientMorphism G).map h = c ≫ gQ := hcomm
   have hcomm_fiber := Grothendieck.congr hcomm'
   let xA₀ := (evaluationMap G h.hom).obj z₀
@@ -388,10 +388,10 @@ private theorem quotient_isSmooth_implies_target
       apply (cancel_mono α).mp
       rw [← hcat, hcat']
     have hδ : (G.evaluationArrowEquiv A₀ (G.objects.map f₀ z₀) yA₀
-        ((evaluationMap G f₀).map δ)).1 = G.arrows.map f₀ b₀ := by
+        ((evaluationMap G f₀).map δ)).val = G.arrows.map f₀ b₀ := by
       simpa [evaluationMap_obj, b₀] using
         evaluationMap_map_arrow G f₀ δ
-    have ha : (G.evaluationArrowEquiv A₀ (G.objects.map f₀ z₀) yA₀ aArrow').1 = a₀ :=
+    have ha : (G.evaluationArrowEquiv A₀ (G.objects.map f₀ z₀) yA₀ aArrow').val = a₀ :=
       (evaluationArrowEquiv_val_transport G A₀ hhprop.symm hgprop.symm aArrow).trans
         (by simp [aArrow])
     rw [← hδ, hcancel, ha]

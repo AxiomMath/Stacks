@@ -524,7 +524,7 @@ theorem exists_sum_unitBox (K L : DObj k)
   classical
   obtain ⟨n, c, g, hsum⟩ := Submodule.mem_span_set'.1
     ((span_unitBox_eq_top K L hK hL) ▸ Submodule.mem_top (x := f))
-  choose u v huv using fun i : Fin n => (g i).2
+  choose u v huv using fun i : Fin n => (g i).property
   refine ⟨n, fun i => c i • u i, v, ?_⟩
   rw [← hsum]
   exact Finset.sum_congr rfl fun i _ => by rw [unitBox_smul_left, huv i]

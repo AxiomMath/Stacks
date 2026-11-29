@@ -90,13 +90,13 @@ theorem gradedTensorMap_comm_d (f : N ⟶ N') (n : ℤ) :
     gradedTensorMap (gP P) (gMapLeft f) n ≫ dgTensorD P N' n =
       dgTensorD P N n ≫ gradedTensorMap (gP P) (gMapLeft f) (n + 1) := by
   refine gradedTensor_hom_ext (gP P) (gN N) fun q X u w ↦ ?_
-  have hd : PresheafOfModules.Hom.app ((gMapLeft f).app (q.1.2 + 1)).val X
-        ((N.complex.d q.1.2 (q.1.2 + 1)).val.app X w) =
-      (N'.complex.d q.1.2 (q.1.2 + 1)).val.app X
-        (PresheafOfModules.Hom.app ((gMapLeft f).app q.1.2).val X w) :=
-    (congrArg (fun φ : N.complex.X q.1.2 ⟶ N'.complex.X (q.1.2 + 1) ↦
+  have hd : PresheafOfModules.Hom.app ((gMapLeft f).app (q.val.2 + 1)).val X
+        ((N.complex.d q.val.2 (q.val.2 + 1)).val.app X w) =
+      (N'.complex.d q.val.2 (q.val.2 + 1)).val.app X
+        (PresheafOfModules.Hom.app ((gMapLeft f).app q.val.2).val X w) :=
+    (congrArg (fun φ : N.complex.X q.val.2 ⟶ N'.complex.X (q.val.2 + 1) ↦
       (SheafOfModules.Hom.val φ).app X w)
-        (f.toHomologicalComplex.comm q.1.2 (q.1.2 + 1))).symm
+        (f.toHomologicalComplex.comm q.val.2 (q.val.2 + 1))).symm
   change PresheafOfModules.Hom.app (dgTensorD P N' n).val X
       (PresheafOfModules.Hom.app (gradedTensorMap (gP P) (gMapLeft f) n).val X
         (tmul (gP P) (gN N) n q X u w)) =
@@ -121,10 +121,10 @@ theorem dgTensorMapLeft_f (f : N ⟶ N') (n : ℤ) :
 
 /-- The map `P ⊗_A N ⟶ P ⊗_A N'` on a local section: it sends `x ⊗ y` to `x ⊗ f y`. -/
 theorem dgTensorMapLeft_tmul (f : N ⟶ N') (n : ℤ) (q : TensorIndex n) (X : Cᵒᵖ)
-    (x : ((gP P).piece q.1.1).val.obj X) (y : ((gN N).piece q.1.2).val.obj X) :
+    (x : ((gP P).piece q.val.1).val.obj X) (y : ((gN N).piece q.val.2).val.obj X) :
     PresheafOfModules.Hom.app ((dgTensorMapLeft P f).f n).val X (tmul (gP P) (gN N) n q X x y) =
       tmul (gP P) (gN N') n q X x
-        (PresheafOfModules.Hom.app (f.toHomologicalComplex.f q.1.2).val X y) :=
+        (PresheafOfModules.Hom.app (f.toHomologicalComplex.f q.val.2).val X y) :=
   gradedTensorMap_tmul (gP P) (gMapLeft f) n q X x y
 
 /-- **The map in the second variable is natural in the first one**: tensoring a homomorphism
@@ -289,12 +289,12 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 /-- The map in the second variable of the presheaf-level tensor product, on a local section
 `x ⊗ y`. -/
 theorem mapPre_tmulPre (ν : N ⟶ N') (m : ℤ) (q : TensorIndex m) (X : Cᵒᵖ)
-    (x : ((gP M).piece q.1.1).val.obj X)
-    (y : (N.toGradedBimodule.toLeftGradedModule.piece q.1.2).val.obj X) :
+    (x : ((gP M).piece q.val.1).val.obj X)
+    (y : (N.toGradedBimodule.toLeftGradedModule.piece q.val.2).val.obj X) :
     PresheafOfModules.Hom.app (gradedTensorMapPre (gP M) (bMapLeft ν) m) X
         (tmulPre (gP M) N.toGradedBimodule m q X x y) =
       tmulPre (gP M) N'.toGradedBimodule m q X x
-        (PresheafOfModules.Hom.app ((bMapLeft ν).app q.1.2).val X y) :=
+        (PresheafOfModules.Hom.app ((bMapLeft ν).app q.val.2).val X y) :=
   Eq.trans (PresheafOfModules.hom_congr_apply'
       (cokernel.π_desc _ _ _ : gradedTensorπ (gP M) N.toGradedBimodule.toLeftGradedModule m ≫
         gradedTensorMapPre (gP M) (bMapLeft ν) m = _) X _)
@@ -324,9 +324,9 @@ theorem actPre_comp_mapPre (ν : N ⟶ N') (m i : ℤ) :
       (PresheafOfModules.Hom.app (gradedTensorMapPre (gP M) (bMapLeft ν) m) X
         (tmulPre (gP M) N.toGradedBimodule m q X x y))) f b
   rw [actPre_tmulPre, mapPre_tmulPre, mapPre_tmulPre, actPre_tmulPre,
-    ← Stacks.restr_app ((bMapLeft ν).app q.1.2).val f y]
+    ← Stacks.restr_app ((bMapLeft ν).app q.val.2).val f y]
   exact congrArg (tmulPre (gP M) N'.toGradedBimodule (m + i) (actIndex q i (m + i) rfl) V
-    (restr ((gP M).piece q.1.1).val f x)) (ν.map_rightMul q.1.2 i V _ b)
+    (restr ((gP M).piece q.val.1).val f x)) (ν.map_rightMul q.val.2 i V _ b)
 
 /-- The map in the second variable of the tensor product, on a local section coming from the
 presheaf level. -/

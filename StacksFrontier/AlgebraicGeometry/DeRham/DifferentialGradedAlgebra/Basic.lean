@@ -58,9 +58,6 @@ of the two degrees is negative.
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open CategoryTheory ComplexShape Opposite TopologicalSpace
 open scoped TensorProduct
 
@@ -179,6 +176,18 @@ private theorem bilinear_app_eq_zero_right
 
 variable (D : DeRhamDifferential B)
 
+/-- The differential of a wedge of local forms is the differential applied to the image of their
+tensor product under the wedge component `exteriorProductComponent`. -/
+private theorem d_formProduct_eq_comp_apply (p q : ℕ) (U : (Opens X.carrier)ᵒᵖ)
+    (ω : (B.exteriorPower p).val.obj U) (η : (B.exteriorPower q).val.obj U) :
+    ((deRhamComplex B D).d (p + q) (p + q + 1)).val.app U (formProduct B p q U ω η) =
+      (exteriorProductComponent B p q ≫ (deRhamComplex B D).d (p + q) (p + q + 1)).val.app U
+        (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction A).unit.app
+          (PresheafOfModules.tensorObj (deRhamTerm B p).val (deRhamTerm B q).val)).app U
+            (ω ⊗ₜ[A.obj.obj U] η)) :=
+  congrArg (fun z => ((deRhamComplex B D).d (p + q) (p + q + 1)).val.app U z)
+    (exteriorProductComponent_unit_apply B p q U ω η).symm
+
 /-- **The graded Leibniz rule on local differential forms**:
 `d(ω ∧ η) = dω ∧ η + (-1)^p ω ∧ dη`, for arbitrary local sections `ω` of `Ωᵖ` and `η` of `Ωᵠ`.
 The two summands on the right, of degrees `p + 1 + q` and `p + (q + 1)`, are read in degree
@@ -199,24 +208,23 @@ theorem d_formProduct (p q : ℕ) (U : (Opens X.carrier)ᵒᵖ)
         (PresheafOfModules.tensorObj ((deRhamTerm B p)).val ((deRhamTerm B q)).val)).app U
           (ω ⊗ₜ[A.obj.obj U] η)))
     (exteriorProductComponent_d B D p q)
-  refine Eq.trans ?_ ((key.trans (add_zsmul_val_app _ _ _ U _)).trans ?_)
-  · exact congrArg (fun z => ((deRhamComplex B D).d (p + q) (p + q + 1)).val.app U z)
-      (exteriorProductComponent_unit_apply B p q U ω η).symm
-  · refine congrArg₂ (· + ·) ?_ (congrArg (fun z => (-1 : ℤ) ^ p • z) ?_)
-    · refine congrArg (fun z => ((deRhamComplex B D).XIsoOfEq
-        (show p + 1 + q = p + q + 1 by omega)).hom.val.app U z) ?_
-      exact (congrArg (fun z => (exteriorProductComponent B (p + 1) q).val.app U z)
-        (tensorFunctor_map_unit_apply (N := deRhamTerm B q)
-          ((deRhamComplex B D).d p (p + 1)) U ω η)).trans
-        (exteriorProductComponent_unit_apply B (p + 1) q U
-          (((deRhamComplex B D).d p (p + 1)).val.app U ω) η)
-    · refine congrArg (fun z => ((deRhamComplex B D).XIsoOfEq
-        (show p + (q + 1) = p + q + 1 by omega)).hom.val.app U z) ?_
-      exact (congrArg (fun z => (exteriorProductComponent B p (q + 1)).val.app U z)
-        (tensorFunctor_obj_map_unit_apply (M := deRhamTerm B p)
-          ((deRhamComplex B D).d q (q + 1)) U ω η)).trans
-        (exteriorProductComponent_unit_apply B p (q + 1) U ω
-          (((deRhamComplex B D).d q (q + 1)).val.app U η))
+  refine (d_formProduct_eq_comp_apply B D p q U ω η).trans
+    ((key.trans (add_zsmul_val_app _ _ _ U _)).trans ?_)
+  refine congrArg₂ (· + ·) ?_ (congrArg (fun z => (-1 : ℤ) ^ p • z) ?_)
+  · refine congrArg (fun z => ((deRhamComplex B D).XIsoOfEq
+      (show p + 1 + q = p + q + 1 by omega)).hom.val.app U z) ?_
+    exact (congrArg (fun z => (exteriorProductComponent B (p + 1) q).val.app U z)
+      (tensorFunctor_map_unit_apply (N := deRhamTerm B q)
+        ((deRhamComplex B D).d p (p + 1)) U ω η)).trans
+      (exteriorProductComponent_unit_apply B (p + 1) q U
+        (((deRhamComplex B D).d p (p + 1)).val.app U ω) η)
+  · refine congrArg (fun z => ((deRhamComplex B D).XIsoOfEq
+      (show p + (q + 1) = p + q + 1 by omega)).hom.val.app U z) ?_
+    exact (congrArg (fun z => (exteriorProductComponent B p (q + 1)).val.app U z)
+      (tensorFunctor_obj_map_unit_apply (M := deRhamTerm B p)
+        ((deRhamComplex B D).d q (q + 1)) U ω η)).trans
+      (exteriorProductComponent_unit_apply B p (q + 1) U ω
+        (((deRhamComplex B D).d q (q + 1)).val.app U η))
 
 /-! ### The graded pieces and their multiplication in integer degrees -/
 

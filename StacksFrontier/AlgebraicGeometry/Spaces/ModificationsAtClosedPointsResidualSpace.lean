@@ -88,7 +88,7 @@ private theorem hasEtaleLocalProperty_isReduced_residualObject (i : Fin n) :
   hasEtaleLocalProperty_of_representable B S hS (yoneda.obj (D.residualObject i))
     (fun Y : Scheme.{u} => IsReduced Y) (D.residualObject i) (Iso.refl _)
     (inferInstanceAs (IsReduced
-      (Spec (.of ((D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point)))))
+      (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point)))))
 
 /-- **The residue-field point of the distinguished point of the `i`th chosen neighborhood is a
 residual space of the space at the `i`th chosen point.** The morphism `Spec κ(uᵢ) ⟶ X` is a
@@ -101,7 +101,7 @@ theorem isResidualSpaceAt_residualToSpace (i : Fin n) :
     hasEtaleLocalProperty_of_representable B S hS (yoneda.obj (D.residualObject i))
       (fun Y : Scheme.{u} => IsLocallyNoetherian Y) (D.residualObject i) (Iso.refl _)
       (inferInstanceAs (IsLocallyNoetherian
-        (Spec (.of ((D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point))))),
+        (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))),
     D.nonempty_points_residualObject i, D.subsingleton_points_residualObject i,
     D.pointsMap_residualToSpace i⟩
 
@@ -218,7 +218,7 @@ theorem pointSubspace_eq_reducedClosedSubspace (i : Fin n) :
       (fun Y : Scheme.{u} => IsReduced Y) (D.residualObject i)
       (asIso (Subfunctor.toRange (D.residualToSpace i))).symm
       (inferInstanceAs (IsReduced
-        (Spec (.of ((D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point)))))
+        (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point)))))
 
 end ClosedPointNeighborhoods
 

@@ -51,7 +51,7 @@ general restricted power series ring. -/
 public noncomputable def idealSystemInverseLimitSubring {ι : Type w} [Preorder ι]
     (J : ι → Ideal A) (hJ : Antitone J) (σ : Type v) :
     Subring (∀ i : ι, MvPolynomial σ (A ⧸ J i)) where
-  carrier f := ∀ ⦃i j : ι⦄ (hij : i ≤ j), idealSystemTransition J hJ σ hij (f j) = f i
+  carrier := {f | ∀ ⦃i j : ι⦄ (hij : i ≤ j), idealSystemTransition J hJ σ hij (f j) = f i}
   zero_mem' := fun _ _ _ ↦ map_zero _
   one_mem' := fun _ _ _ ↦ map_one _
   add_mem' hf hg := by
@@ -464,7 +464,7 @@ public theorem continuous_coefficientProjection (I : Ideal A) (σ : Type v) (n :
   let : ∀ n : ℕ, TopologicalSpace (MvPolynomial σ (A ⧸ I ^ n)) := fun _ ↦ ⊥
   let : ∀ n : ℕ, DiscreteTopology (MvPolynomial σ (A ⧸ I ^ n)) := fun _ ↦ ⟨rfl⟩
   change Continuous (fun f : inverseLimitSubring I σ ↦ f.val n)
-  exact (continuous_apply n).comp continuous_subtype_val
+  exact (continuous_apply n).comp continuous_subtypeVal
 
 /-- The finite polynomial-quotient projections are continuous for the limit topology. -/
 public theorem continuous_polynomialQuotientProjection (I : Ideal A) (σ : Type v) (n : ℕ) :

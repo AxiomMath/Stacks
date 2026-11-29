@@ -1036,12 +1036,12 @@ theorem exists_coherentAdicReplacement (F : CoherentAdicSystems I) (P : ℕᵒ�
   have hβmono : Monotone β := fun i j h =>
     sup_le_sup h (Finset.sup_mono_fun fun x _ => (e x).βmono h)
   have hβle : ∀ n, n ≤ β n := fun n => le_sup_left
-  let V : t → X.Opens := fun i => U i.1
+  let V : t → X.Opens := fun i => U i.val
   have hV : TopologicalSpace.IsOpenCover V := by
     refine top_le_iff.mp fun y _ => ?_
     obtain ⟨x, hx, hy⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ y))
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hy⟩
-  let D : ∀ i : t, LocalProAdicDatum I P (V i) := fun i => ⟨N i.1, e i.1⟩
+  let D : ∀ i : t, LocalProAdicDatum I P (V i) := fun i => ⟨N i.val, e i.val⟩
   have hD : ∀ i, (D i).Fits L β := by
     rintro ⟨x, hmem⟩
     have hle : ∀ n, (e x).α n ≤ L.m n := fun n =>

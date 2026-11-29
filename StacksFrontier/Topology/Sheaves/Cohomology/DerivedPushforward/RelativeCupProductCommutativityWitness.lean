@@ -75,8 +75,9 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 attribute [local implicit_reducible] structureSheafRing
 
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 /-- **No instance binder of Stacks 0FP5 restricts anything.**  For an arbitrary morphism of
 ringed spaces at `RingedSpace.{u, u}` and arbitrary `K, L ∈ D(𝒪_X)`, the two instances assumed

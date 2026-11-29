@@ -137,16 +137,16 @@ public theorem bijective_moduleConstantGerm (s : GeometricPoint S)
     let ZW : Φ.fiber.Elements := Functor.elementsMk Φ.fiber W w
     let ZU : Φ.fiber.Elements := Functor.elementsMk Φ.fiber U x
     let Z : Φ.fiber.Elements := IsCofiltered.min ZW ZU
-    let m : Z.1 ⟶ W := (IsCofiltered.minToLeft ZW ZU).1
-    let k : Z.1 ⟶ U := (IsCofiltered.minToRight ZW ZU).1
-    have hm : Φ.fiber.map m Z.2 = w := (IsCofiltered.minToLeft ZW ZU).2
-    have hk : Φ.fiber.map k Z.2 = x := (IsCofiltered.minToRight ZW ZU).2
-    have hz : Φ.toPresheafFiber Z.1 Z.2 P (P.map m.op c) = z := by
-      rw [Φ.toPresheafFiber_w_apply m Z.2 P c, hm]
+    let m : Z.obj ⟶ W := (IsCofiltered.minToLeft ZW ZU).hom
+    let k : Z.obj ⟶ U := (IsCofiltered.minToRight ZW ZU).hom
+    have hm : Φ.fiber.map m Z.val = w := (IsCofiltered.minToLeft ZW ZU).map_val
+    have hk : Φ.fiber.map k Z.val = x := (IsCofiltered.minToRight ZW ZU).map_val
+    have hz : Φ.toPresheafFiber Z.obj Z.val P (P.map m.op c) = z := by
+      rw [Φ.toPresheafFiber_w_apply m Z.val P c, hm]
       exact hc
     have hmem := hsurj.imageSieve_mem (U := Over.mk k) (P.map m.op c)
     rw [GrothendieckTopology.mem_over_iff] at hmem
-    obtain ⟨Y, g, hg, y, hy⟩ := Φ.jointly_surjective _ hmem Z.2
+    obtain ⟨Y, g, hg, y, hy⟩ := Φ.jointly_surjective _ hmem Z.val
     rw [Sieve.overEquiv_iff] at hg
     obtain ⟨e, he⟩ := hg
     refine ⟨e, ?_⟩

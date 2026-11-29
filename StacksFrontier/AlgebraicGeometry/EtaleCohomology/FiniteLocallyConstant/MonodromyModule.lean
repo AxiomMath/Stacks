@@ -152,7 +152,7 @@ theorem comp_galoisAutHom {A B : PointedGaloisCover x} (f : A ⟶ B)
   set ξ := (autMulEquivAutGalois _ ((autMulEquivEtaleFundamentalGroup X x).symm σ)).unop
   have h : autMap f.val (AutGalois.π _ A ξ) = AutGalois.π _ B ξ := by
     rw [AutGalois.π_apply, AutGalois.π_apply]
-    exact ξ.2 f
+    exact ξ.property f
   change f.val ≫ (AutGalois.π _ B ξ).asIso.hom = (AutGalois.π _ A ξ).asIso.hom ≫ f.val
   rw [← h]
   exact comp_autMap _ _

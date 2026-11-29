@@ -118,7 +118,7 @@ lemma preimage_fromSpecStalk_eq_top (x : X) {W : X.Opens} (hx : x ∈ W) :
   have h : X.fromSpecStalk x p ∈ Set.range (X.fromSpecStalk x) := ⟨p, rfl⟩
   rw [Scheme.range_fromSpecStalk] at h
   change X.fromSpecStalk x p ∈ W
-  exact Specializes.mem_open h W.2 hx
+  exact Specializes.mem_open h W.is_open' hx
 
 /-- An open of `X` meeting an open neighbourhood of `x` has the same inverse image under
 `Spec 𝒪_{X, x} ⟶ X` as the intersection does. -/

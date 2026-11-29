@@ -19,9 +19,6 @@ unit.
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits
 open KoszulCoefficientTower KoszulCompletion
 
@@ -116,9 +113,6 @@ end
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open KoszulCoefficientTower KoszulCompletion
 
@@ -205,9 +199,6 @@ end
 
 
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory CategoryTheory.Limits
 open CountableMilnorTower
@@ -311,9 +302,6 @@ private def milnorMapHomologicalComplexIso
 end
 
 noncomputable section
-
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
 open CategoryTheory CategoryTheory.Limits
 open KoszulCoefficientTower KoszulCompletion CountableMilnorTower
@@ -560,7 +548,7 @@ private theorem coconeArrowMap_f
         (CochainComplex.mappingCocone.inl morphism').v degree degree (add_zero degree) +
       (CochainComplex.mappingCocone.snd morphism).v degree (degree + -1) rfl ≫
         square.right.f (degree + -1) ≫
-          (CochainComplex.mappingCocone.inr morphism').1.v (degree + -1) degree (by omega) := by
+          (CochainComplex.mappingCocone.inr morphism').val.v (degree + -1) degree (by omega) := by
   change (HomologicalComplex.homotopyCofiber.mapArrowHom _ _ _ square).f
     (degree + (-1 : ℤ)) = _
   dsimp only [HomologicalComplex.homotopyCofiber.mapArrowHom]

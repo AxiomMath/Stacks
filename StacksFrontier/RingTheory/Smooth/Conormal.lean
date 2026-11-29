@@ -562,12 +562,12 @@ private theorem quotientComparison_two_injective
     rw [hlin, MvPolynomial.coeff_sum]
     apply Finset.sum_congr rfl
     intro i _
-    rw [MvPolynomial.coeff_smul, MvPolynomial.coeff_X, smul_eq_mul]
+    rw [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_X, smul_eq_mul]
   have hqmem :
       p - lin ∈ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R)^(1+1) := by
     rw [MvPolynomial.mem_pow_idealOfVars_iff']
     intro y hy
-    rw [MvPolynomial.coeff_sub, hcoeff_lin y]
+    rw [AddMonoidAlgebra.coeff_sub_apply, hcoeff_lin y]
     rcases (Nat.lt_succ_iff_lt_or_eq.mp hy) with hdeg | hdeg
     · rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hdeg
       subst hdeg
@@ -1117,7 +1117,7 @@ public theorem KaehlerDifferential.exists_retraction_kerCotangentToTensor (R P S
     (IsScalarTower.toAlgHom R P S).kerSquareLift
     (fun x ↦ by obtain ⟨y, rfl⟩ := hf x; exact ⟨Ideal.Quotient.mk _ y, rfl⟩)
     (by rw [AlgHom.ker_kerSquareLift]; exact ⟨2, Ideal.cotangentIdeal_square _⟩)
-  exact ⟨_, ((retractionKerCotangentToTensorEquivSection hf).symm ⟨g, hg⟩).2⟩
+  exact ⟨_, ((retractionKerCotangentToTensorEquivSection hf).symm ⟨g, hg⟩).property⟩
 
 /-- A retraction of the left hand map of the sequence `J/J² → S ⊗[P] Ω[P⁄R] → Ω[S⁄R] → 0` of
 Stacks 00RU makes it split short exact: the left hand map is then injective and the right hand map
@@ -1179,7 +1179,7 @@ private theorem Ideal.exists_retraction_mapCotangent_of_algHom
   have hmul : ∀ x y : I.cotangentIdeal, (x * y : I.cotangentIdeal) = 0 := fun x y ↦ by
     refine Subtype.ext ?_
     have hx : (x : A ⧸ I ^ 2) * (y : A ⧸ I ^ 2) ∈ I.cotangentIdeal * I.cotangentIdeal :=
-      Ideal.mul_mem_mul x.2 y.2
+      Ideal.mul_mem_mul x.property y.property
     rw [← pow_two, I.cotangentIdeal_square] at hx
     simpa using hx
   refine ⟨Ideal.Cotangent.lift I.cotangentEquivIdeal.symm.toLinearMap
@@ -1459,7 +1459,7 @@ reuses the `A`-linearity Mathlib established for `Ideal.mapCotangent`. The side 
 `K ^ 2 = ⊥`, which is what `Ideal.Cotangent.lift` asks of a map defined on `K`. -/
 private theorem Ideal.mul_eq_zero_of_sq_eq_bot {R : Type*} [CommRing R] {K : Ideal R}
     (hK : K ^ 2 = ⊥) (x y : K) : (x * y : K) = 0 :=
-  Subtype.ext <| by simpa [hK] using (pow_two K).ge (Ideal.mul_mem_mul x.2 y.2)
+  Subtype.ext <| by simpa [hK] using (pow_two K).ge (Ideal.mul_mem_mul x.property y.property)
 
 /-- **Stacks 06A7, the lifting step.** If `A → B` is formally smooth and `A → C` is surjective with
 kernel `I`, then the `A`-algebra map `B → C` lifts along the square-zero surjection `A ⧸ I² → C` to

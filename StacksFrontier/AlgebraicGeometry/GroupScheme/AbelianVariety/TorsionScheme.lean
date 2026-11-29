@@ -72,47 +72,47 @@ noncomputable def pullbackKernelPointsEquiv {S : Scheme.{u}} {X : Over S}
         q ≫ (Over.mk (pullback.snd f.left i.left)).hom = 𝟙 S} where
   toFun p := by
     let q : S ⟶ pullback f.left i.left :=
-      pullback.lift p.1.left (𝟙 S) (congrArg Over.Hom.left p.2)
+      pullback.lift p.val.left (𝟙 S) (congrArg Over.Hom.left p.property)
     refine ⟨q, ?_⟩
     change q ≫ pullback.snd f.left i.left = 𝟙 S
-    simpa [q] using (pullback.lift_snd p.1.left (𝟙 S)
-      (congrArg Over.Hom.left p.2))
+    simpa [q] using (pullback.lift_snd p.val.left (𝟙 S)
+      (congrArg Over.Hom.left p.property))
   invFun q := by
-    let hcond : q.1 ≫ pullback.fst f.left i.left ≫ f.left =
-        q.1 ≫ pullback.snd f.left i.left ≫ i.left := by
+    let hcond : q.val ≫ pullback.fst f.left i.left ≫ f.left =
+        q.val ≫ pullback.snd f.left i.left ≫ i.left := by
       simpa only [Category.assoc] using
-        congrArg (fun t => q.1 ≫ t) (pullback.condition :
+        congrArg (fun t => q.val ≫ t) (pullback.condition :
           pullback.fst f.left i.left ≫ f.left = pullback.snd f.left i.left ≫ i.left)
-    have hqbase : q.1 ≫ pullback.snd f.left i.left = 𝟙 S := by
-      simpa using q.2
-    have hbase : (q.1 ≫ pullback.fst f.left i.left) ≫ X.hom = 𝟙 S := by
+    have hqbase : q.val ≫ pullback.snd f.left i.left = 𝟙 S := by
+      simpa using q.property
+    have hbase : (q.val ≫ pullback.fst f.left i.left) ≫ X.hom = 𝟙 S := by
       calc
-        (q.1 ≫ pullback.fst f.left i.left) ≫ X.hom =
-            (q.1 ≫ pullback.fst f.left i.left ≫ f.left) ≫ X.hom := by
+        (q.val ≫ pullback.fst f.left i.left) ≫ X.hom =
+            (q.val ≫ pullback.fst f.left i.left ≫ f.left) ≫ X.hom := by
               simp only [Category.assoc, f.w]
-        _ = (q.1 ≫ pullback.snd f.left i.left ≫ i.left) ≫ X.hom :=
+        _ = (q.val ≫ pullback.snd f.left i.left ≫ i.left) ≫ X.hom :=
               congrArg (fun t => t ≫ X.hom) hcond
         _ = 𝟙 S := by simp [Category.assoc, i.w, hqbase]
-    let p : Over.mk (𝟙 S) ⟶ X := Over.homMk (q.1 ≫ pullback.fst f.left i.left) hbase
+    let p : Over.mk (𝟙 S) ⟶ X := Over.homMk (q.val ≫ pullback.fst f.left i.left) hbase
     refine ⟨p, ?_⟩
     apply Over.OverMorphism.ext
-    change q.1 ≫ pullback.fst f.left i.left ≫ f.left = i.left
+    change q.val ≫ pullback.fst f.left i.left ≫ f.left = i.left
     exact hcond.trans (by rw [← Category.assoc, hqbase, Category.id_comp])
   left_inv p := by
     apply Subtype.ext
     apply Over.OverMorphism.ext
-    change (pullback.lift p.1.left (𝟙 S) (congrArg Over.Hom.left p.2) ≫
-      pullback.fst f.left i.left) = p.1.left
-    exact pullback.lift_fst p.1.left (𝟙 S) (congrArg Over.Hom.left p.2)
+    change (pullback.lift p.val.left (𝟙 S) (congrArg Over.Hom.left p.property) ≫
+      pullback.fst f.left i.left) = p.val.left
+    exact pullback.lift_fst p.val.left (𝟙 S) (congrArg Over.Hom.left p.property)
   right_inv q := by
     apply Subtype.ext
     apply pullback.hom_ext
-    · change (pullback.lift (q.1 ≫ pullback.fst f.left i.left) (𝟙 S) _ ≫
-        pullback.fst f.left i.left) = q.1 ≫ pullback.fst f.left i.left
+    · change (pullback.lift (q.val ≫ pullback.fst f.left i.left) (𝟙 S) _ ≫
+        pullback.fst f.left i.left) = q.val ≫ pullback.fst f.left i.left
       exact pullback.lift_fst _ _ _
-    · change (pullback.lift (q.1 ≫ pullback.fst f.left i.left) (𝟙 S) _ ≫
-        pullback.snd f.left i.left) = q.1 ≫ pullback.snd f.left i.left
-      exact (pullback.lift_snd _ _ _).trans (by simpa using q.2.symm)
+    · change (pullback.lift (q.val ≫ pullback.fst f.left i.left) (𝟙 S) _ ≫
+        pullback.snd f.left i.left) = q.val ≫ pullback.snd f.left i.left
+      exact (pullback.lift_snd _ _ _).trans (by simpa using q.property.symm)
 
 /-- The `n`-torsion of the group of points `S ⟶ A` of a commutative group scheme is the set of
 points killed by `[n]`. -/
@@ -122,18 +122,18 @@ noncomputable def torsionKernelEquiv
       {p : 𝟙_ (Over (Spec (.of k))) ⟶ A //
         p ≫ (𝟙 A : A ⟶ A) ^ (n : ℤ) = η[A]} where
   toFun x := by
-    let p : 𝟙_ (Over (Spec (.of k))) ⟶ A := x.1
-    have hpow : p ^ n = 1 := (mem_torsionBy_int_iff_pow p n).mp x.2
+    let p : 𝟙_ (Over (Spec (.of k))) ⟶ A := x.val
+    have hpow : p ^ n = 1 := (mem_torsionBy_int_iff_pow p n).mp x.property
     have hcomp : p ≫ (𝟙 A : A ⟶ A) ^ (n : ℤ) = p ^ n := by
       simpa [zpow_natCast] using (MonObj.comp_pow (𝟙 A) n p)
     refine ⟨p, ?_⟩
     rw [hcomp, hpow, CategoryTheory.Hom.one_def]
     exact Category.id_comp _
   invFun p := by
-    let x : 𝟙_ (Over (Spec (.of k))) ⟶ A := p.1
+    let x : 𝟙_ (Over (Spec (.of k))) ⟶ A := p.val
     have hcomp : x ≫ (𝟙 A : A ⟶ A) ^ (n : ℤ) = x ^ n := by
       simpa [zpow_natCast] using (MonObj.comp_pow (𝟙 A) n x)
-    have hpow : x ^ n = 1 := hcomp.symm.trans <| p.2.trans <| by
+    have hpow : x ^ n = 1 := hcomp.symm.trans <| p.property.trans <| by
       rw [CategoryTheory.Hom.one_def]
       exact (Category.id_comp _).symm
     refine ⟨Additive.ofMul x, (mem_torsionBy_int_iff_pow x n).mpr hpow⟩

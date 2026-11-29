@@ -47,7 +47,7 @@ public theorem exists_algebraMap_smul_eq_one_tmul_padic {St : Type*} [AddCommGro
       (TensorProduct.isBaseChange ℤ_[ℓ] St ℚ_[ℓ])
   obtain ⟨⟨v, σ⟩, h⟩ := IsLocalizedModule.surj (nonZeroDivisors ℤ_[ℓ])
     (TensorProduct.mk ℤ_[ℓ] ℚ_[ℓ] St 1) x
-  exact ⟨σ, v, nonZeroDivisors.ne_zero σ.2, by rwa [algebraMap_smul]⟩
+  exact ⟨σ, v, nonZeroDivisors.ne_zero σ.property, by rwa [algebraMap_smul]⟩
 
 section Main
 
@@ -196,7 +196,7 @@ public theorem exists_linearMap_invariants_of_integral
   have hmem : ∀ z, Φ z ∈ Representation.invariants ((matrixRepresentation τ).comp I.subtype) :=
     fun z h => by
       simp only [MonoidHom.comp_apply, Subgroup.coe_subtype, matrixRepresentation_apply]
-      exact hΦI h.1 h.2 z
+      exact hΦI h.val h.property z
   refine ⟨Φ.codRestrict _ hmem, fun z z' h => hΦinj (congrArg Subtype.val h), ?_⟩
   exact LinearMap.ext fun z => Subtype.ext <| (hΦF z).trans (Matrix.toLin'_apply _ _).symm
 

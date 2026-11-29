@@ -314,9 +314,9 @@ private lemma regularAt_resLE {X Y : Scheme.{u}} (f : X ⟶ Y)
     have hgeoF : @IsGeometricallyRegularAt k fldBase F Fmap zF := by
       simpa [hα, k, k', kCat, k'Cat, Scheme.residueField] using hbase.mpr hgeoF'
     let P : {y : Y // f x = y} → Prop := fun s =>
-      @IsGeometricallyRegularAt (Y.residueField s.1 : Type u)
-        (Y.instFieldCarrierResidueField s.1) (f.fiber s.1)
-        (f.fiberToSpecResidueField s.1) ((f.fiberHomeo s.1).symm ⟨x, s.2⟩)
+      @IsGeometricallyRegularAt (Y.residueField s.val : Type u)
+        (Y.instFieldCarrierResidueField s.val) (f.fiber s.val)
+        (f.fiberToSpecResidueField s.val) ((f.fiberHomeo s.val).symm ⟨x, s.property⟩)
     have hgeoP : P ⟨V.ι yV, hyV.symm⟩ := by
       change @IsGeometricallyRegularAt (Y.residueField (V.ι yV) : Type u)
         (Y.instFieldCarrierResidueField (V.ι yV)) F Fmap zF

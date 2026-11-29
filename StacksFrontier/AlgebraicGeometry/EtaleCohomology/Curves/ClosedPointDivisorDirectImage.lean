@@ -50,6 +50,8 @@ def locallyConstantMapsDirectImageMap :
 /-- **The morphism `A_Y ⟶ a_* A_{Y'}` of constant sheaves**: on sections over an étale
 `Y`-scheme `V`, read as locally constant functions, it is pullback along `V ×_Y Y' ⟶ V`. -/
 def constantSheafDirectImageMap :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
     (constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj (AddCommGrpCat.of A) ⟶
       (etaleAbelianDirectImage.{u, v} a).obj
         ((constantSheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
@@ -61,8 +63,9 @@ def constantSheafDirectImageMap :
 
 /-- **On sections, `A_Y ⟶ a_* A_{Y'}` is pullback of locally constant functions.** -/
 theorem constantSheafDirectImageMap_app (V : Y.Etale)
-    (s : ToType (((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
-      (AddCommGrpCat.of A)).obj.obj (op V))) :
+    (s : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+      ToType (((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).obj
+        (AddCommGrpCat.of A)).obj.obj (op V))) :
     (smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, v} Y' A
         ((smallEtaleBaseChange a).obj V)).hom
         ((constantSheafDirectImageMap.{u, v} a A).hom.app (op V) s) =
@@ -124,19 +127,19 @@ attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 points of `X` to those of `X'` lying over them: the summand at `x` is sent to the summand at
 `σ x` by `Stacks.EtaleCohomology.integerSkyscraperDirectImageMap`. -/
 def closedPointDivisorDirectImageMap (σ : closedPoints X → closedPoints X')
-    (hσ : ∀ x, p.base (σ x).1 = x.1) :
+    (hσ : ∀ x, p.base (σ x).val = x.val) :
     closedPointDivisorSheaf.{u, v} X ⟶
       (etaleAbelianDirectImage.{u, v} p).obj (closedPointDivisorSheaf.{u, v} X') :=
   Sigma.desc fun x => eqToHom (by rw [closedPointSkyscraper, hσ x]) ≫
-    integerSkyscraperDirectImageMap.{u, v} p (σ x).1 ≫
+    integerSkyscraperDirectImageMap.{u, v} p (σ x).val ≫
       (etaleAbelianDirectImage.{u, v} p).map (closedPointDivisorSheaf.ι.{u, v} X' (σ x))
 
 /-- The morphism `⨁_x i_{x,*} 𝐙 ⟶ p_* ⨁_{x'} i_{x',*} 𝐙` on the summand at `x`. -/
 theorem ι_closedPointDivisorDirectImageMap (σ : closedPoints X → closedPoints X')
-    (hσ : ∀ x, p.base (σ x).1 = x.1) (x : closedPoints X) :
+    (hσ : ∀ x, p.base (σ x).val = x.val) (x : closedPoints X) :
     closedPointDivisorSheaf.ι.{u, v} X x ≫ closedPointDivisorDirectImageMap.{u, v} p σ hσ =
       eqToHom (by rw [closedPointSkyscraper, hσ x]) ≫
-        integerSkyscraperDirectImageMap.{u, v} p (σ x).1 ≫
+        integerSkyscraperDirectImageMap.{u, v} p (σ x).val ≫
           (etaleAbelianDirectImage.{u, v} p).map (closedPointDivisorSheaf.ι.{u, v} X' (σ x)) :=
   Sigma.ι_comp_desc _ x
 

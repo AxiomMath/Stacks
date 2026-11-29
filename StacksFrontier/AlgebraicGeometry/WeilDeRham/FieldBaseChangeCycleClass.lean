@@ -138,7 +138,7 @@ theorem cohHom_mem_evenPart (X : (SmoothProjectiveScheme k).FullSubcategory) {a 
 theorem coe_c₁A_pullback (X : (SmoothProjectiveScheme k).FullSubcategory)
     (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     ((𝔇'.c₁A ((fieldBaseChange k k').obj X)
         (picardClassOf _ ((Scheme.Modules.pullback (fieldBaseChangeProj X)).obj L)
           (isInvertible_pullback_obj _ L hL)) : 𝔇'.A _) : 𝔇'.H _) =
@@ -215,7 +215,7 @@ theorem exists_evenHom_eq (X : (SmoothProjectiveScheme k).FullSubcategory)
   induction hy using Submodule.iSup_induction' with
   | mem i y hy =>
     let incl : 𝔇.grade X (2 * (i : ℤ)) →ₗ[F] 𝔇.A X :=
-      { toFun := fun a => ⟨a, mem_evenPart_of_mem _ a.2⟩
+      { toFun := fun a => ⟨a, mem_evenPart_of_mem _ a.property⟩
         map_add' := fun _ _ => rfl
         map_smul' := fun _ _ => rfl }
     refine ⟨incl.baseChange F' ((B.gradedEquiv X _).symm ⟨y, hy⟩), ?_⟩
@@ -335,7 +335,7 @@ classes: `ch^{H'}(ℒ_{k'}) = exp(μ c₁^H(ℒ))`, whose degree `n` part is `μ
 theorem chernCharacterCompat_classOf_invertible (X : (SmoothProjectiveScheme k).FullSubcategory)
     (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     B.ChernCharacterCompat h h' X
       (VectorBundleKZero.classOf _ L) := fun n => by
   have := hL

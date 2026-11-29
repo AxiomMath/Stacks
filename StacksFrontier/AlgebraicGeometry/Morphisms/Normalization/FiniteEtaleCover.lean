@@ -59,9 +59,9 @@ namespace AlgebraicGeometry
 /-- Along a flat morphism to an irreducible scheme every generic point of the source is carried
 to the generic point of the target. -/
 private theorem genericPoint_image_of_flat {X Y : Scheme.{u}} [IrreducibleSpace X]
-    (f : Y ⟶ X) [Flat f] (η : genericPoints Y) : f η.1 = genericPoint X := by
-  obtain ⟨z, hzy, hfz⟩ := Flat.generalizingMap f (genericPoint_specializes (f η.1))
-  rwa [← Stacks.AlgebraicGeometry.GenericPointGluing.eq_of_specializes_genericPoint η.2 hzy]
+    (f : Y ⟶ X) [Flat f] (η : genericPoints Y) : f η.val = genericPoint X := by
+  obtain ⟨z, hzy, hfz⟩ := Flat.generalizingMap f (genericPoint_specializes (f η.val))
+  rwa [← Stacks.AlgebraicGeometry.GenericPointGluing.eq_of_specializes_genericPoint η.property hzy]
 
 /-- A flat, locally quasi-finite and quasi-compact morphism to an irreducible scheme has a
 source with finitely many generic points: they all lie in the fibre over the generic point of
@@ -71,10 +71,10 @@ private theorem finite_genericPoints_of_flat_quasiFinite {X Y : Scheme.{u}}
     Finite (genericPoints Y) := by
   let η := genericPoint X
   let toFiber : genericPoints Y → f ⁻¹' ({η} : Set X) := fun y =>
-    ⟨y.1, Set.mem_singleton_iff.mpr (genericPoint_image_of_flat f y)⟩
+    ⟨y.val, Set.mem_singleton_iff.mpr (genericPoint_image_of_flat f y)⟩
   have : Finite (f ⁻¹' ({η} : Set X)) := (f.finite_preimage_singleton η).to_subtype
   exact Finite.of_injective toFiber (fun a b hab =>
-    Subtype.ext (congrArg (fun p : f ⁻¹' ({η} : Set X) => p.1) hab))
+    Subtype.ext (congrArg (fun p : f ⁻¹' ({η} : Set X) => p.val) hab))
 
 /-- An open subspace of a space with finitely many irreducible components again has finitely
 many irreducible components: each one is the trace of the component of the closure of its
@@ -84,25 +84,25 @@ private theorem finite_irreducibleComponents_open_of_finite
     (U : Set X) (hU : IsOpen U) :
     Finite (irreducibleComponents (U : Set X)) := by
   classical
-  let j : U → X := fun x => x.1
-  let closureImage (C : irreducibleComponents (U : Set X)) := closure (j '' C.1)
+  let j : U → X := fun x => x.val
+  let closureImage (C : irreducibleComponents (U : Set X)) := closure (j '' C.val)
   let spec (C : irreducibleComponents (U : Set X)) :
       ∃ D : Set X, D ∈ irreducibleComponents X ∧ closureImage C ⊆ D :=
     exists_mem_irreducibleComponents_subset_of_isIrreducible (closureImage C)
-      (C.2.1.image j continuous_subtype_val.continuousOn).closure
+      (C.property.1.image j continuous_subtypeVal.continuousOn).closure
   let toX (C : irreducibleComponents (U : Set X)) : irreducibleComponents X :=
     ⟨Classical.choose (spec C), (Classical.choose_spec (spec C)).1⟩
-  have hsub (C : irreducibleComponents (U : Set X)) : closureImage C ⊆ (toX C).1 :=
+  have hsub (C : irreducibleComponents (U : Set X)) : closureImage C ⊆ (toX C).val :=
     (Classical.choose_spec (spec C)).2
-  have hCsub (C : irreducibleComponents (U : Set X)) : C.1 ⊆ j ⁻¹' (toX C).1 :=
+  have hCsub (C : irreducibleComponents (U : Set X)) : C.val ⊆ j ⁻¹' (toX C).val :=
     fun x hx => hsub C (subset_closure ⟨x, hx, rfl⟩)
   have hmeet (C : irreducibleComponents (U : Set X)) :
-      ((toX C).1 ∩ Set.range j).Nonempty := by
-    obtain ⟨x, hx⟩ := C.2.1.nonempty
+      ((toX C).val ∩ Set.range j).Nonempty := by
+    obtain ⟨x, hx⟩ := C.property.1.nonempty
     exact ⟨j x, hCsub C hx, ⟨x, rfl⟩⟩
-  have hpre_eq (C : irreducibleComponents (U : Set X)) : j ⁻¹' (toX C).1 = C.1 :=
-    Set.Subset.antisymm (C.2.2
-      (preimage_mem_irreducibleComponents (toX C).2 hU.isOpenEmbedding_subtypeVal
+  have hpre_eq (C : irreducibleComponents (U : Set X)) : j ⁻¹' (toX C).val = C.val :=
+    Set.Subset.antisymm (C.property.2
+      (preimage_mem_irreducibleComponents (toX C).property hU.isOpenEmbedding_subtypeVal
         (hmeet C)).1 (hCsub C)) (hCsub C)
   exact Finite.of_injective toX fun C D h =>
     Subtype.ext (by rw [← hpre_eq C, h, hpre_eq D])

@@ -74,26 +74,26 @@ variable {C : Type u₁} [Category.{v₁} C] {Y : Type u₂} [Category.{v₂} Y]
 include hq in
 /-- Restriction of endomorphisms along an arrow is multiplicative. -/
 public theorem fiberEndRestrict_comp_end {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : q.Fiber V}
-    (φ : b.1 ⟶ a.1) (hφ : q.IsHomLift g φ) (θ θ' : a ⟶ a) :
+    (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ) (θ θ' : a ⟶ a) :
     fiberEndRestrict q hq φ hφ (θ ≫ θ') =
       fiberEndRestrict q hq φ hφ θ ≫ fiberEndRestrict q hq φ hφ θ' := by
   refine (fiberEndRestrict_eq q hq φ hφ (θ ≫ θ') _ ?_).symm
-  have e1 : (fiberEndRestrict q hq φ hφ θ).1 ≫ φ = φ ≫ θ.1 :=
+  have e1 : (fiberEndRestrict q hq φ hφ θ).val ≫ φ = φ ≫ θ.val :=
     fiberEndRestrict_fac q hq φ hφ θ
-  have e2 : (fiberEndRestrict q hq φ hφ θ').1 ≫ φ = φ ≫ θ'.1 :=
+  have e2 : (fiberEndRestrict q hq φ hφ θ').val ≫ φ = φ ≫ θ'.val :=
     fiberEndRestrict_fac q hq φ hφ θ'
-  change ((fiberEndRestrict q hq φ hφ θ).1 ≫ (fiberEndRestrict q hq φ hφ θ').1) ≫ φ =
-    φ ≫ (θ.1 ≫ θ'.1)
-  rw [Category.assoc, e2, ← Category.assoc (fiberEndRestrict q hq φ hφ θ).1 φ θ'.1, e1,
+  change ((fiberEndRestrict q hq φ hφ θ).val ≫ (fiberEndRestrict q hq φ hφ θ').val) ≫ φ =
+    φ ≫ (θ.val ≫ θ'.val)
+  rw [Category.assoc, e2, ← Category.assoc (fiberEndRestrict q hq φ hφ θ).val φ θ'.val, e1,
     Category.assoc]
 
 include hq in
 /-- Restriction of endomorphisms along an arrow preserves the identity. -/
 public theorem fiberEndRestrict_one {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : q.Fiber V}
-    (φ : b.1 ⟶ a.1) (hφ : q.IsHomLift g φ) :
+    (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ) :
     fiberEndRestrict q hq φ hφ (𝟙 a) = 𝟙 b := by
   refine (fiberEndRestrict_eq q hq φ hφ (𝟙 a) (𝟙 b) ?_).symm
-  change 𝟙 b.1 ≫ φ = φ ≫ 𝟙 a.1
+  change 𝟙 b.val ≫ φ = φ ≫ 𝟙 a.val
   rw [Category.id_comp, Category.comp_id]
 
 end FiberEndHom

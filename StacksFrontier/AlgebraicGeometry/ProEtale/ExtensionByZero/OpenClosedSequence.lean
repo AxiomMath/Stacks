@@ -219,12 +219,6 @@ universe u v w w'
 
 namespace AlgebraicGeometry.ProEtale
 
-/-- Presheaves of abelian groups on the small pro-étale site admit sheafification: the site is
-essentially small. -/
-instance hasSheafify_proetale_addCommGrpCat (X : Scheme.{u}) :
-    HasSheafify (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} :=
-  hasSheafify_proetale.{u, v} X
-
 namespace Abelian
 
 /-- The direct image of abelian pro-étale sheaves along a morphism of schemes: restriction
@@ -242,6 +236,7 @@ left Kan extension along pro-étale base change. -/
 def proetaleInverseImage {Z X : Scheme.{u}} (i : Z ⟶ X) :
     Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf (Scheme.ProEt.topology Z) AddCommGrpCat.{max (u + 1) v} :=
+  haveI := hasSheafify_proetale.{u, v} Z
   Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange i)
     AddCommGrpCat.{max (u + 1) v} (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
 
@@ -257,6 +252,7 @@ instance additive_proetaleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEt
 /-- Inverse image is left adjoint to direct image for abelian pro-étale sheaves. -/
 def proetaleInverseImageDirectImageAdj {Z X : Scheme.{u}} (i : Z ⟶ X) :
     proetaleInverseImage.{u, v} i ⊣ proetaleDirectImage.{u, v} i :=
+  haveI := hasSheafify_proetale.{u, v} Z
   Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (Scheme.proetaleBaseChange i) AddCommGrpCat.{max (u + 1) v}
     (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
@@ -284,7 +280,10 @@ theorem isZero_of_forall_isZero_proetaleSections {X : Scheme.{u}}
 /-- Inverse image of abelian pro-étale sheaves is additive: it is a left adjoint, hence
 preserves binary coproducts, hence binary biproducts. -/
 instance additive_proetaleInverseImage {Z X : Scheme.{u}} (i : Z ⟶ X) :
-    (Abelian.proetaleInverseImage.{u, v} i).Additive := by
+    (Abelian.proetaleInverseImage.{u, v} i).Additive :=
+  haveI := hasSheafify_proetale.{u, v} X
+  haveI := hasSheafify_proetale.{u, v} Z
+  by
   have _ := (Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).leftAdjoint_preservesColimits
   have _ : Limits.PreservesBinaryBiproducts (Abelian.proetaleInverseImage.{u, v} i) :=
     CategoryTheory.Limits.preservesBinaryBiproducts_of_preservesBinaryCoproducts _
@@ -590,7 +589,7 @@ theorem hasEnoughObjects_isAffine_isWeaklyContractible (X : Scheme.{u}) :
     fun _ ↦ ⟨hWaff, ?_⟩⟩
   · refine sieve_ofArrows_mem_proetaleTopology _ _ (fun _ ↦ hwe)
       (fun _ ↦ quasiCompact_of_compactSpace _) (fun x ↦ ?_)
-    obtain ⟨y, hy⟩ := hsurj.1 x
+    obtain ⟨y, hy⟩ := hsurj.surj x
     exact ⟨PUnit.unit, y, hy⟩
   · exact isWeaklyContractible_of_isWContractible W hDw
 
@@ -665,7 +664,7 @@ theorem zeroLocus_subset_range_localizationToAffine (V : Scheme.{u}) [IsAffine V
   have hpr : p ∈ Set.range (PrimeSpectrum.comap
       (algebraMap Γ(V, ⊤) (localizationRing I (1 : Γ(V, ⊤))))) := by
     rw [localization_comap_range]
-    exact ⟨p, ⟨fun _ hx ↦ hp hx, p.2.one_notMem⟩, specializes_refl p⟩
+    exact ⟨p, ⟨fun _ hx ↦ hp hx, p.isPrime.one_notMem⟩, specializes_refl p⟩
   obtain ⟨q, hq⟩ := hpr
   refine ⟨q, ?_⟩
   change V.isoSpec.inv.base
@@ -917,6 +916,7 @@ theorem shortExact_map_proetaleRestriction [IsOpenImmersion j]
     (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     ((openClosedShortComplex.{u, v} i j hij F).map
       (Abelian.proetaleRestriction.{u, v} j)).ShortExact :=
+  haveI := hasSheafify_proetale.{u, v} U
   (ShortComplex.Splitting.ofIsIsoOfIsZero _
     (isIso_proetaleRestriction_map_counit j F)
     (isZero_proetaleRestriction_proetaleDirectImage i j hij _)).shortExact
@@ -934,6 +934,7 @@ theorem shortExact_map_proetaleInverseImage
     (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     ((openClosedShortComplex.{u, v} i j hij F).map
       (Abelian.proetaleInverseImage.{u, v} i)).ShortExact :=
+  haveI := hasSheafify_proetale.{u, v} Z
   (ShortComplex.Splitting.ofIsZeroOfIsIso _
     (isZero_proetaleInverseImage_extensionByZero i j hij _)
     (isIso_proetaleInverseImage_map_unit i hi F)).shortExact
@@ -994,7 +995,9 @@ theorem shortExact_openClosedShortComplex_of_isIso_unit_app [IsClosedImmersion i
         IsIso (((Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).unit.app F).hom.app
           (op V)))
     (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
-    (openClosedShortComplex.{u, v} i j hij F).ShortExact := by
+    (openClosedShortComplex.{u, v} i j hij F).ShortExact :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   refine shortExact_of_hasEnoughObjects
     (hasEnoughObjects_openPart_or_closedFibre i j hij) _ ?_
   rintro V (⟨W, ⟨e⟩⟩ | ⟨hVaff, hVw, hspec⟩)
@@ -1046,7 +1049,10 @@ theorem shortExact_map_proetaleInverseImage_of_isIso_unit_app [IsClosedImmersion
           (op V)))
     (F : Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v}) :
     ((openClosedShortComplex.{u, v} i j hij F).map
-      (Abelian.proetaleInverseImage.{u, v} i)).ShortExact := by
+      (Abelian.proetaleInverseImage.{u, v} i)).ShortExact :=
+  haveI := hasSheafify_proetale.{u, v} X
+  haveI := hasSheafify_proetale.{u, v} Z
+  by
   have _ := (Abelian.proetaleInverseImageDirectImageAdj.{u, v} i).leftAdjoint_preservesColimits
   have hS := shortExact_openClosedShortComplex_of_isIso_unit_app.{u, v} i j hij hunit F
   have h₁ : IsZero ((Abelian.proetaleInverseImage.{u, v} i).obj

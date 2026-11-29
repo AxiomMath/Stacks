@@ -50,6 +50,8 @@ degree-wise relation `c_{n+1}(ℰ) = c_{n+1}(ℱ) + c₁(ℒ) c_n(ℱ)`
 * [Stacks Project, Tag 0ERK](https://stacks.math.columbia.edu/tag/0ERK)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

@@ -361,7 +361,6 @@ public def torIsoHomology (M : ModuleCat.{u} R) (P : ProjectiveResolution M) (j 
     simp only [Functor.comp_map, HomologicalComplex.homologyFunctor_map, Iso.symm_hom]
     exact (Iso.inv_hom_id_assoc _ _).symm)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Placing a module in degree zero of a chain complex and extending along
 `ComplexShape.embeddingDownNat` gives the cochain complex concentrated in degree zero. -/
 public def singleExtendIso :
@@ -375,12 +374,10 @@ public def singleExtendIso :
       Functor.comp_map,
       ComplexShape.Embedding.extendFunctor_map, HomologicalComplex.comp_f,
       HomologicalComplex.extendMap_f _ ComplexShape.embeddingDownNat (i := 0) (i' := 0) (by simp),
-      ChainComplex.single₀_obj_zero, ChainComplex.single₀_map_f_zero,
       HomologicalComplex.extendSingleIso_hom_f, HomologicalComplex.singleObjXSelf,
       HomologicalComplex.singleObjXIsoOfEq, eqToIso_refl, Iso.refl_hom, Iso.refl_inv,
       Category.comp_id, Category.assoc, ↓reduceDIte, eqToHom_refl, Category.id_comp]
-    erw [Iso.inv_hom_id, Category.comp_id]
-    rfl)
+    rw [Iso.inv_hom_id, Category.comp_id])
 
 /-- The inclusion of the termwise tensor product `K ⊗ N` into the total tensor product of `K`
 with the module `N` placed in degree zero. -/
@@ -448,9 +445,9 @@ public def tensorSingleIso (K : CochainComplex (ModuleCat.{u} R) ℤ) :
   ext n : 1
   dsimp [tensorSingleInclusion, complexTensorRight, TleftCochain, HomologicalComplex.ιTensorObj]
   erw [HomologicalComplex.ι_mapBifunctorMap]
-  simp [CochainComplex.singleFunctor,
-    HomologicalComplex.single_map_f_self, HomologicalComplex.singleObjXSelf,
-    HomologicalComplex.singleObjXIsoOfEq]
+  simp only [NatTrans.mapHomologicalComplex_app_f, Functor.flip_map_app, curriedTensor_obj_map,
+    curriedTensor_obj_obj, HomologicalComplex.id_f, CategoryTheory.Functor.map_id,
+    NatTrans.id_app, Category.id_comp]
   rfl
 
 /-- The tower `A/I^(n+1)` in the derived category,
@@ -571,9 +568,9 @@ private def firstDerivedInverseLimitIso
     rw [α.naturality]
   refine
     { hom := cokernel.map _ _ (Limits.Pi.map fun n => e.hom.app _)
-        (Limits.Pi.map fun n => e.hom.app _) (hcomm e.hom)
+        (Limits.Pi.map fun n => e.hom.app _) (hcomm e.hom).symm
       inv := cokernel.map _ _ (Limits.Pi.map fun n => e.inv.app _)
-        (Limits.Pi.map fun n => e.inv.app _) (hcomm e.inv)
+        (Limits.Pi.map fun n => e.inv.app _) (hcomm e.inv).symm
       hom_inv_id := ?_
       inv_hom_id := ?_ } <;>
   · dsimp only [firstDerivedInverseLimit]
@@ -690,9 +687,6 @@ private noncomputable def quotientModuleIso
           (quotientPowEquiv A I n).apply_symm_apply y⟩⟩
   exact asIso (quotientModuleMap A I n)
 
-
--- unfolding the quotient-by-a-power transition maps termwise is expensive
-set_option backward.isDefEq.respectTransparency false in
 private theorem quotientModuleMap_transition
     (A : Type u) [CommRing A] (I : Ideal A)
     (m n : ℕ) (h : n ≤ m) :
@@ -822,11 +816,6 @@ private noncomputable def quotientSystemSingleIso
     Functor.isoWhiskerLeft _
       (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} A) 0).symm
 
-
--- this composite of six whiskered isomorphisms of towers is expensive to elaborate
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 private noncomputable def quotientDerivedSystemIso
     (A : Type u) [CommRing A] (I : Ideal A) :
     NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙

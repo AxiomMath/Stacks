@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
@@ -442,7 +443,7 @@ noncomputable def repIso (V : C) :
       change repEquiv V K' (a ≫ f) = (f.app (op V)) (repEquiv V K a)
       simp only [repEquiv, Equiv.trans_apply]
       rw [Adjunction.homEquiv_naturality_right]
-      erw [yonedaEquiv_comp])
+      exact yonedaEquiv_comp _ _)
 
 /-- **The free-Yoneda corepresentability natural iso.** `Hom_{Sheaf}(L V, -) ≅ (U-)(V)` as functors
 `Sheaf J AddCommGrpCat ⥤ AddCommGrpCat`: sheafification adjunction (`adjCoyonedaIso`) composed with
@@ -1149,8 +1150,6 @@ theorem mapHomologyIso_evaluation_naturality
     Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rfl
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- Morphism-level `(†)`: the naturality square of `homComplexHomologyEquivSectionHomology`
 as `AddCommGrpCat`-morphisms. -/
 theorem homComplexHomologyEquivSectionHomology_naturality_hom (G : Sheaf J AddCommGrpCat.{u})

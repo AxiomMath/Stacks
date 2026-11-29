@@ -6,8 +6,6 @@ import Mathlib.RingTheory.LocalRing.Quotient
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open Polynomial
 
 section CyclotomicQuotientRamification
@@ -212,7 +210,7 @@ private theorem integralClosure_eq_adjoin
     have hxS : IsIntegral ↥S x := hx.tower_top
     obtain ⟨s, hs⟩ := IsIntegrallyClosed.isIntegral_iff.mp hxS
     rw [← hs]
-    exact s.2
+    exact s.property
   · exact adjoin_le_integralClosure hint
 
 private theorem adjoin_smul_eq_top
@@ -343,7 +341,7 @@ private theorem purelyInseparable_binomial_quotient
       (Polynomial F ⧸ Ideal.span {Polynomial.X ^ p - Polynomial.C a}) := by
   let f : Polynomial F := Polynomial.X ^ p - Polynomial.C a
   have hirr : Irreducible f :=
-    X_pow_sub_C_irreducible_of_prime (Fact.out : p.Prime) fun b hb => ha ⟨b, hb.symm⟩
+    irreducible_X_pow_sub_C_of_prime (Fact.out : p.Prime) fun b hb => ha ⟨b, hb.symm⟩
   let : Fact (Irreducible f) := ⟨hirr⟩
   let x : AdjoinRoot f := AdjoinRoot.root f
   have hx : x ^ p = algebraMap F (AdjoinRoot f) a := by
@@ -378,7 +376,7 @@ private theorem residue_extension_of_irreducible_reduction
             Module.finrank (A ⧸ IsLocalRing.maximalIdeal A) ((integralClosure A L) ⧸ mB) = p := by
   have hirr : Irreducible (Q.map (IsLocalRing.residue A)) := by
     rw [hred]
-    exact X_pow_sub_C_irreducible_of_prime (Fact.out : p.Prime) fun b hb => ha ⟨b, hb.symm⟩
+    exact irreducible_X_pow_sub_C_of_prime (Fact.out : p.Prime) fun b hb => ha ⟨b, hb.symm⟩
   obtain ⟨hdvr, hclosure⟩ :=
     integralClosure_eq_adjoin_of_irreducible_reduction A K L Q hQm hirr y hy hgen
   let result : Subalgebra A L → Prop := fun S =>

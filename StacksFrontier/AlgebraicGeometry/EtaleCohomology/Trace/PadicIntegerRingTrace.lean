@@ -77,7 +77,7 @@ public theorem exists_smul_mem_conjIntegralSubring_padicIntegerRing {r : ℕ}
   obtain ⟨N, hN⟩ := exists_pow_mul_mem_conjIntegralSubring P α e
   obtain ⟨⟨x, s⟩, hx⟩ := IsLocalization.surj
     (Algebra.algebraMapSubmonoid 𝒪 (nonZeroDivisors ℤ_[ℓ])) e
-  obtain ⟨s0, hs0, hs⟩ := s.2
+  obtain ⟨s0, hs0, hs⟩ := s.property
   have hs0' : s0 ≠ 0 := nonZeroDivisors.ne_zero hs0
   have hse : ((s : 𝒪) : E) = algebraMap ℚ_[ℓ] E (s0 : ℚ_[ℓ]) := by
     rw [← hs]
@@ -98,7 +98,7 @@ public theorem exists_smul_mem_conjIntegralSubring_padicIntegerRing {r : ℕ}
     have hl : IsIntegral ℤ_[ℓ] (ℓ : E) := by
       rw [← map_natCast (algebraMap ℤ_[ℓ] E) ℓ]
       exact isIntegral_algebraMap
-    exact (hl.pow N).mul x.2
+    exact (hl.pow N).mul x.property
 
 end Stacks.EtaleCohomology
 

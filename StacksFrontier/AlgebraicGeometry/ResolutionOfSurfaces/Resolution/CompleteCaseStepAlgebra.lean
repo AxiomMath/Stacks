@@ -93,7 +93,7 @@ theorem exists_algebra_adicCompletion_finite_faithfulSMul_finrank_le (p : Ideal 
     (Rp : Type u) [CommRing Rp] [Algebra R₀ Rp] [IsLocalization.AtPrime Rp p] [IsLocalRing Rp]
     [IsDomain (AdicCompletion (maximalIdeal Rp) Rp)]
     (Sq : p.primesOver S → Type u) [∀ q, CommRing (Sq q)] [∀ q, Algebra S (Sq q)]
-    [∀ q, IsLocalization.AtPrime (Sq q) q.1] [∀ q, IsLocalRing (Sq q)] (q₀ : p.primesOver S)
+    [∀ q, IsLocalization.AtPrime (Sq q) q.val] [∀ q, IsLocalRing (Sq q)] (q₀ : p.primesOver S)
     [IsDomain (AdicCompletion (maximalIdeal (Sq q₀)) (Sq q₀))]
     (hdimR : ringKrullDim Rp ≤ 2)
     (hdimS : ringKrullDim (AdicCompletion (maximalIdeal (Sq q₀)) (Sq q₀)) = 2) :

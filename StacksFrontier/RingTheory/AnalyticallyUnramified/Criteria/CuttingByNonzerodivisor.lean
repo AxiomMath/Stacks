@@ -129,7 +129,7 @@ private theorem exists_isDiscreteValuationRing_localization_atPrime {R : Type*} 
     intro h
     obtain ⟨s, hs⟩ := (IsLocalization.map_eq_zero_iff p.primeCompl _ x).mp h
     have hs0 : (s : R) = 0 := (mul_right_mem_nonZeroDivisors_eq_zero_iff hx).mp hs
-    exact s.2 (hs0 ▸ p.zero_mem)
+    exact s.property (hs0 ▸ p.zero_mem)
   have hmne : maximalIdeal (Localization.AtPrime p) ≠ ⊥ := by
     intro h
     refine hxA0 ?_
@@ -236,7 +236,7 @@ private theorem exists_isDomain_localization_atPrime_of_mem_associatedPrimes {R 
     Submodule.quotEquivOfEq _ _ (by simp [smul_eq_mul])
   rw [mem_setOf_colon_iff_mem_associatedPrimes, LinearEquiv.AssociatedPrimes.eq e2] at hq'
   -- unpack the hypotheses at `p`
-  have hpp : p.IsPrime := hpass.1
+  have hpp : p.IsPrime := hpass.toIsPrime
   have hpne : p ≠ ⊤ := hpp.ne_top
   have hploc : IsLocalRing (R ⧸ p) := isLocalRing_quotient hpne
   obtain ⟨hreg, hunr⟩ := hp p hpass

@@ -114,7 +114,7 @@ abbrev firstOrderPushforward
       (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X) x₀) :
     SchemeDeformationCategory (Λ := Λ) (k := k) X :=
   (P.obj (dualNumbersUnder
-    (p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) X) (x := x₀))).1
+    (p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) X) (x := x₀))).val
 
 /-! ### Every automorphism of the first-order pushforward is infinitesimal -/
 
@@ -153,7 +153,7 @@ def localizedTangentEquivFiberAut
     localizedAutomorphismFunctorTangent P ≃
       Aut (deformationFiberObj
         (P.obj (dualNumbersUnder
-          (p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) X) (x := x₀))).1) :=
+          (p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) X) (x := x₀))).val) :=
   (localizedTangentEquivKernel P).trans
     (((MulEquiv.subgroupCongr
         (ker_transportAutHom_tangentReduction_eq_top hp P)).trans

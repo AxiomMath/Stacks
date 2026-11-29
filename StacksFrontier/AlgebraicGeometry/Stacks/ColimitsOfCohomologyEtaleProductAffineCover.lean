@@ -225,7 +225,7 @@ theorem isLocallySurjective_prodLift_associatedTopology_of_exists_quadruple_domi
   have hch : ∀ i : Σ T : BigFppfOver B S hS,
       {k : T ⟶ 𝒞.val.p.obj (quadObj B S hS 𝒞 P) // R.arrows k},
       ∃ (P' : twoFibreProductObjects B S hS 𝒞 x x') (ψ : P' ⟶ P) (_ : P' ⟶ Q),
-        𝒞.val.p.IsHomLift i.2.1 (quadMap B S hS 𝒞 ψ) := fun i => hlift i.2.2
+        𝒞.val.p.IsHomLift i.2.val (quadMap B S hS 𝒞 ψ) := fun i => hlift i.2.property
   choose P' ψ χ hψ using hch
   refine ⟨Sieve.ofArrows (fun i => quadObj B S hS 𝒞 (P' i))
     (fun i => quadMap B S hS 𝒞 (ψ i)), ?_, ?_⟩
@@ -292,7 +292,7 @@ theorem exists_quadruple_dominating_associatedTopology
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (a : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.1),
+              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∃ Q : twoFibreProductObjects B S hS 𝒳.val y y',
       IsAffineObject B S hS 𝒳.val.val.p (quadObj B S hS 𝒳.val Q) ∧
@@ -352,7 +352,7 @@ theorem exists_fin_affineObjects_isLocallySurjective_prodLift_associatedTopology
         ∃ R ∈ τ.over (B.obj hS) U,
           ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
             ∃ (a : 𝒵.val.val.obj)
-              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.1),
+              (α : (CatFiberedInGroupoids.homFunctor f.hom).obj a ⟶ z.val),
               𝒲.val.val.p.IsHomLift k α) :
     ∀ U ∈ affineObjects B S hS 𝒳.val, ∀ U' ∈ affineObjects B S hS 𝒳.val,
       ∃ (m : ℕ) (V : Fin m → 𝒳.val.val.obj),

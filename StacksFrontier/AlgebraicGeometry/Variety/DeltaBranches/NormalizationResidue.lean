@@ -100,7 +100,7 @@ public theorem numberOfGeometricBranches_eq_encard_maximalSpectrum_integralClosu
     numberOfGeometricBranches A ksep Ash =
       Set.encard
         (Set.univ : Set (MaximalSpectrum ↑(integralClosure A (FractionRing A)))) := by
-  let : IsNoetherianRing A := hA.1
+  let : IsNoetherianRing A := hA.isNoetherianRing
   have hfinite : (minimalPrimes A).Finite := minimalPrimes.finite_of_isNoetherianRing A
   let : IsLocalRing.IsHenselization A (IsLocalRing.ResidueField A) A :=
     IsLocalRing.IsHenselization.of_ind_etale
@@ -150,8 +150,7 @@ public theorem numberOfGeometricBranches_eq_encard_maximalSpectrum_integralClosu
       _ = Set.encard (Set.univ : Set (MaximalSpectrum A')) := by
         let : ∀ _m' : MaximalSpectrum A', Unique (ULift.{u} Unit) := fun _ => inferInstance
         rw [ENat.card_congr (Equiv.sigmaUnique (MaximalSpectrum A')
-          (fun _ => ULift.{u} Unit))]
-        simp
+          (fun _ => ULift.{u} Unit)), Set.encard_univ]
   have hmaxcard : Set.encard (Set.univ : Set (MaximalSpectrum A')) =
       Set.encard (Set.univ : Set (MaximalSpectrum
         (integralClosure A (FractionRing A)))) := by

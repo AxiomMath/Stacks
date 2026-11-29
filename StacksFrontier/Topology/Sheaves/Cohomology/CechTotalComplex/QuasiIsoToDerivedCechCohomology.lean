@@ -439,9 +439,6 @@ instance preservesHomology_cechTermFunctor (i : ℕ) :
     (cechTermFunctor.{u} O 𝒰 i).PreservesHomology :=
   Functor.preservesHomology_of_preservesEpis_and_kernels _
 
-/-- The embedding of `ℕ` into `ℤ` as complex shapes is the cast. -/
-lemma embeddingUpNat_f (i : ℕ) : embeddingUpNat.f i = (i : ℤ) := by simp
-
 /-- **Extension by zero is, in a degree in the range of the embedding, the original term**,
 naturally in the complex. -/
 lemma extendXIso_naturality {B : Type*} [Category* B] [Abelian B] {K L : CochainComplex B ℕ}

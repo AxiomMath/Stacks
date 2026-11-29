@@ -66,7 +66,7 @@ theorem exists_affineQuotientModel {k : Type u} [Field k] (G : Over (Spec (.of k
   -- every rational function is regular on an open containing the generic point
   choose W hηW a ha using fun x : G.left.functionField ↦
     TopCat.Presheaf.exists_germ_eq G.left.presheaf (x := η) x
-  have hηU₀ : η ∈ U₀ := hη U₀ ⟨_, (Nonempty.some ‹Nonempty U₀›).2⟩
+  have hηU₀ : η ∈ U₀ := hη U₀ ⟨_, (Nonempty.some ‹Nonempty U₀›).property⟩
   let O : G.left.Opens := ⟨(U₀ : Set G.left) ∩ ⋂ x ∈ t, (W x : Set G.left),
     U₀.isOpen.inter (isOpen_biInter_finset fun x _ ↦ (W x).isOpen)⟩
   have hηO : η ∈ O := ⟨hηU₀, Set.mem_iInter₂.mpr fun x _ ↦ hηW x⟩
@@ -82,7 +82,8 @@ theorem exists_affineQuotientModel {k : Type u} [Field k] (G : Over (Spec (.of k
     (Scheme.ΓSpecIso (.of k)).inv ≫ G.hom.appLE ⊤ V hle
   let : Algebra k Γ(G.left, V) := c.hom.toAlgebra
   let rs : Γ(G.left, U₀) → Γ(G.left, V) := fun f ↦ G.left.presheaf.map (homOfLE hVU₀).op f
-  let rt : t → Γ(G.left, V) := fun x ↦ G.left.presheaf.map (homOfLE (hVW x.1 x.2)).op (a x.1)
+  let rt : t → Γ(G.left,
+      V) := fun x ↦ G.left.presheaf.map (homOfLE (hVW x.val x.property)).op (a x.val)
   let S : Finset Γ(G.left, V) := s.image rs ∪ t.attach.image rt
   let A : Subalgebra k Γ(G.left, V) := Algebra.adjoin k (S : Set Γ(G.left, V))
   have hsA : ∀ f ∈ s, rs f ∈ A := fun f hf ↦
@@ -148,9 +149,9 @@ theorem exists_affineQuotientModel {k : Type u} [Field k] (G : Over (Spec (.of k
       · obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hy
         refine IntermediateField.subset_adjoin _ _ (Or.inl ?_)
         change G.left.presheaf.germ V η hηg
-          (G.left.presheaf.map (homOfLE (hVW x.1 x.2)).op (a x.1)) ∈ (t : Set _)
+          (G.left.presheaf.map (homOfLE (hVW x.val x.property)).op (a x.val)) ∈ (t : Set _)
         rw [TopCat.Presheaf.germ_res_apply, ha]
-        exact x.2
+        exact x.property
     | algebraMap r =>
       rw [hgerm_alg]
       exact IntermediateField.algebraMap_mem _ r

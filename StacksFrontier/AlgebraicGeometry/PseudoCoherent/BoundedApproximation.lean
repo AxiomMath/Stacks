@@ -216,9 +216,9 @@ def nestedRestrictionHomeomorph
   have e₀ : ((X.restrict U.isOpenEmbedding).restrict V.isOpenEmbedding).carrier ≃ₜ V := by
     change V ≃ₜ V
     exact Homeomorph.refl _
-  have hW : (ConcreteCategory.hom f) '' V.1 = (W : Set X.carrier) := rfl
+  have hW : (ConcreteCategory.hom f) '' V.carrier = (W : Set X.carrier) := rfl
   have e₁ : V ≃ₜ W :=
-    (hf.isEmbedding.homeomorphImage V.1).trans (Homeomorph.setCongr hW)
+    (hf.isEmbedding.homeomorphImage V.carrier).trans (Homeomorph.setCongr hW)
   change _ ≃ₜ W
   exact e₀.trans e₁
 
@@ -671,7 +671,7 @@ theorem isStrictlyPerfect_nestedModulesEquivalence {X : RingedSpace.{u, u}}
     IsStrictlyPerfect ((((nestedModulesEquivalence U V).functor).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P) where
   bounded := hP.bounded.subset fun _ hi hz ↦
-    hi ((nestedModulesEquivalence U V).functor.isZero_obj hz)
+    hi ((nestedModulesEquivalence U V).functor.map_isZero hz)
   directSummand i :=
     isDirectSummandOfFiniteFree_nestedModulesEquivalence U V (hP.directSummand i)
 
@@ -710,7 +710,7 @@ theorem exists_strictlyPerfect_approximation_of_nested
     isStrictlyPerfect_nestedModulesEquivalence U V Q hQ, ?_,
     (((nestedModulesEquivalence U V).functor).mapHomologicalComplex
       (ComplexShape.up ℤ)).map β ≫ (nestedComplexIso U V C).hom, ?_, ?_⟩
-  · exact fun i hi ↦ (nestedModulesEquivalence U V).functor.isZero_obj (hQtop i hi)
+  · exact fun i hi ↦ (nestedModulesEquivalence U V).functor.map_isZero (hQtop i hi)
   · intro i hmi
     rw [HomologicalComplex.homologyMap_comp]
     have hβi := isIso_homologyMap_map (nestedModulesEquivalence U V).functor β i (hβiso i hmi)

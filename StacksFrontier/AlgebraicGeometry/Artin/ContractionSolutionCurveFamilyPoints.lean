@@ -99,7 +99,7 @@ theorem subsingleton_T (hW : FormalSpace.HasAtMostOnePoint c.W) : s.T.Subsinglet
       hq]
   have key : ∀ (p : Space.FieldValuedPoint B S hS X) (hp : Quot.mk _ p ∈ s.T)
       (q : Over.mk (⟨pL⟩ : B.obj hL ⟶ B.obj hS) ⟶ p.siteObject),
-      (e.hom.app _ ((Space.completionSheaf B S hS X s.T).obj.map q.op (σ p hp))).1.down =
+      (e.hom.app _ ((Space.completionSheaf B S hS X s.T).obj.map q.op (σ p hp))).val.down =
         X.map q.op p.value := by
     intro p hp q
     rw [NatTrans.naturality_apply e.hom q.op]

@@ -654,7 +654,7 @@ public noncomputable def linearMapOfPointNaturality
       intro r
       have hh := congrArg (fun d => d r)
         ((Deformation.tangentSpaceDerivationsLinearEquiv R).map_add a b)
-      simp only [Derivation.add_apply,
+      simp only [add_apply,
         Deformation.tangentSpaceDerivationsLinearEquiv_apply] at hh
       exact (congrArg ULift.down
         (TrivSqZeroExt.snd_map (π₁ + π₂).hom.hom (c.hom r))).trans hh.symm
@@ -669,7 +669,7 @@ public noncomputable def linearMapOfPointNaturality
       intro x
       have hh := congrArg (fun d => d x)
         ((Deformation.tangentSpaceDerivationsLinearEquiv R).map_smul r a)
-      simp only [Derivation.smul_apply,
+      simp only [smul_apply,
         Deformation.tangentSpaceDerivationsLinearEquiv_apply] at hh
       exact (congrArg ULift.down
         (TrivSqZeroExt.snd_map (r • 𝟙 V).hom.hom (a.hom x))).trans hh.symm

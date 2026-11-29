@@ -719,7 +719,7 @@ add_to_ega "0 22.6.7" "(i), openness clause" Algebra.isOpen_smoothLocus
 add_to_ega "0 22.6.7" "(ii), a ⇔ b" Algebra.smoothLocus_eq_univ_iff
 add_to_ega "0 22.6.7" "(i), special case" AlgebraicGeometry.Scheme.Hom.isOpen_smoothLocus
 add_to_ega "0 22.7.2.4" "partial" Ideal.mapCotangent
-add_to_ega "0 23.1.3.1" "special case" IsLocalization.AtPrime.comap_maximalIdeal_pow
+add_to_ega "0 23.1.3.1" "special case" IsLocalization.AtPrime.under_maximalIdeal_pow
 add_to_ega "0 23.1.3.1" "n = 1" IsLocalization.AtPrime.under_maximalIdeal
 add_to_ega "0 23.1.3.1" "special case" IsLocalization.AtPrime.under_maximalIdeal_pow
 add_to_ega "0 23.2.5" "Noetherian clause" Algebra.EssFiniteType.isNoetherianRing

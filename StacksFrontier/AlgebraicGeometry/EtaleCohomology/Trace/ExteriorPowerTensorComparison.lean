@@ -69,7 +69,8 @@ public theorem kronPowMatrix_apply {r : ℕ} (A : Matrix (Fin r) (Fin r) R) (k :
     kronPowMatrix A k I J = ∏ t, A (tensorIndexEquiv r k I t) (tensorIndexEquiv r k J t) := by
   induction k with
   | zero =>
-    have hIJ : I = J := Fin.ext (by have := I.2; have := J.2; simp only [pow_zero] at *; omega)
+    have hIJ : I = J :=
+      Fin.ext (by have := I.isLt; have := J.isLt; simp only [pow_zero] at *; omega)
     subst hIJ
     simp [kronPowMatrix]
   | succ k ih =>
@@ -149,6 +150,7 @@ public theorem exteriorTensorMap_comp (A : Matrix (Fin r) (Fin r) R) :
     (fun t => A (tensorIndexEquiv r k J t) (tensorIndexEquiv r k I t))
     (fun t => (Pi.single (tensorIndexEquiv r k J t) (1 : R) : Fin r → R))
   rw [AlternatingMap.coe_multilinearMap] at hs
+  simp only [RingHom.id_apply] at hs
   rw [hs, kronPowMatrix_apply]
 
 /-- **`P A^{⊗ k} = (⋀ᵏ A) P`.** -/

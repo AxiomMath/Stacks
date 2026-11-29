@@ -45,15 +45,15 @@ scheme over `E₀`. Every affine open `W` of `Spec Ω ×_{Spec E₀} Z` is the i
 the projection to `Spec E ×_{Spec E₀} Z`, of an affine open of the latter, for some finite
 subextension `E₀ ⊆ E ⊆ Ω`. -/
 theorem exists_isAffineOpen_preimage_eq_finiteSubextension [Algebra.IsAlgebraic k Ω]
-    (E₀ : FiniteSubextension k Ω) {Z : Scheme.{u}} (f : Z ⟶ Spec (.of E₀.1))
+    (E₀ : FiniteSubextension k Ω) {Z : Scheme.{u}} (f : Z ⟶ Spec (.of E₀.val))
     [QuasiSeparatedSpace Z]
-    (W : (pullback (Spec.map (CommRingCat.ofHom E₀.1.val.toRingHom)) f).Opens)
+    (W : (pullback (Spec.map (CommRingCat.ofHom E₀.val.val.toRingHom)) f).Opens)
     (hW : IsAffineOpen W) :
-    ∃ (E : FiniteSubextension k Ω) (h : E₀.1 ≤ E.1)
+    ∃ (E : FiniteSubextension k Ω) (h : E₀.val ≤ E.val)
       (U : (pullback (Spec.map (CommRingCat.ofHom (IntermediateField.inclusion h).toRingHom))
         f).Opens),
       IsAffineOpen U ∧
-        pullback.lift (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom E.1.val.toRingHom))
+        pullback.lift (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom E.val.val.toRingHom))
           (pullback.snd _ _) (by
             rw [Category.assoc, ← Spec.map_comp, ← pullback.condition]
             rfl) ⁻¹ᵁ U = W := by

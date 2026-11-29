@@ -171,7 +171,7 @@ theorem notMem_truncIdeal_pow (N : ℕ) :
   intro h
   rw [Ideal.mem_span_singleton] at h
   have := (pow_dvd_pow_iff (MvPolynomial.X_ne_zero (0 : Fin 1))
-    MvPolynomial.X_prime.not_isUnit).mp h
+    MvPolynomial.prime_X.not_isUnit).mp h
   omega
 
 /-- **The pullback of the coordinate to the `(n + 1)`-st order fat point has nonzero `n`-th

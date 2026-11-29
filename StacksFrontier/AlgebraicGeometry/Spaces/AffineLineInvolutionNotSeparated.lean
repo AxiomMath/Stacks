@@ -162,7 +162,7 @@ theorem not_isClosedImmersion_puncturedAffineLineOpen_ι :
   have hdense : Dense ((U : (affineLine k).left.Opens) : Set (affineLine k).left) := by
     rw [dense_iff_inter_open]
     intro V hV hVne
-    have hint := (IrreducibleSpace.isIrreducible_univ (affineLine k).left).2 V U hV U.2
+    have hint := (IrreducibleSpace.isIrreducible_univ (affineLine k).left).2 V U hV U.is_open'
       (by simpa using hVne) (by simpa using hne)
     simpa using hint
   have htop : U = ⊤ := by

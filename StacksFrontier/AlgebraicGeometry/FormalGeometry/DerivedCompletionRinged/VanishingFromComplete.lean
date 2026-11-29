@@ -9,6 +9,10 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.Derived
 public import StacksFrontier.Homology.DerivedCategory.KInjectiveProducts
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite

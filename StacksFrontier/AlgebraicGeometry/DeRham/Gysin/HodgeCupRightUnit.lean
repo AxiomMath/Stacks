@@ -13,6 +13,10 @@ of `1 ∈ H⁰(RΓ(𝒪[0]))` under the chain map `𝒪[0] ⟶ G[0]` of `u`, is 
 multiplication by `u` (`canonicalPairingModule_unitComplexSectionMap`).
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
@@ -79,8 +83,7 @@ section SheafLevel
 
 variable {X : RingedSpace.{u, u}}
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- **Right multiplication by a global section, as a morphism into the tensor product**: the
 inverse right unitor followed by the morphism `𝒪 ⟶ G` of the section, tensored on the left. -/
@@ -238,8 +241,7 @@ section Complexes
 
 variable {X : RingedSpace.{u, u}}
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- If `l ≫ b = r`, then `l ≫ b ≫ t ≫ m ≫ e = (r ≫ t ≫ m) ≫ e`. -/
 private lemma unitor_braiding_chase {C : Type*} [Category* C] {P Q R S T W : C} (l : P ⟶ Q)
@@ -301,17 +303,12 @@ open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap c
   globalCycleClass unitCycleHom cupClass)
 open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule)
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
-  AlgebraicGeometry.SheafedSpace.sheaf AlgebraicGeometry.SheafOfModules.baseRingedSpace
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
 attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDerivedCategory
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
-  AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
-  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}}
 

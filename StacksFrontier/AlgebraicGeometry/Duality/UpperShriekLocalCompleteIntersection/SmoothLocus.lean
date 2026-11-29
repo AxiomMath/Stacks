@@ -359,7 +359,7 @@ theorem exists_hom_restrict_eq_of_pairwise_disjoint {Z : Scheme.{u}} {ι : Type 
           have hmem : ∀ k (U : (V k).toScheme.Opens), (V k).ι ''ᵁ U = W → z ∈ V k := fun k U h => by
             rw [← h] at hz
             obtain ⟨y, -, rfl⟩ := hz
-            exact y.2
+            exact y.property
           exact (TopologicalSpace.Opens.coe_disjoint.mpr (hd hij)).le_bot
             ⟨hmem i _ h₁, hmem j _ h₂⟩
         subst hW
@@ -384,7 +384,7 @@ theorem closure_mem_irreducibleComponents {X : Scheme.{u}} {ξ : X}
 theorem forall_specializes_eq_of_isOpenImmersion {X : Scheme.{u}} (U : X.Opens) {ξ : U.toScheme}
     (hξ : ∀ y : U.toScheme, y ⤳ ξ → y = ξ) : ∀ y : X, y ⤳ U.ι ξ → y = U.ι ξ := fun y hy =>
   congrArg Subtype.val
-    (hξ ⟨y, hy.mem_open U.isOpen ξ.2⟩ (U.ι.isEmbedding.isInducing.specializes_iff.1 hy))
+    (hξ ⟨y, hy.mem_open U.isOpen ξ.property⟩ (U.ι.isEmbedding.isInducing.specializes_iff.1 hy))
 
 open ClosedOpenProperFactorization in
 /-- **Stacks Project, Tag 0EA0.** Let `S` be Noetherian, `f : X ⟶ Y` a morphism of `FTS S` and
@@ -437,7 +437,7 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
     change (U.ι ≫ ι) ≫ g = U.ι ≫ f.left
     rw [Category.assoc, hfac]
   have hlciU : IsLocalCompleteIntersectionMorphism fU.left := fun z =>
-    koszulAt_precomp_openImmersion f.left U.ι z z.2
+    koszulAt_precomp_openImmersion f.left U.ι z z.property
   have htrU : ∀ ξ : XU.left, closure {ξ} ∈ irreducibleComponents XU.left →
       Stacks.Chow.residueTrdeg fU.left ξ = (r : Cardinal) := fun ξ hξ => by
     let ξ' : U.toScheme := ξ
@@ -506,7 +506,7 @@ theorem exists_map_exteriorPower_isIso_of_smoothAt {S : Scheme.{u}} [IsNoetheria
         a.2 (hm a) c).2
     · refine ⟨0, fun y hy => absurd ?_ h⟩
       exact Stacks.Duality.SmoothLocus.sub_eq_of_smoothAt fU ιU g hfacU a.1 (O a) (hOd a)
-        (hOc a) a.2 (hm a) r htrU y.2 hy
+        (hOc a) a.2 (hm a) r htrU y.property hy
   choose ψ hψs using hψ
   have hcover : ⨆ a : ULift.{u} (ℕ × ℕ), ιU ⁻¹ᵁ O a.down = ⊤ :=
     eq_top_iff.2 fun x _ => TopologicalSpace.Opens.mem_iSup.2

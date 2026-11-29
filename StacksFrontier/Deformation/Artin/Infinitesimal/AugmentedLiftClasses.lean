@@ -172,13 +172,13 @@ public theorem map_eq_of_lift {D E : AugmentedSiteRing A B S hS toS hA}
     (f : Hom D E)
     (d : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ D.arrow)))
     (e : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ E.arrow)))
-    (φ : e.1.right ⟶ d.1.right) (hφ : p.IsStronglyCartesian f.right φ)
-    (hw : e.1.hom ≫ φ = d.1.hom) :
+    (φ : e.val.right ⟶ d.val.right) (hφ : p.IsStronglyCartesian f.right φ)
+    (hw : e.val.hom ≫ φ = d.val.hom) :
     map p x hx hp f (Quotient.mk _ d) = Quotient.mk _ e := by
   let := underPost_isFibered p hp x
-  let ψ : e.1 ⟶ d.1 := Under.homMk φ hw
+  let ψ : e.val ⟶ d.val := Under.homMk φ hw
   have hψ : (Under.post p).IsHomLift (underMap p x hx f) ψ := by
-    refine IsHomLift.of_fac' _ _ _ e.2 d.2 ?_
+    refine IsHomLift.of_fac' _ _ _ e.property d.property ?_
     apply Under.UnderMorphism.ext
     have := hφ.toIsHomLift
     simpa [ψ, underMap, Under.post, Under.eqToHom_right] using
@@ -194,8 +194,8 @@ public theorem representative_map {D E : AugmentedSiteRing A B S hS toS hA}
     (f : Hom D E)
     (d : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ D.arrow))) :
     ∃ (e : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ E.arrow)))
-      (φ : e.1.right ⟶ d.1.right),
-      p.IsStronglyCartesian f.right φ ∧ e.1.hom ≫ φ = d.1.hom ∧
+      (φ : e.val.right ⟶ d.val.right),
+      p.IsStronglyCartesian f.right φ ∧ e.val.hom ≫ φ = d.val.hom ∧
       map p x hx hp f (Quotient.mk _ d) = Quotient.mk _ e := by
   let := underPost_isFibered p hp x
   let c := Functor.chosenPullbacks (Under.post p : Under x ⥤ Under (p.obj x))

@@ -341,7 +341,8 @@ as the section classified by `q` is the one the clause-(b) registration
 `Stacks.ProjectiveBundleConormal.isIso_conormalCanonicalMap` uses. -/
 theorem conormalCanonicalMap_val_app_tensorSectionsAt_eq_conormalQuotientMap
     (U : X.Opens) (s : Γ(E, U)) (k : Γ(kernel Q.q, U))
-    (t : Γ(Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1), U))
+    (t : Γ(Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property Q.L
+        (-1), U))
     (ht : Stacks.SheafOfModules.tensorPairing
         (Stacks.ProjBundleInverseBaseChange.negOneMulPairingIso'
           (X := X.toRingedSpace) Q.L) U (Q.q.app U s) t =
@@ -361,9 +362,9 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt_eq_conormalQuotientMap
           (structureSheafHom i'.toLRSHom.toShHom))).val.app (op W) x =
       (O.ι.appLE V W hW).hom f) :
     (conormalCanonicalMap E Q hσ e hqe).val.app (op U)
-        (Stacks.SheafOfModules.tensorSectionsAt X.presheaf X.ringCatSheaf.2 (op U)
+        (Stacks.SheafOfModules.tensorSectionsAt X.presheaf X.ringCatSheaf.property (op U)
           (kernel Q.q)
-          (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1))
+          (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1))
           k t) =
       (Stacks.Conormal.conormalSheaf σ).val.map (homOfLE hU).op
         ((Stacks.Conormal.conormalQuotientMap σ O i' hfac).val.app (op W) x) := by
@@ -386,14 +387,14 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt_eq_conormalQuotientMap
         (Stacks.ProjBundleInverseBaseChange.negOneMulPairingIso'
           (X := X.toRingedSpace) Q.L) W₀
         (Q.q.app W₀ (E.val.map (homOfLE hW₀U).op s))
-        ((Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2
+        ((Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
           Q.L (-1)).val.map (homOfLE hW₀U).op t) =
       Stacks.SheafOfModules.unitSection X.toRingedSpace W₀ := by
     refine Eq.trans (congrArg (fun y : Γ(Q.L, W₀) =>
       Stacks.SheafOfModules.tensorPairing
         (Stacks.ProjBundleInverseBaseChange.negOneMulPairingIso'
           (X := X.toRingedSpace) Q.L) W₀ y
-        ((Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2
+        ((Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
           Q.L (-1)).val.map (homOfLE hW₀U).op t)) hnat) ?_
     refine Eq.trans (Stacks.SheafOfModules.tensorPairing_res
       (Stacks.ProjBundleInverseBaseChange.negOneMulPairingIso'
@@ -414,7 +415,7 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt_eq_conormalQuotientMap
   obtain ⟨y, hy, hmap⟩ := exists_conormalCanonicalMap_val_app_tensorSectionsAt_ratio E Q hσ e hqe
     hW₀aff eL (E.val.map (homOfLE hW₀U).op s) hs1
     ((kernel Q.q).val.map (homOfLE hW₀U).op k)
-    ((Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2
+    ((Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property
       Q.L (-1)).val.map (homOfLE hW₀U).op t) hpair g
     (Eq.trans (congrArg
       (fun w : Γ(E, W₀) =>
@@ -441,8 +442,8 @@ theorem conormalCanonicalMap_val_app_tensorSectionsAt_eq_conormalQuotientMap
   · refine Eq.trans (congrArg
       (fun w => (conormalCanonicalMap E Q hσ e hqe).val.app (op W₀) w)
       (Stacks.AlgebraicGeometry.GradedAlgebraTwist.tensorSectionsAt_naturality
-        X.presheaf X.ringCatSheaf.2 (kernel Q.q)
-        (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.2 Q.L (-1))
+        X.presheaf X.ringCatSheaf.property (kernel Q.q)
+        (Stacks.SheafOfModules.Invertible.tensorPower X.presheaf X.ringCatSheaf.property Q.L (-1))
         (homOfLE hW₀U).op k t)) ?_
     refine Eq.trans hmap ?_
     exact congrArg

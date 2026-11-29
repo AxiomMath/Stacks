@@ -117,8 +117,8 @@ def IntegralComplementaryCycles (k : Type u) [Field k] : Prop :=
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L], Stacks.Ample.IsAmple X L →
     ∀ x : X, IsClosed ({x} : Set X) →
       ∃ Z Z' : CycleGroup (fieldChowSituation k) p 0,
-        (∀ y : X, Z.1 y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
-        (∀ y : X, Z'.1 y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
+        (∀ y : X, Z.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
+        (∀ y : X, Z'.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
         QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) p 0)
               (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
                 (integralComponentAt x).subschemeι 0) +
@@ -131,8 +131,8 @@ theorem properPushforward_supported_of_isClosedImmersion (k : Type u) [Field k]
     {X Y : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p]
     (g : Y ⟶ X) [IsClosedImmersion g] [LocallyOfFiniteType (g ≫ p)]
     (Z : CycleGroup (fieldChowSituation k) (g ≫ p) 0)
-    (hZ : ∀ y : Y, Z.1 y ≠ 0 → IsClosed ({y} : Set Y) ∧ HasSeparableResidueField k (g ≫ p) y)
-    (x : X) (hx : (properPushforward (fieldChowSituation k) (g ≫ p) p g rfl 0 Z).1 x ≠ 0) :
+    (hZ : ∀ y : Y, Z.val y ≠ 0 → IsClosed ({y} : Set Y) ∧ HasSeparableResidueField k (g ≫ p) y)
+    (x : X) (hx : (properPushforward (fieldChowSituation k) (g ≫ p) p g rfl 0 Z).val x ≠ 0) :
     IsClosed ({x} : Set X) ∧ HasSeparableResidueField k p x := by
   by_cases hmem : x ∈ Set.range g.base
   · obtain ⟨y, rfl⟩ := hmem

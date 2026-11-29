@@ -95,15 +95,15 @@ so each weak ideal of definition is cofinal below itself. This is the index in w
 canonical diagrams of a formal spectrum are written. -/
 def weakIdealsBasis (R : Type u) [CommRing R] [TopologicalSpace R] :
     IdealBasis R (WeakIdeals R) where
-  ideal J := (OrderDual.ofDual J).1
-  weak J := (OrderDual.ofDual J).2
+  ideal J := (OrderDual.ofDual J).val
+  weak J := (OrderDual.ofDual J).property
   antitone := fun {_i _j} h => h
   cofinal K hK := ⟨OrderDual.toDual ⟨K, hK⟩, le_rfl⟩
 
 /-- The ideal of `weakIdealsBasis R` at an index `J` is the weak ideal of definition `J` itself. -/
 @[simp]
 theorem weakIdealsBasis_ideal (R : Type u) [CommRing R] [TopologicalSpace R]
-    (J : WeakIdeals R) : (weakIdealsBasis R).ideal J = (OrderDual.ofDual J).1 := rfl
+    (J : WeakIdeals R) : (weakIdealsBasis R).ideal J = (OrderDual.ofDual J).val := rfl
 
 /-- **An étale algebra from an étale system of quotient stages**: the two steps of the proof of
 the essential-surjectivity clause of Stacks 0AN8 which cite Stacks 04D1 and Stacks 0ALI.

@@ -96,8 +96,6 @@ closures, and a criterion for a localization to be a discrete valuation ring.
 
 @[expose] public section
 
-set_option maxRecDepth 4096
-
 namespace IsDiscreteValuationRing
 
 section
@@ -208,10 +206,10 @@ theorem residueTensorMap_surjective
 
 private theorem geometricallyReduced_tensor_baseChange
     (k F E : Type*) [Field k] [Field F] [Field E] [Algebra k F] [Algebra k E]
-    [Algebra.IsSeparableExtension k F] : Algebra.IsGeometricallyReduced E (E ⊗[k] F) := by
+    [Algebra.IsTranscendentalSeparable k F] : Algebra.IsGeometricallyReduced E (E ⊗[k] F) := by
   have : Algebra.IsGeometricallyReduced k F :=
-    ((Algebra.isSeparableExtension_tfae k F (ringExpChar k)).out 1 4).mp
-      (show Algebra.IsSeparableExtension k F from inferInstance)
+    ((Algebra.isTranscendentalSeparable_tfae k F (ringExpChar k)).out 1 4).mp
+      (show Algebra.IsTranscendentalSeparable k F from inferInstance)
   rw [Algebra.isGeometricallyReduced_field_iff]
   exact isReduced_of_injective
     (Algebra.TensorProduct.cancelBaseChange k E (AlgebraicClosure E) (AlgebraicClosure E) F)
@@ -221,9 +219,9 @@ private theorem geometricallyReduced_tensor_baseChange
 theorem separable_of_surjective_from_tensor
     (k F E G : Type*) [Field k] [Field F] [Field E] [Field G]
     [Algebra k F] [Algebra k E] [Algebra E G]
-    [Algebra.IsSeparableExtension k F] [Module.Finite k E]
+    [Algebra.IsTranscendentalSeparable k F] [Module.Finite k E]
     (f : (E ⊗[k] F) →ₐ[E] G) (hf : Function.Surjective f) :
-    Algebra.IsSeparableExtension E G := by
+    Algebra.IsTranscendentalSeparable E G := by
   let U := E ⊗[k] F
   let q : Ideal U := RingHom.ker f
   have : q.IsPrime := RingHom.ker_isPrime f
@@ -245,7 +243,7 @@ theorem separable_of_surjective_from_tensor
   let e : V ≃ₐ[E] G := AlgEquiv.ofBijective l ⟨l.toRingHom.injective, hl⟩
   have : Algebra.IsGeometricallyReduced E G :=
     Algebra.IsGeometricallyReduced.of_injective e.symm.toAlgHom e.symm.injective
-  exact ((Algebra.isSeparableExtension_tfae E G (ringExpChar E)).out 4 1).mp this
+  exact ((Algebra.isTranscendentalSeparable_tfae E G (ringExpChar E)).out 4 1).mp this
 
 open IsLocalRing in
 theorem isLocalHom_of_integral_localization
@@ -254,7 +252,7 @@ theorem isLocalHom_of_integral_localization
     [IsScalarTower A R D] [Algebra.IsIntegral A R]
     (q : Ideal R) [q.IsMaximal] [IsLocalization.AtPrime D q] :
     IsLocalHom (algebraMap A D) := by
-  apply ((local_hom_TFAE (algebraMap A D)).out 5 1).mp
+  apply ((local_hom_tfae (algebraMap A D)).out 5 1).mp
   rw [IsScalarTower.algebraMap_eq A R D, ← Ideal.comap_comap]
   change ((IsLocalRing.maximalIdeal D).under R).comap (algebraMap A R) = IsLocalRing.maximalIdeal A
   rw [IsLocalization.AtPrime.under_maximalIdeal D q]

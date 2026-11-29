@@ -324,8 +324,8 @@ public lemma sourceKernel_map_le_targetKernel
     (J : Ideal B)
     (_hflat : RingHom.Flat (Ideal.quotientMap B'.ideal φ.toRingHom
       (Ideal.map_le_iff_le_comap.mp φ.ideal_comp))) :
-    let f : J → B := fun j => j.1
-    let f' : J → B' := fun j => φ.toRingHom j.1
+    let f : J → B := fun j => j.val
+    let f' : J → B' := fun j => φ.toRingHom j.val
     Ideal.map (polynomialCoefficientChange (T := J) φ)
         (kernelPresentationIdeal B J f) ≤
       kernelPresentationIdeal B' J f' := by
@@ -455,8 +455,8 @@ public lemma targetKernel_le_sourceKernel_map
     (J : Ideal B)
     (hflat : RingHom.Flat (Ideal.quotientMap B'.ideal φ.toRingHom
       (Ideal.map_le_iff_le_comap.mp φ.ideal_comp))) :
-    let f : J → B := fun j => j.1
-    let f' : J → B' := fun j => φ.toRingHom j.1
+    let f : J → B := fun j => j.val
+    let f' : J → B' := fun j => φ.toRingHom j.val
     kernelPresentationIdeal B' J f' ≤
       Ideal.map (polynomialCoefficientChange (T := J) φ)
         (kernelPresentationIdeal B J f) := by
@@ -488,6 +488,6 @@ public noncomputable def dividedPowerEnvelopeBaseChangeMap
     change D'.algebraMap.toRingHom (φ x) = D'.structureMap.toRingHom (φ x)
     rw [show D'.algebraMap.toRingHom = D'.structureMap.toRingHom by
       simpa using D'.algebraMap_comp]
-  exact ((D.homEquiv D'.object a).symm ⟨p, hp⟩).1
+  exact ((D.homEquiv D'.object a).symm ⟨p, hp⟩).val
 
 end Crystalline

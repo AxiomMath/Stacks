@@ -210,7 +210,7 @@ section Restriction
 
 variable {U : AlgebraicSpaces B S hS} {𝒰 : Type v₀} [Category.{w₀} 𝒰]
   (p𝒰 : 𝒰 ⥤ BigFppfOver B S hS) (hp𝒰 : p𝒰.IsFiberedInGroupoids)
-  (eU : StacksRepresentableCFG.EquivalenceOver p𝒰 (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+  (eU : StacksRepresentableCFG.EquivalenceOver p𝒰 (presheafOfCategories (U.obj ⋙ typeToCat)).p)
 
 /-- **Restriction of an inverse image to the small étale site of an algebraic space.**  Let
 `x : 𝒰 ⥤ 𝒜` be a 1-morphism from a category representable by an algebraic space `U`, and let
@@ -245,7 +245,7 @@ theorem nonempty_iso_etaleRestrictedModuleInverseImage (hF : F ⋙ q = p)
   let φx := Space.etaleChartStructureHom B S hS p𝒰 p hp𝒰 hp eU x hx
   let φg := Space.etaleChartStructureHom B S hS p𝒰 q hp𝒰 hq eU g hg
   let α' : Space.etaleChartToFibred B S hS p𝒰 eU g ≅ e ⋙ F :=
-    (Functor.isoWhiskerLeft (Space.restrictionFunctor B S hS U.1 p𝒰 eU) α).symm ≪≫
+    (Functor.isoWhiskerLeft (Space.restrictionFunctor B S hS U.obj p𝒰 eU) α).symm ≪≫
       (Functor.associator _ x F).symm
   let φ₁ : Space.structureRingSheaf B S hS U ⟶
       ((e ⋙ F).sheafPushforwardContinuous RingCat.{u} (Space.SmallEtale.topology B S hS U.obj)
@@ -259,7 +259,7 @@ theorem nonempty_iso_etaleRestrictedModuleInverseImage (hF : F ⋙ q = p)
         (FibredSite.ringStructureSheafCore B S hS q hq .etale) = φg := by
     refine ObjectProperty.hom_ext _ (NatTrans.ext (funext fun W => ?_))
     obtain ⟨W⟩ := W
-    let a := (Space.restrictionFunctor B S hS U.1 p𝒰 eU).obj W
+    let a := (Space.restrictionFunctor B S hS U.obj p𝒰 eU).obj W
     have hc : q.map (α.inv.app a) = _ := map_inv_eq_eqToHom q (α.app a) (hα a)
     have h1 : q.map (α'.hom.app W) = q.map (α.inv.app a) := by simp [α', a]
     change (φx.hom.app (op W) ≫ (ringStructureSheafCoreHom B S hS p q F (B.baseTopology .fppf)

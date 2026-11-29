@@ -338,7 +338,7 @@ public theorem isOpen_setOf_flatOverAt
       (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxU
-      (U.2.preimage f.continuous)
+      (U.is_open'.preimage f.continuous)
   let j : Spec Γ(X, V) ⟶ X := hV.fromSpec
   have : IsOpenImmersion j := hV.isOpenImmersion_fromSpec
   let φ : Γ(S, U) ⟶ Γ(X, V) := f.appLE U V hVU

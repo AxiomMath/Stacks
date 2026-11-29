@@ -110,13 +110,14 @@ theorem app_of_app_basicOpen (hP : RingHom.RespectsIso @P)
     (hP'' : RingHom.OfLocalizationSpan @P) {V : S.Opens} (hV : IsAffineOpen V)
     (s : Set Γ(S, V)) (hs : Ideal.span s = ⊤) (h : ∀ t ∈ s, P (f.app (S.basicOpen t)).hom) :
     P (f.app V).hom :=
-  hP'' (f.app V).hom s hs fun t => (app_basicOpen_iff_away_map f hP hV t.1).1 (h t.1 t.2)
+  hP'' (f.app V).hom s hs fun t => (app_basicOpen_iff_away_map f hP hV t.val).1 (h t.val t.property)
 
 /-- **A local property of ring maps passes from an affine open to every smaller affine open.** -/
 theorem app_of_le (hP : RingHom.RespectsIso @P) (hP' : RingHom.LocalizationAwayPreserves @P)
     (hP'' : RingHom.OfLocalizationSpan @P) {U V : S.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (hVU : V ≤ U) (h : P (f.app U).hom) : P (f.app V).hom := by
-  choose a c hac hx using fun x : V => exists_basicOpen_le_affine_inter hU hV x.1 ⟨hVU x.2, x.2⟩
+  choose a c hac hx using fun x : V =>
+    exists_basicOpen_le_affine_inter hU hV x.val ⟨hVU x.property, x.property⟩
   refine app_of_app_basicOpen f hP hP'' hV (Set.range c) ?_ ?_
   · rw [← hV.self_le_iSup_basicOpen_iff]
     intro x hx'

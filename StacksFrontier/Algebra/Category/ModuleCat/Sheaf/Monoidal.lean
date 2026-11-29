@@ -101,7 +101,7 @@ at a module universe `w` free of the two site universes rather than at `max u v`
 originally pinned to `max u v`, which additionally forced the ring universe to dominate both
 site universes, and that extra pin is what kept them from firing on a site whose objects lie
 above the module universe: for the small étale site of an algebraic space, which is a
-`RingedTopos.{u, u + 1, u}`, the structure sheaf is in `CommRingCat.{u}` while
+`RingedSite.{u + 1, u, u}`, the structure sheaf is in `CommRingCat.{u}` while
 `max (u + 1) u = u + 1`.  Nothing in the proofs needed it — the underlying
 `presheafOfModules_monoidalPreadditive` is stated at `C : Type*` with no size condition at all,
 and `Stacks.SheafOfModules.Tensor.ringSheaf` is already free in `w` because

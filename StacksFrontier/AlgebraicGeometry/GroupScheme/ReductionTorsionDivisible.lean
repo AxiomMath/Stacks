@@ -228,7 +228,7 @@ theorem specOverMap_mk_comp_eq_one_of_eq_pow (𝒜 : Over (Spec (.of R))) [GrpOb
       exact isIntegral_algebraMap (R := S₁) (x := (⟨x, hx⟩ : S₁))
     refine ⟨fun t => ?_⟩
     let φ : T →ₐ[S₁] k := { T.val.toRingHom with commutes' := fun _ => rfl }
-    exact (isIntegral_algHom_iff φ Subtype.val_injective).mp (hle t.2)
+    exact (isIntegral_algHom_iff φ Subtype.val_injective).mp (hle t.property)
   have hinj : Function.Injective (algebraMap S₁ T) :=
     Subalgebra.inclusion_injective (le_sup_left : S₁ ≤ T)
   obtain ⟨𝔑, h𝔑, hcomap⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := T) 𝔫 (by
@@ -244,7 +244,7 @@ theorem specOverMap_mk_comp_eq_one_of_eq_pow (𝒜 : Over (Spec (.of R))) [GrpOb
   let e' : Fin d → S := fun i => ⟨v i, hv i⟩
   have he' : ∀ a : S, ∃ M : ℕ, f ^ M • a ∈ Submodule.span R (Set.range e') := by
     intro a
-    obtain ⟨M, hM⟩ := hS a a.2
+    obtain ⟨M, hM⟩ := hS a a.property
     refine ⟨M, ?_⟩
     have hmap : Submodule.span R (Set.range v) =
         (Submodule.span R (Set.range e')).map S.val.toLinearMap := by

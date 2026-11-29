@@ -69,7 +69,7 @@ public theorem coe_chartSectionsAddEquiv_degreeSection (k : ℕ) (s : Finset (Fi
       degreeZeroToSection 𝒯 (twistGrading (S := MvPolynomial (Fin (n + 1)) R) 𝒯 (k : ℤ))
         (chartDenom R n s) z := by
     refine Subtype.ext (funext fun x => ?_)
-    refine (degreeSection_apply 𝒯 k p ⟨x.1, trivial⟩).trans ?_
+    refine (degreeSection_apply 𝒯 k p ⟨x.val, trivial⟩).trans ?_
     refine Eq.trans ?_ (degreeZeroToSection_fraction 𝒯 _ hf 0 _ hp x).symm
     congr 1
   have h2 : associatedModuleSheafStandardOpenEquiv 𝒯
@@ -141,7 +141,7 @@ public theorem coe_twistChartEquivTwistSections_inclusion_empty (k : ℕ)
     refine ((Finsupp.basisSingleOne).map
       (Finsupp.supportedEquivFinsupp (M := R) (R := R)
         (laurentMonomials n (k : ℤ) (∅ : Set (Fin (n + 1))))).symm).ext fun e => ?_
-    have he := mem_laurentMonomials.mp e.2
+    have he := mem_laurentMonomials.mp e.property
     have hnn : ∀ i, 0 ≤ (e : Fin (n + 1) → ℤ) i := fun i => he.2 i (by simp)
     rw [Module.Basis.map_apply, Finsupp.coe_basisSingleOne]
     set b : twistChart R n (k : ℤ) (∅ : Set (Fin (n + 1))) :=
@@ -154,7 +154,7 @@ public theorem coe_twistChartEquivTwistSections_inclusion_empty (k : ℕ)
       LocalizedModule.mk ((twistChartEmptyLinearEquiv (R := R) n (Int.natCast_nonneg k) b :
           MvPolynomial (Fin (n + 1)) R)) 1
     rw [coe_twistChartEquivTwistSections_single R n (k : ℤ) s
-      (laurentMonomials_mono (Set.empty_subset _) e.2) _ (by
+      (laurentMonomials_mono (Set.empty_subset _) e.property) _ (by
         exact Finsupp.supportedEquivFinsupp_symm_single (M := R) (R := R) _ _ _)]
     rw [laurentFrac_eq_mk (R := R) (N := 0) (fun i _ => hnn i) (fun i _ => by simpa using hnn i)]
     have hE : ((twistChartEmptyLinearEquiv (R := R) n (Int.natCast_nonneg k) b :
@@ -243,8 +243,8 @@ public theorem exists_mem_basicOpen_chartDenom_singleton (x : ProjectiveSpectrum
 public theorem eq_of_resChart_singleton_eq (d : ℤ) {σ τ : (twistingSheaf 𝒯 d).val.obj (op ⊤)}
     (h : ∀ i : Fin (n + 1), resChart d {i} σ = resChart d {i} τ) : σ = τ := by
   refine Subtype.ext (funext fun x => ?_)
-  obtain ⟨i, hi⟩ := exists_mem_basicOpen_chartDenom_singleton x.1
-  exact congrArg (fun z : chartSheafSections R n d {i} => z.1 ⟨x.1, hi⟩) (h i)
+  obtain ⟨i, hi⟩ := exists_mem_basicOpen_chartDenom_singleton x.val
+  exact congrArg (fun z : chartSheafSections R n d {i} => z.val ⟨x.val, hi⟩) (h i)
 
 /-- The Laurent polynomial of a global section of `𝒪(d)`, read in the chart of `T₀`. -/
 public def globalChart (d : ℤ) (σ : (twistingSheaf 𝒯 d).val.obj (op ⊤)) :
@@ -267,7 +267,7 @@ public theorem globalChart_mem (hn : 0 < n) (d : ℤ) (σ : (twistingSheaf 𝒯 
   rw [mem_twistChart, ← iInter_laurentMonomials_singleton n hn d]
   refine Set.subset_iInter fun i => ?_
   have h := (chartSectionsAddEquivTwistChart R n d {i} (Finset.singleton_nonempty i)
-    (resChart d {i} σ)).2
+    (resChart d {i} σ)).property
   rw [coe_chartSectionsAddEquivTwistChart_resChart_singleton, mem_twistChart] at h
   simpa using h
 

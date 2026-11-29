@@ -414,13 +414,13 @@ private noncomputable def torsionByMap {M N : Type*} [AddCommGroup M] [Module �
   letI : Module (ZMod ℓ) (AddSubgroup.torsionBy M (ℓ : ℤ)) := AddSubgroup.torsionBy.zmodModule
   letI : Module (ZMod ℓ) (AddSubgroup.torsionBy N (ℓ : ℤ)) := AddSubgroup.torsionBy.zmodModule
   AddMonoidHom.toZModLinearMap ℓ
-    { toFun := fun x => ⟨f x.1, by
+    { toFun := fun x => ⟨f x.val, by
         have hx := x.property
         change (ℓ : ℤ) • (x : M) = 0 at hx
-        change (ℓ : ℤ) • f x.1 = 0
+        change (ℓ : ℤ) • f x.val = 0
         simpa only [map_zsmul, map_zero] using congrArg f hx⟩
       map_zero' := by ext; simp
-      map_add' := by intro x y; ext; exact f.map_add x.1 y.1 }
+      map_add' := by intro x y; ext; exact f.map_add x.val y.val }
 
 private lemma finrank_torsionBy_eq_of_coker_torsionFree
     {M N : Type*} [AddCommGroup M] [Module ℤ M]
@@ -500,30 +500,30 @@ private lemma finrank_torsionBy_eq_of_addGroupTorsionEquiv
     rw [isOfFinAddOrder_iff_zsmul_eq_zero]
     exact ⟨(ℓ : ℤ), Int.natCast_ne_zero.mpr (Fact.out : Nat.Prime ℓ).ne_zero, x.property⟩
   let g : TM →+ TN :=
-    { toFun := fun x => ⟨e ⟨x.1, hfull x⟩, by
-        have hxNat : ℓ • x.1 = 0 :=
-          (AddSubgroup.torsionBy.nsmul_iff (n := ℓ) (x := x.1)).mp x.property
-        have hx : ℓ • (⟨x.1, hfull x⟩ : AddCommGroup.torsion M) = 0 := Subtype.ext hxNat
-        have heNat : ℓ • e ⟨x.1, hfull x⟩ = 0 := by rw [← map_nsmul, hx, map_zero]
+    { toFun := fun x => ⟨e ⟨x.val, hfull x⟩, by
+        have hxNat : ℓ • x.val = 0 :=
+          (AddSubgroup.torsionBy.nsmul_iff (n := ℓ) (x := x.val)).mp x.property
+        have hx : ℓ • (⟨x.val, hfull x⟩ : AddCommGroup.torsion M) = 0 := Subtype.ext hxNat
+        have heNat : ℓ • e ⟨x.val, hfull x⟩ = 0 := by rw [← map_nsmul, hx, map_zero]
         exact (AddSubgroup.torsionBy.nsmul_iff (n := ℓ)
-          (x := e ⟨x.1, hfull x⟩)).mpr heNat⟩
+          (x := e ⟨x.val, hfull x⟩)).mpr heNat⟩
       map_zero' := by ext; simp
       map_add' := by
         intro x y
         apply Subtype.ext
-        change e ((⟨x.1, hfull x⟩ : AddCommGroup.torsion M) +
-          ⟨y.1, hfull y⟩) = e ⟨x.1, hfull x⟩ + e ⟨y.1, hfull y⟩
+        change e ((⟨x.val, hfull x⟩ : AddCommGroup.torsion M) +
+          ⟨y.val, hfull y⟩) = e ⟨x.val, hfull x⟩ + e ⟨y.val, hfull y⟩
         rw [map_add] }
   let gz : TM →ₗ[ZMod ℓ] TN := g.toZModLinearMap ℓ
   have hinj : Function.Injective gz := by
     intro x y h
-    have hval : e ⟨x.1, hfull x⟩ = e ⟨y.1, hfull y⟩ := congrArg Subtype.val h
+    have hval : e ⟨x.val, hfull x⟩ = e ⟨y.val, hfull y⟩ := congrArg Subtype.val h
     exact Subtype.ext (congrArg (fun z : AddCommGroup.torsion M => (z : M)) (e.injective hval))
   have hsurj : Function.Surjective gz := by
     intro y
-    let z : AddCommGroup.torsion M := e.symm y.1
-    have hyNat : ℓ • y.1 = 0 :=
-      (AddSubgroup.torsionBy.nsmul_iff (n := ℓ) (x := y.1)).mp y.property
+    let z : AddCommGroup.torsion M := e.symm y.val
+    have hyNat : ℓ • y.val = 0 :=
+      (AddSubgroup.torsionBy.nsmul_iff (n := ℓ) (x := y.val)).mp y.property
     have hz : ℓ • z = 0 :=
       e.injective (by rw [map_nsmul, e.apply_symm_apply, hyNat, map_zero])
     have hzNat : ℓ • (z : M) = 0 := congrArg Subtype.val hz
@@ -532,7 +532,7 @@ private lemma finrank_torsionBy_eq_of_addGroupTorsionEquiv
         (AddSubgroup.torsionBy.nsmul_iff (n := ℓ) (x := (z : M))).mpr hzNat
     refine ⟨⟨z, hzmem⟩, ?_⟩
     apply Subtype.ext
-    change e ⟨z, hfull ⟨z, hzmem⟩⟩ = y.1
+    change e ⟨z, hfull ⟨z, hzmem⟩⟩ = y.val
     simp [z]
   exact (LinearEquiv.ofBijective gz ⟨hinj, hsurj⟩).finrank_eq
 
@@ -555,21 +555,21 @@ private lemma finrank_torsionBy_eq_of_surjective_of_kernel_annihilated
   have hgz : Function.Injective gz := by
     intro x y h
     apply Subtype.ext
-    have hval : f x.1 = f y.1 := congrArg Subtype.val h
-    have hℓxy : (ℓ : ℤ) • (x.1 - y.1) = 0 := by
+    have hval : f x.val = f y.val := congrArg Subtype.val h
+    have hℓxy : (ℓ : ℤ) • (x.val - y.val) = 0 := by
       have hx := x.property
       have hy := y.property
-      change (ℓ : ℤ) • x.1 = 0 at hx
-      change (ℓ : ℤ) • y.1 = 0 at hy
+      change (ℓ : ℤ) • x.val = 0 at hx
+      change (ℓ : ℤ) • y.val = 0 at hy
       rw [zsmul_sub, hx, hy, sub_self]
-    have hcxy := hker (x.1 - y.1) (LinearMap.mem_ker.mpr (by rw [map_sub, hval, sub_self]))
-    have hone : (1 : ℤ) • (x.1 - y.1) = 0 := by
+    have hcxy := hker (x.val - y.val) (LinearMap.mem_ker.mpr (by rw [map_sub, hval, sub_self]))
+    have hone : (1 : ℤ) • (x.val - y.val) = 0 := by
       rw [← hab, add_zsmul, mul_zsmul, mul_zsmul, hℓxy, hcxy]
       simp only [zsmul_zero, zero_add]
     simpa [sub_eq_zero] using hone
   have hsurj : Function.Surjective gz := by
     intro y
-    obtain ⟨x, hx⟩ := hf y.1
+    obtain ⟨x, hx⟩ := hf y.val
     let u : M := (ℓ : ℤ) • x
     have hu : u ∈ LinearMap.ker f := by
       rw [LinearMap.mem_ker, map_zsmul, hx]
@@ -587,8 +587,8 @@ private lemma finrank_torsionBy_eq_of_surjective_of_kernel_annihilated
           rw [mul_zsmul, hcu]
           simp only [zsmul_zero, sub_zero, one_zsmul]
     let x' : M := x - a • u
-    have hx' : f x' = y.1 := by
-      change f (x - a • u) = y.1
+    have hx' : f x' = y.val := by
+      change f (x - a • u) = y.val
       rw [map_sub, map_zsmul, LinearMap.mem_ker.mp hu, zsmul_zero, sub_zero, hx]
     have hkill : (ℓ : ℤ) • x' = 0 := by
       dsimp [x']
@@ -1032,7 +1032,7 @@ private lemma finrank_torsionBy_incidenceCokernel_le
     no_ell_torsion_of_surjective_of_annihilated qL hqL c hkill a b hab
   have hEqL := finrank_torsionBy_eq_of_coker_torsionFree iL hiL hQ
   have hposH : ∀ x : H, x ≠ 0 → 0 < (f₁.restrict H) x x := fun x hx =>
-    weightedDotForm_pos w hw x.1 fun h => hx (Subtype.ext h)
+    weightedDotForm_pos w hw x.val fun h => hx (Subtype.ext h)
   let : Finite (SubmoduleDiscriminantGroup f₁ H) :=
     finite_discriminantGroup_of_positive (f₁.restrict H) hposH
   have hLeR := finrank_torsionBy_le_of_injective iR hiR (ℓ := ℓ)
@@ -1086,8 +1086,8 @@ private lemma matrixSupport_connected
       ¬ ∀ i ∈ I, ∀ j ∉ I, A i j = 0) :
     let E := {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}
     ∀ I : Set ι, I.Nonempty → I ≠ Set.univ →
-      ∃ e : E, (e.1.1 ∈ I ∧ e.1.2 ∉ I) ∨
-        (e.1.2 ∈ I ∧ e.1.1 ∉ I) := by
+      ∃ e : E, (e.val.1 ∈ I ∧ e.val.2 ∉ I) ∨
+        (e.val.2 ∈ I ∧ e.val.1 ∉ I) := by
   classical
   intro E I hI hproper
   have hcross := hconnected I hI hproper
@@ -1104,14 +1104,14 @@ private lemma matrixSupport_connected
 private lemma sum_matrixSupport
     {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι ℤ) (f : ι × ι → ℤ) :
-    (∑ e : {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}, f e.1) =
+    (∑ e : {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}, f e.val) =
       ∑ p : ι × ι,
         if p.1 < p.2 ∧ 0 < A p.1 p.2 then f p else 0 := by
   classical
   let s : Finset (ι × ι) :=
     Finset.univ.filter fun p => p.1 < p.2 ∧ 0 < A p.1 p.2
   calc
-    (∑ e : {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}, f e.1) =
+    (∑ e : {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}, f e.val) =
         ∑ p ∈ s, f p := by
       symm
       exact Finset.sum_subtype s (by intro p; simp [s]) f
@@ -1121,7 +1121,7 @@ private lemma sum_matrixSupport_source
     {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι ℤ) (x : ι → ℤ) (i : ι) :
     (∑ e : {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2},
-      if e.1.1 = i then A e.1.1 e.1.2 * (x e.1.1 - x e.1.2) else 0) =
+      if e.val.1 = i then A e.val.1 e.val.2 * (x e.val.1 - x e.val.2) else 0) =
     ∑ j, if i < j ∧ 0 < A i j then A i j * (x i - x j) else 0 := by
   classical
   calc
@@ -1147,7 +1147,7 @@ private lemma sum_matrixSupport_target
     {ι : Type*} [Fintype ι] [LinearOrder ι]
     (A : Matrix ι ι ℤ) (x : ι → ℤ) (i : ι) :
     (∑ e : {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2},
-      if e.1.2 = i then A e.1.1 e.1.2 * (x e.1.1 - x e.1.2) else 0) =
+      if e.val.2 = i then A e.val.1 e.val.2 * (x e.val.1 - x e.val.2) else 0) =
     ∑ j, if j < i ∧ 0 < A j i then A j i * (x j - x i) else 0 := by
   classical
   calc
@@ -1176,19 +1176,19 @@ private lemma weightedAdjoint_incidenceMap_eq_matrixRow
     (hoffDiag : ∀ i j, i ≠ j → 0 ≤ A i j)
     (x : ι → ℤ) (i : ι) :
     let E := {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}
-    let src : E → ι := fun e => e.1.1
-    let tgt : E → ι := fun e => e.1.2
-    let w : E → ℤ := fun e => A e.1.1 e.1.2
+    let src : E → ι := fun e => e.val.1
+    let tgt : E → ι := fun e => e.val.2
+    let w : E → ℤ := fun e => A e.val.1 e.val.2
     (weightedAdjoint src tgt w (incidenceMap src tgt x)) i =
       ∑ j, A i j * (x i - x j) := by
   classical
   intro E src tgt w
   calc
     (weightedAdjoint src tgt w (incidenceMap src tgt x)) i =
-        (∑ e : E, if e.1.1 = i then
-          A e.1.1 e.1.2 * (x e.1.1 - x e.1.2) else 0) -
-        (∑ e : E, if e.1.2 = i then
-          A e.1.1 e.1.2 * (x e.1.1 - x e.1.2) else 0) := by
+        (∑ e : E, if e.val.1 = i then
+          A e.val.1 e.val.2 * (x e.val.1 - x e.val.2) else 0) -
+        (∑ e : E, if e.val.2 = i then
+          A e.val.1 e.val.2 * (x e.val.1 - x e.val.2) else 0) := by
       rw [weightedAdjoint_apply, ← Finset.sum_sub_distrib]
       rfl
     _ = (∑ j, if i < j ∧ 0 < A i j then
@@ -1226,9 +1226,9 @@ private lemma weightedAdjoint_comp_incidenceMap_eq_neg_matrix
     (hoffDiag : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hrow : A *ᵥ (fun _ => 1) = 0) :
     let E := {p : ι × ι // p.1 < p.2 ∧ 0 < A p.1 p.2}
-    let src : E → ι := fun e => e.1.1
-    let tgt : E → ι := fun e => e.1.2
-    let w : E → ℤ := fun e => A e.1.1 e.1.2
+    let src : E → ι := fun e => e.val.1
+    let tgt : E → ι := fun e => e.val.2
+    let w : E → ℤ := fun e => A e.val.1 e.val.2
     (weightedAdjoint src tgt w).comp (incidenceMap src tgt) =
       -A.mulVecLin := by
   classical
@@ -1325,15 +1325,15 @@ lemma finrank_torsionBy_matrixCokernel_le_cycleRank
       by_contra ha
       exact (mul_ne_zero (mul_ne_zero (hmne i) ha) (hmne j)) hb
     let E := {p : ι × ι // p.1 < p.2 ∧ 0 < B p.1 p.2}
-    let src : E → ι := fun e => e.1.1
-    let tgt : E → ι := fun e => e.1.2
-    let w : E → ℤ := fun e => B e.1.1 e.1.2
+    let src : E → ι := fun e => e.val.1
+    let tgt : E → ι := fun e => e.val.2
+    let w : E → ℤ := fun e => B e.val.1 e.val.2
     have hw (e : E) : 0 < w e := e.property.2
     have hcop (e : E) : IsCoprime (ℓ : ℤ) (w e) := by
-      have ha : 0 < A e.1.1 e.1.2 :=
+      have ha : 0 < A e.val.1 e.val.2 :=
         (hBpos _ _ (ne_of_lt e.property.1)).mp e.property.2
       simpa only [w, B, D, diagonal_conjugate_apply] using
-        ((hℓm e.1.1).mul_right (hℓA _ _ ha)).mul_right (hℓm e.1.2)
+        ((hℓm e.val.1).mul_right (hℓA _ _ ha)).mul_right (hℓm e.val.2)
     have hconn : ∀ I : Set ι, I.Nonempty → I ≠ Set.univ →
         ∃ e : E, (src e ∈ I ∧ tgt e ∉ I) ∨
           (tgt e ∈ I ∧ src e ∉ I) :=

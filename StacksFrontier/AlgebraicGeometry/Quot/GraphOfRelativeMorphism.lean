@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Quot.HilbertFunctor
 public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeMorphism
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Relative morphisms as points of a Hilbert functor (Stacks 0D1A)

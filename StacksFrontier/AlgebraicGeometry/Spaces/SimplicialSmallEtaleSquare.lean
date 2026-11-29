@@ -120,7 +120,7 @@ theorem squareMap_natural {n m : SimplexCategoryᵒᵖ} {A A' : AlgebraicSpaces 
 noncomputable def squareHom (V : SimplicialSpacesEtaleSite B S hS W) :
     (pullbackFunctor p).obj ((pullbackFunctor q).obj V) ⟶
       (pullbackFunctor p').obj ((pullbackFunctor q').obj V) :=
-  ⟨𝟙 _, squareMap p q p' q' w (n := op V.degree) V.obj.1.hom,
+  ⟨𝟙 _, squareMap p q p' q' w (n := op V.degree) V.obj.obj.hom,
     (squareMap_snd p q p' q' w _).trans ((Category.comp_id _).symm.trans
       (whisker_eq _ (X.map_id _).symm))⟩
 
@@ -134,7 +134,7 @@ theorem squareHom_naturality {V V' : SimplicialSpacesEtaleSite B S hS W} (g : V 
     (pullbackFunctor p).map ((pullbackFunctor q).map g) ≫ squareHom p q p' q' w V' =
       squareHom p q p' q' w V ≫ (pullbackFunctor p').map ((pullbackFunctor q').map g) :=
   Hom.ext ((Category.id_comp _).trans (Category.comp_id _).symm)
-    (squareMap_natural p q p' q' w V.obj.1.hom V'.obj.1.hom g.hom g.base.op g.w
+    (squareMap_natural p q p' q' w V.obj.obj.hom V'.obj.obj.hom g.hom g.base.op g.w
       (pullback.lift_snd _ _ _).symm (pullback.lift_snd _ _ _).symm (p.naturality _).symm
       (p'.naturality _).symm)
 
@@ -304,8 +304,6 @@ variable {X Y : SimplicialObject (AlgebraicSpaces B S hS)} {Z₁ Z₂ : Algebrai
   (h : X ⟶ Y) (a : X ⟶ (Functor.const _).obj Z₁) (b : Y ⟶ (Functor.const _).obj Z₂)
   (f : Z₁ ⟶ Z₂) (w : h ≫ b = a ≫ (Functor.const _).map f)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the pointwise right Kan extension along `constForget Z`
 /-- Right Kan extensions along forgetting the degree exist (cached: instance search for it is
 slow). -/
 instance hasPointwiseRightKanExtension_constForget_simplicialSmallEtaleSquare
@@ -377,7 +375,7 @@ theorem augmentationSquare_projection_comp
   have hw : (SpacesEtale.toSpaces B S hS Z₁).map ((constForgetTwoSquare f).app V) = 𝟙 _ :=
     (SpacesEtale.toSpaces B S hS Z₁).map_id _
   refine (whisker_eq _ (whisker_eq _ ((eq_whisker hw _).trans (Category.id_comp _)))).trans ?_
-  exact squareMap_fst_fst h b a ((Functor.const _).map f) w V.obj.1.hom
+  exact squareMap_fst_fst h b a ((Functor.const _).map f) w V.obj.obj.hom
 
 /-- An augmentation, restricted along a map `n ⟶ [0]`, is its component at `n`. -/
 private theorem map_comp_app_zero {T : SimplicialObject (AlgebraicSpaces B S hS)}
@@ -398,8 +396,6 @@ theorem comp_eq_of_app_zero
     _ = X.map φ ≫ a.app (op ⦋0⦌) ≫ f := by rw [w₀]
     _ = (a ≫ (Functor.const _).map f).app n := by rw [← Category.assoc, map_comp_app_zero a]; rfl
 
-set_option maxHeartbeats 400000 in
--- the `commutes` proof rewrites through large composites of ringed topos morphisms
 /-- **Stacks 0DE7.** For a morphism `h : X ⟶ Y` of simplicial algebraic spaces with
 augmentations `a : X → X₋₁`, `b : Y → Y₋₁` and a morphism `h₋₁ : X₋₁ ⟶ Y₋₁` with
 `h₋₁ ∘ a₀ = b₀ ∘ h₀`, the square of morphisms of ringed topoi commutes:

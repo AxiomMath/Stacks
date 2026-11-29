@@ -332,10 +332,10 @@ theorem exists_mem_range_comap_representedAffineStalkRingHom (U : BigFppfOver B 
       change (hU.isoSpec.inv ≫ hU.isoSpec.hom) q = q
       rw [Iso.inv_hom_id]
       rfl⟩
-  obtain ⟨z, hz⟩ := surjective_pointsToScheme B S hS U u.1
+  obtain ⟨z, hz⟩ := surjective_pointsToScheme B S hS U u.val
   obtain ⟨x, hx⟩ := exists_geometricRepresentative B S hS (yoneda.obj U) z
   refine ⟨x, ?_⟩
-  have hpt : chartPoint B S hS (yoneda.obj U) (yonedaIdentityNeighborhood U x) = u.1 := by
+  have hpt : chartPoint B S hS (yoneda.obj U) (yonedaIdentityNeighborhood U x) = u.val := by
     rw [← hz, ← hx]
     rfl
   let := isLocalRing_etaleLocalRing B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) x

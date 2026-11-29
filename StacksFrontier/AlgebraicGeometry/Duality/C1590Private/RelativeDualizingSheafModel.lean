@@ -203,7 +203,7 @@ theorem exists_gorensteinNoetherianModel {X S : Scheme.{u}} [IsAffine S] (f : X 
   refine ⟨U₀.toScheme, π, hU₀N, X₀, f₀, g, inferInstance, inferInstance,
     inferInstance, sq, fun y => ?_, fun x => ?_⟩
   · have hy := (hU₀ ((f₁ ⁻¹ᵁ U₀).ι y) (by
-      exact ((f₁ ⁻¹ᵁ U₀).ι_apply y ▸ y.2 : _))).1
+      exact ((f₁ ⁻¹ᵁ U₀).ι_apply y ▸ y.property : _))).1
     exact (Scheme.Hom.isGorensteinAt_iff_of_comp_eq (f₁ ⁻¹ᵁ U₀).ι U₀.ι f₁ f₀ sqU.w hf₁
       (isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f₀)
       (isLocallyNoetherian_fiber_of_locallyOfFinitePresentation _) y).mp hy

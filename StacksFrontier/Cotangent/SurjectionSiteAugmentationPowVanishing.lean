@@ -165,7 +165,7 @@ lemma smallPolynomialAugmentationIdealPowIncl_comp_gradedπ (n : ℕ) :
   change Submodule.Quotient.mk (Submodule.inclusion
     (smallPolynomialAugmentationIdealPowSubmodule_antitone A B κ (Nat.le_succ n) X) x) = 0
   rw [Submodule.Quotient.mk_eq_zero]
-  exact x.2
+  exact x.property
 
 /-- **The sequence `0 → 𝒦ⁿ⁺¹ → 𝒦ⁿ → 𝒦ⁿ/𝒦ⁿ⁺¹ → 0`** of presheaves of `B`-modules on the small
 model of the polynomial site, as a short complex. It is short exact by

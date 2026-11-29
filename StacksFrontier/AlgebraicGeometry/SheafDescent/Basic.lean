@@ -241,7 +241,6 @@ noncomputable def dual : PresheafOfModules.{max u v w} (structureRingPresheaf O)
   map_comp f g := ModuleCat.hom_ext (LinearMap.ext fun φ ↦ DualSection.ext_app fun W h m ↦
     congrArg (fun k ↦ φ.app W k m) (Category.assoc h g.unop f.unop).symm)
 
-set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
 set_option backward.isDefEq.respectTransparency false in
 /-- The evaluation morphism from `P` tensored with its dual to the monoidal unit: a section is
 evaluated at the identity of the object over which it lives. -/
@@ -348,7 +347,6 @@ theorem evInv_ev_tmul (m : P.obj (op U)) (φ : DualSection O P (op U)) :
     map_smul (TensorProduct.mk _ _ _ m) _ t.dualSection
   rw [hsym, ← TensorProduct.smul_tmul', ← hmk, ← hφ]
 
-set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
 set_option backward.isDefEq.respectTransparency false in
 /-- Evaluation on sections over `U` is an isomorphism, as soon as `P` is trivialized over `U`. -/
 noncomputable def evAppEquiv :

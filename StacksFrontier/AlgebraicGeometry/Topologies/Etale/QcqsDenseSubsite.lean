@@ -162,8 +162,8 @@ private theorem smallQcqsEtale_isCovering_deduplicateFamily
   obtain ⟨⟨T, Q⟩, hQ, ht, hcomb⟩ := B.exists_covering_rep ⟨F.obj X, E.map F⟩ he
   cases ht
   let m : (deduplicateFamily E).I₀ → (deduplicateFamily (E.map F)).I₀ := fun z =>
-    ⟨⟨F.obj z.1.1, F.map z.1.2⟩, by
-      obtain ⟨k, hk⟩ := z.2
+    ⟨⟨F.obj z.val.1, F.map z.val.2⟩, by
+      obtain ⟨k, hk⟩ := z.property
       exact ⟨k, congrArg (fun p : Σ Y, Y ⟶ X =>
         (⟨F.obj p.1, F.map p.2⟩ : Σ Y, Y ⟶ F.obj X)) hk⟩⟩
   have hm : Function.Injective m := fun z z' hz => Subtype.ext
@@ -196,8 +196,8 @@ private theorem smallQcqsEtale_mem_topology_of_jointlySurjective
     hopen fun z _ => Set.mem_iUnion.2 ⟨z, hx z⟩
   let E : PreZeroHypercover.{u + 1} X :=
     { I₀ := ULift.{u + 1, u} {z : (SmallQcqsEtale.toScheme B S hS).obj X // z ∈ t}
-      X i := Y i.down.1
-      f i := g i.down.1 }
+      X i := Y i.down.val
+      f i := g i.down.val }
   have : Finite E.I₀ := inferInstanceAs (Finite (ULift.{u + 1, u} _))
   have hcovE : E.presieve₀.map (SmallQcqsEtale.toScheme B S hS) ∈
       Scheme.etalePrecoverage ((SmallQcqsEtale.toScheme B S hS).obj X) := by
@@ -206,7 +206,7 @@ private theorem smallQcqsEtale_mem_topology_of_jointlySurjective
     · obtain ⟨y, hy, hmem⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ z))
       exact ⟨ULift.up ⟨y, hy⟩, hmem⟩
     · exact SmallEtale.etale_toScheme_map
-        ((SmallQcqsEtale.inclusion B S hS).map (g i.down.1))
+        ((SmallQcqsEtale.inclusion B S hS).map (g i.down.val))
   have hgen : Sieve.generate (deduplicateFamily E).presieve₀ ∈
       SmallQcqsEtale.topology B S hS X := by
     change Sieve.generate _ ∈ (SmallQcqsEtale.precoverage B S hS).toGrothendieck X
@@ -216,7 +216,7 @@ private theorem smallQcqsEtale_mem_topology_of_jointlySurjective
   refine (SmallQcqsEtale.topology B S hS).superset_covering ?_ hgen
   rw [Sieve.generate_le_iff, deduplicateFamily_presieve₀]
   rintro Z f ⟨i⟩
-  exact hg i.down.1
+  exact hg i.down.val
 
 /-! ### Cover density -/
 

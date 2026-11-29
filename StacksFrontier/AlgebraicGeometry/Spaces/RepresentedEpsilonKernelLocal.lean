@@ -40,6 +40,8 @@ the sections attached to the classes of `H₁` of the chart rings.
   the section of `𝒦₀` attached to a chart class to the section of `𝒦` attached to it.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sheaves.ToposPushforward
@@ -259,7 +261,7 @@ def RepresentedAffineSquare : Type u :=
 /-- **The affine Zariski squares cover `X₀`.** -/
 theorem coversTop_representedAffineSquare :
     ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J.CoversTop
-      (fun i : RepresentedAffineSquare B S hS φ ↦ i.1.1) := by
+      (fun i : RepresentedAffineSquare B S hS φ ↦ i.val.1) := by
   intro O₀ x hx
   let O : ((BigFppfOver.toScheme B S hS).obj U).Opens := O₀
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
@@ -276,7 +278,8 @@ theorem coversTop_representedAffineSquare :
 /-- **The étale charts of the affine Zariski squares cover the small étale site of `X = h_U`.** -/
 theorem coversTop_representedEpsilonFunctor_affineSquare :
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J.CoversTop
-      (fun i : RepresentedAffineSquare B S hS φ ↦ (representedEpsilonFunctor B S hS U).obj i.1.1) :=
+      (fun i : RepresentedAffineSquare B S hS φ ↦
+          (representedEpsilonFunctor B S hS U).obj i.val.1) :=
   Stacks.Sheaves.LocalizedPullback.coversTop_map (representedEpsilonFunctor B S hS U) ⊤
     ((_root_.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).isTerminalObj
@@ -311,7 +314,7 @@ theorem naiveCotangentKernelIso_hom_ι {X Y : AlgebraicSpaces B S hS} (f : X ⟶
 
 section ChartSpelling
 
-variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.1 Y.1 f.hom)
+variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-- `AlgebraicGeometry.Space.chartH1Map` at the chart itself, with target the sections over
 `d.U`. -/

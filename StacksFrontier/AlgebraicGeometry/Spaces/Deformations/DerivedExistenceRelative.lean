@@ -40,6 +40,9 @@ transition morphism `Xₙ ⟶ Xₙ₊₁` of the underived fibre products. Relat
 * [Stacks Project, Tag 0CSY](https://stacks.math.columbia.edu/tag/0CSY)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -87,8 +90,8 @@ structure RelativeDerivedExistenceSystem where
   /-- Each `Kₙ` is pseudo-coherent relative to `Spec Aₙ`. -/
   relativelyPseudoCoherent (n : ℕ) :
     IsRelativelyPseudoCoherent B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).1
-      (spaceAt system B containsLimitBase containsBaseAt X n).2
+      (spaceAt system B containsLimitBase containsBaseAt X n).obj
+      (spaceAt system B containsLimitBase containsBaseAt X n).property
       (spaceBaseProjection system B containsLimitBase containsBaseAt X n).hom
       (isLocallyOfFiniteType_spaceBaseProjection system B containsLimitBase containsBaseAt X
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (limitBase system)
@@ -97,14 +100,14 @@ structure RelativeDerivedExistenceSystem where
   /-- The closed subset `Zₙ ⊆ |Xₙ|` supporting `Kₙ`. -/
   support (n : ℕ) :
     Set (points B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).1)
+      (spaceAt system B containsLimitBase containsBaseAt X n).obj)
   /-- `Zₙ` is closed. -/
   isClosed_support (n : ℕ) : IsClosed (support n)
   /-- `Zₙ` is proper over `Spec Aₙ`. -/
   isProperOver_support (n : ℕ) :
     IsProperOver B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).2
-      (schemeSpace (baseObjectAt system B containsLimitBase containsBaseAt n)).2
+      (spaceAt system B containsLimitBase containsBaseAt X n).property
+      (schemeSpace (baseObjectAt system B containsLimitBase containsBaseAt n)).property
       (spaceBaseProjection system B containsLimitBase containsBaseAt X n).hom
       (isLocallyOfFiniteType_spaceBaseProjection system B containsLimitBase containsBaseAt X
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (limitBase system)
@@ -113,8 +116,8 @@ structure RelativeDerivedExistenceSystem where
   /-- `Kₙ` is supported on `Zₙ`. -/
   supported (n : ℕ) :
     CohomologySupportedOn B (limitBase system) containsLimitBase
-      (spaceAt system B containsLimitBase containsBaseAt X n).1
-      (spaceAt system B containsLimitBase containsBaseAt X n).2 (support n) (K n)
+      (spaceAt system B containsLimitBase containsBaseAt X n).obj
+      (spaceAt system B containsLimitBase containsBaseAt X n).property (support n) (K n)
   /-- The comparison map `Liₙ^* Kₙ₊₁ ⟶ Kₙ`, the adjoint of the map `Kₙ₊₁ ⟶ Riₙ,* Kₙ`. -/
   φ (n : ℕ) :
     (transitionDerivedPullback system B containsLimitBase containsBaseAt X n).obj (K (n + 1)) ⟶

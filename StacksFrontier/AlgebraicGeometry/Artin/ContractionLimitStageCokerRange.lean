@@ -79,7 +79,7 @@ include hκ in
 theorem exists_stage_forall_mem_liftableFunctions (k : Over k₀) :
     ∃ (k₁ : Over k₀) (f₁ : k₁ ⟶ k), ∀ m : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (Space.smallEtaleRingedSite B S hS (stageSpace W k).1 (stageSpace W k).2).O)),
+          (Space.smallEtaleRingedSite B S hS (stageSpace W k).obj (stageSpace W k).property).O)),
       m ∈ liftableFunctions W k → globalSectionsRingHomSite B S hS
       (ObjectProperty.homMk (stageHom W f₁) : stageSpace W k₁ ⟶ stageSpace W k) m ∈
         (pullbackRingHom B _ (spaceHom _ (stageQ W k₁))).range := by
@@ -111,7 +111,7 @@ theorem mem_liftableFunctions_of_mem_range (k : Over k₀)
     (x : AdicCompletion (stageIdeal I₀ k)
       Γ((BigFppfOver.toScheme B S hS).obj (D.obj k.left).obj, ⊤))
     (c' : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.smallEtaleRingedSite B S hS (stageSpace W k).1 (stageSpace W k).2).O)))
+      (Space.smallEtaleRingedSite B S hS (stageSpace W k).obj (stageSpace W k).property).O)))
     (hxc : c = alpha (stageQ W k) (stage_hZI hZI₀ k) (stage_hqc W k) x +
       towerOf (stageIdeal I₀ k) (stageQ W k) c')
     (hc : towerRingMap (limitMap κ k) (stageIdeal_map_limit I₀ k).le (stageQ W k) (limitP w)
@@ -142,7 +142,7 @@ theorem mem_range_stageAlpha_of_decomposition {k k₁ : Over k₀} (f₁ : k₁ 
     (x : AdicCompletion (stageIdeal I₀ k)
       Γ((BigFppfOver.toScheme B S hS).obj (D.obj k.left).obj, ⊤))
     (c' : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.smallEtaleRingedSite B S hS (stageSpace W k).1 (stageSpace W k).2).O)))
+      (Space.smallEtaleRingedSite B S hS (stageSpace W k).obj (stageSpace W k).property).O)))
     (hxc : c = alpha (stageQ W k) (stage_hZI hZI₀ k) (stage_hqc W k) x +
       towerOf (stageIdeal I₀ k) (stageQ W k) c')
     (t : Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₁.left).obj, ⊤))
@@ -169,7 +169,7 @@ image in `C^∧` comes from `A^∧` has image in `C_{k₁}^∧` coming from `A_{
 theorem mem_range_stageAlpha_of_forall {k k₁ : Over k₀} (f₁ : k₁ ⟶ k)
     (hall : ∀ m : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (Space.smallEtaleRingedSite B S hS (stageSpace W k).1 (stageSpace W k).2).O)),
+          (Space.smallEtaleRingedSite B S hS (stageSpace W k).obj (stageSpace W k).property).O)),
       m ∈ liftableFunctions W k → globalSectionsRingHomSite B S hS
         (ObjectProperty.homMk (stageHom W f₁) : stageSpace W k₁ ⟶ stageSpace W k) m ∈
           (pullbackRingHom B _ (spaceHom _ (stageQ W k₁))).range)

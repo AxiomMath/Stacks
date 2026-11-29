@@ -232,8 +232,8 @@ theorem pointsHomeomorphScheme_eq_schemePoint (U : BigFppfOver B S hS)
 
 /-- The closed point of a represented spectrum, read as a point of the category fibred in
 groupoids it represents, has the closed point as its underlying scheme point. -/
-theorem schemePoint_closedPointFieldValuedPoint (U : BigFppfOver B S hS) (z : U.left.1)
-    (hz : B.Contains (Spec (.of (U.left.1.residueField z)))) :
+theorem schemePoint_closedPointFieldValuedPoint (U : BigFppfOver B S hS) (z : U.left.obj)
+    (hz : B.Contains (Spec (.of (U.left.obj.residueField z)))) :
     schemePoint B S hS U (pointClass B S hS (schemeFibredCategory B S hS U).val
       (schemeFibredCategory B S hS U).property
       (closedPointFieldValuedPoint B S hS U z hz)) = z :=

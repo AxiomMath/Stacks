@@ -80,8 +80,8 @@ public theorem Topology.IsInducing.topologicalKrullDimAt_le {X Y : Type*} [Topol
     [TopologicalSpace Y] {h : X → Y} (hh : Topology.IsInducing h) (x : X) :
     topologicalKrullDimAt X x ≤ topologicalKrullDimAt Y (h x) := by
   refine le_iInf fun V ↦ ?_
-  refine iInf_le_of_le ⟨h ⁻¹' V.1, V.2.1, V.2.2.preimage hh.continuous⟩ ?_
-  exact (hh.restrictPreimage V.1).topologicalKrullDim_le
+  refine iInf_le_of_le ⟨h ⁻¹' V.val, V.property.1, V.property.2.preimage hh.continuous⟩ ?_
+  exact (hh.restrictPreimage V.val).topologicalKrullDim_le
 
 namespace AlgebraicGeometry
 

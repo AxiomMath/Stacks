@@ -105,12 +105,15 @@ instance preservesFiniteProducts_totalForget_sheafPushforwardContinuous' :
 
 /-- `CategoryTheory.SimplicialSemiRepresentable.totalForget_isContinuous`, stated with the topology
 of a ringed topos of the total site. -/
-instance totalForget_isContinuous_totalRingedTopos (O : Sheaf (situation J K).totalTopology
+theorem totalForget_isContinuous_totalRingedTopos (O : Sheaf (situation J K).totalTopology
     CommRingCat.{u}) :
     (totalForget K).IsContinuous ((situation J K).totalRingedTopos O).J J :=
   totalForget_isContinuous J K
 
 end TotalTopology
+
+attribute [local instance]
+  CategoryTheory.SimplicialSemiRepresentable.totalForget_isContinuous_totalRingedTopos
 
 variable {C : Type u} [SmallCategory C] [HasPullbacks C] (P : Pretopology C) {X : C}
   (K : SimplicialObject (FormalCoproduct.{u} (Over X)))

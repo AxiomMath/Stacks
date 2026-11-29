@@ -153,7 +153,7 @@ theorem truncRes_comp_truncToP (hA : B.Contains (Spec (.of A))) {m n : ℕ} (h :
 /-- The section `βₙ` of `X` over `Spec (A ⧸ 𝔪_Aⁿ⁺¹)` corresponding, under `X_{/T} ≅ W`, to the
 morphism `Spec (A ⧸ 𝔪_Aⁿ⁺¹) ⟶ Spec A`. -/
 def betaSection (n : ℕ) : X.obj (op (Space.truncSpec hA (maximalIdeal A) n)) :=
-  ((s.completionEquiv eW _).symm ⟨truncToP hA n, hasImageIn_truncToP hA n⟩).1
+  ((s.completionEquiv eW _).symm ⟨truncToP hA n, hasImageIn_truncToP hA n⟩).val
 
 /-- The sections `βₙ` are compatible with the restrictions. -/
 theorem map_truncRes_betaSection {m n : ℕ} (h : m ≤ n) :
@@ -162,7 +162,7 @@ theorem map_truncRes_betaSection {m n : ℕ} (h : m ≤ n) :
   rw [betaSection, ← s.completionEquiv_symm_map eW (Space.truncRes hA (maximalIdeal A) h)
     ⟨truncToP hA n, hasImageIn_truncToP hA n⟩
     (by rw [truncRes_comp_truncToP]; exact hasImageIn_truncToP hA m)]
-  exact congrArg (fun z => ((s.completionEquiv eW _).symm z).1)
+  exact congrArg (fun z => ((s.completionEquiv eW _).symm z).val)
     (Subtype.ext (truncRes_comp_truncToP hA h))
 
 /-! ### The maps `θₙ` read off on the truncations of a chart -/
@@ -220,17 +220,19 @@ def thetaHom (n : ℕ) :
     A →ₐ[Γ(S, ⊤)] ((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v ⧸
       maximalIdeal (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk v) ^ (n + 1) :=
   (Space.exists_specOverHom_eq
-    (s.completionEquiv eW _ ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).1).choose
+    (s.completionEquiv eW _
+        ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).val).choose
 
 /-- `Spec` of `thetaHom` is the morphism to `Spec A` read off from the truncation. -/
 theorem specOverHom_thetaHom (n : ℕ) :
     Space.specOverHom B S hS S.isoSpec.inv hA _ (s.thetaHom eW a hR hv n) =
-      (s.completionEquiv eW _ ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).1 :=
+      (s.completionEquiv eW _ ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).val :=
   (Space.exists_specOverHom_eq _).choose_spec
 
 /-- `thetaHom` is a local map. -/
 theorem isLocalHom_thetaHom (n : ℕ) : IsLocalHom (s.thetaHom eW a hR hv n).toRingHom := by
-  have h := (s.completionEquiv eW _ ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).2
+  have h := (s.completionEquiv eW _
+      ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).property
   rw [← s.specOverHom_thetaHom eW a hR hv n] at h
   rw [isLocalHom_iff_comap_closedPoint]
   exact (Space.hasImageIn_yoneda_iff_range_eq _ _).1 h (closedPoint _)
@@ -252,7 +254,8 @@ def truncTau (n : ℕ) : truncY v n ⟶ Space.truncSpec hA (maximalIdeal A) n :=
 truncation of the chart. -/
 theorem truncTau_comp_truncToP (n : ℕ) :
     s.truncTau eW a hR hv n ≫ truncToP hA n =
-      (s.completionEquiv eW _ ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).1 := by
+      (s.completionEquiv eW _
+          ⟨a.app _ (truncCan v hR n), s.hasImageIn_truncCan a hR hv n⟩).val := by
   rw [truncTau, truncToP, Space.specOverHom_comp, ← s.specOverHom_thetaHom eW a hR hv n]
   exact Space.specOverHom_congr (Ideal.Quotient.liftₐ_comp _ _ _)
 
@@ -261,7 +264,7 @@ theorem truncTau_comp_truncToP (n : ℕ) :
 theorem map_truncTau_betaSection (n : ℕ) :
     X.map (s.truncTau eW a hR hv n).op (s.betaSection eW n) = a.app _ (truncCan v hR n) := by
   have hβ : Space.HasImageIn B S hS X s.T _ (s.betaSection eW n) :=
-    ((s.completionEquiv eW _).symm ⟨truncToP hA n, hasImageIn_truncToP hA n⟩).2
+    ((s.completionEquiv eW _).symm ⟨truncToP hA n, hasImageIn_truncToP hA n⟩).property
   have hβ' : Space.HasImageIn B S hS X s.T _
       (X.map (s.truncTau eW a hR hv n).op (s.betaSection eW n)) :=
     (Space.completionSubfunctor B S hS X s.T).map (s.truncTau eW a hR hv n).op hβ

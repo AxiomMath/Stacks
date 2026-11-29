@@ -35,6 +35,19 @@ transition coherence of the strict system of a derived pullback.
 * [Stacks Project, Tag 0DE7](https://stacks.math.columbia.edu/tag/0DE7)
 -/
 
+open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+  (hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom)
+
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
@@ -284,7 +297,7 @@ def degreeTransitionHom {m n : SimplexCategory} (φ : m ⟶ n)
     (V : SpacesEtale B S hS (X.obj (op m))) :
     (degreeInclusion X n).obj ((spacesBaseChange B S hS (X.map φ.op)).functor.obj V) ⟶
       (degreeInclusion X m).obj V :=
-  ⟨φ, pullback.fst V.1.hom (X.map φ.op), pullback.condition⟩
+  ⟨φ, pullback.fst V.obj.hom (X.map φ.op), pullback.condition⟩
 
 /-- **The degree transitions as a 2-square**: `X(φ)^{-1}` followed by the inclusion of degree `n`
 maps to the inclusion of degree `m`, through `degreeTransitionHom`. -/
@@ -330,7 +343,7 @@ theorem componentRealizeSquare_comp_transition {m n : SimplexCategory} (φ : m �
   · rfl
   · change 𝟙 _ ≫ (𝟙 _ ≫ StrictObj.transitionProj φ c) =
       (StrictObj.transitionRealizeIso φ c).hom.hom.left ≫
-        (pullback.fst (c.realize.1.hom) (X.map φ.op) ≫ 𝟙 _)
+        (pullback.fst (c.realize.obj.hom) (X.map φ.op) ≫ 𝟙 _)
     rw [Category.id_comp, Category.id_comp]
     exact (congrArg (_ ≫ ·) (Category.comp_id _)).symm
 
@@ -408,8 +421,6 @@ theorem constDegreePushforwardIso_hom_app (k : SimplexCategory)
     NatTrans.id_app, Functor.id_map, Category.id_comp]
   exact Category.id_comp _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis for right Kan extensions (`ran`) over the small étale sites of each degree
 /-- **The comparison `a ∘ d_k ≅ a_k` on sections over `V/Z`**: projection to the degree-`k` object
 `V`, base change of right Kan extensions along the degree square, projection to `V` again, and the
 identification of the base changes along `a_k`. -/
@@ -532,45 +543,46 @@ theorem degreeExchangeSquare_comp_transition {m n : SimplexCategory} (φ : m ⟶
   · simp only [comp_hom, degreeInclusion_map_hom]
     have hfst : ((spacesBaseChange B S hS (X.map φ.op)).functor.map
           ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
-          pullback.fst (pullback.snd V.1.hom (a.app (op m))) (X.map φ.op) =
-        pullback.fst (pullback.snd V.1.hom (a.app (op m))) (X.map φ.op) :=
+          pullback.fst (pullback.snd V.obj.hom (a.app (op m))) (X.map φ.op) =
+        pullback.fst (pullback.snd V.obj.hom (a.app (op m))) (X.map φ.op) :=
       (spacesBaseChange_map_fst _ _).trans (Category.comp_id _)
     have hc := spacesBaseChange_comp_inv_app_hom_left_fst_fst (X.map φ.op) (a.app (op m)) V
     have he := spacesBaseChange_eqToHom_hom_left_fst (augmentation_map_comp_app a φ).symm V
     apply pullback.hom_ext
     · change (𝟙 _ ≫ 𝟙 _ ≫ ((pullbackFunctor a).map (constDegreeTransitionHom Z φ V)).hom) ≫
-          pullback.fst V.1.hom (a.app (op m)) =
+          pullback.fst V.obj.hom (a.app (op m)) =
         ((eqToHom (congrArg (fun t ↦ (spacesBaseChange B S hS t).functor.obj V)
             (augmentation_map_comp_app a φ).symm)).hom.left ≫
           ((spacesBaseChange_comp B S hS (X.map φ.op) (a.app (op m))).inv.app V).hom.left ≫
           ((spacesBaseChange B S hS (X.map φ.op)).functor.map
             ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
-          pullback.fst (pullback.snd V.1.hom (a.app (op m))) (X.map φ.op)) ≫
-          pullback.fst V.1.hom (a.app (op m))
+          pullback.fst (pullback.snd V.obj.hom (a.app (op m))) (X.map φ.op)) ≫
+          pullback.fst V.obj.hom (a.app (op m))
       have hA : ((pullbackFunctor a).map (constDegreeTransitionHom Z φ V)).hom ≫
-          pullback.fst V.1.hom (a.app (op m)) = pullback.fst V.1.hom (a.app (op n)) :=
+          pullback.fst V.obj.hom (a.app (op m)) = pullback.fst V.obj.hom (a.app (op n)) :=
         (pullback.lift_fst _ _ _).trans (Category.comp_id _)
       have hR : ((eqToHom (congrArg (fun t ↦ (spacesBaseChange B S hS t).functor.obj V)
             (augmentation_map_comp_app a φ).symm)).hom.left ≫
           ((spacesBaseChange_comp B S hS (X.map φ.op) (a.app (op m))).inv.app V).hom.left ≫
           ((spacesBaseChange B S hS (X.map φ.op)).functor.map
             ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
-          pullback.fst (pullback.snd V.1.hom (a.app (op m))) (X.map φ.op)) ≫
-          pullback.fst V.1.hom (a.app (op m)) = pullback.fst V.1.hom (a.app (op n)) := by
+          pullback.fst (pullback.snd V.obj.hom (a.app (op m))) (X.map φ.op)) ≫
+          pullback.fst V.obj.hom (a.app (op m)) = pullback.fst V.obj.hom (a.app (op n)) := by
         simp only [Category.assoc]
         rw [reassoc_of% hfst, hc, he]
       exact ((Category.id_comp _).trans (Category.id_comp _) =≫ _).trans (hA.trans hR.symm)
     · change (𝟙 _ ≫ 𝟙 _ ≫ ((pullbackFunctor a).map (constDegreeTransitionHom Z φ V)).hom) ≫
-          pullback.snd V.1.hom (a.app (op m)) =
+          pullback.snd V.obj.hom (a.app (op m)) =
         ((eqToHom (congrArg (fun t ↦ (spacesBaseChange B S hS t).functor.obj V)
             (augmentation_map_comp_app a φ).symm) ≫
           (spacesBaseChange_comp B S hS (X.map φ.op) (a.app (op m))).inv.app V ≫
           (spacesBaseChange B S hS (X.map φ.op)).functor.map
             ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
-          pullback.fst (pullback.snd V.1.hom (a.app (op m))) (X.map φ.op)) ≫
-          pullback.snd V.1.hom (a.app (op m))
+          pullback.fst (pullback.snd V.obj.hom (a.app (op m))) (X.map φ.op)) ≫
+          pullback.snd V.obj.hom (a.app (op m))
       have hA : ((pullbackFunctor a).map (constDegreeTransitionHom Z φ V)).hom ≫
-          pullback.snd V.1.hom (a.app (op m)) = pullback.snd V.1.hom (a.app (op n)) ≫ X.map φ.op :=
+          pullback.snd V.obj.hom (a.app (op m)) = pullback.snd V.obj.hom (a.app
+              (op n)) ≫ X.map φ.op :=
         pullback.lift_snd _ _ _
       have hw := Over.w (eqToHom (congrArg (fun t ↦ (spacesBaseChange B S hS t).functor.obj V)
             (augmentation_map_comp_app a φ).symm) ≫
@@ -582,15 +594,13 @@ theorem degreeExchangeSquare_comp_transition {m n : SimplexCategory} (φ : m ⟶
           (spacesBaseChange_comp B S hS (X.map φ.op) (a.app (op m))).inv.app V ≫
           (spacesBaseChange B S hS (X.map φ.op)).functor.map
             ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
-          pullback.fst (pullback.snd V.1.hom (a.app (op m))) (X.map φ.op)) ≫
-          pullback.snd V.1.hom (a.app (op m))) =
-          pullback.snd V.1.hom (a.app (op n)) ≫ X.map φ.op :=
+          pullback.fst (pullback.snd V.obj.hom (a.app (op m))) (X.map φ.op)) ≫
+          pullback.snd V.obj.hom (a.app (op m))) =
+          pullback.snd V.obj.hom (a.app (op n)) ≫ X.map φ.op :=
         (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) pullback.condition).trans
           ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ X.map φ.op) hw)))
       exact ((Category.id_comp _).trans (Category.id_comp _) =≫ _).trans (hA.trans hR.symm)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis for right Kan extensions (`ran`) over the small étale sites of each degree
 /-- **The augmentation through the degree transition**, in the direction of the direct images:
 `a ∘ d_n ≅ a_n` is `a_*τ_φ` followed by `a ∘ d_m ≅ a_m` and `a_m ∘ X(φ) ≅ a_n`. -/
 theorem augmentation_map_degreeTransition_comp {m n : SimplexCategory} (φ : m ⟶ n)

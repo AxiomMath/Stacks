@@ -408,7 +408,7 @@ public theorem derivedNaiveCotangentComplexIso_hom_comp_cotangentExtensionClass
     (k : letI := Stacks.Smooth.kerModule hq hsq
       P.toExtension.Cotangent →ₗ[A] RingHom.ker (algebraMap A' A))
     (hk : ∀ x : P.toExtension.ker,
-      (k (Algebra.Extension.Cotangent.mk x)).1 = ψ x.1) :
+      (k (Algebra.Extension.Cotangent.mk x)).val = ψ x.val) :
     letI := Stacks.Smooth.kerModule hq hsq
     (derivedNaiveCotangentComplexIso Λ A P φ).hom ≫ cotangentExtensionClass Λ A' A hq hsq =
       DerivedCategory.Q.map (twoTermProjection (ModuleCat.ofHom (nlRestrict A P).d)) ≫

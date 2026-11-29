@@ -115,7 +115,7 @@ theorem relationToKer_surjective : Function.Surjective P.relationToKer := by
   intro i
   have hi : (i : P.Ring) ∈ Submodule.span P.Ring (Set.range P.relation) := by
     rw [← Ideal.span, P.span_range_relation_eq_ker]
-    exact i.2
+    exact i.property
   obtain ⟨c, hc⟩ := (Finsupp.mem_span_range_iff_exists_finsupp).1 hi
   refine ⟨c, Subtype.ext ?_⟩
   rw [coe_relationToKer, relationMap_apply, ← hc]
@@ -132,7 +132,7 @@ theorem relationToKer_exact :
     rw [coe_relationToKer] at this
     exact LinearMap.mem_ker.2 this
   · rintro ⟨r, rfl⟩
-    exact Subtype.ext ((coe_relationToKer P _).trans (LinearMap.mem_ker.1 r.2))
+    exact Subtype.ext ((coe_relationToKer P _).trans (LinearMap.mem_ker.1 r.property))
 
 /-- The component `P_A → A ⊗_R I`, `q ↦ q · (1 ⊗ f_t)`. -/
 def muComponent (t : T) :
@@ -678,7 +678,7 @@ variable {B : Type u} [CommRing B] [Algebra R B] {X T : Type u} (P : Presentatio
 `Ker(A ⊗_R I → A ⊗_R P)` with `Tor_1^R(A, B)`. -/
 def relationsToTor : relations (P.tensorBaseChange A) →+ TorChangeOfRings.torObj R 1 A B where
   toFun r := (torOnePresentationKerEquiv A P).symm
-    ⟨P.mu A r, (P.mem_relations_iff_mu A r).1 r.2⟩
+    ⟨P.mu A r, (P.mem_relations_iff_mu A r).1 r.property⟩
   map_zero' := by
     rw [AddEquiv.symm_apply_eq, map_zero]
     exact Subtype.ext (map_zero _)
@@ -688,8 +688,8 @@ def relationsToTor : relations (P.tensorBaseChange A) →+ TorChangeOfRings.torO
 
 /-- The image of `relationsToTor r` in `Ker(A ⊗_R I → A ⊗_R P)` is `μ r`. -/
 theorem torOnePresentationKerEquiv_relationsToTor (r : relations (P.tensorBaseChange A)) :
-    (torOnePresentationKerEquiv A P (P.relationsToTor A r)).1 = P.mu A r := by
-  change (torOnePresentationKerEquiv A P ((torOnePresentationKerEquiv A P).symm _)).1 = _
+    (torOnePresentationKerEquiv A P (P.relationsToTor A r)).val = P.mu A r := by
+  change (torOnePresentationKerEquiv A P ((torOnePresentationKerEquiv A P).symm _)).val = _
   rw [AddEquiv.apply_symm_apply]
 
 /-- The kernel of `Rel_A → Tor_1^R(A, B)` is `P_A · Rel`. -/
@@ -710,10 +710,10 @@ theorem relationsToTor_eq_zero_iff (r : relations (P.tensorBaseChange A)) :
 /-- The map `Rel_A → Tor_1^R(A, B)` is onto. -/
 theorem relationsToTor_surjective : Function.Surjective (P.relationsToTor A) := by
   intro y
-  obtain ⟨x, hx⟩ := P.mu_surjective A (torOnePresentationKerEquiv A P y).1
+  obtain ⟨x, hx⟩ := P.mu_surjective A (torOnePresentationKerEquiv A P y).val
   have hrel : x ∈ relations (P.tensorBaseChange A) := by
     rw [P.mem_relations_iff_mu A, hx]
-    exact (torOnePresentationKerEquiv A P y).2
+    exact (torOnePresentationKerEquiv A P y).property
   exact ⟨⟨x, hrel⟩, (torOnePresentationKerEquiv A P).injective
     (Subtype.ext ((P.torOnePresentationKerEquiv_relationsToTor A _).trans hx))⟩
 

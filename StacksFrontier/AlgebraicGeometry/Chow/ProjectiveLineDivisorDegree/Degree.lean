@@ -84,12 +84,7 @@ universe u
 
 namespace Stacks.Chow
 
-/-! ### Two generalities -/
-
-/-- The top open of a nonempty scheme is nonempty. -/
-instance nonempty_opens_top (X : Scheme.{u}) [Nonempty X] :
-    Nonempty ((⊤ : X.Opens) : Type u) :=
-  ⟨⟨‹Nonempty X›.some, trivial⟩⟩
+/-! ### A generality -/
 
 /-- The function-field map of a dominant morphism of integral schemes carries the germ at the
 generic point of a global section to the germ of its pullback. -/

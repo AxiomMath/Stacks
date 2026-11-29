@@ -54,9 +54,9 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
   obtain ⟨_, ⟨U', hU', rfl⟩, hyU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
   let U : Y.affineOpens := ⟨U', hU'⟩
-  change y ∈ U.1 at hyU
-  let res : Γ(Y, ⊤) ⟶ Γ(Y, U.1) := Y.presheaf.map (homOfLE le_top).op
-  let ψ : A →+* Γ(Y, U.1) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ res).hom
+  change y ∈ U.val at hyU
+  let res : Γ(Y, ⊤) ⟶ Γ(Y, U.val) := Y.presheaf.map (homOfLE le_top).op
+  let ψ : A →+* Γ(Y, U.val) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ res).hom
   set b := res s with hb
   -- `b` lies in every power of `J Γ(Y, U)`
   have hpow : ∀ n, b ∈ Ideal.map ψ J ^ (n + 1) := by
@@ -72,17 +72,17 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
     rw [← Stacks.PuncturedSpectrumPicard.baseIdealSheaf_eq_ker_pullback_fst,
       baseIdealSheaf_ideal, baseIdeal, Ideal.map_map, Ideal.map_pow] at hker
     exact hker
-  have hinf : b ∈ (⨅ i : ℕ, Ideal.map ψ J ^ i • ⊤ : Submodule Γ(Y, U.1) Γ(Y, U.1)) := by
+  have hinf : b ∈ (⨅ i : ℕ, Ideal.map ψ J ^ i • ⊤ : Submodule Γ(Y, U.val) Γ(Y, U.val)) := by
     refine Submodule.mem_iInf _ |>.mpr fun i => ?_
     rw [smul_eq_mul, Ideal.mul_top]
     cases i with
     | zero => simp
     | succ i => exact hpow i
-  have : IsNoetherianRing Γ(Y, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(Y, U.val) := IsLocallyNoetherian.component_noetherian U
   obtain ⟨⟨r, hr⟩, hrb⟩ := (Ideal.mem_iInf_smul_pow_eq_bot_iff _ b).mp hinf
   -- the germ of `r` is not a unit, `y` lying over the closed point
   have hmax : Ideal.map ψ J ≤
-      (maximalIdeal (Y.presheaf.stalk y)).comap (Y.presheaf.germ U.1 y hyU).hom := by
+      (maximalIdeal (Y.presheaf.stalk y)).comap (Y.presheaf.germ U.val y hyU).hom := by
     rw [Ideal.map_le_iff_le_comap]
     intro a ha
     rw [Ideal.mem_comap, Ideal.mem_comap, mem_maximalIdeal, mem_nonunits_iff,
@@ -99,13 +99,13 @@ theorem germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y
     have h4 : a ∉ (f y).asIdeal := h3
     rw [hy] at h4
     exact h4 (hJ ha)
-  have hunit : IsUnit (Y.presheaf.germ U.1 y hyU (1 - r)) := by
+  have hunit : IsUnit (Y.presheaf.germ U.val y hyU (1 - r)) := by
     rw [map_sub, map_one]
     exact isUnit_one_sub_self_of_mem_nonunits _ (hmax hr)
-  have hzero : Y.presheaf.germ U.1 y hyU (1 - r) * Y.presheaf.germ U.1 y hyU b = 0 := by
+  have hzero : Y.presheaf.germ U.val y hyU (1 - r) * Y.presheaf.germ U.val y hyU b = 0 := by
     rw [← map_mul, sub_mul, one_mul]
     rw [show r * b = b from hrb, sub_self, map_zero]
-  have hb0 : Y.presheaf.germ U.1 y hyU b = 0 := (hunit.mul_right_eq_zero).mp hzero
+  have hb0 : Y.presheaf.germ U.val y hyU b = 0 := (hunit.mul_right_eq_zero).mp hzero
   rw [hb, TopCat.Presheaf.germ_res_apply] at hb0
   exact hb0
 
@@ -125,7 +125,7 @@ theorem eq_zero_of_forall_pullbackFst_appTop_eq_zero [IsLocallyNoetherian Y] [Un
   have h0 := germ_eq_zero_of_forall_pullbackFst_appTop_eq_zero f J hJ s hs y' hy'
   obtain ⟨W, hW, iU, iV, e⟩ := Y.presheaf.germ_eq (U := ⊤) (V := ⊤) y' trivial trivial s 0
     (h0.trans (map_zero _).symm)
-  have hyW : y ∈ W := (specializes_iff_mem_closure.mpr hy'cl).mem_open W.2 hW
+  have hyW : y ∈ W := (specializes_iff_mem_closure.mpr hy'cl).mem_open W.is_open' hW
   have e' := congrArg (Y.presheaf.germ W y hyW) e
   rw [TopCat.Presheaf.germ_res_apply, TopCat.Presheaf.germ_res_apply, map_zero] at e'
   exact e'
@@ -228,7 +228,7 @@ theorem exists_adicTower_hom (x : adicTowerFunctions D I hM) {n m : ℕ} (hnm : 
     refine ⟨g ≫ adicTowerSucc D I hM m, ?_, ?_⟩
     · rw [Category.assoc, adicTowerSucc_adicTowerToThickeningOfD, reassoc_of% hg,
         thickeningInclusion_comp]
-    · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, x.2 m, hgx]
+    · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, x.property m, hgx]
 
 variable (D I hM)
 
@@ -265,7 +265,7 @@ theorem bijective_toAdicTowerFunctions
       rw [thickeningRestriction_eq_inclusion_appTop D m (pow_succ_le_pow_succ D (Nat.le_succ m))]
       change (thickeningInclusion D (Nat.le_succ m)).appTop ((ι (m + 1)).appTop _) = _
       rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hcomp, Scheme.Hom.comp_appTop,
-        CommRingCat.comp_apply, x.2 m]⟩
+        CommRingCat.comp_apply, x.property m]⟩
     refine ⟨a, Subtype.ext (funext fun n => ?_)⟩
     obtain ⟨g, hg, hgx⟩ := exists_adicTower_hom x (hMle n)
     have hgι : g = adicTowerToThickeningOfD D I M n ≫ ι (M n) :=

@@ -98,7 +98,7 @@ public theorem exists_integral_mul_upperTriangular :
     have hp0 : g p 0 ≠ 0 := by
       intro h
       have := hp i₀ (Finset.mem_univ _)
-      rw [h, map_zero, le_zero_iff, Valuation.zero_iff] at this
+      rw [h, map_zero, nonpos_iff_eq_zero, Valuation.zero_iff] at this
       exact hi₀ this
     set σ : Equiv.Perm (Fin (n + 1)) := Equiv.swap 0 p
     set l : Fin (n + 1) → F := fun i => if i = 0 then 0 else g (σ i) 0 / g p 0
@@ -108,7 +108,7 @@ public theorem exists_integral_mul_upperTriangular :
       split_ifs
       · exact O.toSubring.zero_mem
       · rw [ValuationSubring.mem_toSubring, ← ValuationSubring.valuation_le_one_iff, map_div₀,
-          div_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hp0))]
+          div_le_one₀ (pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hp0))]
         exact hp _ (Finset.mem_univ _)
     set E := firstColumn l
     have hE : ∀ i j, E i j ∈ O.toSubring := by

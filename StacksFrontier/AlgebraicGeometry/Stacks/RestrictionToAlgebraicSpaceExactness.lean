@@ -121,15 +121,15 @@ It is the composite of the functor `u_U` of Stacks 073M, cocontinuous by
 cocontinuous for the inherited topologies by Stacks 06NW. -/
 theorem isCocontinuous_etaleChartToFibred (hp : p.IsFiberedInGroupoids)
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
-    (etaleChartToFibred B S hS p eU f).IsCocontinuous (SmallEtale.topology B S hS U.1)
+    (etaleChartToFibred B S hS p eU f).IsCocontinuous (SmallEtale.topology B S hS U.obj)
       (BigFppfOver.associatedTopology B S hS r .etale) :=
   let := hp.isFibered
-  let := restrictionFunctor_isCocontinuous B S hS U.1 p hp eU
+  let := restrictionFunctor_isCocontinuous B S hS U.obj p hp eU
   let := hf.isCocontinuous_inheritedTopology (BigFppfOver.baseOverTopology B S hS .etale)
-  isCocontinuous_comp (restrictionFunctor B S hS U.1 p eU) f
-    (SmallEtale.topology B S hS U.1) (BigFppfOver.associatedTopology B S hS p .etale)
+  isCocontinuous_comp (restrictionFunctor B S hS U.obj p eU) f
+    (SmallEtale.topology B S hS U.obj) (BigFppfOver.associatedTopology B S hS p .etale)
 
 /-- The functor `a : Mod(𝒳_étale, 𝒪_𝒳) ⥤ Mod(U_étale, 𝒪_U)` sending an
 `𝒪_𝒳`-module `ℱ` to the restriction `f^*ℱ|_{U_étale}` of its inverse image along a 1-morphism
@@ -142,7 +142,7 @@ It is restriction of modules along the functor `U_étale ⥤ 𝒳` of
 noncomputable abbrev etaleRestrictedModuleInverseImageFunctor (hp : p.IsFiberedInGroupoids)
     (hr : r.IsFiberedInGroupoids)
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
     inheritedEtaleModules B S hS r hr ⥤ SheafOfModules.{u} (structureRingSheaf B S hS U) :=
   haveI := etaleChartToFibred_isContinuous B S hS p r hp eU f hf
@@ -153,7 +153,7 @@ noncomputable abbrev etaleRestrictedModuleInverseImageFunctor (hp : p.IsFiberedI
 theorem etaleRestrictedModuleInverseImageFunctor_obj (hp : p.IsFiberedInGroupoids)
     (hr : r.IsFiberedInGroupoids)
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
     (ℱ : inheritedEtaleModules B S hS r hr) :
     (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj ℱ =
@@ -170,7 +170,7 @@ pointwise, so this holds for the direct image along any continuous functor of ri
 theorem preservesFiniteLimits_etaleRestrictedModuleInverseImageFunctor
     (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
     PreservesFiniteLimits (etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf) :=
   let := etaleChartToFibred_isContinuous B S hS p r hp eU f hf
@@ -188,7 +188,7 @@ Stacks 04BD (2) applies to their composite. -/
 theorem exactFunctor_etaleRestrictedModuleInverseImageFunctor [EssentiallySmall.{u} 𝒳]
     (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
     (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) :
     exactFunctor (inheritedEtaleModules B S hS r hr)
       (SheafOfModules.{u} (structureRingSheaf B S hS U))
@@ -200,9 +200,9 @@ theorem exactFunctor_etaleRestrictedModuleInverseImageFunctor [EssentiallySmall.
   let : (BigFppfOver.associatedTopology B S hS r .etale).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
-  let : HasSheafify (SmallEtale.topology B S hS U.1) AddCommGrpCat.{u} :=
+  let : HasSheafify (SmallEtale.topology B S hS U.obj) AddCommGrpCat.{u} :=
     hasSheafifyEssentiallySmallSite _ _
-  let : (SmallEtale.topology B S hS U.1).WEqualsLocallyBijective AddCommGrpCat.{u} :=
+  let : (SmallEtale.topology B S hS U.obj).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   SheafOfModules.exactFunctor_pushforward_of_isCocontinuous
     (etaleChartToFibred B S hS p eU f) (etaleChartStructureHom B S hS p r hp hr eU f hf)

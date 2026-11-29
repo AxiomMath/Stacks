@@ -282,13 +282,23 @@ variable {X₀ Y₀ X₀' Y₀' : Scheme.{u}} (f₀ : X₀ ⟶ Y₀) (g₀ : Y�
 attribute [local instance 10000] CategoryTheory.Abelian.toPreadditive in
 /-- The degreewise base change comparison at a complex, as the degreewise action of the
 underived base change map. -/
-public theorem etaleAbelianHomotopyBaseChange_app_eq_ofComp (J : HomotopyCategory
-      (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (ComplexShape.up ℤ)) :
+public theorem etaleAbelianHomotopyBaseChange_app_eq_ofComp
+    (J : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+      HomotopyCategory (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
+        (ComplexShape.up ℤ)) :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
     (etaleAbelianHomotopyBaseChange.{u, v} f₀ g₀ g₀' f₀' h₀).app J =
       (Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
         (etaleAbelianDirectImage.{u, v} f₀ ⋙ etaleAbelianInverseImage.{u, v} g₀)
         (etaleAbelianInverseImage.{u, v} g₀') (etaleAbelianDirectImage.{u, v} f₀')
         (etaleAbelianBaseChange.{u, v} f₀ g₀ g₀' f₀' h₀)).app J :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
   (etaleAbelianHomotopyBaseChange_app.{u, v} f₀ g₀ g₀' f₀' h₀ J).trans
     (Stacks.DerivedFunctor.compIso_comp_eq_ofComp _ _ _ _ _ J)
 
@@ -301,26 +311,48 @@ Stacks 0A2A conjugated by `ιsD` and `ιxD`, precomposed with the units, is the 
 the conjugated underived base change map `β` followed by the unit of the derived direct image. -/
 public theorem etaleAbelianDerivedBaseChange_conj_fac
     (Ps : Sheaf Y₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf Y₀'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) [Ps.Additive]
+      Sheaf Y₀'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
+    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀;
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀';
+      Ps.Additive]
     [PreservesFiniteLimits Ps] [PreservesFiniteColimits Ps]
     (Px : Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf X₀'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) [Px.Additive]
+      Sheaf X₀'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
+    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀;
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀';
+      Px.Additive]
     [PreservesFiniteLimits Px] [PreservesFiniteColimits Px]
-    (ιs : Ps ≅ etaleAbelianInverseImage.{u, v} g₀) (ιx : Px ≅ etaleAbelianInverseImage.{u, v} g₀')
-    (ιsD : Ps.mapDerivedCategory ≅ (etaleAbelianInverseImage.{u, v} g₀).mapDerivedCategory)
-    (ιxD : Px.mapDerivedCategory ≅ (etaleAbelianInverseImage.{u, v} g₀').mapDerivedCategory)
-    (he : ∀ M, Ps.mapDerivedCategoryFactorsh.inv.app M ≫ ιsD.hom.app (DerivedCategory.Qh.obj M) =
+    (ιs : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+      Ps ≅ etaleAbelianInverseImage.{u, v} g₀)
+    (ιx : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+      Px ≅ etaleAbelianInverseImage.{u, v} g₀')
+    (ιsD : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+      Ps.mapDerivedCategory ≅ (etaleAbelianInverseImage.{u, v} g₀).mapDerivedCategory)
+    (ιxD : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+      Px.mapDerivedCategory ≅ (etaleAbelianInverseImage.{u, v} g₀').mapDerivedCategory)
+    (he : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
+      ∀ M, Ps.mapDerivedCategoryFactorsh.inv.app M ≫ ιsD.hom.app (DerivedCategory.Qh.obj M) =
         DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory ιs.hom (ComplexShape.up ℤ)).app M) ≫
           (etaleAbelianInverseImage.{u, v} g₀).mapDerivedCategoryFactorsh.inv.app M)
-    (hg : ∀ J, (etaleAbelianInverseImage.{u, v} g₀').mapDerivedCategoryFactorsh.inv.app J ≫
+    (hg : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+      haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+      ∀ J, (etaleAbelianInverseImage.{u, v} g₀').mapDerivedCategoryFactorsh.inv.app J ≫
           ιxD.inv.app (DerivedCategory.Qh.obj J) =
         DerivedCategory.Qh.map ((NatTrans.mapHomotopyCategory ιx.inv (ComplexShape.up ℤ)).app J) ≫
           Px.mapDerivedCategoryFactorsh.inv.app J)
     (β : etaleAbelianDirectImage.{u, v} f₀ ⋙ Ps ⟶ Px ⋙ etaleAbelianDirectImage.{u, v} f₀')
     (hβ : β = Functor.whiskerLeft _ ιs.hom ≫ etaleAbelianBaseChange.{u, v} f₀ g₀ g₀' f₀' h₀ ≫
       Functor.whiskerRight ιx.inv _)
-    (J : HomotopyCategory (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
+    (J : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+      HomotopyCategory (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
       (ComplexShape.up ℤ)) :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
     Ps.mapDerivedCategoryFactorsh.inv.app
           (((etaleAbelianDirectImage.{u, v} f₀).mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
         Ps.mapDerivedCategory.map ((etaleAbelianDerivedDirectImageUnit.{u, v} f₀).app J) ≫
@@ -334,6 +366,10 @@ public theorem etaleAbelianDerivedBaseChange_conj_fac
         (etaleAbelianDerivedDirectImageUnit.{u, v} f₀').app
           ((Px.mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
         (etaleAbelianDerivedDirectImage.{u, v} f₀').map (Px.mapDerivedCategoryFactorsh.inv.app J) :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X₀'
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y₀'
   Stacks.DerivedFunctor.conjDerivedBaseChange_fac (etaleAbelianDirectImage.{u, v} f₀) Ps
     (etaleAbelianInverseImage.{u, v} g₀) Px (etaleAbelianInverseImage.{u, v} g₀')
     (etaleAbelianDirectImage.{u, v} f₀') ιs ιx ιsD ιxD he hg

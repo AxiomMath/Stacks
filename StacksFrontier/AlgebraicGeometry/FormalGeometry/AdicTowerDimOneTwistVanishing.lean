@@ -65,7 +65,7 @@ theorem epi_freeHomEquiv_symm_of_mem_span {X : Scheme.{u}} (F : X.Modules) {ι :
   refine eq_top_iff.mpr fun y _ => ?_
   obtain ⟨V, hxV, m, rfl⟩ := TopCat.Presheaf.exists_germ_eq F.val.presheaf y
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWV⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxV V.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxV V.is_open'
   rw [← TopCat.Presheaf.germ_res_apply F.val.presheaf (homOfLE hWV) x hxW m]
   have key : ∀ z ∈ Submodule.span Γ(X, W)
       (Set.range fun i => (show Γ(F, W) from (s i).eval (op W))),
@@ -80,7 +80,7 @@ theorem epi_freeHomEquiv_symm_of_mem_span {X : Scheme.{u}} (F : X.Modules) {ι :
       change (TopCat.Presheaf.germ F.val.presheaf ⊤ x trivial) ((s i).eval (op ⊤)) = _
       rw [← TopCat.Presheaf.germ_res_apply F.val.presheaf (homOfLE le_top) x hxW]
       congr 1
-      exact (s i).2 (homOfLE (le_top : W ≤ ⊤)).op
+      exact (s i).property (homOfLE (le_top : W ≤ ⊤)).op
     | zero =>
       convert Submodule.zero_mem _ using 1
       exact map_zero _
@@ -124,7 +124,7 @@ theorem span_idealGenerators [IsNoetherianRing A] (n : ℕ) :
 /-- Each chosen generator lies in the ideal of `Sₙ` in `Sₙ₊₁`. -/
 theorem mem_thickeningIdeal_of_mem_idealGenerators [IsNoetherianRing A] (n : ℕ)
     (g : idealGenerators A I n) : (g : Γ(adicThickening A I (n + 1), ⊤)) ∈ thickeningIdeal A I n :=
-  span_idealGenerators (A := A) (I := I) n ▸ Ideal.subset_span g.2
+  span_idealGenerators (A := A) (I := I) n ▸ Ideal.subset_span g.property
 
 variable {Xn : ℕ → Scheme.{u}}
   (q : ∀ n, Xn n ⟶ adicThickening A I n) (t : ∀ n, Xn n ⟶ Xn (n + 1))
@@ -228,12 +228,14 @@ theorem isZero_rightDerived_one_pullback_freeTwist {X₀ X : Scheme.{u}} (j : X�
       (tensorModules X₀ (Stacks.SectionRingGeometric.unitModule X₀)
         (tensorPowModule X₀ L₀ (d : ℤ))))) :
     IsZero (((moduleGlobalSections X₀).rightDerived 1).obj ((Scheme.Modules.pullback j).obj
-      (tensorModules X (SheafOfModules.free κ) (tensorPowModule X L (d : ℤ))))) := by
+      (tensorModules X (SheafOfModules.free (R := X.ringCatSheaf) κ)
+        (tensorPowModule X L (d : ℤ))))) := by
   have h1 := Stacks.AlgebraicGeometry.AmpleTwistAcyclicity.isZero_Hgroup_tensorModules_free X₀
     (Stacks.SectionRingGeometric.unitModule X₀) L₀ κ 1 d h
   let e : (Scheme.Modules.pullback j).obj
-      (tensorModules X (SheafOfModules.free κ) (tensorPowModule X L (d : ℤ))) ≅
-      tensorModules X₀ (tensorModules X₀ (SheafOfModules.free κ)
+      (tensorModules X (SheafOfModules.free (R := X.ringCatSheaf) κ)
+        (tensorPowModule X L (d : ℤ))) ≅
+      tensorModules X₀ (tensorModules X₀ (SheafOfModules.free (R := X₀.ringCatSheaf) κ)
         (Stacks.SectionRingGeometric.unitModule X₀)) (tensorPowModule X₀ L₀ (d : ℤ)) :=
     pullbackTensorModulesIso j _ _ ≪≫ tensorModulesMapIso X₀
       (Scheme.Modules.pullbackFreeIso j κ ≪≫

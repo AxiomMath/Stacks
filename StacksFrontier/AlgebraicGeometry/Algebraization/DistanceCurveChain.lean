@@ -190,8 +190,6 @@ public theorem DistanceSystem.sum_sub_eq [IsNoetherian Y] (δ : DimensionFunctio
       (∑ j : Fin s.k, if i.val ≤ j.val then (s.downCodimension j : ℤ) else 0) =
       δ y - δ (lowerGenericPoint s i) := by
   classical
-  have hsober : StacksSober Y :=
-    stacksSober_iff_t0_and_quasiSober.mpr ⟨inferInstance, inferInstance⟩
   set v : Fin (s.k + 1) → Y := fun i => lowerGenericPoint s i
   set w : Fin (s.k + 1) → Y := fun i => (s.W i).isIrreducible'.genericPoint
   have hv : ∀ i, IsGenericPoint (v i) (s.V i : Set Y) := fun i =>
@@ -208,7 +206,7 @@ public theorem DistanceSystem.sum_sub_eq [IsNoetherian Y] (δ : DimensionFunctio
   have h02 : ∀ a b : Y, a ⤳ b →
       IrreducibleClosedsCodim.topCodim (closureSingleton b) (closureSingleton a) =
         ((δ a - δ b).toNat : ℕ∞) :=
-    fun a b hab => codim_closure_singleton_eq_delta_diff hsober δ.toFun
+    fun a b hab => codim_closure_singleton_eq_delta_diff δ.toFun
       δ.isDimensionFunctionForCatenary a b hab
   have hle : ∀ {a b : Y}, a ⤳ b → δ b ≤ δ a := by
     intro a b hab
@@ -327,8 +325,6 @@ public theorem distanceFunction_le_of_curveChain [IsNoetherian Y] [JacobsonSpace
     (z y : Y) (hz : IsClosed ({z} : Set Y)) (c : CurveChain Y z (closure {y})) :
     distanceFunction Y (⟨{z}, hz⟩ : Closeds Y) y ≤ ((δ y).toNat : ℕ∞) + c.length := by
   classical
-  have hsober : StacksSober Y :=
-    stacksSober_iff_t0_and_quasiSober.mpr ⟨inferInstance, inferInstance⟩
   -- the chain puts `z` in the connected component of `y`
   have hmeet : (connectedComponent y ∩ ({z} : Set Y)).Nonempty :=
     ⟨z, mem_connectedComponent_of_curveChain c, rfl⟩

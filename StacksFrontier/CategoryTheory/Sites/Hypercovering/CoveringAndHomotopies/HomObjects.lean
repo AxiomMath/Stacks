@@ -113,8 +113,8 @@ lemma stdSimplex_map_const {m m' : SimplexCategoryᵒᵖ} (f : m ⟶ m') (i : Fi
 lemma boundaryOne_eq_vertex {m : SimplexCategoryᵒᵖ}
     (x : ((SSet.boundary.{z} 1).toSSet).obj m) :
     x = boundaryOneVertex (m := m) 0 ∨ x = boundaryOneVertex (m := m) 1 := by
-  have hx : ¬ Function.Surjective (SSet.stdSimplex.asOrderHom x.1) := x.2
-  have hmiss : ∃ i : Fin 2, ∀ j, (SSet.stdSimplex.asOrderHom x.1) j ≠ i := by
+  have hx : ¬ Function.Surjective (SSet.stdSimplex.asOrderHom x.val) := x.property
+  have hmiss : ∃ i : Fin 2, ∀ j, (SSet.stdSimplex.asOrderHom x.val) j ≠ i := by
     by_contra h
     push Not at h
     exact hx h
@@ -135,7 +135,7 @@ lemma boundaryOne_eq_vertex {m : SimplexCategoryᵒᵖ}
 lemma boundaryOneVertex_ne {m : SimplexCategoryᵒᵖ} :
     boundaryOneVertex.{z} (m := m) 0 ≠ boundaryOneVertex.{z} (m := m) 1 := by
   intro h
-  have h0 := congrArg (fun x ↦ (SSet.stdSimplex.asOrderHom x.1) (0 : Fin (m.unop.len + 1))) h
+  have h0 := congrArg (fun x ↦ (SSet.stdSimplex.asOrderHom x.val) (0 : Fin (m.unop.len + 1))) h
   change (0 : Fin 2) = 1 at h0
   exact (by decide : (0 : Fin 2) ≠ 1) h0
 

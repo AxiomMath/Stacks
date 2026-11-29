@@ -52,7 +52,7 @@ instance isStableUnderBaseChange :
     ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (P := @AlgebraicGeometry.IsClosedImmersion) h hg.1,
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := @AlgebraicGeometry.Surjective) h ⟨hg.2⟩).1⟩
+        (P := @AlgebraicGeometry.Surjective) h ⟨hg.2⟩).surj⟩
 
 end Stacks.Thickenings
 

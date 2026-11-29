@@ -11,6 +11,7 @@ public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.CategoryTheory.Sites.LocalSite
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import StacksCore.CategoryTheory.Subobject.Limits
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Splittings of simplicial objects
@@ -599,7 +600,7 @@ every `n` there is a unique bijection between `s.N n` and the set of nondegenera
 included, is `SSet.exists_splitting_and_forall_existsUnique_equiv_nonDegenerate`. -/
 public theorem Splitting.existsUnique_equiv_nonDegenerate (s : X.Splitting) (n : ℕ) :
     ∃! e : s.N n ≃ X.nonDegenerate n, ∀ x, (e x : X _⦋n⦌) = s.ι n x :=
-  ⟨(Equiv.ofInjective _ (ι_injective s n)).trans (Equiv.subtypeEquivProp (range_ι s n)),
+  ⟨(Equiv.ofInjective _ (ι_injective s n)).trans (Set.equivOfEq (range_ι s n)),
     fun _ => rfl, fun _ he => Equiv.ext fun x => Subtype.ext (he x)⟩
 
 end Statement

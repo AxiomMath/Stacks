@@ -47,7 +47,7 @@ variable {A : Type u} [CommRing A]
 projections. -/
 noncomputable def coneXEquiv {R : Type u} [CommRing R] {C D : CochainComplex (ModuleCat.{u} R) ℤ}
     (Φ : C ⟶ D) (i : ℤ) : (CochainComplex.mappingCone Φ).X i ≃ₗ[R] C.X (i + 1) × D.X i := by
-  let fst := (CochainComplex.mappingCone.fst Φ).1.v i (i + 1) rfl
+  let fst := (CochainComplex.mappingCone.fst Φ).val.v i (i + 1) rfl
   let snd := (CochainComplex.mappingCone.snd Φ).v i i (add_zero i)
   let inl := (CochainComplex.mappingCone.inl Φ).v (i + 1) i (by omega)
   let inr := (CochainComplex.mappingCone.inr Φ).f i
@@ -152,7 +152,7 @@ theorem exists_cocycle_lift_local {R : Type u} [CommRing R] [IsLocalRing R]
       intro z hz
       have hsndm : (CochainComplex.mappingCone.snd Φ).v (-1) (-1) (add_zero _) = 0 :=
         hD.eq_of_tgt _ _
-      have F8 : (CochainComplex.mappingCone.fst Φ).1.v (-1) 0 (by omega) ≫
+      have F8 : (CochainComplex.mappingCone.fst Φ).val.v (-1) 0 (by omega) ≫
           (CochainComplex.mappingCone.inl Φ).v 0 (-1) (by omega) = 𝟙 _ := by
         have h := CochainComplex.mappingCone.id_X Φ (-1) 0 (by omega)
         rwa [hsndm, zero_comp, add_zero] at h
@@ -160,15 +160,15 @@ theorem exists_cocycle_lift_local {R : Type u} [CommRing R] [IsLocalRing R]
       have F4 := CochainComplex.mappingCone.d_snd_v Φ (-1) 0 (by omega)
       rw [hsndm, zero_comp, add_zero] at F4
       have hdz : (bcMap res (C.d 0 1)).hom ((bcMap res
-          ((CochainComplex.mappingCone.fst Φ).1.v (-1) 0 (by omega))).hom z) = 0 := by
-        have := congrArg (fun t => (bcMap res ((CochainComplex.mappingCone.fst Φ).1.v 0 1
+          ((CochainComplex.mappingCone.fst Φ).val.v (-1) 0 (by omega))).hom z) = 0 := by
+        have := congrArg (fun t => (bcMap res ((CochainComplex.mappingCone.fst Φ).val.v 0 1
           (by omega))).hom t) hz
         simp only [map_zero] at this
         rw [bcMap_apply_bcMap, F3, bcMap_neg, ModuleCat.hom_neg, LinearMap.neg_apply,
           neg_eq_zero] at this
         rwa [bcMap_apply_bcMap]
       have hΦz : (bcMap res (Φ.f 0)).hom ((bcMap res
-          ((CochainComplex.mappingCone.fst Φ).1.v (-1) 0 (by omega))).hom z) = 0 := by
+          ((CochainComplex.mappingCone.fst Φ).val.v (-1) 0 (by omega))).hom z) = 0 := by
         have := congrArg (fun t => (bcMap res ((CochainComplex.mappingCone.snd Φ).v 0 0
           (add_zero _))).hom t) hz
         simp only [map_zero] at this
@@ -271,12 +271,12 @@ theorem exists_cocycle_lift_of_isPerfect (𝔭 : Ideal A) [𝔭.IsPrime]
     have hv : (D'.d 0 1).hom v = 0 := by
       change (bcUnit ψ _).hom ((D.d 0 1).hom y'') = 0
       rw [hy''d, map_zero]
-    refine ⟨hut.unit⁻¹.1 • v, ?_, ?_⟩
+    refine ⟨hut.unit⁻¹.val • v, ?_, ?_⟩
     · rw [(D'.d 0 1).hom.map_smul, hv, smul_zero]
     · have h2 : (bcUnit res (G.obj (D.X 0))).hom v = ψ t • y := by
         change (bcUnit res (G.obj (D.X 0))).hom ((bcUnit ψ _).hom y'') = _
         rw [← Eunit, hy'', Esmul, Ehi]
-      change (bcUnit res (G.obj (D.X 0))).hom (hut.unit⁻¹.1 • v) = y
+      change (bcUnit res (G.obj (D.X 0))).hom (hut.unit⁻¹.val • v) = y
       rw [(bcUnit res (G.obj (D.X 0))).hom.map_smul, h2, smul_smul, IsUnit.val_inv_mul, one_smul]
   have : ∀ i, Module.Flat A' (C'.X i) := fun i => flat_extendScalars_obj (C.X i)
   have : ∀ i, Module.Flat A' (D'.X i) := fun i => flat_extendScalars_obj (D.X i)
@@ -313,7 +313,7 @@ theorem exists_cocycle_lift_of_isPerfect (𝔭 : Ideal A) [𝔭.IsPrime]
     rw [map_smul, hc'd, smul_zero, map_zero]
   obtain ⟨t, ht⟩ := IsLocalizedModule.exists_of_eq (S := 𝔭.primeCompl)
     (f := TensorProduct.mk A A' (C.X 1) 1) hd₀
-  refine ⟨(t : A) • c₀, ?_, (t : A) * s, 𝔭.primeCompl.mul_mem t.2 s.2, ?_⟩
+  refine ⟨(t : A) • c₀, ?_, (t : A) * s, 𝔭.primeCompl.mul_mem t.property s.property, ?_⟩
   · rw [map_smul]; simpa [Submonoid.smul_def] using ht
   · have himg : eh _ ((bcUnit ρ (C.X 0)).hom c₀) = eh _ ((s : A) • x) := by
       rw [Eunit, ← hs', Esmul, map_smul]

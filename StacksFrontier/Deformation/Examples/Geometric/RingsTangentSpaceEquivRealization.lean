@@ -387,7 +387,7 @@ private theorem tmul_eq_zero_of_mem_kerIdeal_smul (i : ↥(kerIdeal k V)) {z : E
   refine map_eq_zero_of_mem_kerIdeal_smul (TensorProduct.mk _ _ _ i) (fun a ha y ↦ ?_) hz
   have hai : a • i = 0 := by
     refine Subtype.ext ?_
-    have h := Ideal.mul_mem_mul ha i.2
+    have h := Ideal.mul_mem_mul ha i.property
     rw [← pow_two, kerIdeal_sq] at h
     simpa using h
   rw [TensorProduct.mk_apply, ← TensorProduct.smul_tmul, hai, TensorProduct.zero_tmul]
@@ -463,7 +463,7 @@ public lemma realizationTensorSection_surjective :
       rw [realizationTensorSection_tmul]
       rw [show (⟨inr (i : TrivSqZeroExt k V).snd, (mem_kerIdeal_iff_inr k V _).2 rfl⟩ :
           ↥(kerIdeal k V)) = i from
-        Subtype.ext ((mem_kerIdeal_iff_inr k V (i : TrivSqZeroExt k V)).1 i.2).symm]
+        Subtype.ext ((mem_kerIdeal_iff_inr k V (i : TrivSqZeroExt k V)).1 i.property).symm]
       have hmem : reductionSection (toRed E) (toRed_surjective E) (toRed E q) - q
           ∈ kerIdeal k V • (⊤ : Submodule (TrivSqZeroExt k V) E.B') := by
         refine kerCondition_toRed E hstr _ ?_
@@ -515,7 +515,7 @@ public lemma flat_realization : Module.Flat (TrivSqZeroExt k V) E.B' := by
   · intro z z' h
     exact injective_tensorSMulHom_realization E hstr (congrArg Subtype.val h)
   · intro y
-    obtain ⟨x, hx⟩ := exists_eq_kerIncl E (show toRed E (y : E.B') = 0 from y.2)
+    obtain ⟨x, hx⟩ := exists_eq_kerIncl E (show toRed E (y : E.B') = 0 from y.property)
     exact ⟨realizationTensorSection E x,
       Subtype.ext ((tensorSMulHom_realizationTensorSection E hstr x).trans hx)⟩
 

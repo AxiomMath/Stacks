@@ -132,8 +132,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` search for presheaves on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_Radicial (B : BigFppfSite.{u}) (S : Scheme.{u})
@@ -258,9 +256,6 @@ private theorem exists_lift_reducedClosedSubspace_yoneda
     rw [range_pointsMap_ι_reducedClosedSubspace B S hS P hP Set.univ isClosed_univ]
     exact Set.mem_univ _)
 
-set_option maxHeartbeats 1000000 in
--- pullbacks and Yoneda lifts of presheaves on the big fppf site, closed by `simp`/`simpa`
-set_option synthInstance.maxHeartbeats 400000 in
 /-- Two sections of the source of a radicial morphism over a field spectrum in the site with
 the same image in the target are equal.
 
@@ -534,9 +529,6 @@ private theorem exists_isPurelyInseparable_of_mono_pullback
     (yoneda.preimage (i ≫ pullback.fst g f)) eU eT (by rw [hm]; exact hinjm)
   exact ⟨_, inst, hpure, hm, hstr⟩
 
-set_option maxHeartbeats 1000000 in
--- pullbacks and the reduced closed subspace of presheaves on the big fppf site
-set_option synthInstance.maxHeartbeats 400000 in
 /-- **Stacks 0484, part (1).** A universally injective decent morphism of algebraic spaces over
 `S` is radicial.
 

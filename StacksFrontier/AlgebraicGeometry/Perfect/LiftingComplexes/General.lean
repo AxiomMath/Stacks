@@ -160,8 +160,8 @@ private theorem mem_range_or_mem_range_of_comp_eq {X Y Z : Scheme.{u}} {W : X.Op
     {g₀ : Y ⟶ W.toScheme} {f₀ : Z ⟶ W.toScheme} (hg₀ : g₀ ≫ W.ι = g) (hf₀ : f₀ ≫ W.ι = f)
     (x : W.toScheme) : x ∈ Set.range ⇑g₀.base ∨ x ∈ Set.range ⇑f₀.base := by
   have hinj : Function.Injective ⇑W.ι.base := (Scheme.Hom.isOpenEmbedding W.ι).injective
-  have hxι : ⇑W.ι.base x = x.1 := rfl
-  rcases hcov x.2 with ⟨y, hy⟩ | ⟨z, hz⟩
+  have hxι : ⇑W.ι.base x = x.val := rfl
+  rcases hcov x.property with ⟨y, hy⟩ | ⟨z, hz⟩
   · exact Or.inl ⟨y, hinj (by rw [comp_base_apply_eq hg₀, hxι, hy])⟩
   · exact Or.inr ⟨z, hinj (by rw [comp_base_apply_eq hf₀, hxι, hz])⟩
 
@@ -310,14 +310,14 @@ theorem exists_isPerfect_lift_of_list {X : Scheme.{u}} [QuasiSeparatedSpace X] (
   | cons V s' ih =>
       intro Y g hg hgc hcover P hP hPT α
       have := hg
-      refine exists_isPerfect_lift_step T hT E hE g hgc (V : X.Opens) V.2
-        (hTc (V : X.Opens) V.2.isCompact) P hP hPT α ?_
+      refine exists_isPerfect_lift_step T hT E hE g hgc (V : X.Opens) V.property
+        (hTc (V : X.Opens) V.property.isCompact) P hP hPT α ?_
       intro R₁ hR₁p hR₁T β₁
       have hsup : ((g.opensRange ⊔ (V : X.Opens) : X.Opens) : Set X) =
           Set.range ⇑g.base ∪ ((V : X.Opens) : Set X) := rfl
       refine ih (g.opensRange ⊔ (V : X.Opens) : X.Opens).ι inferInstance ?_ ?_ R₁ hR₁p hR₁T β₁
       · rw [Scheme.Opens.range_ι, hsup]
-        exact hgc.union V.2.isCompact
+        exact hgc.union V.property.isCompact
       · intro x
         rw [Scheme.Opens.range_ι, hsup]
         rcases hcover x with h | ⟨W, hWmem, hxW⟩

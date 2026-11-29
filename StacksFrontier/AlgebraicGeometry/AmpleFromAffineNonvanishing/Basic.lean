@@ -421,7 +421,7 @@ public theorem exists_isAmple_of_globallyGenerated_affine_nonvanishing (Y : Sche
   set V : Y → Y.Opens := fun y =>
     @nonvanishingOpen Y.toRingedSpace _ (M y) (hM y) (t y) with hVdef
   obtain ⟨S, hS⟩ := (isCompact_univ : IsCompact (Set.univ : Set Y)).elim_finite_subcover
-    (fun y : Y => ((V y : Y.Opens) : Set Y)) (fun y => (V y).2)
+    (fun y : Y => ((V y : Y.Opens) : Set Y)) (fun y => (V y).is_open')
     (fun y _ => Set.mem_iUnion.mpr ⟨y, hmem y⟩)
   have hαne : Nonempty {y : Y // y ∈ S} := by
     obtain ⟨y, hyS, -⟩ := Set.mem_iUnion₂.mp (hS (Set.mem_univ (Classical.choice hne)))

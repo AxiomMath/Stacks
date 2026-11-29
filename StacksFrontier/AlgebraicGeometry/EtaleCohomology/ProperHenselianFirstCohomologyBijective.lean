@@ -284,7 +284,7 @@ theorem surjective_etaleCohomologyRestrictionMap_directImage_constantSheaf_one {
     (pullback.fst f i) hmeet M (θ.comp (Ext.mk₀ cI.hom) (add_zero 1))
   have h0 : etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π (pullback.fst f i)) _ 1
       θ = 0 := by
-    rw [etaleCohomologyRestrictionMap_comp_mk₀] at hres
+    rw [etaleCohomologyRestrictionMap_comp_mk₀.{u, 0, u + 1}] at hres
     exact (Stacks.ExtAdjunction.comp_mk₀_eq_zero_iff_of_isIso _ _).1 hres
   have hk := comp_directImage_unit_eq_zero_of_restriction_eq_zero f i (pullback.fst f i)
     (pullback.snd f i) sq π (pullback.fst π (pullback.fst f i))

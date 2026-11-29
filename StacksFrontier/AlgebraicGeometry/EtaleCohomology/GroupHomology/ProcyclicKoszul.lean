@@ -184,7 +184,7 @@ public def kerShiftEquiv : ((shift s - AddMonoidHom.id (H →₀ M)).ker) ≃ M 
       sub_self]⟩
   left_inv f := by
     have hf : shift s (f : H →₀ M) = f := by
-      have := f.2
+      have := f.property
       rwa [AddMonoidHom.mem_ker, AddMonoidHom.sub_apply, AddMonoidHom.id_apply, sub_eq_zero]
         at this
     exact Subtype.ext (eq_constTwisted_of_shift_eq hs hf).symm

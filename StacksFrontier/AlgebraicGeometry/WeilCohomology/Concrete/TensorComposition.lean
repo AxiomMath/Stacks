@@ -196,7 +196,8 @@ theorem prodHomPushforward_correspondenceCongr {P Q P₀ Q₀ : Scheme.{u}}
 private theorem dimPart_index_eq {W : Scheme.{u}} (t : W ⟶ (fieldChowSituation k).S) [Smooth t]
     {e e₁ : ℕ} (u : dimPart t e) (v : dimPart t e₁) (h : (dimPart t e).ι u = (dimPart t e₁).ι v) :
     e = e₁ :=
-  (isClopenDecomposition_dimPart t).eq_of_mem (x := (dimPart t e).ι u) u.2 (by rw [h]; exact v.2)
+  (isClopenDecomposition_dimPart t).eq_of_mem (x :=
+      (dimPart t e).ι u) u.property (by rw [h]; exact v.property)
 
 omit [IsSeparated sY] [IsSeparated sY'] [IsProper sY] [IsProper sY'] in
 /-- The product of two different pairs of parts are disjoint in the product. -/

@@ -53,8 +53,8 @@ theorem exists_cover [CompactSpace A.left] :
   obtain ⟨_, ⟨W₀, hW₀, rfl⟩, he₀, -⟩ := A.left.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (eA (A := A) (default : Spec (.of k)))) isOpen_univ
   let t : Finset A.left.affineOpens := insert ⟨W₀, hW₀⟩ s
-  refine ⟨t, inferInstance, inferInstance, fun i => (i.1 : A.left.Opens),
-    ⟨⟨W₀, hW₀⟩, Finset.mem_insert_self _ _⟩, fun i => i.1.2, ?_, ?_⟩
+  refine ⟨t, inferInstance, inferInstance, fun i => (i.val : A.left.Opens),
+    ⟨⟨W₀, hW₀⟩, Finset.mem_insert_self _ _⟩, fun i => i.val.property, ?_, ?_⟩
   · refine (top_unique fun x _ => ?_).symm
     have hx : x ∈ (⨆ V ∈ s, (V : A.left.Opens)) := by rw [hs]; trivial
     simp only [TopologicalSpace.Opens.mem_iSup] at hx ⊢
@@ -237,7 +237,7 @@ theorem all_good (e3 : SheafOfModules.unit (B A).ringCatSheaf ≅
   let t := σ ≫ W.ι
   have htk : t ≫ A.hom = 𝟙 _ := by simp only [t, Category.assoc, hσ]
   have hWle : ∀ O : A.left.Opens, W ≤ O → t ⁻¹ᵁ O = ⊤ := fun O hO =>
-    preimage_eq_top_of_mem (hO (σ default).2)
+    preimage_eq_top_of_mem (hO (σ default).property)
   exact good_of_chart N ha₀ hUaff hUcov hg₁ hg₂ hnorm hg₁' hg₂' hnorm' (hUaff c) t htk
     (hWle _ inf_le_left)
     (good_of_chart N ha₀ hUaff hUcov hg₁ hg₂ hnorm hg₁' hg₂' hnorm' (hUaff a₀) eA eA_hom ha₀

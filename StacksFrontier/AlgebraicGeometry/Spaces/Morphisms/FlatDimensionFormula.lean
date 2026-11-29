@@ -61,7 +61,7 @@ public theorem relativeDimension_of_topologicalKrullDimAt_fiber_eq' {X S : Schem
       topologicalKrullDimAt (f.fiber s) w = (d : WithBot ℕ∞) := by
     intro s w
     have hs : f (f.fiberι s w) = s := by
-      have hmem := (f.fiberHomeo s w).2
+      have hmem := (f.fiberHomeo s w).property
       rwa [Scheme.Hom.fiberHomeo_apply, Set.mem_preimage, Set.mem_singleton_iff] at hmem
     rw [← Scheme.Hom.cast_asFiber_fiberι f s w hs]
     have key : ∀ (y : S) (hy : f (f.fiberι s w) = y),

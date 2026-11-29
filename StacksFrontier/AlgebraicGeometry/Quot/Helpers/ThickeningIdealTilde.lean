@@ -45,6 +45,8 @@ quotients (Stacks 0CZW); no declaration here carries a `@[stacks]` attribute.
   `𝒥 ≅ J^~` is compatible with the inclusions into `R'^~ = 𝒪_{U'}`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineAssociatedAdjunction_unit
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -53,16 +55,13 @@ open AlgebraicGeometry (RingedToposHom)
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 
 open scoped ChangeOfRings
 
 namespace Deformation.ToposThickening
 
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
   pushforwardModules pullbackAdjPushforwardModules)
 
@@ -70,7 +69,7 @@ universe v u' w v' u'' w'
 
 section Generic
 
-variable {X : RingedTopos.{v, u', w}} {Y : RingedTopos.{v', u'', w'}}
+variable {X : RingedSite.{u', v, w}} {Y : RingedSite.{u'', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -304,7 +303,7 @@ omit [IsAffine T'₁] [IsAffine T'₂] in
 theorem appTop_mem_ker_of_comp_eq (g : T'₂ ⟶ T'₁) (hg : i₂ ≫ g = i₁)
     (x : RingHom.ker i₁.appTop.hom) : g.appTop.hom (x : Γ(T'₁, ⊤)) ∈ RingHom.ker i₂.appTop.hom := by
   rw [RingHom.mem_ker, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hg]
-  exact x.2
+  exact x.property
 
 /-- **The map of kernels of a morphism of affine first order thickenings under `T`**: for
 `g : T'₂ ⟶ T'₁` with `i₂ ≫ g = i₁`, the restriction of `g^♯ : Γ(T'₁) ⟶ Γ(T'₂)` to the kernels,

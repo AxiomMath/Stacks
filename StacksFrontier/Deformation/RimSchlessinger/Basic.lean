@@ -189,15 +189,15 @@ public theorem satisfiesRS_objectsOverFunctor
     (hp : SatisfiesRS p)
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) :
     SatisfiesRS
-      (objectsOverFunctor p x.1) := by
-  let q := objectsOverFunctor p x.1
+      (objectsOverFunctor p x.val) := by
+  let q := objectsOverFunctor p x.val
   refine ⟨(isPredeformationCategory_objectsOverFunctor p hp.1 x).cofibered, ?_⟩
   intro A B C f₁ f₂ hsurj
   change Function.Surjective (p.map f₂.left).hom at hsurj
   obtain ⟨c, ⟨hc, hcp⟩⟩ := hp.2 f₁.left f₂.left hsurj
   obtain ⟨hc⟩ := hc
   obtain ⟨hcp⟩ := hcp
-  let D : Over x.1 := Over.mk (c.fst ≫ A.hom)
+  let D : Over x.val := Over.mk (c.fst ≫ A.hom)
   let toF (s : PullbackCone f₁ f₂) : PullbackCone f₁.left f₂.left :=
     PullbackCone.mk s.fst.left s.snd.left
       (by simpa using congrArg (fun g => g.left) s.condition)
@@ -251,7 +251,7 @@ public theorem isDeformationCategory_objectsOverFunctor
     (hp : SatisfiesRS p)
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) :
     IsDeformationCategory
-      (objectsOverFunctor p x.1) :=
+      (objectsOverFunctor p x.val) :=
   ⟨isPredeformationCategory_objectsOverFunctor p hp.1 x, satisfiesRS_objectsOverFunctor p hp x⟩
 
 end

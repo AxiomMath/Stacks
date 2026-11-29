@@ -34,10 +34,6 @@ tangent space of `𝒲` at `w₀` is finite dimensional as soon as that of `𝒵
 * [Stacks Project, Tag 07WY](https://stacks.math.columbia.edu/tag/07WY)
 -/
 
-/- This instance makes the universe unifier get stuck on sheaves of modules over a site in
-`Type (u + 1)`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Deformation.ComplexLift
 
 universe d d₀ u u₁ v₁ u₂ v₂ u₃ v₃

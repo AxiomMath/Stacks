@@ -151,6 +151,9 @@ constraint.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor
+attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_inverse
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
@@ -184,8 +187,7 @@ end CategoryTheory.Equivalence
 
 namespace Stacks.SheafOfModules.InternalHom
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  CategoryTheory.Functor.sheafPushforwardContinuous
+attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
 variable {X Y : RingedSite.{u, v, w}} (eqv : Y.C ≌ X.C)
   [eqv.functor.IsContinuous Y.J X.J] [eqv.inverse.IsContinuous X.J Y.J]
@@ -453,9 +455,11 @@ theorem zariskiOverPhi_counit :
 
 /-- The structure map of the identification of the open slice is invertible, being the
 identity. -/
-instance isIso_zariskiOverPhi : IsIso (zariskiOverPhi X V) :=
+theorem isIso_zariskiOverPhi : IsIso (zariskiOverPhi X V) :=
   inferInstanceAs
     (IsIso (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O)))
+
+attribute [local instance] AlgebraicGeometry.Scheme.isIso_zariskiOverPhi
 
 /-- **Mathlib's inverse structure map at the open slice is the one `φ` determines.**  This is
 `Stacks.SheafOfModules.InternalHom.psiOfIso_eq` at the open slice; it is what supplies the second

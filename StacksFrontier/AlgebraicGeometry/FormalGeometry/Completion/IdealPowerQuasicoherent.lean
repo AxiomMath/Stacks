@@ -118,7 +118,7 @@ public noncomputable def kernelSubmoduleLift {X : Scheme.{u}} {F G : X.Modules}
     funext U
     apply ModuleCat.Hom.ext
     ext s
-    have hs : s.1 ∈ (f.val.app U).hom.ker :=
+    have hs : s.val ∈ (f.val.app U).hom.ker :=
       (kernelSubmodule_toSubmodule_obj f U) ▸ s.property
     exact LinearMap.mem_ker.mp hs)
 
@@ -179,19 +179,19 @@ public lemma kernelSubmodule_obj_affine {X : Scheme.{u}} (I : X.IdealSheafData)
     (kernelSubmodule
       (SheafOfModules.unitToPushforwardObjUnit I.subschemeι.toRingCatSheafHom)).toSubmodule.obj
         (op U) = I.ideal U :=
-  (kernelSubmodule_toSubmodule_obj _ (op U.1)).trans (I.ker_subschemeι_app U)
+  (kernelSubmodule_toSubmodule_obj _ (op U.val)).trans (I.ker_subschemeι_app U)
 
 /-- Membership in a submodule of a sheaf of modules is affine-local. -/
 public lemma mem_submodule_of_affine {X : Scheme.{u}} {F : X.Modules}
     (N : F.Submodule) (U : X.Opens) (s : Γ(F, U))
-    (h : ∀ (V : X.affineOpens) (i : V.1 ⟶ U),
-      F.val.map i.op s ∈ N.toSubmodule.obj (op V.1)) :
+    (h : ∀ (V : X.affineOpens) (i : V.val ⟶ U),
+      F.val.map i.op s ∈ N.toSubmodule.obj (op V.val)) :
     s ∈ N.toSubmodule.obj (op U) := by
   apply N.isSheaf
   rw [Opens.mem_grothendieckTopology]
   intro x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   exact ⟨V, homOfLE hVU, h ⟨V, hV⟩ (homOfLE hVU), hxV⟩
 
 /-- The ideal sheaf attached to a quasi-coherent ideal sheaf datum is quasi-coherent.
@@ -243,13 +243,13 @@ public def idealActionPresheaf {X : Scheme.{u}}
     (PresheafOfModules.tensorObj (O := (X.toRingedSpace).presheaf) (J.toSheafOfModules.val)
       (F.val)) ⟶ F.val where
   app U := ModuleCat.MonoidalCategory.tensorLift
-    (fun a m ↦ (show X.presheaf.obj U from a.1) • m)
+    (fun a m ↦ (show X.presheaf.obj U from a.val) • m)
     (by intros; exact add_smul (R := X.presheaf.obj U) _ _ _)
     (by intros; exact mul_smul (α := X.presheaf.obj U) _ _ _)
     (by intros; exact smul_add (M := X.presheaf.obj U) _ _ _)
     (by intros; exact smul_comm (M := X.presheaf.obj U) (N := X.presheaf.obj U) _ _ _)
   naturality {U V} i := ModuleCat.MonoidalCategory.tensor_ext fun a m ↦
-    (F.val.map_smul i a.1 m).symm
+    (F.val.map_smul i a.val m).symm
 
 /-- Multiplication `J ⊗ F ⟶ F` by an ideal `J` of the structure sheaf: the map out of the sealed
 sheafification `Stacks.SheafOfModules.Tensor.sheafification` adjoint to `idealActionPresheaf`. -/
@@ -279,7 +279,7 @@ public lemma idealAction_tmul {X : Scheme.{u}}
     (idealAction J F).val.app U
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X.toRingedSpace
         J.toSheafOfModules F U
-        (a ⊗ₜ[X.presheaf.obj U] m)) = (show X.presheaf.obj U from a.1) • m :=
+        (a ⊗ₜ[X.presheaf.obj U] m)) = (show X.presheaf.obj U from a.val) • m :=
   (congrArg (fun x ↦ (idealAction J F).val.app U x)
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩
@@ -292,18 +292,18 @@ public def idealActionLiftPresheaf {X : Scheme.{u}}
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule) (F : X.Modules)
     (N : F.Submodule)
     (h : ∀ (U : (Opens X)ᵒᵖ) (a : J.toSheafOfModules.val.obj U) (m : F.val.obj U),
-      (show X.presheaf.obj U from a.1) • m ∈ N.toSubmodule.obj U) :
+      (show X.presheaf.obj U from a.val) • m ∈ N.toSubmodule.obj U) :
     (PresheafOfModules.tensorObj (O := (X.toRingedSpace).presheaf) (J.toSheafOfModules.val)
       (F.val)) ⟶
       N.toSheafOfModules.val where
   app U := ModuleCat.MonoidalCategory.tensorLift
-    (fun a m ↦ ⟨(show X.presheaf.obj U from a.1) • m, h U a m⟩)
+    (fun a m ↦ ⟨(show X.presheaf.obj U from a.val) • m, h U a m⟩)
     (by intros; exact Subtype.ext (add_smul (R := X.presheaf.obj U) _ _ _))
     (by intros; exact Subtype.ext (mul_smul (α := X.presheaf.obj U) _ _ _))
     (by intros; exact Subtype.ext (smul_add (M := X.presheaf.obj U) _ _ _))
     (by intros; exact Subtype.ext ((sectionsSMulCommClassΓ F U).smul_comm _ _ _))
   naturality {U V} i := ModuleCat.MonoidalCategory.tensor_ext fun a m ↦
-    Subtype.ext (F.val.map_smul i a.1 m).symm
+    Subtype.ext (F.val.map_smul i a.val m).symm
 
 /-- The corestriction `idealActionLiftPresheaf` composed with the inclusion is
 `idealActionPresheaf`. -/
@@ -311,7 +311,7 @@ public lemma idealActionLiftPresheaf_comp_ι {X : Scheme.{u}}
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule) (F : X.Modules)
     (N : F.Submodule)
     (h : ∀ (U : (Opens X)ᵒᵖ) (a : J.toSheafOfModules.val.obj U) (m : F.val.obj U),
-      (show X.presheaf.obj U from a.1) • m ∈ N.toSubmodule.obj U) :
+      (show X.presheaf.obj U from a.val) • m ∈ N.toSubmodule.obj U) :
     idealActionLiftPresheaf J F N h ≫ N.ι.val = idealActionPresheaf J F := by
   ext U : 1
   exact ModuleCat.MonoidalCategory.tensor_ext fun _ _ ↦ rfl
@@ -321,7 +321,7 @@ public def idealActionLift {X : Scheme.{u}}
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule) (F : X.Modules)
     (N : F.Submodule)
     (h : ∀ (U : (Opens X)ᵒᵖ) (a : J.toSheafOfModules.val.obj U) (m : F.val.obj U),
-      (show X.presheaf.obj U from a.1) • m ∈ N.toSubmodule.obj U) :
+      (show X.presheaf.obj U from a.val) • m ∈ N.toSubmodule.obj U) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (J.toSheafOfModules)).obj
       (F)) ⟶
@@ -335,7 +335,7 @@ public lemma idealActionLift_fac {X : Scheme.{u}}
     (J : (SheafOfModules.unit X.ringCatSheaf).Submodule) (F : X.Modules)
     (N : F.Submodule)
     (h : ∀ (U : (Opens X)ᵒᵖ) (a : J.toSheafOfModules.val.obj U) (m : F.val.obj U),
-      (show X.presheaf.obj U from a.1) • m ∈ N.toSubmodule.obj U) :
+      (show X.presheaf.obj U from a.val) • m ∈ N.toSubmodule.obj U) :
     idealActionLift J F N h ≫ N.ι = idealAction J F :=
   (Adjunction.homEquiv_naturality_right_symm _ _ N.ι).symm.trans
     (congrArg _ (idealActionLiftPresheaf_comp_ι J F N h))

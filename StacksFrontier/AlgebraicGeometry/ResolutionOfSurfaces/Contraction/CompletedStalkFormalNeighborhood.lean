@@ -266,7 +266,7 @@ public theorem appTop_infinitesimalTransition_apply
     (h : i ≤ j) :
     (infinitesimalTransition f y h).appTop.hom ((t : ∀ n, infinitesimalFunctions f y n) j) =
       (t : ∀ n, infinitesimalFunctions f y n) i :=
-  t.2 i j h
+  t.property i j h
 
 /-- If `u ≫ v ≫ g = g'`, then `u^* v^*` of a restriction `g^* x` of `x` is `g'^* x`. -/
 private theorem appTop_comp_comp_apply_eq {A B C E : Scheme.{u}} (u : A ⟶ B) (v : B ⟶ C)

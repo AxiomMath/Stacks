@@ -25,6 +25,10 @@ colimit. These are the limit arguments of the proof of Theorem 03SC.
   `Stacks.EtaleCohomology.surjective_etaleCohomologyRestrictionMap_of_isColimit`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

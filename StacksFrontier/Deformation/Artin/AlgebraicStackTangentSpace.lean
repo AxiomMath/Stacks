@@ -90,10 +90,10 @@ theorem differential_injective_of_full
   rw [classOf_eq, classOf_eq] at hq
   obtain ⟨e⟩ := Quotient.exact hq
   -- lift the isomorphism of images by fullness
-  let χ : x.1 ⟶ x'.1 := φ.toFunctor.preimage e.hom.1
-  have hχ : φ.toFunctor.map χ = e.hom.1 := φ.toFunctor.map_preimage _
+  let χ : x.val ⟶ x'.val := φ.toFunctor.preimage e.hom.val
+  have hχ : φ.toFunctor.map χ = e.hom.val := φ.toFunctor.map_preimage _
   have hlift : 𝓕.p.IsHomLift (𝟙 A) χ := by
-    have he : 𝓖.p.IsHomLift (𝟙 A) e.hom.1 := e.hom.2
+    have he : 𝓖.p.IsHomLift (𝟙 A) e.hom.val := e.hom.property
     rw [← hχ] at he
     exact @BasedFunctor.isHomLift_map _ _ _ _ φ _ _ _ _ (𝟙 A) χ he
   have : IsIso (𝓕.p.map χ) := by
@@ -222,7 +222,7 @@ theorem isSmoothOnPredeformationCategories_of_isSmooth [IsLocallyNoetherian S]
       (Stack.schemeStack.{u, w} B S hS U).property 𝒳.property a.hom hrep).1 hsm
   have hFS : ∀ {X Y : AlgebraicSpaces B S hS} (m : X ⟶ Y),
       Space.IsSmooth B S hS m.hom → Space.FormallySmooth m.hom :=
-    fun {X Y} m hm => Space.formallySmooth_of_isSmooth_unconditional X.2 Y.2 m.hom hm
+    fun {X Y} m hm => Space.formallySmooth_of_isSmooth_unconditional X.property Y.property m.hom hm
   intro Λ k _ _ _ iΛ x₀ hx₀ h1 h2 h3
   exact @isSmoothOnPredeformationCategories_of_isRelativelySmooth B S hS _
     _ _ a.hom ⟨hrep, hrel⟩ hFS Λ k _ _ _ iΛ x₀ hx₀ h1 h2 h3

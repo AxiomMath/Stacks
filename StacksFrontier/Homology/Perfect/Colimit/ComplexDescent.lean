@@ -252,8 +252,8 @@ private noncomputable def idempotentDifferential
   have hv : v.comp u = u := toLin'_comp_of_mul_eq (hleft a)
   refine (u.comp (Matrix.toLin' (E a)).range.subtype).codRestrict v.range ?_
   intro x
-  refine ⟨u x.1, ?_⟩
-  change v (u x.1) = u x.1
+  refine ⟨u x.val, ?_⟩
+  change v (u x.val) = u x.val
   rw [← LinearMap.comp_apply, hv]
 
 /-- Matrix square-zero equations imply that the induced maps between projective summands
@@ -269,9 +269,9 @@ private theorem idempotentDifferential_comp_zero
   apply LinearMap.ext
   intro x
   apply Subtype.ext
-  change Matrix.toLin' (D (next a)) (Matrix.toLin' (D a) x.1) = 0
+  change Matrix.toLin' (D (next a)) (Matrix.toLin' (D a) x.val) = 0
   have h := toLin'_comp_of_mul_eq (hsquare a)
-  simpa using DFunLike.congr_fun h x.1
+  simpa using DFunLike.congr_fun h x.val
 
 /-- A sequence of idempotent matrices and compatible square-zero matrices defines a
 cochain complex of their image modules. -/
@@ -515,7 +515,7 @@ private theorem split_range_equiv_apply
     {P : Type uM} {M : Type uA} [AddCommGroup P] [Module A P]
     [AddCommGroup M] [Module A M]
     (i : P →ₗ[A] M) (r : M →ₗ[A] P) (h : r.comp i = LinearMap.id) (x : P) :
-    (split_range_equiv i r h x).1 = i x := rfl
+    (split_range_equiv i r h x).val = i x := rfl
 
 /-- A complex whose terms split from one finite free module is isomorphic to its matrix
 image model. -/
@@ -537,7 +537,7 @@ private noncomputable def projective_retract_complex_iso
   let e (i : ℤ) : P.X i ≃ₗ[A] (Matrix.toLin' (E i)).range := by
     exact (split_range_equiv (g i) (f i) (hfg i)).trans
       (LinearEquiv.ofEq _ _ (congrArg LinearMap.range (Matrix.toLin'_toMatrix' _).symm))
-  have he (i : ℤ) (x : P.X i) : (e i x).1 = g i x := rfl
+  have he (i : ℤ) (x : P.X i) : (e i x).val = g i x := rfl
   refine HomologicalComplex.Hom.isoOfComponents
     (fun i => ((e i).trans ULift.moduleEquiv.symm).toModuleIso) ?_
   intro i j hij
@@ -549,7 +549,7 @@ private noncomputable def projective_retract_complex_iso
   apply Subtype.ext
   dsimp only [idempotentComplex, Functor.mapHomologicalComplex_obj_d]
   rw [CochainComplex.of_d]
-  change Matrix.toLin' (D i) (e i x).1 = (e (i + 1) ((P.d i (i + 1)).hom x)).1
+  change Matrix.toLin' (D i) (e i x).val = (e (i + 1) ((P.d i (i + 1)).hom x)).val
   rw [he, he]
   simp only [D, Matrix.toLin'_toMatrix', LinearMap.comp_apply]
   rw [← LinearMap.comp_apply (f i) (g i) x, hfg]
@@ -563,7 +563,7 @@ private theorem idempotent_range_baseChange_equiv_apply
     (e : (Fin n → A) →ₗ[A] (Fin n → A)) (he : e.comp e = e) :
     letI : Algebra A B := f.toAlgebra
     ∀ x : B ⊗[A] e.range,
-      (idempotent_range_baseChange_equiv f n e he x).1 =
+      (idempotent_range_baseChange_equiv f n e he x).val =
         finite_free_baseChange_equiv f n (e.range.subtype.baseChange B x) := by
   let : Algebra A B := f.toAlgebra
   intro x
@@ -583,7 +583,6 @@ private noncomputable def idempotentMatrixRangeBaseChange
       ((LinearEquiv.ofEq _ _ (by rw [LinearMap.toMatrix'_toLin'])).trans
         ULift.moduleEquiv.symm))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In free coordinates the scalar-extension comparison on an idempotent image has the
 usual tensor formula. -/
 private theorem idempotentMatrixRangeBaseChange_tmul
@@ -591,12 +590,12 @@ private theorem idempotentMatrixRangeBaseChange_tmul
     (f : A →+* B) (n : ℕ) (E : Matrix (Fin n) (Fin n) A) (hE : E * E = E) :
     letI : Algebra A B := f.toAlgebra
     ∀ (b : B) (x : ULift.{uM} (Matrix.toLin' E).range),
-      ((idempotentMatrixRangeBaseChange f n E hE (b ⊗ₜ[A] x)).down).1 =
-        fun j => b * f (x.down.1 j) := by
+      ((idempotentMatrixRangeBaseChange f n E hE (b ⊗ₜ[A] x)).down).val =
+        fun j => b * f (x.down.val j) := by
   let : Algebra A B := f.toAlgebra
   intro b x
   change (idempotent_range_baseChange_equiv f n (Matrix.toLin' E) (toLin'_comp_of_mul_eq hE)
-    ((LinearEquiv.baseChange A B _ _ ULift.moduleEquiv) (b ⊗ₜ[A] x))).1 = _
+    ((LinearEquiv.baseChange A B _ _ ULift.moduleEquiv) (b ⊗ₜ[A] x))).val = _
   rw [idempotent_range_baseChange_equiv_apply]
   ext j
   simp [finite_free_baseChange_equiv, Algebra.smul_def, RingHom.algebraMap_toAlgebra, mul_comm]
@@ -631,16 +630,16 @@ private noncomputable def idempotentComplexBaseChange
     dsimp only [idempotentComplex, Functor.mapHomologicalComplex_obj_d]
     rw [CochainComplex.of_d, CochainComplex.of_d]
     change Matrix.toLin' ((D i).map f)
-        ((idempotentMatrixRangeBaseChange f n (E i) (hE i) (b ⊗ₜ[A] x)).down).1 =
+        ((idempotentMatrixRangeBaseChange f n (E i) (hE i) (b ⊗ₜ[A] x)).down).val =
       ((idempotentMatrixRangeBaseChange f n (E (i + 1)) (hE (i + 1))
-        (b ⊗ₜ[A] _)).down).1
+        (b ⊗ₜ[A] _)).down).val
     rw [idempotentMatrixRangeBaseChange_tmul, idempotentMatrixRangeBaseChange_tmul]
-    change (D i).map f *ᵥ (fun j => b * f (x.down.1 j)) =
-      fun j => b * f ((D i *ᵥ x.down.1) j)
-    have hvec : (fun j => b * f (x.down.1 j)) = b • (f ∘ x.down.1) := rfl
+    change (D i).map f *ᵥ (fun j => b * f (x.down.val j)) =
+      fun j => b * f ((D i *ᵥ x.down.val) j)
+    have hvec : (fun j => b * f (x.down.val j)) = b • (f ∘ x.down.val) := rfl
     rw [hvec, Matrix.mulVec_smul]
     ext j
-    change b * ((D i).map f *ᵥ (f ∘ x.down.1)) j = b * f ((D i *ᵥ x.down.1) j)
+    change b * ((D i).map f *ᵥ (f ∘ x.down.val)) j = b * f ((D i *ᵥ x.down.val) j)
     rw [← RingHom.map_mulVec]
 
 /-- A bounded complex of finite projective modules over a filtered colimit descends, with

@@ -67,6 +67,16 @@ cokernel half needs.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
@@ -139,6 +149,7 @@ section of `f_{Zar, *}M` over the top open — which is a section of `M` over th
 to the open of `A` and applying the counit of `u_{X/S, *}` there. -/
 theorem zariskiRoute_comp_ΓRes (H : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
     (A : CrystallineThickening S) :
+    haveI := instHasSheafifyOpensAddCommGrpCat S'
     ((zariskiPushforwardGlobalSectionsIso S S' fX).hom.app ((zariskiDirectImage S).obj H) ≫
         (zariskiGlobalSectionsDirectImageIso S).hom.app H) ≫ Sheaf.ΓRes H (op A) =
       Sheaf.ΓRes ((zariskiPushforward S S' fX).obj ((zariskiDirectImage S).obj H)) (op ⊤) ≫
@@ -159,6 +170,7 @@ the same thing: it is `crisZariskiCell_app_hom_app_comp_ranCounit` at the top op
 theorem crisRoute_comp_ΓRes (H : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
     (A' : CrystallineThickening S') (A : CrystallineThickening S)
     (m : (crisToBig S S' fS fX hf).obj A ⟶ (CrystallineThickening.ι S').obj A') :
+    haveI := instHasSheafifyOpensAddCommGrpCat S'
     (zariskiGlobalSections S').map ((crisZariskiCell S S' fS fX hf).app H) ≫
         (zariskiGlobalSectionsDirectImageIso S').hom.app
             ((crisDirectImage S S' fS fX hf).obj H) ≫
@@ -396,8 +408,10 @@ library. -/
 theorem crisZariskiLerayCoherence
     [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w} (Sheaf (smallTopology S') AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat S;
+      HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat S';
+      HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{u + 1}] :
     CrisZariskiLerayCoherence.{w, w'} S S' fS fX hf :=
   crisZariskiLerayCoherence_of_underived S S' fS fX hf

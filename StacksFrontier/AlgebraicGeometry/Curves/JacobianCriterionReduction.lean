@@ -241,7 +241,7 @@ theorem exists_partial_rsop_of_ideal {n : ℕ} (I : Ideal (MvPowerSeries (Fin n)
       mA.toCotangent x = (b i : CotangentSpace A) := by
     intro i
     have hmem : (b i : CotangentSpace A) ∈ M := by
-      have hbV : (b i : CotangentSpace A) ∈ V := (b i).2
+      have hbV : (b i : CotangentSpace A) ∈ V := (b i).property
       rwa [← SetLike.mem_coe, hVM] at hbV
     obtain ⟨x, hx, hxe⟩ := Submodule.mem_map.1 hmem
     exact ⟨x, Submodule.mem_comap.1 hx, hxe⟩

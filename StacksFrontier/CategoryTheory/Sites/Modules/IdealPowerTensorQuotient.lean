@@ -201,7 +201,7 @@ theorem idealTensorSmulMap_unit_mem_presheafIdealSmul (V : X.Cᵒᵖ)
   | tmul x a =>
     refine Eq.mpr (congrArg (· ∈ (presheafIdealSmul I (⊤ : F.Submodule).toSubmodule).obj V)
       (tensorSmulMap_unit_tmul F I.ι V x a)) ?_
-    refine smul_mem_presheafIdealSmul I a.2 ?_
+    refine smul_mem_presheafIdealSmul I a.property ?_
     rw [Stacks.SheafOfModules.toSubmodule_top]
     exact _root_.Submodule.mem_top
 
@@ -307,8 +307,8 @@ def tensorIdealQuotientIso :
     ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).obj (cokernel I.ι) ≅
       idealSmulQuotient F I :=
   PreservesCokernel.iso ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F) I.ι ≪≫
-    (cokernelCompIsIso (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).map I.ι)
-      (Stacks.SheafOfModules.sheafTensorUnitIsoFreeSections X.O F).hom).symm ≪≫
+    (cokernelCompIsIso (Stacks.SheafOfModules.sheafTensorUnitIsoFreeSections X.O F).hom
+      (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj F).map I.ι)).symm ≪≫
     cokernelIdealTensorSmulMapIso F I
 
 /-- **The identification `ℱ ⊗_𝒪 𝒪/ℐ ≅ ℱ/ℐℱ` is compatible with the two canonical maps out of

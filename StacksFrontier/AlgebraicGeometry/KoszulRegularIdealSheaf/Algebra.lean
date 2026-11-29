@@ -88,7 +88,7 @@ noncomputable def extRes (ρ : A →+* B) (n : ℕ) (x : ⋀[A]^n (Fin r → A))
     ⋀[B]^n (Fin r → B) :=
   let : Algebra A B := ρ.toAlgebra
   ⟨KoszulC.extBaseChange (S := B) (r := r) (x : ExteriorAlgebra A (Fin r → A)),
-    extBaseChange_mem n x.2⟩
+    extBaseChange_mem n x.property⟩
 
 /-- `extRes ρ n` sends `v₁ ∧ ⋯ ∧ vₙ` to `(ρ ∘ v₁) ∧ ⋯ ∧ (ρ ∘ vₙ)`. -/
 @[simp]
@@ -193,7 +193,7 @@ theorem extRes_d (ρ : A →+* B) (f : Fin r → A) (n : ℕ) (x : ⋀[A]^(n + 1
     = ((d (seqDual fun i => ρ (f i)) n (extRes ρ (n + 1) x) : ⋀[B]^n (Fin r → B)) :
         ExteriorAlgebra B (Fin r → B))
   rw [d_apply_coe, d_apply_coe]
-  exact (KoszulC.contractLeft_extBaseChange_comm (S := B) f (n + 1) _ x.2).symm
+  exact (KoszulC.contractLeft_extBaseChange_comm (S := B) f (n + 1) _ x.property).symm
 
 end Ext
 
@@ -241,7 +241,7 @@ theorem exists_smul_eq_extRes (n : ℕ) (z : ⋀[S]^n (Fin r → S)) :
       algebraMap A S t • z = extRes (algebraMap A S) n x := by
   obtain ⟨β, hβ⟩ := exists_natEquiv_extRes (A := A) S (r := r) n
   obtain ⟨⟨x, t⟩, ht⟩ := IsLocalizedModule.surj T (tmulExt S n (r := r)) (β.symm z)
-  refine ⟨(t : A), t.2, x, ?_⟩
+  refine ⟨(t : A), t.property, x, ?_⟩
   have h : β ((t : A) • β.symm z) = β (tmulExt S n x) := congrArg β ht
   rwa [← IsScalarTower.algebraMap_smul S (t : A) (β.symm z), LinearEquiv.map_smul,
     β.apply_symm_apply, hβ] at h
@@ -255,7 +255,7 @@ theorem exists_smul_eq_zero (n : ℕ) (x : ⋀[A]^n (Fin r → A))
     refine β.injective ?_
     rw [hβ, hβ, hx, extRes_zero]
   obtain ⟨t, ht⟩ := (IsLocalizedModule.eq_iff_exists T (tmulExt S n (r := r))).mp h
-  exact ⟨(t : A), t.2, by rwa [smul_zero] at ht⟩
+  exact ⟨(t : A), t.property, by rwa [smul_zero] at ht⟩
 
 end Localization
 

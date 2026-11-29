@@ -433,7 +433,7 @@ private theorem exists_nodalBlowupChain_isRegular_aux (M : Multiset ℕ) :
     by_contra hy
     rw [← hS, hSe] at hy
     exact Finset.notMem_empty y hy
-  obtain ⟨x, hxS⟩ := Finset.nonempty_iff_ne_empty.mpr hSe
+  obtain ⟨x, hxS⟩ := Finset.ne_empty_iff_nonempty.mp hSe
   have hxbad := (hS x).mp hxS
   obtain ⟨c⟩ := hν x hxS
   have hn := c.two_le_of_not_isRegularLocalRing hxbad

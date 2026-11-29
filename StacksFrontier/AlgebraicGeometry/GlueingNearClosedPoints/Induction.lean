@@ -154,7 +154,7 @@ theorem preimage_complementOfClosedPoints_eq_puncturedOpen :
   · rintro ⟨-, hne⟩ heq
     exact hne (congrArg Subtype.val heq)
   · intro hne
-    exact ⟨x.2, fun heq ↦ hne (Subtype.ext heq)⟩
+    exact ⟨x.property, fun heq ↦ hne (Subtype.ext heq)⟩
 
 /-- If the open complement of the whole family is quasi-compact over `S`, then so is its pullback
 along the inclusion of the open complement of the family at `some`: this is the quasi-compactness

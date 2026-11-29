@@ -113,18 +113,18 @@ private lemma exists_nonzero_nilpotent_fraction_lift {R B K : Type*}
   obtain ⟨⟨b, c⟩, hcb⟩ := IsLocalizedModule.surj (nonZeroDivisors R) g a
   have hcb' : (c : R) • a = g b := by
     simpa only [Submonoid.smul_def] using hcb
-  have hc : c.1 ≠ 0 := nonZeroDivisors.ne_zero c.2
-  have hcK : algebraMap R K c.1 ≠ 0 := fun he =>
+  have hc : c.val ≠ 0 := nonZeroDivisors.ne_zero c.property
+  have hcK : algebraMap R K c.val ≠ 0 := fun he =>
     hc (IsFractionRing.injective R K (by simp at he))
-  have hsc : c.1 • a = (algebraMap R K c.1) • a :=
-    (IsScalarTower.algebraMap_smul K c.1 a).symm
+  have hsc : c.val • a = (algebraMap R K c.val) • a :=
+    (IsScalarTower.algebraMap_smul K c.val a).symm
   have hnil : IsNilpotent (g b) := by
     obtain ⟨n, hn⟩ := ha
     refine ⟨n, ?_⟩
     rw [← hcb', hsc, smul_pow, hn, smul_zero]
   have hne : g b ≠ 0 := by
     intro hb
-    have hzero : (algebraMap R K c.1) • a = 0 := by
+    have hzero : (algebraMap R K c.val) • a = 0 := by
       rw [← hsc, hcb', hb]
     exact ha0 ((smul_eq_zero.mp hzero).resolve_left hcK)
   refine ⟨b, ?_, hne⟩
@@ -145,7 +145,7 @@ private lemma exists_nonzero_scalar_annihilating_power {R B K : Type*}
     change Algebra.TensorProduct.includeRight (R := R) (A := K) (B := B) (b ^ n) = _
     rw [map_pow, hn, map_zero]
   obtain ⟨c, hc⟩ := (IsLocalizedModule.eq_iff_exists (nonZeroDivisors R) g).mp heq
-  exact ⟨c.1, nonZeroDivisors.ne_zero c.2, n,
+  exact ⟨c.val, nonZeroDivisors.ne_zero c.property, n,
     by simpa [Submonoid.smul_def, Algebra.smul_def] using hc⟩
 
 private lemma no_nonzero_scalar_annihilator_of_tmul_ne_zero {R B K : Type*}
@@ -186,8 +186,8 @@ private lemma algebraMap_ne_zero_away_of_no_scalar_annihilator
   obtain ⟨c, hc⟩ :=
     (IsLocalizedModule.eq_iff_exists
       (Algebra.algebraMapSubmonoid B (Submonoid.powers f)) g).mp hg
-  have hc' : c.1 * b = 0 := by simpa [Submonoid.smul_def, Algebra.smul_def] using hc
-  obtain ⟨r, hr, hrc⟩ := (Submonoid.mem_map).mp c.2
+  have hc' : c.val * b = 0 := by simpa [Submonoid.smul_def, Algebra.smul_def] using hc
+  obtain ⟨r, hr, hrc⟩ := (Submonoid.mem_map).mp c.property
   obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff r f).mp hr
   rw [← hrc, ← hn] at hc'
   exact hno (f ^ n) (pow_ne_zero _ hf) (by simpa using hc')
@@ -523,7 +523,7 @@ private lemma exists_open_forall_not_isReduced_fiber_affine
     simpa [Rf, Sf, Bf, F, F', jX, jY] using
       (spec_away_square_isPullback (R := R) (B := B) a)
   let W : (Spec (.of R)).Opens := jY.opensRange
-  refine ⟨W, W.2, ?_, ?_⟩
+  refine ⟨W, W.is_open', ?_, ?_⟩
   · have : IsDomain Rf := IsLocalization.Away.isDomain (S := Rf) ha
     exact ⟨jY (genericPoint (Spec (.of Rf))), ⟨_, rfl⟩⟩
   · intro y hy

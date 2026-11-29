@@ -280,7 +280,7 @@ theorem isRationallyEquivalentToZeroWithinCanonical_zsmul_chernDefect_sectionGys
           (isGood_integralClosedSubspace D p hp _) (chernImage D hp' hp f W').isIntegralSpace k
           (subspaceProperCyclePushforward D p' hp' p hp hfbase hf W' _ g hg k c))
     (hW' : deltaDimension D p' W' = k + 1)
-    (hW'E' : W'.subspace ≤ (pullbackSectionVanishingLocus D p hp p' hp' f L s).1) (a : ℤ) :
+    (hW'E' : W'.subspace ≤ (pullbackSectionVanishingLocus D p hp p' hp' f L s).val) (a : ℤ) :
     IsRationallyEquivalentToZeroWithinCanonical.{u + 1} D p hp k
       (a • properPushforwardChernDefect D hp' hp hfbase hf k
         (sectionGysinChernRule D p' hp' (pullbackSheaf D p hp p' hp' f L)
@@ -298,7 +298,7 @@ theorem isRationallyEquivalentToZeroWithinCanonical_zsmul_chernDefect_sectionGys
   have hk : deltaDimensionClosed D (W'.subspace.ι ≫ p') (isGood_integralClosedSubspace D p' hp' W')
       Set.univ isClosed_univ = ((k + 1 : ℤ) : EInt) := by
     rw [deltaDimensionClosed_univ_integralClosedSubspace D p' hp' W', hW']
-  have hWE : (chernImage D hp' hp f W').subspace ≤ (vanishingLocus D p hp L s).1 :=
+  have hWE : (chernImage D hp' hp f W').subspace ≤ (vanishingLocus D p hp L s).val :=
     closureImage_le_of_le D p hp f.hom _ _ _
       (pullbackVanishingLocusProjection_comm D p hp p' hp' f L s hL) W' hW'E'
   have hN :=

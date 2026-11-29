@@ -272,7 +272,7 @@ private theorem multicrossBranchConstantCoeff_surjective (k : Type u) [CommRing 
 /-- The constant coefficient homomorphism reads off the constant coefficient of a branch. -/
 private theorem multicrossBranchConstantCoeff_apply (k : Type u) [CommRing k] (n : ℕ)
     (i : Fin n) (z : ↥(multicross k n)) :
-    multicrossBranchConstantCoeff k n i z = PowerSeries.constantCoeff (z.1 i) :=
+    multicrossBranchConstantCoeff k n i z = PowerSeries.constantCoeff (z.val i) :=
   rfl
 
 /-- The uniformizer of the `i`-th branch: the variable in that branch and zero elsewhere. -/
@@ -286,31 +286,31 @@ private noncomputable def multicrossBranchX (k : Type u) [CommRing k] (n : ℕ) 
 /-- The `i`-th branch of the `i`-th uniformizer times an element. -/
 private theorem multicrossBranchX_mul_val (k : Type u) [CommRing k] (n : ℕ) (i : Fin n)
     (z : ↥(multicross k n)) :
-    (multicrossBranchX k n i * z).1 i = PowerSeries.X * z.1 i := by
-  change (multicrossBranchX k n i).1 i * z.1 i = _
+    (multicrossBranchX k n i * z).val i = PowerSeries.X * z.val i := by
+  change (multicrossBranchX k n i).val i * z.val i = _
   simp [multicrossBranchX]
 
 /-- The `i`-th branch of an element times the `i`-th uniformizer. -/
 private theorem mul_multicrossBranchX_val (k : Type u) [CommRing k] (n : ℕ) (i : Fin n)
     (z : ↥(multicross k n)) :
-    (z * multicrossBranchX k n i).1 i = z.1 i * PowerSeries.X := by
-  change z.1 i * (multicrossBranchX k n i).1 i = _
+    (z * multicrossBranchX k n i).val i = z.val i * PowerSeries.X := by
+  change z.val i * (multicrossBranchX k n i).val i = _
   simp [multicrossBranchX]
 
 /-- Multiplying by the `i`-th uniformizer moves the constant coefficient of the `i`-th branch
 into degree one. -/
 private theorem coeff_one_multicrossBranchX_mul (k : Type u) [CommRing k] (n : ℕ) (i : Fin n)
     (z : ↥(multicross k n)) :
-    PowerSeries.coeff 1 ((multicrossBranchX k n i * z).1 i) =
-      PowerSeries.constantCoeff (z.1 i) := by
+    PowerSeries.coeff 1 ((multicrossBranchX k n i * z).val i) =
+      PowerSeries.constantCoeff (z.val i) := by
   rw [multicrossBranchX_mul_val]
   simp
 
 /-- The same computation with the factors in the other order. -/
 private theorem coeff_one_mul_multicrossBranchX (k : Type u) [CommRing k] (n : ℕ) (i : Fin n)
     (z : ↥(multicross k n)) :
-    PowerSeries.coeff 1 ((z * multicrossBranchX k n i).1 i) =
-      PowerSeries.constantCoeff (z.1 i) := by
+    PowerSeries.coeff 1 ((z * multicrossBranchX k n i).val i) =
+      PowerSeries.constantCoeff (z.val i) := by
   rw [mul_multicrossBranchX_val]
   simp
 
@@ -319,7 +319,7 @@ one (equivalently every) branch vanishes. -/
 private theorem mem_maximalIdeal_multicross_iff
     (k : Type u) [Field k] (n : ℕ) [IsLocalRing ↥(multicross k n)]
     (i₀ : Fin n) (z : ↥(multicross k n)) :
-    z ∈ maximalIdeal ↥(multicross k n) ↔ PowerSeries.constantCoeff (z.1 i₀) = 0 := by
+    z ∈ maximalIdeal ↥(multicross k n) ↔ PowerSeries.constantCoeff (z.val i₀) = 0 := by
   rw [← IsLocalRing.ker_eq_maximalIdeal _ (multicrossBranchConstantCoeff_surjective k n i₀),
     RingHom.mem_ker, multicrossBranchConstantCoeff_apply]
 
@@ -327,8 +327,8 @@ private theorem mem_maximalIdeal_multicross_iff
 private theorem multicross_constantCoeff_eq_zero_of_mem_maximalIdeal
     (k : Type u) [Field k] (n : ℕ) [IsLocalRing ↥(multicross k n)]
     (i₀ i : Fin n) (z : ↥(multicross k n)) (hz : z ∈ maximalIdeal ↥(multicross k n)) :
-    PowerSeries.constantCoeff (z.1 i) = 0 := by
-  rw [z.2 i i₀]
+    PowerSeries.constantCoeff (z.val i) = 0 := by
+  rw [z.property i i₀]
   exact (mem_maximalIdeal_multicross_iff k n i₀ z).1 hz
 
 /-- Truncating an element of the maximal ideal to its `i`-th branch stays in the multicross
@@ -336,11 +336,11 @@ ring, the other branches being zero and the `i`-th having no constant term. -/
 private theorem multicross_supported_mem
     (k : Type u) [Field k] (n : ℕ) (i₀ i : Fin n) [IsLocalRing ↥(multicross k n)]
     (z : maximalIdeal ↥(multicross k n)) :
-    (fun j => if j = i then z.1.1 j else 0) ∈ multicross k n := by
+    (fun j => if j = i then z.val.val j else 0) ∈ multicross k n := by
   rw [mem_multicross]
   intro j l
-  have hconst (q : Fin n) : PowerSeries.constantCoeff (z.1.1 q) = 0 :=
-    multicross_constantCoeff_eq_zero_of_mem_maximalIdeal k n i₀ q z.1 z.2
+  have hconst (q : Fin n) : PowerSeries.constantCoeff (z.val.val q) = 0 :=
+    multicross_constantCoeff_eq_zero_of_mem_maximalIdeal k n i₀ q z.val z.property
   by_cases hj : j = i
   · subst j
     by_cases hl : l = i
@@ -357,7 +357,7 @@ private noncomputable def multicrossBranchProjection
     (k : Type u) [Field k] (n : ℕ) (i₀ i : Fin n) [IsLocalRing ↥(multicross k n)] :
     maximalIdeal ↥(multicross k n) →ₗ[↥(multicross k n)] ↥(multicross k n) := by
   refine
-    { toFun := fun z => ⟨(fun j => if j = i then z.1.1 j else 0),
+    { toFun := fun z => ⟨(fun j => if j = i then z.val.val j else 0),
         multicross_supported_mem k n i₀ i z⟩
       map_add' := ?_
       map_smul' := ?_ }
@@ -507,16 +507,16 @@ private theorem multicross_gorenstein_not_of_three_le
     simpa [LinearMap.comp_apply, w₂, he₀₂, he₁₂, smul_eq_mul] using h.symm
   have hval₂' : (0 : A) = multicrossBranchX k n i₂ * c := by
     simpa [smul_eq_mul] using hval₂.trans (hφsmul (multicrossBranchX k n i₂))
-  have hc₂ : PowerSeries.constantCoeff (c.1 i₂) = 0 := by
+  have hc₂ : PowerSeries.constantCoeff (c.val i₂) = 0 := by
     rw [← coeff_one_multicrossBranchX_mul k n i₂ c, ← hval₂']
     simp
   have hc : c ∈ m := by
     refine (mem_maximalIdeal_multicross_iff k n i₀ _).2 ?_
-    rw [c.2 i₀ i₂]
+    rw [c.property i₀ i₂]
     exact hc₂
   have hmemX (i : Fin n) (x : A)
       (hx : x * multicrossBranchX k n i = φ.hom (multicrossBranchX k n i)) : x ∈ m := by
-    have h := congrArg (fun q : A => PowerSeries.coeff 1 (q.1 i))
+    have h := congrArg (fun q : A => PowerSeries.coeff 1 (q.val i))
       (hx.trans ((hφsmul _).trans (smul_eq_mul _ _)))
     rw [coeff_one_mul_multicrossBranchX, coeff_one_multicrossBranchX_mul] at h
     refine (mem_maximalIdeal_multicross_iff k n i _).2 ?_

@@ -207,8 +207,8 @@ theorem isZero_exteriorPower_fin_of_lt (r n : ℕ) (hn : r < n) :
     IsZero (ModuleCat.of A (⋀[A]^n (Fin r → A))) := by
   classical
   have hEmpty : IsEmpty (Set.powersetCard (Fin r) n) := ⟨fun s ↦ by
-    have hcard : s.1.card ≤ r := by simpa using (Finset.card_le_univ s.1)
-    have hsize : s.1.card = n := s.prop
+    have hcard : s.val.card ≤ r := by simpa using (Finset.card_le_univ s.val)
+    have hsize : s.val.card = n := s.prop
     omega⟩
   exact ModuleCat.isZero_iff_subsingleton.mpr ⟨fun _ _ ↦
     (Stacks.RegularSequence.wedgeBasis A r n).repr.injective
@@ -613,10 +613,10 @@ noncomputable def moduleAlternatingCechFunctor {r : ℕ} (f : Fin r → A) :
     funext i
     apply Subtype.ext
     funext y
-    change IsLocalizedModule.map y.1.asIdeal.primeCompl
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl M)
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl M) LinearMap.id
-        ((x.1 i).1 y) = (x.1 i).1 y
+    change IsLocalizedModule.map y.val.asIdeal.primeCompl
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl M)
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl M) LinearMap.id
+        ((x.val i).val y) = (x.val i).val y
     rw [IsLocalizedModule.map_id]
     rfl
   map_comp {M N P} (g : M ⟶ N) (h : N ⟶ P) := by
@@ -628,21 +628,21 @@ noncomputable def moduleAlternatingCechFunctor {r : ℕ} (f : Fin r → A) :
     funext i
     apply Subtype.ext
     funext y
-    change IsLocalizedModule.map y.1.asIdeal.primeCompl
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl M)
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl P)
-        (ModuleCat.Hom.hom h ∘ₗ ModuleCat.Hom.hom g) ((x.1 i).1 y) =
-      IsLocalizedModule.map y.1.asIdeal.primeCompl
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl N)
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl P) (ModuleCat.Hom.hom h)
-        (IsLocalizedModule.map y.1.asIdeal.primeCompl
-          (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl M)
-          (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl N) (ModuleCat.Hom.hom g)
-          ((x.1 i).1 y))
-    rw [IsLocalizedModule.map_comp' y.1.asIdeal.primeCompl
-      (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl M)
-      (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl N)
-      (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl P)
+    change IsLocalizedModule.map y.val.asIdeal.primeCompl
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl M)
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl P)
+        (ModuleCat.Hom.hom h ∘ₗ ModuleCat.Hom.hom g) ((x.val i).val y) =
+      IsLocalizedModule.map y.val.asIdeal.primeCompl
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl N)
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl P) (ModuleCat.Hom.hom h)
+        (IsLocalizedModule.map y.val.asIdeal.primeCompl
+          (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl M)
+          (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl N) (ModuleCat.Hom.hom g)
+          ((x.val i).val y))
+    rw [IsLocalizedModule.map_comp' y.val.asIdeal.primeCompl
+      (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl M)
+      (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl N)
+      (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl P)
       (ModuleCat.Hom.hom g) (ModuleCat.Hom.hom h)]
     rfl
 
@@ -665,9 +665,9 @@ instance moduleAlternatingCechFunctor_preservesZeroMorphisms {r : ℕ} (f : Fin 
     funext i
     apply Subtype.ext
     funext y
-    change IsLocalizedModule.map y.1.asIdeal.primeCompl
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl M)
-        (LocalizedModule.mkLinearMap y.1.asIdeal.primeCompl N) 0 ((x.1 i).1 y) = 0
+    change IsLocalizedModule.map y.val.asIdeal.primeCompl
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl M)
+        (LocalizedModule.mkLinearMap y.val.asIdeal.primeCompl N) 0 ((x.val i).val y) = 0
     simp
 
 /-- The colimit of the Koszul Hom complexes, as a functor of the coefficient module, preserves

@@ -51,7 +51,6 @@ universe u
 
 namespace Stacks.Chow.GenuineChern
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable (C : ChowSituation.{u})
 

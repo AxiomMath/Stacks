@@ -75,21 +75,21 @@ theorem tmul_app_congr {i j j' q k : ℤ} (hj : i + d = j) (hj' : i + d = j') (h
 /-- The bilinear map `(x, y) ↦ f(x) ⊗ y` from `P^p × N^q` into degree `k` of `P' ⊗_A N`, for
 a homomorphism `f : P → P'` homogeneous of degree `d`, `p + q = n` and `n + d = k`. -/
 noncomputable def ofHomOfDegreeApp {n k : ℤ} (hk : n + d = k) (p : TensorIndex n) :
-    Stacks.BilinearMap (P.piece p.1.1).val (N.piece p.1.2).val (gradedTensor P' N k).val :=
+    Stacks.BilinearMap (P.piece p.val.1).val (N.piece p.val.2).val (gradedTensor P' N k).val :=
   PresheafOfModules.toBilinear
-    (PresheafOfModules.tensorHom (f.app p.1.1 (p.1.1 + d) rfl).val (𝟙 (N.piece p.1.2).val) ≫
-      tensorSumι P' N (⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩ : TensorIndex k) ≫
+    (PresheafOfModules.tensorHom (f.app p.val.1 (p.val.1 + d) rfl).val (𝟙 (N.piece p.val.2).val) ≫
+      tensorSumι P' N (⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩ : TensorIndex k) ≫
         gradedTensorπ P' N k ≫ gradedTensorUnit P' N k)
 
 /-- `SheafOfModules.RelativeTensor.ofHomOfDegreeApp` sends `(x, y)` to the local section
 `f(x) ⊗ y`. -/
 theorem ofHomOfDegreeApp_app {n k : ℤ} (hk : n + d = k) (p : TensorIndex n) (X : Cᵒᵖ)
-    (x : (P.piece p.1.1).val.obj X) (y : (N.piece p.1.2).val.obj X) :
+    (x : (P.piece p.val.1).val.obj X) (y : (N.piece p.val.2).val.obj X) :
     (ofHomOfDegreeApp f N hk p).app X x y =
-      tmul P' N k ⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩ X
-        ((f.app p.1.1 (p.1.1 + d) rfl).val.app X x) y :=
+      tmul P' N k ⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩ X
+        ((f.app p.val.1 (p.val.1 + d) rfl).val.app X x) y :=
   congrArg (fun z ↦ PresheafOfModules.Hom.app (tensorSumι P' N
-      (⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩ : TensorIndex k) ≫
+      (⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩ : TensorIndex k) ≫
         gradedTensorπ P' N k ≫ gradedTensorUnit P' N k) X z)
     (PresheafOfModules.tensorHom_tmul _ _ X x y)
 
@@ -100,28 +100,28 @@ noncomputable def Balanced.ofHomOfDegree {n k : ℤ} (hk : n + d = k) :
   app p := ofHomOfDegreeApp f N hk p
   balanced i X x a y := by
     rw [ofHomOfDegreeApp_app, ofHomOfDegreeApp_app]
-    have hi := i.2
-    have e₁ := tmul_app_congr f N (i := i.1.1 + i.1.2.1) (j := i.1.1 + i.1.2.1 + d)
-      (j' := i.1.1 + d + i.1.2.1) (q := i.1.2.2) (k := k) rfl (by omega) (by omega) (by omega)
-      X (P.smul i.1.1 i.1.2.1 X x a) y
-    have e₂ := f.map_mul i.1.1 (i.1.1 + d) rfl i.1.2.1 X x a
-    have e₃ : tmul P' N k ⟨(i.1.1 + d + i.1.2.1, i.1.2.2), by omega⟩ X
-        (P'.smul (i.1.1 + d) i.1.2.1 X ((f.app i.1.1 (i.1.1 + d) rfl).val.app X x) a) y =
-      tmul P' N k ⟨(i.1.1 + d, i.1.2.1 + i.1.2.2), by omega⟩ X
-        ((f.app i.1.1 (i.1.1 + d) rfl).val.app X x) (N.smul i.1.2.1 i.1.2.2 X a y) :=
-      (tmulBalanced P' N k).balanced (⟨(i.1.1 + d, i.1.2.1, i.1.2.2), by
-        change i.1.1 + d + i.1.2.1 + i.1.2.2 = k; omega⟩ : RelationIndex k) X
-        ((f.app i.1.1 (i.1.1 + d) rfl).val.app X x) a y
+    have hi := i.property
+    have e₁ := tmul_app_congr f N (i := i.val.1 + i.val.2.1) (j := i.val.1 + i.val.2.1 + d)
+      (j' := i.val.1 + d + i.val.2.1) (q := i.val.2.2) (k := k) rfl (by omega) (by omega) (by omega)
+      X (P.smul i.val.1 i.val.2.1 X x a) y
+    have e₂ := f.map_mul i.val.1 (i.val.1 + d) rfl i.val.2.1 X x a
+    have e₃ : tmul P' N k ⟨(i.val.1 + d + i.val.2.1, i.val.2.2), by omega⟩ X
+        (P'.smul (i.val.1 + d) i.val.2.1 X ((f.app i.val.1 (i.val.1 + d) rfl).val.app X x) a) y =
+      tmul P' N k ⟨(i.val.1 + d, i.val.2.1 + i.val.2.2), by omega⟩ X
+        ((f.app i.val.1 (i.val.1 + d) rfl).val.app X x) (N.smul i.val.2.1 i.val.2.2 X a y) :=
+      (tmulBalanced P' N k).balanced (⟨(i.val.1 + d, i.val.2.1, i.val.2.2), by
+        change i.val.1 + d + i.val.2.1 + i.val.2.2 = k; omega⟩ : RelationIndex k) X
+        ((f.app i.val.1 (i.val.1 + d) rfl).val.app X x) a y
     refine e₁.trans (Eq.trans ?_ e₃)
     rw [e₂]
 
 /-- The bilinear maps of `SheafOfModules.RelativeTensor.Balanced.ofHomOfDegree` send `(x, y)` to
 the local section `f(x) ⊗ y`. -/
 theorem Balanced.ofHomOfDegree_app {n k : ℤ} (hk : n + d = k) (p : TensorIndex n) (X : Cᵒᵖ)
-    (x : (P.piece p.1.1).val.obj X) (y : (N.piece p.1.2).val.obj X) :
+    (x : (P.piece p.val.1).val.obj X) (y : (N.piece p.val.2).val.obj X) :
     ((Balanced.ofHomOfDegree f N hk).app p).app X x y =
-      tmul P' N k ⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩ X
-        ((f.app p.1.1 (p.1.1 + d) rfl).val.app X x) y :=
+      tmul P' N k ⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩ X
+        ((f.app p.val.1 (p.val.1 + d) rfl).val.app X x) y :=
   ofHomOfDegreeApp_app f N hk p X x y
 
 /-- **`- ⊗_A N` on homomorphisms of degree `d`.** The component `(P ⊗_A N)^n → (P' ⊗_A N)^k`,
@@ -135,10 +135,10 @@ noncomputable def gradedTensorMapRightOfDegree {n k : ℤ} (hk : n + d = k) :
 
 /-- The map of degree `d` induced by `f` sends the local section `x ⊗ y` to `f(x) ⊗ y`. -/
 theorem gradedTensorMapRightOfDegree_tmul {n k : ℤ} (hk : n + d = k) (p : TensorIndex n)
-    (X : Cᵒᵖ) (x : (P.piece p.1.1).val.obj X) (y : (N.piece p.1.2).val.obj X) :
+    (X : Cᵒᵖ) (x : (P.piece p.val.1).val.obj X) (y : (N.piece p.val.2).val.obj X) :
     PresheafOfModules.Hom.app (gradedTensorMapRightOfDegree f N hk).val X (tmul P N n p X x y) =
-      tmul P' N k ⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩ X
-        ((f.app p.1.1 (p.1.1 + d) rfl).val.app X x) y :=
+      tmul P' N k ⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩ X
+        ((f.app p.val.1 (p.val.1 + d) rfl).val.app X x) y :=
   (Balanced.desc_tmul P N _ p X x y).trans (Balanced.ofHomOfDegree_app f N hk p X x y)
 
 /-- **A homomorphism of degree `0` induces the map of `- ⊗_A N`.** If `f` is homogeneous of
@@ -149,7 +149,7 @@ theorem gradedTensorMapRightOfDegree_eq_gradedTensorMapRight (f : GradedHomOfDeg
     gradedTensorMapRightOfDegree f N (add_zero n) = gradedTensorMapRight h N n := by
   refine gradedTensor_hom_ext P N fun p X x y ↦ ?_
   refine (gradedTensorMapRightOfDegree_tmul f N (add_zero n) p X x y).trans ?_
-  refine (tmul_app_congr f N rfl (add_zero p.1.1) _ p.2 X x y).trans ?_
+  refine (tmul_app_congr f N rfl (add_zero p.val.1) _ p.property X x y).trans ?_
   rw [hf]
   exact (gradedTensorMapRight_tmul h N n p X x y).symm
 
@@ -176,13 +176,14 @@ theorem gradedTensorMapRightOfDegree_comp {P P' P'' : GradedModule.{t, m, m} A} 
   refine gradedTensor_hom_ext P N fun p X x y ↦ ?_
   refine (gradedTensorMapRightOfDegree_tmul (g.comp f) N _ p X x y).trans ?_
   rw [GradedHomOfDegree.comp_app]
-  refine (tmul_app_congr g N (i := p.1.1 + d) (j := p.1.1 + (d + e)) (j' := p.1.1 + d + e)
-    (by omega) rfl _ (by have := p.2; omega) X ((f.app p.1.1 (p.1.1 + d) rfl).val.app X x)
+  refine (tmul_app_congr g N (i := p.val.1 + d) (j := p.val.1 + (d + e)) (j' := p.val.1 + d + e)
+    (by omega) rfl _ (by have := p.property; omega) X
+        ((f.app p.val.1 (p.val.1 + d) rfl).val.app X x)
       y).trans ?_
   exact ((congrArg (PresheafOfModules.Hom.app (gradedTensorMapRightOfDegree g N hk).val X)
     (gradedTensorMapRightOfDegree_tmul f N hj p X x y)).trans
       (gradedTensorMapRightOfDegree_tmul g N hk
-        ⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩ X _ y)).symm
+        ⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩ X _ y)).symm
 
 end RelativeTensor
 

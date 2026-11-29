@@ -284,6 +284,9 @@ The `HasProduct` arguments are irrelevant to this, `HasLimit` being a `Prop`.
 * [Stacks Project, Tag 0999](https://stacks.math.columbia.edu/tag/0999)
 -/
 
+attribute [local instance]
+  Stacks.Algebraization.isRightAdjoint_ι_isDerivedComplete_idealSheafSiteSubmodule
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

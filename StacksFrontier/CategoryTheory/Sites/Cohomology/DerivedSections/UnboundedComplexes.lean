@@ -46,8 +46,9 @@ That `RF` is exact is stated for the canonical shift-commutation of
 `F^• ⟶ I^•`.
 
 The direct image is that of a morphism of ringed topoi in the sense of
-`AlgebraicGeometry.RingedToposHom`, out of the ringed topos underlying the ringed site; the
-functor `Rf_*` itself is `Stacks.Cohomology.DerivedPushforward.derivedPushforward`.
+`AlgebraicGeometry.RingedToposHom`, out of the ringed site itself, a ringed topos being the
+ringed site presenting it; the functor `Rf_*` itself is
+`Stacks.Cohomology.DerivedPushforward.derivedPushforward`.
 
 ## References
 
@@ -89,8 +90,9 @@ def globalSectionsSubmodule
     rfl
   smul_mem' := by
     intro r s hs U V f
-    change M.val.map f (r.1 U • s U) = r.1 V • s V
-    have hr : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map f (r.1 U) = r.1 V := r.2 f
+    change M.val.map f (r.val U • s U) = r.val V • s V
+    have hr : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map f (r.val
+        U) = r.val V := r.property f
     rw [PresheafOfModules.map_smul, hs f, hr]
     rfl
 
@@ -100,10 +102,10 @@ def globalSectionsModule :
       ModuleCat.{u} (globalSectionsRing X) where
   obj M := ModuleCat.of _ (globalSectionsSubmodule X M)
   map {M N} φ := ModuleCat.ofHom
-    { toFun := fun s => ⟨fun U => φ.val.app U (s.1 U), fun U V f => by
-        change N.val.map f (φ.val.app U (s.1 U)) = φ.val.app V (s.1 V)
-        rw [← s.2 f]
-        exact (PresheafOfModules.naturality_apply φ.val f (s.1 U)).symm⟩
+    { toFun := fun s => ⟨fun U => φ.val.app U (s.val U), fun U V f => by
+        change N.val.map f (φ.val.app U (s.val U)) = φ.val.app V (s.val V)
+        rw [← s.property f]
+        exact (PresheafOfModules.naturality_apply φ.val f (s.val U)).symm⟩
       map_add' := fun s t => Subtype.ext (funext fun U => map_add _ _ _)
       map_smul' := fun r s => Subtype.ext (funext fun U => (φ.val.app U).hom.map_smul _ _) }
   map_id M := by
@@ -243,8 +245,8 @@ theorem ringedSite_unboundedComplexes
             (op U)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
           DerivedCategory.Qh).HasRightDerivedFunctor
             (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))) ∧
-      (∀ (Y : RingedTopos.{u, u, u})
-          (f : RingedToposHom ({ C := X.C, J := X.J, O := X.O } : RingedTopos.{u, u, u}) Y),
+      (∀ (Y : RingedSite.{u, u, u})
+          (f : RingedToposHom X Y),
         (DerivedPushforward.pushforwardOnHomotopy f).HasRightDerivedFunctor
           (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))) := by
   refine ⟨⟨inferInstance, inferInstance, isSeparator_sigma_extensionByZero X, inferInstance⟩,

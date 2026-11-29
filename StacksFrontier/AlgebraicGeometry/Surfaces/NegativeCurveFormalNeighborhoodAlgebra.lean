@@ -275,7 +275,7 @@ public theorem isLocalRing_of_le_mul_sup (hc : 1 ≤ c) (hg : ∀ i, g i ∈ F 1
     (hfield : IsField (A ⧸ F 1)) : IsLocalRing A := by
   have hcomp := hF.isAdicComplete_of_le_mul_sup g c hc hg hstep
   have hmax : (F 1).IsMaximal := Ideal.Quotient.maximal_of_isField _ hfield
-  have hjac := hcomp.le_jacobson_bot
+  have hjac := hcomp.le_jacobson.trans_eq Ideal.jacobson_bot.symm
   rw [← hF.eq_one_of_le_mul_sup g c hg hstep] at hjac
   refine IsLocalRing.of_unique_max_ideal ⟨F 1, hmax, fun M hM => ?_⟩
   exact (hmax.eq_of_le hM.ne_top (hjac.trans (sInf_le ⟨bot_le, hM⟩))).symm

@@ -141,7 +141,10 @@ theorem equalizerSieve_divisorPresheafMap_mem (W : X.Etale)
     (hs : (closedPointDivisorMap.{u, v} fX).hom.app (op W) s = 0) :
     Presheaf.equalizerSieve
       (genericFibreDivisorPresheafMap.{u, v} (U := W) (X := X) s) 0 ∈
-        X.smallEtaleTopology W := by
+        X.smallEtaleTopology W :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} X
+  by
   have : Presheaf.IsLocallyInjective X.smallEtaleTopology
       (closedPointDivisorSheaf.fromPresheafCoproduct.{u, v} X) :=
     Sheaf.isLocallyInjective_sigmaPresheafComparison (closedPointSkyscraper.{u, v} X)
@@ -268,7 +271,9 @@ theorem isLocallySurjective_kernelLift :
 theorem exact_fundamentalSequence :
     (ShortComplex.mk (multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X))
       (closedPointDivisorMap.{u, v} fX)
-      (comparison_comp_closedPointDivisorMap.{u, v} fX)).Exact := by
+      (comparison_comp_closedPointDivisorMap.{u, v} fX)).Exact :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  by
   rw [ShortComplex.exact_iff_epi_kernel_lift]
   have := isLocallySurjective_kernelLift.{u, v} fX
   infer_instance

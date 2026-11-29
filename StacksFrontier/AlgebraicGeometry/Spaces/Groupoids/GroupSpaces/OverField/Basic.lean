@@ -478,7 +478,7 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_dense_isOpen_forall_finite_isAffi
     have hch : ∀ x ∈ s, ∃ U ∈ F, x ∈ (U : Set X) := fun x hx => by
       simpa using hsD hx
     choose g hgF hgx using hch
-    let t : Set X.Opens := Set.range fun x : s => g x.1 x.2
+    let t : Set X.Opens := Set.range fun x : s => g x.val x.property
     have : Finite s := hs.to_subtype
     have ht : t.Finite := Set.finite_range _
     refine ⟨⨆ U ∈ t, U, ?_, fun x hx => ?_⟩

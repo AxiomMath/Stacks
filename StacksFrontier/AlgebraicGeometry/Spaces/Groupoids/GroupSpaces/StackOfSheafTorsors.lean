@@ -5,6 +5,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Category
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupSpaces.CategoryOfSheafTorsors
 public import StacksFrontier.CategoryTheory.Sites.InheritedTopology.Stack
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Torsors for a group object over a sheaf form a stack in groupoids

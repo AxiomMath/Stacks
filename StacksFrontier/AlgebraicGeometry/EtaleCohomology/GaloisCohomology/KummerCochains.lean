@@ -87,7 +87,7 @@ theorem exists_dOne_eq_kummer [IsSepClosed Ω] (p : ℕ) (hp : p.Prime) [NeZero 
   have : NeZero p := ⟨hp.ne_zero⟩
   set e : ZMod p ≃+ Additive (Subgroup.zpowers ζ) := hζ.zmodEquivZPowers with hedef
   set ε : ZMod p → Ωˣ := fun k ↦ ((Additive.toMul (e k) : Subgroup.zpowers ζ) : Ωˣ) with hεdef
-  have hεmem : ∀ k, ε k ∈ Subgroup.zpowers ζ := fun k ↦ (Additive.toMul (e k)).2
+  have hεmem : ∀ k, ε k ∈ Subgroup.zpowers ζ := fun k ↦ (Additive.toMul (e k)).property
   have hεmul : ∀ k l, ε (k + l) = ε k * ε l := fun k l ↦ by
     simp only [hεdef, map_add, toMul_add, Subgroup.coe_mul]
   have hεinj : Function.Injective ε := fun k l hkl ↦

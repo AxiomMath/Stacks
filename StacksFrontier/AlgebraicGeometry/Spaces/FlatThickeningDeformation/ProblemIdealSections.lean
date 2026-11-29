@@ -63,12 +63,10 @@ universe u
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.1}
-  (hZ : IsFirstOrderThickening B S hS Y' Z.1) {X : AlgebraicSpaces B S hS}
-  (g : X ⟶ (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS))
+  {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
+  (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
+  (g : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the small étale site is slow
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_ProblemIdealSections
@@ -76,8 +74,6 @@ local instance (priority := high) hasLimitsOfShape_discrete_ProblemIdealSections
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the small étale site is slow
 /-- Discrete limits indexed by `Type` of presheaves of sets on the small étale site (instance
 search times out without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete₀_ProblemIdealSections
@@ -85,8 +81,6 @@ local instance (priority := high) hasLimitsOfShape_discrete₀_ProblemIdealSecti
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of sheaves on the small étale site is slow
 /-- Discrete limits of sheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasDiscreteLimits_topos_ProblemIdealSections
@@ -111,39 +105,43 @@ local instance (priority := high) hasTerminal_topos_ProblemIdealSections
 /-- **The section `g⁻¹t` of the ideal of the problem** attached to a global section `t` of the
 conormal module: the inverse image of `t`, read through `g⁻¹𝒪_Z = g⁻¹(1) ⟶ g⁻¹𝒞`. -/
 def problemIdealSection
-    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ :
+    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ :
       AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS Y' Z) :
-    SheafOfModules.unit (pullbackRingSheaf (SmallEtale.topology B S hS X.1)
+    SheafOfModules.unit (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
         (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)) ⟶
+          (smallEtaleRingedTopos B S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)) ⟶
       (problem g hZ).I :=
-  (pullbackModuleUnitIso (SmallEtale.topology B S hS X.1)
+  (pullbackModuleUnitIso (SmallEtale.topology B S hS X.obj)
       (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)).hom ≫
-    (pullbackModuleFunctor (SmallEtale.topology B S hS X.1)
+        (smallEtaleRingedTopos B S hS
+            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).hom ≫
+    (pullbackModuleFunctor (SmallEtale.topology B S hS X.obj)
       (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)).map t
+        (smallEtaleRingedTopos B S hS
+            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).map t
 
 /-- **The prescribed map on the section `g⁻¹t`**: it is the pulled-back section `g^*t`, on the unit
 section over every object (Stacks 03CZ). -/
 theorem problem_c_problemIdealSection
-    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ :
+    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ :
       AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS Y' Z)
-    (V : (SmallEtale B S hS X.1)ᵒᵖ) :
+    (V : (SmallEtale B S hS X.obj)ᵒᵖ) :
     (problem g hZ).c.val.app V ((problemIdealSection hZ g t).val.app V
-        (1 : (pullbackRingSheaf (SmallEtale.topology B S hS X.1)
+        (1 : (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
           (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
-            (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)).obj.obj V)) =
+            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).obj.obj V)) =
       (modulePullbackGlobalSection B S hS g t).val.app V
         (1 : (structureRingSheaf B S hS X).obj.obj V) := by
-  have h := congrArg (fun m => m.val.app V (1 : (pullbackRingSheaf (SmallEtale.topology B S hS X.1)
+  have h := congrArg (fun m =>
+      m.val.app V (1 : (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
           (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
-            (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)).obj.obj V))
+            (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).obj.obj V))
     (inverseImageModulesUnitIso_hom_comp_map_comp_extendScalarsFSharpAdjunction_unit B S hS g t)
   refine h.trans ?_
   exact congrArg (fun y => (modulePullbackGlobalSection B S hS g t).val.app V y)
@@ -154,7 +152,7 @@ module of rank one: `g⁻¹t` followed by `c` is the pulled-back section `g^*t`,
 `g⁻¹𝒪_Z` (`AlgebraicGeometry.Space.FlatThickeningDeformation.problem_c_problemIdealSection` on
 sections). -/
 theorem problemIdealSection_comp_problem_c
-    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ :
+    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ :
       AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS Y' Z) :
     problemIdealSection hZ g t ≫ (problem g hZ).c =
       unitToRestrictScalarsUnit ((sheafCompose (smallEtaleRingedTopos B S hS X).J
@@ -168,37 +166,41 @@ theorem problemIdealSection_comp_problem_c
 /-- **The inclusion of the ideal on the section `g⁻¹t`**, on underlying sheaves of sets: the
 inverse image along `g` of the image of `t` in `t⁻¹𝒪_{Y'}`. -/
 theorem ringOneHom_comp_map_problemIdealSection_comp_map_inclSheafSets
-    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ :
+    (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ :
       AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS Y' Z) :
-    ringOneHom (pullbackRingSheaf (SmallEtale.topology B S hS X.1)
+    ringOneHom (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
         (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)) ≫
-      (moduleSheafFunctor (pullbackRingSheaf (SmallEtale.topology B S hS X.1)
+          (smallEtaleRingedTopos B S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)) ≫
+      (moduleSheafFunctor (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
         (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedTopos B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O))).map
-        ((pullbackModuleUnitIso (SmallEtale.topology B S hS X.1)
+          (smallEtaleRingedTopos B S hS
+              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O))).map
+        ((pullbackModuleUnitIso (SmallEtale.topology B S hS X.obj)
           (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
           (Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedTopos B S hS
-              (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)).hom ≫
-          (pullbackModuleFunctor (SmallEtale.topology B S hS X.1)
+              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).hom ≫
+          (pullbackModuleFunctor (SmallEtale.topology B S hS X.obj)
             (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
             (Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedTopos B S hS
-                (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O)).map t) ≫
+                (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).map t) ≫
       (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage.map
         (baseExtension hZ).inclSheafSets =
     (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage.globalSectionMap
-      (ringOneHom (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)) ≫
+      (ringOneHom
+          (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ≫
         (moduleSheafFunctor (structureRingSheaf B S hS
-          (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS))).map t ≫
+          (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map t ≫
         (baseExtension hZ).inclSheafSets) := by
-  have h₁ := ringOneHom_comp_map_pullbackModuleUnitIso_hom_comp_map (SmallEtale.topology B S hS X.1)
+  have h₁ := ringOneHom_comp_map_pullbackModuleUnitIso_hom_comp_map (SmallEtale.topology B S
+      hS X.obj)
     (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)).O) t
+      (smallEtaleRingedTopos B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O) t
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) h₁).trans ?_
   exact Functor.globalSectionMap_comp

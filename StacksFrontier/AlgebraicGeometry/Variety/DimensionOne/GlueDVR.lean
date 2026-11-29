@@ -70,7 +70,7 @@ private lemma inv_mem_of_isUnit {K : Type*} [Field K] {T : Subring K} {x : T}
   obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hx
   have h : (x : K) * y = 1 := by simpa using congrArg Subtype.val hy
   rw [← eq_inv_of_mul_eq_one_right h]
-  exact y.2
+  exact y.property
 
 private lemma coe_units_zpow {K : Type*} [Field K] {T : Subring K} (q : Tˣ) (n : ℤ) :
     (((q ^ n : Tˣ) : T) : K) = ((q : T) : K) ^ n := by
@@ -108,8 +108,7 @@ private lemma pos_of_eq_unit_mul_pow {R : Type*} [CommRing R] [IsLocalRing R] {u
 private lemma isUnit_add_of_mem_jacobson {A : Type*} [CommRing A] {x u : A}
     (hx : x ∈ Ring.jacobson A) (hu : IsUnit u) : IsUnit (x + u) := by
   obtain ⟨u, rfl⟩ := hu
-  have hx' : x ∈ Ideal.jacobson (⊥ : Ideal A) := by rwa [Ideal.jacobson_bot]
-  convert ((Ideal.mem_jacobson_bot.mp hx') ↑u⁻¹).mul u.isUnit using 1
+  convert ((Ring.mem_jacobson_iff.mp hx) ↑u⁻¹).mul u.isUnit using 1
   simp [add_mul, mul_assoc]
 
 private lemma exists_unit_quad_mem_jacobson {A : Type*} [CommRing A]
@@ -183,12 +182,12 @@ private noncomputable def dvrValuationSubring :
     · left
       change z ∈ Set.range (algebraMap S.B S.K) at hz
       obtain ⟨b, rfl⟩ := hz
-      exact b.2
+      exact b.property
     · right
       change z⁻¹ ∈ Set.range (algebraMap S.B S.K) at hz
       obtain ⟨b, hb⟩ := hz
       rw [← hb]
-      exact b.2)
+      exact b.property)
 
 private lemma dvr_subring_ne_top : S.B ≠ ⊤ := by
   intro h
@@ -212,7 +211,7 @@ private lemma coe_inv_not_mem_B (hAB : S.A ≤ S.B) (xA : S.A) (hxA : (xA : S.K)
   intro hinv
   refine dvr_subring_ne_top S (top_unique fun z _ => ?_)
   obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.surj (Submonoid.powers xA) z
-  obtain ⟨n, hn⟩ := Submonoid.mem_powers_iff _ _ |>.mp s.2
+  obtain ⟨n, hn⟩ := Submonoid.mem_powers_iff _ _ |>.mp s.property
   have hsK : ((s : S.A) : S.K) = (xA : S.K) ^ n := by
     rw [← hn]
     simp
@@ -222,7 +221,7 @@ private lemma coe_inv_not_mem_B (hAB : S.A ≤ S.B) (xA : S.A) (hxA : (xA : S.K)
   have hz : z = (a : S.K) * ((xA : S.K)⁻¹) ^ n := by
     rw [← hs', inv_pow, mul_assoc, mul_inv_cancel₀ (pow_ne_zero n hxA), mul_one]
   rw [hz]
-  exact S.B.mul_mem (hAB a.2) (S.B.pow_mem hinv n)
+  exact S.B.mul_mem (hAB a.property) (S.B.pow_mem hinv n)
 
 private lemma ofPrime_comap_maximalIdeal_le (hAB : S.A ≤ S.B) :
     LocalSubring.ofPrime S.A ((IsLocalRing.maximalIdeal S.B).comap (Subring.inclusion hAB)) ≤
@@ -233,12 +232,13 @@ private lemma ofPrime_comap_maximalIdeal_le (hAB : S.A ≤ S.B) :
     infer_instance
   let gB : Localization.AtPrime pI →+* S.B :=
     IsLocalization.lift (M := pI.primeCompl) (S := Localization.AtPrime pI)
-      (g := Subring.inclusion hAB) fun s => IsLocalRing.notMem_maximalIdeal.mp fun hs => s.2 hs
+      (g := Subring.inclusion
+          hAB) fun s => IsLocalRing.notMem_maximalIdeal.mp fun hs => s.property hs
   have hgmap : (IsLocalRing.maximalIdeal (Localization.AtPrime pI)).map gB ≤
       IsLocalRing.maximalIdeal S.B := by
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal pI, Ideal.map_map, IsLocalization.lift_comp]
     exact Ideal.map_le_iff_le_comap.mpr le_rfl
-  have hgLocal : IsLocalHom gB := ((IsLocalRing.local_hom_TFAE gB).out 3 1).mp hgmap
+  have hgLocal : IsLocalHom gB := ((IsLocalRing.local_hom_tfae gB).out 3 1).mp hgmap
   let fK : Localization.AtPrime pI →+* S.K :=
     IsLocalization.lift (M := pI.primeCompl) (S := Localization.AtPrime pI)
       (g := S.A.subtype) (by simp [Ideal.primeCompl, not_imp_not])
@@ -292,7 +292,7 @@ theorem exists_maximalIdeal_localization_le_of_units_mem_inf
   have := dimensionLEOne_A S
   have : IsLocalization (Submonoid.powers xA) S.K :=
     Ring.isLocalization_powers_of_ne_zero_of_mem_jacobson xA hxAne hxAj
-  let xB : S.B := ⟨(xA : S.K), hAB xA.2⟩
+  let xB : S.B := ⟨(xA : S.K), hAB xA.property⟩
   have hxBmax : xB ∈ IsLocalRing.maximalIdeal S.B := by
     by_contra hnot
     exact coe_inv_not_mem_B S hAB xA (fun h => hxAne (Subtype.ext h))
@@ -400,19 +400,19 @@ private theorem dvr_pow_clears_denominator (u : S.B)
   have hk : 0 < k := pos_of_eq_unit_mul_pow hu rfl
   obtain ⟨⟨a, b⟩, hz⟩ := IsLocalization.surj (nonZeroDivisors (S.B)) z
   obtain ⟨m, hm⟩ := IsDiscreteValuationRing.associated_pow_irreducible
-    (R := S.B) (x := b.1) (by simp) hπ
+    (R := S.B) (x := b.val) (by simp) hπ
   obtain ⟨c, hc⟩ := hm.dvd.trans (pow_dvd_pow_of_dvd ((dvd_pow_self π hk.ne').mul_left _) m)
   refine ⟨m, ?_⟩
-  have hcK : (b.1 : S.K) * (c : S.K) = ((↑v * π ^ k : S.B) ^ m : S.K) := by
-    change (algebraMap (S.B) S.K b.1) * (algebraMap (S.B) S.K c) =
+  have hcK : (b.val : S.K) * (c : S.K) = ((↑v * π ^ k : S.B) ^ m : S.K) := by
+    change (algebraMap (S.B) S.K b.val) * (algebraMap (S.B) S.K c) =
       algebraMap (S.B) S.K ((↑v * π ^ k : S.B) ^ m)
     simpa only [map_mul] using (congrArg (algebraMap (S.B) S.K) hc).symm
-  change z * (b.1 : S.K) = (a : S.K) at hz
+  change z * (b.val : S.K) = (a : S.K) at hz
   have heq : ((a * c : S.B) : S.K) = ((↑v * π ^ k : S.B) ^ m : S.K) * z := by
     calc
       ((a * c : S.B) : S.K) = (a : S.K) * (c : S.K) := by simp
-      _ = (z * (b.1 : S.K)) * (c : S.K) := by rw [hz]
-      _ = z * ((b.1 : S.K) * (c : S.K)) := by ring
+      _ = (z * (b.val : S.K)) * (c : S.K) := by rw [hz]
+      _ = z * ((b.val : S.K) * (c : S.K)) := by ring
       _ = ((↑v * π ^ k : S.B) ^ m : S.K) * z := by rw [hcK]; ring
   rw [← heq]
   exact SetLike.coe_mem (a * c)
@@ -459,13 +459,14 @@ private lemma isLocalization_away_B (x : S.R) (xA : S.A) (xB : S.Bˣ)
     exact Units.isUnit xB
   · intro b
     obtain ⟨⟨p, d⟩, hbd⟩ := IsLocalization.surj (nonZeroDivisors S.A) (b : S.K)
-    have hbd' : (b : S.K) * (d.1 : S.K) = (p : S.K) := hbd
-    obtain ⟨n, hspan⟩ := Ring.exists_pow_mem_span_singleton hxAJac (nonZeroDivisors.ne_zero d.2)
+    have hbd' : (b : S.K) * (d.val : S.K) = (p : S.K) := hbd
+    obtain ⟨n,
+        hspan⟩ := Ring.exists_pow_mem_span_singleton hxAJac (nonZeroDivisors.ne_zero d.property)
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.mp hspan
-    have hcK : (xA : S.K) ^ n = (d.1 : S.K) * c := by
+    have hcK : (xA : S.K) ^ n = (d.val : S.K) * c := by
       simpa using congrArg (fun q : S.A => (q : S.K)) hc
     have hclears : (xA : S.K) ^ n * (b : S.K) ∈ S.A := by
-      rw [hcK, mul_comm (d.1 : S.K), mul_assoc, mul_comm (d.1 : S.K), hbd']
+      rw [hcK, mul_comm (d.val : S.K), mul_assoc, mul_comm (d.val : S.K), hbd']
       exact SetLike.coe_mem (c * p)
     have hclearsB : (xA : S.K) ^ n * (b : S.K) ∈ S.B := by
       rw [hxK]
@@ -592,7 +593,7 @@ public theorem range_specMap_R_A_union_R_B_of_unit_not_mem_R
   simp only [Set.mem_union, Set.mem_univ, iff_true]
   by_cases hr : r ∈ p.asIdeal
   · exact Or.inr fun hx =>
-      p.2.ne_top (Ideal.eq_top_of_isUnit_mem _ (p.asIdeal.add_mem hr hx) hsumR)
+      p.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ (p.asIdeal.add_mem hr hx) hsumR)
   · exact Or.inl hr
 
 /-- If a unit of `A` lies outside `R`, multiplication identifies `A ⊗[R] B` with the

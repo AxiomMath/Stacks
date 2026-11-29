@@ -159,7 +159,6 @@ private noncomputable def restrictCochainLinearMap
     intro x
     rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restriction of scalars on Hom complexes commutes with the Hom differential. -/
 private noncomputable def homComplexRestrictScalarsMap
     (K L : CochainComplex (ModuleCat.{uM} A) ℤ) :
@@ -768,7 +767,7 @@ public theorem quasiIso_homComplexChangeOfRingsMap_of_kFlat
     (HomologicalComplex.quasiIso (ModuleCat.{max uR uA uM} R) (.up ℤ))
     (HomologicalComplex.quasiIso (ModuleCat.{max uR uA uM} A) (.up ℤ))
     α (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapDerivedCategoryFactors
-  exact quasiIso_homComplexChangeOfRingsMap f K J I q F α b.1 b.2 hK
+  exact quasiIso_homComplexChangeOfRingsMap f K J I q F α b.val b.property hK
 
 end ChangeOfRingsCohomology
 

@@ -92,7 +92,7 @@ private theorem mono_of_mono_map_of_faithful {C D : Type*} [Category C] [Categor
 /-! ### Multiplication by the canonical section -/
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.1)
+    (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.obj)
     (hD : IsEffectiveCartierDivisor B S hS X D)
 
 /-- Multiplication by the canonical section `1_D`, as a morphism `𝒪_X ⟶ 𝒪_X(D)` of
@@ -105,7 +105,7 @@ noncomputable abbrev canonicalSectionHom :
 /-- The evaluation pairing `𝒪_X(D) ⊗_{𝒪_X} 𝓘_D ⟶ 𝒪_X` sends `1_D ⊗ t` to `t`: the canonical
 section corresponds, under the identification of `𝒪_X(D)` with `SheafHom_{𝒪_X}(𝓘_D, 𝒪_X)`, to
 the inclusion `𝓘_D ⟶ 𝒪_X`. -/
-theorem tensorPairing_canonicalSection_tmul (W : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem tensorPairing_canonicalSection_tmul (W : (SmallEtale B S hS X.obj)ᵒᵖ)
     (t : (modulePresheaf B S hS X (idealSheafOfModules B S hS X D)).obj W) :
     tensorHomAt (structureCommRings B S hS X)
         (modulePresheaf B S hS X (associatedInvertibleSheaf B S hS X D hD))
@@ -130,7 +130,7 @@ theorem tensorPairing_canonicalSection_tmul (W : (SmallEtale B S hS X.1)ᵒᵖ)
   exact h.symm
 
 /-- The canonical section is the value of multiplication by it on the unit section. -/
-theorem canonicalSectionHom_app_one (W : (SmallEtale B S hS X.1)ᵒᵖ) :
+theorem canonicalSectionHom_app_one (W : (SmallEtale B S hS X.obj)ᵒᵖ) :
     (canonicalSection B S hS X D hD).eval W =
       (valPresheafMap (structureCommRings B S hS X) (structureRingSheaf B S hS X).property
         (canonicalSectionHom B S hS X D hD)).app W

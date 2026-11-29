@@ -45,6 +45,8 @@ the big fppf site `AlgebraicGeometry.BigEtaleSpaceSite.bigFppfSpaceSite`.
 * [Stacks Project, Tag 0DGN](https://stacks.math.columbia.edu/tag/0DGN)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor Opposite
@@ -184,8 +186,6 @@ theorem BigEtaleSpaceSite.quasicoherentPullbackEquivalence_functor_comp_ι
         (spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos :=
   rfl
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis for the module categories of the ringed-site pullback is heavy
 /-- **The pullback along `a_X` of a quasi-coherent module is quasi-coherent** (Stacks 03DO):
 every object of `(Spaces/X)_fppf` maps to `X`, which is an object of the spaces-étale site. -/
 theorem BigFppfSpaceSite.isQuasicoherentOnSite_pullbackTopos_of_isQuasicoherentOnSite
@@ -244,10 +244,12 @@ theorem BigFppfSpaceSite.quasicoherentPullbackEquivalence_functor_comp_ι
 /-- The restriction maps of `𝓕ᵃ` on the big étale site, as conjugations. -/
 theorem BigEtaleSpaceSite.associatedPresheaf_map_eq {S : Scheme.{u}}
     (T : BigEtaleSpaceSite S) (X : T.Spaces)
-    (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.1 X.2) {Y Y' : Over X} (m : Y' ⟶ Y) :
+    (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj
+        X.property) {Y Y' : Over X} (m : Y' ⟶ Y) :
     (T.associatedPresheaf X F).map m.op =
       conjGrpHom (Space.modulePullbackTriangle T.fppfSite S T.fppf_mem (Over.w m))
-        (SheafOfModules.unit _ : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.1 X.2) F := rfl
+        (SheafOfModules.unit _ : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj
+            X.property) F := rfl
 
 /-- The inverse of the equivalence of slices induced by the identity equivalence is isomorphic
 to the identity functor. -/
@@ -259,7 +261,7 @@ def _root_.CategoryTheory.Over.postEquivReflInverseIso {C : Type w₀} [Category
 
 /-- The underlying presheaf of abelian groups of the pushforward `f_*M` of a module along a
 morphism of ringed topoi is the underlying presheaf of `M` precomposed with `u.op`. -/
-theorem RingedToposSiteHom.pushforwardTopos_obj_val_presheaf {X Y : RingedTopos.{u, u, u}}
+theorem RingedToposSiteHom.pushforwardTopos_obj_val_presheaf {X Y : RingedSite.{u, u, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     (f : RingedToposSiteHom X Y)
@@ -280,7 +282,7 @@ modules with `u`-small sections
 `f_{small}^*(ι𝓕) ≅ ι(f^*𝓕)` and `f_{small}^*(ι𝓕) ≅ i_f^*π_X^*(ι𝓕)`, evaluated at `1`. -/
 noncomputable def BigEtaleSpaceSite.associatedPresheafIsoPullback {S : Scheme.{u}}
     (T : BigEtaleSpaceSite S) (X : T.Spaces)
-    (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.1 X.2) [F.IsQuasicoherentOnSite] :
+    (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj X.property) [F.IsQuasicoherentOnSite] :
     T.associatedPresheaf X F ≅ ((BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom T
       X).toRingedToposSiteHom.pullbackTopos.obj
         ((Space.toSpacesEtaleModules T.fppfSite S T.fppf_mem X).obj F)).val.presheaf :=
@@ -302,7 +304,7 @@ stated as an existence, both applied to the big étale site
 `AlgebraicGeometry.BigFppfSpaceSite.bigEtaleSpaceSite` built on the algebraic spaces of `T`. -/
 theorem BigFppfSpaceSite.nonempty_associatedPresheaf_iso_pullback
     {S : Scheme.{u}} (T : BigFppfSpaceSite S) (X : T.Spaces)
-    (F : Space.Modules.{u, u} T.schemeSite S T.scheme_mem X.1 X.2)
+    (F : Space.Modules.{u, u} T.schemeSite S T.scheme_mem X.obj X.property)
     [hF : F.IsQuasicoherentOnSite] :
     Nonempty (Space.associatedPresheaf F ≅
       ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj

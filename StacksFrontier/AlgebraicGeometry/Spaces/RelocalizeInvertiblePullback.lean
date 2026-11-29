@@ -38,10 +38,6 @@ This is how the proof of Stacks 0D1R moves an invertible module on an algebraiza
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u
 
 namespace AlgebraicGeometry.Space
@@ -83,16 +79,17 @@ end FullyFaithful
 section Iso
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {V V' T : AlgebraicSpaces B S hS} (ψ : V ≅ V') (g : V' ⟶ T) (M : Modules.{u, u} B S hS T.1 T.2)
+  {V V' T : AlgebraicSpaces B S hS} (ψ : V ≅ V') (g : V' ⟶
+      T) (M : Modules.{u, u} B S hS T.obj T.property)
 
 /-- Pullback along an isomorphism followed by `g` is trivial exactly when pullback along `g` is. -/
 theorem nonempty_modulePullback_iso_comp_iso_unit_iff :
     Nonempty ((modulePullback B S hS (ψ.hom ≫ g)).obj M ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS V.1 V.2).O))) ↔
+          (smallEtaleRingedSite B S hS V.obj V.property).O))) ↔
       Nonempty ((modulePullback B S hS g).obj M ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS V'.1 V'.2).O))) := by
+          (smallEtaleRingedSite B S hS V'.obj V'.property).O))) := by
   have := isEquivalence_modulePullback_of_iso B S hS ψ
   let c := ((modulePullbackCompIso B S hS ψ.hom g).app M).symm
   refine ⟨fun ⟨i⟩ => ?_, fun ⟨i⟩ => ?_⟩
@@ -106,10 +103,12 @@ theorem nonempty_modulePullback_iso_comp_iso_unit_iff :
 along `g` has one. -/
 theorem exists_unit_hom_modulePullback_iso_comp_ne_zero_iff :
     (∃ s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS V.1 V.2).O)) ⟶ (modulePullback B S hS (ψ.hom ≫ g)).obj M,
+          (smallEtaleRingedSite B S hS V.obj V.property).O)) ⟶
+              (modulePullback B S hS (ψ.hom ≫ g)).obj M,
         s ≠ 0) ↔
       ∃ t : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS V'.1 V'.2).O)) ⟶ (modulePullback B S hS g).obj M, t ≠ 0 := by
+          (smallEtaleRingedSite B S hS V'.obj V'.property).O)) ⟶ (modulePullback B S hS
+              g).obj M, t ≠ 0 := by
   have := isEquivalence_modulePullback_of_iso B S hS ψ
   let c := (modulePullbackCompIso B S hS ψ.hom g).app M
   rw [← exists_hom_ne_zero_iff_of_fullyFaithful (modulePullback B S hS ψ.hom)
@@ -130,7 +129,7 @@ section Relocalize
 
 variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {Y Z : AlgebraicSpaces B W hW} (ι : Z ⟶ Y)
-  (hι : yoneda.relativelyRepresentable ι.hom) (L : Modules.{u, u} B W hW Y.1 Y.2)
+  (hι : yoneda.relativelyRepresentable ι.hom) (L : Modules.{u, u} B W hW Y.obj Y.property)
 
 /-- **An invertible module stays invertible on the lower-shriek extension.** -/
 theorem isInvertibleModule_relocalize (hL : IsInvertibleModule Y L) :
@@ -158,11 +157,11 @@ theorem nonempty_modulePullback_relocalizeHom_iso_unit_iff :
     Nonempty ((modulePullback B S hS (relocalizeHom B hW hS h ι)).obj
         ((moduleRelocalizeEquivalence B W S hW hS h Y).inverse.obj L) ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS (relocalizeSpace B hW hS h Z).1
-            (relocalizeSpace B hW hS h Z).2).O))) ↔
+          (smallEtaleRingedSite B S hS (relocalizeSpace B hW hS h Z).obj
+            (relocalizeSpace B hW hS h Z).property).O))) ↔
       Nonempty ((modulePullback B W hW ι).obj L ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B W hW Z.1 Z.2).O))) := by
+          (smallEtaleRingedSite B W hW Z.obj Z.property).O))) := by
   refine (nonempty_obj_iso_iff_of_fullyFaithful (moduleDerelocalize B W S hW hS h Z)
     (moduleDerelocalizeUnitIso h Z) _).symm.trans ?_
   exact ⟨fun ⟨i⟩ => ⟨(moduleDerelocalizeModulePullbackIso h ι hι L).symm ≪≫ i⟩,
@@ -173,12 +172,13 @@ include hι in
 when `ι^* L` has one. -/
 theorem exists_unit_hom_modulePullback_relocalizeHom_ne_zero_iff :
     (∃ s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS (relocalizeSpace B hW hS h Z).1
-            (relocalizeSpace B hW hS h Z).2).O)) ⟶
+          (smallEtaleRingedSite B S hS (relocalizeSpace B hW hS h Z).obj
+            (relocalizeSpace B hW hS h Z).property).O)) ⟶
         (modulePullback B S hS (relocalizeHom B hW hS h ι)).obj
           ((moduleRelocalizeEquivalence B W S hW hS h Y).inverse.obj L), s ≠ 0) ↔
       ∃ t : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B W hW Z.1 Z.2).O)) ⟶ (modulePullback B W hW ι).obj L, t ≠ 0 := by
+          (smallEtaleRingedSite B W hW Z.obj Z.property).O)) ⟶ (modulePullback B W hW
+              ι).obj L, t ≠ 0 := by
   refine (exists_hom_ne_zero_iff_of_fullyFaithful (moduleDerelocalize B W S hW hS h Z)
     (moduleDerelocalizeUnitIso h Z) _).symm.trans ?_
   let c := moduleDerelocalizeModulePullbackIso h ι hι L
@@ -199,10 +199,10 @@ theorem nonempty_modulePullback_relocalize_iso_unit_iff :
     Nonempty ((modulePullback B S hS (ψ.hom ≫ relocalizeHom B hW hS h ι)).obj
         ((moduleRelocalizeEquivalence B W S hW hS h Y).inverse.obj L) ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS V.1 V.2).O))) ↔
+          (smallEtaleRingedSite B S hS V.obj V.property).O))) ↔
       Nonempty ((modulePullback B W hW ι).obj L ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B W hW Z.1 Z.2).O))) :=
+          (smallEtaleRingedSite B W hW Z.obj Z.property).O))) :=
   (nonempty_modulePullback_iso_comp_iso_unit_iff ψ _ _).trans
     (nonempty_modulePullback_relocalizeHom_iso_unit_iff h ι hι L)
 
@@ -211,11 +211,12 @@ include hι in
 `ψ ≫ Λ ι` has a nonzero section exactly when `ι^* L` has one. -/
 theorem exists_unit_hom_modulePullback_relocalize_ne_zero_iff :
     (∃ s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS V.1 V.2).O)) ⟶
+          (smallEtaleRingedSite B S hS V.obj V.property).O)) ⟶
         (modulePullback B S hS (ψ.hom ≫ relocalizeHom B hW hS h ι)).obj
           ((moduleRelocalizeEquivalence B W S hW hS h Y).inverse.obj L), s ≠ 0) ↔
       ∃ t : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B W hW Z.1 Z.2).O)) ⟶ (modulePullback B W hW ι).obj L, t ≠ 0 :=
+          (smallEtaleRingedSite B W hW Z.obj Z.property).O)) ⟶ (modulePullback B W hW
+              ι).obj L, t ≠ 0 :=
   (exists_unit_hom_modulePullback_iso_comp_ne_zero_iff ψ _ _).trans
     (exists_unit_hom_modulePullback_relocalizeHom_ne_zero_iff h ι hι L)
 

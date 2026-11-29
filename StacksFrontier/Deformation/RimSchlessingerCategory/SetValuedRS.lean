@@ -71,7 +71,7 @@ private lemma injective_fibreProductComparison_of_satisfiesRS
   let x : G.Elements := G.elementsMk A (G.map f₁ (G.map p₁ y))
   let e₁ : x₁ ⟶ x := Functor.Elements.homMk f₁ rfl
   let e₂ : x₂ ⟶ x := Functor.Elements.homMk f₂
-    (fibreProductComparison G p₁ p₂ f₁ f₂ hP.w.symm y).2.symm
+    (fibreProductComparison G p₁ p₂ f₁ f₂ hP.w.symm y).property.symm
   let c := elementsPullbackCone G e₁ e₂ hP y rfl rfl
   let c' := elementsPullbackCone G e₁ e₂ hP y' hv.1.symm hv.2.symm
   obtain ⟨hc⟩ := isLimit_of_map_isLimit hRS e₁ e₂ c hf₂ ⟨hP.isLimit⟩

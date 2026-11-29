@@ -153,14 +153,14 @@ def openSubspaceOfPointsRestrict (f : F' ⟶ F) (W' : Set (points B S hS F'))
     (W : Set (points B S hS F)) (h : W' ⊆ pointsMap B S hS F' f ⁻¹' W) :
     (openSubspaceOfPoints B S hS F' W').toFunctor ⟶
       (openSubspaceOfPoints B S hS F W).toFunctor where
-  app U := ↾fun x => ⟨f.app U x.1, by
+  app U := ↾fun x => ⟨f.app U x.val, by
     rintro y ⟨w, rfl⟩
     rw [← yonedaEquiv_symm_naturality_right, pointsMap_comp, Function.comp_apply]
-    exact h (x.2 ⟨w, rfl⟩)⟩
+    exact h (x.property ⟨w, rfl⟩)⟩
   naturality U V i := by
     ext x
     apply Subtype.ext
-    exact NatTrans.naturality_apply f i x.1
+    exact NatTrans.naturality_apply f i x.val
 
 /-- The restriction morphism of open subspaces is compatible with the inclusions into the
 ambient presheaves. -/
@@ -190,12 +190,12 @@ def completionSubfunctorMono (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (T₁ T₂ : Set (points B S hS X)) (h : T₁ ⊆ T₂) :
     (completionSubfunctor B S hS X T₁).toFunctor ⟶
       (completionSubfunctor B S hS X T₂).toFunctor where
-  app _ := ↾fun x => ⟨x.1, fun p => h (x.2 p)⟩
+  app _ := ↾fun x => ⟨x.val, fun p => h (x.property p)⟩
   naturality _ _ _ := rfl
 
 /-- The morphism of completion subfunctors induced by a morphism `f : F' ⟶ F` of presheaves
 on the big fppf site of `S` whenever `f` carries `T'` into `T`. -/
-def completionSubfunctorRestrict (f : F' ⟶ F) (T' : Set (points B S hS F'))
+noncomputable def completionSubfunctorRestrict (f : F' ⟶ F) (T' : Set (points B S hS F'))
     (T : Set (points B S hS F)) (h : T' ⊆ pointsMap B S hS F' f ⁻¹' T) :
     (completionSubfunctor B S hS F' T').toFunctor ⟶
       (completionSubfunctor B S hS F T).toFunctor :=

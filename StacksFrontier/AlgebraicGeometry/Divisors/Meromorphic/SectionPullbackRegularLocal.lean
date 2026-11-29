@@ -506,7 +506,7 @@ private theorem eq_zero_of_smul_localized {R M M' : Type*} [CommRing R] [AddComm
   obtain ⟨τ, hτ⟩ := (IsLocalizedModule.eq_zero_iff S φ).mp h1
   have h2 : ((τ : R) * (r * A)) • m = 0 := by rw [mul_smul]; exact hτ
   have h3 : (τ : R) * (r * A) = 0 := (hm.eq_iff' (zero_smul _ _)).mp h2
-  have h4 : r * A = 0 := (mem_nonZeroDivisors_iff.mp (hS τ.2)).1 _ h3
+  have h4 : r * A = 0 := (mem_nonZeroDivisors_iff.mp (hS τ.property)).1 _ h3
   refine hA ?_
   change A • r = A • (0 : R)
   rw [smul_eq_mul, smul_zero, mul_comm]

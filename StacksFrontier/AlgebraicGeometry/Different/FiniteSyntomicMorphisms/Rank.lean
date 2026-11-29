@@ -5,6 +5,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.FiniteFlat
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteLocallyFreeOfRank
 public import StacksFrontier.AlgebraicGeometry.Different.FiniteSyntomicMorphisms.AlgebraAxioms
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 open AlgebraicGeometry.FiniteFreeAlgebra
 

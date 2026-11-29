@@ -93,8 +93,8 @@ theorem moduleCat_f_eq_zero_of_projective_homology (S : ShortComplex (ModuleCat.
     rw [LinearMap.range_eq_map]
     exact (Module.Finite.fg_top).map e
   have hbot : LinearMap.range e = ⊥ :=
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ hNfg hN
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+    Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ hNfg hN
+      (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge
   ext x
   have hex : e (S.f.hom x) = S.f.hom x := by
     rw [he, (S.moduleCat_pOpcycles_eq_zero_iff _).2 ⟨x, rfl⟩, map_zero, sub_zero]

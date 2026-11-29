@@ -173,7 +173,7 @@ private theorem exists_prime_not_le_map_of_torsionBySet_eq_bot {A : Type u} [Com
     (Commute.isRegular_iff fun b => Commute.all _ b).2
       (by simpa only [IsLeftRegular, IsSMulRegular, Algebra.smul_def] using
         (Module.Flat.isSMulRegular_of_isRegular (M := L) hregRing))
-  have hregL : IsSMulRegular L aL := hregRingL.1
+  have hregL : IsSMulRegular L aL := hregRingL.left
   have haMax : aL ∈ IsLocalRing.maximalIdeal L := by
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal m L]
     exact Ideal.mem_map_of_mem (algebraMap A L) (hIm haI)

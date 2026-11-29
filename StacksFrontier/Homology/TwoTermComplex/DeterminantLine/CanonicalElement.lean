@@ -108,7 +108,7 @@ private theorem rankAtStalk_eq_ker_add
       Module.rankAtStalk (R := R) (LinearMap.ker f) + Module.rankAtStalk (R := R) N := by
   obtain ⟨s, hs⟩ := Module.projective_lifting_property f LinearMap.id hf
   let e : (LinearMap.ker f × N) ≃ₗ[R] M := LinearEquiv.ofLinearMap
-    { toFun := fun z => z.1.1 + s z.2
+    { toFun := fun z => z.1.val + s z.2
       map_add' := by intros; simp; abel
       map_smul' := by intros; simp }
     { toFun := fun z => (⟨z - s (f z), by
@@ -125,11 +125,11 @@ private theorem rankAtStalk_eq_ker_add
       rintro ⟨x, y⟩
       apply Prod.ext
       · apply Subtype.ext
-        change x.1 + s y - s (f (x.1 + s y)) = x.1
+        change x.val + s y - s (f (x.val + s y)) = x.val
         have hy := LinearMap.congr_fun hs y
         simp only [LinearMap.comp_apply, LinearMap.id_apply] at hy
         simp [hy]
-      · change f (x.1 + s y) = y
+      · change f (x.val + s y) = y
         have := LinearMap.congr_fun hs y
         simp only [LinearMap.comp_apply, LinearMap.id_apply] at this
         simp [this])

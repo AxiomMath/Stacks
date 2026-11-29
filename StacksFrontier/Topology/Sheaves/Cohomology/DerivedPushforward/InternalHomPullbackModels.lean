@@ -48,8 +48,6 @@ attribute [local instance] HasDerivedCategory.standard
 -- `structureSheafRing` is `@[instance_reducible]` already, so it is unfolded both by instance
 -- search and at `implicit` transparency, and it is deliberately absent from the list below: a
 -- local `implicit_reducible` on it would only remove the former.
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Sheaf TopCat.Presheaf.IsSheaf
 
 -- `Tensor.ringSheaf` is seated at `instance_reducible` and *not* at `implicit_reducible`:
 -- `implicitReducible` unfolds at `TransparencyMode.implicit`, which is strictly *above*
@@ -213,7 +211,7 @@ theorem curryHomEquivPair_naturalLeft :
         (Stacks.SheafOfModules.ringedSite Z.sheaf)) := by
   intro A A' B C φ ψ
   rw [CategoryTheory.uncurry_map_mkHom_id
-    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf).map₂HomologicalComplexReg
+    ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.sheaf).map₂HomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) φ B]
   exact AlgebraicGeometry.RingedSite.curryHomEquiv_naturality_source
     (Stacks.SheafOfModules.ringedSite Z.sheaf) φ B C ψ

@@ -135,7 +135,7 @@ for the slice `Over V`, transported along the iterated-slice equivalence. -/
 theorem finiteDimensional_tangentModuleAt_overMap (V : BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map V.hom)]
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (x₀ : BigFppfOver B V.left.1 V.left.2)
+    (x₀ : BigFppfOver B V.left.obj V.left.property)
     (hx₀ : (Over.map V.hom ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -204,7 +204,7 @@ theorem satisfiesRS_product (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigF
 theorem satisfiesRS_diagonalBaseChange
     (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.1 V.left.2 ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
     (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
     SatisfiesRS B S hS
       (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
@@ -265,7 +265,7 @@ theorem hasFiniteDimensionalTangentSpacesOf_diagonalBaseChange
     (hT : HasFiniteDimensionalTangentSpacesOf B S hS 𝒳.val.p)
     (hInf : HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
     (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
-    (y : BigFppfOver B V.left.1 V.left.2 ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
     (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
     HasFiniteDimensionalTangentSpacesOf B S hS
       (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
@@ -326,7 +326,7 @@ theorem hasFiniteDimensionalTangentSpacesOf_of_equivalenceOver_diagonalBaseChang
     (hT : HasFiniteDimensionalTangentSpacesOf B S hS 𝒳.val.p)
     (hInf : HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
     (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
-    (y : BigFppfOver B V.left.1 V.left.2 ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
     (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
     {X₂ : Type v₂} [Category.{w₂} X₂] {Q : X₂ ⥤ BigFppfOver B S hS}
     (hQ : Q.IsFiberedInGroupoids)

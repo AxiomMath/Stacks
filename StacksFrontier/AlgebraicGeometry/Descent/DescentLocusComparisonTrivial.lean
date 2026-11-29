@@ -37,10 +37,10 @@ namespace AlgebraicGeometry.DescentLocusComparison
 /-- **An invertible module with a nowhere vanishing global section is trivial** ([Stacks,
 Tag 01CY]). -/
 theorem nonempty_iso_unit_of_nonvanishingLocus_eq_univ {Y : Scheme.{u}} (M : Y.Modules)
-    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M] (s : Γ(M, ⊤))
+    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M] (s : Γ(M, ⊤))
     (hs : Stacks.Ample.nonvanishingLocus M s = Set.univ) :
     Nonempty (M ≅ SheafOfModules.unit Y.ringCatSheaf) := by
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ inferInstance
   have hiso := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ M
     ((Stacks.NonvanishingSpelling.sectionsEquiv Y M).symm s)
@@ -82,7 +82,7 @@ variable {A : Type u} [CommRing A] {X X' : Scheme.{u}} (a : X' ⟶ X)
   (f : X ⟶ Spec (.of A)) (f' : X' ⟶ Spec (.of A)) (ha : a ≫ f = f')
   [IsProper f] [LocallyOfFinitePresentation f] [IsProper f'] [LocallyOfFinitePresentation f']
   (L : X.Modules) [L.IsFinitePresentation]
-  [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+  [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
   (hL : IsFlatOver f.toLRSHom.toShHom L)
   (hL' : IsFlatOver f'.toLRSHom.toShHom ((Scheme.Modules.pullback a).obj L))
 

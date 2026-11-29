@@ -228,6 +228,13 @@ retraction `π_{S₀}` of [Stacks, Tag 07IJ] to be a morphism of topoi, is not a
 * [Stacks Project, Tag 07GR](https://stacks.math.columbia.edu/tag/07GR)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace

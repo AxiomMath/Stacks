@@ -269,8 +269,8 @@ public noncomputable def toAwayS :
         (Stacks.RingTheory.SegreProduct.grading R X Y) (genSub R X Y (i, j)) :=
   MvPolynomial.eval₂Hom
     ((HomogeneousLocalization.fromZeroRingHom _ _).comp (constHomSegre R X Y))
-    (Sum.elim (fun k => genSubQuot R X Y i j (k.1, j))
-      (fun l => genSubQuot R X Y i j (i, l.1)))
+    (Sum.elim (fun k => genSubQuot R X Y i j (k.val, j))
+      (fun l => genSubQuot R X Y i j (i, l.val)))
 
 /-- The comparison homomorphism back, through the localization of the Segre product. -/
 public noncomputable def fromAwayS :
@@ -428,17 +428,19 @@ public theorem coe_algebraMap_segre (r : R) :
 
 /-- Dehomogenisation at `(i, j)` sends the generator `x_k y_j` to the chart variable `k`. -/
 public theorem segreDehom_genSub_inl (k : {k : X // k ≠ i}) :
-    segreDehom R X Y i j (genSub R X Y (k.1, j)) = MvPolynomial.X (Sum.inl k) := by
+    segreDehom R X Y i j (genSub R X Y (k.val, j)) = MvPolynomial.X (Sum.inl k) := by
   rw [segreDehom_apply]
-  change dehomAmbient R X Y i j (gen R X Y (k.1, j)) = _
-  rw [gen_eq, map_mul, dehomAmbient_X_inl_of_ne R X Y i j k.2, dehomAmbient_X_inr_self, mul_one]
+  change dehomAmbient R X Y i j (gen R X Y (k.val, j)) = _
+  rw [gen_eq, map_mul, dehomAmbient_X_inl_of_ne R X Y i j k.property,
+      dehomAmbient_X_inr_self, mul_one]
 
 /-- Dehomogenisation at `(i, j)` sends the generator `x_i y_l` to the chart variable `l`. -/
 public theorem segreDehom_genSub_inr (l : {l : Y // l ≠ j}) :
-    segreDehom R X Y i j (genSub R X Y (i, l.1)) = MvPolynomial.X (Sum.inr l) := by
+    segreDehom R X Y i j (genSub R X Y (i, l.val)) = MvPolynomial.X (Sum.inr l) := by
   rw [segreDehom_apply]
-  change dehomAmbient R X Y i j (gen R X Y (i, l.1)) = _
-  rw [gen_eq, map_mul, dehomAmbient_X_inl_self, dehomAmbient_X_inr_of_ne R X Y i j l.2, one_mul]
+  change dehomAmbient R X Y i j (gen R X Y (i, l.val)) = _
+  rw [gen_eq, map_mul, dehomAmbient_X_inl_self,
+      dehomAmbient_X_inr_of_ne R X Y i j l.property, one_mul]
 
 /-- The lift of `segreDehom` to the localization sends `a / (x_i y_j) ^ n` to the
 dehomogenisation of `a`. -/
@@ -468,10 +470,10 @@ public theorem fromAwayS_comp_toAwayS :
     cases v with
     | inl k =>
       rw [Sum.elim_inl, genSubQuot, HomogeneousLocalization.Away.val_mk,
-        awayLift_segreDehom_mk R X Y i j (genSub R X Y (k.1, j)) 1, segreDehom_genSub_inl]
+        awayLift_segreDehom_mk R X Y i j (genSub R X Y (k.val, j)) 1, segreDehom_genSub_inl]
     | inr l =>
       rw [Sum.elim_inr, genSubQuot, HomogeneousLocalization.Away.val_mk,
-        awayLift_segreDehom_mk R X Y i j (genSub R X Y (i, l.1)) 1, segreDehom_genSub_inr]
+        awayLift_segreDehom_mk R X Y i j (genSub R X Y (i, l.val)) 1, segreDehom_genSub_inr]
 
 /-- Every element of the chart ring is the image of its own dehomogenisation. -/
 public theorem toAwayS_fromAwayS

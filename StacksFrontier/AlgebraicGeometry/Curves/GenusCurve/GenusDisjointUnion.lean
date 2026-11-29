@@ -162,7 +162,7 @@ theorem isClosedImmersion_sigmaι {ι : Type u} (X : ι → Scheme.{u}) (i : ι)
   classical
   apply IsClosedImmersion.of_isPreimmersion
   have he : (Set.range (Limits.Sigma.ι X i).base)ᶜ = ⋃ j : {j : ι // j ≠ i},
-      Set.range (Limits.Sigma.ι X j.1).base := by
+      Set.range (Limits.Sigma.ι X j.val).base := by
     ext y
     obtain ⟨⟨j, x⟩, rfl⟩ := (sigmaMk X).surjective y
     simp only [sigmaMk_mk]
@@ -175,7 +175,7 @@ theorem isClosedImmersion_sigmaι {ι : Type u} (X : ι → Scheme.{u}) (i : ι)
       have := (sigmaι_eq_iff X l i w z).mp (hw.trans hz.symm)
       exact hli (congrArg Sigma.fst this)
   rw [← isOpen_compl_iff, he]
-  exact isOpen_iUnion fun j ↦ (Limits.Sigma.ι X j.1).isOpenEmbedding.isOpen_range
+  exact isOpen_iUnion fun j ↦ (Limits.Sigma.ι X j.val).isOpenEmbedding.isOpen_range
 
 /-! ### Cohomology of a finite disjoint union -/
 

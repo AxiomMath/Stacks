@@ -93,7 +93,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 variable {A C D : AlgebraicSpaces B S hS}
 variable (h : D ⟶ A) (g : A ⟶ C) (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
     (hhg : IsEtale B S hS (h ≫ g).hom)
-variable (M : Modules.{u, u} B S hS C.1 C.2)
+variable (M : Modules.{u, u} B S hS C.obj C.property)
 
 /-- **The inner unit at a module is the unit of étale restriction along the composite at that
 module.**  The lift of `AlgebraicGeometry.Space.innerUnitVal` from local sections to the

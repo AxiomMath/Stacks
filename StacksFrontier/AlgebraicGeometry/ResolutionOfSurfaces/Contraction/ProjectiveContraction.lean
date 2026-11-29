@@ -346,7 +346,7 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
       ext x
       constructor
       · rintro ⟨w, hw, rfl⟩
-        refine ⟨?_, w.2⟩
+        refine ⟨?_, w.property⟩
         have hw' : g.base (kk.base w) ∈ V := hw.1
         rw [hgk] at hw'
         exact hw'
@@ -385,7 +385,7 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
         ext y
         simp only [Scheme.IdealSheafData.support_comap, Closeds.coe_preimage, Set.mem_preimage,
           Closeds.coe_bot, Set.mem_empty_iff_false, iff_false]
-        exact y.2
+        exact y.property
       rw [Stacks.Divisors.picardClass_congr htop, Stacks.Divisors.picardClass_top, smul_zero,
         add_zero]
     have eq : (Scheme.Modules.pullback p').obj L ≅ (Scheme.Modules.pullback q).obj L' :=

@@ -106,16 +106,16 @@ theorem componentDegree_eq_cycleDegree_chernCycleRule (hdim : topologicalKrullDi
         (firstChernComponentCycle (fieldChowSituation k) p 0
           (curveFirstChernRule k p E (n + 1)
             (GenuineChern.chernCycleRule (fieldChowSituation k) (n + 1)))
-          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.1} : Set X)))
-          (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.1)
-          (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.2)) := by
+          (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+          (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
+          (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property)) := by
   classical
   set W : X.IdealSheafData :=
-    Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.1} : Set X))
+    Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X))
   have hWint : IsIntegral W.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.1
+    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val
   have hDim : schemeDeltaDimension (fieldChowSituation k) (W.subschemeι ≫ p) = ((1 : ℤ) : EInt) :=
-    schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.2
+    schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property
   have : IsProper (W.subschemeι ≫ p) := isProper_reducedComponentι_comp k p ξ
   have hdimW : topologicalKrullDim W.subscheme ≤ 1 :=
     topologicalKrullDim_reducedComponent_le X hdim ξ
@@ -199,17 +199,17 @@ theorem chowDegree_firstChernCapOnCycles_fundamental (hdim : topologicalKrullDim
   have : Fintype (genericPointsOne X) := (finite_genericPointsOne_of_isProper k p).fintype
   rw [curveChernDegreeOfModule, curveChernDegree_eq_sum k p hdim _
     (fun ξ : genericPointsOne X =>
-      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.1} : Set X)))
-    (fun ξ => Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.1)
-    (fun ξ => schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.2)
+      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+    (fun ξ => Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
+    (fun ξ => schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property)
     (fun ξ => (componentMultiplicity X ξ : ℤ))
     (cycleAssociatedToClosedSubscheme_id_eq_finsum k p),
     GenuineChern.firstChernCapOnCycles_succ,
     GenuineChern.chernCapOnCycles_sum (fieldChowSituation k) p E (n + 1) 1 ⟨1, by omega⟩
     (fun ξ : genericPointsOne X =>
-      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.1} : Set X)))
-    (fun ξ => Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.1)
-    (fun ξ => schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.2)
+      Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({ξ.val} : Set X)))
+    (fun ξ => Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure ξ.val)
+    (fun ξ => schemeDeltaDimension_vanishingIdeal_closure_eq_one k p ξ.property)
     (fun ξ => (componentMultiplicity X ξ : ℤ)) _
     (cycleAssociatedToClosedSubscheme_id_eq_finsum k p),
     chowGroupCast_chowGroupCast, map_sum, map_sum]
@@ -218,8 +218,8 @@ theorem chowDegree_firstChernCapOnCycles_fundamental (hdim : topologicalKrullDim
   congr 1
   unfold GenuineChern.chernCapOnCycles
   rw [chernClassCap_integral_cycle (fieldChowSituation k) p E (n + 1) _ 1 ⟨1, by omega⟩ _ _
-    (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure t.1)
-    (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p t.2)]
+    (Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure t.val)
+    (schemeDeltaDimension_vanishingIdeal_closure_eq_one k p t.property)]
   rw [chernClassComponentCycle, ← QuotientAddGroup.mk'_apply, chowGroupCast_mk_properPushforward]
   exact chowDegree_mk (fieldChowSituation k) (fieldChowSituation_dimensionFunction_eq_zero k) _ _ _
 

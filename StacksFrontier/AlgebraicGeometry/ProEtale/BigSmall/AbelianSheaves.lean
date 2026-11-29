@@ -66,13 +66,23 @@ public abbrev BigAb (X : B.Scheme) :=
 public abbrev SmallAb (X : B.Scheme) :=
   Sheaf (SmallProetale.topology B X.obj X.property) AddCommGrpCat.{u + 1}
 
-/-- Abelian presheaves on the big pro-étale site over an object admit sheafification. -/
-public noncomputable instance bigProetaleOver_hasSheafify (X : B.Scheme) :
+/-- Abelian presheaves on the big pro-étale site over an object admit sheafification.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+public theorem bigProetaleOver_hasSheafify (X : B.Scheme) :
     HasSheafify (BigProetaleOver.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
   Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u + 1, u, 0}
 
-/-- Abelian presheaves on the small pro-étale site of an object admit sheafification. -/
-public noncomputable instance smallProetale_hasSheafify (X : B.Scheme) :
+/-- Abelian presheaves on the small pro-étale site of an object admit sheafification.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+public theorem smallProetale_hasSheafify (X : B.Scheme) :
     HasSheafify (SmallProetale.topology B X.obj X.property) AddCommGrpCat.{u + 1} :=
   Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u + 1, u, 0}
 

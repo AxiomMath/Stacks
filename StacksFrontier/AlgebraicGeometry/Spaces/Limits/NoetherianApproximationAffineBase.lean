@@ -75,7 +75,7 @@ noncomputable abbrev FgIndex : Type u := {A : Subalgebra ℤ (globalRing T) // A
 /-- The finitely generated subalgebras are directed: two of them lie in their supremum, which is
 again finitely generated. -/
 instance : IsDirectedOrder (FgIndex T) :=
-  ⟨fun μ ν => ⟨⟨μ.val ⊔ ν.val, μ.2.sup ν.2⟩, (le_sup_left : μ.val ≤ _),
+  ⟨fun μ ν => ⟨⟨μ.val ⊔ ν.val, μ.property.sup ν.property⟩, (le_sup_left : μ.val ≤ _),
     (le_sup_right : ν.val ≤ _)⟩⟩
 
 /-- There is a finitely generated subalgebra, namely `⊥`. -/
@@ -101,7 +101,7 @@ subalgebra it generates. -/
 noncomputable def isColimit_fgRingCocone : IsColimit (fgRingCocone T) := by
   classical
   have hdir : Directed (· ≤ ·) (fun μ : FgIndex T => μ.val) :=
-    fun μ ν => ⟨⟨μ.val ⊔ ν.val, μ.2.sup ν.2⟩, le_sup_left, le_sup_right⟩
+    fun μ ν => ⟨⟨μ.val ⊔ ν.val, μ.property.sup ν.property⟩, le_sup_left, le_sup_right⟩
   have htop : (⨆ μ : FgIndex T, μ.val) = ⊤ :=
     eq_top_iff.mpr fun x _ => (le_iSup (fun μ : FgIndex T => μ.val)
       ⟨Algebra.adjoin ℤ ({x} : Finset (globalRing T)), Subalgebra.fg_adjoin_finset _⟩)
@@ -227,8 +227,8 @@ abbrev FgIndexAbove : Type u := {μ : FgIndex T // μ₀ ≤ μ}
 /-- The finitely generated subalgebras containing `μ₀` are directed. -/
 instance : IsDirectedOrder (FgIndexAbove T μ₀) :=
   ⟨fun a b => by
-    obtain ⟨c, hac, hbc⟩ := exists_ge_ge a.1 b.1
-    exact ⟨⟨c, a.2.trans hac⟩, hac, hbc⟩⟩
+    obtain ⟨c, hac, hbc⟩ := exists_ge_ge a.val b.val
+    exact ⟨⟨c, a.property.trans hac⟩, hac, hbc⟩⟩
 
 /-- There is a finitely generated subalgebra containing `μ₀`, namely `μ₀` itself. -/
 instance : Nonempty (FgIndexAbove T μ₀) := ⟨⟨μ₀, le_rfl⟩⟩
@@ -368,7 +368,7 @@ theorem exists_descentSituation_noetherianApproximation
     have := hstage k
     isAffineHom_yoneda_map_of_isAffineHom _ inferInstance
   let t : E ⟶ (Functor.const (FgIndexAbove T μ₀)ᵒᵖ).obj Y :=
-    { app j := G.map (homOfLE j.unop.2).op
+    { app j := G.map (homOfLE j.unop.property).op
       naturality j k a :=
         ((G.map_comp _ _).symm.trans (congrArg G.map (Subsingleton.elim _ _))).trans
           (Category.comp_id _).symm }

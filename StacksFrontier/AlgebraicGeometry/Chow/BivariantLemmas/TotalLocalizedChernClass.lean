@@ -90,9 +90,9 @@ def LocalizedChernSituation.ofLe (T : LocalizedChernSituation.{u}) {q : ℕ} (hq
 
 variable (T : LocalizedChernSituation.{u}) (G : GysinSystem T.base)
   (c : (i : {i : ℤ // 0 ≤ i}) →
-    BivariantClass T.base G T.a T.a (𝟙 T.X) (Category.id_comp T.a) i.1)
+    BivariantClass T.base G T.a T.a (𝟙 T.X) (Category.id_comp T.a) i.val)
   (cloc : (i : {i : ℤ // (T.p : ℤ) ≤ i}) →
-    BivariantClass T.base G (T.i ≫ T.a) T.a T.i rfl i.1)
+    BivariantClass T.base G (T.i ≫ T.a) T.a T.i rfl i.val)
 
 /-- The element of `A⁽ᵖ⁾(Z ⟶ X)` assembled from given families of classes: its component in a
 degree `0 ≤ i < p` is `c i ∈ Aⁱ(X)`, its component in a degree `i ≥ p` is `cloc i ∈ Aⁱ(Z ⟶ X)`,
@@ -101,7 +101,7 @@ the display of Stacks 0FBC; the specific class `c⁽ᵖ⁾(Z ⟶ X, E)` of that 
 `Stacks.Chow.LocalizedSituation.totalLocalizedChern`. -/
 def totalLocalizedChernClass :
     localizedBivariantGrading T.base G (T.i ≫ T.a) T.a T.i rfl T.p :=
-  ⟨fun i => if h : 0 ≤ i.1 then c ⟨i.1, h⟩ else 0, cloc⟩
+  ⟨fun i => if h : 0 ≤ i.val then c ⟨i.val, h⟩ else 0, cloc⟩
 
 /-- In a degree `0 ≤ i < p` the component of the packaged class is `c i`. -/
 theorem totalLocalizedChernClass_fst_of_nonneg {i : ℤ} (hi : i < (T.p : ℤ)) (h0 : 0 ≤ i) :

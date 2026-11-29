@@ -173,7 +173,7 @@ theorem mono_of_injective_on_covering_objects (B : C → Prop)
       exact ((N.val.map f.op).hom.map_zero).trans (φ.val.app (op V)).hom.map_zero.symm)
     have hsep := ((isSheaf_iff_isSheaf_of_type _ _).1
       ((sheafCompose J (CategoryTheory.forget AddCommGrpCat.{w})).obj
-        ((toSheaf R).obj M)).2).isSeparated T hT
+        ((toSheaf R).obj M)).property).isSeparated T hT
     refine hsep.ext (t₁ := s) (t₂ := (0 : M.val.obj (op U))) fun V f hf => ?_
     change M.val.map f.op s = M.val.map f.op 0
     rw [map_zero]

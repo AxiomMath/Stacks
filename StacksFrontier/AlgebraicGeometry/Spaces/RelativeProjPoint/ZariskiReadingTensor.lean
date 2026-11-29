@@ -487,12 +487,14 @@ def zariskiReadingTensorHom
   (exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose
 
 /-- The comparison of the Zariski reading with tensor products is an isomorphism. -/
-instance isIso_zariskiReadingTensorHom
+theorem isIso_zariskiReadingTensorHom
     (P Q : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
     (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) :
     IsIso (zariskiReadingTensorHom B S hS U P Q hP hQ) :=
   (exists_zariskiReadingTensorHom B S hS U P Q hP hQ).choose_spec.1
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_zariskiReadingTensorHom
 
 /-- **The comparison of the Zariski reading with tensor products on pure tensors**: it sends
 `x ⊗ y` to `x ⊗ y`, a local section over the Zariski open `V` being a local section over the

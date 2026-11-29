@@ -194,17 +194,17 @@ theorem fg_units_quotient_of_connectedSpace_of_isReduced_of_fg
       (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).toMonoidHom).range) := by
   classical
   have : Finite {C : Set X // C ∈ irreducibleComponents (X : Type u)} := hX.to_subtype
-  have hcl : ∀ i : {C : Set X // C ∈ irreducibleComponents (X : Type u)}, IsClosed i.1 :=
-    fun i => isClosed_of_mem_irreducibleComponents i.1 i.2
+  have hcl : ∀ i : {C : Set X // C ∈ irreducibleComponents (X : Type u)}, IsClosed i.val :=
+    fun i => isClosed_of_mem_irreducibleComponents i.val i.property
   have hrange : ∀ i : {C : Set X // C ∈ irreducibleComponents (X : Type u)},
-      Set.range (Scheme.IdealSheafData.vanishingIdeal ⟨i.1, hcl i⟩).subschemeι = i.1 :=
+      Set.range (Scheme.IdealSheafData.vanishingIdeal ⟨i.val, hcl i⟩).subschemeι = i.val :=
     fun i => Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   refine fg_units_quotient_of_closed_cover f
     (ι := {C : Set X // C ∈ irreducibleComponents (X : Type u)})
-    (Y := fun i => (Scheme.IdealSheafData.vanishingIdeal ⟨i.1, hcl i⟩).subscheme)
-    (g := fun i => (Scheme.IdealSheafData.vanishingIdeal ⟨i.1, hcl i⟩).subschemeι)
+    (Y := fun i => (Scheme.IdealSheafData.vanishingIdeal ⟨i.val, hcl i⟩).subscheme)
+    (g := fun i => (Scheme.IdealSheafData.vanishingIdeal ⟨i.val, hcl i⟩).subschemeι)
     (fun i => ?_) (fun i => ?_) ?_ (fun i => ?_)
-  · obtain ⟨x, hx⟩ := i.2.1.nonempty
+  · obtain ⟨x, hx⟩ := i.property.1.nonempty
     obtain ⟨y, -⟩ := (hrange i).ge hx
     exact ⟨y⟩
   · rw [hrange i]
@@ -214,9 +214,9 @@ theorem fg_units_quotient_of_connectedSpace_of_isReduced_of_fg
       (sUnion_irreducibleComponents.ge (Set.mem_univ x))
     exact Set.mem_iUnion.mpr ⟨⟨C, hC⟩, (hrange ⟨C, hC⟩).ge hxC⟩
   · have hirr : IrreducibleSpace
-        (Scheme.IdealSheafData.vanishingIdeal (X := X) ⟨i.1, hcl i⟩).subscheme :=
-      Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by rw [hrange i]; exact i.2.1)
-    have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal (X := X) ⟨i.1, hcl i⟩).subscheme :=
+        (Scheme.IdealSheafData.vanishingIdeal (X := X) ⟨i.val, hcl i⟩).subscheme :=
+      Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by rw [hrange i]; exact i.property.1)
+    have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal (X := X) ⟨i.val, hcl i⟩).subscheme :=
       isIntegral_of_irreducibleSpace_of_isReduced _
     exact h04L5 _ _ inferInstance inferInstance
 

@@ -105,7 +105,7 @@ theorem exists_curvePlace_mem_iff [UniversallyClosed p] [IsCurve k p]
     (V : ValuationSubring X.functionField)
     (hk : ∀ c : k, (fieldToStalk p (genericPoint X)).hom c ∈ V) (hV : V ≠ ⊤) :
     ∃ P : CurvePlace X, ∀ f : X.functionField,
-      f ∈ V ↔ ∃ a : X.presheaf.stalk P.1, algebraMap _ X.functionField a = f := by
+      f ∈ V ↔ ∃ a : X.presheaf.stalk P.val, algebraMap _ X.functionField a = f := by
   obtain ⟨x, φ, hloc, hφ⟩ := exists_isLocalHom_stalk_valuationSubring p V hk
   -- an element of `V` whose inverse is an element of `V` is a unit of `V`
   have hunit : ∀ (f : X.functionField) (hf : f ∈ V), f⁻¹ ∈ V → f ≠ 0 → IsUnit (⟨f, hf⟩ : V) := by
@@ -119,7 +119,7 @@ theorem exists_curvePlace_mem_iff [UniversallyClosed p] [IsCurve k p]
     simp only [hw, MulMemClass.coe_mul, OneMemClass.coe_one] at h3
     have h4 : (((w⁻¹ : Vˣ) : V) : X.functionField) = f⁻¹ :=
       eq_inv_of_mul_eq_one_right h3
-    exact h4 ▸ ((w⁻¹ : Vˣ) : V).2
+    exact h4 ▸ ((w⁻¹ : Vˣ) : V).property
   obtain ⟨g, hgV⟩ : ∃ g : X.functionField, g ∉ V := by
     by_contra! h
     exact hV (eq_top_iff.2 fun g _ => h g)
@@ -151,14 +151,14 @@ theorem exists_curvePlace_mem_iff [UniversallyClosed p] [IsCurve k p]
     · exfalso
       have hfV' : f⁻¹ ∈ V := by
         rw [← ha, ← hφ a]
-        exact (φ a).2
+        exact (φ a).property
       have h' : φ a = ⟨f⁻¹, hfV'⟩ := Subtype.ext ((hφ a).trans ha)
       have hu := hunit f⁻¹ hfV' (by simpa using hf) (inv_ne_zero hf0)
       rw [← h'] at hu
       exact hau (isUnit_of_map_unit φ a hu)
   · rintro ⟨a, rfl⟩
     rw [← hφ a]
-    exact (φ a).2
+    exact (φ a).property
 
 /-- The local ring at a point with valuation ring stalk, as a valuation subring of the function
 field. -/
@@ -182,7 +182,7 @@ def stalkEquivValuationSubring (x : X) [ValuationRing (X.presheaf.stalk x)] :
       (stalkValuationSubring x).toSubring fun a => ⟨a, rfl⟩)
     ⟨Function.Injective.of_comp (f := Subtype.val)
       (IsFractionRing.injective (X.presheaf.stalk x) X.functionField),
-      fun y => let ⟨a, ha⟩ := y.2; ⟨a, Subtype.ext ha⟩⟩
+      fun y => let ⟨a, ha⟩ := y.property; ⟨a, Subtype.ext ha⟩⟩
 
 /-- The isomorphism of the local ring with its image is the inclusion. -/
 theorem coe_stalkEquivValuationSubring (x : X) [ValuationRing (X.presheaf.stalk x)]

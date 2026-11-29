@@ -35,6 +35,19 @@ supported over `Z`, an isomorphism `c : P ⊕ P[1] ≅ Q|_O` and a morphism `b :
 * [Stacks Project, Tag 08EH](https://stacks.math.columbia.edu/tag/08EH)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
+attribute [local instance]
+  AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_representedAssociatedModule
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAssociatedModule
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -83,8 +96,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The derived category of sheaves of modules on a scheme has binary biproducts. -/
@@ -100,16 +111,21 @@ attribute [local instance 10000] SmallEtale.hasSheafify_smallEtale
   smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 /-- `ε^*` on a represented algebraic space is additive. -/
-instance additive_representedDerivedAssociatedModule (T : BigFppfOver B S hS) :
+theorem additive_representedDerivedAssociatedModule (T : BigFppfOver B S hS) :
     (representedDerivedAssociatedModule B S hS T).Additive :=
   inferInstanceAs ((representedAssociatedModule B S hS T
     (isAlgebraicSpace_yoneda B S hS T)).mapDerivedCategory).Additive
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedDerivedAssociatedModule
+
 /-- `ε^*` on a represented algebraic space commutes with the shift. -/
-noncomputable instance commShift_representedDerivedAssociatedModule (T : BigFppfOver B S hS) :
+@[instance_reducible]
+noncomputable def commShift_representedDerivedAssociatedModule (T : BigFppfOver B S hS) :
     (representedDerivedAssociatedModule B S hS T).CommShift ℤ :=
   inferInstanceAs (((representedAssociatedModule B S hS T
     (isAlgebraicSpace_yoneda B S hS T)).mapDerivedCategory).CommShift ℤ)
+
+attribute [local instance] AlgebraicGeometry.Space.commShift_representedDerivedAssociatedModule
 
 section Full
 

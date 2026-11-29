@@ -242,7 +242,7 @@ public theorem determinantExactSequenceMap_comparison_apply
     Subsingleton.elim _ _
   rw [hKsymm, hMsymm, hmap]
   change cL.equiv (symbol
-    (⟨fun a ↦ Fin.append (fun b ↦ (i.restrictScalars R) (eSeq.1 b)) fR
+    (⟨fun a ↦ Fin.append (fun b ↦ (i.restrictScalars R) (eSeq.val b)) fR
       (Fin.cast hlen a), hadm⟩ : AdmissibleSequence R L)) = _
   rw [cL.equiv_symbol]
   congr 1

@@ -170,7 +170,7 @@ public theorem topologicalKrullDim_fibrePoint :
   set S := PrimeSpectrum.comap (algebraMap (ℚ × ℚ) (ℚ × ℚ[X])) ⁻¹'
     {(⟨Ideal.prod ⊥ ⊤, Ideal.isPrime_ideal_prod_top⟩ : PrimeSpectrum (ℚ × ℚ))}
   have hmem (x : S) : (x : PrimeSpectrum (ℚ × ℚ[X])).asIdeal = Ideal.prod ⊥ ⊤ :=
-    eq_prod_bot_top_of_comap_eq _ (congrArg PrimeSpectrum.asIdeal x.2)
+    eq_prod_bot_top_of_comap_eq _ (congrArg PrimeSpectrum.asIdeal x.property)
   have : Subsingleton S :=
     ⟨fun a b => Subtype.ext (PrimeSpectrum.ext ((hmem a).trans (hmem b).symm))⟩
   have : Nonempty S :=
@@ -189,7 +189,7 @@ public noncomputable def lineToFibreLine : PrimeSpectrum ℚ[X] →
 fibre it is `PrimeSpectrum.comap` of the surjection `RingHom.snd ℚ ℚ[X]`, a closed embedding. -/
 public theorem isInducing_lineToFibreLine : Topology.IsInducing lineToFibreLine :=
   Topology.IsInducing.of_comp ((PrimeSpectrum.continuous_comap _).subtype_mk _)
-    continuous_subtype_val
+    continuous_subtypeVal
     (PrimeSpectrum.isClosedEmbedding_comap_of_surjective _ _ Prod.snd_surjective).isInducing
 
 /-- **The fibre over `Ideal.prod ⊤ ⊥` has dimension at least one.** It contains `Spec ℚ[X]` as a

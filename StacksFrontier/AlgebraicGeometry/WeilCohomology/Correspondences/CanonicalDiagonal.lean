@@ -542,9 +542,9 @@ theorem properPushforward_pullbackMap_exteriorProduct (n m : ℤ) (α : CycleGro
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun w ↦ ?_)
   obtain ⟨z, rfl⟩ := (Scheme.homeoOfIso (asIso (pullback.map sA' sB' sA sB φ₁ φ₂ (𝟙 C.S)
     (by simp [h₁]) (by simp [h₂])))).surjective w
-  change (properPushforward C _ _ _ _ (n + m) (exteriorProduct C sA' sB' n m α β)).1
+  change (properPushforward C _ _ _ _ (n + m) (exteriorProduct C sA' sB' n m α β)).val
       ((pullback.map sA' sB' sA sB φ₁ φ₂ (𝟙 C.S) (by simp [h₁]) (by simp [h₂])).base z) =
-    (exteriorProduct C sA sB n m _ _).1
+    (exteriorProduct C sA sB n m _ _).val
       ((pullback.map sA' sB' sA sB φ₁ φ₂ (𝟙 C.S) (by simp [h₁]) (by simp [h₂])).base z)
   rw [properPushforward_apply_of_isIso]
   exact (exteriorProductCoeff_pullbackMap C sA sA' sB sB' φ₁ φ₂ h₁ h₂ n m α β z).symm

@@ -66,8 +66,6 @@ namespace RelativeProjPoints
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {X P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X} (d : RelativeProjPoints B S hS π)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_EtaleChartReduction (B : BigFppfSite.{u}) (S : Scheme.{u})
@@ -222,7 +220,7 @@ the restriction `g^*𝒜` of the graded algebra of Situation 0849 at every étal
 def HoldsAtEtalePoints
     (p : ∀ {T : Scheme.{u}}, Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra T →
       Prop) : Prop :=
-  ∀ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.1),
+  ∀ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
     (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g →
     p (s.relativeProjPoints.algebra T g)

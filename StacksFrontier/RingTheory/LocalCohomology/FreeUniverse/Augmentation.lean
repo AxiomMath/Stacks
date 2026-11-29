@@ -81,15 +81,15 @@ zero is the empty one, and localizing at the empty product inverts nothing. This
 def cechTermZeroEquivFree : Cech.cechTerm f M 0 ≃ₗ[R] M :=
   (DirectSum.linearEquivFunOnFintype R _ _).trans
     ((LinearEquiv.piUnique (R := R)
-      (fun s : ExtendedAlternatingCech.Idx r 0 => Cech.cechMod f M s.1)).trans
+      (fun s : ExtendedAlternatingCech.Idx r 0 => Cech.cechMod f M s.val)).trans
       (Stacks.CechBaseChange.cechModEmptyEquiv f M))
 
 /-- On the summand indexed by the empty set the degree-zero identification is the identification
 of the localization at the empty subset. -/
 theorem cechTermZeroEquivFree_lof
-    (x : Cech.cechMod f M (default : ExtendedAlternatingCech.Idx r 0).1) :
+    (x : Cech.cechMod f M (default : ExtendedAlternatingCech.Idx r 0).val) :
     cechTermZeroEquivFree f M (DirectSum.lof R (ExtendedAlternatingCech.Idx r 0)
-        (fun s => Cech.cechMod f M s.1) default x) =
+        (fun s => Cech.cechMod f M s.val) default x) =
       Stacks.CechBaseChange.cechModEmptyEquiv f M x := by
   simp [cechTermZeroEquivFree]
 

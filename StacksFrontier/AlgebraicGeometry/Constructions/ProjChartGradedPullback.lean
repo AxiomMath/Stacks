@@ -192,7 +192,7 @@ theorem resLE_glued :
         ≫ T.homOfLE (ψ.nonvanishingOpenAt_le_coveringOpen e g) := by
     rw [Scheme.Hom.map_resLE, Scheme.Hom.resLE_map]
   rw [← Category.assoc, key, Category.assoc, ψ.homOfLE_glued ⟨e, g⟩, ψ'.homOfLE_glued ⟨e, g⟩]
-  exact resLE_chartToProj j L ψ ψ' hψ g.2 (Nat.succ_pos e) le_rfl hle le_rfl
+  exact resLE_chartToProj j L ψ ψ' hψ g.property (Nat.succ_pos e) le_rfl hle le_rfl
 
 end Glued
 

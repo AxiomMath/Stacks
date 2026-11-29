@@ -98,11 +98,13 @@ noncomputable def curveAutOfOverAut (C : Curve k) (a : Aut (Over.mk C.obj.struct
   letI : IsIso a.asIso.inv := ⟨a.asIso.hom, a.asIso.inv_hom_id, a.asIso.hom_inv_id⟩
   letI : IsIso a.asIso.hom.left := (Over.forget _).map_isIso a.asIso.hom
   letI : IsIso a.asIso.inv.left := (Over.forget _).map_isIso a.asIso.inv
-  letI : a.asIso.hom.left.IsOver (Spec (.of k)) := ⟨Over.w a.asIso.hom⟩
-  letI : a.asIso.inv.left.IsOver (Spec (.of k)) := ⟨Over.w a.asIso.inv⟩
   refine Aut.of
-    { hom := ObjectProperty.homMk ⟨a.asIso.hom.left.toRationalMap⟩
-      inv := ObjectProperty.homMk ⟨a.asIso.inv.left.toRationalMap⟩
+    { hom := ObjectProperty.homMk
+        { toRationalMap := a.asIso.hom.left.toRationalMap
+          isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Over.w a.asIso.hom), rfl⟩ }
+      inv := ObjectProperty.homMk
+        { toRationalMap := a.asIso.inv.left.toRationalMap
+          isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Over.w a.asIso.inv), rfl⟩ }
       hom_inv_id := ?_
       inv_hom_id := ?_ }
   · apply ObjectProperty.hom_ext
@@ -272,7 +274,7 @@ private lemma exists_dense_partialMap_fixed_image {X Y : Scheme.{u}} [IsIntegral
       f.toPartialMap.hom ∣_ r.domain) ((X.homOfLE h₁) x) = (X.homOfLE h₂) x := by
     apply Subtype.ext
     refine (congrArg (fun m ↦ m ((X.homOfLE h₁) x)) hmor).trans ?_
-    change f (((X.homOfLE h₁) x).1) = ((X.homOfLE h₂) x).1
+    change f (((X.homOfLE h₁) x).val) = ((X.homOfLE h₂) x).val
     rw [Scheme.homOfLE_apply, Scheme.homOfLE_apply]
     exact hpoints _
   rw [Scheme.PartialMap.comp_hom]
@@ -294,22 +296,22 @@ theorem finite_moved_points_of_rational_intertwining (k : Type u) [Field k] {X Y
     [LocallyOfFiniteType (X ↘ Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))]
     [LocallyOfFiniteType (Y ↘ Spec (.of k))] [QuasiCompact (Y ↘ Spec (.of k))]
     (hY : topologicalKrullDim Y ≤ 1) (f : X ⟶ X) [IsIso f] (g : Y ⟶ Y) (hpoints : ∀ x, f x = x)
-    (r : X ⤏ Y) [r.IsDominant] [r.IsOver (Spec (.of k))]
+    (r : X ⤏ Y) [r.IsDominant] [r.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))]
     (hr : f.toRationalMap.comp r = r.comp g.toRationalMap) : {y | g y ≠ y}.Finite := by
   have := isNoetherian_of_finiteType_over k X
   have := isNoetherian_of_finiteType_over k Y
-  obtain ⟨r, hrOver, rfl⟩ := r.exists_partialMap_over (Spec (.of k))
-  have : r.IsOver (Spec (.of k)) := hrOver
+  obtain ⟨r, hrOver, rfl⟩ := r.exists_partialMap_over (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))
+  have : r.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k)) := hrOver
   have : IsDominant r.hom := r.isDominant_toRationalMap_iff.mp inferInstance
   obtain ⟨U, hU, hle, hfix⟩ := exists_dense_partialMap_fixed_image f g hpoints r hr
   have : Nonempty U := hU.nonempty.to_subtype
   have : NoetherianSpace U.toScheme := inferInstanceAs (NoetherianSpace ↥(U : Set X))
   let l : U.toScheme ⟶ Y := (r.restrict U hU hle).hom
-  have : l.IsOver (Spec (.of k)) := inferInstanceAs ((r.restrict U hU hle).IsOver _)
+  have hl : l ≫ Y ↘ Spec (.of k) = U.ι ≫ X ↘ Spec (.of k) :=
+    (r.restrict U hU hle).over (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))
   have : IsDominant l := inferInstanceAs (IsDominant (r.restrict U hU hle).hom)
   have : LocallyOfFiniteType (l ≫ Y ↘ Spec (.of k)) := by
-    rw [comp_over]
-    change LocallyOfFiniteType (U.ι ≫ X ↘ Spec (.of k))
+    rw [hl]
     infer_instance
   have : LocallyOfFiniteType l := locallyOfFiniteType_of_comp l (Y ↘ Spec (.of k))
   apply (finite_compl_range_of_dominant_curve hY l).subset
@@ -354,6 +356,8 @@ theorem isOfFinOrder_curveAut_of_fixes_points [Finite k] (C : Curve k)
         inferInstanceAs (QuasiCompact E.obj.structureMap)⟩
     obtain ⟨_, _⟩ := this C
     obtain ⟨_, _⟩ := this D
+    have : i.inv.hom.toRationalMap.IsOver (C.obj.toScheme ↘ Spec (.of k))
+        (D.obj.toScheme ↘ Spec (.of k)) := i.inv.hom.isOver
     exact finite_moved_points_of_rational_intertwining k
       (X := C.obj.toScheme) (Y := D.obj.toScheme) hdimD
       a.asIso.hom.left d.asIso.hom.left ha i.inv.hom.toRationalMap

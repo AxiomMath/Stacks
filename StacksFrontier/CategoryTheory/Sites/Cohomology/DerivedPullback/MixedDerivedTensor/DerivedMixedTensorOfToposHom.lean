@@ -67,7 +67,7 @@ is available for an arbitrary `AlgebraicGeometry.RingedToposHom`, so nothing abo
 underlying sites is assumed.  The derived pullback exists by the file-local instance
 `Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy`.
 
-*The universe narrowing, inherited.*  Both ringed topoi are taken at `RingedTopos.{u, u, u}`,
+*The universe narrowing, inherited.*  Both ringed topoi are taken at `RingedSite.{u, u, u}`,
 because the derived tensor product of Stacks 06YU is available only there.
 
 ## References
@@ -99,7 +99,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -123,7 +123,7 @@ abbrev inverseImageRingMap : inverseImageRing f ⟶ X.O :=
   RingedToposHom.coefficientMap f.toModulesHom
 
 /-- The ringed topos `(Sh(C), f⁻¹O')`. -/
-abbrev inverseImageTopos : RingedTopos.{u, u, u} :=
+abbrev inverseImageTopos : RingedSite.{u, u, u} :=
   Stacks.Cohomology.ringedTopos X.J (inverseImageRing f)
 
 /-- **The inverse image of sheaves of modules** `f⁻¹`, from `O'`-modules to `f⁻¹O'`-modules

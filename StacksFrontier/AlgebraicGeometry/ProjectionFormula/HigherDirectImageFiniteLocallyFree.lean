@@ -144,9 +144,6 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.RingedSpace

@@ -180,7 +180,7 @@ represented** by the fibre product formed in the site. -/
 noncomputable def representedFibreIso :
     (yoneda.obj (representedFibreObject B S hS α p) :
         (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ≅
-      (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p).1 :=
+      (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p).obj :=
   -- instance search for this pullback times out: supply it from `HasLimitsOfShape`
   letI : HasPullback (yoneda.map α) (fieldMorphism B S hS (yoneda.obj V) p) :=
     HasLimitsOfShape.has_limit _
@@ -404,7 +404,7 @@ theorem isWeaklyAssociatedPoint_pullback_residueFibre_iff
 algebraic space followed by the projection of the fibre. -/
 private theorem pointsMap_projection_pointsMap_representedFibreSpaceMap
     (θ : points B S hS (yoneda.obj (representedFibreObject B S hS α p))) :
-    pointsMap B S hS (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p).1
+    pointsMap B S hS (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p).obj
         (fibreAtFieldValuedPointProjection B S hS (representedSpaceMap B S hS α) p).hom
         (pointsMap B S hS (yoneda.obj (representedFibreObject B S hS α p))
           (representedFibreSpaceMap B S hS α p).hom θ) =
@@ -433,7 +433,7 @@ theorem isRelativeWeaklyAssociatedPoint_of_mem_relativeWeaklyAssociatedPoints
   have hfib := (isWeaklyAssociatedPoint_fibre_iff_pullback_representedChartModule B S hS α q G'
     hG' t).2 hzar
   have hproj : pointsMap B S hS
-      (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) q).1
+      (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) q).obj
       (fibreAtFieldValuedPointProjection B S hS (representedSpaceMap B S hS α) q).hom
       (pointsMap B S hS (yoneda.obj (representedFibreObject B S hS α q))
         (representedFibreSpaceMap B S hS α q).hom
@@ -515,7 +515,7 @@ theorem isRelativeWeaklyAssociatedPoint_iff_mem_relativeWeaklyAssociatedPoints
     B S hS α G' hG' w⟩
   rintro ⟨p, -, θs, hθs, hwa⟩
   set θ' := pointsMap B S hS
-    (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p).1
+    (fibreAtFieldValuedPoint B S hS (representedSpaceMap B S hS α) p).obj
     (representedFibreIso B S hS α p).inv θs
   have hEθ : pointsMap B S hS (yoneda.obj (representedFibreObject B S hS α p))
       (representedFibreSpaceMap B S hS α p).hom θ' = θs := by
@@ -556,13 +556,13 @@ theorem exists_etale_surjective_schemeSpace_chart {X : AlgebraicSpaces B S hS}
     (V₀ : BigFppfOver B S hS) (f : X ⟶ schemeSpace V₀) :
     ∃ (W₀ : BigFppfOver B S hS) (φ : schemeSpace W₀ ⟶ X) (α₀ : W₀ ⟶ V₀),
       IsEtale B S hS φ.hom ∧
-        Function.Surjective (pointsMap B S hS (schemeSpace W₀).1 φ.hom) ∧
+        Function.Surjective (pointsMap B S hS (schemeSpace W₀).obj φ.hom) ∧
           φ ≫ f = schemeSpaceMap α₀ := by
-  obtain ⟨W₀, a, hasurj, haetale⟩ := X.2.exists_atlas
+  obtain ⟨W₀, a, hasurj, haetale⟩ := X.property.exists_atlas
   obtain ⟨α₀, hα₀⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective (a ≫ f.hom)
   refine ⟨W₀, ObjectProperty.homMk a, α₀,
     (isEtale_iff_presheaf_of_yoneda B S hS a).2 haetale,
-    (surjective_iff_surjective_pointsMap B S hS X.1 X.2 W₀ a).1 hasurj,
+    (surjective_iff_surjective_pointsMap B S hS X.obj X.property W₀ a).1 hasurj,
     ObjectProperty.hom_ext _ hα₀.symm⟩
 
 /-- **Local finite presentation of a morphism of algebraic spaces passes to an étale scheme
@@ -591,22 +591,22 @@ algebraic space.** For a chart `φ : schemeSpace W ⟶ X` and an open subset `U`
 open subscheme `φ⁻¹(U)` of `W`: the image in the scheme `W` of the inverse image of `U` under
 the map on points induced by `φ`. -/
 noncomputable def chartOpenOfOpenPoints {X : AlgebraicSpaces B S hS}
-    (W₀ : BigFppfOver B S hS) (φ : schemeSpace W₀ ⟶ X) (U : Set (points B S hS X.1))
-    (hU : @IsOpen _ (pointTopology B S hS X.1) U) :
+    (W₀ : BigFppfOver B S hS) (φ : schemeSpace W₀ ⟶ X) (U : Set (points B S hS X.obj))
+    (hU : @IsOpen _ (pointTopology B S hS X.obj) U) :
     ((BigFppfOver.toScheme B S hS).obj W₀).Opens where
-  carrier := pointsToScheme B S hS W₀ '' (pointsMap B S hS (schemeSpace W₀).1 φ.hom ⁻¹' U)
+  carrier := pointsToScheme B S hS W₀ '' (pointsMap B S hS (schemeSpace W₀).obj φ.hom ⁻¹' U)
   is_open' := (isOpen_pointTopology_yoneda_iff_isOpen_image B S hS W₀ _).1 <|
-    @Continuous.isOpen_preimage _ _ (pointTopology B S hS (schemeSpace W₀).1)
-      (pointTopology B S hS X.1) _ (continuous_pointsMap B S hS φ.hom) U hU
+    @Continuous.isOpen_preimage _ _ (pointTopology B S hS (schemeSpace W₀).obj)
+      (pointTopology B S hS X.obj) _ (continuous_pointsMap B S hS φ.hom) U hU
 
 /-- A point of the chart lies in the open subscheme `φ⁻¹(U)` exactly when its image in `|X|`
 lies in `U`. -/
 theorem mem_chartOpenOfOpenPoints_iff {X : AlgebraicSpaces B S hS}
-    (W₀ : BigFppfOver B S hS) (φ : schemeSpace W₀ ⟶ X) (U : Set (points B S hS X.1))
-    (hU : @IsOpen _ (pointTopology B S hS X.1) U)
-    (w : points B S hS (schemeSpace W₀).1) :
+    (W₀ : BigFppfOver B S hS) (φ : schemeSpace W₀ ⟶ X) (U : Set (points B S hS X.obj))
+    (hU : @IsOpen _ (pointTopology B S hS X.obj) U)
+    (w : points B S hS (schemeSpace W₀).obj) :
     schemeSpacePointToScheme B S hS W₀ w ∈ chartOpenOfOpenPoints B S hS W₀ φ U hU ↔
-      pointsMap B S hS (schemeSpace W₀).1 φ.hom w ∈ U :=
+      pointsMap B S hS (schemeSpace W₀).obj φ.hom w ∈ U :=
   (injective_pointsToScheme B S hS W₀).mem_set_image
 
 /-! ### Stacks 0CVV -/
@@ -624,11 +624,11 @@ of alpha, of finite presentation of the chart restriction of F, and of quasi-com
 U over V"]
 theorem isLocallyConstructible_relativeAssassinContainmentLocus
     {X : AlgebraicSpaces B S hS} (V W : BigFppfOver B S hS)
-    (f : X ⟶ schemeSpace V) (F : Modules.{u, u} B S hS X.1 X.2)
-    (U : Set (points B S hS X.1)) (hUopen : @IsOpen _ (pointTopology B S hS X.1) U)
+    (f : X ⟶ schemeSpace V) (F : Modules.{u, u} B S hS X.obj X.property)
+    (U : Set (points B S hS X.obj)) (hUopen : @IsOpen _ (pointTopology B S hS X.obj) U)
     (φ : schemeSpace W ⟶ X)
     (hφ : IsEtale B S hS φ.hom)
-    (hsurj : Function.Surjective (pointsMap B S hS (schemeSpace W).1 φ.hom))
+    (hsurj : Function.Surjective (pointsMap B S hS (schemeSpace W).obj φ.hom))
     (α : W ⟶ V) (hα : φ ≫ f = schemeSpaceMap α)
     (hfX : IsLocallyOfFinitePresentation B S hS f.hom)
     (hαqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map α))
@@ -639,9 +639,9 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
       (BigFppfOver.toScheme B S hS).map α)) :
     IsLocallyConstructible (relativeAssassinContainmentLocus B S hS V f F U) := by
   obtain ⟨Uw, hUw, hUwqc⟩ : ∃ Uw : ((BigFppfOver.toScheme B S hS).obj W).Opens,
-      (∀ w : points B S hS (schemeSpace W).1,
+      (∀ w : points B S hS (schemeSpace W).obj,
           schemeSpacePointToScheme B S hS W w ∈ Uw ↔
-            pointsMap B S hS (schemeSpace W).1 φ.hom w ∈ U) ∧
+            pointsMap B S hS (schemeSpace W).obj φ.hom w ∈ U) ∧
         QuasiCompact (Uw.ι ≫ (BigFppfOver.toScheme B S hS).map α) :=
     ⟨chartOpenOfOpenPoints B S hS W φ U hUopen,
       fun w => mem_chartOpenOfOpenPoints_iff B S hS W φ U hUopen w, hUqc⟩
@@ -658,7 +658,7 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
     representedChartModule B S hS G' with hGdef
   have hqc : G.IsQuasicoherent := isQuasicoherent_representedChartModule B S hS G' hG'
   have : G.IsFinitePresentation := hGfp
-  have hAss : ∀ w : points B S hS (schemeSpace W).1,
+  have hAss : ∀ w : points B S hS (schemeSpace W).obj,
       IsRelativeWeaklyAssociatedPoint B S hS (schemeSpaceMap α) G' w ↔
         schemeSpacePointToScheme B S hS W w ∈
           _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints
@@ -674,7 +674,7 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
     _root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints_eq_relativeAssassin _ G
   have key : relativeAssassinContainmentLocus B S hS V (schemeSpaceMap α)
         ((modulePullback B S hS φ).obj F)
-        (pointsMap B S hS (schemeSpace W).1 φ.hom ⁻¹' U) =
+        (pointsMap B S hS (schemeSpace W).obj φ.hom ⁻¹' U) =
       Stacks.RelativeAssassin.fibrewiseContainment
         ((BigFppfOver.toScheme B S hS).map α) G Uw := by
     ext y
@@ -691,7 +691,7 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus
         exact (Stacks.Divisors.mem_associatedPoints_fiber_iff_mem_relativeAssassin
           ((BigFppfOver.toScheme B S hS).map α) G y θ).1 hθ
       have hy : schemeSpacePointToScheme B S hS V
-          (pointsMap B S hS (schemeSpace W).1
+          (pointsMap B S hS (schemeSpace W).obj
             (schemeSpaceMap α).hom w) = y := by
         rw [schemeSpacePointToScheme_pointsMap B S hS α w, hw]
         exact ((BigFppfOver.toScheme B S hS).map α).apply_fiberι y θ

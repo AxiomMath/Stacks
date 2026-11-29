@@ -701,9 +701,9 @@ theorem exists_nondegenerate_quadPart_iff_hasNodalQuadraticRelation {m : ℕ}
     obtain ⟨bt, rfl⟩ := hsurj b
     obtain ⟨ct, rfl⟩ := hsurj c
     have hxtm : xt ∈ maximalIdeal (MvPowerSeries (Fin 2) k) :=
-      mem_maximalIdeal_of_mem_maximalIdeal_quotient (by rw [hxt]; exact x.2)
+      mem_maximalIdeal_of_mem_maximalIdeal_quotient (by rw [hxt]; exact x.property)
     have hytm : yt ∈ maximalIdeal (MvPowerSeries (Fin 2) k) :=
-      mem_maximalIdeal_of_mem_maximalIdeal_quotient (by rw [hyt]; exact y.2)
+      mem_maximalIdeal_of_mem_maximalIdeal_quotient (by rw [hyt]; exact y.property)
     -- the relation lifts to an element of the ideal, up to a term of `𝔪 ^ 3`
     have hmapcube : (maximalIdeal (MvPowerSeries (Fin 2) k ⧸ Ideal.span (Set.range h))) ^ 3 =
         Ideal.map (algebraMap (MvPowerSeries (Fin 2) k)

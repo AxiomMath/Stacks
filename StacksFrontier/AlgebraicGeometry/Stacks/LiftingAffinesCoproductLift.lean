@@ -73,7 +73,7 @@ theorem exists_sigma_lift {L : Type u} (ξ : L → EtaleSmoothLift B S hS ι hι
     (hVA : IsColimit (Cofan.mk VA cA)) :
     ∃ (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber
         (Space.SpacesEtale.sigmaRep (fun l => (ξ l).base) nN iN cN hVN))
-      (m : ∀ l, ξ l ⟶ ζ.1), ∀ l, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift
+      (m : ∀ l, ξ l ⟶ ζ.val), ∀ l, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift
         (Space.SpacesEtale.sigmaRepι (fun l => (ξ l).base) nN iN cN hVN l) (m l) := by
   classical
   let X := Space.SpacesEtale.sigmaRep (fun l => (ξ l).base) nN iN cN hVN

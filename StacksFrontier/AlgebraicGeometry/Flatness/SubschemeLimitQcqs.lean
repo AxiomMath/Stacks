@@ -53,7 +53,7 @@ theorem le_iSup_finitePresentationSubscheme :
     K ≤ ⨆ J : FinitePresentationSubscheme K, (J : X.IdealSheafData) :=
   (Stacks.IdealSheaf.le_iSup_fg K).trans
     (iSup_le fun J ↦ le_iSup (fun J : FinitePresentationSubscheme K ↦ (J : X.IdealSheafData))
-      ⟨J.1, (finitePresentation_subschemeι_iff _).mpr J.2.1, J.2.2⟩)
+      ⟨J.val, (finitePresentation_subschemeι_iff _).mpr J.property.1, J.property.2⟩)
 
 /-- The closed subscheme cut out by quasi-coherent ideal sheaf data on a quasi-compact and
 quasi-separated scheme is the limit of the inverse system of its finite-presentation closed

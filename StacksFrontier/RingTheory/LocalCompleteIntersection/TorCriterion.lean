@@ -92,7 +92,7 @@ private theorem adicCompletionMap_isLocalHom
   have hle : Ideal.map fhat (maximalIdeal C) ≤ maximalIdeal D := by
     rw [hmaxA, hmaxB, Ideal.map_map, hcomp, ← Ideal.map_map]
     exact Ideal.map_mono (IsLocalRing.map_maximalIdeal_le f)
-  exact ((IsLocalRing.local_hom_TFAE fhat).out 3 1).mp hle
+  exact ((IsLocalRing.local_hom_tfae fhat).out 3 1).mp hle
 
 private noncomputable def torRestrictScalarsIsoHomology
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
@@ -356,7 +356,7 @@ private theorem isCompleteIntersectionHom_iff_quotient_kernel
       ((maximalIdeal R).map (algebraMap R S)).map (Ideal.Quotient.mk L) := by
     rw [← map_maximalIdeal_of_surjective qA hqA, Ideal.map_map, hba, ← Ideal.map_map]
   have hlocal : IsLocalHom b := by
-    apply ((IsLocalRing.local_hom_TFAE b).out 3 1).mp
+    apply ((IsLocalRing.local_hom_tfae b).out 3 1).mp
     rw [hm]
     exact (Ideal.map_mono (map_maximalIdeal_le (algebraMap R S))).trans
       (map_maximalIdeal_of_surjective (Ideal.Quotient.mk L)

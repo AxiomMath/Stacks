@@ -57,7 +57,7 @@ Stacks 06W9, read as a map of modules. -/
 def restrictModuleToSmallEtaleUnitHom (x : 𝒳) :
     restrictModuleToSmallEtale B E h S hS p hp x τ hτ
         (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj) ⟶
-      PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.1
+      PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x)).obj :=
   let e := localStructurePresheafIso B E h S hS p hp x τ hτ
   PresheafOfModules.homMk
@@ -75,7 +75,7 @@ def restrictModuleToSmallEtaleUnitHom (x : 𝒳) :
 
 /-- The inverse of `AlgebraicGeometry.Stack.restrictModuleToSmallEtaleUnitHom`. -/
 def restrictModuleToSmallEtaleUnitInv (x : 𝒳) :
-    PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.1
+    PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x)).obj ⟶
       restrictModuleToSmallEtale B E h S hS p hp x τ hτ
         (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj) :=
@@ -86,7 +86,7 @@ def restrictModuleToSmallEtaleUnitInv (x : 𝒳) :
         ext n
         exact ConcreteCategory.congr_hom (e.hom.naturality f) n }
     (fun W r n => by
-      let n' : (SmallEtale.structureSheaf E (p.obj x).left.1
+      let n' : (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x)).obj.obj W := n
       change e.hom.app W (r * n') = e.hom.app W r * e.hom.app W n'
       exact map_mul _ r n')
@@ -111,7 +111,7 @@ the restricted structure sheaf with the structure sheaf of the small étale site
 def restrictModuleToSmallEtaleUnitIso (x : 𝒳) :
     restrictModuleToSmallEtale B E h S hS p hp x τ hτ
         (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj) ≅
-      PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.1
+      PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x)).obj where
   hom := restrictModuleToSmallEtaleUnitHom B E h S hS p hp τ hτ x
   inv := restrictModuleToSmallEtaleUnitInv B E h S hS p hp τ hτ x
@@ -123,7 +123,7 @@ def restrictModuleToSmallEtaleUnitIso (x : 𝒳) :
     exact ConcreteCategory.congr_hom
       ((localStructurePresheafIso B E h S hS p hp x τ hτ).inv_hom_id_app W) n')
   inv_hom_id := PresheafOfModules.hom_ext fun W => ModuleCat.hom_ext (LinearMap.ext fun n => by
-    let n' : (SmallEtale.structureSheaf E (p.obj x).left.1
+    let n' : (SmallEtale.structureSheaf E (p.obj x).left.obj
       (contains_base B E h S hS p x)).obj.obj W := n
     change (localStructurePresheafIso B E h S hS p hp x τ hτ).inv.app W
       ((localStructurePresheafIso B E h S hS p hp x τ hτ).hom.app W n') = n'
@@ -141,19 +141,19 @@ attribute [local irreducible] AlgebraicGeometry.smallEtaleBaseChange CategoryThe
 Stacks 06WC: the map out of the unit module corresponding to the section `1` of the direct image
 of the unit module. On sections it is `a_{small}^♯` itself. -/
 def unitSmallEtaleStructureComparison :
-    PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj y).left.1
+    PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj y).left.obj
         (contains_base B E h S hS p y)).obj ⟶
       (PresheafOfModules.pushforward.{u}
           (F := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ))
           (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)).obj
-        (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.1
+        (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
           (contains_base B E h S hS p x)).obj) :=
   (PresheafOfModules.unitHomEquiv _).symm
     (PresheafOfModules.sectionsMk
-      (fun X => (show (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.1
+      (fun X => (show (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
           (contains_base B E h S hS p x)).obj).obj
             (op ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).obj X.unop))
-          from (1 : (SmallEtale.structureSheaf E (p.obj x).left.1
+          from (1 : (SmallEtale.structureSheaf E (p.obj x).left.obj
             (contains_base B E h S hS p x)).obj.obj
               (op ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).obj
                 X.unop)))))
@@ -162,7 +162,8 @@ def unitSmallEtaleStructureComparison :
 /-- On sections, `unitSmallEtaleStructureComparison` is the map of structure sheaves
 `smallEtaleStructureComparison`. -/
 theorem unitSmallEtaleStructureComparison_app (X)
-    (m : (SmallEtale.structureSheaf E (p.obj y).left.1 (contains_base B E h S hS p y)).obj.obj X) :
+    (m : (SmallEtale.structureSheaf E (p.obj y).left.obj
+        (contains_base B E h S hS p y)).obj.obj X) :
     (unitSmallEtaleStructureComparison B E h S hS p hp τ hτ φ).app X m =
       (smallEtaleStructureComparison B E h S hS p hp φ τ hτ).app X m := by
   change (smallEtaleStructureComparison B E h S hS p hp φ τ hτ).app X m * 1 = _
@@ -178,7 +179,7 @@ theorem isIso_restrictModulePullbackComparison_unit :
       (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj)) := by
   have hunit := PresheafOfModules.isIso_homEquiv_symm_unit
     (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
-    (SmallEtale.finalIsTerminal E (p.obj y).left.1 (contains_base B E h S hS p y))
+    (SmallEtale.finalIsTerminal E (p.obj y).left.obj (contains_base B E h S hS p y))
     (smallEtaleBaseChange_finalIsTerminal E (smallEtaleBaseMorphism B E h S hS p φ))
     (unitSmallEtaleStructureComparison B E h S hS p hp τ hτ φ)
     (fun X => (unitSmallEtaleStructureComparison_app B E h S hS p hp τ hτ φ X 1).trans
@@ -241,9 +242,9 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_unit :
         (etaleTopology_le_topology B))).isSheaf
     refine ⟨hM, ?_⟩
     let e : (SheafOfModules.forget _).obj (⟨_, hM⟩ : SheafOfModules.{u} (SmallEtale.structureSheaf E
-        (p.obj x).left.1 (contains_base B E h S hS p x))) ≅
+        (p.obj x).left.obj (contains_base B E h S hS p x))) ≅
         (SheafOfModules.forget _).obj (SheafOfModules.unit (SmallEtale.structureSheaf E
-          (p.obj x).left.1 (contains_base B E h S hS p x))) :=
+          (p.obj x).left.obj (contains_base B E h S hS p x))) :=
       restrictModuleToSmallEtaleUnitIso B E h S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B) x
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso

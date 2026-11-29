@@ -52,9 +52,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The stalk of the structure sheaf of an algebraic space at the point of its small étale site
 determined by a geometric point. -/
-abbrev structureStalkRing (Z : AlgebraicSpaces B S hS) (z : GeometricPoint B S hS Z.1) :
+abbrev structureStalkRing (Z : AlgebraicSpaces B S hS) (z : GeometricPoint B S hS Z.obj) :
     CommRingCat.{u} :=
-  Stacks.ringFiber (etaleSitePoint B S hS Z.1 z Z.2) (smallEtaleRingedTopos B S hS Z).O.obj
+  Stacks.ringFiber (etaleSitePoint B S hS Z.obj z Z.property) (smallEtaleRingedTopos B S hS Z).O.obj
 
 section TensorTransport
 
@@ -156,9 +156,9 @@ end TensorTransport
 /-- The identification of stalk rings with étale local rings commutes with the transport along an
 equality of geometric points. -/
 theorem pointStalkRingEquiv_eqToHom_apply (Z : AlgebraicSpaces B S hS)
-    {z₁ z₂ : GeometricPoint B S hS Z.1} (e : z₁ = z₂) (a : structureStalkRing B S hS Z z₁) :
+    {z₁ z₂ : GeometricPoint B S hS Z.obj} (e : z₁ = z₂) (a : structureStalkRing B S hS Z z₁) :
     pointStalkRingEquiv B S hS Z z₂ ((eqToHom (congrArg (structureStalkRing B S hS Z) e)).hom a) =
-      (eqToHom (congrArg (etaleLocalRing B S hS Z.1) e)).hom
+      (eqToHom (congrArg (etaleLocalRing B S hS Z.obj) e)).hom
         (pointStalkRingEquiv B S hS Z z₁ a) := by
   subst e
   rfl
@@ -166,17 +166,18 @@ theorem pointStalkRingEquiv_eqToHom_apply (Z : AlgebraicSpaces B S hS)
 /-- `AlgebraicGeometry.Space.pointStalkRingEquiv_comp_smallEtaleStalkPullbackRingMap`, at an
 element. -/
 theorem pointStalkRingEquiv_smallEtaleStalkPullbackRingMap_apply {Z W : AlgebraicSpaces B S hS}
-    (k : Z ⟶ W) (z : GeometricPoint B S hS Z.1)
+    (k : Z ⟶ W) (z : GeometricPoint B S hS Z.obj)
     (a : structureStalkRing B S hS W (geometricPointMap k.hom z)) :
     pointStalkRingEquiv B S hS Z z (smallEtaleStalkPullbackRingMap B S hS k z a) =
-      etaleLocalRingMap Z.2 k.hom z (pointStalkRingEquiv B S hS W (geometricPointMap k.hom z) a) :=
+      etaleLocalRingMap Z.property k.hom z (pointStalkRingEquiv B S hS W
+          (geometricPointMap k.hom z) a) :=
   DFunLike.congr_fun (pointStalkRingEquiv_comp_smallEtaleStalkPullbackRingMap B S hS k z) a
 
 /-- The two images in the base of a geometric point of the upper-left corner of a commutative
 square of algebraic spaces agree. -/
 theorem geometricPointMap_comm {X' X Y' Y : AlgebraicSpaces B S hS}
     {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {h : Y' ⟶ Y} (w : g' ≫ f = f' ≫ h)
-    (x' : GeometricPoint B S hS X'.1) :
+    (x' : GeometricPoint B S hS X'.obj) :
     geometricPointMap f.hom (geometricPointMap g'.hom x') =
       geometricPointMap h.hom (geometricPointMap f'.hom x') :=
   congrArg (fun k : X' ⟶ Y => geometricPointMap k.hom x') w
@@ -188,7 +189,7 @@ a ring map restricting to the two homomorphisms of stalk rings of Stacks 05V5.  
 sheaves at the points of the small étale sites. -/
 theorem cartesian_stalkRing_tensor_flat {X' X Y' Y : AlgebraicSpaces B S hS}
     (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (h : Y' ⟶ Y) (hpb : IsPullback g' f' f h)
-    (x' : GeometricPoint B S hS X'.1) :
+    (x' : GeometricPoint B S hS X'.obj) :
     letI : Algebra
         (structureStalkRing B S hS Y (geometricPointMap f.hom (geometricPointMap g'.hom x')))
         (structureStalkRing B S hS X (geometricPointMap g'.hom x')) :=
@@ -216,19 +217,20 @@ theorem cartesian_stalkRing_tensor_flat {X' X Y' Y : AlgebraicSpaces B S hS}
   let eC := pointStalkRingEquiv B S hS X' x'
   have hφ : eA.toRingHom.comp (smallEtaleStalkPullbackRingMap B S hS f
         (geometricPointMap g'.hom x')) =
-      (etaleLocalRingMap X.2 f.hom (geometricPointMap g'.hom x')).comp eR.toRingHom :=
+      (etaleLocalRingMap X.property f.hom (geometricPointMap g'.hom x')).comp eR.toRingHom :=
     pointStalkRingEquiv_comp_smallEtaleStalkPullbackRingMap B S hS f _
   have hψ : eB.toRingHom.comp ((smallEtaleStalkPullbackRingMap B S hS h
         (geometricPointMap f'.hom x')).comp
         (eqToHom (congrArg (structureStalkRing B S hS Y) hy)).hom) =
-      ((eqToHom (congrArg (etaleLocalRing B S hS Y.1) hy) ≫
-        CommRingCat.ofHom (etaleLocalRingMap Y'.2 h.hom (geometricPointMap f'.hom x'))).hom).comp
+      ((eqToHom (congrArg (etaleLocalRing B S hS Y.obj) hy) ≫
+        CommRingCat.ofHom
+            (etaleLocalRingMap Y'.property h.hom (geometricPointMap f'.hom x'))).hom).comp
           eR.toRingHom := by
     ext a
     change eB (smallEtaleStalkPullbackRingMap B S hS h _
         ((eqToHom (congrArg (structureStalkRing B S hS Y) hy)).hom a)) =
-      etaleLocalRingMap Y'.2 h.hom _
-        ((eqToHom (congrArg (etaleLocalRing B S hS Y.1) hy)).hom (eR a))
+      etaleLocalRingMap Y'.property h.hom _
+        ((eqToHom (congrArg (etaleLocalRing B S hS Y.obj) hy)).hom (eR a))
     rw [pointStalkRingEquiv_smallEtaleStalkPullbackRingMap_apply,
       pointStalkRingEquiv_eqToHom_apply B S hS Y hy]
   obtain ⟨θ, hθl, hθr, hθ⟩ := bijective_tensorProductMap_of_ringEquiv _ _ _ _ eR eA eB hφ hψ

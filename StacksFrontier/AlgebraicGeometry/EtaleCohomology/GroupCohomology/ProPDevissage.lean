@@ -340,10 +340,10 @@ theorem exists_finite_ext_comp (n : ℕ) : ∀ (N : ContinuousGModule.{v, max v 
   | succ n ih =>
     intro N hN c
     -- the embedding into the module coinduced from the trivial subgroup
-    let RN := (restriction.{v, v, max v w} (⊥ : Subgroup P).subtype continuous_subtype_val).obj N
+    let RN := (restriction.{v, v, max v w} (⊥ : Subgroup P).subtype continuous_subtypeVal).obj N
     let C := (coinduction.{v, w} (⊥ : Subgroup P)).obj RN
     let η : N ⟶ C := (restrictionCoinductionAdjunction.{v, w} (⊥ : Subgroup P)).unit.app N
-    have hη1 : ∀ m, (η.hom.hom.hom.hom m : coinductionCarrier (⊥ : Subgroup P) RN).1 1 = m :=
+    have hη1 : ∀ m, (η.hom.hom.hom.hom m : coinductionCarrier (⊥ : Subgroup P) RN).val 1 = m :=
       fun m ↦ (restrictionCoinductionAdjunction_unit_app_apply N m 1).trans (ρ_one_apply N m)
     have hηinj : Function.Injective η.hom.hom.hom.hom := fun m m' h ↦ by
       rw [← hη1 m, ← hη1 m', h]
@@ -420,13 +420,13 @@ theorem exists_finite_ext_comp (n : ℕ) : ∀ (N : ContinuousGModule.{v, max v 
     let N' := subObj N Nsub hNsub
     let P' := subObj PP F hF
     let f'₀ : Nsub →+ F :=
-      { toFun a := ⟨incl a, a.2⟩
+      { toFun a := ⟨incl a, a.property⟩
         map_zero' := Subtype.ext (map_zero incl)
         map_add' a b := Subtype.ext (map_add incl (a : N.obj.obj.V) b) }
     let f' : N' ⟶ P' := (gModuleHomEquiv P _ _).symm
       ⟨f'₀, fun g a ↦ Subtype.ext (by
-        change ((0 : Q'.obj.obj.V), η.hom.hom.hom.hom ((N.obj.obj.ρ g).asHom.hom a.1)) =
-          ((Q'.obj.obj.ρ g).asHom.hom 0, (C.obj.obj.ρ g).asHom.hom (η.hom.hom.hom.hom a.1))
+        change ((0 : Q'.obj.obj.V), η.hom.hom.hom.hom ((N.obj.obj.ρ g).asHom.hom a.val)) =
+          ((Q'.obj.obj.ρ g).asHom.hom 0, (C.obj.obj.ρ g).asHom.hom (η.hom.hom.hom.hom a.val))
         rw [map_zero, hom_comm])⟩
     let g' : P' ⟶ Q' := subObjι PP F hF ≫ prodObjFst Q' C
     let S' : ShortComplex (ContinuousGModule.{v, max v w} P) :=

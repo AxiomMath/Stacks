@@ -136,7 +136,7 @@ noncomputable def genericProductPoint (q : ValuativeSquare B S hS f) :
     valuativeBaseChange B q := by
   let U : BigFppfOver B S hS := siteObject B S hS q.ring_mem q.base
   let y : siteOver B U ⥤ 𝒴.val.val.obj := sitePointOfSchemePoint B U q.y
-  let V₀ : siteOver B U := siteObject B U.left.1 U.left.2 q.field_mem
+  let V₀ : siteOver B U := siteObject B U.left.obj U.left.property q.field_mem
     (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)))
   let V := (Over.map U.hom).obj V₀
   let zK : Over V := Over.mk (𝟙 V)

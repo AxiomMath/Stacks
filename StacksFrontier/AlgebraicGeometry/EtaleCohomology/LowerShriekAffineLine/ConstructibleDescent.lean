@@ -305,6 +305,10 @@ theorem isConstructibleEtaleModule_of_mono {X : Scheme.{u}} [IsNoetherian X]
   have hX : B.Contains X := BigEtaleSite.contains_containing X
   have : IsNoetherian (B.obj X hX).obj := ‹IsNoetherian X›
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hX] at hF ⊢
+  -- an equivalence is a right adjoint; instance search finds this `Mono` too, but slowly
+  have : Mono ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map i) :=
+    (Functor.preservesMonomorphisms_of_adjunction
+      (etaleModuleToBoundedSite.{u, u + 1} Λ B hX).asEquivalence.symm.toAdjunction).preserves i
   exact isConstructibleModuleSheaf_of_mono B (B.obj X hX) Λ
     ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map i) hF
 
@@ -317,6 +321,10 @@ theorem isConstructibleEtaleModule_of_epi {X : Scheme.{u}} [IsNoetherian X]
   have hX : B.Contains X := BigEtaleSite.contains_containing X
   have : IsNoetherian (B.obj X hX).obj := ‹IsNoetherian X›
   rw [isConstructibleEtaleModule_iff_isConstructibleModuleSheaf.{u, u + 1} Λ B hX] at hG ⊢
+  -- an equivalence is a left adjoint; instance search finds this `Epi` too, but slowly
+  have : Epi ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map p) :=
+    (Functor.preservesEpimorphisms_of_adjunction
+      (etaleModuleToBoundedSite.{u, u + 1} Λ B hX).adjunction).preserves p
   exact isConstructibleModuleSheaf_of_epi B (B.obj X hX) Λ
     ((etaleModuleToBoundedSite.{u, u + 1} Λ B hX).map p) hG
 

@@ -166,20 +166,21 @@ open.  This is `AlgebraicGeometry.isLocalization_pi_stalk_genericPoints` on the 
 theorem isLocalization_pi_stalk_genericPoints_top {X : Scheme.{u}} [IsAffine X]
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
-    letI : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.1) := fun η =>
-      X.presheaf.algebra_section_stalk (U := ⊤) ⟨η.1, trivial⟩
-    IsLocalization (nonZeroDivisors Γ(X, ⊤)) (∀ η : genericPoints X, X.presheaf.stalk η.1) := by
-  let _ : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.1) := fun η =>
-    X.presheaf.algebra_section_stalk (U := ⊤) ⟨η.1, trivial⟩
-  let _ : ∀ η : {η : genericPoints X // η.1 ∈ (⊤ : X.Opens)},
-      Algebra Γ(X, ⊤) (X.presheaf.stalk η.1.1) := fun η =>
-    X.presheaf.algebra_section_stalk ⟨η.1.1, η.2⟩
+    letI : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.val) := fun η =>
+      X.presheaf.algebra_section_stalk (U := ⊤) ⟨η.val, trivial⟩
+    IsLocalization (nonZeroDivisors Γ(X, ⊤)) (∀ η : genericPoints X, X.presheaf.stalk η.val) := by
+  let _ : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.val) := fun η =>
+    X.presheaf.algebra_section_stalk (U := ⊤) ⟨η.val, trivial⟩
+  let _ : ∀ η : {η : genericPoints X // η.val ∈ (⊤ : X.Opens)},
+      Algebra Γ(X, ⊤) (X.presheaf.stalk η.val.val) := fun η =>
+    X.presheaf.algebra_section_stalk ⟨η.val.val, η.property⟩
   have := isLocalization_pi_stalk_genericPoints hass hfinite (isAffineOpen_top X)
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors Γ(X, ⊤))
-    (show (∀ η : {η : genericPoints X // η.1 ∈ (⊤ : X.Opens)}, X.presheaf.stalk η.1.1) ≃ₐ[Γ(X, ⊤)]
-        (∀ η : genericPoints X, X.presheaf.stalk η.1) from
+    (show (∀ η : {η : genericPoints X // η.val ∈ (⊤ : X.Opens)}, X.presheaf.stalk η.val.val)
+        ≃ₐ[Γ(X, ⊤)]
+        (∀ η : genericPoints X, X.presheaf.stalk η.val) from
       { toFun := fun s η => s ⟨η, trivial⟩
-        invFun := fun s η => s η.1
+        invFun := fun s η => s η.val
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl
         map_mul' := fun _ _ => rfl
@@ -205,26 +206,26 @@ theorem isLocalization_pi_sections_of_genericPoints {ι : Type*} (X : Scheme.{u}
     IsLocalization (nonZeroDivisors Γ(X, ⊤)) (∀ i, Γ(T i, ⊤)) := by
   classical
   let (i : ι) : Algebra Γ(X, ⊤) Γ(T i, ⊤) := (f i).appTop.hom.toAlgebra
-  let _ : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.1) := fun η =>
-    X.presheaf.algebra_section_stalk (U := ⊤) ⟨η.1, trivial⟩
+  let _ : ∀ η : genericPoints X, Algebra Γ(X, ⊤) (X.presheaf.stalk η.val) := fun η =>
+    X.presheaf.algebra_section_stalk (U := ⊤) ⟨η.val, trivial⟩
   have : IsLocalization (nonZeroDivisors Γ(X, ⊤))
-      (∀ η : genericPoints X, X.presheaf.stalk η.1) :=
+      (∀ η : genericPoints X, X.presheaf.stalk η.val) :=
     isLocalization_pi_stalk_genericPoints_top hass hfinite
   let e : (Σ i, T i) ≃ genericPoints X := Equiv.ofBijective _ hb
   let g : (∀ i, Γ(T i, ⊤)) →+* (∀ z : Σ i, T i, (T z.1).presheaf.stalk z.2) :=
     RingHom.pi fun z => ((T z.1).presheaf.germ ⊤ z.2 trivial).hom.comp
       (Pi.evalRingHom (fun i => Γ(T i, ⊤)) z.1)
   let G := RingEquiv.ofBijective g (bijective_germ_family_of_discreteTopology T)
-  let a : (∀ η : genericPoints X, X.presheaf.stalk η.1) →+*
+  let a : (∀ η : genericPoints X, X.presheaf.stalk η.val) →+*
       (∀ z : Σ i, T i, (T z.1).presheaf.stalk z.2) :=
     RingHom.pi fun z => ((f z.1).stalkMap z.2).hom.comp
-      (Pi.evalRingHom (fun η : genericPoints X => X.presheaf.stalk η.1) (e z))
+      (Pi.evalRingHom (fun η : genericPoints X => X.presheaf.stalk η.val) (e z))
   have ha : Function.Bijective a := by
     have (z : Σ i, T i) : IsIso ((f z.1).stalkMap z.2) :=
       isIso_stalkMap_of_flat_isPreimmersion (f z.1) z.2
     exact (Function.Bijective.piMap fun z : Σ i, T i =>
       ConcreteCategory.bijective_of_isIso ((f z.1).stalkMap z.2)).comp
-        (RingEquiv.piCongrLeft (fun η : genericPoints X => X.presheaf.stalk η.1) e).symm.bijective
+        (RingEquiv.piCongrLeft (fun η : genericPoints X => X.presheaf.stalk η.val) e).symm.bijective
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors Γ(X, ⊤))
     { __ := (RingEquiv.ofBijective a ha).trans G.symm
       commutes' := by

@@ -526,7 +526,6 @@ open CategoryTheory AlgebraicGeometry.SheafOfModules Stacks.Sites.FreeAlgebra
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.ToposPushforward
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D)

@@ -274,7 +274,7 @@ end AlgebraicGeometry.Space
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.1)
+  (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
 
 /-! ### Small étale neighbourhoods from geometric points of a chart -/
 
@@ -286,7 +286,7 @@ This inverts `AlgebraicGeometry.Space.neighborhoodPoint`, which reads off from a
 neighbourhood the geometric point of its chart; see
 `AlgebraicGeometry.Space.neighborhoodPoint_ofChartGeometricPoint`. -/
 noncomputable def SmallEtaleNeighborhood.ofChartGeometricPoint
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))) :
+    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
     SmallEtaleNeighborhood (geometricPointMap U.obj.hom y) where
   chart := U
   point := y.val.value
@@ -296,7 +296,7 @@ noncomputable def SmallEtaleNeighborhood.ofChartGeometricPoint
 chart it was built from. -/
 @[simp]
 theorem SmallEtaleNeighborhood.ofChartGeometricPoint_chart
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))) :
+    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
     (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y).chart = U :=
   rfl
 
@@ -304,8 +304,8 @@ theorem SmallEtaleNeighborhood.ofChartGeometricPoint_chart
 `AlgebraicGeometry.Space.neighborhoodPoint`. -/
 @[simp]
 theorem neighborhoodPoint_ofChartGeometricPoint
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))) :
-    neighborhoodPoint B S hS X.1
+    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
+    neighborhoodPoint B S hS X.obj
         (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) = y :=
   rfl
 
@@ -314,9 +314,9 @@ theorem neighborhoodPoint_ofChartGeometricPoint
 is the point of the chart scheme underlying the geometric point it was built from. -/
 @[simp]
 theorem chartPoint_ofChartGeometricPoint
-    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))) :
-    chartPoint B S hS X.1 (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) =
-      pointsToScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U) y.image :=
+    (y : GeometricPoint B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))) :
+    chartPoint B S hS X.obj (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) =
+      pointsToScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U) y.image :=
   rfl
 
 /-! ### The support equality of Stacks 07TY under the comparison of Stacks 05VP -/
@@ -343,37 +343,37 @@ representative of a point of the chart for one inclusion
 point, Stacks 05VN, for the other
 (`AlgebraicGeometry.Space.exists_geometricPoint_lift_of_isEtale`). -/
 theorem supp_restrictToChart_eq_preimage_supportOfSheaf
-    (F : Modules.{u, u} B S hS X.1 X.2)
-    (hcomp : ∀ (x : GeometricPoint B S hS X.1) (V : SmallEtaleNeighborhood x),
-      Nonempty (chartStalkTensorEtaleLocalRing.{u, u} B S hS X.1 X.2 V F ≅
+    (F : Modules.{u, u} B S hS X.obj X.property)
+    (hcomp : ∀ (x : GeometricPoint B S hS X.obj) (V : SmallEtaleNeighborhood x),
+      Nonempty (chartStalkTensorEtaleLocalRing.{u, u} B S hS X.obj X.property V F ≅
         geometricModuleStalk B S hS X x F)) :
-    SheafOfModules.supp (restrictToChart B S hS X.2 F U) =
-      (fun u => pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))
+    SheafOfModules.supp (restrictToChart B S hS X.property F U) =
+      (fun u => pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))
           U.obj.hom
-          ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm u)) ⁻¹'
-        supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F) := by
+          ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm u)) ⁻¹'
+        supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) := by
   have key : ∀ (y : GeometricPoint B S hS
-        (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))),
+        (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))),
       Nontrivial (geometricModuleStalk B S hS X (geometricPointMap U.obj.hom y) F) ↔
-        pointsToScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U) y.image ∈
-          SheafOfModules.supp (restrictToChart B S hS X.2 F U) := by
+        pointsToScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U) y.image ∈
+          SheafOfModules.supp (restrictToChart B S hS X.property F U) := by
     intro y
     refine Iff.trans ?_
-      (nontrivial_chartStalkTensorEtaleLocalRing_iff_mem_supp B S hS X.1 X.2
+      (nontrivial_chartStalkTensorEtaleLocalRing_iff_mem_supp B S hS X.obj X.property
         (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y) F)
     exact (Equiv.ofBijective _ (ConcreteCategory.bijective_of_isIso
       (hcomp (geometricPointMap U.obj.hom y)
           (SmallEtaleNeighborhood.ofChartGeometricPoint B S hS X U y)).some.hom)
       ).nontrivial_congr.symm
   ext u
-  have hyu : pointsToScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)
-      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm u) = u :=
-    (pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).apply_symm_apply u
+  have hyu : pointsToScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)
+      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm u) = u :=
+    (pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).apply_symm_apply u
   constructor
   · intro hu
     obtain ⟨ybar, hybar⟩ := exists_geometricRepresentative B S hS
-      (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U))
-      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm u)
+      (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))
+      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm u)
     refine (mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X F _).mpr
       ⟨geometricPointMap U.obj.hom ybar, ?_, (key ybar).mpr ?_⟩
     · exact (geometricPointMap_image U.obj.hom ybar).trans (congrArg _ hybar)
@@ -383,7 +383,7 @@ theorem supp_restrictToChart_eq_preimage_supportOfSheaf
     obtain ⟨xbar, hlies, hnt⟩ :=
       (mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk B S hS X F _).mp hu
     obtain ⟨ybar, hyb, hval⟩ := exists_geometricPoint_lift_of_isEtale B S hS
-      (isAlgebraicSpace_yoneda B S hS ((SmallEtale.toOver B S hS X.1).obj U)) X.2
+      (isAlgebraicSpace_yoneda B S hS ((SmallEtale.toOver B S hS X.obj).obj U)) X.property
       U.obj.hom (isEtale_chartToSpace B S hS X U) xbar _ hlies.symm
     have hxy : geometricPointMap U.obj.hom ybar = xbar := Subtype.ext hval
     have hmem := (key ybar).mp (hxy ▸ hnt)

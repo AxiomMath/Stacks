@@ -70,6 +70,10 @@ sums are preserved by the additive functor `R^q f_*`
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
@@ -133,7 +137,7 @@ theorem nonempty_rightDerived_sheafSections_comp_forget₂_iso (q : ℕ) (W : X.
   let Z := (Stacks.Cohomology.FreeYonedaUnivLE.freeYoneda.{max (u + 1) r} J).obj W
   have hZ : ∀ V, Module.IsTorsionFree ℤ (Z.obj.obj V) :=
     ModuleSheafCohomology.isTorsionFree_sheafify.{u + 1, u, max (u + 1) r} J _ fun V ↦ by
-      change Module.IsTorsionFree ℤ (FreeAbelianGroup (ULift.{max (u + 1) r} (V.unop ⟶ W)))
+      change Module.IsTorsionFree ℤ (FreeAddCommGroup (ULift.{max (u + 1) r} (V.unop ⟶ W)))
       exact Module.Flat.isTorsionFree
   -- The corepresenting object `Λ ⊗_ℤ ℤ_W` of `H^0(W, -)` on sheaves of `Λ`-modules.
   let adj := Stacks.Cohomology.ModuleSheaf.sheafExtendScalarsFromIntAdj.{u + 1, r, u, u + 1} J Λ

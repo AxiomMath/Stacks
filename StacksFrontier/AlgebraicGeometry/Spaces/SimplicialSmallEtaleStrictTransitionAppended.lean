@@ -28,6 +28,14 @@ inverted and read through the composition isomorphisms of Stacks 0D6D and the id
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+open CategoryTheory.SimplicialSiteSituation in
+attribute [local instance]
+  componentModulesRestriction_additive
+  componentModulesRestriction_preservesFiniteColimits
+  componentModulesRestriction_preservesFiniteLimits
+  hasLeftDerivedFunctor_pullbackOnHomotopy_componentRingedToposHom
+  hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -168,7 +176,7 @@ attribute [local instance] hasWeakSheafifyComponent hasSheafifyTotal
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
 variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
-  {Z : RingedTopos.{u, u, u}}
+  {Z : RingedSite.{u, u, u}}
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget AddCommGrpCat.{u})]
@@ -271,7 +279,7 @@ end CategoryTheory.SimplicialSiteSituation
 
 namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
-variable {Z : RingedTopos.{u, u, u}}
+variable {Z : RingedSite.{u, u, u}}
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Two natural transformations out of the derived category of a ringed topos agree as soon as
@@ -302,7 +310,7 @@ attribute [local instance] hasWeakSheafifyComponent hasSheafifyTotal
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
 variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
-  {Z : RingedTopos.{u, u, u}}
+  {Z : RingedSite.{u, u, u}}
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget AddCommGrpCat.{u})]

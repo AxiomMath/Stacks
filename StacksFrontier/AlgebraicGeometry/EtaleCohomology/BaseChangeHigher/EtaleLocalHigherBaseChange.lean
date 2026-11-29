@@ -45,6 +45,10 @@ on the small étale site of `T` and a degree `q`, if the base change map
 * [Stacks Project, Tag 03EF](https://stacks.math.columbia.edu/tag/03EF)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -101,6 +105,7 @@ adjoint is extension by zero, which preserves monomorphisms. -/
 private theorem injective_etaleRestriction_obj {U V : Scheme.{u}} (j : U ⟶ V) [Etale j]
     (M : Sheaf (smallEtaleTopology V) AddCommGrpCat.{max (u + 1) v}) (hM : Injective M) :
     Injective ((etaleRestriction.{u, v} j).obj M) :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} V
   (extensionByZeroAdj.{u, v} j).map_injective M hM
 
 /-- **Restriction along an étale morphism is left adjoint to the direct image**, on abelian

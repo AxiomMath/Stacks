@@ -108,8 +108,8 @@ public theorem idealPowerMultiple_eq_bot_of_iso {X : Scheme.{u}} (I : X.IdealShe
     {M N : X.Modules} (e : M ≅ N) (n : ℕ) (h : idealPowerMultiple I n N = ⊥) :
     idealPowerMultiple I n M = ⊥ := by
   refine idealPowerMultiple_eq_bot_of_affine_sections_annihilated fun V a ha x => ?_
-  let E : X.Modules ⥤ ModuleCat.{u} Γ(X, V.1) :=
-    SheafOfModules.evaluation X.ringCatSheaf (op V.1)
+  let E : X.Modules ⥤ ModuleCat.{u} Γ(X, V.val) :=
+    SheafOfModules.evaluation X.ringCatSheaf (op V.val)
   refine (ModuleCat.mono_iff_injective (E.map e.hom)).mp inferInstance ?_
   exact (map_smul (E.map e.hom).hom a x).trans
     ((affine_sections_annihilated_of_idealPowerMultiple_eq_bot h V ha _).trans

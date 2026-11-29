@@ -108,7 +108,7 @@ namespace Stacks.SheafOfModules
 
 section Braiding
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -157,7 +157,7 @@ def pullbackTensorBottomPairing :
         ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj
           (pullbackTensorTarget f F G)) :=
   ((pullbackTensorStep4 f F G (pullbackTensorTarget f F G)).symm
-    (pullbackTensorBottomHom f F G)).1
+    (pullbackTensorBottomHom f F G)).val
 
 /-- A functor to types preserving finite products carries the braiding of a binary product to the
 swap of a pair. -/

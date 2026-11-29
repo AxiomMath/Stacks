@@ -354,7 +354,7 @@ Representability by an affine scheme is read as being `AlgebraicGeometry.Stack.s
 object of the big fppf site whose underlying scheme is affine; see the implementation notes. -/
 noncomputable abbrev PreservesHigherDirectImagesOfAffine (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (M : StackEtaleModuleRule B S hS) : Prop :=
-  ∀ (X Y : BigFppfOver B S hS), IsAffine X.left.1 → IsAffine Y.left.1 →
+  ∀ (X Y : BigFppfOver B S hS), IsAffine X.left.obj → IsAffine Y.left.obj →
     ∀ (f : schemeStack.{u, t} B S hS X ⟶ schemeStack.{u, t} B S hS Y) (i : ℕ),
       PreservedBy B S hS M f i
 

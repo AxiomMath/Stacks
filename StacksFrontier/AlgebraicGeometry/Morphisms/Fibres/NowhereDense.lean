@@ -49,14 +49,14 @@ private lemma exists_genericPoint_mem_of_not_isNowhereDense
     {A : Set T} (hA : IsClosed A) (hnd : ¬ IsNowhereDense A) :
     ∃ x : T, x ∈ A ∧ x ∈ genericPoints T := by
   have hne : interior A ≠ ∅ := fun he => hnd (by rwa [IsNowhereDense, hA.closure_eq])
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hne
   let C : irreducibleComponents T :=
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
   let g : genericPoints T := genericPoints.ofComponent C
-  have hspec : g.1 ⤳ x := specializes_iff_mem_closure.mpr <| by
+  have hspec : g.val ⤳ x := specializes_iff_mem_closure.mpr <| by
     rw [genericPoints.isGenericPoint_ofComponent C]
     exact mem_irreducibleComponent
-  exact ⟨g.1, interior_subset (hspec.mem_open isOpen_interior hx), g.2⟩
+  exact ⟨g.val, interior_subset (hspec.mem_open isOpen_interior hx), g.property⟩
 
 private alias genericPoint_mem_dense_open := _root_.mem_of_isGenericPoint_univ_of_dense
 
@@ -101,8 +101,8 @@ theorem exists_open_nowhereDense_fiber_of_reduced
       ∀ y ∈ W, IsNowhereDense ((f.fiberι y) ⁻¹' Z) := by
   obtain ⟨U, V, hU, hV, hflatF, hfpF, hflatG, hfpG⟩ :=
     AlgebraicGeometry.exists_dense_opens_flat_source_and_closed f Z hZ
-  have hηU : η ∈ U := genericPoint_mem_dense_open hη U.2 hU
-  have hηV : η ∈ V := genericPoint_mem_dense_open hη V.2 hV
+  have hηU : η ∈ U := genericPoint_mem_dense_open hη U.is_open' hU
+  have hηV : η ∈ V := genericPoint_mem_dense_open hη V.is_open' hV
   let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
   let i : I.subscheme ⟶ X := I.subschemeι
   let g : I.subscheme ⟶ Y := i ≫ f
@@ -126,7 +126,7 @@ theorem exists_open_nowhereDense_fiber_of_reduced
   have : LocallyOfFinitePresentation fU := by rw [hfacF]; infer_instance
   have : Flat gV := by rw [hfacG]; infer_instance
   have : LocallyOfFinitePresentation gV := by rw [hfacG]; infer_instance
-  refine ⟨(U : Set Y) ∩ V, U.2.inter V.2, ⟨η, hηU, hηV⟩, ?_⟩
+  refine ⟨(U : Set Y) ∩ V, U.is_open'.inter V.is_open', ⟨η, hηU, hηV⟩, ?_⟩
   rintro y ⟨hyU, hyV⟩
   let A : Set (f.fiber y) := (f.fiberι y) ⁻¹' Z
   have hAclosed : IsClosed A := hZ.preimage (f.fiberι y).continuous
@@ -440,8 +440,8 @@ theorem exists_open_nowhereDense_fiber_of_reduced
   let c : genericPoints (f.fiber (f xη)) := genericPoints.ofComponent ⟨C, hC⟩
   obtain ⟨O, hO, hOne, hOC⟩ :=
     NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent
-      (closure ({c.1} : Set (f.fiber (f xη)))) c.2
-  have hc : closure ({c.1} : Set (f.fiber (f xη))) = C :=
+      (closure ({c.val} : Set (f.fiber (f xη)))) c.property
+  have hc : closure ({c.val} : Set (f.fiber (f xη))) = C :=
     (genericPoints.isGenericPoint_ofComponent ⟨C, hC⟩).def
   have hOA : O ⊆ (f.fiberι (f xη)) ⁻¹' Z := by
     rw [← hc] at hCsubsetZ
@@ -454,7 +454,7 @@ theorem exists_open_nowhereDense_fiber_of_reduced
       hxηbase.symm Z hηZ
     rw [IsNowhereDense, (hZ.preimage (f.fiberι (f xη)).continuous).closure_eq] at hηZ'
     exact hηZ'
-  exact (Set.nonempty_iff_ne_empty.mp hIntNonempty) hempty
+  exact (Set.ne_empty_iff_nonempty.mpr hIntNonempty) hempty
 
 
 end AlgebraicGeometry

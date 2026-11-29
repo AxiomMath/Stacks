@@ -104,14 +104,14 @@ theorem finite_minimalPrimes_nonzero_localization (A : Type u) [CommRing A] [IsN
       (ModuleCat.localizedModuleMkLinearMap
         (localCohomologyWithSupportIn.{u, v} A T K i) p.asIdeal.primeCompl) x ≠ 0}.Finite := by
   obtain ⟨J, y, rfl⟩ := exists_closedSupport_representative.{u, v} A T hT K i x
-  refine (finite_minimalSupportPrimes_in_closedSupport T (OrderDual.ofDual J).1
-    (OrderDual.ofDual J).2).subset ?_
+  refine (finite_minimalSupportPrimes_in_closedSupport T (OrderDual.ofDual J).val
+    (OrderDual.ofDual J).property).subset ?_
   rintro p ⟨hpdiff, hne⟩
   refine ⟨hpdiff, ?_⟩
   by_contra hpI
   refine hne ?_
   rw [localizedModuleMk_natural p.asIdeal.primeCompl
-      (changeOfSupport A (OrderDual.ofDual J).2 K i) y,
+      (changeOfSupport A (OrderDual.ofDual J).property K i) y,
     localCohomology_localizes_zero_outside_support (ClosedSupportIdeal.support A J) K i p hpI y,
     map_zero]
 

@@ -358,7 +358,7 @@ private theorem forget₂_map_modUnitWeightedSum_modFiberStalkOf (s : GeometricP
           AddCommGrpCat.{max (u + 1) v}).map
         (modUnitWeightedSum.{u, v} B (AddCommGrpCat.ULiftInt.{max (u + 1) v}) f w s)
         (modFiberStalkOf.{u, v} B (AddCommGrpCat.ULiftInt.{max (u + 1) v}) f s (𝟙_ _) x a) =
-      w (x.1 default) •
+      w (x.val default) •
         (Functor.Monoidal.εIso (modStalkFunctor.{u, v, max (u + 1) v} B
           (AddCommGrpCat.ULiftInt.{max (u + 1) v}) Y s)).hom
           ((Functor.Monoidal.εIso (modStalkFunctor.{u, v, max (u + 1) v} B
@@ -502,7 +502,7 @@ private theorem fShriekStalkIso_inv_comp_stalkMap_forgetUnitTrace_eq (s : Geomet
             (fiberStalkOf.{u, v} B f s
               ((forgetModuleSheaf.{u, v, max (u + 1) v} B X
                 (AddCommGrpCat.ULiftInt.{max (u + 1) v})).obj (𝟙_ _)) x z))) =
-      w (x.1 default) •
+      w (x.val default) •
         colim.map (Functor.whiskerLeft
             (Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op
             (forgetTensorUnitIsoLocallyConstantSheafAb.{u, v} B Y
@@ -552,7 +552,7 @@ private theorem fShriekStalkIso_inv_comp_stalkMap_forgetUnitTrace_eq (s : Geomet
             (fiberStalkOf.{u, v} B f s
               ((forgetModuleSheaf.{u, v, max (u + 1) v} B X
                 (AddCommGrpCat.ULiftInt.{max (u + 1) v})).obj (𝟙_ _)) x z))) =
-      w (x.1 default) •
+      w (x.val default) •
         (moduleEtaleStalkIso.{u, v, max (u + 1) v} B
             (AddCommGrpCat.ULiftInt.{max (u + 1) v}) Y s).inv.app (𝟙_ _)
           ((Functor.Monoidal.εIso (modStalkFunctor.{u, v, max (u + 1) v} B
@@ -585,7 +585,7 @@ private theorem fShriekStalkIso_inv_comp_stalkMap_forgetUnitTrace_eq (s : Geomet
       (Iso.inv_hom_id_apply (Functor.Monoidal.εIso (modStalkFunctor.{u, v, max (u + 1) v} B
         (AddCommGrpCat.ULiftInt.{max (u + 1) v}) X (x.toGeometricPoint B f s))) _).symm
   exact Eq.trans hleft (Eq.trans
-    (congrArg (fun y => w (x.1 default) •
+    (congrArg (fun y => w (x.val default) •
         colim.map (Functor.whiskerLeft
             (Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op
             (forgetTensorUnitIsoLocallyConstantSheafAb.{u, v} B Y
@@ -593,7 +593,7 @@ private theorem fShriekStalkIso_inv_comp_stalkMap_forgetUnitTrace_eq (s : Geomet
           ((etaleStalkLocallyConstantMapsAbIso.{u, v} B Y.obj Y.property s
             (AddCommGrpCat.ULiftInt.{max (u + 1) v})).inv y)) hkey)
     (Eq.trans
-      (congrArg (fun y => w (x.1 default) • y)
+      (congrArg (fun y => w (x.val default) • y)
         (moduleEtaleStalkIso_inv_app_eps.{u, v} B Y s
           ((Functor.Monoidal.εIso (modStalkFunctor.{u, v, max (u + 1) v} B
               (AddCommGrpCat.ULiftInt.{max (u + 1) v}) X (x.toGeometricPoint B f s))).inv

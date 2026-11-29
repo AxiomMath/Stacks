@@ -56,9 +56,9 @@ include hq in
 degree dividing `D`. -/
 theorem isClosed_and_dvd_of_fixed [LocallyOfFiniteType f] (t : fieldValuedPoints f Ω) {D : ℕ}
     (hD : D ≠ 0)
-    (ht : Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ t.1 = t.1) :
-    IsClosed ({(Scheme.SpecToEquivOfField Ω X t.1).1} : Set X) ∧
-      residueDegree f (Scheme.SpecToEquivOfField Ω X t.1).1 ∣ D := by
+    (ht : Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ t.val = t.val) :
+    IsClosed ({(Scheme.SpecToEquivOfField Ω X t.val).1} : Set X) ∧
+      residueDegree f (Scheme.SpecToEquivOfField Ω X t.val).1 ∣ D := by
   obtain ⟨K, _, _, _, hK⟩ := FrobeniusSplitting.exists_finrank_eq k hD
   have : Algebra.IsAlgebraic k K := Algebra.IsAlgebraic.of_finite k K
   let j : K →ₐ[k] Ω := IsAlgClosed.lift
@@ -79,16 +79,16 @@ theorem isClosed_and_dvd_of_fixed [LocallyOfFiniteType f] (t : fieldValuedPoints
     exact mem_range_of_pow_card_eq j.toRingHom ha
   obtain ⟨s, hs⟩ := (fixedFieldValuedPointsEquiv f j τ.toAlgHom hj hτ).surjective
     ⟨t, Subtype.ext (by
-      change Spec.map (CommRingCat.ofHom (τ.toAlgHom : Ω →+* Ω)) ≫ t.1 = t.1
+      change Spec.map (CommRingCat.ofHom (τ.toAlgHom : Ω →+* Ω)) ≫ t.val = t.val
       rwa [hτ'])⟩
-  have hst : Spec.map (CommRingCat.ofHom j.toRingHom) ≫ s.1 = t.1 :=
-    congrArg (fun u => u.1.1) hs
-  have hpt : (Scheme.SpecToEquivOfField Ω X t.1).1 = (Scheme.SpecToEquivOfField K X s.1).1 := by
+  have hst : Spec.map (CommRingCat.ofHom j.toRingHom) ≫ s.val = t.val :=
+    congrArg (fun u => u.val.val) hs
+  have hpt : (Scheme.SpecToEquivOfField Ω X t.val).1 = (Scheme.SpecToEquivOfField K X s.val).1 := by
     rw [← hst, Scheme.SpecToEquivOfField_specMap_comp]
-  set xι := Scheme.SpecToEquivOfField K X s.1
+  set xι := Scheme.SpecToEquivOfField K X s.val
   have hσ : residueEmbeddings f K xι.1 := ⟨xι.2, by
-    have hs2 := s.2
-    rw [← (Scheme.SpecToEquivOfField K X).symm_apply_apply s.1,
+    have hs2 := s.property
+    rw [← (Scheme.SpecToEquivOfField K X).symm_apply_apply s.val,
       Scheme.SpecToEquivOfField_symm_apply, fromSpecResidueField_comp_eq_iff] at hs2
     exact hs2⟩
   rw [hpt, ← hK]
@@ -99,11 +99,11 @@ include hq in
 /-- **A point is fixed by the Frobenius of its residue field.** If the image `x` of `x̄ ∈ X(Ω)`
 has positive degree `d`, then `Spec (a ↦ a ^ q ^ d) ≫ x̄ = x̄`. -/
 theorem specMap_iterateFrobenius_residueDegree_comp [LocallyOfFiniteType f]
-    (t : fieldValuedPoints f Ω) (hd : residueDegree f (Scheme.SpecToEquivOfField Ω X t.1).1 ≠ 0) :
+    (t : fieldValuedPoints f Ω) (hd : residueDegree f (Scheme.SpecToEquivOfField Ω X t.val).1 ≠ 0) :
     Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p
-        (e * residueDegree f (Scheme.SpecToEquivOfField Ω X t.1).1))) ≫ t.1 = t.1 := by
-  set y := (Scheme.SpecToEquivOfField Ω X t.1).1
-  set ι := (Scheme.SpecToEquivOfField Ω X t.1).2
+        (e * residueDegree f (Scheme.SpecToEquivOfField Ω X t.val).1))) ≫ t.val = t.val := by
+  set y := (Scheme.SpecToEquivOfField Ω X t.val).1
+  set ι := (Scheme.SpecToEquivOfField Ω X t.val).2
   let : Algebra k (X.residueField y) := (fieldToResidue f y).hom.toAlgebra
   have : Module.Finite k (X.residueField y) :=
     Module.finite_of_finrank_pos (Nat.pos_of_ne_zero hd)
@@ -112,9 +112,9 @@ theorem specMap_iterateFrobenius_residueDegree_comp [LocallyOfFiniteType f]
   have hcard : Fintype.card (X.residueField y) = p ^ (e * residueDegree f y) := by
     rw [Module.card_eq_pow_finrank (K := k), hq, ← pow_mul]
     rfl
-  conv_lhs => rw [← specMap_comp_fromSpecResidueField_eq Ω t.1]
+  conv_lhs => rw [← specMap_comp_fromSpecResidueField_eq Ω t.val]
   rw [← Category.assoc, ← Spec.map_comp]
-  conv_rhs => rw [← specMap_comp_fromSpecResidueField_eq Ω t.1]
+  conv_rhs => rw [← specMap_comp_fromSpecResidueField_eq Ω t.val]
   congr 2
   ext a
   change (ι.hom a) ^ p ^ (e * residueDegree f y) = ι.hom a
@@ -135,7 +135,7 @@ theorem exists_frobeniusData_element_smul_eq [ConnectedSpace X] [LocallyOfFinite
       (c : FrobeniusData base ⟨_, hx⟩) (w : (finiteEtaleFiberFunctor base).obj Z),
       c.element • w = (finiteEtaleFiberFunctor base).map σ w := by
   set t : fieldValuedPoints f Ω := ⟨z ≫ Z.hom, by rwa [Category.assoc]⟩
-  have hfix : Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ t.1 = t.1 := by
+  have hfix : Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p (e * D))) ≫ t.val = t.val := by
     change _ ≫ z ≫ Z.hom = z ≫ Z.hom
     rw [← Category.assoc, ← htw, Category.assoc, MorphismProperty.Over.w σ]
   obtain ⟨hcl, -⟩ := isClosed_and_dvd_of_fixed f Ω p e hq t hD hfix

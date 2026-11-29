@@ -57,8 +57,6 @@ attribute [local instance] Stacks.Cohomology.QuotientTowers.moduleFiltered
 attribute [local implicit_reducible] CategoryTheory.SingleFunctors.lift
   DerivedCategory.Plus.singleFunctors
 attribute [local implicit_reducible] DerivedCategory.Plus.homologyFunctor
-attribute [local implicit_reducible] HomologicalComplex.homologyFunctor
-attribute [local implicit_reducible] ComplexShape.embeddingUpNat
 attribute [local implicit_reducible] CategoryTheory.InjectiveResolution.cochainComplex
 attribute [local implicit_reducible] CategoryTheory.Functor.rightDerivedPlus
 
@@ -82,9 +80,9 @@ private theorem idealMultiple_map_epi (J : Ideal A)
     have hmap : (J • (⊤ : Submodule A (P.obj U))).map f =
         J • (⊤ : Submodule A (Q.obj U)) := by
       rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr hf]
-    have hy : y.1 ∈ (J • (⊤ : Submodule A (P.obj U))).map f := by
+    have hy : y.val ∈ (J • (⊤ : Submodule A (P.obj U))).map f := by
       rw [hmap]
-      exact y.2
+      exact y.property
     obtain ⟨x, hx, hfx⟩ := Submodule.mem_map.mp hy
     exact ⟨⟨x, hx⟩, Subtype.ext hfx⟩
   exact NatTrans.epi_of_epi_app β
@@ -394,19 +392,19 @@ private def quotientScalarIntervalMap
     (hF : IsQuotientTower I F) (j k : ℕ) (a : ↥(I ^ k))
     (g : F.obj (op j) ⟶ F.obj (op (k + j)))
     (hg : F.map (homOfLE (Nat.le_add_left j k)).op ≫ g =
-      a.1 • 𝟙 (F.obj (op (k + j)))) :
+      a.val • 𝟙 (F.obj (op (k + j)))) :
     quotientTowerInterval I F hF j (k + j + 1)
         ((Nat.le_add_left j k).trans (Nat.le_succ (k + j))) ⟶
       quotientTowerInterval I F hF (k + j) (k + j + 1) (Nat.le_succ _) := by
   let h := (Nat.le_add_left j k).trans (Nat.le_succ (k + j))
   exact
     { τ₁ := powerSheafSMul I k (j + 1) a (F.obj (op (k + j + 1)))
-      τ₂ := a.1 • 𝟙 _
+      τ₂ := a.val • 𝟙 _
       τ₃ := g
       comm₁₂ := powerSheafSMul_ι I k (j + 1) a _
       comm₂₃ := by
         symm
-        change F.map (homOfLE h).op ≫ g = (a.1 • 𝟙 _) ≫ F.map _
+        change F.map (homOfLE h).op ≫ g = (a.val • 𝟙 _) ≫ F.map _
         rw [map_homOfLE_trans F (Nat.le_add_left j k) (Nat.le_succ (k + j)), Category.assoc, hg,
           Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp] }
 
@@ -428,11 +426,11 @@ private lemma quotientBoundary_smul
     (x : (cohomology p).obj (F.obj (op j)))
     (g : F.obj (op j) ⟶ F.obj (op (k + j)))
     (hg : F.map (homOfLE (Nat.le_add_left j k)).op ≫ g =
-      a.1 • 𝟙 (F.obj (op (k + j)))) :
+      a.val • 𝟙 (F.obj (op (k + j)))) :
     stableImageSumι I F (p + 1)
       (DirectSum.of (fun i => AssociatedGraded.piece (M := A) I i) k
         (AssociatedGraded.mk I k
-          ⟨a.1, by simpa only [AssociatedGraded.ring_power_eq] using a.2⟩) •
+          ⟨a.val, by simpa only [AssociatedGraded.ring_power_eq] using a.property⟩) •
         DirectSum.of (fun i => stableImage I F (p + 1) i) (j + 1)
           ⟨(δ (quotientTowerInterval I F hF j (j + 1) (Nat.le_succ j))
             (quotientTowerInterval_shortExact I F hF j (j + 1) (Nat.le_succ j))).hom x,
@@ -1077,13 +1075,14 @@ private lemma uniform_correction_of_boundary
     | of k a =>
       induction a using Quotient.inductionOn with
       | h a =>
-        let a' : ↥(I ^ k) := ⟨a.1, by simpa only [AssociatedGraded.ring_power_eq] using a.2⟩
+        let a' : ↥(I ^ k) :=
+          ⟨a.val, by simpa only [AssociatedGraded.ring_power_eq] using a.property⟩
         obtain ⟨g, hg⟩ := quotientTower_exists_scalar_lift I F hF j (k + j)
-          (Nat.le_add_left j k) a'.1 (by simp)
+          (Nat.le_add_left j k) a'.val (by simp)
         have he := quotientBoundary_smul I F hF p δ hδ haction j k a' x g hg
         have heval := congrArg (fun z => z (n + 1)) he
         rw [stableImageSumι_apply] at heval
-        change (π n (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x))).1 =
+        change (π n (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x))).val =
           (DirectSum.of (fun i => (cohomology (p + 1)).obj
             (powerSheaf I i (F.obj (op i)))) (k + j + 1)
               (b (k + j) ((H.map g).hom x))) (n + 1) at heval
@@ -1095,8 +1094,8 @@ private lemma uniform_correction_of_boundary
             change (H.map (F.map (homOfLE (show i ≤ k + j by omega)).op)).hom
               ((H.map g).hom x) = 0
             have hz := quotientTower_scalar_lift_comp_eq_zero I F hF j (k + j) i
-              (Nat.le_add_left j k) (by omega) a'.1
-              (Ideal.pow_le_pow_right (by omega : i + 1 ≤ k) a'.2) g hg
+              (Nat.le_add_left j k) (by omega) a'.val
+              (Ideal.pow_le_pow_right (by omega : i + 1 ≤ k) a'.property) g hg
             change (H.map g ≫ H.map (F.map (homOfLE (show i ≤ k + j by omega)).op)).hom x = 0
             rw [← H.map_comp, hz]
             have hz' : H.map (0 : F.obj (op j) ⟶ F.obj (op i)) = 0 :=
@@ -1105,11 +1104,11 @@ private lemma uniform_correction_of_boundary
             exact congrArg (fun t => t.hom x) hz'
           · apply Subtype.ext
             change b (k + j) ((H.map g).hom x) =
-              (π (k + j) (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x))).1
+              (π (k + j) (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x))).val
             simpa only [DirectSum.of_eq_same] using heval.symm
         · have hz : π n (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x)) = 0 := by
             apply Subtype.ext
-            change (π n (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x))).1 = 0
+            change (π n (DirectSum.of _ k (AssociatedGraded.mk I k a) • ι j (d j x))).val = 0
             simpa [DirectSum.of_apply, hkn] using heval
           rw [show (⟦a⟧ : AssociatedGraded.piece (M := A) I k) =
             AssociatedGraded.mk I k a from rfl, hz]

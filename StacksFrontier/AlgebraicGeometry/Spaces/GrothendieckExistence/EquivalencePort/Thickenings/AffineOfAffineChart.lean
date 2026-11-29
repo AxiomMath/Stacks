@@ -92,8 +92,6 @@ namespace AlgebraicGeometry.Space
 open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaf and sheaf categories on the big fppf site (pullbacks, sheaves)
 /-- **Descent of a morphism to a representable along a surjective étale chart.** A morphism of
 the site out of a surjective étale chart `f : U ⟶ F` of an algebraic space which is invariant
 under the kernel pair of `f` is the restriction of a morphism `F ⟶ Y`. -/
@@ -159,7 +157,7 @@ ring to the underlying regular function on `U` of the corresponding element of t
 theorem C1573.toChartEqualizer_appTop {U R : Scheme.{u}} (q₁ q₂ : R ⟶ U)
     (x : Γ(Spec (CommRingCat.of (chartEqualizer q₁ q₂)), ⊤)) :
     (toChartEqualizer q₁ q₂).appTop x =
-      ((Scheme.ΓSpecIso (CommRingCat.of (chartEqualizer q₁ q₂))).hom x).1 := by
+      ((Scheme.ΓSpecIso (CommRingCat.of (chartEqualizer q₁ q₂))).hom x).val := by
   simp only [toChartEqualizer, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
     Scheme.toSpecΓ_appTop]
   rw [← CommRingCat.comp_apply, Scheme.ΓSpecIso_naturality, CommRingCat.comp_apply]
@@ -172,7 +170,7 @@ theorem C1573.toChartEqualizer_comp_eq {U R : Scheme.{u}} (q₁ q₂ : R ⟶ U) 
   ext x
   rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
     CommRingCat.comp_apply, toChartEqualizer_appTop]
-  exact ((Scheme.ΓSpecIso _).hom x).2
+  exact ((Scheme.ΓSpecIso _).hom x).property
 
 /-- **An étale space over a thickening with the base change of an affine chart is affine.** Let
 `i : G ⟶ X` be a thickening of algebraic spaces and let `a : P ⟶ X` and `w' : U' ⟶ X` be étale,
@@ -181,11 +179,11 @@ with `U'` an affine object of the site. If `a` and `w'` have the same base chang
 (Stacks 05ZH), so `P ≅ U'` over `X`. -/
 theorem C1573.isAffineSpace_of_isPullback_of_isThickeningHom {X G : AlgebraicSpaces B S hS}
     (i : G ⟶ X) (hi : IsThickeningHom B S hS i)
-    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P) (a : P ⟶ X.1)
+    {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P) (a : P ⟶ X.obj)
     (ha : IsEtale B S hS a)
     {W' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W')]
-    (w' : yoneda.obj W' ⟶ X.1) (hw' : IsEtale B S hS w')
-    {W : BigFppfOver B S hS} (η : yoneda.obj W ⟶ G.1) (j : W ⟶ W')
+    (w' : yoneda.obj W' ⟶ X.obj) (hw' : IsEtale B S hS w')
+    {W : BigFppfOver B S hS} (η : yoneda.obj W ⟶ G.obj) (j : W ⟶ W')
     (hW : IsPullback η (yoneda.map j) i.hom w')
     (b : yoneda.obj W ⟶ P) (hb : IsPullback η b i.hom a) :
     IsAffineSpace B S hS P := by
@@ -218,8 +216,6 @@ theorem C1573.isAffineSpace_of_isPullback_of_isThickeningHom {X G : AlgebraicSpa
     (ObjectProperty.ι _).mapIso ((SpacesEtale.toSpaces B S hS X).mapIso ψ)
   exact ⟨W', inferInstance, ⟨χ⟩⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaf and sheaf categories on the big fppf site (pullbacks, sheaves)
 /-- **A thickening of an affine algebraic space with a nilpotent affine chart is affine**, over a
 terminal base. Let `i : G ⟶ X` be a thickening of algebraic spaces over a terminal scheme `S`
 with `G` affine, let `w' : U' ⟶ X` be a surjective étale chart from an affine object of the site,
@@ -227,21 +223,21 @@ and suppose the base change `j : U ⟶ U'` of `i` along `w'` has nilpotent kerne
 sections. Then `X` is affine. -/
 theorem C1573.isAffineSpace_of_isThickeningHom_of_isNilpotent_chart_of_isTerminal
     (hterm : IsTerminal S) {X G : AlgebraicSpaces B S hS} (i : G ⟶ X)
-    (hi : IsThickeningHom B S hS i) (hG : IsAffineSpace B S hS G.1)
+    (hi : IsThickeningHom B S hS i) (hG : IsAffineSpace B S hS G.obj)
     {W' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W')]
-    (w' : yoneda.obj W' ⟶ X.1)
+    (w' : yoneda.obj W' ⟶ X.obj)
     (hw'e : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w')
     (hw's : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w')
-    {W : BigFppfOver B S hS} (j : W ⟶ W') (η : yoneda.obj W ⟶ G.1)
+    {W : BigFppfOver B S hS} (j : W ⟶ W') (η : yoneda.obj W ⟶ G.obj)
     (hW : IsPullback η (yoneda.map j) i.hom w')
     (hJ : IsNilpotent (RingHom.ker ((BigFppfOver.toScheme B S hS).map j).appTop.hom)) :
-    IsAffineSpace B S hS X.1 := by
+    IsAffineSpace B S hS X.obj := by
   classical
   have hZ := B.contains_terminal
   -- The ambient space is separated and the chart has an affine kernel pair.
-  have hsep : IsAbsolutelySeparated B S hS hZ X.1 :=
+  have hsep : IsAbsolutelySeparated B S hS hZ X.obj :=
     isAbsolutelySeparated_of_isSurjective_of_universallyClosed B S hS hZ G.property X.property
       i.hom hi.surjective_pointsMap
       (universallyClosed_of_isClosedImmersion B S hS G.property X.property i.hom
@@ -298,7 +294,7 @@ theorem C1573.isAffineSpace_of_isThickeningHom_of_isNilpotent_chart_of_isTermina
   -- `G ⊂ Spec A'` is a thickening of affine schemes.
   have hψapp : ∀ x, ((BigFppfOver.toScheme B S hS).map ψ).appTop x =
       ((Scheme.ΓSpecIso (CommRingCat.of (chartEqualizer ((BigFppfOver.toScheme B S hS).map q₁)
-        ((BigFppfOver.toScheme B S hS).map q₂)))).hom x).1 :=
+        ((BigFppfOver.toScheme B S hS).map q₂)))).hom x).val :=
     fun x ↦ (congrArg (fun g ↦ g.appTop x) hFψ).trans (toChartEqualizer_appTop _ _ x)
   have happ : ∀ t, ((BigFppfOver.toScheme B S hS).map k).appTop
       (((BigFppfOver.toScheme B S hS).map φ).appTop t) =
@@ -342,7 +338,7 @@ theorem C1573.isAffineSpace_of_isThickeningHom_of_isNilpotent_chart_of_isTermina
     refine ⟨IsClosedImmersion.of_surjective_of_isAffine _ hsurjφ, ?_⟩
     have : Surjective (Spec.map ((BigFppfOver.toScheme B S hS).map φ).appTop) := ⟨hspec.2⟩
     exact ((MorphismProperty.arrow_mk_iso_iff @Surjective
-      (arrowIsoSpecΓOfIsAffine ((BigFppfOver.toScheme B S hS).map φ))).2 this).1
+      (arrowIsoSpecΓOfIsAffine ((BigFppfOver.toScheme B S hS).map φ))).2 this).surj
   -- Lift the étale chart `U ⟶ G` across the thickening `G ⊂ Spec A'` (Stacks 039R).
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map φ) :=
     hφthick.1
@@ -398,8 +394,6 @@ theorem C1573.isAffineSpace_of_isThickeningHom_of_isNilpotent_chart_of_isTermina
   exact isAffineSpace_of_isAffineSpace_pullback_of_fpqcSingleton B S hS hZ X.property
     (WA := ⟨T', inferInstance⟩) (WB := ⟨V, inferInstance⟩) f' q hqaff hqflat hqs hP hPaff
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaf and sheaf categories on the big fppf site (pullbacks, sheaves)
 /-- **A thickening of an affine algebraic space with a nilpotent affine chart is affine.** Let
 `i : G ⟶ X` be a thickening of algebraic spaces over `S` with `G` affine, let `w' : U' ⟶ X` be a
 surjective étale chart from an affine object of the site, and suppose the base change
@@ -410,24 +404,24 @@ terminal scheme along the lower-shriek extension of Stacks 03I5, which preserves
 affineness, thickenings and charts. -/
 theorem C1573.isAffineSpace_of_isThickeningHom_of_isNilpotent_chart
     {X G : AlgebraicSpaces B S hS} (i : G ⟶ X)
-    (hi : IsThickeningHom B S hS i) (hG : IsAffineSpace B S hS G.1)
+    (hi : IsThickeningHom B S hS i) (hG : IsAffineSpace B S hS G.obj)
     {W' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W')]
-    (w' : yoneda.obj W' ⟶ X.1)
+    (w' : yoneda.obj W' ⟶ X.obj)
     (hw'e : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w')
     (hw's : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w')
-    {W : BigFppfOver B S hS} (j : W ⟶ W') (η : yoneda.obj W ⟶ G.1)
+    {W : BigFppfOver B S hS} (j : W ⟶ W') (η : yoneda.obj W ⟶ G.obj)
     (hW : IsPullback η (yoneda.map j) i.hom w')
     (hJ : IsNilpotent (RingHom.ker ((BigFppfOver.toScheme B S hS).map j).appTop.hom)) :
-    IsAffineSpace B S hS X.1 := by
+    IsAffineSpace B S hS X.obj := by
   have hZ := B.contains_terminal
   let h : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   let Λ := OverShriek.relocalizePresheafFunctor h
   let X₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ :=
-    ⟨Λ.obj X.1, isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ h X.1 X.property⟩
+    ⟨Λ.obj X.obj, isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ h X.obj X.property⟩
   let G₀ : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ :=
-    ⟨Λ.obj G.1, isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ h G.1 G.property⟩
+    ⟨Λ.obj G.obj, isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ h G.obj G.property⟩
   let i₀ : G₀ ⟶ X₀ := ObjectProperty.homMk (Λ.map i.hom)
   have hi₀ : IsThickeningHom B (⊤_ Scheme.{u}) hZ i₀ := by
     rw [isThickeningHom_iff_isClosedImmersion_and_isSurjective] at hi ⊢

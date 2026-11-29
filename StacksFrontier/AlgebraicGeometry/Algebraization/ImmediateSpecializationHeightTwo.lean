@@ -108,7 +108,7 @@ public theorem exists_specializes_height_one
     have heq : p' = (⊤ : PrimeSpectrum S.A) := by
       refine PrimeSpectrum.ext ?_
       change p'.asIdeal = IsLocalRing.maximalIdeal S.A
-      exact le_antisymm (IsLocalRing.le_maximalIdeal p'.2.ne_top) hmax
+      exact le_antisymm (IsLocalRing.le_maximalIdeal p'.isPrime.ne_top) hmax
     rw [heq, Order.coheight_top] at hcop1
     exact zero_ne_one hcop1
   have hmemU : (p' : S.X) ∈ (S.U : Set S.X) := by

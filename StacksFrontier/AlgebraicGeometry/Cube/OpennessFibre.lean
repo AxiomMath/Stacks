@@ -160,7 +160,7 @@ theorem h0_fibre (𝔭 : PrimeSpectrum R) (hfib : Nonempty ((Scheme.Modules.pull
           (Wκ f g R UX UY 𝔭.asIdeal)
       (fun _ => rfl) (fun s => jX f g y hy R ⁻¹ᵁ W f g R UX UY s) (fun _ => rfl)
       (Vκ f g y hy R UX UY 𝔭.asIdeal) (fun _ => rfl) (Vκ_eq f g y hy R UX UY 𝔭.asIdeal) 0
-        s.1).symm
+        s.val).symm
   have hT : T.hom ((Φκ.f 0).hom zκ) = 0 := by
     have h := congrArg (fun φ => φ.hom z) key
     simp only [ModuleCat.hom_comp] at h
@@ -179,7 +179,7 @@ theorem h0_fibre (𝔭 : PrimeSpectrum R) (hfib : Nonempty ((Scheme.Modules.pull
     rfl
   have hface : cochainBaseChange (jXκ f g y hy R 𝔭.asIdeal) (Wκ f g R UX UY 𝔭.asIdeal)
       (Vκ f g y hy R UX UY 𝔭.asIdeal)
-      (Equiv.refl _) M (Vκ_eq f g y hy R UX UY 𝔭.asIdeal) 0 zκ.1 = 0 :=
+      (Equiv.refl _) M (Vκ_eq f g y hy R UX UY 𝔭.asIdeal) 0 zκ.val = 0 :=
     congrArg Subtype.val hface0
   have hU : ⨆ s, Wκ f g R UX UY 𝔭.asIdeal s = ⊤ := by
     refine eq_top_iff.mpr fun p _ => ?_
@@ -282,12 +282,12 @@ theorem h1_fibre (𝔭 : PrimeSpectrum R) (hfib : Nonempty ((Scheme.Modules.pull
     (jYκ f g x hx R 𝔭.asIdeal) (jYκ_eq_faceY f g x hx R 𝔭.asIdeal) _
     (preimage_face_eq (gQ f g R 𝔭.asIdeal) (gY g R 𝔭.asIdeal) (jY f g x hx R)
       (jYκ f g x hx R 𝔭.asIdeal) (jYκ_gQ f g x hx R 𝔭.asIdeal) (W f g R UX UY))
-    cκ.1 (congrArg Subtype.val hd) eXκ.1 (congrArg Subtype.val heXκ) eYκ.1
+    cκ.val (congrArg Subtype.val hd) eXκ.val (congrArg Subtype.val heXκ) eYκ.val
     (congrArg Subtype.val heYκ)
   let c'' : (alternatingCechModuleComplex (qκ f g R 𝔭.asIdeal) (Wκ f g R UX UY 𝔭.asIdeal)
       ((Scheme.Modules.pullback (gQ f g R 𝔭.asIdeal)).obj L)).X 0 :=
-    ⟨c'κ, ⟨fun i hi => absurd (fun a b _ => Fin.ext (by have := a.2; have := b.2; omega)) hi,
-      fun _ a b hab => absurd (Fin.ext (by have := a.2; have := b.2; omega)) hab⟩⟩
+    ⟨c'κ, ⟨fun i hi => absurd (fun a b _ => Fin.ext (by have := a.isLt; have := b.isLt; omega)) hi,
+      fun _ a b hab => absurd (Fin.ext (by have := a.isLt; have := b.isLt; omega)) hab⟩⟩
   refine ⟨(D.alternatingIso.inv.f 0).hom c'', ?_⟩
   have hcomm := congrArg (fun φ => φ.hom c'') (D.alternatingIso.inv.comm 0 1)
   simp only [ModuleCat.hom_comp] at hcomm

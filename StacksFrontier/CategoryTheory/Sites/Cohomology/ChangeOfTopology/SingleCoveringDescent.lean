@@ -38,6 +38,10 @@ surjectivity of `H^n_{τ'}(Y, u_L)`, which is the dévissage of Stacks 0EZB
 * [Stacks Project, Tag 0EZB](https://stacks.math.columbia.edu/tag/0EZB)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 universe v u
@@ -70,7 +74,7 @@ def derivedComparisonUnitTriangleHom (S : CohomologyComparison C) (Y : C)
   comm₁ := (derivedComparisonUnit S Y).naturality T.mor₁
   comm₂ := (derivedComparisonUnit S Y).naturality T.mor₂
   comm₃ := by
-    set F := (abelianComparisonPullback S.fineCoverage S.coarseCoverage Y).mapDerivedCategoryPlus ⋙
+    let F := (abelianComparisonPullback S.fineCoverage S.coarseCoverage Y).mapDerivedCategoryPlus ⋙
       (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
         S.coarse_le_fine Y).rightDerivedFunctorPlus
     have hnat : T.mor₃ ≫ (derivedComparisonUnit S Y).app (T.obj₁⟦(1 : ℤ)⟧) =
@@ -139,11 +143,10 @@ theorem exists_homology_derivedCohomologyComparison_eq_of_triangle (S : Cohomolo
       ((n : ℤ) + 1)).map g ξ) hnat
     simp only [Functor.map_comp, ConcreteCategory.comp_apply, hξ, map_zero] at h
     exact h.symm
-  obtain ⟨β, hβ⟩ := Stacks.Cohomology.exists_hypercohomology_map_hom₁_eq
+  refine (Stacks.Cohomology.exists_hypercohomology_map_hom₁_eq
     (S.coarseCoverage.toGrothendieck.over Y) (Over.mk (𝟙 Y)) hT'
     (derivedComparisonUnitTriangleHom S Y T) (n : ℤ) ((n : ℤ) + 1) rfl
-    (@IsIso.epi_of_iso _ _ _ _ _ hepi) x hx0
-  refine ⟨β, ?_⟩
+    (@IsIso.epi_of_iso _ _ _ _ _ hepi) x hx0).elim fun β hβ => ⟨β, ?_⟩
   have hβ' : (DerivedCategory.Plus.homologyFunctor Ab.{max u v} ((n : ℤ) + 1)).map
       ((globalSectionsOver S.coarseCoverage.toGrothendieck Y).rightDerivedFunctorPlus.map
         ((derivedComparisonUnit S Y).app T.obj₁)) β = x := hβ
@@ -255,7 +258,8 @@ theorem exists_homology_singleDerivedPullback_eq_of_map (S : CohomologyCompariso
   let u' := t.liftTruncLE (σ ≫ push.rightDerivedFunctorPlus.map w) (n : ℤ)
   have hu' : u' ≫ (t.truncLEι (n : ℤ)).app (push.rightDerivedFunctorPlus.obj N) =
       σ ≫ push.rightDerivedFunctorPlus.map w := t.liftTruncLE_ι _ _
-  obtain ⟨L, g, h, hT⟩ := distinguished_cocone_triangle u'
+  refine (distinguished_cocone_triangle u').elim fun L hL =>
+    hL.elim fun g hg => hg.elim fun h hT => ?_
   let H (i : ℤ) := DerivedCategory.Plus.homologyFunctor
     (AbelianSheaves S.coarseCoverage.toGrothendieck Y) i
   have hT₁ : ∀ i : ℤ, i ≠ 0 →
@@ -377,7 +381,8 @@ theorem exists_homology_singleDerivedPullback_eq_of_map (S : CohomologyCompariso
         ((t.truncLEι (n : ℤ)).app (push.rightDerivedFunctorPlus.obj N)) j (hK'iso j hj)
       simp only [c, Functor.map_comp]
       infer_instance
-    obtain ⟨M, g', h', hT'⟩ := distinguished_cocone_triangle c
+    refine (distinguished_cocone_triangle c).elim fun M hM =>
+      hM.elim fun g' hg' => hg'.elim fun h' hT' => ?_
     have hMGE : M.IsGE ((n : ℤ) + 1) :=
       DerivedCategory.Plus.isGE_three_of_epi_of_mono_homologyMap_mor₁
         (Triangle.mk c g' h') hT' (n : ℤ)
@@ -406,18 +411,17 @@ theorem exists_homology_singleDerivedPullback_eq_of_map (S : CohomologyCompariso
       ((globalSectionsOver S.fineCoverage.toGrothendieck Y).rightDerivedFunctorPlus.map
         (pull.mapDerivedCategoryPlus.map (Triangle.mk u' g h).mor₁)) ξ' = 0 := by
     apply (AddCommGrpCat.mono_iff_injective _).1 hcmono
-    rw [map_zero, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← Functor.map_comp]
+    simp only [map_zero, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
     change (DerivedCategory.Plus.homologyFunctor Ab.{max u v} ((n : ℤ) + 1)).map
       ((globalSectionsOver S.fineCoverage.toGrothendieck Y).rightDerivedFunctorPlus.map
         (pull.mapDerivedCategoryPlus.map u' ≫ c)) ξ' = 0
-    rw [hc]
+    simp only [hc]
     simp only [ξ', ← ConcreteCategory.comp_apply, ← Functor.map_comp, IsIso.inv_hom_id_assoc]
     exact hξ
   have : (Triangle.mk u' g h).obj₃.IsGE 0 := hLGE
   have : (Triangle.mk u' g h).obj₃.IsLE (n : ℤ) := hLLE
-  obtain ⟨β, hβ⟩ := exists_homology_derivedCohomologyComparison_eq_of_triangle S n hV Y
-    (Triangle.mk u' g h) hT hL ξ' hξ'
-  refine ⟨β, ?_⟩
+  refine (exists_homology_derivedCohomologyComparison_eq_of_triangle S n hV Y
+    (Triangle.mk u' g h) hT hL ξ' hξ').elim fun β hβ => ⟨β, ?_⟩
   have hdef : (derivedCohomologyComparison S Y).app
         ((DerivedCategory.Plus.singleFunctor _ 0).obj (push.obj F)) ≫
       (globalSectionsOver S.fineCoverage.toGrothendieck Y).rightDerivedFunctorPlus.map e' =
@@ -521,8 +525,8 @@ theorem exists_cohomologyComparison_eq_of_restriction_eq_zero (S : CohomologyCom
       (Over.homMk f : Over.mk f ⟶ Over.mk (𝟙 Y)) (n + 1) F ξ = 0) :
     ∃ η, (cohomologyComparison S Y (n + 1)).app F η = ξ := by
   have : Limits.HasPullbacksAlong f := fun {Z} g => by
-    obtain ⟨Q, a, b, h, _⟩ := S.morphismProperty_baseChange f hf g
-    exact h.flip.hasPullback
+    exact (S.morphismProperty_baseChange f hf g).elim fun _ h =>
+      h.elim fun _ h => h.elim fun _ h => h.1.flip.hasPullback
   let Jf := S.fineCoverage.toGrothendieck
   let := overPullback_isContinuous Jf f
   let push := abelianComparisonPushforward S.fineCoverage S.coarseCoverage S.coarse_le_fine Y
@@ -640,7 +644,8 @@ theorem exists_cohomologyComparison_eq_of_restriction_eq_zero (S : CohomologyCom
     -- the third factor: the cone of `σΦ` is concentrated in degrees `≥ 1`
     have h3 : IsIso (H₀.map (push.rightDerivedFunctorPlus.map σΦ)) := by
       have hσ := isIso_homology_zero_singleDerivedUnit Φ F
-      obtain ⟨Cn, g', h', hT'⟩ := distinguished_cocone_triangle σΦ
+      refine (distinguished_cocone_triangle σΦ).elim fun Cn hCn =>
+        hCn.elim fun g' hg' => hg'.elim fun h' hT' => ?_
       have hGE : Cn.IsGE 1 := by
         have := DerivedCategory.Plus.isGE_three_of_epi_of_mono_homologyMap_mor₁
           (Triangle.mk σΦ g' h') hT' 0
@@ -693,7 +698,7 @@ theorem exists_cohomologyComparison_eq_of_restriction_eq_zero (S : CohomologyCom
     apply (AddCommGrpCat.mono_iff_injective
       ((DerivedCategory.Plus.homologyFunctor Ab.{max u v} ((n : ℤ) + 1)).map cI.inv)).1
       inferInstance
-    rw [map_zero]
+    refine Eq.trans ?_ (map_zero _).symm
     have hw : Γf.rightDerivedFunctorPlus.map w ≫ cI.inv =
         Γf.rightDerivedFunctorPlus.map
           ((DerivedCategory.Plus.singleFunctor (AbelianSheaves Jf Y) 0).map (η.app F)) ≫
@@ -701,12 +706,13 @@ theorem exists_cohomologyComparison_eq_of_restriction_eq_zero (S : CohomologyCom
       simp only [w, Stacks.DerivedIndexing.singleDerivedPullback, Functor.map_comp,
         Category.assoc]
       rfl
-    refine (ConcreteCategory.congr_hom ((DerivedCategory.Plus.homologyFunctor Ab.{max u v}
-      ((n : ℤ) + 1)).map_comp (Γf.rightDerivedFunctorPlus.map w) cI.inv) ξD).symm.trans ?_
+    have hcomp := ConcreteCategory.congr_hom ((DerivedCategory.Plus.homologyFunctor Ab.{max u v}
+      ((n : ℤ) + 1)).map_comp (Γf.rightDerivedFunctorPlus.map w) cI.inv) ξD
+    refine hcomp.symm.trans ?_
     rw [hw, Functor.map_comp]
     exact hval
-  obtain ⟨β, hβ⟩ := exists_homology_singleDerivedPullback_eq_of_map S n hV Y F hF' N w h₁ h₂
-    ξD hξD
+  refine (exists_homology_singleDerivedPullback_eq_of_map S n hV Y F hF' N w h₁ h₂
+    ξD hξD).elim fun β hβ => ?_
   refine ⟨(Stacks.DerivedIndexing.rightDerivedIso Γc (n + 1)).inv.app (push.obj F) β, ?_⟩
   apply (AddCommGrpCat.mono_iff_injective
     ((Stacks.DerivedIndexing.rightDerivedIso Γf (n + 1)).hom.app F)).1 inferInstance
@@ -857,7 +863,7 @@ theorem CohomologyComparison.singleCoveringDescent (S : CohomologyComparison C) 
     rw [← hfacw, Sieve.pullback_comp]
     refine (Jc.over X₀).pullback_stable _ ?_
     obtain ⟨R', hR'⟩ := key v hRv
-    exact (Jc.over X₀).superset_covering (fun Z' h hh ↦ hR' ⟨Z', h, hh⟩) R'.2
+    exact (Jc.over X₀).superset_covering (fun Z' h hh ↦ hR' ⟨Z', h, hh⟩) R'.property
   exact ⟨⟨E, hEmem⟩, fun g ↦ g.hf⟩
 
 end Stacks.ComparingTopologies

@@ -273,7 +273,7 @@ theorem isInvertible_restrict_sup {X : Scheme.{u}} (M : X.Modules) (U W : X.Open
     (fun b : Bool => cond b ((U ⊔ W : X.Opens).ι ⁻¹ᵁ W) ((U ⊔ W : X.Opens).ι ⁻¹ᵁ U)) ?_ ?_
   · refine eq_top_iff.mpr fun y _ => ?_
     rw [TopologicalSpace.Opens.mem_iSup]
-    rcases y.2 with h | h
+    rcases y.property with h | h
     exacts [⟨false, h⟩, ⟨true, h⟩]
   · have key : ∀ V : X.Opens, V ≤ U ⊔ W →
         AlgebraicGeometry.SheafOfModules.IsInvertible V.toScheme.sheaf.obj

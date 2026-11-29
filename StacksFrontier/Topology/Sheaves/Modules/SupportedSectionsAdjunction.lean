@@ -107,22 +107,22 @@ noncomputable def supportedSectionsMap {X : RingedSpace.{u, u}} (Z : Set X.carri
     (supportedSectionsSheaf Z F).1 ⟶ (supportedSectionsSheaf Z G).1 :=
   ⟨PresheafOfModules.homMk
     { app := fun U => AddCommGrpCat.ofHom <| AddMonoidHom.mk'
-        (fun s => ⟨f.val.app U s.1, fun _ hx =>
-          s.2 (RingedSpace.ModuleSheaf.suppSection_map_subset
+        (fun s => ⟨f.val.app U s.val, fun _ hx =>
+          s.property (RingedSpace.ModuleSheaf.suppSection_map_subset
             (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F)
-            (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G) f.val (unop U) s.1 hx)⟩)
-        (fun a b => Subtype.ext (map_add (ConcreteCategory.hom (f.val.app U)) a.1 b.1))
+            (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules G) f.val (unop U) s.val hx)⟩)
+        (fun a b => Subtype.ext (map_add (ConcreteCategory.hom (f.val.app U)) a.val b.val))
       naturality := fun U V j => by
         ext s
-        exact Subtype.ext (PresheafOfModules.naturality_apply f.val j s.1) }
-    (fun U r s => Subtype.ext ((f.val.app U).hom.map_smul r s.1))⟩
+        exact Subtype.ext (PresheafOfModules.naturality_apply f.val j s.val) }
+    (fun U r s => Subtype.ext ((f.val.app U).hom.map_smul r s.val))⟩
 
 /-- On sections, the restriction of a morphism to the supported sections is the morphism. -/
 @[simp]
 theorem supportedSectionsMap_val_app {X : RingedSpace.{u, u}} (Z : Set X.carrier)
     {F G : _root_.SheafOfModules.{u} (structureSheafRing X)} (f : F ⟶ G) (U : (Opens X.carrier)ᵒᵖ)
     (s : (supportedSectionsSheaf Z F).1.val.obj U) :
-    ((supportedSectionsMap Z f).val.app U s).1 = f.val.app U s.1 :=
+    ((supportedSectionsMap Z f).val.app U s).val = f.val.app U s.val :=
   rfl
 
 /-- **Stacks 0G6N.** Taking the sections supported on `Z`, as an endofunctor of
@@ -169,7 +169,7 @@ private theorem section_eq_zero_of_sectionGerm_eq_zero {X : RingedSpace.{u, u}}
     (isSheaf_iff_isSheaf_of_type _ _).mp
       (GrothendieckTopology.HasSheafCompose.isSheaf F.abPresheaf F.isSheaf)
   choose V hxV j hzero using fun x : U =>
-    (F.sectionGerm_eq_zero_iff U x.1 x.2 s).mp (hs x.1 x.2)
+    (F.sectionGerm_eq_zero_iff U x.val x.property s).mp (hs x.val x.property)
   have hV (x : U) : V x ≤ U := (j x).le
   refine (hF.isSheafFor (.ofArrows V fun x => homOfLE (hV x)) ?_).isSeparatedFor.ext ?_
   · intro x hx
@@ -214,7 +214,7 @@ theorem isAnnihilatedByKernelIdeal_supportedSectionsSheaf (X : RingedSpace.{u, u
   intro U a ha m
   have hinj : Function.Injective
       (ConcreteCategory.hom ((supportedSectionsSheafι Z F).val.app (op U))) :=
-    (supportedSectionsSheaf Z F).2.2.1 (op U)
+    (supportedSectionsSheaf Z F).2.property.1 (op U)
   apply hinj
   rw [map_smul, map_zero]
   set s : ↑(F.val.obj (op U)) :=
@@ -233,7 +233,7 @@ theorem isAnnihilatedByKernelIdeal_supportedSectionsSheaf (X : RingedSpace.{u, u
     rw [hscalar, zero_smul]
   · have hm : TopCat.Presheaf.germ F.val.presheaf U x hx s = 0 := by
       by_contra hne
-      exact hxZ (m.2 ⟨hx, hne⟩).1
+      exact hxZ (m.property ⟨hx, hne⟩).1
     rw [hm, smul_zero]
 
 /-- The inclusion of a closed subset of a ringed space is a closed embedding of underlying

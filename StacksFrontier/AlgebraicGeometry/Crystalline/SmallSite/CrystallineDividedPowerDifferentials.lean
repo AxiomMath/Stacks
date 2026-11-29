@@ -62,6 +62,14 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -107,10 +115,10 @@ def crisBaseRing : (CrystallineThickening S)ᵒᵖ ⥤ CommRingCat.{u} where
     fun _ hx ↦ crisBase_closure_le S k hx)
   map_id X := by
     ext x
-    exact congrArg (fun g ↦ g x.1) ((commStructureSheaf S).obj.map_id X)
+    exact congrArg (fun g ↦ g x.val) ((commStructureSheaf S).obj.map_id X)
   map_comp k l := by
     ext x
-    exact congrArg (fun g ↦ g x.1) ((commStructureSheaf S).obj.map_comp k l)
+    exact congrArg (fun g ↦ g x.val) ((commStructureSheaf S).obj.map_comp k l)
 
 /-- The inclusion of the base presheaf of rings into `𝒪_{X/S}`. -/
 def crisBaseMap : crisBaseRing S ⟶ (commStructureSheaf S).obj where
@@ -173,7 +181,7 @@ def crisDerivationMk {M : PresheafOfModules.{v} (crisStructureRingSheaf S).obj}
   d {X} := d X
   d_mul := hmul _
   d_map := hmap
-  d_app {X} a := eq_zero_of_mem_closure (d X) (hmul X) (hbase X) a.2
+  d_app {X} a := eq_zero_of_mem_closure (d X) (hmul X) (hbase X) a.property
 
 /-- The derivation built by `crisDerivationMk` has the given maps on sections. -/
 @[simp]

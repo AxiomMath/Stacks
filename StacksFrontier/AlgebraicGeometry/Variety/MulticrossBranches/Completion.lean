@@ -59,7 +59,7 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
               intro a
               rw [mem_multicross]
               simp) := by
-  let : IsNoetherianRing A := hNagata.1
+  let : IsNoetherianRing A := hNagata.isNoetherianRing
   let Ahat := AdicCompletion (maximalIdeal A) A
   let : IsLocalRing Ahat := AdicCompletion.isLocalRing_of_fg
     (maximalIdeal A).fg_of_isNoetherianRing
@@ -189,7 +189,7 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
     rw [hcomp]
     exact (hresMapBijective i).comp hbijHat
   let hAhatNCL : IsNoetherianCompleteLocalRing Ahat :=
-    ⟨hhatNagata.1, inferInstance, inferInstance⟩
+    ⟨hhatNagata.isNoetherianRing, inferInstance, inferInstance⟩
   have hBiComplete (i : Fin (m + 1)) :
       IsAdicComplete (maximalIdeal (B i)) (B i) := by
     let J := RingHom.ker (ψ i)
@@ -268,16 +268,16 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
     rw [hcompatEq]
     exact (κ _).symm_apply_apply _
   have hEqLast (x : S) (i : Fin m) :
-      PowerSeries.constantCoeff (E i.castSucc (x.1 i.castSucc)) =
-        PowerSeries.constantCoeff (E (Fin.last m) (x.1 (Fin.last m))) := by
-    have hx := (mem_wedgeSubring B eRes x.1).mp x.2 i
+      PowerSeries.constantCoeff (E i.castSucc (x.val i.castSucc)) =
+        PowerSeries.constantCoeff (E (Fin.last m) (x.val (Fin.last m))) := by
+    have hx := (mem_wedgeSubring B eRes x.val).mp x.property i
     calc
-      PowerSeries.constantCoeff (E i.castSucc (x.1 i.castSucc)) =
-          (κ i.castSucc).symm (residue (B i.castSucc) (x.1 i.castSucc)) :=
+      PowerSeries.constantCoeff (E i.castSucc (x.val i.castSucc)) =
+          (κ i.castSucc).symm (residue (B i.castSucc) (x.val i.castSucc)) :=
         hconst i.castSucc _
-      _ = (κ (Fin.last m)).symm (residue (B (Fin.last m)) (x.1 (Fin.last m))) := by
-        rw [← hcompatSymm i (residue (B i.castSucc) (x.1 i.castSucc)), hx]
-      _ = PowerSeries.constantCoeff (E (Fin.last m) (x.1 (Fin.last m))) :=
+      _ = (κ (Fin.last m)).symm (residue (B (Fin.last m)) (x.val (Fin.last m))) := by
+        rw [← hcompatSymm i (residue (B i.castSucc) (x.val i.castSucc)), hx]
+      _ = PowerSeries.constantCoeff (E (Fin.last m) (x.val (Fin.last m))) :=
         (hconst (Fin.last m) _).symm
   have hfmem (x : S) : f x ∈ multicross k (m + 1) := by
     rw [mem_multicross]
@@ -299,14 +299,14 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
       refine Subtype.ext <| funext fun i => ?_
       simpa [fC, f, wedgeProjection] using congrFun (congrArg Subtype.val h) i
     · intro y
-      let g : ∀ i : Fin (m + 1), B i := fun i => (E i).symm (y.1 i)
+      let g : ∀ i : Fin (m + 1), B i := fun i => (E i).symm (y.val i)
       have hg : g ∈ S := by
         rw [mem_wedgeSubring]
         intro i
-        have hy := (mem_multicross y.1).mp y.2 i.castSucc (Fin.last m)
+        have hy := (mem_multicross y.val).mp y.property i.castSucc (Fin.last m)
         have hyg (j : Fin (m + 1)) : (κ j).symm (residue (B j) (g j)) =
-            PowerSeries.constantCoeff (y.1 j) := by
-          simpa [g] using (hconst j ((E j).symm (y.1 j))).symm
+            PowerSeries.constantCoeff (y.val j) := by
+          simpa [g] using (hconst j ((E j).symm (y.val j))).symm
         calc
           eRes i (residue (B i.castSucc) (g i.castSucc)) =
               (κ (Fin.last m)) ((κ i.castSucc).symm

@@ -64,6 +64,10 @@ The derived categories are in the standard model `HasDerivedCategory.standard`, 
 * [Stacks Project, Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

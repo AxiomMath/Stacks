@@ -44,6 +44,10 @@ terminal, so that ring is `Γ(X, 𝒪_X)`.
 * [Stacks Project, Tag 08EJ](https://stacks.math.columbia.edu/tag/08EJ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
@@ -79,8 +83,8 @@ variable {X : TopCat.{u}} (U : Opens X) (O : Sheaf (Opens.grothendieckTopology X
 compatible family of sections over all the opens of `X`, and its restriction is that family read
 on the opens of `U`, through the image functor of the open embedding. -/
 public def restrictGlobalSection (a : GlobalSectionRing O) : GlobalSectionRing (resRing U O) :=
-  ⟨fun W => a.1 (op ((TopCat.Presheaf.imF U).obj W.unop)),
-    fun {_ _} f => a.2 ((TopCat.Presheaf.imF U).op.map f)⟩
+  ⟨fun W => a.val (op ((TopCat.Presheaf.imF U).obj W.unop)),
+    fun {_ _} f => a.property ((TopCat.Presheaf.imF U).op.map f)⟩
 
 /-- Restriction of global sections to an open subspace, as a ring homomorphism: the ring
 operations on both sides are computed open by open. -/

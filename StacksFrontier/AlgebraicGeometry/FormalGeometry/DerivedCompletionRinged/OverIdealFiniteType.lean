@@ -102,7 +102,7 @@ instance isFiniteType_overIdeal [I.toSheafOfModules.IsFiniteType] :
 /-- `isFiniteType_overIdeal` with the structure sheaf of the slice spelled as that of the ringed
 site `X.over U`, which is the spelling a statement about the ringed site `X.over U` asks for and
 which instance search does not identify with the restriction of the structure sheaf of `X`. -/
-instance isFiniteType_overIdeal_over [I.toSheafOfModules.IsFiniteType] :
+theorem isFiniteType_overIdeal_over [I.toSheafOfModules.IsFiniteType] :
     (SheafOfModules.Submodule.toSheafOfModules
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))
       (M := SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)))

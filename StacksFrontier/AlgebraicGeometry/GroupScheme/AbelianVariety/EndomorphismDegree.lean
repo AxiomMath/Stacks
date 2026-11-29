@@ -55,7 +55,7 @@ def endDegree (f : A ⟶ A) : ℕ := by
 /-- **The degree of `f` against an invertible module.** For every invertible `𝒪_A`-module `N`,
 `deg f · (N^g · A) = (f^*N^g · A)`, `g = dim A` ([Stacks, Tag 0BET]). -/
 theorem endDegree_mul_selfIntersectionNumber (f : A ⟶ A) (N : A.left.Modules)
-    [SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.2 N] :
+    [SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property N] :
     (endDegree A f : ℤ) * selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le N =
       selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
@@ -108,7 +108,7 @@ theorem exists_mvPolynomial_endDegree_prod_zpow {σ : Type*} [LinearOrder σ] [F
     exact hP
   · rw [map_mul, MvPolynomial.eval_C, ← hPc c]
     have key := endDegree_mul_selfIntersectionNumber A (∏ j, a j ^ c j) N
-    have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.2
+    have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property
         ((Scheme.Modules.pullback (∏ j, a j ^ c j).left).obj N) :=
       RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ N
     have hform := picardIntersection_picardClass k A.hom (𝟙 A.left) _ hdim.le

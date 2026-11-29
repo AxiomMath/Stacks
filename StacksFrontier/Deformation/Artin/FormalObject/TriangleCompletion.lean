@@ -171,7 +171,7 @@ theorem isPrime_span_triangleLines :
     (Ideal.span {(X 0 : MvPolynomial (Fin 2) K)}).IsPrime ∧
       (Ideal.span {(X 1 : MvPolynomial (Fin 2) K)}).IsPrime ∧
       (Ideal.span {(X 0 + X 1 - 1 : MvPolynomial (Fin 2) K)}).IsPrime := by
-  have hX : ∀ i : Fin 2, Prime (X i : MvPolynomial (Fin 2) K) := fun _ => MvPolynomial.X_prime
+  have hX : ∀ i : Fin 2, Prime (X i : MvPolynomial (Fin 2) K) := fun _ => MvPolynomial.prime_X
   have h3 : Prime (X 0 + X 1 - 1 : MvPolynomial (Fin 2) K) := by
     have := (MulEquiv.prime_iff (triangleShear K).toMulEquiv (p := X 0)).2 (hX 0)
     simpa [triangleShear] using this

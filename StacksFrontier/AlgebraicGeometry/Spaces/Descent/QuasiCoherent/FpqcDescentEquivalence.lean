@@ -69,7 +69,7 @@ variable {I : Type v} {X : AlgebraicSpaces B S hS} (Xi : I → AlgebraicSpaces B
 datum of Stacks 04W5 of the module, the two data differing only in the proofs filling their
 `Prop`-valued fields. -/
 theorem canonicalDescentFunctor'_obj_eq
-    (M : QuasicoherentSheaves.{u, u} B S hS X.1 X.2) :
+    (M : QuasicoherentSheaves.{u, u} B S hS X.obj X.property) :
     (canonicalDescentFunctor' B S hS Xi f).obj M =
       canonicalDescentDatum B S hS Xi f M.obj M.property :=
   canonicalDescentDatum'_eq B S hS Xi f M.obj M.property

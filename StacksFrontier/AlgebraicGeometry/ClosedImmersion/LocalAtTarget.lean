@@ -302,7 +302,7 @@ noncomputable def openPreimageOpensIso
         have hz : z ∈ V := by
           change f.hom.base z ∈ U
           rw [← hzx]
-          exact x.2
+          exact x.property
         let z' : Z.restrict V.isOpenEmbedding := ⟨z, hz⟩
         have hb := congrFun (congrArg (fun q => q.hom.base) hfac) z'
         have hxEq : g.hom.base z' = x := by
@@ -705,7 +705,7 @@ theorem isClosedImmersion_of_iSup_eq_top
   -- The site of opens lives in the universe of the space, so reindex the covering by the range
   -- of its members before building any sheaf datum.
   let κ : Type u := Set.range U
-  let W : κ → Opens X := fun j => j.1
+  let W : κ → Opens X := fun j => j.val
   have hW : ⨆ j, W j = ⊤ := by
     rw [eq_top_iff, ← hU]
     exact iSup_le fun i => le_iSup_of_le ⟨U i, ⟨i, rfl⟩⟩ le_rfl

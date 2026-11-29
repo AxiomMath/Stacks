@@ -272,13 +272,13 @@ the canonical morphism of the tag is glued from these over the cover of `X` by t
 opens of homogeneous sections of positive degree. -/
 public noncomputable def chartHom (hd : 0 < d) :
     (nvOpen L a).toScheme ⟶ Proj (grading L) :=
-  (chartHomSubtype L a hd).1
+  (chartHomSubtype L a hd).val
 
 /-- **The chart morphism lands in `D₊(a)`.** This is clause (1) of Stacks Tag 01PZ for the chart,
 read on `X_a` rather than on `X`. -/
 public theorem chartHom_preimage_basicOpen (hd : 0 < d) :
     chartHom L a hd ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a) = ⊤ :=
-  (chartHomSubtype L a hd).2
+  (chartHomSubtype L a hd).property
 
 /-- **The chart morphism induces the chart ring map.** With
 `Stacks.AlgebraicGeometry.ProjF1DegreeOneChart.eq_of_chartHomEquiv_eq` this characterizes

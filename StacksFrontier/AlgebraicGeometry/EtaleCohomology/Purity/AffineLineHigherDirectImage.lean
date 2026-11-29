@@ -28,6 +28,10 @@ inclusion of the punctured affine line. For `F = j⁻¹ μ_ℓ`:
 * `Stacks.EtaleCohomology.Purity.natCard_sections_rightDerived_one_rootsOfUnity`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

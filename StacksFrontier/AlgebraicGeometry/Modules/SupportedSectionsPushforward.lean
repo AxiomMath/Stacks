@@ -115,8 +115,8 @@ private lemma range_sheafSubmodule_inclusion {X : Scheme.{u}} {M : X.Modules}
   ext s
   constructor
   · rintro ⟨t, ht⟩
-    change t.1 = s at ht
-    subst s; exact t.2
+    change t.val = s at ht
+    subst s; exact t.property
   · exact fun hs => ⟨⟨s, hs⟩, rfl⟩
 
 /-- The range of the pushforward of the inclusion of a subsheaf, on an open `U`, consists of the

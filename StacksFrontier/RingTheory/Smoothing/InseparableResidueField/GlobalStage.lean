@@ -53,7 +53,7 @@ private lemma exists_mul_eq_algebraMap_primePowerQuotient {Λ : Type*} [CommRing
       = z * algebraMap Λ (primePowerQuotient 𝔮 n) s := by
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective z
   obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.mk'_surjective 𝔮.primeCompl y
-  refine ⟨a, (s : Λ), s.2, ?_⟩
+  refine ⟨a, (s : Λ), s.property, ?_⟩
   have hspec := IsLocalization.mk'_spec (Localization.AtPrime 𝔮) a s
   rw [show IsLocalization.mk' (Localization.AtPrime 𝔮) a s = y from hs] at hspec
   rw [algebraMap_primePowerQuotient, algebraMap_primePowerQuotient, ← map_mul, hspec]
@@ -298,7 +298,7 @@ private theorem mem_subalgebra_of_isLocalization {P A₀ B : Type*} [CommRing P]
   have hkey : v y * v (algebraMap P A₀ (sv : P)) = v (algebraMap P A₀ f) := by
     rw [← map_mul, hspec]
   have hzsB : IsUnit (v (algebraMap P A₀ (sv : P))) :=
-    hunit _ (Ideal.mem_primeCompl_iff.mp sv.2)
+    hunit _ (Ideal.mem_primeCompl_iff.mp sv.property)
   set zs : A := ⟨v (algebraMap P A₀ (sv : P)), hmem _⟩ with hzsdef
   set zf : A := ⟨v (algebraMap P A₀ f), hmem f⟩ with hzfdef
   have hzscoe : (zs : B) = v (algebraMap P A₀ (sv : P)) := rfl
@@ -315,7 +315,7 @@ private theorem mem_subalgebra_of_isLocalization {P A₀ B : Type*} [CommRing P]
       _ = (((zf * ↑zsu⁻¹ : A) * zs : A) : B) := by rw [hcancel]
       _ = ((zf * ↑zsu⁻¹ : A) : B) * (zs : B) := rfl
   rw [hval]
-  exact (zf * ↑zsu⁻¹ : A).2
+  exact (zf * ↑zsu⁻¹ : A).property
 
 /-- Faithfully flat extensions reflect equalities of ideals. -/
 private theorem ideal_eq_of_map_eq {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -362,14 +362,14 @@ private theorem isEssentiallySmooth_codRestrict_of_free {R B : Type u} [CommRing
       (by rw [hAvaleq, hmaxA]; exact (maximalIdeal.isMaximal B).ne_top)
   -- `𝔪_R A = 𝔪_A`, by faithfully flat contraction
   have hlocAB : IsLocalHom (algebraMap A B) :=
-    ((local_hom_TFAE (algebraMap A B)).out 3 1).mp (hAvaleq ▸ hmaxA.le)
+    ((local_hom_tfae (algebraMap A B)).out 3 1).mp (hAvaleq ▸ hmaxA.le)
   have hflatAB : Module.Flat A B := Module.Flat.of_free
   have hffAB : Module.FaithfullyFlat A B := Module.FaithfullyFlat.of_flat_of_isLocalHom
   have hmaxRA : Ideal.map (algebraMap R A) (maximalIdeal R) = maximalIdeal A := by
     refine ideal_eq_of_map_eq (A := A) (B := B) ?_
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq R A B, hmaxR, hAvaleq, hmaxA]
   have hlocRA : IsLocalHom (algebraMap R A) :=
-    ((local_hom_TFAE (algebraMap R A)).out 3 1).mp hmaxRA.le
+    ((local_hom_tfae (algebraMap R A)).out 3 1).mp hmaxRA.le
   -- the residue extension, transported along the two isomorphisms
   have hsquare : (algebraMap (ResidueField R) (ResidueField A)).comp
         (j₀ : κ₀ →+* ResidueField R)
@@ -409,7 +409,7 @@ private theorem exists_residueField_quotient_equiv {R : Type*} [CommRing R] [IsL
     (I : Ideal R) [IsLocalRing (R ⧸ I)] :
     ∃ e : ResidueField R ≃+* ResidueField (R ⧸ I),
       ∀ y : R, e (residue R y) = residue (R ⧸ I) (Ideal.Quotient.mk I y) := by
-  have : IsLocalHom (Ideal.Quotient.mk I) := isLocalHom_quotientMk
+  have : IsLocalHom (Ideal.Quotient.mk I) := .of_surjective _ Ideal.Quotient.mk_surjective
   have hsurj : Function.Surjective (ResidueField.map (Ideal.Quotient.mk I)) := by
     intro z
     obtain ⟨w, rfl⟩ := residue_surjective z
@@ -587,7 +587,7 @@ private theorem exists_factorization_of_global_stage
         = (fun w : Λ => residue (primePowerQuotient 𝔮 n)
           (algebraMap Λ (primePowerQuotient 𝔮 n) w)) '' (S : Set Λ) := by
       rw [Set.image_image]
-      exact Set.image_congr' hres
+      exact Set.image_congr' rfl hres
     rw [← hG, IntermediateField.adjoin_map, hset, hF]
   set eG : G ≃ₐ[k] F :=
     (IntermediateField.intermediateFieldMap eresalg G).trans (IntermediateField.equivOfEq hGmap)

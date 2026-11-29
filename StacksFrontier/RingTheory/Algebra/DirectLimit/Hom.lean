@@ -92,7 +92,7 @@ private theorem exists_forall_of_forall_exists {ι : Type*} [Preorder ι] [IsDir
     ∃ j, i₀ ≤ j ∧ ∀ b ∈ u, P j b := by
   classical
   have : Nonempty ι := ⟨i₀⟩
-  choose j hj using fun b : {x // x ∈ u} ↦ h b.1 b.2
+  choose j hj using fun b : {x // x ∈ u} ↦ h b.val b.property
   obtain ⟨M, hM⟩ := (insert i₀ (Finset.image j Finset.univ)).exists_le
   refine ⟨M, hM i₀ (Finset.mem_insert_self _ _), fun b hb ↦ hmono ?_ b (hj ⟨b, hb⟩)⟩
   exact hM _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem j (Finset.mem_univ _)))

@@ -47,6 +47,10 @@ comparison of Stacks 0A6H carries that to `R𝓗om(K|_U, K|_U) ≅ 𝒪_U`.
 * [Stacks Project, Lemma 36.10.8 (Tag 0A6H)](https://stacks.math.columbia.edu/tag/0A6H)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopologicalSpace
@@ -88,7 +92,7 @@ theorem isIso_derivedHomothety_of_isIso_relativeHomothety (K : DerivedCategory (
     convert End.homEquiv.symm.bijective.comp hbij using 1
     funext r
     ext
-    simp [End.smul_asHom]
+    simp [End.smul_asHom, Algebra.algebraMap_eq_smul_one]
   let e₀ : End K ≃ₗ[A] A :=
     (LinearEquiv.ofBijective (LinearMap.toSpanSingleton A (End K) 1) hbij').symm
   have hJ : QuasiIso (homothety J) := by

@@ -57,6 +57,10 @@ Noetherian.
 * [Stacks Project, Tag 095P](https://stacks.math.columbia.edu/tag/095P)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -103,8 +107,10 @@ stabilizes", sga "4 IX 2.9" "(ii), special case"]
 public theorem isNoetherianObject_of_isConstructibleAbelianSheaf'
     (B : BigEtaleSite.{u}) (X : B.Scheme) [IsNoetherian X.obj]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) :
+    (hF : haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+      IsConstructibleAbelianSheaf B X F) :
     IsNoetherianObject F := by
+  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
   refine isNoetherianObject_of_isConstructibleAbelianSheaf B X (fun {_ _} i hi hH => ?_)
     (fun M c hc hM hc' =>
       exists_isEssentiallyConstantWith_of_isConstructibleAbelianSheaf_colimit B X M c hc hM hc')

@@ -112,10 +112,10 @@ private structure Results where
   awayKernel (g : ringC k) (hg : g ∉ idealQC k) :
     RingHom.ker (Localization.awayMap (cToB k) g) =
       Ideal.span ((fun n : {n : PNat // g ∉ idealQ k n} =>
-        algebraMap (ringC k) (Localization.Away g) (xi k n.1)) '' Set.univ)
+        algebraMap (ringC k) (Localization.Away g) (xi k n.val)) '' Set.univ)
   awayIndependent (g : ringC k) (hg : g ∉ idealQC k) :
     iSupIndep (fun n : {n : PNat // g ∉ idealQ k n} =>
-      Ideal.span ({algebraMap (ringC k) (Localization.Away g) (xi k n.1)} :
+      Ideal.span ({algebraMap (ringC k) (Localization.Away g) (xi k n.val)} :
         Set (Localization.Away g)))
 
 private lemma zA_mul_zA (i j : PNat) : zA k i * zA k j = 0 := by
@@ -1272,7 +1272,7 @@ private lemma prove_iSupIndep_span_xi :
 
 private lemma prove_awayIndependent (g : ringC k) :
     iSupIndep (fun n : {n : PNat // g ∉ idealQ k n} =>
-      Ideal.span ({algebraMap (ringC k) (Localization.Away g) (xi k n.1)} :
+      Ideal.span ({algebraMap (ringC k) (Localization.Away g) (xi k n.val)} :
         Set (Localization.Away g))) := by
   have h := (prove_iSupIndep_span_xi k).comp
     (Subtype.coe_injective (p := fun n => g ∉ idealQ k n))
@@ -1285,7 +1285,7 @@ private lemma ker_awayMap_eq_span_of_ker_eq_span {R S ι : Type*}
     (hker : RingHom.ker f = Ideal.span (Set.range v)) (g : R) :
     RingHom.ker (Localization.awayMap f g) =
       Ideal.span ((fun i : {i : ι // g ∉ Q i} =>
-        algebraMap R (Localization.Away g) (v i.1)) '' Set.univ) := by
+        algebraMap R (Localization.Away g) (v i.val)) '' Set.univ) := by
   have hmap : RingHom.ker (Localization.awayMap f g) =
       (RingHom.ker f).map (algebraMap R (Localization.Away g)) :=
     IsLocalization.ker_map (Localization.Away (f g)) f (Submonoid.map_powers f g)
@@ -1305,7 +1305,7 @@ private lemma ker_awayMap_eq_span_of_ker_eq_span {R S ι : Type*}
     · exact Ideal.subset_span ⟨⟨i, hi⟩, Set.mem_univ _, rfl⟩
   · apply Ideal.span_le.mpr
     rintro _ ⟨i, _, rfl⟩
-    exact Ideal.subset_span ⟨v i.1, ⟨i.1, rfl⟩, rfl⟩
+    exact Ideal.subset_span ⟨v i.val, ⟨i.val, rfl⟩, rfl⟩
 
 private lemma cDerivative_isUnit : IsUnit (2 * xC k * zC k + 1) := by
   let : CommSemiring (ringC k) := (inferInstance : CommRing (ringC k)).toCommSemiring
@@ -1329,7 +1329,7 @@ private lemma idealR_sup_idealQ (n : PNat) : idealR k n ⊔ idealQ k n = ⊤ := 
 private lemma idealR_inf_idealQ (n : PNat) :
     idealR k n ⊓ idealQ k n = (idealP k n).map (aToC k) := by
   apply le_antisymm
-  · rw [← Ideal.mul_eq_inf_of_coprime (idealR_sup_idealQ k n)]
+  · rw [← Ideal.mul_eq_inf_of_isCoprime (Ideal.isCoprime_iff_sup_eq.mpr (idealR_sup_idealQ k n))]
     rw [idealR, idealQ, Ideal.sup_mul, Ideal.mul_sup, Ideal.mul_sup]
     apply sup_le
     · exact sup_le Ideal.mul_le_left Ideal.mul_le_left
@@ -1998,9 +1998,8 @@ private lemma idealI_map_isPrime : ((idealI k).map (aToC k)).IsPrime := by
       · simp [π, ψ, b₀, b, xC, xA, x0]
       · have hr := congrArg q (cRelation_eq_zero k)
         simp only [map_add, map_mul, map_pow, map_zero] at hr
-        simp only [MvPolynomial.eval₂Hom_C_eq_bind₁, Fin.isValue, neg_mul, Fin.mk_one,
-          RingHom.coe_comp, MvPolynomial.coe_eval₂Hom, RingHom.coe_coe, Function.comp_apply,
-          MvPolynomial.bind₁_X_right, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+        simp only [Fin.isValue, neg_mul, Fin.mk_one, RingHom.coe_comp, MvPolynomial.coe_eval₂Hom,
+          Function.comp_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
           MvPolynomial.eval₂_sub, MvPolynomial.eval₂_neg, MvPolynomial.eval₂_mul,
           MvPolynomial.eval₂_X, Matrix.cons_val_zero, MvPolynomial.eval₂_pow, π, ψ]
         change -(q (xC k) * q (zC k) ^ 2) - q (zC k) = q (yC k)
@@ -2031,7 +2030,6 @@ private lemma idealI_map_isPrime : ((idealI k).map (aToC k)).IsPrime := by
   have hy : A (yA k) = -d (MvPolynomial.X 0) * d (MvPolynomial.X 1) ^ 2 -
       d (MvPolynomial.X 1) := by
     simp [A, yA, evalA0_base, y0, hB, ψ]
-    ring
   have ht : A (xA k) * d (MvPolynomial.X 1) ^ 2 + d (MvPolynomial.X 1) + A (yA k) = 0 := by
     rw [hx, hy]
     ring
@@ -2188,13 +2186,13 @@ theorem ker_cToB_le_idealI :
 theorem ker_awayMap_eq_span_xi (g : ringC k) (hg : g ∉ idealQC k) :
     RingHom.ker (Localization.awayMap (cToB k) g) =
       Ideal.span ((fun n : {n : PNat // g ∉ idealQ k n} =>
-        algebraMap (ringC k) (Localization.Away g) (xi k n.1)) '' Set.univ) :=
+        algebraMap (ringC k) (Localization.Away g) (xi k n.val)) '' Set.univ) :=
   (results k).awayKernel g hg
 
 /-- These surviving cyclic summands remain independent after inverting `g`. -/
 theorem iSupIndep_span_xi_away (g : ringC k) (hg : g ∉ idealQC k) :
     iSupIndep (fun n : {n : PNat // g ∉ idealQ k n} =>
-      Ideal.span ({algebraMap (ringC k) (Localization.Away g) (xi k n.1)} :
+      Ideal.span ({algebraMap (ringC k) (Localization.Away g) (xi k n.val)} :
         Set (Localization.Away g))) := (results k).awayIndependent g hg
 
 end Stacks.Examples.RaynaudGruson

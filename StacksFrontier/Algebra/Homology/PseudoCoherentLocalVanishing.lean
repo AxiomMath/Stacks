@@ -86,11 +86,11 @@ theorem isZero_homology_of_forall_surjective_smul {S : Type u} [CommRing S] [IsL
         let Hm := (DerivedCategory.homologyFunctor (ModuleCat.{u} S) (b - k)).obj C
         have : Module.Finite S Hm := Module.Finite.equiv φ.toLinearEquiv
         have htop : (⊤ : Submodule S Hm) = ⊥ := by
-          refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (Ideal.span {a}) ⊤
+          refine Submodule.eq_bot_of_le_smul_of_le_jacobson (Ideal.span {a}) ⊤
             Module.Finite.fg_top (fun y _ => ?_) ?_
           · obtain ⟨x, rfl⟩ := h _ y
             exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self a) Submodule.mem_top
-          · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top, Ideal.span_le,
+          · rw [IsLocalRing.ringJacobson_eq_maximalIdeal, Ideal.span_le,
               Set.singleton_subset_iff]
             exact ha
         have : Subsingleton Hm := subsingleton_of_forall_eq 0 fun y =>

@@ -184,7 +184,7 @@ theorem bijective_globalSectionsRingHom_of_isIso_fSharp (f : X ⟶ Y)
   have hcomm : ∀ x y : RingCat.sectionsSubring
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).obj,
       x * y = y * x := fun x y => Subtype.ext (funext fun Z =>
-    mul_comm (x.1 Z : (smallEtaleRingedTopos B S hS X).O.obj.obj Z) (y.1 Z))
+    mul_comm (x.val Z : (smallEtaleRingedTopos B S hS X).O.obj.obj Z) (y.val Z))
   exact hbij.of_bijective_mul_right hcomm
 
 /-- **Pullback of global functions along a morphism with invertible structure map is
@@ -195,16 +195,16 @@ theorem bijective_globalFunctionsMap_of_isIso_fSharp (f : X ⟶ Y)
     [IsIso (smallEtaleRingedToposHom B S hS f).fSharp] :
     Function.Bijective (globalFunctionsMap B S hS f) := by
   have h := bijective_globalSectionsRingHom_of_isIso_fSharp f
-  have heq : ∀ b : globalFunctions B S hS Y.1,
-      (globalFunctionsMap B S hS f b).1 = (globalSectionsRingHom
+  have heq : ∀ b : globalFunctions B S hS Y.obj,
+      (globalFunctionsMap B S hS f b).val = (globalSectionsRingHom
         (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposModulesHom B S hS f) ⟨b.1, b.2⟩).1 := fun b =>
+        (smallEtaleRingedToposModulesHom B S hS f) ⟨b.val, b.property⟩).val := fun b =>
     (globalSectionsRingHom_eq_globalFunctionsMap B S hS f b).symm
   refine ⟨fun a b hab => ?_, fun t => ?_⟩
   · exact Subtype.ext (congrArg Subtype.val
       (h.1 (Subtype.ext ((heq a).symm.trans ((congrArg Subtype.val hab).trans (heq b))))))
-  · obtain ⟨a, ha⟩ := h.2 ⟨t.1, t.2⟩
-    exact ⟨⟨a.1, a.2⟩, Subtype.ext ((heq _).trans (congrArg Subtype.val ha))⟩
+  · obtain ⟨a, ha⟩ := h.2 ⟨t.val, t.property⟩
+    exact ⟨⟨a.val, a.property⟩, Subtype.ext ((heq _).trans (congrArg Subtype.val ha))⟩
 
 section Clopen
 

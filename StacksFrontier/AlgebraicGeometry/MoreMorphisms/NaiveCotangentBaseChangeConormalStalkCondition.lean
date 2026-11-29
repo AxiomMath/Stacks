@@ -264,10 +264,10 @@ theorem pulledConormalSheafMap_unit_conormalClass (R₂ : TopCat.Sheaf CommRingC
         ((Opens.map g'.hom.base).op.obj U)
         ⟨ψ.hom.app _ ((sectionsMapAlong g'.hom.base
             ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g'.hom.base).unit.app
-              A₁) U).hom t.1),
+              A₁) U).hom t.val),
           kernelIdeal_le_comap_square _ _ ψ.hom _ (hom_of_square hψ) _
             (kernelIdeal_le_comap_sectionsMapAlong g'.hom.base X.sheaf π₁ _ _
-              (unit_comp_pushforward_pullback_map g' π₁) U t.2)⟩ := by
+              (unit_comp_pushforward_pullback_map g' π₁) U t.property)⟩ := by
   refine (twoStepCompAdjunction_homEquiv_val_app g' _ _ _ U _).symm.trans ?_
   refine (congrArg (fun z => z.val.app U (conormalClass.{u, u, u, u}
     (Opens.grothendieckTopology X.carrier) R₁ A₁ X.sheaf a₁ π₁ U t))
@@ -932,9 +932,9 @@ theorem evaluationRingMap_mem_kernelIdeal (U : (Opens X.carrier)ᵒᵖ)
         (inverseImageFirstRingMap (ringedSpaceHom i) (ringedSpaceHom h) ≫
           ringedSpaceStructureMap (ringedSpaceHom i))).hom U :=
   by
-    have e := congrArg (fun t => (t.hom.app U).hom s.1)
+    have e := congrArg (fun t => (t.hom.app U).hom s.val)
       (evaluationRingMap_comp_canonicalPresentation i h)
-    have hs : ((towerPresentation i h).hom.app U).hom s.1 = 0 := s.2
+    have hs : ((towerPresentation i h).hom.app U).hom s.val = 0 := s.property
     exact e.trans hs
 
 /-- The coefficient map `R ⟶ R[A]` of the polynomial presentation on the sections of `A`. -/

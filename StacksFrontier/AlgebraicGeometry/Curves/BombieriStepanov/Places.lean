@@ -45,13 +45,6 @@ section Valuation
 
 variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 
-/-- The order of vanishing of the constant function `1` is zero at every point. -/
-theorem scheme_ord_one (x : X) : X.ord (1 : X.functionField) x = 0 := by
-  have h := Scheme.ord_mul (x := x) (one_ne_zero (α := X.functionField))
-    (one_ne_zero (α := X.functionField))
-  rw [mul_one] at h
-  omega
-
 open Classical in
 /-- The valuation `ord_x` of the function field at a point whose local ring is a discrete
 valuation ring. -/
@@ -109,26 +102,26 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 
 /-- The valuations `ord_x` at the places of `X`. -/
 def curveVal (P : CurvePlace X) : AddValuation X.functionField (WithTop ℤ) :=
-  haveI := hdvr P.1 P.2
-  schemeVal P.1
+  haveI := hdvr P.val P.property
+  schemeVal P.val
 
 /-- The integer-valued order `ordZ` of the valuation at a place `P` is `ord_P`. -/
 theorem ordZ_curveVal (P : CurvePlace X) (f : X.functionField) :
-    ordZ (curveVal hdvr P) f = X.ord f P.1 := by
-  have := hdvr P.1 P.2
-  exact ordZ_schemeVal P.1 f
+    ordZ (curveVal hdvr P) f = X.ord f P.val := by
+  have := hdvr P.val P.property
+  exact ordZ_schemeVal P.val f
 
 variable (k : Type u) [Field k] (p : X ⟶ Spec (.of k))
 
 /-- The degree `[κ(x) : k]` of a place. -/
-def curveDeg (P : CurvePlace X) : ℕ := p.residueDegree P.1
+def curveDeg (P : CurvePlace X) : ℕ := p.residueDegree P.val
 
 omit [IsIntegral X] [IsLocallyNoetherian X] in
 /-- An integer-valued function on `X` that vanishes off the points of codimension one has the
 same unconditional sum over the places of `X` as over all of `X`. -/
 private theorem finsum_curvePlace_eq_finsum :
     ∀ F : X → ℤ, (∀ x, coheight x ≠ 1 → F x = 0) →
-      ∑ᶠ P : CurvePlace X, F P.1 = ∑ᶠ x, F x := by
+      ∑ᶠ P : CurvePlace X, F P.val = ∑ᶠ x, F x := by
   classical
   intro F hF
   rw [finsum_subtype_eq_finsum_cond (fun x : X => coheight x = 1)]
@@ -146,7 +139,7 @@ gives a degree-zero cycle whose coefficient at each point `x` is `ord_x(f)`. -/
 private theorem exists_cycle_coeff_eq_ord (hdim : topologicalKrullDim X ≤ 1) :
     ∀ f : X.functionField, f ≠ 0 → ∃ c : Stacks.Chow.CycleGroup
       (Stacks.Chow.fieldChowSituation k) p 0,
-      (∀ x : X, (c.1 : AlgebraicCycle X ℤ) x = X.ord f x) ∧
+      (∀ x : X, (c.val : AlgebraicCycle X ℤ) x = X.ord f x) ∧
       Stacks.Chow.cycleDegree (Stacks.Chow.fieldChowSituation k) p
         (IsLocalRing.closedPoint k) c = 0 := by
   classical
@@ -159,13 +152,13 @@ private theorem exists_cycle_coeff_eq_ord (hdim : topologicalKrullDim X ≤ 1) :
     (Stacks.Ample.unitModule X) s hs0
   refine ⟨_, fun x => ?_, h.symm.trans ?_⟩
   · by_cases hx : coheight x = 1
-    · have hgen := Stacks.Divisors.PrimeDivisor.genericPoint_ofCoheightOne x hx
+    · have hgen := AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x hx
       conv_lhs => rw [← hgen]
       rw [Stacks.Chow.meromorphicDivisorCycle_genericPoint,
         Stacks.Chow.orderOfVanishing_unitModule_eq_ord, hgen]
     · rw [Stacks.Chow.meromorphicDivisorCycle_eq_zero, Scheme.ord_eq_zero_of_coheight_neq_one hx]
       intro Z hZ
-      exact hx (hZ ▸ Stacks.Divisors.PrimeDivisor.coheight_genericPoint Z)
+      exact hx (hZ ▸ AlgebraicGeometry.PrimeDivisor.coheight_genericPoint Z)
   · simp [curveDegree]
 
 /-- **The degree formula on a proper curve.** A nonzero rational function `f` has finitely many
@@ -182,13 +175,13 @@ theorem hasDegreeFormula_curveVal : HasDegreeFormula (curveVal hdvr) (curveDeg k
   have hsub := finsum_curvePlace_eq_finsum (X := X)
   refine ⟨fun f hf => ?_, fun f hf => ?_⟩
   · obtain ⟨c, hc, -⟩ := hcyc f hf
-    have hfin := (Function.locallyFinsupp.locallyFiniteSupport (c.1 : AlgebraicCycle X ℤ)
+    have hfin := (Function.locallyFinsupp.locallyFiniteSupport (c.val : AlgebraicCycle X ℤ)
       ).finite_inter_support_of_isCompact isCompact_univ
     rw [Set.univ_inter] at hfin
     refine (hfin.preimage Subtype.val_injective.injOn).subset fun P hP => ?_
     simp only [Function.mem_support, ordZ_curveVal] at hP
     simp only [Set.mem_preimage, Function.mem_support]
-    change (c.1 : AlgebraicCycle X ℤ) P.1 ≠ 0
+    change (c.val : AlgebraicCycle X ℤ) P.val ≠ 0
     rw [hc]
     exact hP
   · obtain ⟨c, hc, hdeg⟩ := hcyc f hf
@@ -208,9 +201,9 @@ theorem hasDegreeFormula_curveVal : HasDegreeFormula (curveVal hdvr) (curveDeg k
     by_cases hx0 : X.ord f x = 0
     · rw [hx0]
       simp
-    have hcx : (c.1 : AlgebraicCycle X ℤ) x ≠ 0 := by rw [hc x]; exact hx0
+    have hcx : (c.val : AlgebraicCycle X ℤ) x ≠ 0 := by rw [hc x]; exact hx0
     have hrel := (Stacks.Chow.mem_cyclesOfDimension_iff_forall_point
-      (Stacks.Chow.fieldChowSituation k) p 0 c.1).1 c.2 x hcx
+      (Stacks.Chow.fieldChowSituation k) p 0 c.val).1 c.property x hcx
     rw [ite_eq_left, mul_comm]
     rw [hrel, Stacks.Chow.relativeDimension_id]
     exact (Stacks.Chow.fieldChowSituation_dimensionFunction_eq_zero k (p x)).symm

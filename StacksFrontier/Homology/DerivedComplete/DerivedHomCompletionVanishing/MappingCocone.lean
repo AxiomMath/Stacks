@@ -359,7 +359,7 @@ theorem constantDifferenceCoconeXIso_comp_snd
       have hindex : leftIndex = rightIndex := Subsingleton.elim _ _
       exact congrArg (fun index : { j : ℤ // (ComplexShape.up ℤ).Rel (n - 1) j } =>
         (HomologicalComplex.homotopyCofiber.XIsoBiprod
-          (constantProductDifferenceComplex A f I) (n - 1) index.1 index.2).hom ≫
+          (constantProductDifferenceComplex A f I) (n - 1) index.val index.property).hom ≫
             biprod.snd) hindex
 
 theorem shiftedCone_first_projection_cast
@@ -384,12 +384,12 @@ theorem shiftedCone_first_projection_cast
   have hindex : leftIndex = rightIndex := Subsingleton.elim _ _
   exact congrArg (fun index : { i : ℤ // (ComplexShape.up ℤ).Rel i (n + 1) } =>
     ((CochainComplex.mappingCone (constantProductDifferenceComplex A f I)).shiftFunctorObjXIso
-      (-1) (n + 1) index.1 (by
-        have hi := index.2
+      (-1) (n + 1) index.val (by
+        have hi := index.property
         simp only [ComplexShape.up_Rel] at hi
         omega)).hom ≫
       HomologicalComplex.homotopyCofiber.fstX
-        (constantProductDifferenceComplex A f I) index.1 (n + 1) index.2) hindex
+        (constantProductDifferenceComplex A f I) index.val (n + 1) index.property) hindex
 
 set_option backward.isDefEq.respectTransparency false in
 theorem shiftedCone_second_projection_cast
@@ -414,14 +414,14 @@ theorem shiftedCone_second_projection_cast
   have hindex : leftIndex = rightIndex := Subsingleton.elim _ _
   have h := congrArg (fun index : { i : ℤ // (ComplexShape.up ℤ).Rel i (n + 1) } =>
     (((CochainComplex.mappingCone (constantProductDifferenceComplex A f I)).shiftFunctorObjXIso
-      (-1) (n + 1) index.1 (by
-        have hi := index.2
+      (-1) (n + 1) index.val (by
+        have hi := index.property
         simp only [ComplexShape.up_Rel] at hi
         omega)).hom ≫
       HomologicalComplex.homotopyCofiber.sndX
-        (constantProductDifferenceComplex A f I) index.1) ≫
+        (constantProductDifferenceComplex A f I) index.val) ≫
         eqToHom (congrArg productComplex.X
-          ((ComplexShape.up ℤ).prev_eq index.2 rightIndex.2))) hindex
+          ((ComplexShape.up ℤ).prev_eq index.property rightIndex.property))) hindex
   have hleftShift :
       ((CochainComplex.mappingCone (constantProductDifferenceComplex A f I)).shiftFunctorObjXIso
         (-1) (n + 1) (n + 1 - 1) (by omega)).hom =

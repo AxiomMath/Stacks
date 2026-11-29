@@ -133,9 +133,9 @@ def GysinSelfIntersectionOnComponents : Prop :=
         pushforwardWeight C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) p
             (Stacks.Divisors.zeroScheme X L s).subschemeι x *
           (gysinComponentCycleAt C p k L s chern
-            ((Stacks.Divisors.zeroScheme X L s).subschemeι.base x)).1 y =
+            ((Stacks.Divisors.zeroScheme X L s).subschemeι.base x)).val y =
         (firstChernComponentCycleAt C
-          ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k chernD x).1 y
+          ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k chernD x).val y
 
 /-- The agreement of the two component rules, restated on integral closed subschemes of the zero
 scheme instead of on points: the two are the same datum, by
@@ -150,9 +150,9 @@ theorem gysinSelfIntersectionOnComponents_of_components
       pushforwardWeight C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) p
           (Stacks.Divisors.zeroScheme X L s).subschemeι (genericPointOf V hV) *
         (gysinComponentCycleAt C p k L s chern
-          ((Stacks.Divisors.zeroScheme X L s).subschemeι.base (genericPointOf V hV))).1 y =
+          ((Stacks.Divisors.zeroScheme X L s).subschemeι.base (genericPointOf V hV))).val y =
       (firstChernComponentCycle C ((Stacks.Divisors.zeroScheme X L s).subschemeι ≫ p) k chernD
-        V hV hDim).1 y) :
+        V hV hDim).val y) :
     GysinSelfIntersectionOnComponents C p k L s chern chernD := by
   intro x hdim y
   have hV : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
@@ -196,27 +196,27 @@ theorem gysinRule_extendCycleGroup_properPushforward_subschemeι
   have hcpt : IsCompact (i.base ⁻¹' {i.base y}) :=
     i.isProperMap.isCompact_preimage isCompact_singleton
   have hLHS : ((gysinRule C p k L s chern).extendCycleGroup
-      (properPushforward C (i ≫ p) p i rfl (k + 1) α)).1 y =
-      ∑ᶠ x : (Stacks.Divisors.zeroScheme X L s).subscheme, α.1 x *
+      (properPushforward C (i ≫ p) p i rfl (k + 1) α)).val y =
+      ∑ᶠ x : (Stacks.Divisors.zeroScheme X L s).subscheme, α.val x *
         pushforwardWeight C (i ≫ p) p i x *
-        (gysinComponentCycleAt C p k L s chern (i.base x)).1 y := by
+        (gysinComponentCycleAt C p k L s chern (i.base x)).val y := by
     rw [show ((gysinRule C p k L s chern).extendCycleGroup
-        (properPushforward C (i ≫ p) p i rfl (k + 1) α)).1 y =
+        (properPushforward C (i ≫ p) p i rfl (k + 1) α)).val y =
       (gysinRule C p k L s chern).toComponentRule.extendCoeff
         (Function.locallyFinsupp.map i.base (pushforwardWeight C (i ≫ p) p i)
-          i.isSpectralMap α.1) y from rfl,
+          i.isSpectralMap α.val) y from rfl,
       ComponentRule.extendCoeff_map_apply _ i.isSpectralMap i.isProperMap.isClosedMap _ _ y hcpt]
     exact finsum_congr fun _ ↦ rfl
   -- the right hand side: the coefficientwise extension of the cap product rule on `D`
-  have hRHS : ((firstChernCapRule C (i ≫ p) k chernD).extendCycleGroup α).1 y =
-      ∑ᶠ x : (Stacks.Divisors.zeroScheme X L s).subscheme, α.1 x *
-        (firstChernComponentCycleAt C (i ≫ p) k chernD x).1 y := rfl
+  have hRHS : ((firstChernCapRule C (i ≫ p) k chernD).extendCycleGroup α).val y =
+      ∑ᶠ x : (Stacks.Divisors.zeroScheme X L s).subscheme, α.val x *
+        (firstChernComponentCycleAt C (i ≫ p) k chernD x).val y := rfl
   rw [hLHS, hRHS]
   refine finsum_congr fun x ↦ ?_
-  by_cases hx : α.1 x = 0
+  by_cases hx : α.val x = 0
   · rw [hx, zero_mul, zero_mul, zero_mul]
   · rw [mul_assoc, hcomp x
-      ((mem_cyclesOfDimension_iff_forall_point C (i ≫ p) (k + 1) α.1).1 α.2 x hx) y]
+      ((mem_cyclesOfDimension_iff_forall_point C (i ≫ p) (k + 1) α.val).1 α.property x hx) y]
 
 /-- **Stacks 0F95.** Granted the agreement of the two component rules on the integral components
 of the zero scheme, the Gysin map applied to the pushforward along `i` of a `(k+1)`-cycle `α` on

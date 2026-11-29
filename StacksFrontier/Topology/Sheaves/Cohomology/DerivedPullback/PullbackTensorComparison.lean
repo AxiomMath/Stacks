@@ -45,19 +45,19 @@ section Transport
 variable {A B : Type*} [Category A] [Category B] [Preadditive A] [Preadditive B]
   (F : A ⥤ A ⥤ A) (G : B ⥤ B ⥤ B) (P : A ⥤ B)
   [F.Additive] [∀ Z, (F.obj Z).Additive] [G.Additive] [∀ Z, (G.obj Z).Additive] [P.Additive]
-  [∀ K L : CochainComplex A ℤ, HomologicalComplex.HasMapBifunctorReg K L F (ComplexShape.up ℤ)]
-  [∀ K L : CochainComplex B ℤ, HomologicalComplex.HasMapBifunctorReg K L G (ComplexShape.up ℤ)]
+  [∀ K L : CochainComplex A ℤ, HomologicalComplex.HasMapBifunctor K L F (ComplexShape.up ℤ)]
+  [∀ K L : CochainComplex B ℤ, HomologicalComplex.HasMapBifunctor K L G (ComplexShape.up ℤ)]
 
 /-- `Tot(F(-, -))`, the total complex of a bifunctor, as a functor on *pairs* of cochain
 complexes.  Writing it on the product category rather than in curried form is what makes
 naturality in both variables a single statement.
 
-It is a reducible `def` of `Functor.map₂HomologicalComplexReg` rather than an `abbrev` of
-Mathlib's `Functor.map₂HomologicalComplex`, so that the kernel compares two spellings of it, and
-of its values, argument by argument instead of evaluating `F`. -/
+It is a reducible `def` rather than an `abbrev`, as Mathlib's `HomologicalComplex.mapBifunctor`
+is, so that the kernel compares two spellings of it, and of its values, argument by argument
+instead of evaluating `F`. -/
 @[reducible] def totalComplexPair :
     CochainComplex A ℤ × CochainComplex A ℤ ⥤ CochainComplex A ℤ :=
-  Functor.uncurry.obj (F.map₂HomologicalComplexReg (ComplexShape.up ℤ) (ComplexShape.up ℤ)
+  Functor.uncurry.obj (F.map₂HomologicalComplex (ComplexShape.up ℤ) (ComplexShape.up ℤ)
     (ComplexShape.up ℤ))
 
 /-- The total complex of a bifunctor, on a morphism of the product category: it is the total
@@ -66,7 +66,7 @@ product into its two one-sided parts, and
 `HomologicalComplex.mapBifunctorMap_eq_map₂_comp` recombines them. -/
 theorem totalComplexPair_map {K K' L L' : CochainComplex A ℤ} (a : K ⟶ K') (b : L ⟶ L') :
     (totalComplexPair F).map (a ×ₘ b) =
-      HomologicalComplex.mapBifunctorMapReg a b F (ComplexShape.up ℤ) :=
+      HomologicalComplex.mapBifunctorMap a b F (ComplexShape.up ℤ) :=
   HomologicalComplex.mapBifunctorMap_eq_map₂_comp F _ a b
 
 variable
@@ -103,12 +103,12 @@ def totalComplexPairTransport :
     (fun {KL KL'} g => by
       have hA : (totalComplexPair F ⋙ P.mapHomologicalComplex (ComplexShape.up ℤ)).map g =
           (P.mapHomologicalComplex (ComplexShape.up ℤ)).map
-            (HomologicalComplex.mapBifunctorMapReg g.1 g.2 F (ComplexShape.up ℤ)) :=
+            (HomologicalComplex.mapBifunctorMap g.1 g.2 F (ComplexShape.up ℤ)) :=
         congrArg (P.mapHomologicalComplex (ComplexShape.up ℤ)).map
           (totalComplexPair_map F g.1 g.2)
       have hB : ((P.mapHomologicalComplex (ComplexShape.up ℤ)).prod
             (P.mapHomologicalComplex (ComplexShape.up ℤ)) ⋙ totalComplexPair G).map g =
-          HomologicalComplex.mapBifunctorMapReg
+          HomologicalComplex.mapBifunctorMap
             ((P.mapHomologicalComplex (ComplexShape.up ℤ)).map g.1)
             ((P.mapHomologicalComplex (ComplexShape.up ℤ)).map g.2) G (ComplexShape.up ℤ) :=
         totalComplexPair_map G _ _
@@ -134,10 +134,10 @@ attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
 -- `TopCat.Sheaf CommRingCat X.carrier`, so `TopCat.Sheaf` and the `TopCat.Presheaf.IsSheaf` of
 -- its sheaf condition have to unfold too.  Without all of this `dsimp` silently does nothing and
 -- the subsequent rewrite reports that it did not find a pattern the goal visibly contains.
+-- Mathlib marks the bridging `sheafCompose` and `SheafedSpace.sheaf` `@[implicit_reducible]` and
+-- makes `TopCat.Sheaf` and `TopCat.Presheaf.IsSheaf` abbreviations, so those four are not listed.
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
-  CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
-  TopCat.Presheaf.IsSheaf TopCat.Sheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 

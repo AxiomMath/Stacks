@@ -54,6 +54,16 @@ functors have isomorphic derived functors.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
@@ -129,7 +139,7 @@ theorem range_comp_restrictOpenHom_subset {T : Thickening S'}
       (W : Set A'.obj.thickening.target.scheme) := by
   rintro _ ⟨z, rfl⟩
   change W.ι.base (f.targetHom.hom.base z) ∈ W
-  exact (f.targetHom.hom.base z).2
+  exact (f.targetHom.hom.base z).property
 
 /-- The factorization of the structure morphism to `(U', T', δ')` through the restriction. -/
 def pullbackCommaLift (X : rightIndex07MK S S' fS fX hf A') :
@@ -223,7 +233,7 @@ theorem range_comp_comp_restrictOpenHom_subset {T T₀ : Thickening S'}
       (W : Set A'.obj.thickening.target.scheme) := by
   rintro _ ⟨z, rfl⟩
   change W.ι.base ((g ≫ f).targetHom.hom.base z) ∈ W
-  exact ((g ≫ f).targetHom.hom.base z).2
+  exact ((g ≫ f).targetHom.hom.base z).property
 
 /-- The comma condition of `Comma.isoMk` in the proof of essential surjectivity. -/
 theorem eq_crisToBig_map_inv_comp_of_restrictOpenHom

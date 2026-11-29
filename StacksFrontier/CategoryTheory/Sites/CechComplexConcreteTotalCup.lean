@@ -48,13 +48,6 @@ noncomputable section
 attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 
 attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  HomologicalComplex₂.ofGradedObject
-  HomologicalComplex₂.flip
-  HomologicalComplex₂.flipFunctor
-  ComplexShape.Embedding.extendFunctor
-  CategoryTheory.Functor.mapBifunctorHomologicalComplex
-  CategoryTheory.Functor.mapBifunctorHomologicalComplexObj
-  CategoryTheory.GradedObject.mapBifunctor
   HomologicalComplex₂.totalFunctor
 
 variable {C : Type uC} [Category.{vC} C] [HasFiniteProducts C] {ι : Type u} (W : ι → C)
@@ -67,10 +60,10 @@ coefficient degree `c ≥ b`, pair the component of Čech degree `r` and coeffic
 with the restriction of `y` from the last vertex; zero for `c < b`. -/
 def rightMul (b : ℕ) (y : Cochain W (Q.X b) 0) {m N : ℤ} (hN : m + b = N) (z : TotX W P m) :
     TotX W T N := fun j =>
-  if hc : b ≤ j.1.2 then fun t =>
-    μc (j.1.2 - b) b j.1.2 (Nat.sub_add_cancel hc) (op (inter W t))
-      (z ⟨(j.1.1, j.1.2 - b), by have := j.2; omega⟩ t)
-      (cres W (Q.X b) (fun _ : Fin 1 => Fin.last j.1.1) t (y _))
+  if hc : b ≤ j.val.2 then fun t =>
+    μc (j.val.2 - b) b j.val.2 (Nat.sub_add_cancel hc) (op (inter W t))
+      (z ⟨(j.val.1, j.val.2 - b), by have := j.property; omega⟩ t)
+      (cres W (Q.X b) (fun _ : Fin 1 => Fin.last j.val.1) t (y _))
   else 0
 
 /-- Right multiplication on a summand of coefficient degree `c ≥ b`. -/
@@ -92,7 +85,7 @@ theorem rightMul_apply_of_lt (b : ℕ) (y : Cochain W (Q.X b) 0) {m N : ℤ} (hN
 theorem rightMul_zero (b : ℕ) (y : Cochain W (Q.X b) 0) {m N : ℤ} (hN : m + b = N) :
     rightMul W μc b y hN 0 = 0 := by
   funext j
-  by_cases hc : b ≤ j.1.2 <;> simp [rightMul, hc]
+  by_cases hc : b ≤ j.val.2 <;> simp [rightMul, hc]
   rfl
 
 /-- Right multiplication is additive. -/
@@ -100,7 +93,7 @@ theorem rightMul_add (b : ℕ) (y : Cochain W (Q.X b) 0) {m N : ℤ} (hN : m + b
     (z z' : TotX W P m) :
     rightMul W μc b y hN (z + z') = rightMul W μc b y hN z + rightMul W μc b y hN z' := by
   funext j
-  by_cases hc : b ≤ j.1.2 <;> simp [rightMul, hc]
+  by_cases hc : b ≤ j.val.2 <;> simp [rightMul, hc]
   rfl
 
 /-- Right multiplication commutes with finite sums. -/

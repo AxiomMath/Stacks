@@ -333,7 +333,7 @@ instance higherDirectImage_isQuasicoherent (f : X ⟶ S) [QuasiCompact f] [Quasi
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) :
     (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent :=
   HigherDirectImageQcoh.isQuasicoherent_rightDerivedPlus_of_affineOpens f F p fun V => by
-    have : IsAffine (V : S.Opens).toScheme := V.2
+    have : IsAffine (V : S.Opens).toScheme := V.property
     exact isQuasicoherent_rightDerivedPlus_of_isAffine (f ∣_ (V : S.Opens)) _ p
 
 end Stacks.AlgebraicGeometry.Tag01XJQcohInduction

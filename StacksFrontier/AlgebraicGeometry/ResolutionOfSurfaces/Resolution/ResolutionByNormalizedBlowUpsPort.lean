@@ -165,7 +165,7 @@ private theorem dense_preimage_of_generalizingMap {X Y : Scheme.{u}} [IsIntegral
 private theorem genericPoint_mem_of_nonempty_toScheme {X : Scheme.{u}} [IsIntegral X]
     (U : X.Opens) (hU : Nonempty U.toScheme) : genericPoint X ∈ U := by
   obtain ⟨v⟩ := hU
-  exact ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr ⟨v.1, trivial, v.2⟩
+  exact ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr ⟨v.val, trivial, v.property⟩
 
 /-- The preimage under a surjective morphism of an open containing a point is nonempty. -/
 private theorem nonempty_preimage_of_surjective {S T : Scheme.{u}} (k : T ⟶ S) [Surjective k]

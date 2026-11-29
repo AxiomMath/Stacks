@@ -106,21 +106,21 @@ variable {r : ℕ} {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasFi
 /-- The degreewise map of alternating Čech complexes induced by a morphism of systems: in degree
 `p` it is the product over the subsets of cardinality `p` of the components of the morphism. -/
 def mapX (α : F ⟶ G) (p : ℤ) : term F p ⟶ term G p :=
-  Limits.Pi.map fun S : Idx r p => α.app S.1
+  Limits.Pi.map fun S : Idx r p => α.app S.val
 
 omit [Preadditive 𝒜] in
 /-- The component at a subset `A` of the degreewise map induced by `α` is the component of `α` at
 `A`. -/
 @[simp]
 theorem mapX_comp_pi (α : F ⟶ G) {p : ℤ} (A : Idx r p) :
-    mapX α p ≫ Pi.π (fun S : Idx r p => G.obj S.1) A =
-      Pi.π (fun S : Idx r p => F.obj S.1) A ≫ α.app A.1 :=
+    mapX α p ≫ Pi.π (fun S : Idx r p => G.obj S.val) A =
+      Pi.π (fun S : Idx r p => F.obj S.val) A ≫ α.app A.val :=
   Limits.Pi.map_π _ _
 
 omit [Preadditive 𝒜] in
 /-- The degreewise map induced by `α` commutes with the projection to the factor indexed by `A`
 followed by the transition map along `A ⊆ W`. -/
-theorem mapX_comp_proj (α : F ⟶ G) {p : ℤ} (A : Idx r p) {W : Finset (Fin r)} (h : A.1 ⊆ W) :
+theorem mapX_comp_proj (α : F ⟶ G) {p : ℤ} (A : Idx r p) {W : Finset (Fin r)} (h : A.val ⊆ W) :
     mapX α p ≫ proj G A h = proj F A h ≫ α.app W := by
   rw [proj, proj, ← Category.assoc, mapX_comp_pi, Category.assoc, Category.assoc, α.naturality]
 

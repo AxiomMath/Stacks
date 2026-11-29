@@ -192,16 +192,16 @@ theorem shortExact_coconeShortComplex (hS : S.ShortExact) :
     obtain ⟨b, hb⟩ := hsurj ((fst (𝟙 S.X₃)).f p y)
     change S.g.f p b = _ at hb
     refine ⟨(inl S.g).v p p (add_zero p) b +
-      (inr S.g).1.v (p + -1) p (by omega) ((snd (𝟙 S.X₃)).v p (p + -1) rfl y), ?_⟩
+      (inr S.g).val.v (p + -1) p (by omega) ((snd (𝟙 S.X₃)).v p (p + -1) rfl y), ?_⟩
     change (toMappingCoconeId S.g).f p _ = y
     set z := (snd (𝟙 S.X₃)).v p (p + -1) rfl y
     have e₁ : (fst S.g).f p ((inl S.g).v p p (add_zero p) b) = b :=
       (elementwise_of% (inl_v_fst_f S.g p)) b
-    have e₂ : (fst S.g).f p ((inr S.g).1.v (p + -1) p (by omega) z) = 0 := by
+    have e₂ : (fst S.g).f p ((inr S.g).val.v (p + -1) p (by omega) z) = 0 := by
       simpa using (elementwise_of% (inr_v_fst_f S.g (p + -1) p (by omega))) z
     have e₃ : (snd S.g).v p (p + -1) rfl ((inl S.g).v p p (add_zero p) b) = 0 := by
       simpa using (elementwise_of% (inl_v_snd_v S.g p (p + -1) rfl)) b
-    have e₄ : (snd S.g).v p (p + -1) rfl ((inr S.g).1.v (p + -1) p (by omega) z) = z :=
+    have e₄ : (snd S.g).v p (p + -1) rfl ((inr S.g).val.v (p + -1) p (by omega) z) = z :=
       (elementwise_of% (inr_v_snd_v S.g (p + -1) p (by omega))) z
     apply ext_apply
     · rw [toMappingCoconeId_fst_apply, map_add, e₁, e₂, map_add, map_zero, add_zero, hb]

@@ -332,7 +332,7 @@ theorem cycleClassSeries_rationalFirstChernClass (hA1 : 𝔇.CoproductAxiom)
     (hA3 : 𝔇.ProjectiveBundleAxiom) (Y : (SmoothProjectiveScheme k).FullSubcategory)
     (L : Y.obj.left.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj Y).presheaf
-      ((toScheme k).obj Y).ringCatSheaf.2 L) :
+      ((toScheme k).obj Y).ringCatSheaf.property L) :
     h.cycleClassSeries Y (rationalFirstChernClass Y L) =
       PowerSeries.monomial 1 (𝔇.c₁A Y (picardClassOf _ L hL)) := by
   have hmem : (smoothChowEquiv Y.obj.hom).symm (rationalFirstChernClass Y L) ∈

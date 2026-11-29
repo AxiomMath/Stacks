@@ -127,7 +127,7 @@ Its left adjoint is lower shriek along `AlgebraicGeometry.opensToEtale`, which i
 the opens of `X` have fibre products and equalizers and `opensToEtale` preserves them. -/
 public instance smallEtaleZariskiPushforward_preservesInjectiveObjects :
     (smallEtaleZariskiPushforward X).PreservesInjectiveObjects :=
-  Stacks.Cohomology.BiggerSite.preservesInjectiveObjects_sheafPushforwardContinuous
+  Stacks.Cohomology.BiggerSite.preservesInjectiveObjects_sheafPushforwardContinuous.{u}
     (Opens.grothendieckTopology ↥X) (Scheme.smallEtaleTopology X) (opensToEtale X)
 
 /-- The direct image `ε_*` is left exact, being a right adjoint. -/

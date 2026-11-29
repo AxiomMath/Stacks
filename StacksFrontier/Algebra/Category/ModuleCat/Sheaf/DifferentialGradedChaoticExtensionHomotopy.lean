@@ -151,7 +151,7 @@ theorem termHomotopy_transition {U : Cᵒᵖ} {b b' : StructuredArrow U.unop F} 
   refine (termHomotopy_pure h b' _ c).trans ?_
   refine Eq.trans ?_ (congrArg (transition Y φ).toFun (termHomotopy_pure h b x c)).symm
   refine Eq.trans ?_ (transition_pure Y φ (p - 1)
-    ⟨_, (h.app (Opposite.op b.right)).map_grading p x x.2⟩ c).symm
+    ⟨_, (h.app (Opposite.op b.right)).map_grading p x x.property⟩ c).symm
   exact congrArg (fun w => pure Y b' w c) (h.naturality φ.right.op x).symm
 
 /-- The tensored homotopies at the terms commute with the restriction legs along `a : V ⟶ U`. -/
@@ -164,7 +164,7 @@ theorem termHomotopy_restrLeg {U V : Cᵒᵖ} (a : V ⟶ U) (b : StructuredArrow
     (termHomotopy h (pre F a b)).toLinearMap.toAddMonoidHom (fun p x c => ?_) z
   refine (congrArg (restrLeg Y a b).toFun (termHomotopy_pure h b x c)).trans ?_
   refine (restrLeg_pure Y a b (p - 1)
-    ⟨_, (h.app (Opposite.op b.right)).map_grading p x x.2⟩ c).trans ?_
+    ⟨_, (h.app (Opposite.op b.right)).map_grading p x x.property⟩ c).trans ?_
   refine Eq.trans ?_ (congrArg (termHomotopy h (pre F a b)).toLinearMap
     (restrLeg_pure X a b p x c)).symm
   exact (termHomotopy_pure h (pre F a b) _ _).symm

@@ -70,12 +70,12 @@ theorem topologicalKrullDimAt_fiber_asFiber_eq_relativeDimensionAt
   have heq : ∀ v : ↥V, e v = hV.primeIdealOf v := fun v => rfl
   have hcrit : ∀ v : ↥V, (f (v : X) = f x) ↔ PrimeSpectrum.comap φ (hV.primeIdealOf v) = p := by
     intro v
-    rw [IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU v.2 (f := f)]
+    rw [IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU v.property (f := f)]
     refine ⟨fun h => by congr 1; exact Subtype.ext h, fun h => ?_⟩
     have h2 := congrArg hU.fromSpec h
     rwa [hU.fromSpec_primeIdealOf, hU.fromSpec_primeIdealOf] at h2
   have hopen : Topology.IsOpenEmbedding (Subtype.val ∘ (e.symm : _ → ↥V)) :=
-    (V.2.isOpenEmbedding_subtypeVal).comp e.symm.isOpenEmbedding
+    (V.is_open'.isOpenEmbedding_subtypeVal).comp e.symm.isOpenEmbedding
   have hpre : (Subtype.val ∘ (e.symm : _ → ↥V)) ⁻¹' ((f : X → S) ⁻¹' {f x}) =
       PrimeSpectrum.comap φ ⁻¹' {p} := by
     ext t

@@ -199,7 +199,7 @@ abbrev torsionZModModule (n : ℕ) :
   haveI : NeZero (ℓ ^ n) := ⟨pow_ne_zero _ hℓ.out.ne_zero⟩
   AddCommGroup.zmodModule fun x => by
     apply Subtype.ext
-    have h := (Submodule.mem_torsionBy_iff _ _).1 x.2
+    have h := (Submodule.mem_torsionBy_iff _ _).1 x.property
     change (ℓ ^ n) • (x : Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) = 0
     rw [← natCast_zsmul]
     push_cast
@@ -262,7 +262,7 @@ theorem charpoly_toMatrix_tateModuleMap (hℓk : IsUnit (ℓ : k))
       ← hF n ((hP n).some)]
     exact Stacks.Picard.charpoly_toMatrix_eq _ n _ _
   have hMF : (LinearMap.toMatrix b b (tateModuleMap ℓ α)).charpoly = F := by
-    refine Polynomial.ext fun j => ?_
+    refine AddMonoidAlgebra.ext <| Finsupp.ext fun j => ?_
     refine (PadicInt.ext_of_toZModPow (p := ℓ)).1 fun n => ?_
     rw [← coeff_map, ← coeff_map, hred n]
   rw [hMF, hFχ]

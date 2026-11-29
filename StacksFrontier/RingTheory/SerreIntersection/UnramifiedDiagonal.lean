@@ -116,7 +116,7 @@ theorem flat_twist_ext_left_of_isSMulRegular (M : Type u) [AddCommGroup M]
       apply hM
       change C ϖ • p v = C ϖ • (0 : M)
       rw [smul_zero, ← map_smul, hv]
-      exact x.2
+      exact x.property
     rw [Submodule.ideal_span_singleton_smul, Submodule.mem_smul_pointwise_iff_exists]
     exact ⟨⟨v, hpv⟩, Submodule.mem_top, Subtype.ext hv⟩
 
@@ -514,16 +514,17 @@ theorem exists_mem_support_supportDim_quotient_eq {A : Type u} [CommRing A] [IsN
   have hle : ((e : ℕ) : WithBot ℕ∞) ≤ Order.krullDim (Module.support A M) := by
     rw [← he]; rfl
   obtain ⟨l, hl⟩ := Order.le_krullDim_iff.mp hle
-  have hmem : ∀ q : PrimeSpectrum A, q ∈ Module.support A (A ⧸ l.head.1.asIdeal) ↔
-      l.head.1.asIdeal ≤ q.asIdeal := fun q => by
+  have hmem : ∀ q : PrimeSpectrum A, q ∈ Module.support A (A ⧸ l.head.val.asIdeal) ↔
+      l.head.val.asIdeal ≤ q.asIdeal := fun q => by
     rw [Module.mem_support_iff_of_finite, Ideal.annihilator_quotient]
-  refine ⟨l.head.1, l.head.2, le_antisymm ?_ ?_⟩
+  refine ⟨l.head.val, l.head.property, le_antisymm ?_ ?_⟩
   · exact Order.krullDim_le_of_strictMono
-      (fun q => ⟨q.1, support_quotient_subset_support M l.head.2 q.2⟩) (fun _ _ h => h)
+      (fun q => ⟨q.val, support_quotient_subset_support M l.head.property q.property⟩)
+      (fun _ _ h => h)
   · rw [he]
-    let l' : LTSeries (Module.support A (A ⧸ l.head.1.asIdeal)) :=
+    let l' : LTSeries (Module.support A (A ⧸ l.head.val.asIdeal)) :=
       { length := l.length
-        toFun := fun i => ⟨(l i).1, (hmem _).mpr (l.head_le i)⟩
+        toFun := fun i => ⟨(l i).val, (hmem _).mpr (l.head_le i)⟩
         step := fun i => l.step i }
     rw [← hl]
     exact Order.LTSeries.length_le_krullDim l'

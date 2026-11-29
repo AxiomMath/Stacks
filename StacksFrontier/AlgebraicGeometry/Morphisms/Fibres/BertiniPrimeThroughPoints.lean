@@ -477,7 +477,7 @@ theorem exists_isPrime_ne_bot_le_of_isMaximal_of_isAlgClosed {k R : Type u} [Fie
   set w : D.V := ∑ i, c i • D.basis i with hw
   have hprime := (PrimeSpectrum.isIrreducible_zeroLocus_iff _).mp
     (isIrreducible_zeroLocus_of_divisorSet V w hirr)
-  have hgI : (toSections R).symm (w : sections k R) ∈ I := toSections_symm_mem hSI w.2
+  have hgI : (toSections R).symm (w : sections k R) ∈ I := toSections_symm_mem hSI w.property
   have hw0 : w ≠ 0 := by
     intro h
     apply hc0
@@ -560,9 +560,9 @@ public theorem exists_isPrime_ne_bot_le_of_isMaximal {k R : Type u} [Field k] [C
     intro m hm
     have := hs m hm
     exact Ideal.exists_ideal_over_maximal_of_isIntegral m (by rw [hker]; exact bot_le)
-  let lift : s → Ideal R'' := fun m => Classical.choose (hlift m.1 m.2)
+  let lift : s → Ideal R'' := fun m => Classical.choose (hlift m.val m.property)
   have hlift_spec : ∀ m : s, (lift m).IsMaximal ∧ (lift m).comap (algebraMap R R'') = m :=
-    fun m => Classical.choose_spec (hlift m.1 m.2)
+    fun m => Classical.choose_spec (hlift m.val m.property)
   obtain ⟨P'', hP''prime, hP''ne, hP''le⟩ :=
     exists_isPrime_ne_bot_le_of_isMaximal_of_isAlgClosed (k := AlgebraicClosure k) hdim''
       (s.attach.image lift) (by

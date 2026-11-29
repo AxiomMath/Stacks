@@ -105,29 +105,29 @@ lemma locallyClosed_relativeProperty [p.IsFibered] [(RelativeInertia.toBase p).I
   intro U ι Uᵢ fᵢ hcov x hx
   refine (relativeProperty F p).le_isoClosure _ ?_
   have := hp'.isFibered
-  have hxU : p.obj x.1.obj = U := x.2
-  have := isHomLift_map_auto hF x.1 hxU
-  let X' : p'.Fiber U := ⟨F.obj x.1.obj, (Functor.congr_obj hF.comp_eq x.1.obj).trans hxU⟩
-  let m : X' ⟶ X' := ⟨F.map x.1.auto.asIso.hom, inferInstance⟩
+  have hxU : p.obj x.val.obj = U := x.property
+  have := isHomLift_map_auto hF x.val hxU
+  let X' : p'.Fiber U := ⟨F.obj x.val.obj, (Functor.congr_obj hF.comp_eq x.val.obj).trans hxU⟩
+  let m : X' ⟶ X' := ⟨F.map x.val.auto.asIso.hom, inferInstance⟩
   suffices key : m = 𝟙 X' from congrArg Subtype.val key
   refine Functor.eq_of_pullbackFiberHom_locally_eq p' (hp'.isMorSheaf U X' X') hcov
     fun V g hg => ?_
   obtain ⟨W, h, _, ⟨i⟩, rfl⟩ := hg
   rw [Functor.pullbackFiberHom_id]
   refine (Functor.pullbackFiberHom_uniq m _ (𝟙 _) ?_).symm
-  let ψ := Functor.IsPreFibered.pullbackMap x.2 (fᵢ i)
+  let ψ := Functor.IsPreFibered.pullbackMap x.property (fᵢ i)
   have hψ : p'.IsStronglyCartesian (fᵢ i) (F.map ψ.hom) :=
     hF.map_isStronglyCartesian _ _
       ((isFibredOneMorphism_π p).map_isStronglyCartesian _ ψ inferInstance)
-  have hxi : F.map (Functor.IsPreFibered.pullbackObj x.2 (fᵢ i)).auto.asIso.hom = 𝟙 _ := by
+  have hxi : F.map (Functor.IsPreFibered.pullbackObj x.property (fᵢ i)).auto.asIso.hom = 𝟙 _ := by
     obtain ⟨Y, hY, ⟨e⟩⟩ := hx i
     exact (relativeProperty F p).prop_of_iso e.symm hY
-  have hc : F.map ψ.hom ≫ F.map x.1.auto.asIso.hom = F.map ψ.hom := by
+  have hc : F.map ψ.hom ≫ F.map x.val.auto.asIso.hom = F.map ψ.hom := by
     rw [← F.map_comp, ψ.comm, F.map_comp, hxi, Category.id_comp]
   have hk := Functor.IsStronglyCartesian.fac p' (fᵢ i) (F.map ψ.hom) (rfl : h ≫ fᵢ i = h ≫ fᵢ i)
-    (Functor.IsPreFibered.pullbackMap X'.2 (h ≫ fᵢ i))
-  have key : Functor.IsPreFibered.pullbackMap X'.2 (h ≫ fᵢ i) ≫ F.map x.1.auto.asIso.hom =
-      Functor.IsPreFibered.pullbackMap X'.2 (h ≫ fᵢ i) := by
+    (Functor.IsPreFibered.pullbackMap X'.property (h ≫ fᵢ i))
+  have key : Functor.IsPreFibered.pullbackMap X'.property (h ≫ fᵢ i) ≫ F.map x.val.auto.asIso.hom =
+      Functor.IsPreFibered.pullbackMap X'.property (h ≫ fᵢ i) := by
     rw [← hk, Category.assoc, hc]
   exact (Category.id_comp _).trans key.symm
 

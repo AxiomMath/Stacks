@@ -34,8 +34,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits in presheaves on the big fppf site
 /-- Products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_IsBirational
@@ -521,8 +519,8 @@ theorem exists_genericLocalRingMap
     (chartStalkIso B S hS hY hdenseY hfiniteY y hy sY).inv ≫
       eqToHom (congrArg
         (fun w => ((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk w)
-        w.2.symm) ≫
-      ((BigFppfOver.toScheme B S hS).map w.1).stalkMap
+        w.property.symm) ≫
+      ((BigFppfOver.toScheme B S hS).map w.val).stalkMap
         (schemePoint B S hS e.U e.point) ≫
       (chartStalkIso B S hS hX hdenseX hfiniteX x hx e).hom
   -- the comparison along a pair of compatible charts, refined through `e`

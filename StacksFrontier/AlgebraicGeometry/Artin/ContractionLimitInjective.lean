@@ -324,9 +324,9 @@ theorem exists_stage_completionSheafMap_comp_eq (i : I)
       (hsF_tors a ha).choose_spec
   have : ∀ k, IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj k) := hD
   have hstage : ∀ a : sF, ∃ (k : I) (g : k ⟶ i),
-      ((BigFppfOver.toScheme B S hS).map (D.map g).hom).appTop a.1 = 0 := fun a =>
+      ((BigFppfOver.toScheme B S hS).map (D.map g).hom).appTop a.val = 0 := fun a =>
     exists_appTop_map_eq_zero_of_isAffine_of_isLimit (D ⋙ LocallyNoetherianOver.toScheme B S hS)
-      _ hκ i a.1 (hvan a.1 a.2)
+      _ hκ i a.val (hvan a.val a.property)
   choose kk gg hgg using hstage
   obtain ⟨ν, hν⟩ := IsCofiltered.inf_objs_exists
     (Finset.univ.image (fun a : sF => (Over.mk (gg a) : Over i)))

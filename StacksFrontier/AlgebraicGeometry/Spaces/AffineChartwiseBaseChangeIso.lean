@@ -19,6 +19,9 @@ isomorphism: if `e : K₁ ≅ K₂` and `e' : K₁' ≅ K₂'` carry `φ₁` to 
   `AlgebraicGeometry.Space.affineChartwiseBaseChange_iff_of_iso`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -85,11 +88,6 @@ theorem three_trans_map_naturality {C D E : Type*} [Category C] [Category D] [Ca
 end Stacks.Generic
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

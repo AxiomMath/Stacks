@@ -112,6 +112,10 @@ on the site itself.
 * [Stacks Project, Tag 0A5S](https://stacks.math.columbia.edu/tag/0A5S)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pretriangulated

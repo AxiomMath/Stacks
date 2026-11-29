@@ -239,9 +239,9 @@ private theorem exists_pullHom_eq_sectionRestrict
       IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
     {T : BigFppfOver B S hS} (L' M' : (baseChange B hX hS f T).Modules)
     (hL' : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
-      (baseChange B hX hS f T).ringCatSheaf.2 L')
+      (baseChange B hX hS f T).ringCatSheaf.property L')
     (hM' : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
-      (baseChange B hX hS f T).ringCatSheaf.2 M')
+      (baseChange B hX hS f T).ringCatSheaf.property M')
     (β : (modulePullbackPseudofunctor.map
           (baseChangeSection B hX hS f σ hσ T).op.toLoc).toFunctor.obj L' ≅
       (modulePullbackPseudofunctor.map
@@ -392,9 +392,9 @@ private theorem pullHom_eq_of_pullHom_section_eq
       IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
     {T : BigFppfOver B S hS} (L' M' : (baseChange B hX hS f T).Modules)
     (hL' : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
-      (baseChange B hX hS f T).ringCatSheaf.2 L')
+      (baseChange B hX hS f T).ringCatSheaf.property L')
     (hM' : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
-      (baseChange B hX hS f T).ringCatSheaf.2 M')
+      (baseChange B hX hS f T).ringCatSheaf.property M')
     (β : (modulePullbackPseudofunctor.map
           (baseChangeSection B hX hS f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
       (modulePullbackPseudofunctor.map
@@ -504,11 +504,11 @@ theorem eq_zero_of_schemePullbackClass_baseChangeSection_eq_zero
     c = 0 := by
   classical
   have hLinv : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
-      (baseChange B hX hS f T).ringCatSheaf.2
+      (baseChange B hX hS f T).ringCatSheaf.property
       (Stacks.Picard.picardRepresentative (baseChange B hX hS f T).toRingedSpace c).obj :=
     (Stacks.Picard.picardRepresentative (baseChange B hX hS f T).toRingedSpace c).property
   have hOinv : Stacks.SheafOfModules.IsInvertible (baseChange B hX hS f T).presheaf
-      (baseChange B hX hS f T).ringCatSheaf.2
+      (baseChange B hX hS f T).ringCatSheaf.property
       (SheafOfModules.unit (baseChange B hX hS f T).ringCatSheaf) :=
     Stacks.SheafOfModules.isInvertible_unit _ _
   obtain ⟨β⟩ := Stacks.Picard.nonempty_pullHomIso_of_schemePullbackClass_eq_zero

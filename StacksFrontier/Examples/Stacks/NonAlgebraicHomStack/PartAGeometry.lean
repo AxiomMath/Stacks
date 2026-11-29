@@ -136,12 +136,12 @@ theorem exists_opens_of_component (Y : Scheme.{u}) [NoetherianSpace Y]
   have hfin : (irreducibleComponents Y).Finite := NoetherianSpace.finite_irreducibleComponents
   let D : Set Y := ⋃ Z ∈ {Z : Set Y | Z ∈ irreducibleComponents Y ∧ Z ≠ (C₁ : Set Y)}, Z
   have hDcl : IsClosed D :=
-    (hfin.subset fun Z hZ => hZ.1).isClosed_biUnion fun Z hZ =>
+    (hfin.subset (Set.sep_subset _ _)).isClosed_biUnion fun Z hZ =>
       isClosed_of_mem_irreducibleComponents Z hZ.1
   have hsubD : ∀ Z : irreducibleComponents Y, Z ≠ C₁ → (Z : Set Y) ⊆ D := fun Z hZ y hy =>
-    Set.mem_biUnion (x := (Z : Set Y)) ⟨Z.2, fun h => hZ (Subtype.ext h)⟩ hy
+    Set.mem_biUnion (x := (Z : Set Y)) ⟨Z.property, fun h => hZ (Subtype.ext h)⟩ hy
   let F : Set Y := (C₁ : Set Y) ∩ D
-  have hFcl : IsClosed F := (isClosed_of_mem_irreducibleComponents _ C₁.2).inter hDcl
+  have hFcl : IsClosed F := (isClosed_of_mem_irreducibleComponents _ C₁.property).inter hDcl
   have hFpts : ∀ z ∈ F, IsClosed ({z} : Set Y) := by
     rintro z ⟨hzC, hzD⟩
     refine hC₁ z hzC fun hgen => ?_
@@ -150,7 +150,7 @@ theorem exists_opens_of_component (Y : Scheme.{u}) [NoetherianSpace Y]
       rw [← hgen.def]
       exact closure_minimal (Set.singleton_subset_iff.mpr hzZ)
         (isClosed_of_mem_irreducibleComponents Z hZcomp)
-    exact hZne (Set.Subset.antisymm (C₁.2.2 hZcomp.1 hsub) hsub)
+    exact hZne (Set.Subset.antisymm (C₁.property.2 hZcomp.1 hsub) hsub)
   have hFfin : F.Finite := finite_of_isClosed_of_forall_isClosed_singleton hFcl hFpts
   let F' : Set Y := F \ {x₀}
   have hF'cl : IsClosed F' := by
@@ -160,7 +160,7 @@ theorem exists_opens_of_component (Y : Scheme.{u}) [NoetherianSpace Y]
   let V₀ : Y.Opens := ⟨{x₀}ᶜ, hx₀.isOpen_compl⟩
   let V₁ : Y.Opens := ⟨F'ᶜ, hF'cl.isOpen_compl⟩
   let OC : Y.Opens := ⟨(C₁ : Set Y)ᶜ,
-    (isClosed_of_mem_irreducibleComponents _ C₁.2).isOpen_compl⟩
+    (isClosed_of_mem_irreducibleComponents _ C₁.property).isOpen_compl⟩
   let OD : Y.Opens := ⟨Dᶜ, hDcl.isOpen_compl⟩
   refine ⟨V₀, V₁, V₀ ⊓ V₁ ⊓ OC, V₀ ⊓ V₁ ⊓ OD, ?_, ?_, ?_, inf_le_left, inf_le_left, ?_, ?_, ?_, ?_⟩
   · refine eq_top_iff.mpr fun y _ => ?_
@@ -490,7 +490,7 @@ theorem exists_const_of_agree (Cc : irreducibleComponents Y)
     exact this
   have hmemC : ∀ z, ic z ∈ (Cc : Set Y) := fun z => Y.reducedComponentι_mem Cc z
   obtain ⟨q, hq⟩ := exists_comp_ι_eq W ((P ⊓ Q).ι ≫ ic) (fun z' =>
-    hCW _ (hmemC _) z'.2.1 z'.2.2)
+    hCW _ (hmemC _) z'.property.1 z'.property.2)
   have e₀ : (Y.reducedComponent Cc).homOfLE (inf_le_left : P ⊓ Q ≤ P) ≫ restrictPreimage ic V₀ =
       q ≫ Y.homOfLE hW₀ := by
     rw [← cancel_mono V₀.ι, Category.assoc, restrictPreimage_ι, Category.assoc,

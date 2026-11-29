@@ -75,7 +75,6 @@ private def bidualityComplex (P : CochainComplex (ModuleCat.{max u v} (ULift.{v}
   (λ_ P).inv ≫ (unitToEndComplex (R := R) ▷ P) ≫
     ChainEvaluation.chainEvaluation P (unitComplex (R := R)) (unitComplex (R := R))
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem biduality_natural
     {K K' : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))} (f : K ⟶ K') :
     f ≫ biduality K' = biduality K ≫
@@ -91,8 +90,6 @@ private theorem biduality_natural
 
 
 section ModelComparison
-
-set_option backward.isDefEq.respectTransparency.types false
 
 variable {S : Type u} [CommRing S]
 
@@ -277,7 +274,6 @@ private theorem rightUnitor_inv_f_apply (P : CochainComplex (ModuleCat S) ℤ)
 end ModelComparison
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 omit [HasDerivedCategory.{w} (ModuleCat.{max u v} (ULift.{v} R))] in
 private theorem unitToEndComplex_apply

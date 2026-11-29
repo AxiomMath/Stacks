@@ -130,6 +130,16 @@ the sheafification instances, which hold both at `u` and at every universe at le
 * [Stacks Project, Tag 01PG](https://stacks.math.columbia.edu/tag/01PG)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -243,8 +253,7 @@ private lemma isFiniteType_biprod {M N : SheafOfModules.{u} R} [HasBinaryBiprodu
       fun J => PresheafOfModules.hasColimitsOfShape _ _
     haveI : HasColimitsOfSize.{u, u} (PresheafOfModules.{u} Rw.obj) := inferInstance
     haveI : HasColimitsOfSize.{u, u} (SheafOfModules.{u} Rw) := inferInstance
-    haveI : HasCoproducts.{u} (SheafOfModules.{u} Rw) :=
-      fun J => HasColimitsOfSize.has_colimits_of_shape (Discrete J)
+    haveI : HasCoproducts.{u} (SheafOfModules.{u} Rw) := inferInstance
     haveI : HasCountableCoproducts (SheafOfModules.{u} Rw) :=
       hasCountableCoproducts_of_hasCoproducts _
     haveI : HasFiniteCoproducts (SheafOfModules.{u} Rw) := hasFiniteCoproducts_of_hasCoproducts _
@@ -431,8 +440,6 @@ lemma isQuasicoherentOnSite_image {M N : Modules.{u, u} B S hS X hX}
   exact ObjectProperty.prop_of_iso _
     ((Abelian.imageIsoImage f).trans (imageSubobjectIso f).symm) hk
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis (`Epi`, the ring sheaf of `smallEtaleRingedSite`) on these modules is slow
 /-- The image of a morphism out of an `𝒪_F`-module of finite type is of finite type: it is a
 quotient of the source. -/
 private lemma isFiniteType_imageSubobject {M N : Modules.{u, u} B S hS X hX} (f : M ⟶ N)
@@ -500,19 +507,19 @@ theorem finiteTypeQuasicoherentSubobject_isFiltered
     infer_instance
   refine { cocone_objs := ?_, cocone_maps := ?_, nonempty := ?_ }
   · intro A D
-    have hAq : (A.1 : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite := A.2.1
-    have hDq : (D.1 : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite := D.2.1
-    have : (A.1 : Modules.{u, u} B S hS X hX).IsFiniteType := A.2.2
-    have : (D.1 : Modules.{u, u} B S hS X hX).IsFiniteType := D.2.2
-    have : HasBinaryBiproduct (A.1 : Modules.{u, u} B S hS X hX)
-      (D.1 : Modules.{u, u} B S hS X hX) := inferInstance
-    have hsumq : ((A.1 : Modules.{u, u} B S hS X hX) ⊞
-        (D.1 : Modules.{u, u} B S hS X hX)).IsQuasicoherentOnSite :=
+    have hAq : (A.obj : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite := A.property.1
+    have hDq : (D.obj : Modules.{u, u} B S hS X hX).IsQuasicoherentOnSite := D.property.1
+    have : (A.obj : Modules.{u, u} B S hS X hX).IsFiniteType := A.property.2
+    have : (D.obj : Modules.{u, u} B S hS X hX).IsFiniteType := D.property.2
+    have : HasBinaryBiproduct (A.obj : Modules.{u, u} B S hS X hX)
+      (D.obj : Modules.{u, u} B S hS X hX) := inferInstance
+    have hsumq : ((A.obj : Modules.{u, u} B S hS X hX) ⊞
+        (D.obj : Modules.{u, u} B S hS X hX)).IsQuasicoherentOnSite :=
       SheafOfModules.IsQuasicoherentOnSite.biprod hres hAq hDq
-    have hsumf : ((A.1 : Modules.{u, u} B S hS X hX) ⊞
-        (D.1 : Modules.{u, u} B S hS X hX)).IsFiniteType := isFiniteType_biprod
-    let f : (A.1 : Modules.{u, u} B S hS X hX) ⊞ (D.1 : Modules.{u, u} B S hS X hX) ⟶ F :=
-      biprod.desc A.1.arrow D.1.arrow
+    have hsumf : ((A.obj : Modules.{u, u} B S hS X hX) ⊞
+        (D.obj : Modules.{u, u} B S hS X hX)).IsFiniteType := isFiniteType_biprod
+    let f : (A.obj : Modules.{u, u} B S hS X hX) ⊞ (D.obj : Modules.{u, u} B S hS X hX) ⟶ F :=
+      biprod.desc A.obj.arrow D.obj.arrow
     let I : Subobject F := imageSubobject f
     have hle : ∀ (G : Subobject F) (ι : (G : Modules.{u, u} B S hS X hX) ⟶ _),
         ι ≫ f = G.arrow → G ≤ I := fun G ι h => by

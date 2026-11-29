@@ -71,7 +71,7 @@ theorem not_isLocalCompleteIntersectionOfRelativeDimension_of_pos {X Y : Scheme.
     (f : X ⟶ Y) {r : ℤ} (hr : 0 < r) :
     ¬ IsLocalCompleteIntersectionOfRelativeDimension f r := by
   intro h
-  have : IsEmpty (⊥ : X.Opens).toScheme := ⟨fun x => by simpa using x.2⟩
+  have : IsEmpty (⊥ : X.Opens).toScheme := ⟨fun x => by simpa using x.property⟩
   let i : (⊥ : X.Opens).toScheme ⟶ AffineSpace PEmpty.{u + 1} Y :=
     isInitialOfIsEmpty.to _
   have hi : IsImmersion i := inferInstance

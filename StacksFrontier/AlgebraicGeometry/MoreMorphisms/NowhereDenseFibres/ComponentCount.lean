@@ -161,7 +161,7 @@ theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hη' : IsGenericPoint η' (Set.univ : Set Y.nilradical.subscheme) := by
     simpa [η'] using hη.image eRed.symm.continuous
   have hη'U : η' ∈ U := by
-    refine (hη'.mem_open_set_iff U.2).2 ?_
+    refine (hη'.mem_open_set_iff U.is_open').2 ?_
     obtain ⟨z, hz⟩ := hU.nonempty
     exact ⟨z, trivial, hz⟩
   have hηI' : ∃ x : I.subscheme, g x = η' := by
@@ -174,7 +174,7 @@ theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
   let q := g.resLE U (g ⁻¹ᵁ U) le_rfl ≫ U.ι
   have hqOpen : IsOpenMap q :=
     (U.ι).isOpenMap.comp (g.resLE U (g ⁻¹ᵁ U) le_rfl).isOpenMap
-  have q_apply (x : g ⁻¹ᵁ U) : q x = g x.1 := Scheme.Hom.coe_resLE_apply g le_rfl x
+  have q_apply (x : g ⁻¹ᵁ U) : q x = g x.val := Scheme.Hom.coe_resLE_apply g le_rfl x
   have hqRange : IsOpen (Set.range q) := by
     simpa [Set.image_univ] using hqOpen Set.univ isOpen_univ
   have hη'q : η' ∈ Set.range q := by
@@ -186,8 +186,8 @@ theorem componentClosure_exists_open_image {X Y : Scheme.{u}} (f : X ⟶ Y)
     exact ⟨⟨x, hxU⟩, (q_apply ⟨x, hxU⟩).trans hx⟩
   refine ⟨eRed '' Set.range q, eRed.isOpenMap _ hqRange, ⟨η', hη'q, by simp [η']⟩, ?_⟩
   rintro y ⟨z, ⟨x, hx⟩, hzy⟩
-  refine ⟨x.1, ?_⟩
-  have hcomp : (componentClosureMap f I ≫ r) x.1 = y := by
+  refine ⟨x.val, ?_⟩
+  have hcomp : (componentClosureMap f I ≫ r) x.val = y := by
     have hzy' : eRed (q x) = y := by rwa [hx]
     rw [q_apply x] at hzy'
     rw [Scheme.Hom.comp_apply]
@@ -308,7 +308,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
     let Z : Set (I i).subscheme := (I i).subschemeι ⁻¹' D
     have hZclosed : IsClosed Z :=
       ((Finset.univ.erase i).finite_toSet.isClosed_biUnion
-        (fun j _ => (I j).support.2)).preimage (I i).subschemeι.continuous
+        (fun j _ => (I j).support.isClosed')).preimage (I i).subschemeι.continuous
     have hrange : Set.range (Scheme.Hom.fiberMapComp (I i).subschemeι f η) = C i :=
       range_fiberMapComp_componentClosureSubscheme f η (C i) (hCclosed i)
     let eI : g.fiber η ≃ₜ ↥(C i) :=
@@ -338,7 +338,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
       (eI.isNowhereDense_preimage_iff Bη).mpr
         (isNowhereDense_of_isClosed_ne_univ_subtype (C i) (hCmem i).1 Bη
           (((Finset.univ.erase i).finite_toSet.isClosed_biUnion
-            fun j _ => hCclosed j).preimage continuous_subtype_val) hBηproper)
+            fun j _ => hCclosed j).preimage continuous_subtypeVal) hBηproper)
     have hgeneric : (g.fiberι η) ⁻¹' Z = eI ⁻¹' Bη := by
       ext z
       change ((I i).subschemeι (g.fiberι η z) ∈ D) ↔ ((eI z : f.fiber η) ∈ Dη)
@@ -370,7 +370,7 @@ theorem exists_open_ncard_irreducibleComponents_fiber_ge {X Y : Scheme.{u}} (f :
   intro y hy
   let S : Fin n → Set (f.fiber y) := fun i => (f.fiberι y) ⁻¹' ((I i).support : Set X)
   have hSclosed (i : Fin n) : IsClosed (S i) :=
-    ((I i).support.2).preimage (f.fiberι y).continuous
+    ((I i).support.isClosed').preimage (f.fiberι y).continuous
   have hScover : ∀ x : f.fiber y, ∃ i, x ∈ S i := by
     intro x
     obtain ⟨i, hi⟩ := hVcover y hy.1 x

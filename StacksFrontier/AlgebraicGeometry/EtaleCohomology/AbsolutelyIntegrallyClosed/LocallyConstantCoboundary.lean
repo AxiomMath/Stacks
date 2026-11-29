@@ -880,7 +880,7 @@ private lemma exists_locallyConstant_coboundary_of_prime_coefficients
       ∀ p, b (β p) - a (α p) = τ p := by
   classical
   induction hn : Nat.card G using Nat.strong_induction_on generalizing G with
-  | h n ih =>
+  | ind n ih =>
     rcases subsingleton_or_nontrivial G with hG | hG
     · exact ⟨0, 0, fun _ ↦ Subsingleton.elim _ _⟩
     by_cases hsimple : ∀ H : AddSubgroup G, H = ⊥ ∨ H = ⊤
@@ -1091,7 +1091,7 @@ private lemma exists_locallyConstant_coboundary_on_basicOpen_of_isReduced
   cases subsingleton_or_nontrivial R with
   | inl h =>
     refine ⟨0, 0, fun p ↦ ?_⟩
-    exact (p.val.2.ne_top (Subsingleton.elim _ _)).elim
+    exact (p.val.isPrime.ne_top (Subsingleton.elim _ _)).elim
   | inr h =>
     let S := Localization.Away f
     let T := Localization.Away g
@@ -1165,8 +1165,8 @@ private noncomputable def localizationAwayBasicHomeomorph
     apply Subtype.ext
     change (e (e.symm ⟨p.val, _⟩)).val = p.val
     exact congrArg Subtype.val (e.apply_symm_apply ⟨p.val, _⟩)
-  · exact (e.continuous.comp continuous_subtype_val).subtype_val.subtype_mk _
-  · exact (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
+  · exact (e.continuous.comp continuous_subtypeVal).subtypeVal.subtype_mk _
+  · exact (e.symm.continuous.comp (continuous_subtypeVal.subtype_mk _)).subtype_mk _
 
 /-- Let `R` be an absolutely integrally closed ring, `f g : R` and `M` a finite abelian group.
 Every locally constant `M`-valued function `τ` on `D(f(f + g) · g(f + g))` is `b - a` on that

@@ -62,15 +62,21 @@ In the namespace `Stacks.Examples.DerivedExistenceSupportNotProper`:
 * [Stacks Project, Tag 08GF](https://stacks.math.columbia.edu/tag/08GF)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Space
 open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
 open Stacks.Examples.DerivedExistenceNotFlat (site site_contains site_contains_baseAt)
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 attribute [local instance] pointTopology
 
 universe u
@@ -310,22 +316,23 @@ set missing the closed point, so not closed. -/
 theorem not_isProperOver_univ [IsDomain (limit F : CommRingCat.{u})]
     [IsLocalRing (limit F : CommRingCat.{u})] (hϖ : ϖ ≠ 0) (hϖu : ¬ IsUnit ϖ)
     (hf : IsLocallyOfFiniteType (site F) (limitBase F) (site_contains F) (space F).hom.hom) :
-    ¬ IsProperOver (site F) (limitBase F) (site_contains F) (space F).left.2
-      (schemeSpace (limitBaseObject F (site F) (site_contains F))).2 (space F).hom.hom hf
+    ¬ IsProperOver (site F) (limitBase F) (site_contains F) (space F).left.property
+      (schemeSpace (limitBaseObject F (site F) (site_contains F))).property (space F).hom.hom hf
       Set.univ isClosed_univ := by
   intro h
   let B := site F
   let S := limitBase F
   let hS := site_contains F
-  let W := reducedClosedSubspace B S hS (space F).left.1 (space F).left.2 Set.univ isClosed_univ
+  let W :=
+    reducedClosedSubspace B S hS (space F).left.obj (space F).left.property Set.univ isClosed_univ
   have hcl : IsClosedMap (pointsMap B S hS W.toFunctor (W.ι ≫ (space F).hom.hom)) :=
     isClosedMap_pointsMap_of_pullback_fst_id B S hS _
-      ((Space.IsProper.universallyClosed B S hS h) _ (schemeSpace (limitBaseObject F B hS)).2
+      ((Space.IsProper.universallyClosed B S hS h) _ (schemeSpace (limitBaseObject F B hS)).property
         (𝟙 _))
   let q := idealQuotientSpecMap B S hS (invertIdeal F ϖ)
   let V := Set.range (pointsMap B S hS _ (yoneda.map q))
   have hV : _root_.IsClosed V := isClosed_range_pointsMap_of_isClosedImmersion B S hS
-    (space F).left.2 _ (isClosedImmersion_yoneda_map_idealQuotientSpecMap B S hS _)
+    (space F).left.property _ (isClosedImmersion_yoneda_map_idealQuotientSpecMap B S hS _)
   have himg := hcl _ (hV.preimage (continuous_pointsMap B S hS W.ι))
   have hrange : Set.range (pointsMap B S hS W.toFunctor W.ι) = Set.univ :=
     range_pointsMap_ι_reducedClosedSubspace B S hS _ _ _ _
@@ -433,7 +440,7 @@ theorem finite_quotient_comp_appTop_lineObjectToBaseAt (n : ℕ) :
 abbrev stageSupportMap (n : ℕ) :
     yoneda.obj (idealQuotientSpecObject (site F) (limitBase F) (site_contains F)
         (nilIdealAt F hFs n)) ⟶
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).1 :=
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).obj :=
   yoneda.map (idealQuotientSpecMap (site F) (limitBase F) (site_contains F) (nilIdealAt F hFs n)) ≫
     (lineSpaceIso F hFs n).hom.hom
 
@@ -451,13 +458,13 @@ theorem isClosedImmersion_stageSupportMap (n : ℕ) :
 /-- The closed subset `Zₙ = V(x) ⊆ |Xₙ|`. -/
 abbrev stageSupport (n : ℕ) :
     Set (points (site F) (limitBase F) (site_contains F)
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).1) :=
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).obj) :=
   Set.range (pointsMap _ _ _ _ (stageSupportMap F hFs n))
 
 /-- `Zₙ` is closed. -/
 theorem isClosed_stageSupport (n : ℕ) : _root_.IsClosed (stageSupport F hFs n) :=
   isClosed_range_pointsMap_of_isClosedImmersion _ _ _
-    (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).2 _
+    (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).property _
     (isClosedImmersion_stageSupportMap F hFs n)
 
 /-- `X ⟶ Spec A` is locally of finite type. -/
@@ -469,8 +476,9 @@ theorem isLocallyOfFiniteType_space_hom :
 /-- `Zₙ` is proper over `Spec Aₙ`: it is `Spec (Aₙ[x] ⧸ (x^{n+1}))`, finite over `Aₙ`. -/
 theorem isProperOver_stageSupport (n : ℕ) :
     IsProperOver (site F) (limitBase F) (site_contains F)
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).2
-      (schemeSpace (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)).2
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).property
+      (schemeSpace
+          (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)).property
       (spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs)
         (space F) n).hom
       (isLocallyOfFiniteType_spaceBaseProjection F (site F) (site_contains F)
@@ -548,8 +556,8 @@ theorem qcohDerived_limitObject :
 
 /-- `E` is `m`-pseudo-coherent for every `m`. -/
 theorem isPseudoCoherentFrom_limitObject (m : ℤ) :
-    (smallEtaleRingedSite (site F) (limitBase F) (site_contains F) (space F).left.1
-      (space F).left.2).IsPseudoCoherentFrom (limitObject F ϖ) m :=
+    (smallEtaleRingedSite (site F) (limitBase F) (site_contains F) (space F).left.obj
+      (space F).left.property).IsPseudoCoherentFrom (limitObject F ϖ) m :=
   (isPseudoCoherentFrom_iff_representedAffineDerivedSections _ _ _ (lineObject F) _
     (qcohDerived_limitObject F ϖ) m).2
     ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_all _).1
@@ -558,8 +566,8 @@ theorem isPseudoCoherentFrom_limitObject (m : ℤ) :
 /-- `Kₙ` is `m`-pseudo-coherent for every `m`. -/
 theorem isPseudoCoherentFrom_stageObject (n : ℕ) (m : ℤ) :
     (smallEtaleRingedSite (site F) (limitBase F) (site_contains F)
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).1
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).2
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).obj
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).property
       ).IsPseudoCoherentFrom (stageObject F hFs ϖ n) m :=
   isPseudoCoherentFrom_smallEtaleDerivedModulePullback_general _ _ m
     (isPseudoCoherentFrom_limitObject F ϖ m)
@@ -661,8 +669,8 @@ include hϖ in
 /-- `Kₙ` is supported on `Zₙ`. -/
 theorem cohomologySupportedOn_stageObject (n : ℕ) :
     Space.CohomologySupportedOn (site F) (limitBase F) (site_contains F)
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).1
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).2
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).obj
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F) n).property
       (stageSupport F hFs n) (stageObject F hFs ϖ n) := by
   let ι := lineSpaceIso F hFs n
   let g := (schemeSpaceFunctor (site F) (limitBase F) (site_contains F)).map
@@ -725,23 +733,23 @@ subset of `|X|` proper over `A`. -/
 abbrev SupportClauseHolds (D : SupportedDerivedExistenceSystem.{u}) : Prop :=
   ∃ (K : D.limitDerivedCategory)
     (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-    IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-        D.X.left.2 D.X.hom.hom
+    IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+        D.X.left.property D.X.hom.hom
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
           D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
       (∀ n : ℕ, Nonempty ((D.stageDerivedPullback n).obj K ≅ D.K n)) ∧
-      ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1))
+      ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
         (hT : _root_.IsClosed T),
-        IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.2
-            (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2 D.X.hom.hom
+        IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
+            (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
             (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
               D.containsLimitBase D.finitePresentation.1) T hT ∧
-          ∀ i : ℤ, supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+          ∀ i : ℤ, supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
             ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-                D.X.left.2).O)).obj
+              (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+                D.X.left.property).O)).obj
               ((DerivedCategory.homologyFunctor (Space.Modules.{u, u} D.B (limitBase D.system)
-                D.containsLimitBase D.X.left.1 D.X.left.2) i).obj K)) ⊆ T
+                D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T
 
 variable (hϖ : ∀ n : ℕ, (limit.π F (op n)).hom (ϖ ^ (n + 1)) = 0)
   (hFl : ∀ n : ℕ,
@@ -979,23 +987,24 @@ theorem not_forall_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupp
     ¬ ∀ D : SupportedDerivedExistenceSystem.{0},
       ∃ (K : D.limitDerivedCategory)
         (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-        IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-            D.X.left.2 D.X.hom.hom
+        IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+            D.X.left.property D.X.hom.hom
             (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
               D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
           (∀ n : ℕ, Nonempty ((D.stageDerivedPullback n).obj K ≅ D.K n)) ∧
-          ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1))
+          ∃ (T : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj))
             (hT : _root_.IsClosed T),
-            IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.2
-                (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2 D.X.hom.hom
+            IsProperOver D.B (limitBase D.system) D.containsLimitBase D.X.left.property
+                (schemeSpace
+                    (limitBaseObject D.system D.B D.containsLimitBase)).property D.X.hom.hom
                 (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
                   D.containsLimitBase D.finitePresentation.1) T hT ∧
-              ∀ i : ℤ, supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+              ∀ i : ℤ, supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
                 ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-                  (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-                    D.X.left.2).O)).obj
+                  (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+                    D.X.left.property).O)).obj
                   ((DerivedCategory.homologyFunctor (Space.Modules.{0, 0} D.B (limitBase D.system)
-                    D.containsLimitBase D.X.left.1 D.X.left.2) i).obj K)) ⊆ T := fun h =>
+                    D.containsLimitBase D.X.left.obj D.X.left.property) i).obj K)) ⊆ T := fun h =>
   not_exists_isRelativelyPseudoCoherent_isProperOver_cohomologySupportedOn tower
     surjective_tower_map_succ uniformizer limit_π_uniformizer_pow
     locallyNilpotent_ker_tower_map_succ ker_limit_π

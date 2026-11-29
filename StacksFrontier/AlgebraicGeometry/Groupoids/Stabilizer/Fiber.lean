@@ -95,7 +95,7 @@ def stabilizerActionOnFiber {S : Scheme.{u}} (G : GroupoidScheme S)
 instance fiberArrowsModObj {S : Scheme.{u}} (G : GroupoidScheme S)
     (p : (G.objects ⊗ G.objects).left) :
     ModObj (fiberGroup G p) (fiberArrows G p) :=
-  (stabilizerActionOnFiber G p).1
+  (stabilizerActionOnFiber G p).val
 
 /-- A nonempty fibre of the arrows over a pair is a torsor under the corresponding
 stabilizer group over the residue field. -/

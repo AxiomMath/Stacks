@@ -59,6 +59,9 @@ not change its sections up to the canonical bijection.
 * [Stacks Project, Tag 095Q](https://stacks.math.columbia.edu/tag/095Q)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -107,7 +110,7 @@ private theorem exists_opens_isConstructibleAbelianSheaf_pullback_of_etale (X : 
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
   obtain ⟨V, hV, htV, hVU⟩ := exists_isAffineOpen_mem_and_subset
     (U := g₀ ⁻¹ᵁ U) (x := t) (show g₀.base t ∈ U from ht ▸ hxU)
-  let W : X.obj.Opens := ⟨g₀.base '' V, g₀.isOpenMap _ V.2⟩
+  let W : X.obj.Opens := ⟨g₀.base '' V, g₀.isOpenMap _ V.is_open'⟩
   have hWU : (W : Set X.obj) ⊆ U := by
     rintro _ ⟨v, hv, rfl⟩
     exact hVU hv
@@ -120,7 +123,7 @@ private theorem exists_opens_isConstructibleAbelianSheaf_pullback_of_etale (X : 
   have hrange : Set.range (V.ι ≫ g₀).base ⊆ Set.range W.ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨v, rfl⟩
-    exact ⟨v.1, v.2, rfl⟩
+    exact ⟨v.val, v.property, rfl⟩
   let h₀ : (V : Scheme) ⟶ W := IsOpenImmersion.lift W.ι (V.ι ≫ g₀) hrange
   let hb : Vb ⟶ Wb := ObjectProperty.homMk h₀
   have hfac : hb ≫ jW = iV ≫ g := by
@@ -140,7 +143,7 @@ private theorem exists_opens_isConstructibleAbelianSheaf_pullback_of_etale (X : 
     exact hV.isCompact.image g₀.continuous
   have hWqs : QuasiSeparatedSpace Wb.obj := by
     change QuasiSeparatedSpace (W : Set X.obj)
-    exact (isQuasiSeparated_iff_quasiSeparatedSpace _ W.2).1
+    exact (isQuasiSeparated_iff_quasiSeparatedSpace _ W.is_open').1
       (hU.isQuasiSeparated.of_subset hWU)
   exact ⟨W, hWc, ⟨t, htV, ht⟩, (isConstructibleAbelianSheaf_pullback_iff_of_surjective B hb
     inferInstance inferInstance hWcpt hWqs hsurj _).2
@@ -526,7 +529,7 @@ private theorem kernel_ι_app_injective_and_exists {C : Type*} [Category C]
       (ConcreteCategory.injective_of_mono_of_preservesPullback e.hom) (Subtype.ext hab)
   · refine ⟨e.inv ⟨x, hx⟩, ?_⟩
     rw [he]
-    change ((e.inv ≫ e.hom) _).1 = x
+    change ((e.inv ≫ e.hom) _).val = x
     simp
 
 section Local
@@ -687,7 +690,8 @@ private theorem exists_kernel_section_frobeniusFixedEtale (V : SmallEtale B S hS
       (SheafOfModules.sectionsAddHom F _) (hF (pc.obj Wobj)) (s' Wobj)
       (fun j i => (frobeniusFixedScheme.π p n Y.obj a).appTop (a j i)) (ha _ (toV Wobj))
       (frobeniusFixedScheme.coord p n Y.obj a) (frobeniusFixedScheme.coord_eq p n Y.obj a)
-  obtain ⟨ξ₀, hξ₀⟩ := (kernel_ι_app_injective_and_exists (F - 𝟙 _) (op (pc.obj Wobj))).2 _ hξ
+  obtain ⟨ξ₀, hξ₀⟩ := (kernel_ι_app_injective_and_exists
+    (F - 𝟙 ((SheafOfModules.toSheaf R).obj E)) (op (pc.obj Wobj))).2 _ hξ
   refine ⟨ξ₀, fun T f => ?_⟩
   have hcomp : pc.map f ≫ toV Wobj = toV T := by
     ext
@@ -721,7 +725,7 @@ theorem isConstructibleAbelianSheaf_pullback_kernel_frobenius_sub_one
   let R := SmallEtale.structureSheaf B S hS
   let Y := V.obj.left
   let ι := kernel.ι (F - 𝟙 _)
-  have hι := kernel_ι_app_injective_and_exists (F - 𝟙 _)
+  have hι := kernel_ι_app_injective_and_exists (F - 𝟙 ((SheafOfModules.toSheaf R).obj E))
   obtain ⟨a, ha⟩ := exists_sectionsAddHom_map_eq_sum B S hS E F V n s (hbasis V (𝟙 V)).2
   let a' : Fin n → Fin n → Γ(Y.obj, ⊤) := a
   let Wobj := frobeniusFixedEtale B p n Y a' hc

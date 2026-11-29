@@ -126,7 +126,9 @@ section TensorInstances
 variable {Y : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} Y)
 
 /-- The total complexes of the tensor double complexes of complexes of `𝒪_Y`-modules exist. -/
-private instance hasMapBifunctorSheafTensor :
+private instance hasMapBifunctorSheafTensor
+    [HasSheafify (Opens.grothendieckTopology Y) AddCommGrpCat.{u}]
+    [(Opens.grothendieckTopology Y).WEqualsLocallyBijective AddCommGrpCat.{u}] :
     ∀ K₁ K₂ : HomologicalComplex
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} Rc))
         (ComplexShape.up ℤ),

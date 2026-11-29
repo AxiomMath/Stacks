@@ -237,7 +237,7 @@ private theorem isIso_inr_f_zero {F G : ModuleCat.{u} A} (g : F ⟶ G) :
 /-- `inl` into the cone of `single0 g` from degree `0` to degree `-1` is an isomorphism. -/
 private theorem isIso_inl_v_zero {F G : ModuleCat.{u} A} (g : F ⟶ G) :
     IsIso ((CochainComplex.mappingCone.inl ((single0 A).map g)).v 0 (-1) (by omega)) := by
-  refine ⟨(CochainComplex.mappingCone.fst _).1.v (-1) 0 (by omega),
+  refine ⟨(CochainComplex.mappingCone.fst _).val.v (-1) 0 (by omega),
     CochainComplex.mappingCone.inl_v_fst_v _ 0 (-1) (by omega), ?_⟩
   have hid := CochainComplex.mappingCone.id_X ((single0 A).map g) (-1) 0 (by omega)
   have hz : (CochainComplex.mappingCone.inr ((single0 A).map g)).f (-1) = 0 :=

@@ -107,12 +107,6 @@ namespace Stacks.Cohomology.DerivedKunnethExt
 
 attribute [local instance] HasDerivedCategory.standard
 
--- `KunnethDischarged` makes the abelian and Grothendieck structures of
--- `Stacks.Cohomology.SiteModules` on module sheaves visible; the derived categories of this file
--- are those of `SheafOfModules.instAbelian`, as in the modules it builds on.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 /-! ### Derived tensor products of invertible morphisms -/
 
 section OneSpace

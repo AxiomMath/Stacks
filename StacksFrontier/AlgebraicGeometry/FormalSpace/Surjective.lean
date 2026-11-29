@@ -237,7 +237,7 @@ theorem exists_pointsMapULift_eq_of_isLocallySurjective_sigmaDesc {I : Type (u +
   obtain ⟨V, g, hg, z, -⟩ := BigFppfOver.exists_mem_range_of_mem_topology B S hS hT
     (IsLocalRing.closedPoint p.carrier)
   obtain ⟨i, t, ht⟩ := hTmem g hg
-  obtain ⟨K, instK, hK, ρ, -⟩ := Space.exists_fieldSpec_at_point B V.left.2 z
+  obtain ⟨K, instK, hK, ρ, -⟩ := Space.exists_fieldSpec_at_point B V.left.property z
   let r : B.obj hK ⟶ V.left := B.inclusion.preimage (X := B.obj hK) (Y := V.left) ρ
   let m : (Over.mk (r ≫ V.hom) : BigFppfOver B S hS) ⟶ V := Over.homMk r
   refine ⟨i, Quot.mk _ ⟨K, hK, B.inclusion.map (r ≫ V.hom), (Yi i).obj.map m.op t⟩, ?_⟩

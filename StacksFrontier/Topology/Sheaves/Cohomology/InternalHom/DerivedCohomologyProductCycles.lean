@@ -96,8 +96,7 @@ namespace Stacks.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
@@ -382,7 +381,6 @@ theorem toTensor_derivedCohomologyTensorProduct (i j : ℤ) :
         (homologyKFlatRepresentativeIso Rc (DerivedCategory.Q.obj P) i)
         (homologyKFlatRepresentativeIso Rc (DerivedCategory.Q.obj Q) j)).hom from rfl,
     Iso.inv_hom_id_assoc]
-  rfl
 
 
 end Cycles

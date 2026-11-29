@@ -500,7 +500,7 @@ theorem exists_isOpenSubspace_chart_adicFibre
   have hEle' : Subfunctor.range (E.ι ≫ i ≫ pullback.snd (π ≫ fX) (yoneda.map p)) ≤
       Subfunctor.range (yoneda.map o) := by
     rintro T _ ⟨x, rfl⟩
-    exact hEle T x.2
+    exact hEle T x.property
   obtain ⟨ℓ, hℓ⟩ : ∃ ℓ : E.toFunctor ⟶ yoneda.obj V,
       ℓ ≫ yoneda.map o = E.ι ≫ i ≫ pullback.snd (π ≫ fX) (yoneda.map p) :=
     ⟨Subfunctor.lift _ hEle' ≫ (rangeIsoOfMono B _ hS (yoneda.map o)).inv, by

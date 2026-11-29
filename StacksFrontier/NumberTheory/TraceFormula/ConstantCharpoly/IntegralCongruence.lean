@@ -100,7 +100,7 @@ public theorem exists_isAlgebraic_sub_eq_mul {m N : ℕ} (P : (ZMod ℓ)⟦X⟧[
   simp only [Polynomial.coeff_map] at hi
   rw [Ideal.Quotient.eq] at hi
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 hi
-  refine ⟨((∏ j, Q' j).coeff i : Λ), a, ?_, a.2, ?_⟩
+  refine ⟨((∏ j, Q' j).coeff i : Λ), a, ?_, a.property, ?_⟩
   · rw [hcoe, Polynomial.map_prod]
     simp only [hQ']
     exact (Polynomial.isIntegral_coeff_prod _ _ (fun j _ k => (hQalg j k).isIntegral) i).isAlgebraic
@@ -179,7 +179,7 @@ public theorem coeff_coeff_eq_zero_of_eq_prod {Λ : Type*} [Field Λ] [IsAlgClos
     Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hBd]; omega)
   have hQ : ∀ j k, (Q j).coeff k = (B j v).coeff k * γ j ^ ((d j - k) * deg v) := by
     intro j k
-    simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq',
+    simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
       Finset.mem_range]
     split_ifs with hk
     · rfl

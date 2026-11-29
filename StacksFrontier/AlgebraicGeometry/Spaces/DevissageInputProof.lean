@@ -119,17 +119,17 @@ over the functions on the base.  See the module docstring for the argument. -/
 theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     (D : ModuleMapSituation.{u, u} B S hS) (hfp : IsFinitePresentation B S hS D.f.hom)
     (hGfp : SheafOfModules.IsFinitePresentationOnSite D.G)
-    (hflat : IsFlatOver B S hS D.X.2 D.f.hom D.G)
+    (hflat : IsFlatOver B S hS D.X.property D.f.hom D.G)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
-    (hpure : ∀ y : points B S hS D.Y.1,
+    (hpure : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y)) :
     D.HasAffineFlatChartEtaleLocallyOnBase := by
   classical
   intro y
   obtain ⟨V₀, b₀, U, A, Y', q, r, h, a₀, hb₀E, hqE, hres, hya, hAaff, hY'aff, hrE, hsq, hcov,
     hproj⟩ := exists_elementary_chart_projective_sections_covering_baseChange_fibre B S hS
-      D.X.2 D.Y.2 D.f.hom D.G y hfp D.quasicoherent_G hGfp hflat
+      D.X.property D.Y.property D.f.hom D.G y hfp D.quasicoherent_G hGfp hflat
   -- The base change `X_A = X ×_Y A`.
   let bA : schemeSpace A ⟶ D.Y := ObjectProperty.homMk (yoneda.map q ≫ b₀)
   have hbAE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -157,7 +157,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
     presheaf_etale_of_postcomp B S hS hpXE hrUE hsA₁
   have hO : IsOpen (Set.range (pointsMap B S hS _ sA)) :=
     isOpen_range_pointsMap_of_isEtale B S hS sA (isAlgebraicSpace_yoneda B S hS Y')
-      (D.baseChangeTargetSpace bA).2 ((isEtale_iff_presheaf_of_yoneda B S hS sA).2 hsAE)
+      (D.baseChangeTargetSpace bA).property ((isEtale_iff_presheaf_of_yoneda B S hS sA).2 hsAE)
   -- Step 2: purity puts the relative assassin over generalizations of `a₀` into the chart.
   have hstep2 : ∀ ξ ∈ relativeWeaklyAssociatedPoints B S hS πA
       ((modulePullback B S hS pX).obj D.G),
@@ -180,7 +180,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
   set E := relativeAssassinContainmentLocus B S hS A πA ((modulePullback B S hS pX).obj D.G)
     (Set.range (pointsMap B S hS _ sA)) with hE
   have hπfp : IsFinitePresentation B S hS πA.hom :=
-    isFinitePresentation_pullback_snd B S hS D.f.hom (yoneda.map q ≫ b₀) D.X.2 D.Y.2
+    isFinitePresentation_pullback_snd B S hS D.f.hom (yoneda.map q ≫ b₀) D.X.property D.Y.property
       (isAlgebraicSpace_yoneda B S hS A) hfp
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj Y') := hY'aff
@@ -354,10 +354,10 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
       rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp, hαι, Functor.map_comp,
         Scheme.Hom.comp_apply, hιY]
   · -- Projectivity.
-    have hFqc : (restrictToChart B S hS D.X.2 D.G U).IsQuasicoherent :=
+    have hFqc : (restrictToChart B S hS D.X.property D.G U).IsQuasicoherent :=
       isQuasicoherentOnCharts_of_isQuasicoherentOnSite B S hS D.X D.G D.quasicoherent_G U
     have : ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
-        (restrictToChart B S hS D.X.2 D.G U)).IsQuasicoherent :=
+        (restrictToChart B S hS D.X.property D.G U)).IsQuasicoherent :=
       pullback_isQuasicoherent' _ _
     refine chartSectionsProjective_baseChangeTarget B S hS D b g α U (ιY ≫ r) hgh₁ ?_
     have e1 : (BigFppfOver.toScheme B S hS).map (ιY ≫ r) =
@@ -366,7 +366,7 @@ theorem hasAffineFlatChartEtaleLocallyOnBase_of_isPureRelative
       rfl
     rw [e1, hα]
     exact projective_sections_pullback_basicOpen Ah ((BigFppfOver.toScheme B S hS).map r)
-      (restrictToChart B S hS D.X.2 D.G U) t hproj
+      (restrictToChart B S hS D.X.property D.G U) t hproj
 
 /-- **The dévissage of Stacks 0CWC, proved.**
 `AlgebraicGeometry.Space.ModuleMapSituation.DevissageInput` holds outright: it is

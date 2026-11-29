@@ -323,7 +323,7 @@ theorem isIso_counit_of_isCartesianOnAffines
         ((SheafOfModules.toSheaf (structureSheaf B S hS)).map θ)).app
         (op ((affineSubordinateCover B S hS T).X i))) := fun T i =>
     bijective_counit_val_app_openSubObj_of_isCartesianOnAffines B S hS G hG h T
-      i.down.1.2 i.down.2.1.2 i.down.2.2
+      i.down.1.property i.down.2.val.property i.down.2.property
   have hinj : Sheaf.IsLocallyInjective
       ((SheafOfModules.toSheaf (structureSheaf B S hS)).map θ) := by
     rw [← Sheaf.isLocallyInjective_sheafToPresheaf_map_iff]

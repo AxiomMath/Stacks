@@ -822,7 +822,7 @@ private noncomputable def lastVertexHomotopy (m : ℕ) : SSet.Homotopy (𝟙 (Δ
       (ite_eq_right (show ¬ ((1 : Fin 2) = 0) by decide))
   rel := by
     ext n z
-    exact z.1.2.elim
+    exact z.1.property.elim
 
 namespace SSet.stdSimplex
 

@@ -214,7 +214,7 @@ public def polyAlgebra : GradedAlgebra S where
     rfl
   res_str h r := MvPolynomial.map_C _ _
   isLocalization U f :=
-    isLocalization_away_C (resHom (S.basicOpen_le f)) f (U.2.isLocalization_basicOpen f) n
+    isLocalization_away_C (resHom (S.basicOpen_le f)) f (U.property.isLocalization_basicOpen f) n
 
 /-- **The section rings of the polynomial graded algebra are polynomial rings**, on the nose:
 the identification is the identity, read across the two spellings of the grading. -/

@@ -511,17 +511,17 @@ private theorem subsingleton_single_cechTerm_hom_of_isDerivedComplete
     (ModuleCat.of A (Cech.cechTerm f A p)) ⟶ E)
   refine subsingleton_map_directSum_hom (DerivedCategory.singleFunctor (ModuleCat A) n)
     (fun s : { s : Finset (Fin r) // s.card = p } =>
-      ModuleCat.of A (Cech.cechMod f A s.1)) E ?_
+      ModuleCat.of A (Cech.cechMod f A s.val)) E ?_
   intro s
-  have hs : s.1.Nonempty := Finset.card_pos.mp (by omega)
-  have hg : (∏ i ∈ s.1, f i) ∈ Ideal.span (Set.range f) := by
+  have hs : s.val.Nonempty := Finset.card_pos.mp (by omega)
+  have hg : (∏ i ∈ s.val, f i) ∈ Ideal.span (Set.range f) := by
     obtain ⟨i, hi⟩ := hs
     exact (Ideal.span (Set.range f)).mem_of_dvd
       (Finset.dvd_prod_of_mem f hi) (Ideal.subset_span (Set.mem_range_self i))
   have := subsingleton_single_away_hom_of_isDerivedComplete A _ E hE
-    (∏ i ∈ s.1, f i) hg n
+    (∏ i ∈ s.val, f i) hg n
   exact subsingleton_hom_of_iso ((DerivedCategory.singleFunctor (ModuleCat A) n).mapIso
-    (ExtendedAlternatingCech.mlocREquiv f s.1).toModuleIso)
+    (ExtendedAlternatingCech.mlocREquiv f s.val).toModuleIso)
 
 section
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
@@ -626,18 +626,18 @@ private theorem isIso_ιTensorObj_single
   change IsIso ((Z.cofanMapObj p i).inj ⟨(i-n,n), sub_add_cancel i n⟩)
   apply isIso_cofan_inj_of_isZero _ (Z.isColimitCofanMapObj p i)
   intro b hb
-  have hbn : b.1.2 ≠ n := by
+  have hbn : b.val.2 ≠ n := by
     intro h
     apply hb
     apply Subtype.ext
     apply Prod.ext
-    · have hh := b.2
-      change b.1.1 + b.1.2 = i at hh
-      change b.1.1 = i - n
+    · have hh := b.property
+      change b.val.1 + b.val.2 = i at hh
+      change b.val.1 = i - n
       omega
     · exact h
-  exact (tensorLeft (K.X b.1.1)).map_isZero
-    (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) n M b.1.2 hbn)
+  exact (tensorLeft (K.X b.val.1)).map_isZero
+    (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) n M b.val.2 hbn)
 
 private noncomputable def tensorSingleRingXIso
     {R : Type u} [CommRing R] (K : CochainComplex (ModuleCat.{u} R) ℤ)
@@ -663,7 +663,7 @@ private theorem extendedCechComplex_isZero_X
       apply DirectSum.ext
       intro t
       exact False.elim (by
-        have ht := Finset.card_le_univ t.1
+        have ht := Finset.card_le_univ t.val
         simp only [Fintype.card_fin] at ht
         omega)
     exact (ModuleCat.isZero_iff_subsingleton.mpr hs).of_iso
@@ -860,7 +860,6 @@ public theorem singleObjHomologySelfIso_inv_comp_homologyMap_mkHomFromSingle
   homologyMap_mkHomFromSingle_cycles K P n u
 
 open HomologicalComplex in
-set_option backward.isDefEq.respectTransparency false in
 /-- Shifted copies of the ring detect zero objects in the unbounded derived category. -/
 private theorem isZero_of_single_hom_eq_zero
     (A : Type u) [Ring A] (E : DerivedCategory (ModuleCat.{u} A))
@@ -909,7 +908,6 @@ private theorem isZero_of_single_hom_eq_zero
       (IsIso.hom_inv_id (0 : DerivedCategory.Q.obj K ⟶ DerivedCategory.Q.obj K)).symm
   exact ((IsZero.iff_id_eq_zero _).mpr hi).of_iso e.symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A morphism is invertible if all shifted-ring Hom tests are bijections. -/
 private theorem isIso_of_bijective_single_tests
     (A : Type u) [Ring A]

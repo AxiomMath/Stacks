@@ -82,8 +82,7 @@ attribute [local instance] HasDerivedCategory.standard
 open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+  StacksDraft.KFlat.modulePullback
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]

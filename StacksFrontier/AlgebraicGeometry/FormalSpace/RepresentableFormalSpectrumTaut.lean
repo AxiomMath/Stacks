@@ -149,7 +149,7 @@ theorem isTaut_of_isRepresentableByAlgebraicSpacesULift_formalSpectrumMap_of_isA
     ?_ ?_⟩
   · intro L hL
     obtain ⟨I, hIL⟩ := exists_isWeakIdealOfDefinition_map_le B S hS hA D E f ⟨L, hL⟩
-    exact ⟨(I : Ideal A), I.2,
+    exact ⟨(I : Ideal A), I.property,
       closure_minimal hIL (L.toAddSubgroup.isClosed_of_isOpen hL.1)⟩
   · intro I hI
     exact ⟨Ideal.closure (I.map f.toRingHom), hwid I hI, subset_rfl⟩

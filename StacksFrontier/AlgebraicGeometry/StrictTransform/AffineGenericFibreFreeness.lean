@@ -113,7 +113,7 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
   -- Step 1: a blowup chart through the image of `z`.
   obtain ⟨a, t', ht'⟩ := exists_blowUpQuotientChartOfIdeal_preimage ℐ
     (pullback.snd f (blowUpToBase ℐ) z)
-  let : Fact ((a : Γ(S, ⊤)) ∈ ℐ.ideal ⟨⊤, isAffineOpen_top S⟩) := ⟨a.2⟩
+  let : Fact ((a : Γ(S, ⊤)) ∈ ℐ.ideal ⟨⊤, isAffineOpen_top S⟩) := ⟨a.property⟩
   set T := Blowup (ℐ.ideal ⟨⊤, isAffineOpen_top S⟩) (a : Γ(S, ⊤))
   set B := Γ(X, ⊤) ⊗[Γ(S, ⊤)] T
   let : Algebra T B := Algebra.TensorProduct.rightAlgebra
@@ -170,7 +170,7 @@ private theorem freeNearFibreGeneric_of_forall_chartFreeOfRank {X S : Scheme.{u}
   have hPQ : Ideal.map ι t'.asIdeal =
       w.asIdeal := le_antisymm hle hge
   -- Step 6: the trivialisation of [Stacks, Tag 0810] at that prime.
-  obtain ⟨g, hg, ⟨etriv⟩⟩ := hchart (a : Γ(S, ⊤)) a.2 t'.asIdeal hq' (blowUpToBase ℐ)
+  obtain ⟨g, hg, ⟨etriv⟩⟩ := hchart (a : Γ(S, ⊤)) a.property t'.asIdeal hq' (blowUpToBase ℐ)
     (exceptionalIdeal ℐ) j (blowUpQuotientBaseChangeChart_fst f ℐ (a : Γ(S, ⊤)))
     (preimage_exceptionalPreimage_blowUpQuotientBaseChangeChart f ℐ (a : Γ(S, ⊤)))
   rw [hPQ] at hg

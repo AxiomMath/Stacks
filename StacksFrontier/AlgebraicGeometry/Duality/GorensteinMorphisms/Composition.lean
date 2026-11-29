@@ -99,7 +99,7 @@ private theorem isGorensteinLocalRing_quotientMap_iff {B C : Type*} [CommRing B]
         Ideal.map_mono (IsLocalRing.map_maximalIdeal_le β)
       _ = IsLocalRing.maximalIdeal E :=
         IsLocalRing.map_maximalIdeal_of_surjective qC Ideal.Quotient.mk_surjective
-  let _ : IsLocalHom γ := (IsLocalRing.local_hom_TFAE γ).out 3 1 |>.mp hmax
+  let _ : IsLocalHom γ := (IsLocalRing.local_hom_tfae γ).out 3 1 |>.mp hmax
   let L := (IsLocalRing.maximalIdeal D).map (algebraMap D E)
   have hL : L = K.map qC := by
     dsimp [L, K]

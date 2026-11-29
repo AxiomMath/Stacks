@@ -104,11 +104,11 @@ theorem eq_of_common_section_to_spec_field
   have hAfield : IsField A := by
     simpa [A] using AlgebraicGeometry.integralClosure_globalSections_isField k X g
   -- The section evaluates injectively on `A`, since `A` is a field.
-  have hker : ∀ c : A, ev c.1 = 0 → c = 0 := by
+  have hker : ∀ c : A, ev c.val = 0 → c = 0 := by
     intro c hc
     by_contra hne
     obtain ⟨d, hd⟩ := hAfield.mul_inv_cancel hne
-    exact one_ne_zero (by simpa [hc] using (congrArg (fun z : A => ev z.1) hd).symm : (1 : k) = 0)
+    exact one_ne_zero (by simpa [hc] using (congrArg (fun z : A => ev z.val) hd).symm : (1 : k) = 0)
   -- Both copies of `k` land in `A`.
   have hmem (h : X ⟶ Spec (.of k)) [LocallyOfFiniteType h] (a : k) :
       ((Scheme.ΓSpecIso (.of k)).inv ≫ h.appTop).hom a ∈ A :=

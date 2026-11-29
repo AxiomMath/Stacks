@@ -105,7 +105,7 @@ theorem comp_eq_sigmaι_of_le (s : P ⟶ ∐ fun _ : ι => P)
     V.ι ≫ s = V.ι ≫ Sigma.ι (fun _ : ι => P) i := by
   have hrange : Set.range (V.ι ≫ s).base ⊆ Set.range (Sigma.ι (fun _ : ι => P) i).base := by
     rintro x ⟨v, rfl⟩
-    exact hV v.2
+    exact hV v.property
   have hfac := IsOpenImmersion.lift_fac (Sigma.ι (fun _ : ι => P) i) (V.ι ≫ s) hrange
   have hid : IsOpenImmersion.lift (Sigma.ι (fun _ : ι => P) i) (V.ι ≫ s) hrange = V.ι := by
     rw [← Category.comp_id (IsOpenImmersion.lift _ _ _), ← Sigma.ι_comp_desc (fun _ : ι => 𝟙 P) i,

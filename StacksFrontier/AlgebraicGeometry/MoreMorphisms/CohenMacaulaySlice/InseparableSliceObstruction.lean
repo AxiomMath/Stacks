@@ -210,7 +210,7 @@ def projection (k : Type u) [Field k] : affinePlane k ⟶ affineLine k :=
 /-- **The closed point `w` of `𝐀²_k` given by the maximal ideal `(x, y^p - a)`.** -/
 def closedPoint [Fact p.Prime] (a : k) (ha : ∀ b : k, b ^ p ≠ a) : affinePlane k :=
   ⟨pointIdeal a p,
-    (isMaximal_pointIdeal (X_pow_sub_C_irreducible_of_prime Fact.out ha)).isPrime⟩
+    (isMaximal_pointIdeal (irreducible_X_pow_sub_C_of_prime Fact.out ha)).isPrime⟩
 
 /-- **No étale lift through the prime `(x, y^p - a)`, for the bare spectra.**  If `a ∈ k` is not
 a `p`-th power, no étale `g : S' ⟶ Spec k[x]` equals `h ≫ Spec.map C` for a morphism
@@ -222,7 +222,7 @@ private theorem not_exists_etale_lift_aux [Fact p.Prime] [CharP k p] (a : k)
         Etale g ∧ h ≫ Spec.map (CommRingCat.ofHom (C : k[X] →+* (k[X])[X])) = g ∧
           (⟨pointIdeal a p, hpr⟩ : Spec (CommRingCat.of ((k[X])[X]))) ∈ Set.range h.base := by
   rintro ⟨S', g, h, hg, hcomm, s', hs'⟩
-  have hirr : Irreducible (X ^ p - C a) := X_pow_sub_C_irreducible_of_prime Fact.out ha
+  have hirr : Irreducible (X ^ p - C a) := irreducible_X_pow_sub_C_of_prime Fact.out ha
   have : Fact (Irreducible (X ^ p - C a)) := ⟨hirr⟩
   have _ : Etale g := hg
   have hw : (h.base s').asIdeal = pointIdeal a p := by rw [hs']

@@ -160,7 +160,7 @@ theorem smallExtension_kernel_finrank_eq_one
   let I := RingHom.ker f₂.hom.toRingHom
   let _ : Module k I := smallExtensionKernelModule f₂ hsmall
   let hT : Module.IsTorsionBySet A₂ I (maximalIdeal A₂) := fun i a =>
-    Subtype.ext (smallExtension_kernel_annihilated f₂ hsmall a.1 a.2 i)
+    Subtype.ext (smallExtension_kernel_annihilated f₂ hsmall a.val a.property i)
   let _ : Module (ResidueField A₂) I := hT.module
   let _ : IsScalarTower A₂ (ResidueField A₂) I := hT.isScalarTower
   have hsurj : Function.Surjective (algebraMap A₂ (ResidueField A₂)) := by
@@ -195,7 +195,7 @@ theorem smallExtension_kernel_scalar
   classical
   let I := RingHom.ker f₂.hom.toRingHom
   let hT : Module.IsTorsionBySet A₂ I (maximalIdeal A₂) := fun j x =>
-    Subtype.ext (smallExtension_kernel_annihilated f₂ hsmall x.1 x.2 j)
+    Subtype.ext (smallExtension_kernel_annihilated f₂ hsmall x.val x.property j)
   let _ : Module (ResidueField A₂) I := hT.module
   change a • i = A₂.residueEquiv.symm (A₂.residueEquiv (residue A₂ a)) • i
   rw [A₂.residueEquiv.symm_apply_apply]
@@ -268,17 +268,17 @@ def coordinateRingEquiv (S : SmallExtensionSquareZeroTarget f₂) :
 
 /-- The additive coordinates. -/
 def coordinate (S : SmallExtensionSquareZeroTarget f₂) :
-    S.target.carrier ≃+ (k × RingHom.ker f₂.hom.toRingHom) := S.2.2.1
+    S.target.carrier ≃+ (k × RingHom.ker f₂.hom.toRingHom) := S.2.2.val
 
 /-- The coordinates of the image of the base ring. -/
 theorem algebraMap_eq (S : SmallExtensionSquareZeroTarget f₂) (r : Λ) :
     S.coordinate (algebraMap Λ S.target.carrier r) = (algebraMap Λ k r, 0) :=
-  S.2.2.2.1 r
+  S.2.2.property.1 r
 
 /-- The first coordinate is the residue. -/
 theorem residue_eq (S : SmallExtensionSquareZeroTarget f₂) (a : S.target.carrier) :
     (S.coordinate a).1 = S.target.residueEquiv (residue S.target a) :=
-  S.2.2.2.2 a
+  S.2.2.property.2 a
 
 end SmallExtensionSquareZeroTarget
 
@@ -316,9 +316,9 @@ noncomputable def smallExtensionSquareZeroTarget
       (Module.Basis.ofVectorSpace k I)).finiteDimensional_of_finite
   letI : IsArtinianRing T := IsArtinianRing.of_finite k T
   let s := squareZeroExtensionObject (Λ := Λ) (k := k) I
-  let A' := s.1
-  let e := Classical.choose s.2
-  have he := Classical.choose_spec s.2
+  let A' := s.val
+  let e := Classical.choose s.property
+  have he := Classical.choose_spec s.property
   letI : IsArtinianRing A' := e.symm.isArtinianRing
   let target : ArtinianLocalAlgCat.{u, max v w, w} Λ k := ⟨A', A'.residueEquiv⟩
   exact ⟨target, e, e.toAddEquiv, he.1, fun a => he.2 a⟩
@@ -557,7 +557,7 @@ noncomputable def infinitesimalCoordinateRingHom
       have hdsq : (dt : A₂) * (ds : A₂) = 0 := by
         have hm : (dt : A₂) * (ds : A₂) ∈ I ^ 2 := by
           rw [pow_two]
-          exact Ideal.mul_mem_mul dt.2 ds.2
+          exact Ideal.mul_mem_mul dt.property ds.property
         rw [hI2] at hm
         simpa using hm
       have hscalar : h.hom u • ds = (A₁.residueEquiv (residue A₁ u)) • ds := by
@@ -697,7 +697,7 @@ noncomputable def infinitesimalMap
     let pair : AlgHom.pullback f₂.hom f₁.hom :=
       ⟨(h.hom u + (j : A₂), u), by
         change f₂.hom (h.hom u + (j : A₂)) = f₁.hom u
-        have hj : f₂.hom (j : A₂) = 0 := RingHom.mem_ker.mp j.2
+        have hj : f₂.hom (j : A₂) = 0 := RingHom.mem_ker.mp j.property
         have hhu : f₂.hom (h.hom u) = f₁.hom u := by
           have hh' := congrArg (fun q : A₁ ⟶ A => q.hom u) hh
           simpa using hh'
@@ -769,27 +769,27 @@ theorem maps_to_special_fiber_eq
     (p : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (hp : IsPredeformationCategory p)
     (x₀ : p.Fiber (residueFieldObject.{u, v, w} Λ k))
-    {x : F} (f g : x ⟶ x₀.1) : f = g := by
+    {x : F} (f g : x ⟶ x₀.val) : f = g := by
   classical
   have hfg : p.map f = p.map g := by
     have h := hom_residueFieldObject_ext
-      ((p.map f) ≫ eqToHom x₀.2) ((p.map g) ≫ eqToHom x₀.2)
+      ((p.map f) ≫ eqToHom x₀.property) ((p.map g) ≫ eqToHom x₀.property)
     calc
-      p.map f = (p.map f ≫ eqToHom x₀.2) ≫ eqToHom x₀.2.symm := by simp
-      _ = (p.map g ≫ eqToHom x₀.2) ≫ eqToHom x₀.2.symm :=
-        congrArg (fun t => t ≫ eqToHom x₀.2.symm) h
+      p.map f = (p.map f ≫ eqToHom x₀.property) ≫ eqToHom x₀.property.symm := by simp
+      _ = (p.map g ≫ eqToHom x₀.property) ≫ eqToHom x₀.property.symm :=
+        congrArg (fun t => t ≫ eqToHom x₀.property.symm) h
       _ = p.map g := by simp
   obtain ⟨χ, hχ, -⟩ := existsUnique_factor_of_isHomLift hp.cofibered f g
-    (𝟙 (p.obj x₀.1)) (by rw [hfg]; simp)
+    (𝟙 (p.obj x₀.val)) (by rw [hfg]; simp)
   let e : p.Fiber (residueFieldObject.{u, v, w} Λ k) ≌ Discrete PUnit.{u₁ + 1} :=
     Classical.choice hp.specialFiber
   let χF : x₀ ⟶ x₀ :=
-    ⟨χ, IsHomLift.of_fac p (𝟙 (residueFieldObject.{u, v, w} Λ k)) χ x₀.2 x₀.2 (by
+    ⟨χ, IsHomLift.of_fac p (𝟙 (residueFieldObject.{u, v, w} Λ k)) χ x₀.property x₀.property (by
       simp [hχ.1])⟩
   have heq : χF = 𝟙 x₀ := e.fullyFaithfulFunctor.map_injective (Subsingleton.elim _ _)
-  have hχeq : χ = 𝟙 x₀.1 := by
+  have hχeq : χ = 𝟙 x₀.val := by
     have hh := congrArg (fun q => Functor.Fiber.fiberInclusion.map q) heq
-    change χ = 𝟙 x₀.1 at hh
+    change χ = 𝟙 x₀.val at hh
     exact hh
   simpa [hχeq] using hχ.2
 
@@ -818,7 +818,7 @@ noncomputable def mapToSpecialFiber
     (p : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (hp : IsPredeformationCategory p)
     (x₀ : p.Fiber (residueFieldObject.{u, v, w} Λ k))
-    (x : F) : x ⟶ x₀.1 := by
+    (x : F) : x ⟶ x₀.val := by
   classical
   let hlift := exists_pushforward_codomain hp.cofibered (rfl : p.obj x = p.obj x)
     (residueMorphism (p.obj x))
@@ -939,7 +939,7 @@ private theorem InfinitesimalMap.lift_surjective
       _ = A₁.residueEquiv (IsLocalRing.residue A₁ a) := (residueMorphism A₁).residue_comm a
   let i : RingHom.ker f₂.hom.toRingHom := (S.coordinate u).2
   have hpair : f₂.hom (h.hom a + (i : A₂)) = f₁.hom a := by
-    rw [map_add, comp_eq_apply hh, show f₂.hom (i : A₂) = 0 from RingHom.mem_ker.mp i.2,
+    rw [map_add, comp_eq_apply hh, show f₂.hom (i : A₂) = 0 from RingHom.mem_ker.mp i.property,
       add_zero]
   obtain ⟨y, hy₂, hy₁⟩ := exists_of_isPullback_of_surjective hPB hsurj₂ _ a hpair
   have hcoordY : S.coordinate (S.g.hom y) = S.coordinate u := by
@@ -948,10 +948,10 @@ private theorem InfinitesimalMap.lift_surjective
       exact hres.symm
     · apply Subtype.ext
       calc
-        (S.coordinate (S.g.hom y)).2.1 = pr₂.hom y - h.hom (pr₁.hom y) :=
+        (S.coordinate (S.g.hom y)).2.val = pr₂.hom y - h.hom (pr₁.hom y) :=
           congrArg Subtype.val (S.second y)
         _ = (i : A₂) := by rw [hy₂, hy₁]; simp
-        _ = (S.coordinate u).2.1 := rfl
+        _ = (S.coordinate u).2.val := rfl
   have hgy : S.g.hom y = u := S.coordinate.injective hcoordY
   exact ⟨y, eq_of_isPullback_of_surjective hP hresS
     ((hfst y).trans hgy) ((hsnd y).trans hy₁)⟩
@@ -1061,8 +1061,8 @@ theorem exists_lift_of_pushforward_map
   let specialFiberEquiv := Classical.choice hp.specialFiber
   let x₀ : p.Fiber (residueFieldObject.{u, v, w} Λ k) :=
     specialFiberEquiv.inverse.obj ⟨PUnit.unit⟩
-  let d : x₁ ⟶ x₀.1 := mapToSpecialFiber p hp x₀ x₁
-  let e : z ⟶ x₀.1 := mapToSpecialFiber p hp x₀ z
+  let d : x₁ ⟶ x₀.val := mapToSpecialFiber p hp x₀ x₁
+  let e : z ⟶ x₀.val := mapToSpecialFiber p hp x₀ z
   have hcomm' : q ≫ e = a ≫ d := maps_to_special_fiber_eq p hp x₀ (q ≫ e) (a ≫ d)
   have hlift' : lift ≫ e = d := maps_to_special_fiber_eq p hp x₀ (lift ≫ e) d
   have hdual : IsDualNumberProjection (p.map e) := by
@@ -1084,20 +1084,20 @@ theorem exists_lift_of_pushforward_map
     let iε : (p.obj z).carrier ≃ₐ[Λ] DualNumber k :=
       (AlgEquiv.cast (R := Λ) (htarget_m.trans hS)).trans
         (smallExtensionSquareZeroDualNumberEquiv (p.map a₂) hsmall)
-    let i₀ : (p.obj x₀.1).carrier ≃ₐ[Λ] k :=
-      (AlgEquiv.cast (R := Λ) x₀.2).trans (ULift.algEquiv (R := Λ) (A := k))
+    let i₀ : (p.obj x₀.val).carrier ≃ₐ[Λ] k :=
+      (AlgEquiv.cast (R := Λ) x₀.property).trans (ULift.algEquiv (R := Λ) (A := k))
     refine ⟨i₀, iε, ?_⟩
     ext t
     change i₀ ((p.map e).hom t) = TrivSqZeroExt.fst (iε t)
     have hmaps := hom_residueFieldObject_ext
-      ((p.map e) ≫ eqToHom x₀.2) (residueMorphism (p.obj z))
+      ((p.map e) ≫ eqToHom x₀.property) (residueMorphism (p.obj z))
     have heval := congrArg (fun f : p.obj z ⟶
         residueFieldObject.{u, v, w} Λ k => f.hom t) hmaps
     have hdown := congrArg ULift.down heval
     have hi₀ : i₀ ((p.map e).hom t) =
-        ULift.down (((p.map e) ≫ eqToHom x₀.2).hom t) := by
+        ULift.down (((p.map e) ≫ eqToHom x₀.property).hom t) := by
       simpa [i₀, ArtinianLocalAlgCat.comp_hom] using
-        artinianAlgEquivCast_ulift_apply x₀.2 ((p.map e).hom t)
+        artinianAlgEquivCast_ulift_apply x₀.property ((p.map e).hom t)
     have hrid : ULift.down ((residueMorphism (p.obj z)).hom t) =
         (p.obj z).residueEquiv (residue (p.obj z) t) := by
       simp [residueMorphism, AlgHom.comp_apply]
@@ -1109,7 +1109,7 @@ theorem exists_lift_of_pushforward_map
     have hfst := smallExtensionSquareZeroDualNumberEquiv_residue
       (p.map a₂) hsmall ((eqToHom (htarget_m.trans hS)).hom t)
     calc
-      i₀ ((p.map e).hom t) = ULift.down (((p.map e) ≫ eqToHom x₀.2).hom t) := hi₀
+      i₀ ((p.map e).hom t) = ULift.down (((p.map e) ≫ eqToHom x₀.property).hom t) := hi₀
       _ = ULift.down ((residueMorphism (p.obj z)).hom t) := hdown
       _ = (p.obj z).residueEquiv (residue (p.obj z) t) := hrid
       _ = S.target.residueEquiv (residue S.target
@@ -1120,12 +1120,12 @@ theorem exists_lift_of_pushforward_map
         exact hfst.symm
   have hres := infinitesimalMap_residue_pullback h hh (p.map a) (p.map c) hPB hsmall m
   have hE : eqToHom htarget_m ≫ residueMorphism m.target =
-      p.map e ≫ eqToHom x₀.2 :=
+      p.map e ≫ eqToHom x₀.property :=
     hom_residueFieldObject_ext _ _
-  have hD : residueMorphism (p.obj x₁) = p.map d ≫ eqToHom x₀.2 :=
+  have hD : residueMorphism (p.obj x₁) = p.map d ≫ eqToHom x₀.property :=
     hom_residueFieldObject_ext _ _
   have hpull : IsPullback (p.map q) (p.map a) (p.map e) (p.map d) := by
-    apply hres.of_iso' (Iso.refl _) (eqToIso htarget_m) (Iso.refl _) (eqToIso x₀.2)
+    apply hres.of_iso' (Iso.refl _) (eqToIso htarget_m) (Iso.refl _) (eqToIso x₀.property)
     · rw [hqmap]
       simp [m]
     · simp

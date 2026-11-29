@@ -379,7 +379,7 @@ noncomputable def homFreeAbelianSheafComplex {X : C} (J : GrothendieckTopology C
 the components of `T`. -/
 noncomputable def evalOpProductIso {X : C} (J : GrothendieckTopology C)
     (T : FormalCoproduct.{w} (Over X)) (F : Sheaf J AddCommGrpCat.{max u v w}) :
-    ((FormalCoproduct.evalOp (Over X) AddCommGrpCat.{max u v w}).obj
+    ((FormalCoproduct.evalOp.{w} (Over X) AddCommGrpCat.{max u v w}).obj
       ((Functor.whiskeringLeft (Over X)ᵒᵖ Cᵒᵖ AddCommGrpCat.{max u v w}).obj
         (Over.forget X).op |>.obj ((sheafToPresheaf J AddCommGrpCat.{max u v w}).obj F))).obj
       (op T) ≅ (∏ᶜ fun i ↦ F.obj.obj (op ((T.obj i).left)) : AddCommGrpCat.{max u v w}) :=

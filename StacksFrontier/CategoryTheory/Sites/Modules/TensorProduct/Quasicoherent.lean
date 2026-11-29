@@ -137,18 +137,6 @@ noncomputable def presheafModuleOverRestriction :
   PresheafOfModules.pushforward (F := CategoryTheory.Over.forget V)
     (𝟙 (structureRingPresheaf (overStructurePresheaf 𝒪 V)))
 
-/-- The unit of the sealed sheafification adjunction with the plain forgetful functor is a local
-isomorphism of the underlying presheaves of abelian groups. -/
-lemma W_sheafificationForgetAdjunction_unit_app
-    [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-    (R : Sheaf J CommRingCat.{w})
-    (P : PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf R).obj) :
-    J.W ((PresheafOfModules.toPresheaf _).map
-      ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction R).unit.app P)) := by
-  rw [Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app, Functor.map_comp]
-  exact J.W.comp_mem _ _ ((J.W_iff_isLocallyBijective _).2 ⟨inferInstance, inferInstance⟩)
-    (ObjectProperty.isLocal_of_isIso _ _)
-
 section Restriction
 
 variable (h𝒪 : Presheaf.IsSheaf J (structureRingPresheaf 𝒪))
@@ -264,7 +252,8 @@ noncomputable def tensorSheafificationOverIso
         (toAbV.map_comp mid (tensorSheafOverRestrictionValIso 𝒪 V h𝒪 F G).hom))
   have hmidW : JV.W (toAbV.map mid) :=
     (JV.W_iff_isLocallyBijective (toAbV.map mid)).2 ⟨hmidI, hmidS⟩
-  have hηW : JV.W (toAbV.map η) := W_sheafificationForgetAdjunction_unit_app RV P
+  have hηW : JV.W (toAbV.map η) :=
+    Stacks.SheafOfModules.Tensor.W_sheafificationForgetAdjunction_unit_app RV P
   -- The two isomorphisms are fed to `ObjectProperty.isLocal_of_isIso` through a `have` of their
   -- own: two anonymous `have`s of `IsIso` in one tactic block leave only the last one visible to
   -- instance search, so the second application fails to find its hypothesis.

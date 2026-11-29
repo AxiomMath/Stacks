@@ -86,12 +86,13 @@ theorem closureIdeal_family_isLocallyFinite {U X : Scheme.{u}} (j : U ⟶ X) [Is
   obtain ⟨_, ⟨V, hVaff, rfl⟩, hxV, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hKcompact : IsCompact (j.base ⁻¹' (V : Set X)) := j.isCompact_preimage hVaff.isCompact
-  refine ⟨V, V.2.mem_nhds hxV, (hI.finite_nonempty_inter_compact hKcompact).subset
+  refine ⟨V, V.is_open'.mem_nhds hxV, (hI.finite_nonempty_inter_compact hKcompact).subset
     fun n hn ↦ ?_⟩
   obtain ⟨y, hyclose, hyV⟩ :
       (((closureIdeal j (I n)).support : Set X) ∩ (V : Set X)).Nonempty := hn
   rw [closureIdeal_support] at hyclose
-  obtain ⟨v, hvV, w, hwI, hvw⟩ := mem_closure_iff.mp (Closeds.mem_closure.1 hyclose) V V.2 hyV
+  obtain ⟨v, hvV, w, hwI,
+      hvw⟩ := mem_closure_iff.mp (Closeds.mem_closure.1 hyclose) V V.is_open' hyV
   exact ⟨w, hwI, show j.base w ∈ (V : Set X) from hvw ▸ hvV⟩
 
 /-- The closure of an integral closed subscheme along an open immersion is integral: its

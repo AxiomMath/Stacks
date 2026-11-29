@@ -61,6 +61,10 @@ instances, at the top of the file.
 * [Stacks Project, Tag 0A87](https://stacks.math.columbia.edu/tag/0A87)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
@@ -91,15 +95,13 @@ term: instance search does not find it once the pullback comparisons are in scop
 local instance abelianSlice (X : Scheme.{u}) (U : X.Opens) :
     Abelian (Stacks.SheafOfModules.DerivedMonoidal.Mod
       (Stacks.SheafOfModules.OverEquivTensor.sliceRingSheaf X U)) :=
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
-    (Stacks.SheafOfModules.OverEquivTensor.sliceRingSheaf X U)
+  _root_.SheafOfModules.instAbelian _
 
 /-- Sheaves of modules on an open subscheme form an abelian category, supplied as a term. -/
 local instance abelianOpen (X : Scheme.{u}) (U : X.Opens) :
     Abelian (Stacks.SheafOfModules.DerivedMonoidal.Mod
       (Stacks.SheafOfModules.OverEquivTensor.openRingSheaf X U)) :=
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
-    (Stacks.SheafOfModules.OverEquivTensor.openRingSheaf X U)
+  _root_.SheafOfModules.instAbelian _
 
 /-- Sheaves of modules on the slice ringed site form an abelian category, supplied as a term. -/
 local instance abelianSliceSite (X : Scheme.{u}) (U : X.Opens) :

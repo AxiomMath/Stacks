@@ -448,7 +448,8 @@ theorem exists_dominatingExtension_lift_of_lift_generic (X : AlgebraicSpaces B S
       (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ yoneda.obj V)
     (hg : g ≫ yoneda.map vV = q.generic) :
     ∃ dx : q.DominatingExtension, Nonempty dx.square.Lift := by
-  obtain ⟨dx, l, hl⟩ := exists_dominatingExtension_lift_of_isFlat_of_isSurjective B S hS X.2 q
+  obtain ⟨dx, l, hl⟩ := exists_dominatingExtension_lift_of_isFlat_of_isSurjective B S hS
+    X.property q
     Wch c hcf hcs
   refine ⟨dx, ?_⟩
   obtain ⟨gg, hggy⟩ : ∃ gg : siteObject B S hS dx.square.field_mem

@@ -71,7 +71,7 @@ avoids choosing between them at every step.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -81,7 +81,7 @@ attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -97,8 +97,8 @@ noncomputable abbrev structureRingMap (i : RingedToposHom X Y) :
   (sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp
 
 /-- The ringed topos on the site of `Z` with a prescribed structure sheaf. -/
-abbrev reshape (Z : RingedTopos.{v', u', w'}) (O₂ : Sheaf Z.J CommRingCat.{w'}) :
-    RingedTopos.{v', u', w'} :=
+abbrev reshape (Z : RingedSite.{u', v', w'}) (O₂ : Sheaf Z.J CommRingCat.{w'}) :
+    RingedSite.{u', v', w'} :=
   { C := Z.C, J := Z.J, O := O₂ }
 
 /-- A thickening of the base ringed topos presented on the site of `Y`: the same underlying

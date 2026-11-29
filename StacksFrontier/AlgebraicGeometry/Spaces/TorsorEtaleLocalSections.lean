@@ -161,7 +161,7 @@ theorem smooth_toScheme_map_of_isPullback_yoneda_prod {X V G Y : BigFppfOver B S
     (K := Scheme.fppfPrecoverage) (R := Presieve.singleton (T.map q)) ?_ ?_
   · change Presieve.singleton _ ∈
       Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation) _
-    exact (Scheme.singleton_mem_precoverage_iff _ _).2 ⟨hqsurj.1, hqflat, hqlfp⟩
+    exact (Scheme.singleton_mem_precoverage_iff _ _).2 ⟨hqsurj.surj, hqflat, hqlfp⟩
   · rintro _ _ _ ⟨⟩
     rw [← hT.isoPullback_inv_snd]
     infer_instance
@@ -201,14 +201,14 @@ theorem exists_etale_section_of_isPullback_prod {X : BigFppfOver B S hS}
     hqsurj hqflat hqlfp hG φ hφ a ha_et y hy
   -- `x` is in the image of `y`: pull the atlas back along the section `l`
   have hx : x ∈ Set.range (T.map y) := by
-    obtain ⟨v, hv⟩ := hqsurj.1 x
+    obtain ⟨v, hv⟩ := hqsurj.surj x
     let lv : yoneda.obj V ⟶ P := yonedaEquiv.symm l
     have hlv : lv ≫ p = yoneda.map q := by
       apply yonedaEquiv.injective
       rw [yonedaEquiv_comp, Equiv.apply_symm_apply, yonedaEquiv_yoneda_map, hl]
     have hr := ha_surj.rep.isPullback' lv
     have hsurj : Surjective (T.map (ha_surj.rep.snd lv)) := ha_surj.property_snd lv
-    obtain ⟨z, hz⟩ := hsurj.1 v
+    obtain ⟨z, hz⟩ := hsurj.surj v
     refine ⟨T.map (ha_surj.rep.fst' lv) z, ?_⟩
     have hcomp : ha_surj.rep.fst' lv ≫ y = ha_surj.rep.snd lv ≫ q := by
       apply yoneda.map_injective

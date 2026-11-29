@@ -217,7 +217,7 @@ theorem eq_of_forall_exists_lift [Nonempty I] [IsDirected I (· ≤ ·)]
         rintro _ ⟨w, rfl⟩
         refine mem_range_snd_of_isPullback (D.T hi).isPullback_inl _ ?_
         rw [← Scheme.Hom.comp_apply, Category.assoc, hρr i hi]
-        exact w.2
+        exact w.property
       set d := IsOpenImmersion.lift _ _ hrange
       have hd : d ≫ (F).map (D.E i).inl = (F).map (openIncl B S hS Y O) ≫ (F).map (ρ i) :=
         IsOpenImmersion.lift_fac _ _ hrange
@@ -241,7 +241,7 @@ theorem eq_of_forall_exists_lift [Nonempty I] [IsDirected I (· ≤ ·)]
       rintro _ ⟨w, rfl⟩
       refine mem_range_snd_of_isPullback (D.T hi).isPullback_inr _ ?_
       rw [← Scheme.Hom.comp_apply, Category.assoc, hρr i hi]
-      exact w.2
+      exact w.property
     -- the lift to the kernel pair chart at every stage beyond `i₀`, as a morphism of the site
     have hstrQ (i : I) (hi : i₀ ≤ i) :
         IsOpenImmersion.lift _ _ (hrange i hi) ≫ str B S hS (D.E i).Q = str B S hS O' := by

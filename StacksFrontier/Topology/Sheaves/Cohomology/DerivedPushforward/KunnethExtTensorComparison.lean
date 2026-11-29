@@ -146,8 +146,6 @@ attribute [local instance] HasDerivedCategory.standard
 -- `StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.InternalHomPullbackInvertibility`.
 -- Not a spelling bridge: every statement below writes the bijection of [Stacks, Tag 08DI] at the
 -- ringed site's own name, which is what makes its instance arguments agree syntactically.
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 section OneSpace
 

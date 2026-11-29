@@ -361,7 +361,13 @@ theorem gradedPieceWedge_comm (p q : ℕ) :
   simp only [Category.assoc, HomologicalComplex.ι_mapBifunctorMap_assoc,
     HomologicalComplex.id_f, CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp,
     ι_wedgeProductDesc_assoc, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
-  exact (ι_gradedPieceWedgeDesc_brutalπ B D p q hab).symm
+  -- The goal keeps an identity `exteriorProductComponent B p q ≫ 𝟙 _` that `simp`/`rw` cannot
+  -- see (its category instance is spelled differently); put the same identity into the lemma.
+  have key := (ι_gradedPieceWedgeDesc_brutalπ B D p q hab).symm
+  rw [← Category.comp_id (exteriorProductComponent B p q)] at key
+  simp only [HomologicalComplex.ι_mapBifunctorMap_assoc, HomologicalComplex.id_f,
+    CategoryTheory.Functor.map_id, Category.id_comp] at key
+  exact key
 
 end AlgebraicGeometry.SheafOfModules
 

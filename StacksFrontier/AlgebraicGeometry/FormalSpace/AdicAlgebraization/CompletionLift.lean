@@ -72,7 +72,7 @@ theorem idealNeighbourhoodTransition_comp_ι {n m : ℕ} (h : n ≤ m) :
 instance isAffine_toScheme_idealNeighbourhood (n : ℕ) :
     IsAffine ((BigFppfOver.toScheme B S hS).obj
       (idealNeighbourhood (hS := hS) (hA := hA) (f := f) I n)) :=
-  (quotientOver B S hS f hA (I ^ (n + 1))).2
+  (quotientOver B S hS f hA (I ^ (n + 1))).property
 
 variable {I} {W : FppfSheaf B S hS}
   (x : ∀ n, W.obj.obj (op (idealNeighbourhood (hS := hS) (hA := hA) (f := f) I n)))
@@ -173,12 +173,12 @@ def completionValueTrans :
     (BigAffineFppf.inclusion B S hS).op ⋙ (Space.completionSubfunctor B S hS
       (yoneda.obj (affineOver B S hS hA f)) (zeroLocusPoints B S hS hA f I)).toFunctor ⟶
       (BigAffineFppf.inclusion B S hS).op ⋙ W.obj where
-  app U := TypeCat.ofHom fun φ => completionValue x U.unop.2 φ.1.down φ.2
+  app U := TypeCat.ofHom fun φ => completionValue x U.unop.property φ.val.down φ.property
   naturality U V g := by
     ext φ
-    exact completionValue_comp x hx V.unop.2 U.unop.2 g.unop.hom φ.1.down φ.2
+    exact completionValue_comp x hx V.unop.property U.unop.property g.unop.hom φ.val.down φ.property
       ((Space.completionSubfunctor B S hS (yoneda.obj (affineOver B S hS hA f))
-        (zeroLocusPoints B S hS hA f I)).map ((BigAffineFppf.inclusion B S hS).op.map g) φ.2)
+        (zeroLocusPoints B S hS hA f I)).map ((BigAffineFppf.inclusion B S hS).op.map g) φ.property)
 
 /-- **The morphism `x̂ : (Spec A)_{/V(I)} ⟶ W` attached to a compatible family
 `x_n ∈ W(Spec(A/I^(n+1)))`.** -/

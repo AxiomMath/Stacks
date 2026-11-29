@@ -76,7 +76,7 @@ theorem relocalizeRestrictCounit_naturality {X Y : (Over U)ᵒᵖ ⥤ Type v} (k
       relocalizeRestrictCounit f X ≫ k := by
   ext W x
   exact (k.naturality_apply (Over.homMk (𝟙 (unop W).left)
-    (by rw [Category.id_comp]; exact x.2) : unop W ⟶ Over.mk (x.1.1 ≫ f)).op x.1.2).symm
+    (by rw [Category.id_comp]; exact x.property) : unop W ⟶ Over.mk (x.val.1 ≫ f)).op x.val.2).symm
 
 end CategoryTheory.OverShriek
 
@@ -85,8 +85,6 @@ namespace AlgebraicGeometry
 variable (B : BigFppfSite.{u}) (W W' : Scheme.{u}) (hW : B.Contains W) (hW' : B.Contains W')
   (m : B.obj hW' ⟶ B.obj hW)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves of sets times out at the default budget
 /-- Pullbacks of presheaves on the big fppf site over `W` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_EtaleChartRestrictBaseChange :

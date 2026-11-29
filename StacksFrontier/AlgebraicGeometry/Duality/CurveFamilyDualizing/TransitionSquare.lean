@@ -644,8 +644,8 @@ def pasteW {O₂ : (DiagonalOpen.coborder f₃).W.Opens}
     ((DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) ≫ w₂) (by
       rintro _ ⟨z, rfl⟩
       rw [Scheme.Opens.range_ι]
-      obtain ⟨y, hy, hyz⟩ := (show z.1 ∈
-        (pasteOpen hO₂ w₂ O₁ : Set (DiagonalOpen.coborder f₃).W) from z.2)
+      obtain ⟨y, hy, hyz⟩ := (show z.val ∈
+        (pasteOpen hO₂ w₂ O₁ : Set (DiagonalOpen.coborder f₃).W) from z.property)
       have e : y = (DiagonalOpen.coborder f₃).W.homOfLE (pasteOpen_le hO₂ w₂ O₁) z := by
         apply O₂.ι.isOpenEmbedding.injective
         rwa [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]

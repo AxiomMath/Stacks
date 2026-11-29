@@ -209,7 +209,7 @@ private theorem exists_section_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y)
     rw [Scheme.Opens.range_ι]
     change f (σ (W.ι x)) ∈ W
     rw [← Scheme.Hom.comp_apply, hσ]
-    exact x.2
+    exact x.property
   refine ⟨IsOpenImmersion.lift _ _ hσrange, ?_⟩
   rw [← cancel_mono W.ι, Category.assoc, morphismRestrict_ι,
     IsOpenImmersion.lift_fac_assoc, Category.assoc, hσ, Category.comp_id, Category.id_comp]

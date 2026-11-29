@@ -36,9 +36,6 @@ Nothing here is registered.
 
 @[expose] public noncomputable section
 
-/- See `StacksFrontier/Deformation/ToposThickening/CoefficientSquareZeroReduction.lean`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
 
 universe u v w
@@ -253,43 +250,43 @@ theorem retractionMap_hom_comp : g.hom ≫ qV.hom = qW.hom :=
 
 /-- **The map of base-changed charts** `U ×_X X'_W ⟶ U ×_X X'_V` induced by `g : X'_W ⟶ X'_V`
 over `X`. -/
-def thickeningRetractionChartMap (U : SmallEtale B S hS X.1) :
-    hqW.pullback U.1.hom ⟶ hqV.pullback U.1.hom :=
-  hqV.lift (hqW.fst U.1.hom ≫ g.hom) (hqW.snd U.1.hom) (by
+def thickeningRetractionChartMap (U : SmallEtale B S hS X.obj) :
+    hqW.pullback U.obj.hom ⟶ hqV.pullback U.obj.hom :=
+  hqV.lift (hqW.fst U.obj.hom ≫ g.hom) (hqW.snd U.obj.hom) (by
     rw [Category.assoc, retractionMap_hom_comp B S hS hg]
-    exact hqW.w U.1.hom)
+    exact hqW.w U.obj.hom)
 
 /-- The map of base-changed charts lies over `g`. -/
-theorem thickeningRetractionChartMap_fst (U : SmallEtale B S hS X.1) :
-    yoneda.map (thickeningRetractionChartMap B S hS hqV hqW hg U) ≫ hqV.fst U.1.hom =
-      hqW.fst U.1.hom ≫ g.hom :=
+theorem thickeningRetractionChartMap_fst (U : SmallEtale B S hS X.obj) :
+    yoneda.map (thickeningRetractionChartMap B S hS hqV hqW hg U) ≫ hqV.fst U.obj.hom =
+      hqW.fst U.obj.hom ≫ g.hom :=
   hqV.lift_fst _ _ _
 
 /-- The map of base-changed charts lies over `U`. -/
-theorem thickeningRetractionChartMap_snd (U : SmallEtale B S hS X.1) :
-    thickeningRetractionChartMap B S hS hqV hqW hg U ≫ hqV.snd U.1.hom = hqW.snd U.1.hom :=
+theorem thickeningRetractionChartMap_snd (U : SmallEtale B S hS X.obj) :
+    thickeningRetractionChartMap B S hS hqV hqW hg U ≫ hqV.snd U.obj.hom = hqW.snd U.obj.hom :=
   hqV.lift_snd _ _ _
 
 /-- **The map of base-changed charts is the unique map over `U` and over `g`.** -/
-theorem eq_thickeningRetractionChartMap (U : SmallEtale B S hS X.1)
-    (m : hqW.pullback U.1.hom ⟶ hqV.pullback U.1.hom)
-    (hfst : yoneda.map m ≫ hqV.fst U.1.hom = hqW.fst U.1.hom ≫ g.hom)
-    (hsnd : m ≫ hqV.snd U.1.hom = hqW.snd U.1.hom) :
+theorem eq_thickeningRetractionChartMap (U : SmallEtale B S hS X.obj)
+    (m : hqW.pullback U.obj.hom ⟶ hqV.pullback U.obj.hom)
+    (hfst : yoneda.map m ≫ hqV.fst U.obj.hom = hqW.fst U.obj.hom ≫ g.hom)
+    (hsnd : m ≫ hqV.snd U.obj.hom = hqW.snd U.obj.hom) :
     m = thickeningRetractionChartMap B S hS hqV hqW hg U :=
   hqV.hom_ext (hfst.trans (thickeningRetractionChartMap_fst B S hS hqV hqW hg U).symm)
     (hsnd.trans (thickeningRetractionChartMap_snd B S hS hqV hqW hg U).symm)
 
 /-- The maps of base-changed charts are natural in the chart. -/
 def thickeningRetractionChartTrans :
-    smallBaseChange B S hS qW hqW ⋙ SmallEtale.toOver B S hS X'W.1 ⟶
-      smallBaseChange B S hS qV hqV ⋙ SmallEtale.toOver B S hS X'V.1 where
+    smallBaseChange B S hS qW hqW ⋙ SmallEtale.toOver B S hS X'W.obj ⟶
+      smallBaseChange B S hS qV hqV ⋙ SmallEtale.toOver B S hS X'V.obj where
   app U := thickeningRetractionChartMap B S hS hqV hqW hg U
   naturality {U U'} k := by
-    have key : hqW.lift (hqW.fst U.1.hom) (hqW.snd U.1.hom ≫ k.hom.left)
+    have key : hqW.lift (hqW.fst U.obj.hom) (hqW.snd U.obj.hom ≫ k.hom.left)
           (representablePullback_lift_cond B S hS qW hqW k) ≫
           thickeningRetractionChartMap B S hS hqV hqW hg U' =
         thickeningRetractionChartMap B S hS hqV hqW hg U ≫
-          hqV.lift (hqV.fst U.1.hom) (hqV.snd U.1.hom ≫ k.hom.left)
+          hqV.lift (hqV.fst U.obj.hom) (hqV.snd U.obj.hom ≫ k.hom.left)
             (representablePullback_lift_cond B S hS qV hqV k) :=
       hqV.hom_ext (by simp [thickeningRetractionChartMap]) (by simp [thickeningRetractionChartMap])
     exact key
@@ -302,7 +299,7 @@ def thickeningRetractionRingMap :
     ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ)
 
 /-- The ring map over a chart is pullback along the map of base-changed charts. -/
-theorem thickeningRetractionRingMap_app_apply (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem thickeningRetractionRingMap_app_apply (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (x : (thickeningRetractionRing B S hS hqV).obj.obj U) :
     (thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U x =
       Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
@@ -329,8 +326,8 @@ theorem thickeningRetractionSection_comp_ringMap :
 `g ≫ p'_V = p'_W ≫ e`, pulling a function of `T_V` back to `U ×_X X'_V` and then along `g` is
 pulling its image in `Γ(T_W)` back to `U ×_X X'_W`. -/
 theorem thickeningRetractionRingMap_baseFunction {TV TW : BigFppfOver B S hS} {e : TW ⟶ TV}
-    {p'V : X'V.1 ⟶ yoneda.obj TV} {p'W : X'W.1 ⟶ yoneda.obj TW}
-    (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e) (U : (SmallEtale B S hS X.1)ᵒᵖ)
+    {p'V : X'V.obj ⟶ yoneda.obj TV} {p'W : X'W.obj ⟶ yoneda.obj TW}
+    (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (t : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj TV))) :
     (thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U
         (retractionBaseFunction B S hS hqV (p' := p'V) U.unop t) =
@@ -342,8 +339,8 @@ theorem thickeningRetractionRingMap_baseFunction {TV TW : BigFppfOver B S hS} {e
     apply Yoneda.fullyFaithful.map_injective
     rw [Functor.map_comp, Functor.map_comp]
     change yoneda.map (thickeningRetractionChartMap B S hS hqV hqW hg U.unop) ≫
-        yoneda.map (Yoneda.fullyFaithful.preimage (hqV.fst U.unop.1.hom ≫ p'V)) =
-      yoneda.map (Yoneda.fullyFaithful.preimage (hqW.fst U.unop.1.hom ≫ p'W)) ≫ yoneda.map e
+        yoneda.map (Yoneda.fullyFaithful.preimage (hqV.fst U.unop.obj.hom ≫ p'V)) =
+      yoneda.map (Yoneda.fullyFaithful.preimage (hqW.fst U.unop.obj.hom ≫ p'W)) ≫ yoneda.map e
     rw [Functor.FullyFaithful.map_preimage, Functor.FullyFaithful.map_preimage,
       ← Category.assoc, thickeningRetractionChartMap_fst, Category.assoc, hgp, Category.assoc]
   exact (Γ_map_toScheme_comp_apply_of_eq B S hS hm t).trans
@@ -357,9 +354,9 @@ variable {iV : X ⟶ X'V} (hiV : IsThickeningHom B S hS iV) (hV : iV ≫ qV = �
 variable {B S hS} in
 /-- The section `U ⟶ U ×_X X'` of a chart, through `X ⟶ X'`. -/
 def retractionSectionChart {X' : AlgebraicSpaces B S hS} {i : X ⟶ X'} {q : X' ⟶ X}
-    (h : i ≫ q = 𝟙 X) (hq : yoneda.relativelyRepresentable q.hom) (U : SmallEtale B S hS X.1) :
-    U.1.left ⟶ hq.pullback U.1.hom :=
-  hq.lift (U.1.hom ≫ i.hom) (𝟙 U.1.left) (by
+    (h : i ≫ q = 𝟙 X) (hq : yoneda.relativelyRepresentable q.hom) (U : SmallEtale B S hS X.obj) :
+    U.obj.left ⟶ hq.pullback U.obj.hom :=
+  hq.lift (U.obj.hom ≫ i.hom) (𝟙 U.obj.left) (by
     rw [Category.assoc, retraction_hom_comp B S hS i q h, Category.comp_id,
       CategoryTheory.Functor.map_id, Category.id_comp])
 
@@ -368,7 +365,7 @@ variable {B S hS} in
 `U ⟶ U ×_X X'`. -/
 theorem thickeningRetractionRestriction_app_apply {X' : AlgebraicSpaces B S hS} {i : X ⟶ X'}
     (hi : IsThickeningHom B S hS i) {q : X' ⟶ X} (h : i ≫ q = 𝟙 X)
-    (hq : yoneda.relativelyRepresentable q.hom) (U : SmallEtale B S hS X.1)
+    (hq : yoneda.relativelyRepresentable q.hom) (U : SmallEtale B S hS X.obj)
     (x : (thickeningRetractionRing B S hS hq).obj.obj (op U)) :
     (thickeningRetractionRestriction B S hS hi h hq).hom.app (op U) x =
       Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (retractionSectionChart h hq U)).op x :=
@@ -380,7 +377,7 @@ theorem thickeningRetractionRestriction_app_apply {X' : AlgebraicSpaces B S hS} 
 include hV in
 /-- The sections `U ⟶ U ×_X X'` commute with the map of base-changed charts, as
 `i_W ≫ g = i_V`. -/
-theorem retractionSectionChart_comp_chartMap (hig : iW ≫ g = iV) (U : SmallEtale B S hS X.1) :
+theorem retractionSectionChart_comp_chartMap (hig : iW ≫ g = iV) (U : SmallEtale B S hS X.obj) :
     retractionSectionChart hW hqW U ≫ thickeningRetractionChartMap B S hS hqV hqW hg U =
       retractionSectionChart hV hqV U := by
   have hig' : iW.hom ≫ g.hom = iV.hom := congrArg (fun t : X ⟶ X'V => t.hom) hig
@@ -408,8 +405,8 @@ open Deformation.ComplexLift Stacks.TensorByBaseModule
 
 variable (hig : iW ≫ g = iV)
   {T₀ TV TW : BigFppfOver B S hS} {τV : TV ⟶ T₀} {βV : T₀ ⟶ TV} {τW : TW ⟶ T₀} {βW : T₀ ⟶ TW}
-  {e : TW ⟶ TV} {p : X.1 ⟶ yoneda.obj T₀} {p'V : X'V.1 ⟶ yoneda.obj TV}
-  {p'W : X'W.1 ⟶ yoneda.obj TW} (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e)
+  {e : TW ⟶ TV} {p : X.obj ⟶ yoneda.obj T₀} {p'V : X'V.obj ⟶ yoneda.obj TV}
+  {p'W : X'W.obj ⟶ yoneda.obj TW} (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map e)
   (hipV : iV.hom ≫ p'V = p ≫ yoneda.map βV) (hpbV : IsPullback qV.hom p'V p (yoneda.map τV))
   (hβτV : βV ≫ τV = 𝟙 T₀)
   (hipW : iW.hom ≫ p'W = p ≫ yoneda.map βW) (hpbW : IsPullback qW.hom p'W p (yoneda.map τW))
@@ -443,9 +440,9 @@ omit [IsAffine ((BigFppfOver.toScheme B S hS).obj TV)]
 include hig hgp hje in
 /-- **On the comparison families, `g` is `f`**: `g` carries `s(a) · j_V(m)` to
 `s(a) · j_W(f m)`. -/
-theorem retractionComparisonFamily_naturality (m : M) (U : (SmallEtale B S hS X.1)ᵒᵖ)
-    (x : (SheafOfModules.unit (ringSheaf (SmallEtale.topology B S hS X.1)
-      (structureSheaf B S hS X.1 X.2))).val.obj U) :
+theorem retractionComparisonFamily_naturality (m : M) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (SheafOfModules.unit (ringSheaf (SmallEtale.topology B S hS X.obj)
+      (structureSheaf B S hS X.obj X.property))).val.obj U) :
     ((retractionComparisonFamily B S hS hiW hW hqW hipW R jW hjβW (f m)).app U).hom x =
       ((splitIdealMap (thickeningRetractionRingMap B S hS hqV hqW hg)
           (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
@@ -455,22 +452,24 @@ theorem retractionComparisonFamily_naturality (m : M) (U : (SmallEtale B S hS X.
   apply splitIdealVal_injective (thickeningRetractionSection B S hS hqW)
     (thickeningRetractionRestriction B S hS hiW hW hqW)
   change (thickeningRetractionSection B S hS hqW).hom.app U
-      (show (structureSheaf B S hS X.1 X.2).obj.obj U from x) *
+      (show (structureSheaf B S hS X.obj X.property).obj.obj U from x) *
         retractionBaseFunction B S hS hqW (p' := p'W) U.unop (jW (f m)) =
     (thickeningRetractionRingMap B S hS hqV hqW hg).hom.app U
       ((thickeningRetractionSection B S hS hqV).hom.app U
-        (show (structureSheaf B S hS X.1 X.2).obj.obj U from x) *
+        (show (structureSheaf B S hS X.obj X.property).obj.obj U from x) *
         retractionBaseFunction B S hS hqV (p' := p'V) U.unop (jV m))
   rw [map_mul, thickeningRetractionRingMap_baseFunction B S hS hqV hqW hg hgp U, hje]
   congr 1
-  exact (congrArg (fun φ => φ.hom.app U (show (structureSheaf B S hS X.1 X.2).obj.obj U from x))
+  exact (congrArg
+      (fun φ => φ.hom.app U (show (structureSheaf B S hS X.obj X.property).obj.obj U from x))
     (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)).symm
 
 include hig hgp hje in
 /-- **The identification `𝒪_X ⊗_R M ≅ ker r` of the ideal is natural**: under the
 identifications for `X'_V` and `X'_W`, the map of ideals induced by `g` is `𝒪_X ⊗_R f`. -/
 theorem retractionIdealIso_naturality :
-    (tensorByBaseModuleOfHom R (SmallEtale.topology B S hS X.1) (structureSheaf B S hS X.1 X.2)
+    (tensorByBaseModuleOfHom R (SmallEtale.topology B S hS X.obj)
+        (structureSheaf B S hS X.obj X.property)
         (SheafOfModules.unit _) (retractionCoefficientMap B S hS (p := p) R φ₀.hom)).map
         (ModuleCat.ofHom f) ≫
       (retractionIdealIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW).hom =
@@ -478,20 +477,20 @@ theorem retractionIdealIso_naturality :
       splitIdealMap (thickeningRetractionRingMap B S hS hqV hqW hg)
         (thickeningRetractionSection_comp_ringMap B S hS hqV hqW hg)
         (thickeningRetractionRingMap_comp_restriction B S hS hqV hqW hg hiV hV hiW hW hig) :=
-  tensorByBaseModuleIsoOfComparisonOfHom_naturality R (SmallEtale.topology B S hS X.1)
-    (structureSheaf B S hS X.1 X.2) (SheafOfModules.unit _)
+  tensorByBaseModuleIsoOfComparisonOfHom_naturality R (SmallEtale.topology B S hS X.obj)
+    (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
     (retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.ofHom f) _ _
     (retractionComparisonFamily_add B S hS hiV hV hqV hipV R jV hjβV)
     (retractionComparisonFamily_smul B S hS hiV hV hqV hipV jV hjβV hpbV hjsV) _
     (retractionComparisonFamily_add B S hS hiW hW hqW hipW R jW hjβW)
     (retractionComparisonFamily_smul B S hS hiW hW hqW hipW jW hjβW hpbW hjsW) _
     (generate_isAffine_chart_mem B S hS X)
-    (fun U hU => (bijective_comparisonApp_iff R (SmallEtale.topology B S hS X.1)
-      (structureSheaf B S hS X.1 X.2) (SheafOfModules.unit _)
+    (fun U hU => (bijective_comparisonApp_iff R (SmallEtale.topology B S hS X.obj)
+      (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
       (retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.of R M) _ _ _ _ (op U)).mpr
       (bijective_retractionComparison hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV U hU))
-    (fun U hU => (bijective_comparisonApp_iff R (SmallEtale.topology B S hS X.1)
-      (structureSheaf B S hS X.1 X.2) (SheafOfModules.unit _)
+    (fun U hU => (bijective_comparisonApp_iff R (SmallEtale.topology B S hS X.obj)
+      (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
       (retractionCoefficientMap B S hS (p := p) R φ₀.hom) (ModuleCat.of R N) _ _ _ _ (op U)).mpr
       (bijective_retractionComparison hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW U hU))
     (retractionComparisonFamily_naturality B S hS hqV hqW hg hiV hV hiW hW hig hgp hipV hipW R
@@ -506,8 +505,8 @@ theorem thickeningRetractionRingIso_naturality :
         (thickeningRetractionRingIso hiW hW hipW hpbW hβτW jW hjβW hjsW hjinjW hjkerW hjsqW).hom =
       (thickeningRetractionRingIso hiV hV hipV hpbV hβτV jV hjβV hjsV hjinjV hjkerV hjsqV).hom ≫
         sqZeroExtSheafAnySiteMap
-          ((tensorByBaseModuleOfHom R (SmallEtale.topology B S hS X.1)
-            (structureSheaf B S hS X.1 X.2) (SheafOfModules.unit _)
+          ((tensorByBaseModuleOfHom R (SmallEtale.topology B S hS X.obj)
+            (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
             (retractionCoefficientMap B S hS (p := p) R φ₀.hom)).map (ModuleCat.ofHom f)) := by
   have hI := retractionIdealIso_naturality B S hS hqV hqW hg hiV hV hiW hW hig hgp hipV hpbV hβτV
     hipW hpbW hβτW R φ₀ jV hjβV hjsV hjinjV hjkerV jW hjβW hjsW hjinjW hjkerW f hje
@@ -553,10 +552,10 @@ theorem dualNumbersIdealInclusion_naturality {V W : SiteModule k B} (f : V ⟶ W
   exact congrArg (squareZeroSectionsEquiv k B S hS toS W) (TrivSqZeroExt.map_inr f.hom.hom v).symm
 
 variable {k B S hS toS hk} {V W : SiteModule k B} (f : V ⟶ W)
-  (p : X.1 ⟶ yoneda.obj (algebraOver k B S hS toS hk))
-  {p'V : X'V.1 ⟶ yoneda.obj (squareZeroOver k B S hS toS V)}
+  (p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk))
+  {p'V : X'V.obj ⟶ yoneda.obj (squareZeroOver k B S hS toS V)}
   {τV : squareZeroOver k B S hS toS V ⟶ algebraOver k B S hS toS hk}
-  {p'W : X'W.1 ⟶ yoneda.obj (squareZeroOver k B S hS toS W)}
+  {p'W : X'W.obj ⟶ yoneda.obj (squareZeroOver k B S hS toS W)}
   {τW : squareZeroOver k B S hS toS W ⟶ algebraOver k B S hS toS hk}
 
 include hV hW in
@@ -576,8 +575,8 @@ theorem squareZeroRetractionRingIso_naturality
     (hgp : g.hom ≫ p'V = p'W ≫ yoneda.map (squareZeroOverMap k B S hS toS f)) :
     (squareZeroRetractionRingIso hiV hV hipV hpbV hβτV).hom ≫
         sqZeroExtSheafAnySiteMap
-          ((tensorByBaseModuleOfHom k (SmallEtale.topology B S hS X.1)
-            (structureSheaf B S hS X.1 X.2) (SheafOfModules.unit _)
+          ((tensorByBaseModuleOfHom k (SmallEtale.topology B S hS X.obj)
+            (structureSheaf B S hS X.obj X.property) (SheafOfModules.unit _)
             (squareZeroCoefficientMap k B S hS toS hk p)).map f.hom) =
       thickeningRetractionRingMap B S hS hqV hqW hg ≫
         (squareZeroRetractionRingIso hiW hW hipW hpbW hβτW).hom :=
@@ -602,10 +601,10 @@ theorem squareZeroRetractionRingIso_naturality
 section Field
 
 variable {k : Type u} [Field k] {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))}
-  {V W : FGModuleCat.{u} k} (f : V ⟶ W) (p : X.1 ⟶ yoneda.obj (algebraOver k B S hS toS hk))
-  {p'V : X'V.1 ⟶ yoneda.obj (squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V))}
+  {V W : FGModuleCat.{u} k} (f : V ⟶ W) (p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk))
+  {p'V : X'V.obj ⟶ yoneda.obj (squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V))}
   {τV : squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V) ⟶ algebraOver k B S hS toS hk}
-  {p'W : X'W.1 ⟶ yoneda.obj (squareZeroOver k B S hS toS ((fgSiteModule B hk).obj W))}
+  {p'W : X'W.obj ⟶ yoneda.obj (squareZeroOver k B S hS toS ((fgSiteModule B hk).obj W))}
   {τW : squareZeroOver k B S hS toS ((fgSiteModule B hk).obj W) ⟶ algebraOver k B S hS toS hk}
 
 include hV hW in

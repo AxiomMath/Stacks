@@ -161,7 +161,7 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
   have hD'thick : ∀ ⦃i j : Λ'⦄ (f : i ⟶ j),
       IsThickening ((BigFppfOver.toScheme B S hS).map (D'.map f)) := fun _ _ f ↦ hD _
   set o' : Λ' := ⟨o, le_refl o⟩
-  have ho' : ∀ i : Λ', o' ≤ i := fun i ↦ i.2
+  have ho' : ∀ i : Λ', o' ≤ i := fun i ↦ i.property
   set E : Λ' ⥤ FppfSheaf B S hS := D' ⋙ Sheaf.sheafifiedYoneda J
   -- the colimit over the up-set is the colimit over `Λ`
   have hcolim : Nonempty (Z ≅ colimit E) := by
@@ -170,8 +170,8 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
     exact ⟨eZ.trans (hc.coconePointUniqueUpToIso (colimit.isColimit E))⟩
   -- the chart index: the affine opens of the least stage
   set W : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (D'.obj o')
-  set V : ULift.{u + 1, u} W.affineOpens → W.Opens := fun k ↦ (k.down.1 : W.Opens)
-  have hVaff : ∀ k, IsAffineOpen (V k) := fun k ↦ k.down.2
+  set V : ULift.{u + 1, u} W.affineOpens → W.Opens := fun k ↦ (k.down.val : W.Opens)
+  have hVaff : ∀ k, IsAffineOpen (V k) := fun k ↦ k.down.property
   have hVtop : (⨆ k, V k) = ⊤ := by
     refine eq_top_iff.mpr fun x _ ↦ ?_
     obtain ⟨A, hA⟩ := exists_mem_of_iSup_eq_top (iSup_affineOpens_eq_top W) x

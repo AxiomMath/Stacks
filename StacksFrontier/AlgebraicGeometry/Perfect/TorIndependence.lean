@@ -277,11 +277,11 @@ private lemma torIndependent_at_affine_points_iff
     let p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal
     let q := (hV.primeIdealOf ⟨y, hy⟩).asIdeal
     letI : p.LiesOver r := ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE
-      W hW U hU hUW hx).1).symm⟩
+      W hW U hU hUW hx).asIdeal).symm⟩
     letI : q.LiesOver r := ⟨
       (congrArg (fun z : W ↦ (hW.primeIdealOf z).asIdeal)
         (Subtype.ext hxy)).trans
-        (congr($(IsAffineOpen.comap_primeIdealOf_appLE W hW V hV hVW hy).1).symm)⟩
+        (congr($(IsAffineOpen.comap_primeIdealOf_appLE W hW V hV hVW hy).asIdeal).symm)⟩
     letI : Algebra (Localization.AtPrime r) (Localization.AtPrime p) :=
       Localization.AtPrime.algebraOfLiesOver r p
     letI : Algebra (Localization.AtPrime r) (Localization.AtPrime q) :=
@@ -472,10 +472,10 @@ theorem torIndependent_tfae {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
         RingTheory.TorIndependence.TorIndependent (Localization.AtPrime r.asIdeal)
           (Localization.AtPrime p.asIdeal) (Localization.AtPrime q.asIdeal) := by
       intro r p q hp hq
-      let x : X := (hU.isoSpec.inv.base p).1
-      let y : Y := (hV.isoSpec.inv.base q).1
-      have hx : x ∈ U := (hU.isoSpec.inv.base p).2
-      have hy : y ∈ V := (hV.isoSpec.inv.base q).2
+      let x : X := (hU.isoSpec.inv.base p).val
+      let y : Y := (hV.isoSpec.inv.base q).val
+      have hx : x ∈ U := (hU.isoSpec.inv.base p).property
+      have hy : y ∈ V := (hV.isoSpec.inv.base q).property
       have hpU : hU.primeIdealOf ⟨x, hx⟩ = p :=
         congrArg (fun k : Scheme.Hom (Spec Γ(X, U)) (Spec Γ(X, U)) ↦ k.base p)
           hU.isoSpec.inv_hom_id
@@ -514,17 +514,19 @@ theorem torIndependent_tfae {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) :
   tfae_have 2 → 3 := by
     intro h
     let I := S.affineOpens
-    refine ⟨I, fun i ↦ i.1, ?_, fun i ↦ i.2, fun i ↦ ?_⟩
+    refine ⟨I, fun i ↦ i.val, ?_, fun i ↦ i.property, fun i ↦ ?_⟩
     · simpa [I] using iSup_affineOpens_eq_top S
     let J := {U : X.affineOpens // (U : X.Opens) ≤ f ⁻¹ᵁ (i : S.Opens)}
     let K := {V : Y.affineOpens // (V : Y.Opens) ≤ g ⁻¹ᵁ (i : S.Opens)}
-    refine ⟨J, fun j ↦ j.1.1, le_antisymm (iSup_le fun j ↦ j.2) fun x hx ↦ ?_, fun j ↦ j.1.2,
-      K, fun k ↦ k.1.1, le_antisymm (iSup_le fun k ↦ k.2) fun y hy ↦ ?_, fun k ↦ k.1.2,
-      fun j k ↦ h _ j.1.2 _ k.1.2 i.1 i.2 j.2 k.2⟩
+    refine ⟨J, fun j ↦ j.val.val, le_antisymm (iSup_le fun j ↦ j.property) fun x hx ↦ ?_,
+        fun j ↦ j.val.property,
+      K, fun k ↦ k.val.val, le_antisymm (iSup_le fun k ↦ k.property) fun y hy ↦ ?_,
+          fun k ↦ k.val.property,
+      fun j k ↦ h _ j.val.property _ k.val.property i.val i.property j.property k.property⟩
     · obtain ⟨U, hU, hxU, hsub⟩ := exists_isAffineOpen_mem_and_subset hx
-      exact le_iSup (fun j : J ↦ (j.1 : X.Opens)) ⟨⟨U, hU⟩, hsub⟩ hxU
+      exact le_iSup (fun j : J ↦ (j.val : X.Opens)) ⟨⟨U, hU⟩, hsub⟩ hxU
     · obtain ⟨V, hV, hyV, hsub⟩ := exists_isAffineOpen_mem_and_subset hy
-      exact le_iSup (fun k : K ↦ (k.1 : Y.Opens)) ⟨⟨V, hV⟩, hsub⟩ hyV
+      exact le_iSup (fun k : K ↦ (k.val : Y.Opens)) ⟨⟨V, hV⟩, hsub⟩ hyV
   tfae_have 3 → 1 := by
     intro h x y hxy
     obtain ⟨I, W, hcover, hWaff, hdata⟩ := h

@@ -167,14 +167,14 @@ theorem exists_compactCover_refines {X : Type u} [TopologicalSpace X]
         exact Set.mem_iUnion.mpr ⟨i, hi⟩)
   refine ⟨{ ι := ULift.{u, 0} { j // j ∈ Jf }
             carrier := U
-            obj := fun j => ⟨W j.down.1, hWopen _ j.down.2⟩
+            obj := fun j => ⟨W j.down.val, hWopen _ j.down.property⟩
             iSup_eq := ?_ },
-    ⟨Finite.of_equiv _ Equiv.ulift.symm, hU, fun j => hWcomp _ j.down.2⟩, rfl, hV.symm, ?_⟩
+    ⟨Finite.of_equiv _ Equiv.ulift.symm, hU, fun j => hWcomp _ j.down.property⟩, rfl, hV.symm, ?_⟩
   · apply Opens.ext
     rw [Opens.coe_iSup, hWeq]
     ext x
     simp
-  · exact fun j => hWref _ j.down.2
+  · exact fun j => hWref _ j.down.property
 
 /-! ### The Čech complex of a quasi-compact cover commutes with filtered colimits -/
 

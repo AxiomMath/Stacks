@@ -134,7 +134,7 @@ theorem injective_eval₂_chartUnit (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m
   have hli := (linearIndependent_chartUnit_zpow hc hb hcb).comp (fun n : ℕ => (n : ℤ))
     Nat.cast_injective
   refine (injective_iff_map_eq_zero _).mpr fun P hP => ?_
-  refine Polynomial.ext fun n => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun n => ?_
   rw [Polynomial.coeff_zero]
   by_cases hn : n ∈ P.support
   · refine linearIndependent_iff'.mp hli P.support P.coeff ?_ n hn
@@ -169,14 +169,14 @@ theorem bijective_polyHom (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) (hcb : c
           (proj_eq_zero_of_mem_truncation 𝒜 (by omega) ha))
       obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le hle
       obtain ⟨z, hz⟩ := exists_mk_eq_chartUnit_zpow_mul hc hb hcb
-        (DirectSum.decompose 𝒜 a e).2 k
+        (DirectSum.decompose 𝒜 a e).property k
       refine ⟨Polynomial.C z * X ^ j, ?_⟩
       have hexp : ((e : ℕ) : ℤ) - (k : ℤ) * (2 * (m : ℤ) + 1) = (j : ℤ) := by
         rw [hj]; push_cast; ring
       rw [hz, hexp, zpow_natCast, Units.val_pow_eq_pow_val, map_mul, map_pow,
         coe_eval₂RingHom, eval₂_C, eval₂_X, HomogeneousLocalization.algebraMap_apply, mul_comm]
     choose P hP using hpoly
-    refine ⟨∑ e ∈ (DFinsupp.support (DirectSum.decompose 𝒜 a)).attach, P e.1 e.2, hρinj ?_⟩
+    refine ⟨∑ e ∈ (DFinsupp.support (DirectSum.decompose 𝒜 a)).attach, P e.val e.property, hρinj ?_⟩
     rw [← RingHom.comp_apply, hcomp, map_sum, awayToLocalization_awayElt]
     simp only [hP]
     rw [Finset.sum_attach (DFinsupp.support (DirectSum.decompose 𝒜 a))

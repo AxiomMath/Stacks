@@ -77,7 +77,8 @@ theorem exists_affine_etale_charts_of_isPullback {X : CurveFamily B hZ}
   choose t₀ ht₀ using hmem
   choose A hA htA _ using fun u : 𝒯.obj V =>
     exists_isAffineOpen_mem_and_subset (X := 𝒯.obj (T₀ u)) (x := t₀ u) (U := ⊤) trivial
-  have hAc : ∀ u, B.Contains (A u).toScheme := fun u => B.contains_of_mono (A u).ι (T₀ u).left.2
+  have hAc : ∀ u, B.Contains (A u).toScheme := fun u =>
+    B.contains_of_mono (A u).ι (T₀ u).left.property
   let T : 𝒯.obj V → BigFppfOver B integerBase hZ := fun u =>
     BigFppfOver.siteObjectOver B integerBase hZ (T₀ u) (hAc u) (A u).ι
   let ι : ∀ u, T u ⟶ T₀ u := fun u =>

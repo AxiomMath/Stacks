@@ -194,11 +194,11 @@ private theorem map_tensorProductSubmodule_mem {Q : Type u} [CommRing Q]
   refine (map_add ψ x y) ▸ K.add_mem ?_ ?_
   · obtain ⟨w, rfl⟩ := hx
     induction w using TensorProduct.inductionOn with
-    | tmul a c => exact hmul a c ▸ K.mul_mem_right _ (hP a a.2)
+    | tmul a c => exact hmul a c ▸ K.mul_mem_right _ (hP a a.property)
     | add x y hx hy => simpa only [map_add] using K.add_mem hx hy
   · obtain ⟨w, rfl⟩ := hy
     induction w using TensorProduct.inductionOn with
-    | tmul a c => exact hmul a c ▸ K.mul_mem_left _ (hO c c.2)
+    | tmul a c => exact hmul a c ▸ K.mul_mem_left _ (hO c c.property)
     | add x y hx hy => simpa only [map_add] using K.add_mem hx hy
 
 end TensorQuotient
@@ -259,23 +259,24 @@ def ContinuousHom.ofStages (D : QuotientSystem 𝔅 S hS A) (E : QuotientSystem 
     (f : A →+* C) (hf : Continuous f)
     (H : ∀ K : { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I },
       ∃ (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
-        (h : J.1 ≤ Ideal.comap f K.1),
-        Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 f h)) ≫ D.overS J = E.overS K) :
+        (h : J.val ≤ Ideal.comap f K.val),
+        Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val f h)) ≫ D.overS J = E.overS K) :
     ContinuousHom D E where
   toRingHom := f
   continuous := hf
   overS J K h := by
     obtain ⟨J', h', e⟩ := H K
     let L : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
-      ⟨J.1 ⊓ J'.1, TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right J.2 J'.2.1⟩
+      ⟨J.val ⊓ J'.val,
+          TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right J.property J'.property.1⟩
     have hcompL : ∀ (M : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
-        (hLM : L.1 ≤ M.1) (hM : M.1 ≤ Ideal.comap f K.1),
-        Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 f hM)) ≫ D.overS M =
-          Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 f (hLM.trans hM))) ≫
+        (hLM : L.val ≤ M.val) (hM : M.val ≤ Ideal.comap f K.val),
+        Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val f hM)) ≫ D.overS M =
+          Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val f (hLM.trans hM))) ≫
             D.overS L := by
       intro M hLM hM
-      have hfac : (Ideal.quotientMap K.1 f hM).comp (Ideal.Quotient.factor hLM) =
-          Ideal.quotientMap K.1 f (hLM.trans hM) := by
+      have hfac : (Ideal.quotientMap K.val f hM).comp (Ideal.Quotient.factor hLM) =
+          Ideal.quotientMap K.val f (hLM.trans hM) := by
         refine Ideal.Quotient.ringHom_ext ?_
         ext a
         rfl
@@ -297,16 +298,16 @@ def ContinuousHom.ofComp' {D : QuotientSystem 𝔅 S hS A} {E : QuotientSystem �
   overS J K h := by
     obtain ⟨I, hIJ⟩ :=
       exists_isWeakIdealOfDefinition_le_comap hA.1 g.toRingHom g.continuous J
-    have hIK : I.1 ≤ Ideal.comap fg.toRingHom K.1 := by
+    have hIK : I.val ≤ Ideal.comap fg.toRingHom K.val := by
       rw [hfg]
       exact fun x hx => h (hIJ hx)
-    have hcomp : (Ideal.quotientMap K.1 f h).comp
-        (Ideal.quotientMap J.1 g.toRingHom hIJ) =
-        Ideal.quotientMap K.1 fg.toRingHom hIK := by
+    have hcomp : (Ideal.quotientMap K.val f h).comp
+        (Ideal.quotientMap J.val g.toRingHom hIJ) =
+        Ideal.quotientMap K.val fg.toRingHom hIK := by
       refine Ideal.Quotient.ringHom_ext ?_
       ext x
-      change Ideal.Quotient.mk K.1 (f (g.toRingHom x)) =
-        Ideal.Quotient.mk K.1 (fg.toRingHom x)
+      change Ideal.Quotient.mk K.val (f (g.toRingHom x)) =
+        Ideal.Quotient.mk K.val (fg.toRingHom x)
       rw [hfg]
       rfl
     rw [← g.overS I J hIJ, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
@@ -458,59 +459,59 @@ theorem exists_formalSpectrum_completedTensorProduct_compatible {X Y Z : FppfShe
   have hJ₀ : TopologicalRing.IsWeakIdealOfDefinition J₀ := hB.1.choose_spec
   let pair : ∀ _L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I },
       Ideal A × Ideal B := fun L =>
-    (I₀ ⊓ Ideal.comap aToT L.1, J₀ ⊓ Ideal.comap bToT L.1)
+    (I₀ ⊓ Ideal.comap aToT L.val, J₀ ⊓ Ideal.comap bToT L.val)
   have pair_weak (L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I }) :
       TopologicalRing.IsWeakIdealOfDefinition (pair L).1 ∧
         TopologicalRing.IsWeakIdealOfDefinition (pair L).2 :=
     ⟨TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right hI₀
-        (L.2.1.preimage haToTcont),
+        (L.property.1.preimage haToTcont),
       TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right hJ₀
-        (L.2.1.preimage hbToTcont)⟩
+        (L.property.1.preimage hbToTcont)⟩
   have pair_le (L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I }) :
       TopologicalRing.tensorProductSubmodule ((pair L).1.restrictScalars C)
-          ((pair L).2.restrictScalars C) ≤ (Ideal.comap coeT L.1).restrictScalars C := by
-    exact map_tensorProductSubmodule_mem coeT L.1
+          ((pair L).2.restrictScalars C) ≤ (Ideal.comap coeT L.val).restrictScalars C := by
+    exact map_tensorProductSubmodule_mem coeT L.val
       (fun a ha => (Ideal.mem_inf.mp ha).2) (fun b hb => (Ideal.mem_inf.mp hb).2)
   have pair_mono (L M : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I })
-      (hLM : L.1 ≤ M.1) : (pair L).1 ≤ (pair M).1 ∧ (pair L).2 ≤ (pair M).2 :=
+      (hLM : L.val ≤ M.val) : (pair L).1 ≤ (pair M).1 ∧ (pair L).2 ≤ (pair M).2 :=
     ⟨inf_le_inf le_rfl (Ideal.comap_mono hLM), inf_le_inf le_rfl (Ideal.comap_mono hLM)⟩
   have stageFactor : ∀ L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I },
-      ∃ φ : (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2) →ₐ[C] (T ⧸ L.1),
+      ∃ φ : (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2) →ₐ[C] (T ⧸ L.val),
         φ.comp (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ C (pair L).1)
-            (Ideal.Quotient.mkₐ C (pair L).2)) = (Ideal.Quotient.mkₐ C L.1).comp coeTAlg ∧
+            (Ideal.Quotient.mkₐ C (pair L).2)) = (Ideal.Quotient.mkₐ C L.val).comp coeTAlg ∧
           Function.Surjective φ := by
     intro L
-    let fQ : A →ₐ[C] (T ⧸ L.1) := (Ideal.Quotient.mkₐ C L.1).comp aToTAlg
-    let gQ : B →ₐ[C] (T ⧸ L.1) := (Ideal.Quotient.mkₐ C L.1).comp bToTAlg
+    let fQ : A →ₐ[C] (T ⧸ L.val) := (Ideal.Quotient.mkₐ C L.val).comp aToTAlg
+    let gQ : B →ₐ[C] (T ⧸ L.val) := (Ideal.Quotient.mkₐ C L.val).comp bToTAlg
     have hψeq : (Algebra.TensorProduct.lift fQ gQ (fun _ _ => Commute.all _ _)).toRingHom =
-        (Ideal.Quotient.mk L.1).comp coeT := by
+        (Ideal.Quotient.mk L.val).comp coeT := by
       refine RingHom.ext fun x => ?_
       induction x using TensorProduct.inductionOn with
       | tmul a b =>
           change Algebra.TensorProduct.lift fQ gQ (fun _ _ => Commute.all _ _)
             (a ⊗ₜ[C] b) = _
           rw [Algebra.TensorProduct.lift_tmul]
-          change Ideal.Quotient.mk L.1 (aToT a) * Ideal.Quotient.mk L.1 (bToT b) =
-            Ideal.Quotient.mk L.1 (coeT (a ⊗ₜ[C] b))
+          change Ideal.Quotient.mk L.val (aToT a) * Ideal.Quotient.mk L.val (bToT b) =
+            Ideal.Quotient.mk L.val (coeT (a ⊗ₜ[C] b))
           rw [← map_mul]
-          exact congrArg (Ideal.Quotient.mk L.1) (hmul_include a b)
+          exact congrArg (Ideal.Quotient.mk L.val) (hmul_include a b)
       | add x y hx hy => rw [map_add, map_add, hx, hy]
     have hψ : Function.Surjective
         (Algebra.TensorProduct.lift fQ gQ (fun _ _ => Commute.all _ _)) := by
       intro z
-      obtain ⟨x, hx⟩ := surjective_quotientMk_coe (R := A ⊗[C] B) L.2.1 z
+      obtain ⟨x, hx⟩ := surjective_quotientMk_coe (R := A ⊗[C] B) L.property.1 z
       refine ⟨(x : A ⊗[C] B), ?_⟩
       change (Algebra.TensorProduct.lift fQ gQ (fun _ _ => Commute.all _ _)).toRingHom x = _
       rw [hψeq]
       exact hx
     have hIzero : ∀ a ∈ (pair L).1, fQ a = 0 := by
       intro a ha
-      change Ideal.Quotient.mk L.1 (aToT a) = 0
+      change Ideal.Quotient.mk L.val (aToT a) = 0
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (pair_le L (tensorProductSubmodule_includeLeft_mem
         (R := C) (I := (pair L).1) (J := (pair L).2) ha))
     have hJzero : ∀ b ∈ (pair L).2, gQ b = 0 := by
       intro b hb
-      change Ideal.Quotient.mk L.1 (bToT b) = 0
+      change Ideal.Quotient.mk L.val (bToT b) = 0
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (pair_le L (tensorProductSubmodule_includeRight_mem
         (R := C) (I := (pair L).1) (J := (pair L).2) hb))
     obtain ⟨φ, hfactor, hφ⟩ := exists_tensorQuotientAlgHom fQ gQ hIzero hJzero hψ
@@ -526,7 +527,7 @@ theorem exists_formalSpectrum_completedTensorProduct_compatible {X Y Z : FppfShe
       { I : Ideal B // TopologicalRing.IsWeakIdealOfDefinition I } :=
     fun L => ⟨(pair L).2, (pair_weak L).2⟩
   let stageMap' : ∀ L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I },
-      (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2) →ₐ[C] (T ⧸ L.1) :=
+      (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2) →ₐ[C] (T ⧸ L.val) :=
     fun L => Classical.choose (stageFactor L)
   let quotientMk : ∀ L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I },
       (A ⊗[C] B) →ₐ[C] (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2) :=
@@ -553,34 +554,34 @@ theorem exists_formalSpectrum_completedTensorProduct_compatible {X Y Z : FppfShe
           Ideal.Quotient.factor_mk]
     | add x y hx hy => rw [map_add, map_add, hx, hy]
   have stageMap_transition (L M : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I })
-      (hLM : L.1 ≤ M.1) :
+      (hLM : L.val ≤ M.val) :
       (Ideal.Quotient.factorₐ C hLM).comp (stageMap' L) =
         (stageMap' M).comp (stageTransition L M (pair_mono L M hLM).1 (pair_mono L M hLM).2) := by
     refine (AlgHom.cancel_right (quotientMk_surjective L)).1 ?_
     calc _ = (Ideal.Quotient.factorₐ C hLM).comp ((stageMap' L).comp (quotientMk L)) := by
           simp [AlgHom.comp_assoc]
-      _ = (Ideal.Quotient.factorₐ C hLM).comp ((Ideal.Quotient.mkₐ C L.1).comp coeTAlg) :=
+      _ = (Ideal.Quotient.factorₐ C hLM).comp ((Ideal.Quotient.mkₐ C L.val).comp coeTAlg) :=
           congrArg (fun ψ => (Ideal.Quotient.factorₐ C hLM).comp ψ)
             (Classical.choose_spec (stageFactor L)).1
-      _ = (Ideal.Quotient.mkₐ C M.1).comp coeTAlg := by
+      _ = (Ideal.Quotient.mkₐ C M.val).comp coeTAlg := by
           rw [← AlgHom.comp_assoc, Ideal.Quotient.factorₐ_comp_mk]
       _ = (stageMap' M).comp (quotientMk M) := (Classical.choose_spec (stageFactor M)).1.symm
       _ = _ := by
           rw [← stageTransition_comp L M (pair_mono L M hLM).1 (pair_mono L M hLM).2,
             AlgHom.comp_assoc]
   have inSite : ∀ L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I },
-      𝔅.Contains (Spec (.of (T ⧸ L.1))) := fun L =>
+      𝔅.Contains (Spec (.of (T ⧸ L.val))) := fun L =>
     contains_spec_of_surjective 𝔅 (stageMap' L).toRingHom
       (Classical.choose_spec (stageFactor L)).2
       (contains_spec_tensorProduct 𝔅 (DA.inSite (stageA L)) (DB.inSite (stageB L)))
   let overS : ∀ L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec (.of (T ⧸ L.1)) ⟶ S := fun L =>
+      Spec (.of (T ⧸ L.val)) ⟶ S := fun L =>
     Spec.map (CommRingCat.ofHom ((stageMap' L).toRingHom)) ≫
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         (A ⧸ (pair L).1) →+* (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2))) ≫
       DA.overS (stageA L)
   have overS_compatible : ∀ (L M : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I })
-      (hLM : L.1 ≤ M.1),
+      (hLM : L.val ≤ M.val),
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hLM)) ≫ overS L = overS M := by
     intro L M hLM
     have hI := (pair_mono L M hLM).1
@@ -629,10 +630,10 @@ theorem exists_formalSpectrum_completedTensorProduct_compatible {X Y Z : FppfShe
   have haStage (L : { I : Ideal T // TopologicalRing.IsWeakIdealOfDefinition I }) :
       (stageMap' L).toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom :
           (A ⧸ (pair L).1) →+* (A ⧸ (pair L).1) ⊗[C] (B ⧸ (pair L).2)) =
-        Ideal.quotientMap L.1 aToT
-          (show (pair L).1 ≤ Ideal.comap aToT L.1 from inf_le_right) := by
+        Ideal.quotientMap L.val aToT
+          (show (pair L).1 ≤ Ideal.comap aToT L.val from inf_le_right) := by
     ext a
-    have H := congrArg (fun k : (A ⊗[C] B) →ₐ[C] (T ⧸ L.1) => k (a ⊗ₜ[C] (1 : B)))
+    have H := congrArg (fun k : (A ⊗[C] B) →ₐ[C] (T ⧸ L.val) => k (a ⊗ₜ[C] (1 : B)))
       (Classical.choose_spec (stageFactor L)).1
     simpa [stageMap', Algebra.TensorProduct.includeLeftRingHom,
       Algebra.TensorProduct.includeLeft_apply, aToT, coeTAlg, coeT] using H

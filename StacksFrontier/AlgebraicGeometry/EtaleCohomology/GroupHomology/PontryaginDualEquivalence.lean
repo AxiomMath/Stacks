@@ -136,7 +136,7 @@ theorem discreteEvaluationHom_bijective (M : ContinuousGModule.{u, v} G) :
 def discreteEvaluationAppIso (M : ContinuousGModule.{u, v} G) :
     M ≅ discreteDualObj G (compactDualObj G M) :=
   isoOfAddEquiv (AddEquiv.ofBijective _ (discreteEvaluationHom_bijective G M))
-    (((gModuleHomEquiv G _ _) ((discreteEvaluation G).app M)).2)
+    (((gModuleHomEquiv G _ _) ((discreteEvaluation G).app M)).property)
 
 /-- The isomorphism `discreteEvaluationAppIso` is the evaluation map. -/
 lemma discreteEvaluationAppIso_hom (M : ContinuousGModule.{u, v} G) :

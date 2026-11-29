@@ -100,18 +100,18 @@ theorem topologicalKrullDim_fiber_eq_of_isPullback {X' X S' S : Scheme.{u}}
     fun q t => Equiv.iSup_congr (q.fiberHomeo t) fun _ => by simp
   rw [hs f' s', hs f (g s')]
   refine le_antisymm (iSup_le fun w' => ?_) (iSup_le fun w => ?_)
-  · have hw' : f' w'.1 = s' := Set.mem_singleton_iff.mp w'.2
-    have hcomm : f (g' w'.1) = g s' := by
-      simpa [hw'] using congrArg (fun k : X' ⟶ S => k w'.1) h.w
-    refine le_iSup_of_le (⟨g' w'.1, hcomm⟩ : (f : X → S) ⁻¹' {g s'}) (le_of_eq ?_)
-    rw [topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f' s' w'.1 hw',
-      topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f (g s') (g' w'.1) hcomm]
-    exact topologicalKrullDimAt_fiber_eq_of_isPullback h w'.1
-  · have hw : f w.1 = g s' := Set.mem_singleton_iff.mp w.2
-    obtain ⟨x', hx', hs'⟩ := Scheme.exists_preimage_of_isPullback h w.1 s' hw
+  · have hw' : f' w'.val = s' := Set.mem_singleton_iff.mp w'.property
+    have hcomm : f (g' w'.val) = g s' := by
+      simpa [hw'] using congrArg (fun k : X' ⟶ S => k w'.val) h.w
+    refine le_iSup_of_le (⟨g' w'.val, hcomm⟩ : (f : X → S) ⁻¹' {g s'}) (le_of_eq ?_)
+    rw [topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f' s' w'.val hw',
+      topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f (g s') (g' w'.val) hcomm]
+    exact topologicalKrullDimAt_fiber_eq_of_isPullback h w'.val
+  · have hw : f w.val = g s' := Set.mem_singleton_iff.mp w.property
+    obtain ⟨x', hx', hs'⟩ := Scheme.exists_preimage_of_isPullback h w.val s' hw
     have hx's : f' x' = s' := by simpa using hs'
     refine le_iSup_of_le (⟨x', hx's⟩ : (f' : X' → S') ⁻¹' {s'}) (le_of_eq ?_)
-    rw [topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f (g s') w.1 hw,
+    rw [topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f (g s') w.val hw,
       topologicalKrullDimAt_fiberHomeo_symm_eq_asFiber f' s' x' hx's,
       topologicalKrullDimAt_fiber_eq_of_isPullback h x', hx']
 

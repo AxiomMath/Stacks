@@ -428,7 +428,7 @@ theorem fiber_isGroupoid
         (Functor.Fiber.fiberInclusion
           (p := (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)) (S := U)).obj b :=
       Functor.Fiber.fiberInclusion.map f with hφ
-    have hb : IsIso (Hom.base φ) := isIso_base_of_isHomLift φ f.2
+    have hb : IsIso (Hom.base φ) := isIso_base_of_isHomLift φ f.property
     have ha : IsIso (Hom.ambient φ) := hiso _ _ φ hb
     have hf : IsIso φ := isIso_of_isIso_components φ
     have hinv : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift (𝟙 U) (inv φ) := by

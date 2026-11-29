@@ -169,7 +169,7 @@ theorem isIso_colimitDesc_cohomologyCocone [Nonempty I] [IsDirected I (· ≤ ·
         (hp' j.unop) _ n y))
   exact (Stacks.Cohomology.ColimitLongExact.isIso_colimitDesc_iff _).2
     ⟨IsColimit.ofWhiskerEquivalence e
-      ((IsColimit.precomposeHomEquiv α c').1 (IsColimit.ofIsoColimit h iso))⟩
+      ((IsColimit.precomposeHomEquiv α c').toFun (IsColimit.ofIsoColimit h iso))⟩
 
 end Stacks.EtaleCohomology.ColimitBaseChange
 

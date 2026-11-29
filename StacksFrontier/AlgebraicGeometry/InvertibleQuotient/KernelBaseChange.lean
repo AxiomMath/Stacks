@@ -278,7 +278,7 @@ injective. -/
 theorem mono_pullback_map_kernel_ι (E : X.Modules) (Q : InvertibleQuotient X E) :
     Mono ((Scheme.Modules.pullback g).map (kernel.ι Q.q)) := by
   have hq : Epi Q.q := Q.epi
-  have hinv : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 Q.L :=
+  have hinv : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property Q.L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr Q.invertible
   exact Stacks.RingedSpace.mono_modulePullback_map_kernel_ι_of_isSplitEpi_stalk
     g.toLRSHom.toShHom Q.q

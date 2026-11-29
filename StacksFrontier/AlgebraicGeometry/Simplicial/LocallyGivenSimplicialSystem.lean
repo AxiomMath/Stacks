@@ -57,6 +57,18 @@ assembles the `E_U` into a cartesian simplicial system of the derived category o
 * [Stacks Project, Tag 09WK](https://stacks.math.columbia.edu/tag/09WK)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance]
+  CategoryTheory.SimplicialSemiRepresentable.hasLeftDerivedFunctor_transition
+attribute [local instance] CategoryTheory.SimplicialSemiRepresentable.summandRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSemiRepresentable.summandRestriction_preservesFiniteColimits
+attribute [local instance]
+  CategoryTheory.SimplicialSemiRepresentable.summandRestriction_preservesFiniteLimits
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -355,19 +367,27 @@ def summandRestrictionB (n : SimplexCategory) (i : (L.obj (op n)).I) :
   summandRestriction X (G.image L) n i
 
 /-- Restriction to a summand is additive. -/
-instance summandRestrictionB_additive (n : SimplexCategory) (i : (L.obj (op n)).I) :
+theorem summandRestrictionB_additive (n : SimplexCategory) (i : (L.obj (op n)).I) :
     (G.summandRestrictionB L n i).Additive :=
   summandRestriction_additive X (G.image L) n i
 
+attribute [local instance] AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_additive
+
 /-- Restriction to a summand is left exact. -/
-instance summandRestrictionB_preservesFiniteLimits (n : SimplexCategory)
+theorem summandRestrictionB_preservesFiniteLimits (n : SimplexCategory)
     (i : (L.obj (op n)).I) : PreservesFiniteLimits (G.summandRestrictionB L n i) :=
   summandRestriction_preservesFiniteLimits X (G.image L) n i
 
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteLimits
+
 /-- Restriction to a summand is right exact. -/
-instance summandRestrictionB_preservesFiniteColimits (n : SimplexCategory)
+theorem summandRestrictionB_preservesFiniteColimits (n : SimplexCategory)
     (i : (L.obj (op n)).I) : PreservesFiniteColimits (G.summandRestrictionB L n i) :=
   summandRestriction_preservesFiniteColimits X (G.image L) n i
+
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.LocallyGiven.summandRestrictionB_preservesFiniteColimits
 
 /-- Restriction to a summand preserves morphisms fixing sections. -/
 theorem summandRestrictionB_map_fixesSections (n : SimplexCategory) (i : (L.obj (op n)).I)
@@ -711,9 +731,12 @@ theorem summandDerivedPullbackIso_comp {l m n : SimplexCategory} (ψ : l ⟶ m) 
 
 /-- The summand restrictions identify `Mod(O_n)` with `∏_i Mod(O_{u(U_{n,i})})` (Stacks
 0D9U). -/
-instance isEquivalence_pi'_summandRestrictionB (n : SimplexCategory) :
+theorem isEquivalence_pi'_summandRestrictionB (n : SimplexCategory) :
     (Functor.pi' (G.summandRestrictionB L n)).IsEquivalence :=
   isEquivalence_pi'_summandRestriction X (G.image L) n
+
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.LocallyGiven.isEquivalence_pi'_summandRestrictionB
 
 /-- The derived restriction to the summand `C/u(U_{n,i})` of the degree-`n` component. -/
 abbrev summandDerivedRestriction (n : SimplexCategory) (i : (L.obj (op n)).I) :=

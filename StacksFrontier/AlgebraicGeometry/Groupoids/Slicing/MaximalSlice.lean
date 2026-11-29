@@ -112,7 +112,7 @@ private theorem stabilizerFiber_dim_eq_localDim
     change GrpObj (Over.mk (f.fiberToSpecResidueField x))
     let : GrpObj (Over.mk f) := by
       change GrpObj (stabilizer G)
-      exact (AlgebraicGeometry.stabilizerGroupStructure G).1
+      exact (AlgebraicGeometry.stabilizerGroupStructure G).val
     exact Over.grpObjMkPullbackSnd
   let : LocallyOfFiniteType (Z ↘ Spec (.of k)) := by
     change LocallyOfFiniteType (pullback.snd f (G.objects.left.fromSpecResidueField x))
@@ -342,7 +342,7 @@ private theorem exists_affine_open_nbhd_le {X : Scheme.{u}} (W : X.Opens) (x : X
     (hx : x ∈ W) :
     ∃ V : X.Opens, IsAffine V.toScheme ∧ x ∈ V ∧ V ≤ W := by
   obtain ⟨V, hV, hxV, hVW⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx W.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hx W.is_open'
   rcases hV with ⟨V, hV, rfl⟩
   exact ⟨V, hV, hxV, hVW⟩
 
@@ -530,7 +530,7 @@ private lemma flat_open_restriction {X Y : Scheme.{u}} (f : X ⟶ Y)
   intro x
   rw [Scheme.Hom.stalkMap_comp]
   change ((V.ι.stalkMap x).hom.comp (f.stalkMap (V.ι x)).hom).Flat
-  exact (hV (V.ι x) x.2).comp
+  exact (hV (V.ι x) x.property).comp
     ((Flat.iff_flat_stalkMap V.ι).mp inferInstance x)
 
 private lemma isOpen_cohenMacaulayLocus {X Y : Scheme.{u}} (f : X ⟶ Y)
@@ -548,7 +548,7 @@ private lemma isOpen_cohenMacaulayLocus {X Y : Scheme.{u}} (f : X ⟶ Y)
     ⟨{z | Scheme.Hom.IsCohenMacaulayAt (V.ι ≫ f) hfV z},
       AlgebraicGeometry.isOpen_setOf_isCohenMacaulayAt (V.ι ≫ f)⟩
   refine ⟨V.ι '' (W : Set V.toScheme), ?_,
-    V.ι.isOpenEmbedding.isOpenMap _ W.2, ?_⟩
+    V.ι.isOpenEmbedding.isOpenMap _ W.is_open', ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
     exact AlgebraicGeometry.isCohenMacaulayAt_right_of_comp_of_flatAt V.ι f hf hfV z hz
       ((Flat.iff_flat_stalkMap V.ι).mp inferInstance z)
@@ -586,7 +586,7 @@ private theorem exists_open_cm_near_point
   have hV : Scheme.Hom.IsCohenMacaulay (V.ι ≫ f)
       hfV := by
     intro z
-    have hz : Scheme.Hom.IsCohenMacaulayAt f hf0 (V.ι z) := z.2
+    have hz : Scheme.Hom.IsCohenMacaulayAt f hf0 (V.ι z) := z.property
     have hVι : Scheme.Hom.IsCohenMacaulayAt V.ι hfι z := openImmersion_cohenMacaulayAt V.ι z
     exact AlgebraicGeometry.isCohenMacaulayAt_comp V.ι f
       hfι hf0 hfV
@@ -800,7 +800,7 @@ private lemma fiber_localDim_le {X Y X' Y' : Scheme.{u}}
     ⟨a (f.fiberι y z), by
       change (a ≫ f') (f.fiberι y z) = y'
       rw [h, Scheme.Hom.comp_apply]
-      exact (congrArg b (f.fiberHomeo y z).2).trans hy⟩
+      exact (congrArg b (f.fiberHomeo y z).property).trans hy⟩
   have hF : Topology.IsEmbedding F := by
     exact Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
       (ha.comp (f.fiberι y).isEmbedding)
@@ -1142,7 +1142,7 @@ private lemma cohenMacaulay_sourceMap_comp (D : SliceSituation.{u})
       (inferInstance : LocallyOfFinitePresentation f)
   let : Surjective fW := ⟨by
     intro y
-    obtain ⟨x, hx⟩ := y.2
+    obtain ⟨x, hx⟩ := y.property
     refine ⟨x, W.ι.isOpenEmbedding.injective ?_⟩
     change (fW ≫ W.ι) x = _
     rw [hfac]
@@ -1167,10 +1167,10 @@ private lemma zero_le_localDim {X : Type*} [TopologicalSpace X] (x : X) :
     0 ≤ topologicalKrullDimAt X x := by
   rw [topologicalKrullDimAt]
   refine le_iInf fun U => ?_
-  have hne : topologicalKrullDim U.1 ≠ ⊥ := by
+  have hne : topologicalKrullDim U.val ≠ ⊥ := by
     rw [Ne, topologicalKrullDim_eq_bot_iff_isEmpty]
-    exact fun h => h.elim ⟨x, U.2.1⟩
-  generalize topologicalKrullDim U.1 = d at hne ⊢
+    exact fun h => h.elim ⟨x, U.property.1⟩
+  generalize topologicalKrullDim U.val = d at hne ⊢
   cases d with
   | bot => exact (hne rfl).elim
   | coe a => simp
@@ -1254,7 +1254,7 @@ private lemma exists_affineCohenMacaulaySlice_smaller {S : Scheme.{u}}
   let v : V.left := ⟨u', huB⟩
   have hjW : Set.range j.left ⊆ W := by
     rintro _ ⟨z, rfl⟩
-    exact hBW z.2
+    exact hBW z.property
   have hp := cohenMacaulay_sourceMap_open_refinement D j W hjW hW
   let A : AffineCohenMacaulaySlice G u :=
     ⟨V, j ≫ g, v, hgu, hB, IsImmersion.comp j.left g.left,

@@ -111,7 +111,7 @@ public theorem geometricGenus_le_genus_normalizationOverField (K : Type u) [Fiel
   have hirr : IrreducibleSpace (irreducibleComponentIdeal W).subscheme := by
     apply Scheme.IdealSheafData.irreducibleSpace_subscheme
     rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
-    exact W.2.1
+    exact W.property.1
   have hdimW : topologicalKrullDim ((irreducibleComponentIdeal W).subscheme : Type u) ≤ 1 :=
     le_trans
       (irreducibleComponentIdeal W).subschemeι.isClosedEmbedding.isInducing.topologicalKrullDim_le

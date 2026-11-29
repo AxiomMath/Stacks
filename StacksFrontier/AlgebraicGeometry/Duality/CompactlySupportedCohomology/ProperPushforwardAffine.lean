@@ -144,7 +144,6 @@ theorem baseRingToSections_isoSpec :
   rw [hid, CategoryTheory.Functor.map_id]
   change ((Scheme.ΓSpecIso Γ(Y, ⊤)).inv ≫ (f ≫ Y.isoSpec.hom).appTop).hom a = _
   rw [h]
-  rfl
 
 /-- **[Stacks, Tag 01XK] in degree `i : ℕ`.** For `f : X ⟶ Y` quasi-compact and quasi-separated
 with `Y` affine, the cohomology `Hⁱ(X, 𝓕)`, a `Γ(Y, 𝒪_Y)`-module by restriction of scalars along

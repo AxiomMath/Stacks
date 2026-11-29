@@ -55,9 +55,9 @@ local notation "𝒯" => BigFppfOver.toScheme B S hS
 
 /-- Two points of a represented presheaf attached to equal points of the representing scheme
 are equal. -/
-theorem presheafPoint_congr (U : BigFppfOver B S hS) {a b : U.left.1} (h : a = b)
-    (ha : B.Contains (Spec (.of (U.left.1.residueField a))))
-    (hb : B.Contains (Spec (.of (U.left.1.residueField b)))) :
+theorem presheafPoint_congr (U : BigFppfOver B S hS) {a b : U.left.obj} (h : a = b)
+    (ha : B.Contains (Spec (.of (U.left.obj.residueField a))))
+    (hb : B.Contains (Spec (.of (U.left.obj.residueField b)))) :
     presheafPoint B S hS U a ha = presheafPoint B S hS U b hb := by
   subst h
   rfl
@@ -68,7 +68,7 @@ when it is one on the chart.** Let `e : W ⟶ X` be étale, `j : P ⟶ W` a morp
 `W` containing `j(v)`, an affine open neighbourhood `U` on which `P ×_W U` is cut out by a
 nonzerodivisor. Then the range of `π` is an effective Cartier divisor on `X`. -/
 theorem isEffectiveCartierDivisor_range_of_etaleChart
-    {X : AlgebraicSpaces B S hS} {W P : BigFppfOver B S hS} (e : yoneda.obj W ⟶ X.1)
+    {X : AlgebraicSpaces B S hS} {W P : BigFppfOver B S hS} (e : yoneda.obj W ⟶ X.obj)
     (he : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf e) (j : P ⟶ W)
     (hπ : IsClosedImmersion B S hS (yoneda.map j ≫ e))
     (hloc : ∀ (v : (𝒯).obj P) (O : ((𝒯).obj W).Opens), (𝒯).map j v ∈ O →
@@ -83,7 +83,7 @@ theorem isEffectiveCartierDivisor_range_of_etaleChart
       ⟨Subfunctor.range (yoneda.map j ≫ e), isClosedSubspace_range_of_isClosedImmersion B S hS _
         (isAlgebraicSpace_yoneda B S hS P) hπ⟩ := by
   set π := yoneda.map j ≫ e with hπdef
-  have hrep := relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) X.2 π
+  have hrep := relativelyRepresentable_of_isAlgebraicSpace (B := B) (S := S) (hS := hS) X.property π
   -- the fibre product `Y = W ×_X P`, with its two projections and the graph of `j`
   set Y := hrep.pullback e
   set pP : Y ⟶ P := hrep.fst' e
@@ -130,13 +130,13 @@ theorem isEffectiveCartierDivisor_range_of_etaleChart
     rw [Iso.inv_hom_id, pointsMap_id] at h
     exact h.symm
   set v := pointsToScheme B S hS P x'
-  have hv : B.Contains (Spec (.of (P.left.1.residueField v))) :=
+  have hv : B.Contains (Spec (.of (P.left.obj.residueField v))) :=
     B.residueField_spec_contains P.left.property v
   have hx' : x' = presheafPoint B S hS P v hv := by
     apply injective_pointsToScheme B S hS P
     rw [pointsToScheme_presheafPoint]
   obtain ⟨U, R, ι, r, k, w, hι, hUaff, hιO, hιw, hpb, f, iso, hreg, hk⟩ := hloc v O₀ (hjO v)
-  have hw : B.Contains (Spec (.of (U.left.1.residueField w))) :=
+  have hw : B.Contains (Spec (.of (U.left.obj.residueField w))) :=
     B.residueField_spec_contains U.left.property w
   have hιet : (MorphismProperty.inverseImage @Etale (𝒯)).presheaf (yoneda.map ι) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS @Etale ι).2 inferInstance

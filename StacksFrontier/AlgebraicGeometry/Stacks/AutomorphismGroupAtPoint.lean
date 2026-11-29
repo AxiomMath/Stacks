@@ -112,7 +112,7 @@ lemma mem_verticalAut_iff (p : X ⥤ C) {a : X} (α : Aut a) :
 
 /-- The defining equation of the automorphism group: its elements lie over an identity. -/
 lemma verticalAut.cond {p : X ⥤ C} {a : X} (α : p.verticalAut a) :
-    p.map (α : Aut a).asIso.hom = 𝟙 (p.obj a) := (mem_verticalAut_iff p _).mp α.2
+    p.map (α : Aut a).asIso.hom = 𝟙 (p.obj a) := (mem_verticalAut_iff p _).mp α.property
 
 /-- The object of the relative inertia determined by an element of an automorphism group. -/
 def verticalAut.toRelativeInertia {p : X ⥤ C} {a : X} (α : p.verticalAut a) :

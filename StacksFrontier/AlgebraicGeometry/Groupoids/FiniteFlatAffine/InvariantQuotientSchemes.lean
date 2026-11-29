@@ -110,7 +110,7 @@ private theorem existsUnique_objects_hom_comp_eq_of_range_subset {C' : Type u} [
   obtain ⟨ψ', rfl⟩ := hlift ψ hψV
   obtain ⟨χ, hχ, hu⟩ := existsUnique_comp_objects_hom_of_flat_of_isAffine G G' ψ'
     ((cancel_mono V.ι).1 (by simpa only [Category.assoc] using hψ))
-  refine ⟨χ ≫ V.ι, ⟨fun _ ⟨z, hz⟩ => hz ▸ (χ.base z).2, by rw [← Category.assoc, hχ]⟩, ?_⟩
+  refine ⟨χ ≫ V.ι, ⟨fun _ ⟨z, hz⟩ => hz ▸ (χ.base z).property, by rw [← Category.assoc, hχ]⟩, ?_⟩
   rintro _ ⟨hk, hk'⟩
   obtain ⟨k', rfl⟩ := hlift _ hk
   rw [hu k' ((cancel_mono V.ι).1 (by simpa only [Category.assoc] using hk'))]

@@ -98,7 +98,7 @@ actions.** Only spans are involved: a `K`-submodule of `M` is an `L`-submodule o
 theorem module_finite_of_ringEquiv {K L M : Type*} [Ring K] [Ring L] [AddCommGroup M]
     [Module K M] [Module L M] (e : K ≃+* L) (he : ∀ (a : K) (m : M), e a • m = a • m)
     (h : Module.Finite L M) : Module.Finite K M := by
-  obtain ⟨S, hS⟩ := h.1
+  obtain ⟨S, hS⟩ := h.fg_top
   refine ⟨⟨S, le_antisymm le_top fun m _ => ?_⟩⟩
   have key : ∀ y : M, y ∈ Submodule.span L (↑S : Set M) → y ∈ Submodule.span K (↑S : Set M) := by
     intro y hy

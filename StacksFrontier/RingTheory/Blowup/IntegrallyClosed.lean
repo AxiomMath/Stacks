@@ -335,7 +335,7 @@ theorem exists_pow_mul_eq_of_forall_mem_affineBlowup {R : Type*} [CommRing R] (I
     ∃ (N : ℕ) (d : ι → R), (∀ i ∈ s, d i ∈ I ^ N) ∧
       ∀ i ∈ s, (f i : Localization.Away a) * (algebraMap R (Localization.Away a) a) ^ N
         = algebraMap R (Localization.Away a) (d i) := by
-  choose n x hx heq using fun i : ι => exists_pow_mul_eq_of_mem_affineBlowup I a haI (f i).2
+  choose n x hx heq using fun i : ι => exists_pow_mul_eq_of_mem_affineBlowup I a haI (f i).property
   refine ⟨s.sup n, fun i => x i * a ^ (s.sup n - n i), fun i hi => ?_, fun i hi => ?_⟩
   · have h1 := Ideal.mul_mem_mul (hx i) (Ideal.pow_mem_pow haI (s.sup n - n i))
     rwa [← pow_add, Nat.add_sub_of_le (Finset.le_sup (f := n) hi)] at h1
@@ -438,7 +438,7 @@ theorem isIntegrallyClosed_affineBlowup [IsIntegrallyClosed A] (haI : a ∈ I) (
     Submonoid.powers_le.2 (mem_nonZeroDivisors_of_ne_zero ha0)
   have hunit : ∀ y : Submonoid.powers a,
       IsUnit (algebraMap A (FractionRing A) (y : A)) := fun y =>
-    isUnit_iff_ne_zero.2 fun h => (mem_nonZeroDivisors_iff_ne_zero.mp (hpow y.2))
+    isUnit_iff_ne_zero.2 fun h => (mem_nonZeroDivisors_iff_ne_zero.mp (hpow y.property))
       (IsFractionRing.injective A (FractionRing A) (by simpa using h))
   let : Algebra (Localization.Away a) (FractionRing A) :=
     (IsLocalization.lift (M := Submonoid.powers a)
@@ -634,7 +634,7 @@ theorem Ideal.mem_pow_span_singleton_of_isIntegral_affineBlowup {A : Type u} [Co
         = algebraMap ↥(affineBlowup (Ideal.span {t}) t) (Localization.Away t) (c j) := by
     refine fun j => Algebra.mem_bot.1 ?_
     rw [← affineBlowup_span_singleton_self t]
-    exact (c j).2
+    exact (c j).property
   choose r hr using hbot
   -- clearing the denominator `tⁿ` turns the relation for `x / tⁿ` into one for `x`
   have hγ : ∀ j ∈ Finset.range k,

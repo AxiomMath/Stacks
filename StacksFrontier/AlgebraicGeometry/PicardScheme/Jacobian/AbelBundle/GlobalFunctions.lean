@@ -89,7 +89,7 @@ theorem exists_app_top_eq_smul_of_isInvertible {Z : Scheme.{u}} (L : Z.Modules)
   choose W hzW a ha using fun z : Z =>
     Stacks.SheafOfModules.exists_bijective_smul_of_isInvertible (X := Z.toRingedSpace) L z
   choose c hloc using fun z => exists_app_eq_smul_of_bijective φ (a z) (ha z)
-  have hcompat : TopCat.Presheaf.IsCompatible Z.sheaf.1 W c := by
+  have hcompat : TopCat.Presheaf.IsCompatible Z.sheaf.obj W c := by
     intro z z'
     set V := W z ⊓ W z'
     have h₁ := hloc z V inf_le_left (L.presheaf.map (homOfLE (inf_le_left : V ≤ W z)).op (a z))

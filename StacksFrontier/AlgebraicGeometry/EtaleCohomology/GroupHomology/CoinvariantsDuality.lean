@@ -113,7 +113,7 @@ def coinvariantsDualEquiv :
     AddPontryaginDual.ext fun m ↦ by
       change χ (compactCoinvariantsMk N M (g⁻¹ • m)) = χ (compactCoinvariantsMk N M m)
       rw [compactCoinvariantsMk_smul N M (inv_mem hg)]⟩
-  invFun χ := descendCharacter χ.1 χ.2
+  invFun χ := descendCharacter χ.val χ.property
   left_inv χ := AddPontryaginDual.ext fun x ↦ QuotientAddGroup.induction_on x fun _ ↦ rfl
   right_inv χ := Subtype.ext (AddPontryaginDual.ext fun _ ↦ rfl)
   map_add' _ _ := rfl
@@ -161,8 +161,8 @@ variable {Γ : Type u} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] 
 group. -/
 def fixedCharactersEquivNormalInvariants (M : CompactGModule.{u, v} Γ) :
     fixedCharacters N M ≃+ normalInvariants N (discreteDualObj Γ M) where
-  toFun χ := ⟨χ.1, (mem_normalInvariants N _).mpr fun g hg ↦ χ.2 g hg⟩
-  invFun χ := ⟨χ.1, fun g hg ↦ (mem_normalInvariants N _).mp χ.2 g hg⟩
+  toFun χ := ⟨χ.val, (mem_normalInvariants N _).mpr fun g hg ↦ χ.property g hg⟩
+  invFun χ := ⟨χ.val, fun g hg ↦ (mem_normalInvariants N _).mp χ.property g hg⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -204,8 +204,8 @@ abbrev trivialGroupModuleUnderlying : ContinuousGModule.{0, v} PUnit.{1} ⥤ Add
 group. -/
 def fixedCharactersEquivInvariants (M : CompactGModule.{u, v} G) :
     fixedCharacters ⊤ M ≃+ ((continuousGModuleInvariants G).obj ((discreteDual G).obj (op M))) where
-  toFun χ := ⟨χ.1, fun g ↦ χ.2 g trivial⟩
-  invFun χ := ⟨χ.1, fun g _ ↦ χ.2 g⟩
+  toFun χ := ⟨χ.val, fun g ↦ χ.property g trivial⟩
+  invFun χ := ⟨χ.val, fun g _ ↦ χ.property g⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl

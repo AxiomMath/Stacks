@@ -691,7 +691,7 @@ theorem bijective_mapQ_of_surjectiveQuasiIso
     have ha' : dM' a = π' (x - d' y') := congrArg Subtype.val ha
     obtain ⟨k, hk⟩ := (hexact' (x - d' y' - d' a)).1 (by
       rw [map_sub, ← LinearMap.comp_apply π' d', hsquare', ha', sub_self])
-    have hka : μ.neg (a : Mneg') = 0 := a.2
+    have hka : μ.neg (a : Mneg') = 0 := a.property
     have hk0 : k = 0 := by
       refine κ.injective (hi ?_)
       rw [← hli, hk, map_sub, hlx, hld, hka, map_zero, map_zero, map_zero, sub_zero]
@@ -764,7 +764,7 @@ private theorem funnyMap_naturality_of_surjectiveQuasiIso_aux (m n p : ℕ)
   set c : Fin n → L' := fun j => d' (t j) with hc
   have hra : ∀ j, r' (a j) = 0 := by
     intro j
-    have hk : μ.neg (k j) = 0 := (k j).2
+    have hk : μ.neg (k j) = 0 := (k j).property
     refine κ.injective ?_
     rw [map_zero]
     exact (hrr _).trans (by simp [ha, hld, hk])
@@ -867,7 +867,7 @@ theorem funnyMap_naturality_of_surjectiveQuasiIso (n' n p : ℕ)
     obtain ⟨s, hs'⟩ := Module.projective_lifting_property μ.neg LinearMap.id hs.1
     have h1 := congrFun (Module.rankAtStalk_eq_of_equiv
       ((LinearMap.exact_subtype_ker_map μ.neg).splitSurjectiveEquiv
-        (LinearMap.ker μ.neg).injective_subtype ⟨s, hs'⟩).1) q
+        (LinearMap.ker μ.neg).injective_subtype ⟨s, hs'⟩).val) q
     rwa [Module.rankAtStalk_prod, Pi.add_apply, rankAtStalk_eq_of_basis (Classical.choice hneg') q,
       rankAtStalk_eq_of_basis (Classical.choice hneg) q] at h1
   obtain ⟨q₀⟩ : Nonempty (PrimeSpectrum R) := inferInstance

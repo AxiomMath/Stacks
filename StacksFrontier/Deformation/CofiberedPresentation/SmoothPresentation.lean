@@ -54,9 +54,9 @@ variable {C : Type u₁} [Category.{v₁} C]
 /-- A morphism of elements over a morphism of the base, read through the transport of both
 elements to the given base objects. -/
 theorem elements_map_transport {R : C ⥤ Type v} {a b : R.Elements} (m : a ⟶ b) {T T' : C}
-    (h₁ : a.1 = T) (h₂ : b.1 = T') (g : T ⟶ T')
-    (hm : m.1 = eqToHom h₁ ≫ g ≫ eqToHom h₂.symm) :
-    R.map g (R.map (eqToHom h₁) a.2) = R.map (eqToHom h₂) b.2 := by
+    (h₁ : a.obj = T) (h₂ : b.obj = T') (g : T ⟶ T')
+    (hm : m.hom = eqToHom h₁ ≫ g ≫ eqToHom h₂.symm) :
+    R.map g (R.map (eqToHom h₁) a.val) = R.map (eqToHom h₂) b.val := by
   obtain @⟨A, x⟩ := a
   obtain @⟨B, y⟩ := b
   dsimp only at h₁ h₂
@@ -64,7 +64,7 @@ theorem elements_map_transport {R : C ⥤ Type v} {a b : R.Elements} (m : a ⟶ 
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at hm
   simp only [eqToHom_refl, Functor.map_id_apply]
   rw [← hm]
-  exact m.2
+  exact m.map_val
 
 /-- **An equivalence over the base between categories of elements is an isomorphism of the
 functors.** The component at `T` sends `x ∈ P(T)` to the element of `Q` underlying the image of
@@ -72,14 +72,14 @@ functors.** The component at `T` sends `x ∈ P(T)` to the element of `Q` underl
 noncomputable def isoOfElementsEquivalenceOver {P Q : C ⥤ Type v}
     (e : StacksRepresentableCFG.EquivalenceOver (Functor.Elements.π P)
       (Functor.Elements.π Q)) : P ≅ Q := by
-  have hf : ∀ (T : C) (x : P.obj T), (e.hom.functor.obj (P.elementsMk T x)).1 = T :=
+  have hf : ∀ (T : C) (x : P.obj T), (e.hom.functor.obj (P.elementsMk T x)).obj = T :=
     fun T x => Functor.congr_obj e.hom.w (P.elementsMk T x)
-  have hg : ∀ (T : C) (y : Q.obj T), (e.inv.functor.obj (Q.elementsMk T y)).1 = T :=
+  have hg : ∀ (T : C) (y : Q.obj T), (e.inv.functor.obj (Q.elementsMk T y)).obj = T :=
     fun T y => Functor.congr_obj e.inv.w (Q.elementsMk T y)
   let φ : ∀ T : C, P.obj T → Q.obj T := fun T x =>
-    Q.map (eqToHom (hf T x)) (e.hom.functor.obj (P.elementsMk T x)).2
+    Q.map (eqToHom (hf T x)) (e.hom.functor.obj (P.elementsMk T x)).val
   let ψ : ∀ T : C, Q.obj T → P.obj T := fun T y =>
-    P.map (eqToHom (hg T y)) (e.inv.functor.obj (Q.elementsMk T y)).2
+    P.map (eqToHom (hg T y)) (e.inv.functor.obj (Q.elementsMk T y)).val
   have hφnat : ∀ {T T' : C} (g : T ⟶ T') (x : P.obj T),
       Q.map g (φ T x) = φ T' (P.map g x) := by
     intro T T' g x
@@ -95,11 +95,11 @@ noncomputable def isoOfElementsEquivalenceOver {P Q : C ⥤ Type v}
     have hu := IsHomLift.fac' (Functor.Elements.π P)
       (𝟙 ((Functor.Elements.π P).obj (P.elementsMk T x))) (e.unitIso.hom.app (P.elementsMk T x))
     have hn := Functor.congr_hom e.inv.w n
-    have hc : c.1 = eqToHom (rfl : (P.elementsMk T x).1 = T) ≫ 𝟙 T ≫
+    have hc : c.hom = eqToHom (rfl : (P.elementsMk T x).obj = T) ≫ 𝟙 T ≫
         eqToHom (hg T (φ T x)).symm := by
-      change (e.unitIso.hom.app (P.elementsMk T x)).1 ≫ (e.inv.functor.map n).1 = _
-      change (e.unitIso.hom.app (P.elementsMk T x)).1 = _ at hu
-      change (e.inv.functor.map n).1 = _ at hn
+      change (e.unitIso.hom.app (P.elementsMk T x)).hom ≫ (e.inv.functor.map n).hom = _
+      change (e.unitIso.hom.app (P.elementsMk T x)).hom = _ at hu
+      change (e.inv.functor.map n).hom = _ at hn
       rw [hu, hn]
       change _ ≫ (eqToHom _ ≫ eqToHom (hf T x) ≫ eqToHom _) = _
       simp
@@ -113,11 +113,11 @@ noncomputable def isoOfElementsEquivalenceOver {P Q : C ⥤ Type v}
     have hu := IsHomLift.fac' (Functor.Elements.π Q)
       (𝟙 ((Functor.Elements.π Q).obj (Q.elementsMk T y))) (e.counitIso.inv.app (Q.elementsMk T y))
     have hn := Functor.congr_hom e.hom.w n
-    have hc : c.1 = eqToHom (rfl : (Q.elementsMk T y).1 = T) ≫ 𝟙 T ≫
+    have hc : c.hom = eqToHom (rfl : (Q.elementsMk T y).obj = T) ≫ 𝟙 T ≫
         eqToHom (hf T (ψ T y)).symm := by
-      change (e.counitIso.inv.app (Q.elementsMk T y)).1 ≫ (e.hom.functor.map n).1 = _
-      change (e.counitIso.inv.app (Q.elementsMk T y)).1 = _ at hu
-      change (e.hom.functor.map n).1 = _ at hn
+      change (e.counitIso.inv.app (Q.elementsMk T y)).hom ≫ (e.hom.functor.map n).hom = _
+      change (e.counitIso.inv.app (Q.elementsMk T y)).hom = _ at hu
+      change (e.hom.functor.map n).hom = _ at hn
       rw [hu, hn]
       change _ ≫ (eqToHom _ ≫ eqToHom (hg T y) ≫ eqToHom _) = _
       simp
@@ -478,17 +478,17 @@ public noncomputable def presentationOfIsSmooth (p : F ⥤ ArtinianLocalAlgCat.{
   have heq := presentationMorphism_isEquivalence_of_isSmooth_of_fiber_essSurj
     p U f hp.cofibered hf h₀
   let : (presentationMorphism p U f.toFunctor f.w
-      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).1.Full :=
+      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).val.Full :=
     presentationMorphism_full p U f.toFunctor f.w _ hp.cofibered
   let : (presentationMorphism p U f.toFunctor f.w
-      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).1.Faithful :=
+      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).val.Faithful :=
     presentationMorphism_faithful p U f.toFunctor f.w _
   let : (presentationMorphism p U f.toFunctor f.w
-      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).1.EssSurj :=
+      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).val.EssSurj :=
     heq.essSurj
   exact presentationOfQuotientEquivalence _ p _
     (presentationMorphism p U f.toFunctor f.w
-      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).2.1
+      (presentationGroupoid p U f.toFunctor f.w hp.cofibered)).property.1
 
 /-- **The groupoid in functors of a smooth chart.** Let `ℱ` be a predeformation
 category over `𝒞_Λ`, let `ℱ_V` be a category over `𝒞_Λ` equivalent over `𝒞_Λ` to the category

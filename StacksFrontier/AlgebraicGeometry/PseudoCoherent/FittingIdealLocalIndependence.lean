@@ -77,7 +77,7 @@ theorem exists_minimal_above (c B : ℤ) :
         Nonempty (MatrixHtpy C' Z) := by
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro C hdd hB hm Z e
     by_cases hmin : ∀ i : ℤ, c ≤ i → ∀ a b, C.d i a b ∈ IsLocalRing.maximalIdeal R
     · exact ⟨C, hdd, fun _ _ => rfl, hmin, ⟨e⟩⟩

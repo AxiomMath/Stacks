@@ -61,7 +61,7 @@ of `𝒴` along the unique arrow `f(U) ⟶ y`, read through the identification `
 theorem fppfDirectImageBaseRingHom_apply
     (a : (ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids B.topology
       le_rfl).obj.obj (op y)) (U : 𝒳.val.val.objᵒᵖ) :
-    (fppfDirectImageBaseRingHom B S hS f ht a).1 U =
+    (fppfDirectImageBaseRingHom B S hS f ht a).val U =
       ((ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids B.topology
           le_rfl).obj.map (ht.from ((CatFiberedInGroupoids.homFunctor f.hom).obj U.unop)).op ≫
         (eqToHom (ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p 𝒴.val.val.p
@@ -78,7 +78,7 @@ under `U` to the one under `y`. -/
 theorem fppfDirectImageBaseRingHom_apply_of_isTerminal (hT : IsTerminal (𝒴.val.val.p.obj y))
     (a : (ringStructureSheafCore B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids B.topology
       le_rfl).obj.obj (op y)) (U : 𝒳.val.val.objᵒᵖ) :
-    (fppfDirectImageBaseRingHom B S hS f ht a).1 U =
+    (fppfDirectImageBaseRingHom B S hS f ht a).val U =
       ((BigFppfOver.structureSheaf B S hS).obj.map (hT.from (𝒳.val.val.p.obj U.unop)).op).hom
         a := by
   rw [fppfDirectImageBaseRingHom_apply, eqToHom_app, RingCat.comp_apply]

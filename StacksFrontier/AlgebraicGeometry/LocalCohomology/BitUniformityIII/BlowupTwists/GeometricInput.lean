@@ -454,7 +454,7 @@ structure GeometricInput where
   `I^{q+1} ⊆ Iᑫ`. -/
   div_sq_left : ∀ (n q : ℕ) (x : (I ^ (q + 1) : Ideal A)),
     blowupΓMap I (divα n q) (thickeningSections I n (q + 1) x) =
-      thickeningSections I (n + 1) q ⟨(x : A), Ideal.pow_le_pow_right (Nat.le_succ q) x.2⟩
+      thickeningSections I (n + 1) q ⟨(x : A), Ideal.pow_le_pow_right (Nat.le_succ q) x.property⟩
   /-- Half of the definition of `q(S)`: `Hⁱ(X, 𝒪_Y(q)) = 0` for `1 ≤ i ≤ d` and `q ≥ q(S)`. -/
   base_vanishing : ∀ i q : ℕ, 1 ≤ i → i ≤ d → q₀ ≤ q →
     Subsingleton (blowupH I i (thickeningTwist I 1 q))

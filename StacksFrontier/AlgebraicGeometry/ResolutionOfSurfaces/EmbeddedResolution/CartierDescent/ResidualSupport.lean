@@ -172,7 +172,7 @@ private lemma exists_mul_pow_eq_of_mem_span_pow [IsDomain R] (I : Ideal R) {a : 
       Ideal.span {algebraMap R (affineBlowup I a) a ^ k}) :
     ∃ (n : ℕ) (w : R), w ∈ I ^ n ∧ a ^ n * z = a ^ k * w := by
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp hz
-  obtain ⟨n, w, hw, hbw⟩ := (affineBlowup_mem_iff I a haI (b : Localization.Away a)).mp b.2
+  obtain ⟨n, w, hw, hbw⟩ := (affineBlowup_mem_iff I a haI (b : Localization.Away a)).mp b.property
   refine ⟨n, w, hw, ?_⟩
   have hval : (b : Localization.Away a) * algebraMap R (Localization.Away a) a ^ k =
       algebraMap R (Localization.Away a) z := by

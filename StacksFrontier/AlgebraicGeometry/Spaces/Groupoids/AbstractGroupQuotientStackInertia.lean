@@ -109,13 +109,13 @@ lemma presheafHom_congr_apply {Y Z : Cᵒᵖ ⥤ Type z} {a b : Y ⟶ Z} (h : a 
 `σ = ρ g` this is the fixed locus `X^g = {x ∈ X | g(x) = x}` of Stacks 0374. -/
 def fixedPresheaf (σ : X ⟶ X) : Cᵒᵖ ⥤ Type z where
   obj V := {x : X.obj V // σ.app V x = x}
-  map f := TypeCat.ofHom fun x => ⟨X.map f x.1, by rw [NatTrans.naturality_apply, x.2]⟩
+  map f := TypeCat.ofHom fun x => ⟨X.map f x.val, by rw [NatTrans.naturality_apply, x.property]⟩
   map_id V := by ext x; simp
   map_comp f g := by ext x; simp
 
 /-- The inclusion `X^σ → X` of the fixed subpresheaf. -/
 def fixedPresheafIncl (σ : X ⟶ X) : fixedPresheaf σ ⟶ X where
-  app V := TypeCat.ofHom fun (x : {x : X.obj V // σ.app V x = x}) => x.1
+  app V := TypeCat.ofHom fun (x : {x : X.obj V // σ.app V x = x}) => x.val
   naturality V W f := by ext x; rfl
 
 /-- A section of `X` fixed by `σ`, read as a section of the fixed subpresheaf. -/
@@ -139,7 +139,7 @@ lemma fixedPresheaf_ext (σ : X ⟶ X) {V : Cᵒᵖ} {y y' : (fixedPresheaf σ).
 /-- The image in `X` of a section of the fixed subpresheaf is fixed by `σ`. -/
 @[simp] lemma fixedPresheaf_app_spec (σ : X ⟶ X) {V : Cᵒᵖ} (y : (fixedPresheaf σ).obj V) :
     σ.app V ((fixedPresheafIncl σ).app V y) = (fixedPresheafIncl σ).app V y :=
-  y.2
+  y.property
 
 /-- The inclusion of the fixed subpresheaf commutes with restriction of sections. -/
 @[simp] lemma fixedPresheafIncl_app_map (σ : X ⟶ X) {V W : Cᵒᵖ} (f : V ⟶ W)

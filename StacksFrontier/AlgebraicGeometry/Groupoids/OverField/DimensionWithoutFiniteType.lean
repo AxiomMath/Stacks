@@ -232,7 +232,7 @@ noncomputable def toArrowRingPolynomial : Polynomial ℚ →+* arrowRing :=
 
 theorem isUnit_toArrowRingPolynomial (y : nonZeroDivisors (Polynomial ℚ)) :
     IsUnit (toArrowRingPolynomial y) :=
-  IsLocalization.map_units arrowRing (⟨_, ⟨y, y.2, rfl⟩⟩ : arrowSubmonoid)
+  IsLocalization.map_units arrowRing (⟨_, ⟨y, y.property, rfl⟩⟩ : arrowSubmonoid)
 
 /-- The target of the groupoid scheme on the arrow ring: it sends `x` to `Y`. -/
 noncomputable def targetHom : RatFunc ℚ →ₐ[ℚ] arrowRing where
@@ -300,7 +300,7 @@ theorem algebraMap_mem_range (p : Polynomial (RatFunc ℚ)) :
 
 theorem inv_mem_range (m : arrowSubmonoid) :
     IsLocalization.mk' arrowRing 1 m ∈ toArrowRing.range := by
-  obtain ⟨P, hP, hPm⟩ := m.2
+  obtain ⟨P, hP, hPm⟩ := m.property
   have hbne := algebraMap_ratFunc_ne_zero hP
   have htb : targetHom (algebraMap (Polynomial ℚ) (RatFunc ℚ) P)
       = algebraMap (Polynomial (RatFunc ℚ)) arrowRing (m : Polynomial (RatFunc ℚ)) := by
@@ -366,7 +366,7 @@ theorem ofPolynomial_map (P : Polynomial ℚ) :
 `1 ⊗ P(x)` is inverted by `1 ⊗ P(x)⁻¹`. -/
 theorem isUnit_ofPolynomial (m : arrowSubmonoid) :
     IsUnit (ofPolynomial (m : Polynomial (RatFunc ℚ))) := by
-  obtain ⟨P, hP, hPm⟩ := m.2
+  obtain ⟨P, hP, hPm⟩ := m.property
   have hbne := algebraMap_ratFunc_ne_zero hP
   have hm : ofPolynomial (m : Polynomial (RatFunc ℚ))
       = 1 ⊗ₜ[ℚ] algebraMap (Polynomial ℚ) (RatFunc ℚ) P := by
@@ -596,7 +596,7 @@ theorem not_finiteType_sourceHom :
     | add x y _ _ ihx ihy => exact add_mem ihx ihy
     | mul x y _ _ ihx ihy => exact mul_mem ihx ihy
   -- The common denominator comes from a nonzero polynomial with rational coefficients.
-  obtain ⟨P, hP, hPM⟩ := M.2
+  obtain ⟨P, hP, hPM⟩ := M.property
   have hPne : P ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp hP
   obtain ⟨a, ha⟩ : ∃ a : ℚ, P.eval a ≠ 0 := by
     by_contra hcon

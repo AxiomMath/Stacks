@@ -161,9 +161,6 @@ theorem flat_structureSheaf_map_schemeStack
 
 section FreeResolution
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 

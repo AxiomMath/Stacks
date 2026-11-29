@@ -166,27 +166,27 @@ variable {S₀ : Set LocallyQuasiCompactHausdorff.{u}} {Bound : Cardinal.{u} →
 /-- The functor `X_Zar ⥤ LC_qc/X`, `W ↦ W/X`, of Section 09WY, read in the small model of
 `LC_qc`. -/
 abbrev qcSmallOpensFunctor : Opens X.obj ⥤ Over (S.qcSite.smallEquivalence.functor.obj X) :=
-  (S.opensToSlice X).1 ⋙ Over.post S.qcSite.smallEquivalence.functor
+  (S.opensToSlice X).val ⋙ Over.post S.qcSite.smallEquivalence.functor
 
 /-- The open-subset functor `X_Zar ⥤ LC_qc/X` is cover-preserving for the quasi-compact
 localized topology. -/
 theorem opensToSlice_coverPreserving_qcTopology :
     CoverPreserving (Opens.grothendieckTopology X.obj.obj)
-      (S.qcSite.grothendieckTopology.over X) (S.opensToSlice X).1 := by
-  let hc : (S.opensToSlice X).1.IsContinuous (Opens.grothendieckTopology X.obj.obj)
+      (S.qcSite.grothendieckTopology.over X) (S.opensToSlice X).val := by
+  let hc : (S.opensToSlice X).val.IsContinuous (Opens.grothendieckTopology X.obj.obj)
       (S.zariskiTopology.over X) := S.opensToSlice_isContinuous X
   refine ⟨fun {_ _} hS => ?_⟩
   exact S.zariskiTopology_over_le_qc X _
-    ((CoverPreserving.of_isContinuous (F := (S.opensToSlice X).1)
+    ((CoverPreserving.of_isContinuous (F := (S.opensToSlice X).val)
       (Opens.grothendieckTopology X.obj.obj) (S.zariskiTopology.over X)).cover_preserve hS)
 
 /-- The open-subset functor `X_Zar ⥤ LC_qc/X` is continuous for the quasi-compact localized
 topology: it is cover-preserving and representably flat. -/
 instance opensToSlice_isContinuous_qcTopology :
-    (S.opensToSlice X).1.IsContinuous (Opens.grothendieckTopology X.obj.obj)
+    (S.opensToSlice X).val.IsContinuous (Opens.grothendieckTopology X.obj.obj)
       (S.qcSite.grothendieckTopology.over X) := by
-  have : RepresentablyFlat (S.opensToSlice X).1 := opensToSlice_representablyFlat S X
-  exact (Functor.isContinuous_iff_coverPreserving (F := (S.opensToSlice X).1)
+  have : RepresentablyFlat (S.opensToSlice X).val := opensToSlice_representablyFlat S X
+  exact (Functor.isContinuous_iff_coverPreserving (F := (S.opensToSlice X).val)
     (J := Opens.grothendieckTopology X.obj.obj)
     (K := S.qcSite.grothendieckTopology.over X)).2 (opensToSlice_coverPreserving_qcTopology S X)
 
@@ -241,7 +241,7 @@ theorem qcSmallOpens_hom_ext {t : Over (S.qcSite.smallEquivalence.functor.obj X)
     {W : Opens X.obj} (f g : t ⟶ (qcSmallOpensFunctor S X).obj W) : f = g := by
   have := S.mono_opensToSlice_hom X W
   apply Over.OverMorphism.ext
-  apply (cancel_mono (S.qcSite.smallEquivalence.functor.map ((S.opensToSlice X).1.obj W).hom)).1
+  apply (cancel_mono (S.qcSite.smallEquivalence.functor.map ((S.opensToSlice X).val.obj W).hom)).1
   exact (Over.w f).trans (Over.w g).symm
 
 /-- The points of the source of a morphism into `W/X` lie in `W`. -/
@@ -249,7 +249,7 @@ theorem qcSmallOpens_mem {t : Over (S.qcSite.smallEquivalence.functor.obj X)}
     {W : Opens X.obj} (f : t ⟶ (qcSmallOpensFunctor S X).obj W)
     (p : (S.qcSite.smallEquivalence.inverse.obj t.left).obj) :
     ((qcSmallOverPoint S X t : _ ⟶ X) : _ → X.obj) p ∈ W := by
-  have ht := qcSmallOverPoint_eq S X f.left ((S.opensToSlice X).1.obj W).hom (Over.w f)
+  have ht := qcSmallOverPoint_eq S X f.left ((S.opensToSlice X).val.obj W).hom (Over.w f)
   rw [ht]
   exact S.opensToSlice_hom_mem W _
 
@@ -261,10 +261,11 @@ def qcSmallOpensHomMk (t : Over (S.qcSite.smallEquivalence.functor.obj X)) (W : 
   let e := S.qcSite.smallEquivalence
   let ψ := (S.nonempty_over_hom_opensToSlice (Over.mk (qcSmallOverPoint S X t)) W h).some
   refine Over.homMk (e.symm.toAdjunction.homEquiv _ _ ψ.left) ?_
-  change e.symm.toAdjunction.homEquiv _ _ ψ.left ≫ e.functor.map ((S.opensToSlice X).1.obj W).hom =
+  change e.symm.toAdjunction.homEquiv _ _ ψ.left ≫ e.functor.map ((S.opensToSlice
+      X).val.obj W).hom =
     t.hom
-  calc e.symm.toAdjunction.homEquiv _ _ ψ.left ≫ e.functor.map ((S.opensToSlice X).1.obj W).hom
-      = e.symm.toAdjunction.homEquiv _ _ (ψ.left ≫ ((S.opensToSlice X).1.obj W).hom) :=
+  calc e.symm.toAdjunction.homEquiv _ _ ψ.left ≫ e.functor.map ((S.opensToSlice X).val.obj W).hom
+      = e.symm.toAdjunction.homEquiv _ _ (ψ.left ≫ ((S.opensToSlice X).val.obj W).hom) :=
         (e.symm.toAdjunction.homEquiv_naturality_right _ _).symm
     _ = e.symm.toAdjunction.homEquiv _ _ (qcSmallOverPoint S X t) :=
         congrArg (e.symm.toAdjunction.homEquiv _ _) (Over.w ψ)
@@ -379,9 +380,9 @@ uniquely, to the comparison object of `a_n⁻¹(W)`. -/
 def qcSmallFamilyEquiv (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) (W : Opens X.obj) :
     qcSmallTotalFamily S X U a F W ≃
       qcSmallZariskiFamily S X U a F W where
-  toFun x := ⟨fun A h => x.1 _ (qcSmallLiesOver_comparisonObj S X U a h),
-    fun g _ _ => x.2 _ _ _⟩
-  invFun y := ⟨fun t ht => F.map (qcSmallLiesOverHom S X U a t ht).op (y.1 _ le_rfl),
+  toFun x := ⟨fun A h => x.val _ (qcSmallLiesOver_comparisonObj S X U a h),
+    fun g _ _ => x.property _ _ _⟩
+  invFun y := ⟨fun t ht => F.map (qcSmallLiesOverHom S X U a t ht).op (y.val _ le_rfl),
     fun {t t'} g ht ht' => by
       dsimp only
       let k := qcFibreOpensHom S X U a W g.base
@@ -390,17 +391,17 @@ def qcSmallFamilyEquiv (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) (W : Opens 
             t' ⟶ qcSmallComparisonObj S X U a _) :=
         qcSmallComparison_hom_ext S X U a _ _
           ((Category.comp_id _).trans (Category.id_comp _).symm)
-      calc F.map g.op (F.map (qcSmallLiesOverHom S X U a t ht).op (y.1 _ le_rfl))
-          = F.map ((g ≫ qcSmallLiesOverHom S X U a t ht).op) (y.1 _ le_rfl) :=
+      calc F.map g.op (F.map (qcSmallLiesOverHom S X U a t ht).op (y.val _ le_rfl))
+          = F.map ((g ≫ qcSmallLiesOverHom S X U a t ht).op) (y.val _ le_rfl) :=
             (Functor.map_comp_apply F (qcSmallLiesOverHom S X U a t ht).op g.op _).symm
         _ = F.map ((qcSmallLiesOverHom S X U a t' ht' ≫ (qcSmallComparisonFunctor S X U a).map k :
-              t' ⟶ qcSmallComparisonObj S X U a _).op) (y.1 _ le_rfl) := by rw [he]
+              t' ⟶ qcSmallComparisonObj S X U a _).op) (y.val _ le_rfl) := by rw [he]
         _ = F.map (qcSmallLiesOverHom S X U a t' ht').op
-              (F.map ((qcSmallComparisonFunctor S X U a).map k).op (y.1 _ le_rfl)) :=
+              (F.map ((qcSmallComparisonFunctor S X U a).map k).op (y.val _ le_rfl)) :=
             Functor.map_comp_apply F ((qcSmallComparisonFunctor S X U a).map k).op
               (qcSmallLiesOverHom S X U a t' ht').op _
-        _ = _ := by rw [y.2 k]⟩
-  left_inv x := Subtype.ext <| funext fun _ => funext fun _ => x.2 _ _ _
+        _ = _ := by rw [y.property k]⟩
+  left_inv x := Subtype.ext <| funext fun _ => funext fun _ => x.property _ _ _
   right_inv y := by
     apply Subtype.ext
     funext A h
@@ -413,33 +414,33 @@ def qcSmallFamilyEquiv (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) (W : Opens 
       qcSmallComparison_hom_ext S X U a _ _ rfl
     change F.map (qcSmallLiesOverHom S X U a (qcSmallComparisonObj S X U a A)
         (qcSmallLiesOver_comparisonObj S X U a h)).op
-        (y.1 ⟨A.degree, qcFibreOpens S X U a W A.degree⟩ le_rfl) = y.1 A h
+        (y.val ⟨A.degree, qcFibreOpens S X U a W A.degree⟩ le_rfl) = y.val A h
     rw [he]
-    exact y.2 k _ _
+    exact y.property k _ _
 
 /-- Restriction of compatible families on the total site along an inclusion `W' ⊆ W`. -/
 def qcSmallTotalFamily.restrict {F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u} {W W' : Opens X.obj}
     (r : W' ≤ W) (x : qcSmallTotalFamily S X U a F W) : qcSmallTotalFamily S X U a F W' :=
-  ⟨fun t ht => x.1 t ⟨ht.some ≫ (qcSmallOpensFunctor S X).map (homOfLE r)⟩,
-    fun g _ _ => x.2 g _ _⟩
+  ⟨fun t ht => x.val t ⟨ht.some ≫ (qcSmallOpensFunctor S X).map (homOfLE r)⟩,
+    fun g _ _ => x.property g _ _⟩
 
 /-- Restriction of compatible families over the fibre along an inclusion `W' ⊆ W`. -/
 def qcSmallZariskiFamily.restrict {F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u} {W W' : Opens X.obj}
     (r : W' ≤ W) (y : qcSmallZariskiFamily S X U a F W) : qcSmallZariskiFamily S X U a F W' :=
-  ⟨fun A h => y.1 A (h.trans ((Opens.map _).monotone r)), fun g _ _ => y.2 g _ _⟩
+  ⟨fun A h => y.val A (h.trans ((Opens.map _).monotone r)), fun g _ _ => y.property g _ _⟩
 
 /-- Compatible families on the total site, pushed along a morphism of presheaves. -/
 def qcSmallTotalFamily.map {F G : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u} (α : F ⟶ G)
     {W : Opens X.obj} (x : qcSmallTotalFamily S X U a F W) : qcSmallTotalFamily S X U a G W :=
-  ⟨fun t ht => α.app _ (x.1 t ht), fun g ht ht' => by
+  ⟨fun t ht => α.app _ (x.val t ht), fun g ht ht' => by
     dsimp only
-    rw [← NatTrans.naturality_apply, x.2 g ht ht']⟩
+    rw [← NatTrans.naturality_apply, x.property g ht ht']⟩
 
 /-- Compatible families over the fibre, pushed along a morphism of presheaves. -/
 def qcSmallZariskiFamily.map {F G : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u} (α : F ⟶ G)
     {W : Opens X.obj} (y : qcSmallZariskiFamily S X U a F W) : qcSmallZariskiFamily S X U a G W :=
-  ⟨fun A h => α.app _ (y.1 A h), fun g h h' =>
-    (NatTrans.naturality_apply α _ _).symm.trans (congrArg (α.app _) (y.2 g h h'))⟩
+  ⟨fun A h => α.app _ (y.val A h), fun g h h' =>
+    (NatTrans.naturality_apply α _ _).symm.trans (congrArg (α.app _) (y.property g h h'))⟩
 
 /-- `qcSmallFamilyEquiv` commutes with restriction along an inclusion `W' ⊆ W`. -/
 theorem qcSmallFamilyEquiv_restrict (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) {W W' : Opens X.obj}
@@ -470,16 +471,16 @@ def qcSmallRanEquiv (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) (W : Opens X.o
     ((totalForget (qcSmallSemiRep S X U a)).op.ran.obj F).obj
         (op ((qcSmallOpensFunctor S X).obj W)) ≃ qcSmallTotalFamily S X U a F W :=
   ((Functor.ranObjObjIsoLimit _ F _).toEquiv.trans (Types.limitEquivSections _)).trans
-    { toFun := fun s => ⟨fun t ht => s.1 (qcSmallLiesOverArrow S X U a t ht),
-        fun g ht ht' => s.2 (StructuredArrow.homMk (f := qcSmallLiesOverArrow S X U a _ ht)
+    { toFun := fun s => ⟨fun t ht => s.val (qcSmallLiesOverArrow S X U a t ht),
+        fun g ht ht' => s.property (StructuredArrow.homMk (f := qcSmallLiesOverArrow S X U a _ ht)
           (f' := qcSmallLiesOverArrow S X U a _ ht') g.op
           (Quiver.Hom.unop_inj (qcSmallOpens_hom_ext S X _ _)))⟩
-      invFun := fun x => ⟨fun j => x.1 j.right.unop ⟨j.hom.unop⟩,
-        fun {j j'} f => x.2 f.right.unop _ _⟩
+      invFun := fun x => ⟨fun j => x.val j.right.unop ⟨j.hom.unop⟩,
+        fun {j j'} f => x.property f.right.unop _ _⟩
       left_inv := fun s => by
         apply Subtype.ext
         funext j
-        exact (s.2 (StructuredArrow.homMk (f := j)
+        exact (s.property (StructuredArrow.homMk (f := j)
           (f' := qcSmallLiesOverArrow S X U a j.right.unop ⟨j.hom.unop⟩) (𝟙 _)
           (Quiver.Hom.unop_inj (qcSmallOpens_hom_ext S X _ _)))).symm.trans
           (Functor.map_id_apply F _ _)
@@ -491,7 +492,7 @@ theorem qcSmallRanEquiv_apply (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) (W :
     (z : ((totalForget (qcSmallSemiRep S X U a)).op.ran.obj F).obj
       (op ((qcSmallOpensFunctor S X).obj W)))
     (t : qcSmallTotal S X U a) (ht : qcSmallLiesOver S X U a W t) :
-    (qcSmallRanEquiv S X U a F W z).1 t ht =
+    (qcSmallRanEquiv S X U a F W z).val t ht =
       ((totalForget (qcSmallSemiRep S X U a)).op.ranCounit.app F).app (op t)
         (((totalForget (qcSmallSemiRep S X U a)).op.ran.obj F).map ht.some.op z) := by
   change ((Functor.ranObjObjIsoLimit _ F _).hom ≫ Limits.limit.π _
@@ -510,7 +511,7 @@ theorem qcSmallRanEquiv_restrict (F : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u) {
       (qcSmallRanEquiv S X U a F W z).restrict S X U a (leOfHom r) := by
   apply Subtype.ext
   funext t ht
-  change _ = (qcSmallRanEquiv S X U a F W z).1 t _
+  change _ = (qcSmallRanEquiv S X U a F W z).val t _
   rw [qcSmallRanEquiv_apply, qcSmallRanEquiv_apply, ← Functor.map_comp_apply, ← op_comp,
     qcSmallOpens_hom_ext S X (ht.some ≫ (qcSmallOpensFunctor S X).map r)
       (Nonempty.some ⟨ht.some ≫ (qcSmallOpensFunctor S X).map (homOfLE (leOfHom r))⟩)]
@@ -525,7 +526,7 @@ theorem qcSmallRanEquiv_map {F G : (qcSmallTotal S X U a)ᵒᵖ ⥤ Type u} (α 
       (qcSmallRanEquiv S X U a F W z).map S X U a α := by
   apply Subtype.ext
   funext t ht
-  change _ = α.app _ ((qcSmallRanEquiv S X U a F W z).1 t ht)
+  change _ = α.app _ ((qcSmallRanEquiv S X U a F W z).val t ht)
   rw [qcSmallRanEquiv_apply, qcSmallRanEquiv_apply, ← NatTrans.naturality_apply]
   exact ConcreteCategory.congr_hom
     (congr_app ((totalForget (qcSmallSemiRep S X U a)).op.ranCounit.naturality α) (op t)) _
@@ -563,12 +564,12 @@ def qcFibreSupportHomEquiv (F : Sheaf (qcSmallTotalTopology S X U a) (Type u))
     fun g _ _ => (NatTrans.naturality_apply φ.hom g.op _).symm.trans
       (congrArg _ (@Subsingleton.elim _ (subsingleton_fibreSupport _ _ _ _ _) _ _))⟩
   invFun y := ObjectProperty.homMk
-    { app := fun A => TypeCat.ofHom fun p => y.1 A.unop (leOfHom
+    { app := fun A => TypeCat.ofHom fun p => y.val A.unop (leOfHom
         (augmentationOpenEquiv (qcSimplicialSpace S U) _ (qcTopologicalAugmentation S X U a) W
           A.unop p))
       naturality := fun _ _ g => by
         ext p
-        exact (y.2 g.unop _ _).symm }
+        exact (y.property g.unop _ _).symm }
   left_inv φ := by
     apply Sheaf.hom_ext
     ext A p

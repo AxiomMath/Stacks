@@ -53,15 +53,17 @@ multiplication maps is proved after composing with the inclusion `J F ⟶ F`, a 
 where it is an identity between multiplications by global functions.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -98,10 +100,6 @@ abbrev idealMultiple : Modules.{u, u} B S hS X hX :=
 abbrev idealMultipleι : idealMultiple φ F J ⟶ F :=
   Abelian.image.ι (idealMultipleHom φ F J)
 
-/-- The inclusion `J F ⟶ F` is a monomorphism. -/
-instance mono_idealMultipleι : Mono (idealMultipleι φ F J) :=
-  inferInstanceAs (Mono (Abelian.image.ι (idealMultipleHom φ F J)))
-
 /-- Multiplication by `φ a`, for `a ∈ J`, as a morphism `F ⟶ J F`. -/
 def idealMultipleFactor {a : A} (ha : a ∈ J) : F ⟶ idealMultiple φ F J :=
   Sigma.ι (fun _ : ↥J => F) ⟨a, ha⟩ ≫ Abelian.factorThruImage (idealMultipleHom φ F J)
@@ -120,7 +118,7 @@ theorem idealMultiple_hom_ext {Y : Modules.{u, u} B S hS X hX} {g g' : idealMult
       idealMultipleFactor φ F J ha ≫ g') : g = g' := by
   refine (cancel_epi (Abelian.factorThruImage (idealMultipleHom φ F J))).1 ?_
   refine Sigma.hom_ext _ _ fun a => ?_
-  have := h a.1 a.2
+  have := h a.val a.property
   simpa only [idealMultipleFactor, Category.assoc] using this
 
 variable {J} in
@@ -217,7 +215,7 @@ abbrev idealQuotient : Modules.{u, u} B S hS X hX := cokernel (idealMultipleι �
 abbrev idealQuotientπ : F ⟶ idealQuotient φ F J := cokernel.π (idealMultipleι φ F J)
 
 /-- The projection `F ⟶ F / J F` is an epimorphism. -/
-instance epi_idealQuotientπ : Epi (idealQuotientπ φ F J) :=
+theorem epi_idealQuotientπ : Epi (idealQuotientπ φ F J) :=
   inferInstanceAs (Epi (cokernel.π (idealMultipleι φ F J)))
 
 /-- The composite `J F ⟶ F ⟶ F / J F` is zero. -/
@@ -363,7 +361,7 @@ theorem span_idealMultipleFactor_sections (hF : F.IsQuasicoherentOnSite)
     rw [← DirectSum.lof_eq_of
       (R := ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)).obj.obj
         (op U)), h]
-    refine Submodule.subset_span ⟨a.1, a.2, s, ?_⟩
+    refine Submodule.subset_span ⟨a.val, a.property, s, ?_⟩
     change ((Sigma.ι (fun _ : ↥J => F) a ≫
       Abelian.factorThruImage (idealMultipleHom φ F J)).val.app (op U)) s = _
     rfl

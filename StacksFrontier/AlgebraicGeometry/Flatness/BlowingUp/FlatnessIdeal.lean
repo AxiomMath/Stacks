@@ -223,12 +223,12 @@ private lemma quotient_ideal_localizations_injective {A : Type u} [CommRing A]
 
 /-- A quasi-compact open of an affine scheme is covered by finitely many basic opens. -/
 private lemma finite_basicOpen_cover {A : Type u} [CommRing A]
-    (U : (Spec (.of A)).Opens) (hU : IsCompact U.1) :
+    (U : (Spec (.of A)).Opens) (hU : IsCompact U.carrier) :
     ∃ s : Finset A, (∀ p : PrimeSpectrum A, p ∈ U ↔ ∃ f ∈ s, p ∈ PrimeSpectrum.basicOpen f) := by
   classical
   obtain ⟨s, hs⟩ := PrimeSpectrum.isCompact_isOpen_iff.mp ⟨hU, U.isOpen⟩
   refine ⟨s, fun p => ?_⟩
-  change p ∈ U.1 ↔ _
+  change p ∈ U.carrier ↔ _
   rw [← hs]
   change p ∉ PrimeSpectrum.zeroLocus (s : Set A) ↔ _
   simp [PrimeSpectrum.mem_zeroLocus, Set.not_subset, PrimeSpectrum.mem_basicOpen]
@@ -340,7 +340,7 @@ theorem flat_quotient_smallerFlatnessIdeal
     {A : Type u} [CommRing A]
     {M : Type u} [AddCommGroup M] [Module A M]
     (I : Ideal A) (U : (Spec (.of A)).Opens)
-    (hU : IsCompact U.1)
+    (hU : IsCompact U.carrier)
     (hquot : Module.Flat (A ⧸ I) (M ⧸ I • (⊤ : Submodule A M)))
     (hflat : SheafOfModules.IsFlat.{u, u, u, u} (O := (U : Scheme).sheaf)
       (show (U : Scheme).Modules from

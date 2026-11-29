@@ -320,7 +320,8 @@ theorem exists_mem_generatorSections_preimage [LocallyOfFiniteType sP]
     (hy : y ∈ V) :
     ∃ W : P.Opens, y ∈ W ∧ W ≤ V ∧
       Nonempty (GeneratorSections H.toRingedSpace N (f ⁻¹ᵁ W)) := by
-  obtain ⟨_, ⟨U, hU', rfl⟩, hyU, hUV⟩ := P.isBasis_affineOpens.exists_subset_of_mem_open hy V.2
+  obtain ⟨_, ⟨U, hU', rfl⟩, hyU, hUV⟩ :=
+    P.isBasis_affineOpens.exists_subset_of_mem_open hy V.is_open'
   have hU : IsAffineOpen U := hU'
   obtain ⟨φ, hφo, hpb⟩ := exists_isPullback_fromSpec f e he hU hUV
   -- the `k`-algebra `Γ(U)`: Noetherian, with rational closed points

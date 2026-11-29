@@ -83,7 +83,7 @@ theorem existsUnique_mem_closure_singleton_of_compatible
       (TopologicalSpace.Opens.isBasis_iff_nbhd.mp (isBasis_preimage_isAffineOpen D c hc))
         (show y ∈ ⟨U, hUopen⟩ from hyU)
     have hsiV : c.π.app i s ∈ (V : Set (D.obj i)) := by
-      simpa using (mem_closure_iff.mp (hx_closure i)) V V.2
+      simpa using (mem_closure_iff.mp (hx_closure i)) V V.is_open'
         (show x i ∈ (V : Set (D.obj i)) by simpa [hycoord i] using hyW)
     exact ⟨s, hWU hsiV, Set.mem_singleton _⟩
   refine ⟨y, ⟨hyclosure, hycoord⟩, ?_⟩

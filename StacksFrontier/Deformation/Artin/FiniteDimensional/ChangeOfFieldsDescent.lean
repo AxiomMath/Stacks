@@ -76,9 +76,9 @@ theorem finiteDimensional_localizedAutomorphismFunctorTangent_of_changeOfFields
     {F : Type y} [Category.{z} F]
     (p : F ⥤ ArtinianLocalAlgCat.{u, v, v} S.Λ S.k) (hp : IsDeformationCategory p)
     (x₀ : p.Fiber (residueFieldObject.{u, v, v} S.Λ S.k))
-    (P : ChosenPushforwardsAt p x₀.1)
+    (P : ChosenPushforwardsAt p x₀.val)
     (xₗ : (changeOfFieldsProjection S p).Fiber (residueFieldObject.{u, v, v} S.Λ S.l))
-    (Q : ChosenPushforwardsAt (changeOfFieldsProjection S p) xₗ.1)
+    (Q : ChosenPushforwardsAt (changeOfFieldsProjection S p) xₗ.val)
     (hfin :
       letI := naturalLocalizedTangentAddCommGroup Q
         (changeOfFieldsProjection_satisfiesRS S p hp.satisfiesRS)

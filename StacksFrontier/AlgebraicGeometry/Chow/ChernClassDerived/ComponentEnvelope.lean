@@ -136,7 +136,7 @@ theorem exists_isEnvelope_sigma_of_isCompact_irreducibleComponents [IsLocallyNoe
         IsAffineHom (pullback.diagonal (terminal.from (W i))) := by
   classical
   have hnoeth : ∀ Z : irreducibleComponents X, IsNoetherian (X.reducedComponent Z) :=
-    fun Z ↦ isNoetherian_reducedComponent X Z (hqc Z.1 Z.2)
+    fun Z ↦ isNoetherian_reducedComponent X Z (hqc Z.val Z.property)
   have key : ∀ Z : irreducibleComponents X, ∃ (T : Scheme.{u}) (h : T ⟶ X.reducedComponent Z),
       FinitePresentation h ∧ IsProper h ∧ IsCompletelyDecomposed h ∧
         ∃ (J : Type u) (N : J → T.Modules), T.IsAmpleFamily N := by

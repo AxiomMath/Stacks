@@ -24,6 +24,9 @@ structure sheaves needs this rigidity. The 2-isomorphisms moving between `transp
 * `AlgebraicGeometry.Space.FlatThickeningDeformation.eq_of_withRingsHom_twoIso`.
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.FlatThickeningDeformation.isEquivalence_withRingsHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -92,7 +95,7 @@ section RingedGeneric
 
 universe v₀ u₀ w₀
 
-variable {X X₁ X₂ : RingedTopos.{v₀, u₀, w₀}}
+variable {X X₁ X₂ : RingedSite.{u₀, v₀, w₀}}
   [X.J.HasSheafCompose (forget RingCat.{w₀})] [X₁.J.HasSheafCompose (forget RingCat.{w₀})]
   [X₂.J.HasSheafCompose (forget RingCat.{w₀})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₀} RingCat.{w₀})]

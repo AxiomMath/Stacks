@@ -43,10 +43,6 @@ namespace AlgebraicGeometry.Stack
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   (G : Space.GroupAlgebraicSpace C S hS (Space.terminalSpace C S hS).obj
     (Space.terminalSpace C S hS).property)

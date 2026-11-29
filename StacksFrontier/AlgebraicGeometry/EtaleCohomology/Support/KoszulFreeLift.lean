@@ -212,8 +212,8 @@ public theorem exists_finiteFree_lift_of_fibrewise_koszul
       (Submodule.Quotient.mk_eq_zero (I • (⊤ : Submodule S.A (P.X i)))).mp (Subsingleton.elim _ _)
     let : Module.Finite S.A (P.X i) := (hP i).1
     have htop : (⊤ : Submodule S.A (P.X i)) = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot I ⊤ Module.Finite.fg_top hle
-        (jacobson_aux I hI)
+      Submodule.eq_bot_of_le_smul_of_le_jacobson I ⊤ Module.Finite.fg_top hle
+        ((Ideal.le_ringJacobson_iff_isUnit_one_add I).mpr hI)
     have : Subsingleton (P.X i) :=
       (Submodule.subsingleton_iff S.A).mp (subsingleton_of_bot_eq_top htop.symm)
     exact ModuleCat.isZero_of_subsingleton (P.X i)

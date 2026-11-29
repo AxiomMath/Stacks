@@ -79,16 +79,17 @@ theorem exists_finite_faithfullyFlat_finite_away_cover (R A : Type u) [CommRing 
     hcB q (Localization.Away (c q)) inferInstance inferInstance inferInstance
   have hopen : ∀ q : PrimeSpectrum S',
       IsOpen (PrimeSpectrum.basicOpen (c q) : Set (PrimeSpectrum S')) :=
-    fun q ↦ (PrimeSpectrum.basicOpen (c q)).2
+    fun q ↦ (PrimeSpectrum.basicOpen (c q)).is_open'
   have hsub : (Set.univ : Set (PrimeSpectrum S')) ⊆
       ⋃ q, (PrimeSpectrum.basicOpen (c q) : Set (PrimeSpectrum S')) := fun q _ ↦
     Set.mem_iUnion.2 ⟨q, hc q⟩
   obtain ⟨J, hJ⟩ := isCompact_univ.elim_finite_subcover _ hopen hsub
   refine ⟨S', inferInstance, inferInstance, hfin, hfp, hff, {q : PrimeSpectrum S' // q ∈ J},
-    inferInstance, fun q ↦ c q.1, Set.eq_univ_of_univ_subset ?_, fun q ↦ ψ q.1, fun q ↦ hψ q.1⟩
+    inferInstance, fun q ↦ c q.val, Set.eq_univ_of_univ_subset ?_, fun q ↦ ψ q.val,
+        fun q ↦ hψ q.val⟩
   refine hJ.trans (le_of_eq ?_)
   exact (Set.iUnion_subtype (fun q : PrimeSpectrum S' ↦ q ∈ J)
-    fun q ↦ (PrimeSpectrum.basicOpen (c q.1) : Set (PrimeSpectrum S'))).symm
+    fun q ↦ (PrimeSpectrum.basicOpen (c q.val) : Set (PrimeSpectrum S'))).symm
 
 /-- Transporting a morphism of affine schemes to the spectra of its global sections. -/
 theorem isoSpec_inv_comp {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :

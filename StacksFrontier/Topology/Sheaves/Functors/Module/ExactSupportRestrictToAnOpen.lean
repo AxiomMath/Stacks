@@ -138,10 +138,10 @@ theorem isLocallySurjective_restrictedMorphism
     TopCat.Presheaf.IsLocallySurjective (restrictedMorphism f V).hom.c := by
   rw [TopCat.Presheaf.isLocallySurjective_iff] at hf ⊢
   intro W t x hx
-  have hmem : (x.1 : Y.carrier) ∈ V.isOpenEmbedding.functor.obj W := ⟨x, hx, rfl⟩
+  have hmem : (x.val : Y.carrier) ∈ V.isOpenEmbedding.functor.obj W := ⟨x, hx, rfl⟩
   have hW := isOpenEmbeddingFunctor_obj_map_restrictedMorphismBase f V W
   obtain ⟨V₀, hV₀, ⟨s, hs⟩, hxV₀⟩ :=
-    hf (V.isOpenEmbedding.functor.obj W) (X.presheaf.map (eqToHom hW.symm).op t) x.1 hmem
+    hf (V.isOpenEmbedding.functor.obj W) (X.presheaf.map (eqToHom hW.symm).op t) x.val hmem
   have hle : V₀ ≤ V := fun z hz => isOpenEmbeddingFunctor_obj_le V W (hV₀ hz)
   have e : V.isOpenEmbedding.functor.obj ((Opens.map (Opens.inclusion' V)).obj V₀) = V₀ := by
     rw [Opens.functor_map_eq_inf, inf_eq_left]

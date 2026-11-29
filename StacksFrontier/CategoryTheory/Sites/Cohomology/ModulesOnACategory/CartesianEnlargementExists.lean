@@ -164,9 +164,9 @@ theorem exists_hasCartesianEnlargement (bc : BaseChangeData.{w} O)
             Σ i : ℤ, {x // x ∈ Ns q G g' i}) =>
         (match t with
           | Sum.inl ⟨q, i, x⟩ =>
-              ⟨i, q.down.2.1, x.1, Or.inl ⟨q.down.1, q.down.2.2, x.2⟩⟩
+              ⟨i, q.down.2.1, x.val, Or.inl ⟨q.down.1, q.down.2.2, x.property⟩⟩
           | Sum.inr ⟨q, i, x⟩ =>
-              ⟨i, q.down.1, x.1, Or.inr ⟨q.down.2.1, q.down.2.2, x.2⟩⟩ :
+              ⟨i, q.down.1, x.val, Or.inr ⟨q.down.2.1, q.down.2.2, x.property⟩⟩ :
           Σ i : ℤ, Σ Y : C, {x // x ∈ Omega G g' i Y})) ?_) ?_
     · rintro ⟨i, Y, x, hx⟩
       rcases hx with ⟨Z, f, hxf⟩ | ⟨W, f, hxf⟩

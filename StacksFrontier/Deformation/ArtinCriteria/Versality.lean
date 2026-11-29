@@ -73,10 +73,10 @@ private theorem ker_nilpotent_of_artinian_surjective
     [IsLocalRing R] [IsLocalRing T] (φ : R →+* T)
     (_hsurj : Function.Surjective φ) : IsNilpotent (RingHom.ker φ) := by
   have hker : RingHom.ker φ ≠ ⊤ := RingHom.ker_ne_top φ
-  have hle : RingHom.ker φ ≤ Ideal.jacobson (⊥ : Ideal R) := by
-    rw [Ideal.jacobson_bot, IsLocalRing.ringJacobson_eq_maximalIdeal]
+  have hle : RingHom.ker φ ≤ Ring.jacobson R := by
+    rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
     exact IsLocalRing.le_maximalIdeal hker
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := R)
+  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson R
   exact ⟨n, le_bot_iff.mp ((Ideal.pow_right_mono hle n).trans_eq hn)⟩
 
 /-! Precomposing with a specialization map moves the base point of `fromSpecStalk`.

@@ -157,7 +157,7 @@ induced by the quotient homomorphism `A → A ⧸ K`. -/
 noncomputable abbrev weakIdealStageToSpec {X : FppfSheaf B S hS}
     (P : WeakIdealColimitPresentation B S hS A X) (K : WeakIdeals A) :
     (BigAffineFppf.toScheme B S hS).obj (P.diagram.obj K) ⟶ Spec (.of A) :=
-  (P.quotientIso K).hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.1))
+  (P.quotientIso K).hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))
 
 /-- The morphisms from the stages of a weak-ideal presentation to `Spec A` are compatible with
 the transition morphisms of the presentation: the transition morphisms are induced by the
@@ -167,7 +167,7 @@ theorem map_weakIdealStageToSpec {X : FppfSheaf B S hS}
     (BigAffineFppf.toScheme B S hS).map (P.diagram.map f) ≫
         weakIdealStageToSpec B S hS A P K =
       weakIdealStageToSpec B S hS A P J := by
-  have hle : (K.1 : Ideal A) ≤ J.1 := leOfHom f
+  have hle : (K.val : Ideal A) ≤ J.val := leOfHom f
   rw [weakIdealStageToSpec, ← Category.assoc, P.quotientIso_natural f, Category.assoc,
     ← Spec.map_comp]
   refine congrArg (fun g => (P.quotientIso J).hom ≫ Spec.map g) ?_

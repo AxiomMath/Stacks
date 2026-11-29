@@ -105,7 +105,7 @@ private theorem supp_pushforward_subset_range {X Y : Scheme.{u}} (i : Y ⟶ X)
   let G : TopCat.Sheaf AddCommGrpCat.{u} Y.toTopCat := ⟨F.presheaf, F.isSheaf⟩
   have hz : IsZero (((Scheme.Modules.pushforward i).obj F).presheaf.stalk x) := by
     change IsZero (TopCat.Presheaf.stalk
-      ((closedInclusionPushforward Y.toTopCat X.toTopCat i.base).obj G).1 x)
+      ((closedInclusionPushforward Y.toTopCat X.toTopCat i.base).obj G).obj x)
     exact closedInclusion_pushforward_stalk_isZero_of_not_mem_range
       Y.toTopCat X.toTopCat i.base i.isClosedEmbedding G x hnot
   obtain ⟨a, ha⟩ := hx
@@ -135,14 +135,14 @@ public theorem topologicalKrullDim_fiber_le_of_relativeDimensionLE {X Y : Scheme
   refine iSup_le fun z => ?_
   rw [← topologicalKrullDimAt_eq_localKrullDim]
   exact topologicalKrullDimAt_fiber_le_of_relativeDimensionLE f hf
-    (Set.mem_singleton_iff.mp (f.fiberHomeo y z).2) z rfl
+    (Set.mem_singleton_iff.mp (f.fiberHomeo y z).property) z rfl
 
 /-! ### The fibre of a composite inside the fibre of its second factor -/
 
 /-- A point of the fibre `f.fiber s` maps into the preimage `f ⁻¹' {s}` of `s`. -/
 private theorem fiberι_mem_preimage {X S : Scheme.{u}} (f : X ⟶ S) (s : S) (a : f.fiber s) :
     f.fiberι s a ∈ f ⁻¹' {s} :=
-  (f.fiberHomeo s a).2
+  (f.fiberHomeo s a).property
 
 /-- The map from the fibre of a composite `T ⟶ X ⟶ S` over `s` to the fibre of `X ⟶ S` over
 `s`, induced by `T ⟶ X`. -/
@@ -200,7 +200,7 @@ private theorem topologicalKrullDim_supp_pullback_le {T X S : Scheme.{u}} (i : T
     topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pullback (f.fiberι s)).obj
           ((Scheme.Modules.pushforward i).obj M))) ≤
         topologicalKrullDim (Set.range (fiberOfComp i f s)) :=
-      (Topology.IsInducing.subtypeVal.codRestrict fun x => hsub x.2).topologicalKrullDim_le
+      (Topology.IsInducing.subtypeVal.codRestrict fun x => hsub x.property).topologicalKrullDim_le
     _ = topologicalKrullDim ((i ≫ f).fiber s) :=
       ((isEmbedding_fiberOfComp i f s).toHomeomorph.isHomeomorph.topologicalKrullDim_eq _).symm
     _ ≤ (r : WithBot ℕ∞) := hdim
@@ -279,15 +279,15 @@ end HilbertCycleDatum
 quasi-separated it agrees with `hilbertCycleClassMap`, the homomorphism of Tag 0H6V, under the
 identification `HilbertSubscheme.equivHilbertCycleDatum` (`cycleClassMap_eq_comp`). -/
 def cycleClassMap {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] (r : ℕ) :
-    FreeAbelianGroup (HilbertCycleDatum f r) →+ FamilyOfCycles f r :=
-  FreeAbelianGroup.lift fun Z => Z.cycleFamily f
+    FreeAddCommGroup (HilbertCycleDatum f r) →+ FamilyOfCycles f r :=
+  FreeAddCommGroup.lift fun Z => Z.cycleFamily f
 
 /-- On a generator the homomorphism `cycleClassMap` is the family of cycles `[Z/X/S]_r` of the
 closed subscheme. -/
 theorem cycleClassMap_of {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (r : ℕ) (Z : HilbertCycleDatum f r) :
-    cycleClassMap f r (FreeAbelianGroup.of Z) = Z.cycleFamily f :=
-  FreeAbelianGroup.lift_apply_of _ _
+    cycleClassMap f r (FreeAddCommGroup.of Z) = Z.cycleFamily f :=
+  FreeAddCommGroup.lift_apply_of _ _
 
 /-! ### `Hilb(X/S, r)` and the homomorphism of Tag 0H6V -/
 
@@ -314,22 +314,22 @@ def HilbertSubscheme.equivHilbertCycleDatum {X S : Scheme.{u}} (f : X ⟶ S) [Qu
 `r`-cycles on the fibres of `X/S`, sending `∑ nᵢ [Zᵢ]` to `∑ nᵢ [Zᵢ/X/S]_r`. -/
 @[stacks 0H6V "the homomorphism; for `f` locally of finite presentation"]
 def hilbertCycleClassMap {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
-    (r : ℕ) : FreeAbelianGroup (HilbertSubscheme f r) →+ FamilyOfCycles f r :=
-  FreeAbelianGroup.lift fun Z => Z.cycleFamily f
+    (r : ℕ) : FreeAddCommGroup (HilbertSubscheme f r) →+ FamilyOfCycles f r :=
+  FreeAddCommGroup.lift fun Z => Z.cycleFamily f
 
 /-- On a generator `[Z]` the homomorphism of Tag 0H6V is the family of cycles `[Z/X/S]_r`. -/
 @[stacks 0H6V "on generators"]
 theorem hilbertCycleClassMap_of {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (r : ℕ) (Z : HilbertSubscheme f r) :
-    hilbertCycleClassMap f r (FreeAbelianGroup.of Z) = Z.cycleFamily f :=
-  FreeAbelianGroup.lift_apply_of _ _
+    hilbertCycleClassMap f r (FreeAddCommGroup.of Z) = Z.cycleFamily f :=
+  FreeAddCommGroup.lift_apply_of _ _
 
 /-- The homomorphism of Tag 0H6V factors through `cycleClassMap` by forgetting the
 quasi-separatedness of `Z ⟶ S`. -/
 theorem hilbertCycleClassMap_eq_comp {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFinitePresentation f] (r : ℕ) :
     hilbertCycleClassMap f r =
-      (cycleClassMap f r).comp (FreeAbelianGroup.map HilbertSubscheme.toHilbertCycleDatum) := by
+      (cycleClassMap f r).comp (FreeAddCommGroup.map HilbertSubscheme.toHilbertCycleDatum) := by
   ext Z
   simp [hilbertCycleClassMap_of, cycleClassMap_of]
 
@@ -338,9 +338,9 @@ theorem hilbertCycleClassMap_eq_comp {X S : Scheme.{u}} (f : X ⟶ S)
 theorem cycleClassMap_eq_comp {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     [QuasiSeparated f] (r : ℕ) :
     cycleClassMap f r = (hilbertCycleClassMap f r).comp
-      (FreeAbelianGroup.map (HilbertSubscheme.equivHilbertCycleDatum f r).symm) := by
+      (FreeAddCommGroup.map (HilbertSubscheme.equivHilbertCycleDatum f r).symm) := by
   ext Z
-  simp only [AddMonoidHom.coe_comp, Function.comp_apply, FreeAbelianGroup.map_of_apply,
+  simp only [AddMonoidHom.coe_comp, Function.comp_apply, FreeAddCommGroup.map_of_apply,
     cycleClassMap_of, hilbertCycleClassMap_of]
   rfl
 

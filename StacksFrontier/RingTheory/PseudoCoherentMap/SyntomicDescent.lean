@@ -115,7 +115,7 @@ def extendScalarsIdealIso {P T : Type u} [CommRing P] [CommRing T] (f : P →+* 
     rw [show φ = LinearMap.liftBaseChange T l from rfl, LinearMap.range_liftBaseChange]
     refine le_antisymm (Submodule.span_le.mpr ?_) ?_
     · rintro y ⟨x, rfl⟩
-      exact Ideal.mem_map_of_mem _ x.2
+      exact Ideal.mem_map_of_mem _ x.property
     · rw [Ideal.map, Ideal.span_le]
       rintro y ⟨x, hx, rfl⟩
       exact Submodule.subset_span ⟨⟨x, hx⟩, rfl⟩
@@ -404,7 +404,7 @@ theorem _root_.Algebra.PseudoCoherent.of_syntomic_faithfullyFlat
   obtain ⟨t, hts, ht1⟩ := Submodule.mem_span_finite_of_mem_span
     (show (1 : P ⧸ I) ∈ Ideal.span G from hGtop ▸ Submodule.mem_top)
   refine Algebra.PseudoCoherent.of_span_eq_top_target
-    (fun a : ((t : Set (P ⧸ I))) => (a : P ⧸ I)) ?_ fun a => hts a.2
+    (fun a : ((t : Set (P ⧸ I))) => (a : P ⧸ I)) ?_ fun a => hts a.property
   rwa [Ideal.eq_top_iff_one, Subtype.range_coe]
 
 end Stacks.PseudoCoherent

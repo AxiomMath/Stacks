@@ -202,8 +202,6 @@ theorem isSeparatedMorphism_isIso_comp {W' W Y : FppfSheaf B S hS} (i : W' ⟶ W
   isSeparatedMorphism_of_isPullback B S hS
     (IsPullback.of_horiz_isIso (fst := i) (snd := i ≫ h) (f := h) (g := 𝟙 Y) ⟨by simp⟩) hh
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of fppf sheaves in `Type (u + 1)` exceeds the default budget
 /-- Pullbacks of fppf sheaves (in `Type (u + 1)`, where completions live), found once: instance
 search for them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ModificationOutputSeparated :

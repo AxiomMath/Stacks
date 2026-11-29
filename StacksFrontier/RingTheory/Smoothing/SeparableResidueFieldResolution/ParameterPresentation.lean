@@ -82,7 +82,7 @@ private noncomputable def parameterChartValue {K : Type*} [CommRing K]
   MvPolynomial.C (Ring.inverse (b j)) *
     (MvPolynomial.X (Sum.inl i) ^ n -
       ∑ l : {l : Fin r // l ≠ j},
-        MvPolynomial.C (b l.1) * MvPolynomial.X (Sum.inr (i, l)))
+        MvPolynomial.C (b l.val) * MvPolynomial.X (Sum.inr (i, l)))
 
 private noncomputable def parameterChartSubstitution {K : Type*} [CommRing K]
     {d r : ℕ} (n : ℕ) (b : Fin r → K) (j : Fin r) :
@@ -99,7 +99,7 @@ private noncomputable def parameterChartForwardHom {K : Type*} [CommRing K]
   MvPolynomial.aeval (parameterChartSubstitution n b j)
 
 private lemma sum_eq_add_sum_ne {ι M : Type*} [Fintype ι] [DecidableEq ι] [AddCommMonoid M]
-    (j : ι) (f : ι → M) : ∑ i, f i = f j + ∑ i : {i // i ≠ j}, f i.1 := by
+    (j : ι) (f : ι → M) : ∑ i, f i = f j + ∑ i : {i // i ≠ j}, f i.val := by
   classical
   simpa only [Fintype.sum_unique, (default : {i // i = j}).property] using
     (Fintype.sum_subtype_add_sum_subtype (fun i => i = j) f).symm
@@ -113,7 +113,7 @@ private lemma parameterChartForward_relation {K : Type*} [CommRing K]
   simp only [map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X]
   rw [sum_eq_add_sum_ne j]
   have hne (l : {l : Fin r // l ≠ j}) :
-      parameterChartSubstitution n b j (Sum.inr (i, l.1)) =
+      parameterChartSubstitution n b j (Sum.inr (i, l.val)) =
         MvPolynomial.X (Sum.inr (i, l)) := by
     simp [parameterChartSubstitution, l.property]
   simp_rw [hne]
@@ -141,7 +141,7 @@ private noncomputable def parameterChartBackward {K : Type*} [CommRing K]
   MvPolynomial.aeval fun x => Ideal.Quotient.mk _ (MvPolynomial.X
     (match x with
     | Sum.inl i => Sum.inl i
-    | Sum.inr (i, l) => Sum.inr (i, l.1)))
+    | Sum.inr (i, l) => Sum.inr (i, l.val)))
 
 private lemma parameterPresentation_mk_relation {K : Type*} [CommRing K]
     {d r : ℕ} (n : ℕ) (b : Fin r → K) (i : Fin d) :
@@ -211,8 +211,8 @@ private lemma parameterChartBackward_comp_forward {K : Type*} [CommRing K]
         MvPolynomial.aeval_C, MvPolynomial.aeval_X]
       change algebraMap K Q (Ring.inverse (b j)) *
         (mk (MvPolynomial.X (Sum.inl i)) ^ n -
-          ∑ l : {l // l ≠ j}, algebraMap K Q (b l.1) *
-            mk (MvPolynomial.X (Sum.inr (i, l.1)))) = _
+          ∑ l : {l // l ≠ j}, algebraMap K Q (b l.val) *
+            mk (MvPolynomial.X (Sum.inr (i, l.val)))) = _
       rw [hrel, add_sub_cancel_right, ← mul_assoc, ← map_mul,
         Ring.inverse_mul_cancel _ hj, map_one, one_mul]
     · simp [parameterChartBackward, parameterChartSubstitution, hl]

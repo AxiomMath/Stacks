@@ -38,6 +38,9 @@ monomorphism (`CategoryTheory.mono_of_epi_whiskerLeft_comp`): for `h : W ⟶ �
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory Limits
@@ -106,40 +109,44 @@ variable {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X)
 free, then for every morphism `g : Y ⟶ X` of algebraic spaces there is a short exact sequence
 `0 ⟶ 𝒪_Y ⟶ g^*ℰ ⟶ g^*ℱ ⟶ 0` whose second map is `g^*` of the given one (the first map is the
 unit comparison `𝒪_Y ≅ g^*𝒪_X` followed by `g^*` of the given one). -/
-theorem exists_shortExact_modulePullback_of_tensorUnit {E F : Modules.{u, u} B S hS X.1 X.2}
-    (i : 𝟙_ (Modules.{u, u} B S hS X.1 X.2) ⟶ E) (q : E ⟶ F) (hiq : i ≫ q = 0)
+theorem exists_shortExact_modulePullback_of_tensorUnit
+    {E F : Modules.{u, u} B S hS X.obj X.property}
+    (i : 𝟙_ (Modules.{u, u} B S hS X.obj X.property) ⟶ E) (q : E ⟶ F) (hiq : i ≫ q = 0)
     (hT : (ShortComplex.mk i q hiq).ShortExact)
-    (h1 : SheafOfModules.IsFiniteLocallyFreeOnSite (𝟙_ (Modules.{u, u} B S hS X.1 X.2)))
+    (h1 : SheafOfModules.IsFiniteLocallyFreeOnSite (𝟙_ (Modules.{u, u} B S hS X.obj X.property)))
     (hE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
     (hF : SheafOfModules.IsFiniteLocallyFreeOnSite F) :
-    ∃ (i' : 𝟙_ (Modules.{u, u} B S hS Y.1 Y.2) ⟶ (modulePullback B S hS g).obj E)
+    ∃ (i' : 𝟙_ (Modules.{u, u} B S hS Y.obj Y.property) ⟶ (modulePullback B S hS g).obj E)
       (h : i' ≫ (modulePullback B S hS g).map q = 0),
       (ShortComplex.mk i' ((modulePullback B S hS g).map q) h).ShortExact := by
   let := modulePullbackMonoidal g
   let Φ := modulePullback B S hS g
   let adj := modulePullbackAdjunction B S hS g
   have : Φ.IsLeftAdjoint := adj.isLeftAdjoint
-  let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS X.1 X.2 _ h1
-  let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS X.1 X.2 E hE
-  let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS X.1 X.2 F hF
+  let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS X.obj X.property _ h1
+  let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS X.obj X.property E hE
+  let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS X.obj X.property F hF
   -- the pairing `ℰ^∨ ⊗ 𝒪 ⟶ 𝒪` of the section `i` is an epimorphism
-  have hdual := shortExact_rightDual B S hS X.1 X.2 hT
+  have hdual := shortExact_rightDual B S hS X.obj X.property hT
   have hiepi : Epi (rightAdjointMate i) := hdual.epi_g
-  have hev1 : Epi (ε_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2))
-      (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ) := by
-    have h0 : Epi (η_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2)) (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ ▷
-        𝟙_ _ ≫ (α_ _ _ _).hom ≫ _ ◁ ε_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2))
-          (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ) := by
+  have hev1 : Epi (ε_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property))
+      (𝟙_ (Modules.{u, u} B S hS X.obj X.property))ᘁ) := by
+    have h0 : Epi (η_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property))
+        (𝟙_ (Modules.{u, u} B S hS X.obj X.property))ᘁ ▷
+        𝟙_ _ ≫ (α_ _ _ _).hom ≫ _ ◁ ε_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property))
+          (𝟙_ (Modules.{u, u} B S hS X.obj X.property))ᘁ) := by
       rw [ExactPairing.evaluation_coevaluation]
       exact @epi_comp _ _ _ _ _ _ (IsIso.epi_of_iso _) _ (IsIso.epi_of_iso _)
     rw [← Category.assoc] at h0
-    have h1 := epi_of_epi (η_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2))
-      (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ ▷ 𝟙_ _ ≫ (α_ _ _ _).hom)
-      (_ ◁ ε_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2)) (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ)
+    have h1 := epi_of_epi (η_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property))
+      (𝟙_ (Modules.{u, u} B S hS X.obj X.property))ᘁ ▷ 𝟙_ _ ≫ (α_ _ _ _).hom)
+      (_ ◁ ε_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property))
+          (𝟙_ (Modules.{u, u} B S hS X.obj X.property))ᘁ)
     rw [id_whiskerLeft] at h1
-    have h2 : ε_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2)) (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ =
-        (λ_ _).inv ≫ ((λ_ _).hom ≫ ε_ (𝟙_ (Modules.{u, u} B S hS X.1 X.2))
-          (𝟙_ (Modules.{u, u} B S hS X.1 X.2))ᘁ ≫ (λ_ _).inv) ≫ (λ_ _).hom := by
+    have h2 : ε_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property)) (𝟙_
+        (Modules.{u, u} B S hS X.obj X.property))ᘁ =
+        (λ_ _).inv ≫ ((λ_ _).hom ≫ ε_ (𝟙_ (Modules.{u, u} B S hS X.obj X.property))
+          (𝟙_ (Modules.{u, u} B S hS X.obj X.property))ᘁ ≫ (λ_ _).inv) ≫ (λ_ _).hom := by
       simp
     rw [h2]
     exact @epi_comp _ _ _ _ _ _ (IsIso.epi_of_iso _) _

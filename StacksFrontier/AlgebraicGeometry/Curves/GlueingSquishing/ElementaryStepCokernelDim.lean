@@ -228,11 +228,11 @@ theorem stalkLinearMap_structureUnitHom_germ {X' X : Scheme.{u}} (f : X' ⟶ X) 
   rw [AlgebraicGeometry.stalkLinearMap_germ, structureUnitHom_val_app]
 
 /-- **A module in `ModuleCat k` which is the `k`-span of a single nonzero vector has dimension
-one.** This is `finrank_eq_one_iff_of_nonzero'` read on a bundled object, where the module
+one.** This is `finrank_eq_one_iff_of_ne_zero'` read on a bundled object, where the module
 structure is the object's own and is therefore not unfolded away by instance search. -/
 theorem finrank_eq_one_of_span_singleton {k : Type u} [Field k] (M : ModuleCat.{u} k) (v : M)
     (hv : v ≠ 0) (hspan : ∀ w : M, ∃ c : k, c • v = w) : Module.finrank k M = 1 :=
-  (finrank_eq_one_iff_of_nonzero' v hv).mpr hspan
+  (finrank_eq_one_iff_of_ne_zero' v hv).mpr hspan
 
 /-! ### Stalks of a cokernel -/
 

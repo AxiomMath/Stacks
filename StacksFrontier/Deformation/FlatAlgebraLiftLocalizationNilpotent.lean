@@ -106,10 +106,10 @@ theorem exists_flat_quotient_localization
     intro z
     obtain ⟨⟨b₀, s⟩, rfl⟩ := IsLocalization.mk'_surjective S z
     obtain ⟨p, rfl⟩ := hπ b₀
-    obtain ⟨t, ht⟩ := hπ s.1
+    obtain ⟨t, ht⟩ := hπ s.val
     have htT : t ∈ T := by
       change π t ∈ S
-      rw [ht]; exact s.2
+      rw [ht]; exact s.property
     refine ⟨IsLocalization.mk' Q' p ⟨t, htT⟩, ?_⟩
     rw [IsLocalization.map_mk']
     congr 1

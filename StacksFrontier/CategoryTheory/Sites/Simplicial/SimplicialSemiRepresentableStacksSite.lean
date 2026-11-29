@@ -6,6 +6,7 @@ public import StacksFrontier.CategoryTheory.Sites.QuasiCompact.FiniteSiteCoverin
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.AugmentationCechComplex
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.SimplicialSemiRepresentableSite
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.TotalAugmentationComponents
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Lower shriek along the augmentation of `C/K`, for an arbitrary site
@@ -211,7 +212,7 @@ families satisfying the site axioms. -/
 theorem isStacksSite_iff :
     J.IsStacksSite ↔
       ∃ Cov : Covering.{u, u, u} C → Prop, IsSite Cov ∧ topologyOfCoverings Cov = J :=
-  ⟨fun h => ⟨J.stableCoverings, J.isSite_stableCoverings, h.1⟩,
+  ⟨fun h => ⟨J.stableCoverings, J.isSite_stableCoverings, h.topologyOfCoverings_stableCoverings⟩,
     fun ⟨Cov, hCov, hJ⟩ => J.isStacksSite_of_isSite Cov hCov hJ⟩
 
 /-- When every covering family of `J` has all its fibre products, which forces the category to

@@ -301,26 +301,26 @@ private noncomputable def finalToNeighborhood
     (hs : s.LiesOver (IsLocalRing.closedPoint R))
     (U : (geometricPointFiber B (Spec (.of R)) hS s).Elements) :
     finalNeighborhood B R hS s ⟶ U := by
-  let T := (SmallEtale.toScheme B (Spec (.of R)) hS).obj U.1
-  let g : T ⟶ Spec (.of R) := B.inclusion.map U.1.obj.hom
-  letI : Etale g := U.1.property
-  let hex := exists_etale_section s hs T g U.2.1 U.2.2
+  let T := (SmallEtale.toScheme B (Spec (.of R)) hS).obj U.obj
+  let g : T ⟶ Spec (.of R) := B.inclusion.map U.obj.obj.hom
+  letI : Etale g := U.obj.property
+  let hex := exists_etale_section s hs T g U.val.val U.val.property
   let t := Classical.choose hex
   have htbase := (Classical.choose_spec hex).1
   have htpoint := (Classical.choose_spec hex).2
-  let fB : B.obj (Spec (.of R)) hS ⟶ U.1.obj.left :=
+  let fB : B.obj (Spec (.of R)) hS ⟶ U.obj.obj.left :=
     B.inclusion.preimage (show B.inclusion.obj (B.obj (Spec (.of R)) hS) ⟶
-      B.inclusion.obj U.1.obj.left from t)
+      B.inclusion.obj U.obj.obj.left from t)
   have hfB : B.inclusion.map fB = t := B.inclusion.map_preimage _
-  have hover : fB ≫ U.1.obj.hom = 𝟙 (B.obj (Spec (.of R)) hS) := by
+  have hover : fB ≫ U.obj.obj.hom = 𝟙 (B.obj (Spec (.of R)) hS) := by
     apply B.inclusion.map_injective
     rw [Functor.map_comp, hfB]
     exact htbase
   let fOver : (SmallEtale.inclusion B (Spec (.of R)) hS).obj
       (SmallEtale.final B (Spec (.of R)) hS) ⟶
-      (SmallEtale.inclusion B (Spec (.of R)) hS).obj U.1 :=
+      (SmallEtale.inclusion B (Spec (.of R)) hS).obj U.obj :=
     Over.homMk fB hover
-  let f : (SmallEtale.final B (Spec (.of R)) hS) ⟶ U.1 :=
+  let f : (SmallEtale.final B (Spec (.of R)) hS) ⟶ U.obj :=
     (SmallEtale.inclusion B (Spec (.of R)) hS).preimage fOver
   have hmap : (SmallEtale.inclusion B (Spec (.of R)) hS).map f = fOver :=
     (SmallEtale.inclusion B (Spec (.of R)) hS).map_preimage fOver
@@ -332,7 +332,7 @@ private noncomputable def finalToNeighborhood
     exact hfB
   refine Functor.Elements.homMk (x := finalNeighborhood B R hS s) (y := U) f ?_
   apply Subtype.ext
-  change s.hom ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map f = U.2.1
+  change s.hom ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map f = U.val.val
   rw [hf]
   exact htpoint
 
@@ -353,19 +353,19 @@ private noncomputable def finalNeighborhood_initial
     IsInitial (finalNeighborhood B R hS s) := by
   refine IsInitial.ofUniqueHom (fun U => finalToNeighborhood B R hS s hs U) ?_
   intro U m
-  let T := (SmallEtale.toScheme B (Spec (.of R)) hS).obj U.1
-  let g : T ⟶ Spec (.of R) := B.inclusion.map U.1.obj.hom
-  let : Etale g := U.1.property
+  let T := (SmallEtale.toScheme B (Spec (.of R)) hS).obj U.obj
+  let g : T ⟶ Spec (.of R) := B.inclusion.map U.obj.obj.hom
+  let : Etale g := U.obj.property
   let f := finalToNeighborhood B R hS s hs U
   have hbase (k : finalNeighborhood B R hS s ⟶ U) :
       (SmallEtale.toScheme B (Spec (.of R)) hS).map k.hom ≫ g = 𝟙 (Spec (.of R)) := by
     rw [toScheme_map_comp_structure]
     simp [finalNeighborhood, SmallEtale.final]
   have hmPoint : s.hom ≫
-      (SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom = U.2.1 :=
+      (SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom = U.val.val :=
     congrArg Subtype.val m.map_val
   have hfPoint : s.hom ≫
-      (SmallEtale.toScheme B (Spec (.of R)) hS).map f.hom = U.2.1 :=
+      (SmallEtale.toScheme B (Spec (.of R)) hS).map f.hom = U.val.val :=
     congrArg Subtype.val f.map_val
   have heq := etale_section_unique s hs T g
     ((SmallEtale.toScheme B (Spec (.of R)) hS).map m.hom)
@@ -426,10 +426,10 @@ private noncomputable def smallEtalePoint
             schemeBelowInclusion, Functor.comp_obj, Functor.comp_map,
             iSmall, iOver, toSch, fS] using hEtale
         have hCoverPoint := (Scheme.ofArrows_mem_precoverage_iff (@Etale)).mp hFam
-        obtain ⟨i, ⟨y, hy⟩⟩ := hCoverPoint.1 (x.1 default)
+        obtain ⟨i, ⟨y, hy⟩⟩ := hCoverPoint.1 (x.val default)
         have : Etale (fS i) := hCoverPoint.2 i
         obtain ⟨l, hl, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
-          (fS i) x.1 y hy
+          (fS i) x.val y hy
         refine ⟨E.X i, E.f i, ?_, ⟨l, ?_⟩, ?_⟩
         · rw [hEq, Sieve.generate_apply]
           exact ⟨E.X i, 𝟙 _, E.f i, E.presieve₀_f i, by simp⟩
@@ -437,8 +437,8 @@ private noncomputable def smallEtalePoint
             l ≫ B.inclusion.map (E.X i).obj.hom =
                 l ≫ fS i ≫ B.inclusion.map X.obj.hom :=
                 (congrArg (l ≫ ·) (toScheme_map_comp_structure B R hS (E.f i))).symm
-            _ = x.1 ≫ B.inclusion.map X.obj.hom := by rw [← Category.assoc, hl]
-            _ = s.hom := x.2
+            _ = x.val ≫ B.inclusion.map X.obj.hom := by rw [← Category.assoc, hl]
+            _ = s.hom := x.property
         · exact Subtype.ext hl
     | top X =>
         exact ⟨X, 𝟙 X, by simp, x, by simp⟩
@@ -448,35 +448,35 @@ private noncomputable def smallEtalePoint
         let Q := pullback f g
         let pY : Q ⟶ Y := pullback.fst f g
         let pZ : Q ⟶ Z := pullback.snd f g
-        have hcompat : z.1 ≫ (SmallEtale.toScheme B
+        have hcompat : z.val ≫ (SmallEtale.toScheme B
             (Spec (.of R)) hS).map g =
-            x.1 ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map f :=
+            x.val ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map f :=
           congrArg Subtype.val hz
         let c : PullbackCone
             ((SmallEtale.toScheme B (Spec (.of R)) hS).map f)
             ((SmallEtale.toScheme B (Spec (.of R)) hS).map g) :=
-          PullbackCone.mk x.1 z.1 hcompat.symm
+          PullbackCone.mk x.val z.val hcompat.symm
         let hlim : IsLimit ((pullback.cone f g).map
             (SmallEtale.toScheme B (Spec (.of R)) hS)) :=
           ((pullback.cone f g).isLimitMapConeEquiv
-            (SmallEtale.toScheme B (Spec (.of R)) hS)).1
+            (SmallEtale.toScheme B (Spec (.of R)) hS)).toFun
             (isLimitOfPreserves (SmallEtale.toScheme B
               (Spec (.of R)) hS) (pullback.isLimit f g))
         let q : s.source ⟶ (SmallEtale.toScheme B
             (Spec (.of R)) hS).obj Q := hlim.lift c
         have hqY : q ≫ (SmallEtale.toScheme B
-            (Spec (.of R)) hS).map pY = x.1 :=
+            (Spec (.of R)) hS).map pY = x.val :=
           hlim.fac c WalkingCospan.left
         have hqZ : q ≫ (SmallEtale.toScheme B
-            (Spec (.of R)) hS).map pZ = z.1 :=
+            (Spec (.of R)) hS).map pZ = z.val :=
           hlim.fac c WalkingCospan.right
         have hqbase : q ≫ B.inclusion.map Q.obj.hom = s.hom := by
           calc
             q ≫ B.inclusion.map Q.obj.hom =
                 q ≫ (SmallEtale.toScheme B (Spec (.of R)) hS).map pY ≫
                   B.inclusion.map Y.obj.hom := by rw [toScheme_map_comp_structure]
-            _ = x.1 ≫ B.inclusion.map Y.obj.hom := by rw [← Category.assoc, hqY]
-            _ = s.hom := x.2
+            _ = x.val ≫ B.inclusion.map Y.obj.hom := by rw [← Category.assoc, hqY]
+            _ = s.hom := x.property
         let qx : (geometricPointFiber B
             (Spec (.of R)) hS s).obj Q := ⟨q, hqbase⟩
         have hqpoint : ((geometricPointFiber B
@@ -594,8 +594,8 @@ private noncomputable def globalSectionsToPointFiber
   let γ := Sheaf.ΓNatIsoSheafSections J AddCommGrpCat.{u + 1}
     (SmallEtale.finalIsTerminal B (Spec (.of R)) hS)
   let Φ := closedPointEtalePoint B R hS s hs
-  have hobj : I.1 = T := by rfl
-  let x : Φ.fiber.obj T := hobj ▸ I.2
+  have hobj : I.obj = T := by rfl
+  let x : Φ.fiber.obj T := hobj ▸ I.val
   change (Sheaf.Γ J AddCommGrpCat.{u + 1}).map f ≫ γ.hom.app G ≫
       Φ.toPresheafFiber T x G.obj =
     γ.hom.app F ≫ Φ.toPresheafFiber T x F.obj ≫ Φ.presheafFiber.map f.hom

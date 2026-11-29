@@ -123,7 +123,7 @@ abbrev single (j : Fin n) : Fin (0 + 1) → Fin n := ![j]
 
 /-- The one-chart intersection opens cover the blowup. -/
 theorem iSup_tupleOpen_single (hn : 0 < n) :
-    (⊤ : (coordinateBlowup R m n).Opens) ≤ ⨆ j : Fin n, (tupleOpen R m n (single n j)).1 := by
+    (⊤ : (coordinateBlowup R m n).Opens) ≤ ⨆ j : Fin n, (tupleOpen R m n (single n j)).val := by
   rw [← iSup_chart R m n hn]
   refine iSup_mono fun j => ?_
   change chart R m n j ≤ (coordinateBlowup R m n).basicOpen (tupleRatio R m n (single n j))
@@ -136,7 +136,7 @@ theorem res_top_injective (hn : 0 < n) (i : ℕ) :
       (le_top : punctured R m n ≤ ⊤)) := by
   intro μ μ' h
   refine (abSheaf (divisorSheaf (coordinateExceptional R m n ^ i))).eq_of_locally_eq'
-    (fun j : Fin n => (tupleOpen R m n (single n j)).1) ⊤
+    (fun j : Fin n => (tupleOpen R m n (single n j)).val) ⊤
     (fun j : Fin n => homOfLE le_top) (iSup_tupleOpen_single R m n hn) μ μ' fun j => ?_
   refine res_tuple_injective R m n hn i (single n j) ?_
   change res _ _ (res _ _ μ) = res _ _ (res _ _ μ')
@@ -171,7 +171,7 @@ theorem puncturedValueAb_res_top_mem (hn : 0 < n) (i : ℕ) (j : Fin n)
           (Set.range (ULift.up ∘ single n j)) := by
   have h := puncturedValueAb_tuple_mem R m n hn i (single n j)
     (res (abSections (divisorSheaf (coordinateExceptional R m n ^ i)))
-      (le_top : (tupleOpen R m n (single n j)).1 ≤ ⊤) μ)
+      (le_top : (tupleOpen R m n (single n j)).val ≤ ⊤) μ)
   rw [Stacks.Cohomology.Basis.res_res] at h
   exact h
 

@@ -54,7 +54,7 @@ theorem exists_blowUpToBase_eq_of_notMem_support (I : X.IdealSheafData) {x : X}
     (hx : x ∉ (I.support : Set X)) : ∃ y : blowUp I, blowUpToBase I y = x := by
   set V : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
   obtain ⟨y, hy⟩ := (bijective_blowUpToBase_restrict_compl_support I).2 ⟨x, hx⟩
-  exact ⟨y.1, (morphismRestrict_base_coe (blowUpToBase I) V y).symm.trans
+  exact ⟨y.val, (morphismRestrict_base_coe (blowUpToBase I) V y).symm.trans
     (congrArg Subtype.val hy)⟩
 
 /-- **The blowup morphism is injective over the complement of its centre.** If two points of the

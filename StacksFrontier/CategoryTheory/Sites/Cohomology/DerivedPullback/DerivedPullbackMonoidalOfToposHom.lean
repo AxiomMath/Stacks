@@ -52,8 +52,6 @@ open Stacks.DerivedTensor.RingedSite
 open Stacks.SheafOfModules.DerivedMonoidal (canonicalAssociatorHom canonicalDerivedMonoidal)
 open scoped CategoryTheory.Prod
 
-attribute [-instance] Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
-
 namespace Stacks.Sheaves.DerivedPullback.OfToposHom
 
 universe u
@@ -77,7 +75,7 @@ private lemma uncurry_map_id_fst {A B : Type*} [Category A] [Category B] (T : A 
   change (T.map (𝟙 Z)).app W ≫ (T.obj Z).map v = _
   rw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

@@ -163,16 +163,6 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   SmallEtale.hasWeakSheafify_over_moduleCat_ring
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
-
 /-- **`Rf_!` commutes with restriction of scalars on sheaves**: for a sheaf `G` of `Λ'`-modules
 placed in degree `0`, `H^p(Rf_!(res G)) ≅ res H^p(Rf_! G)`. Both sides are `R^p f̄_*(j_! -)`, and
 extension by zero and the higher direct images commute with restriction of scalars. -/

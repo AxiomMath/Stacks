@@ -38,13 +38,13 @@ theorem finite_componentSets [NoetherianSpace T] (F : Set T) : (componentSets F)
 theorem isClosed_of_mem_componentSets {F A : Set T} (hF : IsClosed F) (hA : A ∈ componentSets F) :
     IsClosed A := by
   obtain ⟨c, hc, rfl⟩ := hA
-  exact hF.isClosedMap_subtype_val c (isClosed_of_mem_irreducibleComponents c hc)
+  exact hF.isClosedMap_subtypeVal c (isClosed_of_mem_irreducibleComponents c hc)
 
 /-- An irreducible component of a subset is irreducible in the ambient space. -/
 theorem isIrreducible_of_mem_componentSets {F A : Set T} (hA : A ∈ componentSets F) :
     IsIrreducible A := by
   obtain ⟨c, hc, rfl⟩ := hA
-  exact hc.1.image _ continuous_subtype_val.continuousOn
+  exact hc.1.image _ continuous_subtypeVal.continuousOn
 
 /-- An irreducible component of a subset `F` is contained in `F`. -/
 theorem subset_of_mem_componentSets {F A : Set T} (hA : A ∈ componentSets F) : A ⊆ F := by
@@ -81,13 +81,13 @@ theorem topologicalKrullDim_add_le_of_subset_sUnion [QuasiSober T] {S : Set T} (
     have hle : topologicalKrullDim ↥S ≤
         (Finset.univ : Finset ↥𝒜).sup (fun A => topologicalKrullDim ↥(S ∩ (A : Set T))) := by
       refine topologicalKrullDim_le_of_subset_biUnion (Finset.univ : Finset ↥𝒜) hS
-        (fun A => hA A.1 A.2) ?_ fun A hAt =>
+        (fun A => hA A.val A.property) ?_ fun A hAt =>
           Finset.le_sup (f := fun A : ↥𝒜 => topologicalKrullDim ↥(S ∩ (A : Set T))) hAt
       intro x hx
       obtain ⟨A, hA𝒜, hxA⟩ := hSA hx
       exact Set.mem_biUnion (Finset.mem_univ (⟨A, hA𝒜⟩ : ↥𝒜)) hxA
     rw [hsup] at hle
-    exact (add_le_add_left hle _).trans (hc A₀.1 A₀.2)
+    exact (add_le_add_left hle _).trans (hc A₀.val A₀.property)
 
 end Topology
 
@@ -139,14 +139,14 @@ omit [IsAlgClosed k] in
 theorem topologicalKrullDim_of_mem_fibreComponentSets {ι : Type*}
     {W : ι → (projectiveLineProduct p).IdealSheafData} [∀ i, IsIntegral (W i).subscheme] {r : ℕ}
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
-      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.1 = r + 1)
+      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
     (hInf : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (infinitySection p))
     {A : Set X} (hA : A ∈ fibreComponentSets k p W) :
     topologicalKrullDim ↥A = (r : WithBot ℕ∞) := by
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hA
   have hDim' : ∀ ξ : genericPoints (W i).subscheme,
-      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.1 =
+      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val =
         (r : ℤ) + 1 := hDim i
   rcases hi with ⟨c, hc, rfl⟩ | ⟨c, hc, rfl⟩
   · simpa using topologicalKrullDim_component_zeroFiber k p (W i) hDim' (h₀ i) hc
@@ -161,7 +161,7 @@ theorem torFormulaCycleIntersectionProduct_sum_mem_ratCycles (n r s : ℕ)
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {ι : Type*} [Fintype ι]
     (W : ι → (projectiveLineProduct p).IdealSheafData) [∀ i, IsIntegral (W i).subscheme]
     (hDim : ∀ i, ∀ ξ : genericPoints (W i).subscheme,
-      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.1 = r + 1)
+      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val = r + 1)
     (h₀ : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (zeroSection p))
     (hInf : ∀ i, ¬ Set.range (W i).subschemeι ⊆ Set.range (infinitySection p))
     (c : ι → ℤ) (z : X) (hz : topologicalKrullDim (closure ({z} : Set X)) = (s : WithBot ℕ∞))
@@ -171,9 +171,9 @@ theorem torFormulaCycleIntersectionProduct_sum_mem_ratCycles (n r s : ℕ)
     haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
     torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX ((r : ℤ) + s - n)
         (∑ i, c i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
-            (zeroFiber p (W i)).subschemeι r).1 -
+            (zeroFiber p (W i)).subschemeι r).val -
           (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
-            (infinityFiber p (W i)).subschemeι r).1))
+            (infinityFiber p (W i)).subschemeι r).val))
         (Function.locallyFinsuppWithin.single z 1) ∈
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
@@ -196,7 +196,7 @@ theorem torFormulaCycleIntersectionProduct_sum_mem_ratCycles (n r s : ℕ)
     refine le_trans (add_le_add_left (topologicalKrullDim_le_of_subset ?_) _) (hT A (hsub hA))
     exact Set.inter_subset_inter_left _ Set.inter_subset_left
   have hDim' : ∀ ξ : genericPoints (W i).subscheme,
-      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.1 =
+      relativeDimension (fieldChowSituation k).dimensionFunction (familyBase p (W i)) ξ.val =
         r + 1 := hDim i
   exact torFormulaCycleIntersectionProduct_fibreDifference_mem_ratCycles k p hX n r s hn (W i)
     hDim' (h₀ i) (hInf i) z hz

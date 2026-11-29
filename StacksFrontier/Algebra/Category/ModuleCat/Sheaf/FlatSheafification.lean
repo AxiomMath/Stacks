@@ -47,7 +47,7 @@ namespace Stacks.SheafOfModules.FlatSheafification
 open AlgebraicGeometry.SheafOfModules (ringPresheaf)
 open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorObj tensorMap tensorRight)
 
-attribute [local implicit_reducible] tensorObj tensorMap CategoryTheory.sheafCompose
+attribute [local implicit_reducible] tensorObj tensorMap
 
 private instance locallyInjective_identity_ringCat
     {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)

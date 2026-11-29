@@ -337,10 +337,10 @@ theorem range_toFiber (x : ProjectiveSpectrum.top 𝒮) :
       rw [show (j : ℤ) + 0 = ((j : ℕ) : ℤ) by ring, integerGrading_natCast] at hm
       simpa only [mem_homogeneousSubmodule] using hm
     refine Submodule.mem_span_singleton.mpr
-      ⟨HomogeneousLocalization.mk ⟨j, ⟨m, hmS⟩, ⟨(s : S), hs⟩, s.2⟩, ?_⟩
+      ⟨HomogeneousLocalization.mk ⟨j, ⟨m, hmS⟩, ⟨(s : S), hs⟩, s.property⟩, ?_⟩
     change mulFiber 𝒮 x
       (HomogeneousLocalization.val
-        (HomogeneousLocalization.mk ⟨j, ⟨m, hmS⟩, ⟨(s : S), hs⟩, s.2⟩))
+        (HomogeneousLocalization.mk ⟨j, ⟨m, hmS⟩, ⟨(s : S), hs⟩, s.property⟩))
       (LocalizedModule.mk 1 1) = _
     rw [HomogeneousLocalization.val_mk, mulFiber_mk, mul_one, mul_one]
 
@@ -457,7 +457,7 @@ theorem val_twistingSheafMinusOneStalkEquiv_germ (hf : f ∈ 𝒮 1)
       (twistGrading (S := S) 𝒮 (-1))).val.obj (op U))
     {m : S} {s : x.asHomogeneousIdeal.toIdeal.primeCompl}
     (ha : ((ProjectiveSpectrum.Proj.associatedModuleSheafSectionsEquiv 𝒮
-        (twistGrading (S := S) 𝒮 (-1)) U).toFun a).1 ⟨x, hxU⟩ = LocalizedModule.mk m s) :
+        (twistGrading (S := S) 𝒮 (-1)) U).toFun a).val ⟨x, hxU⟩ = LocalizedModule.mk m s) :
     HomogeneousLocalization.val (Proj.stalkIso' 𝒮 x
         (twistingSheafMinusOneStalkEquiv 𝒮 hf hx
           (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 (-1)) x U hxU a))) =

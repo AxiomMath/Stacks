@@ -93,8 +93,6 @@ universe u
 variable {σ : Type u} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜] {Y : Scheme.{u}} {d : ℕ}
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
   Stacks.PullbackTensorCoherence.braidedCategory
@@ -120,7 +118,7 @@ private theorem psiPullbackVeroneseHom_eq_pullbackUnit (φ : Y ⟶ (degreeOpen �
 their values agree at every point. -/
 private theorem eqToHom_twist_val_app_top_eq {d d' : ℤ} (h : d = d')
     (s : (twist 𝒜 d).val.obj (op ⊤)) (t : (twist 𝒜 d').val.obj (op ⊤))
-    (H : ∀ z, s.1 z = t.1 z) : (eqToHom (congrArg (twist 𝒜) h)).val.app (op ⊤) s = t :=
+    (H : ∀ z, s.val z = t.val z) : (eqToHom (congrArg (twist 𝒜) h)).val.app (op ⊤) s = t :=
   twist_section_ext 𝒜 (op ⊤) _ _ fun z => (eqToHom_twist_val_app_apply 𝒜 h (op ⊤) s z).trans (H z)
 
 /-- The product of the global sections attached to two homogeneous elements of the Veronese
@@ -268,7 +266,7 @@ theorem psiPullback_apply_homogeneous (hd : 0 < d) (φ : Y ⟶ (degreeOpen 𝒜 
   let := veroneseSectionGradedRing 𝒜 (toProjRS 𝒜 φ) d (op ⊤)
   Eq.trans
     (congrArg (psiPullbackSumHom 𝒜 φ)
-      (DirectSum.decompose_of_mem (veroneseGrading 𝒜 d) a.2))
+      (DirectSum.decompose_of_mem (veroneseGrading 𝒜 d) a.property))
     (psiPullbackSumHom_of 𝒜 φ n a)
 
 /-! ### Equation 27.12.0.3 in the twist model -/

@@ -50,9 +50,6 @@ complex.
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (sheafTensor ringSheaf)
@@ -137,7 +134,7 @@ theorem isLUB_imageSubobject_ιMapBifunctor_wedgeAlong
     IsLUB (Set.range (fun ij : (ComplexShape.π (ComplexShape.up ℕ) (ComplexShape.up ℕ)
           (ComplexShape.up ℕ)) ⁻¹' {m} =>
         imageSubobject (HomologicalComplex.ιMapBifunctor P (deRhamComplex B D)
-            (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.1.1 ij.1.2 m ij.2 ≫
+            (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.val.1 ij.val.2 m ij.property ≫
           (CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D) P ι).f m)))
       (imageSubobject
         ((CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D) P ι).f m)) :=
@@ -149,17 +146,19 @@ theorem imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_bot
     (P : CochainComplex (_root_.SheafOfModules.{u} (ringSheaf A)) ℕ)
     (ι : P ⟶ deRhamComplex B D) (k m : ℕ)
     (ij : (ComplexShape.π (ComplexShape.up ℕ) (ComplexShape.up ℕ)
-      (ComplexShape.up ℕ)) ⁻¹' {m}) (hij : ij.1.1 < k) :
+      (ComplexShape.up ℕ)) ⁻¹' {m}) (hij : ij.val.1 < k) :
     imageSubobject (HomologicalComplex.ιMapBifunctor (CochainComplex.brutal P k)
-          (deRhamComplex B D) (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.1.1 ij.1.2 m ij.2 ≫
+          (deRhamComplex B D) (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.val.1 ij.val.2 m
+              ij.property ≫
         (CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D)
           (CochainComplex.brutal P k) (CochainComplex.ιBrutal P k ≫ ι)).f m) = ⊥ := by
-  have hz : IsZero (((sheafTensor.{u,u,u,u,u} A).obj ((CochainComplex.brutal P k).X ij.1.1)).obj
-      ((deRhamComplex B D).X ij.1.2)) :=
-    ((sheafTensor.{u,u,u,u,u} A).flip.obj ((deRhamComplex B D).X ij.1.2)).map_isZero
+  have hz : IsZero (((sheafTensor.{u,u,u,u,u} A).obj ((CochainComplex.brutal P k).X ij.val.1)).obj
+      ((deRhamComplex B D).X ij.val.2)) :=
+    ((sheafTensor.{u,u,u,u,u} A).flip.obj ((deRhamComplex B D).X ij.val.2)).map_isZero
       (CochainComplex.isZero_brutal_X P (by omega))
   have h0 : HomologicalComplex.ιMapBifunctor (CochainComplex.brutal P k)
-        (deRhamComplex B D) (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.1.1 ij.1.2 m ij.2 ≫
+        (deRhamComplex B D) (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up
+            ℕ) ij.val.1 ij.val.2 m ij.property ≫
       (CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D)
         (CochainComplex.brutal P k) (CochainComplex.ιBrutal P k ≫ ι)).f m = 0 :=
     hz.eq_of_src _ _
@@ -251,10 +250,10 @@ theorem imageSubobject_wedgeAlongBrutal_eq_of_le
     (P : CochainComplex (_root_.SheafOfModules.{u} (ringSheaf A)) ℕ)
     (ι : P ⟶ deRhamComplex B D) (k m : ℕ) (hk : k ≤ m)
     (hdom : ∀ ij : (ComplexShape.π (ComplexShape.up ℕ) (ComplexShape.up ℕ)
-        (ComplexShape.up ℕ)) ⁻¹' {m}, k ≤ ij.1.1 →
+        (ComplexShape.up ℕ)) ⁻¹' {m}, k ≤ ij.val.1 →
       imageSubobject (HomologicalComplex.ιMapBifunctor (CochainComplex.brutal P k)
-            (deRhamComplex B D) (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.1.1 ij.1.2 m
-              ij.2 ≫
+            (deRhamComplex B D) (sheafTensor.{u,u,u,u,u} A) (ComplexShape.up ℕ) ij.val.1 ij.val.2 m
+              ij.property ≫
           (CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D)
             (CochainComplex.brutal P k) (CochainComplex.ιBrutal P k ≫ ι)).f m) ≤
         imageSubobject (HomologicalComplex.ιMapBifunctor (CochainComplex.brutal P k)
@@ -272,7 +271,7 @@ theorem imageSubobject_wedgeAlongBrutal_eq_of_le
   HomologicalComplex₂.imageSubobject_eq_of_isGreatest _ _
     ⟨(k, m - k), piNat_add_sub_mem k m hk⟩
     (fun ij => by
-      by_cases hik : k ≤ ij.1.1
+      by_cases hik : k ≤ ij.val.1
       · exact hdom ij hik
       · exact (imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_bot B D P ι k m ij
           (by omega)).trans_le bot_le)
@@ -299,8 +298,8 @@ theorem imageSubobject_wedgeAlongBrutal_eq_of_le_summand
         (CochainComplex.wedgeAlong (sheafTensor.{u,u,u,u,u} A) (wedgeProduct B D)
           (CochainComplex.brutal P k) (CochainComplex.ιBrutal P k ≫ ι)).f m) :=
   imageSubobject_wedgeAlongBrutal_eq_of_le B D P ι k m hk fun ij hik =>
-    ((imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_of_le B D P ι k ij.1.1 ij.1.2 m hik
-        ij.2).trans_le (hdom ij.1.1 ij.1.2 hik ij.2)).trans_eq
+    ((imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_of_le B D P ι k ij.val.1 ij.val.2 m hik
+        ij.property).trans_le (hdom ij.val.1 ij.val.2 hik ij.property)).trans_eq
       (imageSubobject_ιMapBifunctor_wedgeAlongBrutal_eq_of_le B D P ι k k (m - k) m le_rfl
         (show k + (m - k) = m by omega)).symm
 

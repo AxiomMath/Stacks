@@ -60,6 +60,10 @@ so neither restates the other, and no third equivalence is introduced here.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.hasMapBifunctor_sheafTensor
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme
@@ -384,12 +388,10 @@ section Derived
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The equivalence of sections at the point is additive. -/
-instance : (modulesEquivOfSepClosed k Λ).functor.Additive :=
+theorem additive_modulesEquivOfSepClosed : (modulesEquivOfSepClosed k Λ).functor.Additive :=
   Functor.additive_of_preserves_binary_products _
 
-/-- Its inverse is additive. -/
-instance : (modulesEquivOfSepClosed k Λ).inverse.Additive :=
-  Functor.additive_of_preserves_binary_products _
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.additive_modulesEquivOfSepClosed
 
 /-- **`D((Spec k)_étale, Λ) ≃ D(Λ)` is compatible with `⊗^L`.** -/
 def derivedModulesEquivOfSepClosedTensorIso [HasDerivedCategory (ModuleCat.{u + 1} Λ)] :

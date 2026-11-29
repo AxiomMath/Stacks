@@ -323,7 +323,7 @@ theorem exists_quasiFinite_over_affineSpace_of_isAffineOpen
   algebraize [(f.appLE U V hVU).hom]
   have hlies : (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.LiesOver
       (hU.primeIdealOf ⟨f x, hxU⟩).asIdeal :=
-    ⟨congr(($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV (f := f))).1).symm⟩
+    ⟨congr(($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV (f := f))).asIdeal).symm⟩
   have hdim' := relativeDimensionAt_appLE_eq_of_fiber_dim f hU hV hVU hxV hdim
   obtain ⟨a, ha, b, hb, Φ, Q, hcomm, hft, hqf, hQdef, hQp, hpt⟩ :=
     Algebra.exists_quasiFinite_mvPolynomial_away_purelyTranscendental
@@ -388,7 +388,7 @@ theorem exists_quasiFinite_over_affineSpace
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU : V ≤ f ⁻¹ᵁ U⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxU (f ⁻¹ᵁ U).2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxU (f ⁻¹ᵁ U).is_open'
   exact exists_quasiFinite_over_affineSpace_of_isAffineOpen f x n hdim hU hV hVU hxU hxV
 
 end AlgebraicGeometry

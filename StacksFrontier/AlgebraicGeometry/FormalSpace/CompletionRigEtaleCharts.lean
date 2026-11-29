@@ -122,7 +122,8 @@ theorem formalSpectrumInclusion_comp_formalSpectrumMap_comp_completionComparison
     (hwA : TopologicalRing.IsWeaklyAdmissible (AdicCompletion I A)) {E : QuotientSystem B S hS R}
     (χ : ContinuousHom (adicQuotientSystem B S hS hA s I hI) E)
     (J : { J : Ideal (AdicCompletion I A) // IsWeakIdealOfDefinition J })
-    (K : { K : Ideal R // IsWeakIdealOfDefinition K }) (hJK : J.1 ≤ Ideal.comap χ.toRingHom K.1) :
+    (K : { K : Ideal R // IsWeakIdealOfDefinition K }) (hJK : J.val ≤
+        Ideal.comap χ.toRingHom K.val) :
     formalSpectrumInclusion E (OrderDual.toDual K) ≫ formalSpectrumMap hwA χ ≫
         completionComparison B S hS hA s I (adicQuotientSystem B S hS hA s I hI)
           (quotientSystemCompatible_adicQuotientSystem B S hS hA s I hI) ≫
@@ -215,16 +216,16 @@ theorem formalSpectrumMap_comp_completionComparison_eq {A C : Type u} [CommRing 
       quotientStageToAffine B S hS hC sC I' D' hD' K ≫ α := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 χ.toRingHom hJw)) ≫
-        Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.1).comp (algebraMap A _))) =
-      Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.1).comp (algebraMap C _))) ≫
+    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val χ.toRingHom hJw)) ≫
+        Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk Jw.val).comp (algebraMap A _))) =
+      Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp (algebraMap C _))) ≫
         (BigFppfOver.toScheme B S hS).map α
     rw [hφ, ← Spec.map_comp]
     refine (congrArg Spec.map ?_).trans (Spec.map_comp _ _)
     rw [← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 1
     ext r
-    exact congrArg (Ideal.Quotient.mk K.1) (RingHom.congr_fun hχ r)
+    exact congrArg (Ideal.Quotient.mk K.val) (RingHom.congr_fun hχ r)
   have hr : formalSpectrumInclusion D' (OrderDual.toDual K) ≫ cmp' ≫ ιX' ≫ upl =
       (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (ULift.up (quotientStageToAffine B S hS hC sC I' D' hD' K ≫ α)) :=
@@ -396,11 +397,11 @@ theorem correspondsToRigEtaleMap_completionSheafMap_of_etaleAt {A C : Type u} [C
     { toRingHom := (AdicCompletion.completionMap (B := C) I).toRingHom
       continuous := hcont
       overS := fun J K h ↦ by
-        change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1
+        change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val
             (AdicCompletion.completionMap (B := C) I).toRingHom h)) ≫
-            (Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.1).comp
+            (Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp
               (algebraMap A (AdicCompletion I A)))) ≫ s) =
-          Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.1).comp
+          Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk K.val).comp
             (algebraMap C (AdicCompletion (I.map φ) C)))) ≫ sC
         rw [← hsC, ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
           ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
@@ -419,8 +420,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of fppf sheaves is deep
 /-- Pullbacks of fppf sheaves (instance search times out without this shortcut). -/
 local instance hasPullbacks_fppfSheaf_CompletionRigEtaleCharts :
     HasPullbacks (FppfSheaf B S hS) := inferInstance

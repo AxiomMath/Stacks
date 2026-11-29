@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.AbelianTransitionCocycle
 public import StacksFrontier.CategoryTheory.Sites.Simplicial.CartesianPair
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Cartesian simplicial systems of the derived category from a cocycle isomorphism (Stacks 0GME)

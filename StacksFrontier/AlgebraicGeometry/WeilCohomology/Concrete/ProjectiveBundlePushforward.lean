@@ -271,7 +271,7 @@ theorem untwistTrace_coe (Z : (SmoothProjectiveScheme k).FullSubcategory) (D : �
     𝔚.untwistTrace Z D lam (z : 𝔚.H Z) = lam ((tateTwistCoordinates 𝔚.coord (D : ℤ)).symm z) := by
   simp only [untwistTrace, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
   congr 2
-  exact Subtype.ext (by rw [coe_projGrade, DirectSum.decompose_of_mem_same _ z.2])
+  exact Subtype.ext (by rw [coe_projGrade, DirectSum.decompose_of_mem_same _ z.property])
 
 omit [SheafOfModules.IsFiniteLocallyFreeOfRank E (r + 1)] in
 /-- The trace of `toWeilData` in coordinates is `λ` untwisted. -/
@@ -355,13 +355,13 @@ theorem cycleClass_equidimensionalPushforward_bundleProj {d e : ℕ}
         smoothChowEquiv_codimensionToRationalChow_equidimensionalPushforward _ hP hX]
     · obtain ⟨n, rfl⟩ := Int.eq_negSucc_of_lt_zero (show j < 0 by omega)
       rw [show ∀ β, W.cycleClass X (Int.negSucc n) β = 0 from fun _ => rfl]
-      simp only [map_zero, ZeroMemClass.coe_zero]
+      simp only [LinearEquiv.map_zero, ZeroMemClass.coe_zero]
       rfl
   · obtain ⟨n, rfl⟩ := Int.eq_negSucc_of_lt_zero (show i < 0 by omega)
     obtain ⟨n', rfl⟩ := Int.eq_negSucc_of_lt_zero (show j < 0 by omega)
     rw [show ∀ β, W.cycleClass X (Int.negSucc n') β = 0 from fun _ => rfl,
       show W.cycleClass (bundle X E r) (Int.negSucc n) α = 0 from rfl]
-    simp only [map_zero, ZeroMemClass.coe_zero, mul_zero]
+    simp only [LinearEquiv.map_zero, ZeroMemClass.coe_zero, mul_zero]
     exact (map_zero _).trans (map_zero _).symm
 
 end Pushforward

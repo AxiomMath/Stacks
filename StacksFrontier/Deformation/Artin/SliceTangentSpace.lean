@@ -504,14 +504,14 @@ variable [IsOpenImmersion iΛ] (c : AffineChart iΛ (B.inclusion.map V.hom)
 category. -/
 def fiberValue {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (x : (sliceBased iΛ v₀ hv₀).p.Fiber A) : c.ring ⟶ CommRingCat.of A :=
-  chartValue c x.1 x.2
+  chartValue c x.val x.property
 
 omit [IsOpenImmersion iΛ] in
 theorem fiberValue_of_isHomLift {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (x : (sliceBased iΛ v₀ hv₀).p.Fiber A) (y : (sliceBased iΛ v₀ hv₀).p.Fiber A')
-    (β : A ⟶ A') (a : x.1 ⟶ y.1) [(sliceBased iΛ v₀ hv₀).p.IsHomLift β a] :
+    (β : A ⟶ A') (a : x.val ⟶ y.val) [(sliceBased iΛ v₀ hv₀).p.IsHomLift β a] :
     fiberValue c y = fiberValue c x ≫ CommRingCat.ofHom β.hom.toRingHom := by
-  apply chartValue_of_morphism c x.2 y.2 a β
+  apply chartValue_of_morphism c x.property y.property a β
   exact IsHomLift.fac' (sliceBased iΛ v₀ hv₀).p β a
 
 omit [IsOpenImmersion iΛ] in
@@ -523,8 +523,8 @@ theorem fiberValue_eq_of_classOf_eq {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
   have hq : Quotient.mk (isIsomorphicSetoid _) x = Quotient.mk (isIsomorphicSetoid _) y := by
     rw [← classOf_eq, ← classOf_eq, h]
   obtain ⟨e⟩ := Quotient.exact hq
-  have : (sliceBased iΛ v₀ hv₀).p.IsHomLift (𝟙 A) e.hom.1 := e.hom.2
-  rw [fiberValue_of_isHomLift c x y (𝟙 A) e.hom.1]
+  have : (sliceBased iΛ v₀ hv₀).p.IsHomLift (𝟙 A) e.hom.val := e.hom.property
+  rw [fiberValue_of_isHomLift c x y (𝟙 A) e.hom.val]
   simp only [ArtinianLocalAlgCat.id_hom]
   rfl
 
@@ -548,7 +548,7 @@ def tangentMap (h𝓕 : IsCofiberedInGroupoids (sliceBased iΛ v₀ hv₀).p) (g
     (W : FGModuleCat.{u} k)
     (z : (associatedTangentSpaceSetFunctor (sliceBased iΛ v₀ hv₀) h𝓕).obj W) :
     (powFunctor k gens).obj W :=
-  fun i => TrivSqZeroExt.snd (R := k) (M := W) ((classValue c h𝓕 z).hom i.1)
+  fun i => TrivSqZeroExt.snd (R := k) (M := W) ((classValue c h𝓕 z).hom i.val)
 
 omit [IsOpenImmersion iΛ] in
 theorem tangentMap_naturality (h𝓕 : IsCofiberedInGroupoids (sliceBased iΛ v₀ hv₀).p)
@@ -560,9 +560,10 @@ theorem tangentMap_naturality (h𝓕 : IsCofiberedInGroupoids (sliceBased iΛ v�
   let F := squareZeroExtensionRestriction Λ k (artinianLocalOver Λ k)
     (squareZeroExtension_mem_artinianLocalOver Λ k) ⋙ artinianLocalOverToArtinian Λ k
   obtain ⟨x, rfl⟩ := classOf_surjective 𝓕 h𝓕 _ z
-  obtain ⟨y, a, ha⟩ := h𝓕.exists_lift (F.map f).op (Opposite.op x.1) (congrArg Opposite.op x.2)
+  obtain ⟨y, a,
+      ha⟩ := h𝓕.exists_lift (F.map f).op (Opposite.op x.val) (congrArg Opposite.op x.property)
   have ha' : 𝓕.p.IsHomLift (F.map f) a.unop := by
-    exact IsHomLift.of_fac 𝓕.p (F.map f) a.unop x.2
+    exact IsHomLift.of_fac 𝓕.p (F.map f) a.unop x.property
       (congrArg Opposite.unop (IsHomLift.domain_eq 𝓕.p.op (F.map f).op a))
       (by simpa using congrArg Quiver.Hom.unop (IsHomLift.fac 𝓕.p.op (F.map f).op a))
   let y' : 𝓕.p.Fiber (F.obj W') := ⟨y.unop, IsHomLift.codomain_eq 𝓕.p (F.map f) a.unop⟩
@@ -572,8 +573,8 @@ theorem tangentMap_naturality (h𝓕 : IsCofiberedInGroupoids (sliceBased iΛ v�
       classValue c h𝓕 (classOf 𝓕 h𝓕 x) ≫ CommRingCat.ofHom (F.map f).hom.toRingHom := by
     rw [classValue_classOf, classValue_classOf, fiberValue_of_isHomLift c x y' (F.map f) a.unop]
   funext i
-  change TrivSqZeroExt.snd (R := k) (M := W') ((classValue c h𝓕 (classOf 𝓕 h𝓕 y')).hom i.1) =
-    f.hom.hom (TrivSqZeroExt.snd (R := k) (M := W) ((classValue c h𝓕 (classOf 𝓕 h𝓕 x)).hom i.1))
+  change TrivSqZeroExt.snd (R := k) (M := W') ((classValue c h𝓕 (classOf 𝓕 h𝓕 y')).hom i.val) =
+    f.hom.hom (TrivSqZeroExt.snd (R := k) (M := W) ((classValue c h𝓕 (classOf 𝓕 h𝓕 x)).hom i.val))
   rw [e1, CommRingCat.comp_apply]
   exact TrivSqZeroExt.snd_map f.hom.hom _
 
@@ -610,23 +611,24 @@ theorem tangentMap_injective (h𝓕 : IsCofiberedInGroupoids (sliceBased iΛ v�
   have hv0 : classValue c h𝓕 (classOf 𝓕 h𝓕 x) = classValue c h𝓕 (classOf 𝓕 h𝓕 x') := by
     apply ringHom_ext_of_adjoin c.structureMap gens hgens
     · rw [classValue_classOf, classValue_classOf]
-      exact (structureMap_chartValue c x.1 x.2).trans (structureMap_chartValue c x'.1 x'.2).symm
+      exact (structureMap_chartValue c x.val x.property).trans (structureMap_chartValue c x'.val
+          x'.property).symm
     · intro r hr
       have hsnd := congrFun hzz ⟨r, hr⟩
       have hfst : (classValue c h𝓕 (classOf 𝓕 h𝓕 x) ≫ CommRingCat.ofHom (residueMap _)) r =
           (classValue c h𝓕 (classOf 𝓕 h𝓕 x') ≫ CommRingCat.ofHom (residueMap _)) r := by
         rw [classValue_classOf, classValue_classOf]
-        exact congrArg (fun χ => χ r) ((chartValue_residue c x.1 x.2).trans
-          (chartValue_residue c x'.1 x'.2).symm)
+        exact congrArg (fun χ => χ r) ((chartValue_residue c x.val x.property).trans
+          (chartValue_residue c x'.val x'.property).symm)
       exact TrivSqZeroExt.ext hfst hsnd
   have hv : fiberValue c x = fiberValue c x' := by
     rw [← classValue_classOf c h𝓕 x, ← classValue_classOf c h𝓕 x']
     exact hv0
-  obtain ⟨m, hm⟩ := exists_morphism_of_chartValue_eq c x.2 x'.2 hv
-  let φ : x.1 ⟶ x'.1 := m
+  obtain ⟨m, hm⟩ := exists_morphism_of_chartValue_eq c x.property x'.property hv
+  let φ : x.val ⟶ x'.val := m
   let A0 := (artinianSquareZeroExtensionFunctor Λ k).obj (FGModuleCat.of k k)
   have hφ : 𝓕.p.IsHomLift (𝟙 A0) φ := by
-    apply IsHomLift.of_fac 𝓕.p _ φ x.2 x'.2
+    apply IsHomLift.of_fac 𝓕.p _ φ x.property x'.property
     change 𝟙 A0 = eqToHom _ ≫ m.ringHom ≫ eqToHom _
     rw [hm]
     exact id_eq_eqToHom_comp _ _ _
@@ -666,10 +668,10 @@ instance subsingleton_fiber_hom {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
   allEq φ ψ := by
     apply Functor.Fiber.hom_ext
     apply deformationMorphism_ext_of_ringHom
-    have := φ.2
-    have := ψ.2
-    have hφ := IsHomLift.fac' (sliceDeformations iΛ v₀ hv₀).projection (𝟙 A) φ.1
-    have hψ := IsHomLift.fac' (sliceDeformations iΛ v₀ hv₀).projection (𝟙 A) ψ.1
+    have := φ.property
+    have := ψ.property
+    have hφ := IsHomLift.fac' (sliceDeformations iΛ v₀ hv₀).projection (𝟙 A) φ.val
+    have hψ := IsHomLift.fac' (sliceDeformations iΛ v₀ hv₀).projection (𝟙 A) ψ.val
     exact hφ.trans hψ.symm
 
 /-! ### Finite dimensionality -/

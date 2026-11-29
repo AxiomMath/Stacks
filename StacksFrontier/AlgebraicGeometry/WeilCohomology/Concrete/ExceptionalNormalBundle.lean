@@ -178,9 +178,9 @@ Cartier divisor `D` on `X` and `g : P ⟶ X`, if `g^*𝒪_X(-D) ≅ ℒ` then `[
 `Pic(P)`. -/
 theorem picardClassOf_pullback_divisorSheaf_eq_neg {P X : Scheme.{u}} (g : P ⟶ X)
     (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D] (L : P.Modules)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.2 L)
+    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L)
     (e : (Scheme.Modules.pullback g).obj (Stacks.Divisors.negativeTwist' D) ≅ L)
-    (h : AlgebraicGeometry.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.2
+    (h : AlgebraicGeometry.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj (Stacks.Divisors.divisorSheaf D))) :
     picardClassOf P ((Scheme.Modules.pullback g).obj (Stacks.Divisors.divisorSheaf D)) h =
       -picardClassOf P L hL := by

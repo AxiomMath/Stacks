@@ -191,7 +191,7 @@ theorem exists_isEffectiveCartierDivisor_sigmaIdealSheaf
     let j : ∀ i : s, Spec (CommRingCat.of (Away (grading 𝒜) (psi 𝒜 ((i : A) ^ (d / e i))))) ⟶
         AlgebraicGeometry.Proj (grading 𝒜) := fun i =>
       Proj.awayι (grading 𝒜) (psi 𝒜 ((i : A) ^ (d / e i)))
-        (GradedRingHom.map_mem (psi 𝒜) (hh i i.2)) hd
+        (GradedRingHom.map_mem (psi 𝒜) (hh i i.property)) hd
     have hj : ⨆ i, (j i).opensRange = ⊤ := by
       refine top_unique fun y _ => ?_
       obtain ⟨f, hf, hyf⟩ := hcov y
@@ -200,12 +200,13 @@ theorem exists_isEffectiveCartierDivisor_sigmaIdealSheaf
       exact hyf
     refine Stacks.Chow.GenuineChern.isEffectiveCartierDivisor_of_comap j hj _ fun i => ?_
     simp only [j]
-    rw [comap_awayι_sigmaIdealSheaf (hh i i.2) hd]
+    rw [comap_awayι_sigmaIdealSheaf (hh i i.property) hd]
     refine Stacks.AlgebraicGeometry.isEffectiveCartierDivisor_ofIdealTop_span_singleton ?_
     exact Stacks.Chow.GenuineChern.isRegular_ringEquiv
       (Scheme.ΓSpecIso (CommRingCat.of
         (Away (grading 𝒜) (psi 𝒜 ((i : A) ^ (d / e i)))))).symm.commRingCatIsoToRingEquiv
-      (isRegular_iff_mem_nonZeroDivisors.mpr (chartSigma_self_mem_nonZeroDivisors (hh i i.2)))
+      (isRegular_iff_mem_nonZeroDivisors.mpr
+          (chartSigma_self_mem_nonZeroDivisors (hh i i.property)))
   · -- `0` factors through `D`
     have hle : (sigmaIdealSheaf 𝒜 d).subschemeι.ker ≤ (zeroSection 𝒜).ker := by
       rw [Scheme.IdealSheafData.ker_subschemeι, ← Scheme.IdealSheafData.map_bot]

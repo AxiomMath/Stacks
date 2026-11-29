@@ -209,7 +209,7 @@ private noncomputable def injComplexUnit :
 private noncomputable def injQuotientMap {M N : CochainComplex C ℤ} (f : M ⟶ N) :
     cokernel ((injComplexUnit C).app M) ⟶ cokernel ((injComplexUnit C).app N) :=
   cokernel.map ((injComplexUnit C).app M) ((injComplexUnit C).app N) f
-    ((injComplexFunctor C).map f) ((injComplexUnit C).naturality f).symm
+    ((injComplexFunctor C).map f) ((injComplexUnit C).naturality f)
 
 private noncomputable def injQuotientFunctor : CochainComplex C ℤ ⥤ CochainComplex C ℤ where
   obj M := cokernel ((injComplexUnit C).app M)
@@ -235,8 +235,8 @@ private lemma injMappingConeMap_fst
     {J₁ Q₁ J₂ Q₂ : CochainComplex C ℤ} (p₁ : J₁ ⟶ Q₁) (p₂ : J₂ ⟶ Q₂)
     (a : J₁ ⟶ J₂) (b : Q₁ ⟶ Q₂) (comm : p₁ ≫ b = a ≫ p₂) (n m : ℤ) (hnm : n + 1 = m) :
     (CochainComplex.mappingCone.map p₁ p₂ a b comm).f n ≫
-        (CochainComplex.mappingCone.fst p₂).1.v n m hnm =
-      (CochainComplex.mappingCone.fst p₁).1.v n m hnm ≫ a.f m := by
+        (CochainComplex.mappingCone.fst p₂).val.v n m hnm =
+      (CochainComplex.mappingCone.fst p₁).val.v n m hnm ≫ a.f m := by
   subst hnm
   simp [CochainComplex.mappingCone.map, CochainComplex.mappingCone.desc_f,
     Category.assoc]
@@ -301,14 +301,12 @@ private lemma injMappingCoconeFstShift {K L : CochainComplex C ℤ} (φ : K ⟶ 
     (CochainComplex.mappingCocone.fst φ).f n =
       ((CochainComplex.mappingCone φ).shiftFunctorObjXIso
         (-1) n (n - 1) (by omega)).hom ≫
-        (CochainComplex.mappingCone.fst φ).1.v (n - 1) n (by omega) := by
+        (CochainComplex.mappingCone.fst φ).val.v (n - 1) n (by omega) := by
   dsimp [CochainComplex.mappingCocone.fst]
-  rw [CochainComplex.HomComplex.Cocycle.homOf_f,
-    CochainComplex.HomComplex.Cocycle.leftShift_coe,
-    (CochainComplex.mappingCone.fst φ).1.leftShift_v
+  rw [(CochainComplex.mappingCone.fst φ).val.leftShift_v
       (-1) 0 (by omega) n n (by omega) (n - 1) (by omega)]
   simp [CochainComplex.shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
-  all_goals rfl
+  rfl
 
 omit [IsGrothendieckAbelian.{w} C] in
 private lemma injMappingCoconeSndShift {K L : CochainComplex C ℤ} (φ : K ⟶ L)
@@ -516,8 +514,8 @@ private lemma mappingCocone_hom_ext_from {K L : CochainComplex C ℤ} (φ : K �
     (u v : (CochainComplex.mappingCocone φ).X n ⟶ Z)
     (h₁ : (CochainComplex.mappingCocone.inl φ).v n n (add_zero n) ≫ u =
       (CochainComplex.mappingCocone.inl φ).v n n (add_zero n) ≫ v)
-    (h₂ : ((CochainComplex.mappingCocone.inr φ).1).v (n - 1) n (by omega) ≫ u =
-      ((CochainComplex.mappingCocone.inr φ).1).v (n - 1) n (by omega) ≫ v) : u = v := by
+    (h₂ : ((CochainComplex.mappingCocone.inr φ).val).v (n - 1) n (by omega) ≫ u =
+      ((CochainComplex.mappingCocone.inr φ).val).v (n - 1) n (by omega) ≫ v) : u = v := by
   have hid := CochainComplex.mappingCocone.id_X φ n (n - 1) (by omega)
   have key : 𝟙 _ ≫ u = 𝟙 _ ≫ v := by
     rw [← hid, Preadditive.add_comp, Preadditive.add_comp, Category.assoc, Category.assoc,
@@ -591,9 +589,9 @@ private lemma injResolutionProj_inl (n : ℤ) :
 /-- The projection onto the contractible third term is the identity on the second
 inclusion of the mapping cocone. -/
 private lemma injResolutionProj_inr (n : ℤ) :
-    ((CochainComplex.mappingCocone.inr ((injQuotientProjection C).app M)).1).v (n - 1) n
+    ((CochainComplex.mappingCocone.inr ((injQuotientProjection C).app M)).val).v (n - 1) n
           (by omega) ≫ (injResolutionProj C M).f n =
-      ((CochainComplex.mappingCocone.inr (𝟙 ((injQuotientFunctor C).obj M))).1).v (n - 1) n
+      ((CochainComplex.mappingCocone.inr (𝟙 ((injQuotientFunctor C).obj M))).val).v (n - 1) n
         (by omega) := by
   refine mappingCocone_hom_ext C (𝟙 ((injQuotientFunctor C).obj M)) n _ _ ?_ ?_
   · simp [injResolutionProj_fst]

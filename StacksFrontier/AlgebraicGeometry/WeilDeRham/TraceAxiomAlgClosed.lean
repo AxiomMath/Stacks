@@ -278,7 +278,7 @@ theorem cycleClass_pointChowClass_ne_zero_of_irreducible [IsAlgClosed k]
   apply cycleClass_pointChowClass_projectiveSpace_ne_zero h hA1 hA2 hA3 hA5 d y hy
   have h2 := congrArg (fun v => ((tateTwistCoordinates 𝔇.coord (d : ℤ) v :
     𝔇.grade X (2 * (d : ℤ))) : 𝔇.H X)) hG
-  simp only [map_zero, ZeroMemClass.coe_zero] at h2
+  simp only [LinearEquiv.map_zero, ZeroMemClass.coe_zero] at h2
   rw [tateTwistCoordinates_map] at h2
   have h3 := hf _ (SetLike.coe_mem _) h2.symm
   rw [coe_tateTwistCoordinates_cycleClassGrade h hA1 hA3] at h3
@@ -348,7 +348,7 @@ private theorem exists_dual_cycleClassGrade_pointChowClass_components_eq_one [Is
     fun i j hji => by
       rw [hres, codimensionGysin_clopen_pointChowClass_of_not_mem X hd (U j) (hU j) _ (hx₁ i)
         (fun z hz => ?_), map_zero]
-      have h1 : ((x i ≫ (toScheme k).map (ι i)).base z : S) ∈ U i := ((x i).base z).2
+      have h1 : ((x i ≫ (toScheme k).map (ι i)).base z : S) ∈ U i := ((x i).base z).property
       exact hji ((S.mem_connectedComponentOpens.1 hz).symm.trans
         (S.mem_connectedComponentOpens.1 h1))
   refine ⟨∑ i, μ i ∘ₗ restr i, fun i => ?_⟩

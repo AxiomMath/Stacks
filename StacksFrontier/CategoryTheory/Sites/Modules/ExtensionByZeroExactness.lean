@@ -3,6 +3,8 @@ module
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import StacksFrontier.CategoryTheory.Sites.Modules.ExtensionByZeroAdjunction
 public import Mathlib.Algebra.Category.ModuleCat.AB
+public import Mathlib.Algebra.Category.Grp.EpiMono
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.CategoryTheory.Adjunction.Additive

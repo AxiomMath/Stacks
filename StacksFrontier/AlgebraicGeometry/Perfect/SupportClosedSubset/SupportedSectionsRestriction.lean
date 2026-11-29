@@ -136,9 +136,9 @@ public theorem exists_supportedSectionsRestrictIso {X : Scheme.{u}} (T : Set X) 
           ((Scheme.Modules.restrictFunctor U.ι).obj F) =
         (Scheme.Modules.restrictFunctor U.ι).map (supportedSectionsSheafι T F) := by
   refine exists_iso_of_injective_same_range _ _
-    (fun V ↦ (supportedSectionsSheaf T F).2.2.1 (op (U.ι ''ᵁ unop V)))
+    (fun V ↦ (supportedSectionsSheaf T F).2.property.1 (op (U.ι ''ᵁ unop V)))
     (fun V ↦ (supportedSectionsSheaf (U.ι ⁻¹' T)
-      ((Scheme.Modules.restrictFunctor U.ι).obj F)).2.2.1 V) fun V ↦ ?_
+      ((Scheme.Modules.restrictFunctor U.ι).obj F)).2.property.1 V) fun V ↦ ?_
   ext s
   exact ((mem_supportedSectionsSheafι_range_iff T F (op (U.ι ''ᵁ unop V)) s).trans
     (suppSection_restrict_subset_iff T U F (unop V) s).symm).trans

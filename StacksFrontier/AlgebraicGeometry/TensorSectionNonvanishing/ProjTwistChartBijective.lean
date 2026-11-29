@@ -76,8 +76,6 @@ variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClas
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable (F : SheafOfModules.{u} (projRingSheaf 𝒮)) {f : S} {d : ℕ}
 
@@ -108,7 +106,7 @@ theorem numerSection_chart_compare {g : S} (hf : f ∈ 𝒮 d) (hg : g ∈ 𝒮 
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hWf : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) (hWg : W ≤ ProjectiveSpectrum.basicOpen 𝒮 g)
     (c : (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W))
-    (hc : ∀ y : W, HomogeneousLocalization.val (c.1 y) = Localization.mk f ⟨g, hWg y.2⟩)
+    (hc : ∀ y : W, HomogeneousLocalization.val (c.val y) = Localization.mk f ⟨g, hWg y.property⟩)
     (x : twistSectionModule 𝒮 F) :
     numerSection 𝒮 F hg n hWg x = c ^ n • numerSection 𝒮 F hf n hWf x := by
   refine (bijective_mulTrivSection 𝒮 hg (n : ℤ) F hWg).1 ?_
@@ -143,12 +141,12 @@ theorem val_chartFrac_restrict {g : S} (hf : f ∈ 𝒮 d) (hg : g ∈ 𝒮 d)
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 g) (y : W) :
     HomogeneousLocalization.val
         ((((ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.map (homOfLE hW).op)
-          (chartFrac 𝒮 hf hg)).1 y) = Localization.mk f ⟨g, hW y.2⟩ := by
+          (chartFrac 𝒮 hf hg)).val y) = Localization.mk f ⟨g, hW y.property⟩ := by
   refine Eq.trans (show HomogeneousLocalization.val
       ((((ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.map (homOfLE hW).op)
-        (chartFrac 𝒮 hf hg)).1 y) =
+        (chartFrac 𝒮 hf hg)).val y) =
       Localization.mk f ⟨g ^ 1,
-        (y.1).asHomogeneousIdeal.toIdeal.primeCompl.pow_mem (hW y.2) 1⟩ from rfl) ?_
+        (y.val).asHomogeneousIdeal.toIdeal.primeCompl.pow_mem (hW y.property) 1⟩ from rfl) ?_
   exact Localization.mk_eq_mk_iff.mpr (Localization.r_of_eq (by simp))
 
 /-- **The nonvanishing locus of `f / g` on the chart `D₊(g)` is the overlap `D₊(g) ∩ D₊(f)`.** -/
@@ -180,7 +178,7 @@ abbrev resO {V W : Opens (ProjectiveSpectrum.top 𝒮)} (hVW : V ≤ W)
 equal. -/
 theorem structureSheaf_ext {W : Opens (ProjectiveSpectrum.top 𝒮)}
     {a b : (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W)}
-    (h : ∀ y : W, HomogeneousLocalization.val (a.1 y) = HomogeneousLocalization.val (b.1 y)) :
+    (h : ∀ y : W, HomogeneousLocalization.val (a.val y) = HomogeneousLocalization.val (b.val y)) :
     a = b :=
   Subtype.ext (funext fun y => HomogeneousLocalization.val_injective _ (h y))
 
@@ -192,8 +190,8 @@ theorem resO_chartFrac_mul {g h : S} (hf : f ∈ 𝒮 d) (hg : g ∈ 𝒮 d) (hh
     resO 𝒮 hWg (chartFrac 𝒮 hh hg) * resO 𝒮 hWh (chartFrac 𝒮 hf hh) =
       resO 𝒮 hWg (chartFrac 𝒮 hf hg) := by
   refine structureSheaf_ext 𝒮 (fun y => ?_)
-  have hmul : (resO 𝒮 hWg (chartFrac 𝒮 hh hg) * resO 𝒮 hWh (chartFrac 𝒮 hf hh)).1 y =
-      (resO 𝒮 hWg (chartFrac 𝒮 hh hg)).1 y * (resO 𝒮 hWh (chartFrac 𝒮 hf hh)).1 y := rfl
+  have hmul : (resO 𝒮 hWg (chartFrac 𝒮 hh hg) * resO 𝒮 hWh (chartFrac 𝒮 hf hh)).val y =
+      (resO 𝒮 hWg (chartFrac 𝒮 hh hg)).val y * (resO 𝒮 hWh (chartFrac 𝒮 hf hh)).val y := rfl
   rw [hmul, HomogeneousLocalization.val_mul, val_chartFrac_restrict 𝒮 hh hg hWg y,
     val_chartFrac_restrict 𝒮 hf hh hWh y, val_chartFrac_restrict 𝒮 hf hg hWg y,
     Localization.mk_mul]

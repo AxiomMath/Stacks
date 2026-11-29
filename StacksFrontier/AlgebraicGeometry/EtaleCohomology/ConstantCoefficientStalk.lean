@@ -215,11 +215,14 @@ def toModuleSheafOverConstantCoefficients
 
 /-- The fibre functor at a point of the small étale site inverts the sheafification map of the
 module presheaf over the constant presheaf of rings: that map is locally bijective. -/
-instance isIso_presheafFiber_map_toModuleSheafOverConstantCoefficients
+theorem isIso_presheafFiber_map_toModuleSheafOverConstantCoefficients
     (Φ : (SmallEtale.topology B X.obj X.property).Point.{max (u + 1) w r})
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) :
     IsIso (Φ.presheafFiber.map (toModuleSheafOverConstantCoefficients.{u, w, r} B X Λ F)) :=
   Φ.W_isInvertedBy_presheafFiber _ (GrothendieckTopology.W_toSheafify _ _)
+
+attribute [local instance]
+  AlgebraicGeometry.isIso_presheafFiber_map_toModuleSheafOverConstantCoefficients
 
 /-- The family of ring maps from `Λ` to the sections of the constant coefficient ring sheaf
 which the module structure of a sheaf of `Λ`-modules is semilinear over. -/
@@ -297,7 +300,7 @@ instance upliftedEtaleFiberFunctor_preservesZeroMorphisms
 /-- The functor sending a sheaf of `Λ`-modules to the stalk at `Φ` of the associated sheaf of
 modules over the constant coefficient ring sheaf, with scalars restricted to `Λ`, preserves zero
 morphisms. -/
-instance moduleSheafOverConstantCoefficientsFiber_preservesZeroMorphisms
+theorem moduleSheafOverConstantCoefficientsFiber_preservesZeroMorphisms
     (Φ : (SmallEtale.topology B X.obj X.property).Point.{max (u + 1) w r}) :
     (moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ ⋙
       Stacks.sheafModuleFiberOfCommRing Φ (constantCoefficientSheaf.{u, w, r} B X Λ) ⋙
@@ -306,6 +309,9 @@ instance moduleSheafOverConstantCoefficientsFiber_preservesZeroMorphisms
             Φ).toRingHom).PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_iso
     (moduleSheafOverConstantCoefficientsFiberNatIso.{u, w, r} B X Λ Φ)
+
+attribute [local instance]
+  AlgebraicGeometry.moduleSheafOverConstantCoefficientsFiber_preservesZeroMorphisms
 
 /-- **The comparison applied degreewise to cochain complexes.** The complex of fibres of a
 cochain complex of sheaves of `Λ`-modules is the complex of stalks of the associated complex of
@@ -651,7 +657,7 @@ def moduleSheafOverConstantCoefficientsOverFiberNatIso :
 /-- The functor sending a sheaf of `Λ`-modules to the stalk at `Φ.over x` of the restriction to
 the slice over `V` of the associated sheaf of modules over the constant coefficient ring sheaf,
 with scalars restricted to `Λ`, preserves zero morphisms. -/
-instance moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms :
+theorem moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms :
     (moduleSheafOverConstantCoefficientsFunctor.{u, w, r} B X Λ ⋙
       SheafOfModules.overFunctor
           (Stacks.commRingSheafToRingSheaf.{u, u + 1, max (u + 1) w r}
@@ -663,6 +669,9 @@ instance moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms :
               x).toRingHom).PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_iso
     (moduleSheafOverConstantCoefficientsOverFiberNatIso.{u, w, r} B X Λ Φ x)
+
+attribute [local instance]
+  AlgebraicGeometry.moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms
 
 /-- **The slice comparison applied degreewise to cochain complexes.** The complex of fibres at
 `Φ` of a cochain complex of sheaves of `Λ`-modules is the complex of stalks at `Φ.over x` of the
@@ -683,6 +692,9 @@ def moduleSheafOverConstantCoefficientsOverFiberComplexIso :
     (moduleSheafOverConstantCoefficientsOverFiberNatIso.{u, w, r} B X Λ Φ x) (ComplexShape.up ℤ)
 
 end Localized
+
+attribute [local instance]
+  AlgebraicGeometry.moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms
 
 /-! ### The universe lift collapses at the module universe of the trivialization chain -/
 

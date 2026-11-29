@@ -279,7 +279,7 @@ theorem exists_isEigenform_of_cuspFormsCentralChar_ne_bot (hp : IsUnit (ringChar
     exact heckeOperator_comm hvw (hd v) (hd w) _
   obtain ⟨f, hf0, hfe⟩ := exists_common_eigenvector T hT
   choose t ht using hfe
-  have hfC := isCuspFormCentralChar_of_mem_cuspFormsCentralChar k hp f.2
+  have hfC := isCuspFormCentralChar_of_mem_cuspFormsCentralChar k hp f.property
   refine ⟨(f : GL (Fin 2) (AdeleRing K) → Ω), t, ⟨hfC.1, ?_, fun v => ?_, fun v a ha x => ?_⟩⟩
   · by_contra hne
     push Not at hne
@@ -294,16 +294,16 @@ include k in
 theorem exists_resCard_eq_pow (v : Place K) : ∃ d : ℕ, v.resCard = Nat.card k ^ d := by
   classical
   have := finite_residueField k v
-  let := Fintype.ofFinite (IsLocalRing.ResidueField v.1)
+  let := Fintype.ofFinite (IsLocalRing.ResidueField v.val)
   let := Fintype.ofFinite k
-  let φ : k →+* IsLocalRing.ResidueField v.1 :=
-    (IsLocalRing.residue v.1).comp ((algebraMap k K).codRestrict v.1.toSubring
+  let φ : k →+* IsLocalRing.ResidueField v.val :=
+    (IsLocalRing.residue v.val).comp ((algebraMap k K).codRestrict v.val.toSubring
       (algebraMap_mem_place v))
-  let : Algebra k (IsLocalRing.ResidueField v.1) := φ.toAlgebra
-  have : Module.Finite k (IsLocalRing.ResidueField v.1) := Module.Finite.of_finite
-  refine ⟨finrank k (IsLocalRing.ResidueField v.1), ?_⟩
+  let : Algebra k (IsLocalRing.ResidueField v.val) := φ.toAlgebra
+  have : Module.Finite k (IsLocalRing.ResidueField v.val) := Module.Finite.of_finite
+  refine ⟨finrank k (IsLocalRing.ResidueField v.val), ?_⟩
   rw [Place.resCard, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
-    Module.card_eq_pow_finrank (K := k) (V := IsLocalRing.ResidueField v.1)]
+    Module.card_eq_pow_finrank (K := k) (V := IsLocalRing.ResidueField v.val)]
 
 variable (K) in
 /-- The residue degree `deg v` of a place, with `q_v = q ^ deg v`. -/
@@ -328,7 +328,7 @@ theorem divNorm_eq_zpow_divisorDegree (D : Place K →₀ ℤ) :
       have := Fintype.ofFinite k; exact_mod_cast Nat.card_pos.ne'), hD, hE]
   | single v n =>
     rw [divNorm_single, divisorDegree, Finsupp.linearCombination_single, smul_eq_mul,
-      resCard_eq_pow_placeDegree k v, Nat.cast_pow, ← zpow_natCast, ← zpow_mul]
+      resCard_eq_pow_placeDegree k v, Nat.cast_pow, ← zpow_natCast, ← _root_.zpow_mul]
     congr 1
     ring
 

@@ -55,8 +55,8 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ w
 
-variable {C : RingedTopos.{v₁, u₁, w}} {C' : RingedTopos.{v₂, u₂, w}}
-  {D : RingedTopos.{v₃, u₃, w}} {D' : RingedTopos.{v₄, u₄, w}}
+variable {C : RingedSite.{u₁, v₁, w}} {C' : RingedSite.{u₂, v₂, w}}
+  {D : RingedSite.{u₃, v₃, w}} {D' : RingedSite.{u₄, v₄, w}}
   [C.J.HasSheafCompose (forget RingCat.{w})] [C'.J.HasSheafCompose (forget RingCat.{w})]
   [D.J.HasSheafCompose (forget RingCat.{w})] [D'.J.HasSheafCompose (forget RingCat.{w})]
   [C.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

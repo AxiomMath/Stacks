@@ -103,7 +103,7 @@ include hq in
 /-- The elements outside `p` become units in `L = C_q`. -/
 theorem isUnit_comp_of_notMem (s : p.primeCompl) : IsUnit (((algebraMap C L).comp φ) s) :=
   (IsLocalization.AtPrime.isUnit_to_map_iff (S := L) (I := q) (φ s)).2
-    (notMem_of_notMem p q hq s.2)
+    (notMem_of_notMem p q hq s.property)
 
 /-- The map `R = A_p → L = C_q` induced by `φ`. -/
 def localizationMap : R →+* L :=
@@ -123,7 +123,7 @@ theorem surjective_localizationMap : Function.Surjective (localizationMap R L p 
   obtain ⟨⟨c, t⟩, rfl⟩ := IsLocalization.mk'_surjective q.primeCompl z
   obtain ⟨a, rfl⟩ := hφ c
   obtain ⟨s, hs⟩ := hφ t
-  have hsp := mem_primeCompl_of_map_mem p q hq hs t.2
+  have hsp := mem_primeCompl_of_map_mem p q hq hs t.property
   refine ⟨IsLocalization.mk' R a ⟨s, hsp⟩, ?_⟩
   rw [localizationMap, IsLocalization.lift_mk'_spec, RingHom.comp_apply, RingHom.comp_apply]
   change _ = algebraMap C L (φ s) * _
@@ -143,7 +143,7 @@ theorem ker_localizationMap :
     rw [localizationMap, IsLocalization.lift_mk'_spec, mul_zero, RingHom.comp_apply] at hz
     obtain ⟨m, hm⟩ := (IsLocalization.map_eq_zero_iff q.primeCompl L (φ a)).1 hz
     obtain ⟨s', hs'⟩ := hφ m
-    have hs'p := mem_primeCompl_of_map_mem p q hq hs' m.2
+    have hs'p := mem_primeCompl_of_map_mem p q hq hs' m.property
     have hmem : s' * a ∈ Ideal.span {f} := by
       rw [← hker, RingHom.mem_ker, map_mul, hs', hm]
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hmem

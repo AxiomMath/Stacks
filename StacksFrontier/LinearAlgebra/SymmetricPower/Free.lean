@@ -50,20 +50,20 @@ variable {R ι : Type u} [CommSemiring R] {M N : Type*} [AddCommMonoid M] [Modul
   [AddCommMonoid N] [Module R N]
 
 /-- The additive map underlying `SymmetricPower.lift`. -/
-def liftAddHom (f : MultilinearMap R (fun _ : ι => M) N)
+def liftAddHom (f : (ι → M) →ₘₗ[R] N)
     (hf : ∀ (e : Equiv.Perm ι) (v : ι → M), f (fun i => v (e i)) = f v) : Sym[R] ι M →+ N :=
   AddCon.lift _ (PiTensorProduct.lift f).toAddMonoidHom <| AddCon.addConGen_le.mpr <| by
     rintro _ _ ⟨e, v⟩
     simp [AddCon.ker_rel, hf]
 
 /-- `liftAddHom f hf` sends the class of a tensor `x` to `PiTensorProduct.lift f x`. -/
-theorem liftAddHom_mk (f : MultilinearMap R (fun _ : ι => M) N)
+theorem liftAddHom_mk (f : (ι → M) →ₘₗ[R] N)
     (hf : ∀ (e : Equiv.Perm ι) (v : ι → M), f (fun i => v (e i)) = f v)
     (x : ⨂[R] _ : ι, M) : liftAddHom f hf (mk R ι M x) = PiTensorProduct.lift f x :=
   rfl
 
 /-- A permutation-invariant multilinear map induces a linear map on the symmetric power. -/
-noncomputable def lift (f : MultilinearMap R (fun _ : ι => M) N)
+noncomputable def lift (f : (ι → M) →ₘₗ[R] N)
     (hf : ∀ (e : Equiv.Perm ι) (v : ι → M), f (fun i => v (e i)) = f v) : Sym[R] ι M →ₗ[R] N where
   toFun := liftAddHom f hf
   map_add' := map_add (liftAddHom f hf)
@@ -73,14 +73,14 @@ noncomputable def lift (f : MultilinearMap R (fun _ : ι => M) N)
 
 /-- `lift f hf` sends the class of a tensor `x` to `PiTensorProduct.lift f x`. -/
 @[simp]
-theorem lift_mk (f : MultilinearMap R (fun _ : ι => M) N)
+theorem lift_mk (f : (ι → M) →ₘₗ[R] N)
     (hf : ∀ (e : Equiv.Perm ι) (v : ι → M), f (fun i => v (e i)) = f v) (x : ⨂[R] _ : ι, M) :
     lift f hf (mk R ι M x) = PiTensorProduct.lift f x :=
   rfl
 
 /-- `lift f hf` sends the symmetric pure tensor of `v` to `f v`. -/
 @[simp]
-theorem lift_tprod (f : MultilinearMap R (fun _ : ι => M) N)
+theorem lift_tprod (f : (ι → M) →ₘₗ[R] N)
     (hf : ∀ (e : Equiv.Perm ι) (v : ι → M), f (fun i => v (e i)) = f v) (v : ι → M) :
     lift f hf (tprod R v) = f v := by
   rw [tprod, LinearMap.compMultilinearMap_apply, lift_mk, PiTensorProduct.lift.tprod]
@@ -177,7 +177,7 @@ over all distinct words `w` with content `t`, of the product of the coordinate
 functionals `b.coord (w j)`. -/
 noncomputable def permanentMultilinearMap (R : Type*) [CommSemiring R] {M : Type*} [AddCommMonoid M]
     [Module R M] {κ : Type*} [LinearOrder κ] (b : Module.Basis κ R M) {n : ℕ} (t : Sym κ n) :
-    MultilinearMap R (fun _ : Fin n => M) R :=
+    (Fin n → M) →ₘₗ[R] R :=
   ∑ w ∈ wordsOfContent t,
     (MultilinearMap.mkPiAlgebra R (Fin n) R).compLinearMap (fun j => b.coord (w j))
 

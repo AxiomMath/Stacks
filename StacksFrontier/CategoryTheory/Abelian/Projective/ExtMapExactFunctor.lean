@@ -166,10 +166,7 @@ lemma resolutionCochainMap_comp_π' (a : X' ⟶ F.obj X)
       ((CochainComplex.singleFunctor D 0).map a).f 0 =
         a ≫ (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (F.obj X)).inv := by
     simp [CochainComplex.singleFunctor, HomologicalComplex.single_map_f_self]
-  rw [reassoc_of% key]
-  congr 1
-  exact (Category.assoc _ _ _).trans ((congrArg (fun x => R'.π.f 0 ≫ x) k2.symm).trans
-    (Category.assoc _ _ _).symm)
+  rw [← Category.assoc (φ.f 0), key, Category.assoc, ← k2]
 
 omit [PreservesFiniteLimits F] [PreservesFiniteColimits F] in
 /-- **A cocycle to a single complex, pushed along `F`.** -/

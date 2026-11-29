@@ -203,7 +203,7 @@ end Generic
 
 section Lower
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -266,13 +266,13 @@ lemma pullbackTensorStep3_symm_apply_coe
             ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N) //
         IsBilinearPairing
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) p }) :
-    ((pullbackTensorStep3 f F G N).symm p).1 =
+    ((pullbackTensorStep3 f F G N).symm p).val =
       f.toToposHom.adj.unit.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
           Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
         f.toToposHom.pushforward.map
           (prodComparison f.toToposHom.inverseImage
             (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ p.1) :=
+            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ p.val) :=
   inverseImageBilinearEquiv_apply_coe_eq_unit_comp f.toToposHom
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F G
     ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N) p
@@ -285,7 +285,7 @@ image of: the product comparison of `f⁻¹`, the pairing at the bottom of the c
 This is the shape in which both sides of the coherence of the compositor of Stacks 03D8 are
 read. -/
 lemma pullbackTensorStep2_pullbackTensorLower_val (k : pullbackTensorTarget f F G ⟶ N) :
-    (pullbackTensorStep2 f F G N (pullbackTensorLower f F G N k)).1 =
+    (pullbackTensorStep2 f F G N (pullbackTensorLower f F G N k)).val =
       f.toToposHom.adj.unit.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
           Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
         f.toToposHom.pushforward.map
@@ -293,7 +293,7 @@ lemma pullbackTensorStep2_pullbackTensorLower_val (k : pullbackTensorTarget f F 
               (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
               (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
             (((pullbackTensorStep4 f F G (pullbackTensorTarget f F G)).symm
-                  (pullbackTensorBottomHom f F G)).1 ≫
+                  (pullbackTensorBottomHom f F G)).val ≫
               (Sheaf.moduleSheafFunctor
                   (inverseImageRingSheaf f.toToposHom
                     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
@@ -325,8 +325,8 @@ end Lower
 
 section Upstairs
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
-  {Z : RingedTopos.{v'', u'', w''}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+  {Z : RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -361,7 +361,7 @@ private lemma prodComparison_comp_pullbackTensorBottomPairing :
               (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj B)) ≫
         ((pullbackTensorStep4 (ψ.comp φ).toModulesHom A B
               (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)).symm
-            (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).1 =
+            (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).val =
       φ.toToposHom.inverseImage.map
           (prod.map (extendScalarsUnitSheafHom ψ.toModulesHom A)
             (extendScalarsUnitSheafHom ψ.toModulesHom B)) ≫
@@ -375,7 +375,7 @@ private lemma prodComparison_comp_pullbackTensorBottomPairing :
                 (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                   ((ψ.toModulesHom.pullbackModules).obj B))).symm
               (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-                ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+                ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B :=
   (congrArg (fun m ↦ prodComparison φ.toToposHom.inverseImage
         (Sheaf.moduleSheaf
@@ -395,7 +395,7 @@ private lemma prodComparison_comp_pullbackTensorBottomPairing :
                     ((ψ.toModulesHom.pullbackModules).obj B))).symm
                 (pullbackTensorBottomHom φ.toModulesHom
                   ((ψ.toModulesHom.pullbackModules).obj A)
-                  ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+                  ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
               compTensorSheafHom φ ψ A B)
           (prodComparison_natural φ.toToposHom.inverseImage
             (extendScalarsUnitSheafHom ψ.toModulesHom A)
@@ -417,7 +417,7 @@ private lemma sectionsFunctor_map_pullbackTensorBottomPairing_comp_lower (V : Y.
     (Sheaf.sectionsFunctor Y.J V).map
         (((pullbackTensorStep4 ψ.toModulesHom A B
                 (pullbackTensorTarget ψ.toModulesHom A B)).symm
-              (pullbackTensorBottomHom ψ.toModulesHom A B)).1 ≫
+              (pullbackTensorBottomHom ψ.toModulesHom A B)).val ≫
           (Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf ψ.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))).map
             ((SheafOfModules.restrictScalars ψ.toModulesHom.fSharpInverseImage).map
@@ -440,7 +440,7 @@ private lemma sectionsFunctor_map_pullbackTensorBottomPairing_comp_lower (V : Y.
                     ((ψ.toModulesHom.pullbackModules).obj B))).symm
                 (pullbackTensorBottomHom φ.toModulesHom
                   ((ψ.toModulesHom.pullbackModules).obj A)
-                  ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+                  ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
               compTensorSheafHom φ ψ A B))
         ((Sheaf.sectionsFunctor Y.J V).map
           (φ.toToposHom.adj.unit.app
@@ -464,7 +464,7 @@ private lemma sectionsFunctor_map_pullbackTensorBottomPairing_comp_lower (V : Y.
   (pairingApp_comp
       ((pullbackTensorStep4 ψ.toModulesHom A B
             (pullbackTensorTarget ψ.toModulesHom A B)).symm
-          (pullbackTensorBottomHom ψ.toModulesHom A B)).1
+          (pullbackTensorBottomHom ψ.toModulesHom A B)).val
       ((SheafOfModules.restrictScalars ψ.toModulesHom.fSharpInverseImage).map
         (pullbackTensorLower φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
           ((ψ.toModulesHom.pullbackModules).obj B)
@@ -520,7 +520,7 @@ private lemma unit_comp_pushforward_map_prodComparison_comp_pullbackTensorBottom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj B)) ≫
           ((pullbackTensorStep4 (ψ.comp φ).toModulesHom A B
               (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)).symm
-            (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).1) =
+            (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).val) =
       (prod.map (extendScalarsUnitSheafHom ψ.toModulesHom A)
             (extendScalarsUnitSheafHom ψ.toModulesHom B) ≫
           φ.toToposHom.adj.unit.app
@@ -538,7 +538,7 @@ private lemma unit_comp_pushforward_map_prodComparison_comp_pullbackTensorBottom
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B) :=
   (congrArg (fun m ↦ φ.toToposHom.adj.unit.app
     (Sheaf.moduleSheaf
@@ -573,7 +573,7 @@ private lemma unit_comp_pushforward_map_prodComparison_comp_pullbackTensorBottom
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B))).trans
       ((Category.assoc _ _ _).symm.trans
         (congrArg (fun m ↦ m ≫ φ.toToposHom.pushforward.map
@@ -587,7 +587,7 @@ private lemma unit_comp_pushforward_map_prodComparison_comp_pullbackTensorBottom
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B))
           (φ.toToposHom.adj.unit.naturality (prod.map (extendScalarsUnitSheafHom ψ.toModulesHom A)
             (extendScalarsUnitSheafHom ψ.toModulesHom B))).symm)))
@@ -618,7 +618,7 @@ private lemma sectionsFunctor_map_prodMap_comp_unit (V : Y.Cᵒᵖ)
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B))
         (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w'} Y.J V) x s) =
       (Sheaf.sectionsFunctor Y.J V).map
@@ -632,7 +632,7 @@ private lemma sectionsFunctor_map_prodMap_comp_unit (V : Y.Cᵒᵖ)
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B))
         ((Sheaf.sectionsFunctor Y.J V).map
           (φ.toToposHom.adj.unit.app
@@ -671,7 +671,7 @@ private lemma sectionsFunctor_map_prodMap_comp_unit (V : Y.Cᵒᵖ)
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B)) _).trans
     (congrArg ((Sheaf.sectionsFunctor Y.J V).map
         (φ.toToposHom.pushforward.map (prodComparison φ.toToposHom.inverseImage
@@ -684,7 +684,7 @@ private lemma sectionsFunctor_map_prodMap_comp_unit (V : Y.Cᵒᵖ)
               (pullbackTensorTarget φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
                 ((ψ.toModulesHom.pullbackModules).obj B))).symm
             (pullbackTensorBottomHom φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
-              ((ψ.toModulesHom.pullbackModules).obj B))).1 ≫
+              ((ψ.toModulesHom.pullbackModules).obj B))).val ≫
             compTensorSheafHom φ ψ A B)))
       ((((Sheaf.sectionsFunctor Y.J V).map_comp_apply
         (prod.map (extendScalarsUnitSheafHom ψ.toModulesHom A)
@@ -746,7 +746,7 @@ the two composition laws of steps 2 and 3 of the chain, inverted. -/
 theorem pullbackTensorBottomPairing_comp_pullbackTensorLower :
     ((pullbackTensorStep4 ψ.toModulesHom A B
             (pullbackTensorTarget ψ.toModulesHom A B)).symm
-          (pullbackTensorBottomHom ψ.toModulesHom A B)).1 ≫
+          (pullbackTensorBottomHom ψ.toModulesHom A B)).val ≫
         (Sheaf.moduleSheafFunctor
             (inverseImageRingSheaf ψ.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))).map
           ((SheafOfModules.restrictScalars ψ.toModulesHom.fSharpInverseImage).map
@@ -775,7 +775,7 @@ theorem pullbackTensorBottomPairing_comp_pullbackTensorLower :
                   (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).obj B)) ≫
             ((pullbackTensorStep4 (ψ.comp φ).toModulesHom A B
                   (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)).symm
-                (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).1) :=
+                (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).val) :=
   hom_ext_prod' fun V x s ↦
     (sectionsFunctor_map_pullbackTensorBottomPairing_comp_lower φ ψ A B V x s).trans
       ((sectionsFunctor_map_prodMap_comp_unit φ ψ A B V x s).symm.trans
@@ -824,7 +824,7 @@ private lemma pullbackTensorStep2_pullbackTensorLower_comp_val
         (pullbackTensorLower ψ.toModulesHom A B ((pushforwardModules φ.toModulesHom).obj N)
           (pullbackTensorLower φ.toModulesHom ((ψ.toModulesHom.pullbackModules).obj A)
             ((ψ.toModulesHom.pullbackModules).obj B) N g) ≫
-          (pushforwardModulesCompAppIso φ ψ N).hom)).1 =
+          (pushforwardModulesCompAppIso φ ψ N).hom)).val =
       ψ.toToposHom.adj.unit.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) A ⨯
           Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) B) ≫
         ψ.toToposHom.pushforward.map
@@ -833,7 +833,7 @@ private lemma pullbackTensorStep2_pullbackTensorLower_comp_val
             (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Z.O) B) ≫
             (((pullbackTensorStep4 ψ.toModulesHom A B
                   (pullbackTensorTarget ψ.toModulesHom A B)).symm
-                (pullbackTensorBottomHom ψ.toModulesHom A B)).1 ≫
+                (pullbackTensorBottomHom ψ.toModulesHom A B)).val ≫
               (Sheaf.moduleSheafFunctor
                   (inverseImageRingSheaf ψ.toToposHom
                     (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))).map
@@ -870,10 +870,10 @@ private lemma pullbackTensorStep3_pullbackTensorStep2_pullbackTensorLower :
                 (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)
                 (compTensorHom φ ψ A B)) ≫
             (pushforwardModulesCompAppIso φ ψ
-              (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)).hom))).1 =
+              (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)).hom))).val =
       ((pullbackTensorStep4 (ψ.comp φ).toModulesHom A B
             (pullbackTensorTarget (ψ.comp φ).toModulesHom A B)).symm
-          (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).1 := by
+          (pullbackTensorBottomHom (ψ.comp φ).toModulesHom A B)).val := by
   refine Eq.trans (pullbackTensorStep3_comp φ ψ
     (pullbackTensorTarget (ψ.comp φ).toModulesHom A B) A B
     (pullbackTensorStep2 (ψ.comp φ).toModulesHom A B

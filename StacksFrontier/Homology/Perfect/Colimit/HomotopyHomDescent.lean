@@ -85,7 +85,6 @@ private theorem finite_types_eventually_eq
   rw [← hl a, Functor.map_comp]
   exact congrArg ((F a).map (l a)) (hf a)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A map from a finite projective module into a filtered colimit lifts to a stage. -/
 private theorem finite_projective_hom_lift
     {A : Type uR} [CommRing A]
@@ -113,7 +112,6 @@ private theorem finite_projective_hom_lift
   change (c.ι.app j).hom.comp (v.comp g) = φ.hom
   rw [← LinearMap.comp_assoc, hv, LinearMap.comp_assoc, hfg, LinearMap.comp_id]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Equality of maps from a finite projective module into a filtered colimit is detected
 at a later stage. -/
 private theorem finite_projective_hom_eventually_eq
@@ -169,8 +167,8 @@ private theorem bounded_projective_cochain_lift
   classical
   let s := Finset.Icc a b
   choose i y hy using fun p : s => finite_projective_hom_lift
-    (F ⋙ HomologicalComplex.eval _ _ (p.1 + n))
-    ((HomologicalComplex.eval _ _ (p.1 + n)).mapCocone c) (hc (p.1 + n))
+    (F ⋙ HomologicalComplex.eval _ _ (p.val + n))
+    ((HomologicalComplex.eval _ _ (p.val + n)).mapCocone c) (hc (p.val + n))
     (P.X p) (z.v p (p + n) rfl)
   obtain ⟨j, hj⟩ := IsFiltered.sup_objs_exists (Finset.univ.image i)
   let f (p : s) : i p ⟶ j :=
@@ -217,8 +215,8 @@ private theorem bounded_projective_cochain_eventually_eq
       y.v p (p + n) rfl ≫ (c.ι.app i).f (p + n) :=
     Cochain.congr_v h p (p + n) rfl
   choose j f hf using fun p : s => finite_projective_hom_eventually_eq
-    (F ⋙ HomologicalComplex.eval _ _ (p.1 + n))
-    ((HomologicalComplex.eval _ _ (p.1 + n)).mapCocone c) (hc (p.1 + n))
+    (F ⋙ HomologicalComplex.eval _ _ (p.val + n))
+    ((HomologicalComplex.eval _ _ (p.val + n)).mapCocone c) (hc (p.val + n))
     (P.X p) i (x.v p (p + n) rfl) (y.v p (p + n) rfl) (he p)
   obtain ⟨k, g, l, hl⟩ := IsFiltered.wideSpan f
   refine ⟨k, g, ?_⟩

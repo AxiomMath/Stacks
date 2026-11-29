@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresentable
 public import StacksFrontier.AlgebraicGeometry.Spaces.Representable
 public import StacksFrontier.AlgebraicGeometry.Spaces.SurjectiveOnPoints
 import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartAtPoint
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Étale-local properties of germs at a point of an algebraic space

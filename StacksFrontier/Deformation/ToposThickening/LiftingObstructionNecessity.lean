@@ -85,9 +85,9 @@ the back layer, so it is the image of exactly one local section of `𝒢₂`. Th
 makes the difference vanish. -/
 theorem existsUnique_liftPairSection (p : Lift D) (U : Cᵒᵖ) (x : D.PairSection U) :
     ∃! m : D.back.G.val.obj U,
-      D.back.incl m = x.1.2 - p.hom.hom.app U x.1.1 := by
+      D.back.incl m = x.val.2 - p.hom.hom.app U x.val.1 := by
   refine D.back.kernelUniversal U _ ?_
-  rw [map_sub, p.reduction_app _ _, ← x.2, sub_self]
+  rw [map_sub, p.reduction_app _ _, ← x.property, sub_self]
 
 /-- The local section of `𝒢₂` attached to a lift and a local section of `ℰ`: the value on the
 generator `[x]` of the source's derivation `b - φ ∘ a` of Step 2. -/
@@ -99,7 +99,7 @@ omit [HasWeakSheafify J CommRingCat] [HasWeakSheafify J AddCommGrpCat]
   [J.HasSheafCompose (forget AddCommGrpCat)] [HasSheafify J AddCommGrpCat] in
 /-- The defining equation of `liftPairSection`. -/
 theorem incl_liftPairSection (p : Lift D) (U : Cᵒᵖ) (x : D.PairSection U) :
-    D.back.incl (liftPairSection D p U x) = x.1.2 - p.hom.hom.app U x.1.1 :=
+    D.back.incl (liftPairSection D p U x) = x.val.2 - p.hom.hom.app U x.val.1 :=
   (existsUnique_liftPairSection D p U x).choose_spec.1
 
 omit [HasWeakSheafify J CommRingCat] [HasWeakSheafify J AddCommGrpCat]
@@ -111,8 +111,8 @@ theorem liftPairSection_map (p : Lift D) {U V : Cᵒᵖ} (h : U ⟶ V) (x : D.Pa
       D.back.G.val.map h (liftPairSection D p U x) := by
   refine D.back.incl_injective ?_
   rw [incl_liftPairSection, D.back.incl_naturality, incl_liftPairSection, map_sub]
-  change D.back.O'.obj.map h x.1.2 - p.hom.hom.app V (D.front.O'.obj.map h x.1.1) =
-    D.back.O'.obj.map h x.1.2 - D.back.O'.obj.map h (p.hom.hom.app U x.1.1)
+  change D.back.O'.obj.map h x.val.2 - p.hom.hom.app V (D.front.O'.obj.map h x.val.1) =
+    D.back.O'.obj.map h x.val.2 - D.back.O'.obj.map h (p.hom.hom.app U x.val.1)
   rw [sheafHom_naturality_apply]
 
 /-- **The values of the source's derivation on the generators, as a morphism of presheaves of

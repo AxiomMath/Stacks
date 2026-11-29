@@ -149,9 +149,9 @@ private lemma free_scalarExtension_of_projective
 private lemma exists_etale_model_over_affineOpen
     (X : Scheme.{u}) (x : X) {T : CommRingCat.{u}}
     (f : X.presheaf.stalk x ⟶ T) (hf : f.hom.Etale) :
-    ∃ (U : X.affineOpens) (hx : x ∈ U.1) (T₀ : CommRingCat.{u})
-      (f₀ : Γ(X, U.1) ⟶ T₀) (g : T₀ ⟶ T),
-      IsPushout (X.presheaf.germ U.1 x hx) f₀ f g ∧ f₀.hom.Etale := by
+    ∃ (U : X.affineOpens) (hx : x ∈ U.val) (T₀ : CommRingCat.{u})
+      (f₀ : Γ(X, U.val) ⟶ T₀) (g : T₀ ⟶ T),
+      IsPushout (X.presheaf.germ U.val x hx) f₀ f g ∧ f₀.hom.Etale := by
   let D := (TopologicalSpace.OpenNhds.inclusion x).op ⋙ X.presheaf
   obtain ⟨V, T₁, f₁, g₁, hsq, hf₁⟩ :=
     exists_isPushout_etale (colimit.isColimit D) f hf
@@ -184,12 +184,12 @@ private lemma exists_affine_etale_model_over_stalk
   obtain ⟨U, hx, T₀, f₀, g, hsq, hf₀⟩ :=
     exists_etale_model_over_affineOpen X x f hf
   have : Etale (Spec.map f₀) := (HasRingHomProperty.Spec_iff (P := @Etale)).2 hf₀
-  let : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
-  refine ⟨Spec T₀, Spec.map f₀ ≫ U.2.fromSpec, Spec.map g, inferInstance,
+  let : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  refine ⟨Spec T₀, Spec.map f₀ ≫ U.property.fromSpec, Spec.map g, inferInstance,
     inferInstance, ?_⟩
   have h := isPullback_postcompose_mono
-    (isPullback_SpecMap_of_isPushout _ _ _ _ hsq) U.2.fromSpec
-  simpa only [← U.2.fromSpecStalk_eq_fromSpecStalk hx, IsAffineOpen.fromSpecStalk] using h
+    (isPullback_SpecMap_of_isPushout _ _ _ _ hsq) U.property.fromSpec
+  simpa only [← U.property.fromSpecStalk_eq_fromSpecStalk hx, IsAffineOpen.fromSpecStalk] using h
 
 private lemma free_baseChange_of_projective
     {A B R C M : Type u} [CommRing A] [CommRing B] [CommRing R] [CommRing C]
@@ -910,23 +910,23 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
     exists_closedImmersion_affineSpace_of_locallyOfFiniteType f x
   let : IsClosedImmersion i := hi
   let : LocallyOfFinitePresentation p := hp
-  let FV := (Scheme.Modules.pullback V.1.ι).obj F
-  have : FV.IsQuasicoherent := isQuasicoherent_pullback V.1.ι F
+  let FV := (Scheme.Modules.pullback V.val.ι).obj F
+  have : FV.IsQuasicoherent := isQuasicoherent_pullback V.val.ι F
   have : FV.IsFiniteType :=
-    AlgebraicGeometry.SheafOfModules.pullback_isFiniteType V.1.ι.toLRSHom.toShHom F
+    AlgebraicGeometry.SheafOfModules.pullback_isFiniteType V.val.ι.toLRSHom.toShHom F
   let G := (Scheme.Modules.pushforward i).obj FV
   have : IsAffineHom i := inferInstance
   have : G.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom i FV
   have : G.IsFiniteType :=
     Stacks.AlgebraicGeometry.FinitePushforwardCoherent.isFiniteType_pushforward i FV
-  let xv : V.1.toScheme := ⟨x, hx⟩
-  have hxv : V.1.ι xv = x := rfl
+  let xv : V.val.toScheme := ⟨x, hx⟩
+  have hxv : V.val.ι xv = x := rfl
   have hpoint : p (i xv) = f x := by
-    have h := congrArg (fun k : V.1.toScheme ⟶ S => k xv) hcomp
+    have h := congrArg (fun k : V.val.toScheme ⟶ S => k xv) hcomp
     simpa only [Scheme.Hom.comp_apply, hxv] using h
   have hresult := exists_free_sections_of_locallyFinitePresentation p G (i xv)
-    (isFlatOverAt_pushforward_of_comp_eq f F V.1 i p hcomp xv (by simpa only [hxv] using hflat))
+    (isFlatOverAt_pushforward_of_comp_eq f F V.val i p hcomp xv (by simpa only [hxv] using hflat))
   rw [hpoint] at hresult
   obtain ⟨N, hN, hNA, y, W, hyA, hyN, hyB, hW, hyW, hfree⟩ := hresult
   let b : Spec (N.scheme.presheaf.stalk N.point) ⟶ S :=
@@ -934,10 +934,10 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
   let T := pullback f b
   let R₀ := pullback i (pullback.fst p b)
   let i₀ : R₀ ⟶ pullback p b := pullback.snd i (pullback.fst p b)
-  let a₀ : R₀ ⟶ V.1.toScheme := pullback.fst i (pullback.fst p b)
+  let a₀ : R₀ ⟶ V.val.toScheme := pullback.fst i (pullback.fst p b)
   obtain ⟨k, hk, hkX, hkB⟩ : ∃ k : R₀ ⟶ T, IsOpenImmersion k ∧
-      k ≫ pullback.fst f b = a₀ ≫ V.1.ι ∧ k ≫ pullback.snd f b = i₀ ≫ pullback.snd p b :=
-    exists_isOpenImmersion_pullback_of_comp_eq V.1.ι f i p b hcomp
+      k ≫ pullback.fst f b = a₀ ≫ V.val.ι ∧ k ≫ pullback.snd f b = i₀ ≫ pullback.snd p b :=
+    exists_isOpenImmersion_pullback_of_comp_eq V.val.ι f i p b hcomp
   have : IsClosedImmersion i₀ := MorphismProperty.of_isPullback
     (IsPullback.of_hasPullback i (pullback.fst p b)) hi
   let H₀ := (Scheme.Modules.pullback a₀).obj FV
@@ -946,7 +946,7 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
   refine ⟨N, hN, hNA, k r₀, k ''ᵁ W₀, ?_, ?_, (hW.preimage i₀).image_of_isOpenImmersion k,
     ⟨r₀, by change i₀ r₀ ∈ W; rwa [hrY], rfl⟩, ?_⟩
   · have h := congrArg (fun m : R₀ ⟶ X => m r₀) hkX
-    change pullback.fst f b (k r₀) = V.1.ι (a₀ r₀) at h
+    change pullback.fst f b (k r₀) = V.val.ι (a₀ r₀) at h
     rwa [hrX, hxv] at h
   · have h := congrArg (fun m : R₀ ⟶ Spec (N.scheme.presheaf.stalk N.point) => m r₀) hkB
     change pullback.snd f b (k r₀) = pullback.snd p b (i₀ r₀) at h
@@ -955,7 +955,7 @@ public theorem exists_elementaryEtaleNeighborhood_free_sections_of_finiteType
     let eH : (Scheme.Modules.pullback k).obj H ≅ H₀ :=
       (Scheme.Modules.pullbackComp k (pullback.fst f b)).app F ≪≫
         (Scheme.Modules.pullbackCongr hkX).app F ≪≫
-        ((Scheme.Modules.pullbackComp a₀ V.1.ι).app F).symm
+        ((Scheme.Modules.pullbackComp a₀ V.val.ι).app F).symm
     exact free_sections_image_of_isOpenImmersion_of_iso k
       (.of (N.scheme.presheaf.stalk N.point)) (pullback.snd f b) _ hkB H H₀ eH.symm W₀
       (free_sections_of_pushforward i₀ _ (pullback.snd p b) H₀ _

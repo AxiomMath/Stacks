@@ -242,7 +242,7 @@ theorem conormalSheafMapPush_conormalClass (U : (Opens X)ᵒᵖ) (s : kernelIdea
         R₂ A₂
         B₂ a₂ φ₂ ((Opens.map f).op.obj U)
         ⟨(sectionsMapAlong f ψ U).hom s,
-          kernelIdeal_le_comap_sectionsMapPush f B B₂ b φ₁ φ₂ ψ hψ U s.2⟩ :=
+          kernelIdeal_le_comap_sectionsMapPush f B B₂ b φ₁ φ₂ ψ hψ U s.property⟩ :=
   conormalSheafMapPush_toAssociatedModule f B B₂ b φ₁ φ₂ ψ hψ U _
 
 /-! #### The comparison on the scalar extension of the differentials -/

@@ -79,9 +79,10 @@ include r in
 theorem isFiniteLocallyFree_koszulComplex_X (m : ℤ) :
     SheafOfModules.IsFiniteLocallyFree (R := structureSheafOfRings (space 𝒞).toRingedSpace)
       ((Scheme.Modules.koszulComplex (kernelModule 𝒞) (koszulMap 𝒞)).X m) :=
-  ⟨(AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
+    (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _
     (koszulRank r m) (hM := isFiniteLocallyFreeOfRank_koszulComplex (kernelModule 𝒞)
-      (koszulMap 𝒞) r m)).exists_isFiniteLocallyFreeData⟩
+      (koszulMap 𝒞) r m)).exists_isFiniteLocallyFreeData
 
 include r in
 /-- The Koszul complex of `φ` is a locally bounded complex of finite locally free modules. -/

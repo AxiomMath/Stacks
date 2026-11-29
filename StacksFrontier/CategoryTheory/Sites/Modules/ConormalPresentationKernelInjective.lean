@@ -181,7 +181,7 @@ theorem conormalClass_freeAlgebraMap_eq_zero {X Y : C}
           kernelIdeal_le_comap (presentation J A B a E₁ α₁).hom
             (presentation J A B a E₂ α₂).hom (freeAlgebraMap J A E₁ E₂ h).hom
             (hom_of_comp_eq (freeAlgebraMap_comp_presentation J A E₁ E₂ h B a α₁ α₂ hα))
-            (op Y) x.2⟩ = 0 := by
+            (op Y) x.property⟩ = 0 := by
   have hclass := conormalSheafMapOfFac_conormalClass.{v, u, w, z} J A B
     (freeAlgebraSheaf J A E₁) (freeAlgebraSheaf J A E₂)
     (freeAlgebraSheafCoefficientMap J A E₁) (freeAlgebraSheafCoefficientMap J A E₂)
@@ -316,7 +316,7 @@ theorem vanishingSieve_presentationConormal_mem (X : C)
     (presentation J A B a E₂ α₂) Y _
     (conormalClass_freeAlgebraMap_eq_zero.{v, u, w, z} J A B a E₁ E₂ h α₁ α₂ hα y g x hxc h₂)
   obtain ⟨U, hU, hpol⟩ := exists_covering_polynomial_kernelIdeal_lift J A B E₁ a α₁
-    (x : (freeAlgebraSheaf J A E₁).obj.obj (op Y)) x.2
+    (x : (freeAlgebraSheaf J A E₁).obj.obj (op Y)) x.property
   refine covers_of_forall_covers J _ g (T ⊓ U) (J.intersection_covering hT hU)
     (fun Z k hk ↦ ?_)
   obtain ⟨q, hqker, hqunit⟩ := hpol Z k hk.2

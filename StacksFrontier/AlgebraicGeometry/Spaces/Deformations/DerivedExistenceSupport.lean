@@ -88,20 +88,22 @@ immersion lying over the closed immersion `Spec Aₙ ⟶ Spec A`. -/
 theorem isProperOver_image_spaceProjection
     (hFs : ∀ n : ℕ, Function.Surjective (F.map (homOfLE (Nat.le_succ n)).op).hom)
     (hXft : IsLocallyOfFiniteType B (limitBase F) hS X.hom.hom) (n : ℕ)
-    (T : Set (points B (limitBase F) hS (spaceAt F B hS hSn X n).1)) (hT : IsClosed T)
-    (hTp : IsProperOver B (limitBase F) hS (spaceAt F B hS hSn X n).2
-      (schemeSpace (baseObjectAt F B hS hSn n)).2 (spaceBaseProjection F B hS hSn X n).hom
+    (T : Set (points B (limitBase F) hS (spaceAt F B hS hSn X n).obj)) (hT : IsClosed T)
+    (hTp : IsProperOver B (limitBase F) hS (spaceAt F B hS hSn X n).property
+      (schemeSpace (baseObjectAt F B hS hSn n)).property (spaceBaseProjection F B hS hSn X n).hom
       (isLocallyOfFiniteType_spaceBaseProjection F B hS hSn X hXft n) T hT) :
     ∃ hc : IsClosed (pointsMap B (limitBase F) hS _ (spaceProjection F B hS hSn X n).hom '' T),
-      IsProperOver B (limitBase F) hS X.left.2 (schemeSpace (limitBaseObject F B hS)).2
+      IsProperOver B (limitBase F) hS X.left.property (schemeSpace
+          (limitBaseObject F B hS)).property
         X.hom.hom hXft _ hc :=
   isProperOver_image_of_isClosedImmersion B (limitBase F) hS _ _ _ _
     (spaceProjection F B hS hSn X n).hom (spaceBaseProjection F B hS hSn X n).hom X.hom.hom
     (baseSpaceProjection F B hS hSn n).hom
     (congrArg (fun g => g.hom) (isPullback_spaceAt F B hS hSn X n).w.symm)
     (isClosedImmersion_spaceProjection F B hS hSn X hFs n)
-    (isProper_of_isClosedImmersion B (limitBase F) hS (schemeSpace (baseObjectAt F B hS hSn n)).2
-      (schemeSpace (limitBaseObject F B hS)).2 _
+    (isProper_of_isClosedImmersion B (limitBase F) hS
+        (schemeSpace (baseObjectAt F B hS hSn n)).property
+      (schemeSpace (limitBaseObject F B hS)).property _
       (isClosedImmersion_baseSpaceProjection F B hS hSn hFs n))
     _ hXft T hT hTp
 

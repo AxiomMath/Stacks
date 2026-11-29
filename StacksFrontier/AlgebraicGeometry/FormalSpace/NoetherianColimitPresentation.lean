@@ -145,7 +145,7 @@ def powChain : ℕ ⥤ WeakIdeals A where
 
 /-- The `n`th term of `powChain` is the ideal `J ^ (n + 1)`. -/
 @[simp]
-theorem powChain_obj_coe (n : ℕ) : ((powChain hdef hadic).obj n).1 = J ^ (n + 1) := rfl
+theorem powChain_obj_coe (n : ℕ) : ((powChain hdef hadic).obj n).val = J ^ (n + 1) := rfl
 
 /-- The powers of an adic ideal of definition are cofinal among the weak ideals of definition,
 so the sequence of their quotient stages is a final subdiagram of the diagram of all quotient
@@ -155,7 +155,7 @@ theorem final_powChain : (powChain hdef hadic).Final := by
     (fun _ _ ↦ ⟨_, 𝟙 _, Subsingleton.elim _ _⟩)
   obtain ⟨n, hn, hle⟩ :=
     TopologicalRing.CompletionOver.exists_pow_le_of_isWeakIdealOfDefinition hdef
-      (OrderDual.ofDual K).2
+      (OrderDual.ofDual K).property
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   exact ⟨m, ⟨homOfLE (by exact hle)⟩⟩
 

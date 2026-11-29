@@ -422,7 +422,7 @@ noncomputable def hom (hcomplex : ∀ n, dG (n + 1) ≫ dG n = 0)
           have hi2' : i + 1 = -(n:ℤ) := by omega
           refine comm_of_chain_of_eq M G pp dG n (hchain n)
             (obj M G i) (obj M G (i+1)) (M.X i) (M.X (i+1))
-            ((obj_neg M G i (by omega)).trans (by congr 1; try omega))
+            ((obj_neg M G i (by omega)).trans (by congr 1; omega))
             ((obj_neg M G (i+1) (by omega)).trans (by congr 1))
             (by rw [hi1]) (by rw [hi2'])
             (M.d i (i+1)) ?_ (homApp M G pp i) ?_ (homApp M G pp (i+1)) ?_ (d M G pp dG i) ?_

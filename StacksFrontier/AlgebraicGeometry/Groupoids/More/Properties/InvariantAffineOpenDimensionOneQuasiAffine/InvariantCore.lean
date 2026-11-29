@@ -398,7 +398,7 @@ private lemma exists_basicOpen_eq_preimage_invariantCore
     congrArg (fun f => f r) (morphismRestrict_ι G.source.left K)
   ext x
   change (¬ ∃ r, G.target.left r ∉ G.objects.left.basicOpen a ∧
-    G.source.left r = x.1) ↔
+    G.source.left r = x.val) ↔
     ¬ ∃ r : (G.source.left ⁻¹ᵁ K).toScheme,
       T r ∉ G.objects.left.basicOpen a ∧ F r = x
   apply not_congr
@@ -407,10 +407,10 @@ private lemma exists_basicOpen_eq_preimage_invariantCore
     have hrK : r ∈ G.source.left ⁻¹ᵁ K := by
       change G.source.left r ∈ K
       rw [heq]
-      exact x.2
+      exact x.property
     exact ⟨⟨r, hrK⟩, hr, Subtype.ext ((hF _).trans heq)⟩
   · rintro ⟨r, hr, heq⟩
-    exact ⟨r.1, hr, (hF r).symm.trans (congrArg Subtype.val heq)⟩
+    exact ⟨r.val, hr, (hF r).symm.trans (congrArg Subtype.val heq)⟩
 
 /-- The intersection of an affine open with the invariant core of the nonvanishing locus of a
 global function is affine, being a principal open of that affine open. -/
@@ -490,10 +490,10 @@ lemma isAffineOpen_invariantCore_of_norm_of_invariant_complement
         (H.toScheme.basicOpen fH : Set H.toScheme)ᶜ := by
       apply Set.inter_eq_right.mpr
       intro y hy
-      have hyf : y.1 ∉ G.objects.left.basicOpen f := by rwa [hbasic] at hy
-      have hyo : y.1 ∈ O := (mem_invariantCore_iff G H _).2 fun r hr =>
-        hres r (hr ▸ y.2) (by rwa [hr])
-      exact ⟨⟨y.1, hyo⟩, Subtype.ext (congrArg (fun k => k ⟨y.1, hyo⟩) hcomp)⟩
+      have hyf : y.val ∉ G.objects.left.basicOpen f := by rwa [hbasic] at hy
+      have hyo : y.val ∈ O := (mem_invariantCore_iff G H _).2 fun r hr =>
+        hres r (hr ▸ y.property) (by rwa [hr])
+      exact ⟨⟨y.val, hyo⟩, Subtype.ext (congrArg (fun k => k ⟨y.val, hyo⟩) hcomp)⟩
     rw [heq]
     exact (H.toScheme.basicOpen fH).isOpen.isClosed_compl
 

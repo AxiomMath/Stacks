@@ -466,7 +466,7 @@ theorem isAdicComplete_of_finite
     IsAdicComplete (IsLocalRing.maximalIdeal S) S := by
   let I := IsLocalRing.maximalIdeal R
   have hsep : IsHausdorff I S := IsHausdorff.of_le_jacobson I S
-    (IsLocalRing.maximalIdeal_le_jacobson _)
+    (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
   have hcomp : IsAdicComplete I S := isAdicComplete_of_iInf_smul_eq_bot I
     hsep.iInf_pow_smul
   have hmap : IsAdicComplete (I.map (algebraMap R S)) S :=

@@ -91,7 +91,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The isomorphism of a thickening of algebraic spaces onto its range. -/
 noncomputable def IsThickeningHom.isoRange (hi : IsThickeningHom B S hS i) :
-    X.1 ≅ (Subfunctor.range i.hom).toFunctor :=
+    X.obj ≅ (Subfunctor.range i.hom).toFunctor :=
   have := hi.1
   asIso (Subfunctor.toRange i.hom)
 
@@ -179,7 +179,7 @@ variable (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS)
 /-- A thickening subspace, read as a morphism of the category of algebraic spaces over `S`, is
 a thickening in the sense of `AlgebraicGeometry.Space.IsThickeningHom`: a subfunctor inclusion
 is a monomorphism, and its range is the subfunctor itself. -/
-theorem isThickeningHom_homMk_ι {Z : AlgebraicSpaces B S hS} {G : Subfunctor Z.1}
+theorem isThickeningHom_homMk_ι {Z : AlgebraicSpaces B S hS} {G : Subfunctor Z.obj}
     (hG : IsThickening B S hS Z G) :
     IsThickeningHom B S hS
       (ObjectProperty.homMk G.ι : (⟨G.toFunctor, hG.1.1⟩ : AlgebraicSpaces B S hS) ⟶ Z) := by

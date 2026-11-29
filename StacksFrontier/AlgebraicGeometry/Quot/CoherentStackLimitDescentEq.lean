@@ -108,7 +108,7 @@ theorem faithful_modulePullback_relativeMap_of_iso {T T' : SchemesOver D.Y} (e :
 /-- Two morphisms of modules with equal inverse images along a morphism of base changes have equal
 inverse images along any morphism of base changes factoring through it. -/
 theorem map_relativeMap_eq_of_comp {T₁ T₂ T₃ : SchemesOver D.Y} (a : T₁ ⟶ T₂) (b : T₂ ⟶ T₃)
-    {M N : Modules.{u, u} B S hS (D.space T₃).1 (D.space T₃).2} {φ ψ : M ⟶ N}
+    {M N : Modules.{u, u} B S hS (D.space T₃).obj (D.space T₃).property} {φ ψ : M ⟶ N}
     (h : (modulePullback B S hS (D.relativeMap b)).map φ =
       (modulePullback B S hS (D.relativeMap b)).map ψ) :
     (modulePullback B S hS (D.relativeMap (a ≫ b))).map φ =
@@ -120,7 +120,7 @@ theorem map_relativeMap_eq_of_comp {T₁ T₂ T₃ : SchemesOver D.Y} (a : T₁ 
 /-- Two morphisms of modules with equal inverse images along a composite of morphisms of base
 changes, the first an isomorphism, have equal inverse images along the second. -/
 theorem map_relativeMap_eq_of_iso_comp {T₁ T₂ T₃ : SchemesOver D.Y} (e : T₁ ≅ T₂) (b : T₂ ⟶ T₃)
-    {M N : Modules.{u, u} B S hS (D.space T₃).1 (D.space T₃).2} {φ ψ : M ⟶ N}
+    {M N : Modules.{u, u} B S hS (D.space T₃).obj (D.space T₃).property} {φ ψ : M ⟶ N}
     (h : (modulePullback B S hS (D.relativeMap (e.hom ≫ b))).map φ =
       (modulePullback B S hS (D.relativeMap (e.hom ≫ b))).map ψ) :
     (modulePullback B S hS (D.relativeMap b)).map φ =
@@ -232,11 +232,12 @@ theorem descentEq_coherent :
   let uS : stageAlgebraicSpace B S hS (D.stageSpaceSystem E g)
       (D.isAlgebraicSpace_stageSpaceSystem E g) k₀ ⟶ D.space A.T :=
     ObjectProperty.homMk (D.relativeMap u).hom
-  let vS : D.space A₀.T ⟶ (⟨(D.stageSpaceCone E c g).pt, (D.space (D.stageTestCone E c g).pt).2⟩ :
+  let vS : D.space A₀.T ⟶ (⟨(D.stageSpaceCone E c g).pt,
+      (D.space (D.stageTestCone E c g).pt).property⟩ :
       AlgebraicSpaces B S hS) := ObjectProperty.homMk (D.relativeMap v.hom).hom
   have hsplit : D.relativeMap δ.base = vS ≫ coneProjection B S hS (D.stageSpaceSystem E g)
       (D.isAlgebraicSpace_stageSpaceSystem E g) (D.stageSpaceCone E c g)
-      (D.space (D.stageTestCone E c g).pt).2 k₀ ≫ uS := by
+      (D.space (D.stageTestCone E c g).pt).property k₀ ≫ uS := by
     rw [hdec]
     apply ObjectProperty.hom_ext
     change (baseChangeMap D.f _).hom = (baseChangeMap D.f v.hom).hom ≫
@@ -250,7 +251,7 @@ theorem descentEq_coherent :
     ((modulePullback B S hS vS).map_injective (map_map_eq_of_map_comp_eq B S hS _ _ hmap))
   obtain ⟨h₁, -, -⟩ := finitePresentationModule_isColimit_of_isLimit B S hS hZ
     (D.stageSpaceSystem E g) (D.isAlgebraicSpace_stageSpaceSystem E g)
-    (D.stageSpaceCone E c g) (D.space (D.stageTestCone E c g).pt).2
+    (D.stageSpaceCone E c g) (D.space (D.stageTestCone E c g).pt).property
     (D.isAffineHom_stageSpaceSystem_map E g) (D.isQuasiCompactSpace_stageSpaceSystem E g)
     (D.isAbsolutelyQuasiSeparated_stageSpaceSystem E g hZ) (D.isLimit_stageSpaceCone E c g hc)
     (D.siteContainsBaseChangeLimits_stageSpaceSystem E c g hc)

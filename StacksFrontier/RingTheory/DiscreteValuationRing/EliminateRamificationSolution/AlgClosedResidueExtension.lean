@@ -91,8 +91,9 @@ reference to a `Card_*` namespace has been rewritten to the conceptual provider 
 namely `IsDiscreteValuationRing.IsExtension`, `.IsWeaklyUnramified`, `.ramificationIndex` and
 `.ramificationIndex_characterization` (Tag 09E4), `RingHom.FormallySmoothNAdic` (Tag 07NI),
 `IsDiscreteValuationRing.IntegralClosureBaseChange` with its `IsWeakSolution` and `IsSolution`
-(Tag 09EN), `IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isSeparableExtension`
-(Tag 09E7), the Tag 09IH provider
+(Tag 09EN),
+`IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable` (Tag
+09E7), the Tag 09IH provider
 `IsDiscreteValuationRing.integralClosure_reducedTensorProduct_isNoetherian_and_spec_surjective`,
 `IsDiscreteValuationRing.exists_isSolution_of_tower` (Tag 0GLR) and
 `IsDiscreteValuationRing.integralClosures_after_finite_fraction_field_extension` (Tag 09EM).

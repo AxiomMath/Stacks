@@ -44,6 +44,16 @@ coordinate of `z^0 ξ^[0] = 1` in the free `D`-module `⨁_{i < p, n ≥ 0} z^i 
 * [Stacks Project, Lemma 60.26.1, Tag 07QA](https://stacks.math.columbia.edu/tag/07QA)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 noncomputable section
@@ -183,7 +193,7 @@ def variableEnvelopeMap07Q9 :
     DPMorphism (polynomialDividedPowerEnvelope s g).object.dividedPowers
       (polynomialDividedPowerEnvelope t g').object.dividedPowers :=
   (polynomialEnvelopeMapOver σ g g' (variableMapRingHom07Q9 σ j) (variableMapRingHom07Q9_C σ j)
-    (variableMapRingHom07Q9_comp σ hj)).1
+    (variableMapRingHom07Q9_comp σ hj)).val
 
 /-- The induced map of envelopes extends the map of polynomial algebras. -/
 theorem variableEnvelopeMap07Q9_algebraMap (x : MvPolynomial κ s.A) :
@@ -318,6 +328,37 @@ theorem completedVariableEnvelopeMap07Q9_eq_comp (a : envelopeCompletedDPRing s 
       (variableEnvelopeMap07Q9_eq_comp_alphaPEnvelopeMap σ c T₁ hT hj hj₁ hjj)).trans
     (RingHom.congr_fun (adicCompletionRingMap_comp s.p _ _) a)
 
+/-- The identification `D' ≅ (D[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧` of the first stage
+(`Crystalline.alphaPCompletedEnvelopeEquiv`) with its compatibility with the structure maps from
+`D`, in the form `Crystalline.exists_chainRetraction07Q9_step` uses it. -/
+private theorem exists_alphaPCompletedEnvelopeEquiv07Q9 (hg : Function.Surjective g)
+    {ct : MvPolynomial κ s.A} (hct : g ct = c) {lam : envelopeCompletedDPRing s g}
+    (hlam : lam - AdicCompletion.of _ _
+      ((polynomialDividedPowerEnvelope s g).algebraMap.toRingHom ct) ∈
+        (envelopeCompletedDPRing s g).ideal) :
+    ∃ Φ : envelopeCompletedDPRing (alphaPSituation s c) (alphaPPresentation s c g)
+      ≃+* alphaPCompletedPrimeDPRing s g lam, ∀ d,
+      Φ (alphaPCompletedEnvelopeMap (alphaPStep_hsome07Q9 c) d) =
+        AdicCompletion.of _ _ (algebraMap (envelopeCompletedDPRing s g)
+          (primeRing (envelopeCompletedDPRing s g) s.p lam) d) := by
+  have hnone : alphaPPresentation s c g (X ((Equiv.refl (Option κ)) none)) = alphaPRoot s c :=
+    alphaPPresentation_X_none s c g
+  exact ⟨_, alphaPCompletedEnvelopeEquiv_envelopeMap hg hnone (alphaPStep_hsome07Q9 c) hct hlam⟩
+
+/-- The retraction `(D[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧ → D` of one stage
+(`Crystalline.completedPrimeRetraction07Q9`), in the form
+`Crystalline.exists_chainRetraction07Q9_step` uses it. This and
+`Crystalline.exists_alphaPCompletedEnvelopeEquiv07Q9` are split off the step so that reading
+the general lemmas at `D = envelopeCompletedDPRing s g` is checked within their own heartbeat
+budgets. -/
+private theorem exists_completedPrimeRetraction07Q9 (lam : envelopeCompletedDPRing s g) :
+    ∃ π : alphaPCompletedPrimeDPRing s g lam →+ envelopeCompletedDPRing s g,
+      (∀ b y, π (AdicCompletion.of _ _ (algebraMap (envelopeCompletedDPRing s g)
+          (primeRing (envelopeCompletedDPRing s g) s.p lam) b) * y) = b * π y) ∧ π 1 = 1 :=
+  ⟨completedPrimeRetraction07Q9 (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero,
+    completedPrimeRetraction07Q9_mul_left _ s.p lam s.p_ne_zero,
+    completedPrimeRetraction07Q9_one _ s.p lam s.p_ne_zero⟩
+
 include hjj in
 /-- **The inductive step of `Crystalline.exists_chainRetraction07Q9`**: a retraction of the map
 of completed envelopes out of the envelope of the first stage gives one out of `D`, composed
@@ -341,20 +382,8 @@ theorem exists_chainRetraction07Q9_step (hg : Function.Surjective g)
       ?_⟩
     rw [sub_self]
     exact zero_mem _
-  have hnone : alphaPPresentation s c g (X ((Equiv.refl (Option κ)) none)) = alphaPRoot s c :=
-    alphaPPresentation_X_none s c g
-  obtain ⟨Φ, hΦ⟩ : ∃ Φ : envelopeCompletedDPRing (alphaPSituation s c) (alphaPPresentation s c g)
-      ≃+* alphaPCompletedPrimeDPRing s g lam, ∀ d,
-      Φ (alphaPCompletedEnvelopeMap (alphaPStep_hsome07Q9 c) d) =
-        AdicCompletion.of _ _ (algebraMap (envelopeCompletedDPRing s g)
-          (primeRing (envelopeCompletedDPRing s g) s.p lam) d) :=
-    ⟨_, alphaPCompletedEnvelopeEquiv_envelopeMap hg hnone (alphaPStep_hsome07Q9 c) hct hlam⟩
-  obtain ⟨π, hπ, hπ1⟩ : ∃ π : alphaPCompletedPrimeDPRing s g lam →+ envelopeCompletedDPRing s g,
-      (∀ b y, π (AdicCompletion.of _ _ (algebraMap (envelopeCompletedDPRing s g)
-          (primeRing (envelopeCompletedDPRing s g) s.p lam) b) * y) = b * π y) ∧ π 1 = 1 :=
-    ⟨completedPrimeRetraction07Q9 (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero,
-      completedPrimeRetraction07Q9_mul_left _ s.p lam s.p_ne_zero,
-      completedPrimeRetraction07Q9_one _ s.p lam s.p_ne_zero⟩
+  obtain ⟨Φ, hΦ⟩ := exists_alphaPCompletedEnvelopeEquiv07Q9 c hg hct hlam
+  obtain ⟨π, hπ, hπ1⟩ := exists_completedPrimeRetraction07Q9 lam
   refine ⟨π.comp (Φ.toRingHom.toAddMonoidHom.comp ρ₁), fun a x => ?_, ?_⟩
   · have step1 : ρ₁ (completedVariableEnvelopeMap07Q9 σ hj s.p a * x) =
         alphaPCompletedEnvelopeMap (alphaPStep_hsome07Q9 c) a * ρ₁ x :=

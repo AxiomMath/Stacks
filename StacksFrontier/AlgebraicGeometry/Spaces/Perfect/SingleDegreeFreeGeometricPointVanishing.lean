@@ -22,6 +22,12 @@ the input of `StacksDraft.Perfect.exists_away_homotopyEquiv_single_of_finrank_ho
 * `AlgebraicGeometry.Space.exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -42,7 +48,7 @@ in the image of an étale chart on which `E` is free of rank `n` placed in degre
 theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.1 X.2) E) (i : ℤ)
+    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E) (i : ℤ)
     (p : GeometricPoint B S hS F)
     (c : (⟨yoneda.obj p.val.siteObject, isAlgebraicSpace_yoneda B S hS p.val.siteObject⟩ :
       AlgebraicSpaces B S hS) ⟶ X)
@@ -57,12 +63,12 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
       singleDegreeFreePoints B S hS E i n := by
   classical
   let K := p.val.siteObject
-  let x : GeometricPoint B S hS X.1 :=
+  let x : GeometricPoint B S hS X.obj :=
     ⟨FieldValuedPoint.map B S hS _ c.hom (GeometricPoint.tautological B S hS p).val, p.property⟩
   obtain ⟨N, A, hAret, ⟨a, b, hAa, hAb⟩, ⟨eA⟩⟩ :=
     exists_smallEtaleNeighborhood_hasStrictlyPerfectModel B S hS E hE x
   let V := N.chart
-  let TV := (SmallEtale.toOver B S hS X.1).obj V
+  let TV := (SmallEtale.toOver B S hS X.obj).obj V
   let bm : (⟨yoneda.obj K, isAlgebraicSpace_yoneda B S hS K⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj TV, isAlgebraicSpace_yoneda B S hS TV⟩ :=
     representedSpaceMap B S hS N.point
@@ -135,12 +141,12 @@ theorem exists_mem_singleDegreeFreePoints_of_isZero_homModule_homology
   have hpre : (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W = ⊤ :=
     (Scheme.preimage_basicOpen_top _ g').trans
       ((congrArg _ (hψ g).symm).trans (Scheme.basicOpen_of_isUnit _ (isUnit_iff_ne_zero.2 hg)))
-  have hw : chartPoint B S hS X.1 N ∈ W :=
+  have hw : chartPoint B S hS X.obj N ∈ W :=
     show IsLocalRing.closedPoint p.val.carrier ∈ (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W
       from hpre ▸ trivial
   let N' := chartOpenNeighborhood B S hS N W hw
   let ι := (chartOpenNeighborhoodHom B S hS N W hw).hom
-  have hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.1).map ι) ⁻¹ᵁ W = ⊤ :=
+  have hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map ι) ⁻¹ᵁ W = ⊤ :=
     W.ι_preimage_self
   obtain ⟨eθ⟩ := StacksDraft.Perfect.nonempty_homotopyEquiv_single_of_isUnit.{u, u + 1} L g i n eg
     _ (isUnit_baseChangeRingHom_of_preimage_basicOpen B S hS ι g hk)

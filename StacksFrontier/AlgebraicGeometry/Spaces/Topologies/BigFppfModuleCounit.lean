@@ -26,6 +26,8 @@ on `(X_{spaces,étale}, 𝒪_X)` and on `((Spaces/X)_fppf, 𝒪)`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_isContinuous
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite

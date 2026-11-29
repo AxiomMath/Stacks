@@ -71,7 +71,7 @@ theorem exists_hasSemistableReduction_of_hasSemistableReductionAtMaximalIdeals
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain R' h𝔪0 A
   have hunit : ∀ y : 𝔪.primeCompl, IsUnit (algebraMap R' K' y) := fun y =>
     isUnit_iff_ne_zero.mpr fun h0 =>
-      y.2 (by
+      y.property (by
         rw [(IsFractionRing.injective R' K').eq_iff.mp (h0.trans (map_zero _).symm)]
         exact 𝔪.zero_mem)
   let : Algebra A K' := (IsLocalization.lift (M := 𝔪.primeCompl) (S := A) hunit).toAlgebra

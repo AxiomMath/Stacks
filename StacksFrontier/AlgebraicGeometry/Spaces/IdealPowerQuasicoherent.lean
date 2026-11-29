@@ -253,7 +253,7 @@ theorem isCartesianOnAffineCharts_idealPowSubmodule (I : IdealSheaves B S hS F h
       Submodule.subset_span ⟨⟨x, hx⟩, rfl⟩, ?_⟩
     exact PresheafOfModules.naturality_apply (idealPowModuleι I n M).val φ.op ⟨x, hx⟩
   obtain ⟨w, hw, hwy⟩ : ((idealPowModuleι I n M).val.app (op V)).hom y ∈ Z :=
-    Submodule.span_le.2 hsub (hle y.2)
+    Submodule.span_le.2 hsub (hle y.property)
   exact (Subtype.ext hwy : w = y) ▸ hw
 
 /-- **`𝓘 ^ n M` is quasi-coherent** for `𝓘` a quasi-coherent sheaf of ideals and `M` a

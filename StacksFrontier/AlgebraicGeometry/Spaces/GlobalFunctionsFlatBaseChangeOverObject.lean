@@ -97,7 +97,7 @@ theorem bijective_of_tensor_equalizer {A T G C D G' C' D' : Type*} [CommRing A] 
     have hx' : Algebra.TensorProduct.map (AlgHom.id A T) (AlgHom.equalizer ρ σ).val x = z := by
       have := congrArg Subtype.val hx
       rwa [AlgHom.tensorEqualizerEquiv_apply, AlgHom.coe_tensorEqualizer] at this
-    have hmem : ∀ c : AlgHom.equalizer ρ σ, ∃ g, e g = c.1 := fun c => hrange c.1 c.2
+    have hmem : ∀ c : AlgHom.equalizer ρ σ, ∃ g, e g = c.val := fun c => hrange c.val c.property
     choose inv hinv using hmem
     let invA : AlgHom.equalizer ρ σ →ₐ[A] G :=
       { toFun := inv

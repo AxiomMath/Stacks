@@ -116,13 +116,13 @@ theorem toPresheafFiber_comp_etaleStalkSmul (σ : GeometricPoint.absoluteGaloisG
 @[simp]
 theorem etaleStalkSmul_germ (σ : GeometricPoint.absoluteGaloisGroup sbar)
     (U : (geometricPointFiber B (Spec (.of K)) hK sbar).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)) :
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)) :
     ConcreteCategory.hom (etaleStalkSmul.{u, v} B K hK sbar F σ)
         (etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F U t) =
       etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F
-        (Functor.elementsMk _ U.1 (galoisFiberAction B K hK sbar σ U.2)) t :=
+        (Functor.elementsMk _ U.obj (galoisFiberAction B K hK sbar σ U.val)) t :=
   ConcreteCategory.congr_hom
-    (toPresheafFiber_comp_etaleStalkSmul.{u, v} B K hK sbar F σ U.1 U.2) t
+    (toPresheafFiber_comp_etaleStalkSmul.{u, v} B K hK sbar F σ U.obj U.val) t
 
 /-- The identity acts trivially on the étale stalk. -/
 theorem etaleStalkSmul_one : etaleStalkSmul.{u, v} B K hK sbar F 1 = 𝟙 _ := by
@@ -258,10 +258,10 @@ private theorem ofArrows_mem_topology_of_fiber_lifts (U : SmallEtale B (Spec (.o
     Sieve.ofArrows Z g ∈ SmallEtale.topology B (Spec (.of K)) hK U := by
   refine Stacks.EtaleCohomology.ofArrows_mem_topology B hK Z g (fun x ↦ ?_)
   obtain ⟨p, hp⟩ := exists_geometricPointFiber_base_eq B K hK sbar U x
-  have h1 : (r p).1 ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map (g p) = p.1 :=
+  have h1 : (r p).val ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map (g p) = p.val :=
     congrArg Subtype.val (hr p)
-  refine ⟨p, (r p).1.base default, ?_⟩
-  have h2 : ((r p).1 ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map (g p)).base default
+  refine ⟨p, (r p).val.base default, ?_⟩
+  have h2 : ((r p).val ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map (g p)).base default
       = x := by rw [h1]; exact hp
   simpa using h2
 
@@ -343,28 +343,28 @@ theorem exists_local_section_etaleStalkGerm
   let α : IsCofiltered.min A C ⟶ A := IsCofiltered.minToLeft A C
   let β : IsCofiltered.min A C ⟶ C := IsCofiltered.minToRight A C
   obtain ⟨V, f', q', hq', htrans⟩ := exists_transitive_refinement B K hK sbar
-    (IsCofiltered.min A C).1 (IsCofiltered.min A C).2
-  have hβ : (geometricPointFiber B (Spec (.of K)) hK sbar).map (f' ≫ β.1) q' = p := by
+    (IsCofiltered.min A C).obj (IsCofiltered.min A C).val
+  have hβ : (geometricPointFiber B (Spec (.of K)) hK sbar).map (f' ≫ β.hom) q' = p := by
     rw [Functor.map_comp_apply, hq']
-    exact β.2
-  have hα : (geometricPointFiber B (Spec (.of K)) hK sbar).map (f' ≫ α.1) q' = x := by
+    exact β.map_val
+  have hα : (geometricPointFiber B (Spec (.of K)) hK sbar).map (f' ≫ α.hom) q' = x := by
     rw [Functor.map_comp_apply, hq']
-    exact α.2
-  refine ⟨V, f' ≫ β.1, q', ConcreteCategory.hom
-    (((sheafToPresheaf _ _).obj F).map (f' ≫ α.1).op) z, hβ, ?_⟩
+    exact α.map_val
+  refine ⟨V, f' ≫ β.hom, q', ConcreteCategory.hom
+    (((sheafToPresheaf _ _).obj F).map (f' ≫ α.hom).op) z, hβ, ?_⟩
   have hbase : etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F (Functor.elementsMk _ V q')
-      (ConcreteCategory.hom (((sheafToPresheaf _ _).obj F).map (f' ≫ α.1).op) z) = ψ p := by
-    rw [etaleStalkGerm_map.{u, v} B K hK sbar F (f' ≫ α.1) q' z, hα]
+      (ConcreteCategory.hom (((sheafToPresheaf _ _).obj F).map (f' ≫ α.hom).op) z) = ψ p := by
+    rw [etaleStalkGerm_map.{u, v} B K hK sbar F (f' ≫ α.hom) q' z, hα]
     exact hz
   intro r
   obtain ⟨τ, hτ⟩ := htrans r
   have h1 : etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F (Functor.elementsMk _ V r)
-      (ConcreteCategory.hom (((sheafToPresheaf _ _).obj F).map (f' ≫ α.1).op) z) =
+      (ConcreteCategory.hom (((sheafToPresheaf _ _).obj F).map (f' ≫ α.hom).op) z) =
       ConcreteCategory.hom (etaleStalkSmul.{u, v} B K hK sbar F τ) (ψ p) := by
     rw [← hτ, ← etaleStalkSmul_germ.{u, v} B K hK sbar F τ (Functor.elementsMk _ V q'), hbase]
-  have h2 : (geometricPointFiber B (Spec (.of K)) hK sbar).map (f' ≫ β.1) r =
+  have h2 : (geometricPointFiber B (Spec (.of K)) hK sbar).map (f' ≫ β.hom) r =
       galoisFiberAction B K hK sbar τ p := by
-    rw [← hτ, galoisFiberAction_naturality B K hK sbar τ (f' ≫ β.1) q', hβ]
+    rw [← hτ, galoisFiberAction_naturality B K hK sbar τ (f' ≫ β.hom) q', hβ]
   rw [h1, h2, hψ τ p]
 
 /-- **Every equivariant family of germs is the family of germs of a section.**  The local
@@ -612,7 +612,7 @@ def galoisHomSheafCounit :
   (fieldSitePoint B K hK sbar).presheafFiberDesc
     (P := (sheafToPresheaf _ _).obj
       (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M))
-    (fun _U p ↦ ↾ (fun g ↦ g.1 p))
+    (fun _U p ↦ ↾ (fun g ↦ g.val p))
     (fun {_X _Y} _f _x ↦ rfl)
 
 /-- The counit of the stalk equivalence, computed on germs. -/
@@ -624,11 +624,11 @@ theorem galoisHomSheafCounit_germ (U : SmallEtale B (Spec (.of K)) hK)
     ConcreteCategory.hom (galoisHomSheafCounit.{u, v} B K hK sbar M)
         (etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar
           (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)
-          (Functor.elementsMk _ U (p)) g) = g.1 p := by
+          (Functor.elementsMk _ U (p)) g) = g.val p := by
   have hd := (fieldSitePoint B K hK sbar).toPresheafFiber_presheafFiberDesc
     (P := (sheafToPresheaf _ _).obj
       (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M))
-    (fun _U p ↦ ↾ (fun g ↦ g.1 p)) (fun {_X _Y} _f _x ↦ rfl) U p
+    (fun _U p ↦ ↾ (fun g ↦ g.val p)) (fun {_X _Y} _f _x ↦ rfl) U p
   exact ConcreteCategory.congr_hom hd g
 
 /-- The counit of the stalk equivalence is equivariant. -/
@@ -648,7 +648,7 @@ theorem galoisHomSheafCounit_smul (σ : GeometricPoint.absoluteGaloisGroup sbar)
   rw [← hg', etaleStalkSmul_germ.{u, v} B K hK sbar _ σ (Functor.elementsMk _ U (p)) g,
     galoisHomSheafCounit_germ.{u, v} B K hK sbar M U _ g,
     galoisHomSheafCounit_germ.{u, v} B K hK sbar M U p g]
-  exact g.2 σ p
+  exact g.property σ p
 
 /-- **The counit of the stalk equivalence is surjective.**  A point of a continuous Galois set
 has open stabilizer, hence is fixed by the stabilizer of a lift of the geometric point to some
@@ -731,9 +731,9 @@ theorem galoisHomSheafCounit_injective :
         (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₂) = x₂ :=
     (e z₂).trans h2
   have hval : (ConcreteCategory.hom (((sheafToPresheaf _ _).obj
-        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₁).1 q =
+        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₁).val q =
       (ConcreteCategory.hom (((sheafToPresheaf _ _).obj
-        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₂).1 q := by
+        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₂).val q := by
     rwa [← galoisHomSheafCounit_germ.{u, v} B K hK sbar M V q _,
       ← galoisHomSheafCounit_germ.{u, v} B K hK sbar M V q _, e1, e2]
   have hw : ConcreteCategory.hom (((sheafToPresheaf _ _).obj
@@ -744,9 +744,9 @@ theorem galoisHomSheafCounit_injective :
     funext r
     obtain ⟨τ, hτ⟩ := htrans r
     rw [← hτ, (ConcreteCategory.hom (((sheafToPresheaf _ _).obj
-        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₁).2 τ q,
+        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₁).property τ q,
       (ConcreteCategory.hom (((sheafToPresheaf _ _).obj
-        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₂).2 τ q, hval]
+        (galoisGeometricPointFiberHomSheaf.{u, v} B K hK sbar M)).map f.op) z₂).property τ q, hval]
   rw [← e1, ← e2, hw]
 
 /-- The counit of the stalk equivalence is bijective. -/
@@ -828,12 +828,12 @@ theorem etaleStalkEquivalence_rho_germ
     (F : smallEtaleTopos.{u, max u v} B (Spec (.of K)) hK)
     (σ : GeometricPoint.absoluteGaloisGroup sbar)
     (U : (geometricPointFiber B (Spec (.of K)) hK sbar).Elements)
-    (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)) :
+    (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)) :
     ConcreteCategory.hom
         (((etaleStalkEquivalence.{u, v} B K hK sbar).functor.obj F).obj.obj.ρ σ).asHom
         (etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F U t) =
       etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F
-        (Functor.elementsMk _ U.1 (galoisFiberAction B K hK sbar σ U.2)) t :=
+        (Functor.elementsMk _ U.obj (galoisFiberAction B K hK sbar σ U.val)) t :=
   etaleStalkSmul_germ.{u, v} B K hK sbar F σ U t
 
 /-- **Stacks 03QT.**  For a geometric point of the spectrum of a field, taking stalks is an
@@ -859,11 +859,11 @@ def etaleSheafStalkEquivalence :
             (_hτ : ∀ a : GeometricPoint.separableClosure sbar,
               (σ a : sbar.residueField) = τ (a : sbar.residueField))
             (U : (geometricPointFiber B (Spec (.of K)) hK sbar).Elements)
-            (q : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U.1)
-            (_hq : q.1 = Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.2.1)
-            (t : ((sheafToPresheaf _ _).obj F).obj (op U.1)),
+            (q : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U.obj)
+            (_hq : q.val = Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.val.val)
+            (t : ((sheafToPresheaf _ _).obj F).obj (op U.obj)),
             let V : (geometricPointFiber B (Spec (.of K)) hK sbar).Elements :=
-              Functor.elementsMk _ U.1 q
+              Functor.elementsMk _ U.obj q
             ConcreteCategory.hom (α.app F).hom
                 (ConcreteCategory.hom ((e.functor.obj F).obj.obj.ρ σ).asHom
                   (ConcreteCategory.hom (α.app F).inv
@@ -871,13 +871,13 @@ def etaleSheafStalkEquivalence :
               etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F V t } := by
   refine ⟨etaleStalkEquivalence.{u, v} B K hK sbar, Iso.refl _, ?_⟩
   intro F σ τ hτ U q hq t
-  have hqa : galoisFiberAction B K hK sbar σ U.2 = q := by
+  have hqa : galoisFiberAction B K hK sbar σ U.val = q := by
     apply Subtype.ext
     rw [coe_galoisFiberAction_of_extends B K hK sbar σ τ.toRingHom
-      (fun a ↦ (hτ a).symm) U.2, hq]
+      (fun a ↦ (hτ a).symm) U.val, hq]
   exact (etaleStalkEquivalence_rho_germ.{u, v} B K hK sbar F σ U t).trans
     (congrArg (fun w ↦ etaleStalkGerm.{u, v} B (Spec (.of K)) hK sbar F
-      (Functor.elementsMk _ U.1 w) t) hqa)
+      (Functor.elementsMk _ U.obj w) t) hqa)
 
 /-! ### Non-vacuity of the standing hypotheses -/
 

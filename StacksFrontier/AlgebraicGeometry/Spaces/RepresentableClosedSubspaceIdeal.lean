@@ -200,7 +200,7 @@ theorem schemeTheoreticUnion_eq_range_yoneda_map {R₁ R₂ R₃ V : BigFppfOver
     (schemeTheoreticUnion B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)
         ⟨Subfunctor.range (yoneda.map j₁), isClosedSubspace_range_yoneda_map B S hS j₁ hj₁⟩
         ⟨Subfunctor.range (yoneda.map j₂),
-          isClosedSubspace_range_yoneda_map B S hS j₂ hj₂⟩).1 =
+          isClosedSubspace_range_yoneda_map B S hS j₂ hj₂⟩).val =
       Subfunctor.range (yoneda.map j₃) := by
   have hmem₁ : Subfunctor.range (yoneda.map j₁) ≤ Subfunctor.range (yoneda.map j₃) :=
     (range_yoneda_map_le_iff_ker_le B S hS j₃ j₁ hj₃).2 (hker ▸ inf_le_left)

@@ -164,7 +164,7 @@ private noncomputable def affineDividedPowerPushoutClosedFiberComparison
     (DividedPowerRing.quotientRingHom f').toAlgebra
   let e := DividedPowerRing.tensorProductQuotientEquivPushoutQuotient
     f f' g g' h
-  exact Spec.map (CommRingCat.ofHom e.1.toRingHom) ≫
+  exact Spec.map (CommRingCat.ofHom e.val.toRingHom) ≫
     (pullbackSpecIso (A ⧸ A.ideal) (B ⧸ B.ideal) (B' ⧸ B'.ideal)).inv
 
 attribute [local implicit_reducible] affineDividedPowerPushoutClosedFiberComparison
@@ -186,16 +186,16 @@ private theorem affineDividedPowerPushoutClosedFiberComparison_fst
     (DividedPowerRing.quotientRingHom f').toAlgebra
   let e := DividedPowerRing.tensorProductQuotientEquivPushoutQuotient
     f f' g g' h
-  change Spec.map (CommRingCat.ofHom e.1.toRingHom) ≫
+  change Spec.map (CommRingCat.ofHom e.val.toRingHom) ≫
     (pullbackSpecIso (A ⧸ A.ideal) (B ⧸ B.ideal) (B' ⧸ B'.ideal)).inv ≫ _ = _
   rw [pullbackSpecIso_inv_fst, ← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   ext b
-  change e.1 (Ideal.Quotient.mk B.ideal b ⊗ₜ[A ⧸ A.ideal]
+  change e.val (Ideal.Quotient.mk B.ideal b ⊗ₜ[A ⧸ A.ideal]
       Ideal.Quotient.mk B'.ideal 1) =
     Ideal.Quotient.mk B''.ideal (g b)
-  rw [e.2 b 1]
+  rw [e.property b 1]
   change Ideal.Quotient.mk B''.ideal ((g.toRingHom b) * (g'.toRingHom 1)) = _
   rw [map_one, mul_one]
   rfl
@@ -217,16 +217,16 @@ private theorem affineDividedPowerPushoutClosedFiberComparison_snd
     (DividedPowerRing.quotientRingHom f').toAlgebra
   let e := DividedPowerRing.tensorProductQuotientEquivPushoutQuotient
     f f' g g' h
-  change Spec.map (CommRingCat.ofHom e.1.toRingHom) ≫
+  change Spec.map (CommRingCat.ofHom e.val.toRingHom) ≫
     (pullbackSpecIso (A ⧸ A.ideal) (B ⧸ B.ideal) (B' ⧸ B'.ideal)).inv ≫ _ = _
   rw [pullbackSpecIso_inv_snd, ← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   ext b
-  change e.1 (Ideal.Quotient.mk B.ideal 1 ⊗ₜ[A ⧸ A.ideal]
+  change e.val (Ideal.Quotient.mk B.ideal 1 ⊗ₜ[A ⧸ A.ideal]
       Ideal.Quotient.mk B'.ideal b) =
     Ideal.Quotient.mk B''.ideal (g' b)
-  rw [e.2 1 b]
+  rw [e.property 1 b]
   change Ideal.Quotient.mk B''.ideal ((g.toRingHom 1) * (g'.toRingHom b)) = _
   rw [map_one, one_mul]
   rfl
@@ -241,10 +241,10 @@ private theorem affineDividedPowerPushoutClosedFiberComparison_isIso
     (DividedPowerRing.quotientRingHom f').toAlgebra
   let e := DividedPowerRing.tensorProductQuotientEquivPushoutQuotient
     f f' g g' h
-  change IsIso (Spec.map (CommRingCat.ofHom e.1.toRingHom) ≫
+  change IsIso (Spec.map (CommRingCat.ofHom e.val.toRingHom) ≫
     (pullbackSpecIso (A ⧸ A.ideal) (B ⧸ B.ideal) (B' ⧸ B'.ideal)).inv)
-  have : IsIso (CommRingCat.ofHom e.1.toRingHom) :=
-    (ConcreteCategory.isIso_iff_bijective _).2 e.1.bijective
+  have : IsIso (CommRingCat.ofHom e.val.toRingHom) :=
+    (ConcreteCategory.isIso_iff_bijective _).2 e.val.bijective
   infer_instance
 
 /-- A flat restriction of a divided-power ring carries the unique extension of its divided

@@ -176,7 +176,7 @@ outer terms of a short exact sequence to the middle one. Only the weak Serre pro
 theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_quotientPrime
     (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj)
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
-    (h : ∀ (N : ModuleCat.{u + 1} Λ) (𝔭 : PrimeSpectrum Λ), (N ≃ₗ[Λ] Λ ⧸ 𝔭.1) → ∀ q : ℕ,
+    (h : ∀ (N : ModuleCat.{u + 1} Λ) (𝔭 : PrimeSpectrum Λ), (N ≃ₗ[Λ] Λ ⧸ 𝔭.asIdeal) → ∀ q : ℕ,
       IsBigSiteConstructibleEtaleModule B S Λ
         (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived q).obj
           ((constantSheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj N)))
@@ -280,11 +280,11 @@ theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_unit
   have := hM'
   refine isConstructibleEtaleModule_rightDerived_constantSheaf_of_quotientPrime B f Λ'
     (fun N 𝔭 e q => ?_) M' q
-  have hℓA : (ℓ : Λ' ⧸ 𝔭.1) = 0 := by
-    rw [← map_natCast (Ideal.Quotient.mk 𝔭.1), hℓΛ', map_zero]
+  have hℓA : (ℓ : Λ' ⧸ 𝔭.asIdeal) = 0 := by
+    rw [← map_natCast (Ideal.Quotient.mk 𝔭.asIdeal), hℓΛ', map_zero]
   exact isConstructibleEtaleModule_rightDerived_constantSheaf_of_restrictScalars B f
-    (Ideal.Quotient.mk 𝔭.1) Ideal.Quotient.mk_surjective N _
-    (restrictScalarsULiftQuotientIso 𝔭.1 N e) q (hunit ℓ hℓ (Λ' ⧸ 𝔭.1) hℓA q)
+    (Ideal.Quotient.mk 𝔭.asIdeal) Ideal.Quotient.mk_surjective N _
+    (restrictScalarsULiftQuotientIso 𝔭.asIdeal N e) q (hunit ℓ hℓ (Λ' ⧸ 𝔭.asIdeal) hℓA q)
 
 end Stacks.EtaleCohomology
 

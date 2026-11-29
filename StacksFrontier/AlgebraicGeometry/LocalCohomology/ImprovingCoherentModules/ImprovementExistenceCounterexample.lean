@@ -324,7 +324,7 @@ theorem isPrincipal_of_linearMap_eq_one {R : Type*} [CommRing R] (I : Ideal R)
     rw [hcomm, map_smul, smul_eq_mul] at h1
     exact Ideal.mem_span_singleton'.mpr ⟨f ⟨b, hb⟩, (mul_comm _ _).trans h1⟩
   · rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact a.2
+    exact a.property
 
 /-! ### The maximal ideal of a regular local ring of dimension at least two -/
 
@@ -382,7 +382,7 @@ theorem depth_maximalIdeal_eq_one {R : Type u} [CommRing R] [IsNoetherianRing R]
   refine le_antisymm ?_ ?_
   · rcases min_le_iff.mp h2 with hc | hc
     · exact absurd (h.trans hc) (by simp)
-    · exact tsub_eq_zero_iff_le.mp (le_zero_iff.mp hc)
+    · exact tsub_eq_zero_iff_le.mp (nonpos_iff_eq_zero.mp hc)
   · refine le_trans ?_ h3
     rw [zero_add, le_min_iff]
     exact ⟨h, le_rfl⟩
@@ -513,7 +513,7 @@ theorem epi_stalkFunctor_map_of_specializes {X : Scheme.{u}} {F G : X.Modules}
     obtain ⟨m', hm'⟩ := hx m
     have hsu : IsUnit ((X.presheaf.stalkSpecializes h).hom (s : X.presheaf.stalk x)) := by
       rw [← notMem_maximalIdeal]
-      exact s.2
+      exact s.property
     obtain ⟨v, hv⟩ := hsu
     have hnat : ψy (stalkSpecializesₗ F h m') = stalkSpecializesₗ G h (ψx m') :=
       ConcreteCategory.congr_hom

@@ -56,12 +56,6 @@ The products are those indexed by an arbitrary `T : Type` (so `ℕ` and `ℕ × 
 
 open CategoryTheory CategoryTheory.Limits
 
-/- The global instances `Abelian (SheafOfModules.{max u v r w} O)` and its Grothendieck
-counterpart, imported with the countable products of derived categories of sheaves of modules,
-leave a stuck universe constraint against the modules at the pinned universe `u + 1`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack

@@ -203,7 +203,7 @@ theorem isomSection_eq_of_isomSpaceToRelationSpace_app_eq (W : BigFppfOver B S h
         𝒳.val x.hom.hom).val.p
       ((isomToRelation B S hS Z hZ x).toFunctor.obj ⟨W, Discrete.mk s⟩)
       ((isomToRelation B S hS Z hZ x).toFunctor.obj ⟨W, Discrete.mk s'⟩)
-      (𝟙 W) (Functor.Fiber.fiberInclusion.map i.hom) i.hom.2
+      (𝟙 W) (Functor.Fiber.fiberInclusion.map i.hom) i.hom.property
   have hgb : g.base = 𝟙 W :=
     (isomToRelation_map_hbase B S hS Z hZ x g).symm.trans hhb.symm
   have hsec : s = (isomSpaceOverSpace B S hS Z hZ x x).map (𝟙 W).op s' := by

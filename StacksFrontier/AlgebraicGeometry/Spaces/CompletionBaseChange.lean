@@ -114,8 +114,6 @@ private theorem isAlgebraicSpace_yoneda_base :
 
 /-! ### The base change -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out otherwise
 omit [IsLocalRing A] in
 /-- Pullbacks of presheaves on the big fppf site over `Spec A` (instance search times out
 without this shortcut). -/

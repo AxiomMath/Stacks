@@ -822,7 +822,7 @@ private lemma henselizationTower_faithfullyFlat : Module.FaithfullyFlat Rh Rsh :
   let : Module.Flat Rh Rsh :=
     Module.Flat.of_isHenselization (R := R) (Rh := Rh) (ResidueField R) Rsh
   let : IsLocalHom (algebraMap Rh Rsh) := by
-    apply ((local_hom_TFAE (algebraMap Rh Rsh)).out 3 1).mp
+    apply ((local_hom_tfae (algebraMap Rh Rsh)).out 3 1).mp
     rw [← IsHenselization.map_maximalIdeal (R := R) (L := ResidueField R) (Rh := Rh),
       Ideal.map_map, ← IsScalarTower.algebraMap_eq R Rh Rsh,
       IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := Rsh)]

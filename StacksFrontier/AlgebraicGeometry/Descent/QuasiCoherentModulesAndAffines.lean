@@ -292,7 +292,8 @@ public theorem isQuasicoherentOnSite_of_canonicalMap_isIso (X : RingedSite.{u, v
     (h : ∀ ⦃U V : X.C⦄ (f : U ⟶ V), IsIso (canonicalMap X F f)) :
     F.IsQuasicoherentOnSite := by
   have hs : ∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{max u v w} := fun U =>
-    (GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (X.J.over U)).1
+    (GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v}
+        (X.J.over U)).isRightAdjoint
   have hw : ∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v w} := fun U =>
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (X.J.over U)

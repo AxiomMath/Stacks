@@ -134,7 +134,7 @@ theorem isVeryReasonable_of_isQuasiSeparated (hX : IsAlgebraicSpace B S hS X)
   refine (isZariskiCover_iff_iUnion_points B S hS (pullback g f) hXT _ M hMopen).2 ?_
   refine Set.eq_univ_iff_forall.2 fun x ↦ ?_
   suffices hlift : ∀ W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens,
-      pointsToScheme B S hS T (pointsMap B S hS (pullback g f) (pullback.fst g f) x) ∈ W.1 →
+      pointsToScheme B S hS T (pointsMap B S hS (pullback g f) (pullback.fst g f) x) ∈ W.val →
       x ∈ Set.range (pointsMap B S hS (M W).toFunctor (M W).ι) by
     obtain ⟨-, ⟨W₀, hW₀, rfl⟩, hmem, -⟩ :=
       ((BigFppfOver.toScheme B S hS).obj T).isBasis_affineOpens.exists_subset_of_mem_open

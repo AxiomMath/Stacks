@@ -113,17 +113,17 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The unit section of the structure sheaf of an algebraic space, read as a morphism from the
 terminal sheaf of sets on its small étale site. -/
 noncomputable def structureUnitSection (X : AlgebraicSpaces B S hS) :
-    ⊤_ (Sheaf (SmallEtale.topology B S hS X.1) (Type u)) ⟶
+    ⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) ⟶
       moduleSetSheaf B S hS X (SheafOfModules.unit (structureRingSheaf B S hS X)) :=
   unitTerminalHomEquiv (structureRingSheaf B S hS X)
     (SheafOfModules.unit (structureRingSheaf B S hS X)) (𝟙 _)
 
 /-- The unit section takes the value `1` over every étale scheme chart. -/
 theorem sectionsFunctor_map_structureUnitSection (X : AlgebraicSpaces B S hS)
-    (Z : (SmallEtale B S hS X.1)ᵒᵖ)
-    (p : (sectionsFunctor.{u} (SmallEtale.topology B S hS X.1) Z).obj
-      (⊤_ (Sheaf (SmallEtale.topology B S hS X.1) (Type u)))) :
-    (sectionsFunctor.{u} (SmallEtale.topology B S hS X.1) Z).map
+    (Z : (SmallEtale B S hS X.obj)ᵒᵖ)
+    (p : (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) Z).obj
+      (⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)))) :
+    (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) Z).map
         (structureUnitSection B S hS X) p =
       (1 : (structureRingSheaf B S hS X).obj.obj Z) :=
   rfl
@@ -154,7 +154,7 @@ theorem isIso_structureModulePullbackMap_of_unitSection
 
 /-! ### The fibre product square -/
 
-variable (Z' : ClosedSubspaces B S hS X'.1)
+variable (Z' : ClosedSubspaces B S hS X'.obj)
 
 /-- **The map of defining ideal sheaves of a fibre product square is an isomorphism once the
 inverse image of the inclusion `𝓘' ⊆ 𝒪_{X'}` is injective.**  Surjectivity is

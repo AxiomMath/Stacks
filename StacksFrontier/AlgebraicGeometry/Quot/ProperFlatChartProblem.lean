@@ -70,56 +70,52 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- Restriction of sheaves of rings along the isomorphism `ρ : Y ≅ Z` of small étale sites. -/
 abbrev isoRingRes :=
-  Deformation.AlgebraExtension.ringRes (J := SmallEtale.topology B S hS Z.1)
-    (SmallEtale.topology B S hS Y.1) (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
+  Deformation.AlgebraExtension.ringRes (J := SmallEtale.topology B S hS Z.obj)
+    (SmallEtale.topology B S hS Y.obj) (smallEtalePostcomp B S hS ρ.hom
+        (isEtale_hom_of_iso B S hS ρ))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the instance search below exceeds the default `synthInstance.maxHeartbeats`
-set_option maxHeartbeats 400000 in
--- `inferInstance` for `PreservesFiniteProducts` of a sheaf pushforward between small étale sites
 /-- Restriction of sheaves of sets along the isomorphism `ρ : Y ≅ Z` of small étale sites
 preserves finite products (found once here, so that later uses do not repeat the search). -/
 local instance preservesFiniteProducts_isoSheafRes_properFlatChartProblem :
     PreservesFiniteProducts ((smallEtalePostcomp B S hS ρ.hom
       (isEtale_hom_of_iso B S hS ρ)).sheafPushforwardContinuous (Type u)
-        (SmallEtale.topology B S hS Y.1) (SmallEtale.topology B S hS Z.1)) :=
+        (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS Z.obj)) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the inverse image along `ρ` and restriction on small étale sites
 /-- `ρ⁻¹F ≅ F|_Y` for the isomorphism `ρ : Y ≅ Z`: the inverse image along an étale morphism is
 restriction (Stacks 03LV). -/
-abbrev isoInverseImageRestrictionIso (F : Sheaf (SmallEtale.topology B S hS Z.1) CommRingCat.{u}) :
+abbrev isoInverseImageRestrictionIso (F : Sheaf (SmallEtale.topology B S hS Z.obj)
+    CommRingCat.{u}) :
     (smallEtaleInverseImageRing B S hS ρ.hom).obj F ≅ (isoRingRes ρ).obj F :=
-  (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS Y.1)
-    (SmallEtale.topology B S hS Z.1) (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
+  (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS Y.obj)
+    (SmallEtale.topology B S hS Z.obj)
+        (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
     (smallEtaleRingedToposHom B S hS ρ.hom).toToposHom
     (smallToposMorphismTypeU_inverseImageIso B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ)) F :)
 
 /-- **`(g ≫ ρ)⁻¹F ≅ g⁻¹(F|_Y)`** on the small étale site of `X`, for `ρ : Y ≅ Z`: the composition
 law of inverse images followed by `g⁻¹` of `ρ⁻¹F ≅ F|_Y`. -/
 def inverseImageRestrictionIsoOfCompIso
-    (F : Sheaf (SmallEtale.topology B S hS Z.1) CommRingCat.{u}) :
+    (F : Sheaf (SmallEtale.topology B S hS Z.obj) CommRingCat.{u}) :
     (smallEtaleInverseImageRing B S hS (g ≫ ρ.hom)).obj F ≅
       (smallEtaleInverseImageRing B S hS g).obj ((isoRingRes ρ).obj F) :=
   ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS g ρ.hom).app F).symm ≪≫
     (smallEtaleInverseImageRing B S hS g).mapIso (isoInverseImageRestrictionIso ρ F)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the inverse-image and restriction functors between small étale sites
 /-- The identification `inverseImageRestrictionIsoOfCompIso` is compatible with a map
 `m : F ⟶ 𝒪_Z` and its restriction followed by `𝒪_Z|_Y ≅ 𝒪_Y`, against
 `(g ≫ ρ)⁻¹𝒪_Z ≅ g⁻¹𝒪_Y`. -/
 theorem inverseImageRestrictionIsoOfCompIso_hom_comp_map
-    {F : Sheaf (SmallEtale.topology B S hS Z.1) CommRingCat.{u}}
+    {F : Sheaf (SmallEtale.topology B S hS Z.obj) CommRingCat.{u}}
     (m : F ⟶ (smallEtaleRingedTopos B S hS Z).O) :
     (inverseImageRestrictionIsoOfCompIso g ρ F).hom ≫
         (smallEtaleInverseImageRing B S hS g).map ((isoRingRes ρ).map m ≫
           (etaleRestrictionStructureSheafIso B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ)).hom) =
       (smallEtaleInverseImageRing B S hS (g ≫ ρ.hom)).map m ≫
         (inverseImageRingIsoOfCompIso g ρ).hom := by
-  have hR := inverseImageCommRingRestrictionIso_naturality (SmallEtale.topology B S hS Y.1)
-    (SmallEtale.topology B S hS Z.1) (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
+  have hR := inverseImageCommRingRestrictionIso_naturality (SmallEtale.topology B S hS Y.obj)
+    (SmallEtale.topology B S hS Z.obj) (smallEtalePostcomp B S hS ρ.hom
+        (isEtale_hom_of_iso B S hS ρ))
     (smallEtaleRingedToposHom B S hS ρ.hom).toToposHom
     (smallToposMorphismTypeU_inverseImageIso B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ)) m
   have hc := (smallEtaleRingedToposHom_compInverseImageRingIso B S hS g ρ.hom).inv.naturality m
@@ -158,8 +154,9 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- `ρ : Spec A ≅ Z`, the identification of `Spec A` with the closed subspace of `Spec A'` it
 cuts out. -/
 abbrev chartRangeIso : schemeSpace (algebraOver A B S hS toS hA) ≅
-    (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).1.toFunctor,
-      (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).2.1⟩ : AlgebraicSpaces B S hS) :=
+    (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).val.toFunctor,
+      (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).property.1⟩ : AlgebraicSpaces
+          B S hS) :=
   rangeSpaceIso B S hS D.arrow (isSquareZeroClosedImmersion_arrow D).1
 
 /-- **The thickening of `Spec A` attached to `D`**: the extension
@@ -176,7 +173,7 @@ abbrev chartModelProblem :=
   (FlatThickeningDeformation.problem (chartStructureMap x hx ≫ (chartRangeIso D).hom)
       (isFirstOrderThickening_squareZeroSubspace B S hS D.arrow
         (isSquareZeroClosedImmersion_arrow D))).siteTransport
-    (smallEtaleModelTopology B S hS x.obj.obj.left.1) (smallEtaleModelEquiv B S hS x.obj.obj.left)
+    (smallEtaleModelTopology B S hS x.obj.obj.left.obj) (smallEtaleModelEquiv B S hS x.obj.obj.left)
 
 /-- `f₁⁻¹𝒪' ≅ f⁻¹(𝒪'|_{Spec A})` on the model, for `f₁ = X → Spec A ≅ Z` and `f = X → Spec A`. -/
 def chartThickenedBaseIso :
@@ -185,7 +182,7 @@ def chartThickenedBaseIso :
       (inverseImageCommRingFunctor (modelRingedToposHom (chartStructureMap x hx)).toToposHom).obj
         (chartBaseExtension D).extension :=
   siteTransportInverseImageRingIso (X := smallEtaleRingedTopos B S hS x.obj.obj.left)
-    (smallEtaleModelTopology B S hS x.obj.obj.left.1) (smallEtaleModelEquiv B S hS x.obj.obj.left)
+    (smallEtaleModelTopology B S hS x.obj.obj.left.obj) (smallEtaleModelEquiv B S hS x.obj.obj.left)
     (smallEtaleRingedToposHom B S hS (chartStructureMap x hx ≫ (chartRangeIso D).hom))
     (smallEtaleRingedToposHom B S hS (chartStructureMap x hx))
     (inverseImageRestrictionIsoOfCompIso (chartStructureMap x hx) (chartRangeIso D) _)
@@ -201,7 +198,7 @@ theorem chartThickenedBaseIso_hom_comp_map :
           (chartModelProblem x hx D).baseReduction ≫
         (modelInverseImageRingIsoOfCompIso (chartStructureMap x hx) (chartRangeIso D)).hom :=
   siteTransportInverseImageRingIso_hom_comp_map (X := smallEtaleRingedTopos B S hS x.obj.obj.left)
-    (smallEtaleModelTopology B S hS x.obj.obj.left.1) (smallEtaleModelEquiv B S hS x.obj.obj.left)
+    (smallEtaleModelTopology B S hS x.obj.obj.left.obj) (smallEtaleModelEquiv B S hS x.obj.obj.left)
     (smallEtaleRingedToposHom B S hS (chartStructureMap x hx ≫ (chartRangeIso D).hom))
     (smallEtaleRingedToposHom B S hS (chartStructureMap x hx)) _ _ _ _
     (inverseImageRestrictionIsoOfCompIso_hom_comp_map (chartStructureMap x hx) (chartRangeIso D) _)
@@ -211,7 +208,7 @@ theorem chartThickenedBaseIso_hom_comp_map :
 def chartModelProblemGIso :
     (chartModelProblem x hx D).G ≅ (modelTensorFunctor (chartBaseRingHom x hx)).obj D.kernel :=
   eqToIso (congrArg (fun h => (Deformation.AlgebraExtension.moduleRes
-      (smallEtaleModelTopology B S hS x.obj.obj.left.1)
+      (smallEtaleModelTopology B S hS x.obj.obj.left.obj)
       (smallEtaleModelEquiv B S hS x.obj.obj.left).inverse
       (smallEtaleRingedTopos B S hS x.obj.obj.left).O).obj
         (FlatThickeningDeformation.pulledBackConormal (Z := baseSubspace D.arrow
@@ -233,8 +230,9 @@ def problemOnChart :
   RingedToposExtensionProblem.rebase
     (X := modelTopos x.obj.obj.left)
     (B₁ := smallEtaleRingedTopos B S hS
-      (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).1.toFunctor,
-        (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).2.1⟩ : AlgebraicSpaces B S hS))
+      (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).val.toFunctor,
+        (baseSubspace D.arrow
+            (isSquareZeroClosedImmersion_arrow D)).property.1⟩ : AlgebraicSpaces B S hS))
     (B₂ := smallEtaleRingedTopos B S hS (schemeSpace (algebraOver A B S hS toS hA)))
     (chartModelProblem x hx D) (modelRingedToposHom (chartStructureMap x hx))
     (chartBaseExtension D).reduction (chartThickenedBaseIso x hx D)
@@ -269,8 +267,8 @@ def problemOnChartIsomorphismClassesEquiv :
     RingedToposExtensionProblem.CompatibleFirstOrderThickening.IsomorphismClasses
         (X := modelTopos x.obj.obj.left)
         (B := smallEtaleRingedTopos B S hS
-          (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).1.toFunctor,
-            (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).2.1⟩ :
+          (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).val.toFunctor,
+            (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).property.1⟩ :
               AlgebraicSpaces B S hS))
         (chartModelProblem x hx D) ≃
       RingedToposExtensionProblem.CompatibleFirstOrderThickening.IsomorphismClasses
@@ -279,8 +277,9 @@ def problemOnChartIsomorphismClassesEquiv :
         (problemOnChart x hx D) :=
   RingedToposExtensionProblem.rebaseIsomorphismClassesEquiv (X := modelTopos x.obj.obj.left)
     (B₁ := smallEtaleRingedTopos B S hS
-      (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).1.toFunctor,
-        (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).2.1⟩ : AlgebraicSpaces B S hS))
+      (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).val.toFunctor,
+        (baseSubspace D.arrow
+            (isSquareZeroClosedImmersion_arrow D)).property.1⟩ : AlgebraicSpaces B S hS))
     (B₂ := smallEtaleRingedTopos B S hS (schemeSpace (algebraOver A B S hS toS hA)))
     _ _ _ _ _ _ _ _ _ _
 
@@ -291,8 +290,9 @@ theorem nonempty_problemOnChart_iff :
       Nonempty (chartModelProblem x hx D).CompatibleFirstOrderThickening :=
   RingedToposExtensionProblem.nonempty_rebase_iff (X := modelTopos x.obj.obj.left)
     (B₁ := smallEtaleRingedTopos B S hS
-      (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).1.toFunctor,
-        (baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).2.1⟩ : AlgebraicSpaces B S hS))
+      (⟨(baseSubspace D.arrow (isSquareZeroClosedImmersion_arrow D)).val.toFunctor,
+        (baseSubspace D.arrow
+            (isSquareZeroClosedImmersion_arrow D)).property.1⟩ : AlgebraicSpaces B S hS))
     (B₂ := smallEtaleRingedTopos B S hS (schemeSpace (algebraOver A B S hS toS hA)))
     _ _ _ _ _ _ _ _ _ _
 
@@ -309,7 +309,7 @@ theorem nonempty_lift_iff_nonempty_problemOnChart :
     (Iff.trans ?_ (nonempty_problemOnChart_iff x hx D).symm)
   rw [specialMap_arrow_eq x hx D]
   have e := RingedToposExtensionProblem.siteTransportIsomorphismClassesEquiv
-    (smallEtaleModelTopology B S hS x.obj.obj.left.1) (smallEtaleModelEquiv B S hS x.obj.obj.left)
+    (smallEtaleModelTopology B S hS x.obj.obj.left.obj) (smallEtaleModelEquiv B S hS x.obj.obj.left)
     (FlatThickeningDeformation.problem (chartStructureMap x hx ≫ (chartRangeIso D).hom)
       (isFirstOrderThickening_squareZeroSubspace B S hS D.arrow
         (isSquareZeroClosedImmersion_arrow D)))

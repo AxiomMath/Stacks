@@ -223,11 +223,11 @@ theorem exists_continuous_ringHom_completionOver [TopologicalSpace W] [IsTopolog
       (Ideal.Quotient.factorPow (IsLocalRing.maximalIdeal W) hle).comp
         (stageHom hRadic f g hgle n) = stageHom hRadic f g hgle m := by
     intro m n hle
-    have hJ : ((powIndex hRadic n).1 : Ideal R) ≤ (powIndex hRadic m).1 :=
+    have hJ : ((powIndex hRadic n).val : Ideal R) ≤ (powIndex hRadic m).val :=
       Ideal.pow_le_pow_right (Nat.succ_le_succ hle)
     ext x
     have hx : transitionMap f hJ (projection f (powIndex hRadic n) x) =
-        projection f (powIndex hRadic m) x := x.2 _ _ hJ
+        projection f (powIndex hRadic m) x := x.property _ _ hJ
     rw [RingHom.comp_apply, stageHom_apply, stageHom_apply, ← hx]
     obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (projection f (powIndex hRadic n) x)
     rw [← ha]
@@ -384,7 +384,7 @@ private theorem nontrivial_of_section_formalSpectrum
   obtain ⟨p⟩ := nonempty_of_section_sheafifiedYoneda B S hS
     (U := (BigAffineFppf.inclusion B S hS).obj (E.stage j.down)) w x
   have hp : Nontrivial (A ⧸ (j.down : { I : Ideal A //
-      TopologicalRing.IsWeakIdealOfDefinition I }).1) := PrimeSpectrum.nontrivial p
+      TopologicalRing.IsWeakIdealOfDefinition I }).val) := PrimeSpectrum.nontrivial p
   refine ⟨?_⟩
   obtain ⟨x, y, hxy⟩ := hp.exists_pair_ne
   obtain ⟨x', rfl⟩ := Ideal.Quotient.mk_surjective x

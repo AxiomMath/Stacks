@@ -362,8 +362,7 @@ attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
 -- `implicit` transparency, and the `simp only` rewrites below are silently discarded.
 attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
-  StacksDraft.KFlat.modulePullback TopCat.Presheaf.IsSheaf TopCat.Sheaf
-  CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
+  StacksDraft.KFlat.modulePullback
 
 variable {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 

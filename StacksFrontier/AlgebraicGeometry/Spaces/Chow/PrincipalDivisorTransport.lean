@@ -175,7 +175,7 @@ homomorphism. -/
 theorem PrimeDivisor.neighborhoodSectionsToGenericHenselianLocalRing_eq_sectionHom
     (P : PrimeDivisor B S hS X)
     (U : ElementaryEtaleNeighborhood B S hS X hX (P.genericPoint B S hS X))
-    (s : Γ(U.scheme.left.1, ⊤)) :
+    (s : Γ(U.scheme.left.obj, ⊤)) :
     P.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U s =
       sectionHom B S hS X hX (P.genericPoint B S hS X) hdec (op U) s :=
   (stalkToHenselianLocalRing_openGerm B S hS X hX _ hdec U ⊤ (by simp) s).trans
@@ -205,17 +205,17 @@ theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRing_mapIso
   let U := P.genericChart B S hS hX hdec
   let U' : ElementaryEtaleNeighborhood B S hS X' hX' (P'.genericPoint B S hS X') :=
     ElementaryEtaleNeighborhood.mapIso e hP U
-  have : IsAffine U.scheme.left.1 := P.isAffine_genericChart B S hS hX hdec
-  have : IsReduced U.scheme.left.1 := P.isReduced_chart B S hS hX hInt U
-  have : IsLocallyNoetherian U.scheme.left.1 := P.isLocallyNoetherian_chart B S hS hX hN U
-  have : IsAffine U'.scheme.left.1 := P.isAffine_genericChart B S hS hX hdec
-  have : IsReduced U'.scheme.left.1 := P.isReduced_chart B S hS hX hInt U
-  have : IsLocallyNoetherian U'.scheme.left.1 := P.isLocallyNoetherian_chart B S hS hX hN U
+  have : IsAffine U.scheme.left.obj := P.isAffine_genericChart B S hS hX hdec
+  have : IsReduced U.scheme.left.obj := P.isReduced_chart B S hS hX hInt U
+  have : IsLocallyNoetherian U.scheme.left.obj := P.isLocallyNoetherian_chart B S hS hX hN U
+  have : IsAffine U'.scheme.left.obj := P.isAffine_genericChart B S hS hX hdec
+  have : IsReduced U'.scheme.left.obj := P.isReduced_chart B S hS hX hInt U
+  have : IsLocallyNoetherian U'.scheme.left.obj := P.isLocallyNoetherian_chart B S hS hX hN U
   have key : P'.neighborhoodTotalFractionRingToGeneric B S hS hX' hdec' U' =
       (Ring.totalFracRingEquiv (henselianLocalRingEquivOfIso hdec hdec' e hP)
         (K' := P'.genericTotalFractionRing B S hS hX' hdec')).toRingHom.comp
         (P.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U) := by
-    refine IsLocalization.ringHom_ext (nonZeroDivisors Γ(U'.scheme.left.1, ⊤))
+    refine IsLocalization.ringHom_ext (nonZeroDivisors Γ(U'.scheme.left.obj, ⊤))
       (RingHom.ext fun a => ?_)
     simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
     rw [PrimeDivisor.neighborhoodTotalFractionRingToGeneric,

@@ -54,25 +54,25 @@ variable (k : Type u) [Field k] {σ : Type u}
 
 /-- Restriction of `k`-valued functions along an inclusion of finite sets. -/
 def sqZeroRes {μ ν : Finset σ} (h : μ ⊆ ν) : (ν → k) →ₗ[k] (μ → k) :=
-  LinearMap.funLeft k k (fun t : μ ↦ (⟨t.1, h t.2⟩ : ν))
+  LinearMap.funLeft k k (fun t : μ ↦ (⟨t.val, h t.property⟩ : ν))
 
 open scoped Classical in
 /-- Extension by zero of `k`-valued functions on a finite set to a larger one. -/
 def sqZeroExtend {μ ν : Finset σ} : (μ → k) →ₗ[k] (ν → k) where
-  toFun m t := if ht : t.1 ∈ μ then m ⟨t.1, ht⟩ else 0
+  toFun m t := if ht : t.val ∈ μ then m ⟨t.val, ht⟩ else 0
   map_add' m n := by
     funext t
-    by_cases ht : t.1 ∈ μ <;> simp [ht]
+    by_cases ht : t.val ∈ μ <;> simp [ht]
   map_smul' c m := by
     funext t
-    by_cases ht : t.1 ∈ μ <;> simp [ht]
+    by_cases ht : t.val ∈ μ <;> simp [ht]
 
 /-- Restricting an extension by zero along the same inclusion gives back the original function. -/
 theorem sqZeroRes_comp_sqZeroExtend {μ ν : Finset σ} (h : μ ⊆ ν) :
     (sqZeroRes k h).comp (sqZeroExtend k) = LinearMap.id := by
   classical
   ext m t
-  simp [sqZeroRes, sqZeroExtend, LinearMap.funLeft_apply, t.2]
+  simp [sqZeroRes, sqZeroExtend, LinearMap.funLeft_apply, t.property]
 
 /-- Extending a function on `{s}` by zero and restricting it to a subset of `ν` avoiding `s`
 gives zero. -/
@@ -80,7 +80,7 @@ theorem sqZeroRes_comp_sqZeroExtend_eq_zero {μ ν : Finset σ} {s : σ} (hs : s
     (sqZeroRes k h).comp (sqZeroExtend k (μ := {s})) = 0 := by
   classical
   ext m t
-  have ht : t.1 ≠ s := fun hts ↦ hs (hts ▸ t.2)
+  have ht : t.val ≠ s := fun hts ↦ hs (hts ▸ t.property)
   simp [sqZeroRes, sqZeroExtend, LinearMap.funLeft_apply, ht]
 
 /-- Restriction along the identity inclusion is the identity. -/
@@ -166,7 +166,7 @@ def sqZeroStageHom {μ ν : Finset σ}
     (φ : TrivSqZeroExt k (ν → k) →ₐ[k] TrivSqZeroExt k (μ → k)) :
     sqZeroStage B S hS k hk t σ μ ⟶ sqZeroStage B S hS k hk t σ ν :=
   ObjectProperty.homMk <| Over.homMk
-    (U := (sqZeroStage B S hS k hk t σ μ).1) (V := (sqZeroStage B S hS k hk t σ ν).1)
+    (U := (sqZeroStage B S hS k hk t σ μ).obj) (V := (sqZeroStage B S hS k hk t σ ν).obj)
     (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom))) (by
       apply ObjectProperty.hom_ext
       change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
@@ -312,19 +312,20 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
     rw [← hu, Iso.hom_inv_id_app_apply]
   let Uo := (BigFppfOver.toScheme B S hS).obj U
   let VW : Uo.affineOpens → BigFppfOver B S hS := fun W ↦ Over.mk
-    (Y := (⟨(W.1 : Scheme.{u}), Scheme.size_lt_of_isOpenImmersion W.1.ι U.left.2⟩ : B.Schemes))
-    (ObjectProperty.homMk (W.1.ι ≫ U.hom.hom))
-  let πW : ∀ W, VW W ⟶ U := fun W ↦ Over.homMk (ObjectProperty.homMk W.1.ι)
+    (Y := (⟨(W.val : Scheme.{u}),
+        Scheme.size_lt_of_isOpenImmersion W.val.ι U.left.property⟩ : B.Schemes))
+    (ObjectProperty.homMk (W.val.ι ≫ U.hom.hom))
+  let πW : ∀ W, VW W ⟶ U := fun W ↦ Over.homMk (ObjectProperty.homMk W.val.ι)
     (by apply ObjectProperty.hom_ext; rfl)
   have hcovU : Sieve.generate (Presieve.ofArrows VW πW) ∈ J U :=
     BigFppfOver.sieve_generate_ofArrows_mem_topology VW πW
       (Scheme.zariskiPrecoverage_le_fppfPrecoverage _
-        (Uo.openCoverOfIsOpenCover (fun W : Uo.affineOpens ↦ W.1)
+        (Uo.openCoverOfIsOpenCover (fun W : Uo.affineOpens ↦ W.val)
           (iSup_affineOpens_eq_top Uo)).mem₀)
   have hstage : ∀ W, ∃ (μ : Λ) (y : (E.obj μ).obj.obj (op (VW W))),
       (colimit.ι E μ).hom.app (op (VW W)) y = X.obj.map (πW W).op ξ := by
     intro W
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (VW W)) := W.2
+    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (VW W)) := W.property
     have hqc := isQuasiCompactObject_over_of_compact_scheme B S hS (VW W)
     have hbij := (Sheaf.injective_and_bijective_colimit_post_sheafSections J E (VW W)).2.2.1
       hqc htrans
@@ -339,7 +340,7 @@ theorem not_satisfiesSetTheoreticCondition_colimit_sqZeroSheafDiagram (hσ : B.c
   have hSig : #Sig < B.cutoff := by
     calc #Sig ≤ #Uo.affineOpens * ⨆ W, #((μW W).down : Set σ) := Cardinal.mk_iUnion_le _
       _ < B.cutoff := Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le
-        ((Uo.mk_affineOpens_le_size).trans_lt U.left.2)
+        ((Uo.mk_affineOpens_le_size).trans_lt U.left.property)
         ((ciSup_le' fun W ↦ (Finset.finite_toSet _).lt_aleph0.le).trans_lt B.aleph0_lt_cutoff)
   obtain ⟨s, hs⟩ : ∃ s, s ∉ Sig := by
     by_contra! hcon

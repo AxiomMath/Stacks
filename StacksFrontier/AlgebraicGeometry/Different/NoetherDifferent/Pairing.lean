@@ -211,29 +211,29 @@ def IsNoetherPairing {A : Type u} {B : Type v} [CommRing A] [CommRing B]
   ∀ (f : Module.Dual A F.middle) (x y : B)
     (j' : ↑(diagonalAnnihilator A F.middle))
     (j : ↑(diagonalAnnihilator A B)),
-    j.1 = diagonalAnnihilatorBaseChange A F.middle B
+    j.val = diagonalAnnihilatorBaseChange A F.middle B
       (y ⊗ₜ[F.middle] j') →
       p (dualizingModule.tmul F f x) j =
-        x * y * algebraMap F.middle B (tensorContract A F.middle f j'.1)
+        x * y * algebraMap F.middle B (tensorContract A F.middle f j'.val)
 
 /-- Contracting against a scalar multiple of an element of the diagonal annihilator multiplies
 the contraction by that scalar. -/
 lemma tensorContract_smul_diagonal (A : Type u) (C : Type v)
     [CommRing A] [CommRing C] [Algebra A C] (f : Module.Dual A C) (c : C)
     (j : ↑(diagonalAnnihilator A C)) :
-    tensorContract A C f (c • j.1) = c * tensorContract A C f j.1 := by
+    tensorContract A C f (c • j.val) = c * tensorContract A C f j.val := by
   let d : C ⊗[A] C := c ⊗ₜ[A] (1 : C) - (1 : C) ⊗ₜ[A] c
   have hd : d ∈ RingHom.ker (Algebra.TensorProduct.lmul' A).toRingHom := by
     change (Algebra.TensorProduct.lmul' A) d = 0
     simp [d, Algebra.TensorProduct.lmul'_apply_tmul]
-  have hjann : j.1 ∈
-      (RingHom.ker (Algebra.TensorProduct.lmul' A).toRingHom).annihilator := j.2
+  have hjann : j.val ∈
+      (RingHom.ker (Algebra.TensorProduct.lmul' A).toRingHom).annihilator := j.property
   have hkill := (Submodule.mem_annihilator.mp hjann) d hd
-  have hmul : j.1 * (c ⊗ₜ[A] (1 : C)) =
-      j.1 * ((1 : C) ⊗ₜ[A] c) :=
+  have hmul : j.val * (c ⊗ₜ[A] (1 : C)) =
+      j.val * ((1 : C) ⊗ₜ[A] c) :=
     (sub_eq_zero.mp (by simpa [d, mul_sub] using hkill))
-  have heq : (c ⊗ₜ[A] (1 : C)) * j.1 =
-      ((1 : C) ⊗ₜ[A] c) * j.1 := by
+  have heq : (c ⊗ₜ[A] (1 : C)) * j.val =
+      ((1 : C) ⊗ₜ[A] c) * j.val := by
     simpa [mul_comm] using hmul
   have hright (z : C ⊗[A] C) :
       tensorContract A C f (((1 : C) ⊗ₜ[A] c) * z) =
@@ -261,19 +261,19 @@ scalar, when the tensor lies in the diagonal annihilator. -/
 lemma tensorContract_smul_functional (A : Type u) (C : Type v)
     [CommRing A] [CommRing C] [Algebra A C] (f : Module.Dual A C) (c : C)
     (j : ↑(diagonalAnnihilator A C)) :
-    tensorContract A C (c • f) j.1 = c * tensorContract A C f j.1 := by
+    tensorContract A C (c • f) j.val = c * tensorContract A C f j.val := by
   let d : C ⊗[A] C := c ⊗ₜ[A] (1 : C) - (1 : C) ⊗ₜ[A] c
   have hd : d ∈ RingHom.ker (Algebra.TensorProduct.lmul' A).toRingHom := by
     change (Algebra.TensorProduct.lmul' A) d = 0
     simp [d, Algebra.TensorProduct.lmul'_apply_tmul]
-  have hjann : j.1 ∈
-      (RingHom.ker (Algebra.TensorProduct.lmul' A).toRingHom).annihilator := j.2
+  have hjann : j.val ∈
+      (RingHom.ker (Algebra.TensorProduct.lmul' A).toRingHom).annihilator := j.property
   have hkill := (Submodule.mem_annihilator.mp hjann) d hd
-  have hmul : j.1 * (c ⊗ₜ[A] (1 : C)) =
-      j.1 * ((1 : C) ⊗ₜ[A] c) :=
+  have hmul : j.val * (c ⊗ₜ[A] (1 : C)) =
+      j.val * ((1 : C) ⊗ₜ[A] c) :=
     (sub_eq_zero.mp (by simpa [d, mul_sub] using hkill))
-  have heq : (c ⊗ₜ[A] (1 : C)) * j.1 =
-      ((1 : C) ⊗ₜ[A] c) * j.1 := by simpa [mul_comm] using hmul
+  have heq : (c ⊗ₜ[A] (1 : C)) * j.val =
+      ((1 : C) ⊗ₜ[A] c) * j.val := by simpa [mul_comm] using hmul
   have hleft (z : C ⊗[A] C) :
       tensorContract A C (c • f) z =
         tensorContract A C f ((c ⊗ₜ[A] (1 : C)) * z) := by
@@ -284,9 +284,9 @@ lemma tensorContract_smul_functional (A : Type u) (C : Type v)
     | add x y hx hy =>
         rw [map_add, hx, hy, mul_add, map_add]
   have hright :
-      tensorContract A C f (((1 : C) ⊗ₜ[A] c) * j.1) =
-        c * tensorContract A C f j.1 := by
-    induction j.1 using TensorProduct.inductionOn with
+      tensorContract A C f (((1 : C) ⊗ₜ[A] c) * j.val) =
+        c * tensorContract A C f j.val := by
+    induction j.val using TensorProduct.inductionOn with
     | tmul x y =>
         simp [tensorContract, TensorProduct.lift.tmul]
     | add x y hx hy =>
@@ -299,11 +299,11 @@ lemma tensorContract_smul_functional (A : Type u) (C : Type v)
             rw [hx, hy]
           _ = c * tensorContract A C f (x + y) := by rw [map_add, mul_add]
   calc
-    tensorContract A C (c • f) j.1 =
-        tensorContract A C f ((c ⊗ₜ[A] (1 : C)) * j.1) := hleft j.1
-    _ = tensorContract A C f (((1 : C) ⊗ₜ[A] c) * j.1) :=
+    tensorContract A C (c • f) j.val =
+        tensorContract A C f ((c ⊗ₜ[A] (1 : C)) * j.val) := hleft j.val
+    _ = tensorContract A C f (((1 : C) ⊗ₜ[A] c) * j.val) :=
       congrArg (tensorContract A C f) heq
-    _ = c * tensorContract A C f j.1 := hright
+    _ = c * tensorContract A C f j.val := hright
 
 /-- Contraction is additive in the functional. -/
 lemma tensorContract_add (A : Type u) (C : Type v)
@@ -327,7 +327,7 @@ lemma tensorContract_add (A : Type u) (C : Type v)
 def tensorContractOnDiagonal (A : Type u) (C : Type v)
     [CommRing A] [CommRing C] [Algebra A C] (f : Module.Dual A C) :
     (↑(diagonalAnnihilator A C) : Type v) →ₗ[C] C where
-  toFun j := tensorContract A C f j.1
+  toFun j := tensorContract A C f j.val
   map_add' := by intro x y; simp [tensorContract]
   map_smul' := by
     intro c j
@@ -367,8 +367,8 @@ lemma finiteModelExtendedPairing_tmul {A : Type u} {C : Type v} {B : Type w}
     [Algebra A B] [IsScalarTower A C B] (f : Module.Dual A C) (b : B)
     (j : ↑(diagonalAnnihilator A C)) :
     finiteModelExtendedPairing f (b ⊗ₜ[C] j) =
-      b * algebraMap C B (tensorContract A C f j.1) := by
-  change b * algebraMap C B (tensorContract A C f j.1) = _
+      b * algebraMap C B (tensorContract A C f j.val) := by
+  change b * algebraMap C B (tensorContract A C f j.val) = _
   rfl
 
 /-- The extended pairing, as a `C`-linear map in the functional. -/
@@ -384,9 +384,9 @@ def dualToFiniteModelPairing {A : Type u} {C : Type v} {B : Type w}
     intro z
     induction z using TensorProduct.inductionOn with
     | tmul b j =>
-        change b * algebraMap C B (tensorContract A C (f + g) j.1) =
-          b * algebraMap C B (tensorContract A C f j.1) +
-            b * algebraMap C B (tensorContract A C g j.1)
+        change b * algebraMap C B (tensorContract A C (f + g) j.val) =
+          b * algebraMap C B (tensorContract A C f j.val) +
+            b * algebraMap C B (tensorContract A C g j.val)
         rw [tensorContract_add]
         simp [mul_add]
     | add x y hx hy => rw [map_add, hx, hy, map_add]
@@ -490,9 +490,9 @@ noncomputable def noetherPairingWithFormula {A : Type u} {B : Type v}
     exact ⟨z, rfl⟩)
   have hBij : Function.Bijective φJ := by
     refine ⟨fun x y hxy => hInj (congrArg Subtype.val hxy), fun j => ?_⟩
-    obtain ⟨z, hz⟩ : j.1 ∈ LinearMap.range φ := by
+    obtain ⟨z, hz⟩ : j.val ∈ LinearMap.range φ := by
       rw [hRange]
-      exact j.2
+      exact j.property
     exact ⟨z, Subtype.ext hz⟩
   let e : (B ⊗[C] (↑J')) ≃ₗ[B] (↑J) := LinearEquiv.ofBijective φJ hBij
   let qF := dualToFiniteModelPairing (A := A) (C := C) (B := B)
@@ -530,7 +530,7 @@ noncomputable def noetherPairing {A : Type u} {B : Type v}
     (F : FiniteOpenFactorization.{u, v, w} A B) :
     dualizingModule F →ₗ[B]
       (↑(diagonalAnnihilator A B) →ₗ[B] B) :=
-  (noetherPairingWithFormula F).1
+  (noetherPairingWithFormula F).val
 
 /-- The canonical pairing has the contraction formula on tensors from the finite model. -/
 lemma noetherPairing_apply_of_eq_baseChange {A : Type u} {B : Type v}
@@ -539,10 +539,10 @@ lemma noetherPairing_apply_of_eq_baseChange {A : Type u} {B : Type v}
     (f : Module.Dual A F.middle) (x y : B)
     (j' : ↑(diagonalAnnihilator A F.middle))
     (j : ↑(diagonalAnnihilator A B))
-    (hj : j.1 = diagonalAnnihilatorBaseChange A F.middle B
+    (hj : j.val = diagonalAnnihilatorBaseChange A F.middle B
       (y ⊗ₜ[F.middle] j')) :
     noetherPairing F (dualizingModule.tmul F f x) j =
-      x * y * algebraMap F.middle B (tensorContract A F.middle f j'.1) :=
-  (noetherPairingWithFormula F).2 f x y j' j hj
+      x * y * algebraMap F.middle B (tensorContract A F.middle f j'.val) :=
+  (noetherPairingWithFormula F).property f x y j' j hj
 
 end Stacks.Discriminant

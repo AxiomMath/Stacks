@@ -186,7 +186,7 @@ theorem quotientStackMap_comp_quotientStackToBase {G H : GroupoidInAlgebraicSpac
   refine restriction_injective G _ _ ?_
   refine (quotientStackProjection_comp_quotientStackMap φ (quotientStackToBase H)).trans ?_
   refine (congrArg (fun k => BasedFunctor.comp
-    (associatedMap C S hS φ.toGroupoidHom.mapObjects).1.hom k)
+    (associatedMap C S hS φ.toGroupoidHom.mapObjects).val.hom k)
       (quotientStackProjection_comp_toBase H)).trans ?_
   refine (congrArg (fun k => k.hom) (associatedMap_comp C S hS φ.toGroupoidHom.mapObjects
     H.objectsToBase.hom)).symm.trans ?_

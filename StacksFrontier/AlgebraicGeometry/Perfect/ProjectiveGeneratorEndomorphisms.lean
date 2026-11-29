@@ -81,8 +81,6 @@ namespace Stacks.AlgebraicGeometry.ProjectiveGenerator
 universe u w
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-! ### Multiplication by an element of integer degree -/
 
@@ -127,9 +125,9 @@ public def twistMul (p : S) (c d e : ℤ) (hp : p ∈ integerGrading 𝒮 c) (he
 public theorem twistMul_apply (p : S) (c d e : ℤ) (hp : p ∈ integerGrading 𝒮 c)
     (he : c + d = e) (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ)
     (s : (twistingSheaf 𝒮 d).val.obj U) (x : U.unop) :
-    ((twistMul 𝒮 p c d e hp he).val.app U s).1 x =
-      LocalizedModule.map x.1.asHomogeneousIdeal.toIdeal.primeCompl
-        (LinearMap.mulLeft S p) (s.1 x) :=
+    ((twistMul 𝒮 p c d e hp he).val.app U s).val x =
+      LocalizedModule.map x.val.asHomogeneousIdeal.toIdeal.primeCompl
+        (LinearMap.mulLeft S p) (s.val x) :=
   rfl
 
 /-- Localized multiplication by two ring elements in turn is localized multiplication by their
@@ -148,7 +146,7 @@ private theorem map_mulLeft_map_mulLeft {P : Submonoid S} (v v' : S)
 at every point. -/
 private theorem twist_hom_ext {d e : ℤ} (φ ψ : twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 e)
     (h : ∀ (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ) (s : (twistingSheaf 𝒮 d).val.obj U)
-      (x : U.unop), (φ.val.app U s).1 x = (ψ.val.app U s).1 x) : φ = ψ := by
+      (x : U.unop), (φ.val.app U s).val x = (ψ.val.app U s).val x) : φ = ψ := by
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
   intro U
@@ -211,14 +209,14 @@ public theorem twistMul_congr {p q : S} {c c' d e : ℤ} (hp : p ∈ integerGrad
 `twistMul` that makes a finite sum of entries go through it. -/
 public def twistMulHom (c d e : ℤ) (he : c + d = e) :
     integerGrading 𝒮 c →+ (twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 e) where
-  toFun p := twistMul 𝒮 p.1 c d e p.2 he
+  toFun p := twistMul 𝒮 p.val c d e p.property he
   map_zero' := twistMul_zero 𝒮 c d e he
-  map_add' p q := twistMul_add 𝒮 p.1 q.1 c d e p.2 q.2 he
+  map_add' p q := twistMul_add 𝒮 p.val q.val c d e p.property q.property he
 
 /-- `twistMulHom` sends an element `p` of the degree-`c` piece to multiplication by `p`. -/
 @[simp] public theorem twistMulHom_apply (c d e : ℤ) (he : c + d = e)
     (p : integerGrading 𝒮 c) :
-    twistMulHom 𝒮 c d e he p = twistMul 𝒮 p.1 c d e p.2 he := rfl
+    twistMulHom 𝒮 c d e he p = twistMul 𝒮 p.val c d e p.property he := rfl
 
 end TwistMul
 
@@ -267,8 +265,8 @@ public theorem entry_mul_mem (M N : endomorphismMatrices A n) (i j k : Fin (n + 
         (N : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial (Fin (n + 1)) A)) k j ∈
       integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)) := by
   have h := mul_mem_integerGrading' (polyGrading A n)
-    (mem_integerGrading_of_mem_homogeneousPiece A n (M.2 i k))
-    (mem_integerGrading_of_mem_homogeneousPiece A n (N.2 k j))
+    (mem_integerGrading_of_mem_homogeneousPiece A n (M.property i k))
+    (mem_integerGrading_of_mem_homogeneousPiece A n (N.property k j))
   rwa [show ((k : ℤ) - (i : ℤ)) + ((j : ℤ) - (k : ℤ)) = (j : ℤ) - (i : ℤ) by ring] at h
 
 /-- Conversely, a polynomial in the degree-`d` piece of the integer-extended grading of `Proj`
@@ -283,7 +281,7 @@ of the integer-extended grading. -/
 public def matrixEntry (M : endomorphismMatrices A n) (i j : Fin (n + 1)) :
     integerGrading (polyGrading A n) ((j : ℤ) - (i : ℤ)) :=
   ⟨(M : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPolynomial (Fin (n + 1)) A)) i j,
-    mem_integerGrading_of_mem_homogeneousPiece A n (M.2 i j)⟩
+    mem_integerGrading_of_mem_homogeneousPiece A n (M.property i j)⟩
 
 /-- **The morphism `𝒪_X(-j) ⟶ 𝒪_X(-i)` attached to the `(i, j)` entry** of a matrix of the
 algebra: multiplication by that entry, which is homogeneous of degree `j - i`. -/

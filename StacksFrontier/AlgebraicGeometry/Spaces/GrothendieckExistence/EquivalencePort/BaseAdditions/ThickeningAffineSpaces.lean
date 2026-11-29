@@ -101,8 +101,8 @@ theorem pushout_inr_isThickening_of_thickeningAffineAtlas
     (presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj A.P)
       (isAlgebraicSpace_yoneda B S hS A.P) A.V (yoneda.map A.b)).mp hbS
   have hqmPts : Function.Surjective (pointsMap B S hS (yoneda.obj A.P) qm) :=
-    (presheafSurjective_iff_isSurjective_yoneda B S hS E.1 E.property A.P qm).mp hqmS
-  have hbSurj : Function.Surjective (pointsMap B S hS Y.1 b.hom) := by
+    (presheafSurjective_iff_isSurjective_yoneda B S hS E.obj E.property A.P qm).mp hqmS
+  have hbSurj : Function.Surjective (pointsMap B S hS Y.obj b.hom) := by
     intro e
     obtain ⟨z, hz⟩ := hqmPts e
     obtain ⟨v, hv⟩ := hbPts z

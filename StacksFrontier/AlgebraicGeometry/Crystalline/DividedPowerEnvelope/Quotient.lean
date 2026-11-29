@@ -130,16 +130,16 @@ private noncomputable def envelopeOfLift (A : DividedPowerRing.{u}) {B : Type v}
           (IdealPair.Hom.ofDPMorphism (a.comp dA)) ≃
         IdealPair.HomOver (IdealPair.Hom.ofRingHom f hJ)
           (IdealPair.Hom.ofDPMorphism a) := {
-      toFun := fun t => ⟨IdealPair.Hom.comp t.1 iB, by
+      toFun := fun t => ⟨IdealPair.Hom.comp t.val iB, by
         apply IdealPair.Hom.ext_toRingHom
         apply RingHom.ext
         intro x
-        exact congrArg (fun g => g.toRingHom (ULift.up x)) t.2⟩
-      invFun := fun t => ⟨IdealPair.Hom.comp t.1 dB, by
+        exact congrArg (fun g => g.toRingHom (ULift.up x)) t.property⟩
+      invFun := fun t => ⟨IdealPair.Hom.comp t.val dB, by
         apply IdealPair.Hom.ext_toRingHom
         apply RingHom.ext
         intro x
-        exact congrArg (fun g => g.toRingHom x.down) t.2⟩
+        exact congrArg (fun g => g.toRingHom x.down) t.property⟩
       left_inv := fun t => by
         apply Subtype.ext
         apply IdealPair.Hom.ext_toRingHom
@@ -150,12 +150,12 @@ private noncomputable def envelopeOfLift (A : DividedPowerRing.{u}) {B : Type v}
         rfl }
     exact (sourceEquiv.trans (E.homEquiv C (a.comp dA))).trans targetEquiv
   · intro C a q
-    have hq : q.1.comp E.structureMap = a.comp dA := by
+    have hq : q.val.comp E.structureMap = a.comp dA := by
       apply DividedPowers.DPMorphism.ext
       funext x
-      exact congrArg (fun g => g x.down) q.2
+      exact congrArg (fun g => g x.down) q.property
     exact congrArg (fun t => IdealPair.Hom.comp t iB)
-      (E.homEquiv_apply C (a.comp dA) ⟨q.1, hq⟩)
+      (E.homEquiv_apply C (a.comp dA) ⟨q.val, hq⟩)
 
 /-- The divided power envelope of an ideal containing the extension of the base divided power
 ideal. Its fields give the structural divided power morphism and the functorial universal Hom
@@ -241,7 +241,7 @@ private lemma symm_homEquiv_toRingHom_comp {A : DividedPowerRing.{u}} {B : Type 
     (C : DividedPowerRing.{max u v})
     (a : DividedPowers.DPMorphism A.dividedPowers C.dividedPowers)
     (t : IdealPair.HomOver (IdealPair.Hom.ofRingHom f hJ) (IdealPair.Hom.ofDPMorphism a)) :
-    ((D.homEquiv C a).symm t).1.toRingHom.comp D.algebraMap.toRingHom = t.1.toRingHom := by
+    ((D.homEquiv C a).symm t).val.toRingHom.comp D.algebraMap.toRingHom = t.val.toRingHom := by
   have h := D.homEquiv_apply C a ((D.homEquiv C a).symm t)
   rw [Equiv.apply_symm_apply] at h
   exact congrArg IdealPair.Hom.toRingHom h.symm
@@ -257,9 +257,9 @@ private lemma exists_ringHom_of_vanishing (A : DividedPowerRing.{u}) {B : Type v
     fun z hz => hg _ (hJ (Ideal.mem_map_of_mem _ hz))
   let t := (D.homEquiv (botDPRing S) (dpMorphismToBot A.dividedPowers (g.comp f) hgf)).symm
     ⟨idealPairHomToBot J g hg, IdealPair.Hom.ext_toRingHom _ _ rfl⟩
-  refine ⟨t.1.toRingHom, symm_homEquiv_toRingHom_comp D _ _ _, ?_⟩
+  refine ⟨t.val.toRingHom, symm_homEquiv_toRingHom_comp D _ _ _, ?_⟩
   · intro z hz
-    exact Ideal.mem_bot.1 (t.1.ideal_comp (Ideal.mem_map_of_mem _ hz))
+    exact Ideal.mem_bot.1 (t.val.ideal_comp (Ideal.mem_map_of_mem _ hz))
 
 /-- Two ring maps out of the divided power envelope of `J` which kill the divided power ideal
 and agree on `B` are equal. -/
@@ -484,8 +484,8 @@ public lemma dividedPowerEnvelope_quotient
           _ = pi (D'.structureMap x) := rfl
       _ = a.toRingHom := rfl
   let rData := (D.homEquiv C a).symm ⟨bPair, hbOver⟩
-  let r : DividedPowers.DPMorphism D.object.dividedPowers C.dividedPowers := rData.1
-  have hr_base : r.comp D.structureMap = a := rData.2
+  let r : DividedPowers.DPMorphism D.object.dividedPowers C.dividedPowers := rData.val
+  have hr_base : r.comp D.structureMap = a := rData.property
   have hr_alg : r.toRingHom.comp D.algebraMap.toRingHom = b :=
     symm_homEquiv_toRingHom_comp D C a ⟨bPair, hbOver⟩
   have hJ' : A.ideal.map f' ≤ J.comap phi := by
@@ -501,8 +501,8 @@ public lemma dividedPowerEnvelope_quotient
     change (D.algebraMap.toRingHom.comp phi).comp f' = D.structureMap.toRingHom
     rw [RingHom.comp_assoc, hphi, D.algebraMap_comp]
   let qData := (D'.homEquiv D.object D.structureMap).symm ⟨gPair, hgOver⟩
-  let q : DividedPowers.DPMorphism D'.object.dividedPowers D.object.dividedPowers := qData.1
-  have hq_base : q.comp D'.structureMap = D.structureMap := qData.2
+  let q : DividedPowers.DPMorphism D'.object.dividedPowers D.object.dividedPowers := qData.val
+  have hq_base : q.comp D'.structureMap = D.structureMap := qData.property
   have hq_alg : q.toRingHom.comp D'.algebraMap.toRingHom =
       D.algebraMap.toRingHom.comp phi := by
     exact symm_homEquiv_toRingHom_comp D' D.object D.structureMap ⟨gPair, hgOver⟩

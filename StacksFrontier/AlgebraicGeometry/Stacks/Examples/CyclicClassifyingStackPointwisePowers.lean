@@ -201,7 +201,7 @@ theorem compose_eq_of_subsingleton (a b : G.arrows.obj T) (o : G.objects.obj T) 
       (G.evaluationArrowEquiv T o o
         ((G.evaluationArrowEquiv T o o).symm ⟨b, Subsingleton.elim _ _, Subsingleton.elim _ _⟩ ≫
           (G.evaluationArrowEquiv T o o).symm
-            ⟨a, Subsingleton.elim _ _, Subsingleton.elim _ _⟩)).1 := by
+            ⟨a, Subsingleton.elim _ _, Subsingleton.elim _ _⟩)).val := by
   rw [G.evaluationArrowEquiv_comp]
   simp only [Equiv.apply_symm_apply]
 
@@ -217,16 +217,16 @@ theorem bijective_compose_of_subsingleton (b : G.arrows.obj T) :
   refine ⟨fun a a' h => ?_, fun c => ?_⟩
   · simp only [compose_eq_of_subsingleton G T _ _ o] at h
     have h' := (cancel_epi m₀).1 (E.injective (Subtype.ext h))
-    have := congrArg (fun m => (E m).1) h'
+    have := congrArg (fun m => (E m).val) h'
     simpa only [E, Equiv.apply_symm_apply] using this
-  · refine ⟨(E (inv m₀ ≫ E.symm ⟨c, Subsingleton.elim _ _, Subsingleton.elim _ _⟩)).1, ?_⟩
+  · refine ⟨(E (inv m₀ ≫ E.symm ⟨c, Subsingleton.elim _ _, Subsingleton.elim _ _⟩)).val, ?_⟩
     change G.compose T _ b (Subsingleton.elim _ _) = c
     rw [compose_eq_of_subsingleton G T _ _ o]
-    have : E.symm ⟨(E (inv m₀ ≫ E.symm ⟨c, Subsingleton.elim _ _, Subsingleton.elim _ _⟩)).1,
+    have : E.symm ⟨(E (inv m₀ ≫ E.symm ⟨c, Subsingleton.elim _ _, Subsingleton.elim _ _⟩)).val,
         Subsingleton.elim _ _, Subsingleton.elim _ _⟩ =
           inv m₀ ≫ E.symm ⟨c, Subsingleton.elim _ _, Subsingleton.elim _ _⟩ :=
       E.symm_apply_eq.2 (Subtype.ext rfl)
-    change (E (m₀ ≫ E.symm _)).1 = c
+    change (E (m₀ ≫ E.symm _)).val = c
     rw [this, IsIso.hom_inv_id_assoc, hE]
 
 /-- With a single object, composing with an identity arrow does nothing. -/
@@ -249,7 +249,7 @@ theorem cyclicGroupoidInFunctors_objects_eq {V : (BigFppfOver 𝒞 (Spec (.of (P
 /-- The arrow of the groupoid named by a morphism of the pointwise quotient. -/
 def cyclicPointwiseHomArrow {x y : (cyclicPointwise p 𝒞 hS).obj} (f : x ⟶ y) :
     (cyclicGroupoidInFunctors p 𝒞 hS).arrows.obj (op ((cyclicPointwise p 𝒞 hS).p.obj x)) :=
-  ((cyclicGroupoidInFunctors p 𝒞 hS).evaluationArrowEquiv (op x.base) x.fiber _ f.fiber).1
+  ((cyclicGroupoidInFunctors p 𝒞 hS).evaluationArrowEquiv (op x.base) x.fiber _ f.fiber).val
 
 /-- The morphism of the pointwise quotient with given base and given arrow. -/
 def cyclicPointwiseHomMk {x y : (cyclicPointwise p 𝒞 hS).obj}

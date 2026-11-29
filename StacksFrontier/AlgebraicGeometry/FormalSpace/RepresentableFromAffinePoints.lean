@@ -68,17 +68,17 @@ private theorem exists_affineOpens_cover_site (T : BigFppfOver 𝔅 S hS) :
         ((BigFppfOver.toScheme 𝔅 S hS).obj T).size := by
   classical
   set W : Scheme.{u} := (BigFppfOver.toScheme 𝔅 S hS).obj T
-  let hU (i : W.affineOpens) : 𝔅.Contains (i.1 : Scheme.{u}) :=
-    Scheme.size_lt_of_isOpenImmersion i.1.ι T.left.property
+  let hU (i : W.affineOpens) : 𝔅.Contains (i.val : Scheme.{u}) :=
+    Scheme.size_lt_of_isOpenImmersion i.val.ι T.left.property
   let fO (i : W.affineOpens) : 𝔅.obj (hU i) ⟶ T.left :=
     𝔅.inclusion.preimage
-      (show 𝔅.inclusion.obj (𝔅.obj (hU i)) ⟶ 𝔅.inclusion.obj T.left from i.1.ι)
+      (show 𝔅.inclusion.obj (𝔅.obj (hU i)) ⟶ 𝔅.inclusion.obj T.left from i.val.ι)
   let X (i : W.affineOpens) : BigFppfOver 𝔅 S hS := Over.mk (fO i ≫ T.hom)
   let gX (i : W.affineOpens) : X i ⟶ T := Over.homMk (fO i) (by simp [X])
-  have hfmap (i : W.affineOpens) : (BigFppfOver.toScheme 𝔅 S hS).map (gX i) = i.1.ι :=
+  have hfmap (i : W.affineOpens) : (BigFppfOver.toScheme 𝔅 S hS).map (gX i) = i.val.ι :=
     𝔅.inclusion.map_preimage _
-  refine ⟨W.affineOpens, X, gX, fun i => i.2, fun i => ?_, fun x => ?_,
-    Scheme.mk_affineOpens_le_size W, fun i => Scheme.size_coe_opens_le W i.1⟩
+  refine ⟨W.affineOpens, X, gX, fun i => i.property, fun i => ?_, fun x => ?_,
+    Scheme.mk_affineOpens_le_size W, fun i => Scheme.size_coe_opens_le W i.val⟩
   · rw [hfmap i]
     infer_instance
   · obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp

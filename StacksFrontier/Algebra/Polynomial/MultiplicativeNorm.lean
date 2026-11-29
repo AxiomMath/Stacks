@@ -220,12 +220,12 @@ theorem eq_zero_of_eval_split {m : ℕ} (F : MvPolynomial (Fin (m + 1)) ℚ)
     F = 0 := by
   classical
   let G : MvPolynomial (Fin (m + 1)) ℚ :=
-    MvPolynomial.bind₁ (fun j : Fin (m + 1) => (genericSplit m).coeff (j : ℕ)) F
+    MvPolynomial.aeval (fun j : Fin (m + 1) => (genericSplit m).coeff (j : ℕ)) F
   have hGK : ∀ {K : Type} [Field K] [Algebra ℚ K] (v : Fin (m + 1) → K),
       MvPolynomial.aeval v G = MvPolynomial.aeval (fun j : Fin (m + 1) =>
         ((C (v 0) * ∏ k : Fin m, (X - C (v k.succ))) : K[X]).coeff (j : ℕ)) F := by
     intro K _ _ v
-    rw [MvPolynomial.aeval_bind₁, ← map_genericSplit v]
+    rw [MvPolynomial.comp_aeval_apply, ← map_genericSplit v]
     simp only [Polynomial.coeff_map]
     rfl
   have hGint : ∀ v : Fin (m + 1) → ℤ, v 0 ≠ 0 → MvPolynomial.eval (fun j => (v j : ℚ)) G = 0 := by
@@ -254,7 +254,7 @@ theorem eq_zero_of_eval_split {m : ℕ} (F : MvPolynomial (Fin (m + 1)) ℚ)
     have hRdeg : R.natDegree = m := by
       refine le_antisymm ?_ ?_
       · refine natDegree_sum_le_of_forall_le _ _ fun j _ => (natDegree_C_mul_X_pow_le _ _).trans ?_
-        exact Nat.lt_succ_iff.mp j.2
+        exact Nat.lt_succ_iff.mp j.isLt
       · refine le_natDegree_of_ne_zero ?_
         have := hRcoeff (Fin.last m)
         rw [Fin.val_last] at this

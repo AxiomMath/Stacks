@@ -108,8 +108,8 @@ noncomputable def smallBaseChange_comp_inclusionIsoApp
     (U : Space.SpacesEtale T.fppfSite S T.fppf_mem X) :
     (b.functor ⋙ Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem Y).obj U ≅
       (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X ⋙ Over.pullback f).obj U :=
-  Over.isoMk ((b.isPullback U).isoIsPullback _ _ (IsPullback.of_hasPullback U.1.hom f))
-    ((b.isPullback U).isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback U.1.hom f))
+  Over.isoMk ((b.isPullback U).isoIsPullback _ _ (IsPullback.of_hasPullback U.obj.hom f))
+    ((b.isPullback U).isoIsPullback_hom_snd _ _ (IsPullback.of_hasPullback U.obj.hom f))
 
 /-- Naturality of the comparison of the two cartesian squares over `U.1.hom` and `f`: the two
 maps into the fibre product `U ×_X Y` agree because a map into a fibre product is determined
@@ -121,13 +121,13 @@ theorem smallBaseChange_comp_inclusionIso_naturality
         (smallBaseChange_comp_inclusionIsoApp T f b V).hom =
       (smallBaseChange_comp_inclusionIsoApp T f b U).hom ≫
         (Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X ⋙ Over.pullback f).map g := by
-  let eu := (b.isPullback U).isoIsPullback _ _ (IsPullback.of_hasPullback U.1.hom f)
-  let ev := (b.isPullback V).isoIsPullback _ _ (IsPullback.of_hasPullback V.1.hom f)
+  let eu := (b.isPullback U).isoIsPullback _ _ (IsPullback.of_hasPullback U.obj.hom f)
+  let ev := (b.isPullback V).isoIsPullback _ _ (IsPullback.of_hasPullback V.obj.hom f)
   apply Over.OverMorphism.ext
   change (Space.SpacesEtale.toSpaces T.fppfSite S T.fppf_mem Y).map (b.functor.map g) ≫
       ev.hom = eu.hom ≫ ((Over.pullback f).map
         ((Space.SpacesEtale.inclusion T.fppfSite S T.fppf_mem X).map g)).left
-  apply (IsPullback.of_hasPullback V.1.hom f).hom_ext
+  apply (IsPullback.of_hasPullback V.obj.hom f).hom_ext
   · have := b.projection.naturality g
     simp_all [eu, ev, Over.pullback_map_left, Space.SpacesEtale.toSpaces]
   · simp [eu, ev, Over.pullback_map_left, Space.SpacesEtale.toSpaces]
@@ -149,7 +149,7 @@ underlying map to the original chart is the projection defining base change. -/
 @[stacks 0DF6 "part (3), cartesian projection coherence"]
 theorem smallBaseChange_comp_inclusionIso_projection
     (U : Space.SpacesEtale T.fppfSite S T.fppf_mem X) :
-    ((smallBaseChange_comp_inclusionIso T f).hom.app U).left ≫ pullback.fst U.1.hom f =
+    ((smallBaseChange_comp_inclusionIso T f).hom.app U).left ≫ pullback.fst U.obj.hom f =
       (Space.spacesBaseChange T.fppfSite S T.fppf_mem f).projection.app U := by
   simp [smallBaseChange_comp_inclusionIso, smallBaseChange_comp_inclusionIsoApp]
 

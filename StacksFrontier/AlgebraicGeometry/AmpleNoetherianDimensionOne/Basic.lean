@@ -117,7 +117,7 @@ theorem exists_isAmple_of_isNoetherian_of_topologicalKrullDim_le_one
     (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [X.IsSeparated]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (L : X.Modules)
-      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L),
+      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
       AlgebraicGeometry.Scheme.Modules.IsAmple X L := by
   have _ : AlgebraicGeometry.IsNoetherian (vanishingIdeal (⊤ : Closeds X)).subscheme :=
     StacksTag09NX.isNoetherian_subscheme _
@@ -162,7 +162,7 @@ theorem exists_isAmple_of_topologicalKrullDim_le_one
     (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [X.IsSeparated]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (L : X.Modules)
-      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L),
+      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L),
       AlgebraicGeometry.Scheme.Modules.IsAmple X L :=
   exists_isAmple_of_isNoetherian_of_topologicalKrullDim_le_one X hdim
 

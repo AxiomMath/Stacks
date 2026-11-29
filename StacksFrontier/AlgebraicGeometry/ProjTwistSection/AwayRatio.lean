@@ -87,9 +87,9 @@ theorem divBySection_homogeneousSection
   apply Subtype.ext
   funext x
   change Localization.mk (g ^ 1)
-        ⟨f ^ 1, x.1.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem x.2 1⟩ *
-      Localization.mk f (1 : x.1.asHomogeneousIdeal.toIdeal.primeCompl)
-    = Localization.mk g (1 : x.1.asHomogeneousIdeal.toIdeal.primeCompl)
+        ⟨f ^ 1, x.val.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem x.property 1⟩ *
+      Localization.mk f (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl)
+    = Localization.mk g (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl)
   rw [Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   exact ⟨1, by simp; ring⟩
 

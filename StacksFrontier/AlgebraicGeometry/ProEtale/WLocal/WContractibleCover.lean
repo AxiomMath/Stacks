@@ -123,7 +123,7 @@ theorem exists_indZariski_wLocal_of_profinite_component_cover (C : Type u) [Comm
     calc
       _ = (pullback.fst fLift gLift (hpb.isoPullback.hom p)).down := by
         change ((TopCat.pullbackIsoProdSubtype fLift gLift).hom
-          (hpb.isoPullback.hom p)).1.1.down = _
+          (hpb.isoPullback.hom p)).val.1.down = _
         rw [TopCat.pullbackIsoProdSubtype_hom_apply]
       _ = PrimeSpectrum.comap (algebraMap C D) p := by
         have hfst := ConcreteCategory.congr_hom hpb.isoPullback_hom_fst p

@@ -402,7 +402,7 @@ lemma isZero_of_forall_isCSquareIso_of_abelianPullback_isZero
       · have := hemptyZero U hU
         intro x _
         refine ⟨(0 : Mn.obj.obj (op U)), fun Y f _ => ?_, fun _ _ => Subsingleton.elim _ _⟩
-        have := hemptyZero Y ((toScheme B S hS).map f).base.hom.1.isEmpty
+        have := hemptyZero Y ((toScheme B S hS).map f).base.hom.toFun.isEmpty
         exact Subsingleton.elim _ _
       · obtain htop | rfl := (mem_almostChaotic_iff B S hS).mp hT
         · exact absurd htop hU
@@ -431,7 +431,7 @@ lemma isZero_of_forall_isCSquareIso_of_abelianPullback_isZero
           IsZero ((DerivedCategory.homologyFunctor coarse (bound + offset)).obj M) := by
         intro offset
         induction offset using Nat.strong_induction_on with
-        | h offset hypothesis =>
+        | ind offset hypothesis =>
           apply hbottom
           intro j hj
           by_cases hsmall : j < bound

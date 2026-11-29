@@ -473,7 +473,7 @@ include hΦι in
 /-- The degree-`n` component of the lift is the lift itself, read in degree `n`. -/
 theorem incl_descAppLin (n : ℕ) (X : Cᵒᵖ) (x : (Q n).obj X) :
     D.incl (n : ℤ) (descAppLin qe hΦsmul n X x) = Φ X (qe n X x) := by
-  obtain ⟨y, hy⟩ := exists_eq_incl hΦι hΦsmul (qe n X x).2
+  obtain ⟨y, hy⟩ := exists_eq_incl hΦι hΦsmul (qe n X x).property
   have h1 : descAppLin qe hΦsmul n X x = y := by
     rw [descAppLin_apply, hy, D.proj_incl]
   rw [h1, hy]
@@ -641,7 +641,7 @@ theorem unitalHom_app_natCast {g h : UnitalHom A.extend D}
           rw [hy']
           exact k.map_mul (i : ℤ) 1 X _ _
         rw [hgm g, hgm h, ih _ (by rw [LinearEquiv.apply_symm_apply]), hgh]
-  exact key n (qe n X x : Lam X) (qe n X x).2 x rfl
+  exact key n (qe n X x : Lam X) (qe n X x).property x rfl
 
 include hmul hone hgen in
 /-- **Uniqueness of the lift.** -/

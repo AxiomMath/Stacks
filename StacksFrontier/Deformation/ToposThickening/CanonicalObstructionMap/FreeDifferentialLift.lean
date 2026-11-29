@@ -367,7 +367,7 @@ private theorem squareZeroIdeal_isTorsionBySet {A : Type u} [CommRing A] (I : Id
     (hI : I ^ 2 = ⊥) : Module.IsTorsionBySet A I I := by
   intro x a
   apply Subtype.ext
-  exact squareZeroIdeal_mul I hI a.2 x.2
+  exact squareZeroIdeal_mul I hI a.property x.property
 
 /-- A square-zero ideal annihilates `I • ⊤` inside any module. -/
 private theorem squareZeroIdeal_isTorsionBySet_smul_top {A M : Type u} [CommRing A]
@@ -375,7 +375,7 @@ private theorem squareZeroIdeal_isTorsionBySet_smul_top {A M : Type u} [CommRing
     Module.IsTorsionBySet A ↥(I • (⊤ : Submodule A M)) I := by
   intro x a
   apply Subtype.ext
-  exact squareZeroIdeal_smul_mem I hI a.2 x.2
+  exact squareZeroIdeal_smul_mem I hI a.property x.property
 
 @[instance_reducible, ega "IV 16.5.14"]
 private noncomputable def squareZeroKernelIdealModule
@@ -467,7 +467,7 @@ private noncomputable def freeLiftKernelCoordinateEquivData
   have hmem (i : ι) (a : I) : (a : R') • b i ∈ I • (⊤ : Submodule R' (L.X n)) := by
     rw [← L.reduction_ker, LinearMap.mem_ker]
     change L.reduction n ((a : R') • b i) = 0
-    rw [map_smulₛₗ, RingHom.mem_ker.mp a.2, zero_smul]
+    rw [map_smulₛₗ, RingHom.mem_ker.mp a.property, zero_smul]
   let coordMap : ∀ i : ι, I →ₗ[R] K := fun i => {
     toFun := fun a => ⟨(a : R') • b i, hmem i a⟩
     map_add' := by
@@ -516,7 +516,7 @@ private noncomputable def freeLiftKernelCoordinateEquivData
     intro z
     let q := b.repr z.val
     have hcoords : q ∈ Finsupp.submodule (fun _ : ι => I) :=
-      repr_mem_submodule_of_mem_smul_top I b z.2
+      repr_mem_submodule_of_mem_smul_top I b z.property
     let c : ι →₀ I := Finsupp.onFinset q.support
       (fun i => ⟨q i, (Finsupp.mem_submodule_iff _ _).mp hcoords i⟩)
       (fun i hi => Finsupp.mem_support_iff.mpr fun hz => hi (Subtype.ext hz))

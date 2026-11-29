@@ -60,14 +60,14 @@ So `s` is surjective, hence an isomorphism of invertible modules.
 * [Stacks Project, Tag 08BF](https://stacks.math.columbia.edu/tag/08BF)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -84,10 +84,10 @@ variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec 
 contains a closed point, a maximal ideal, which contains `I` because `I` lies in the Jacobson
 radical. -/
 theorem exists_pointsMap_adicThickeningMap_mem_of_isClosed [IsAdicComplete I A] (n : ℕ)
-    (W : Set (points B (Spec (.of A)) hA (schemeSpace (baseObject A B hA)).1)) (hW : IsClosed W)
+    (W : Set (points B (Spec (.of A)) hA (schemeSpace (baseObject A B hA)).obj)) (hW : IsClosed W)
     (hne : W.Nonempty) :
     ∃ y₀, pointsMap B (Spec (.of A)) hA
-      (schemeSpace (adicThickeningObject A I B hA (contains_adicThickening A I B hA) n)).1
+      (schemeSpace (adicThickeningObject A I B hA (contains_adicThickening A I B hA) n)).obj
       (schemeSpaceMap (adicThickeningMap A I B hA (contains_adicThickening A I B hA) n)).hom y₀ ∈
         W := by
   refine exists_pointsMap_yoneda_mem_of_isClosed _ (fun W hW ⟨w, hw⟩ => ?_) W hW hne
@@ -95,7 +95,8 @@ theorem exists_pointsMap_adicThickeningMap_mem_of_isClosed [IsAdicComplete I A] 
     (w : PrimeSpectrum A).isPrime.ne_top
   have hjac : (⊥ : Ideal A).jacobson ≤ m := sInf_le ⟨bot_le, hm⟩
   have hIm : I ^ (n + 1) ≤ m :=
-    (Ideal.pow_le_self (Nat.succ_ne_zero n)).trans ((IsAdicComplete.le_jacobson_bot I).trans hjac)
+    (Ideal.pow_le_self (Nat.succ_ne_zero n)).trans
+      (((IsAdicComplete.le_jacobson I).trans_eq Ideal.jacobson_bot.symm).trans hjac)
   have hker : RingHom.ker (Ideal.Quotient.mk (I ^ (n + 1))) ≤ m := by
     rw [Ideal.mk_ker]
     exact hIm
@@ -116,7 +117,7 @@ theorem exists_pointsMap_adicThickeningMap_mem_of_isClosed [IsAdicComplete I A] 
 ring which is surjective on an adic fibre is surjective**, for a target of finite type. -/
 theorem epi_of_epi_modulePullback_adicFibreInclusion [IsAdicComplete I A]
     (hf : IsProper B (Spec (.of A)) hA f.hom) (n : ℕ)
-    {M N : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2} (hM : M.IsQuasicoherentOnSite)
+    {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property} (hM : M.IsQuasicoherentOnSite)
     (hN : N.IsQuasicoherentOnSite) (hNft : SheafOfModules.IsFiniteTypeOnSite N) (u : M ⟶ N)
     (hu : Epi ((modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).map u)) :
     Epi u :=
@@ -131,8 +132,9 @@ section Lifting
 attribute [local instance] hasInjectiveResolutions_modules
 
 variable [IsNoetherianRing A]
-  (hX : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.1))
-  (K : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2) [IsCoherent B (Spec (.of A)) hA X.1 X.2 K]
+  (hX : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj))
+  (K : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+      X.property K]
 
 include hX in
 /-- **Sections modulo `Iⁿ` that lift far enough lift to `X`**: for a coherent module `K` on a
@@ -142,16 +144,17 @@ clause (3) of the theorem on formal functions (Stacks 08AY) in degree zero, read
 of `𝒪_X`. -/
 theorem exists_unit_hom_comp_idealQuotientπ_eq (n : ℕ) :
     ∃ k, ∃ h : n ≤ k, ∀ a : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O)) ⟶
-        idealQuotient (baseRingHom A B hA X.1 X.2) K (I ^ k),
+        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶
+        idealQuotient (baseRingHom A B hA X.obj X.property) K (I ^ k),
       ∃ s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O)) ⟶ K,
-        s ≫ idealQuotientπ (baseRingHom A B hA X.1 X.2) K (I ^ n) =
-          a ≫ idealQuotientMap (baseRingHom A B hA X.1 X.2) K (Ideal.pow_le_pow_right h) := by
+        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶ K,
+        s ≫ idealQuotientπ (baseRingHom A B hA X.obj X.property) K (I ^ n) =
+          a ≫ idealQuotientMap (baseRingHom A B hA X.obj
+              X.property) K (Ideal.pow_le_pow_right h) := by
   obtain ⟨c, -, hc⟩ := exists_adicCohomology_bounds X hX K I 0
   obtain ⟨k, hnk, hk⟩ := hc n
   refine ⟨k, hnk, fun a => ?_⟩
-  let φ := baseRingHom A B hA X.1 X.2
+  let φ := baseRingHom A B hA X.obj X.property
   let Q := idealQuotient φ K (I ^ k)
   let Qn := idealQuotient φ K (I ^ n)
   let x : adicCohomology φ K I 0 k := (cohomologyResZeroIso X Q).inv (Q.unitHomEquiv a)
@@ -186,30 +189,31 @@ whose composite with `L ⟶ L / I L` is an epimorphism is an isomorphism.  The p
 `X₀`; then it is surjective (`epi_of_epi_modulePullback_adicFibreInclusion`), hence an isomorphism
 of invertible modules. -/
 theorem isIso_of_epi_comp_idealQuotientπ (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (L : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2) (hL : IsInvertibleModule X L)
+    (L : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hL : IsInvertibleModule X L)
     (s : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O)) ⟶ L)
-    (hsπ : Epi (s ≫ idealQuotientπ (baseRingHom A B hA X.1 X.2) L (I ^ (0 + 1)))) :
+      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)) ⟶ L)
+    (hsπ : Epi (s ≫ idealQuotientπ (baseRingHom A B hA X.obj X.property) L (I ^ (0 + 1)))) :
     IsIso s := by
   let := SheafOfModules.instAbelian.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O)
+    (Stacks.SheafOfModules.Tensor.ringSheaf
+        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
   let := fun n => SheafOfModules.instAbelian.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA
-      (adicFibreSpaceOf A I B hA X f n).1 (adicFibreSpaceOf A I B hA X f n).2).O)
-  let φ := baseRingHom A B hA X.1 X.2
+      (adicFibreSpaceOf A I B hA X f n).obj (adicFibreSpaceOf A I B hA X f n).property).O)
+  let φ := baseRingHom A B hA X.obj X.property
   let O := SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O))
+      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O))
   let ι := adicFibreInclusion A I B hA X f
   let adj := fun n => modulePullbackAdjunction B (Spec (.of A)) hA (ι n)
   have hLq : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertibleModule X L hL
   have hO : IsInvertibleModule X O := Stacks.SheafOfModules.isInvertible_unit _ _
   have hOq : O.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertibleModule X O hO
   have hι : ∀ n, IsClosedImmersion B (Spec (.of A)) hA (ι n).hom :=
-    isClosedImmersion_adicFibreFstHom A I B hA X.2 f.hom
-  have hker : ∀ n (M : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2),
+    isClosedImmersion_adicFibreFstHom A I B hA X.property f.hom
+  have hker : ∀ n (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property),
       kerIdealSmul B (Spec (.of A)) hA (ι n) M =
-        idealPowerMultiple B (Spec (.of A)) hA X.1 X.2 (baseIdealSheaf A X I) (n + 1) M :=
-    fun n M => kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple A I B hA X.2 f.hom n M
+        idealPowerMultiple B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) (n + 1) M :=
+    fun n M => kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple A I B hA X.property f.hom n M
   -- The projection `L ⟶ L / I L` is an isomorphism on `X₀`.
   obtain ⟨e₀, he₀⟩ := exists_idealPowerQuotient_iso_comp_eq_unit_comp B (Spec (.of A)) hA ι hι
     hker 0 L _ (Iso.refl _)
@@ -262,39 +266,40 @@ This is the injectivity of `Pic(Y) → Pic(X)` in the argument of the Stacks pro
 Tag 0D1R, once every deformation of `𝒪_X` to the thickenings is known to be trivial. -/
 theorem nonempty_iso_unit_of_forall_adicFibre_iso_unit
     (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (L : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2) (hL : IsInvertibleModule X L)
+    (L : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hL : IsInvertibleModule X L)
     (h : ∀ n, Nonempty ((modulePullback B (Spec (.of A)) hA
       (adicFibreInclusion A I B hA X f n)).obj L ≅
         SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f n).1
-            (adicFibreSpaceOf A I B hA X f n).2).O)))) :
+          (smallEtaleRingedSite B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f n).obj
+            (adicFibreSpaceOf A I B hA X f n).property).O)))) :
     Nonempty (L ≅ SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O))) := by
+      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O))) := by
   let := SheafOfModules.instAbelian.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O)
+    (Stacks.SheafOfModules.Tensor.ringSheaf
+        (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)
   let := fun n => SheafOfModules.instAbelian.{u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA
-      (adicFibreSpaceOf A I B hA X f n).1 (adicFibreSpaceOf A I B hA X f n).2).O)
-  let φ := baseRingHom A B hA X.1 X.2
+      (adicFibreSpaceOf A I B hA X f n).obj (adicFibreSpaceOf A I B hA X f n).property).O)
+  let φ := baseRingHom A B hA X.obj X.property
   let O := SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).O))
+      (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O))
   let ι := adicFibreInclusion A I B hA X f
   let adj := fun n => modulePullbackAdjunction B (Spec (.of A)) hA (ι n)
-  have hX : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.1) := by
-    rw [(isTerminal_yoneda_obj_base B _ hA).hom_ext ((isTerminal_yoneda_obj_base B _ hA).from X.1)
+  have hX : IsProper B (Spec (.of A)) hA ((isTerminal_yoneda_obj_base B _ hA).from X.obj) := by
+    rw [(isTerminal_yoneda_obj_base B _ hA).hom_ext ((isTerminal_yoneda_obj_base B _ hA).from X.obj)
       f.hom]
     exact hf
   have := C1573.fact_isLocallyNoetherian_of_baseObject X f hf.2.1.1
-  have hLc : IsCoherent B (Spec (.of A)) hA X.1 X.2 L := isCoherent_of_isInvertible L hL
+  have hLc : IsCoherent B (Spec (.of A)) hA X.obj X.property L := isCoherent_of_isInvertible L hL
   have hLq : L.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertibleModule X L hL
   have hO : IsInvertibleModule X O := Stacks.SheafOfModules.isInvertible_unit _ _
   have hOq : O.IsQuasicoherentOnSite := isQuasicoherentOnSite_of_isInvertibleModule X O hO
   have hι : ∀ n, IsClosedImmersion B (Spec (.of A)) hA (ι n).hom :=
-    isClosedImmersion_adicFibreFstHom A I B hA X.2 f.hom
-  have hker : ∀ n (M : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2),
+    isClosedImmersion_adicFibreFstHom A I B hA X.property f.hom
+  have hker : ∀ n (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property),
       kerIdealSmul B (Spec (.of A)) hA (ι n) M =
-        idealPowerMultiple B (Spec (.of A)) hA X.1 X.2 (baseIdealSheaf A X I) (n + 1) M :=
-    fun n M => kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple A I B hA X.2 f.hom n M
+        idealPowerMultiple B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) (n + 1) M :=
+    fun n M => kerIdealSmul_adicFibreFstHom_eq_idealPowerMultiple A I B hA X.property f.hom n M
   -- A level `k = m + 1` from which sections modulo `I` lift.
   obtain ⟨k, h1k, hk⟩ := exists_unit_hom_comp_idealQuotientπ_eq I X hX L (0 + 1)
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
@@ -350,7 +355,8 @@ theorem injective_picardPullback_adicFibreInclusion (hf : IsProper B (Spec (.of 
 space `X` proper over a Noetherian `I`-adically complete ring.  The isomorphisms on the
 different fibres are not assumed compatible. -/
 theorem nonempty_iso_of_forall_adicFibre_iso
-    (hf : IsProper B (Spec (.of A)) hA f.hom) (L M : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2)
+    (hf : IsProper B (Spec (.of A)) hA f.hom) (L M : Modules.{u, u} B (Spec (.of A)) hA X.obj
+        X.property)
     (hL : IsInvertibleModule X L) (hM : IsInvertibleModule X M)
     (h : ∀ n, Nonempty ((modulePullback B (Spec (.of A)) hA
       (adicFibreInclusion A I B hA X f n)).obj L ≅
@@ -367,7 +373,7 @@ coherent modules on an algebraic space proper over a Noetherian `I`-adically com
 whose systems of restrictions to the adic fibres are isomorphic, compatibly with the transition
 isomorphisms, are isomorphic.  This is the full faithfulness half of Stacks 08BF. -/
 theorem nonempty_iso_of_adicFibreRestriction_iso (hf : IsProper B (Spec (.of A)) hA f.hom)
-    (M N : CoherentModules.{u, u} B (Spec (.of A)) hA X.1 X.2)
+    (M N : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
     (e : (adicFibreRestrictionOf I X f hf.2.1.1).obj M ≅
       (adicFibreRestrictionOf I X f hf.2.1.1).obj N) :
     Nonempty (M ≅ N) := by

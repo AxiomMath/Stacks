@@ -82,7 +82,7 @@ inclusion of the kernel: it sends an element of the kernel submodule to the sect
 lemma kernelSectionsIso_inv_ι
     (x : LinearMap.ker ((_root_.SheafOfModules.evaluation.{w} R V).map α).hom) :
     (_root_.SheafOfModules.evaluation.{w} R V).map (kernel.ι α)
-        ((kernelSectionsIso α V).inv x) = x.1 := by
+        ((kernelSectionsIso α V).inv x) = x.val := by
   rw [kernelSectionsIso, Iso.trans_inv, ModuleCat.comp_apply, ← ModuleCat.comp_apply,
     PreservesKernel.iso_inv_ι]
   exact ModuleCat.kernelIsoKer_inv_kernel_ι_apply _ x

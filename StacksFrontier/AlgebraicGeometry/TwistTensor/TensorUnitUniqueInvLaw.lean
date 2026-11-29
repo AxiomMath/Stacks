@@ -111,19 +111,6 @@ theorem eval_exchange_assoc {T A' B : C} (f : T ⟶ 𝟙_ C) (s : A' ⊗ B ⟶ �
   simp only [Category.assoc]
   rw [eval_exchange f s]
 
-/-- The inverse right unitor against the associator is the inverse left unitor: the triangle
-axiom, read as a rewrite of the unit inserted between the two factors. -/
-theorem rightUnitor_inv_whiskerRight_associator (A B : C) :
-    (ρ_ A).inv ▷ B ≫ (α_ A (𝟙_ C) B).hom = A ◁ (λ_ B).inv := by
-  simp
-
-/-- `rightUnitor_inv_whiskerRight_associator`, reassociated so that it fires inside a longer
-composite. -/
-theorem rightUnitor_inv_whiskerRight_associator_assoc (A B : C) {Z : C}
-    (h : A ⊗ (𝟙_ C ⊗ B) ⟶ Z) :
-    (ρ_ A).inv ▷ B ≫ (α_ A (𝟙_ C) B).hom ≫ h = A ◁ (λ_ B).inv ≫ h := by
-  rw [← Category.assoc, rightUnitor_inv_whiskerRight_associator]
-
 /-- **The structural half of the inverse-law identity.**  The comparison of two tensor inverses,
 whiskered by the common inverse `B` and evaluated against the inverse law of `A'`, is the
 evaluation of the inverse law of `A` precomposed with a single endomorphism of `B`.  No braiding
@@ -146,7 +133,7 @@ theorem tensorUnitComparison_reduce {A A' B : C} (f : A ⊗ B ⟶ 𝟙_ C) (s : 
     ← MonoidalCategory.pentagon_assoc,
     MonoidalCategory.inv_hom_whiskerRight_assoc,
     MonoidalCategory.associator_naturality_middle_assoc,
-    rightUnitor_inv_whiskerRight_associator_assoc]
+    MonoidalCategory.triangle_assoc_comp_right_inv_assoc]
 
 /-- **`Stacks.Monoidal.braiding_eval_snake` for an inverse law written in the other order.**  For
 `s : A' ⊗ B ⟶ 𝟙` the two cancellations of `(A' ⊗ B) ⊗ B` against `s` — the last two factors

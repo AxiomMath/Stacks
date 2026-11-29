@@ -328,7 +328,7 @@ theorem isZero_extendScalars_homology_cotangentComplex_away
   have hflat : (algebraMap (B : Type u)
       (Localization.Away (algebraMap A (B : Type u) g))).Flat :=
     RingHom.flat_algebraMap_iff.mpr inferInstance
-  have hlim := StacksDraft.TorAmplitude.preservesFiniteLimits_extendScalars
+  have hlim := ModuleCat.preservesFiniteLimits_extendScalars_of_flat
     (f := algebraMap (B : Type u) (Localization.Away (algebraMap A (B : Type u) g))) hflat
   have hadd := StacksDraft.TorAmplitude.additive_extendScalars (f := algebraMap (B : Type u)
     (Localization.Away (algebraMap A (B : Type u) g))) hflat

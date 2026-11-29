@@ -109,15 +109,15 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1] [Fact ℓ.Prime]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
@@ -318,7 +318,7 @@ geometric Frobenius. -/
 theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
     [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
-    [Nonempty X.1] (hℓ : IsUnit (ℓ : kbar))
+    [Nonempty X.obj] (hℓ : IsUnit (ℓ : kbar))
     (F F' : LAdicSheaf B X ℓ) {K : ℕ} (hF : LAdicSheaf.LocalTermsKilledBy B X ℓ f j kbar F K)
     (μ : ∀ n, (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
         (LAdicSheaf.etaleLevel B X ℓ F n) ⊗
@@ -382,7 +382,7 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
   have : IsOpenImmersion (fieldBaseChangeMap j.obj.hom kbar) :=
     isOpenImmersion_fieldBaseChangeMap_of_isOpenImmersion j.obj.hom kbar
   have : Nonempty (fieldBaseChange (Over.mk f) kbar) := by
-    obtain ⟨x⟩ := ‹Nonempty X.1›
+    obtain ⟨x⟩ := ‹Nonempty X.obj›
     obtain ⟨y, -, -⟩ := Scheme.Pullback.exists_preimage_pullback x (default : Spec (.of kbar))
       (f := f) (g := specAlgebraMap k kbar) (Subsingleton.elim _ _)
     exact ⟨y⟩

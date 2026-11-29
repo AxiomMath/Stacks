@@ -91,6 +91,9 @@ side, is not carried out here.
 * [Stacks Project, Tag 0GNA](https://stacks.math.columbia.edu/tag/0GNA)
 -/
 
+attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
+attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace

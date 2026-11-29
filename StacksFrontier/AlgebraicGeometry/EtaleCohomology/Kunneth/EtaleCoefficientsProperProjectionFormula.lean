@@ -41,6 +41,19 @@ objects. So [Stacks, Tag 0F0G] reads on `D(-_étale, Λ)`.
   `Rf_*E ⊗^L K ⟶ Rf_*(E ⊗^L f⁻¹K)` of Stacks 0B56 of `ringedToposHom (ULift Λ) f`.
 -/
 
+attribute [local instance]
+  Stacks.Cohomology.RingedSiteHomReadings.hasLeftDerivedFunctor_toRingedToposSiteHom
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.hasLeftDerivedFunctor_ringedToposHom
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.isEquivalence_smallModelDerivedPullback
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,11 +85,6 @@ comparison of the two small models. -/
 abbrev etaleModulesDerivedComparison (X : Scheme.{u}) :
     DerivedCategory (EtaleModules.{u, 0} Λ X) ⥤ DerivedModules (ULift.{u + 1} Λ) X :=
   (etaleDerivedEquivalence.{u, 0} Λ X).functor ⋙ smallModelDerivedPullback Λ X
-
-/-- The comparison is an equivalence. -/
-instance isEquivalence_etaleModulesDerivedComparison (X : Scheme.{u}) :
-    (etaleModulesDerivedComparison Λ X).IsEquivalence :=
-  inferInstance
 
 /-- The tensor product of sheaves of `Λ̲`-modules on `AsSmall X.Etale` is additive in the first
 variable. -/

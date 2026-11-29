@@ -189,7 +189,7 @@ theorem preimage_le (W : Opens D.S'.carrier) :
 /-- The transpose of the ideal map, on sections: it sends a section `j` of `𝒥` to the section of
 the ideal of `i` whose image in `𝒪_{X'}` is `f'^♯(j)`. -/
 theorem idealι_homEquiv_idealMap (W : Opens D.S'.carrier) (j : D.idealJ.val.obj (op W)) :
-    idealι D.i _ (((modulePullbackPushforwardAdjunction D.f').homEquiv _ _ D.idealMap.1).val.app
+    idealι D.i _ (((modulePullbackPushforwardAdjunction D.f').homEquiv _ _ D.idealMap.val).val.app
         (op W) j) = D.f'.hom.c.app (op W) (idealι D.t W j) :=
   congrArg (fun k => k.val.app (op W) j) (homEquiv_idealMap_comp_idealι D)
 
@@ -226,20 +226,20 @@ the image `f'^♯(j)` in `𝒪_{X'}` is the section corresponding through `κ` t
 that the transpose of `c` attaches to `j`. -/
 theorem firstOrderIdealMap_eq_iff
     (c : (modulePullback D.f).obj ((modulePullback D.t).obj D.idealJ) ⟶ G) :
-    (D.firstOrderIdealMap hi ht).1 ≫ κ.hom = (modulePushforward D.i).map c ↔
+    (D.firstOrderIdealMap hi ht).val ≫ κ.hom = (modulePushforward D.i).map c ↔
       ∀ (W : Opens D.S'.carrier) (j : D.idealJ.val.obj (op W)),
         D.f'.hom.c.app (op W) (idealι D.t W j) =
           layerIdealIncl D.i G κ ((Opens.map D.f'.hom.base).obj W)
             (mres G (D.preimage_le W) (dtApp D.f D.t c W j)) := by
   have hepi : Epi (D.firstOrderSurjection hi ht) := D.firstOrderSurjection_epi hi ht
-  have hstep : (D.firstOrderIdealMap hi ht).1 ≫ κ.hom = (modulePushforward D.i).map c ↔
-      (modulePullbackPushforwardAdjunction D.f').homEquiv _ _ (D.idealMap.1 ≫ κ.hom) =
+  have hstep : (D.firstOrderIdealMap hi ht).val ≫ κ.hom = (modulePushforward D.i).map c ↔
+      (modulePullbackPushforwardAdjunction D.f').homEquiv _ _ (D.idealMap.val ≫ κ.hom) =
         (modulePullbackPushforwardAdjunction D.f').homEquiv _ _
           (D.firstOrderSurjection hi ht ≫ (modulePushforward D.i).map c) := by
     rw [Equiv.apply_eq_iff_eq]
-    have e : D.idealMap.1 ≫ κ.hom =
-        D.firstOrderSurjection hi ht ≫ (D.firstOrderIdealMap hi ht).1 ≫ κ.hom := by
-      rw [← Category.assoc, (D.firstOrderIdealMap hi ht).2.1]
+    have e : D.idealMap.val ≫ κ.hom =
+        D.firstOrderSurjection hi ht ≫ (D.firstOrderIdealMap hi ht).val ≫ κ.hom := by
+      rw [← Category.assoc, (D.firstOrderIdealMap hi ht).property.1]
     rw [e]
     exact (cancel_epi _).symm
   rw [hstep, homEquiv_firstOrderSurjection_comp, Adjunction.homEquiv_naturality_right]

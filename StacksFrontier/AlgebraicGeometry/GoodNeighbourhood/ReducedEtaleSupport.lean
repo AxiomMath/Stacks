@@ -72,7 +72,7 @@ theorem etaleAt_of_inter_eq_support {P T Z : Scheme.{u}} (g : P ⟶ T) [IsReduce
   obtain ⟨m₁, hm₁⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support J
     (ZU.ι ≫ i)).2 (by
       rintro _ ⟨y, rfl⟩
-      have h : i (ZU.ι y) ∈ Set.range i.base ∩ (U : Set P) := ⟨⟨_, rfl⟩, y.2.1⟩
+      have h : i (ZU.ι y) ∈ Set.range i.base ∩ (U : Set P) := ⟨⟨_, rfl⟩, y.property.1⟩
       rw [hU] at h
       exact h.1)
   have hm₁r : Set.range m₁.base ⊆ Set.range JU.ι.base := by
@@ -80,7 +80,7 @@ theorem etaleAt_of_inter_eq_support {P T Z : Scheme.{u}} (g : P ⟶ T) [IsReduce
     rw [Scheme.Opens.range_ι]
     change J.subschemeι (m₁ y) ∈ U'
     rw [← Scheme.Hom.comp_apply, hm₁]
-    exact y.2
+    exact y.property
   let m₁' : ZU.toScheme ⟶ JU.toScheme := IsOpenImmersion.lift JU.ι m₁ hm₁r
   have hm₁' : m₁' ≫ JU.ι = m₁ := IsOpenImmersion.lift_fac _ _ _
   -- `JU ⟶ Z`
@@ -89,7 +89,7 @@ theorem etaleAt_of_inter_eq_support {P T Z : Scheme.{u}} (g : P ⟶ T) [IsReduce
       rintro _ ⟨y, rfl⟩
       rw [Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
       have h : J.subschemeι (JU.ι y) ∈ (J.support : Set P) ∩ (U : Set P) :=
-        ⟨by rw [← J.range_subschemeι]; exact ⟨_, rfl⟩, y.2.1⟩
+        ⟨by rw [← J.range_subschemeι]; exact ⟨_, rfl⟩, y.property.1⟩
       rw [← hU] at h
       exact h.1)
   have hk : i.ker ≤ (JU.ι ≫ J.subschemeι).ker := by
@@ -103,7 +103,7 @@ theorem etaleAt_of_inter_eq_support {P T Z : Scheme.{u}} (g : P ⟶ T) [IsReduce
     rw [Scheme.Opens.range_ι]
     change i (m₂ y) ∈ U'
     rw [← Scheme.Hom.comp_apply, hm₂]
-    exact y.2
+    exact y.property
   let m₂' : JU.toScheme ⟶ ZU.toScheme := IsOpenImmersion.lift ZU.ι m₂ hm₂r
   have hm₂' : m₂' ≫ ZU.ι = m₂ := IsOpenImmersion.lift_fac _ _ _
   have h12 : m₁' ≫ m₂' = 𝟙 _ := by

@@ -123,20 +123,20 @@ theorem exists_isAffine_etale_dominating (f : X ⟶ Y) [UniversalHomeomorphism f
   -- the images of the pieces of `V₁ ×_Y X` over the affine opens of `V₁` cover `U`
   set h₁ : pullback v₁ f ⟶ U := (pullbackSymmetry v₁ f).hom ≫ h₀ with hh₁def
   set S : V₁.affineOpens → Set U := fun A ↦
-    h₁.base '' ((pullback.fst v₁ f ⁻¹ᵁ A.1 : (pullback v₁ f).Opens) : Set _) with hSdef
+    h₁.base '' ((pullback.fst v₁ f ⁻¹ᵁ A.val : (pullback v₁ f).Opens) : Set _) with hSdef
   have hSopen : ∀ A, IsOpen (S A) :=
-    fun A ↦ h₁.isOpenMap _ (pullback.fst v₁ f ⁻¹ᵁ A.1 : (pullback v₁ f).Opens).2
+    fun A ↦ h₁.isOpenMap _ (pullback.fst v₁ f ⁻¹ᵁ A.val : (pullback v₁ f).Opens).is_open'
   have hcov : (Set.univ : Set U) ⊆ ⋃ A : V₁.affineOpens, S A := by
     intro u _
-    obtain ⟨z, hz⟩ := ‹Surjective h₁›.1 u
+    obtain ⟨z, hz⟩ := ‹Surjective h₁›.surj u
     obtain ⟨A, hA, hzA, -⟩ := exists_isAffineOpen_mem_and_subset (X := V₁)
       (x := (pullback.fst v₁ f).base z) (U := ⊤) (TopologicalSpace.Opens.mem_top _)
     exact Set.mem_iUnion.2 ⟨⟨A, hA⟩, ⟨z, hzA, hz⟩⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover S hSopen hcov
   -- the affine scheme étale over `Y` built from a finite subfamily
   set Xs : {A : V₁.affineOpens // A ∈ s} → Scheme.{u} :=
-    fun j ↦ (j.1.1 : V₁.Opens).toScheme with hXsdef
-  set c : (∐ Xs) ⟶ V₁ := Sigma.desc fun j ↦ (j.1.1 : V₁.Opens).ι with hcdef
+    fun j ↦ (j.val.val : V₁.Opens).toScheme with hXsdef
+  set c : (∐ Xs) ⟶ V₁ := Sigma.desc fun j ↦ (j.val.val : V₁.Opens).ι with hcdef
   have : IsZariskiLocalAtSource (@Etale : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale)
   have hcEt : Etale c := IsZariskiLocalAtSource.sigmaDesc fun j ↦ inferInstance
@@ -146,7 +146,7 @@ theorem exists_isAffine_etale_dominating (f : X ⟶ Y) [UniversalHomeomorphism f
   · -- surjectivity
     intro u
     obtain ⟨A, hAs, z, hzA, hzu⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ u))
-    have hci : Sigma.ι Xs ⟨A, hAs⟩ ≫ c = (A.1 : V₁.Opens).ι := by
+    have hci : Sigma.ι Xs ⟨A, hAs⟩ ≫ c = (A.val : V₁.Opens).ι := by
       rw [hcdef]
       exact Sigma.ι_comp_desc _ _
     have hcy : c.base ((Sigma.ι Xs ⟨A, hAs⟩).base ⟨(pullback.fst v₁ f).base z, hzA⟩)

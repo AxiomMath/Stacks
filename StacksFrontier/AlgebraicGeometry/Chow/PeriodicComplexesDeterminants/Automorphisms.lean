@@ -120,7 +120,7 @@ private theorem periodicGamma_compare_equiv_zero
   have hnZ : moduleLength R Z = 0 := moduleLength_range_zero
   let zseq : AdmissibleSequence R Z :=
     ⟨fun i => Fin.elim0 (hnZ ▸ i), fun i _ _ ↦ Fin.elim0 (hnZ ▸ i)⟩
-  have hzspan : Submodule.span R (Set.range zseq.1) = ⊤ := by
+  have hzspan : Submodule.span R (Set.range zseq.val) = ⊤ := by
     refine top_unique fun x _ ↦ ?_
     rw [Subsingleton.elim x 0]
     exact Submodule.zero_mem _
@@ -131,7 +131,7 @@ private theorem periodicGamma_compare_equiv_zero
     constructor
     · exact fun x y hxy ↦ e.injective (congrArg Subtype.val hxy)
     · intro y
-      obtain ⟨x, hx⟩ := LinearMap.mem_range.mp y.2
+      obtain ⟨x, hx⟩ := LinearMap.mem_range.mp y.property
       exact ⟨x, Subtype.ext hx⟩
   let er : M ≃ₗ[R] E := LinearEquiv.ofBijective e.rangeRestrict herange
   let mObj : FiniteLengthModuleIso.{u, v} R := ⟨⟨ModuleCat.of R M, hM⟩⟩
@@ -141,11 +141,11 @@ private theorem periodicGamma_compare_equiv_zero
   let DF := determinantFunctor.{u, v} R
   let yseq : AdmissibleSequence R E :=
     ⟨fun i => erMor.iso.hom.hom.hom
-        (xseq.1 (Fin.cast (DF.map_length erMor).symm i)),
+        (xseq.val (Fin.cast (DF.map_length erMor).symm i)),
       DF.map_admissible erMor xseq⟩
   let eseq : AdmissibleSequence R M :=
     ⟨fun i => eMor.iso.hom.hom.hom
-        (xseq.1 (Fin.cast (DF.map_length eMor).symm i)),
+        (xseq.val (Fin.cast (DF.map_length eMor).symm i)),
       DF.map_admissible eMor xseq⟩
   have hmapY := DF.map_symbol erMor xseq
   have hyne : symbol yseq ≠ 0 := by
@@ -161,8 +161,8 @@ private theorem periodicGamma_compare_equiv_zero
   have hmapE := DF.map_symbol eMor xseq
   let F := DF.mapLinearEquiv eMor
   let lift : Fin (moduleLength R E) → M := fun i =>
-    xseq.1 (Fin.cast (DF.map_length erMor).symm i)
-  have hlift : ∀ i, e.rangeRestrict (lift i) = yseq.1 i := fun _ ↦ rfl
+    xseq.val (Fin.cast (DF.map_length erMor).symm i)
+  have hlift : ∀ i, e.rangeRestrict (lift i) = yseq.val i := fun _ ↦ rfl
   let i10 := Z.subtype
   let p10 := e.rangeRestrict
   have hi10 : Function.Injective i10 := Submodule.injective_subtype Z
@@ -183,23 +183,23 @@ private theorem periodicGamma_compare_equiv_zero
   have h01 := determinantExactSequenceMap_spec i01 p01 hi01 hp01 hip01 hE hM hZ
   obtain ⟨hlen10, hadm10, hval10⟩ := h10 zseq yseq hzne hyne lift hlift
   have hseq10 :
-      (⟨fun a ↦ Fin.append (fun b ↦ i10 (zseq.1 b)) lift (Fin.cast hlen10 a),
+      (⟨fun a ↦ Fin.append (fun b ↦ i10 (zseq.val b)) lift (Fin.cast hlen10 a),
         hadm10⟩ : AdmissibleSequence R M) = xseq := by
     apply Subtype.ext
     funext a
-    change Fin.append (fun b ↦ i10 (zseq.1 b)) lift (Fin.cast hlen10 a) = xseq.1 a
+    change Fin.append (fun b ↦ i10 (zseq.val b)) lift (Fin.cast hlen10 a) = xseq.val a
     rw [Fin.append_left_nil _ _ hnZ]
     simp [lift]
   obtain ⟨hlen01, hadm01, hval01⟩ := h01 yseq zseq hyne hzne
     (fun i => Fin.elim0 (hnZ ▸ i)) (by intro i; exact Fin.elim0 (hnZ ▸ i))
   have hseq01 :
-      (⟨fun a ↦ Fin.append (fun b ↦ i01 (yseq.1 b))
+      (⟨fun a ↦ Fin.append (fun b ↦ i01 (yseq.val b))
           (fun i => Fin.elim0 (hnZ ▸ i)) (Fin.cast hlen01 a), hadm01⟩ :
         AdmissibleSequence R M) = eseq := by
     apply Subtype.ext
     funext a
-    change Fin.append (fun b ↦ i01 (yseq.1 b))
-        (fun i => Fin.elim0 (hnZ ▸ i)) (Fin.cast hlen01 a) = eseq.1 a
+    change Fin.append (fun b ↦ i01 (yseq.val b))
+        (fun i => Fin.elim0 (hnZ ▸ i)) (Fin.cast hlen01 a) = eseq.val a
     rw [Fin.append_right_nil _ _ hnZ]
     rfl
   have hgen :

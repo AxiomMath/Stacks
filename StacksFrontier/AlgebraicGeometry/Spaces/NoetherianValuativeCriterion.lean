@@ -206,7 +206,7 @@ structure DiscreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   /-- The morphism of the site from the field-valued point to the valuation spectrum. -/
   genericToValuation : generic.siteObject ⟶
     valuationObject B S hS valuationRing valuation_contained toBase
-  genericToValuation_spec : genericToValuation.left.1 =
+  genericToValuation_spec : genericToValuation.left.hom =
     Scheme.Spec.map (CommRingCat.ofHom (algebraMap valuationRing generic.carrier)).op
   /-- The valuation-ring-valued point of the target. -/
   toTarget : yoneda.obj (valuationObject B S hS valuationRing valuation_contained toBase) ⟶ Y
@@ -227,7 +227,7 @@ structure DiscreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ 
         (e : generic.carrier ≃+* ((BigFppfOver.toScheme B S hS).obj U).residueField u)
         (t : generic.siteObject ⟶ U),
         IsEtale B S hS a ∧
-          t.left.1 = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
+          t.left.hom = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
               ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u ∧
             a.app (Opposite.op generic.siteObject) t = generic.value
   /-- The image of the field-valued point differs from the chosen point as soon as the chosen
@@ -260,7 +260,7 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
     (U := ⊤) (x := pointsToScheme B S hS V v) (by simp)
   let Usite : B.Schemes :=
     ⟨(U : Scheme), (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj V) U).trans_lt
-      V.left.2⟩
+      V.left.property⟩
   let i : Usite ⟶ V.left := ObjectProperty.homMk U.ι
   let Vaff : BigFppfOver B S hS := Over.mk (i ≫ V.hom)
   let j : Vaff ⟶ V := Over.homMk i
@@ -295,14 +295,14 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
   have hsqaff : IsPullback paff qaff aaffₛ fₛ :=
     AlgebraicSpaces.isPullback_fiberProduct B S hS aaffₛ fₛ
   have hclosure (s : Set (points B S hS X)) (hs : y ∈ closure (pointsMap B S hS X f '' s)) :
-      vAff ∈ closure (pointsMap B S hS Paff.1 paff.hom ''
-        (pointsMap B S hS Paff.1 qaff.hom ⁻¹' s)) :=
+      vAff ∈ closure (pointsMap B S hS Paff.obj paff.hom ''
+        (pointsMap B S hS Paff.obj qaff.hom ⁻¹' s)) :=
     mem_closure_image_of_isOpenMap
       (pointsMap B S hS (yoneda.obj Vaff) aaff) (pointsMap B S hS X f)
-      (pointsMap B S hS Paff.1 paff.hom) (pointsMap B S hS Paff.1 qaff.hom)
+      (pointsMap B S hS Paff.obj paff.hom) (pointsMap B S hS Paff.obj qaff.hom)
       (isOpenMap_pointsMap_of_isEtale B S hS aaff hVaff hY hEtaleAaff)
       (exists_point_of_isPullback B S hS hsqaff) hs hvAffY
-  have hpAffClosure : vAff ∈ closure (Set.range (pointsMap B S hS Paff.1 paff.hom)) := by
+  have hpAffClosure : vAff ∈ closure (Set.range (pointsMap B S hS Paff.obj paff.hom)) := by
     simpa [Set.range] using hclosure Set.univ (by simpa [Set.range] using hy)
   -- A quasi-compact affine étale chart of the fibre product.
   have hid (P : MorphismProperty Scheme.{u}) (hP : ∀ ⦃X Y⦄ (g : X ⟶ Y), IsIso g → P g)
@@ -315,19 +315,19 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
       hid @Surjective (fun _ _ _ _ ↦ inferInstance) Vaff, ?_⟩
     intro U' φ hφ
     simpa using hφ
-  have hPaffqc : IsQuasiCompactSpace B S hS Paff.1 :=
+  have hPaffqc : IsQuasiCompactSpace B S hS Paff.obj :=
     hFinite.2 (yoneda.obj Vaff) hVaff hVaffqc aaff
   obtain ⟨W, b, hWaff, hbSurj, hbEtale⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Paff.1
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Paff.obj
       Paff.property).mp hPaffqc
   have hW := isAlgebraicSpace_yoneda B S hS W
   let g : yoneda.obj W ⟶ yoneda.obj Vaff := b ≫ paff.hom
   have hbSurjPoints : Function.Surjective (pointsMap B S hS (yoneda.obj W) b) :=
-    (surjective_iff_surjective_pointsMap B S hS Paff.1 Paff.property W b).mp hbSurj
+    (surjective_iff_surjective_pointsMap B S hS Paff.obj Paff.property W b).mp hbSurj
   have hrange : Set.range (pointsMap B S hS (yoneda.obj W) g) =
-      Set.range (pointsMap B S hS Paff.1 paff.hom) := by
+      Set.range (pointsMap B S hS Paff.obj paff.hom) := by
     rw [show (pointsMap B S hS (yoneda.obj W) g) =
-      pointsMap B S hS Paff.1 paff.hom ∘ pointsMap B S hS (yoneda.obj W) b from
+      pointsMap B S hS Paff.obj paff.hom ∘ pointsMap B S hS (yoneda.obj W) b from
       pointsMap_comp B S hS (yoneda.obj W) b paff.hom, hbSurjPoints.range_comp]
   have hvWClosure : vAff ∈ closure (Set.range (pointsMap B S hS (yoneda.obj W) g)) := by
     rwa [hrange]
@@ -381,7 +381,7 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
           pointsToScheme B S hS W z = d.genericPoint := by
     by_cases H : y ∈ closure (pointsMap B S hS X f '' s)
     · have hP := hclosure s H
-      have hsub : pointsMap B S hS Paff.1 paff.hom '' (pointsMap B S hS Paff.1 qaff.hom ⁻¹' s) ⊆
+      have hsub : pointsMap B S hS Paff.obj paff.hom '' (pointsMap B S hS Paff.obj qaff.hom ⁻¹' s) ⊆
           pointsMap B S hS (yoneda.obj W) g '' (pointsMap B S hS (yoneda.obj W) cX ⁻¹' s) := by
         rintro _ ⟨π, hπ, rfl⟩
         obtain ⟨z, rfl⟩ := hbSurjPoints π
@@ -464,7 +464,7 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
       apply ObjectProperty.hom_ext
       change Scheme.Spec.map
           (CommRingCat.ofHom (algebraMap dvr.valuationRing dvr.fractionField)).op ≫
-            dvr.toTarget ≫ Vaff.hom.1 = dvr.toSource ≫ W.hom.1
+            dvr.toTarget ≫ Vaff.hom.hom = dvr.toSource ≫ W.hom.hom
       rw [← Category.assoc, dvr.commutes, Category.assoc]
       exact dvr.toSource ≫= congrArg (fun t ↦ t.hom) (Over.w e))
   have hgenericClass : generic.class B S hS X = x := by
@@ -622,7 +622,7 @@ theorem exists_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ
       (A_contained : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
       (j : K.siteObject ⟶ valuationObject B S hS A A_contained s)
       (g : yoneda.obj (valuationObject B S hS A A_contained s) ⟶ Y),
-      j.left.1 = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A K.carrier)).op ∧
+      j.left.hom = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A K.carrier)).op ∧
       yoneda.map j ≫ g = yonedaEquiv.symm K.value ≫ f ∧
       pointsMap B S hS (yoneda.obj (valuationObject B S hS A A_contained s)) g
           ((schemePointRepresentative B S hS (valuationObject B S hS A A_contained s)
@@ -638,7 +638,7 @@ theorem exists_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ
           (e : K.carrier ≃+* ((BigFppfOver.toScheme B S hS).obj U).residueField u)
           (t : K.siteObject ⟶ U),
           IsEtale B S hS a ∧
-            t.left.1 = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
+            t.left.hom = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
                 ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u ∧
               a.app (Opposite.op K.siteObject) t = K.value) := by
   obtain ⟨d⟩ := nonempty_discreteValuationSpecialization B S hS f X_isAlgebraicSpace

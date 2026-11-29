@@ -100,6 +100,10 @@ The boundedness of the Koszul complex is `isZero_koszulPowerComplex_X_of_lt` of
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -295,17 +299,20 @@ end Koszul
 
 /-! ## The derived internal Hom out of the Koszul complex is the internal Hom complex -/
 
+/- This section has no variables `[HasSheafify X.J AddCommGrpCat.{u}]` and
+`[HasWeakSheafify X.J CommRingCat.{u}]`, which its declarations do not take. An `omit` of them
+does not suffice: the abelian structure of `𝒪`-modules is Mathlib's `SheafOfModules.instAbelian`,
+whose `HasSheafify` argument instance search reads off the section variable while it is in scope,
+and the type of the variable `[HasDerivedCategory ...]`, of the complex `L` and of
+`koszulDerivedSheafHomComplexIso` would then mention it. -/
 section Representation
 
 variable (X : RingedSite.{u, u, u})
-  [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasWeakSheafify X.J CommRingCat.{u}]
   [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   (D : DerivedInternalHom.{u, d} X) {r : ℕ}
   (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
-omit [HasSheafify X.J AddCommGrpCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **[Stacks, Tag 08JH] at a Koszul source.** The canonical comparison from the class of the
 internal Hom complex `SheafHom•_𝒪(K^n, L)` to the derived internal Hom `R𝑆heafHom_𝒪(K^n, L)` is
 invertible, for every complex `L` of `𝒪`-modules. The Koszul complex is bounded with every term

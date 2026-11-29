@@ -176,8 +176,8 @@ public theorem exists_finite_affine_standardSyntomic_refinement
   let data (t : T) :=
     ((syntomicAt_tfae (U.f (i t)) (y t)
       ⟨⊤, isAffineOpen_top T⟩ (by simp)).out 1 2).mp (hU.1 (i t) (y t))
-  let W (t : T) : (U.X (i t)).Opens := (data t).choose.1
-  let hW (t : T) : IsAffineOpen (W t) := (data t).choose.2
+  let W (t : T) : (U.X (i t)).Opens := (data t).choose.val
+  let hW (t : T) : IsAffineOpen (W t) := (data t).choose.property
   let hxW (t : T) : y t ∈ W t := (data t).choose_spec.1
   let hWT (t : T) : W t ≤ (U.f (i t)) ⁻¹ᵁ (⊤ : T.Opens) := (data t).choose_spec.2.1
   let : ∀ t : T, IsAffine (W t).toScheme := hW
@@ -199,30 +199,30 @@ public theorem exists_finite_affine_standardSyntomic_refinement
     exact ⟨y t, hxW t, hy t⟩
   obtain ⟨s, hsU⟩ := CompactSpace.elim_nhds_subcover
     (fun t : T => Set.range (g t)) (fun t => (hopen t).mem_nhds (hmem t))
-  have hs : ∀ t : T, ∃ q : s, t ∈ Set.range (g q.1) := by
+  have hs : ∀ t : T, ∃ q : s, t ∈ Set.range (g q.val) := by
     intro t
     have ht : t ∈ (⊤ : Set T) := trivial
     rw [← hsU, Set.mem_iUnion] at ht
     rcases ht with ⟨q, _, ⟨hq, rfl⟩, hqt⟩
     exact ⟨⟨q, hq⟩, hqt⟩
-  have hstdg (q : s) : IsStandardSyntomic (g q.1) :=
-    standardSyntomic_from_resLE (U.f (i q.1)) (W q.1) (hW q.1) (hWT q.1) (hstd q.1)
+  have hstdg (q : s) : IsStandardSyntomic (g q.val) :=
+    standardSyntomic_from_resLE (U.f (i q.val)) (W q.val) (hW q.val) (hWT q.val) (hstd q.val)
   let V : T.AffineCover.{u} (@Syntomic.{u}) :=
     { I₀ := s
-      X q := Γ(U.X (i q.1), W q.1)
-      f q := g q.1
+      X q := Γ(U.X (i q.val), W q.val)
+      f q := g q.val
       idx t := (hs t).choose
       covers t := (hs t).choose_spec
       map_prop q := syntomic_of_standardSyntomic (hstdg q) }
   let refinement : V.cover.toPreZeroHypercover.Hom U :=
-    { s₀ q := i q.1
-      h₀ q := (hW q.1).fromSpec
+    { s₀ q := i q.val
+      h₀ q := (hW q.val).fromSpec
       w₀ q := rfl }
   refine ⟨V, refinement, ?_, ?_, ?_⟩
   · dsimp [V]
     infer_instance
   · exact hstdg
   · intro q
-    exact (inferInstance : IsOpenImmersion (hW q.1).fromSpec)
+    exact (inferInstance : IsOpenImmersion (hW q.val).fromSpec)
 
 end AlgebraicGeometry

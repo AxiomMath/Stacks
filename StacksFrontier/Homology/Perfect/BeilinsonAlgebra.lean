@@ -456,7 +456,7 @@ private lemma diagonalRow_isCompact_small
   have : Projective (ModuleCat.of R (Shrink.{v} row)) :=
     ModuleCat.projective_of_categoryTheory_projective _
   have : IsCompactObject.{v} (ModuleCat.of R (Shrink.{v} row)) :=
-    CompactSupport.moduleCat_isCompactObject_of_finite inferInstance
+    CompactSupport.moduleCat_isCompactObject_of_finite (R := R) (M := Shrink.{v} row) inferInstance
   exact StacksDraft.Perfect.isCompactObject_derived_single _ 0
 
 private def VanishesAtLE (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M]
@@ -675,7 +675,7 @@ private lemma diagonalSimple_isCompact_of_compact_successors
       (f := rowEquiv.toLinearMap.comp (LinearMap.ker φ).subtype)
       (rowEquiv.injective.comp (LinearMap.ker φ).subtype_injective)
   let : HasCoproducts.{v} (DerivedCategory (ModuleCat.{v} R)) :=
-    fun J => hasCoproductsOfShape_derivedCategory J
+    ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
   have hkerCompact : IsCompactObject.{v} ((DerivedCategory.singleFunctor
       (ModuleCat.{v} R) 0).obj (ModuleCat.of R (LinearMap.ker φ))) :=
     isCompactObject_single_of_isFiniteLength_of_vanishesAtLE
@@ -740,7 +740,7 @@ private lemma diagonalSimple_isCompact_by_induction
     h (n - i.val) i rfl N hN
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       intro i hi N instAdd instModule instSimple hN
       apply diagonalSimple_isCompact_of_vanishesAtLE k n i N hN
       intro j hij M instAdd' instModule' instSimple' hV
@@ -768,7 +768,7 @@ private lemma diagonalFiniteLength_single_isCompact
         (ModuleCat.of ((beilinsonAlgebra k n)ᵐᵒᵖ) M)) := by
   let : HasCoproducts.{v} (DerivedCategory
       (ModuleCat.{v} ((beilinsonAlgebra k n)ᵐᵒᵖ))) :=
-    fun J => hasCoproductsOfShape_derivedCategory J
+    ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
   exact isCompactObject_single_of_isFiniteLength hM
     (fun N _ _ _ => diagonalSimple_isCompact k n N)
 
@@ -856,7 +856,7 @@ private lemma concentratedFiniteCohom_isCompact
       ((DerivedCategory.homologyFunctor (ModuleCat.{v} (beilinsonAlgebra k n)ᵐᵒᵖ) a).obj K))) :
     IsCompactObject.{v} K := by
   let : HasCoproducts.{v} (DerivedCategory (ModuleCat.{v} (beilinsonAlgebra k n)ᵐᵒᵖ)) :=
-    fun J => hasCoproductsOfShape_derivedCategory J
+    ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
   let R := (beilinsonAlgebra k n)ᵐᵒᵖ
   let H := DerivedCategory.homologyFunctor (ModuleCat.{v} R) a
   let F := ModuleCat.restrictScalars (algebraMap k R)
@@ -885,14 +885,14 @@ private lemma boundedFiniteCohom_isCompact
   let H := DerivedCategory.homologyFunctor (ModuleCat.{v} R)
   let F := ModuleCat.restrictScalars (algebraMap k R)
   let : HasCoproducts.{v} (DerivedCategory (ModuleCat.{v} R)) :=
-    fun J => hasCoproductsOfShape_derivedCategory J
+    ⟨fun J => hasCoproductsOfShape_derivedCategory J⟩
   suffices h : ∀ d : ℕ, ∀ (K : DerivedCategory (ModuleCat.{v} R))
       (a b : ℤ), [K.IsGE a] → [K.IsLE b] → a ≤ b → b - a = (d : ℤ) →
       (∀ i : ℤ, Module.Finite k (F.obj ((H i).obj K))) → IsCompactObject.{v} K from
     h (Int.toNat (b - a)) K a b hab (by omega) hfinite
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
       intro K a b hGE hLE hab hd hfinite
       by_cases hab' : a = b
       · subst b

@@ -156,7 +156,7 @@ public theorem coe_smul_piece₀ (i : ℕ) (c : 𝒜 0) (x : piece₀ 𝒜 i) :
 /-- A homogeneous piece of `𝒜`, reindexed as a submodule over the degree-zero part. The carrier
 sets agree, so this is the identity on elements. -/
 public def toPiece₀ (i : ℕ) : (𝒜 i) →+ (piece₀ 𝒜 i) where
-  toFun y := ⟨(y : A), y.2⟩
+  toFun y := ⟨(y : A), y.property⟩
   map_zero' := rfl
   map_add' _ _ := rfl
 
@@ -167,7 +167,7 @@ public theorem coe_toPiece₀ (i : ℕ) (y : 𝒜 i) : (toPiece₀ 𝒜 i y : A)
 /-- The image `1 ⊗ₜ x` of a degree-`i` element lies in the degree-`i` piece of the base change. -/
 private theorem one_tmul_mem_grading (i : ℕ) (x : piece₀ 𝒜 i) :
     ((1 : S) ⊗ₜ[R] (x : A)) ∈ grading 𝒜 S i :=
-  Submodule.tmul_mem_baseChange_of_mem 1 ((mem_piece₀ 𝒜 i _).mp x.2)
+  Submodule.tmul_mem_baseChange_of_mem 1 ((mem_piece₀ 𝒜 i _).mp x.property)
 
 /-- Multiplication `x ↦ s * (1 ⊗ₜ x)` of a fixed degree-zero element `s` of the base change by
 the image of a degree-`i` element of `𝒜`. -/
@@ -216,7 +216,7 @@ public theorem num_mem (i : ℕ) (u : (grading 𝒜 S 0) ⊗[𝒜 0] (piece₀ �
   induction u using TensorProduct.inductionOn with
   | tmul s x =>
       rw [num_tmul]
-      exact mul_mem_of_mem_zero (grading 𝒜 S) s.2 (one_tmul_mem_grading 𝒜 S i x)
+      exact mul_mem_of_mem_zero (grading 𝒜 S) s.property (one_tmul_mem_grading 𝒜 S i x)
   | add u v hu hv => simpa only [map_add] using add_mem hu hv
 
 /-- The degree-zero scalar `s ⊗ₜ 1` tensored with a degree-`i` element of `𝒜`. -/
@@ -282,7 +282,7 @@ public theorem exists_numInv_eq_tmul (i : ℕ) (σ : S ⊗[R] (𝒜 0)) (x : pie
   induction σ using TensorProduct.inductionOn with
   | tmul s c =>
       have hcx : (c : A) * (x : A) ∈ 𝒜 i := by
-        exact mul_mem_of_mem_zero 𝒜 c.2 ((mem_piece₀ 𝒜 i _).mp x.2)
+        exact mul_mem_of_mem_zero 𝒜 c.property ((mem_piece₀ 𝒜 i _).mp x.property)
       refine ⟨s ⊗ₜ[R] ⟨(c : A) * (x : A), hcx⟩, ?_⟩
       have h1 : (𝒜 0).toBaseChange S (s ⊗ₜ[R] c) = c • tmulOne 𝒜 S s :=
         Subtype.ext (by
@@ -300,7 +300,7 @@ public theorem numInv_surjective (i : ℕ) : Function.Surjective (numInv 𝒜 S 
   intro u
   induction u using TensorProduct.inductionOn with
   | tmul s x =>
-      obtain ⟨σ, hσ⟩ := (𝒜 0).toBaseChange_surjective' S s.2
+      obtain ⟨σ, hσ⟩ := (𝒜 0).toBaseChange_surjective' S s.property
       obtain ⟨w, hw⟩ := exists_numInv_eq_tmul 𝒜 S i σ x
       exact ⟨w, by rw [hw]; congr 1; exact Subtype.ext hσ⟩
   | add u v hu hv =>
@@ -331,7 +331,7 @@ public def awayAlgMap (ha : a ∈ 𝒜 d) :
     Away 𝒜 a →ₐ[𝒜 0] Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) :=
   { awayMap 𝒜 S a with
     commutes' := fun c => by
-      have hc : (c : A) ∈ 𝒜 (0 • d) := by rw [zero_nsmul]; exact c.2
+      have hc : (c : A) ∈ 𝒜 (0 • d) := by rw [zero_nsmul]; exact c.property
       rw [← awayMk_zero_eq_algebraMap 𝒜 ha c hc]
       change awayMap 𝒜 S a (Away.mk 𝒜 ha 0 (c : A) hc) = _
       rw [awayMap_mk 𝒜 S ha 0 (c : A) hc]
@@ -380,7 +380,7 @@ public theorem chartMap_lTensor_mkLin (ha : a ∈ 𝒜 d) (n : ℕ)
   | tmul s x =>
       have hx := one_tmul_mem_grading 𝒜 S (n • d) x
       rw [LinearMap.lTensor_tmul, chartMap_tmul, mkLin_apply,
-        awayMap_mk 𝒜 S ha n (x : A) ((mem_piece₀ 𝒜 (n • d) _).mp x.2)]
+        awayMap_mk 𝒜 S ha n (x : A) ((mem_piece₀ 𝒜 (n • d) _).mp x.property)]
       exact (awayMk_smul_zero (grading 𝒜 S) (tmul_one_mem 𝒜 S ha) n s
         ((1 : S) ⊗ₜ[R] (x : A)) (num 𝒜 S (n • d) (s ⊗ₜ[𝒜 0] x)) hx hv rfl).symm
   | add w₁ w₂ h₁ h₂ =>

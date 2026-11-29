@@ -66,7 +66,6 @@ private def homologyMapFunctorIso {A : Type u} [CommRing A]
     (fun f => ShortComplex.mapHomologyIso_hom_naturality
       ((HomologicalComplex.shortComplexFunctor _ _ i).map f) G)
 
-set_option backward.isDefEq.respectTransparency false in
 private def leftDerivedCompIso {A : Type u} [CommRing A]
     (F G H : ModuleCat.{u} A ⥤ ModuleCat.{u} A)
     [F.Additive] [G.Additive] [H.Additive] [G.PreservesHomology]
@@ -110,7 +109,6 @@ private def torTensorFlatIso {A : Type u} [CommRing A]
         simp only [whiskerLeft_comp, Category.assoc])
   exact leftDerivedCompIso _ _ _ e i
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tor_tensor_flat_proZero
     (A : Type u) [CommRing A] [IsNoetherianRing A]
     (I : Ideal A) (M N : ModuleCat.{u} A)

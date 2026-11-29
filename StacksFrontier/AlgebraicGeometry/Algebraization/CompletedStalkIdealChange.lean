@@ -85,13 +85,13 @@ public theorem exists_linearEquiv_limit_of_isAdicComplete {J : Ideal A} {L : Typ
     | zero => simp
     | succ n =>
       rw [← hker n]
-      exact congrArg (fun z => z.1 n) hl
+      exact congrArg (fun z => z.val n) hl
   have hsurj' : Function.Surjective ψ₀ := by
     intro y
-    choose l hl using fun n => hsurj n (y.1 n)
-    have hstep : ∀ n, π n (l (n + 1)) = y.1 n := fun n => by
+    choose l hl using fun n => hsurj n (y.val n)
+    have hstep : ∀ n, π n (l (n + 1)) = y.val n := fun n => by
       rw [← hπ n, hl (n + 1)]
-      exact y.2 n
+      exact y.property n
     have hdiff : ∀ n, l n ≡ l (n + 1) [SMOD (J ^ n • (⊤ : Submodule A L))] := fun n => by
       have hk : l (n + 1) - l n ∈ J ^ (n + 1) • (⊤ : Submodule A L) := by
         rw [← hker n, LinearMap.mem_ker, map_sub, hstep, hl, sub_self]
@@ -106,7 +106,7 @@ public theorem exists_linearEquiv_limit_of_isAdicComplete {J : Ideal A} {L : Typ
           (Submodule.smul_mono_left (Ideal.pow_le_pow_right hmn)))
     obtain ⟨l₀, hl₀⟩ := IsPrecomplete.prec (inferInstance : IsPrecomplete J L) hcauchy
     refine ⟨l₀, Subtype.ext (funext fun n => ?_)⟩
-    change π n l₀ = y.1 n
+    change π n l₀ = y.val n
     have hmem : l (n + 1) - l₀ ∈ LinearMap.ker (π n) := by
       rw [hker n]
       exact SModEq.sub_mem.mp (hl₀ (n + 1))
@@ -375,7 +375,7 @@ public theorem completedStalkDepth_transfer (p : PrimeSpectrum (completedLocalRi
       (x : A₁) (z : W₁), Φ (x • z) = ε x • Φ z := by
     intro A D _ _ e S T hST A₁ A₂ _ _ _ _ _ _ W₁ W₂ _ _ _ _ _ _ _ _ ε hε Φ hΦ x z
     obtain ⟨a, s, rfl⟩ := IsLocalization.exists_mk'_eq S x
-    have hes : e (s : A) ∈ T := hST ▸ ⟨(s : A), s.2, rfl⟩
+    have hes : e (s : A) ∈ T := hST ▸ ⟨(s : A), s.property, rfl⟩
     have hunit : IsUnit (algebraMap D A₂ (e (s : A))) :=
       IsLocalization.map_units A₂ ⟨e (s : A), hes⟩
     refine (hunit.smul_left_cancel (α := A₂)).1 ?_
@@ -404,10 +404,10 @@ public theorem completedStalkDepth_transfer (p : PrimeSpectrum (completedLocalRi
           (LocalizedModule P.primeCompl N) := by
     intro A D _ _ e M _ _ N _ _ φ hφ p _ P _ hP
     have hmem : ∀ s : p.primeCompl, e (s : A) ∈ P.primeCompl := fun s =>
-      hP ▸ ⟨(s : A), s.2, rfl⟩
+      hP ▸ ⟨(s : A), s.property, rfl⟩
     have hsurj : ∀ t : P.primeCompl, ∃ s : A, s ∈ p.primeCompl ∧ e s = (t : D) := fun t => by
       have ht : (t : D) ∈ Submonoid.map (e : A →* D) p.primeCompl := by
-        rw [hP]; exact t.2
+        rw [hP]; exact t.property
       obtain ⟨s, hs, hst⟩ := ht
       exact ⟨s, hs, hst⟩
     let : Algebra A D := (e : A →+* D).toAlgebra

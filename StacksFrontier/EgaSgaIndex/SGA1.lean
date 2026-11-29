@@ -680,8 +680,8 @@ add_to_sga "1 V 4.1" "partial"
   CategoryTheory.PreGaloisCategory.instIsTopologicalGroupAutFunctorFintypeCat
 add_to_sga "1 V 4.2" CategoryTheory.Limits.HasFiniteColimits
 add_to_sga "1 V 4.2" CategoryTheory.Limits.PreservesFiniteColimits
-add_to_sga "1 V 4.2" CategoryTheory.rightExactFunctor
-add_to_sga "1 V 4.2" CategoryTheory.rightExactFunctor_iff
+add_to_sga "1 V 4.2" CategoryTheory.ObjectProperty.preservesFiniteColimits
+add_to_sga "1 V 4.2" CategoryTheory.ObjectProperty.preservesFiniteColimits_iff
 add_to_sga "1 V 5.1" "special case" CategoryTheory.FintypeCat.instGaloisCategoryActionFintypeCat
 add_to_sga "1 V 5.1" "special case" CategoryTheory.FintypeCat.instPreGaloisCategoryActionFintypeCat
 add_to_sga "1 V 5.1" CategoryTheory.GaloisCategory

@@ -390,7 +390,6 @@ private theorem not_surjective_on_xCycles (k : Type u) [CommRing k] [Nontrivial 
   rw [hfa, map_one] at hzero
   exact one_ne_zero hzero
 
-set_option backward.isDefEq.respectTransparency false in
 private def mapSingleConeIso {C : Type u} {D : Type v} [Category C] [Category D]
     [Abelian C] [Abelian D] (F : C ⥤ D) [F.Additive]
     {M : C} {N : D} (f : M ⟶ M) (g : N ⟶ N) (e : F.obj M ≅ N)
@@ -489,7 +488,7 @@ private def tensorXAxisWithRestrictedNodalRingIsoSplit (k : Type u) [CommRing k]
 
 private def scalarConeNegOneIso {R : Type u} [CommRing R] (a : R) :
     (mappingCone (scalarMultiplication R a)).X (-1) ≅ ModuleCat.of R R where
-  hom := (mappingCone.fst (scalarMultiplication R a)).1.v (-1) 0 (by decide) ≫
+  hom := (mappingCone.fst (scalarMultiplication R a)).val.v (-1) 0 (by decide) ≫
     (singleObjXSelf (.up ℤ) 0 (ModuleCat.of R R)).hom
   inv := (singleObjXSelf (.up ℤ) 0 (ModuleCat.of R R)).inv ≫
     (mappingCone.inl (scalarMultiplication R a)).v 0 (-1) (by decide)

@@ -109,7 +109,7 @@ theorem selfMapPathAut_app_section (V : FiniteEtaleOver S)
     (t : terminalCover Y ⟶ (finiteEtaleBaseChange pr).obj V) :
     (((selfMapPathAut pr s hs y π).asIso.hom.app V).hom
         (finiteEtaleFiberProjection pr y V
-          ((finiteEtaleFiberFunctor y).map t (terminalCoverPoint y)))).1 =
+          ((finiteEtaleFiberFunctor y).map t (terminalCoverPoint y)))).val =
       y.hom ≫ s ≫ t.left ≫ pullback.fst V.hom pr := by
   have hπ := congrArg (fun φ => φ (terminalCoverPoint y)) (π.hom.naturality t)
   dsimp only [types_comp_apply] at hπ
@@ -120,7 +120,7 @@ theorem selfMapPathAut_app_section (V : FiniteEtaleOver S)
       (π.hom.app ((finiteEtaleBaseChange pr).obj V)
         ((finiteEtaleFiberProjectionEquiv pr y V).symm
           ((finiteEtaleFiberProjectionEquiv pr y V)
-            ((finiteEtaleFiberFunctor y).map t (terminalCoverPoint y)))))).1 = _
+            ((finiteEtaleFiberFunctor y).map t (terminalCoverPoint y)))))).val = _
   rw [Equiv.symm_apply_apply, hπ]
   change ((y.hom ≫ s) ≫ t.left) ≫ pullback.fst V.hom pr = _
   exact (Category.assoc _ _ _).trans (Category.assoc _ _ _)
@@ -129,14 +129,14 @@ end Path
 
 section Galois
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
 
 /-- The section `X_k̄ ⟶ X_k̄ ×_X V` of the pullback of a finite étale cover `V` of `X` given by an
 `X`-morphism `τ : X_k̄ ⟶ V`. -/
-def fieldBaseChangeCoverSection (V : FiniteEtaleOver X.1)
+def fieldBaseChangeCoverSection (V : FiniteEtaleOver X.obj)
     (τ : fieldBaseChange (Over.mk f) kbar ⟶ V.left)
     (hτ : τ ≫ V.hom = fieldBaseChangeProj (Over.mk f) kbar) :
     terminalCover (fieldBaseChange (Over.mk f) kbar) ⟶
@@ -146,7 +146,7 @@ def fieldBaseChangeCoverSection (V : FiniteEtaleOver X.1)
 
 /-- The point of the geometric fibre of `V` at the image of `η̄` given by an `X`-morphism
 `τ : X_k̄ ⟶ V` precomposed with an endomorphism `s` of `X_k̄` over `X`. -/
-def fieldBaseChangeCoverPoint (V : FiniteEtaleOver X.1)
+def fieldBaseChangeCoverPoint (V : FiniteEtaleOver X.obj)
     (s : fieldBaseChange (Over.mk f) kbar ⟶ fieldBaseChange (Over.mk f) kbar)
     (hs : s ≫ fieldBaseChangeProj (Over.mk f) kbar = fieldBaseChangeProj (Over.mk f) kbar)
     (τ : fieldBaseChange (Over.mk f) kbar ⟶ V.left)
@@ -161,15 +161,15 @@ omit [GeometricallyConnected f] [IsAlgClosed kbar] in
 /-- **The monodromy of a path on the point of an `X`-morphism.** For an endomorphism `s` of `X_k̄`
 over `X` and an `X`-morphism `τ : X_k̄ ⟶ W`, the monodromy `selfMapPathAut` of a path from `η̄` to
 its translate by `s` carries the point `τ` of the fibre of `W` to the point `τ ∘ s`. -/
-theorem selfMapPathAut_app_fieldBaseChangeCoverPoint [ConnectedSpace X.1]
+theorem selfMapPathAut_app_fieldBaseChangeCoverPoint [ConnectedSpace X.obj]
     [ConnectedSpace (fieldBaseChange (Over.mk f) kbar)]
     (s : fieldBaseChange (Over.mk f) kbar ⟶ fieldBaseChange (Over.mk f) kbar)
     (hs : s ≫ fieldBaseChangeProj (Over.mk f) kbar = fieldBaseChangeProj (Over.mk f) kbar)
     (π : finiteEtaleFiberFunctor y ≅ finiteEtaleFiberFunctor (y.map s))
-    (W : FiniteEtaleOver X.1) (τ : fieldBaseChange (Over.mk f) kbar ⟶ W.left)
+    (W : FiniteEtaleOver X.obj) (τ : fieldBaseChange (Over.mk f) kbar ⟶ W.left)
     (hτ : τ ≫ W.hom = fieldBaseChangeProj (Over.mk f) kbar) :
     ((selfMapPathAut (fieldBaseChangeProj (Over.mk f) kbar) s hs y π :
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)).asIso.hom.app W).hom
         (fieldBaseChangeCoverPoint B X f kbar y W (𝟙 _) (Category.id_comp _) τ hτ) =
       fieldBaseChangeCoverPoint B X f kbar y W s hs τ hτ := by
@@ -197,7 +197,7 @@ theorem finiteEtaleFiberProjectionEquiv_symm_eq_fieldBaseChangeCoverPoint
     (he : e ≫ Y.hom = specAlgebraMap k kbar)
     (q : finiteEtaleFiber ((y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom).map f) Y)
-    (hq : q.1 = geometricPointToSpec B X f kbar y ≫ e) :
+    (hq : q.val = geometricPointToSpec B X f kbar y ≫ e) :
     (finiteEtaleFiberProjectionEquiv f _ Y).symm q =
       fieldBaseChangeCoverPoint B X f kbar y ((finiteEtaleBaseChange f).obj Y) (𝟙 _)
         (Category.id_comp _)
@@ -207,12 +207,12 @@ theorem finiteEtaleFiberProjectionEquiv_symm_eq_fieldBaseChangeCoverPoint
           ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) he).trans pullback.condition.symm)))
         (pullback.lift_snd _ _ _) := by
   refine Subtype.ext (pullback.hom_ext ?_ ?_)
-  · change pullback.lift q.1 _ _ ≫ pullback.fst Y.hom f =
+  · change pullback.lift q.val _ _ ≫ pullback.fst Y.hom f =
       (y.hom ≫ 𝟙 _ ≫ _) ≫ pullback.fst Y.hom f
     refine (pullback.lift_fst _ _ _).trans (hq.trans ?_)
     change y.hom ≫ pullback.snd (Over.mk f).hom (specAlgebraMap k kbar) ≫ e = _
     rw [Category.id_comp, Category.assoc, pullback.lift_fst]
-  · change pullback.lift q.1 _ _ ≫ pullback.snd Y.hom f =
+  · change pullback.lift q.val _ _ ≫ pullback.snd Y.hom f =
       (y.hom ≫ 𝟙 _ ≫ _) ≫ pullback.snd Y.hom f
     rw [pullback.lift_snd, Category.id_comp, Category.assoc, pullback.lift_snd]
     rfl
@@ -222,9 +222,9 @@ theorem finiteEtaleFiberProjectionEquiv_symm_eq_fieldBaseChangeCoverPoint
 image of `γ ∈ π₁(X, x̄)`, then `δ` and `γ` have the same image in `π₁(Spec k, x̄)`. -/
 theorem etaleFundamentalGroupMap_eq_of_app_fieldBaseChangeCoverPoint
     (γ δ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
-    (hδ : ∀ (W : FiniteEtaleOver X.1) (τ : fieldBaseChange (Over.mk f) kbar ⟶ W.left)
+    (hδ : ∀ (W : FiniteEtaleOver X.obj) (τ : fieldBaseChange (Over.mk f) kbar ⟶ W.left)
       (hτ : τ ≫ W.hom = fieldBaseChangeProj (Over.mk f) kbar),
       (δ.asIso.hom.app W).hom
           (fieldBaseChangeCoverPoint B X f kbar y W (𝟙 _) (Category.id_comp _) τ hτ) =
@@ -255,13 +255,13 @@ theorem etaleFundamentalGroupMap_eq_of_app_fieldBaseChangeCoverPoint
   obtain ⟨e, he⟩ := e₀
   have hq' : q = t.hom.app Y ⟨e, he⟩ := hq
   have he' : e ≫ Y.hom = specAlgebraMap k kbar := he
-  have hp : q.1 = geometricPointToSpec B X f kbar y ≫ e := by rw [hq']; rfl
+  have hp : q.val = geometricPointToSpec B X f kbar y ≫ e := by rw [hq']; rfl
   have hγ := geometricQuotientGaloisEquiv_spec B X f kbar y γ Y e he' q hp
   have hsymm := finiteEtaleFiberProjectionEquiv_symm_eq_fieldBaseChangeCoverPoint
     B X f kbar y Y e he' q hp
   refine Subtype.ext ?_
   change (finiteEtaleFiberProjection f _ Y ((δ.asIso.hom.app ((finiteEtaleBaseChange f).obj Y)).hom
-    ((finiteEtaleFiberProjectionEquiv f _ Y).symm q))).1 = _
+    ((finiteEtaleFiberProjectionEquiv f _ Y).symm q))).val = _
   erw [hsymm, hδ _ _ (pullback.lift_snd _ _ _)]
   refine Eq.trans ?_ hγ.symm
   change (y.hom ≫ s ≫ _) ≫ pullback.fst Y.hom f = _
@@ -283,9 +283,9 @@ come from `k̄`-points, `δ` therefore acts as `e ↦ e ∘ Spec σ`, which is h
 on the fibre of `V`. -/
 theorem fieldBaseChangeCoverPoint_galoisBaseChange
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
-    (V : FiniteEtaleOver X.1)
+    (V : FiniteEtaleOver X.obj)
     (hV : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f kbar
       ∀ (g : EtaleFundamentalGroup (fieldBaseChange (Over.mk f) kbar) y)
@@ -310,17 +310,17 @@ theorem fieldBaseChangeCoverPoint_galoisBaseChange
     galoisBaseChange_comp_fst _ _ _
   obtain ⟨π⟩ := nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace
     (fieldBaseChange (Over.mk f) kbar) y (y.map s)
-  let δ : EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+  let δ : EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) :=
     selfMapPathAut (fieldBaseChangeProj (Over.mk f) kbar) s hs y π
-  have hδ : ∀ (W : FiniteEtaleOver X.1) (τ' : fieldBaseChange (Over.mk f) kbar ⟶ W.left)
+  have hδ : ∀ (W : FiniteEtaleOver X.obj) (τ' : fieldBaseChange (Over.mk f) kbar ⟶ W.left)
       (hτ' : τ' ≫ W.hom = fieldBaseChangeProj (Over.mk f) kbar),
       (δ.asIso.hom.app W).hom
           (fieldBaseChangeCoverPoint B X f kbar y W (𝟙 _) (Category.id_comp _) τ' hτ') =
         fieldBaseChangeCoverPoint B X f kbar y W s hs τ' hτ' :=
     selfMapPathAut_app_fieldBaseChangeCoverPoint B X f kbar y s hs π
-  have : CompactSpace X.1 := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X.1 := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X.obj := quasiSeparatedSpace_of_quasiSeparated f
   have hker := range_etaleFundamentalGroupMap_eq_ker_of_isPullback_isAlgClosed k kbar f
     (fieldBaseChangeObjProj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)).hom
     (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))

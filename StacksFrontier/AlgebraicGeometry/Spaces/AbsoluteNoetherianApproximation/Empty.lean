@@ -56,8 +56,6 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs a larger budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_Empty {B : BigFppfSite.{u}} {S : Scheme.{u}}
@@ -85,7 +83,7 @@ theorem isEmpty_of_viewOverIntegers {hZ : B.Contains (⊤_ Scheme.{u})}
       IsEmpty ((BigFppfOver.toScheme B S hS).obj A))
     {W : BigFppfOver B (⊤_ Scheme.{u}) hZ} (x : (viewOverIntegers B S hS hZ F).obj (op W)) :
     IsEmpty ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W) :=
-  h (Over.mk x.1.1) x.1.2
+  h (Over.mk x.val.1) x.val.2
 
 /-- An algebraic space all of whose sections live over empty schemes is quasi-compact. -/
 theorem isQuasiCompactSpace_of_forall_isEmpty (hF : IsAlgebraicSpace B S hS F)

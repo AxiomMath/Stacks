@@ -374,12 +374,12 @@ private lemma exists_fg_subideal_whose_extension_contains
   obtain ⟨s, hsfin, hs⟩ := Submodule.fg_def.mp hJfg
   have hspan (x : {x : B // x ∈ s}) :
       ∃ t : Finset B, (t : Set B) ⊆ φ '' (I : Set A) ∧
-        x.1 ∈ Submodule.span B (t : Set B) := by
+        x.val ∈ Submodule.span B (t : Set B) := by
     apply Submodule.mem_span_finite_of_mem_span
-    change x.1 ∈ Ideal.map φ I
+    change x.val ∈ Ideal.map φ I
     apply hJ
     rw [← hs]
-    exact Submodule.subset_span x.2
+    exact Submodule.subset_span x.property
   let t : B → Finset B := fun x =>
     if hx : x ∈ s then Classical.choose (hspan ⟨x, hx⟩) else ∅
   have ht_subset (x : B) (hx : x ∈ s) : (t x : Set B) ⊆ φ '' (I : Set A) := by
@@ -392,8 +392,8 @@ private lemma exists_fg_subideal_whose_extension_contains
     rw [dite_eq_left hx]
     exact (Classical.choose_spec (hspan ⟨x, hx⟩)).2
   let U : Finset B := hsfin.toFinset.biUnion t
-  have hpre (b : {b : B // b ∈ U}) : ∃ a : A, a ∈ I ∧ φ a = b.1 := by
-    obtain ⟨x, hx, hb⟩ := Finset.mem_biUnion.mp b.2
+  have hpre (b : {b : B // b ∈ U}) : ∃ a : A, a ∈ I ∧ φ a = b.val := by
+    obtain ⟨x, hx, hb⟩ := Finset.mem_biUnion.mp b.property
     rcases (Set.mem_image φ (I : Set A) _).mp
         (ht_subset x (hsfin.mem_toFinset.mp hx) hb) with ⟨a, ha, hφa⟩
     exact ⟨a, ha, hφa⟩
@@ -524,11 +524,11 @@ public theorem exists_fg_ideal_of_definition_of_taut
   have hJadic' : _root_.IsAdic J := is_ideal_adic_pow hJadic hmpos
   have hJfg' : J.FG := hJfg.pow
   have hJopen : IsOpen (J : Set B) := by simpa [J] using (isAdic_iff.mp hJadic').1 1
-  have hJjac : J ≤ (⊥ : Ideal B).jacobson := by
+  have hJjac : J ≤ Ring.jacobson B := by
     let : UniformSpace B := IsTopologicalAddGroup.rightUniformSpace B
     let : IsUniformAddGroup B := isUniformAddGroup_of_addCommGroup
     let : IsAdicComplete J B := hJadic'.isAdicComplete_iff.mpr ⟨inferInstance, inferInstance⟩
-    exact IsAdicComplete.le_jacobson_bot J
+    exact IsAdicComplete.le_jacobson J
   have hJ2open : IsOpen ((J ^ 2 : Ideal B) : Set B) := (isAdic_iff.mp hJadic').1 2
   have hJle : J ≤ I.map φ + J ^ 2 := by
     have hcl : Ideal.closure (I.map φ) ≤ I.map φ + J ^ 2 := by
@@ -541,7 +541,7 @@ public theorem exists_fg_ideal_of_definition_of_taut
   have hJrel : J ≤ I.map φ ⊔ (J : Submodule B B) • J := by
     simpa only [Ideal.add_eq_sup, Ideal.smul_eq_mul, pow_two] using hJle
   have hJIB : J ≤ I.map φ :=
-    Submodule.le_of_le_smul_of_le_jacobson_bot hJfg' hJjac hJrel
+    Submodule.le_of_le_smul_of_le_jacobson hJfg' hJjac hJrel
   obtain ⟨I', hI'fg, hI'I, hJI'⟩ :=
     exists_fg_subideal_whose_extension_contains φ I J hJfg' hJIB
   have hpreopen : IsOpen ((J.comap φ : Ideal A) : Set A) :=

@@ -148,7 +148,7 @@ in the sense of `Stacks.SheafOfModules.TensorSheafification`**: both are the str
 commutative rings with commutativity forgotten, packaged with the transported sheaf condition. -/
 theorem structureRingSheaf_eq_tensorSheafificationStructureSheaf (W : AlgebraicSpaces B S hS) :
     Stacks.SheafOfModules.TensorSheafification.structureSheaf
-        (structureSheaf B S hS W.1 W.2).obj (structureRingSheaf B S hS W).property =
+        (structureSheaf B S hS W.obj W.property).obj (structureRingSheaf B S hS W).property =
       structureRingSheaf B S hS W :=
   rfl
 

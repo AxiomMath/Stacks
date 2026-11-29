@@ -90,7 +90,8 @@ theorem universalRelativeDerivation_d_eq_zero (f : X ⟶ S) [FormallyUnramified 
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUW⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open
-      (show x ∈ W ⊓ f ⁻¹ᵁ V from ⟨hx, hxV⟩) (W.2.inter (V.2.preimage f.base.hom.continuous))
+      (show x ∈ W ⊓
+          f ⁻¹ᵁ V from ⟨hx, hxV⟩) (W.is_open'.inter (V.is_open'.preimage f.base.hom.continuous))
   have hUW' : U ≤ W ⊓ f ⁻¹ᵁ V := hUW
   have hUW'' : U ≤ W := hUW'.trans inf_le_left
   refine ⟨U, hUW'', hxU, ?_⟩

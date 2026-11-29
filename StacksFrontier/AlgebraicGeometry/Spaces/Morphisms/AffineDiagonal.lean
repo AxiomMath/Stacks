@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartSmallerBase
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.ClosedImmersions
 public import StacksFrontier.AlgebraicGeometry.Spaces.Separated
 import StacksCore.Tactic.EgaSgaAttribute
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Affineness of a morphism of algebraic spaces from an affine diagonal
@@ -215,8 +216,6 @@ theorem isAffineHom_of_isAffineHom_relocalizeChart
 
 variable (hZ : B.Contains (⊤_ Scheme.{u}))
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for terminal objects and pullbacks of presheaves on the big fppf site
 /-- A morphism from an affine object of the big fppf site of `S` to a presheaf whose absolute
 diagonal, in the sense of Stacks 03BS, is affine is affine. -/
 @[stacks 08GB "part (3)", ega "II 1.6.3"]

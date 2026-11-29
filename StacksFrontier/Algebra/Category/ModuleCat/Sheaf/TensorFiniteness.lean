@@ -313,11 +313,11 @@ theorem tensorSheaf_isFiniteType (X : AlgebraicGeometry.RingedSite.{u, v, w})
   obtain ⟨qG, hqG⟩ := _root_.SheafOfModules.IsFiniteType.exists_localGeneratorsData G
   let I := Σ i : qF.I, Σ j : qG.I,
     {V : X.C // Nonempty ((V ⟶ qF.X i) × (V ⟶ qG.X j))}
-  let Y (z : I) := z.2.2.1
+  let Y (z : I) := z.2.2.val
   let gens (z : I) :=
     tensorOverGeneratingSections X.O (Y z) F G
-      (generatingSectionsRestrict (Classical.choice z.2.2.2).1 (qF.generators z.1))
-      (generatingSectionsRestrict (Classical.choice z.2.2.2).2 (qG.generators z.2.1))
+      (generatingSectionsRestrict (Classical.choice z.2.2.property).1 (qF.generators z.1))
+      (generatingSectionsRestrict (Classical.choice z.2.2.property).2 (qG.generators z.2.1))
   refine ⟨{ I := I, X := Y, generators := gens, coversTop := ?_ }, ⟨fun z => ?_⟩⟩
   · intro W
     exact X.J.transitive (qF.coversTop W) (Sieve.ofObjects Y W) (by

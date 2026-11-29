@@ -232,8 +232,8 @@ public theorem range_mapHom (ψ : 𝒜 →+*ᵍ ℬ) {g : A} (hg : g ∈ 𝒜 0)
     change g ∉ ((mapHom 𝒜 ℬ ψ).base y).asHomogeneousIdeal
     rw [notMem_mapHom_base_iff 𝒜 ℬ ψ y hg]
     intro hmem
-    change ψ g ∈ (y.1 : ProjectiveSpectrum ℬ).asHomogeneousIdeal.toIdeal at hmem
-    exact (y.1 : ProjectiveSpectrum ℬ).isPrime.ne_top
+    change ψ g ∈ (y.val : ProjectiveSpectrum ℬ).asHomogeneousIdeal.toIdeal at hmem
+    exact (y.val : ProjectiveSpectrum ℬ).isPrime.ne_top
       (Ideal.eq_top_of_isUnit_mem _ hmem hu)
   · intro hp
     change g ∉ p.asHomogeneousIdeal.toIdeal at hp

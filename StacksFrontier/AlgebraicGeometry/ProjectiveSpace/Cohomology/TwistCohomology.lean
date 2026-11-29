@@ -128,7 +128,7 @@ theorem mem_gradedCechTerm_iff_mem_twistSections (R : Type u) [CommRing R] (n : 
     z ∈ Cech.gradedCechTerm (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (integerGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))
         (MvPolynomial.X : Fin (n + 1) → MvPolynomial (Fin (n + 1)) R) e p ↔
-      ∀ s : {s : Finset (Fin (n + 1)) // s.card = p}, z s ∈ twistSections R n e s.1 :=
+      ∀ s : {s : Finset (Fin (n + 1)) // s.card = p}, z s ∈ twistSections R n e s.val :=
   Iff.rfl
 
 /-- **The Čech sign at the top of the standard cover is the alternating sign.** The charts just

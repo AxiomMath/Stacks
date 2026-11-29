@@ -151,7 +151,7 @@ theorem surjective_adicCompletionMap_of_bijective_residueFieldMap
   have hmax : (maximalIdeal Rhat).map g = maximalIdeal Bhat := by
     rw [AdicCompletion.maximalIdeal_eq_map (R := A), Ideal.map_map, hcomp, ← Ideal.map_map,
       hmaxf, AdicCompletion.maximalIdeal_eq_map (R := B)]
-  have : IsLocalHom g := (IsLocalRing.local_hom_TFAE g).out 3 1 |>.mp hmax.le
+  have : IsLocalHom g := (IsLocalRing.local_hom_tfae g).out 3 1 |>.mp hmax.le
   have hiA : Function.Bijective (ResidueField.map (algebraMap A Rhat)) :=
     AdicCompletion.residueField_map_bijective A
   have hiB : Function.Bijective (ResidueField.map (algebraMap B Bhat)) :=
@@ -180,9 +180,9 @@ theorem surjective_adicCompletionMap_of_bijective_residueFieldMap
     change x - g a ∈ (maximalIdeal Rhat).map g
     rwa [hmax]
   exact LinearMap.range_eq_top.mp (eq_top_iff.mpr
-    (Submodule.le_of_le_smul_of_le_jacobson_bot (Module.finite_def.mp
+    (Submodule.le_of_le_smul_of_le_jacobson (Module.finite_def.mp
       (moduleFinite_adicCompletion_of_formallyUnramified f hfu hft))
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥) hrange))
+      (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge hrange))
 
 /-- **Stacks Project, Tag 039H**, part (3). An unramified local homomorphism whose source has
 separably closed residue field induces a surjection on completions. -/

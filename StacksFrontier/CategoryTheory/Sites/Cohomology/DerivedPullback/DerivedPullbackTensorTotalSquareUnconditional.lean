@@ -55,7 +55,7 @@ statement is literally the equation of the conditional theorem.
 
 What remains narrower than the source is not a hypothesis but the *presentation*: the morphism
 of ringed topoi is one presented by a morphism of the underlying sites, over
-`RingedTopos.{u, u, u}`. Passing from an arbitrary morphism of ringed topoi
+`RingedSite.{u, u, u}`. Passing from an arbitrary morphism of ringed topoi
 (`AlgebraicGeometry.RingedToposHom`) to a site presentation is Stacks 03CI and is a library-wide
 transport — every input of the proof (Stacks 07A4, 06YY, 0G7E, 03EL) exists only in the
 site-presented form — so it is recorded in the tag note, as the `@[stacks 07A6]` note of
@@ -81,7 +81,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -109,7 +109,7 @@ topoi.
 The existence of `Lf^*` is not assumed: it is `hasLeftDerivedFunctor_pullbackOnHomotopy`, the
 existence assertion of Stacks 06YY, which holds along every morphism of ringed topoi. -/
 @[stacks 0FPH "for a morphism of ringed topoi presented by a morphism of the underlying sites,
-at RingedTopos.{u, u, u}"]
+at RingedSite.{u, u, u}"]
 theorem derivedPullback_toTensor_square_unconditional
     (K M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     haveI := hasLeftDerivedFunctor_pullbackOnHomotopy f hmos

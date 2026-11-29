@@ -491,7 +491,7 @@ public theorem isProper_systemAnnihilatorIdeal_of_isDirectImageComparison
   let _ : IsLocallyNoetherian K.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (K.subschemeι ≫ f)
   have hne : Nonempty K.subscheme := by
-    obtain ⟨x, hx⟩ : ((K.support : Set X)).Nonempty := Set.nonempty_iff_ne_empty.2 fun h =>
+    obtain ⟨x, hx⟩ : ((K.support : Set X)).Nonempty := Set.ne_empty_iff_nonempty.1 fun h =>
       hKtop (K.support_eq_bot_iff.mp (TopologicalSpace.Closeds.ext h))
     rw [← Scheme.IdealSheafData.range_subschemeι] at hx
     exact ⟨hx.choose⟩

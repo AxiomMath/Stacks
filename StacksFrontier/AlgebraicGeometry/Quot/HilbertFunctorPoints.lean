@@ -2,6 +2,7 @@ module
 
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Quot.HilbertFunctor
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The points of the Hilbert functor with values in an algebraic space (Stacks 0D3W)
@@ -376,13 +377,13 @@ def SpaceHilbertFamily.chartFamily {f : X ⟶ Y} {T : AlgebraicSpaces B S hS}
     (x : SpaceHilbertFamily f T) {V : BigFppfOver B S hS} (k : yoneda.obj V ⟶ T.obj) :
     HilbertFamily f (CostructuredArrow.mk (k ≫ x.hom.hom)) := by
   have hXT : IsAlgebraicSpace B S hS (pullback f.hom x.hom.hom) :=
-    isAlgebraicSpace_pullback B S hS f.hom x.hom.hom X.2 T.2 Y.2
+    isAlgebraicSpace_pullback B S hS f.hom x.hom.hom X.property T.property Y.property
   have hXV : IsAlgebraicSpace B S hS (pullback f.hom (k ≫ x.hom.hom)) :=
-    isAlgebraicSpace_pullback B S hS f.hom (k ≫ x.hom.hom) X.2
-      (isAlgebraicSpace_yoneda B S hS V) Y.2
+    isAlgebraicSpace_pullback B S hS f.hom (k ≫ x.hom.hom) X.property
+      (isAlgebraicSpace_yoneda B S hS V) Y.property
   have hpre : IsClosedSubspace B S hS (x.Z.preimage (x.chartMap k)) :=
     isClosedSubspace_preimage B S hS (x.chartMap k) x.Z hXT hXV x.closed
-  have hpb := isPullback_preimage_chart f T.2 (isAlgebraicSpace_yoneda B S hS V) k rfl x.Z
+  have hpb := isPullback_preimage_chart f T.property (isAlgebraicSpace_yoneda B S hS V) k rfl x.Z
     x.closed hXT hXV hpre
   have := Space.isFinitePresentation_isStableUnderBaseChange B S hS
   have := Space.isFlat_isStableUnderBaseChange B S hS

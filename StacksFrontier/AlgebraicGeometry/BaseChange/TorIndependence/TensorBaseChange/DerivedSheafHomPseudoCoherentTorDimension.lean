@@ -74,6 +74,10 @@ base change along `𝒪_{S, s} ⟶ 𝒪_{S', s'}` of an object bounded below by 
 * [Stacks Project, Tag 0DJJ](https://stacks.math.columbia.edu/tag/0DJJ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -86,8 +90,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
@@ -131,6 +134,11 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_hasTorAmpl
     isGE_of_isIso_baseChangeCohomologyMap f g f' g' hpb.w a₀ b₀ hg K K' φ h a hKa
   obtain ⟨U, hU, T, hT, hP, hT₂, hC⟩ :=
     exists_isPerfect_distTriang_derivedPullback_ι E hE (g' x') (a + a₀ - n - 2)
+  -- The middle vertex of the triangle is made a variable and substituted away here, on small
+  -- hypotheses: a `rw [hT₂] at hEy` below traverses the instance terms of `hEy` (200k heartbeats).
+  obtain ⟨o₁, o₂, o₃, m₁, m₂, m₃⟩ := T
+  have hT₂' : o₂ = (derivedPullback U.ι.toLRSHom.toShHom).obj E := hT₂
+  subst hT₂'
   let y : (g' ⁻¹ᵁ U).toScheme := ⟨x', hU⟩
   have hpbU := (isPullback_morphismRestrict g' U).paste_vert hpb
   let φU := Stacks.Cohomology.BaseChangeCover.pullDatum (g' ∣_ U).toLRSHom.toShHom
@@ -149,16 +157,15 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_hasTorAmpl
     isGE_of_isIso_baseChangeCohomologyMap (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) hpbU.w
       a₀ b₀ hg _ _ φU hU' a hKU
   have hPy := isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_of_isPerfect hpbU
-    T.obj₁ ((derivedPullback U.ι.toLRSHom.toShHom).obj K) hP
+    o₁ ((derivedPullback U.ι.toLRSHom.toShHom).obj K) hP
     ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K') φU hU' y n
   have hEy := (isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_iff_of_distTriang
-    (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) hpbU.w T hT (a + a₀ - n - 2) hC
+    (U.ι ≫ f) g ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) hpbU.w _ hT (a + a₀ - n - 2) hC
     ((derivedPullback U.ι.toLRSHom.toShHom).obj K) a hKU
     ((derivedPullback (g' ⁻¹ᵁ U).ι.toLRSHom.toShHom).obj K') (a + a₀) hK'U φU y a₀
     (fun N c j hN hj => isZero_baseChangeCohomologyOverBase_of_isGE (U.ι ≫ f) g
       ((g' ⁻¹ᵁ U).ι ≫ f') (g' ∣_ U) hpbU.w a₀ b₀ hg y N c j hN hj)
     n (by omega) (by omega)).2 hPy
-  rw [hT₂] at hEy
   exact isIso_baseChangeCohomologyMap_of_restrict hpb U _ _ _ y n
     ((isIso_baseChangeCohomologyMap_pullDatum_baseChangeSheafHomComparison_iff hpb U E K K' φ y
       n).2 hEy)

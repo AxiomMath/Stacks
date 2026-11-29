@@ -41,7 +41,7 @@ without this shortcut). -/
 local instance (priority := high) hasProducts_presheaf_surjectiveChart
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     HasProducts.{0} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
-  fun _ => Limits.functorCategoryHasLimitsOfShape
+  ⟨fun _ => Limits.functorCategoryHasLimitsOfShape⟩
 
 local instance (priority := high) hasPullback_presheaf_surjectiveChart
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -51,7 +51,7 @@ local instance (priority := high) hasPullback_presheaf_surjectiveChart
 
 private theorem pairwise_disjoint_preimage_subtype {P Q : Scheme.{u}} (k : P ⟶ Q)
     {I : Type*} {D : I → Q.Opens} (hD : Pairwise (fun i j ↦ Disjoint (D i) (D j)))
-    (J : Set I) : Pairwise (fun i j : J ↦ Disjoint (k ⁻¹ᵁ D i.1) (k ⁻¹ᵁ D j.1)) := by
+    (J : Set I) : Pairwise (fun i j : J ↦ Disjoint (k ⁻¹ᵁ D i.val) (k ⁻¹ᵁ D j.val)) := by
   intro i j hij
   apply TopologicalSpace.Opens.coe_disjoint.mp
   have h := TopologicalSpace.Opens.coe_disjoint.mpr (hD (Subtype.coe_injective.ne hij))
@@ -100,20 +100,20 @@ private theorem exists_site_chart_family_of_etale_decomposition
         (MorphismProperty.inverseImage (@Etale.{u})
           (BigFppfOver.toScheme B S hS)).presheaf p ∧
         ∃ (e : (BigFppfOver.toScheme B S hS).obj W ≅
-          ∐ fun i : J ↦ ((k ⁻¹ᵁ D i.1)).toScheme),
-          e.hom ≫ Sigma.desc (fun i : J ↦ (k ⁻¹ᵁ D i.1).ι) =
+          ∐ fun i : J ↦ ((k ⁻¹ᵁ D i.val)).toScheme),
+          e.hom ≫ Sigma.desc (fun i : J ↦ (k ⁻¹ᵁ D i.val).ι) =
             (BigFppfOver.toScheme B S hS).map h) := by
   let q := BigFppfOver.toScheme B S hS
   obtain ⟨V, b, j, v, k, hV, hj, hv, hb, hbe, hsize, hk, sq⟩ :=
     exists_site_pullback_neighborhood B S hS f a u
   refine ⟨V, b, j, v, k, hV, hj, hv, hb, hbe, hsize, hk, sq.w, ?_⟩
   intro J
-  let E : J → (q.obj (pullback b f)).Opens := fun i ↦ k ⁻¹ᵁ D i.1
+  let E : J → (q.obj (pullback b f)).Opens := fun i ↦ k ⁻¹ᵁ D i.val
   have hE : Pairwise (fun i j ↦ Disjoint (E i) (E j)) :=
     pairwise_disjoint_preimage_subtype k hD J
   have hEfin (i : J) : IsFinite ((E i).ι ≫ q.map (pullback.fst b f)) :=
     isFinite_preimage_open_of_isPullback k (q.map (pullback.fst b f))
-      (pullback.snd (q.map f) a) j sq (D i.1) (hfin i.1)
+      (pullback.snd (q.map f) a) j sq (D i.val) (hfin i.val)
   obtain ⟨W, h, e, z, p, he, hz, hzsub, hsec, hp, hpetale⟩ :=
     exists_etale_chart_of_finite_open_union B S hS f b hbe E hE hEfin
   exact ⟨W, h, z, p, hz, hzsub, hsec, hp, hpetale, e, he⟩
@@ -162,7 +162,7 @@ private theorem schemeChart_pullback_isRepresentable
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf_sep : Space.IsSeparated B S hS f.hom)
     (hf_lqf : Space.IsLocallyQuasiFinite B S hS f.hom)
-    (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.1) :
+    (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj) :
     (pullback f.hom g).IsRepresentable := by
   let hV : IsAlgebraicSpace B S hS (yoneda.obj V) :=
     isAlgebraicSpace_yoneda B S hS V
@@ -667,7 +667,7 @@ private theorem opensRange_of_iso_sigma_opens {X Y : Scheme.{u}} {I : Type u}
 private theorem preimage_iSup_preimage_of_comp_eq {P P' Q R : Scheme.{u}}
     (L : P' ⟶ P) (k : P ⟶ Q) (e : P' ⟶ R) (k' : R ⟶ Q) (h : L ≫ k = e ≫ k')
     {I : Type*} (D : I → Q.Opens) (J : Set I) :
-    L ⁻¹ᵁ (⨆ i : J, k ⁻¹ᵁ D i.1) = e ⁻¹ᵁ (⨆ i ∈ J, k' ⁻¹ᵁ D i) := by
+    L ⁻¹ᵁ (⨆ i : J, k ⁻¹ᵁ D i.val) = e ⁻¹ᵁ (⨆ i ∈ J, k' ⁻¹ᵁ D i) := by
   simp only [Scheme.Hom.preimage_iSup, iSup_subtype]
   congr 1
   funext i
@@ -785,7 +785,7 @@ theorem _root_.AlgebraicGeometry.Space.exists_surjective_etale_chart_finiteOpenS
     (E a₀).toBase lV' hlV'b (j a₀) l hlV (k a₀) (hk a₀) (hksnd a₀) kΩ hkΩfst hkΩsnd
   let c : C := ⟨a₀, J⟩
   let Dc : J → (q.obj (pullback (b a₀) f')).Opens :=
-    fun i ↦ k a₀ ⁻¹ᵁ D a₀ i.1
+    fun i ↦ k a₀ ⁻¹ᵁ D a₀ i.val
   have hDc : Pairwise (fun i j ↦ Disjoint (Dc i) (Dc j)) :=
     pairwise_disjoint_preimage_subtype (k a₀) (hdisj a₀) J
   have hcOpen : IsOpenImmersion (q.map (h c)) :=

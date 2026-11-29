@@ -59,13 +59,15 @@ attribute [local instance] pointTopology
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- The object of `Coh_{X/Y}` over a test scheme with a given module. -/
-abbrev objectOf (T : SchemesOver D.Y) (G : Modules.{u, u} B S hS (D.space T).1 (D.space T).2)
+abbrev objectOf (T : SchemesOver D.Y) (G : Modules.{u, u} B S hS (D.space T).obj
+    (D.space T).property)
     (hq : G.IsQuasicoherentOnSite) (hfp : G.IsFinitePresentationOnSite)
-    (hfl : IsFlatOver B S hS (D.space T).2 (D.projection T).hom G)
+    (hfl : IsFlatOver B S hS (D.space T).property (D.projection T).hom G)
     (hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T G)),
-      IsProperOver B S hS (D.space T).2
-        ((schemeSpaceFunctor B S hS).obj T.left).2 (D.projection T).hom hp (D.support T G) hU) :
+      IsProperOver B S hS (D.space T).property
+        ((schemeSpaceFunctor B S hS).obj T.left).property (D.projection T).hom hp
+            (D.support T G) hU) :
     CoherentObject D :=
   ⟨T, G, hq, hfp, hfl, hps⟩
 
@@ -91,13 +93,15 @@ def TowerExistence : Prop :=
         Spec.map (CommRingCat.ofHom (R.map (homOfLE (n.le_add_right 1)).op).hom.toRingHom))
     (_ : ∀ n, (BigFppfOver.toScheme B S hS).map (b n).left ≫ eT.hom =
       (e n).hom ≫ Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom)),
-    ∃ (G : Modules.{u, u} B S hS (D.space T).1 (D.space T).2) (hq : G.IsQuasicoherentOnSite)
+    ∃ (G : Modules.{u, u} B S hS (D.space T).obj
+        (D.space T).property) (hq : G.IsQuasicoherentOnSite)
       (hfp : G.IsFinitePresentationOnSite)
-      (hfl : IsFlatOver B S hS (D.space T).2 (D.projection T).hom G)
+      (hfl : IsFlatOver B S hS (D.space T).property (D.projection T).hom G)
       (hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
         (hU : IsClosed (D.support T G)),
-        IsProperOver B S hS (D.space T).2
-          ((schemeSpaceFunctor B S hS).obj T.left).2 (D.projection T).hom hp (D.support T G) hU)
+        IsProperOver B S hS (D.space T).property
+          ((schemeSpaceFunctor B S hS).obj T.left).property (D.projection T).hom hp
+              (D.support T G) hU)
       (ψ : ∀ n, (modulePullback B S hS (D.relativeMap (b n))).obj G ≅ (ξ.obj n).F),
       ∀ n, ((ξ.map (homOfLE (n.le_add_right 1)) : CoherentHom _ _).comp
           (⟨b (n + 1), (ψ (n + 1)).hom, inferInstance⟩ :

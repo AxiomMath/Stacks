@@ -176,8 +176,8 @@ theorem map_stageIso_eq {Q Pj Pk Z Z' : AlgebraicSpaces B S hS} (b : Q ⟶ Pj) (
     (pk : Q ⟶ Pk) (u : Pk ⟶ Z) (u' : Pk ⟶ Z') (dxb : Pj ⟶ Z) (wx' : Pj ⟶ Z') (δb : Q ⟶ Z)
     (ζb : Q ⟶ Z') (hce : b ≫ ex = pk) (hw : ex ≫ u = dxb) (hw' : ex ≫ u' = wx')
     (hδ' : pk ≫ u = δb) (hζ' : pk ≫ u' = ζb) (hδj : b ≫ dxb = δb) (hζj : b ≫ wx' = ζb)
-    {F : Modules.{u, u} B S hS Z.1 Z.2} {F' : Modules.{u, u} B S hS Z'.1 Z'.2}
-    {F₀ : Modules.{u, u} B S hS Q.1 Q.2} (δf : (modulePullback B S hS δb).obj F ⟶ F₀)
+    {F : Modules.{u, u} B S hS Z.obj Z.property} {F' : Modules.{u, u} B S hS Z'.obj Z'.property}
+    {F₀ : Modules.{u, u} B S hS Q.obj Q.property} (δf : (modulePullback B S hS δb).obj F ⟶ F₀)
     (ζf : (modulePullback B S hS ζb).obj F' ⟶ F₀) [IsIso δf] [IsIso ζf]
     (ψ : (modulePullback B S hS ex).obj ((modulePullback B S hS u').obj F') ≅
       (modulePullback B S hS ex).obj ((modulePullback B S hS u).obj F))
@@ -292,7 +292,7 @@ site, taken in schemes. A vertical morphism `φ : x ⟶ y` over `T` between obje
 `δ : x ⟶ x_i`, `ε : y ⟶ y_i` over `T ⟶ T_i` comes from a vertical morphism `x_k ⟶ y_k` between
 pullbacks of `x_i`, `y_i` to a later stage. This is the fullness half of the proof of Stacks 08KD,
 by Stacks 05N0 and the fullness clause of Stacks 07V7. -/
-theorem descentHom_coherent (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.1)) :
+theorem descentHom_coherent (hY : IsLocallyOfFinitePresentation B S hS (terminal.from D.Y.obj)) :
     letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
     Deformation.Artin.DescentHom (coherentSiteProjection D.categoryData)
       (E ⋙ BigAffineFppf.inclusion B S hS) ((BigAffineFppf.inclusion B S hS).mapCone c) := by

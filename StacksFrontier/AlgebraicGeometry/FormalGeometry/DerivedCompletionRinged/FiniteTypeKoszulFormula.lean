@@ -89,6 +89,10 @@ different `Hom` universes, which makes the composite of step 2 fail to typecheck
 * [Stacks Project, Tag 0913](https://stacks.math.columbia.edu/tag/0913)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite

@@ -45,13 +45,10 @@ namespace AlgebraicGeometry.Space
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance 2000] SheafOfModules.instAbelian
 attribute [local instance 3000] Abelian.toPreadditive
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs the higher limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ExtensionByZeroDerivedBaseChange :
@@ -108,7 +105,7 @@ theorem isPullback_restrictStage (i : D.LaterIndex) :
       (D.restrictInitial hU₀ g hgflat hgfp) :=
   IsPullback.flip (IsPullback.of_map_of_faithful (F := ObjectProperty.ι _) (by
     simp only [ObjectProperty.ι_map]
-    exact (IsPullback.of_hasPullback (D.toX₀ i.1 i.2) g).flip))
+    exact (IsPullback.of_hasPullback (D.toX₀ i.val i.property) g).flip))
 
 /-- The limit of the situation restricted along `g` is the base change of the limit along `g`. -/
 theorem isPullback_restrictLimit :
@@ -167,8 +164,8 @@ projections of the restricted situation are invertible by
 theorem shiftedHomDescent_canonical_of_restrict_affine (K₀ L₀ : D.InitialDerived)
     (hleaf : ∀ {U₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU₀ : IsAffineSpace B S hS U₀)
       (g : U₀ ⟶ D.X₀) (hg : IsEtale B S hS g)
-      {V : AlgebraicSpaces B S hS} (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.1),
-        IsAffineSpace B S hS V.1 → IsEtale B S hS w.hom → t ≫ w.hom = g ≫ D.p₀ →
+      {V : AlgebraicSpaces B S hS} (w : V ⟶ D.initialTarget) (t : U₀ ⟶ V.obj),
+        IsAffineSpace B S hS V.obj → IsEtale B S hS w.hom → t ≫ w.hom = g ≫ D.p₀ →
         (D.restrict hU₀.isAlgebraicSpace g (D.isFlat_of_isEtale_affine hg)
             (D.isFinitePresentation_of_isEtale_affine hU₀ hg)).ShiftedHomDescent
           (DerivedPullbackComposition.canonical B S hS)

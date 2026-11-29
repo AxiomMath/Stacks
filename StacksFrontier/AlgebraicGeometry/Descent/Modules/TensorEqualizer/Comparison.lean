@@ -300,16 +300,16 @@ public theorem tensorPushforwardComparison_tmul
     (a : A) (m : invariantSubmodule R A D) :
     tensorPushforwardComparison R A D (a ⊗ₜ[R] m) =
       D.transitionRestrictScalars R A
-        ((a • (m.1 : restrictModule R A D.module)) ⊗ₜ[R] (1 : A)) := by
-  change a ⊗ₜ[R] m.1 = D.transition ((a • m.1) ⊗ₜ[R] (1 : A))
-  have hinv : D.transition (m.1 ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] m.1 := m.2
-  have h := D.transition.map_smul (a ⊗ₜ[R] (1 : A)) (m.1 ⊗ₜ[R] (1 : A))
+        ((a • (m.val : restrictModule R A D.module)) ⊗ₜ[R] (1 : A)) := by
+  change a ⊗ₜ[R] m.val = D.transition ((a • m.val) ⊗ₜ[R] (1 : A))
+  have hinv : D.transition (m.val ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] m.val := m.property
+  have h := D.transition.map_smul (a ⊗ₜ[R] (1 : A)) (m.val ⊗ₜ[R] (1 : A))
   rw [sourceTensor_smul_tmul, hinv, targetTensor_smul_tmul] at h
-  have hscalar : restrictedScalarAction R A D.module a m.1 =
-      a • (m.1 : restrictModule R A D.module) :=
-    restrictedScalarAction_apply R A D.module a m.1
+  have hscalar : restrictedScalarAction R A D.module a m.val =
+      a • (m.val : restrictModule R A D.module) :=
+    restrictedScalarAction_apply R A D.module a m.val
   rw [hscalar] at h
-  simpa only [one_mul, mul_one, map_one, Module.End.one_apply] using h.symm
+  simpa only [one_mul, mul_one, map_one, one_apply_eq_self] using h.symm
 
 /-- The base-changed inclusion equalizes the two pullbacks of a descent datum. -/
 @[stacks 08X7 "fork condition"]
@@ -329,25 +329,25 @@ public theorem tensorPushforwardComparison_condition
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a m =>
       have h : DescentData.transition12AfterUnit R A D
-            (a ⊗ₜ[R] (m.1 : restrictModule R A D.module)) =
+            (a ⊗ₜ[R] (m.val : restrictModule R A D.module)) =
           DescentData.rightUnitBaseChange R A D
-            (a ⊗ₜ[R] (m.1 : restrictModule R A D.module)) := by
+            (a ⊗ₜ[R] (m.val : restrictModule R A D.module)) := by
         simp only [DescentData.transition12AfterUnit, transition12, LinearMap.coe_comp,
           LinearEquiv.coe_coe, Function.comp_apply, LinearMap.flip_apply, mk_apply,
           assoc_tmul, LinearMap.lTensor_tmul, LinearMap.coe_restrictScalars,
           DescentData.rightUnitBaseChange, map_tmul, LinearMap.id_coe, id_eq]
         rw [← DescentData.transitionRestrictScalars_apply R A D,
-          m.2]
+          m.property]
         simp
       have hl := congrArg
         (fun f : (A ⊗[R] restrictModule R A D.module) →ₗ[R]
             ((A ⊗[R] A) ⊗[R] restrictModule R A D.module) =>
-          f (a ⊗ₜ[R] (m.1 : restrictModule R A D.module)))
+          f (a ⊗ₜ[R] (m.val : restrictModule R A D.module)))
         (DescentData.transition12AfterUnitHom_restrictScalars R A D)
       have hr := congrArg
         (fun f : (A ⊗[R] restrictModule R A D.module) →ₗ[R]
             ((A ⊗[R] A) ⊗[R] restrictModule R A D.module) =>
-          f (a ⊗ₜ[R] (m.1 : restrictModule R A D.module)))
+          f (a ⊗ₜ[R] (m.val : restrictModule R A D.module)))
         (DescentData.rightUnitBaseChangeHom_restrictScalars R A D)
       exact hl.trans (h.trans hr.symm)
 

@@ -120,7 +120,7 @@ theorem sub_monomial_mem_coordinateIdeal {n : ℕ} {p : MvPolynomial σ k} (hp :
   classical
   rw [coordinateIdeal, mem_ideal_span_X_image]
   intro m hm
-  rw [mem_support_iff, coeff_sub, coeff_monomial] at hm
+  rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial] at hm
   by_contra hcon
   simp only [Set.mem_ofPred_eq, ne_eq, not_exists, not_and, not_not] at hcon
   have hmj : m = Finsupp.single j (m j) := by

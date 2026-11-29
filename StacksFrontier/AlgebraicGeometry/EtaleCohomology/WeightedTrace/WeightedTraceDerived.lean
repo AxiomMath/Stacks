@@ -266,6 +266,8 @@ result. -/
 @[sga "5 VI 2.1" "left exactness of f*"]
 public theorem preservesFiniteLimits_abPullback :
     PreservesFiniteLimits (abPullback.{u, v} B q) := by
+  have := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B S.obj S.property
+  have := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B T.obj T.property
   have hlan : PreservesFiniteLimits ((smallEtaleBaseChange B q).op.lan :
       ((SmallEtale B S.obj S.property)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) ⥤ _) := by
     refine Stacks.Topology.lan_preservesFiniteLimits_of_flat _ fun Z => ?_
@@ -282,6 +284,7 @@ public theorem preservesFiniteLimits_abPullback :
 a left adjoint. -/
 public theorem preservesFiniteColimits_abPullback :
     PreservesFiniteColimits (abPullback.{u, v} B q) :=
+  haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B T.obj T.property
   let : (abPullback.{u, v} B q).IsLeftAdjoint :=
     ((smallEtaleBaseChange B q).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
       (SmallEtale.topology B S.obj S.property)
@@ -291,6 +294,8 @@ public theorem preservesFiniteColimits_abPullback :
 /-- The inverse image of abelian sheaves on small étale sites is additive, preserving binary
 products by left exactness. -/
 public theorem additive_abPullback : (abPullback.{u, v} B q).Additive :=
+  haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B S.obj S.property
+  haveI := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B T.obj T.property
   have := preservesFiniteLimits_abPullback.{u, v} B q
   Functor.additive_of_preserves_binary_products _
 
@@ -921,7 +926,7 @@ public theorem hasWeightedTraceStalks_of_iso (w : X.obj → ℤ)
       ((etaleStalkPresheafFunctor B Y.obj Y.property s AddCommGrpCat.{u + 1}).map
         α.hom.hom)) m) hτ).trans ?_
   refine (map_zsmul _ _ _).trans ?_
-  refine congrArg (fun m => w (x.1 default) • m) ?_
+  refine congrArg (fun m => w (x.val default) • m) ?_
   have hnat := ConcreteCategory.congr_hom
     (fiberPointPullbackStalkIso_natural.{u, u + 1} B f s α.hom x)
     ((colim.map (Functor.whiskerLeft (Functor.Elements.π

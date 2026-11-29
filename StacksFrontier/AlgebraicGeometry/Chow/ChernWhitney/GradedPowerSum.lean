@@ -500,8 +500,8 @@ theorem powerSumFamily_eq_newtonPowerSum {a : GradedCapFamily G}
       AlgebraicGeometry.newtonPowerSum (0 : GradedCapFamily G)
         (fun i : ℕ+ => homComponent (i : ℕ) a) p := by
   induction p using Nat.case_strong_induction_on with
-  | hz => rw [powerSumFamily_zero, AlgebraicGeometry.newtonPowerSum_zero]
-  | hi m ih =>
+  | zero => rw [powerSumFamily_zero, AlgebraicGeometry.newtonPowerSum_zero]
+  | succ m ih =>
     rw [AlgebraicGeometry.newtonPowerSum_succ]
     simp only [Nat.succPNat_coe]
     have hQ : ∀ j ∈ range m,

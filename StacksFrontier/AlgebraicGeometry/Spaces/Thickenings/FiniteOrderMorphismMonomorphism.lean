@@ -122,8 +122,6 @@ open Stacks.Thickenings
 
 universe u
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaves on the big fppf site times out at the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_FiniteOrderMorphismMonomorphism
@@ -146,7 +144,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- The self-fibre-product `X' ×_{Y'} X'` of the ambient morphism is an algebraic space over
 `S`, by Stacks 02X2. -/
 theorem isAlgebraicSpace_selfPullback : IsAlgebraicSpace B S hS (pullback M.f' M.f') :=
-  isAlgebraicSpace_pullback B S hS M.f' M.f' M.X'.2 M.X'.2 M.Y'.2
+  isAlgebraicSpace_pullback B S hS M.f' M.f' M.X'.property M.X'.property M.Y'.property
 
 /-- The self-fibre-product `X' ×_{Y'} X'` of the ambient morphism, as an algebraic space
 over `S`. -/
@@ -159,7 +157,7 @@ abbrev selfPullbackFst : M.selfPullbackSpace ⟶ M.X' :=
 
 /-- The inverse image of the smaller source `X ⊆ X'` along the first projection of
 `X' ×_{Y'} X'`: the smaller source of the derived diagram. -/
-abbrev preimageFst : Subfunctor M.selfPullbackSpace.1 :=
+abbrev preimageFst : Subfunctor M.selfPullbackSpace.obj :=
   M.X.preimage (pullback.fst M.f' M.f')
 
 /-- **Stacks 09ZX.** The inverse image of the source thickening along the first projection of

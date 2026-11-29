@@ -53,7 +53,7 @@ theorem openHom_left (T : Z.Etale) (V : T.left.Opens) : (openHom T V).left = V.�
 
 /-- The affine opens of an étale `Z`-scheme cover it. -/
 theorem affineCover_mem (T : Z.Etale) :
-    Sieve.ofArrows _ (fun V : T.left.affineOpens => openHom T V.1) ∈
+    Sieve.ofArrows _ (fun V : T.left.affineOpens => openHom T V.val) ∈
       Z.smallEtaleTopology T := by
   rw [Scheme.ofArrows_mem_smallEtaleTopology_iff]
   refine Set.eq_univ_of_forall fun x => ?_
@@ -72,8 +72,8 @@ theorem isLocallySurjective_etaleMap {F G : Z.Modules} [F.IsQuasicoherent] [G.Is
     refine Z.smallEtaleTopology.superset_covering ?_ (affineCover_mem T)
     rw [Sieve.ofArrows, Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
     intro V
-    obtain ⟨t, ht⟩ := hsurj (openObj T V.1) V.2
-      ((etaleSheaf G).obj.map (openHom T V.1).op y).down
+    obtain ⟨t, ht⟩ := hsurj (openObj T V.val) V.property
+      ((etaleSheaf G).obj.map (openHom T V.val).op y).down
     exact ⟨ULift.up t, congrArg ULift.up ht⟩
 
 /-- **Exactness of `ℱ ↦ ℱᵉ`, sectionwise form.** -/

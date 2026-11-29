@@ -412,7 +412,7 @@ private theorem rightDerived_isQuasicoherent_of_qcqs_affineTarget
     (P := affineTargetOpenProperty f M p) ⊤ htop
     (fun (U : X.affineOpens) {Y} (j : Y ⟶ X) [IsOpenImmersion j]
       (hRange : Set.range j.base = U) (n : ℕ) (hn : n ≤ p) =>
-      rightDerived_isQuasicoherent_of_affine_image f M U.2 j hRange n)
+      rightDerived_isQuasicoherent_of_affine_image f M U.property j hRange n)
     (fun (U : X.Opens) (hU : IsCompact (U : Set X)) (V : X.affineOpens)
       (hPU : affineTargetOpenProperty f M p U)
       (hPV : affineTargetOpenProperty f M p V)
@@ -424,10 +424,10 @@ private theorem rightDerived_isQuasicoherent_of_qcqs_affineTarget
         let G := Scheme.Modules.pushforward (j ≫ f)
         have hRangeOpen : IsOpen (Set.range j.base) := by
           rw [hRange]
-          exact U.2.union (V : X.Opens).2
+          exact U.is_open'.union (V : X.Opens).is_open'
         have hRangeCompact : IsCompact (Set.range j.base) := by
           rw [hRange]
-          exact hU.union V.2.isCompact
+          exact hU.union V.property.isCompact
         have : QuasiCompact j := by
           rw [quasiCompact_iff_forall_isAffineOpen]
           intro W hW
@@ -436,7 +436,7 @@ private theorem rightDerived_isQuasicoherent_of_qcqs_affineTarget
           rw [Set.image_preimage_eq_inter_range]
           simpa [Set.inter_comm] using
             (QuasiSeparatedSpace.inter_isCompact _ _ hRangeOpen hRangeCompact
-              W.2 hW.isCompact)
+              W.is_open' hW.isCompact)
         have : QuasiCompact (j ≫ f) := by infer_instance
         have : QuasiSeparated (j ≫ f) := by infer_instance
         have : ((Scheme.Modules.pullback j).obj M).IsQuasicoherent :=

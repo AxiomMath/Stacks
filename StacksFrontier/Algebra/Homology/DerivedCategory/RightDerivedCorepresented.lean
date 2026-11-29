@@ -207,7 +207,6 @@ theorem homologyQhIso_hom_naturality {L L' : CochainComplex AddCommGrpCat.{v} �
         (homologyFunctorFactors AddCommGrpCat.{v} n).hom.app L) ≫ _
   simp only [← Functor.map_comp_assoc, h2]
   simp only [Functor.map_comp, Category.assoc, h1]
-  exact (Category.assoc _ _ _).symm
 
 /-- The isomorphism `homologyQhIso` is natural in the complex, in its `inv` direction. -/
 theorem homologyQhIso_inv_naturality {L L' : CochainComplex AddCommGrpCat.{v} ℤ} (ψ : L ⟶ L') :

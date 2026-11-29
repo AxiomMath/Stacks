@@ -97,7 +97,7 @@ variable (X : Scheme.{u})
 
 /-- An irreducible component of `X`, regarded as a closed subset. -/
 abbrev componentCloseds (Z : irreducibleComponents X) : Closeds X :=
-  ⟨(Z : Set X), isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩
+  ⟨(Z : Set X), isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
 
 /-- An irreducible component of `X` with its reduced induced closed subscheme structure. -/
 @[ega "IV 13.1.2" "partial", sga "4 IX 5.6" "The schemes Y_i"]
@@ -117,7 +117,7 @@ abbrev reducedComponentι (Z : irreducibleComponents X) : X.reducedComponent Z �
 instance irreducibleSpace_reducedComponent (Z : irreducibleComponents X) :
     IrreducibleSpace (X.reducedComponent Z) :=
   IdealSheafData.irreducibleSpace_subscheme X _
-    ((X.range_reducedComponentι Z).symm ▸ Z.2.1)
+    ((X.range_reducedComponentι Z).symm ▸ Z.property.1)
 
 /-- A reduced irreducible component is an integral scheme: it is reduced by construction and
 irreducible because its underlying space is an irreducible component of `X`. -/
@@ -149,7 +149,7 @@ preirreducible. -/
 theorem finite_irreducibleComponents_reducedComponent (Z : irreducibleComponents X) :
     ∀ U : (X.reducedComponent Z).Opens, IsCompact (U : Set (X.reducedComponent Z)) →
       (irreducibleComponents U).Finite :=
-  fun U _ ↦ finite_irreducibleComponents_isOpen_of_irreducibleSpace U.2
+  fun U _ ↦ finite_irreducibleComponents_isOpen_of_irreducibleSpace U.is_open'
 
 /-! ### Factoring through the reduction -/
 
@@ -204,25 +204,25 @@ theorem finite_setOf_irreducibleComponents_inter_nonempty {V : Set X} (hV : IsOp
   classical
   have : Finite (irreducibleComponents V) := hfin.to_subtype
   have htrace (Z : {Z : irreducibleComponents X | ((Z : Set X) ∩ V).Nonempty}) :
-      (Subtype.val ⁻¹' (Z.1 : Set X) : Set V) ∈ irreducibleComponents V := by
-    refine preimage_mem_irreducibleComponents Z.1.2 hV.isOpenEmbedding_subtypeVal ?_
-    obtain ⟨x, hxZ, hxV⟩ := Z.2
+      (Subtype.val ⁻¹' (Z.val : Set X) : Set V) ∈ irreducibleComponents V := by
+    refine preimage_mem_irreducibleComponents Z.val.property hV.isOpenEmbedding_subtypeVal ?_
+    obtain ⟨x, hxZ, hxV⟩ := Z.property
     exact ⟨x, hxZ, ⟨x, hxV⟩, rfl⟩
   have hinj : Function.Injective fun Z : {Z : irreducibleComponents X |
-      ((Z : Set X) ∩ V).Nonempty} ↦ (⟨Subtype.val ⁻¹' (Z.1 : Set X), htrace Z⟩ :
+      ((Z : Set X) ∩ V).Nonempty} ↦ (⟨Subtype.val ⁻¹' (Z.val : Set X), htrace Z⟩ :
         irreducibleComponents V) := by
     intro Z W h
-    have himg : (Z.1 : Set X) ∩ V = (W.1 : Set X) ∩ V := by
+    have himg : (Z.val : Set X) ∩ V = (W.val : Set X) ∩ V := by
       have := congrArg (fun S : irreducibleComponents V ↦ Subtype.val '' (S : Set V)) h
       simpa [Set.image_preimage_eq_inter_range] using this
     have key (A B : irreducibleComponents X) (hAV : ((A : Set X) ∩ V).Nonempty)
         (hEq : (A : Set X) ∩ V = (B : Set X) ∩ V) : (A : Set X) ⊆ (B : Set X) := by
-      refine (subset_closure_inter_of_isPreirreducible_of_isOpen A.2.1.2 hV hAV).trans ?_
+      refine (subset_closure_inter_of_isPreirreducible_of_isOpen A.property.1.2 hV hAV).trans ?_
       rw [hEq]
       exact closure_minimal Set.inter_subset_left
-        (isClosed_of_mem_irreducibleComponents B.1 B.2)
-    exact Subtype.ext (Subtype.ext (Set.Subset.antisymm (key Z.1 W.1 Z.2 himg)
-      (key W.1 Z.1 (himg ▸ Z.2) himg.symm)))
+        (isClosed_of_mem_irreducibleComponents B.val B.property)
+    exact Subtype.ext (Subtype.ext (Set.Subset.antisymm (key Z.val W.val Z.property himg)
+      (key W.val Z.val (himg ▸ Z.property) himg.symm)))
   have : Finite {Z : irreducibleComponents X | ((Z : Set X) ∩ V).Nonempty} :=
     Finite.of_injective _ hinj
   exact Set.toFinite _
@@ -263,7 +263,7 @@ theorem mem_genericPoints_reducedComponentToReduction (Z : irreducibleComponents
       {X.nilradical.subschemeι (X.reducedComponentToReduction Z
         (genericPoint (X.reducedComponent Z)))} ∈ irreducibleComponents X := by
     rw [X.isGenericPoint_reducedComponentToReduction Z]
-    exact Z.2
+    exact Z.property
   exact X.mem_genericPoints_subschemeι_nilradical_iff.1 h
 
 /-- The generic point of a summand is a generic point of an irreducible component of the
@@ -439,7 +439,7 @@ theorem isIntegralHom_sigmaNormalizationToReduction
   refine isIntegralHom_sigmaDesc _ fun U hU ↦ ?_
   have hVopen : IsOpen (X.homeomorphNilradicalSubscheme ''
       (U : Set X.nilradical.subscheme)) :=
-    X.homeomorphNilradicalSubscheme.isOpen_image.mpr U.2
+    X.homeomorphNilradicalSubscheme.isOpen_image.mpr U.is_open'
   have hVc : IsCompact (X.homeomorphNilradicalSubscheme ''
       (U : Set X.nilradical.subscheme)) :=
     hU.isCompact.image X.homeomorphNilradicalSubscheme.continuous

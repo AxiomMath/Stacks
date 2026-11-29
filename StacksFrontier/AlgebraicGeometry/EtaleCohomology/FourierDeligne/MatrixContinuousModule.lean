@@ -38,7 +38,7 @@ public def matrixULiftRepresentation (σ : G →* GL (Fin m) Λ) :
       exact ULift.ext (by simp)
     map_mul' := fun g h => by
       ext x : 1
-      exact ULift.ext (by simp [Module.End.mul_apply, Matrix.mulVec_mulVec]) }
+      exact ULift.ext (by simp [mul_apply_eq_comp, Matrix.mulVec_mulVec]) }
 
 omit [TopologicalSpace G] in
 /-- The representation `matrixULiftRepresentation Λ σ` acts on the underlying vector of

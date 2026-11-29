@@ -33,6 +33,16 @@ with the cosimplicial structure maps and with the level drops.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
@@ -223,13 +233,13 @@ theorem envelopeRingMap07Q9_comp_map {n m : SimplexCategory} (φ : n ⟶ m) :
   have hcomp : (adicCompletionRingMap
           (envelopeMap07Q9 S hW hVW f hW₂ g g₂ r hr m.len).toRingHom
           (map_pAdicIdeal_le S.p _)).comp
-        (adicCompletionRingMap (envelopeReindex _ g φ).1.toRingHom (map_pAdicIdeal_le S.p _)) =
-      (adicCompletionRingMap (envelopeReindex _ g₂ φ).1.toRingHom (map_pAdicIdeal_le S.p _)).comp
+        (adicCompletionRingMap (envelopeReindex _ g φ).val.toRingHom (map_pAdicIdeal_le S.p _)) =
+      (adicCompletionRingMap (envelopeReindex _ g₂ φ).val.toRingHom (map_pAdicIdeal_le S.p _)).comp
         (adicCompletionRingMap (envelopeMap07Q9 S hW hVW f hW₂ g g₂ r hr n.len).toRingHom
           (map_pAdicIdeal_le S.p _)) := by
     have h' : (envelopeMap07Q9 S hW hVW f hW₂ g g₂ r hr m.len).toRingHom.comp
-          (envelopeReindex _ g φ).1.toRingHom =
-        (envelopeReindex _ g₂ φ).1.toRingHom.comp
+          (envelopeReindex _ g φ).val.toRingHom =
+        (envelopeReindex _ g₂ φ).val.toRingHom.comp
           (envelopeMap07Q9 S hW hVW f hW₂ g g₂ r hr n.len).toRingHom := by
       ext y
       exact congrArg (fun q : DividedPowers.DPMorphism _ _ ↦ q y) h

@@ -122,7 +122,7 @@ theorem finiteDimensional_infinitesimalAutomorphisms
   have hDef := isDeformationCategory_spaceProjection x₀ hx₀
   let y' : (spaceProjection x₀ hx₀).Fiber (residueFieldObject.{u, u, u} (ULift.{u} ℤ) k) :=
     ⟨(toSpaceDeformationFunctor x₀ hx₀).obj y, hy⟩
-  let Q := chosenPushforwardsAtOfCofiberedInGroupoids hDef.predeformation.cofibered y'.1
+  let Q := chosenPushforwardsAtOfCofiberedInGroupoids hDef.predeformation.cofibered y'.val
   refine finiteDimensional_infinitesimalAutomorphismLinearLift_of_localized hD.satisfiesRS PF ?_
   refine finiteDimensional_localizedAutomorphismFunctorTangent_of_faithful
     (p := (predeformation x₀ hx₀).projection) (q := spaceProjection x₀ hx₀)

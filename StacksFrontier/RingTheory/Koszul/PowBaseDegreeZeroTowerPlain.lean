@@ -157,13 +157,13 @@ theorem derivedTensorNatTrans_app_comp_derivedTensorObjIsoPlain_hom {N N' : Bimo
 
 /-- **The unit isomorphism `A ⊗_A N ≅ N` is natural in the bimodule.** -/
 theorem tensorRegularIso_naturality {N N' : Bimodule A B} (g : N ⟶ N') :
-    (tensorModuleNatTrans g).app (regularModule A) ≫ (tensorRegularIso N').1.hom =
-      (tensorRegularIso N).1.hom ≫ g.rightHom := by
+    (tensorModuleNatTrans g).app (regularModule A) ≫ (tensorRegularIso N').val.hom =
+      (tensorRegularIso N).val.hom ≫ g.rightHom := by
   refine tensorObj_hom_ext' N (regularModule A) _ _ fun x y => ?_
-  change (tensorRegularIso N').1.hom.toFun
+  change (tensorRegularIso N').val.hom.toFun
       ((tensorHomOfBimoduleHom g (regularModule A)).toFun _) =
-    g.rightHom.toFun ((tensorRegularIso N).1.hom.toFun _)
-  rw [tensorHomOfBimoduleHom_pure, (tensorRegularIso N').2, (tensorRegularIso N).2,
+    g.rightHom.toFun ((tensorRegularIso N).val.hom.toFun _)
+  rw [tensorHomOfBimoduleHom_pure, (tensorRegularIso N').property, (tensorRegularIso N).property,
     Hom.map_leftActionTotal' g x y]
 
 /-- **The derived unit isomorphism `A ⊗_A^𝐋 N ≅ N`**, built from the identification of the derived
@@ -174,7 +174,7 @@ def derivedTensorRegularIso' (N : Bimodule A B) :
       (quasiIsomorphisms' B).Q.obj ((toHomotopyCategory B).obj N.rightModule) :=
   derivedTensorObjIsoPlain N (regularModule A)
       (leftOrthogonal_acyclic_toHomotopyCategory_regularModule A) ≪≫
-    (quasiIsomorphisms' B).Q.mapIso ((toHomotopyCategory B).mapIso (tensorRegularIso N).1)
+    (quasiIsomorphisms' B).Q.mapIso ((toHomotopyCategory B).mapIso (tensorRegularIso N).val)
 
 /-- **The derived unit isomorphism is natural in the bimodule.** -/
 theorem derivedTensorNatTrans_app_comp_derivedTensorRegularIso'_hom {N N' : Bimodule A B}
@@ -186,8 +186,8 @@ theorem derivedTensorNatTrans_app_comp_derivedTensorRegularIso'_hom {N N' : Bimo
         (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map g.rightHom) := by
   have h' : (quasiIsomorphisms' B).Q.map
         ((toHomotopyCategory B).map ((tensorModuleNatTrans g).app (regularModule A))) ≫
-      (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map (tensorRegularIso N').1.hom) =
-      (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map (tensorRegularIso N).1.hom) ≫
+      (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map (tensorRegularIso N').val.hom) =
+      (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map (tensorRegularIso N).val.hom) ≫
         (quasiIsomorphisms' B).Q.map ((toHomotopyCategory B).map g.rightHom) := by
     rw [← Functor.map_comp, ← Functor.map_comp, ← Functor.map_comp]
     exact congrArg _ (((toHomotopyCategory B).map_comp _ _).symm.trans

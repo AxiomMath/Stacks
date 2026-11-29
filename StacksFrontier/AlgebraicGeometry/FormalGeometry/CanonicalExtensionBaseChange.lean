@@ -64,8 +64,8 @@ of `𝒪`-modules to quasi-coherent modules. -/
 public def quasicoherentModulesPullback {X Y : Scheme.{u}} (f : X ⟶ Y) :
     Scheme.QuasicoherentModules Y ⥤ Scheme.QuasicoherentModules X :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ Scheme.Modules.pullback f) (fun M => by
-    have _ : (M.1).IsQuasicoherent := M.2
-    exact Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback f M.1)
+    have _ : (M.obj).IsQuasicoherent := M.property
+    exact Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback f M.obj)
 
 /-- An isomorphism of diagrams landing in a full subcategory, read in that subcategory. -/
 private def liftObjectPropertyIso {J : Type*} [Category J] {D : Type*} [Category D]

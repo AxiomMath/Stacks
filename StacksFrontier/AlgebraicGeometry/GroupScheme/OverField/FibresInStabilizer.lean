@@ -78,12 +78,12 @@ theorem exists_finset_rightStabilises_lift [GeometricallyIrreducible G.hom]
       (∀ f ∈ s, RightStabilises h U f) → ∃ z : T.left ⟶ Z, z ≫ i = h.left := by
   classical
   choose K _ hK using fun s : Finset Γ(G.left, U) ↦
-    exists_idealSheafData_forall_rightStabilises hU hC hne (fun f : s ↦ f.1)
+    exists_idealSheafData_forall_rightStabilises hU hC hne (fun f : s ↦ f.val)
   have hK' : ∀ (s : Finset Γ(G.left, U)) (T : Over (Spec (.of k))) (h : T ⟶ G),
       (∀ f ∈ (s : Set Γ(G.left, U)), RightStabilises h U f) ↔ K s ≤ h.left.ker := by
     intro s T h
     rw [← hK s T h]
-    exact ⟨fun H f ↦ H f.1 f.2, fun H f hf ↦ H ⟨f, hf⟩⟩
+    exact ⟨fun H f ↦ H f.val f.property, fun H f hf ↦ H ⟨f, hf⟩⟩
   have hmono : ∀ s s' : Finset Γ(G.left, U), s ⊆ s' → K s ≤ K s' := by
     intro s s' hss'
     have h1 : ∀ f ∈ (s' : Set Γ(G.left, U)), RightStabilises (idealSheafPoint (K s')) U f :=
@@ -160,9 +160,9 @@ theorem exists_basicOpen_le_mem_nonZeroDivisors {T : Over (Spec (.of k))} (hU : 
       change (hV.isoSpec.inv ≫ hV.isoSpec.hom) (show Spec Γ(T.left, V) from p) = p
       rw [Iso.inv_hom_id]
       rfl
-    obtain ⟨w', hw'b₀, hw'y⟩ := hVO' y.2
+    obtain ⟨w', hw'b₀, hw'y⟩ := hVO' y.property
     have hw'Y : w' ∈ prodOpen U V :=
-      ⟨hOU (hb₀.trans inf_le_left hw'b₀), show (snd G T).left w' ∈ V from hw'y ▸ y.2⟩
+      ⟨hOU (hb₀.trans inf_le_left hw'b₀), show (snd G T).left w' ∈ V from hw'y ▸ y.property⟩
     have hw'b : w' ∈ X.basicOpen b := hbD ▸ ⟨hw'Y, hw'b₀⟩
     let Q := hY.primeIdealOf ⟨w', hw'Y⟩
     have hQp : (Q.asIdeal.comap ((snd G T).left.appLE V (prodOpen U V)
@@ -247,7 +247,7 @@ theorem RightStabilises.of_le [GeometricallyIrreducible G.hom] {T : Over (Spec (
   have hmeet : ∀ t : T.left, ∃ a ∈ rightStabilizerLocus h V, (snd G T).left a = t := by
     intro t
     obtain ⟨a, ha⟩ := (surjective_rightStabilizerLocus h hVne).surj t
-    exact ⟨_, a.2, ha⟩
+    exact ⟨_, a.property, ha⟩
   refine injective_res_of_forall_exists_mem hU hC hWW (rightStabilizerLocus_le_fst h U) hmeet ?_
   simpa only [RightStabilises, ← CommRingCat.comp_apply, Scheme.Hom.appLE_map,
     Scheme.Hom.map_appLE] using hst

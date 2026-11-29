@@ -177,7 +177,7 @@ theorem isIso_subfunctorLift_of_range_eq {C : Type*} [Category C] {F G : C ⥤ T
   · have hinj := (NatTrans.mono_iff_mono_app j).1 inferInstance a
     rw [mono_iff_injective] at hinj
     exact hinj (congrArg Subtype.val hxy)
-  · obtain ⟨x, hx⟩ : w.1 ∈ (Subfunctor.range j).obj a := by rw [h]; exact w.2
+  · obtain ⟨x, hx⟩ : w.val ∈ (Subfunctor.range j).obj a := by rw [h]; exact w.property
     exact ⟨x, Subtype.ext hx⟩
 
 /-! ### The stages above a fixed stage -/
@@ -186,8 +186,8 @@ theorem isIso_subfunctorLift_of_range_eq {C : Type*} [Category C] {F G : C ⥤ T
 instance isDirected_subtype_le {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)] (i₀ : I) :
     IsDirected {k : I // i₀ ≤ k} (· ≤ ·) where
   directed a b := by
-    obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.1 b.1
-    exact ⟨⟨c, a.2.trans hac⟩, hac, hbc⟩
+    obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.val b.val
+    exact ⟨⟨c, a.property.trans hac⟩, hac, hbc⟩
 
 /-- The inclusion of the stages above a fixed one into a directed preorder is final. -/
 theorem final_subtype_le {I : Type*} [Preorder I] [IsDirected I (· ≤ ·)] (i₀ : I) :
@@ -289,10 +289,10 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
       range_eq_openSubspaceOfPoints_of_isOpenImmersion_of_isAlgebraicSpace B S hS hX hj]
     rfl
   -- The inverse system `(U_k)_{k ≥ i₀}` of the inverse images of `U`.
-  let tr : ∀ k : {k : P.indexType // i₀ ≤ k}, op k.1 ⟶ op i₀ := fun k => (homOfLE k.2).op
-  let V : ∀ k : {k : P.indexType // i₀ ≤ k}, Subfunctor (D.obj (op k.1)) :=
+  let tr : ∀ k : {k : P.indexType // i₀ ≤ k}, op k.val ⟶ op i₀ := fun k => (homOfLE k.property).op
+  let V : ∀ k : {k : P.indexType // i₀ ≤ k}, Subfunctor (D.obj (op k.val)) :=
     fun k => U.preimage (D.map (tr k))
-  have hVpts : ∀ k, V k = openSubspaceOfPoints B S hS (D.obj (op k.1))
+  have hVpts : ∀ k, V k = openSubspaceOfPoints B S hS (D.obj (op k.val))
       (pointsMap B S hS _ (D.map (tr k)) ⁻¹' U₁) := fun k =>
     preimage_openSubspaceOfPoints B S hS _ _
   have hVopen : ∀ k, IsOpenSubspace B S hS (V k) := fun k => by
@@ -316,7 +316,7 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
       map := fun {k l} g => Dm (leOfHom g.unop)
       map_id := fun k => by
         rw [← cancel_mono (V k.unop).ι, hDm, Category.id_comp]
-        rw [show (homOfLE (leOfHom (𝟙 k).unop)).op = 𝟙 (op k.unop.1) from
+        rw [show (homOfLE (leOfHom (𝟙 k).unop)).op = 𝟙 (op k.unop.val) from
           Subsingleton.elim _ _, D.map_id, Category.comp_id]
       map_comp := fun {k l m} g g' => by
         rw [← cancel_mono (V m.unop).ι, Category.assoc, hDm, hDm, ← Category.assoc, hDm,
@@ -326,15 +326,15 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
   have hlcw : ∀ {a b : P.indexTypeᵒᵖ} (g : a ⟶ b), lc.app a ≫ D.map g = lc.app b :=
     fun g ↦ (Cone.mk T lc).w g
   have hWV : ∀ k : {k : P.indexType // i₀ ≤ k},
-      Subfunctor.range (W.ι ≫ lc.app (op k.1)) ≤ V k := by
+      Subfunctor.range (W.ι ≫ lc.app (op k.val)) ≤ V k := by
     intro k
     rw [Subfunctor.range_comp, Subfunctor.range_ι, Subfunctor.image_le_iff]
-    change U.preimage (lc.app (op i₀)) ≤ (U.preimage (D.map (tr k))).preimage (lc.app (op k.1))
+    change U.preimage (lc.app (op i₀)) ≤ (U.preimage (D.map (tr k))).preimage (lc.app (op k.val))
     rw [← Subfunctor.preimage_comp, hlcw]
   let cW : Cone D' :=
     { pt := W.toFunctor
       π :=
-        { app := fun k => Subfunctor.lift (W.ι ≫ lc.app (op k.unop.1)) (hWV k.unop)
+        { app := fun k => Subfunctor.lift (W.ι ≫ lc.app (op k.unop.val)) (hWV k.unop)
           naturality := fun {k l} g => by
             rw [← cancel_mono (V l.unop).ι]
             change _ = _ ≫ Dm (leOfHom g.unop) ≫ (V l.unop).ι
@@ -385,10 +385,10 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
   have hfW : IsIso fW := isIso_subfunctorLift_of_range_eq j hW.symm
   -- The data of Stacks 0828, part (3), for the system `(U_k)_{k ≥ i₀}` over `Y`.
   let t' : D' ⟶ (Functor.const _).obj Y :=
-    { app := fun k => (V k.unop).ι ≫ P.structureMap.app (op k.unop.1)
+    { app := fun k => (V k.unop).ι ≫ P.structureMap.app (op k.unop.val)
       naturality := fun {k l} g => by
         have hn := P.structureMap.naturality
-          (homOfLE (show l.unop.1 ≤ k.unop.1 from leOfHom g.unop)).op
+          (homOfLE (show l.unop.val ≤ k.unop.val from leOfHom g.unop)).op
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id] at hn ⊢
         change Dm (leOfHom g.unop) ≫ (V l.unop).ι ≫ _ = _
         rw [← Category.assoc, hDm, Category.assoc]
@@ -404,7 +404,7 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
     refine isQuasiCompactSpace_of_isCompact_range B S hS (hDalg _) (hVopen k) ?_
     rw [range_pointsMap_ι_of_eq_openSubspaceOfPoints (hVpts k)]
     exact (isClosedEmbedding_pointsMap_of_isClosedImmersion B S hS (hDalg _)
-      (hcl _ _ k.2)).isCompact_preimage hU₁c
+      (hcl _ _ k.property)).isCompact_preimage hU₁c
   have hev := eventually_isIso_comp_limitπ B S hS Y hY D' (fun k => (hVopen k).1) t' cW hlim
     (W.ι ≫ π) hcommutes X hX fW hfW (fun k => hVqc k)
     (fun k => isLocallyOfFiniteType_comp B S hS (hVopen k).1 (hDalg _) hY _ _
@@ -417,9 +417,9 @@ theorem exists_isOpenImmersion_isFinitePresentation_of_factorization
     (by rwa [Subfunctor.lift_ι_assoc, hfac])
   obtain ⟨k, hk⟩ := hev.exists
   -- `X ⟶ T_k` is the isomorphism `X ⟶ U_k` followed by the inclusion of `U_k`.
-  have hj' : j ≫ lc.app (op k.1) = (fW ≫ cW.π.app (op k)) ≫ (V k).ι := by
+  have hj' : j ≫ lc.app (op k.val) = (fW ≫ cW.π.app (op k)) ≫ (V k).ι := by
     simp only [cW, fW, Category.assoc, Subfunctor.lift_ι, Subfunctor.lift_ι_assoc]
-  refine ⟨D.obj (op k.1), j ≫ lc.app (op k.1), P.structureMap.app (op k.1), hDalg _, ?_,
+  refine ⟨D.obj (op k.val), j ≫ lc.app (op k.val), P.structureMap.app (op k.val), hDalg _, ?_,
     isQuasiCompact_of_isQuasiCompactSpace B S hS hZ (hDalg _) (hDqs _) hXqc _,
     P.stageFinite _, P.stageFinitePresentation _, ?_⟩
   · rw [hj']

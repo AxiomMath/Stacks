@@ -183,7 +183,7 @@ def reesElt {k : ℕ} (b : ↥(reesGrading I k)) : A := ((reesGradingEquivPow I 
 
 /-- The underlying element of a homogeneous element of degree `k` lies in `Iᵏ`. -/
 theorem reesElt_mem {k : ℕ} (b : ↥(reesGrading I k)) : reesElt I b ∈ I ^ k :=
-  ((reesGradingEquivPow I k).symm b).2
+  ((reesGradingEquivPow I k).symm b).property
 
 /-- The global section of `𝓑ₖ = ℐᵏ` attached to a homogeneous element of degree `k` of
 `B = ⨁ₙ Iⁿ`: `Stacks.Cohomology.FormalFunctions.baseReesSection` at the underlying element of
@@ -221,7 +221,7 @@ theorem reesElt_one :
   change ((reesGradingEquivPow I 0).symm
       (GradedMonoid.GOne.one (A := fun n => ↥(reesGrading I n))) : A) = 1
   rw [coe_reesGradingEquivPow_symm, SetLike.coe_gOne, OneMemClass.coe_one,
-    Polynomial.coeff_one_zero]
+    AddMonoidAlgebra.coeff_one_zero]
 
 /-- The element of `Iᵏ⁺ˡ` underlying a product of homogeneous elements of the Rees algebra
 `B = ⨁ₙ Iⁿ` is the product of the underlying elements. -/
@@ -547,7 +547,7 @@ theorem filtrationPieceIsoInv_comp (n : ℕ) :
 /-- Transport along an equality of degrees does not change an ambient section of `ℱ`. -/
 theorem pieceCast_reesFiltrationModule_coe {d d' : ℤ} (e : d = d') (U : (Opens X.left)ᵒᵖ)
     (y : ((reesFiltrationModule I X F).piece d).val.obj U) :
-    (((pieceCast (reesFiltrationModule I X F) e).val.app U) y).1 = (y.1 : F.val.obj U) := by
+    (((pieceCast (reesFiltrationModule I X F) e).val.app U) y).val = (y.val : F.val.obj U) := by
   subst e; rfl
 
 /-- At `M = ⨁ₙ ℐⁿℱ` the action of a homogeneous element of degree `k` of `B = ⨁ₙ Iⁿ`, read
@@ -560,9 +560,9 @@ theorem actHom_comp_filtrationPieceIso (k n : ℕ) (b : ↥(reesGrading I k)) :
         idealPowerSmul I X F (le_refl (k + n)) (reesElt I b) (reesElt_mem I b) := by
   refine cancel_sheafSubmodule_ι _ _ _ (hom_ext_of_sections X fun U x ↦ ?_)
   have hL : (((actHom I X (reesFiltrationModule I X F) b (n : ℤ)
-        (degree_add_eq k n)).val.app U) x).1 =
-      baseRingToSections A X U (reesElt I b) • (x.1 : F.val.obj U) :=
-    (congrArg (fun z : ((reesFiltrationModule I X F).piece ((k + n : ℕ) : ℤ)).val.obj U => z.1)
+        (degree_add_eq k n)).val.app U) x).val =
+      baseRingToSections A X U (reesElt I b) • (x.val : F.val.obj U) :=
+    (congrArg (fun z : ((reesFiltrationModule I X F).piece ((k + n : ℕ) : ℤ)).val.obj U => z.val)
       (actHom_app I X (reesFiltrationModule I X F) b (n : ℤ) (degree_add_eq k n) U x)).trans
       ((pieceCast_reesFiltrationModule_coe I X F (degree_add_eq k n) U _).trans
         (smulSectionsHom_reesGradedModule_coe I X F k n (reesElt I b) (reesElt_mem I b) U x))
@@ -594,7 +594,7 @@ theorem isZero_bot_toSheafOfModules :
   apply ModuleCat.Hom.ext
   ext y
   have h : ∀ w : ((⊥ : F.Submodule).toSheafOfModules).val.obj U, w = 0 := fun w =>
-    Subtype.ext ((Submodule.mem_bot _).1 ((SheafOfModules.Submodule.bot_obj F U).le w.2))
+    Subtype.ext ((Submodule.mem_bot _).1 ((SheafOfModules.Submodule.bot_obj F U).le w.property))
   exact (h _).trans (h _).symm
 
 /-- In negative degrees the pieces of `⨁ₙ ℐⁿℱ` are zero objects. -/

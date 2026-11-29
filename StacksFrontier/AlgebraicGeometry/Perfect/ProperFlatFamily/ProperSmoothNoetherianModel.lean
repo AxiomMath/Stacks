@@ -217,7 +217,7 @@ theorem matrix_map_eq_zero_of_surjective_appTop {B K : Type u} [CommRing B] [IsL
   let θ' := kernelFunctionsEquiv (algebraMap A (Localization.Away g)) U hU hUaff hflat u b hP
     e₀ e₁ M hM (π.comp ψ) hsq''
   obtain ⟨a, ha⟩ := hsurj (θ' ⟨w, hker w⟩)
-  refine ⟨θ.symm a, (θ.symm a).2, ?_⟩
+  refine ⟨θ.symm a, (θ.symm a).property, ?_⟩
   have hnat := appTop_kernelFunctionsEquiv (algebraMap A (Localization.Away g)) U hU hUaff
     hflat u b hP e₀ e₁ M hM ψ π hsq hsq' hsq'' (θ.symm a) (hker _)
   have h2 : g''.appTop (θ (θ.symm a)) = g''.appTop a := by rw [θ.apply_symm_apply]

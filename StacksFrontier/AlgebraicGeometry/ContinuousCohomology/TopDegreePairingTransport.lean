@@ -185,7 +185,6 @@ theorem postcomp_topDegreePairing_homologyπ_of_traceLift (P : ComplexPairing R 
         (((G.sc d).mapHomologyIso (forgetAb ℤ Q)).hom ((underlyingAb ℤ G).homologyπ d c)) := by
   rw [postcomp_topDegreePairing_homologyπ Q P d t x y c hc,
     homologyMap_traceLift.{v, w} Q G d tr t ht]
-  rfl
 
 end TraceShift
 

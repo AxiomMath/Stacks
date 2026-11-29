@@ -158,7 +158,7 @@ theorem isAssociatedPrimeStacks_of_mem_associatedPoints_complementZeroLocus (A :
     [CommRing A] [IsNoetherianRing A] (a : Ideal A)
     (F : (complementZeroLocus A a : Scheme).Modules)
     (hF : Scheme.Modules.IsFiniteLocallyFree F) {x : complementZeroLocus A a}
-    (hx : x ∈ associatedPoints F) : IsAssociatedPrimeStacks A A x.1.asIdeal :=
+    (hx : x ∈ associatedPoints F) : IsAssociatedPrimeStacks A A x.val.asIdeal :=
   isAssociatedPrimeStacks_of_mem_schemeAssociatedPoints (complementZeroLocus A a).ι
     (associatedPoints_subset_schemeAssociatedPoints_of_isFiniteLocallyFree F hF hx)
 

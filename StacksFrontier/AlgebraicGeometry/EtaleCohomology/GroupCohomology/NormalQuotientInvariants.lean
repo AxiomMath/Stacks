@@ -98,7 +98,7 @@ fixes it. -/
 lemma mem_normalInvariants {x : M.obj.obj.V} :
     x ∈ normalInvariants N M ↔ ∀ g ∈ N, (M.obj.obj.ρ g).asHom.hom x = x := by
   rw [normalInvariants, Submodule.mem_iInf]
-  exact ⟨fun h g hg ↦ h ⟨g, hg⟩, fun h g ↦ h g.1 g.2⟩
+  exact ⟨fun h g hg ↦ h ⟨g, hg⟩, fun h g ↦ h g.val g.property⟩
 
 /-- A morphism of discrete `Γ`-modules carries `N`-invariants to `N`-invariants. -/
 lemma map_mem_normalInvariants {M M' : ContinuousGModule.{u, v} Γ} (f : M ⟶ M')
@@ -145,7 +145,7 @@ def normalInvariantsQuotientRepresentation :
     Representation ℤ (Γ ⧸ N) (normalInvariants N M) :=
   QuotientGroup.lift N (normalInvariantsRepresentation N M) fun g hg ↦ by
     ext x
-    exact (mem_normalInvariants N M).mp x.2 g hg
+    exact (mem_normalInvariants N M).mp x.property g hg
 
 /-- The class of `γ` acts on the `N`-invariants the way `γ` acts on the module. -/
 @[simp] lemma normalInvariantsQuotientRepresentation_mk (γ : Γ)
@@ -200,7 +200,7 @@ def normalInvariantsFunctor :
         induction q using QuotientGroup.induction_on with
         | H γ =>
           refine ModuleCat.hom_ext (LinearMap.ext fun x ↦ Subtype.ext ?_)
-          exact ConcreteCategory.congr_hom (f.hom.hom.comm γ) x.1 })
+          exact ConcreteCategory.congr_hom (f.hom.hom.comm γ) x.val })
   map_id M := by
     ext
     rfl
@@ -211,8 +211,8 @@ def normalInvariantsFunctor :
 /-- The functor `H⁰(N, -)` acts on morphisms by restriction. -/
 @[simp] lemma normalInvariantsFunctor_map_apply {M M' : ContinuousGModule.{u, v} Γ}
     (f : M ⟶ M') (x : normalInvariants N M) :
-    (((normalInvariantsFunctor N).map f).hom.hom.hom.hom x).1 =
-      f.hom.hom.hom.hom x.1 := rfl
+    (((normalInvariantsFunctor N).map f).hom.hom.hom.hom x).val =
+      f.hom.hom.hom.hom x.val := rfl
 
 /-- The functor `H⁰(N, -)` is additive. -/
 instance normalInvariantsFunctor_additive :

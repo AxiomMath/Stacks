@@ -130,7 +130,7 @@ def openOverBaseHom (hUV : U ≤ X.hom ⁻¹ᵁ V) : U.toScheme ⟶ V.toScheme :
   IsOpenImmersion.lift V.ι (U.ι ≫ X.hom) (by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨u, rfl⟩
-    exact hUV u.2)
+    exact hUV u.property)
 
 /-- An open `U ⊆ X` lying over an open `V ⊆ S`, viewed as a scheme over `V`. -/
 def openOverBase (hUV : U ≤ X.hom ⁻¹ᵁ V) : Over V.toScheme :=

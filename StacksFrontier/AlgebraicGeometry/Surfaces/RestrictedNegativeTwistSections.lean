@@ -274,36 +274,36 @@ theorem app_mul_of_smul_inclusion_appTop {C K : X.IdealSheafData} (hKC : K ≤ C
     closedSubschemeSectionsAddEquiv K (f.app ⊤ y)
       = u * closedSubschemeSectionsAddEquiv K (f.app ⊤ x) := by
   refine K.subscheme.sheaf.eq_of_locally_eq'
-    (fun U : X.affineOpens => K.subschemeι ⁻¹ᵁ U.1) ⊤ (fun _ => homOfLE le_top)
+    (fun U : X.affineOpens => K.subschemeι ⁻¹ᵁ U.val) ⊤ (fun _ => homOfLE le_top)
     (le_of_eq (K.subschemeι.iSup_preimage_eq_top (iSup_affineOpens_eq_top X)).symm) _ _ ?_
   intro U
   obtain ⟨a, ha⟩ := K.subschemeι_app_surjective U
     ((K.subscheme.presheaf.map (homOfLE le_top).op).hom u)
-  have ha' : (K.subschemeι.app U.1).hom a
+  have ha' : (K.subschemeι.app U.val).hom a
       = (K.subscheme.presheaf.map
-          (homOfLE (le_top (a := K.subschemeι ⁻¹ᵁ U.1))).op).hom u := ha
+          (homOfLE (le_top (a := K.subschemeι ⁻¹ᵁ U.val))).op).hom u := ha
   have hb : (C.subscheme.presheaf.map
-        (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.1))).op).hom ((inclusion hKC).appTop.hom u)
-      = (C.subschemeι.app U.1).hom a :=
-    (subschemeι_app_eq_restrict_inclusion_appTop hKC U.1 u a ha).symm
+        (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.val))).op).hom ((inclusion hKC).appTop.hom u)
+      = (C.subschemeι.app U.val).hom a :=
+    (subschemeι_app_eq_restrict_inclusion_appTop hKC U.val u a ha).symm
   have hres : ∀ z : Γ((Scheme.Modules.pushforward C.subschemeι).obj P, (⊤ : X.Opens)),
       (K.subscheme.presheaf.map
-            (homOfLE (le_top (a := K.subschemeι ⁻¹ᵁ U.1))).op).hom
+            (homOfLE (le_top (a := K.subschemeι ⁻¹ᵁ U.val))).op).hom
           (closedSubschemeSectionsAddEquiv K (f.app ⊤ z))
-        = closedSubschemeSectionsAddEquivAt K U.1 (f.app U.1
-            (P.presheaf.map (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.1))).op
+        = closedSubschemeSectionsAddEquivAt K U.val (f.app U.val
+            (P.presheaf.map (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.val))).op
               (pushforwardSectionsAddEquivTop C.subschemeι P z))) :=
     fun z => closedSubschemeSectionsAddEquivAt_app_map C.subschemeι f
-      (homOfLE (le_top (a := U.1))) z
-  have hsmul : P.presheaf.map (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.1))).op
+      (homOfLE (le_top (a := U.val))) z
+  have hsmul : P.presheaf.map (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.val))).op
         (pushforwardSectionsAddEquivTop C.subschemeι P y)
-      = (C.subschemeι.app U.1).hom a •
-          P.presheaf.map (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.1))).op
+      = (C.subschemeι.app U.val).hom a •
+          P.presheaf.map (homOfLE (le_top (a := C.subschemeι ⁻¹ᵁ U.val))).op
             (pushforwardSectionsAddEquivTop C.subschemeι P x) := by
     rw [hy]
     exact (Scheme.Modules.map_smul P _ _ _).trans (congrArg (· • _) hb)
   refine (hres y).trans ?_
-  rw [hsmul, closedSubschemeSectionsAddEquivAt_app_smul C.subschemeι f U.1 a, ha']
+  rw [hsmul, closedSubschemeSectionsAddEquivAt_app_smul C.subschemeι f U.val a, ha']
   exact (congrArg (_ * ·) (hres x).symm).trans (map_mul _ _ _).symm
 
 /-! ### The map on global sections, named -/

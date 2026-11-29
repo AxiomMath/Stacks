@@ -39,7 +39,7 @@ private theorem selected_integralClosure_branch_specialFiber_isField
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A D)]
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B)
-    (hsep : Algebra.IsSeparableExtension
+    (hsep : Algebra.IsTranscendentalSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     [Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField D)]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
@@ -173,7 +173,7 @@ private theorem finite_residue_equivalentClosure
     rw [Localization.AtPrime.under_maximalIdeal]
     exact IsLocalRing.eq_maximalIdeal hqA
   have : IsLocalHom (algebraMap A (Localization.AtPrime q)) :=
-    ((IsLocalRing.local_hom_TFAE _).out 1 5).mpr hloc
+    ((IsLocalRing.local_hom_tfae _).out 1 5).mpr hloc
   have : FaithfulSMul A (Localization.AtPrime q) :=
     FaithfulSMul.of_field_isFractionRing A _ K L
   exact ⟨inferInstance,

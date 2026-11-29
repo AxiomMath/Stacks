@@ -73,8 +73,8 @@ private theorem finiteEtaleFiber_factors_through_mono
     ∃ E : IntermediateField (X.residueField (sbar.hom default)) sbar.residueField,
       FiniteEtaleNormalization X sbar E ∧
       ∃ j : Spec (.of E) ⟶ Y.left, Mono j ∧
-        Spec.map (CommRingCat.ofHom E.val.toRingHom) ≫ j = p.1 := by
-  obtain ⟨W, hW, i, q, himono, hq⟩ := exists_integral_finiteEtale_factor X Y p.1
+        Spec.map (CommRingCat.ofHom E.val.toRingHom) ≫ j = p.val := by
+  obtain ⟨W, hW, i, q, himono, hq⟩ := exists_integral_finiteEtale_factor X Y p.val
   let : IsIntegral W.left := hW
   let : IsFinite W.hom := W.prop.1
   let : Etale W.hom := W.prop.2
@@ -84,7 +84,7 @@ private theorem finiteEtaleFiber_factors_through_mono
       Spec.map (CommRingCat.ofHom
         (algebraMap (X.residueField (sbar.hom default)) sbar.residueField)) ≫
         X.fromSpecResidueField (sbar.hom default) := by
-    rw [← hi, ← Category.assoc, hq, p.2]
+    rw [← hi, ← Category.assoc, hq, p.property]
     exact (geometricPoint_factorization X sbar).symm
   obtain ⟨E, hfin, hfe, j, hjmono, hj⟩ :=
     exists_finiteEtale_intermediate_factor_at X (sbar.hom default)
@@ -213,7 +213,7 @@ private theorem intermediateField_eq_of_fixingSubgroup_eq_in_normal
     · intro hh
       refine AlgHom.ext fun y => ?_
       exact hh (IntermediateField.inclusion hD y)
-        ((IntermediateField.mem_restrict hD _).mpr y.2)
+        ((IntermediateField.mem_restrict hD _).mpr y.property)
     · intro hh x hx
       exact DFunLike.congr_fun hh ⟨x, (IntermediateField.mem_restrict hD x).mp hx⟩
   have heq : E'.fixingSubgroup = L'.fixingSubgroup := by

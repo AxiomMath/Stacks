@@ -353,7 +353,6 @@ lemma globalSectionsToCech_refinement_map {κ : Type v} (V : κ → TopologicalS
       (HomologicalComplex.extendMap (e.cechMap.app (K.X m)) embeddingUpNat).f 0 := by
     simp only [HomologicalComplex₂.flipFunctor_map_f_f, NatTrans.mapHomologicalComplex_app_f,
       NatTrans.hcomp_id_app, Embedding.extendFunctor_map]
-    rfl
   exact (congrArg (fun g ↦ globalSectionsCechRestrictionInt X U (K.X m) ≫ g) hf).trans
     (globalSectionsCechRestrictionInt_refinement X U V t e (K.X m))
 

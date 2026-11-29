@@ -101,7 +101,6 @@ universe u
 -- structure sheaf of rings have to be reconciled throughout; see the implementation note.
 attribute [local irreducible] Stacks.SheafOfModules.Tensor.sheafTensor
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-attribute [local implicit_reducible] AlgebraicGeometry.SheafedSpace.sheaf
 
 namespace AlgebraicGeometry.RingedSpaceThickening
 

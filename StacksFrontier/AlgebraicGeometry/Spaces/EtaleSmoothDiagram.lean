@@ -85,7 +85,7 @@ theorem prop_of_etale_smooth_surjective_diagram
     {X Y U V : AlgebraicSpaces B S hS} (f : X ⟶ Y) (b : V ⟶ Y)
     (e : U ⟶ AlgebraicSpaces.fiberProduct B S hS f b)
     (hb : IsSmooth B S hS b.hom) (he : IsEtale B S hS e.hom)
-    (hsurj : Function.Surjective (pointsMap B S hS U.1
+    (hsurj : Function.Surjective (pointsMap B S hS U.obj
       (e ≫ (ObjectProperty.homMk (pullback.fst f.hom b.hom) :
         AlgebraicSpaces.fiberProduct B S hS f b ⟶ X)).hom))
     (hPh : P (e ≫ (ObjectProperty.homMk (pullback.snd f.hom b.hom) :

@@ -39,7 +39,7 @@ theorem exists_fg_le_of_mem_map {R R' : Type*} [CommRing R] [CommRing R'] (f : R
   classical
   rw [Ideal.map, Ideal.span] at hx
   obtain ⟨T, hT, hxT⟩ := Submodule.mem_span_finite_of_mem_span hx
-  choose g hg hgf using fun y : T ↦ hT y.2
+  choose g hg hgf using fun y : T ↦ hT y.property
   refine ⟨Ideal.span (Set.range g), ⟨(Finset.univ.image g), by simp⟩, ?_, ?_⟩
   · rw [Ideal.span_le]
     rintro _ ⟨y, rfl⟩

@@ -174,13 +174,13 @@ theorem cocycleClass_eq_iff (hQ : ∀ a, E.Q a = DerivedCategory.Qh)
     (z z' : Cocycle (P.legComplex κ K W) (P.legComplex κ L W) 0) :
     P.cocycleClass E κ K L hα W z = P.cocycleClass E κ K L hα W z' ↔
       ∃ c : Cochain (P.legComplex κ K W) (P.legComplex κ L W) (-1),
-        δ (-1) 0 c = z.1 - z'.1 := by
+        δ (-1) 0 c = z.val - z'.val := by
   have hk : (E.Q (π.obj W)).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Cocycle.homOf z)) =
       (E.Q (π.obj W)).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Cocycle.homOf z')) ↔
       ∃ c : Cochain (P.legComplex κ K W) (P.legComplex κ L W) (-1),
-        δ (-1) 0 c = z.1 - z'.1 := by
+        δ (-1) 0 c = z.val - z'.val := by
     rw [hQ]
     exact CochainComplex.IsKInjective.Qh_map_quotient_map_homOf_eq_iff z z'
   rw [cocycleClass, cocycleClass]
@@ -250,7 +250,7 @@ theorem existsUnique_relHomMap_glue (hQ : ∀ a, E.Q a = DerivedCategory.Qh)
     P.exists_δ_eq_of_ext_neg_one E κ K L hQ hα W (hneg W) z hz
   have hbd : ∀ W (z z' : Cocycle (P.legComplex κ K W) (P.legComplex κ L W) 0),
       P.cocycleClass E κ K L hα W z = P.cocycleClass E κ K L hα W z' ↔
-        ∃ c : Cochain (P.legComplex κ K W) (P.legComplex κ L W) (-1), δ (-1) 0 c = z.1 - z'.1 :=
+        ∃ c : Cochain (P.legComplex κ K W) (P.legComplex κ L W) (-1), δ (-1) 0 c = z.val - z'.val :=
     fun W z z' =>
       have := hKi W
       P.cocycleClass_eq_iff E κ K L hQ hα W z z'

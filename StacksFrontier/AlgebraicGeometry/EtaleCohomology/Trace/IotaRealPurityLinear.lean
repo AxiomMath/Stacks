@@ -105,14 +105,14 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
   have hH : ∀ ψ : H → K, (∀ a b, ψ (a * b) = ψ a + ψ b) → Continuous ψ →
       (∀ a b : H, (b : Γ) = φ * a * φ⁻¹ → ψ b = ψ a) → ψ = 0 := by
     intro ψ hadd hcont hinv
-    have hmem : ∀ a : ↥(H ⊓ ⊤), (a : Γ) ∈ H := fun a => a.2.1
+    have hmem : ∀ a : ↥(H ⊓ ⊤), (a : Γ) ∈ H := fun a => a.property.1
     set ψ' : ↥(H ⊓ ⊤) → K := fun a => ψ ⟨a, hmem a⟩
     have h0 := hD1 ⊤ inferInstance isOpen_univ ψ'
       (fun a b => hadd ⟨a, hmem a⟩ ⟨b, hmem b⟩)
-      (hcont.comp ((continuous_subtype_val).subtype_mk _))
+      (hcont.comp (continuous_subtypeVal.subtype_mk _))
       (fun a b hab => hinv _ _ (by rw [Subgroup.index_top, pow_one] at hab; exact hab))
     funext a
-    exact congrFun h0 ⟨a, a.2, Subgroup.mem_top _⟩
+    exact congrFun h0 ⟨a, a.property, Subgroup.mem_top _⟩
   have hGH : ∀ g ∈ (H ⊓ U).map σ', ∃ h ∈ H, σ' h = g := by
     rintro _ ⟨h, hh, rfl⟩
     exact ⟨h, hh.1, rfl⟩
@@ -154,7 +154,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
   by_cases hne : ∃ i, d i = t
   swap
   · refine ⟨1, one_pos, fun y c hc => ?_⟩
-    have : IsEmpty {i // d i = t} := ⟨fun i => hne ⟨i.1, i.2⟩⟩
+    have : IsEmpty {i // d i = t} := ⟨fun i => hne ⟨i.val, i.property⟩⟩
     rw [Matrix.charpoly, Matrix.det_isEmpty, Polynomial.map_one] at hc
     simp at hc
   obtain ⟨i₀, hi₀⟩ := hne
@@ -295,7 +295,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
         Matrix.charpoly_units_conj', Matrix.charpoly_map]
     rw [hρc, ← charpoly_exteriorPowerRepresentation_map k (algebraMap F K) ρ (Fr y)] at hE
     have hα := hrank y (ι (μ * LinearMap.det (f.restrict hWf)))
-      (by rw [← Polynomial.map_map]; exact Polynomial.IsRoot.map hE)
+      (by rw [← Polynomial.map_map]; exact Polynomial.IsRoot.map _ hE)
     have hdetW : ‖ι (LinearMap.det (f.restrict hWf))‖ ^ e = D ^ deg y := by
       rw [← hD, det_restrict_coordSubspace hWf]
       exact hdet (fun s => β < rr s) y

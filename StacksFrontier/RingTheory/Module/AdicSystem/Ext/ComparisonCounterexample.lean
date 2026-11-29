@@ -69,7 +69,7 @@ private theorem sourceMap_symm_apply {X X' : Type*} [AddCommGroup X] [Module A X
   | H x =>
     change Submodule.Quotient.mk _ = Submodule.Quotient.mk _
     congr 1
-    exact Subtype.ext (e.apply_symm_apply x.1)
+    exact Subtype.ext (e.apply_symm_apply x.val)
 
 /-- The map induced by `g` on `Y / Y[I ^ c]`. -/
 private def targetMap {Y Y' : Type*} [AddCommGroup Y] [Module A Y]
@@ -196,9 +196,9 @@ private theorem evalGen_bijective (n : ℕ+) : Function.Bijective (evalGen I x N
   · intro v
     let ψA : Mq I x n →ₗ[A] Nq I N n :=
       (I ^ (n : ℕ) • (⊤ : Submodule A (A ⧸ Ideal.span {x}))).liftQ
-        ((Ideal.span {x}).liftQ (LinearMap.toSpanSingleton _ _ v.1) (by
+        ((Ideal.span {x}).liftQ (LinearMap.toSpanSingleton _ _ v.val) (by
             rw [Ideal.span, Submodule.span_le, Set.singleton_subset_iff]
-            exact (Submodule.mem_torsionBy_iff _ _).mp v.2))
+            exact (Submodule.mem_torsionBy_iff _ _).mp v.property))
         (Submodule.smul_le.mpr fun r hr y _ => by
           rw [LinearMap.mem_ker, map_smul]
           exact smul_Nq_eq_zero I N hr _)
@@ -206,9 +206,9 @@ private theorem evalGen_bijective (n : ℕ+) : Function.Bijective (evalGen I x N
       ψA.extendScalarsOfSurjective Ideal.Quotient.mk_surjective
     refine ⟨(ext0Equiv' (R := A ⧸ I ^ (n : ℕ)) (Mq I x n) (Nq I N n)).symm ψ, Subtype.ext ?_⟩
     change ext0Equiv' (R := A ⧸ I ^ (n : ℕ)) (Mq I x n) (Nq I N n)
-      ((ext0Equiv' (R := A ⧸ I ^ (n : ℕ)) (Mq I x n) (Nq I N n)).symm ψ) (gM I x n) = v.1
+      ((ext0Equiv' (R := A ⧸ I ^ (n : ℕ)) (Mq I x n) (Nq I N n)).symm ψ) (gM I x n) = v.val
     rw [LinearEquiv.apply_symm_apply]
-    change (1 : A) • v.1 = v.1
+    change (1 : A) • v.val = v.val
     exact one_smul _ _
 
 /-- `Ext⁰_{Aₙ}(Mₙ, Nₙ) ≅ Nₙ[x]` as `A`-modules, for `M = A / (x)`. -/
@@ -349,12 +349,12 @@ private theorem X_mul_mem_J (n : ℕ) (h : MvPolynomial (Fin 3) k) :
 /-- Elements of `Iⁿ Pₘ` lift to `Iⁿ⁺¹`. -/
 private theorem exists_lift_of_mem_smul {n m : ℕ} (hm : 2 ≤ m) {v : Pq k m}
     (hv : v ∈ idealOfVars (Fin 3) k ^ n • (⊤ : Submodule (MvPolynomial (Fin 3) k) (Pq k m))) :
-    ∃ p ∈ idealOfVars (Fin 3) k ^ (n + 1), v.1 = πq k m p := by
+    ∃ p ∈ idealOfVars (Fin 3) k ^ (n + 1), v.val = πq k m p := by
   refine Submodule.smul_induction_on (p := fun v : Pq k m =>
-    ∃ p ∈ idealOfVars (Fin 3) k ^ (n + 1), v.1 = πq k m p) hv ?_ ?_
+    ∃ p ∈ idealOfVars (Fin 3) k ^ (n + 1), v.val = πq k m p) hv ?_ ?_
   · intro r hr w _
-    obtain ⟨g, hg⟩ := πq_surjective k m w.1
-    have hgP : X 0 * g ∈ J k m := (πq_mem_Pq_iff k m g).mp (hg ▸ w.2)
+    obtain ⟨g, hg⟩ := πq_surjective k m w.val
+    have hgP : X 0 * g ∈ J k m := (πq_mem_Pq_iff k m g).mp (hg ▸ w.property)
     refine ⟨r * g, ?_, ?_⟩
     · rw [pow_succ]
       exact Ideal.mul_mem_mul hr (mem_idealOfVars_of_X_mul_mem k hm hgP)
@@ -417,17 +417,17 @@ private def Ψ (c n m : ℕ) : ↥(idealOfVars (Fin 3) k ^ c) →ₗ[MvPolynomia
     (LinearMap.codRestrict _
       ((LinearMap.toSpanSingleton (MvPolynomial (Fin 3) k) (Pq k m) (baseElt k m)) ∘ₗ
         (idealOfVars (Fin 3) k ^ c).subtype)
-      fun r => Submodule.smul_mem_smul r.2 Submodule.mem_top)
+      fun r => Submodule.smul_mem_smul r.property Submodule.mem_top)
 
 private theorem mul_X_mem_J_of_Ψ_eq_zero {c n m : ℕ} (hn : 1 ≤ n) (hm : n + 1 ≤ m)
     (r : ↥(idealOfVars (Fin 3) k ^ c)) (hr : Ψ k c n m r = 0) :
-    r.1 * X 0 ∈ J k (n + 1) := by
+    r.val * X 0 ∈ J k (n + 1) := by
   rw [Ψ, LinearMap.comp_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero,
     Submodule.mem_comap] at hr
   obtain ⟨p, hp, hpv⟩ := exists_lift_of_mem_smul k (by omega) hr
-  have hv : πq k m (r.1 * X 0) = πq k m p := by
+  have hv : πq k m (r.val * X 0) = πq k m p := by
     rw [← hpv]
-    change πq k m (r.1 * X 0) = r.1 • πq k m (X 0)
+    change πq k m (r.val * X 0) = r.val • πq k m (X 0)
     rw [← map_smul, smul_eq_mul]
   rw [← sub_eq_zero, ← map_sub, πq_eq_zero_iff] at hv
   have := add_mem (J_mono k hm hv) (Ideal.mem_sup_right hp :
@@ -462,12 +462,12 @@ private theorem coeff_sum_monomial {ι : Type*} (T : Finset ι) (φ : ι → Fin
 /-- `Pₙ / Pₙ[I ^ c]` is spanned by the classes of `x y ^ a z ^ b` with `a + b < n - 1 - c`. -/
 private theorem mem_span_Λ {c n : ℕ} (hc : 1 ≤ c) (hcn : c ≤ n) (v : Tgt k c n) :
     v ∈ Submodule.span k (Set.range fun j : ↥((Finset.range (n - 1 - c)).biUnion
-      Finset.antidiagonal) => Λ k c n (monomial (ex 0 j.1.1 j.1.2) 1)) := by
+      Finset.antidiagonal) => Λ k c n (monomial (ex 0 j.val.1 j.val.2) 1)) := by
   induction v using Submodule.Quotient.induction_on with
   | H w =>
     set T := (Finset.range (n - 1 - c)).biUnion Finset.antidiagonal
-    obtain ⟨g, hg⟩ := πq_surjective k n w.1
-    have hgP : X 0 * g ∈ J k n := (πq_mem_Pq_iff k n g).mp (hg ▸ w.2)
+    obtain ⟨g, hg⟩ := πq_surjective k n w.val
+    have hgP : X 0 * g ∈ J k n := (πq_mem_Pq_iff k n g).mp (hg ▸ w.property)
     set h := ∑ j ∈ T, monomial (ex 0 j.1 j.2) (g.coeff (ex 1 j.1 j.2))
     have hdiff : g - X 0 * h ∈ J k (n - c) := by
       apply mem_J_of_support
@@ -475,7 +475,7 @@ private theorem mem_span_Λ {c n : ℕ} (hc : 1 ≤ c) (hcn : c ≤ n) (v : Tgt 
       by_contra hcon
       push Not at hcon
       apply (MvPolynomial.mem_support_iff.mp hs)
-      rw [coeff_sub, mul_comm (X 0) h]
+      rw [AddMonoidAlgebra.coeff_sub_apply, mul_comm (X 0) h]
       have hs0 : s 0 = 0 ∨ s 0 = 1 := by omega
       rcases hs0 with hs0 | hs0
       · rw [coeff_mul_X', ite_eq_right_iff.mpr fun h => absurd h (by simpa using hs0), sub_zero]
@@ -506,7 +506,7 @@ private theorem mem_span_Λ {c n : ℕ} (hc : 1 ≤ c) (hcn : c ≤ n) (v : Tgt 
       rw [Submodule.mem_torsionBySet_iff]
       rintro ⟨a, ha⟩
       apply Subtype.ext
-      change a • (πq k n (X 0 * h) - w.1) = 0
+      change a • (πq k n (X 0 * h) - w.val) = 0
       rw [← hg, ← map_sub, ← map_smul, smul_eq_mul, πq_eq_zero_iff]
       have := mul_mem_J k ha (neg_mem hdiff)
       rwa [Nat.add_sub_cancel' hcn, neg_sub] at this
@@ -525,8 +525,8 @@ private theorem mem_span_Λ {c n : ℕ} (hc : 1 ≤ c) (hcn : c ≤ n) (v : Tgt 
 private def qElt {cs c : ℕ} (hcs : cs ≤ c) {K : ℕ}
     (j : ↥((Finset.Ico c K).biUnion Finset.antidiagonal)) :
     ↥(idealOfVars (Fin 3) k ^ cs) :=
-  ⟨monomial (ex 0 j.1.1 j.1.2) 1, monomial_mem_pow k (by
-    rw [degree_ex]; have := (mem_bandSet.mp j.2).1; omega)⟩
+  ⟨monomial (ex 0 j.val.1 j.val.2) 1, monomial_mem_pow k (by
+    rw [degree_ex]; have := (mem_bandSet.mp j.property).1; omega)⟩
 
 private theorem zc_mul (a b c : ℕ) :
     (monomial (ex 0 0 c) 1 : MvPolynomial (Fin 3) k) * monomial (ex 0 a b) 1 =
@@ -545,11 +545,11 @@ private theorem eq_zero_of_Ψ_sum_eq_zero {cs c n m : ℕ} (hcs : cs ≤ c) (hn 
   have hr1 : (((monomial (ex 0 0 c) 1 : MvPolynomial (Fin 3) k) •
       ∑ i, (C (g i) : MvPolynomial (Fin 3) k) • qElt k hcs i :
         ↥(idealOfVars (Fin 3) k ^ cs)) : MvPolynomial (Fin 3) k) =
-      ∑ i, monomial (ex 0 i.1.1 (i.1.2 + c)) (g i) := by
+      ∑ i, monomial (ex 0 i.val.1 (i.val.2 + c)) (g i) := by
     rw [Submodule.coe_smul, Submodule.coe_sum, smul_eq_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Submodule.coe_smul, smul_eq_mul]
-    change monomial (ex 0 0 c) 1 * (C (g i) * monomial (ex 0 i.1.1 i.1.2) 1) = _
+    change monomial (ex 0 0 c) 1 * (C (g i) * monomial (ex 0 i.val.1 i.val.2) 1) = _
     rw [mul_left_comm, zc_mul, C_mul_monomial, mul_one]
   obtain ⟨⟨a, b⟩, hj⟩ := j
   have hband := mem_bandSet.mp hj
@@ -560,7 +560,7 @@ private theorem eq_zero_of_Ψ_sum_eq_zero {cs c n m : ℕ} (hcs : cs ≤ c) (hn 
     ext i; fin_cases i <;> simp [ex]
   rw [hsplit, coeff_mul_X, hr1] at hco
   have := coeff_sum_monomial k Finset.univ (fun i : ↥((Finset.Ico c (n - c)).biUnion
-      Finset.antidiagonal) => ex 0 i.1.1 (i.1.2 + c))
+      Finset.antidiagonal) => ex 0 i.val.1 (i.val.2 + c))
     (fun i _ i' _ hii => by
       obtain ⟨-, h1, h2⟩ := ex_inj hii
       exact Subtype.ext (Prod.ext h1 (by omega)))
@@ -578,7 +578,7 @@ private theorem core {cs c n m : ℕ} (hcs : cs ≤ c) (hc : 1 ≤ c) (hn : c * 
   have hcn : c ≤ n := by have := hn; generalize c * c = q at this; omega
   let Q := (Finset.Ico c (n - c)).biUnion Finset.antidiagonal
   let P := (Finset.range (n - 1 - c)).biUnion Finset.antidiagonal
-  let t : ↥P → Tgt k c n := fun j => Λ k c n (monomial (ex 0 j.1.1 j.1.2) 1)
+  let t : ↥P → Tgt k c n := fun j => Λ k c n (monomial (ex 0 j.val.1 j.val.2) 1)
   let Θ := f ∘ₗ Ψ k cs n m
   have hli : LinearIndependent k fun j : ↥Q => Θ (qElt k hcs j) := by
     rw [Fintype.linearIndependent_iff]

@@ -144,8 +144,6 @@ private theorem eqToHom_comp_family {α : Sort*} {𝒞 𝒟 : Type*} [Category �
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 variable {Z' Z X' X : RingedSpace.{u, u}} (gZ : Z' ⟶ Z) (j' : Z' ⟶ X') (j : Z ⟶ X)
   (g' : X' ⟶ X) (w : gZ ≫ j = j' ≫ g')

@@ -132,7 +132,7 @@ after multiplication by a power of the image of `g`. -/
 public theorem exists_pow_smul_eq_map (hm : IsAwayDegreewiseModule φ 𝒨 𝒩 f g) (y : N) :
     ∃ (k : ℕ) (x : M), f x = φ g ^ k • y := by
   classical
-  choose k x _ hxy using fun i => hm.surj i _ (DirectSum.decompose 𝒩 y i).2
+  choose k x _ hxy using fun i => hm.surj i _ (DirectSum.decompose 𝒩 y i).property
   refine ⟨(DirectSum.decompose 𝒩 y).support.sup k,
     ∑ i ∈ (DirectSum.decompose 𝒩 y).support,
       g ^ ((DirectSum.decompose 𝒩 y).support.sup k - k i) • x i, ?_⟩
@@ -153,7 +153,7 @@ omit [AddSubgroupClass σ A] [AddSubgroupClass τ B] [GradedRing 𝒜] [GradedRi
 public theorem exists_pow_smul_eq_zero (hm : IsAwayDegreewiseModule φ 𝒨 𝒩 f g) {x : M}
     (hx : f x = 0) : ∃ k : ℕ, g ^ k • x = 0 := by
   classical
-  choose k hk using fun i => hm.torsion i _ (DirectSum.decompose 𝒨 x i).2
+  choose k hk using fun i => hm.torsion i _ (DirectSum.decompose 𝒨 x i).property
     (by rw [hm.map_decompose x i, hx]; simp)
   refine ⟨(DirectSum.decompose 𝒨 x).support.sup k, ?_⟩
   have hsplit : g ^ (DirectSum.decompose 𝒨 x).support.sup k • x =

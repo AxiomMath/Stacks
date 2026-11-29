@@ -72,10 +72,11 @@ theorem mem_augmentationSubmodule_augmentationIdealModule_iff
   · intro hx
     rw [augmentationSubmodule] at hx
     refine Submodule.span_induction
-      (p := fun (y : augmentationIdealModule Λ G) _ => y.1 ∈ augmentationIdealSq Λ G) ?_ ?_ ?_ ?_ hx
+      (p := fun (y : augmentationIdealModule Λ G) _ => y.val ∈
+          augmentationIdealSq Λ G) ?_ ?_ ?_ ?_ hx
     · rintro _ ⟨a, ha, n, rfl⟩
       rw [augmentationIdealSq, pow_two]
-      exact Submodule.mul_mem_mul (show a ∈ RingHom.ker _ from ha) n.2
+      exact Submodule.mul_mem_mul (show a ∈ RingHom.ker _ from ha) n.property
     · exact zero_mem _
     · intro y z _ _ hy hz
       exact add_mem hy hz
@@ -130,7 +131,7 @@ abbrev augmentationShortComplex
       ext x
       change p.hom (x : CompletedGroupAlgebra Λ G) = 0
       rw [← LinearMap.mem_ker, hker]
-      exact x.2)
+      exact x.property)
 
 omit [IsTopologicalGroup G] in
 /-- `0 → I → R → N → 0` is short exact, for `p` surjective with kernel `I`. -/
@@ -140,7 +141,7 @@ theorem shortExact_augmentationShortComplex (hp : Function.Surjective p.hom)
   ModuleCat.shortComplex_shortExact _ (fun y => by
       change p.hom y = 0 ↔ y ∈ Set.range (RingHom.ker _).subtype
       rw [← LinearMap.mem_ker, hker]
-      exact ⟨fun h => ⟨⟨y, h⟩, rfl⟩, fun ⟨z, hz⟩ => hz ▸ z.2⟩) Subtype.val_injective hp
+      exact ⟨fun h => ⟨⟨y, h⟩, rfl⟩, fun ⟨z, hz⟩ => hz ▸ z.property⟩) Subtype.val_injective hp
 
 variable (hp : Function.Surjective p.hom)
   (hker : LinearMap.ker p.hom = RingHom.ker (augmentation : CompletedGroupAlgebra Λ G →+* Λ))
@@ -152,7 +153,8 @@ theorem coinvariantsFunctor_map_augmentationShortComplex_f :
   apply LinearMap.ext
   intro x
   obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-  exact (Submodule.Quotient.mk_eq_zero _).2 (mem_augmentationSubmodule_self (RingHom.mem_ker.1 y.2))
+  exact (Submodule.Quotient.mk_eq_zero _).2 (mem_augmentationSubmodule_self
+      (RingHom.mem_ker.1 y.property))
 
 /-- The map `Tor₀^R(I, Λ) → Tor₀^R(R, Λ)` induced by the inclusion `I → R` is zero. -/
 theorem leftDerived_zero_map_augmentationShortComplex_f :

@@ -414,8 +414,8 @@ theorem topologicalKrullDim_fiber_le_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y
     exact le_trans (le_iSup (fun w : (f : X → Y) ⁻¹' {s} ↦ localKrullDim _ w) ⟨x, hx⟩) h
   · intro h
     refine iSup_le fun w ↦ ?_
-    rw [← topologicalKrullDimAt_eq_localKrullDim, ← key w.1 w.2]
-    exact h w.1 w.2
+    rw [← topologicalKrullDimAt_eq_localKrullDim, ← key w.val w.property]
+    exact h w.val w.property
 
 /-! ### Fibre dimension in the limit -/
 

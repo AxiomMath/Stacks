@@ -382,7 +382,7 @@ theorem isRationallyEquivalentToZeroWithin_properPushforward_principalCycle
   have hπs : p.toImage ≫ (p.ker.subschemeι ≫ sY) = sA := by
     rw [← Category.assoc, hπ, hp]
   -- the norm of `g` along the extension of function fields
-  let eT := (rationalFunctionsEquivFunctionField p.ker.subscheme).1
+  let eT := (rationalFunctionsEquivFunctionField p.ker.subscheme).val
   let _ : Algebra p.ker.subscheme.functionField A.functionField :=
     (dominantFunctionFieldMap p.toImage).toAlgebra
   set nm : p.ker.subscheme.functionField := Algebra.norm p.ker.subscheme.functionField g
@@ -471,7 +471,7 @@ are rationally equivalent. -/
 theorem fibreCycles_rationallyEquivalent_of_schemeDeltaDimension_ker_eq
     (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase f W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hker : schemeDeltaDimension C ((fibreBaseProjection f W).ker.subschemeι ≫ f) =
       ((k + 1 : ℤ) : EInt))
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
@@ -564,7 +564,7 @@ verbatim with one hypothesis added, namely `hgen`. -/
 theorem fibreCycles_rationallyEquivalent_of_relativeDimension_genericPoint
     (W : (projectiveLineProduct f).IdealSheafData) [IsIntegral W.subscheme] (k : ℤ)
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase f W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hgen : relativeDimension C.dimensionFunction f
       ((fibreBaseProjection f W).base (genericPoint W.subscheme)) = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
@@ -632,7 +632,7 @@ theorem fibreCycles_rationallyEquivalent_of_isDominant
     (hX : schemeDeltaDimension C f = ((k + 1 : ℤ) : EInt))
     (hdom : IsDominant (fibreBaseProjection f W))
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase f W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f)) :
     RationallyEquivalent C f k

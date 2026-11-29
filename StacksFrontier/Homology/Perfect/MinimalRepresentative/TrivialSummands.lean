@@ -330,7 +330,6 @@ private theorem exists_away_bijective_components
       · intro y
         exact ⟨0, Subsingleton.elim _ _⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_iso_away_of_localized_equiv
     {R : Type u} [CommRing R] [Small.{v} R] (p : Ideal R) [p.IsPrime]
     (M N : CochainComplex (ModuleCat.{v} R) ℤ)
@@ -371,7 +370,6 @@ private theorem exists_iso_away_of_localized_equiv
   have : IsIso (F.map g) := HomologicalComplex.Hom.isIso_of_components _
   exact ⟨asIso (F.map g)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem extendScalarsTensorIso_hom_tmul
     {R : Type u} [CommRing R] (S : Type u) [CommRing S] [Algebra R S]
     (M : ModuleCat.{max v u} R) (s : S) (m : M) :
@@ -424,7 +422,6 @@ private noncomputable def trivialConeXIso {C : Type*} [Category C] [Preadditive 
   HomologicalComplex.homotopyCofiber.XIsoBiprod (𝟙 S) a b hab ≪≫
     (asIso (biprod.inl : S.X b ⟶ _)).symm ≪≫ HomologicalComplex.singleObjXSelf _ _ _
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_iso_trivialCone_of_contractible
     {C : Type*} [Category C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
     (K : CochainComplex C ℤ) (X : C) (a b : ℤ) (hab : a + 1 = b)
@@ -447,7 +444,6 @@ private noncomputable def extendScalarsULiftIso {R : Type u} [CommRing R]
     ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl S S) ULift.moduleEquiv).trans
       ((TensorProduct.AlgebraTensorModule.rid R S S).trans ULift.moduleEquiv.symm))
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_extendScalars_trivialCone_iso
     {R : Type u} [CommRing R] (S : Type u) [CommRing S] [Algebra R S] (d : ℤ) :
     let F := (ModuleCat.extendScalars.{u, u, max v u} (algebraMap R S)).mapHomologicalComplex
@@ -587,7 +583,6 @@ private theorem exists_finset_isZero_biprod_trivialCones {R : Type u} [CommRing 
     exact isZero_pi_of_isZero _ fun j => mappingCone_single_isZero_X _ (degree j - 1)
       (degree j) (by omega) i (fun h => hd' j h.symm) (fun h => hd j h.symm)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 0F9V.** Two bounded complexes of finite projective modules representing
 isomorphic derived objects become isomorphic as complexes over some principal localization,
 after adjoining finite direct sums of trivial two-term complexes on both sides. -/

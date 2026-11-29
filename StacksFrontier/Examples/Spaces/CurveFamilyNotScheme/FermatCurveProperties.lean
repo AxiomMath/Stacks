@@ -203,7 +203,7 @@ theorem nonempty_fermatCurve {k : Type u} [Field k] (h3 : ringChar k ≠ 3) :
   have hdvd : fermatCubic k ∣ MvPolynomial.X 0 := Ideal.mem_span_singleton.mp
     (Ideal.Quotient.eq_zero_iff_mem.mp (Ideal.mem_bot.mp (HomogeneousIdeal.mem_iff.mpr hmem)))
   obtain ⟨q, hq⟩ := ((irreducible_fermatCubic h3).associated_of_dvd
-    (MvPolynomial.X_prime (R := k) (i := 0)).irreducible hdvd).symm.dvd
+    (MvPolynomial.prime_X (R := k) (i := 0)).irreducible hdvd).symm.dvd
   have hev := congrArg (MvPolynomial.eval (fun i : Fin 3 => if i = 2 then (1 : k) else 0)) hq
   simp [fermatCubic] at hev
 
@@ -385,7 +385,7 @@ theorem topologicalKrullDim_fermatCurve : topologicalKrullDim (fermatCurve k) = 
     obtain ⟨j, hj⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     refine le_trans ?_ (topologicalKrullDim_subschemeChart_fermatEmbedding k j).le
     exact iInf_le_of_le ((subschemeChart (fermatEmbedding k) j : Set (fermatCurve k)))
-      (iInf_le_of_le (subschemeChart (fermatEmbedding k) j).2 (iInf_le _ hj))
+      (iInf_le_of_le (subschemeChart (fermatEmbedding k) j).is_open' (iInf_le _ hj))
   · rw [← topologicalKrullDim_subschemeChart_fermatEmbedding k 0]
     exact topologicalKrullDim_subspace_le (fermatCurve k) _
 

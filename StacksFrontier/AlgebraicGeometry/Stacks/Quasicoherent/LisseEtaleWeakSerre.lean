@@ -60,9 +60,6 @@ that theorem are discharged as follows.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Stack
 
 universe u t v v'
@@ -94,10 +91,10 @@ theorem exists_isCover_etale_of_mem (hp : p.IsFiberedInGroupoids)
       · obtain ⟨E, hfin, haff, hcov, hle⟩ :=
           BigFppfOver.exists_finite_affine_etaleCovering_refinement B S hS hU hR
         exact ⟨E, fun _ => ⟨hfin, haff, hcov⟩, hle⟩
-      · refine ⟨⟨Σ V : BigFppfOver B S hS, {g : V ⟶ U // R g}, fun i => i.1, fun i => i.2.1⟩,
+      · refine ⟨⟨Σ V : BigFppfOver B S hS, {g : V ⟶ U // R g}, fun i => i.1, fun i => i.2.val⟩,
           fun h => absurd h hU, ?_⟩
         rw [PreZeroHypercover.presieve₀, Presieve.ofArrows_le_iff]
-        exact fun i => i.2.2)
+        exact fun i => i.2.property)
     hp T hT
   obtain ⟨hfin, haff, hcov⟩ := hE X.property
   have hmem : ((E.map p).map (BigFppfOver.forget B S hS)).presieve₀ ∈

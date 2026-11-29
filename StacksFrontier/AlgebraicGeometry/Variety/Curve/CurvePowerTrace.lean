@@ -58,7 +58,7 @@ theorem exists_intersectionNumber_pullback_eq_mul {X Y : Scheme.{u}} (pY : Y ⟶
     [IsIntegral Y] [IsIntegral X] (d : ℕ) (hY : topologicalKrullDim Y = d)
     (hX : topologicalKrullDim X = d) :
     ∃ δ : ℤ, ∀ (L : Fin d → X.Modules)
-      [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (L j)],
+      [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)],
       intersectionNumber k pY (𝟙 Y) d hY.le (fun j => (Scheme.Modules.pullback f).obj (L j)) =
         δ * intersectionNumber k pX (𝟙 X) d hX.le L := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX

@@ -70,6 +70,10 @@ of [Stacks, Tag 0EYL]; the sheaves take values in `Type (max u v + 1)`, resp.
 Tags covered: 0EYN (part (2)).
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

@@ -116,7 +116,7 @@ theorem isOpenEmbedding_functor_obj_le (U : Opens X.carrier)
     (V : Opens (X.restrict U.isOpenEmbedding).carrier) :
     U.isOpenEmbedding.functor.obj V ≤ U := by
   rintro y ⟨z, -, rfl⟩
-  exact z.2
+  exact z.property
 
 /-- A section of an `𝒪_X`-module over an open set `W` of `X` gives a global section of the
 restriction of that module to any open subspace `U ≤ W`, namely the family of its

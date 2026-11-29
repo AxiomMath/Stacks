@@ -144,8 +144,8 @@ theorem schemeTheoreticImageSubfunctor_ι_eq_top_of_dense
   obtain ⟨l, hl⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B S hS hX hX Z hZ
     hXred (𝟙 X)).2 (hfull ▸ Set.subset_univ _)
   refine le_antisymm le_top fun T x _ ↦ ?_
-  have hval : (l.app T x).1 = x := congrArg (fun k : X ⟶ X => k.app T x) hl
-  exact hval ▸ (l.app T x).2
+  have hval : (l.app T x).val = x := congrArg (fun k : X ⟶ X => k.app T x) hl
+  exact hval ▸ (l.app T x).property
 
 /-- Two morphisms from a reduced algebraic space to an algebraic space separated over the base
 which agree on an open subspace with dense point set are equal. -/
@@ -231,7 +231,7 @@ private theorem hom_app_eq_of_toRationalMap_eq
   have hWP : W ≤ f.domain ⊓ g.domain := le_inf hWf hWg
   have hPY := eq_of_homOfLe_comp_eq B S hS hX hY hXred hYsep hP hWP hW
     (Subfunctor.homOfLe inf_le_left ≫ f.hom) (Subfunctor.homOfLe inf_le_right ≫ g.hom) hWeq
-  have hmemP : (a : X.obj T) ∈ (f.domain ⊓ g.domain).obj T := ⟨a.2, hab ▸ b.2⟩
+  have hmemP : (a : X.obj T) ∈ (f.domain ⊓ g.domain).obj T := ⟨a.property, hab ▸ b.property⟩
   exact (congrArg (fun k : (f.domain ⊓ g.domain).toFunctor ⟶ Y =>
     k.app T ⟨(a : X.obj T), hmemP⟩) hPY).trans (congrArg (g.hom.app T) (Subtype.ext hab))
 
@@ -297,7 +297,7 @@ private theorem sheafify_iSup_eq_top_of_iUnion_range_eq_univ {U : Subfunctor X}
   rintro T' b ⟨w, hw⟩
   change U.toFunctor.map b.op x ∈ (⨆ o, E o).obj (Opposite.op T')
   rw [← hw, hdescfac]
-  exact ((Sigma.desc fun o ↦ Subfunctor.homOfLe (le_iSup E o)).app (Opposite.op T') w).2
+  exact ((Sigma.desc fun o ↦ Subfunctor.homOfLe (le_iSup E o)).app (Opposite.op T') w).property
 
 /-- A morphism into a sheaf from a subfunctor whose sheafification is everything extends to the
 whole presheaf. -/
@@ -444,7 +444,7 @@ theorem existsUnique_hom_of_eq_domainOfDefinition
     refine (PartialMap.toRationalMap_eq_iff B S hS).2
       ⟨g₀.domain, g₀.dense_open_domain, hle g₀ hg₀, le_rfl, ?_⟩
     ext T d
-    have hd := hle g₀ hg₀ T d.2
+    have hd := hle g₀ hg₀ T d.property
     have hdV : (⟨(d : X.obj T), hd⟩ : (U.toFunctor.obj T : Type u)) ∈ V.obj T := by
       rw [hVdef, Subfunctor.iSup_obj]
       refine Set.mem_iUnion.2 ⟨none, ?_⟩

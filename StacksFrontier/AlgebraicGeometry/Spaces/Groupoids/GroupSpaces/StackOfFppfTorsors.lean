@@ -95,8 +95,8 @@ theorem isFppfTorsor_of_hom_comparison {T : SheafTorsors G.obj} {T' : FppfTorsor
       AlgebraicSpaces 𝒞 S hS) ⟶ Utgt := ObjectProperty.homMk (yoneda.map b)
   let fA (i : I) : A i ⟶ Utgt := ObjectProperty.homMk (f i)
   let A' (i : I) : AlgebraicSpaces 𝒞 S hS := AlgebraicSpaces.fiberProduct 𝒞 S hS g (fA i)
-  let f' (i : I) : (A' i).1 ⟶ yoneda.obj T.base := pullback.fst g.hom (fA i).hom
-  refine ⟨T.isPseudoTorsor, I, (fun i => (A' i).1), f', (fun i => (A' i).property),
+  let f' (i : I) : (A' i).obj ⟶ yoneda.obj T.base := pullback.fst g.hom (fA i).hom
+  refine ⟨T.isPseudoTorsor, I, (fun i => (A' i).obj), f', (fun i => (A' i).property),
     isFppfCovering_fibreProduct 𝒞 S hS A fA g hcover, ?_⟩
   intro i
   obtain ⟨s⟩ := hsections i

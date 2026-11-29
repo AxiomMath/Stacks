@@ -101,7 +101,7 @@ theorem exists_reflTransGen_isProperNormalizedBlowUpOutside_of_singularLocus (V 
       have hx : Dsit.complement.ι x ∉ singularLocus V := by
         rw [hsing]
         intro h
-        exact x.2 ⟨0, (Set.mem_singleton_iff.mp h).symm⟩
+        exact x.property ⟨0, (Set.mem_singleton_iff.mp h).symm⟩
       let : IsRegularLocalRing (Dsit.S.presheaf.stalk (Dsit.complement.ι x)) := not_not.mp hx
       exact IsRegularLocalRing.of_ringEquiv
         (asIso (Dsit.complement.ι.stalkMap x)).commRingCatIsoToRingEquiv

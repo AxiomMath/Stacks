@@ -146,14 +146,14 @@ theorem smallToposMorphism_inverseImage_eq {X Y : AlgebraicSpaces B S hS} (f : X
 site of `X` is a morphism from the final object `X` to `V`: a section of `V ⟶ X`. -/
 theorem nonempty_hom_idObj_of_globalSections {X : AlgebraicSpaces B S hS}
     (V : SpacesEtale B S hS X)
-    (x : (Sheaf.Γ (SmallEtale.topology B S hS X.1) (Type (u + 1))).obj
+    (x : (Sheaf.Γ (SmallEtale.topology B S hS X.obj) (Type (u + 1))).obj
       ((smallEtaleToposEquiv B S hS X).functor.obj
         ((SpacesEtale.topology B S hS X).yoneda.obj V))) :
     Nonempty (SpacesEtale.idObj B S hS X ⟶ V) := by
   let J := SpacesEtale.topology B S hS X
-  let Js := SmallEtale.topology B S hS X.1
+  let Js := SmallEtale.topology B S hS X.obj
   let eX := smallEtaleToposEquiv B S hS X
-  let n := Sheaf.ΓObjEquivHom (SmallEtale.topology B S hS X.1) _ PUnit.{u + 2} x
+  let n := Sheaf.ΓObjEquivHom (SmallEtale.topology B S hS X.obj) _ PUnit.{u + 2} x
   let hP := (Stacks.Sites.isTerminalConstantSheafPUnit.{u, u + 1} Js).isTerminalObj eX.inverse
   let c : J.yoneda.obj (SpacesEtale.idObj B S hS X) ⟶ J.yoneda.obj V :=
     hP.from _ ≫ eX.inverse.map n ≫ eX.unitIso.inv.app _
@@ -165,14 +165,14 @@ site of `X` whose base change along `i` is final. Then the inverse image along `
 theorem nonempty_globalSections_inverseImage {X Y : AlgebraicSpaces B S hS} (i : Y ⟶ X)
     (V : SpacesEtale B S hS X)
     (hV : IsTerminal ((spacesBaseChange B S hS i).functor.obj V)) :
-    Nonempty ((Sheaf.Γ (SmallEtale.topology B S hS Y.1) (Type (u + 1))).obj
+    Nonempty ((Sheaf.Γ (SmallEtale.topology B S hS Y.obj) (Type (u + 1))).obj
       ((smallToposMorphism B S hS i).inverseImage.obj
         ((smallEtaleToposEquiv B S hS X).functor.obj
           ((SpacesEtale.topology B S hS X).yoneda.obj V)))) := by
   let bc := (spacesBaseChange B S hS i).functor
   let J := SpacesEtale.topology B S hS X
   let J0 := SpacesEtale.topology B S hS Y
-  let Js0 := SmallEtale.topology B S hS Y.1
+  let Js0 := SmallEtale.topology B S hS Y.obj
   let φ := (spacesBaseChange_isMorphismOfSites B S hS i).morphismOfTopoi
   let adj : φ.inverseImage ⊣ bc.sheafPushforwardContinuous (Type (u + 1)) J J0 := φ.adj
   let eX := smallEtaleToposEquiv B S hS X

@@ -134,44 +134,44 @@ universe w v u
 
 section Quot
 
-variable {X : Type*} {s : Set (FreeAbelianGroup X)}
+variable {X : Type*} {s : Set (FreeAddCommGroup X)}
 
-/-- The relation `[x₂] = [x₁] + [x₃]` holds in `FreeAbelianGroup X ⧸ AddSubgroup.closure s`
+/-- The relation `[x₂] = [x₁] + [x₃]` holds in `FreeAddCommGroup X ⧸ AddSubgroup.closure s`
 as soon as `[x₂] - [x₁] - [x₃]` belongs to `s`. -/
 private lemma quot_eq_add {x₁ x₂ x₃ : X}
-    (h : FreeAbelianGroup.of x₂ - FreeAbelianGroup.of x₁ - FreeAbelianGroup.of x₃ ∈ s) :
-    (QuotientAddGroup.mk (FreeAbelianGroup.of x₂) :
-        FreeAbelianGroup X ⧸ AddSubgroup.closure s) =
-      QuotientAddGroup.mk (FreeAbelianGroup.of x₁) +
-        QuotientAddGroup.mk (FreeAbelianGroup.of x₃) := by
+    (h : FreeAddCommGroup.of x₂ - FreeAddCommGroup.of x₁ - FreeAddCommGroup.of x₃ ∈ s) :
+    (QuotientAddGroup.mk (FreeAddCommGroup.of x₂) :
+        FreeAddCommGroup X ⧸ AddSubgroup.closure s) =
+      QuotientAddGroup.mk (FreeAddCommGroup.of x₁) +
+        QuotientAddGroup.mk (FreeAddCommGroup.of x₃) := by
   have h0 : (QuotientAddGroup.mk' (AddSubgroup.closure s))
-      (FreeAbelianGroup.of x₂ - FreeAbelianGroup.of x₁ - FreeAbelianGroup.of x₃) = 0 := by
+      (FreeAddCommGroup.of x₂ - FreeAddCommGroup.of x₁ - FreeAddCommGroup.of x₃) = 0 := by
     rw [QuotientAddGroup.mk'_apply]
     exact (QuotientAddGroup.eq_zero_iff _).2 (AddSubgroup.subset_closure h)
   rw [map_sub, map_sub, sub_sub, sub_eq_zero] at h0
   simpa only [QuotientAddGroup.mk'_apply] using h0
 
 /-- A function `f` which kills every relation of `s` induces a homomorphism on the quotient
-`FreeAbelianGroup X ⧸ AddSubgroup.closure s`. -/
-private def liftCls {M : Type*} [AddCommGroup M] (s : Set (FreeAbelianGroup X)) (f : X → M)
-    (hf : ∀ x ∈ s, FreeAbelianGroup.lift f x = 0) :
-    (FreeAbelianGroup X ⧸ AddSubgroup.closure s) →+ M :=
-  QuotientAddGroup.lift _ (FreeAbelianGroup.lift f) (fun x hx => by
-    have h : AddSubgroup.closure s ≤ (FreeAbelianGroup.lift f).ker := by
+`FreeAddCommGroup X ⧸ AddSubgroup.closure s`. -/
+private def liftCls {M : Type*} [AddCommGroup M] (s : Set (FreeAddCommGroup X)) (f : X → M)
+    (hf : ∀ x ∈ s, FreeAddCommGroup.lift f x = 0) :
+    (FreeAddCommGroup X ⧸ AddSubgroup.closure s) →+ M :=
+  QuotientAddGroup.lift _ (FreeAddCommGroup.lift f) (fun x hx => by
+    have h : AddSubgroup.closure s ≤ (FreeAddCommGroup.lift f).ker := by
       rw [AddSubgroup.closure_le]
       intro y hy
       exact AddMonoidHom.mem_ker.mpr (hf y hy)
     exact AddMonoidHom.mem_ker.mp (h hx))
 
-private lemma liftCls_cls {M : Type*} [AddCommGroup M] (s : Set (FreeAbelianGroup X)) (f : X → M)
-    (hf : ∀ x ∈ s, FreeAbelianGroup.lift f x = 0) (x : X) :
-    liftCls s f hf (QuotientAddGroup.mk (FreeAbelianGroup.of x)) = f x := by
-  change FreeAbelianGroup.lift f (FreeAbelianGroup.of x) = f x
+private lemma liftCls_cls {M : Type*} [AddCommGroup M] (s : Set (FreeAddCommGroup X)) (f : X → M)
+    (hf : ∀ x ∈ s, FreeAddCommGroup.lift f x = 0) (x : X) :
+    liftCls s f hf (QuotientAddGroup.mk (FreeAddCommGroup.of x)) = f x := by
+  change FreeAddCommGroup.lift f (FreeAddCommGroup.of x) = f x
   simp
 
-/-- The value of `FreeAbelianGroup.lift f` on a generator. -/
+/-- The value of `FreeAddCommGroup.lift f` on a generator. -/
 private lemma lift_of {M : Type*} [AddCommGroup M] (f : X → M) (x : X) :
-    FreeAbelianGroup.lift f (FreeAbelianGroup.of x) = f x := by
+    FreeAddCommGroup.lift f (FreeAddCommGroup.of x) = f x := by
   simp
 
 end Quot
@@ -225,7 +225,7 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Pread
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
 
 /-- The class of an object in `K₀(C)`, for `C` pretriangulated. -/
-private abbrev clsT (X : C) : Pretriangulated.K0 C := QuotientAddGroup.mk (FreeAbelianGroup.of X)
+private abbrev clsT (X : C) : Pretriangulated.K0 C := QuotientAddGroup.mk (FreeAddCommGroup.of X)
 
 private lemma clsT_eq_add {T : Triangle C} (hT : T ∈ distTriang C) :
     clsT T.obj₂ = clsT T.obj₁ + clsT T.obj₃ :=
@@ -275,7 +275,7 @@ private lemma surjective_of_clsT_mem_range {M : Type*} [AddCommGroup M] (f : M �
   rw [← AddMonoidHom.mem_range]
   induction z using QuotientAddGroup.induction_on with
   | H w =>
-    induction w using FreeAbelianGroup.induction_on with
+    induction w using FreeAddCommGroup.induction_on with
     | zero => exact zero_mem _
     | of X => exact h X
     | neg X => exact neg_mem (h X)
@@ -661,7 +661,7 @@ theorem DerivedCategory.Bounded.exists_addEquiv_K0 {A : Type u} [Category.{v} A]
     [Abelian A] [HasDerivedCategory.{w} A] :
     ∃ e : KZero A ≃+ Pretriangulated.K0 (DerivedCategory.Bounded A),
       ∀ X : A, e (KZero.mk A X) =
-        QuotientAddGroup.mk (FreeAbelianGroup.of
+        QuotientAddGroup.mk (FreeAddCommGroup.of
           (⟨(DerivedCategory.singleFunctor A 0).obj X,
             ⟨⟨0, inferInstance⟩, ⟨0, inferInstance⟩⟩⟩ : DerivedCategory.Bounded A)) := by
   refine ⟨AddEquiv.ofBijective (toK0 (A := A))
@@ -968,7 +968,7 @@ theorem DerivedCategory.exists_addEquiv_K0_of_isWeakSerreClass
         ∀ (X : B.FullSubcategory) (Y : P.FullSubcategory),
           (P.ι.obj Y ≅ (DerivedCategory.singleFunctor A 0).obj (B.ι.obj X)) →
             e (KZero.mk B.FullSubcategory X) =
-              QuotientAddGroup.mk (FreeAbelianGroup.of Y) := by
+              QuotientAddGroup.mk (FreeAddCommGroup.of Y) := by
   subst hP
   refine ⟨AddEquiv.ofBijective (toK0B B)
     ⟨Function.LeftInverse.injective (ofK0B_comp_toK0B B), surjective_toK0B B⟩,
@@ -997,9 +997,9 @@ theorem DerivedCategory.exists_addEquiv_K0_symm_eq_finsum_of_isWeakSerreClass
         (∀ (X : B.FullSubcategory) (Y : P.FullSubcategory),
           (P.ι.obj Y ≅ (DerivedCategory.singleFunctor A 0).obj (B.ι.obj X)) →
             e (KZero.mk B.FullSubcategory X) =
-              QuotientAddGroup.mk (FreeAbelianGroup.of Y)) ∧
+              QuotientAddGroup.mk (FreeAddCommGroup.of Y)) ∧
         ∀ Y : P.FullSubcategory,
-          e.symm (QuotientAddGroup.mk (FreeAbelianGroup.of Y)) =
+          e.symm (QuotientAddGroup.mk (FreeAddCommGroup.of Y)) =
             ∑ᶠ i : ℤ, (i.negOnePow : ℤ) • KZero.mk B.FullSubcategory
               ⟨(DerivedCategory.homologyFunctor A i).obj Y.obj, (hP.le _ Y.property).2 i⟩ := by
   subst hP

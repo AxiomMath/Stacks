@@ -87,10 +87,10 @@ point of the target. -/
 noncomputable def closedPointFieldValuedPoint
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
-    (z : U.left.1)
-    (hz : B.Contains (Spec (.of (U.left.1.residueField z)))) :
+    (z : U.left.obj)
+    (hz : B.Contains (Spec (.of (U.left.obj.residueField z)))) :
     FieldValuedPoint B S hS (schemeFibredCategory B S hS U).val where
-  carrier := U.left.1.residueField z
+  carrier := U.left.obj.residueField z
   field := inferInstance
   base := Space.residueFieldObject B S hS U z hz
   isSpec := Iso.refl _
@@ -415,7 +415,7 @@ theorem schemePoint_naturality {W U : BigFppfOver B S hS}
 
 /-- A morphism of the site out of a scheme over `S`, as a morphism of site objects. -/
 private def siteHomOfScheme {U V : BigFppfOver B S hS}
-    (g : U.left.1 ⟶ V.left.1)
+    (g : U.left.obj ⟶ V.left.obj)
     (hg : g ≫ B.inclusion.map V.hom = B.inclusion.map U.hom) : U ⟶ V :=
   Over.homMk (⟨g⟩ : U.left ⟶ V.left) (B.inclusion.map_injective hg)
 
@@ -636,8 +636,8 @@ theorem exists_valuationRing_of_mem_closure_range_pointsMap
       exact hpP
     rw [hc, hvPt]
   -- the valuation ring, read off the affine coordinates of the chart
-  let _ : IsAffine W.left.1 := hWaff
-  let eW := W.left.1.isoSpec
+  let _ : IsAffine W.left.obj := hWaff
+  let eW := W.left.obj.isoSpec
   let φ := (Spec.preimage (eW.inv ≫ m)).hom
   have hφ : Spec.map (CommRingCat.ofHom φ) = eW.inv ≫ m := Spec.map_preimage _
   have hcl : v ∈ closure (Set.range (PrimeSpectrum.comap φ)) := by
@@ -650,7 +650,7 @@ theorem exists_valuationRing_of_mem_closure_range_pointsMap
         exact ⟨eW.inv r, rfl⟩
       · rintro ⟨r, rfl⟩
         exact ⟨eW.hom r, congrArg m
-          (congrArg (fun t : W.left.1 ⟶ W.left.1 => t r) eW.hom_inv_id)⟩
+          (congrArg (fun t : W.left.obj ⟶ W.left.obj => t r) eW.hom_inv_id)⟩
     rwa [hr]
   obtain ⟨A, hA, hAd, hAv, hAsize, K, hK, hAK, hAF, k, h, hcomm, hclosed⟩ :=
     exists_valuation_diagram_of_mem_closure_affine_range φ v hcl
@@ -658,7 +658,7 @@ theorem exists_valuationRing_of_mem_closure_range_pointsMap
   have hAmem : B.Contains (Spec (.of A)) :=
     spec_mem_of_ring_cardinality_bound B
       (by change Scheme.size (Spec _) < B.cutoff
-          exact (Scheme.size_congr eW).symm.trans_lt W.left.2) hAsize
+          exact (Scheme.size_congr eW).symm.trans_lt W.left.property) hAsize
   have hKmem : B.Contains (Spec (.of K)) :=
     spec_mem_of_ring_cardinality_bound B hAmem
       ((IsLocalization.cardinalMk_le (nonZeroDivisors A)).trans (le_max_right _ _))

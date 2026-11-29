@@ -65,7 +65,7 @@ open Stacks.Divisors
 equivalent to zero within it. -/
 theorem isRationallyEquivalentToZeroWithin_of_eq_neg (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) {α β : CycleGroup C p k} {T : Set X}
-    (h : IsRationallyEquivalentToZeroWithin C p k α T) (hβ : ∀ x : X, β.1 x = -α.1 x) :
+    (h : IsRationallyEquivalentToZeroWithin C p k α T) (hβ : ∀ x : X, β.val x = -α.val x) :
     IsRationallyEquivalentToZeroWithin C p k β T :=
   isRationallyEquivalentToZeroWithin_zsmul C p k h (-1) fun x ↦ by
     rw [hβ x, neg_one_mul]
@@ -76,14 +76,14 @@ theorem isRationallyEquivalentToZeroWithin_sub (C : ChowSituation.{u}) {X : Sche
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) {α β γ : CycleGroup C p k} {T : Set X}
     (hα : IsRationallyEquivalentToZeroWithin C p k α T)
     (hβ : IsRationallyEquivalentToZeroWithin C p k β T)
-    (hγ : ∀ x : X, γ.1 x = α.1 x - β.1 x) :
+    (hγ : ∀ x : X, γ.val x = α.val x - β.val x) :
     IsRationallyEquivalentToZeroWithin C p k γ T := by
   have hneg : IsRationallyEquivalentToZeroWithin C p k (-β) T :=
     isRationallyEquivalentToZeroWithin_of_eq_neg C p k hβ fun x ↦ rfl
   have hsum := isRationallyEquivalentToZeroWithin_add C p k hα hneg
   refine isRationallyEquivalentToZeroWithin_zsmul C p k hsum 1 fun x ↦ ?_
   rw [hγ x, one_mul]
-  change _ = α.1 x + -β.1 x
+  change _ = α.val x + -β.val x
   ring
 
 /-! ### A generator prescribed by the zero scheme -/

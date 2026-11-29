@@ -117,7 +117,7 @@ public theorem isFiniteLocallyFree_tensorPowModule (L : X.Modules) [IsInvertible
     (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
       (tensorPowModule X L n) :=
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (tensorPowModule X L n) :=
     Stacks.InvertibleBridge.algebraicGeometryIsInvertible_of_stacksIsInvertible
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}

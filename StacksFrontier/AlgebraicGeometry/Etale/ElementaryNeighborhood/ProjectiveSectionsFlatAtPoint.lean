@@ -266,7 +266,7 @@ theorem exists_elementaryEtaleNeighborhood_projective_sections_of_isFlatOverAt
   let F' : O.toScheme.Modules := (Scheme.Modules.pullback O.ι).obj F
   have hF't : F'.IsFiniteType := SheafOfModules.pullback_isFiniteType O.ι.toLRSHom.toShHom F
   have hflat' : IsFlatOver (O.ι ≫ f).toLRSHom.toShHom F' := fun y =>
-    (isFlatOverAt_iff_modulePullback_isFlatOverAt O.ι f F y (Flat.stalkMap O.ι y)).mp y.2
+    (isFlatOverAt_iff_modulePullback_isFlatOverAt O.ι f F y (Flat.stalkMap O.ι y)).mp y.property
   obtain ⟨V, U₀, h, hVel, hU₀el, hsq, hpt, hU₀aff, hVaff, hfth, hGq, hGt, hD⟩ :=
     exists_affine_elementaryEtaleNeighborhood_completeDevissageAt_globalSections
       (O.ι ≫ f) F' ⟨x, hxO⟩

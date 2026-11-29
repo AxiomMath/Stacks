@@ -238,7 +238,7 @@ noncomputable abbrev g : c.U.toScheme ⟶ c.V.toScheme := D.f.resLE c.V c.U c.le
 /-- The restriction of the family to the chart is surjective. -/
 theorem surjective_g : Surjective c.g := by
   refine ⟨fun v ↦ ?_⟩
-  obtain ⟨x, hx, hxv⟩ := c.surj v.1 v.2
+  obtain ⟨x, hx, hxv⟩ := c.surj v.val v.property
   refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
   simp [hxv]
 

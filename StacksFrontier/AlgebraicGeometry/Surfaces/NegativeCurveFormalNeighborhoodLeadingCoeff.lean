@@ -43,14 +43,14 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens) (t : Γ(X, V.1))
+variable {X : Scheme.{u}} (D : X.IdealSheafData) (V : X.affineOpens) (t : Γ(X, V.val))
 
 /-! ### Restriction to a chart at different levels -/
 
 /-- The restriction of a compatible function to the chart at level `N` determines it at every
 lower level. -/
 public theorem formalNeighborhoodChart_eq_mk_of_le {M N : ℕ} (h : M ≤ N)
-    {a : formalNeighborhoodRing D} {b : Γ(X, V.1)}
+    {a : formalNeighborhoodRing D} {b : Γ(X, V.val)}
     (hb : formalNeighborhoodChart D V N a = Ideal.Quotient.mk _ b) :
     formalNeighborhoodChart D V M a = Ideal.Quotient.mk _ b := by
   rw [formalNeighborhoodChart_eq_mk_iff] at hb ⊢
@@ -60,7 +60,7 @@ public theorem formalNeighborhoodChart_eq_mk_of_le {M N : ℕ} (h : M ≤ N)
 /-- A representative over the chart of an element of `Fₘ` lies in `D(V)ᵐ`, at every level
 `N ≥ m - 1`. -/
 public theorem mem_ideal_pow_of_formalNeighborhoodChart_eq_mk {m N : ℕ} (hmN : m ≤ N + 1)
-    {a : formalNeighborhoodRing D} (ha : a ∈ formalNeighborhoodFiltration D m) {b : Γ(X, V.1)}
+    {a : formalNeighborhoodRing D} (ha : a ∈ formalNeighborhoodFiltration D m) {b : Γ(X, V.val)}
     (hb : formalNeighborhoodChart D V N a = Ideal.Quotient.mk _ b) : b ∈ D.ideal V ^ m := by
   cases m with
   | zero => simp
@@ -92,7 +92,7 @@ open Classical in
 /-- **The leading coefficient in degree `m`** over the chart `V` with local equation `t`: for
 `a ∈ Fₘ` restricting to the class of `tᵐ h` on `Spec B / t^{m+1}`, the class of `h` in
 `B / D(V)`. It is `0` off `Fₘ`. -/
-public def chartLeadingCoeff (m : ℕ) (a : formalNeighborhoodRing D) : Γ(X, V.1) ⧸ D.ideal V :=
+public def chartLeadingCoeff (m : ℕ) (a : formalNeighborhoodRing D) : Γ(X, V.val) ⧸ D.ideal V :=
   if h : ∃ h, formalNeighborhoodChart D V m a = Ideal.Quotient.mk _ (t ^ m * h) then
     Ideal.Quotient.mk _ h.choose
   else 0
@@ -101,9 +101,9 @@ variable {D V t}
 
 /-- **The leading coefficient can be read at any higher level.** If `a` restricts at level
 `N ≥ m` to the class of `tᵐ h`, its leading coefficient in degree `m` is the class of `h`. -/
-public theorem chartLeadingCoeff_eq (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_eq (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m N : ℕ} (hmN : m ≤ N)
-    {a : formalNeighborhoodRing D} {h : Γ(X, V.1)}
+    {a : formalNeighborhoodRing D} {h : Γ(X, V.val)}
     (hh : formalNeighborhoodChart D V N a = Ideal.Quotient.mk _ (t ^ m * h)) :
     chartLeadingCoeff D V t m a = Ideal.Quotient.mk _ h := by
   have hm := formalNeighborhoodChart_eq_mk_of_le D V hmN hh
@@ -121,7 +121,7 @@ public theorem chartLeadingCoeff_eq (ht : t ∈ nonZeroDivisors Γ(X, V.1))
 
 /-- **The leading coefficient is multiplicative**: the leading coefficient of a product of an
 element of `Fₘ` and one of `Fₙ` in degree `m + n` is the product of the leading coefficients. -/
-public theorem chartLeadingCoeff_mul (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_mul (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m n : ℕ} {a b : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D m) (hb : b ∈ formalNeighborhoodFiltration D n) :
     chartLeadingCoeff D V t (m + n) (a * b) =
@@ -139,7 +139,7 @@ public theorem chartLeadingCoeff_mul (ht : t ∈ nonZeroDivisors Γ(X, V.1))
     chartLeadingCoeff_eq ht hVt (by omega) h₂e, map_mul]
 
 /-- **The leading coefficient is additive** on `Fₘ`. -/
-public theorem chartLeadingCoeff_add (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_add (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a b : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D m) (hb : b ∈ formalNeighborhoodFiltration D m) :
     chartLeadingCoeff D V t m (a + b) =
@@ -153,7 +153,7 @@ public theorem chartLeadingCoeff_add (ht : t ∈ nonZeroDivisors Γ(X, V.1))
     chartLeadingCoeff_eq ht hVt le_rfl h₂e, map_add]
 
 /-- An element of `Fₘ₊₁` has leading coefficient `0` in degree `m`. -/
-public theorem chartLeadingCoeff_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+public theorem chartLeadingCoeff_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) {m : ℕ} {a : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D (m + 1)) : chartLeadingCoeff D V t m a = 0 := by
   obtain ⟨h, he⟩ := exists_formalNeighborhoodChart_eq_mk_pow_mul hVt (N := m) (by omega) ha
@@ -164,8 +164,8 @@ public theorem chartLeadingCoeff_eq_zero_of_mem (ht : t ∈ nonZeroDivisors Γ(X
 /-- **The leading coefficient detects the filtration**: when `C` is integral and meets `V`, an
 element of `Fₘ` has leading coefficient `0` in degree `m` exactly when it lies in `Fₘ₊₁`. -/
 public theorem chartLeadingCoeff_eq_zero_iff [IsEffectiveCartierDivisor D] [IsIntegral D.subscheme]
-    (ht : t ∈ nonZeroDivisors Γ(X, V.1)) (hVt : D.ideal V = Ideal.span {t})
-    (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.1)) {m : ℕ} {a : formalNeighborhoodRing D}
+    (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
+    (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val)) {m : ℕ} {a : formalNeighborhoodRing D}
     (ha : a ∈ formalNeighborhoodFiltration D m) :
     chartLeadingCoeff D V t m a = 0 ↔ a ∈ formalNeighborhoodFiltration D (m + 1) := by
   refine ⟨fun h0 => ?_, chartLeadingCoeff_eq_zero_of_mem ht hVt⟩
@@ -190,8 +190,8 @@ public theorem chartLeadingCoeff_eq_zero_iff [IsEffectiveCartierDivisor D] [IsIn
 /-- When `C` is integral and meets `V`, the ring `B / D(V) = Γ(C ∩ V, 𝒪)` of leading coefficients
 is a domain. -/
 public theorem isDomain_quotient_ideal [IsIntegral D.subscheme]
-    (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.1)) : IsDomain (Γ(X, V.1) ⧸ D.ideal V) := by
-  have e : Γ(X, V.1) ⧸ D.ideal V ≃+* Γ(D.subscheme, D.subschemeι ⁻¹ᵁ V.1) :=
+    (hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val)) : IsDomain (Γ(X, V.val) ⧸ D.ideal V) := by
+  have e : Γ(X, V.val) ⧸ D.ideal V ≃+* Γ(D.subscheme, D.subschemeι ⁻¹ᵁ V.val) :=
     (Ideal.quotEquivOfEq (D.ker_subschemeι_app V).symm).trans
       (RingHom.quotientKerEquivOfSurjective (D.subschemeι_app_surjective V))
   exact e.toMulEquiv.isDomain _
@@ -229,7 +229,7 @@ public theorem mul_notMem_formalNeighborhoodFiltration [IsEffectiveCartierDiviso
     a * b ∉ formalNeighborhoodFiltration D (m + n + 1) := by
   obtain ⟨V, hqV, t, ht, hVt⟩ := Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor D
     inferInstance (D.subschemeι (genericPoint D.subscheme))
-  have hV : Nonempty (D.subschemeι ⁻¹ᵁ V.1) := ⟨⟨genericPoint D.subscheme, hqV⟩⟩
+  have hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val) := ⟨⟨genericPoint D.subscheme, hqV⟩⟩
   have := isDomain_quotient_ideal hV
   have hF := isCompleteFiltration_formalNeighborhoodFiltration D
   intro habF
@@ -250,7 +250,7 @@ public theorem isDomain_formalNeighborhoodRing [IsEffectiveCartierDivisor D]
     intro h
     obtain ⟨V, hqV, t, ht, hVt⟩ := Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor D
       inferInstance (D.subschemeι (genericPoint D.subscheme))
-    have hV : Nonempty (D.subschemeι ⁻¹ᵁ V.1) := ⟨⟨genericPoint D.subscheme, hqV⟩⟩
+    have hV : Nonempty (D.subschemeι ⁻¹ᵁ V.val) := ⟨⟨genericPoint D.subscheme, hqV⟩⟩
     have := isDomain_quotient_ideal hV
     have h0 := (chartLeadingCoeff_eq_zero_iff ht hVt hV (m := 0) (a := 1)
       (by rw [formalNeighborhoodFiltration_zero]; exact Submodule.mem_top)).2 h

@@ -103,7 +103,7 @@ noncomputable def kerQuotModule (h2 : RingHom.ker π ^ 2 = ⊥) :
     Module (A' ⧸ RingHom.ker π) (RingHom.ker π) :=
   Module.IsTorsionBySet.module (R := A') (M := (RingHom.ker π)) (I := RingHom.ker π) fun x a ↦ by
     have hm : (a : A') * (x : A') ∈ RingHom.ker π ^ 2 := by
-      rw [pow_two]; exact Ideal.mul_mem_mul a.2 x.2
+      rw [pow_two]; exact Ideal.mul_mem_mul a.property x.property
     rw [h2] at hm
     ext
     simpa using hm

@@ -104,7 +104,7 @@ theorem singleMapHomologicalComplex_inv_app_comp (M : A) :
     congr 1
     change ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map (e.inv.app M)).f 0 ≫ _ = _
     rw [HomologicalComplex.single_map_f_self]
-    simp [HomologicalComplex.singleObjXSelf, HomologicalComplex.singleObjXIsoOfEq]
+    simp [HomologicalComplex.singleObjXSelf]
   · simp [hn]
 
 variable (RG : DerivedCategory B ⥤ DerivedCategory C)

@@ -62,6 +62,13 @@ uniqueness of the expansion, since the `j`-th coordinate of `∇ m` modulo `p^n`
 * [Stacks Project, Tag 07JD](https://stacks.math.columbia.edu/tag/07JD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open scoped IsMulCommutative

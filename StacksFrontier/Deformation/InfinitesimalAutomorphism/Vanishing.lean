@@ -63,7 +63,7 @@ variable {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
 the morphism itself is then an isomorphism, hence a monomorphism. -/
 theorem relativeInfinitesimalAutomorphisms_eq_bot_of_isIso
     (hp : IsCofiberedInGroupoids p) {A' A : C} {x' : p.Fiber A'} {x : p.Fiber A}
-    (g : A' ⟶ A) (f : x'.1 ⟶ x.1) (hf : p.IsHomLift g f) [IsIso g] :
+    (g : A' ⟶ A) (f : x'.val ⟶ x.val) (hf : p.IsHomLift g f) [IsIso g] :
     relativeInfinitesimalAutomorphisms hp g f hf = ⊥ := by
   let := hf
   have hmap : p.map f = eqToHom (IsHomLift.domain_eq p g f) ≫ g ≫
@@ -81,8 +81,8 @@ morphism, and the pushforward records exactly the obstruction. -/
 theorem relativeInfinitesimalAutomorphisms_eq_bot_comp
     (hp : IsCofiberedInGroupoids p) {A'' A' A : C}
     {x'' : p.Fiber A''} {x' : p.Fiber A'} {x : p.Fiber A}
-    (g' : A'' ⟶ A') (f' : x''.1 ⟶ x'.1) (hf' : p.IsHomLift g' f')
-    (g : A' ⟶ A) (f : x'.1 ⟶ x.1) (hf : p.IsHomLift g f)
+    (g' : A'' ⟶ A') (f' : x''.val ⟶ x'.val) (hf' : p.IsHomLift g' f')
+    (g : A' ⟶ A) (f : x'.val ⟶ x.val) (hf : p.IsHomLift g f)
     (hcomp : p.IsHomLift (g' ≫ g) (f' ≫ f))
     (h' : relativeInfinitesimalAutomorphisms hp g' f' hf' = ⊥)
     (h : relativeInfinitesimalAutomorphisms hp g f hf = ⊥) :
@@ -95,7 +95,7 @@ theorem relativeInfinitesimalAutomorphisms_eq_bot_comp
   set b := pushforwardAutomorphism hp g' f' hf' a
   have hsq : a.asIso.hom.val ≫ f' = f' ≫ b.asIso.hom.val :=
     hom_comp_eq_comp_pushforwardEndomorphism hp g' f' hf' a
-  let : p.IsHomLift (𝟙 A') b.asIso.hom.val := b.asIso.hom.2
+  let : p.IsHomLift (𝟙 A') b.asIso.hom.val := b.asIso.hom.property
   let : p.IsHomLift g (b.asIso.hom.val ≫ f) := IsHomLift.comp_lift_id_left p g f b.asIso.hom.val
   have hkey : b.asIso.hom.val ≫ f = f := by
     refine Functor.IsStronglyCocartesian.ext p g' f' g ?_
@@ -104,7 +104,7 @@ theorem relativeInfinitesimalAutomorphisms_eq_bot_comp
     ((mem_relativeInfinitesimalAutomorphisms_iff hp g f hf b).2 hkey)
   have ha' : a ∈ relativeInfinitesimalAutomorphisms hp g' f' hf' := by
     rw [mem_relativeInfinitesimalAutomorphisms_iff, hsq, hb1]
-    change f' ≫ 𝟙 x'.1 = f'
+    change f' ≫ 𝟙 x'.val = f'
     simp
   exact (Subgroup.eq_bot_iff_forall _).1 h' a ha'
 
@@ -471,7 +471,7 @@ private theorem exists_dualNumberPullback
           hPconc.w
       set c : RingHom.ker g.hom.toRingHom := ψ.symm ((iε zε).snd) with hc
       have hgc : g.hom (b + c.val) = g.hom b := by
-        have : g.hom c.val = 0 := c.2
+        have : g.hom c.val = 0 := c.property
         rw [map_add, this, add_zero]
       obtain ⟨t, ht1, ht2⟩ := hYsurj b (b + c.val) hgc.symm
       have hdt : d t = c := by
@@ -606,13 +606,13 @@ private theorem relativeInfinitesimalAutomorphisms_eq_bot_of_isSmallExtension_au
       (𝟙 (p.obj X₀)) ?_
     rw [Category.comp_id, ← Category.assoc, ← hδq, Category.assoc, hqh, reassoc_of% hδ1]
   have hret : h = (canonicalRetraction (x₀ := fiberOfSelf p X₀) (xε := fiberOfSelf p Xε)
-      hrs.1 (p.map fi) e hpair.split fi (IsHomLift.map p fi)).1 := by
+      hrs.1 (p.map fi) e hpair.split fi (IsHomLift.map p fi)).val := by
     obtain ⟨r, hr, hruniq⟩ :=
       existsUnique_retraction (x₀ := fiberOfSelf p X₀) (xε := fiberOfSelf p Xε)
         hrs.1 (p.map fi) e hpair fi (IsHomLift.map p fi)
     rw [hruniq h hfih, hruniq _
       (canonicalRetraction (x₀ := fiberOfSelf p X₀) (xε := fiberOfSelf p Xε)
-        hrs.1 (p.map fi) e hpair.split fi (IsHomLift.map p fi)).2.2]
+        hrs.1 (p.map fi) e hpair.split fi (IsHomLift.map p fi)).property.2]
   have hPB₂ : IsPullback (p.map c.fst) (p.map q) (p.map (f ≫ f₀)) (p.map h) := by
     rw [hpq, hpeh]
     exact hγPB.flip
@@ -634,8 +634,8 @@ private theorem relativeInfinitesimalAutomorphisms_eq_bot_of_isSmallExtension_au
     congrArg (fun t : fiberOfSelf p X' ⟶ fiberOfSelf p X' => t.val) a.asIso.inv_hom_id
   have hainv : a.asIso.inv.val ≫ f = f := by
     rw [← ha, reassoc_of% hcancel', ha]
-  have := a.asIso.hom.2
-  have := a.asIso.inv.2
+  have := a.asIso.hom.property
+  have := a.asIso.inv.property
   have hamap : p.map a.asIso.hom.val = 𝟙 (p.obj X') :=
     (IsHomLift.eq_of_isHomLift p (𝟙 (p.obj X')) a.asIso.hom.val).symm
   have hainvmap : p.map a.asIso.inv.val = 𝟙 (p.obj X') :=
@@ -688,7 +688,7 @@ private theorem relativeInfinitesimalAutomorphisms_eq_bot_of_isSmallExtension_au
       hrs.1 (p.map fi) e hpair fi (IsHomLift.map p fi) _).mpr ?_
     rw [← hret]
     have hendlift := (pushforwardAutomorphism (x := fiberOfSelf p Xε)
-      hrs.1 γ q hqlift Φ).asIso.hom.2
+      hrs.1 γ q hqlift Φ).asIso.hom.property
     have := hendlift
     have hl : p.IsHomLift e
         ((pushforwardAutomorphism (x := fiberOfSelf p Xε)
@@ -727,13 +727,13 @@ theorem relativeInfinitesimalAutomorphisms_eq_bot_of_isSmallExtension
     (hrs : SatisfiesRS p)
     {B A A₀ Aε : ArtinianLocalAlgCat.{u, v, w} Λ k}
     {x' : p.Fiber B} {x : p.Fiber A} {x₀ : p.Fiber A₀} {xε : p.Fiber Aε}
-    (g : B ⟶ A) (f : x'.1 ⟶ x.1) (hf : p.IsHomLift g f)
+    (g : B ⟶ A) (f : x'.val ⟶ x.val) (hf : p.IsHomLift g f)
     (hsmall : InfinitesimalLifting.IsSmallExtension
       (CommRingCat.ofHom g.hom.toRingHom))
-    (g₀ : A ⟶ A₀) (f₀ : x.1 ⟶ x₀.1) (hf₀ : p.IsHomLift g₀ f₀)
+    (g₀ : A ⟶ A₀) (f₀ : x.val ⟶ x₀.val) (hf₀ : p.IsHomLift g₀ f₀)
     (i : A₀ ⟶ Aε) (e : Aε ⟶ A₀)
     (hpair : IsCanonicalDualNumberPair i e)
-    (fi : x₀.1 ⟶ xε.1) (hfi : p.IsHomLift i fi)
+    (fi : x₀.val ⟶ xε.val) (hfi : p.IsHomLift i fi)
     (htriv : infinitesimalAutomorphisms hrs.1 i e hpair fi hfi = ⊥) :
     relativeInfinitesimalAutomorphisms hrs.1 g f hf = ⊥ := by
   obtain ⟨X', rfl⟩ := x'
@@ -885,12 +885,12 @@ theorem relativeInfinitesimalAutomorphisms_eq_bot
     (hrs : SatisfiesRS p)
     {B A A₀ Aε : ArtinianLocalAlgCat.{u, v, w} Λ k}
     {x' : p.Fiber B} {x : p.Fiber A} {x₀ : p.Fiber A₀} {xε : p.Fiber Aε}
-    (g : B ⟶ A) (f : x'.1 ⟶ x.1) (hf : p.IsHomLift g f)
+    (g : B ⟶ A) (f : x'.val ⟶ x.val) (hf : p.IsHomLift g f)
     (hg : Function.Surjective g.hom)
-    (g₀ : A ⟶ A₀) (f₀ : x.1 ⟶ x₀.1) (hf₀ : p.IsHomLift g₀ f₀)
+    (g₀ : A ⟶ A₀) (f₀ : x.val ⟶ x₀.val) (hf₀ : p.IsHomLift g₀ f₀)
     (i : A₀ ⟶ Aε) (e : Aε ⟶ A₀)
     (hpair : IsCanonicalDualNumberPair i e)
-    (fi : x₀.1 ⟶ xε.1) (hfi : p.IsHomLift i fi)
+    (fi : x₀.val ⟶ xε.val) (hfi : p.IsHomLift i fi)
     (htriv : infinitesimalAutomorphisms hrs.1 i e hpair fi hfi = ⊥) :
     relativeInfinitesimalAutomorphisms hrs.1 g f hf = ⊥ := by
   obtain ⟨X', rfl⟩ := x'

@@ -196,20 +196,20 @@ variable (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Ov
 
 /-- The object a lift of `a` along the thickening of `A' → A` lives on lies over `Spec A'`. -/
 theorem lift_base :
-    (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y.1.right =
+    (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y.val.right =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) :=
-  congrArg (Over.post B.inclusion).obj (congrArg Under.right y.2)
+  congrArg (Over.post B.inclusion).obj (congrArg Under.right y.property)
 
 /-- The arrow of a lift of `a` along the thickening of `A' → A` lies over `Spec A ⟶ Spec A'`. -/
 theorem lift_hom_base :
     eqToHom (congrArg Over.left a.base).symm ≫
-      ((cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).map y.1.hom).left ≫
+      ((cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).map y.val.hom).left ≫
         eqToHom (congrArg Over.left (lift_base a f hsurj hsq hA' y)) =
       Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
-  have hw : (cartesianProperFlatProjection B S hS).map y.1.hom ≫
-      eqToHom (congrArg Under.right y.2) =
+  have hw : (cartesianProperFlatProjection B S hS).map y.val.hom ≫
+      eqToHom (congrArg Under.right y.property) =
         eqToHom a.obj_eq ≫ (deformationThickening a f hsurj hsq hA').arrow := by
-    have h := Under.w (eqToHom y.2)
+    have h := Under.w (eqToHom y.property)
     simp only [Under.eqToHom_right] at h
     exact h
   have hc := eqToHom_comp_comp_eqToHom_eq_of_comp_eqToHom _ _ _ _ hw
@@ -222,8 +222,8 @@ arrow is the arrow of `a` followed by the lift. -/
 def liftDeformation :
     DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀ hx₀ where
   algebra := A'
-  point := y.1.right
-  arrow := a.arrow ≫ y.1.hom
+  point := y.val.right
+  arrow := a.arrow ≫ y.val.hom
   base := lift_base a f hsurj hsq hA' y
   arrow_base := by
     have h1 := a.arrow_base
@@ -240,7 +240,7 @@ def liftDeformationMorphism :
     DeformationMorphism iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀ hx₀
       (liftDeformation a f hsurj hsq hA' y) a where
   ringHom := f
-  arrow := y.1.hom
+  arrow := y.val.hom
   triangle := rfl
   arrow_base := lift_hom_base a f hsurj hsq hA' y
 
@@ -294,7 +294,7 @@ theorem exists_deformationMorphism_of_isSmallExtension
       exact fun hu => hr (hu.map f.hom.toRingHom)
     refine (Stacks.Smooth.kerModule_smul D.squareZeroSurjection.1 D.squareZeroSurjection.2 r'
       i).trans (Subtype.ext ?_)
-    exact mul_eq_zero_of_mem_maximalIdeal_of_mem_ker f.hom.toRingHom hlen' hr' i.2
+    exact mul_eq_zero_of_mem_maximalIdeal_of_mem_ker f.hom.toRingHom hlen' hr' i.property
   obtain ⟨y⟩ := nonempty_lift_of_subsingleton_cotangentExtTwo a.point a.obj_eq D hsub
   exact ⟨liftDeformation a f hsurj hsq hA' y, rfl, liftDeformationMorphism a f hsurj hsq hA' y,
     (Category.id_comp f).symm⟩

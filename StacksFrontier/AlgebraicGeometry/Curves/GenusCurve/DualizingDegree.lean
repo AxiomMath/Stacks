@@ -141,7 +141,7 @@ theorem isInvertible_homology_neg_one_of_isGorenstein (k : Type u) [Field k] {X 
     (hnorm : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
       ∀ x : X, IsClosed ({x} : Set X) →
         Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω)) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       ((DerivedCategory.homologyFunctor X.Modules (-1)).obj ω) := by
   let : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   set M := (DerivedCategory.homologyFunctor X.Modules (-1)).obj ω with hM
@@ -186,7 +186,7 @@ dimension at most one over `k` with `H⁰(X, 𝒪_X) = k`. -/
 theorem invertibleCurveDegree_eq_two_mul_genus_sub_two (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (h0 : Module.finrank k (cohomologyOverField k f L 0) = genus f)
     (h1 : Module.finrank k (cohomologyOverField k f L 1) = 1) :
     invertibleCurveDegree k f hdim L = 2 * (genus f : ℤ) - 2 := by
@@ -205,7 +205,7 @@ theorem isInvertible_homology_neg_one_of_isGorenstein_of_connectedSpace (k : Typ
     (hnorm : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
       ∀ x : X, IsClosed ({x} : Set X) →
         Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω)) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       ((DerivedCategory.homologyFunctor X.Modules (-1)).obj ω) :=
   isInvertible_homology_neg_one_of_isGorenstein k f hdim.le
     (fun x hx => ringKrullDim_stalk_eq_one_of_isClosed k f hdim x hx) ω hω hnorm
@@ -215,7 +215,7 @@ one over `k` with `H⁰(X, 𝒪_X) = k`. -/
 theorem finrank_cohomologyOverField_one_dualizingSheafOverField_of_isInvertible (k : Type u)
     [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f)] :
     Module.finrank k (cohomologyOverField k f (Stacks.Duality.dualizingSheafOverField f) 1) =
       1 := by
@@ -233,7 +233,7 @@ over `k` with `H⁰(X, 𝒪_X) = k`. -/
 theorem invertibleCurveDegree_dualizingSheafOverField_of_isInvertible (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f)] :
     invertibleCurveDegree k f hdim (Stacks.Duality.dualizingSheafOverField f) =
       2 * (genus f : ℤ) - 2 :=
@@ -247,7 +247,7 @@ theorem isInvertible_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsGorenstein X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hstalk : ∀ x : X, IsClosed ({x} : Set X) → ringKrullDim (X.presheaf.stalk x) = 1) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   exact Stacks.UFDExtensionGlobal.isInvertible_of_iso
@@ -263,7 +263,7 @@ theorem isInvertible_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.
 theorem isInvertible_dualizingSheafOverField_of_connectedSpace (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsGorenstein X] [ConnectedSpace X]
     (hdim : topologicalKrullDim X = 1) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f) :=
   isInvertible_dualizingSheafOverField k f hdim.le
     fun x hx => ringKrullDim_stalk_eq_one_of_isClosed k f hdim x hx

@@ -131,7 +131,7 @@ theorem mapAlgHom_coneMap_mem_segre {p : MvPolynomial (Fin 2) (Cone k)} (hp : p 
 /-- The map of Segre products `Γ_k → Γ_{k'}` induced by `k → k'`. -/
 noncomputable def segreMap : segre k →ₐ[k] segre k' :=
   ((mapAlgHom (coneMap k k')).comp (segre k).val).codRestrict ((segre k').restrictScalars k)
-    fun x ↦ mapAlgHom_coneMap_mem_segre k k' x.2
+    fun x ↦ mapAlgHom_coneMap_mem_segre k k' x.property
 
 /-- As an element of `G_{k'}[s, t]`, the image of `x` under `segreMap` is the image of `x` under
 the map `G_k[s, t] → G_{k'}[s, t]` induced by `coneMap`. -/

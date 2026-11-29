@@ -159,15 +159,15 @@ noncomputable def tensorFormsEquivOfAlgEquiv (epsilon : DividedPowers K) (f : B 
         E (m ⊗ₜ[B] x) = m ⊗ₜ[C] mapDifferentialFormsOfDPMorphism (A := A) (J := J)
           (delta := delta) epsilon f.toAlgHom hf i x } :=
   ⟨Stacks.tensorCongrOfRingEquiv (M := M) f.toRingEquiv hsm
-      (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).1
+      (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).val
       fun b x ↦ by
-        rw [(differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).2,
-          (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).2]
+        rw [(differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property,
+          (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property]
         exact (mapDifferentialFormsOfDPMorphism (A := A) (J := J) (delta := delta) epsilon
           f.toAlgHom hf i).map_smul' b x,
     fun m x ↦ by
       rw [Stacks.tensorCongrOfRingEquiv_tmul,
-        (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).2 x]⟩
+        (differentialFormsEquivOfAlgEquiv delta epsilon f hf hJ i).property x]⟩
 
 end FormsAlgEquivTensor
 

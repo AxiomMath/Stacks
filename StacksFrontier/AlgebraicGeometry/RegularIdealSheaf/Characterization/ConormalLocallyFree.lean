@@ -38,7 +38,6 @@ open Stacks.RingTheory.QuasiRegular
 open scoped BigOperators
 universe u v
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.toSheaf PresheafOfModules.presheaf
 open Stacks.AlgebraicGeometry.RegularIdealSheaf.Conormal in
 attribute [local implicit_reducible] quotientPresheaf quotientSheaf gradedPresheaf
@@ -533,7 +532,7 @@ variable {R : Type u} [CommRing R] (I : Ideal R) {r : ℕ}
 on the conormal module `I/I²`. -/
 private noncomputable def coordProduct
     (L : I →ₗ[R] MvPolynomial (Fin r) (R ⧸ I)) (n : ℕ) :
-    MultilinearMap R (fun _ : Fin n => I) (MvPolynomial (Fin r) (R ⧸ I)) :=
+    (Fin n → I) →ₘₗ[R] MvPolynomial (Fin r) (R ⧸ I) :=
   (MultilinearMap.mkPiAlgebra R (Fin n) (MvPolynomial (Fin r) (R ⧸ I))).compLinearMap
     fun _ => L
 
@@ -674,8 +673,8 @@ private lemma exists_tuplePolynomialMap_of_isHomogeneous {R : Type u} [CommRing 
     rw [hsupp, ← hwe]
     simp [Finsupp.weight_apply, Finsupp.sum]
   choose t ht using fun (e : {e : Fin r →₀ ℕ // e ∈ p.support}) =>
-    exists_tupleExponent_of_sum n (e : Fin r →₀ ℕ) (hdeg e.1 e.2)
-  refine ⟨∑ e ∈ p.support.attach, Finsupp.single (t e) (p.coeff e.1), ?_⟩
+    exists_tupleExponent_of_sum n (e : Fin r →₀ ℕ) (hdeg e.val e.property)
+  refine ⟨∑ e ∈ p.support.attach, Finsupp.single (t e) (p.coeff e.val), ?_⟩
   rw [map_sum]
   conv_rhs => rw [p.as_sum, ← Finset.sum_attach p.support
     (fun e => MvPolynomial.monomial e (p.coeff e))]

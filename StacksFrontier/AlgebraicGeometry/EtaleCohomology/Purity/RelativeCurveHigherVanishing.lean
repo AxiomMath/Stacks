@@ -111,7 +111,7 @@ theorem mem_range_morphismRestrict_iff {Z U : Scheme.{u}} (i : Z ⟶ U) (V : U.O
     have hzV : z ∈ i ⁻¹ᵁ V := by
       change i.base z ∈ V
       rw [hz]
-      exact v.2
+      exact v.property
     exact ⟨⟨z, hzV⟩, V.ι.isOpenEmbedding.injective ((hc _).trans hz)⟩
 
 /-- The constant sheaf of a trivialization, after a further inverse image, on the underlying

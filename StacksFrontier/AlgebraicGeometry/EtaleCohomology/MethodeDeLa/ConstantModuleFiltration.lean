@@ -225,7 +225,7 @@ theorem exists_sylow_relSeries_trivialGroupRingActionStep {Λ : Type*} [CommRing
   have : Fact ℓ.Prime := ⟨hℓ⟩
   obtain ⟨P⟩ : Nonempty (Sylow ℓ G) := inferInstance
   exact ⟨(P : Subgroup G), P.not_dvd_index,
-    Module.exists_relSeries_trivial_action_subquotient Λ _ _ ℓ n hℓ P.isPGroup'
+    Module.exists_relSeries_trivial_action_subquotient Λ _ _ ℓ n hℓ P.isPGroup
       fun x => hann x⟩
 
 /-- **A continuous representation of a compact group has finite image.** The elements acting by the
@@ -470,7 +470,7 @@ private def stabilizerToSubgroup {S : Scheme.{u}} [ConnectedSpace S] (s : Geomet
     {T : FiniteEtaleOver S} {y : (finiteEtaleFiberFunctor s).obj T}
     (hstab : ∀ σ : EtaleFundamentalGroup S s, σ • y = y → rb σ ∈ H) :
     MulAction.stabilizer (EtaleFundamentalGroup S s) y →* H where
-  toFun σ := ⟨rb σ.1, hstab σ.1 σ.2⟩
+  toFun σ := ⟨rb σ.val, hstab σ.val σ.property⟩
   map_one' := by ext; simp
   map_mul' a b := by ext; simp
 
@@ -495,7 +495,7 @@ private theorem isOpen_comap_subgroup_of_isOpen_rho_eq {Λ : Type v} [CommRing �
     have hσg : ρ.asGroupHom.rangeRestrict σ = (g : ρ.asGroupHom.range) :=
       hinj ((ρ.asGroupHom_apply σ).trans hg)
     rw [hσg]
-    exact g.2
+    exact g.property
   rw [hcover]
   exact isOpen_iUnion fun g ↦ hopen _
 
@@ -537,7 +537,7 @@ structure FiniteModuleMonodromyDictionary (Λ : Type v) [CommRing Λ] (ℓ n : �
     ∀ (K : Type u) [Group K] [Finite K]
       (π : MulAction.stabilizer (EtaleFundamentalGroup S s) y →* K)
       (τ : Representation Λ K V),
-      (∀ σ : MulAction.stabilizer (EtaleFundamentalGroup S s) y, ρ σ.1 = τ (π σ)) →
+      (∀ σ : MulAction.stabilizer (EtaleFundamentalGroup S s) y, ρ σ.val = τ (π σ)) →
       ∃ Φ : ModuleCat.{u} (MonoidAlgebra Λ K) ⥤
           Sheaf (smallEtaleTopology T.left) (ModuleCat.{max (u + 1) v} Λ),
         PreservesFiniteLimits Φ ∧ PreservesFiniteColimits Φ ∧
@@ -600,8 +600,8 @@ theorem exists_primeToEll_finiteEtale_finiteModuleFiltration {ℓ n : ℕ} (hℓ
       (isOpen_comap_subgroup_of_isOpen_rho_eq D.ρ D.isOpen_rho_eq H)
   -- the dictionary over the cover, for the Sylow subgroup
   have hfac : ∀ σ : MulAction.stabilizer (EtaleFundamentalGroup S s) y₀,
-      D.ρ σ.1 = subgroupRepresentation ρG H (stabilizerToSubgroup s rb hstab σ) :=
-    fun σ ↦ (hrb σ.1).symm
+      D.ρ σ.val = subgroupRepresentation ρG H (stabilizerToSubgroup s rb hstab σ) :=
+    fun σ ↦ (hrb σ.val).symm
   obtain ⟨Φ, _, _, ⟨eTop⟩, hΦconst⟩ := D.exists_pullbackFunctor T y₀ htrans H
     (stabilizerToSubgroup s rb hstab) (subgroupRepresentation ρG H) hfac
   refine ⟨T.left, T.hom, Nat.card ((finiteEtaleFiberFunctor s).obj T), T.prop.1, T.prop.2,

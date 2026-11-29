@@ -91,6 +91,9 @@ model, which is the one at which the ringed-site results are stated.
 * [Stacks Project, Tag 02OB](https://stacks.math.columbia.edu/tag/02OB)
 -/
 
+attribute [local instance]
+  Stacks.Algebraization.isRightAdjoint_ι_isDerivedComplete_generatedIdealSheaf_opensRingedSite
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

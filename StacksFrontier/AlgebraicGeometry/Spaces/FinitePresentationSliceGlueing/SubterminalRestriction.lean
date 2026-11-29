@@ -196,8 +196,6 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- synthesizing `HasPullbacks` for the presheaf category exceeds the default instance budget
 /-- Pullbacks of presheaves of types on `C` (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_subterminalRestriction :
@@ -645,11 +643,11 @@ projection from the fibre product is bijective: the second coordinate of a compa
 determined by the first. -/
 theorem bijective_pullbackObj_fst {X Y Z : Type v} (f : X ⟶ Z) {g : Y ⟶ Z}
     (hg : Function.Bijective g) :
-    Function.Bijective (fun p : Types.PullbackObj f g => p.1.1) := by
+    Function.Bijective (fun p : Types.PullbackObj f g => p.val.1) := by
   refine ⟨fun p q h => ?_, fun x => ?_⟩
   · have h' : (p : X × Y).1 = (q : X × Y).1 := h
     refine Subtype.ext (Prod.ext h' (hg.injective ?_))
-    rw [← p.2, ← q.2, h']
+    rw [← p.property, ← q.property, h']
   · obtain ⟨y, hy⟩ := hg.surjective (f x)
     exact ⟨⟨⟨x, y⟩, hy.symm⟩, rfl⟩
 

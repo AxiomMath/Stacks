@@ -131,7 +131,7 @@ theorem exists_coveringData (hP1 : HasAffineOpens P) {Z : Over S} (hZ : P Z)
   choose V hVaff hzV hVO hVover using fun z : Z.left =>
     exists_isAffineOverAffineOpen_nbhd Z z (O (cv z)) (hcv z)
   choose V₂ hV₂aff hzV₂ hV₂le hV₂over using fun (i j : Z.left) (k : ↥(V i ⊓ V j)) =>
-    exists_isAffineOverAffineOpen_nbhd Z k.1 (V i ⊓ V j) k.2
+    exists_isAffineOverAffineOpen_nbhd Z k.val (V i ⊓ V j) k.property
   choose A hA eA using fun z : Z.left => hP1 Z hZ ⟨V z, hVaff z⟩
   choose A₂ hA₂ eA₂ using fun (i j : Z.left) (k : ↥(V i ⊓ V j)) =>
     hP1 Z hZ ⟨V₂ i j k, hV₂aff i j k⟩

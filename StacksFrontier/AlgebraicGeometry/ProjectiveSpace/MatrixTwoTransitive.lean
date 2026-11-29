@@ -231,7 +231,7 @@ algebraically closed field has a closed image point.** This is one half of
 theorem isClosed_singleton_apply_closedPoint {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
     [LocallyOfFiniteType f] (p : Spec (.of K) ⟶ X) (hp : p ≫ f = 𝟙 _) :
     IsClosed ({p (IsLocalRing.closedPoint K)} : Set X) :=
-  (pointEquivClosedPoint f ⟨p, hp⟩).2
+  (pointEquivClosedPoint f ⟨p, hp⟩).property
 
 /-- **Two rational points with the same image point are equal**, over an algebraically closed
 field. This is `AlgebraicGeometry.ext_of_apply_closedPoint_eq`, restated as the contrapositive

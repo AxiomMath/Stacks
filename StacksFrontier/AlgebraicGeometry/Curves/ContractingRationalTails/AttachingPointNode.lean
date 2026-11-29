@@ -104,13 +104,14 @@ theorem isFiniteSeparable_residueField_attachingPoint
         X.presheaf.germ ⊤ x (by simp)).hom
     letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
     letI : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
-    Module.Finite k (X.residueField x) ∧ Algebra.IsSeparableExtension k (X.residueField x) := by
+    Module.Finite k (X.residueField x) ∧
+      Algebra.IsTranscendentalSeparable k (X.residueField x) := by
   intro x kToStalk
   let : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
   let : Algebra k (X.residueField x) := ((X.residue x).hom.comp kToStalk).toAlgebra
   have hnode : IsNode k X x := isNode_attachingPoint k X hdim hnodal C hC
-  have hsep : Algebra.IsSeparableExtension k (X.residueField x) :=
-    isSeparableExtension_residueField_of_isNode k X hdim x hnode
+  have hsep : Algebra.IsTranscendentalSeparable k (X.residueField x) :=
+    isTranscendentalSeparable_residueField_of_isNode k X hdim x hnode
   refine ⟨?_, hsep⟩
   let f : X ⟶ Spec (.of k) := X ↘ Spec (.of k)
   have hxclosed : IsClosed ({x} : Set X) := hnode.1

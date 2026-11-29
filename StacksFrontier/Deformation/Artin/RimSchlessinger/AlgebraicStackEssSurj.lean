@@ -206,16 +206,16 @@ theorem isFiniteOrderThickening_of_isClosedImmersion {T T' : Scheme.{u}} [IsAffi
     intro htop
     have : (1 : Γ(T', ⊤)) ∈ RingHom.ker p.appTop.hom := htop ▸ Submodule.mem_top
     exact one_ne_zero ((RingHom.mem_ker).1 this |>.symm ▸ (map_one p.appTop.hom).symm)
-  have hle : RingHom.ker p.appTop.hom ≤ (⊥ : Ideal Γ(T', ⊤)).jacobson := by
-    rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+  have hle : RingHom.ker p.appTop.hom ≤ Ring.jacobson Γ(T', ⊤) := by
+    rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
     exact IsLocalRing.le_maximalIdeal hne
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := Γ(T', ⊤))
+  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson Γ(T', ⊤)
   refine ⟨inferInstance, n, ?_⟩
   rw [Stacks.Smooth.ker_pow_eq_bot_iff_of_isAffine]
   refine le_bot_iff.mp ?_
   calc RingHom.ker p.appTop.hom ^ (n + 1) ≤ RingHom.ker p.appTop.hom ^ n :=
         Ideal.pow_le_pow_right (Nat.le_succ n)
-    _ ≤ (⊥ : Ideal Γ(T', ⊤)).jacobson ^ n := Ideal.pow_right_mono hle n
+    _ ≤ Ring.jacobson Γ(T', ⊤) ^ n := Ideal.pow_right_mono hle n
     _ = ⊥ := by rw [hn, Ideal.zero_eq_bot]
 
 /-- Global sections of `Spec φ` followed by the inverse of the canonical isomorphism of an

@@ -121,7 +121,7 @@ theorem finitePartGroupoid_spec (hsep : Space.IsSeparated C S hS G.source.hom)
       Space.IsEtale C S hS (finitePart G hsep hft).pair.toBase.hom ∧
       -- `Z_univ` is universal, closed, and contains the base change of the unit
       (finitePart G hsep hft).pair =
-        (Space.finiteOpenSubspaceEquiv C S hS G.source (finitePart G hsep hft).objects).1
+        (Space.finiteOpenSubspaceEquiv C S hS G.source (finitePart G hsep hft).objects).val
           (finitePart G hsep hft).inclusion ∧
       Space.IsClosedSubspace C S hS (finitePart G hsep hft).pair.subspace ∧
       Space.ContainsSection C S hS G.source (identityHom G) (identityHom_comp_source G)
@@ -134,7 +134,7 @@ theorem finitePartGroupoid_spec (hsep : Space.IsSeparated C S hS G.source.hom)
       -- `t' : (u, Z, z) ↦ (t ∘ z, c(Z, i ∘ z))`
       (finitePartGroupoid hsep hft).target.hom = targetHom hsep hft ∧
       (Space.finiteOpenSubspaceEquiv C S hS G.source
-          (FinitePart.arrowSpace (finitePart G hsep hft))).1
+          (FinitePart.arrowSpace (finitePart G hsep hft))).val
           (targetHom hsep hft ≫ (finitePart G hsep hft).inclusion) =
         translatePair (FinitePart.sourcePair (finitePart G hsep hft))
           (FinitePart.arrowMap (finitePart G hsep hft))

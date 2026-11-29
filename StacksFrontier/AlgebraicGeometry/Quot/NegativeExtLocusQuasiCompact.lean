@@ -71,6 +71,15 @@ registered.
 * [Stacks Project, Tag 07Z6](https://stacks.math.columbia.edu/tag/07Z6)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -335,7 +344,7 @@ theorem exists_isCompact_hasNoNegativeDualExt_iff {A : Type u} [CommRing A]
     (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
     (L : derivedModules B S hS (schemeSpace (specFppfOver B S hS hA gA)))
     (hL : (smallEtaleRingedSite B S hS _
-      (schemeSpace (specFppfOver B S hS hA gA)).2).IsPseudoCoherent L) :
+      (schemeSpace (specFppfOver B S hS hA gA)).property).IsPseudoCoherent L) :
     ∃ Oc : Set (points B S hS (yoneda.obj (specFppfOver B S hS hA gA))),
       @IsCompact _ (pointTopology B S hS _) Oc ∧
         ∀ T : SchemesOver (schemeSpace (specFppfOver B S hS hA gA)),
@@ -394,27 +403,28 @@ of `L` is quasi-compact (`AlgebraicGeometry.Space.exists_isCompact_hasNoNegative
 private theorem isCompact_preimage_range_of_isNegativeExtLocus (f : X ⟶ Y)
     (hp : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (K E : derivedModules B S hS X)
-    (hK : (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent K)
-    (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.1)
+    (hK : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent K)
+    (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.obj)
     (hW : IsNegativeExtLocus f K E W) {A : Type u} [CommRing A]
     (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
     (φ : schemeSpace (specFppfOver B S hS hA gA) ⟶ Y) :
     @IsCompact _ (pointTopology B S hS _) (pointsMap B S hS _ φ.hom ⁻¹'
-      Set.range (pointsMap B S hS W.1.toFunctor W.1.ι)) := by
+      Set.range (pointsMap B S hS W.val.toFunctor W.val.ι)) := by
   let U : AlgebraicSpaces B S hS := schemeSpace (specFppfOver B S hS hA gA)
   have hU : IsAffine ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA)) :=
     inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
-  have hqc : IsQuasiCompactSpace B S hS U.1 :=
+  have hqc : IsQuasiCompactSpace B S hS U.obj :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS (specFppfOver B S hS hA gA) hU
-  have hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal U.1 :=
+  have hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal U.obj :=
     isAbsolutelyQuasiSeparated_yoneda_obj B S hS B.contains_terminal
       (specFppfOver B S hS hA gA) inferInstance
-  have hrep : yoneda.relativelyRepresentable φ.hom := Y.2.diagonal_representable.of_diag φ.hom
+  have hrep : yoneda.relativelyRepresentable φ.hom :=
+    Y.property.diagonal_representable.of_diag φ.hom
   obtain ⟨L, hL, hLK⟩ := exists_dual_forall_hasNoNegativeExtAt_iff
     (relativeDerivedHomDualExists_proved B S hS) f hp hflat hfp K E hK hE (U := U) hqc hqs φ hrep
   obtain ⟨Oc, hOc, hOcL⟩ := exists_isCompact_hasNoNegativeDualExt_iff hA gA L hL
   suffices heq : pointsMap B S hS _ φ.hom ⁻¹'
-      Set.range (pointsMap B S hS W.1.toFunctor W.1.ι) = Oc by
+      Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) = Oc by
     rw [heq]
     exact hOc
   ext z
@@ -425,7 +435,7 @@ private theorem isCompact_preimage_range_of_isNegativeExtLocus (f : X ⟶ Y)
     exact ⟨z, hz, rfl⟩
   rw [← schemesOverPoints_subset_iff hT hz Oc, hOcL T hT, ← hLK T, ← hW _ hT,
     testPoint_mem_iff_schemesOverPoints_subset]
-  exact (schemesOverPoints_subset_iff (T := (CostructuredArrow.map
+  exact Set.mem_preimage.trans (schemesOverPoints_subset_iff (T := (CostructuredArrow.map
     (S := schemeSpaceFunctor B S hS) φ).obj T) hT hx _).symm
 
 /-- **The open of Stacks 0DLC, part (1), is quasi-compact over the base.**  Let `f : X ⟶ Y` be
@@ -441,21 +451,22 @@ Fitting ideals of the cokernels of a finite free model of the `L` of Stacks 0DKY
 theorem isQuasiCompact_ι_of_isNegativeExtLocus (f : X ⟶ Y)
     (hp : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (K E : derivedModules B S hS X)
-    (hK : (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent K)
-    (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.1)
+    (hK : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent K)
+    (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.obj)
     (hW : IsNegativeExtLocus f K E W) :
-    IsQuasiCompact B S hS W.1.ι := by
-  refine isQuasiCompact_of_isQuasiCompactSpace_pullback_affine' B S hS W.1.ι W.2.1 Y.2
-    fun Z g hZ => ?_
+    IsQuasiCompact B S hS W.val.ι := by
+  refine isQuasiCompact_of_isQuasiCompactSpace_pullback_affine' B S hS W.val.ι W.property.1
+    Y.property fun Z g hZ => ?_
   let := pointTopology B S hS (yoneda.obj Z)
-  have hpre : IsQuasiCompactSpace B S hS (W.1.preimage g).toFunctor := by
+  have hpre : IsQuasiCompactSpace B S hS (W.val.preimage g).toFunctor := by
     refine isQuasiCompactSpace_of_isCompact_range B S hS (isAlgebraicSpace_yoneda B S hS Z)
-      (isOpenSubspace_preimage B S hS g W.1 Y.2 (isAlgebraicSpace_yoneda B S hS Z) W.2) ?_
+      (isOpenSubspace_preimage B S hS g W.val Y.property (isAlgebraicSpace_yoneda B S hS Z)
+          W.property) ?_
     rw [range_pointsMap_preimage_ι]
     have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
     let e := ((BigFppfOver.toScheme B S hS).obj Z).isoSpec
     have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))) :=
-      lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) Z.left.2
+      lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.inv) Z.left.property
     let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk e.inv ≫ Z.hom
     let eV : specFppfOver B S hS hA gA ≅ Z :=
       Over.isoMk (B.inclusion.preimageIso e.symm) (B.inclusion.map_injective (by
@@ -466,23 +477,23 @@ theorem isQuasiCompact_ι_of_isNegativeExtLocus (f : X ⟶ Y)
     have hc := isCompact_preimage_range_of_isNegativeExtLocus f hp hflat hfp K E hK hE W hW
       hA gA φ
     let h := pointsHomeomorphOfIso B S hS (yoneda.mapIso eV)
-    have hφ : pointsMap B S hS _ φ.hom ⁻¹' Set.range (pointsMap B S hS W.1.toFunctor W.1.ι) =
-        h ⁻¹' (pointsMap B S hS _ g ⁻¹' Set.range (pointsMap B S hS W.1.toFunctor W.1.ι)) := by
+    have hφ : pointsMap B S hS _ φ.hom ⁻¹' Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) =
+        h ⁻¹' (pointsMap B S hS _ g ⁻¹' Set.range (pointsMap B S hS W.val.toFunctor W.val.ι)) := by
       change pointsMap B S hS _ (yoneda.map eV.hom ≫ g) ⁻¹' _ = _
       rw [pointsMap_comp, Set.preimage_comp]
       rfl
     rw [hφ] at hc
     rw [← h.image_preimage (pointsMap B S hS _ g ⁻¹' _)]
     exact hc.image h.continuous
-  exact IsQuasiCompactSpace.of_iso B S hS hpre (Subfunctor.isPullback_preimage g W.1).isoPullback
+  exact IsQuasiCompactSpace.of_iso B S hS hpre (Subfunctor.isPullback_preimage g W.val).isoPullback
 
 /-- The inclusion of an open of Stacks 0DLC, part (1), as a morphism of algebraic spaces, is
 quasi-compact. -/
 theorem isQuasiCompact_openSubspaceImmersion_of_isNegativeExtLocus (f : X ⟶ Y)
     (hp : IsProper B S hS f.hom) (hflat : IsFlat B S hS f.hom)
     (hfp : IsFinitePresentation B S hS f.hom) (K E : derivedModules B S hS X)
-    (hK : (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent K)
-    (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.1)
+    (hK : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent K)
+    (hE : IsPerfectRelativeToCanonical B S hS f hflat hfp.1 E) (W : OpenSubspaces B S hS Y.obj)
     (hW : IsNegativeExtLocus f K E W) :
     IsQuasiCompact B S hS (openSubspaceImmersion B S hS W).hom :=
   isQuasiCompact_ι_of_isNegativeExtLocus f hp hflat hfp K E hK hE W hW
@@ -498,11 +509,11 @@ variable {D : ComplexesSituation B S hS} (A : ComplexesObject D)
 `A.T` is quasi-compact for any pseudo-coherent `K` and relatively perfect `E`. -/
 private theorem isQuasiCompact_openSubspaceImmersion_projection
     (K E : derivedModules B S hS (D.space A.T))
-    (hK : (smallEtaleRingedSite B S hS (D.space A.T).1 (D.space A.T).2).IsPseudoCoherent K)
+    (hK : (smallEtaleRingedSite B S hS (D.space A.T).obj (D.space A.T).property).IsPseudoCoherent K)
     (hE : ∀ (hflat : IsFlat B S hS (D.projection A.T).hom)
       (hfp : IsFinitePresentation B S hS (D.projection A.T).hom),
       IsPerfectRelativeToCanonical B S hS (D.projection A.T) hflat hfp.1 E)
-    (W : OpenSubspaces B S hS ((schemeSpaceFunctor B S hS).obj A.T.left).1)
+    (W : OpenSubspaces B S hS ((schemeSpaceFunctor B S hS).obj A.T.left).obj)
     (hW : IsNegativeExtLocus (D.projection A.T) K E W) :
     IsQuasiCompact B S hS (openSubspaceImmersion B S hS W).hom := by
   have hfp := (isFinitePresentation_isStableUnderBaseChange B S hS).of_isPullback
@@ -520,7 +531,7 @@ the hypothesis `hqc₁` of
 `ι₁ = openSubspaceImmersion B S hS W`. -/
 theorem isQuasiCompact_openSubspaceImmersion_negativeExtLocus
     (h₁ : D.IsRelativelyPerfect A.T E')
-    (W : OpenSubspaces B S hS ((schemeSpaceFunctor B S hS).obj A.T.left).1)
+    (W : OpenSubspaces B S hS ((schemeSpaceFunctor B S hS).obj A.T.left).obj)
     (hW : IsNegativeExtLocus (D.projection A.T) A.E E' W) :
     IsQuasiCompact B S hS (openSubspaceImmersion B S hS W).hom :=
   isQuasiCompact_openSubspaceImmersion_projection A A.E E' A.relativelyPerfect.1
@@ -531,7 +542,7 @@ theorem isQuasiCompact_openSubspaceImmersion_negativeExtLocus
 `ι₂ = openSubspaceImmersion B S hS W`. -/
 theorem isQuasiCompact_openSubspaceImmersion_negativeExtLocus_swap
     (h₁ : D.IsRelativelyPerfect A.T E')
-    (W : OpenSubspaces B S hS ((schemeSpaceFunctor B S hS).obj A.T.left).1)
+    (W : OpenSubspaces B S hS ((schemeSpaceFunctor B S hS).obj A.T.left).obj)
     (hW : IsNegativeExtLocus (D.projection A.T) E' A.E W) :
     IsQuasiCompact B S hS (openSubspaceImmersion B S hS W).hom :=
   isQuasiCompact_openSubspaceImmersion_projection A E' A.E h₁.1

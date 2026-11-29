@@ -103,9 +103,6 @@ section
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules structureSheafRing
-  TopCat.Sheaf
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 /-- **A K-flat representative with quasi-coherent terms, on an arbitrary affine scheme.**  Let `U`
 be an affine scheme and let `K` be an object of `D(𝒪_U)` all of whose cohomology sheaves are

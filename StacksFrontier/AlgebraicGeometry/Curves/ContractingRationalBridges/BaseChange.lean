@@ -793,7 +793,7 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
     let U : X.Opens := C.support.compl
     let u : U.toScheme ⟶ X := U.ι
     by_contra hU
-    have : IsEmpty U.toScheme := ⟨fun x => hU ⟨x.1, x.2⟩⟩
+    have : IsEmpty U.toScheme := ⟨fun x => hU ⟨x.val, x.property⟩⟩
     have hdense : Dense (Set.range u.toImage.base) :=
       (IsDominant.denseRange : DenseRange u.toImage.base)
     have hrange : Set.range u.toImage.base = ∅ := by

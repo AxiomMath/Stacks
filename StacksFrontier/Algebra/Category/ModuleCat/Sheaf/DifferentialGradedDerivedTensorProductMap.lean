@@ -203,7 +203,7 @@ theorem derivedTensorProductMap_app_comp_counit (ν : N ⟶ N')
 /-- At a flat and K-flat module `𝒫` the canonical transformation is invertible when `ν` is an
 isomorphism on cohomology sheaves: the map `𝒫 ⊗_𝒜 𝒩 ⟶ 𝒫 ⊗_𝒜 𝒩'` is a quasi-isomorphism. -/
 theorem isIso_derivedTensorProductMap_app {ν : N ⟶ N'}
-    (qis : IsCohomologyIso ν.toHomologicalComplex)
+    (qis : IsCohomologyIso (J := X.J) ν.toHomologicalComplex)
     {P : DifferentialGradedModule.{u, u, u} A}
     (hP : RelativeTensor.IsGradedFlat
         (GradedModule.ofDifferentialGraded
@@ -238,7 +238,8 @@ theorem isIso_derivedTensorProductMap_app {ν : N ⟶ N'}
 transformation `t : (- ⊗^𝐋_𝒜 𝒩) ⟶ (- ⊗^𝐋_𝒜 𝒩')` is an isomorphism of functors
 `D(𝒜, d) ⥤ D(ℬ, d)`. -/
 @[stacks 0FTJ]
-theorem isIso_derivedTensorProductMap (ν : N ⟶ N') (qis : IsCohomologyIso ν.toHomologicalComplex) :
+theorem isIso_derivedTensorProductMap (ν : N ⟶ N')
+    (qis : IsCohomologyIso (J := X.J) ν.toHomologicalComplex) :
     IsIso (derivedTensorProductMap ν) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro Y

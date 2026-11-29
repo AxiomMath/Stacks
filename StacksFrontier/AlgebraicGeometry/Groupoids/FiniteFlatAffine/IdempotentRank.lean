@@ -49,7 +49,7 @@ theorem exists_idempotent_rankAtStalk_decomposition {R M : Type u} [CommRing R]
   let ι := {n // n ∈ Set.range r}
   have : Finite ι := hfinite.to_subtype
   let : Fintype ι := Fintype.ofFinite ι
-  let rank : ι → ℕ := fun i ↦ i.1
+  let rank : ι → ℕ := fun i ↦ i.val
   choose e he using fun i : ι ↦ PrimeSpectrum.exists_idempotent_basicOpen_eq_of_isClopen
     (hloc.isClopen_fiber (rank i))
   have hmem (i : ι) (p : PrimeSpectrum R) : e i ∉ p.asIdeal ↔ r p = rank i := by
@@ -89,7 +89,7 @@ theorem exists_idempotent_rankAtStalk_decomposition {R M : Type u} [CommRing R]
       rw [Finset.sum_eq_single i (fun j _ hji ↦ hcross i j hji.symm) (by simp), hid]
     · rw [PrimeSpectrum.basicOpen_one]
       exact eq_top_iff.mpr fun p _ ↦ (PrimeSpectrum.mem_basicOpen _ p).mpr (hsumNotMem p)
-  exact ⟨ι, inferInstance, rank, e, hsum, hid, hmem, fun i ↦ i.2⟩
+  exact ⟨ι, inferInstance, rank, e, hsum, hid, hmem, fun i ↦ i.property⟩
 
 /-- If the base ring is a direct summand of a finite flat module, then every stalk rank of that
 module is positive. -/

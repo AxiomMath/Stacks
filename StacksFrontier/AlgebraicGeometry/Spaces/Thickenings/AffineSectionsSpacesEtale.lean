@@ -61,7 +61,7 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.1}
+variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- **An object of the spaces-étale site of the ambient space of a thickening whose base change
 is affine is itself affine.** For a thickening `G ⊂ X` and an object `U` of the spaces-étale

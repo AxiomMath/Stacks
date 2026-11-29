@@ -124,8 +124,6 @@ private noncomputable def cofanIsColimitOfLeft {D : Type v} [Category.{w} D] {Z 
   isColimitOfReflects (Over.forget Z)
     ((Cofan.isColimitMapCoconeEquiv (Over.forget Z) Y c).symm hc)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis for coproducts of presheaves on the large category `C : Type (u + 1)`
 /-- The coproduct of the presheaves represented by a covering family is locally surjective onto
 the presheaf represented by the base of the family. -/
 public theorem locallySurjective_sigmaDesc_yoneda_map {C : Type (u + 1)} [Category.{u} C]

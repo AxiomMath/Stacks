@@ -1226,15 +1226,15 @@ Stated for a predicate rather than for a finite subset, so that the predicate th
 "the first degree lies in the range of the strictly perfect factor" — is usable as it stands. -/
 private def sigmaSubtypeIsoOfIsZero {C : Type*} [Category C] [Preadditive C]
     {J : Type*} (M : J → C) (p : J → Prop) [DecidablePred p] [HasCoproduct M]
-    [HasCoproduct fun j : Subtype p => M j.1]
+    [HasCoproduct fun j : Subtype p => M j.val]
     (h : ∀ j, ¬ p j → IsZero (M j)) :
-    (∐ fun j : Subtype p => M j.1) ≅ ∐ M where
-  hom := Sigma.desc fun j => Sigma.ι M j.1
+    (∐ fun j : Subtype p => M j.val) ≅ ∐ M where
+  hom := Sigma.desc fun j => Sigma.ι M j.val
   inv := Sigma.desc fun j =>
-    if hj : p j then Sigma.ι (fun k : Subtype p => M k.1) ⟨j, hj⟩ else 0
+    if hj : p j then Sigma.ι (fun k : Subtype p => M k.val) ⟨j, hj⟩ else 0
   hom_inv_id := by
     refine Sigma.hom_ext _ _ fun j => ?_
-    rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, dite_eq_left j.2, Category.comp_id]
+    rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, dite_eq_left j.property, Category.comp_id]
   inv_hom_id := by
     refine Sigma.hom_ext _ _ fun j => ?_
     rw [Sigma.ι_comp_desc_assoc, Category.comp_id]
@@ -1256,7 +1256,7 @@ private theorem prop_coproduct_of_finite_support {C : Type*} [Category C] [Pread
   have : Finite {j : J // ¬ IsZero (M j)} := hfin.to_subtype
   exact Q.prop_of_iso
     (sigmaSubtypeIsoOfIsZero M (fun j => ¬ IsZero (M j)) fun _ hj => not_not.1 hj)
-    (Q.prop_coproduct fun j => hQ j.1)
+    (Q.prop_coproduct fun j => hQ j.val)
 
 /-- **In the fibre of `(p, q) ↦ p + q` over `n` only finitely many pairs have first coordinate in
 a bounded interval**, because such a pair is determined by its first coordinate: the second is

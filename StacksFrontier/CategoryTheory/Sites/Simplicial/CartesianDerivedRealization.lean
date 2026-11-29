@@ -174,15 +174,6 @@ end Vanishing
 
 section Biproducts
 
-/-- The sum of the composites `π i ≫ ι i` over the summands of a finite biproduct is the
-identity. -/
-theorem biproduct_total {C : Type*} [Category C] [Preadditive C]
-    {ι : Type*} [Fintype ι] (L : ι → C) [HasBiproduct L] :
-    ∑ i, biproduct.π L i ≫ biproduct.ι L i = 𝟙 (⨁ L) := by
-  classical
-  refine biproduct.hom_ext' _ _ fun i => ?_
-  simp
-
 /-- `biproduct.lift f ≫ biproduct.desc g` is the sum of the composites `f i ≫ g i`. -/
 theorem biproduct_lift_desc {C : Type*} [Category C] [Preadditive C]
     {ι : Type*} [Fintype ι] {L : ι → C} [HasBiproduct L] {X Y : C}
@@ -268,7 +259,7 @@ noncomputable def derivedBiproductIso {ι : Type*} [Fintype ι]
     have hsum : ∑ i, e.hom ≫ biproduct.π L i ≫ biproduct.ι L i ≫ e.inv = 𝟙 F := by
       rw [← Preadditive.comp_sum]
       simp only [← Category.assoc]
-      rw [← Preadditive.sum_comp, biproduct_total]
+      rw [← Preadditive.sum_comp, biproduct.total]
       simp
     rw [hsum]
     exact congr_app (derivedNatTrans_id F) K
@@ -313,8 +304,8 @@ theorem mapDerivedCategory_preservesCountableCoproducts
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [PreservesColimitsOfShape (Discrete ℕ) F] :
     PreservesColimitsOfShape (Discrete ℕ) F.mapDerivedCategory := by
-  let _ : HasCoproductsOfShape ℕ A := hA.hasCoproducts.1 ℕ
-  let _ : HasCoproductsOfShape ℕ B := hB.hasCoproducts.1 ℕ
+  let _ : HasCoproductsOfShape ℕ A := hA.hasCoproducts.out ℕ
+  let _ : HasCoproductsOfShape ℕ B := hB.hasCoproducts.out ℕ
   let _ := derivedCategory_Q_preservesCoproductsOfShape A hA ℕ
   let _ := derivedCategory_Q_preservesCoproductsOfShape B hB ℕ
   let _ : PreservesColimitsOfShape (Discrete ℕ)

@@ -32,6 +32,8 @@ Under this translation, the system of derived homomorphism sets of a relative de
   derived homomorphisms of a relative descent situation is the colimit statement for its system.
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -39,11 +41,6 @@ open CategoryTheory CategoryTheory.Limits
 namespace AlgebraicGeometry.Space
 
 universe u v
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}

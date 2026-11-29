@@ -381,7 +381,6 @@ private lemma defaultHom_toAlgHom_self (x : MvPolynomial T S) :
   simp [Generators.Hom.toAlgHom_X, Generators.defaultHom, Generators.self,
     Generators.σ]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The coefficient differential commutes with renaming along the algebra map. -/
 private lemma δAux_rename (x : MvPolynomial T S) :
     Generators.H1Cotangent.δAux R (Generators.self S U) (rename (algebraMap T U) x) =
@@ -410,11 +409,10 @@ private lemma δ_map_baseChange (x : H1Cotangent S T) :
   simp only [LinearMap.domRestrict_apply, Extension.Cotangent.map_mk, H1Cotangent.δ,
     Generators.H1Cotangent.δ_eq_δAux]
   change Generators.H1Cotangent.δAux R (Generators.self S U)
-    ((Generators.defaultHom (Generators.self S T) (Generators.self S U)).toAlgHom x.1) = _
+    ((Generators.defaultHom (Generators.self S T) (Generators.self S U)).toAlgHom x.val) = _
   rw [defaultHom_toAlgHom_self S T U]
-  exact δAux_rename R S T U x.1
+  exact δAux_rename R S T U x.val
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Vanishing of absolute first cotangent homology makes relative first homology inject
 under a flat extension of the last algebra. -/
 private theorem liftBaseChange_injective_of_subsingleton_h1Cotangent
@@ -669,7 +667,7 @@ public theorem
     hag' hgd' hdc' hco'
   have hβ : (Algebra.H1Cotangent.map k k' K K').liftBaseChange K' = g ∘ₗ a' := by
     dsimp only [g, a']
-    rw [LinearMap.liftBaseChange_comp]
+    rw [LinearMap.comp_liftBaseChange]
     apply congrArg (LinearMap.liftBaseChange K')
     simp only [Algebra.H1Cotangent.map]
     rw [← Algebra.Extension.H1Cotangent.map_comp]

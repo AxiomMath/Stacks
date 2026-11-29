@@ -819,7 +819,7 @@ lemma extendRestrictScalars_unit_isIso_of_powerTorsion
   have hunit : Function.Bijective (fun m : M => E ((1 : B) ⊗ₜ[A] m)) :=
     E.bijective.comp hunit0
   apply (ConcreteCategory.isIso_iff_bijective _).2
-  convert hunit using 1 <;> try rfl
+  convert hunit using 1 <;> rfl
 
 /-- Base change preserves `f`-locality of modules. -/
 lemma isIso_locUnit_extendRestrict (f : A) (M : ModuleCat.{max uR (max uA uM)} A)

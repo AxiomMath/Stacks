@@ -46,8 +46,8 @@ theorem nonempty_etaleModuleInverseImage_artinSchreierLevelSheaf_iso
         (artinSchreierLevelSheaf k A g Λ ψ B hX
           (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) p₀) ≅
       artinSchreierLevelSheaf k A' (φ g) Λ ψ B hX' y p₀') := by
-  have : ConnectedSpace (specObject A B hX).1 := inferInstanceAs (ConnectedSpace (Spec (.of A)))
-  have : ConnectedSpace (specObject A' B hX').1 :=
+  have : ConnectedSpace (specObject A B hX).obj := inferInstanceAs (ConnectedSpace (Spec (.of A)))
+  have : ConnectedSpace (specObject A' B hX').obj :=
     inferInstanceAs (ConnectedSpace (Spec (.of A')))
   let f : specObject A' B hX' ⟶ specObject A B hX :=
     ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom))

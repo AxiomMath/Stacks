@@ -781,8 +781,10 @@ private theorem algebraSymbol_steinberg_mul_common [IsLocalRing R]
       algebraSymbol (t * a) (t * b) (ht.mul ha) (ht.mul hb)
         (isFiniteLength_principalQuotient hdim _ ((ht.mul ha).mul (ht.mul hb))) := by
   let D (x y : nonZeroDivisors S) := algebraSymbol (R := R) (x : S) (y : S)
-    (isRegular_iff_mem_nonZeroDivisors.mpr x.2) (isRegular_iff_mem_nonZeroDivisors.mpr y.2)
-    (isFiniteLength_principalQuotient hdim _ (isRegular_iff_mem_nonZeroDivisors.mpr (x * y).2))
+    (isRegular_iff_mem_nonZeroDivisors.mpr x.property)
+        (isRegular_iff_mem_nonZeroDivisors.mpr y.property)
+    (isFiniteLength_principalQuotient hdim _
+        (isRegular_iff_mem_nonZeroDivisors.mpr (x * y).property))
   have hmul (x y z : nonZeroDivisors S) : D x (y * z) = D x y * D x z :=
     algebraSymbol_mul_right _ _ _ _ _ _ _ _ _
   have hswap (x y : nonZeroDivisors S) : D x y * D y x = 1 :=
@@ -1004,14 +1006,14 @@ theorem moduleSymbol_steinberg_prepare
   simp only [finprod_eq_prod_of_fintype, ← Finset.prod_mul_distrib, ← mul_pow]
   apply Finset.prod_congr rfl
   intro q _
-  have : q.1.asIdeal.IsPrime := q.1.isPrime
-  have : IsLocalRing (A ⧸ q.1.asIdeal) :=
+  have : q.val.asIdeal.IsPrime := q.val.isPrime
+  have : IsLocalRing (A ⧸ q.val.asIdeal) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  have hdB : ringKrullDim (A ⧸ q.1.asIdeal) = 1 := by
+  have hdB : ringKrullDim (A ⧸ q.val.asIdeal) = 1 := by
     simpa only [Module.supportDim_quotient_eq_ringKrullDim] using hd₁ q
   exact congrArg (fun z => z ^
-    (Module.length (Localization.AtPrime q.1.asIdeal)
-      (LocalizedModule q.1.asIdeal.primeCompl M)).toNat)
+    (Module.length (Localization.AtPrime q.val.asIdeal)
+      (LocalizedModule q.val.asIdeal.primeCompl M)).toNat)
     (moduleSymbol_steinberg_of_finite_algebra
       Stacks.PrepareNonZeroDivisors.finiteExtensionPreparingTwoNonzerodivisors
       (hd₁ q) hdB a b (ha₁ q) (hb₂ q) (hc₁ q))

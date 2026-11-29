@@ -235,11 +235,11 @@ theorem pullbackPicardClass_normInvertible_baseChange (f : X ⟶ Y) (f' : X' ⟶
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank f' d
     haveI := hL
     pullbackPicardClass g
-        (normInvertible f (finiteLocallyFreeNormOfRank f d hd).1.toMorphismNormMap L)
+        (normInvertible f (finiteLocallyFreeNormOfRank f d hd).val.toMorphismNormMap L)
         (isInvertible_normInvertible f _ L
           (hasTrivializingTargetCover_of_isFinite_of_isInvertible f L hL)) =
       Y'.picardClass
-        (normInvertible f' (finiteLocallyFreeNormOfRank f' d hd).1.toMorphismNormMap
+        (normInvertible f' (finiteLocallyFreeNormOfRank f' d hd).val.toMorphismNormMap
           ((modulePullback g'.toLRSHom.toShHom).obj L))
         (isInvertible_normInvertible f' _ _
           (hasTrivializingTargetCover_of_isFinite_of_isInvertible f' _

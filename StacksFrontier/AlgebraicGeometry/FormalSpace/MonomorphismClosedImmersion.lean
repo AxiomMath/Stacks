@@ -708,8 +708,8 @@ theorem hasNoetherianAffineSchemeCover_of_isLocallyNoetherian {Y : FppfSheaf B S
   have hfactor : ∀ p : Σ i : I, AffineSchemePoints B S hS (Yi i),
       ∃ (q : NoetherianAffineSchemePoints B S hS Y)
         (v : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
-              ((BigAffineFppf.inclusion B S hS).obj p.2.1) ⟶ yonedaSheaf B S hS q.1.1),
-        v ≫ q.1.2 = p.2.2 ≫ c p.1 := by
+              ((BigAffineFppf.inclusion B S hS).obj p.2.1) ⟶ yonedaSheaf B S hS q.val.1),
+        v ≫ q.val.2 = p.2.2 ≫ c p.1 := by
     rintro ⟨i, W, a⟩
     obtain ⟨-, Λ, pre, hne, hdir, D, hD, ⟨eD⟩, hN⟩ :=
       isAdicStar_and_hasNoetherianAffinePresentation_of_isNoetherian B S hS (hnoethI i)
@@ -732,24 +732,24 @@ theorem hasNoetherianAffineSchemeCover_of_isLocallyNoetherian {Y : FppfSheaf B S
     rw [Category.assoc, Iso.inv_hom_id_assoc, ← hg]
     simp only [Category.assoc]
   choose q v hv using hfactor
-  refine ⟨NoetherianAffineSchemePoints B S hS Y, fun p ↦ p.1.1, fun p ↦ p.1.2,
-    fun p ↦ p.2.1, fun p ↦ p.2.2, ?_⟩
+  refine ⟨NoetherianAffineSchemePoints B S hS Y, fun p ↦ p.val.1, fun p ↦ p.val.2,
+    fun p ↦ p.property.1, fun p ↦ p.property.2, ?_⟩
   rw [Sheaf.isLocallySurjective_iff_epi]
   have hcomp : Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
       v p ≫ Sigma.ι (fun r : NoetherianAffineSchemePoints B S hS Y ↦
-        yonedaSheaf B S hS r.1.1) (q p)) ≫
-      Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.1.2) =
+        yonedaSheaf B S hS r.val.1) (q p)) ≫
+      Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.val.2) =
       Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦ p.2.2 ≫ c p.1) := by
     refine Sigma.hom_ext _ _ fun p ↦ ?_
     simp only [Category.assoc, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, hv p]
   have _ : Epi (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
       v p ≫ Sigma.ι (fun r : NoetherianAffineSchemePoints B S hS Y ↦
-        yonedaSheaf B S hS r.1.1) (q p)) ≫
-      Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.1.2)) := by
+        yonedaSheaf B S hS r.val.1) (q p)) ≫
+      Sigma.desc (fun r : NoetherianAffineSchemePoints B S hS Y ↦ r.val.2)) := by
     rw [hcomp]; exact hepi
   exact epi_of_epi (Sigma.desc (fun p : Σ i : I, AffineSchemePoints B S hS (Yi i) ↦
     v p ≫ Sigma.ι (fun r : NoetherianAffineSchemePoints B S hS Y ↦
-      yonedaSheaf B S hS r.1.1) (q p))) _
+      yonedaSheaf B S hS r.val.1) (q p))) _
 
 /-! ### Stacks 0GHZ -/
 

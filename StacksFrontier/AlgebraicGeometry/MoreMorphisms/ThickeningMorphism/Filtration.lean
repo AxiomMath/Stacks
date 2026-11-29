@@ -199,9 +199,9 @@ private lemma idealSheafInclusion_ker_sq {X : Scheme.{u}} (I J : X.IdealSheafDat
   let V (U : X.affineOpens) : I.subscheme.affineOpens :=
     ⟨(I.subschemeCover.f U) ''ᵁ (⊤ : (Spec (I.subschemeCover.X U)).Opens),
       (I.subschemeCover.f U).isAffineOpen_iff_of_isOpenImmersion.mpr (isAffineOpen_top _)⟩
-  have hV : (⨆ U : X.affineOpens, (V U).1) = ⊤ := by
+  have hV : (⨆ U : X.affineOpens, (V U).val) = ⊤ := by
     calc
-      (⨆ U : X.affineOpens, (V U).1) = ⨆ U : X.affineOpens, I.subschemeι ⁻¹ᵁ U.1 :=
+      (⨆ U : X.affineOpens, (V U).val) = ⨆ U : X.affineOpens, I.subschemeι ⁻¹ᵁ U.val :=
         iSup_congr fun U => by
           rw [← I.opensRange_subschemeCover_map U, ← Scheme.Hom.image_top_eq_opensRange]
       _ = ⊤ := I.subschemeι.iSup_preimage_eq_top (iSup_affineOpens_eq_top X)

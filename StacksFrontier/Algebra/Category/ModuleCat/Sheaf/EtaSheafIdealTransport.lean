@@ -86,9 +86,6 @@ the décalage does not depend on which proof is supplied.
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.SheafOfModules.Invertible (
   tensorProductRightUnitor)

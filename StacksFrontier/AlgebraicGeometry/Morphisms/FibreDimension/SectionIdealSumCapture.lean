@@ -499,7 +499,7 @@ private noncomputable def generatorMultiplicationMap {R : Type*} [CommRing R]
     (I : Ideal R) : R →ₗ[R] (↑I.generators → R) := by
   classical
   exact
-    { toFun := fun a i => i.1 * a
+    { toFun := fun a i => i.val * a
       map_add' := by intro a b; funext i; simp [mul_add]
       map_smul' := by intro a b; funext i; simp [mul_comm, mul_left_comm] }
 
@@ -513,7 +513,7 @@ private lemma generatorMultiplicationMap_ker_le_annihilator {R : Type*} [CommRin
   rw [← Submodule.span_generators I] at hx
   have hgen : ∀ y ∈ I.generators, y * (a : R) = 0 := by
     intro y hy
-    have hker : generatorMultiplicationMap I (a : R) = 0 := a.2
+    have hker : generatorMultiplicationMap I (a : R) = 0 := a.property
     have h := congrFun hker ⟨y, hy⟩
     simpa [generatorMultiplicationMap] using h
   induction hx using Submodule.span_induction with
@@ -529,7 +529,7 @@ private lemma annihilator_le_generatorMultiplicationMap_ker {R : Type*} [CommRin
   rw [Submodule.mem_annihilator] at ha
   change generatorMultiplicationMap I a = 0
   ext y
-  have h := ha y.1 (Submodule.FG.generators_mem I y.2)
+  have h := ha y.val (Submodule.FG.generators_mem I y.property)
   simpa [generatorMultiplicationMap, smul_eq_mul, mul_comm] using h
 
 /-- The kernel of multiplication by the generators of an ideal is its annihilator. -/
@@ -538,8 +538,8 @@ private noncomputable def generatorMultiplicationMapKerEquivAnnihilator
     LinearMap.ker (generatorMultiplicationMap I) ≃ₗ[R] Submodule.annihilator I := by
   classical
   refine
-    { toFun := fun a => ⟨a.1, generatorMultiplicationMap_ker_le_annihilator I a⟩
-      invFun := fun a => ⟨a.1, annihilator_le_generatorMultiplicationMap_ker I a.1 a.2⟩
+    { toFun := fun a => ⟨a.val, generatorMultiplicationMap_ker_le_annihilator I a⟩
+      invFun := fun a => ⟨a.val, annihilator_le_generatorMultiplicationMap_ker I a.val a.property⟩
       left_inv := by intro a; apply Subtype.ext; rfl
       right_inv := by intro a; apply Subtype.ext; rfl
       map_add' := by intro a b; apply Subtype.ext; rfl
@@ -551,7 +551,7 @@ private noncomputable def generatorMultiplicationMapBaseChange
     (I : Ideal A) : B →ₗ[B] (↑I.generators → B) := by
   classical
   exact
-    { toFun := fun b i => algebraMap A B i.1 * b
+    { toFun := fun b i => algebraMap A B i.val * b
       map_add' := by intro b c; funext i; simp [mul_add]
       map_smul' := by intro b c; funext i; simp [mul_assoc, mul_comm] }
 
@@ -588,23 +588,23 @@ private noncomputable def linearEquivKerOfCommuting
     (h : eN.toLinearMap.comp f = g.comp eM.toLinearMap) :
     LinearMap.ker f ≃ₗ[R] LinearMap.ker g := by
   refine
-    { toFun := fun x => ⟨eM x.1, ?_⟩
-      invFun := fun x => ⟨eM.symm x.1, ?_⟩
+    { toFun := fun x => ⟨eM x.val, ?_⟩
+      invFun := fun x => ⟨eM.symm x.val, ?_⟩
       left_inv := by intro x; apply Subtype.ext; simp
       right_inv := by intro x; apply Subtype.ext; simp
       map_add' := by intro x y; apply Subtype.ext; simp
       map_smul' := by intro c x; apply Subtype.ext; simp }
-  · change g (eM x.1) = 0
-    have hx := congrArg (fun q : M →ₗ[R] N' => q x.1) h
+  · change g (eM x.val) = 0
+    have hx := congrArg (fun q : M →ₗ[R] N' => q x.val) h
     rw [LinearMap.comp_apply, LinearMap.comp_apply] at hx
     calc
-      g (eM x.1) = eN (f x.1) := hx.symm
+      g (eM x.val) = eN (f x.val) := hx.symm
       _ = 0 := by simp
-  · change f (eM.symm x.1) = 0
+  · change f (eM.symm x.val) = 0
     apply eN.injective
-    have hx := congrArg (fun q : M →ₗ[R] N' => q (eM.symm x.1)) h
+    have hx := congrArg (fun q : M →ₗ[R] N' => q (eM.symm x.val)) h
     rw [LinearMap.comp_apply, LinearMap.comp_apply] at hx
-    simpa [x.2] using hx
+    simpa [x.property] using hx
 
 /-- Over a flat algebra, the base change of the kernel of multiplication by the generators of an
 ideal is the kernel of multiplication by their images. -/
@@ -641,8 +641,8 @@ private lemma exists_tensor_annihilator_preimage
   have hker : b ∈ LinearMap.ker (generatorMultiplicationMapBaseChange I) := by
     change generatorMultiplicationMapBaseChange I b = 0
     ext i
-    have h := hb (algebraMap A B i.1)
-      (Ideal.mem_map_of_mem (algebraMap A B) (Submodule.FG.generators_mem I i.2))
+    have h := hb (algebraMap A B i.val)
+      (Ideal.mem_map_of_mem (algebraMap A B) (Submodule.FG.generators_mem I i.property))
     simpa [generatorMultiplicationMapBaseChange, mul_comm] using h
   let xb : LinearMap.ker (generatorMultiplicationMapBaseChange I) := ⟨b, hker⟩
   let x := (generatorMultiplicationMapKerBaseChangeEquiv I hI).symm xb
@@ -1607,7 +1607,7 @@ public theorem exists_open_injective_ideal_sum_with_section
     rintro s ⟨t, rfl⟩
     have ht : q.base t ∈ Z₁ := hqrange ▸ Set.mem_range_self t
     have ht' : U₁.ι.base (q.base t) ∈ Z r.succ := ht
-    have hw : U₁.ι.base (q.base t) ∈ W := hU₁W (q.base t).2
+    have hw : U₁.ι.base (q.base t) ∈ W := hU₁W (q.base t).property
     exact ⟨ht', hw⟩
   have hqrank : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.snd f₀ q₀) r.val :=
     (hrank r _ q₀).2 hqstratum

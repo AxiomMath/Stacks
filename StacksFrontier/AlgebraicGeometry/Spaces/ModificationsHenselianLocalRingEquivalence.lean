@@ -139,11 +139,11 @@ theorem isFinitePresentation_of_overIso {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 
 /-- The ring of global sections of an affine object of the site is bounded by any bound on its
 size. -/
-private theorem mk_sections_le_of_size_le {T : BigFppfOver B S hS} (hT : IsAffine T.left.1)
+private theorem mk_sections_le_of_size_le {T : BigFppfOver B S hS} (hT : IsAffine T.left.obj)
     {μ : Cardinal.{u}} (h : ((BigFppfOver.toScheme B S hS).obj T).size ≤ μ) :
-    Cardinal.mk Γ(T.left.1, ⊤) ≤ μ := by
+    Cardinal.mk Γ(T.left.obj, ⊤) ≤ μ := by
   refine le_trans ?_ h
-  rw [show ((BigFppfOver.toScheme B S hS).obj T) = T.left.1 from rfl, Scheme.size_of_isAffine]
+  rw [show ((BigFppfOver.toScheme B S hS).obj T) = T.left.obj from rfl, Scheme.size_of_isAffine]
   exact le_max_right _ _
 
 /-- If `μ` is below the cutoff, so is `2 ^ (μ * μ)`. -/
@@ -278,7 +278,7 @@ def restrictHom {U : BigFppfOver B S hS} (τ : yoneda.obj U ⟶ yoneda.obj D.nei
 private theorem isAffineHom_yoneda_map_stage {I : Type u} [SmallCategory I]
     {G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint}
-    (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.1) {i j : I} (f : i ⟶ j) :
+    (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj) {i j : I} (f : i ⟶ j) :
     IsAffineHom B S hS (yoneda.map ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).map f)) := by
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((G ⋙ ElementaryEtaleNeighborhood.siteScheme).obj i)) := hGaff i
@@ -303,10 +303,10 @@ above `w`, which itself maps to the given stage. -/
 private theorem exists_refinement {I : Type u} [SmallCategory I]
     (G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint)
-    [G.Initial] [G.Faithful] [G.Full] (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.1) (j : I) :
+    [G.Initial] [G.Faithful] [G.Full] (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj) (j : I) :
     ∃ (E' : ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
       (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint)
-      (_ : IsAffine E'.scheme.left.1)
+      (_ : IsAffine E'.scheme.left.obj)
       (_ : ∀ y : points B S hS (yoneda.obj E'.scheme),
         pointsMap B S hS (yoneda.obj E'.scheme) E'.toSpace y = D.nbhdPoint →
           y = presheafPoint B S hS E'.scheme E'.point E'.residueField_contained)
@@ -337,7 +337,7 @@ theorem pointsMap_henselianClosedPoint :
   refine (pointsToScheme_pointsMap B S hS (D.toNeighborhoodHom R hR)
     (D.henselianClosedPoint R hR)).trans ?_
   rw [D.pointsToScheme_henselianClosedPoint R hR, pointsToScheme_presheafPoint]
-  change D.neighborhood.scheme.left.1.fromSpecStalk D.neighborhood.point
+  change D.neighborhood.scheme.left.obj.fromSpecStalk D.neighborhood.point
     (Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R))
       (IsLocalRing.closedPoint R)) = D.neighborhood.point
   have := IsLocalRing.IsHenselization.isLocalHom (R := D.neighborhoodStalk)
@@ -364,7 +364,7 @@ section Model
 variable {I : Type u} [SmallCategory I] [IsCofiltered I]
   (G : I ⥤ ElementaryEtaleNeighborhood B S hS (yoneda.obj D.neighborhood.scheme)
     (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint)
-  (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.1)
+  (hGaff : ∀ i, IsAffine (G.obj i).scheme.left.obj)
   (e : R ≃+* (henselianLocalRing B S hS (yoneda.obj D.neighborhood.scheme)
     (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint
     (isDecentSpace_yoneda B S hS D.neighborhood.scheme) : Type (u + 1)))
@@ -381,7 +381,7 @@ theorem yoneda_map_stageMap (i : I) : yoneda.map (D.stageMap G i) = (G.obj i).to
 omit [IsCofiltered I] in
 /-- The morphism of a stage to `W` carries the distinguished point to `w`. -/
 theorem stageMap_point (i : I) :
-    (D.stageMap G i).left.1 (G.obj i).point = D.neighborhood.point := by
+    (D.stageMap G i).left.hom (G.obj i).point = D.neighborhood.point := by
   have h := congrArg (pointsToScheme B S hS D.neighborhood.scheme) (G.obj i).map_point
   rwa [← D.yoneda_map_stageMap G i, pointsToScheme_pointsMap, pointsToScheme_presheafPoint,
     pointsToScheme_presheafPoint] at h
@@ -392,7 +392,7 @@ def stageToSelf (i : I) : G.obj i ⟶ D.nbhdSelf :=
     D.stageMap_point G i⟩
 
 /-- The projection of `Spec R` to a stage. -/
-def stageLeg (i : I) : Spec (.of R) ⟶ (G.obj i).scheme.left.1 :=
+def stageLeg (i : I) : Spec (.of R) ⟶ (G.obj i).scheme.left.obj :=
   (henselianSchemeCone B S hS (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint
     (isDecentSpace_yoneda B S hS D.neighborhood.scheme) G e hGaff).π.app i
 
@@ -408,13 +408,13 @@ include he in
 sections of the affine scheme `W` both are the restriction to the stalk at `w` followed by the
 structure map of the henselization. -/
 theorem stageLeg_comp_stageMap (i : I) :
-    D.stageLeg R G hGaff e i ≫ (D.stageMap G i).left.1 = D.specToNeighborhoodScheme R := by
-  have : IsAffine D.neighborhood.scheme.left.1 := D.isAffine_neighborhood
+    D.stageLeg R G hGaff e i ≫ (D.stageMap G i).left.hom = D.specToNeighborhoodScheme R := by
+  have : IsAffine D.neighborhood.scheme.left.obj := D.isAffine_neighborhood
   have := hGaff i
-  let g := (D.stageMap G i).left.1
+  let g := (D.stageMap G i).left.hom
   let φ := henselianLeg B S hS (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme)
     D.nbhdPoint (isDecentSpace_yoneda B S hS D.neighborhood.scheme) G e i
-  let germ := D.neighborhood.scheme.left.1.presheaf.germ ⊤ D.neighborhood.point trivial
+  let germ := D.neighborhood.scheme.left.obj.presheaf.germ ⊤ D.neighborhood.point trivial
   have h4 : g.appTop ≫ CommRingCat.ofHom φ =
       germ ≫ CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R) := by
     ext t
@@ -429,30 +429,30 @@ theorem stageLeg_comp_stageMap (i : I) :
     apply e.injective
     rw [he]
     exact (e.apply_symm_apply _).trans (hnat.trans htop.symm)
-  have hfrom : D.neighborhood.scheme.left.1.fromSpecStalk D.neighborhood.point =
-      Spec.map germ ≫ D.neighborhood.scheme.left.1.isoSpec.inv :=
+  have hfrom : D.neighborhood.scheme.left.obj.fromSpecStalk D.neighborhood.point =
+      Spec.map germ ≫ D.neighborhood.scheme.left.obj.isoSpec.inv :=
     (Iso.eq_comp_inv _).mpr (Scheme.fromSpecStalk_toSpecΓ _ _)
   calc D.stageLeg R G hGaff e i ≫ g
-      = Spec.map (CommRingCat.ofHom φ) ≫ ((G.obj i).scheme.left.1.isoSpec.inv ≫ g) :=
+      = Spec.map (CommRingCat.ofHom φ) ≫ ((G.obj i).scheme.left.obj.isoSpec.inv ≫ g) :=
         Category.assoc _ _ _
     _ = Spec.map (CommRingCat.ofHom φ) ≫
-        (Spec.map g.appTop ≫ D.neighborhood.scheme.left.1.isoSpec.inv) :=
+        (Spec.map g.appTop ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) :=
         congrArg (fun k ↦ Spec.map (CommRingCat.ofHom φ) ≫ k)
           (Scheme.isoSpec_inv_naturality g).symm
     _ = (Spec.map (CommRingCat.ofHom φ) ≫ Spec.map g.appTop) ≫
-        D.neighborhood.scheme.left.1.isoSpec.inv := (Category.assoc _ _ _).symm
+        D.neighborhood.scheme.left.obj.isoSpec.inv := (Category.assoc _ _ _).symm
     _ = Spec.map (g.appTop ≫ CommRingCat.ofHom φ) ≫
-        D.neighborhood.scheme.left.1.isoSpec.inv :=
-        congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.1.isoSpec.inv)
+        D.neighborhood.scheme.left.obj.isoSpec.inv :=
+        congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv)
           (Spec.map_comp _ _).symm
     _ = Spec.map (germ ≫ CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫
-        D.neighborhood.scheme.left.1.isoSpec.inv :=
-        congrArg (fun k ↦ Spec.map k ≫ D.neighborhood.scheme.left.1.isoSpec.inv) h4
+        D.neighborhood.scheme.left.obj.isoSpec.inv :=
+        congrArg (fun k ↦ Spec.map k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) h4
     _ = (Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫ Spec.map germ) ≫
-        D.neighborhood.scheme.left.1.isoSpec.inv :=
-        congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.1.isoSpec.inv) (Spec.map_comp _ _)
+        D.neighborhood.scheme.left.obj.isoSpec.inv :=
+        congrArg (fun k ↦ k ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) (Spec.map_comp _ _)
     _ = Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫
-        (Spec.map germ ≫ D.neighborhood.scheme.left.1.isoSpec.inv) := Category.assoc _ _ _
+        (Spec.map germ ≫ D.neighborhood.scheme.left.obj.isoSpec.inv) := Category.assoc _ _ _
     _ = D.specToNeighborhoodScheme R :=
         congrArg (fun k ↦ Spec.map (CommRingCat.ofHom (algebraMap (D.neighborhoodStalk) R)) ≫ k)
           hfrom.symm
@@ -529,8 +529,8 @@ theorem mk_stage_hom_le [G.Faithful] {μ : Cardinal.{u}}
     (hGμ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (G.obj i).scheme).size ≤ μ) (i j : I) :
     Cardinal.mk (i ⟶ j) ≤ 2 ^ (μ * μ) := by
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj (G.obj j).scheme) := hGaff j
-  let F : (i ⟶ j) → (Γ((G.obj j).scheme.left.1, ⊤) → Γ((G.obj i).scheme.left.1, ⊤)) :=
-    fun f ↦ ⇑(G.map f).hom.left.1.appTop.hom
+  let F : (i ⟶ j) → (Γ((G.obj j).scheme.left.obj, ⊤) → Γ((G.obj i).scheme.left.obj, ⊤)) :=
+    fun f ↦ ⇑(G.map f).hom.left.hom.appTop.hom
   have hF : Function.Injective F := by
     intro f₁ f₂ h
     apply G.map_injective
@@ -538,13 +538,13 @@ theorem mk_stage_hom_le [G.Faithful] {μ : Cardinal.{u}}
     apply (BigFppfOver.toScheme B S hS).map_injective
     apply ext_of_isAffine
     exact CommRingCat.hom_ext (RingHom.ext (congrFun h))
-  have hΓ : ∀ k, Cardinal.mk Γ((G.obj k).scheme.left.1, ⊤) ≤ μ := fun k ↦
+  have hΓ : ∀ k, Cardinal.mk Γ((G.obj k).scheme.left.obj, ⊤) ≤ μ := fun k ↦
     mk_sections_le_of_size_le (hGaff k) (hGμ k)
-  calc Cardinal.mk (i ⟶ j) ≤ Cardinal.mk (Γ((G.obj j).scheme.left.1, ⊤) →
-        Γ((G.obj i).scheme.left.1, ⊤)) := Cardinal.mk_le_of_injective hF
-    _ = Cardinal.mk Γ((G.obj i).scheme.left.1, ⊤) ^ Cardinal.mk Γ((G.obj j).scheme.left.1, ⊤) :=
+  calc Cardinal.mk (i ⟶ j) ≤ Cardinal.mk (Γ((G.obj j).scheme.left.obj, ⊤) →
+        Γ((G.obj i).scheme.left.obj, ⊤)) := Cardinal.mk_le_of_injective hF
+    _ = Cardinal.mk Γ((G.obj i).scheme.left.obj, ⊤) ^ Cardinal.mk Γ((G.obj j).scheme.left.obj, ⊤) :=
         (Cardinal.power_def _ _).symm
-    _ ≤ (2 ^ μ) ^ Cardinal.mk Γ((G.obj j).scheme.left.1, ⊤) :=
+    _ ≤ (2 ^ μ) ^ Cardinal.mk Γ((G.obj j).scheme.left.obj, ⊤) :=
         Cardinal.power_le_power_right ((hΓ i).trans (Cardinal.cantor μ).le)
     _ ≤ (2 ^ μ) ^ μ := Cardinal.power_le_power_left (Cardinal.power_ne_zero _ two_ne_zero) (hΓ j)
     _ = 2 ^ (μ * μ) := by rw [← Cardinal.power_mul]
@@ -944,13 +944,13 @@ theorem contains_spec_of_isHenselization : B.Contains (Spec (.of R)) := by
   have hc := isColimitHenselianCocone B S hS (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme)
     D.nbhdPoint (isDecentSpace_yoneda B S hS D.neighborhood.scheme) G e.toRingEquiv
   have hcf := isColimitOfPreserves (forget CommRingCat.{u}) hc
-  have hsurj : Function.Surjective (fun z : Σ i : Iᵒᵖ, Γ((G.obj i.unop).scheme.left.1, ⊤) ↦
+  have hsurj : Function.Surjective (fun z : Σ i : Iᵒᵖ, Γ((G.obj i.unop).scheme.left.obj, ⊤) ↦
       henselianLeg B S hS (isAlgebraicSpace_yoneda B S hS D.neighborhood.scheme) D.nbhdPoint
         (isDecentSpace_yoneda B S hS D.neighborhood.scheme) G e.toRingEquiv z.1.unop z.2) := by
     intro r
     obtain ⟨i, y, hy⟩ := Types.jointly_surjective_of_isColimit hcf r
     exact ⟨⟨i, y⟩, hy⟩
-  have hΓ : ∀ k, Cardinal.mk Γ((G.obj k).scheme.left.1, ⊤) ≤ μ := fun k ↦
+  have hΓ : ∀ k, Cardinal.mk Γ((G.obj k).scheme.left.obj, ⊤) ≤ μ := fun k ↦
     mk_sections_le_of_size_le (hGaff k) (hGμ k)
   have hR' : Cardinal.mk R < B.cutoff := by
     refine lt_of_le_of_lt (Cardinal.mk_le_of_surjective hsurj) ?_

@@ -110,7 +110,7 @@ private lemma cotImage_sup_eq_top {R : Type*} [CommRing R] [IsLocalRing R] [IsNo
   obtain ⟨x, rfl⟩ := (maximalIdeal R).toCotangent_surjective v
   have hx : (x : R) ∈ I ⊔ J := by
     rw [hsum]
-    exact x.2
+    exact x.property
   obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp hx
   rw [show x = ⟨a, hI ha⟩ + ⟨b, hJ hb⟩ from Subtype.ext hab.symm, map_add]
   exact add_mem (Submodule.mem_sup_left (mem_cotangentImage_iff.mpr ⟨⟨a, hI ha⟩, ha, rfl⟩))

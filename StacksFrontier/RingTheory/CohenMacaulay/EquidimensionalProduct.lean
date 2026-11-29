@@ -64,7 +64,7 @@ private theorem exists_algEquiv_pi_of_isMaximalCohenMacaulay
     ∃ (R : {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S} → Type v)
       (_ : ∀ d, CommRing (R d)) (_ : ∀ d, Algebra k (R d)),
       Nonempty (S ≃ₐ[k] ((d : {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S}) → R d)) ∧
-        ∀ d (𝔪 : Ideal (R d)), 𝔪.IsMaximal → 𝔪.height = d.1 := by
+        ∀ d (𝔪 : Ideal (R d)), 𝔪.IsMaximal → 𝔪.height = d.val := by
   classical
   have hlc := (Stacks.CohenMacaulay.Equidimensional.solution (k := k) hS).1
   set I := {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S}
@@ -76,13 +76,13 @@ private theorem exists_algEquiv_pi_of_isMaximalCohenMacaulay
     · rcases x with _ | m
       · exact absurd h htop
       · exact ⟨m, le_rfl⟩
-  have : Finite I := Finite.of_injective (fun d : I => (⟨d.1, Nat.lt_succ_of_le
-    (by exact_mod_cast d.2.trans hn)⟩ : Fin (n + 1))) fun a b h => Subtype.ext (by
+  have : Finite I := Finite.of_injective (fun d : I => (⟨d.val, Nat.lt_succ_of_le
+    (by exact_mod_cast d.property.trans hn)⟩ : Fin (n + 1))) fun a b h => Subtype.ext (by
       simpa using congrArg Fin.val h)
   have : Fintype I := Fintype.ofFinite I
   -- every point lies in some `T_d` with `d` in the index set
   have hmem : ∀ p : PrimeSpectrum S, ∃ d : I,
-      localKrullDim (PrimeSpectrum S) p = (d.1 : WithBot ℕ∞) := by
+      localKrullDim (PrimeSpectrum S) p = (d.val : WithBot ℕ∞) := by
     intro p
     obtain ⟨q, hq, hqp⟩ := Stacks.CohenMacaulay.Equidimensional.exists_isMin_le p
     have hfp := Stacks.CohenMacaulay.Equidimensional.localKrullDim_eq_coheight k hS hq hqp
@@ -102,11 +102,11 @@ private theorem exists_algEquiv_pi_of_isMaximalCohenMacaulay
       exact ⟨⟨m, by exact_mod_cast hle⟩, rfl⟩
   -- the idempotents cutting out the `T_d`
   have hex : ∀ d : I, ∃ e : S, IsIdempotentElem e ∧
-      localKrullDim (PrimeSpectrum S) ⁻¹' {(d.1 : WithBot ℕ∞)} = PrimeSpectrum.basicOpen e :=
+      localKrullDim (PrimeSpectrum S) ⁻¹' {(d.val : WithBot ℕ∞)} = PrimeSpectrum.basicOpen e :=
     fun d => PrimeSpectrum.exists_idempotent_basicOpen_eq_of_isClopen (hlc.isClopen_fiber _)
   choose e he heT using hex
   have hmemT : ∀ (d : I) (p : PrimeSpectrum S),
-      e d ∉ p.asIdeal ↔ localKrullDim (PrimeSpectrum S) p = (d.1 : WithBot ℕ∞) :=
+      e d ∉ p.asIdeal ↔ localKrullDim (PrimeSpectrum S) p = (d.val : WithBot ℕ∞) :=
     fun d p => by
       rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← heT d]
       rfl
@@ -178,7 +178,7 @@ public theorem
         ∃ (R : {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S} → Type v)
           (_ : ∀ d, CommRing (R d)) (_ : ∀ d, Algebra k (R d)),
           Nonempty (S ≃ₐ[k] ((d : {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S}) → R d)) ∧
-            ∀ d (𝔪 : Ideal (R d)), 𝔪.IsMaximal → 𝔪.height = d.1 :=
+            ∀ d (𝔪 : Ideal (R d)), 𝔪.IsMaximal → 𝔪.height = d.val :=
   have h := Stacks.CohenMacaulay.Equidimensional.solution (k := k) hS
   ⟨h.1, h.2.1, h.2.2, exists_algEquiv_pi_of_isMaximalCohenMacaulay hS⟩
 

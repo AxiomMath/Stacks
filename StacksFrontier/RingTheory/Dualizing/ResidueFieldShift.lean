@@ -165,7 +165,6 @@ theorem simple_of_isDualizingComplex_field
           g ≫ F.map (H.homologyπ 0) := by
         rw [hassoc, ← hsi, Category.assoc,
           HomologicalComplex.homologyπ_naturality_assoc, hsq]
-        rfl
       let c : CochainComplex.HomComplex.Cocycle I I 0 :=
         CochainComplex.HomComplex.Cocycle.ofHom (x.down • (𝟙 I))
       have hmc : (S.mapCyclesIso F).hom ≫ F.map S.iCycles =

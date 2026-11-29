@@ -57,7 +57,7 @@ theorem exists_surjective_etale_onto_openImage
     dsimp only [gO]
     infer_instance
   have hsurj : Surjective gO := ⟨fun z ↦ by
-    obtain ⟨y, hy⟩ := z.2
+    obtain ⟨y, hy⟩ := z.property
     exact ⟨y, Subtype.ext ((congrArg (fun a : V ⟶ X => a y) hgOι).trans hy)⟩⟩
   exact ⟨O, gO, fun _ hx => hx, hsurj, hEt, hgOι⟩
 

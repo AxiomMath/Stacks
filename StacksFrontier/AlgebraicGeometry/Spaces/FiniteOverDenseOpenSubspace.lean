@@ -41,8 +41,6 @@ local instance (priority := high) hasPullback_presheaf_finiteOverDenseOpenSubspa
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance synthesis for these presheaf-category limit instances exceeds the default budget
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_finiteOverDenseOpenSubspace
@@ -550,7 +548,7 @@ theorem exists_isDenseOpenSubspace_isFinite_pullback_snd
         (AlgebraicGeometry.finite_preimage_singleton_iff_exists_affine_open_isFinite_restrict
           (Tfun.map k) η hη).mp (hkfiber η hη)
       have hprod := finite_selfPullback_fiber_of_isFinite_restrict
-        (Tfun.map k) O.1 η hηO hfinO
+        (Tfun.map k) O.val η hηO hfinO
       let := hδmono
       have hh := hprod.preimage δ.injective.injOn
       apply hh.subset

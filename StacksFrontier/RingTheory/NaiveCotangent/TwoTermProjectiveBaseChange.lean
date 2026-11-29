@@ -80,7 +80,7 @@ variable {S : Type*} [CommRing S] {A B : TwoTerm S}
 private theorem bijOn_ker_of_bijective_onH₁_aux {f : ChainMap A B}
     (hf : Function.Bijective f.onH₁) :
     Set.BijOn f.f₁ (LinearMap.ker A.d) (LinearMap.ker B.d) := by
-  refine ⟨fun x hx => (f.onH₁ ⟨x, hx⟩).2, fun x hx y hy hxy => ?_, fun y hy => ?_⟩
+  refine ⟨fun x hx => (f.onH₁ ⟨x, hx⟩).property, fun x hx y hy hxy => ?_, fun y hy => ?_⟩
   · exact congrArg Subtype.val (hf.1 (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) (Subtype.ext hxy))
   · obtain ⟨⟨x, hx⟩, hxy⟩ := hf.2 ⟨y, hy⟩
     exact ⟨x, hx, congrArg Subtype.val hxy⟩

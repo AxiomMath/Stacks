@@ -35,7 +35,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedTopos.{u, c, u}} {Y : RingedTopos.{u, c', u}}
+variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -58,8 +58,8 @@ theorem isFlat_single_unit_X (j : ℤ) :
   · subst hj
     exact Stacks.SheafOfModules.FlatRetract.isFlat_of_iso _
       (HomologicalComplex.singleObjXSelf _ _ _).symm
-      (Stacks.SheafOfModules.DerivedTensorProduct.isFlat_unit (Y := Y.toRingedSite))
-  · exact Stacks.SheafOfModules.DerivedTensorProduct.isFlat_of_isZero (Y := Y.toRingedSite) _
+      (Stacks.SheafOfModules.DerivedTensorProduct.isFlat_unit (Y := Y))
+  · exact Stacks.SheafOfModules.DerivedTensorProduct.isFlat_of_isZero (Y := Y) _
       (HomologicalComplex.isZero_single_obj_X _ 0 _ j hj)
 
 /-- The derived pullback of the structure sheaf is the structure sheaf:

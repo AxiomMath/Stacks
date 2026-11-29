@@ -280,7 +280,7 @@ theorem picardSequence_splitExact (hstr : s.StructureSheafMapIso) (T : s.Schemes
   refine ⟨hleft.injective, picardClassMap_eq_iff σ hσ hstr T, fun x ↦ ?_,
     surjective_picardClassMap σ hσ hstr T, hleft, ⟨fun x y h ↦ ?_, fun z ↦ ?_⟩⟩
   · rw [picardClassMap_eq_iff σ hσ hstr T, sub_zero]
-  · exact Subtype.ext (eq_of_picardClassMap_eq σ hσ hstr T x.2 y.2 h)
+  · exact Subtype.ext (eq_of_picardClassMap_eq σ hσ hstr T x.property y.property h)
   · obtain ⟨x, rfl⟩ := surjective_picardClassMap σ hσ hstr T z
     exact ⟨⟨x - s.basePicardPullback T (sectionPicardPullback σ hσ T x),
       sectionPicardPullback_sub_basePicardPullback σ hσ T x⟩,

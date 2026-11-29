@@ -71,6 +71,11 @@ affine case, as the module documentation of
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
+attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -131,7 +136,7 @@ is bijective, where `U_i = X_i ×_{X₀} U`, then
 is bijective. -/
 theorem isColim_of_affineBaseChange (E₀ K₀ : derivedModules B S hS (D.stage D.base))
     (hleaf : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
-      (hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.1 → ∀ n : ℤ,
+      (hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj → ∀ n : ℤ,
         (baseChangeSystem u).IsColim (smallEtaleDerivedPullbackData B S hS)
           (((etaleModulePullback.{u, u} B S hS u hu).mapDerivedCategory.obj E₀)⟦n⟧)
           ((smallEtaleDerivedModulePullback B S hS u).obj K₀)) :
@@ -144,7 +149,7 @@ the colimit statement over the affine objects étale over `X₀`.** -/
 theorem isHomColimit_canonicalDerivedPullbackSystem_of_affineBaseChange
     (E₀ K₀ : derivedModules B S hS (D.stage D.base))
     (hleaf : ∀ {V : AlgebraicSpaces B S hS} (u : V ⟶ D.stage D.base)
-      (hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.1 → ∀ n : ℤ,
+      (hu : IsEtale B S hS u.hom), IsAffineSpace B S hS V.obj → ∀ n : ℤ,
         (baseChangeSystem u).IsColim (smallEtaleDerivedPullbackData B S hS)
           (((etaleModulePullback.{u, u} B S hS u hu).mapDerivedCategory.obj E₀)⟦n⟧)
           ((smallEtaleDerivedModulePullback B S hS u).obj K₀)) :

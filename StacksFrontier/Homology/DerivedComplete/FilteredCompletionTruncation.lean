@@ -58,8 +58,6 @@ graded objects. The isomorphisms `reindex` identify page `r` of the reindexed se
 
 @[expose] public noncomputable section
 
-set_option maxRecDepth 4096
-
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
@@ -753,9 +751,6 @@ private theorem exists_stable_page (M : Filtered C)
 
 end Convergence
 
--- The existential package names each component it binds; several are pinned only by the
--- equations that follow, so the unused-variable linter is silenced rather than the names lost.
-set_option linter.unusedVariables false in
 /-- **Stacks 0BKE.** For a finitely generated ideal `I` and `K ∈ D(A)`, the truncation
 filtration gives a bounded cohomological spectral sequence `S₁^{p,q} ≅ H^{2p+q}(H^{-p}(K)^∧)`
 converging to `H^{p+q}(K^∧)`. After the reindexing `p = -j`, `q = i + 2j` and a shift of the page
@@ -768,37 +763,37 @@ theorem exists_spectralSequence_derivedCompletion_homology
     let P : ObjectProperty (DerivedCategory (ModuleCat.{v} A)) :=
       fun L ↦ IsDerivedComplete I L
     ∃ (completion : DerivedCategory (ModuleCat.{v} A) ⥤ P.FullSubcategory)
-      (adj : completion ⊣ P.ι)
+      (_ : completion ⊣ P.ι)
       (C : CochainComplex (ModuleCat.{v} A) ℤ)
-      (eK : DerivedCategory.Q.obj C ≅ K)
+      (_ : DerivedCategory.Q.obj C ≅ K)
       (T : FilteredObject (CochainComplex (ModuleCat.{v} A) ℤ) ℤᵒᵖ)
       (eUnderlying : T.X ≅ C)
       (eStep : ∀ p : ℤ, T.filtration.obj (op p) ≅ C.truncLE (-p))
-      (eStep_ι : ∀ p : ℤ,
+      (_ : ∀ p : ℤ,
         (eStep p).hom ≫ C.ιTruncLE (-p) =
           T.filtration.ι.app (op p) ≫ eUnderlying.hom)
-      (hT : T.filtration.IsDegreewiseFinite)
+      (_ : T.filtration.IsDegreewiseFinite)
       (M : CochainComplex.Filtered (ModuleCat.{v} A))
-      (eTotal : DerivedCategory.Q.obj M.X ≅ (completion ⋙ P.ι).obj K)
-      (eCohomology : ∀ n : ℤ, M.X.homology n ≅
+      (_ : DerivedCategory.Q.obj M.X ≅ (completion ⋙ P.ι).obj K)
+      (_ : ∀ n : ℤ, M.X.homology n ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) n).obj
           ((completion ⋙ P.ι).obj K)),
       let S := CochainComplex.Filtered.spectralSequenceFunctor.obj M
       ∃ (E : E₂CohomologicalSpectralSequence (ModuleCat.{v} A))
-      (eGr : ∀ p : ℤ,
+      (_ : ∀ p : ℤ,
         DerivedCategory.Q.obj ((FilteredObject.gr p).obj T) ≅
           ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
             ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) (-p)).obj K))⟦p⟧)
-      (e₁Filtered : ∀ p q : ℤ, (S.page 1 (by omega)).X (p, q) ≅
+      (_ : ∀ p q : ℤ, (S.page 1 (by omega)).X (p, q) ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (p + q)).obj
           ((completion ⋙ P.ι).obj
             (DerivedCategory.Q.obj ((FilteredObject.gr p).obj T))))
-      (e₁ : ∀ p q : ℤ, (S.page 1 (by omega)).X (p, q) ≅
+      (_ : ∀ p q : ℤ, (S.page 1 (by omega)).X (p, q) ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) (2 * p + q)).obj
           ((completion ⋙ P.ι).obj
             ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj
               ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) (-p)).obj K))))
-      (e₂ : ∀ i j : ℤ, (E.page 2).X (i, j) ≅
+      (_ : ∀ i j : ℤ, (E.page 2).X (i, j) ≅
         (DerivedCategory.homologyFunctor (ModuleCat.{v} A) i).obj
           ((completion ⋙ P.ι).obj
             ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj

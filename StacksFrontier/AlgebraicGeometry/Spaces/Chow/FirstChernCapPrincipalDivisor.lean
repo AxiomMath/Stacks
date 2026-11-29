@@ -121,11 +121,11 @@ theorem exists_canonicalPrincipalDivisorCycleAt_eq_sub
     (isInvertibleModule_tensorUnit hX)
   refine ⟨σ, τ, hσ, hτ, Subtype.ext (funext fun Z => ?_)⟩
   have hsub : (canonicalDivisorCycleAt D sX hX hint O (isInvertibleModule_tensorUnit hX) σ hσ hk -
-        canonicalDivisorCycleAt D sX hX hint O (isInvertibleModule_tensorUnit hX) τ hτ hk).1 Z =
+        canonicalDivisorCycleAt D sX hX hint O (isInvertibleModule_tensorUnit hX) τ hτ hk).val Z =
       divisorCycleCoefficients D sX hX hdec O σ _ Z -
         divisorCycleCoefficients D sX hX hdec O τ _ Z :=
     rfl
-  rw [hsub, show (canonicalPrincipalDivisorCycleAt D sX hX hint f hk).1 Z =
+  rw [hsub, show (canonicalPrincipalDivisorCycleAt D sX hX hint f hk).val Z =
       principalDivisorCycleCoefficients D sX hX hdec E.emb
         (f : rationalFunctions D.site D.base D.base_mem hX.1)
         (fun W => f.isUnit.map (E.emb W)) Z from rfl]

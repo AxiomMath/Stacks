@@ -468,9 +468,9 @@ theorem exists_finiteTypeModification_completion_iso_of_isEmpty
     refine J.transitive hsieve ⊥ fun V' f hf ↦ ?_
     obtain ⟨t, -⟩ := hf
     rw [Sieve.pullback_bot]
-    exact Space.bot_mem_of_mem_openSubspaceOfPoints B S hS hempty (s := t.1.down)
+    exact Space.bot_mem_of_mem_openSubspaceOfPoints B S hS hempty (s := t.val.down)
       ((Space.mem_openSubspaceOfPoints_iff B S hS _ _).2
-        ((Space.hasImageIn_iff_range_subset B S hS _ V' t.1.down).1 t.2))
+        ((Space.hasImageIn_iff_range_subset B S hS _ V' t.val.down).1 t.property))
   have hWi : IsInitial W := by
     refine Sheaf.isInitialOfBotMem fun V x ↦ ?_
     obtain ⟨T', hT', hT'm⟩ := Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc

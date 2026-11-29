@@ -63,13 +63,13 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
   set TU := (BigFppfOver.toScheme B S hS).obj U with hTU
   set TU' := (BigFppfOver.toScheme B S hS).obj U' with hTU'
   obtain ⟨I, V, hI, hV⟩ := exists_index_affineFiniteTypeOver TU
-  let Data := Σ (x : I) (O : TU'.affineOpens), ((V x).obj ⟶ O.1.toScheme)
+  let Data := Σ (x : I) (O : TU'.affineOpens), ((V x).obj ⟶ O.val.toScheme)
   let W : ∀ x : I, B.Contains (V x).obj → BigFppfOver B S hS := fun x hc =>
     siteObject B S hS hc ((V x).hom ≫ B.inclusion.map U.hom)
   let Good : Y.obj (op U) → Data → Prop := fun y d =>
     ∃ (hc : B.Contains (V d.1).obj) (πt : W d.1 hc ⟶ U) (mt : W d.1 hc ⟶ U'),
       (BigFppfOver.toScheme B S hS).map πt = (V d.1).hom ∧
-      (BigFppfOver.toScheme B S hS).map mt = d.2.2 ≫ d.2.1.1.ι ∧
+      (BigFppfOver.toScheme B S hS).map mt = d.2.2 ≫ d.2.1.val.ι ∧
       Etale (V d.1).hom ∧ Surjective (V d.1).hom ∧
       Y.map πt.op y = a.app (op (W d.1 hc)) mt
   have key : ∀ y, ∃ d, Good y d := by
@@ -102,7 +102,7 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
         Set.range O.ι := by
       rw [Scheme.Opens.range_ι]
       rintro _ ⟨z, rfl⟩
-      exact hQO (e.hom z).2
+      exact hQO (e.hom z).property
     let m : (V x).obj ⟶ O.toScheme := IsOpenImmersion.lift O.ι _ hrange
     have hmfac : m ≫ O.ι = e.hom ≫ Q.ι ≫ (BigFppfOver.toScheme B S hS).map p :=
       IsOpenImmersion.lift_fac _ _ _
@@ -164,15 +164,15 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
         ((max_le TU.aleph0_le_size hΓU).trans (le_max_left _ _))
     exact (mul_le_mul' h2m this).trans (Cardinal.mul_eq_self h2m).le
   · exact (TU'.mk_affineOpens_le_size.trans (le_max_right _ _)).trans hmle
-  · have : IsAffine O.1.toScheme := O.2
+  · have : IsAffine O.val.toScheme := O.property
     refine (Scheme.mk_hom_le_of_isAffine _ _).trans ?_
     have h1 : #Γ((V x).obj, ⊤) ≤ 2 ^ m :=
       (((V x).obj.mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans
         (Scheme.size_le_of_locallyOfFiniteType (V x).hom)).trans ((le_max_left _ _).trans hmle)
-    have h2 : #Γ(O.1.toScheme, ⊤) ≤ m := by
-      rw [Cardinal.mk_congr (O.1.topIso.commRingCatIsoToRingEquiv.toEquiv)]
+    have h2 : #Γ(O.val.toScheme, ⊤) ≤ m := by
+      rw [Cardinal.mk_congr (O.val.topIso.commRingCatIsoToRingEquiv.toEquiv)]
       exact (TU'.mk_sections_le_size O).trans (le_max_right _ _)
-    calc #Γ((V x).obj, ⊤) ^ #Γ(O.1.toScheme, ⊤) ≤ (2 ^ m) ^ #Γ(O.1.toScheme, ⊤) :=
+    calc #Γ((V x).obj, ⊤) ^ #Γ(O.val.toScheme, ⊤) ≤ (2 ^ m) ^ #Γ(O.val.toScheme, ⊤) :=
           Cardinal.power_le_power_right h1
       _ ≤ (2 ^ m) ^ m := Cardinal.power_le_power_left (Cardinal.power_ne_zero _ two_ne_zero) h2
       _ = 2 ^ m := by rw [← Cardinal.power_mul, Cardinal.mul_eq_self hm]

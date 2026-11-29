@@ -92,6 +92,13 @@ weakenings of anything:
 * [Stacks Project, Tag 012Z](https://stacks.math.columbia.edu/tag/012Z)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -110,7 +117,7 @@ variable {S : GlobalCrystallineSituation.{u}} {Λ : Type u} [LinearOrder Λ]
 injection of an `(n + 1)`-element type into `Λ`. -/
 theorem OrdCechTuple.card_le [Finite Λ] {n : ℕ} (β : OrdCechTuple Λ n) :
     n + 1 ≤ Nat.card Λ := by
-  simpa using Nat.card_le_card_of_injective β.1 β.2.injective
+  simpa using Nat.card_le_card_of_injective β.val β.property.injective
 
 /-- **A covering with `#Λ` members has no strictly increasing tuples of length `> #Λ`**, so the
 alternating Čech complex of [Stacks, Tag 07MN] has no terms in Čech degree `≥ #Λ`. -/

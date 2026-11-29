@@ -76,10 +76,10 @@ variable {U : BigFppfOver B integerBase hZ} (y₁ y₂ : (curvesSmall B hZ).val.
 
 /-- The identification of the bases of the families of `y₂` and `y₁`, both `U`. -/
 private noncomputable abbrev φ₂₁ : (fam y₂).base ⟶ (fam y₁).base :=
-  eqToHom (y₂.2.trans y₁.2.symm)
+  eqToHom (y₂.property.trans y₁.property.symm)
 
 private instance isIso_yoneda_map_φ₂₁ : IsIso (yoneda.map (φ₂₁ y₁ y₂)) :=
-  (yoneda.mapIso (eqToIso (y₂.2.trans y₁.2.symm))).isIso_hom
+  (yoneda.mapIso (eqToIso (y₂.property.trans y₁.property.symm))).isIso_hom
 
 /-- The structure morphism of the family of `y₂`, read over the base of the family of `y₁`. -/
 private noncomputable abbrev tgt : (fam y₂).total.obj ⟶ (schemeSpace (fam y₁).base).obj :=
@@ -87,22 +87,22 @@ private noncomputable abbrev tgt : (fam y₂).total.obj ⟶ (schemeSpace (fam y�
 
 /-- The identification of the bases of the chosen pullbacks of `y₁` and `y₂` along `g`. -/
 private noncomputable abbrev pbBaseIso (g : Over U) : (pb y₁ g).base ≅ (pb y₂ g).base :=
-  eqToIso ((Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).2.trans
-    (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).2.symm)
+  eqToIso ((Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).property.trans
+    (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).property.symm)
 
 /-- A morphism of the fibre over `g.left` from the pullback of `y₁` to that of `y₂`, as a
 morphism of families. -/
 private noncomputable abbrev unshrink₂ {g : Over U}
     (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom ⟶
       Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom) : pb y₁ g ⟶ pb y₂ g :=
-  uns m.1
+  uns m.val
 
 private theorem unshrink₂_baseMap {g : Over U}
     (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom ⟶
       Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom) :
     (unshrink₂ y₁ y₂ m).baseMap = (pbBaseIso y₁ y₂ g).hom := by
-  have := m.2
-  have h := IsHomLift.fac' (curvesSmall B hZ).val.p (𝟙 g.left) m.1
+  have := m.property
+  have h := IsHomLift.fac' (curvesSmall B hZ).val.p (𝟙 g.left) m.val
   change (unshrink₂ y₁ y₂ m).baseMap = _ at h
   rw [h, Category.id_comp, eqToHom_trans]
   rfl
@@ -119,8 +119,9 @@ private theorem eqToHom_comp_comp_eqToHom_of_eq {C : Type*} [Category C] {P₁ P
 
 private theorem pbBaseIso_pbMap_baseMap (g : Over U) :
     (pbBaseIso y₁ y₂ g).hom ≫ (pbMap y₂ g).baseMap ≫ φ₂₁ y₁ y₂ = (pbMap y₁ g).baseMap :=
-  eqToHom_comp_comp_eqToHom_of_eq (Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).2
-    (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).2 y₁.2 y₂.2 _ _ g.hom
+  eqToHom_comp_comp_eqToHom_of_eq (Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).property
+    (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂
+        g.hom).property y₁.property y₂.property _ _ g.hom
     (pbMap_baseMap y₁ g) (pbMap_baseMap y₂ g)
 
 /-- `pbBaseIso_pbMap_baseMap`, after applying `yoneda`. -/
@@ -244,8 +245,8 @@ private theorem isoPair_isRelativeIso (g : Over U) {W : BigFppfOver B integerBas
     (m : Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom ⟶
       Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom) [IsIso m] :
     (isoPair y₁ y₂ g e m).IsRelativeIso := by
-  have : IsIso m.1 := inferInstanceAs (IsIso (Functor.Fiber.fiberInclusion.map m))
-  have : IsIso (unshrink₂ y₁ y₂ m) := isIso_uns m.1
+  have : IsIso m.val := inferInstanceAs (IsIso (Functor.Fiber.fiberInclusion.map m))
+  have : IsIso (unshrink₂ y₁ y₂ m) := isIso_uns m.val
   have := isIso_totalMap (unshrink₂ y₁ y₂ m)
   have h : (isoPair y₁ y₂ g e m).baseChangeMap =
       κ y₁ g e ≫ (unshrink₂ y₁ y₂ m).totalMap.hom ≫ inv (κ₂ y₁ y₂ g e) := by
@@ -379,13 +380,13 @@ private theorem exists_isoPair_eq (g : Over U) {W : BigFppfOver B integerBase hZ
     { baseMap := (pbBaseIso y₁ y₂ g).hom
       totalMap := ObjectProperty.homMk t
       cartesian := hsq.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hsq.w) }
-  let m₀ : (Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).1 ⟶
-      (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).1 := equivShrink _ u
+  let m₀ : (Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).val ⟶
+      (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).val := equivShrink _ u
   have hm₀ : uns m₀ = u := (equivShrink _).symm_apply_apply u
   have hlift : (curvesSmall B hZ).val.p.IsHomLift (𝟙 g.left) m₀ := by
     refine IsHomLift.of_fac' _ (𝟙 g.left) m₀
-      (Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).2
-      (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).2 ?_
+      (Functor.pullbackFiber (curvesSmall B hZ).val.p y₁ g.hom).property
+      (Functor.pullbackFiber (curvesSmall B hZ).val.p y₂ g.hom).property ?_
     change (uns m₀).baseMap = _
     rw [hm₀, Category.id_comp, eqToHom_trans]
     rfl
@@ -404,23 +405,23 @@ private noncomputable abbrev isomRel₂ : (BigFppfOver B integerBase hZ)ᵒᵖ �
 /-- The object of `𝒮/U` a section of `isomRel₂ y₁ y₂` over `W` lives over. -/
 private noncomputable abbrev secObj₂ {W : BigFppfOver B integerBase hZ}
     (x : (isomRel₂ y₁ y₂).obj (op W)) : Over U :=
-  (Over.iteratedSliceBackward U).obj (Over.mk x.1.1)
+  (Over.iteratedSliceBackward U).obj (Over.mk x.val.1)
 
 /-- The identification of `W` with the base of the chosen pullback of `y₁` a section lives on. -/
 private noncomputable abbrev secIso₂ {W : BigFppfOver B integerBase hZ}
     (x : (isomRel₂ y₁ y₂).obj (op W)) : W ≅ (pb y₁ (secObj₂ y₁ y₂ x)).base :=
-  secIso' y₁ x.1.1 (OverShriek.relocalizeFactors U.hom _ x)
+  secIso' y₁ x.val.1 (OverShriek.relocalizeFactors U.hom _ x)
 
 /-- The component at `W` of the transport: a section `(ψ, m)` of `isomRel₂ y₁ y₂` goes to the
 relative isomorphism of families over `W` that `m` is. -/
 private noncomputable def toIsomApp (W : BigFppfOver B integerBase hZ)
     (x : (isomRel₂ y₁ y₂).obj (op W)) :
     (CurveFamily.isomFunctor (fam y₁) (fam y₂) (tgt y₁ y₂)).toFunctor.obj (op W) :=
-  ⟨equivShrink _ (isoPair y₁ y₂ (secObj₂ y₁ y₂ x) (secIso₂ y₁ y₂ x) x.1.2.1), by
+  ⟨equivShrink _ (isoPair y₁ y₂ (secObj₂ y₁ y₂ x) (secIso₂ y₁ y₂ x) x.val.2.val), by
     refine (CurveFamily.mem_isomFunctor_iff _ _ _ _ _).2 ?_
     change Space.RelativeMorphism.IsRelativeIso ((equivShrink _).symm (equivShrink _ _))
     rw [Equiv.symm_apply_apply]
-    have : IsIso x.1.2.1 := x.1.2.2
+    have : IsIso x.val.2.val := x.val.2.property
     exact isoPair_isRelativeIso y₁ y₂ _ _ _⟩
 
 /-- The transport is natural. -/
@@ -433,11 +434,11 @@ private theorem toIsomApp_naturality {W W' : BigFppfOver B integerBase hZ} (f : 
   change equivShrink _ (isoPair y₁ y₂ _ (secIso₂ y₁ y₂ ((isomRel₂ y₁ y₂).map f.op x)) _) =
     equivShrink _ (Space.RelativeMorphism.restrict (yoneda.map f)
       ((equivShrink _).symm (equivShrink _
-        (isoPair y₁ y₂ (secObj₂ y₁ y₂ x) (secIso₂ y₁ y₂ x) x.1.2.1))))
+        (isoPair y₁ y₂ (secObj₂ y₁ y₂ x) (secIso₂ y₁ y₂ x) x.val.2.val))))
   rw [Equiv.symm_apply_apply]
   congr 1
   exact isoPair_morRestrict y₁ y₂ _ f _ _ (secIso'_hom_pbRestrict y₁ f _ _ _ _
-    (Over.homMk f.left rfl : Over.mk (f.left ≫ x.1.1) ⟶ Over.mk x.1.1) rfl) x.1.2.1
+    (Over.homMk f.left rfl : Over.mk (f.left ≫ x.val.1) ⟶ Over.mk x.val.1) rfl) x.val.2.val
 
 private theorem toIsomApp_injective (W : BigFppfOver B integerBase hZ) :
     Function.Injective (toIsomApp y₁ y₂ W) := by
@@ -455,12 +456,12 @@ private theorem toIsomApp_surjective (W : BigFppfOver B integerBase hZ) :
   rintro ⟨s, hs⟩
   let r := (equivShrink _).symm s
   have hr : r.IsRelativeIso := (CurveFamily.mem_isomFunctor_iff _ _ _ _ _).1 hs
-  let k₀ : W ⟶ (curvesSmall B hZ).val.p.obj y₁.1 := Yoneda.fullyFaithful.preimage r.base
-  let k : W ⟶ U := k₀ ≫ eqToHom y₁.2
+  let k₀ : W ⟶ (curvesSmall B hZ).val.p.obj y₁.val := Yoneda.fullyFaithful.preimage r.base
+  let k : W ⟶ U := k₀ ≫ eqToHom y₁.property
   have hb : pairBase y₁ _ (secIso' y₁ k.left (Over.w k)) = r.base := by
     rw [pairBase_secIso']
     rw [show (Over.homMk k.left (Over.w k) : W ⟶ U) = k from rfl]
-    refine (congrArg yoneda.map (show (k₀ ≫ eqToHom y₁.2) ≫ eqToHom y₁.2.symm = k₀ by
+    refine (congrArg yoneda.map (show (k₀ ≫ eqToHom y₁.property) ≫ eqToHom y₁.property.symm = k₀ by
         rw [Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id])).trans ?_
     exact Yoneda.fullyFaithful.map_preimage _
   obtain ⟨m, hm⟩ := exists_isoPair_eq y₁ y₂ _ (secIso' y₁ k.left (Over.w k)) r hr hb
@@ -489,13 +490,14 @@ private theorem isomRelIsoIsomFunctor_hom_comp_projection :
         CurveFamily.isomFunctorProjection (fam y₁) (fam y₂) (tgt y₁ y₂) =
       OverShriek.relocalizeToYoneda U.hom
           (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-        yoneda.map (eqToHom y₁.2.symm) := by
+        yoneda.map (eqToHom y₁.property.symm) := by
   ext W x
   change yonedaEquiv (Space.RelativeMorphism.base ((equivShrink _).symm
-      (equivShrink _ (isoPair y₁ y₂ _ (secIso₂ y₁ y₂ x) x.1.2.1)))) =
-    (Over.homMk x.1.1 (OverShriek.relocalizeFactors U.hom _ x) : W.unop ⟶ U) ≫ eqToHom y₁.2.symm
+      (equivShrink _ (isoPair y₁ y₂ _ (secIso₂ y₁ y₂ x) x.val.2.val)))) =
+    (Over.homMk x.val.1 (OverShriek.relocalizeFactors U.hom _ x) : W.unop ⟶
+        U) ≫ eqToHom y₁.property.symm
   rw [Equiv.symm_apply_apply]
-  change yonedaEquiv (pairBase y₁ _ (secIso' y₁ x.1.1 _)) = _
+  change yonedaEquiv (pairBase y₁ _ (secIso' y₁ x.val.1 _)) = _
   rw [pairBase_secIso']
   exact yonedaEquiv_yoneda_map _
 
@@ -503,7 +505,7 @@ private theorem isomRelIsoIsomFunctor_inv_comp_projection :
     (isomRelIsoIsomFunctor y₁ y₂).inv ≫
         (OverShriek.relocalizeToYoneda U.hom
           (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-        yoneda.map (eqToHom y₁.2.symm)) =
+        yoneda.map (eqToHom y₁.property.symm)) =
       CurveFamily.isomFunctorProjection (fam y₁) (fam y₂) (tgt y₁ y₂) ≫ 𝟙 _ :=
   (congrArg ((isomRelIsoIsomFunctor y₁ y₂).inv ≫ ·)
     (isomRelIsoIsomFunctor_hom_comp_projection y₁ y₂).symm).trans
@@ -518,12 +520,12 @@ with `U`. -/
 theorem nonempty_arrowIso_isomFunctorProjection :
     Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
           (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-        yoneda.map (eqToHom y₁.2.symm)) ≅
+        yoneda.map (eqToHom y₁.property.symm)) ≅
       Arrow.mk (CurveFamily.isomFunctorProjection
-        (ShrinkHoms.fromShrinkHoms y₁.1 : CurveFamily B hZ)
-        (ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ)
-        ((ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ).toBase.hom ≫
-          yoneda.map (eqToHom (y₂.2.trans y₁.2.symm))))) :=
+        (ShrinkHoms.fromShrinkHoms y₁.val : CurveFamily B hZ)
+        (ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ)
+        ((ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ).toBase.hom ≫
+          yoneda.map (eqToHom (y₂.property.trans y₁.property.symm))))) :=
   ⟨Arrow.isoMk (isomRelIsoIsomFunctor y₁ y₂) (Iso.refl _)
     ((isomRelIsoIsomFunctor_hom_comp_projection y₁ y₂).trans (Category.comp_id _).symm)⟩
 
@@ -549,7 +551,7 @@ theorem isSeparated_relocalizeToYoneda_isomSpace :
   have hs := CurveFamily.isSeparated_isomFunctorProjection (fam y₁) (fam y₂) (tgt y₁ y₂) hxp hxfp
   have h' : Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
       (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-        yoneda.map (eqToHom y₁.2.symm)) :=
+        yoneda.map (eqToHom y₁.property.symm)) :=
     Space.isSeparated_of_arrowIso B integerBase hZ _ _ (isomRelIsoIsomFunctor y₁ y₂).inv (𝟙 _)
       (isomRelIsoIsomFunctor_inv_comp_projection y₁ y₂) hs
   have := Space.isSeparated_respectsIso B integerBase hZ
@@ -570,19 +572,19 @@ projection `Isom_U(Y, X) ⟶ U` of Stacks 0DPP is
 (`AlgebraicGeometry.curvesSmall.nonempty_arrowIso_isomFunctorProjection`). -/
 theorem isQuasiCompact_relocalizeToYoneda_isomSpace_of
     (hqc : Space.IsQuasiCompact B integerBase hZ (CurveFamily.isomFunctorProjection
-      (ShrinkHoms.fromShrinkHoms y₁.1 : CurveFamily B hZ)
-      (ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ)
-      ((ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ).toBase.hom ≫
-        yoneda.map (eqToHom (y₂.2.trans y₁.2.symm))))) :
+      (ShrinkHoms.fromShrinkHoms y₁.val : CurveFamily B hZ)
+      (ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ)
+      ((ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ).toBase.hom ≫
+        yoneda.map (eqToHom (y₂.property.trans y₁.property.symm))))) :
     Space.IsQuasiCompact B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
       (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)) := by
   have h' : Space.IsQuasiCompact B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
       (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-        yoneda.map (eqToHom y₁.2.symm)) :=
+        yoneda.map (eqToHom y₁.property.symm)) :=
     Space.isQuasiCompact_of_arrowIso B integerBase hZ _ _ (isomRelIsoIsomFunctor y₁ y₂).inv (𝟙 _)
       (isomRelIsoIsomFunctor_inv_comp_projection y₁ y₂) hqc
   exact (Space.isQuasiCompact_comp_isIso_iff B integerBase hZ _
-    (yoneda.map (eqToHom y₁.2.symm))).1 h'
+    (yoneda.map (eqToHom y₁.property.symm))).1 h'
 
 end curvesSmall
 

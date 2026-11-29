@@ -446,17 +446,17 @@ private theorem exists_dense_affineOpen (X : Scheme.{u})
     ∃ U : X.Opens, IsAffineOpen U ∧ Dense (U : Set X) := by
   classical
   let : Finite (irreducibleComponents X) := hfinite.to_subtype
-  let η : irreducibleComponents X → X := fun Z => Z.2.1.genericPoint
-  have hη (Z : irreducibleComponents X) : IsGenericPoint (η Z) Z.1 :=
-    Z.2.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ Z.2)
+  let η : irreducibleComponents X → X := fun Z => Z.property.1.genericPoint
+  have hη (Z : irreducibleComponents X) : IsGenericPoint (η Z) Z.val :=
+    Z.property.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents _ Z.property)
   obtain ⟨U, hU, hηU⟩ := AlgebraicGeometry.exists_affine_open_containing_generic_points
-    (fun Z : irreducibleComponents X => Z.1) (fun Z => Z.2) Subtype.val_injective η hη
+    (fun Z : irreducibleComponents X => Z.val) (fun Z => Z.property) Subtype.val_injective η hη
   refine ⟨U, hU, ?_⟩
   intro x
   have hx : x ∈ irreducibleComponent x := mem_irreducibleComponent
   let Z : irreducibleComponents X := ⟨irreducibleComponent x,
     irreducibleComponent_mem_irreducibleComponents x⟩
-  have hZ : Z.1 ⊆ closure (U : Set X) := by
+  have hZ : Z.val ⊆ closure (U : Set X) := by
     rw [← (hη Z).def]
     exact closure_mono (Set.singleton_subset_iff.mpr (hηU Z))
   exact hZ hx
@@ -469,26 +469,26 @@ private theorem denseRange_fst_of_isPullback
     {p : P ⟶ A} {q : P ⟶ D} {i : A ⟶ X} {j : D ⟶ X}
     (sq : IsPullback p q i j)
     (hi : AlgebraicGeometry.Space.IsOpenImmersion B S hS i.hom)
-    (hj : letI := AlgebraicGeometry.Space.pointTopology B S hS X.1
-      DenseRange (AlgebraicGeometry.Space.pointsMap B S hS D.1 j.hom)) :
-    letI := AlgebraicGeometry.Space.pointTopology B S hS A.1
-    DenseRange (AlgebraicGeometry.Space.pointsMap B S hS P.1 p.hom) := by
-  let := AlgebraicGeometry.Space.pointTopology B S hS X.1
-  let := AlgebraicGeometry.Space.pointTopology B S hS A.1
+    (hj : letI := AlgebraicGeometry.Space.pointTopology B S hS X.obj
+      DenseRange (AlgebraicGeometry.Space.pointsMap B S hS D.obj j.hom)) :
+    letI := AlgebraicGeometry.Space.pointTopology B S hS A.obj
+    DenseRange (AlgebraicGeometry.Space.pointsMap B S hS P.obj p.hom) := by
+  let := AlgebraicGeometry.Space.pointTopology B S hS X.obj
+  let := AlgebraicGeometry.Space.pointTopology B S hS A.obj
   have hpre := hj.preimage
     (isOpenEmbedding_pointsMap B S hS A.property X.property i.hom hi).isOpenMap
-  have heq : (AlgebraicGeometry.Space.pointsMap B S hS A.1 i.hom) ⁻¹'
-        Set.range (AlgebraicGeometry.Space.pointsMap B S hS D.1 j.hom) =
-      Set.range (AlgebraicGeometry.Space.pointsMap B S hS P.1 p.hom) := by
+  have heq : (AlgebraicGeometry.Space.pointsMap B S hS A.obj i.hom) ⁻¹'
+        Set.range (AlgebraicGeometry.Space.pointsMap B S hS D.obj j.hom) =
+      Set.range (AlgebraicGeometry.Space.pointsMap B S hS P.obj p.hom) := by
     ext a
     constructor
     · rintro ⟨d, hd⟩
       obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Space.exists_point_of_isPullback B S hS sq a d hd.symm
       exact ⟨z, hz⟩
     · rintro ⟨z, rfl⟩
-      refine ⟨AlgebraicGeometry.Space.pointsMap B S hS P.1 q.hom z, ?_⟩
+      refine ⟨AlgebraicGeometry.Space.pointsMap B S hS P.obj q.hom z, ?_⟩
       rw [← pointsMap_comp_apply, ← pointsMap_comp_apply]
-      exact congrArg (fun t => AlgebraicGeometry.Space.pointsMap B S hS P.1 t z)
+      exact congrArg (fun t => AlgebraicGeometry.Space.pointsMap B S hS P.obj t z)
         (congrArg (fun t => t.hom) sq.w.symm)
   rwa [heq] at hpre
 
@@ -566,7 +566,7 @@ theorem exists_dense_affine_openImmersion
     TopologicalSpace.NoetherianSpace.isCompact _⟩
   obtain ⟨O, hO, hd⟩ := exists_dense_affineOpen Qs
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
-  let Osite : B.Schemes := ⟨O.toScheme, (Scheme.size_coe_opens_le _ O).trans_lt Q.left.2⟩
+  let Osite : B.Schemes := ⟨O.toScheme, (Scheme.size_coe_opens_le _ O).trans_lt Q.left.property⟩
   let jleft : Osite ⟶ Q.left := ObjectProperty.homMk O.ι
   let D : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (jleft ≫ Q.hom)
   let j : D ⟶ Q := Over.homMk jleft

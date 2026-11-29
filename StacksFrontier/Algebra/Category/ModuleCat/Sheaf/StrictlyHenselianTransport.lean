@@ -30,11 +30,11 @@ polynomial maps along `q` turns a point of `q(rootLocus)` into a root.
 
 ## Main results
 
-* `AlgebraicGeometry.RingedTopos.isLocalRing_map_of_isUnit_or_isUnit_one_sub`: `q(O_X)` is
+* `AlgebraicGeometry.RingedSite.isLocalRing_map_of_isUnit_or_isUnit_one_sub`: `q(O_X)` is
   local.
-* `AlgebraicGeometry.RingedTopos.exists_root_map_of_local_roots`: local roots of a polynomial
+* `AlgebraicGeometry.RingedSite.exists_root_map_of_local_roots`: local roots of a polynomial
   with universal coefficients give roots in `q(O_X)`.
-* `AlgebraicGeometry.RingedTopos.strictlyHenselianLocalRing_map`: `q(O_X)` is strictly
+* `AlgebraicGeometry.RingedSite.strictlyHenselianLocalRing_map`: `q(O_X)` is strictly
   henselian.
 
 ## References
@@ -190,11 +190,11 @@ theorem exists_map_inl_or_map_inr {D : Type*} [Category D] (q : D ⥤ Type t) {A
 
 end CategoryTheory.Sheaf
 
-namespace AlgebraicGeometry.RingedTopos
+namespace AlgebraicGeometry.RingedSite
 
 open CategoryTheory.Sheaf
 
-variable (X : RingedTopos.{v, u, w}) [X.J.HasSheafCompose (forget RingCat.{w})]
+variable (X : RingedSite.{u, v, w}) [X.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -242,7 +242,7 @@ left adjoint.  If the ring `q(O_X)` is nonzero, it is local.
 
 The morphism `O^* ⨿ O^* ⟶ O`, `(u, v) ↦ (u, 1 - v)`, is locally surjective, hence an epimorphism;
 `q` carries it to a surjection and preserves the coproduct, and carries `O^*` to the units of
-`q(O_X)` (`AlgebraicGeometry.RingedTopos.isUnit_iff_exists_map_unitsIncl`). -/
+`q(O_X)` (`AlgebraicGeometry.RingedSite.isUnit_iff_exists_map_unitsIncl`). -/
 theorem isLocalRing_map_of_isUnit_or_isUnit_one_sub [HasBinaryCoproduct (units X) (units X)]
     [q.IsLeftAdjoint] [Nontrivial (q.obj (ringSheaf (ringStructureSheaf X)))]
     (hloc : ∀ (W : X.C) (a : X.O.obj.obj (op W)), ∃ T : Sieve W, T ∈ X.J W ∧
@@ -257,17 +257,17 @@ theorem isLocalRing_map_of_isUnit_or_isUnit_one_sub [HasBinaryCoproduct (units X
     refine ⟨T, hT, fun W' i hi ↦ ?_⟩
     set F := sectionsFunctor X.J (op W')
     rcases hTs i hi with ⟨v, hv⟩ | ⟨v, hv⟩
-    · refine ⟨F.map coprod.inl (unitsMk X (op W') (v.1 : F.obj (ringSheaf (ringStructureSheaf X)))
-        v.2 v.3), ?_⟩
+    · refine ⟨F.map coprod.inl (unitsMk X (op W') (v.val : F.obj (ringSheaf (ringStructureSheaf X)))
+        v.inv v.val_inv), ?_⟩
       change F.map (unitsOrOneSub X) (F.map coprod.inl _) = _
       rw [← F.map_comp_apply, unitsOrOneSub, coprod.inl_desc]
       exact hv
-    · refine ⟨F.map coprod.inr (unitsMk X (op W') (v.1 : F.obj (ringSheaf (ringStructureSheaf X)))
-        v.2 v.3), ?_⟩
+    · refine ⟨F.map coprod.inr (unitsMk X (op W') (v.val : F.obj (ringSheaf (ringStructureSheaf X)))
+        v.inv v.val_inv), ?_⟩
       change F.map (unitsOrOneSub X) (F.map coprod.inr _) = _
       rw [← F.map_comp_apply, unitsOrOneSub, coprod.inr_desc, F.map_comp_apply,
         sectionsFunctor_map_oneSubHom]
-      change 1 - (v.1 : X.O.obj.obj (op W')) = (X.O.obj.map i.op) s
+      change 1 - (v.val : X.O.obj.obj (op W')) = (X.O.obj.map i.op) s
       rw [hv]
       exact (congrArg (1 - ·) (((X.O.obj.map i.op).hom.map_sub 1 s).trans
         (congrArg (· - _) (X.O.obj.map i.op).hom.map_one))).trans (sub_sub_cancel _ _)
@@ -383,7 +383,7 @@ theorem map_rootPolyHom_of_rootLocus (P : Sheaf X.J (Type w) ⥤ Type t) [Preser
 
 /-- A point `(n, a)` of `N × O` at which `F` vanishes and `E` is a unit of `O` comes, after a
 finite-limit preserving functor `P` to sets, from a point of the root locus over `n`. -/
-private theorem exists_rootLocus_of_eq {X : RingedTopos.{v, u, w}}
+private theorem exists_rootLocus_of_eq {X : RingedSite.{u, v, w}}
     [X.J.HasSheafCompose (forget RingCat.{w})] (F E : (MvPolynomial ι (ULift.{w} ℤ))[X])
     (p : MvPolynomial ι (ULift.{w} ℤ)) (P : Sheaf X.J (Type w) ⥤ Type t)
     [PreservesFiniteLimits P] (n : P.obj (unitLocus X p))
@@ -419,7 +419,7 @@ theorem exists_rootLocus_of (P : Sheaf X.J (Type w) ⥤ Type t) [PreservesFinite
   exact exists_rootLocus_of_eq F E p P n a u (hF.trans (map_ringZeroHom_apply X P _).symm) hu.symm
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
-/-- `AlgebraicGeometry.RingedTopos.map_coeffPolyHom` on sections, computed in the ring of
+/-- `AlgebraicGeometry.RingedSite.map_coeffPolyHom` on sections, computed in the ring of
 sections. -/
 theorem sectionsFunctor_map_coeffPolyHom (W : X.Cᵒᵖ)
     (z : (sectionsFunctor X.J W).obj (coeffSheaf X ι)) :
@@ -432,7 +432,7 @@ theorem sectionsFunctor_map_coeffPolyHom (W : X.Cᵒᵖ)
   exact map_evalULiftInt (sectionsEvalRingHom (R := ringStructureSheaf X) W z) _ p
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
-/-- `AlgebraicGeometry.RingedTopos.map_rootPolyHom` on sections, computed in the ring of
+/-- `AlgebraicGeometry.RingedSite.map_rootPolyHom` on sections, computed in the ring of
 sections. -/
 theorem sectionsFunctor_map_rootPolyHom (W : X.Cᵒᵖ) (G : (MvPolynomial ι (ULift.{w} ℤ))[X])
     (z : (sectionsFunctor X.J W).obj (rootCandidates X p)) :
@@ -445,7 +445,7 @@ theorem sectionsFunctor_map_rootPolyHom (W : X.Cᵒᵖ) (G : (MvPolynomial ι (U
   exact map_eval₂_evalULiftInt (sectionsEvalRingHom (R := ringStructureSheaf X) W z) _ G _
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
-/-- `AlgebraicGeometry.RingedTopos.exists_rootLocus_of` on sections, with the ring of
+/-- `AlgebraicGeometry.RingedSite.exists_rootLocus_of` on sections, with the ring of
 sections. -/
 theorem exists_rootLocus_of_sections (W : X.Cᵒᵖ)
     (n : (sectionsFunctor X.J W).obj (unitLocus X p)) (a : X.O.obj.obj W)
@@ -458,7 +458,8 @@ theorem exists_rootLocus_of_sections (W : X.Cᵒᵖ)
       (sectionsFunctor X.J W).map (rootLocusπ X F E p) r = n := by
   obtain ⟨v, hv⟩ := hE
   exact exists_rootLocus_of_eq F E p (sectionsFunctor X.J W : Sheaf X.J (Type w) ⥤ Type w) n a
-    (unitsMk X W (v.1 : (sectionsFunctor X.J W).obj (ringSheaf (ringStructureSheaf X))) v.2 v.3)
+    (unitsMk X W (v.val : (sectionsFunctor X.J W).obj (ringSheaf (ringStructureSheaf X))) v.inv
+        v.val_inv)
     hF hv.symm
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -514,7 +515,7 @@ theorem isLocallySurjective_rootLocusπ
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **Local roots give roots after a left-exact left adjoint.** Under the hypothesis of
-`AlgebraicGeometry.RingedTopos.isLocallySurjective_rootLocusπ`, for every family `x` of
+`AlgebraicGeometry.RingedSite.isLocallySurjective_rootLocusπ`, for every family `x` of
 elements of the transported ring `q(O)` at which `p` is invertible, the polynomial `F` with
 coefficients evaluated at `x` has a root at which `E` is invertible.
 
@@ -573,14 +574,14 @@ sets which is a left adjoint, with `q(O_X)` nonzero.  Suppose that
 
 Then the ring `q(O_X)` is strictly henselian.
 
-It is local by `AlgebraicGeometry.RingedTopos.isLocalRing_map_of_isUnit_or_isUnit_one_sub`.  For
+It is local by `AlgebraicGeometry.RingedSite.isLocalRing_map_of_isUnit_or_isUnit_one_sub`.  For
 the root criterion `strictlyHenselianLocalRing_of_exists_root`, write `f` and `g` as
 specializations of the universal monic polynomial `F` of degree `d` and the universal polynomial
 `G` of degree at most `m`; `AdjoinRoot.exists_coeffs_not_isNilpotent_iff` cuts out the
 non-nilpotence of `G F'` by finitely many universal coefficients `cᵢ`, one of which specializes
 to a unit of `q(O_X)` because the residue field of `q(O_X)` is such a point.  Then `hroot`, with
 `c` the specialization of that `cᵢ`, is exactly the hypothesis of
-`AlgebraicGeometry.RingedTopos.exists_root_map_of_local_roots`. -/
+`AlgebraicGeometry.RingedSite.exists_root_map_of_local_roots`. -/
 theorem strictlyHenselianLocalRing_map (q : Sheaf X.J (Type w) ⥤ Type w) [PreservesFiniteLimits q]
     [q.IsLeftAdjoint] [HasBinaryCoproduct (units X) (units X)]
     [Nontrivial (q.obj (ringSheaf (ringStructureSheaf X)))]
@@ -631,5 +632,5 @@ theorem strictlyHenselianLocalRing_map (q : Sheaf X.J (Type w) ⥤ Type w) [Pres
 
 end StrictlyHenselian
 
-end AlgebraicGeometry.RingedTopos
+end AlgebraicGeometry.RingedSite
 

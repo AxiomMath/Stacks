@@ -33,6 +33,10 @@ schemes `g : Y ⟶ X`, the function `a` going to its pullback `g^* a`.
   restriction along `g` carries `δ a` to `δ (g^* a)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite AlgebraicGeometry

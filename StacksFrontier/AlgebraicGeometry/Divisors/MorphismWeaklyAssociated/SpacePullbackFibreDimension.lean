@@ -157,14 +157,15 @@ associated to `G`, `f` is flat at `x`, and the local ring of the fibre of `f` at
 dimension zero (Stacks 04NM), then `x` is weakly associated to `f^*G`. -/
 @[stacks 0CUA "for an arbitrary 𝒪_Y-module G; the source takes G quasi-coherent"]
 theorem isWeaklyAssociatedPoint_modulePullback_of_hasFiberLocalRingDimension (f : X ⟶ Y)
-    (G : Modules.{u, u} B S hS Y.1 Y.2) (x : points B S hS X.1)
-    (hG : IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.1 f.hom x))
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (x : points B S hS X.obj)
+    (hG : IsWeaklyAssociatedPoint B S hS Y G (pointsMap B S hS X.obj f.hom x))
     (hflat : IsFlatAt B S hS f.hom x)
-    (hdim : HasFiberLocalRingDimension 0 B S hS X.2 Y.2 f.hom x) :
+    (hdim : HasFiberLocalRingDimension 0 B S hS X.property Y.property f.hom x) :
     IsWeaklyAssociatedPoint B S hS X ((modulePullback B S hS f).obj G) x := by
   obtain ⟨xbar, rfl⟩ := exists_geometricPoint_liesOver B S hS x
   exact isWeaklyAssociatedPoint_modulePullback B S hS f xbar.image xbar rfl hflat G
-    (radical_map_maximalIdeal_etaleLocalRingMap_eq_of_hasFiberLocalRingDimension B S hS X.2 Y.2
+    (radical_map_maximalIdeal_etaleLocalRingMap_eq_of_hasFiberLocalRingDimension B S hS X.property
+        Y.property
       f.hom xbar hdim) hG
 
 end AlgebraicGeometry.Space

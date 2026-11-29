@@ -164,7 +164,7 @@ theorem isAffineFlatProperFinitePresentationSheaf_of_isFppfSheaf
       Scheme.fppfPrecoverage ((BigHOver.toScheme B S hS).obj X) := by
     rw [PreZeroHypercover.presieve₀, Scheme.fppfPrecoverage,
       Scheme.ofArrows_mem_precoverage_iff]
-    exact ⟨fun x ↦ ⟨PUnit.unit, hsurj.1 x⟩, fun _ ↦ ⟨hflat, hfp.1⟩⟩
+    exact ⟨fun x ↦ ⟨PUnit.unit, hsurj.surj x⟩, fun _ ↦ ⟨hflat, hfp.1⟩⟩
   have hFor := isSheafFor_of_mem_fppfPrecoverage B S hS F hF
     (PreZeroHypercover.singleton.{u + 1} f) hE
   rwa [PreZeroHypercover.presieve₀_singleton] at hFor

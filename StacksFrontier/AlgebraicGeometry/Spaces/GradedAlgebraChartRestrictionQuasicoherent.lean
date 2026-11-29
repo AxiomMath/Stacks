@@ -63,8 +63,8 @@ This is the étale-to-Zariski direction of Descent, Stacks 03DX, in the form
 `AlgebraicGeometry.Space.isQuasicoherent_restrictToChartScheme`, read for a homogeneous piece. -/
 theorem isQuasicoherent_restrictToChartScheme_piece {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra (structureRingSheaf B S hS X))
-    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (V : SmallEtale B S hS X.1) (n : ℤ) :
-    (restrictToChartScheme B S hS X.1 X.2 (A.piece n) V).IsQuasicoherent :=
+    (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (V : SmallEtale B S hS X.obj) (n : ℤ) :
+    (restrictToChartScheme B S hS X.obj X.property (A.piece n) V).IsQuasicoherent :=
   isQuasicoherent_restrictToChartScheme B S hS X (A.piece n) (hA n) V
 
 /-! ### The chart restriction -/
@@ -74,10 +74,10 @@ graded algebra whose homogeneous pieces are quasi-coherent on the small étale s
 01NN on the chart.  This is `AlgebraicGeometry.Space.relativeProjChartAlgebra`. -/
 def relativeProjChartAlgebraOfQc {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra (structureRingSheaf B S hS X))
-    (V : SmallEtale B S hS X.1)
-    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.1)ᵒᵖ) (a : (A.piece i).val.obj W)
+    (V : SmallEtale B S hS X.obj)
+    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (A.piece i).val.obj W)
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
-    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.1)ᵒᵖ)
+    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
     (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) :
     SheafGradedAlgebra (chartScheme V) :=
@@ -87,19 +87,20 @@ def relativeProjChartAlgebraOfQc {X : AlgebraicSpaces B S hS}
 `𝒜`. -/
 theorem relativeProjChartAlgebraOfQc_piece {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra (structureRingSheaf B S hS X))
-    (V : SmallEtale B S hS X.1)
-    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.1)ᵒᵖ) (a : (A.piece i).val.obj W)
+    (V : SmallEtale B S hS X.obj)
+    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (A.piece i).val.obj W)
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
-    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.1)ᵒᵖ)
+    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
     (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (n : ℤ) :
     (relativeProjChartAlgebraOfQc B S hS A V hcomm hneg hA).piece n =
-      restrictToChartScheme B S hS X.1 X.2 (A.piece n) V :=
+      restrictToChartScheme B S hS X.obj X.property (A.piece n) V :=
   rfl
 
 /-! ### The chart restriction of Situation 0849 -/
 
-variable (s : RelativeProjSituation.{u, u}) (V : SmallEtale s.site s.base s.containsBase s.space.1)
+variable (s : RelativeProjSituation.{u, u}) (V : SmallEtale s.site s.base s.containsBase
+    s.space.obj)
 
 /-- **The restriction of Situation 0849's graded algebra to an étale scheme chart**, under
 Situation 0849 alone: Situation 01NN on the chart, with no hypothesis beyond the situation.
@@ -112,7 +113,7 @@ def relativeProjChartSheafAlgebraOfSituation : SheafGradedAlgebra (chartScheme V
 `𝒜`. -/
 theorem relativeProjChartSheafAlgebraOfSituation_piece (n : ℤ) :
     (relativeProjChartSheafAlgebraOfSituation s V).piece n =
-      restrictToChartScheme s.site s.base s.containsBase s.space.1 s.space.2
+      restrictToChartScheme s.site s.base s.containsBase s.space.obj s.space.property
         (s.algebra.piece n) V :=
   rfl
 
@@ -131,7 +132,7 @@ theorem relativeProjChartSituationOfSituation_base :
 /-- The homogeneous pieces of that situation are the module restrictions of the pieces of `𝒜`. -/
 theorem relativeProjChartSituationOfSituation_algebra_piece (n : ℤ) :
     (relativeProjChartSituationOfSituation s V).algebra.piece n =
-      restrictToChartScheme s.site s.base s.containsBase s.space.1 s.space.2
+      restrictToChartScheme s.site s.base s.containsBase s.space.obj s.space.property
         (s.algebra.piece n) V :=
   rfl
 

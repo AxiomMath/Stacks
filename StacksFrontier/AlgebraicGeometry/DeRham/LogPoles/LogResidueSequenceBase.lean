@@ -64,7 +64,6 @@ open scoped ZeroObject
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf
 
 namespace AlgebraicGeometry.Scheme.Hom
 

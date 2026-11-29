@@ -81,7 +81,7 @@ theorem singleFunctors_shiftIso_inv_comp_shift_mkHomFromSingle (K : CochainCompl
     shiftFunctor_obj_X', HomologicalComplex.singleObjXIsoOfEq, eqToIso.hom, Int.reduceAdd,
     HomologicalComplex.XIsoOfEq, eqToIso.inv, shiftFunctorCompIsoId, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, HomologicalComplex.comp_f, shiftFunctor_map_f', add_neg_cancel,
-    ↓reduceDIte, eqToHom_refl, Category.comp_id, shiftFunctorAdd'_inv_app_f', eqToIso_refl,
+    ↓reduceDIte, Category.comp_id, shiftFunctorAdd'_inv_app_f', eqToIso_refl,
     Iso.refl_hom, shiftFunctorZero_hom_app_f]
   have e : ((singleFunctor V 1).obj Z).X 1 =
       ((CategoryTheory.shiftFunctor (CochainComplex V ℤ) (-1)).obj

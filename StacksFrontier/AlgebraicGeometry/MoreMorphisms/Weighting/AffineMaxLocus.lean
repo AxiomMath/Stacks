@@ -246,8 +246,8 @@ private theorem isAffineOpen_of_finite_closed_cover
   have : Surjective (Sigma.desc j') := by
     constructor
     intro y
-    obtain ⟨index, z, hz⟩ := hcover y.1
-    obtain ⟨z', hz'⟩ := exists_morphismRestrict_apply_eq (j index) U y.2 hz
+    obtain ⟨index, z, hz⟩ := hcover y.val
+    obtain ⟨z', hz'⟩ := exists_morphismRestrict_apply_eq (j index) U y.property hz
     refine ⟨Sigma.ι Z' index z', ?_⟩
     change (Sigma.ι Z' index ≫ Sigma.desc j') _ = y
     rw [Sigma.ι_comp_desc]
@@ -299,7 +299,7 @@ private lemma isAffineOpen_maxLocus_of_finite_closed_cover
     have hmem : (⟨point, hpoint⟩ : U.toScheme) ∈ Set.range ((j index ≫ f) ∣_ U) := by
       rw [hrange]; trivial
     obtain ⟨z, hz⟩ := hmem
-    exact ⟨z.1, (morphismRestrict_base_coe _ _ z).symm.trans (congrArg Subtype.val hz)⟩
+    exact ⟨z.val, (morphismRestrict_base_coe _ _ z).symm.trans (congrArg Subtype.val hz)⟩
   let W : Y.Opens := ⨅ index, V index
   have hW : IsAffineOpen W := by
     apply IsAffineOpen.iInf
@@ -327,7 +327,7 @@ private lemma isAffineOpen_maxLocus_of_finite_closed_cover
         (morphismRestrict_comp (j index) f W).symm]
       exact hfin
     · intro point
-      obtain ⟨index, z, hz⟩ := hcover point.1
+      obtain ⟨index, z, hz⟩ := hcover point.val
       exact ⟨index, exists_morphismRestrict_apply_eq _ _ point.property hz⟩
   have hwW : IsWeighting (f ∣_ W) (w ∘ (f ⁻¹ᵁ W).ι) :=
     IsWeighting.comp_of_isPullback hw (isPullback_morphismRestrict f W).flip
@@ -383,19 +383,19 @@ private theorem isAffineOpen_maxLocus_of_section_envelope
       change pullback.fst e (sections index) ≫ f = pullback.snd e (sections index)
       rw [← hep, pullback.condition_assoc, (hsections index).2, Category.comp_id]
     let selected := {index : ι // genericPoint Y ∈ Set.range (q index)}
-    have hopen (index : selected) : IsOpenImmersion (j index.1 ≫ f) := by
+    have hopen (index : selected) : IsOpenImmersion (j index.val ≫ f) := by
       rw [hqeq]
-      have := hq index.1
-      have : IsAffine (Z index.1) := isAffine_of_isAffineHom (j index.1)
+      have := hq index.val
+      have : IsAffine (Z index.val) := isAffine_of_isAffineHom (j index.val)
       exact isOpenImmersion_of_isImmersion_of_denseRange _
-        (denseRange_of_genericPoint_mem_range _ index.2)
+        (denseRange_of_genericPoint_mem_range _ index.property)
     have hselectedCover : ∀ x : X, ∃ index : selected,
-        ∃ z : Z index.1, j index.1 z = x := by
+        ∃ z : Z index.val, j index.val z = x := by
       apply covers_of_generic_fiber_cover f hfopen
-        (fun index : selected ↦ Z index.1) (fun index ↦ j index.1)
+        (fun index : selected ↦ Z index.val) (fun index ↦ j index.val)
       · intro index
-        have := hj index.1
-        exact (j index.1).isClosedMap.isClosed_range
+        have := hj index.val
+        exact (j index.val).isClosedMap.isClosed_range
       · intro x hx
         obtain ⟨index, y, hy⟩ := hcover (e x)
         obtain ⟨z, hzx, _⟩ := Scheme.Pullback.exists_preimage_pullback x y hy.symm
@@ -408,9 +408,9 @@ private theorem isAffineOpen_maxLocus_of_section_envelope
         obtain ⟨index, _, _⟩ := hselectedCover x
         exact ⟨index⟩
       exact isAffineOpen_maxLocus_of_finite_closed_cover f w hw U hfinite d hU hnonempty
-        (fun index : selected ↦ Z index.1) (fun index ↦ j index.1)
-        (fun index ↦ hj index.1) hopen
-        (fun index ↦ ⟨genericPoint Y, by simpa only [hqeq] using index.2⟩)
+        (fun index : selected ↦ Z index.val) (fun index ↦ j index.val)
+        (fun index ↦ hj index.val) hopen
+        (fun index ↦ ⟨genericPoint Y, by simpa only [hqeq] using index.property⟩)
         hselectedCover
     · have : IsEmpty X := not_nonempty_iff.mp hX
       have hzero : ∀ y : Y, separableDegreeWeightedFiberSum f w y = 0 := fun y ↦
@@ -511,10 +511,10 @@ private theorem exists_integral_closed_cover
   have : Finite ι := NoetherianSpace.finite_irreducibleComponents.to_subtype
   let I (index : ι) : Y.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal
-      ⟨index.1, isClosed_of_mem_irreducibleComponents _ index.2⟩
+      ⟨index.val, isClosed_of_mem_irreducibleComponents _ index.property⟩
   let Z (index : ι) := (I index).subscheme
   let j (index : ι) : Z index ⟶ Y := (I index).subschemeι
-  have hrange (index : ι) : Set.range (j index) = index.1 :=
+  have hrange (index : ι) : Set.range (j index) = index.val :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
   refine ⟨ι, inferInstance, Z, j, ?_, ?_⟩
   · intro index
@@ -522,7 +522,7 @@ private theorem exists_integral_closed_cover
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     have : IrreducibleSpace (Z index) :=
       Scheme.IdealSheafData.irreducibleSpace_subscheme Y (I index)
-        ((hrange index).symm ▸ index.2.1)
+        ((hrange index).symm ▸ index.property.1)
     exact ⟨isAffine_of_isAffineHom (j index),
       isIntegral_of_irreducibleSpace_of_isReduced _, inferInstance⟩
   · intro y

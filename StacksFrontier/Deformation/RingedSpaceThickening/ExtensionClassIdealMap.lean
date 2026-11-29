@@ -111,9 +111,14 @@ theorem mkHom_comp_triangle_mor₃ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M 
     HomologicalComplex.mkHomFromDouble_f₀ _ _ _ _ _ _
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, hψ, h₀]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, hinl]
-  simp [HomologicalComplex.single_map_f_self,
-    shiftFunctorObjXIso, HomologicalComplex.singleObjXSelf, HomologicalComplex.XIsoOfEq,
-    HomologicalComplex.singleObjXIsoOfEq]
+  simp only [Int.reduceNeg, shiftFunctor_obj_X', Int.reduceAdd, HomologicalComplex.singleObjXSelf,
+    HomologicalComplex.singleObjXIsoOfEq, eqToIso_refl, Iso.refl_hom, Iso.refl_inv,
+    shiftFunctor_obj_X, shiftFunctorObjXIso, HomologicalComplex.XIsoOfEq, Preadditive.comp_neg,
+    Category.comp_id, Category.id_comp, Functor.comp_obj, NatIso.ofComponents.app,
+    HomologicalComplex.neg_f_apply, HomologicalComplex.comp_f,
+    HomologicalComplex.Hom.isoOfComponents_inv_f, shiftFunctor_map_f',
+    HomologicalComplex.single_map_f_self, neg_inj]
+  exact (Category.id_comp _).symm
 
 /-- The chain map from a complex concentrated in degree `-1` into the two-term complex
 `HomologicalComplex.double d` with `d` in degrees `-1` and `0`, given by a map `a` into the degree

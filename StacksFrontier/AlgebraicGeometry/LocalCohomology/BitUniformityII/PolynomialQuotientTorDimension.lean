@@ -87,11 +87,11 @@ noncomputable def quotientMulMonomial (n : ℕ) (s : degreeMonomials r n) :
     (MvPolynomial (Fin r) A ⧸ idealOfVars (Fin r) A) →ₗ[MvPolynomial (Fin r) A]
       (MvPolynomial (Fin r) A ⧸ idealOfVars (Fin r) A ^ (n + 1)) :=
   Submodule.liftQ _ ((idealOfVars (Fin r) A ^ (n + 1)).mkQ ∘ₗ
-      LinearMap.mulRight (MvPolynomial (Fin r) A) (monomial s.1 1)) (by
+      LinearMap.mulRight (MvPolynomial (Fin r) A) (monomial s.val 1)) (by
     intro a ha
     rw [LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.mulRight_apply,
       Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, pow_succ']
-    exact Ideal.mul_mem_mul ha (monomial_mem_pow_idealOfVars (mem_degreeMonomials.1 s.2)))
+    exact Ideal.mul_mem_mul ha (monomial_mem_pow_idealOfVars (mem_degreeMonomials.1 s.property)))
 
 /-- The map `(R/(x))^{monomials of degree n} ⟶ R/(x)ⁿ⁺¹`, `(cₛ) ↦ ∑ cₛ xˢ`. -/
 noncomputable def sumMulMonomial (n : ℕ) :
@@ -110,9 +110,9 @@ variable {A r}
 /-- On classes of polynomials `aₛ`, `sumMulMonomial` is the class of `∑ aₛ xˢ`. -/
 theorem sumMulMonomial_mk (n : ℕ) (a : degreeMonomials r n → MvPolynomial (Fin r) A) :
     sumMulMonomial A r n (fun s => Submodule.Quotient.mk (a s)) =
-      Submodule.Quotient.mk (∑ s, a s * monomial s.1 1) := by
+      Submodule.Quotient.mk (∑ s, a s * monomial s.val 1) := by
   rw [sumMulMonomial, LinearMap.sum_apply]
-  change _ = (Submodule.mkQ _) (∑ s, a s * monomial s.1 1)
+  change _ = (Submodule.mkQ _) (∑ s, a s * monomial s.val 1)
   rw [map_sum]
   rfl
 
@@ -122,7 +122,7 @@ private theorem exists_eq_mk_and_sumMulMonomial_eq_mk (n : ℕ)
     (c : degreeMonomials r n → MvPolynomial (Fin r) A ⧸ idealOfVars (Fin r) A) :
     ∃ a : degreeMonomials r n → MvPolynomial (Fin r) A,
       c = (fun s => Submodule.Quotient.mk (a s)) ∧
-        sumMulMonomial A r n c = Submodule.Quotient.mk (∑ s, a s * monomial s.1 1) := by
+        sumMulMonomial A r n c = Submodule.Quotient.mk (∑ s, a s * monomial s.val 1) := by
   choose a ha using fun s => Submodule.Quotient.mk_surjective _ (c s)
   obtain rfl : c = fun s => Submodule.Quotient.mk (a s) := funext fun s => (ha s).symm
   exact ⟨a, rfl, sumMulMonomial_mk n a⟩
@@ -135,15 +135,15 @@ theorem sumMulMonomial_injective (n : ℕ) : Function.Injective (sumMulMonomial 
   rw [hc'', Submodule.Quotient.mk_eq_zero] at hc
   funext s₀
   rw [hc', Pi.zero_apply, Submodule.Quotient.mk_eq_zero]
-  have hs₀ := mem_degreeMonomials.1 s₀.2
-  have h := (mem_pow_idealOfVars_iff' (n + 1) _).1 hc s₀.1 (by omega)
+  have hs₀ := mem_degreeMonomials.1 s₀.property
+  have h := (mem_pow_idealOfVars_iff' (n + 1) _).1 hc s₀.val (by omega)
   rw [coeff_sum, Fintype.sum_eq_single s₀] at h
   · rw [coeff_mul_monomial', ite_eq_left le_rfl, tsub_self, mul_one] at h
     exact mem_idealOfVars_of_coeff_zero h
   · intro s hs
     rw [coeff_mul_monomial']
     exact ite_eq_right fun hle => hs (Subtype.ext (eq_of_le_of_degree_eq hle
-      (by rw [mem_degreeMonomials.1 s.2, hs₀])))
+      (by rw [mem_degreeMonomials.1 s.property, hs₀])))
 
 /-- The composite `(R/(x))^{monomials of degree n} ⟶ R/(x)ⁿ⁺¹ ⟶ R/(x)ⁿ` is zero. -/
 theorem quotientPowSucc_sumMulMonomial (n : ℕ) :
@@ -154,7 +154,7 @@ theorem quotientPowSucc_sumMulMonomial (n : ℕ) :
   change (Submodule.Quotient.mk _ : _ ⧸ idealOfVars (Fin r) A ^ n) = 0
   rw [Submodule.Quotient.mk_eq_zero]
   exact Submodule.sum_mem _ fun s _ =>
-    Ideal.mul_mem_left _ _ (monomial_mem_pow_idealOfVars (mem_degreeMonomials.1 s.2))
+    Ideal.mul_mem_left _ _ (monomial_mem_pow_idealOfVars (mem_degreeMonomials.1 s.property))
 
 /-- The kernel of `R/(x)ⁿ⁺¹ ⟶ R/(x)ⁿ` is contained in the image of `sumMulMonomial`. -/
 theorem ker_quotientPowSucc_le (n : ℕ) :
@@ -163,10 +163,10 @@ theorem ker_quotientPowSucc_le (n : ℕ) :
   obtain ⟨q, rfl⟩ := Submodule.Quotient.mk_surjective _ y
   replace hy : (Submodule.Quotient.mk q : _ ⧸ idealOfVars (Fin r) A ^ n) = 0 := hy
   rw [Submodule.Quotient.mk_eq_zero] at hy
-  refine ⟨fun s => Submodule.Quotient.mk (C (q.coeff s.1)), ?_⟩
+  refine ⟨fun s => Submodule.Quotient.mk (C (q.coeff s.val)), ?_⟩
   rw [sumMulMonomial_mk, Submodule.Quotient.eq]
   refine (mem_pow_idealOfVars_iff' (n + 1) _).2 fun t ht => ?_
-  rw [coeff_sub, coeff_sum]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_sum]
   simp only [C_mul_monomial, mul_one, coeff_monomial]
   by_cases htn : t.degree = n
   · rw [Fintype.sum_eq_single ⟨t, mem_degreeMonomials.2 htn⟩]
@@ -177,7 +177,7 @@ theorem ker_quotientPowSucc_le (n : ℕ) :
     · intro s _
       rw [ite_eq_right]
       intro h
-      exact htn (h ▸ mem_degreeMonomials.1 s.2)
+      exact htn (h ▸ mem_degreeMonomials.1 s.property)
 
 /-- For every module `N` over `R = A[x₁, …, x_r]` and every `p > r`, `Tor_p^R(R/(x), N) = 0`. -/
 theorem isZero_tor_quotient_idealOfVars (N : ModuleCat.{u} (MvPolynomial (Fin r) A)) {p : ℕ}

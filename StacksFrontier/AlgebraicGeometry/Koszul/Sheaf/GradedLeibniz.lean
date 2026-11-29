@@ -156,7 +156,7 @@ theorem exteriorAlgebraPieceVal_exteriorKoszulDOf_mul (p q : ℤ) {m n : ℤ} (h
         (Int.negOnePow p : ℤ) • (exteriorAlgebraPieceVal p F X x *
           Koszul.contraction (φ.dual X) (exteriorAlgebraPieceVal q F X y)) := by
   rw [exteriorAlgebraPieceVal_exteriorKoszulDOf, hz]
-  exact Koszul.contraction_mul_of_mem_intPiece (φ.dual X) p x.2 _
+  exact Koszul.contraction_mul_of_mem_intPiece (φ.dual X) p x.property _
 
 end PresheafOfModules
 

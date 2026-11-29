@@ -299,7 +299,7 @@ protected lemma stalkMapL_injective_of_mono
       x) := by
   let T := SheafOfModules.toSheaf Oₓ
   change Function.Injective
-    ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (T.map f).1).hom
+    ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (T.map f).hom).hom
   exact (AddCommGrpCat.mono_iff_injective _).mp
     ((TopCat.Presheaf.mono_iff_stalk_mono (T.map f)).mp (Functor.map_mono T f) x)
 

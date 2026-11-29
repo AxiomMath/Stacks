@@ -112,19 +112,19 @@ an affine morphism `Y ⟶ Y₀` along `f₀ : X₀ ⟶ Y₀`, with `X` separated
 locally Noetherian, and suppose that inverse images of dense opens of `X₀` are dense in `X`. A
 Chow datum for `f₀` then base changes to a Chow datum for `f : X ⟶ Y`. -/
 theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS}
-    {Y₀ Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀.1 ⟶ Y₀} (d₀ : ChowDatum X₀ f₀)
-    (f : X.1 ⟶ Y) (p : X.1 ⟶ X₀.1) (q : Y ⟶ Y₀) (hpq : IsPullback p f f₀ q)
+    {Y₀ Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀.obj ⟶ Y₀} (d₀ : ChowDatum X₀ f₀)
+    (f : X.obj ⟶ Y) (p : X.obj ⟶ X₀.obj) (q : Y ⟶ Y₀) (hpq : IsPullback p f f₀ q)
     (hp : (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
-    (hXsep : IsSeparated B S hS ((isTerminal_yoneda_obj_base B S hS).from X.1))
-    (hXN : HasEtaleLocalProperty B S hS X.1 (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hdense : letI := pointTopology B S hS X₀.1; letI := pointTopology B S hS X.1
-      ∀ O : Set (points B S hS X₀.1), IsOpen O → Dense O →
-        Dense (pointsMap B S hS X.1 p ⁻¹' O)) :
+    (hXsep : IsSeparated B S hS ((isTerminal_yoneda_obj_base B S hS).from X.obj))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hdense : letI := pointTopology B S hS X₀.obj; letI := pointTopology B S hS X.obj
+      ∀ O : Set (points B S hS X₀.obj), IsOpen O → Dense O →
+        Dense (pointsMap B S hS X.obj p ⁻¹' O)) :
     Nonempty (ChowDatum X f) := by
-  let := pointTopology B S hS X₀.1
-  let := pointTopology B S hS X.1
+  let := pointTopology B S hS X₀.obj
+  let := pointTopology B S hS X.obj
   have hrep : yoneda.relativelyRepresentable p := hp.rep
   have hbcE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
@@ -142,7 +142,7 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
   have := d₀.noethT₀
   -- the dense open
   set D := hrep.pullback d₀.u with hDdef
-  set u : yoneda.obj D ⟶ X.1 := hrep.fst d₀.u with hudef
+  set u : yoneda.obj D ⟶ X.obj := hrep.fst d₀.u with hudef
   set vD : D ⟶ d₀.D := hrep.snd d₀.u with hvD
   have hD : IsPullback u (yoneda.map vD) p d₀.u := hrep.isPullback d₀.u
   have hu : IsOpenImmersion B S hS u := hbcO.of_isPullback hD.flip d₀.hu
@@ -154,7 +154,7 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
       (isOpenMap_pointsMap_of_presheafEtale B S hS d₀.u
         (presheaf_etale_of_isOpenImmersion B S hS d₀.hu)).isOpen_range
     have heq : Set.range (pointsMap B S hS (yoneda.obj D) u) =
-        pointsMap B S hS X.1 p ⁻¹' Set.range (pointsMap B S hS (yoneda.obj d₀.D) d₀.u) := by
+        pointsMap B S hS X.obj p ⁻¹' Set.range (pointsMap B S hS (yoneda.obj d₀.D) d₀.u) := by
       ext x
       constructor
       · rintro ⟨y, rfl⟩
@@ -168,7 +168,7 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
     exact hdense _ hopen d₀.hdense
   -- the atlas
   set V := hrep.pullback d₀.φ with hVdef
-  set φ : yoneda.obj V ⟶ X.1 := hrep.fst d₀.φ with hφdef
+  set φ : yoneda.obj V ⟶ X.obj := hrep.fst d₀.φ with hφdef
   set vV : V ⟶ d₀.V := hrep.snd d₀.φ with hvV
   have hV : IsPullback φ (yoneda.map vV) p d₀.φ := hrep.isPullback d₀.φ
   have hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -194,17 +194,17 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
       (isPullback_yoneda_map_atlasRelation B S hS hs) hw
     exact isAffine_of_isAffineHom (pullback.lift _ _ hw)
   have noethV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
-    isLocallyNoetherian_of_etaleChart B S hS X.1 X.2 hXN V φ he
+    isLocallyNoetherian_of_etaleChart B S hS X.obj X.property hXN V φ he
   -- the scheme `T` over `X`
   set T := hrep.pullback d₀.τ with hTdef
-  set τ : yoneda.obj T ⟶ X.1 := hrep.fst d₀.τ with hτdef
+  set τ : yoneda.obj T ⟶ X.obj := hrep.fst d₀.τ with hτdef
   set vT : T ⟶ d₀.T₀ := hrep.snd d₀.τ with hvT
   have hT : IsPullback τ (yoneda.map vT) p d₀.τ := hrep.isPullback d₀.τ
   have hvTa : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map vT) :=
     hp.property_snd d₀.τ
   -- the chart `TV`
   set TV := hrep.pullback (yoneda.map d₀.tV ≫ d₀.φ) with hTVdef
-  set τV : yoneda.obj TV ⟶ X.1 := hrep.fst (yoneda.map d₀.tV ≫ d₀.φ) with hτV
+  set τV : yoneda.obj TV ⟶ X.obj := hrep.fst (yoneda.map d₀.tV ≫ d₀.φ) with hτV
   set vTV : TV ⟶ d₀.TV := hrep.snd (yoneda.map d₀.tV ≫ d₀.φ) with hvTV
   have hTV0 : IsPullback τV (yoneda.map vTV) p (yoneda.map d₀.tV ≫ d₀.φ) :=
     hrep.isPullback _
@@ -260,7 +260,7 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
   have : _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj d₀.D) :=
     d₀.noethD
   have noethD : _root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj D) :=
-    { toIsLocallyNoetherian := isLocallyNoetherian_of_etaleChart B S hS X.1 X.2 hXN D u
+    { toIsLocallyNoetherian := isLocallyNoetherian_of_etaleChart B S hS X.obj X.property hXN D u
         (presheaf_etale_of_isOpenImmersion B S hS hu),
       toCompactSpace :=
         (quasiCompact_iff_compactSpace ((BigFppfOver.toScheme B S hS).map vD)).1 inferInstance }

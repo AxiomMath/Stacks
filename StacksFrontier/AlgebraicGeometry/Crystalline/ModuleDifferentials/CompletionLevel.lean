@@ -214,7 +214,7 @@ public theorem completedDifferentialsLevelEquiv_d
     (cmp : DifferentialsCompletionComparison (A := A) J delta p hp) (e : ℕ) (b : B) :
     completedDifferentialsLevelEquiv (A := A) J delta p hp cmp e
         (Submodule.Quotient.mk (dividedPowerDifferential (A := A)
-          (DividedPowers.completedDividedPowers J delta p hp).1
+          (DividedPowers.completedDividedPowers J delta p hp).val
           (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) B b))) =
       Submodule.Quotient.mk
         (AdicCompletion.of (DividedPowers.pAdicIdeal (A := B) p) _

@@ -138,11 +138,11 @@ theorem isZero_restriction_pushforward_of_disjoint {U V : Y.Opens} (h : Disjoint
   intro x hx
   exfalso
   obtain ⟨w, -, hwx⟩ := hx
-  have hxU : x.1 ∈ U := by
-    have hw : w.1 = x.1 := hwx
+  have hxU : x.val ∈ U := by
+    have hw : w.val = x.val := hwx
     rw [← hw]
-    exact w.2
-  exact (Set.disjoint_left.mp (Opens.coe_disjoint.mpr h)) hxU x.2
+    exact w.property
+  exact (Set.disjoint_left.mp (Opens.coe_disjoint.mpr h)) hxU x.property
 
 /-- The counit of the adjunction between restriction to an open and pushforward from it is an
 isomorphism: restricting the pushforward recovers the module. -/

@@ -467,7 +467,7 @@ public lemma extendScalarsQuotientKerIso_one_tmul
 
 private lemma isZero_of_isZero_quotient_extendScalars
     {R : Type u} [CommRing R] (I : Ideal R)
-    (hI : I ≤ Ideal.jacobson ⊥) (M : ModuleCat.{max u v} R)
+    (hI : I ≤ Ring.jacobson R) (M : ModuleCat.{max u v} R)
     [Module.Finite R M]
     (hM : IsZero ((ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).obj M)) :
     IsZero M := by
@@ -478,7 +478,7 @@ private lemma isZero_of_isZero_quotient_extendScalars
   have htop : I • (⊤ : Submodule R M) = ⊤ :=
     Submodule.Quotient.subsingleton_iff.mp hquot
   have hz : (⊤ : Submodule R M) = ⊥ :=
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot I ⊤
+    Submodule.eq_bot_of_le_smul_of_le_jacobson I ⊤
       (Module.Finite.fg_top) (by rw [htop]) hI
   have : Subsingleton M := by
     apply subsingleton_of_forall_eq 0
@@ -488,7 +488,7 @@ private lemma isZero_of_isZero_quotient_extendScalars
   exact ModuleCat.isZero_of_subsingleton M
 
 private lemma isStrictlyLE_of_quotient_extendScalars
-    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ Ideal.jacobson ⊥)
+    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ Ring.jacobson R)
     (P : CochainComplex (ModuleCat.{max u v} R) ℤ)
     (hP : ∀ i, Module.Finite R (P.X i)) (b : ℤ)
     [CochainComplex.IsStrictlyLE
@@ -528,8 +528,8 @@ lemma exists_finiteFree_lift_representing_iso_with_bound
   obtain ⟨P, hP, eRed, eK, he⟩ := exists_finiteFree_lift_representing_iso
     I K E ⟨⟨b, inferInstance⟩, hE⟩ e hK (fun x hx ↦ (hI x hx).isUnit_one_add)
   refine ⟨P, ?_, hP.finiteFree, eRed, eK, he⟩
-  have hJac : I ≤ Ideal.jacobson ⊥ := fun x hx ↦
-    Ideal.mem_jacobson_bot.mpr fun y ↦ (hI (x * y) (I.mul_mem_right y hx)).isUnit_add_one
+  have hJac : I ≤ Ring.jacobson R := fun x hx ↦
+    Ring.mem_jacobson_iff.mpr fun y ↦ (hI (x * y) (I.mul_mem_right y hx)).isUnit_add_one
   have : CochainComplex.IsStrictlyLE
       (((ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P) b :=
@@ -620,7 +620,6 @@ public def derivedAdjunctionHomEquiv
       ((derivedHomEquiv P _).trans
         (Iso.homCongr (Iso.refl _) (G.mapDerivedCategoryFactors.app E).symm)))
 
-set_option backward.isDefEq.respectTransparency false in
 lemma derivedAdjunctionHomEquiv_map
     {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D]

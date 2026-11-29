@@ -28,6 +28,10 @@ by `c`, `e(g^* a, g^* b) = (w c) e(a, b)`.
   `e(g^* a, g^* b) = (w c) e(a, b)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry

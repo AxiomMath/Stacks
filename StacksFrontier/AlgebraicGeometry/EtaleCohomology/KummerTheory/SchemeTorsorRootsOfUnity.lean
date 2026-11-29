@@ -263,9 +263,9 @@ theorem pieceCover_compat {W : Scheme.{u}} (g : W ⟶ S) (x : Γ(W, ⊤)) (hx : 
       (piece f ζ g x b).ι (pullback.snd (piece f ζ g x a).ι (piece f ζ g x b).ι q) := by
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
   have ha : (piece f ζ g x a).ι (pullback.fst (piece f ζ g x a).ι (piece f ζ g x b).ι q) ∈
-      piece f ζ g x a := (pullback.fst (piece f ζ g x a).ι (piece f ζ g x b).ι q).2
+      piece f ζ g x a := (pullback.fst (piece f ζ g x a).ι (piece f ζ g x b).ι q).property
   have hb : (piece f ζ g x b).ι (pullback.snd (piece f ζ g x a).ι (piece f ζ g x b).ι q) ∈
-      piece f ζ g x b := (pullback.snd (piece f ζ g x a).ι (piece f ζ g x b).ι q).2
+      piece f ζ g x b := (pullback.snd (piece f ζ g x a).ι (piece f ζ g x b).ι q).property
   have : _ ∈ piece f ζ g x a ⊓ piece f ζ g x b := ⟨ha, hq ▸ hb⟩
   rw [piece_inf_piece f hζ g x hx hab] at this
   exact this
@@ -535,8 +535,8 @@ theorem exists_rootSMul_eq {p : T ⟶ S} (hfree : IsFreeTranslation τ)
     rw [reassoc_of% (hmL a), Over.w]
     exact congrArg ((O a).ι ≫ ·) (Category.comp_id g)
   let m : Over.mk g ⟶ R := Over.homMk mL hmw
-  let x0 : Γ(W, ⊤)ˣ := (E _ m).1
-  have hx0 : x0 ^ n = 1 := (E _ m).2
+  let x0 : Γ(W, ⊤)ˣ := (E _ m).val
+  have hx0 : x0 ^ n = 1 := (E _ m).property
   refine ⟨x0, hx0, 𝒰.hom_ext _ _ fun (a : ZMod n) => ?_⟩
   change (O a).ι ≫ _ = (O a).ι ≫ t
   have hlp : ((O a).ι ≫ g) ≫ 𝟙 S = (O a).ι ≫ g := Category.comp_id _
@@ -673,7 +673,7 @@ def sectionRoot (U : S.Etaleᵒᵖ)
 
 omit [NeZero n] in
 /-- The section `1` of `μ_n` has root `1`. -/
-theorem sectionRoot_one (U : S.Etaleᵒᵖ) : (sectionRoot (n := n) U 1).1 = 1 := by
+theorem sectionRoot_one (U : S.Etaleᵒᵖ) : (sectionRoot (n := n) U 1).val = 1 := by
   refine ofUnit_injective.{u, 0} ?_
   rw [sectionRoot, ← rootsOfUnityι_app_eq_ofUnit, ofUnit_one]
   exact map_zero _
@@ -682,9 +682,9 @@ omit [NeZero n] in
 /-- The root of a product of sections is the product of the roots. -/
 theorem sectionRoot_mul (U : S.Etaleᵒᵖ)
     (m m' : (abelianSheafAsGroupSheaf (rootsOfUnitySheaf.{u, 0} S n)).presheaf.obj U) :
-    (sectionRoot U (m * m')).1 = (sectionRoot U m).1 * (sectionRoot U m').1 := by
+    (sectionRoot U (m * m')).val = (sectionRoot U m).val * (sectionRoot U m').val := by
   refine ofUnit_injective.{u, 0} ?_
-  change _ = ofUnit.{u, 0} (sectionRoot U m).1 + ofUnit.{u, 0} (sectionRoot U m').1
+  change _ = ofUnit.{u, 0} (sectionRoot U m).val + ofUnit.{u, 0} (sectionRoot U m').val
   rw [sectionRoot, sectionRoot, sectionRoot, ← rootsOfUnityι_app_eq_ofUnit,
     ← rootsOfUnityι_app_eq_ofUnit, ← rootsOfUnityι_app_eq_ofUnit, ← map_add]
   rfl
@@ -693,22 +693,23 @@ omit [NeZero n] in
 /-- The root of a section is compatible with restriction. -/
 theorem sectionRoot_map {U V : S.Etaleᵒᵖ} (g : U ⟶ V)
     (m : (abelianSheafAsGroupSheaf (rootsOfUnitySheaf.{u, 0} S n)).presheaf.obj U) :
-    (sectionRoot V ((abelianSheafAsGroupSheaf (rootsOfUnitySheaf.{u, 0} S n)).presheaf.map g m)).1 =
-      Units.map g.unop.left.appTop.hom.toMonoidHom (sectionRoot U m).1 :=
+    (sectionRoot V
+        ((abelianSheafAsGroupSheaf (rootsOfUnitySheaf.{u, 0} S n)).presheaf.map g m)).val =
+      Units.map g.unop.left.appTop.hom.toMonoidHom (sectionRoot U m).val :=
   rootsOfUnitySection_naturality.{u, 0} S n g.unop (Multiplicative.toAdd m)
 
 /-- The root of unity underlying a section of `μ_n`, as a function. -/
 abbrev sectionRootVal (U : S.Etaleᵒᵖ)
     (m : (abelianSheafAsGroupSheaf (rootsOfUnitySheaf.{u, 0} S n)).presheaf.obj U) :
     Γ(U.unop.left, ⊤) :=
-  (((sectionRoot U m).1 : (Γ(U.unop.left, ⊤))ˣ) : Γ(U.unop.left, ⊤))
+  (((sectionRoot U m).val : (Γ(U.unop.left, ⊤))ˣ) : Γ(U.unop.left, ⊤))
 
 omit [NeZero n] in
 /-- The function underlying a section of `μ_n` has `n`-th power one. -/
 theorem sectionRootVal_pow (U : S.Etaleᵒᵖ)
     (m : (abelianSheafAsGroupSheaf (rootsOfUnitySheaf.{u, 0} S n)).presheaf.obj U) :
     sectionRootVal U m ^ n = 1 :=
-  coe_pow_eq_one (sectionRoot U m).2
+  coe_pow_eq_one (sectionRoot U m).property
 
 omit [NeZero n] in
 /-- The function underlying the section `1` of `μ_n` is `1`. -/
@@ -794,7 +795,7 @@ def schemePseudoTorsor :
     obtain ⟨x, hx, hxs⟩ := exists_rootSMul_eq f hζ τ hfree htrans U.unop.hom σ.down.left
       σ'.down.left (MorphismProperty.Over.w σ.down) (MorphismProperty.Over.w σ'.down)
     obtain ⟨m, hm⟩ := (sectionRoot_bijective U).2 ⟨x, hx⟩
-    have hmx : sectionRootVal U m = x.val := congrArg (fun z => z.1.val) hm
+    have hmx : sectionRootVal U m = x.val := congrArg (fun z => z.val.val) hm
     refine ⟨m, ?_, fun m' hm' => ?_⟩
     · refine ULift.ext (MorphismProperty.Over.Hom.ext ?_)
       rw [schemeTorsorAct_left]
@@ -802,7 +803,8 @@ def schemePseudoTorsor :
     · apply (sectionRoot_bijective U).1
       rw [hm]
       apply Subtype.ext
-      refine rootSMul_injective f hζ τ hfree U.unop.hom σ.down.left _ _ (sectionRoot U m').2 hx ?_
+      refine rootSMul_injective f hζ τ hfree U.unop.hom σ.down.left _ _ (sectionRoot U
+          m').property hx ?_
       have h1 := congrArg (fun z => z.down.left) hm'
       simp only [schemeTorsorAct_left] at h1
       exact h1.trans hxs.symm
@@ -837,7 +839,7 @@ theorem exists_sectionRootVal_eq (U : S.Etaleᵒᵖ) (a : ZMod n) :
       sectionRootVal U m = baseRingMap f U.unop.hom (ζ ^ a.val) := by
   obtain ⟨m, hm⟩ :=
     (sectionRoot_bijective U).2 ⟨constRoot f hζ U.unop.hom a, constRoot_pow f hζ _ a⟩
-  exact ⟨m, congrArg (fun z => z.1.val) hm⟩
+  exact ⟨m, congrArg (fun z => z.val.val) hm⟩
 
 /-- **An equivariant morphism of `μ_n`-torsors of sections is induced by an equivariant morphism
 of the torsor schemes.** -/

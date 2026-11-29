@@ -61,12 +61,12 @@ abbrev centreSection (j : Fin n) :
 /-- **The standard chart `L_j`** of the coordinate blowup at the coordinate `y_j`. -/
 abbrev chart (j : Fin n) : (coordinateBlowup R m n).Opens :=
   (blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
-    (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)).1
+    (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)).val
 
 /-- The chart `L_j` is an affine open. -/
 theorem isAffineOpen_chart (j : Fin n) : IsAffineOpen (chart R m n j) :=
   (blowUpChartOpen (Stacks.MoreMorphisms.coordinateIdeal R m n)
-    (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)).2
+    (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j)).property
 
 /-- Pulling a function on `X` back to the chart `L_j`. -/
 abbrev chartMap (j : Fin n) :
@@ -99,7 +99,7 @@ theorem iSup_chart (hn : 0 < n) : ⨆ j, chart R m n j = ⊤ := by
   refine eq_top_iff.2 ?_
   have htop : (⊤ : (coordinateBlowup R m n).Opens) ≤
       blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) ⁻¹ᵁ
-        (Stacks.MoreMorphisms.topAffineOpen R m n).1 := fun _ _ => trivial
+        (Stacks.MoreMorphisms.topAffineOpen R m n).val := fun _ _ => trivial
   exact htop.trans (h.symm.le.trans (iSup_le fun j => iSup_le fun _ =>
     le_iSup (fun j => chart R m n j) j))
 
@@ -170,7 +170,7 @@ theorem chart_inf_chart_le_basicOpen (j k : Fin n) :
     chart R m n j ⊓ chart R m n k ≤ (coordinateBlowup R m n).basicOpen (ratio R m n j k) := by
   rintro x ⟨hxj, hxk⟩
   have hxU : blowUpToBase (Stacks.MoreMorphisms.coordinateIdeal R m n) x ∈
-      (Stacks.MoreMorphisms.topAffineOpen R m n).1 := trivial
+      (Stacks.MoreMorphisms.topAffineOpen R m n).val := trivial
   have hj := (mem_blowUpChartOpen_iff (Stacks.MoreMorphisms.coordinateIdeal R m n)
     (Stacks.MoreMorphisms.topAffineOpen R m n) (centreSection R m n j) x hxU).1 hxj
   have hk := (mem_blowUpChartOpen_iff (Stacks.MoreMorphisms.coordinateIdeal R m n)
@@ -343,8 +343,8 @@ theorem coordProd_mem_nonZeroDivisors :
     set e := Stacks.MoreMorphisms.gammaEquiv R m n
     have hX : IsRegular (MvPolynomial.X (Sum.inr k) : MvPolynomial (Fin m ⊕ Fin n) R) :=
       MvPolynomial.isRegular_X
-    refine ⟨fun u v huv => e.symm.injective (hX.1 ?_),
-      fun u v huv => e.symm.injective (hX.2 ?_)⟩ <;>
+    refine ⟨fun u v huv => e.symm.injective (hX.left ?_),
+      fun u v huv => e.symm.injective (hX.right ?_)⟩ <;>
       have := congrArg e.symm huv <;>
       rwa [map_mul, map_mul, RingEquiv.symm_apply_apply] at this
   rw [← isRegular_iff_mem_nonZeroDivisors, coordProd]

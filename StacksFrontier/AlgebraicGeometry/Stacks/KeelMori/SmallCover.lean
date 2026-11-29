@@ -161,7 +161,7 @@ theorem exists_keelMoriCover_isSmall (𝒳 : AlgebraicStacks.{u, w} B S hS) {ι 
       rep := fun v => hrep (idx v)
       separated := fun v => hsep (idx v)
       etale := fun v => het (idx v) }
-  have hT₀ : T₀.size < B.cutoff := U₀.left.2
+  have hT₀ : T₀.size < B.cutoff := U₀.left.property
   refine ⟨C, (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ T₀.size,
     T₀.aleph0_le_size.trans ((cantor _).le.trans (cantor _).le),
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit hT₀),

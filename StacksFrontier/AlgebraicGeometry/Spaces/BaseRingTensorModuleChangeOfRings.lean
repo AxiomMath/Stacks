@@ -115,7 +115,7 @@ variable {X} {T T' : BigFppfOver B S hS}
 
 /-- The chart map of a composite `X ⟶ T ⟶ T'` is the chart map of `X ⟶ T` followed by
 `T ⟶ T'`. -/
-theorem chartToBaseOfMap_comp (f : X ⟶ schemeSpace T) (j : T ⟶ T') (U : SmallEtale B S hS X.1) :
+theorem chartToBaseOfMap_comp (f : X ⟶ schemeSpace T) (j : T ⟶ T') (U : SmallEtale B S hS X.obj) :
     chartToBaseOfMap (f ≫ (schemeSpaceFunctor B S hS).map j) U = chartToBaseOfMap f U ≫ j := by
   apply yoneda.map_injective
   refine (yoneda_map_chartToBaseOfMap _ _).trans ?_

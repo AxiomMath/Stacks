@@ -139,12 +139,12 @@ theorem smallEtalePushforward_isEquivalence_of_isDenseSubsite
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : yoneda.relativelyRepresentable i.hom)
     (hds : (smallBaseChange B S hS i hi).IsDenseSubsite
-      (SmallEtale.topology B S hS X.1) (SmallEtale.topology B S hS Z.1)) :
+      (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Z.obj)) :
     (smallToposMorphism B S hS i).pushforward.IsEquivalence :=
   have := hds
   have := (smallBaseChange_isMorphismOfSites B S hS i hi).toIsContinuous
   have : ((smallBaseChange B S hS i hi).sheafPushforwardContinuous (Type (u + 1))
-      (SmallEtale.topology B S hS X.1) (SmallEtale.topology B S hS Z.1)).IsEquivalence :=
+      (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Z.obj)).IsEquivalence :=
     inferInstance
   Functor.isEquivalence_of_iso (smallBaseChange_topos B S hS i hi).symm
 
@@ -154,7 +154,7 @@ theorem smallEtalePushforward_preservesEpimorphisms_of_isDenseSubsite
     {Z X : AlgebraicSpaces B S hS} (i : Z ⟶ X)
     (hi : yoneda.relativelyRepresentable i.hom)
     (hds : (smallBaseChange B S hS i hi).IsDenseSubsite
-      (SmallEtale.topology B S hS X.1) (SmallEtale.topology B S hS Z.1)) :
+      (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS Z.obj)) :
     (smallToposMorphism B S hS i).pushforward.PreservesEpimorphisms :=
   have := smallEtalePushforward_isEquivalence_of_isDenseSubsite B S hS i hi hds
   Functor.preservesEpimorphisms_of_adjunction
@@ -162,7 +162,7 @@ theorem smallEtalePushforward_preservesEpimorphisms_of_isDenseSubsite
 
 /-! ### Stacks 04C2, part (1) for the inclusion of a thickening -/
 
-variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.1}
+variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- **Stacks 04C2, part (1), for the inclusion of a thickening.** For a thickening `G ⊂ X` of
 algebraic spaces over `S` the small étale direct image along the inclusion `G ⟶ X` transforms

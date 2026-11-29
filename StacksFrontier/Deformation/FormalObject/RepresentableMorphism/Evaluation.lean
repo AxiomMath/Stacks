@@ -70,7 +70,7 @@ public def restrictedRepresentableInclusion (R : CompleteLocalAlgCat.{u, v, w} �
       (BasedCategory.ofFunctor
         (Restriction.projection (p := representedProjection R))) where
   obj α :=
-    ⟨(coyoneda.obj (Opposite.op R)).elementsMk (artinianToComplete.obj α.1) α.2, α.1, rfl⟩
+    ⟨(coyoneda.obj (Opposite.op R)).elementsMk (artinianToComplete.obj α.obj) α.val, α.obj, rfl⟩
   map g :=
     { obj := ⟨artinianToComplete.map g.hom, g.map_val⟩
       base := g.hom
@@ -123,7 +123,7 @@ public structure RepresentableMorphismFormalObjectEquivalence
       (BasedCategory.ofFunctor p)) (n : ℕ),
       CategoryTheory.Iso
         (φ.obj ((restrictedCoyoneda R).elementsMk (AdicTruncation.obj R n) (quotientPoint n)))
-        ((equivalence.functor.obj φ).1.level n)
+        ((equivalence.functor.obj φ).val.level n)
   /-- Evaluation is over the identity of the quotient, not a base automorphism. -/
   levelIso_over : ∀ φ n,
     p.IsHomLift (𝟙 (AdicTruncation.obj R n)) (levelIso φ n).hom
@@ -137,7 +137,7 @@ public structure RepresentableMorphismFormalObjectEquivalence
         (y := (restrictedCoyoneda R).elementsMk (AdicTruncation.obj R n) (quotientPoint n))
         (AdicTruncation.transition R n) (projectionPoint n)) ≫
         (levelIso φ n).hom =
-        (levelIso φ (n + 1)).hom ≫ (equivalence.functor.obj φ).1.transition n
+        (levelIso φ (n + 1)).hom ≫ (equivalence.functor.obj φ).val.transition n
   /-- The level isomorphisms are natural in the represented morphism. -/
   map_comm : ∀ {φ ψ : BasedFunctor
       (BasedCategory.ofFunctor (Functor.Elements.π (restrictedCoyoneda R)))
@@ -145,7 +145,7 @@ public structure RepresentableMorphismFormalObjectEquivalence
       t.toNatTrans.app
           ((restrictedCoyoneda R).elementsMk (AdicTruncation.obj R n) (quotientPoint n)) ≫
         (levelIso ψ n).hom =
-        (levelIso φ n).hom ≫ ((equivalence.functor.map t).1).app n
+        (levelIso φ n).hom ≫ ((equivalence.functor.map t).val).app n
   /-- The equivalence is the composite of `Φ` from Tag 06HA and evaluation at
   the identity (2-Yoneda). Equivalently, applying its inverse `Ψ` before this
   equivalence is naturally isomorphic to evaluation. -/
@@ -230,8 +230,8 @@ public def representedElementFromIdentity
     (R : CompleteLocalAlgCat.{u, v, w} Λ k)
     (α : (coyoneda.obj (Opposite.op R)).Elements) :
     representedIdentityElement R ⟶ α :=
-  Functor.Elements.homMk (x := representedIdentityElement R) (y := α) α.2 (by
-    change (𝟙 R ≫ α.2) = α.2
+  Functor.Elements.homMk (x := representedIdentityElement R) (y := α) α.val (by
+    change (𝟙 R ≫ α.val) = α.val
     simp)
 
 /-- A based functor out of the represented set sends `g` to a morphism over `g.hom`. -/
@@ -258,10 +258,10 @@ private theorem map_fromIdentity_isStronglyCocartesian
     (F : BasedFunctor (BasedCategory.ofFunctor (representedProjection R))
       (BasedCategory.ofFunctor p))
     (α : (coyoneda.obj (Opposite.op R)).Elements) :
-    p.IsStronglyCocartesian α.2 (F.map (representedElementFromIdentity R α)) := by
-  have : p.IsHomLift α.2 (F.map (representedElementFromIdentity R α)) :=
+    p.IsStronglyCocartesian α.val (F.map (representedElementFromIdentity R α)) := by
+  have : p.IsHomLift α.val (F.map (representedElementFromIdentity R α)) :=
     map_isHomLift_of_elements F (representedElementFromIdentity R α)
-  exact cofibered_hom_stronglyCocartesian hp α.2 _
+  exact cofibered_hom_stronglyCocartesian hp α.val _
 
 /-- Evaluation at the identity point is faithful when the target is cofibered in groupoids. -/
 public theorem evaluation_faithful
@@ -281,12 +281,12 @@ public theorem evaluation_faithful
   apply NatTrans.ext
   funext α
   let e := representedElementFromIdentity R α
-  have hsc : p.IsStronglyCocartesian α.2 (φ.toFunctor.map e) :=
+  have hsc : p.IsStronglyCocartesian α.val (φ.toFunctor.map e) :=
     map_fromIdentity_isStronglyCocartesian hp φ α
-  have ht : p.IsHomLift (𝟙 α.1) (t.toNatTrans.app α) := t.isHomLift' α
-  have ht' : p.IsHomLift (𝟙 α.1) (t'.toNatTrans.app α) := t'.isHomLift' α
-  let : p.IsStronglyCocartesian α.2 (φ.toFunctor.map e) := hsc
-  apply Functor.IsStronglyCocartesian.ext p α.2 (φ.toFunctor.map e) (𝟙 α.1)
+  have ht : p.IsHomLift (𝟙 α.obj) (t.toNatTrans.app α) := t.isHomLift' α
+  have ht' : p.IsHomLift (𝟙 α.obj) (t'.toNatTrans.app α) := t'.isHomLift' α
+  let : p.IsStronglyCocartesian α.val (φ.toFunctor.map e) := hsc
+  apply Functor.IsStronglyCocartesian.ext p α.val (φ.toFunctor.map e) (𝟙 α.obj)
   calc
     φ.map e ≫ t.app α = t.app (representedIdentityElement R) ≫ ψ.map e :=
       t.toNatTrans.naturality e
@@ -340,28 +340,28 @@ public theorem evaluation_full
   refine ⟨fun {φ ψ} t => ?_⟩
   let α₀ := representedIdentityElement R
   let t₀ : φ.obj α₀ ⟶ ψ.obj α₀ := Functor.Fiber.fiberInclusion.map t
-  have ht₀ : p.IsHomLift (𝟙 R) t₀ := t.2
+  have ht₀ : p.IsHomLift (𝟙 R) t₀ := t.property
   have hlift (α : (coyoneda.obj (Opposite.op R)).Elements) :
-      p.IsHomLift (α.2 ≫ 𝟙 α.1) (t₀ ≫ ψ.map (representedElementFromIdentity R α)) := by
-    let : p.IsHomLift α.2 (ψ.map (representedElementFromIdentity R α)) :=
+      p.IsHomLift (α.val ≫ 𝟙 α.obj) (t₀ ≫ ψ.map (representedElementFromIdentity R α)) := by
+    let : p.IsHomLift α.val (ψ.map (representedElementFromIdentity R α)) :=
       (map_fromIdentity_isStronglyCocartesian hp ψ α).toIsHomLift
     let : p.IsHomLift (𝟙 R) t₀ := ht₀
     simpa only [Category.id_comp, Category.comp_id] using
-      IsHomLift.comp (p := p) (f := 𝟙 R) (g := α.2) t₀
+      IsHomLift.comp (p := p) (f := 𝟙 R) (g := α.val) t₀
         (ψ.map (representedElementFromIdentity R α))
   let app (α : (coyoneda.obj (Opposite.op R)).Elements) : φ.obj α ⟶ ψ.obj α :=
-    cocartesianFactor p α.2 (𝟙 α.1) (φ.map (representedElementFromIdentity R α))
+    cocartesianFactor p α.val (𝟙 α.obj) (φ.map (representedElementFromIdentity R α))
       (map_fromIdentity_isStronglyCocartesian hp φ α)
       (t₀ ≫ ψ.map (representedElementFromIdentity R α)) (hlift α)
   have app_lift (α : (coyoneda.obj (Opposite.op R)).Elements) :
-      p.IsHomLift (𝟙 α.1) (app α) :=
-    cocartesianFactor_lift p α.2 (𝟙 α.1) (φ.map (representedElementFromIdentity R α))
+      p.IsHomLift (𝟙 α.obj) (app α) :=
+    cocartesianFactor_lift p α.val (𝟙 α.obj) (φ.map (representedElementFromIdentity R α))
       (map_fromIdentity_isStronglyCocartesian hp φ α)
       (t₀ ≫ ψ.map (representedElementFromIdentity R α)) (hlift α)
   have app_fac (α : (coyoneda.obj (Opposite.op R)).Elements) :
       φ.map (representedElementFromIdentity R α) ≫ app α =
         t₀ ≫ ψ.map (representedElementFromIdentity R α) :=
-    cocartesianFactor_fac p α.2 (𝟙 α.1) (φ.map (representedElementFromIdentity R α))
+    cocartesianFactor_fac p α.val (𝟙 α.obj) (φ.map (representedElementFromIdentity R α))
       (map_fromIdentity_isStronglyCocartesian hp φ α)
       (t₀ ≫ ψ.map (representedElementFromIdentity R α)) (hlift α)
   let η : φ.toFunctor ⟶ ψ.toFunctor :=
@@ -371,19 +371,19 @@ public theorem evaluation_full
         let eα := representedElementFromIdentity R α
         let eβ := representedElementFromIdentity R β
         have hcomp : eα ≫ g = eβ := Functor.Elements.hom_ext g.map_val
-        have hsc : p.IsStronglyCocartesian α.2 (φ.map eα) :=
+        have hsc : p.IsStronglyCocartesian α.val (φ.map eα) :=
           map_fromIdentity_isStronglyCocartesian hp φ α
-        let : p.IsStronglyCocartesian α.2 (φ.map eα) := hsc
+        let : p.IsStronglyCocartesian α.val (φ.map eα) := hsc
         have hleft : p.IsHomLift g.hom (φ.map g ≫ app β) := by
           let : p.IsHomLift g.hom (φ.map g) := map_isHomLift_of_elements φ g
-          let : p.IsHomLift (𝟙 β.1) (app β) := app_lift β
+          let : p.IsHomLift (𝟙 β.obj) (app β) := app_lift β
           simpa only [Category.comp_id] using
-            IsHomLift.comp (p := p) (f := g.hom) (g := 𝟙 β.1) (φ := φ.map g) (ψ := app β)
+            IsHomLift.comp (p := p) (f := g.hom) (g := 𝟙 β.obj) (φ := φ.map g) (ψ := app β)
         have hright : p.IsHomLift g.hom (app α ≫ ψ.map g) := by
-          let : p.IsHomLift (𝟙 α.1) (app α) := app_lift α
+          let : p.IsHomLift (𝟙 α.obj) (app α) := app_lift α
           let : p.IsHomLift g.hom (ψ.map g) := map_isHomLift_of_elements ψ g
           simpa only [Category.id_comp] using
-            IsHomLift.comp (p := p) (f := 𝟙 α.1) (g := g.hom) (φ := app α) (ψ := ψ.map g)
+            IsHomLift.comp (p := p) (f := 𝟙 α.obj) (g := g.hom) (φ := app α) (ψ := ψ.map g)
         let : p.IsHomLift g.hom (φ.map g ≫ app β) := hleft
         let : p.IsHomLift g.hom (app α ≫ ψ.map g) := hright
         have htrans :
@@ -406,7 +406,7 @@ public theorem evaluation_full
               have hfa := congrArg (fun f => f ≫ ψ.map g) (app_fac α)
               simpa [Category.assoc] using hfa.symm
         exact @Functor.IsStronglyCocartesian.ext _ _ _ _ p _ _ _ _
-          α.2 (φ.map eα) hsc β.1 (ψ.obj β) g.hom
+          α.val (φ.map eα) hsc β.obj (ψ.obj β) g.hom
           (φ.map g ≫ app β) (app α ≫ ψ.map g) hleft hright htrans
       }
   let ηb : φ ⟶ ψ :=
@@ -427,11 +427,11 @@ public theorem evaluation_full
       t₀ ≫ ψ.map (representedElementFromIdentity R α₀) := by
     rw [hφe, hψe, Category.id_comp, Category.comp_id]
   have hsc := map_fromIdentity_isStronglyCocartesian hp φ α₀
-  let : p.IsStronglyCocartesian α₀.2
+  let : p.IsStronglyCocartesian α₀.val
       (φ.map (representedElementFromIdentity R α₀)) := hsc
-  let : p.IsHomLift (𝟙 α₀.1) t₀ := ht₀
-  apply Functor.IsStronglyCocartesian.ext p α₀.2
-    (φ.map (representedElementFromIdentity R α₀)) (𝟙 α₀.1)
+  let : p.IsHomLift (𝟙 α₀.obj) t₀ := ht₀
+  apply Functor.IsStronglyCocartesian.ext p α₀.val
+    (φ.map (representedElementFromIdentity R α₀)) (𝟙 α₀.obj)
   exact hfac.trans hcomp.symm
 
 /-- In a category cofibered in groupoids over complete local algebras, every morphism `f` out of
@@ -459,7 +459,7 @@ public abbrev RepresentedLift
     {p : G ⥤ CompleteLocalAlgCat.{u, v, w} Λ k}
     (R : CompleteLocalAlgCat.{u, v, w} Λ k) (x : p.Fiber R)
     (α : (coyoneda.obj (Opposite.op R)).Elements) :=
-  Σ' target : G, Σ' arrow : x.1 ⟶ target, p.IsStronglyCocartesian α.2 arrow
+  Σ' target : G, Σ' arrow : x.val ⟶ target, p.IsStronglyCocartesian α.val arrow
 
 /-- The target object of a represented lift. -/
 public abbrev RepresentedLift.target
@@ -475,7 +475,7 @@ public abbrev RepresentedLift.arrow
     {p : G ⥤ CompleteLocalAlgCat.{u, v, w} Λ k}
     {R : CompleteLocalAlgCat.{u, v, w} Λ k} {x : p.Fiber R}
     {α : (coyoneda.obj (Opposite.op R)).Elements}
-    (lift : RepresentedLift R x α) : x.1 ⟶ lift.target := lift.2.1
+    (lift : RepresentedLift R x α) : x.val ⟶ lift.target := lift.2.1
 
 /-- The arrow of a represented lift is strongly cocartesian over the element. -/
 public abbrev RepresentedLift.strong
@@ -483,7 +483,7 @@ public abbrev RepresentedLift.strong
     {p : G ⥤ CompleteLocalAlgCat.{u, v, w} Λ k}
     {R : CompleteLocalAlgCat.{u, v, w} Λ k} {x : p.Fiber R}
     {α : (coyoneda.obj (Opposite.op R)).Elements}
-    (lift : RepresentedLift R x α) : p.IsStronglyCocartesian α.2 lift.arrow := lift.2.2
+    (lift : RepresentedLift R x α) : p.IsStronglyCocartesian α.val lift.arrow := lift.2.2
 
 /-- A chosen strongly cocartesian lift of an element `α` starting at `x`. -/
 public noncomputable def chosenRepresentedLift
@@ -494,7 +494,7 @@ public noncomputable def chosenRepresentedLift
     (α : (coyoneda.obj (Opposite.op R)).Elements) :
     RepresentedLift R x α := by
   classical
-  choose y f hf using cofibered_exists_strong_lift hp x.2 α.2
+  choose y f hf using cofibered_exists_strong_lift hp x.property α.val
   exact ⟨y, f, hf⟩
 
 /-- The functor on elements of the functor represented by `R` sending `α` to the target of the
@@ -507,34 +507,34 @@ public noncomputable def representedLiftFunctor
     (coyoneda.obj (Opposite.op R)).Elements ⥤ G where
   obj α := (chosenRepresentedLift hp R x α).target
   map {α β} g := by
-    letI : p.IsStronglyCocartesian α.2
+    letI : p.IsStronglyCocartesian α.val
         (chosenRepresentedLift hp R x α).arrow :=
       (chosenRepresentedLift hp R x α).strong
-    letI : p.IsHomLift β.2 (chosenRepresentedLift hp R x β).arrow :=
+    letI : p.IsHomLift β.val (chosenRepresentedLift hp R x β).arrow :=
       (chosenRepresentedLift hp R x β).strong.toIsHomLift
-    have hcomp : β.2 = α.2 ≫ g.hom := g.map_val.symm
-    exact Functor.IsStronglyCocartesian.map p α.2
+    have hcomp : β.val = α.val ≫ g.hom := g.map_val.symm
+    exact Functor.IsStronglyCocartesian.map p α.val
       (chosenRepresentedLift hp R x α).arrow hcomp
       (chosenRepresentedLift hp R x β).arrow
   map_id α := by
-    let : p.IsStronglyCocartesian α.2
+    let : p.IsStronglyCocartesian α.val
         (chosenRepresentedLift hp R x α).arrow :=
       (chosenRepresentedLift hp R x α).strong
-    let : p.IsHomLift α.2 (chosenRepresentedLift hp R x α).arrow :=
+    let : p.IsHomLift α.val (chosenRepresentedLift hp R x α).arrow :=
       (chosenRepresentedLift hp R x α).strong.toIsHomLift
     simp
   map_comp {α β γ} f g := by
     have hβ := (chosenRepresentedLift hp R x β).strong
     have hγ := (chosenRepresentedLift hp R x γ).strong
-    let : p.IsStronglyCocartesian α.2
+    let : p.IsStronglyCocartesian α.val
         (chosenRepresentedLift hp R x α).arrow :=
       (chosenRepresentedLift hp R x α).strong
-    let : p.IsStronglyCocartesian β.2
+    let : p.IsStronglyCocartesian β.val
         (chosenRepresentedLift hp R x β).arrow := hβ
-    let : p.IsStronglyCocartesian γ.2
+    let : p.IsStronglyCocartesian γ.val
         (chosenRepresentedLift hp R x γ).arrow := hγ
-    have hf : α.2 ≫ f.hom = β.2 := f.map_val
-    have hg : β.2 ≫ g.hom = γ.2 := g.map_val
+    have hf : α.val ≫ f.hom = β.val := f.map_val
+    have hg : β.val ≫ g.hom = γ.val := g.map_val
     simp
 
 /-- The functor `representedLiftFunctor hp R x` as a based functor over complete local algebras. -/
@@ -548,23 +548,23 @@ public noncomputable def representedLiftBasedFunctor
   toFunctor := representedLiftFunctor hp R x
   w := by
     refine CategoryTheory.Functor.ext (fun α => ?_) (fun α β g => ?_)
-    · let : p.IsStronglyCocartesian α.2
+    · let : p.IsStronglyCocartesian α.val
         (chosenRepresentedLift hp R x α).arrow :=
           (chosenRepresentedLift hp R x α).strong
       have hLift := (chosenRepresentedLift hp R x α).strong.toIsHomLift
-      let : p.IsHomLift α.2 (chosenRepresentedLift hp R x α).arrow := hLift
-      exact @IsHomLift.codomain_eq _ _ _ _ p _ _ _ _ α.2
+      let : p.IsHomLift α.val (chosenRepresentedLift hp R x α).arrow := hLift
+      exact @IsHomLift.codomain_eq _ _ _ _ p _ _ _ _ α.val
         (chosenRepresentedLift hp R x α).arrow hLift
-    · let : p.IsStronglyCocartesian α.2
+    · let : p.IsStronglyCocartesian α.val
           (chosenRepresentedLift hp R x α).arrow :=
         (chosenRepresentedLift hp R x α).strong
-      let : p.IsHomLift β.2 (chosenRepresentedLift hp R x β).arrow :=
+      let : p.IsHomLift β.val (chosenRepresentedLift hp R x β).arrow :=
         (chosenRepresentedLift hp R x β).strong.toIsHomLift
-      have hcomp : β.2 = α.2 ≫ g.hom := g.map_val.symm
+      have hcomp : β.val = α.val ≫ g.hom := g.map_val.symm
       let factor := (representedLiftFunctor hp R x).map g
       let : p.IsHomLift g.hom factor := by
         dsimp [factor, representedLiftFunctor]
-        exact Functor.IsStronglyCocartesian.map_isHomLift p α.2
+        exact Functor.IsStronglyCocartesian.map_isHomLift p α.val
           (chosenRepresentedLift hp R x α).arrow hcomp
           (chosenRepresentedLift hp R x β).arrow
       change p.map ((representedLiftFunctor hp R x).map g) = _
@@ -580,14 +580,14 @@ public theorem cofibered_fiber_isGroupoid
     (hp : IsCofiberedInGroupoids p)
     (R : CompleteLocalAlgCat.{u, v, w} Λ k) : IsGroupoid (p.Fiber R) where
   all_isIso {x y} f := by
-    let : p.IsHomLift (𝟙 R) f.1 := f.2
-    let : p.IsStronglyCocartesian (𝟙 R) f.1 :=
-      cofibered_hom_stronglyCocartesian hp (𝟙 R) f.1
+    let : p.IsHomLift (𝟙 R) f.val := f.property
+    let : p.IsStronglyCocartesian (𝟙 R) f.val :=
+      cofibered_hom_stronglyCocartesian hp (𝟙 R) f.val
     let : IsIso (𝟙 R) := inferInstance
     let φ₀ := Functor.Fiber.fiberInclusion.map f
     have hφ₀ : IsIso φ₀ :=
       Functor.IsStronglyCocartesian.isIso_of_base_isIso
-        (p := p) (f := 𝟙 R) f.1
+        (p := p) (f := 𝟙 R) f.val
     have hinv : p.IsHomLift (𝟙 R) (@CategoryTheory.inv _ _ _ _ φ₀ hφ₀) := by
       simpa using IsHomLift.inv (p := p) (f := 𝟙 R) (φ := φ₀)
     refine ⟨⟨⟨@CategoryTheory.inv _ _ _ _ φ₀ hφ₀, hinv⟩, ?_, ?_⟩⟩
@@ -617,7 +617,7 @@ public theorem evaluation_essSurj
   have hbase : p.IsHomLift (𝟙 R)
       ((chosenRepresentedLift hp R x (representedIdentityElement R)).arrow) :=
     hsc.toIsHomLift
-  let f : x.1 ⟶ φ.obj (representedIdentityElement R) := by
+  let f : x.val ⟶ φ.obj (representedIdentityElement R) := by
     dsimp [φ, representedLiftBasedFunctor, representedLiftFunctor]
     exact (chosenRepresentedLift hp R x (representedIdentityElement R)).arrow
   let : p.IsHomLift (𝟙 R) f := by

@@ -54,6 +54,10 @@ these submodules exhaust `F`.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
@@ -382,8 +386,8 @@ theorem exists_finite_affine_cover_prod (hZ : B.Contains (⊤_ Scheme.{u}))
     exact isCompact_univ
   obtain ⟨s, hs, hsU⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens
     (X := chartScheme (W ⨯ V)) (U := ⊤)).1 hcomp
-  refine ⟨s, hs.to_subtype, fun i => openChart B S hS X (W ⨯ V) i.1.1,
-    fun i => openChartInclusion B S hS X (W ⨯ V) i.1.1, fun i => i.1.2, ?_⟩
+  refine ⟨s, hs.to_subtype, fun i => openChart B S hS X (W ⨯ V) i.val.val,
+    fun i => openChartInclusion B S hS X (W ⨯ V) i.val.val, fun i => i.val.property, ?_⟩
   apply ofArrows_openChartInclusion_mem_topology
   rw [hsU, iSup_subtype']
 
@@ -415,7 +419,7 @@ theorem restrict_mem_chartSpan_of_mem (F : Modules.{u, u} B S hS X hX)
         chartSpan F b (Submodule.span _ (t : Set (F.val.obj (op V₀)))) := by
     refine (chartSpan_span F b _).ge.trans' (Submodule.span_mono ?_)
     rintro _ ⟨m, rfl⟩
-    exact ⟨m, m.2, rfl⟩
+    exact ⟨m, m.property, rfl⟩
   refine hτ (mem_span_of_forall_restrict_mem_span F hF hP φ hzaff hff
     (fun m : t => chartRes F b (m : F.val.obj (op V₀))) fun i => ?_)
   have hi : chartRes F (φ i ≫ a) x ∈
@@ -456,7 +460,7 @@ private theorem exists_finset_subset_mem_span_image {R N M : Type*} [Semiring R]
     ∃ t : Finset M, ↑t ⊆ s ∧ x ∈ Submodule.span R (f '' (t : Set M)) := by
   classical
   obtain ⟨n, c, g, rfl⟩ := Submodule.mem_span_set'.1 hx
-  choose m hm hmg using fun j => (g j).2
+  choose m hm hmg using fun j => (g j).property
   refine ⟨Finset.univ.image m, ?_, ?_⟩
   · intro y hy
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
@@ -633,7 +637,7 @@ theorem isCartesianOnAffineCharts_chartSpanSubmodule (hZ : B.Contains (⊤_ Sche
           (ρ i) z) ((hΘ z).symm ▸ hmem)
       refine lTensor_mkQ_comp_eq_zero (ρ i) _ ((L i).subtype.restrictScalars _) ?_ hw
       ext l
-      exact (Submodule.Quotient.mk_eq_zero _).2 l.2
+      exact (Submodule.Quotient.mk_eq_zero _).2 l.property
     have hz0 := lTensor_pi_eq_zero ψ hψ
     obtain ⟨v, hv⟩ := Module.Flat.mem_range_lTensor_ker (LinearMap.pi ψ) hz0
     refine ⟨AlgebraTensorModule.lTensor (chartRing B S hS X hX W') (chartRing B S hS X hX W')
@@ -678,7 +682,7 @@ theorem chartSpanSections_le_span (F : Modules.{u, u} B S hS X hX) {V₀ : Small
   induction u using TensorProduct.inductionOn with
   | tmul r k =>
     refine mem_of_eq_of_mem (chartBaseChange_tmul F φ r _) ?_
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, by exact k.2, rfl⟩)
+    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, by exact k.property, rfl⟩)
   | add u v hu hv =>
     exact mem_of_eq_of_mem ((congrArg _ (map_add _ u v)).trans (map_add _ _ _)) (add_mem hu hv)
 
@@ -726,7 +730,7 @@ theorem exists_span_eq_chartSpanSections (F : Modules.{u, u} B S hS X hX)
     intro k g
     have hg : (g : F.val.obj (op (z k))) ∈ chartSpanSections F M' (z k) := by
       rw [← hG k]
-      exact Submodule.subset_span g.2
+      exact Submodule.subset_span g.property
     exact exists_finset_subset_mem_span_image _
       (chartSpanSections_le_span F hcart hW (hzaff k) (φ k) hg)
   choose t ht hgt using hgen
@@ -740,7 +744,7 @@ theorem exists_span_eq_chartSpanSections (F : Modules.{u, u} B S hS X hX)
   intro x hx
   have hrange : Set.range (fun j => (T.equivFin.symm j : F.val.obj (op W))) = (T : Set _) := by
     ext y
-    exact ⟨fun ⟨j, hj⟩ => hj ▸ (T.equivFin.symm j).2,
+    exact ⟨fun ⟨j, hj⟩ => hj ▸ (T.equivFin.symm j).property,
       fun hy => ⟨T.equivFin ⟨y, hy⟩, by simp⟩⟩
   refine mem_span_of_forall_restrict_mem_span F hF hW φ hzaff hff _ fun k => ?_
   have hxk : chartRes F (φ k) x ∈ chartSpanSections F M' (z k) := (chartSpanSubmodule F M').map
@@ -783,7 +787,7 @@ theorem isFiniteType_chartSpanSubmodule (F : Modules.{u, u} B S hS X hX)
     refine ⟨Sv, hSv, fun W g hg => ?_⟩
     obtain ⟨A', l, m, ⟨hA', -⟩, rfl⟩ := hfac g hg
     have h1 : chartRes F m ((chartSpanSections F M' V).subtype t) ∈
-        chartSpanSections F M' A' := (chartSpanSubmodule F M').map m.op t.2
+        chartSpanSections F M' A' := (chartSpanSubmodule F M').map m.op t.property
     have h2 := chartSpanSections_le_span F hcart hA hA' (m ≫ f) h1
     have h3 : Submodule.span (chartRing B S hS X hX A')
         ((fun x => chartRes F (m ≫ f) x) '' (chartSpanSections F M' A : Set (F.val.obj (op A)))) ≤
@@ -829,11 +833,6 @@ theorem isCoherent_chartSpanSubmodule (hZ : B.Contains (⊤_ Scheme.{u}))
 
 section Colimit
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search on the étale module sheaves of `X` (abelian, Grothendieck abelian) is deep
 /-- Let `X` be a Noetherian algebraic space over a scheme `S`.  Every quasi-coherent
 `𝒪_X`-module `F` is the filtered colimit of its coherent submodules: the coherent submodules of `F`
 form a filtered category, and the cocone of their inclusions into `F` is a colimit cocone. -/

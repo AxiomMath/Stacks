@@ -79,12 +79,12 @@ schemes. -/
 def affineEtaleCoverings (x : 𝒳) :
     Set { E : PreZeroHypercover.{u} x //
       E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .etale x } :=
-  { E | IsAffine (schemeOf B S hS p x) ∧ Finite E.1.I₀ ∧
-      (∀ i, IsAffine (schemeOf B S hS p (E.1.X i))) ∧
-      Presieve.ofArrows (fun i => schemeOf B S hS p (E.1.X i))
-        (fun i => (p ⋙ BigFppfOver.toScheme B S hS).map (E.1.f i)) ∈
+  { E | IsAffine (schemeOf B S hS p x) ∧ Finite E.val.I₀ ∧
+      (∀ i, IsAffine (schemeOf B S hS p (E.val.X i))) ∧
+      Presieve.ofArrows (fun i => schemeOf B S hS p (E.val.X i))
+        (fun i => (p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) ∈
       Scheme.fppfPrecoverage (schemeOf B S hS p x) ∧
-      ∀ i, Etale ((p ⋙ BigFppfOver.toScheme B S hS).map (E.1.f i)) }
+      ∀ i, Etale ((p ⋙ BigFppfOver.toScheme B S hS).map (E.val.f i)) }
 
 include hp in
 /-- **The finite étale coverings by affine objects are cofinal** among the coverings of an
@@ -93,7 +93,7 @@ theorem exists_affineEtaleCoverings_le {x : 𝒳} (hx : IsAffine (schemeOf B S h
     (R : Sieve x) (hR : R ∈ BigFppfOver.associatedTopology B S hS p .etale x) :
     ∃ E : { E : PreZeroHypercover.{u} x //
         E.sieve₀ ∈ BigFppfOver.associatedTopology B S hS p .etale x },
-      E ∈ affineEtaleCoverings B S hS p x ∧ E.1.sieve₀ ≤ R := by
+      E ∈ affineEtaleCoverings B S hS p x ∧ E.val.sieve₀ ≤ R := by
   classical
   have hR₀ : R.functorPushforward p ∈ BigFppfOver.baseOverTopology B S hS .etale (p.obj x) :=
     (Functor.mem_inheritedTopology_iff_functorPushforward p
@@ -195,12 +195,12 @@ theorem isZero_sheafCohomology_of_isAffine_etale
     (affineEtaleCoverings B S hS p) (fun E _ q i => inferInstance) ?_ ?_ _ ?_ x hx n hn
   · intro y E hE
     obtain ⟨hy, hfin, haff, hfppf, het⟩ := hE
-    exact ⟨hy, haff, fun q i => (isAffine_prop_piObj B S hS p hp @Etale hy E.1 haff het q i).1⟩
+    exact ⟨hy, haff, fun q i => (isAffine_prop_piObj B S hS p hp @Etale hy E.val haff het q i).1⟩
   · intro y hy R hR
     exact exists_affineEtaleCoverings_le B S hS p hp hy R hR
   · intro y E hE q hq
     obtain ⟨hy, hfin, haff, hfppf, het⟩ := hE
-    exact isZero_cechCohomology_succ_of_tensorToSections B S hS p hp @Etale hy E.1 hfin haff
+    exact isZero_cechCohomology_succ_of_tensorToSections B S hS p hp @Etale hy E.val hfin haff
       hfppf het _ (abelianPresheaf B S hS p hp .etale F) (tensorToSections B S hS p hp .etale y F)
       (fun Z hZ hZf => hF y hy Z hZ hZf) q hq
 

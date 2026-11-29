@@ -52,13 +52,13 @@ theorem finite_continuous_monoidHom_of_le {N V : Subgroup G} (hNV : N ≤ V)
   have : N.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   have : Finite (V ⧸ N.subgroupOf V) := inferInstance
   let res : {χ : V →* M // Continuous χ} → {χ : N →* M // Continuous χ} := fun χ ↦
-    ⟨χ.1.comp (Subgroup.inclusion hNV), χ.2.comp (continuous_inclusion hNV)⟩
-  refine Finite.of_injective (fun χ ↦ (res χ, fun q : V ⧸ N.subgroupOf V ↦ χ.1 q.out)) ?_
+    ⟨χ.val.comp (Subgroup.inclusion hNV), χ.property.comp (continuous_inclusion hNV)⟩
+  refine Finite.of_injective (fun χ ↦ (res χ, fun q : V ⧸ N.subgroupOf V ↦ χ.val q.out)) ?_
   rintro χ ψ h
   simp only [Prod.mk.injEq] at h
   obtain ⟨h1, h2⟩ := h
-  have h1' : ∀ n : N, χ.1 (Subgroup.inclusion hNV n) = ψ.1 (Subgroup.inclusion hNV n) :=
-    fun n ↦ congrArg (fun ρ : {χ : N →* M // Continuous χ} ↦ ρ.1 n) h1
+  have h1' : ∀ n : N, χ.val (Subgroup.inclusion hNV n) = ψ.val (Subgroup.inclusion hNV n) :=
+    fun n ↦ congrArg (fun ρ : {χ : N →* M // Continuous χ} ↦ ρ.val n) h1
   refine Subtype.ext (MonoidHom.ext fun v ↦ ?_)
   obtain ⟨q, hqv⟩ : ∃ q : V ⧸ N.subgroupOf V, q = v := ⟨_, rfl⟩
   have hq : q.out⁻¹ * v ∈ N.subgroupOf V := QuotientGroup.eq.1 ((QuotientGroup.out_eq' q).trans hqv)
@@ -110,7 +110,7 @@ def shapiroCocycles₁ (χ : (H : Subgroup Γ).comap φ.toMonoidHom →* Multipl
     have hker : IsOpen {g : G | ∃ h : g ∈ (H : Subgroup Γ).comap φ.toMonoidHom,
         charToAdd ℓ χ ⟨g, h⟩ = 0} := by
       have h1 : IsOpen (χ ⁻¹' {1}) := (isOpen_discrete _).preimage hχ
-      convert hN.isOpenMap_subtype_val _ h1 using 1
+      convert hN.isOpenMap_subtypeVal _ h1 using 1
       ext g
       simp only [Set.mem_ofPred_eq, Set.mem_image, Set.mem_preimage, Set.mem_singleton_iff]
       constructor
@@ -119,7 +119,7 @@ def shapiroCocycles₁ (χ : (H : Subgroup Γ).comap φ.toMonoidHom →* Multipl
         rw [← ofAdd_toAdd (χ _)]
         exact (congrArg Multiplicative.ofAdd h0).trans ofAdd_zero
       · rintro ⟨n, hn, rfl⟩
-        exact ⟨n.2, show Multiplicative.toAdd (χ n) = 0 by rw [hn, toAdd_one]⟩
+        exact ⟨n.property, show Multiplicative.toAdd (χ n) = 0 by rw [hn, toAdd_one]⟩
     exact (isLocallyConstant_shapiroCocycle φ.toMonoidHom H _
       (charToAdd_mul ℓ χ) hker).comp (fun F x ↦ ULift.up (F x))
 
@@ -128,9 +128,9 @@ omit [CompactSpace G] in
 lemma shapiroCocycles₁_apply_one
     (χ : (H : Subgroup Γ).comap φ.toMonoidHom →* Multiplicative (ZMod ℓ))
     (hχ : Continuous χ) (n : (H : Subgroup Γ).comap φ.toMonoidHom) :
-    (shapiroCocycles₁ ℓ φ H χ hχ).1 n ((1 : Γ) : Γ ⧸ (H : Subgroup Γ)) =
+    (shapiroCocycles₁ ℓ φ H χ hχ).val n ((1 : Γ) : Γ ⧸ (H : Subgroup Γ)) =
       ULift.up (charToAdd ℓ χ n) :=
-  congrArg ULift.up (shapiroCocycle_apply_one φ.toMonoidHom H (charToAdd ℓ χ) n.2)
+  congrArg ULift.up (shapiroCocycle_apply_one φ.toMonoidHom H (charToAdd ℓ χ) n.property)
 
 omit [CompactSpace G] in
 /-- **Finitely many continuous characters of `φ⁻¹(H)`** with values in `𝔽_ℓ`, as soon as
@@ -142,17 +142,18 @@ theorem finite_continuous_monoidHom_comap_of_finite
     Finite {χ : (H : Subgroup Γ).comap φ.toMonoidHom →* Multiplicative (ZMod ℓ) //
       Continuous χ} := by
   refine Finite.of_injective
-    (fun χ ↦ cocycleClass.{0, w, w} (coinducedZModRes ℓ φ H) (shapiroCocycles₁ ℓ φ H χ.1 χ.2))
+    (fun χ ↦
+        cocycleClass.{0, w, w} (coinducedZModRes ℓ φ H) (shapiroCocycles₁ ℓ φ H χ.val χ.property))
     fun χ ψ hχψ ↦ ?_
   obtain ⟨F, hF⟩ := exists_eq_sub_of_cocycleClass_eq.{0, w, w} _ _ _ hχψ
   refine Subtype.ext (MonoidHom.ext fun n ↦ ?_)
   have h := congrFun (hF n) ((1 : Γ) : Γ ⧸ (H : Subgroup Γ))
   have htriv : rep (ZMod ℓ) G (coinducedZModRes ℓ φ H) n F = F :=
-    comp_smul_eq_of_mem φ.toMonoidHom H F n.2
+    comp_smul_eq_of_mem φ.toMonoidHom H F n.property
   rw [htriv, sub_self] at h
   have h' := sub_eq_zero.1
-    (h : (shapiroCocycles₁ ℓ φ H χ.1 χ.2).1 n ((1 : Γ) : Γ ⧸ (H : Subgroup Γ)) -
-      (shapiroCocycles₁ ℓ φ H ψ.1 ψ.2).1 n ((1 : Γ) : Γ ⧸ (H : Subgroup Γ)) = 0)
+    (h : (shapiroCocycles₁ ℓ φ H χ.val χ.property).val n ((1 : Γ) : Γ ⧸ (H : Subgroup Γ)) -
+      (shapiroCocycles₁ ℓ φ H ψ.val ψ.property).val n ((1 : Γ) : Γ ⧸ (H : Subgroup Γ)) = 0)
   rw [shapiroCocycles₁_apply_one, shapiroCocycles₁_apply_one] at h'
   exact Multiplicative.toAdd.injective (congrArg ULift.down h')
 

@@ -124,12 +124,12 @@ theorem morphismDeformationFiberHom_base
     (g : morphismDeformationFiberObj f pX pY hf M ⟶
       morphismDeformationFiberObj f pX pY hf M) :
     g.val.left.base = 𝟙 M.left.base := by
-  have := g.2
+  have := g.property
   have hfac := IsHomLift.fac' (schemeMorphismDeformationCategoryProjection f pX pY hf)
     (𝟙 M.left.base) g.val
   have h2 : g.val.left.base =
-      eqToHom (morphismDeformationFiberObj f pX pY hf M).2 ≫ 𝟙 M.left.base ≫
-        eqToHom (morphismDeformationFiberObj f pX pY hf M).2.symm := hfac
+      eqToHom (morphismDeformationFiberObj f pX pY hf M).property ≫ 𝟙 M.left.base ≫
+        eqToHom (morphismDeformationFiberObj f pX pY hf M).property.symm := hfac
   rw [h2, Category.id_comp, eqToHom_trans]
   exact eqToHom_refl _ _
 
@@ -409,8 +409,8 @@ theorem exists_morphismFiberAutPair_eq_iff
     set eS := fiberAutEquivSelfMaps ((schemeMorphismSourceForgetful f pX pY hf).obj M)
     set eT := fiberAutEquivSelfMaps ((schemeMorphismTargetForgetful f pX pY hf).obj M)
     refine ⟨(morphismFiberAutEquivSelfMapPairs f pX pY hf M).symm
-      ⟨((eS q.1).val, (eT q.2).val), (eS q.1).2.2.2, (eT q.2).2.2.2,
-        (eT q.2).2.1, (eS q.1).2.2.1, (eT q.2).2.2.1, hq⟩, ?_⟩
+      ⟨((eS q.1).val, (eT q.2).val), (eS q.1).property.2.2, (eT q.2).property.2.2,
+        (eT q.2).property.1, (eS q.1).property.2.1, (eT q.2).property.2.1, hq⟩, ?_⟩
     exact Prod.ext (eS.injective (Subtype.ext (morphismFiberAutPair_fst_val f pX pY hf _)))
       (eT.injective (Subtype.ext (morphismFiberAutPair_snd_val f pX pY hf _)))
 

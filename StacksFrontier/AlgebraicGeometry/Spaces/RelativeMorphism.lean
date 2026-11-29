@@ -217,7 +217,7 @@ theorem locallySmall_presheaf_bigFppfOver (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- Morphisms between presheaves of `u`-types on the big fppf site of `S` form a `u`-small type. -/
 theorem small_hom_presheaf {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     (P X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Small.{u} (P ⟶ X) :=
-  (locallySmall_presheaf_bigFppfOver B S hS).1 P X
+  (locallySmall_presheaf_bigFppfOver B S hS).hom_small P X
 
 namespace Space
 

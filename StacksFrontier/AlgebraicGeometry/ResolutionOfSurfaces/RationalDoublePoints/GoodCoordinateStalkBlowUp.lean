@@ -250,13 +250,13 @@ point of the standard chart at `b` the germs of `a` and `b` generate the same id
 ring, then the point also lies in the standard chart at `a`. -/
 theorem exists_blowupChartι_eq_of_span_eq {X : Scheme.{u}} (I : X.IdealSheafData)
     (U : X.affineOpens) (a b : I.ideal U) (z : Spec (.of (blowupChartRing I U b)))
-    (hU : blowUpToBase I (blowupChartι I U b z) ∈ U.1)
+    (hU : blowUpToBase I (blowupChartι I U b z) ∈ U.val)
     (h : Ideal.span
         {((blowUpToBase I).stalkMap (blowupChartι I U b z))
-          (X.presheaf.germ U.1 _ hU (b : Γ(X, U.1)))} =
+          (X.presheaf.germ U.val _ hU (b : Γ(X, U.val)))} =
       Ideal.span
         {((blowUpToBase I).stalkMap (blowupChartι I U b z))
-          (X.presheaf.germ U.1 _ hU (a : Γ(X, U.1)))}) :
+          (X.presheaf.germ U.val _ hU (a : Γ(X, U.val)))}) :
     ∃ z0 : Spec (.of (blowupChartRing I U a)), blowupChartι I U a z0 = blowupChartι I U b z := by
   have hb := (mem_affineBlowupStandardOpen_iff_exceptionalIdeal_stalk_eq_span I U b
     (blowupChartι I U b z) hU).mp (blowupChartι_mem_range_relativeProjChart z)
@@ -264,8 +264,8 @@ theorem exists_blowupChartι_eq_of_span_eq {X : Scheme.{u}} (I : X.IdealSheafDat
     (blowupChartι I U b z) hU).mpr (hb.trans h)
   refine ⟨(affineBlowupStandardOpenIso I U a).inv p, ?_⟩
   have hcomp : (affineBlowupStandardOpenIso I U a).inv ≫ blowupChartι I U a =
-      (Proj.basicOpen ((reesSituation I).sectionRingGrading U.1)
-        (reesDegreeOne I U a).1).ι ≫ Stacks.RelativeProj.Situation.relativeProjChart
+      (Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
+        (reesDegreeOne I U a).val).ι ≫ Stacks.RelativeProj.Situation.relativeProjChart
           (reesSituation I) U := by
     rw [blowupChartι, Iso.inv_hom_id_assoc]
   refine Eq.trans (Scheme.Hom.comp_apply _ _ _).symm ?_

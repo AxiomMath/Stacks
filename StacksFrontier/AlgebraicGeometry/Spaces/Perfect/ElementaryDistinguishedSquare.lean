@@ -295,13 +295,13 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
     simpa [sV, vo] using openSubspacesOrderIso_apply B S hS V hsq.isAlgebraicSpace vo
   -- The image of the second is open, `f` being étale, so the union is an open subspace.
   have hImgOpen : IsOpen (pointsMap B S hS V f '' (sV : Set (points B S hS V))) :=
-    isOpenMap_pointsMap_of_isEtale B S hS f hsq.isAlgebraicSpace hW hsq.isEtale _ sV.2
+    isOpenMap_pointsMap_of_isEtale B S hS f hsq.isAlgebraicSpace hW hsq.isEtale _ sV.is_open'
   let sW : TopologicalSpace.Opens (points B S hS W) :=
     ⟨(sU : Set (points B S hS W)) ∪
-      pointsMap B S hS V f '' (sV : Set (points B S hS V)), sU.2.union hImgOpen⟩
+      pointsMap B S hS V f '' (sV : Set (points B S hS V)), sU.is_open'.union hImgOpen⟩
   let wo : {G : Subfunctor W // IsOpenSubspace B S hS G} := eW.symm sW
-  let W' : Subfunctor W := wo.1
-  have hW' : IsOpenSubspace B S hS W' := wo.2
+  let W' : Subfunctor W := wo.val
+  have hW' : IsOpenSubspace B S hS W' := wo.property
   have hrangeComp : Set.range (pointsMap B S hS V'.toFunctor (V'.ι ≫ f)) =
       pointsMap B S hS V f '' Set.range (pointsMap B S hS V'.toFunctor V'.ι) := by
     rw [pointsMap_comp]
@@ -309,9 +309,9 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
   have hWrange : Set.range (pointsMap B S hS W'.toFunctor W'.ι) =
       Set.range (pointsMap B S hS U'.toFunctor U'.ι) ∪
         Set.range (pointsMap B S hS V'.toFunctor (V'.ι ≫ f)) := by
-    calc Set.range (pointsMap B S hS W'.toFunctor W'.ι) = (eW wo).1 := by
+    calc Set.range (pointsMap B S hS W'.toFunctor W'.ι) = (eW wo).carrier := by
           simpa [W', wo, eW] using (openSubspacesOrderIso_apply B S hS W hW wo).symm
-      _ = sW.1 := by rw [eW.apply_symm_apply]
+      _ = sW.carrier := by rw [eW.apply_symm_apply]
       _ = Set.range (pointsMap B S hS U'.toFunctor U'.ι) ∪
           Set.range (pointsMap B S hS V'.toFunctor (V'.ι ≫ f)) := by
             dsimp only [sW]
@@ -321,7 +321,7 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
     apply eW.le_iff_le.mp
     have hwo : eW wo = sW := eW.apply_symm_apply sW
     rw [hwo]
-    change sU.1 ⊆ sW.1
+    change sU.carrier ⊆ sW.carrier
     exact fun _ hx => Or.inl hx
   -- `V' ⟶ W` lands in `W'`, so it factors through it.
   have hpoints : Set.range (pointsMap B S hS V'.toFunctor (V'.ι ≫ f)) ⊆
@@ -337,7 +337,7 @@ theorem isElementaryDistinguishedSquare_openRestriction (B : BigFppfSite.{u})
   have hClosed : IsClosed (Set.range (pointsMap B S hS U''.toFunctor U''.ι))ᶜ := by
     refine isClosed_compl_iff.mpr ?_
     rw [← openSubspacesOrderIso_apply B S hS W'.toFunctor hW'.1 ⟨U'', hU''⟩]
-    exact (openSubspacesOrderIso B S hS W'.toFunctor hW'.1 ⟨U'', hU''⟩).2
+    exact (openSubspacesOrderIso B S hS W'.toFunctor hW'.1 ⟨U'', hU''⟩).is_open'
   -- Étaleness of the factorisation: it is the inclusion of `V'` into the preimage of `W'`,
   -- which is an open subspace, followed by the base change of `f` over `W'`.
   have hRopen : IsOpenSubspace B S hS (W'.preimage f) :=
@@ -626,11 +626,11 @@ private theorem disjoint_range_pointsMap_relocalizeOfRestricted (B : BigFppfSite
   change r.siteObject ⟶ q.siteObject at s
   change r.siteObject ⟶ p.siteObject at t
   -- The factorisation of the structure morphism of `p` through `S'` carried by `p`.
-  let ψ : p.siteObject.left ⟶ B.obj hS' := p.value.1.1
+  let ψ : p.siteObject.left ⟶ B.obj hS' := p.value.val.1
   let A : BigFppfOver B S' hS' := Over.mk ψ
   let A' : BigFppfOver B S' hS' := Over.mk (t.left ≫ ψ)
   let t' : A' ⟶ A := Over.homMk t.left rfl
-  have hp : ψ ≫ g = p.siteObject.hom := p.value.2
+  have hp : ψ ≫ g = p.siteObject.hom := p.value.property
   let e : (Over.map g).obj A' ⟶ r.siteObject := Over.homMk (𝟙 _) (by
     change (𝟙 _) ≫ r.siteObject.hom = (t.left ≫ ψ) ≫ g
     rw [Category.id_comp, Category.assoc, hp]
@@ -644,13 +644,13 @@ private theorem disjoint_range_pointsMap_relocalizeOfRestricted (B : BigFppfSite
       field := r.field
       contained := r.contained
       toBase := B.inclusion.map (t.left ≫ ψ)
-      value := F.map t'.op p.value.1.2 }
+      value := F.map t'.op p.value.val.2 }
   have hval : a.app (op A') r'.value = W.map (e ≫ s).op q.value.val := by
-    have ht' : W.map t.op (W.map i.op (a.app (op A) p.value.1.2)) = r.value := ht
+    have ht' : W.map t.op (W.map i.op (a.app (op A) p.value.val.2)) = r.value := ht
     have hs' : W.map s.op q.value.val = r.value := hs
-    calc a.app (op A') r'.value = W.map ((Over.map g).map t').op (a.app (op A) p.value.1.2) :=
-          NatTrans.naturality_apply a t'.op p.value.1.2
-      _ = W.map e.op (W.map t.op (W.map i.op (a.app (op A) p.value.1.2))) := by
+    calc a.app (op A') r'.value = W.map ((Over.map g).map t').op (a.app (op A) p.value.val.2) :=
+          NatTrans.naturality_apply a t'.op p.value.val.2
+      _ = W.map e.op (W.map t.op (W.map i.op (a.app (op A) p.value.val.2))) := by
           simp only [← hti, op_comp, Functor.map_comp, types_comp_apply]
       _ = W.map e.op r.value := by rw [ht']
       _ = W.map (e ≫ s).op q.value.val := by

@@ -102,7 +102,8 @@ def finiteGSetContAction (S : Type w) [MulAction (EtaleFundamentalGroup X x) S] 
         rw [inv_smul_eq_iff, hg₀]
       rw [this]
       exact (hS _).preimage (continuous_const.mul continuous_id)
-    · rw [Set.eq_empty_of_forall_notMem fun g hg => h ⟨g, hg⟩]
+    · rw [Set.eq_empty_of_forall_notMem (s := {g : EtaleFundamentalGroup X x | g • s = s'})
+        fun g hg => h ⟨g, hg⟩]
       exact isOpen_empty
   have hc2 : @Continuous S ((forget₂ FintypeCat TopCat).obj (finiteGSetAction x S).V) _
       ((forget₂ FintypeCat TopCat).obj (finiteGSetAction x S).V).str

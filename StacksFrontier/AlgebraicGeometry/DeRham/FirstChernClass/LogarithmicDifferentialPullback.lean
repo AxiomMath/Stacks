@@ -91,6 +91,10 @@ differential is the product of the two.
 * [Stacks Project, Tag 07HX](https://stacks.math.columbia.edu/tag/07HX)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite

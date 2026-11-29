@@ -214,7 +214,7 @@ theorem properCyclePushforward_firstChernCapPowCycleMap_flatPullbackMap_apply_se
     (properCyclePushforward D sP hP sT hT hfB hf k
       (firstChernCapPowCycleMap D sP hP M hM n k
         (flatPullbackMap D sP hP sT hT (yoneda.map f) hfB n hflat hrel k (k + n) rfl
-          (integralCycle D sT k T' hT')))).1 T' = 1 := by
+          (integralCycle D sT k T' hT')))).val T' = 1 := by
   rw [properCyclePushforward_firstChernCapPowCycleMap_flatPullbackMap_of_represented D sT hT sP hP
     f hfB hf n hflat hrel M hM s₀ hδT hδP htower k hdimT, integralCycle_coe,
     integralCycleCoeff_self]

@@ -269,7 +269,7 @@ theorem exists_properPushforward_eq_of_support_subset {Y Z : Scheme.{u}}
     (c : AlgebraicCycle Z ℤ) (hc : c ∈ cyclesOfDimension (fieldChowSituation K) sZ k)
     (hsupp : ∀ z, c z ≠ 0 → z ∈ closure (Set.range i.base)) :
     ∃ c' : CycleGroup (fieldChowSituation K) sY k,
-      (properPushforward (fieldChowSituation K) sY sZ i hi k c').1 = c := by
+      (properPushforward (fieldChowSituation K) sY sZ i hi k c').val = c := by
   refine ⟨cyclePullbackAlongClosedImmersion (fieldChowSituation K) sY sZ i hi k ⟨c, hc⟩, ?_⟩
   refine Function.locallyFinsuppWithin.ext fun z => ?_
   rw [properPushforward_cyclePullbackAlongClosedImmersion_apply]
@@ -393,7 +393,7 @@ theorem flatPullback_cycleAssociatedToClosedSubscheme_eq_single [IsVariety K sP]
     (flatPullback (fieldChowSituation K)
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl 1 hf n
-        (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP i n)).1 =
+        (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP i n)).val =
       Function.locallyFinsuppWithin.single
         ((familyBaseChange sP i).base (genericPoint (projectiveLineProduct (i ≫ sP)))) 1 := by
   have hZ : schemeDeltaDimension (fieldChowSituation K) (i ≫ sP) = (n : EInt) := by
@@ -505,7 +505,7 @@ theorem flatPullback_primeCycle_eq_single (hf : RelativeDimension
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl 1 hf n
         (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-          (integralComponentAt v).subschemeι n)).1 =
+          (integralComponentAt v).subschemeι n)).val =
       Function.locallyFinsuppWithin.single (lineGenericPoint sP v) 1 := by
   have := isIntegral_integralComponentAt v
   have := ExteriorProductProjections.isVariety_subschemeι_comp K sP (integralComponentAt v)
@@ -550,7 +550,7 @@ theorem properPushforward_eq_zeroFiberCycle_of_coe_eq_single (x : projectiveLine
     (h₀ : ¬ Set.range (integralComponentAt x).subschemeι.base ⊆ Set.range (zeroSection sP).base)
     (A : CycleGroup (fieldChowSituation K)
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) k)
-    (hA : A.1 = torFormulaCycleIntersectionProduct (fieldChowSituation K)
+    (hA : A.val = torFormulaCycleIntersectionProduct (fieldChowSituation K)
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) hQ k
       (Function.locallyFinsuppWithin.single x 1)
       (Function.locallyFinsuppWithin.single ((zeroSection sP).base (genericPoint P)) 1)) :
@@ -578,22 +578,22 @@ theorem properPushforward_flatPullback_product_zeroSection (hf : RelativeDimensi
           (flatPullback (fieldChowSituation K)
             (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
             (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl 1 hf m
-            a).1
+            a).val
           (Function.locallyFinsuppWithin.single ((zeroSection sP).base (genericPoint P)) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ = a := by
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace sP
   have : CompactSpace (projectiveLineProduct sP) := QuasiCompact.compactSpace_of_compactSpace
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
   set L := relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)
-  have hfin := finite_support_of_compactSpace a.1
+  have hfin := finite_support_of_compactSpace a.val
   have hdim : ∀ v ∈ hfin.toFinset,
       relativeDimension (fieldChowSituation K).dimensionFunction sP v = m := fun v hv =>
-    (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) sP m a.1).1 a.2 v
+    (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) sP m a.val).1 a.property v
       (hfin.mem_toFinset.1 hv)
   have hpull : (flatPullback (fieldChowSituation K) (pullback.fst sP L ≫ sP) sP
-      (pullback.fst sP L) rfl 1 hf m a).1 =
+      (pullback.fst sP L) rfl 1 hf m a).val =
       ∑ v ∈ hfin.toFinset,
-        a.1 v • Function.locallyFinsuppWithin.single (lineGenericPoint sP v) 1 := by
+        a.val v • Function.locallyFinsuppWithin.single (lineGenericPoint sP v) 1 := by
     conv_lhs => rw [cycle_eq_sum_zsmul_primeCycles a hfin]
     rw [map_sum]
     simp only [map_zsmul, AddSubgroup.val_finsetSum, AddSubgroup.coe_zsmul]
@@ -615,11 +615,11 @@ theorem properPushforward_flatPullback_product_zeroSection (hf : RelativeDimensi
   have hsum : (⟨torFormulaCycleIntersectionProduct (fieldChowSituation K)
         (pullback.fst sP L ≫ sP) hQ m
         (flatPullback (fieldChowSituation K) (pullback.fst sP L ≫ sP) sP
-          (pullback.fst sP L) rfl 1 hf m a).1
+          (pullback.fst sP L) rfl 1 hf m a).val
         (Function.locallyFinsuppWithin.single ((zeroSection sP).base (genericPoint P)) 1),
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ :
       CycleGroup (fieldChowSituation K) (pullback.fst sP L ≫ sP) m) =
-      ∑ v ∈ hfin.toFinset, a.1 v •
+      ∑ v ∈ hfin.toFinset, a.val v •
         ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) (pullback.fst sP L ≫ sP) hQ m
           (Function.locallyFinsuppWithin.single (lineGenericPoint sP v) 1)
           (Function.locallyFinsuppWithin.single ((zeroSection sP).base (genericPoint P)) 1),
@@ -648,7 +648,7 @@ theorem properPushforward_single_zeroSection (z : P) (r : ℤ)
     (properPushforward (fieldChowSituation K)
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r
-        ⟨_, hmem⟩).1 = Function.locallyFinsuppWithin.single z 1 := by
+        ⟨_, hmem⟩).val = Function.locallyFinsuppWithin.single z 1 := by
   have := isIntegral_integralComponentAt z
   have : IsClosedImmersion (((integralComponentAt z).subschemeι ≫ zeroSection sP) ≫
       pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) := by
@@ -754,12 +754,12 @@ theorem torFormula_lineGenericPoint_zeroSection (z : P) (r : ℤ)
     congr 1
     exact Subtype.ext hc
   have hz1 : (cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
-      (integralComponentAt z).subschemeι r).1 = Function.locallyFinsuppWithin.single z 1 := by
+      (integralComponentAt z).subschemeι r).val = Function.locallyFinsuppWithin.single z 1 := by
     have := isIntegral_integralComponentAt z
     have hgen := subschemeι_base_genericPoint_integralComponentAt z
     rw [cycleAssociatedToClosedSubscheme_eq_single _ _ _ _ (by rw [hgen, hz]), hgen]
   have hval : (1 : ℤ) = c ((zeroSection sP).base z) := by
-    have h := congrArg (fun A : CycleGroup (fieldChowSituation K) sP r => A.1 z)
+    have h := congrArg (fun A : CycleGroup (fieldChowSituation K) sP r => A.val z)
       (hpush1.symm.trans hpush2)
     simp only [AddSubgroup.coe_zsmul] at h
     rw [hz1, properPushforward_single_zeroSection sP z r hz hsing] at h

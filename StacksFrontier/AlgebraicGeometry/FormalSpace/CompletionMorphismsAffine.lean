@@ -1092,7 +1092,7 @@ theorem isLocallyInjective_completionMap_specAlgOverι :
     obtain ⟨⟨x₂⟩, hx₂⟩ := x₂
     set b := specAlgOverι B S hS Y
       (homOf (algebraMap Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) Cp)) hY'
-    have he : x₁ ≫ b = x₂ ≫ b := congrArg (fun z ↦ z.1.down) hx
+    have he : x₁ ≫ b = x₂ ≫ b := congrArg (fun z ↦ z.val.down) hx
     refine (BigFppfOver.topology B S hS).superset_covering ?_
       ((BigAffineFppf.inclusion B S hS).is_cover_of_isCoverDense
         (BigFppfOver.topology B S hS) U.unop)

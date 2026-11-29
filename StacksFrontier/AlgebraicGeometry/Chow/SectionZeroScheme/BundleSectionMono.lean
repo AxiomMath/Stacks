@@ -113,7 +113,7 @@ theorem injective_smul_germ_bundleSectionOf (s : Γ(E, ⊤))
         (bundleSectionOf E hqc s) := hf
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc) :=
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ 1
       (hM := isFiniteLocallyFreeOfRank_one_of_isInvertible
         (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc))
   -- the ideal of `Z(t)` over `U` lies in `(f)`

@@ -167,7 +167,7 @@ public structure RestrictedNaiveCotangentComplex
   /-- It sends the class of `g ∈ J` to `(∂g/∂xᵢ)ᵢ`. -/
   differential_mk : ∀ g : P.extension.ker,
     differential (Algebra.Extension.Cotangent.mk g) =
-      fun i => P.toAlgHom (partialDeriv i g.1)
+      fun i => P.toAlgHom (partialDeriv i g.val)
 
 namespace RestrictedNaiveCotangentComplex
 
@@ -271,13 +271,13 @@ private theorem continuous_restrictedPolynomialPDeriv {A : Type u} [CommRing A]
     basis.toAddGroupFilterBasis.nhds_zero_hasBasis).mpr
   intro U hU
   change (∃ J : {J : Ideal A // IsOpen (J : Set A)},
-    U = (J.1.map C).toAddSubgroup) at hU
+    U = (J.val.map C).toAddSubgroup) at hU
   rcases hU with ⟨J, rfl⟩
-  let K : Ideal R := J.1.map C
-  have hK : K = Ideal.span (C '' (J.1 : Set A)) := by
+  let K : Ideal R := J.val.map C
+  have hK : K = Ideal.span (C '' (J.val : Set A)) := by
     calc
-      K = Ideal.map C (Ideal.span (J.1 : Set A)) := by simp [K]
-      _ = Ideal.span (C '' (J.1 : Set A)) := Ideal.map_span C _
+      K = Ideal.map C (Ideal.span (J.val : Set A)) := by simp [K]
+      _ = Ideal.span (C '' (J.val : Set A)) := Ideal.map_span C _
   refine ⟨(K : Set R), ?_, ?_⟩
   · exact ⟨J, rfl⟩
   · intro p hp
@@ -463,7 +463,7 @@ private theorem restrictedCotangentPartialDerivativeMap_mk
     (P : RestrictedPowerSeriesPresentation A B)
     (D : Derivation A P.ring P.ring) (g : P.extension.ker) :
     restrictedCotangentPartialDerivativeMap P D (Algebra.Extension.Cotangent.mk g) =
-      P.toAlgHom (D g.1) :=
+      P.toAlgHom (D g.val) :=
   (cotangentMapOfDerivation_mk P.extension D g).trans rfl
 
 /-- **Stacks Project, Remark 88.14.3 (Tag 0GBX).** For a presentation

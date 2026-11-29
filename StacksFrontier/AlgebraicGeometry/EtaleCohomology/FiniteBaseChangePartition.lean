@@ -42,13 +42,13 @@ theorem exists_etale_partition_refining_of_isFinite
     (y : GeometricPoint Y) {I : Type*}
     (Λ : I → {g : y.source ⟶ X // g ≫ f = y.hom}) (hΛ : Function.Bijective Λ)
     (U : I → Scheme.{u}) (a : ∀ i, U i ⟶ X) [∀ i, Etale (a i)]
-    (w : ∀ i, y.source ⟶ U i) (hw : ∀ i, w i ≫ a i = (Λ i).1) :
+    (w : ∀ i, y.source ⟶ U i) (hw : ∀ i, w i ≫ a i = (Λ i).val) :
     ∃ (V : Scheme.{u}) (_ : IsAffine V) (e : V ⟶ Y) (_ : Etale e) (q : y.source ⟶ V)
       (_ : q ≫ e = y.hom) (N : I → (pullback f e).Opens) (b : ∀ i, (N i).toScheme ⟶ U i),
       (∀ i, b i ≫ a i = (N i).ι ≫ pullback.fst f e) ∧
-      (∀ i, ∃ n : y.source ⟶ N i, n ≫ (N i).ι ≫ pullback.fst f e = (Λ i).1 ∧
+      (∀ i, ∃ n : y.source ⟶ N i, n ≫ (N i).ι ≫ pullback.fst f e = (Λ i).val ∧
           n ≫ (N i).ι ≫ pullback.snd f e = q ∧ n ≫ b i = w i) ∧
-      Pairwise (fun i j => Disjoint (N i).1 (N j).1) ∧
+      Pairwise (fun i j => Disjoint (N i).carrier (N j).carrier) ∧
       ∀ z : (pullback f e : Scheme.{u}), ∃ i, z ∈ N i := by
   classical
   have : Finite I := Finite.of_injective Λ hΛ.1
@@ -61,7 +61,7 @@ theorem exists_etale_partition_refining_of_isFinite
     calc k₁ i ≫ g₁ i = u₁ i ≫ (coprod.inl ≫ (e₁ i).hom ≫ pullback.fst f (g₁ i)) ≫ f := by
           simp only [k₁, Category.assoc, pullback.condition]
       _ = (u₁ i ≫ h₁ i) ≫ a i ≫ f := by rw [← hh₁ i]; simp only [Category.assoc]
-      _ = y.hom := by rw [hu₁ i, ← Category.assoc, hw i]; exact (Λ i).2
+      _ = y.hom := by rw [hu₁ i, ← Category.assoc, hw i]; exact (Λ i).property
   let E := (Scheme.pointSmallEtale y.hom).fiber.Elements
   let N₁ (i : I) : E := Functor.elementsMk _
     (MorphismProperty.Over.mk _ (g₁ i) (hg₁ i)) (Over.homMk (k₁ i) (hk₁ i))
@@ -86,7 +86,8 @@ theorem exists_etale_partition_refining_of_isFinite
     pullback.map f e f g₀ (𝟙 X) β₀ (𝟙 Y) (by simp) (by simp [hβ₀])
   let ρ₁ (i : I) : pullback f e ⟶ pullback f (g₁ i) :=
     pullback.map f e f (g₁ i) (𝟙 X) (β₁ i) (𝟙 Y) (by simp) (by simp [hβ₁ i])
-  let ℓ (i : I) : y.source ⟶ pullback f e := pullback.lift (Λ i).1 q ((Λ i).2.trans hq.symm)
+  let ℓ (i : I) : y.source ⟶ pullback f e := pullback.lift (Λ
+      i).val q ((Λ i).property.trans hq.symm)
   have hℓ₁ (i : I) : ℓ i ≫ ρ₁ i = u₁ i ≫ coprod.inl ≫ (e₁ i).hom := by
     apply pullback.hom_ext
     · simp only [Category.assoc, ρ₁, ℓ, pullback.lift_fst, Category.comp_id]
@@ -95,7 +96,7 @@ theorem exists_etale_partition_refining_of_isFinite
       exact hqβ₁ i
   have hℓ₀ (i : I) : ℓ i ≫ ρ₀ ≫ pullback.snd f g₀ = p₀ := by
     simpa only [ρ₀, ℓ, pullback.lift_snd, pullback.lift_snd_assoc] using hqβ₀
-  have hℓfst (i : I) : ℓ i ≫ ρ₀ ≫ pullback.fst f g₀ = (Λ i).1 := by
+  have hℓfst (i : I) : ℓ i ≫ ρ₀ ≫ pullback.fst f g₀ = (Λ i).val := by
     simp only [ρ₀, ℓ, pullback.lift_fst, Category.comp_id]
   have hrange {Z : Scheme.{u}} (W : Z.Opens) (g : y.source ⟶ Z) (h : g default ∈ W) :
       Set.range g ⊆ Set.range W.ι := by
@@ -131,7 +132,7 @@ theorem exists_etale_partition_refining_of_isFinite
     change (ρ₁ i) ((ℓ i) default) ∈ Set.range (coprod.inl ≫ (e₁ i).hom)
     refine ⟨u₁ i default, ?_⟩
     rw [← Scheme.Hom.comp_apply, ← hℓ₁ i, Scheme.Hom.comp_apply]
-  have hOdis : Pairwise fun i j ↦ Disjoint (O i).1 (O j).1 := by
+  have hOdis : Pairwise fun i j ↦ Disjoint (O i).carrier (O j).carrier := by
     intro i j hij
     exact Set.disjoint_left.mpr fun z hz hz' ↦ Set.disjoint_left.mp
       (hdis (Set.mem_univ _) (Set.mem_univ _) (fun h ↦ hij (hκinj h))) hz.2 hz'.2
@@ -139,15 +140,15 @@ theorem exists_etale_partition_refining_of_isFinite
   obtain ⟨O', hqO', hO'⟩ := exists_open_base_of_geometricLifts (pullback.snd f e) yq
     (⨆ i, O i) (by
       intro l
-      obtain ⟨i, hi⟩ := hΛ.2 ⟨l.1 ≫ pullback.fst f e, by
-        rw [Category.assoc, pullback.condition, ← Category.assoc, l.2]
+      obtain ⟨i, hi⟩ := hΛ.2 ⟨l.val ≫ pullback.fst f e, by
+        rw [Category.assoc, pullback.condition, ← Category.assoc, l.property]
         exact hq⟩
-      have hl : l.1 = ℓ i := by
+      have hl : l.val = ℓ i := by
         apply pullback.hom_ext
         · simp only [ℓ, pullback.lift_fst]
           exact (congrArg Subtype.val hi).symm
         · simp only [ℓ, pullback.lift_snd]
-          exact l.2
+          exact l.property
       rw [hl]
       exact TopologicalSpace.Opens.mem_iSup.mpr ⟨i, hℓO i⟩)
   obtain ⟨A, hA, hqA, hAO'⟩ := exists_isAffineOpen_mem_and_subset hqO'
@@ -161,12 +162,13 @@ theorem exists_etale_partition_refining_of_isFinite
   let N (i : I) : (pullback f e').Opens := τ ⁻¹ᵁ O i
   have hψ (i : I) : Set.range ((N i).ι ≫ τ ≫ ρ₁ i) ⊆ Set.range (coprod.inl ≫ (e₁ i).hom) := by
     rintro _ ⟨z, rfl⟩
-    exact z.2.1
+    exact z.property.1
   let c (i : I) : (N i).toScheme ⟶ W₁ i :=
     IsOpenImmersion.lift (coprod.inl ≫ (e₁ i).hom) ((N i).ι ≫ τ ≫ ρ₁ i) (hψ i)
   have hc (i : I) : c i ≫ coprod.inl ≫ (e₁ i).hom = (N i).ι ≫ τ ≫ ρ₁ i :=
     IsOpenImmersion.lift_fac _ _ _
-  let ℓ' (i : I) : y.source ⟶ pullback f e' := pullback.lift (Λ i).1 q' ((Λ i).2.trans hq'e.symm)
+  let ℓ' (i : I) : y.source ⟶ pullback f e' := pullback.lift (Λ i).val q' ((Λ i).property.trans
+      hq'e.symm)
   have hℓ' (i : I) : ℓ' i ≫ τ = ℓ i := by
     apply pullback.hom_ext
     · simp only [Category.assoc, τ, ℓ', ℓ, pullback.lift_fst, Category.comp_id]
@@ -200,7 +202,7 @@ theorem exists_etale_partition_refining_of_isFinite
       have hτ : τ ≫ pullback.snd f e = pullback.snd f e' ≫ A.ι := by
         simp only [τ, pullback.lift_snd]
       rw [hτ, Scheme.Hom.comp_apply]
-      exact hAO' (pullback.snd f e' z).2
+      exact hAO' (pullback.snd f e' z).property
     exact (TopologicalSpace.Opens.mem_iSup (s := O)).mp (hO' hz)
 
 end AlgebraicGeometry

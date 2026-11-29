@@ -46,8 +46,7 @@ open Stacks.Cohomology.Leray (sectionsFunctor)
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
 
@@ -391,7 +390,6 @@ def affineForm (b : ℕ) (ν : (Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)
     (((Stacks.AlgebraicGeometry.AffineDifferentialsIso.ringDeRhamComplex (baseMap g)).extendXIso
       ComplexShape.embeddingUpNat rfl).hom.hom ν)
 
-set_option maxRecDepth 8000 in
 /-- In degree `b`, `affineClassComplexMap g` sends a form `ν` of `Ω^•_{A/R}` to the cochain
 `restrictTot g topCover b (affineForm g b ν)`. -/
 theorem affineClassComplexMap_f_apply (b : ℕ)
@@ -499,9 +497,10 @@ theorem formsEquiv_restrict_pullbackGlobalForm {V : X.Opens} (hV : IsAffineOpen 
     have h4 := Stacks.DeRham.FormsGenerators.formsSectionsIso_hom_smul_gen g (isAffineOpen_top Y)
       (isAffineOpen_top S) (le_preimage_top g ⊤) c a
     refine (congrArg (formsEquiv (f ≫ g) hV b) ((congrArg _ h1).trans h2)).trans ?_
-    refine h3.trans ?_
+    refine (formsEquiv_apply (f ≫ g) hV b _).trans (h3.trans ?_)
     refine Eq.trans ?_ (congrArg (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap (baseMap g)
-      (totalChartMap f g V) (chartMap f V) (baseMap_comp_chartMap f g V) b) h4).symm
+      (totalChartMap f g V) (chartMap f V) (baseMap_comp_chartMap f g V) b)
+        ((formsEquiv_apply g (isAffineOpen_top Y) b _).trans h4)).symm
     refine Eq.trans ?_ ((Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_smul (baseMap g)
       (totalChartMap f g V) (chartMap f V) (baseMap_comp_chartMap f g V) b c _).trans
       (congrArg _ (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_ιMulti_d (baseMap g)

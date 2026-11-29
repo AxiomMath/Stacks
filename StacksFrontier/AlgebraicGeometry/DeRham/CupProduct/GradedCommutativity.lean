@@ -69,9 +69,6 @@ argument out of this file.
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct DirectSum
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens

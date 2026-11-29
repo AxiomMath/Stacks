@@ -218,7 +218,7 @@ public theorem injective_of_mem_fibrePowerDistinctLocus
       Set.range ((fibrePowerTupleOpens ν ε n t).ι ≫ fibrePowerLeg ν n m) ⊆
         Set.range (ε (t m)) := by
     rintro m y ⟨w, rfl⟩
-    exact (mem_fibrePowerTupleOpens_iff ν ε n t _).1 w.2 m
+    exact (mem_fibrePowerTupleOpens_iff ν ε n t _).1 w.property m
   have hlift : ∀ m : Fin n, t m = t k → ∃ a : (fibrePowerTupleOpens ν ε n t).toScheme ⟶ A (t k),
       a ≫ ε (t k) = (fibrePowerTupleOpens ν ε n t).ι ≫ fibrePowerLeg ν n m ∧
         a ≫ (ε (t k) ≫ ν) = (fibrePowerTupleOpens ν ε n t).ι ≫ fibrePowerProj ν n := by

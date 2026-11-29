@@ -371,13 +371,13 @@ private theorem limitStableFiber_transition_surjective {A : ℕ → Type*} (S : 
     (hML : S.IsMittagLeffler) (i₀ : ℕ) (x₀ : A i₀) (hx₀ : S.Stable x₀)
     {i k : ℕ} (hik : i ≤ k) :
     Function.Surjective (fun z : {x : A k // Stacks.LocalCohomology.towerFiberProp S i₀ x₀ k x} =>
-      (⟨S.φ hik z.1, limitStableFiberProp_map S i₀ x₀ hik z.2⟩ :
+      (⟨S.φ hik z.val, limitStableFiberProp_map S i₀ x₀ hik z.property⟩ :
         {x : A i // Stacks.LocalCohomology.towerFiberProp S i₀ x₀ i x})) := by
   intro z
   by_cases hi : i ≤ i₀
   · by_cases hk : k ≤ i₀
-    · have hz : z.1 = S.φ hi x₀ := by
-        simpa [Stacks.LocalCohomology.towerFiberProp, hi] using z.2
+    · have hz : z.val = S.φ hi x₀ := by
+        simpa [Stacks.LocalCohomology.towerFiberProp, hi] using z.property
       refine ⟨⟨S.φ hk x₀, by simp [Stacks.LocalCohomology.towerFiberProp, hk]⟩, ?_⟩
       apply Subtype.ext
       have hcomp := S.φ_comp hik hk x₀
@@ -385,8 +385,8 @@ private theorem limitStableFiber_transition_surjective {A : ℕ → Type*} (S : 
       rw [heq] at hcomp
       simpa [hz] using hcomp
     · have h₀k : i₀ ≤ k := Nat.le_of_lt (Nat.lt_of_not_ge hk)
-      have hz : z.1 = S.φ hi x₀ := by
-        simpa [Stacks.LocalCohomology.towerFiberProp, hi] using z.2
+      have hz : z.val = S.φ hi x₀ := by
+        simpa [Stacks.LocalCohomology.towerFiberProp, hi] using z.property
       obtain ⟨y, hys, hmap⟩ := S.stable_surjective hML h₀k hx₀
       refine ⟨⟨y, by simp [Stacks.LocalCohomology.towerFiberProp, hk, hys, hmap]⟩, ?_⟩
       apply Subtype.ext
@@ -396,16 +396,16 @@ private theorem limitStableFiber_transition_surjective {A : ℕ → Type*} (S : 
       calc
         S.φ hik y = S.φ hi (S.φ h₀k y) := hcomp.symm
         _ = S.φ hi x₀ := by rw [hmap]
-        _ = z.1 := hz.symm
+        _ = z.val := hz.symm
   · have hi₀ : i₀ ≤ i := Nat.le_of_lt (Nat.lt_of_not_ge hi)
-    have hz : S.Stable z.1 ∧ S.φ hi₀ z.1 = x₀ := by
-      simpa [Stacks.LocalCohomology.towerFiberProp, hi] using z.2
+    have hz : S.Stable z.val ∧ S.φ hi₀ z.val = x₀ := by
+      simpa [Stacks.LocalCohomology.towerFiberProp, hi] using z.property
     obtain ⟨y, hys, hmap⟩ := S.stable_surjective hML hik hz.1
     have h₀k : i₀ ≤ k := hi₀.trans hik
     have hbase : S.φ h₀k y = x₀ :=
       calc
         S.φ h₀k y = S.φ hi₀ (S.φ hik y) := (S.φ_comp hi₀ hik y).symm
-        _ = S.φ hi₀ z.1 := by rw [hmap]
+        _ = S.φ hi₀ z.val := by rw [hmap]
         _ = x₀ := hz.2
     have hyprop : Stacks.LocalCohomology.towerFiberProp S i₀ x₀ k y := by
       have hk : ¬ k ≤ i₀ := fun h => hi (le_trans hik h)
@@ -415,13 +415,13 @@ private theorem limitStableFiber_transition_surjective {A : ℕ → Type*} (S : 
 private noncomputable def limitStableFiberSystem {A : ℕ → Type*}
     (S : DirInvSystem A) (i₀ : ℕ) (x₀ : A i₀) :
     DirInvSystem (fun i => {x : A i // Stacks.LocalCohomology.towerFiberProp S i₀ x₀ i x}) where
-  φ := fun {i k} hik x => ⟨S.φ hik x.1, limitStableFiberProp_map S i₀ x₀ hik x.2⟩
+  φ := fun {i k} hik x => ⟨S.φ hik x.val, limitStableFiberProp_map S i₀ x₀ hik x.property⟩
   φ_self := by
     intro i x
-    exact Subtype.ext (S.φ_self i x.1)
+    exact Subtype.ext (S.φ_self i x.val)
   φ_comp := by
     intro i j k hij hjk x
-    exact Subtype.ext (S.φ_comp hij hjk x.1)
+    exact Subtype.ext (S.φ_comp hij hjk x.val)
 
 private theorem limitStableFiberSystem_mittagLeffler {A : ℕ → Type*} (S : DirInvSystem A)
     (hML : S.IsMittagLeffler) (i₀ : ℕ) (x₀ : A i₀) (hx₀ : S.Stable x₀) :
@@ -463,16 +463,16 @@ private theorem exists_limit_with_stable_projection
   obtain ⟨a, ha⟩ := T.nonempty_limit_of_isMittagLeffler
     (limitStableFiberSystem_mittagLeffler S hS j x hx) hne
   let sec : (G ⋙ forget (ModuleCat.{u} A)).sections :=
-    ⟨fun n => (a n.unop).1, by
+    ⟨fun n => (a n.unop).val, by
       intro n m f
       let h : m.unop ≤ n.unop := leOfHom f.unop
-      change S.φ h ((a n.unop).1) = (a m.unop).1
+      change S.φ h ((a n.unop).val) = (a m.unop).val
       exact congrArg Subtype.val (ha h)⟩
   let L := isLimitOfPreserves (forget (ModuleCat.{u} A)) (limit.isLimit G)
   refine ⟨(Types.isLimitEquivSections L).symm sec, ?_⟩
-  have hj : (a j).1 = x := by
-    have heq : (a j).1 = S.φ (le_rfl : j ≤ j) x := by
-      simpa [Stacks.LocalCohomology.towerFiberProp, T] using (a j).2
+  have hj : (a j).val = x := by
+    have heq : (a j).val = S.φ (le_rfl : j ≤ j) x := by
+      simpa [Stacks.LocalCohomology.towerFiberProp, T] using (a j).property
     exact heq.trans (S.φ_self j x)
   simpa [L, sec] using (Types.isLimitEquivSections_symm_apply L sec (op j)).trans hj
 
@@ -515,7 +515,7 @@ variable (S : Stacks.Algebraization.AlgebraizationSituation.{u})
 `A → Γ(X, X) → Γ(U, V)`. -/
 public theorem idealOnOpen_ideal_eq_map (U : S.U.toScheme.affineOpens) :
     (idealOnOpen S).ideal U =
-      S.I.map ((S.U.ι.appLE ⊤ U.1 le_top).hom.comp
+      S.I.map ((S.U.ι.appLE ⊤ U.val le_top).hom.comp
         (Scheme.ΓSpecIso (.of S.A)).inv.hom) := by
   have htop : (idealOnX S).ideal ⟨⊤, isAffineOpen_top S.X⟩ =
       S.I.map (Scheme.ΓSpecIso (.of S.A)).inv.hom := by
@@ -529,7 +529,7 @@ public theorem idealOnOpen_ideal_eq_map (U : S.U.toScheme.affineOpens) :
 element of `Iⁿ` lies in the `n`-th power of the ideal of `I 𝒪_U` on `V`. -/
 public theorem scalarMap_restrict_mem_idealOnOpen_pow (U : S.U.toScheme.affineOpens)
     (n : ℕ) {a : S.A} (ha : a ∈ S.I ^ n) :
-    (S.U.toScheme.presheaf.map (homOfLE (le_top (a := U.1))).op).hom (scalarMap S a) ∈
+    (S.U.toScheme.presheaf.map (homOfLE (le_top (a := U.val))).op).hom (scalarMap S a) ∈
       (idealOnOpen S).ideal U ^ n := by
   rw [idealOnOpen_ideal_eq_map, ← Ideal.map_pow]
   exact Ideal.mem_map_of_mem _ ha
@@ -713,7 +713,7 @@ canonical comparison map `(M / Iⁿ⁺¹M)^~|_U ⟶ F_n` is surjective. -/
 @[stacks 0EHF]
 public theorem epi_canonicalComparison_of_mittagLeffler
     (hML : IsMittagLefflerCategorical (globalSectionsSystem S F)) (n : ℕ) :
-    Epi (canonicalComparison S F n).1 := by
+    Epi (canonicalComparison S F n).val := by
   let := inverseSystem_moduleTower (globalSectionsSystem S F)
   obtain ⟨k, hnk, hrange⟩ :=
     exists_transition_range_eq_projection_range (globalSectionsSystem S F) hML n
@@ -846,23 +846,23 @@ public theorem exists_projection_ker_le_adicPower
   change x ∈ ((S.I ^ (n + 1) • (⊤ : Submodule S.A M) : Submodule S.A M) : Set M)
   rw [hVeq, Set.mem_iInter]
   intro j
-  have hj : (j : ℕ) ≤ k := hk j.2
-  let : TopologicalSpace (G.obj (op j.1)) := ⊥
+  have hj : (j : ℕ) ≤ k := hk j.property
+  let : TopologicalSpace (G.obj (op j.val)) := ⊥
   have hVj : V j ∈ @nhds M
-      (TopologicalSpace.induced (π j.1) (⊥ : TopologicalSpace (G.obj (op j.1)))) 0 := hV j
+      (TopologicalSpace.induced (π j.val) (⊥ : TopologicalSpace (G.obj (op j.val)))) 0 := hV j
   have hproj := congrArg
-    (fun f : Stacks.Algebraization.limitGlobalSections S F ⟶ G.obj (op j.1) => f.hom x)
+    (fun f : Stacks.Algebraization.limitGlobalSections S F ⟶ G.obj (op j.val) => f.hom x)
     (limit.w G ((homOfLE hj).op))
-  have hxj : (π j.1) x = 0 := by
+  have hxj : (π j.val) x = 0 := by
     have hxk : (π k) x = 0 := LinearMap.mem_ker.mp hx
-    change ((G.map (homOfLE hj).op).hom ((π k) x)) = (π j.1) x at hproj
+    change ((G.map (homOfLE hj).op).hom ((π k) x)) = (π j.val) x at hproj
     rw [hxk] at hproj
     simpa using hproj.symm
   obtain ⟨U, hU, hUV⟩ :=
-    (mem_nhds_induced (π j.1) (0 : M) (V j)).mp hVj
-  have hzero : (π j.1) 0 ∈ U := mem_of_mem_nhds hU
-  have hxpre : x ∈ (π j.1) ⁻¹' U := by
-    change (π j.1) x ∈ U
+    (mem_nhds_induced (π j.val) (0 : M) (V j)).mp hVj
+  have hzero : (π j.val) 0 ∈ U := mem_of_mem_nhds hU
+  have hxpre : x ∈ (π j.val) ⁻¹' U := by
+    change (π j.val) x ∈ U
     rw [hxj]
     simpa using hzero
   exact hUV hxpre

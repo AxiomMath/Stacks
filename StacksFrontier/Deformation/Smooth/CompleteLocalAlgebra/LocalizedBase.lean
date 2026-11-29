@@ -407,8 +407,8 @@ private noncomputable def localizedStructureMap
     (hp : p = RingHom.ker (algebraMap Λ k)) :
     Localization.AtPrime p →+* R :=
   IsLocalization.lift (M := p.primeCompl) (g := algebraMap Λ R)
-    (fun s => structureMap_isUnit_of_not_mem_residueKernel R.residueEquiv s.1
-      (by simpa [hp] using s.2))
+    (fun s => structureMap_isUnit_of_not_mem_residueKernel R.residueEquiv s.val
+      (by simpa [hp] using s.property))
 
 omit [IsNoetherianRing Λ] [Module.Finite Λ k] in
 private theorem localizedStructureMap_comp

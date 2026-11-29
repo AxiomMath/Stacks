@@ -40,19 +40,17 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y U : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.1)
-  (hZ : IsFirstOrderThickening B S hS X Z.1)
-  (ρ : U ≅ (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)) (h : X ⟶ Y)
+  {X Y U : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
+  (hZ : IsFirstOrderThickening B S hS X Z.val)
+  (ρ : U ≅ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) (h : X ⟶ Y)
 
 /-- The postcomposition functor along `ρ` between small étale sites is continuous. -/
 local instance instIsContinuousSmallEtalePostcompRestrictedFirstOrderExtensionSectionSets :
     (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS _)).IsContinuous
-    (SmallEtale.topology B S hS U.1)
-    (SmallEtale.topology B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS).1) :=
+    (SmallEtale.topology B S hS U.obj)
+    (SmallEtale.topology B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj) :=
   smallEtalePostcomp_isContinuous B S hS _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the small étale site is deep
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high)
@@ -61,8 +59,6 @@ local instance (priority := high)
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the small étale site is deep
 /-- Discrete limits indexed by `Type` of presheaves of sets on the small étale site (instance
 search times out without this shortcut). -/
 local instance (priority := high)
@@ -100,8 +96,8 @@ theorem restrictedFirstOrderExtension_incl_modulePullbackGlobalSection
     {r : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
       SheafOfModules.unit (structureRingSheaf B S hS X)}
     (hs : s ≫ (definingIdealSheaf B S hS X Z).ι = r)
-    (V : (SmallEtale B S hS U.1)ᵒᵖ)
-    (p : (sectionsFunctor _ V).obj (⊤_ Sheaf (SmallEtale.topology B S hS U.1) (Type u))) :
+    (V : (SmallEtale B S hS U.obj)ᵒᵖ)
+    (p : (sectionsFunctor _ V).obj (⊤_ Sheaf (SmallEtale.topology B S hS U.obj) (Type u))) :
     (restrictedFirstOrderExtension B S hS Z hZ ρ h).incl
         ((modulePullbackGlobalSection B S hS ρ.hom
             (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS X Z) s :
@@ -184,8 +180,8 @@ section Range
 
 variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hZr : IsFirstOrderThickening B S hS (schemeSpace T') (rangeSubspace B S hS j hj).1)
-  (ρr : U ≅ (⟨(rangeSubspace B S hS j hj).1.toFunctor, (rangeSubspace B S hS j hj).2.1⟩ :
+  (hZr : IsFirstOrderThickening B S hS (schemeSpace T') (rangeSubspace B S hS j hj).val)
+  (ρr : U ≅ (⟨(rangeSubspace B S hS j hj).val.toFunctor, (rangeSubspace B S hS j hj).property.1⟩ :
     AlgebraicSpaces B S hS)) (hr : schemeSpace T' ⟶ Y)
 
 /-- The class of `c` restricted to `U ≅ (T ⊆ T')` is the restriction of the pullback of the
@@ -222,7 +218,7 @@ theorem
         (subspaceInclusion B S hS (schemeSpace T') (rangeSubspace B S hS j hj))
         (rangeIdealSection B S hS j hj c) := rfl
   exact h1.trans (congrArg (fun s : SheafOfModules.unit (structureRingSheaf B S hS
-      (⟨(rangeSubspace B S hS j hj).1.toFunctor, (rangeSubspace B S hS j hj).2.1⟩ :
+      (⟨(rangeSubspace B S hS j hj).val.toFunctor, (rangeSubspace B S hS j hj).property.1⟩ :
         AlgebraicSpaces B S hS)) ⟶
         conormalModule B S hS (schemeSpace T') (rangeSubspace B S hS j hj) =>
     modulePullbackGlobalSection B S hS ρr.hom s ≫
@@ -248,7 +244,7 @@ theorem ringOneHom_comp_map_rangeConormalSection_comp_restrictedFirstOrderExtens
           (ringOneHom (structureRingSheaf B S hS (schemeSpace T')) ≫
             (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T'))).map
               (unitModuleMul B S hS (schemeSpace T')
-                (globalFunctionsOfMap (𝟙 (schemeSpace T')) c.1)))) :=
+                (globalFunctionsOfMap (𝟙 (schemeSpace T')) c.val)))) :=
   (congrArg (fun σ : SheafOfModules.unit (structureRingSheaf B S hS U) ⟶
       restrictedConormalModule B S hS (rangeSubspace B S hS j hj) ρr =>
     ringOneHom (structureRingSheaf B S hS U) ≫

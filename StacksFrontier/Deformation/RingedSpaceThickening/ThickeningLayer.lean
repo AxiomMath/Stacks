@@ -198,7 +198,7 @@ theorem thickeningReduction_isLocallySurjective :
   rw [thickeningReduction_apply, c_app_map_apply, ht]
   change X.presheaf.map _ (X.presheaf.map _ (X.presheaf.map _ s')) = _
   simp only [s', presheaf_map_map_apply]
-  exact presheaf_map_map_eq _ _ _ _ _
+  exact presheaf_map_congr _ _ _ _
 
 /-- **The kernel of the reduction of a first order thickening has square zero.** -/
 theorem thickeningReduction_squareZero (hfo : IsFirstOrderThickening i)

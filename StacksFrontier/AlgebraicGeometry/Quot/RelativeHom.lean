@@ -326,12 +326,12 @@ def baseChangeOver (f : X ⟶ Y) : SchemesOver Y ⥤ Over X :=
   schemesOverToOver Y ⋙ overBaseChangeFunctor f
 
 /-- The Hom set of the two pulled-back modules on an algebraic space over `X`. -/
-def moduleHomOverObj (F G : Modules.{u, u} B S hS X.1 X.2) (Z : Over X) : Type (u + 1) :=
+def moduleHomOverObj (F G : Modules.{u, u} B S hS X.obj X.property) (Z : Over X) : Type (u + 1) :=
   (modulePullback B S hS Z.hom).obj F ⟶ (modulePullback B S hS Z.hom).obj G
 
 /-- The Hom set over an algebraic space over `X` is the set of homomorphisms of the two
 pulled-back modules. -/
-theorem moduleHomOverObj_eq (F G : Modules.{u, u} B S hS X.1 X.2) (Z : Over X) :
+theorem moduleHomOverObj_eq (F G : Modules.{u, u} B S hS X.obj X.property) (Z : Over X) :
     moduleHomOverObj F G Z =
       ((modulePullback B S hS Z.hom).obj F ⟶ (modulePullback B S hS Z.hom).obj G) :=
   rfl
@@ -344,7 +344,7 @@ Its two functor laws are the unit law and the associativity coherence of Stacks 
 carries the coherence data as a hypothesis.  Every relative Hom functor in this file is this
 one composed with a base change. -/
 def moduleHomOver (hc : ModulePushforwardCoherence B S hS)
-    (F G : Modules.{u, u} B S hS X.1 X.2) : (Over X)ᵒᵖ ⥤ Type (u + 1) where
+    (F G : Modules.{u, u} B S hS X.obj X.property) : (Over X)ᵒᵖ ⥤ Type (u + 1) where
   obj Z := moduleHomOverObj F G Z.unop
   map m := ↾Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop))
   map_id _ := congrArg TypeCat.ofHom (funext fun α ↦
@@ -360,7 +360,7 @@ def moduleHomOver (hc : ModulePushforwardCoherence B S hS)
 compatible with pullback along a morphism over `W`.  This is the naturality that makes
 `AlgebraicGeometry.Space.moduleHomOverPullback` a natural isomorphism. -/
 theorem transportHom_modulePullbackTriangle (hc : ModulePushforwardCoherence B S hS)
-    {V W : AlgebraicSpaces B S hS} (q : W ⟶ V) (F G : Modules.{u, u} B S hS V.1 V.2)
+    {V W : AlgebraicSpaces B S hS} (q : W ⟶ V) (F G : Modules.{u, u} B S hS V.obj V.property)
     {Z Z' : Over W} (m : Z' ⟶ Z)
     (α : (modulePullback B S hS Z.hom).obj ((modulePullback B S hS q).obj F) ⟶
       (modulePullback B S hS Z.hom).obj ((modulePullback B S hS q).obj G)) :
@@ -403,7 +403,7 @@ theorem ofHom_comp_eq_comp {A A' A'' B' : Type (u + 1)} (f : A → A') (g : A' �
 /-- Transport along the comparison of the inverse image along `z ≫ q` with the iterated
 inverse image, as an isomorphism of the two Hom sets. -/
 def moduleHomOverTransport {V W : AlgebraicSpaces B S hS} (q : W ⟶ V)
-    (F G : Modules.{u, u} B S hS V.1 V.2) (Z : Over W) :
+    (F G : Modules.{u, u} B S hS V.obj V.property) (Z : Over W) :
     moduleHomOverObj ((modulePullback B S hS q).obj F)
         ((modulePullback B S hS q).obj G) Z ≅
       moduleHomOverObj F G ((Over.map q).obj Z) where
@@ -428,7 +428,7 @@ the algebraic space over `W` that makes the identification of Stacks 08JW natura
 scheme. -/
 def moduleHomOverPullback (hc : ModulePushforwardCoherence B S hS)
     {V W : AlgebraicSpaces B S hS} (q : W ⟶ V)
-    (F G : Modules.{u, u} B S hS V.1 V.2) :
+    (F G : Modules.{u, u} B S hS V.obj V.property) :
     moduleHomOver hc ((modulePullback B S hS q).obj F)
         ((modulePullback B S hS q).obj G) ≅
       (Over.map q).op ⋙ moduleHomOver hc F G :=
@@ -469,9 +469,9 @@ structure HomSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S
   /-- The morphism of algebraic spaces being base changed along. -/
   f : X ⟶ base
   /-- The source module. -/
-  F : Modules.{u, u} B S hS X.1 X.2
+  F : Modules.{u, u} B S hS X.obj X.property
   /-- The target module. -/
-  G : Modules.{u, u} B S hS X.1 X.2
+  G : Modules.{u, u} B S hS X.obj X.property
   /-- The source module is quasi-coherent. -/
   quasicoherent_F : F.IsQuasicoherentOnSite
   /-- The target module is quasi-coherent. -/
@@ -494,7 +494,7 @@ abbrev projection (T : s.SchemesOver) : s.baseChange T ⟶ s.X :=
   baseChangeProjection s.f T
 
 /-- The base change `M_T` of an `𝒪_X`-module along a test scheme. -/
-abbrev baseChangedModule (T : s.SchemesOver) (M : Modules.{u, u} B S hS s.X.1 s.X.2) :=
+abbrev baseChangedModule (T : s.SchemesOver) (M : Modules.{u, u} B S hS s.X.obj s.X.property) :=
   (modulePullback B S hS (s.projection T)).obj M
 
 /-- **Stacks 08JT.**  The value of the relative Hom functor at a test scheme `T` over the

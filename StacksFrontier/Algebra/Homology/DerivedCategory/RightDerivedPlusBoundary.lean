@@ -166,7 +166,6 @@ theorem mapδ_ι_mapHomotopyCategory_conePlusδ :
             ((F.mapHomologicalComplex (up ℤ)).map (toSC S).f)).mor₃) := by
   rw [mapδ_ι_comp_conePlusδ, mapδ_quotient_mapHomotopyCategory, Functor.mapδ_comp,
     mapδ_mapHomologicalComplex_triangle_mor₃]
-  rfl
 
 omit [HasDerivedCategory A] in
 /-- The cone connecting morphism pushed into `D(ℬ)` through the degreewise image under `F` is

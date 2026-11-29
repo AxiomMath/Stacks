@@ -91,7 +91,7 @@ public lemma constHomValue_constHomOfValues (f : ∀ N : 𝒟, P.points.obj N �
 public def constHomEquivValues :
     (const.obj A ⟶ P) ≃ {f : ∀ N : 𝒟, P.points.obj N → (A ⟶ N) // IsNaturalValues f} where
   toFun y := ⟨fun _ x => constHomValue y x, fun _ _ g x => constHomValue_map y g x⟩
-  invFun f := constHomOfValues f.1 f.2
+  invFun f := constHomOfValues f.val f.property
   left_inv _ := constHom_ext_value fun _ _ => rfl
   right_inv _ := rfl
 

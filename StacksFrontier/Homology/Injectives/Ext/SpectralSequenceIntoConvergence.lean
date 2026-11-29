@@ -169,7 +169,7 @@ private def quotientAddSubgroupOfCongr {H : Type*} {G : Type*} [AddCommGroup H]
     rw [AddSubgroup.mem_addSubgroupOf, ← hB, AddSubgroup.mem_map] at hx
     obtain ⟨b, hb, hbx⟩ := hx
     have hbA : b ∈ A := by
-      have hmem : (e : H →+ G) b ∈ A' := hbx ▸ x.2
+      have hmem : (e : H →+ G) b ∈ A' := hbx ▸ x.property
       rw [← hA] at hmem
       obtain ⟨a, ha, hae⟩ := AddSubgroup.mem_map.1 hmem
       exact (e.injective hae : a = b) ▸ ha

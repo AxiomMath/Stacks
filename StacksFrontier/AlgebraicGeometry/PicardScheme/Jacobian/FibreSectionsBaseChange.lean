@@ -201,12 +201,12 @@ theorem exists_linearMap_pullbackGlobalSections_eq_one (L : Y.Modules) (s : Γ(L
 /-- The pullback of an invertible module on `Y` to `π⁻¹(V)` is quasi-coherent and flat over
 `Spec Γ(T, V)`. -/
 private theorem isQuasicoherent_and_isFlatOver_pullback_restrict [Flat π] (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L) :
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L) :
     ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L).IsQuasicoherent ∧
       IsFlatOver ((π ∣_ V) ≫ hV.isoSpec.hom).toLRSHom.toShHom
         ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L) := by
   have hF : Stacks.SheafOfModules.IsInvertible (π ⁻¹ᵁ V).toScheme.presheaf
-      (π ⁻¹ᵁ V).toScheme.ringCatSheaf.2 ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L) :=
+      (π ⁻¹ᵁ V).toScheme.ringCatSheaf.property ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L) :=
     Stacks.RingedSpace.modulePullback_isInvertible_of (π ⁻¹ᵁ V).ι.toLRSHom.toShHom L hL
   exact ⟨Stacks.Picard.isQuasicoherent_of_isInvertible _ hF,
     (ProperFlatFibreEulerCharacteristic.isFinitePresentation_and_isFlatOver_of_isInvertible
@@ -220,7 +220,7 @@ higher cohomology over an affine open `V` of `T`. If the restriction of a global
 to `π⁻¹(V)` is sent to `1` by a `Γ(T, V)`-linear form, then `s` does not vanish identically on the
 fibre over any point of `V`. This is cohomology and base change in degree zero. -/
 theorem pullbackGlobalSections_fiberι_ne_zero [IsProper π] [Flat π] (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L)
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
     (hvan : ∀ p : ℕ, 0 < p → Subsingleton
       (((AlgebraicGeometry.moduleGlobalSections (π ⁻¹ᵁ V)).rightDerived p).obj
         ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L)))
@@ -259,7 +259,7 @@ open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic in
 when the linear form is an isomorphism.** The restriction of `L` to the fibre over a point of `V`
 has no higher cohomology and a one-dimensional space of global sections. -/
 theorem cohomologyOverField_fiber_of_bijective [IsProper π] [Flat π] (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L)
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
     (hvan : ∀ p : ℕ, 0 < p → Subsingleton
       (((AlgebraicGeometry.moduleGlobalSections (π ⁻¹ᵁ V)).rightDerived p).obj
         ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj L)))

@@ -108,13 +108,13 @@ identification of the inverse images. -/
 theorem _root_.AlgebraicGeometry.Space.globalSectionMap_comp_eqToHom
     {S : Scheme.{u}} {hS : B.Contains S} {W X' : AlgebraicSpaces B S hS} {u₁ u₂ : W ⟶ X'}
     (hu : u₁ = u₂)
-    (τ : ⊤_ Sheaf (SmallEtale.topology B S hS X'.1) (Type u) ⟶
+    (τ : ⊤_ Sheaf (SmallEtale.topology B S hS X'.obj) (Type u) ⟶
       (sheafCompose _ (forget CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS X').O) :
     ((smallEtaleRingedToposHom B S hS u₁).toToposHom.inverseImage.globalSectionMap τ ≫
-        (sheafCompose (SmallEtale.topology B S hS W.1) (forget CommRingCat.{u})).map
+        (sheafCompose (SmallEtale.topology B S hS W.obj) (forget CommRingCat.{u})).map
           (eqToHom (congrArg (inverseImageStructureSheaf B S hS) hu)) :
-        ⊤_ Sheaf (SmallEtale.topology B S hS W.1) (Type u) ⟶
-          (sheafCompose (SmallEtale.topology B S hS W.1) (forget CommRingCat.{u})).obj
+        ⊤_ Sheaf (SmallEtale.topology B S hS W.obj) (Type u) ⟶
+          (sheafCompose (SmallEtale.topology B S hS W.obj) (forget CommRingCat.{u})).obj
             (inverseImageStructureSheaf B S hS u₂)) =
       (smallEtaleRingedToposHom B S hS u₂).toToposHom.inverseImage.globalSectionMap τ := by
   subst hu
@@ -140,7 +140,7 @@ local instance (x : Over (spaceSpecialFiber B hΛ hSpec X hX toK))
     (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
       (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq))).IsContinuous
     (SmallEtale.topology B (Spec (.of Λ)) hΛ X)
-    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).1) :=
+    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).obj) :=
   smallEtalePostcomp_isContinuous B (Spec (.of Λ)) hΛ _ _
 
 /-- Postcomposition with `X ≅ Z` is cocontinuous for the small étale topologies. -/
@@ -150,7 +150,7 @@ local instance (x : Over (spaceSpecialFiber B hΛ hSpec X hX toK))
     (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
       (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq))).IsCocontinuous
     (SmallEtale.topology B (Spec (.of Λ)) hΛ X)
-    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).1) :=
+    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).obj) :=
   smallEtalePostcomp_isCocontinuous B (Spec (.of Λ)) hΛ _ _
 
 variable (P : AlgebraExtension (J := SmallEtale.topology B (Spec (.of Λ)) hΛ X)
@@ -175,11 +175,11 @@ local notation "hA" =>
 
 /-- **`X ≅ Z ⊆ X'` is `X ⟶ X'`** for the realizing deformation. -/
 theorem spaceSurjThickeningIso_comp_inclusion :
-    (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA).hom ≫
+    (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA).hom ≫
         subspaceInclusion B (Spec (.of Λ)) hΛ _
-          (spaceDefoThickening B hΛ hSpec X hX toK (xP).1 hA) =
+          (spaceDefoThickening B hΛ hSpec X hX toK (xP).val hA) =
       spaceSurjImmersion B hΛ hSpec X hX toK P :=
-  spaceDefoThickeningIso_hom_comp_subspaceInclusion B hΛ hSpec X hX toK (xP).1 hA
+  spaceDefoThickeningIso_hom_comp_subspaceInclusion B hΛ hSpec X hX toK (xP).val hA
 
 /-- **The morphism of middle terms**: `𝒜 ≅ i⁻¹𝒪_{X'}`, read as `(X ≅ Z ⊆ X')⁻¹𝒪_{X'}` and as the
 restriction to `X ≅ Z` of the inverse image along `Z ⊆ X'`. -/
@@ -189,11 +189,11 @@ def spaceSurjMiddleMap :
     eqToHom (congrArg (inverseImageStructureSheaf B (Spec (.of Λ)) hΛ)
       (spaceSurjThickeningIso_comp_inclusion B hΛ hSpec X hX toK P hflat hcart).symm) ≫
     (etaleRestrictionRingComparison B (Spec (.of Λ)) hΛ
-      (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA).hom
+      (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA).hom
       (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
-        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA))
+        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA))
       (subspaceInclusion B (Spec (.of Λ)) hΛ _
-        (spaceDefoThickening B hΛ hSpec X hX toK (xP).1 hA))).α.hom
+        (spaceDefoThickening B hΛ hSpec X hX toK (xP).val hA))).α.hom
 
 /-- The morphism of middle terms is an isomorphism. -/
 def spaceSurjMiddleIso :
@@ -202,11 +202,11 @@ def spaceSurjMiddleIso :
     eqToIso (congrArg (inverseImageStructureSheaf B (Spec (.of Λ)) hΛ)
       (spaceSurjThickeningIso_comp_inclusion B hΛ hSpec X hX toK P hflat hcart).symm) ≪≫
     (etaleRestrictionRingComparison B (Spec (.of Λ)) hΛ
-      (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA).hom
+      (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA).hom
       (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
-        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA))
+        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA))
       (subspaceInclusion B (Spec (.of Λ)) hΛ _
-        (spaceDefoThickening B hΛ hSpec X hX toK (xP).1 hA))).α
+        (spaceDefoThickening B hΛ hSpec X hX toK (xP).val hA))).α
 
 /-- The forward map of `Deformation.Examples.spaceSurjMiddleIso` is
 `Deformation.Examples.spaceSurjMiddleMap`. -/
@@ -220,9 +220,10 @@ theorem spaceSurjMiddleMap_comp_reduction :
     spaceSurjMiddleMap B hΛ hSpec X hX toK P hflat hcart ≫
         (spaceTangentExtension B hΛ hSpec X hX toK xP).reduction = P.reduction := by
   have h1 := etaleRestrictionRingComparison_α_hom_comp_reduction B (Spec (.of Λ)) hΛ
-    (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA).hom
-    (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA))
-    (subspaceInclusion B (Spec (.of Λ)) hΛ _ (spaceDefoThickening B hΛ hSpec X hX toK (xP).1 hA))
+    (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA).hom
+    (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
+        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA))
+    (subspaceInclusion B (Spec (.of Λ)) hΛ _ (spaceDefoThickening B hΛ hSpec X hX toK (xP).val hA))
   have h2 := structureSharpInverseImage_eqToHom B (Spec (.of Λ)) hΛ
     (spaceSurjThickeningIso_comp_inclusion B hΛ hSpec X hX toK P hflat hcart).symm
   have h3 := (E).quotientSheafIso_hom_comp_π Pp hU hU
@@ -239,9 +240,10 @@ theorem algebraMap_comp_spaceSurjMiddleMap :
   have hT := (E).toBase_eq_thickeningQuotientToBase Pp _ _ (presentationOverChart_comm _ _ _) _
     (presentationOverChartRelHom_target _ _ _) (presentationOverChartRelHom_source _ _ _) hU hU
   have hR := etaleRestrictionRingComparison_α_map_inverseImageStructureSheafMap B (Spec (.of Λ)) hΛ
-    (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA).hom
-    (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA))
-    (subspaceInclusion B (Spec (.of Λ)) hΛ _ (spaceDefoThickening B hΛ hSpec X hX toK (xP).1 hA))
+    (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA).hom
+    (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
+        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA))
+    (subspaceInclusion B (Spec (.of Λ)) hΛ _ (spaceDefoThickening B hΛ hSpec X hX toK (xP).val hA))
     (spaceDefoRetractedStructureMap B hΛ hSpec X hX toK
       (spaceTangentRetraction B hΛ hSpec X hX toK xP))
   have hR' := (Iso.comp_inv_eq _).mp ((Category.assoc _ _ _).trans hR)
@@ -285,14 +287,14 @@ abbrev spaceDualEps : baseRing B (Spec (.of Λ)) hΛ
 
 /-- **The pullback of `ε ∈ k[ε]` along `X' ⟶ Spec k[ε]` is `ε`.** -/
 theorem globalFunctionsOfMap_spaceSurjToDual_val (U : (SmallEtale B (Spec (.of Λ)) hΛ
-      (spaceSurjAmbient B hΛ hSpec X hX toK P).1)ᵒᵖ) :
-    (globalFunctionsOfMap (spaceSurjToDual B hΛ hSpec X hX toK P) (spaceDualEps B hΛ hSpec)).1 U =
-      (spaceSurjEps B hΛ hSpec X hX toK P).1 U := by
-  have h1 := congrArg (fun φ => (φ (spaceDualEps B hΛ hSpec)).1 U)
+      (spaceSurjAmbient B hΛ hSpec X hX toK P).obj)ᵒᵖ) :
+    (globalFunctionsOfMap (spaceSurjToDual B hΛ hSpec X hX toK P) (spaceDualEps B hΛ hSpec)).val U =
+      (spaceSurjEps B hΛ hSpec X hX toK P).val U := by
+  have h1 := congrArg (fun φ => (φ (spaceDualEps B hΛ hSpec)).val U)
     (pullbackToGlobalFunctions_spaceSurjToDual B hΛ hSpec X hX toK P)
   refine h1.trans ?_
   refine congrArg (fun t : globalFunctions B (Spec (.of Λ)) hΛ
-    (spaceSurjAmbient B hΛ hSpec X hX toK P).1 => t.1 U) ?_
+    (spaceSurjAmbient B hΛ hSpec X hX toK P).obj => t.val U) ?_
   refine (RingHom.comp_apply _ _ _).trans ?_
   refine (congrArg (spaceSurjDualHom B hΛ hSpec X hX toK P)
     (RingEquiv.symm_apply_apply _ _)).trans ?_
@@ -325,7 +327,7 @@ theorem spaceSurjEpsSection_comp_spaceSurjMiddleMap :
     spaceSurjEpsSection B hΛ hSpec X hX toK P ≫
         (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
           (spaceSurjMiddleMap B hΛ hSpec X hX toK P hflat hcart) =
-      spaceDefoFunctionSectionE B hΛ hSpec X hX toK (xP).1 hA
+      spaceDefoFunctionSectionE B hΛ hSpec X hX toK (xP).val hA
         (spaceTangentFunction B hΛ hSpec X hX toK xP (1 : k)) := by
   have h0 := globalSectionMap_spaceSurjEpsSet B hΛ hSpec X hX toK P
   have h1 : spaceSurjEpsSection B hΛ hSpec X hX toK P ≫
@@ -357,15 +359,15 @@ theorem spaceSurjEpsSection_comp_spaceSurjMiddleMap :
   refine (Category.assoc _ _ _).symm.trans ?_
   have h3 := congrArg (· ≫ (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X)
       (forget CommRingCat.{u})).map (etaleRestrictionRingComparison B (Spec (.of Λ)) hΛ
-      (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA).hom
+      (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA).hom
       (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
-        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).1 hA))
+        (spaceDefoThickeningIso B hΛ hSpec X hX toK (xP).val hA))
       (subspaceInclusion B (Spec (.of Λ)) hΛ _
-        (spaceDefoThickening B hΛ hSpec X hX toK (xP).1 hA))).α.hom) h2
+        (spaceDefoThickening B hΛ hSpec X hX toK (xP).val hA))).α.hom) h2
   refine Eq.trans ?_ (h3.trans ?_)
   · rfl
   · rw [spaceSurjEpsSet_eq B hΛ hSpec X hX toK P]
-    refine Eq.trans ?_ (congrArg (spaceDefoFunctionSectionE B hΛ hSpec X hX toK (xP).1 hA)
+    refine Eq.trans ?_ (congrArg (spaceDefoFunctionSectionE B hΛ hSpec X hX toK (xP).val hA)
       (spaceTangentFunction_spaceSurjPoint B hΛ hSpec X hX toK P hflat hcart)).symm
     rfl
 
@@ -400,13 +402,13 @@ theorem spaceSurjKernelMap_eq_id :
     ((spaceRankOneSection B hΛ hSpec X hX toK).val.app U
       (1 : (structureRingSheaf B (Spec (.of Λ)) hΛ (spaceOf B hΛ X hX)).obj.obj U))
     (spaceSurjEpsSection B hΛ hSpec X hX toK P)
-    (spaceDefoFunctionSectionE B hΛ hSpec X hX toK (xP).1 hA
+    (spaceDefoFunctionSectionE B hΛ hSpec X hX toK (xP).val hA
       (spaceTangentFunction B hΛ hSpec X hX toK xP (1 : k))) p
     (spaceSurjEpsSection_app B hΛ hSpec X hX toK P U p).symm
     (spaceSurjEpsSection_comp_spaceSurjMiddleMap B hΛ hSpec X hX toK P hflat hcart)
   have h3 := (spaceTangentExtension_incl_baseRingTensorSection B hΛ hSpec X hX toK xP (1 : k)
       U p).trans
-    (sectionsFunctor_map_congr (spaceDefoFunctionSection_eq B hΛ hSpec X hX toK (xP).1 hA
+    (sectionsFunctor_map_congr (spaceDefoFunctionSection_eq B hΛ hSpec X hX toK (xP).val hA
       (spaceTangentFunction B hΛ hSpec X hX toK xP (1 : k))) U p)
   exact (congrArg (spaceTangentExtension B hΛ hSpec X hX toK xP).incl h1).trans (hK.trans h3.symm)
 

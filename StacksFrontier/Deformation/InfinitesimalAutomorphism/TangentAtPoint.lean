@@ -176,15 +176,15 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 variable {C : Type*} [Category C] {E : Type*} [Category E] {p : E ⥤ C}
 
 /-- An endomorphism of an object of a fibre lies over the identity. -/
-theorem map_fiber_hom_val_eq_id {U : C} {a : p.Fiber U} (f : a ⟶ a) : p.map f.1 = 𝟙 _ := by
-  have := f.2
-  rw [IsHomLift.fac' p (𝟙 U) f.1]
+theorem map_fiber_hom_val_eq_id {U : C} {a : p.Fiber U} (f : a ⟶ a) : p.map f.val = 𝟙 _ := by
+  have := f.property
+  rw [IsHomLift.fac' p (𝟙 U) f.val]
   simp
 
 /-- An endomorphism of the underlying object of an object of a fibre whose image is an identity
 is a morphism of that fibre. -/
-def fiberEndMk {U : C} {a : p.Fiber U} (f : a.1 ⟶ a.1) (hf : p.map f = 𝟙 _) : a ⟶ a :=
-  ⟨f, IsHomLift.of_fac' p (𝟙 U) f a.2 a.2 (by rw [hf]; simp)⟩
+def fiberEndMk {U : C} {a : p.Fiber U} (f : a.val ⟶ a.val) (hf : p.map f = 𝟙 _) : a ⟶ a :=
+  ⟨f, IsHomLift.of_fac' p (𝟙 U) f a.property a.property (by rw [hf]; simp)⟩
 
 omit [Category C] in
 /-- Conjugates of mutually inverse endomorphisms are mutually inverse. -/
@@ -194,13 +194,13 @@ private theorem conj_comp_conj {X Y : E} (e : X ≅ Y) {f g : X ⟶ X} (h : f �
 
 /-- Conjugation by an isomorphism of the total category between objects of two fibres
 identifies their automorphism groups. -/
-def fiberAutMulEquivOfIso {U V : C} {a : p.Fiber U} {b : p.Fiber V} (e : a.1 ≅ b.1) :
+def fiberAutMulEquivOfIso {U V : C} {a : p.Fiber U} {b : p.Fiber V} (e : a.val ≅ b.val) :
     Aut a ≃* Aut b where
   toFun α := .of
-    { hom := fiberEndMk (e.inv ≫ α.asIso.hom.1 ≫ e.hom) (by
+    { hom := fiberEndMk (e.inv ≫ α.asIso.hom.val ≫ e.hom) (by
         rw [p.map_comp, p.map_comp, map_fiber_hom_val_eq_id, Category.id_comp, ← p.map_comp,
           e.inv_hom_id, p.map_id])
-      inv := fiberEndMk (e.inv ≫ α.asIso.inv.1 ≫ e.hom) (by
+      inv := fiberEndMk (e.inv ≫ α.asIso.inv.val ≫ e.hom) (by
         rw [p.map_comp, p.map_comp, map_fiber_hom_val_eq_id, Category.id_comp, ← p.map_comp,
           e.inv_hom_id, p.map_id])
       hom_inv_id := Fiber.hom_ext <| by
@@ -208,10 +208,10 @@ def fiberAutMulEquivOfIso {U V : C} {a : p.Fiber U} {b : p.Fiber V} (e : a.1 ≅
       inv_hom_id := Fiber.hom_ext <| by
         exact conj_comp_conj e (congrArg Subtype.val α.asIso.inv_hom_id) }
   invFun β := .of
-    { hom := fiberEndMk (e.hom ≫ β.asIso.hom.1 ≫ e.inv) (by
+    { hom := fiberEndMk (e.hom ≫ β.asIso.hom.val ≫ e.inv) (by
         rw [p.map_comp, p.map_comp, map_fiber_hom_val_eq_id, Category.id_comp, ← p.map_comp,
           e.hom_inv_id, p.map_id])
-      inv := fiberEndMk (e.hom ≫ β.asIso.inv.1 ≫ e.inv) (by
+      inv := fiberEndMk (e.hom ≫ β.asIso.inv.val ≫ e.inv) (by
         rw [p.map_comp, p.map_comp, map_fiber_hom_val_eq_id, Category.id_comp, ← p.map_comp,
           e.hom_inv_id, p.map_id])
       hom_inv_id := Fiber.hom_ext <| by
@@ -221,24 +221,24 @@ def fiberAutMulEquivOfIso {U V : C} {a : p.Fiber U} {b : p.Fiber V} (e : a.1 ≅
   left_inv α := by
     apply Aut.ext; apply Iso.ext
     apply Fiber.hom_ext
-    change e.hom ≫ (e.inv ≫ α.asIso.hom.1 ≫ e.hom) ≫ e.inv = α.asIso.hom.1
+    change e.hom ≫ (e.inv ≫ α.asIso.hom.val ≫ e.hom) ≫ e.inv = α.asIso.hom.val
     simp
   right_inv β := by
     apply Aut.ext; apply Iso.ext
     apply Fiber.hom_ext
-    change e.inv ≫ (e.hom ≫ β.asIso.hom.1 ≫ e.inv) ≫ e.hom = β.asIso.hom.1
+    change e.inv ≫ (e.hom ≫ β.asIso.hom.val ≫ e.inv) ≫ e.hom = β.asIso.hom.val
     simp
   map_mul' α α' := by
     apply Aut.ext; apply Iso.ext
     apply Fiber.hom_ext
-    change e.inv ≫ (α'.asIso.hom.1 ≫ α.asIso.hom.1) ≫ e.hom =
-      (e.inv ≫ α'.asIso.hom.1 ≫ e.hom) ≫ e.inv ≫ α.asIso.hom.1 ≫ e.hom
+    change e.inv ≫ (α'.asIso.hom.val ≫ α.asIso.hom.val) ≫ e.hom =
+      (e.inv ≫ α'.asIso.hom.val ≫ e.hom) ≫ e.inv ≫ α.asIso.hom.val ≫ e.hom
     simp
 
 /-- The conjugate automorphism is conjugation by the given isomorphism. -/
 @[simp]
-theorem fiberAutMulEquivOfIso_hom_val {U V : C} {a : p.Fiber U} {b : p.Fiber V} (e : a.1 ≅ b.1)
-    (α : Aut a) : (fiberAutMulEquivOfIso e α).asIso.hom.1 = e.inv ≫ α.asIso.hom.1 ≫ e.hom :=
+theorem fiberAutMulEquivOfIso_hom_val {U V : C} {a : p.Fiber U} {b : p.Fiber V} (e : a.val ≅ b.val)
+    (α : Aut a) : (fiberAutMulEquivOfIso e α).asIso.hom.val = e.inv ≫ α.asIso.hom.val ≫ e.hom :=
   rfl
 
 end FiberAut
@@ -259,15 +259,15 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 lying over an Artinian algebra whose residue map is an isomorphism. -/
 theorem nonempty_iso_of_isIso_residueMorphism (hp : IsPredeformationCategory p)
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) (y : F)
-    [IsIso (residueMorphism.{u, v, w} (p.obj y))] : Nonempty (x.1 ≅ y) := by
+    [IsIso (residueMorphism.{u, v, w} (p.obj y))] : Nonempty (x.val ≅ y) := by
   let L := cofiberedFiberLift p hp.cofibered (residueMorphism.{u, v, w} (p.obj y)) ⟨y, rfl⟩
-  have : p.IsHomLift (residueMorphism.{u, v, w} (p.obj y)) L.2.1 := L.2.2
-  have : p.IsStronglyCocartesian (residueMorphism.{u, v, w} (p.obj y)) L.2.1 :=
-    isStronglyCocartesian_of_isCofiberedInGroupoids hp.cofibered _ _ L.2.2
-  have : IsIso L.2.1 :=
-    IsStronglyCocartesian.isIso_of_base_isIso p (residueMorphism.{u, v, w} (p.obj y)) L.2.1
+  have : p.IsHomLift (residueMorphism.{u, v, w} (p.obj y)) L.2.val := L.2.property
+  have : p.IsStronglyCocartesian (residueMorphism.{u, v, w} (p.obj y)) L.2.val :=
+    isStronglyCocartesian_of_isCofiberedInGroupoids hp.cofibered _ _ L.2.property
+  have : IsIso L.2.val :=
+    IsStronglyCocartesian.isIso_of_base_isIso p (residueMorphism.{u, v, w} (p.obj y)) L.2.val
   obtain ⟨f, -, -⟩ := existsUnique_pointIso hp x L.1
-  exact ⟨Fiber.fiberInclusion.mapIso f ≪≫ (asIso L.2.1).symm⟩
+  exact ⟨Fiber.fiberInclusion.mapIso f ≪≫ (asIso L.2.val).symm⟩
 
 /-- In a predeformation category, an object lying over an Artinian algebra whose residue map is
 an isomorphism has no nontrivial automorphisms in its fibre. -/
@@ -321,7 +321,7 @@ def localizedTangentEquivAut (hp : IsPredeformationCategory p) :
 kernel of the reduction. -/
 theorem localizedTangentEquivAut_apply (hp : IsPredeformationCategory p)
     (a : localizedAutomorphismFunctorTangent P) :
-    localizedTangentEquivAut P hp a = (localizedTangentEquivKernel P a).1 :=
+    localizedTangentEquivAut P hp a = (localizedTangentEquivKernel P a).val :=
   rfl
 
 /-- Addition on the tangent space at the identity of the automorphism functor is composition of

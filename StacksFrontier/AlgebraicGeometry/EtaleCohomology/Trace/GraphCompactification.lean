@@ -136,7 +136,7 @@ theorem preimage_range_graphFst_subset :
   have hsub : ∀ {A B C : Scheme.{u}} (f : A ⟶ B) (m : C ⟶ B) [IsOpenImmersion m],
       Set.range ((f ⁻¹ᵁ m.opensRange).ι ≫ f).base ⊆ Set.range m.base := by
     rintro A B C f m _ _ ⟨v, rfl⟩
-    exact v.2
+    exact v.property
   let r : V.toScheme ⟶ X := IsOpenImmersion.lift c.immersion (V.ι ≫ q) (hsub q _)
   let O : V.toScheme.Opens := V.ι ⁻¹ᵁ m.opensRange
   have hO : IsSchemeTheoreticallyDominant O.ι :=

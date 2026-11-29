@@ -167,13 +167,13 @@ theorem exists_hasAffineCoverOfCard (X : Scheme.{u}) [CompactSpace X] :
     rw [TopologicalSpace.Opens.mem_iSup] at hx
     exact Set.mem_iUnion.2 hx
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
-    (fun x => ((X.affineCover.f x).opensRange : Set X)) (fun x => (X.affineCover.f x).opensRange.2)
-    hcov
-  refine ⟨t.card, fun i => X.affineCover.X (t.equivFin.symm i).1,
-    fun i => X.affineCover.f (t.equivFin.symm i).1, fun i => inferInstance,
+    (fun x => ((X.affineCover.f x).opensRange : Set X))
+    (fun x => (X.affineCover.f x).opensRange.is_open') hcov
+  refine ⟨t.card, fun i => X.affineCover.X (t.equivFin.symm i).val,
+    fun i => X.affineCover.f (t.equivFin.symm i).val, fun i => inferInstance,
     fun i => inferInstance, fun x => ?_⟩
   obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
-  exact ⟨t.equivFin ⟨y, hy⟩, (congrArg (fun w : t => x ∈ Set.range (X.affineCover.f w.1).base)
+  exact ⟨t.equivFin ⟨y, hy⟩, (congrArg (fun w : t => x ∈ Set.range (X.affineCover.f w.val).base)
     (t.equivFin.symm_apply_apply ⟨y, hy⟩)).mpr hxy⟩
 
 /-- A closed subscheme of `X` missing the image of the first of `n + 1` affine opens covering `X`
@@ -337,8 +337,9 @@ theorem perfectDerivedTrace_compactSupportFrobenius_eq_sum_of_isCtf_of_properDir
         (DerivedCategory.Plus.ι.obj (compactSupportFrobeniusCohomology.{u, 0} Λ f J kbar K))),
       perfectDerivedTrace Λ ⟨_, hperf⟩ (DerivedCategory.Plus.ι.map
           (canonicalCompactSupportFrobenius.{u, 0} Λ f J kbar p q hcard K)) =
-        ∑ x : rationalPoints f, perfectDerivedTrace Λ ⟨_, hKs (rationalGeometricPoint kbar x.1)⟩
-          (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.1 K)) := by
+        ∑ x : rationalPoints f, perfectDerivedTrace Λ ⟨_, hKs (rationalGeometricPoint kbar x.val)⟩
+          (DerivedCategory.Q.map
+              (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.val K)) := by
   have hKs := hasPerfectStalks_of_isCtf B hX Λ K hK
   exact ⟨hKs,
     perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_cohomologicalTraceFormula

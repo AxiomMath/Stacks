@@ -191,7 +191,7 @@ theorem cocyclesIntoCoboundaries_rTensor (S : ModuleCat.{u} A) [Module.Flat A S]
   obtain ⟨w, hw⟩ := (Module.Flat.rTensor_exact (S : Type u) hex y).1 hy'
   let ψ : (LinearMap.ker ((C.d p (p + 1)).hom)) →ₗ[A]
       (LinearMap.range ((D.d (p - 1) p)).hom) :=
-    { toFun := fun z => ⟨(φ.f p).hom z.1, h z.1 (LinearMap.mem_ker.1 z.2)⟩
+    { toFun := fun z => ⟨(φ.f p).hom z.val, h z.val (LinearMap.mem_ker.1 z.property)⟩
       map_add' := fun z z' => by ext; exact map_add _ _ _
       map_smul' := fun c z => by ext; exact map_smul _ _ _ }
   have hfact : ((φ.f p).hom) ∘ₗ (LinearMap.ker ((C.d p (p + 1)).hom)).subtype =

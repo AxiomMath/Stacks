@@ -233,10 +233,10 @@ theorem exists_mul_mem_of_algebraMap_mem (T : Submonoid R) (S : Type*) [CommRing
   obtain ⟨⟨i, t⟩, hx⟩ := (IsLocalization.mem_map_algebraMap_iff T S).mp h
   rw [← map_mul] at hx
   obtain ⟨t', hx'⟩ := (IsLocalization.eq_iff_exists T S).mp hx
-  refine ⟨(t' : R) * (t : R), mul_mem t'.2 t.2, ?_⟩
+  refine ⟨(t' : R) * (t : R), mul_mem t'.property t.property, ?_⟩
   have hre : (t' : R) * (t : R) * a = (t' : R) * (a * (t : R)) := by ring
   rw [hre, hx']
-  exact Ideal.mul_mem_left _ _ i.2
+  exact Ideal.mul_mem_left _ _ i.property
 
 /-- Ideal membership is local: an element lies in `I` as soon as, at every maximal ideal, some
 element outside that maximal ideal multiplies it into `I`. -/

@@ -212,7 +212,7 @@ theorem exists_eq_smul_one_of_rawD_eq_zero (hcov : (⊤ : Z.Opens) = ⨆ i, W i)
   rw [Algebra.smul_def, mul_one]
   have key : res (le_top : CechCochains.inter W i ≤ ⊤) g = s i := by
     rw [← res_res (le_of_eq hi) (le_top : W (i 0) ≤ ⊤) g]
-    change res _ ((Z.sheaf.1.map (homOfLE le_top).op) g) = _
+    change res _ ((Z.sheaf.obj.map (homOfLE le_top).op) g) = _
     rw [hg (i 0)]
     simp only [t, res_res]
     exact res_congr W s (by funext m; fin_cases m; rfl) _ (le_refl _) |>.trans (res_refl _ _)

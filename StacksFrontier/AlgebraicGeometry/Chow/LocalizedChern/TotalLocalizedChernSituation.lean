@@ -55,11 +55,11 @@ variable {S : LocalizedSituation.{u}} (h : S.IsFiniteLocallyFreeOfRankLTOnComple
 /-- **The localized Chern class `c_i(Z ⟶ X, E)` of Stacks 0FB2 in an integer degree `i ≥ p`**: the
 class of Stacks 0FB2 for the situation at the cutoff `i`. -/
 def localizedChernOfLe (i : {i : ℤ // (S.p : ℤ) ≤ i}) :
-    BivariantClass S.base (gysinSystemOfInvertible S.base) (S.i ≫ S.a) S.a S.i rfl i.1 :=
+    BivariantClass S.base (gysinSystemOfInvertible S.base) (S.i ≫ S.a) S.a S.i rfl i.val :=
   bivariantClassDegreeCongr S.base _ (S.i ≫ S.a) S.a S.i rfl
-    (Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg S.p) i.2))
-    ((S.ofLe (q := i.1.toNat) (by have := i.2; omega)).localizedChern
-      (h.ofLe (by have := i.2; omega)))
+    (Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg S.p) i.property))
+    ((S.ofLe (q := i.val.toNat) (by have := i.property; omega)).localizedChern
+      (h.ofLe (by have := i.property; omega)))
 
 /-- **Stacks 0FBC: the total localized Chern class**
 `c⁽ᵖ⁾(Z ⟶ X, E) = 1 + c₁(E) + … + c_{p-1}(E) + c_p(Z ⟶ X, E) + c_{p+1}(Z ⟶ X, E) + …` in the
@@ -71,7 +71,7 @@ Chern class `c_i(Z ⟶ X, E) ∈ Aⁱ(Z ⟶ X)` of Stacks 0FB2. -/
 0GUJ, with the localized Chern classes of 0FB2"]
 def totalLocalizedChern :
     localizedBivariantGrading S.base (gysinSystemOfInvertible S.base) (S.i ≫ S.a) S.a S.i rfl S.p :=
-  ⟨fun i => (perfectChernClass S.base S.a S.hasDefinedChernClasses_E).intComponent S.base S.a i.1,
+  ⟨fun i => (perfectChernClass S.base S.a S.hasDefinedChernClasses_E).intComponent S.base S.a i.val,
     localizedChernOfLe h⟩
 
 /-- The components of `c⁽ᵖ⁾(Z ⟶ X, E)` in the degrees `i < p` are the Chern classes `c_i(E)`
@@ -79,7 +79,7 @@ def totalLocalizedChern :
 @[stacks 0FBC "the components c_i(E) in the degrees i < p"]
 theorem totalLocalizedChern_fst (i : {i : ℤ // i < (S.p : ℤ)}) :
     (totalLocalizedChern h).1 i =
-      (perfectChernClass S.base S.a S.hasDefinedChernClasses_E).intComponent S.base S.a i.1 :=
+      (perfectChernClass S.base S.a S.hasDefinedChernClasses_E).intComponent S.base S.a i.val :=
   rfl
 
 /-- For `p > 0` the component of `c⁽ᵖ⁾(Z ⟶ X, E)` in degree `0` is `c₀(E) = 1`, the leading term
@@ -110,7 +110,7 @@ theorem totalLocalizedChern_toLocalizedChernData :
       totalLocalizedChern h := by
   refine Prod.ext (funext fun i => ?_) (funext fun i => ?_)
   · exact LocalizedChernData.totalLocalizedChern_fst _ _ i
-  · have hq : S.p ≤ i.1.toNat := by have := i.2; omega
+  · have hq : S.p ≤ i.val.toNat := by have := i.property; omega
     rw [LocalizedChernData.totalLocalizedChern_snd, totalLocalizedChern_snd,
       LocalizedChernData.localizedChernOfLe, localizedChernOfLe]
     exact congrArg _ (localizedChern_toLocalizedChernData (S := S.ofLe hq) (h.ofLe hq))

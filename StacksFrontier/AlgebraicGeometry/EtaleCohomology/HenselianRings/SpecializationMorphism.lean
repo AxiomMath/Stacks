@@ -207,7 +207,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
   let F := t.residueField
   let x : PrimeSpectrum ↥A := t.hom (closedPoint F)
   let q : Ideal ↥A := x.asIdeal
-  let : q.IsPrime := x.2
+  let : q.IsPrime := x.isPrime
   let tS := t.map (strictHenselizationToBase B S hS s)
   let y : S := (strictHenselizationToBase B S hS s) x
   have hys : y ⤳ s.hom (closedPoint s.residueField) :=
@@ -242,7 +242,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
     infer_instance
   let e := etaleLocalRing_strictHenselization_canonical B S hS tS Tt
   let eAlg : C ≃ₐ[↑Ry] ↥(etaleLocalRing B S hS tS) :=
-    { e.1 with commutes' := fun r => e.2.1 r }
+    { e.val with commutes' := fun r => e.property.1 r }
   let hR : ↥R →+* ↥Ry := (S.presheaf.stalkSpecializes hys).hom
   let gR : ↥R →+* C := (algebraMap (↥Ry) C).comp hR
   let : Algebra ↥R C := gR.toAlgebra
@@ -289,7 +289,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
           algebraMap ↥R ↥(etaleLocalRing B S hS tS) r
         rw [f.commutes]
         change eAlg (algebraMap (↥Ry) C (hR r)) = _
-        exact e.2.1 (hR r) }
+        exact e.property.1 (hR r) }
   let c : strictHenselization B S hS tS ⟶ X := Spec.map (CommRingCat.ofHom g.toRingHom)
   have ht : Spec.map (CommRingCat.ofHom
       (fxΩ.hom.comp (eX.inv.hom.comp (algebraMap ↥A q.ResidueField)))) = t.hom := by
@@ -316,8 +316,8 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← ht]
       apply congrArg (fun hom => Spec.map (CommRingCat.ofHom hom))
       ext a
-      change structureSheafStalkToGeometricField B S hS tS (e.1 (f a)) = _
-      rw [e.2.2]
+      change structureSheafStalkToGeometricField B S hS tS (e.val (f a)) = _
+      rw [e.property.2]
       have hfa := congrArg (fun hom : ↥A →+* ResidueField C => hom a) hf.2
       change τ (algebraMap ↥A q.ResidueField a) = residue C (f a) at hfa
       rw [← hfa]
@@ -362,10 +362,10 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
       have hpoint := congrArg (fun hom : ↥A →+* F => hom a) hdPoint
       change structureSheafStalkToGeometricField B S hS tS (dRing a) =
         fxΩ.hom (eX.inv.hom (algebraMap ↥A q.ResidueField a)) at hpoint
-      have heval' : e.1 (dAlg a) = dRing a := eAlg.apply_symm_apply (dRing a)
+      have heval' : e.val (dAlg a) = dRing a := eAlg.apply_symm_apply (dRing a)
       have heval :=
         (congrArg (structureSheafStalkToGeometricField B S hS tS) heval').symm.trans
-          (e.2.2 (dAlg a))
+          (e.property.2 (dAlg a))
       have hsub : Tt.strictHenselizationResidueEquiv.symm (residue C (dAlg a)) =
           φ (eX.inv.hom (algebraMap ↥A q.ResidueField a)) :=
         Subtype.ext (heval.symm.trans hpoint)

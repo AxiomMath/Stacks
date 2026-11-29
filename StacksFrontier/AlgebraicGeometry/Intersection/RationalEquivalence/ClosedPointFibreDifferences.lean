@@ -71,7 +71,7 @@ theorem exists_closedPointLineSection_eq (Kf : Type u) [Field Kf] [IsAlgClosed K
       closedPointLineSection Kf hS a ha = σ := by
   subst hS
   refine ⟨σ (IsLocalRing.closedPoint Kf),
-    ((pointEquivClosedPoint (relativeProjectiveLine _ ↘ _)) ⟨σ, hσ⟩).2, ?_⟩
+    ((pointEquivClosedPoint (relativeProjectiveLine _ ↘ _)) ⟨σ, hσ⟩).property, ?_⟩
   exact ext_of_apply_closedPoint_eq (relativeProjectiveLine _ ↘ _)
     (closedPointLineSection_comp Kf rfl _ _) hσ (closedPointLineSection_apply Kf rfl _ _ _)
 
@@ -121,7 +121,7 @@ def closedPointFibreDifferences (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
     ∃ W : (projectiveLineProduct p).IdealSheafData,
       IsIntegral W.subscheme ∧
       (∀ ξ : genericPoints W.subscheme,
-        relativeDimension C.dimensionFunction (familyBase p W) ξ.1 = k + 1) ∧
+        relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1) ∧
       (¬ Set.range W.subschemeι ⊆ Set.range (closedPointSection Kf hC a ha p)) ∧
       (¬ Set.range W.subschemeι ⊆ Set.range (closedPointSection Kf hC b hb p)) ∧
       γ = cycleAssociatedToClosedSubscheme C p

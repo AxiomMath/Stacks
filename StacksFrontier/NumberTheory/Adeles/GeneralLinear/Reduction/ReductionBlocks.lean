@@ -207,8 +207,8 @@ public theorem mem_range_map_subtype_iff {ι : Type*} [Fintype ι] [DecidableEq 
   constructor
   · rintro ⟨h, rfl⟩
     refine ⟨fun i j => ?_, fun i j => ?_⟩
-    · rw [Matrix.GeneralLinearGroup.map_apply]; exact (h i j).2
-    · rw [← map_inv, Matrix.GeneralLinearGroup.map_apply]; exact (h⁻¹ i j).2
+    · rw [Matrix.GeneralLinearGroup.map_apply]; exact (h i j).property
+    · rw [← map_inv, Matrix.GeneralLinearGroup.map_apply]; exact (h⁻¹ i j).property
   · rintro ⟨h1, h2⟩
     let M : Matrix ι ι S := Matrix.of fun i j => ⟨_, h1 i j⟩
     let M' : Matrix ι ι S := Matrix.of fun i j => ⟨_, h2 i j⟩

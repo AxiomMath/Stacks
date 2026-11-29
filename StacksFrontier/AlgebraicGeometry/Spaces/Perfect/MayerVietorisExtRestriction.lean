@@ -86,6 +86,11 @@ the structure maps of the triangle through a wrapper is what exhausts the heartb
 this chapter.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -483,16 +488,16 @@ section Data
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-  {Uo : Subfunctor W.1} {fV : V ⟶ W.1}
-  (hsq : IsElementaryDistinguishedSquare B S hS W.2 Uo fV)
-  [HasSheafify (smallEtaleRingedSite B S hS W.1 W.2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS W.1 W.2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {shriekU : Modules.{u, u} B S hS (edsOpen B S hS hsq).1 (edsOpen B S hS hsq).2 ⥤
-    Modules.{u, u} B S hS W.1 W.2}
-  {shriekV : Modules.{u, u} B S hS (edsEtale B S hS hsq).1 (edsEtale B S hS hsq).2 ⥤
-    Modules.{u, u} B S hS W.1 W.2}
-  {shriekP : Modules.{u, u} B S hS (edsInter B S hS hsq).1 (edsInter B S hS hsq).2 ⥤
-    Modules.{u, u} B S hS W.1 W.2}
+  {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
+  (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
+  [HasSheafify (smallEtaleRingedSite B S hS W.obj W.property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS W.obj W.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  {shriekU : Modules.{u, u} B S hS (edsOpen B S hS hsq).obj (edsOpen B S hS hsq).property ⥤
+    Modules.{u, u} B S hS W.obj W.property}
+  {shriekV : Modules.{u, u} B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property ⥤
+    Modules.{u, u} B S hS W.obj W.property}
+  {shriekP : Modules.{u, u} B S hS (edsInter B S hS hsq).obj (edsInter B S hS hsq).property ⥤
+    Modules.{u, u} B S hS W.obj W.property}
   (adjU : shriekU ⊣ etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
     (isEtale_edsOpenHom B S hS hsq))
   (adjV : shriekV ⊣ etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
@@ -507,7 +512,7 @@ include adjU adjV adjP in
 composites of the derived functors.**  Its first map is the pair of the derived forms of the two
 comparisons of the square, and its second the sum of the two derived adjunction counits. -/
 theorem exists_mem_distTriang_edsDerivedShriekMayerVietoris
-    (E : DerivedCategory (Modules.{u, u} B S hS W.1 W.2)) :
+    (E : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :
     ∃ δ : E ⟶ (shriekP.mapDerivedCategory.obj
         ((etaleModulePullback.{u, u} B S hS (edsInterHom B S hS hsq)
           (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj E))⟦(1 : ℤ)⟧,
@@ -534,7 +539,7 @@ theorem exists_mem_distTriang_edsDerivedShriekMayerVietoris
                   (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)) shriekV).inv.app E ≫
               (NatTrans.mapDerivedCategory adjV.counit).app E ≫
               (Functor.mapDerivedCategoryIdIso _).hom.app E)) δ ∈
-        distTriang (DerivedCategory (Modules.{u, u} B S hS W.1 W.2)) := by
+        distTriang (DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) := by
   obtain ⟨δ₀, hδ₀⟩ := mem_distTriang_mayerVietoris B S hS hsq adjU adjV
     (edsShriekOpenComparison B S hS hsq adjU adjP)
     (edsShriekEtaleComparison B S hS hsq adjV adjP)
@@ -560,9 +565,9 @@ attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-  {Uo : Subfunctor W.1} {fV : V ⟶ W.1}
-  (hsq : IsElementaryDistinguishedSquare B S hS W.2 Uo fV)
-  (E F : DerivedCategory (Modules.{u, u} B S hS W.1 W.2))
+  {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
+  (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
+  (E F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property))
 
 /-- **Restriction to the intersection of an elementary distinguished square, out of its open
 subspace, on shifted homomorphism groups.**  It is `CategoryTheory.comparisonShiftedHomMap` at
@@ -696,7 +701,7 @@ theorem edsDerivedHomBoundary_apply
             ((etaleModulePullback.{u, u} B S hS (edsInterHom B S hS hsq)
               (isEtale_edsInterHom B S hS hsq)).mapDerivedCategory.obj E) F n).symm
           z)⟦(1 : ℤ)⟧' ≫
-        (shiftFunctorAdd' (DerivedCategory (Modules.{u, u} B S hS W.1 W.2))
+        (shiftFunctorAdd' (DerivedCategory (Modules.{u, u} B S hS W.obj W.property))
           n 1 (n + 1) rfl).inv.app F :=
   mayerVietorisShiftedHomBoundary_apply _ _ _ _ _ E F δ n z
 

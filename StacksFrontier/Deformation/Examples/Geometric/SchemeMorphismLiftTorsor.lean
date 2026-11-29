@@ -298,18 +298,18 @@ def liftsOverBaseTopEquiv {X₀ X' Y₀ Y' S : Scheme.{u}} (i : X₀ ⟶ X') (j 
     (pX' : X' ⟶ S) (pY' : Y' ⟶ S) (a : X₀ ⟶ Y₀) :
     liftsOverBase i j pX' pY' a ⊤ ≃
       { b : X' ⟶ Y' // b ≫ pY' = pX' ∧ i ≫ b = a ≫ j } where
-  toFun c := ⟨X'.topIso.inv ≫ c.1,
-    globalLift_conditions_of_liftsOverBase_top i j pX' pY' a c.2.1 c.2.2⟩
-  invFun b := ⟨(⊤ : X'.Opens).ι ≫ b.1,
-    liftsOverBase_top_conditions_of_globalLift i j pX' pY' a b.2.1 b.2.2⟩
+  toFun c := ⟨X'.topIso.inv ≫ c.val,
+    globalLift_conditions_of_liftsOverBase_top i j pX' pY' a c.property.1 c.property.2⟩
+  invFun b := ⟨(⊤ : X'.Opens).ι ≫ b.val,
+    liftsOverBase_top_conditions_of_globalLift i j pX' pY' a b.property.1 b.property.2⟩
   left_inv c := Subtype.ext
-    (((Category.assoc (⊤ : X'.Opens).ι X'.topIso.inv c.1).symm.trans
-      (congrArg (fun z : (⊤ : X'.Opens).toScheme ⟶ (⊤ : X'.Opens).toScheme => z ≫ c.1)
-        (Scheme.ι_toIso_inv X'))).trans (Category.id_comp c.1))
+    (((Category.assoc (⊤ : X'.Opens).ι X'.topIso.inv c.val).symm.trans
+      (congrArg (fun z : (⊤ : X'.Opens).toScheme ⟶ (⊤ : X'.Opens).toScheme => z ≫ c.val)
+        (Scheme.ι_toIso_inv X'))).trans (Category.id_comp c.val))
   right_inv b := Subtype.ext
-    (((Category.assoc X'.topIso.inv (⊤ : X'.Opens).ι b.1).symm.trans
-      (congrArg (fun z : X' ⟶ X' => z ≫ b.1) (Scheme.toIso_inv_ι X'))).trans
-      (Category.id_comp b.1))
+    (((Category.assoc X'.topIso.inv (⊤ : X'.Opens).ι b.val).symm.trans
+      (congrArg (fun z : X' ⟶ X' => z ≫ b.val) (Scheme.toIso_inv_ι X'))).trans
+      (Category.id_comp b.val))
 
 /-- **The global lifts of `f` to a pair of deformations.** The morphisms
 `P.scheme ⟶ Q.scheme` over `baseSpec Q.base` whose restriction to the special fibre is `f`. -/

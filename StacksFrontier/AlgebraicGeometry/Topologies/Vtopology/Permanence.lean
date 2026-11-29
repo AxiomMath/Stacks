@@ -45,7 +45,7 @@ assigns to the point underlying `j`. Mathlib's generated `finiteSubcover_f` stat
 equation, but with an index argument typed by the underlying `Classical.choose` rather than
 by `𝒰.finiteSubcover.I₀`, so it does not apply to a consumer holding the latter. -/
 private lemma openCover_finiteSubcover_f {Z : Scheme.{u}} (𝒰 : Z.OpenCover) [CompactSpace Z]
-    (j : 𝒰.finiteSubcover.I₀) : 𝒰.finiteSubcover.f j = 𝒰.f (𝒰.idx j.1) := rfl
+    (j : 𝒰.finiteSubcover.I₀) : 𝒰.finiteSubcover.f j = 𝒰.f (𝒰.idx j.val) := rfl
 
 /-- A map into the `idx`-th member of the pullback of `𝒰` along `gg`, followed by the
 projection to the `idx`-th member of `𝒰` viewed as the affine open it is the range of, and
@@ -102,14 +102,14 @@ lemma isVCovering_pullback {T : Scheme.{u}} {I : Type v}
   let : Finite ℬ.I₀ := inferInstance
   let 𝒞 : U.toScheme.AffineCover @Flat :=
     { I₀ := ℬ.I₀
-      X j := 𝒜.X (𝒜.openCover.idx j.1)
+      X j := 𝒜.X (𝒜.openCover.idx j.val)
       f j := ℬ.f j
       idx := ℬ.idx
       covers := ℬ.covers
       map_prop j := by
-        change Flat (𝒜.openCover.f (𝒜.openCover.idx j.1))
+        change Flat (𝒜.openCover.f (𝒜.openCover.idx j.val))
         infer_instance }
-  let k (j : ℬ.I₀) := 𝒜.openCover.idx j.1
+  let k (j : ℬ.I₀) := 𝒜.openCover.idx j.val
   let i (j : ℬ.I₀) : 𝒯.openCover.I₀ := 𝒱.fromAffineRefinement.s₀ (k j)
   have hopen (j : ℬ.I₀) : IsOpenImmersion (𝒯.f (i j)) := 𝒯.map_prop (i j)
   let Uold (j : ℬ.I₀) := @Scheme.Hom.opensRange _ _ (𝒯.f (i j)) (hopen j)

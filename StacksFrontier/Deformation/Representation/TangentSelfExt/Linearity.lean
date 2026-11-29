@@ -266,11 +266,11 @@ theorem exists_isHomLift_fiber_pushforward
     {C D : Type*} [Category C] [Category D] (p : C ⥤ D)
     (h : Deformation.IsCofiberedInGroupoids p)
     {A B : D} (f : A ⟶ B) (x : p.Fiber A) :
-    ∃ (y : p.Fiber B) (b : x.1 ⟶ y.1), p.IsHomLift f b := by
-  obtain ⟨y, b, hb⟩ := h.exists_lift f.op (Opposite.op x.1) (congrArg Opposite.op x.2)
+    ∃ (y : p.Fiber B) (b : x.val ⟶ y.val), p.IsHomLift f b := by
+  obtain ⟨y, b, hb⟩ := h.exists_lift f.op (Opposite.op x.val) (congrArg Opposite.op x.property)
   have hb' : p.IsHomLift f b.unop := by
     have hf := IsHomLift.fac p.op f.op b
-    exact IsHomLift.of_fac p f b.unop x.2
+    exact IsHomLift.of_fac p f b.unop x.property
       (congrArg Opposite.unop (IsHomLift.domain_eq p.op f.op b))
       (by simpa using congrArg Quiver.Hom.unop hf)
   exact ⟨⟨y.unop, IsHomLift.codomain_eq p f b.unop⟩, b.unop, hb'⟩
@@ -286,10 +286,10 @@ private theorem representationHom_base_apply_of_fiber
     {y : (deformationCategoryProjection (Λ := Λ) V ρ₀).Fiber
       (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))}
     (δ : A₀ ⟶ Deformation.augmentedDualNumbers)
-    (b : x.1 ⟶ y.1) [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift δ b]
+    (b : x.val ⟶ y.val) [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift δ b]
     (r : A₀) (r' : Deformation.augmentedDualNumbers (Λ := Λ) (k := k)) (hd : δ.hom r = r') :
-    let hxbase : x.1.left.base = A₀ := x.2
-    let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+    let hxbase : x.val.left.base = A₀ := x.property
+    let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
     b.left.base.hom (hxbase.symm ▸ r) = hybase.symm ▸ r' := by
   rcases x with ⟨⟨X, ⟨⟨⟩⟩, α⟩, hxbase⟩
   rcases y with ⟨⟨Y, ⟨⟨⟩⟩, β⟩, hybase⟩
@@ -316,10 +316,10 @@ theorem representationHom_base_apply
       (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))}
     (δ : Deformation.augmentedDualNumbers (Λ := Λ) (k := k) ⟶
       Deformation.augmentedDualNumbers)
-    (b : x.1 ⟶ y.1) [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift δ b]
+    (b : x.val ⟶ y.val) [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift δ b]
     (r : DualNumber k) :
-    let hxbase : x.1.left.base = Deformation.augmentedDualNumbers := x.2
-    let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+    let hxbase : x.val.left.base = Deformation.augmentedDualNumbers := x.property
+    let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
     b.left.base.hom (hxbase.symm ▸ r) = hybase.symm ▸ δ.hom r := by
   exact representationHom_base_apply_of_fiber V ρ₀ δ b r _ rfl
 
@@ -338,12 +338,12 @@ theorem representationHom_pair_base_apply
     (δ : (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
         (FGModuleCat.of k (k × k)) ⟶
       Deformation.augmentedDualNumbers)
-    (b : x.1 ⟶ y.1) [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift δ b]
+    (b : x.val ⟶ y.val) [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift δ b]
     (r : TrivSqZeroExt k (k × k)) :
-    let hxbase : x.1.left.base =
+    let hxbase : x.val.left.base =
       (Deformation.artinianSquareZeroExtensionFunctor Λ k).obj
-        (FGModuleCat.of k (k × k)) := x.2
-    let hybase : y.1.left.base = Deformation.augmentedDualNumbers := y.2
+        (FGModuleCat.of k (k × k)) := x.property
+    let hybase : y.val.left.base = Deformation.augmentedDualNumbers := y.property
     b.left.base.hom (hxbase.symm ▸ r) = hybase.symm ▸ δ.hom r := by
   exact representationHom_base_apply_of_fiber V ρ₀ δ b r _ rfl
 
@@ -408,7 +408,7 @@ theorem associatedPairExtension_shortComplexHom_of_lift
       (Deformation.augmentedDualNumbers (Λ := Λ) (k := k))}
     (ψ : FGModuleCat.of k (k × k) ⟶ FGModuleCat.of k k)
     (a c : k) (hψ₁ : ψ.hom (1, 0) = a) (hψ₂ : ψ.hom (0, 1) = c)
-    (b : x.1 ⟶ y.1)
+    (b : x.val ⟶ y.val)
     [(deformationCategoryProjection (Λ := Λ) V ρ₀).IsHomLift
       ((Deformation.artinianSquareZeroExtensionFunctor Λ k).map ψ) b]
     {M M' : ModuleCat (MonoidAlgebra k Γ)}
@@ -443,9 +443,9 @@ theorem associatedPairExtension_shortComplexHom_of_lift
     exact representationHom_base_apply_of_fiber V ρ₀ δ b (TrivSqZeroExt.inl d) _
       (by rw [pairSquareZeroMap_apply]; apply TrivSqZeroExt.ext <;> simp)
   · exact (representationHom_base_apply_of_fiber V ρ₀ δ b (TrivSqZeroExt.inr (1, 0)) _
-      (by rw [hinr, hψ₁]; rfl)).trans (artinianLocalAlgCat_transport_mul y.2 _ _)
+      (by rw [hinr, hψ₁]; rfl)).trans (artinianLocalAlgCat_transport_mul y.property _ _)
   · exact (representationHom_base_apply_of_fiber V ρ₀ δ b (TrivSqZeroExt.inr (0, 1)) _
-      (by rw [hinr, hψ₂]; rfl)).trans (artinianLocalAlgCat_transport_mul y.2 _ _)
+      (by rw [hinr, hψ₂]; rfl)).trans (artinianLocalAlgCat_transport_mul y.property _ _)
   · exact h
   · exact hx
   · exact hy
@@ -503,7 +503,7 @@ theorem tangentSelfExt_map_smul
       rw [DualNumber.eps, TrivSqZeroExt.map_inr, TrivSqZeroExt.inl_mul_inr,
         LinearMap.smul_apply, LinearMap.id_apply]
     exact (representationHom_base_apply_of_fiber V ρ₀ δ b DualNumber.eps _ hd).trans
-      (artinianLocalAlgCat_transport_mul y.2 _ _)
+      (artinianLocalAlgCat_transport_mul y.property _ _)
 
 /-- The canonical tangent space of a finite-dimensional representation deformation category
 is linearly equivalent to its first self-Ext over the group algebra. -/

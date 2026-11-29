@@ -135,7 +135,7 @@ private theorem isGeometricallyReduced_of_isReduced_tensorProduct_adjoinPthRoots
       ((isReduced_congr (Algebra.TensorProduct.comm k S (AdjoinPthRoots k)).toRingEquiv).2 h)
   let _ : Field (Localization.AtPrime q) :=
     (minimal_prime_reduced_localization_isField S q hqmin).toField
-  exact ((Algebra.isSeparableExtension_of_charZero_and_tfae k
+  exact ((Algebra.isTranscendentalSeparable_of_charZero_and_tfae k
     (Localization.AtPrime q)).2.out 2 3).mp hred
 
 /-- For a field `k` of exponential characteristic `p`, a commutative `k`-algebra `S`, a perfect
@@ -217,7 +217,7 @@ namespace Stacks.LocalHom
 public lemma isLocalHom_of_isIntegral
     (R S : Type*) [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [Algebra.IsIntegral R S] : IsLocalHom (algebraMap R S) := by
-  exact ((IsLocalRing.local_hom_TFAE (algebraMap R S)).out 5 1).mp <|
+  exact ((IsLocalRing.local_hom_tfae (algebraMap R S)).out 5 1).mp <|
     IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) _)
 
 end Stacks.LocalHom

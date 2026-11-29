@@ -182,7 +182,7 @@ invertible module has rank one (Stacks 0B8M) and ranks multiply. -/
 theorem isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible {X : Scheme.{u}}
     (E L : X.Modules) (n : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L) :
+    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Scheme.Modules.tensorObjRingedSpace X E L) n := by
   have h := Stacks.Chow.isFiniteLocallyFreeOfRank_tensor hE
@@ -201,9 +201,9 @@ alone, without the rest of `Stacks.WeilCohomology.ChernSituation`. -/
 theorem PullbackFirstChernCondition.pull_c₁ {𝔄 : SourceChernSetup.{u, v, v₁, w} C S}
     (hpull : PullbackFirstChernCondition 𝔄) {X Y : C} (f : X ⟶ Y) (L : (S.obj Y).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj Y).presheaf
-      (S.obj Y).ringCatSheaf.2 L) (L' : (S.obj X).Modules)
+      (S.obj Y).ringCatSheaf.property L) (L' : (S.obj X).Modules)
     (hL' : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L')
+      (S.obj X).ringCatSheaf.property L')
     (e : (Scheme.Modules.pullback (S.map f)).obj L ≅ L') :
     𝔄.pull f (𝔄.c₁ Y (picardClassOf (S.obj Y) L hL)) =
       𝔄.c₁ X (picardClassOf (S.obj X) L' hL') := by
@@ -225,7 +225,7 @@ theorem exists_bundleTensor_comparison (𝔄 : SourceChernSetup.{u, v, v₁, w} 
     (hquot : QuotientBundleEmbeddingClause 𝔄) (X : C) (E L : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1))
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L)
+      (S.obj X).ringCatSheaf.property L)
     (hEL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) (r + 1)) :
     ∃ (Y : C) (q : Y ⟶ (𝔄.bundleDatum X
@@ -424,7 +424,7 @@ theorem chernClass_tensorObjRingedSpace (𝔄 : SourceChernSetup.{u, v, v₁, w}
     (hquot : QuotientBundleEmbeddingClause 𝔄) (X : C) (E L : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (r + 1))
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (i : ℕ) :
+      (S.obj X).ringCatSheaf.property L) (i : ℕ) :
     𝔄.chernClass X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) r
         (isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible E L (r + 1) hE hL) i =
       ∑ j ∈ Finset.range (i + 1), (r + 1 + j - i).choose j •
@@ -463,7 +463,7 @@ theorem chernSeries_coeff_tensorObjRingedSpace
     (E L : (S.obj X).Modules) (m : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E m)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (i : ℕ) :
+      (S.obj X).ringCatSheaf.property L) (i : ℕ) :
     (𝔖.chernSeries X (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L) m
         (isFiniteLocallyFreeOfRank_tensorObjRingedSpace_of_isInvertible E L m hE hL)).coeff i =
       ∑ j ∈ Finset.range (i + 1), (m + j - i).choose j •
@@ -500,7 +500,7 @@ theorem pull_coeff_chernSeriesOfModule_tensorObjRingedSpace
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (S.obj X).ringCatSheaf) E)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (Z : C) (f : Z ⟶ X) (m : ℕ)
+      (S.obj X).ringCatSheaf.property L) (Z : C) (f : Z ⟶ X) (m : ℕ)
     (hm : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map f)).obj E) m) (i : ℕ) :
     𝔖.pull f
@@ -521,7 +521,7 @@ theorem pull_coeff_chernSeriesOfModule_tensorObjRingedSpace
   have hm1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map f)).obj
         (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) m :=
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso e.symm hmEL
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e.symm hmEL
   rw [𝔖.pull_coeff_chernSeriesOfModule X Z f _ hEL i,
     𝔖.chernSeriesOfModule_eq_chernSeries Z _ m hm1,
     𝔖.chernSeries_eq_of_iso Z _ _ m m hm1 hmEL e,
@@ -545,7 +545,7 @@ theorem totalChernClass_classOf_tensorObjRingedSpace
     (E L : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (i : ℕ) :
+      (S.obj X).ringCatSheaf.property L) (i : ℕ) :
     𝔖.totalChernClass X
         (VectorBundleKZero.classOf (S.obj X) (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L))
         i =
@@ -581,7 +581,7 @@ theorem pull_totalChernClass_classOf_tensorObjRingedSpace
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (S.obj X).ringCatSheaf) E)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (Z : C) (f : Z ⟶ X) (r : ℕ)
+      (S.obj X).ringCatSheaf.property L) (Z : C) (f : Z ⟶ X) (r : ℕ)
     (hr : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (S.map f)).obj E) r) (i : ℕ) :
     𝔖.pull f (𝔖.totalChernClass X

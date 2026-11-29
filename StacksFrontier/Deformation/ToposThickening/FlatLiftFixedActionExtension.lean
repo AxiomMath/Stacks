@@ -49,7 +49,7 @@ tensors through the uniqueness of the action map,
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap reductionTensorMap
   multiplicationMap_tmul reductionTensorMap_tmul)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -58,7 +58,7 @@ universe v u w v' u'
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -109,7 +109,7 @@ existential reading of it. -/
 theorem extensionActionMap_shortExactYonedaExtension_canonicalSecondFactor
     (hcsf : IsIso (canonicalSecondFactor i hi F F' q hq hqex)) :
     (extensionActionMap hi (Abelian.shortExactYonedaExtension
-        (shortExact_canonicalSecondFactor_comp_ι i hi F F' q hq hqex hcsf))).1 =
+        (shortExact_canonicalSecondFactor_comp_ι i hi F F' q hq hqex hcsf))).val =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor ((pushforwardCommRingFunctor i.toToposHom).obj
           X.O)).flip.obj F).obj hi.I) := by
   refine extensionActionMap_unique hi _ _ ?_
@@ -142,7 +142,7 @@ theorem exists_fixedAction_of_isIso_canonicalSecondFactor
           (((Stacks.SheafOfModules.Tensor.sheafTensor ((pushforwardCommRingFunctor
               i.toToposHom).obj X.O)).flip.obj F).obj
             hi.I)) 0,
-      (extensionActionMap hi E).1 =
+      (extensionActionMap hi E).val =
         𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor ((pushforwardCommRingFunctor
             i.toToposHom).obj X.O)).flip.obj F).obj hi.I) :=
   ⟨_, extensionActionMap_shortExactYonedaExtension_canonicalSecondFactor i hi F F' q hq hqex hcsf⟩

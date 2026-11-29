@@ -54,6 +54,10 @@ transporting along `Z₁ ×_X Z₂ ≅ Z₂ ×_X Z₁`, through which the locali
 * [Stacks Project, Tag 0GUK](https://stacks.math.columbia.edu/tag/0GUK)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
@@ -286,9 +290,9 @@ theorem modificationInfinityChernClass_one_derivedTensor :
             (modificationInfinityPowerSum C f b z₂ t₂ hT₂ hQ₂ 0 hzero₂)
             (modificationInfinityChernClass C f b z₁ t₁ hT₁ hQ₁ 1
               (exists_isFiniteLocallyFreeOfRankLT_of_isZero _ hzero₁ one_pos))) := by
-  set π := modificationProjectionAtInfinity f b
-  set ι := modificationInclusionAtInfinity f b
-  set iW := pullback.fst π (pullback.fst z₁ z₂ ≫ z₁)
+  let π := modificationProjectionAtInfinity f b
+  let ι := modificationInclusionAtInfinity f b
+  let iW := pullback.fst π (pullback.fst z₁ z₂ ≫ z₁)
   have hQ := hasDefinedChernClasses_derivedTensor hQ₁ hQ₂
   have hsι : ι ≫ (modificationProjection f b ≫ f) = π ≫ f := (Category.assoc _ _ _).symm
   have hD : perfectChernClass C (iW ≫ π ≫ f) ((hQ.derivedPullback ι).derivedPullback iW) 1 =
@@ -749,12 +753,16 @@ theorem LocalizedChernData.localizedChern_one_derivedTensorOfIsZero :
             ((LocalizedChernData.ofIsZero C a i₁ F₁ hF₁ h₁ 1).localizedChern hE₁
               (LocalizedChernData.isFiniteLocallyFreeOfRankLTOnComplement_ofIsZero C a _ _ _ h₁
                 one_pos))) := by
-  let H := hE₁.some.tensor hE₂.some
-  have hc₁ := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree
-    (hE₁.some.tensorLeft hE₂.some)
+  let H := hE₁.some.tensorLeft hE₂.some
+  have hc₁ := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree H
   have hc₂ := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree
     (hE₁.some.tensorRight hE₂.some)
-  have hc := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree H
+  obtain ⟨P, hP, ⟨e⟩⟩ := exists_isLocallyBoundedFiniteLocallyFree_derivedTensor hc₁ hc₂
+  have hc : ∃ P : CochainComplex (OXMod.{u, u, u} H.Y.toRingedSpace) ℤ,
+      IsLocallyBoundedFiniteLocallyFree P ∧ Nonempty (DerivedCategory.Q.obj P ≅
+        (derivedPullback H.f.toLRSHom.toShHom).obj
+          (((derivedTensorProductFunctor X.sheaf).obj F₁).obj F₂)) :=
+    ⟨P, hP, ⟨e ≪≫ (derivedPullbackDerivedTensorIso H.f F₁ F₂).symm⟩⟩
   have hY := localizedChern_one_derivedTensor_of_isLocallyBoundedFiniteLocallyFree C (H.f ≫ a)
       (pullback.snd i₁ H.f) (pullback.snd i₂ H.f)
       (isPullback_pullbackMap_of_isPullback i₁ i₂ (IsPullback.of_hasPullback i₁ i₂)

@@ -225,8 +225,8 @@ public theorem isClopen_of_forall_mem_irreducibleComponents_subset {X : Type*}
       · obtain ⟨C, hC, hzC⟩ := Set.mem_sUnion.mp hz
         exact hT C hC.1 hC.2 hzC
     rw [this]
-    exact (hfin.subset fun C hC => hC.1).isClosed_sUnion
-      fun C hC => isClosed_of_mem_irreducibleComponents C hC.1
+    exact (hfin.subset (t := {C | C ∈ irreducibleComponents X ∧ (C ∩ T).Nonempty})
+      fun _ hC => hC.1).isClosed_sUnion fun C hC => isClosed_of_mem_irreducibleComponents C hC.1
   refine ⟨hclosed S hS, isClosed_compl_iff.mp (hclosed Sᶜ ?_)⟩
   rintro C hC ⟨a, haC, haS⟩ z hzC hzS
   exact haS (hS C hC ⟨z, hzC, hzS⟩ haC)

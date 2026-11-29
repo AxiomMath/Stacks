@@ -70,17 +70,17 @@ def postcompSubring : Subring (AddMonoid.End (Additive (G ⟶ G))) where
 variable {G}
 
 /-- The morphism `G ⟶ G` of an element of `postcompSubring G`: its value at `𝟙 G`. -/
-def postcompHom (E : postcompSubring G) : G ⟶ G := (E.1 (.ofMul (𝟙 G))).toMul
+def postcompHom (E : postcompSubring G) : G ⟶ G := (E.val (.ofMul (𝟙 G))).toMul
 
 /-- An element `E` of `postcompSubring G` acts on `x : G ⟶ G` as postcomposition with
 `postcompHom E`. -/
 theorem postcompHom_apply (E : postcompSubring G) (x : G ⟶ G) :
-    (E.1 (.ofMul x)).toMul = x ≫ postcompHom E := E.2 (.ofMul x)
+    (E.val (.ofMul x)).toMul = x ≫ postcompHom E := E.property (.ofMul x)
 
 /-- `postcompHom` sends a product to the composite in the opposite order. -/
 theorem postcompHom_mul (E F : postcompSubring G) :
     postcompHom (E * F) = postcompHom F ≫ postcompHom E :=
-  E.2 (F.1 (.ofMul (𝟙 G)))
+  E.property (F.val (.ofMul (𝟙 G)))
 
 /-- `postcompHom` sends a sum to the product in the group `G ⟶ G`. -/
 theorem postcompHom_add (E F : postcompSubring G) :
@@ -156,7 +156,7 @@ theorem endPolyEval_X_sub_C (α : G ⟶ G) [IsMonHom α] (n : ℤ) :
 
 /-- Postcomposition with `R(α)` is `R` applied to postcomposition with `α`. -/
 theorem comp_endPolyEval (α : G ⟶ G) [IsMonHom α] (R : Polynomial ℤ) (x : G ⟶ G) :
-    x ≫ endPolyEval α R = ((aeval (postcompOf α) R).1 (.ofMul x)).toMul :=
+    x ≫ endPolyEval α R = ((aeval (postcompOf α) R).val (.ofMul x)).toMul :=
   (postcompHom_apply _ x).symm
 
 /-- For `R = ∑ r_k X^k`, `R(α)` is the product of the `(X^k)(α) ^ r_k` in the group `G ⟶ G`. -/

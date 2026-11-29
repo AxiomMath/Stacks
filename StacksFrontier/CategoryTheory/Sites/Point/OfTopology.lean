@@ -60,7 +60,7 @@ def pointStalk : (Cᵒᵖ ⥤ Type w') ⥤ Type (max u w w') where
   obj F := ((Functor.Elements.π u).op ⋙ F).ColimitType
   map {F G} φ := ↾(((Functor.Elements.π u).op ⋙ F).descColimitType
     ((((Functor.Elements.π u).op ⋙ G).coconeTypes).precompose
-      (G := (Functor.Elements.π u).op ⋙ F) (fun j x ↦ φ.app (op j.unop.1) x)
+      (G := (Functor.Elements.π u).op ⋙ F) (fun j x ↦ φ.app (op j.unop.obj) x)
       (fun f ↦ by funext x; exact NatTrans.naturality_apply φ _ x)))
   map_id F := by
     ext t
@@ -72,9 +72,9 @@ def pointStalk : (Cᵒᵖ ⥤ Type w') ⥤ Type (max u w w') where
     rfl
 
 lemma pointStalk_map_ιColimitType {F G : Cᵒᵖ ⥤ Type w'} (φ : F ⟶ G) (j : u.Elementsᵒᵖ)
-    (x : F.obj (op j.unop.1)) :
+    (x : F.obj (op j.unop.obj)) :
     (u.pointStalk.map φ) (((Functor.Elements.π u).op ⋙ F).ιColimitType j x) =
-      ((Functor.Elements.π u).op ⋙ G).ιColimitType j (φ.app (op j.unop.1) x) :=
+      ((Functor.Elements.π u).op ⋙ G).ιColimitType j (φ.app (op j.unop.obj) x) :=
   rfl
 
 end Functor
@@ -125,7 +125,7 @@ noncomputable def pointStalkIsoPresheafFiber :
       change (Types.colimitEquivColimitType _).symm (Quot.mk _ ⟨j, φ.app _ x⟩) =
         Φ.presheafFiber.map φ ((Types.colimitEquivColimitType _).symm (Quot.mk _ ⟨j, x⟩))
       rw [Types.colimitEquivColimitType_symm_apply, Types.colimitEquivColimitType_symm_apply]
-      exact (Φ.toPresheafFiber_naturality_apply φ j.unop.1 j.unop.2 x).symm)
+      exact (Φ.toPresheafFiber_naturality_apply φ j.unop.obj j.unop.val x).symm)
 
 /-- The stalk functor `F ↦ F_p` on sheaves of sets at `p = Φ.fiber` is Mathlib's
 `Φ.sheafFiber`, up to raising universes. -/
@@ -142,7 +142,7 @@ theorem isPointOfTopology [LocallySmall.{w} C] : J.IsPointOfTopology Φ.fiber wh
   pointStalk_map_functorInclusion_surjective {U} S hS t := by
     obtain ⟨j, f, rfl⟩ :=
       ((Functor.Elements.π Φ.fiber).op ⋙ yoneda.obj U).ιColimitType_jointly_surjective t
-    obtain ⟨W, g, hg, z, hz⟩ := Φ.jointly_surjective _ (J.pullback_stable f hS) j.unop.2
+    obtain ⟨W, g, hg, z, hz⟩ := Φ.jointly_surjective _ (J.pullback_stable f hS) j.unop.val
     let k : Φ.fiber.elementsMk W z ⟶ j.unop := ⟨g, hz⟩
     refine ⟨((Functor.Elements.π Φ.fiber).op ⋙ S.functor).ιColimitType
       (op (Φ.fiber.elementsMk W z)) ⟨g ≫ f, hg⟩, ?_⟩

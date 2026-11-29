@@ -60,13 +60,13 @@ instance : PartialOrder (nbhdIndex a₀) := Subtype.partialOrder _
 /-- The least element of `nbhdIndex a₀` is `a₀`. -/
 instance : OrderBot (nbhdIndex a₀) where
   bot := ⟨a₀, le_rfl⟩
-  bot_le a := a.2
+  bot_le a := a.property
 
 /-- `nbhdIndex a₀` is directed. -/
 instance : IsDirected (nbhdIndex a₀) (· ≤ ·) where
   directed a b := by
-    obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.1 b.1
-    exact ⟨⟨c, a.2.trans hac⟩, hac, hbc⟩
+    obtain ⟨c, hac, hbc⟩ := directed_of (· ≤ ·) a.val b.val
+    exact ⟨⟨c, a.property.trans hac⟩, hac, hbc⟩
 
 /-- `nbhdIndex a₀` is nonempty. -/
 instance : Nonempty (nbhdIndex a₀) := ⟨⊥⟩

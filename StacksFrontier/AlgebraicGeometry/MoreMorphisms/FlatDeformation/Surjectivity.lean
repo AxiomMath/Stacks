@@ -119,13 +119,16 @@ theorem compare_inv_comp_reduction :
     (Iso.inv_hom_id_assoc (compare P) _)
 
 /-- The reduction of a solution is locally surjective as a morphism of sheaves of rings. -/
-instance isLocallySurjective_forget₂_solutionReduction :
+theorem isLocallySurjective_forget₂_solutionReduction :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
       ((sheafCompose (Opens.grothendieckTopology X) (forget₂ CommRingCat.{u} RingCat.{u})).map
         P.reduction).hom :=
   have : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) P.reduction.hom :=
     P.locallySurjective
   isLocallySurjective_forget₂_map _
+
+attribute [local instance]
+  Stacks.Thickenings.FlatDeformation.isLocallySurjective_forget₂_solutionReduction
 
 /-- The reduction of the realization of a solution is locally surjective as a morphism of
 sheaves of rings. -/

@@ -177,8 +177,8 @@ theorem exists_tuplePresheaf_iso_cechTower (r : ℕ) :
       rw [← NatTrans.comp_app_apply, IsIso.inv_hom_id]
       rfl
     have hfst : (componentPresheafMap (CatFiberedInGroupoids.homFunctor e.hom ⋙ z) fst).app y
-        ((inv FP).app y x) = a.1 0 :=
-      congrArg (fun q => q.1.1) hx
+        ((inv FP).app y x) = a.val 0 :=
+      congrArg (fun q => q.val.1) hx
     have hcomp := congrArg (fun φ => φ.app y ((inv FP).app y x))
       (componentPresheafMap_comp z fst (CatFiberedInGroupoids.homFunctor e.hom))
     simp only [NatTrans.comp_app_apply] at hcomp

@@ -103,7 +103,7 @@ theorem mem_span_nodalGen_zero_of_mul {h : R} {c : nodalChartRing R h}
   have h5 : ev P ∈ Ideal.map Polynomial.C (Ideal.span {h}) := by
     rw [Ideal.mem_map_C_iff]
     intro n
-    have := congrArg (fun p => Polynomial.coeff p n) h4
+    have := congr(($h4).coeff n)
     simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
     exact Ideal.Quotient.eq_zero_iff_mem.1 this
   have h6 : σ (ev P) ∈ J := by

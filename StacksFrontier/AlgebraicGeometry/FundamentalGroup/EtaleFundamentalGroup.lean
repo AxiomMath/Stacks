@@ -68,8 +68,8 @@ public abbrev finiteEtaleFiber {X : Scheme.{u}} (x : GeometricPoint X)
 public def finiteEtaleFiberFunctor {X : Scheme.{u}} (x : GeometricPoint X) :
     FiniteEtaleOver X ⥤ Type u where
   obj Y := finiteEtaleFiber x Y
-  map {Y Z} f := ↾ (fun y ↦ ⟨y.1 ≫ f.left, by
-    rw [Category.assoc, MorphismProperty.Over.w f, y.2]⟩)
+  map {Y Z} f := ↾ (fun y ↦ ⟨y.val ≫ f.left, by
+    rw [Category.assoc, MorphismProperty.Over.w f, y.property]⟩)
   map_id _ := by ext; simp
   map_comp _ _ := by ext; simp
 

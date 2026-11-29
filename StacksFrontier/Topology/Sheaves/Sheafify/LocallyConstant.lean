@@ -47,8 +47,8 @@ def isLocallyConstantLocal : LocalPredicate fun _ : X ↦ A where
     intro x
     obtain ⟨V, hxV, i, hV⟩ := w x
     have h := (IsLocallyConstant.iff_eventually_eq _).1 hV ⟨x, hxV⟩
-    have e := (Opens.isOpenEmbedding_of_le i.le).map_nhds_eq ⟨x.1, hxV⟩
-    rw [show x = Set.inclusion (SetLike.coe_subset_coe.2 i.le) ⟨x.1, hxV⟩ from rfl, ← e]
+    have e := (Opens.isOpenEmbedding_of_le i.le).map_nhds_eq ⟨x.val, hxV⟩
+    rw [show x = Set.inclusion (SetLike.coe_subset_coe.2 i.le) ⟨x.val, hxV⟩ from rfl, ← e]
     exact Filter.eventually_map.2 h
 
 /-- The constant sheaf `A̲` with value `A` (Stacks 006W): the sheaf assigning to an open
@@ -68,7 +68,7 @@ instance : Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
   equalizerSieve_mem {U} a b h := by
     intro x hx
     have hab : a = b :=
-      congrArg (fun s : {f : ∀ y : U.unop, A // IsLocallyConstant f} ↦ s.1 ⟨x, hx⟩) h
+      congrArg (fun s : {f : ∀ y : U.unop, A // IsLocallyConstant f} ↦ s.val ⟨x, hx⟩) h
     exact ⟨U.unop, 𝟙 _, hab, hx⟩
 
 instance : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
@@ -76,15 +76,15 @@ instance : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
   imageSieve_mem {U} s := by
     intro x hx
     obtain ⟨f, hf⟩ := s
-    let W : Opens X := ⟨Subtype.val '' (f ⁻¹' {f ⟨x, hx⟩}), U.isOpen.isOpenMap_subtype_val _ (hf _)⟩
+    let W : Opens X := ⟨Subtype.val '' (f ⁻¹' {f ⟨x, hx⟩}), U.isOpen.isOpenMap_subtypeVal _ (hf _)⟩
     have hWU : W ≤ U := by
       rintro _ ⟨y, -, rfl⟩
-      exact y.2
+      exact y.property
     refine ⟨W, homOfLE hWU, ⟨f ⟨x, hx⟩, ?_⟩, ⟨⟨x, hx⟩, rfl, rfl⟩⟩
     refine Subtype.ext (funext fun y ↦ ?_)
-    obtain ⟨z, hz, hzy⟩ := y.2
-    have : (⟨y.1, hWU y.2⟩ : U) = z := Subtype.ext hzy.symm
-    change f ⟨x, hx⟩ = f ⟨y.1, hWU y.2⟩
+    obtain ⟨z, hz, hzy⟩ := y.property
+    have : (⟨y.val, hWU y.property⟩ : U) = z := Subtype.ext hzy.symm
+    change f ⟨x, hx⟩ = f ⟨y.val, hWU y.property⟩
     rw [this]
     exact hz.symm
 

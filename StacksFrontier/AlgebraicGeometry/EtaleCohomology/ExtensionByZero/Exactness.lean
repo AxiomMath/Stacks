@@ -1,10 +1,13 @@
 module
 
 public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Adjunction.Additive
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.ExtensionByZero.Formula
+public import Mathlib.Algebra.Homology.ShortComplex.Exact
+public import Mathlib.CategoryTheory.Abelian.Exact
 
 /-!
 # Exactness properties of restriction, direct image and extension by zero
@@ -46,9 +49,6 @@ open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u v w w'
-
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
-attribute [local instance] AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 namespace AlgebraicGeometry.Scheme.Etale
 

@@ -526,7 +526,7 @@ This is the domain of `AlgebraicGeometry.Stack.restrictSheafPullbackComparisonNa
 noncomputable abbrev restrictSheafPullbackComparisonSource :
     SheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
         (etaleTopology_le_topology B)) ⥤
-      SheafOfModules.{m} (SmallEtale.structureSheaf E (p.obj x).left.1
+      SheafOfModules.{m} (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x)) :=
   restrictSheafToSmallEtale.{u, v, w, m} B E h S hS p hp y ⋙
     sheafifiedPullbackComparisonUnivLE B E h S hS p hp (etaleTopology B)

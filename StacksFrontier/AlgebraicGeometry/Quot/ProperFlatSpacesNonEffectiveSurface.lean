@@ -95,10 +95,6 @@ end KodairaSpencer
 
 section NotEffective
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 /-- **The versal deformation of a K3-type surface is not effective** ([Stacks, Section 0D1Q]).
 Let `k` have characteristic zero and let `f : X ⟶ Spec k` be smooth and projective of relative
 dimension `2`, with `X` integral, equidimensional of dimension `2`, `H¹(X, 𝒪_X) = 0` and

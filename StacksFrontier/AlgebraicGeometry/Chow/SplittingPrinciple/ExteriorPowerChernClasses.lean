@@ -121,7 +121,7 @@ instance : CommRing (chernBicommutant C sX) :=
   { (chernBicommutant C sX).toRing with
     mul_comm := fun a b => Subtype.ext <|
       Set.centralizer_centralizer_comm_of_comm
-        (fun x hx y hy _ => chernSet_commute C sX x hx y hy) _ a.2 _ b.2 }
+        (fun x hx y hy _ => chernSet_commute C sX x hx y hy) _ a.property _ b.property }
 
 /-- The Chern classes lie in their bicommutant. -/
 theorem chernRing_le_chernBicommutant : chernRing C sX ≤ chernBicommutant C sX :=
@@ -136,7 +136,7 @@ theorem isUnit_chernBicommutant_of_isUnit_coe {a : chernBicommutant C sX}
     rw [Subring.mem_centralizer_iff]
     intro y hy
     have hc : Commute (v : TotalChowClass C sX) y := by
-      have := (Subring.mem_centralizer_iff.1 a.2) y hy
+      have := (Subring.mem_centralizer_iff.1 a.property) y hy
       rw [hv]
       exact this.symm
     exact (hc.units_inv_left).eq.symm

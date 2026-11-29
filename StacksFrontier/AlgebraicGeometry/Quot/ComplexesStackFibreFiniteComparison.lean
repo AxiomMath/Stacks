@@ -34,11 +34,6 @@ the finiteness of `Ext¹(K₀, K₀)` and `Ext⁰(K₀, K₀)`. The results are 
 * [Stacks Project, Tag 07WY](https://stacks.math.columbia.edu/tag/07WY)
 -/
 
-/- See `StacksFrontier/Deformation/ToposThickening/CoefficientSquareZeroReduction.lean`: this
-instance makes the universe unifier get stuck on sheaves of modules over a site in
-`Type (u + 1)`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin Deformation.ComplexLift

@@ -58,7 +58,7 @@ The one degreewise input is the composition law of [Stacks, Tag 03EL] for the pu
 isomorphism is built from; that is
 `AlgebraicGeometry.RingedToposHom.pullbackTensorIso_hom_app_comp_toModulesHom`.
 
-Both ringed topoi are at `RingedTopos.{u, u, u}`, the universes at which the derived tensor
+Both ringed topoi are at `RingedSite.{u, u, u}`, the universes at which the derived tensor
 product of [Stacks, Tag 06YU] exists; this is inherited from
 `Stacks.Sheaves.DerivedPullback.OfToposHom.derivedPullbackTensorIso`.
 
@@ -95,7 +95,7 @@ attribute [local instance]
 
 section ComparisonComposite
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -209,7 +209,7 @@ end ComparisonComposite
 
 section Square
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -342,7 +342,7 @@ end Square
 
 section TotalComposite
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -516,7 +516,7 @@ end TotalComposite
 
 section Composite
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

@@ -543,7 +543,7 @@ public lemma pullbackExact (f : A →ₗ[B] M) (hgf : ∀ a, g (f a) = 0)
   · intro hz
     have hz2 : (z : M × G i).2 = 0 := hz
     have hg0 : g (z : M × G i).1 = 0 := by
-      rw [(mem_pullbackSub fG g i _).mp z.2, hz2, map_zero]
+      rw [(mem_pullbackSub fG g i _).mp z.property, hz2, map_zero]
     obtain ⟨a, ha⟩ := (hfg _).mp hg0
     refine ⟨a, ?_⟩
     apply Subtype.ext
@@ -562,7 +562,7 @@ public def pullbackTrans (i j : ι) (hij : i ≤ j) :
       change g (pullbackFst fG g i z) =
         Module.DirectLimit.of B ι G fG j (fG i j hij (pullbackSnd fG g i z))
       rw [Module.DirectLimit.of_f]
-      exact (mem_pullbackSub fG g i z.1).mp z.2)
+      exact (mem_pullbackSub fG g i z.val).mp z.property)
 
 omit [IsDirected ι (· ≤ ·)] [Nonempty ι] in
 /-- The pullbacks form a directed system. -/
@@ -620,7 +620,7 @@ public lemma relSymKoszul_exact_of_directLimit_quotient {B A M : Type u} [CommRi
     intro i y hy
     have h1 : (y : M × G i).1 = 0 := hy
     have h2 : Module.DirectLimit.of B ι G fG i (y : M × G i).2 = 0 := by
-      rw [← (mem_pullbackSub fG g i _).mp y.2, h1, map_zero]
+      rw [← (mem_pullbackSub fG g i _).mp y.property, h1, map_zero]
     obtain ⟨j, hij, hj⟩ := Module.DirectLimit.of.zero_exact h2
     refine ⟨j, hij, ?_⟩
     apply Subtype.ext

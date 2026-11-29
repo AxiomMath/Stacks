@@ -273,7 +273,7 @@ private lemma exists_stage_surjective_to_apex
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := A) (A := B')
   let T := { x : B' // x ∈ s }
   choose ix yx hyx using fun x : T => exists_algebraCocone_rep
-    (Cocone.mk (CommAlgCat.of A B') ι) hcol x.1
+    (Cocone.mk (CommAlgCat.of A B') ι) hcol x.val
   let stages : Finset I := Finset.univ.image ix
   obtain ⟨j, hj⟩ := exists_common_successor stages
   let fj : ∀ x : T, ix x ⟶ j := fun x =>
@@ -412,7 +412,7 @@ private lemma fin_prefix_range {S : Type*} {n : ℕ} (b : Fin n → S) (i : Fin 
   · rintro ⟨j, rfl⟩
     exact ⟨⟨Fin.castLE i.isLt.le j, j.isLt⟩, rfl⟩
   · rintro ⟨j, rfl⟩
-    exact ⟨⟨j.1.1, j.2⟩, rfl⟩
+    exact ⟨⟨j.val.val, j.property⟩, rfl⟩
 
 private lemma mem_adjoin_image_base_iff {A S : Type u} [CommRing A] [CommRing S]
     [Algebra A S] (s : Set S) (x : S) :
@@ -590,12 +590,12 @@ private lemma exists_stage_generators_and_relations
   change ∀ k, ψ (b k) = b' k at hb
   have hg' (x : B') : x ∈ Algebra.adjoin A (Set.range b') := by rw [hg]; trivial
   choose genLift genMem genEq using fun x : {x : B.obj i // x ∈ s} =>
-    exists_preimage_mem_adjoin ψ b b' hb (hg' (ψ x.1))
+    exists_preimage_mem_adjoin ψ b b' hb (hg' (ψ x.val))
   choose relLift relMem relEq using fun z : Fin n × Bool =>
     exists_preimage_mem_adjoin ψ
       (fun q : {q : Fin n // q < z.1} => b q)
       (fun q : {q : Fin n // q < z.1} => b' q) (fun q => hb q) (hr z)
-  let genDiff : {x : B.obj i // x ∈ s} → B.obj i := fun x => x.1 - genLift x
+  let genDiff : {x : B.obj i // x ∈ s} → B.obj i := fun x => x.val - genLift x
   let relDiff : Fin n × Bool → B.obj i := fun z =>
     (c z : B.obj i) * b z.1 ^ e z - relLift z
   let bad := Finset.univ.image genDiff ∪ Finset.univ.image relDiff

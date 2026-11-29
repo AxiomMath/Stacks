@@ -42,6 +42,10 @@ Tag 08SZ followed by the comparison `L_{D/A} ⟶ NL_{D/A}` is read on the naive 
 * [Stacks Project, Tag 08US](https://stacks.math.columbia.edu/tag/08US)
 -/
 
+attribute [local instance high]
+  CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
+  CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -153,6 +157,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 theorem canonicalNaiveComparison_d :
     (cotangentComplex.{u, v, w} J g).d (-2) (-1) ≫ (canonicalNaiveComparison.{u, v, w} J g).f (-1) =
       0 := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   exact d_comp_f_negOne_eq_zero _
     (Stacks.SheafOfModules.naiveCotangentComplex_isZero_X J A B g (-2) (by decide) (by decide))
 
@@ -235,7 +241,11 @@ def baseChangedNaiveComparison :
 
 /-- The base-changed comparison is an isomorphism on `H^{-1}`. -/
 theorem baseChangedNaiveComparison_isIso_homologyMap_negOne :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     IsIso (HomologicalComplex.homologyMap (baseChangedNaiveComparison.{u, v, w} J g h) (-1)) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have := isIso_homologyMap_negOne_of_isColimit (extendedNaiveComparison.{u, v, w} J g h)
     (extendedNaiveComparison_d.{u, v, w} J g h) (isColimitExtendedNaiveComparison.{u, v, w} J g h)
     (baseChangedNaiveCotangentComplex_isZero_X.{u, v, w} J g h (-2) (by decide) (by decide))
@@ -244,7 +254,11 @@ theorem baseChangedNaiveComparison_isIso_homologyMap_negOne :
 
 /-- The base-changed comparison is an isomorphism on `H⁰`. -/
 theorem baseChangedNaiveComparison_isIso_homologyMap_zero :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     IsIso (HomologicalComplex.homologyMap (baseChangedNaiveComparison.{u, v, w} J g h) 0) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have := isIso_homologyMap_zero_of_epi (extendedNaiveComparison.{u, v, w} J g h)
     ((towerExtendScalars.{u, v, w} J h).map_isZero
       (cotangentComplex_isZero_pos.{u, v, w} J g 1 (by decide)))
@@ -259,6 +273,8 @@ theorem exists_baseChangedNaiveMap :
       baseChangedNaiveComparison.{u, v, w} J g h ≫ χ =
         towerCotangentBaseChange.{u, v, w} J g h ≫
           canonicalNaiveComparison.{u, v, w} J (g ≫ h) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   obtain ⟨χ, hχ⟩ := exists_factor_of_isColimit (extendedNaiveComparison.{u, v, w} J g h)
     (extendedNaiveComparison_d.{u, v, w} J g h) (isColimitExtendedNaiveComparison.{u, v, w} J g h)
     (baseChangedNaiveCotangentComplex_isZero_X.{u, v, w} J g h)

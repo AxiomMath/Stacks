@@ -36,9 +36,6 @@ the monoidal functor `y^*`, it identifies `y^*M ⊗_R y^*(g_{QCoh,*}𝒪_𝒰)` 
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks

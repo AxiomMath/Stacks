@@ -56,6 +56,14 @@ needed.
 * [Stacks Project, Tag 0F14](https://stacks.math.columbia.edu/tag/0F14)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
+attribute [local instance] Stacks.EtaleCohomology.additive_etalePointModuleEquivalence
+attribute [local instance] Stacks.EtaleCohomology.isEquivalence_etalePointDerived
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

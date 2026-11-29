@@ -289,7 +289,7 @@ theorem isOrdinaryDoublePoint_of_not_smoothAt (K : Type u) [Field K] [IsAlgClose
   let : Algebra K (Y.residueField y) :=
     ((Scheme.ΓSpecIso (.of K)).inv ≫ (Y ↘ Spec (.of K)).appTop ≫ Y.Γevaluation y).hom.toAlgebra
   exact (smoothAt_iff_isRegularLocalRing_stalk (Y ↘ Spec (.of K)) y
-    (Algebra.isSeparableExtension_of_perfectField K _)).2 hreg
+    (Algebra.isTranscendentalSeparable_of_perfectField K _)).2 hreg
 
 end Stacks.Curves
 

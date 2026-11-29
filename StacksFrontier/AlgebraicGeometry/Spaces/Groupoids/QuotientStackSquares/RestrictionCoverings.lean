@@ -147,13 +147,13 @@ theorem isLocallySurjective_source_pullback_snd
   let e := K.identity (Opposite.op V) yV
   refine ⟨pbSection f.toGroupoidHom.mapObjects K.target (Opposite.op V) a e (by
     rw [ha]
-    exact (K.evaluationArrowEquiv (Opposite.op V) yV yV (𝟙 yV)).2.2.symm), ?_⟩
+    exact (K.evaluationArrowEquiv (Opposite.op V) yV yV (𝟙 yV)).property.2.symm), ?_⟩
   change K.source.app (Opposite.op V)
     ((pullback.snd f.toGroupoidHom.mapObjects K.target).app (Opposite.op V)
       (pbSection f.toGroupoidHom.mapObjects K.target (Opposite.op V) a e _)) =
     K.objects.map i.op y
   rw [pbSection_snd]
-  exact (K.evaluationArrowEquiv (Opposite.op V) yV yV (𝟙 yV)).2.1
+  exact (K.evaluationArrowEquiv (Opposite.op V) yV yV (𝟙 yV)).property.1
 
 /-- **Stacks 046T.** If the map on objects of a morphism of groupoids in algebraic spaces is an
 fppf covering, then every object of the target groupoid is fppf-locally the source of an arrow
@@ -240,10 +240,11 @@ private lemma exists_arrow_of_presented_iso
   let n := (inv (hF.morPresheafMap x y)).app (Opposite.op (Over.mk (𝟙 U))) m
   let k : x ⟶ y :=
     (Functor.pullbackFiberIdIso x).inv ≫ n ≫ (Functor.pullbackFiberIdIso y).hom
-  let g := k.1.down
+  let g := k.val.down
   have hg : g.base = 𝟙 U := by
-    change (quotientPrestack G).p.map k.1 = 𝟙 U
-    exact (@IsHomLift.eq_of_isHomLift _ _ _ _ (quotientPrestack G).p x.1 y.1 (𝟙 U) k.1 k.2).symm
+    change (quotientPrestack G).p.map k.val = 𝟙 U
+    exact (@IsHomLift.eq_of_isHomLift _ _ _ _ (quotientPrestack G).p x.val y.val (𝟙 U) k.val
+        k.property).symm
   have ga : (show G.toGroupoidInFunctors.Evaluation (Opposite.op U) from a) ⟶ b := by
     have h := g.fiber
     rw [hg] at h
@@ -251,7 +252,7 @@ private lemma exists_arrow_of_presented_iso
       ((evaluationGroupoidFunctor G.toGroupoidInFunctors).map (𝟙 _)).obj b at h
     rw [(evaluationGroupoidFunctor G.toGroupoidInFunctors).map_id] at h
     exact h
-  exact ⟨_, (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op U) a b ga).2⟩
+  exact ⟨_, (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op U) a b ga).property⟩
 
 /-- A point of `U` together with an arrow of `R'` whose target is its image assemble into a
 section of the chosen fibre product `U ×_{f, U', t'} R'`, and the saturation map sends that

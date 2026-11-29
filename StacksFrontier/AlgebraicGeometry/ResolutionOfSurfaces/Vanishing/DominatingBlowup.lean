@@ -117,7 +117,7 @@ public theorem subsingleton_fiber_genericPoint {X Y : Scheme.{u}}
     preimage_genericPoint f hf
   have key : ∀ w : f.fiber (genericPoint Y), f.fiberι (genericPoint Y) w = genericPoint X := by
     intro w
-    have h : f.fiberι (genericPoint Y) w ∈ f ⁻¹' {genericPoint Y} := (f.fiberHomeo _ w).2
+    have h : f.fiberι (genericPoint Y) w ∈ f ⁻¹' {genericPoint Y} := (f.fiberHomeo _ w).property
     rw [hpre] at h
     simpa using h
   refine ⟨fun z z' => ?_⟩
@@ -189,7 +189,7 @@ private theorem topologicalKrullDim_fiber_le_zero_of_ringKrullDim_stalk_le_one
   rw [topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
   have hx : f (f.fiberι y z) = y :=
-    Set.mem_singleton_iff.mp (Set.mem_preimage.mp (f.fiberHomeo y z).2)
+    Set.mem_singleton_iff.mp (Set.mem_preimage.mp (f.fiberHomeo y z).property)
   have hpoint : fiberHomeomorphOfEq f hx (f.asFiber (f.fiberι y z)) = z := by
     refine (f.fiberι y).isEmbedding.injective ?_
     rw [fiberι_fiberHomeomorphOfEq]
@@ -263,7 +263,7 @@ private theorem ringKrullDim_stalk_le_one (V : VanishingSituation.{u}) (p : V.ba
 
 /-- The local rings of an open subscheme are the local rings of the ambient scheme. -/
 private theorem ringKrullDim_stalk_toScheme {X : Scheme.{u}} (U : X.Opens) (y : U) :
-    ringKrullDim (U.toScheme.presheaf.stalk y) = ringKrullDim (X.presheaf.stalk y.1) :=
+    ringKrullDim (U.toScheme.presheaf.stalk y) = ringKrullDim (X.presheaf.stalk y.val) :=
   ringKrullDim_eq_of_ringEquiv (U.stalkIso y).commRingCatIsoToRingEquiv
 
 /-- **The modification of Situation [Stacks, Tag 0AX8] is an isomorphism over the punctured
@@ -295,7 +295,7 @@ public theorem isIso_morphismRestrict_puncturedSpectrumOpen (V : VanishingSituat
     intro y
     refine topologicalKrullDim_fiber_le_zero_of_ringKrullDim_stalk_le_one _ hbir y
       (le_of_eq_of_le (ringKrullDim_stalk_toScheme V.puncturedSpectrumOpen y) ?_)
-    exact V.ringKrullDim_stalk_le_one y.1 ((V.mem_puncturedSpectrumOpen_iff _).1 y.2)
+    exact V.ringKrullDim_stalk_le_one y.val ((V.mem_puncturedSpectrumOpen_iff _).1 y.property)
   have : IsFinite (V.f ∣_ V.puncturedSpectrumOpen) :=
     isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero _ hdim
   exact isIso_of_isIntegralHom_of_isBirational_of_isNormal _ hbir

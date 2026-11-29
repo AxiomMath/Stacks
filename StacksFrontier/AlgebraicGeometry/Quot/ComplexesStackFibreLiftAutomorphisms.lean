@@ -25,9 +25,11 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DIZ](https://stacks.math.columbia.edu/tag/0DIZ)
 -/
 
-@[expose] public noncomputable section
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
+@[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
@@ -283,29 +285,29 @@ def fibreLiftEndOfAut (y : FibreLift D iΛ x₀ hx₀ hk ((fgSiteModule B hk).ob
       (sqZeroExtSheafAnySiteProj
         ((coefficientModule (fieldPointCoefficientMap D iΛ x₀ hx₀ hk)).obj V))).baseChange.map
           α.asIso.hom = 𝟙 _) : y ⟶ y :=
-  let n : y.1.right.x ⟶ y.1.right.x := fibreDataComplexEnd (hDer := hDer) y.1.right.x y.1.hom.a
-    (fibreLiftRetraction y) (fibreLiftSection_comp_retraction y)
+  let n : y.val.right.x ⟶ y.val.right.x := fibreDataComplexEnd (hDer := hDer) y.val.right.x
+    y.val.hom.a (fibreLiftRetraction y) (fibreLiftSection_comp_retraction y)
     (isSquareZeroClosedImmersion_fibreLiftSection y) (fibreLiftScheme_left_eq y)
     (fibreLiftSection_conj y) hK α
-  let R : y.1.right ⟶ y.1.right :=
+  let R : y.val.right ⟶ y.val.right :=
     { hbase := 𝟙 _
       a := n
       b := 𝟙 _
-      ha := IsHomLift.of_fac' _ _ _ y.1.right.hx y.1.right.hx
+      ha := IsHomLift.of_fac' _ _ _ y.val.right.hx y.val.right.hx
         ((show (complexesFunctor D).map n = 𝟙 _ from rfl).trans (by simp))
-      hb := IsHomLift.of_fac' _ _ _ y.1.right.hy y.1.right.hy (by simp)
+      hb := IsHomLift.of_fac' _ _ _ y.val.right.hy y.val.right.hy (by simp)
       w := by
         rw [CategoryTheory.Functor.map_id, Category.comp_id,
           show (complexesToBaseObjects D).map n = 𝟙 _ from rfl, Category.id_comp] }
   underFiberHomMk _ (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk)
     (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
       ((fgSiteModule B hk).obj V)) (s := y) (t := y) R
-    (IsHomLift.of_fac' _ _ _ (congrArg Under.right y.2) (congrArg Under.right y.2) (by
+    (IsHomLift.of_fac' _ _ _ (congrArg Under.right y.property) (congrArg Under.right y.property) (by
       change 𝟙 _ = _
       rw [Category.id_comp]
       exact (eqToHom_refl _ _).symm.trans (eqToHom_trans _ _).symm))
     (TwoFibreProductOver.Hom.ext'
-      (comp_fibreDataComplexEnd (hDer := hDer) y.1.right.x y.1.hom.a _ _ _ _ _ hK α hα)
+      (comp_fibreDataComplexEnd (hDer := hDer) y.val.right.x y.val.hom.a _ _ _ _ _ hK α hα)
       (Category.comp_id _))
 
 /-- Equal automorphisms of the lift of `E₀` give equal infinitesimal automorphisms. -/
@@ -341,36 +343,36 @@ theorem exists_fibreLiftEndOfAut_eq (y : FibreLift D iΛ x₀ hx₀ hk ((fgSiteM
       (baseProj D.Y) (complexesToBaseObjects D)
       (schemePointToBase D.Y x₀.T.left x₀.T.hom)).IsHomLift
       (𝟙 (squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
-        ((fgSiteModule B hk).obj V))) τ.1.right :=
-    underPost_isHomLift_right _ _ τ.1 τ.2
-  have hb0 : τ.1.right.hbase = 𝟙 _ := by
+        ((fgSiteModule B hk).obj V))) τ.val.right :=
+    underPost_isHomLift_right _ _ τ.val τ.property
+  have hb0 : τ.val.right.hbase = 𝟙 _ := by
     have e := IsHomLift.fac' (TwoFibreProductOver.structureFunctor (complexesFunctor D)
       (Over.map x₀.T.left.hom) (baseProj D.Y) (complexesToBaseObjects D)
       (schemePointToBase D.Y x₀.T.left x₀.T.hom))
       (𝟙 (squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
-        ((fgSiteModule B hk).obj V))) τ.1.right
-    change τ.1.right.hbase = _ at e
+        ((fgSiteModule B hk).obj V))) τ.val.right
+    change τ.val.right.hbase = _ at e
     rw [e, Category.id_comp]
     exact (eqToHom_trans _ _).trans (eqToHom_refl _ _)
-  have ha : (complexesFunctor D).IsHomLift (𝟙 _) τ.1.right.a := hb0 ▸ τ.1.right.ha
-  have hb : (Over.map x₀.T.left.hom).IsHomLift (𝟙 _) τ.1.right.b := hb0 ▸ τ.1.right.hb
-  have hab : τ.1.right.a.base = 𝟙 _ := by
+  have ha : (complexesFunctor D).IsHomLift (𝟙 _) τ.val.right.a := hb0 ▸ τ.val.right.ha
+  have hb : (Over.map x₀.T.left.hom).IsHomLift (𝟙 _) τ.val.right.b := hb0 ▸ τ.val.right.hb
+  have hab : τ.val.right.a.base = 𝟙 _ := by
     apply CostructuredArrow.hom_ext
-    have e := IsHomLift.fac' (complexesFunctor D) (𝟙 y.1.right.base) τ.1.right.a
-    change τ.1.right.a.base.left = _ at e
+    have e := IsHomLift.fac' (complexesFunctor D) (𝟙 y.val.right.base) τ.val.right.a
+    change τ.val.right.a.base.left = _ at e
     rw [e, Category.id_comp]
     exact (eqToHom_trans _ _).trans (eqToHom_refl _ _)
-  have hbb : τ.1.right.b = 𝟙 _ := by
-    have e := IsHomLift.fac' (Over.map x₀.T.left.hom) (𝟙 y.1.right.base) τ.1.right.b
+  have hbb : τ.val.right.b = 𝟙 _ := by
+    have e := IsHomLift.fac' (Over.map x₀.T.left.hom) (𝟙 y.val.right.base) τ.val.right.b
     rw [Category.id_comp, eqToHom_trans, eqToHom_refl] at e
     have e2 := congrArg (fun z => CommaMorphism.left z) e
     exact Over.OverMorphism.ext e2
-  have hm : y.1.hom.a ≫ τ.1.right.a = y.1.hom.a :=
-    congrArg TwoFibreProductOver.Hom.a (Under.w τ.1)
-  obtain ⟨α, hα, hαn⟩ := exists_aut_of_fibreDataComplexEnd (hDer := hDer) y.1.right.x y.1.hom.a
+  have hm : y.val.hom.a ≫ τ.val.right.a = y.val.hom.a :=
+    congrArg TwoFibreProductOver.Hom.a (Under.w τ.val)
+  obtain ⟨α, hα, hαn⟩ := exists_aut_of_fibreDataComplexEnd (hDer := hDer) y.val.right.x y.val.hom.a
     (fibreLiftRetraction y) (fibreLiftSection_comp_retraction y)
     (isSquareZeroClosedImmersion_fibreLiftSection y) (fibreLiftScheme_left_eq y)
-    (fibreLiftSection_conj y) hK τ.1.right.a hab hm
+    (fibreLiftSection_conj y) hK τ.val.right.a hab hm
   exact ⟨α, hα, Functor.Fiber.hom_ext (Under.UnderMorphism.ext
     (TwoFibreProductOver.Hom.ext' hαn hbb.symm))⟩
 

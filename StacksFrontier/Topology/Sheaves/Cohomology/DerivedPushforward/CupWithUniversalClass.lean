@@ -115,9 +115,8 @@ namespace Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.GlobalKunneth
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  Stacks.SheafOfModules.Tensor.ringSheaf CategoryTheory.sheafCompose
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable (S : RingedSpace.{u, u})
 

@@ -102,7 +102,7 @@ def centralSMulHomogeneous {w : B.A} (hw : IsCentralCocycle w)
 @[simp]
 theorem centralSMulHomogeneous_apply {w : B.A} (hw : IsCentralCocycle w)
     (Q : DifferentialGradedModule.{u, u, u} B) (y : Q.M) :
-    (centralSMulHomogeneous hw Q).1 y = MulOpposite.op w • y :=
+    (centralSMulHomogeneous hw Q).val y = MulOpposite.op w • y :=
   rfl
 
 /-- Right multiplication by `w` is closed for the Hom differential. -/
@@ -122,7 +122,7 @@ theorem homogeneousMapComp_centralSMulHomogeneous {w : B.A} (hw : IsCentralCocyc
     (Q : DifferentialGradedModule.{u, u, u} B) (n : ℤ) (g : HomogeneousMap B Q Q n) :
     homogeneousMapComp B (zero_add n) (centralSMulHomogeneous hw Q) g =
       homogeneousMapComp B (add_zero n) g (centralSMulHomogeneous hw Q) :=
-  Subtype.ext (LinearMap.ext fun y => (g.2.2 w y).symm)
+  Subtype.ext (LinearMap.ext fun y => (g.property.2 w y).symm)
 
 /-- Right multiplication by `1` is the identity. -/
 theorem centralSMulHomogeneous_one (h : IsCentralCocycle (1 : B.A))

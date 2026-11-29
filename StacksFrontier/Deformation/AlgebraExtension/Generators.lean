@@ -102,10 +102,10 @@ instance isLocallySurjective_hom_reduction :
 /-- **The restriction of a lift to the relations**, `ℐ = Ker(𝒜[ℰ] ⟶ 𝒪) ⟶ ℳ`. -/
 noncomputable def restriction (U : Cᵒᵖ)
     (g : kernelIdeal (Stacks.SheafOfModules.presentation J A O a E α).hom U) : M.val.obj U :=
-  P.liftKernel β.hom U ⟨g.1, by
-    have h : (β.hom ≫ P.reduction).hom.app U g.1 = 0 := by
+  P.liftKernel β.hom U ⟨g.val, by
+    have h : (β.hom ≫ P.reduction).hom.app U g.val = 0 := by
       rw [β.hom_reduction]
-      exact g.2
+      exact g.property
     exact h⟩
 
 omit hα in
@@ -161,12 +161,12 @@ theorem nonempty_mapAlong {φ : M ⟶ N} (β' : GeneratorLift α Q)
     β'.hom (by rw [β'.hom_reduction, β.hom_reduction]) β'.coefficientMap_hom fun U g => by
       have hg : (g : (freeAlgebraSheaf J A E).obj.obj U) ∈
           kernelIdeal (Stacks.SheafOfModules.presentation J A O a E α).hom U := by
-        have h0 : (β.hom ≫ P.reduction).hom.app U g.1 = 0 := g.2
-        have h1 : (β.hom ≫ P.reduction).hom.app U g.1 =
-            (Stacks.SheafOfModules.presentation J A O a E α).hom.app U g.1 :=
-          congrArg (fun t : freeAlgebraSheaf J A E ⟶ O => t.hom.app U g.1) β.hom_reduction
+        have h0 : (β.hom ≫ P.reduction).hom.app U g.val = 0 := g.property
+        have h1 : (β.hom ≫ P.reduction).hom.app U g.val =
+            (Stacks.SheafOfModules.presentation J A O a E α).hom.app U g.val :=
+          congrArg (fun t : freeAlgebraSheaf J A E ⟶ O => t.hom.app U g.val) β.hom_reduction
         exact h1.symm.trans h0
-      rw [← β'.incl_restriction U ⟨g.1, hg⟩, h U ⟨g.1, hg⟩]
+      rw [← β'.incl_restriction U ⟨g.val, hg⟩, h U ⟨g.val, hg⟩]
       rfl
 
 end GeneratorLift

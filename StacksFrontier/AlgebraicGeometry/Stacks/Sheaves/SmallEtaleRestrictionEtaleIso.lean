@@ -45,9 +45,9 @@ the small étale site of `U` to that of `V`: an étale morphism to `U` composed 
 over `V`. -/
 private noncomputable def smallEtalePostcompose {U V : E.Scheme} (j : U ⟶ V)
     (hj : Etale (E.inclusion.map j)) :
-    SmallEtale E U.1 U.property ⥤ SmallEtale E V.1 V.property :=
-  (BigEtaleOver.IsEtaleOver E V.1 V.property).lift
-    (SmallEtale.inclusion E U.1 U.property ⋙ Over.map j)
+    SmallEtale E U.obj U.property ⥤ SmallEtale E V.obj V.property :=
+  (BigEtaleOver.IsEtaleOver E V.obj V.property).lift
+    (SmallEtale.inclusion E U.obj U.property ⋙ Over.map j)
     (by
       intro X
       change Etale (E.inclusion.map (X.obj.hom ≫ j))
@@ -61,48 +61,48 @@ families having the same image in schemes. -/
 private theorem smallEtalePostcompose_isContinuous {U V : E.Scheme} (j : U ⟶ V)
     (hj : Etale (E.inclusion.map j)) :
     (smallEtalePostcompose E j hj).IsContinuous
-      (SmallEtale.topology E U.1 U.property) (SmallEtale.topology E V.1 V.property) := by
+      (SmallEtale.topology E U.obj U.property) (SmallEtale.topology E V.obj V.property) := by
   let M := smallEtalePostcompose E j hj
-  let iU := SmallEtale.inclusion E U.1 U.property
-  let iV := SmallEtale.inclusion E V.1 V.property
+  let iU := SmallEtale.inclusion E U.obj U.property
+  let iV := SmallEtale.inclusion E V.obj V.property
   have := hasPullbacks_bigEtaleSite E
-  have := hasPullbacks_smallEtale E U.1 U.property
-  have := hasPullbacks_smallEtale E V.1 V.property
+  have := hasPullbacks_smallEtale E U.obj U.property
+  have := hasPullbacks_smallEtale E V.obj V.property
   have : ReflectsLimitsOfShape WalkingCospan E.inclusion :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   have hUScheme : PreservesLimitsOfShape WalkingCospan
-      (iU ⋙ (Over.forget (E.obj U.1 U.property) ⋙ E.inclusion)) := by
-    change PreservesLimitsOfShape WalkingCospan (SmallEtale.toScheme E U.1 U.property)
-    exact preservesPullbacks_smallEtaleToScheme E U.1 U.property
+      (iU ⋙ (Over.forget (E.obj U.obj U.property) ⋙ E.inclusion)) := by
+    change PreservesLimitsOfShape WalkingCospan (SmallEtale.toScheme E U.obj U.property)
+    exact preservesPullbacks_smallEtaleToScheme E U.obj U.property
   have : PreservesLimitsOfShape WalkingCospan
-      ((iU ⋙ Over.forget (E.obj U.1 U.property)) ⋙ E.inclusion) :=
+      ((iU ⋙ Over.forget (E.obj U.obj U.property)) ⋙ E.inclusion) :=
     preservesLimitsOfShape_of_natIso
-      (Functor.associator iU (Over.forget (E.obj U.1 U.property)) E.inclusion).symm
+      (Functor.associator iU (Over.forget (E.obj U.obj U.property)) E.inclusion).symm
   have hUOver : PreservesLimitsOfShape WalkingCospan
-      (iU ⋙ Over.forget (E.obj U.1 U.property)) :=
+      (iU ⋙ Over.forget (E.obj U.obj U.property)) :=
     preservesLimitsOfShape_of_reflects_of_preserves
-      (iU ⋙ Over.forget (E.obj U.1 U.property)) E.inclusion
+      (iU ⋙ Over.forget (E.obj U.obj U.property)) E.inclusion
   have : PreservesLimitsOfShape WalkingCospan
-      ((iU ⋙ Over.map j) ⋙ Over.forget (E.obj V.1 V.property)) := by
+      ((iU ⋙ Over.map j) ⋙ Over.forget (E.obj V.obj V.property)) := by
     simp only [Functor.assoc, Over.mapForget_eq]
     infer_instance
   have : PreservesLimitsOfShape WalkingCospan (M ⋙ iV) := by
     change PreservesLimitsOfShape WalkingCospan (iU ⋙ Over.map j)
     exact preservesLimitsOfShape_of_reflects_of_preserves
-      (iU ⋙ Over.map j) (Over.forget (E.obj V.1 V.property))
+      (iU ⋙ Over.map j) (Over.forget (E.obj V.obj V.property))
   have : PreservesLimitsOfShape WalkingCospan M :=
     preservesLimitsOfShape_of_reflects_of_preserves M iV
-  have hcp : CoverPreserving (SmallEtale.topology E U.1 U.property)
-      (SmallEtale.topology E V.1 V.property) M := by
+  have hcp : CoverPreserving (SmallEtale.topology E U.obj U.property)
+      (SmallEtale.topology E V.obj V.property) M := by
     apply coverPreserving_toGrothendieck_of_generators M
-      (SmallEtale.precoverage E U.1 U.property) (SmallEtale.topology E V.1 V.property)
+      (SmallEtale.precoverage E U.obj U.property) (SmallEtale.topology E V.obj V.property)
     intro X R hR
-    obtain ⟨C, rfl, hC⟩ := (SmallEtale.mem_precoverage_iff E U.1 U.property).1 hR
+    obtain ⟨C, rfl, hC⟩ := (SmallEtale.mem_precoverage_iff E U.obj U.property).1 hR
     rw [← PreZeroHypercover.sieve₀_map]
     exact Precoverage.generate_mem_toGrothendieck
-      ((SmallEtale.mem_precoverage_iff E V.1 V.property).2 ⟨C.map M, rfl, hC⟩)
-  have : M.PreservesOneHypercovers (SmallEtale.topology E U.1 U.property)
-      (SmallEtale.topology E V.1 V.property) :=
+      ((SmallEtale.mem_precoverage_iff E V.obj V.property).2 ⟨C.map M, rfl, hC⟩)
+  have : M.PreservesOneHypercovers (SmallEtale.topology E U.obj U.property)
+      (SmallEtale.topology E V.obj V.property) :=
     Functor.PreservesOneHypercovers.of_coverPreserving hcp
   infer_instance
 
@@ -112,8 +112,8 @@ private noncomputable def smallEtalePostcomposeAdjunction {U V : E.Scheme} (j : 
     (hj : Etale (E.inclusion.map j)) :
     smallEtalePostcompose E j hj ⊣ smallEtaleBaseChange E j := by
   let := hasPullbacks_bigEtaleSite E
-  let iU := SmallEtale.inclusion E U.1 U.property
-  let iV := SmallEtale.inclusion E V.1 V.property
+  let iU := SmallEtale.inclusion E U.obj U.property
+  let iV := SmallEtale.inclusion E V.obj V.property
   let M := smallEtalePostcompose E j hj
   let N := smallEtaleBaseChange E j
   let : iU.Full := inferInstance
@@ -129,13 +129,13 @@ private noncomputable def smallEtalePostcomposeAdjunction {U V : E.Scheme} (j : 
 /-- The counit of the post-composition adjunction is the counit of the slice adjunction, after
 forgetting the étale condition. -/
 private theorem smallEtalePostcomposeAdjunction_counit_map {U V : E.Scheme} (j : U ⟶ V)
-    (hj : Etale (E.inclusion.map j)) (W : SmallEtale E V.1 V.property) :
-    (SmallEtale.inclusion E V.1 V.property).map
+    (hj : Etale (E.inclusion.map j)) (W : SmallEtale E V.obj V.property) :
+    (SmallEtale.inclusion E V.obj V.property).map
         ((smallEtalePostcomposeAdjunction E j hj).counit.app W) =
       (Over.mapPullbackAdj j).counit.app
-        ((SmallEtale.inclusion E V.1 V.property).obj W) := by
-  let iU := SmallEtale.inclusion E U.1 U.property
-  let iV := SmallEtale.inclusion E V.1 V.property
+        ((SmallEtale.inclusion E V.obj V.property).obj W) := by
+  let iU := SmallEtale.inclusion E U.obj U.property
+  let iV := SmallEtale.inclusion E V.obj V.property
   let M := smallEtalePostcompose E j hj
   let N := smallEtaleBaseChange E j
   let comm1 : iU ⋙ Over.map j ≅ M ⋙ iV := eqToIso (by rfl)
@@ -178,13 +178,13 @@ theorem isIso_restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} �
     (hφ : Etale (B.inclusion.map (p.map φ).left))
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     IsIso (restrictionInverseImageComparison B E h S hS p hp φ F) := by
-  let U := E.obj (p.obj x).left.1 (contains_base B E h S hS p x)
-  let V := E.obj (p.obj y).left.1 (contains_base B E h S hS p y)
+  let U := E.obj (p.obj x).left.obj (contains_base B E h S hS p x)
+  let V := E.obj (p.obj y).left.obj (contains_base B E h S hS p y)
   let f := smallEtaleBaseMorphism B E h S hS p φ
   have hf : Etale (E.inclusion.map f) := by
     simpa [f, smallEtaleBaseMorphism] using hφ
-  let Jx := SmallEtale.topology E U.1 U.property
-  let Jy := SmallEtale.topology E V.1 V.property
+  let Jx := SmallEtale.topology E U.obj U.property
+  let Jy := SmallEtale.topology E V.obj V.property
   let M := smallEtalePostcompose E f hf
   let N := smallEtaleBaseChange E f
   let : M.IsContinuous Jx Jy := smallEtalePostcompose_isContinuous E f hf
@@ -217,8 +217,8 @@ theorem isIso_restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} �
       isEquivalence_overPost B S hS p hp y
     let Px := Over.post (X := x) (p ⋙ Over.forget (B.obj hS))
     let Py := Over.post (X := y) (p ⋙ Over.forget (B.obj hS))
-    let Ix := smallEtaleInclusion B E h U.1 U.property
-    let Iy := smallEtaleInclusion B E h V.1 V.property
+    let Ix := smallEtaleInclusion B E h U.obj U.property
+    let Iy := smallEtaleInclusion B E h V.obj V.property
     let W := M.obj T
     let NW := N.obj W
     let ePx := Px.asEquivalence

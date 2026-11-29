@@ -75,6 +75,10 @@ The degree `r` is required to be nonzero, as the factor `(r-1)!` of the source p
 * [Stacks Project, Tag 0FE9](https://stacks.math.columbia.edu/tag/0FE9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

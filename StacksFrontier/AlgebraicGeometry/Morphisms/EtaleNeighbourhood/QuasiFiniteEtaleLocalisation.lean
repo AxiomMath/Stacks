@@ -426,19 +426,19 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
   let β := {z : ↥(pullback f U.toBase) // z ∈ Set.range y}
   have : Finite β := (Set.finite_range y).to_subtype
   let : Fintype β := Fintype.ofFinite β
-  let pick : β → Fin N := fun z => Classical.choose z.2
-  have pick_spec : ∀ z : β, y (pick z) = z.1 := fun z => Classical.choose_spec z.2
+  let pick : β → Fin N := fun z => Classical.choose z.property
+  have pick_spec : ∀ z : β, y (pick z) = z.val := fun z => Classical.choose_spec z.property
   let loc : β → Fin n := fun z => (eFin (pick z)).1
-  have loc_image : ∀ z : β, (pullback.fst f U.toBase) z.1 = x (loc z) := by
+  have loc_image : ∀ z : β, (pullback.fst f U.toBase) z.val = x (loc z) := by
     intro z
     rw [← pick_spec z]
     exact hxfst (pick z)
   let J : Fin n → Type u := fun i => {z : β // loc z = i}
   let m : Fin n → ℕ := fun i => Fintype.card (J i)
   let eJ : ∀ i, Fin (m i) ≃ J i := fun i => (Fintype.equivFin (J i)).symm
-  let beta : ∀ i, Fin (m i) → β := fun i j => (eJ i j).1
+  let beta : ∀ i, Fin (m i) → β := fun i j => (eJ i j).val
   let idx : ∀ i, Fin (m i) → Fin N := fun i j => pick (beta i j)
-  have idx_mem : ∀ i j, (eFin (idx i j)).1 = i := fun i j => (eJ i j).2
+  have idx_mem : ∀ i j, (eFin (idx i j)).1 = i := fun i j => (eJ i j).property
   let eAssoc := pullbackLeftPullbackSndIso f U.toBase U'.toBase
   let r : ∀ k, (V' k).toScheme ⟶ pullback f W.toBase :=
     fun k => (V' k).ι ≫ eAssoc.hom
@@ -608,10 +608,11 @@ theorem exists_etale_finite_opens_of_isolated_fiber_points
         simp only [← Scheme.Hom.comp_apply, Iso.hom_inv_id, Category.id_comp]
         exact hfst (idx i j)
       calc
-        (beta i j).1 = y (idx i j) := (pick_spec (beta i j)).symm
+        (beta i j).val = y (idx i j) := (pick_spec (beta i j)).symm
         _ = y (idx i' j') := by rw [← hb, ← hb, hcenters]
-        _ = (beta i' j').1 := pick_spec (beta i' j')
-    have hi : i = i' := (eJ i j).2.symm.trans ((congrArg loc hbeta).trans (eJ i' j').2)
+        _ = (beta i' j').val := pick_spec (beta i' j')
+    have hi : i = i' := (eJ i j).property.symm.trans ((congrArg loc hbeta).trans
+        (eJ i' j').property)
     apply Sigma.ext hi
     subst i'
     exact ((eJ i).injective (Subtype.ext hbeta)).heq

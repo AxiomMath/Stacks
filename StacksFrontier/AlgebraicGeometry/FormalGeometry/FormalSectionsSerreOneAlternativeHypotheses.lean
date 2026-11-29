@@ -96,7 +96,7 @@ prime `𝔭`. The point and the prime are passed separately, with the equation i
 so that each side is written at the spelling whose instances exist. -/
 public theorem depth_stalk_eq_depth_localizedModule_of_iso
     (x : (complementZeroLocus A a : Scheme)) (p : PrimeSpectrum A)
-    (hp : (p : Spec (CommRingCat.of A)) = x.1) :
+    (hp : (p : Spec (CommRingCat.of A)) = x.val) :
     Module.depth ((complementZeroLocus A a : Scheme).presheaf.stalk x)
         (maximalIdeal ((complementZeroLocus A a : Scheme).presheaf.stalk x))
         (F.presheaf.stalk x) =
@@ -117,7 +117,7 @@ include e in
 of `U` with prime `𝔭`. -/
 public theorem supportDim_stalk_eq_supportDim_localizedModule_of_iso
     (x : (complementZeroLocus A a : Scheme)) (p : PrimeSpectrum A)
-    (hp : (p : Spec (CommRingCat.of A)) = x.1) :
+    (hp : (p : Spec (CommRingCat.of A)) = x.val) :
     Module.supportDim ((complementZeroLocus A a : Scheme).presheaf.stalk x)
         (F.presheaf.stalk x) =
       Module.supportDim (Localization.AtPrime p.asIdeal)

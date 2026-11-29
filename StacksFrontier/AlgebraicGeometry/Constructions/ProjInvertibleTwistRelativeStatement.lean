@@ -222,9 +222,9 @@ theorem relativeTag02NC :
       --    the basis of affine opens of `S` trivializing `ℒ`
       (∃! e : (RelativeProj.relativeProj (twist 𝒜 L)).scheme ≅ (RelativeProj.relativeProj 𝒜).scheme,
         (∀ V : trivializingOpens L,
-            (RelativeProj.relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.2.1 ≫ e.hom =
+            (RelativeProj.relativeProj (twist 𝒜 L)).chart (V : S.Opens) V.property.1 ≫ e.hom =
               basisComparison L 𝒜 V ≫
-                (RelativeProj.relativeProj 𝒜).chart (V : S.Opens) V.2.1) ∧
+                (RelativeProj.relativeProj 𝒜).chart (V : S.Opens) V.property.1) ∧
           e.hom ≫ (RelativeProj.relativeProj 𝒜).toBase =
             (RelativeProj.relativeProj (twist 𝒜 L)).toBase) :=
   ⟨fun _ hV n => (twistPieceSectionsEquiv L 𝒜 hV n).bijective,

@@ -168,9 +168,9 @@ theorem infinite_setOf_cubicBlowup_notMem_strictTransform (s : affineLine k) :
     have := isIso_pointBlowupToBase_restrict_compl y hy
     obtain ⟨z, hz⟩ : ∃ z, (pointBlowupToBase y hy ∣_ complPointOpen y hy) z = ⟨w, hwy⟩ :=
       ((pointBlowupToBase y hy ∣_ complPointOpen y hy).homeomorph.surjective _)
-    have hzw : pointBlowupToBase y hy z.1 = w := by
+    have hzw : pointBlowupToBase y hy z.val = w := by
       rw [← morphismRestrict_base_coe, hz]
-    refine ⟨z.1, ⟨?_, fun hzC => ?_⟩, hzw⟩
+    refine ⟨z.val, ⟨?_, fun hzC => ?_⟩, hzw⟩
     · rw [hzw]
       exact hw
     · exact hs (hw.symm.trans (hzw ▸ cubicSurfaceToLine_eq_originPoint_of_mem_strictTransform k h3

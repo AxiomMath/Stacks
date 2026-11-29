@@ -711,36 +711,36 @@ private lemma sheafIntertwiner_basis_of_bijective
     (α : HFF.obj ⟶ HGG.obj) (U : Opens X) {I : Type u} [Finite I] [Nonempty I]
     (eF : SheafOfModules.free I ≅ F.over U)
     (t : (sheafIntertwiner HFF HGG HFG α).toSheafOfModules.val.obj (op U))
-    (ht : Function.Bijective (sheafHomApp HFG U U le_rfl t.1)) :
+    (ht : Function.Bijective (sheafHomApp HFG U U le_rfl t.val)) :
     Function.Bijective (fun r : Rc.obj.obj (op U) => r • t) := by
   let N := sheafIntertwiner HFF HGG HFG α
   let a := sheafHomSectionLinearMap HFG U
-  let T := LinearEquiv.ofBijective (a t.1) ht
+  let T := LinearEquiv.ofBijective (a t.val) ht
   let b := sectionBasisOfIso (Rc.over U) I (op (Over.mk (𝟙 U))) eF
   have hscalar (l : N.toSheafOfModules.val.obj (op U)) :
-      ∃! r : Rc.obj.obj (op U), a l.1 = r • T.toLinearMap := by
-    apply existsUnique_scalar_of_intertwines b T (a l.1)
+      ∃! r : Rc.obj.obj (op U), a l.val = r • T.toLinearMap := by
+    apply existsUnique_scalar_of_intertwines b T (a l.val)
     intro A
     obtain ⟨s, hs⟩ := (sheafHomApp_bijective_of_free HFF eF).surjective A
     have key (l : N.toSheafOfModules.val.obj (op U)) (f : F.val.obj (op U)) :
-        sheafHomApp HGG U U le_rfl (α.val.app (op U) s) (sheafHomApp HFG U U le_rfl l.1 f) =
-          sheafHomApp HFG U U le_rfl l.1 (A f) := by
+        sheafHomApp HGG U U le_rfl (α.val.app (op U) s) (sheafHomApp HFG U U le_rfl l.val f) =
+          sheafHomApp HFG U U le_rfl l.val (A f) := by
       rw [← hs]
-      exact l.2 U le_rfl s f
+      exact l.property U le_rfl s f
     exact ⟨_, LinearMap.ext (key t), LinearMap.ext (key l)⟩
   constructor
   · intro r s hrs
     obtain ⟨c, hc, huniq⟩ := hscalar (r • t)
-    have hr : a (r • t).1 = r • T.toLinearMap := a.map_smul r t.1
-    have hs : a (r • t).1 = s • T.toLinearMap :=
-      (congrArg (fun l : N.toSheafOfModules.val.obj (op U) => a l.1) hrs).trans
-        (a.map_smul s t.1)
+    have hr : a (r • t).val = r • T.toLinearMap := a.map_smul r t.val
+    have hs : a (r • t).val = s • T.toLinearMap :=
+      (congrArg (fun l : N.toSheafOfModules.val.obj (op U) => a l.val) hrs).trans
+        (a.map_smul s t.val)
     exact (huniq r hr).trans (huniq s hs).symm
   · intro l
     obtain ⟨r, hr, _⟩ := hscalar l
     refine ⟨r, Subtype.ext ?_⟩
     apply (sheafHomApp_bijective_of_free HFG eF).injective
-    change a (r • t.1) = a l.1
+    change a (r • t.val) = a l.val
     rw [a.map_smul]
     exact hr.symm
 end

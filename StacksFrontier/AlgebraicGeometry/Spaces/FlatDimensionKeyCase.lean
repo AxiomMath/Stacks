@@ -61,7 +61,7 @@ theorem isLocallyQuasiFinite_schemesOverOfContained (V : SchemesOver D.Y)
     [LocallyQuasiFinite φ] :
     IsLocallyQuasiFinite B S hS (schemesOverOfContained V hZ φ).hom.hom :=
   isLocallyQuasiFinite_comp B S hS (isAlgebraicSpace_yoneda B S hS _)
-    (isAlgebraicSpace_yoneda B S hS _) D.Y.2 _ _
+    (isAlgebraicSpace_yoneda B S hS _) D.Y.property _ _
     ((isLocallyQuasiFinite_yoneda_map_iff B S hS _).2 ⟨inferInstanceAs (LocallyOfFiniteType φ),
       inferInstanceAs (LocallyQuasiFinite φ)⟩) hqf
 
@@ -101,7 +101,7 @@ theorem isRepresentedOver_of_isAffine_of_isFlat (hf : IsFinitePresentation B S h
   have hqVet : Etale qV := Nb.etale_toBase
   -- the neighbourhood as a test scheme
   have hNbc : B.Contains Nb.scheme :=
-    B.contains_of_locallyOfFinitePresentation qV V.left.left.2
+    B.contains_of_locallyOfFinitePresentation qV V.left.left.property
   let V' := schemesOverOfContained V hNbc qV
   let β : V' ⟶ V := schemesOverOfContainedMap V hNbc qV
   have hqfV' : IsLocallyQuasiFinite B S hS V'.hom.hom :=
@@ -220,7 +220,7 @@ theorem isRepresentedOver_of_isAffine_of_isFlat (hf : IsFinitePresentation B S h
     · rintro x hx ⟨t, ht⟩
       have hxW : E'.f x ∈ W₀ := by
         rw [← ht]
-        exact hV₀W₀ (T.hom t).2
+        exact hV₀W₀ (T.hom t).property
       obtain ⟨a, haO, ha⟩ := hW₀ x hx hxW
       obtain ⟨j, w, rfl⟩ := Set.mem_iUnion.1 haO
       obtain ⟨r, hr₁, hr₂⟩ := exists_chartPair_point U' U' _ x ha

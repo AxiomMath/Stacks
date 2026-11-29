@@ -94,7 +94,7 @@ structure IsTotalChernClass (𝔚 : ChernSetup.{u, v, v₁, w} C S)
   /-- **Property (3).** `c^A([ℒ]) = 1 + c₁^A(ℒ)` for an invertible module `ℒ`. -/
   invertible : ∀ (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (n : ℕ),
+      (S.obj X).ringCatSheaf.property L) (n : ℕ),
     c X (VectorBundleKZero.classOf (S.obj X) L) n =
       if n = 0 then 1 else if n = 1 then 𝔚.c₁ X (picardClassOf (S.obj X) L hL) else 0
 
@@ -105,7 +105,7 @@ private theorem eq_on_sum_classOf_invertible {𝔚 : ChernSetup.{u, v, v₁, w} 
     (hc : IsTotalChernClass 𝔚 c) (hc' : IsTotalChernClass 𝔚 c') (P : C) (k : ℕ) :
     ∀ (L : Fin k → (S.obj P).Modules)
       (_ : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
-        (S.obj P).ringCatSheaf.2 (L j)) (n : ℕ),
+        (S.obj P).ringCatSheaf.property (L j)) (n : ℕ),
       c P (∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) n =
         c' P (∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) n := by
   induction k with

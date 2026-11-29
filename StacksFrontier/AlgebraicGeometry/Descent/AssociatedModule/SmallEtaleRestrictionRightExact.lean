@@ -168,7 +168,7 @@ public theorem standardCoveringsAreCofinal : StandardCoveringsAreCofinal B S hS 
     fun p ↦ R.downward_closed (hle₁ _ (E₁.sieve₀_f p.1)) _
   have haff : ∀ p : ι,
       _root_.AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (V p)) :=
-    fun p ↦ p.2.down.1.2
+    fun p ↦ p.2.down.1.property
   have hsurj : ∀ x : ↥((toScheme B S hS).obj T),
       ∃ p : ι, x ∈ Set.range ⇑((toScheme B S hS).map (a p)) := by
     intro x

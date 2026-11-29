@@ -170,6 +170,6 @@ theorem isHomeomorph_connectedComponentsLift_toT
   · intro t
     obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (S.toConnectedComponents t)
     let e := fiber_pullback_snd_homeomorphic_fiber S.componentMap S.toConnectedComponents t
-    exact ⟨ConnectedComponents.mk (e.symm ⟨x, hx⟩).1, (e.symm ⟨x, hx⟩).2⟩
+    exact ⟨ConnectedComponents.mk (e.symm ⟨x, hx⟩).val, (e.symm ⟨x, hx⟩).property⟩
 
 end AlgebraicGeometry.ProEtale

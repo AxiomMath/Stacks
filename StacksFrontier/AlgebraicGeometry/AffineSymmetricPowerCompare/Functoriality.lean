@@ -74,7 +74,7 @@ theorem symMapGₗ_coe (d : ℤ) (z : gradedPiece (R := R) M d) :
   | .ofNat k => rfl
   | .negSucc k =>
       have hz : (z : SymmetricAlgebra R M) = 0 :=
-        Submodule.mem_bot R |>.mp (gradedPiece_negSucc (R := R) M k ▸ z.2)
+        Submodule.mem_bot R |>.mp (gradedPiece_negSucc (R := R) M k ▸ z.property)
       rw [hz, map_zero]
       rfl
 

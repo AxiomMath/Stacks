@@ -185,7 +185,7 @@ theorem existsUnique_morphism_of_fromSpecStalk_genericPoint
   have _ : LocallyOfFiniteType (Y.left ↘ Spec (.of k)) :=
     inferInstanceAs (LocallyOfFiniteType Y.hom)
   let r := Scheme.RationalMap.ofFunctionField X.hom Y.hom g hg
-  have hr : r.IsOver (Spec (.of k)) := by
+  have hr : r.IsOver X.hom Y.hom := by
     rw [Scheme.RationalMap.isOver_iff]
     exact ((Scheme.RationalMap.equivFunctionField X.hom Y.hom) ⟨g, hg⟩).property
   obtain ⟨f, hf⟩ := (toRationalMap_bijective k X Y).surjective ⟨r, hr⟩

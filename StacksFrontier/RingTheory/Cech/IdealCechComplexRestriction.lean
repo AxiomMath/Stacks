@@ -224,10 +224,10 @@ theorem cechZeroIso_cechRestrict :
         rw [← Stacks.CechBaseChange.cechModEmptyEquiv_symm_apply, LinearEquiv.symm_apply_apply]⟩
     change cechTermZeroEquiv f M (Cech.cechTermRestrict f M g e he 0
         (DirectSum.lof R (ExtendedAlternatingCech.Idx s 0)
-          (fun S => Cech.cechMod g (M : Type (max u v)) S.1) default
+          (fun S => Cech.cechMod g (M : Type (max u v)) S.val) default
           (LocalizedModule.mkLinearMap (Cech.cechSub g ∅) (M : Type (max u v)) m))) =
       cechTermZeroEquiv g M (DirectSum.lof R (ExtendedAlternatingCech.Idx s 0)
-        (fun S => Cech.cechMod g (M : Type (max u v)) S.1) default
+        (fun S => Cech.cechMod g (M : Type (max u v)) S.val) default
         (LocalizedModule.mkLinearMap (Cech.cechSub g ∅) (M : Type (max u v)) m))
     rw [Cech.cechTermRestrict_lof_zero, cechTermZeroEquiv_lof, cechTermZeroEquiv_lof,
       Stacks.CechBaseChange.cechModEmptyEquiv_mk, Stacks.CechBaseChange.cechModEmptyEquiv_mk]

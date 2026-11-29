@@ -166,7 +166,7 @@ theorem tilde_isFiniteType_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
     obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := R) (M := M)
     let S : Set M := Set.range s
     have hS : Submodule.span R S = ⊤ := hs
-    let L : (S →₀ R) →ₗ[R] M := Finsupp.linearCombination R fun x : S => x.1
+    let L : (S →₀ R) →ₗ[R] M := Finsupp.linearCombination R fun x : S => x.val
     let P : (tilde M).Presentation :=
       presentationTilde M S hS (LinearMap.ker L) (Submodule.span_eq _)
     let G := P.generators

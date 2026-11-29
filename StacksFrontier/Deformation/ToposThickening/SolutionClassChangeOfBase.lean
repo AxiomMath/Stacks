@@ -54,7 +54,7 @@ The proof is a chain of four steps.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
@@ -96,7 +96,7 @@ end Deformation.AlgebraExtension
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {X : RingedTopos.{u, u, u}} {B : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -125,7 +125,7 @@ theorem towerCotangentChangeOfBase_comp_neg_extClass (Q : S.CompatibleFirstOrder
         (-(DerivedCategory.Q.map (Sheaf.canonicalNaiveComparison.{u, u, u} X.J
             S.f.fSharpInverseImage) ≫ AlgebraExtension.extClass E₁)) =
       S.solutionCotangentClass Q ≫ ((DerivedCategory.singleFunctor _ 0).map π)⟦(1 : ℤ)⟧' := by
-  let Q' := (S.solutionEquivSquareZero Q).1
+  let Q' := (S.solutionEquivSquareZero Q).val
   have hB3 := AlgebraExtension.canonicalNaiveComparison_comp_extClass_of_hom
     S.toThickenedBase_fSharpInverseImage (S.thickenedAlgebraExtension Q')
     (E₁.restrictAlong S.baseReductionInverseImage) π h hred

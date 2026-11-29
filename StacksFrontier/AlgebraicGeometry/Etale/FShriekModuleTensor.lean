@@ -284,7 +284,7 @@ public def modPullbackStalkIso (x : GeometricPoint X.obj) :
     modPullback.{u, v, r} B Λ f ⋙ modStalkFunctor.{u, v, r} B Λ X x ≅
       modStalkFunctor.{u, v, r} B Λ Y (x.map (B.inclusion.map f)) := by
   letI : HasProducts.{u} (ModuleCat.{max (u + 1) v r} Λ) :=
-    fun _ => ModuleCat.hasLimitsOfShape
+    ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
   exact smallEtalePullbackSheafFiberIso B f x (ModuleCat.{max (u + 1) v r} Λ)
 
 /-- **The two `Λ`-module structures on an étale stalk agree.** The stalk of
@@ -368,7 +368,7 @@ geometric point is a monoidal functor. -/
 public def modStalkMonoidal (S : B.Scheme) (s : GeometricPoint S.obj) :
     (modStalkFunctor.{u, v, max (u + 1) v} B Λ S s).Monoidal := by
   letI : HasProducts.{u} (ModuleCat.{max (u + 1) v} Λ) :=
-    fun _ => ModuleCat.hasLimitsOfShape
+    ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
   letI : ∀ M : ModuleCat.{max (u + 1) v} Λ,
       PreservesFilteredColimitsOfSize.{u, u} (tensorLeft M) := fun _ =>
     ⟨fun _ => inferInstance⟩

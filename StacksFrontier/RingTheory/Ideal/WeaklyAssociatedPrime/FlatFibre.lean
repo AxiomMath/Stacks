@@ -308,7 +308,7 @@ theorem isAssociatedPrimeStacks_of_isLocalizedModule_atPrime {S : Type v} [CommR
   set v : S := ∏ g ∈ G, (u g : S) with hv
   have hvq : v ∉ q := fun hmem => by
     obtain ⟨g, hg, hgq⟩ := Ideal.IsPrime.prod_mem_iff.mp hmem
-    exact (u g).2 hgq
+    exact (u g).property hgq
   refine ⟨inferInstance, v • h, le_antisymm (fun r hr => ?_) (hqG.trans (sup_le ?_ ?_))⟩
   · exact mem_of_smul_smul_eq_zero_of_colon_eq_maximalIdeal θ hx hvq (by
       simpa only [Submodule.mem_colon_span_singleton, Submodule.mem_bot] using hr)

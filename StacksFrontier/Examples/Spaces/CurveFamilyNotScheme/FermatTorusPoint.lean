@@ -98,8 +98,8 @@ theorem exists_isMaximal_forall_not_zeroLocus_eq (k : Type u) [Field k] [IsAlgCl
   -- (a) the complement of `U` is finite
   have hnotcount := not_countable_setOf_isMaximal_torusFermatRing (k := k)
   obtain ⟨M, hM⟩ : {M : Ideal (torusFermatRing k) | M.IsMaximal}.Nonempty :=
-    Set.nonempty_iff_ne_empty.mpr fun h => hnotcount (h ▸ Set.countable_empty)
-  have hUne : (U : Set X).Nonempty := ⟨(e ⟨M, hM.isPrime⟩ : X), (e ⟨M, hM.isPrime⟩).2⟩
+    Set.ne_empty_iff_nonempty.mp fun h => hnotcount (h ▸ Set.countable_empty)
+  have hUne : (U : Set X).Nonempty := ⟨(e ⟨M, hM.isPrime⟩ : X), (e ⟨M, hM.isPrime⟩).property⟩
   have hUc : ((U : Set X)ᶜ).Finite := by
     refine (Stacks.CurveProjectiveCompletion.finite_compl_of_genericPoints_subset U.isOpen
       (topologicalKrullDim_fermatCurve k).le ?_).1
@@ -112,7 +112,7 @@ theorem exists_isMaximal_forall_not_zeroLocus_eq (k : Type u) [Field k] [IsAlgCl
     have hT : {p : Spec A | p.asIdeal.IsMaximal}.Countable :=
       Set.MapsTo.countable_of_injOn (f := fun p => (e p : X))
         (fun p hp => show (e p : X) ∈ U ∧ IsClosed ({(e p : X)} : Set X) from
-          ⟨(e p).2, (hmax p).mp hp⟩)
+          ⟨(e p).property, (hmax p).mp hp⟩)
         (fun p _ q _ h => e.injective (Subtype.ext h)) hc
     refine (hT.image PrimeSpectrum.asIdeal).mono fun M hM => ?_
     have hM' : M.IsMaximal := hM

@@ -273,7 +273,7 @@ private lemma origin_eq_of_mem (S : CoordinateAxesQuotientSetup.{u})
     simpa [hb] using this
   have hm : (RingHom.ker (originRingMap S)).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective _ (originRingMap_surjective S)
-  exact PrimeSpectrum.ext ((hm.eq_of_le p.2.ne_top hle).symm.trans (origin_asIdeal S).symm)
+  exact PrimeSpectrum.ext ((hm.eq_of_le p.isPrime.ne_top hle).symm.trans (origin_asIdeal S).symm)
 
 /-- The open `D(x) ∪ D(y)` is exactly the complement of the origin in `U`. -/
 theorem coe_puncturedCoordinateAxes (S : CoordinateAxesQuotientSetup.{u}) :
@@ -361,7 +361,7 @@ private lemma coordinateSwap_eq_origin_of_fixed (S : CoordinateAxesQuotientSetup
     change Ideal.Quotient.mk (nodalRelationIdeal S.k)
       (xVariable S.k * yVariable S.k) = 0
     exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.subset_span (by simp))
-  obtain hx | hy := Ideal.IsPrime.mem_or_mem_of_mul_eq_zero p.2 hmul
+  obtain hx | hy := Ideal.IsPrime.mem_or_mem_of_mul_eq_zero p.isPrime hmul
   · have hy : yClass S.k ∈ p.asIdeal := hxy.mp hx
     exact origin_eq_of_mem S p hx hy
   · have hx : xClass S.k ∈ p.asIdeal := hxy.mpr hy
@@ -424,7 +424,7 @@ private lemma false_of_coordinateSwap_fixed_punctured (S : CoordinateAxesQuotien
   have hm : ((puncturedCoordinateAxes S).ι b : coordinateAxes S) ∈
       ({origin S}ᶜ : Set (coordinateAxes S)) := by
     rw [← coe_puncturedCoordinateAxes S]
-    exact b.2
+    exact b.property
   exact hm (coordinateSwap_eq_origin_of_fixed S _ hfix)
 
 /-- The relation is injective on points. -/

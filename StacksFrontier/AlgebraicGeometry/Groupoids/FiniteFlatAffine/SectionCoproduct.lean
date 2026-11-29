@@ -230,7 +230,7 @@ theorem comp_liftArrowSection
     simpa only [Category.assoc] using comp_section_eq_of_range_subset hσ
       ((invariantArrows G' σ.opensRange).ι ≫ G'.source.left) (by
         rintro y ⟨x, rfl⟩
-        exact x.2)
+        exact x.property)
 
 /-- **The arrows of the sheet of a section are isomorphic to the arrows of `G`.** -/
 theorem isIso_liftArrowSection
@@ -295,8 +295,8 @@ theorem bijective_invariantRingMap_comp_restrictInvariantOpenHom
         (invariantRingMap F)) := by
   have hcoe : ∀ c : invariantRing G,
       (((invariantRingMap (restrictInvariantOpenHom G' σ.opensRange hV)).comp
-            (invariantRingMap F)) c).1 =
-        (σ.opensRange.ι ≫ F.mapObjects.left).appTop.hom c.1 :=
+            (invariantRingMap F)) c).val =
+        (σ.opensRange.ι ≫ F.mapObjects.left).appTop.hom c.val :=
     fun c => invariantRingMap_comp_coe F (restrictInvariantOpenHom G' σ.opensRange hV) c
   have hA : ∀ a : Γ(G.objects.left, ⊤),
       (liftSection σ).appTop.hom
@@ -330,8 +330,8 @@ theorem bijective_invariantRingMap_comp_restrictInvariantOpenHom
       congrArg (fun k : G.arrows.left ⟶ σ.opensRange.toScheme => k.appTop.hom b)
         (liftArrowSection_comp_invariantTarget F hsource hσ hV).symm
   refine ⟨fun c c' hcc => Subtype.ext ?_, ?_⟩
-  · have h1 : (σ.opensRange.ι ≫ F.mapObjects.left).appTop.hom c.1 =
-        (σ.opensRange.ι ≫ F.mapObjects.left).appTop.hom c'.1 := by
+  · have h1 : (σ.opensRange.ι ≫ F.mapObjects.left).appTop.hom c.val =
+        (σ.opensRange.ι ≫ F.mapObjects.left).appTop.hom c'.val := by
       rw [← hcoe, ← hcoe, hcc]
     exact ((hA _).symm.trans
       (congrArg (fun z => (liftSection σ).appTop.hom z) h1)).trans (hA _)

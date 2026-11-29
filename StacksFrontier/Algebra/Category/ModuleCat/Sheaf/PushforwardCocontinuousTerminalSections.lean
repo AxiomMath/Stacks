@@ -93,7 +93,7 @@ omit [∀ G : Xᵒᵖ ⥤ AddCommGrpCat.{v}, F.op.HasPointwiseRightKanExtension 
 /-- The component at `U` of `pushforwardCocontinuousBaseRingHom` is the ring map cut out at the
 leg `structuredArrowOfIsTerminal U`. -/
 theorem pushforwardCocontinuousBaseRingHom_apply (a : OY.obj.obj (op y)) (U : Xᵒᵖ) :
-    (pushforwardCocontinuousBaseRingHom fSharp ht a).1 U =
+    (pushforwardCocontinuousBaseRingHom fSharp ht a).val U =
       (scalarπ F (structureMapPresheaf F fSharp) (op y) (structuredArrowOfIsTerminal ht U)).hom a :=
   rfl
 
@@ -108,13 +108,14 @@ def pushforwardCocontinuousObjSectionsEquiv :
       (ranπ_naturality F.op M.val.presheaf (structuredArrowHomOfIsTerminal ht g)) x⟩
   invFun s := (Types.isLimitEquivSections (isLimitOfPreserves (forget AddCommGrpCat.{v})
       (ranIsLimit F.op M.val.presheaf (op y)))).symm
-    ⟨fun j => s.1 j.right, fun {_ _} φ => s.2 φ.right⟩
+    ⟨fun j => s.val j.right, fun {_ _} φ => s.property φ.right⟩
   left_inv x := by
     refine (Equiv.symm_apply_eq _).2 (Subtype.ext (funext fun j => ?_))
     exact ConcreteCategory.congr_hom (ranπ_structuredArrowOfIsTerminal ht M.val.presheaf j) x
   right_inv s := Subtype.ext (funext fun U =>
     Types.isLimitEquivSections_symm_apply (isLimitOfPreserves (forget AddCommGrpCat.{v})
-      (ranIsLimit F.op M.val.presheaf (op y))) ⟨fun j => s.1 j.right, fun {_ _} φ => s.2 φ.right⟩
+      (ranIsLimit F.op M.val.presheaf (op y)))
+          ⟨fun j => s.val j.right, fun {_ _} φ => s.property φ.right⟩
       (structuredArrowOfIsTerminal ht U))
 
 /-- The component at `U` of the family attached to a section of the direct image is its leg at

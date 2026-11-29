@@ -95,8 +95,8 @@ private lemma exists_lift_subset_basicOpen_of_finite {S : Scheme.{u}} [IsAffine 
   let : Fintype T := hT.fintype
   let e := Fintype.equivFin T
   obtain ⟨f, hf, hq⟩ := Ideal.exists_lift_avoiding_primes I
-    (fun i => (hTop.primeIdealOf ⟨(e.symm i).1, trivial⟩).asIdeal) (fun _ => inferInstance)
-    (fun i hle => hTI _ (e.symm i).2 ((mem_zeroLocus_iff_ideal_le_prime hTop I _).2 hle)) c
+    (fun i => (hTop.primeIdealOf ⟨(e.symm i).val, trivial⟩).asIdeal) (fun _ => inferInstance)
+    (fun i hle => hTI _ (e.symm i).property ((mem_zeroLocus_iff_ideal_le_prime hTop I _).2 hle)) c
   exact ⟨f, hq, fun x hx =>
     (mem_basicOpen_iff_not_mem_primeIdeal hTop x f).2 (by simpa using hf (e ⟨x, hx⟩))⟩
 
@@ -104,7 +104,8 @@ private lemma exists_basicOpen_containing_finite_subset
     {S : Scheme.{u}} (hS : IsAffine S) (T : Set S) (hT : T.Finite)
     (O : S.Opens) (hTO : T ⊆ O) :
     ∃ f : Γ(S, ⊤), T ⊆ S.basicOpen f ∧ S.basicOpen f ≤ O := by
-  obtain ⟨I, hI⟩ := (S.eq_zeroLocus_of_isClosed_of_isAffine (O : Set S)ᶜ).mp O.2.isClosed_compl
+  obtain ⟨I,
+      hI⟩ := (S.eq_zeroLocus_of_isClosed_of_isAffine (O : Set S)ᶜ).mp O.is_open'.isClosed_compl
   obtain ⟨f, hq, hf⟩ := exists_lift_subset_basicOpen_of_finite I T hT (fun x hx h => by
     rw [← hI] at h
     exact h (hTO hx)) 0
@@ -262,14 +263,14 @@ private lemma exists_basicOpen_range_compat {A B W : Scheme.{u}} [IsAffine A] (a
   · rintro _ ⟨⟨x, rfl⟩, hxg⟩
     have hx : ((A.basicOpen r).ι ≫ a) x ∈
         a '' (A.basicOpen r : Set A) ∩ Set.range (V.ι ≫ g) :=
-      ⟨⟨x.1, x.2, rfl⟩, hag ⟨⟨x.1, rfl⟩, hxg⟩⟩
+      ⟨⟨x.val, x.property, rfl⟩, hag ⟨⟨x.val, rfl⟩, hxg⟩⟩
     obtain ⟨y, hy, hyx⟩ :=
       image_inter_range_subset_of_preimage_eq a (V.ι ≫ g) pA e hp hab hEH hx
     exact ⟨⟨y, hy⟩, hyx⟩
   · rintro _ ⟨⟨x, rfl⟩, hxa⟩
     have hx : ((V.toScheme.basicOpen s).ι ≫ V.ι ≫ g) x ∈
         (V.ι ≫ g) '' (V.toScheme.basicOpen s : Set V.toScheme) ∩ Set.range a :=
-      ⟨⟨x.1, x.2, rfl⟩, hxa⟩
+      ⟨⟨x.val, x.property, rfl⟩, hxa⟩
     obtain ⟨y, hy, hyx⟩ := image_inter_range_subset_of_preimage_eq (V.ι ≫ g) a e pA
       (fun z => (hp z).symm) (fun x y h => (hab y x h.symm).imp fun _ h => h.symm) hEH.symm hx
     exact ⟨⟨y, hy⟩, hyx⟩
@@ -319,7 +320,7 @@ private lemma exists_isAffineOpen_eq_range_union {A B W : Scheme.{u}} (a : A ⟶
   have : ∀ i, IsAffine (Z i) := by rintro (_ | _) <;> dsimp [Z] <;> infer_instance
   have : ∀ i, IsClosedImmersion (q i) := by rintro (_ | _) <;> dsimp [q] <;> assumption
   refine ⟨O, isAffine_of_isClosedImmersion_of_forall_exists q fun x => ?_, rfl⟩
-  obtain ⟨z, hz⟩ | ⟨z, hz⟩ : O.ι x ∈ Set.range a ∪ Set.range b := x.2
+  obtain ⟨z, hz⟩ | ⟨z, hz⟩ : O.ι x ∈ Set.range a ∪ Set.range b := x.property
   · exact ⟨false, z, O.ι.isOpenEmbedding.injective
       ((apply_lift_eq O.ι a hA z).trans hz)⟩
   · exact ⟨true, z, O.ι.isOpenEmbedding.injective
@@ -347,7 +348,7 @@ private lemma exists_affineOpen_of_two_closed_cover
   let a₁ : F.toScheme ⟶ W := F.ι ≫ a₀
   have hcompat₁ : Set.range a₁ ∩ Set.range g ⊆ Set.range b₀ := by
     rintro _ ⟨⟨x, rfl⟩, hxg⟩
-    exact not_not.mp fun hxb => hFgood x.1 x.2 ⟨hxg, hxb⟩
+    exact not_not.mp fun hxb => hFgood x.val x.property ⟨hxg, hxb⟩
   have : IsAffine F.toScheme := (isAffineOpen_top U.toScheme).basicOpen fs
   obtain ⟨hs, hH, hHgood⟩ := exists_basicOpen_forall_not_mem b₀
     (hT.preimage b₀.injective.injOn) (K := Set.range f \ Set.range a₁)
@@ -363,7 +364,7 @@ private lemma exists_affineOpen_of_two_closed_cover
   let b₁ : H.toScheme ⟶ W := H.ι ≫ V.ι ≫ g
   have hba : Set.range b₁ ∩ Set.range f ⊆ Set.range a₂ := by
     rintro _ ⟨⟨x, rfl⟩, hxf⟩
-    exact hcompat₃ ⟨⟨x, rfl⟩, not_not.mp fun h => hHgood x.1 x.2 ⟨hxf, h⟩⟩
+    exact hcompat₃ ⟨⟨x, rfl⟩, not_not.mp fun h => hHgood x.val x.property ⟨hxf, h⟩⟩
   have : IsAffine E.toScheme := (isAffineOpen_top F.toScheme).basicOpen r
   have : IsAffine H.toScheme := (isAffineOpen_top V.toScheme).basicOpen hs
   have : IsPreimmersion a₂ := inferInstanceAs (IsPreimmersion (E.ι ≫ F.ι ≫ U.ι ≫ f))
@@ -446,16 +447,16 @@ private lemma exists_isAffineOpen_image_of_surjective {X Y : Scheme.{u}} (q : Y 
     ∃ O : X.Opens, IsAffineOpen O ∧ (O : Set X) = q '' U := by
   have hhomeo : IsHomeomorph q :=
     q.isClosedEmbedding.toHomeomorphOfSurjective hq |>.isHomeomorph
-  let O : X.Opens := ⟨q '' U, hhomeo.isOpenMap _ U.2⟩
+  let O : X.Opens := ⟨q '' U, hhomeo.isOpenMap _ U.is_open'⟩
   refine ⟨O, ?_, rfl⟩
   have : IsAffine U.toScheme := hU
   have hsub : Set.range (U.ι ≫ q) ⊆ Set.range O.ι := by
     rintro _ ⟨z, rfl⟩
-    exact ⟨⟨q (U.ι z), U.ι z, z.2, rfl⟩, rfl⟩
+    exact ⟨⟨q (U.ι z), U.ι z, z.property, rfl⟩, rfl⟩
   let r : U.toScheme ⟶ O.toScheme := IsOpenImmersion.lift O.ι (U.ι ≫ q) hsub
   have hrange : Set.range r = Set.univ := by
     refine Set.eq_univ_of_forall fun y => ?_
-    obtain ⟨z, hz, hzy⟩ : y.1 ∈ q '' U := y.2
+    obtain ⟨z, hz, hzy⟩ : y.val ∈ q '' U := y.property
     exact ⟨⟨z, hz⟩, O.ι.isOpenEmbedding.injective
       ((apply_lift_eq O.ι (U.ι ≫ q) hsub ⟨z, hz⟩).trans hzy)⟩
   have : IsClosedImmersion r :=
@@ -481,7 +482,7 @@ public theorem exists_isAffineOpen_containing_of_components
   let C := irreducibleComponents X
   let : Fintype C := hcomponents.fintype
   let cset : C → Closeds X := fun c =>
-    ⟨(c : Set X), isClosed_of_mem_irreducibleComponents _ c.2⟩
+    ⟨(c : Set X), isClosed_of_mem_irreducibleComponents _ c.property⟩
   let support (F : Finset C) : Closeds X := F.sup cset
   let ideal (F : Finset C) : X.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (support F)

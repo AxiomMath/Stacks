@@ -263,7 +263,7 @@ private lemma isFlasque_cofan_pt {Y : TopCat.{u}} {J : Type*}
   let e : c.pt ≅ B := hcS.coconePointUniqueUpToIso (biproduct.isColimit _)
   have hB : B.IsFlasque := by
     simpa [B] using TopCat.Sheaf.isFlasque_biproduct (Y := Y) (I := ↥S)
-      (fun j : S => A (j : J)) (fun j => hA j.1)
+      (fun j : S => A (j : J)) (fun j => hA j.val)
   exact TopCat.Sheaf.IsFlasque.of_iso e hB
 
 /-- A diagonal of a double complex that vanishes for `p < 0` and for `q < a` is finite. -/
@@ -294,7 +294,7 @@ theorem isFlasque_total_godementDoubleComplex (a : ℤ) [F.IsStrictlyGE a]
   let Z := (godementDoubleComplex X F).toGradedObject
   let Dg : Set (ℤ × ℤ) := {pq | ComplexShape.π (ComplexShape.up ℤ)
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) pq = n}
-  let S : Set ↥Dg := {i | ¬ IsZero (((godementDoubleComplex X F).X i.1.1).X i.1.2)}
+  let S : Set ↥Dg := {i | ¬ IsZero (((godementDoubleComplex X F).X i.val.1).X i.val.2)}
   have hdiag := finite_diagonal_of_vanishing
     (fun pq => ¬ IsZero (((godementDoubleComplex X F).X pq.1).X pq.2)) a n
     (fun p q hp h => h (HomologicalComplex.isZero_liftFunctorToComplexExtend_X_X_of_neg
@@ -305,10 +305,10 @@ theorem isFlasque_total_godementDoubleComplex (a : ℤ) [F.IsStrictlyGE a]
     let e : ↥S → ↥{pq : ℤ × ℤ | ComplexShape.π (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) (ComplexShape.up ℤ) pq = n ∧
           ¬ IsZero (((godementDoubleComplex X F).X pq.1).X pq.2)} :=
-      fun i => ⟨i.1.1, ⟨i.1.2, i.2⟩⟩
+      fun i => ⟨i.val.val, ⟨i.val.property, i.property⟩⟩
     have he : Function.Injective e := by
       intro i j hij
-      exact Subtype.ext (Subtype.ext (congrArg (fun z => z.1) hij))
+      exact Subtype.ext (Subtype.ext (congrArg (fun z => z.val) hij))
     have : Finite ↥{pq : ℤ × ℤ | ComplexShape.π (ComplexShape.up ℤ)
         (ComplexShape.up ℤ) (ComplexShape.up ℤ) pq = n ∧
           ¬ IsZero (((godementDoubleComplex X F).X pq.1).X pq.2)} := hdiag.to_subtype
@@ -324,7 +324,7 @@ theorem isFlasque_total_godementDoubleComplex (a : ℤ) [F.IsStrictlyGE a]
       by_contra h
       exact hi h)
   let A : S → TopCat.Sheaf AddCommGrpCat.{u} X := fun i =>
-    (SheafOfModules.toSheaf O).obj (Z i.1.1)
+    (SheafOfModules.toSheaf O).obj (Z i.val.val)
   have : Fintype ↥S := Fintype.ofFinite ↥S
   have : Limits.PreservesFiniteColimits (SheafOfModules.toSheaf O) := inferInstance
   have : Limits.PreservesColimitsOfShape (Discrete S) (SheafOfModules.toSheaf O) :=
@@ -334,25 +334,25 @@ theorem isFlasque_total_godementDoubleComplex (a : ℤ) [F.IsStrictlyGE a]
       (SheafOfModules.toSheaf O)).preservesColimit.preserves hcS |>.some
   have hA : ∀ i, (A i).IsFlasque := by
     intro i
-    have hp0 : 0 ≤ i.1.1.1 := by
+    have hp0 : 0 ≤ i.val.val.1 := by
       by_contra hneg
-      exact i.2 (HomologicalComplex.isZero_liftFunctorToComplexExtend_X_X_of_neg
+      exact i.property (HomologicalComplex.isZero_liftFunctorToComplexExtend_X_X_of_neg
         (godementComplex X) (fun _ => inferInstance) F
-        i.1.1.1 i.1.1.2 (by omega))
-    obtain ⟨k, hk⟩ : ∃ k : ℕ, ComplexShape.embeddingUpNat.f k = i.1.1.1 :=
-      ⟨i.1.1.1.toNat, Int.toNat_of_nonneg hp0⟩
+        i.val.val.1 i.val.val.2 (by omega))
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, ComplexShape.embeddingUpNat.f k = i.val.val.1 :=
+      ⟨i.val.val.1.toNat, Int.toNat_of_nonneg hp0⟩
     have hterm : TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf O).obj
-        (((godementRows X F).X k).X i.1.1.2)) := by
+        (((godementRows X F).X k).X i.val.val.2)) := by
       rw [HomologicalComplex.liftFunctorToComplex_X_X]
-      exact isFlasque_godementComplex X (F.X i.1.1.2) k
+      exact isFlasque_godementComplex X (F.X i.val.val.2) k
     refine TopCat.Sheaf.IsFlasque.of_iso ((SheafOfModules.toSheaf O).mapIso
-      ((HomologicalComplex.eval (SheafOfModules.{u} O) (ComplexShape.up ℤ) i.1.1.2).mapIso
+      ((HomologicalComplex.eval (SheafOfModules.{u} O) (ComplexShape.up ℤ) i.val.val.2).mapIso
         ((godementRows X F).extendXIso ComplexShape.embeddingUpNat hk))) hterm
   let cA : Cofan A := Cofan.mk ((SheafOfModules.toSheaf O).obj cS.pt)
     (fun i => (SheafOfModules.toSheaf O).map (cS.inj i))
   have hcA : IsColimit cA :=
     (Cofan.isColimitMapCoconeEquiv (SheafOfModules.toSheaf O)
-      (fun i : S => Z i.1.1) cS).toFun hcS'
+      (fun i : S => Z i.val.val) cS).toFun hcS'
   have hfl' : TopCat.Sheaf.IsFlasque cA.pt :=
     isFlasque_cofan_pt A cA hcA Set.univ (by intro i hi; simp at hi) hA
   exact hfl'

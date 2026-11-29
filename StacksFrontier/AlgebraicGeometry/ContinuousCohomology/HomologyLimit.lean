@@ -79,52 +79,52 @@ variable {Λ M}
 
 /-- The module `M` over the finite quotient `G ⧸ U`. -/
 abbrev descendU (U : TrivialSubgroup Λ M) :
-    FiniteTypeContinuousModule.{0, w, w} Λ (G ⧸ (U.1 : Subgroup G)) :=
-  descend Λ U.1 M U.2
+    FiniteTypeContinuousModule.{0, w, w} Λ (G ⧸ (U.val : Subgroup G)) :=
+  descend Λ U.val M U.property
 
 /-- The character dual `M^∨` over the finite quotient `G ⧸ U`. -/
 abbrev dualU (U : TrivialSubgroup Λ M) :
-    FiniteTypeContinuousModule.{0, w, w} Λᵐᵒᵖ (G ⧸ (U.1 : Subgroup G)) :=
-  (finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (U.1 : Subgroup G))).obj
+    FiniteTypeContinuousModule.{0, w, w} Λᵐᵒᵖ (G ⧸ (U.val : Subgroup G)) :=
+  (finiteTypeContinuousModuleDual.{0, w, w} Λ (G ⧸ (U.val : Subgroup G))).obj
     (Opposite.op (descendU U))
 
 /-- The dual over `G ⧸ U`, restricted to `G ⧸ V`, is the dual over `G ⧸ V`: both restrict to
 `M^∨` over `G`. -/
 def dualTransition {U V : TrivialSubgroup Λ M} (h : V ≤ U) :
-    (finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMap (show V.1 ≤ U.1 from h))).obj
+    (finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMap (show V.val ≤ U.val from h))).obj
       (dualU U) ⟶ dualU V :=
-  resPreimage Λᵐᵒᵖ (quotientMk V.1) (quotientMk_surjective V.1)
+  resPreimage Λᵐᵒᵖ (quotientMk V.val) (quotientMk_surjective V.val)
     (𝟙 ((finiteTypeContinuousModuleDual.{0, w, w} Λ G).obj (Opposite.op M)))
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] in
 /-- Restricted to `G`, the transition of duals is the identity. -/
 theorem res_map_dualTransition {U V : TrivialSubgroup Λ M} (h : V ≤ U) :
-    (finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMk V.1)).map (dualTransition h) =
+    (finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMk V.val)).map (dualTransition h) =
       𝟙 ((finiteTypeContinuousModuleDual.{0, w, w} Λ G).obj (Opposite.op M)) :=
   rfl
 
 variable (M) in
 /-- **The cohomology diagram** `U ↦ Hⁱ(G ⧸ U, M^∨)`, with the inflation maps. -/
 def cohomologyDiagram (i : ℕ) : (TrivialSubgroup Λ M)ᵒᵖ ⥤ ModuleCat.{w} Λᵐᵒᵖ where
-  obj U := ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (U.unop.1 : Subgroup G))).functor i).obj (dualU U.unop)
+  obj U := ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (U.unop.val : Subgroup G))).functor i).obj (dualU U.unop)
   map {U V} f :=
-    ((inflation Λᵐᵒᵖ (quotientMap (show V.unop.1 ≤ U.unop.1 from leOfHom f.unop))).app i).app
+    ((inflation Λᵐᵒᵖ (quotientMap (show V.unop.val ≤ U.unop.val from leOfHom f.unop))).app i).app
         (dualU U.unop) ≫
-      ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.unop.1 : Subgroup G))).functor i).map
+      ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.unop.val : Subgroup G))).functor i).map
         (dualTransition (leOfHom f.unop))
   map_id U := by
     have h := congrArg (fun η ↦ (η.app i).app (dualU U.unop))
-      (inflation_comp_comparison_of_eq_id Λᵐᵒᵖ (quotientMap (le_refl U.unop.1))
+      (inflation_comp_comparison_of_eq_id Λᵐᵒᵖ (quotientMap (le_refl U.unop.val))
         (fun g ↦ by induction g using QuotientGroup.induction_on with | H g => rfl))
     refine Eq.trans ?_ h
     congr 1
   map_comp {U V W} f g := by
-    have hVU : V.unop.1 ≤ U.unop.1 := leOfHom f.unop
-    have hWV : W.unop.1 ≤ V.unop.1 := leOfHom g.unop
+    have hVU : V.unop.val ≤ U.unop.val := leOfHom f.unop
+    have hWV : W.unop.val ≤ V.unop.val := leOfHom g.unop
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro y
-    let HW := (cohomologyDelta Λᵐᵒᵖ (G ⧸ (W.unop.1 : Subgroup G))).functor i
+    let HW := (cohomologyDelta Λᵐᵒᵖ (G ⧸ (W.unop.val : Subgroup G))).functor i
     let ττy := ((inflation Λᵐᵒᵖ (quotientMap hWV)).app i).app
       ((finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMap hVU)).obj (dualU U.unop))
       (((inflation Λᵐᵒᵖ (quotientMap hVU)).app i).app (dualU U.unop) y)
@@ -150,13 +150,13 @@ def cohomologyCocone (i : ℕ) : Cocone (cohomologyDiagram M i) where
   pt := ((cohomologyDelta Λᵐᵒᵖ G).functor i).obj
     ((finiteTypeContinuousModuleDual.{0, w, w} Λ G).obj (Opposite.op M))
   ι :=
-    { app U := ((inflation Λᵐᵒᵖ (quotientMk U.unop.1)).app i).app (dualU U.unop)
+    { app U := ((inflation Λᵐᵒᵖ (quotientMk U.unop.val)).app i).app (dualU U.unop)
       naturality {U V} f := by
-        have hVU : V.unop.1 ≤ U.unop.1 := leOfHom f.unop
+        have hVU : V.unop.val ≤ U.unop.val := leOfHom f.unop
         apply ModuleCat.hom_ext
         apply LinearMap.ext
         intro y
-        refine (inflation_naturality_apply (quotientMk V.unop.1) i
+        refine (inflation_naturality_apply (quotientMk V.unop.val) i
           (dualTransition (leOfHom f.unop))
           (((inflation Λᵐᵒᵖ (quotientMap hVU)).app i).app (dualU U.unop) y)).trans ?_
         refine (ConcreteCategory.congr_hom (congrArg ((cohomologyDelta Λᵐᵒᵖ G).functor i).map
@@ -176,7 +176,7 @@ theorem forget_cohomologyCoconeAb_ι_app_apply (i : ℕ) (U : (TrivialSubgroup �
     (z : (cohomologyDiagram M i).obj U) :
     ConcreteCategory.hom
         (((forget AddCommGrpCat.{w}).mapCocone (cohomologyCoconeAb (M := M) i)).ι.app U) z =
-      ((inflation Λᵐᵒᵖ (quotientMk U.unop.1)).app i).app (dualU U.unop) z :=
+      ((inflation Λᵐᵒᵖ (quotientMk U.unop.val)).app i).app (dualU U.unop) z :=
   rfl
 
 omit [TotallyDisconnectedSpace G] in
@@ -187,9 +187,9 @@ theorem forget_cohomologyDiagram_map_apply (i : ℕ) {U V : (TrivialSubgroup Λ 
     ConcreteCategory.hom
         (((cohomologyDiagram M i ⋙ forget₂ (ModuleCat.{w} Λᵐᵒᵖ) AddCommGrpCat.{w}) ⋙
           forget AddCommGrpCat.{w}).map f) z =
-      ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.unop.1 : Subgroup G))).functor i).map
+      ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.unop.val : Subgroup G))).functor i).map
         (dualTransition (leOfHom f.unop))
-        (((inflation Λᵐᵒᵖ (quotientMap (show V.unop.1 ≤ U.unop.1 from leOfHom f.unop))).app
+        (((inflation Λᵐᵒᵖ (quotientMap (show V.unop.val ≤ U.unop.val from leOfHom f.unop))).app
           i).app (dualU U.unop) z) :=
   rfl
 
@@ -198,26 +198,26 @@ omit [TotallyDisconnectedSpace G] in
 elements of `Hⁱ(G, M^∨)`. -/
 theorem inflation_eq_inflation_map_dualTransition (i : ℕ) (U₀ : TrivialSubgroup Λ M)
     (V : TrivialSubgroup Λ M) (h : V ≤ U₀)
-    (y : ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.1 : Subgroup G))).functor i).obj
-      ((finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMap (show V.1 ≤ U₀.1 from h))).obj
+    (y : ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.val : Subgroup G))).functor i).obj
+      ((finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ (quotientMap (show V.val ≤ U₀.val from h))).obj
         (dualU U₀))) :
     @Eq (((cohomologyDelta Λᵐᵒᵖ G).functor i).obj
         ((finiteTypeContinuousModuleDual.{0, w, w} Λ G).obj (Opposite.op M)))
-      (((inflation Λᵐᵒᵖ (quotientMk V.1)).app i).app
+      (((inflation Λᵐᵒᵖ (quotientMk V.val)).app i).app
         ((finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ
-        (quotientMap (show V.1 ≤ U₀.1 from h))).obj (dualU U₀)) y)
-      (((inflation Λᵐᵒᵖ (quotientMk V.1)).app i).app (dualU V)
-        (((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.1 : Subgroup G))).functor i).map (dualTransition h) y)) :=
-  have h₁ := inflation_naturality_apply (quotientMk V.1) i (dualTransition h) y
+        (quotientMap (show V.val ≤ U₀.val from h))).obj (dualU U₀)) y)
+      (((inflation Λᵐᵒᵖ (quotientMk V.val)).app i).app (dualU V)
+        (((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V.val : Subgroup G))).functor i).map (dualTransition h) y)) :=
+  have h₁ := inflation_naturality_apply (quotientMk V.val) i (dualTransition h) y
   have h₂ := ConcreteCategory.congr_hom (congrArg ((cohomologyDelta Λᵐᵒᵖ G).functor i).map
-    (res_map_dualTransition h)) (((inflation Λᵐᵒᵖ (quotientMk V.1)).app i).app
+    (res_map_dualTransition h)) (((inflation Λᵐᵒᵖ (quotientMk V.val)).app i).app
       ((finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ
-        (quotientMap (show V.1 ≤ U₀.1 from h))).obj (dualU U₀)) y)
+        (quotientMap (show V.val ≤ U₀.val from h))).obj (dualU U₀)) y)
   have h₃ := ConcreteCategory.congr_hom (((cohomologyDelta Λᵐᵒᵖ G).functor i).map_id
     ((finiteTypeContinuousModuleDual.{0, w, w} Λ G).obj (Opposite.op M)))
-    (((inflation Λᵐᵒᵖ (quotientMk V.1)).app i).app
+    (((inflation Λᵐᵒᵖ (quotientMk V.val)).app i).app
       ((finiteTypeContinuousModuleRes.{0, w, w} Λᵐᵒᵖ
-        (quotientMap (show V.1 ≤ U₀.1 from h))).obj (dualU U₀)) y)
+        (quotientMap (show V.val ≤ U₀.val from h))).obj (dualU U₀)) y)
   (h₁.trans (h₂.trans h₃)).symm
 
 /-- Every element of `Hⁱ(G, M^∨)` comes from some finite quotient `G ⧸ U`. -/
@@ -226,9 +226,9 @@ theorem forget_cohomologyCoconeAb_surjective (i : ℕ)
     ∃ U xi,
       x = ((forget AddCommGrpCat.{w}).mapCocone (cohomologyCoconeAb (M := M) i)).ι.app U xi := by
   obtain ⟨U₀⟩ := (inferInstance : Nonempty (TrivialSubgroup Λ M))
-  obtain ⟨V, h, y, hy⟩ := (inflationSurjective_and_inflationInjective Λᵐᵒᵖ (G := G) i).1 U₀.1
+  obtain ⟨V, h, y, hy⟩ := (inflationSurjective_and_inflationInjective Λᵐᵒᵖ (G := G) i).1 U₀.val
     (dualU U₀) x
-  let V' : TrivialSubgroup Λ M := ⟨V, U₀.2.mono Λ h⟩
+  let V' : TrivialSubgroup Λ M := ⟨V, U₀.property.mono Λ h⟩
   refine ⟨Opposite.op V', ((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V : Subgroup G))).functor i).map
     (dualTransition (show V' ≤ U₀ from h)) y, ?_⟩
   exact hy.symm.trans ((inflation_eq_inflation_map_dualTransition i U₀ V' h y).trans
@@ -249,12 +249,12 @@ theorem forget_cohomologyCoconeAb_injective (i : ℕ) (U : (TrivialSubgroup Λ M
         forget AddCommGrpCat.{w}).map f y := by
   replace hxy := (forget_cohomologyCoconeAb_ι_app_apply i U x).symm.trans
     (hxy.trans (forget_cohomologyCoconeAb_ι_app_apply i U y))
-  have hxy' : ((inflation Λᵐᵒᵖ (quotientMk U.unop.1)).app i).app (dualU U.unop) (x - y) = 0 :=
+  have hxy' : ((inflation Λᵐᵒᵖ (quotientMk U.unop.val)).app i).app (dualU U.unop) (x - y) = 0 :=
     (map_sub _ x y).trans (sub_eq_zero.2 hxy)
-  obtain ⟨V, h, hV⟩ := (inflationSurjective_and_inflationInjective Λᵐᵒᵖ (G := G) i).2 U.unop.1
+  obtain ⟨V, h, hV⟩ := (inflationSurjective_and_inflationInjective Λᵐᵒᵖ (G := G) i).2 U.unop.val
     (dualU U.unop) (x - y) hxy'
   replace hV := sub_eq_zero.1 ((map_sub _ x y).symm.trans hV)
-  let V' : TrivialSubgroup Λ M := ⟨V, U.unop.2.mono Λ h⟩
+  let V' : TrivialSubgroup Λ M := ⟨V, U.unop.property.mono Λ h⟩
   refine ⟨Opposite.op V', (homOfLE (show V' ≤ U.unop from h)).op, ?_⟩
   exact (forget_cohomologyDiagram_map_apply i (homOfLE (show V' ≤ U.unop from h)).op x).trans
     ((congrArg (((cohomologyDelta Λᵐᵒᵖ (G ⧸ (V : Subgroup G))).functor i).map
@@ -281,7 +281,8 @@ omit [TotallyDisconnectedSpace G] in
 /-- The homology diagram at `U` is the homology of `G ⧸ U` with coefficients in `M`. -/
 theorem homologyDiagram_obj (i : ℕ) (U : TrivialSubgroup Λ M) :
     (homologyDiagram M i).obj U =
-      ((restrictedHomologyDelta Λ (ContinuousMonoidHom.id (G ⧸ (U.1 : Subgroup G)))).functor i).obj
+      ((restrictedHomologyDelta Λ
+          (ContinuousMonoidHom.id (G ⧸ (U.val : Subgroup G)))).functor i).obj
         (descendU U) :=
   rfl
 

@@ -78,7 +78,7 @@ theorem isUnit_basicOpen_restrict {T : SmallEtale B S hS}
 /-- **`b`, restricted to `D(b)`, as a section of the units subsheaf.** -/
 def basicOpenUnitsHom :
     openSheaf B S hS D ⟶
-      RingedTopos.units (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)) :=
+      RingedSite.units (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)) :=
   ⟨{ app := fun T => TypeCat.ofHom fun (m : T.unop ⟶ (opensToBoundedEtale B S hS).obj D) =>
        (isUnit_basicOpen_restrict B S hS hDV b hD m).unit
      naturality := fun T T' k => TypeCat.homEquiv.injective (funext
@@ -93,7 +93,7 @@ def basicOpenUnitsHom :
 the section `b` precomposed with the restriction `h_D ⟶ h_V`. -/
 theorem basicOpenUnitsHom_comp_unitsι :
     basicOpenUnitsHom B S hS hDV b hD ≫
-        RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)) =
+        RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)) =
       openSheafMap B S hS hDV ≫
         (smallEtaleSectionRingEquiv B S hS ((opensToBoundedEtale B S hS).obj V)).symm b := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun T => TypeCat.homEquiv.injective
@@ -106,9 +106,9 @@ theorem basicOpenUnitsHom_comp_unitsι :
 /-- A morphism `c : Z ⟶ h_V` along which `b` lifts to the units subsheaf takes values in charts
 of `D(b)`. -/
 theorem nonempty_hom_basicOpen_of_comp {Z : Sheaf (SmallEtale.topology B S hS) (Type u)}
-    (a : Z ⟶ RingedTopos.units (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)))
+    (a : Z ⟶ RingedSite.units (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)))
     (c : Z ⟶ openSheaf B S hS V)
-    (hac : a ≫ RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)) =
+    (hac : a ≫ RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)) =
       c ≫ (smallEtaleSectionRingEquiv B S hS ((opensToBoundedEtale B S hS).obj V)).symm b)
     (T : (SmallEtale B S hS)ᵒᵖ) (z : Z.obj.obj T) :
     Nonempty ((openSheaf B S hS D).obj.obj T) := by
@@ -124,16 +124,16 @@ theorem nonempty_hom_basicOpen_of_comp {Z : Sheaf (SmallEtale.topology B S hS) (
 /-- **`h_{D(b)}` is the pullback of the units subsheaf along `b : h_V ⟶ 𝒪_S`.** -/
 theorem isPullback_basicOpenUnitsHom :
     IsPullback (basicOpenUnitsHom B S hS hDV b hD) (openSheafMap B S hS hDV)
-      (RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)))
+      (RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)))
       ((smallEtaleSectionRingEquiv B S hS ((opensToBoundedEtale B S hS).obj V)).symm b) := by
   refine IsPullback.of_isLimit (PullbackCone.IsLimit.mk
     (basicOpenUnitsHom_comp_unitsι B S hS hDV b hD)
     (fun s => homOfSubsingleton B S hS (fun U => subsingleton_openSheaf_obj B S hS D U)
       (nonempty_hom_basicOpen_of_comp B S hS b hD s.fst s.snd s.condition)) ?_ ?_ ?_)
   · intro s
-    have := RingedTopos.unitsι_mono (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS))
+    have := RingedSite.unitsSheafι_mono (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS))
     rw [← cancel_mono
-      (RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS))),
+      (RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS))),
       Category.assoc, basicOpenUnitsHom_comp_unitsι]
     exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _)
       (isSubterminal_openSheaf B S hS V _ _)).trans s.condition.symm)
@@ -172,7 +172,7 @@ theorem inverseImageOpen_eq_of_basicOpen (hg : g.IsLocallyRinged) {V D : Y.obj.O
   have hspec := smallEtaleSectionRingEquiv_symm_openRingHom g V b
   -- the commutativity of the outer rectangle, in the two forms needed
   have wY : Φ.map (basicOpenUnitsHom B Y.obj Y.property hDV b hD) ≫ Φ.map
-      (RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) =
+      (RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) =
       Φ.map (openSheafMap B Y.obj Y.property hDV) ≫ Φ.map yb :=
     (Φ.map_comp _ _).symm.trans ((congrArg Φ.map
       (basicOpenUnitsHom_comp_unitsι B Y.obj Y.property hDV b hD)).trans (Φ.map_comp _ _))
@@ -180,7 +180,7 @@ theorem inverseImageOpen_eq_of_basicOpen (hg : g.IsLocallyRinged) {V D : Y.obj.O
   · -- `g⁻¹h_{D(b)} ⟶ h_{D'}`
     rw [← nonempty_hom_openSheaf_iff_le B X.obj X.property]
     have lhs : (Φ.map (basicOpenUnitsHom B Y.obj Y.property hDV b hD) ≫ t) ≫
-        RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)) =
+        RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)) =
         (Φ.map (openSheafMap B Y.obj Y.property hDV) ≫ Φ.map yb) ≫ g.fSharpSet :=
       (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) hLR.w).trans
         ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ g.fSharpSet) wY)))
@@ -198,7 +198,7 @@ theorem inverseImageOpen_eq_of_basicOpen (hg : g.IsLocallyRinged) {V D : Y.obj.O
   · -- `h_{D'} ⟶ g⁻¹h_{D(b)}`
     rw [← nonempty_hom_openSheaf_iff_le B X.obj X.property]
     have w₁ : basicOpenUnitsHom B X.obj X.property hD'W (openRingHom g V b) hD' ≫
-        RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)) =
+        RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)) =
         (openSheafMap B X.obj X.property hD'W ≫ e.inv ≫ Φ.map yb) ≫ g.fSharpSet := by
       refine (basicOpenUnitsHom_comp_unitsι B X.obj X.property hD'W (openRingHom g V b)
         hD').trans ?_
@@ -207,18 +207,11 @@ theorem inverseImageOpen_eq_of_basicOpen (hg : g.IsLocallyRinged) {V D : Y.obj.O
     let l := hLR.lift (basicOpenUnitsHom B X.obj X.property hD'W (openRingHom g V b) hD')
       (openSheafMap B X.obj X.property hD'W ≫ e.inv ≫ Φ.map yb) w₁
     have w₂ : l ≫ Φ.map
-        (RingedTopos.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) =
+        (RingedSite.unitsι (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) =
         (openSheafMap B X.obj X.property hD'W ≫ e.inv) ≫ Φ.map yb :=
       (hLR.lift_snd _ _ w₁).trans (Category.assoc _ _ _).symm
     exact ⟨hgY.lift l (openSheafMap B X.obj X.property hD'W ≫ e.inv) w₂ ≫
       (inverseImageOpenIso g D).hom⟩
-
-/-- The image of an open of an open subscheme lies in that open subscheme. -/
-theorem Scheme.Opens.ι_image_le' {T : Scheme.{u}} (V : T.Opens) (U : V.toScheme.Opens) :
-    V.ι ''ᵁ U ≤ V := by
-  rintro _ ⟨z, _, rfl⟩
-  rw [← SetLike.mem_coe, ← Scheme.Opens.range_ι]
-  exact Set.mem_range_self z
 
 /-- **The glued morphism pulls an affine open `V` back to `W_V`.** -/
 theorem preimage_glueHom_eq (hg : g.IsLocallyRinged) (V : Y.obj.affineOpens) :
@@ -246,8 +239,8 @@ theorem preimage_glueHom_eq (hg : g.IsLocallyRinged) (V : Y.obj.affineOpens) :
   let W'' := inverseImageOpen B X Y g V''
   let D' := W''.ι ''ᵁ (W''.toScheme.basicOpen (openRingHom g V'' b))
   have hDb : inverseImageOpen B X Y g Db = D' :=
-    inverseImageOpen_eq_of_basicOpen g hg (Scheme.Opens.ι_image_le' _ _) b
-      ((V'' : Y.obj.Opens).ι.preimage_image_eq _) (Scheme.Opens.ι_image_le' _ _)
+    inverseImageOpen_eq_of_basicOpen g hg (Scheme.Opens.ι_image_le _ _) b
+      ((V'' : Y.obj.Opens).ι.preimage_image_eq _) (Scheme.Opens.ι_image_le _ _)
       (W''.ι.preimage_image_eq _)
   have hDbV : Db ≤ V := ((V'' : Y.obj.Opens).ι.image_mono hbV).trans
     ((V'' : Y.obj.Opens).ι.image_preimage_le _)

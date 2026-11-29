@@ -122,6 +122,9 @@ because only `Dg` has to be pushed past `H^i`.
 * [Stacks Project, Tag 093Y](https://stacks.math.columbia.edu/tag/093Y)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -137,7 +140,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 
 section Homology
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]

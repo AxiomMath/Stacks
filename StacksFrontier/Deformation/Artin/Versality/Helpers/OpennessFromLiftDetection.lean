@@ -235,7 +235,8 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClassesOfFiniteType
     rw [htoBase]
     exact ker_appTop_sq_of_isFirstOrderThickening _ (hthick m)
   have hR : ∀ m, B.Contains (Spec (.of (R m))) := fun m =>
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y m).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
+        m).left.property
   -- the structure morphisms factor through `W`
   have hYS : ∀ {m n : ℕ} (g : obj m ⟶ obj n),
       VS.map (p.map g) ≫ B.inclusion.map (Y n).hom = B.inclusion.map (Y m).hom := fun g =>
@@ -356,9 +357,9 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClassesOfFiniteType
     change AugmentedSiteRing.map p x' hx' hp _ (Quotient.mk _ ⟨Q, hQ⟩) = Quotient.mk _ (D m) at h
     rw [hmap] at h
     obtain ⟨ε⟩ := Quotient.exact h
-    refine ⟨ε.inv.1.right ≫ φ, ?_⟩
-    have hw := Under.w ε.inv.1
-    change d m ≫ ε.inv.1.right = e.1.hom at hw
+    refine ⟨ε.inv.val.right ≫ φ, ?_⟩
+    have hw := Under.w ε.inv.val
+    change d m ≫ ε.inv.val.right = e.val.hom at hw
     rw [← Category.assoc, hw, hφ]
   choose μ hμ using hm
   have h₀ : inv (ψ 0) ≫ μ 0 = inv φx ≫ Q.hom := by
@@ -430,8 +431,8 @@ theorem isOpenVersality_of_hasLiftOfCountableProductsOfFiniteType [IsLocallyNoet
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasLocalRetractions B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids hRS
     (hasLocalRetractions_of_hasRepresentableDiagonal B S hS 𝒳 hΔ

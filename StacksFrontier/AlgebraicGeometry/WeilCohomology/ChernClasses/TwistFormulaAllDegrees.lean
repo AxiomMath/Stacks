@@ -71,7 +71,7 @@ theorem apply_classOf_tensorObj_invertible_of_any (hc : IsTotalChernClassOnLocal
     (X : C) (E L : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (i : ℕ) :
+      (S.obj X).ringCatSheaf.property L) (i : ℕ) :
     c X (VectorBundleKZero.classOf (S.obj X)
         (Scheme.Modules.tensorObjRingedSpace (S.obj X) E L)) i =
       ∑ j ∈ Finset.range (i + 1), (r + j - i).choose j •

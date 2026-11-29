@@ -221,17 +221,17 @@ def completionMapULift {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (f :
     (hsub : T' ⊆ pointsMapULift B S hS X' f ⁻¹' T) :
     (completionSubfunctorULift B S hS X' T').toFunctor ⟶
       (completionSubfunctorULift B S hS X T).toFunctor where
-  app U := ↾fun x => ⟨f.app U x.1, by
-    change HasImageInULift B S hS X T U.unop (f.app U x.1)
+  app U := ↾fun x => ⟨f.app U x.val, by
+    change HasImageInULift B S hS X T U.unop (f.app U x.val)
     intro p
-    have hp := hsub (x.2 p)
+    have hp := hsub (x.property p)
     rwa [Set.mem_preimage, pointsMapULift_class,
-      fieldValuedPointULift_map_restrict B S hS f U.unop p x.1] at hp⟩
+      fieldValuedPointULift_map_restrict B S hS f U.unop p x.val] at hp⟩
   naturality := by
     intro U V i
     ext x
     apply Subtype.ext
-    exact NatTrans.naturality_apply f i x.1
+    exact NatTrans.naturality_apply f i x.val
 
 /-- The morphism of completions `X'_{/T'} ⟶ X_{/T}` induced by a morphism `f : X' ⟶ X` of fppf
 sheaves of `Type (u + 1)` carrying `T'` into `T`. -/

@@ -96,7 +96,7 @@ public def Homotopic (a b : U ⟶ V) : Prop :=
 
 /-- Being homotopic is an equivalence relation on the morphisms `U ⟶ V`. -/
 public theorem homotopic_equivalence : _root_.Equivalence fun a b : U ⟶ V ↦ Homotopic.{w} a b :=
-  Relation.EqvGen.is_equivalence _
+  Relation.EqvGen.equivalence _
 
 end CategoryTheory.SimplicialObject
 
@@ -844,7 +844,7 @@ morphisms. -/
 public theorem congruence_homotopic :
     Congruence fun (U V : SimplicialObject C) (a a' : U ⟶ V) ↦
       Relation.EqvGen (fun a a' : U ⟶ V ↦ Nonempty (Homotopy a a')) a a' :=
-  { equivalence := Relation.EqvGen.is_equivalence _
+  { equivalence := Relation.EqvGen.equivalence _
     comp_left := fun f => Relation.EqvGen.map (f ≫ ·) fun _ _ ⟨H⟩ => ⟨H.precomp f⟩
     comp_right := fun g => Relation.EqvGen.map (· ≫ g) fun _ _ ⟨H⟩ => ⟨H.postcomp g⟩ }
 

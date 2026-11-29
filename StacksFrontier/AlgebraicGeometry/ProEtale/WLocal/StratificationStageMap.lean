@@ -118,7 +118,7 @@ lemma isUnit_mk_map_of_mem_localizationSubmonoid
       rw [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span (Set.mem_singleton _))]
       exact q.asIdeal.zero_mem
     have hnot : stratumIdempotent f E i ∉ p.asIdeal := fun he =>
-      p.2.ne_top ((Ideal.eq_top_iff_one p.asIdeal).2
+      p.isPrime.ne_top ((Ideal.eq_top_iff_one p.asIdeal).2
         (by simpa using p.asIdeal.add_mem he hOneSub))
     have hp : p ∈ stratumClopen f E i := by
       change p ∈ (stratumClopen f E i : Set (PrimeSpectrum B))
@@ -126,7 +126,7 @@ lemma isUnit_mk_map_of_mem_localizationSubmonoid
       exact (PrimeSpectrum.mem_basicOpen _ _).2 hnot
     obtain ⟨c, hpc, hc⟩ :=
       (mem_stratumClopen_iff f E i p).mp hp
-    let qA : PrimeSpectrum A := PrimeSpectrum.comap f c.1
+    let qA : PrimeSpectrum A := PrimeSpectrum.comap f c.val
     have hqA : qA ∈ locallyClosedPoints
         (stratumIdeal E i) (stratumOpenElement i.val) := by
       simpa [qA, stratumClosedPointsClopen] using hc
@@ -156,7 +156,7 @@ noncomputable def stratumLocalizationMap
   let π : B →+* B ⧸ Ideal.span {1 - stratumIdempotent f E i} :=
     Ideal.Quotient.mk _
   exact IsLocalization.lift (M := M) (g := π.comp f) (fun s =>
-    isUnit_mk_map_of_mem_localizationSubmonoid f E i s s.2)
+    isUnit_mk_map_of_mem_localizationSubmonoid f E i s s.property)
 
 /-- The map `A_E → B` matching the factors of the product decompositions of `A_E` and of `B`
 along the vanishing strata of `E`. -/

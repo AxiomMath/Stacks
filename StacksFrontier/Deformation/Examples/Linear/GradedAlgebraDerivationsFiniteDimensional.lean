@@ -71,7 +71,7 @@ private def degreeZeroDerivationSubmodule {k : Type w} {P : Type (max w m)}
   add_mem' := (degreeZeroDerivations grading).add_mem
   smul_mem' := by
     intro r D hD d x hx
-    rw [Derivation.smul_apply]
+    rw [smul_apply]
     exact (grading d).smul_mem r (hD d x hx)
 
 /-- The degree-preserving derivations as an `AddSubgroup` and as a `Submodule` have the same
@@ -79,8 +79,8 @@ elements. -/
 private def degreeZeroDerivationsAddEquivSubmodule {k : Type w} {P : Type (max w m)}
     [Field k] [CommRing P] [Algebra k P] (grading : ℕ → Submodule k P) :
     degreeZeroDerivations grading ≃+ degreeZeroDerivationSubmodule grading where
-  toFun D := ⟨D.1, D.2⟩
-  invFun D := ⟨D.1, D.2⟩
+  toFun D := ⟨D.val, D.property⟩
+  invFun D := ⟨D.val, D.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -101,11 +101,11 @@ private theorem degreeZeroDerivations_finiteDimensional
   obtain ⟨n, v, d, v_mem, hgen⟩ :=
     GradedAlgebra.exists_fin_homogeneous_adjoin_eq_top grading
   let E : degreeZeroDerivationSubmodule grading →ₗ[k] ((i : Fin n) → grading (d i)) :=
-    { toFun D i := ⟨D.1 (v i), D.2 (d i) (v i) (v_mem i)⟩
+    { toFun D i := ⟨D.val (v i), D.property (d i) (v i) (v_mem i)⟩
       map_add' _ _ := rfl
       map_smul' _ _ := rfl }
   have Einj : Function.Injective E := fun D D' h =>
-    Subtype.ext <| Derivation.ext_of_adjoin_eq_top (D1 := D.1) (D2 := D'.1) (Set.range v)
+    Subtype.ext <| Derivation.ext_of_adjoin_eq_top (D1 := D.val) (D2 := D'.val) (Set.range v)
       hgen <| by
         rintro _ ⟨i, rfl⟩
         exact congrArg Subtype.val (congrFun h i)
@@ -137,7 +137,7 @@ public theorem gradedAlgebra_infinitesimalAutomorphisms_finiteDimensional
       (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
       (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
       (hpair : IsCanonicalDualNumberPair g e)
-      (i : x₀.1 ⟶ xε.1) (hi : p.IsHomLift g i),
+      (i : x₀.val ⟶ xε.val) (hi : p.IsHomLift g i),
       let G := infinitesimalAutomorphismGroup hp g e hpair i hi
       ∃ hA : AddCommGroup G,
         letI := hA
@@ -197,7 +197,7 @@ public theorem exists_module_finiteDimensional_infinitesimalAutomorphismGroup
     (g : residueFieldObject.{u, w, w} Λ k ⟶ Aε)
     (e : Aε ⟶ residueFieldObject.{u, w, w} Λ k)
     (hpair : IsCanonicalDualNumberPair g e)
-    (i : x₀.1 ⟶ xε.1)
+    (i : x₀.val ⟶ xε.val)
     (hi : (objectsOverFunctor
       (ProjectiveGradedAlgebra.projection.{u, w, w, max w m} (Λ := Λ) (k := k))
       (specialFiber (Λ := Λ) P grading)).IsHomLift g i) :
@@ -217,7 +217,7 @@ public theorem exists_module_finiteDimensional_infinitesimalAutomorphismGroup
             (∀ t : Aε, (φ t).1 = Aε.residueEquiv (IsLocalRing.residue Aε t)) ∧
             (∀ t : k, φ (s.hom (φ.symm (TrivSqZeroExt.inl t))) = TrivSqZeroExt.inl t) ∧
             φ (s.hom (φ.symm DualNumber.eps)) = c • DualNumber.eps) →
-          ∀ (j : xε.1 ⟶ xε.1) (hj : (objectsOverFunctor
+          ∀ (j : xε.val ⟶ xε.val) (hj : (objectsOverFunctor
               (ProjectiveGradedAlgebra.projection.{u, w, w, max w m} (Λ := Λ) (k := k))
               (specialFiber (Λ := Λ) P grading)).IsHomLift s j),
             i ≫ j = i →

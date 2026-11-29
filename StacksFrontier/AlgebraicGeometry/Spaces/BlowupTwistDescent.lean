@@ -187,10 +187,10 @@ abbrev blowUpChartTwistOne :
 immersion. -/
 theorem isClosedImmersion_exceptionalDivisor_snd_chart :
     AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
-      ((exceptionalDivisor Z P hcU hcR heq).2.2.rep.snd
+      ((exceptionalDivisor Z P hcU hcR heq).property.2.rep.snd
         (reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
           P hcU hcR heq).chart)) :=
-  (exceptionalDivisor Z P hcU hcR heq).2.2.property_snd _
+  (exceptionalDivisor Z P hcU hcR heq).property.2.property_snd _
 
 /-- **Stacks 02OS (3) on the chart, against the ideal sheaf of the base change.**  The twisting
 sheaf `𝒪_{P_U}(1)` is the ideal sheaf of the closed immersion `E ×_{X'} P_U ⟶ P_U`.  The base
@@ -204,7 +204,7 @@ identification (compare `AlgebraicGeometry.Space.chartTwistOneIsoExceptionalDivi
 def blowUpChartTwistOneIsoIdealSheaf :
     blowUpChartTwistOne Z P hcU hcR heq ≅
       Stacks.ClosedImmersion.idealSheaf ((BigFppfOver.toScheme B S hS).map
-          ((exceptionalDivisor Z P hcU hcR heq).2.2.rep.snd
+          ((exceptionalDivisor Z P hcU hcR heq).property.2.rep.snd
             (reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
               P hcU hcR heq).chart)).toLRSHom.toShHom :=
   (RingedSpaceModuleAdjunction.modulePullback
@@ -215,11 +215,11 @@ def blowUpChartTwistOneIsoIdealSheaf :
         (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P)) ≪≫
     (Stacks.Conormal.AffineCotangent.SourceTransport.idealSheafIsoPullbackOfSquare
       ((BigFppfOver.toScheme B S hS).map
-          ((exceptionalDivisor Z P hcU hcR heq).2.2.rep.snd
+          ((exceptionalDivisor Z P hcU hcR heq).property.2.rep.snd
             (reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
               P hcU hcR heq).chart))
       (@closedImmersionIsoComapSubscheme _ _ _ ((BigFppfOver.toScheme B S hS).map
-          ((exceptionalDivisor Z P hcU hcR heq).2.2.rep.snd
+          ((exceptionalDivisor Z P hcU hcR heq).property.2.rep.snd
             (reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
               P hcU hcR heq).chart))
           (isClosedImmersion_exceptionalDivisor_snd_chart Z P hcU hcR heq)
@@ -234,7 +234,7 @@ def blowUpChartTwistOneIsoIdealSheaf :
       (comp_eq_trans_eqToIso_subschemeι
         (comap_ker_rep_snd_chart_exceptionalDivisor Z P hcU hcR heq) _ _ _
         (@closedImmersionIsoComapSubscheme_hom_comp _ _ _ ((BigFppfOver.toScheme B S hS).map
-          ((exceptionalDivisor Z P hcU hcR heq).2.2.rep.snd
+          ((exceptionalDivisor Z P hcU hcR heq).property.2.rep.snd
             (reesGlueingData (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
               P hcU hcR heq).chart))
           (isClosedImmersion_exceptionalDivisor_snd_chart Z P hcU hcR heq)
@@ -338,7 +338,7 @@ def blowUpTwistOneModuleIso :
   (ObjectProperty.ι _).mapIso (blowUpTwistOneIso Z P hcU hcR heq)
 
 /-- The ideal sheaf of the exceptional divisor is invertible: part (2) of Stacks 085T. -/
-instance isInvertible_idealSheafOfModules_exceptionalDivisor :
+theorem isInvertible_idealSheafOfModules_exceptionalDivisor :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (structureCommRings B S hS (blowUpAlong Z P hcU hcR heq))
       (structureRingSheaf B S hS (blowUpAlong Z P hcU hcR heq)).property
@@ -346,13 +346,18 @@ instance isInvertible_idealSheafOfModules_exceptionalDivisor :
         (exceptionalDivisor Z P hcU hcR heq)) :=
   isEffectiveCartierDivisor_exceptionalDivisor_blowUpAlong Z P hcU hcR heq
 
+attribute [local instance]
+  AlgebraicGeometry.Space.isInvertible_idealSheafOfModules_exceptionalDivisor
+
 /-- The descended twisting sheaf `𝒪_{X'}(1)` is invertible. -/
-instance isInvertible_blowUpTwistOne :
+theorem isInvertible_blowUpTwistOne :
     AlgebraicGeometry.SheafOfModules.IsInvertible
       (structureCommRings B S hS (blowUpAlong Z P hcU hcR heq))
       (structureRingSheaf B S hS (blowUpAlong Z P hcU hcR heq)).property
       (blowUpTwistOne Z P hcU hcR heq).obj :=
   Stacks.SheafOfModules.isInvertible_of_iso _ _ (blowUpTwistOneModuleIso Z P hcU hcR heq).symm
+
+attribute [local instance] AlgebraicGeometry.Space.isInvertible_blowUpTwistOne
 
 /-- **The twisting sheaves `𝒪_{X'}(n)`**, the integer tensor powers of the descended
 `𝒪_{X'}(1)` (Stacks 01CU). -/

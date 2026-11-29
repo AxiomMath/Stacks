@@ -187,7 +187,7 @@ quasi-coherent. -/
 theorem isQuasicoherent_sheafifyTensorSummand {n : ℤ} (p : TensorIndex n) :
     ((sheafify X).obj
       (RelativeTensor.tensorSummand (Osharp := X.sheaf) P N p)).IsQuasicoherent :=
-  isQuasicoherent_sheafifyTensorObjVal X _ _ (hP p.1.1) (hN p.1.2)
+  isQuasicoherent_sheafifyTensorObjVal X _ _ (hP p.val.1) (hN p.val.2)
 
 include hA hP hN in
 /-- The associated sheaf of a summand `P^r ⊗_O A^s ⊗_O N^t` of the source of a balance map is
@@ -196,8 +196,8 @@ theorem isQuasicoherent_sheafifyRelationSummand {n : ℤ} (i : RelationIndex n) 
     ((sheafify X).obj
       (RelativeTensor.relationSummand (Osharp := X.sheaf) P N i)).IsQuasicoherent :=
   isQuasicoherent_sheafifyTensorObj X _ _
-    (isQuasicoherent_sheafifyVal X (P.piece i.1.1) (hP i.1.1))
-    (isQuasicoherent_sheafifyTensorObjVal X _ _ (hA i.1.2.1) (hN i.1.2.2))
+    (isQuasicoherent_sheafifyVal X (P.piece i.val.1) (hP i.val.1))
+    (isQuasicoherent_sheafifyTensorObjVal X _ _ (hA i.val.2.1) (hN i.val.2.2))
 
 include hA hP hN in
 /-- **Every homogeneous piece of the relative tensor product `P ⊗_A N` is quasi-coherent**, when

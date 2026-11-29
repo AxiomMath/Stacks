@@ -410,7 +410,7 @@ theorem isAffineSpace_of_isFinite_of_isFinitePresentation_of_isTerminal
     (M.stagesSourceDescentSituation).exists_isAffineSpace_system_obj_of_siteContainsBaseChangeLimits
       hconvS (IsAffineSpace.of_iso haff α.symm)
   obtain ⟨m₁, h₁, h₂⟩ := exists_ge_ge i₁ i₂
-  obtain ⟨m, h₃, h₄⟩ := exists_ge_ge m₁ k.1
+  obtain ⟨m, h₃, h₄⟩ := exists_ge_ge m₁ k.val
   have hm : M.initial ≤ m := hi₁.trans (h₁.trans h₃)
   have hfinm : IsFinite B (⊤_ Scheme.{u}) hZ (M.mapAt m hm) :=
     M.isFinite_mapAt_of_le hi₁ (h₁.trans h₃) hfin₁

@@ -68,7 +68,7 @@ variable [IsEffectiveCartierDivisor D]
 
 /-- The elements of `Γ(X, V)` presenting over `V` the symbol of a global section of
 `L^{n+1} = 𝒪_X(-D ^ (n + 1))|_C`. -/
-public def chartGlobalSymbols (V : X.affineOpens) (n : ℕ) : Set Γ(X, V.1) :=
+public def chartGlobalSymbols (V : X.affineOpens) (n : ℕ) : Set Γ(X, V.val) :=
   {b | ∃ x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)),
     thickeningChartSection D V (n + 1) b =
@@ -86,7 +86,7 @@ public theorem pow_le_comap_map_formalNeighborhoodChart
     (M : ℕ) (V : X.affineOpens) :
     D.ideal V ^ (n + 1) ≤ Ideal.comap (Ideal.Quotient.mk (D.ideal V ^ (M + 1)))
       (Ideal.map (formalNeighborhoodChart D V M) (formalNeighborhoodFiltration D 1)) := by
-  obtain ⟨K, hK⟩ : ∃ K : Ideal Γ(X, V.1), K = Ideal.comap
+  obtain ⟨K, hK⟩ : ∃ K : Ideal Γ(X, V.val), K = Ideal.comap
       (Ideal.Quotient.mk (D.ideal V ^ (M + 1)))
       (Ideal.map (formalNeighborhoodChart D V M) (formalNeighborhoodFiltration D 1)) := ⟨_, rfl⟩
   rw [← hK]

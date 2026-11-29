@@ -58,12 +58,14 @@ used.
 * [Stacks Project, Lemma 21.14.5 (Tag 0733)](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 noncomputable section
 
@@ -80,10 +82,10 @@ sections of `𝒪_Y`-modules, that is, all of its higher cohomology on `Y` vanis
 This is Stacks 072Z read through part (3) of Stacks 0731; it holds for every `f`, by
 `AlgebraicGeometry.Space.acyclicPushforwardOfInjective`. -/
 def PushforwardInjectiveGlobalSectionsAcyclic (f : X ⟶ Y) : Prop :=
-  have := enoughInjectives_modules B S hS Y.1 Y.2
-  ∀ Z : Modules.{u, u} B S hS X.1 X.2, Injective Z →
+  have := enoughInjectives_modules B S hS Y.obj Y.property
+  ∀ Z : Modules.{u, u} B S hS X.obj X.property, Injective Z →
     Stacks.RightDerivedComp.acyclic (globalSectionsFunctor.{u + 1, u, u, u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.1 Y.2).O)))
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)))
       ((modulePushforward B S hS f).obj Z)
 
 /-- **The Leray collapse along a representable morphism.**
@@ -97,21 +99,21 @@ The comparison is `Stacks.RightDerivedComp.objIsoOfAcyclicImage`, applied to an 
 resolution of `𝓕`: the vanishing makes its direct image a resolution of `f_*𝓕`, and `hacyclic`
 makes the terms of that resolution compute the cohomology of `f_*𝓕` as well. -/
 def rightDerivedPushforwardGlobalSectionsIsoOfChartwise (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
+    (hf : yoneda.relativelyRepresentable f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hvanish : ∀ n, 0 < n → ChartwiseIsZeroHigherDirectImage B S hS f hf F n)
     (hacyclic : PushforwardInjectiveGlobalSectionsAcyclic B S hS f) (i : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS X.1 X.2
-    have := enoughInjectives_modules B S hS Y.1 Y.2
+    have := hasInjectiveResolutions_modules B S hS X.obj X.property
+    have := enoughInjectives_modules B S hS Y.obj Y.property
     (((modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.1 Y.2).O))).rightDerived i).obj F ≅
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived i).obj F ≅
       ((globalSectionsFunctor.{u + 1, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.1 Y.2).O))).rightDerived i).obj
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived i).obj
         ((modulePushforward B S hS f).obj F)) :=
-  have := hasInjectiveResolutions_modules B S hS X.1 X.2
-  have := enoughInjectives_modules B S hS Y.1 Y.2
-  have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS Y.1 Y.2
+  have := hasInjectiveResolutions_modules B S hS X.obj X.property
+  have := enoughInjectives_modules B S hS Y.obj Y.property
+  have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS Y.obj Y.property
   Stacks.RightDerivedComp.objIsoOfAcyclicImage _ _
     (fun n hn => isZero_rightDerived_modulePushforward_of_chartwise B S hS f hf F n (hvanish n hn))
     hacyclic i
@@ -128,18 +130,18 @@ This is the previous isomorphism with representability supplied by
 inputs are proved, and the resulting isomorphism is
 `AlgebraicGeometry.Space.cohomologyCollapseIsoOfIsAffineHom`. -/
 def cohomologyCollapseIsoOfIsAffineHomOfChartwise (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2)
+    (F : Modules.{u, u} B S hS X.obj X.property)
     (hvanish : ∀ n, 0 < n → ChartwiseIsZeroHigherDirectImage B S hS f
       (relativelyRepresentable_of_isAffineHom B S hS f hf) F n)
     (hacyclic : PushforwardInjectiveGlobalSectionsAcyclic B S hS f) (i : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS X.1 X.2
-    have := enoughInjectives_modules B S hS Y.1 Y.2
+    have := hasInjectiveResolutions_modules B S hS X.obj X.property
+    have := enoughInjectives_modules B S hS Y.obj Y.property
     (((modulePushforward B S hS f ⋙ globalSectionsFunctor.{u + 1, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.1 Y.2).O))).rightDerived i).obj F ≅
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived i).obj F ≅
       ((globalSectionsFunctor.{u + 1, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS Y.1 Y.2).O))).rightDerived i).obj
+            (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived i).obj
         ((modulePushforward B S hS f).obj F)) :=
   rightDerivedPushforwardGlobalSectionsIsoOfChartwise B S hS f
     (relativelyRepresentable_of_isAffineHom B S hS f hf)

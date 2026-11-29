@@ -143,7 +143,7 @@ public theorem tangentSpaceDerivationsLinearEquiv_map_dualNumbersTwistHom
       (dualNumbersTwistHom.{u, v, w} p hp δ) α).hom r =
       TrivSqZeroExt.inl (residueHom R r) +
         TrivSqZeroExt.inr ((α.hom r).snd + ULift.up (δ (residueHom R r))) := hgen
-  rw [tangentSpaceDerivationsLinearEquiv_apply, hmap, Derivation.add_apply,
+  rw [tangentSpaceDerivationsLinearEquiv_apply, hmap, add_apply,
     tangentSpaceDerivationsLinearEquiv_apply, residueCompDerivation_apply]
   exact zero_add _
 
@@ -169,7 +169,7 @@ public theorem derivationToTangent_add_residueCompDerivation
     ⟨Functor.elementsMk _ (artinianDualNumbers.{u, w, v} Λ k) α, rfl⟩
   let y : 𝓢.p.Fiber (artinianDualNumbers.{u, w, v} Λ k) :=
     ⟨Functor.elementsMk _ (artinianDualNumbers.{u, w, v} Λ k) α', rfl⟩
-  let m : x.1 ⟶ y.1 := ⟨twist, rfl⟩
+  let m : x.val ⟶ y.val := ⟨twist, rfl⟩
   let hm : 𝓢.p.IsHomLift twist m := IsHomLift.map 𝓢.p m
   have hα' : α' = e.symm (D + residueCompDerivation ξ.base δ) := by
     apply e.injective
@@ -268,7 +268,7 @@ public theorem exists_derivationDifferentialGraph_derivationAction
   let D' := derivationToStandard ξ D
   refine ⟨standardToDerivation ξ (D' + residueCompDerivation ξ.base δ), ?_, ?_⟩
   · intro r
-    rw [standardToDerivation_apply, Derivation.add_apply, residueCompDerivation_apply,
+    rw [standardToDerivation_apply, add_apply, residueCompDerivation_apply,
       derivationToStandard_apply]
   · have hgraph := derivationToTangent_graph hp ξ P (D' + residueCompDerivation ξ.base δ)
     rw [derivationToTangent_add_residueCompDerivation p hp ξ P δ D'] at hgraph

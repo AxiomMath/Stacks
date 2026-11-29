@@ -98,9 +98,8 @@ is not needed here and is not reproved.
 @[expose] public section
 
 -- Elaborating the eta shift comparisons and the counterexample cone requires the
--- transparency and recursion settings under which the Section 96 proofs were written.
+-- transparency setting under which the Section 96 proofs were written.
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
 universe u v w
 

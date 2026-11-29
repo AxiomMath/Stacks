@@ -163,7 +163,7 @@ theorem isFiniteLocallyFreeOfRank_koszulComplex (m : ℤ) :
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, -(n : ℤ) = m := ⟨(-m).toNat, by omega⟩
     rw [koszulRank_neg]
     have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower V r n
-    exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
+    exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (Scheme.Modules.koszulComplexXIso V φ n rfl).symm inferInstance
   · rw [koszulRank_of_pos r (by omega)]
     exact AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero
@@ -233,12 +233,12 @@ theorem complexChernBounded_koszulComplex_mul :
       ← prod_filter_mul_prod_filter_not (range (r + 1)) Even, ← prod_inv_distrib]
     congr 1
     · refine prod_congr rfl fun m hm => ?_
-      have he : Even (m : ℤ) := (Int.even_coe_nat m).2 (mem_filter.1 hm).2
+      have he : Even (m : ℤ) := (Int.even_natCast m).2 (mem_filter.1 hm).2
       refine (hg m).trans ?_
       rw [Int.negOnePow_neg, Int.negOnePow_even _ he,
         Units.val_one, zpow_one]
     · refine prod_congr rfl fun m hm => ?_
-      have ho : Odd (m : ℤ) := (Int.odd_coe_nat m).2 (Nat.not_even_iff_odd.1 (mem_filter.1 hm).2)
+      have ho : Odd (m : ℤ) := (Int.odd_natCast m).2 (Nat.not_even_iff_odd.1 (mem_filter.1 hm).2)
       refine (hg m).trans ?_
       rw [Int.negOnePow_neg, Int.negOnePow_odd _ ho,
         Units.val_neg, Units.val_one, zpow_neg_one]

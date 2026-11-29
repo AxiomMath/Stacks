@@ -126,7 +126,7 @@ private lemma mem_of_isColimit {J : Type*} [Category J] {G : J ⥤ AddCommGrpCat
   have h' := ConcreteCategory.congr_hom h a
   simp only [ConcreteCategory.comp_apply, AddCommGrpCat.hom_ofHom,
     AddMonoidHom.id_apply] at h'
-  exact h' ▸ (ConcreteCategory.hom (hc.desc d) a).2
+  exact h' ▸ (ConcreteCategory.hom (hc.desc d) a).property
 
 private lemma preservesColimitsOfShape_discrete_nat_of_compact {D : Type u}
     [Category.{v} D] [Preadditive D] [HasCountableCoproducts D] (K : D)
@@ -568,7 +568,7 @@ private lemma exists_retract_finite_term
   have : PreservesColimitsOfShape (Discrete {i // ¬ p i}) (DerivedCategory.Q (C := A)) :=
     CochainComplex.KFlat.CoproductBridge.preservesCoproducts_Q_of_grothendieck _
   have hco : IsColimit (Cofan.mk (G.obj (∐ E')) (fun i => G.map (Limits.Sigma.ι E' i))) :=
-    (isColimitMapCoconeCofanMkEquiv G E' (Limits.Sigma.ι E')).1
+    (isColimitMapCoconeCofanMkEquiv G E' (Limits.Sigma.ι E')).toFun
       (isColimitOfPreserves G (coproductIsCoproduct E'))
   obtain ⟨t, ht⟩ := exists_finite_support_of_compact _ hco (r.i ≫ DerivedCategory.Q.map π₀)
   let s' : Finset I := s ∪ t.image Subtype.val

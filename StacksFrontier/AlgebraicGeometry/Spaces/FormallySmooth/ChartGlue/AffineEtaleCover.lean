@@ -94,8 +94,8 @@ theorem exists_affine_etale_refinement {Z W T : BigFppfOver B S hS} (wZ : W ⟶ 
   have hopen := isOpenMap_of_etale ψ hwT
   -- the open sets of `T` swept out by the affine opens of `Z`
   let Uo : Zs.affineOpens → Set ((BigFppfOver.toScheme B S hS).obj T) :=
-    fun O ↦ ψ '' (φ ⁻¹' (O.1 : Set Zs))
-  have hUo : ∀ O, IsOpen (Uo O) := fun O ↦ hopen _ (O.1.2.preimage φ.continuous)
+    fun O ↦ ψ '' (φ ⁻¹' (O.val : Set Zs))
+  have hUo : ∀ O, IsOpen (Uo O) := fun O ↦ hopen _ (O.val.is_open'.preimage φ.continuous)
   have hcov : Set.univ ⊆ ⋃ O, Uo O := by
     intro t _
     obtain ⟨w, rfl⟩ := hsurj t
@@ -104,7 +104,7 @@ theorem exists_affine_etale_refinement {Z W T : BigFppfOver B S hS} (wZ : W ⟶ 
     obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
     exact Set.mem_iUnion.2 ⟨O, w, hO, rfl⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover Uo hUo hcov
-  choose V r hoi hrange haff using fun O : s ↦ BigFppfOver.exists_affineOpen_restrict B S hS Z O.1
+  choose V r hoi hrange haff using fun O : s ↦ BigFppfOver.exists_affineOpen_restrict B S hS Z O.val
   have hsum : B.Contains (∐ fun O : s => (BigFppfOver.toScheme B S hS).obj (V O)) :=
     BigFppfSite.contains_sigma_of_lt_cof B (Cardinal.mk_lt_aleph0.trans B.aleph0_lt_cutoff_cof) _
       fun O ↦ (V O).left.property

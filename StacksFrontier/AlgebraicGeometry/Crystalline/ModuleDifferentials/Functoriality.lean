@@ -89,12 +89,12 @@ public abbrev differentialsModPow (e : ℕ) : Type v :=
 /-- The divided power differentials of the completion, modulo `p ^ e`. -/
 public noncomputable abbrev completedDifferentialsModPow
     (hp : IsNilpotent (Ideal.Quotient.mk J (p : B))) (e : ℕ) : Type v :=
-  dividedPowerDifferentials (A := A) (DividedPowers.completedDividedPowers J delta p hp).1 ⧸
+  dividedPowerDifferentials (A := A) (DividedPowers.completedDividedPowers J delta p hp).val ⧸
     (DividedPowers.pAdicIdeal
           (A := AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B) p ^ e •
       (⊤ : Submodule (AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B)
           (dividedPowerDifferentials (A := A)
-            (DividedPowers.completedDividedPowers J delta p hp).1)))
+            (DividedPowers.completedDividedPowers J delta p hp).val)))
 
 
 /-- The additive map on modules of divided power differentials induced by a divided power

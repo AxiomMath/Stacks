@@ -38,6 +38,13 @@ coordinates `Crystalline.CompletedCoordinateDualData` of
 * [Stacks Project, Remark 60.17.6, Tag 07L6](https://stacks.math.columbia.edu/tag/07L6)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open DividedPowers
@@ -116,13 +123,14 @@ variable {A : Type u} {B : Type u} [CommRing A] [CommRing B] [Algebra A B] (J : 
 /-- **The completed one-forms `Ω̂¹_{B̂/A,γ̂}` of the completion are the completion of
 `Ω_{B/A,δ}`**, `B̂`-linearly, by the comparison of [Stacks, Lemma 60.20.1, Tag 07KK]. -/
 def completedFormsCompletionEquiv :
-    completedDividedPowerForms p A (completedDividedPowers J delta p hp).1 1 ≃ₗ[
+    completedDividedPowerForms p A (completedDividedPowers J delta p hp).val 1 ≃ₗ[
         AdicCompletion (pAdicIdeal (A := B) p) B]
       AdicCompletion (pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) delta) :=
   letI : IsAdicComplete (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p)
       (AdicCompletion (pAdicIdeal (A := B) p) (dividedPowerDifferentials (A := A) delta)) :=
     isAdicComplete_adicCompletion_completion p _
-  (adicCompletionCongrBase _ (exteriorPower.oneEquiv _ _)).trans
+  (adicCompletionCongrBase _ (exteriorPower.oneEquiv (AdicCompletion (pAdicIdeal (A := B) p) B)
+      (dividedPowerDifferentials (A := A) (completedDividedPowers J delta p hp).val))).trans
     ((completedDifferentialsCompletionEquiv J delta p hp).trans
       (AdicCompletion.ofLinearEquiv _ _).symm)
 
@@ -131,7 +139,7 @@ the completion of `d x`. -/
 theorem completedFormsCompletionEquiv_differential (x : B) :
     completedFormsCompletionEquiv J delta p hp
         (AdicCompletion.of (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p) _
-          (dividedPowerOneForm A (completedDividedPowers J delta p hp).1
+          (dividedPowerOneForm A (completedDividedPowers J delta p hp).val
             (AdicCompletion.of (pAdicIdeal (A := B) p) B x))) =
       AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerDifferential (A := A) delta x) := by
   rw [dividedPowerOneForm_apply, completedFormsCompletionEquiv, LinearEquiv.trans_apply,
@@ -142,7 +150,7 @@ theorem completedFormsCompletionEquiv_differential (x : B) :
 the completion of `d x`, stated with the differential of the completed ring. -/
 theorem completedFormsCompletionEquiv_differentialOnRing (x : B) :
     completedFormsCompletionEquiv J delta p hp
-        (completedDividedPowerDifferentialOnRing p A (completedDividedPowers J delta p hp).1
+        (completedDividedPowerDifferentialOnRing p A (completedDividedPowers J delta p hp).val
           (AdicCompletion.of (pAdicIdeal (A := B) p) B x)) =
       AdicCompletion.of (pAdicIdeal (A := B) p) _ (dividedPowerDifferential (A := A) delta x) :=
   (congrArg (completedFormsCompletionEquiv J delta p hp)
@@ -182,7 +190,7 @@ def envelopeCompletionFormsEquivCompletion :
   letI : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
   ((completedDividedPowerFormsAlgebraCongr p (A : Type u)
       (B := AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object)
-      (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).1 1 inferInstance
+      (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val 1 inferInstance
       (algebraBaseEnvelopeCompletion E p hp) (Algebra.algebra_ext _ _ fun _ ↦ rfl)).symm.trans
     (completedFormsCompletionEquiv E.object.ideal E.object.dividedPowers p hp) :
     _ ≃ₗ[AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object] _)
@@ -222,7 +230,7 @@ theorem envelopeCompletionFormsToCompletion_differential (i : ι) :
   let : Algebra (A : Type u) E.object := E.structureMap.toRingHom.toAlgebra
   have h1 := completedDividedPowerFormsAlgebraCongr_differentialOnRing p (A : Type u)
     (B := AdicCompletion (pAdicIdeal (A := (E.object : Type u)) p) E.object)
-    (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).1 inferInstance
+    (completedDividedPowers E.object.ideal E.object.dividedPowers p hp).val inferInstance
     (algebraBaseEnvelopeCompletion E p hp) (Algebra.algebra_ext _ _ fun _ ↦ rfl)
     (AdicCompletion.of (pAdicIdeal (A := (E.object : Type u)) p) _
       (E.algebraMap.toRingHom (MvPolynomial.X i)))

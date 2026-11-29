@@ -272,7 +272,7 @@ theorem depth_localized_adicCompletion_eq_of_surjective (J : Ideal B) {N N' : Ty
     intro x hx
     obtain ⟨y, rfl⟩ := (hexact x).mp hx
     rw [← LinearMap.map_smul, smul_eq_zero_adicCompletion_of_forall_smul_eq_zero J e
-      (fun a ha z => Subtype.ext (he a ha z.1 z.2)) htJ y, map_zero]
+      (fun a ha z => Subtype.ext (he a ha z.val z.property)) htJ y, map_zero]
   let gl := LocalizedModule.map P''.primeCompl g
   have hinj : Function.Injective gl := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -287,7 +287,7 @@ theorem depth_localized_adicCompletion_eq_of_surjective (J : Ideal B) {N N' : Ty
       have h2 : (t * ((u : AdicCompletion J B) * s)) • m = 0 := by
         rw [mul_smul]; exact hkill _ h1
       rw [← LocalizedModule.zero_mk s, LocalizedModule.mk_eq]
-      refine ⟨⟨t * u, P''.primeCompl.mul_mem htP u.2⟩, ?_⟩
+      refine ⟨⟨t * u, P''.primeCompl.mul_mem htP u.property⟩, ?_⟩
       simp only [Submonoid.smul_def, smul_zero]
       rwa [← mul_smul, show (t * (u : AdicCompletion J B)) * s =
         t * ((u : AdicCompletion J B) * s) by ring]

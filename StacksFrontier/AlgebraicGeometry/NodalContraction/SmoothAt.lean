@@ -64,8 +64,8 @@ private lemma formallySmooth_of_isRegularLocalRing_of_isGeometricallyReduced
     IsLocalRing.ResidueField.mapAlgEquiv e
   have : Algebra.IsGeometricallyReduced k q.ResidueField :=
     Algebra.IsGeometricallyReduced.of_injective eκ.toAlgHom eκ.injective
-  have : Algebra.IsSeparableExtension k q.ResidueField :=
-    ((Algebra.isSeparableExtension_tfae k q.ResidueField (ringExpChar k)).out 4 1).mp
+  have : Algebra.IsTranscendentalSeparable k q.ResidueField :=
+    ((Algebra.isTranscendentalSeparable_tfae k q.ResidueField (ringExpChar k)).out 4 1).mp
       (show Algebra.IsGeometricallyReduced k q.ResidueField from inferInstance)
   have hsm : Algebra.IsSmoothAt k q :=
     (Algebra.isSmoothAt_iff_isRegularLocalRing q A).mpr inferInstance

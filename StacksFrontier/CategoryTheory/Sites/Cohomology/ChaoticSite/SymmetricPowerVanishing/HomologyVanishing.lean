@@ -663,7 +663,7 @@ lemma symmetricPowerDiagram_homology_vanishing
     IsZero (((alternatingFaceMapComplex (ModuleCat.{max u w} B)).obj
       (U.op ⋙ symmetricPowerDiagram C B F k)).homology l) := by
   induction k using Nat.strong_induction_on generalizing l with
-  | h k ih =>
+  | ind k ih =>
       apply symmetricPowerDiagram_homology_isZero_of_koszul C B U F hF k l hl
       intro p n hpn
       let M := U.op ⋙ exteriorPowerDiagram C B F (p + 1)

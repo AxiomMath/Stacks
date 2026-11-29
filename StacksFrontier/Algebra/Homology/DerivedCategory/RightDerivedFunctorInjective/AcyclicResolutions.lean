@@ -17,6 +17,7 @@ import Mathlib.Tactic.ENatToNat
 public import StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
 public import StacksFrontier.Algebra.Homology.DerivedCategory.Basic
 public import StacksFrontier.Algebra.Homology.Embedding.StupidTrunc
+import StacksFrontier.Algebra.Homology.Embedding.StupidTruncHomology
 import StacksFrontier.Algebra.Homology.DerivedCategory.DerivedFunctorsOnDerivedCategories
 import StacksFrontier.CategoryTheory.EssentiallyConstant.IndObject
 public import StacksFrontier.CategoryTheory.Functor.Derived.Computing
@@ -433,7 +434,7 @@ private lemma source_computes_of_bounded_aux (F : C ⥤ D) [F.Additive] (m : ℕ
     · refine ih (a + 1) _ (plus_stupidTruncGE K (a + 1)) (fun i hi => ?_)
         (source_acyclic_stupidTrunc F _ K ha)
       rcases hi with hi | hi
-      · exact isZero_stupidTruncGE_X_of_lt K (a + 1) i hi
+      · exact K.isZero_X_stupidTrunc_embeddingUpIntGE (a + 1) i hi
       · exact isZero_stupidTrunc_X_of_isZero K _ i (hz i (Or.inr (by push_cast; omega)))
 
 omit [HasDerivedCategory C] in
@@ -523,7 +524,7 @@ public theorem isIso_ι_app_of_computesRightDerived_single_of_isRightDerivedValu
       (stupidTruncTrianglehPlus K (i + 1) hK).mor₂ (by simp)
     have hge : CochainComplex.IsStrictlyGE
         (K.stupidTrunc (ComplexShape.embeddingUpIntGE (i + 1 + 1))) (i + 1 + 1) :=
-      isStrictlyGE_stupidTruncGE K (i + 1 + 1)
+      inferInstance
     -- `RF(σ_{≥ i + 2}K)` lies in degrees `≥ i + 2`, being a retract of `F` of a resolution
     have hcX_ge : cX.pt.IsGE (i + 1 + 1) := by
       obtain ⟨s, r, hr, -⟩ := hcX
@@ -583,7 +584,7 @@ private lemma map_acyclic_of_source_acyclic_terms (F : C ⥤ D) [F.Additive]
   let q : K ⟶ L := K.πStupidTrunc _
   have hq (i : ℤ) (hi : i ≤ n + 1) : IsIso (q.f i) :=
     K.isIso_πStupidTrunc_f _ (i := (n + 1 - i).toNat)
-      (by rw [embeddingUpIntLE_f']; omega)
+      (by rw [ComplexShape.embeddingUpIntLE_f]; omega)
   have hL : CochainComplex.IsGE L (n + 1) := by
     rw [CochainComplex.isGE_iff]
     intro i hi

@@ -144,8 +144,9 @@ private theorem hasConservativeFamily_of_coverDense_sites
     GrothendieckTopology.HasConservativeFamily.{w} J := by
   choose Q hQ using fun p ↦
     (GrothendieckTopology.hasConservativeFamily_iff_exists (K p)).1 (hK p)
-  refine GrothendieckTopology.IsConservativeFamily.hasConservativeFamily
-    (p := fun q : Σ p, ObjectProperty.FullSubcategory (Q p) ↦ q.2.obj.map (G q.1) J) ?_
+  refine ObjectProperty.IsConservativeFamilyOfPoints.hasConservativeFamily
+    ((GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff
+      (fun q : Σ p, ObjectProperty.FullSubcategory (Q p) ↦ q.2.obj.map (G q.1) J)).2 ?_)
   intro F G' f hf
   apply Functor.IsCoverDense.iso_of_restrict_iso (G := P.ι) f
   suffices ∀ p, IsIso ((P.ι.op.whiskerLeft f.hom).app p) by
@@ -250,7 +251,7 @@ private lemma clopen_refinement (T : Scheme.{u})
     have hVU : V ≤ U := by
       rintro z ⟨z', rfl⟩
       rw [← he]
-      exact (a z').2
+      exact (a z').property
     refine ⟨V, hVU, ⟨t, ht⟩, ?_⟩
     let e := IsOpenImmersion.isoOfRangeEq (clopenOpen V).ι (f i) (by simp [V])
     have hcomp : e.hom ≫ a = clopenHom hVU := by
@@ -261,7 +262,7 @@ private lemma clopen_refinement (T : Scheme.{u})
     exact R.downward_closed ha e.hom
   · have hn : x ∈ Uᶜ := by
       rw [← ht, ← he]
-      exact (a t).2
+      exact (a t).property
     exact (hn hx).elim
 
 /-- The underlying scheme of an affine object of the small pro-étale site. -/

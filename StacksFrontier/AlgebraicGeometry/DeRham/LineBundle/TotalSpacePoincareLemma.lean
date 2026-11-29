@@ -97,7 +97,7 @@ theorem Situation.isBasis_chartOpens : Opens.IsBasis D.chartOpens := by
   obtain ⟨V, hV, hxV, -⟩ :=
     Opens.isBasis_iff_nbhd.1 D.S.isBasis_affineOpens (show D.f x ∈ (⊤ : D.S.Opens) from trivial)
   obtain ⟨U, hU, hxU, hUW⟩ := Opens.isBasis_iff_nbhd.1 D.X.isBasis_affineOpens
-    (show x ∈ W ⊓ U₀.1 ⊓ D.f ⁻¹ᵁ V from ⟨⟨hxW, hxU₀⟩, hxV⟩)
+    (show x ∈ W ⊓ U₀.val ⊓ D.f ⁻¹ᵁ V from ⟨⟨hxW, hxU₀⟩, hxV⟩)
   refine ⟨U, ⟨hU, ⟨V, hV, fun y hy => (hUW hy).2⟩, ⟨D.trivializationBasis U
     (Stacks.SheafOfModules.isoUnitOverOfHom D.L (homOfLE fun y hy => (hUW hy).1.2) t)⟩⟩,
     hxU, fun y hy => (hUW hy).1.1⟩

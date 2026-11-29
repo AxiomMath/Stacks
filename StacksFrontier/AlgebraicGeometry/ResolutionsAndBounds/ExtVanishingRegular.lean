@@ -131,7 +131,7 @@ theorem subsingleton_ext_homology_cx_of_isRegular [IsNoetherian X] (hX : IsRegul
   choose U hyU hU using fun y : X =>
     exists_vanishesOn_homology_of_hasProjectiveDimensionLT Res y (dy y) F ⊤
       (Stacks.SheafOfModules.isCoherentOn_of_isCoherent F ⊤) trivial (hpd y)
-  let W : X.Opens := ⨆ y : {y : X // dy y < q}, U y.1
+  let W : X.Opens := ⨆ y : {y : X // dy y < q}, U y.val
   let Z : Set X := (W : Set X)ᶜ
   have hZc : IsClosed Z := W.isOpen.isClosed_compl
   let E := (SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)).obj

@@ -144,13 +144,13 @@ theorem isTraceElement_fst [Module.Flat A B]
       (by intro; rfl) hfinite hprojective hfiniteFirst hprojectiveFirst
     refine ⟨hprojective, hfiniteFirst, hprojectiveFirst, ?_⟩
     have hbridge : ∀ element : dualizingModule G,
-        lprod.1 (dualizingModule.baseChange G A₁ element) =
-          lfirst.1 (dualizingModule.baseChange FB A₁
+        lprod.val (dualizingModule.baseChange G A₁ element) =
+          lfirst.val (dualizingModule.baseChange FB A₁
             ((dualizingModuleProdEquiv G FB FC element).1)) := by
       refine tensor_apply_eq_of_tmul_eq
-        ((AddMonoidHom.ofClass lprod.1).comp
+        ((AddMonoidHom.ofClass lprod.val).comp
           (AddMonoidHom.ofClass (dualizingModule.baseChange G A₁)))
-        ((AddMonoidHom.ofClass lfirst.1).comp
+        ((AddMonoidHom.ofClass lfirst.val).comp
           ((AddMonoidHom.ofClass (dualizingModule.baseChange FB A₁)).comp
             ((AddMonoidHom.fst _ _).comp
               (AddMonoidHom.ofClass (dualizingModuleProdEquiv G FB FC))))) ?_
@@ -201,15 +201,15 @@ theorem isTraceElement_fst [Module.Flat A B]
         intro value
         rw [hcoeff, htr]
         exact hdual _
-      change lprod.1 (dualizingModule.baseChange G A₁
+      change lprod.val (dualizingModule.baseChange G A₁
         (dualizingModule.tmul G functional ((left, right) : B × C))) =
-          lfirst.1 (dualizingModule.baseChange FB A₁
+          lfirst.val (dualizingModule.baseChange FB A₁
             ((dualizingModuleProdEquiv G FB FC
               (dualizingModule.tmul G functional ((left, right) : B × C))).1))
       rw [hcomponent]
       simp only [dualizingModule.baseChange_tmul]
       exact LinearMap.ext fun value =>
-        (lprod.2 _ _ value).trans ((hstep value).trans (lfirst.2 _ _ value).symm)
+        (lprod.property _ _ value).trans ((hstep value).trans (lfirst.property _ _ value).symm)
     exact (hbridge ω).symm.trans htrace
   have hfirst := hcanonical _ hG
   have hn := dualizingModuleProdEquiv_naturality F G FB FB FC FC τ
@@ -273,13 +273,13 @@ theorem isTraceElement_snd [Module.Flat A C]
       (by intro; rfl) hfinite hprojective hfiniteFirst hprojectiveFirst
     refine ⟨hprojective, hfiniteFirst, hprojectiveFirst, ?_⟩
     have hbridge : ∀ element : dualizingModule G,
-        lprod.1 (dualizingModule.baseChange G A₁ element) =
-          lfirst.1 (dualizingModule.baseChange FC A₁
+        lprod.val (dualizingModule.baseChange G A₁ element) =
+          lfirst.val (dualizingModule.baseChange FC A₁
             ((dualizingModuleProdEquiv G FB FC element).2)) := by
       refine tensor_apply_eq_of_tmul_eq
-        ((AddMonoidHom.ofClass lprod.1).comp
+        ((AddMonoidHom.ofClass lprod.val).comp
           (AddMonoidHom.ofClass (dualizingModule.baseChange G A₁)))
-        ((AddMonoidHom.ofClass lfirst.1).comp
+        ((AddMonoidHom.ofClass lfirst.val).comp
           ((AddMonoidHom.ofClass (dualizingModule.baseChange FC A₁)).comp
             ((AddMonoidHom.snd _ _).comp
               (AddMonoidHom.ofClass (dualizingModuleProdEquiv G FB FC))))) ?_
@@ -333,15 +333,15 @@ theorem isTraceElement_snd [Module.Flat A C]
         intro value
         rw [hcoeff, htr]
         exact hdual _
-      change lprod.1 (dualizingModule.baseChange G A₁
+      change lprod.val (dualizingModule.baseChange G A₁
         (dualizingModule.tmul G functional ((left, right) : B × C))) =
-          lfirst.1 (dualizingModule.baseChange FC A₁
+          lfirst.val (dualizingModule.baseChange FC A₁
             ((dualizingModuleProdEquiv G FB FC
               (dualizingModule.tmul G functional ((left, right) : B × C))).2))
       rw [hcomponent]
       simp only [dualizingModule.baseChange_tmul]
       exact LinearMap.ext fun value =>
-        (lprod.2 _ _ value).trans ((hstep value).trans (lfirst.2 _ _ value).symm)
+        (lprod.property _ _ value).trans ((hstep value).trans (lfirst.property _ _ value).symm)
     exact (hbridge ω).symm.trans htrace
   have hfirst := hcanonical _ hG
   have hn := dualizingModuleProdEquiv_naturality F G FB FB FC FC τ

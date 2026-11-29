@@ -98,12 +98,12 @@ def unitsDivisor : Additive (Γ(X, ⊤))ˣ →+ (closedPoints Y →₀ ℤ) :=
 /-- The coefficient of `u(f)` at `y` is the order of vanishing of `f` at `y`. -/
 theorem unitsDivisor_apply (a : Additive (Γ(X, ⊤))ˣ) (y : closedPoints Y) :
     unitsDivisor j a y =
-      Y.ord (unitsToFunctionField j (Additive.toMul a) : Y.functionField) y.1 :=
+      Y.ord (unitsToFunctionField j (Additive.toMul a) : Y.functionField) y.val :=
   closedPointDivisorOfUnit_apply Y _ y
 
 /-- **An invertible function on `X` has no zero or pole on `X`.** -/
 theorem unitsDivisor_eq_zero_of_mem_range [IsLocallyNoetherian X] (a : Additive (Γ(X, ⊤))ˣ)
-    (y : closedPoints Y) (hy : y.1 ∈ Set.range j.base) : unitsDivisor j a y = 0 := by
+    (y : closedPoints Y) (hy : y.val ∈ Set.range j.base) : unitsDivisor j a y = 0 := by
   obtain ⟨x, hx⟩ := hy
   rw [unitsDivisor_apply, ← hx, ← Stacks.Chow.ord_functionFieldEquiv_openImmersion]
   change X.ord (dominantFunctionFieldMap j _) x = 0
@@ -138,7 +138,7 @@ it is `div F` for a rational function `F`, which has no zero or pole on `X`, so 
 function on the normal curve `X`. -/
 theorem exists_unitsDivisor_eq (d : closedPoints Y →₀ ℤ)
     (hd : (QuotientAddGroup.mk d : closedPointClassGroup Y) = 0)
-    (hR : ∀ y : closedPoints Y, y.1 ∈ Set.range j.base → d y = 0) :
+    (hR : ∀ y : closedPoints Y, y.val ∈ Set.range j.base → d y = 0) :
     ∃ a, unitsDivisor j a = d := by
   obtain ⟨F, hF⟩ := (QuotientAddGroup.eq_zero_iff d).1 hd
   let G : (X.functionField)ˣ :=
@@ -217,7 +217,7 @@ theorem exists_unitsDivisor_scalarExtension_eq_mapDomain
   have hsupp : ↑(unitsDivisor (scalarExtensionMap q j k') a').support ⊆
       Set.range (scalarExtensionClosedPoint q k') := by
     intro y' hy'
-    by_cases hm : y'.1 ∈ Set.range (scalarExtensionMap q j k').base
+    by_cases hm : y'.val ∈ Set.range (scalarExtensionMap q j k').base
     · exact absurd (unitsDivisor_eq_zero_of_mem_range _ a' y' hm) (Finsupp.mem_support_iff.1 hy')
     · obtain ⟨y, -, hy⟩ := exists_scalarExtensionClosedPoint_eq_of_notMem_range q j k' y' hm
       exact ⟨y, hy⟩
@@ -259,26 +259,27 @@ theorem unitsDivisor_scalarExtension (a : Additive (Γ(X, ⊤))ˣ) :
   · obtain ⟨y, rfl⟩ := hy
     rw [Finsupp.mapDomain_apply_of_injective (injective_scalarExtensionClosedPoint q k'),
       unitsDivisor_apply]
-    have hy1 : IsClosed ({(scalarExtensionFst k k' q).base (scalarExtensionClosedPoint q k' y).1} :
-        Set Y) := by
+    have hy1 : IsClosed
+        ({(scalarExtensionFst k k' q).base (scalarExtensionClosedPoint q k' y).val} : Set Y) := by
       rw [scalarExtensionFst_scalarExtensionClosedPoint]
-      exact y.2
-    have hcoh : coheight ((scalarExtensionFst k k' q).base (scalarExtensionClosedPoint q k' y).1) =
-        coheight (scalarExtensionClosedPoint q k' y).1 := by
+      exact y.property
+    have hcoh :
+        coheight ((scalarExtensionFst k k' q).base (scalarExtensionClosedPoint q k' y).val) =
+          coheight (scalarExtensionClosedPoint q k' y).val := by
       rw [coheight_eq_one_of_isCurve k q hy1,
         coheight_eq_one_of_isCurve k' (scalarExtensionSnd k k' q)
-          (scalarExtensionClosedPoint q k' y).2]
+          (scalarExtensionClosedPoint q k' y).property]
     refine (Stacks.Chow.ord_dominantFunctionFieldMap_of_flat (scalarExtensionFst k k' q) _
       (map_maximalIdeal_stalk_scalarExtension q k' _ hy1) hcoh F).trans ?_
     rw [scalarExtensionFst_scalarExtensionClosedPoint]
   · rw [Finsupp.mapDomain_of_notMem_range _ _ hy]
-    have hη : (scalarExtensionFst k k' q).base y'.1 = genericPoint Y := by
+    have hη : (scalarExtensionFst k k' q).base y'.val = genericPoint Y := by
       by_contra h
       exact hy ⟨⟨_,
         Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint
           Y (IsCurve.topologicalKrullDim_eq_one q) h⟩,
         (Subtype.ext (eq_scalarExtensionClosedPoint q k' _ rfl)).symm⟩
-    exact Stacks.Chow.ord_dominantFunctionFieldMap_eq_zero_of_maximalIdeal_eq_bot _ y'.1
+    exact Stacks.Chow.ord_dominantFunctionFieldMap_eq_zero_of_maximalIdeal_eq_bot _ y'.val
       (by rw [hη]; exact IsLocalRing.maximalIdeal_eq_bot) F
 
 omit [NoetherianSpace X] in
@@ -312,7 +313,7 @@ theorem unitsScalarExtension_nsmul_comparison [IsProper q] {ℓ : ℕ} (hℓ : �
     (fun a' => (QuotientAddGroup.eq_zero_iff _).2 ⟨_, rfl⟩)
     (fun a' => Finsupp.ext fun x' => by
       rw [closedPointDivisorRestriction_apply]
-      exact unitsDivisor_eq_zero_of_mem_range _ a' _ ⟨x'.1, rfl⟩)
+      exact unitsDivisor_eq_zero_of_mem_range _ a' _ ⟨x'.val, rfl⟩)
     (fun d hd hR => exists_unitsDivisor_eq q j d hd fun y hy => by
       obtain ⟨x, rfl⟩ := exists_closedPointsMapOfOpenImmersion_eq (j ≫ q) q j y hy
       exact DFunLike.congr_fun hR x)

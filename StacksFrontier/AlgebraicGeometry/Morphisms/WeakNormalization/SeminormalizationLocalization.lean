@@ -450,7 +450,7 @@ private theorem localized_subalgebra_range_iff_fraction
     x ∈ Set.range (localizedSubalgebraRingMap S E Bₛ) ↔
       ∃ b : B, b ∈ E ∧ ∃ s : S,
         x = IsLocalization.mk' Bₛ b
-          ⟨algebraMap A B s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩ := by
+          ⟨algebraMap A B s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩ := by
   let SC := S.map (algebraMap A E)
   let SB := S.map (algebraMap A B)
   let f := localizedSubalgebraRingMap S E Bₛ
@@ -458,9 +458,9 @@ private theorem localized_subalgebra_range_iff_fraction
   constructor
   · rintro ⟨z, hz⟩
     obtain ⟨b, t, ht⟩ := IsLocalization.exists_mk'_eq SC z
-    obtain ⟨s, hs, hts⟩ := Submonoid.mem_map.mp t.2
-    refine ⟨b, b.2, ⟨s, hs⟩, ?_⟩
-    have hden : (E.val t.1 : B) = algebraMap A B s := by
+    obtain ⟨s, hs, hts⟩ := Submonoid.mem_map.mp t.property
+    refine ⟨b, b.property, ⟨s, hs⟩, ?_⟩
+    have hden : (E.val t.val : B) = algebraMap A B s := by
       rw [← hts]
       simp
     calc
@@ -476,11 +476,11 @@ private theorem localized_subalgebra_range_iff_fraction
             exact Subtype.ext hden
   · rintro ⟨b, hb, s, rfl⟩
     refine ⟨IsLocalization.mk' (Localization SC) ⟨b, hb⟩
-      ⟨algebraMap A E s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩, ?_⟩
+      ⟨algebraMap A E s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩, ?_⟩
     change (IsLocalization.map (M := SC) (S := Localization SC)
       (T := SB) Bₛ E.val hSC)
       (IsLocalization.mk' (Localization SC) ⟨b, hb⟩
-        ⟨algebraMap A E s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩) = _
+        ⟨algebraMap A E s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩) = _
     rw [IsLocalization.map_mk']
     congr 1
 
@@ -538,7 +538,7 @@ public theorem mem_relativeSeminormalization_localization_iff
     x ∈ relativeSeminormalization Aₛ Bₛ hdomₛ ↔
       ∃ (b : B), b ∈ relativeSeminormalization A B hdom ∧
         ∃ s : S, x = IsLocalization.mk' Bₛ b
-          ⟨algebraMap A B s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩ :=
+          ⟨algebraMap A B s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩ :=
   by
   let E := relativeSeminormalization A B hdom
   let CLoc := Localization (S.map (algebraMap A E))
@@ -670,7 +670,7 @@ public theorem mem_relativeSeminormalization_localization_iff
     have hnum : ∀ k : ℕ, ∀ hk : k < n, b ⟨k, hk⟩ ∈ P := by
       intro k
       induction k using Nat.strong_induction_on with
-      | h k ih =>
+      | ind k ih =>
           intro hk
           let i : Fin n := ⟨k, hk⟩
           have hpre : Algebra.adjoin CLoc
@@ -748,7 +748,7 @@ public theorem mem_relativeSeminormalization_localization_iff_fraction
         (isDominant_spec_localization_of_isDominant A B Aₛ Bₛ S hdom) ↔
       ∃ (b : B), b ∈ relativeSeminormalization A B hdom ∧
         ∃ s : S, x = IsLocalization.mk' Bₛ b
-          ⟨algebraMap A B s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩ :=
+          ⟨algebraMap A B s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩ :=
   mem_relativeSeminormalization_localization_iff A B Aₛ Bₛ S hdom _ x
 
 end AlgebraicGeometry

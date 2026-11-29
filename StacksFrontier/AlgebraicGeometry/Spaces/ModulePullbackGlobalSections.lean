@@ -36,23 +36,24 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The ring map induced by the pullback of modules on the endomorphisms of the structure
 sheaves is pullback of regular functions**, at terminal charts related by a chart diagram. -/
-theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.1 X.1 h.hom)
+theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.obj X.obj h.hom)
     (hT : IsTerminal d.V) (hT' : IsTerminal d.U)
-    (a : (structureSheaf B S hS X.1 X.2).obj.obj (op d.V)) :
-    baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.1 X.2)
-      (D := Modules.{u, u} B S hS X'.1 X'.2)
-      (R := (structureSheaf B S hS X.1 X.2).obj.obj (op d.V))
-      (R' := (structureSheaf B S hS X'.1 X'.2).obj.obj (op d.U))
-      (ρ := Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X.1 X.2) hT)
-      (Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X'.1 X'.2) hT')
-      (Stacks.SheafOfModules.bijective_unitEndRingHom.{u} (structureSheaf B S hS X'.1 X'.2) hT')
+    (a : (structureSheaf B S hS X.obj X.property).obj.obj (op d.V)) :
+    baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.obj X.property)
+      (D := Modules.{u, u} B S hS X'.obj X'.property)
+      (R := (structureSheaf B S hS X.obj X.property).obj.obj (op d.V))
+      (R' := (structureSheaf B S hS X'.obj X'.property).obj.obj (op d.U))
+      (ρ := Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X.obj X.property) hT)
+      (Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X'.obj X'.property) hT')
+      (Stacks.SheafOfModules.bijective_unitEndRingHom.{u}
+          (structureSheaf B S hS X'.obj X'.property) hT')
       (modulePullback B S hS h) (hF := modulePullback_additive h)
       (modulePullbackUnitIso B S hS h) a =
       chartDiagramPullback B S hS h d a := by
   -- the unit section of `h^*` is semilinear over pullback of regular functions
-  have hsmul : ∀ (M : Modules.{u, u} B S hS X.1 X.2)
+  have hsmul : ∀ (M : Modules.{u, u} B S hS X.obj X.property)
       (r : ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.1 X.2).O)).obj.obj (op d.V))
+        (smallEtaleRingedSite B S hS X.obj X.property).O)).obj.obj (op d.V))
       (s : M.val.obj (op d.V)),
       modulePullbackChartSection B S hS h M d (r • s) =
         chartDiagramPullback B S hS h d r • modulePullbackChartSection B S hS h M d s := by
@@ -63,7 +64,7 @@ theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.1 X.1 h.hom
     rw [modulePullbackHomFMap_app, modulePullbackHomFMap_app] at key
     exact key
   let e := modulePullbackUnitIso B S hS h
-  let ρ := Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X.1 X.2) hT
+  let ρ := Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X.obj X.property) hT
   have key : (e.inv ≫ (modulePullback B S hS h).map (ρ a).asHom ≫ e.hom).val.app (op d.U)
       (1 : (structureRingSheaf B S hS X').obj.obj (op d.U)) =
         chartDiagramPullback B S hS h d a := by
@@ -78,26 +79,27 @@ theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.1 X.1 h.hom
       (1 : (structureRingSheaf B S hS X).obj.obj (op d.V))
     have hρa : (ρ a).asHom.val.app (op d.V) (1 : (structureRingSheaf B S hS X).obj.obj (op d.V)) =
         (show (structureRingSheaf B S hS X).obj.obj (op d.V) from a) := by
-      have := Stacks.SheafOfModules.unit_app_eq.{u} (structureSheaf B S hS X.1 X.2) (T := d.V)
+      have := Stacks.SheafOfModules.unit_app_eq.{u} (structureSheaf B S hS X.obj
+          X.property) (T := d.V)
         (ρ a) 1
       exact this.trans ((one_mul _).trans
         ((Stacks.SheafOfModules.unitEndRingEquiv.{u} _ hT).apply_symm_apply a))
     have h5 : modulePullbackChartSection B S hS h
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.1 X.2).O))) d
+          (smallEtaleRingedSite B S hS X.obj X.property).O))) d
         (show (structureRingSheaf B S hS X).obj.obj (op d.V) from a) =
           chartDiagramPullback B S hS h d a • modulePullbackChartSection B S hS h
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B S hS X.1 X.2).O))) d
+              (smallEtaleRingedSite B S hS X.obj X.property).O))) d
             (1 : (structureRingSheaf B S hS X).obj.obj (op d.V)) := by
       -- the unit section of `h^*` is semilinear over pullback of regular functions
       have := hsmul
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.1 X.2).O))) a
+          (smallEtaleRingedSite B S hS X.obj X.property).O))) a
         (1 : (structureRingSheaf B S hS X).obj.obj (op d.V))
       exact (congrArg (modulePullbackChartSection B S hS h
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.1 X.2).O))) d)
+          (smallEtaleRingedSite B S hS X.obj X.property).O))) d)
           (mul_one (show (structureRingSheaf B S hS X).obj.obj (op d.V) from a)).symm).trans this
     have h6 := (e.hom.val.app (op d.U)).hom.map_smul (chartDiagramPullback B S hS h d a)
       (e.inv.val.app (op d.U) (1 : (structureRingSheaf B S hS X').obj.obj (op d.U)))
@@ -114,7 +116,7 @@ theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.1 X.1 h.hom
     refine (congrArg (fun x => e.hom.val.app (op d.U) x) h4).trans ?_
     refine (congrArg (fun x => e.hom.val.app (op d.U) (modulePullbackChartSection B S hS h
       (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.1 X.2).O))) d x))
+        (smallEtaleRingedSite B S hS X.obj X.property).O))) d x))
       hρa).trans ?_
     refine (congrArg (fun x => e.hom.val.app (op d.U) x) h5).trans ?_
     refine (congrArg (fun x => e.hom.val.app (op d.U) (chartDiagramPullback B S hS h d a • x))
@@ -123,16 +125,17 @@ theorem baseChangeRingHom_modulePullback (d : ChartDiagram B S hS X'.1 X.1 h.hom
     refine (congrArg (fun x => chartDiagramPullback B S hS h d a • x) h7).trans ?_
     exact mul_one (show (structureRingSheaf B S hS X').obj.obj (op d.U) from
       chartDiagramPullback B S hS h d a)
-  have hm := map_baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.1 X.2)
-    (D := Modules.{u, u} B S hS X'.1 X'.2)
-    (R := (structureSheaf B S hS X.1 X.2).obj.obj (op d.V))
-    (R' := (structureSheaf B S hS X'.1 X'.2).obj.obj (op d.U)) (ρ := ρ)
-    (Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X'.1 X'.2) hT')
-    (Stacks.SheafOfModules.bijective_unitEndRingHom.{u} (structureSheaf B S hS X'.1 X'.2) hT')
+  have hm := map_baseChangeRingHom.{u} (C := Modules.{u, u} B S hS X.obj X.property)
+    (D := Modules.{u, u} B S hS X'.obj X'.property)
+    (R := (structureSheaf B S hS X.obj X.property).obj.obj (op d.V))
+    (R' := (structureSheaf B S hS X'.obj X'.property).obj.obj (op d.U)) (ρ := ρ)
+    (Stacks.SheafOfModules.unitEndRingHom.{u} (structureSheaf B S hS X'.obj X'.property) hT')
+    (Stacks.SheafOfModules.bijective_unitEndRingHom.{u}
+        (structureSheaf B S hS X'.obj X'.property) hT')
     (modulePullback B S hS h) (hF := modulePullback_additive h) e a
-  exact ((Stacks.SheafOfModules.unitEndRingEquiv.{u} (structureSheaf B S hS X'.1 X'.2)
+  exact ((Stacks.SheafOfModules.unitEndRingEquiv.{u} (structureSheaf B S hS X'.obj X'.property)
     hT').apply_symm_apply _).symm.trans ((congrArg (Stacks.SheafOfModules.unitEndRingEquiv.{u}
-      (structureSheaf B S hS X'.1 X'.2) hT') (End.ext (y := End.of _) hm)).trans key)
+      (structureSheaf B S hS X'.obj X'.property) hT') (End.ext (y := End.of _) hm)).trans key)
 
 end AlgebraicGeometry.Space
 

@@ -364,15 +364,15 @@ private lemma smul_injective_homology (P : CochainComplex (ModuleCat.{max v u} R
     ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker μ).subtype)
       (ModuleCat.ofHom μ.rangeRestrict) (by
         ext x
-        exact LinearMap.mem_ker.1 x.2)
+        exact LinearMap.mem_ker.1 x.property)
   let S₂ : ShortComplex (ModuleCat.{max v u} R) :=
     ShortComplex.mk (ModuleCat.ofHom (LinearMap.range μ).subtype)
       (ModuleCat.ofHom (LinearMap.range μ).mkQ) (by
-        ext x; exact (Submodule.Quotient.mk_eq_zero _).2 x.2)
+        ext x; exact (Submodule.Quotient.mk_eq_zero _).2 x.property)
   have hS₁ : S₁.ShortExact :=
     ModuleCat.shortComplex_shortExact _
       (fun y => ⟨fun hy => ⟨⟨y, congrArg Subtype.val hy⟩, rfl⟩,
-        by rintro ⟨z, rfl⟩; exact Subtype.ext (LinearMap.mem_ker.1 z.2)⟩)
+        by rintro ⟨z, rfl⟩; exact Subtype.ext (LinearMap.mem_ker.1 z.property)⟩)
       Subtype.val_injective (LinearMap.surjective_rangeRestrict μ)
   have hS₂ : S₂.ShortExact :=
     ModuleCat.shortComplex_shortExact _ (LinearMap.exact_subtype_mkQ _)
@@ -380,7 +380,7 @@ private lemma smul_injective_homology (P : CochainComplex (ModuleCat.{max v u} R
   have h₁ := tensorMap_shortExact P hflat S₁ hS₁
   have h₂ := tensorMap_shortExact P hflat S₂ hS₂
   have hK : IsZero ((tensorCx P S₁.X₁).homology i) :=
-    hann (LinearMap.ker μ) (fun x => Subtype.ext (LinearMap.mem_ker.1 x.2)) i hi
+    hann (LinearMap.ker μ) (fun x => Subtype.ext (LinearMap.mem_ker.1 x.property)) i hi
   have hQ : IsZero ((tensorCx P S₂.X₃).homology (i - 1)) := by
     refine hann (N ⧸ LinearMap.range μ) (fun x => ?_) (i - 1) (by omega)
     induction x using Submodule.Quotient.induction_on with

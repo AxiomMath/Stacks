@@ -126,7 +126,7 @@ theorem kernelModule_smul_eq_zero (U : Cᵒᵖ) (a : O.obj.obj U)
     (ha : (ringSheafMapOf J f).hom.app U a = 0) (m : (kernelModule f).val.obj U) :
     a • m = 0 := by
   have hm : f.hom.app U (SheafOfModules.kerIota (structureModuleMap f) |>.val.app U m) = 0 :=
-    (structureModuleMap_val_app f U _).symm.trans m.2
+    (structureModuleMap_val_app f U _).symm.trans m.property
   apply Subtype.ext
   exact hsq U a _ ha hm
 

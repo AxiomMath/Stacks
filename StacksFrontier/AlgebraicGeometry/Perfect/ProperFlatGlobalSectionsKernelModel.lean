@@ -925,7 +925,7 @@ theorem awayKernelModelEquiv_comp {B B' : Type u} [CommRing B] [CommRing B'] (φ
           (awayKernelModelEquiv g F U hU hUaff hflat u b hP e₀ e₁ M hM D hker φ hgφ hsq v)) =
       awayKernelModelEquiv g F U hU hUaff hflat u b hP e₀ e₁ M hM D hker (ψ.comp φ) (hgφ.map ψ)
         (Stacks.Cech.isPullback_comp_specMap φ ψ f f' f'' g' g'' hsq hsq')
-        ⟨ψ ∘ (v : Fin r → B), comp_mem_ker_mulVecLin_map D φ ψ _ v.2⟩ := by
+        ⟨ψ ∘ (v : Fin r → B), comp_mem_ker_mulVecLin_map D φ ψ _ v.property⟩ := by
   have hsq₁ : IsPullback g' f' f (Spec.map (CommRingCat.ofHom
       ((IsLocalization.Away.lift g hgφ).comp (algebraMap A (Localization.Away g))))) := by
     rwa [IsLocalization.Away.lift_comp]
@@ -939,7 +939,7 @@ theorem awayKernelModelEquiv_comp {B B' : Type u} [CommRing B] [CommRing B'] (φ
     Stacks.Cech.isPullback_comp_specMap _ ψ f f' f'' g' g'' hsq₁ hsq'
   have key := kernelModelEquiv_comp (algebraMap A (Localization.Away g)) F U hU hUaff hflat u b hP
     e₀ e₁ M hM (IsLocalization.Away.lift g hgφ) ψ hsq₁ hsq' hsq'' v'
-    (comp_mem_ker_mulVecLin_map M _ ψ _ v'.2)
+    (comp_mem_ker_mulVecLin_map M _ ψ _ v'.property)
   rw [awayKernelModelEquiv, awayKernelModelEquiv, LinearEquiv.trans_apply,
     LinearEquiv.trans_apply]
   convert key using 1
@@ -950,8 +950,8 @@ theorem awayKernelModelEquiv_comp {B B' : Type u} [CommRing B] [CommRing B'] (φ
       exact Stacks.Cech.isPullback_comp_specMap φ ψ f f' f'' g' g'' hsq hsq')
     hsq''
     (LinearEquiv.ofEq _ _ (hker (ψ.comp φ) (hgφ.map ψ)) ⟨ψ ∘ (v : Fin r → B),
-      comp_mem_ker_mulVecLin_map D φ ψ _ v.2⟩)
-    ⟨ψ ∘ (v' : Fin r → B), comp_mem_ker_mulVecLin_map M _ ψ _ v'.2⟩ rfl
+      comp_mem_ker_mulVecLin_map D φ ψ _ v.property⟩)
+    ⟨ψ ∘ (v' : Fin r → B), comp_mem_ker_mulVecLin_map M _ ψ _ v'.property⟩ rfl
   convert hc using 2
 
 end Away
@@ -987,7 +987,7 @@ theorem exists_away_kernelModel {A : Type u} [CommRing A] [IsNoetherianRing A] {
           Φ (ψ.comp φ) (hg.map ψ)
             (Stacks.Cech.isPullback_comp_specMap φ ψ f f' f'' g' g'' hsq hsq')
             ⟨ψ ∘ (v : Fin r → B), by
-              have hv := v.2
+              have hv := v.property
               rw [LinearMap.mem_ker, Matrix.mulVecLin_apply] at hv ⊢
               funext i
               have h := RingHom.map_mulVec ψ (D.map φ) (v : Fin r → B) i

@@ -371,7 +371,7 @@ theorem universallyClosed_pullback_fst_of_chowCover_of_codimensionZero
           ξ ⤳ v := by
         let Zc : irreducibleComponents ((BigFppfOver.toScheme B S hS).obj X') :=
           ⟨irreducibleComponent v, irreducibleComponent_mem_irreducibleComponents v⟩
-        exact ⟨genericPoints.ofComponent Zc, (genericPoints.ofComponent Zc).2,
+        exact ⟨genericPoints.ofComponent Zc, (genericPoints.ofComponent Zc).property,
           (genericPoints.isGenericPoint_ofComponent Zc).specializes mem_irreducibleComponent⟩
       have h1 : pt ξ ⤳ x' := by
         have h := hξv.map pt.continuous

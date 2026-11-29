@@ -170,20 +170,22 @@ def involutionGluingMap : pullback (p ≫ X.ι ≫ π) (X.ι ≫ π) ⟶ W :=
   (BinaryCofan.IsColimit.desc' (isColimitPullbackCoprod (involutionSplit (p := p) hπ))
     (pullback.fst _ (coprod.inl : Y ⟶ Y ⨿ Y) ≫ pullback.fst _ _)
     (liftInvolutionOverlap _ _ (involutionSplit_inr hπ) ≫
-      ρ ≫ (involutionOverlap σ X p).ι)).1
+      ρ ≫ (involutionOverlap σ X p).ι)).val
 
 /-- The gluing map on the diagonal piece. -/
 lemma involutionGluingMap_inl :
     pullback.fst _ (coprod.inl : Y ⟶ Y ⨿ Y) ≫ involutionGluingMap hπ ρ =
       pullback.fst (involutionSplit (p := p) hπ) (coprod.inl : Y ⟶ Y ⨿ Y) ≫
         pullback.fst _ _ :=
-  (BinaryCofan.IsColimit.desc' (isColimitPullbackCoprod (involutionSplit (p := p) hπ)) _ _).2.1
+  (BinaryCofan.IsColimit.desc' (isColimitPullbackCoprod (involutionSplit (p := p) hπ)) _
+      _).property.1
 
 /-- The gluing map on the exchanged piece. -/
 lemma involutionGluingMap_inr :
     pullback.fst _ (coprod.inr : Y ⟶ Y ⨿ Y) ≫ involutionGluingMap hπ ρ =
       liftInvolutionOverlap _ _ (involutionSplit_inr hπ) ≫ ρ ≫ (involutionOverlap σ X p).ι :=
-  (BinaryCofan.IsColimit.desc' (isColimitPullbackCoprod (involutionSplit (p := p) hπ)) _ _).2.2
+  (BinaryCofan.IsColimit.desc' (isColimitPullbackCoprod (involutionSplit (p := p) hπ)) _
+      _).property.2
 
 /-- The operation on generalized points: a point `a` of `W` and a point `b` of `X` lying over
 the same point of `S` give the point of `W` over `b` obtained by the gluing map. -/

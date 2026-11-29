@@ -165,7 +165,7 @@ private theorem koszul_generator_smul_id_eq_zero
       (HomologicalComplex.extendMap (f i • 𝟙 (Koszul.seqComplex f))
         ComplexShape.embeddingDownNat) 0 := by
     convert hE using 1
-    all_goals simp
+    simp
   have hd := AdicKoszul.Q_map_eq_zero_of_homotopy hE'
   rw [extendMap_smul_id] at hd
   rw [← DerivedCategory.Q.map_id, ← DerivedCategory.Q.map_smul]
@@ -326,7 +326,7 @@ private abbrev S (n : ℕ) : (C A B g).X (E.f n) ⟶ B.X n :=
 
 /-- The projection of the cone onto the term of `A`. -/
 private abbrev P (n : ℕ) : (C A B g).X (E.f (n+1)) ⟶ A.X n :=
-  (mappingCone.fst (extendMap g E)).1.v _ _
+  (mappingCone.fst (extendMap g E)).val.v _ _
       (by simp only [E, ComplexShape.embeddingDownNat_f]; omega) ≫
     (A.extendXIso E rfl).hom
 
@@ -341,17 +341,17 @@ private theorem d_S (n : ℕ) :
     (C A B g).d (E.f (n+1)) (E.f n) ≫ S A B g n =
       P A B g n ≫ g.f n + S A B g (n+1) ≫ B.d (n+1) n := by
   dsimp [S, P]
-  rw [mappingCone.d_snd_v_assoc _ _ _ (by simp only [E, ComplexShape.embeddingDownNat_f]; omega)]
-  simp [extendMap_f _ _ rfl, extend_d_eq B E (i := n+1) (j := n) rfl rfl]
+  rw [mappingCone.d_snd_v_assoc _ _ _ (by omega)]
+  simp [extendMap_f g E (i := n) (i' := -(n : ℤ)) rfl,
+    extend_d_eq B E (i := n+1) (j := n) (i' := -((n : ℤ) + 1)) (j' := -(n : ℤ)) rfl rfl]
 
 private theorem d_P (n : ℕ) :
     (C A B g).d (E.f (n+2)) (E.f (n+1)) ≫ P A B g n =
       -(P A B g (n+1) ≫ A.d (n+1) n) := by
   dsimp [P]
-  rw [mappingCone.d_fst_v_assoc _ _ _ _
-    (by simp only [E, ComplexShape.embeddingDownNat_f]; omega)
-    (by simp only [E, ComplexShape.embeddingDownNat_f]; omega)]
-  simp [extend_d_eq A E (i := n+1) (j := n) rfl rfl]
+  rw [mappingCone.d_fst_v_assoc _ _ _ _ (by omega) (by omega)]
+  simp [extend_d_eq A E (i := n+1) (j := n) (i' := -((n : ℤ) + 1)) (j' := -(n : ℤ)) rfl rfl]
+  rfl
 
 private theorem cmp_comm (n : ℕ) :
     cmp A B g (n+1) ≫ (Stacks.MappingCone.NatIndexed.coneComplex A B g).d (n+1) n =
@@ -409,7 +409,7 @@ private theorem cmp_isIso (n : ℕ) : IsIso (cmp A B g n) := by
     refine ⟨⟨j, ?_, ?_⟩⟩
     · dsimp [cmp, S, j, q]
       simp only [Category.assoc, Iso.hom_inv_id_assoc]
-      apply mappingCone.ext_to q _ 1 (by simp [E])
+      apply mappingCone.ext_to q _ 1 (by simp)
       · exact hzero.eq_of_tgt _ _
       · simp [q]
     · simp [S, j, q]

@@ -431,8 +431,8 @@ private theorem mul_ne_self_of_isEffectiveCartierDivisor [IsIntegral X] {D Q : X
     rw [← IdealSheafData.stalk_mul, hQeq]
   have hmax : IdealSheafData.stalk D x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) :=
     (IdealSheafData.stalk_le_maximalIdeal_iff_mem_support D x).2 hx
-  have hjac : IsLocalRing.maximalIdeal (X.presheaf.stalk x) ≤ Ideal.jacobson ⊥ := by
-    rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+  have hjac : IsLocalRing.maximalIdeal (X.presheaf.stalk x) ≤ Ring.jacobson (X.presheaf.stalk x) :=
+    (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge
   have hsmul : IdealSheafData.stalk Q x ≤
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) • IdealSheafData.stalk Q x := by
     rw [Ideal.smul_eq_mul]
@@ -441,7 +441,7 @@ private theorem mul_ne_self_of_isEffectiveCartierDivisor [IsIntegral X] {D Q : X
     rw [hspan]
     exact ⟨{f}, by simp⟩
   exact stalk_ne_bot_of_isEffectiveCartierDivisor hQ x
-    (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ hfg hsmul hjac)
+    (Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ hfg hsmul hjac)
 
 /-- **Distinct components of a decomposition of the special fibre into integral divisors are
 incomparable.**  If `X_k` has reduced structure `Σ Cᵢ`, with every `Cᵢ` an integral effective
@@ -522,11 +522,11 @@ theorem supportSet_nonempty_of_isIntegral_subscheme (D : X.IdealSheafData)
 /-- **The greatest common divisor of a family over a finite set, read on the subtype of that
 set**; the two divide each other. -/
 theorem gcd_coe_sort {ι : Type*} (s : Finset ι) (m : ι → ℕ) :
-    Finset.univ.gcd (fun x : {x // x ∈ s} => m x.1) = s.gcd m :=
+    Finset.univ.gcd (fun x : {x // x ∈ s} => m x.val) = s.gcd m :=
   Nat.dvd_antisymm
     (Finset.dvd_gcd fun i hi =>
-      Finset.gcd_dvd (f := fun x : {x // x ∈ s} => m x.1) (Finset.mem_univ ⟨i, hi⟩))
-    (Finset.dvd_gcd fun x _ => Finset.gcd_dvd x.2)
+      Finset.gcd_dvd (f := fun x : {x // x ∈ s} => m x.val) (Finset.mem_univ ⟨i, hi⟩))
+    (Finset.dvd_gcd fun x _ => Finset.gcd_dvd x.property)
 
 end Radical
 
@@ -1148,26 +1148,28 @@ private theorem exists_lt_forall_eq_zero_of_radical_eq_prod
   have hdist : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ¬ (C i).supportSet ⊆ (C j).supportSet :=
     fun _ hi _ hj hij => not_supportSet_subset_of_radical_eq_prod s C S.specialFiberIdeal hC
       (fun l _ => hint l) hred hi hj hij
-  have hgcd : Finset.univ.gcd (fun x : {x // x ∈ s} => m x.1) = s.gcd m := gcd_coe_sort s m
-  have hdec' : S.specialFiberIdeal = ∏ x : {x // x ∈ s}, C x.1 ^ m x.1 :=
+  have hgcd : Finset.univ.gcd (fun x : {x // x ∈ s} => m x.val) = s.gcd m := gcd_coe_sort s m
+  have hdec' : S.specialFiberIdeal = ∏ x : {x // x ∈ s}, C x.val ^ m x.val :=
     hdec.trans (Finset.prod_coe_sort s fun i => C i ^ m i).symm
-  have hred' : S.specialFiberIdeal.radical = ∏ x : {x // x ∈ s}, C x.1 :=
+  have hred' : S.specialFiberIdeal.radical = ∏ x : {x // x ∈ s}, C x.val :=
     hred.trans (Finset.prod_coe_sort s C).symm
   obtain ⟨i₀, hi₀, hi₀lt⟩ := hexists
   obtain ⟨x, hxlt, hxdeg⟩ := exists_componentDegree_negativeTwist_neg S
-    (fun x : {x // x ∈ s} => C x.1) (fun x => hsfi x.1 x.2) (fun x => hC x.1 x.2)
-    (fun x => hdim x.1) (fun x => m x.1) (fun x => hm x.1 x.2) (fun x => hint x.1)
-    (fun x y hxy => hdist x.1 x.2 y.1 y.2 fun e => hxy (Subtype.ext e))
-    hdec' hred' (fun x => a x.1) (fun x => ha1 x.1 x.2)
-    (fun x => by simpa only [hgcd] using ha2 x.1 x.2)
+    (fun x : {x // x ∈ s} => C x.val) (fun x => hsfi x.val x.property) (fun x =>
+        hC x.val x.property)
+    (fun x => hdim x.val) (fun x => m x.val) (fun x => hm x.val x.property) (fun x => hint x.val)
+    (fun x y hxy => hdist x.val x.property y.val y.property fun e => hxy (Subtype.ext e))
+    hdec' hred' (fun x => a x.val) (fun x => ha1 x.val x.property)
+    (fun x => by simpa only [hgcd] using ha2 x.val x.property)
     ⟨⟨i₀, hi₀⟩, by simpa only [hgcd] using hi₀lt⟩
     (∏ j ∈ s, C j ^ a j) (isEffectiveCartierDivisor_prod s C a hC)
     (Finset.prod_coe_sort s fun j => C j ^ a j).symm
   rw [hgcd] at hxlt
-  exact ⟨x.1, x.2, hxlt, forall_eq_zero_of_componentDegree_neg S.k (∏ j ∈ s, C j ^ a j) (C x.1)
+  exact ⟨x.val, x.property, hxlt,
+      forall_eq_zero_of_componentDegree_neg S.k (∏ j ∈ s, C j ^ a j) (C x.val)
     (isEffectiveCartierDivisor_prod s C a hC)
-    (fibreSubschemeToSpec S (C x.1) (hsfi x.1 x.2))
-    (isProper_fibreSubschemeToSpec S (C x.1) (hsfi x.1 x.2)) (hdim x.1) (hint x.1)
+    (fibreSubschemeToSpec S (C x.val) (hsfi x.val x.property))
+    (isProper_fibreSubschemeToSpec S (C x.val) (hsfi x.val x.property)) (hdim x.val) (hint x.val)
     hxdeg⟩
 
 /-- **Stacks Project, Tag 0C68** [Artin–Winters, Lemma 2.6].  In Situation

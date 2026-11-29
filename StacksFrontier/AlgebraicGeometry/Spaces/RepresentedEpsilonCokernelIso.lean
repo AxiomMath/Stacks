@@ -36,6 +36,13 @@ the statement that this restriction of derivations is bijective.
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
+attribute [local instance]
+  AlgebraicGeometry.Space.wEqualsLocallyBijective_representedSmallEtale_addCommGrpCat
+attribute [local instance]
+  AlgebraicGeometry.Space.wEqualsLocallyBijective_representedZariski_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

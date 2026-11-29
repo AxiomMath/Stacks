@@ -489,7 +489,7 @@ private lemma exists_basis_of_away_algEquiv (S : NeronSituation) {f : S.A}
 private lemma exists_local_parameters_and_differential_basis
     (S : NeronSituation) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage) :
@@ -549,7 +549,7 @@ differentials are part of a basis of the module of relative differentials. -/
 theorem exists_local_parameters_of_smoothAt
     (S : NeronSituation) (π : S.R)
     (hπ : IsLocalRing.maximalIdeal S.R = Ideal.span ({π} : Set S.R))
-    (hsep : @Algebra.IsSeparableExtension
+    (hsep : @Algebra.IsTranscendentalSeparable
       (IsLocalRing.maximalIdeal S.R).ResidueField
       (IsLocalRing.maximalIdeal S.Λ).ResidueField _ _ S.residueFieldExtension)
     (hsm : Algebra.SmoothAt S.R S.A S.maximalIdealPreimage) :

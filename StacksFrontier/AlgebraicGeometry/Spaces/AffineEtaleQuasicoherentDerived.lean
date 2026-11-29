@@ -129,6 +129,9 @@ those categories are essentially small at `u` because the affine étale site is,
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -352,17 +355,23 @@ instance additive_affineEtaleModuleRestriction :
 
 /-- Restriction of sheaves of modules to the affine charts preserves finite limits, being an
 equivalence. -/
-instance preservesFiniteLimits_affineEtaleModuleRestriction :
+theorem preservesFiniteLimits_affineEtaleModuleRestriction :
     PreservesFiniteLimits (affineEtaleModuleRestriction B S hS F hF) := by
   have := isEquivalence_affineEtaleModuleRestriction B S hS F hF
   infer_instance
 
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteLimits_affineEtaleModuleRestriction
+
 /-- Restriction of sheaves of modules to the affine charts preserves finite colimits, being an
 equivalence. -/
-instance preservesFiniteColimits_affineEtaleModuleRestriction :
+theorem preservesFiniteColimits_affineEtaleModuleRestriction :
     PreservesFiniteColimits (affineEtaleModuleRestriction B S hS F hF) := by
   have := isEquivalence_affineEtaleModuleRestriction B S hS F hF
   infer_instance
+
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_affineEtaleModuleRestriction
 
 /-- **Restriction to the affine charts induces an equivalence of the unbounded derived
 categories** of `𝒪_F`-modules.

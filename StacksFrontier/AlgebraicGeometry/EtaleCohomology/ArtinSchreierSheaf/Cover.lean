@@ -77,10 +77,10 @@ variable {k A g}
 public def fiberRingHom {s : GeometricPoint (Spec (.of A))}
     (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) :
     CommRingCat.of (Ring k g) ⟶ .of s.residueField :=
-  Spec.preimage p.1
+  Spec.preimage p.val
 
 public theorem spec_map_fiberRingHom {s : GeometricPoint (Spec (.of A))}
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) : Spec.map (fiberRingHom p) = p.1 :=
+    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) : Spec.map (fiberRingHom p) = p.val :=
   Spec.map_preimage _
 
 /-- Points of a geometric fibre are determined by their ring homomorphisms. -/
@@ -99,7 +99,7 @@ public theorem fiberRingHom_algebraMap {s : GeometricPoint (Spec (.of A))}
       CommRingCat.ofHom (algebraMap A (Ring k g)) ≫ fiberRingHom q := by
     apply Spec.map_injective
     rw [Spec.map_comp, Spec.map_comp, spec_map_fiberRingHom, spec_map_fiberRingHom]
-    exact p.2.trans q.2.symm
+    exact p.property.trans q.property.symm
   exact congrArg (fun f => f.hom x) h
 
 /-- The action of a translation on the ring homomorphism of a fibre point. -/

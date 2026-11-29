@@ -189,7 +189,7 @@ structure RelativeProjSituation where
   algebra : SheafOfModules.GradedAlgebra.{u, m, u, u + 1}
     (structureRingSheaf site base containsBase space)
   /-- Multiplication of homogeneous sections is commutative. -/
-  mul_comm (i j : ℤ) (U : (SmallEtale site base containsBase space.1)ᵒᵖ)
+  mul_comm (i j : ℤ) (U : (SmallEtale site base containsBase space.obj)ᵒᵖ)
       (a : (algebra.piece i).val.obj U) (b : (algebra.piece j).val.obj U) :
     HEq ((algebra.mul i j).app U a b) ((algebra.mul j i).app U b a)
   /-- The homogeneous pieces of negative degree vanish. -/
@@ -205,7 +205,7 @@ structure RelativeProjSituation where
   need not be an algebraic space over the site: for `S = X = Spec k` and `𝒜 = k[x_i : i ∈ I]`
   with `I` of cardinality at least the cutoff, `Proj(𝒜)` has an affine chart that is not an
   object of the site (Stacks 000P). -/
-  sections_hasCardinalLT (n : ℤ) (U : (SmallEtale site base containsBase space.1)ᵒᵖ) :
+  sections_hasCardinalLT (n : ℤ) (U : (SmallEtale site base containsBase space.obj)ᵒᵖ) :
     HasCardinalLT ↥((algebra.piece n).val.obj U) site.cutoff
 
 attribute [instance] RelativeProjSituation.isQuasicoherent
@@ -310,8 +310,6 @@ theorem holdsOnSurjectiveEtaleChart (Q : MorphismProperty Scheme.{u}) (hQiso : Q
     d.chartHom_etale, d.projToSpace_surjective, d.isPullback.w.symm,
     d.map_projHom_property Q hQiso hQ⟩
 
-set_option synthInstance.maxHeartbeats 100000 in
--- instance search for the `HasPullback` instances of the presheaf pullbacks in the statement
 /-- The projection of the base change of `π` along the chart of the target is, up to the
 canonical isomorphism, the structure morphism of the chart of the source. -/
 private theorem isPullback_pullback_snd :
@@ -574,17 +572,17 @@ def overEquivSchemeOver {T Z T' : BigFppfOver B S hS} (g : Z ⟶ T) (r : T' ⟶ 
     {s : T' ⟶ Z // s ≫ g = r} ≃
       {h : (BigFppfOver.toScheme B S hS).obj T' ⟶ (BigFppfOver.toScheme B S hS).obj Z //
         h ≫ (BigFppfOver.toScheme B S hS).map g = (BigFppfOver.toScheme B S hS).map r} where
-  toFun s := ⟨(BigFppfOver.toScheme B S hS).map s.1, by
-    rw [← CategoryTheory.Functor.map_comp, s.2]⟩
-  invFun h := ⟨Over.homMk (ObjectProperty.homMk h.1) (by
+  toFun s := ⟨(BigFppfOver.toScheme B S hS).map s.val, by
+    rw [← CategoryTheory.Functor.map_comp, s.property]⟩
+  invFun h := ⟨Over.homMk (ObjectProperty.homMk h.val) (by
       apply ObjectProperty.hom_ext
-      change h.1 ≫ (Over.hom Z).hom = (Over.hom T').hom
+      change h.val ≫ (Over.hom Z).hom = (Over.hom T').hom
       have hwg : (BigFppfOver.toScheme B S hS).map g ≫ (Over.hom T).hom = (Over.hom Z).hom :=
         congrArg (fun m => m.hom) (Over.w g)
       have hwr : (BigFppfOver.toScheme B S hS).map r ≫ (Over.hom T).hom = (Over.hom T').hom :=
         congrArg (fun m => m.hom) (Over.w r)
-      rw [← hwg, ← Category.assoc, h.2, hwr]),
-    Over.OverMorphism.ext (ObjectProperty.hom_ext _ h.2)⟩
+      rw [← hwg, ← Category.assoc, h.property, hwr]),
+    Over.OverMorphism.ext (ObjectProperty.hom_ext _ h.property)⟩
   left_inv s := by
     apply Subtype.ext
     apply Over.OverMorphism.ext
@@ -597,8 +595,8 @@ by an isomorphism of its source. -/
 def overEquivOfIso {C : Type*} [Category C] {W T Y Y' : C} (e : Y ≅ Y') {p : Y ⟶ T}
     {p' : Y' ⟶ T} (h : p = e.hom ≫ p') (k : W ⟶ T) :
     {g : W ⟶ Y // g ≫ p = k} ≃ {g : W ⟶ Y' // g ≫ p' = k} where
-  toFun g := ⟨g.1 ≫ e.hom, by rw [Category.assoc, ← h, g.2]⟩
-  invFun g := ⟨g.1 ≫ e.inv, by rw [Category.assoc, h, Iso.inv_hom_id_assoc, g.2]⟩
+  toFun g := ⟨g.val ≫ e.hom, by rw [Category.assoc, ← h, g.property]⟩
+  invFun g := ⟨g.val ≫ e.inv, by rw [Category.assoc, h, Iso.inv_hom_id_assoc, g.property]⟩
   left_inv g := Subtype.ext (by simp)
   right_inv g := Subtype.ext (by simp)
 
@@ -647,13 +645,13 @@ noncomputable def pointEquivOver (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ 
     {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ f} ≃
       {s : T' ⟶ d.fibre T f // s ≫ d.fibreHom T f = r} where
   toFun u := ⟨Yoneda.fullyFaithful.preimage
-      ((d.isPullback T f).lift u.1 (yoneda.map r) u.2), by
+      ((d.isPullback T f).lift u.val (yoneda.map r) u.property), by
     apply Yoneda.fullyFaithful.map_injective
     rw [CategoryTheory.Functor.map_comp, Yoneda.fullyFaithful.map_preimage,
       (d.isPullback T f).lift_snd]⟩
-  invFun s := ⟨yoneda.map s.1 ≫ d.fibreToSpace T f, by
+  invFun s := ⟨yoneda.map s.val ≫ d.fibreToSpace T f, by
     rw [Category.assoc, (d.isPullback T f).w, ← Category.assoc,
-      ← CategoryTheory.Functor.map_comp, s.2]⟩
+      ← CategoryTheory.Functor.map_comp, s.property]⟩
   left_inv u := by
     apply Subtype.ext
     change yoneda.map (Yoneda.fullyFaithful.preimage _) ≫ _ = _
@@ -664,14 +662,14 @@ noncomputable def pointEquivOver (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ 
     rw [Yoneda.fullyFaithful.map_preimage]
     refine (d.isPullback T f).hom_ext ?_ ?_
     · exact (d.isPullback T f).lift_fst _ _ _
-    · rw [(d.isPullback T f).lift_snd, ← CategoryTheory.Functor.map_comp, s.2]
+    · rw [(d.isPullback T f).lift_snd, ← CategoryTheory.Functor.map_comp, s.property]
 
 /-- The section attached to a point of `P` recovers that point along the morphism from the base
 change to `P`. -/
 theorem map_pointEquivOver (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     {T' : BigFppfOver B S hS} (r : T' ⟶ T)
     (u : {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ f}) :
-    yoneda.map (d.pointEquivOver T f r u).1 ≫ d.fibreToSpace T f = u.1 :=
+    yoneda.map (d.pointEquivOver T f r u).val ≫ d.fibreToSpace T f = u.val :=
   congrArg Subtype.val ((d.pointEquivOver T f r).left_inv u)
 
 /-- **The points of `P` over a point of `X` are the sections of the scheme-level relative Proj
@@ -691,8 +689,8 @@ noncomputable def pointEquivProjOver (T : BigFppfOver B S hS) (f : yoneda.obj T 
 theorem pointEquivProjOver_apply (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     {T' : BigFppfOver B S hS} (r : T' ⟶ T)
     (u : {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ f}) :
-    (d.pointEquivProjOver T f r u).1 =
-      (BigFppfOver.toScheme B S hS).map (d.pointEquivOver T f r u).1 ≫ (d.fibreIso T f).hom :=
+    (d.pointEquivProjOver T f r u).val =
+      (BigFppfOver.toScheme B S hS).map (d.pointEquivOver T f r u).val ≫ (d.fibreIso T f).hom :=
   rfl
 
 /-- **The bijection is natural in the test object.** Restricting a point of `P` along
@@ -701,23 +699,23 @@ theorem pointEquivProjOver_apply (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ 
 theorem pointEquivOver_natural (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     {T' T'' : BigFppfOver B S hS} (r : T' ⟶ T) (r' : T'' ⟶ T')
     (u : {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ f}) :
-    d.pointEquivOver T f (r' ≫ r) ⟨yoneda.map r' ≫ u.1, by
-        rw [Category.assoc, u.2, ← Category.assoc, ← CategoryTheory.Functor.map_comp]⟩
-      = ⟨r' ≫ (d.pointEquivOver T f r u).1, by
-        rw [Category.assoc, (d.pointEquivOver T f r u).2]⟩ := by
+    d.pointEquivOver T f (r' ≫ r) ⟨yoneda.map r' ≫ u.val, by
+        rw [Category.assoc, u.property, ← Category.assoc, ← CategoryTheory.Functor.map_comp]⟩
+      = ⟨r' ≫ (d.pointEquivOver T f r u).val, by
+        rw [Category.assoc, (d.pointEquivOver T f r u).property]⟩ := by
   refine (Equiv.eq_symm_apply _).1 ?_
   apply Subtype.ext
-  change yoneda.map r' ≫ u.1 =
-    yoneda.map (r' ≫ (d.pointEquivOver T f r u).1) ≫ d.fibreToSpace T f
+  change yoneda.map r' ≫ u.val =
+    yoneda.map (r' ≫ (d.pointEquivOver T f r u).val) ≫ d.fibreToSpace T f
   rw [CategoryTheory.Functor.map_comp, Category.assoc, map_pointEquivOver]
 
 /-- **The bijection with the sections of the relative Proj is natural in the test object.** -/
 theorem pointEquivProjOver_natural (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     {T' T'' : BigFppfOver B S hS} (r : T' ⟶ T) (r' : T'' ⟶ T')
     (u : {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ f}) :
-    (d.pointEquivProjOver T f (r' ≫ r) ⟨yoneda.map r' ≫ u.1, by
-        rw [Category.assoc, u.2, ← Category.assoc, ← CategoryTheory.Functor.map_comp]⟩).1
-      = (BigFppfOver.toScheme B S hS).map r' ≫ (d.pointEquivProjOver T f r u).1 := by
+    (d.pointEquivProjOver T f (r' ≫ r) ⟨yoneda.map r' ≫ u.val, by
+        rw [Category.assoc, u.property, ← Category.assoc, ← CategoryTheory.Functor.map_comp]⟩).val
+      = (BigFppfOver.toScheme B S hS).map r' ≫ (d.pointEquivProjOver T f r u).val := by
   rw [pointEquivProjOver_apply, pointEquivProjOver_apply,
     congrArg Subtype.val (pointEquivOver_natural d T f r r' u)]
   change (BigFppfOver.toScheme B S hS).map (r' ≫ _) ≫ _ = _
@@ -768,8 +766,8 @@ represents. -/
 theorem pointEquivF1_natural (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X)
     {T' T'' : BigFppfOver B S hS} (r : T' ⟶ T) (r' : T'' ⟶ T')
     (u : {u : yoneda.obj T' ⟶ P // u ≫ π = yoneda.map r ≫ f}) :
-    d.pointEquivF1 TA i hgen rep T f (r' ≫ r) ⟨yoneda.map r' ≫ u.1, by
-        rw [Category.assoc, u.2, ← Category.assoc, ← CategoryTheory.Functor.map_comp]⟩
+    d.pointEquivF1 TA i hgen rep T f (r' ≫ r) ⟨yoneda.map r' ≫ u.val, by
+        rw [Category.assoc, u.property, ← Category.assoc, ← CategoryTheory.Functor.map_comp]⟩
       = (rep T f).pullbackClass ((BigFppfOver.toScheme B S hS).map r')
           (d.pointEquivF1 TA i hgen rep T f r u) := by
   rw [pointEquivF1_apply, pointEquivF1_apply,

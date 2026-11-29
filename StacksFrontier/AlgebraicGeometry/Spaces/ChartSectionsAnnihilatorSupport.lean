@@ -20,6 +20,8 @@ quasi-coherent module is the support of its module of global sections (Stacks 05
   support of `F|_U` lies in `V(J)`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -34,12 +36,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Algebra
 chart restriction supported in `V(J)`.** Let `A` be an étale chart of `X` with affine scheme `U`,
 `F` a quasi-coherent `𝒪_X`-module and `J ⊆ Γ(U, 𝒪_U)` an ideal with `r • s = 0` for all `r ∈ J`
 and `s ∈ F(A)`. Every point of the support of `F|_U` lies in `V(J)`. -/
-theorem isoSpec_mem_zeroLocus_of_mem_supp_restrictToChart (M : Modules.{u, u} B S hS X.1 X.2)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.1) [IsAffine (chartScheme A)]
+theorem isoSpec_mem_zeroLocus_of_mem_supp_restrictToChart (M : Modules.{u, u} B S hS X.obj
+    X.property)
+    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) [IsAffine (chartScheme A)]
     (J : Ideal Γ(chartScheme A, ⊤)) (hJ : ∀ r ∈ J, ∀ s : M.val.obj (op A), r • s = 0)
-    (x : chartScheme A) (hx : x ∈ SheafOfModules.supp (restrictToChart B S hS X.2 M A)) :
+    (x : chartScheme A) (hx : x ∈ SheafOfModules.supp (restrictToChart B S hS X.property M A)) :
     (chartScheme A).isoSpec.hom x ∈ PrimeSpectrum.zeroLocus (J : Set Γ(chartScheme A, ⊤)) := by
-  let F : (chartScheme A).Modules := @id (chartScheme A).Modules (restrictToChart B S hS X.2 M A)
+  let F : (chartScheme A).Modules := @id (chartScheme A).Modules (restrictToChart B S hS
+      X.property M A)
   have : F.IsQuasicoherent := isQuasicoherent_restrictToChart B S hS X M hM A
   have hx' : x ∈ SheafOfModules.supp F := hx
   rw [← mem_support_sections_iff_mem_supp_top] at hx'

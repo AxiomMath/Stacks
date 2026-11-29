@@ -232,7 +232,7 @@ theorem exists_opens_associatedPoints_fiber_specializes {X S : Scheme.{u}} (f : 
   have hfin : (Stacks.Divisors.associatedPoints Fs).Finite := by
     simpa using associatedPoints_inter_finite Fs ⊤ isCompact_univ
   set E : Set X := ι '' {z | z ∈ Stacks.Divisors.associatedPoints Fs ∧ ¬ ι z ⤳ x} with hE
-  have hEfin : E.Finite := (hfin.subset fun z hz => hz.1).image _
+  have hEfin : E.Finite := (hfin.subset (Set.sep_subset _ _)).image _
   refine ⟨⟨(closure E)ᶜ, isClosed_closure.isOpen_compl⟩, ?_, ?_⟩
   · change x ∉ closure E
     rw [← Set.biUnion_of_singleton E, hEfin.closure_biUnion]

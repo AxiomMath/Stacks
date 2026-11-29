@@ -210,11 +210,11 @@ private theorem isTaut_of_isPullback_formalSpectrumInclusion
   obtain ⟨V, p, q, hpb⟩ := hstage i
   obtain ⟨J, e, he⟩ :=
     exists_weakIdeal_of_isPullback_formalSpectrumInclusion B S hS hA hC D E f i V p q hpb
-  have hIJ : I.map f.toRingHom ≤ J.1 :=
+  have hIJ : I.map f.toRingHom ≤ J.val :=
     map_ideal_le_of_formalSpectrum_square B S hS hA D E f i J (e.inv ≫ q)
       (comp_eq_of_map_iso F e _ _ _ _ ξ he hpb.w)
   have hmin (K : Ideal C) (hK : TopologicalRing.IsWeakIdealOfDefinition K)
-      (hIK : I.map f.toRingHom ≤ K) : J.1 ≤ K := by
+      (hIK : I.map f.toRingHom ≤ K) : J.val ≤ K := by
     let k : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K } := ⟨K, hK⟩
     have hIK' := Ideal.map_le_iff_le_comap.mp hIK
     have hk : formalSpectrumInclusion E k ≫ formalSpectrumMap hA f =
@@ -225,12 +225,12 @@ private theorem isTaut_of_isPullback_formalSpectrumInclusion
       (F.preimage (l ≫ F.map e.hom)) ?_
     rw [F.map_preimage, Category.assoc, he]
     exact hpb.lift_fst _ _ hk
-  rw [closure_eq_of_isWeakIdealOfDefinition_least hC (I.map f.toRingHom) J.1
+  rw [closure_eq_of_isWeakIdealOfDefinition_least hC (I.map f.toRingHom) J.val
     (TopologicalRing.closure_map_le_topologicalNilradical f.toRingHom f.continuous I
       (TopologicalRing.le_topologicalNilradical_of_isWeakIdealOfDefinition hI)
       |>.trans' (fun _ hx ↦ subset_closure hx))
-    J.2 hIJ hmin]
-  exact J.2.1
+    J.property hIJ hmin]
+  exact J.property.1
 
 /-- **Stacks 0AN5**, the implication from its condition (1) to its condition (3): if the formal
 spectrum of a continuous homomorphism `φ : A ⟶ C` of weakly admissible topological rings over
@@ -255,7 +255,7 @@ theorem isTaut_of_isRepresentableByAlgebraicSpaces_formalSpectrumMap
   refine isTaut_of_isPullback_formalSpectrumInclusion B S hS hA hC D E f fun I ↦ ?_
   have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (D.stage I))) :=
-    inferInstanceAs (IsAffine (Spec (.of (A ⧸ I.1))))
+    inferInstanceAs (IsAffine (Spec (.of (A ⧸ I.val))))
   obtain ⟨V, p, q, hpb, -, -⟩ :=
     exists_affine_baseChange_of_isRepresentableByAlgebraicSpaces' B S hS
       (formalSpectrumMap hA f) (hasThickeningPresentation_formalSpectrum hC E)

@@ -106,7 +106,7 @@ theorem exists_isTrivial_modulePullback_fst_ι_of_mem_nonvanishingLocus
   have hy : p.base (q.base y) = U.ι.base ((pullback.snd p U.ι).base y) := by
     rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
   rw [hy]
-  exact ((pullback.snd p U.ι).base y).2
+  exact ((pullback.snd p U.ι).base y).property
 
 /-- **A section whose restriction to the fibre vanishes nowhere trivializes the module near the
 fibre.** As `exists_isTrivial_modulePullback_fst_ι_of_mem_nonvanishingLocus`, with the hypothesis

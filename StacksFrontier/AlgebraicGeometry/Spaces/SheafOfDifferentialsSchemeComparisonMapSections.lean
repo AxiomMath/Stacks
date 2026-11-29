@@ -524,7 +524,7 @@ of the scheme, carried across the inverse of the equivalence of the two sites of
 Stacks 03DX (2); the sections over it are where a morphism out of a transported module is read
 when the morphism is restricted to the small Zariski site of the scheme. -/
 abbrev representedOpensObj (C : BigFppfOver B S hS)
-    (O : ((BigFppfOver.toScheme B S hS).obj C).Opens) : SmallEtale B S hS (schemeSpace C).1 :=
+    (O : ((BigFppfOver.toScheme B S hS).obj C).Opens) : SmallEtale B S hS (schemeSpace C).obj :=
   (representedSmallEtaleEquivalence B S hS C).inverse.obj
     (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj C) C.left.property O)
@@ -536,7 +536,7 @@ of the big fppf site to its schemes is faithful, and so is the inclusion of the 
 site into all schemes, so monicity is read off the open immersion. -/
 theorem mono_hom_representedOpensObj (C : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj C).Opens) :
-    Mono (representedOpensObj B S hS C O).1.hom :=
+    Mono (representedOpensObj B S hS C O).obj.hom :=
   have : Mono (((Over.iteratedSliceEquiv C).inverse.obj
       ((BigEtaleOver.IsEtaleOver (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj C) C.left.property).ι.obj
@@ -551,9 +551,9 @@ an étale chart.**  The base-changed chart is the fibre product of the chart alo
 `AlgebraicGeometry.Space.smallBaseChange_isPullback`, and monomorphisms are stable under base
 change. -/
 theorem mono_hom_smallBaseChange {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (T : SmallEtale B S hS Y.1)
-    (hT : Mono T.1.hom) : Mono ((smallBaseChange B S hS f hf).obj T).1.hom :=
-  (hf.isPullback T.1.hom).mono_fst_of_mono hT
+    (hf : yoneda.relativelyRepresentable f.hom) (T : SmallEtale B S hS Y.obj)
+    (hT : Mono T.obj.hom) : Mono ((smallBaseChange B S hS f hf).obj T).obj.hom :=
+  (hf.isPullback T.obj.hom).mono_fst_of_mono hT
 
 /-- **There is at most one morphism of the small étale site of `yoneda.obj U` into the base change
 along `ψ̃` of the chart which a Zariski open of the scheme underlying `V` cuts out.**  This pins
@@ -568,13 +568,13 @@ The structure morphism of the target is a monomorphism, by
 `AlgebraicGeometry.Space.mono_hom_smallBaseChange`, so
 `CategoryTheory.CostructuredArrow.subsingleton_hom_of_mono` applies. -/
 instance subsingleton_hom_smallBaseChange_representedOpensObj (ψ : U ⟶ V)
-    (Z : SmallEtale B S hS (schemeSpace U).1)
+    (Z : SmallEtale B S hS (schemeSpace U).obj)
     (O : ((BigFppfOver.toScheme B S hS).obj V).Opens) :
     Subsingleton (Z ⟶ (smallBaseChange B S hS (representedSpaceMap B S hS ψ)
       (relativelyRepresentable_yoneda_map B S hS ψ)).obj
       (representedOpensObj B S hS V O)) :=
   ⟨fun f g => ObjectProperty.hom_ext _ <|
-    (CostructuredArrow.subsingleton_hom_of_mono yoneda Z.1 _
+    (CostructuredArrow.subsingleton_hom_of_mono yoneda Z.obj _
       (mono_hom_smallBaseChange B S hS (representedSpaceMap B S hS ψ)
         (relativelyRepresentable_yoneda_map B S hS ψ) (representedOpensObj B S hS V O)
         (mono_hom_representedOpensObj B S hS V O))).allEq f.hom g.hom⟩
@@ -602,7 +602,7 @@ site of the represented algebraic space `yoneda.obj C`, transported to the small
 scheme and restricted to its small Zariski site, acts over an open `O` as the morphism itself
 acts over `AlgebraicGeometry.Space.representedOpensObj`. -/
 theorem representedRestrictModule_map_val_app_hom_apply (C : BigFppfOver B S hS)
-    {G G' : Modules.{u, u} B S hS (schemeSpace C).1 (schemeSpace C).2} (k : G ⟶ G')
+    {G G' : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property} (k : G ⟶ G')
     (O : (((BigFppfOver.toScheme B S hS).obj C).Opens)ᵒᵖ)
     (z : (((representedModuleSiteEquivalence B S hS C).inverse ⋙
       _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)

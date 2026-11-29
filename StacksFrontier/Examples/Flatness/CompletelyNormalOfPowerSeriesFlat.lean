@@ -169,7 +169,7 @@ private lemma almostIntegral_mem_maxLocalization
   obtain ⟨s, hsP, hs⟩ :=
     (IsLocalization.algebraMap_mem_map_algebraMap_iff p.primeCompl
       (Localization.AtPrime p) J (Polynomial.C (r * b))).mp (by
-        simpa [I, J, Ideal.map_span] using hsource)
+        simpa only [I, J, Ideal.map_span, Set.image_singleton] using hsource)
   rw [Ideal.mem_span_singleton] at hs
   obtain ⟨g, hg⟩ := hs
   have hs0 : s.coeff 0 ∉ m := by
@@ -253,15 +253,15 @@ private lemma almostIntegral_mem_maxLocalization
       isIntegrallyClosed_of_isLocalization Rm m.primeCompl m.primeCompl_le_nonZeroDivisors
     obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hαint
     obtain ⟨c, d, hy'⟩ := IsLocalization.exists_mk'_eq m.primeCompl y
-    refine ⟨c, d.1, d.2, ?_⟩
+    refine ⟨c, d.val, d.property, ?_⟩
     rw [← hy, ← hy']
     have hspec := congrArg (algebraMap Rm K)
       (IsLocalization.mk'_spec Rm c d)
-    rw [map_mul, ← IsScalarTower.algebraMap_apply R Rm K d.1,
+    rw [map_mul, ← IsScalarTower.algebraMap_apply R Rm K d.val,
       ← IsScalarTower.algebraMap_apply R Rm K c] at hspec
-    have hdK : algebraMap R K d.1 ≠ 0 :=
+    have hdK : algebraMap R K d.val ≠ 0 :=
       IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors
-        (m.primeCompl_le_nonZeroDivisors d.2)
+        (m.primeCompl_le_nonZeroDivisors d.property)
     rw [← div_eq_mul_inv]
     exact (eq_div_iff hdK).2 hspec
 

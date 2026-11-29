@@ -428,7 +428,7 @@ public theorem etale_of_etaleAt_of_two_le_depth_mvPowerSeries (A : Type u) [Comm
     refine (etale_iff_forall_etaleAt _).2 fun w => ?_
     refine (etaleAt_iff_of_isPullback hEsq (Or.inr inferInstance) w).1 (het _ ?_)
     rw [← Scheme.Hom.comp_apply, hEsq.w, Scheme.Hom.comp_apply]
-    exact (Limits.pullback.snd f V.ι w).2
+    exact (Limits.pullback.snd f V.ι w).property
   let WV : FiniteEtaleOver V.toScheme :=
     MorphismProperty.Over.mk ⊤ (Limits.pullback.snd f V.ι) ⟨inferInstance, inferInstance⟩
   have hes := essSurj_finiteEtaleBaseChange_mvPowerSeries A d hd hdepth V hV₁ hV₂

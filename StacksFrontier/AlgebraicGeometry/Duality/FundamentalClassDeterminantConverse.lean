@@ -72,7 +72,7 @@ open scoped TensorProduct
 
 universe u v w x
 
-attribute [local implicit_reducible] structureSheafRing AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 namespace Stacks.Duality
 

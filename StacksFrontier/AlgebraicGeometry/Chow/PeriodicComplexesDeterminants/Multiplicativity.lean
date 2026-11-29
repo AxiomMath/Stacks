@@ -78,8 +78,8 @@ def restrictToRange (f g : M →ₗ[R] M)
     LinearMap.range g →ₗ[R] LinearMap.range g :=
   (f.comp g.range.subtype).codRestrict (LinearMap.range g) (by
     intro x
-    obtain ⟨y, hy⟩ := x.2
-    change f x.1 ∈ LinearMap.range g
+    obtain ⟨y, hy⟩ := x.property
+    change f x.val ∈ LinearMap.range g
     rw [← hy]
     have hfg : f (g y) ∈ LinearMap.range (g ∘ₗ f) := by
       rw [← h]
@@ -150,17 +150,17 @@ private lemma exact_restrictToRange (f g γ : M →ₗ[R] M)
   ext x
   constructor
   · intro hx
-    have hxg : x.1 ∈ LinearMap.ker g := by
+    have hxg : x.val ∈ LinearMap.ker g := by
       change restrictToRange g γ hgf x = 0 at hx
       exact congrArg Subtype.val hx
     rw [hg] at hxg
     rcases hxg with ⟨y, hy⟩
     refine ⟨⟨γ y, ⟨y, rfl⟩⟩, ?_⟩
     apply Subtype.ext
-    change f (γ y) = x.1
+    change f (γ y) = x.val
     simpa [LinearMap.comp_apply] using hy
   · rintro ⟨y, rfl⟩
-    have hy : y.1 ∈ LinearMap.ker (g ∘ₗ f) := hγ ▸ y.2
+    have hy : y.val ∈ LinearMap.ker (g ∘ₗ f) := hγ ▸ y.property
     exact Subtype.ext hy
 
 /-- **Stacks Project, Tag 02PU.** Exactness of `α` followed by `β` on the image of `γ`. -/
@@ -486,7 +486,7 @@ private lemma determinantExactSequenceMap_left_unit
       (by intro x y _; exact Subsingleton.elim _ _)
       Function.surjective_id
       (by rw [LinearMap.exact_iff]; simp) IsFiniteLength.of_subsingleton hN hN emptySequence e
-      emptySequence_symbol_ne_zero he e.1 (by intro i; rfl)
+      emptySequence_symbol_ne_zero he e.val (by intro i; rfl)
     change g _ = _ at hv
     rw [hv]
     congr 1
@@ -605,7 +605,7 @@ private abbrev alphaOnGammaToKerBeta (α β γ : M →ₗ[R] M)
     LinearMap.range γ →ₗ[R] LinearMap.ker β :=
   (α.comp (LinearMap.range γ).subtype).codRestrict (LinearMap.ker β) (by
     intro x
-    rcases LinearMap.mem_range.mp x.2 with ⟨y, hy⟩
+    rcases LinearMap.mem_range.mp x.property with ⟨y, hy⟩
     rw [h.ker_beta_eq_range_alpha_gamma]
     exact ⟨y, by simpa [LinearMap.comp_apply] using congrArg α hy⟩)
 
@@ -647,9 +647,9 @@ theorem periodicDeterminant_mul (α β γ : M →ₗ[R] M)
     rw [h.ker_beta_eq_range_alpha_gamma]
     rintro _ ⟨x, rfl⟩
     exact ⟨γ x, rfl⟩
-  let iAB : A →ₗ[R] B := A.subtype.codRestrict B (fun x => hAB x.2)
-  let iCB : C →ₗ[R] B := C.subtype.codRestrict B (fun x => hCB x.2)
-  let iCF : C →ₗ[R] F := C.subtype.codRestrict F (fun x => hCF x.2)
+  let iAB : A →ₗ[R] B := A.subtype.codRestrict B (fun x => hAB x.property)
+  let iCB : C →ₗ[R] B := C.subtype.codRestrict B (fun x => hCB x.property)
+  let iCF : C →ₗ[R] F := C.subtype.codRestrict F (fun x => hCF x.property)
   let pA : M →ₗ[R] A := (β ∘ₗ γ).codRestrict A (by
     intro x; change (β ∘ₗ γ) x ∈ LinearMap.ker α
     rw [h.ker_alpha_eq_range_beta_gamma]; exact ⟨x, rfl⟩)
@@ -728,11 +728,11 @@ theorem periodicDeterminant_mul (α β γ : M →ₗ[R] M)
       apply (Submodule.Quotient.mk_eq_zero B).mpr
       dsimp only [A, B, C, F]
       rw [h.range_gamma_eq_ker_beta_alpha]
-      have hc' := congrArg (fun z : F => z.1) hc
-      change c.1 = α x at hc'
+      have hc' := congrArg (fun z : F => z.val) hc
+      change c.val = α x at hc'
       change β (α x) = 0
       rw [← hc']
-      exact c.2
+      exact c.property
   have hkerV : LinearMap.ker B.mkQ ≤ LinearMap.ker (C.mkQ.comp α) := by
     intro x hx
     have hxB : x ∈ B := (Submodule.Quotient.mk_eq_zero B).mp hx

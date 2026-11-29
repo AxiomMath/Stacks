@@ -77,12 +77,12 @@ local instance (priority := high) hasPullback_presheaf_Relocalization
 local instance (priority := high) hasProducts_presheaf_Relocalization
     (B : BigFppfSite.{u}) (T : B.Schemes) :
     HasProducts.{0} ((Over T)ᵒᵖ ⥤ Type u) :=
-  fun _ => Limits.functorCategoryHasLimitsOfShape
+  ⟨fun _ => Limits.functorCategoryHasLimitsOfShape⟩
 
 local instance (priority := high) hasProducts_presheaf_u_Relocalization
     (B : BigFppfSite.{u}) (T : B.Schemes) :
     HasProducts.{u} ((Over T)ᵒᵖ ⥤ Type u) :=
-  fun _ => Limits.functorCategoryHasLimitsOfShape
+  ⟨fun _ => Limits.functorCategoryHasLimitsOfShape⟩
 
 local instance (priority := high) hasBinaryProducts_presheaf_Relocalization
     (B : BigFppfSite.{u}) (T : B.Schemes) :
@@ -174,8 +174,8 @@ private noncomputable def fieldPointOverSmallerBase
     Space.FieldValuedPoint B S hS F where
   carrier := p.carrier
   contained := p.contained
-  toBase := p.value.1.1.hom
-  value := p.value.1.2
+  toBase := p.value.val.1.hom
+  value := p.value.val.2
 
 private theorem fieldPointOverLargerBase_dominates
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S S' : Scheme.{u})
@@ -209,16 +209,16 @@ private theorem fieldPointOverSmallerBase_dominates
       (fieldPointOverSmallerBase B S S' hS hS' g F p)
       (fieldPointOverSmallerBase B S S' hS hS' g F q) := by
   obtain ⟨f, hf⟩ := h
-  have hw : f.left ≫ q.value.1.1 = p.value.1.1 :=
-    congrArg (fun z => z.1.1) hf
+  have hw : f.left ≫ q.value.val.1 = p.value.val.1 :=
+    congrArg (fun z => z.val.1) hf
   let f' : (fieldPointOverSmallerBase B S S' hS hS' g F p).siteObject ⟶
       (fieldPointOverSmallerBase B S S' hS hS' g F q).siteObject :=
     Over.homMk f.left hw
   refine ⟨f', ?_⟩
   have hh := congrArg Subtype.val hf
-  have hh' := OverShriek.sigmaMk_eq F q.value.1.2
-    (Over.homMk f.left rfl : Over.mk (f.left ≫ q.value.1.1) ⟶
-      Over.mk q.value.1.1) f' rfl
+  have hh' := OverShriek.sigmaMk_eq F q.value.val.2
+    (Over.homMk f.left rfl : Over.mk (f.left ≫ q.value.val.1) ⟶
+      Over.mk q.value.val.1) f' rfl
   exact eq_of_heq ((Sigma.mk.inj_iff.mp (hh'.symm.trans hh)).2)
 
 private noncomputable def pointsOverLargerBaseEquiv

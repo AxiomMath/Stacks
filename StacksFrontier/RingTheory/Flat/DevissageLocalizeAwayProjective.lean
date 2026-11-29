@@ -147,7 +147,7 @@ public theorem exists_smul_eq_zero_of_injective_localizedModule_map
     simp [LocalizedModule.mkLinearMap_apply, hx]
   have h1 := hinj (h0.trans (map_zero _).symm)
   obtain ⟨t, ht⟩ := (IsLocalizedModule.eq_zero_iff T (LocalizedModule.mkLinearMap T X)).mp h1
-  exact ⟨t, t.2, by rw [algebraMap_smul]; exact ht⟩
+  exact ⟨t, t.property, by rw [algebraMap_smul]; exact ht⟩
 
 /-- **Injectivity of a localized map passes to a further localization.** Let `alpha : X → M` be a
 map of `B`-modules whose kernel is killed by a submonoid `T` of a base ring `R`, and let
@@ -187,7 +187,7 @@ public theorem injective_of_isLocalizedModule_of_exists_mul
           rw [smul_smul, smul_smul]; ring_nf
       _ = 0 := by rw [ht, smul_zero]
   have hw : ((algebraMap R B t * u) * (s' : B)) * (s : B) ∈ T' :=
-    mul_mem (mul_mem hu s'.2) s.2
+    mul_mem (mul_mem hu s'.property) s.property
   have h4 : (⟨_, hw⟩ : T') • x' = (⟨_, hw⟩ : T') • (0 : X') := by
     rw [smul_zero, Submonoid.smul_def]
     calc ((algebraMap R B t * u) * (s' : B) * (s : B)) • x'

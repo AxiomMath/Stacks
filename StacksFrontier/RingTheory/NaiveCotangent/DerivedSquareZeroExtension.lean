@@ -622,12 +622,12 @@ public alias injective_derivedTensorFibre_iff_injective_derivedExtensionScalars 
 
 private lemma exists_nonzero_ext_annihilating
     {A k : Type u} [CommRing A] [Field k] [Algebra A k]
-    (E F : DerivedCategory.Minus (ModuleCat.{u} A)) (ξ : E.1 ⟶ F.1)
+    (E F : DerivedCategory.Minus (ModuleCat.{u} A)) (ξ : E.obj ⟶ F.obj)
     (hξ : ¬ Function.Surjective
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-1)).map
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (algebraMap A k)).functor.map ξ))) :
-    ∃ α : DerivedCategory.Ext F.1
+    ∃ α : DerivedCategory.Ext F.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           ((ModuleCat.restrictScalars (algebraMap A k)).obj
             (ModuleCat.of k (ULift.{u} k)))) 1,
@@ -1029,7 +1029,7 @@ public theorem differentialsBaseChangeMap_injective_of_ker_le_ker_sq
     | tmul c z =>
       rw [LinearMap.lTensor_tmul, Submodule.subtype_apply]
       obtain ⟨y, hy⟩ := (KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange Λ B A h
-        (z : A ⊗[B] KaehlerDifferential Λ B)).mp (LinearMap.mem_ker.mp z.2)
+        (z : A ⊗[B] KaehlerDifferential Λ B)).mp (LinearMap.mem_ker.mp z.property)
       obtain ⟨w, hw⟩ := (RingHom.ker (algebraMap B A)).toCotangent_surjective y
       have hz : (z : A ⊗[B] KaehlerDifferential Λ B) =
           (1 : A) ⊗ₜ[B] KaehlerDifferential.D Λ B (w : B) := by
@@ -1039,7 +1039,7 @@ public theorem differentialsBaseChangeMap_injective_of_ker_le_ker_sq
           (KaehlerDifferential Λ B)) (c ⊗ₜ[A] ((1 : A) ⊗ₜ[B]
             KaehlerDifferential.D Λ B (w : B))) = 0 := by
         rw [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul]
-        exact tmul_D_eq_zero_of_mem_ker_sq Λ c (hI w.2)
+        exact tmul_D_eq_zero_of_mem_ker_sq Λ c (hI w.property)
       exact (TensorProduct.AlgebraTensorModule.cancelBaseChange B A k k
         (KaehlerDifferential Λ B)).map_eq_zero_iff.mp hcancel
   have hzero' : LinearMap.lTensor (R := A) k (LinearMap.ker g).subtype = 0 :=

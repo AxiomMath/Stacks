@@ -68,8 +68,8 @@ public theorem isTrivial_of_nonempty_sections_genericPoint_of_isRegular
     (hK : B.Contains (Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG))
-    (hne : Nonempty (F.1.presheaf.obj (op (genericPointObj B W hW hK)))) :
-    F.1.IsTrivial :=
+    (hne : Nonempty (F.val.presheaf.obj (op (genericPointObj B W hW hK)))) :
+    F.val.IsTrivial :=
   isTrivial_of_nonempty_genericPoint_of_extend_of_local B W hW hreg (n := ⊤) le_top hK G hG
     (fun X _ _ hX _ H _ _ σ hσ => GroupScheme.exists_section_extending_of_regular X hX H σ hσ)
     (fun G' _ _ _ hG' F' w => exists_etale_section_of_torsor B W hW G' hG' F' w) F hne

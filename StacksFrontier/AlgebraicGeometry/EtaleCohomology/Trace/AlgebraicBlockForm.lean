@@ -80,16 +80,16 @@ public theorem mulVec_blockExtend {X : Matrix (Fin r) (Fin r) L}
   ext i
   rw [Matrix.mulVec, dotProduct, ← Fintype.sum_subtype_add_sum_subtype (fun j => d j = t)]
   have h2 : ∑ j : {j // ¬ d j = t}, X i j * blockExtend d t v j = 0 :=
-    Finset.sum_eq_zero fun j _ => by simp [blockExtend, j.2]
+    Finset.sum_eq_zero fun j _ => by simp [blockExtend, j.property]
   rw [h2, add_zero]
   by_cases hi : d i = t
   · simp only [blockExtend, LinearMap.coe_mk, AddHom.coe_mk, dite_eq_left hi, Matrix.mulVec,
       dotProduct, Matrix.toSquareBlock_def, Matrix.of_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [dite_eq_left j.2]
+    rw [dite_eq_left j.property]
   · simp only [blockExtend, LinearMap.coe_mk, AddHom.coe_mk, dite_eq_right hi]
     refine Finset.sum_eq_zero fun j _ => ?_
-    rw [hX i j (fun e => hi (e.trans j.2)), zero_mul]
+    rw [hX i j (fun e => hi (e.trans j.property)), zero_mul]
 
 /-- For a block diagonal family, irreducibility of a block on the coordinate subspace gives
 irreducibility of the diagonal blocks on `L^{block}`. -/
@@ -200,8 +200,8 @@ public theorem exists_finiteDimensional_isGradedUpper_absolutelyIrreducible
   set E := IntermediateField.adjoin k S with hE
   have hint : ∀ x ∈ S, IsIntegral k x := by
     rintro x (⟨ij, rfl⟩ | ⟨ij, rfl⟩)
-    · exact (mem_algebraicClosure_iff.mp (Pm ij.1 ij.2).2).isIntegral
-    · exact (mem_algebraicClosure_iff.mp (Qm ij.1 ij.2).2).isIntegral
+    · exact (mem_algebraicClosure_iff.mp (Pm ij.1 ij.2).property).isIntegral
+    · exact (mem_algebraicClosure_iff.mp (Qm ij.1 ij.2).property).isIntegral
   have hfin : FiniteDimensional k E := IntermediateField.finiteDimensional_adjoin hint
   let PE : Matrix (Fin r) (Fin r) E := fun i j =>
     ⟨((Pm i j : Fb) : K), IntermediateField.subset_adjoin k S (Or.inl ⟨(i, j), rfl⟩)⟩

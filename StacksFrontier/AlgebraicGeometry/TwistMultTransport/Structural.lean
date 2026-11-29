@@ -89,7 +89,6 @@ open scoped TensorProduct
 
 namespace Stacks.AlgebraicGeometry.TwistMultTransport
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 universe u
 

@@ -176,7 +176,7 @@ theorem infDecal_tmul (n : ℕ) (c : C') (E : N (hI := hI) sV tV εbar n) :
     ((infDecal sV tV εbar ε₀ hε₀ n (c ⊗ₜ E) : N (hI := hI) sV tV εbar (n + 1)) :
       Q →ₗ[A'] cech A' C' (n + 1)) =
       ((1 : cech A' C' n) ⊗ₜ[A'] c : cech A' C' n ⊗[A'] C') •
-        postcomp (Th (hκ := hκ) (hC := hC) (I := I) (hI := hI) (face A' C' n 0)) E.1 :=
+        postcomp (Th (hκ := hκ) (hC := hC) (I := I) (hI := hI) (face A' C' n 0)) E.val :=
   K2BC_tmul _ sV tV _ _ _ c E
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
@@ -184,7 +184,7 @@ omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q�
 /-- The plain face `j` applies the face `j.castSucc` of the nerve pointwise. -/
 theorem infFacePlain_apply (n : ℕ) (j : Fin (n + 1)) (E : N (hI := hI) sV tV εbar n) (x : Q) :
     (infFacePlain sV tV εbar n j E : Q →ₗ[A'] cech A' C' (n + 1)) x =
-      face A' C' n j.castSucc (E.1 x) := rfl
+      face A' C' n j.castSucc (E.val x) := rfl
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
   [Module.Flat A' C'] in
@@ -192,7 +192,7 @@ omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q�
 theorem infDecal_tmul_apply (n : ℕ) (c : C') (E : N (hI := hI) sV tV εbar n) (x : Q) :
     ((infDecal sV tV εbar ε₀ hε₀ n (c ⊗ₜ E) : N (hI := hI) sV tV εbar (n + 1)) :
       Q →ₗ[A'] cech A' C' (n + 1)) x =
-      ((1 : cech A' C' n) ⊗ₜ[A'] c : cech A' C' n ⊗[A'] C') * face A' C' n 0 (E.1 x) := by
+      ((1 : cech A' C' n) ⊗ₜ[A'] c : cech A' C' n ⊗[A'] C') * face A' C' n 0 (E.val x) := by
   rw [infDecal_tmul]
   rfl
 
@@ -212,7 +212,7 @@ omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q�
   [Module.Flat A' C'] in
 /-- The codegeneracy applies the codegeneracy of the nerve pointwise. -/
 theorem infCodeg_apply (n : ℕ) (E : N (hI := hI) sV tV εbar (n + 1)) (x : Q) :
-    (infCodeg sV tV εbar n E : Q →ₗ[A'] cech A' C' n) x = codeg A' C' n (E.1 x) := rfl
+    (infCodeg sV tV εbar n E : Q →ₗ[A'] cech A' C' n) x = codeg A' C' n (E.val x) := rfl
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
   [Module.Flat A' C'] in
@@ -394,7 +394,7 @@ face. -/
 theorem infFaceLast_val (n : ℕ) (E : N (hI := hI) sV tV εbar n) :
     (D.infFaceLast sV tV εbar hsV htV hε hb hu hrs hrt n E : Q →ₗ[A'] cech A' C' (n + 1)) =
       D.conjAt sV tV εbar hsV htV hε hb hu (src_rAt (I := I) (hI := hI) hrs n)
-        (tgt_rAt (I := I) (hI := hI) hrt n) (postcomp_mem_K2 sV tV _ (hv_last εbar n) E.2) :=
+        (tgt_rAt (I := I) (hI := hI) hrt n) (postcomp_mem_K2 sV tV _ (hv_last εbar n) E.property) :=
   rfl
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
@@ -403,7 +403,7 @@ omit D in
 /-- The codegeneracy is postcomposition with the codegeneracy of the nerve. -/
 theorem infCodeg_val (n : ℕ) (E : N (hI := hI) sV tV εbar (n + 1)) :
     (infCodeg sV tV εbar n E : Q →ₗ[A'] cech A' C' n) =
-      postcomp (Th (hκ := hκ) (hC := hC) (I := I) (hI := hI) (codeg A' C' n)) E.1 :=
+      postcomp (Th (hκ := hκ) (hC := hC) (I := I) (hI := hI) (codeg A' C' n)) E.val :=
   rfl
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
@@ -425,16 +425,16 @@ theorem infFaceLast_decal (n : ℕ) (c : C') (E : N (hI := hI) sV tV εbar n) :
       (by rw [rAt, rAt, map_top_Th_Th, face_comp_κ n 0 (Nat.zero_le _)])
       (src_rAt (I := I) (hI := hI) hrs (n + 1)) (tgt_rAt (I := I) (hI := hI) hrt (n + 1))
       (postcomp_mem_K2 sV tV _ ((Th_bot_vAt εbar _ _).trans (congrArg (vAt εbar) hf))
-        (postcomp_mem_K2 sV tV _ (hv_last εbar n) E.2)) rfl]
+        (postcomp_mem_K2 sV tV _ (hv_last εbar n) E.property)) rfl]
   refine Eq.trans ?_ (D.conjAt_smul sV tV εbar hsV htV hε hb hu (m := n + 2) _ _
     ((1 : cech A' C' (n + 1)) ⊗ₜ[A'] c : cech A' C' (n + 1) ⊗[A'] C') _)
   refine D.conjAt_congr sV tV εbar hsV htV hε hb hu _ _ _ _ _ _ rfl rfl rfl ?_
   rw [infDecal_tmul]
   refine LinearMap.ext fun x ↦ ?_
   change face A' C' (n + 1) (Fin.last (n + 2)) (((1 : cech A' C' n) ⊗ₜ[A'] c :
-      cech A' C' n ⊗[A'] C') * face A' C' n 0 (E.1 x)) =
+      cech A' C' n ⊗[A'] C') * face A' C' n 0 (E.val x)) =
     ((1 : cech A' C' (n + 1)) ⊗ₜ[A'] c : cech A' C' (n + 1) ⊗[A'] C') *
-      face A' C' (n + 1) 0 (face A' C' n (Fin.last (n + 1)) (E.1 x))
+      face A' C' (n + 1) 0 (face A' C' n (Fin.last (n + 1)) (E.val x))
   exact face_succ_tmul_mul_face_zero n (Fin.last (n + 1)) c _
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
@@ -484,9 +484,9 @@ theorem infCodeg_faceLast_zero (E : N (hI := hI) sV tV εbar 0) :
     rw [map_q_map_top, rAt, map_q_map_top, hrq, map_Th_map_Th]
     exact D.norm_rbar.trans (congrArg G.idt D.w_zero.symm)
   rw [D.postcomp_conjAt sV tV εbar hsV htV hε hb hu (codeg A' C' 0) _ _ _ hf (codeg_comp_vₗ 0)
-    rfl hs ht E.2
+    rfl hs ht E.property
     (LinearMap.ext fun x ↦ AlgHom.congr_fun h1 _)]
-  exact D.conjAt_of_red sV tV εbar hsV htV hε hb hu hs ht hq E.2
+  exact D.conjAt_of_red sV tV εbar hsV htV hε hb hu hs ht hq E.property
 
 omit [Module.FinitePresentation P Ω[P⁄A']] [Module.FinitePresentation Q Ω[Q⁄A']]
   [Module.Flat A' C'] in

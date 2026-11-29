@@ -64,10 +64,6 @@ section Twist
 variable {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 /-- **`𝒪(a) ⊗ 𝒪(b) ≅ 𝒪(c)` on `Proj 𝒮` whenever `a + b = c`**, for `𝒮` generated in degree
 one: Equation 01MO of [Stacks, Tag 01MT], followed by the identification of `𝒪(a + b)` with
 `𝒪(c)`. -/

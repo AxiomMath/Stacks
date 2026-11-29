@@ -118,31 +118,31 @@ theorem comap_symm_mem_minimalPrimes {Q : Ideal B} (hQ : Q ∈ minimalPrimes B) 
 /-- **Minimal primes along `A → A[[t₁, …, t_r]] ≅ B`.** The extension `𝔭 ↦ φ(𝔭) B` is a
 bijection from the minimal primes of `A` onto those of `B`, with inverse the contraction. -/
 def minimalPrimesEquivOfRingEquiv : minimalPrimes A ≃ minimalPrimes B where
-  toFun P := ⟨P.1.map (ofRingEquivC e), by
+  toFun P := ⟨P.val.map (ofRingEquivC e), by
     rw [map_ofRingEquivC]
-    exact Ideal.comap_mem_minimalPrimes_of_ringEquiv e (map_C_mem_minimalPrimes P.2)⟩
-  invFun Q := ⟨Q.1.comap (ofRingEquivC e), by
+    exact Ideal.comap_mem_minimalPrimes_of_ringEquiv e (map_C_mem_minimalPrimes P.property)⟩
+  invFun Q := ⟨Q.val.comap (ofRingEquivC e), by
     rw [comap_ofRingEquivC]
-    exact (map_C_comap_C_of_mem_minimalPrimes (comap_symm_mem_minimalPrimes e Q.2)).1⟩
+    exact (map_C_comap_C_of_mem_minimalPrimes (comap_symm_mem_minimalPrimes e Q.property)).1⟩
   left_inv P := by
     ext1
-    change (P.1.map (ofRingEquivC e)).comap (ofRingEquivC e) = P.1
+    change (P.val.map (ofRingEquivC e)).comap (ofRingEquivC e) = P.val
     rw [comap_ofRingEquivC, map_ofRingEquivC]
     exact (congrArg (Ideal.comap C) (Ideal.comap_comap_ringEquiv_symm e _)).trans
       (comap_C_map_C _)
   right_inv Q := by
     ext1
-    change (Q.1.comap (ofRingEquivC e)).map (ofRingEquivC e) = Q.1
+    change (Q.val.comap (ofRingEquivC e)).map (ofRingEquivC e) = Q.val
     rw [map_ofRingEquivC, comap_ofRingEquivC,
-      (map_C_comap_C_of_mem_minimalPrimes (comap_symm_mem_minimalPrimes e Q.2)).2]
-    exact Ideal.comap_comap_ringEquiv_symm e.symm Q.1
+      (map_C_comap_C_of_mem_minimalPrimes (comap_symm_mem_minimalPrimes e Q.property)).2]
+    exact Ideal.comap_comap_ringEquiv_symm e.symm Q.val
 
 theorem coe_minimalPrimesEquivOfRingEquiv (P : minimalPrimes A) :
-    (minimalPrimesEquivOfRingEquiv e P : Ideal B) = P.1.map (ofRingEquivC e) :=
+    (minimalPrimesEquivOfRingEquiv e P : Ideal B) = P.val.map (ofRingEquivC e) :=
   rfl
 
 theorem coe_minimalPrimesEquivOfRingEquiv_symm (Q : minimalPrimes B) :
-    ((minimalPrimesEquivOfRingEquiv e).symm Q : Ideal A) = Q.1.comap (ofRingEquivC e) :=
+    ((minimalPrimesEquivOfRingEquiv e).symm Q : Ideal A) = Q.val.comap (ofRingEquivC e) :=
   rfl
 
 /-- Localizations at primes matched by a ring isomorphism have the same length. -/
@@ -164,19 +164,19 @@ the versal ring. -/
 @[stacks 0DRC "Spec A[[t₁,…,t_r]] → Spec A induces a bijection on irreducible components \
 preserving multiplicities, which makes the multiplicity independent of the versal ring"]
 theorem length_localization_minimalPrimesEquivOfRingEquiv (P : minimalPrimes A) :
-    letI : P.1.IsPrime := P.2.1.1
-    letI : (minimalPrimesEquivOfRingEquiv e P).1.IsPrime :=
-      (minimalPrimesEquivOfRingEquiv e P).2.1.1
-    Module.length (Localization.AtPrime (minimalPrimesEquivOfRingEquiv e P).1)
-        (Localization.AtPrime (minimalPrimesEquivOfRingEquiv e P).1) =
-      Module.length (Localization.AtPrime P.1) (Localization.AtPrime P.1) := by
-  have : P.1.IsPrime := P.2.1.1
-  have := isPrime_map_C (σ := Fin r) P.2.1.1
-  have : (minimalPrimesEquivOfRingEquiv e P).1.IsPrime :=
-    (minimalPrimesEquivOfRingEquiv e P).2.1.1
-  rw [← length_localization_map_C (r := r) P.1]
-  have hcomap : (minimalPrimesEquivOfRingEquiv e P).1 =
-      (P.1.map C).comap (e : B →+* MvPowerSeries (Fin r) A) := map_ofRingEquivC e P.1
+    letI : P.val.IsPrime := P.property.1.1
+    letI : (minimalPrimesEquivOfRingEquiv e P).val.IsPrime :=
+      (minimalPrimesEquivOfRingEquiv e P).property.1.1
+    Module.length (Localization.AtPrime (minimalPrimesEquivOfRingEquiv e P).val)
+        (Localization.AtPrime (minimalPrimesEquivOfRingEquiv e P).val) =
+      Module.length (Localization.AtPrime P.val) (Localization.AtPrime P.val) := by
+  have : P.val.IsPrime := P.property.1.1
+  have := isPrime_map_C (σ := Fin r) P.property.1.1
+  have : (minimalPrimesEquivOfRingEquiv e P).val.IsPrime :=
+    (minimalPrimesEquivOfRingEquiv e P).property.1.1
+  rw [← length_localization_map_C (r := r) P.val]
+  have hcomap : (minimalPrimesEquivOfRingEquiv e P).val =
+      (P.val.map C).comap (e : B →+* MvPowerSeries (Fin r) A) := map_ofRingEquivC e P.val
   exact length_localization_eq_of_ringEquiv e _ _ hcomap
 
 end MvPowerSeries

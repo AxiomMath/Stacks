@@ -74,8 +74,8 @@ semi-representable objects is a covering if, for every index `j` of the target, 
 def IsSiteCovering (J : Precoverage C) {U V : FormalCoproduct.{w} C} (f : U ⟶ V) : Prop :=
   ∀ j : V.I,
     Presieve.ofArrows
-      (fun i : { i : U.I // f.f i = j } ↦ U.obj i.1)
-      (fun i ↦ f.φ i.1 ≫ eqToHom (congrArg V.obj i.2)) ∈ J (V.obj j)
+      (fun i : { i : U.I // f.f i = j } ↦ U.obj i.val)
+      (fun i ↦ f.φ i.val ≫ eqToHom (congrArg V.obj i.property)) ∈ J (V.obj j)
 
 /-- Covering morphisms of `SR(C, X)` (Stacks Project, Tag 01G3). A morphism of
 semi-representable objects over `X` is a covering if its image in `SR(C)` is a covering. -/
@@ -124,13 +124,13 @@ theorem IsSiteCovering.comp (J : Precoverage C) [J.IsStableUnderComposition]
     (hf : IsSiteCovering J f) (hg : IsSiteCovering J g) : IsSiteCovering J (f ≫ g) := by
   intro k
   have h := Precoverage.comp_mem_coverings (J := J)
-    (fun j : { j : V.I // g.f j = k } ↦ g.φ j.1 ≫ eqToHom (congrArg W.obj j.2)) (hg k)
-    (fun j (i : { i : U.I // f.f i = j.1 }) ↦ f.φ i.1 ≫ eqToHom (congrArg V.obj i.2))
-    (fun j ↦ hf j.1)
+    (fun j : { j : V.I // g.f j = k } ↦ g.φ j.val ≫ eqToHom (congrArg W.obj j.property)) (hg k)
+    (fun j (i : { i : U.I // f.f i = j.val }) ↦ f.φ i.val ≫ eqToHom (congrArg V.obj i.property))
+    (fun j ↦ hf j.val)
   convert h using 1
   refine le_antisymm ?_ ?_
   · rintro Y a ⟨i⟩
-    exact .mk' ⟨⟨f.f i.1, i.2⟩, ⟨i.1, rfl⟩⟩ rfl (by simp)
+    exact .mk' ⟨⟨f.f i.val, i.property⟩, ⟨i.val, rfl⟩⟩ rfl (by simp)
   · rintro Y a ⟨⟨⟨j, hj⟩, ⟨i, hi⟩⟩⟩
     dsimp at hi
     subst j
@@ -155,12 +155,13 @@ base-change axiom of the site. -/
 theorem IsSiteCovering.hasPullback_φ (J : Precoverage C) [J.HasPullbacks]
     {U V W : FormalCoproduct.{w} C} {f : U ⟶ V} (hf : IsSiteCovering J f) (g : W ⟶ V)
     (i : Function.Pullback f.f g.f) :
-    HasPullback (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2)) (g.φ i.1.2) := by
-  have := J.hasPullbacks_of_mem (g.φ i.1.2) (hf (g.f i.1.2))
+    HasPullback (f.φ i.val.1 ≫ eqToHom (congrArg V.obj i.property)) (g.φ i.val.2) := by
+  have := J.hasPullbacks_of_mem (g.φ i.val.2) (hf (g.f i.val.2))
   exact Presieve.hasPullback (R := Presieve.ofArrows
-      (fun a : { a : U.I // f.f a = g.f i.1.2 } ↦ U.obj a.1)
-      (fun a ↦ f.φ a.1 ≫ eqToHom (congrArg V.obj a.2)))
-    (g.φ i.1.2) (Presieve.ofArrows.mk (⟨i.1.1, i.2⟩ : { a : U.I // f.f a = g.f i.1.2 }))
+      (fun a : { a : U.I // f.f a = g.f i.val.2 } ↦ U.obj a.val)
+      (fun a ↦ f.φ a.val ≫ eqToHom (congrArg V.obj a.property)))
+    (g.φ i.val.2) (Presieve.ofArrows.mk
+        (⟨i.val.1, i.property⟩ : { a : U.I // f.f a = g.f i.val.2 }))
 
 /-- The componentwise fibre product of a covering morphism of `SR(C)` with any morphism to its
 target, built from fibre product squares of the components, projects by a covering onto the
@@ -168,18 +169,18 @@ second factor. -/
 theorem IsSiteCovering.pullbackFormalCoproduct_snd (J : Precoverage C)
     [J.IsStableUnderBaseChange] {U V W : FormalCoproduct.{w} C} (f : U ⟶ V) (g : W ⟶ V)
     (P : ∀ i : Function.Pullback f.f g.f,
-      PullbackCone (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2)) (g.φ i.1.2))
+      PullbackCone (f.φ i.val.1 ≫ eqToHom (congrArg V.obj i.property)) (g.φ i.val.2))
     (hP : ∀ i, IsLimit (P i)) (hf : IsSiteCovering J f) :
     IsSiteCovering J (pullbackFormalCoproduct.snd f g P) := by
   intro k
   change Presieve.ofArrows
-    (fun i : { i : Function.Pullback f.f g.f // i.1.2 = k } ↦ (P i.1).pt)
-    (fun i ↦ (P i.1).snd ≫ eqToHom (congrArg W.obj i.2)) ∈ _
+    (fun i : { i : Function.Pullback f.f g.f // i.val.2 = k } ↦ (P i.val).pt)
+    (fun i ↦ (P i.val).snd ≫ eqToHom (congrArg W.obj i.property)) ∈ _
   have h := Precoverage.mem_coverings_of_isPullback (J := J)
-    (fun a : { a : U.I // f.f a = g.f k } ↦ f.φ a.1 ≫ eqToHom (congrArg V.obj a.2))
-    (hf (g.f k)) (g.φ k) (P := fun a ↦ (P ⟨(a.1, k), a.2⟩).pt)
-    (fun a ↦ (P ⟨(a.1, k), a.2⟩).snd) (fun a ↦ (P ⟨(a.1, k), a.2⟩).fst)
-    (fun a ↦ (IsPullback.of_isLimit (hP ⟨(a.1, k), a.2⟩)).flip)
+    (fun a : { a : U.I // f.f a = g.f k } ↦ f.φ a.val ≫ eqToHom (congrArg V.obj a.property))
+    (hf (g.f k)) (g.φ k) (P := fun a ↦ (P ⟨(a.val, k), a.property⟩).pt)
+    (fun a ↦ (P ⟨(a.val, k), a.property⟩).snd) (fun a ↦ (P ⟨(a.val, k), a.property⟩).fst)
+    (fun a ↦ (IsPullback.of_isLimit (hP ⟨(a.val, k), a.property⟩)).flip)
   convert h using 1
   refine le_antisymm ?_ ?_
   · rintro Y a ⟨⟨⟨⟨i, k'⟩, hi⟩, hk⟩⟩
@@ -237,9 +238,10 @@ with the components of any other morphism to the same target exist. -/
 theorem IsSiteCoveringOver.hasPullback_φ (J : Precoverage C) [J.HasPullbacks] {X : C}
     {U V W : FormalCoproduct.{w} (Over X)} {f : U ⟶ V} (hf : IsSiteCoveringOver J f)
     (g : W ⟶ V) (i : Function.Pullback f.f g.f) :
-    HasPullback (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2)) (g.φ i.1.2) := by
+    HasPullback (f.φ i.val.1 ≫ eqToHom (congrArg V.obj i.property)) (g.φ i.val.2) := by
   have h := IsSiteCovering.hasPullback_φ J hf ((mapFormalCoproduct (Over.forget X)).map g) i
-  have : HasPullback (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2)).left (g.φ i.1.2).left := by
+  have : HasPullback (f.φ i.val.1 ≫
+      eqToHom (congrArg V.obj i.property)).left (g.φ i.val.2).left := by
     rw [Over.comp_left, Over.eqToHom_left]
     exact h
   exact hasPullback_over_of_hasPullback_left _ _
@@ -265,12 +267,13 @@ theorem IsSiteCoveringOver.of_isPullback (J : Precoverage C) [J.HasIsos]
   rw [← h.isoIsPullback_hom_snd _ _ hc]
   refine (IsSiteCoveringOver.of_isIso J _).comp J ?_
   have hsq : ∀ i : Function.Pullback f.f g.f,
-      IsPullback (pullback.fst (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2)) (g.φ i.1.2)).left
-        (pullback.snd (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2)) (g.φ i.1.2)).left
-        ((f.φ i.1.1).left ≫ eqToHom (congrArg (fun j ↦ (V.obj j).left) i.2))
-        (g.φ i.1.2).left := fun i ↦ by
-    have := (IsPullback.of_hasPullback (f.φ i.1.1 ≫ eqToHom (congrArg V.obj i.2))
-      (g.φ i.1.2)).map (Over.forget X)
+      IsPullback (pullback.fst (f.φ i.val.1 ≫ eqToHom (congrArg V.obj i.property))
+          (g.φ i.val.2)).left
+        (pullback.snd (f.φ i.val.1 ≫ eqToHom (congrArg V.obj i.property)) (g.φ i.val.2)).left
+        ((f.φ i.val.1).left ≫ eqToHom (congrArg (fun j ↦ (V.obj j).left) i.property))
+        (g.φ i.val.2).left := fun i ↦ by
+    have := (IsPullback.of_hasPullback (f.φ i.val.1 ≫ eqToHom (congrArg V.obj i.property))
+      (g.φ i.val.2)).map (Over.forget X)
     simpa only [Over.forget_map, Over.comp_left, Over.eqToHom_left] using this
   exact IsSiteCovering.pullbackFormalCoproduct_snd J
     ((mapFormalCoproduct (Over.forget X)).map f) ((mapFormalCoproduct (Over.forget X)).map g)

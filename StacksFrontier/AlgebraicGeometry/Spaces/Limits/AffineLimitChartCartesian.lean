@@ -104,8 +104,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_AffineLimitChartCartesian :
@@ -133,15 +131,15 @@ morphism to the spectrum of a ring of global functions. -/
 theorem yonedaEquiv_comp_specMapOfGlobalHom_yonedaSpace (W : BigFppfOver B S hS)
     (A : Type u) [CommRing A] (ψ : A →+* Γ((BigFppfOver.toScheme B S hS).obj W, ⊤))
     (V : SmallEtale B S hS (yoneda.obj W)) :
-    yonedaEquiv (V.1.hom ≫ (yonedaEquiv.symm (specMapOfGlobalHom A ψ) :
+    yonedaEquiv (V.obj.hom ≫ (yonedaEquiv.symm (specMapOfGlobalHom A ψ) :
         yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))) =
       specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS
           (yonedaSpace B S hS W) V).comp
         ((globalFunctionsAffineEquiv B S hS (yonedaSpace B S hS W) W
           (Iso.refl _)).symm.toRingHom.comp ψ)) := by
-  obtain ⟨v, hv⟩ : ∃ v, yoneda.map v = V.1.hom :=
-    ⟨yoneda.preimage V.1.hom, Functor.map_preimage _ _⟩
-  have hpre : yoneda.preimage V.1.hom = v := by rw [← hv]; exact Functor.preimage_map _
+  obtain ⟨v, hv⟩ : ∃ v, yoneda.map v = V.obj.hom :=
+    ⟨yoneda.preimage V.obj.hom, Functor.map_preimage _ _⟩
+  have hpre : yoneda.preimage V.obj.hom = v := by rw [← hv]; exact Functor.preimage_map _
   have hcomp : ((globalFunctionsChartRestriction B S hS (yonedaSpace B S hS W) V).comp
         ((globalFunctionsAffineEquiv B S hS (yonedaSpace B S hS W) W
           (Iso.refl _)).symm.toRingHom.comp ψ))

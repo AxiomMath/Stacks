@@ -124,7 +124,7 @@ theorem mem_assPrimes_of_disjoint {p : Ideal R} (hp : p ∈ assPrimes R M)
     have hsr : (s : R) * r ∈ Ideal.torsionOf R M m := by
       rw [Ideal.mem_torsionOf_iff, mul_smul, ← Submonoid.smul_def]
       exact hs
-    exact (hpr.mem_or_mem hsr).resolve_left (Set.disjoint_left.mp hS s.2)
+    exact (hpr.mem_or_mem hsr).resolve_left (Set.disjoint_left.mp hS s.property)
   · rw [Ideal.mem_torsionOf_iff] at hr ⊢
     rw [← map_smul, hr, map_zero]
 
@@ -199,13 +199,13 @@ theorem mem_assPrimes_of_map_mem_assPrimes_atPrime (hfg : p.FG)
   obtain ⟨G, hG⟩ := hfg
   have hkill : ∀ g : G, ∃ c : p.primeCompl, (c : R) • (g : R) • m = 0 := by
     intro g
-    have hg : (g : R) ∈ p := hG ▸ Ideal.subset_span g.2
+    have hg : (g : R) ∈ p := hG ▸ Ideal.subset_span g.property
     have : f ((g : R) • m) = 0 := by rw [map_smul]; exact (hfm g).mpr hg
     obtain ⟨c, hc⟩ := (IsLocalizedModule.eq_zero_iff p.primeCompl f).mp this
     exact ⟨c, hc⟩
   choose c hc using hkill
   set t : R := ∏ g : G, (c g : R) with ht
-  have htp : t ∈ p.primeCompl := Submonoid.prod_mem _ fun g _ => (c g).2
+  have htp : t ∈ p.primeCompl := Submonoid.prod_mem _ fun g _ => (c g).property
   refine ⟨hpr, t • m, le_antisymm (fun r hr => ?_) ?_⟩
   · rw [Ideal.mem_torsionOf_iff, smul_smul] at hr
     exact (hpr.mem_or_mem (hle _ hr)).resolve_right htp

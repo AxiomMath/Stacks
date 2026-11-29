@@ -45,9 +45,6 @@ results genuinely cannot be stated with Situation 0GT4's hypothesis in place of 
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe u
@@ -422,7 +419,8 @@ the pullback of `I` along a morphism of ringed spaces, and in the comparison of 
 public noncomputable def derivedEtaOfRegular (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪) [Mono ι]
     (hregl : IsLocallyGeneratedByRegular X ι) :
     DerivedCategory (SheafOfModules.{u} Oₓ) ⥤ DerivedCategory (SheafOfModules.{u} Oₓ) :=
-  let := Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
+  let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I :=
+    Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
   derivedEta X I ι (torsionFreeResolutions_of_isLocallyGeneratedByRegular X I ι hregl)
 
 /-- **Stacks Project, Tag 0F8Q.**  In Situation 0GT4, on an object of `D(O_X)` represented by a
@@ -432,10 +430,12 @@ assumes the torsion-free resolutions is `derivedEta_iso`. -/
 @[stacks 0F8Q "the comparison with the chain-level décalage"]
 public noncomputable def derivedEtaOfRegular_iso (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪)
     [Mono ι] (hregl : IsLocallyGeneratedByRegular X ι) :
-    letI := Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
+    letI : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I :=
+      Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
     torsionFreeToDerived X ι ⋙ derivedEtaOfRegular X I ι hregl ≅
       etaFunctor X I ι ⋙ DerivedCategory.Q :=
-  let := Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
+  let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I :=
+    Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
   derivedEta_iso X I ι (torsionFreeResolutions_of_isLocallyGeneratedByRegular X I ι hregl)
 
 /-- **Stacks Project, Tag 0F8Q.**  In Situation 0GT4 the derived décalage is additive.  The
@@ -444,7 +444,8 @@ form of this statement that assumes the torsion-free resolutions is `derivedEta_
 public instance derivedEtaOfRegular_additive (I : SheafOfModules.{u} Oₓ) (ι : I ⟶ 𝒪) [Mono ι]
     (hregl : IsLocallyGeneratedByRegular X ι) :
     (derivedEtaOfRegular X I ι hregl).Additive :=
-  let := Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
+  let : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Oₓ).property I :=
+    Stacks.IdealTorsion.isInvertible_of_isLocallyGeneratedByRegular X ι hregl
   derivedEta_additive X I ι (torsionFreeResolutions_of_isLocallyGeneratedByRegular X I ι hregl)
 
 end Stacks.IdealTorsion.Eta

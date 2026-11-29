@@ -582,7 +582,7 @@ def chartLiftProj : ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).toScheme ⟶
     (((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι ≫ r) (by
       rintro _ ⟨x, rfl⟩
       have hx : r.base (((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι.base x) ∈
-          (relativeProj A).toBase ⁻¹ᵁ U := x.2
+          (relativeProj A).toBase ⁻¹ᵁ U := x.property
       rw [← D.chartData.chart_range U hU] at hx
       obtain ⟨z, -, hz⟩ := hx
       exact ⟨z, hz⟩)
@@ -680,10 +680,10 @@ theorem chartFamily_toFun
   have hxU := component_eq_resPiece_of_heq U.ι_image_top x y hx
   have hW : (⊤ : Opens ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).toScheme.carrier) ≤
       ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι ⁻¹ᵁ ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U) :=
-    fun z _ => z.2
+    fun z _ => z.property
   have h : (⊤ : Opens ((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).toScheme.carrier) ≤
       (((r ≫ (relativeProj A).toBase) ⁻¹ᵁ U).ι ≫ r) ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) :=
-    fun z _ => z.2
+    fun z _ => z.property
   have h3 : (⊤ : (AlgebraicGeometry.Proj (A.grading U)).Opens) ≤
       (relativeProj A).chart U hU ⁻¹ᵁ ((relativeProj A).toBase ⁻¹ᵁ U) := by
     let := D.chartData.chart_isOpenImmersion U hU

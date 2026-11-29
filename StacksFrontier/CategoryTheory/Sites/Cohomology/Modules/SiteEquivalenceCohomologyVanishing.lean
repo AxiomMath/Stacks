@@ -34,11 +34,6 @@ that `Hⁿ(C, 𝒪) = 0` exactly when `Hⁿ(C', 𝒪') = 0`.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 universe u v r w
 
 variable {C : Type u} [Category.{v} C] {C' : Type u} [Category.{v} C']

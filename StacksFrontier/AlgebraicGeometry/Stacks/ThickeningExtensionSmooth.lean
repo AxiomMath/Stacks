@@ -60,7 +60,7 @@ functor of chosen lifts of `x` and a functor `G`: the comparison isomorphism `φ
 followed by the chosen lift of `x` along `a`. -/
 noncomputable def twoFibreProductToObj
     (w : TwoFibreProductOver (Over.forget U) q p (liftFunctor p hp U x) G) :
-    G.obj w.y ⟶ x.1 :=
+    G.obj w.y ⟶ x.val :=
   w.iso.inv ≫ TwoFibreProductOver.TwoYonedaPair.chosenHom hp x w.x
 
 /-- The morphisms to `x` attached to the objects of the 2-fibre product are natural. -/

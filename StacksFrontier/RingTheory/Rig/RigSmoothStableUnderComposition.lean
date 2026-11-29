@@ -495,9 +495,9 @@ differential annihilates `H⁻¹ = ker d`: an element of the kernel is `σ` of `
 private lemma smul_H₁_eq_zero_of_section {M : Type*} [AddCommGroup M] [Module S M] {r : ℕ}
     {d : M →ₗ[S] (Fin r → S)} {a : S} {σ : (Fin r → S) →ₗ[S] M}
     (hneg : ∀ y, σ (d y) = a • y) (z : H₁ (TwoTerm.ofFree d)) : a • z = 0 := by
-  have hz : d z.1 = 0 := LinearMap.mem_ker.mp z.2
-  have hval : a • z.1 = 0 :=
-    ((hneg z.1).symm.trans (congrArg σ hz)).trans (map_zero σ)
+  have hz : d z.val = 0 := LinearMap.mem_ker.mp z.property
+  have hval : a • z.val = 0 :=
+    ((hneg z.val).symm.trans (congrArg σ hz)).trans (map_zero σ)
   exact Subtype.ext (by simpa using hval)
 
 /-- The same section annihilates `H⁰ = coker d`: `a • w` is `d (σ w)`. -/

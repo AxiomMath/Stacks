@@ -106,7 +106,7 @@ namespace SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
@@ -319,7 +319,7 @@ theorem isGradedFlat_and_isKFlat_toposDGPullback_obj
 quasi-isomorphism: the cone is flat, K-flat and acyclic, and its tensor product is the cone of the
 tensored homomorphism. -/
 private theorem quasiIso_tensorFunctorData_map_of_isGradedFlat_and_isKFlat
-    {X : AlgebraicGeometry.RingedTopos.{u, u, u}}
+    {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
     {𝒜 𝒜' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
@@ -521,9 +521,9 @@ end DGPullback
 
 section Tags
 
-attribute [local instance] AlgebraicGeometry.RingedTopos.hasSheafCompose_forget₂_ringCat
+attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}} (f : RingedToposHom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
   {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
   {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)

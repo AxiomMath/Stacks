@@ -74,6 +74,10 @@ sheaves of `ℱ[0]` are `ℱ` and zero, hence coherent, and for a proper `f` eve
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
@@ -200,15 +204,15 @@ theorem finsum_eq_sum_range {M : Type*} [AddCommMonoid M] (g : ℕ → M) (N : �
 /-- The degrees `0, …, N − 1`, as a subtype of `ℤ` and as a subtype of `ℕ`. -/
 def intIccEquivNatRange (N : ℕ) :
     {i : ℤ // i ∈ Finset.Icc (0 : ℤ) ((N : ℤ) - 1)} ≃ {n : ℕ // n ∈ Finset.range N} where
-  toFun i := ⟨i.1.toNat, by
-    have hi := Finset.mem_Icc.mp i.2
+  toFun i := ⟨i.val.toNat, by
+    have hi := Finset.mem_Icc.mp i.property
     simp only [Finset.mem_range]
     omega⟩
-  invFun n := ⟨(n.1 : ℤ), by
-    refine Finset.mem_Icc.mpr ⟨by exact_mod_cast Nat.zero_le n.1, ?_⟩
-    have hn := Finset.mem_range.mp n.2
-    exact_mod_cast (show (n.1 : ℤ) ≤ (N : ℤ) - 1 by omega)⟩
-  left_inv i := Subtype.ext (Int.toNat_of_nonneg (Finset.mem_Icc.mp i.2).1)
+  invFun n := ⟨(n.val : ℤ), by
+    refine Finset.mem_Icc.mpr ⟨by exact_mod_cast Nat.zero_le n.val, ?_⟩
+    have hn := Finset.mem_range.mp n.property
+    exact_mod_cast (show (n.val : ℤ) ≤ (N : ℤ) - 1 by omega)⟩
+  left_inv i := Subtype.ext (Int.toNat_of_nonneg (Finset.mem_Icc.mp i.property).1)
   right_inv n := Subtype.ext rfl
 
 /-- A sum over `ℤ` whose terms vanish in negative degrees and from `N` on is the sum of its
@@ -231,7 +235,7 @@ theorem finsum_int_eq_nat_of_bounds {M : Type*} [AddCommMonoid M] (g : ℤ → M
           (Finset.sum_attach (Finset.Icc (0 : ℤ) ((N : ℤ) - 1)) fun i => g i).symm
       _ = ∑ n : {n : ℕ // n ∈ Finset.range N}, g (n : ℤ) :=
           Fintype.sum_equiv (intIccEquivNatRange N) _ _ fun i =>
-            congrArg g (Int.toNat_of_nonneg (Finset.mem_Icc.mp i.2).1).symm
+            congrArg g (Int.toNat_of_nonneg (Finset.mem_Icc.mp i.property).1).symm
       _ = _ := Finset.sum_attach (Finset.range N) fun n => g (n : ℤ)
   exact hs.trans (heq.trans hn.symm)
 

@@ -180,11 +180,11 @@ theorem exists_opens_isRegularImmersion_of_factors_of_split (i : Z ⟶ Y) (j : Y
   have hY : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian j
   have hzW' : z ∈ W ⊓ U := ⟨hzW, hzU⟩
   have hregW' : IsRegularImmersion ((W ⊓ U).ι ≫ i) :=
-    isRegularImmersion_comp_of_isOpenImmersion_le (W ⊓ U).ι i (fun w => w.2.1) hregW
+    isRegularImmersion_comp_of_isOpenImmersion_le (W ⊓ U).ι i (fun w => w.property.1) hregW
   have hji' : ∃ U' : (W ⊓ U).toScheme.Opens, (⟨z, hzW'⟩ : (W ⊓ U).toScheme) ∈ U' ∧
       IsRegularImmersion (U'.ι ≫ (((W ⊓ U).ι ≫ i) ≫ j)) :=
     ⟨⊤, trivial, isRegularImmersion_comp_of_isOpenImmersion_le
-      ((⊤ : (W ⊓ U).toScheme.Opens).ι ≫ (W ⊓ U).ι) (i ≫ j) (fun w => w.1.2.2) hregU⟩
+      ((⊤ : (W ⊓ U).toScheme.Opens).ι ≫ (W ⊓ U).ι) (i ≫ j) (fun w => w.val.property.2) hregU⟩
   exact ⟨⟨W, hzW, hregW⟩, (exists_opens_isRegularImmersion_of_split ((W ⊓ U).ι ≫ i) j
     (isSplitExactConormalSequence_of_isRegularImmersion ((W ⊓ U).ι ≫ i) j hregW')
     ⟨z, hzW'⟩ hji').2⟩

@@ -3,6 +3,7 @@ module
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.ApproximationSteps
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.BigFppfSite
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Affine charts of an inverse limit of algebraic spaces at a stage

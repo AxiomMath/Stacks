@@ -50,6 +50,8 @@ formal pullback is determined by its two components,
 * [Stacks Project, Tag 0888](https://stacks.math.columbia.edu/tag/0888)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

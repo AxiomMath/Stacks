@@ -90,7 +90,7 @@ theorem isPullback_common :
 
 /-! ### The chart diagrams of the cube -/
 
-variable (d : ChartDiagram B S hS V'.1 (pushout i f).1 g.hom)
+variable (d : ChartDiagram B S hS V'.obj (pushout i f).obj g.hom)
 
 /-- The chart diagram `W_V ⟶ W'_Y` over `V ⟶ Y`. -/
 abbrev cubeTargetDiagram :=
@@ -143,7 +143,7 @@ theorem cube_pushC_raw (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartS
 
 /-! ### The ring maps of the cube -/
 
-variable (W : SmallEtale B S hS V'.1)
+variable (W : SmallEtale B S hS V'.obj)
 
 /-- The restriction from `W_V` to `W_U`. -/
 abbrev cubeED := cubeTargetRestrict (commonToTarget i f g) (targetRestriction i f g)
@@ -156,7 +156,7 @@ abbrev cubeEC' := cubeAmbientRestrict (commonToTarget i f g) (targetRestriction 
   (rep_commonToAmbient i f g hi) (rep_ambientRestriction i f g hi hf)
   (rep_commonTargetComp i f g hi hf) (rep_commonAmbientComp i f g hi hf) W
 
-variable (Wy : SmallEtale B S hS (pushout i f).1)
+variable (Wy : SmallEtale B S hS (pushout i f).obj)
 
 /-- The restriction from `W'_Y` to `W'_X`. -/
 abbrev cubeTB := cubeAmbientRestrict i (pushout.inl i f) f (pushout.inr i f)
@@ -203,45 +203,45 @@ abbrev cubeFDiagram :=
 
 /-- The chart `W'_X` is the base change of `W'_{X'}` along `i`. -/
 theorem cube_isPullback_i :
-    IsPullback (yoneda.map (cubeIDiagram i f hi hf Wy).g) ((rep_i_inl i f hi hf).fst Wy.1.hom)
-      ((rep_inl i f hi hf).fst Wy.1.hom) i.hom := by
+    IsPullback (yoneda.map (cubeIDiagram i f hi hf Wy).g) ((rep_i_inl i f hi hf).fst Wy.obj.hom)
+      ((rep_inl i f hi hf).fst Wy.obj.hom) i.hom := by
   have e : yoneda.map (cubeIDiagram i f hi hf Wy).g ≫
-      yoneda.map ((rep_inl i f hi hf).snd Wy.1.hom) =
-      yoneda.map ((rep_i_inl i f hi hf).snd Wy.1.hom) :=
+      yoneda.map ((rep_inl i f hi hf).snd Wy.obj.hom) =
+      yoneda.map ((rep_i_inl i f hi hf).snd Wy.obj.hom) :=
     (yoneda.map_comp _ _).symm.trans (congrArg (fun k => yoneda.map k)
       (targetDiagram_g_comp _ _ _ _ _ Wy))
-  have hbig := ((rep_i_inl i f hi hf).isPullback Wy.1.hom).flip
+  have hbig := ((rep_i_inl i f hi hf).isPullback Wy.obj.hom).flip
   rw [← e] at hbig
   exact IsPullback.of_right hbig (cubeIDiagram i f hi hf Wy).comm.symm
-    ((rep_inl i f hi hf).isPullback Wy.1.hom).flip
+    ((rep_inl i f hi hf).isPullback Wy.obj.hom).flip
 
 /-- The chart `W'_X` is the base change of `W'_Y` along `f`. -/
 theorem cube_isPullback_f :
-    IsPullback (yoneda.map (cubeFDiagram i f hi hf Wy).g) ((rep_i_inl i f hi hf).fst Wy.1.hom)
-      ((rep_inr i f hi hf).fst Wy.1.hom) f.hom := by
+    IsPullback (yoneda.map (cubeFDiagram i f hi hf Wy).g) ((rep_i_inl i f hi hf).fst Wy.obj.hom)
+      ((rep_inr i f hi hf).fst Wy.obj.hom) f.hom := by
   have e : yoneda.map (cubeFDiagram i f hi hf Wy).g ≫
-      yoneda.map ((rep_inr i f hi hf).snd Wy.1.hom) =
-      yoneda.map ((rep_i_inl i f hi hf).snd Wy.1.hom) :=
+      yoneda.map ((rep_inr i f hi hf).snd Wy.obj.hom) =
+      yoneda.map ((rep_i_inl i f hi hf).snd Wy.obj.hom) :=
     (yoneda.map_comp _ _).symm.trans (congrArg (fun k => yoneda.map k)
       (ambientDiagram_g_comp _ _ _ _ _ _ _ _ _ Wy))
   have e' : (i ≫ pushout.inl i f).hom = f.hom ≫ (pushout.inr i f).hom :=
     congrArg (fun k : X ⟶ pushout i f => k.hom) (pushout.condition (f := i) (g := f))
-  have hbig₀ := ((rep_i_inl i f hi hf).isPullback Wy.1.hom).flip
+  have hbig₀ := ((rep_i_inl i f hi hf).isPullback Wy.obj.hom).flip
   rw [← e] at hbig₀
   have hbig : IsPullback (yoneda.map (cubeFDiagram i f hi hf Wy).g ≫
-      yoneda.map ((rep_inr i f hi hf).snd Wy.1.hom)) ((rep_i_inl i f hi hf).fst Wy.1.hom)
-      Wy.1.hom (f.hom ≫ (pushout.inr i f).hom) :=
+      yoneda.map ((rep_inr i f hi hf).snd Wy.obj.hom)) ((rep_i_inl i f hi hf).fst Wy.obj.hom)
+      Wy.obj.hom (f.hom ≫ (pushout.inr i f).hom) :=
     IsPullback.of_iso hbig₀ (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
       ((Category.comp_id _).trans (e'.trans (Category.id_comp _).symm))
   exact IsPullback.of_right hbig (cubeFDiagram i f hi hf Wy).comm.symm
-    ((rep_inr i f hi hf).isPullback Wy.1.hom).flip
+    ((rep_inr i f hi hf).isPullback Wy.obj.hom).flip
 
 /-- The two routes `W'_X ⟶ W'` through `W'_{X'}` and through `W'_Y` agree. -/
-theorem cube_hw₀ : (cubeIDiagram i f hi hf Wy).g ≫ (rep_inl i f hi hf).snd Wy.1.hom =
-    (cubeFDiagram i f hi hf Wy).g ≫ (rep_inr i f hi hf).snd Wy.1.hom :=
+theorem cube_hw₀ : (cubeIDiagram i f hi hf Wy).g ≫ (rep_inl i f hi hf).snd Wy.obj.hom =
+    (cubeFDiagram i f hi hf Wy).g ≫ (rep_inr i f hi hf).snd Wy.obj.hom :=
   (targetDiagram_g_comp _ _ _ _ _ Wy).trans (ambientDiagram_g_comp _ _ _ _ _ _ _ _ _ Wy).symm
 
 /-! ### The two side faces over `Γ(W_U)` -/
@@ -376,8 +376,8 @@ theorem cube_surj (hWy : IsAffine (chartScheme d.V)) :
     Function.Surjective (cubeTA' i f hi hf d.V) := by
   have hci : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (cubeIDiagram i f hi hf d.V).g) :=
-    hi.isClosedImmersion.property ((rep_inl i f hi hf).fst d.V.1.hom)
-      ((rep_i_inl i f hi hf).fst d.V.1.hom) (cubeIDiagram i f hi hf d.V).g
+    hi.isClosedImmersion.property ((rep_inl i f hi hf).fst d.V.obj.hom)
+      ((rep_i_inl i f hi hf).fst d.V.obj.hom) (cubeIDiagram i f hi hf d.V).g
       (cube_isPullback_i i f hi hf d.V).flip
   have haff : IsAffine (chartScheme ((smallBaseChange B S hS (pushout.inl i f)
       (rep_inl i f hi hf)).obj d.V)) :=
@@ -405,10 +405,10 @@ theorem isMilnorCube_chart (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (ch
         (rep_ambientRestriction i f g hi hf) d.U)
       (cubeED i f g hi hf d.U) (cubeEC' i f g hi hf d.U) where
   base := by
-    have hb := pushout_isPullback_appTop B S hS i f hi hf d.V.1.hom
-      ((isEtale_iff_presheaf_of_yoneda B S hS d.V.1.hom).2 d.V.property)
-      ((rep_inl i f hi hf).isPullback d.V.1.hom).flip
-      ((rep_inr i f hi hf).isPullback d.V.1.hom).flip
+    have hb := pushout_isPullback_appTop B S hS i f hi hf d.V.obj.hom
+      ((isEtale_iff_presheaf_of_yoneda B S hS d.V.obj.hom).2 d.V.property)
+      ((rep_inl i f hi hf).isPullback d.V.obj.hom).flip
+      ((rep_inr i f hi hf).isPullback d.V.obj.hom).flip
       (cube_isPullback_i i f hi hf d.V) (cube_isPullback_f i f hi hf d.V)
       (cube_hw₀ i f hi hf d.V)
     exact hb

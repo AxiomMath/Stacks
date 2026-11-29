@@ -37,8 +37,6 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-! ### `legTail` is invertible -/
 
@@ -157,7 +155,7 @@ variable {S S' : Scheme.{u}} (A : SheafGradedAlgebra S) (g : S' ⟶ S)
 
 /-- Tag 01MY's comparison map of the graded ring map of sections is an isomorphism. -/
 instance isIso_twistMap_chartMap (V : baseChangeBasis g) (n : ℤ) :
-    IsIso (twistMap (A.grading (affOf V).1) ((A.pullback g).grading V.1) (chartMap A g V) n) :=
+    IsIso (twistMap (A.grading (affOf V).val) ((A.pullback g).grading V.val) (chartMap A g V) n) :=
   isIso_twistMap_sectionBaseChange A g (baseOpen V) (siteOf V) (le_baseOpen V) n
 
 end Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist

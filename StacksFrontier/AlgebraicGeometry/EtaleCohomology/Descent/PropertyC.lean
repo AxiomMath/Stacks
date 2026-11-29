@@ -172,7 +172,7 @@ Local quasi-finiteness enters through the discreteness of the fibres of `g`. -/
 @[sga "3 V 7.3" "partial"]
 private lemma exists_opens_isolating_fiber {U X : Scheme.{u}} (g : U ⟶ X)
     [LocallyQuasiFinite g] (u : U) :
-    ∃ W : U.Opens, u ∈ W.1 ∧ ∀ z ∈ W.1, g z = g u → z = u := by
+    ∃ W : U.Opens, u ∈ W.carrier ∧ ∀ z ∈ W.carrier, g z = g u → z = u := by
   have hiso : IsOpen ({g.asFiber u} : Set (g.fiber (g u))) := isOpen_discrete _
   let e := g.fiberHomeo (g u)
   let F : Set U := g ⁻¹' {g u}
@@ -216,7 +216,7 @@ private lemma exists_etale_dominating_at_point
   let hu' : U' := ⟨u, huW⟩
   have huniq : ∀ z : U', g' z = g' hu' → z = hu' := by
     intro z hz
-    exact Subtype.ext (hsingle z.1 z.2 hz)
+    exact Subtype.ext (hsingle z.val z.property hz)
   have hRange : IsOpen (Set.range g'.base) := g'.isOpenMap.isOpen_range
   obtain ⟨Tset, hTset, himage⟩ := hf.isInducing.image_eq_isOpen_inter_range hRange
   let T : Y.Opens := ⟨Tset, hTset⟩
@@ -247,7 +247,7 @@ private lemma exists_etale_dominating_at_point
     have hxy : f x = v y := by
       have hp := congrArg (fun k : pullback f v ⟶ Y => k p) pullback.condition
       simpa [x, y] using hp
-    have hyT : v y ∈ Tset := y.2
+    have hyT : v y ∈ Tset := y.property
     have hximage : f x ∈ f.base '' Set.range g'.base := by
       rw [himage]
       exact ⟨by simpa [hxy] using hyT, ⟨x, rfl⟩⟩

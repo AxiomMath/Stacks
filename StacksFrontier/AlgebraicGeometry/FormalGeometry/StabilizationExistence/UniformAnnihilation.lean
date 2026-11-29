@@ -149,11 +149,10 @@ private theorem closure_diff_zeroLocus_subset
   have hIc := PrimeSpectrum.isClosed_zeroLocus (I : Set A)
   have hQc := PrimeSpectrum.isClosed_zeroLocus (Q : Set A)
   have hclosed : IsClosed[constructibleTopology (PrimeSpectrum A)]
-      (PrimeSpectrum.zeroLocus (Q : Set A) \ PrimeSpectrum.zeroLocus (I : Set A)) := by
-    apply @IsClosed.inter (PrimeSpectrum A) _ _ (constructibleTopology _)
-    · exact hQc.isClosed_constructibleTopology
-    · exact ((NoetherianSpace.isCompact _).isClopen_constructibleTopology
-        hIc.isOpen_compl).1
+      (PrimeSpectrum.zeroLocus (Q : Set A) \ PrimeSpectrum.zeroLocus (I : Set A)) :=
+    @IsClosed.sdiff (PrimeSpectrum A) _ _ (constructibleTopology _)
+      hQc.isClosed_constructibleTopology
+      ((NoetherianSpace.isCompact _).isClopen_constructibleTopology_of_isClosed hIc).2
   intro x hx
   obtain ⟨y, hy, hyx⟩ :=
     mem_closure_iff_exists_specializes_of_isClosed_constructibleTopology hclosed hx

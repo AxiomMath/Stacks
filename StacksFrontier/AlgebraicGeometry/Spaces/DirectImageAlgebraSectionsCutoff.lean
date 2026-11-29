@@ -68,9 +68,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- **A bound on the sections of a sheaf over every étale scheme chart passes to its direct
 image**, along an arbitrary morphism of algebraic spaces. -/
 theorem mk_sections_smallEtaleDirectImage_lt_of_forall {X Y : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (P : Sheaf (SmallEtale.topology B S hS X.1) (Type u)) {κ : Cardinal.{u}}
-    (hP : ∀ W : SmallEtale B S hS X.1, #(P.obj.obj (op W)) < κ)
-    (V : SmallEtale B S hS Y.1) :
+    (f : X ⟶ Y) (P : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) {κ : Cardinal.{u}}
+    (hP : ∀ W : SmallEtale B S hS X.obj, #(P.obj.obj (op W)) < κ)
+    (V : SmallEtale B S hS Y.obj) :
     #(((smallEtaleDirectImage B S hS f).obj P).obj.obj (op V)) < κ := by
   obtain ⟨W, W', a, b, ⟨e⟩⟩ :=
     exists_smallEtaleDirectImageChartEqualizerEquiv B S hS f P V

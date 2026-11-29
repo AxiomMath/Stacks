@@ -87,7 +87,7 @@ theorem grading_degreeZero_eq_bot : ∀ i : ℤ, i ≠ 0 → (degreeZero R S).gr
 /-- A central element of `S` is a central cocycle of degree zero of `degreeZero R S`. -/
 theorem isCentralCocycle_degreeZero (s : Subalgebra.center R S) :
     IsCentralCocycle (E := degreeZero R S) (s : S) where
-  comm b := (Subalgebra.mem_center_iff.1 s.2 b).symm
+  comm b := (Subalgebra.mem_center_iff.1 s.property b).symm
   mem := by
     rw [(degreeZero R S).grading_zero_eq_top (grading_degreeZero_eq_bot S)]
     exact Submodule.mem_top
@@ -118,7 +118,7 @@ theorem centerDerived_app_regularObj (s : Subalgebra.center R S) :
   congr 1
   refine Hom.ext (LinearMap.ext fun x => ?_)
   rw [centralSMul_toFun_apply, regularMulLeft_toFun_apply]
-  exact Subalgebra.mem_center_iff.1 s.2 x
+  exact Subalgebra.mem_center_iff.1 s.property x
 
 /-- The central action is faithful on the regular module. -/
 theorem eq_zero_of_centerDerived_app_regularObj (s : Subalgebra.center R S)
@@ -139,11 +139,6 @@ theorem _root_.CategoryTheory.CatCenter.app_eq_conj_of_iso {C : Type*} [Category
     (z : CatCenter C) {X Y : C} (e : X ≅ Y) : z.app X = e.hom ≫ z.app Y ≫ e.inv := by
   have h : e.hom ≫ z.app Y = z.app X ≫ e.hom := z.naturality e.hom
   rw [← Category.assoc, h, Category.assoc, e.hom_inv_id, Category.comp_id]
-
-/-- The zero element of the centre vanishes at every object. -/
-theorem _root_.CategoryTheory.CatCenter.zero_app' {C : Type*} [Category C] [Preadditive C]
-    (X : C) : (0 : CatCenter C).app X = 0 :=
-  rfl
 
 /-- Two central elements which agree at an object agree at every isomorphic object. -/
 theorem _root_.CategoryTheory.CatCenter.app_eq_app_of_iso {C : Type*} [Category C]
@@ -213,7 +208,7 @@ private theorem isCentralCocycle_truncatedElement
     IsCentralCocycle (truncatedElement Q w) :=
   DGCategory.HomRepresentation.isCentralCocycle_algebraHom_symm _ _
     (Subtype.ext (homogeneousMapDifferential_centralSMulHomogeneous _ Q))
-    (fun n g => Subtype.ext (homogeneousMapComp_centralSMulHomogeneous _ Q n g.1))
+    (fun n g => Subtype.ext (homogeneousMapComp_centralSMulHomogeneous _ Q n g.val))
 
 /-- The element of `E = End(Q)` given by right multiplication by `w`. -/
 private def endElement (Q : DifferentialGradedModule.{u, u, u} (degreeZero R T))
@@ -282,7 +277,7 @@ private theorem mem_center_of_isCentralCocycle {S : Type u} [Ring S] [Algebra R 
   obtain ⟨y, hy⟩ := hθ.2 (((degreeZero R S).cohomologyZeroEquiv
     (grading_degreeZero_eq_bot S)).symm s)
   induction y using Quotient.ind with | _ a => ?_
-  have ha : θ.toAlgebraHom (a.1 : E'.A) = s := by
+  have ha : θ.toAlgebraHom (a.val : E'.A) = s := by
     have h := congrArg ((degreeZero R S).cohomologyZeroEquiv (grading_degreeZero_eq_bot S)) hy
     rw [Equiv.apply_symm_apply, DifferentialGradedAlgebra.Hom.cohomologyMap_mk] at h
     exact h
@@ -340,7 +335,7 @@ theorem exists_derivedEquivalence_carries_center (S : Type u) [Ring S] [Algebra 
           (regularModule Y)) ≅
         (toHomotopyCategory Z ⋙ (quasiIsomorphisms' Z).Q).obj N.rightModule :=
       fun N => derivedTensorIsoOfLeftOrthogonal N (regularModule _)
-        (leftOrthogonal_acyclic_toHomotopyCategory_regularModule _) (tensorRegularIso N).1
+        (leftOrthogonal_acyclic_toHomotopyCategory_regularModule _) (tensorRegularIso N).val
     let rthinv : Eth.inverse.obj (regularObj S) ≅ (toHomotopyCategory _ ⋙
         (quasiIsomorphisms' _).Q).obj (regularModule _) :=
       Eth.inverse.mapIso (key (DifferentialGraded.Bimodule.regular θ)).symm ≪≫
@@ -377,7 +372,7 @@ theorem exists_derivedEquivalence_carries_center (S : Type u) [Ring S] [Algebra 
         (isCentralCocycle_degreeZero T w) fun y => ?_
       rw [endomorphism_leftMultiplication]
       change (endomorphismAlgebraHom (degreeZero R T) Q 0 ((endomorphismAlgebraHom
-        (degreeZero R T) Q 0).symm (centralSMulHomogeneous _ Q))).1 y = _
+        (degreeZero R T) Q 0).symm (centralSMulHomogeneous _ Q))).val y = _
       rw [LinearEquiv.apply_symm_apply]
       rfl
     have hEps : CatCenter.Carries Eps.functor (derivedCentralSMul hr') (derivedCentralSMul hr) := by
@@ -422,7 +417,7 @@ theorem nonempty_centerAlgEquiv_of_derivedEquivalence (S T : Type u) [Ring S] [A
     refine (centerDerived S s).app_eq_zero_of_iso_of_app_eq_zero
       (Φ₂.counitIso.app (regularObj S)).symm ?_
     change (centerDerived S s).app (Φ₂.functor.obj (Φ₂.inverse.obj (regularObj S))) = 0
-    rw [← hβ s, hβs, map_zero, CatCenter.zero_app', Functor.map_zero]
+    rw [← hβ s, hβs, map_zero, CatCenter.app_zero, Functor.map_zero]
   have hinj : Function.Injective α := by
     rw [injective_iff_map_eq_zero]
     intro w hw
@@ -430,7 +425,7 @@ theorem nonempty_centerAlgEquiv_of_derivedEquivalence (S T : Type u) [Ring S] [A
     refine (centerDerived T w).app_eq_zero_of_iso_of_app_eq_zero
       (Φ.counitIso.app (regularObj T)).symm ?_
     change (centerDerived T w).app (Φ.functor.obj (Φ.inverse.obj (regularObj T))) = 0
-    rw [← hα w, hw, map_zero, CatCenter.zero_app', Functor.map_zero]
+    rw [← hα w, hw, map_zero, CatCenter.app_zero, Functor.map_zero]
   have hsurj : Function.Surjective α := by
     intro s
     let ξ := CatCenter.transport Φ (centerDerived S s)

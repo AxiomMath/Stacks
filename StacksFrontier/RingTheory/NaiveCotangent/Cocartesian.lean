@@ -80,7 +80,6 @@ attribute [local instance] HasDerivedCategory.standard
 
 section
 
-set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 private lemma tensorCotangentHom_injective_of_flat_quotient
@@ -118,9 +117,9 @@ private lemma tensorCotangentHom_injective_of_flat_quotient
     refine ⟨fun ⟨y, hy⟩ => ?_, fun hx => ⟨I.toCotangent ⟨x, hx⟩, rfl⟩⟩
     obtain ⟨y, rfl⟩ := I.toCotangent_surjective y
     rw [Ideal.toCotangent_to_quotient_square] at hy
-    change Ideal.Quotient.mk (I ^ 2) y.1 = Ideal.Quotient.mk (I ^ 2) x at hy
+    change Ideal.Quotient.mk (I ^ 2) y.val = Ideal.Quotient.mk (I ^ 2) x at hy
     rw [Ideal.Quotient.eq] at hy
-    simpa using I.sub_mem y.2 (Ideal.pow_le_self two_ne_zero hy)
+    simpa using I.sub_mem y.property (Ideal.pow_le_self two_ne_zero hy)
   exact LinearMap.lTensor_injective_of_exact_of_flat q hq
     (I.cotangentToQuotientSquare.restrictScalars R)
     I.cotangentToQuotientSquare_injective he T
@@ -206,7 +205,7 @@ private lemma cotangent_generators_liftBaseChange_injective_of_flat_target
       Algebra.Extension.Cotangent.map f ∘ₗ
         (Algebra.Extension.Cotangent.map (P.toExtension.toBaseChange T)).liftBaseChange
           (T ⊗[R] S) := by
-    rw [LinearMap.liftBaseChange_comp, ← Algebra.Extension.Cotangent.map_comp]
+    rw [LinearMap.comp_liftBaseChange, ← Algebra.Extension.Cotangent.map_comp]
   rw [hcomp]
   exact hf.comp (cotangent_liftBaseChange_bijective_of_flat_target P.toExtension T).1
 
@@ -248,7 +247,7 @@ lemma cotangent_intrinsic_baseChange_cycle_injective_of_flat
     apply Subtype.ext
     have hc : Algebra.Extension.Cotangent.map q ∘ₗ f =
         (Algebra.Extension.Cotangent.map (q.comp b)).liftBaseChange S' := by
-      rw [LinearMap.liftBaseChange_comp, ← Algebra.Extension.Cotangent.map_comp]
+      rw [LinearMap.comp_liftBaseChange, ← Algebra.Extension.Cotangent.map_comp]
     change (Algebra.Extension.Cotangent.map q ∘ₗ f) x = 0
     rw [hc, ← cotangent_maps_agree_on_tensored_cycles h (q.comp b) x hx]
     exact hfx
@@ -265,8 +264,6 @@ open scoped ChangeOfRings
 section
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option backward.defeqAttrib.useBackward true
 
 private lemma fromExtendScalars_one_tmul
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
@@ -341,7 +338,6 @@ private lemma exists_map_double
   refine ⟨{ f := φ, comm' := fun i j hij => (hc i j hij).symm }, ?_, ?_⟩ <;>
     simp [φ, hne.symm]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma quasiIso_of_cycle_boundaries
     {R : Type*} [CommRing R] {S T : ShortComplex (ModuleCat R)} (f : S ⟶ T)
     (hinj : ∀ x : S.X₂, S.g x = 0 → f.τ₂ x ∈ LinearMap.range T.f.hom →
@@ -777,8 +773,6 @@ section Statement
 attribute [local instance] Algebra.TensorProduct.rightAlgebra ULift.algebra'
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option backward.defeqAttrib.useBackward true
 
 /-- Extension of scalars along `B → B'` of a lifted `B`-module `M`, as an additive equivalence
 with the base change `B' ⊗[B] M`. -/

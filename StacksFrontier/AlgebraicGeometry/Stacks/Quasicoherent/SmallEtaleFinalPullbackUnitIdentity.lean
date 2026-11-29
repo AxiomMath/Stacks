@@ -261,8 +261,6 @@ public theorem smallEtalePullbackFactoredCompIso_id_left {Y : B.Scheme} (b : X â
 
 /-! ### The identity law on sections over the final object -/
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis in the final `simpa` over sheaves of modules exceeds the default budget
 /-- **The characterisation of
 `AlgebraicGeometry.SmallEtale.smallEtaleModulePullbackIdIso`**: its direct image, after the unit,
 is the inverse of the identification of the direct image with the identity.  This is

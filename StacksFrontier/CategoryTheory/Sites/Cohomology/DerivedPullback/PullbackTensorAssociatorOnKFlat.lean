@@ -136,7 +136,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section OneTopos
 
-variable (W : RingedTopos.{u, u, u})
+variable (W : RingedSite.{u, u, u})
   [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).obj M).Additive]
@@ -169,7 +169,7 @@ end OneTopos
 
 section OneToposFlat
 
-variable (W : RingedTopos.{u, u, u})
+variable (W : RingedSite.{u, u, u})
   [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).obj M).Additive]
@@ -200,7 +200,7 @@ section Bridges
 attribute [local instance] monoidalModules symmetricModules
   monoidalPreadditiveModules monoidalClosedModules hasTensorModules monoidalComplexes
 
-variable (Z : RingedTopos.{u, u, u})
+variable (Z : RingedSite.{u, u, u})
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).Additive]
@@ -256,7 +256,7 @@ end Bridges
 
 section Models
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

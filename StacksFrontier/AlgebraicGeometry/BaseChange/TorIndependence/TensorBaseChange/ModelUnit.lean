@@ -308,7 +308,7 @@ theorem squareTermComparison_tmul (X : ModuleCat.{u} A) (s : R')
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       (algebraMap R R')).isLeftDerived
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-      (algebraMap A A')).isLeftDerived).2.2.1 X s m
+      (algebraMap A A')).isLeftDerived).2.property.1 X s m
 
 /-- The map `(R₀ ⊗_R X) ⊗_{R₀} F^0 ⟶ A' ⊗_A X` given by the augmentation `F^0 ⟶ R'` followed by
 the comparison `R' ⊗_R X ⟶ A' ⊗_A X` of the square, as a map of `R₀`-modules. -/

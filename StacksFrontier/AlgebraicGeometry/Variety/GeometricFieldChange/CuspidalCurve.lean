@@ -227,7 +227,7 @@ private theorem irreducible_X_sq_sub_C_X_pow_sub_C (K : Type*) [Field K] (c : K)
   apply (Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map
     (R := Polynomial K) (K := RatFunc K) hmonic).2
   simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X]
-  exact X_pow_sub_C_irreducible_of_prime Nat.prime_two
+  exact irreducible_X_pow_sub_C_of_prime Nat.prime_two
     (by simpa using ratFunc_X_pow_sub_C_not_square p K c hp)
 
 private theorem baseChangedEquation_isDomain (K : Type*) [Field K] (c : K)
@@ -303,7 +303,7 @@ private noncomputable def curveRing_baseChangeEquiv (L : Type*) [Field L]
       rw [MvPolynomial.algebraTensorAlgEquiv_tmul]
       simp
     rw [show e₁ (algebraMap B (B ⊗[k] L) (curveEquation p)) = f' by
-      simp [curveEquation, f', he₁]]
+      rw [he₁]; simp [curveEquation, f']]
   exact (Algebra.TensorProduct.comm k L (B ⧸ I)).toRingEquiv.trans <|
     (Algebra.TensorProduct.quotientTensorEquiv (R := k) (S := k) (T := L)
       (A := B) I).toRingEquiv.trans (Ideal.quotientEquiv _ _ e₁ heI.symm)

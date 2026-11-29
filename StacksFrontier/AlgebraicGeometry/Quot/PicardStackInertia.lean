@@ -178,7 +178,7 @@ comparison `(X_{𝟙 U})^* ≅ 𝟭` of Stacks 03LU. -/
 def Vertical.iso (hc : ModulePushforwardCoherence B S hS) {A : PicardObject s}
     (v : A.Vertical) : A.lineBundle ≅ A.lineBundle :=
   (unitComparison hc A).symm ≪≫
-    ((baseChangeMapComparison s.f v.2).app A.lineBundle).symm ≪≫ asIso v.1.fibre
+    ((baseChangeMapComparison s.f v.property).app A.lineBundle).symm ≪≫ asIso v.val.fibre
 
 end PicardObject
 
@@ -229,11 +229,12 @@ site of an algebraic space.
 
 On sections this is the statement of Stacks 0375 that an automorphism of an invertible module on
 `Z` is an invertible global function on `Z`. -/
-def autStructureMulEquivAut (Z : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS Z.1 Z.2)
+def autStructureMulEquivAut (Z : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS Z.obj
+    Z.property)
     (hL : IsInvertibleModule Z L) : Aut (structureModule Z) ≃* Aut L :=
   haveI := hL
-  Stacks.SheafOfModules.autUnitMulEquivAut (structureSheaf B S hS Z.1 Z.2).obj
-    (structureRingPresheaf_isSheaf B S hS Z.1 Z.2) L
+  Stacks.SheafOfModules.autUnitMulEquivAut (structureSheaf B S hS Z.obj Z.property).obj
+    (structureRingPresheaf_isSheaf B S hS Z.obj Z.property) L
 
 /-- **The automorphism group of the invertible module of an object of `Picardstack_{X/B}` is the
 automorphism group of the structure sheaf of the base change.** -/
@@ -309,7 +310,7 @@ theorem nonempty_vertical_equiv_multiplicativeGroupPoints
 module.**  Any two invertible `𝒪_Z`-modules have isomorphic automorphism groups, with no
 hypothesis at all: both are the automorphism group of `𝒪_Z`. -/
 theorem nonempty_autMulEquiv_of_isInvertibleModule (Z : AlgebraicSpaces B S hS)
-    (L L' : Modules.{u, u} B S hS Z.1 Z.2) (hL : IsInvertibleModule Z L)
+    (L L' : Modules.{u, u} B S hS Z.obj Z.property) (hL : IsInvertibleModule Z L)
     (hL' : IsInvertibleModule Z L') : Nonempty (Aut L ≃* Aut L') :=
   ⟨(autStructureMulEquivAut Z L hL).symm.trans (autStructureMulEquivAut Z L' hL')⟩
 
@@ -376,11 +377,11 @@ theorem map_eq_id_iff (cd : PicardCategoryData hc s) {A : PicardObject s}
     (m : letI : Category.{u + 1} (PicardObject s) := cd.category; A ⟶ A) :
     letI : Category.{u + 1} (PicardObject s) := cd.category
     cd.siteProjection.map m = 𝟙 (cd.siteProjection.obj A) ↔
-      (Equiv.cast (cd.hom_type A A) m).base = 𝟙 A.T := by
+      (cd.homEquiv m).base = 𝟙 A.T := by
   let _ : Category.{u + 1} (PicardObject s) := cd.category
   have hA : cd.projection.obj A = A.T := cd.projection_obj A
   have key : cd.projection.map m
-      = eqToHom hA ≫ (Equiv.cast (cd.hom_type A A) m).base ≫ eqToHom hA.symm :=
+      = eqToHom hA ≫ (cd.homEquiv m).base ≫ eqToHom hA.symm :=
     cd.projection_map m
   constructor
   · intro h
@@ -411,21 +412,21 @@ def verticalAutEquivVertical (cd : PicardCategoryData hc s) (A : PicardObject s)
     exact Functor.IsStronglyCartesian.isIso_of_base_isIso (p := cd.siteProjection)
       (f := 𝟙 (cd.siteProjection.obj A)) m
   have hbase : ∀ v : A.Vertical,
-      (Equiv.cast (cd.hom_type A A) ((Equiv.cast (cd.hom_type A A)).symm v.1)).base = 𝟙 A.T :=
+      (cd.homEquiv (A := A) (C := A) ((cd.homEquiv (A := A) (C := A)).symm v.val)).base = 𝟙 A.T :=
     fun v => (congrArg (fun n : PicardHom A A => n.base)
-      (Equiv.apply_symm_apply (Equiv.cast (cd.hom_type A A)) v.1)).trans v.2
-  { toFun := fun α => ⟨Equiv.cast (cd.hom_type A A) α.1.asIso.hom,
-      (cd.map_eq_id_iff α.1.asIso.hom).mp α.2⟩
+      (Equiv.apply_symm_apply cd.homEquiv v.val)).trans v.property
+  { toFun := fun α => ⟨cd.homEquiv α.val.asIso.hom,
+      (cd.map_eq_id_iff α.val.asIso.hom).mp α.property⟩
     invFun := fun v =>
-      ⟨(letI : IsIso ((Equiv.cast (cd.hom_type A A)).symm v.1) :=
+      ⟨(letI : IsIso ((cd.homEquiv (A := A) (C := A)).symm v.val) :=
           hiso _ ((cd.map_eq_id_iff _).mpr (hbase v));
-        Aut.of (asIso ((Equiv.cast (cd.hom_type A A)).symm v.1))),
+        Aut.of (asIso ((cd.homEquiv (A := A) (C := A)).symm v.val))),
         (cd.map_eq_id_iff _).mpr (hbase v)⟩
     left_inv := fun α =>
       Subtype.ext (Aut.ext (Iso.ext
-        (Equiv.symm_apply_apply (Equiv.cast (cd.hom_type A A)) α.1.asIso.hom)))
+        (Equiv.symm_apply_apply cd.homEquiv α.val.asIso.hom)))
     right_inv := fun v =>
-      Subtype.ext (Equiv.apply_symm_apply (Equiv.cast (cd.hom_type A A)) v.1) }
+      Subtype.ext (Equiv.apply_symm_apply cd.homEquiv v.val) }
 
 /-- **The vertical automorphisms of `p : Picardstack_{X/B} ⟶ (Sch/S)_fppf` above an object are
 the automorphisms of its invertible module** (Stacks 0375). -/
@@ -452,7 +453,7 @@ structure MultiplicativeGroupCoordinates (cd : PicardCategoryData hc s) where
   comm : letI : Category.{u + 1} (PicardObject s) := cd.category
     ∀ {A C : PicardObject s} (m : A ⟶ C) (v : cd.siteProjection.VerticalAut A)
         (w : cd.siteProjection.VerticalAut C),
-      m ≫ w.1.asIso.hom = v.1.asIso.hom ≫ m ↔
+      m ≫ w.val.asIso.hom = v.val.asIso.hom ≫ m ↔
         (multiplicativeGroupPresheaf B S hS).map (Quiver.Hom.op (cd.siteProjection.map m))
             (equiv C (cd.verticalAutEquivAut C w))
           = equiv A (cd.verticalAutEquivAut A v)
@@ -536,7 +537,7 @@ modules intertwines the automorphisms `α` of `L_A` and `β` of `L_C` that
 theorem PicardHom.comp_vertical_eq_vertical_comp_iff (hc : ModulePushforwardCoherence B S hS)
     {s : PicardSituation B S hS} {A C : PicardObject s} (m : PicardHom A C) (v : A.Vertical)
     (w : C.Vertical) :
-    PicardHom.comp m w.1 = PicardHom.comp v.1 m ↔
+    PicardHom.comp m w.val = PicardHom.comp v.val m ↔
       (modulePullback B S hS (baseChangeMap s.f m.base)).map (verticalEquivAut hc C w).hom ≫
           m.fibre = m.fibre ≫ (verticalEquivAut hc A v).hom := by
   obtain ⟨α, rfl⟩ := (verticalEquivAut hc A).symm.surjective v
@@ -561,7 +562,7 @@ theorem PicardHom.comp_vertical_eq_vertical_comp_iff (hc : ModulePushforwardCohe
     change qf = eqToHom rfl ≫ Y at hY
     rw [eqToHom_refl, Category.id_comp] at hX hY
     subst hX hY
-    exact ⟨fun e ↦ eq_of_heq (PicardHom.mk.inj e).2, fun e ↦ by subst e; rfl⟩
+    exact ⟨fun e ↦ by cases e; rfl, fun e ↦ by subst e; rfl⟩
   have hright : (PicardHom.comp m
       ⟨(PicardHom.id hc C).base, (PicardHom.id hc C).fibre ≫ β.hom, inferInstance⟩).fibre =
       (baseChangeMapComparison s.f (Category.comp_id m.base)).hom.app C.lineBundle ≫
@@ -648,7 +649,7 @@ for every test scheme `T`. -/
 theorem bijective_unitsToAut (h : s.StructureSheafMapIso) (A : PicardObject s) :
     Function.Bijective A.unitsToAut := by
   have hπ : Function.Bijective (fun a ↦ (baseChangeGlobalFunctions s.f A.T a :
-      globalFunctions B S hS (s.baseChange A.T).1)) := by
+      globalFunctions B S hS (s.baseChange A.T).obj)) := by
     simp only [baseChangeGlobalFunctions_eq_terminalChartPullback]
     exact bijective_terminalChartPullback B S hS (baseChangeInclusion s.f A.T)
       (idEtaleChart B S hS A.T.left)
@@ -780,7 +781,7 @@ theorem PicardHom.comp_vertical_eq_iff_multiplicativeGroupPoints
     (hc : ModulePushforwardCoherence B S hS) {s : PicardSituation B S hS}
     (h : s.StructureSheafMapIso) {A C : PicardObject s} (m : PicardHom A C) (v : A.Vertical)
     (w : C.Vertical) :
-    PicardHom.comp m w.1 = PicardHom.comp v.1 m ↔
+    PicardHom.comp m w.val = PicardHom.comp v.val m ↔
       (multiplicativeGroupPresheaf B S hS).map m.base.left.op
           (C.autMulEquivMultiplicativeGroupPoints h (Aut.of (verticalEquivAut hc C w))) =
         A.autMulEquivMultiplicativeGroupPoints h (Aut.of (verticalEquivAut hc A v)) := by

@@ -93,8 +93,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Topological
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 
 universe u
 
@@ -454,7 +452,7 @@ instance isKInjective_structureKInjective :
 in the derived category is invertible.  Like the K-injectivity instance above, it is stated in
 the spelling in which sheaf Hom with exact support is stated, the one in which the model
 identifications below are read. -/
-instance isIso_Q_map_structureKInjectiveAugmentation :
+theorem isIso_Q_map_structureKInjectiveAugmentation :
     IsIso ((DerivedCategory.Q (C := SheafOfModules.{u} (structureSheafRing S.X))).map
       (structureKInjectiveAugmentation S)) :=
   (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
@@ -462,6 +460,8 @@ instance isIso_Q_map_structureKInjectiveAugmentation :
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSiteX S).O))
       (structureKInjectiveAugmentation S) from
       Stacks.Injectives.kInjectiveResolutionInclusion_quasiIso _ _)
+
+attribute [local instance] isIso_Q_map_structureKInjectiveAugmentation
 
 /-- The class of the augmentation in the derived category, as an isomorphism out of the structure
 sheaf placed in degree zero. -/

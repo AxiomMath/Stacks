@@ -379,7 +379,6 @@ lemma etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_whisker_value {W 
                 ((etaleModuleExtensionByZero.{u, 0} Λ c).mapHomotopyCategoryPlus.obj K) ⟶ K)) := by
     rw [← Functor.map_comp, ← Functor.map_comp,
       etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh]
-    rfl
   have m4 := comp_eq_comp_inv_of_comp_hom_eq _ _
       ((etaleModuleInverseImage.{u, 0} Λ g).mapDerivedCategoryPlusFactorsh.app
         ((etaleModuleInverseImage.{u, 0} Λ c).mapHomotopyCategoryPlus.obj

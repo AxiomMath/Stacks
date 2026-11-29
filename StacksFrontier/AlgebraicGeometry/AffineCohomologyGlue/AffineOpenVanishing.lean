@@ -151,7 +151,7 @@ theorem exists_standardCover_refines (U : X.Opens) (hU : IsAffineOpen U)
     (Ideal.span_eq_top_iff_finite S).mp (hU.self_le_iSup_basicOpen_iff.mp hcover)
   -- Enumerate the finite generating set.
   set g : Fin t.card → Γ(X, U) := fun i ↦ (t.equivFin.symm i : Γ(X, U))
-  have hmem : ∀ i, g i ∈ t := fun i ↦ (t.equivFin.symm i).2
+  have hmem : ∀ i, g i ∈ t := fun i ↦ (t.equivFin.symm i).property
   have hrange : Set.range g = (t : Set Γ(X, U)) :=
     (EquivLike.range_comp (Subtype.val : t → Γ(X, U)) t.equivFin.symm).trans Subtype.range_coe
   have hgstd : PrimeSpectrum.IsStandardOpenCoverOfSpectrum g :=

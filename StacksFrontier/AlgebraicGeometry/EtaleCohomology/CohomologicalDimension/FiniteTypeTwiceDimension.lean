@@ -114,7 +114,7 @@ theorem exists_mem_genericPoints_mem_closure {α : Type*} [TopologicalSpace α] 
     (x : α) : ∃ η ∈ genericPoints α, x ∈ closure {η} := by
   let c : irreducibleComponents α :=
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
-  refine ⟨(genericPoints.ofComponent c).1, (genericPoints.ofComponent c).2, ?_⟩
+  refine ⟨(genericPoints.ofComponent c).val, (genericPoints.ofComponent c).property, ?_⟩
   rw [(genericPoints.isGenericPoint_ofComponent c).def]
   exact mem_irreducibleComponent
 
@@ -190,7 +190,7 @@ theorem exists_isAffineOpen_isAffineHom_genericPoints (X : Scheme.{u}) [IsNoethe
       TopologicalSpace.Opens.mem_iSup.2 ⟨η, TopologicalSpace.Opens.mem_iSup.2 ⟨hη, hηA η hη⟩⟩
   · refine isAffineHom_of_forall_exists_isAffineOpen _ fun x => ?_
     obtain ⟨V, hVs, hxV⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ x))
-    refine ⟨V, hxV, V.2, ?_⟩
+    refine ⟨V, hxV, V.property, ?_⟩
     rw [← (Scheme.Opens.ι _).isAffineOpen_iff_of_isOpenImmersion,
       Scheme.Hom.image_preimage_eq_opensRange_inf,
       Scheme.Opens.opensRange_ι]
@@ -211,8 +211,8 @@ theorem exists_isAffineOpen_isAffineHom_genericPoints (X : Scheme.{u}) [IsNoethe
       · refine iSup₂_le fun η hη => le_inf (le_iSup₂_of_le η hη.1 le_rfl) ?_
         exact fun y hy => Set.mem_iInter₂.1 (hAO η hη.1 hy).2 V (Finset.mem_filter.2 ⟨hVs, hη.2⟩)
     rw [hUV]
-    exact IsAffineOpen.biSup_of_disjoint (hG.subset fun η hη => hη.1)
-      (fun η hη => hA η hη.1) (hdisj.mono fun η hη => hη.1)
+    refine IsAffineOpen.biSup_of_disjoint (hG.subset fun η hη => ?_) (fun η hη => hA η ?_)
+      (hdisj.mono fun η hη => ?_) <;> exact hη.1
 
 /-! ### Sheaves supported in bounded transcendence degree -/
 
@@ -279,8 +279,8 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound (K : Type 
     have hdim : topologicalKrullDim J.subscheme ≤ a := by
       rw [topologicalKrullDim_eq_iSup_trdeg_residueField K J.subscheme (i₀ ≫ f)]
       refine iSup_le fun z => ?_
-      have htr := trdeg_residueField_of_surjectiveOnStalks K f i₀ z.1
-      have hz : i₀ z.1 ∈ E := hWE (hrange ▸ ⟨z.1, rfl⟩)
+      have htr := trdeg_residueField_of_surjectiveOnStalks K f i₀ z.val
+      have hz : i₀ z.val ∈ E := hWE (hrange ▸ ⟨z.val, rfl⟩)
       simp only [E, Scheme.trdegLESet, Set.mem_ofPred_eq] at hz
       rw [htr] at hz
       exact_mod_cast Cardinal.toENat_le_natCast.2 hz

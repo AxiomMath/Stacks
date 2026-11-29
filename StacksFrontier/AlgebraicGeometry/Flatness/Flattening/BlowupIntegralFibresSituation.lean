@@ -136,7 +136,7 @@ theorem isFinitePresentation_restrict_of_le {X Y : Scheme.{u}} (q : Y ⟶ X) (F 
   have hrange : Set.range (B.ι ≫ q).base ⊆ Set.range A.ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨v, rfl⟩
-    exact hB v.2
+    exact hB v.property
   set m : B.toScheme ⟶ A.toScheme := IsOpenImmersion.lift A.ι (B.ι ≫ q) hrange with hm
   have hmfac : m ≫ A.ι = B.ι ≫ q := IsOpenImmersion.lift_fac _ _ hrange
   have _ : (F.restrict A.ι).IsFinitePresentation := hA
@@ -267,7 +267,7 @@ def restrict (W : D.S.Opens) (hW : IsCompact (W : Set D.S)) : FlatteningSituatio
     rw [W.ι.isEmbedding.isCompact_iff]
     change IsCompact (W.ι.base '' (W.ι.base ⁻¹' (D.U : Set D.S)))
     rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
-    simpa [Set.inter_comm] using IsCompact.inter_of_isOpen hW D.compact_U W.2 D.U.2
+    simpa [Set.inter_comm] using IsCompact.inter_of_isOpen hW D.compact_U W.is_open' D.U.is_open'
   finitePresentation_restrict := by
     refine isFinitePresentation_restrict_of_le (pullback.fst D.f W.ι) D.F (D.f ⁻¹ᵁ D.U)
       D.finitePresentation_restrict _ fun z hz ↦ ?_
@@ -439,7 +439,7 @@ def transform (hC : FinitePresentation C.subschemeι)
   compact_U :=
     have : IsProper (blowUpToBase C) :=
       isProper_blowUpToBase_of_fg C ((finitePresentation_subschemeι_iff_isFiniteType C).mp hC)
-    QuasiCompact.isCompact_preimage (f := blowUpToBase C) _ D.U.2 D.compact_U
+    QuasiCompact.isCompact_preimage (f := blowUpToBase C) _ D.U.is_open' D.compact_U
   finitePresentation_restrict := by
     have := D.isIso_strictTransform_subschemeι C
     set Ω₀ : (Stacks.StrictTransform.baseChange D.f (blowUpToBase C)).Opens :=

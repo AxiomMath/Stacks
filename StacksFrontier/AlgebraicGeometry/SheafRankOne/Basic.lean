@@ -548,9 +548,9 @@ rings, so the hypothesis of the ringed-space statement is automatic. The structu
 `X.ringCatSheaf`, which is how `AlgebraicGeometry.SheafOfModules.IsInvertible` is applied elsewhere
 in this repository. -/
 theorem isFiniteLocallyFreeOfRank_one_of_isInvertible_scheme (X : Scheme.{u})
-    (M : SheafOfModules.{u} X.ringCatSheaf) [IsInvertible X.presheaf X.ringCatSheaf.2 M] :
+    (M : SheafOfModules.{u} X.ringCatSheaf) [IsInvertible X.presheaf X.ringCatSheaf.property M] :
     IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) M 1 :=
-  isFiniteLocallyFreeOfRank_one_of_isInvertible (X := X.toRingedSpace) X.ringCatSheaf.2 M
+  isFiniteLocallyFreeOfRank_one_of_isInvertible (X := X.toRingedSpace) X.ringCatSheaf.property M
 
 end Scheme
 

@@ -443,7 +443,7 @@ theorem isIso_morphismRestrict_of_le_sup {Y Z : Scheme.{u}} (g : Y ⟶ Z) {W W�
   · rw [eq_top_iff]
     intro y _
     rw [TopologicalSpace.Opens.mem_iSup]
-    rcases hle y.2 with hy | hy
+    rcases hle y.property with hy | hy
     · exact ⟨⟨0⟩, hy⟩
     · exact ⟨⟨1⟩, hy⟩
   · rintro ⟨j⟩

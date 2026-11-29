@@ -135,7 +135,7 @@ theorem leftWedge_wedgeMul {Omega : Type*} [AddCommGroup Omega] [Module B Omega]
   rw [leftWedge_coe, exteriorPower.wedgeMul_apply_coe, exteriorPower.coe_neg_one_pow_smul,
     exteriorPower.coe_degCongr, exteriorPower.wedgeMul_apply_coe, leftWedge_coe, ← mul_assoc,
     ← mul_assoc, exteriorPower.mul_comm_of_mem (p := 1) (q := i)
-      (exteriorPower.ι_mem_degreeOne x) omega.2, Nat.one_mul]
+      (exteriorPower.ι_mem_degreeOne x) omega.property, Nat.one_mul]
   simp only [mul_assoc]
 
 /-- A wedge of the images `f (v k)` of a tuple `v` with a repeated entry vanishes. -/
@@ -262,9 +262,6 @@ def sectorGenerator (L : W →₀ ℕ) (i : ℕ)
   dividedPowerPolynomialMonomial (B : Type uB) L •
     exteriorPower.wedgeMul i j (coefficientFormsMap A B W i omega) (variableWedge A B W j v)
 
-set_option synthInstance.maxHeartbeats 100000 in
--- instance search for the module structures on tensor products and exterior powers over the
--- divided power polynomial algebra is slow
 /-- **The de Rham differential of a coefficient form wedged with variable differentials.**
 The correction term of the bigraded Leibniz rule drops out, because a wedge of variable
 differentials is closed, and what is left is the differential of the coefficient. -/
@@ -902,9 +899,6 @@ private theorem relativeSectorMap_dividedPowerDeRham_of_symm_single (K : W →�
                       (Set.powersetCard.ofFinEmbEquiv.symm I k) (1 : (B : Type uB)))
                   ⊗ₜ[(B : Type uB)] omega)))) hD.symm
 
-set_option synthInstance.maxHeartbeats 100000 in
--- instance search for the module structures on tensor products and exterior powers over the
--- divided power polynomial algebra is slow
 /-- **The de Rham differential on the `K`-sector.**  Through the sector map, the divided power
 de Rham differential of `P` is the total differential of the bicomplex
 `Kos(supp K) ⊗_B Ω^*_{B/A,δ}`: the horizontal differential `1 ⊗ d_B`, plus `(-1)^i` times the

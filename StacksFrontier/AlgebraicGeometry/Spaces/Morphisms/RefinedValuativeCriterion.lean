@@ -76,16 +76,12 @@ private theorem siteOverHasPullbacks (B : AlgebraicGeometry.BigFppfSite.{u})
 
 attribute [local instance] siteOverHasPullbacks
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site is found only after a deep search
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_RefinedValuativeCriterion
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape` for presheaves on the big fppf site is found only after a deep search
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 local instance hasLimitsOfShape_discrete_presheaf_RefinedValuativeCriterion
@@ -912,7 +908,7 @@ private theorem exists_dominatingExtension_lift_atlas
   have hA : B.Contains (Spec (.of A)) := by
     change (Spec (.of A)).size < B.cutoff
     rw [← Scheme.size_congr eV]
-    exact V.left.2
+    exact V.left.property
   let L := FractionRing A
   have hL : B.Contains (Spec (.of L)) := spec_fractionRing_mem B hA
   let kmap : q.K →+* L := IsFractionRing.lift (A := q.R) (K := q.K)
@@ -963,7 +959,7 @@ private theorem exists_dominatingExtension_lift_affine
   let R := (G.obj W).presheaf.stalk z
   have hR : B.Contains (Spec R) := by
     apply Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff
-      B.cutoff_isStrongPrelimit R W.left.2
+      B.cutoff_isStrongPrelimit R W.left.property
     exact (Scheme.mk_stalk_le_size (G.obj W) z).trans
       (Cardinal.self_le_power _ Cardinal.one_le_aleph0)
   let bR := (G.obj W).fromSpecStalk z ≫ B.inclusion.map W.hom
@@ -1864,7 +1860,7 @@ public theorem universallyClosed_of_refinedValuativeCriterion
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W :=
       (B.inclusion).map (yoneda.preimage (yonedaEquiv.symm pW.value)).left
     have hWsize : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W).size < B.cutoff :=
-      W.left.2
+      W.left.property
     obtain ⟨hP, gP, hevP, hmapP, hflatP⟩ := exists_flat_mvPolynomial_chart
       B hWsize pW.contained t
     let TP := siteObject B S hS hP

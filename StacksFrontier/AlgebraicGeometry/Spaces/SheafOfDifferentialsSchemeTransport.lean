@@ -424,7 +424,7 @@ theorem component_hom_comp_fst (V₀ : SmallEtale B S hS (schemeSpace V).obj) :
     (representedSmallEtaleBaseChangeComponent B S hS α
           (relativelyRepresentable_yoneda_map B S hS α) V₀).hom.hom.left ≫
         pullback.fst ((representedSmallEtaleEquivalence B S hS V).functor.obj V₀).obj.hom α.left =
-      ((relativelyRepresentable_yoneda_map B S hS α).snd V₀.1.hom).left :=
+      ((relativelyRepresentable_yoneda_map B S hS α).snd V₀.obj.hom).left :=
   (isPullback_representedChart_schemes B S hS α
     (relativelyRepresentable_yoneda_map B S hS α) V₀).isoIsPullback_hom_fst _ _ _
 

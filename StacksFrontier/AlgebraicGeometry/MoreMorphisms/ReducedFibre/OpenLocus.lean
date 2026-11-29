@@ -612,8 +612,8 @@ theorem isLocallyConstructible_geometricallyReduced_fiber {X Y : Scheme.{u}} (f 
     IsLocallyConstructible {y : Y | GeometricallyReduced (f.fiberToSpecResidueField y)} := by
   rw [isLocallyConstructible_iff_forall_affineOpens]
   intro U
-  have : IsAffine (U.1 : Scheme.{u}) := U.2
-  have h := isConstructible_geometricallyReduced_fiber_of_isAffine_target (f ∣_ U.1)
+  have : IsAffine (U.val : Scheme.{u}) := U.property
+  have h := isConstructible_geometricallyReduced_fiber_of_isAffine_target (f ∣_ U.val)
   rwa [geometricallyReduced_fiber_set_morphismRestrict] at h
 
 /-- An open subscheme of the base all of whose points have geometrically reduced fibre has
@@ -627,7 +627,7 @@ private theorem geometricallyReduced_morphismRestrict_of_subset_setOf {X Y : Sch
   intro z
   exact show z ∈ {z : (V : Scheme.{u}) |
     GeometricallyReduced ((f ∣_ V).fiberToSpecResidueField z)} from
-    geometricallyReduced_fiber_set_morphismRestrict f V ▸ hVE z.2
+    geometricallyReduced_fiber_set_morphismRestrict f V ▸ hVE z.property
 
 /-- **The locus half of Stacks 0578 for a morphism of finite presentation.** For a morphism of
 finite presentation onto an irreducible scheme whose fibre over the generic point `η` is
@@ -743,7 +743,7 @@ theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict_of_finiteTyp
   obtain ⟨U, hUdense, -, hUfp⟩ := exists_dense_open_flat_finitePresentation_structureSheaf fred
   rw [Scheme.Hom.resLE_eq_morphismRestrict] at hUfp
   have hηredU : ηred ∈ (U : Set Y.nilradical.subscheme) :=
-    (hηredgen.mem_open_set_iff U.2).2 (by simpa using hUdense.nonempty)
+    (hηredgen.mem_open_set_iff U.is_open').2 (by simpa using hUdense.nonempty)
   -- The generic point of `U`, and the locus of the restriction over `U`.
   set ηU : (U : Scheme.{u}) := ⟨ηred, hηredU⟩ with hηUdef
   have hηUgen : IsGenericPoint ηU (Set.univ : Set (U : Scheme.{u})) :=
@@ -770,7 +770,7 @@ theorem exists_opens_nonempty_geometricallyReduced_morphismRestrict_of_finiteTyp
       (fred ∣_ U) hUfp ηU hηUgen hηUE
   -- Transport the open subset of `U` back to `Y` along `U.ι` and the homeomorphism `r`.
   refine ⟨⟨r '' (U.ι '' (V' : Set (U : Scheme.{u}))),
-    hrhomeo.isOpenMap _ (U.ι.isOpenEmbedding.isOpenMap _ V'.2)⟩, ⟨⟨η, ?_⟩⟩,
+    hrhomeo.isOpenMap _ (U.ι.isOpenEmbedding.isOpenMap _ V'.is_open')⟩, ⟨⟨η, ?_⟩⟩,
     geometricallyReduced_morphismRestrict_of_subset_setOf f _ ?_⟩
   · exact ⟨U.ι ηU, ⟨ηU, hηV', rfl⟩, by rw [show U.ι ηU = ηred from rfl, hrη]⟩
   · rintro - ⟨-, ⟨z, hz, rfl⟩, rfl⟩

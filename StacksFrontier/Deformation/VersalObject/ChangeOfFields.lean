@@ -92,7 +92,7 @@ private theorem isSmooth_cast_restricted
 its underlying term. -/
 private theorem cast_subtype_val
     {α : Sort u₁} {β : Sort v₁} (f : α → β) {a b : β} (h : a = b)
-    (y : {z : α // f z = a}) : (h ▸ y).1 = y.1 := by
+    (y : {z : α // f z = a}) : (h ▸ y).val = y.val := by
   cases h
   rfl
 
@@ -118,10 +118,10 @@ private theorem isVersal_of_smooth_representable
       (BasedCategory.ofFunctor (Functor.Elements.π (restrictedCoyoneda R)))
       (BasedCategory.ofFunctor p))
     (hφ : IsSmooth φ) :
-    IsVersal hp (E.equivalence.functor.obj φ).1 := by
+    IsVersal hp (E.equivalence.functor.obj φ).val := by
   let ξFiber := E.equivalence.functor.obj φ
-  let ξ := ξFiber.1
-  have hξbase : ξ.base = R := ξFiber.2
+  let ξ := ξFiber.val
+  have hξbase : ξ.base = R := ξFiber.property
   let E' : RepresentableMorphismFormalObjectEquivalence p ξ.base := hξbase.symm ▸ E
   let φ' : BasedFunctor
       (BasedCategory.ofFunctor (Functor.Elements.π (restrictedCoyoneda ξ.base)))
@@ -315,23 +315,24 @@ private def pointToChangedFunctor (S : ChangeOfFieldsSituation.{u, v, w})
   let reprR := restrictedCoyoneda R
   refine ⟨?_, ?_⟩
   · refine {
-      obj := fun α => ⟨reprR.elementsMk (cf.functor.obj α.1) (pointAt α.1 α.2), α.1, Iso.refl _⟩
+      obj :=
+        fun α => ⟨reprR.elementsMk (cf.functor.obj α.obj) (pointAt α.obj α.val), α.obj, Iso.refl _⟩
       map := fun {α β} g => by
-        let aR : reprR.Elements := reprR.elementsMk (cf.functor.obj α.1) (pointAt α.1 α.2)
-        let bR : reprR.Elements := reprR.elementsMk (cf.functor.obj β.1) (pointAt β.1 β.2)
+        let aR : reprR.Elements := reprR.elementsMk (cf.functor.obj α.obj) (pointAt α.obj α.val)
+        let bR : reprR.Elements := reprR.elementsMk (cf.functor.obj β.obj) (pointAt β.obj β.val)
         let gR : aR ⟶ bR := Functor.Elements.homMk
           (cf.functor.map g.hom) (by
-            change reprR.map (cf.functor.map g.hom) (pointAt α.1 α.2) = pointAt β.1 β.2
+            change reprR.map (cf.functor.map g.hom) (pointAt α.obj α.val) = pointAt β.obj β.val
             calc
-              _ = pointAt β.1 (reprT.map g.hom α.2) := (pointAt_natural g.hom α.2).symm
-              _ = pointAt β.1 β.2 := congrArg (pointAt β.1) g.map_val)
+              _ = pointAt β.obj (reprT.map g.hom α.val) := (pointAt_natural g.hom α.val).symm
+              _ = pointAt β.obj β.val := congrArg (pointAt β.obj) g.map_val)
         exact ⟨gR, g.hom, rfl⟩
       map_id := by
         intro α
         apply CategoricalPullback.Hom.ext
         · apply Functor.Elements.hom_ext
-          change cf.functor.map (𝟙 α.1) = 𝟙 (cf.functor.obj α.1)
-          exact cf.functor.map_id α.1
+          change cf.functor.map (𝟙 α.obj) = 𝟙 (cf.functor.obj α.obj)
+          exact cf.functor.map_id α.obj
         · rfl
       map_comp := by
         intro α β γ g h
@@ -374,15 +375,15 @@ private theorem pushforward_levels (S : ChangeOfFieldsSituation.{u, v, w})
         (pointToChangedFunctor.{u, v, w, x} S ξ.base T pointAt pointAt_natural)
         (changeOfFieldsBasedFunctor.{u, v, w, max x v w} S
           (associatedMorphism hp ξ (chosenPushforwardsOfCofibered p hp)).toBasedFunctor))
-    ∃ g : ∀ n, ξ.level n ⟶ (ζ.1.level n).fst,
-      (∀ n, g (n + 1) ≫ (ζ.1.transition n).fst = ξ.transition n ≫ g n) ∧
+    ∃ g : ∀ n, ξ.level n ⟶ (ζ.val.level n).fst,
+      (∀ n, g (n + 1) ≫ (ζ.val.transition n).fst = ξ.transition n ≫ g n) ∧
       ∀ (n : ℕ) (r : ξ.base),
         ((comparisonFunctor.{u, v, w, max x v w} S).pullbackEquiv
             ((AdicTruncation.functor n).obj T)
-          ((eqToHom (ξ.level_eq n).symm ≫ p.map (g n) ≫ (ζ.1.level n).iso.hom ≫
+          ((eqToHom (ξ.level_eq n).symm ≫ p.map (g n) ≫ (ζ.val.level n).iso.hom ≫
               (comparisonFunctor.{u, v, w, max x v w} S).functor.map
-                (eqToHom ((ζ.1.level_eq n).trans
-                  (congrArg (AdicTruncation.functor n).obj ζ.2)))).hom
+                (eqToHom ((ζ.val.level_eq n).trans
+                  (congrArg (AdicTruncation.functor n).obj ζ.property)))).hom
             (Ideal.Quotient.mk (AdicTruncation.ideal ξ.base n) r :
               AdicTruncation.obj ξ.base n))).val.1 =
           (Ideal.Quotient.mk (AdicTruncation.ideal T n) (f r) :
@@ -408,14 +409,14 @@ private theorem pushforward_levels (S : ChangeOfFieldsSituation.{u, v, w})
   let gR : ∀ n, αR (n + 1) ⟶ αR n := fun n => (pointToChanged.map (gT n)).fst
   -- The value of `newMap` at the canonical points, compared with the levels of `ζ`, with the
   -- morphisms read in `F`.
-  let Lf : ∀ m, @Quiver.Hom F _ (ξMap.toBasedFunctor.obj (αR m)) (ζ.1.level m).fst :=
+  let Lf : ∀ m, @Quiver.Hom F _ (ξMap.toBasedFunctor.obj (αR m)) (ζ.val.level m).fst :=
     fun m => (E.levelIso newMap m).hom.fst
   have hcomm : ∀ n, @CategoryStruct.comp F _ _ _ _ (ξMap.toBasedFunctor.map (gR n)) (Lf n) =
-      Lf (n + 1) ≫ (ζ.1.transition n).fst := fun n =>
+      Lf (n + 1) ≫ (ζ.val.transition n).fst := fun n =>
     congrArg CategoricalPullback.Hom.fst (E.transition_comm newMap n)
-  have hw : ∀ n, p.map (Lf n) ≫ (ζ.1.level n).iso.hom ≫
-      cf.functor.map (eqToHom ((ζ.1.level_eq n).trans
-        (congrArg (AdicTruncation.functor n).obj ζ.2))) =
+  have hw : ∀ n, p.map (Lf n) ≫ (ζ.val.level n).iso.hom ≫
+      cf.functor.map (eqToHom ((ζ.val.level_eq n).trans
+        (congrArg (AdicTruncation.functor n).obj ζ.property))) =
       eqToHom (X := p.obj (ξMap.toBasedFunctor.obj (αR n)))
         (Y := cf.functor.obj (AdicTruncation.obj T n))
         (Functor.congr_obj ξMap.toBasedFunctor.w (αR n)) := by
@@ -432,8 +433,8 @@ private theorem pushforward_levels (S : ChangeOfFieldsSituation.{u, v, w})
           eqToHom (IsHomLift.codomain_eq p' (𝟙 (AdicTruncation.obj T n))
             (E.levelIso newMap n).hom).symm :=
       IsHomLift.fac' p' (𝟙 (AdicTruncation.obj T n)) (E.levelIso newMap n).hom
-    have hsnd : (E.levelIso newMap n).hom.snd ≫ eqToHom ((ζ.1.level_eq n).trans
-          (congrArg (AdicTruncation.functor n).obj ζ.2)) =
+    have hsnd : (E.levelIso newMap n).hom.snd ≫ eqToHom ((ζ.val.level_eq n).trans
+          (congrArg (AdicTruncation.functor n).obj ζ.property)) =
         eqToHom (X := (newMap.obj (eT n)).snd) (Y := (AdicTruncation.functor n).obj T) rfl :=
       (congrArg (· ≫ _) h3).trans (eqToHom_id_eqToHom_comp_eqToHom _ _ _ _)
     exact changeOfFields_hom_fst_comp S (E.levelIso newMap n).hom _ _ ha rfl hsnd
@@ -446,9 +447,9 @@ private theorem pushforward_levels (S : ChangeOfFieldsSituation.{u, v, w})
   refine ⟨fun n => transitionTo ξ (hLe n) ≫ ξMap.pointInclusion (αR n) ≫ Lf n,
     fun n => ?_, fun n r => ?_⟩
   · exact transitionTo_comp_naturality ξ (fun m => ξMap.level (αR m)) hLe
-      (fun m => ξMap.toBasedFunctor.obj (αR m)) (fun m => (ζ.1.level m).fst)
+      (fun m => ξMap.toBasedFunctor.obj (αR m)) (fun m => (ζ.val.level m).fst)
       (fun m => ξMap.pointInclusion (αR m)) Lf (fun m => ξMap.toBasedFunctor.map (gR m))
-      (fun m => (ζ.1.transition m).fst) hcomm (fun m => ξMap.map_pointInclusion (gR m)) n
+      (fun m => (ζ.val.transition m).fst) hcomm (fun m => ξMap.map_pointInclusion (gR m)) n
   · obtain ⟨t, ht, htl⟩ := transitionTo_lift ξ (hLe n)
     have hpI : p.IsHomLift (ξMap.factor (αR n))
         (ξMap.pointInclusion (αR n) ≫ eqToHom (ξMap.obj_eq (αR n))) := by
@@ -463,7 +464,7 @@ private theorem pushforward_levels (S : ChangeOfFieldsSituation.{u, v, w})
       rwa [hc, hπ]
     have hM := changeOfFields_composite_map_eq S (ξ.level_eq n) (transitionTo ξ (hLe n)) t htl
       π (ξMap.obj_eq (αR n)) c hpI' (Lf n)
-      ((ζ.1.level_eq n).trans (congrArg (AdicTruncation.functor n).obj ζ.2))
+      ((ζ.val.level_eq n).trans (congrArg (AdicTruncation.functor n).obj ζ.property))
       (Functor.congr_obj ξMap.toBasedFunctor.w (αR n)) (hw n)
     beta_reduce
     rw [← hπ]
@@ -688,31 +689,31 @@ private theorem isSmooth_pointToChangedFunctor (S : ChangeOfFieldsSituation.{u, 
     change g.fst.hom ≫ 𝟙 _ = yIso.hom ≫ cf.functor.map g.snd at hh
     simp only [Category.comp_id] at hh
     rwa [hgf] at hh
-  have hpointHom : (pointAt A₀ α).hom = g.fst.hom.hom.comp yF.2.hom := by
+  have hpointHom : (pointAt A₀ α).hom = g.fst.hom.hom.comp yF.val.hom := by
     have hh := congrArg (fun zz : reprR.obj (cf.functor.obj A₀) => zz.hom) g.fst.map_val
     rw [restrictedCoyoneda_map_hom] at hh
     exact hh.symm
   have hpointComp : (pointAt A₀ α).hom =
-      (cf.functor.map f₀).hom.comp (yIso.hom.hom.comp yF.2.hom) := by
+      (cf.functor.map f₀).hom.comp (yIso.hom.hom.comp yF.val.hom) := by
     rw [hpointHom, hgbase]
     exact AlgHom.comp_assoc _ _ _
   obtain ⟨α', hrep, hpointLift⟩ := exists_point_lift S fΛ hfSmooth pointAt pointAt_fst
-    pointAt_snd f₀ hsurj α (reprR.map yIso.hom yF.2) hpointComp
+    pointAt_snd f₀ hsurj α (reprR.map yIso.hom yF.val) hpointComp
   let x' : reprT.Elements := reprT.elementsMk yB α'
   let h : x' ⟶ reprT.elementsMk A₀ α := Functor.Elements.homMk f₀ hrep
   have hhLift : (BasedCategory.ofFunctor πT).p.IsHomLift f₀ h :=
     IsHomLift.of_fac' πT f₀ h rfl rfl (by rfl)
   let aBase : reprR.Elements := reprR.elementsMk (cf.functor.obj yB) (pointAt yB α')
-  have hpointEq : reprR.map yIso.inv (pointAt yB α') = yF.2 := by
+  have hpointEq : reprR.map yIso.inv (pointAt yB α') = yF.val := by
     apply CompleteLocalAlgCat.Hom.ext
     apply AlgHom.ext
     intro r
-    change yIso.inv.hom ((pointAt yB α').hom r) = yF.2.hom r
+    change yIso.inv.hom ((pointAt yB α').hom r) = yF.val.hom r
     rw [hpointLift]
     have hcancel : yIso.inv.hom.comp yIso.hom.hom = AlgHom.id S.Λ (πR.obj yF) := by
       simpa only [ArtinianLocalAlgCat.comp_hom, ArtinianLocalAlgCat.id_hom] using
         congrArg (fun m : πR.obj yF ⟶ πR.obj yF => m.hom) yIso.hom_inv_id
-    change (yIso.inv.hom.comp yIso.hom.hom) (yF.2.hom r) = yF.2.hom r
+    change (yIso.inv.hom.comp yIso.hom.hom) (yF.val.hom r) = yF.val.hom r
     rw [hcancel]
     rfl
   let a : pointToChanged.obj x' ⟶ ⟨yF, yB, yIso⟩ :=
@@ -1008,7 +1009,7 @@ public theorem exists_versal_formalObject_changeOfFields_pushforward
     (isSmooth_changeOfFields.{u, v, w, max x v w} S ξMap.toBasedFunctor (hξ pushforwards))
   let E := representableMorphismFormalObjectEquivalence p' hp' T
   let ξFiber := E.equivalence.functor.obj newMap
-  exact ⟨T, fΛ, hfLocal, hresf, hfSmooth, ξFiber.1, ξFiber.2,
+  exact ⟨T, fΛ, hfLocal, hresf, hfSmooth, ξFiber.val, ξFiber.property,
     isVersal_of_smooth_representable hp' E newMap hNewMap,
     pushforward_levels.{u, v, w, x} S p hp ξ T fΛ pointAt pointAt_natural
       (changeOfFieldsPoint_fst.{u, v, w, x} S R T fΛ hresf)⟩

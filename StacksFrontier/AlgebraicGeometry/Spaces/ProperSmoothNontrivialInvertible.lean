@@ -109,7 +109,7 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibr
     [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     (hreg : IsRegular ((BigFppfOver.toScheme B S hS).obj T))
-    (f : Y.1 ⟶ yoneda.obj T) (hfp : IsFinitePresentation B S hS f) (hflat : IsFlat B S hS f)
+    (f : Y.obj ⟶ yoneda.obj T) (hfp : IsFinitePresentation B S hS f) (hflat : IsFlat B S hS f)
     (hprop : IsProper B S hS f)
     (t : (BigFppfOver.toScheme B S hS).obj T) (ht : ∀ s, s ⤳ t)
     (T₀ : BigFppfOver B S hS) (t₀ : T₀ ⟶ T)
@@ -120,21 +120,22 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibr
     (n : ℕ) (hn : n ≠ 0)
     (hfib : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map t₀)))
-    (hne : Nonempty (points B S hS Y.1)) :
-    ∃ (D : ClosedSubspaces B S hS Y.1) (hD : IsEffectiveCartierDivisor B S hS Y D),
+    (hne : Nonempty (points B S hS Y.obj)) :
+    ∃ (D : ClosedSubspaces B S hS Y.obj) (hD : IsEffectiveCartierDivisor B S hS Y D),
       ¬ AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B S hS Y)
         (structureRingSheaf B S hS Y).property (associatedInvertibleSheaf B S hS Y D hD) := by
   -- `f` is smooth of relative dimension `n` on every étale chart
   have hsm : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n) f :=
-    holdsOnEveryEtaleChart_smoothOfRelativeDimension_of_closedFibre B S hS Y.2 f hfp.1 hflat
+    holdsOnEveryEtaleChart_smoothOfRelativeDimension_of_closedFibre B S hS Y.property f hfp.1 hflat
       hprop.2.2 t ht T₀ t₀ e he n hfib
   -- `Y` is regular, Noetherian and separated
-  have hregY := hasEtaleLocalProperty_isRegular_of_smoothOfRelativeDimension B S hS Y.2 hreg f n
-    hsm
-  have hnoeth : IsNoetherian B S hS B.contains_terminal Y.1 :=
+  have hregY :=
+    hasEtaleLocalProperty_isRegular_of_smoothOfRelativeDimension B S hS Y.property hreg f n
+      hsm
+  have hnoeth : IsNoetherian B S hS B.contains_terminal Y.obj :=
     isNoetherian_of_isProper_of_isAffine B S hS (W := Y) (T := T) (ObjectProperty.homMk f)
       B.contains_terminal hprop
-  have hsep : IsAbsolutelySeparated B S hS B.contains_terminal Y.1 :=
+  have hsep : IsAbsolutelySeparated B S hS B.contains_terminal Y.obj :=
     isAbsolutelySeparated_of_isSeparated_to_affine B S hS B.contains_terminal T inferInstance f
       hprop.1
   -- a dense affine open with an effective Cartier divisor as complement
@@ -144,7 +145,7 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibr
   refine ⟨D, hD, fun htriv => ?_⟩
   -- a trivialization gives an equation `g` of `D`
   obtain ⟨g, hg⟩ := exists_globalFunctions_zeroLocus_of_isTrivial B S hS Y D hD htriv
-  have hpts : ∀ c : SmallEtale B S hS Y.1, IsAffine (chartScheme c) →
+  have hpts : ∀ c : SmallEtale B S hS Y.obj, IsAffine (chartScheme c) →
       chartPointsMap c ⁻¹' Set.range (pointsMap B S hS (yoneda.obj W) u) =
         ((chartScheme c).basicOpen (globalFunctionsChartRestriction B S hS Y c g) : Set _) := by
     intro c hc
@@ -176,7 +177,7 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_isLocalRin
     [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     [IsRegularRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
-    (f : Y.1 ⟶ yoneda.obj T) (hfp : IsFinitePresentation B S hS f) (hflat : IsFlat B S hS f)
+    (f : Y.obj ⟶ yoneda.obj T) (hfp : IsFinitePresentation B S hS f) (hflat : IsFlat B S hS f)
     (hprop : IsProper B S hS f)
     (T₀ : BigFppfOver B S hS) (t₀ : T₀ ⟶ T)
     (e : (BigFppfOver.toScheme B S hS).obj T₀ ≅
@@ -190,8 +191,8 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_isLocalRin
     (n : ℕ) (hn : n ≠ 0)
     (hfib : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map t₀)))
-    (hne : Nonempty (points B S hS Y.1)) :
-    ∃ (D : ClosedSubspaces B S hS Y.1) (hD : IsEffectiveCartierDivisor B S hS Y D),
+    (hne : Nonempty (points B S hS Y.obj)) :
+    ∃ (D : ClosedSubspaces B S hS Y.obj) (hD : IsEffectiveCartierDivisor B S hS Y D),
       ¬ AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B S hS Y)
         (structureRingSheaf B S hS Y).property (associatedInvertibleSheaf B S hS Y D hD) := by
   set X := (BigFppfOver.toScheme B S hS).obj T

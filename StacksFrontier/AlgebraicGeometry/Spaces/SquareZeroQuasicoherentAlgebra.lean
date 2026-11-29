@@ -121,6 +121,9 @@ rendering and not a tag.
 * [Stacks Project, Tag 0935](https://stacks.math.columbia.edu/tag/0935)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Cardinal SheafOfModules
@@ -388,8 +391,8 @@ ring of regular functions is not the zero ring.
 It cannot be dropped: over the empty algebraic space every sheaf has exactly one section over
 every chart, so no sheaf has `B.cutoff` sections and no size obstruction exists. -/
 def HasNonzeroAffineChart (X : AlgebraicSpaces B S hS) : Prop :=
-  ∃ W : SmallEtale B S hS X.1,
-    IsAffine (chartScheme W) ∧ (1 : chartRing B S hS X.1 X.2 W) ≠ 0
+  ∃ W : SmallEtale B S hS X.obj,
+    IsAffine (chartScheme W) ∧ (1 : chartRing B S hS X.obj X.property W) ≠ 0
 
 /-- **A quasi-coherent `𝒪_X`-algebra with at least `B.cutoff` sections over a single chart**, on
 any algebraic space with an affine chart carrying a nonzero ring of functions: the square-zero
@@ -399,11 +402,12 @@ This is the algebra half of the obstruction, which
 `AlgebraicGeometry.Space.exists_isQuasicoherentOnSite_cutoff_le_mk_sections` supplies only for
 modules. -/
 theorem exists_quasicoherentAlgebra_cutoff_le_mk_sections (X : AlgebraicSpaces B S hS)
-    (W : SmallEtale B S hS X.1) (hW : IsAffine (chartScheme W))
-    (h1 : (1 : chartRing B S hS X.1 X.2 W) ≠ 0) :
+    (W : SmallEtale B S hS X.obj) (hW : IsAffine (chartScheme W))
+    (h1 : (1 : chartRing B S hS X.obj X.property W) ≠ 0) :
     ∃ A : QuasicoherentAlgebra B S hS X, B.cutoff ≤ #(A.obj.right.obj.obj (op W)) :=
-  ⟨⟨sqZeroAlgebraSheaf B S hS X.1 X.2
-      (free (R := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O))
+  ⟨⟨sqZeroAlgebraSheaf B S hS X.obj X.property
+      (free (R :=
+          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         B.cutoff.ord.ToType), isQuasicoherent_sqZeroFree _⟩,
     (mk_ord_toType B.cutoff).symm.le.trans (le_mk_sections_sqZeroFree _ W hW h1)⟩
 

@@ -680,13 +680,13 @@ theorem exists_extensionMap_of_injective
   have := hJ
   have hcompat := ha.trans (tensorSheafMap_id_id_comp (idealSheafPullback i) F _).symm
   have ho := mapLiftingObstruction i hi F K F J E E' (𝟙 F) a hcompat
-  have hzero : ho.1 = 0 := by
+  have hzero : ho.val = 0 := by
     have hξ := CategoryTheory.Abelian.Ext.eq_zero_of_injective
-      (CategoryTheory.Abelian.Ext.homEquiv.symm ho.1)
-    calc ho.1 = (CategoryTheory.Abelian.Ext.homEquiv.symm ho.1).hom :=
-          (CategoryTheory.Abelian.Ext.homEquiv.apply_symm_apply ho.1).symm
+      (CategoryTheory.Abelian.Ext.homEquiv.symm ho.val)
+    calc ho.val = (CategoryTheory.Abelian.Ext.homEquiv.symm ho.val).hom :=
+          (CategoryTheory.Abelian.Ext.homEquiv.apply_symm_apply ho.val).symm
       _ = 0 := by rw [hξ, CategoryTheory.Abelian.Ext.zero_hom]
-  obtain ⟨b, hb, hb'⟩ := ho.2.mp hzero
+  obtain ⟨b, hb, hb'⟩ := ho.property.mp hzero
   exact ⟨b, hb, by rw [hb', (modulePushforward i).map_id, Category.comp_id]⟩
 
 /-- One half of the third step of the source proof: if an extension as in Tag 08L4 with canonical

@@ -160,7 +160,7 @@ theorem isZero_rightDerived_singlePlus_restrictScalars (M : Z.Modules) [M.IsQuas
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), AlgebraicGeometry.IsAffineOpen (⨅ k, U (s k)))
     (q : ℤ) (r : ℕ) (s : Fin (r + 1) → I) (m : ℕ) (hm : 0 < m) :
     IsZero (((SheafOfModules.evaluation (ringSheaf A) (op (⨅ k, U (s k)))).rightDerived m).obj
-      ((singlePlus A ((SheafOfModules.restrictScalars α).obj M) 0).1.X q)) := by
+      ((singlePlus A ((SheafOfModules.restrictScalars α).obj M) 0).obj.X q)) := by
   by_cases hq : q = 0
   · subst hq
     exact (isZero_rightDerived_evaluation_restrictScalars A α M _ (haff r s) m hm).of_iso

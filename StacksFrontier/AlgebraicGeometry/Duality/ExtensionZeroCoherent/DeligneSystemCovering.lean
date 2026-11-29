@@ -62,12 +62,12 @@ public lemma range_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Open
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    exact ⟨y.1, (morphismRestrict_base_coe f W y).symm⟩
+    exact ⟨y.val, (morphismRestrict_base_coe f W y).symm⟩
   · rintro ⟨z, hz⟩
     have hzW : z ∈ f ⁻¹ᵁ W := by
       change f.base z ∈ (W : Set Y)
       rw [hz]
-      exact x.2
+      exact x.property
     exact ⟨⟨z, hzW⟩, Subtype.ext ((morphismRestrict_base_coe f W ⟨z, hzW⟩).trans hz)⟩
 
 /-- Evaluating a composite of morphisms of schemes at a point. -/
@@ -288,7 +288,7 @@ public theorem proIsoDeligneSystem_iff_forall_restrict (j : U ⟶ X) [IsOpenImme
     induction s using Finset.induction_on with
     | empty =>
       rw [Finset.sup_empty]
-      have : IsEmpty (⊥ : X.Opens).toScheme := ⟨fun x => by simpa using x.2⟩
+      have : IsEmpty (⊥ : X.Opens).toScheme := ⟨fun x => by simpa using x.property⟩
       exact proIsoDeligneSystem_of_isEmpty _
     | insert a s _ ih =>
       rw [Finset.sup_insert]

@@ -81,10 +81,12 @@ variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
 
 /-- The restriction along a chart diagram as a linear map over the target chart. -/
 def chartRestrictLinear {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
-    (N : Space.Modules.{u, u} C S hS Y.1 Y.2) (P : Space.Modules.{u, u} C S hS X.1 X.2)
-    (φ : (Space.modulePullback C S hS f).obj N ⟶ P) (d : Space.ChartDiagram C S hS X.1 Y.1 f.hom) :
+    (N : Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Space.Modules.{u, u} C S hS X.obj
+        X.property)
+    (φ : (Space.modulePullback C S hS f).obj N ⟶
+        P) (d : Space.ChartDiagram C S hS X.obj Y.obj f.hom) :
     letI := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-    N.val.obj (op d.V) →ₗ[Space.chartRing C S hS Y.1 Y.2 d.V] P.val.obj (op d.U) :=
+    N.val.obj (op d.V) →ₗ[Space.chartRing C S hS Y.obj Y.property d.V] P.val.obj (op d.U) :=
   letI := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
   { toFun := chartRestrict f N P φ d
     map_add' := chartRestrict_add f N P φ d
@@ -92,28 +94,34 @@ def chartRestrictLinear {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
 
 /-- The linear map `chartRestrictLinear f N P φ d` evaluates to `chartRestrict f N P φ d`. -/
 theorem chartRestrictLinear_apply {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
-    (N : Space.Modules.{u, u} C S hS Y.1 Y.2) (P : Space.Modules.{u, u} C S hS X.1 X.2)
-    (φ : (Space.modulePullback C S hS f).obj N ⟶ P) (d : Space.ChartDiagram C S hS X.1 Y.1 f.hom)
+    (N : Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Space.Modules.{u, u} C S hS X.obj
+        X.property)
+    (φ : (Space.modulePullback C S hS f).obj N ⟶
+        P) (d : Space.ChartDiagram C S hS X.obj Y.obj f.hom)
     (m : N.val.obj (op d.V)) : chartRestrictLinear f N P φ d m = chartRestrict f N P φ d m :=
   rfl
 
 /-- **The restriction through an isomorphism along a diagram of affine charts is a base change
 of the sections of a quasi-coherent module.** -/
 theorem bijective_liftBaseChange_chartRestrictLinear {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
-    (N : Space.Modules.{u, u} C S hS Y.1 Y.2) (P : Space.Modules.{u, u} C S hS X.1 X.2)
+    (N : Space.Modules.{u, u} C S hS Y.obj Y.property) (P : Space.Modules.{u, u} C S hS X.obj
+        X.property)
     (φ : (Space.modulePullback C S hS f).obj N ⟶ P) (hφ : IsIso φ)
-    (d : Space.ChartDiagram C S hS X.1 Y.1 f.hom) (hN : N.IsQuasicoherentOnSite)
-    (haU : IsAffine ((Space.SmallEtale.toOver C S hS X.1 ⋙ BigFppfOver.toScheme C S hS).obj d.U))
-    (haV : IsAffine ((Space.SmallEtale.toOver C S hS Y.1 ⋙ BigFppfOver.toScheme C S hS).obj d.V)) :
+    (d : Space.ChartDiagram C S hS X.obj Y.obj f.hom) (hN : N.IsQuasicoherentOnSite)
+    (haU : IsAffine ((Space.SmallEtale.toOver C S hS X.obj ⋙ BigFppfOver.toScheme C S hS).obj d.U))
+    (haV : IsAffine
+        ((Space.SmallEtale.toOver C S hS Y.obj ⋙ BigFppfOver.toScheme C S hS).obj d.V)) :
     letI := Space.chartDiagramAlgebra C S hS f d
     letI := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-    haveI : IsScalarTower (Space.chartRing C S hS Y.1 Y.2 d.V) (Space.chartRing C S hS X.1 X.2 d.U)
+    haveI : IsScalarTower (Space.chartRing C S hS Y.obj Y.property d.V)
+        (Space.chartRing C S hS X.obj X.property d.U)
         (P.val.obj (op d.U)) := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
     Function.Bijective ((chartRestrictLinear f N P φ d).liftBaseChange
-      (Space.chartRing C S hS X.1 X.2 d.U)) := by
+      (Space.chartRing C S hS X.obj X.property d.U)) := by
   let := Space.chartDiagramAlgebra C S hS f d
   let := Module.compHom (P.val.obj (op d.U)) (Space.chartDiagramRestrict C S hS f d)
-  have : IsScalarTower (Space.chartRing C S hS Y.1 Y.2 d.V) (Space.chartRing C S hS X.1 X.2 d.U)
+  have : IsScalarTower (Space.chartRing C S hS Y.obj Y.property d.V)
+      (Space.chartRing C S hS X.obj X.property d.U)
       (P.val.obj (op d.U)) := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   have hb := Space.bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite C S hS f N hN
     d haU haV

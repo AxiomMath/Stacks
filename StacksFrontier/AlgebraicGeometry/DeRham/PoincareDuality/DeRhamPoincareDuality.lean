@@ -60,6 +60,10 @@ property exactly when `t' = t(u ∪ -)` for a unit `u` of `H⁰(X, 𝒪_X)`
 * [Stacks Project, Tag 0FW6](https://stacks.math.columbia.edu/tag/0FW6)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -76,9 +80,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules.Tensor.ringSheaf
-  AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
+  Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 

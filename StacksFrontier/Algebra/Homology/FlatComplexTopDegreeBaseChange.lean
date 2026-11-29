@@ -62,13 +62,13 @@ theorem homologyMap_extendScalars_eq_zero_of_homologyMap_eq_zero
   clear hx
   induction w using TensorProduct.inductionOn with
   | tmul s z =>
-    obtain ⟨y, hy⟩ := key z.1 z.2
+    obtain ⟨y, hy⟩ := key z.val z.property
     refine ⟨(show S from s) • y, ?_⟩
     refine (((extendScalars ι).map (L.d q (q + 1))).hom.map_smul (show S from s) y).trans ?_
     refine (congrArg _ hy).trans ?_
     refine (extendScalars_smul_tmul ι (show S from s) 1 _).trans ?_
-    change toRingModule ι ((show S from s) * 1) ⊗ₜ[R] φ.f (q + 1) z.1 =
-      toRingModule ι (show S from s) ⊗ₜ[R] φ.f (q + 1) z.1
+    change toRingModule ι ((show S from s) * 1) ⊗ₜ[R] φ.f (q + 1) z.val =
+      toRingModule ι (show S from s) ⊗ₜ[R] φ.f (q + 1) z.val
     rw [mul_one]
   | add a b ha hb =>
     obtain ⟨ya, hya⟩ := ha

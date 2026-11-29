@@ -93,9 +93,9 @@ theorem restrictionToComplement_ring_apply
     congr 1
     apply Subtype.ext
     funext x
-    change LocalizedModule.mk (1 : A) (1 : x.1.asIdeal.primeCompl) =
-      (1 : LocalizedModule x.1.asIdeal.primeCompl A)
-    exact (LocalizedModule.numeratorRingHom (S := x.1.asIdeal.primeCompl) (A := A)).map_one
+    change LocalizedModule.mk (1 : A) (1 : x.val.asIdeal.primeCompl) =
+      (1 : LocalizedModule x.val.asIdeal.primeCompl A)
+    exact (LocalizedModule.numeratorRingHom (S := x.val.asIdeal.primeCompl) (A := A)).map_one
   have h2 := map_smul ρ a (1 : ModuleCat.of A A)
   rw [smul_eq_mul, mul_one] at h2
   rw [h2, h1]

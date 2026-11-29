@@ -120,6 +120,27 @@ theorem exists_isLocalization_fractionRing_atPrime_integralClosure
   have : IsScalarTower C T F := IsScalarTower.of_algebraMap_eq fun c => (f.commutes c).symm
   exact ⟨inferInstance, fun x => f.commutes x, IsLocalization.commutes T Cq F M q.primeCompl⟩
 
+/-- The integral closure of `Base` in the fraction field `Ambient` of a one-dimensional Noetherian
+domain `D` integral over `Base` is a Dedekind domain: it is the integral closure of `D`, a
+Dedekind domain by Krull–Akizuki. -/
+private theorem integralClosure_isDedekind_of_isFractionRing
+    (Base D Ambient : Type*) [CommRing Base] [CommRing D] [IsDomain D] [IsNoetherianRing D]
+    [Ring.DimensionLEOne D] [Field Ambient] [Algebra Base D] [Algebra D Ambient]
+    [Algebra Base Ambient] [IsScalarTower Base D Ambient] [Algebra.IsIntegral Base D]
+    [IsFractionRing D Ambient] :
+    IsDedekindDomain (integralClosure Base Ambient) := by
+  have : IsDedekindDomain (integralClosure D Ambient) :=
+    (IsIntegralClosure.isDedekindDomain_and_comap_surjective_and_quasiFinite
+      D Ambient Ambient (integralClosure D Ambient)).1
+  have closuresEqual : (integralClosure Base Ambient).toSubring =
+      (integralClosure D Ambient).toSubring := by
+    ext element
+    exact ⟨fun integral => integral.tower_top,
+      fun integral => isIntegral_trans (R := Base) element integral⟩
+  change IsDedekindDomain ↥(integralClosure Base Ambient).toSubring
+  rw [closuresEqual]
+  infer_instance
+
 /-- The integral closure of `Base` in a field which is the fraction field of the image of a
 Noetherian integral `Base`-algebra of dimension at most one is a Dedekind domain. -/
 private theorem integralClosure_isDedekind_of_fractionRing_range
@@ -144,17 +165,7 @@ private theorem integralClosure_isDedekind_of_fractionRing_range
     ⟨fun nonzero prime => prime.isMaximal_of_ne_bot nonzero⟩
   have : Algebra.IsIntegral Base image :=
     Algebra.IsIntegral.of_surjective comparison.rangeRestrict comparison.rangeRestrict_surjective
-  have dedekind := IsIntegralClosure.isDedekindDomain_and_comap_surjective_and_quasiFinite
-    image Ambient Ambient (integralClosure image Ambient)
-  have : IsDedekindDomain (integralClosure image Ambient) := dedekind.1
-  have closuresEqual : (integralClosure Base Ambient).toSubring =
-      (integralClosure image Ambient).toSubring := by
-    ext element
-    exact ⟨fun integral => integral.tower_top,
-      fun integral => isIntegral_trans (R := Base) element integral⟩
-  change IsDedekindDomain ↥(integralClosure Base Ambient).toSubring
-  rw [closuresEqual]
-  infer_instance
+  exact integralClosure_isDedekind_of_isFractionRing Base image Ambient
 
 /-- An element of a finite product is integral iff each component is integral. -/
 private theorem integral_pi_iff_of_finite
@@ -388,7 +399,7 @@ theorem isLocalHom_localization_of_comap_eq_maximalIdeal
     (q : Ideal C) [q.IsPrime]
     (hq : q.comap (algebraMap R C) = maximalIdeal R) :
     IsLocalHom (algebraMap R (Localization.AtPrime q)) := by
-  apply ((IsLocalRing.local_hom_TFAE _).out 5 1).mp
+  apply ((IsLocalRing.local_hom_tfae _).out 5 1).mp
   rw [IsScalarTower.algebraMap_eq R C (Localization.AtPrime q), ← Ideal.comap_comap]
   change (Ideal.under C (maximalIdeal (Localization.AtPrime q))).comap (algebraMap R C) = _
   rw [IsLocalization.AtPrime.under_maximalIdeal (Localization.AtPrime q) q, hq]

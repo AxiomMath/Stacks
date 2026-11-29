@@ -45,8 +45,6 @@ universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
 
-attribute [-instance] CategoryTheory.catToReflQuiver
-
 section General
 
 

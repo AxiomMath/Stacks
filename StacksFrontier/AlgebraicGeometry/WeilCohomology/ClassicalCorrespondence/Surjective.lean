@@ -160,7 +160,8 @@ def isoOf (hγ : ψ.PreservesCycleClass) (htr : ψ.PreservesTrace) :
     have hc : ψ.gradeEquiv _ (i + j)
         ⟨((pieceEquivOf ψ X i a : _) : T.weilRealization.toWeilData.H _) *
         ((pieceEquivOf ψ X j b : _) : T.weilRealization.toWeilData.H _),
-          SetLike.GradedMul.mul_mem (pieceEquivOf ψ X i a).2 (pieceEquivOf ψ X j b).2⟩ =
+          SetLike.GradedMul.mul_mem (pieceEquivOf ψ X i a).property
+              (pieceEquivOf ψ X j b).property⟩ =
         T.toWeilData.cup _ i j (i + j) rfl (ψ.gradeEquiv _ i (pieceEquivOf ψ X i a))
           (ψ.gradeEquiv _ j (pieceEquivOf ψ X j b)) :=
       Subtype.ext (map_mul (ψ.equiv _) _ _)

@@ -73,16 +73,11 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 
 universe u v w
 
-/- The instances `Stacks.Cohomology.SiteModules.moduleSheavesAbelian` and its two companions are
-stated for sheaves of modules in a universe of the shape `max u v r w`, and
-`AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor` for limits of size
-`HasLimitsOfSize.{w, max v w}`; at the module and sheaf categories of this file their universe
-unification problems get stuck, so they are switched off here. The structures they would provide
-come from the essential smallness of the sites. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+/- The instance `AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor` is
+stated for limits of size `HasLimitsOfSize.{w, max v w}`; at the sheaf categories of this file its
+universe unification problems get stuck, so it is switched off here. The structures it would
+provide come from the essential smallness of the sites. -/
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 namespace AlgebraicGeometry.Stack
 

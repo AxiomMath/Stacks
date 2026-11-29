@@ -618,7 +618,7 @@ private theorem genericPoint_mem_of_dense (Y : Scheme.{u}) [IsIntegral Y] (V : Y
     (hV : Dense (V : Set Y)) : genericPoint Y ∈ V := by
   obtain ⟨x, -, hxV⟩ := hV.inter_open_nonempty Set.univ isOpen_univ
     ⟨genericPoint Y, Set.mem_univ _⟩
-  exact ((genericPoint_spec Y).mem_open_set_iff V.2).2 ⟨x, Set.mem_univ _, hxV⟩
+  exact ((genericPoint_spec Y).mem_open_set_iff V.is_open').2 ⟨x, Set.mem_univ _, hxV⟩
 
 /-- In a pullback square whose right edge and bottom-left edge are isomorphisms, the remaining
 edge is an isomorphism: the top-left edge is one by base change, and the square identifies its

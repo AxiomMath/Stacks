@@ -67,7 +67,7 @@ private lemma scaledVariable_coeff (r : R) (f : R[X]) (k : ℕ) :
 
 private lemma geometricPolynomial_coeff (r : R) (n k : ℕ) :
     (geometricPolynomial r n).coeff k = if k < n then r ^ k else 0 := by
-  simp [geometricPolynomial, finsetSum_coeff, coeff_X_pow]
+  simp [geometricPolynomial, coeff_X_pow]
 
 private lemma mem_span_pow_smul_top_iff {M : Type*} [AddCommGroup M] [Module R M]
     (r : R) (n : ℕ) (x : M) :
@@ -80,7 +80,7 @@ private lemma coeff_sub_dvd_of_mk_eq (r : R) (n k : ℕ) {f g : R[X]}
     (h : Submodule.Quotient.mk (p := (Ideal.span {r}) ^ n • (⊤ : Submodule R R[X])) f =
       Submodule.Quotient.mk g) : r ^ n ∣ f.coeff k - g.coeff k := by
   obtain ⟨y, hy⟩ := (mem_span_pow_smul_top_iff r n _).mp (SModEq.sub_mem.mp h)
-  exact ⟨y.coeff k, by rw [← coeff_sub, ← hy, coeff_smul, smul_eq_mul]⟩
+  exact ⟨y.coeff k, by rw [← coeff_sub, ← hy, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]⟩
 
 private lemma geometricPolynomial_smodEq (r : R) {m n : ℕ} (hmn : m ≤ n) :
     Submodule.Quotient.mk (p := (Ideal.span {r}) ^ m • (⊤ : Submodule R R[X]))

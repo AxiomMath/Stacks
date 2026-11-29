@@ -90,11 +90,11 @@ theorem exists_affineOpens_isStandardFppfCovering {T : Scheme.{u}} [IsAffine T]
   have hstd : AlgebraicGeometry.IsStandardFppfCovering
       (fun j ↦ (U j : (𝒰.X (ι j)).Opens).toScheme)
       (fun j ↦ (U j : (𝒰.X (ι j)).Opens).ι ≫ 𝒰.f (ι j)) := by
-    refine ⟨inferInstance, inferInstance, fun j ↦ (U j).2, fun j ↦ ?_, fun j ↦ ?_, ?_⟩
+    refine ⟨inferInstance, inferInstance, fun j ↦ (U j).property, fun j ↦ ?_, fun j ↦ ?_, ?_⟩
     · obtain ⟨_, _⟩ := hP (ι j)
       infer_instance
     · obtain ⟨_, _⟩ := hP (ι j)
-      have : IsAffine (U j : (𝒰.X (ι j)).Opens).toScheme := (U j).2
+      have : IsAffine (U j : (𝒰.X (ι j)).Opens).toScheme := (U j).property
       exact ⟨inferInstance, inferInstance, inferInstance⟩
     · refine Set.eq_univ_iff_forall.mpr fun z ↦ ?_
       obtain ⟨j, w, hw⟩ := hsurj z
@@ -182,15 +182,15 @@ theorem exists_standardFppf_refinement
     simpa [β', PreZeroHypercover.map] using hβ i
   let I := Set.range α'
   have : Finite I := Finite.of_surjective (fun i : P.I₀ ↦
-      (⟨α' i, ⟨i, rfl⟩⟩ : I)) fun i => ⟨i.2.choose, Subtype.ext i.2.choose_spec⟩
+      (⟨α' i, ⟨i, rfl⟩⟩ : I)) fun i => ⟨i.property.choose, Subtype.ext i.property.choose_spec⟩
   let Q : PreZeroHypercover T :=
     { I₀ := I
-      X := fun i ↦ W.X i.1
-      f := fun i ↦ W.f i.1 }
+      X := fun i ↦ W.X i.val
+      f := fun i ↦ W.f i.val }
   have hQaff : ∀ i, IsAffine (B.inclusion.obj (Q.X i)) := by
     intro i
-    obtain ⟨e, _⟩ := hβ' i.1
-    have := hPaff (β' i.1)
+    obtain ⟨e, _⟩ := hβ' i.val
+    have := hPaff (β' i.val)
     exact IsAffine.of_isIso e.hom
   have hWprops := (Scheme.presieve₀_mem_precoverage_iff
       (W.map B.inclusion)).mp (by
@@ -200,17 +200,17 @@ theorem exists_standardFppf_refinement
       (fun i ↦ B.inclusion.obj (Q.X i)) (fun i ↦ B.inclusion.map (Q.f i)) := by
     refine AlgebraicGeometry.IsStandardFppfCovering.mk inferInstance inferInstance
       hQaff ?_ ?_ ?_
-    · exact fun i => (hWprops.2 i.1).1
+    · exact fun i => (hWprops.2 i.val).1
     · intro i
       have := hQaff i
-      exact ⟨(hWprops.2 i.1).2, inferInstance, inferInstance⟩
+      exact ⟨(hWprops.2 i.val).2, inferInstance, inferInstance⟩
     · refine Set.eq_univ_iff_forall.mpr fun x => ?_
       obtain ⟨i, y, hy⟩ :=
         ((Scheme.presieve₀_mem_precoverage_iff P).mp V.cover.mem₀).1 x
       obtain ⟨e, he⟩ := hα' i
       let j : I := ⟨α' i, ⟨i, rfl⟩⟩
       refine Set.mem_iUnion.mpr ⟨j, Set.mem_range.mpr ⟨e.hom y, ?_⟩⟩
-      change (B.inclusion.map (W.f j.1)) (e.hom y) = x
+      change (B.inclusion.map (W.f j.val)) (e.hom y) = x
       rwa [← Scheme.Hom.comp_apply, he]
   have hQfp : AlgebraicGeometry.IsFppfCovering ⟨T, Q⟩ := by
     simpa [AlgebraicGeometry.IsFppfCovering, Scheme.fppfPrecoverage,
@@ -224,14 +224,14 @@ theorem exists_standardFppf_refinement
           exact Set.mem_iUnion.mp hx,
           fun i ↦ ⟨hQstandard.flat i, (hQstandard.finite_presentation i).1⟩⟩
   have hQcard : Cardinal.mk Q.I₀ ≤ B.coveringBound :=
-    (Cardinal.mk_le_of_injective (f := fun i : Q.I₀ => (i.1 : W.I₀))
+    (Cardinal.mk_le_of_injective (f := fun i : Q.I₀ => (i.val : W.I₀))
       Subtype.val_injective).trans hW.2
   have hQcover : B.IsCovering ⟨T, Q⟩ := ⟨hQfp, hQcard⟩
   have hQle : Q.presieve₀ ≤ R := by
     rw [Presieve.ofArrows_le_iff]
     intro i
-    obtain ⟨e, he⟩ := hβ' i.1
-    let k := β' i.1
+    obtain ⟨e, he⟩ := hβ' i.val
+    let k := β' i.val
     let gB : Q.X i ⟶ E.X (φ.s₀ k) :=
       B.inclusion.preimage (e.hom ≫ φ.h₀ k)
     have hmapg : B.inclusion.map gB = e.hom ≫ φ.h₀ k := B.inclusion.map_preimage _

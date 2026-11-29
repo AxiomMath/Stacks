@@ -157,7 +157,7 @@ theorem isQuasicoherent_homology_derivedRestrict
     (K : Stacks.Duality.quasiCoherentDerivedCategory X) (i : ℤ) :
     ((DerivedCategory.homologyFunctor U.Modules i).obj
       ((derivedRestrict j).obj K.obj)).IsQuasicoherent :=
-  derivedCategoryB_derivedRestrict j K.obj K.2 i
+  derivedCategoryB_derivedRestrict j K.obj K.property i
 
 /-- **`j^* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_U)`** along an open immersion, with the preservation of
 quasi-coherence discharged by

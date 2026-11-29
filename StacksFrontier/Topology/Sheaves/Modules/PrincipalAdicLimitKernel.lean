@@ -4,6 +4,8 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GlobalSectionSmul
 public import StacksFrontier.Topology.Sheaves.Cohomology.InverseSystems.TorsionFreeAndDivisibleSystems
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 
 /-!
 # The kernel of a projection out of the limit of terminal sections

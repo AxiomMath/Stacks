@@ -578,8 +578,8 @@ private theorem isPairBaseChange_targetClassify (F : FinitePartUniversalOpen G)
       F.targetPair
       ((AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS G.source).sections V
         (F.targetClassify.app (op V) (yonedaEquiv h))) := by
-  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.arrows).2 F.targetClassify V h
-  rwa [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).1 F.targetClassify =
+  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.arrows).property F.targetClassify V h
+  rwa [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).val F.targetClassify =
     F.targetPair from Equiv.apply_symm_apply _ _] at spec
 
 /-- The pair which the inclusion of the object space names at a morphism out of a scheme of the
@@ -591,7 +591,7 @@ private theorem isPairBaseChange_objectsInclusion (F : FinitePartUniversalOpen G
       F.universalOpen
       ((AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS G.source).sections V
         (F.objectsInclusion.app (op V) (yonedaEquiv m))) := by
-  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.objects).2 F.objectsInclusion V m
+  have spec := (finiteOpenSubspaceEquiv C S hS G.source F.objects).property F.objectsInclusion V m
   rwa [F.objectsInclusion_spec] at spec
 
 /-! ### The target of a composite -/

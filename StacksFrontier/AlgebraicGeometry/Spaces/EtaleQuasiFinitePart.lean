@@ -102,11 +102,11 @@ private def subfunctorPreimageIso
   refine ⟨W.fromPreimage e.inv, Subfunctor.lift (W.ι ≫ e.hom) hrange, ?_, ?_⟩
   · ext T x
     apply Subtype.ext
-    change e.hom.app T (e.inv.app T x.1) = x.1
+    change e.hom.app T (e.inv.app T x.val) = x.val
     simp
   · ext T x
     apply Subtype.ext
-    change e.inv.app T (e.hom.app T x.1) = x.1
+    change e.inv.app T (e.hom.app T x.val) = x.val
     simp
 
 private lemma subfunctorPreimageIso_hom_ι_comp {C : Type v} [Category.{w} C]
@@ -383,15 +383,15 @@ open-and-closed parts, one of them finite over the neighbourhood and containing 
 public theorem exists_etale_finite_clopen_part
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (x : points B S hS X.1)
+    (x : points B S hS X.obj)
     (hft : IsLocallyOfFiniteType B S hS f.hom)
     (hsep : IsSeparated B S hS f.hom)
     (hqf : IsQuasiFiniteAt B S hS f.hom x) :
     ∃ (U : AlgebraicSpaces B S hS) (g : U ⟶ Y)
-      (u : points B S hS U.1)
+      (u : points B S hS U.obj)
       (W V : Subfunctor (pullback g.hom f.hom)),
       IsEtale B S hS g.hom ∧
-      pointsMap B S hS U.1 g.hom u = pointsMap B S hS X.1 f.hom x ∧
+      pointsMap B S hS U.obj g.hom u = pointsMap B S hS X.obj f.hom x ∧
       IsOpenSubspace B S hS W ∧
       IsClosedSubspace B S hS W ∧
       IsOpenSubspace B S hS V ∧
@@ -408,8 +408,8 @@ public theorem exists_etale_finite_clopen_part
   have hY := Y.property
   obtain ⟨A, φ, hsurj, heta⟩ := hY.exists_atlas
   obtain ⟨u₀, hu₀⟩ :=
-    (presheafSurjective_iff_isSurjective_yoneda B S hS Y.1 hY A φ).mp hsurj
-      (pointsMap B S hS X.1 f.hom x)
+    (presheafSurjective_iff_isSurjective_yoneda B S hS Y.obj hY A φ).mp hsurj
+      (pointsMap B S hS X.obj f.hom x)
   -- A scheme chart of `Y` is a decent algebraic space, which is what Stacks 082H needs.
   let Aspace : AlgebraicSpaces B S hS := ⟨yoneda.obj A, isAlgebraicSpace_yoneda B S hS A⟩
   let g : Aspace ⟶ Y := ObjectProperty.homMk φ
@@ -421,7 +421,7 @@ public theorem exists_etale_finite_clopen_part
   have hqfP : IsQuasiFiniteAt B S hS p.hom x' := by
     change x' ∈ {z | IsQuasiFiniteAt B S hS p.hom z}
     rw [setOf_isQuasiFiniteAt_eq_preimage_of_isPullback B S hS hcart hft]
-    change pointsMap B S hS P.1 q.hom x' ∈ {z | IsQuasiFiniteAt B S hS f.hom z}
+    change pointsMap B S hS P.obj q.hom x' ∈ {z | IsQuasiFiniteAt B S hS f.hom z}
     simpa [hxX] using hqf
   obtain ⟨A₁, k, u₁, W, V, hke, hku, hWo, hWc, hVo, hVc, hparts, hdisj,
       hfinite, -, hWpoints⟩ :=

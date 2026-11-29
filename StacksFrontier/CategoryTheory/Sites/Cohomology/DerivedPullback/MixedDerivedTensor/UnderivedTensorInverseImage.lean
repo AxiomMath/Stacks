@@ -84,7 +84,7 @@ half of the factorization is the second of these by `rfl`
 once, by uniqueness of left adjoints, in `extendScalarsIsoPullbackAuxHomH`; no other crossing
 between the two occurs.
 
-**Universes.**  Everything is at `AlgebraicGeometry.RingedTopos.{u, u, u}`.  The module
+**Universes.**  Everything is at `AlgebraicGeometry.RingedSite.{u, u, u}`.  The module
 universe is not independent of the ring universe in this file, and that is inherited from
 `Stacks.FlatChangeOfRings.tensorRightExtendScalarsIso`, whose own notes record that
 `Stacks.isIso_sheafification_map_tensorMapRight` pins the two together through the extension
@@ -271,7 +271,7 @@ open StacksPullbackFactorization
 attribute [local instance]
   AlgebraicGeometry.SheafOfModules.isRightAdjoint_sheafPushforwardContinuous_commRingCat
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]

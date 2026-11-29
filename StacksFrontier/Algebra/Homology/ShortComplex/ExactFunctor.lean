@@ -96,7 +96,7 @@ theorem preservesFiniteLimits_iff_forall_shortExact_exists_exact_and_mono (F : C
       ∃ w : F.map S.f ≫ F.map S.g = 0, (ShortComplex.mk _ _ w).Exact ∧ Mono (F.map S.f) := by
   constructor
   · intro hF S hS
-    have : F.Additive := leftExactFunctor_le_additiveFunctor C D F hF
+    have : F.Additive := preservesFiniteLimits_le_additiveFunctor C D F hF
     exact ⟨(S.map F).zero, (preservesFiniteLimits_iff_forall_exact_map_and_mono F).1 hF S hS⟩
   · intro h
     have : F.Additive := additive_of_forall_shortExact_exists_exact F fun S hS ↦
@@ -112,7 +112,7 @@ theorem preservesFiniteColimits_iff_forall_shortExact_exists_exact_and_epi (F : 
       ∃ w : F.map S.f ≫ F.map S.g = 0, (ShortComplex.mk _ _ w).Exact ∧ Epi (F.map S.g) := by
   constructor
   · intro hF S hS
-    have : F.Additive := rightExactFunctor_le_additiveFunctor C D F hF
+    have : F.Additive := preservesFiniteColimits_le_additiveFunctor C D F hF
     exact ⟨(S.map F).zero, (preservesFiniteColimits_iff_forall_exact_map_and_epi F).1 hF S hS⟩
   · intro h
     have : F.Additive := additive_of_forall_shortExact_exists_exact F fun S hS ↦
@@ -129,7 +129,7 @@ theorem exact_iff_forall_shortExact_exists_shortExact (F : C ⥤ D) :
       ∃ w : F.map S.f ≫ F.map S.g = 0, (ShortComplex.mk _ _ w).ShortExact := by
   constructor
   · rintro ⟨hl, hr⟩ S hS
-    have : F.Additive := leftExactFunctor_le_additiveFunctor C D F hl
+    have : F.Additive := preservesFiniteLimits_le_additiveFunctor C D F hl
     have e : PreservesFiniteLimits F ∧ PreservesFiniteColimits F ↔
         ∀ S : ShortComplex C, S.ShortExact → (S.map F).ShortExact := (exact_tfae F).out 4 1
     exact ⟨(S.map F).zero, e.1 ⟨hl, hr⟩ S hS⟩

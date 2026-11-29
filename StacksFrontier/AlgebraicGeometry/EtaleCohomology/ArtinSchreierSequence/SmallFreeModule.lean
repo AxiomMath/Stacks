@@ -274,10 +274,14 @@ theorem smallFrobMatrix_smul (U : SmallEtale B S hS)
 /-- **[Stacks, Tag 0GKU] for `Γ(-)^r` and a Frobenius matrix**, on the small étale site of
 Stacks 021B. -/
 theorem smallFrobMatrix_zeroGKU [Fact p.Prime] :
+    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+    haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
     IsZero (cokernel (smallFrobMatrix B S hS r hp hpS a - 𝟙 _)) ∧
       IsConstructibleAbelianSheaf B (B.obj S hS)
         ((sheafCompose (SmallEtale.topology B S hS) AddCommGrpCat.uliftFunctor.{u + 1, u}).obj
           (kernel (smallFrobMatrix B S hS r hp hpS a - 𝟙 _))) :=
+  haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+  haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
   isZero_cokernel_and_isConstructible_kernel_frobeniusSemilinear_sub_id B p S hS
     (smallFreeModule B S hS r) hpS (smallFrobMatrix B S hS r hp hpS a)
     (smallFrobMatrix_smul B S hS r hp hpS a)
@@ -367,9 +371,13 @@ include hp hpS in
 /-- **The kernel of the Frobenius matrix map minus the identity of `𝐆_a^r` is constructible**, by
 [Stacks, Tag 0GKU]. -/
 theorem isConstructibleAbelianSheaf_kernel_frobMatrixMap_sub_id [Fact p.Prime] :
+    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+    haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
     IsConstructibleAbelianSheaf B (B.obj S hS)
       ((SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse.obj
         (kernel (frobMatrixMap S hp hpS a - 𝟙 _))) := by
+  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, 0} B
   have := preservesFiniteLimits_sheafCompose_uliftFunctor B S hS
   let G := (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse
   let L := sheafCompose (SmallEtale.topology B S hS) AddCommGrpCat.uliftFunctor.{u + 1, u}

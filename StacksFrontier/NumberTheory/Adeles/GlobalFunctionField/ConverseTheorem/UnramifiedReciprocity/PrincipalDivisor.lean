@@ -122,8 +122,7 @@ public theorem ord_ofHeightOneSpectrum_eq_ramificationIdx {y : K} (hy : Transcen
     Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count p _ hmapne,
     Ideal.map_span, Set.image_singleton,
     UniqueFactorizationMonoid.multiplicity_eq_count_normalizedFactors
-      (Ideal.prime_of_isPrime Q.ne_bot Q.isPrime).irreducible
-      (mt Ideal.span_singleton_eq_bot.1 hb0), normalize_eq]
+      (Ideal.prime_of_isPrime Q.ne_bot Q.isPrime).irreducible, normalize_eq]
 
 variable (k) in
 /-- Every zero of a transcendental `y` is the place of a prime of the integral closure of `k[y]`
@@ -182,7 +181,8 @@ public theorem finsuppProd_sup_zero_principalDivisor {y : K} (hy : Transcendenta
       ∏ᶠ Q ∈ {Q : HeightOneSpectrum B | Q.asIdeal ∈ p.primesOver B},
         placeValue d Q.asIdeal ^ Q.asIdeal.ramificationIdx A :=
     (finprod_mem_eq_of_bijOn HeightOneSpectrum.asIdeal ⟨fun Q hQ => hQ,
-      fun _ _ _ _ h => HeightOneSpectrum.ext h, fun P hP => ⟨⟨P, hP.1, hne P hP⟩, hP, rfl⟩⟩
+      fun _ _ _ _ h => HeightOneSpectrum.ext h,
+      fun P (hP : P ∈ p.primesOver B) => ⟨⟨P, hP.1, hne P hP⟩, hP, rfl⟩⟩
       fun _ _ => rfl).symm
   rw [step1]
   refine finprod_mem_eq_of_bijOn (Place.ofHeightOneSpectrum (K := K)) ⟨?_,

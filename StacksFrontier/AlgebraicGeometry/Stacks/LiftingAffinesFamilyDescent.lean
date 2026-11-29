@@ -63,8 +63,8 @@ abbrev famObj (l : L) : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fibe
 /-- The chosen pullback morphism of the object at `f k` along the first projection of
 `N k ×_U N l`. -/
 abbrev famPr (k l : L) :
-    IsPreFibered.pullbackObj (famObj D k).2 (pullback.fst (f k) (f l)) ⟶ (famObj D k).1 :=
-  IsPreFibered.pullbackMap (famObj D k).2 (pullback.fst (f k) (f l))
+    IsPreFibered.pullbackObj (famObj D k).property (pullback.fst (f k) (f l)) ⟶ (famObj D k).val :=
+  IsPreFibered.pullbackMap (famObj D k).property (pullback.fst (f k) (f l))
 
 /-- `famPr D k l` lies over the first projection `N k ×_U N l ⟶ N k`. -/
 theorem isHomLift_famPr (k l : L) :
@@ -144,7 +144,7 @@ theorem exists_point_famJ
   change Space.pointsMap B S hS _ (b.hom.left.hom ≫ a.hom.left.hom) r = q
   rw [Space.pointsMap_comp_apply, hr, hw₁]
 
-variable (m : ∀ l, (famObj D l).1 ⟶ ζ)
+variable (m : ∀ l, (famObj D l).val ⟶ ζ)
   (hm : ∀ l, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift (ιX l) (m l))
 
 include hm in
@@ -158,7 +158,7 @@ theorem isHomLift_famPr_comp (k l : L) :
 /-- The morphism from the chosen pullback of the object at `f k` along `N k ×_U N l ⟶ N k` to
 `η`, over `N k ×_U N l ⟶ ζ.base ×_U ζ.base`, lifting its composite with `m k` through `σ₁`. -/
 def famM (k l : L) :
-    IsPreFibered.pullbackObj (famObj D k).2 (pullback.fst (f k) (f l)) ⟶ η :=
+    IsPreFibered.pullbackObj (famObj D k).property (pullback.fst (f k) (f l)) ⟶ η :=
   liftThrough σ₁ (famJ hε hP k l) (famPr D k l ≫ m k) (isHomLift_famPr_comp D hε hP m hm k l)
 
 /-- `famM` lies over `famJ hε hP k l`. -/
@@ -175,7 +175,7 @@ theorem famM_comp (k l : L) : famM D hε hP m hm k l ≫ σ₁ = famPr D k l ≫
 `ζ`, over `N k ×_U N l ⟶ N l ⟶ ζ.base`: the transfer of the chosen pullback morphism along the
 gluing isomorphism of `D`, followed by `m l`. -/
 def famN (k l : L) :
-    IsPreFibered.pullbackObj (famObj D k).2 (pullback.fst (f k) (f l)) ⟶ ζ :=
+    IsPreFibered.pullbackObj (famObj D k).property (pullback.fst (f k) (f l)) ⟶ ζ :=
   D.transferHom (SieveDescentDatum.ofArrows_gen k) (SieveDescentDatum.ofArrows_gen l)
     (pullback.fst (f k) (f l)) (pullback.snd (f k) (f l)) pullback.condition (famPr D k l)
     (isHomLift_famPr D k l) ≫ m l
@@ -204,7 +204,7 @@ theorem exists_sigma₂_of_family
   classical
   have hpts : ∀ q : Space.points B S hS η.base.obj.left.obj, ∃ (kl : L × L)
       (r : Space.points B S hS
-        (IsPreFibered.pullbackObj (famObj D kl.1).2
+        (IsPreFibered.pullbackObj (famObj D kl.1).property
           (pullback.fst (f kl.1) (f kl.2))).base.obj.left.obj),
         Space.pointsMap B S hS _ (Hom.base (famM D hε hP m hm kl.1 kl.2)).hom.left.hom r = q := by
     intro q
@@ -287,7 +287,7 @@ include hm in
 /-- A morphism into `ζ` whose base factors through `ιX k` factors through `m k`. -/
 theorem exists_factor_famObj {ω : EtaleSmoothLift B S hS ι hι W x hx} (t : ω ⟶ ζ) {k : L}
     (v : ω.base ⟶ N k) (h : Hom.base t = v ≫ ιX k) :
-    ∃ α : ω ⟶ (famObj D k).1,
+    ∃ α : ω ⟶ (famObj D k).val,
       (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift v α ∧ α ≫ m k = t :=
   exists_lift_of_isHomLift (m k) (hm k) v t (isHomLift_of_eq_base h (isHomLift_base t))
 
@@ -307,13 +307,13 @@ include hσ₂b hσ₂ in
 `d ≫ σ₂ = β ≫ m l`, then `β` is the transfer of `α` along the gluing isomorphism of `D`. -/
 theorem eq_transferHom_of_comp_eq {ω : EtaleSmoothLift B S hS ι hι W x hx} (d : ω ⟶ η)
     {k l : L} {u : ω.base ⟶ N k} {v : ω.base ⟶ N l} (huv : u ≫ f k = v ≫ f l)
-    (α : ω ⟶ (famObj D k).1) (β : ω ⟶ (famObj D l).1)
+    (α : ω ⟶ (famObj D k).val) (β : ω ⟶ (famObj D l).val)
     (hα : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift u α)
     (hβ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift v β)
     (h₁ : d ≫ σ₁ = α ≫ m k) (h₂ : d ≫ σ₂ = β ≫ m l) :
     β = D.transferHom (SieveDescentDatum.ofArrows_gen k) (SieveDescentDatum.ofArrows_gen l)
       u v huv α hα := by
-  have hbase : ∀ {j : L} {w : ω.base ⟶ N j} {γ : ω ⟶ (famObj D j).1} {t : ω ⟶ ζ},
+  have hbase : ∀ {j : L} {w : ω.base ⟶ N j} {γ : ω ⟶ (famObj D j).val} {t : ω ⟶ ζ},
       (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift w γ → t = γ ≫ m j →
         Hom.base t = w ≫ ιX j := fun hγ ht =>
     isHomLift_base_unique (isHomLift_base _) (ht ▸ isHomLift_proj_comp hγ (hm _))
@@ -353,7 +353,7 @@ private theorem exists_factor_famObj_sigma₂
     (hm : ∀ l, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift (ιX l) (m l))
     (hσ₂b : Hom.base σ₂ = pr₂) {ω : EtaleSmoothLift B S hS ι hι W x hx} (d : ω ⟶ η)
     {l : L} {v : ω.base ⟶ N l} (h : Hom.base d ≫ pr₂ = v ≫ ιX l) :
-    ∃ β : ω ⟶ (famObj D l).1,
+    ∃ β : ω ⟶ (famObj D l).val,
       (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift v β ∧ β ≫ m l = d ≫ σ₂ :=
   exists_factor_famObj D m hm (d ≫ σ₂) v (by rw [← hσ₂b] at h; exact h)
 
@@ -516,7 +516,7 @@ theorem isEffective_of_family (ζ : EtaleSmoothLift B S hS ι hι W x hx)
     (hdisj : ∀ (k l : L), k ≠ l → ∀ {Z : Space.SpacesEtale B S hS W} (u : Z ⟶ N k)
       (u' : Z ⟶ N l), u ≫ ιX k = u' ≫ ιX l → IsEmpty (Space.points B S hS Z.obj.left.obj))
     (ε : ζ.base ⟶ U) (hε : ∀ l, ιX l ≫ ε = f l)
-    (hsurj : Space.IsSurjective B S hS ε.hom.left.hom) (m : ∀ l, (famObj D l).1 ⟶ ζ)
+    (hsurj : Space.IsSurjective B S hS ε.hom.left.hom) (m : ∀ l, (famObj D l).val ⟶ ζ)
     (hm : ∀ l, (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).IsHomLift (ιX l) (m l)) :
     D.IsEffective := by
   obtain ⟨η, σ₁, hη, hσ₁⟩ := exists_hom_base_eq ζ (pullback.fst ε ε)

@@ -109,7 +109,7 @@ theorem exists_isAdmissibleBlowup_properExtension
   let q : a ⟶ j.space := s.imageι ≫ pullback.fst j.toBase f
   have : IsIso (q ∣_ W) :=
     isIso_morphismRestrict_imageι_comp_of_section (pullback.fst j.toBase f) W
-      (hWcompact.isRetrocompact W.2) s hs
+      (hWcompact.isRetrocompact W.is_open') s hs
   obtain ⟨I, hfp, hdisj, hopen⟩ :=
     strictTransformOpenImmersion_of_isIso_morphismRestrict q W hWcompact
   let B : Scheme := blowUp I
@@ -156,7 +156,7 @@ theorem exists_isAdmissibleBlowup_properExtension
       intro hI
       have hW : b.base (p₂.base (g₀.base w)) ∈ (W : Set j.space) := by
         rw [hbase]
-        exact w.2
+        exact w.property
       exact (Set.disjoint_left.mp hdisj) hW hI
     have hnotExc : p₂.base (g₀.base w) ∉ (exceptionalIdeal I).support := by
       change p₂.base (g₀.base w) ∉ (I.comap b).support

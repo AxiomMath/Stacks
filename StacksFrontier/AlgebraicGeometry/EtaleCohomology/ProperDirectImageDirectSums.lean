@@ -67,6 +67,10 @@ and the universe relative to which they are Grothendieck abelian.
 * [Stacks Project, Tag 0GIW](https://stacks.math.columbia.edu/tag/0GIW)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

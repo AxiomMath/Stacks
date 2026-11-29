@@ -243,10 +243,10 @@ private theorem exists_factorization_of_retraction {A F : Type*} [AddCommGroup A
       (∀ i, s i = ∑ k, B k i • t k) ∧ (∀ k, ∑ i, B k i * d i = 0) := by
   set Qv := Submodule.span R (Set.range fun i ↦ (⟨m i, hm i⟩ : S)) with hQv
   have hψ₀ : ∀ y : S, ψ y ∈ S := fun y ↦
-    Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hm i) (hψ y y.2)
+    Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hm i) (hψ y y.property)
   set ψ' : S →ₗ[R] S := LinearMap.codRestrict S (ψ ∘ₗ S.subtype) hψ₀ with hψ'
   have hψQ : ∀ y : S, ψ' y ∈ Qv := fun y ↦ by
-    obtain ⟨e, he⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (hψ y y.2)
+    obtain ⟨e, he⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (hψ y y.property)
     have : ψ' y = ∑ i, e i • (⟨m i, hm i⟩ : S) := Subtype.ext <| by
       simp only [Submodule.coe_sum, Submodule.coe_smul]; exact he.symm
     exact this ▸ sum_mem fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
@@ -258,7 +258,7 @@ private theorem exists_factorization_of_retraction {A F : Type*} [AddCommGroup A
       | zero => exact map_zero _
       | add z z' hz hz' ihz ihz' => rw [map_add, ihz, ihz']
       | smul r z hz ih => rw [map_smul, ih]
-    exact this q.1 q.2
+    exact this q.val q.property
   obtain ⟨l, B, t, h1, h2⟩ :=
     TensorProduct.vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective R
       (injective_rTensor_of_retraction Qv.subtype (LinearMap.codRestrict Qv ψ' hψQ) hρ) h

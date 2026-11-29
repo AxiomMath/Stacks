@@ -200,7 +200,7 @@ theorem isAffineSpace_of_isFiniteLocallyFree_affineChart
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hAcontains : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.2
+  have hAcontains : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
   have _ := hflf
   obtain ⟨m, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback_of_isFiniteLocallyFree B S hS hF q t s hR hqsurj hqflf

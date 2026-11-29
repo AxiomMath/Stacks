@@ -42,7 +42,7 @@ open Stacks.SheafOfModules.ChangeOfRings Stacks.Sheaves.FinitePresentation
 
 universe v u w v' u' w'
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -141,8 +141,6 @@ universe u
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the small étale site is deep (see the docstring)
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_ModulePullbackGlobalSectionSets
@@ -150,17 +148,15 @@ local instance (priority := high) hasLimitsOfShape_discrete_ModulePullbackGlobal
     HasLimitsOfShape (Discrete J) ((smallEtaleRingedTopos B S hS Z).Cᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the small étale site is deep (see the docstring)
 /-- The terminal sheaf of sets on the small étale site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasTerminal_topos_ModulePullbackGlobalSectionSets
     (Z : AlgebraicSpaces B S hS) : HasTerminal (smallEtaleRingedTopos B S hS Z).Topos :=
   haveI : HasLimitsOfShape (Discrete PEmpty.{1})
-      ((SmallEtale B S hS Z.1)ᵒᵖ ⥤ Type u) :=
+      ((SmallEtale B S hS Z.obj)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasLimitsOfShape
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape
-    (sheafToPresheaf (SmallEtale.topology B S hS Z.1) (Type u))
+    (sheafToPresheaf (SmallEtale.topology B S hS Z.obj) (Type u))
 
 /-- **The pullback of a global section of an `𝒪_Y`-module, on underlying sheaves of sets**: for
 `f : X ⟶ Y` and `t : 𝒪_Y ⟶ N`, the unit section followed by `f^*t`
@@ -168,7 +164,7 @@ local instance (priority := high) hasTerminal_topos_ModulePullbackGlobalSectionS
 section `⊤ ⟶ 𝒪_Y ⟶ N`, followed by the unit `c : f⁻¹N ⟶ f^*N` of extension of scalars along
 `f♯`. -/
 theorem ringOneHom_comp_map_modulePullbackGlobalSection (f : X ⟶ Y)
-    {N : Modules.{u, u} B S hS Y.1 Y.2}
+    {N : Modules.{u, u} B S hS Y.obj Y.property}
     (t : SheafOfModules.unit (structureRingSheaf B S hS Y) ⟶ N) :
     ringOneHom (structureRingSheaf B S hS X) ≫
         (moduleSheafFunctor (structureRingSheaf B S hS X)).map
@@ -201,7 +197,7 @@ theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_structureModulePull
       (smallEtaleRingedToposModulesHom B S hS g).toToposHom.inverseImage.globalSectionMap
           (ringOneHom (structureRingSheaf B S hS Y) ≫
             (moduleSheafFunctor (structureRingSheaf B S hS Y)).map r) ≫
-        (sheafCompose (SmallEtale.topology B S hS X.1) (forget RingCat.{u})).map
+        (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
           (smallEtaleRingedToposModulesHom B S hS g).fSharpInverseImage := by
   rw [structureModulePullbackMap_eq_modulePullbackUnitIso_hom]
   exact ringOneHom_comp_map_pullbackModulesObjUnitIso_hom_comp_map_comp_inv

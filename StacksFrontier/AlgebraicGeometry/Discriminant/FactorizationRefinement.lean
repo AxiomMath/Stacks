@@ -125,7 +125,7 @@ lemma unit_image_of_range_localization
   have hnotq : g ∉ q.asIdeal := by
     rw [← hqeq]
     intro hgm
-    apply q'.2.ne_top
+    apply q'.isPrime.ne_top
     change algebraMap B Bg g ∈ q'.asIdeal at hgm
     exact Ideal.eq_top_of_isUnit_mem _ hgm (IsLocalization.Away.algebraMap_isUnit g)
   exact hnotq hMg

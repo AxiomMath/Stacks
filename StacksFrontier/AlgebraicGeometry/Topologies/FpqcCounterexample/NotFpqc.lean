@@ -189,7 +189,7 @@ private lemma mem_punctured_of_firstChart_mem_range_secondChart (S : DoubledOrig
       S.firstChart x at hz
     simpa [Scheme.Hom.comp_apply] using hz
   rw [← hz']
-  exact z.2
+  exact z.property
 
 private lemma exists_mem_coordinateBasicOpen (S : DoubledOriginSource.{u}) (x : S.affine)
     (hx : S.firstChart.base x ∈ Set.range S.secondChart.base) :
@@ -210,7 +210,7 @@ private lemma inl_mem_range_coordinateBasicOpen_iff (S : DoubledOriginSource.{u}
       apply (coprod.inl : S.affine ⟶ S.source).isOpenEmbedding.injective
       simpa [Scheme.Hom.comp_apply] using hw
     rw [← hwcoord]
-    exact w.2
+    exact w.property
   · intro hx
     obtain ⟨w, hw⟩ : x ∈ Set.range ((coordinateBasicOpen (k := S.k) i).ι).base := by
       rw [Scheme.Opens.range_ι]

@@ -39,6 +39,8 @@ the proof of Stacks 0E8A: since `ω_{Y_0}` is ample, the point `u` lies in the s
 * [Stacks Project, Tag 0C59](https://stacks.math.columbia.edu/tag/0C59)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

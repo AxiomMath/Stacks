@@ -217,7 +217,7 @@ public theorem Submodule.IsHomogeneous.exists_finset_homogeneous_span_eq {N : Su
     ?_, le_antisymm (span_le.mpr ?_) ?_⟩
   · simp only [Finset.mem_biUnion, Finset.mem_image]
     rintro p ⟨x, -, i, -, rfl⟩
-    exact (decompose ℳ x i).2
+    exact (decompose ℳ x i).property
   · rintro y ⟨p, hp, rfl⟩
     simp only [Finset.mem_coe, Finset.mem_biUnion, Finset.mem_image] at hp
     obtain ⟨x, hxs, i, -, rfl⟩ := hp
@@ -283,11 +283,11 @@ public theorem LinearMap.decompose_apply_of_forall_mem (f : P →ₗ[A] M)
     DFinsupp.finsetSum_apply, AddSubmonoidClass.coe_finsetSum]
   by_cases hi : i ∈ (DirectSum.decompose 𝒩 x).support
   · rw [Finset.sum_eq_single_of_mem i hi fun e _ hne =>
-      DirectSum.decompose_of_mem_ne ℳ (hf e _ (DirectSum.decompose 𝒩 x e).2) hne]
-    exact DirectSum.decompose_of_mem_same ℳ (hf i _ (DirectSum.decompose 𝒩 x i).2)
+      DirectSum.decompose_of_mem_ne ℳ (hf e _ (DirectSum.decompose 𝒩 x e).property) hne]
+    exact DirectSum.decompose_of_mem_same ℳ (hf i _ (DirectSum.decompose 𝒩 x i).property)
   · rw [DFinsupp.notMem_support_iff.mp hi, ZeroMemClass.coe_zero, map_zero]
     exact Finset.sum_eq_zero fun e he => DirectSum.decompose_of_mem_ne ℳ
-      (hf e _ (DirectSum.decompose 𝒩 x e).2) fun h => hi (h ▸ he)
+      (hf e _ (DirectSum.decompose 𝒩 x e).property) fun h => hi (h ▸ he)
 
 /-- The range of a degree-preserving linear map between graded modules is a homogeneous
 submodule. -/
@@ -308,7 +308,7 @@ private theorem decompose_smul_mem_of_mem (𝒜 : ιA → σA) [GradedRing 𝒜]
   rw [← DirectSum.sum_support_decompose 𝒜 a, Finset.sum_smul, DirectSum.decompose_sum,
     DFinsupp.finsetSum_apply, AddSubmonoidClass.coe_finsetSum]
   refine Submodule.sum_mem _ fun k _ => ?_
-  have hmem := SetLike.GradedSMul.smul_mem (DirectSum.decompose 𝒜 a k).2 hxj
+  have hmem := SetLike.GradedSMul.smul_mem (DirectSum.decompose 𝒜 a k).property hxj
   by_cases h : k +ᵥ j = i
   · rw [← h, DirectSum.decompose_of_mem_same ℳ hmem]
     exact p.smul_mem _ hx
@@ -337,7 +337,7 @@ public theorem Submodule.isHomogeneous_span {𝒜 : ιA → σA} [GradedRing �
     rw [← DirectSum.sum_support_decompose ℳ z, Finset.smul_sum, DirectSum.decompose_sum,
       DFinsupp.finsetSum_apply, AddSubmonoidClass.coe_finsetSum]
     exact Submodule.sum_mem _ fun e _ =>
-      decompose_smul_mem_of_mem 𝒜 _ (DirectSum.decompose ℳ z e).2 (ihz e) a i
+      decompose_smul_mem_of_mem 𝒜 _ (DirectSum.decompose ℳ z e).property (ihz e) a i
 
 end HomogeneousSubmodules
 

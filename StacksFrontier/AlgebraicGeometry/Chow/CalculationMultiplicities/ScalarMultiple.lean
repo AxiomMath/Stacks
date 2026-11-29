@@ -73,7 +73,7 @@ private lemma support_ker_lsmul_subset {R : Type u} [CommRing R] [IsNoetherianRi
   refine ⟨Module.support_subset_of_injective (N.subtype.comp (LinearMap.ker _).subtype)
     (fun _ _ h => Subtype.ext (Subtype.ext h)) hp, ?_⟩
   have hx : x ∈ Module.annihilator R (LinearMap.ker (LinearMap.lsmul R N x)) :=
-    Module.mem_annihilator.mpr fun a => Subtype.ext (LinearMap.mem_ker.mp a.2)
+    Module.mem_annihilator.mpr fun a => Subtype.ext (LinearMap.mem_ker.mp a.property)
   simpa [PrimeSpectrum.mem_zeroLocus] using Module.annihilator_le_of_mem_support hp hx
 
 /-- The kernel of `x • φ` modulo the kernel of `φ` has the length of the `x`-torsion of the
@@ -86,19 +86,19 @@ private lemma length_ker_smul_quotient_ker {R : Type u} [CommRing R]
   let f : LinearMap.ker (x • φ) →ₗ[R] LinearMap.ker (LinearMap.lsmul R (LinearMap.range φ) x) :=
     (φ.rangeRestrict.comp (LinearMap.ker (x • φ)).subtype).codRestrict _ (by
       intro m
-      change LinearMap.lsmul R (LinearMap.range φ) x (φ.rangeRestrict m.1) = 0
+      change LinearMap.lsmul R (LinearMap.range φ) x (φ.rangeRestrict m.val) = 0
       apply Subtype.ext
-      change (x • φ) m.1 = 0
-      exact m.2)
+      change (x • φ) m.val = 0
+      exact m.property)
   have hker : LinearMap.ker f = (LinearMap.ker φ).submoduleOf (LinearMap.ker (x • φ)) := by
     ext m
     simp [f, LinearMap.mem_ker, Submodule.submoduleOf]
   have hsurj : Function.Surjective f := by
     intro a
-    obtain ⟨m, hm⟩ := a.1.2
+    obtain ⟨m, hm⟩ := a.val.property
     have hmx : m ∈ LinearMap.ker (x • φ) := by
-      have ht : x • (a.1 : LinearMap.range φ) = 0 := by
-        simpa only [LinearMap.lsmul_apply] using (LinearMap.mem_ker.mp a.2)
+      have ht : x • (a.val : LinearMap.range φ) = 0 := by
+        simpa only [LinearMap.lsmul_apply] using (LinearMap.mem_ker.mp a.property)
       change x • φ m = 0
       rw [hm]
       exact congrArg Subtype.val ht
@@ -202,11 +202,11 @@ private lemma length_homology_one_twoPeriodicComplex_smul_fst {R : Type u} [Comm
     simpa using LinearMap.congr_fun hψφ m
   have hXA : X ≤ LinearMap.range φ := by
     rintro z ⟨a, rfl⟩
-    exact (LinearMap.range φ).smul_mem x a.2
+    exact (LinearMap.range φ).smul_mem x a.property
   have hXeq : X = LinearMap.range (x • φ) := by
     apply le_antisymm
     · rintro z ⟨a, rfl⟩
-      obtain ⟨m, hm⟩ := a.2
+      obtain ⟨m, hm⟩ := a.property
       refine ⟨m, ?_⟩
       change x • φ m = x • (a : M)
       rw [hm]

@@ -263,7 +263,7 @@ private theorem closeds_induction_on_irreducible {T : Type u} [TopologicalSpace 
     by_cases hC : C = ⊥
     · exact hC ▸ empty
     have hn : (C : Set T).Nonempty :=
-      Set.nonempty_iff_ne_empty.2 fun h => hC (SetLike.coe_injective h)
+      Set.ne_empty_iff_nonempty.1 fun h => hC (SetLike.coe_injective h)
     by_cases hirr : IsPreirreducible (C : Set T)
     · exact irreducible C ⟨hn, hirr⟩ ih
     rw [isPreirreducible_iff_isClosed_union_isClosed] at hirr

@@ -711,14 +711,14 @@ public noncomputable def factorizationEquivCokernelHom {single : M ⥤ T}
     (P : NaiveCotangentTwoTerm single) (G : M) (ξ : P.conormal ⟶ G)
     (θ₀ : {θ : P.base ⟶ G // P.d ≫ θ = ξ}) :
     {θ : P.base ⟶ G // P.d ≫ θ = ξ} ≃ (cokernel P.d ⟶ G) where
-  toFun θ := cokernel.desc P.d (θ.1 - θ₀.1) (by
-    rw [Preadditive.comp_sub, θ.2, θ₀.2, sub_self])
-  invFun a := ⟨θ₀.1 + cokernel.π P.d ≫ a, by
-    rw [Preadditive.comp_add, θ₀.2, ← Category.assoc, cokernel.condition, Limits.zero_comp,
+  toFun θ := cokernel.desc P.d (θ.val - θ₀.val) (by
+    rw [Preadditive.comp_sub, θ.property, θ₀.property, sub_self])
+  invFun a := ⟨θ₀.val + cokernel.π P.d ≫ a, by
+    rw [Preadditive.comp_add, θ₀.property, ← Category.assoc, cokernel.condition, Limits.zero_comp,
       add_zero]⟩
   left_inv θ := by
     refine Subtype.ext ?_
-    change θ₀.1 + cokernel.π P.d ≫ cokernel.desc P.d (θ.1 - θ₀.1) _ = θ.1
+    change θ₀.val + cokernel.π P.d ≫ cokernel.desc P.d (θ.val - θ₀.val) _ = θ.val
     rw [cokernel.π_desc]
     abel
   right_inv a := by

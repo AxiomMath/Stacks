@@ -158,7 +158,7 @@ theorem spaceSurjChartToDual_appTop :
     congrArg (fun m => yoneda.preimage (m ≫ (spaceSurjToDual B hΛ hSpec X hX toK P).hom))
       (spaceSurjThickenedChart_hom B hΛ hSpec X hX toK P)
   have h1 : (globalFunctionsOfMap (spaceSurjToDual B hΛ hSpec X hX toK P)
-      (spaceDualEps B hΛ hSpec)).1 (op V) =
+      (spaceDualEps B hΛ hSpec)).val (op V) =
       ((BigFppfOver.toScheme B (Spec (.of Λ)) hΛ).map
         (yoneda.preimage (V.obj.hom ≫ (spaceSurjToDual B hΛ hSpec X hX toK P).hom))).appTop.hom
         (spaceDualEps B hΛ hSpec) := rfl
@@ -350,26 +350,27 @@ theorem isFlat_and_isPullback_spaceSurjToDual :
   have : Mono (spaceSurjImmersion B hΛ hSpec X hX toK P).hom :=
     mono_of_isClosedImmersion B (Spec (.of Λ)) hΛ _ hic
   have ht := isClosedImmersion_spaceDualImmersion B hΛ hSpec
-  let Xs : ClosedSubspaces B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).1 :=
+  let Xs : ClosedSubspaces B (Spec (.of Λ)) hΛ (spaceSurjAmbient B hΛ hSpec X hX toK P).obj :=
     ⟨Subfunctor.range (spaceSurjImmersion B hΛ hSpec X hX toK P).hom,
       isClosedSubspace_range_of_isClosedImmersion B (Spec (.of Λ)) hΛ _ hX hic⟩
   let Ys : ClosedSubspaces B (Spec (.of Λ)) hΛ
-      (schemeSpace (spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k)))).1 :=
+      (schemeSpace (spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k)))).obj :=
     closedSubspaceRange B (Spec (.of Λ)) hΛ (spaceDualImmersion B hΛ hSpec) ht
   let eX : X ≅ (Subfunctor.range (spaceSurjImmersion B hΛ hSpec X hX toK P).hom).toFunctor :=
     asIso (Subfunctor.toRange (spaceSurjImmersion B hΛ hSpec X hX toK P).hom)
   let eY := rangeIsoPresheaf B (Spec (.of Λ)) hΛ (spaceDualImmersion B hΛ hSpec) ht
-  have hXι : eX.inv ≫ (spaceSurjImmersion B hΛ hSpec X hX toK P).hom = Xs.1.ι := by
+  have hXι : eX.inv ≫ (spaceSurjImmersion B hΛ hSpec X hX toK P).hom = Xs.val.ι := by
     rw [Iso.inv_comp_eq]
     exact (Subfunctor.toRange_ι _).symm
-  have hYι : eY.hom ≫ Ys.1.ι = yoneda.map (spaceDualImmersion B hΛ hSpec) :=
+  have hYι : eY.hom ≫ Ys.val.ι = yoneda.map (spaceDualImmersion B hΛ hSpec) :=
     Subfunctor.toRange_ι _
-  let f : (⟨Xs.1.toFunctor, Xs.2.1⟩ : AlgebraicSpaces B (Spec (.of Λ)) hΛ) ⟶
-      ⟨Ys.1.toFunctor, Ys.2.1⟩ := ObjectProperty.homMk (eX.inv ≫ toK ≫ eY.hom)
+  let f : (⟨Xs.val.toFunctor, Xs.property.1⟩ : AlgebraicSpaces B (Spec (.of Λ)) hΛ) ⟶
+      ⟨Ys.val.toFunctor, Ys.property.1⟩ := ObjectProperty.homMk (eX.inv ≫ toK ≫ eY.hom)
   have hsq : subspaceInclusion B (Spec (.of Λ)) hΛ _ Xs ≫ spaceSurjToDual B hΛ hSpec X hX toK P =
       f ≫ subspaceInclusion B (Spec (.of Λ)) hΛ _ Ys := by
     refine ObjectProperty.hom_ext _ ?_
-    change Xs.1.ι ≫ (spaceSurjToDual B hΛ hSpec X hX toK P).hom = (eX.inv ≫ toK ≫ eY.hom) ≫ Ys.1.ι
+    change Xs.val.ι ≫ (spaceSurjToDual B hΛ hSpec X hX toK P).hom = (eX.inv ≫ toK ≫
+        eY.hom) ≫ Ys.val.ι
     rw [← hXι, Category.assoc, spaceSurjImmersion_comp_toDual]
     refine Eq.trans ?_ ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm
     exact congrArg (fun m => eX.inv ≫ toK ≫ m) hYι.symm
@@ -378,10 +379,10 @@ theorem isFlat_and_isPullback_spaceSurjToDual :
         yoneda.map (𝟙 (spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k)))) := by
     rw [yoneda.map_id, Category.comp_id, yoneda_map_spaceSurjChartToDual]
   have hpU : IsPullback ((spaceSurjPresentation B hΛ hSpec X hX toK).toSpace ≫ eX.hom)
-      (yoneda.map ((E).chartInclusionOver Wc hU)) Xs.1.ι ((E).thickeningQuotientMap Pp hU hU) :=
+      (yoneda.map ((E).chartInclusionOver Wc hU)) Xs.val.ι ((E).thickeningQuotientMap Pp hU hU) :=
     ((E).isPullback_thickeningImmersion Pp hU hU).of_iso (Iso.refl _) eX (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) (by rw [← hXι]; simp) (by simp)
-  have hpV : IsPullback eY.hom (yoneda.map (spaceDualImmersion B hΛ hSpec)) Ys.1.ι
+  have hpV : IsPullback eY.hom (yoneda.map (spaceDualImmersion B hΛ hSpec)) Ys.val.ι
       (yoneda.map (𝟙 (spaceBaseOver B hΛ hSpec (spaceDualNumbers (Λ := Λ) (k := k))))) := by
     rw [yoneda.map_id]
     exact (IsPullback.id_horiz (yoneda.map (spaceDualImmersion B hΛ hSpec))).of_iso (Iso.refl _) eY

@@ -126,9 +126,9 @@ theorem eq_of_comp_eq_of_unramifiedAt {X Y : Scheme.{u}} (f : X ⟶ Y)
       ⟨_, specResidueToSpec_closedPoint O⟩
     rw [← hy, ← Scheme.Hom.comp_apply, hκ, Scheme.Hom.comp_apply]
   have hra : Set.range a ⊆ Set.range U.ι := by
-    rw [U.range_ι]; exact range_subset_of_apply_closedPoint_mem a U.2 hxU
+    rw [U.range_ι]; exact range_subset_of_apply_closedPoint_mem a U.is_open' hxU
   have hrb : Set.range b ⊆ Set.range U.ι := by
-    rw [U.range_ι]; exact range_subset_of_apply_closedPoint_mem b U.2 (hx ▸ hxU)
+    rw [U.range_ι]; exact range_subset_of_apply_closedPoint_mem b U.is_open' (hx ▸ hxU)
   have ha := IsOpenImmersion.lift_fac U.ι a hra
   have hb := IsOpenImmersion.lift_fac U.ι b hrb
   have := unramified_resLE_of_isAffineOpen f hU hV e halg

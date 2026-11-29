@@ -73,6 +73,14 @@ tensor product, is constructed.
 * [Stacks Project, Tag 0CQF](https://stacks.math.columbia.edu/tag/0CQF)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.RingedSite.moduleHasSheafify
+  AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
+
+attribute [local instance]
+  AlgebraicGeometry.ProEtale.moduleSheafOverConstantCoefficientsFunctor_additive
+attribute [local instance] AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -175,10 +183,12 @@ variable (X : Scheme.{u}) (R : Type (max (u + 1) w)) [CommRing R]
 
 /-- The constant sheaf of a coefficient module, read over the constant coefficient ring sheaf, is
 additive in the module. -/
-instance constantSheafOverCoefficients_additive :
+theorem constantSheafOverCoefficients_additive :
     (constantSheafOverCoefficients.{u, max (u + 1) w, w} X R).Additive := by
   unfold constantSheafOverCoefficients
   infer_instance
+
+attribute [local instance] AlgebraicGeometry.ProEtale.constantSheafOverCoefficients_additive
 
 /-- A complex of constant sheaves of `R`-modules, built over the constant coefficient ring sheaf,
 read as a complex of sheaves of `R`-modules in the derived category, is the constant complex. -/
@@ -204,6 +214,8 @@ def derivedCoefficientModuleSheafEquivalenceConstantIso
     (c.mapDerivedCategoryFactors.app E).symm
 
 end Constant
+
+attribute [local instance] AlgebraicGeometry.ProEtale.constantSheafOverCoefficients_additive
 
 section Statement
 

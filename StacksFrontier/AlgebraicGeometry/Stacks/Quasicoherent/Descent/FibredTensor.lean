@@ -139,6 +139,7 @@ attribute [local instance] hasWeakSheafify_associatedTopology
 
 variable (hp : p.IsFiberedInGroupoids)
 
+omit [EssentiallySmall.{u} 𝒳] in
 /-- The coefficient sheaf of rings for modules on an associated site of the fibred category is
 the underlying sheaf of rings of its commutative structure sheaf. -/
 public theorem toRingCat_structureSheaf (τ : SiteKind) :

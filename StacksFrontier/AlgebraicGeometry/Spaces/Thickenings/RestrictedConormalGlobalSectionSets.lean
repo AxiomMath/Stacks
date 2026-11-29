@@ -33,6 +33,9 @@ global section `s` of the ideal of `Z`.
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
@@ -87,8 +90,6 @@ open Stacks.Sheaves.RingedToposModules Stacks.SheafOfModules.ChangeOfRings
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the small étale site needs a larger budget
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_RestrictedConormalGlobalSectionSets
@@ -101,10 +102,10 @@ shortcut). -/
 local instance (priority := high) hasTerminal_topos_RestrictedConormalGlobalSectionSets
     (Z : AlgebraicSpaces B S hS) : HasTerminal (smallEtaleRingedTopos B S hS Z).Topos :=
   haveI : HasLimitsOfShape (Discrete PEmpty.{1})
-      ((SmallEtale B S hS Z.1)ᵒᵖ ⥤ Type u) :=
+      ((SmallEtale B S hS Z.obj)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasLimitsOfShape
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape
-    (sheafToPresheaf (SmallEtale.topology B S hS Z.1) (Type u))
+    (sheafToPresheaf (SmallEtale.topology B S hS Z.obj) (Type u))
 
 /-- The terminal sheaf of sets on the small étale site, stated on sheaves (instance search times
 out without this shortcut). -/
@@ -120,7 +121,7 @@ local instance (priority := high) hasTerminal_sheaf_RestrictedConormalGlobalSect
 on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_extendScalarsFSharpAdjunction_unit_comp_modulePullbackIsoEtale
     {U X : AlgebraicSpaces B S hS} (a : U ⟶ X) (ha : IsEtale B S hS a.hom)
-    (N : Modules.{u, u} B S hS X.1 X.2) :
+    (N : Modules.{u, u} B S hS X.obj X.property) :
     (moduleSheafFunctor (inverseImageRingSheaf.{u, u, u, u + 1, u, u + 1}
           (smallEtaleRingedToposModulesHom B S hS a).toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))).map
@@ -141,15 +142,15 @@ underlying sheaves of sets: the two differ by the comparison of two pushforwards
 maps. -/
 theorem moduleSheafFunctor_map_modulePullbackIsoEtaleRestrictionModule_hom_app
     {U X : AlgebraicSpaces B S hS} (a : U ⟶ X) (ha : IsEtale B S hS a.hom)
-    (N : Modules.{u, u} B S hS X.1 X.2) :
+    (N : Modules.{u, u} B S hS X.obj X.property) :
     (moduleSheafFunctor (structureRingSheaf B S hS U)).map
         ((modulePullbackIsoEtaleRestrictionModule B S hS a ha).hom.app N) =
       (moduleSheafFunctor (structureRingSheaf B S hS U)).map
         ((modulePullbackIsoEtaleModulePullback B S hS a ha).hom.app N) := by
   have he := Stacks.SheafOfModules.moduleSheafFunctor_map_eqToHom_pushforward_app
-    (J := SmallEtale.topology B S hS U.1) (K := SmallEtale.topology B S hS X.1)
+    (J := SmallEtale.topology B S hS U.obj) (K := SmallEtale.topology B S hS X.obj)
     (F := smallEtalePostcomp B S hS a ha)
-    (R := (sheafCompose (SmallEtale.topology B S hS X.1)
+    (R := (sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O)
     (forget₂_map_etaleRestrictionStructureSheafIso_inv B S hS a ha).symm
     (etaleRestrictionModule_eq_etaleModulePullback B S hS a ha).symm N
@@ -161,7 +162,7 @@ global section `w` of an `𝒪_X`-module `N`, the unit section followed by `a^*w
 `a⁻¹ ≅ (restriction)` of Stacks 03LQ, on underlying sheaves of sets. -/
 theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_isoEtaleRestriction_hom_app
     {U X : AlgebraicSpaces B S hS} (a : U ⟶ X) (ha : IsEtale B S hS a.hom)
-    {N : Modules.{u, u} B S hS X.1 X.2}
+    {N : Modules.{u, u} B S hS X.obj X.property}
     (w : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶ N) :
     ringOneHom (structureRingSheaf B S hS U) ≫
         (moduleSheafFunctor (structureRingSheaf B S hS U)).map
@@ -195,11 +196,11 @@ global section `y` of `T` equal to the unit section followed by `w` and `j`, fol
 comparison `a⁻¹ ≅ (restriction)` of Stacks 03LQ. -/
 theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_isoEtaleRestriction_hom_app_comp_map
     {U X : AlgebraicSpaces B S hS} (a : U ⟶ X) (ha : IsEtale B S hS a.hom)
-    {N : Modules.{u, u} B S hS X.1 X.2}
+    {N : Modules.{u, u} B S hS X.obj X.property}
     (w : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶ N)
-    {T : Sheaf (SmallEtale.topology B S hS X.1) (Type u)}
+    {T : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
     (j : (moduleSheafFunctor (structureRingSheaf B S hS X)).obj N ⟶ T)
-    {y : ⊤_ (Sheaf (SmallEtale.topology B S hS X.1) (Type u)) ⟶ T}
+    {y : ⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) ⟶ T}
     (hy : ringOneHom (structureRingSheaf B S hS X) ≫
       (moduleSheafFunctor (structureRingSheaf B S hS X)).map w ≫ j = y) :
     ringOneHom (structureRingSheaf B S hS U) ≫
@@ -216,15 +217,17 @@ theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_isoEtaleRestriction
 /-- The kernel inclusion of the extension of a first-order thickening is
 `𝒞_{Z/X} ⟶ i⁻¹𝒪_X`, on global sections of underlying sheaves of sets. -/
 theorem ringOneHom_comp_map_comp_firstOrderAlgebraExtension_inclSheafSets
-    {X Y : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.1)
-    (hZ : IsFirstOrderThickening B S hS X Z.1) (g : X ⟶ Y)
+    {X Y : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
+    (hZ : IsFirstOrderThickening B S hS X Z.val) (g : X ⟶ Y)
     (w : SheafOfModules.unit (structureRingSheaf B S hS
-      (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS X Z) :
-    ringOneHom (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)) ≫
+      (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS X Z) :
+    ringOneHom (structureRingSheaf B S hS
+        (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ≫
         (moduleSheafFunctor (structureRingSheaf B S hS
-          (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS))).map w ≫
+          (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map w ≫
         (firstOrderAlgebraExtension B S hS Z hZ g).inclSheafSets =
-      ringOneHom (structureRingSheaf B S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)) ≫
+      ringOneHom (structureRingSheaf B S hS
+          (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ≫
         (moduleSheafFunctor (structureRingSheafInverseImage B S hS
           (subspaceInclusion B S hS X Z))).map
           ((SheafOfModules.restrictScalars (structureSharpRingInverseImage B S hS

@@ -231,9 +231,9 @@ theorem mem_largestOpenZeroLocus_one_of_pointsMap_eq (U V : SmallEtale B S hS X)
     (hyz : pointsMap B S hS (yoneda.obj U.obj.left) U.obj.hom y =
       pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom z)
     (hy : y ∈ (largestOpenZeroLocus B S hS X (toAddCommGrp B S hS X R) U
-      (1 : R.obj.obj (op U))).1) :
+      (1 : R.obj.obj (op U))).carrier) :
     z ∈ (largestOpenZeroLocus B S hS X (toAddCommGrp B S hS X R) V
-      (1 : R.obj.obj (op V))).1 := by
+      (1 : R.obj.obj (op V))).carrier := by
   by_contra hz
   have hsq : IsPullback
       (yoneda.map ((SmallEtale.toOver B S hS X).map (SmallEtale.prodFst B S hS X U V)))
@@ -287,7 +287,7 @@ theorem pointsMap_mem_supportOfSheaf_iff (hX : IsAlgebraicSpace B S hS X)
       have hz := (subsingleton_stalkSet_iff B S hS X hX (toAddCommGrp B S hS X R) p).mp hn N
         (1 : R.obj.obj (op U))
       change q.image ∈ (largestOpenZeroLocus B S hS X (toAddCommGrp B S hS X R) U
-        (1 : R.obj.obj (op U))).1 at hz
+        (1 : R.obj.obj (op U))).carrier at hz
       exact hy (hq ▸ hz)
 
 /-- **Stacks 04KC.** The support of a sheaf of rings on the small étale site of an algebraic
@@ -310,7 +310,7 @@ theorem isClosed_supportOfSheaf (hX : IsAlgebraicSpace B S hS X) :
   have hset : (supportOfSheaf B S hS X (toAddCommGrp B S hS X R))ᶜ =
       pointsMap B S hS (yoneda.obj C.obj.left) C.obj.hom ''
         (largestOpenZeroLocus B S hS X (toAddCommGrp B S hS X R) C
-          (1 : R.obj.obj (op C))).1 := by
+          (1 : R.obj.obj (op C))).carrier := by
     ext x
     constructor
     · intro hx
@@ -322,7 +322,7 @@ theorem isClosed_supportOfSheaf (hX : IsAlgebraicSpace B S hS X) :
       exact fun hmem ↦ (pointsMap_mem_supportOfSheaf_iff B S hS X R hX C y).1 hmem hy
   rw [← isOpen_compl_iff, hset]
   exact isOpenMap_pointsMap_of_presheafEtale B S hS C.obj.hom C.property _
-    (largestOpenZeroLocus B S hS X (toAddCommGrp B S hS X R) C (1 : R.obj.obj (op C))).2
+    (largestOpenZeroLocus B S hS X (toAddCommGrp B S hS X R) C (1 : R.obj.obj (op C))).is_open'
 
 end Ring
 

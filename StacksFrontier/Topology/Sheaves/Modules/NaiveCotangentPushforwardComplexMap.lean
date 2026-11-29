@@ -384,7 +384,7 @@ theorem presentationConormalPushMap_naturality :
     _ (fun U x ↦ ?_)
   have hring := congrArg (fun t : freeAlgebraSheaf (Opens.grothendieckTopology X) A₁ E₁ ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u} f).obj
-        (freeAlgebraSheaf (Opens.grothendieckTopology Y) A₂ E₂') ↦ (t.hom.app U).hom x.1)
+        (freeAlgebraSheaf (Opens.grothendieckTopology Y) A₂ E₂') ↦ (t.hom.app U).hom x.val)
     (freeAlgebraPushMap_naturality (ρ := ρ) f k₁ k₂ hcomm)
   refine (congrArg ((presentationConormalMap.{u, u, u, u} (Opens.grothendieckTopology Y) A₂ E₂
       E₂' k₂ B₂ a₂ α₂ α₂' hk₂).val.app ((Opens.map f).op.obj U))

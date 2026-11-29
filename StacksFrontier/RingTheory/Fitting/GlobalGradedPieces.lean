@@ -285,7 +285,7 @@ theorem localized_comap_subtype (q : Submonoid R) (N P : Submodule R M) :
     exact congrArg Subtype.val hs
   · rintro ⟨m, hm, s, hs⟩
     rw [IsLocalizedModule.mk'_eq_iff] at hs
-    obtain ⟨m', hm', s', hs'⟩ := x.2
+    obtain ⟨m', hm', s', hs'⟩ := x.property
     rw [IsLocalizedModule.mk'_eq_iff] at hs'
     have hcomm : (LocalizedModule.mkLinearMap q M) ((s' : R) • m)
         = (LocalizedModule.mkLinearMap q M) ((s : R) • m') := by
@@ -386,7 +386,7 @@ theorem isTorsionBy_gradedQuot_incr (e : ℕ → R) (n i : ℕ) :
   intro x
   rw [mem_comap_subtype_iff]
   rcases le_or_gt (i + 1) n with hi | hi
-  · obtain ⟨y, hy⟩ := x.2
+  · obtain ⟨y, hy⟩ := x.property
     refine ⟨y, ?_⟩
     simp only [LinearMap.lsmul_apply, Submodule.coe_smul] at hy ⊢
     rw [divisorProd_succ e hi, ← hy, mul_smul]
@@ -403,7 +403,7 @@ theorem isTorsionBy_gradedQuot_decr (e : ℕ → R) (n i : ℕ) :
   rw [Module.isTorsionBy_quotient_iff]
   intro x
   rw [mem_comap_subtype_iff]
-  have hx : divisorProd e n (i + 1) • (x : M) = 0 := x.2
+  have hx : divisorProd e n (i + 1) • (x : M) = 0 := x.property
   have hco : ((e (i + 1) • x : ↥(decr M e n (i + 1))) : M) = e (i + 1) • (x : M) := rfl
   rw [hco]
   rcases le_or_gt (i + 1) n with hi | hi

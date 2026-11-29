@@ -113,10 +113,10 @@ theorem exists_dense_affineLocus {X : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     obtain ⟨w, ⟨d, hd, rfl⟩, rfl⟩ := hsD hz
     exact ⟨d, hd, rfl⟩
   choose d hdD hdz using hpre
-  let s' : Set ((BigFppfOver.toScheme C S hS).obj T) := Set.range fun z : s => d z.1 z.2
+  let s' : Set ((BigFppfOver.toScheme C S hS).obj T) := Set.range fun z : s => d z.val z.property
   have : Finite s := hs.to_subtype
   obtain ⟨U₀, hU₀, hsU₀⟩ := hD'fin s' (Set.finite_range _)
-    (Set.range_subset_iff.2 fun z => hdD z.1 z.2)
+    (Set.range_subset_iff.2 fun z => hdD z.val z.property)
   obtain ⟨A, u, hu, hrange, hA⟩ := BigFppfOver.exists_affineOpen_restrict C S hS T ⟨U₀, hU₀⟩
   refine ⟨A, yoneda.map u ≫ j, hA, MorphismProperty.comp_mem _ _ _
     (presheaf_yoneda_map_of_inverseImage C S hS inferInstance u hu) hj, fun z hz => ?_⟩

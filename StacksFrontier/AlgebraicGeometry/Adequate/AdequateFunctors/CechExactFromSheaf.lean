@@ -197,7 +197,7 @@ public abbrev CechExactOn {A : Type u} [CommRing A] {D : Type u₁} [Category.{v
 /-- On the full domain of all `A`-algebras, `AdequateFunctor.CechExactOn` is the Čech condition
 of [Stacks, Tag 06VH] that `AdequateFunctor.isAdequate_of_descent` consumes. -/
 public theorem cechExact_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A']
-    (f : A →+* A') (F : ModuleValuedFunctor.{w, u} A)
+    (f : A →+* A') (F : PresheafOfModules.{w} (algebraRingDiagram.{u} A))
     (h : CechExactOn (𝟭 (CommAlgCat.{u} A)) F (baseAlgebra f)) :
     CechExact f F :=
   (cechExact_iff_eq f F).2 fun B B₁ B₂ iB iA jB jA q hc₁ hc₂ e₁ e₂ =>
@@ -206,7 +206,8 @@ public theorem cechExact_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A
 /-- [Stacks, Tag 06VH] with its Čech hypothesis in the form
 `AdequateFunctor.CechExactOn`, which is the form the sheaf condition delivers. -/
 public theorem isAdequate_of_descent_of_cechExactOn {A A' : Type u} [CommRing A] [CommRing A']
-    (f : A →+* A') (F : ModuleValuedFunctor.{w, u} A) (F' : ModuleValuedFunctor.{w, u} A')
+    (f : A →+* A') (F : PresheafOfModules.{w} (algebraRingDiagram.{u} A))
+    (F' : PresheafOfModules.{w} (algebraRingDiagram.{u} A'))
     (hF' : IsAdequate (𝟭 _) F')
     (hrestrict : Nonempty
       (F' ≅ (PresheafOfModules.pushforward₀ (restrictScalars f).op

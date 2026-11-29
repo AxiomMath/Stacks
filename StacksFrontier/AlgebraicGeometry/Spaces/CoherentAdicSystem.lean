@@ -64,6 +64,9 @@ is `E_{n + 1}` in the numbering by positive integers.
 * [Stacks Project, Tag 087W](https://stacks.math.columbia.edu/tag/087W)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -358,8 +361,6 @@ theorem isPowAnnihilated_of_mem_idealPowerMultiple (a j k : ℕ)
 
 /-! ### Surjectivity in `Coh(F, 𝓘)` -/
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for `Epi` in the category of modules over the big fppf site is slow
 /-- The transition map of a coherent adic system is surjective. -/
 theorem epi_map_le_succ {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF}
     (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E) (n : ℕ) :

@@ -145,11 +145,11 @@ private theorem elementsFiberEquiv_natural {D : Type u₀} [Category.{v₀} D]
   rcases x with ⟨⟨@⟨⟨U⟩, s⟩⟩, rfl⟩
   let x : p.Fiber U := ⟨Opposite.op (F.elementsMk (Opposite.op U) s), rfl⟩
   let y : p.Fiber V := ⟨Opposite.op (F.elementsMk (Opposite.op V) (F.map f.op s)), rfl⟩
-  let φ : y.1 ⟶ x.1 := (Functor.Elements.homMk (x := x.1.unop) (y := y.1.unop) f.op rfl).op
+  let φ : y.val ⟶ x.val := (Functor.Elements.homMk (x := x.val.unop) (y := y.val.unop) f.op rfl).op
   have : p.IsHomLift f φ := IsHomLift.of_fac' p f φ rfl rfl (by simp [p, φ])
   have hy : Functor.pullbackFiber p x f = y := Subtype.ext
     (Functor.IsFiberedInSets.eq_of_isHomLift p f
-      (Functor.IsPreFibered.pullbackMap x.2 f) φ).choose
+      (Functor.IsPreFibered.pullbackMap x.property f) φ).choose
   change elementsFiberEquiv F V (Functor.pullbackFiber p x f) = F.map f.op s
   rw [hy]
   rfl
@@ -215,15 +215,15 @@ private theorem isStack_uliftHom {D : Type u₀} [Category.{v₀} D]
   refine isStack_of_natEquiv_isSheaf q J (Functor.objPresheaf p) hsheaf
     (fun {U} => Equiv.refl _) ?_
   intro V U f x
-  have hxp : p.obj ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).obj x.1) = V := x.2
+  have hxp : p.obj ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).obj x.val) = V := x.property
   have hdown : p.IsHomLift f
       ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).map
-        (Functor.IsPreFibered.pullbackMap (p := q) x.2 f)) :=
+        (Functor.IsPreFibered.pullbackMap (p := q) x.property f)) :=
     Functor.isHomLift_map_of_comp_eq
       (show (ULiftHom.down : ULiftHom.{w₁} E ⥤ E) ⋙ p = q from rfl) f _
   exact Subtype.ext (Functor.IsFiberedInSets.eq_of_isHomLift p f
     ((ULiftHom.down : ULiftHom.{w₁} E ⥤ E).map
-      (Functor.IsPreFibered.pullbackMap (p := q) x.2 f))
+      (Functor.IsPreFibered.pullbackMap (p := q) x.property f))
     (Functor.IsPreFibered.pullbackMap (p := p) hxp f)).choose
 
 private def pointsToElements

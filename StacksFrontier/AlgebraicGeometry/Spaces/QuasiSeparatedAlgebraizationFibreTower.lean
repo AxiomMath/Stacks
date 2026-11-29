@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.FormalAlgebraization
 public import StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleMorphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoveringAlgebraic
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Towers of fibre products over the adic fibres

@@ -71,8 +71,7 @@ namespace Stacks.AlgebraicGeometry.ProjSerreCorrespondence
 universe u
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 variable {S : Type u} {σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
@@ -330,8 +329,8 @@ public theorem exists_moduleToShiftedTruncation_eq
   refine ⟨(m : X.carrier), Subtype.ext ?_⟩
   have hof : (globalSectionsModuleMap 𝒮 X.grade).hom (m : X.carrier) =
       DirectSum.of (fun j : ℤ => shiftedSectionsComponent 𝒮 X.grade j) n
-        (degreeNToGlobalSections 𝒮 X.grade n ⟨(m : X.carrier), m.2⟩) :=
-    globalSectionsModuleMap_hom_of_mem 𝒮 X.grade n (m : X.carrier) m.2
+        (degreeNToGlobalSections 𝒮 X.grade n ⟨(m : X.carrier), m.property⟩) :=
+    globalSectionsModuleMap_hom_of_mem 𝒮 X.grade n (m : X.carrier) m.property
   change (globalSectionsModuleMap 𝒮 X.grade).hom (m : X.carrier) = yv
   rw [hof, hs]
   exact congrArg (DirectSum.of (fun j : ℤ => shiftedSectionsComponent 𝒮 X.grade j) n) hms

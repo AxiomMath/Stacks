@@ -70,8 +70,6 @@ local instance spacesBaseChangeRightAdjoint {X Y : E.Spaces} (f : X ⟶ Y) :
       (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X)).IsRightAdjoint :=
   (Space.spacesEtaleAdjunction E.fppfSite S E.fppf_mem f).isRightAdjoint
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the limits of the pointwise right Kan extension is deep
 /-- Right Kan extensions along the inclusion `i_f` of Stacks 0DF2 exist pointwise: the
 relevant limits are indexed by categories of the size of the site. -/
 local instance inclusionFunctorPointwiseRan {Y : E.Spaces} (f : Y ⟶ X)
@@ -91,7 +89,7 @@ def inclusionTransitionInitial {Y : E.Spaces} (g : Y ⟶ X)
   let lift (k : StructuredArrow
       (op ((Space.SpacesEtale.inclusion E.fppfSite S E.fppf_mem X).obj U))
       (inclusionFunctor E g).op) : k.right.unop ⟶ b.functor.obj U :=
-    ObjectProperty.homMk (Over.homMk (hpb.lift k.hom.unop.left k.right.unop.1.hom
+    ObjectProperty.homMk (Over.homMk (hpb.lift k.hom.unop.left k.right.unop.obj.hom
       (Over.w k.hom.unop)) (hpb.lift_snd _ _ _))
   refine IsInitial.ofUniqueHom (fun k => StructuredArrow.homMk (lift k).op ?_) ?_
   · exact Quiver.Hom.unop_inj (Over.OverMorphism.ext (hpb.lift_fst _ _ _))
@@ -122,8 +120,6 @@ def smallPullbackIso {Y : E.Spaces} (f : Y ⟶ X) :
     (inclusionTransition E f) (E.bigToSmallEtaleMorphism X).inverseImage
     (E.bigToSmallEtaleMorphism X).adj (inclusionTransitionInitial E f)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search through the sheaf pullback and sections of the spaces étale sites is deep
 /-- **The section rule of Stacks 0DG7**: the sections of `π_X⁻¹F` over `f : Y ⟶ X` are the
 global sections of `f⁻¹F`, naturally in `F`. -/
 def sectionsIso {Y : E.Spaces} (f : Y ⟶ X) :
@@ -177,11 +173,11 @@ theorem inclusionFunctorTransition_idObj {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y �
   let b := Space.spacesBaseChange E.fppfSite S E.fppf_mem h
   let k := (Space.isTerminal_spacesBaseChange_idObj E.fppfSite S E.fppf_mem h).from
     (Space.SpacesEtale.idObj E.fppfSite S E.fppf_mem Z)
-  have hk : k.hom.left ≫ (b.functor.obj (Space.SpacesEtale.idObj E.fppfSite S E.fppf_mem Y)).1.hom
+  have hk : k.hom.left ≫ (b.functor.obj (Space.SpacesEtale.idObj E.fppfSite S E.fppf_mem Y)).obj.hom
       = 𝟙 Z :=
     Over.w k.hom
   change k.hom.left ≫ b.projection.app _ ≫
-    (Space.SpacesEtale.idObj E.fppfSite S E.fppf_mem Y).1.hom = h
+    (Space.SpacesEtale.idObj E.fppfSite S E.fppf_mem Y).obj.hom = h
   rw [(b.isPullback (Space.SpacesEtale.idObj E.fppfSite S E.fppf_mem Y)).w, ← Category.assoc, hk]
   exact Category.id_comp _
 
@@ -277,8 +273,6 @@ def sectionsIsoApp {Y : E.Spaces} (f : Y ⟶ X)
           (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Y)).obj F) :=
   (sectionsIso E f).app F
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search through the sheaf pullback and sections of the spaces étale sites is deep
 /-- Pointwise form of `AlgebraicGeometry.BigEtaleSpaceSite.sectionsIso_restriction`. -/
 theorem map_sectionsIsoApp_inv {Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
     (F : Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X) (Type (u + 1)))

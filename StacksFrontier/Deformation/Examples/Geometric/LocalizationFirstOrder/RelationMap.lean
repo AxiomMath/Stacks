@@ -450,7 +450,7 @@ private theorem squareZeroRelationKernelMap_bijective
     subst i
     simpa using sub_eq_zero.mp (by simpa using hn)
   · intro x
-    obtain ⟨t, ht⟩ := Ideal.Quotient.mk_surjective x.1
+    obtain ⟨t, ht⟩ := Ideal.Quotient.mk_surjective x.val
     have hmem : t.fst ∈ I := by
       rw [hf]
       change f t.fst = 0
@@ -460,7 +460,7 @@ private theorem squareZeroRelationKernelMap_bijective
     let i : I := ⟨t.fst, hmem⟩
     refine ⟨t.snd + l i, ?_⟩
     apply Subtype.ext
-    change Ideal.Quotient.mk _ (TrivSqZeroExt.inr (t.snd + l i)) = x.1
+    change Ideal.Quotient.mk _ (TrivSqZeroExt.inr (t.snd + l i)) = x.val
     rw [← ht]
     apply Ideal.Quotient.eq.mpr
     change TrivSqZeroExt.inr (t.snd + l i) - t ∈

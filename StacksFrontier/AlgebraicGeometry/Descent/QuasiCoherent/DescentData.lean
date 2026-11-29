@@ -186,7 +186,8 @@ theorem canonicalDescentFunctor_comp_ι {I : Type v} {S : Scheme.{u}}
     {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) :
     canonicalDescentFunctor f ⋙ ObjectProperty.ι _ =
       (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι ⋙
-        modulePullbackPseudofunctor.toDescentData f := rfl
+        modulePullbackPseudofunctor.toDescentData f :=
+  CategoryTheory.Functor.ext fun _ ↦ rfl
 
 /-- The trivial descent datum on a quasicoherent module, relative to the singleton family whose
 only morphism is the identity of the base scheme. -/

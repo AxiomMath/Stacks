@@ -208,7 +208,7 @@ private theorem exists_pointwise_affine_etale_sections {X Z U : Scheme.{u}} (π 
     exact Etale.etale_comp _ _
   have hsize : ∀ x, (Y x).size ≤ U.size := by
     intro x
-    have : IsAffine (Y x) := (A x).2
+    have : IsAffine (Y x) := (A x).property
     have : Etale (g x) := hEtale x
     exact Scheme.size_le_of_locallyOfFiniteType (g x)
   let q : ∀ x, pullback π (g x) ⟶ pullback π (𝒱.f (i x) ≫ 𝟙 U) := fun x =>
@@ -419,7 +419,7 @@ theorem Space.exists_surjective_etale_section_of_isFinite (B : BigFppfSite.{u})
   let : Surjective fₛ := hf_surjective
   obtain ⟨T₀, hT₀, τ₀, hτ₀_surjective, hτ₀_etale, t, ht⟩ :=
     exists_contains_surjective_etale_section_of_isFinite B
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.2 π fₛ
+      ((BigFppfOver.toScheme B S hS).obj U) U.left.property π fₛ
   let αT : B.obj hT₀ ⟶ U.left := B.inclusion.preimage τ₀
   let T : BigFppfOver B S hS := Over.mk (αT ≫ U.hom)
   let τ : T ⟶ U := Over.homMk αT rfl

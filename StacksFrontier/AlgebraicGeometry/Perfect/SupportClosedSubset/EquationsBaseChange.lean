@@ -152,12 +152,12 @@ public theorem appTop_subschemeι_ofIdealTop_eq_zero (I : Ideal Γ(X, ⊤)) {a :
       (((Scheme.IdealSheafData.ofIdealTop I).subschemeCover.f V ≫
         (Scheme.IdealSheafData.ofIdealTop I).subschemeι).appTop).hom a = 0 := by
     intro V
-    have h3 : (V.1.topIso.hom).hom ((V.1.ι.appTop).hom a) =
-        (X.presheaf.map (homOfLE (le_top (a := V.1))).op).hom a := by
+    have h3 : (V.val.topIso.hom).hom ((V.val.ι.appTop).hom a) =
+        (X.presheaf.map (homOfLE (le_top (a := V.val))).op).hom a := by
       rw [← CommRingCat.comp_apply, ι_appTop_comp_topIso_hom]
     rw [Scheme.IdealSheafData.subschemeCover_map_subschemeι, Scheme.Hom.comp_appTop]
     change (((Scheme.IdealSheafData.ofIdealTop I).glueDataObjι V).appTop).hom
-      ((V.1.ι.appTop).hom a) = 0
+      ((V.val.ι.appTop).hom a) = 0
     rw [← RingHom.mem_ker, Scheme.IdealSheafData.ker_glueDataObjι_appTop,
       Ideal.mem_comap, h3, Scheme.IdealSheafData.ofIdealTop_ideal]
     exact Ideal.mem_map_of_mem _ ha
@@ -177,7 +177,7 @@ public theorem ofIdealTop_le_ker {W : Scheme.{u}} (φ : W ⟶ X) (I : Ideal Γ(X
   rw [Scheme.IdealSheafData.ofIdealTop_ideal, Ideal.map_le_iff_le_comap]
   intro a ha
   rw [Ideal.mem_comap, RingHom.mem_ker]
-  have hnat := φ.naturality (U := U.1) (U' := ⊤) (homOfLE (le_top (a := U.1))).op
+  have hnat := φ.naturality (U := U.val) (U' := ⊤) (homOfLE (le_top (a := U.val))).op
   have h1 := congrArg (fun ψ : Γ(X, ⊤) ⟶ _ => (CommRingCat.Hom.hom ψ) a) hnat
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h1
   refine h1.trans ?_

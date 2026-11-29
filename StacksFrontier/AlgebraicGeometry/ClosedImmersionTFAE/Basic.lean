@@ -93,7 +93,8 @@ theorem isLocallySurjective_c_of_isClosedImmersion {Z X : Scheme.{u}} (i : Z ⟶
     [IsClosedImmersion i] : TopCat.Presheaf.IsLocallySurjective i.toLRSHom.c := by
   rw [TopCat.Presheaf.isLocallySurjective_iff]
   intro U t x hx
-  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+      X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   exact ⟨V, hVU, i.app_surjective V hV (t |_ V), hxV⟩
 
 /-- The map on structure sheaves of a closed immersion of schemes is an epimorphism of sheaves of

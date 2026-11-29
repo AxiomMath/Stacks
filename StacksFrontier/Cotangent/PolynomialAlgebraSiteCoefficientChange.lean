@@ -617,7 +617,7 @@ theorem quasiIso_mooreCochainUnit_app_freeYonedaCoproduct (hU : IsPointResolutio
     (M : PresheafOfModules.{u} O) :
     QuasiIso ((mooreCochainUnit U a).app M.freeYonedaCoproduct) :=
   quasiIso_mooreCochainUnit_app_sigma U a _ fun m =>
-    quasiIso_mooreCochainComplex_map_unit_free U hU a m.1.unop ha
+    quasiIso_mooreCochainComplex_map_unit_free U hU a m.obj.unop ha
 
 /-- **The retract step of the dévissage of [Stacks, Tag 08RX]**: the change-of-coefficients unit
 is a quasi-isomorphism on extended Moore complexes at every *projective* presheaf of modules.

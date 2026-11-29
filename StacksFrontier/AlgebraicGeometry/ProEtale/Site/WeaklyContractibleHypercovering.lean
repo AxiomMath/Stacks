@@ -121,7 +121,7 @@ private theorem map_sigmaι (i : I) :
       Sigma.ι (sliceLeft B A) i ≫ (sliceSigmaIso B A).inv := by
   change _ = Sigma.ι (sliceLeft B A) i ≫
     (PreservesCoproduct.iso (Over.forget U ⋙ B.inclusion) A).inv
-  rw [PreservesCoproduct.inv_hom]
+  rw [PreservesCoproduct.iso_inv]
   exact (ι_comp_sigmaComparison (Over.forget U ⋙ B.inclusion) A i).symm
 
 /-- **The summands of a finite disjoint union in a slice cover it.** A finite disjoint union of

@@ -133,7 +133,7 @@ theorem appTop_div_eq_zero {Y : Scheme.{u}} (u w : Γ(M, ⊤))
     intro y _
     change (σ₁ ≫ (nonvanishingOpen X M u).ι) y ∈ (nonvanishingOpen X M u)
     rw [Scheme.Hom.comp_apply]
-    exact (σ₁ y).2
+    exact (σ₁ y).property
   have h1 := congrArg
     (pullbackSectionHom (σ₁ ≫ (nonvanishingOpen X M u).ι) M (nonvanishingOpen X M u) ⊤ hU) hf
   have e1 := pullbackSectionHom_map (σ₁ ≫ (nonvanishingOpen X M u).ι) M ⊤

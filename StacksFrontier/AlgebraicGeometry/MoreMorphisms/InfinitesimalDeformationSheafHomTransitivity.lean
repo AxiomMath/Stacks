@@ -640,17 +640,17 @@ theorem existsUnique_compatibleLiftsVAdd_eq (hsq : i.ker ^ 2 = ⊥) (pX' : X' �
     ∃! θ : deformationHomSections i a (j ≫ pY') V,
       compatibleLiftsVAdd hsq pX' pY' a A V θ b₀ = c₀ := by
   obtain ⟨θ, hθ⟩ := exists_isDerivationAction_over hsq pY' V
-    (c₀.2.1.trans b₀.2.1.symm) b₀.2.2.choose c₀.2.2.choose
-    (b₀.2.2.choose_spec.trans c₀.2.2.choose_spec.symm)
-  have heq : c₀.1 = derivationActionSheaf (ker_pow_morphismRestrict_eq_bot i hsq V) pY'
-      b₀.2.2.choose (derivationDatumOfCotangent (restrictDerivationDatumEquiv i a (j ≫ pY') V
+    (c₀.property.1.trans b₀.property.1.symm) b₀.property.2.choose c₀.property.2.choose
+    (b₀.property.2.choose_spec.trans c₀.property.2.choose_spec.symm)
+  have heq : c₀.val = derivationActionSheaf (ker_pow_morphismRestrict_eq_bot i hsq V) pY'
+      b₀.property.2.choose (derivationDatumOfCotangent (restrictDerivationDatumEquiv i a (j ≫ pY') V
         (Stacks.Modules.overHomEquivRestrictHom _ _ _ θ))) :=
-    eq_of_isDerivationAction (ker_pow_morphismRestrict_eq_bot i hsq V) pY' b₀.2.2.choose
-      c₀.2.2.choose (derivationActionSheaf_comm _ pY' b₀.2.2.choose _) hθ
-      (isDerivationAction_derivationActionSheaf _ pY' b₀.2.2.choose _)
-  have hact : homSectionAct hsq pY' b₀.2.2.choose θ = c₀.1 :=
-    (homSectionAct_eq_derivationActionSheaf hsq pY' b₀.2.2.choose θ).trans heq.symm
-  exact ⟨θ, Subtype.ext hact, fun η hη ↦ deformationHomSections_ext hsq pY' b₀.2.2.choose
+    eq_of_isDerivationAction (ker_pow_morphismRestrict_eq_bot i hsq V) pY' b₀.property.2.choose
+      c₀.property.2.choose (derivationActionSheaf_comm _ pY' b₀.property.2.choose _) hθ
+      (isDerivationAction_derivationActionSheaf _ pY' b₀.property.2.choose _)
+  have hact : homSectionAct hsq pY' b₀.property.2.choose θ = c₀.val :=
+    (homSectionAct_eq_derivationActionSheaf hsq pY' b₀.property.2.choose θ).trans heq.symm
+  exact ⟨θ, Subtype.ext hact, fun η hη ↦ deformationHomSections_ext hsq pY' b₀.property.2.choose
     ((congrArg Subtype.val hη).trans hact.symm)⟩
 
 end Statement

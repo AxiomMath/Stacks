@@ -452,7 +452,7 @@ abbrev stageStack (i : Iᵒᵖ) : AlgebraicStacks.{u, w} B S hS :=
 /-- The projection `X ⟶ X_i`, as a 1-morphism of algebraic stacks over `S`. -/
 noncomputable abbrev limitStackProjection (i : Iᵒᵖ) :
     C.limitStack.{u, w} ⟶ C.stageStack.{u, w} i :=
-  Bicategory.InducedBicategory.mkHom (associatedMap B S hS (limit.π C.diagram i)).1
+  Bicategory.InducedBicategory.mkHom (associatedMap B S hS (limit.π C.diagram i)).val
 
 /-! ### Stacks 07SK in the situation of Stacks 0CN4 -/
 

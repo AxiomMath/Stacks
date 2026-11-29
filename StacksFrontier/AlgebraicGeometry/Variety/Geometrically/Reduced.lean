@@ -298,7 +298,7 @@ public theorem isGeometricallyReducedAt_of_isReduced
     ((f.stalkMap x).hom.comp (algebraMap k _)).toAlgebra
   rw [isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk,
     Algebra.isGeometricallyReduced_field_iff]
-  exact Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated
+  exact Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
     (.inl ⟨fun K' _ =>
       let ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k K'
       ⟨(s : Set K'), hs, hsep⟩⟩)

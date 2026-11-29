@@ -378,7 +378,6 @@ public theorem cokernel_flat_of_termwise_isZero_homology
 
 /-! ### Invertibility of the termwise counit at a bounded above complex of flats -/
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The counit of the total left derived functor of termwise tensoring is invertible at a bounded
 above complex of flat modules. This is the companion, for a bounded above complex of flats, of
 `isIso_termwiseDerivedCounit_app`, which covers a K-projective complex: a bounded above complex

@@ -224,7 +224,7 @@ theorem topologicalKrullDim_le_two_of_isModel (hX : IsModel c p e) :
     change topologicalKrullDim (PrimeSpectrum R) = 1
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
       IsDiscreteValuationRing.ringKrullDim_eq_one]
-  have hsup : (⨆ ξ : genericPoints X, residueFieldTranscendenceDegree p ξ.1) ≤ 1 := by
+  have hsup : (⨆ ξ : genericPoints X, residueFieldTranscendenceDegree p ξ.val) ≤ 1 := by
     refine iSup_le fun ξ => ?_
     obtain ⟨ξ, hξ⟩ := ξ
     rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hξ
@@ -232,12 +232,11 @@ theorem topologicalKrullDim_le_two_of_isModel (hX : IsModel c p e) :
     exact (residueFieldTranscendenceDegree_genericPoint_eq_one c p e).2.le
   calc topologicalKrullDim X
       ≤ topologicalKrullDim (Spec (.of R)) +
-        ((⨆ ξ : genericPoints X, residueFieldTranscendenceDegree p ξ.1 : ℕ∞) : WithBot ℕ∞) :=
+        ((⨆ ξ : genericPoints X, residueFieldTranscendenceDegree p ξ.val : ℕ∞) : WithBot ℕ∞) :=
         topologicalKrullDim_le_add_iSup_residueFieldTrdeg p
     _ ≤ 1 + ((1 : ℕ∞) : WithBot ℕ∞) := by
         rw [hR]
         gcongr
-        exact_mod_cast hsup
     _ = 2 := rfl
 
 /-- **The local rings of the total space of a model of a curve have dimension at most two.** -/

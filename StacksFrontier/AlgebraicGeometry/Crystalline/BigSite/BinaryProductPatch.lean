@@ -107,7 +107,7 @@ theorem isNilpotent_prime_sections_of_isAffineOpen (S : GlobalCrystallineSituati
   have : IsAffine V.toScheme := hV
   refine AlgebraicGeometry.Scheme.isNilpotent_of_forall_isNilpotent_germ _ fun y ↦ ?_
   rw [map_natCast]
-  have hstalk := (S.prime_locallyNilpotent y.1).map
+  have hstalk := (S.prime_locallyNilpotent y.val).map
     (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Opens.stalkIso V y).inv)
   rwa [map_natCast] at hstalk
 
@@ -135,7 +135,7 @@ theorem isOpenEmbedding_immersion : Topology.IsOpenEmbedding D.immersion :=
 /-- The image of an open of the thickened scheme as an open of the ambient scheme.  The immersion
 is an open embedding, so the image of an open is open. -/
 def imageOpen (V : D.source.Opens) : D.target.scheme.Opens :=
-  ⟨D.immersion '' V, D.isOpenEmbedding_immersion.isOpenMap _ V.2⟩
+  ⟨D.immersion '' V, D.isOpenEmbedding_immersion.isOpenMap _ V.is_open'⟩
 
 /-- The preimage of the image of an open of the thickened scheme is that open again: the immersion
 is injective. -/
@@ -179,7 +179,7 @@ theorem exists_affineOpen_ambient_le (A : Thickening S) (x : A.thickening.source
     rw [h]
     exact hxW
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUP⟩ :=
-    A.thickening.target.scheme.isBasis_affineOpens.exists_subset_of_mem_open hx P.2
+    A.thickening.target.scheme.isBasis_affineOpens.exists_subset_of_mem_open hx P.is_open'
   refine ⟨⟨U, hU⟩, hxU, hUP.trans inf_le_left,
     hUP.trans (inf_le_right.trans inf_le_left), ?_⟩
   rw [← A.thickening.preimage_imageOpen (A.toX ⁻¹ᵁ V)]
@@ -301,7 +301,7 @@ private theorem exists_affineOpens_around {A B : Thickening S} (a : A.thickening
     S.S.scheme.isBasis_affineOpens.exists_subset_of_mem_open
       (show sourceToBase S (A.toX a) ∈ (⊤ : S.S.scheme.Opens) from trivial) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVW⟩ :=
-    S.X.isBasis_affineOpens.exists_subset_of_mem_open hxW (sourceToBase S ⁻¹ᵁ W).2
+    S.X.isBasis_affineOpens.exists_subset_of_mem_open hxW (sourceToBase S ⁻¹ᵁ W).is_open'
   exact ⟨⟨W, hW⟩, ⟨V, hV⟩, hVW, hxW, hxV, hab ▸ hxW, hab ▸ hxV⟩
 
 /-- **A point of the thickened scheme of `A` and a point of that of `B` with the same image in `X`

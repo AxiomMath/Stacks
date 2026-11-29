@@ -58,8 +58,8 @@ universe u v w u₁ uU
 namespace Deformation
 
 attribute [local implicit_reducible]
-  CategoryTheory.uliftFunctor PresentationGroupoid.toGroupoidInFunctors
-  PresentationArrow.comp TwoFibreProductOver.fst TwoFibreProductOver.snd
+  PresentationGroupoid.toGroupoidInFunctors PresentationArrow.comp TwoFibreProductOver.fst
+  TwoFibreProductOver.snd
 
 variable {C : Type u} [Category.{v} C]
 variable {F : Type u₁} [Category.{w} F]
@@ -129,9 +129,9 @@ private lemma arrowIso_comp (T : C) (a b : P.arrows.obj T)
 private noncomputable def fiberIso (T : C)
     {x y : P.toGroupoidInFunctors.Evaluation T} (a : x ⟶ y) :
     f.obj (U.elementsMk T x.down) ≅ f.obj (U.elementsMk T y.down) :=
-  arrowIso p U f over P T (P.toGroupoidInFunctors.evaluationArrowEquiv T x y a).1
-    (P.toGroupoidInFunctors.evaluationArrowEquiv T x y a).2.1
-    (P.toGroupoidInFunctors.evaluationArrowEquiv T x y a).2.2
+  arrowIso p U f over P T (P.toGroupoidInFunctors.evaluationArrowEquiv T x y a).val
+    (P.toGroupoidInFunctors.evaluationArrowEquiv T x y a).property.1
+    (P.toGroupoidInFunctors.evaluationArrowEquiv T x y a).property.2
 
 private lemma fiberIso_comp (T : C)
     {x y z : P.toGroupoidInFunctors.Evaluation T} (a : x ⟶ y) (b : y ⟶ z) :
@@ -357,13 +357,13 @@ private lemma presentationFunctor_comp_quotient :
         presentationFunctor p U f over P = f := by
   refine Functor.ext (F := _) (G := f) (fun _ => rfl) ?_
   intro X Y k
-  change f.map (⟨k.hom, rfl⟩ : U.elementsMk X.1 X.2 ⟶
-    U.elementsMk Y.1 (U.map k.hom X.2)) ≫
-    (presentationFiberFunctor p U f over P Y.1).map (eqToHom (congrArg ULift.up k.map_val)) = _
+  change f.map (⟨k.hom, rfl⟩ : U.elementsMk X.obj X.val ⟶
+    U.elementsMk Y.obj (U.map k.hom X.val)) ≫
+    (presentationFiberFunctor p U f over P Y.obj).map (eqToHom (congrArg ULift.up k.map_val)) = _
   rw [eqToHom_map]
-  change f.map (⟨k.hom, rfl⟩ : U.elementsMk X.1 X.2 ⟶
-    U.elementsMk Y.1 (U.map k.hom X.2)) ≫ eqToHom _ = _
-  rw [← eqToHom_map f (congrArg (U.elementsMk Y.1) k.map_val), ← f.map_comp]
+  change f.map (⟨k.hom, rfl⟩ : U.elementsMk X.obj X.val ⟶
+    U.elementsMk Y.obj (U.map k.hom X.val)) ≫ eqToHom _ = _
+  rw [← eqToHom_map f (congrArg (U.elementsMk Y.obj) k.map_val), ← f.map_comp]
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   congr 1
   apply Functor.Elements.hom_ext
@@ -520,8 +520,9 @@ private lemma fiber_stabilizer_trivial {T S : C} (k : T ⟶ S)
   let G := P.toGroupoidInFunctors
   let a := G.evaluationArrowEquiv T x x (𝟙 x)
   let b := G.evaluationArrowEquiv S _ _ d
-  have hh : P.arrows.map k a.1 = b.1 := by
-    apply arrow_map_of_square p U f over P a.1 b.1 a.2.1 a.2.2 b.2.1 b.2.2
+  have hh : P.arrows.map k a.val = b.val := by
+    apply arrow_map_of_square p U f over P a.val b.val a.property.1 a.property.2 b.property.1
+      b.property.2
       (⟨k, rfl⟩ : U.elementsMk T x.down ⟶ U.elementsMk S (U.map k x.down))
       (⟨k, rfl⟩ : U.elementsMk T x.down ⟶ U.elementsMk S (U.map k x.down)) rfl
     change _ ≫ (fiberIso p U f over P S d).hom = (fiberIso p U f over P T (𝟙 x)).hom ≫ _
@@ -529,7 +530,7 @@ private lemma fiber_stabilizer_trivial {T S : C} (k : T ⟶ S)
     simpa using h
   apply (G.evaluationArrowEquiv S _ _).injective
   apply Subtype.ext
-  change b.1 = _
+  change b.val = _
   rw [← hh]
   have hm := evaluationMap_map_arrow G k (𝟙 x)
   simp only [Functor.map_id] at hm
@@ -609,13 +610,13 @@ noncomputable def presentationMorphism :
 @[stacks 06KZ "full"]
 theorem presentationMorphism_full
     (hp : IsCofiberedInGroupoids p) :
-    (presentationMorphism p U f over P).1.Full := by
+    (presentationMorphism p U f over P).val.Full := by
   exact (exists_presentationFunctor p U f over P).choose_spec.2.1 hp
 
 /-- The morphism from a presentation quotient is faithful. -/
 @[stacks 06KZ "faithful"]
 theorem presentationMorphism_faithful :
-    (presentationMorphism p U f over P).1.Faithful := by
+    (presentationMorphism p U f over P).val.Faithful := by
   exact (exists_presentationFunctor p U f over P).choose_spec.2.2
 
 /-- The quotient morphism is an equivalence exactly when the original
@@ -623,13 +624,14 @@ presentation functor is essentially surjective. -/
 @[stacks 06KZ "equivalence criterion"]
 theorem presentationMorphism_isEquivalence_iff
     (hp : IsCofiberedInGroupoids p) :
-    (presentationMorphism p U f over P).1.IsEquivalence ↔ f.EssSurj := by
-  let g := (presentationMorphism p U f over P).1
+    (presentationMorphism p U f over P).val.IsEquivalence ↔ f.EssSurj := by
+  let g := (presentationMorphism p U f over P).val
   have : g.Full := presentationMorphism_full p U f over P hp
   have : g.Faithful := presentationMorphism_faithful p U f over P
   have hobj (X : Grothendieck (evaluationFunctor P.toGroupoidInFunctors)) :
       g.obj X = f.obj (U.elementsMk X.base X.fiber.down) :=
-    Functor.congr_obj (presentationMorphism p U f over P).2.2 (U.elementsMk X.base X.fiber.down)
+    Functor.congr_obj (presentationMorphism p U f over P).property.2 (U.elementsMk X.base
+        X.fiber.down)
   constructor
   · intro hg
     refine ⟨fun Y => ?_⟩
@@ -638,7 +640,7 @@ theorem presentationMorphism_isEquivalence_iff
   · intro hf
     have : g.EssSurj := ⟨fun Y => by
       obtain ⟨X, ⟨e⟩⟩ := hf.mem_essImage Y
-      exact ⟨⟨X.1, ULift.up X.2⟩, ⟨eqToIso (hobj ⟨X.1, ULift.up X.2⟩) ≪≫ e⟩⟩⟩
+      exact ⟨⟨X.obj, ULift.up X.val⟩, ⟨eqToIso (hobj ⟨X.obj, ULift.up X.val⟩) ≪≫ e⟩⟩⟩
     exact Functor.IsEquivalence.mk
 
 end Deformation

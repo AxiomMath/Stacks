@@ -52,10 +52,6 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 
 attribute [local instance] siteHasSheafifyAt siteWEqualsLocallyBijectiveAt
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 section DoubleComplex
 
 open HomologicalComplex Opposite

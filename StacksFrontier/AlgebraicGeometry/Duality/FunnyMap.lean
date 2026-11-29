@@ -217,7 +217,7 @@ theorem ιMulti_append_congr {n p : ℕ} (f : Fin n → L) (v v' : Fin p → L)
 
 /-- Wedging with a fixed family `f`, as a multilinear map of `p` variables. -/
 noncomputable def appendMultilinear (n p : ℕ) (f : Fin n → L) :
-    MultilinearMap R (fun _ : Fin p => L) (⋀[R]^(p + n) L) where
+    (Fin p → L) →ₘₗ[R] ⋀[R]^(p + n) L where
   toFun v := exteriorPower.ιMulti R (p + n) (Fin.append v f)
   map_update_add' := by
     intro _ v k x y
@@ -248,7 +248,7 @@ theorem exists_wedge_descent {Z : Type v} [AddCommGroup Z] [Module R Z] (n p : �
   set lift : (L ⧸ N) → L := Function.surjInv N.mkQ_surjective with hlift
   have hliftspec : ∀ q : L ⧸ N, N.mkQ (lift q) = q :=
     Function.surjInv_eq N.mkQ_surjective
-  set Φ : MultilinearMap R (fun _ : Fin p => L) Z :=
+  set Φ : (Fin p → L) →ₘₗ[R] Z :=
     S.compMultilinearMap (appendMultilinear n p f) with hΦ
   have hΦapp : ∀ v : Fin p → L,
       Φ v = S (exteriorPower.ιMulti R (p + n) (Fin.append v f)) := fun v => rfl
@@ -608,7 +608,7 @@ theorem topWedgeProjection_congr {p n : ℕ}
           topWedgeProjection p n r π
             (exteriorPower.ιMulti R (p + n) (S.piecewise z w)) = 0 := by
         intro S _ hSne
-        obtain ⟨j₀, hj₀⟩ := Finset.nonempty_iff_ne_empty.2 hSne
+        obtain ⟨j₀, hj₀⟩ := Finset.ne_empty_iff_nonempty.1 hSne
         by_cases hsub : S ⊆ A
         · have hz0 : S.piecewise z w j₀ = 0 := by
             rw [Finset.piecewise_eq_of_mem _ _ _ hj₀]
@@ -652,7 +652,7 @@ noncomputable def wedgeAssoc (q p n : ℕ) :
   LinearMap.mk₂ R
     (fun a c => ⟨(a : ExteriorAlgebra R L) * (c : ExteriorAlgebra R L), by
       rw [Nat.add_assoc]
-      exact SetLike.mul_mem_graded a.2 c.2⟩)
+      exact SetLike.mul_mem_graded a.property c.property⟩)
     (fun a a' c => Subtype.ext (add_mul _ _ _))
     (fun t a c => Subtype.ext (smul_mul_assoc _ _ _))
     (fun a c c' => Subtype.ext (mul_add _ _ _))

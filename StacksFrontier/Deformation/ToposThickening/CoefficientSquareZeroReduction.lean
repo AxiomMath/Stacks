@@ -41,12 +41,6 @@ The obstruction groups `Hom(K₀, (K₀ ⊗^L (O₀ ⊗_k V))⟦1⟧)` of Stacks
 
 open CategoryTheory CategoryTheory.Limits
 
-/- `Stacks.Cohomology.SiteModules.moduleSheavesAbelian` (imported through
-`Stacks.TensorByBaseModule.linearOfHom`) is stated for sheaves of modules in a `max` universe and
-makes the universe unifier get stuck on `SheafOfModules.{u}` over a site in `Type (u + 1)`;
-Mathlib's instance is the one the derived categories here are taken for. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 universe d d₀ u
 
 namespace Deformation.ComplexLift

@@ -125,7 +125,7 @@ private lemma isAffine_reducedInduced_openCoverStrata {X : Scheme.{u}} {I : Type
     IsAffine (reducedInducedScheme (openCoverStrata (fun i => (U i : Set X)) i) hLC) ∧
       IsAffineHom (reducedInducedInclusion (openCoverStrata (fun i => (U i : Set X)) i) hLC) := by
   let B : Set X := ⋃ j ∈ {j | i < j}, (U j : Set X)
-  have hBopen : IsOpen B := isOpen_biUnion fun j _ => (U j).2
+  have hBopen : IsOpen B := isOpen_biUnion fun j _ => (U j).is_open'
   let C : Closeds (U i).toScheme :=
     ⟨(U i).ι.base ⁻¹' Bᶜ, hBopen.isClosed_compl.preimage (U i).ι.continuous⟩
   let K := Scheme.IdealSheafData.vanishingIdeal C
@@ -151,7 +151,8 @@ theorem affineStratificationNumber_le_of_isOpenCover (X : Scheme.{u}) [X.IsSepar
   refine Nat.sInf_le ⟨?_⟩
   exact { strata := openCoverStrata (fun i => (U i : Set X))
           isLocallyFiniteStratification :=
-            openCoverStrata_isLocallyFiniteStratification _ (fun i => (U i).2) hU.iSup_set_eq_univ
+            openCoverStrata_isLocallyFiniteStratification _ (fun i =>
+                (U i).is_open') hU.iSup_set_eq_univ
           isAffine := fun i => (isAffine_reducedInduced_openCoverStrata U hUaff i _).1
           isAffineHom := fun i => (isAffine_reducedInduced_openCoverStrata U hUaff i _).2 }
 

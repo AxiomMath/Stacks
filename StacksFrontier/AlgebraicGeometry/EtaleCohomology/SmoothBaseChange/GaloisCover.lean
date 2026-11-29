@@ -117,16 +117,16 @@ theorem exists_isGalois_of_torsor {M : Type*} [AddGroup M] [Finite M] (X : C) (�
         fun c' => htrans.exists_smul_eq c c'⟩
     rw [h1]
     refine (Nat.card_eq_of_bijective
-      (fun m : G => (m.2 : F.map (α m) a ∈ Set.range (F.map i)).choose)
+      (fun m : G => (m.property : F.map (α m) a ∈ Set.range (F.map i)).choose)
       ⟨fun m m' h => ?_, fun c' => ?_⟩).symm
-    · have hm := (m.2 : F.map (α m) a ∈ Set.range (F.map i)).choose_spec
-      have hm' := (m'.2 : F.map (α m') a ∈ Set.range (F.map i)).choose_spec
+    · have hm := (m.property : F.map (α m) a ∈ Set.range (F.map i)).choose_spec
+      have hm' := (m'.property : F.map (α m') a ∈ Set.range (F.map i)).choose_spec
       dsimp only at h
       rw [h] at hm
       exact Subtype.ext ((htors a _).unique hm.symm hm'.symm)
     · obtain ⟨m, hm⟩ := hex c'
       refine ⟨⟨m, c', hm.symm⟩, hinj ?_⟩
-      exact ((⟨m, c', hm.symm⟩ : G).2 :
+      exact ((⟨m, c', hm.symm⟩ : G).property :
         F.map (α m) a ∈ Set.range (F.map i)).choose_spec.trans hm
   exact ⟨A, i, c, hi, hc, hgal, hcard ▸ G.card_addSubgroup_dvd_card⟩
 
@@ -147,7 +147,7 @@ Its *group* is that automorphism group, `Aut (Over.mk p)`. -/
 def IsGaloisCover {Z : Scheme.{u}} (p : Z ⟶ Y) : Prop :=
   IsFinite p ∧ Etale p ∧ ConnectedSpace Z ∧
     ∀ (y : GeometricPoint Y) (a b : {s : y.source ⟶ Z // s ≫ p = y.hom}),
-      ∃ σ : Aut (Over.mk p), a.1 ≫ σ.asIso.hom.left = b.1
+      ∃ σ : Aut (Over.mk p), a.val ≫ σ.asIso.hom.left = b.val
 
 /-- The automorphisms of a finite étale cover in `FÉt_Y` are its automorphisms over `Y`. -/
 def autEquivOverAut (A : FiniteEtaleOver Y) : (A ≅ A) ≃ Aut (Over.mk A.hom) :=
@@ -166,7 +166,8 @@ theorem exists_isGaloisCover_of_torsor [ConnectedSpace Y] (x : GeometricPoint Y)
     (htors : ∀ a b : finiteEtaleFiber x V, ∃! m : M, (finiteEtaleFiberFunctor x).map (α m) a = b)
     (a : finiteEtaleFiber x V) :
     ∃ (A : FiniteEtaleOver Y) (i : A ⟶ V) (c : finiteEtaleFiber x A), Mono i ∧
-      c.1 ≫ i.left = a.1 ∧ IsGaloisCover A.hom ∧ Nat.card (Aut (Over.mk A.hom)) ∣ Nat.card M := by
+      c.val ≫ i.left = a.val ∧ IsGaloisCover A.hom ∧ Nat.card (Aut
+          (Over.mk A.hom)) ∣ Nat.card M := by
   let : GaloisCategory (FiniteEtaleOver Y) :=
     IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
   let : IsGaloisCategory (finiteEtaleFiberFintypeFunctor Y x ⋙ FintypeCat.incl) :=

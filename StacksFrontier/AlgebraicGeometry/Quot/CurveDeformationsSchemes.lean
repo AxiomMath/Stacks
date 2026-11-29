@@ -57,8 +57,6 @@ universe u
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for limits of presheaves on the big fppf site times out at the default budget
 /-- Products of presheaves on the big fppf site of the integers (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_CurveDeformationsSchemes

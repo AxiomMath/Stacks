@@ -198,7 +198,7 @@ theorem formallyEtale_sectionsPoint {U₁ : BigFppfOver B S hS}
     [IsAffine ((BigFppfOver.toScheme B S hS).obj U₁)] (ξ : X.obj (op U₁))
     (hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ)) :
-    Space.FormallyEtale (yonedaEquiv.symm (sectionsPoint π ξ).1) := by
+    Space.FormallyEtale (yonedaEquiv.symm (sectionsPoint π ξ).val) := by
   refine Space.formallyEtale_of_etale B S hS _ ?_
   change (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
@@ -270,19 +270,19 @@ theorem exists_lift_of_chart_cover (hX : Presheaf.IsSheaf (BigFppfOver.topology 
   obtain ⟨x'', hx''⟩ := exists_relPoints_lift π hX hA hC hI P p
     (formallyEtale_sectionsPoint π ξ hξ) x' ubar hubar
   have := isIso_specOverToBase_baseAlg (T' := T') hA
-  refine ⟨X.map (inv (specOverToBase (T' := T') (baseAlg hA))).op x''.1, ?_, ?_⟩
+  refine ⟨X.map (inv (specOverToBase (T' := T') (baseAlg hA))).op x''.val, ?_, ?_⟩
   · have hi' : i ≫ inv (specOverToBase (T' := T') (baseAlg hA)) =
         inv φ ≫ specOverMap (thk I hI (baseAlg hA)).q := by
       rw [← cancel_mono (specOverToBase (T' := T') (baseAlg hA)), Category.assoc,
         IsIso.inv_hom_id, Category.comp_id, Category.assoc, specOverMap_comp_toBase, ← hφ,
         IsIso.inv_hom_id_assoc]
-    have hx''1 : X.map (specOverMap (thk I hI (baseAlg hA)).q).op x''.1 = X.map φ.op x :=
+    have hx''1 : X.map (specOverMap (thk I hI (baseAlg hA)).q).op x''.val = X.map φ.op x :=
       congrArg Subtype.val hx''
     rw [← Functor.map_comp_apply, ← op_comp, hi', op_comp, Functor.map_comp_apply,
       hx''1, ← Functor.map_comp_apply, ← op_comp, IsIso.inv_hom_id, op_id,
       Functor.map_id_apply]
   · rw [app_map_eq]
-    exact (congrArg (inv (specOverToBase (T' := T') (baseAlg hA)) ≫ ·) x''.2).trans
+    exact (congrArg (inv (specOverToBase (T' := T') (baseAlg hA)) ≫ ·) x''.property).trans
       (IsIso.inv_hom_id _)
 
 /-- Under the Yoneda equivalence, the point `a.app (op V) s` of `X` corresponds to

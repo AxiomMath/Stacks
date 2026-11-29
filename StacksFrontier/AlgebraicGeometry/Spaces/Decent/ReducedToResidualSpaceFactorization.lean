@@ -190,7 +190,7 @@ private theorem exists_comp_eq_fieldMorphism_of_isResidualSpaceAt
   have _ : Mono pt.hom := by
     change Mono (pullback.snd iz.hom it.hom); infer_instance
   let taut := (p.tautologicalPoint B S hS X).class B S hS (yoneda.obj T)
-  have hcompat : pointsMap B S hS Zs.1 iz.hom z = pointsMap B S hS Ts.1 it.hom taut := by
+  have hcompat : pointsMap B S hS Zs.obj iz.hom z = pointsMap B S hS Ts.obj it.hom taut := by
     change pointsMap B S hS Z i z =
       pointsMap B S hS (yoneda.obj T) (fieldMorphism B S hS X p) taut
     rw [hsupp z, pointsMap_fieldMorphism_tautologicalPoint, hp]
@@ -241,14 +241,14 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
   have _ : IsReduced (L.obj V) := hV
   let E : Set (L.obj U) := {z | pointsMap B S hS (yoneda.obj U) a
     ((schemePointRepresentative B S hS U z).class B S hS (yoneda.obj U)) = x}
-  have hE : ∀ z z' : E, z.1 ⤳ z'.1 → z.1 = z'.1 := by
+  have hE : ∀ z z' : E, z.val ⤳ z'.val → z.val = z'.val := by
     intro z z' hs
     refine (eq_of_specializes_of_chartPoint_of_isLocallyNoetherian B S hS hX U a ha
-      z'.1 z.1 x ?_ ?_ hs).symm
-    · exact ⟨schemePointRepresentative B S hS U z'.1,
-        schemePointRepresentative_point B S hS U z'.1, z'.2⟩
-    · exact ⟨schemePointRepresentative B S hS U z.1,
-        schemePointRepresentative_point B S hS U z.1, z.2⟩
+      z'.val z.val x ?_ ?_ hs).symm
+    · exact ⟨schemePointRepresentative B S hS U z'.val,
+        schemePointRepresentative_point B S hS U z'.val, z'.property⟩
+    · exact ⟨schemePointRepresentative B S hS U z.val,
+        schemePointRepresentative_point B S hS U z.val, z.property⟩
   have hcanon : ∀ q : FieldValuedPoint B S hS (yoneda.obj U),
       (schemePointRepresentative B S hS U (schemePoint B S hS U q)).class B S hS
         (yoneda.obj U) = q.class B S hS (yoneda.obj U) :=
@@ -263,8 +263,8 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
       ((schemePointRepresentative B S hS U (L.map b w)).class B S hS (yoneda.obj U)) = x
     rw [← hq, hcanon, ← pointsMap_class, ← pointsMap_comp_apply]
     exact hb _
-  let family : E → Scheme.{u} := fun z => Spec (.of ((L.obj U).residueField z.1))
-  let fam : (z : E) → family z ⟶ L.obj U := fun z => (L.obj U).fromSpecResidueField z.1
+  let family : E → Scheme.{u} := fun z => Spec (.of ((L.obj U).residueField z.val))
+  let fam : (z : E) → family z ⟶ L.obj U := fun z => (L.obj U).fromSpecResidueField z.val
   obtain ⟨c₀, hc₀⟩ := exists_factorization_through_residueFields (L.map b) E hE himage
   let c : L.obj V ⟶ ∐ family := c₀
   let d : (∐ family) ⟶ L.obj U := Sigma.desc fam
@@ -285,10 +285,10 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
       (generate_residualOpenSiteInclusion_mem_topology B S hS V W hW)
     rw [Sieve.generate_le_iff]
     rintro A morphism ⟨z⟩
-    let q := schemePointRepresentative B S hS U z.1
+    let q := schemePointRepresentative B S hS U z.val
     let Tq := FieldValuedPoint.siteObject B S hS (yoneda.obj U) q
     obtain ⟨lift, hlift⟩ :=
-      exists_comp_eq_fieldMorphism_chart_of_isResidualSpaceAt B S hS hX x i hi U a q z.2
+      exists_comp_eq_fieldMorphism_chart_of_isResidualSpaceAt B S hS hX x i hi U a q z.property
     let piece := residualOpenSiteObject B S hS V (W z)
     let incl := residualOpenSiteInclusion B S hS V (W z)
     have hincl : L.map incl = (W z).ι := residualOpenSiteInclusion_map B S hS V (W z)
@@ -302,11 +302,11 @@ private theorem exists_comp_eq_of_chart_of_isResidualSpaceAt
         (Sigma.ι family z).isoOpensRange.inv) ≫ Sigma.ι family z = (W z).ι ≫ c
       rw [Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
       exact Scheme.Hom.resLE_comp_ι c le_rfl
-    have hqval : L.map q.value = (L.obj U).fromSpecResidueField z.1 :=
-      toScheme_map_siteHom_schemePointRepresentative B S hS U z.1
+    have hqval : L.map q.value = (L.obj U).fromSpecResidueField z.val :=
+      toScheme_map_siteHom_schemePointRepresentative B S hS U z.val
     have hιd : ι' ≫ d = L.map q.value := by
       rw [hqval]
-      change Sigma.ι family z ≫ Sigma.desc fam = (L.obj U).fromSpecResidueField z.1
+      change Sigma.ι family z ≫ Sigma.desc fam = (L.obj U).fromSpecResidueField z.val
       have hd : Sigma.ι family z ≫ Sigma.desc fam = fam z := by simp
       exact hd
     have hk : k ≫ L.map q.value = L.map incl ≫ L.map b := by

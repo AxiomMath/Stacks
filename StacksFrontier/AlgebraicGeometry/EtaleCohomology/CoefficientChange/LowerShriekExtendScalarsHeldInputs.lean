@@ -40,6 +40,10 @@ dimension of `R(f̄)_*` on torsion sheaves ([Stacks, Tag 095U]), which makes the
 formula comparison for `R(f̄)_*` invertible ([Stacks, Tag 0GL5]).
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

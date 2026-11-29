@@ -223,15 +223,17 @@ theorem isGE_derivedEpsilonPushforward_obj (L : DerivedCategory (SheafOfModules.
 private theorem isZero_evaluation_rightDerived_epsilonPushforward_iff
     {D : Type u} [Category.{v} D] {K : GrothendieckTopology D} (S : Sheaf K RingCat.{r})
     (F : SheafOfModules.{max u v r w} S) (V : Dᵒᵖ) (p : ℕ) :
+    haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r w} K
+    haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r w} K
     IsZero ((PresheafOfModules.evaluation S.obj V).obj
       (((epsilonPushforward.{w} S).rightDerived p).obj F)) ↔
-    IsZero (((SheafOfModules.evaluation S V).rightDerived p).obj F) := by
+    IsZero (((SheafOfModules.evaluation.{max u v r w} S V).rightDerived p).obj F) := by
+  have := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r w} K
+  have := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r w} K
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
     (epsilonPushforward.{w} S) (PresheafOfModules.evaluation S.obj V) p F
   exact ⟨fun h => h.of_iso e.symm, fun h => h.of_iso e⟩
 
-omit [HasSheafify J AddCommGrpCat.{max u v r w}]
-  [J.WEqualsLocallyBijective AddCommGrpCat.{max u v r w}] in
 /-- The higher right derived functors of `ε_*` vanish at a sheaf of modules whose cohomology over
 every object vanishes in positive degrees: they are computed sectionwise. -/
 theorem isZero_rightDerived_epsilonPushforward_obj (F : SheafOfModules.{max u v r w} R)

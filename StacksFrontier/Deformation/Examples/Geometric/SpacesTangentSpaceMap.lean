@@ -217,7 +217,7 @@ local instance (x : Over (spaceSpecialFiber B hΛ hSpec X hX toK))
     (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
       (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq))).IsContinuous
     (SmallEtale.topology B (Spec (.of Λ)) hΛ X)
-    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).1) :=
+    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).obj) :=
   smallEtalePostcomp_isContinuous B (Spec (.of Λ)) hΛ _ _
 
 /-- Postcomposition with the étale isomorphism `X₀ ≅ Z` is cocontinuous for the small étale
@@ -228,7 +228,7 @@ local instance (x : Over (spaceSpecialFiber B hΛ hSpec X hX toK))
     (isEtale_hom_of_iso B (Spec (.of Λ)) hΛ
       (spaceDefoThickeningIso B hΛ hSpec X hX toK x hsq))).IsCocontinuous
     (SmallEtale.topology B (Spec (.of Λ)) hΛ X)
-    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).1) :=
+    (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceDefoFibreSpace B hΛ hSpec X hX toK x hsq).obj) :=
   smallEtalePostcomp_isCocontinuous B (Spec (.of Λ)) hΛ _ _
 
 /-- The global section of the middle term given by a function `a` of the base, read through
@@ -249,7 +249,7 @@ theorem spaceDefoFunctionSection_eq
               (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
                 (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a)) :
             ⊤_ _ ⟶ (sheafCompose
-              (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left).1)
+              (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left).obj)
               (forget CommRingCat.{u})).obj
                 (smallEtaleRingedTopos B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)).O) ≫
         (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map
@@ -283,7 +283,7 @@ abbrev spaceDefoFunctionSectionE
           (unitModuleMul B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)
             (globalFunctionsOfMap (spaceTotalToBase B hΛ hSpec x.left) a)) :
         ⊤_ _ ⟶ (sheafCompose
-          (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left).1)
+          (SmallEtale.topology B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left).obj)
           (forget CommRingCat.{u})).obj
             (smallEtaleRingedTopos B (Spec (.of Λ)) hΛ (spaceTotalSpace B hΛ hSpec x.left)).O) ≫
     (sheafCompose (SmallEtale.topology B (Spec (.of Λ)) hΛ X) (forget CommRingCat.{u})).map

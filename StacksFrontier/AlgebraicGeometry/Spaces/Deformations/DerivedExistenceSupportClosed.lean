@@ -36,6 +36,14 @@ neighbourhood of `x` missing every `Supp Hʲ(K)`, `j ≥ i`.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -45,9 +53,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 attribute [local instance] pointTopology
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -63,24 +68,24 @@ an open `O ∋ x` disjoint from every `Supp Hʲ(K)` with `j ≥ i`: on an affine
 `Hʲ(M)_𝔭 = 0` for `j ≥ i`, hence `Hʲ(M)_g = 0` for `j ≥ i` and some `g ∉ 𝔭`, and `O` is the
 image of `D(g)`. -/
 theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : ℤ)
-    (x : points D.B (limitBase D.system) D.containsLimitBase D.X.left.1)
+    (x : points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj)
     (hx : ∀ j : ℤ, i ≤ j → x ∉ supportOfSheaf D.B (limitBase D.system) D.containsLimitBase
-      D.X.left.1
+      D.X.left.obj
         ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-            D.X.left.2).O)).obj
+          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+            D.X.left.property).O)).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-            D.containsLimitBase D.X.left.1 D.X.left.2) j).obj
+            D.containsLimitBase D.X.left.obj D.X.left.property) j).obj
             ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
               D.X.left).ι.obj D.quasicoherentLimit)))) :
-    ∃ O : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1),
+    ∃ O : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj),
       IsOpen O ∧ x ∈ O ∧ ∀ j : ℤ, i ≤ j → Disjoint O
-        (supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+        (supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
           ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-              D.X.left.2).O)).obj
+            (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+              D.X.left.property).O)).obj
             ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-              D.containsLimitBase D.X.left.1 D.X.left.2) j).obj
+              D.containsLimitBase D.X.left.obj D.X.left.property) j).obj
               ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
                 D.X.left).ι.obj D.quasicoherentLimit)))) := by
   classical
@@ -89,16 +94,16 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
   let hS := D.containsLimitBase
   let X := D.X.left
   let K := (spaceQuasicoherentProp B S hS X).ι.obj D.quasicoherentLimit
-  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.1 X.2 x
-  let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk b, hb⟩
-  have hU : IsAffineChart B S hS X.1 U := hWaff
+  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.obj X.property x
+  let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
+  have hU : IsAffineChart B S hS X.obj U := hWaff
   have : IsAffine (chartScheme U) := hWaff
-  let T := (SmallEtale.toOver B S hS X.1).obj U
+  let T := (SmallEtale.toOver B S hS X.obj).obj U
   have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hU
   let u := representedChartToSpace X U
   let R := Γ(chartScheme U, ⊤)
   -- the chart point map and the derived sections `M = RΓ(U, K)`
-  let c : chartScheme U → points B S hS X.1 := fun z =>
+  let c : chartScheme U → points B S hS X.obj := fun z =>
     pointsMap B S hS (yoneda.obj T) U.obj.hom ((pointsEquivScheme B S hS T).symm z)
   let L := (smallEtaleDerivedModulePullback B S hS u).obj K
   have hLq : QcohDerived B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ L :=
@@ -136,11 +141,12 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
     intro j hj
     let F := (spaceDerivedHomology B S hS X j).obj K
     have hF : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property j
-    let G : (chartScheme U).Modules := @id (chartScheme U).Modules (restrictToChart B S hS X.2 F U)
+    let G : (chartScheme U).Modules :=
+      @id (chartScheme U).Modules (restrictToChart B S hS X.property F U)
     have : G.IsQuasicoherent := isQuasicoherent_restrictToChart B S hS X F hF U
     have hz : z ∉ SheafOfModules.supp G := by
       intro hz
-      have h' : z ∈ SheafOfModules.supp (restrictToChart B S hS X.2 F U) := hz
+      have h' : z ∈ SheafOfModules.supp (restrictToChart B S hS X.property F U) := hz
       rw [supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent B S hS X U F,
         Set.mem_preimage] at h'
       exact hx j hj (hzx ▸ h')
@@ -183,7 +189,7 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
     exact Localization.AtPrime.under_maximalIdeal ..
   rw [hcomap] at hg
   -- the open set
-  let O : Set (points B S hS X.1) :=
+  let O : Set (points B S hS X.obj) :=
     c '' {z' | g ∉ ((chartScheme U).isoSpec.hom z').asIdeal}
   refine ⟨O, ?_, ⟨z, hg, hzx⟩, fun j hj => ?_⟩
   · have he : Continuous (pointsEquivScheme B S hS T) := by
@@ -206,7 +212,7 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
     rintro _ ⟨z', hz'g, rfl⟩ hz'
     let F := (spaceDerivedHomology B S hS X j).obj K
     have hF : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property j
-    have hz'supp : z' ∈ SheafOfModules.supp (restrictToChart B S hS X.2 F U) := by
+    have hz'supp : z' ∈ SheafOfModules.supp (restrictToChart B S hS X.property F U) := by
       rw [supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent B S hS X U F,
         Set.mem_preimage]
       exact hz'
@@ -225,12 +231,12 @@ theorem exists_isOpen_disjoint_supportOfSheaf_homology_quasicoherentLimit (i : �
 `⋃_{j ≥ i} Supp Hʲ(K)` is closed in `|X|`. -/
 theorem isClosed_iUnion_supportOfSheaf_homology_quasicoherentLimit (i : ℤ) :
     IsClosed (⋃ (j : ℤ) (_ : i ≤ j),
-      supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+      supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
         ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-            D.X.left.2).O)).obj
+          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+            D.X.left.property).O)).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-            D.containsLimitBase D.X.left.1 D.X.left.2) j).obj
+            D.containsLimitBase D.X.left.obj D.X.left.property) j).obj
             ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
               D.X.left).ι.obj D.quasicoherentLimit)))) := by
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]

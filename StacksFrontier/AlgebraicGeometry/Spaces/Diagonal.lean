@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.DiagonalProperties
 public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescent
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.FibreProducts
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.QuasiCompactLocal
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The absolute diagonal of an algebraic space

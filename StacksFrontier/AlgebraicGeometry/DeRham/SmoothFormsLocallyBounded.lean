@@ -140,7 +140,8 @@ theorem exists_isZero_relativeDifferentialForms_over_of_smooth [Smooth f] (x : X
     have := hq.isIso i
     (asIso (q.generators i).π).symm
   have hempty : IsEmpty ↥(Set.powersetCard ((q.generators i).I) n) :=
-    Set.isEmpty_coe_sort.2 (Set.powersetCard.eq_empty_iff.2 hn)
+    Set.isEmpty_coe_sort.2 (Set.powersetCard.eq_empty_iff.2
+      ((ENat.card_eq_coe_natCard _).trans_lt (ENat.natCast_lt_natCast.mpr hn)))
   exact IsZero.of_iso
     (Stacks.SheafOfModules.isZero_free_of_isEmpty
       (R := (Sheaf.toRingCat (_root_.Opens.grothendieckTopology ↥X) X.sheaf).over (q.X i))

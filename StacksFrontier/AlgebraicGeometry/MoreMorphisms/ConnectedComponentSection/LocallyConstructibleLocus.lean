@@ -196,8 +196,8 @@ below take it as a hypothesis. -/
 def ClopenLocusAfterShrinking : Prop :=
   ∀ D : ConnectedAlongSection.{u}, LocallyOfFiniteType D.f → QuasiCompact D.f → ∀ y : D.Y,
     ∃ V : TopologicalSpace.Opens (↑(closure ({y} : Set D.Y))), Nonempty V ∧
-      IsClopen {x : {x : D.X // D.f x ∈ Set.range (fun z : V ↦ (z.1.1 : D.Y))} |
-        (x.1 : D.X) ∈ D.locus}
+      IsClopen {x : {x : D.X // D.f x ∈ Set.range (fun z : V ↦ (z.val.val : D.Y))} |
+        (x.val : D.X) ∈ D.locus}
 
 /-! ### Constructibility over a Noetherian base -/
 
@@ -224,12 +224,12 @@ private theorem containsNonemptyOpenOf_or_not_isDenseIn_locus
   obtain ⟨V, hV, hVcl⟩ := H D inferInstance inferInstance y
   obtain ⟨U, hU, he⟩ := isOpen_induced_iff.mp V.isOpen
   obtain ⟨z, hzV⟩ := hV
-  have hzU : z.1 ∈ U := by
+  have hzU : z.val ∈ U := by
     have hz : z ∈ (V : Set (closure ({y} : Set D.Y))) := hzV
     rw [← he] at hz
     exact hz
   have hyU : y ∈ U := by
-    obtain ⟨a, haU, haY⟩ := (mem_closure_iff.mp z.2) U hU hzU
+    obtain ⟨a, haU, haY⟩ := (mem_closure_iff.mp z.property) U hU hzU
     exact Set.mem_singleton_iff.mp haY ▸ haU
   let O : Set D.X := D.f ⁻¹' U
   have hO : IsOpen O := hU.preimage D.f.continuous
@@ -240,29 +240,29 @@ private theorem containsNonemptyOpenOf_or_not_isDenseIn_locus
     simpa [y] using image_closure_subset_closure_image (f := (D.f : D.X → D.Y)) D.f.continuous
       (Set.mem_image_of_mem _ hwcl)
   let W' := {w : D.X // w ∈ Z ∩ O}
-  let j : W' → {w : D.X // D.f w ∈ Set.range (fun z : V ↦ (z.1.1 : D.Y))} := fun w => ⟨w.1, by
-    have hw : w.1 ∈ Z ∩ O := w.2
-    have hqV : (⟨D.f w.1, himage w.1 hw.1⟩ :
+  let j : W' → {w : D.X // D.f w ∈ Set.range (fun z : V ↦ (z.val.val : D.Y))} := fun w => ⟨w.val, by
+    have hw : w.val ∈ Z ∩ O := w.property
+    have hqV : (⟨D.f w.val, himage w.val hw.1⟩ :
         {a : D.Y // a ∈ closure ({y} : Set D.Y)}) ∈ V := by
-      change (⟨D.f w.1, himage w.1 hw.1⟩ : {a : D.Y // a ∈ closure ({y} : Set D.Y)}) ∈
+      change (⟨D.f w.val, himage w.val hw.1⟩ : {a : D.Y // a ∈ closure ({y} : Set D.Y)}) ∈
         (V : Set (closure ({y} : Set D.Y)))
       rw [← he]
       simpa [O] using hw.2
     exact ⟨⟨_, hqV⟩, rfl⟩⟩
-  have hj : Continuous j := continuous_subtype_val.subtype_mk fun w => (j w).2
-  have hWclopen : IsClopen {w : W' | (w.1 : D.X) ∈ D.locus} := hVcl.preimage hj
+  have hj : Continuous j := continuous_subtypeVal.subtype_mk fun w => (j w).property
+  have hWclopen : IsClopen {w : W' | (w.val : D.X) ∈ D.locus} := hVcl.preimage hj
   have : PreirreducibleSpace W' := Subtype.preirreducibleSpace
     (isPreirreducible_inter_isOpen hZ.2 hO)
   rcases isClopen_iff.mp hWclopen with hE | hE
   · right
     intro hdense
     obtain ⟨a, haO, haEZ⟩ := (mem_closure_iff.mp (hdense hxZ)) O hO hyU
-    have hmem : (⟨a, ⟨haEZ.2, haO⟩⟩ : W') ∈ {w : W' | (w.1 : D.X) ∈ D.locus} := haEZ.1
+    have hmem : (⟨a, ⟨haEZ.2, haO⟩⟩ : W') ∈ {w : W' | (w.val : D.X) ∈ D.locus} := haEZ.1
     simp [hE] at hmem
   · left
     refine ⟨O, hO, by simpa [Set.inter_comm] using hWne, ?_⟩
     intro a ha
-    have hmem : (⟨a, ⟨ha.2, ha.1⟩⟩ : W') ∈ {w : W' | (w.1 : D.X) ∈ D.locus} := by simp [hE]
+    have hmem : (⟨a, ⟨ha.2, ha.1⟩⟩ : W') ∈ {w : W' | (w.val : D.X) ∈ D.locus} := by simp [hE]
     exact ⟨hmem, ha.2⟩
 
 /-- Granted the conclusion of Tag 055N, the locus `X⁰` is constructible whenever the source is
@@ -364,20 +364,19 @@ theorem isLocallyConstructible_locus_of_clopenLocus
   have hSecPB : sᵢ ≫ g' = g ≫ D.s := pullback.lift_fst _ _ _
   let eᵣ := Scheme.homeoOfIso g'.isoOpensRange
   have hLocRange := hLocᵢ.preimage_of_isOpenEmbedding eᵣ.symm.isOpenEmbedding
-  have hSet : eᵣ.symm ⁻¹' Dᵢ.locus = {z : ↥(g'.opensRange) | (z.1 : D.X) ∈ D.locus} := by
+  have hSet : eᵣ.symm ⁻¹' Dᵢ.locus = {z : ↥(g'.opensRange) | (z.val : D.X) ∈ D.locus} := by
     ext z
-    change (eᵣ.symm z ∈ Dᵢ.locus) ↔ z.1 ∈ D.locus
+    change (eᵣ.symm z ∈ Dᵢ.locus) ↔ z.val ∈ D.locus
     rw [ConnectedAlongSection.locus_eq_preimage_of_isPullback D Dᵢ g' g hPB hSecPB]
-    change D.locus (g' (eᵣ.symm z)) ↔ z.1 ∈ D.locus
-    have hv : g' (eᵣ.symm z) = z.1 := by
+    change g' (eᵣ.symm z) ∈ D.locus ↔ z.val ∈ D.locus
+    have hv : g' (eᵣ.symm z) = z.val := by
       calc
         g' (eᵣ.symm z) = (g'.isoOpensRange.inv ≫ g') z := by
           rw [show eᵣ.symm z = g'.isoOpensRange.inv z by simp [eᵣ, Scheme.homeoOfIso_symm],
             Scheme.Hom.comp_apply]
         _ = g'.opensRange.ι z := congrArg (fun k => k z) (Scheme.Hom.isoOpensRange_inv_comp g')
-        _ = z.1 := rfl
+        _ = z.val := rfl
     rw [hv]
-    rfl
   rwa [hSet] at hLocRange
 
 end

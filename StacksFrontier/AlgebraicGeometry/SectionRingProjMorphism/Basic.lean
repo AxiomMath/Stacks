@@ -145,9 +145,9 @@ omit [Stacks.Ample.IsInvertibleModule X L] in
 /-- Membership in an open of `⋃ Uᵢ` is membership in its preimage on a piece containing the
 point. -/
 private theorem mem_iff_mem_preimage_homOfLE {J : Type*} {U : J → X.Opens}
-    (W : TopologicalSpace.Opens ↥(⨆ i, U i)) (i : J) {x : ↥(⨆ i, U i)} (hi : x.1 ∈ U i) :
-    x ∈ W ↔ (⟨x.1, hi⟩ : ↥(U i)) ∈ X.homOfLE (le_iSup U i) ⁻¹ᵁ W := by
-  have hx : X.homOfLE (le_iSup U i) (⟨x.1, hi⟩ : ↥(U i)) = x := Subtype.ext (by simp)
+    (W : TopologicalSpace.Opens ↥(⨆ i, U i)) (i : J) {x : ↥(⨆ i, U i)} (hi : x.val ∈ U i) :
+    x ∈ W ↔ (⟨x.val, hi⟩ : ↥(U i)) ∈ X.homOfLE (le_iSup U i) ⁻¹ᵁ W := by
+  have hx : X.homOfLE (le_iSup U i) (⟨x.val, hi⟩ : ↥(U i)) = x := Subtype.ext (by simp)
   exact iff_of_eq (congrArg (· ∈ W) hx).symm
 
 omit [Stacks.Ample.IsInvertibleModule X L] in
@@ -157,7 +157,7 @@ private theorem opens_ext_of_preimage_homOfLE {J : Type*} {U : J → X.Opens}
     (h : ∀ i, X.homOfLE (le_iSup U i) ⁻¹ᵁ W₁ = X.homOfLE (le_iSup U i) ⁻¹ᵁ W₂) :
     W₁ = W₂ := by
   refine TopologicalSpace.Opens.ext (Set.ext fun x ↦ ?_)
-  obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp x.2
+  obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp x.property
   refine (mem_iff_mem_preimage_homOfLE W₁ i hi).trans ?_
   rw [h i]
   exact (mem_iff_mem_preimage_homOfLE W₂ i hi).symm
@@ -177,7 +177,7 @@ Stacks project's statement puts it as well. -/
 public noncomputable def projHom : (nvUnion L).toScheme ⟶ Proj (grading L) :=
   (nvCover L).glueMorphisms
     (fun c ↦ (Stacks.SectionRingChartOpen.chartHomOn L c.val c.deg_pos
-      (le_refl (nvOpen L c.val))).1)
+      (le_refl (nvOpen L c.val))).val)
     fun c c' ↦ by
       have hc : nvOpen L c.val ≤ nvUnion L := le_iSup (fun i : PosSection L ↦ nvOpen L i.val) c
       have hc' : nvOpen L c'.val ≤ nvUnion L := le_iSup (fun i : PosSection L ↦ nvOpen L i.val) c'

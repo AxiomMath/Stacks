@@ -203,7 +203,7 @@ theorem openChartSchemeGlueData_size_lt_cutoff
           (Set.eq_of_subset_of_subset (fun x _ => (hpt.false x).elim)
             (fun x _ => (hpt.false x).elim)))⟩
       exact (le_one_iff_subsingleton.mpr hsub).trans one_le_aleph0
-    · have hsub : Subsingleton Γ(D.glued, V.1) := inferInstance
+    · have hsub : Subsingleton Γ(D.glued, V.val) := inferInstance
       exact (le_one_iff_subsingleton.mpr hsub).trans one_le_aleph0
   · have hne : Nonempty I := not_isEmpty_iff.mp hEmpty
     have _ : Nonempty D.J := hJ ▸ hne

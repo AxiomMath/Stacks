@@ -258,7 +258,7 @@ def homPairingEquiv :
           (gmodulePresheaf (G := G)).obj N ⋙ CategoryTheory.forget AddCommGrpCat //
         Stacks.ConstantSheaf.IsAddRightPairing _ _ _ β} where
   toFun f := ⟨pairingOfGSetHom S f, fun _ s m m' ↦ map_add (homOfElem (f.hom.hom.hom s)) m m'⟩
-  invFun β := gsetHomOfPairing S β.1 β.2
+  invFun β := gsetHomOfPairing S β.val β.property
   left_inv f := by
     apply ObjectProperty.hom_ext
     apply ObjectProperty.hom_ext

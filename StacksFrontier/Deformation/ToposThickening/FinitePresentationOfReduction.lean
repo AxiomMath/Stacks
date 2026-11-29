@@ -787,7 +787,7 @@ theorem isFinitePresentation_of_reduction
     refine (locally_isSectionPresentation_of_reduction hπ hsq hq hker hvan hd').mono
       fun W g ⟨s, t, hst⟩ => ?_
     exact ⟨⟨W, n, m, s, t, hst⟩, ⟨𝟙 W⟩⟩
-  · obtain ⟨n, m, s, t, hst⟩ := V.2
+  · obtain ⟨n, m, s, t, hst⟩ := V.property
     exact exists_isFinite_presentation_of_isSectionPresentation hst
 
 

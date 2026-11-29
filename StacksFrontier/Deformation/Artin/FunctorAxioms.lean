@@ -110,7 +110,7 @@ theorem presheafFiberElement_fiberMk {V : BigFppfOver B S hS} (t : F.obj (op V))
 /-- A morphism of `𝒮_F` between objects given by elements, lying over `f`, lies over `f` as a
 morphism of the site: its base is `f`. -/
 theorem base_eq_of_isHomLift {V U : BigFppfOver B S hS} {t : F.obj (op V)} {t' : F.obj (op U)}
-    (f : V ⟶ U) (φ : (fibredCategoryFiberMk t).1 ⟶ (fibredCategoryFiberMk t').1)
+    (f : V ⟶ U) (φ : (fibredCategoryFiberMk t).val ⟶ (fibredCategoryFiberMk t').val)
     (hφ : (Stack.fibredCategory B S hS F).val.p.IsHomLift f φ) : φ.base = f := by
   have h := IsHomLift.fac' (Stack.fibredCategory B S hS F).val.p f φ
   exact eq_of_eq_eqToHom_comp_comp_eqToHom _ _ _ _ h
@@ -118,7 +118,8 @@ theorem base_eq_of_isHomLift {V U : BigFppfOver B S hS} {t : F.obj (op V)} {t' :
 /-- A morphism of `𝒮_F` between objects given by elements, lying over `f`, shows that the element
 of the source is the pullback along `f` of the element of the target. -/
 private theorem eq_map_of_isHomLift {V U : BigFppfOver B S hS} {t : F.obj (op V)}
-    {t' : F.obj (op U)} (f : V ⟶ U) (φ : (fibredCategoryFiberMk t).1 ⟶ (fibredCategoryFiberMk t').1)
+    {t' : F.obj (op U)} (f : V ⟶ U) (φ : (fibredCategoryFiberMk t).val ⟶
+        (fibredCategoryFiberMk t').val)
     (hφ : (Stack.fibredCategory B S hS F).val.p.IsHomLift f φ) : t = F.map f.op t' := by
   have h := fiber_as_eq_of_hom φ
   rwa [base_eq_of_isHomLift f φ hφ] at h
@@ -237,7 +238,7 @@ over `V`, read as the category of elements of `h_V`, is sent by the 1-morphism a
 on objects. -/
 theorem objectMorphism_fibredCategoryFiberMk {V : BigFppfOver B S hS} (t : F.obj (op V)) :
     Stack.objectMorphism B S hS (Stack.fibredCategory B S hS F) (fibredCategoryFiberMk t) =
-      schemeToElements V ≫ (Stack.associatedMap B S hS (yonedaEquiv.symm t)).1 := by
+      schemeToElements V ≫ (Stack.associatedMap B S hS (yonedaEquiv.symm t)).val := by
   apply Stack.hom_ext_of_obj
   intro x
   let p := (Stack.fibredCategory B S hS F).val.p
@@ -265,7 +266,7 @@ theorem isRepresentableByAlgebraicSpaces_objectMorphism_of_diagonal
   have hf := (Stack.isRepresentableByAlgebraicSpaces_iff_associatedMap B S hS _).mp ha
   exact (Stack.isRepresentableByAlgebraicSpaces_comp_iff B S hS
     (Stack.schemeFibredCategory B S hS V) (Stack.fibredCategory B S hS (yoneda.obj V))
-    (Stack.fibredCategory B S hS F) (Stack.associatedMap B S hS (yonedaEquiv.symm t)).1.hom
+    (Stack.fibredCategory B S hS F) (Stack.associatedMap B S hS (yonedaEquiv.symm t)).val.hom
     (schemeToElements V).hom (isEquivalence_schemeToElements V)).mp hf
 
 end Deformation.Artin

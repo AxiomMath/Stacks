@@ -84,7 +84,7 @@ theorem preservesFiniteLimits_kernel [PreservesFiniteLimits F] [PreservesFiniteL
     [(kernel α).Additive] : PreservesFiniteLimits (kernel α) := by
   refine ((Functor.preservesFiniteLimits_tfae (kernel α)).out 3 4 :).mp fun X Y f => ?_
   refine preservesLimit_of_preserves_limit_cone (kernelIsKernel f) ?_
-  refine (isLimitMapConeForkEquiv' (kernel α) (kernel.condition f)).2 ?_
+  refine (isLimitMapConeForkEquiv' (kernel α) (kernel.condition f)).invFun ?_
   have hιX : Mono ((kernel.ι α).app X) := (NatTrans.mono_iff_mono_app _).1 inferInstance X
   have hFker : IsLimit (KernelFork.ofι (F.map (kernel.ι f))
       (show F.map (kernel.ι f) ≫ F.map f = 0 by

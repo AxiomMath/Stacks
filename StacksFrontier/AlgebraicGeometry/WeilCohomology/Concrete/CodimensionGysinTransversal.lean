@@ -216,8 +216,6 @@ theorem pullbackFstPullbackFstIso_hom_bivariantBaseChangeMap (i : Z ⟶ Y) {Y' :
   · simp only [pullbackFstPullbackFstIso, bivariantBaseChangeMap, Category.assoc, pullback.map]
     rw [pullback.lift_snd, ← Category.assoc, pullback.lift_snd, pullback.lift_snd]
 
-set_option maxHeartbeats 800000 in
--- large Chow-group rewrites (proper pushforward, cap product, Gysin map) along pullbacks
 /-- **The Gysin map caps the class of a smooth closed subscheme of a test scheme to the class of
 its inverse image.** Let `X`, `Y` be smooth over `k` of constant dimensions `d`, `e`, let
 `g : T ⟶ Y` be a test scheme and `Z ⊆ T` a closed subscheme smooth over `k` of constant dimension
@@ -295,7 +293,7 @@ theorem codimensionGysin_closedSubschemeClass_of_smooth {d e : ℕ}
   swap
   · have hemp := isEmpty_dimPart_of_ne sY hY he
     have : IsEmpty (dimPartPiece sX sY f d' e').toScheme :=
-      ⟨fun w ↦ hemp.false ⟨_, w.2⟩⟩
+      ⟨fun w ↦ hemp.false ⟨_, w.property⟩⟩
     have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
       (dimPartPieceBase sX sY f d' e') ((d' : ℤ) - c)
     exact Subsingleton.elim _ _

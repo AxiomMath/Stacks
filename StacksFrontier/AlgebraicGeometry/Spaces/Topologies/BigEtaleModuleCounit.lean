@@ -91,8 +91,6 @@ theorem isIso_fppfToBigEtale_unit_app_of_isQuasicoherentOnSite
     (fun U ↦ isIso_fppfToBigEtale_unit_val_app_of_hasGlobalPresentation T E h X _ U.property.1
       U.property.2)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for the sheaf-of-modules structures on the big étale ringed site is slow
 /-- The pullback along `ε_X` of a quasi-coherent module is quasi-coherent (Stacks 03DO). -/
 theorem isQuasicoherentOnSite_fppfToBigEtale_pullbackTopos
     (G : SheafOfModules.{u + 1}
@@ -102,8 +100,8 @@ theorem isQuasicoherentOnSite_fppfToBigEtale_pullbackTopos
       G).IsQuasicoherentOnSite :=
   Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom
     (fppfToBigEtaleRingedHom T E h X)
-    (fun A ↦ ⟨(Over.postEquiv (canonicalSpaceEquivalence T E h).1 (X := X)).functor.obj A,
-      ⟨(Over.postEquiv (canonicalSpaceEquivalence T E h).1 (X := X)).unitIso.hom.app A⟩⟩) hG
+    (fun A ↦ ⟨(Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).functor.obj A,
+      ⟨(Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).unitIso.hom.app A⟩⟩) hG
 
 /-- **Every quasi-coherent module on the big étale site of `X` is `π_X^*𝓗` for a quasi-coherent
 `𝒪_X`-module `𝓗`**. -/
@@ -158,8 +156,6 @@ theorem exists_isQuasicoherentOnSite_iso_pullback
     exact @BigFppfSpaceSite.exists_isQuasicoherentOnSite_iso_pullback _ E'.bigFppfSpaceSite E' rfl X
       G hG
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for the sheaf-of-modules structures on the spaces-étale ringed site is slow
 /-- The pullback along `π_X` of a quasi-coherent module is quasi-coherent (Stacks 03DO). -/
 theorem isQuasicoherentOnSite_spacesEtaleRestriction_pullbackTopos
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf

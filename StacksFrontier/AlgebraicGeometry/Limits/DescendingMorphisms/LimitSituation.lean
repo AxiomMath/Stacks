@@ -131,8 +131,8 @@ noncomputable def toMorphismDescentSituation :
     MorphismDescentSituation.{v, u} {i : I // D.base ≤ i} where
   system := (upSetInclusion D.base).op ⋙ D.system
   transition_affine _ := D.transition_affine _
-  quasiCompact i := D.compactSpace_stage i.1 i.2
-  quasiSeparated i := D.quasiSeparatedSpace_stage i.1 i.2
+  quasiCompact i := D.compactSpace_stage i.val i.property
+  quasiSeparated i := D.quasiSeparatedSpace_stage i.val i.property
   limitCone := D.limitCone.whisker (upSetInclusion D.base).op
   isLimit :=
     haveI := final_upSetInclusion D.base

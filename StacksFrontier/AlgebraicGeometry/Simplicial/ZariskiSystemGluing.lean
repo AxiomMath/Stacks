@@ -215,11 +215,14 @@ theorem systemPresheaf_isSheaf :
       (Scheme.Modules.isSheaf (N.obj n.unop))
 
 /-- The sections of the glued presheaf are modules over the sections of the structure sheaf. -/
-noncomputable instance systemPresheaf_module (U : (ZariskiOpen X)ᵒᵖ) :
+@[instance_reducible]
+noncomputable def systemPresheaf_module (U : (ZariskiOpen X)ᵒᵖ) :
     Module ((Stacks.SheafOfModules.Tensor.ringSheaf
       (zariskiRingedTopos X).O).obj.obj U) ((systemPresheaf N).obj U) :=
   inferInstanceAs (Module Γ(X.obj (op U.unop.degree.unop), U.unop.toOpens)
     Γ(N.obj U.unop.degree.unop, U.unop.toOpens))
+
+attribute [local instance] AlgebraicGeometry.SimplicialScheme.systemPresheaf_module
 
 /-- The restriction maps of the glued presheaf are semilinear over the restriction maps of the
 structure sheaf. -/

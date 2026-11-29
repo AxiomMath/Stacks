@@ -411,8 +411,6 @@ private noncomputable def pairCoordinates
       Pi.π (fun _ : Fin 1 => projectiveLineFunctor k B hk) 0)
     ((base_isTerminal k B hk).hom_ext _ _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the products `Pi.lift`/`Pi.π` of presheaves on the big fppf site
 /-- The coordinates of `AlgebraicGeometry.Space.pairCoordinates` are the prescribed ones. -/
 private theorem pairCoordinates_proj
     (a b : projectiveLineOverBase k B hk ⟶ projectiveLineOverBase k B hk) (j : Fin 2) :
@@ -597,8 +595,6 @@ end FiniteFibres
 
 /-! ### No complete rational curves -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for products and pullbacks of presheaves on the big fppf site
 /-- Let `k` be a field and `G` a separated group algebraic space locally of finite type over
 `k`. Every morphism from the projective line over `k` to `G` over `Spec k` is constant: it
 factors through a section of the structure morphism of `G`.
@@ -690,7 +686,7 @@ theorem morphism_projectiveLine_eq_constant
     isFinite_of_finite_fibres k B hk I Zsub.toFunctor hZalg (Zsub.ι ≫ G.obj.X.hom) hz.1 g hgfib
   have hI : I = ∅ := by
     by_contra hi
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hi
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hi
     let δ := eL.inv ≫ d.left ≫ coordinateProjection k B hk 2 I
     let r := Pi.lift (fun _ : Fin 1 =>
       Pi.π (fun _ : I => projectiveLineFunctor k B hk) ⟨j, hj⟩) ≫ eL.hom

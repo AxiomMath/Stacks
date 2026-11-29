@@ -193,7 +193,7 @@ theorem puncturedToLocalization_surjective (hf : f ∈ 𝒜 d) :
   induction z using Localization.induction_on with
   | H y =>
     obtain ⟨a, s⟩ := y
-    obtain ⟨n, hn⟩ := s.2
+    obtain ⟨n, hn⟩ := s.property
     have hs : Localization.mk a s = awayFrac f n a :=
       congrArg (Localization.mk a) (Subtype.ext hn.symm)
     have hmem : f ^ n * a ∈ truncation 𝒜 (n * d) := by
@@ -311,7 +311,7 @@ theorem isInternal_puncturedGrading (hf : f ∈ 𝒜 d) :
         (Stacks.ProjectiveCohomology.awayGrading 𝒜 hf)).mp
         (Stacks.ProjectiveCohomology.iSupIndep_awayGrading 𝒜 hf) x.support
         (fun j => puncturedToLocalization 𝒜 (f := f) (x j))
-        (fun j _ => (x j).2) h0 m hm
+        (fun j _ => (x j).property) h0 m hm
       refine ZeroMemClass.coe_eq_zero.mp (puncturedToLocalization_injective 𝒜 d hf ?_)
       rw [hzero, map_zero]
     · exact DFinsupp.notMem_support_iff.mp hm
@@ -319,7 +319,7 @@ theorem isInternal_puncturedGrading (hf : f ∈ 𝒜 d) :
     have hmem : ∀ j : ℤ, (puncturedRingEquiv 𝒜 d hf).symm
         ((ζ j : LocalizedModule.Away f A)) ∈ puncturedGrading 𝒜 d hf j := fun j => by
       rw [mem_puncturedGrading_iff, puncturedToLocalization_symm_apply]
-      exact (ζ j).2
+      exact (ζ j).property
     refine ⟨∑ j ∈ ζ.support,
       DirectSum.of (fun m : ℤ => ↥(puncturedGrading 𝒜 d hf m)) j ⟨_, hmem j⟩, ?_⟩
     refine puncturedToLocalization_injective 𝒜 d hf ?_
@@ -341,10 +341,10 @@ integer `m`. -/
 @[stacks 0EKG "the degree-m piece of (B[1/σ f · ψ f])_0 is (A[1/f])_m, for every integer m"]
 def puncturedGradingEquivAwayGrading (hf : f ∈ 𝒜 d) (m : ℤ) :
     puncturedGrading 𝒜 d hf m ≃+ Stacks.ProjectiveCohomology.awayGrading 𝒜 hf m where
-  toFun y := ⟨puncturedToLocalization 𝒜 (y : _), y.2⟩
+  toFun y := ⟨puncturedToLocalization 𝒜 (y : _), y.property⟩
   invFun z := ⟨(puncturedRingEquiv 𝒜 d hf).symm (z : LocalizedModule.Away f A), by
     rw [mem_puncturedGrading_iff, puncturedToLocalization_symm_apply]
-    exact z.2⟩
+    exact z.property⟩
   left_inv y := Subtype.ext ((puncturedRingEquiv 𝒜 d hf).symm_apply_apply (y : _))
   right_inv z := Subtype.ext ((puncturedRingEquiv 𝒜 d hf).apply_symm_apply (z : _))
   map_add' y y' := Subtype.ext (map_add _ _ _)
@@ -373,9 +373,9 @@ the degree-`m` part `Stacks.ProjectiveCohomology.awayGrading` of `LocalizedModul
 two localizations being the same ring. -/
 def awayPieceEquivAwayGrading (hf : f ∈ 𝒜 d) (m : ℕ) :
     awayPiece 𝒜 d hf m ≃+ Stacks.ProjectiveCohomology.awayGrading 𝒜 hf (m : ℤ) where
-  toFun z := ⟨(z : Localization.Away f), (mem_awayGrading_natCast_iff 𝒜 d hf m _).mpr z.2⟩
+  toFun z := ⟨(z : Localization.Away f), (mem_awayGrading_natCast_iff 𝒜 d hf m _).mpr z.property⟩
   invFun z := ⟨(z : LocalizedModule.Away f A),
-    (mem_awayGrading_natCast_iff 𝒜 d hf m _).mp z.2⟩
+    (mem_awayGrading_natCast_iff 𝒜 d hf m _).mp z.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl

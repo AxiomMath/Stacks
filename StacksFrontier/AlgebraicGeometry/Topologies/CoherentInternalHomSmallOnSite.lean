@@ -103,8 +103,8 @@ theorem isCoherentOnSite_internalHomSheafSmall
     (Stacks.SheafOfModules.isCoherentOnSite_iff_exists_cover_isCoherentOnSite.{max u w, v, w, w}
       X _).2
     ⟨ULift.{v} {W : X.C // SheafOfModules.HasFiniteGlobalPresentation (M.over W)},
-      fun W => W.down.1, fun U => ?_, fun W =>
-        isCoherentOnSite_over_internalHomSheafSmall X M N hN W.down.1 W.down.2⟩
+      fun W => W.down.val, fun U => ?_, fun W =>
+        isCoherentOnSite_over_internalHomSheafSmall X M N hN W.down.val W.down.property⟩
   obtain ⟨I, V, f, hV, hpres⟩ := hM.locally_hasFiniteGlobalPresentation U
   refine GrothendieckTopology.superset_covering _
     ((Sieve.ofArrows_le_ofObjects V f).trans (Sieve.ofObjects_mono ?_)) hV

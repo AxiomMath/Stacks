@@ -91,7 +91,7 @@ theorem exists_isRegular_and_span_singleton_eq
     exact_mod_cast hreg
   have : IsDiscreteValuationRing R :=
     (IsLocalRing.finrank_CotangentSpace_eq_one_iff).mp hcot
-  obtain ⟨a, ha⟩ := (IsPrincipalIdealRing.principal J).1
+  obtain ⟨a, ha⟩ := (IsPrincipalIdealRing.principal J).principal
   have ha0 : a ≠ 0 := by
     intro hz
     apply hJ
@@ -208,7 +208,7 @@ theorem topologicalKrullDimAt_eq_localKrullDim_affineOpen
       TopologicalSpace.localKrullDim (PrimeSpectrum Γ(X, U))
         (hU.primeIdealOf ⟨x, hx⟩) := by
   rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
-  exact ((IsOpen.isOpenEmbedding_subtypeVal U.2).topologicalKrullDimAt_eq ⟨x, hx⟩).trans
+  exact ((IsOpen.isOpenEmbedding_subtypeVal U.is_open').topologicalKrullDimAt_eq ⟨x, hx⟩).trans
     (topologicalKrullDimAt_eq_of_homeomorph hU.isoSpec.hom.homeomorph ⟨x, hx⟩)
 
 
@@ -218,11 +218,11 @@ theorem IsRegular.isRegularLocalRing_stalk
     {X : Scheme.{u}} (hX : IsRegular X) (x : X) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
   obtain ⟨U, hxU, hreg⟩ := hX x
-  let p := U.2.primeIdealOf ⟨x, hxU⟩
+  let p := U.property.primeIdealOf ⟨x, hxU⟩
   let A := Γ(X, U)
   let R := X.presheaf.stalk x
   let : Algebra A R := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
-  have : IsLocalization.AtPrime R p.asIdeal := U.2.isLocalization_stalk ⟨x, hxU⟩
+  have : IsLocalization.AtPrime R p.asIdeal := U.property.isLocalization_stalk ⟨x, hxU⟩
   have : IsRegularRing A := hreg
   let e : Localization.AtPrime p.asIdeal ≃+* R :=
     (IsLocalization.algEquiv p.asIdeal.primeCompl (Localization.AtPrime p.asIdeal) R).toRingEquiv

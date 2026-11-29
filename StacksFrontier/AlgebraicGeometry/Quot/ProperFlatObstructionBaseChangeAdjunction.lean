@@ -56,7 +56,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] pushforwardModules_additive pushforwardModules_preservesFiniteLimits
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

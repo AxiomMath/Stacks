@@ -330,12 +330,12 @@ end Twist
 
 section Lisse
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.1] {k : Type u} [Field k]
-  [Fintype k] (f : U.1 ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+  [Fintype k] (f : U.obj ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime] [CharP k p]
-  (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.1)
+  (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
   (hs : Function.Surjective (etaleFundamentalGroupMap f x))
-  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.1 x))
+  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
   (hQ : ∀ g, etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
 
 /-- **The endomorphism of the descended module `Q₀` given by an endomorphism `g` of `Q`**: the same
@@ -362,7 +362,7 @@ def lisseBaseFieldModuleMap (g : Q ⟶ Q) :
 naturally in `Q`**: the identification of
 `Stacks.EtaleCohomology.exists_isIso_twist_lisseEtaleSheaf_baseField` can be chosen to intertwine
 the maps induced by every endomorphism of `Q`. -/
-theorem exists_isIso_twist_lisseEtaleSheaf_baseField_natural (φ : EtaleFundamentalGroup U.1 x)
+theorem exists_isIso_twist_lisseEtaleSheaf_baseField_natural (φ : EtaleFundamentalGroup U.obj x)
     (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p q hcard (x.map f))⁻¹) :
     ∃ (u₀ : (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj

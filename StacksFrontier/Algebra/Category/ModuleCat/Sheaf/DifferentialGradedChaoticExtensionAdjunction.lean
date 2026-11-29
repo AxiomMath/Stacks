@@ -326,7 +326,7 @@ def adjunction : extFunctor F A ⊣ restrictFunctor F A where
     refine (counitApp_germ F Y (idArrow F U') _).trans ?_
     refine (counitLeg_pure F Y (idArrow F U') p x 1).trans ?_
     rw [MulOpposite.op_one, one_smul]
-    exact Y.restr_id (F.op.obj U') x.1
+    exact Y.restr_id (F.op.obj U') x.val
 
 /-- The unit of `adjunction` at `X` is `unit X`. -/
 theorem adjunction_unit_app (X : AlongSystem F A) : (adjunction (A := A)).unit.app X = unit X :=

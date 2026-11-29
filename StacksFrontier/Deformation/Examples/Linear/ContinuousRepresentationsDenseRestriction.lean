@@ -87,7 +87,7 @@ theorem full_fiberFunctor (φ : BasedFunctor 𝓕 𝓖) [φ.toFunctor.Full] [φ.
   map_surjective {x y} g := by
     obtain ⟨h, hh⟩ := φ.toFunctor.map_surjective g.val
     have : 𝓖.p.IsHomLift (𝟙 A) (φ.toFunctor.map h) := by
-      rw [hh]; exact g.2
+      rw [hh]; exact g.property
     exact ⟨⟨h, BasedFunctor.isHomLift_map φ (𝟙 A) h⟩, Functor.Fiber.hom_ext hh⟩
 
 /-- A fully faithful based functor is injective on fibrewise isomorphism classes: its fibre
@@ -228,7 +228,7 @@ public def restrictToSubgroupHom (H : Subgroup Γ)
   base := f.base
   map := f.map
   map_smul := f.map_smul
-  equivariant := fun h x => f.equivariant h.1 x
+  equivariant := fun h x => f.equivariant h.val x
   isBaseChange := f.isBaseChange
 
 /-- Restriction of the action to a subgroup, as a functor from the category of continuous

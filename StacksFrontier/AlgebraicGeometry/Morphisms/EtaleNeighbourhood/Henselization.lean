@@ -201,7 +201,7 @@ private lemma affine_elementary_refinement_over_open {S : Scheme.{u}} {s : S}
     change IsIso (((S.residueFieldCongr U.map_point).inv ≫
       U.toBase.residueFieldMap U.point) ≫ O.ι.residueFieldMap W.point)
     exact IsIso.comp_isIso' hU (inferInstance : IsIso (O.ι.residueFieldMap W.point))
-  exact ⟨W, hW, hO, ⟨⟨O.ι, rfl, rfl⟩⟩, fun x => hsub x.2⟩
+  exact ⟨W, hW, hO, ⟨⟨O.ι, rfl, rfl⟩⟩, fun x => hsub x.property⟩
 
 private lemma residueFieldMap_naturality {S : Scheme.{u}} {s : S}
     (U V : EtaleNeighborhood S s) (h : U ⟶ V) :

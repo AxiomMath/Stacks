@@ -135,9 +135,8 @@ private lemma free_of_forall_min_le_depth {R : Type*} [CommRing R] [IsRegularLoc
       (Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞)) :
     Module.Free R M := by
   have hproper : IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) ≠ ⊤ := fun h =>
-    top_ne_bot (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ Module.Finite.fg_top
-      (le_of_eq h.symm)
-      (le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal R) bot_ne_top).symm))
+    top_ne_bot (Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ Module.Finite.fg_top
+      (le_of_eq h.symm) (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge)
   have hdim : Module.supportDim R M = ringKrullDim R :=
     le_antisymm (Module.supportDim_le_ringKrullDim R M)
       (Order.krullDim_le_of_strictMono

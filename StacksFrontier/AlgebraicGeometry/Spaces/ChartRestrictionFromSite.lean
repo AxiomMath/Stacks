@@ -57,38 +57,40 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- A module quasi-coherent on the small étale site is quasi-coherent on charts. -/
-theorem isQuasicoherentOnCharts_of_isQuasicoherentOnSite (M : Modules.{u, u} B S hS X.1 X.2)
-    (hM : M.IsQuasicoherentOnSite) : IsQuasicoherentOnCharts B S hS X.2 M :=
+theorem isQuasicoherentOnCharts_of_isQuasicoherentOnSite (M : Modules.{u, u} B S hS X.obj
+    X.property)
+    (hM : M.IsQuasicoherentOnSite) : IsQuasicoherentOnCharts B S hS X.property M :=
   fun A => isQuasicoherent_restrictToChart B S hS X M hM A
 
 /-- For a quasi-coherent module of finite type on the small étale site, the sections of its chart
 restriction over an affine Zariski open of the chart's scheme form a finite module over the
 functions on that open. -/
-theorem moduleFinite_sections_chartRestrictionSheaf (M : Modules.{u, u} B S hS X.1 X.2)
+theorem moduleFinite_sections_chartRestrictionSheaf (M : Modules.{u, u} B S hS X.obj X.property)
     (hqc : M.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite M)
-    (A : SmallEtale B S hS X.1) (V : (chartScheme A).affineOpens) :
-    Module.Finite Γ(chartScheme A, V.1) Γ(chartRestrictionSheaf B S hS X M A, V.1) := by
-  let : Module (Γ(↑(V.1), ⊤) : Type u)
-      (M.val.obj (Opposite.op ((chartOpens B S hS A).obj V.1)) : Type u) :=
-    moduleChartSections B S hS X M ((chartOpens B S hS A).obj V.1)
-  have : Module.Finite (Γ(↑(V.1), ⊤) : Type u)
-      (M.val.obj (Opposite.op ((chartOpens B S hS A).obj V.1)) : Type u) :=
+    (A : SmallEtale B S hS X.obj) (V : (chartScheme A).affineOpens) :
+    Module.Finite Γ(chartScheme A, V.val) Γ(chartRestrictionSheaf B S hS X M A, V.val) := by
+  let : Module (Γ(↑(V.val), ⊤) : Type u)
+      (M.val.obj (Opposite.op ((chartOpens B S hS A).obj V.val)) : Type u) :=
+    moduleChartSections B S hS X M ((chartOpens B S hS A).obj V.val)
+  have : Module.Finite (Γ(↑(V.val), ⊤) : Type u)
+      (M.val.obj (Opposite.op ((chartOpens B S hS A).obj V.val)) : Type u) :=
     module_finite_sections_of_isFiniteTypeOnSite M hqc hft
-      ((chartOpens B S hS A).obj V.1) V.2
+      ((chartOpens B S hS A).obj V.val) V.property
   exact Module.Finite.of_surjective
     (f := ({ toFun := fun m => ULift.up m
              map_add' := fun _ _ => rfl
              map_smul' := fun r m => congrArg ULift.up (congrArg (fun y => y • m)
-               (ConcreteCategory.congr_hom V.1.topIso.hom_inv_id r).symm) } :
-      (M.val.obj (Opposite.op ((chartOpens B S hS A).obj V.1)) : Type u) →ₛₗ[(V.1.topIso.hom).hom]
-        (Γ(chartRestrictionSheaf B S hS X M A, V.1) : Type u))) fun y ↦ ⟨y.down, rfl⟩
+               (ConcreteCategory.congr_hom V.val.topIso.hom_inv_id r).symm) } :
+      (M.val.obj (Opposite.op ((chartOpens B S hS A).obj V.val)) : Type u)
+          →ₛₗ[(V.val.topIso.hom).hom]
+        (Γ(chartRestrictionSheaf B S hS X M A, V.val) : Type u))) fun y ↦ ⟨y.down, rfl⟩
 
 /-- The restriction to an étale scheme chart of a quasi-coherent module of finite type on the small
 étale site is of finite type on the chart's scheme. -/
-theorem isFiniteType_restrictToChart (M : Modules.{u, u} B S hS X.1 X.2)
+theorem isFiniteType_restrictToChart (M : Modules.{u, u} B S hS X.obj X.property)
     (hqc : M.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite M)
-    (A : SmallEtale B S hS X.1) :
-    (restrictToChart B S hS X.2 M A).IsFiniteType := by
+    (A : SmallEtale B S hS X.obj) :
+    (restrictToChart B S hS X.property M A).IsFiniteType := by
   have : (chartRestrictionSheaf B S hS X M A).IsQuasicoherent :=
     isQuasicoherent_chartRestrictionSheaf B S hS X M hqc A
   have : (chartRestrictionSheaf B S hS X M A).IsFiniteType :=
@@ -99,9 +101,9 @@ theorem isFiniteType_restrictToChart (M : Modules.{u, u} B S hS X.1 X.2)
     (restrictToChartIsoChartRestrictionSheaf B S hS X M A).symm
 
 /-- A quasi-coherent module of finite type on the small étale site is of finite type on charts. -/
-theorem isFiniteTypeOnCharts_of_isFiniteTypeOnSite (M : Modules.{u, u} B S hS X.1 X.2)
+theorem isFiniteTypeOnCharts_of_isFiniteTypeOnSite (M : Modules.{u, u} B S hS X.obj X.property)
     (hqc : M.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite M) :
-    IsFiniteTypeOnCharts B S hS X.2 M :=
+    IsFiniteTypeOnCharts B S hS X.property M :=
   fun A => isFiniteType_restrictToChart B S hS X M hqc hft A
 
 /-! ### Openness of the relative flat locus -/
@@ -116,12 +118,12 @@ variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 which is quasi-coherent and of finite type on the small étale site of `X`, the relative flat locus
 is open in the point space of `X`, provided the weakly associated points of `Y` are locally finite
 on charts. -/
-theorem isOpen_flatLocus_of_isFiniteTypeOnSite (f : X.1 ⟶ Y)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hf : IsLocallyOfFinitePresentation B S hS f)
+theorem isOpen_flatLocus_of_isFiniteTypeOnSite (f : X.obj ⟶ Y)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hf : IsLocallyOfFinitePresentation B S hS f)
     (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Y) :
-    IsOpen (flatLocus B S hS X.2 f F) :=
-  isOpen_flatLocus B S hS X.2 f F hf
+    IsOpen (flatLocus B S hS X.property f F) :=
+  isOpen_flatLocus B S hS X.property f F hf
     (isQuasicoherentOnCharts_of_isQuasicoherentOnSite B S hS X F hqc)
     (isFiniteTypeOnCharts_of_isFiniteTypeOnSite B S hS X F hqc hft) hwa
 
@@ -129,12 +131,12 @@ theorem isOpen_flatLocus_of_isFiniteTypeOnSite (f : X.1 ⟶ Y)
 which is quasi-coherent and of finite type on the small étale site of `X`, the relative flat locus
 cuts out an open subspace of `X`, provided the weakly associated points of `Y` are locally finite
 on charts. -/
-theorem isOpenSubspace_flatLocusOpenSubspace_of_isFiniteTypeOnSite (f : X.1 ⟶ Y)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hf : IsLocallyOfFinitePresentation B S hS f)
+theorem isOpenSubspace_flatLocusOpenSubspace_of_isFiniteTypeOnSite (f : X.obj ⟶ Y)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hf : IsLocallyOfFinitePresentation B S hS f)
     (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hwa : HasLocallyFiniteWeaklyAssociatedPointsOnCharts B S hS Y) :
-    IsOpenSubspace B S hS (flatLocusOpenSubspace B S hS X.2 f F) :=
-  isOpenSubspace_openSubspaceOfPoints B S hS X.2 _
+    IsOpenSubspace B S hS (flatLocusOpenSubspace B S hS X.property f F) :=
+  isOpenSubspace_openSubspaceOfPoints B S hS X.property _
     (isOpen_flatLocus_of_isFiniteTypeOnSite B S hS X f F hf hqc hft hwa)
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces locally of finite presentation and a module
@@ -157,15 +159,15 @@ Stacks.Examples.NonOpenFlatLocusWeaklyAssociated.exists_not_isOpen_flatLocus of 
 StacksFrontier/Examples/Flatness/NonOpenFlatLocusWeaklyAssociated.lean. Conditions (1) and (2) are \
 the source's: f locally of finite presentation, the module quasi-coherent of finite type on the \
 small etale site"]
-theorem isOpen_flatLocus_of_isSurjectiveChart (f : X.1 ⟶ Y)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hf : IsLocallyOfFinitePresentation B S hS f)
+theorem isOpen_flatLocus_of_isSurjectiveChart (f : X.obj ⟶ Y)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hf : IsLocallyOfFinitePresentation B S hS f)
     (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (V₀ : SmallEtale B S hS Y) (hV₀ : IsSurjectiveChart B S hS V₀)
     (h₀ : ∀ v : etaleChartScheme B S hS V₀,
       ∃ W : (etaleChartScheme B S hS V₀).Opens, v ∈ W ∧
         (Stacks.Divisors.schemeWeaklyAssociatedPoints (etaleChartScheme B S hS V₀) ∩
           (W : Set (etaleChartScheme B S hS V₀))).Finite) :
-    IsOpen (flatLocus B S hS X.2 f F) :=
+    IsOpen (flatLocus B S hS X.property f F) :=
   isOpen_flatLocus_of_isFiniteTypeOnSite B S hS X f F hf hqc hft
     (hasLocallyFiniteWeaklyAssociatedPointsOnCharts_of_isSurjectiveChart B S hS V₀ hV₀ h₀)
 
@@ -188,15 +190,15 @@ tag as published, with (3) on |Y|, is false, refuted (with a target which is not
 theorem \
 Stacks.Examples.NonOpenFlatLocusWeaklyAssociated.exists_not_isOpen_flatLocus \
 of StacksFrontier/Examples/Flatness/NonOpenFlatLocusWeaklyAssociated.lean"]
-theorem isOpenSubspace_flatLocusOpenSubspace_of_isSurjectiveChart (f : X.1 ⟶ Y)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hf : IsLocallyOfFinitePresentation B S hS f)
+theorem isOpenSubspace_flatLocusOpenSubspace_of_isSurjectiveChart (f : X.obj ⟶ Y)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hf : IsLocallyOfFinitePresentation B S hS f)
     (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (V₀ : SmallEtale B S hS Y) (hV₀ : IsSurjectiveChart B S hS V₀)
     (h₀ : ∀ v : etaleChartScheme B S hS V₀,
       ∃ W : (etaleChartScheme B S hS V₀).Opens, v ∈ W ∧
         (Stacks.Divisors.schemeWeaklyAssociatedPoints (etaleChartScheme B S hS V₀) ∩
           (W : Set (etaleChartScheme B S hS V₀))).Finite) :
-    IsOpenSubspace B S hS (flatLocusOpenSubspace B S hS X.2 f F) :=
+    IsOpenSubspace B S hS (flatLocusOpenSubspace B S hS X.property f F) :=
   isOpenSubspace_flatLocusOpenSubspace_of_isFiniteTypeOnSite B S hS X f F hf hqc hft
     (hasLocallyFiniteWeaklyAssociatedPointsOnCharts_of_isSurjectiveChart B S hS V₀ hV₀ h₀)
 

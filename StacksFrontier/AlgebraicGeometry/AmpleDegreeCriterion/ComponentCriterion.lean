@@ -166,17 +166,17 @@ subscheme structure.** For a generic point of a one-dimensional component this i
 `Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne` is the subset of generic points whose
 component has dimension one. -/
 public abbrev genericComponent (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) : Scheme.{u} :=
-  (vanishingIdeal ⟨closure ({ξ.1} : Set X), isClosed_closure⟩).subscheme
+  (vanishingIdeal ⟨closure ({ξ.val} : Set X), isClosed_closure⟩).subscheme
 
 /-- The closed immersion of the irreducible component through a generic point. -/
 public abbrev genericComponentι (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) :
     genericComponent X ξ ⟶ X :=
-  (vanishingIdeal ⟨closure ({ξ.1} : Set X), isClosed_closure⟩).subschemeι
+  (vanishingIdeal ⟨closure ({ξ.val} : Set X), isClosed_closure⟩).subschemeι
 
 /-- **The image of a component is the component.** The range of the closed immersion cut out by
 the vanishing ideal sheaf of a closed set is that closed set. -/
 public theorem range_genericComponentι (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) :
-    Set.range (genericComponentι X ξ).base = closure ({ξ.1} : Set X) := by
+    Set.range (genericComponentι X ξ).base = closure ({ξ.val} : Set X) := by
   rw [Scheme.IdealSheafData.range_subschemeι]
   rfl
 
@@ -196,14 +196,14 @@ and irreducible because an irreducible component is. -/
 public theorem isIntegral_genericComponent (X : Scheme.{u}) (ξ : genericPoints (X : Type u)) :
     IsIntegral (genericComponent X ξ) :=
   StacksTag09NX.isIntegral_subscheme_vanishingIdeal_of_isIrreducible
-    ⟨closure ({ξ.1} : Set X), isClosed_closure⟩ (genericPoints.component ξ).2.1
+    ⟨closure ({ξ.val} : Set X), isClosed_closure⟩ (genericPoints.component ξ).property.1
 
 /-- **The dimension of a component is the dimension of the closed set it sits on.** The closed
 immersion is an embedding onto that set, and the topological Krull dimension is a homeomorphism
 invariant. -/
 public theorem topologicalKrullDim_genericComponent (X : Scheme.{u})
     (ξ : genericPoints (X : Type u)) :
-    topologicalKrullDim (genericComponent X ξ) = topologicalKrullDim (closure ({ξ.1} : Set X)) :=
+    topologicalKrullDim (genericComponent X ξ) = topologicalKrullDim (closure ({ξ.val} : Set X)) :=
   ((IsPreimmersion.isEmbedding (genericComponentι X ξ)).toHomeomorph.isHomeomorph
       ).topologicalKrullDim_eq.trans
     (IsHomeomorph.topologicalKrullDim_eq _
@@ -322,10 +322,10 @@ public theorem isAmple_iff_forall_invertibleCurveDegree_reducedComponent_pos
     (genericComponentι X) L (iUnion_range_genericComponentι X) fun ξ => ?_
   rcases topologicalKrullDim_le_zero_or_eq_one (genericComponentι X ξ) hdim with h0 | h1
   · exact isAmple_pullback_genericComponent_of_topologicalKrullDim_le_zero X ξ h0 L
-  · have hmem : ξ.1 ∈ genericPointsOne X :=
-      mem_genericPointsOne_iff.mpr ⟨ξ.2, (topologicalKrullDim_genericComponent X ξ) ▸ h1⟩
+  · have hmem : ξ.val ∈ genericPointsOne X :=
+      mem_genericPointsOne_iff.mpr ⟨ξ.property, (topologicalKrullDim_genericComponent X ξ) ▸ h1⟩
     exact isAmple_pullback_reducedComponent_of_invertibleCurveDegree_pos k f hdim L
-      ⟨ξ.1, hmem⟩ (hdeg ⟨ξ.1, hmem⟩)
+      ⟨ξ.val, hmem⟩ (hdeg ⟨ξ.val, hmem⟩)
 
 end AlgebraicGeometry
 

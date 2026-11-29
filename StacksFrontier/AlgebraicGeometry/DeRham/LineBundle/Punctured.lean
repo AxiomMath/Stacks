@@ -386,8 +386,8 @@ def retractionSection : s.base ⟶ (gluedSpectrum s).scheme :=
 /-- **Over an affine open of the base, the section attached to a retraction of the structure map
 of the algebra is the spectrum of that retraction on sections**, read in the chart of the open. -/
 theorem ι_retractionSection (U : s.base.affineOpens) :
-    U.1.ι ≫ retractionSection s ρ hρ =
-      U.1.toSpecΓ ≫ Spec.map (ρ.app (op U.1)) ≫ (gluedSpectrum s).chart U :=
+    U.val.ι ≫ retractionSection s ρ hρ =
+      U.val.toSpecΓ ≫ Spec.map (ρ.app (op U.val)) ≫ (gluedSpectrum s).chart U :=
   ι_pairToHom (retractionPair s ρ hρ) U
 
 include hρ in
@@ -483,8 +483,8 @@ theorem Situation.zeroSection_comp_totalSpaceToBase :
 is the spectrum of the augmentation of `Sym(L)` on sections over `U`**, read in the chart of
 `U`. -/
 theorem Situation.ι_zeroSection (U : D.X.affineOpens) :
-    U.1.ι ≫ D.zeroSection =
-      U.1.toSpecΓ ≫ Spec.map (D.algebraSheafAugmentation.hom.app (op U.1)) ≫
+    U.val.ι ≫ D.zeroSection =
+      U.val.toSpecΓ ≫ Spec.map (D.algebraSheafAugmentation.hom.app (op U.val)) ≫
         (Stacks.RelativeSpec.gluedSpectrum D.relativeSpecSituation).chart U :=
   Stacks.RelativeSpec.ι_retractionSection D.relativeSpecSituation
     D.algebraSheafAugmentation.hom D.hom_comp_algebraSheafAugmentation U

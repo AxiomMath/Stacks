@@ -147,7 +147,7 @@ through each of them. -/
 theorem exists_jointlySurjective_family_of_mem_fpqcTopology {Y : AlgebraicSpaces B S hS}
     {T : SchemesOver Y} {R : Sieve T} (hR : R ∈ fpqcTopology Y T) :
     ∃ (I : Type u) (T' : I → SchemesOver Y) (g : ∀ i, T' i ⟶ T), (∀ i, R.arrows (g i)) ∧
-      IsJointlySurjective B S hS (fun i ↦ (schemeSpace (T' i).left).1)
+      IsJointlySurjective B S hS (fun i ↦ (schemeSpace (T' i).left).obj)
         (fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom) := by
   choose T' g hg t ht using exists_mem_arrows_of_mem_fpqcTopology B S hS hR
   exact ⟨(testSchemeFunctor Y).obj T, T', g, hg,

@@ -397,8 +397,8 @@ private theorem fieldValue_map_eq {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B
 geometric point of `X`: the neighbourhood's algebraic space, with its étale structure
 morphism to `X`. -/
 def etaleSiteObjectOfNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.1)
-    (U : EtaleNeighborhood B S hS X.1 X.2 x) :
+    (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
+    (U : EtaleNeighborhood B S hS X.obj X.property x) :
     SpacesEtale B S hS X :=
   ⟨Over.mk (ObjectProperty.homMk U.toBase :
     (⟨U.space, U.isAlgebraicSpace⟩ : AlgebraicSpaces B S hS) ⟶ X),
@@ -408,14 +408,14 @@ def etaleSiteObjectOfNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
 point `x`, regarded as an étale neighbourhood of `x`. This is inverse to
 `AlgebraicGeometry.Space.etaleSiteObjectOfNeighborhood` on the data. -/
 def etaleNeighborhoodOfSitePoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.1)
+    (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
     (V : SpacesEtale B S hS X)
-    (v : ((SpacesEtale.toSpaces B S hS X).obj V).1.obj (Opposite.op x.val.siteObject))
+    (v : ((SpacesEtale.toSpaces B S hS X).obj V).obj.obj (Opposite.op x.val.siteObject))
     (hv : (((SpacesEtale.inclusion B S hS X).obj V).hom.hom).app
       (Opposite.op x.val.siteObject) v = x.val.value) :
-    EtaleNeighborhood B S hS X.1 X.2 x where
-  space := ((SpacesEtale.toSpaces B S hS X).obj V).1
-  isAlgebraicSpace := ((SpacesEtale.toSpaces B S hS X).obj V).2
+    EtaleNeighborhood B S hS X.obj X.property x where
+  space := ((SpacesEtale.toSpaces B S hS X).obj V).obj
+  isAlgebraicSpace := ((SpacesEtale.toSpaces B S hS X).obj V).property
   toBase := (((SpacesEtale.inclusion B S hS X).obj V).hom).hom
   etale_toBase := V.property
   point := v
@@ -427,13 +427,13 @@ lift, is again an étale neighbourhood of `x`, and the covering arrow is a morph
 neighbourhoods. -/
 @[stacks 04JX]
 theorem exists_lift_to_etaleCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.1)
-    (U : EtaleNeighborhood B S hS X.1 X.2 x)
+    (hS : B.Contains S) (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
+    (U : EtaleNeighborhood B S hS X.obj X.property x)
     (E : PreZeroHypercover.{u + 1} (etaleSiteObjectOfNeighborhood B S hS X x U))
     (hE : SpacesEtale.IsCovering B S hS X
       ⟨etaleSiteObjectOfNeighborhood B S hS X x U, E⟩) :
     ∃ i : E.I₀,
-      ∃ uiBar : ((SpacesEtale.toSpaces B S hS X).obj (E.X i)).1.obj
+      ∃ uiBar : ((SpacesEtale.toSpaces B S hS X).obj (E.X i)).obj.obj
         (Opposite.op x.val.siteObject),
       ∃ huiBar : (((SpacesEtale.inclusion B S hS X).obj (E.X i)).hom.hom).app
           (Opposite.op x.val.siteObject) uiBar = x.val.value,
@@ -461,9 +461,9 @@ theorem exists_lift_to_etaleCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
       f uiToX U.toBase (E.X i).property U.etale_toBase hfg
   obtain ⟨ubar, _, hmap⟩ :=
     exists_geometricPoint_lift_of_isEtale B S hS
-      ((SpacesEtale.toSpaces B S hS X).obj (E.X i)).2
+      ((SpacesEtale.toSpaces B S hS X).obj (E.X i)).property
       ((SpacesEtale.toSpaces B S hS X).obj
-        (etaleSiteObjectOfNeighborhood B S hS X x U)).2
+        (etaleSiteObjectOfNeighborhood B S hS X x U)).property
       f hf xbarU y hpoint
   let hmapSite :=
     congrArg (fun q : FieldValuedPoint B S hS U.space ↦ Opposite.op q.siteObject) hmap

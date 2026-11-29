@@ -48,6 +48,10 @@ pairings `(ξ, ξ') ↦ t(ξ ∪ ξ')` perfect is unique up to a unit of `Γ(X, 
 * [Stacks Project, Tag 0FW4](https://stacks.math.columbia.edu/tag/0FW4)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
@@ -57,14 +61,13 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
-attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
+attribute [local instance] abelianModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
   (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
@@ -971,7 +974,6 @@ theorem sectionsFunctor_map_formsSMulAb_formsZeroSection (g h : X.presheaf.obj (
   change ringSec (U := op ⊤) (globalRes g ⊤) • (ringSec (U := op ⊤) h •
       B.exterior.one.eval (op ⊤)) = ringSec (U := op ⊤) (g * h) • B.exterior.one.eval (op ⊤)
   rw [globalRes_top, ← mul_smul]
-  rfl
 
 /-- The class in `H⁰(X, Ω^0)` of the global section `g · 1`, through `H⁰(X, -) = Γ(X, -)`. -/
 def hodgeZeroClass (g : X.presheaf.obj (op ⊤)) : hodgeGroup B D 0 0 :=
@@ -1073,9 +1075,9 @@ theorem hodgeGroup_isScalarTower (k : Type*) [CommSemiring k] [Algebra k (X.pres
 /-- **The pairings `H^q(X, Ω^p) × H^{d - q}(X, Ω^{d - p}) ⟶ H^d(X, Ω^d)` of Tag 0FW4**, for
 `p, q ≤ d`, as `Γ(X, 𝒪_X)`-bilinear maps. -/
 def hodgeDualityPairing (d : ℕ) (pq : {pq : ℕ × ℕ // pq.1 ≤ d ∧ pq.2 ≤ d}) :
-    hodgeGroup B D pq.1.1 pq.1.2 →ₗ[X.presheaf.obj (op ⊤)]
-      hodgeGroup B D (d - pq.1.1) (d - pq.1.2) →ₗ[X.presheaf.obj (op ⊤)] hodgeGroup B D d d :=
-  hodgeCupBilin B D pq.1.1 (d - pq.1.1) d (by omega) pq.1.2 (d - pq.1.2) d (by omega)
+    hodgeGroup B D pq.val.1 pq.val.2 →ₗ[X.presheaf.obj (op ⊤)]
+      hodgeGroup B D (d - pq.val.1) (d - pq.val.2) →ₗ[X.presheaf.obj (op ⊤)] hodgeGroup B D d d :=
+  hodgeCupBilin B D pq.val.1 (d - pq.val.1) d (by omega) pq.val.2 (d - pq.val.2) d (by omega)
 
 /-- **The trace of Tag 0FW4 is unique up to a unit of `H⁰(X, 𝒪_X)`.** Let `k` be a field with a
 `k`-algebra structure on `Γ(X, 𝒪_X)`, and let `t : H^d(X, Ω^d) ⟶ k` make every pairing

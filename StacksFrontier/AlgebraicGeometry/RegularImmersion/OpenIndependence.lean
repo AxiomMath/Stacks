@@ -115,7 +115,7 @@ private lemma scheme_pushforward_support_subset_range {Z X : Scheme.{u}}
       ((Scheme.Modules.pushforward j).obj M).val.presheaf).stalk x) := by
     change IsZero
       (TopCat.Presheaf.stalk
-        ((closedInclusionPushforward (TopCat.of Z) (TopCat.of X) j.base).obj 𝒜).1 x)
+        ((closedInclusionPushforward (TopCat.of Z) (TopCat.of X) j.base).obj 𝒜).obj x)
     exact hzero
   exact (not_nontrivial_iff_subsingleton.mpr
     (AddCommGrpCat.subsingleton_of_isZero hzero')) hx
@@ -331,7 +331,7 @@ private lemma mem_idealExtension_image {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenI
 private lemma appIso_inv_app_eq {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     (U : Y.Opens) (s : Γ(Y, U)) :
     (f.appIso (f ⁻¹ᵁ U)).inv (f.app U s) =
-      Y.presheaf.map (homOfLE (Set.image_preimage_subset f U.1)).op s :=
+      Y.presheaf.map (homOfLE (Set.image_preimage_subset f U.carrier)).op s :=
   congrArg (fun k => (ConcreteCategory.hom k) s) (f.app_appIso_inv U)
 
 /-- Transporting a section along `f.appIso V` and back is the identity. -/
@@ -422,7 +422,7 @@ lemma isGeneratedByOn_restriction {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmers
   apply Submodule.ext
   intro a
   rw (transparency := .default) [mem_idealRestriction, mem_idealRestriction,
-    h (f ''ᵁ V) ((f.image_mono hV).trans (Set.image_preimage_subset f U.1))]
+    h (f ''ᵁ V) ((f.image_mono hV).trans (Set.image_preimage_subset f U.carrier))]
 
 /-- A family generates an ideal subsheaf over the image of an open immersion exactly when it
 generates the restricted ideal. -/
@@ -487,7 +487,7 @@ private lemma mem_extension_restriction_of_le {X : Scheme.{u}}
     simp only [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
       inf_eq_left.mpr hVU]
   have hm : X.presheaf.map (eqToHom he).op (X.presheaf.map (homOfLE hVU).op s) =
-      X.presheaf.map (homOfLE (Set.image_preimage_subset V.ι U.1)).op s := by
+      X.presheaf.map (homOfLE (Set.image_preimage_subset V.ι U.carrier)).op s := by
     rw [← CommRingCat.comp_apply, ← Functor.map_comp]
     rfl
   rw [← hm, mem_map_eq_iff J he]
@@ -549,13 +549,13 @@ private lemma isQuasiRegularIdealSheaf_comp_open_iff {Z X Y : Scheme.{u}} (j : Z
       exact ⟨z, rfl⟩
     obtain ⟨U, hxU, r, s, hgen, hs⟩ := h (f (j z)) hz
     obtain ⟨V, hV, hxV, hVU⟩ := exists_isAffineOpen_mem_and_subset
-      (show j z ∈ f ⁻¹ᵁ U.1 from hxU)
-    refine ⟨⟨V, hV⟩, hxV, r, (fun i ↦ f.appLE U.1 V hVU (s i)), ?_, ?_⟩
+      (show j z ∈ f ⁻¹ᵁ U.val from hxU)
+    refine ⟨⟨V, hV⟩, hxV, r, (fun i ↦ f.appLE U.val V hVU (s i)), ?_, ?_⟩
     · have hg := isGeneratedByOn_mono _ hVU _
-        (isGeneratedByOn_restriction f _ U.1 s hgen)
+        (isGeneratedByOn_restriction f _ U.val s hgen)
       rwa [definingIdealOfHom_comp_open] at hg
-    · exact isQuasiRegular_ofFn_map_of_flat (f.appLE U.1 V hVU).hom
-        (f.flat_appLE U.2 hV hVU) s hs
+    · exact isQuasiRegular_ofFn_map_of_flat (f.appLE U.val V hVU).hom
+        (f.flat_appLE U.property hV hVU) s hs
   · intro h y hy
     rw [definingIdealQuotient_support_eq_range] at hy
     obtain ⟨z, rfl⟩ := hy
@@ -563,13 +563,13 @@ private lemma isQuasiRegularIdealSheaf_comp_open_iff {Z X Y : Scheme.{u}} (j : Z
       rw [definingIdealQuotient_support_eq_range]
       exact ⟨z, rfl⟩
     obtain ⟨U, hxU, r, s, hgen, hs⟩ := h (j z) hz
-    refine ⟨⟨f ''ᵁ U.1, U.2.image_of_isOpenImmersion f⟩,
-      ⟨j z, hxU, rfl⟩, r, (fun i ↦ (f.appIso U.1).inv (s i)), ?_, ?_⟩
-    · apply (isGeneratedByOn_image_iff f _ U.1 s).2
+    refine ⟨⟨f ''ᵁ U.val, U.property.image_of_isOpenImmersion f⟩,
+      ⟨j z, hxU, rfl⟩, r, (fun i ↦ (f.appIso U.val).inv (s i)), ?_, ?_⟩
+    · apply (isGeneratedByOn_image_iff f _ U.val s).2
       rwa [definingIdealOfHom_comp_open]
-    · exact isQuasiRegular_ofFn_map_of_flat (f.appIso U.1).inv.hom
+    · exact isQuasiRegular_ofFn_map_of_flat (f.appIso U.val).inv.hom
         (RingHom.Flat.of_bijective
-          (f.appIso U.1).commRingCatIsoToRingEquiv.symm.bijective) s hs
+          (f.appIso U.val).commRingCatIsoToRingEquiv.symm.bijective) s hs
 
 end QuasiRegular
 

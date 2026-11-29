@@ -301,8 +301,6 @@ instance chartToBig_isContinuous :
       (Space.yonedaSpace T.fppfSite S T.fppf_mem A))
     (T.bigEtaleTopology (Space.yonedaSpace T.fppfSite S T.fppf_mem A))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the sheaf adjunction over the big étale site is slow
 /-- The direct image along the chart functor `chartToBig T A` has a left adjoint, the sheaf
 pullback built from the left Kan extension. -/
 instance chartToBig_sheafPushforwardContinuous_isRightAdjoint :
@@ -320,8 +318,6 @@ def chartToBigIso :
         overSchemeInclusion T A ≅ chartToBig T A :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (by intros; rfl)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of large-universe presheaves on the big étale site is slow
 /-- Right Kan extensions along the inclusion of schemes over `A` into spaces over `h_A` exist
 pointwise. -/
 instance overSchemeInclusion_hasLimit_bigToSmallEtaleFpqcSheaf

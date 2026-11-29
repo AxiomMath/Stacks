@@ -116,12 +116,12 @@ public theorem geometricGenus_eq_genus_normalizationOverField
     rw [irreducibleComponents_eq_singleton]; rfl
   have key : ∀ W : irreducibleComponents (pullback (C := Scheme.{u}) g a),
       (W : Set (pullback (C := Scheme.{u}) g a)) = Set.univ := fun W ↦
-    Set.eq_of_mem_singleton ((Set.ext_iff.mp irreducibleComponents_eq_singleton _).mp W.2)
+    Set.eq_of_mem_singleton ((Set.ext_iff.mp irreducibleComponents_eq_singleton _).mp W.property)
   have : Subsingleton (irreducibleComponents (pullback (C := Scheme.{u}) g a)) :=
     ⟨fun W W' ↦ Subtype.ext ((key W).trans (key W').symm)⟩
   set Z0 : irreducibleComponents (pullback (C := Scheme.{u}) g a) := ⟨Set.univ, hZ0⟩
   have hbot : irreducibleComponentIdeal Z0 = ⊥ := by
-    have htop : (⟨Z0.1, isClosed_of_mem_irreducibleComponents Z0.1 Z0.2⟩ : Closeds
+    have htop : (⟨Z0.val, isClosed_of_mem_irreducibleComponents Z0.val Z0.property⟩ : Closeds
         (pullback (C := Scheme.{u}) g a)) = ⊤ := rfl
     rw [irreducibleComponentIdeal, htop, Scheme.IdealSheafData.vanishingIdeal_top,
       Scheme.nilradical_eq_bot]

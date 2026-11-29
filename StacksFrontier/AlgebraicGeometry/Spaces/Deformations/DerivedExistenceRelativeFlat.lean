@@ -41,6 +41,12 @@ structure through which they are reached. The objects `Kₙ` and maps `φₙ` ar
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,9 +56,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] pointTopology
 
 namespace RelativeDerivedExistenceSystem
@@ -109,8 +112,8 @@ theorem exists_isRelativelyPseudoCoherent_stageDerivedPullback_iso_of_isFlat
     ∃ (K : (D.toSupported hflat).limitDerivedCategory)
       (ψ : ∀ n : ℕ, ((D.toSupported hflat).stageDerivedPullback n).obj K ≅ D.K n)
       (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-          D.X.left.2 D.X.hom.hom
+      IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+          D.X.left.property D.X.hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
             D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
         ∀ n : ℕ, (ψ n).hom = ((D.toSupported hflat).stageDerivedPullbackCompIso n).inv.app K ≫

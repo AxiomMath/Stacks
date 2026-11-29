@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.Flat.LocallyFree
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFreeRank.AffineTarget
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFreeRank.LocalAtTarget
 public import StacksFrontier.RingTheory.Norm.Projective
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Finite local freeness of a given rank and the rank function

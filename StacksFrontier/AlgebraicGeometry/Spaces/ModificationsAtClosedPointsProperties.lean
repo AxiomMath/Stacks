@@ -119,8 +119,6 @@ namespace ClosedPointNeighborhoods
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
   (D : ClosedPointNeighborhoods B S hS n)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves on the big fppf site exceeds the default limit
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_ModificationsAtClosedPointsProperties :
@@ -136,10 +134,10 @@ local instance (priority := high) hasPullback_presheaf_ModificationsAtClosedPoin
 /-- The canonical field-valued representative of the distinguished point `uᵢ` of the `i`th
 chosen neighborhood: the residue field of `uᵢ`, with the canonical morphism to `Uᵢ`. -/
 def residuePoint (i : Fin n) : FieldValuedPoint B S hS (D.neighborhoodSpace i).obj :=
-  ⟨(D.neighborhood i).scheme.left.1.residueField (D.neighborhood i).point,
+  ⟨(D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point,
     (D.neighborhood i).residueField_contained,
-    (D.neighborhood i).scheme.left.1.fromSpecResidueField (D.neighborhood i).point ≫
-      (D.neighborhood i).scheme.hom.1,
+    (D.neighborhood i).scheme.left.obj.fromSpecResidueField (D.neighborhood i).point ≫
+      (D.neighborhood i).scheme.hom.hom,
     residueFieldMap B S hS (D.neighborhood i).scheme (D.neighborhood i).point
       (D.neighborhood i).residueField_contained⟩
 

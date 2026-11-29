@@ -108,7 +108,7 @@ theorem isOpen_setOf_rootsOfUnityGaloisRepresentation_eq (z : Additive (rootsOfU
     IsOpen {σ : K ≃ₐ[k] K | rootsOfUnityGaloisRepresentation k K n σ z = z} := by
   set α : K := ((z.toMul : Kˣ) : K)
   have hpow : α ^ n = 1 := by
-    rw [← Units.val_pow_eq_pow_val, (mem_rootsOfUnity n _).mp z.toMul.2, Units.val_one]
+    rw [← Units.val_pow_eq_pow_val, (mem_rootsOfUnity n _).mp z.toMul.property, Units.val_one]
   have hα : IsIntegral k α := IsIntegral.of_pow (NeZero.pos n) (by rw [hpow]; exact isIntegral_one)
   have : FiniteDimensional k k⟮α⟯ := IntermediateField.adjoin.finiteDimensional hα
   have hset : {σ : K ≃ₐ[k] K | rootsOfUnityGaloisRepresentation k K n σ z = z} =
@@ -125,7 +125,7 @@ theorem isOpen_setOf_rootsOfUnityGaloisRepresentation_eq (z : Additive (rootsOfU
 /-- `μ_n(K)` is killed by `n`, so it is a `ℤ/n`-module. -/
 instance rootsOfUnityZModModule : Module (ZMod n) (Additive (rootsOfUnity n K)) :=
   AddCommGroup.zmodModule fun z ↦ congrArg Additive.ofMul <|
-    Subtype.ext ((mem_rootsOfUnity n _).mp z.toMul.2)
+    Subtype.ext ((mem_rootsOfUnity n _).mp z.toMul.property)
 
 /-- **`Aut(K/k)` acting on the `n`-th roots of unity of `K`**, as a representation over `ℤ/n`. -/
 def rootsOfUnityZModRepresentation :
@@ -238,7 +238,7 @@ open Stacks.Frobenius Stacks.EtaleCohomology Stacks.GroupCohomology
 
 section Curve
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
@@ -249,7 +249,7 @@ of `π₁(X, x̄)`**, acting through `π₁(X, x̄) ⟶ π₁(Spec k) ≅ Gal(k^
 module universe of the representations of Tag 0DV5. -/
 def cyclotomicContinuousModule :
     letI := connectedSpace_of_isCurve B X f
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod n) (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
   letI := connectedSpace_of_isCurve B X f
@@ -260,7 +260,7 @@ omit [Smooth f] in
 /-- `γ ∈ π₁(X, x̄)` acts on `ζ ∈ μ_n(k̄)` by its image in `Aut(k̄/k)`. -/
 lemma cyclotomicContinuousModule_ρ_apply
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (z : ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) :
     (((cyclotomicContinuousModule B X f kbar y n).obj.obj.obj.ρ γ).asHom.hom z :
@@ -274,7 +274,7 @@ omit [Smooth f] in
 `π₁(X, x̄) ⟶ Aut(k̄/k)` (`AlgebraicGeometry.ker_geometricGaloisProjection`). -/
 lemma cyclotomicContinuousModule_ρ_eq_one_of_mem_range
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (hγ : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f kbar
@@ -299,7 +299,7 @@ by forgetting its `ℤ/n`-module structure. It is the coefficient module of
 `AlgebraicGeometry.cyclotomicDual`. -/
 def cyclotomicIntContinuousModule :
     letI := connectedSpace_of_isCurve B X f
-    Stacks.Injectives.ContinuousModule.{0, u + 1, u + 1} ℤ (EtaleFundamentalGroup X.1
+    Stacks.Injectives.ContinuousModule.{0, u + 1, u + 1} ℤ (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
   letI := connectedSpace_of_isCurve B X f
@@ -317,7 +317,7 @@ omit [Smooth f] in
 its image in `Aut(k̄/k)`. -/
 lemma cyclotomicIntContinuousModule_ρ_apply
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (z : ULift.{u + 1} (Additive (_root_.rootsOfUnity n kbar))) :
     (((cyclotomicIntContinuousModule B X f kbar y n).obj.obj.ρ γ).asHom.hom z :
@@ -333,10 +333,10 @@ finite `Λᵐᵒᵖ`-module with a continuous action, contravariantly in `M`. Fo
 dual `M^∨(1)` of the Trace Formula chapter. -/
 def cyclotomicDual (Λ : Type) [Ring Λ] [Finite Λ] :
     letI := connectedSpace_of_isCurve B X f
-    (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))ᵒᵖ ⥤
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λᵐᵒᵖ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λᵐᵒᵖ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
   letI := connectedSpace_of_isCurve B X f

@@ -29,6 +29,16 @@ site: the restriction `Γ(CRIS(X/S), N) ⟶ Γ(CRIS(X/S_e), N_e)`, and hence eve
   transitions `Γ(CRIS(X/S_e), N_e) ⟶ Γ(CRIS(X/S_m), N_m)` are surjective for `N` injective.**
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -158,7 +168,7 @@ def levelSubmoduleHom (N : BigModuleSheaf S) (t : (S.levelSectionsFunctor he).ob
     by_cases hX : S.LiesOverLevel he X.unop
     · rw [PresheafOfModules.map_smul, S.map_levelValueOrZero he N t g hX]
       rfl
-    · have ha : a.val = 0 := a.2.resolve_left hX
+    · have ha : a.val = 0 := a.property.resolve_left hX
       have h₁ : (@id ((crystallineStructureSheaf S).obj.obj Y)
           ((S.bigUnit).val.map g a.val).down) = 0 := by
         rw [ha, map_zero]

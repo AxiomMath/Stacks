@@ -208,7 +208,7 @@ theorem exists_specPresentation_of_isAffine (T : BigFppfOver B S hS)
       (ι : T ⟶ Over.mk h), IsIso ι := by
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   set V : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj T
-  refine ⟨Γ(V, ⊤), contains_specGammaTop B V T.left.2,
+  refine ⟨Γ(V, ⊤), contains_specGammaTop B V T.left.property,
     ObjectProperty.homMk (V.isoSpec.inv ≫ B.inclusion.map T.hom), ?_⟩
   refine ⟨Over.homMk (ObjectProperty.homMk V.isoSpec.hom) ?_, ?_⟩
   · exact ObjectProperty.hom_ext _ (V.isoSpec.hom_inv_id_assoc _)

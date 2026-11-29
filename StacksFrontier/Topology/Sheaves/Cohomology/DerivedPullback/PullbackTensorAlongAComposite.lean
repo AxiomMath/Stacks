@@ -82,8 +82,7 @@ universe u
 
 namespace Stacks.PullbackTensorComposition
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf TopCat.Sheaf
-  CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible]
   PresheafOfModules.tensorObj Stacks.SheafOfModules.Tensor.sheafTensor
   _root_.SheafOfModules.forget PresheafOfModules.restrictScalars
   PresheafOfModules.restrictScalarsObj ModuleCat.restrictScalars ModuleCat.RestrictScalars.obj'

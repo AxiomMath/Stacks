@@ -88,6 +88,20 @@ elaborate at all, and is no additional assumption.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_ι_coherentModules
+attribute [local instance] AlgebraicGeometry.Space.epi_completionTermProjection
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderCokernels
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderFiniteProducts
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderKernels
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_ι_coherentModules
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_ι_coherentModules
+attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_completionFunctor
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -478,7 +492,7 @@ theorem preservesKernel_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
   have hfac : cokernel.π (kernel.ι f) ≫ Abelian.factorThruCoimage f = f :=
     Abelian.coimage.fac f
   have hcok := (CokernelCofork.isColimitMapCoconeEquiv _
-      (completionFunctor B S hS F hF 𝓘 hI)).1
+      (completionFunctor B S hS F hF 𝓘 hI)).toFun
     (isColimitOfPreserves (completionFunctor B S hS F hF 𝓘 hI)
       (cokernelIsCokernel (kernel.ι f)))
   let nm := normalMonoOfMono ((completionFunctor B S hS F hF 𝓘 hI).map (kernel.ι f))
@@ -501,7 +515,7 @@ theorem preservesKernel_completionFunctor (hZ : B.Contains (⊤_ Scheme.{u}))
       rw [← hd', ← Category.assoc, hkq, zero_comp]
     exact KernelFork.IsLimit.lift' nm.isLimit k hkg
   exact preservesLimit_of_preserves_limit_cone (kernelIsKernel f)
-    ((KernelFork.isLimitMapConeEquiv _ (completionFunctor B S hS F hF 𝓘 hI)).2 hlim)
+    ((KernelFork.isLimitMapConeEquiv _ (completionFunctor B S hS F hF 𝓘 hI)).invFun hlim)
 
 /-- The completion functor preserves homology: it preserves cokernels unconditionally and
 kernels by `AlgebraicGeometry.Space.preservesKernel_completionFunctor`. -/

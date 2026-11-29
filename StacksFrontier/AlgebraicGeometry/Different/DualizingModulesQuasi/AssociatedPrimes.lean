@@ -124,9 +124,9 @@ private theorem finite_denominators_clear
       algebraMap R K r = algebraMap R K d * f i := by
   obtain ⟨d, hd⟩ :=
     IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors R) f
-  refine ⟨d.1, mem_nonZeroDivisors_iff_ne_zero.mp d.2, fun i ↦ ?_⟩
-  have hi : IsLocalization.IsInteger R (d.1 • f i) := hd i
-  change d.1 • f i ∈ (algebraMap R K).rangeS at hi
+  refine ⟨d.val, mem_nonZeroDivisors_iff_ne_zero.mp d.property, fun i ↦ ?_⟩
+  have hi : IsLocalization.IsInteger R (d.val • f i) := hd i
+  change d.val • f i ∈ (algebraMap R K).rangeS at hi
   rcases hi with ⟨r, hr⟩
   exact ⟨r, by simpa [Algebra.smul_def] using hr⟩
 
@@ -238,7 +238,7 @@ private theorem exists_nondegenerate_dual_of_finite_domain
     (fun a b hab => IsFractionRing.injective R K
       (congrArg (fun z : S => (z : K)) hab)),
     (fun z => by
-      rcases z.2 with ⟨r, hr⟩
+      rcases z.property with ⟨r, hr⟩
       exact ⟨r, Subtype.ext hr⟩)⟩
   let hD : D →ₗ[R] R := e.symm.toLinearMap.comp hS
   have hD_map (z : D) : algebraMap R K (hD z) = g' z := by
@@ -505,7 +505,7 @@ public theorem mem_associatedPrimes_dualizingModule_iff
   let _ : Module.Finite A C := F.finite_middle
   let _ : IsNoetherianRing C := IsNoetherianRing.of_finite A C
   let p : Ideal C := q.asIdeal.comap (algebraMap C B)
-  have hp : p.IsPrime := q.2.comap (algebraMap C B)
+  have hp : p.IsPrime := q.isPrime.comap (algebraMap C B)
   let xC : PrimeSpectrum C := PrimeSpectrum.comap (algebraMap C B) q
   have hpOpen : xC ∈ Set.range (PrimeSpectrum.comap (algebraMap C B)) := ⟨q, rfl⟩
   obtain ⟨_, ⟨_, ⟨g, rfl⟩, rfl⟩, hpg, hbasic⟩ :=

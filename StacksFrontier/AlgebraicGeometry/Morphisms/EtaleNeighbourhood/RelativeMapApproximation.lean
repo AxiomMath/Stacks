@@ -333,7 +333,7 @@ private lemma exists_fiberIso_point_of_residueFieldIso
     simpa [Scheme.Hom.comp_apply, hyB] using heq
   have hc : pullback.snd q g ((pullback.snd q g).fiberι c
       (E.hom (((pullback.snd q f).fiberHomeo b).symm ⟨yB, hb⟩))) = c :=
-    ((pullback.snd q g).fiberHomeo c _).2
+    ((pullback.snd q g).fiberHomeo c _).property
   refine ⟨_, hyC, hc, E, hY, hBase, ?_⟩
   apply ((pullback.snd q g).fiberι c).isEmbedding.injective
   simp only [Scheme.Hom.fiberι_fiberHomeo_symm]
@@ -370,8 +370,8 @@ private lemma residueFieldMap_bijective_of_specMap
     ⟨x, ⟨CommRingCat.ofHom f, inferInstance⟩⟩
   have hP := congrArg (fun z : Σ y,
       {g : CommRingCat.of (X.presheaf.stalk y) ⟶ CommRingCat.of R // IsLocalHom g.hom} =>
-    let : IsLocalHom z.2.1.hom := z.2.2
-    Function.Bijective (IsLocalRing.ResidueField.map z.2.1.hom)) h
+    let : IsLocalHom z.2.val.hom := z.2.property
+    Function.Bijective (IsLocalRing.ResidueField.map z.2.val.hom)) h
   exact hP.mpr hf
 
 /-- The completion map `𝒪_{S, s} → 𝒪^∧_{S, s}` is an isomorphism on residue fields, read as
@@ -964,7 +964,7 @@ private lemma exists_sub_mem_map_maximalIdeal_stalkMap_specMap_fromSpecStalk
   have hP := congrArg (fun z : Σ y,
       {g : X.presheaf.stalk y ⟶ CommRingCat.of B // IsLocalHom g.hom} =>
     ∀ b : B, ∃ a : X.presheaf.stalk z.1,
-      b - z.2.1.hom a ∈ (maximalIdeal (X.presheaf.stalk z.1)).map z.2.1.hom) h
+      b - z.2.val.hom a ∈ (maximalIdeal (X.presheaf.stalk z.1)).map z.2.val.hom) h
   have hg : ∀ b : B, ∃ a : X.presheaf.stalk (g (closedPoint B)),
       b - (Scheme.stalkClosedPointTo g).hom a ∈
         (maximalIdeal (X.presheaf.stalk (g (closedPoint B)))).map
@@ -2160,15 +2160,15 @@ private lemma exists_quasiCompact_open_factorization {A X : Scheme.{u}}
     [CompactSpace A] (f : A ⟶ X) :
     ∃ (U : X.Opens) (g : A ⟶ U.toScheme), CompactSpace U.toScheme ∧ g ≫ U.ι = f := by
   classical
-  have hcover : Set.range f ⊆ ⋃ i : X.affineOpens, (i.1 : Set X) := by
+  have hcover : Set.range f ⊆ ⋃ i : X.affineOpens, (i.val : Set X) := by
     rw [← TopologicalSpace.Opens.coe_iSup, iSup_affineOpens_eq_top]
     exact Set.subset_univ _
   obtain ⟨s, hs⟩ := (isCompact_range f.continuous).elim_finite_subcover
-    (fun i : X.affineOpens => (i.1 : Set X)) (fun i => i.1.isOpen) hcover
-  have hc : IsCompact ((⨆ i ∈ s, (i : X.affineOpens).1 : X.Opens) : Set X) := by
+    (fun i : X.affineOpens => (i.val : Set X)) (fun i => i.val.isOpen) hcover
+  have hc : IsCompact ((⨆ i ∈ s, (i : X.affineOpens).val : X.Opens) : Set X) := by
     simpa only [TopologicalSpace.Opens.coe_iSup] using
-      s.isCompact_biUnion (fun i _ => i.2.isCompact)
-  have hr : Set.range f ⊆ Set.range (⨆ i ∈ s, (i : X.affineOpens).1 : X.Opens).ι := by
+      s.isCompact_biUnion (fun i _ => i.property.isCompact)
+  have hr : Set.range f ⊆ Set.range (⨆ i ∈ s, (i : X.affineOpens).val : X.Opens).ι := by
     simpa only [Scheme.Opens.range_ι, TopologicalSpace.Opens.coe_iSup] using hs
   exact ⟨_, IsOpenImmersion.lift _ f hr, isCompact_iff_compactSpace.mp hc,
     IsOpenImmersion.lift_fac _ _ _⟩

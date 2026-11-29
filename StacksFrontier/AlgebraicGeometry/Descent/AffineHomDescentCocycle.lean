@@ -411,7 +411,7 @@ theorem exists_descentPushout_of_isPullback
     ofHom (ModuleCat.descentInvariants ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤) τ).val.toRingHom,
     Subtype.val_injective, ?_, ?_⟩
   · ext x
-    have hx := hinv x.val x.2
+    have hx := hinv x.val x.property
     rw [happIso, hsapp] at hx
     exact hx
   refine (CommRingCat.isPushout_tensorProduct ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤)

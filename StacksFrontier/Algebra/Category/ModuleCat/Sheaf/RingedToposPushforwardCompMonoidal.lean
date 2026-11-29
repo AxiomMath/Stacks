@@ -138,7 +138,7 @@ namespace Stacks.Sheaves.RingedToposModules
 
 section Pairing
 
-variable {X : RingedTopos.{v, u, w}}
+variable {X : RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -286,7 +286,7 @@ end Pairing
 
 section Tensorator
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -342,7 +342,7 @@ theorem invChainPairing_counit_tensorHom_counit
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (invChainPairing f ((pushforwardModules f).obj M) ((pushforwardModules f).obj N) (M ⊗ N)
         ((pullbackAdjPushforwardModules f).counit.app M ⊗ₘ
-          (pullbackAdjPushforwardModules f).counit.app N)).1 =
+          (pullbackAdjPushforwardModules f).counit.app N)).val =
       prod.map (f.toToposHom.adj.counit.app
             (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
           (f.toToposHom.adj.counit.app
@@ -405,7 +405,7 @@ theorem prodComparison_comp_tensorPairing_comp_μ
           (Functor.LaxMonoidal.μ (pushforwardModules f) M N) =
       f.toToposHom.pushforward.map (tensorPairing M N) := by
   have h12 : (pullbackTensorStep2 f ((pushforwardModules f).obj M) ((pushforwardModules f).obj N)
-        (M ⊗ N) (Functor.LaxMonoidal.μ (pushforwardModules f) M N)).1 =
+        (M ⊗ N) (Functor.LaxMonoidal.μ (pushforwardModules f) M N)).val =
       canonicalPairing (A := Y.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property
           ((pushforwardModules f).obj M) ((pushforwardModules f).obj N) ≫
         (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
@@ -472,8 +472,8 @@ end Tensorator
 
 section Composition
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
-    {Z : RingedTopos.{v'', u'', w''}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+    {Z : RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]

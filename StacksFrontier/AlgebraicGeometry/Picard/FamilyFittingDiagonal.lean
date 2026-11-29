@@ -188,7 +188,7 @@ include hV in
 cocycles `LinearMap.ker (cechD fZ V F)` is bijective. -/
 theorem bijective_sectionCocycle (F : Z.Modules) : Function.Bijective (sectionCocycle fZ V F) :=
   ⟨fun _ _ hxy => sectionCochain_injective V F hV
-      (congrArg (fun z : LinearMap.ker (cechD fZ V F) => altCochain fZ V F z.1) hxy),
+      (congrArg (fun z : LinearMap.ker (cechD fZ V F) => altCochain fZ V F z.val) hxy),
     fun c => exists_sectionCocycle_eq fZ V F hV c⟩
 
 /-- The map `sectionCocycle` is `A`-linear: it commutes with scalar multiplication by `a : A`. -/
@@ -440,7 +440,7 @@ theorem nonzeroAtFieldPoint_pullback [IsSeparated fX] {A : Type u} [CommRing A] 
     apply hs
     refine sectionCochain_injective U N hU ?_
     rw [sectionCochain_zero]
-    exact congrArg (fun z : LinearMap.ker (cechD fX U N) => altCochain fX U N z.1) h0
+    exact congrArg (fun z : LinearMap.ker (cechD fX U N) => altCochain fX U N z.val) h0
   have hne := pullbackGlobalSections_ne_zero_of_tmul_ne_zero φ' fX f' (g' ≫ gA) hsq' U N hUaff hd s
     (one_tmul_ne_zero_of_ne_zero K hsc)
   intro h0
@@ -674,16 +674,17 @@ theorem familyFitting_diag_eq_zeroScheme [IsSeparated fX] [SmoothOfRelativeDimen
         (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›)) :
     familyFitting fX U hU hUaff fX (rep x) = AlgebraicGeometry.zeroScheme X N s := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
-    (ι := {V : X.affineOpens // Stacks.Picard.schemePullbackClass V.2.fromSpec
+    (ι := {V : X.affineOpens // Stacks.Picard.schemePullbackClass V.property.fromSpec
       (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›) = 0})
-    (fun V => V.1) ?_ ?_
+    (fun V => V.val) ?_ ?_
   · refine eq_top_iff.2 fun t _ => ?_
     obtain ⟨V, htV, hV⟩ := exists_affineOpen_schemePullbackClass_fromSpec_eq_zero
       (X.picardClass N ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N›) t
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨V, hV⟩, htV⟩
   intro V
   rw [familyFitting_ideal]
-  exact chartFitting_diag_eq_zeroScheme fX U hU hUaff N s hs hN1 hN0 x hx V.1.1 V.1.2 V.2
+  exact chartFitting_diag_eq_zeroScheme fX U hU hUaff N s hs hN1 hN0 x hx V.val.val V.val.property
+    V.property
 
 end Global
 

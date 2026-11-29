@@ -79,8 +79,8 @@ theorem strictHenselizationSectionsCocone_ι_app (F : Sheaf (smallEtaleTopology 
     (strictHenselizationSectionsCocone B S hS s U hU f F).ι.app a =
       pushforwardSectionsStage B hS f s (strictHenselizationBaseChangeToSource B hS f s)
         (strictHenselizationBaseChangeToStrictHenselization B hS f s) pullback.condition F
-        ((etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).obj a.unop).1
-        ((etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).obj a.unop).2 :=
+        ((etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).obj a.unop).obj
+        ((etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).obj a.unop).val :=
   toPresheafFiber_comp_pushforwardStalkToSectionsAb_app B hS f s _ _ _ F _ _
 
 /-- **The comparison is an isomorphism once the restrictions exhibit

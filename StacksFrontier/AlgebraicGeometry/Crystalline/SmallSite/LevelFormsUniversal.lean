@@ -98,6 +98,13 @@ differentials of `A`.  The ingredient for the first is
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite
@@ -177,7 +184,7 @@ theorem levelDiffSections_smul_def (e : ℕ) (a : (D : Type u)) (w : L.levelDiff
 condition of `...SmallSite.levelRingLimit` read through `ringEquiv`. -/
 theorem levelCrysRingHom_restrict (e : ℕ) (a : (D : Type u)) :
     crysSheafRingMap (L.levelStep e) (L.levelCrysRingHom (e + 1) a) = L.levelCrysRingHom e a :=
-  (L.ringEquiv a).2 (homOfLE (Nat.le_succ e))
+  (L.ringEquiv a).property (homOfLE (Nat.le_succ e))
 
 /-- **The restriction of differentials along a step of the system is `D`-linear**: it is
 semilinear for the restriction of the section rings by

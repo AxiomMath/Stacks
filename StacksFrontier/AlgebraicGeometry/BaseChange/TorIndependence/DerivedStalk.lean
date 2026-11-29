@@ -395,7 +395,7 @@ theorem exists_unique_derivedPullbackStalkIso {X Y : Scheme.{u}} (f : X ⟶ Y) (
   let S := Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f x)
   let E := ModuleCat.extendScalars (f.stalkMap x).hom
   have : E.IsLeftAdjoint := (ModuleCat.extendRestrictScalarsAdj (f.stalkMap x).hom).isLeftAdjoint
-  have : E.Additive := CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+  have : E.Additive := CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change PreservesFiniteColimits E; infer_instance)
   let F := D ⋙ derivedStalkFunctor x
   let G := derivedStalkFunctor (f x) ⋙ T.functor

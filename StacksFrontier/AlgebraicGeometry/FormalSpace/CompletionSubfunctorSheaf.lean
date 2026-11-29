@@ -115,7 +115,7 @@ theorem isSheaf_completionSubfunctorULift (X : FormalSpace.FppfSheaf B S hS)
   have hce := (FieldValuedPoint.class_eq_class_iff B S hS (yoneda.obj U.unop) _ p).1 hy
   exact Set.mem_of_eq_of_mem
     (class_restrict_eq_of_hasCommonExtension B S hS X.obj U.unop s hce).symm
-    (class_mem_of_hasImageInULift B S hS X.obj T q.carrier q.contained q.toBase _ q.value.2)
+    (class_mem_of_hasImageInULift B S hS X.obj T q.carrier q.contained q.toBase _ q.value.property)
 
 end AlgebraicGeometry.Space
 

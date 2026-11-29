@@ -460,11 +460,11 @@ theorem exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
   obtain ⟨hQ, hpreQ⟩ := isClopen_image_of_closed_fibres p g hp hpClosed hpContinuous
     U hU Z (closed_meets_quotient_range A I hI B hS hT qSite hqSite) hproper hfibre
   let Wopen := (openSubspacesOrderIso B S hS X hX).symm ⟨p '' U, hQ.2⟩
-  let W := Wopen.1
-  have hWOpen : IsOpenSubspace B S hS W := Wopen.2
+  let W := Wopen.val
+  have hWOpen : IsOpenSubspace B S hS W := Wopen.property
   have hWrange : Set.range (pointsMap B S hS W.toFunctor W.ι) = p '' U := by
     rw [← openSubspacesOrderIso_apply B S hS X hX Wopen]
-    exact congrArg (fun V : TopologicalSpace.Opens (points B S hS X) ↦ V.1)
+    exact congrArg (fun V : TopologicalSpace.Opens (points B S hS X) ↦ V.carrier)
       ((openSubspacesOrderIso B S hS X hX).apply_symm_apply _)
   have hWClosed : IsClosedSubspace B S hS W := by
     refine ⟨hWOpen.1, ?_⟩

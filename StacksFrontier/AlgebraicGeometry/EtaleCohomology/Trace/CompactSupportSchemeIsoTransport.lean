@@ -175,16 +175,16 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X X' : B.Scheme} [IsNoetherian X.1] [IsNoetherian X'.1] (g : X' ⟶ X)
+  {X X' : B.Scheme} [IsNoetherian X.obj] [IsNoetherian X'.obj] (g : X' ⟶ X)
   [IsIso (B.inclusion.map g)]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [Algebra k kbar] (i : ℤ)
 
@@ -206,17 +206,17 @@ public def LAdicSheaf.geometricCompactlySupportedCohomologySystemIsoOfIsIso
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [AlgebraicGeometry.IsNoetherian X.1] [AlgebraicGeometry.IsNoetherian X'.1] [Fintype k]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian X'.obj] [Fintype k]
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- The middle step is natural in the tower. -/
-private theorem associator_isoWhiskerLeft_naturality {T T' : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X.1}
+private theorem associator_isoWhiskerLeft_naturality {T T' : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] X.obj}
     (τ : T ⟶ T') :
     Functor.whiskerRight (Functor.whiskerRight τ
         (etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map g)))
@@ -363,7 +363,6 @@ variable {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.Coefficie
   (E : Type) [CommRing E] [Algebra ℚ_[ℓ] E] [Algebra O E]
   [IsLocalization (Submonoid.powers (ℓ : O)) E]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **`Hⁱ_c(X'_k̄, g⁻¹F ⊗ ℚ_ℓ) ≃ Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)`, `E`-linearly**, for an isomorphism
 `g : X' ⟶ X`, `X'` compactified by `j ∘ g`. -/
 public def LAdicSheaf.CoefficientSheaf.rationalIsoOfIsIsoLinearEquiv :
@@ -384,7 +383,6 @@ public def LAdicSheaf.CoefficientSheaf.rationalIsoOfIsIsoLinearEquiv :
       exact congrArg (fun t => t.hom v) h)
 
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [Algebra ℚ_[ℓ] E] in
-set_option backward.isDefEq.respectTransparency false in
 /-- The `E`-linear identification carries `π_{X'}^*` to `π_X^*`. -/
 public theorem LAdicSheaf.CoefficientSheaf.rationalIsoOfIsIsoLinearEquiv_frobenius
     (v : LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X' ℓ (B.inclusion.map g ≫ f)

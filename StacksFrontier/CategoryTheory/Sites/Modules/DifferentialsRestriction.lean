@@ -130,7 +130,6 @@ open Stacks.SheafOfModules.PushforwardSheafification (pushforwardRingSheaf
   presheafPushforwardFunctor sheafPushforwardFunctor pushforwardUnit pushforwardSheafifyHom
   pushforwardSheafifyIso)
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
 
 universe u
 

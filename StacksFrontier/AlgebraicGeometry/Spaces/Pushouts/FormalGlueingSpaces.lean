@@ -103,23 +103,17 @@ private instance (priority := high) hasPullbacksAlong_presheaf
     HasPullbacksAlong f :=
   fun h ↦ hasPullback_presheaf h f
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- Algebraic spaces over the ambient space `X`. -/
 abbrev spacesOverX (D : FormalGlueingSituation B S hS) :=
   (show ObjectProperty (Over D.X) from
     fun T ↦ IsAlgebraicSpace B S hS T.left).FullSubcategory
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- The category of cartesian formal-glueing diagrams of algebraic spaces. -/
 abbrev glueingData (D : FormalGlueingSituation B S hS) :=
   (show ObjectProperty (Comma (Over.pullback (D.U.fromPreimage D.f)) (Over.pullback D.V.ι)) from
     fun T ↦ IsIso T.hom ∧ IsAlgebraicSpace B S hS T.left.left ∧
       IsAlgebraicSpace B S hS T.right.left).FullSubcategory
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- The canonical identification of the two ways of restricting a space
 over `X` to `V`. -/
 noncomputable def restrictionComparison (D : FormalGlueingSituation B S hS) :
@@ -132,10 +126,6 @@ noncomputable def restrictionComparison (D : FormalGlueingSituation B S hS) :
         rintro g _ _ _ rfl; rfl
       exact key _ _ (Subfunctor.fromPreimage_ι D.U D.f)) ≪≫ Over.pullbackComp D.V.ι D.f
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
-set_option maxHeartbeats 2000000 in
--- `ext <;> simp` on the `map_id`/`map_comp` fields over `Over.pullback` functors
 /-- The presheaf-level diagram obtained by restricting a space over `X`
 to `U` and `Y`. -/
 noncomputable def restrictionDiagram (D : FormalGlueingSituation B S hS) :
@@ -148,8 +138,6 @@ noncomputable def restrictionDiagram (D : FormalGlueingSituation B S hS) :
     map_id T := by ext <;> simp
     map_comp g h := by ext <;> simp }
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- Restriction from algebraic spaces over `X` to their cartesian
 formal-glueing diagrams. The comparison identifies it naturally with
 pullback on each component and the canonical associativity identification
@@ -167,12 +155,12 @@ noncomputable def formalGlueingFunctor (D : FormalGlueingSituation B S hS) :
           fun T ↦ IsAlgebraicSpace B S hS T.left).ι ⋙
           restrictionDiagram D :=
   ⟨{
-    obj T := ⟨(restrictionDiagram D).obj T.1,
-      ⟨(show IsIso ((restrictionComparison D).hom.app T.1) from inferInstance),
-        isAlgebraicSpace_pullback B S hS T.1.hom D.U.ι
+    obj T := ⟨(restrictionDiagram D).obj T.obj,
+      ⟨(show IsIso ((restrictionComparison D).hom.app T.obj) from inferInstance),
+        isAlgebraicSpace_pullback B S hS T.obj.hom D.U.ι
           T.property (isOpenSubspace_U D).1
           D.algebraicSpace_X,
-        isAlgebraicSpace_pullback B S hS T.1.hom D.f
+        isAlgebraicSpace_pullback B S hS T.obj.hom D.f
           T.property D.algebraicSpace_Y D.algebraicSpace_X⟩⟩
     map f := ⟨(restrictionDiagram D).map f.hom⟩
     map_id T := by ext <;> simp
@@ -181,8 +169,6 @@ noncomputable def formalGlueingFunctor (D : FormalGlueingSituation B S hS) :
 
 /-! ### Reflection of isomorphisms -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- Base change along a composite is the composite of the base changes, so invertibility of the
 restriction along the second factor forces invertibility of the restriction along the
 composite. -/
@@ -195,8 +181,6 @@ private theorem isIso_pullback_map_of_comp
   (NatIso.isIso_map_iff (Over.pullbackComp a b) f).2
     (Functor.map_isIso (Over.pullback a) ((Over.pullback b).map f))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- If the second leg of a pullback square is invertible, so is the second projection of the
 chosen pullback. -/
 private theorem isIso_pullback_snd_of_isPullback
@@ -207,8 +191,6 @@ private theorem isIso_pullback_snd_of_isPullback
     infer_instance
   exact IsIso.of_isIso_comp_left h.isoPullback.hom _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- The restriction of `f : P ⟶ Q` over `X` along `g : U ⟶ X`, read as a morphism of `Over U`,
 is the base change of `f.left` along the projection `U ×_X Q ⟶ P`; so if the restriction is
 invertible then so is that base change. -/
@@ -240,8 +222,6 @@ private theorem isIso_pullback_snd_of_over_pullback
       (by simp) (by simp) (by simp) (by simp)
   exact isIso_pullback_snd_of_isPullback hpb'.flip
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- **Stacks 0AF5** for the presheaf-level restriction diagram: a morphism of algebraic spaces
 over `X` whose restrictions to `U` and to `Y` are both invertible is itself invertible.
 
@@ -270,8 +250,8 @@ private theorem restrictionDiagram_reflectsIsomorphisms
       ((restrictionDiagram D).map f₀)
   obtain ⟨I, Xi, g, hXi, hcover, hfactor⟩ :=
     exists_fpqcCovering_refining_openComplement_and_source B S hS D
-  let T₁' : AlgebraicSpaces B S hS := ⟨T₁.1.left, T₁.property⟩
-  let T₂' : AlgebraicSpaces B S hS := ⟨T₂.1.left, T₂.property⟩
+  let T₁' : AlgebraicSpaces B S hS := ⟨T₁.obj.left, T₁.property⟩
+  let T₂' : AlgebraicSpaces B S hS := ⟨T₂.obj.left, T₂.property⟩
   let a : T₁' ⟶ T₂' := ⟨f₀.left⟩
   let X' : AlgebraicSpaces B S hS := ⟨D.X, D.algebraicSpace_X⟩
   let Xi' (i : I) : AlgebraicSpaces B S hS := ⟨Xi i, hXi i⟩
@@ -283,7 +263,7 @@ private theorem restrictionDiagram_reflectsIsomorphisms
       exact isIso_pullback_map_of_comp b D.U.ι f₀ hU
     · rw [← hc]
       exact isIso_pullback_map_of_comp c D.f f₀ hY
-  let t₂ : T₂' ⟶ X' := ⟨T₂.1.hom⟩
+  let t₂ : T₂' ⟶ X' := ⟨T₂.obj.hom⟩
   let P (i : I) : AlgebraicSpaces B S hS := AlgebraicSpaces.fiberProduct B S hS (gi i) t₂
   let q (i : I) : P i ⟶ T₂' := ⟨pullback.snd (gi i).hom t₂.hom⟩
   let K := Topology.precoverage.{u, u} .fpqc B S hS
@@ -311,8 +291,6 @@ private theorem restrictionDiagram_reflectsIsomorphisms
   have _ : IsIso f₀ := isIso_of_reflects_iso f₀ (Over.forget D.X)
   exact isIso_of_reflects_iso f (ObjectProperty.ι _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on `BigFppfOver B S hS` (formerly file-level)
 /-- **Stacks 0AF5.** The restriction functor from algebraic spaces over `X` to cartesian
 formal-glueing triples reflects isomorphisms: a morphism over `X` whose restrictions to `U` and
 to `Y` are invertible is itself invertible. -/

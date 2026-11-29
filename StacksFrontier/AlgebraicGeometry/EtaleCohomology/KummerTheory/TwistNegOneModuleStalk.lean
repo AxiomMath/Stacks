@@ -293,7 +293,7 @@ variable (ℓ N N' : ℕ) (hN : ℓ * N = N') [NeZero N] [NeZero N'] {k : Type u
   (f : X ⟶ Spec (.of k)) [NeZero ((N' : ℕ) : k)]
   (G : Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N)))
   (G' : Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N')))
-  (t : G' ⟶ (sheafCompose X.smallEtaleTopology (zmodRestrict.{u, 0} ℓ N N' hN)).obj G)
+  (t : G' ⟶ (sheafCompose X.smallEtaleTopology (zmodRestrict.{u + 1} ℓ N N' hN)).obj G)
 
 omit [UnivLE.{w, u + 1}] [LocallySmall.{w} X.Etale] in
 /-- **The transition of the twist on sections**: `⟨τ α', p s'⟩ = t ⟨α', s'⟩`, `τ` the transition

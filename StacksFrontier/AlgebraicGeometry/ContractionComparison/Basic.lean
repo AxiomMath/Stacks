@@ -81,7 +81,7 @@ theorem comp_chartHom {T : Scheme.{u}} (t : T ⟶ X) (t₀ : T ⟶ V₀.toScheme
     rw [Scheme.Opens.range_ι]
     change d (t x) ∈ V₀
     rw [← Scheme.Hom.comp_apply, ← h, Scheme.Hom.comp_apply]
-    exact (t₀ x).2
+    exact (t₀ x).property
   have hw : IsOpenImmersion.lift (d ⁻¹ᵁ V₀).ι t hr ≫ (d ⁻¹ᵁ V₀).ι = t :=
     IsOpenImmersion.lift_fac _ _ _
   have ht₀ : t₀ = IsOpenImmersion.lift (d ⁻¹ᵁ V₀).ι t hr ≫ d.resLE V₀ (d ⁻¹ᵁ V₀) le_rfl := by
@@ -245,11 +245,11 @@ theorem exists_comp_eq_of_isAmple [Surjective d] [IsReduced Y₀] [Y.IsSeparated
       (structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections //
     IsAffineOpen (Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace) _ s)}
   let V : ι → Y.Opens := fun i =>
-    Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace) _ i.2.1
+    Stacks.SheafOfModules.nonvanishingOpen (X := Y.toRingedSpace) _ i.2.val
   let V₀ : ι → Y₀.Opens := fun i =>
-    Stacks.SheafOfModules.nonvanishingOpen (X := Y₀.toRingedSpace) _ (key i.1 i.2.1).choose
-  have hV₀ : ∀ i, d ⁻¹ᵁ V₀ i = c ⁻¹ᵁ V i := fun i => (key i.1 i.2.1).choose_spec.symm
-  refine exists_comp_eq d c V₀ V (fun i => i.2.2) (fun i => (hV₀ i).le) (fun i => ?_) ?_
+    Stacks.SheafOfModules.nonvanishingOpen (X := Y₀.toRingedSpace) _ (key i.1 i.2.val).choose
+  have hV₀ : ∀ i, d ⁻¹ᵁ V₀ i = c ⁻¹ᵁ V i := fun i => (key i.1 i.2.val).choose_spec.symm
+  refine exists_comp_eq d c V₀ V (fun i => i.2.property) (fun i => (hV₀ i).le) (fun i => ?_) ?_
   · have hO : IsIso (C := Y₀.Modules)
         (SheafOfModules.unitToPushforwardObjUnit d.toRingCatSheafHom) := hd
     let e := ((Scheme.Modules.toPresheaf Y₀).mapIso (@asIso _ _ _ _ _ hO)).app (op (V₀ i))

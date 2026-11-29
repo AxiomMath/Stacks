@@ -82,8 +82,8 @@ noncomputable def RegularTameSymbol.ofForallIsUnit {R : Type*} [CommRing R] [IsL
   toFun _ _ := 1
   map_mul_left _ _ _ := (mul_one 1).symm
   map_mul_right _ _ _ := (mul_one 1).symm
-  self b := by simp [Ring.ord_of_isUnit (h _ b.2)]
-  unit_left _ b _ _ := by simp [Ring.ord_of_isUnit (h _ b.2)]
+  self b := by simp [Ring.ord_of_isUnit (h _ b.property)]
+  unit_left _ b _ _ := by simp [Ring.ord_of_isUnit (h _ b.property)]
   steinberg _ _ _ _ := rfl
 
 /-- **A tame symbol on a Noetherian local ring of dimension at most one.** In dimension one this

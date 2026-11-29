@@ -112,23 +112,23 @@ abbrev HomOpIndex (n : ℤ) : Type := {pq : ℤ × ℤ // pq.1 + n = pq.2}
 
 /-- The degree-`n` term `∏_{p + n = q} ℋom_ℤ(L^p, M^q)` of the internal Hom complex. -/
 def homOpComplexX (n : ℤ) : Sheaf K (ModuleCat.{max u v} Λᵐᵒᵖ) :=
-  ∏ᶜ fun x : HomOpIndex n => homOpSheaf K (L.X x.1.1) (M.X x.1.2)
+  ∏ᶜ fun x : HomOpIndex n => homOpSheaf K (L.X x.val.1) (M.X x.val.2)
 
 /-- The projection of `ℋom^n_ℤ(L, M)` onto the factor `ℋom_ℤ(L^p, M^q)`. -/
 def homOpComplexπ (n : ℤ) (x : HomOpIndex n) :
-    homOpComplexX K L M n ⟶ homOpSheaf K (L.X x.1.1) (M.X x.1.2) :=
-  Pi.π (fun x : HomOpIndex n => homOpSheaf K (L.X x.1.1) (M.X x.1.2)) x
+    homOpComplexX K L M n ⟶ homOpSheaf K (L.X x.val.1) (M.X x.val.2) :=
+  Pi.π (fun x : HomOpIndex n => homOpSheaf K (L.X x.val.1) (M.X x.val.2)) x
 
 /-- A morphism into `ℋom^n_ℤ(L, M)` from its components. -/
 def homOpComplexLift {Y : Sheaf K (ModuleCat.{max u v} Λᵐᵒᵖ)} (n : ℤ)
-    (φ : ∀ x : HomOpIndex n, Y ⟶ homOpSheaf K (L.X x.1.1) (M.X x.1.2)) :
+    (φ : ∀ x : HomOpIndex n, Y ⟶ homOpSheaf K (L.X x.val.1) (M.X x.val.2)) :
     Y ⟶ homOpComplexX K L M n :=
   Pi.lift φ
 
 /-- The components of `homOpComplexLift K L M n φ` are the morphisms `φ x`. -/
 @[reassoc (attr := simp)]
 lemma homOpComplexLift_π {Y : Sheaf K (ModuleCat.{max u v} Λᵐᵒᵖ)} (n : ℤ)
-    (φ : ∀ x : HomOpIndex n, Y ⟶ homOpSheaf K (L.X x.1.1) (M.X x.1.2)) (x : HomOpIndex n) :
+    (φ : ∀ x : HomOpIndex n, Y ⟶ homOpSheaf K (L.X x.val.1) (M.X x.val.2)) (x : HomOpIndex n) :
     homOpComplexLift K L M n φ ≫ homOpComplexπ K L M n x = φ x :=
   Pi.lift_comp_π _ _
 
@@ -141,12 +141,13 @@ lemma homOpComplexX_hom_ext {Y : Sheaf K (ModuleCat.{max u v} Λᵐᵒᵖ)} (n :
 /-- The component of the differential `ℋom^n_ℤ(L, M) ⟶ ℋom_ℤ(L^p, M^q)`, `p + n + 1 = q`:
 `z ↦ z ≫ d_M + (-1)^{n+1} d_L ≫ z`. -/
 def homOpComplexDComponent (n : ℤ) (x : HomOpIndex (n + 1)) :
-    homOpComplexX K L M n ⟶ homOpSheaf K (L.X x.1.1) (M.X x.1.2) :=
-  homOpComplexπ K L M n (⟨(x.1.1, x.1.2 - 1), by have := x.2; omega⟩ : HomOpIndex n) ≫
-      homOpMap K (L.X x.1.1) (M.d (x.1.2 - 1) x.1.2) +
+    homOpComplexX K L M n ⟶ homOpSheaf K (L.X x.val.1) (M.X x.val.2) :=
+  homOpComplexπ K L M n (⟨(x.val.1, x.val.2 - 1), by have := x.property; omega⟩ : HomOpIndex n) ≫
+      homOpMap K (L.X x.val.1) (M.d (x.val.2 - 1) x.val.2) +
     (n + 1).negOnePow •
-      (homOpComplexπ K L M n (⟨(x.1.1 + 1, x.1.2), by have := x.2; omega⟩ : HomOpIndex n) ≫
-        homOpMapLeft K (L.d x.1.1 (x.1.1 + 1)) (M.X x.1.2))
+      (homOpComplexπ K L M n
+          (⟨(x.val.1 + 1, x.val.2), by have := x.property; omega⟩ : HomOpIndex n) ≫
+        homOpMapLeft K (L.d x.val.1 (x.val.1 + 1)) (M.X x.val.2))
 
 /-- The differential of the internal Hom complex. -/
 def homOpComplexD (n : ℤ) : homOpComplexX K L M n ⟶ homOpComplexX K L M (n + 1) :=
@@ -192,7 +193,7 @@ variable {K L M} in
 def homOpComplexPrecompX {L' : CochainComplex (Sheaf K (ModuleCat.{max u v} Λ)) ℤ} (f : L' ⟶ L)
     (n : ℤ) : homOpComplexX K L M n ⟶ homOpComplexX K L' M n :=
   homOpComplexLift K L' M n fun x =>
-    homOpComplexπ K L M n x ≫ homOpMapLeft K (f.f x.1.1) (M.X x.1.2)
+    homOpComplexπ K L M n x ≫ homOpMapLeft K (f.f x.val.1) (M.X x.val.2)
 
 /-- The `(p, q)`-component of `homOpComplexPrecompX f n` is precomposition with
 `f.f p : L'^p ⟶ L^p`. -/
@@ -200,7 +201,7 @@ def homOpComplexPrecompX {L' : CochainComplex (Sheaf K (ModuleCat.{max u v} Λ))
 lemma homOpComplexPrecompX_π {L' : CochainComplex (Sheaf K (ModuleCat.{max u v} Λ)) ℤ}
     (f : L' ⟶ L) (n : ℤ) (x : HomOpIndex n) :
     homOpComplexPrecompX (M := M) f n ≫ homOpComplexπ K L' M n x =
-      homOpComplexπ K L M n x ≫ homOpMapLeft K (f.f x.1.1) (M.X x.1.2) :=
+      homOpComplexπ K L M n x ≫ homOpMapLeft K (f.f x.val.1) (M.X x.val.2) :=
   homOpComplexLift_π _ _ _ _ _ _
 
 variable {K L M} in
@@ -295,31 +296,31 @@ theorem homOpComplexPrecompShortComplex_splitting
       (S.g.f p ≫ (σ p).s : S.X₂.X p ⟶ S.X₂.X p) = 𝟙 (S.X₂.X p) := fun p => (σ p).id
   refine ⟨{
     r := homOpComplexLift K S.X₃ M n fun x =>
-      homOpComplexπ K S.X₂ M n x ≫ homOpMapLeft K (σ x.1.1).s (M.X x.1.2)
+      homOpComplexπ K S.X₂ M n x ≫ homOpMapLeft K (σ x.val.1).s (M.X x.val.2)
     s := homOpComplexLift K S.X₂ M n fun x =>
-      homOpComplexπ K S.X₁ M n x ≫ homOpMapLeft K (σ x.1.1).r (M.X x.1.2)
+      homOpComplexπ K S.X₁ M n x ≫ homOpMapLeft K (σ x.val.1).r (M.X x.val.2)
     f_r := ?_
     s_g := ?_
     id := ?_ }⟩
   · change homOpComplexPrecompX (M := M) S.g n ≫ (homOpComplexLift K S.X₃ M n fun x =>
-      homOpComplexπ K S.X₂ M n x ≫ homOpMapLeft K (σ x.1.1).s (M.X x.1.2)) =
+      homOpComplexπ K S.X₂ M n x ≫ homOpMapLeft K (σ x.val.1).s (M.X x.val.2)) =
         𝟙 (homOpComplexX K S.X₃ M n)
     refine homOpComplexX_hom_ext K S.X₃ M n fun x => ?_
     simp only [Category.assoc, homOpComplexLift_π, homOpComplexPrecompX_π_assoc,
       homOpMapLeft_comp, Category.id_comp, hsg]
     exact Category.comp_id _
   · change (homOpComplexLift K S.X₂ M n fun x =>
-      homOpComplexπ K S.X₁ M n x ≫ homOpMapLeft K (σ x.1.1).r (M.X x.1.2)) ≫
+      homOpComplexπ K S.X₁ M n x ≫ homOpMapLeft K (σ x.val.1).r (M.X x.val.2)) ≫
         homOpComplexPrecompX (M := M) S.f n = 𝟙 (homOpComplexX K S.X₁ M n)
     refine homOpComplexX_hom_ext K S.X₁ M n fun x => ?_
     simp only [Category.assoc, homOpComplexPrecompX_π,
       homOpComplexLift_π_assoc, homOpMapLeft_comp, Category.id_comp, hfr, homOpMapLeft_id]
     exact Category.comp_id _
   · change (homOpComplexLift K S.X₃ M n fun x =>
-      homOpComplexπ K S.X₂ M n x ≫ homOpMapLeft K (σ x.1.1).s (M.X x.1.2)) ≫
+      homOpComplexπ K S.X₂ M n x ≫ homOpMapLeft K (σ x.val.1).s (M.X x.val.2)) ≫
         homOpComplexPrecompX (M := M) S.g n + homOpComplexPrecompX (M := M) S.f n ≫
           (homOpComplexLift K S.X₂ M n fun x =>
-            homOpComplexπ K S.X₁ M n x ≫ homOpMapLeft K (σ x.1.1).r (M.X x.1.2)) =
+            homOpComplexπ K S.X₁ M n x ≫ homOpMapLeft K (σ x.val.1).r (M.X x.val.2)) =
         𝟙 (homOpComplexX K S.X₂ M n)
     refine homOpComplexX_hom_ext K S.X₂ M n fun x => ?_
     simp only [Preadditive.add_comp, Category.assoc, homOpComplexLift_π, homOpComplexPrecompX_π,

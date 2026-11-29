@@ -38,7 +38,7 @@ namespace AlgebraicGeometry
 scheme. -/
 theorem isIntegral_of_isAffineOpen_of_isDomain {X : Scheme.{u}} (U : X.affineOpens)
     (hU : (U : Set X).Nonempty) [IsDomain Γ(X, U)] : IsIntegral (U : X.Opens).toScheme := by
-  have : IsAffine (U : X.Opens).toScheme := U.2
+  have : IsAffine (U : X.Opens).toScheme := U.property
   have : Nonempty (U : X.Opens).toScheme := ⟨⟨hU.some, hU.some_mem⟩⟩
   have : IsDomain Γ((U : X.Opens).toScheme, ⊤) :=
     MulEquiv.isDomain Γ(X, U) (U : X.Opens).topIso.commRingCatIsoToRingEquiv.toMulEquiv
@@ -58,18 +58,18 @@ theorem isIntegral_iff_forall_affineOpens (X : Scheme.{u}) :
       IsIntegral (U : X.Opens).toScheme :=
     have := hdom U hU
     isIntegral_of_isAffineOpen_of_isDomain U hU
-  let V (i : {U : X.affineOpens // (U : Set X).Nonempty}) : X.Opens := i.1
+  let V (i : {U : X.affineOpens // (U : Set X).Nonempty}) : X.Opens := i.val
   have hV : IsOpenCover V := .mk <| eq_top_iff.mpr fun x _ ↦ by
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       (X.isBasis_affineOpens).exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact Opens.mem_iSup.mpr ⟨⟨⟨U, hU⟩, ⟨x, hxU⟩⟩, hxU⟩
   have : ∀ i, IsReduced ((X.openCoverOfIsOpenCover V hV).X i) := fun i ↦
-    have := hint i.1 i.2
+    have := hint i.val i.property
     inferInstanceAs (IsReduced (V i).toScheme)
   have : IsReduced X := IsReduced.of_openCover (X := X) (X.openCoverOfIsOpenCover V hV)
   have : IrreducibleSpace X := Scheme.irreducibleSpace_of_forall_isAffineOpen X
     fun U hUa hne ↦
-      have := hint ⟨U, hUa⟩ ⟨hne.some.1, hne.some.2⟩
+      have := hint ⟨U, hUa⟩ ⟨hne.some.val, hne.some.property⟩
       inferInstanceAs (IrreducibleSpace U.toScheme)
   exact isIntegral_of_irreducibleSpace_of_isReduced X
 

@@ -139,7 +139,7 @@ theorem exists_morphismDescentSystem_of_isEtale {I : Type u} [Preorder I] [Nonem
   obtain ⟨k, -, hk⟩ :=
     D.stagesSourceDescentSituation.exists_isRepresentable_system_obj_of_chartsBounded
       D.chartsBounded_stagesSourceSystem (isRepresentable_of_natIso _ eY)
-  exact ⟨k.1, k.2, hk⟩
+  exact ⟨k.val, k.property, hk⟩
 
 end EtaleRelationSystem
 

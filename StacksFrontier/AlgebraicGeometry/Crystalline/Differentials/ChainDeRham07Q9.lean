@@ -52,6 +52,13 @@ mapping cone (`Crystalline.CompletedDeRham.ConeKilledNat07Q9.homology`).
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits Preadditive Pretriangulated DividedPowers
@@ -726,8 +733,8 @@ variable (p : ℕ) (A : Type u) [CommRing A] {B : Type u} [CommRing B] [Algebra 
 completion `B̂`**, the comparison of completed forms along the completion map. -/
 abbrev completionFormsMap07Q9 (i : ℕ) :
     completedDividedPowerForms p A hJ i →ₛₗ[(completionDPAlgHom (A := A) (B := B) p).toRingHom]
-      completedDividedPowerForms p A (completedDividedPowers J hJ p hp).1 i :=
-  completedMapDifferentialForms p A hJ (completedDividedPowers J hJ p hp).1
+      completedDividedPowerForms p A (completedDividedPowers J hJ p hp).val i :=
+  completedMapDifferentialForms p A hJ (completedDividedPowers J hJ p hp).val
     (completionDPAlgHom (A := A) (B := B) p) (completionDPAlgHom_isDPMorphism (A := A) _ hJ p hp) i
 
 /-- Two additive maps out of a `p`-adic completion into a `p`-adic completion agree pointwise as
@@ -767,13 +774,13 @@ differential of `B̂` read over `B̂` itself**: both sides are additive and agre
 `B`. -/
 theorem completionFormsMap07Q9_differential (c : completedDividedPowerRing p (B := B)) :
     completionFormsMap07Q9 p A hJ hp 1 (completedFormsDifferential p A hJ c) =
-      completedDividedPowerDifferentialOnRing p A (completedDividedPowers J hJ p hp).1 c := by
+      completedDividedPowerDifferentialOnRing p A (completedDividedPowers J hJ p hp).val c := by
   refine adicCompletion_addMonoidHom_apply_eq_of_of p
     (f := AddMonoidHom.mk'
       (fun c ↦ completionFormsMap07Q9 p A hJ hp 1 (completedFormsDifferential p A hJ c))
       (fun c c' ↦ by rw [completedFormsDifferential_add, map_add]))
     (g := AddMonoidHom.mk' (fun c ↦ completedDividedPowerDifferentialOnRing p A
-        (completedDividedPowers J hJ p hp).1 c)
+        (completedDividedPowers J hJ p hp).val c)
       (fun c c' ↦ completedDividedPowerDifferentialOnRing_add p A _ c c'))
     (fun b ↦ ?_) c
   exact completedMapDifferentialForms_completedFormsDifferential_of p A hJ _ _ _ b

@@ -62,7 +62,7 @@ lie in `V(I)`, the comparison map `colim_V Γ(V, F) ⟶ lim Γ(U, F / Iⁿ F)` o
 isomorphism. -/
 theorem isIso_comparisonMap_of_associatedPoints_le [IsNoetherianRing A]
     (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
-    (hAss : ∀ x ∈ Stacks.Divisors.associatedPoints F, I ≤ x.1.asIdeal) :
+    (hAss : ∀ x ∈ Stacks.Divisors.associatedPoints F, I ≤ x.val.asIdeal) :
     IsIso (comparisonMap A I a F) := by
   set J := idealSheafNearVanishing A I a with hJ
   have hqf := Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F

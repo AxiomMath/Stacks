@@ -208,27 +208,27 @@ noncomputable def gluedPresheaf : X.Presheaf S.C where
 families of Stacks 00AL. -/
 def multicospanSectionsEquiv (W : Opens X) :
     ((D.multicospanIndex W).multicospan ⋙ S.F).sections ≃ D.toGlueData.Sections W where
-  toFun x := ⟨fun i => x.1 (WalkingMulticospan.left i), fun i j =>
+  toFun x := ⟨fun i => x.val (WalkingMulticospan.left i), fun i j =>
     (Functor.map_comp_apply S.F _ _ _).symm.trans
-      ((x.2 (WalkingMulticospan.Hom.fst (J := MulticospanShape.prod ι) (i, j))).trans
-        (x.2 (WalkingMulticospan.Hom.snd (J := MulticospanShape.prod ι) (i, j))).symm)⟩
+      ((x.property (WalkingMulticospan.Hom.fst (J := MulticospanShape.prod ι) (i, j))).trans
+        (x.property (WalkingMulticospan.Hom.snd (J := MulticospanShape.prod ι) (i, j))).symm)⟩
   invFun s :=
     { val := fun k => match k with
-        | WalkingMulticospan.left i => s.1 i
-        | WalkingMulticospan.right r => S.F.map ((D.multicospanIndex W).fst r) (s.1 r.1)
+        | WalkingMulticospan.left i => s.val i
+        | WalkingMulticospan.right r => S.F.map ((D.multicospanIndex W).fst r) (s.val r.1)
       property := by
         rintro (a | b) (a' | b') (f | f | f)
         · simp
           rfl
         · rfl
         · rcases b' with ⟨i, j⟩
-          exact ((Functor.map_comp_apply S.F _ _ _).trans (s.2 i j)).symm
+          exact ((Functor.map_comp_apply S.F _ _ _).trans (s.property i j)).symm
         · simp
           rfl }
   left_inv x := by
     ext (a | b)
     · rfl
-    · exact x.2 (WalkingMulticospan.Hom.fst (J := MulticospanShape.prod ι) b)
+    · exact x.property (WalkingMulticospan.Hom.fst (J := MulticospanShape.prod ι) b)
   right_inv s := rfl
 
 /-- The underlying set of the glued sections over `W` is the set of compatible families of
@@ -240,7 +240,7 @@ noncomputable def sectionsEquiv (W : Opens X) :
     (D.multicospanSectionsEquiv W)
 
 theorem sectionsEquiv_apply_val (W : Opens X) (x : S.F.obj (D.sections W)) (i : ι) :
-    (D.sectionsEquiv W x).1 i = S.F.map (D.sectionsι W i) x := rfl
+    (D.sectionsEquiv W x).val i = S.F.map (D.sectionsι W i) x := rfl
 
 /-- **Stacks 00AM.** The underlying presheaf of sets of the glued presheaf with values in `S.C` is
 the presheaf of sets glued in Stacks 00AL. -/
@@ -249,8 +249,8 @@ noncomputable def forgetIso : D.gluedPresheaf ⋙ S.F ≅ D.toGlueData.gluedPres
   NatIso.ofComponents (fun W => (D.sectionsEquiv W.unop).toIso) fun {W W'} h => by
     ext x
     refine GlueData.Sections.ext fun i => ?_
-    change (D.sectionsEquiv W'.unop (S.F.map (D.sectionsMap h.unop.le) x)).1 i
-      = S.F.map ((D.sheaf i).map _) ((D.sectionsEquiv W.unop x).1 i)
+    change (D.sectionsEquiv W'.unop (S.F.map (D.sectionsMap h.unop.le) x)).val i
+      = S.F.map ((D.sheaf i).map _) ((D.sectionsEquiv W.unop x).val i)
     exact (Functor.map_comp_apply S.F _ _ _).symm.trans
       ((congrArg (fun f => S.F.map f x) (D.sectionsMap_ι h.unop.le i)).trans
         (Functor.map_comp_apply S.F _ _ _))

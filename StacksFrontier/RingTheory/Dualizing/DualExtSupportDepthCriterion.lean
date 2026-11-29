@@ -222,15 +222,13 @@ private lemma dimensionFunction_eq_quotientDimension
       (IsLocalRing.maximalIdeal.isMaximal A).isPrime⟩ = 0)
     (p : Ideal A) [p.IsPrime] (e : ℕ)
     (he : ringKrullDim (A ⧸ p) = e) : δ ⟨p, inferInstance⟩ = (e : ℤ) := by
-  let hSober : StacksSober (PrimeSpectrum A) :=
-    stacksSober_iff_t0_and_quasiSober.mpr ⟨inferInstance, inferInstance⟩
   have hδcat : IsDimensionFunctionForCatenary (δ : PrimeSpectrum A → ℤ) := by
     refine ⟨?_, ?_⟩
     · intro x y hxy hne
       exact δ.strictAnti_specializes hxy hne
     · intro x y himm
       exact δ.step_immediate himm
-  have hcat := isCatenary_of_isSober_of_dim hSober δ hδcat
+  have hcat := isCatenary_of_isSober_of_dim δ hδcat
   have hdimFn : ∃ δ' : TopologicalSpace.DimensionFunction (PrimeSpectrum A),
       ∀ q, δ' q = deltaDim q := by
     apply (TopologicalSpace.exists_dimensionFunction_iff deltaDim).2

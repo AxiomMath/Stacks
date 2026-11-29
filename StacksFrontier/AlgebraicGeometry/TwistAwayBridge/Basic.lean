@@ -249,7 +249,7 @@ public def twistAwayEquiv {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (t : ℤ) :
     ⟨fun a b hab => Subtype.ext ((localizedAwayEquiv f).injective
         (congrArg Subtype.val hab)),
       fun b => by
-        obtain ⟨z, hz, hzb⟩ := exists_mem_of_mem_twistAway 𝒜 hf t b.2
+        obtain ⟨z, hz, hzb⟩ := exists_mem_of_mem_twistAway 𝒜 hf t b.property
         exact ⟨⟨z, hz⟩, Subtype.ext hzb⟩⟩
 
 /-- The isomorphism of the two models is the identity on fractions. -/

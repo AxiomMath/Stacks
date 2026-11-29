@@ -83,7 +83,7 @@ private theorem powNatSuccIso_natural
       (powNatSuccIso e n M).hom ≫ (e.powNat (n + 1)).functor.map f := by
   revert M N f
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro M N f
       cases n with
       | zero =>
@@ -110,7 +110,7 @@ private theorem powNatInverseSuccIso_natural
       (powNatInverseSuccIso e n M).hom ≫ (e.symm.powNat n).functor.map f := by
   revert M N f
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
       intro M N f
       cases n with
       | zero =>

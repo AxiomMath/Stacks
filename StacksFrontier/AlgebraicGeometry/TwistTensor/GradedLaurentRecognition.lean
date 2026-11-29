@@ -257,7 +257,6 @@ theorem succStep_hom (n : ℤ) (φ : PieceCmp R L n) :
       φ.hom ▷ L :=
     bridge_tensorRight T.toRingedSpace.presheaf (isSheafStruct T) φ.hom L
   rw [h]
-  rfl
 
 /-- **The multiplicativity of the comparison in the bidegree `(n, 1)`**: the multiplication of `ℛ`
 in that bidegree, followed by the comparison at `n + 1`, is the comparison at `n` on the first

@@ -66,11 +66,11 @@ private theorem exists_mem_mul_of_mem_map_of_valuationRing
   have hsup : I.map (algebraMap R B) = ⨆ π, F π := by
     refine le_antisymm (Ideal.map_le_iff_le_comap.2 fun x hx => ?_) (iSup_le fun π => ?_)
     · exact Ideal.mem_comap.2 (le_iSup F ⟨x, hx⟩ (Ideal.mem_span_singleton_self _))
-    · exact Ideal.span_le.2 (by rintro y (rfl : y = _); exact Ideal.mem_map_of_mem _ π.2)
+    · exact Ideal.span_le.2 (by rintro y (rfl : y = _); exact Ideal.mem_map_of_mem _ π.property)
   rw [hsup] at ha
   obtain ⟨π, hπ⟩ := (Submodule.mem_iSup_of_directed F hdir).1 ha
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hπ
-  exact ⟨(π : R), π.2, b, by rw [← hb, mul_comm]⟩
+  exact ⟨(π : R), π.property, b, by rw [← hb, mul_comm]⟩
 
 /-- The quotient of a torsion free algebra over a valuation ring by its nilradical is torsion
 free. -/
@@ -138,8 +138,8 @@ private theorem isReduced_of_isReduced_quotient_map_maximalIdeal
       rw [hb]
       exact Submodule.mul_mem_mul hπB hbnil
   have hbot : nilradical B = ⊥ :=
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ hfg hsmul
-      (le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).symm)
+    Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ hfg hsmul
+      (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge
   exact ⟨fun a ha => Ideal.mem_bot.1 (hbot ▸ mem_nilradical.2 ha)⟩
 
 private theorem exists_specializes_closedPoint_of_closedMap
@@ -258,9 +258,9 @@ private theorem isReduced_quotient_localization_of_isReduced_fiber
   let qbar : PrimeSpectrum (y.asIdeal.Fiber A) := α ⟨q, hq'⟩
   have hunder : Ideal.comap Algebra.TensorProduct.includeRight.toRingHom qbar.asIdeal =
       q.asIdeal := by
-    change (α.invFun qbar).1.asIdeal = q.asIdeal
+    change (α.invFun qbar).val.asIdeal = q.asIdeal
     simpa [qbar, α, PrimeSpectrum.preimageEquivFiber] using
-      congrArg (fun z : {r // PrimeSpectrum.comap (algebraMap R A) r = y} => z.1.asIdeal)
+      congrArg (fun z : {r // PrimeSpectrum.comap (algebraMap R A) r = y} => z.val.asIdeal)
         (α.left_inv ⟨q, hq'⟩)
   have : IsReduced (y.asIdeal.Fiber A) := (isReduced_fiber_spec_map_iff (R := R) (A := A) y).1 ‹_›
   have : IsReduced (Localization.AtPrime qbar.asIdeal) :=

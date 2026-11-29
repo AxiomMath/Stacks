@@ -36,6 +36,13 @@ lift `λ ∈ D` of `c`, and asserts that the `p`-adically completed divided powe
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 noncomputable section
@@ -61,7 +68,7 @@ public def liftDP (T : DividedPowerRing.{max u v})
     (hcomm : h.comp f = a.toRingHom) :
     DPMorphism env.object.dividedPowers T.dividedPowers :=
   ((env.homEquiv T a).symm
-    ⟨IdealPair.Hom.ofRingHom h hJT, IdealPair.Hom.ext_toRingHom _ _ hcomm⟩).1
+    ⟨IdealPair.Hom.ofRingHom h hJT, IdealPair.Hom.ext_toRingHom _ _ hcomm⟩).val
 
 /-- The lift restricts to the given ring map on `B`. -/
 public theorem liftDP_algebraMap (T : DividedPowerRing.{max u v})
@@ -81,7 +88,7 @@ public theorem liftDP_comp_structureMap (T : DividedPowerRing.{max u v})
     (hcomm : h.comp f = a.toRingHom) :
     (env.liftDP T a h hJT hcomm).comp env.structureMap = a :=
   ((env.homEquiv T a).symm
-    ⟨IdealPair.Hom.ofRingHom h hJT, IdealPair.Hom.ext_toRingHom _ _ hcomm⟩).2
+    ⟨IdealPair.Hom.ofRingHom h hJT, IdealPair.Hom.ext_toRingHom _ _ hcomm⟩).property
 
 /-- **Two divided power morphisms out of an envelope agreeing on `B` are equal.** -/
 public theorem dpMorphism_ext {T : DividedPowerRing.{max u v}}
@@ -152,7 +159,7 @@ power ideal, with the completed divided powers of [Stacks, Tag 07KD]. -/
 public abbrev pAdicCompletedDPRing (R : DividedPowerRing.{u}) (p : ℕ)
     (hp : IsNilpotent (Ideal.Quotient.mk R.ideal (p : R))) : DividedPowerRing.{u} :=
   .of (AdicCompletion (pAdicIdeal (A := R) p) R) (completionIdeal R.ideal p hp)
-    (completedDividedPowers R.ideal R.dividedPowers p hp).1
+    (completedDividedPowers R.ideal R.dividedPowers p hp).val
 
 
 /-! ### The extension ring over a divided power ring in which `p` is nilpotent -/

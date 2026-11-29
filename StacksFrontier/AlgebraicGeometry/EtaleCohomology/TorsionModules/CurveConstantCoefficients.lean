@@ -58,6 +58,10 @@ compared with the right derived functors of global sections by
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -81,7 +85,8 @@ instance isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing (X :
       (AlgebraicGeometry.SmallEtale.topology (BigEtaleSite.containing X) S.obj S.property)
       (AlgebraicGeometry.SmallEtale.topology (BigEtaleSite.containing X) T.obj
         T.property)).IsRightAdjoint :=
-  inferInstance
+  SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} (BigEtaleSite.containing X)
+    S T f
 
 /-- **Constructible abelian sheaves** (Tag 03RW part (2)) on Mathlib's small étale site: the
 transport of the sheaf to the small étale site of Tag 021B of the canonical big étale site
@@ -89,6 +94,7 @@ transport of the sheaf to the small étale site of Tag 021B of the canonical big
 `AlgebraicGeometry.IsConstructibleAbelianSheaf`. -/
 abbrev IsConstructibleSmallEtaleAbelianSheaf {X : Scheme.{u}}
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) r}) : Prop :=
+  haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} (BigEtaleSite.containing X)
   IsConstructibleAbelianSheaf.{u, max (u + 1) r} (BigEtaleSite.containing X)
     ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X))
     ((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
@@ -105,6 +111,13 @@ theorem isConstructibleEtaleAbelianSheaf_constantSheaf (X : Scheme.{u})
   let B := BigEtaleSite.containing X
   let hX := BigEtaleSite.contains_containing X
   let J := SmallEtale.topology B X hX
+  have : HasSheafify J AddCommGrpCat.{max (u + 1) r} :=
+    Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) r} J
+  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+  have : ∀ U : SmallEtale B X hX, HasWeakSheafify (J.over U) AddCommGrpCat.{max (u + 1) r} :=
+    fun U =>
+      have := Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, max (u + 1) r} (J.over U)
+      inferInstance
   have hlim : ∀ T : (X.Etale)ᵒᵖ, HasLimitsOfShape
       (StructuredArrow T (SmallEtale.toEtaleSite B X hX).op) AddCommGrpCat.{max (u + 1) r} :=
     fun _ => hasLimitsOfShape_of_essentiallySmall.{u} _ _

@@ -182,7 +182,7 @@ theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : Scheme.{
     rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq, ← hO,
       eq_top_iff]
     intro z _
-    exact z.2
+    exact z.property
   obtain ⟨m, W, hxW, hW⟩ :=
     exists_smoothOfRelativeDimension_relativeDimensionOpen (O.ι ≫ f) ⟨x, hxO⟩
   -- fibre dimensions over `W`
@@ -200,7 +200,7 @@ theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : Scheme.{
     rw [← X.homOfLE_ι hle, Category.assoc]
     infer_instance
   refine smoothOfRelativeDimension_ι_of_fiberDimensionAt_eq f _ fun z => ?_
-  obtain ⟨w, hw, hwz⟩ := z.2
+  obtain ⟨w, hw, hwz⟩ := z.property
   have key : ∀ z w : X, z = w → topologicalKrullDimAt (f.fiber (f z)) (f.asFiber z) =
       topologicalKrullDimAt (f.fiber (f w)) (f.asFiber w) := fun _ _ h => h ▸ rfl
   exact (key _ _ hwz.symm).trans (hdW ⟨w, hw⟩)

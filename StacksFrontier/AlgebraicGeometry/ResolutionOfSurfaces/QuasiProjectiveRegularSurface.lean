@@ -203,7 +203,7 @@ theorem isQuasiProjective_of_isRegular_of_topologicalKrullDim_le_two
   have : IsProper (X' ↘ X) := hπ
   -- the inverse of `π` over `U`, as an `X`-rational map
   let φ : X.PartialMap X' := ⟨U, hU, inv (π ∣_ U) ≫ (π ⁻¹ᵁ U).ι⟩
-  have : φ.IsOver X := Scheme.PartialMap.isOver_iff.mpr (by
+  have : φ.IsOver (X ↘ X) (X' ↘ X) := Scheme.PartialMap.isOver_iff.mpr (by
     change (inv (π ∣_ U) ≫ (π ⁻¹ᵁ U).ι) ≫ π = U.ι ≫ 𝟙 X
     rw [Category.assoc, ← morphismRestrict_ι, IsIso.inv_hom_id_assoc, Category.comp_id])
   -- resolve it by a sequence of blowups at closed points ([Stacks, Tag 0C5H])

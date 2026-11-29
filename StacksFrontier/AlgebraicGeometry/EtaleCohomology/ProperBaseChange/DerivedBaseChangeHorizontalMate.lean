@@ -116,7 +116,8 @@ base change map. -/
 public theorem etaleAbelianDerivedAdjunction_unit_app_comp_map_etaleAbelianDerivedBaseChange
     {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
     (hyp : g' ≫ f = f' ≫ g) (P : X' ⟶ Y) (hP₁ : P = g' ≫ f) (hP₂ : P = f' ≫ g)
-    (M : DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :
+    (M : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) :
     (etaleAbelianDerivedAdjunction.{u, v} g).unit.app
         ((etaleAbelianDerivedDirectImage.{u, v} f).obj M) ≫
       (etaleAbelianDerivedDirectImage.{u, v} g).map

@@ -204,9 +204,9 @@ include hσ in
 /-- The restriction along `f : Z ⟶ Z'` of an element of `liftSubmodule g σ Z` lies in
 `liftSubmodule g σ Z'`. -/
 theorem liftSubmodule_map {Z Z' : Dᵒᵖ} (f : Z ⟶ Z') (p : liftSubmodule g σ Z) :
-    (E.map f p.1.1, R.map f p.1.2) ∈ liftSubmodule g σ Z' := by
-  change g.app Z' (E.map f p.1.1) = (R.map f p.1.2) • σ Z'
-  rw [PresheafOfModules.naturality_apply, show g.app Z p.1.1 = p.1.2 • σ Z from p.2,
+    (E.map f p.val.1, R.map f p.val.2) ∈ liftSubmodule g σ Z' := by
+  change g.app Z' (E.map f p.val.1) = (R.map f p.val.2) • σ Z'
+  rw [PresheafOfModules.naturality_apply, show g.app Z p.val.1 = p.val.2 • σ Z from p.property,
     PresheafOfModules.map_smul, hσ]
   rfl
 
@@ -214,7 +214,7 @@ theorem liftSubmodule_map {Z Z' : Dᵒᵖ} (f : Z ⟶ Z') (p : liftSubmodule g �
 noncomputable def liftAb : Dᵒᵖ ⥤ AddCommGrpCat.{max m r} where
   obj Z := AddCommGrpCat.of (liftSubmodule g σ Z)
   map {Z Z'} f := AddCommGrpCat.ofHom
-    { toFun := fun p => ⟨(E.map f p.1.1, R.map f p.1.2), liftSubmodule_map g σ hσ f p⟩
+    { toFun := fun p => ⟨(E.map f p.val.1, R.map f p.val.2), liftSubmodule_map g σ hσ f p⟩
       map_zero' := Subtype.ext (Prod.ext (map_zero _) (map_zero _))
       map_add' := fun p q => Subtype.ext (Prod.ext (map_add _ _ _) (map_add _ _ _)) }
   map_id Z := AddCommGrpCat.ext fun p => Subtype.ext (Prod.ext (by simp; rfl) (by simp))
@@ -228,11 +228,11 @@ noncomputable instance (Z : Dᵒᵖ) :
 /-- **The pullback of `g` along `σ`**, as a presheaf of modules. -/
 noncomputable def liftPresheaf : PresheafOfModules.{max m r} (R ⋙ forget₂ CommRingCat RingCat) :=
   PresheafOfModules.ofPresheaf (liftAb g σ hσ) (fun _ _ f c p =>
-    Subtype.ext (Prod.ext (PresheafOfModules.map_smul E f c p.1.1) (map_mul _ _ _)))
+    Subtype.ext (Prod.ext (PresheafOfModules.map_smul E f c p.val.1) (map_mul _ _ _)))
 
 /-- The projection of the pullback to `𝒪`. -/
 def liftProj (Z : Dᵒᵖ) : (liftPresheaf g σ hσ).obj Z →ₗ[R.obj Z] R.obj Z where
-  toFun p := (p : liftSubmodule g σ Z).1.2
+  toFun p := (p : liftSubmodule g σ Z).val.2
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 

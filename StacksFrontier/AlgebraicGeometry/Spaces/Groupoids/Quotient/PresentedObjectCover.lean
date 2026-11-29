@@ -121,7 +121,7 @@ theorem exists_arrow_of_presented_iso
     (op (Over.mk (𝟙 T))) ⟨e'.hom, by change IsIso e'.hom; infer_instance⟩).down
   let q := prod.lift (yonedaEquiv.symm y) (yonedaEquiv.symm x)
   let p := prod.lift G.target.hom G.source.hom
-  have ha : (pullback.fst q p).app (op T) a.1 = 𝟙 T := a.2
+  have ha : (pullback.fst q p).app (op T) a.val = 𝟙 T := a.property
   have hs : pullback.snd q p ≫ G.source.hom =
       pullback.fst q p ≫ yonedaEquiv.symm x := by
     simpa only [p, q, Category.assoc, prod.lift_snd] using
@@ -130,11 +130,11 @@ theorem exists_arrow_of_presented_iso
       pullback.fst q p ≫ yonedaEquiv.symm y := by
     simpa only [p, q, Category.assoc, prod.lift_fst] using
       congrArg (fun k => k ≫ prod.fst) (pullback.condition (f := q) (g := p)).symm
-  refine ⟨(pullback.snd q p).app (op T) a.1, ?_, ?_⟩
-  · change (pullback.snd q p ≫ G.source.hom).app (op T) a.1 = x
+  refine ⟨(pullback.snd q p).app (op T) a.val, ?_, ?_⟩
+  · change (pullback.snd q p ≫ G.source.hom).app (op T) a.val = x
     rw [hs, NatTrans.comp_app_apply, ha]
     exact yonedaEquiv.apply_symm_apply x
-  · change (pullback.snd q p ≫ G.target.hom).app (op T) a.1 = y
+  · change (pullback.snd q p ≫ G.target.hom).app (op T) a.val = y
     rw [ht, NatTrans.comp_app_apply, ha]
     exact yonedaEquiv.apply_symm_apply y
 

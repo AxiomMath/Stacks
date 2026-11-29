@@ -140,7 +140,7 @@ theorem preimage_complementZeroLocus_eq_bot :
   ext x
   simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hx
-  refine (hx : (quotientSpecMap A I).base x ∈ (complementZeroLocus A I).1) ?_
+  refine (hx : (quotientSpecMap A I).base x ∈ (complementZeroLocus A I).carrier) ?_
   change (I : Set A) ⊆ (PrimeSpectrum.comap (Ideal.Quotient.mk I) x).asIdeal
   exact fun a ha => mem_comap_of_mem A I x a ha
 

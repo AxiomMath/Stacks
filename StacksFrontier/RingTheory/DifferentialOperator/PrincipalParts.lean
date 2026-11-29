@@ -1378,7 +1378,7 @@ noncomputable def diagonalActionHom : S ⊗[R] S →ₐ[R] Module.End R (S ⊗[R
         rw [smul_tmul', smul_tmul']
         rfl
       | add x y hx hy =>
-        simp only [Module.End.mul_apply, map_add] at hx hy ⊢
+        simp only [mul_apply_eq_comp, map_add] at hx hy ⊢
         rw [hx, hy]
 
 theorem diagonalActionHom_tmul_tmul (a b t : S) (m : M) :
@@ -1406,7 +1406,7 @@ theorem diagonalModule_isScalarTower :
   let this := diagonalModule R S M
   refine ⟨fun s x e => ?_⟩
   change diagonalActionHom R S M (s • x) e = s • diagonalActionHom R S M x e
-  rw [_root_.Algebra.smul_def, map_mul, Module.End.mul_apply,
+  rw [_root_.Algebra.smul_def, map_mul, mul_apply_eq_comp,
     _root_.Algebra.TensorProduct.algebraMap_apply, _root_.Algebra.algebraMap_self,
     RingHom.id_apply]
   conv_lhs => rw [diagonalActionHom, _root_.Algebra.TensorProduct.lift_tmul, map_one, mul_one]

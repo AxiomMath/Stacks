@@ -191,14 +191,15 @@ theorem system_hρI (k : Over k₀) (n : ℕ) (x : (completionSystem (D := D) I�
 variable (I₀) in
 /-- The filtration `C_k^∧ ⊇ F^1 ⊇ F^2 ⊇ …` of the tower ring, in the system `k ↦ C_k^∧`. -/
 def towerFiltrationSys (k : Over k₀) (n : ℕ) : Ideal ((towerSystem W I₀).obj (op k)) :=
-  towerFiltration (stageIdeal I₀ k) (stageQ W k) n
+  (towerFiltration (stageIdeal I₀ k) (stageQ W k) n :
+    Ideal (CommRingCat.of (towerRing (stageIdeal I₀ k) (stageQ W k))))
 
 omit [IsCofiltered I] hpt in
 /-- The `hαI` input. -/
 theorem system_hαI (k : Over k₀) (n : ℕ) (x : (completionSystem (D := D) I₀).obj (op k))
     (hx : x ∈ stageIdealHat I₀ k ^ n) :
     ((alphaSystem W hZI₀).app (op k)).hom x ∈ towerFiltrationSys W I₀ k n :=
-  alpha_mem_towerFiltration (stageQ W k) (stage_hZI hZI₀ k) (stage_hqc W k)
+  alpha_mem_towerFiltration (stageQ W k) (stage_hZI hZI₀ k) (stage_hqc W k) (n := n) (x := x.down)
     (mem_stageIdealHat_pow.1 hx)
 
 omit [IsCofiltered I] hpt in
@@ -210,7 +211,7 @@ theorem system_hsepC (k : Over k₀) (y : (towerSystem W I₀).obj (op k))
 omit [IsCofiltered I] hpt in
 /-- The `hFC` input. -/
 theorem system_hFC (k : Over k₀) : Antitone (towerFiltrationSys W I₀ k) :=
-  antitone_towerFiltration (stageQ W k)
+  fun _ _ h _ hx m hm => hx m (lt_of_lt_of_le hm h)
 
 omit [IsCofiltered I] hpt in
 /-- The `hmapC` input. -/
@@ -304,7 +305,7 @@ variable {W₀ : FormalSpace.FppfSheaf B S hS}
   {DB : FormalSpace.QuotientSystem B S hS Bt} (e : W₀ ≅ FormalSpace.formalSpectrum DB)
   (ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt)
   (hρ : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.1).comp ρ)) ≫
+    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
       (O : Scheme.{u}).isoSpec.inv ≫ O.ι)
   {x₀ : Space.completionSheaf B S hS (yoneda.obj κ.pt.obj) ξ.Z ⟶ W₀}
   (hℓ : Space.completionSheafRestrict B S hS W.a _ _ W.toStageModel.subset_preimage_preimage ≫ ℓ =
@@ -356,19 +357,20 @@ theorem alpha_algebraMap_stageToOpen' {k : Over k₀} (f : k ⟶ topStage k₀)
   rw [stagePsi, h2]
   exact ((congrArg (towerOf (stageIdeal I₀ k) (stageQ W k)) h4).symm.trans h3.symm)
 
+/-- `ψ` as a map to the first ring of the system `k ↦ C_k^∧`. -/
+def stagePsiSys : Bt →+* (towerSystem W I₀).obj (op (topStage k₀)) :=
+  (stagePsi W ℓ hZI₀ hB e (topStage k₀) :
+    Bt →+* CommRingCat.of (towerRing (stageIdeal I₀ (topStage k₀)) (stageQ W (topStage k₀))))
+
 omit [IsCofiltered I] in
 include hρ hf₀ hOC in
 /-- **The elements of `R` are liftable at every stage**: `φ` and `ψ` are `R`-linear. -/
 theorem isGoodAt_ρ {k : Over k₀} (f : k ⟶ topStage k₀) (r : Γ((O : Scheme.{u}), ⊤)) :
     StageLift.IsGoodAt (alphaSystem W hZI₀) (completionToLimit (κ := κ) I₀)
-      (limitPhi W hZI₀ hB e (x₀ := x₀)) (stagePsi W ℓ hZI₀ hB e (topStage k₀)) f (ρ r) :=
+      (limitPhi W hZI₀ hB e (x₀ := x₀)) (stagePsiSys W hZI₀ ℓ hB e) f (ρ r) :=
   ⟨ULift.up (algebraMap _ _ ((stageToOpen' O f₀ k).appTop.hom r)),
     completionToLimit_algebraMap_stageToOpen' W hZI₀ O f₀ hf₀ hB e ρ hρ k r,
     alpha_algebraMap_stageToOpen' W hZI₀ O hOC f₀ hf₀ ℓ hB e ρ hρ f r⟩
-
-/-- `ψ` as a map to the first ring of the system `k ↦ C_k^∧`. -/
-def stagePsiSys : Bt →+* (towerSystem W I₀).obj (op (topStage k₀)) :=
-  stagePsi W ℓ hZI₀ hB e (topStage k₀)
 
 omit [IsCofiltered I] in
 include hℓ in

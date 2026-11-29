@@ -108,11 +108,11 @@ theorem fullyFaithful_splitFiberMap
     {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (g : 𝒳 ⟶ 𝒴)
     [(CatFiberedInGroupoids.homFunctor g).Full] [(CatFiberedInGroupoids.homFunctor g).Faithful]
     (V : BigFppfOver B S hS) :
-    letI : 𝒳.val.p.IsFibered := 𝒳.2.isFibered
-    letI : 𝒴.val.p.IsFibered := 𝒴.2.isFibered
+    letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
+    letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (splitFiberMap B S hS g V).Full ∧ (splitFiberMap B S hS g V).Faithful := by
-  let : 𝒳.val.p.IsFibered := 𝒳.2.isFibered
-  let : 𝒴.val.p.IsFibered := 𝒴.2.isFibered
+  let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
+  let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let hF := isFibredOneMorphism B S hS g
   obtain ⟨e⟩ := Functor.fullyFaithful_fiberFunctorOfCompEq hF.comp_eq inferInstance
     inferInstance V
@@ -142,8 +142,8 @@ theorem isFullyFaithfulOnAffineLimits_of_full_of_faithful
     {𝒳 𝒴 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)} (g : 𝒳 ⟶ 𝒴)
     [(CatFiberedInGroupoids.homFunctor g).Full] [(CatFiberedInGroupoids.homFunctor g).Faithful] :
     IsFullyFaithfulOnAffineLimits.{u, v, w, uX, vX} B S hS g := by
-  let : 𝒳.val.p.IsFibered := 𝒳.2.isFibered
-  let : 𝒴.val.p.IsFibered := 𝒴.2.isFibered
+  let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
+  let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   apply isFullyFaithfulOnAffineLimits_of_canonicalSquare
   intro I _ _ D c hc
   let E := D ⋙ BigAffineFppf.inclusion B S hS

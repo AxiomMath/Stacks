@@ -265,7 +265,7 @@ theorem fibre_smul_mem_of_quotient [IsLocalRing A₁] (hI : I ≤ IsLocalRing.ma
     exact ((AlgebraTensorModule.rTensor D N₀
       (Algebra.linearMap C₁ C)).restrictScalars D).map_smul (s : D) x
   · intro s x hx
-    exact h (s : D) s.2 x (by rwa [← Submonoid.smul_def])
+    exact h (s : D) s.property x (by rwa [← Submonoid.smul_def])
   · rwa [Submonoid.smul_def]
 
 /-- **Projectivity of the spreadout module over the quotient**, transported from the freeness of

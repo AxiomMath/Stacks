@@ -114,7 +114,7 @@ private theorem toSpanSingleton_injective {t : R} (ht : t ∈ nonZeroDivisors R)
 private theorem toSpanSingleton_surjective {t : R} {I : Ideal R} (hI : I = Ideal.span {t})
     (htI : t ∈ I) : Function.Surjective (LinearMap.toSpanSingleton R ↥I ⟨t, htI⟩) := by
   intro x
-  have hx : (x : R) ∈ Ideal.span {t} := hI ▸ x.2
+  have hx : (x : R) ∈ Ideal.span {t} := hI ▸ x.property
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hx
   refine ⟨c, Subtype.ext ?_⟩
   simpa only [LinearMap.toSpanSingleton_apply, SetLike.val_smul, smul_eq_mul] using hc

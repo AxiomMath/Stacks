@@ -81,6 +81,15 @@ from `dτ = 0`.
 * [Stacks Project, Tag 07IC](https://stacks.math.columbia.edu/tag/07IC)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits DividedPowers Opposite
@@ -183,7 +192,8 @@ object of the topos of `CRIS(X/S)`. -/
 theorem bigSectionsRestrict_injective : Function.Injective (bigSectionsRestrict p) := by
   intro x y hxy
   have h := (CrystallineThickening.coversTop_ι (situation p)).sections_ext
-    ⟨_, isSheaf_crystallineStructureSheaf_forget p⟩ (x := ⟨x.1, x.2⟩) (y := ⟨y.1, y.2⟩)
+    ⟨_, isSheaf_crystallineStructureSheaf_forget p⟩ (x := ⟨x.val, x.property⟩)
+        (y := ⟨y.val, y.property⟩)
     fun A => congrArg (fun t : crystallineSectionRing (situation p) => t.val (op A)) hxy
   exact Subtype.ext (congrArg Subtype.val h)
 
@@ -208,9 +218,9 @@ theorem bigSectionsRestrict_surjective : Function.Surjective (bigSectionsRestric
     rw [← hf', ← hg', op_comp, op_comp, Functor.map_comp_apply,
       Functor.map_comp_apply, ha, hb]
   refine ⟨⟨(hcomp.section_ (CrystallineThickening.coversTop_ι (situation p))
-    (isSheaf_crystallineStructureSheaf_forget p)).1,
+    (isSheaf_crystallineStructureSheaf_forget p)).val,
     (hcomp.section_ (CrystallineThickening.coversTop_ι (situation p))
-    (isSheaf_crystallineStructureSheaf_forget p)).2⟩, Subtype.ext (funext fun A => ?_)⟩
+    (isSheaf_crystallineStructureSheaf_forget p)).property⟩, Subtype.ext (funext fun A => ?_)⟩
   exact (hcomp.section_apply (CrystallineThickening.coversTop_ι (situation p))
     (isSheaf_crystallineStructureSheaf_forget p) A.unop).trans rfl
 

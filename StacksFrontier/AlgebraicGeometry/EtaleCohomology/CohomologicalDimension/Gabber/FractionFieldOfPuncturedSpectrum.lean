@@ -164,7 +164,7 @@ theorem isTorsionVanishingBound_residueField_spec_of_upTo {D : ℕ} (hn0 : 0 < n
   have hb' : Order.coheight y = b := hb
   have hdim : ringKrullDim (B ⧸ y.asIdeal) = b := by
     rw [← coheight_eq_ringKrullDim_quotient_asIdeal B y, hb']
-    all_goals rfl
+    rfl
   have hnB : IsUnit (n : B ⧸ y.asIdeal) := by
     simpa only [map_natCast] using hn.map (Ideal.Quotient.mk y.asIdeal)
   have hfrac := isTorsionVanishingBound_spec_fractionRing_of_upTo hn0 h (B ⧸ y.asIdeal) hdim hbD
@@ -282,7 +282,7 @@ theorem isTorsionVanishingBound_fractionRing_of_upTo (h : PuncturedSpectrumVanis
       (localAffineEtaleDiagram η V₀ ⋙ Scheme.Etale.forget X ⋙ Over.forget X)
       (isLimitLocalAffineCone η V₀) fun i =>
         isTorsionVanishingBound_opens_spec_of_upTo h ih B hd hpos heD hn
-          (OrderDual.ofDual i.unop).1 (OrderDual.ofDual i.unop).2.2.1
+          (OrderDual.ofDual i.unop).val (OrderDual.ofDual i.unop).property.2.1
   have : IsDomain (CommRingCat.of B) := inferInstanceAs (IsDomain B)
   exact IsTorsionVanishingBound.of_iso
     (Scheme.Spec.mapIso (specFunctionFieldIsoFractionRing (CommRingCat.of B)).op) hlim

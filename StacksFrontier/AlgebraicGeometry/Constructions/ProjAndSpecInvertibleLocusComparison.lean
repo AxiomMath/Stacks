@@ -257,7 +257,7 @@ theorem bijective_smul_chartGenerator (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜
     rw [HomogeneousLocalization.val_injective _
       ((Units.mul_left_inj (DegreeOneUnitAway.chartUnit hcb)).mp h'')]
   · obtain ⟨z, hz⟩ := RatioChart.exists_eq_awayMap_mul_coordinate hc hb hcb
-      ((awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg hd 1).symm s).2
+      ((awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg hd 1).symm s).property
     refine ⟨(AlgebraicGeometry.Proj.awayToSection 𝒜 g).hom z,
       (awayGradingEquivSectionsTwist 𝒜 (2 * m + 1) hg hd 1).symm.injective (Subtype.ext ?_)⟩
     exact (hsmul z).trans hz.symm
@@ -458,12 +458,12 @@ theorem ker_zeroSection_appLE_basicOpen_mul (hc : c ∈ 𝒜 (m + 1)) (hb : b �
     obtain ⟨p', rfl⟩ := hF.2 a'
     have h' : F (Polynomial.X * p) = F (Polynomial.X * p') := by
       rw [map_mul, map_mul, ht]; exact h
-    exact congrArg F (hX.1 (hF.1 h'))
+    exact congrArg F (hX.left (hF.1 h'))
   · obtain ⟨p, rfl⟩ := hF.2 a
     obtain ⟨p', rfl⟩ := hF.2 a'
     have h' : F (p * Polynomial.X) = F (p' * Polynomial.X) := by
       rw [map_mul, map_mul, ht]; exact h
-    exact congrArg F (hX.2 (hF.1 h'))
+    exact congrArg F (hX.right (hF.1 h'))
   · rw [hker, Polynomial.ker_evalRingHom, map_zero, sub_zero, Ideal.map_span,
       Set.image_singleton, ht]
 

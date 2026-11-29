@@ -27,7 +27,7 @@ reduced scheme this reduces the whole property to the generic points.
   at the relevant generic points.
 * `AlgebraicGeometry.geometricallyReduced_of_isGeometricallyReducedAt_genericPoints` deduces
   geometric reducedness of a reduced scheme from geometric reducedness at all generic points.
-* `AlgebraicGeometry.geometricallyReduced_iff_isSeparableExtension_functionField` characterises
+* `AlgebraicGeometry.geometricallyReduced_iff_isTranscendentalSeparable_functionField` characterises
   geometric reducedness of an integral scheme by separability of its function field.
 
 ## Implementation notes
@@ -103,7 +103,7 @@ public theorem isGeometricallyReducedAt_of_specializes
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let xU : U := ⟨x, hxU⟩
-  let x'U : U := ⟨x', hsp.mem_open U.2 hxU⟩
+  let x'U : U := ⟨x', hsp.mem_open U.is_open' hxU⟩
   let R := Γ(X, U)
   let p : Ideal R := (hU.primeIdealOf xU).asIdeal
   let q : Ideal R := (hU.primeIdealOf x'U).asIdeal
@@ -157,7 +157,7 @@ private lemma mem_genericPoints_of_primeIdealOf_mem_minimalPrimes {X : Scheme.{u
     (y : X) ∈ genericPoints X := by
   let e : U ≃ₜ PrimeSpectrum Γ(X, U) := Scheme.homeoOfIso hU.isoSpec
   refine mem_genericPoints_of_forall_generalization_eq _ fun z hz ↦ ?_
-  let zU : U := ⟨z, hz.mem_open U.2 y.2⟩
+  let zU : U := ⟨z, hz.mem_open U.is_open' y.property⟩
   have hs : hU.primeIdealOf zU ⤳ hU.primeIdealOf y :=
     ((subtype_specializes_iff zU y).mpr hz).map e.continuous
   have hle : (hU.primeIdealOf zU).asIdeal ≤ (hU.primeIdealOf y).asIdeal :=
@@ -324,10 +324,10 @@ public lemma geometricallyReduced_of_isGeometricallyReducedAt_genericPoints
 
 /-! ### The function field of an integral scheme -/
 
-private lemma isSeparableExtension_congr {k K : Type u} [Field k] [Field K]
+private lemma isTranscendentalSeparable_congr {k K : Type u} [Field k] [Field K]
     (a b : Algebra k K) (h : a = b) :
-    (@Algebra.IsSeparableExtension k K inferInstance inferInstance a) ↔
-      (@Algebra.IsSeparableExtension k K inferInstance inferInstance b) := by cases h; rfl
+    (@Algebra.IsTranscendentalSeparable k K inferInstance inferInstance a) ↔
+      (@Algebra.IsTranscendentalSeparable k K inferInstance inferInstance b) := by cases h; rfl
 
 /-- **Stacks Project, Tag 04KS.** An integral scheme over a field is geometrically reduced if and
 only if its function field is a separable extension of the base field. -/
@@ -336,13 +336,13 @@ only if its function field is a separable extension of the base field. -/
   ega "IV 4.6.1" "(b) ⇔ (e), special case",
   ega "IV 4.6.3",
   ega "IV 6.7.5" "partial", sga "1 X 1.1" "special case"]
-public theorem geometricallyReduced_iff_isSeparableExtension_functionField
+public theorem geometricallyReduced_iff_isTranscendentalSeparable_functionField
     {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsIntegral X] :
     letI : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
     letI : Algebra k X.functionField :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.germToFunctionField ⊤).hom.toAlgebra
-    GeometricallyReduced f ↔ Algebra.IsSeparableExtension k X.functionField := by
+    GeometricallyReduced f ↔ Algebra.IsTranscendentalSeparable k X.functionField := by
   let x : X := genericPoint X
   let : Nonempty (⊤ : X.Opens) := ⟨⟨genericPoint X, trivial⟩⟩
   let : Algebra k X.functionField :=
@@ -365,14 +365,14 @@ public theorem geometricallyReduced_iff_isSeparableExtension_functionField
   let : Algebra k X.functionField := stalkAlgebra
   let : ExpChar k (ringExpChar k) := inferInstance
   have hfield : Algebra.IsGeometricallyReduced k X.functionField ↔
-      Algebra.IsSeparableExtension k X.functionField :=
-    ((Algebra.isSeparableExtension_tfae k X.functionField (ringExpChar k)).out 1 4).symm
-  refine ⟨fun h ↦ (isSeparableExtension_congr statementAlgebra stalkAlgebra hAlgebra).mpr
+      Algebra.IsTranscendentalSeparable k X.functionField :=
+    ((Algebra.isTranscendentalSeparable_tfae k X.functionField (ringExpChar k)).out 1 4).symm
+  refine ⟨fun h ↦ (isTranscendentalSeparable_congr statementAlgebra stalkAlgebra hAlgebra).mpr
     (hfield.mp ((isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk f x).mp
       ((geometricallyReduced_iff_forall_isGeometricallyReducedAt f).mp h x))), fun h ↦ ?_⟩
   have hx : IsGeometricallyReducedAt f x :=
     (isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk f x).mpr
-      (hfield.mpr ((isSeparableExtension_congr statementAlgebra stalkAlgebra hAlgebra).mp h))
+      (hfield.mpr ((isTranscendentalSeparable_congr statementAlgebra stalkAlgebra hAlgebra).mp h))
   refine geometricallyReduced_of_isGeometricallyReducedAt_genericPoints f fun y hy ↦ ?_
   have hy' : y = x := by
     simpa [x, genericPoints_eq_singleton] using hy

@@ -83,7 +83,7 @@ private theorem stalkMap_ker_localized
   let q := hV.primeIdealOf ⟨z, hz⟩
   let g := (i.appLE U V hVU).hom
   have hcomap : p.asIdeal = Ideal.comap g q.asIdeal :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hz).1).symm
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hz).asIdeal).symm
   let loc := Localization.localRingHom p.asIdeal q.asIdeal g hcomap
   let hArrow := IsAffineOpen.arrowStalkMapIso i U hU V hV hVU hz
   let e₁ := (asIso hArrow.hom.left).commRingCatIsoToRingEquiv

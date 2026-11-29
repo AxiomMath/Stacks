@@ -50,12 +50,10 @@ defect, and equality forces there to be no such extra maximal ideal, whence `C �
 bijection on maximal ideals and an isomorphism on the localisations there, so that for `b ∈ B` the
 ideal `{c ∈ C | c b ∈ C}` of `C` lies in no maximal ideal of `C` and is therefore `C` itself.
 Two mismatches of shape have to be crossed to use 02MJ here, and are crossed in
-`sum_inertiaDeg_mul_ord_eq_of_finite`: 02MJ is stated with `ordInt` valued in `ℤ` and with
-`Ideal.inertiaDeg'` rather than `Ring.ord` valued in `ℕ∞` and `Ideal.inertiaDeg`, and it sums over
-a `Fintype (MaximalSpectrum B)` rather than as a `finsum`. Both orders of vanishing occurring are
-finite (`Ring.ord_ne_top` at a nonzero divisor), so the identity descends from `ℤ` to `ℕ` and
-lifts back to `ℕ∞`; every maximal ideal of `B` lies over `𝔪_A` because `B` is integral over `A`,
-which is what makes `Ideal.inertiaDeg'` and `Ideal.inertiaDeg` agree there. 02MJ also asks for the
+`sum_inertiaDeg_mul_ord_eq_of_finite`: 02MJ is stated with `ordInt` valued in `ℤ` rather than
+`Ring.ord` valued in `ℕ∞`, and it sums over a `Fintype (MaximalSpectrum B)` rather than as a
+`finsum`. Both orders of vanishing occurring are finite (`Ring.ord_ne_top` at a nonzero divisor),
+so the identity descends from `ℤ` to `ℕ` and lifts back to `ℕ∞`. 02MJ also asks for the
 localisations `B_𝔪` as `L`-algebras with `IsFractionRing` and `IsScalarTower` data; these are
 supplied by `IsLocalization.localizationAlgebraOfSubmonoidLe` along
 `𝔪.primeCompl ≤ nonZeroDivisors B`. The exact count for a finite extension is isolated as
@@ -258,7 +256,7 @@ private theorem exists_finite_subalgebra_forall_isMaximal {A B : Type*} [CommRin
     rw [map_mul, map_pow, ← happ]
     ring
   obtain ⟨c, hc⟩ := IsLocalization.exists_of_eq (M := Submonoid.powers (C.val.toRingHom g)) heq
-  obtain ⟨i, hi⟩ := c.2
+  obtain ⟨i, hi⟩ := c.property
   refine ⟨i + j, ?_⟩
   have hfinal : C.val g ^ (i + j) * b = C.val g ^ i * C.val a := by
     rw [← hi] at hc
@@ -266,7 +264,7 @@ private theorem exists_finite_subalgebra_forall_isMaximal {A B : Type*} [CommRin
       _ = C.val g ^ i * C.val a := hc
   change C.val g ^ (i + j) * b ∈ C
   rw [hfinal]
-  exact mul_mem (pow_mem g.2 i) a.2
+  exact mul_mem (pow_mem g.property i) a.property
 
 /-- The order of vanishing of an element of `C` is the same in `C_{C ∩ 𝔪}` and in `B_𝔪`. -/
 private theorem ord_localization_comap_eq {A B : Type*} [CommRing A] [CommRing B] [IsDomain B]
@@ -285,7 +283,7 @@ private theorem ord_localization_comap_eq {A B : Type*} [CommRing A] [CommRing B
   have : IsLocalization (m.comap (C.val : C →+* B)).primeCompl (Localization.AtPrime m) := by
     refine ⟨fun s => ?_, fun z => ?_, fun {c c'} h => ?_⟩
     · rw [hmap]
-      exact IsLocalization.map_units (M := m.primeCompl) _ ⟨(s : B), s.2⟩
+      exact IsLocalization.map_units (M := m.primeCompl) _ ⟨(s : B), s.property⟩
     · obtain ⟨⟨b, s⟩, hbs⟩ := IsLocalization.surj (M := m.primeCompl) z
       obtain ⟨k, hk⟩ := hgb b
       obtain ⟨j, hj⟩ := hgb (s : B)
@@ -296,7 +294,7 @@ private theorem ord_localization_comap_eq {A B : Type*} [CommRing A] [CommRing B
         rcases hm.mem_or_mem hh with h1 | h2
         · rcases hm.mem_or_mem h1 with h3 | h4
           · exact hg (hm.mem_of_pow_mem j h3)
-          · exact s.2 h4
+          · exact s.property h4
         · exact hg (hm.mem_of_pow_mem k h2)
       · rw [hmap, hmap]
         simp only [Subalgebra.coe_mul, SubmonoidClass.coe_pow, map_mul]
@@ -457,7 +455,6 @@ private theorem liesOver_maximalIdeal_of_isIntegral {A B : Type*} [CommRing A] [
   ⟨(IsLocalRing.eq_maximalIdeal
     (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) m)).symm⟩
 
-set_option linter.deprecated false in
 /-- **The norm formula for a finite extension.** For `A ⊆ B` a finite extension of domains with
 `A` local Noetherian of Krull dimension at most one, and `x` a nonzero element of `A`, the sum
 over the maximal ideals `𝔪` of `B` of `[κ(𝔪) : κ(𝔪_A)] · ord_{B_𝔪}(x)` equals `[L : K] · ord_A(x)`.
@@ -497,11 +494,6 @@ private theorem sum_inertiaDeg_mul_ord_eq_of_finite {A B : Type*} [CommRing A] [
     exact le_trans Ideal.height_le_ringKrullDim_of_isPrime
       (Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 B))
   set n := Module.finrank K L with hn
-  -- Every maximal ideal of `B` lies over `𝔪_A`, since `B` is integral over `A`.
-  have hlies : ∀ v : MaximalSpectrum B, v.asIdeal.LiesOver (IsLocalRing.maximalIdeal A) := by
-    intro v
-    have := v.isMaximal
-    exact liesOver_maximalIdeal_of_isIntegral v.asIdeal
   have hxK : algebraMap A K x ≠ 0 := fun h =>
     hx0 ((IsFractionRing.to_map_eq_zero_iff (R := A) (K := K)).mp h)
   have hy : algebraMap A L x ≠ 0 := by
@@ -545,14 +537,8 @@ private theorem sum_inertiaDeg_mul_ord_eq_of_finite {A B : Type*} [CommRing A] [
     rw [hcongr _ _ hy (he ▸ hy) he,
       ordInt_algebraMap (Localization.AtPrime v.asIdeal) _ (hbvne v) (he ▸ hy)]
     rfl
-  have hdeg : ∀ v : MaximalSpectrum B,
-      Ideal.inertiaDeg' (IsLocalRing.maximalIdeal A) v.asIdeal = v.asIdeal.inertiaDeg A := by
-    intro v
-    have h1 := hlies v
-    have h2 := v.isMaximal
-    exact Ideal.inertiaDeg'_eq_inertiaDeg _ _
   rw [hLHS] at key
-  simp only [hstep, hdeg] at key
+  simp only [hstep] at key
   have keyN : n * b = ∑ v : MaximalSpectrum B, v.asIdeal.inertiaDeg A *
       (Ring.ord (Localization.AtPrime v.asIdeal)
         (algebraMap B (Localization.AtPrime v.asIdeal) (algebraMap A B x))).toNat := by
@@ -773,7 +759,7 @@ private theorem sum_inertiaDeg_mul_ord_le_and_finite_of_eq {A B : Type*} [CommRi
             have h : ((c • d : C) : B) * b = (c : B) * ((d : B) * b) := by
               push_cast [smul_eq_mul]; ring
             rw [h]
-            exact mul_mem c.2 hd }
+            exact mul_mem c.property hd }
       have hItop : I = ⊤ := by
         by_contra hI
         obtain ⟨n, hn, hIn⟩ := Ideal.exists_le_maximal I hI
@@ -1024,13 +1010,5 @@ theorem finite_maximalSpectrum_and_ordInt_norm_eq_finsum_inertiaDeg_mul_ordInt
     fun v => Ring.krullDimLE_one_localization_atPrime_of_finite A B v.asIdeal
   rw [ord_norm_eq_sum_inertiaDeg_mul_ord A B K L hAB y hy _ rfl
     (Algebra.norm_ne_zero_iff.mpr hy), finsum_eq_sum_of_fintype]
-  refine Finset.sum_congr rfl fun v _ => ?_
-  have := v.isMaximal
-  have : v.asIdeal.LiesOver (IsLocalRing.maximalIdeal A) :=
-    ⟨(IsLocalRing.eq_maximalIdeal
-      (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) v.asIdeal)).symm⟩
-  congr 2
-  simp only [Ideal.inertiaDeg_eq_of_isMaximal (IsLocalRing.maximalIdeal A) v.asIdeal]
-  simp
 
 end

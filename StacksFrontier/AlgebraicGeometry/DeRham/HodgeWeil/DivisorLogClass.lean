@@ -276,7 +276,7 @@ theorem abelianCohomology_logarithmicDifferential_negativeTwist_eq_zero :
       (show TopCat.Sheaf AddCommGrpCat.{u} X.carrier from
         (_root_.SheafOfModules.toSheaf _).obj (logPolesFormsBase f I 1)).presheaf :=
     ⟨Stacks.Cohomology.CechOne.push Ui Φ.hom 1 z.val,
-      Stacks.Cohomology.CechOne.cechD_push Ui _ 1 z.val z.2⟩
+      Stacks.Cohomology.CechOne.cechD_push Ui _ 1 z.val z.property⟩
   let t : CechCochains.Cochain Ui
       (show TopCat.Sheaf AddCommGrpCat.{u} X.carrier from
         (_root_.SheafOfModules.toSheaf _).obj (logPolesFormsBase f I 1)).presheaf 0 :=
@@ -308,8 +308,7 @@ open AlgebraicGeometry.SheafOfModules
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule cohomologyMap)
 open Stacks.Cohomology.GlobalKunneth (baseSections)
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
   AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
@@ -425,8 +424,7 @@ section Divisor
 
 open Stacks.Cohomology.LerayLowDegree (abelianCohomology)
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
   (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)

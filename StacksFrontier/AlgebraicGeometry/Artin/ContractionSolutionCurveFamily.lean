@@ -110,8 +110,8 @@ theorem exists_curveFamily_of_isFlat (hZ : B.Contains integerBase) (s : c.Soluti
     (hWpt : FormalSpace.HasAtMostOnePoint c.W)
     (hflat : Space.IsFlat B S hS (terminal.from X)) :
     ∃ (F : CurveFamily B hZ) (hb : F.base = Over.mk (integerBaseMap B hS hZ))
-      (e : F.total.obj ≅ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).1.left),
-      e.hom ≫ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).1.hom =
+      (e : F.total.obj ≅ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).obj.left),
+      e.hom ≫ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).obj.hom =
           F.toBase.hom ≫ eqToHom (congrArg yoneda.obj hb) ∧
         ((∃ V : BigFppfOver B integerBase hZ, Nonempty (F.total ≅ schemeSpace V)) →
           ∃ U : BigFppfOver B S hS, Nonempty (X ≅ yoneda.obj U)) := by
@@ -126,16 +126,16 @@ theorem exists_curveFamily_of_isFlat (hZ : B.Contains integerBase) (s : c.Soluti
   have hsep := s.isSeparated_terminal_from hU hX'p.1 hW hft
   have hprop := s.isProper_terminal_from hX'p hsurj hsep hft
   have hfp := s.isFinitePresentation_terminal_from hX'p.2.1.2 hsurj hsep hl
-  have hdim : ∀ x : Space.points B S hS F₀.1, ∃ e : ℕ, e ≤ 1 ∧
+  have hdim : ∀ x : Space.points B S hS F₀.obj, ∃ e : ℕ, e ≤ 1 ∧
       Space.HoldsOnEveryEtaleChartAtPoint B S hS (@HasFiberDimensionAt.{u} (e : ℕ∞))
-        (terminal.from F₀.1) x :=
+        (terminal.from F₀.obj) x :=
     Space.exists_le_one_holdsOnEveryEtaleChartAtPoint_hasFiberDimensionAt s.isAlgebraicSpace_X
       (eZ.inv ≫ s.f) ((Space.isProper_isIso_comp_iff B S hS _ _).2 s.isProper_f)
       (isSurjective_iso_comp eZ.symm s.f hsurj) hZd
   let F : CurveFamily B hZ :=
     { base := Over.mk (integerBaseMap B hS hZ)
-      total := ⟨Y.1.left, Y.2⟩
-      toBase := ObjectProperty.homMk Y.1.hom
+      total := ⟨Y.obj.left, Y.property⟩
+      toBase := ObjectProperty.homMk Y.obj.hom
       flat := (holdsOnEveryEtaleChart_spaceOverIntegers_hom_iff hS hZ _ F₀).2 hflat
       proper := (isProper_spaceOverIntegers_hom_iff hS hZ F₀).2 hprop
       finitePresentation := (isFinitePresentation_spaceOverIntegers_hom_iff hS hZ F₀).2 hfp
@@ -180,8 +180,8 @@ theorem exists_curveFamily_of_solution (hZ : B.Contains integerBase) [IsAffine S
       {(Space.schemePointsHomeomorph B S hS (Space.specOver B S hS S.isoSpec.inv A hA)).symm
         (IsLocalRing.closedPoint A)}) :
     ∃ (F : CurveFamily B hZ) (hb : F.base = Over.mk (integerBaseMap B hS hZ))
-      (e : F.total.obj ≅ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).1.left),
-      e.hom ≫ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).1.hom =
+      (e : F.total.obj ≅ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).obj.left),
+      e.hom ≫ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).obj.hom =
           F.toBase.hom ≫ eqToHom (congrArg yoneda.obj hb) ∧
         ((∃ V : BigFppfOver B integerBase hZ, Nonempty (F.total ≅ schemeSpace V)) →
           ∃ U : BigFppfOver B S hS, Nonempty (X ≅ yoneda.obj U)) :=
@@ -238,8 +238,8 @@ theorem exists_curveFamily_of_solution_of_affineOver (hZ : B.Contains integerBas
       (Space.pointsToScheme B S hS (FormalSpace.affineOver B S hS hA σ) ⁻¹'
         {(IsLocalRing.closedPoint A : PrimeSpectrum A)})) :
     ∃ (F : CurveFamily B hZ) (hb : F.base = Over.mk (integerBaseMap B hS hZ))
-      (e : F.total.obj ≅ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).1.left),
-      e.hom ≫ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).1.hom =
+      (e : F.total.obj ≅ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).obj.left),
+      e.hom ≫ (spaceOverIntegers hS hZ ⟨X, s.isAlgebraicSpace_X⟩).obj.hom =
           F.toBase.hom ≫ eqToHom (congrArg yoneda.obj hb) ∧
         ((∃ V : BigFppfOver B integerBase hZ, Nonempty (F.total ≅ schemeSpace V)) →
           ∃ U : BigFppfOver B S hS, Nonempty (X ≅ yoneda.obj U)) := by

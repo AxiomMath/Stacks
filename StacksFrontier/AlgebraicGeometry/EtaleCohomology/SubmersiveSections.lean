@@ -503,7 +503,7 @@ private def globalSectionsEqOpen {S : Scheme.{u}}
     (F : Sheaf S.smallEtaleTopology (Type (max (u + 1) v)))
     (s t : (Sheaf.Γ _ _).obj F) : S.Opens :=
   ⨆ U : { U : S.Etale // F.ΓRes (Opposite.op U) s = F.ΓRes (Opposite.op U) t },
-    ⟨Set.range U.1.hom, U.1.hom.isOpenMap.isOpen_range⟩
+    ⟨Set.range U.val.hom, U.val.hom.isOpenMap.isOpen_range⟩
 
 private lemma mem_globalSectionsEqOpen_iff {S : Scheme.{u}}
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ S)
@@ -557,8 +557,8 @@ private lemma globalSectionsEqOpen_eq_top_iff {S : Scheme.{u}}
   constructor
   · intro h
     let index := { U : S.Etale // F.ΓRes (Opposite.op U) s = F.ΓRes (Opposite.op U) t }
-    let objects : index → S.Etale := fun U ↦ U.1
-    let maps : ∀ U : index, objects U ⟶ smallEtaleFinal S := fun U ↦ smallEtaleToFinal U.1
+    let objects : index → S.Etale := fun U ↦ U.val
+    let maps : ∀ U : index, objects U ⟶ smallEtaleFinal S := fun U ↦ smallEtaleToFinal U.val
     have hcover : Sieve.ofArrows objects maps ∈ S.smallEtaleTopology (smallEtaleFinal S) := by
       rw [ofArrows_mem_smallEtaleTopology_iff]
       ext x
@@ -574,7 +574,7 @@ private lemma globalSectionsEqOpen_eq_top_iff {S : Scheme.{u}}
       apply congrArg (F.obj.map a.op)
       have hs := ConcreteCategory.congr_hom (F.ΓRes_map (maps V).op) s
       have ht := ConcreteCategory.congr_hom (F.ΓRes_map (maps V).op) t
-      exact hs.trans (V.2.trans ht.symm)
+      exact hs.trans (V.property.trans ht.symm)
     exact ((isIso_iff_bijective _).mp (globalSections_res_final_isIso F)).injective heq
   · rintro rfl
     exact top_unique fun x _ ↦
@@ -1126,7 +1126,7 @@ private lemma globalSectionsEqOpen_constant_isClopen {S : Scheme.{u}}
     IsClopen (globalSectionsEqOpen _ s (constantGlobalSection S M a) : Set S) := by
   classical
   let other : S.Opens := ⨆ b : {b : M // b ≠ a},
-    globalSectionsEqOpen _ s (constantGlobalSection S M b.1)
+    globalSectionsEqOpen _ s (constantGlobalSection S M b.val)
   apply isClopen_of_disjoint_cover_open (b := (other : Set S))
   · intro y _
     have hy : y ∈ (⨆ b : M, globalSectionsEqOpen _ s
@@ -1142,7 +1142,8 @@ private lemma globalSectionsEqOpen_constant_isClopen {S : Scheme.{u}}
   · rw [Set.disjoint_left]
     intro y ha hb
     obtain ⟨b, hb⟩ := TopologicalSpace.Opens.mem_iSup.mp hb
-    exact disjoint_iff_inf_le.mp (globalSectionsEqOpen_constant_disjoint M s a b.1 (Ne.symm b.2))
+    exact disjoint_iff_inf_le.mp (globalSectionsEqOpen_constant_disjoint M s a b.val
+        (Ne.symm b.property))
       ⟨ha, hb⟩
 
 private lemma constantGlobalSection_bijective_of_connectedSpace
@@ -2340,9 +2341,9 @@ private lemma exists_smallEtaleInverseImage_local_lift
   obtain ⟨A, hA⟩ := globalSectionsEqOpen_inverseImage_descends q (hsub V) G
     ((globalSectionsSmallEtaleInverseImage q).app G
       (etaleSectionLift F V s)) second'
-  have hA' : q ⁻¹' A.1 =
+  have hA' : q ⁻¹' A.carrier =
       (globalSectionsEqOpen ((smallEtaleInverseImage p).obj H)
-        first second).1 := by
+        first second).carrier := by
     have hopen : globalSectionsEqOpen ((smallEtaleInverseImage q).obj G)
           ((globalSectionsSmallEtaleInverseImage q).app G (etaleSectionLift F V s)) second' =
         globalSectionsEqOpen ((smallEtaleInverseImage p).obj H) first second := by
@@ -2355,7 +2356,7 @@ private lemma exists_smallEtaleInverseImage_local_lift
     mem_globalSectionsEqOpen_etaleSectionLift H W _ t point b hs.symm
   have hbA : q (b.left (default : Spec (.of (SeparableClosure (X.residueField x))))) ∈ A := by
     change b.left (default : Spec (.of (SeparableClosure (X.residueField x)))) ∈
-      q ⁻¹' A.1
+      q ⁻¹' A.carrier
     rwa [hA']
   let V' : S.Etale := MorphismProperty.Over.mk ⊤ (A.ι ≫ V.hom) inferInstance
   let restriction : V' ⟶ V := MorphismProperty.Over.homMk A.ι rfl
@@ -2386,7 +2387,7 @@ private lemma exists_smallEtaleInverseImage_local_lift
       have hq' := congrArg (fun morphism : W'.left ⟶ V.left ↦ morphism y) hq
       change q (restriction'.left y) =
         A.ι ((pullback.fst V'.hom f) y) at hq'
-      exact (congrArg (fun point : V.left ↦ point ∈ A.1) hq').mpr
+      exact (congrArg (fun point : V.left ↦ point ∈ A.carrier) hq').mpr
         ((pullback.fst V'.hom f) y).property
 
 private lemma exists_preimage_of_imageSieve_mem

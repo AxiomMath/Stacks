@@ -248,7 +248,7 @@ theorem isRepresentable_picardFunctor_of_isSepClosed
       rw [hF, hφ]
       obtain ⟨eW, heW⟩ := hW ((BigFppfOver.toOver B (Spec (.of k)) hk).obj T.unop)
       rw [← heW ⟨_, hiW t⟩]
-      exact (eW ⟨_, hiW t⟩).2
+      exact (eW ⟨_, hiW t⟩).property
     · rw [hF] at hx
       obtain ⟨eW, heW⟩ := hW ((BigFppfOver.toOver B (Spec (.of k)) hk).obj T.unop)
       obtain ⟨⟨m, h, hh⟩, hm⟩ := eW.surjective ⟨_, hx⟩

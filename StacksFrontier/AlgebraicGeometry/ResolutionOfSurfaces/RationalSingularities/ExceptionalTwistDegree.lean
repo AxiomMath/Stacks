@@ -192,7 +192,7 @@ the twisting sheaf of the blowup is invertible, and invertibility passes to tens
 inverse images. -/
 local instance isInvertible_curveTwistSheaf (A : Type u) [CommRing A] [IsLocalRing A] (n : ℤ) :
     SheafOfModules.IsInvertible (exceptionalCurve A).presheaf
-      (exceptionalCurve A).ringCatSheaf.2 (curveTwistSheaf A n) :=
+      (exceptionalCurve A).ringCatSheaf.property (curveTwistSheaf A n) :=
   (inferInstance : IsInvertibleModule (exceptionalCurve A) (curveTwistSheaf A n))
 
 /-! ### `H⁰(E, 𝒪_E) = κ` and `H¹(E, 𝒪_E) = 0` -/
@@ -333,7 +333,7 @@ theorem one_le_invertibleCurveDegree_and_isRegularLocalRing_of_eq_one :
 instance isInvertible_curveTwistSheaf_situation (n : ℤ) :
     SheafOfModules.IsInvertible
       (cohenMacaulayCurveSituationExceptionalDivisor S).X.presheaf
-      (cohenMacaulayCurveSituationExceptionalDivisor S).X.ringCatSheaf.2
+      (cohenMacaulayCurveSituationExceptionalDivisor S).X.ringCatSheaf.property
       (curveTwistSheaf S.A n) :=
   (inferInstance : IsInvertibleModule (exceptionalCurve S.A) (curveTwistSheaf S.A n))
 

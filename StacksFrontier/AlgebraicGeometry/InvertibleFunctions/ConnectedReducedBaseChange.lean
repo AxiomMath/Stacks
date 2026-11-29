@@ -183,9 +183,9 @@ private theorem finite_irreducibleComponents_baseChange_algebraicClosure
         obtain ⟨s, hsne, hdecomp, horbit⟩ :=
           AlgebraicGeometry.exists_finite_single_orbit_decomposition
             (k := k) (K := Kₛ) Xover Tcomp
-        have hdecomp' : p.base ⁻¹' (Tcomp : Set X) = ⋃ V ∈ s, V.1 := by
+        have hdecomp' : p.base ⁻¹' (Tcomp : Set X) = ⋃ V ∈ s, V.val := by
           simpa [p, Xover] using hdecomp
-        let sSet : Finset (Set Xₛ) := s.attach.image fun V => V.1.1
+        let sSet : Finset (Set Xₛ) := s.attach.image fun V => V.val.val
         have hsSet : ((sSet : Finset (Set Xₛ)) : Set (Set Xₛ)).Finite := sSet.finite_toSet
         apply hsSet.subset
         rintro Z ⟨hZcomp, hZT⟩
@@ -205,7 +205,7 @@ private theorem finite_irreducibleComponents_baseChange_algebraicClosure
         have hsSetComp : (sSet : Set (Set Xₛ)) ⊆ irreducibleComponents Xₛ := by
           intro V hV
           rcases Finset.mem_image.mp hV with ⟨V', -, rfl⟩
-          exact V'.1.2
+          exact V'.val.property
         exact mem_of_subset_sUnion_irreducibleComponents
           Z hZcomp (sSet : Set (Set Xₛ)) hsSet hsSetComp hZsUnion)
   let K := AlgebraicClosure k

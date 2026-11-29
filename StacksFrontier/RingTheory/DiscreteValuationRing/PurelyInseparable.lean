@@ -402,7 +402,7 @@ private theorem irreducible_X_pow_sub_C_of_irreducible
     [Field K] [Algebra R K] [IsFractionRing R K]
     {p : ℕ} (hp : p.Prime) (π : R) (hπ : Irreducible π) :
     Irreducible (Polynomial.X ^ p - Polynomial.C (algebraMap R K π)) := by
-  apply X_pow_sub_C_irreducible_of_prime hp
+  apply irreducible_X_pow_sub_C_of_prime hp
   intro a ha
   have hai : IsIntegral R (a ^ p) := by rw [ha]; exact isIntegral_algebraMap
   obtain ⟨b, hb⟩ := IsIntegrallyClosed.exists_algebraMap_eq_of_isIntegral_pow hp.pos hai
@@ -487,7 +487,6 @@ private theorem adjoin_eq_top_of_pow_eq_uniformizer
   change (algebraMap S L x) ^ p = algebraMap R L π
   rw [← map_pow, hx, ← IsScalarTower.algebraMap_apply R S L]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_root_uniformizer_of_no_nonpower_residue
     (R S K L : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
@@ -744,7 +743,6 @@ private theorem exists_pow_eq_of_affine_pow_eq
       ((Algebra.adjoin K {y}).algebraMap_mem c))
     ((Algebra.adjoin K {y}).algebraMap_mem s)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem adjoin_tensorProduct_eq_top_of_adjoin_eq_top
     (K L M K₁ : Type*) [Field K] [Field L] [Field M] [Field K₁]
     [Algebra K L] [Algebra K M] [Algebra K K₁] [Algebra L M] [IsScalarTower K L M]
@@ -836,7 +834,8 @@ theorem exists_residueField_algEquiv_of_totallyRamified
   let : Module.Free (A ⧸ IsLocalRing.maximalIdeal A) (D ⧸ IsLocalRing.maximalIdeal D) :=
     Module.Free.of_divisionRing _ _
   have hfmax : Module.finrank (A ⧸ IsLocalRing.maximalIdeal A)
-      (D ⧸ IsLocalRing.maximalIdeal D) = 1 := by simpa using hfm
+      (D ⧸ IsLocalRing.maximalIdeal D) = 1 := by
+    simpa [Ideal.inertiaDeg_eq_of_isMaximal (IsLocalRing.maximalIdeal A)] using hfm
   have hbij := Algebra.finrank_eq_one_iff_bijective_algebraMap.mp hfmax
   exact ⟨(AlgEquiv.ofBijective
     (IsScalarTower.toAlgHom A (A ⧸ IsLocalRing.maximalIdeal A)
@@ -855,7 +854,6 @@ theorem map_maximalIdeal_comp_ringEquiv
   rw [← Ideal.map_map, hf]
   exact IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_isDiscreteValuationRing_integralClosure_of_isIntegral
     (R S T E : Type*) [CommRing R] [CommRing S] [CommRing T] [Field E]
     [Algebra R S] [Algebra R T] [Algebra R E] [Algebra S E] [Algebra T E]

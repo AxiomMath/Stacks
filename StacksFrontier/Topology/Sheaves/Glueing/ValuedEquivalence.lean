@@ -270,7 +270,7 @@ noncomputable def toSections (W : Opens X) (x : F.obj (D.gluedObj W)) : D.toGlue
   ⟨fun i => F.map (D.proj W i) x, fun i j => D.proj_trans_map_eq W x i j _ _⟩
 
 @[simp] theorem toSections_val (W : Opens X) (x : F.obj (D.gluedObj W)) (i : ι) :
-    (D.toSections W x).1 i = F.map (D.proj W i) x := rfl
+    (D.toSections W x).val i = F.map (D.proj W i) x := rfl
 
 /-- The compatible families of Stacks 00AL are the sections of the multiequalizer diagram
 underlying `D.index W`. -/
@@ -278,8 +278,8 @@ def indexSectionsEquiv (W : Opens X) :
     ((D.index W).map F).sections ≃ D.toGlueData.Sections W where
   toFun s := ⟨fun i => s.val i, fun i j =>
     (F.map_comp_apply _ _ _).symm.trans (s.property (i, j))⟩
-  invFun t := ⟨fun i => t.1 i, fun p =>
-    (F.map_comp_apply _ _ _).trans (t.2 p.1 p.2)⟩
+  invFun t := ⟨fun i => t.val i, fun p =>
+    (F.map_comp_apply _ _ _).trans (t.property p.1 p.2)⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -349,7 +349,7 @@ noncomputable def sectionsEquiv (W : Opens X) : F.obj (D.gluedObj W) ≃ D.toGlu
 
 omit [F.Faithful] in
 @[simp] theorem sectionsEquiv_apply_val (W : Opens X) (x : F.obj (D.gluedObj W)) (i : ι) :
-    (D.sectionsEquiv W x).1 i = F.map (D.proj W i) x := rfl
+    (D.sectionsEquiv W x).val i = F.map (D.proj W i) x := rfl
 
 /-- The underlying presheaf of sets of the glued `C`-valued presheaf is the presheaf of sets
 glued in Stacks 00AL. -/
@@ -409,9 +409,9 @@ variable {C : Type w} [Category.{u} C] (F : C ⥤ Type u) [HasLimits C] [Preserv
 noncomputable abbrev valuedGlueDataFunctor :
     CategoryTheory.Sheaf (Opens.grothendieckTopology X) C ⥤ ValuedGlueData F U where
   obj P :=
-    { sheaf := fun i => TopCat.Presheaf.toValuedLocalPresheaf P.1 (U i)
+    { sheaf := fun i => TopCat.Presheaf.toValuedLocalPresheaf P.obj (U i)
       isSheaf := fun i => TopCat.Presheaf.isSheaf_toLocalPresheaf
-        ((TopCat.Presheaf.isSheaf_iff_isSheaf_comp F P.1).1 P.2) (U i)
+        ((TopCat.Presheaf.isSheaf_iff_isSheaf_comp F P.obj).1 P.property) (U i)
       trans := fun _ _ _ _ _ => Iso.refl _
       trans_map := by intros; simp
       trans_trans := by intros; simp }
@@ -432,27 +432,27 @@ open covering: the presheaf of sets `Hom(E, Q(-))` is a sheaf. -/
 theorem existsUnique_hom_gluing (Q : CategoryTheory.Sheaf (Opens.grothendieckTopology X) C) (E : C)
     {κ : Type u} {V : Opens X}
     (W : κ → Opens X) (hWV : ∀ k, W k ≤ V) (hcov : V ≤ ⨆ k, W k)
-    (s : ∀ k, E ⟶ Q.1.obj (op (W k)))
-    (hs : ∀ k l, s k ≫ Q.1.map (homOfLE (inf_le_left : W k ⊓ W l ≤ W k)).op
-      = s l ≫ Q.1.map (homOfLE (inf_le_right : W k ⊓ W l ≤ W l)).op) :
-    ∃! t : E ⟶ Q.1.obj (op V), ∀ k, t ≫ Q.1.map (homOfLE (hWV k)).op = s k :=
+    (s : ∀ k, E ⟶ Q.obj.obj (op (W k)))
+    (hs : ∀ k l, s k ≫ Q.obj.map (homOfLE (inf_le_left : W k ⊓ W l ≤ W k)).op
+      = s l ≫ Q.obj.map (homOfLE (inf_le_right : W k ⊓ W l ≤ W l)).op) :
+    ∃! t : E ⟶ Q.obj.obj (op V), ∀ k, t ≫ Q.obj.map (homOfLE (hWV k)).op = s k :=
   TopCat.Presheaf.isSheaf_toLocalPresheaf
-    ((CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 (Q.2 E)) ⊤ le_top W hWV hcov s hs
+    ((CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 (Q.property E)) ⊤ le_top W hWV hcov s hs
 
 omit [HasLimits C] in
 /-- Two morphisms into a `C`-valued sheaf agreeing on the members of an open covering are
 equal. -/
 theorem hom_ext_of_cover (Q : CategoryTheory.Sheaf (Opens.grothendieckTopology X) C) {E : C}
     {κ : Type u} {V : Opens X}
-    (W : κ → Opens X) (hWV : ∀ k, W k ≤ V) (hcov : V ≤ ⨆ k, W k) {a b : E ⟶ Q.1.obj (op V)}
-    (h : ∀ k, a ≫ Q.1.map (homOfLE (hWV k)).op = b ≫ Q.1.map (homOfLE (hWV k)).op) :
+    (W : κ → Opens X) (hWV : ∀ k, W k ≤ V) (hcov : V ≤ ⨆ k, W k) {a b : E ⟶ Q.obj.obj (op V)}
+    (h : ∀ k, a ≫ Q.obj.map (homOfLE (hWV k)).op = b ≫ Q.obj.map (homOfLE (hWV k)).op) :
     a = b := by
-  have hres : ∀ k l, (a ≫ Q.1.map (homOfLE (hWV k)).op) ≫
-      Q.1.map (homOfLE (inf_le_left : W k ⊓ W l ≤ W k)).op
-        = (a ≫ Q.1.map (homOfLE (hWV l)).op) ≫
-          Q.1.map (homOfLE (inf_le_right : W k ⊓ W l ≤ W l)).op := by
+  have hres : ∀ k l, (a ≫ Q.obj.map (homOfLE (hWV k)).op) ≫
+      Q.obj.map (homOfLE (inf_le_left : W k ⊓ W l ≤ W k)).op
+        = (a ≫ Q.obj.map (homOfLE (hWV l)).op) ≫
+          Q.obj.map (homOfLE (inf_le_right : W k ⊓ W l ≤ W l)).op := by
     intro k l
-    rw [Category.assoc, Category.assoc, ← Q.1.map_comp, ← Q.1.map_comp]
+    rw [Category.assoc, Category.assoc, ← Q.obj.map_comp, ← Q.obj.map_comp]
     rfl
   obtain ⟨_, -, huniq⟩ := existsUnique_hom_gluing Q E W hWV hcov _ hres
   exact (huniq a fun _ => rfl).trans (huniq b fun k => (h k).symm).symm
@@ -478,8 +478,8 @@ restriction maps of the sheaves. -/
 theorem app_naturality {P Q : CategoryTheory.Sheaf (Opens.grothendieckTopology X) C}
     (f : (valuedGlueDataFunctor F U).obj P ⟶ (valuedGlueDataFunctor F U).obj Q) (i : ι)
     {V W : Opens X} (hV : V ≤ U i) (hWV : W ≤ V) :
-    P.1.map (homOfLE hWV).op ≫ f.app i W (hWV.trans hV)
-      = f.app i V hV ≫ Q.1.map (homOfLE hWV).op :=
+    P.obj.map (homOfLE hWV).op ≫ f.app i W (hWV.trans hV)
+      = f.app i V hV ≫ Q.obj.map (homOfLE hWV).op :=
   f.naturality i hV hWV
 
 /-- The glueing data functor is faithful: two morphisms of sheaves that agree on every open
@@ -493,16 +493,16 @@ theorem valuedGlueDataFunctor_faithful (hU : ⨆ i, U i = ⊤) :
     have hi := congrArg (fun m : ValuedGlueData.Hom _ _ => m.app i (W.unop ⊓ U i) inf_le_right) h
     change ψ.hom.app (op (W.unop ⊓ U i)) = ψ'.hom.app (op (W.unop ⊓ U i)) at hi
     rw [← ψ.hom.naturality, ← ψ'.hom.naturality]
-    exact congrArg (P.1.map _ ≫ ·) hi
+    exact congrArg (P.obj.map _ ≫ ·) hi
 
 /-- The glueing data functor is full: a family of morphisms on the `U i` agreeing on the overlaps
 glues to a morphism of sheaves, the `C`-valued analogue of Stacks 04TN. -/
 theorem valuedGlueDataFunctor_full (hU : ⨆ i, U i = ⊤) : (valuedGlueDataFunctor F U).Full where
   map_surjective {P} {Q} f := by
     -- the morphism over `V`, glued from the `f i` over the cover `V ⊓ U i`
-    have hex : ∀ V : Opens X, ∃! t : P.1.obj (op V) ⟶ Q.1.obj (op V), ∀ i,
-        t ≫ Q.1.map (homOfLE (inf_le_left : V ⊓ U i ≤ V)).op
-          = P.1.map (homOfLE (inf_le_left : V ⊓ U i ≤ V)).op ≫ f.app i (V ⊓ U i) inf_le_right :=
+    have hex : ∀ V : Opens X, ∃! t : P.obj.obj (op V) ⟶ Q.obj.obj (op V), ∀ i,
+        t ≫ Q.obj.map (homOfLE (inf_le_left : V ⊓ U i ≤ V)).op
+          = P.obj.map (homOfLE (inf_le_left : V ⊓ U i ≤ V)).op ≫ f.app i (V ⊓ U i) inf_le_right :=
       fun V => existsUnique_hom_gluing Q _ (fun i => V ⊓ U i) (fun _ => inf_le_left)
         (le_iSup_inf hU V) _ fun k l => by
           rw [Category.assoc, Category.assoc,
@@ -513,13 +513,13 @@ theorem valuedGlueDataFunctor_full (hU : ⨆ i, U i = ⊤) : (valuedGlueDataFunc
     choose t ht _ using hex
     -- `t V` restricts to `f i` over every open `Z ≤ V` contained in `U i`
     have key : ∀ (V Z : Opens X) (hZV : Z ≤ V) (i : ι) (hZ : Z ≤ U i),
-        t V ≫ Q.1.map (homOfLE hZV).op = P.1.map (homOfLE hZV).op ≫ f.app i Z hZ := by
+        t V ≫ Q.obj.map (homOfLE hZV).op = P.obj.map (homOfLE hZV).op ≫ f.app i Z hZ := by
       intro V Z hZV i hZ
       refine hom_ext_of_cover Q (fun k => Z ⊓ U k) (fun _ => inf_le_left)
         (le_iSup_inf hU Z) fun k => ?_
       have hk : Z ⊓ U k ≤ V ⊓ U k := inf_le_inf_right (U k) hZV
       rw [Category.assoc, map_homOfLE_comp,
-        ← map_homOfLE_comp Q.1 (inf_le_left : V ⊓ U k ≤ V) hk, ← Category.assoc, ht V k,
+        ← map_homOfLE_comp Q.obj (inf_le_left : V ⊓ U k ≤ V) hk, ← Category.assoc, ht V k,
         Category.assoc,
         ← app_naturality f k inf_le_right hk, ← Category.assoc, map_homOfLE_comp,
         Category.assoc, ← app_naturality f i hZ (inf_le_left : Z ⊓ U k ≤ Z), ← Category.assoc,
@@ -532,8 +532,8 @@ theorem valuedGlueDataFunctor_full (hU : ⨆ i, U i = ⊤) : (valuedGlueDataFunc
         map_homOfLE_comp, key V.unop _ _ k inf_le_right]
     · refine ValuedGlueData.Hom.ext (funext fun i => funext fun V => funext fun hV => ?_)
       have h := key V V le_rfl i hV
-      rw [show (homOfLE (le_refl V)).op = 𝟙 (op V) from Subsingleton.elim _ _, Q.1.map_id,
-        P.1.map_id, Category.comp_id, Category.id_comp] at h
+      rw [show (homOfLE (le_refl V)).op = 𝟙 (op V) from Subsingleton.elim _ _, Q.obj.map_id,
+        P.obj.map_id, Category.comp_id, Category.id_comp] at h
       exact h
 
 omit [F.ReflectsIsomorphisms] in

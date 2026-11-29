@@ -3,6 +3,8 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.ShortExact
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 public import StacksFrontier.Homology.DerivedComplete.AdicKoszulCompletion
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Derived completeness via Koszul complexes
@@ -116,7 +118,7 @@ public def coefficientKoszulGradedTower {r : ℕ} (f : Fin r → A) (p : ℤ)
 public def coefficientKoszulScalarTower {r : ℕ} (f : Fin r → A) (p : ℤ)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (S : KoszulBasis r p.natAbs) : Tower.{u, v} (A := A) :=
   Functor.ofOpSequence (X := fun _ : ℕ ↦ K⟦-p⟧) (fun _ ↦
-    (shiftFunctor _ (-p)).map ((∏ i ∈ S.1, f i) • 𝟙 K))
+    (shiftFunctor _ (-p)).map ((∏ i ∈ S.val, f i) • 𝟙 K))
 /-- The canonical projection from the graded tower to a scalar factor. -/
 public def coefficientKoszulGradedTowerπ {r : ℕ} (f : Fin r → A) (p : ℤ)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (S : KoszulBasis r p.natAbs) :
@@ -330,7 +332,7 @@ public theorem coefficientKoszulScalarMilnor_isScalarDerivedLimit {r : ℕ}
     (S : KoszulBasis r p.natAbs) :
     IsDerivedLimit (Functor.ofOpSequence
       (X := fun _ : ℕ ↦ DerivedCategory.Q.obj (K⟦-p⟧))
-      (fun _ ↦ (∏ i ∈ S.1, f i) • 𝟙 _))
+      (fun _ ↦ (∏ i ∈ S.val, f i) • 𝟙 _))
       (DerivedCategory.Q.obj
         (countableMilnorFunctor.obj (coefficientKoszulScalarTower f p K S))) := by
   simpa [IsDerivedLimit, coefficientKoszulScalarTower, CoefficientComplex,
@@ -349,10 +351,10 @@ public theorem coefficientKoszulGradedMilnor_isZero {r : ℕ} (f : Fin r → A)
     apply scalarMilnor_shift_isZero
     rw [← isDerivedCompleteAt_iff_exists_isDerivedLimit_isZero]
     apply hK
-    have hnonempty : S.1.Nonempty := Finset.card_pos.mp (by
-      rw [S.2]; exact Int.natAbs_pos.mpr (ne_of_lt hp))
+    have hnonempty : S.val.Nonempty := Finset.card_pos.mp (by
+      rw [S.property]; exact Int.natAbs_pos.mpr (ne_of_lt hp))
     obtain ⟨i, hi⟩ := hnonempty
-    rw [← Finset.mul_prod_erase S.1 f hi]
+    rw [← Finset.mul_prod_erase S.val f hi]
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, rfl⟩)
   apply IsZero.of_iso _ (coefficientKoszulGradedDerivedMilnorIso f p K)
   rw [IsZero.iff_id_eq_zero]
@@ -765,8 +767,6 @@ namespace AdicKoszul
 variable {A : Type u} [CommRing A]
 
 attribute [local instance] HasDerivedCategory.standard derivedCountableProducts
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
 open CountableMilnorTower KoszulCoefficientTower
 

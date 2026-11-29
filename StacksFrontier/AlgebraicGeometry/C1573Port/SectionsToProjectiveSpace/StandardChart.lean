@@ -103,7 +103,7 @@ theorem C1573.away_ringHom_ext_ratio {P : Type*} [CommRing P] (j : Fin (n + 1))
   · simp only [RingHom.coe_comp, Function.comp_apply,
       Stacks.AlgebraicGeometry.ProjPolyChart.chartHom_X,
       Stacks.AlgebraicGeometry.ProjPolyChart.chartCoord]
-    exact h k.1
+    exact h k.val
 
 /-- **The inclusion of a standard chart is the morphism of its ratio coordinates.** -/
 theorem C1573.chartOpen_ι_eq (j : Fin (n + 1)) :

@@ -631,10 +631,10 @@ private noncomputable def relocalizedYonedaRepresentableBy
       { toFun := fun k => ⟨⟨k.left ≫ U.hom, Over.homMk k.left rfl⟩, by
           change (k.left ≫ U.hom) ≫ g = W.hom
           simpa [Category.assoc] using k.w⟩
-        invFun := fun x => Over.homMk x.1.2.left (by
-          change x.1.2.left ≫ (U.hom ≫ g) = W.hom
-          rw [← Category.assoc, x.1.2.w]
-          exact x.2)
+        invFun := fun x => Over.homMk x.val.2.left (by
+          change x.val.2.left ≫ (U.hom ≫ g) = W.hom
+          rw [← Category.assoc, x.val.2.w]
+          exact x.property)
         left_inv := fun k => by ext; rfl
         right_inv := by
           rintro ⟨⟨ψ, k⟩, hψ⟩

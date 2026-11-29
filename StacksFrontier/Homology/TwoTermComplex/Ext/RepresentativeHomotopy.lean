@@ -21,10 +21,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
--- `homologyMap_eq_of_Q_map_eq` closes with `simpa`, which has to identify the homology
--- functor's value at a complex with `HomologicalComplex.homology` itself.
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Stacks 0ALN (4): two representatives of one derived morphism differ by a homotopy
 

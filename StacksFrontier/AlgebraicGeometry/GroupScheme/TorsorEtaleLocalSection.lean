@@ -79,49 +79,49 @@ namespace Stacks.Cohomology.Torsors
 `(f, t)` to `(f, t - f^* s)`. -/
 def prodYonedaIsoOfSection {C : Type*} [Category C] {J : GrothendieckTopology C}
     (H : Sheaf J AddCommGrpCat.{u}) (F : AbelianTorsor H)
-    (U : C) (s : F.1.presheaf.obj (op U)) :
-    yoneda.obj U ⨯ (H.obj ⋙ forget AddCommGrpCat) ≅ yoneda.obj U ⨯ F.1.presheaf := by
+    (U : C) (s : F.val.presheaf.obj (op U)) :
+    yoneda.obj U ⨯ (H.obj ⋙ forget AddCommGrpCat) ≅ yoneda.obj U ⨯ F.val.presheaf := by
   let A := yoneda.obj U ⨯ (H.obj ⋙ forget AddCommGrpCat)
-  let P := yoneda.obj U ⨯ F.1.presheaf
-  let a : A ⟶ F.1.presheaf :=
-    { app := fun V => ↾fun t => F.1.act V
+  let P := yoneda.obj U ⨯ F.val.presheaf
+  let a : A ⟶ F.val.presheaf :=
+    { app := fun V => ↾fun t => F.val.act V
         (Multiplicative.ofAdd ((prod.snd : A ⟶ _).app V t))
-        (F.1.presheaf.map ((prod.fst : A ⟶ _).app V t).op s)
+        (F.val.presheaf.map ((prod.fst : A ⟶ _).app V t).op s)
       naturality := by
         intro V W f
         ext t
-        change F.1.act W
+        change F.val.act W
           (Multiplicative.ofAdd ((prod.snd : A ⟶ _).app W (A.map f t)))
-          (F.1.presheaf.map ((prod.fst : A ⟶ _).app W (A.map f t)).op s) =
-          F.1.presheaf.map f (F.1.act V
+          (F.val.presheaf.map ((prod.fst : A ⟶ _).app W (A.map f t)).op s) =
+          F.val.presheaf.map f (F.val.act V
             (Multiplicative.ofAdd ((prod.snd : A ⟶ _).app V t))
-            (F.1.presheaf.map ((prod.fst : A ⟶ _).app V t).op s))
-        refine Eq.trans ?_ (F.1.naturality f _ _).symm
+            (F.val.presheaf.map ((prod.fst : A ⟶ _).app V t).op s))
+        refine Eq.trans ?_ (F.val.naturality f _ _).symm
         rw [NatTrans.naturality_apply (prod.snd : A ⟶ _)]
         rw [NatTrans.naturality_apply (prod.fst : A ⟶ _)]
         congr 1
-        change F.1.presheaf.map
+        change F.val.presheaf.map
           (f.unop ≫ (prod.fst : A ⟶ _).app V t).op s = _
         rw [op_comp, Functor.map_comp, ConcreteCategory.comp_apply]
         rfl }
   let d : P ⟶ H.obj ⋙ forget AddCommGrpCat :=
     { app := fun V => ↾fun t => torsorDifference H F V
         ((prod.snd : P ⟶ _).app V t)
-        (F.1.presheaf.map ((prod.fst : P ⟶ _).app V t).op s)
+        (F.val.presheaf.map ((prod.fst : P ⟶ _).app V t).op s)
       naturality := by
         intro V W f
         ext t
         change torsorDifference H F W
           ((prod.snd : P ⟶ _).app W (P.map f t))
-          (F.1.presheaf.map ((prod.fst : P ⟶ _).app W (P.map f t)).op s) =
+          (F.val.presheaf.map ((prod.fst : P ⟶ _).app W (P.map f t)).op s) =
           H.obj.map f (torsorDifference H F V
             ((prod.snd : P ⟶ _).app V t)
-            (F.1.presheaf.map ((prod.fst : P ⟶ _).app V t).op s))
+            (F.val.presheaf.map ((prod.fst : P ⟶ _).app V t).op s))
         rw [torsorDifference_naturality H F]
         rw [NatTrans.naturality_apply (prod.snd : P ⟶ _)]
         rw [NatTrans.naturality_apply (prod.fst : P ⟶ _)]
         congr 1
-        change F.1.presheaf.map
+        change F.val.presheaf.map
           (f.unop ≫ (prod.fst : P ⟶ _).app V t).op s = _
         rw [op_comp, Functor.map_comp, ConcreteCategory.comp_apply]
         rfl }
@@ -132,7 +132,7 @@ def prodYonedaIsoOfSection {C : Type*} [Category C] {J : GrothendieckTopology C}
       ext V t
       change torsorDifference H F V
         ((prod.snd : P ⟶ _).app V ((prod.lift prod.fst a).app V t))
-        (F.1.presheaf.map
+        (F.val.presheaf.map
           ((prod.fst : P ⟶ _).app V ((prod.lift prod.fst a).app V t)).op s) = _
       have hfst := ConcreteCategory.congr_hom
         (NatTrans.congr_app (prod.lift_fst (prod.fst : A ⟶ _) a) V) t
@@ -146,9 +146,9 @@ def prodYonedaIsoOfSection {C : Type*} [Category C] {J : GrothendieckTopology C}
     · simp
     · simp only [Category.assoc, prod.lift_snd, Category.id_comp]
       ext V t
-      change F.1.act V
+      change F.val.act V
         (Multiplicative.ofAdd ((prod.snd : A ⟶ _).app V ((prod.lift prod.fst d).app V t)))
-        (F.1.presheaf.map
+        (F.val.presheaf.map
           ((prod.fst : A ⟶ _).app V ((prod.lift prod.fst d).app V t)).op s) = _
       have hfst := ConcreteCategory.congr_hom
         (NatTrans.congr_app (prod.lift_fst (prod.fst : P ⟶ _) d) V) t
@@ -163,7 +163,7 @@ def prodYonedaIsoOfSection {C : Type*} [Category C] {J : GrothendieckTopology C}
 @[reassoc (attr := simp)]
 theorem prodYonedaIsoOfSection_hom_fst {C : Type*} [Category C] {J : GrothendieckTopology C}
     (H : Sheaf J AddCommGrpCat.{u}) (F : AbelianTorsor H)
-    (U : C) (s : F.1.presheaf.obj (op U)) :
+    (U : C) (s : F.val.presheaf.obj (op U)) :
     (prodYonedaIsoOfSection H F U s).hom ≫ prod.fst = prod.fst :=
   prod.lift_fst _ _
 
@@ -205,10 +205,10 @@ theorem isLocallySurjective_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMo
     (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B W hW)
-      ((Space.isTerminal_yoneda_obj_base B W hW).from F.1.presheaf) := by
+      ((Space.isTerminal_yoneda_obj_base B W hW).from F.val.presheaf) := by
   constructor
   intro U s
-  obtain ⟨S, hS, hne⟩ := F.2 U
+  obtain ⟨S, hS, hne⟩ := F.property U
   refine (BigFppfOver.topology B W hW).superset_covering ?_ hS
   intro V f hf
   obtain ⟨x⟩ := hne hf
@@ -221,12 +221,12 @@ theorem exists_fppf_section_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMo
     (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
     ∃ (V : BigFppfOver B W hW) (k : V ⟶ Over.mk (𝟙 (B.obj hW)))
-      (_ : F.1.presheaf.obj (op V)),
+      (_ : F.val.presheaf.obj (op V)),
       Flat ((BigFppfOver.toScheme B W hW).map k) ∧
       LocallyOfFinitePresentation ((BigFppfOver.toScheme B W hW).map k) ∧
       Surjective ((BigFppfOver.toScheme B W hW).map k) := by
-  obtain ⟨V, k, s, -, hfl, hlfp, hsurj⟩ := Space.exists_fppf_section F.1.isSheaf
-    ((Space.isTerminal_yoneda_obj_base B W hW).from F.1.presheaf)
+  obtain ⟨V, k, s, -, hfl, hlfp, hsurj⟩ := Space.exists_fppf_section F.val.isSheaf
+    ((Space.isTerminal_yoneda_obj_base B W hW).from F.val.presheaf)
     (isLocallySurjective_torsor_pointsSheaf B W hW G hG F)
   exact ⟨V, k, yonedaEquiv s, hfl, hlfp, hsurj⟩
 
@@ -237,20 +237,20 @@ one by the bootstrap theorem, Stacks 04S6, condition (3). -/
 theorem isAlgebraicSpace_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G]
     (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
-    IsAlgebraicSpace B W hW F.1.presheaf := by
+    IsAlgebraicSpace B W hW F.val.presheaf := by
   obtain ⟨V, k, s, hfl, hlfp, hsurj⟩ := exists_fppf_section_torsor_pointsSheaf B W hW G hG F
   let ht := Space.isTerminal_yoneda_obj_base B W hW
-  have hZ : IsAlgebraicSpace B W hW (yoneda.obj V ⨯ F.1.presheaf) :=
+  have hZ : IsAlgebraicSpace B W hW (yoneda.obj V ⨯ F.val.presheaf) :=
     Space.isAlgebraicSpace_of_iso B W hW
       (Stacks.Cohomology.Torsors.prodYonedaIsoOfSection _ F V s)
       (isAlgebraicSpace_prod B W hW (isAlgebraicSpace_yoneda B W hW V)
         (isAlgebraicSpace_pointsSheaf B W hW G hG))
-  have hsq : IsPullback (prod.snd : yoneda.obj V ⨯ F.1.presheaf ⟶ F.1.presheaf) prod.fst
-      (ht.from F.1.presheaf) (yoneda.map k) := by
+  have hsq : IsPullback (prod.snd : yoneda.obj V ⨯ F.val.presheaf ⟶ F.val.presheaf) prod.fst
+      (ht.from F.val.presheaf) (yoneda.map k) := by
     rw [ht.hom_ext (yoneda.map k) (ht.from _)]
-    exact (ht.isPullback_prod (yoneda.obj V) F.1.presheaf).flip
+    exact (ht.isPullback_prod (yoneda.obj V) F.val.presheaf).flip
   exact Space.isAlgebraicSpace_of_section_cover
-    (Space.isBootstrapAlgebraicSpaceAlongFlatSurjection B W hW) k hsq F.1.isSheaf hZ
+    (Space.isBootstrapAlgebraicSpaceAlongFlatSurjection B W hW) k hsq F.val.isSheaf hZ
     hfl hlfp hsurj
 
 /-- **A torsor under the sheaf of points of a smooth commutative group scheme is smooth over the
@@ -260,7 +260,7 @@ the projection `h_V × G → h_V`, which is smooth; smoothness is fpqc local on 
 theorem isSmooth_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [Smooth G.hom]
     (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
-    Space.IsSmooth B W hW ((Space.isTerminal_yoneda_obj_base B W hW).from F.1.presheaf) := by
+    Space.IsSmooth B W hW ((Space.isTerminal_yoneda_obj_base B W hW).from F.val.presheaf) := by
   obtain ⟨V, k, s, hfl, hlfp, hsurj⟩ := exists_fppf_section_torsor_pointsSheaf B W hW G hG F
   let ht := Space.isTerminal_yoneda_obj_base B W hW
   let T : BigFppfOver B W hW := Over.mk (𝟙 (B.obj hW))
@@ -269,7 +269,7 @@ theorem isSmooth_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [Sm
   let Gp := (pointsSheaf B W hW G hG).obj ⋙ forget AddCommGrpCat.{u}
   let Tsp : AlgebraicSpaces B W hW := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B W hW T⟩
   let Vsp : AlgebraicSpaces B W hW := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B W hW V⟩
-  let Fsp : AlgebraicSpaces B W hW := ⟨F.1.presheaf, hF⟩
+  let Fsp : AlgebraicSpaces B W hW := ⟨F.val.presheaf, hF⟩
   let f : Fsp ⟶ Tsp := ObjectProperty.homMk (ht.from _)
   let q : Vsp ⟶ Tsp := ObjectProperty.homMk (yoneda.map k)
   let P := Space.smoothMorphismProperty B W hW
@@ -277,7 +277,7 @@ theorem isSmooth_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [Sm
   have hcov : Space.IsFpqcCovering B W hW (fun _ : PUnit.{u + 2} => q.hom) :=
     Space.isFpqcCovering_of_isFppfCovering B W hW _ _
       (Space.isFppfCovering_yoneda_map B W hW (fun _ : PUnit.{u + 2} => V) (fun _ => k)
-        (fun _ => hfl) (fun _ => hlfp) (fun x => ⟨PUnit.unit, hsurj.1 x⟩))
+        (fun _ => hfl) (fun _ => hlfp) (fun x => ⟨PUnit.unit, hsurj.surj x⟩))
   -- the base change of the torsor along `V` is `h_V × G`
   let hPF := isAlgebraicSpace_prod B W hW Vsp.property hF
   let PF : AlgebraicSpaces B W hW := ⟨Vsp.obj ⨯ Fsp.obj, hPF⟩
@@ -287,10 +287,10 @@ theorem isSmooth_torsor_pointsSheaf (G : Over W) [GrpObj G] [IsCommMonObj G] [Sm
     refine IsPullback.of_map (ObjectProperty.ι _) ?_ ?_
     · apply ObjectProperty.hom_ext
       exact ht.hom_ext _ _
-    · change IsPullback (prod.snd : yoneda.obj V ⨯ F.1.presheaf ⟶ F.1.presheaf) prod.fst
-        (ht.from F.1.presheaf) (yoneda.map k)
+    · change IsPullback (prod.snd : yoneda.obj V ⨯ F.val.presheaf ⟶ F.val.presheaf) prod.fst
+        (ht.from F.val.presheaf) (yoneda.map k)
       rw [ht.hom_ext (yoneda.map k) (ht.from _)]
-      exact (ht.isPullback_prod (yoneda.obj V) F.1.presheaf).flip
+      exact (ht.isPullback_prod (yoneda.obj V) F.val.presheaf).flip
   have hsmG : Smooth ((BigFppfOver.toScheme B W hW).map
       (Over.mkIdTerminal.from (groupSchemeObj B W hW G hG))) := by
     change Smooth (B.inclusion.map (Over.mkIdTerminal.from (groupSchemeObj B W hW G hG)).left)
@@ -337,7 +337,7 @@ theorem exists_etale_section_of_torsor (G : Over W) [GrpObj G] [IsCommMonObj G] 
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) (w : W) :
     ∃ (U : BigFppfOver B W hW) (u : U.left.obj), Etale (B.inclusion.map U.hom) ∧
       IsAffine U.left.obj ∧ (B.inclusion.map U.hom).base u = w ∧
-      Nonempty (F.1.presheaf.obj (op U)) := by
+      Nonempty (F.val.presheaf.obj (op U)) := by
   classical
   let ht := Space.isTerminal_yoneda_obj_base B W hW
   let T : BigFppfOver B W hW := Over.mk (𝟙 (B.obj hW))
@@ -347,21 +347,21 @@ theorem exists_etale_section_of_torsor (G : Over W) [GrpObj G] [IsCommMonObj G] 
   obtain ⟨V, k, s, -, -, hsurj⟩ := exists_fppf_section_torsor_pointsSheaf B W hW G hG F
   -- an étale atlas of the torsor, smooth over `W`
   obtain ⟨U₀, a, hasurj, haet⟩ := hF.exists_atlas
-  have hsm : Space.IsSmooth B W hW (a ≫ ht.from F.1.presheaf) :=
+  have hsm : Space.IsSmooth B W hW (a ≫ ht.from F.val.presheaf) :=
     Space.isSmooth_comp B W hW (isAlgebraicSpace_yoneda B W hW U₀) hF
       (isAlgebraicSpace_yoneda B W hW T) a _
       (Space.isSmooth_of_isEtale B W hW hF ((Space.isEtale_iff_presheaf_of_yoneda B W hW a).2 haet))
       hsmt
   let h₀ : U₀ ⟶ T := Over.mkIdTerminal.from U₀
-  have hh : yoneda.map h₀ = a ≫ ht.from F.1.presheaf := ht.hom_ext _ _
+  have hh : yoneda.map h₀ = a ≫ ht.from F.val.presheaf := ht.hom_ext _ _
   have hU₀ : Smooth (Ts.map h₀) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B W hW Smooth.isEtaleLocalOnSourceAndTarget
       h₀).1 (hh ▸ hsm)
   -- the atlas has a point over `w`
-  obtain ⟨v, hv⟩ := hsurj.1 w
+  obtain ⟨v, hv⟩ := hsurj.surj w
   let snd := hasurj.rep.snd (yonedaEquiv.symm s)
   obtain ⟨y, hy⟩ := (show Surjective (Ts.map snd) from
-    hasurj.property_snd (yonedaEquiv.symm s)).1 v
+    hasurj.property_snd (yonedaEquiv.symm s)).surj v
   let m := hasurj.rep.fst' (yonedaEquiv.symm s)
   have hmh : m ≫ h₀ = snd ≫ k := Over.mkIdTerminal.hom_ext _ _
   have hu₀ : (Ts.map h₀).base ((Ts.map m).base y) = w := by
@@ -386,7 +386,7 @@ theorem exists_etale_section_of_torsor (G : Over W) [GrpObj G] [IsCommMonObj G] 
     change (O.ι ≫ g) ≫ B.inclusion.map U₀.hom = O.ι ≫ N.toBase
     rw [Category.assoc, ← hTs, hg])
   obtain ⟨u, hu⟩ : N.point ∈ Set.range O.ι := by rw [Scheme.Opens.range_ι]; exact hmem
-  refine ⟨U, u, this, hO, ?_, ⟨F.1.presheaf.map j.op (yonedaEquiv a)⟩⟩
+  refine ⟨U, u, this, hO, ?_, ⟨F.val.presheaf.map j.op (yonedaEquiv a)⟩⟩
   change (O.ι ≫ N.toBase) u = w
   rw [Scheme.Hom.comp_apply, hu]
   exact N.map_point

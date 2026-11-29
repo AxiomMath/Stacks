@@ -196,7 +196,7 @@ theorem hasWindowSolution_matrix {n : Type u} [Fintype n] [DecidableEq n] [IsDom
     intro v
     have h : e X * e X = 0 := by rw [← map_mul, hX, map_zero]
     have := LinearMap.congr_fun h v
-    simpa [Module.End.mul_apply] using this
+    simpa [mul_apply_eq_comp] using this
   have h := (hasWindowSolution_of_sq_eq_zero (R := R) (M := n → R) hsq).map e.symm
   rwa [e.symm_apply_apply] at h
 

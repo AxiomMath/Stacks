@@ -335,7 +335,7 @@ theorem isFiniteType_twist_subobject {T : Scheme.{u}} {K : Subobject (freeModule
       (isFinitePresentation_twist _ _ (isFinitePresentation_freeModule T))).2
   have : @Epi (SheafOfModules (projectiveSpaceOver n T).ringCatSheaf) _ _ _
       (twistMap d (quotientπ K)) := epi_twistMap _ _
-  exact Stacks.SheafOfModules.Intrinsic.isFiniteType_of_iso
+  exact Stacks.SheafOfModules.Intrinsic.isFiniteType_of_iso.{u, u, u}
     ((twistShortComplex_exact d K).fIsKernel.conePointUniqueUpToIso (kernelIsKernel _)).symm
     (Stacks.SheafOfModules.SliceFinite.isFiniteType_kernel_of_epi (twistMap d (quotientπ K)))
 

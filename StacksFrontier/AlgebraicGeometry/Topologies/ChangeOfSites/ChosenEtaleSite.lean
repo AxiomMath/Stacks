@@ -276,12 +276,12 @@ public theorem chosenPrecoverage_eq_comap (B : BigFppfSite.{u}) (K : Precoverage
     rw [← PreZeroHypercover.presieve₀_map]
     exact hP ⟨X, E⟩ hE
   · intro hR
-    let E : PreZeroHypercover.{u + 1} X := ⟨R.uncurry, fun i => i.1.1, fun i => i.1.2⟩
+    let E : PreZeroHypercover.{u + 1} X := ⟨R.uncurry, fun i => i.val.1, fun i => i.val.2⟩
     have hE : E.presieve₀ = R := by
       funext Y g
       refine propext ⟨?_, fun hg => Presieve.ofArrows.mk (⟨⟨Y, g⟩, hg⟩ : R.uncurry)⟩
       rintro ⟨i⟩
-      exact i.2
+      exact i.property
     obtain ⟨E', hE', hCE⟩ := hrep ⟨X, E⟩ (by rwa [PreZeroHypercover.presieve₀_map, hE])
     rcases hCE with ⟨hXE, hcomb⟩
     cases hXE

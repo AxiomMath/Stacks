@@ -134,7 +134,7 @@ theorem isLocalCompleteIntersectionMorphism_isLocalAtTarget_fpqc :
     obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
       S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVW⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open hxW (f ⁻¹ᵁ W).2
+      X.isBasis_affineOpens.exists_subset_of_mem_open hxW (f ⁻¹ᵁ W).is_open'
     have _ : IsAffine (Scheme.Opens.toScheme V) := hV
     have _ : IsAffine (Scheme.Opens.toScheme W) := hW
     let g : Scheme.Opens.toScheme V ⟶ Scheme.Opens.toScheme W := f.resLE W V hVW

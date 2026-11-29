@@ -113,7 +113,7 @@ theorem inv_comp_map_ringModuleMap
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj F).map
     (ringModuleMap X φ)).val.app V z) h1).trans ?_
   refine h2.trans ?_
-  refine Eq.trans ?_ ((tensorUnitMap φ F).2 V x).symm
+  refine Eq.trans ?_ ((tensorUnitMap φ F).property V x).symm
   dsimp only [Stacks.Sheaves.FlatNeighbourhood.tensorUnitSection]
   congr 1
   rw [show Stacks.Sheaves.FlatNeighbourhood.restrictedOne φ V = (φ.hom.app V).hom 1 from

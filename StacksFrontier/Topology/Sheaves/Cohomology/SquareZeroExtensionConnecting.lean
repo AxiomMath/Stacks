@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Topology.Sheaves.Cohomology.SquareZeroExtensionBoundaryDerivation
 public import StacksFrontier.Topology.Sheaves.Cohomology.CechToCohomology.DerivedBoundaryCocycle
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
 
 /-!
 # The boundary map of a square-zero extension of sheaves of rings: Stacks 0B8S
@@ -51,6 +52,10 @@ two use the same sign convention (the Čech coboundary of the local lifts).
 * [Stacks Project, Tag 02AP](https://stacks.math.columbia.edu/tag/02AP)
 * [Stacks Project, Tag 05TE](https://stacks.math.columbia.edu/tag/05TE)
 -/
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -171,7 +176,7 @@ cohomology** (Stacks 02AP): both send a global section of `O` to the class of th
 of differences of its local lifts. -/
 theorem boundary_eq_connecting (E : SquareZeroKernel.{u, u} O'.presheaf O.presheaf I)
     (f : ToType (O.presheaf.obj (op (⊤ : Opens X)))) : E.boundary f = E.connecting f := by
-  rw [boundary, connecting]
+  unfold boundary connecting
   exact (Stacks.Cohomology.CechOne.rightDerivedPlusδ_toRightDerivedZero E.shortComplex
     E.shortExact f (E.boundaryCover f) (E.boundaryCover_iSup f) (E.liftCochain f)
     (E.π_liftCochain f) (E.boundaryCocycle f) fun j => congrFun (E.push_boundaryCocycle f) j).symm

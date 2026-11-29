@@ -223,8 +223,7 @@ private lemma polynomial_mulX_injective :
     Function.Injective (mulXLinear (R := R)) := by
   intro p q h
   change Polynomial R at p q
-  apply Polynomial.ext
-  intro n
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun n => ?_
   have := congrArg (fun f : Polynomial R => f.coeff (n + 1)) h
   change (Polynomial.X * (p : Polynomial R)).coeff (n + 1) =
     (Polynomial.X * (q : Polynomial R)).coeff (n + 1) at this

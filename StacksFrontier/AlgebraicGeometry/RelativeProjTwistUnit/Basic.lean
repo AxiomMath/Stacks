@@ -118,8 +118,6 @@ namespace Stacks.AlgebraicGeometry.RelativeProjTwistUnit
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 section Absolute
 
@@ -249,9 +247,9 @@ is invertible because the zeroth twist on an absolute Proj is its structure shea
 theorem isIso_oneHom (D : TwistData A) :
     IsIso (SheafOfModules.GradedAlgebra.oneHom D.algebra) :=
   Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict _
-    (fun U : S.affineOpens => (relativeProj A).toBase ⁻¹ᵁ (U.1 : S.Opens))
+    (fun U : S.affineOpens => (relativeProj A).toBase ⁻¹ᵁ (U.val : S.Opens))
     (RelativeProjTwistGlue.iSup_toBase_preimage_eq_top (relativeProj A))
-    (fun i => isIso_restrict_preimage_oneHom D i.1 i.2)
+    (fun i => isIso_restrict_preimage_oneHom D i.val i.property)
 
 /-- **The degree-zero piece of the graded algebra of twists is the structure sheaf**, as an
 isomorphism: the inverse of the unit. This is the shape the degree-zero machinery of

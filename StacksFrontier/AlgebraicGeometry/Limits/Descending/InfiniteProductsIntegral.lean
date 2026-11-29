@@ -162,8 +162,8 @@ theorem isIntegralHom_product {I : Type u} (S : Scheme.{u})
   let hcV := isLimitOpensCone D' c' hc' J₀ V
   have hStage (J : (Finset (Discrete I))ᵒᵖ) : IsIntegralHom (D.obj J).hom := by
     simpa [D, liftToFinsetObj] using
-      isIntegralHom_over_finiteProduct (fun x : J.unop => Over.mk (f x.1.as))
-        (fun x => inferInstanceAs (IsIntegralHom (f x.1.as)))
+      isIntegralHom_over_finiteProduct (fun x : J.unop => Over.mk (f x.val.as))
+        (fun x => inferInstanceAs (IsIntegralHom (f x.val.as)))
   have hMapAffine (J : Over J₀) : IsAffineHom (D'.map J.hom) := by
     have : IsAffineHom (D.obj J₀).hom := (hStage J₀).toIsAffineHom
     have hcomp : IsAffineHom ((D'.map J.hom) ≫ (D.obj J₀).hom) := by

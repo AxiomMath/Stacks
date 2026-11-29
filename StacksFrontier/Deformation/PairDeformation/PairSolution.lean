@@ -49,7 +49,7 @@ general linear group notation) and cannot be a field name.
 @[expose] public section
 
 open CategoryTheory
-open AlgebraicGeometry (RingedTopos)
+open AlgebraicGeometry (RingedSite)
 open Deformation.ToposThickening (RingedToposExtensionProblem)
 
 universe v u w v' u' w'
@@ -58,7 +58,7 @@ namespace Deformation.PairDeformation
 
 /-- The sectionwise tensor product of two modules over the structure sheaf of a ringed topos,
 as a presheaf of modules: its sections over `U` are `M(U) ⊗_{O(U)} N(U)`. -/
-public noncomputable abbrev sectionTensor {X : RingedTopos.{v, u, w}}
+public noncomputable abbrev sectionTensor {X : RingedSite.{u, v, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (M N : SheafOfModules.{w}
       ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).obj X.O)) :
@@ -69,8 +69,8 @@ public noncomputable abbrev sectionTensor {X : RingedTopos.{v, u, w}}
 the prescribed kernel `GL` of a thickening of `L`, and an `O_X`-bilinear pairing
 `μ : G ⊗ L ⟶ GL`, where `G` is the prescribed kernel of the ring part. -/
 public structure PairExtensionProblem
-    (X : RingedTopos.{v, u, w})
-    (B : RingedTopos.{v', u', w'})
+    (X : RingedSite.{u, v, w})
+    (B : RingedSite.{u', v', w'})
     [X.J.HasSheafCompose (forget RingCat.{w})]
     [B.J.HasSheafCompose (forget RingCat.{w'})]
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -88,8 +88,8 @@ public structure PairExtensionProblem
 
 namespace PairExtensionProblem
 
-variable {X : RingedTopos.{v, u, w}}
-  {B : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}}
+  {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

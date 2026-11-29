@@ -133,13 +133,13 @@ end Modules
 
 section Lisse
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {R S : Type} [CommRing R] [CommRing S] [Finite R] [Finite S] (ρ : R →+* S)
 
 /-- **`res_ρ ℱ_P ≅ ℱ_{res_ρ P}`** on Mathlib's small étale site. -/
 def lisseEtaleSheafRestrictScalarsModuleIso
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (EtaleFundamentalGroup X.1 x)) :
-    (etaleModuleRestrictScalars ρ X.1).obj ((lisseEtaleSheaf B X x S).obj P) ≅
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (EtaleFundamentalGroup X.obj x)) :
+    (etaleModuleRestrictScalars ρ X.obj).obj ((lisseEtaleSheaf B X x S).obj P) ≅
       (lisseEtaleSheaf B X x R).obj (finiteTypeContinuousModuleRestrictScalars ρ P) :=
   lisseEtaleSheafRestrictScalarsIso B X x ρ (Iso.refl _) fun _ => rfl
 
@@ -304,7 +304,7 @@ def artinSchreierPrimeTwist (p : ℕ) [Fact p.Prime] (W : Type (u + 1)) [AddComm
           rfl
         map_mul' := fun g g' => by
           refine LinearMap.ext fun v => ?_
-          rw [Module.End.mul_apply, scalarZModLinearMap_apply, scalarZModLinearMap_apply,
+          rw [mul_apply_eq_comp, scalarZModLinearMap_apply, scalarZModLinearMap_apply,
             scalarZModLinearMap_apply, map_mul, Units.val_mul, mul_smul] }
       ((isContinuous_actionOfRepresentation_iff _).2 fun v =>
         isOpen_setOf_character_smul_eq Λ χ hχ v),
@@ -350,7 +350,7 @@ theorem subsingleton_compactSupportSheafCohomology_lisseEtaleSheaf_characterTwis
         rfl
       map_mul' := fun a b => by
         refine LinearMap.ext fun v => ?_
-        rw [Module.End.mul_apply, scalarZModLinearMap_apply, scalarZModLinearMap_apply,
+        rw [mul_apply_eq_comp, scalarZModLinearMap_apply, scalarZModLinearMap_apply,
           scalarZModLinearMap_apply, mul_inv, toAdd_mul, AddChar.map_add_eq_mul, mul_smul] }
   have hfix : ∀ v : W, ∑ a : k, ρK (Multiplicative.ofAdd a) v = 0 := fun v => by
     change ∑ a : k, ψ (Multiplicative.toAdd (Multiplicative.ofAdd a)⁻¹) • v = 0

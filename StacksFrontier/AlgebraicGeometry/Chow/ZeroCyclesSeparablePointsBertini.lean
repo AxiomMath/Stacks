@@ -90,7 +90,7 @@ theorem isClosed_and_hasSeparableResidueField_of_smoothOffSupport (k : Type u) [
     have hmem : T'.subschemeι t' ∈ (T'.support : Set U.toScheme) := by
       rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨t', rfl⟩
     rw [Scheme.IdealSheafData.support_comap] at hmem
-    exact hdim _ hmem (T'.subschemeι t').2
+    exact hdim _ hmem (T'.subschemeι t').property
   have hsep := hasSeparableResidueField_of_smooth_of_relativeDimension_le_zero k
     (T'.subschemeι ≫ (U.ι ≫ p)) hrel t
   rw [← Category.assoc, hasSeparableResidueField_comp_iff] at hsep
@@ -209,20 +209,20 @@ theorem integralComplementaryCycles (k : Type u) [Field k] : IntegralComplementa
       by_cases hy : (familyCut M (prefixFamily σ j hj.le)).subschemeι
           ((cutIdeal (familyCut M (prefixFamily σ j hj.le)).subschemeι M
             (restrictedSection (familyCut M (prefixFamily σ j hj.le)) M
-              (σ ⟨j, hj⟩))).subschemeι ξ.1) ∈ I.support
+              (σ ⟨j, hj⟩))).subschemeι ξ.val) ∈ I.support
       · have hyx : (familyCut M (prefixFamily σ j hj.le)).subschemeι
             ((cutIdeal (familyCut M (prefixFamily σ j hj.le)).subschemeι M
               (restrictedSection (familyCut M (prefixFamily σ j hj.le)) M
-                (σ ⟨j, hj⟩))).subschemeι ξ.1) = x := by
+                (σ ⟨j, hj⟩))).subschemeι ξ.val) = x := by
           have : _ ∈ (I.support : Set X) := hy
           rwa [hIsupp] at this
         rw [relativeDimension_comp_closedImmersion, hyx,
           relativeDimension_eq_zero_of_isClosed (fieldChowSituation k) (fun _ _ => rfl) p x hx]
           at hrel
         obtain rfl : d = j + 1 := by omega
-        exact injective_restrictedSection_at_point M x σ hdimx hstalkT ξ.1 hyx
+        exact injective_restrictedSection_at_point M x σ hdimx hstalkT ξ.val hyx
       · exact injective_restrictedSection_of_notMem_support p I _ M (σ ⟨j, hj⟩)
-          (hsm j hj.le) (hnv j hj) ξ.1 hy
+          (hsm j hj.le) (hnv j hj) ξ.val hy
   -- the general complete intersection
   have hnot : ∀ y : X, y ∉ (⊤ : X.IdealSheafData).support := fun y h => by
     rw [Scheme.IdealSheafData.support_top] at h
@@ -238,7 +238,7 @@ theorem integralComplementaryCycles (k : Type u) [Field k] : IntegralComplementa
     refine isIteratedDivisorCut_familyCut p ⊤ M d σ' (fun y hy => absurd hy (hnot y)) hdimc' ?_
     intro j hj ξ _
     exact injective_restrictedSection_of_notMem_support p ⊤ _ M (σ' ⟨j, hj⟩)
-      (hsm' j hj.le) (hnv' j hj) ξ.1 (hnot _)
+      (hsm' j hj.le) (hnv' j hj) ξ.val (hnot _)
   -- Step 5 and Steps 7, 8
   obtain ⟨Z, ι₂, hι₂, hrange, hsplit⟩ :=
     exists_mk_cycleAssociatedToClosedSubscheme_eq_add_integralComponentAt (fieldChowSituation k) p

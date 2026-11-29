@@ -655,9 +655,9 @@ theorem relationTarget_eq_relationSource
   simp only [representingMap_app_sectionOfObj] at hv ⊢
   let K := eK.hom.functor
   let εf := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eU _ _ hv
-  have hεh : (schemeStack.{u, w} B S hS U).val.val.p.IsHomLift (𝟙 W) εf.hom.1 := εf.hom.2
+  have hεh : (schemeStack.{u, w} B S hS U).val.val.p.IsHomLift (𝟙 W) εf.hom.val := εf.hom.property
   obtain ⟨ε, hεW, -⟩ := exists_iso_isHomLift_id _
-    (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids εf.hom.1 hεh
+    (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids εf.hom.val hεh
   have e₁ : (K.obj r.x).base = W := (comparison_base h x eK r.x).trans (r.hx.trans hb)
   have e₂ : (K.obj r.y).base = W := (comparison_base h x eK r.y).trans (r.hy.trans hb)
   let τ : (CatFiberedInGroupoids.homFunctor h.hom).obj (K.obj r.x).x ≅
@@ -675,7 +675,7 @@ theorem relationTarget_eq_relationSource
   have hσh : (CatFiberedInGroupoids.homFunctor h.hom).map (σ : Aut (K.obj r.x).x).asIso.hom =
       (K.obj r.x).iso.hom ≫ (CatFiberedInGroupoids.homFunctor x.hom).map ε.hom ≫
         (K.obj r.y).iso.inv ≫ (CatFiberedInGroupoids.homFunctor h.hom).map r.iso.inv :=
-    congrArg (fun g : 𝒳.val.val.p.verticalAut _ => g.1.asIso.hom) hσ
+    congrArg (fun g : 𝒳.val.val.p.verticalAut _ => g.val.asIso.hom) hσ
   have hσL : 𝒳'.val.val.p.IsHomLift (𝟙 W) (σ : Aut (K.obj r.x).x).asIso.hom :=
     isHomLift_of_mem_verticalAut _ ((K.obj r.x).hx.trans e₁) σ
   have hrh : 𝒳'.val.val.p.IsHomLift (𝟙 W) r.iso.hom := by rw [← hb]; exact r.vertical

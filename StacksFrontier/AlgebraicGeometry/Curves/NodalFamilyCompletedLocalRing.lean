@@ -76,7 +76,7 @@ private theorem ringKrullDim_multicross_two_le_one (k : Type*) [Field k] :
   let C := multicross k 2
   let D := PowerSeries k × PowerSeries k
   let f : C →+* D :=
-    { toFun := fun c => (c.1 0, c.1 1)
+    { toFun := fun c => (c.val 0, c.val 1)
       map_zero' := rfl
       map_one' := rfl
       map_add' := by intros; rfl
@@ -220,7 +220,7 @@ private theorem adicCompletionMap_isLocalHom_of_isLocalHom
     (f : R →+* Q) [IsLocalHom f] :
     IsLocalHom (adicCompletionMap f (maximalIdeal R) (maximalIdeal Q)
       (map_maximalIdeal_le f)) := by
-  apply ((IsLocalRing.local_hom_TFAE _).out 3 1).mp
+  apply ((IsLocalRing.local_hom_tfae _).out 3 1).mp
   rw [map_maximalIdeal_adicCompletionMap, AdicCompletion.maximalIdeal_eq_map (R := Q)]
   exact Ideal.map_mono (map_maximalIdeal_le f)
 
@@ -285,7 +285,7 @@ private theorem ker_eq_of_flat_closed_fiber
       exact ⟨hzK, hz⟩
     exact Submodule.mem_sup.mpr ⟨y, hy, z, hz', hxyz⟩
   exact le_antisymm
-    (Submodule.le_of_le_smul_of_le_jacobson_bot hKfg hm hle) hI
+    (Submodule.le_of_le_smul_of_le_jacobson hKfg (hm.trans_eq Ideal.jacobson_bot) hle) hI
 
 /-- A relation `u * v - f h = ∑ f (r i) * b i` with coefficients `r i ∈ I ^ n` is corrected to
 `u', v', h'` congruent to `u, v, h` modulo `I ^ n` with `u' * v' - f h' ∈ (I B) ^ (n + 1)`. -/
@@ -499,16 +499,16 @@ private theorem exists_finsupp_relation_sum
     (f : A →+* B) (I : Ideal A) (n : ℕ) {z : B}
     (hz : z ∈ (Ideal.map f I) ^ (n + 1)) :
     ∃ c : (↥(I ^ (n + 1))) →₀ B,
-      Finsupp.linearCombination B (fun r : ↥(I ^ (n + 1)) => f r.1) c = z := by
+      Finsupp.linearCombination B (fun r : ↥(I ^ (n + 1)) => f r.val) c = z := by
   rw [← Ideal.map_pow] at hz
   rw [Ideal.map] at hz
-  have hrange : Set.range (fun r : ↥(I ^ (n + 1)) => f r.1) =
+  have hrange : Set.range (fun r : ↥(I ^ (n + 1)) => f r.val) =
       f '' (↑(I ^ (n + 1)) : Set A) := by
     ext y
     simp only [Set.mem_range, Set.mem_image]
     constructor
     · rintro ⟨r, rfl⟩
-      exact ⟨r, r.2, rfl⟩
+      exact ⟨r, r.property, rfl⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   rw [← hrange] at hz
@@ -523,7 +523,7 @@ private theorem exists_finite_relation_sum
     (f : A →+* B) (I : Ideal A) (n : ℕ) {z : B}
     (hz : z ∈ (Ideal.map f I) ^ (n + 1)) :
     ∃ s : Finset (↥(I ^ (n + 1))), ∃ b : ↥(I ^ (n + 1)) → B,
-      z = ∑ r ∈ s, f r.1 * b r := by
+      z = ∑ r ∈ s, f r.val * b r := by
   obtain ⟨c, hc⟩ := exists_finsupp_relation_sum f I n hz
   refine ⟨c.support, c, ?_⟩
   rw [← hc]
@@ -581,59 +581,60 @@ private theorem iterate_relation_mod_pow_with_close
   let State (n : ℕ) :=
     {a : RelationApprox f J n // a.xval - u₀ ∈ J ∧ a.yval - v₀ ∈ J}
   let next : ∀ n, State n → State (n + 1) := fun n s =>
-    let b := Classical.choose (step n s.1 s.2.1 s.2.2)
-    ⟨b, (Classical.choose_spec (step n s.1 s.2.1 s.2.2)).2.2.2.1,
-      (Classical.choose_spec (step n s.1 s.2.1 s.2.2)).2.2.2.2⟩
+    let b := Classical.choose (step n s.val s.property.1 s.property.2)
+    ⟨b, (Classical.choose_spec (step n s.val s.property.1 s.property.2)).2.2.2.1,
+      (Classical.choose_spec (step n s.val s.property.1 s.property.2)).2.2.2.2⟩
   let seq : ∀ n, State n := fun n => Nat.rec ⟨initial, hclose.1, hclose.2⟩
     (fun n s => next n s) n
   have hnext (n : ℕ) : seq (n + 1) = next n (seq n) := by
     simp [seq]
-  have hu : ∀ n, (seq n).1.xval - (seq (n + 1)).1.xval ∈ J ^ n := by
+  have hu : ∀ n, (seq n).val.xval - (seq (n + 1)).val.xval ∈ J ^ n := by
     intro n
-    have h := (Classical.choose_spec (step n (seq n).1 (seq n).2.1 (seq n).2.2)).1
+    have h := (Classical.choose_spec (step n (seq n).val (seq n).property.1 (seq n).property.2)).1
     rw [hnext]
     exact Ideal.pow_le_pow_right n.le_succ h
-  have hv : ∀ n, (seq n).1.yval - (seq (n + 1)).1.yval ∈ J ^ n := by
+  have hv : ∀ n, (seq n).val.yval - (seq (n + 1)).val.yval ∈ J ^ n := by
     intro n
-    have h := (Classical.choose_spec (step n (seq n).1 (seq n).2.1 (seq n).2.2)).2.1
+    have h := (Classical.choose_spec (step n (seq n).val (seq n).property.1 (seq n).property.2)).2.1
     rw [hnext]
     exact Ideal.pow_le_pow_right n.le_succ h
-  have hh : ∀ n, (seq n).1.base - (seq (n + 1)).1.base ∈ I ^ n := by
+  have hh : ∀ n, (seq n).val.base - (seq (n + 1)).val.base ∈ I ^ n := by
     intro n
-    have h := (Classical.choose_spec (step n (seq n).1 (seq n).2.1 (seq n).2.2)).2.2.1
+    have h := (Classical.choose_spec
+        (step n (seq n).val (seq n).property.1 (seq n).property.2)).2.2.1
     rw [hnext]
     exact Ideal.pow_le_pow_right n.le_succ (sub_mem_comm_iff.mp h)
   have hrel : ∀ n,
-      (seq n).1.xval * (seq n).1.yval - f (seq n).1.base ∈ J ^ n := by
+      (seq n).val.xval * (seq n).val.yval - f (seq n).val.base ∈ J ^ n := by
     intro n
-    have heq : (seq n).1.xval * (seq n).1.yval - f (seq n).1.base =
-        (seq n).1.error := by
-      rw [(seq n).1.relation]
+    have heq : (seq n).val.xval * (seq n).val.yval - f (seq n).val.base =
+        (seq n).val.error := by
+      rw [(seq n).val.relation]
       ring
     rw [heq]
-    exact Ideal.pow_le_pow_right n.le_succ (seq n).1.error_mem
+    exact Ideal.pow_le_pow_right n.le_succ (seq n).val.error_mem
   obtain ⟨uLim, vLim, hLim, huLim, hvLim, hhLim, hEq⟩ :=
     limits_of_relation_mod_pow f I J mB hJm hIleJ hJfg
-      (fun n => (seq n).1.xval) (fun n => (seq n).1.yval) (fun n => (seq n).1.base)
+      (fun n => (seq n).val.xval) (fun n => (seq n).val.yval) (fun n => (seq n).val.base)
       hu hv hh hrel
-  have hlim1 : hLim - (seq 1).1.base ∈ I := by
+  have hlim1 : hLim - (seq 1).val.base ∈ I := by
     simpa [pow_one] using hhLim 1
-  have hstep0 : (seq 1).1.base - (seq 0).1.base ∈ I := by
-    change (seq (0 + 1)).1.base - (seq 0).1.base ∈ I
+  have hstep0 : (seq 1).val.base - (seq 0).val.base ∈ I := by
+    change (seq (0 + 1)).val.base - (seq 0).val.base ∈ I
     rw [hnext 0]
     have hs :=
-      (Classical.choose_spec (step 0 (seq 0).1 (seq 0).2.1 (seq 0).2.2)).2.2.1
+      (Classical.choose_spec (step 0 (seq 0).val (seq 0).property.1 (seq 0).property.2)).2.2.1
     simpa [pow_one, next, State] using hs
-  have hseq0 : (seq 0).1.base = 0 := by
+  have hseq0 : (seq 0).val.base = 0 := by
     simpa [seq] using hInitial
   have hlim : hLim ∈ I := by
     simpa [hseq0] using I.add_mem hlim1 hstep0
   have huClose : uLim - u₀ ∈ J := by
-    rw [← sub_add_sub_cancel uLim (seq 1).1.xval u₀]
-    exact J.add_mem (by simpa [pow_one] using huLim 1) (seq 1).2.1
+    rw [← sub_add_sub_cancel uLim (seq 1).val.xval u₀]
+    exact J.add_mem (by simpa [pow_one] using huLim 1) (seq 1).property.1
   have hvClose : vLim - v₀ ∈ J := by
-    rw [← sub_add_sub_cancel vLim (seq 1).1.yval v₀]
-    exact J.add_mem (by simpa [pow_one] using hvLim 1) (seq 1).2.2
+    rw [← sub_add_sub_cancel vLim (seq 1).val.yval v₀]
+    exact J.add_mem (by simpa [pow_one] using hvLim 1) (seq 1).property.2
   exact ⟨uLim, vLim, hLim, hlim, hEq, huClose, hvClose⟩
 
 /-- If `u' ≡ u` and `v' ≡ v` modulo `J` and `𝔪_B ≤ J + (u, v)`, then `𝔪_B ≤ J + (u', v')`. -/
@@ -677,7 +678,7 @@ private theorem exists_exact_relation_of_relation_mod_ideal
       have herror' : a.error ∈ (Ideal.map f I) ^ (n + 1) := by
         simpa [hJ] using a.error_mem
       obtain ⟨s, coeff, herror⟩ := exists_finite_relation_sum f I n herror'
-      let r : ↥(I ^ (n + 1)) → A := fun i => i.1
+      let r : ↥(I ^ (n + 1)) → A := fun i => i.val
       choose a₀ b₁ b₂ e hdecomp he using fun i : ↥(I ^ (n + 1)) =>
         exists_decomposition_mod_ideal f J a.xval a.yval (coeff i) hres hmaxa
       have hrel : a.xval * a.yval - f a.base =
@@ -694,7 +695,7 @@ private theorem exists_exact_relation_of_relation_mod_ideal
         exact he i
       obtain ⟨b, hb₁, hb₂, hb₃⟩ :=
         relationApprox_step f I J hJ n a s r coeff b₁ b₂ e a₀
-          (fun i hi => i.2) hb hrel he'
+          (fun i hi => i.property) hb hrel he'
       have hcorrU : a.xval - b.xval ∈ J :=
         (Ideal.pow_le_self (by omega)) hb₁
       have hcorrV : a.yval - b.yval ∈ J :=
@@ -1311,7 +1312,7 @@ private theorem completion_quotient_equiv (R : Type*) [CommRing R] [IsLocalRing 
       Ideal.map_map, hg, ← Ideal.map_map, ← AdicCompletion.maximalIdeal_eq_map]
     exact map_maximalIdeal_of_surjective qH Ideal.Quotient.mk_surjective
   have : IsLocalHom (algebraMap Q D) :=
-    ((IsLocalRing.local_hom_TFAE g).out 3 1).mp hmax.le
+    ((IsLocalRing.local_hom_tfae g).out 3 1).mp hmax.le
   have : Module.Flat Q D := Module.Flat.of_linearEquiv
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor H I).toLinearEquiv
   have hres : Function.Bijective (ResidueField.map g) := by
@@ -1429,37 +1430,37 @@ private noncomputable def completionAlgEquiv {k C D : Type*}
 private noncomputable def openStalkAlgEquiv
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
     (U : X.Opens) (x : U) :
-    let kToStalkX : k →+* X.presheaf.stalk x.1 :=
+    let kToStalkX : k →+* X.presheaf.stalk x.val :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-        X.presheaf.germ ⊤ x.1 trivial).hom
+        X.presheaf.germ ⊤ x.val trivial).hom
     let kToStalkU : k →+* U.toScheme.presheaf.stalk x :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appTop ≫
         U.toScheme.presheaf.germ ⊤ x trivial).hom
-    letI : Algebra k (X.presheaf.stalk x.1) := kToStalkX.toAlgebra
+    letI : Algebra k (X.presheaf.stalk x.val) := kToStalkX.toAlgebra
     letI : Algebra k (U.toScheme.presheaf.stalk x) := kToStalkU.toAlgebra
-    X.presheaf.stalk x.1 ≃ₐ[k] U.toScheme.presheaf.stalk x := by
-  let kToStalkX : k →+* X.presheaf.stalk x.1 :=
+    X.presheaf.stalk x.val ≃ₐ[k] U.toScheme.presheaf.stalk x := by
+  let kToStalkX : k →+* X.presheaf.stalk x.val :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-      X.presheaf.germ ⊤ x.1 trivial).hom
+      X.presheaf.germ ⊤ x.val trivial).hom
   let kToStalkU : k →+* U.toScheme.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appTop ≫
       U.toScheme.presheaf.germ ⊤ x trivial).hom
-  letI : Algebra k (X.presheaf.stalk x.1) := kToStalkX.toAlgebra
+  letI : Algebra k (X.presheaf.stalk x.val) := kToStalkX.toAlgebra
   letI : Algebra k (U.toScheme.presheaf.stalk x) := kToStalkU.toAlgebra
   let e := (U.stalkIso x).symm.commRingCatIsoToRingEquiv
   refine { __ := e, commutes' := ?_ }
   intro c
-  have h2 : X.presheaf.germ ⊤ x.1 trivial ≫ U.ι.stalkMap x =
+  have h2 : X.presheaf.germ ⊤ x.val trivial ≫ U.ι.stalkMap x =
       U.ι.appTop ≫ U.toScheme.presheaf.germ ⊤ x trivial :=
     Scheme.Hom.germ_stalkMap U.ι ⊤ x trivial
   have h : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-        X.presheaf.germ ⊤ x.1 trivial) ≫ U.ι.stalkMap x =
+        X.presheaf.germ ⊤ x.val trivial) ≫ U.ι.stalkMap x =
       (Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appTop ≫
         U.toScheme.presheaf.germ ⊤ x trivial :=
     calc ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-            X.presheaf.germ ⊤ x.1 trivial) ≫ U.ι.stalkMap x
+            X.presheaf.germ ⊤ x.val trivial) ≫ U.ι.stalkMap x
         = (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-            (X.presheaf.germ ⊤ x.1 trivial ≫ U.ι.stalkMap x) :=
+            (X.presheaf.germ ⊤ x.val trivial ≫ U.ι.stalkMap x) :=
           (Category.assoc _ _ _).trans
             (congrArg ((Scheme.ΓSpecIso (.of k)).inv ≫ ·) (Category.assoc _ _ _))
       _ = (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
@@ -1476,8 +1477,8 @@ private noncomputable def openStalkAlgEquiv
 
 /-- A point of a subtype whose image is a closed point of the ambient space is a closed point. -/
 private theorem isClosed_singleton_of_val {X : Type*} [TopologicalSpace X] {p : X → Prop}
-    {x : Subtype p} (h : IsClosed ({x.1} : Set X)) : IsClosed ({x} : Set (Subtype p)) := by
-  have := h.preimage (continuous_subtype_val (p := p))
+    {x : Subtype p} (h : IsClosed ({x.val} : Set X)) : IsClosed ({x} : Set (Subtype p)) := by
+  have := h.preimage (continuous_subtypeVal (p := p))
   rwa [← Set.image_singleton, Set.preimage_image_eq _ Subtype.val_injective] at this
 
 /-- A point of an open subscheme `U ⊆ X` that is an ordinary double point of `X` is an ordinary
@@ -1485,26 +1486,26 @@ double point of `U`. -/
 private theorem ordinaryNode_of_open
     (k : Type u) [Field k] [IsAlgClosed k]
     (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    (U : X.Opens) (x : U) (hx : IsOrdinaryDoublePoint k X x.1) :
+    (U : X.Opens) (x : U) (hx : IsOrdinaryDoublePoint k X x.val) :
     letI : U.toScheme.Over (Spec (.of k)) := ⟨U.ι ≫ (X ↘ Spec (.of k))⟩
     IsOrdinaryDoublePoint k U.toScheme x := by
   let f := X ↘ Spec (.of k)
   let : U.toScheme.Over (Spec (.of k)) := ⟨U.ι ≫ f⟩
   have hclosed : IsClosed ({x} : Set U) := isClosed_singleton_of_val hx.1
-  let kToStalkX : k →+* X.presheaf.stalk x.1 :=
+  let kToStalkX : k →+* X.presheaf.stalk x.val :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-      X.presheaf.germ ⊤ x.1 trivial).hom
+      X.presheaf.germ ⊤ x.val trivial).hom
   let kToStalkU : k →+* U.toScheme.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appTop ≫
       U.toScheme.presheaf.germ ⊤ x trivial).hom
-  let : Algebra k (X.presheaf.stalk x.1) := kToStalkX.toAlgebra
+  let : Algebra k (X.presheaf.stalk x.val) := kToStalkX.toAlgebra
   let : Algebra k (U.toScheme.presheaf.stalk x) := kToStalkU.toAlgebra
   let e := openStalkAlgEquiv k X f U x
   have : IsLocalRing (U.toScheme.presheaf.stalk x) := e.toRingEquiv.isLocalRing
   let : Algebra k (multicross k 2) := multicrossAlgebra k 2
   have hcompletion : Nonempty
-      (AdicCompletion (maximalIdeal (X.presheaf.stalk x.1))
-        (X.presheaf.stalk x.1) ≃ₐ[k] multicross k 2) := hx.2
+      (AdicCompletion (maximalIdeal (X.presheaf.stalk x.val))
+        (X.presheaf.stalk x.val) ≃ₐ[k] multicross k 2) := hx.2
   obtain ⟨a⟩ := hcompletion
   exact ⟨hclosed, ⟨(completionAlgEquiv e).symm.trans a⟩⟩
 
@@ -1553,7 +1554,7 @@ private theorem ordinaryNode_of_iso
 /-- A point of an open subscheme `U ⊆ X` that is a node of `X` is a node of `U`. -/
 private theorem node_of_open
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    (U : X.Opens) (x : U) (hx : IsNode k X x.1) :
+    (U : X.Opens) (x : U) (hx : IsNode k X x.val) :
     letI : U.toScheme.Over (Spec (.of k)) := ⟨U.ι ≫ (X ↘ Spec (.of k))⟩
     IsNode k U.toScheme x := by
   let f := X ↘ Spec (.of k)
@@ -1597,7 +1598,7 @@ private theorem node_of_open
   have hyW : y ∈ W := by
     change p y ∈ U
     rw [hy]
-    exact x.2
+    exact x.property
   let yw : W := ⟨y, hyW⟩
   have hnodeW : IsOrdinaryDoublePoint K W.toScheme yw :=
     ordinaryNode_of_open K Y W yw hnode
@@ -1640,9 +1641,9 @@ private noncomputable def integralClosureRingEquiv
       algebraMap S (FractionRing R) := rfl
   let f : integralClosure R (FractionRing R) →+*
       integralClosure S (FractionRing S) :=
-    { toFun := fun x => ⟨eK x.1, by
-        have hx : IsIntegral R x.1 := x.2
-        exact (e.isIntegral_iff hRS (eK x.1)).mp
+    { toFun := fun x => ⟨eK x.val, by
+        have hx : IsIntegral R x.val := x.property
+        exact (e.isIntegral_iff hRS (eK x.val)).mp
           ((isIntegral_algEquiv eKR).mpr hx)⟩
       map_one' := Subtype.ext (by simp)
       map_mul' := fun _ _ => Subtype.ext (by simp)
@@ -1653,13 +1654,13 @@ private noncomputable def integralClosureRingEquiv
     apply Subtype.ext
     exact eK.injective (congrArg Subtype.val h)
   · intro y
-    let x : integralClosure R (FractionRing R) := ⟨eK.symm y.1, by
-      have hy : IsIntegral S y.1 := y.2
-      exact (e.symm.isIntegral_iff hSR (eK.symm y.1)).mp
+    let x : integralClosure R (FractionRing R) := ⟨eK.symm y.val, by
+      have hy : IsIntegral S y.val := y.property
+      exact (e.symm.isIntegral_iff hSR (eK.symm y.val)).mp
         ((isIntegral_algEquiv eKS).mpr hy)⟩
     refine ⟨x, ?_⟩
     apply Subtype.ext
-    exact eK.apply_symm_apply y.1
+    exact eK.apply_symm_apply y.val
 
 /-- The induced isomorphism of integral closures carries the image of `r : R` to the image
 of `e r`. -/
@@ -1758,18 +1759,18 @@ theorem quadraticAlgebra_split_of_ringEquiv
 /-- A point of an open subscheme `U ⊆ X` that is a split node of `X` is a split node of `U`. -/
 private theorem splitNode_of_open
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    (U : X.Opens) (x : U) (hx : IsSplitNode k X x.1) :
+    (U : X.Opens) (x : U) (hx : IsSplitNode k X x.val) :
     letI : U.toScheme.Over (Spec (.of k)) := ⟨U.ι ≫ (X ↘ Spec (.of k))⟩
     IsSplitNode k U.toScheme x := by
   let f := X ↘ Spec (.of k)
   let : U.toScheme.Over (Spec (.of k)) := ⟨U.ι ≫ f⟩
-  let kToStalkX : k →+* X.presheaf.stalk x.1 :=
+  let kToStalkX : k →+* X.presheaf.stalk x.val :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
-      X.presheaf.germ ⊤ x.1 trivial).hom
+      X.presheaf.germ ⊤ x.val trivial).hom
   let kToStalkU : k →+* U.toScheme.presheaf.stalk x :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (U.ι ≫ f).appTop ≫
       U.toScheme.presheaf.germ ⊤ x trivial).hom
-  let : Algebra k (X.presheaf.stalk x.1) := kToStalkX.toAlgebra
+  let : Algebra k (X.presheaf.stalk x.val) := kToStalkX.toAlgebra
   let : Algebra k (U.toScheme.presheaf.stalk x) := kToStalkU.toAlgebra
   let e := openStalkAlgEquiv k X f U x
   have : IsLocalRing (U.toScheme.presheaf.stalk x) := e.toRingEquiv.isLocalRing
@@ -1777,17 +1778,17 @@ private theorem splitNode_of_open
   have : IsLocalHom e.toRingEquiv.toRingHom :=
     isLocalHom_of_leftInverse e.symm e.left_inv
   have hres (c : k) :
-      eκ ((X.residue x.1).hom (kToStalkX c)) =
+      eκ ((X.residue x.val).hom (kToStalkX c)) =
         (U.toScheme.residue x).hom (kToStalkU c) := by
     change ResidueField.map e.toRingEquiv.toRingHom
-      (residue (X.presheaf.stalk x.1) (kToStalkX c)) =
+      (residue (X.presheaf.stalk x.val) (kToStalkX c)) =
       residue (U.toScheme.presheaf.stalk x) (kToStalkU c)
     rw [ResidueField.map_residue]
     exact congrArg (residue (U.toScheme.presheaf.stalk x)) (e.commutes c)
   have hbij : Function.Bijective
       ((U.toScheme.residue x).hom.comp kToStalkU) := by
     have hcomp : (U.toScheme.residue x).hom.comp kToStalkU =
-        eκ.toRingHom.comp ((X.residue x.1).hom.comp kToStalkX) := by
+        eκ.toRingHom.comp ((X.residue x.val).hom.comp kToStalkX) := by
       ext c
       exact (hres c).symm
     rw [hcomp]

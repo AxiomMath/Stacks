@@ -175,7 +175,7 @@ theorem stratumIndex_eq_of_mem (E : Finset A) (i j : {E' : Finset A // E' ⊆ E}
   refine Subtype.ext (Finset.ext fun a => ?_)
   by_cases haE : a ∈ E
   · rw [key i hi a haE, key j hj a haE]
-  · exact iff_of_false (fun h => haE (i.2 h)) (fun h => haE (j.2 h))
+  · exact iff_of_false (fun h => haE (i.property h)) (fun h => haE (j.property h))
 
 /-- The vanishing pattern of `E` at a point of `Spec A`: the elements of `E` not vanishing
 there. -/
@@ -292,11 +292,6 @@ theorem closedDiagram_hasAffineTransitions (L : StratificationLimit A) :
   have : IsAffine (L.closedDiagram.obj i) := IsAffine.of_isIso (L.closedStage i.unop).hom
   have : IsAffine (L.closedDiagram.obj j) := IsAffine.of_isIso (L.closedStage j.unop).hom
   exact isAffineHom_of_isAffine (L.closedDiagram.map f)
-
-/-- An isomorphism of schemes undoes its inverse on points. -/
-theorem schemeIso_hom_inv_base_apply {X Y : Scheme} (e : X ≅ Y) (x : Y) :
-    e.hom.base (e.inv.base x) = x := by
-  simp
 
 /-- An isomorphism of schemes is injective on points. -/
 theorem schemeIso_base_injective {X Y : Scheme} (e : X ≅ Y) :

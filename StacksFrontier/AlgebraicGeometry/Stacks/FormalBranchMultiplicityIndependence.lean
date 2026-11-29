@@ -90,7 +90,7 @@ theorem coe_formalBranchesEquivOfRingEquiv {r : ℕ}
     (e : (A : Type u) ≃+* MvPowerSeries (Fin r) A')
     (P : formalBranches D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA') :
     (formalBranchesEquivOfRingEquiv D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite hfinite' A A' hA hA'
-        e P : Ideal A) = P.1.map (MvPowerSeries.ofRingEquivC e) :=
+        e P : Ideal A) = P.val.map (MvPowerSeries.ofRingEquivC e) :=
   rfl
 
 /-- The inverse identification of formal branches is contraction along
@@ -99,7 +99,7 @@ theorem coe_formalBranchesEquivOfRingEquiv_symm {r : ℕ}
     (e : (A : Type u) ≃+* MvPowerSeries (Fin r) A')
     (Q : formalBranches D iΛ hiΛ x₀ hx₀ hfinite A hA) :
     ((formalBranchesEquivOfRingEquiv D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite hfinite' A A' hA hA'
-        e).symm Q : Ideal A') = Q.1.comap (MvPowerSeries.ofRingEquivC e) :=
+        e).symm Q : Ideal A') = Q.val.comap (MvPowerSeries.ofRingEquivC e) :=
   rfl
 
 /-- **The identification of formal branches preserves multiplicities.** For any isomorphism
@@ -110,9 +110,9 @@ theorem formalBranchMultiplicity_formalBranchesEquivOfRingEquiv {r : ℕ}
     (P : formalBranches D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA') :
     formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite A hA
         (formalBranchesEquivOfRingEquiv D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite hfinite' A A' hA
-          hA' e P).2 =
-      formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA' P.2 :=
-  MvPowerSeries.length_localization_minimalPrimesEquivOfRingEquiv e ⟨P.1, P.2⟩
+          hA' e P).property =
+      formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA' P.property :=
+  MvPowerSeries.length_localization_minimalPrimesEquivOfRingEquiv e ⟨P.val, P.property⟩
 
 /-- **Stacks 0DRC, for any two versal rings.** Let `A` and `A'` be versal rings to `𝒳` at `x₀`,
 for any two presentations of `x₀` over affine opens of `S`. After possibly swapping them there is
@@ -129,16 +129,16 @@ theorem formalBranchMultiplicity_independent :
         Spec.map (CommRingCat.ofHom (algebraMap Λ' (MvPowerSeries (Fin r) A'))) ≫ iΛ' ∧
       ∀ P, formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite A hA
           (formalBranchesEquivOfRingEquiv D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite hfinite' A A'
-            hA hA' e P).2 =
-        formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA' P.2) ∨
+            hA hA' e P).property =
+        formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA' P.property) ∨
     (∃ r : ℕ, ∃ e : (A' : Type u) ≃+* MvPowerSeries (Fin r) A,
       Spec.map (CommRingCat.ofHom e.toRingHom) ≫
           Spec.map (CommRingCat.ofHom (algebraMap Λ' A')) ≫ iΛ' =
         Spec.map (CommRingCat.ofHom (algebraMap Λ (MvPowerSeries (Fin r) A))) ≫ iΛ ∧
       ∀ P, formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' A' hA'
           (formalBranchesEquivOfRingEquiv D iΛ' hiΛ' iΛ hiΛ x₀ hx₀' hx₀ hfinite' hfinite A' A
-            hA' hA e P).2 =
-        formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite A hA P.2) := by
+            hA' hA e P).property =
+        formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite A hA P.property) := by
   rcases versalRing_powerSeries_comparison D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite hfinite' A A'
       hA hA' with ⟨r, e, he⟩ | ⟨r, e, he⟩
   · exact Or.inl ⟨r, e, he, formalBranchMultiplicity_formalBranchesEquivOfRingEquiv D iΛ hiΛ
@@ -184,8 +184,8 @@ theorem formalBranchMultiplicity_independent_of_realization
         Spec.map (CommRingCat.ofHom (MvPowerSeries.ofRingEquivC e))) ∧
       ∀ P, formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩
           (formalBranchesEquivOfRingEquiv D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite hfinite' ξ.base
-            ξ'.base ⟨ξ, rfl, hξ⟩ ⟨ξ', rfl, hξ'⟩ e P).2 =
-        formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base ⟨ξ', rfl, hξ'⟩ P.2) ∨
+            ξ'.base ⟨ξ, rfl, hξ⟩ ⟨ξ', rfl, hξ'⟩ e P).property =
+        formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base ⟨ξ', rfl, hξ'⟩ P.property) ∨
     (∃ r : ℕ, ∃ e : (ξ'.base : Type u) ≃+* MvPowerSeries (Fin r) ξ.base,
       Spec.map (CommRingCat.ofHom e.toRingHom) ≫
           Spec.map (CommRingCat.ofHom (algebraMap Λ' ξ'.base)) ≫ iΛ' =
@@ -195,8 +195,8 @@ theorem formalBranchMultiplicity_independent_of_realization
         Spec.map (CommRingCat.ofHom (MvPowerSeries.ofRingEquivC e))) ∧
       ∀ P, formalBranchMultiplicity D iΛ' hiΛ' x₀ hx₀' hfinite' ξ'.base ⟨ξ', rfl, hξ'⟩
           (formalBranchesEquivOfRingEquiv D iΛ' hiΛ' iΛ hiΛ x₀ hx₀' hx₀ hfinite' hfinite ξ'.base
-            ξ.base ⟨ξ', rfl, hξ'⟩ ⟨ξ, rfl, hξ⟩ e P).2 =
-        formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩ P.2) := by
+            ξ.base ⟨ξ', rfl, hξ'⟩ ⟨ξ, rfl, hξ⟩ e P).property =
+        formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩ P.property) := by
   rcases exists_powerSeries_comparison_realization D iΛ hiΛ iΛ' hiΛ' x₀ hx₀ hx₀' hfinite
       hfinite' ξ hξ ξ' hξ' Ry Ry' with ⟨r, e, he, hm⟩ | ⟨r, e, he, hm⟩
   · exact Or.inl ⟨r, e, he, hm, formalBranchMultiplicity_formalBranchesEquivOfRingEquiv D iΛ hiΛ

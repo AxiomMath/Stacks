@@ -72,7 +72,7 @@ theorem presheaf_subfunctorOpenChart (i : ι) :
   let k : b ⟶ Y i := (R i).homEquiv.symm ⟨_, hmem⟩
   have hk : (R i).homEquiv k = ⟨_, hmem⟩ := (R i).homEquiv.apply_symm_apply _
   have hlk {Z : BigFppfOver B S hS} (l : Z ⟶ b) :
-      ((R i).homEquiv (l ≫ k)).1 = G.obj.map (l ≫ snd).op x := by
+      ((R i).homEquiv (l ≫ k)).val = G.obj.map (l ≫ snd).op x := by
     rw [(R i).homEquiv_comp, hk]
     change G.obj.map l.op (G.obj.map snd.op x) = _
     rw [← Functor.map_comp_apply, ← op_comp]
@@ -83,24 +83,24 @@ theorem presheaf_subfunctorOpenChart (i : ι) :
     apply (Types.isPullback_iff _ _ _ _).2
     refine ⟨?_, ?_, ?_⟩
     · ext l
-      change ((R i).homEquiv (l ≫ k)).1 = ζ.app T' (l ≫ snd)
+      change ((R i).homEquiv (l ≫ k)).val = ζ.app T' (l ≫ snd)
       exact (hlk l).trans (map_yonedaEquiv ζ (l ≫ snd))
     · intro l l' h
       exact (cancel_mono snd).1 h.2
     · intro m e he
       change T'.unop ⟶ Y i at m
       change T'.unop ⟶ a at e
-      change ((R i).homEquiv m).1 = ζ.app T' e at he
-      have he' : ((R i).homEquiv m).1 = G.obj.map e.op x := he.trans (map_yonedaEquiv ζ e).symm
+      change ((R i).homEquiv m).val = ζ.app T' e at he
+      have he' : ((R i).homEquiv m).val = G.obj.map e.op x := he.trans (map_yonedaEquiv ζ e).symm
       have hrange : Set.range ((BigFppfOver.toScheme B S hS).map e) ⊆ (O : Set a.left.obj) := by
         rintro _ ⟨t, rfl⟩
-        exact (hW i a T'.unop x e).1 (he' ▸ ((R i).homEquiv m).2) t
+        exact (hW i a T'.unop x e).1 (he' ▸ ((R i).homEquiv m).property) t
       let l := openSubObjLift B S hS a O e hrange
       have hl : l ≫ snd = e := openSubObjLift_comp_openSubHom B S hS a O e hrange
       refine ⟨l, ?_, hl⟩
       apply (R i).homEquiv.injective
       apply Subtype.ext
-      change ((R i).homEquiv (l ≫ k)).1 = ((R i).homEquiv m).1
+      change ((R i).homEquiv (l ≫ k)).val = ((R i).homEquiv m).val
       rw [hlk, hl, he']
   · change _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map snd)
     rw [openSubHom_toScheme]

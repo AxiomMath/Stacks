@@ -340,7 +340,6 @@ public noncomputable def cohomologyTensorProduct
     rfl
   have hβ : g = β.hom := by
     dsimp [g, β, c, T]
-    rfl
   have hf : f ≫ α.inv = 𝟙 _ := by rw [show f = α.hom from hα, Iso.hom_inv_id]
   have hg : β.inv ≫ g = 𝟙 _ := by rw [hβ, Iso.inv_hom_id]
   calc
@@ -348,7 +347,6 @@ public noncomputable def cohomologyTensorProduct
         (f ≫ α.inv) ≫ tensorHomology P Q i j ≫ (β.inv ≫ g) := by
           dsimp [f, g]
           simp only [Category.assoc]
-          rfl
     _ = tensorCycles P Q i j ≫ (P ⊗ Q).homologyπ (i + j) := by
           simpa only [hf, hg, Category.comp_id, Category.id_comp] using
             homologyπ_tensorHomology P Q i j

@@ -250,7 +250,7 @@ theorem pointsMap_quotientStackProjection_comp_quotientStackMap
         (BasedFunctor.comp (quotientStackProjection G) (quotientStackMap φ)) =
       pointsMap C S hS _ (fibredCategory C S hS G.objects.obj).property
         (isFiberedInGroupoids_quotientStack H)
-        (BasedFunctor.comp (associatedMap C S hS φ.toGroupoidHom.mapObjects).1.hom
+        (BasedFunctor.comp (associatedMap C S hS φ.toGroupoidHom.mapObjects).val.hom
           (quotientStackProjection H)) := by
   have h1 := pointsMap_eq_of_basedNatTrans C S hS _ (fibredCategory C S hS G.objects.obj).property
     (isFiberedInGroupoids_quotientStack H)
@@ -268,7 +268,7 @@ theorem pointsMap_quotientStackProjection_comp_quotientStackMap_comp
     pointsMap C S hS _ (fibredCategory C S hS G.objects.obj).property h𝒵
         (BasedFunctor.comp (quotientStackProjection G) (BasedFunctor.comp (quotientStackMap φ) X)) =
       pointsMap C S hS _ (fibredCategory C S hS G.objects.obj).property h𝒵
-        (BasedFunctor.comp (associatedMap C S hS φ.toGroupoidHom.mapObjects).1.hom
+        (BasedFunctor.comp (associatedMap C S hS φ.toGroupoidHom.mapObjects).val.hom
           (BasedFunctor.comp (quotientStackProjection H) X)) := by
   funext z
   have h := congrFun (pointsMap_quotientStackProjection_comp_quotientStackMap φ) z
@@ -277,7 +277,7 @@ theorem pointsMap_quotientStackProjection_comp_quotientStackMap_comp
     (BasedFunctor.comp (quotientStackProjection G) (quotientStackMap φ)) X z
   have e2 := pointsMap_comp C S hS _ (fibredCategory C S hS G.objects.obj).property
     (isFiberedInGroupoids_quotientStack H) h𝒵
-    (BasedFunctor.comp (associatedMap C S hS φ.toGroupoidHom.mapObjects).1.hom
+    (BasedFunctor.comp (associatedMap C S hS φ.toGroupoidHom.mapObjects).val.hom
       (quotientStackProjection H)) X z
   rw [h] at e1
   exact e1.symm.trans e2

@@ -121,7 +121,7 @@ include hu in
 /-- The map from the local ring at `(x)` to `k(u)`. -/
 def stalkToAdjoin : stalkAt k (originPoint k) →+* IntermediateField.adjoin k {u} :=
   IsLocalization.lift (M := (originPoint k).asIdeal.primeCompl) (g := polyToAdjoin u) fun r ↦
-    isUnit_polyToAdjoin hu fun h0 ↦ r.2 (h0 ▸ Ideal.zero_mem _)
+    isUnit_polyToAdjoin hu fun h0 ↦ r.property (h0 ▸ Ideal.zero_mem _)
 
 /-- `stalkToAdjoin hu` extends `polyToAdjoin u` along `k[x] → k[x]_{(x)}`. -/
 theorem stalkToAdjoin_algebraMap (r : k[X]) :
@@ -142,7 +142,7 @@ theorem isFractionRing_stalkToAdjoin :
       (Ideal.primeCompl_le_nonZeroDivisors (originPoint k).asIdeal)).eq_iff,
       (polyToAdjoin_injective hu).eq_iff]
   refine IsFractionRing.of_field _ _ fun z ↦ ?_
-  obtain ⟨r, r', hrr'⟩ := (IntermediateField.mem_adjoin_simple_iff k (z : Ω)).mp z.2
+  obtain ⟨r, r', hrr'⟩ := (IntermediateField.mem_adjoin_simple_iff k (z : Ω)).mp z.property
   refine ⟨algebraMap k[X] _ r, algebraMap k[X] _ r', Subtype.ext ?_⟩
   change (z : Ω) = (stalkToAdjoin hu (algebraMap k[X] _ r) : Ω) /
     (stalkToAdjoin hu (algebraMap k[X] _ r') : Ω)
@@ -196,7 +196,7 @@ theorem finiteDimensional_isSeparable_of_pow {k Ω : Type*} [Field k] [Finite k]
     intro x
     refine Algebra.adjoin_induction (p := fun y _ ↦ y ∈ IntermediateField.adjoin E S)
       (fun y hy ↦ ?_) (fun f ↦ ?_) (fun _ _ _ _ ha hb ↦ add_mem ha hb)
-      (fun _ _ _ _ ha hb ↦ mul_mem ha hb) x.2
+      (fun _ _ _ _ ha hb ↦ mul_mem ha hb) x.property
     · rw [Set.mem_singleton_iff.mp hy]
       exact IntermediateField.subset_adjoin E S (Or.inr rfl)
     · exact IntermediateField.subset_adjoin E S (Or.inl ⟨f, rfl⟩)
@@ -250,7 +250,7 @@ theorem isIntegral_of_mem_localizationSubalgebra {O : Type*} [CommRing O] [IsLoc
     intro x
     refine Algebra.adjoin_induction (p := fun y _ ↦ _root_.IsIntegral O y)
       (fun y hy ↦ ?_) (fun f ↦ hF f) (fun _ _ _ _ ha hb ↦ ha.add hb)
-      (fun _ _ _ _ ha hb ↦ ha.mul hb) x.2
+      (fun _ _ _ _ ha hb ↦ ha.mul hb) x.property
     rw [Set.mem_singleton_iff.mp hy]
     exact IsIntegral.of_pow (Nat.pos_of_ne_zero he) (hπs ▸ isIntegral_algebraMap)
   obtain ⟨a, b, hb, rfl⟩ := hw
@@ -309,7 +309,7 @@ section Generic
 def fieldInclusion {k F Ω : Type*} [Field k] [Field F] [Field Ω] [Algebra k Ω] [Algebra F Ω]
     {K : IntermediateField k Ω} {K'' : IntermediateField F Ω} (h : ∀ z ∈ K, z ∈ K'') :
     K →+* K'' where
-  toFun z := ⟨z, h z z.2⟩
+  toFun z := ⟨z, h z z.property⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -434,7 +434,7 @@ theorem formallyUnramified_localAtGen {O K L : Type u} [CommRing O] [IsDomain O]
     exact Ideal.mem_span_singleton_self _
   have hint : ∀ w : localAtGen hs, _root_.IsIntegral O (algebraMap (localAtGen hs) K'' w) :=
     fun w ↦ isIntegral_of_mem_localizationSubalgebra hs hπmem he0 hπs hF
-      ((mem_localAtGen hs).mp w.2)
+      ((mem_localAtGen hs).mp w.property)
   have : IsScalarTower (localAtGen hs) K'' N := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have hUnr := Abhyankar.isUnramifiedWithRespectTo_of_tensor htame (Nat.pos_of_ne_zero he0) hdiv
     hint π hπ _ hϖ hπϖ t ht htF
@@ -464,8 +464,8 @@ theorem isUnramifiedAt_of_formallyUnramified_localAtGen {F K'' N : Type*} [Field
   have hM : ∀ m ∈ (Ideal.span {adjoinGen F s}).primeCompl,
       algebraMap (Algebra.adjoin F {s}) N m ≠ 0 := fun m hm h0 ↦
     coe_ne_zero_of_mem_primeCompl hm ((algebraMap K'' N).injective (h0.trans (map_zero _).symm))
-  have : IsScalarTower (Algebra.adjoin F {s}) (localAtGen hs) N :=
-    IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have :=
+    IsScalarTower.subalgebra' (R := Algebra.adjoin F {s}) (S := K'') (A := N) (localAtGen hs)
   exact isUnramifiedAt_of_isLocalization_integralClosure (Rf := localAtGen hs) _ hM P hdisj
 
 set_option maxHeartbeats 1600000 in
@@ -568,7 +568,7 @@ theorem isUnramifiedAt_of_abhyankar {k Ω : Type u} [Field k] [Finite k] [Field 
     rw [eval₂_map, hkO'', ← aeval_def, aeval_algebraMap_apply, minpoly.aeval, map_zero]
   -- the map `L ⊗_K K'' → N`
   let fL : L →ₐ[K] N :=
-    { toFun := fun z ↦ ⟨z, hLN z z.2⟩
+    { toFun := fun z ↦ ⟨z, hLN z z.property⟩
       map_one' := rfl
       map_mul' := fun _ _ ↦ rfl
       map_zero' := rfl
@@ -584,12 +584,12 @@ theorem isUnramifiedAt_of_abhyankar {k Ω : Type u} [Field k] [Finite k] [Field 
       ext z
       constructor
       · rintro ⟨_, ⟨l, rfl⟩, rfl⟩
-        exact l.2
+        exact l.property
       · intro hz
         exact ⟨⟨z, hLN z hz⟩, ⟨⟨z, hz⟩, rfl⟩, rfl⟩
     have hy : (y : Ω) ∈ (Algebra.adjoin K'' (Set.range fL)).map N.val := by
       rw [hmap]
-      exact hNgen y y.2
+      exact hNgen y y.property
     obtain ⟨y', hy', hyy'⟩ := hy
     rwa [← Subtype.ext hyy']
   let t := Algebra.TensorProduct.productMap fL (IsScalarTower.toAlgHom K K'' N)
@@ -633,7 +633,7 @@ theorem isUnramifiedAt_of_abhyankar_of_cover {k Ω : Type u} [Field k] [Finite k
   subst hN hse
   have hKK'' : ∀ z ∈ K, z ∈ K'' := fun z hz ↦
     (IntermediateField.adjoin_simple_le_iff.mpr
-      (show (s : Ω) ^ e ∈ K''.restrictScalars k from pow_mem s.2 e)) (hKu z hz)
+      (show (s : Ω) ^ e ∈ K''.restrictScalars k from pow_mem s.property e)) (hKu z hz)
   obtain ⟨hNfd, hNsep, hNint⟩ :=
     cover_adjoin_facts φ ψ hfin hfu ((fieldInclusion hKK'').comp g) fun z ↦ hg z
   have hψN : ∀ c, ψ c ∈ IntermediateField.adjoin K'' (Set.range ψ) := fun c ↦
@@ -642,7 +642,7 @@ theorem isUnramifiedAt_of_abhyankar_of_cover {k Ω : Type u} [Field k] [Finite k
     (IntermediateField.adjoin K'' (Set.range ψ)).algebraMap_mem (⟨z, hKK'' z hz⟩ : K'')
   let N' : IntermediateField K Ω :=
     { (IntermediateField.adjoin K'' (Set.range ψ)).toSubfield with
-      algebraMap_mem' := fun c ↦ hKN c c.2 }
+      algebraMap_mem' := fun c ↦ hKN c c.property }
   have hLN : L ≤ N' := hL ▸ IntermediateField.adjoin_le_iff.mpr (Set.range_subset_iff.mpr hψN)
   have hNgen : ∀ y ∈ IntermediateField.adjoin K'' (Set.range ψ),
       y ∈ Algebra.adjoin K'' (L : Set Ω) := by
@@ -673,8 +673,6 @@ theorem ringChar_residue_originPoint :
 
 variable [Finite k]
 
-set_option maxHeartbeats 1600000 in
--- long proof through towers of intermediate fields, integral closures and localizations
 /-- **Abhyankar's lemma at the boundary point `(x)`.** For a finite unramified cover of
 `𝐆_{m,k}` tame at `(x)` and a point of it over `x ↦ u`, there is `E₀` prime to `q` such that at
 every Kummer level `s^e = u` with `E₀ ∣ e` and `q ∤ e`, the integral closure of `F[s]` in
@@ -739,13 +737,13 @@ theorem exists_forall_isUnramifiedAt_of_tame (φ : Ring k →+* C) (hfin : φ.Fi
   have : Algebra.IsIntegral O (integralClosure O L) := inferInstance
   have : Fintype k := Fintype.ofFinite k
   set E₀ : ℕ := ∏ P : (maximalIdeal O).primesOver (integralClosure O L),
-    Ideal.ramificationIdx' (maximalIdeal O) P.1
+    Ideal.ramificationIdx' (maximalIdeal O) P.val
   have hp : (ringChar k).Prime := by
     obtain ⟨p, hchar, n, hp, -⟩ := FiniteField.card' k
     rw [ringChar.eq k p]
     exact hp
   have hcopP : ∀ P : (maximalIdeal O).primesOver (integralClosure O L),
-      (ringChar k).Coprime (Ideal.ramificationIdx' (maximalIdeal O) P.1) := by
+      (ringChar k).Coprime (Ideal.ramificationIdx' (maximalIdeal O) P.val) := by
     rintro ⟨P, hPp, hPl⟩
     have := hPp
     have := hPl
@@ -765,7 +763,7 @@ theorem exists_forall_isUnramifiedAt_of_tame (φ : Ring k →+* C) (hfin : φ.Fi
   have hdivE₀ : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
       Ideal.ramificationIdx' (maximalIdeal O) m ∣ E₀ := fun m hm hl ↦
     Finset.dvd_prod_of_mem (fun P : (maximalIdeal O).primesOver (integralClosure O L) ↦
-      Ideal.ramificationIdx' (maximalIdeal O) P.1) (Finset.mem_univ ⟨m, hm.isPrime, hl⟩)
+      Ideal.ramificationIdx' (maximalIdeal O) P.val) (Finset.mem_univ ⟨m, hm.isPrime, hl⟩)
   have hcopE₀ : (ringChar k).Coprime E₀ := Nat.Coprime.prod_right fun P _ ↦ hcopP P
   clear_value E₀
   refine ⟨E₀, hE₀, hcopE₀, ?_⟩

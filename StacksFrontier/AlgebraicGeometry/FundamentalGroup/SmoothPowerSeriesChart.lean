@@ -20,7 +20,7 @@ flat morphism `φ : Spec A[[t_1, …, t_d]] ⟶ X` over `α` taking the closed p
 
 ## Main results
 
-* `Stacks.FundamentalGroup.isSeparableExtension_of_bijective_algebraMap` — a trivial field
+* `Stacks.FundamentalGroup.isTranscendentalSeparable_of_bijective_algebraMap` — a trivial field
   extension is separable in the sense of [Stacks, Tag 030O].
 * `Stacks.FundamentalGroup.exists_flat_quasiSection_of_isClosed_asFiber` — a point closed in its
   fibre is the image of a point `z₀` of a flat locally Noetherian `S`-scheme mapping to `X` over
@@ -48,9 +48,9 @@ namespace Stacks.FundamentalGroup
 /-- **A trivial field extension is separable** in the sense of [Stacks, Tag 030O]: if the
 structure map `k ⟶ K` is bijective, every subextension of `K/k` of finite type is separably
 generated. -/
-public theorem isSeparableExtension_of_bijective_algebraMap (k K : Type*) [Field k] [Field K]
+public theorem isTranscendentalSeparable_of_bijective_algebraMap (k K : Type*) [Field k] [Field K]
     [Algebra k K] (h : Function.Bijective (algebraMap k K)) :
-    Algebra.IsSeparableExtension k K := by
+    Algebra.IsTranscendentalSeparable k K := by
   refine ⟨fun K' _ => ?_⟩
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k K'
   have halg : Algebra.IsAlgebraic k K' := by
@@ -199,7 +199,7 @@ public theorem exists_flat_quasiSection_of_isClosed_asFiber {X S : Scheme.{u}} (
       obtain ⟨a, rfl⟩ := hres.2 x
       exact isAlgebraic_algebraMap a⟩
   have hclosed := isClosed_asFiber_of_isAlgebraic_residueField f₁ z₁ halg
-  have hsep := isSeparableExtension_of_bijective_algebraMap
+  have hsep := isTranscendentalSeparable_of_bijective_algebraMap
     ((Spec (.of S₁)).residueField (f₁ z₁)) (X₁.residueField z₁) hres
   obtain ⟨Z, i, z₀, hi, hiz, het, hfib⟩ :=
     Stacks.AlgebraicGeometry.exists_etale_immersion_with_singleton_fiber f₁ z₁

@@ -191,7 +191,7 @@ def qcSmallTotalIota (n : SimplexCategoryᵒᵖ) : qcSmallDegree S X U a n ⥤ q
 subspace `V/U_n`, carried to the small model, in the degree-`n` site of `(LC_qc/U)_total`. -/
 abbrev qcSmallComparisonDegree (n : SimplexCategoryᵒᵖ) :
     Opens ((qcSimplicialSpace S U).obj n) ⥤ qcSmallDegree S X U a n :=
-  (S.opensToSlice (U.obj n)).1 ⋙ qcSmallDegreeFunctor S X U a n
+  (S.opensToSlice (U.obj n)).val ⋙ qcSmallDegreeFunctor S X U a n
 
 /-- The square of component inclusions commutes: both composites send an open `V` of `U_n` to
 the comparison object of `V`, by an isomorphism with identity components. -/

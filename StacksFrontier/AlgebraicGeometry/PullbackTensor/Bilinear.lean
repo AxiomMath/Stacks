@@ -72,9 +72,6 @@ namespace Stacks.RingedSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 
-attribute [local implicit_reducible] TopCat.Sheaf TopCat.Presheaf.IsSheaf
-  CategoryTheory.sheafCompose
-
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   {A B C : SheafOfModules.{u} (structureRingSheaf Y)}
 

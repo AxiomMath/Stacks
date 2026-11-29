@@ -223,16 +223,16 @@ theorem locallyEssSurjOnFibers_canonicalMap_of_locallyEssSurjOnFibers
   refine ⟨Rs, hRs, ?_⟩
   intro V' g hg
   obtain ⟨z, ⟨eX⟩⟩ := hmem g hg
-  let hSPobj := congrArg (fun G => G.obj z.1) hSP
-  let zObj : pObj.Fiber V' := Fiber.mk (hSPobj.trans z.2)
-  let hProjobj := congrArg (fun G => G.obj zObj.1) hProj
-  let zQ : pQ.Fiber V' := Fiber.mk (hProjobj.trans zObj.2)
+  let hSPobj := congrArg (fun G => G.obj z.val) hSP
+  let zObj : pObj.Fiber V' := Fiber.mk (hSPobj.trans z.property)
+  let hProjobj := congrArg (fun G => G.obj zObj.val) hProj
+  let zQ : pQ.Fiber V' := Fiber.mk (hProjobj.trans zObj.property)
   let zH := (Fiber.mapOfComp pQ pX P.canonicalMap.toFunctor hFmor.comp_eq V').obj zQ
   let zF := (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p x) V').obj z
-  let α := P.extends_f.1.app z.1
+  let α := P.extends_f.val.app z.val
   have hα : pX.IsHomLift (𝟙 V') α.hom := by
-    have h := P.extends_f.2 z.1
-    rwa [z.2] at h
+    have h := P.extends_f.property z.val
+    rwa [z.property] at h
   let eExt : zH ≅ zF := Fiber.isoMk (p := pX) α hα
   refine ⟨zQ, ⟨?_⟩⟩
   simpa [zQ, zObj, zH, zF] using (eExt ≪≫ eX)
@@ -275,7 +275,7 @@ theorem relationSourceMap_eq_relationTargetMap (π : 𝒳 ⟶ 𝒴) (hx : x ≫ 
   let m3 : (Functor.Fiber.mk hπx : 𝒴.val.p.Fiber W) ⟶ Functor.Fiber.mk hxW :=
     ⟨hx.hom.hom.toNatTrans.app r.x, h3⟩
   exact PresheafOfCategories.sectionOfObj_eq_of_hom eU hyW hxW
-    (m1 ≫ m2 ≫ m3).1 (m1 ≫ m2 ≫ m3).2
+    (m1 ≫ m2 ≫ m3).val (m1 ≫ m2 ≫ m3).property
 
 /-- **Stacks 06QG, part (1): the action is trivial**, read on the presentation datum of
 Stacks 04T4 (4) and (5): the groupoid in algebraic spaces it builds from a section of a gerbe has

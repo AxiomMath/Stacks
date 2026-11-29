@@ -50,7 +50,7 @@ theorem definesRationalSingularity_adicCompletion_and_isNormalDomain_stalk_blowU
         IsNormalDomain (AdicCompletion
           (maximalIdeal ((blowUp (maximalIdealSheaf A)).presheaf.stalk x))
           ((blowUp (maximalIdealSheaf A)).presheaf.stalk x)) := by
-  have : IsNoetherianRing A := hNagata.1
+  have : IsNoetherianRing A := hNagata.isNoetherianRing
   have hdim' : ringKrullDim (AdicCompletion (maximalIdeal A) A) = 2 :=
     IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal.trans hdim
   exact definesRationalSingularity_and_isNormalDomain_stalk_blowUp_maximalIdeal A hNagata hdim hrat

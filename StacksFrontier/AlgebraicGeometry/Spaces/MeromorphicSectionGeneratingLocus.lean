@@ -91,6 +91,10 @@ being a section of the module itself rather than a meromorphic one.
 * [Stacks Project, Tag 0AD4](https://stacks.math.columbia.edu/tag/0AD4)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.regularSectionsLocalizationAlgebra
+attribute [local instance] AlgebraicGeometry.Space.regularSectionsLocalizationIsLocalization
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TensorProduct
@@ -219,7 +223,7 @@ theorem exists_chart_isUnit_eq_algebraMap_of_isUnit
     exact map_mul _ _ _
   have hdunit : IsUnit (((toMeromorphicFunctionSheaf B S hS X hX).hom.app (op W₁)).hom
       (d : (structurePresheaf B S hS X).obj (op W₁))) :=
-    isUnit_toMeromorphicFunctionSheaf B S hS X hX W₁ _ d.2
+    isUnit_toMeromorphicFunctionSheaf B S hS X hX W₁ _ d.property
   have hbunit : IsUnit (((toMeromorphicFunctionSheaf B S hS X hX).hom.app (op W₁)).hom b) := by
     rw [hkey]
     exact (hc.map ((meromorphicFunctionSheaf B S hS X hX).obj.map k₁.op).hom).mul hdunit
@@ -244,7 +248,7 @@ theorem exists_chart_isUnit_eq_algebraMap_of_isUnit
     (b : (structureSheaf B S hS X hX).obj.obj (op W₁)) *
       (d : (structurePresheaf B S hS X).obj (op W₁)) with hg
   have hgreg : IsRegularSection B S hS X W₁ g :=
-    isRegularSection_mul B S hS X W₁ b _ hbreg d.2
+    isRegularSection_mul B S hS X W₁ b _ hbreg d.property
   obtain ⟨pt, hpt⟩ := nonempty_basicOpen_of_ne_zero (chartScheme W₁)
     (ne_zero_of_isRegularSection B S hS X W₁ g hgreg x₁)
   set O : (chartScheme W₁).Opens := (chartScheme W₁).basicOpen g with hO

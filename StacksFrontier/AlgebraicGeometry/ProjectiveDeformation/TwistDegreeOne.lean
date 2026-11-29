@@ -568,11 +568,11 @@ theorem eq_of_unitMul_of_app_one (hΘ : TwistSections.UnitMul L r (twistAlgebra 
   refine Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism.GradedPowerMap.hom_ext_unitApp
     r _ _ fun O s => ?_
   let ι := {k : (V : S.affineOpens) ×
-      Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild.Idx (A.grading V.1) //
-    chartOpen k.1.1 k.1.2 (k.2.1.2 : A.sectionRing k.1.1) ≤ O}
+      Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild.Idx (A.grading V.val) //
+    chartOpen k.1.val k.1.property (k.2.val.2 : A.sectionRing k.1.val) ≤ O}
   let U : ι → X.Opens := fun k =>
-    r ⁻¹ᵁ chartOpen k.1.1.1 k.1.1.2 (k.1.2.1.2 : A.sectionRing k.1.1.1)
-  have hUO : ∀ k, U k ≤ r ⁻¹ᵁ O := fun k => r.preimage_mono k.2
+    r ⁻¹ᵁ chartOpen k.val.1.val k.val.1.property (k.val.2.val.2 : A.sectionRing k.val.1.val)
+  have hUO : ∀ k, U k ≤ r ⁻¹ᵁ O := fun k => r.preimage_mono k.property
   have hcov : r ⁻¹ᵁ O ≤ ⨆ k, U k := by
     intro x hx
     obtain ⟨V, hV, hzV, -⟩ := exists_isAffineOpen_mem_and_subset
@@ -591,9 +591,10 @@ theorem eq_of_unitMul_of_app_one (hΘ : TwistSections.UnitMul L r (twistAlgebra 
       show r.base x ∈ chartOpen V hV g from hw' ▸ ⟨w, hwg, rfl⟩⟩
   refine TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf (tensorPowerModule X L n).isSheaf U hUO
     hcov fun k => ?_
-  refine (restrict_app_unitApp r (Θ n) k.2 s le_rfl (hUO k)).trans
-    (Eq.trans ?_ (restrict_app_unitApp r (Θ' n) k.2 s le_rfl (hUO k)).symm)
-  exact congrArg _ (app_chart_eq r L Θ Θ' hΘ hΘ' h1 k.1.1.1 k.1.1.2 k.1.2.1.2.2 k.1.2.2 n _)
+  refine (restrict_app_unitApp r (Θ n) k.property s le_rfl (hUO k)).trans
+    (Eq.trans ?_ (restrict_app_unitApp r (Θ' n) k.property s le_rfl (hUO k)).symm)
+  exact congrArg _ (app_chart_eq r L Θ Θ' hΘ hΘ' h1 k.val.1.val k.val.1.property
+      k.val.2.val.2.property k.val.2.property n _)
 
 end Family
 

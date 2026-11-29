@@ -123,7 +123,8 @@ private theorem exists_normalized_left_kernel {F : Type u} [Field F] {c n : ℕ}
       lam j₀ = 1 ∧ ∀ i, ∑ j : Fin c, lam j * M j i = 0 := by
   classical
   let L := M.transpose.mulVecLin
-  have hrank : Module.finrank F L.range = M.rank := Matrix.rank_transpose M
+  have hrank : Module.finrank F L.range = M.rank := by
+    rw [Matrix.finrank_range_mulVecLin, Matrix.rank_transpose]
   have hsource : Module.finrank F (Fin c → F) = c := by simp
   have hnull := LinearMap.finrank_range_add_finrank_ker L
   have hker : L.ker ≠ ⊥ := by
@@ -151,7 +152,7 @@ private theorem exists_injective_columns_det_ne_zero {F : Type u} [Field F]
     ∃ a : Fin m → Fin n, Function.Injective a ∧ (M.submatrix id a).det ≠ 0 := by
   classical
   have hdim : Module.finrank F (Submodule.span F (Set.range M.col)) = m :=
-    (Matrix.rank_eq_finrank_span_cols M).symm.trans hM
+    (Matrix.finrank_span_range_col M).symm.trans hM
   obtain ⟨v, hv, hvspan, hvli⟩ :=
     Submodule.exists_fun_fin_finrank_span_eq F (Set.range M.col)
   let e : Fin m ≃ Fin (Module.finrank F (Submodule.span F (Set.range M.col))) :=

@@ -46,7 +46,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
@@ -81,7 +81,7 @@ theorem bijective_uliftFunctor_map {A A' : ModuleCat.{u + 1} Λ} (g : A ⟶ A')
 abbrev geometricFundamentalGroupRange :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f kbar
-    Subgroup (EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+    Subgroup (EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) :=
   letI := connectedSpace_of_isCurve B X f
   letI := connectedSpace_fieldBaseChange f kbar
@@ -93,7 +93,7 @@ omit [Fintype Λ] [Smooth f] in
 `π₁(X_k̄)`-invariants of `M` are `M^N`, all of which are `N`-invariant. -/
 theorem bijective_invariants_res_normalInvariantsι [Finite Λ]
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -107,10 +107,10 @@ theorem bijective_invariants_res_normalInvariantsι [Finite Λ]
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f kbar
   refine ⟨fun a b h ↦ ?_, fun z ↦ ?_⟩
-  · exact Subtype.ext (Subtype.ext (congrArg (fun w ↦ (w.1 : _)) h))
-  · refine ⟨⟨⟨z.1, ?_⟩, fun g ↦ Subtype.ext (z.2 g)⟩, rfl⟩
+  · exact Subtype.ext (Subtype.ext (congrArg (fun w ↦ (w.val : _)) h))
+  · refine ⟨⟨⟨z.val, ?_⟩, fun g ↦ Subtype.ext (z.property g)⟩, rfl⟩
     rintro n ⟨g, rfl⟩
-    exact z.2 g
+    exact z.property g
 
 omit [Fintype Λ] [Smooth f] in
 /-- **The inclusion `M^N ⟶ M` induces a bijection `Γ(X_k̄, ℱ_{ρ^N}|) ⟶ Γ(X_k̄, ℱ_ρ|)`.** Through
@@ -118,7 +118,7 @@ the identification of both sides with `π₁(X_k̄)`-invariants (natural in the 
 whichever choices it is built with), this is `bijective_invariants_res_normalInvariantsι`. -/
 theorem bijective_globalSections_normalInvariantsι [Finite Λ]
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -139,7 +139,7 @@ omit [Fintype Λ] [Smooth f] in
 /-- The `π₁(X_k̄)`-action on `M^N` is trivial. -/
 theorem normalInvariants_geometric_trivial [Finite Λ]
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -160,7 +160,7 @@ the evaluation for `ρ^N` followed by the inclusion, along the bijection
 `Γ(X_k̄, ℱ_{ρ^N}|) ⟶ Γ(X_k̄, ℱ_ρ|)`. -/
 theorem geometricGlobalSectionsEval_normalInvariantsι
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (w : letI := connectedSpace_of_isCurve B X f
@@ -178,13 +178,13 @@ theorem geometricGlobalSectionsEval_normalInvariantsι
                   (geometricFundamentalGroupRange B X f kbar y)).app ρ))) w) =
       (show ↥(normalInvariantsSubmodule Λ (geometricFundamentalGroupRange B X f kbar y)
           (finiteTypeContinuousModuleRepresentation Λ _ ρ)) from
-        geometricGlobalSectionsEval B X f kbar Λ y _ w).1 :=
+        geometricGlobalSectionsEval B X f kbar Λ y _ w).val :=
   geometricGlobalSectionsEval_naturality B X f kbar Λ y _ w
 
 omit [Smooth f] in
 /-- **Every global section of `ℱ_ρ|_{X_k̄}` comes from `ℱ_{ρ^N}|_{X_k̄}`.** -/
 theorem exists_globalSections_normalInvariantsι (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (z : (letI := connectedSpace_of_isCurve B X f
@@ -206,7 +206,7 @@ theorem exists_globalSections_normalInvariantsι (ρ : letI := connectedSpace_of
 omit [Smooth f] in
 /-- The evaluation at `η̄` of a global section of `ℱ_ρ|_{X_k̄}` is `π₁(X_k̄)`-invariant. -/
 theorem geometricGlobalSectionsEval_mem_invariants (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (z : (letI := connectedSpace_of_isCurve B X f
@@ -227,12 +227,12 @@ theorem geometricGlobalSectionsEval_mem_invariants (ρ : letI := connectedSpace_
   intro g
   exact (show ↥(normalInvariantsSubmodule Λ (geometricFundamentalGroupRange B X f kbar y)
       (finiteTypeContinuousModuleRepresentation Λ _ ρ)) from
-    geometricGlobalSectionsEval B X f kbar Λ y _ w).2 _ ⟨g, rfl⟩
+    geometricGlobalSectionsEval B X f kbar Λ y _ w).property _ ⟨g, rfl⟩
 
 /-- The evaluation at `η̄` as a `Λ`-linear map into the `π₁(X_k̄)`-invariants. -/
 def geometricGlobalSectionsInvariantsMap
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -257,7 +257,7 @@ omit [Smooth f] in
 the bijection `Γ(X_k̄, ℱ_{ρ^N}|) ⟶ Γ(X_k̄, ℱ_ρ|)` it is the evaluation for the representation
 `ρ^N`, trivial on `π₁(X_k̄)`, which is bijective onto `M^N`. -/
 theorem bijective_geometricGlobalSectionsInvariantsMap (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     Function.Bijective (geometricGlobalSectionsInvariantsMap B X f kbar Λ y ρ) := by
@@ -274,9 +274,9 @@ theorem bijective_geometricGlobalSectionsInvariantsMap (ρ : letI := connectedSp
     rw [geometricGlobalSectionsEval_normalInvariantsι,
       geometricGlobalSectionsEval_normalInvariantsι] at h'
     rw [hN.1 (Subtype.ext h')]
-  · obtain ⟨w, hw⟩ := hN.2 ⟨m.1, by
+  · obtain ⟨w, hw⟩ := hN.2 ⟨m.val, by
       rintro n ⟨g, rfl⟩
-      exact m.2 g⟩
+      exact m.property g⟩
     refine ⟨(etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange (Over.mk f) kbar)).map
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f) kbar)).map
         ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
@@ -296,7 +296,7 @@ Galois equivariance `geometricGlobalSectionsInvariantsEquiv_galois`. The source 
 projective and `#Λ ∈ k^*`; neither is used. -/
 @[stacks 03VL "H⁰(X_k̄, ℱ_ρ) = M^{π₁(X_k̄,η̄)}: the canonical identification, by evaluation at η̄"]
 def geometricGlobalSectionsInvariantsEquiv (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -313,7 +313,7 @@ def geometricGlobalSectionsInvariantsEquiv (ρ : letI := connectedSpace_of_isCur
 omit [Smooth f] in
 /-- The identification is the evaluation at `η̄`. -/
 theorem geometricGlobalSectionsInvariantsEquiv_apply (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (z : letI := connectedSpace_of_isCurve B X f
@@ -321,7 +321,7 @@ theorem geometricGlobalSectionsInvariantsEquiv_apply (ρ : letI := connectedSpac
         (geometricRepresentationRestriction B X f kbar Λ y ρ))) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f kbar
-    (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ z).1 =
+    (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ z).val =
       geometricGlobalSectionsEval B X f kbar Λ y ρ z :=
   rfl
 
@@ -331,7 +331,7 @@ omit [Smooth f] in
 @[stacks 03VL "H⁰(X_k̄, ℱ_ρ) = M^{π₁(X_k̄,η̄)} functorially in ρ"]
 theorem geometricGlobalSectionsInvariantsEquiv_naturality
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (φ : ρ ⟶ ρ')
     (z : letI := connectedSpace_of_isCurve B X f
@@ -343,8 +343,8 @@ theorem geometricGlobalSectionsInvariantsEquiv_naturality
         ((etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange (Over.mk f) kbar)).map
           ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk f) kbar)).map
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
-              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map φ)) z)).1 =
-      φ.hom.hom.hom.hom.hom (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ z).1 := by
+              (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map φ)) z)).val =
+      φ.hom.hom.hom.hom.hom (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ z).val := by
   rw [geometricGlobalSectionsInvariantsEquiv_apply, geometricGlobalSectionsInvariantsEquiv_apply]
   exact geometricGlobalSectionsEval_naturality B X f kbar Λ y φ z
 
@@ -355,11 +355,11 @@ on `H⁰(X_k̄, ℱ_ρ)` (through `id × Spec σ` on `X_k̄`) to the action of `
 `M^{π₁(X_k̄, η̄)}`. -/
 @[stacks 03VL "H⁰(X_k̄, ℱ_ρ) = M^{π₁(X_k̄,η̄)} as Gal(k̄/k) = π₁(X,η̄)/π₁(X_k̄,η̄)-modules"]
 theorem geometricGlobalSectionsInvariantsEquiv_galois (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (z : letI := connectedSpace_of_isCurve B X f
       ↑((etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange (Over.mk f) kbar)).obj
@@ -368,9 +368,9 @@ theorem geometricGlobalSectionsInvariantsEquiv_galois (ρ : letI := connectedSpa
     letI := connectedSpace_fieldBaseChange f kbar
     (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ
         ((fieldBaseChangeGlobalSectionsGaloisAction Λ (Over.mk f) kbar
-          (geometricQuotientGaloisEquiv B X f kbar y (QuotientGroup.mk γ)) _).hom z)).1 =
+          (geometricQuotientGaloisEquiv B X f kbar y (QuotientGroup.mk γ)) _).hom z)).val =
       (finiteTypeContinuousModuleRepresentation Λ _ ρ) γ
-        (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ z).1 := by
+        (geometricGlobalSectionsInvariantsEquiv B X f kbar Λ y ρ z).val := by
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f kbar
   obtain ⟨w, rfl⟩ := exists_globalSections_normalInvariantsι B X f kbar Λ y ρ z

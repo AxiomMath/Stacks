@@ -615,7 +615,7 @@ theorem point_comp_baseConic {L : Type u} [CommRing L] (f : S →+* L) (x : Fin 
     · simp only [RingHom.comp_apply, conicHom_mk, eval₂_X]
       change conicHom (φ π) f x hx (Ideal.Quotient.mk _ (MvPolynomial.map φ (X i))) = _
       rw [map_X, conicHom_mk, eval₂_X]
-  rw [ProjPoint.point_congr _ _ hmt.symm _ ((baseHom φ π).2 (conicCoord_mem π s)) _ _
+  rw [ProjPoint.point_congr _ _ hmt.symm _ ((baseHom φ π).map_mem (conicCoord_mem π s)) _ _
     (by rw [hmt, conicHom_coord]; exact hu), baseConic, ProjPoint.point_comp_map]
   exact ProjPoint.point_congr_ringHom _ hring _ _ _ _ _
 

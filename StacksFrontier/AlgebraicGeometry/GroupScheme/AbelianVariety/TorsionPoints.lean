@@ -150,9 +150,9 @@ theorem finite_torsionBy_of_isUnit [IsAlgClosed k] [AlgebraicGeometry.IsAbelianV
   change Finite (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (n : ℤ))
   rw [(torsionKernelEquiv k A n).finite_iff]
   refine Finite.of_injective (β := ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left ⁻¹' {e})
-    (fun p => ⟨(p.1.left : Spec (.of k) ⟶ A.left) pk, ?_⟩) ?_
+    (fun p => ⟨(p.val.left : Spec (.of k) ⟶ A.left) pk, ?_⟩) ?_
   · exact congrArg (fun f : 𝟙_ (Over (Spec (.of k))) ⟶ A => (f.left : Spec (.of k) ⟶ A.left) pk)
-      p.2
+      p.property
   · intro p q hpq
     exact Subtype.ext (eq_of_apply_closedPoint_eq A (congrArg Subtype.val hpq))
 

@@ -410,11 +410,11 @@ theorem reesElt_of_coe_mul {k l m : ℕ} (b : ↥(reesGrading I k)) (b' : ↥(re
       Polynomial.monomial (k + l)
         ((((b : ↥(reesAlgebra I)) : Polynomial A).coeff k) *
           (((b' : ↥(reesAlgebra I)) : Polynomial A).coeff l)) := by
-    rw [hc, Subalgebra.coe_mul, coe_eq_monomial I b.2, coe_eq_monomial I b'.2,
+    rw [hc, Subalgebra.coe_mul, coe_eq_monomial I b.property, coe_eq_monomial I b'.property,
       Polynomial.monomial_mul_monomial]
     simp
   rw [reesElt, reesElt, reesElt, coe_reesGradingEquivPow_symm, coe_reesGradingEquivPow_symm,
-    coe_reesGradingEquivPow_symm, hprod, hm, Polynomial.coeff_monomial, ite_eq_left rfl]
+    coe_reesGradingEquivPow_symm, hprod, hm, Polynomial.coeff_monomial_same]
 
 /-- **The global homogeneous sections of `𝓑 = ⨁ₙ ℐⁿ` attached to the homogeneous elements of
 the Rees algebra `B = ⨁ₙ Iⁿ`**, as a `HomogeneousSectionAssignment`. -/

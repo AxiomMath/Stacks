@@ -132,10 +132,10 @@ public theorem mapIsomorphismClasses_eq_of_iso
   obtain ⟨x, rfl⟩ := Deformation.classOf_surjective 𝓕 h𝓕 A z
   rw [Deformation.mapIsomorphismClasses_classOf, Deformation.mapIsomorphismClasses_classOf]
   exact Deformation.classOf_eq_of_isIsomorphic 𝓖 h𝓖 _ _
-    ⟨⟨⟨i.hom.toNatTrans.app x.1, i.hom.isHomLift x.2⟩,
-      ⟨i.inv.toNatTrans.app x.1, i.inv.isHomLift x.2⟩,
-      Subtype.ext (congrArg (fun α : φ ⟶ φ => α.toNatTrans.app x.1) i.hom_inv_id),
-      Subtype.ext (congrArg (fun α : ψ ⟶ ψ => α.toNatTrans.app x.1) i.inv_hom_id)⟩⟩
+    ⟨⟨⟨i.hom.toNatTrans.app x.val, i.hom.isHomLift x.property⟩,
+      ⟨i.inv.toNatTrans.app x.val, i.inv.isHomLift x.property⟩,
+      Subtype.ext (congrArg (fun α : φ ⟶ φ => α.toNatTrans.app x.val) i.hom_inv_id),
+      Subtype.ext (congrArg (fun α : ψ ⟶ ψ => α.toNatTrans.app x.val) i.inv_hom_id)⟩⟩
 
 private noncomputable def dualNumberModelIso
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k] :

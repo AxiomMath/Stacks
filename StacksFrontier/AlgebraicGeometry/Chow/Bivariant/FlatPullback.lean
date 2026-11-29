@@ -111,7 +111,7 @@ namespace Stacks.Chow
 two ways, are heterogeneously equal as soon as their coefficient functions agree. -/
 private theorem cycleGroup_heq_of_apply_eq (C : ChowSituation.{u}) {A : Scheme.{u}} (q : A ⟶ C.S)
     [LocallyOfFiniteType q] {i j : ℤ} (hij : i = j) {a : CycleGroup C q i}
-    {b : CycleGroup C q j} (hab : ∀ x : A, a.1 x = b.1 x) : a ≍ b := by
+    {b : CycleGroup C q j} (hab : ∀ x : A, a.val x = b.val x) : a ≍ b := by
   subst hij
   exact heq_of_eq (Subtype.ext (Function.locallyFinsuppWithin.ext hab))
 

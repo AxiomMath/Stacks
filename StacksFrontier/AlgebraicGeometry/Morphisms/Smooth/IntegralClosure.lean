@@ -236,7 +236,7 @@ public theorem range_integralClosureAlgebraι_app_pullback [IsAffineHom f] [Smoo
     ⟨z, hz⟩).imp fun x hx ↦ congrArg Subtype.val hx, ?_⟩
   rintro ⟨x, rfl⟩
   exact ((sectionsBaseChangeEquiv f g hU hV hVU).mapIntegralClosure
-    (TensorProduct.toIntegralClosure Γ(S, U) Γ(Y, V) Γ(X, f ⁻¹ᵁ U) x)).2
+    (TensorProduct.toIntegralClosure Γ(S, U) Γ(Y, V) Γ(X, f ⁻¹ᵁ U) x)).property
 
 end Stacks.IntegralClosure.SmoothPullback
 

@@ -157,16 +157,16 @@ omit [IsIntegral (BigFppfOver.objScheme 𝒞 _ hk U)]
 of the big fppf site of the scheme of `U` has zero class: that image is terminal. -/
 theorem torsorIsoClassesEquivH1_eq_zero_of_section_objEquiv
     {H : Sheaf ((BigFppfOver.topology 𝒞 _ hk).over U) AddCommGrpCat.{u}} (Q : AbelianTorsor H)
-    (x : Q.1.presheaf.obj (op ((BigFppfOver.objEquiv 𝒞 _ hk U).functor.obj (Over.mk (𝟙 _))))) :
+    (x : Q.val.presheaf.obj (op ((BigFppfOver.objEquiv 𝒞 _ hk U).functor.obj (Over.mk (𝟙 _))))) :
     torsorIsoClassesEquivH1 H (Quotient.mk (torsorSetoid H) Q) = 0 := by
   rw [torsorIsoClassesEquivH1_eq_zero_iff, nonempty_globalSections_iff_sectionFamily]
   let hT := Over.mkIdTerminal.isTerminalObj (BigFppfOver.objEquiv 𝒞 _ hk U).functor _
-  refine ⟨fun V => Q.1.presheaf.map (hT.from V.unop).op x, ?_⟩
+  refine ⟨fun V => Q.val.presheaf.map (hT.from V.unop).op x, ?_⟩
   intro V V' g
-  change Q.1.presheaf.map g (Q.1.presheaf.map (hT.from V.unop).op x) =
-    Q.1.presheaf.map (hT.from V'.unop).op x
+  change Q.val.presheaf.map g (Q.val.presheaf.map (hT.from V.unop).op x) =
+    Q.val.presheaf.map (hT.from V'.unop).op x
   rw [← Functor.map_comp_apply]
-  exact congrArg (fun h => Q.1.presheaf.map h x) (Quiver.Hom.unop_inj (hT.hom_ext _ _))
+  exact congrArg (fun h => Q.val.presheaf.map h x) (Quiver.Hom.unop_inj (hT.hom_ext _ _))
 
 variable [IsAbelianVariety k A]
 
@@ -242,9 +242,9 @@ theorem torsorIsoClassesEquivH1_eq_zero_of_h1RestrictGenericPoint
   let Q' := (Q.restrict (BigFppfOver.topology 𝒞 W hW) (J.over U)
     (BigFppfOver.objEquiv 𝒞 _ hk U).functor).transportIso (pointsSheafOnObjSchemeIso A hA U hAW)
   have htriv := isTrivial_of_nonempty_sections_genericPoint 𝒞 W hW hreg hdim hK _ hAW Q'
-    ⟨Q.1.presheaf.map m.op (s (op V0))⟩
-  obtain ⟨t', -⟩ := (nonempty_globalSections_iff_sectionFamily Q'.1.presheaf).1
-    (nonempty_globalSections_of_isTrivial Q'.1 htriv)
+    ⟨Q.val.presheaf.map m.op (s (op V0))⟩
+  obtain ⟨t', -⟩ := (nonempty_globalSections_iff_sectionFamily Q'.val.presheaf).1
+    (nonempty_globalSections_of_isTrivial Q'.val htriv)
   exact torsorIsoClassesEquivH1_eq_zero_of_section_objEquiv U Q (t' (op (Over.mk (𝟙 _))))
 
 /-- **Every class in `H¹(U, G)` has finite order** when the scheme `W` of `U` is a two

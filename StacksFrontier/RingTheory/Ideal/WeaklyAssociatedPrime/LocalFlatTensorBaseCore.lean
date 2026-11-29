@@ -126,7 +126,7 @@ theorem smul_mem_smul_top_imp_of_isBaseChange (I : Ideal R) (t : A)
     | add y y' hy hy' => rw [map_add, map_add]; exact Submodule.add_mem _ hy hy'
     | tmul a k =>
         rw [LinearMap.lTensor_tmul, Submodule.subtype_apply, IsBaseChange.equiv_tmul]
-        obtain ⟨s, hs, hsk⟩ := (hmemK k).mp k.2
+        obtain ⟨s, hs, hsk⟩ := (hmemK k).mp k.property
         apply smul_mem_smul_top_of_mem I a
         have h1 : algebraMap A A' s • ι k ∈ I • (⊤ : Submodule R P') := by
           rw [algebraMap_smul, ← map_smul]

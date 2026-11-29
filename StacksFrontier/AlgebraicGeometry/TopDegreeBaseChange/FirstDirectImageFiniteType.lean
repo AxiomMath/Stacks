@@ -736,7 +736,7 @@ theorem firstDirectImageFiniteTypeOfFibreDimensionOne :
   have _ : IsProper f := hf
   refine ProperCohomologyFinite.isFiniteType_rightDerivedPlus_of_forall_isAffineOpen
     f (SheafOfModules.unit X.ringCatSheaf) 1 fun V => ?_
-  have hVaff : IsAffine (V : Y.Opens).toScheme := V.2
+  have hVaff : IsAffine (V : Y.Opens).toScheme := V.property
   have hdimV := topologicalKrullDim_fiber_morphismRestrict_le f (V : Y.Opens) 1 (fun y _ => hdim y)
   have hfin := moduleFinite_cohomologyOne_of_isAffine (f ∣_ (V : Y.Opens)) hdimV
   have hft :=

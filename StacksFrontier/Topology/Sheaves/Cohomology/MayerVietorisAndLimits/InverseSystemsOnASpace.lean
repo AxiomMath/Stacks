@@ -84,8 +84,8 @@ lemma basis_hasEnoughObjects (X : RingedSpace.{u, u})
       Sieve.ofArrows Ui f ∈ Opens.grothendieckTopology X.carrier U ∧ ∀ i, Ui i ∈ B
   intro U
   let I := {V : Opens X.carrier // V ∈ B ∧ V ≤ U}
-  refine ⟨I, fun i => i.1, fun i => homOfLE i.2.2,
-    (Opens.mem_grothendieckTopology X.carrier).2 fun x hx => ?_, fun i => i.2.1⟩
+  refine ⟨I, fun i => i.val, fun i => homOfLE i.property.2,
+    (Opens.mem_grothendieckTopology X.carrier).2 fun x hx => ?_, fun i => i.property.1⟩
   obtain ⟨V, hV, hxV, hVU⟩ := (Opens.isBasis_iff_nbhd.mp hB) hx
   exact ⟨V, homOfLE hVU, (Sieve.mem_ofArrows_iff _ _ _).2 ⟨⟨V, hV, hVU⟩, 𝟙 V, by simp⟩, hxV⟩
 

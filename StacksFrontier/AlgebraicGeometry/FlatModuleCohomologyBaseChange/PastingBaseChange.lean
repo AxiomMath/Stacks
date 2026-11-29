@@ -72,7 +72,6 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
 
 attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso

@@ -163,7 +163,7 @@ instance specFunctor_full : (specFunctor Λ X structureMap U).Full where
         ∃ (ψ : siteChart Λ X structureMap U a ⟶ siteChart Λ X structureMap U b)
           (h : (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)).IsHomLift
             (𝟙 U) ψ), φ = ⟨ψ, h⟩ :=
-      ⟨φ.1, φ.2, rfl⟩
+      ⟨φ.val, φ.property, rfl⟩
     obtain ⟨g, hgspec⟩ : ∃ g : (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).obj b.unop.obj.left ⟶
         (forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}).obj a.unop.obj.left,
         Spec.map g = ψ.affine :=

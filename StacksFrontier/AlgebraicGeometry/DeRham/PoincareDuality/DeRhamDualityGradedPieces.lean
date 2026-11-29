@@ -36,6 +36,10 @@ input of the five-lemma induction proving Poincaré duality, [Stacks, Tag 0FW7].
 * [Stacks Project, Tag 0FM4](https://stacks.math.columbia.edu/tag/0FM4)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -50,9 +54,8 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 open scoped Stacks.StandardDerivedModel
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules.Tensor.ringSheaf
-  AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
+  Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 

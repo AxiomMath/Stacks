@@ -111,7 +111,7 @@ omit [IsLocallyNoetherian X] in
 theorem not_irrelevant_le_coneSituation (y : (coneSituation L s).U.toScheme) :
     ¬ (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤
       ((coneSituation L s).U.ι.base y).asIdeal :=
-  y.2
+  y.property
 
 /-- The presentation of the cone system by the truncated twisted sections. -/
 def coneSystemPresIso (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))

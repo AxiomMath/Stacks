@@ -57,7 +57,8 @@ theorem epi_pushforward_twistMap_quotientπ_of_fibres {T : Scheme.{u}}
       (twist (regularityIndex.{u} n r P : ℤ) (quotient K)))
     ⌊P.eval ((regularityIndex.{u} n r P : ℕ) : ℚ)⌋₊
   refine Scheme.Modules.epi_of_forall_epi_pullback_fromSpecResidueField _
-    (Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree _) fun t => ?_
+    (Stacks.AlgebraicGeometry.CoherenceCriteria.isFiniteType_of_isFiniteLocallyFree.{u} _)
+    fun t => ?_
   have hsq := isPullback_projectiveSpaceOverMap n (T.fromSpecResidueField t)
   have hQ := isIso_baseChangeNatTrans_twist_quotient hK _ _ _ hsq
   have hnat : (Scheme.Modules.pullback (T.fromSpecResidueField t)).map

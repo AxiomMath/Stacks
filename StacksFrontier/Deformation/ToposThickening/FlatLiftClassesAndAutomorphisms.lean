@@ -141,7 +141,7 @@ supplied here rather than assumed.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -149,8 +149,8 @@ universe v u w v' u' vS uS wS vS' uS' wS' e
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v', u', w}}
-  {S : RingedTopos.{vS, uS, wS}} {S' : RingedTopos.{vS', uS', wS'}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
+  {S : RingedSite.{uS, vS, wS}} {S' : RingedSite.{uS', vS', wS'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [S.J.HasSheafCompose (forget RingCat.{wS})] [S'.J.HasSheafCompose (forget RingCat.{wS'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -322,21 +322,21 @@ that it matches `Iso.trans`. -/
 noncomputable instance AutOverIdentity.instGroup
     {F' : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)} :
     Group (AutOverIdentity i F') where
-  mul θ σ := ⟨θ.1 ≪≫ σ.1, by
-    rw [Iso.trans_hom, CategoryTheory.Functor.map_comp, θ.2, σ.2, Category.id_comp]⟩
+  mul θ σ := ⟨θ.val ≪≫ σ.val, by
+    rw [Iso.trans_hom, CategoryTheory.Functor.map_comp, θ.property, σ.property, Category.id_comp]⟩
   one := ⟨Iso.refl F', by rw [Iso.refl_hom, CategoryTheory.Functor.map_id]⟩
-  inv θ := ⟨θ.1.symm, by
-    have h : (pullbackModules i.toRingedToposModulesHom).map θ.1.inv ≫
-        (pullbackModules i.toRingedToposModulesHom).map θ.1.hom =
+  inv θ := ⟨θ.val.symm, by
+    have h : (pullbackModules i.toRingedToposModulesHom).map θ.val.inv ≫
+        (pullbackModules i.toRingedToposModulesHom).map θ.val.hom =
         𝟙 ((pullbackModules i.toRingedToposModulesHom).obj F') := by
-      rw [← CategoryTheory.Functor.map_comp, θ.1.inv_hom_id,
+      rw [← CategoryTheory.Functor.map_comp, θ.val.inv_hom_id,
         CategoryTheory.Functor.map_id]
-    rw [θ.2, Category.comp_id] at h
+    rw [θ.property, Category.comp_id] at h
     exact h⟩
-  mul_assoc θ σ τ := Subtype.ext (Iso.ext (Category.assoc θ.1.hom σ.1.hom τ.1.hom))
-  one_mul θ := Subtype.ext (Iso.ext (Category.id_comp θ.1.hom))
-  mul_one θ := Subtype.ext (Iso.ext (Category.comp_id θ.1.hom))
-  inv_mul_cancel θ := Subtype.ext (Iso.ext θ.1.inv_hom_id)
+  mul_assoc θ σ τ := Subtype.ext (Iso.ext (Category.assoc θ.val.hom σ.val.hom τ.val.hom))
+  one_mul θ := Subtype.ext (Iso.ext (Category.id_comp θ.val.hom))
+  mul_one θ := Subtype.ext (Iso.ext (Category.comp_id θ.val.hom))
+  inv_mul_cancel θ := Subtype.ext (Iso.ext θ.val.inv_hom_id)
 
 variable [HasSheafify X'.J AddCommGrpCat.{w}]
 

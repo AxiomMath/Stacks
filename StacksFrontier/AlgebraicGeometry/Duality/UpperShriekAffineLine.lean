@@ -191,7 +191,7 @@ theorem nonempty_upperShriekHomology_affineLineProj_iso :
       subst hm
       exact ⟨φ, fun y => (isIso_stalkMap_iff_isIso_stalkAb y φ).1
         ((hφ' y).2 (InfinitesimalLifting.smoothAt_of_smooth _ _))⟩
-    · exact ⟨0, fun y => absurd ⟨y.1, y.2⟩ hne⟩
+    · exact ⟨0, fun y => absurd ⟨y.val, y.property⟩ hne⟩
   choose ψ hψs using hψ
   have hcov' : ⨆ a : ULift.{u} A, V a.down = ⊤ := by
     rw [← hcov]

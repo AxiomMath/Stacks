@@ -212,8 +212,7 @@ attribute [local instance] HasDerivedCategory.standard
 -- derived-category instances of `Modules Z` are registered at `Tensor.ringSheaf X.sheaf`, so
 -- instance search cannot reach them through the accessor without it: without the line,
 -- `CategoryStruct (DerivedCategory (Modules Z))` fails to synthesize.
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+-- Mathlib now marks these `@[implicit_reducible]` itself, so no local attribute is needed.
 
 namespace Transpose
 

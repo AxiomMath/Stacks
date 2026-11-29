@@ -66,6 +66,11 @@ whose value on the image of a bounded below complex is `derivedUnit_app_Qh`.
 * [Stacks Project, Tag 0EZI](https://stacks.math.columbia.edu/tag/0EZI)
 -/
 
+/- The coefficients of this file sit at `max (u + 1) v`, above the universes of the sites, where
+Mathlib's plus construction does not reach: sheafification there is
+`Stacks.SheafOfModules.coefficientSheafification`, installed as a local instance. -/
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

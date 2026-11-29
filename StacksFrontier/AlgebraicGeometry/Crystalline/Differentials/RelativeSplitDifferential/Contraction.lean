@@ -19,6 +19,13 @@ contraction identity `d_rel h + h d_rel + ψ ε = id`, and the `D`-module struct
 forms of `D'` (`Crystalline.DividedPowerPolynomial.moduleCompletedPolynomialForms`).
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open DividedPowers

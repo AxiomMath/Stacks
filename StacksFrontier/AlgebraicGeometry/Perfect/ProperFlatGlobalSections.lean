@@ -650,11 +650,11 @@ theorem isPerfect_derivedGlobalSections [IsNoetherianRing A] [IsProper f] [F.IsC
   let V := C.openCover.finiteSubcover
   let T : X.AffineOpenCover.{u, u} :=
     { I₀ := V.I₀
-      X i := C.X (C.openCover.idx i.1)
-      f i := C.f (C.openCover.idx i.1)
+      X i := C.X (C.openCover.idx i.val)
+      f i := C.f (C.openCover.idx i.val)
       idx := V.idx
       covers := V.covers
-      map_prop i := C.map_prop (C.openCover.idx i.1) }
+      map_prop i := C.map_prop (C.openCover.idx i.val) }
   let _ : LinearOrder T.I₀ := linearOrderOfSTO WellOrderingRel
   have hU : (⊤ : X.Opens) = ⨆ i, (T.f i).opensRange := T.openCover.iSup_opensRange.symm
   have hUaff : ∀ i, IsAffineOpen ((T.f i).opensRange) := fun i => isAffineOpen_opensRange (T.f i)

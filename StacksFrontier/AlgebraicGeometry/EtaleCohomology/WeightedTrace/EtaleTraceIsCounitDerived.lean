@@ -282,7 +282,7 @@ section Abelian
 
 variable [HasDerivedCategory.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{t}
-    (Sheaf (SmallEtale.topology B U.obj.left.1 U.obj.left.property) AddCommGrpCat.{u + 1})]
+    (Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})]
 
 variable (τ : ∀ F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1},
     (fShriekFunctor.{u, u + 1} B U.obj.hom).obj

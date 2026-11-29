@@ -227,7 +227,7 @@ public theorem isJ1_iff_zeroLocus_inter_regularLocus_contains_nonempty_open
     · right
       let p : PrimeSpectrum R := ⟨PrimeSpectrum.vanishingIdeal Y,
         PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp hYirr⟩
-      let : p.asIdeal.IsPrime := p.2
+      let : p.asIdeal.IsPrime := p.isPrime
       have hY : Y = PrimeSpectrum.zeroLocus p.asIdeal := by
         change Y = PrimeSpectrum.zeroLocus (PrimeSpectrum.vanishingIdeal Y)
         rw [PrimeSpectrum.zeroLocus_vanishingIdeal_eq_closure, hYclosed.closure_eq]
@@ -736,13 +736,13 @@ public theorem isJ0_of_finiteType_injective_of_isSeparable_fractionRing
       letI : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hRS
       letI : Algebra (FractionRing R) (FractionRing S) :=
         FractionRing.liftAlgebra R (FractionRing S)
-      Algebra.IsSeparableExtension (FractionRing R) (FractionRing S)) :
+      Algebra.IsTranscendentalSeparable (FractionRing R) (FractionRing S)) :
     IsJ0 S := by
   let : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hRS
   let : Algebra (FractionRing R) (FractionRing S) :=
     FractionRing.liftAlgebra R (FractionRing S)
   have hsm : Algebra.IsSmoothAt R (⊥ : Ideal S) :=
-    (Algebra.isSmoothAt_bot_iff_isSeparableExtension R S (FractionRing R)
+    (Algebra.isSmoothAt_bot_iff_isTranscendentalSeparable R S (FractionRing R)
       (FractionRing S)).mpr hsep
   obtain ⟨f, hf, hRf⟩ := exists_regular_localizationAway R hR
   have : Algebra.FinitePresentation R S :=
@@ -824,7 +824,7 @@ public theorem Algebra.exists_finite_subalgebra_isFractionRing
       rw [IsScalarTower.algebraMap_apply A K L]
       exact (map_ne_zero_iff _ (algebraMap K L).injective).mpr
         ((map_ne_zero_iff _ (IsFractionRing.injective A K)).mpr
-          (nonZeroDivisors.ne_zero t.2))
+          (nonZeroDivisors.ne_zero t.property))
     change z = ((t : A) • z) / algebraMap A L t
     rw [Algebra.smul_def]
     exact (mul_div_cancel_left₀ z ht0).symm
@@ -918,13 +918,13 @@ private theorem isFractionRing_range_productMap
 
 /-- Separability of the induced fraction-field extension can be checked in any
 compatible models of the two fraction fields. -/
-private theorem isSeparableExtension_fractionRing_of_isFractionRing
+private theorem isTranscendentalSeparable_fractionRing_of_isFractionRing
     (A B : Type u) [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [Algebra A B] (hAB : Function.Injective (algebraMap A B))
     (K L : Type u) [Field K] [Field L]
     [Algebra A K] [IsFractionRing A K]
     [Algebra B L] [IsFractionRing B L]
-    [Algebra K L] [Algebra.IsSeparableExtension K L]
+    [Algebra K L] [Algebra.IsTranscendentalSeparable K L]
     (hcomm : ∀ a : A,
       algebraMap K L (algebraMap A K a) =
         algebraMap B L (algebraMap A B a)) :
@@ -932,7 +932,7 @@ private theorem isSeparableExtension_fractionRing_of_isFractionRing
       (faithfulSMul_iff_algebraMap_injective A B).mpr hAB
     letI : Algebra (FractionRing A) (FractionRing B) :=
       FractionRing.liftAlgebra A (FractionRing B)
-    Algebra.IsSeparableExtension (FractionRing A) (FractionRing B) := by
+    Algebra.IsTranscendentalSeparable (FractionRing A) (FractionRing B) := by
   let : FaithfulSMul A B :=
     (faithfulSMul_iff_algebraMap_injective A B).mpr hAB
   let : Algebra (FractionRing A) (FractionRing B) :=
@@ -954,7 +954,7 @@ private theorem isSeparableExtension_fractionRing_of_isFractionRing
     exact (IsScalarTower.algebraMap_apply A B (FractionRing B) a).symm
   have hform : (algebraMap K L).FormallySmooth :=
     RingHom.formallySmooth_algebraMap.mpr
-      ((Algebra.FormallySmooth.iff_isSeparableExtension K L).mpr inferInstance)
+      ((Algebra.FormallySmooth.iff_isTranscendentalSeparable K L).mpr inferInstance)
   have hform' :
       (algebraMap (FractionRing A) (FractionRing B)).FormallySmooth := by
     have h₁ := RingHom.FormallySmooth.respectsIso.2
@@ -967,7 +967,7 @@ private theorem isSeparableExtension_fractionRing_of_isFractionRing
       ext x
       simp
     exact heq ▸ h₂
-  exact (Algebra.FormallySmooth.iff_isSeparableExtension
+  exact (Algebra.FormallySmooth.iff_isTranscendentalSeparable
     (FractionRing A) (FractionRing B)).mp
     (RingHom.formallySmooth_algebraMap.mp hform')
 
@@ -1055,7 +1055,7 @@ public theorem isJ2_tfae (R : Type u) [CommRing R] [IsNoetherianRing R] :
     let Ω := AlgebraicClosure K
     obtain ⟨K', k', hKfin, hKpi, hkfin, hkpi, hksep,
         hcompositum, hsurj, hker⟩ :=
-      exists_isPurelyInseparable_and_isSeparableExtension_of_essFiniteType k K Ω
+      exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType k K Ω
     let : Module.Finite k k' := hkfin
     let : IsPurelyInseparable k k' := hkpi
     let : Algebra R k' :=
@@ -1122,13 +1122,13 @@ public theorem isJ2_tfae (R : Type u) [CommRing R] [IsNoetherianRing R] :
       have hxy' : fS x = fS y := by
         simpa only [hiS] using congrArg (algebraMap T K') hxy
       exact IsFractionRing.injective S K ((algebraMap K K').injective hxy')
-    have : Algebra.IsSeparableExtension k' K' := hksep
+    have : Algebra.IsTranscendentalSeparable k' K' := hksep
     let : IsFractionRing B k' := hBfrac
     let : IsFractionRing T K' := hTfrac
     have hcommB (b : B) :
         algebraMap k' K' (algebraMap B k' b) = algebraMap T K' (algebraMap B T b) :=
       (hiB b).symm
-    have hsep := isSeparableExtension_fractionRing_of_isFractionRing
+    have hsep := isTranscendentalSeparable_fractionRing_of_isFractionRing
       B T hBTinj k' K' hcommB
     have : IsNoetherianRing B := Algebra.FiniteType.isNoetherianRing R B
     have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing R S

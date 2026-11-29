@@ -642,8 +642,8 @@ restriction along the composite.  Stated on variables, with the charts spelled a
 small étale **ringed** site, which is how the presheaf of modules of an `𝒪`-module indexes its
 sections. -/
 theorem val_map_comp_hom_apply {C₀ : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS C₀.1 C₀.2)
-    {Z₁ Z₂ Z₃ : (smallEtaleRingedSite B S hS C₀.1 C₀.2).Cᵒᵖ} (x : Z₁ ⟶ Z₂) (y : Z₂ ⟶ Z₃)
+    (M : Modules.{u, u} B S hS C₀.obj C₀.property)
+    {Z₁ Z₂ Z₃ : (smallEtaleRingedSite B S hS C₀.obj C₀.property).Cᵒᵖ} (x : Z₁ ⟶ Z₂) (y : Z₂ ⟶ Z₃)
     (m : M.val.obj Z₁) :
     ModuleCat.Hom.hom (M.val.map y) (ModuleCat.Hom.hom (M.val.map x) m) =
       ModuleCat.Hom.hom (M.val.map (x ≫ y)) m := by

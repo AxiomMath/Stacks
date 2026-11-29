@@ -173,18 +173,18 @@ theorem range_map_app_subset_range_map_of_mem_image
     (x : (openSubspaceOfPoints B S hS X
       (Set.range (pointsMap B S hS V.toFunctor
         (V.ι ≫ pullback.snd (yoneda.map t) f)))).toFunctor.obj a) :
-    Set.range ((BigFppfOver.toScheme B S hS).map (f.app a x.1)) ⊆
+    Set.range ((BigFppfOver.toScheme B S hS).map (f.app a x.val)) ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map t) := by
   rintro - ⟨z, rfl⟩
   obtain ⟨p, hp⟩ := exists_fieldValuedPoint_schemePoint_eq B S hS a.unop z
-  have hmem := (mem_openSubspaceOfPoints_iff B S hS _ x.1).1 x.2
+  have hmem := (mem_openSubspaceOfPoints_iff B S hS _ x.val).1 x.property
   obtain ⟨v, hv⟩ := hmem (Set.mem_range_self (p.class B S hS (yoneda.obj a.unop)))
-  have hyeq : yoneda.map (f.app a x.1) = yonedaEquiv.symm x.1 ≫ f := by
+  have hyeq : yoneda.map (f.app a x.val) = yonedaEquiv.symm x.val ≫ f := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_yoneda_map, yonedaEquiv_comp, Equiv.apply_symm_apply]
   have key : pointsMap B S hS (yoneda.obj T') (yoneda.map t)
       (pointsMap B S hS V.toFunctor (V.ι ≫ pullback.fst (yoneda.map t) f) v) =
-      pointsMap B S hS (yoneda.obj a.unop) (yoneda.map (f.app a x.1))
+      pointsMap B S hS (yoneda.obj a.unop) (yoneda.map (f.app a x.val))
         (p.class B S hS (yoneda.obj a.unop)) := by
     rw [← pointsMap_comp_apply, Category.assoc, pullback.condition, ← Category.assoc,
       pointsMap_comp_apply, hv, hyeq, pointsMap_comp_apply]
@@ -564,7 +564,7 @@ theorem isRepresentable_image_of_isRepresentable_pullback_image
   have hfac : ∀ (a : (BigFppfOver B S hS)ᵒᵖ) (x : U.toFunctor.obj a),
       ∃ h : a.unop ⟶ W, h ≫ w = (U.ι ≫ f).app a x := by
     intro a x
-    exact hwfac (f.app a x.1) (range_map_app_subset_range_map_of_mem_image f V a x)
+    exact hwfac (f.app a x.val) (range_map_app_subset_range_map_of_mem_image f V a x)
   obtain ⟨g, hg⟩ := exists_lift_yoneda_of_forall_exists_factor (f := U.ι ≫ f) hmw hfac
   have hsepUf : IsSeparated B S hS (U.ι ≫ f) :=
     isSeparated_comp B S hS U.ι f (isSeparated_of_mono U.ι inferInstance) hsep

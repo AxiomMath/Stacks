@@ -85,6 +85,10 @@ spellings within its budget.
 * [Stacks Project, Tag 0A3V](https://stacks.math.columbia.edu/tag/0A3V)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -92,17 +96,14 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 attribute [local instance] HasDerivedCategory.standard
 
-/- The abelian proper base change statements this file instantiates find the sheafification of
-abelian presheaves on small étale sites through
-`AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology` and the additivity of direct image as
-`Stacks.EtaleCohomology.additive_etaleAbelianDirectImage`; the two instances switched off here
-would give the terms built in this file different (propositionally equal) instance arguments,
-which the kernel can only compare by unfolding, as in
+/- The abelian proper base change statements this file instantiates find the additivity of
+direct image as `Stacks.EtaleCohomology.additive_etaleAbelianDirectImage`;
+`Stacks.EtaleCohomology.etaleAbelianDirectImage_additive` would give the terms built in this file a
+different (propositionally equal) instance argument, which the kernel can only compare by
+unfolding, as in
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleDerivedProperBaseChange`.
 -/
-attribute [-instance] Stacks.SheafOfModules.coefficientSheafification
 attribute [-instance] Stacks.EtaleCohomology.etaleAbelianDirectImage_additive
-attribute [-instance] AlgebraicGeometry.RingedSite.moduleHasSheafify
 attribute [-instance] Stacks.EtaleCohomology.hasSheafifyEtale
   Stacks.EtaleCohomology.hasWeakSheafifyOverEtale
 
@@ -361,19 +362,6 @@ theorem isIso_etaleModuleDerivedBaseChangeUnbounded_of_cohomologyCommutesWithBas
 end Main
 
 section FiniteCohomologicalDimension
-
--- the structure projections of `Stacks.Models.RegularModelSituation` are global instances whose
--- conclusions (`QuasiCompact ?f`, ...) match every goal and send instance search through
--- `Submodule ?R ?R`; they are irrelevant here
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
 
 /-- **Finite cohomological dimension of proper direct images over a quasi-compact base**, for
 sheaves of `Λ`-modules with `n = 0` in `Λ` for some `n > 0`: a proper morphism to a

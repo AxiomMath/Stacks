@@ -783,15 +783,19 @@ by affine objects ind-étale over them: these coverings are cofinal
 products are again of this kind, and the Čech complexes of `ε⁻¹ℐ` along them are acyclic in
 positive degrees (`AlgebraicGeometry.ProEtale.isZero_cechCohomology_of_indEtale`). -/
 theorem subsingleton_ext_proetaleInverseImage_of_injective
-    [HasExt.{w} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})]
+    [haveI := hasSheafify_proetale.{u, v} X;
+      HasExt.{w} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})]
     {V : X.ProEt} (hV : IsAffineIndEtaleOverEtale X V) (p : ℕ) (hp : 0 < p) :
+    haveI := hasSheafify_proetale.{u, v} X
     Subsingleton (Abelian.Ext ((presheafToSheaf (Scheme.ProEt.topology X)
       AddCommGrpCat.{max (u + 1) v}).obj (uliftYoneda.{max (u + 1) v}.obj V ⋙
-        AddCommGrpCat.free)) (L.obj I) p) := by
+        AddCommGrpCat.free)) (L.obj I) p) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   refine subsingleton_ext_of_cechCohomology_isZero.{w, v, u, u, u + 1} (Scheme.ProEt.topology X)
     (Set.ofPred (IsAffineIndEtaleOverEtale X))
-    (fun U ↦ {E | Finite E.1.I₀ ∧ IsAffineIndEtaleOverEtale X U ∧ ∀ k, IsAffine (E.1.X k).left ∧
-      MorphismProperty.ind.{u} CommRingCat.etale (E.1.f k).left.appTop})
+    (fun U ↦ {E | Finite E.val.I₀ ∧ IsAffineIndEtaleOverEtale X U ∧ ∀ k, IsAffine (E.val.X k).left ∧
+      MorphismProperty.ind.{u} CommRingCat.etale (E.val.f k).left.appTop})
     (fun _ _ _ _ ↦ inferInstance) ?_ ?_ (L.obj I) ?_ V hV p hp
   · rintro U ⟨E, hEJ⟩ ⟨hfin, hU, hE⟩
     have : ∀ k, IsAffine (E.X k).left := fun k ↦ (hE k).1
@@ -816,8 +820,13 @@ constant sheaf `ℤ` is the free abelian sheaf on the final object `X` of `X_pro
 affine object ind-étale over the affine étale `X`-scheme `X`, so this is
 `AlgebraicGeometry.ProEtale.subsingleton_ext_proetaleInverseImage_of_injective` at `X`. -/
 theorem subsingleton_sheafH_proetaleInverseImage_of_injective [IsAffine X]
-    [HasExt.{w} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})] (p : ℕ)
-    (hp : 0 < p) : Subsingleton (Sheaf.H (L.obj I) p) := by
+    [haveI := hasSheafify_proetale.{u, v} X;
+      HasExt.{w} (Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})] (p : ℕ)
+    (hp : 0 < p) :
+    haveI := hasSheafify_proetale.{u, v} X
+    Subsingleton (Sheaf.H (L.obj I) p) :=
+  haveI := hasSheafify_proetale.{u, v} X
+  by
   let : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
     ⟨fun _ ↦ inferInstance⟩
   let T : X.ProEt := X.etaleToProetale.obj (Scheme.Etale.mk (𝟙 X))

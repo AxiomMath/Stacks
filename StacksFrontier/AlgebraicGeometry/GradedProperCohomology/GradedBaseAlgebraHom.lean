@@ -338,6 +338,16 @@ def relSpecToPullbackOver (D : GradedQcohAlgebra X)
       ((algebraPullback f).obj (pushforwardAlgebra (algebraSpecToBase A B))) D.sheaf ψ ≫
     (baseChangeRelativeSpecIso B f).inv
 
+/-- `GradedQcohAlgebra.relSpecToPullbackOver` is, by definition, the morphism of relative spectra
+induced by `ψ` followed by the inverse of `baseChangeRelativeSpecIso`. -/
+theorem relSpecToPullbackOver_eq (D : GradedQcohAlgebra X)
+    (ψ : (algebraPullback f).obj (pushforwardAlgebra (algebraSpecToBase A B)) ⟶ D.sheaf) :
+    relSpecToPullbackOver B f D ψ =
+      relativeSpecMapOfAlgebraHom
+          ((algebraPullback f).obj (pushforwardAlgebra (algebraSpecToBase A B))) D.sheaf ψ ≫
+        (baseChangeRelativeSpecIso B f).inv :=
+  rfl
+
 /-- `GradedQcohAlgebra.relSpecToPullbackOver` on underlying schemes. -/
 def relSpecToPullback (D : GradedQcohAlgebra X)
     (ψ : (algebraPullback f).obj (pushforwardAlgebra (algebraSpecToBase A B)) ⟶ D.sheaf) :
@@ -366,7 +376,8 @@ theorem pushforwardAlgebraMap_relSpecToPullbackOver_comp (D : GradedQcohAlgebra 
         pushforwardAlgebraMap (relativeSpecMapOfAlgebraHom
           ((algebraPullback f).obj (pushforwardAlgebra (algebraSpecToBase A B)))
           D.sheaf ψ) :=
-  pushforwardAlgebraMap_comp _ _
+  (congrArg pushforwardAlgebraMap (relSpecToPullbackOver_eq B f D ψ)).trans
+    (pushforwardAlgebraMap_comp _ _)
 
 /-- The algebra map of the identification of the base change with `Spec_X(f^* 𝔅)`. -/
 theorem pushforwardAlgebraMap_baseChangeRelativeSpecIso_inv :

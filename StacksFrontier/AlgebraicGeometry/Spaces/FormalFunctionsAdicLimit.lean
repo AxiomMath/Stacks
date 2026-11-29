@@ -111,18 +111,21 @@ stated for `AlgebraicGeometry.Space.Modules.{u, u}`, since the abelian structure
 `u`, whereas `AlgebraicGeometry.Space.cohomologyOverBase` lands in module universe
 `max (u + 1) w`. The two never meet. The `idealSmul` vocabulary is stated at exactly the
 universe of `Stacks.Cohomology.SiteModules.globalModuleCohomology`, and the abelian structure it
-needs is the global instance `Stacks.Cohomology.SiteModules.moduleSheavesAbelian`.
+needs is Mathlib's `SheafOfModules.instAbelian` at the module universe `max s t r v`, above the
+universes of the site, where Mathlib's plus construction does not reach: its hypotheses are
+`Stacks.SheafOfModules.coefficientSheafification` and
+`Stacks.SheafOfModules.coefficientLocallyBijective`, installed as local instances in the
+general-site part of the file.
 
 **Why the construction is carried out for an arbitrary site.** With the structure sheaf fixed to
 be that of the small étale ringed site of the algebraic space, instance search for
 `HasCokernel` on the sheaves of modules does not terminate inside its heartbeat budget: the
 module universe `max (u + 1) w` of the situation is a `max` whose `max (u + 1) u u` part has
-already collapsed, so the universe arguments of
-`Stacks.Cohomology.SiteModules.moduleSheavesAbelian` are left as metavariables constrained only
-by `max (u + 1) ? = max (u + 1) w`. Over an arbitrary site the four universes are distinct
-variables and the same search succeeds at once. The situation-level declarations are therefore
-thin specializations, in which the universes are given explicitly and no cokernel has to be
-found again.
+already collapsed, so the universe arguments of the abelian structure on the sheaves of modules
+are left as metavariables constrained only by `max (u + 1) ? = max (u + 1) w`. Over an arbitrary
+site the four universes are distinct variables and the same search succeeds at once. The
+situation-level declarations are therefore thin specializations, in which the universes are given
+explicitly and no cokernel has to be found again.
 
 **Restriction of scalars.** `AlgebraicGeometry.Space.cohomologyOverBase` is the cohomology of
 the small étale ringed site with its scalars restricted along
@@ -169,6 +172,9 @@ local instance isMulCommutative_ringSheaf (X : RingedSite.{s, t, r}) :
 
 namespace SiteAdicCohomology
 
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+  Stacks.SheafOfModules.coefficientLocallyBijective
+
 variable {C : Type s} [Category.{t} C] {J : GrothendieckTopology C} (O : Sheaf J RingCat.{r})
   [∀ X : Cᵒᵖ, IsMulCommutative (O.obj.obj X)] {A : Type a} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing O)) (I : Ideal A) (F : SheafOfModules.{max s t r v} O)
@@ -204,7 +210,7 @@ def adicDrop {m n : ℕ} (h : m ≤ n) : adicQuotient O φ I F n ⟶ adicQuotien
     intro b
     rw [← Category.assoc, ι_idealSmulHom]
     exact globalSmul_comp_cokernelπ O (mapIdealPow O φ I m) F
-      (mapIdealPow_le O φ I h b.down.2))
+      (mapIdealPow_le O φ I h b.down.property))
 
 /-- The projections to the quotients are compatible with the exponent-lowering maps. -/
 @[reassoc]
@@ -459,17 +465,18 @@ variable (S : FormalFunctionsSituation.{u, max (u + 1) w})
 08AV, as a sheaf of rings: the sheaf over which the `𝒪_X`-modules are taken. -/
 abbrev structureRing :=
   (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite S.site (Spec (.of S.ring)) S.containsBase S.space.1 S.space.2).O)
+    (smallEtaleRingedSite S.site (Spec (.of S.ring)) S.containsBase S.space.obj S.space.property).O)
 
 /-- The ring map from the base ring of Situation 08AV to the global functions of its algebraic
 space, along which the cohomology of Situation 08AV is an `A`-module. -/
 abbrev baseRing : S.ring →+* ↥(GlobalSectionRing (structureRing S)) :=
-  baseRingHom S.ring S.site S.containsBase S.space.1 S.space.2
+  baseRingHom S.ring S.site S.containsBase S.space.obj S.space.property
 
 /-- The `n`-th infinitesimal thickening `ℱ / I ^ n ℱ` of Situation 08AV, read as an
 `𝒪_X`-module on the small étale ringed site. -/
 abbrev adicThickening (n : ℕ) :
-    Modules.{u, max (u + 1) w} S.site (Spec (.of S.ring)) S.containsBase S.space.1 S.space.2 :=
+    Modules.{u, max (u + 1) w} S.site (Spec
+        (.of S.ring)) S.containsBase S.space.obj S.space.property :=
   adicQuotient.{u + 1, u, u, max (u + 1) w} (structureRing S) (baseRing S) S.ideal
     S.coefficients n
 
@@ -497,7 +504,7 @@ abbrev cohomologyTower (p n : ℕ) : Type (max (u + 1) w) :=
 scalars restricted along `AlgebraicGeometry.Space.baseRingHom`. -/
 lemma cohomology_eq (p : ℕ) :
     cohomology S p =
-      cohomologyOverBase.{u, w} S.ring S.site S.containsBase S.space.1 S.space.2
+      cohomologyOverBase.{u, w} S.ring S.site S.containsBase S.space.obj S.space.property
         S.coefficients p :=
   rfl
 
@@ -505,7 +512,7 @@ lemma cohomology_eq (p : ℕ) :
 thickenings. -/
 lemma cohomologyTower_eq (p n : ℕ) :
     cohomologyTower S p n =
-      cohomologyOverBase.{u, w} S.ring S.site S.containsBase S.space.1 S.space.2
+      cohomologyOverBase.{u, w} S.ring S.site S.containsBase S.space.obj S.space.property
         (adicThickening S n) p :=
   rfl
 
@@ -537,10 +544,15 @@ abbrev completionOfCohomology (p : ℕ) :=
   adicCompletionCohomology.{u + 1, u, u, max (u + 1) w} (structureRing S) (baseRing S) S.ideal
     S.coefficients p
 
-/-- The image of a cohomology class in `H ^ p (X, ℱ)^∧_I`. -/
-abbrev ofCohomology (p : ℕ) (x : cohomology S p) :=
-  ofCohomologyBase.{u + 1, u, u, max (u + 1) w} (structureRing S) (baseRing S) S.ideal
-    S.coefficients p x
+/-- The image of a cohomology class in `H ^ p (X, ℱ)^∧_I`.
+
+The map `(ofCohomologyBase … p :)` is elaborated in full before it is applied to `x`: applied
+directly, `x` is checked against the domain of `ofCohomologyBase` while that application is
+still being elaborated, which makes the elaborator reduce the module structures of the
+cohomology groups at the small étale ringed site. -/
+abbrev ofCohomology (p : ℕ) (x : cohomology S p) : completionOfCohomology S p :=
+  (ofCohomologyBase.{u + 1, u, u, max (u + 1) w} (structureRing S) (baseRing S) S.ideal
+    S.coefficients p :) x
 
 /-- **Clauses (1) and (3) of [Stacks, Tag 08AY] in Situation 08AV**: clause (1), that for a
 fixed `c` and all `n ≥ c` the kernel of `H ^ p (X, ℱ) ⟶ H ^ p (X, ℱ / I ^ n ℱ)` lies in

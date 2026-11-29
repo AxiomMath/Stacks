@@ -54,7 +54,7 @@ variable {X : Scheme.{u}}
 /-- On an affine open neighbourhood `U` of `x` the ideal cut out by the reduced closure of `{x}`
 is the prime ideal of `Γ(X, U)` corresponding to `x`. -/
 theorem ideal_vanishingIdeal_closure_singleton (x : X) (U : X.affineOpens)
-    (hU : IsAffineOpen (U.1 : X.Opens)) (hx : x ∈ U.1) :
+    (hU : IsAffineOpen (U.val : X.Opens)) (hx : x ∈ U.val) :
     (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).ideal U =
       (hU.primeIdealOf ⟨x, hx⟩).asIdeal := by
   have hsingleton : hU.fromSpec ⁻¹' ({x} : Set X) = {hU.primeIdealOf ⟨x, hx⟩} := by

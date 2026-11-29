@@ -102,7 +102,7 @@ public theorem isLocallyConstant_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
     have hbot : f.fiberDimension ⁻¹' {⊥} = f.fiberDimension ⁻¹' Set.Iio (0 : WithBot ℕ∞) := by
       ext y
       simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_Iio]
-      exact (WithBot.lt_zero_iff_eq_bot _).symm
+      exact WithBot.lt_zero_iff_eq_bot.symm
     rw [hbot]
     exact hupper.isOpen_preimage (0 : WithBot ℕ∞)
   | coe d =>

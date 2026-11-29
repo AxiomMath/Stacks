@@ -119,7 +119,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 variable {A C D : AlgebraicSpaces B S hS}
 variable (h : D ⟶ A) (g : A ⟶ C) (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
     (hhg : IsEtale B S hS (h ≫ g).hom)
-variable (M : Modules.{u, u} B S hS C.1 C.2)
+variable (M : Modules.{u, u} B S hS C.obj C.property)
 
 /-! ### Components of the comparison of direct images of sheaves of sets -/
 
@@ -238,7 +238,7 @@ theorem smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf :
 
 /-! ### Values on sections -/
 
-variable (W : (SmallEtale B S hS C.1)ᵒᵖ)
+variable (W : (SmallEtale B S hS C.obj)ᵒᵖ)
 
 /-- On a section `z` over `W`, the direct image along `g` of the unit of étale restriction of
 modules along `h` takes the value of the morphism of sheaves of sets of

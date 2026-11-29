@@ -481,9 +481,9 @@ theorem gradedSheafHomMapOfDegree_smul (c : Stacks.Cohomology.SiteModules.Global
     ModuleCat.hom_ext (LinearMap.ext fun f => GradedLocalHom.ext fun q r hqr V y => ?_))
   rw [GradedHomOfDegree.smul_app_apply]
   change ((c • g).app (q + i) r (by omega)).val.app (op V.left) (f.app q (q + i) rfl V y) =
-    R.obj.map V.hom.op (c.1 U) •
+    R.obj.map V.hom.op (c.val U) •
       (g.app (q + i) r (by omega)).val.app (op V.left) (f.app q (q + i) rfl V y)
-  rw [GradedHomOfDegree.smul_app_apply, ← c.2 V.hom.op]
+  rw [GradedHomOfDegree.smul_app_apply, ← c.property V.hom.op]
   rfl
 
 /-- **Stacks 0FR4: `SheafHom^gr_B(N, -)` is a functor of graded categories over `Γ(C, O)`, on

@@ -165,7 +165,7 @@ theorem ker_awayMap_reesGradedToAssociatedGraded {b : R} (hb : b ∈ I) :
     change reesToAssociatedGraded I
       ((reesGradingZeroEquiv I b : reesGrading I 0) : reesAlgebra I) = 0
     refine (reesToAssociatedGraded_eq_zero_iff_of_mem I
-      (reesGradingZeroEquiv I b).2).2 ?_
+      (reesGradingZeroEquiv I b).property).2 ?_
     rwa [coe_coe_reesGradingZeroEquiv, coeff_C_zero, pow_one]
 
 /-! ### The blowup morphism on a chart -/
@@ -283,13 +283,13 @@ theorem ker_projectivizedNormalConeToBlowUpSpec
       (J.ideal ⟨⊤, isAffineOpen_top _⟩) = I) :
     (projectivizedNormalConeToBlowUpSpec I).ker = J.comap (toSpec I) := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
-    (fun b : I => (⟨Proj.basicOpen (reesGrading I) (reesDegOne I b.2),
-      Proj.isAffineOpen_basicOpen (reesGrading I) (reesDegOne I b.2)
-        (reesDegOne_mem_reesGrading I b.2) one_pos⟩ : (blowUpSpec I).affineOpens))
+    (fun b : I => (⟨Proj.basicOpen (reesGrading I) (reesDegOne I b.property),
+      Proj.isAffineOpen_basicOpen (reesGrading I) (reesDegOne I b.property)
+        (reesDegOne_mem_reesGrading I b.property) one_pos⟩ : (blowUpSpec I).affineOpens))
     (iSup_basicOpen_reesDegOne_eq_top I) fun b => ?_
-  rw [Scheme.Hom.ker_apply, ker_app_projectivizedNormalConeToBlowUpSpec I b.2,
+  rw [Scheme.Hom.ker_apply, ker_app_projectivizedNormalConeToBlowUpSpec I b.property,
     Stacks.IdealSheaf.ideal_comap_appLE J (toSpec I) ⟨⊤, isAffineOpen_top _⟩ _ le_top,
-    map_appLE_toSpec_basicOpen_reesDegOne I b.2, hJ, map_ideal_chartAwayMap]
+    map_appLE_toSpec_basicOpen_reesDegOne I b.property, hJ, map_ideal_chartAwayMap]
 
 /-- The ideal sheaf of the closed immersion `Spec (R/I) ⟶ Spec R` has `I` for its ideal of
 global sections. -/

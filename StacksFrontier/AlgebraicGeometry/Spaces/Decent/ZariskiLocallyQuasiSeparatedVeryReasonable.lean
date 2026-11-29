@@ -227,7 +227,7 @@ private theorem exists_affineOpen_factorsThrough_of_isZariskiCover
     (yoneda.map ((Over.map (integersHom B S hS hZ)).map (openIncl B S hS A O))) q)).2 ?_
   rw [schemePoint_map_yoneda]
   exact hOsub (schemePoint B (⊤_ Scheme.{u}) hZ
-    ((Over.map (integersHom B S hS hZ)).obj (openObj B S hS A O)) q).2
+    ((Over.map (integersHom B S hS hZ)).obj (openObj B S hS A O)) q).property
 
 /-! ### The implication `(ζ) ⇒ (ε)` -/
 

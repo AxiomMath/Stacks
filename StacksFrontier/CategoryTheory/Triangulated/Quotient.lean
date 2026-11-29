@@ -793,42 +793,44 @@ theorem isLeast_trW_kernel_and_isLeast_kernel_and_orderIso :
         P'.IsSaturated ∧ P ≤ P'} L.kernel) ∧
     ∃ e : {S : MorphismProperty C // S.IsSaturated ∧ S.IsCompatibleWithTriangulation} ≃o
         {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧ P.IsSaturated},
-      (∀ S, (e S).1 = S.1.Q.kernel) ∧ ∀ P, (e.symm P).1 = P.1.trW := by
+      (∀ S, (e S).val = S.val.Q.kernel) ∧ ∀ P, (e.symm P).val = P.val.trW := by
   refine ⟨(isLeast_trW_kernel_and_kernel_eq_self (D := D)).1,
     fun P _ L _ ↦ (kernel_iff_exists_isoClosure_biprod_and_isLeast_kernel P L).2, ?_⟩
   let φ : {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧
       P.IsSaturated} → {S : MorphismProperty C // S.IsSaturated ∧
       S.IsCompatibleWithTriangulation} := fun P ↦
-    ⟨P.1.trW, by
-      have := P.2.1; have := P.2.2.1
-      exact ⟨((hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff P.1
-          P.1.trW (fun _ _ f ↦ by
-            rw [← P.1.trW_isoClosure, trW_iff]; simp only [exists_prop])).2).2
-          P.2.2.2, inferInstance⟩⟩
+    ⟨P.val.trW, by
+      have := P.property.1; have := P.property.2.1
+      exact ⟨((hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff P.val
+          P.val.trW (fun _ _ f ↦ by
+            rw [← P.val.trW_isoClosure, trW_iff]; simp only [exists_prop])).2).2
+          P.property.2.2, inferInstance⟩⟩
   let ψ : {S : MorphismProperty C // S.IsSaturated ∧ S.IsCompatibleWithTriangulation} →
       {P : ObjectProperty C // P.IsClosedUnderIsomorphisms ∧ P.IsTriangulated ∧
       P.IsSaturated} := fun S ↦
-    ⟨S.1.Q.kernel, by
-      have := S.2.1.hasLeftCalculusOfFractions; have := S.2.2
-      obtain ⟨htri, hsat⟩ := Functor.isTriangulated_and_isSaturated_kernel S.1.Q
+    ⟨S.val.Q.kernel, by
+      have := S.property.1.hasLeftCalculusOfFractions; have := S.property.2
+      obtain ⟨htri, hsat⟩ := Functor.isTriangulated_and_isSaturated_kernel S.val.Q
       exact ⟨isClosedUnderIsomorphisms_kernel _, htri, hsat⟩⟩
   refine ⟨OrderIso.symm
     { toFun := φ
       invFun := ψ
       left_inv := fun P ↦ by
-        have := P.2.1; have := P.2.2.1; have := P.2.2.2
+        have := P.property.1; have := P.property.2.1; have := P.property.2.2
         exact Subtype.ext
-          ((isLeast_trW_kernel_and_kernel_eq_self (D := P.1.trW.Localization)).2 P.1 P.1.trW.Q)
+          ((isLeast_trW_kernel_and_kernel_eq_self (D := P.val.trW.Localization)).2 P.val
+              P.val.trW.Q)
       right_inv := fun S ↦ by
-        have := S.2.1.hasLeftCalculusOfFractions; have := S.2.1.hasRightCalculusOfFractions
-        have := S.2.2
-        have h := (isLeast_trW_kernel_and_kernel_eq_self (D := S.1.Localization)).1 S.1 S.1.Q
-        exact Subtype.ext (le_antisymm (h.2 ⟨S.2.1, le_rfl⟩) h.1.2)
+        have := S.property.1.hasLeftCalculusOfFractions
+        have := S.property.1.hasRightCalculusOfFractions
+        have := S.property.2
+        have h := (isLeast_trW_kernel_and_kernel_eq_self (D := S.val.Localization)).1 S.val S.val.Q
+        exact Subtype.ext (le_antisymm (h.2 ⟨S.property.1, le_rfl⟩) h.1.2)
       map_rel_iff' := fun {P P'} ↦ by
-        have := P.2.1; have := P.2.2.1; have := P'.2.1; have := P'.2.2.1
-        change P.1.trW ≤ P'.1.trW ↔ P.1 ≤ P'.1
+        have := P.property.1; have := P.property.2.1; have := P'.property.1; have := P'.property.2.1
+        change P.val.trW ≤ P'.val.trW ↔ P.val ≤ P'.val
         refine ⟨fun h X hX ↦ ?_, fun h ↦ trW_monotone h⟩
-        exact (trW_zero_iff P'.1 X).1 (h (0 : X ⟶ 0) ((trW_zero_iff P.1 X).2 hX)) },
+        exact (trW_zero_iff P'.val X).1 (h (0 : X ⟶ 0) ((trW_zero_iff P.val X).2 hX)) },
     fun _ ↦ rfl, fun _ ↦ rfl⟩
 
 end CategoryTheory.ObjectProperty
@@ -1185,8 +1187,6 @@ section
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 
 open CategoryTheory CategoryTheory.Triangulated CategoryTheory.Pretriangulated Limits
 
@@ -1274,7 +1274,6 @@ theorem homological_universal_property
       (Localization.lift H hinv P.trW.Q) H (Localization.fac H hinv P.trW.Q)
   · exact existsUnique_iso_lift P.trW H hinv
 
-set_option backward.isDefEq.respectTransparency true in
 /-- A functor out of `P.trW.Localization` that is triangulated for the pretriangulated structure
 `Triangulated.Localization.pretriangulated` is triangulated for the canonical one. -/
 private theorem isTriangulated_bridge

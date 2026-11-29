@@ -92,7 +92,7 @@ rings, `Stacks.DerivedTensor.RingedSite.DerivedTensorProduct`, taken at `Y.O` an
 other, `Stacks.SheafOfModules.DerivedTensorProduct`, is indexed by an
 `AlgebraicGeometry.RingedSite` with independent universes; a morphism of ringed topoi carries no
 such datum, and the derived pullback and derived pushforward of this chain are available only at
-`RingedTopos.{u, u, u}`, where the two indexings agree.  The narrowing to a single universe and
+`RingedSite.{u, u, u}`, where the two indexings agree.  The narrowing to a single universe and
 a small site is not introduced here: it comes down from the K-flat resolutions of
 [Stacks, Tag 06YS] through [Stacks, Tag 06YU] and [Stacks, Tag 07A4].
 
@@ -165,7 +165,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -470,7 +470,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section BaseChangeSquare
 
-variable {X' X Y' Y : RingedTopos.{u, u, u}}
+variable {X' X Y' Y : RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

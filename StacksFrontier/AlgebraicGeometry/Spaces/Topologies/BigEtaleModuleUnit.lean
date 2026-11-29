@@ -32,7 +32,7 @@ universe v v' u u' w
 namespace AlgebraicGeometry.RingedToposSiteHom
 
 /-- Two morphisms of ringed topoi with the same functor and the same structure map are equal. -/
-theorem ext_of_heq {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w}}
+theorem ext_of_heq {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
     (f g : RingedToposSiteHom X Y) (hu : f.u = g.u) (hs : HEq f.fSharp g.fSharp) : f = g := by
   cases f; cases g; cases hu; cases hs; rfl
 
@@ -190,10 +190,6 @@ theorem baseChangeIsSheaf_of_isSheaf (R : Sheaf K RingCat.{u + 1})
 
 end AffineSchemesOver
 
-set_option maxHeartbeats 1000000 in
--- the proof elaborates sheafification and module pullback along the fppf-to-étale ringed hom
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for sheafification on the slices of the big fppf site is expensive
 open AffineSchemesOver Stacks.DenseSubsiteBaseChange in
 /-- **The unit of `ε_X^* ⊣ ε_{X,*}` is invertible on sections over an affine object** over which
 the module has a global presentation. -/

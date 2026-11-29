@@ -339,7 +339,7 @@ private lemma homotopyAdj_symm_map
 /-- Extension of scalars is additive because it is a left adjoint. -/
 private theorem scalarExtend_additive {A B : Type uR} [CommRing A] [CommRing B]
     (f : A →+* B) : (ModuleCat.extendScalars.{uR, uR, uR} f).Additive :=
-  CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _ (by
+  CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _ (by
     change PreservesFiniteColimits (ModuleCat.extendScalars.{uR, uR, uR} f)
     infer_instance)
 attribute [local instance] scalarExtend_additive

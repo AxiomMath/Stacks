@@ -88,7 +88,7 @@ theorem factorsThrough_openSubspace_iff_points
       refine Set.eq_univ_of_forall fun y => ?_
       obtain ⟨x, hx⟩ := hpoints (Set.mem_range.mpr ⟨y, rfl⟩)
       obtain ⟨w, hw₁, -⟩ := exists_point_of_isPullback B S hS sq y x hx.symm
-      refine ⟨pointsMap B S hS P.1 (Subfunctor.toRange p.hom) w,
+      refine ⟨pointsMap B S hS P.obj (Subfunctor.toRange p.hom) w,
         (congrFun (pointsMap_comp B S hS _ (Subfunctor.toRange p.hom) V.ι) w).symm.trans ?_⟩
       rwa [Subfunctor.toRange_ι]
     have hVtop : V = ⊤ := by

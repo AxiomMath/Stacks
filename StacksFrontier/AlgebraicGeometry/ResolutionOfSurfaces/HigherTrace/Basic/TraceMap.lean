@@ -53,7 +53,7 @@ private noncomputable def rootDifferentialTrace [Nontrivial R]
     IsScalarTower.of_algebraMap_eq fun r => by
       exact (e.symm.commutes r).symm
   exact (KaehlerDifferential.map ℤ Λ R R).comp
-    ((pthRootDifferentialTrace p a).1.comp
+    ((pthRootDifferentialTrace p a).val.comp
       ((KaehlerDifferential.map R R S
         (AdjoinRoot (Polynomial.X ^ p - Polynomial.C a))).restrictScalars R))
 
@@ -76,7 +76,7 @@ private theorem rootDifferentialTrace_apply_root [Nontrivial R]
     (e.symm.commutes r).symm
   let x := e (AdjoinRoot.root (Polynomial.X ^ p - Polynomial.C a))
   change (KaehlerDifferential.map ℤ Λ R R)
-      ((pthRootDifferentialTrace p a).1
+      ((pthRootDifferentialTrace p a).val
         (((KaehlerDifferential.map R R S A).restrictScalars R)
           (x ^ i • KaehlerDifferential.D R S x))) = _
   have hD := KaehlerDifferential.map_D R R S A x
@@ -91,7 +91,7 @@ private theorem rootDifferentialTrace_apply_root [Nontrivial R]
     rw [map_smul, hD, hroot,
       ← IsScalarTower.algebraMap_smul (R := S) (A := A) (r := x ^ i),
       map_pow, hroot]
-  rw [hinput, (pthRootDifferentialTrace p a).2 i hi]
+  rw [hinput, (pthRootDifferentialTrace p a).property i hi]
   split_ifs <;> simp
 
 /-- The algebra map from the exterior algebra of a module to the exterior algebra of its base
@@ -466,7 +466,12 @@ private theorem traceFromPresentation_smul_baseForm [CharP R p]
     traceFromPresentation (t := t) (Λ := Λ) hp a e
       (s • exteriorPower.ιMulti S (t+1)
         (fun j => KaehlerDifferential.map Λ Λ R S (η j))) = 0 := by
-  simp [traceFromPresentation, rootExteriorComponent_apply_baseForm]
+  have h0 : rootExteriorComponent (t := t) (Λ := Λ) a e
+      (s • exteriorPower.ιMulti S (t+1)
+        (fun j => KaehlerDifferential.map Λ Λ R S (η j))) = 0 := by
+    rw [LinearMap.map_smul, rootExteriorComponent_apply_baseForm, smul_zero]
+  simp only [traceFromPresentation, LinearMap.coe_comp, Function.comp_apply,
+    LinearMap.coe_restrictScalars, h0, LinearMap.map_zero]
 
 
 /-- The absolute differentials of the `p`-th root extension are generated over `S` by the pullbacks

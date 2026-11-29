@@ -173,15 +173,15 @@ theorem Subfunctor.isSheafFor_of_local {C : Type*} [Category* C] {F : Cᵒᵖ �
       (∀ ⦃Y : C⦄ (f : Y ⟶ X), R f → F.map f.op x ∈ G.obj (op Y)) → x ∈ G.obj (op X)) :
     Presieve.IsSheafFor G.toFunctor R := by
   intro y hy
-  let x : Presieve.FamilyOfElements F R := fun _ f hf ↦ (y f hf).1
+  let x : Presieve.FamilyOfElements F R := fun _ f hf ↦ (y f hf).val
   have hxc : x.Compatible := fun _ _ _ g₁ g₂ _ _ h₁ h₂ e ↦
     congrArg Subtype.val (hy g₁ g₂ h₁ h₂ e)
   obtain ⟨t, ht, ht'⟩ := hF x hxc
   have htG : t ∈ G.obj (op X) := hloc t fun Y f hf ↦ by
     rw [ht f hf]
-    exact (y f hf).2
+    exact (y f hf).property
   refine ⟨⟨t, htG⟩, fun Y f hf ↦ Subtype.ext (ht f hf), fun z hz ↦ Subtype.ext ?_⟩
-  exact ht' z.1 fun _ f hf ↦ congrArg Subtype.val (hz f hf)
+  exact ht' z.val fun _ f hf ↦ congrArg Subtype.val (hz f hf)
 
 end CategoryTheory
 
@@ -279,7 +279,8 @@ def ReflectsIsoAlongFpqcCovering (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
     Prop :=
   ∀ {I : Type v} {W : AlgebraicSpaces B S hS} {Z : I → AlgebraicSpaces B S hS}
     (p : ∀ i, Z i ⟶ W), IsFpqcCovering B S hS (fun i ↦ (p i).hom) →
-    ∀ M N : Modules.{u, u} B S hS W.1 W.2, M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+    ∀ M N : Modules.{u, u} B S hS W.obj W.property,
+      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
     ∀ φ : M ⟶ N, (∀ i, IsIso ((modulePullback B S hS (p i)).map φ)) → IsIso φ
 
 namespace HomSituation

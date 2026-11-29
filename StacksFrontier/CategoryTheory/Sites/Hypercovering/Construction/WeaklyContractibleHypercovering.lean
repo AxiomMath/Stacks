@@ -330,8 +330,9 @@ theorem takeUnionsFinPreservesCoverings_of_ofArrows_sigmaι
     ⟨⟨default, Subsingleton.elim _ _⟩, fun i ↦ Subtype.ext (Subsingleton.elim _ _)⟩
   have harrow : (fun i : { i : ((takeUnionsFin (C := Over X)).obj V).I //
         ((takeUnionsFin (C := Over X)).map f).f i = j } ↦
-      (((takeUnionsFin (C := Over X)).map f).φ i.1).left ≫
-        eqToHom (congrArg (fun k ↦ (((takeUnionsFin (C := Over X)).obj W).obj k).left) i.2)) =
+      (((takeUnionsFin (C := Over X)).map f).φ i.val).left ≫
+        eqToHom (congrArg (fun k ↦ (((takeUnionsFin (C := Over X)).obj W).obj k).left)
+            i.property)) =
       fun _ ↦ (Sigma.map' f.hom.f f.hom.φ : (∐ V.obj.obj : Over X) ⟶ ∐ W.obj.obj).left :=
     funext fun i ↦ Category.comp_id _
   rw [harrow, GrothendieckTopology.mem_toPretopology]

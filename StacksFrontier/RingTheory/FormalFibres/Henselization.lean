@@ -699,7 +699,7 @@ private lemma isLocalHom_completionMap
     (g : A →+* B) [IsLocalHom g]
     (f : AdicCompletion (maximalIdeal A) A →+* AdicCompletion (maximalIdeal B) B)
     (hf : f.comp (algebraMap A _) = (algebraMap B _).comp g) : IsLocalHom f := by
-  apply ((IsLocalRing.local_hom_TFAE f).out 3 1).mp
+  apply ((IsLocalRing.local_hom_tfae f).out 3 1).mp
   rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map, hf, ← Ideal.map_map]
   exact (Ideal.map_mono (map_maximalIdeal_le g)).trans
     (AdicCompletion.maximalIdeal_eq_map (R := B)).ge

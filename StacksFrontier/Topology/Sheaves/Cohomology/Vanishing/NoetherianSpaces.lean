@@ -85,7 +85,7 @@ private theorem soberTransport_covering_iff_iSup
       (⨆ i : Σ V : Opens X, {f : V ⟶ U // S f}, i.1) = U := by
   constructor
   · intro h
-    refine le_antisymm (iSup_le fun i => i.2.1.le) fun x hx => ?_
+    refine le_antisymm (iSup_le fun i => i.2.val.le) fun x hx => ?_
     rw [Opens.mem_iSup]
     obtain ⟨V, f, hf, hxV⟩ := (Opens.mem_grothendieckTopology (T := X)).mp h x hx
     exact ⟨⟨V, f, hf⟩, hxV⟩

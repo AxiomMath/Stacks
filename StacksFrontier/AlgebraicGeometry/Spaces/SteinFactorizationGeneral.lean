@@ -139,7 +139,7 @@ Stacks 03KK.  These are the two hypotheses under which
 `AlgebraicGeometry.Space.normalizationInQcqs` builds the factorization of Stacks 0822. -/
 theorem isQuasiCompact_isQuasiSeparated_of_isProper (hf : IsProper B S hS f.hom) :
     IsQuasiCompact B S hS f.hom ∧ IsQuasiSeparated B S hS f.hom :=
-  ⟨isQuasiCompact_of_universallyClosed B S hS X.2 Y.2 f.hom hf.universallyClosed,
+  ⟨isQuasiCompact_of_universallyClosed B S hS X.property Y.property f.hom hf.universallyClosed,
     isQuasiSeparated_of_isSeparated B S hS hf.isSeparated⟩
 
 variable (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
@@ -151,7 +151,7 @@ affine (`AlgebraicGeometry.Space.isAffineHom_normalizationInQcqsHom`), and an af
 algebraic spaces is separated (**Stacks 03KM**). -/
 theorem isSeparated_normalizationInQcqsHom :
     IsSeparated B S hS (normalizationInQcqsHom B S hS f hfqc hfqs).hom :=
-  isSeparated_of_isAffineHom B S hS _ (normalizationInQcqs B S hS f hfqc hfqs).2 Y.2
+  isSeparated_of_isAffineHom B S hS _ (normalizationInQcqs B S hS f hfqc hfqs).property Y.property
     (isAffineHom_normalizationInQcqsHom B S hS f hfqc hfqs)
 
 /-- The structure morphism `π : Y' ⟶ Y` of the normalization of `Y` in `X` is quasi-separated,
@@ -175,8 +175,8 @@ theorem toNormalizationInQcqs_comp_hom :
 for a proper f and an arbitrary base Y"]
 theorem isProper_toNormalizationInQcqs (hf : IsProper B S hS f.hom) :
     IsProper B S hS (toNormalizationInQcqs f hfqc hfqs).hom := by
-  refine isProper_of_comp_of_isSeparated B S hS X.2
-    (normalizationInQcqs B S hS f hfqc hfqs).2 Y.2 _ _ ?_
+  refine isProper_of_comp_of_isSeparated B S hS X.property
+    (normalizationInQcqs B S hS f hfqc hfqs).property Y.property _ _ ?_
     (isSeparated_normalizationInQcqsHom B S hS f hfqc hfqs)
   rwa [toNormalizationInQcqs_comp_hom B S hS f hfqc hfqs]
 
@@ -184,8 +184,8 @@ theorem isProper_toNormalizationInQcqs (hf : IsProper B S hS f.hom) :
 closed and `π` is separated. -/
 theorem universallyClosed_toNormalizationInQcqs (hfuc : UniversallyClosed B S hS f.hom) :
     UniversallyClosed B S hS (toNormalizationInQcqs f hfqc hfqs).hom := by
-  refine universallyClosed_of_comp_of_isSeparated B S hS X.2
-    (normalizationInQcqs B S hS f hfqc hfqs).2 Y.2 _ _ ?_
+  refine universallyClosed_of_comp_of_isSeparated B S hS X.property
+    (normalizationInQcqs B S hS f hfqc hfqs).property Y.property _ _ ?_
     (isSeparated_normalizationInQcqsHom B S hS f hfqc hfqs)
   rwa [toNormalizationInQcqs_comp_hom B S hS f hfqc hfqs]
 
@@ -193,7 +193,7 @@ theorem universallyClosed_toNormalizationInQcqs (hfuc : UniversallyClosed B S hS
 quasi-separated. -/
 theorem isQuasiCompact_toNormalizationInQcqs :
     IsQuasiCompact B S hS (toNormalizationInQcqs f hfqc hfqs).hom := by
-  refine isQuasiCompact_of_comp_of_isQuasiSeparated B S hS _ _ X.2 Y.2 ?_
+  refine isQuasiCompact_of_comp_of_isQuasiSeparated B S hS _ _ X.property Y.property ?_
     (isQuasiSeparated_normalizationInQcqsHom B S hS f hfqc hfqs)
   rwa [toNormalizationInQcqs_comp_hom B S hS f hfqc hfqs]
 
@@ -207,8 +207,8 @@ surjective, for a universally closed f"]
 theorem isSurjective_toNormalizationInQcqs (hfuc : UniversallyClosed B S hS f.hom) :
     IsSurjective B S hS (toNormalizationInQcqs f hfqc hfqs).hom :=
   isSurjective_of_isRelativeNormalization B S hS
-    (isRelativeNormalization_normalizationInQcqs f hfqc hfqs) X.2
-    (normalizationInQcqs B S hS f hfqc hfqs).2
+    (isRelativeNormalization_normalizationInQcqs f hfqc hfqs) X.property
+    (normalizationInQcqs B S hS f hfqc hfqs).property
     (isQuasiCompact_toNormalizationInQcqs B S hS f hfqc hfqs)
     (universallyClosed_toNormalizationInQcqs B S hS f hfqc hfqs hfuc)
 
@@ -276,7 +276,7 @@ what the source proves each from. -/
 -- assert the whole of the tag.  What is proved outright is
 -- `AlgebraicGeometry.Space.steinFactorization_general`.
 theorem steinFactorization_general_of_connectedFibres (hf : IsProper B S hS f.hom)
-    (hconn : ∀ y : GeometricPoint B S hS (normalizationInQcqs B S hS f hfqc hfqs).1,
+    (hconn : ∀ y : GeometricPoint B S hS (normalizationInQcqs B S hS f hfqc hfqs).obj,
       ConnectedPullback B S hS (toNormalizationInQcqs f hfqc hfqs).hom
         (yonedaEquiv.symm y.val.value))
     (hstr : IsIso (smallEtaleRingedToposHom B S hS
@@ -284,7 +284,7 @@ theorem steinFactorization_general_of_connectedFibres (hf : IsProper B S hS f.ho
     toNormalizationInQcqs f hfqc hfqs ≫ normalizationInQcqsHom B S hS f hfqc hfqs = f ∧
       IsProper B S hS (toNormalizationInQcqs f hfqc hfqs).hom ∧
       IsSurjective B S hS (toNormalizationInQcqs f hfqc hfqs).hom ∧
-      (∀ y : GeometricPoint B S hS (normalizationInQcqs B S hS f hfqc hfqs).1,
+      (∀ y : GeometricPoint B S hS (normalizationInQcqs B S hS f hfqc hfqs).obj,
         ConnectedPullback B S hS (toNormalizationInQcqs f hfqc hfqs).hom
           (yonedaEquiv.symm y.val.value)) ∧
       IsIntegralHom B S hS (normalizationInQcqsHom B S hS f hfqc hfqs).hom ∧

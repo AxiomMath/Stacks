@@ -236,9 +236,9 @@ theorem isFiniteLocallyFreeOfRank_zeroScheme_coordSection_field {K : Type u} [Fi
     (topologicalKrullDim_baseChange k K P Q f H).trans_le hdim
   refine isFiniteLocallyFreeOfRank_zeroScheme_of_field Q hdimF _ _
     (coordSection_ne_zero_of_isPullback H L w c hc) ?_
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L :=
+  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L›
-  have : SheafOfModules.IsInvertible F.presheaf F.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible F.presheaf F.ringCatSheaf.property
       ((Scheme.Modules.pullback P).obj L) :=
     Stacks.Divisors.pullback_isInvertible P L
   exact ((invertibleCurveDegree_eq_curveDegree_one K Q hdimF _).trans

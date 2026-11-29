@@ -88,7 +88,7 @@ theorem shift_mul_shift_comm (τ σ : ∀ n, M n →ₗ[R] M (n + 1))
   apply DirectSum.linearMap_ext
   intro n
   refine LinearMap.ext fun x => ?_
-  simp only [LinearMap.comp_apply, Module.End.mul_apply, shift_lof]
+  simp only [LinearMap.comp_apply, mul_apply_eq_comp, shift_lof]
   exact congrArg (DirectSum.lof R ℕ M (n + 1 + 1)) (LinearMap.congr_fun (h n) x)
 
 /-- Every multivariate polynomial is its constant coefficient plus a combination of the
@@ -105,7 +105,7 @@ theorem exists_eq_C_add_sum_X_mul {k : ℕ} (p : MvPolynomial (Fin k) R) :
       by_contra hi
       exact hne ⟨i, Set.mem_univ i, hi⟩
     subst hm0
-    rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_sub, MvPolynomial.coeff_C,
+    rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_C,
       ite_eq_left rfl, ← MvPolynomial.constantCoeff_eq, sub_self] at hm
     exact hm rfl
   obtain ⟨q, hq⟩ := Ideal.mem_span_range_iff_exists_fun.1 hmem
@@ -194,7 +194,7 @@ theorem exists_ker_le_iSup_map_ker [IsNoetherianRing R] [∀ n, Module.Finite R 
       zero_mem' := by simp
       smul_mem' := fun p t ht => by
         simp only [Set.mem_ofPred_eq] at *
-        rw [hsmul, ← Module.End.mul_apply, ← hψcomm, Module.End.mul_apply, ht, map_zero] }
+        rw [hsmul, ← mul_apply_eq_comp, ← hψcomm, mul_apply_eq_comp, ht, map_zero] }
   obtain ⟨G, hG⟩ : K.FG := IsNoetherian.noetherian K
   refine ⟨G.sup fun t => (DFinsupp.support t).sup id, fun n hn y hy => ?_⟩
   have hyK : DirectSum.lof R ℕ M (n + 1) y ∈ K := by
@@ -220,7 +220,7 @@ theorem exists_ker_le_iSup_map_ker [IsNoetherianRing R] [∀ n, Module.Finite R 
   rw [hsmul, hq, map_add, map_sum, LinearMap.add_apply, LinearMap.sum_apply, map_add, hψC,
     map_smul, ht0, smul_zero, zero_add, map_sum]
   refine Submodule.sum_mem _ fun i _ => ?_
-  rw [map_mul, hψX, Module.End.mul_apply, hsh, component_succ_shift]
+  rw [map_mul, hψX, mul_apply_eq_comp, hsh, component_succ_shift]
   -- The degree-`n` component of an element of `K` lies in the kernel of the last map.
   have hzK : ∀ k, DirectSum.component R ℕ M n (ψ (q k) t) ∈
       LinearMap.ker (τ (Fin.last r) n) := fun k => by

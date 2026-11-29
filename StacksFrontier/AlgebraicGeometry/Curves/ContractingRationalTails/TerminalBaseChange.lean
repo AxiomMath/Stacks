@@ -67,21 +67,21 @@ namespace AlgebraicGeometry
 theorem invertibleCurveDegree_pullback_nonneg_of_isGeneratedByGlobalSections (k : Type u)
     [Field k] {C Y : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsProper f] [IsIntegral C]
     (hdim : topologicalKrullDim C ≤ 1) (g : C ⟶ Y) (L : Y.Modules)
-    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L] (n : ℕ) (hn : 0 < n)
+    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] (n : ℕ) (hn : 0 < n)
     (hL : SheafOfModules.IsGeneratedByGlobalSections
-      (tensorPower Y.presheaf Y.ringCatSheaf.2 L n)) :
-    letI : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
+      (tensorPower Y.presheaf Y.ringCatSheaf.property L n)) :
+    letI : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
         ((Scheme.Modules.pullback g).obj L) :=
       Stacks.Modules.isInvertible_pullback g _
     0 ≤ invertibleCurveDegree k f hdim ((Scheme.Modules.pullback g).obj L) := by
-  let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
+  let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj L) :=
     Stacks.Modules.isInvertible_pullback g _
-  let Ln := tensorPower Y.presheaf Y.ringCatSheaf.2 L (n : ℤ)
+  let Ln := tensorPower Y.presheaf Y.ringCatSheaf.property L (n : ℤ)
   have hLn : Stacks.SheafOfModules.IsInvertible Y.presheaf
       (structureSheafRing Y.toRingedSpace).property Ln :=
     Scheme.Modules.isInvertible_tensorPower Y L n
-  let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
+  let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj Ln) :=
     Stacks.Modules.isInvertible_pullback g _
   have : Stacks.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
@@ -171,7 +171,7 @@ theorem forall_not_isRationalTail_baseChange (k K : Type u) [Field k] [Field K] 
   have : IsIntegral D.subscheme := hD.isIntegral
   have := connectedSpace_of_isIso_globalSections k fY
   have := connectedSpace_of_isIso_globalSections K (pullback fY g ↘ Spec (.of K))
-  let hω : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2
+  let hω : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField fY) :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k Y hdim hnodal
   let hωK := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K
@@ -187,7 +187,7 @@ theorem forall_not_isRationalTail_baseChange (k K : Type u) [Field k] [Field K] 
         (Stacks.Duality.dualizingSheafOverFieldBaseChangeIso fY (pullback.fst fY g)
           (pullback.snd fY g) hpb).symm ≪≫
       (Scheme.Modules.pullbackComp D.subschemeι (pullback.fst fY g)).app _
-  let : SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.2
+  let : SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (D.subschemeι ≫ pullback.fst fY g)).obj
         (Stacks.Duality.dualizingSheafOverField fY)) :=
     Stacks.Modules.isInvertible_pullback _ _

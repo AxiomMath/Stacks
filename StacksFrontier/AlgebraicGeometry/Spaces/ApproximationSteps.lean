@@ -12,6 +12,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.FiniteType
 public import StacksFrontier.AlgebraicGeometry.Spaces.LimitClosedImmersion
 public import StacksFrontier.AlgebraicGeometry.Spaces.Points
 public import StacksFrontier.AlgebraicGeometry.Spaces.SmoothFormallySmooth
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Finite presentation, and inverse limits of algebraic spaces with affine transitions

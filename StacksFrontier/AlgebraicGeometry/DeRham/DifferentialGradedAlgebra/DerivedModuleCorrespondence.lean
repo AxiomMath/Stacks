@@ -82,6 +82,10 @@ ring sheaf `A` is read as one through `Stacks.SheafOfModules.opensRingedSite`, h
 * [Stacks Project, Tag 0FTX](https://stacks.math.columbia.edu/tag/0FTX)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf Opposite TopologicalSpace
@@ -176,9 +180,10 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
       ((DerivedCategory.quotientCompQhIso _).app I.complex).inv at hv
   have hQ := Q_map_eq_of_Qh_map_quotient_map _ _ hv
   rw [Category.id_comp] at hQ
-  have hhom : ((derivedForget A).mapIso (toDerivedCategoryIso b hb)).hom =
-      DerivedCategory.Q.map b.toHomologicalComplex :=
-    derivedForget_map_toDerivedCategory_map A _
+  have hhom : ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).hom =
+      DerivedCategory.Q.map b.toHomologicalComplex := by
+    rw [Functor.mapIso_hom]
+    exact derivedForget_map_toDerivedCategory_map A _
   rw [← hhom] at hQ
   have hQ' := (DerivedCategory.Q.map_comp _ _).symm.trans hQ
   have h1 : (((toDerivedCategory.{u, u, u} A).map ((HomotopyCategory.quotient A).map G) ≫
@@ -192,8 +197,8 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
     rw [Category.assoc, Iso.app_hom, Iso.hom_inv_id_app]
     exact Category.comp_id _
   unfold forgetUnitHom
-  rw [h1, Functor.map_comp, derivedForget_map_toDerivedCategory_map, homotopyForget_quotient_map]
-  change _ ≫ (_ ≫ ((derivedForget A).mapIso (toDerivedCategoryIso b hb)).inv) ≫ _ = _
+  rw [h1, Functor.map_comp, derivedForget_map_toDerivedCategory_map, homotopyForget_quotient_map A]
+  change _ ≫ (_ ≫ ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).inv) ≫ _ = _
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) (Category.assoc _ _ _).symm).trans ?_
   refine (congrArg (fun t => (t ≫ _) ≫ _) hQ').trans ?_
@@ -355,8 +360,8 @@ noncomputable abbrev dgaDerivedObject :
 over itself, in the derived category `D(𝒜, d)`. -/
 noncomputable abbrev dgaDerivedRegular :
     _root_.SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u} 𝒜 :=
-  (_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory _).obj
-    ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient _).obj
+  (_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory 𝒜).obj
+    ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
       (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
 
 /-- The cohomology `H^n(X, 𝒜)` of the complex underlying `𝒜`, as a module over `A(X)`. -/

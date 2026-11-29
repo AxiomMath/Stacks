@@ -37,6 +37,14 @@ map is an isomorphism.
   K-flat model `P ≅ Rf_*G[0]`, with the comparison `g^*H⁰(P) ⟶ H⁰(g^*P)`.
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
+attribute [local instance]
+  AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -328,8 +336,6 @@ end Stacks.CategoryTheory.BaseChange.DegreeZeroBaseChange
 
 namespace AlgebraicGeometry.Space.DescentStratum
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 attribute [local instance 10000] HasDerivedCategory.standard
 
 open AlgebraicGeometry.Space Stacks.CategoryTheory.BaseChange.DegreeZeroBaseChange

@@ -159,6 +159,47 @@ public theorem tensorToSectionsApp_comp_smul (Z : (Over U)ᵒᵖ) (r : (Γ(U.lef
   exact (gammaAlg_smul_smul S F U Z (@ULift.up.{u, u} (coeffBase S (𝟭 (Over S)) U) r) a
     (coeffRestrict S F (𝟭 (Over S)) U Z m)).symm
 
+/-- **The coefficient comparison with its ends read through `Γ(U.left, 𝒪)`-modules.**
+`Stacks.Sites.tensorToSections` for the site presented by the identity functor, with its source
+spelled as the underlying abelian groups of the Amitsur coefficients and its target as the
+underlying abelian presheaf of `Stacks.Sites.sliceAssociatedModuleCat`.  Both spellings agree
+with those of `Stacks.Sites.tensorToSections` by `rfl`; naming the comparison at these spellings
+is what lets it be whiskered along a Čech nerve without comparing the two targets again at the
+objects of the nerve. -/
+public def tensorToSectionsSlice :
+    gammaAlg S (𝟭 (Over S)) U ⋙
+        (Stacks.Descent.amitsurCoefficients.{u, u, u} (Γ(U.left, ⊤) : Type u)
+            (coeffModule S F (𝟭 (Over S)) U) ⋙
+          forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u}) ⟶
+      sliceAssociatedModuleCat F U ⋙
+        forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} :=
+  tensorToSections S F (𝟭 (Over S)) U
+
+/-- The components of `Stacks.Sites.tensorToSectionsSlice` are those of
+`Stacks.Sites.tensorToSections`. -/
+public theorem tensorToSectionsSlice_app (Z : (Over U)ᵒᵖ) :
+    (tensorToSectionsSlice S F U).app Z = tensorToSectionsApp S F (𝟭 (Over S)) U Z :=
+  rfl
+
+/-- **`Stacks.Sites.tensorToSectionsSlice` is an isomorphism at an object with affine total
+space**, by `Stacks.Sites.isIso_tensorToSectionsApp`. -/
+public theorem isIso_tensorToSectionsSlice_app [IsAffine U.left] (Z : (Over U)ᵒᵖ)
+    [IsAffine ((𝟭 (Over S)).obj Z.unop.left).left] :
+    IsIso ((tensorToSectionsSlice S F U).app Z) :=
+  have : IsAffine ((𝟭 (Over S)).obj U).left := inferInstanceAs (IsAffine U.left)
+  isIso_tensorToSectionsApp S F (𝟭 (Over S)) U Z
+
+/-- **`Stacks.Sites.tensorToSectionsSlice` is `Γ(U.left, 𝒪)`-linear**: this is
+`Stacks.Sites.tensorToSectionsApp_comp_smul`, with the action of `Γ(U.left, 𝒪)` on the target
+read on `Stacks.Sites.sliceAssociatedModuleCat`. -/
+public theorem tensorToSectionsSlice_app_comp_smul (Z : (Over U)ᵒᵖ) (r : (Γ(U.left, ⊤) : Type u)) :
+    (tensorToSectionsSlice S F U).app Z ≫ ((sliceAssociatedModuleCatObj F U Z).smul r).asHom =
+      (((Stacks.Descent.amitsurCoefficients.{u, u, u} (Γ(U.left, ⊤) : Type u)
+          (coeffModule S F (𝟭 (Over S)) U)).obj
+        ((gammaAlg S (𝟭 (Over S)) U).obj Z)).smul r).asHom ≫
+        (tensorToSectionsSlice S F U).app Z :=
+  tensorToSectionsApp_comp_smul S F U Z r
+
 end Stacks.Sites
 
 namespace AlgebraicGeometry
@@ -177,7 +218,7 @@ public def powerSectionsTensorToSections (S : Scheme.{u}) (F : S.Modules) [F.IsQ
         forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} ⟶
       Stacks.CechSite.powerSections Y (sliceAssociatedModuleCat F U) ⋙
         forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} :=
-  Functor.whiskerLeft (cechNerveTerminalFrom Y).rightOp (tensorToSections S F (𝟭 (Over S)) U)
+  Functor.whiskerLeft (cechNerveTerminalFrom Y).rightOp (tensorToSectionsSlice S F U)
 
 /-- **The coefficient comparison along the Čech nerve is an isomorphism when the fibre powers
 are affine.**  Every component is `Stacks.Sites.isIso_tensorToSectionsApp` at one simplex. -/
@@ -191,13 +232,12 @@ public def powerSectionsTensorToSectionsIso (S : Scheme.{u}) (F : S.Modules)
         forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} ≅
       Stacks.CechSite.powerSections Y (sliceAssociatedModuleCat F U) ⋙
         forget₂ (ModuleCat.{u} (Γ(U.left, ⊤) : Type u)) AddCommGrpCat.{u} := by
-  have hU : IsAffine ((𝟭 (Over S)).obj U).left := inferInstanceAs (IsAffine U.left)
   have h : ∀ n : SimplexCategory,
       IsIso ((powerSectionsTensorToSections S F U Y).app n) := fun n => by
     have hn : IsAffine ((𝟭 (Over S)).obj
         ((cechNerveTerminalFrom Y).obj (Opposite.op n)).left).left :=
       inferInstanceAs (IsAffine ((cechNerveTerminalFrom Y).obj (Opposite.op n)).left.left)
-    exact isIso_tensorToSectionsApp S F (𝟭 (Over S)) U
+    exact isIso_tensorToSectionsSlice_app S F U
       (Opposite.op ((cechNerveTerminalFrom Y).obj (Opposite.op n)))
   have : IsIso (powerSectionsTensorToSections S F U Y) :=
     NatIso.isIso_of_isIso_app _
@@ -223,7 +263,7 @@ public def powerSectionsSliceAssociatedModuleIso (S : Scheme.{u}) (F : S.Modules
         Stacks.Descent.amitsurCoefficients.{u, u, u} (Γ(U.left, ⊤) : Type u)
           (Stacks.Sites.coeffModule S F (𝟭 (Over S)) U) :=
   (Stacks.ModuleCatSites.natIsoOfForget₂ (powerSectionsTensorToSectionsIso S F U Y hY)
-        (fun n r => tensorToSectionsApp_comp_smul S F U
+        (fun n r => tensorToSectionsSlice_app_comp_smul S F U
           (Opposite.op ((cechNerveTerminalFrom Y).obj (Opposite.op n))) r)).symm ≪≫
     powerSectionsAmitsurCoefficientsIso U Y (coeffModule S F (𝟭 (Over S)) U)
 

@@ -203,8 +203,7 @@ namespace Stacks.AlgebraicGeometry.RelativeDerivedHomDual
 
 open Stacks.SheafOfModules
 
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 /-! ### The standard model -/
 

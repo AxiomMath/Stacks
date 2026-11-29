@@ -88,7 +88,7 @@ private theorem iic_top_isSuccLimit (α : Ordinal.{u}) (hα : Order.IsSuccLimit 
   have h0 : (0 : Ordinal) < α := hα.bot_lt
   refine ⟨fun hmin => ?_, fun b hb => ?_⟩
   · exact not_lt_of_ge (hmin (show (⟨0, h0.le⟩ : Set.Iic α) ≤ ⊤ by simp)) h0
-  · exact hα.isSuccPrelimit b.1 ⟨hb.1, fun c hbc hca => hb.2 (c := ⟨c, hca.le⟩) hbc hca⟩
+  · exact hα.isSuccPrelimit b.val ⟨hb.1, fun c hbc hca => hb.2 (c := ⟨c, hca.le⟩) hbc hca⟩
 
 /-- The one-step Baer construction, as an endofunctor of the category of
 `R`-modules. -/
@@ -224,9 +224,9 @@ private theorem baerIterationMap_mono (R : Type u) [CommRing R]
         have hmaps : ∀ (k k' : Set.Iio j) (f : k ⟶ k'),
             Mono (((Set.principalSegIio j).monotone.functor ⋙ F ⋙ E).map f) := by
           intro k k' f
-          have hkk' : k.1 ≤ k'.1 := leOfHom f
+          have hkk' : k.val ≤ k'.val := leOfHom f
           change Mono (((F.map (homOfLE hkk')).app M))
-          exact ih k'.1 k'.2 k.1 hkk' M
+          exact ih k'.val k'.property k.val hkk' M
         have hm := mono_ι_app_of_iio ((Set.principalSegIio j).monotone.functor ⋙ F ⋙ E) hmaps
           (isColimitOfPreserves E (F.isColimitOfIsWellOrderContinuous j hj)) ⟨i, hij'⟩
         change Mono ((F.map (homOfLE (le_of_lt hij'))).app M) at hm
@@ -234,8 +234,8 @@ private theorem baerIterationMap_mono (R : Type u) [CommRing R]
 
 private def iioTopOrderIso (α : Ordinal.{u}) :
     Set.Iio (⊤ : Set.Iic α) ≃o Set.Iio α where
-  toFun i := ⟨i.1.1, i.2⟩
-  invFun i := ⟨⟨i.1, Set.mem_Iic.mpr i.2.le⟩, i.2⟩
+  toFun i := ⟨i.val.val, i.property⟩
+  invFun i := ⟨⟨i.val, Set.mem_Iic.mpr i.property.le⟩, i.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := Iff.rfl
@@ -341,9 +341,9 @@ theorem baerIterate_injective_of_cofinality
   obtain ⟨i, g, hfactor⟩ := baerIterate_factor_through_stage R α hα M a
     (ModuleCat.ofHom φ)
   let k := (Set.principalSegIio (⊤ : Set.Iic α)).monotone.functor.obj (ordinalToIioTop α i)
-  let β := (Ordinal.ToType.mk.symm i).1
+  let β := (Ordinal.ToType.mk.symm i).val
   have hβ : β + 1 < α :=
-    (ordinal_limit_of_ideal_cofinality R α hα).succ_lt (Ordinal.ToType.mk.symm i).2
+    (ordinal_limit_of_ideal_cofinality R α hα).succ_lt (Ordinal.ToType.mk.symm i).property
   have hkl : k < ⟨β + 1, hβ.le⟩ := by
     change β < β + 1
     exact Order.lt_succ β

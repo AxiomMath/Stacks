@@ -58,7 +58,7 @@ theorem isIso_twistMap_sectionHom_of_isIso_relativeTwistMap
     {S : _root_.AlgebraicGeometry.Scheme.{u}} {A B : SheafGradedAlgebra S}
     (ψ : SheafGradedAlgebraHom A B) (n : ℤ) (U : S.affineOpens)
     [IsIso (relativeTwistMap ψ n)] :
-    IsIso (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) n) := by
+    IsIso (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) n) := by
   have h1 : IsIso ((_root_.AlgebraicGeometry.Scheme.Modules.pullback (pieceIncl ψ U)).map
       (relativeTwistMap ψ n)) := inferInstance
   rw [relativeTwistMap_chart] at h1

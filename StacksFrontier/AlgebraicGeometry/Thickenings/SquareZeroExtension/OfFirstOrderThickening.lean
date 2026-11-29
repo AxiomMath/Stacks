@@ -38,7 +38,7 @@ private theorem firstOrderThickening_sections_mul_eq_zero
   apply TopCat.Presheaf.section_ext Y.sheaf U
   intro x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    Y.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    Y.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   let j : V ⟶ U := homOfLE hVU
   have hk : ∀ c : Γ(Y, U), i.app U c = 0 → Y.presheaf.map j.op c ∈ RingHom.ker (i.app V).hom := by
     intro c hc

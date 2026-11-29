@@ -284,7 +284,7 @@ theorem toProj_classifyingHom_twistingScale [IsAffine S] (hd : 0 < d) {a : ℕ} 
       (fun n => ProjVeroneseRestrict.powVeroneseIso L a n ≪≫ scaleCompare L a n)
       (fun n x => ?_)
     have hx' : ((x : B.sectionRing ⊤)) ∈ B.grading (⊤ : S.Opens) (a * n * d) :=
-      ProjVeroneseRestrict.mem_graded_of_eq (B.grading (⊤ : S.Opens)) (by ring) x.2
+      ProjVeroneseRestrict.mem_graded_of_eq (B.grading (⊤ : S.Opens)) (by ring) x.property
     exact (congrArg ((scaleCompare L a n).hom.app ⊤)
         (ProjTripleVeroneseMorphism.powVeroneseIso_hom_app_veroneseRestrict
           (B.grading (⊤ : S.Opens)) (veroneseSections ψ) a n x ⟨_, hx'⟩ rfl)).trans

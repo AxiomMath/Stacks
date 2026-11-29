@@ -112,7 +112,7 @@ theorem relativeSeminormalization_localization_adjoin
     rw [IsLocalization.mk'_eq_mul_mk'_one]
     refine mul_mem (Algebra.subset_adjoin ⟨b, hb, rfl⟩) ?_
     let t : S.map (algebraMap A B) :=
-      ⟨algebraMap A B s.1, Submonoid.mem_map.mpr ⟨s.1, s.2, rfl⟩⟩
+      ⟨algebraMap A B s.val, Submonoid.mem_map.mpr ⟨s.val, s.property, rfl⟩⟩
     have ht : IsLocalization.mk' Bₛ 1 t =
         algebraMap Aₛ Bₛ (IsLocalization.mk' Aₛ 1 s) := by
       let ψ : Aₛ →+* Bₛ := IsLocalization.map Bₛ (algebraMap A B)

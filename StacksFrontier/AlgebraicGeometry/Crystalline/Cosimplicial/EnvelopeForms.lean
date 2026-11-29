@@ -45,6 +45,13 @@ of the target complex `M ⊗^∧_D Ω^*_D` of the tag.  The transition maps are
 * [Stacks Project, Equation 60.17.3, Tag 07JF](https://stacks.math.columbia.edu/tag/07JF)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory DividedPowers
@@ -74,9 +81,10 @@ public noncomputable def envelopeReindexAlgHomOfSimplex {m n : SimplexCategory} 
       (tensorPowerEnvelope s f n.len).object :=
   letI := tensorPowerEnvelopeAlgebraInstance s f m.len
   letI := tensorPowerEnvelopeAlgebraInstance s f n.len
-  { __ := (envelopeReindex s f φ).1.toRingHom
+  { __ := (envelopeReindex s f φ).val.toRingHom
     commutes' := fun a =>
-      congrArg (fun q : DividedPowers.DPMorphism _ _ => q.toRingHom a) (envelopeReindex s f φ).2 }
+      congrArg (fun q : DividedPowers.DPMorphism _ _ => q.toRingHom a)
+          (envelopeReindex s f φ).property }
 
 /-- **The cosimplicial envelope as a cosimplicial family of divided power `A`-algebras.**  Its
 degree `b` is the uncompleted divided power envelope of the kernel of
@@ -90,7 +98,7 @@ public noncomputable def envelopeDPAlgebra :
   ideal b := (tensorPowerEnvelope s f b).object.ideal
   dividedPowers b := (tensorPowerEnvelope s f b).object.dividedPowers
   map φ := envelopeReindexAlgHomOfSimplex s f φ
-  map_isDPMorphism φ := (envelopeReindex s f φ).1.isDPMorphism
+  map_isDPMorphism φ := (envelopeReindex s f φ).val.isDPMorphism
   map_id n := AlgHom.toRingHom_injective (RingHom.ext (envelopeReindex_id s f n))
   map_comp φ ψ := AlgHom.toRingHom_injective (RingHom.ext (envelopeReindex_comp s f φ ψ))
 

@@ -349,11 +349,14 @@ theorem specChartMap_laurentAlgebraSheaf_eq [IsAffine (chartScheme V)] :
     Category.assoc]
 
 /-- `Spec` of `laurentChartRingEquiv` is an isomorphism. -/
-instance : IsIso (Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
+theorem isIso_spec_commRingCat :
+    IsIso (Spec.map (CommRingCat.ofHom (laurentChartRingEquiv D p hp L hL e hV).toRingHom :
     CommRingCat.of (LaurentPolynomial Γ(chartScheme V, ⊤)) ⟶
       (laurentAlgebraSheaf D p hp L hL).right.obj.obj (op V))) :=
   (Scheme.Spec.mapIso
     (RingEquiv.toCommRingCatIso (laurentChartRingEquiv D p hp L hL e hV)).op).isIso_hom
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_spec_commRingCat
 
 include e hV in
 /-- Over a quasi-compact chart trivializing `ℒ`, `Spec 𝒜(V) ⟶ V` is smooth of relative
@@ -400,7 +403,7 @@ theorem isIrreducible_preimage_singleton_spec_map_laurentC (R : CommRingCat.{u})
         (M := ℤ)).toRingEquiv.toMulEquiv
   have h := ((IrreducibleSpace.isIrreducible_univ
     (PrimeSpectrum (p.asIdeal.Fiber (LaurentPolynomial R)))).image e.symm
-      e.symm.continuous.continuousOn).image Subtype.val continuous_subtype_val.continuousOn
+      e.symm.continuous.continuousOn).image Subtype.val continuous_subtypeVal.continuousOn
   rwa [Set.image_univ, e.symm.range_coe, Set.image_univ, Subtype.range_coe] at h
 
 include e hV in

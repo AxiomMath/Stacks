@@ -248,9 +248,9 @@ theorem isClosed_singleton_selfFiberProduct (x : selfFiberProduct.left) :
   have := isIntegral_qbarTensor
   let e := Scheme.homeoOfIso selfFiberProductIsoSpec
   let q : PrimeSpectrum qbarTensor := e x
-  let := q.2
+  let := q.isPrime
   rw [← e.isClosed_image, Set.image_singleton]
-  exact (PrimeSpectrum.isClosed_singleton_iff_isMaximal q).2 (isMaximal_qbarTensor q.2)
+  exact (PrimeSpectrum.isClosed_singleton_iff_isMaximal q).2 (isMaximal_qbarTensor q.isPrime)
 
 /-- Every prime of `ℚ̄ ⊗_ℚ ℚ̄` is cut out by a Galois element: `ℚ̄ ⊗_ℚ ℚ̄` is integral over its
 left factor, so the residue ring at a prime is a domain integral over the algebraically closed
@@ -258,7 +258,7 @@ field `ℚ̄`, hence equal to it; the right factor then maps to it by a `ℚ`-em
 which is an automorphism, and the prime is the kernel of `x ⊗ y ↦ σ⁻¹(x) y`. -/
 theorem tensorPrime_surjective : Function.Surjective tensorPrime := by
   intro q
-  let := q.2
+  let := q.isPrime
   let : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
   have := isIntegral_qbarTensor
   let e : AlgebraicClosure ℚ ≃+* qbarTensor ⧸ q.asIdeal :=

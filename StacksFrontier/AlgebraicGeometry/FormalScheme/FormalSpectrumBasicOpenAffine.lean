@@ -189,7 +189,7 @@ adjunction and equivalence of pseudo-discrete sheaves are
 @[stacks 0AHY "the formal spectrum (Spf A, 𝒪_{Spf A}) of an admissible topological ring"]
 theorem spf_isThickening_isIso_isSheaf_isLocalRing_basicOpen (hA : IsAdmissible A) :
     (IsFundamentalIdealSystem A IsIdealOfDefinition) ∧
-    (∀ (I J : IdealsOfDefinition A) (hJI : J.1 ≤ I.1),
+    (∀ (I J : IdealsOfDefinition A) (hJI : J.val ≤ I.val),
       Stacks.Thickenings.IsThickening
         (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI)))) ∧
     (∀ I : IdealsOfDefinition A, IsIso (spfOfQuotient A I)) ∧
@@ -205,7 +205,7 @@ theorem spf_isThickening_isIso_isSheaf_isLocalRing_basicOpen (hA : IsAdmissible 
       Nonempty ((Spf A).restrict (f := (spfBasicOpen A f).inclusion')
         (spfBasicOpen A f).isOpenEmbedding' ≅ Spf (localizedCompletion A f))) :=
   ⟨isFundamentalIdealSystem_isIdealOfDefinition hA.1,
-    fun I J hJI => isThickening_specMap_factor_of_isIdealOfDefinition A I.2 J.2 hJI,
+    fun I J hJI => isThickening_specMap_factor_of_isIdealOfDefinition A I.property J.property hJI,
     fun _ => inferInstance,
     isSheaf_spfPresheaf A hA.1,
     isLocalRing_stalk_spfPresheaf A hA.1,

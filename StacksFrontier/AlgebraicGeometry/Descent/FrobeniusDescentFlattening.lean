@@ -88,13 +88,13 @@ theorem dense_preimage_blowUpToBase (ℐ : Y.IdealSheafData) {U : Y.Opens} (hU :
   let e := (b ∣_ V).homeomorph
   let G' : Set (b ⁻¹ᵁ V : (blowUp ℐ).Opens) := Subtype.val ⁻¹' G
   have hG' : IsOpen (V.ι.base '' (e '' G')) :=
-    V.ι.isOpenEmbedding.isOpenMap _ (e.isOpenMap _ (hG.preimage continuous_subtype_val))
+    V.ι.isOpenEmbedding.isOpenMap _ (e.isOpenMap _ (hG.preimage continuous_subtypeVal))
   obtain ⟨y, hyG, hyU⟩ := hU.inter_open_nonempty _ hG'
     ⟨b x, ⟨b x, hxV⟩, ⟨⟨x, hxV⟩, hxG, Subtype.ext (morphismRestrict_base_coe b V ⟨x, hxV⟩)⟩, rfl⟩
   obtain ⟨_, ⟨w, hwG, rfl⟩, rfl⟩ := hyG
-  refine ⟨w.1, hwG, ?_⟩
-  change b w.1 ∈ (U : Set Y)
-  have : V.ι.base (e w) = b w.1 := morphismRestrict_base_coe b V w
+  refine ⟨w.val, hwG, ?_⟩
+  change b w.val ∈ (U : Set Y)
+  have : V.ι.base (e w) = b w.val := morphismRestrict_base_coe b V w
   rwa [← this]
 
 /-- **Over the inverse image of an open disjoint from the centre, the strict transform is the
@@ -162,7 +162,7 @@ theorem surjective_strictTransformToBlowUp (f : X ⟶ Y) [IsProper f] [Surjectiv
       Set.range (strictTransformToBlowUp f ℐ) := by
     intro y hy
     obtain ⟨x, hx⟩ := hsurj.surj ⟨y, hy⟩
-    exact ⟨x.1, (morphismRestrict_base_coe _ _ x).symm.trans (congrArg Subtype.val hx)⟩
+    exact ⟨x.val, (morphismRestrict_base_coe _ _ x).symm.trans (congrArg Subtype.val hx)⟩
   exact ⟨fun y ↦ closure_minimal hsub hclosed (dense_preimage_blowUpToBase ℐ hU y)⟩
 
 /-- **The strict transform of a proper morphism with geometrically connected fibres, if flat and

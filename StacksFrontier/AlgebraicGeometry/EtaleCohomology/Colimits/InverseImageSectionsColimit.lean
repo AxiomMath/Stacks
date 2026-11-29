@@ -923,16 +923,16 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : V.left => Set.range (g x).left)
     (fun x => (g x).left.isOpenMap.isOpen_range) (fun x _ => Set.mem_iUnion.2 ⟨x, hgx x⟩)
   let T := {x : V.left // x ∈ t}
-  have hT : ∀ y : V.left, ∃ x : T, y ∈ Set.range (g x.1).left := by
+  have hT : ∀ y : V.left, ∃ x : T, y ∈ Set.range (g x.val).left := by
     intro y
     obtain ⟨x, hx, hy⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ y))
     exact ⟨⟨x, hx⟩, hy⟩
-  choose W' m h hm using fun x : T => hloc (g x.1) (hgS x.1)
+  choose W' m h hm using fun x : T => hloc (g x.val) (hgS x.val)
   obtain ⟨a₁, ha₁⟩ := common_stage_of_finite i
-    (fun (a : Over i) (x : T) => StageDescent D c (A x.1) V₀ (W' x) (g x.1) (m x) a.hom)
+    (fun (a : Over i) (x : T) => StageDescent D c (A x.val) V₀ (W' x) (g x.val) (m x) a.hom)
     (fun {a b} φ x hb => hb.of_le φ.left a.hom (Over.w φ)) (fun x => by
-      have := hA x.1
-      obtain ⟨j, e, hd⟩ := exists_stageDescent D c hc (A x.1) V₀ (W' x) (g x.1) (m x)
+      have := hA x.val
+      obtain ⟨j, e, hd⟩ := exists_stageDescent D c hc (A x.val) V₀ (W' x) (g x.val) (m x)
       exact ⟨Over.mk e, hd⟩)
   let j := a₁.left
   let e : j ⟶ i := a₁.hom
@@ -963,7 +963,7 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
     · have : CompactSpace ((𝟭 Scheme.{u}).obj B.left) := hBc
       obtain ⟨j', f, hf⟩ := exists_range_pullback_snd_subset_of_isLimit D c hc B.hom
         ⟨⋃ x : T, Set.range (ψ x).left, isOpen_iUnion fun x => (ψ x).left.isOpenMap.isOpen_range⟩
-        (range_pullback_snd_subset_iUnion_range_of_stageDescent e (fun x : T => g x.1) hT
+        (range_pullback_snd_subset_iUnion_range_of_stageDescent e (fun x : T => g x.val) hT
           (fun x => (hθ x).w) ψ hψ)
       exact ⟨Over.mk f, hf⟩
     · have := hZc q.1
@@ -975,7 +975,7 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
         QuasiCompact.compactSpace_of_compactSpace (pullback.fst (ψ q.1) (ψ q.2)).left
       obtain ⟨j', f, hf⟩ := exists_unitApp_eq_zero_of_isLimit D c hc FL
         (pullback (ψ q.1) (ψ q.2)) (d q.1 q.2)
-        (unitApp_sub_eq_zero_of_isPullback e H s (g q.1.1) (g q.2.1) (m q.1) (m q.2) (h q.1)
+        (unitApp_sub_eq_zero_of_isPullback e H s (g q.1.val) (g q.2.val) (m q.1) (m q.2) (h q.1)
           (h q.2) (hm q.1) (hm q.2) (hθ q.1) (hθ q.2) (ψ q.1) (ψ q.2) (hψ q.1) (hψ q.2)
           (χ q.1) (χ q.2) (hχ q.1) (hχ q.2))
       exact ⟨Over.mk f, hf⟩)
@@ -1003,14 +1003,14 @@ theorem exists_pullbackSectionsMap_eq_of_isLimit {i : I}
       (smallEtaleBaseChangeTransport_left_fst _ _ _ hef (χ x')) (h x) (h x') (ha₂ (some (x, x')))
   refine ⟨k, ef, tg, ?_⟩
   refine smallEtale_section_ext ((smallEtalePullbackAb (c.π.app i)).obj H)
-    (Sieve.ofArrows (fun x : T => A x.1) (fun x => g x.1)) ?_ _ _ ?_
+    (Sieve.ofArrows (fun x : T => A x.val) (fun x => g x.val)) ?_ _ _ ?_
   · exact (Scheme.ofArrows_mem_smallEtaleTopology_iff _).2
       (Set.eq_univ_of_forall fun y => Set.mem_iUnion.2 (hT y))
   rintro U' g' hg'
   obtain ⟨x, a, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg'
-  rw [← presheaf_map_map_apply FX a (g x.1), ← presheaf_map_map_apply FX a (g x.1)]
+  rw [← presheaf_map_map_apply FX a (g x.val), ← presheaf_map_map_apply FX a (g x.val)]
   exact congrArg (FX.map a.op) (StageDescent.map_pullbackSectionsMap_of_transport e φ ef hef H s
-    (g x.1) (m x) (h x) (hm x) (hθ x) (ψ x) (hψ x) (χ x) (hχ x) tg (htg x))
+    (g x.val) (m x) (h x) (hm x) (hθ x) (ψ x) (hψ x) (χ x) (hχ x) tg (htg x))
 
 end Surjectivity
 

@@ -178,12 +178,13 @@ private theorem isFiniteLocallyFree_symDet {S : Scheme.{u}} (E : S.Modules) [E.I
             (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)))) := by
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := S.ringCatSheaf)
       ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ)) :=
-    ⟨hP.exists_isFiniteLocallyFreeData⟩
+    hP
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree (R := S.ringCatSheaf)
-      (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)) := ⟨hN.exists_isFiniteLocallyFreeData⟩
-  exact ⟨(AlgebraicGeometry.isFiniteLocallyFree_tensorObj
+      (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ)) := hN
+  exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
+    (AlgebraicGeometry.isFiniteLocallyFree_tensorObj
         ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ))
-        (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))).exists_isFiniteLocallyFreeData⟩
+        (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))).exists_isFiniteLocallyFreeData
 
 variable {S S' : Scheme.{u}} (g : S' ⟶ S) (E : S.Modules) [E.IsQuasicoherent]
   (hqc : Stacks.SymGraded.IsQuasicoherentPieces E) (E' : S'.Modules) [E'.IsQuasicoherent]

@@ -120,12 +120,12 @@ theorem hypothesis_of_factorizationCondition (u : C ⥤ D) (J : GrothendieckTopo
   let S := Presheaf.imageSieve η.hom s
   have hS : S ∈ K (u.obj U) := Presheaf.imageSieve_mem K η.hom (U := op (u.obj U)) s
   let ι : Type (max w₁ w₂) := Σ V : D, {g : V ⟶ u.obj U // S g}
-  have hι : Sieve.ofArrows (fun j : ι => j.1) (fun j => j.2.1) ∈ K (u.obj U) :=
+  have hι : Sieve.ofArrows (fun j : ι => j.1) (fun j => j.2.val) ∈ K (u.obj U) :=
     K.superset_covering (fun V g hg => Sieve.ofArrows_mk _ _ (⟨V, g, hg⟩ : ι)) hS
-  obtain ⟨I, W, f, hW, φ, hφ⟩ := h U ι (fun j => j.1) (fun j => j.2.1) hι
-  choose t ht using fun j : ι => j.2.2
+  obtain ⟨I, W, f, hW, φ, hφ⟩ := h U ι (fun j => j.1) (fun j => j.2.val) hι
+  choose t ht using fun j : ι => j.2.property
   exact ⟨I, W, f, hW, exists_lift_of_sigmaDesc_factorization K (fun j : ι => j.1)
-    (fun j => j.2.1) (fun i => u.obj (W i)) (fun i => u.map (f i)) φ hφ η s t ht⟩
+    (fun j => j.2.val) (fun i => u.obj (W i)) (fun i => u.map (f i)) φ hφ η s t ht⟩
 
 /-- Let `u : C ⥤ D` be a continuous functor between sites `(C, J)` and
 `(D, K)` (the continuous functor underlying a morphism of sites

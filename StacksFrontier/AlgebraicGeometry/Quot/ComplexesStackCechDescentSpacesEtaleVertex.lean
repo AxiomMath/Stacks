@@ -36,6 +36,13 @@ spaces-étale sites is quasi-coherent.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -43,9 +50,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 open Stacks.Cohomology.DerivedPullbackOfToposHom Stacks.CategoryTheory.Hypercovering
 
@@ -126,8 +130,9 @@ instance isFlatMorphismProperty_isStableUnderBaseChange :
 /-- Flat morphisms of algebraic spaces contain the identities and are closed under composition. -/
 instance isFlatMorphismProperty_isMultiplicative :
     (isFlatMorphismProperty (B := B) (S := S) (hS := hS)).IsMultiplicative where
-  id_mem Z := isFlat_id _ _ _ Z.2
-  comp_mem {Z₁ Z₂ Z₃} f g hf hg := isFlat_comp _ _ _ Z₁.2 Z₂.2 Z₃.2 f.hom g.hom hf hg
+  id_mem Z := isFlat_id _ _ _ Z.property
+  comp_mem {Z₁ Z₂ Z₃} f g hf hg :=
+    isFlat_comp _ _ _ Z₁.property Z₂.property Z₃.property f.hom g.hom hf hg
 
 /-- An fppf hypercovering of algebraic spaces is a hypercovering for the flat morphisms. -/
 theorem isHypercovering_isFlatMorphismProperty_of_isHypercoveringAugmentation

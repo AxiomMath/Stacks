@@ -372,7 +372,7 @@ theorem not_surjective_algebraMapGEK :
     exact IsLocalization.mk'_spec _ _ _
   obtain ⟨c, hc⟩ := (IsLocalization.eq_iff_exists
     (Submonoid.powers (MvPolynomial.X 0 : ringGEK k)) (awayGEK k)).mp h1
-  obtain ⟨m, hm⟩ := c.2
+  obtain ⟨m, hm⟩ := c.property
   have hcne : (c : ringGEK k) ≠ 0 := hm ▸ pow_ne_zero _ (MvPolynomial.X_ne_zero 0)
   have hax : a * MvPolynomial.X 0 = 1 := mul_left_cancel₀ hcne (by simpa using hc)
   exact not_isUnit_X_GEK k ⟨⟨MvPolynomial.X 0, a, (mul_comm _ _).trans hax, hax⟩, rfl⟩

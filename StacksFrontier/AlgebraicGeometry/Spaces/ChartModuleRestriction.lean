@@ -178,8 +178,8 @@ noncomputable def openChartHomOfLE (U : SmallEtale B S hS F)
     (openSubHomOfLE ((SmallEtale.toOver B S hS F).obj U) h)
     (by
       change yoneda.map (openSubHomOfLE ((SmallEtale.toOver B S hS F).obj U) h) ≫
-          yoneda.map (openSubHom ((SmallEtale.toOver B S hS F).obj U) O') ≫ U.1.hom =
-          yoneda.map (openSubHom ((SmallEtale.toOver B S hS F).obj U) O) ≫ U.1.hom
+          yoneda.map (openSubHom ((SmallEtale.toOver B S hS F).obj U) O') ≫ U.obj.hom =
+          yoneda.map (openSubHom ((SmallEtale.toOver B S hS F).obj U) O) ≫ U.obj.hom
       rw [← Category.assoc, ← yoneda.map_comp,
         openSubHomOfLE_comp_openSubHom ((SmallEtale.toOver B S hS F).obj U) h]))
 

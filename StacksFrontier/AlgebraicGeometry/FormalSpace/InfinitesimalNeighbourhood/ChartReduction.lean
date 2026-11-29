@@ -44,7 +44,7 @@ theorem exists_affineOpenCover_mem (V : BigFppfOver B S hS) :
   let 𝒰 := X.affineCover
   let U : 𝒰.I₀ → BigFppfOver B S hS := fun x =>
     Over.mk (ObjectProperty.homMk (X := ⟨𝒰.X x,
-      (Scheme.size_le_of_isOpenImmersion (𝒰.f x)).trans_lt V.left.2⟩) (Y := B.obj hS)
+      (Scheme.size_le_of_isOpenImmersion (𝒰.f x)).trans_lt V.left.property⟩) (Y := B.obj hS)
       (𝒰.f x ≫ V.hom.hom))
   let k : ∀ x, U x ⟶ V := fun x => Over.homMk (ObjectProperty.homMk (𝒰.f x)) rfl
   refine ⟨𝒰.I₀, U, k, fun x => inferInstanceAs (IsAffine (Spec _)), fun x =>

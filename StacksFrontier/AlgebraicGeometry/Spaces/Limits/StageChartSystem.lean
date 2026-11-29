@@ -91,13 +91,13 @@ theorem rep_stageTransition {i j : I} (e : i ⟶ j) :
 variable {j : I} (T : SmallEtale B S hS (D.obj j))
 
 /-- The base change of an étale chart of a stage to the limit. -/
-abbrev limChart : SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).1 :=
+abbrev limChart : SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).obj :=
   (smallBaseChange B S hS (limitProjection B S hS D hSize hHomSize hD hAffine j)
     (rep_limitProjection B S hS D hSize hHomSize hD hAffine j)).obj T
 
 /-- The base change of an étale chart of a stage to a later stage. -/
 abbrev laterStageChart (s : Over j) : SmallEtale B S hS (stageAlgebraicSpace B S hS D hD
-    s.left).1 :=
+    s.left).obj :=
   (smallBaseChange B S hS (stageTransition B S hS D hD s.hom)
     (rep_stageTransition B S hS D hD hAffine s.hom)).obj T
 
@@ -197,7 +197,7 @@ theorem limToStage_stageToStage {s s' : Over j} (d : s' ⟶ s) :
 
 /-- The base change to the limit of the base change to a stage. -/
 abbrev stageLimChart (s : Over j) :
-    SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).1 :=
+    SmallEtale B S hS (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).obj :=
   (smallBaseChange B S hS (limitProjection B S hS D hSize hHomSize hD hAffine s.left)
     (rep_limitProjection B S hS D hSize hHomSize hD hAffine s.left)).obj
     (laterStageChart B S hS D hD hAffine T s)
@@ -372,8 +372,6 @@ theorem stageToStage_naturality {s s' : Over j} (d : s' ⟶ s) :
 
 end Naturality
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `HasPullbacks` instance for presheaves on the big fppf site needs a deep instance search
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_StageChartSystem :

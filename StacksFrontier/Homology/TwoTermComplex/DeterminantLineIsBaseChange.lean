@@ -98,8 +98,8 @@ theorem detLineMap_delta {K : K₁ →ₗ[R] K₀} {K' : K'₁ →ₗ[S] K'₀}
   refine detLine_ext h₁ fun x => ?_
   rw [detLineMap_apply]
   apply Subtype.ext
-  change exteriorMap (S := S) σ₀ (ExteriorAlgebra.map K x.1) =
-    ExteriorAlgebra.map K' (exteriorMap (S := S) σ₁ x.1)
+  change exteriorMap (S := S) σ₀ (ExteriorAlgebra.map K x.val) =
+    ExteriorAlgebra.map K' (exteriorMap (S := S) σ₁ x.val)
   rw [exteriorMap_map, map_exteriorMap, hc]
 
 end DetLine
@@ -273,7 +273,7 @@ theorem determinantEquivOfSurjectiveQuasiIso_isBaseChange
       (IsBaseChange.kerRestrict a.neg a'.neg σ₁ τ₁ hneg) =
       (IsBaseChange.kerRestrict a.zero a'.zero σ₀ τ₀ hzero).comp a.kernelDifferential := by
     ext x
-    have := LinearMap.congr_fun hK x.1
+    have := LinearMap.congr_fun hK x.val
     simpa [Hom.kernelDifferential] using this
   have hδ (x : ProjectiveDeterminant.module (R := R) (M := LinearMap.ker a.neg)) :
       delta a'.kernelDifferential

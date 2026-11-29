@@ -93,24 +93,24 @@ theorem exists_iso_yoneda_of_relocalize_iso {F : (Over A)ᵒᵖ ⥤ Type v} {Y :
       simp only [Over.mk_left, Over.mk_hom] at h1 h2
       simp [← h1, ← h2])
   have ht₀ : ∀ (W : Over A) (m : W ⟶ Over.mk y.left),
-      (e.inv.app (op ((Over.map a).obj W)) (t₀ W m)).1.1 = W.hom := by
+      (e.inv.app (op ((Over.map a).obj W)) (t₀ W m)).val.1 = W.hom := by
     intro W m
     refine (congrArg Over.Hom.left (hρ _ (t₀ W m))).trans ?_
     simpa [t₀] using Over.w m
   let back : ∀ (W : Over A) (z : ((relocalizePresheafFunctor a).obj F).obj
-      (op ((Over.map a).obj W))), z.1.1 = W.hom → F.obj (op W) :=
+      (op ((Over.map a).obj W))), z.val.1 = W.hom → F.obj (op W) :=
     fun W z hz => F.map (Over.homMk (𝟙 W.left) (by simpa using hz) :
-      W ⟶ Over.mk z.1.1).op z.1.2
-  have hback : ∀ (W : Over A) (x : F.obj (op W)) (z) (hz : z.1.1 = W.hom),
+      W ⟶ Over.mk z.val.1).op z.val.2
+  have hback : ∀ (W : Over A) (x : F.obj (op W)) (z) (hz : z.val.1 = W.hom),
       z = z₀ W x → back W z hz = x := by
     rintro W x z hz rfl
     simp only [back]
-    have hid : (Over.homMk (𝟙 W.left) (by simpa using hz) : W ⟶ Over.mk (z₀ W x).1.1) =
+    have hid : (Over.homMk (𝟙 W.left) (by simpa using hz) : W ⟶ Over.mk (z₀ W x).val.1) =
         𝟙 W := by ext; simp
     rw [hid, op_id]
     exact Functor.map_id_apply F _ _
-  have hz₀back : ∀ (W : Over A) (z) (hz : z.1.1 = W.hom), z₀ W (back W z hz) = z :=
-    fun W z hz => Subtype.ext (sigmaMk_eq_self F z.1.2 _ rfl)
+  have hz₀back : ∀ (W : Over A) (z) (hz : z.val.1 = W.hom), z₀ W (back W z hz) = z :=
+    fun W z hz => Subtype.ext (sigmaMk_eq_self F z.val.2 _ rfl)
   refine ⟨Over.mk y.left, rfl, ⟨NatIso.ofComponents (fun W => Equiv.toIso
     { toFun := fun x => Over.homMk (e.hom.app (op ((Over.map a).obj W.unop)) (z₀ W.unop x)).left
         (hz₀ W.unop x)

@@ -447,7 +447,7 @@ private theorem valuation_mul_pow_cyclotomic_add_le
   have hsplit3 : π ^ n = π ^ m * π ^ (n - m) := by rw [← pow_add]; congr 1; omega
   rw [hsplit3, mul_assoc, map_mul, map_pow] at hX
   have hπm : v π ^ m ≠ 0 := pow_ne_zero _ hπ0
-  have := (mul_le_mul_iff_right₀ (show 0 < v π ^ m from zero_lt_iff.mpr hπm)).mp
+  have := (mul_le_mul_iff_right₀ (show 0 < v π ^ m from pos_iff_ne_zero.mpr hπm)).mp
     (hX.trans_eq (mul_one _).symm)
   exact this
 
@@ -526,7 +526,7 @@ theorem isIntegral_of_isDiscreteValuationRing_integralClosure
   let R := integralClosure B E
   let T := integralClosure C E
   let φ : R →+* T :=
-    { toFun := fun x => ⟨x.1, x.2.tower_top⟩
+    { toFun := fun x => ⟨x.val, x.property.tower_top⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
@@ -563,7 +563,7 @@ theorem isIntegral_of_isDiscreteValuationRing_integralClosure
   refine ⟨fun c => ?_⟩
   obtain ⟨r, hr⟩ := hsurj (algebraMap C T c)
   have hr' : (r : E) = algebraMap C E c := congrArg Subtype.val hr
-  exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom B C E) hCE).mp (hr' ▸ r.2)
+  exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom B C E) hCE).mp (hr' ▸ r.property)
 
 private theorem finiteLevel_of_artinSchreier_shift
     {B B₁ L₁ M₁ : Type u} [CommRing B] [IsDomain B] [CommRing B₁] [IsDomain B₁]
@@ -651,8 +651,8 @@ private theorem finiteLevel_of_artinSchreier_shift
       field_simp; linear_combination h0
     have hvy : v y = (v πL ^ e)⁻¹ := by rw [hy', Valuation.map_neg, map_inv₀, hwv]
     have hvπe : v πL ^ e < 1 := pow_lt_one₀ zero_le hvπ1 he.ne'
-    have hvy1 : 1 < v y := by rw [hvy]; exact one_lt_inv_iff₀.mpr ⟨zero_lt_iff.mpr (pow_ne_zero _
-      hvπ0), hvπe⟩
+    have hvy1 : 1 < v y := by
+      rw [hvy]; exact one_lt_inv_iff₀.mpr ⟨pos_iff_ne_zero.mpr (pow_ne_zero _ hvπ0), hvπe⟩
     have hvyp : v (y ^ p - y) = v y ^ p := by
       rw [Valuation.map_sub_eq_of_lt_left, map_pow]
       rw [map_pow]
@@ -664,7 +664,7 @@ private theorem finiteLevel_of_artinSchreier_shift
       have hsp : v πL ^ (e * p) = v πL ^ n * v πL ^ (e * p - n) := by
         rw [← pow_add]; congr 1; rw [Nat.mul_comm]; omega
       rw [hsp, mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hvπ0), one_mul]
-      exact one_lt_inv_iff₀.mpr ⟨zero_lt_iff.mpr (pow_ne_zero _ hvπ0),
+      exact one_lt_inv_iff₀.mpr ⟨pos_iff_ne_zero.mpr (pow_ne_zero _ hvπ0),
         pow_lt_one₀ zero_le hvπ1 (by rw [Nat.mul_comm]; omega)⟩
     rw [hcv] at hlt
     exact absurd hc (not_le.mpr hlt)

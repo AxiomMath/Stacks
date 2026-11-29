@@ -152,8 +152,6 @@ end Squares
 
 /-! ### Separatedness over a representable base, tested on a kernel pair -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site needs a larger budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_AffineBaseSeparatedDescent

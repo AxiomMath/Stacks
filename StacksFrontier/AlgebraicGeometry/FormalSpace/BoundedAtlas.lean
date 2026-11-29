@@ -147,7 +147,7 @@ theorem exists_isFormalAtlas_of_mk_lt_cutoff (X : FppfSheaf B S hS)
         ((hgs i).rep.isPullback ξ).w, Category.assoc]
       simp only [ξ, pullback.lift_fst]
       rfl
-    obtain ⟨y', hy'⟩ := hq.1 y
+    obtain ⟨y', hy'⟩ := hq.surj y
     refine ⟨i, r.left.hom y', ?_⟩
     rw [← Scheme.Hom.comp_apply, ← show (r ≫ p i).left.hom =
       r.left.hom ≫ (p i).left.hom from rfl, hrp,

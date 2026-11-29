@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.Algebra.Category.Ring.Epi
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import StacksFrontier.AlgebraicGeometry.Discriminant.DualizingModuleComparison
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
 # The relative dualizing module does not depend on the factorization

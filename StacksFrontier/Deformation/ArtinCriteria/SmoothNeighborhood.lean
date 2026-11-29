@@ -150,8 +150,8 @@ public theorem exists_smooth_finiteType_neighborhood
       ∀ (y : 𝒳.val.obj) (hy : (𝒳.val.p ⋙ Over.post B.inclusion).obj y = U) (u : U.left),
         AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u y hy →
-        ∃ V : U.left.Opens, u ∈ V.1 ∧
-          ∀ u' : U.left, u' ∈ V.1 →
+        ∃ V : U.left.Opens, u ∈ V.carrier ∧
+          ∀ u' : U.left, u' ∈ V.carrier →
             AlgebraicGeometry.IsFiniteTypePoint u' →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u' y hy)
     (hG : IsGRing (S.presheaf.stalk s)) :

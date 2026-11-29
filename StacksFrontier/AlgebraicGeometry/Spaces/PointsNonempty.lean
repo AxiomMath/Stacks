@@ -48,9 +48,9 @@ The comparison `AlgebraicGeometry.Space.pointsRelocalize` of the two point sets 
 (`AlgebraicGeometry.Space.pointsRelocalize_bijective`). -/
 theorem nonempty_points_relocalizeSpace_iff (h : B.obj hW ⟶ B.obj hS)
     (Z : AlgebraicSpaces B W hW) :
-    Nonempty (points B W hW Z.1) ↔ Nonempty (points B S hS (relocalizeSpace B hW hS h Z).1) :=
-  ⟨fun ⟨x⟩ => ⟨pointsRelocalize B W S hW hS h Z.1 x⟩,
-    fun ⟨y⟩ => ⟨((pointsRelocalize_surjective B W S hW hS h Z.1) y).choose⟩⟩
+    Nonempty (points B W hW Z.obj) ↔ Nonempty (points B S hS (relocalizeSpace B hW hS h Z).obj) :=
+  ⟨fun ⟨x⟩ => ⟨pointsRelocalize B W S hW hS h Z.obj x⟩,
+    fun ⟨y⟩ => ⟨((pointsRelocalize_surjective B W S hW hS h Z.obj) y).choose⟩⟩
 
 /-- **A nonempty scheme of the site represents a presheaf with a point.** The points of the
 represented presheaf are in bijection with the points of the scheme

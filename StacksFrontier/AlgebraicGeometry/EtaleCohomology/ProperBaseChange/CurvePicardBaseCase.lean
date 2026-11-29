@@ -113,7 +113,7 @@ theorem isCurve_smooth_isProjectiveVariety_scalarExtension (k k' : Type u) [Fiel
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
   have : LocallyOfFinitePresentation f :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  have : UniversallyOpen f := universallyOpen_of_flat_of_locallyOfFinitePresentation f
+  have : UniversallyOpen f := UniversallyOpen.of_flat f
   have : IsIntegral (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) :=
     inferInstance
   have hdim : topologicalKrullDim

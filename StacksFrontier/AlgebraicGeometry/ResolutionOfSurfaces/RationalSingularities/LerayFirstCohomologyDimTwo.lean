@@ -35,6 +35,10 @@ so that `Γ(g_* Q) ⟶ Γ(R¹g_*𝒪_{X'})` is onto; surjectivity of
 * [Stacks Project, Tag 01F2](https://stacks.math.columbia.edu/tag/01F2)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
@@ -238,8 +242,9 @@ theorem subsingleton_sections_of_subsingleton {X : Scheme.{u}}
     (M : SheafOfModules.{u} X.ringCatSheaf)
     (h : Subsingleton ((Scheme.sectionsFunctor X).obj M)) : Subsingleton M.sections := by
   refine ⟨fun s t => Subtype.ext (funext fun U => ?_)⟩
-  rw [← s.2 (homOfLE (le_top : U.unop ≤ ⊤)).op, ← t.2 (homOfLE (le_top : U.unop ≤ ⊤)).op,
-    @Subsingleton.elim _ h (s.1 (op ⊤)) (t.1 (op ⊤))]
+  rw [← s.property (homOfLE (le_top : U.unop ≤ ⊤)).op,
+      ← t.property (homOfLE (le_top : U.unop ≤ ⊤)).op,
+    @Subsingleton.elim _ h (s.val (op ⊤)) (t.val (op ⊤))]
 
 /-- **The low-degree Leray sequence of [Stacks, Tag 0AXF] (1) over a two-dimensional local ring.**
 Let `A` be a two-dimensional Noetherian normal local domain. For every modification

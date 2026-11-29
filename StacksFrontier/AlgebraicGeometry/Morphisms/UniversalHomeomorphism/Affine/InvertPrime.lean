@@ -144,7 +144,7 @@ private theorem subalgebra_pow_mem_of_sq_cube {A B : Type u} [CommRing A] [CommR
     (h2 : b ^ 2 ∈ C) (h3 : b ^ 3 ∈ C)
     {n : ℕ} (hn : 2 ≤ n) : b ^ n ∈ C := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     obtain rfl | rfl | h4 : n = 2 ∨ n = 3 ∨ 4 ≤ n := by omega
     · exact h2
     · exact h3

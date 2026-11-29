@@ -130,7 +130,7 @@ lemma X1_notMem_span_X1_mul_one_sub_X0 (k : Type) [Field k] :
     Finsupp.single_ne_zero.mpr one_ne_zero
   have hn := hnil (Finsupp.single 0 1) hsne
   have hc1 : (1 - X 0 : mvPolyRingFin3 k).coeff (Finsupp.single 0 1) = (-1 : k) := by
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_one, MvPolynomial.coeff_X,
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_one, MvPolynomial.coeff_X,
       ite_eq_right fun h => hsne h.symm]
     simp
   rw [hc1] at hn
@@ -233,7 +233,7 @@ lemma isSMulRegular_quotSMulTop_X0_X1_mul_one_sub_X0 (k : Type) [Field k] :
   rw [Submodule.mem_smul_pointwise_iff_exists] at hx ⊢
   obtain ⟨b, -, hb⟩ := hx
   simp only [smul_eq_mul] at hb
-  have hprime : Prime (X 0 : mvPolyRingFin3 k) := MvPolynomial.X_prime
+  have hprime : Prime (X 0 : mvPolyRingFin3 k) := MvPolynomial.prime_X
   obtain ⟨c, rfl⟩ : (X 0 : mvPolyRingFin3 k) ∣ x := by
     rcases hprime.dvd_mul.mp ⟨b, hb.symm⟩ with h | h
     · rcases hprime.dvd_mul.mp h with ⟨c, hc⟩ | h'

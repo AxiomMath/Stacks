@@ -261,8 +261,6 @@ def realizationFinitePart [AlgebraicGeometry.IsSeparated G.source.left]
 
 /-! ### Restated private helpers -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_EtaleLocalizationSplittingExistence
@@ -841,7 +839,7 @@ def fibrePresheafSection
     (finiteOpenSubspacePresheaf C S hS (G.realization C hS hU hR hP).source).toFunctor.obj
       (Opposite.op (schemeSiteObject C hS (X := residueOver G u) hK)) :=
   yonedaEquiv ((finiteOpenSubspaceEquiv C S hS (G.realization C hS hU hR hP).source
-    (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).1.symm
+    (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).val.symm
     (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin))
 
 /-- That section of the finite part lies over the canonical morphism `Spec κ(u) ⟶ U`. -/
@@ -853,7 +851,7 @@ theorem baseMap_fibrePresheafSection
       residueSiteMap G C hS hU u hK := by
   have h := finiteOpenSubspaceEquiv_toBase (G.realization C hS hU hR hP).source
     ((finiteOpenSubspaceEquiv C S hS (G.realization C hS hU hR hP).source
-      (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).1.symm
+      (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).val.symm
       (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin))
   rw [Equiv.apply_symm_apply] at h
   have h2 := congrArg (fun k => k.app
@@ -874,7 +872,7 @@ theorem mem_finitePartWithSection
     F.unit_source).mem_iff]
   refine containsSection_restrict (G.realization C hS hU hR hP).source F.unit F.unit_source
     ((finiteOpenSubspaceEquiv C S hS (G.realization C hS hU hR hP).source
-      (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).1.symm
+      (schemeSpace (schemeSiteObject C hS (X := residueOver G u) hK))).val.symm
       (fibreFiniteOpenSubspace G C hS hU hR u hK hP W hWfin))
     ?_ (schemeSiteObject C hS (X := residueOver G u) hK)
     (𝟙 (schemeSiteObject C hS (X := residueOver G u) hK))

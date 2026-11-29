@@ -196,7 +196,7 @@ section MappingCone
 
 universe v₁ u₁ w₁
 
-variable {Y : RingedTopos.{v₁, u₁, w₁}}
+variable {Y : RingedSite.{u₁, v₁, w₁}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [HasSheafify Y.J AddCommGrpCat.{w₁}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w₁}]
@@ -222,7 +222,7 @@ with the mapping-cone triangle of a representative rather than with an abstract 
 
 **Universes.**  The three universes of the target ringed topos are independent, matching
 `Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat` itself, so that the statement
-applies at `RingedTopos.{u, u + 1, u}` — the shape of
+applies at `RingedSite.{u + 1, u, u}` — the shape of
 `AlgebraicGeometry.Space.smallEtaleRingedTopos`.  Nothing in the argument sees the site: the
 cone's K-flatness is a statement about a distinguished triangle in an abstract abelian
 category, and the flatness of `K^{i+1} ⊞ L^i` is
@@ -249,7 +249,7 @@ theorem isKFlat_mappingCone
 
 end MappingCone
 
-variable {X Y : RingedTopos.{w, w, w}}
+variable {X Y : RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]

@@ -126,15 +126,15 @@ public theorem finite_baseChange_strictHenselization_decomposition
   let L := {x : s.source ⟶ X // x ≫ f = s.hom}
   let liftChar : L ≃ {ψ : A →+* s.residueField //
       ψ.comp (algebraMap Q A) = φ} := {
-    toFun := fun x => ⟨pointChar (pullback.lift x.1 q
-      (x.2.trans (geometricPointToStrictHenselization_comp B Y hY s).symm)), by
+    toFun := fun x => ⟨pointChar (pullback.lift x.val q
+      (x.property.trans (geometricPointToStrictHenselization_comp B Y hY s).symm)), by
       apply (pointChar_base_iff _).mp
       simp [pointChar.symm_apply_apply, h]⟩
-    invFun := fun ψ => ⟨pointChar.symm ψ.1 ≫ pullback.fst f I, by
-      have hbase := (pointChar_base_iff ψ.1).mpr ψ.2
+    invFun := fun ψ => ⟨pointChar.symm ψ.val ≫ pullback.fst f I, by
+      have hbase := (pointChar_base_iff ψ.val).mpr ψ.property
       calc
-        (pointChar.symm ψ.1 ≫ pullback.fst f I) ≫ f =
-            (pointChar.symm ψ.1 ≫ h) ≫ I := by
+        (pointChar.symm ψ.val ≫ pullback.fst f I) ≫ f =
+            (pointChar.symm ψ.val ≫ h) ≫ I := by
           simp only [Category.assoc, h]
           rw [pullback.condition]
         _ = q ≫ I := congrArg (fun z : s.source ⟶ T => z ≫ I) hbase

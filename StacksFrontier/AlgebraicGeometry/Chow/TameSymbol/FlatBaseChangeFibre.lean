@@ -247,7 +247,7 @@ theorem fibrePoint_injective (hV : IsFiniteLength A' (FibreRing A' P q)) :
   have : IsLocalization N L := isLocalization_tensorLocalization
   intro p p' hp
   have hT : p.asIdeal.comap (fibreMap A' P q) = p'.asIdeal.comap (fibreMap A' P q) :=
-    congrArg (fun t ↦ t.1.asIdeal) hp
+    congrArg (fun t ↦ t.val.asIdeal) hp
   have hL : p.asIdeal.comap (Ideal.Quotient.mk I) = p'.asIdeal.comap (Ideal.Quotient.mk I) := by
     rw [← IsLocalization.map_under N L (p.asIdeal.comap (Ideal.Quotient.mk I)),
       ← IsLocalization.map_under N L (p'.asIdeal.comap (Ideal.Quotient.mk I))]

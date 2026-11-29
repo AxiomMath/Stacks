@@ -137,11 +137,11 @@ theorem etale_comp_of_mono_of_etale_to_spec_field
   have _ : Mono (h ≫ eV.hom) := mono_comp _ _
   obtain ⟨J, eZ, heZ⟩ := exists_iso_coproduct_spec_of_mono K (h ≫ eV.hom)
   refine (etale_iff_iso_coproduct_spectra_finite_separable k (h ≫ e)).mpr
-    ⟨↥J, fun j ↦ K j.1, fun j ↦ hK j.1, fun j ↦ hAlg j.1, fun j ↦ hFin j.1,
-      fun j ↦ hSep j.1, eZ, ?_⟩
-  have hdesc : Sigma.desc (fun j : J ↦ Sigma.ι (fun i ↦ Spec (.of (K i))) j.1) ≫
+    ⟨↥J, fun j ↦ K j.val, fun j ↦ hK j.val, fun j ↦ hAlg j.val, fun j ↦ hFin j.val,
+      fun j ↦ hSep j.val, eZ, ?_⟩
+  have hdesc : Sigma.desc (fun j : J ↦ Sigma.ι (fun i ↦ Spec (.of (K i))) j.val) ≫
       Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
-      Sigma.desc (fun j : J ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K j.1)))) := by
+      Sigma.desc (fun j : J ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K j.val)))) := by
     ext j
     simp
   rw [← hdesc, ← Category.assoc, heZ, Category.assoc, heV]
@@ -157,8 +157,6 @@ theorem quasiCompact_of_finite_source {Z Y : Scheme.{u}} (hZ : Finite Z) (f : Z 
 
 namespace Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site is found only with a larger budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_relationFibreFieldRepresentative
@@ -173,8 +171,6 @@ private instance (priority := high) hasPullback_presheaf_relationFibreFieldRepre
 
 /-! ### Stacks 03JU, part (2) implies part (3) -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site
 /-- **Stacks 03JU, part (2) implies part (3).** If every pair of points above a point `x` of an
 algebraic space `F` over `S`, in every étale chart of `F`, has finite relation fibre, then `x`
 has a field-valued representative whose two self-intersection projections are étale and
@@ -203,7 +199,7 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
   -- The residue-field point of the chart at the image of `a`.
   set u : (BigFppfOver.toScheme B S hS).obj U := pointsToScheme B S hS U a with hudef
   have hu : B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField u))) :=
-    B.residueField_spec_contains U.left.2 u
+    B.residueField_spec_contains U.left.property u
   have hmonoRes : Mono (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u) :=
     inferInstance
   set P : BigFppfOver B S hS := residueFieldObject B S hS U u hu with hPdef
@@ -211,7 +207,7 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
   set q : FieldValuedPoint B S hS (yoneda.obj U) :=
     { carrier := ((BigFppfOver.toScheme B S hS).obj U).residueField u
       contained := hu
-      toBase := ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u ≫ U.hom.1
+      toBase := ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u ≫ U.hom.hom
       value := ν } with hqdef
   have hschemeν : (BigFppfOver.toScheme B S hS).map ν =
       ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u := rfl

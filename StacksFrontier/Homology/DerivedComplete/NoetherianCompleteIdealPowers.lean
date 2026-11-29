@@ -442,17 +442,16 @@ private theorem productMap_delta {D : Type u} [Category.{v} D] [Preadditive D]
   simp only [Rlim.Hom.systemDelta, Category.assoc, Pi.map_π, Pi.lift_comp_π, Pi.lift_comp_π_assoc,
     Preadditive.sub_comp, Preadditive.comp_sub, Pi.map_π_assoc, NatTrans.naturality]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_levelwise_milnor_maps {D : Type u} [Category.{v} D]
     [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ => F.obj (op n)]
     [HasProduct fun n : ℕ => G.obj (op n)] (φ : F ⟶ G) (hφ : HasEventualInverses φ) (L : D) :
     ∃ (b : limit (Rlim.Hom.homSystem L F) ⟶ limit (Rlim.Hom.homSystem L G))
-      (hδ : Rlim.delta (Rlim.Hom.shiftedHomSystem L F) ≫
-          Rlim.Hom.shiftedHomProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) =
-        Rlim.Hom.shiftedHomProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) ≫
-          Rlim.delta (Rlim.Hom.shiftedHomSystem L G)),
+      (hδ : Rlim.Hom.shiftedHomProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) ≫
+          Rlim.delta (Rlim.Hom.shiftedHomSystem L G) =
+        Rlim.delta (Rlim.Hom.shiftedHomSystem L F) ≫
+          Rlim.Hom.shiftedHomProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n))),
       IsIso b ∧
       IsIso (cokernel.map (Rlim.delta (Rlim.Hom.shiftedHomSystem L F))
         (Rlim.delta (Rlim.Hom.shiftedHomSystem L G))
@@ -468,11 +467,13 @@ private theorem exists_levelwise_milnor_maps {D : Type u} [Category.{v} D]
   have e₀ : (levelwiseRep φ H).productFirst =
       Rlim.Hom.homProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) := by
     dsimp [Rlim.Hom.homProductMap, Rlim.Hom.homProductComparison]
-    rw [← comparison_levelwiseRep, IsIso.inv_hom_id_assoc]
+    rw [← comparison_levelwiseRep]
+    exact (IsIso.inv_hom_id_assoc _ _).symm
   have e₁ : (levelwiseRep φ J).productFirst =
       Rlim.Hom.shiftedHomProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) := by
     change _ = inv (piComparison J _) ≫ J.map _ ≫ piComparison J _
-    rw [← comparison_levelwiseRep, IsIso.inv_hom_id_assoc]
+    rw [← comparison_levelwiseRep]
+    exact (IsIso.inv_hom_id_assoc _ _).symm
   have e₂ : (levelwiseRep φ J).productSecond =
       Rlim.Hom.shiftedHomProductMap L F G (Limits.Pi.map fun n : ℕ ↦ φ.app (op n)) := by
     rw [levelwiseRep_productSecond, e₁]
@@ -486,7 +487,6 @@ private theorem exists_levelwise_milnor_maps {D : Type u} [Category.{v} D]
     (levelwiseRep_represents φ hφ H φ₀ hφ₀) (levelwiseRep_represents φ hφ J φ₁ hφ₁) e₀ e₁ e₂
   exact ⟨mapLim _ _ φ₀, hδ, hb, hcoker ▸ hc, hlim⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A morphism of derived-limit triangles whose middle and last maps are the levelwise
 product map of a natural map with eventual inverses is an isomorphism on derived limits. -/
 private theorem isIso_hom₁_of_hasEventualInverses {D : Type u} [Category.{v} D]
@@ -889,7 +889,6 @@ public theorem nonempty_proIso_koszulPowerSystem_idealPowerQuotientSystem_comp
   ⟨proIsoOfHasEventualInverses _
     ((koszulIdealPowerComparison_hasEventualInverses g J hJ).whiskerRight L)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The pinned unit of Stacks 091Z followed by the Koszul augmentation is the quotient map
 `R ⟶ R/(gᵢ^(n+1))`, in degree zero. -/
 private theorem koszulPowerUnitChain_comp_augmentation {r : ℕ} (g : Fin r → R) (n : ℕ) :
@@ -897,8 +896,8 @@ private theorem koszulPowerUnitChain_comp_augmentation {r : ℕ} (g : Fin r → 
         (Koszul.koszulAugmentation (fun i ↦ g i ^ (n + 1))).f 0 =
       ModuleCat.ofHom (Ideal.span (Set.range fun i ↦ g i ^ (n + 1))).mkQ := by
   have hchain : ∀ (m : ℕ) (a : R), (AdicKoszul.koszulPowerUnitChain g m).f 0 a =
-      a • ⟨ExteriorAlgebra.ιMulti R 0 (fun i ↦ Fin.elim0 i),
-        Koszul.ιMulti_mem 0 (fun i ↦ Fin.elim0 i)⟩ := by
+      (a • ⟨ExteriorAlgebra.ιMulti R 0 (fun i ↦ Fin.elim0 i),
+        Koszul.ιMulti_mem 0 (fun i ↦ Fin.elim0 i)⟩ : ⋀[R]^0 (Fin r → R)) := by
     intro m a
     unfold AdicKoszul.koszulPowerUnitChain
     rcases Classical.choose_spec (Classical.choose_spec (Classical.choose_spec

@@ -257,7 +257,7 @@ public theorem exists_formalFunctionsEquiv_of_02O8
       ∀ (n : ℕ) (x : cohomologyOverBase A f p F),
         towerLimit.proj n (e (AdicCompletion.of I (cohomologyOverBase A f p F) x)) =
           adicCohomologyProj A f I F p n x := by
-  have : _root_.SheafOfModules.IsCoherent F := ⟨hF.1, hF.2⟩
+  have : _root_.SheafOfModules.IsCoherent F := ⟨hF.isFiniteType, hF.kernel_isFiniteType⟩
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   obtain ⟨c, hker, -, hrange⟩ :=
     exists_uniform_bound_cohomology_idealPowerQuotient_of_02O8 A f hX I F hF p hReesFinite

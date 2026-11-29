@@ -88,8 +88,8 @@ theorem cechSectionsIsoFree_restriction (M : ModuleCat.{v} R) (m : M) :
           ((cechRestrictionShrink.{v} f).app M)
             ((DerivedCategory.singleFunctorCompHomologyFunctorIso
               (ModuleCat.{v} R) 0).inv.app M m)) =
-      ⟨fun x ↦ LocalizedModule.mk m (1 : x.1.asIdeal.primeCompl),
-        fun x ↦ ⟨_, x.2, 𝟙 _, m, 1, fun y ↦ ⟨by simp [Ideal.IsPrime.one_notMem], rfl⟩⟩⟩ := by
+      ⟨fun x ↦ LocalizedModule.mk m (1 : x.val.asIdeal.primeCompl),
+        fun x ↦ ⟨_, x.property, 𝟙 _, m, 1, fun y ↦ ⟨by simp [Ideal.IsPrime.one_notMem], rfl⟩⟩⟩ := by
   change kerCechDOneEquivComplementGlobalSections I M f hIf
       (cechComplementHomologyZeroEquivKerFree.{v} f M
         ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) 0).map

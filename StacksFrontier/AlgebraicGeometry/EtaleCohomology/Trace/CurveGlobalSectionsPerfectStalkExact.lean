@@ -26,6 +26,10 @@ dimension shifting in the proof of [Stacks, Tag 03TV].
 * [Stacks Project, Tag 05PP](https://stacks.math.columbia.edu/tag/05PP)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry HomologicalComplex

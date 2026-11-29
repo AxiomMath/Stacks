@@ -97,7 +97,7 @@ namespace Stacks.SheafOfModules
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] derivedMonoidalStructure
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose Tensor.ringSheaf
+attribute [local implicit_reducible] Tensor.ringSheaf
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]

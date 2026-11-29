@@ -298,7 +298,7 @@ theorem exists_eq_div_puncturedRestriction (F : FractionRing Γ((puncturedAffine
     exact IsLocalization.mk'_spec _ _ _
   have hyK : algebraMap _ (FractionRing Γ((puncturedAffineLine k).left, ⊤))
       (y : Γ((puncturedAffineLine k).left, ⊤)) ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors y.2
+    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors y.property
   have h1 := congrArg (algebraMap _ (FractionRing Γ((puncturedAffineLine k).left, ⊤))) hxe
   have h2 := congrArg (algebraMap _ (FractionRing Γ((puncturedAffineLine k).left, ⊤))) hye
   rw [map_mul] at h1 h2
@@ -316,7 +316,7 @@ theorem primeIdealOf_eq_span_coordinate_of_notMem {z : (affineLine k).left}
   have hU := isAffineOpen_top (affineLine k).left
   have hmem : coordinate k ∈ (hU.primeIdealOf ⟨z, trivial⟩).asIdeal := by
     by_contra h
-    exact hz ((hU.mem_basicOpen_iff_notMem_primeIdealOf (coordinate k) trivial).2 h)
+    exact hz ((hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨z, trivial⟩ (coordinate k)).2 h)
   exact ((isMaximal_span_coordinate k).eq_of_le
     (hU.primeIdealOf ⟨z, trivial⟩).isPrime.ne_top
     ((Ideal.span_singleton_le_iff_mem _).2 hmem)).symm
@@ -356,7 +356,7 @@ theorem coheight_origin : Order.coheight (origin k) = 1 := by
 theorem genericPoint_mem_puncturedAffineLineOpen :
     genericPoint (affineLine k).left ∈ puncturedAffineLineOpen k :=
   ((genericPoint_spec (affineLine k).left).mem_open_set_iff (puncturedAffineLineOpen k).isOpen).2
-    ⟨_, trivial, (Classical.arbitrary (puncturedAffineLine k).left).2⟩
+    ⟨_, trivial, (Classical.arbitrary (puncturedAffineLine k).left).property⟩
 
 /-- The affine line over a field has dimension one. -/
 theorem topologicalKrullDim_affineLine : topologicalKrullDim (affineLine k).left = 1 := by

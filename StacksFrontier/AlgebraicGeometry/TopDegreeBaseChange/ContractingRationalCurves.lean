@@ -207,7 +207,7 @@ theorem exists_isOpen_isZero_restrict_of_isZero_stalk {Z : Scheme.{u}} (M : Z.Mo
   refine ⟨⟨(SheafOfModules.supp M)ᶜ, (SheafOfModules.isClosed_supp M).isOpen_compl⟩,
     (notMem_supp_iff_isZero_stalk M z).mpr h, ?_⟩
   refine isZero_of_forall_isZero_stalk _ fun w => ?_
-  exact IsZero.of_iso ((notMem_supp_iff_isZero_stalk M _).mp w.2)
+  exact IsZero.of_iso ((notMem_supp_iff_isZero_stalk M _).mp w.property)
     ((Scheme.Modules.restrictStalkNatIso _ w).app M)
 
 /-- **The argument of [Stacks, Tag 0E7G] from the finite-type and base-change clauses.** Let

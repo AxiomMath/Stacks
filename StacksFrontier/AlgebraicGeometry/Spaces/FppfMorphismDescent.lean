@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.FibreProduct
 public import StacksFrontier.AlgebraicGeometry.Spaces.Topologies.FppfCoverings
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Descending a morphism of algebraic spaces along an fppf covering
@@ -144,10 +145,10 @@ theorem exists_sieve_factorization_of_isFppfCovering
       AlgebraicSpaces B S hS) ⟶ Fspace := ObjectProperty.homMk g
   let fspace (i : I) : Xspace i ⟶ Fspace := ObjectProperty.homMk (f i)
   let Y (i : I) := AlgebraicSpaces.fiberProduct B S hS gspace (fspace i)
-  have hY : IsFppfCovering B S hS (fun i => (Y i).1) (fun i => pullback.fst g (f i)) :=
+  have hY : IsFppfCovering B S hS (fun i => (Y i).obj) (fun i => pullback.fst g (f i)) :=
     isFppfCovering_fibreProduct B S hS Xspace fspace gspace hf
   obtain ⟨T, a, hT⟩ := exists_fppfCovering_scheme_refinement B S hS
-    (fun i => (Y i).1) (fun i => pullback.fst g (f i)) hY
+    (fun i => (Y i).obj) (fun i => pullback.fst g (f i)) hY
   let p₁ (i : I) := pullback.fst gspace.hom (fspace i).hom
   let p₂ (i : I) := pullback.snd gspace.hom (fspace i).hom
   let aa (i : I) : yoneda.obj (T i) ⟶ pullback gspace.hom (fspace i).hom := by

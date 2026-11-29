@@ -148,15 +148,15 @@ public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite 
   let V := {q : Place X.functionField ×
       EtaleFundamentalGroup X (x.map (geometricProjection k K f)) //
     IsGeometricFrobeniusAt (x.map (geometricProjection k K f)) q.1 q.2}
-  let deg : V → ℕ := fun q => Stacks.Drinfeld.placeDegree k X.functionField q.1.1
+  let deg : V → ℕ := fun q => Stacks.Drinfeld.placeDegree k X.functionField q.val.1
   let P : V → Polynomial (PowerSeries (ZMod ℓ)) := fun q =>
-    (ρ q.1.2 : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly
+    (ρ q.val.2 : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly
   let B : Fin m → V → Polynomial (AlgebraicClosure Λ) := fun j q =>
-    heckePolynomial (d j) q.1.1.residueCard (fun i => φ (t j q.1.1 i))
+    heckePolynomial (d j) q.val.1.residueCard (fun i => φ (t j q.val.1 i))
   have hfac : ∀ q : V, (P q).map (φ.comp ι) = ∏ j, B j q := by
     intro q
-    change ((ρ q.1.2 : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly).map (φ.comp ι) = _
-    rw [← Polynomial.map_map, hmatch q.1.1 q.1.2 q.2, Polynomial.map_prod]
+    change ((ρ q.val.2 : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly).map (φ.comp ι) = _
+    rw [← Polynomial.map_map, hmatch q.val.1 q.val.2 q.property, Polynomial.map_prod]
     exact Finset.prod_congr rfl fun j _ => map_heckePolynomial _ _ _ φ
   have hz : ∀ z : ℤ, IsAlgebraic (⊥ : Subfield (AlgebraicClosure Λ)) (z : AlgebraicClosure Λ) :=
     fun z => by
@@ -171,9 +171,9 @@ public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite 
     · simpa using isAlgebraic_one
     · simp only [hi1.ne', ↓reduceIte]
       rw [mul_assoc]
-      have h1 := hz ((-1) ^ i * (q.1.1.residueCard : ℤ) ^ (i * (i - 1) / 2))
+      have h1 := hz ((-1) ^ i * (q.val.1.residueCard : ℤ) ^ (i * (i - 1) / 2))
       push_cast at h1
-      exact h1.mul (hγalg j q.1.1 i hi1 hi)
+      exact h1.mul (hγalg j q.val.1 i hi1 hi)
   obtain ⟨v₀⟩ := nonempty_place k (K := X.functionField)
   obtain ⟨F₀, hF₀⟩ := exists_isGeometricFrobeniusAt f (x.map (geometricProjection k K f)) v₀
   have hdeg₀ : 0 < deg ⟨(v₀, F₀), hF₀⟩ := by
@@ -216,7 +216,7 @@ public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite 
   have hdvd := hUdeg y c' hgU
   obtain ⟨v, hcen, hgeo⟩ := exists_isCentreOf_isGeometricFrobeniusAt_inv f y c'
   have hdegv : Stacks.Drinfeld.placeDegree k X.functionField v =
-      Stacks.EtaleCohomology.residueDegree f y.1 := by
+      Stacks.EtaleCohomology.residueDegree f y.val := by
     have h1 := Stacks.Drinfeld.resCard_eq_pow_placeDegree k v
     rw [resCard_eq_natCard_residueField_of_isCentreOf hcen,
       natCard_residueField_eq_pow_residueDegree f y] at h1

@@ -94,7 +94,7 @@ theorem isClosed_sdiff_connectedComponentIn {α : Type*} [TopologicalSpace α] {
     · rintro ⟨hzF, hz⟩
       exact ⟨⟨z, hzF⟩, fun hc => hz ⟨⟨z, hzF⟩, hc, rfl⟩, rfl⟩
     · rintro ⟨w, hw, rfl⟩
-      refine ⟨w.2, ?_⟩
+      refine ⟨w.property, ?_⟩
       rintro ⟨v, hv, hvw⟩
       exact hw (by rwa [Subtype.ext hvw] at hv)
   rw [h1]

@@ -276,7 +276,7 @@ private lemma connectedSpace_of_no_idempotents_globalSections
   · exact Or.inl hempty
   by_cases hfull : s = Set.univ
   · exact Or.inr hfull
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hempty
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hempty
   obtain ⟨y, hy⟩ := Set.nonempty_compl.mpr hfull
   let U : X.Opens := ⟨s, hs.isOpen⟩
   let V : X.Opens := ⟨sᶜ, hs.isClosed.isOpen_compl⟩

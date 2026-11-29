@@ -487,7 +487,7 @@ theorem TotalChowClass.one_ne_zero {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfF
     intro h0
     have hmem := (QuotientAddGroup.eq_zero_iff a).mp h0
     rw [hbot, AddSubgroup.mem_bot] at hmem
-    have := congrArg (fun b : CycleGroup C (g ≫ sY) k ↦ b.1 t) hmem
+    have := congrArg (fun b : CycleGroup C (g ≫ sY) k ↦ b.val t) hmem
     simp [a] at this
   apply ha
   have h2 : (1 : TotalChowClass C sY).op g = (0 : TotalChowClass C sY).op g := by rw [h1]
@@ -503,12 +503,12 @@ variable {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
 theorem totalChern_unit :
     haveI : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
         (SheafOfModules.unit X.ringCatSheaf) :=
-      AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.2
+      AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.property
     letI := isFiniteLocallyFreeOfRank_one_of_isInvertible (SheafOfModules.unit X.ringCatSheaf)
     totalChern C sX (SheafOfModules.unit X.ringCatSheaf) 1 = 1 := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
-    AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.2
+    AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.property
   let := isFiniteLocallyFreeOfRank_one_of_isInvertible (SheafOfModules.unit X.ringCatSheaf)
   refine TotalChowClass.ext_op fun g _ ↦ (op_totalChern C sX _ 1 g).trans ?_
   rw [TotalChowClass.op_one]
@@ -603,7 +603,7 @@ theorem exists_perfectChernClass_eq_perfectPowerSum_zero_ne [Nonempty X] :
         perfectPowerSum C sX hE 0 ≠ perfectPowerSum C sX hF 0 := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
-    AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.2
+    AlgebraicGeometry.SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.property
   let := isFiniteLocallyFreeOfRank_one_of_isInvertible (SheafOfModules.unit X.ringCatSheaf)
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (0 : X.Modules) 0 := isFiniteLocallyFreeOfRank_zero_of_isZero (isZero_zero _)

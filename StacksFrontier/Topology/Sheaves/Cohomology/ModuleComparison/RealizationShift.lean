@@ -190,7 +190,6 @@ theorem mapHomologicalComplexHomologyIso_shift {C₁ C₂ : Type*} [Category* C�
       ShortComplex.homologyMap (F.mapShortComplex.map
         ((CochainComplex.shiftShortComplexFunctorIso C₁ s n n' h).hom.app M)) := by
     rw [← ShortComplex.homologyMap_comp, key]
-    rfl
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) k2).trans
     (ShortComplex.mapHomologyIso_hom_naturality _ F))
 
@@ -933,7 +932,7 @@ def realizationIsoAt (N : CochainComplex.Plus (SheafOfModules.{u} (structureShea
           DerivedCategory.Plus.Q ⋙ (sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus).obj N) ≅
       (forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) AddCommGrpCat.{u}).obj
         ((DerivedCategory.homologyFunctor _ n).obj
-          ((derivedSectionsOverOpen X ⊤).obj (DerivedCategory.Q.obj N.1))) :=
+          ((derivedSectionsOverOpen X ⊤).obj (DerivedCategory.Q.obj N.obj))) :=
   (DerivedCategory.homologyFunctor _ n).mapIso (asIso ((realizationTotal X).app N)) ≪≫
     ((forget₂ (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))
       AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso n).app _

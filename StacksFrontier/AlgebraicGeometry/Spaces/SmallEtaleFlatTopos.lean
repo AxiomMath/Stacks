@@ -495,39 +495,39 @@ morphism of ringed topoi of Stacks 03G8 is flat exactly when the fibre at every 
 of the source of its inverse-image structure map is a flat ring map. -/
 theorem smallEtaleRingedToposHom_isFlat_iff :
     RingedToposHom.IsFlat (smallEtaleRingedToposHom B S hS f) ↔
-      ∀ x : GeometricPoint B S hS X.1,
-        (((etaleSitePoint B S hS X.1 x X.2).presheafFiber (A := CommRingCat.{u})).map
+      ∀ x : GeometricPoint B S hS X.obj,
+        (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
           (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom.Flat :=
   Stacks.isFlatMapULift_iff_forall_flat _
-    (isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS X.1 X.2) _
+    (isConservativeFamilyOfPoints_uliftEtaleSitePoint B S hS X.obj X.property) _
 
 /-- **Flatness of a morphism of algebraic spaces is flatness of its maps on étale local
 rings.** This is the combination of Stacks 08EW, the equivalence of flatness with pointwise
 flatness, with the criterion of Stacks 04NG at a geometric point. -/
 theorem isFlat_iff_forall_etaleLocalRingMap_flat :
     IsFlat B S hS f.hom ↔
-      ∀ x : GeometricPoint B S hS X.1, (etaleLocalRingMap X.2 f.hom x).Flat := by
-  refine ((isFlat_tfae B S hS X.2 Y.2 f.hom).out 1 2).trans ?_
+      ∀ x : GeometricPoint B S hS X.obj, (etaleLocalRingMap X.property f.hom x).Flat := by
+  refine ((isFlat_tfae B S hS X.property Y.property f.hom).out 1 2).trans ?_
   constructor
   · intro hf x
-    exact (isFlatAt_iff_etaleLocalRingMap_flat X.2 Y.2 f.hom x).mp (hf x.image)
+    exact (isFlatAt_iff_etaleLocalRingMap_flat X.property Y.property f.hom x).mp (hf x.image)
   · intro hf x
-    obtain ⟨x, rfl⟩ := exists_geometricRepresentative B S hS X.1 x
-    exact (isFlatAt_iff_etaleLocalRingMap_flat X.2 Y.2 f.hom x).mpr (hf x)
+    obtain ⟨x, rfl⟩ := exists_geometricRepresentative B S hS X.obj x
+    exact (isFlatAt_iff_etaleLocalRingMap_flat X.property Y.property f.hom x).mpr (hf x)
 
-variable (x : GeometricPoint B S hS X.1)
+variable (x : GeometricPoint B S hS X.obj)
 
 /-- The canonical map on étale local rings of Stacks 04NG, read through the germ-preserving
 comparison of Stacks 05VQ as a map of structure-sheaf fibres at the two small étale site
 points. -/
 noncomputable def etaleLocalRingMapAsStalkMap :
-    ((etaleSitePoint B S hS Y.1 (geometricPointMap f.hom x) Y.2).presheafFiber
+    ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property).presheafFiber
         (A := CommRingCat.{u})).obj (smallEtaleRingedTopos B S hS Y).O.obj ⟶
-      ((etaleSitePoint B S hS X.1 x X.2).presheafFiber (A := CommRingCat.{u})).obj
+      ((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
         (smallEtaleRingedTopos B S hS X).O.obj :=
   CommRingCat.ofHom
     ((pointStalkRingEquiv B S hS X x).symm.toRingHom.comp
-      ((etaleLocalRingMap X.2 f.hom x).comp
+      ((etaleLocalRingMap X.property f.hom x).comp
         (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom))
 
 variable {B S hS f x}
@@ -551,19 +551,19 @@ theorem etaleLocalRingMapAsStalkMap_eq :
     (ringHom_conj_symm (pointStalkRingEquiv B S hS X x)
       (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x))
       (stalkStructureMap B S hS f x).hom
-      (etaleLocalRingMap X.2 f.hom x)
+      (etaleLocalRingMap X.property f.hom x)
       (stalkStructureMapAsEtaleLocalRingMap_eq B S hS f x))
 
 /-- **Flatness at a geometric point, on both sides.** Flatness of the canonical map on étale
 local rings of Stacks 04NG is flatness of the fibre at `x` of the inverse-image structure
 map. -/
 theorem etaleLocalRingMap_flat_iff_stalkRingMap_flat :
-    (etaleLocalRingMap X.2 f.hom x).Flat ↔
-      (((etaleSitePoint B S hS X.1 x X.2).presheafFiber (A := CommRingCat.{u})).map
+    (etaleLocalRingMap X.property f.hom x).Flat ↔
+      (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).map
         (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom).hom.Flat := by
   set e := (smallEtaleInverseImageFiberRingIso B S hS f x).app
     (smallEtaleRingedTopos B S hS Y).O
-  have hsplit : ((etaleSitePoint B S hS X.1 x X.2).presheafFiber
+  have hsplit : ((etaleSitePoint B S hS X.obj x X.property).presheafFiber
       (A := CommRingCat.{u})).map
         (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom =
       e.inv ≫ etaleLocalRingMapAsStalkMap B S hS f x := by
@@ -573,16 +573,16 @@ theorem etaleLocalRingMap_flat_iff_stalkRingMap_flat :
   have h1 : ((etaleLocalRingMapAsStalkMap B S hS f x).hom.comp
         (CommRingCat.Hom.hom e.inv)).Flat ↔
       ((pointStalkRingEquiv B S hS X x).symm.toRingHom.comp
-        ((etaleLocalRingMap X.2 f.hom x).comp
+        ((etaleLocalRingMap X.property f.hom x).comp
           (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom)).Flat :=
     RingHom.Flat.comp_iff_of_bijective_right (ConcreteCategory.bijective_of_isIso e.inv)
   have h2 := RingHom.Flat.comp_iff_of_bijective_left
-    (f := (etaleLocalRingMap X.2 f.hom x).comp
+    (f := (etaleLocalRingMap X.property f.hom x).comp
       (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom)
     (g := (pointStalkRingEquiv B S hS X x).symm.toRingHom)
     (pointStalkRingEquiv B S hS X x).symm.bijective
   have h3 := RingHom.Flat.comp_iff_of_bijective_right
-    (f := etaleLocalRingMap X.2 f.hom x)
+    (f := etaleLocalRingMap X.property f.hom x)
     (g := (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).toRingHom)
     (pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).bijective
   exact (h1.trans (h2.trans h3)).symm

@@ -336,7 +336,7 @@ noncomputable def downRangeIso {C : Type*} [Category.{u} C]
   haveI happ : ∀ T : Cᵒᵖ, IsIso (α.app T) := by
     intro T
     rw [isIso_iff_bijective]
-    refine ⟨fun z z' h => hinj T (ULift.ext (congrArg (fun y => (ULift.down y).1) h)), ?_⟩
+    refine ⟨fun z z' h => hinj T (ULift.ext (congrArg (fun y => (ULift.down y).val) h)), ?_⟩
     rintro ⟨⟨x, z, hz⟩⟩
     exact ⟨z, ULift.ext (Subtype.ext (congrArg ULift.down hz))⟩
   haveI : IsIso α := NatIso.isIso_of_isIso_app α

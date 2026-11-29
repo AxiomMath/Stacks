@@ -147,7 +147,7 @@ end Space
 /-- The closure of the complement of a closed subscheme supported everywhere is empty. -/
 theorem isEmpty_complementaryCurve_of_support_eq_univ {X : Scheme.{u}} (C : X.IdealSheafData)
     (hC : (C.support : Set X) = Set.univ) : IsEmpty (complementaryCurve C) := by
-  have : IsEmpty C.support.compl := ⟨fun y => y.2 (hC ▸ Set.mem_univ y.1)⟩
+  have : IsEmpty C.support.compl := ⟨fun y => y.property (hC ▸ Set.mem_univ y.val)⟩
   unfold complementaryCurve Scheme.Hom.image
   rw [Scheme.ker_eq_top_of_isEmpty]
   infer_instance
@@ -209,8 +209,8 @@ theorem exists_isPullback_fieldValuedPoint (F : CurveFamily B hZ)
     ∃ (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject) (q : schemeSpace V ⟶ F.total),
       IsPullback q (schemeSpaceMap v) F.toBase (schemeSpaceMap p.value) := by
   obtain ⟨G, φ, hφ⟩ :=
-    (curvesFiberedCategory B hZ).2.exists_lift p.value F rfl
-  have hdom : (curvesFiberedCategory B hZ).1.p.obj G = p.siteObject :=
+    (curvesFiberedCategory B hZ).property.exists_lift p.value F rfl
+  have hdom : (curvesFiberedCategory B hZ).val.p.obj G = p.siteObject :=
     IsHomLift.domain_eq _ p.value φ
   have hfac := IsHomLift.fac (curvesFiberedCategory B hZ).val.p p.value φ
   obtain ⟨Gbase, Gtotal, GtoBase, Gflat, Gproper, Gfp, Grel⟩ := G
@@ -225,7 +225,7 @@ theorem exists_isPullback_fieldValuedPoint (F : CurveFamily B hZ)
     ⟨p.siteObject, Gtotal, GtoBase, Gflat, Gproper, Gfp, Grel⟩
     (congrArg (BigFppfOver.toScheme B integerBase hZ).obj hspec)
   obtain ⟨T, ⟨e⟩⟩ : ∃ T : BigFppfOver B integerBase hZ, Nonempty (Gtotal ≅ schemeSpace T) :=
-    ⟨Gtotal.1.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso Gtotal.1.reprW.symm⟩⟩
+    ⟨Gtotal.obj.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso Gtotal.obj.reprW.symm⟩⟩
   obtain ⟨v, hv⟩ : ∃ v : T ⟶ p.siteObject, schemeSpaceMap v = e.inv ≫ GtoBase :=
     ⟨(schemeSpaceFunctorFullyFaithful _ _).preimage _,
       (schemeSpaceFunctorFullyFaithful _ _).map_preimage _⟩

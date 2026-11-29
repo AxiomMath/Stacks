@@ -200,7 +200,7 @@ theorem homologyMap_extendScalars_eq_zero_of_forall_isMaximal [IsDomain R] [IsNo
   clear hx
   induction w using TensorProduct.inductionOn with
   | tmul s z =>
-    obtain ⟨y, hy⟩ := key z.1 z.2
+    obtain ⟨y, hy⟩ := key z.val z.property
     refine ⟨(show k from s) • y, ?_⟩
     refine (((extendScalars ι).map (L.d q (q + 1))).hom.map_smul (show k from s) y).trans ?_
     refine (congrArg _ hy).trans ?_

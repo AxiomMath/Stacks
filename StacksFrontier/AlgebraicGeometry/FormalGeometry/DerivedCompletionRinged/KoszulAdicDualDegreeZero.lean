@@ -320,11 +320,22 @@ theorem termι_comp_koszulCechComplexMap_f_zero_comp_cechAugmentationZero (n : �
 
 end KoszulAugmentation
 
+end AlgebraicGeometry.RingedSite
+
+/- The declarations of the top degree do not take `[HasSheafify X.J AddCommGrpCat.{u}]` or
+`[HasWeakSheafify X.J CommRingCat.{u}]`, so they are stated in a scope without those variables. An
+`omit` of them does not suffice: the abelian structure of the sheaves of modules asks instance
+search for sheafification, which reads it off the section variable while it is in scope. -/
+namespace AlgebraicGeometry.RingedSite
+
+open Stacks.PresheafOfModules.InternalHom Stacks.SheafOfModules.InternalHom
+
 section TopDegree
 
 open CategoryTheory.AlternatingCech
 
-variable [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] {r : ℕ}
+variable (X : RingedSite.{u, u, u}) [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [HasWeakSheafify X.J AddCommGrpCat.{u}] {r : ℕ}
   (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
@@ -333,7 +344,7 @@ open scoped IsMulCommutative
 attribute [local instance]
   hasFiniteBiproducts_sheafOfModules hasSheafCompose_forget₂_ringCat
 
-omit [HasSheafify X.J AddCommGrpCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}] in
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- `koszulToTopHomologyOn` at an arbitrary spelling of the top degree, written out. -/
 theorem koszulToTopHomologyAt_eq (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ)
     (hnext : (ComplexShape.up ℤ).next p = p + 1)
@@ -347,8 +358,7 @@ theorem koszulToTopHomologyAt_eq (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ)
   rw [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp]
   rfl
 
-omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
+omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The three identifications of the top-degree term of the single complex compose to the
 identity. -/
 theorem singleShiftIso_f_zero
@@ -376,8 +386,7 @@ theorem singleShiftIso_f_zero
     HomologicalComplex.XIsoOfEq, eqToIso.inv, eqToHom_trans]
   rfl
 
-omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
+omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The same, absorbed into a precomposition. -/
 theorem comp_singleShiftIso_f_zero
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -393,7 +402,6 @@ theorem comp_singleShiftIso_f_zero
   rw [singleShiftIso_f_zero]
   exact Category.comp_id g
 
-omit [HasSheafify X.J AddCommGrpCat.{u}] [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **The inclusion of the unique top-degree factor, followed by the degree-zero component of
 the comparison across the shift, is the canonical map onto the top cohomology sheaf.** -/
 theorem koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero (n : ℕ) :
@@ -425,9 +433,18 @@ theorem koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero (n : ℕ
   rw [hψ, HomologicalComplex.toSingleTopCohomology_f]
   simp only [Category.assoc, HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc]
   rw [comp_singleShiftIso_f_zero]
-  rfl
 
 end TopDegree
+
+end AlgebraicGeometry.RingedSite
+
+namespace AlgebraicGeometry.RingedSite
+
+open Stacks.PresheafOfModules.InternalHom Stacks.SheafOfModules.InternalHom
+
+variable (X : RingedSite.{u, u, u})
+  [HasSheafify X.J AddCommGrpCat.{u}]
+  [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 section DegreeZero
 
@@ -482,9 +499,9 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
         ((koszulPowerComplexOn X f ℱ n).XIsoOfEq
           (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom) := by
   refine Pi.hom_ext _ _ fun S => ?_
-  have hS : S.1 = (Finset.univ : Finset (Fin r)) := by
-    have hc : S.1.card = Fintype.card (Fin r) := by
-      have h : (S.1.card : ℤ) = (0 : ℤ) + (r : ℤ) := S.2
+  have hS : S.val = (Finset.univ : Finset (Fin r)) := by
+    have hc : S.val.card = Fintype.card (Fin r) := by
+      have h : (S.val.card : ℤ) = (0 : ℤ) + (r : ℤ) := S.property
       rw [Fintype.card_fin]
       omega
     rw [Finset.card_eq_iff_eq_univ] at hc
@@ -493,14 +510,14 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
         ((koszulPowerComplexOn X f ℱ n).XIsoOfEq
           (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom)) ≫
         Pi.π (fun T : Idx r ((0 : ℤ) + (r : ℤ)) =>
-          (koszulPowerFunctorOn X f ℱ n).obj T.1) S =
+          (koszulPowerFunctorOn X f ℱ n).obj T.val) S =
       (-1 : ℤ) ^ r • 𝟙 ℱ :=
     (Preadditive.zsmul_comp _ _ _).trans
       (congrArg (fun w => (-1 : ℤ) ^ r • w)
         ((koszulTopTermInj_comp_XIsoOfEq X f ℱ n
             ((0 : ℤ) + (r : ℤ)) (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring) =≫
           Pi.π (fun T : Idx r ((0 : ℤ) + (r : ℤ)) =>
-            (koszulPowerFunctorOn X f ℱ n).obj T.1) S).trans
+            (koszulPowerFunctorOn X f ℱ n).obj T.val) S).trans
           (Pi.lift_comp_π _ S)))
   refine Eq.trans ?_ hR.symm
   have hA : (structureSheafHomIso X (singleSheafComplex X ℱ)).inv.f 0 ≫
@@ -564,8 +581,8 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
     exact Category.comp_id _
   have hC : (koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 ≫
       Pi.π (fun T : Idx r ((0 : ℤ) + (r : ℤ)) =>
-        (koszulPowerFunctorOn X f ℱ n).obj T.1) S =
-      dualSign S.1 • ((homDegreeIsoSingle X (koszulPowerComplex X f n)
+        (koszulPowerFunctorOn X f ℱ n).obj T.val) S =
+      dualSign S.val • ((homDegreeIsoSingle X (koszulPowerComplex X f n)
           ℱ 0).hom ≫
         koszulDualFactor X f ℱ n (-0)
           (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
@@ -580,13 +597,13 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
       ℱ n (-0) ((0 : ℤ) + (r : ℤ)) (by omega) S)) _) ?_
     refine Eq.trans (eq_whisker (Preadditive.comp_zsmul _ _ _) _) ?_
     refine Eq.trans (Preadditive.zsmul_comp _ _ _) ?_
-    exact congrArg (fun w => dualSign S.1 • w) (Category.assoc _ _ _)
+    exact congrArg (fun w => dualSign S.val • w) (Category.assoc _ _ _)
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (whisker_eq _ (Category.assoc _ _ _)) ?_
   refine Eq.trans (whisker_eq _ (whisker_eq _ hC)) ?_
   refine Eq.trans (whisker_eq _ (Preadditive.comp_zsmul _ _ _)) ?_
   refine Eq.trans (Preadditive.comp_zsmul _ _ _) ?_
-  refine Eq.trans (congrArg (fun w => dualSign S.1 • w) hkey) ?_
+  refine Eq.trans (congrArg (fun w => dualSign S.val • w) hkey) ?_
   rw [hS, dualSign_univ]
   rfl
 
@@ -643,10 +660,6 @@ section DerivedChain
 open CategoryTheory.AlternatingCech
 
 attribute [local instance 100000] HasDerivedCategory.standard
-/- `Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian` is a second, definitionally
-equal but syntactically different, `Abelian` instance on these sheaves of modules; letting it
-into the derived categories of this section makes the kernel unfold both to compare them. -/
-attribute [-instance] Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
 
 variable [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} X.O).Additive]

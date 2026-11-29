@@ -141,7 +141,7 @@ categories fibred in groupoids has underlying scheme point the image of that poi
 private theorem schemePoint_pointsMap_closedPoint
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U W : BigFppfOver B S hS}
     (m : (schemeFibredCategory B S hS U).based ⥤ᵇ (schemeFibredCategory B S hS W).based)
-    (z : U.left.1) (hz : B.Contains (Spec (.of (U.left.1.residueField z)))) :
+    (z : U.left.obj) (hz : B.Contains (Spec (.of (U.left.obj.residueField z)))) :
     schemePoint B S hS W (pointsMap B S hS (schemeFibredCategory B S hS U).based
       (schemeFibredCategory B S hS U).property (schemeFibredCategory B S hS W).property m
       (pointClass B S hS (schemeFibredCategory B S hS U).val
@@ -216,7 +216,7 @@ theorem locallyOfFiniteType_schemeMapOfFunctor
 
 /-- A morphism of the site out of a scheme over `S`, as a morphism of site objects. -/
 private def siteHom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {U V : BigFppfOver B S hS} (g : U.left.1 ⟶ V.left.1)
+    {U V : BigFppfOver B S hS} (g : U.left.obj ⟶ V.left.obj)
     (hg : g ≫ B.inclusion.map V.hom = B.inclusion.map U.hom) : U ⟶ V :=
   Over.homMk (⟨g⟩ : U.left ⟶ V.left) (B.inclusion.map_injective hg)
 
@@ -309,7 +309,7 @@ theorem exists_discreteValuationRing_of_mem_closure_range_pointsMap
     Bicategory.InducedBicategory.mkHom (schemeFibredCategoryMap B S hS jsite)
   have hjmap : schemeMapOfFunctor B S hS jStack.hom.hom = jsite :=
     schemeMapOfFunctor_overMapBased B S hS jsite
-  have hjpt : ∀ t u, schemePoint B S hS V u = (schemePoint B S hS Vaff t).1 →
+  have hjpt : ∀ t u, schemePoint B S hS V u = (schemePoint B S hS Vaff t).val →
       AlgebraicStacks.pointsMap B S hS jStack t = u := fun t u h => by
     apply schemePoint_injective B S hS V
     rw [schemePoint_naturality, hjmap]

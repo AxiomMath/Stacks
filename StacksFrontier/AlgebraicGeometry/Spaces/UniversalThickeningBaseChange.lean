@@ -128,8 +128,6 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y W' : AlgebraicSpaces B S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves over the big fppf site is heavy
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_UniversalThickeningBaseChange :
@@ -202,8 +200,8 @@ theorem formallyUnramified_baseChangeSub (closedW : IsClosedSubspace B S hS W)
     FormallyUnramified ((baseChangeSub B S hS W q g).ι ≫
       (baseChangeThickeningFst B S hS q g).hom) := by
   have hZ : IsClosedSubspace B S hS (baseChangeSub B S hS W q g) :=
-    isClosedSubspace_preimage B S hS (baseChangeThickeningSnd B S hS q g).hom W W'.2
-      (baseChangeThickening B S hS q g).2 closedW
+    isClosedSubspace_preimage B S hS (baseChangeThickeningSnd B S hS q g).hom W W'.property
+      (baseChangeThickening B S hS q g).property closedW
   let Ws : AlgebraicSpaces B S hS := ⟨W.toFunctor, closedW.1⟩
   let Zs : AlgebraicSpaces B S hS := ⟨(baseChangeSub B S hS W q g).toFunctor, hZ.1⟩
   have hleft : IsPullback

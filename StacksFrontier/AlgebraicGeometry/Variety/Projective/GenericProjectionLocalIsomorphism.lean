@@ -116,7 +116,7 @@ private theorem exists_isOpen_isFinite_unramified_morphismRestrict
     ∃ N : S.Opens, f x ∈ N ∧ IsFinite (f ∣_ N) ∧ Unramified (f ∣_ N) := by
   have hzls : IsZariskiLocalAtSource (@Unramified.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := _)
-  have himg : IsClosed (f '' (W₀ : Set W)ᶜ) := f.isClosedMap _ W₀.2.isClosed_compl
+  have himg : IsClosed (f '' (W₀ : Set W)ᶜ) := f.isClosedMap _ W₀.is_open'.isClosed_compl
   have hnotmem : f x ∉ f '' (W₀ : Set W)ᶜ := by
     rintro ⟨z, hz, hzeq⟩
     have hzx : z ∈ f ⁻¹' {f x} := hzeq
@@ -149,7 +149,7 @@ private theorem exists_isOpen_isClosedImmersion_morphismRestrict
   obtain ⟨N₀, hxN₀, hfinN, hunrN⟩ :=
     exists_isOpen_isFinite_unramified_morphismRestrict f x hfib hxW₀ hW₀
   have hxpre : x ∈ f ⁻¹ᵁ N₀ := hxN₀
-  have hbase : (((f ∣_ N₀) (⟨x, hxpre⟩ : (f ⁻¹ᵁ N₀ : W.Opens))).1) = f x :=
+  have hbase : (((f ∣_ N₀) (⟨x, hxpre⟩ : (f ⁻¹ᵁ N₀ : W.Opens))).val) = f x :=
     morphismRestrict_base_coe f N₀ ⟨x, hxpre⟩
   -- The fibre condition transfers to the restriction over `N₀`.
   have hfib' : (f ∣_ N₀) ⁻¹' {(f ∣_ N₀) (⟨x, hxpre⟩ : (f ⁻¹ᵁ N₀ : W.Opens))} =
@@ -157,10 +157,10 @@ private theorem exists_isOpen_isClosedImmersion_morphismRestrict
     ext y
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     refine ⟨fun hy => Subtype.ext ?_, fun hy => by rw [hy]⟩
-    have hy' : f y.1 = f x := by
+    have hy' : f y.val = f x := by
       rw [← morphismRestrict_base_coe f N₀ y, ← hbase]
       exact congrArg Subtype.val hy
-    have hmem : y.1 ∈ f ⁻¹' {f x} := hy'
+    have hmem : y.val ∈ f ⁻¹' {f x} := hy'
     rwa [hfib, Set.mem_singleton_iff] at hmem
   -- The point above `x` is closed, and the restriction is locally of finite type over `K`.
   have hx' : IsClosed ({(⟨x, hxpre⟩ : (f ⁻¹ᵁ N₀ : W.Opens))} :
@@ -353,14 +353,14 @@ public theorem exists_isOpen_unramifiedAt_fibre_inter_range_eq {m : ℕ}
   rintro p ⟨hp₁, hp₂⟩ hpc
   obtain ⟨jX, hjX, -, hunr⟩ := hU₁ p hp₁ hpc
   obtain ⟨_, hsep⟩ := hU₂ p hp₂ hpc
-  have hbase : ∀ y : X, (jX.base y).1 = iX.base y := fun y => by
+  have hbase : ∀ y : X, (jX.base y).val = iX.base y := fun y => by
     rw [← hjX]
     rfl
-  have hzval : (jX.base (e z)).1 = iZ.base z := by rw [hbase (e z), ← he]; rfl
+  have hzval : (jX.base (e z)).val = iZ.base z := by rw [hbase (e z), ← he]; rfl
   refine ⟨jX, hjX, hunr, ?_⟩
   refine Set.Subset.antisymm ?_ (Set.singleton_subset_iff.mpr ⟨rfl, z, rfl⟩)
   rintro y ⟨hy, w, rfl⟩
-  have hyZ : (jX.base (e w)).1 ∈ Set.range iZ.base := by
+  have hyZ : (jX.base (e w)).val ∈ Set.range iZ.base := by
     rw [hbase (e w), ← he]
     exact ⟨w, rfl⟩
   have hproj : projection k V (pointSubmodule k V p) (jX.base (e w)) =

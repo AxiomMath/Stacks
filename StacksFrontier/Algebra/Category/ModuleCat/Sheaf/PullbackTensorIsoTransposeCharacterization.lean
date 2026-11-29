@@ -111,7 +111,7 @@ end TensorSectionPairing
 
 universe v u w v' u' w'
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -156,7 +156,7 @@ theorem eq_pullbackTensorIso_hom_app_iff
   let N := ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O))).obj
     ((f.pullbackModules).obj F, (f.pullbackModules).obj G)
   have hc := pullbackTensorHomEquiv_pullbackTensorIso_hom f F G
-  have hT : ((pullbackTensorStepTarget f F G N).symm (𝟙 N)).1 =
+  have hT : ((pullbackTensorStepTarget f F G N).symm (𝟙 N)).val =
       tensorSectionPairing ((f.pullbackModules).obj F) ((f.pullbackModules).obj G) :=
     (bilinearEquivTensorSheafHom_symm_id_coe
       (hA := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property)

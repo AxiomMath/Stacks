@@ -84,7 +84,6 @@ namespace CochainComplex.KFlatMonoidal
 variable {A : Type u} [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [MonoidalPreadditive A]
   [∀ (X₁ X₂ : GradedObject ℤ A), GradedObject.HasTensor X₁ X₂]
-  [∀ X₁ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).obj X₁)]
   [∀ X₂ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).flip.obj X₂)]
   [∀ X₁ X₂ X₃ X₄ : GradedObject ℤ A, GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
@@ -276,7 +275,6 @@ variable [BraidedCategory A] [∀ X : A, PreservesFiniteColimits (tensorLeft X)]
 
 omit [Abelian A] [MonoidalPreadditive A]
   [∀ (X₁ X₂ : GradedObject ℤ A), GradedObject.HasTensor X₁ X₂]
-  [∀ X₁ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).obj X₁)]
   [∀ X₂ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).flip.obj X₂)]
   [∀ X₁ X₂ X₃ X₄ : GradedObject ℤ A, GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
@@ -326,7 +324,6 @@ lemma homologyπ_tensorHomology (P Q : CochainComplex A ℤ) (i j : ℤ) :
       (Q.homologyIsCokernel (j - 1) j (by simp)))
 
 omit [∀ (X₁ X₂ : GradedObject ℤ A), GradedObject.HasTensor X₁ X₂]
-  [∀ X₁ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).obj X₁)]
   [∀ X₂ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).flip.obj X₂)]
   [∀ X₁ X₂ X₃ X₄ : GradedObject ℤ A, GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
@@ -389,8 +386,7 @@ abbrev KFlatComparison :=
   ∀ (P Q : CochainComplex A ℤ), KFlat (curriedTensor A) P → KFlat (curriedTensor A) Q →
     (DerivedCategory.Q.obj P ⊗ DerivedCategory.Q.obj Q ≅ DerivedCategory.Q.obj (P ⊗ Q))
 
-omit [∀ X₁ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).obj X₁)]
-  [∀ X₂ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).flip.obj X₂)]
+omit [∀ X₂ : A, PreservesColimit (Functor.empty.{0} A) ((curriedTensor A).flip.obj X₂)]
   [∀ X₁ X₂ X₃ X₄ : GradedObject ℤ A, GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ X₁ X₂ X₃ : GradedObject ℤ A, GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
@@ -491,7 +487,6 @@ def cohomologyTensorProduct
           ((eP.inv ⊗ₘ eQ.inv) ≫ (cmp P Q hP hQ).hom) ≫
         (DerivedCategory.homologyFunctorFactors A (i + j)).hom.app (P ⊗ Q) = β.hom := by
     dsimp [β, c]
-    rfl
   let f : P.homology i ⊗ Q.homology j ⟶
       (DerivedCategory.homologyFunctor A i).obj K ⊗
         (DerivedCategory.homologyFunctor A j).obj L :=
@@ -515,7 +510,6 @@ def cohomologyTensorProduct
         (f ≫ α.inv) ≫ tensorHomology P Q i j ≫ (β.inv ≫ g) := by
           dsimp only [f, g]
           simp only [Category.assoc]
-          rfl
     _ = tensorCycles P Q i j ≫ (P ⊗ Q).homologyπ (i + j) := by
           simpa only [hf, hg, Category.comp_id, Category.id_comp] using
             homologyπ_tensorHomology P Q i j

@@ -280,14 +280,14 @@ theorem exists_elementaryEtaleNeighborhood_isFlatOverAt_nhds {X S : Scheme.{u}} 
       ((EtaleNeighborhood.isElementary_iff U).mp hU) hy
   obtain ⟨e, he⟩ := exists_homeomorph_fiber f b hby hres
   set G := (Scheme.Modules.pullback (pullback.fst f b)).obj F
-  refine ⟨U, hU, {z | (pullback.snd f b).fiberι y (e z) ∈ V}, V.2.preimage
+  refine ⟨U, hU, {z | (pullback.snd f b).fiberι y (e z) ∈ V}, V.is_open'.preimage
     (((pullback.snd f b).fiberι y).continuous.comp e.continuous), ?_, V, ?_, ?_⟩
   · have huniq' : pullback.fst f b ⁻¹' {f.fiberι s w} = {V.ι v} := huniq
     have hmem : (pullback.snd f b).fiberι y (e w) ∈
         ({V.ι v} : Set ↑(pullback f b)) := huniq' ▸ he w
-    change (pullback.snd f b).fiberι y (e w) ∈ V.1
+    change (pullback.snd f b).fiberι y (e w) ∈ V.carrier
     rw [Set.eq_of_mem_singleton hmem]
-    exact v.2
+    exact v.property
   · intro p hp
     exact (isFlatOverAt_pullback_ι_iff (pullback.snd f b) V G ⟨p, hp⟩).mp
       (isFlatOverAt_of_moduleIso (V.ι ≫ pullback.snd f b).toLRSHom.toShHom

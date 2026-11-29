@@ -55,8 +55,6 @@ private theorem isIso_homMk_of_isIso {C : Type*} [Category* C] {J : Grothendieck
 
 /-! ### Lifting sections with image in the closed set -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of sheaves on the big fppf site is slow
 /-- Pullbacks of fppf sheaves of sets, supplied directly (instance search times out). -/
 local instance hasPullbacks_sheaf_etaleAwayFromClosedFactorization :
     HasPullbacks (Sheaf (BigFppfOver.topology B S hS) (Type u)) :=
@@ -67,15 +65,11 @@ local instance (priority := high) hasPullback_sheaf_etaleAwayFromClosedFactoriza
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for strict initial objects of sheaves on the big fppf site is slow
 /-- Strict initial objects of fppf sheaves of sets (instance search times out). -/
 local instance (priority := high)
     hasStrictInitialObjects_sheaf_etaleAwayFromClosedFactorization :
     HasStrictInitialObjects (Sheaf (BigFppfOver.topology B S hS) (Type u)) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out). -/
 local instance hasPullbacks_presheaf_etaleAwayFromClosedFactorization :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
@@ -150,13 +144,13 @@ private theorem isIso_completionMap_of_isPushout
     intro W
     rw [isIso_iff_bijective]
     refine ⟨fun x₁ x₂ hx ↦ ?_, fun y ↦ ?_⟩
-    · have hx' : g.hom.app W x₁.1.down = g.hom.app W x₂.1.down :=
-        congrArg (fun z ↦ z.1.down) hx
-      obtain ⟨x, -, huniq⟩ := hlift W.unop (g.hom.app W x₁.1.down)
-        ((Space.completionMap B S hS g.hom T).app W x₁).2
+    · have hx' : g.hom.app W x₁.val.down = g.hom.app W x₂.val.down :=
+        congrArg (fun z ↦ z.val.down) hx
+      obtain ⟨x, -, huniq⟩ := hlift W.unop (g.hom.app W x₁.val.down)
+        ((Space.completionMap B S hS g.hom T).app W x₁).property
       exact Subtype.ext (ULift.ext ((huniq _ rfl).trans (huniq _ hx'.symm).symm))
-    · obtain ⟨x, hx, -⟩ := hlift W.unop y.1.down y.2
-      have hxg : yonedaEquiv.symm x ≫ g.hom = yonedaEquiv.symm y.1.down :=
+    · obtain ⟨x, hx, -⟩ := hlift W.unop y.val.down y.property
+      have hxg : yonedaEquiv.symm x ≫ g.hom = yonedaEquiv.symm y.val.down :=
         by rw [yonedaEquiv_symm_naturality_right, hx]
       have hmem : Space.HasImageIn B S hS F.obj (Space.pointsMap B S hS F.obj g.hom ⁻¹' T)
           W.unop x := by
@@ -165,7 +159,7 @@ private theorem isIso_completionMap_of_isPushout
         change Space.pointsMap B S hS F.obj g.hom
           (Space.pointsMap B S hS _ (yonedaEquiv.symm x) w) ∈ T
         rw [← Space.pointsMap_comp_apply, hxg]
-        exact (Space.hasImageIn_iff_range_subset B S hS T W.unop y.1.down).mp y.2 ⟨w, rfl⟩
+        exact (Space.hasImageIn_iff_range_subset B S hS T W.unop y.val.down).mp y.property ⟨w, rfl⟩
       exact ⟨⟨⟨x⟩, hmem⟩, Subtype.ext (ULift.ext hx)⟩
   exact NatIso.isIso_of_isIso_app _
 
@@ -186,44 +180,44 @@ theorem exists_factorization_isIso_completionSheafMap
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (f : X' ⟶ X) (hf : Space.IsLocallyOfFiniteType B S hS f)
     (hfU : Space.IsEtale B S hS (pullback.snd f
-      ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).1.ι)) :
+      ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)) :
     ∃ (X'' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X'')
       (g : X' ⟶ X'') (p : X'' ⟶ X),
       g ≫ p = f ∧ Space.IsLocallyOfFiniteType B S hS p ∧
         IsIso (pullback.snd p
-          ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).1.ι) ∧
+          ((Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι) ∧
         IsIso (Space.completionSheafMap B S hS g (Space.pointsMap B S hS X'' p ⁻¹' T)) := by
   classical
   let J := BigFppfOver.topology B S hS
   set Uo := (Space.openSubspacesOrderIso B S hS X hX).symm ⟨Tᶜ, hT.isOpen_compl⟩ with hUo
-  have hUrange : Set.range (Space.pointsMap B S hS Uo.1.toFunctor Uo.1.ι) = Tᶜ := by
+  have hUrange : Set.range (Space.pointsMap B S hS Uo.val.toFunctor Uo.val.ι) = Tᶜ := by
     rw [← Space.openSubspacesOrderIso_apply B S hS X hX Uo, hUo]
     simp
-  have hUalg : IsAlgebraicSpace B S hS Uo.1.toFunctor := Uo.2.1
-  have hAalg : IsAlgebraicSpace B S hS (pullback f Uo.1.ι) :=
-    isAlgebraicSpace_pullback B S hS f Uo.1.ι hX' hUalg hX
+  have hUalg : IsAlgebraicSpace B S hS Uo.val.toFunctor := Uo.property.1
+  have hAalg : IsAlgebraicSpace B S hS (pullback f Uo.val.ι) :=
+    isAlgebraicSpace_pullback B S hS f Uo.val.ι hX' hUalg hX
   let F : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨X', hX'.isSheaf⟩
   let H : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨X, hX.isSheaf⟩
-  let V : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Uo.1.toFunctor, hUalg.isSheaf⟩
-  let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨pullback f Uo.1.ι, hAalg.isSheaf⟩
+  let V : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Uo.val.toFunctor, hUalg.isSheaf⟩
+  let A : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨pullback f Uo.val.ι, hAalg.isSheaf⟩
   let fs : F ⟶ H := ObjectProperty.homMk f
-  let iH : V ⟶ H := ObjectProperty.homMk Uo.1.ι
-  let a : A ⟶ F := ObjectProperty.homMk (pullback.fst f Uo.1.ι)
-  let b : A ⟶ V := ObjectProperty.homMk (pullback.snd f Uo.1.ι)
+  let iH : V ⟶ H := ObjectProperty.homMk Uo.val.ι
+  let a : A ⟶ F := ObjectProperty.homMk (pullback.fst f Uo.val.ι)
+  let b : A ⟶ V := ObjectProperty.homMk (pullback.snd f Uo.val.ι)
   have hAP : IsPullback a b fs iH :=
     IsPullback.of_map_of_faithful (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u))
-      (IsPullback.of_hasPullback f Uo.1.ι)
+      (IsPullback.of_hasPullback f Uo.val.ι)
   have ha : Space.IsOpenImmersion B S hS a.hom :=
     Space.isOpenImmersion_of_isPullback B S hS
-      (F := ⟨Uo.1.toFunctor, hUalg⟩) (G := ⟨X', hX'⟩) (H := ⟨X, hX⟩) (P := ⟨_, hAalg⟩)
-      (f := ObjectProperty.homMk Uo.1.ι) (g := ObjectProperty.homMk f)
-      (fst := ObjectProperty.homMk (pullback.snd f Uo.1.ι))
-      (snd := ObjectProperty.homMk (pullback.fst f Uo.1.ι))
+      (F := ⟨Uo.val.toFunctor, hUalg⟩) (G := ⟨X', hX'⟩) (H := ⟨X, hX⟩) (P := ⟨_, hAalg⟩)
+      (f := ObjectProperty.homMk Uo.val.ι) (g := ObjectProperty.homMk f)
+      (fst := ObjectProperty.homMk (pullback.snd f Uo.val.ι))
+      (snd := ObjectProperty.homMk (pullback.fst f Uo.val.ι))
       (IsPullback.of_map_of_faithful (ObjectProperty.ι _)
-        (IsPullback.of_hasPullback f Uo.1.ι).flip) Uo.2.2
+        (IsPullback.of_hasPullback f Uo.val.ι).flip) Uo.property.2
   have hiHmono : Mono iH :=
     Functor.mono_of_mono_map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u))
-      (show Mono Uo.1.ι from inferInstance)
+      (show Mono Uo.val.ι from inferInstance)
   have : Mono a := Functor.mono_of_mono_map (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u))
     (Space.mono_of_isOpenImmersion B S hS _ ha)
   have hpo := IsPushout.of_hasPushout a b
@@ -249,10 +243,10 @@ theorem exists_factorization_isIso_completionSheafMap
     · change Space.IsLocallyOfFiniteType B S hS ((coprod.inr ≫ coprod.desc g i ≫ p).hom)
       rw [coprod.inr_desc_assoc, hip]
       exact Space.isLocallyOfFiniteType_of_isEtale' B S hS _
-        (Space.isEtale_of_isOpenImmersion B S hS Uo.2.2)
+        (Space.isEtale_of_isOpenImmersion B S hS Uo.property.2)
   · have hsq := (Adhesive.isPullback_inr_of_isPushout hpo hAP p hgp hip).map
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type u))
-    have he : (pullback.snd p.hom Uo.1.ι) = hsq.isoPullback.inv ≫ 𝟙 _ :=
+    have he : (pullback.snd p.hom Uo.val.ι) = hsq.isoPullback.inv ≫ 𝟙 _ :=
       (Iso.eq_inv_comp _).mpr hsq.isoPullback_hom_snd
     rw [he]
     infer_instance
@@ -260,8 +254,8 @@ theorem exists_factorization_isIso_completionSheafMap
         Space.pointsMap B S hS (pushout a b).obj p.hom ⁻¹' T := by
       intro v hv
       rw [Set.mem_preimage, ← Space.pointsMap_comp_apply] at hv
-      have hv' : Space.pointsMap B S hS V.obj Uo.1.ι v ∈ Tᶜ := hUrange ▸ ⟨v, rfl⟩
-      exact hv' (by rwa [show i.hom ≫ p.hom = Uo.1.ι from congrArg (fun k ↦ k.hom) hip]
+      have hv' : Space.pointsMap B S hS V.obj Uo.val.ι v ∈ Tᶜ := hUrange ▸ ⟨v, rfl⟩
+      exact hv' (by rwa [show i.hom ≫ p.hom = Uo.val.ι from congrArg (fun k ↦ k.hom) hip]
         at hv)
     have hmap := isIso_completionMap_of_isPushout B S hS hpo hUalg hQ _ hd
     have hη : IsIso ((J.sheafification (Type (u + 1))).map (Space.completionMap B S hS g.hom

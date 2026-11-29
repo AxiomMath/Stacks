@@ -501,12 +501,12 @@ theorem exists_hom_of_localHoms {ι : Type*} {W : ι → X.Opens} (hW : ⨆ i, W
     (typeSheaf B) (fun i ↦ localSheafHom (φ i))
     (fun i j V hVi hVj ↦ funext fun s ↦ ConcreteCategory.congr_hom (hφ i j V hVi hVj) s)
   obtain ⟨g, hg⟩ : ∃ g : ∀ V : (X.Opens)ᵒᵖ, ToType Γ(A, V.unop) → ToType Γ(B, V.unop),
-      ∀ V, g V = ψ₀.1.app V := ⟨fun V ↦ ψ₀.1.app V, fun _ ↦ rfl⟩
+      ∀ V, g V = ψ₀.hom.app V := ⟨fun V ↦ ψ₀.hom.app V, fun _ ↦ rfl⟩
   have hgnat : ∀ {V V' : (X.Opens)ᵒᵖ} (f : V ⟶ V') (s : ToType Γ(A, V.unop)),
       g V' (A.presheaf.map f s) = B.presheaf.map f (g V s) := by
     intro V V' f s
     rw [hg, hg]
-    exact NatTrans.naturality_apply ψ₀.1 f s
+    exact NatTrans.naturality_apply ψ₀.hom f s
   have key : ∀ (i : ι) (V : (X.Opens)ᵒᵖ) (s : ToType Γ(A, V.unop)),
       B.presheaf.map (homOfLE (inf_le_left : V.unop ⊓ W i ≤ V.unop)).op (g V s) =
         localApp (φ i) (V.unop ⊓ W i) inf_le_right

@@ -58,9 +58,9 @@ theorem gabber_root_eq_of_isRoot
     rw [← eval₂_at_apply, ← eval_map, hmapg]
     simp [hβq]
   have hgunit : IsUnit (g.eval β) :=
-    Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hI (by
+    Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hI (by
       apply Ideal.Quotient.eq_zero_iff_mem.mp
-      simp [hgeval]))
+      simp [hgeval])))
   have hzero : (β - α) * g.eval β = 0 := by
     have h := hfβ
     rw [IsRoot, hg, eval_mul, eval_sub, eval_X, eval_C] at h

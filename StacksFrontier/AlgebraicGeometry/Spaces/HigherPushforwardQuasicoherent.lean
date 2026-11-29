@@ -65,11 +65,13 @@ fails on the universe constraint.  Both attributes are `local`.
 * [Stacks Project, Tag 03KL](https://stacks.math.columbia.edu/tag/03KL)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
@@ -89,10 +91,10 @@ algebraic space, and every quasi-coherent `𝒪_U`-module `G`, the higher direct
 This is the second step of the source's proof of Stacks 0720, the step carried out there by
 induction on `i` from the relative Leray spectral sequence of an affine étale cover of `U`. -/
 def AffineTargetHigherPushforwardQuasicoherent (i : ℕ) : Prop :=
-  ∀ (U Y : AlgebraicSpaces B S hS) (g : U ⟶ Y), IsAffineSpace B S hS Y.1 →
+  ∀ (U Y : AlgebraicSpaces B S hS) (g : U ⟶ Y), IsAffineSpace B S hS Y.obj →
     IsQuasiCompact B S hS g.hom → IsQuasiSeparated B S hS g.hom →
-    ∀ G : Modules.{u, u} B S hS U.1 U.2, G.IsQuasicoherentOnSite →
-      have := hasInjectiveResolutions_modules B S hS U.1 U.2
+    ∀ G : Modules.{u, u} B S hS U.obj U.property, G.IsQuasicoherentOnSite →
+      have := hasInjectiveResolutions_modules B S hS U.obj U.property
       (((modulePushforward B S hS g).rightDerived i).obj G).IsQuasicoherentOnSite
 
 /-- The affine-base case of Stacks 0720 is a consequence of the statement of Stacks 0720, an
@@ -101,8 +103,8 @@ below is no stronger than the conclusion it is used to reach. -/
 theorem affineTargetHigherPushforwardQuasicoherent_of_forall (i : ℕ)
     (h : ∀ (U Y : AlgebraicSpaces B S hS) (g : U ⟶ Y), IsQuasiCompact B S hS g.hom →
       IsQuasiSeparated B S hS g.hom →
-      ∀ G : Modules.{u, u} B S hS U.1 U.2, G.IsQuasicoherentOnSite →
-        have := hasInjectiveResolutions_modules B S hS U.1 U.2
+      ∀ G : Modules.{u, u} B S hS U.obj U.property, G.IsQuasicoherentOnSite →
+        have := hasInjectiveResolutions_modules B S hS U.obj U.property
         (((modulePushforward B S hS g).rightDerived i).obj G).IsQuasicoherentOnSite) :
     AffineTargetHigherPushforwardQuasicoherent B S hS i :=
   fun U Y g _ hgqc hgqs G hG ↦ h U Y g hgqc hgqs G hG
@@ -122,16 +124,16 @@ development, and Stacks 0720 itself is
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_rightDerived_modulePushforward'`. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2) [F.IsQuasicoherentOnSite] (i : ℕ)
-    (h03F3 : ∀ V : SmallEtale B S hS Y.1,
+    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (i : ℕ)
+    (h03F3 : ∀ V : SmallEtale B S hS Y.obj,
       (chartBaseChangeModulePullback B S hS f V).PreservesInjectiveObjects)
     (haffine : AffineTargetHigherPushforwardQuasicoherent B S hS i) :
-    have := hasInjectiveResolutions_modules B S hS X.1 X.2
+    have := hasInjectiveResolutions_modules B S hS X.obj X.property
     (((modulePushforward B S hS f).rightDerived i).obj F).IsQuasicoherentOnSite :=
   isQuasicoherentOnSite_rightDerived_of_forall_affine_chart B S hS f hfqc hfqs F i h03F3
     fun V hV hqc hqs _ ↦
       haffine _ _ (chartBaseChangeProjection B S hS f V)
-        (isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS Y.1).obj V) hV) hqc hqs _
+        (isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS Y.obj).obj V) hV) hqc hqs _
         (isQuasicoherentOnSite_etaleModulePullback B S hS
           (chartBaseChangeInclusion B S hS f V)
           (isEtale_chartBaseChangeInclusion B S hS f V) F inferInstance)
@@ -151,16 +153,16 @@ part (3). -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_representable
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2) [F.IsQuasicoherentOnSite] (i : ℕ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (i : ℕ)
     (haffine : AffineTargetHigherPushforwardQuasicoherent B S hS i) :
-    have := hasInjectiveResolutions_modules B S hS X.1 X.2
+    have := hasInjectiveResolutions_modules B S hS X.obj X.property
     (((modulePushforward B S hS f).rightDerived i).obj F).IsQuasicoherentOnSite :=
   isQuasicoherentOnSite_rightDerived_of_chartwise_of_representable B S hS f hf F i
     fun V hV ↦
       have hpb := AlgebraicSpaces.isPullback_hom _ _ _
         (isPullback_smallBaseChangeChart B S hS f hf V)
       haffine _ _ (smallBaseChangeChartMap B S hS f hf V)
-        (isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS Y.1).obj V) hV)
+        (isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS Y.obj).obj V) hV)
         (isQuasiCompact_of_isPullback B S hS hpb hfqc)
         (isQuasiSeparated_of_isPullback B S hS hpb hfqs)
         _ (isQuasicoherentOnSite_etaleModulePullback B S hS

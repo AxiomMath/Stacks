@@ -47,7 +47,7 @@ theorem exists_ringHom_comp_eq_of_isIntegral {C A k : Type u} [CommRing C] [Comm
     (c : C →+* k) : ∃ h : A →+* k, h.comp f = c := by
   let _ : Algebra C A := f.toAlgebra
   have hp : (RingHom.ker c).IsPrime := RingHom.ker_isPrime c
-  obtain ⟨q, hq⟩ := integral_overring_surjective f hf hinj ⟨RingHom.ker c, hp⟩
+  obtain ⟨q, hq⟩ := RingHom.IsIntegral.comap_surjective (f := f) hf hinj ⟨RingHom.ker c, hp⟩
   have hcomap : q.asIdeal.comap f = RingHom.ker c := by
     simpa [PrimeSpectrum.comap_asIdeal] using congrArg PrimeSpectrum.asIdeal hq
   let cbar : (C ⧸ q.asIdeal.comap f) →+* k :=
@@ -55,7 +55,7 @@ theorem exists_ringHom_comp_eq_of_isIntegral {C A k : Type u} [CommRing C] [Comm
   let _ : Algebra (C ⧸ q.asIdeal.comap f) (A ⧸ q.asIdeal) :=
     (Ideal.quotientMap q.asIdeal f le_rfl).toAlgebra
   let _ : Algebra (C ⧸ q.asIdeal.comap f) k := cbar.toAlgebra
-  have _ : q.asIdeal.IsPrime := q.2
+  have _ : q.asIdeal.IsPrime := q.isPrime
   let _ : IsDomain (A ⧸ q.asIdeal) := Ideal.Quotient.isDomain q.asIdeal
   let _ : IsDomain (C ⧸ q.asIdeal.comap f) := Ideal.Quotient.isDomain (q.asIdeal.comap f)
   let _ : Algebra.IsIntegral (C ⧸ q.asIdeal.comap f) (A ⧸ q.asIdeal) :=

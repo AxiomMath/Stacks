@@ -88,7 +88,7 @@ abbrev evalTopRing : sliceGlobalRing O W₀ →+*
 /-- A global function of the slice, evaluated at an object `q : U ⟶ W₀`, is the restriction along
 `q` of its value at the final object. -/
 theorem evalTop_restrict (U : Over W₀) (γ : sliceGlobalRing O W₀) :
-    (O.obj.map U.hom.op).hom (evalTop O W₀ γ) = γ.1 (op U) :=
+    (O.obj.map U.hom.op).hom (evalTop O W₀ γ) = γ.val (op U) :=
   globalSectionEvalHom_naturality (toSliceTop W₀ U).op γ
 
 /-- The global function of the slice restricted from a section of `O` over `W₀`. -/

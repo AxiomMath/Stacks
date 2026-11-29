@@ -182,7 +182,7 @@ theorem mulMap_mem_map (𝔫 : Ideal Λ) (w : 𝔫 ⊗[Λ] R) :
   induction w using TensorProduct.inductionOn with
   | tmul a r =>
       rw [mulMap_tmul, Algebra.smul_def]
-      exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ a.2)
+      exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ a.property)
   | add u v hu hv => rw [map_add]; exact Ideal.add_mem _ hu hv
 
 /-- Multiplication `𝔫 ⊗ R → R` commutes with the quotient map `R → R ⧸ 𝔞`. -/
@@ -210,7 +210,7 @@ theorem mem_range_mulMap_of_mem_mul (𝔫 : Ideal Λ) (𝔞 : Ideal R) {x : R}
         rintro c _ ⟨w, ⟨u, rfl⟩, rfl⟩
         -- multiplication by `c` on `𝔞` is `Λ`-linear
         let μ : (𝔞.restrictScalars Λ) →ₗ[Λ] (𝔞.restrictScalars Λ) :=
-          { toFun := fun a => ⟨c * a, 𝔞.mul_mem_left c a.2⟩
+          { toFun := fun a => ⟨c * a, 𝔞.mul_mem_left c a.property⟩
             map_add' := fun a b => Subtype.ext (mul_add _ _ _)
             map_smul' := fun t a => Subtype.ext (by
               change c * (t • (a : R)) = t • (c * a)
@@ -297,7 +297,7 @@ theorem mulMap_lTensor_mem_mul (𝔠 : Ideal Λ) (𝔞 : Ideal R) (u : 𝔠 ⊗[
   | tmul a r =>
       simp only [LinearMap.lTensor_tmul, Submodule.subtype_apply, mulMap_tmul]
       rw [Algebra.smul_def]
-      exact Ideal.mul_mem_mul (Ideal.mem_map_of_mem _ a.2) r.2
+      exact Ideal.mul_mem_mul (Ideal.mem_map_of_mem _ a.property) r.property
   | add u v hu hv => rw [map_add, map_add]; exact Ideal.add_mem _ hu hv
 
 /-- **A flat quotient meets an extended ideal in the product.** If `R ⧸ 𝔞` is flat over `Λ`,

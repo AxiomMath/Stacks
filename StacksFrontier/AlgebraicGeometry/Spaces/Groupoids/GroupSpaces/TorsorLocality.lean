@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoproductInclusion
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoveringComparison
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.PseudoTorsors
 public import StacksFrontier.AlgebraicGeometry.Spaces.Topologies.FppfCoverings
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Base change and fppf locality of the torsor conditions

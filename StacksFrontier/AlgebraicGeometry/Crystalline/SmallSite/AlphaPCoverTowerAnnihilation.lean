@@ -108,6 +108,16 @@ any particular morphism of the crystalline theory satisfies it.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -189,7 +199,8 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 section Tower
 
 variable (S₀ : GlobalCrystallineSituation.{u})
-  [HasDerivedCategory.{w'} (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S₀;
+    HasDerivedCategory.{w'} (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})]
 
 /-- **An isomorphism satisfies `Annihilation07Q9` for `1`.**  The third term of a distinguished
 triangle whose first map is invertible is a zero object, so all of its cohomology sheaves vanish
@@ -198,7 +209,8 @@ and every scalar annihilates them.
 This is the empty stage of the tower `X' = X_n ⟶ ⋯ ⟶ X_0 = X`, whose base case in
 `AlgebraicGeometry.IsAlphaPCoverComposite` is an isomorphism and not an identity. -/
 theorem annihilation07Q9_one_of_isIso
-    {A B : DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
+    {A B : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
     (e : A ⟶ B) [IsIso e] :
     Annihilation07Q9 S₀ 1 e := by
   intro E v wE hT j
@@ -212,7 +224,8 @@ theorem annihilation07Q9_one_of_isIso
 isomorphism changes neither the cone nor therefore its cohomology sheaves; formally this is
 `...SmallSite.annihilation07Q9_comp` with the exponent `1 * q`. -/
 theorem annihilation07Q9_isIso_comp (q : ℕ)
-    {A' A B : DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
+    {A' A B : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
     (e : A' ⟶ A) [IsIso e] (α : A ⟶ B) (h : Annihilation07Q9 S₀ q α) :
     Annihilation07Q9 S₀ q (e ≫ α) := by
   have h' := annihilation07Q9_comp S₀ 1 q e α (annihilation07Q9_one_of_isIso S₀ e) h
@@ -225,7 +238,8 @@ Together with `annihilation07Q9_isIso_comp` this is what makes the chain lemma b
 against a composition functoriality stated only up to isomorphism, as
 `...SmallSite.zariskiComparison_comp` is. -/
 theorem annihilation07Q9_comp_isIso (q : ℕ)
-    {A B B' : DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
+    {A B B' : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
+      DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1})}
     (α : A ⟶ B) (e : B ⟶ B') [IsIso e] (h : Annihilation07Q9 S₀ q α) :
     Annihilation07Q9 S₀ q (α ≫ e) := by
   have h' := annihilation07Q9_comp S₀ q 1 α e h (annihilation07Q9_one_of_isIso S₀ e)
@@ -245,7 +259,8 @@ functoriality it needs in order to be pointed at `...SmallSite.derivedZariskiCom
 iterated cover is `...SmallSite.derivedZariskiComparison_comp'` of
 `SmallSite/DerivedCrisZariskiComposition.lean` — see the module documentation. -/
 theorem annihilation07Q9_chainComp (a : ℕ)
-    (Y : ℕ → DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1}))
+    (Y : haveI := instHasSheafifyOpensAddCommGrpCat S₀;
+      ℕ → DerivedCategory.Plus (Sheaf (opensTopology S₀) AddCommGrpCat.{u + 1}))
     (α : ∀ i : ℕ, Y i ⟶ Y (i + 1)) (hα : ∀ i : ℕ, Annihilation07Q9 S₀ a (α i)) (n : ℕ) :
     Annihilation07Q9 S₀ (a ^ n) (Stacks.Triangulated.chainComp Y α n) := by
   intro E v wE hT j

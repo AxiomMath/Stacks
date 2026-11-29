@@ -338,15 +338,16 @@ theorem ιModules_eq_sum_gradedSplitting {d : ℕ}
         (Stacks.Cohomology.FormalFunctions.baseIdealSheaf S.A S.I S.U.ι) (k * d) (limit F.obj)) =
       ∑ σ ∈ (Stacks.ReesAlgebra.degreeMonomials r k).attach,
         Stacks.Coherent.gradedSplittingComponentAt Ψ
-            (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2) ≫
-          sectionSmul (scalarMap S (∏ j, f j ^ (σ.1 : Fin r →₀ ℕ) j)) (limit F.obj) := by
+            (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property) ≫
+          sectionSmul (scalarMap S (∏ j, f j ^ (σ.val : Fin r →₀ ℕ) j)) (limit F.obj) := by
   rw [← hΨ k]
   refine Scheme.Modules.hom_ext _ _ fun V => ?_
   ext t
   rw [Stacks.Coherent.gradedSplittingEvalHom_app, Stacks.Coherent.gradedSplittingEval_eq]
   change _ = (∑ σ ∈ (Stacks.ReesAlgebra.degreeMonomials r k).attach,
-    Stacks.Coherent.gradedSplittingComponentAt Ψ (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2) ≫
-      sectionSmul (scalarMap S (∏ j, f j ^ (σ.1 : Fin r →₀ ℕ) j)) (limit F.obj)).val.app (op V) t
+    Stacks.Coherent.gradedSplittingComponentAt Ψ
+        (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property) ≫
+      sectionSmul (scalarMap S (∏ j, f j ^ (σ.val : Fin r →₀ ℕ) j)) (limit F.obj)).val.app (op V) t
   have happ : ∀ {κ : Type} {M : S.U.toScheme.Modules} (s : Finset κ)
       (q : κ → (M ⟶ limit F.obj)) (t' : Γ(M, V)), Scheme.Modules.Hom.app (∑ i ∈ s, q i) V t' =
         ∑ i ∈ s, Scheme.Modules.Hom.app (q i) V t' := by
@@ -358,8 +359,9 @@ theorem ιModules_eq_sum_gradedSplitting {d : ℕ}
       rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih, Scheme.Modules.Hom.add_app]
       rfl
   change _ = Scheme.Modules.Hom.app (∑ σ ∈ (Stacks.ReesAlgebra.degreeMonomials r k).attach,
-    Stacks.Coherent.gradedSplittingComponentAt Ψ (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2) ≫
-      sectionSmul (scalarMap S (∏ j, f j ^ (σ.1 : Fin r →₀ ℕ) j)) (limit F.obj)) V t
+    Stacks.Coherent.gradedSplittingComponentAt Ψ
+        (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property) ≫
+      sectionSmul (scalarMap S (∏ j, f j ^ (σ.val : Fin r →₀ ℕ) j)) (limit F.obj)) V t
   rw [happ]
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, sectionSmul_app]
@@ -523,15 +525,16 @@ theorem limKerMul_mul (n : ℕ) (c : S.A) {a : S.A} (ha : a ∈ S.I ^ (n + 1)) :
 def limMu (n : ℕ) :
     ↥(S.I ^ (n + 1)) →ₗ[S.A] (openCohomologyFunctor S 1).obj (limit F.obj) →ₗ[S.A]
       (openCohomologyFunctor S 1).obj (limKer S F n) where
-  toFun a := ((openCohomologyFunctor S 1).map (limKerMul S F n a.2)).hom
+  toFun a := ((openCohomologyFunctor S 1).map (limKerMul S F n a.property)).hom
   map_add' a b := by
-    change ((openCohomologyFunctor S 1).map (limKerMul S F n (add_mem a.2 b.2))).hom = _
+    change ((openCohomologyFunctor S 1).map
+        (limKerMul S F n (add_mem a.property b.property))).hom = _
     rw [limKerMul_add, Functor.map_add]
     rfl
   map_smul' c a := by
     ext x
     change ((openCohomologyFunctor S 1).map
-      (limKerMul S F n (Ideal.mul_mem_left _ c a.2))).hom x = c • _
+      (limKerMul S F n (Ideal.mul_mem_left _ c a.property))).hom x = c • _
     rw [limKerMul_mul, Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply,
       openCohomologyFunctor_map_sectionSmul, map_smul]
 
@@ -544,9 +547,9 @@ def limRho (l : Fin r) (n : ℕ) :
 /-- The up map of `f_l` on cohomology carries `μ_a` to `μ_{f_l a}`. -/
 theorem limRho_comp_limMu (l : Fin r) (n : ℕ) (a : ↥(S.I ^ (n + 1))) :
     (limRho S F f hfI l n).comp (limMu S F n a) = limMu S F (n + 1) ⟨f l * a, by
-      rw [pow_succ']; exact Ideal.mul_mem_mul (hfI l) a.2⟩ := by
+      rw [pow_succ']; exact Ideal.mul_mem_mul (hfI l) a.property⟩ := by
   change ((openCohomologyFunctor S 1).map (limKerUp S F f hfI l n)).hom.comp
-    ((openCohomologyFunctor S 1).map (limKerMul S F n a.2)).hom = _
+    ((openCohomologyFunctor S 1).map (limKerMul S F n a.property)).hom = _
   rw [← ModuleCat.hom_comp, ← Functor.map_comp, limKerMul_up]
   rfl
 
@@ -599,9 +602,9 @@ theorem limBoundary_tr_mem_iSup (n : ℕ)
   have hmor : limKerIncl S F (le_pred_succ_mul hd n) = ψ ≫
       ∑ σ ∈ (Stacks.ReesAlgebra.degreeMonomials r (n + 1)).attach,
         Stacks.Coherent.gradedSplittingComponentAt Ψ
-            (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2) ≫
-          limKerMul S F n (prod_pow_mem_pow S f hfI σ.1
-            (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2)) := by
+            (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property) ≫
+          limKerMul S F n (prod_pow_mem_pow S f hfI σ.val
+            (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property)) := by
     rw [← cancel_mono (kernel.ι (limπ S F n)), limKerIncl_ι, Category.assoc,
       Preadditive.sum_comp]
     simp only [Category.assoc, limKerMul_ι]
@@ -615,8 +618,8 @@ theorem limBoundary_tr_mem_iSup (n : ℕ)
   rw [LinearMap.sum_apply]
   refine Submodule.sum_mem _ fun σ _ => ?_
   rw [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
-  exact Submodule.mem_iSup_of_mem ⟨_, prod_pow_mem_pow S f hfI σ.1
-    (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2)⟩ ⟨_, rfl⟩
+  exact Submodule.mem_iSup_of_mem ⟨_, prod_pow_mem_pow S f hfI σ.val
+    (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property)⟩ ⟨_, rfl⟩
 
 include hd hfI hΨ in
 /-- **[Stacks, Tag 0EH6] applied to `H¹(U, F)`.** The kernel of `H¹(U, F) → H¹(U, F_{d-1})` lies
@@ -644,7 +647,7 @@ theorem ker_cohomology_limπ_le (x : (openCohomologyFunctor S 1).obj (limit F.ob
   refine Submodule.sum_mem _ fun σ _ => ?_
   rw [← Category.assoc, Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply,
     openCohomologyFunctor_map_sectionSmul]
-  have hσ := prod_pow_mem_pow S f hfI σ.1 (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.2)
+  have hσ := prod_pow_mem_pow S f hfI σ.val (Stacks.ReesAlgebra.mem_degreeMonomials.1 σ.property)
   rw [pow_one] at hσ
   exact Submodule.smul_mem_smul hσ Submodule.mem_top
 

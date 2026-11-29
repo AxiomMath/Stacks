@@ -172,7 +172,7 @@ include hκ in
 /-- **`Γ(V', 𝒪) = colim Γ(V'_k, 𝒪)`, injectivity**, along the system `k ↦ V'_k`. -/
 theorem exists_stage_restrict_eq_zero {k : Over k₀}
     (s : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Space.smallEtaleRingedSite B S hS (stageSpace W k).1 (stageSpace W k).2).O)))
+      (Space.smallEtaleRingedSite B S hS (stageSpace W k).obj (stageSpace W k).property).O)))
     (hs : globalSectionsRingHomSite B S hS
       (ObjectProperty.homMk (stageA W k) : limitSpace w ⟶ stageSpace W k) s = 0) :
     ∃ (k' : Over k₀) (f : k' ⟶ k), globalSectionsRingHomSite B S hS
@@ -181,7 +181,7 @@ theorem exists_stage_restrict_eq_zero {k : Over k₀}
     (fun i => hD i) s hs
   let M := (W.baseChange k.hom).toStageModel
   let f : Over.mk (g ≫ k.hom) ⟶ k := Over.homMk g
-  let φ : (stageSpace W (Over.mk (g ≫ k.hom))).1 ⟶ (M.baseChange g).Y :=
+  let φ : (stageSpace W (Over.mk (g ≫ k.hom))).obj ⟶ (M.baseChange g).Y :=
     pullback.lift (stageQ W (Over.mk (g ≫ k.hom))) (stageHom W f) (stageHom_q W f).symm
   have hφ : φ ≫ M.baseChangeHom g = stageHom W f := pullback.lift_snd _ _ _
   refine ⟨Over.mk (g ≫ k.hom), f, ?_⟩
@@ -319,7 +319,7 @@ theorem limit_torsion :
         ∀ x ∈ limitIdeal (κ := κ) I₀ ^ N, x * a = 0) ∧
       ∀ s : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (Space.smallEtaleRingedSite B S hS (limitSpace w).1 (limitSpace w).2).O)),
+            (Space.smallEtaleRingedSite B S hS (limitSpace w).obj (limitSpace w).property).O)),
         ∀ x ∈ limitIdeal (κ := κ) I₀ ^ N,
           pullbackRingHom B κ.pt.obj (spaceHom κ.pt.obj (limitP w)) x * s ∈
             (pullbackRingHom B κ.pt.obj (spaceHom κ.pt.obj (limitP w))).range :=
@@ -334,7 +334,7 @@ theorem stage_torsion (k : Over k₀) :
         ∀ x ∈ stageIdeal I₀ k ^ N, x * a = 0) ∧
       ∀ s : ↥(Stacks.Cohomology.SiteModules.GlobalSectionRing
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            (Space.smallEtaleRingedSite B S hS (stageSpace W k).1 (stageSpace W k).2).O)),
+            (Space.smallEtaleRingedSite B S hS (stageSpace W k).obj (stageSpace W k).property).O)),
         ∀ x ∈ stageIdeal I₀ k ^ N,
           pullbackRingHom B (D.obj k.left).obj (spaceHom _ (stageQ W k)) x * s ∈
             (pullbackRingHom B (D.obj k.left).obj (spaceHom _ (stageQ W k))).range :=
@@ -345,7 +345,7 @@ omit [IsCofiltered I] hD in
 quasi-compact. -/
 theorem limit_hqc (n : ℕ) :
     IsQuasiCompactSpace B S hS (fibreSpace κ.pt.obj (limitIdeal (κ := κ) I₀)
-      (spaceHom κ.pt.obj (limitP w)) n).1 :=
+      (spaceHom κ.pt.obj (limitP w)) n).obj :=
   isQuasiCompactSpace_fibreSpace _ _ _ w.isProper_p n
 
 
@@ -353,7 +353,7 @@ omit [IsCofiltered I] hpt in
 /-- Every fibre space of `spaceHom _ (stageQ W k)` along `stageIdeal I₀ k` is quasi-compact. -/
 theorem stage_hqc (k : Over k₀) (n : ℕ) :
     IsQuasiCompactSpace B S hS (fibreSpace (D.obj k.left).obj (stageIdeal I₀ k)
-      (spaceHom _ (stageQ W k)) n).1 :=
+      (spaceHom _ (stageQ W k)) n).obj :=
   isQuasiCompactSpace_fibreSpace _ _ _ (isProper_stageQ W k) n
 
 include hκ hZI₀ in

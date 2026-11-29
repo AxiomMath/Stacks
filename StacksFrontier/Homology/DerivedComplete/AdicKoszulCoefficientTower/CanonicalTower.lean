@@ -261,7 +261,7 @@ private theorem tensorKoszulCoordinate_basis_ne
     (coefficient : CochainComplex (ModuleCat.{u} A) ℤ) (totalDegree : ℤ) (exteriorDegree : ℕ)
     (survives : CutoffLE cutoff (some (-(exteriorDegree : ℤ))))
     (target : KoszulBasis rank exteriorDegree) (source : Finset (Fin rank))
-    (different : source ≠ target.1) (element : coefficient.X (totalDegree + source.card)) :
+    (different : source ≠ target.val) (element : coefficient.X (totalDegree + source.card)) :
     tensorKoszulCoordinate family cutoff power coefficient totalDegree exteriorDegree survives
       target
         (HomologicalComplex.ιTensorObj coefficient (standardKoszulStage family cutoff power)
@@ -762,7 +762,6 @@ public instance coefficientKoszulFiltration_map_quasiIso {r : ℕ} (f : Fin r �
           standardKoszulTransition (fun a ↦ (ULift.up (f a) : ULift.{v} A)) none m n hmn) :=
   ((canonicalFormulaLaws f).2 (canonicalFormulaLaws f).1).comparison_transition none m n hmn K
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The transition on the graded quotient is the diagonal product of the scalars in its subset. -/
 @[reassoc] public theorem coefficientKoszulGradedPieceIso_transition {r : ℕ} (f : Fin r → A)
     (p : ℤ) (hp : p ≤ 0) (n : ℕ) (K : CochainComplex (ModuleCat.{v} A) ℤ) :
@@ -774,13 +773,13 @@ set_option backward.isDefEq.respectTransparency false in
           (((coefficientKoszulFiltration f p).obj K).map
             (show (⟨n + 1⟩ : ℕᵒᵖ) ⟶ ⟨n⟩ from (homOfLE (Nat.le_succ n)).op))
           (((coefficientKoszulFiltrationStep f p).app K).naturality
-            (show (⟨n + 1⟩ : ℕᵒᵖ) ⟶ ⟨n⟩ from (homOfLE (Nat.le_succ n)).op)).symm ≫
+            (show (⟨n + 1⟩ : ℕᵒᵖ) ⟶ ⟨n⟩ from (homOfLE (Nat.le_succ n)).op)) ≫
         (coefficientKoszulGradedPieceIso f p hp n K).hom =
       (coefficientKoszulGradedPieceIso f p hp (n + 1) K).hom ≫
         coefficientKoszulGradedTransition f p K := by
   dsimp only [coefficientKoszulGradedPieceIso, asIso_hom, FormulaLaws.gradedMap]
   apply cokernel.map_desc
-  exact (((canonicalFormulaLaws f).2 (canonicalFormulaLaws f).1).graded_transition p hp n K).symm
+  exact ((canonicalFormulaLaws f).2 (canonicalFormulaLaws f).1).graded_transition p hp n K
 
 end KoszulCoefficientTower
 

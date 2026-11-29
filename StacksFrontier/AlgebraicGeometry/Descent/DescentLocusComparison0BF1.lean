@@ -124,10 +124,11 @@ theorem eq_of_isFiniteLocallyFreeOfRank {Y : Scheme.{u}} (M : Y.Modules) (y : Y)
 /-- **An invertible module isomorphic to a finite free module on a nonempty scheme is trivial.**
 -/
 theorem nonempty_iso_unit_of_iso_free {Y : Scheme.{u}} (y : Y) (M : Y.Modules)
-    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M] {I : Type u} [Finite I]
+    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
+        M] {I : Type u} [Finite I]
     (e : M ≅ _root_.SheafOfModules.free (R := Y.ringCatSheaf) I) :
     Nonempty (M ≅ _root_.SheafOfModules.unit Y.ringCatSheaf) := by
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ inferInstance
   have hI : Nat.card I = 1 := by
     have h1 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1 := inferInstance
@@ -220,9 +221,9 @@ theorem exists_free_of_descendsFromBase {X S T : Scheme.{u}} (f : X ⟶ S) (E : 
 
 /-- An invertible module on a scheme flat over a base is flat over that base. -/
 theorem isFlatOver_of_isInvertible {Y Z : Scheme.{u}} (h : Y ⟶ Z) [Flat h] (M : Y.Modules)
-    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M] :
+    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M] :
     IsFlatOver h.toLRSHom.toShHom M := by
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ inferInstance
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} M :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M 1
@@ -258,7 +259,7 @@ theorem exists_open_descendsFromBase_iff {X X' S : Scheme.{u}} (f : X ⟶ S) (f'
     [Flat f'] [IsProper f'] (hfp' : FinitePresentation f')
     (hfO' : ∀ {T : Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f' a).toLRSHom.toShHom))
-    (L : X.Modules) [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    (L : X.Modules) [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (s : S) (hs : DescendsFromBase f L (S.fromSpecResidueField s))
     (hH1 : Function.Injective (Stacks.Cohomology.moduleCohomologyPullbackMap
       (pullback.map f' (S.fromSpecResidueField s) f (S.fromSpecResidueField s) i (𝟙 _) (𝟙 _)
@@ -473,7 +474,7 @@ theorem IsDescentLocus.exists_open_factorsThrough_iff {X X' S : Scheme.{u}} {f :
     [Flat f'] [IsProper f'] (hfp' : FinitePresentation f')
     (hfO' : ∀ {T : Scheme.{u}} (a : T ⟶ S),
       IsIso (structureSheafHom (pullback.snd f' a).toLRSHom.toShHom))
-    {L : X.Modules} [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    {L : X.Modules} [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     {Z Z' : Over S} (hZ : IsDescentLocus f L Z)
     (hZ' : IsDescentLocus f' ((Scheme.Modules.pullback i).obj L) Z') (s : S)
     (hs : ∃ h : Spec (S.residueField s) ⟶ Z.left, h ≫ Z.hom = S.fromSpecResidueField s)

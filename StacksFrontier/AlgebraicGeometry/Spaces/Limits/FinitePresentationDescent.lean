@@ -173,8 +173,6 @@ private instance (priority := high) bigFppfPresheafHasPullback
     {X Y Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasPullback f g := HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Cospan-shaped limits of presheaves on the site (instance search times out without this
 shortcut). -/
 instance (priority := high) bigFppfPresheafHasLimitsOfShapeCospan_finitePresentationDescent
@@ -190,8 +188,6 @@ instance (priority := high) bigFppfPresheafHasLimitCospan_finitePresentationDesc
     HasLimit F :=
   HasLimitsOfShape.has_limit F
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Small products of presheaves on the site (instance search times out without this
 shortcut). -/
 instance (priority := high) bigFppfPresheafHasLimitsOfShapeDiscrete_finitePresentationDescent
@@ -2017,7 +2013,7 @@ private theorem essentiallySmall_boundedSchemes (κ : Cardinal.{u}) :
     apply Q.prop_of_isColimit (Scheme.AffineZariskiSite.isColimitCocone X)
     intro U
     apply P.le_colimitsCardinalClosure μ
-    exact ⟨_, (X.mk_sections_le_size ⟨U.1, U.2⟩).trans hX.le, ⟨Iso.refl _⟩⟩
+    exact ⟨_, (X.mk_sections_le_size ⟨U.val, U.property⟩).trans hX.le, ⟨Iso.refl _⟩⟩
   let : ObjectProperty.EssentiallySmall.{u} (AlgebraicGeometry.schemeSizeBelow κ) :=
     ObjectProperty.EssentiallySmall.of_le hPQ
   infer_instance

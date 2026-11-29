@@ -395,7 +395,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
     intro hg0
     obtain ⟨Ua, hUa, hvUa⟩ : ∃ Ua : Vs.Opens, IsAffineOpen Ua ∧ vξ ∈ Ua := by
       obtain ⟨-, ⟨Wa, hWa, rfl⟩, hvWa, -⟩ := Vs.isBasis_affineOpens.exists_subset_of_mem_open
-        (show vξ ∈ (⊤ : Vs.Opens) from trivial) (⊤ : Vs.Opens).2
+        (show vξ ∈ (⊤ : Vs.Opens) from trivial) (⊤ : Vs.Opens).is_open'
       exact ⟨Wa, hWa, hvWa⟩
     have h := hg Ua hUa (⟨vξ, hvUa⟩ : Ua)
     rw [hg0, map_zero] at h
@@ -438,7 +438,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
     obtain ⟨himg, hdeg⟩ := (properCycleMult_ne_zero_iff D sW hW sW' hW' q Z Z').1
       (right_ne_zero_of_mul hZ)
     have hδeq := deltaDimension_closureImage_of_properCycleDegree_ne_zero D sW hW sW' hW' q hdeg
-    have hδZ : deltaDimension D sW Z = k := c.2.2 Z hcZ
+    have hδZ : deltaDimension D sW Z = k := c.property.2 Z hcZ
     have hζ : Z'.ambientGenericPoint D.site D.base D.base_mem =
         pointsMap D.site D.base D.base_mem W q
           (Z.ambientGenericPoint D.site D.base D.base_mem) := by
@@ -493,7 +493,7 @@ theorem properCyclePushforward_eq_zero_of_deltaValue_drop
   by_cases hvg : v = _root_.genericPoint Vs
   · have hcZ : (c : IntegralClosedSubspace D.site D.base D.base_mem W → ℤ) (Φ v) = 0 := by
       by_contra hne
-      have h1 := c.2.2 (Φ v) hne
+      have h1 := c.property.2 (Φ v) hne
       have h2 : deltaDimension D sW (Φ v) = k + 1 := by
         change D.deltaValue sW ((Φ v).ambientGenericPoint D.site D.base D.base_mem) = _
         rw [hzZ, hvg, hgV]

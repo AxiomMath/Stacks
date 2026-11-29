@@ -71,8 +71,7 @@ open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 variable {X Y Z : RingedSpace.{u, u}}
 
@@ -164,8 +163,7 @@ open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 private theorem chase_square {C : Type*} [Category C]
     {A₀ B₀ B₁ T₁ A₁ V R A₂ V' R' A₃ A₄ B₄ A₅ B₅ : C}
@@ -258,8 +256,7 @@ open Stacks.Cohomology.DerivedBaseChange Stacks.Cohomology.BaseChangeCover
 open Stacks.Cohomology.DerivedBaseChangeComparison
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 

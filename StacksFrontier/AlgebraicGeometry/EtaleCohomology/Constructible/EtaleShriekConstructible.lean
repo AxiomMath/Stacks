@@ -152,9 +152,9 @@ public theorem isConstructibleSetSheaf_sheafifiedYoneda (B : BigEtaleSite.{u}) (
       ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
   classical
   obtain ⟨P, hP, hc, hstrata⟩ := hstrat
-  choose T i himm hrange hfin het using fun s : {S : Set X.obj // S ∈ P} => hstrata s.1 s.2
+  choose T i himm hrange hfin het using fun s : {S : Set X.obj // S ∈ P} => hstrata s.val s.property
   refine isConstructibleFiniteSheaf_of_constructible_immersion_cover B X _ T i himm
-    (fun s => (hrange s).symm ▸ hc s.1 s.2) ?_ ?_
+    (fun s => (hrange s).symm ▸ hc s.val s.property) ?_ ?_
   · ext x
     refine ⟨fun _ => ?_, fun _ => Set.mem_univ _⟩
     obtain ⟨S, ⟨hS, hx⟩, -⟩ := hP.1.2 x

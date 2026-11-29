@@ -80,6 +80,10 @@ Nothing in this module carries a `@[stacks]` attribute.
 * [Stacks Project, Tag 0FZE](https://stacks.math.columbia.edu/tag/0FZE)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
@@ -94,8 +98,6 @@ namespace Crystalline
 attribute [local instance] monoidalCategorySchemeModules braidedCategorySchemeModules
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  CategoryTheory.sheafCompose TopCat.Sheaf AlgebraicGeometry.SheafedSpace.sheaf
-  TopCat.Presheaf.IsSheaf
 
 variable (T : DividedPowerScheme.{u}) (Y : Scheme.{u}) (f : T.scheme ⟶ Y) (N : T.scheme.Modules)
 
@@ -217,7 +219,8 @@ theorem inlSheaf_whiskerRight_comp_projectionFormulaMap :
               ((SheafOfModules.unit
               (Stacks.RingedSpace.structureRingSheaf T.scheme.toRingedSpace))).val (N).val)) W
                   (r ⊗ₜ x)))
-  rw [a1, a2, a3, a4, a5, hsharp]
+  simp only [a1, a2, a3, a4, a5, hsharp]
+  exact rfl
 
 /-- **The projection-formula map at the first-order universal thickening, on the summand
 `N ⊗_{𝒪_T} 𝒪_T`.**  The comorphism `g ↦ (g, 0)` of `p₀`, tensored on the left with `N` and

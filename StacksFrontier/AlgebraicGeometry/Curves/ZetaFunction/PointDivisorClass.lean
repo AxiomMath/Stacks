@@ -113,7 +113,7 @@ abbrev ClosedPoint (C : Scheme.{u}) : Type u := {x : C // IsClosed ({x} : Set C)
 
 /-- The ideal sheaf of the reduced closed subscheme on a closed point. -/
 def pointIdeal (x : ClosedPoint C) : C.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal (⟨{x.1}, x.2⟩ : Closeds C)
+  Scheme.IdealSheafData.vanishingIdeal (⟨{x.val}, x.property⟩ : Closeds C)
 
 omit [IsAlgClosed Ω] [IsProper g] in
 include g in
@@ -121,8 +121,8 @@ include g in
 theorem isEffectiveCartierDivisor_pointIdeal (x : ClosedPoint C) :
     Stacks.Divisors.IsEffectiveCartierDivisor (pointIdeal x) := by
   have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian g
-  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g x.2
-  exact isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing x.2
+  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed Ω g x.property
+  exact isEffectiveCartierDivisor_vanishingIdeal_of_isDiscreteValuationRing x.property
 
 /-- The class `[x]` in `Pic(C)` of a closed point. -/
 def pointClass (x : ClosedPoint C) : Stacks.Picard.ofScheme C :=
@@ -193,39 +193,39 @@ theorem picardDegree_divisorClass (D : ClosedPoint C →₀ ℤ) :
 
 /-- An automorphism of `C` permutes the closed points. -/
 def closedPointPerm (Ψ : C ≅ C) : Equiv.Perm (ClosedPoint C) where
-  toFun x := ⟨Ψ.hom.base x.1, by
-    have := Ψ.hom.homeomorph.isClosedMap _ x.2
+  toFun x := ⟨Ψ.hom.base x.val, by
+    have := Ψ.hom.homeomorph.isClosedMap _ x.property
     simpa [Set.image_singleton] using this⟩
-  invFun x := ⟨Ψ.inv.base x.1, by
-    have := Ψ.inv.homeomorph.isClosedMap _ x.2
+  invFun x := ⟨Ψ.inv.base x.val, by
+    have := Ψ.inv.homeomorph.isClosedMap _ x.property
     simpa [Set.image_singleton] using this⟩
   left_inv x := Subtype.ext (by
-    change (Ψ.hom ≫ Ψ.inv).base x.1 = x.1
+    change (Ψ.hom ≫ Ψ.inv).base x.val = x.val
     rw [Ψ.hom_inv_id]; rfl)
   right_inv x := Subtype.ext (by
-    change (Ψ.inv ≫ Ψ.hom).base x.1 = x.1
+    change (Ψ.inv ≫ Ψ.hom).base x.val = x.val
     rw [Ψ.inv_hom_id]; rfl)
 
 /-- The permutation `closedPointPerm Ψ` sends a closed point `x` to `Ψ x`. -/
 @[simp]
 theorem closedPointPerm_apply_val (Ψ : C ≅ C) (x : ClosedPoint C) :
-    (closedPointPerm Ψ x).1 = Ψ.hom.base x.1 := rfl
+    (closedPointPerm Ψ x).val = Ψ.hom.base x.val := rfl
 
 /-- The inverse of `closedPointPerm Ψ` sends a closed point `x` to `Ψ⁻¹ x`. -/
 @[simp]
 theorem closedPointPerm_symm_apply_val (Ψ : C ≅ C) (x : ClosedPoint C) :
-    ((closedPointPerm Ψ).symm x).1 = Ψ.inv.base x.1 := rfl
+    ((closedPointPerm Ψ).symm x).val = Ψ.inv.base x.val := rfl
 
 /-- The scheme-theoretic inverse image of a reduced closed point along an automorphism is the
 reduced closed point `Ψ⁻¹ x`. -/
 theorem pointIdeal_comap (Ψ : C ≅ C) (x : ClosedPoint C) :
     (pointIdeal x).comap Ψ.hom = pointIdeal ((closedPointPerm Ψ).symm x) := by
-  have key := Stacks.Chow.comap_vanishingIdeal_closure_singleton_of_isIso Ψ.hom (Ψ.inv.base x.1)
-  have hx : Ψ.hom.base (Ψ.inv.base x.1) = x.1 := by
-    change (Ψ.inv ≫ Ψ.hom).base x.1 = x.1
+  have key := Stacks.Chow.comap_vanishingIdeal_closure_singleton_of_isIso Ψ.hom (Ψ.inv.base x.val)
+  have hx : Ψ.hom.base (Ψ.inv.base x.val) = x.val := by
+    change (Ψ.inv ≫ Ψ.hom).base x.val = x.val
     rw [Ψ.inv_hom_id]; rfl
-  have hcl (y : ClosedPoint C) : Closeds.closure ({y.1} : Set C) = ⟨{y.1}, y.2⟩ :=
-    Closeds.ext y.2.closure_eq
+  have hcl (y : ClosedPoint C) : Closeds.closure ({y.val} : Set C) = ⟨{y.val}, y.property⟩ :=
+    Closeds.ext y.property.closure_eq
   rw [hx, hcl x] at key
   exact key.trans (congrArg _ (hcl ((closedPointPerm Ψ).symm x)))
 

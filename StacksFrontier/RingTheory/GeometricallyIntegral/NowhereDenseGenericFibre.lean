@@ -161,8 +161,8 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
     ∃ W : Set Y, IsOpen W ∧ W.Nonempty ∧ ∀ y ∈ W, IsNowhereDense ((f.fiberι y) ⁻¹' Z) := by
   obtain ⟨U, V, hU, hV, hflatF, hfpF, hflatG, hfpG⟩ :=
     exists_dense_opens_flat_source_and_closed f Z hZ
-  have hηU : η ∈ U := hη.mem_of_isOpen_of_dense U.2 hU
-  have hηV : η ∈ V := hη.mem_of_isOpen_of_dense V.2 hV
+  have hηU : η ∈ U := hη.mem_of_isOpen_of_dense U.is_open' hU
+  have hηV : η ∈ V := hη.mem_of_isOpen_of_dense V.is_open' hV
   let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨Z, hZ⟩
   let i : I.subscheme ⟶ X := I.subschemeι
   let g : I.subscheme ⟶ Y := i ≫ f
@@ -190,7 +190,7 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
   have : LocallyOfFinitePresentation fU := by rw [hfacF]; infer_instance
   have : Flat gV := by rw [hfacG]; infer_instance
   have : LocallyOfFinitePresentation gV := by rw [hfacG]; infer_instance
-  refine ⟨(U : Set Y) ∩ (V : Set Y), U.2.inter V.2, ⟨η, Set.mem_inter hηU hηV⟩, ?_⟩
+  refine ⟨(U : Set Y) ∩ (V : Set Y), U.is_open'.inter V.is_open', ⟨η, Set.mem_inter hηU hηV⟩, ?_⟩
   intro y hy
   obtain ⟨hyU, hyV⟩ := hy
   let A : Set (f.fiber y) := (f.fiberι y) ⁻¹' Z
@@ -418,14 +418,14 @@ theorem exists_open_isNowhereDense_fiber_of_isReduced {X Y : Scheme.{u}} (f : X 
   let c : genericPoints (f.fiber (f xη)) := genericPoints.ofComponent ⟨C, hC⟩
   obtain ⟨O, hO, hOne, hOC⟩ :=
     NoetherianSpace.exists_isOpen_nonempty_subset_irreducibleComponent
-      (closure ({c.1} : Set (f.fiber (f xη)))) c.2
-  have hc : closure ({c.1} : Set (f.fiber (f xη))) = C :=
+      (closure ({c.val} : Set (f.fiber (f xη)))) c.property
+  have hc : closure ({c.val} : Set (f.fiber (f xη))) = C :=
     (genericPoints.isGenericPoint_ofComponent ⟨C, hC⟩).def
   have hOA : O ⊆ (f.fiberι (f xη)) ⁻¹' Z := by
     rw [← hc] at hCsubsetZ
     exact hOC.trans hCsubsetZ
   obtain ⟨z, hz⟩ := hOne
-  refine (Set.nonempty_iff_ne_empty.mp ⟨z, (hO.subset_interior_iff.mpr hOA) hz⟩) ?_
+  refine (Set.ne_empty_iff_nonempty.mpr ⟨z, (hO.subset_interior_iff.mpr hOA) hz⟩) ?_
   have hηZ' := isNowhereDense_fiberι_preimage_congr f η (f xη) hxηbase.symm Z hηZ
   rw [IsNowhereDense, (hZ.preimage (f.fiberι (f xη)).continuous).closure_eq] at hηZ'
   exact hηZ'

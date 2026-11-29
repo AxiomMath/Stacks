@@ -131,7 +131,7 @@ private theorem isFiniteLocallyFreeOfRank_of_isPullback_of_isAffine {U U' V V' :
   algebraize [i.appTop.hom, ψ'.appTop.hom, ψ.appTop.hom, j.appTop.hom,
     ψ.appTop.hom.comp i.appTop.hom]
   have : IsScalarTower ↑Γ(V', ⊤) ↑Γ(U', ⊤) ↑Γ(U, ⊤) :=
-    .of_algebraMap_eq' <| congr($(hpush.1.1).hom)
+    .of_algebraMap_eq' <| congr($(hpush.toCommSq.w).hom)
   have : Algebra.IsPushout ↑Γ(V', ⊤) ↑Γ(V, ⊤) ↑Γ(U', ⊤) ↑Γ(U, ⊤) :=
     CommRingCat.isPushout_iff_isPushout.mp hpush
   have : Module.Finite ↑Γ(V', ⊤) ↑Γ(U', ⊤) := ψ'.finite_appTop

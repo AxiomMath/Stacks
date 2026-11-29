@@ -71,7 +71,7 @@ open CategoryTheory AlgebraicGeometry
 
 namespace Stacks.ResolutionOfSurfaces.CartierDescent
 
-variable {S : Scheme.{u}} {ℐ : S.IdealSheafData} {U : S.affineOpens} {a : Γ(S, U.1)}
+variable {S : Scheme.{u}} {ℐ : S.IdealSheafData} {U : S.affineOpens} {a : Γ(S, U.val)}
   (ha : a ∈ ℐ.ideal U)
 
 /-- **An affine chart of a blowup induces an isomorphism on every local ring**, being an open

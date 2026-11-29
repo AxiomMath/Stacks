@@ -101,7 +101,7 @@ theorem isEmpty_blowUp_vanishingIdeal_of_forall_eq {X : Scheme.{u}} (x : X)
   refine ⟨fun y => ?_⟩
   let Z : irreducibleComponents (blowUp I) :=
     ⟨irreducibleComponent y, irreducibleComponent_mem_irreducibleComponents y⟩
-  have hmaps := (bijOn_genericPoints_blowUpToBase I).mapsTo (genericPoints.ofComponent Z).2
+  have hmaps := (bijOn_genericPoints_blowUpToBase I).mapsTo (genericPoints.ofComponent Z).property
   refine hmaps.2 (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr ?_)
   change _ ∈ (I.support : Set X)
   rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
@@ -149,7 +149,7 @@ theorem isEmpty_pullback_complement_of_isOpen {i : Fin D.n}
   rw [D.eq_closedPoint_of_isOpen hi
     (pullback.snd D.complement.ι (D.S.fromSpecStalk (D.points i)) z),
     Scheme.fromSpecStalk_closedPoint] at hc
-  exact (pullback.fst D.complement.ι (D.S.fromSpecStalk (D.points i)) z).2 ⟨i, hc.symm⟩
+  exact (pullback.fst D.complement.ι (D.S.fromSpecStalk (D.points i)) z).property ⟨i, hc.symm⟩
 
 /-- **Tag 0BFZ fails without normality.** Suppose every distinguished point is isolated, there
 is at least one of them, and the open complement `U` is not normal. Then the open immersion
@@ -167,7 +167,7 @@ theorem not_factorsAsNormalizedPointBlowups_complementObject (hn : 0 < D.n)
     have hfac : e.hom = D.complement.ι := by
       change e.hom ≫ 𝟙 _ = D.complement.ι at he
       simpa using he
-    have hmem := (e.inv (D.points ⟨0, hn⟩)).2
+    have hmem := (e.inv (D.points ⟨0, hn⟩)).property
     have h1 : e.hom (e.inv (D.points ⟨0, hn⟩)) = D.points ⟨0, hn⟩ := by
       change (e.inv ≫ e.hom) (D.points ⟨0, hn⟩) = _
       rw [e.inv_hom_id]
@@ -502,7 +502,7 @@ theorem exists_normalizedPointBlowupChain_lift [IsNormal D.S]
         (fun y => by
           rw [hpx]
           intro hy
-          exact y.2 ⟨i, hy.symm⟩)
+          exact y.property ⟨i, hy.symm⟩)
       exact ⟨e₁ ≪≫ eU⟩
 
 /-- The converse of Tag 0BFZ before the comparison: sequences of normalized blowups of the

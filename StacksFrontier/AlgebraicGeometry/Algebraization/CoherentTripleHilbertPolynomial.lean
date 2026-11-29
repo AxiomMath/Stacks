@@ -147,7 +147,7 @@ public theorem CoherentTriple.eulerCharacteristic_eq_of_hom {A : Type u} [CommRi
   have ek : kernel (P.ofHom φ).closedFibreMap ≅ kernel P.closedFibreMap :=
     kernelIsoOfEq hmap ≪≫ kernelCompMono P.closedFibreMap _
   have ec : cokernel (P.ofHom φ).closedFibreMap ≅ cokernel P.closedFibreMap :=
-    cokernelIsoOfEq hmap ≪≫ cokernelCompIsIso P.closedFibreMap _
+    cokernelIsoOfEq hmap ≪≫ cokernelCompIsIso _ P.closedFibreMap
   unfold PreparedExtension.eulerCharacteristic
   rw [ModuleCat.length_eq_of_iso ek, ModuleCat.length_eq_of_iso ec]
 
@@ -178,7 +178,7 @@ public instance isQuasiAffine_puncturedSpectrum (A : Type u) [CommRing A] [IsLoc
   have : NoetherianSpace (PrimeSpectrum A) := inferInstance
   have : CompactSpace (Stacks.Divisors.puncturedSpectrum A).toScheme :=
     @NoetherianSpace.compactSpace _ _
-      (NoetherianSpace.set ((Stacks.Divisors.puncturedSpectrum A).1 : Set (PrimeSpectrum A)))
+      (NoetherianSpace.set ((Stacks.Divisors.puncturedSpectrum A).carrier : Set (PrimeSpectrum A)))
   exact Scheme.IsQuasiAffine.of_isImmersion (Stacks.Divisors.puncturedSpectrum A).ι
 
 /-- **An invertible coherent triple**: a coherent triple whose module on the punctured spectrum

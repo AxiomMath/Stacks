@@ -211,7 +211,7 @@ theorem finrank_le_of_isPullback_of_isFinite {T V P : Scheme.{u}} {K : Type u} [
   algebraize [π.appTop.hom, c.appTop.hom, fst.appTop.hom, snd.appTop.hom,
     snd.appTop.hom.comp c.appTop.hom]
   have htower : IsScalarTower ↑Γ(V, ⊤) ↑Γ(T, ⊤) ↑Γ(P, ⊤) :=
-    .of_algebraMap_eq' (congrArg CommRingCat.Hom.hom hpush.1.1)
+    .of_algebraMap_eq' (congrArg CommRingCat.Hom.hom hpush.toCommSq.w)
   have hpush' : Algebra.IsPushout ↑Γ(V, ⊤) ↑Γ(Spec (.of K), ⊤) ↑Γ(T, ⊤) ↑Γ(P, ⊤) :=
     CommRingCat.isPushout_iff_isPushout.mp hpush
   set e := (Algebra.IsPushout.equiv ↑Γ(V, ⊤) ↑Γ(Spec (.of K), ⊤) ↑Γ(T, ⊤)
@@ -350,9 +350,9 @@ private noncomputable def affinePair {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
 
 /-- The open cover of the source by the chosen affine neighbourhoods. -/
 private noncomputable def affinePairCover {X Y : Scheme.{u}} (f : X ⟶ Y) : X.OpenCover :=
-  Scheme.Cover.mkOfCovers (J := X) (obj := fun x => (affinePair f x).1.1.toScheme)
-    (map := fun x => (affinePair f x).1.1.ι)
-    (fun x => ⟨x, ⟨x, (affinePair f x).2.2.2.1⟩, rfl⟩)
+  Scheme.Cover.mkOfCovers (J := X) (obj := fun x => (affinePair f x).val.1.toScheme)
+    (map := fun x => (affinePair f x).val.1.ι)
+    (fun x => ⟨x, ⟨x, (affinePair f x).property.2.2.1⟩, rfl⟩)
 
 /-- The `i`-th member of the open cover of a pullback induced by an open cover of the left factor
 lies over the right factor through the second projection of the corresponding pullback. -/
@@ -447,9 +447,9 @@ theorem hasUniversallyBoundedFibers_of_locallyQuasiFinite {X Y : Scheme.{u}} (f 
           ((Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
         Module.Finite K ↑Γ(W, ⊤) ∧ Module.finrank K ↑Γ(W, ⊤) ≤ m := fun i =>
     exists_finrank_fibre_bound_of_affine_pair f
-      (affinePair f ((affinePairCover f).idx i.1)).2.1
-      (affinePair f ((affinePairCover f).idx i.1)).2.2.1
-      (affinePair f ((affinePairCover f).idx i.1)).2.2.2.2
+      (affinePair f ((affinePairCover f).idx i.val)).property.1
+      (affinePair f ((affinePairCover f).idx i.val)).property.2.1
+      (affinePair f ((affinePairCover f).idx i.val)).property.2.2.2
   exact ⟨(∑ i, (hbound i).choose : ℕ), boundsFiberDegrees_of_openCover_of_finrank_le f
     (affinePairCover f).finiteSubcover (fun i => (hbound i).choose)
     fun i => (hbound i).choose_spec⟩

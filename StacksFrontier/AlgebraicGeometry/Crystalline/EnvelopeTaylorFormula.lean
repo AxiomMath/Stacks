@@ -46,6 +46,13 @@ with `P → E → E⟨t⟩`.  The coefficients of `σ(a)` in the basis of divide
 * [Stacks Project, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -131,14 +138,14 @@ theorem exists_envelope_dpMorphism (C : DividedPowerRing.{u})
   have hq : E.homEquiv C a q = t := by
     rw [hqdef]
     exact (E.homEquiv C a).apply_symm_apply t
-  have hqalg : q.1.toRingHom.comp E.algebraMap.toRingHom =
+  have hqalg : q.val.toRingHom.comp E.algebraMap.toRingHom =
       MvPolynomial.eval₂Hom a.toRingHom v := by
     have hval := E.homEquiv_apply C a q
     rw [hq] at hval
     exact (congrArg IdealPair.Hom.toRingHom hval).symm
-  refine ⟨q.1, q.2, fun i => ?_⟩
+  refine ⟨q.val, q.property, fun i => ?_⟩
   have h3 := congrArg (fun r : MvPolynomial ι A →+* C => r (MvPolynomial.X i)) hqalg
-  have h4 : q.1 (E.algebraMap.toRingHom (MvPolynomial.X i)) = v i := by simpa using h3
+  have h4 : q.val (E.algebraMap.toRingHom (MvPolynomial.X i)) = v i := by simpa using h3
   exact h4
 
 /-- **The compatibility the universal property of `E` asks for is automatic for values

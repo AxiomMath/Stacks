@@ -146,7 +146,7 @@ theorem isIso_koszulCechComplexMap_comp_cechAugmentation_f_zero
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] (n : ℕ) :
     IsIso ((koszulCechComplexMap X f n ≫ cechAugmentation X f).f 0) := by
   have hι : IsIso (termι (koszulPowerFunctor X f n) (default : Idx r (0 : ℤ))) := by
-    refine ⟨⟨Pi.π (fun T : Idx r (0 : ℤ) => (koszulPowerFunctor X f n).obj T.1) default,
+    refine ⟨⟨Pi.π (fun T : Idx r (0 : ℤ) => (koszulPowerFunctor X f n).obj T.val) default,
       termι_comp_π_self _ _, ?_⟩⟩
     have h := π_comp_termι_sum (koszulPowerFunctor X f n) (p := (0 : ℤ))
     rwa [Fintype.sum_unique] at h

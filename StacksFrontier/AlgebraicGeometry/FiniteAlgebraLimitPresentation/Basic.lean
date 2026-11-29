@@ -249,33 +249,41 @@ noncomputable def affineSectionsIso (E : AffineAlgebraAntiEquivalence.{u})
       ((congrArg ((Y.unop.obj.hom ⁻¹ᵁ U).topIso.hom ≫ ·) inner).trans
         (Category.assoc _ _ _).symm))
 
+/-- The restriction of sheaves of commutative rings on `X` to presheaves on the affine opens of
+`X`. A definition, not a `let` in `isColimit_of_affineSections`: instance search then finds that
+it reflects colimits from `Full` and `Faithful`, instead of unfolding it to a composite. -/
+def affineOpensRestriction (X : Scheme.{u}) :
+    TopCat.Sheaf CommRingCat X ⥤
+      ((InducedCategory X.Opens (Subtype.val : X.affineOpens → X.Opens))ᵒᵖ ⥤ CommRingCat) :=
+  sheafToPresheaf _ _ ⋙ (Functor.whiskeringLeft _ _ _).obj (inducedFunctor _).op
+
 /-- A cocone of sheaves of rings is colimiting as soon as it is colimiting on the sections over
 every affine open, because the affine opens form a basis. -/
 noncomputable def isColimit_of_affineSections
     {X : Scheme.{u}} {J : Type*} [Category J]
     {F : J ⥤ TopCat.Sheaf CommRingCat X} (c : Cocone F)
     (hc : ∀ U : X.affineOpens, IsColimit
-      ((sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (.op U.1)).mapCocone c)) :
+      ((sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (.op U.val)).mapCocone c)) :
     IsColimit c := by
   let B : X.affineOpens → X.Opens := Subtype.val
   have hB : Opens.IsBasis (Set.range B) := by
     simpa only [B, Subtype.range_coe_subtype, Set.ofPred_mem_eq] using X.isBasis_affineOpens
-  let R : TopCat.Sheaf CommRingCat X ⥤ ((InducedCategory X.Opens B)ᵒᵖ ⥤ CommRingCat) :=
-    sheafToPresheaf _ _ ⋙ (Functor.whiskeringLeft _ _ _).obj (inducedFunctor B).op
-  have : R.Full := ⟨fun {P Q} f => by
+  have : (affineOpensRestriction X).Full := ⟨fun {P Q} f => by
     refine ⟨⟨TopCat.Sheaf.restrictHomEquivHom P.obj Q hB f⟩, ?_⟩
     exact NatTrans.ext <| funext fun U => TopCat.Sheaf.extend_hom_app P.obj Q hB f U.unop⟩
-  have : R.Faithful := ⟨fun {P Q} {f g} h => (sheafToPresheaf _ _).map_injective <|
-    TopCat.Sheaf.hom_ext P.obj Q hB fun U => congrArg (fun t => t.app (.op U)) h⟩
-  exact isColimitOfReflects R (evaluationJointlyReflectsColimits (R.mapCocone c) (hc ·.unop))
+  have : (affineOpensRestriction X).Faithful := ⟨fun {P Q} {f g} h =>
+    (sheafToPresheaf _ _).map_injective <|
+      TopCat.Sheaf.hom_ext P.obj Q hB fun U => congrArg (fun t => t.app (.op U)) h⟩
+  exact isColimitOfReflects (affineOpensRestriction X)
+    (evaluationJointlyReflectsColimits ((affineOpensRestriction X).mapCocone c) (hc ·.unop))
 
 /-- An affine-over scheme restricted to the part over an affine open is affine.  Kept as a
 separate lemma with explicit binders: this is the one place where `restrictOver` has to be
 unfolded, and doing it once here keeps it out of the colimit comparison below. -/
 lemma isAffine_restrictOver_obj {X : Scheme.{u}} (U : X.affineOpens) (Y : AffineOver X) :
-    IsAffine ((restrictOver U.1).obj ((IsAffineHomOver X).ι.obj Y)) := by
+    IsAffine ((restrictOver U.val).obj ((IsAffineHomOver X).ι.obj Y)) := by
   have : IsAffineHom Y.obj.hom := Y.property
-  exact U.2.preimage Y.obj.hom
+  exact U.property.preimage Y.obj.hom
 
 /-- Global sections turn the opposite of a limit cone of affine schemes into a colimit.  The
 restriction functor `H` is an explicit binder rather than a composite, so the comparison of
@@ -295,16 +303,16 @@ noncomputable def isColimitSectionsOverAffine
     (hc : IsLimit ((IsAffineHomOver X).ι.mapCone c)) (U : X.affineOpens) :
     IsColimit (((E.equivalence X).functor ⋙ (IsQuasicoherentAlgebra X).ι ⋙
       Under.forget X.sheaf ⋙ sheafToPresheaf _ _ ⋙
-        (evaluation _ _).obj (.op U.1)).mapCocone c.op) := by
-  letI : PreservesLimitsOfShape J (restrictOver U.1) :=
-    preservesLimitsOfShape_of_natIso (pullbackRestrictOverIso U.1)
-  letI : PreservesColimit (D ⋙ (IsAffineHomOver X).ι ⋙ restrictOver U.1).op Scheme.Γ :=
-    @preservesColimit_Γ _ _ (D ⋙ (IsAffineHomOver X).ι ⋙ restrictOver U.1).op
+        (evaluation _ _).obj (.op U.val)).mapCocone c.op) := by
+  letI : PreservesLimitsOfShape J (restrictOver U.val) :=
+    preservesLimitsOfShape_of_natIso (pullbackRestrictOverIso U.val)
+  letI : PreservesColimit (D ⋙ (IsAffineHomOver X).ι ⋙ restrictOver U.val).op Scheme.Γ :=
+    @preservesColimit_Γ _ _ (D ⋙ (IsAffineHomOver X).ι ⋙ restrictOver U.val).op
       (fun i => isAffine_restrictOver_obj U (D.obj i.unop))
-  have h0 : IsLimit (((IsAffineHomOver X).ι ⋙ restrictOver U.1).mapCone c) :=
-    isLimitOfPreserves (restrictOver U.1) hc
-  exact IsColimit.mapCoconeEquiv (affineSectionsIso E X U.1)
-    (isColimitGammaMapCocone c ((IsAffineHomOver X).ι ⋙ restrictOver U.1) h0)
+  have h0 : IsLimit (((IsAffineHomOver X).ι ⋙ restrictOver U.val).mapCone c) :=
+    isLimitOfPreserves (restrictOver U.val) hc
+  exact IsColimit.mapCoconeEquiv (affineSectionsIso E X U.val)
+    (isColimitGammaMapCocone c ((IsAffineHomOver X).ι ⋙ restrictOver U.val) h0)
 
 /-- **The core transport.** A limit cone of schemes affine over `X`, over a connected index
 category, becomes a colimit cocone of quasi-coherent algebras under the anti-equivalence of
@@ -589,8 +597,8 @@ noncomputable def finiteLimitPresentationOfIsFinite {X S : Scheme.{u}} (f : X �
   haveI : Nonempty J := ⟨ULift.up ⟨i₀, le_rfl⟩⟩
   haveI : IsDirected J (· ≤ ·) := ⟨fun a b => by
     obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) (a.down : I) (b.down : I)
-    exact ⟨ULift.up ⟨k, le_trans a.down.2 hak⟩, hak, hbk⟩⟩
-  let idx : J → I := fun j => j.down.1
+    exact ⟨ULift.up ⟨k, le_trans a.down.property hak⟩, hak, hbk⟩⟩
+  let idx : J → I := fun j => j.down.val
   have hidx : ∀ {a b : J}, a ≤ b → idx a ≤ idx b := fun h => h
   let incl : Jᵒᵖ ⥤ Iᵒᵖ :=
     { obj := fun j => op (idx j.unop)
@@ -618,7 +626,7 @@ noncomputable def finiteLimitPresentationOfIsFinite {X S : Scheme.{u}} (f : X �
         obtain ⟨V, hV, hVU⟩ :=
           exists_isCompact_preimage_eq_of_isClosedImmersion (p'.app j) U hU
         exact ⟨j, V, hV, hVU⟩
-      stageFinite := fun j => hi₀ _ j.unop.down.2
+      stageFinite := fun j => hi₀ _ j.unop.down.property
       stageFinitePresentation := fun j => (hstage (op (idx j.unop))).1
       transitionClosed := fun {_ _} h => hclosed (g := (homOfLE (hidx h)).op) }
 

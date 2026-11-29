@@ -734,8 +734,7 @@ private theorem isAdicComplete_maximalIdeal_of_finite
   let J := (maximalIdeal R).map (algebraMap R S)
   have hcomp : IsAdicComplete J S := isAdicComplete_map_maximalIdeal_of_finite
   have hJ : J ≤ maximalIdeal S :=
-    (IsAdicComplete.le_jacobson_bot J).trans
-      (le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top))
+    (IsAdicComplete.le_jacobson J).trans_eq (IsLocalRing.ringJacobson_eq_maximalIdeal S)
   have : IsArtinianRing (S ⧸ J) := by
     have : Module.Finite R (S ⧸ J) :=
       Module.Finite.of_surjective (Ideal.Quotient.mkₐ R J).toLinearMap
@@ -750,10 +749,10 @@ private theorem isAdicComplete_maximalIdeal_of_finite
   have : Nontrivial (S ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr
     (ne_top_of_le_ne_top (maximalIdeal.isMaximal S).ne_top hJ)
   have : IsLocalRing (S ⧸ J) := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  have hjac : (⊥ : Ideal (S ⧸ J)).jacobson = (maximalIdeal S).map (Ideal.Quotient.mk J) := by
-    rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+  have hjac : Ring.jacobson (S ⧸ J) = (maximalIdeal S).map (Ideal.Quotient.mk J) := by
+    rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
     exact (IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective).symm
-  obtain ⟨N, hN⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := S ⧸ J)
+  obtain ⟨N, hN⟩ := IsArtinianRing.isNilpotent_jacobson (S ⧸ J)
   rw [hjac, ← Ideal.map_pow] at hN
   have hpow : maximalIdeal S ^ N ≤ J := by
     simpa only [Ideal.mk_ker] using (Ideal.map_eq_bot_iff_le_ker (Ideal.Quotient.mk J)).mp hN

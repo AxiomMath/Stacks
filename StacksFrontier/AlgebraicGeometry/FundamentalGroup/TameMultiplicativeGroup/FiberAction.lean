@@ -43,7 +43,7 @@ variable {k : Type u} [Field k]
 /-- The ring map `Γ(Y) → Ω` of a point of the fibre. -/
 abbrev fiberRingHom {Y : TameCover k} (y : (tameFiberFunctor k).obj Y) :
     Γ(Y.obj.left, ⊤) →+* Omega k :=
-  (pointRingHom y.1).hom
+  (pointRingHom y.val).hom
 
 /-- A point of a fibre is determined by its ring map `Γ(Y) → Ω`. -/
 theorem fiber_ext {Y : TameCover k} {y y' : (tameFiberFunctor k).obj Y}
@@ -68,13 +68,13 @@ theorem fiberRingHom_fiberPoint {Y : TameCover k} (χ : Γ(Y.obj.left, ⊤) →+
 /-- The ring map of a point of the fibre lies over the base map `baseHom k`. -/
 theorem fiberRingHom_comp_strHom {Y : TameCover k} (y : (tameFiberFunctor k).obj Y) :
     (fiberRingHom y).comp (strHom Y.obj).hom = baseHom k :=
-  pointRingHom_comp_strHom y.1 y.2
+  pointRingHom_comp_strHom y.val y.property
 
 /-- The ring map of the image of `y` under a map of covers `g` is that of `y` composed with `g` on
 global sections. -/
 theorem fiberRingHom_map {Y Y' : TameCover k} (g : Y ⟶ Y') (y : (tameFiberFunctor k).obj Y) :
     fiberRingHom ((tameFiberFunctor k).map g y) = (fiberRingHom y).comp g.hom.left.appTop.hom := by
-  change (pointRingHom (y.1 ≫ g.hom.left)).hom = _
+  change (pointRingHom (y.val ≫ g.hom.left)).hom = _
   rw [pointRingHom_comp]
   rfl
 
@@ -196,7 +196,7 @@ def basePoint (m : ℕ) : (tameFiberFunctor k).obj (towerCover k m) :=
 /-- The map `Γ(K_m) → Ω` of the base point of `K_m` is `Γ(Spec R) ≅ R` followed by
 `towerPoint k m`. -/
 theorem pointRingHom_basePoint (m : ℕ) :
-    pointRingHom (basePoint k m).1 =
+    pointRingHom (basePoint k m).val =
       (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom (towerPoint k m) := by
   apply Spec.map_injective
   rw [specMap_pointRingHom]
@@ -280,7 +280,7 @@ theorem map_factorMap_basePoint {Y : TameCover k} (y : (tameFiberFunctor k).obj 
   refine fiber_ext (RingHom.ext fun c ↦ ?_)
   have h1 : fiberRingHom ((tameFiberFunctor k).map (factorMap y m hm) (basePoint k m)) =
       (fiberRingHom (basePoint k m)).comp (factorTheta y m hm).hom := by
-    change (pointRingHom ((basePoint k m).1 ≫
+    change (pointRingHom ((basePoint k m).val ≫
       (homOfRingHom (factorTheta y m hm) (strHom_comp_factorTheta y m hm)).left)).hom = _
     rw [pointRingHom_homOfRingHom]
     rfl

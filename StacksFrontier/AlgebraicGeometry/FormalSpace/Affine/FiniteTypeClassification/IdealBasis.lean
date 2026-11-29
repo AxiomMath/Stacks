@@ -290,7 +290,7 @@ private theorem idealBasisFunctor_cofinal
     ∀ K : WeakIdeals A,
       ∃ i : I, K ≤ (idealBasisFunctor J).obj i := by
   intro K
-  obtain ⟨i, hi⟩ := J.cofinal K.1 K.2
+  obtain ⟨i, hi⟩ := J.cofinal K.val K.property
   exact ⟨i, hi⟩
 
 /-- The directedness of the chosen basis upgrades its order cofinality to

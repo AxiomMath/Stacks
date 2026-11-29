@@ -197,7 +197,7 @@ private lemma Algebra.Generators.sub_eq_sub_of_cotangentComplex_mk_eq (hI : I ^ 
     (x : G.toExtension.ker) (j : ι)
     (hx : G.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk x) =
       (1 : S) ⊗ₜ[G.toExtension.Ring] D R G.toExtension.Ring (X j)) :
-    β x.1 - β' x.1 = β (X j) - β' (X j) := by
+    β x.val - β' x.val = β (X j) - β' (X j) := by
   let : Algebra S (A ⧸ I) := a.toRingHom.toAlgebra
   have : IsScalarTower R S (A ⧸ I) := IsScalarTower.of_algebraMap_eq fun r => by
     simp [RingHom.algebraMap_toAlgebra]
@@ -256,7 +256,7 @@ private lemma Algebra.Generators.exists_lift_apply_eq_zero (hI : I ^ 2 = ⊥) (g
   have hβ : (Ideal.Quotient.mkₐ R I).comp β = a.comp (IsScalarTower.toAlgHom R G.Ring S) :=
     G.mkₐ_comp_aeval a _ fun j => by
       rw [map_sub, Ideal.Quotient.eq_zero_iff_mem.2
-        (G.lift_mem_of_mem_ker a β₀ hβ₀ (g j).2), sub_zero, hc]
+        (G.lift_mem_of_mem_ker a β₀ hβ₀ (g j).property), sub_zero, hc]
   refine ⟨β, hβ, fun j => ?_⟩
   have hX : β (X j) - β₀ (X j) = -β₀ (g j : G.Ring) := by simp [β, β₀]
   linear_combination G.sub_eq_sub_of_cotangentComplex_mk_eq a β β₀ hI hβ hβ₀ (g j) j (hg j) + hX
@@ -300,7 +300,7 @@ theorem Algebra.FormallyUnramified.exists_extension_ker_sq_eq_bot_and_existsUniq
   have hgJ' : ∀ j, (g j : G.Ring) ∈ J' := fun j =>
     Ideal.mem_sup_right (Ideal.subset_span ⟨j, rfl⟩)
   have hJ'le : J' ≤ G.ker := sup_le (Ideal.pow_le_self two_ne_zero)
-    (Ideal.span_le.2 <| by rintro _ ⟨j, rfl⟩; exact (g j).2)
+    (Ideal.span_le.2 <| by rintro _ ⟨j, rfl⟩; exact (g j).property)
   let f : (G.Ring ⧸ J') →ₐ[R] S :=
     Ideal.Quotient.liftₐ J' (IsScalarTower.toAlgHom R G.Ring S) fun _ hp => hJ'le hp
   have hfsurj : Function.Surjective f := fun s => by
@@ -553,7 +553,7 @@ theorem Algebra.Extension.IsUniversalFirstOrderThickening.localization {A : Type
     have hunit : ∀ t : N.comap (algebraMap P.Ring B), IsUnit (b t) := fun t =>
       (IsNilpotent.isUnit_quotient_mk_iff ⟨2, hI⟩).1 <| by
         rw [show Ideal.Quotient.mk I (b t) = _ from DFunLike.congr_fun hb (t : P.Ring)]
-        exact (IsLocalization.map_units Bₙ (⟨algebraMap P.Ring B t, t.2⟩ : N)).map a
+        exact (IsLocalization.map_units Bₙ (⟨algebraMap P.Ring B t, t.property⟩ : N)).map a
     refine ⟨(IsLocalization.liftAlgHom hunit).extendScalarsOfIsLocalization Aₘ M,
       (Extension.isLift_iff_of_isLocalization N hQB a _ b fun x =>
         (IsLocalization.lift_eq hunit x).symm).2 hb, fun y hy => ?_⟩

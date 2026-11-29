@@ -141,7 +141,7 @@ theorem infinite_galoisGroup : Infinite galoisGroup := by
   have hsurj : Function.Surjective (algebraMap ℚ K₀) := by
     intro x
     obtain ⟨q, hq⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (x : AlgebraicClosure ℚ)).2
-      (fun f ↦ x.2 f)
+      (fun f ↦ x.property f)
     exact ⟨q, Subtype.ext (by simpa using hq)⟩
   have : Module.Finite ℚ K₀ :=
     Module.Finite.of_surjective (Algebra.linearMap ℚ K₀) hsurj

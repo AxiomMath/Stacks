@@ -48,8 +48,8 @@ namespace Stacks.WeilCohomology
 read off it beyond its value: `AlgebraicGeometry.Scheme.picardClass_eq_iff` says equality in
 `Pic(X)` *is* isomorphism. -/
 theorem picardClassOf_eq_of_iso (X : Scheme.{u}) (L L' : X.Modules)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L)
-    (hL' : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L')
+    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
+    (hL' : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L')
     (e : L ≅ L') : picardClassOf X L hL = picardClassOf X L' hL' :=
   (Scheme.picardClass_eq_iff X L L' _ _).mpr ⟨e⟩
 

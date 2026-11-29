@@ -331,7 +331,7 @@ public theorem affine_idealPower_annihilates {X : Scheme.{u}} [IsAffine X]
     rw [Scheme.IdealSheafData.ofIdealTop_ideal, ← Ideal.map_pow,
       Ideal.map_le_iff_le_comap]
     intro a ha
-    refine Module.mem_annihilator.mpr fun x => affine_annihilator_restrict M a (fun y => ?_) U.1 x
+    refine Module.mem_annihilator.mpr fun x => affine_annihilator_restrict M a (fun y => ?_) U.val x
     simpa only [h, Submodule.mem_bot] using Submodule.smul_mem_smul ha (Submodule.mem_top (x := y))
   exact eq_bot_iff.mpr (Submodule.smul_le.mpr fun a ha x _ => Module.mem_annihilator.mp (hle ha) x)
 
@@ -356,10 +356,10 @@ public theorem idealPowerMultiple_le_kernelSubmodule {X : Scheme.{u}}
   apply Submodule.smul_le.mpr
   intro a ha x _
   rw [Stacks.Algebraization.kernelSubmodule_toSubmodule_obj]
-  change f.app U.1 (a • x) = 0
+  change f.app U.val (a • x) = 0
   rw [Scheme.Modules.Hom.app_smul]
   simpa only [h U, Submodule.mem_bot] using
-    Submodule.smul_mem_smul ha (Submodule.mem_top (x := f.app U.1 x))
+    Submodule.smul_mem_smul ha (Submodule.mem_top (x := f.app U.val x))
 
 /-- `affineTilde` carries annihilation by `I ^ n` from the module to the global sections of the
 sheaf. -/

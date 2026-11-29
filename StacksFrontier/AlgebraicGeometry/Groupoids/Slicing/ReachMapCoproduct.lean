@@ -182,7 +182,7 @@ theorem Scheme.Opens.eq_top_of_finiteTypePoints_subset {X : Scheme.{u}} {W : X.O
     intro htop
     exact hW (TopologicalSpace.Opens.ext (by simpa using htop))
   obtain ⟨x, hxc, hxft⟩ :=
-    inter_finiteTypePoints_nonempty (W.2.isClosed_compl).isLocallyClosed hne
+    inter_finiteTypePoints_nonempty (W.is_open'.isClosed_compl).isLocallyClosed hne
   exact hxc (h hxft)
 
 /-- **The reach map of a family is surjective when the reach maps of its members jointly are.**

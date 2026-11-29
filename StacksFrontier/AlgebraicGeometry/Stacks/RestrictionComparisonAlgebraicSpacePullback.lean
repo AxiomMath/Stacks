@@ -92,7 +92,7 @@ theorem inheritedEtalePullback_map_val_app {ℱ ℱ' : inheritedEtaleModules.{u}
 variable {U : AlgebraicSpaces B S hS} {𝒰 : Type v''} [Category.{w''} 𝒰]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (hfK : p.IsFibredOneMorphism r' (f ⋙ K))
 
 /-- Ring maps of `f^*(K^*-)|_{U_étale}` and of `(f ⋙ K)^*-|_{U_étale}` agree. -/
@@ -102,12 +102,12 @@ theorem etaleChartStructureHom_comp_inheritedEtaleStructureHom :
     letI := etaleChartToFibred_isContinuous B S hS p r' hp eU (f ⋙ K) hfK
     (etaleChartStructureHom B S hS p r hp hr eU f hf ≫
         ((etaleChartToFibred B S hS p eU f).sheafPushforwardContinuous RingCat.{u}
-          (SmallEtale.topology B S hS U.1)
+          (SmallEtale.topology B S hS U.obj)
           (BigFppfOver.associatedTopology B S hS r .etale)).map
           (inheritedEtaleStructureHom B S hS r r' hr hr' K hK) :
         structureRingSheaf B S hS U ⟶
           ((etaleChartToFibred B S hS p eU (f ⋙ K)).sheafPushforwardContinuous RingCat.{u}
-            (SmallEtale.topology B S hS U.1)
+            (SmallEtale.topology B S hS U.obj)
             (BigFppfOver.associatedTopology B S hS r' .etale)).obj
             (FibredSite.ringStructureSheafCore B S hS r' hr' .etale)) =
       etaleChartStructureHom B S hS p r' hp hr' eU (f ⋙ K) hfK := by
@@ -137,12 +137,12 @@ def etaleRestrictedModuleInverseImagePullbackIso (ℱ : inheritedEtaleModules.{u
         hfK)).app ℱ
 
 theorem etaleRestrictedModuleInverseImagePullbackIso_hom_val_app
-    (ℱ : inheritedEtaleModules.{u} B S hS r' hr') (W : (SmallEtale B S hS U.1)ᵒᵖ) (x) :
+    (ℱ : inheritedEtaleModules.{u} B S hS r' hr') (W : (SmallEtale B S hS U.obj)ᵒᵖ) (x) :
     (etaleRestrictedModuleInverseImagePullbackIso B S hS r r' hr hr' K hK p hp eU f hf hfK
       ℱ).hom.val.app W x = x := rfl
 
 theorem etaleRestrictedModuleInverseImagePullbackIso_inv_val_app
-    (ℱ : inheritedEtaleModules.{u} B S hS r' hr') (W : (SmallEtale B S hS U.1)ᵒᵖ) (x) :
+    (ℱ : inheritedEtaleModules.{u} B S hS r' hr') (W : (SmallEtale B S hS U.obj)ᵒᵖ) (x) :
     (etaleRestrictedModuleInverseImagePullbackIso B S hS r r' hr hr' K hK p hp eU f hf hfK
       ℱ).inv.val.app W x = x := rfl
 
@@ -151,15 +151,15 @@ theorem etaleRestrictedModuleInverseImagePullbackIso_inv_val_app
 variable {V : AlgebraicSpaces B S hS} {𝒱 : Type v'''} [Category.{w'''} 𝒱]
   (q : 𝒱 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
   (eV : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (V.1 ⋙ typeToCat)).p)
+    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
   (a : 𝒰 ⥤ 𝒱) (g : 𝒱 ⥤ 𝒳) (hg : q.IsFibredOneMorphism r g)
   (hgK : q.IsFibredOneMorphism r' (g ⋙ K))
   (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
-  (ha : schemeChartFunctor B S hS U.1 p eU ⋙ a ≅
-    CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.1 q eV)
+  (ha : schemeChartFunctor B S hS U.obj p eU ⋙ a ≅
+    CostructuredArrow.map aSpace.hom ⋙ schemeChartFunctor B S hS V.obj q eV)
   (hφ : ∀ X : 𝒰, r.IsHomLift (𝟙 (r.obj (f.obj X))) (φ.inv.app X))
-  (hab : ∀ Z : CostructuredArrow yoneda U.1,
-    q.IsHomLift (𝟙 (q.obj (a.obj ((schemeChartFunctor B S hS U.1 p eU).obj Z))))
+  (hab : ∀ Z : CostructuredArrow yoneda U.obj,
+    q.IsHomLift (𝟙 (q.obj (a.obj ((schemeChartFunctor B S hS U.obj p eU).obj Z))))
       (ha.hom.app Z))
 
 /-- The triangle `φ : a ⋙ g ≅ f` whiskered by `K`: `a ⋙ (g ⋙ K) ≅ f ⋙ K`. -/
@@ -181,7 +181,7 @@ theorem isHomLift_whiskerTriangleIso_inv_app (X : 𝒰) :
 
 /-- The comparison morphism of the whiskered triangle is the image under `K` of the comparison
 morphism of the triangle. -/
-theorem comparisonMorphism_whiskerTriangleIso (d : ChartDiagram B S hS U.1 V.1 aSpace.hom) :
+theorem comparisonMorphism_whiskerTriangleIso (d : ChartDiagram B S hS U.obj V.obj aSpace.hom) :
     comparisonMorphism B S hS p q eU eV a (f ⋙ K) (g ⋙ K) (whiskerTriangleIso K f a g φ) aSpace
         ha d =
       K.map (comparisonMorphism B S hS p q eU eV a f g φ aSpace ha d) := by

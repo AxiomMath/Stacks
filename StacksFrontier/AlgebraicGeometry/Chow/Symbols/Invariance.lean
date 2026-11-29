@@ -243,7 +243,7 @@ private theorem moduleSymbol_eq_of_injective_coker_annihilated
     rw [hy]
     rfl
   let c := connectingEquivs f g f' g' β hφ hψ hφ' hψ' hβf hβg hker_f hker_g hQf hQg
-  have hconn : c.1.1 = c.1.2 := by
+  have hconn : c.val.1 = c.val.2 := by
     apply LinearEquiv.ext
     intro q
     obtain ⟨q, rfl⟩ := Submodule.mkQ_surjective (LinearMap.range β) q
@@ -266,14 +266,14 @@ private theorem moduleSymbol_eq_of_injective_coker_annihilated
       rw [hz]
       simp [g', periodicQuotientPsi, φ', ψ', LinearMap.lsmul_apply]
     apply Subtype.ext
-    have he1 := c.2.1 ((LinearMap.range (φ' ∘ₗ ψ')).mkQ x)
+    have he1 := c.property.1 ((LinearMap.range (φ' ∘ₗ ψ')).mkQ x)
       ((LinearMap.range (φ ∘ₗ ψ)).mkQ y) hy'
-    have he2 := c.2.2 ((LinearMap.range (φ' ∘ₗ ψ')).mkQ x)
+    have he2 := c.property.2 ((LinearMap.range (φ' ∘ₗ ψ')).mkQ x)
       ((LinearMap.range (φ ∘ₗ ψ)).mkQ z) hz'
-    have he1' : ↑(c.1.1 ((LinearMap.range β).mkQ
+    have he1' : ↑(c.val.1 ((LinearMap.range β).mkQ
         ((LinearMap.range (φ' ∘ₗ ψ')).mkQ x))) =
         g ((LinearMap.range (φ ∘ₗ ψ)).mkQ y) := by simpa using he1
-    have he2' : ↑(c.1.2 ((LinearMap.range β).mkQ
+    have he2' : ↑(c.val.2 ((LinearMap.range β).mkQ
         ((LinearMap.range (φ' ∘ₗ ψ')).mkQ x))) =
         f ((LinearMap.range (φ ∘ₗ ψ)).mkQ z) := by simpa using he2
     rw [he1', he2']

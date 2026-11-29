@@ -81,7 +81,7 @@ theorem ChainTopFormData.exists_isIso_comparison (D : ChainTopFormData p r T ω)
         singleToDerivedPushforward (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) _ ≫
           π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 ≫ a) := by
+        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a) := by
   have := compactSpace_of_pointBlowupChain hc
   have := quasiSeparatedSpace_of_pointBlowupChain hc
   have := compactSpace_of_pointBlowupChain (hc.step w hw hwT)
@@ -128,7 +128,7 @@ theorem ChainTopFormData.exists_topFormsTrace_eq (D : ChainTopFormData p r T ω)
   induction hf with
   | refl =>
     have : IsIso (toReflexiveHull
-        (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).1 :=
+        (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ))).val :=
       (isReflexive_iff_isIso_toReflexiveHull _).mp D.isReflexive_base
     have := compactSpace_of_pointBlowupChain (PointBlowupChain.refl (X := S) (T := T))
     have := quasiSeparatedSpace_of_pointBlowupChain (PointBlowupChain.refl (X := S) (T := T))

@@ -290,7 +290,8 @@ theorem preimage_finiteNonSmoothBaseLocus {X Y : CurveFamily B hZ} (φ : X ⟶ Y
   have hrange' : Set.range (Space.pointsMap B integerBase hZ _ (pullback.snd ι φ.totalMap).hom) =
       {x | ¬ Space.IsSmoothAt B integerBase hZ X.toBase.hom x} := by
     ext x
-    rw [Set.mem_ofPred_eq, isSmoothAt_iff_hom B hZ φ x,
+    rw [Set.mem_ofPred_eq (p := (¬ Space.IsSmoothAt B integerBase hZ X.toBase.hom ·)),
+      isSmoothAt_iff_hom B hZ φ x,
       show (¬ Space.IsSmoothAt B integerBase hZ Y.toBase.hom
           (Space.pointsMap B integerBase hZ X.total.obj φ.totalMap.hom x)) ↔
         Space.pointsMap B integerBase hZ X.total.obj φ.totalMap.hom x ∈

@@ -52,6 +52,10 @@ lemmas in the `CategoryTheory` namespace take the instances of a category as imp
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
@@ -215,16 +219,14 @@ theorem derived_tensorUnit_hom_eq_smul_id
     (c : letI := derivedMonoidalStructure X.sheaf
       𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)) ⟶
         𝟙_ (DerivedCategory (StructureSheafModules X.sheaf))) :
-    ∃ a : Γ(X, ⊤), c = a • 𝟙 _ := by
-  obtain ⟨φ, hφ⟩ := (DerivedCategory.singleFunctor (StructureSheafModules X.sheaf) 0).map_surjective
+    ∃ a : Γ(X, ⊤), c = a • 𝟙 _ :=
+  ((DerivedCategory.singleFunctor (StructureSheafModules X.sheaf) 0).map_surjective
     (show (DerivedCategory.singleFunctor (StructureSheafModules X.sheaf) 0).obj
         (SheafOfModules.unit (structureSheaf X.sheaf)) ⟶
       (DerivedCategory.singleFunctor (StructureSheafModules X.sheaf) 0).obj
-        (SheafOfModules.unit (structureSheaf X.sheaf)) from c)
-  obtain ⟨a, ha⟩ := unit_hom_eq_smul_id X φ
-  refine ⟨a, hφ.symm.trans ?_⟩
-  rw [ha]
-  exact Functor.map_smul_id' a _
+        (SheafOfModules.unit (structureSheaf X.sheaf)) from c)).elim fun φ hφ =>
+    (unit_hom_eq_smul_id X φ).elim fun a ha =>
+      ⟨a, hφ.symm.trans ((congrArg _ ha).trans (Functor.map_smul_id' a _))⟩
 
 open Stacks.SheafOfModules in
 /-- **An invertible homothety makes every endomorphism a scalar.** Let `K` be an object of
@@ -241,17 +243,20 @@ theorem exists_eq_smul_id_of_isIso_derivedSheafHomothety
     (hK : IsIso (derivedSheafHomothety X.sheaf K)) (γ : K ⟶ K) :
     ∃ a : Γ(X, ⊤), γ = a • 𝟙 K := by
   let := derivedMonoidalStructure X.sheaf
-  obtain ⟨t, ht⟩ := (tensorHomBijective_derivedSheafHomCounit X.sheaf K K
-    (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)))).2 ((λ_ K).hom ≫ γ)
-  obtain ⟨a, ha⟩ := derived_tensorUnit_hom_eq_smul_id X (t ≫ inv (derivedSheafHomothety X.sheaf K))
+  refine ((tensorHomBijective_derivedSheafHomCounit X.sheaf K K
+    (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)))).2 ((λ_ K).hom ≫ γ)).elim
+      fun t ht => (derived_tensorUnit_hom_eq_smul_id X
+        (t ≫ inv (derivedSheafHomothety X.sheaf K))).elim fun a ha => ?_
   have ht' : t = (a • 𝟙 _) ≫ derivedSheafHomothety X.sheaf K := by
-    rw [← ha, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+    simpa only [Category.assoc, IsIso.inv_hom_id, Category.comp_id] using
+      congrArg (· ≫ derivedSheafHomothety X.sheaf K) ha
   refine ⟨a, (cancel_epi (λ_ K).hom).1 ?_⟩
   dsimp only at ht
   have hw : (a • 𝟙 (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)))) ▷ K = a • 𝟙 _ :=
     canonicalDerivedTensor_map_smul_unit_app X a K
-  rw [← ht, ht', comp_whiskerRight, Category.assoc, whiskerRight_derivedSheafHomothety_comp,
-    hw, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
+  simp only [← ht, ht', comp_whiskerRight, Category.assoc]
+  simp only [whiskerRight_derivedSheafHomothety_comp, hw]
+  simp only [Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
 
 end StructureSheafModules
 

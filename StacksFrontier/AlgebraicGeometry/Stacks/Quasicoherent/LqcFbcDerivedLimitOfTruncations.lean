@@ -80,10 +80,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Algebra
 
 universe u v w
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 namespace AlgebraicGeometry.Stack
 
@@ -119,7 +116,7 @@ theorem hasEnoughObjects_isAffineOver_of_essentiallySmall :
   let e := equivSmallModel 𝒳
   let A : Type u := Σ Z : SmallModel 𝒳,
     { f : e.inverse.obj Z ⟶ U // IsAffineOver B S hS (p.obj (e.inverse.obj Z)) }
-  refine ⟨A, fun a => e.inverse.obj a.1, fun a => a.2.1, ?_, fun a => a.2.2⟩
+  refine ⟨A, fun a => e.inverse.obj a.1, fun a => a.2.val, ?_, fun a => a.2.property⟩
   refine (BigFppfOver.associatedTopology B S hS p .fppf).superset_covering ?_ hcov
   intro V g hg
   obtain ⟨i, b, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hg
@@ -131,7 +128,7 @@ theorem hasEnoughObjects_isAffineOver_of_essentiallySmall :
     rw [Category.assoc, Iso.hom_inv_id_assoc]
   rw [hfac]
   exact (Sieve.ofArrows _ _).downward_closed
-    (Sieve.ofArrows_mk (fun a : A => e.inverse.obj a.1) (fun a => a.2.1) a) _
+    (Sieve.ofArrows_mk (fun a : A => e.inverse.obj a.1) (fun a => a.2.val) a) _
 
 /-- **The triangle of Stacks 08IY for an essentially small category fibred in groupoids.** Let
 `p : 𝒳 ⥤ (Sch/S)_{fppf}` be a category fibred in groupoids and let `K`

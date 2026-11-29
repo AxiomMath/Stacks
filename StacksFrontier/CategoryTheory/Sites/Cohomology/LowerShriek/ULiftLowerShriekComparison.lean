@@ -51,10 +51,10 @@ local instance (priority := high) hasColimitsOfShape_discrete_presheafOfModules
 variable {C : Type u₁} [Category.{r} C] {D : Type u₁} [Category.{r} D]
   (J : GrothendieckTopology C) (K : GrothendieckTopology D) (f : C ⥤ D)
   [f.IsContinuous J K] [f.IsCocontinuous J K] (O : Sheaf K RingCat.{r})
-  [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify J AddCommGrpCat.{max u₁ r}] [J.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
-  [HasWeakSheafify K AddCommGrpCat.{max u₁ r}] [K.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
+  [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify J AddCommGrpCat.{max u₁ r}] [J.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
+  [HasSheafify K AddCommGrpCat.{max u₁ r}] [K.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
   [(SheafOfModules.pushforward.{r} (F := f) (idRingMap J K f O)).IsRightAdjoint]
 
 /-- The universe lift of the sections of sheaves of `O_C`-modules. -/
@@ -85,9 +85,9 @@ def lowerShriekULiftComparison :
     (Stacks.SheafOfModules.lowerShriekAdjunction.{max u₁ r} J K f O)).symm
       (TwoSquare.mk _ _ _ _ (restrictionULiftIso J K f O).hom)
 
-omit [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify J AddCommGrpCat.{max u₁ r}]
+omit [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify J AddCommGrpCat.{max u₁ r}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}] in
 /-- The defining property of the comparison: after the unit of `g_! ⊣ g^*` at the raised
 universe, its restriction is the universe lift of the unit at the universe of the rings. -/
@@ -224,11 +224,11 @@ variable (O' : Sheaf K CommRingCat.{r}) [K.HasSheafCompose (forget₂ CommRingCa
   [K.HasSheafCompose (forget₂ CommRingCat.{max r u₁} RingCat.{max r u₁})]
 
 omit [f.IsCocontinuous J K]
-  [HasWeakSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify J AddCommGrpCat.{max u₁ r}]
+  [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify J AddCommGrpCat.{max u₁ r}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
-  [HasWeakSheafify K AddCommGrpCat.{max u₁ r}]
+  [HasSheafify K AddCommGrpCat.{max u₁ r}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
   [K.HasSheafCompose (forget₂ CommRingCat.{r} RingCat.{r})]
   [K.HasSheafCompose (forget₂ CommRingCat.{max r u₁} RingCat.{max r u₁})] in
@@ -306,8 +306,8 @@ def extensionByZeroUnitULiftIso (U : C) :
   exact asIso φ
 
 omit [f.IsCocontinuous J K]
-  [HasWeakSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
-  [HasWeakSheafify K AddCommGrpCat.{max u₁ r}]
+  [HasSheafify K AddCommGrpCat.{r}] [K.WEqualsLocallyBijective AddCommGrpCat.{r}]
+  [HasSheafify K AddCommGrpCat.{max u₁ r}]
   [K.WEqualsLocallyBijective AddCommGrpCat.{max u₁ r}]
   [K.HasSheafCompose (forget₂ CommRingCat.{r} RingCat.{r})]
   [K.HasSheafCompose (forget₂ CommRingCat.{max r u₁} RingCat.{max r u₁})] in

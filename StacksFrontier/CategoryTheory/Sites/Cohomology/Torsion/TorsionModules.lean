@@ -148,7 +148,7 @@ omit [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.
 theorem torsionModules_torsionSubmodule (M : SheafOfModules.{w} R) :
     torsionModules R (torsionSubmodule M).toSheafOfModules := by
   intro U x
-  exact ⟨_, (mem_torsionSections_iff J M.val (op U) x.1).1 x.2,
+  exact ⟨_, (mem_torsionSections_iff J M.val (op U) x.val).1 x.property,
     fun _ _ ⟨n, hn, h⟩ => ⟨n, hn, Subtype.ext h⟩⟩
 
 /-- **A sheaf of modules receiving a jointly epimorphic family of maps out of torsion sheaves of
