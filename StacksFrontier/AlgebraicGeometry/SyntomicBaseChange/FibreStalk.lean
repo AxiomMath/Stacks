@@ -77,7 +77,7 @@ stated at `closedPoint R` itself: at the point of use `p` is
 hypothesis is `(f.fiberToSpecResidueField_apply _ _).symm`.
 
 The comparison `fibreStalkAlgEquiv` is assembled from a *ring* equivalence and upgraded by
-`AlgEquiv.ofRingEquiv`; the intermediate quotient `𝒪_{X, x} / 𝔪_{S, f x} 𝒪_{X, x}` is never given
+`AlgEquiv.ofCommutes`; the intermediate quotient `𝒪_{X, x} / 𝔪_{S, f x} 𝒪_{X, x}` is never given
 a residue-field algebra structure.  Supplying one through
 `Ideal.Quotient.algebraQuotientMapQuotient` is possible but exhausts the default heartbeat budget
 while unifying `Ideal.map (algebraMap _ _) _` with `Ideal.map (f.stalkMap x).hom _`, and it is not
@@ -247,7 +247,7 @@ noncomputable def fibreStalkAlgEquiv (f : X ⟶ S) (x : X) :
           (X.presheaf.stalk x)) ≃ₐ[IsLocalRing.ResidueField (S.presheaf.stalk (f x))]
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
   letI : Algebra (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
-  AlgEquiv.ofRingEquiv (f := fibreStalkRingEquiv f x) (by
+  AlgEquiv.ofCommutes (fibreStalkRingEquiv f x) (by
     intro c
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective c
     have hq : (Algebra.TensorProduct.quotIdealMapEquivQuotTensor (X.presheaf.stalk x)

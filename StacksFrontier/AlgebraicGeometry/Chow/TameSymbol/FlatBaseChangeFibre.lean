@@ -356,7 +356,7 @@ theorem exists_algEquiv_localization_tensorLocalization
     congr 1
     change toTensorLocalization (A := A) A' q (x ⊗ₜ 1) = x ⊗ₜ 1
     simp [toTensorLocalization]
-  refine ⟨AlgEquiv.ofRingEquiv (f := eT.toRingEquiv) hA', fun b ↦ ?_⟩
+  refine ⟨AlgEquiv.ofCommutes eT.toRingEquiv hA', fun b ↦ ?_⟩
   change eT (P.localMap Q.asIdeal (algebraMap B _ b)) = _
   rw [localMap_algebraMap, heT]
   rfl
@@ -384,7 +384,7 @@ theorem exists_algEquiv_localization_fibreRing (p : MaximalSpectrum (FibreRing A
     rw [IsScalarTower.algebraMap_apply A' (FibreRing A' P q) (Localization.AtPrime p.asIdeal),
       e₀.commutes]
     rfl
-  refine ⟨AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) hA', fun x ↦ ?_⟩
+  refine ⟨AlgEquiv.ofCommutes e₀.toRingEquiv hA', fun x ↦ ?_⟩
   change e₀ _ = _
   rw [e₀.commutes]
   rfl

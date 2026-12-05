@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.ZMod.Defs
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike

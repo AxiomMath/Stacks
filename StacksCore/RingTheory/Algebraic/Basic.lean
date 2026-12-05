@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.Tactic.NormNum.Abs

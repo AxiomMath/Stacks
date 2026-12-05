@@ -997,11 +997,7 @@ universe u
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
--- The `A`-module structures of this section live on the `RestrictScalars` synonyms `SrcA` and
--- `TgtA`; instance search and the rewrites below both have to unfold them, which they will not
--- do at reducible transparency.
 set_option backward.isDefEq.respectTransparency false
-
 namespace Stacks.DeRham.DifferentialDescent
 
 /-- The `p`-th piece `Ω^p_{B/A} = ⋀^p_B Ω_{B/A}` of the source de Rham complex,
@@ -1188,7 +1184,7 @@ private theorem liftOfSurjective_apply {M N P : Type u} [AddCommGroup M] [AddCom
   unfold liftOfSurjective
   simp only [LinearMap.comp_apply]
   rw [show q x = LinearMap.quotKerEquivOfSurjective q hq (Submodule.Quotient.mk x) from rfl]
-  rw [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, Submodule.liftQ_apply]
+  rw [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, Submodule.liftQ_apply]
 
 namespace SourceDeRham
 
@@ -1809,7 +1805,7 @@ private theorem map_d_eq_zero (hπ : Function.Surjective π) (hgen : S.Generatio
   | 0, x, hx =>
       have hx0 : x = 0 := by
         have hnat := LinearMap.congr_fun (exteriorPower.zeroEquiv_naturality π) x
-        simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hnat
+        simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hnat
         rw [hx, map_zero] at hnat
         exact (exteriorPower.zeroEquiv B (Ω[B⁄A])).injective (by rw [map_zero]; exact hnat.symm)
       rw [hx0, map_zero, map_zero]

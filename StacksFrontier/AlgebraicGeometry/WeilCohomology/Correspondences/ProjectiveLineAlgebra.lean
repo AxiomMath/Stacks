@@ -111,7 +111,6 @@ idempotents, so multiplication is coordinatewise. For the projective line this i
 def algEquivProdOfBasisOfAddEqOne (b : Module.Basis (Fin 2) R A) (hsum : b 0 + b 1 = 1)
     (h₀ : b 0 * b 0 = b 0) : (R × R) ≃ₐ[R] A :=
   AlgEquiv.ofLinearEquiv ((Module.Basis.finTwoProd R).equiv b (Equiv.refl (Fin 2)))
-    (by rw [finTwoProd_equiv_apply]; simpa using hsum)
     (fun y z => by
       rw [finTwoProd_equiv_apply, finTwoProd_equiv_apply, finTwoProd_equiv_apply, add_mul, mul_add,
         mul_add, smul_mul_smul_comm, smul_mul_smul_comm, smul_mul_smul_comm, smul_mul_smul_comm,

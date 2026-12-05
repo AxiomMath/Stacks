@@ -216,7 +216,7 @@ theorem exists_algebraMap_eq_of_isPushout {k R A P : Type*} [Field k] [CommRing 
       one_mul, h]
   have h2 := congrArg ((TensorProduct.rid k R).toLinearMap ∘ₗ LinearMap.lTensor R φ) heq
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul,
-    LinearEquiv.coe_coe, TensorProduct.rid_tmul, hφ1, one_smul] at h2
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul, hφ1, one_smul] at h2
   exact ⟨φ a, by rw [h2, Algebra.algebraMap_eq_smul_one]⟩
 
 /-- **Functions on a base change of an affine scheme along a field extension.** Let `U` be an

@@ -182,15 +182,6 @@ private theorem baseChangeLinearMap_congr
           rw [← TensorProduct.tmul_eq_smul_one_tmul s (e m)]
           simp [LinearMap.baseChange_tmul]
 
-private theorem bijective_of_faithfullyFlat_lTensor
-    {R T M N : Type*} [CommRing R] [CommRing T]
-    [Algebra R T] [Module.FaithfullyFlat R T]
-    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    (f : M →ₗ[R] N)
-    (h : Function.Bijective (LinearMap.lTensor T f)) : Function.Bijective f := by
-  exact (Module.FaithfullyFlat.lTensor_bijective_iff_bijective
-    (R := R) (M := T) (f := f)).mp h
-
 theorem linearMap_bijective_of_localizations
     {R M N : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
@@ -293,8 +284,7 @@ theorem localizedMap_bijective_of_lTensor
   let eN : T ⊗[Localization S] LocalizedModule S N ≃ₗ[T] T ⊗[R] N :=
     eN₁.trans eN₂
   let fT := TensorProduct.AlgebraTensorModule.lTensor T T f
-  let fLocT := TensorProduct.AlgebraTensorModule.lTensor T T
-    (LocalizedModule.map S f)
+  let fLocT := (LocalizedModule.map S f).baseChange T
   have hcomm : eN.toLinearMap.comp fLocT = fT.comp eM.toLinearMap := by
     apply LinearMap.ext
     intro z
@@ -324,9 +314,7 @@ theorem localizedMap_bijective_of_lTensor
         refine ⟨x, ?_⟩
         apply eN.injective
         exact hx⟩
-  exact bijective_of_faithfullyFlat_lTensor (LocalizedModule.map S f) (by
-    change Function.Bijective (LinearMap.lTensor T (LocalizedModule.map S f))
-    exact hlocalTensor)
+  exact (LinearMap.baseChange_bijective_iff _ _).mp hlocalTensor
 
 theorem atPrime_localRingHom_faithfullyFlat
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)

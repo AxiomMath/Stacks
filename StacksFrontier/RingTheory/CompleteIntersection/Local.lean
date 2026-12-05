@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import StacksFrontier.RingTheory.CompleteIntersection.LocalRing
 public import StacksFrontier.RingTheory.CohenMacaulay.RegularSequence
 public import StacksFrontier.RingTheory.RegularLocalRing.Basic

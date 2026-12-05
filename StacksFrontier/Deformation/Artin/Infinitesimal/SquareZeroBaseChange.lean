@@ -140,7 +140,7 @@ public theorem isHomLift_squareZeroLiftOver_hom
   have hr : p.obj a.val.right = squareZeroOver A B S hS toS M := congrArg Under.right a.property
   apply IsHomLift.of_fac p (squareZeroArrow A B S hS toS hA M) a.val.hom hx hr
   have hw := Under.w (eqToHom a.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right a.property.symm] at hw
   change p.map a.val.hom ≫ eqToHom hr = eqToHom hx ≫ squareZeroArrow A B S hS toS hA M at hw
   rw [hw]
   simp
@@ -281,7 +281,8 @@ public theorem eq_of_isSiteSquareZeroLiftBaseChange
     (Under.isoMk ⟨ι, ι', hιι', hι'ι⟩ hunder) ?_⟩
   refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _ b₁.property b₂.property ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.id_right]
+  simp only [Under.comp_right, Under.eqToHom_right b₁.property.symm,
+    Under.eqToHom_right b₂.property, Under.id_right]
   exact IsHomLift.fac' p (𝟙 (squareZeroOver C B S hS toSC N)) ι
 
 include hp hφ₀ hsq in

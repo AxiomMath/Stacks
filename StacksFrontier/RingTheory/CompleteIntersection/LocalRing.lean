@@ -1074,16 +1074,17 @@ public theorem IsCompleteIntersection.tfae (k : Type u) [Field k] (S : Type v) [
   tfae_have 2 → 1 := by
     intro h2
     obtain ⟨n, q, hq, φ, hφ⟩ := exists_atPrime_surjective k S
+    let u : ULift.{w} (Localization.AtPrime q) ≃ₐ[k] Localization.AtPrime q := ULift.algEquiv
     have iess : Algebra.EssFiniteType k (ULift.{w} (Localization.AtPrime q)) :=
-      essFiniteType_of_algEquiv (ULift.algEquiv (R := k)).symm
+      essFiniteType_of_algEquiv u.symm
     have ireg : IsRegularLocalRing (ULift.{w} (Localization.AtPrime q)) :=
       IsRegularLocalRing.of_ringEquiv (ULift.ringEquiv).symm
     have h :=
       h2 (ULift.{w} (Localization.AtPrime q)) inferInstance inferInstance ireg iess
-        (φ.comp (ULift.algEquiv (R := k)).toAlgHom) (hφ.comp (ULift.algEquiv (R := k)).surjective)
+        (φ.comp u.toAlgHom) (hφ.comp u.surjective)
     obtain ⟨rs, hrs, hker⟩ :=
-      exists_isRegular_ker_of_algEquiv (ULift.algEquiv (R := k)).symm (f := φ) (g :=
-        φ.comp (ULift.algEquiv (R := k)).toAlgHom) (fun x ↦ by simp) h
+      exists_isRegular_ker_of_algEquiv u.symm (f := φ) (g := φ.comp u.toAlgHom)
+        (fun x ↦ by simp) h
     exact
       isCompleteIntersection_of_ker_eq_ofList hφ hrs hker
   tfae_finish

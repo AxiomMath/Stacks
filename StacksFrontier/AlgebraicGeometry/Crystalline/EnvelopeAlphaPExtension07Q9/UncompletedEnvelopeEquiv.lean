@@ -677,7 +677,7 @@ public def alphaPEnvelopeAlgEquiv₀
       (polynomialDividedPowerEnvelope (alphaPSituation s c) g').structureMap a) :
     (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object ≃ₐ[s.A]
       primeRing (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct) :=
-  AlgEquiv.ofRingEquiv (f := alphaPEnvelopeEquiv₀ hg hnone hsome hct) fun a => by
+  AlgEquiv.ofCommutes (alphaPEnvelopeEquiv₀ hg hnone hsome hct) fun a => by
     rw [hA', alphaPEnvelopeEquiv₀_apply, alphaPEnvelopeToPrime₀_structureMap,
       IsScalarTower.algebraMap_apply s.A (polynomialDividedPowerEnvelope s g).object
         (primeRing (polynomialDividedPowerEnvelope s g).object s.p (alphaPLift g ct)), hA]

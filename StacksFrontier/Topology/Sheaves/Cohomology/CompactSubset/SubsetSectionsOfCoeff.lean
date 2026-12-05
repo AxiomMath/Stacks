@@ -259,7 +259,7 @@ theorem surjective_subsetSectionsMap (F : X.Sheaf C) {Z : Set X} (hZ : IsCompact
   refine (germ_ambientSection (Stacks.subsetInclusion X Z) F
       (top_le_map_openNhdsSet (⟨⨆ z, V z, hZV⟩ : OpenNhdsSet Z)) z _root_.trivial b).trans ?_
   refine (congrArg (ambientStalkHom (Stacks.subsetInclusion X Z) F z)
-    ((((F.presheaf.germ_res_apply (Opens.leSupr V z') (z : X) hz' b).symm).trans
+    ((((F.presheaf.germ_res_apply (Opens.leISup V z') (z : X) hz' b).symm).trans
         (congrArg (F.presheaf.germ (V z') (z : X) hz') (hb z'))).trans
       (F.presheaf.germ_res_apply (iVN z') (z : X) hz' (a z')))).trans ?_
   exact ha z' (z : X) z.property ((iVN z').le hz')

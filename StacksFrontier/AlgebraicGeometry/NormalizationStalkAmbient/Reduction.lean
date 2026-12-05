@@ -29,11 +29,13 @@ its own residue field, which is the residue field of the corresponding minimal p
 
 ## Implementation notes
 
-The `A`-algebra structures are the ones given by `reductionFractionRingHom` and
-`minimalPrimeResidueFieldProductHom`, rather than by whatever instances typeclass synthesis
-finds; the equivalences are therefore assembled as ring equivalences and packaged with an
-explicit `commutes` proof.  Minimal primes of the reduction are indexed by the minimal primes
-of `A` itself, through `minimalPrimeMapNilradical`, so no reindexing of the products is needed.
+The equivalences of the ambient algebras are stated for Mathlib's `A`-algebra instances on
+`FractionRing (A ⧸ nilradical A)` and on the product of the residue fields, whose structure maps
+are, by definition, `reductionFractionRingHom` and `minimalPrimeResidueFieldProductHom`.  The
+integral closures are taken for the `A`-algebra structures given by these two ring maps,
+installed as local instances; their equivalence is assembled from the ring equivalence and an
+explicit `commutes` proof.  Minimal primes of the reduction are indexed by the minimal primes of
+`A` itself, through `minimalPrimeMapNilradical`, so no reindexing of the products is needed.
 
 ## References
 
@@ -229,21 +231,35 @@ public noncomputable def fractionRingReductionRingEquivMinimalPrimeResidueFields
           (minimalPrimeMapNilradical_mem A p).1.1)).toRingEquiv.trans
     (RingEquiv.piCongrRight (localizationNilradicalRingEquivResidueField A))
 
+/-- The identification of the total ring of fractions of the reduction with the product of the
+residue fields of the minimal primes is compatible with the maps from the ring. -/
+public theorem
+    fractionRingReductionRingEquivMinimalPrimeResidueFields_reductionFractionRingHom
+    (hA : (minimalPrimes A).Finite) (a : A) :
+    fractionRingReductionRingEquivMinimalPrimeResidueFields A hA (reductionFractionRingHom A a) =
+      minimalPrimeResidueFieldProductHom A a := by
+  have : Finite (minimalPrimes A) := hA
+  have := isLocalization_pi_localizationNilradical A hA
+  change (RingEquiv.piCongrRight (localizationNilradicalRingEquivResidueField A))
+      (IsLocalization.algEquiv (nonZeroDivisors (A ⧸ nilradical A))
+        (FractionRing (A ⧸ nilradical A)) _
+        ((algebraMap (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A)))
+          (Ideal.Quotient.mk (nilradical A) a))) = _
+  rw [AlgEquiv.commutes]
+  funext p
+  exact localizationNilradicalRingEquivResidueField_algebraMap A p a
+
 /-- **For a reduced ring, the total ring of fractions of its reduction is, as an algebra over the
 ring, its own total ring of fractions.**  The nilradical is trivial, so the reduction is the ring
 itself, and a ring isomorphism carries one total ring of fractions to the other. -/
 public noncomputable def fractionRingReductionAlgEquiv (hred : IsReduced A) :
-    letI : Algebra A (FractionRing (A ⧸ nilradical A)) :=
-      (reductionFractionRingHom A).toAlgebra
     FractionRing (A ⧸ nilradical A) ≃ₐ[A] FractionRing A := by
-  letI : Algebra A (FractionRing (A ⧸ nilradical A)) :=
-    (reductionFractionRingHom A).toAlgebra
   have h0 : nilradical A = ⊥ := nilradical_eq_bot_iff.mpr hred
   let b : (A ⧸ nilradical A) ≃+* A :=
     (Ideal.quotEquivOfEq h0).trans (RingEquiv.quotientBot A)
   let e : FractionRing (A ⧸ nilradical A) ≃+* FractionRing A :=
     IsFractionRing.ringEquivOfRingEquiv b
-  refine AlgEquiv.ofRingEquiv (f := e) ?_
+  refine AlgEquiv.ofCommutes e ?_
   intro a
   change e (algebraMap (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A))
     (Ideal.Quotient.mk (nilradical A) a)) = algebraMap A (FractionRing A) a
@@ -255,26 +271,9 @@ the total ring of fractions of the reduction is the product of the residue field
 minimal primes, as an algebra over the ring. -/
 public noncomputable def fractionRingReductionAlgEquivMinimalPrimeResidueFields
     (hA : (minimalPrimes A).Finite) :
-    letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
-    letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-      (minimalPrimeResidueFieldProductHom A).toAlgebra
     FractionRing (A ⧸ nilradical A) ≃ₐ[A] minimalPrimeResidueFieldProduct A :=
-  letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
-  letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
-    (minimalPrimeResidueFieldProductHom A).toAlgebra
-  letI : Finite (minimalPrimes A) := hA
-  letI := isLocalization_pi_localizationNilradical A hA
-  AlgEquiv.ofRingEquiv
-    (f := fractionRingReductionRingEquivMinimalPrimeResidueFields A hA)
-    (fun a ↦ by
-      change (RingEquiv.piCongrRight (localizationNilradicalRingEquivResidueField A))
-          (IsLocalization.algEquiv (nonZeroDivisors (A ⧸ nilradical A))
-            (FractionRing (A ⧸ nilradical A)) _
-            ((algebraMap (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A)))
-              (Ideal.Quotient.mk (nilradical A) a))) = _
-      rw [AlgEquiv.commutes]
-      funext p
-      exact localizationNilradicalRingEquivResidueField_algebraMap A p a)
+  AlgEquiv.ofCommutes (fractionRingReductionRingEquivMinimalPrimeResidueFields A hA)
+    (fractionRingReductionRingEquivMinimalPrimeResidueFields_reductionFractionRingHom A hA)
 
 /-- **Stacks Project, Tag 0C3B.** The integral closure of a ring in the total ring of fractions
 of its reduction agrees with its integral closure in the product of the residue fields of its
@@ -289,10 +288,9 @@ public noncomputable def integralClosureReductionAlgEquivMinimalPrimeResidueFiel
   letI : Algebra A (FractionRing (A ⧸ nilradical A)) := (reductionFractionRingHom A).toAlgebra
   letI : Algebra A (minimalPrimeResidueFieldProduct A) :=
     (minimalPrimeResidueFieldProductHom A).toAlgebra
-  let e := fractionRingReductionAlgEquivMinimalPrimeResidueFields A hA
-  ((integralClosure A (FractionRing (A ⧸ nilradical A))).equivMapOfInjective
-      e.toAlgHom e.injective).trans
-    (Subalgebra.equivOfEq _ _ (integralClosure_map_algEquiv e))
+  AlgEquiv.mapIntegralClosure <| AlgEquiv.ofCommutes
+    (fractionRingReductionRingEquivMinimalPrimeResidueFields A hA)
+    (fractionRingReductionRingEquivMinimalPrimeResidueFields_reductionFractionRingHom A hA)
 
 end Ambient
 

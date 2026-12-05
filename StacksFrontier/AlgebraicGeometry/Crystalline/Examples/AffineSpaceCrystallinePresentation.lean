@@ -132,7 +132,7 @@ theorem algebraMap_polynomial (a : (T.affineSit.A : Type)) :
 
 /-- `Γ(Spec 𝐙_p, 𝒪) ≃ 𝐙_p` as an isomorphism of algebras over `Γ(Spec 𝐙_p, 𝒪)`. -/
 def baseSectionsAlgEquiv : (T.affineSit.A : Type) ≃ₐ[(T.affineSit.A : Type)] T.A :=
-  AlgEquiv.ofRingEquiv (f := T.baseSectionsEquiv) fun _ ↦ rfl
+  AlgEquiv.ofCommutes T.baseSectionsEquiv fun _ ↦ rfl
 
 /-- **`P` is smooth over the base ring of the situation**: it is the polynomial ring over
 `Γ(Spec 𝐙_p, 𝒪)` transported along `Γ(Spec 𝐙_p, 𝒪) ≃ 𝐙_p`. -/

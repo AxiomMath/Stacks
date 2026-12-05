@@ -110,7 +110,7 @@ theorem pointCorrHom_comp_graphHom {X Y : (SmoothProjectiveScheme k).FullSubcate
   have : CompactSpace X.obj.left := QuasiCompact.compactSpace_of_compactSpace X.obj.hom
   have : CompactSpace Y.obj.left := QuasiCompact.compactSpace_of_compactSpace Y.obj.hom
   have h₀ := LinearMap.congr_fun (pushforward_graphCorrespondenceSP f i) ((1 : ℚ) ⊗ₜ[ℤ] β)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.baseChange_tmul,
     rationalCodimensionToCodimChow_tmul, one_smul] at h₀
   rw [pointCorrHom_apply, pointCorrHom_apply, ← homOf_graphCorrespondenceSP, homOf_comp_homOf,
     ← pointCorrEquiv_pushforward, h₀]

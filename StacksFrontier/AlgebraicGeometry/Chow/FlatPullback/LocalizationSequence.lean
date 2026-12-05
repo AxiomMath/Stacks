@@ -73,8 +73,7 @@ theorem relativeDimension_comp_of_bijective_residueFieldMap {X Z S : Scheme.{u}}
     rw [Scheme.residueFieldMap_comp]
     rfl
   let e : X.residueField (i.base z) ≃ₐ[S.residueField (p.base (i.base z))] Z.residueField z :=
-    { __ := RingEquiv.ofBijective (i.residueFieldMap z).hom hz
-      commutes' := hcm }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (i.residueFieldMap z).hom hz) hcm
   change δ (p.base (i.base z)) +
       (Cardinal.toNat (Algebra.trdeg (S.residueField (p.base (i.base z)))
         (Z.residueField z)) : ℤ) =

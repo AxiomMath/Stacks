@@ -289,7 +289,7 @@ theorem toFun_of_pow_of_isoFamily {ψ : VeroneseSections 𝒜 d L}
   have hV : nonvanishingOpen Y L (psiSection 𝒜 ψ f)
       ≤ toProj 𝒜 φ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) :=
     (preimage_basicOpen_eq 𝒜 hp f).ge
-  have hmem : (a : A) ∈ 𝒜 (n • d) := by simp [smul_eq_mul]
+  have hmem : (a : A) ∈ 𝒜 (n • d) := by simp
   have h := hp.2 f _ hV n (a : A) hmem a rfl
   have h' := hp'.2 f _ hV n (a : A) hmem a rfl
   rw [resTop_app, h, Scheme.Modules.Hom.app_smul, ← resTop_app, hpow f, ← h']

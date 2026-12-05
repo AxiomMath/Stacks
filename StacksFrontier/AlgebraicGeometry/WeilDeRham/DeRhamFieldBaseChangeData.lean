@@ -190,7 +190,7 @@ theorem twistEquiv_deRhamCohBaseChangeAlgEquiv_firstChernClass
     (𝔇' := DeRhamWeil.deRhamFirstChernClassData K) (TensorProduct.AlgebraTensorModule.rid k K K)
     (fun X => deRhamCohBaseChangeAlgEquiv K X) X (DirectSum.of (DeRhamWeil.piece X) 2 p) (1 : k)
   simp only [DeRhamWeil.firstChernClass, AddMonoidHom.comp_apply,
-    LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_coe]
+    LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_toLinearMap]
   rw [untwist_symm_apply, untwist_symm_apply]
   refine hT.trans ?_
   congr 1

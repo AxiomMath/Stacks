@@ -479,7 +479,7 @@ theorem compositionCycle_closedSubscheme
         (pullback.fst (pullback.fst (pr₁₂ sX sY sZ) a) (pullback.fst (pr₂₃ sX sY sZ) b) ≫
           pullback.fst (pr₁₂ sX sY sZ) a) ((f : ℤ) - (r + s))) := by
   simp only [compositionCycle, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
-    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   rw [flatPullbackChow_mk_cycleAssociatedToClosedSubscheme (tripleBase sX sY sZ) (prodBase sX sY)
       (pr₁₂ sX sY sZ) (pr₁₂_comp_prodBase sX sY sZ) f (relativeDimension_pr₁₂ k sX sY sZ hZ) a _ ha,
     flatPullbackChow_mk_cycleAssociatedToClosedSubscheme (tripleBase sX sY sZ) (prodBase sY sZ)

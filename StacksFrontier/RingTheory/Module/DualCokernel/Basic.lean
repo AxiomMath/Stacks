@@ -62,7 +62,7 @@ theorem map_ker_evalEquiv [IsReflexive S M] [Projective S N] (d : M →ₗ[S] N)
     (ker d).map (evalEquiv S M : M →ₗ[S] Dual S (Dual S M)) =
       (range d.dualMap).dualAnnihilator := by
   ext ψ
-  simp only [Submodule.mem_map, mem_ker, LinearEquiv.coe_coe, Submodule.mem_dualAnnihilator,
+  simp only [Submodule.mem_map, mem_ker, LinearEquiv.coe_toLinearMap, Submodule.mem_dualAnnihilator,
     mem_range, forall_exists_index, forall_apply_eq_imp_iff]
   constructor
   · rintro ⟨m, hm, rfl⟩ φ
@@ -143,7 +143,7 @@ theorem dualBaseChangeEquiv_comp_baseChange_dualMap (d : M →ₗ[S] N) :
   have h {P : Type u} [AddCommGroup P] [Module S P] (p : P) :
       (t' ⊗ₜ[S] p : T ⊗[S] P) = t' • (1 ⊗ₜ[S] p) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply, baseChange_tmul,
+  simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, baseChange_tmul,
     dualMap_apply]
   rw [h m, map_smul, h (d m), map_smul, dualBaseChangeEquiv_tmul_tmul,
     dualBaseChangeEquiv_tmul_tmul, dualMap_apply]
@@ -370,7 +370,7 @@ theorem baseChange_eq_zero_of_dualCoker_equiv (d : M →ₗ[S] N) {r : ℕ}
   have hπ : Function.Injective π := by
     intro x y hxy
     have h := @hinj (eD x) (eD y) (by
-      simp only [coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.symm_apply_apply]
       rw [hxy])
     exact eD.injective h

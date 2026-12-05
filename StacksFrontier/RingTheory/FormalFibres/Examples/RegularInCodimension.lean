@@ -569,11 +569,7 @@ private theorem propertyRk_after_finiteExtensions_of_finite_isSeparable
       simp only [map_one, one_mul]
     have : Algebra.FormallyUnramified k k' :=
       Algebra.FormallyUnramified.of_isSeparable k k'
-    let e : (R ⊗[k] k') ≃ₐ[R] A :=
-      { (Algebra.TensorProduct.comm k R k').toRingEquiv with
-        commutes' r := by
-          change (Algebra.TensorProduct.comm k R k') (r ⊗ₜ[k] 1) = 1 ⊗ₜ[k] r
-          exact Algebra.TensorProduct.comm_tmul _ _ _ }
+    let e : (R ⊗[k] k') ≃ₐ[R] A := Algebra.TensorProduct.commRight k R k'
     have : Algebra.FormallyUnramified R A := Algebra.FormallyUnramified.of_equiv e
     have : Algebra.FormallySmooth A R := Algebra.FormallySmooth.of_restrictScalars R A R
     have : Algebra.FiniteType A R := Algebra.FiniteType.of_surjective

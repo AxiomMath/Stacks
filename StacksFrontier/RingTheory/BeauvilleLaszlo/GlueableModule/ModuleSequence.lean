@@ -676,11 +676,12 @@ private theorem module_sequence_exact_epi_of_ring
     constructor
     · intro hz
       have hz' : b.lTensor M (e.symm z) = 0 := by
-        simp only [heb, LinearMap.comp_apply, LinearEquiv.coe_coe, e.apply_symm_apply, hz]
+        simp only [heb, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, e.apply_symm_apply, hz]
       obtain ⟨x, hx⟩ := (het _).mp hz'
       refine ⟨TensorProduct.rid R M x, ?_⟩
       have heax := LinearMap.congr_fun hea x
-      simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, hx, e.apply_symm_apply] using heax.symm
+      simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hx,
+        e.apply_symm_apply] using heax.symm
     · rintro ⟨m, rfl⟩
       change tensorAwayDifference M f (toTensorBaseChanges M f m) = 0
       simp [toTensorBaseChanges, tensorAwayDifference]
@@ -689,7 +690,7 @@ private theorem module_sequence_exact_epi_of_ring
     rw [ULift.map_surjective]
     intro z
     obtain ⟨x, hx⟩ := hbt z
-    exact ⟨e x, by simpa only [heb, LinearMap.comp_apply, LinearEquiv.coe_coe] using hx⟩
+    exact ⟨e x, by simpa only [heb, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using hx⟩
 
 private theorem module_sequence_shortExact_iff_of_ring
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]

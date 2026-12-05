@@ -236,12 +236,8 @@ public def smallProetaleBaseChangeProjection {T T' : BigProetaleOver B S hS} (f 
 
 section
 
--- The identity object of a small pro-étale site and the sheaf functors attached to base
--- change unfold only at default transparency, which the elaborator does not do by itself
--- inside the rewriting below.
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-
 private abbrev smallProetaleIdentity (T : B.Scheme) :
     SmallProetale B T.obj T.property :=
   smallIdentity B T.obj T.property

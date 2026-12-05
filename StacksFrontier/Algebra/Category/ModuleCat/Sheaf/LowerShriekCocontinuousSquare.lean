@@ -310,7 +310,7 @@ theorem nonempty_inverseImage_comp_cocontinuousPushforward_iso
     (F' : CocontinuousPushforward.{v} J' K' u' (inverseImageRing J' J v' OC)
       (inverseImageRing K' K v OD)) (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final)
     (hlinear : ∀ σ : v'.sheafPushforwardContinuous AddCommGrpCat.{v} J' J ⋙
           u'.sheafPushforwardCocontinuous AddCommGrpCat.{v} J' K' ≅
@@ -376,7 +376,7 @@ theorem nonempty_lowerShriek_comp_leftAdjoint_iso
       (inverseImageRing K' K v OD)) [F.functor.IsRightAdjoint] [F'.functor.IsRightAdjoint]
     (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final)
     (hlinear : ∀ σ : v'.sheafPushforwardContinuous AddCommGrpCat.{v} J' J ⋙
           u'.sheafPushforwardCocontinuous AddCommGrpCat.{v} J' K' ≅
@@ -445,7 +445,7 @@ def inverseImageCompCocontinuousPushforwardOfIso
     (fSharp : OD ⟶ (u.sheafPushforwardCocontinuous RingCat.{r} J K).obj OC)
     (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     inverseImage.{v} J' J v' OC ⋙
         (CocontinuousPushforward.of.{v} J' K' u'
@@ -459,7 +459,7 @@ theorem nonempty_inverseImage_comp_cocontinuousPushforwardOf_iso
     (fSharp : OD ⟶ (u.sheafPushforwardCocontinuous RingCat.{r} J K).obj OC)
     (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     Nonempty (inverseImage.{v} J' J v' OC ⋙
         (CocontinuousPushforward.of.{v} J' K' u'
@@ -502,7 +502,7 @@ def lowerShriekCompLeftAdjointOfIso
     (fSharp : OD ⟶ (u.sheafPushforwardCocontinuous RingCat.{r} J K).obj OC)
     (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal : ∀ V' : D',
-      (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+      (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     (CocontinuousPushforward.of.{v} J' K' u'
           (structureMapSquare (J' := J') (K' := K') fSharp hsq)).functor.leftAdjoint ⋙

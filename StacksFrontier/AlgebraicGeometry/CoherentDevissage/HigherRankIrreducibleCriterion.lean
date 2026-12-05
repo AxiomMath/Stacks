@@ -148,13 +148,13 @@ private lemma subsheaf_le_idealPowerMultiple {X : Scheme.{u}} {M : X.Modules}
     H ≤ Stacks.Algebraization.idealPowerMultiple I n M := by
   apply Stacks.Algebraization.submodule_le_of_affine
   intro U
-  apply IsConcreteLE.le_iff.mpr
+  apply le_iff_mem_imp_mem.mpr
   intro s hs
   have hgen : I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)) ≤
       (Stacks.Algebraization.idealPowerMultiple I n M).toSubmodule.obj (op U.val) :=
     (Stacks.Algebraization.idealPowerMultiple_le_iff I n M
       (Stacks.Algebraization.idealPowerMultiple I n M)).mp le_rfl U
-  exact IsConcreteLE.le_iff.mp hgen (h U ⟨s, hs⟩)
+  exact le_iff_mem_imp_mem.mp hgen (h U ⟨s, hs⟩)
 
 private alias idealPowerMultiple_le_comap := Stacks.Coherent.idealPowerMultiple_le_comap
 
@@ -263,9 +263,14 @@ theorem supp_pushforward_subset_range {Z X : Scheme.{u}} (i : Z ⟶ X)
   obtain ⟨a, ha⟩ := hx
   exact ha ((AddCommGrpCat.subsingleton_of_isZero hzero').elim a 0)
 
+-- Not an `alias` of `AlgebraicGeometry.supp_subset_union_of_shortExact`: a public `alias` needs
+-- its target in the public scope, and `TwistedSheaf.EmbeddedPointStep` is imported privately so
+-- that it is not re-exported to the importers of this file.
 /-- The middle term of a short exact sequence is supported inside the union of the supports of
 the outer two. -/
-alias supp_middle_subset := AlgebraicGeometry.supp_subset_union_of_shortExact
+theorem supp_middle_subset {X : Scheme.{u}} (S : ShortComplex X.Modules) (hS : S.ShortExact) :
+    SheafOfModules.supp S.X₂ ⊆ SheafOfModules.supp S.X₁ ∪ SheafOfModules.supp S.X₃ :=
+  AlgebraicGeometry.supp_subset_union_of_shortExact S hS
 
 /-- **The support of the middle term of a short exact sequence is the union of the supports of
 the outer two terms.** -/

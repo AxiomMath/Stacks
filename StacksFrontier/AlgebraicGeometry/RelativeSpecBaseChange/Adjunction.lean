@@ -115,7 +115,7 @@ public noncomputable def rightIso :
 `g⁻¹A ⊗_{g⁻¹𝒪_S} 𝒪_T ⟶ B` is the same thing as a morphism of `𝒪_S`-algebras `A ⟶ g_*B`. -/
 public noncomputable def algebraPullbackPushforwardAdjunction :
     algebraPullback g ⊣ algebraPushforward g :=
-  ((Under.postAdjunctionLeft (X := S.sheaf)
+  ((Under.postAdjunctionLeft (Y := S.sheaf)
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g.base)).comp
     (Under.mapPushoutAdj (inverseImageStructureMap g))).ofNatIsoRight (rightIso g)
 

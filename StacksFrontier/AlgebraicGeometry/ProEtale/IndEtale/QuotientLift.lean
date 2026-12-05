@@ -478,7 +478,6 @@ private theorem etaleQuotientLift_map_ext (A : Type u) [CommRing A]
   let : IsFinitelyPresentable.{u} S.obj := etaleUnder_finitelyPresentable A S
   let : EssentiallySmall.{u, u, u + 1} (etaleQuotientLiftIndex A I V) :=
     etaleQuotientLiftIndex_essentiallySmall A I V
-  let : Fact Cardinal.aleph0.IsRegular := Cardinal.fact_isRegular_aleph0
   let : IsCardinalFiltered (etaleQuotientLiftIndex A I V) Cardinal.aleph0 :=
     (isCardinalFiltered_aleph0_iff _).2 inferInstance
   let : IsCardinalPresentable.{u} S.obj Cardinal.aleph0 := inferInstance

@@ -45,9 +45,10 @@ localization, and `RT` takes the image of a graded injective K-injective module 
 an object is a colimit, so it is determined only up to canonical isomorphism, whereas the source
 reads off an equality `RT(I) = T(I)`. An object of `derivedCategory A` *is* a right differential
 graded module — formally inverting arrows leaves the objects alone, so
-`SheafOfModules.DifferentialGradedModule.derivedCategoryModule` reads it back off and the round
-trip is `rfl` — so the object map may be replaced, by `CategoryTheory.Functor.copyObj`, with one
-that takes the prescribed value on the nose. This changes nothing:
+`SheafOfModules.DifferentialGradedModule.derivedCategoryModule` reads it back off, and the round
+trip is the identity (`derivedCategoryModule_toDerivedCategory_obj`) — so the object map may be
+replaced, by `CategoryTheory.Functor.copyObj`, with one that takes the prescribed value on the
+nose. This changes nothing:
 `SheafOfModules.DifferentialGradedModule.isoRigidRightDerivedExtension` identifies the two
 functors, and the transported comparison map still exhibits the transported functor as the right
 derived functor. It is the right derived twin of
@@ -186,14 +187,24 @@ def rigidRightDerivedExtensionObj : derivedCategory.{u, v, max u v w} A → H :=
     (fun _ => T.obj ((HomotopyCategory.quotient A).obj (derivedCategoryModule A Z)))
     (fun _ => (rightDerivedExtension T).obj Z)
 
+/-- At an object of `D(A, d)` representing a graded injective K-injective right differential
+graded module the object map is `T` of that module. -/
+theorem rigidRightDerivedExtensionObj_of_isDGInjective_derivedCategoryModule
+    {Z : derivedCategory.{u, v, max u v w} A} (hZ : IsDGInjective (derivedCategoryModule A Z)) :
+    rigidRightDerivedExtensionObj T Z =
+      T.obj ((HomotopyCategory.quotient A).obj (derivedCategoryModule A Z)) :=
+  dite_eq_left hZ
+
 /-- At the image of a graded injective K-injective right differential graded module the object map
 is `T(I)`. -/
 theorem rigidRightDerivedExtensionObj_of_isDGInjective
     {I : DifferentialGradedModule.{u, v, max u v w} A} (hI : IsDGInjective I) :
     rigidRightDerivedExtensionObj T ((toDerivedCategory.{u, v, max u v w} A).obj
         ((HomotopyCategory.quotient A).obj I)) =
-      T.obj ((HomotopyCategory.quotient A).obj I) :=
-  dite_eq_left hI
+      T.obj ((HomotopyCategory.quotient A).obj I) := by
+  rw [rigidRightDerivedExtensionObj_of_isDGInjective_derivedCategoryModule T
+      (by rwa [derivedCategoryModule_toDerivedCategory_obj]),
+    derivedCategoryModule_toDerivedCategory_obj]
 
 /-- Away from the graded injective K-injective modules the object map is the value of
 `rightDerivedExtension`. -/
@@ -207,9 +218,27 @@ the comparison map at a graded injective K-injective module, and the identity el
 def rigidRightDerivedExtensionObjIso (Z : derivedCategory.{u, v, max u v w} A) :
     (rightDerivedExtension T).obj Z ≅ rigidRightDerivedExtensionObj T Z :=
   @dite _ (IsDGInjective (derivedCategoryModule A Z)) (Classical.dec _)
-    (fun h => rightDerivedExtensionObjIso T h ≪≫
-      eqToIso (rigidRightDerivedExtensionObj_of_isDGInjective T h).symm)
+    (fun h => (rightDerivedExtension T).mapIso
+        (eqToIso (toDerivedCategory_obj_quotient_obj_derivedCategoryModule A Z).symm) ≪≫
+      rightDerivedExtensionObjIso T h ≪≫
+        eqToIso (rigidRightDerivedExtensionObj_of_isDGInjective_derivedCategoryModule T h).symm)
     (fun h => eqToIso (rigidRightDerivedExtensionObj_of_not_isDGInjective T h).symm)
+
+/-- The identification of `rightDerivedExtensionObjIso`, transported to an object `Z` of `D(A, d)`
+and to an object `Y` of the target along equalities, only depends on the module up to equality. -/
+private theorem rightDerivedExtensionObjIso_transport
+    {I I' : DifferentialGradedModule.{u, v, max u v w} A} (hII' : I = I') (hI : IsDGInjective I)
+    (hI' : IsDGInjective I') {Z : derivedCategory.{u, v, max u v w} A}
+    (e : (toDerivedCategory.{u, v, max u v w} A).obj ((HomotopyCategory.quotient A).obj I) = Z)
+    (e' : (toDerivedCategory.{u, v, max u v w} A).obj ((HomotopyCategory.quotient A).obj I') = Z)
+    {Y : H} (h : T.obj ((HomotopyCategory.quotient A).obj I) = Y)
+    (h' : T.obj ((HomotopyCategory.quotient A).obj I') = Y) :
+    (rightDerivedExtension T).mapIso (eqToIso e.symm) ≪≫ rightDerivedExtensionObjIso T hI ≪≫
+        eqToIso h =
+      (rightDerivedExtension T).mapIso (eqToIso e'.symm) ≪≫ rightDerivedExtensionObjIso T hI' ≪≫
+        eqToIso h' := by
+  subst hII'
+  rfl
 
 /-- At the image of a graded injective K-injective right differential graded module that
 isomorphism is the inverse of the comparison map. -/
@@ -218,8 +247,16 @@ theorem rigidRightDerivedExtensionObjIso_of_isDGInjective
     rigidRightDerivedExtensionObjIso T ((toDerivedCategory.{u, v, max u v w} A).obj
         ((HomotopyCategory.quotient A).obj I)) =
       rightDerivedExtensionObjIso T hI ≪≫
-        eqToIso (rigidRightDerivedExtensionObj_of_isDGInjective T hI).symm :=
-  dite_eq_left hI
+        eqToIso (rigidRightDerivedExtensionObj_of_isDGInjective T hI).symm := by
+  have hc : IsDGInjective (derivedCategoryModule A ((toDerivedCategory.{u, v, max u v w} A).obj
+      ((HomotopyCategory.quotient A).obj I))) := by
+    rwa [derivedCategoryModule_toDerivedCategory_obj]
+  refine (dite_eq_left hc).trans ((rightDerivedExtensionObjIso_transport T
+    (derivedCategoryModule_toDerivedCategory_obj A I) hc hI
+    (toDerivedCategory_obj_quotient_obj_derivedCategoryModule A _) rfl
+    (rigidRightDerivedExtensionObj_of_isDGInjective_derivedCategoryModule T hc).symm
+    (rigidRightDerivedExtensionObj_of_isDGInjective T hI).symm).trans ?_)
+  simp
 
 /-- **The rigidified right derived extension** `RT : D(A, d) ⥤ D`: the right derived extension
 with its object map replaced by the isomorphic one above, so that its value at the image of a

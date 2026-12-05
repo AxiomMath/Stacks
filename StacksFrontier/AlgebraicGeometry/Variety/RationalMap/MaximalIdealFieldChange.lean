@@ -250,8 +250,8 @@ noncomputable def residueBaseChangeTensorHom
   pushout.map _ _ _ _ (𝟙 _)
     (specFieldResidueIso K (Scheme.Pullback.Triplet.ofPoint y).y).inv
     (specFieldResidueIso k (Scheme.Pullback.Triplet.ofPoint y).s).inv
-    (residueBaseChangeTensor_condition_left f (Scheme.Pullback.Triplet.ofPoint y))
-    (residueBaseChangeTensor_condition_right f (Scheme.Pullback.Triplet.ofPoint y))
+    (residueBaseChangeTensor_condition_left f (Scheme.Pullback.Triplet.ofPoint y)).symm
+    (residueBaseChangeTensor_condition_right f (Scheme.Pullback.Triplet.ofPoint y)).symm
 
 /-- The comparison map `residueBaseChangeTensorHom` is an isomorphism. -/
 instance residueBaseChangeTensorHom_isIso
@@ -260,8 +260,8 @@ instance residueBaseChangeTensorHom_isIso
     (y : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})) :
     IsIso (residueBaseChangeTensorHom f y) :=
   pushout.map_isIso _ _ _ _ _ _ _
-    (residueBaseChangeTensor_condition_left f (Scheme.Pullback.Triplet.ofPoint y))
-    (residueBaseChangeTensor_condition_right f (Scheme.Pullback.Triplet.ofPoint y))
+    (residueBaseChangeTensor_condition_left f (Scheme.Pullback.Triplet.ofPoint y)).symm
+    (residueBaseChangeTensor_condition_right f (Scheme.Pullback.Triplet.ofPoint y)).symm
 
 /-- The residue-field tensor in the pullback carrier is the tensor product over the
 original ground field. -/

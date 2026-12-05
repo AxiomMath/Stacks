@@ -123,7 +123,7 @@ public theorem two_le_enatCard_sigma_sepDegree_of_surjective
         (le_of_eq (hcontract m)) (Ideal.Quotient.mk (maximalIdeal A) a)) = _
       rw [Ideal.quotientMap_mk]
       exact hπ a
-    let ealg : (B ⧸ m.asIdeal) ≃ₐ[ResidueField A] T := { __ := q, commutes' := hcomm }
+    let ealg : (B ⧸ m.asIdeal) ≃ₐ[ResidueField A] T := AlgEquiv.ofCommutes q hcomm
     have hsepq : Algebra.IsSeparable (ResidueField A) (B ⧸ m.asIdeal) :=
       (AlgEquiv.Algebra.isSeparable_iff ealg).mpr ‹_›
     have hdeg : Field.sepDegree (ResidueField A) (B ⧸ m.asIdeal) = 2 := by

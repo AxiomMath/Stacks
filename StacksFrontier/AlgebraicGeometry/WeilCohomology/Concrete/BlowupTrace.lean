@@ -135,7 +135,7 @@ theorem untwistTrace_pull {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f 
     (lam : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d →ₗ[F] F) (a : 𝔇.H Y) :
     𝔇.untwistTrace X d lam (𝔇.pull f a) =
       𝔇.untwistTrace Y d (lam ∘ₗ 𝔇.pullGradeTw f (2 * (d : ℤ)) d) a := by
-  simp only [untwistTrace, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [untwistTrace, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   congr 1
   apply (tateTwistCoordinates 𝔇.coord (d : ℤ)).injective
   rw [LinearEquiv.apply_symm_apply, pullGradeTw, tateTwistCoordinates_map,

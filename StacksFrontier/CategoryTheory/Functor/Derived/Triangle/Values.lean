@@ -448,8 +448,7 @@ public lemma exists_map_of_isRightDerivedValueAt {X Y : C} (f : X ⟶ Y)
     intro s' a t f' hsq'
     refine map_comp_ι_app_eq F W f s' t (MorphismProperty.Under.mk ⊤ tk htk) f'
       (a.right ≫ fk) hsq' ?_
-    refine hsqk.trans ?_
-    simp [← MorphismProperty.Under.w a]
+    exact hsqk.trans (MorphismProperty.Under.w_assoc a fk).symm
   have e₁ := key s₀ α (MorphismProperty.Under.mk ⊤ t₀ ht₀) f₀ hsq₀
   have e₂ := key s β t f' hsq
   erw [e₁, e₂, F.map_comp, F.map_comp]

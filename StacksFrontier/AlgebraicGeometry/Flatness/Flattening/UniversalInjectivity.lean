@@ -74,9 +74,9 @@ theorem injective_rTensor_congr_of_linearEquiv {R : Type*} [CommSemiring R]
     [Module R Q'] (f : M →ₗ[R] N) (e : Q ≃ₗ[R] Q') :
     Function.Injective (f.rTensor Q) ↔ Function.Injective (f.rTensor Q') := by
   rw [← (LinearEquiv.lTensor N e).injective.of_comp_iff (f.rTensor Q),
-    ← LinearEquiv.coe_coe, LinearEquiv.coe_lTensor, ← LinearMap.coe_comp,
+    ← LinearEquiv.coe_toLinearMap, LinearEquiv.coe_lTensor, ← LinearMap.coe_comp,
     ← rTensor_comp_lTensor_comm f e.toLinearMap, LinearMap.coe_comp,
-    ← LinearEquiv.coe_lTensor, LinearEquiv.coe_coe,
+    ← LinearEquiv.coe_lTensor, LinearEquiv.coe_toLinearMap,
     Function.Injective.of_comp_iff' _ (LinearEquiv.lTensor M e).bijective]
 
 /-- The canonical isomorphism of a localized module restricts to the localization map. -/

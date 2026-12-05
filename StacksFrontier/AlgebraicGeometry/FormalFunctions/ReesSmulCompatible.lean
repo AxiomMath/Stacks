@@ -158,7 +158,8 @@ public theorem restrictScalars_relativeSpecQcohEquivalence_functor_map
         eqToHom (restrictScalars_relativeSpecQcohEquivalence_functor_obj_obj 𝒜 G') =
       eqToHom (restrictScalars_relativeSpecQcohEquivalence_functor_obj_obj 𝒜 G) ≫
         (AlgebraicGeometry.Scheme.Modules.pushforward (relativeSpecToBase 𝒜)).map
-          ((ObjectProperty.ι _).map ψ) :=
+          ((ObjectProperty.ι
+            (SheafOfModules.isQuasicoherent (relativeSpec 𝒜).ringCatSheaf)).map ψ) :=
   map_eqToHom_of_functor_eq (restrictScalars_relativeSpecQcohEquivalence_functor 𝒜) ψ _ _
 
 section Rees
@@ -286,10 +287,11 @@ public theorem reesSmulCompatible :
   exact rees_assemble
       (rees_smul_key I X M hneg k n b
         ((ObjectProperty.ι _).map (reesBaseChangeModuleIso I X M hqc hneg).inv)
-        ((ObjectProperty.ι _).map ((relativeSpecQcohEquivalence
-          (reesAlgebraSheaf (baseIdealSheaf A I X.hom))).functor.map
-          (ObjectProperty.homMk ((b : ↥(reesAlgebra I)) • 𝟙
-            (reesBaseChangeModule I X M hqc hneg)))))
+        ((ObjectProperty.ι (SheafOfModules.isQuasicoherent
+            (AlgebraSheaf.ringSheaf (reesAlgebraSheaf (baseIdealSheaf A I X.hom))))).map
+          ((relativeSpecQcohEquivalence (reesAlgebraSheaf (baseIdealSheaf A I X.hom))).functor.map
+            (ObjectProperty.homMk ((b : ↥(reesAlgebra I)) • 𝟙
+              (reesBaseChangeModule I X M hqc hneg)))))
         (by
           intro U w
           exact congrArg (fun t : (reesRelativeSpec I X).left.ringCatSheaf.obj.obj

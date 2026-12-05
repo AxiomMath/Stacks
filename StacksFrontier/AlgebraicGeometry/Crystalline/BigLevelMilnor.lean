@@ -54,8 +54,6 @@ variable {N : SmallSite.BigModuleSheaf S}
   (R : CochainComplex.InjectiveResolution
     ((CochainComplex.singleFunctor (SmallSite.BigModuleSheaf S) 0).obj N))
 
-set_option maxHeartbeats 1600000 in
--- elaborating the large composite of derived-category functors and unifying the proof term
 omit [HasDerivedCategory.{wB} (SmallSite.BigModuleSheaf S)]
   [∀ n, HasDerivedCategory.{wB} (SmallSite.BigModuleSheaf (S.levelSituation (hN.isLevel n)))]
   [∀ n, HasDerivedCategory.{wA}

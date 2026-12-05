@@ -166,8 +166,8 @@ def chartSectionAlgEquivBlowup :
   letI : Algebra Γ(S, U.val) Γ(blowUp ℐ, blowUpChartImage ℐ U (a := a)) :=
     ((blowUpToBase ℐ).appLE U.val (blowUpChartImage ℐ U (a := a))
       (blowUpChartImage_le_preimage ℐ U (a := a))).hom.toAlgebra
-  AlgEquiv.ofRingEquiv
-    (f := (chartSectionRingIsoBlowup ℐ U (a := a)).commRingCatIsoToRingEquiv)
+  AlgEquiv.ofCommutes
+    (chartSectionRingIsoBlowup ℐ U (a := a)).commRingCatIsoToRingEquiv
     fun r ↦ congrArg (fun h : _ ⟶ CommRingCat.of (Blowup (ℐ.ideal U) a) ↦ h.hom r)
       (blowUpToBase_appLE_chartSectionRingIsoBlowup_hom ℐ U (a := a))
 

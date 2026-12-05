@@ -487,7 +487,7 @@ theorem cellCoordsBlock_tmul (m : ℕ) (a : A.A) (b : (𝒦).A)
     (cellCoordsBlock A φ m (a ⊗ₜ[R] b)) j
       = A.koszulSignPow m (((koszulCellBlock φ m b) j) • a) := by
   rw [cellCoordsBlock]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [cellBlockTensor, TensorProduct.map_tmul, LinearMap.id_apply, cellTwistBlock_apply,
     cellSplit_tmul]
 
@@ -496,7 +496,7 @@ degree `m` of its second factor does. -/
 theorem cellCoordsBlock_eq_zero_iff (m : ℕ) (X : A.A ⊗[R] (𝒦).A) :
     cellCoordsBlock A φ m X = 0 ↔ cellBlockTensor A φ m X = 0 := by
   rw [cellCoordsBlock]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [(cellTwistBlock A (exteriorCellIndex.{u} r m) m).map_eq_zero_iff,
     (cellSplit A (exteriorCellIndex.{u} r m)).map_eq_zero_iff]
 

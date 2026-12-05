@@ -260,7 +260,6 @@ add_to_sga "5 IIIB 5.12" "special case" TensorProduct.homTensorHomMap
 add_to_sga "5 IIIB 5.12" "special case" homTensorHomEquiv
 add_to_sga "5 IIIB 5.13" CategoryTheory.AddMod.scalarRestriction
 add_to_sga "5 IIIB 5.13" CategoryTheory.Mod.scalarRestriction
-add_to_sga "5 IIIB 5.13" CategoryTheory.Mod.scalarRestriction
 add_to_sga "5 IIIB 5.13" "special case" ConjAct.instSMul
 add_to_sga "5 IIIB 5.13" "G_{♮, special case" ConjClasses
 add_to_sga "5 IIIB 5.13" LinearMap
@@ -299,8 +298,6 @@ add_to_sga "5 V 1.1.1" "(ii), special case" CategoryTheory.Mod.Hom
 add_to_sga "5 V 1.1.1" "special case" CategoryTheory.Mod.instCategory
 add_to_sga "5 V 1.1.1" "(i), special case" CategoryTheory.Mod.mk
 add_to_sga "5 V 1.1.1" "(i), special case" CategoryTheory.ModObj.mk
-add_to_sga "5 V 1.1.1" "(i), special case" CategoryTheory.Mod
-add_to_sga "5 V 1.1.1" "(ii), special case" CategoryTheory.Mod.Hom
 add_to_sga "5 V 1.1.1" "(b), special case" Condensed.instHasLimitsOfSizeModuleCat
 add_to_sga "5 V 1.1.1" "(b), special case" CondensedMod.instHasLimitsOfSizeModuleCat
 add_to_sga "5 V 1.1.1" "(a), special case"

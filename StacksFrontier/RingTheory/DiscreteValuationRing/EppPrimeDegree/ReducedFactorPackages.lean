@@ -125,11 +125,10 @@ theorem isWeaklyUnramified_integralClosure_factor_of_perfectResidue
   let := D.algebraLL₁
   let := D.algebraK₁L₁
   let e : D.L₁ ≃ₐ[L] ∀ i, E i :=
-    { __ := (D.eL₁.trans decomp).toRingEquiv
-      commutes' l := by
-        ext i
-        change decomp (D.eL₁ (algebraMap L D.L₁ l)) i = algebraMap L (E i) l
-        rw [D.eL₁_left, hleft] }
+    AlgEquiv.ofCommutes (D.eL₁.trans decomp).toRingEquiv fun l => by
+      ext i
+      change decomp (D.eL₁ (algebraMap L D.L₁ l)) i = algebraMap L (E i) l
+      rw [D.eL₁_left, hleft]
   have he : ∀ i x, e (algebraMap K₁ D.L₁ x) i = algebraMap K₁ (E i) x := by
     intro i x
     change decomp (D.eL₁ (algebraMap K₁ D.L₁ x)) i = algebraMap K₁ (E i) x

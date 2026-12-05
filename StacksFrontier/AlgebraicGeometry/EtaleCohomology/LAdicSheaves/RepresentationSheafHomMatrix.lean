@@ -165,8 +165,8 @@ private theorem toMatrix'_comp_symm_eq {R S S' : Type*} [CommRing R] [AddCommGro
     [AddCommGroup S'] [Module R S'] (e : S ≃ₗ[R] (Fin r → R)) (e' : S' ≃ₗ[R] (Fin r' → R))
     (f : S →ₗ[R] S') (A : Matrix (Fin r') (Fin r) R) (h : ∀ v, e' (f v) = A *ᵥ e v) :
     LinearMap.toMatrix' (e'.toLinearMap ∘ₗ f ∘ₗ e.symm.toLinearMap) = A := by
-  refine Matrix.toLin'.injective (LinearMap.ext fun w => ?_)
-  rw [Matrix.toLin'_toMatrix', Matrix.toLin'_apply]
+  refine Matrix.mulVecLin_injective (LinearMap.ext fun w => ?_)
+  rw [LinearMap.mulVecLin_toMatrix', Matrix.mulVecLin_apply]
   simpa using h (e.symm w)
 
 omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
@@ -183,8 +183,9 @@ public theorem representationLAdicSheafHomMatrix_mul
     (g : EtaleFundamentalGroup X.obj x) :
     representationLAdicSheafHomMatrix B X x hρ hρ' θ * (ρ g).val =
       (ρ' g).val * representationLAdicSheafHomMatrix B X x hρ hρ' θ := by
-  refine Matrix.toLin'.injective (LinearMap.ext fun w => ?_)
-  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+  refine Matrix.mulVecLin_injective (LinearMap.ext fun w => ?_)
+  rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, ← Matrix.mulVec_mulVec,
+    ← Matrix.mulVec_mulVec]
   funext i
   apply eq_of_toZModPow_succ_eq
   intro n

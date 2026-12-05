@@ -184,8 +184,8 @@ private theorem flat_tensorProductMap
     ext a
     simp
   let b : (R' ⊗[R] B) →ₐ[R'] B' :=
-    { __ := Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R R' B') fB
-        (fun _ _ ↦ Commute.all _ _)
+    { __ := (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R R' B') fB
+        (fun _ _ ↦ Commute.all _ _)).toRingHom
       commutes' r := by simp }
   let e := Algebra.TensorProduct.cancelBaseChange R R' R' A' B
   have h₁ : (Algebra.TensorProduct.map fA (AlgHom.id R B)).Flat :=

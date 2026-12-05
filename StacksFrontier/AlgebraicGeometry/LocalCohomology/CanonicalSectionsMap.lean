@@ -13,8 +13,8 @@ public import StacksFrontier.AlgebraicGeometry.Modules.TildeFiniteness
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Closure.ImageQuasicoherent
 public import StacksFrontier.Topology.Sheaves.Modules.FiniteType
 public import StacksFrontier.AlgebraicGeometry.AmpleWire.UnitStalk
+public import StacksFrontier.Homology.PseudoCoherentRelative.TildeExact
 import StacksFrontier.AlgebraicGeometry.Descent.FpqcQuasicoherent
-import StacksFrontier.Homology.PseudoCoherentRelative.TildeExact
 
 /-!
 # The canonical map from ideal-power duals to sections on an open complement

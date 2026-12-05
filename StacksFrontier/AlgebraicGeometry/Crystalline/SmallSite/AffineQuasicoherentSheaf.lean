@@ -306,7 +306,7 @@ private theorem span_range_eq_top_iff_forall_exists_mem_basicOpen
       ∀ x : B.obj.obj.thickening.target.scheme,
         ∃ i, x ∈ B.obj.obj.thickening.target.scheme.basicOpen (f i) := by
   have := isAffine_target B
-  rw [← (isAffineOpen_top _).self_le_iSup_basicOpen_iff, IsConcreteLE.le_iff]
+  rw [← (isAffineOpen_top _).self_le_iSup_basicOpen_iff, IsMemLE.le_iff_mem_imp_mem]
   simp
 
 /-- **The standard basic open covers generate the topology of `AffineCris(X/S)`.**  A standard

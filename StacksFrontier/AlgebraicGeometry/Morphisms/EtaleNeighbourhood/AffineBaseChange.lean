@@ -285,7 +285,7 @@ theorem isLocalization_atPrime_of_SpecMap_comp_eq_fromSpecStalk {A : CommRingCat
     (asIso ρ).commRingCatIsoToRingEquiv
   let : Algebra A C := φ.hom.toAlgebra
   let ae : ((Spec A).presheaf.stalk q : Type u) ≃ₐ[A] C :=
-    AlgEquiv.ofRingEquiv (f := e) (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hmap) r)
+    AlgEquiv.ofCommutes e (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hmap) r)
   have : q.asIdeal.IsPrime := q.isPrime
   have : IsLocalization.AtPrime ((Spec A).presheaf.stalk q) q.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk A q

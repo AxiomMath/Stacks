@@ -447,9 +447,6 @@ private lemma trivSqZeroExtTensorLinearEquiv_tmul (s : S) (a : TrivSqZeroExt R M
 noncomputable def trivSqZeroExtTensorAlgEquiv :
     S ⊗[R] TrivSqZeroExt R M ≃ₐ[S] TrivSqZeroExt S (S ⊗[R] M) :=
   AlgEquiv.ofLinearEquiv (trivSqZeroExtTensorLinearEquiv R S M)
-    (by change trivSqZeroExtTensorLinearEquiv R S M ((1 : S) ⊗ₜ[R] (1 : TrivSqZeroExt R M)) = _
-        rw [trivSqZeroExtTensorLinearEquiv_tmul]
-        apply TrivSqZeroExt.ext <;> simp)
     (by
       intro x y
       induction x using TensorProduct.inductionOn with

@@ -252,19 +252,20 @@ end Generic
 /-- An automorphism of `L` over `K` stabilizing `q` restricts to an `A`-algebra automorphism of
 `B_q`, by `IsIntegralClosure.smul_mem_localizedSubring`. -/
 def localizedSubringEquivOfStabilizes (q : Ideal (integralClosure A L)) [q.IsPrime]
-    {σ : Gal(L/K)} (hσ : σ • q = q) : localizedSubring q ≃ₐ[A] localizedSubring q where
-  toFun x := ⟨σ (x : L), smul_mem_localizedSubring A K L q hσ x.property⟩
-  invFun x := ⟨σ⁻¹ (x : L), smul_mem_localizedSubring A K L q
-    (by conv_lhs => rw [← hσ]
-        exact inv_smul_smul σ q) x.property⟩
-  left_inv x := Subtype.ext (σ.symm_apply_apply (x : L))
-  right_inv x := Subtype.ext (σ.apply_symm_apply (x : L))
-  map_mul' _ _ := Subtype.ext (map_mul σ _ _)
-  map_add' _ _ := Subtype.ext (map_add σ _ _)
-  commutes' a := Subtype.ext (by
-    change σ ((algebraMap A (localizedSubring q) a : localizedSubring q) : L) = _
-    rw [coe_algebraMap_localizedSubringBase q a, IsScalarTower.algebraMap_apply A K L a]
-    exact σ.commutes _)
+    {σ : Gal(L/K)} (hσ : σ • q = q) : localizedSubring q ≃ₐ[A] localizedSubring q :=
+  .ofCommutes
+    { toFun x := ⟨σ (x : L), smul_mem_localizedSubring A K L q hσ x.property⟩
+      invFun x := ⟨σ⁻¹ (x : L), smul_mem_localizedSubring A K L q
+        (by conv_lhs => rw [← hσ]
+            exact inv_smul_smul σ q) x.property⟩
+      left_inv x := Subtype.ext (σ.symm_apply_apply (x : L))
+      right_inv x := Subtype.ext (σ.apply_symm_apply (x : L))
+      map_mul' _ _ := Subtype.ext (map_mul σ _ _)
+      map_add' _ _ := Subtype.ext (map_add σ _ _) }
+    fun a => Subtype.ext (by
+      change σ ((algebraMap A (localizedSubring q) a : localizedSubring q) : L) = _
+      rw [coe_algebraMap_localizedSubringBase q a, IsScalarTower.algebraMap_apply A K L a]
+      exact σ.commutes _)
 
 omit [IsDomain A] [IsIntegrallyClosed A] in
 include K in
@@ -371,7 +372,7 @@ theorem stabilizes_of_apply_henselizationToField {σ : Gal(L/K)}
     IsLocalRing.IsHenselization.henselian (R := A) (L := ResidueField A) (Rh := Ah)
   let := isIntegrallyClosed_localizedSubring A L q
   let := isFractionRing_localizedSubring A K L q
-  let σ' : L ≃ₐ[Ah] L := { σ.toRingEquiv with commutes' := hσ }
+  let σ' : L ≃ₐ[Ah] L := AlgEquiv.ofCommutes σ.toRingEquiv hσ
   have hmem : ∀ b : integralClosure A L, σ • b ∈ q ↔ b ∈ q := by
     intro b
     have hcoe : ∀ c : integralClosure A L,

@@ -315,8 +315,8 @@ public theorem exists_norm_sq_mul_pow_eq_of_kronecker (ψ : G →* GL (Fin r) �
     · have := congrArg dualTensorFinEquiv hFX
       rwa [dualTensorFinEquiv_map, LinearEquiv.map_smul] at this
   obtain ⟨i, hi⟩ := exists_norm_sq_mul_pow_eq_of_tame_monodromy (RingHom.id ℂ) hST hTS hGF hFG hq
-    hTF hQQ' hHlin hH'lin hv0 (by rw [hE, Matrix.toLin'_apply]; exact hTv)
-    (by rw [hE, Matrix.toLin'_apply]; exact hα)
+    hTF hQQ' hHlin hH'lin hv0 (by rw [hE, Matrix.toLin'_apply', Matrix.mulVecLin_apply]; exact hTv)
+    (by rw [hE, Matrix.toLin'_apply', Matrix.mulVecLin_apply]; exact hα)
   exact ⟨i, by simpa using hi⟩
 
 end Kronecker

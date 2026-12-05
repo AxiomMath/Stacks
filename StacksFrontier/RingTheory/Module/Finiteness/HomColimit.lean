@@ -570,9 +570,10 @@ theorem reverse_finite
   have hP : (P : Submodule R N) = ⊤ := by
     refine eq_top_iff.2 fun x _ => ?_
     have := congr(e ($hz x))
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at this
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.apply_symm_apply] at this
     have h := LinearMap.congr_fun (Module.fgSystem.equiv_comp_of P) (φ x)
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, this] at h
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this] at h
     exact h ▸ (φ x).property
   exact Module.finite_def.mpr (hP ▸ P.property)
 

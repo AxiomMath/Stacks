@@ -81,7 +81,7 @@ public theorem isFractionRing_curveLocalRingToFunctionField :
     IsFractionRing (W.presheaf.stalk y) (V.residueField (genericPoint V)) := by
   let := (curveLocalRingToFunctionField jW hy).hom.toAlgebra
   let e : W.functionField ≃ₐ[W.presheaf.stalk y] V.residueField (genericPoint V) :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _ (bijective_functionFieldToResidueField jW))
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective _ (bijective_functionFieldToResidueField jW))
       (fun a ↦ by
         change functionFieldToResidueField jW (algebraMap _ _ a) = _
         rw [← RingHom.comp_apply, functionFieldToResidueField_comp_algebraMap jW hy]

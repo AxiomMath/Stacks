@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
-public import Mathlib.CategoryTheory.Localization.Construction
+public import Mathlib.CategoryTheory.Localization.Predicate
 
 /-!
 # Morphisms into a local object of a Gabriel–Zisman localization
@@ -50,8 +50,10 @@ with no further input.
 
 The localization is Mathlib's Gabriel–Zisman construction `W.Localization` rather than an
 abstract `Functor.IsLocalization`, because its universal property holds with an *equality*
-`W.Q ⋙ lift F = F` of functors and its natural transformations extend from `W.Q` with no
-transport; both are used below, and the general case would only add `eqToHom`s.
+`W.Q ⋙ lift F = F` of functors. Mathlib keeps the construction opaque, so this equality is not
+definitional on objects: the descended resolution functor is compared with the resolution
+functor on morphisms as an equality of arrows, and the unit is extended from `W.Q` along the
+isomorphism of the `Localization.Lifting` instance.
 -/
 
 @[expose] public noncomputable section
@@ -63,14 +65,6 @@ universe w v u
 namespace MorphismProperty
 
 variable {C : Type u} [Category.{v} C]
-
-/-- Two equal functors have heterogeneously equal actions on a morphism. This is used where the
-object parts of the two functors are *definitionally* equal, so that the heterogeneous equality
-can be read as an equality with no transport. -/
-private theorem map_heq_of_functor_eq {D : Type*} [Category D] {F G : C ⥤ D} (h : F = G)
-    {X Y : C} (f : X ⟶ Y) : HEq (F.map f) (G.map f) := by
-  subst h
-  rfl
 
 /-- The hypotheses making the objects with property `P` a class of resolutions for the class of
 morphisms `W`: they are local for `W`, and every object maps into one by a morphism of `W`. -/
@@ -122,6 +116,7 @@ theorem ι_comp_map {X Y : C} (f : X ⟶ Y) : H.ι X ≫ H.map f = f ≫ H.ι Y 
   ((H.bijective_ι_comp X (H.prop_obj Y)).surjective (f ≫ H.ι Y)).choose_spec
 
 /-- The resolution functor. -/
+@[implicit_reducible]
 def functor : C ⥤ C where
   obj := H.obj
   map := H.map
@@ -180,28 +175,32 @@ functor. -/
 theorem Q_comp_liftFunctor : W.Q ⋙ H.liftFunctor = H.functor :=
   Localization.Construction.fac _ _
 
+/-- The descended resolution functor lifts the resolution functor along the localization
+functor. -/
+instance liftingLiftFunctor : Localization.Lifting W.Q W H.functor H.liftFunctor :=
+  Localization.liftingConstructionLift _ _
+
 /-- The descended resolution functor sends the image of a morphism in the localization to its
-resolution. -/
+resolution. The two morphisms have equal sources and equal targets, which are not definitionally
+equal since the localization is opaque, so this is an equality of arrows. -/
 theorem liftFunctor_Q_map {X Y : C} (f : X ⟶ Y) :
-    H.liftFunctor.map (W.Q.map f) = H.map f :=
-  eq_of_heq (map_heq_of_functor_eq H.Q_comp_liftFunctor f)
+    Arrow.mk (H.liftFunctor.map (W.Q.map f)) = Arrow.mk (H.map f) :=
+  congrArg (fun F : C ⥤ C => Arrow.mk (F.map f)) H.Q_comp_liftFunctor
 
 /-- The chosen inclusions, read in the localization, assemble into a natural transformation from
 the identity to the descended resolution functor followed by the localization functor. -/
 def localizationUnit : 𝟭 W.Localization ⟶ H.liftFunctor ⋙ W.Q :=
-  Localization.Construction.natTransExtension
-    { app := fun X => W.Q.map (H.ι X)
-      naturality := fun {X Y} f => by
-        have key : W.Q.map f ≫ W.Q.map (H.ι Y) = W.Q.map (H.ι X) ≫ W.Q.map (H.map f) := by
-          rw [← W.Q.map_comp, ← W.Q.map_comp, H.ι_comp_map]
-        exact key.trans (congrArg (fun φ : H.obj X ⟶ H.obj Y => W.Q.map (H.ι X) ≫ W.Q.map φ)
-          (H.liftFunctor_Q_map f).symm) }
+  Localization.liftNatTrans W.Q W W.Q (H.functor ⋙ W.Q) (𝟭 _) (H.liftFunctor ⋙ W.Q)
+    (Functor.whiskerRight
+      ({ app := H.ι, naturality := fun _ _ f => (H.ι_comp_map f).symm } : 𝟭 C ⟶ H.functor) W.Q)
 
 /-- The component of `localizationUnit` at the image of an object is the image of the chosen
-inclusion. -/
+inclusion, followed by the inverse of the isomorphism `W.Q ⋙ liftFunctor ≅ functor` of the
+lifting. -/
 theorem localizationUnit_app_Q_obj (X : C) :
-    H.localizationUnit.app (W.Q.obj X) = W.Q.map (H.ι X) :=
-  Localization.Construction.NatTransExtension.app_eq _ X
+    H.localizationUnit.app (W.Q.obj X) =
+      W.Q.map (H.ι X ≫ (Localization.Lifting.iso W.Q W H.functor H.liftFunctor).inv.app X) := by
+  simp [localizationUnit]
 
 include H in
 /-- **The localization functor of the Gabriel–Zisman construction is bijective on morphisms
@@ -209,18 +208,21 @@ into an object which is local for `W`.** -/
 theorem bijective_Q_map (X : C) {I : C} (hI : P I) :
     Function.Bijective (fun f : X ⟶ I => W.Q.map f) := by
   refine ⟨fun f f' hff' => ?_, fun g => ?_⟩
-  · have hmap := congrArg H.liftFunctor.map hff'
-    simp only [H.liftFunctor_Q_map] at hmap
+  · have hmap : H.map f = H.map f' := (Arrow.mk_inj _ _).1 <|
+      (H.liftFunctor_Q_map f).symm.trans
+        ((congrArg (fun φ => Arrow.mk (H.liftFunctor.map φ)) hff').trans (H.liftFunctor_Q_map f'))
     have := H.isIso_ι hI
     rw [← cancel_mono (H.ι I), ← H.ι_comp_map, ← H.ι_comp_map, hmap]
   · obtain ⟨t, ht₁, -⟩ := H.exists_inverse_ι hI
-    obtain ⟨ψ, hψ⟩ : ∃ ψ : H.obj X ⟶ H.obj I, W.Q.map ψ = W.Q.map (H.liftFunctor.map g) :=
-      ⟨H.liftFunctor.map g, rfl⟩
+    let ψ : H.obj X ⟶ H.obj I :=
+      (Localization.Lifting.iso W.Q W H.functor H.liftFunctor).inv.app X ≫
+        H.liftFunctor.map g ≫ (Localization.Lifting.iso W.Q W H.functor H.liftFunctor).hom.app I
     have hnat : g ≫ W.Q.map (H.ι I) = W.Q.map (H.ι X) ≫ W.Q.map ψ := by
       have h := H.localizationUnit.naturality g
-      rw [H.localizationUnit_app_Q_obj, H.localizationUnit_app_Q_obj] at h
-      exact h.trans (congrArg (fun φ : W.Q.obj (H.obj X) ⟶ W.Q.obj (H.obj I) =>
-        W.Q.map (H.ι X) ≫ φ) hψ.symm)
+      simp only [Functor.id_map, Functor.comp_map, localizationUnit_app_Q_obj, Functor.map_comp,
+        Category.assoc] at h
+      simp only [ψ, Functor.map_comp, ← reassoc_of% h]
+      simp [← Functor.map_comp]
     refine ⟨H.ι X ≫ ψ ≫ t, ?_⟩
     simp only [W.Q.map_comp]
     rw [← Category.assoc, ← hnat, Category.assoc, ← W.Q.map_comp, ht₁, W.Q.map_id,

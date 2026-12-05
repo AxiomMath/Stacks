@@ -75,12 +75,10 @@ private theorem finitePresentationRel_tensor_of_isPushout {R B R' A : Type u} [C
   let : Algebra B T := Algebra.TensorProduct.leftAlgebra
   let ePush : T ≃ₐ[B] A := Algebra.IsPushout.equiv R B R' A
   let ePushR' : T ≃ₐ[R'] A :=
-    { toRingEquiv := ePush.toRingEquiv
-      commutes' := by
-        intro r
-        change ePush (1 ⊗ₜ[R] r) = algebraMap R' A r
-        rw [Algebra.IsPushout.equiv_tmul]
-        simp }
+    .ofCommutes ePush.toRingEquiv fun r ↦ by
+      change ePush (1 ⊗ₜ[R] r) = algebraMap R' A r
+      rw [Algebra.IsPushout.equiv_tmul]
+      simp
   let eModule := TensorProduct.congr ePush.toLinearEquiv (LinearEquiv.refl B N)
   have heModule : ∀ (a : T) (x : TensorProduct B T N),
       eModule (a • x) = ePushR' a • eModule x := by

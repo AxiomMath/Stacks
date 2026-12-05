@@ -105,9 +105,6 @@ over an affine base"]
 noncomputable def algEquivCarrierOfBasis (b : Module.Basis (Fin d) R A) (hb : b 0 = 1) :
     A ≃ₐ[R] Carrier (ofBasis b hb) :=
   AlgEquiv.ofLinearEquiv (coordEquivOfBasis b hb)
-    (Carrier.ext fun k => by
-      rw [coordEquivOfBasis_apply, Carrier.one_apply, ← hb, b.repr_self_apply]
-      exact if_congr eq_comm rfl rfl)
     (fun x y => Carrier.ext fun k => by
       rw [coordEquivOfBasis_apply, Carrier.mul_apply, repr_mul b x y k]
       exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => rfl)

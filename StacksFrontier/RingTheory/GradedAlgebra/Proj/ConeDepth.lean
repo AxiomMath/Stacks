@@ -468,7 +468,7 @@ theorem one_le_depth_coneFibre {c b : A} {m : ℕ} (hc : c ∈ 𝒜 (m + 1)) (hb
     Set.disjoint_left.2 fun _ hx hxP => hx (hPle hxP)
   have hQprime : (P.map (algebraMap A (Localization.AtPrime p))).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint p.primeCompl _ P hPprime hdisj
-  obtain ⟨t, htp, htP⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hPle hne)
+  obtain ⟨t, htp, htP⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hPle hne)
   have htmem : algebraMap A (Localization.AtPrime p) t ∈ maximalIdeal (Localization.AtPrime p) :=
     (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime p) p t).2 htp
   have htQ : algebraMap A (Localization.AtPrime p) t ∉

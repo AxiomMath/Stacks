@@ -83,7 +83,7 @@ theorem detLineMap_mk_eq_determinantLineBaseChange (f : K₁ →ₗ[R] K₀) (φ
         (f.baseChange A) φ = determinantLineBaseChange A f (1 ⊗ₜ[R] φ) := by
   refine detLine_ext (TensorProduct.isBaseChange R K₁ A) fun x => ?_
   rw [detLineMap_apply, determinantLineBaseChange_one_tmul, LinearMap.comp_apply,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap,
     ← ProjectiveDeterminant.baseChangeEquiv_one_tmul (A := A) x,
     ← ProjectiveDeterminant.baseChangeEquiv_one_tmul (A := A) (φ x),
     LinearEquiv.symm_apply_apply, LinearMap.baseChange_tmul]

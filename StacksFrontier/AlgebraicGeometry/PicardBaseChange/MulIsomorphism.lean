@@ -170,7 +170,7 @@ theorem Module.surjective_lTensor_of_pairing
   obtain ⟨x, hx⟩ := hmul 1 hone' (TensorProduct.rid R S y)
   refine ⟨x, ?_⟩
   rw [mul_one] at hx
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply] at hx
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply] at hx
   exact (TensorProduct.rid R S).injective hx
 
 /-! ### Sections of a sheaf tensor product -/

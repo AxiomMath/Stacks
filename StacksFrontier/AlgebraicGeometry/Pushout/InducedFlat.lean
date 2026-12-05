@@ -2,6 +2,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Pushout.InducedMorphism
 public import StacksFrontier.RingTheory.MilnorPatching.Algebras

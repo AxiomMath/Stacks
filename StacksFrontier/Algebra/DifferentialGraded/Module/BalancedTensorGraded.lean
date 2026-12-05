@@ -175,7 +175,7 @@ theorem tensorRelMap_lof (n r t : ℤ) (x : M'.grading r) (a : A.grading t)
       -tensorRelator M' M r t (n - r - t) n (by omega) x a y := by
   rw [tensorRelMap, DirectSum.toModule_lof, tensorRelator, neg_sub]
   simp only [tensorRelComp, LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.assoc_tmul, TensorProduct.lift.tmul,
+    LinearEquiv.coe_toLinearMap, TensorProduct.assoc_tmul, TensorProduct.lift.tmul,
     LinearMap.compl₂_apply]
   rfl
 
@@ -254,7 +254,7 @@ theorem tensorToDeg_tmul_of_mem (p q : ℤ) (x : M'.grading p) (y : M.grading q)
       DirectSum.lof R ℤ (fun n => tensorDeg M' M n) (p + q)
         ((tensorRel M' M (p + q)).mkQ (tensorMk M' M (p + q) p q rfl x y)) := by
   simp only [tensorToDeg, LinearMap.coe_comp, Function.comp_apply, TensorProduct.map_tmul,
-    LinearEquiv.coe_coe, DirectSum.decomposeLinearEquiv_apply,
+    LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_apply,
     DirectSum.decompose_coe]
   rw [← DirectSum.lof_eq_of R, ← DirectSum.lof_eq_of R, TensorProduct.directSum_lof_tmul_lof,
     DirectSum.toModule_lof]

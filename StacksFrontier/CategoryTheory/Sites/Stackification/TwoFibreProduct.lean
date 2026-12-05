@@ -90,11 +90,7 @@ assembled from those of `𝒞` and of the two factors.
 
 universe vb
 
--- The endpoints of the chosen cartesian lifts compared below are spelled through
--- `Functor.pullbackFiber`, `Functor.Fiber.fiberInclusion` and `Functor.fiberFunctorOfCompEq`, so
--- the instance arguments of `IsHomLift` and `IsCartesian` are only found after unfolding those.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Opposite

@@ -207,8 +207,8 @@ private noncomputable def tensorComplexExtendScalarsXIso (f : R →+* A)
       exact congrArg (F.map (X.toGradedObject.ιMapObj _ (p, q) n h)).hom
         ((TensorProduct.AlgebraTensorModule.distribBaseChange
         R A (K.X p) (L.X q)).symm_apply_apply (1 ⊗ₜ[R] x)) }
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 /-- The degreewise base-change comparison, read on the antidiagonal summand `K^p ⊗ L^q`. -/
 private lemma ι_tensorComplexExtendScalarsXIso_hom (f : R →+* A)
     (K L : CochainComplex (ModuleCat.{max uR uA v} R) ℤ)

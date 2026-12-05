@@ -363,7 +363,7 @@ def twistedToM : (twistedRep c).asModule →ₗ[MonoidAlgebra k Γ] M :=
   ofEquivariantLinearMap
     (eV.toLinearMap ∘ₗ (LinearMap.snd k W V) ∘ₗ (twistedRep c).asModuleEquiv.toLinearMap)
     (fun γ x ↦ by
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
         asModuleEquiv_of_smul, twistedRep_apply, LinearMap.snd_apply]
       exact heV γ _)
 
@@ -374,7 +374,7 @@ theorem twistedToM_freeToTwisted (x : F) :
   refine LinearMap.congr_fun (e.ext (fun i ↦ ?_) :
     (twistedToM eV heV c).comp (freeToTwisted b e eV c) = presentationMap b e) x
   simp only [LinearMap.coe_comp, Function.comp_apply, twistedToM,
-    ofEquivariantLinearMap_apply, freeToTwisted_basis, LinearEquiv.coe_coe,
+    ofEquivariantLinearMap_apply, freeToTwisted_basis, LinearEquiv.coe_toLinearMap,
     LinearMap.snd_apply, LinearEquiv.apply_symm_apply, presentationMap_basis]
 
 include heV in
@@ -397,7 +397,7 @@ def relationHomOfCocycle : relationModule b e →ₗ[MonoidAlgebra k Γ] N :=
           ((relationModule b e).subtype.restrictScalars k)))
     (fun γ x ↦ by
       have h0 := freeToTwisted_snd_eq_zero b e eV heV c x
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearMap.coe_restrictScalars, Submodule.coe_subtype, Submodule.coe_smul,
         map_smul, asModuleEquiv_of_smul, twistedRep_apply, LinearMap.fst_apply, h0,
         map_zero, add_zero]
@@ -431,7 +431,8 @@ theorem freeToTwisted_section
         ((freeToTwisted b e eV c).restrictScalars k) ∘ₗ presentationSection b e =
       (LinearMap.inr k W V) ∘ₗ eV.symm.toLinearMap) m
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    presentationSection_basis, freeToTwisted_basis, LinearEquiv.coe_coe, LinearMap.inr_apply]
+    presentationSection_basis, freeToTwisted_basis, LinearEquiv.coe_toLinearMap,
+    LinearMap.inr_apply]
 
 include heV heW in
 /-- The cocycle of the map attached to a cocycle `c` is `c`. -/
@@ -531,7 +532,7 @@ theorem cocycleHom_comp_subtype (ψ : F →ₗ[MonoidAlgebra k Γ] N) :
     Submodule.subtype_apply, hd, of_smul_eV_inv_apply eV heV, map_sub, map_smul, map_sub,
     symm_smul_of eW heW, groupCohomology.d₀₁_hom_apply]
   simp only [Representation.linHom_apply, LinearMap.sub_apply, LinearMap.coe_comp,
-    Function.comp_apply, LinearEquiv.coe_coe, LinearMap.coe_restrictScalars]
+    Function.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.coe_restrictScalars]
 
 include heV heW in
 /-- **Every coboundary is the cocycle of a map extending over the free module.** -/
@@ -546,11 +547,11 @@ theorem exists_hom_cocycleHom_eq_d₀₁ (f : V →ₗ[k] W) :
       presentationSection b e = eW.toLinearMap ∘ₗ f ∘ₗ eV.symm.toLinearMap := by
     refine b.ext fun i ↦ ?_
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-      presentationSection_basis, Module.Basis.constr_basis, LinearEquiv.coe_coe]
+      presentationSection_basis, Module.Basis.constr_basis, LinearEquiv.coe_toLinearMap]
   refine LinearMap.ext fun v ↦ ?_
   have hv := LinearMap.congr_fun key (eV v)
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hv ⊢
+    LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hv ⊢
   rw [hv, LinearEquiv.symm_apply_apply]
 
 end Coboundaries
@@ -589,7 +590,7 @@ def extOneEquivGroupCohomologyOneOfBasis :
       LinearMap.ker (groupCohomology.H1π (Rep.of (Representation.linHom ρ σ))).hom := by
     apply le_antisymm
     · rintro y ⟨x, ⟨χ, rfl⟩, rfl⟩
-      rw [LinearMap.mem_ker, groupCohomology.H1π_eq_zero_iff, LinearEquiv.coe_coe]
+      rw [LinearMap.mem_ker, groupCohomology.H1π_eq_zero_iff, LinearEquiv.coe_toLinearMap]
       have hcoe : ((Φ (Abelian.Ext.restrictHom (k := k) (S := S) N χ) :
             Γ → (V →ₗ[k] W))) =
           cocycleHom b e eV eW (ρ := ρ) (χ.hom.comp (relationModule b e).subtype) := rfl

@@ -560,10 +560,11 @@ instance : IsScalarTower (W.H0 (spec k k')) (W.H0 (spec k k''))
 `H^0(Spec k')`-algebras. -/
 def pullBaseChangeFst :
     W.H (ofOver k π hπ) →ₐ[W.H0 (spec k k')] W.H (baseChangeObj k π hπ (k'' := k'')) :=
-  AlgHom.mk (W.pull (baseChangeFst k π hπ)).toRingHom fun c => by
-    change W.pull (baseChangeFst k π hπ) (W.pull (toSpec k π hπ) (c : W.H (spec k k'))) =
-      W.pull (baseChangeSnd k π hπ ≫ specTower k (k' := k') (k'' := k'')) (c : W.H (spec k k'))
-    rw [← W.pull_apply_comp, baseChangeFst_toSpec]
+  { (W.pull (baseChangeFst k π hπ)).toRingHom with
+    commutes' c := by
+      change W.pull (baseChangeFst k π hπ) (W.pull (toSpec k π hπ) (c : W.H (spec k k'))) =
+        W.pull (baseChangeSnd k π hπ ≫ specTower k (k' := k') (k'' := k'')) (c : W.H (spec k k'))
+      rw [← W.pull_apply_comp, baseChangeFst_toSpec] }
 
 /-- `pullBaseChangeFst π hπ` is pullback along `baseChangeFst k π hπ`. -/
 @[simp]

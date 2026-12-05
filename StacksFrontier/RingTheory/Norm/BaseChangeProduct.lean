@@ -120,7 +120,7 @@ theorem norm_pi_apply {R : Type*} [CommRing R] : ∀ {ι : Type*} [Fintype ι]
     simp [Algebra.norm_apply, LinearMap.det_eq_one_of_subsingleton]
   · intro ι _ ih S _ _ _ _ s
     let e : (∀ i, S i) ≃ₐ[R] S none × (∀ i, S (some i)) :=
-      { RingEquiv.piOptionEquivProd with commutes' := fun _ => rfl }
+      { RingEquiv.piOptionEquivProd with map_smul' := fun _ _ => rfl }
     rw [← Algebra.norm_eq_of_algEquiv e, norm_prod_apply, ih]
     simp [e, Fintype.prod_option]
 

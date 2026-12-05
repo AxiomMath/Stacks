@@ -233,7 +233,7 @@ theorem exists_specMap_eq (g : spec k K ⟶ spec k K') : ∃ φ : K' →ₐ[k] K
     apply Spec.map_injective
     rw [Spec.map_comp, Spec.map_preimage]
     exact Over.w g.hom
-  refine ⟨⟨φ₀.hom, fun c => ?_⟩, hom_ext_left ?_⟩
+  refine ⟨{ φ₀.hom with commutes' c := ?_ }, hom_ext_left ?_⟩
   · exact congrArg (fun f : CommRingCat.of k ⟶ CommRingCat.of K => f.hom c) hcomp
   · change Spec.map (CommRingCat.ofHom φ₀.hom) = g.hom.left
     exact Spec.map_preimage _

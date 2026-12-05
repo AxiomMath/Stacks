@@ -289,18 +289,14 @@ theorem projectionDerivedUnit_isIso :
     exact NatIso.isIso_of_isIso_app cu
   let eC : 𝟭 (CochainComplex (smallSheaves.{u, v} B S hS) ℤ) ≅
       F.mapHomologicalComplex (.up ℤ) := asIso cu
-  let eQ : DerivedCategory.Q (C := smallSheaves.{u, v} B S hS) ≅
-      F.mapHomologicalComplex (.up ℤ) ⋙
-        DerivedCategory.Q (C := smallSheaves.{u, v} B S hS) :=
-    (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight eC
-      (DerivedCategory.Q (C := smallSheaves.{u, v} B S hS))
   let e := Localization.liftNatIso
     (DerivedCategory.Q (C := smallSheaves.{u, v} B S hS))
     (HomologicalComplex.quasiIso (smallSheaves.{u, v} B S hS) (.up ℤ))
     (DerivedCategory.Q (C := smallSheaves.{u, v} B S hS))
     (F.mapHomologicalComplex (.up ℤ) ⋙
       DerivedCategory.Q (C := smallSheaves.{u, v} B S hS))
-    (𝟭 (DerivedCategory (smallSheaves.{u, v} B S hS))) F.mapDerivedCategory eQ
+    (𝟭 (DerivedCategory (smallSheaves.{u, v} B S hS))) F.mapDerivedCategory
+    (Functor.isoWhiskerRight eC (DerivedCategory.Q (C := smallSheaves.{u, v} B S hS)))
   change IsIso e.hom
   infer_instance
 

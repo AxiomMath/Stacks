@@ -542,10 +542,10 @@ noncomputable def lamXH (s : Finset (Fin k)) :
       change _ = lamH N f S H e s (algebraMap S (Sh f S) (algebraMap R S r))
       rw [← IsScalarTower.algebraMap_apply, AlgHom.commutes]
   let χ : Sl f S s →ₐ[S] Hl f H s ⧸ N.map (algebraMap R (Hl f H s)) :=
-    { chi N f S H e s with
+    { (chi N f S H e s).toRingHom with
       commutes' := fun c ↦ chi_algebraMap N f S H e s c }
   let lamS : Sh f S →ₐ[S] Hl f H s ⧸ N.map (algebraMap R (Hl f H s)) :=
-    { lamH N f S H e s with
+    { (lamH N f S H e s).toRingHom with
       commutes' := fun c ↦ rfl }
   exact (Algebra.TensorProduct.productMap χ lamS).restrictScalars R
 
@@ -576,7 +576,7 @@ theorem lamXH_bijective (s : Finset (Fin k)) : Function.Bijective (lamXH N f S H
       ((TensorProduct.mk S (Sl f S s) (Sh f S) 1).restrictScalars R)
       (IsLocalizedModule.map_units (lamH N f S H e s).toLinearMap)
     refine LinearMap.ext fun y ↦ ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [IsLocalizedModule.linearEquiv_apply]
     change lamXH N f S H e s (1 ⊗ₜ y) = _
     rw [lamXH_tmul, map_one, one_mul]

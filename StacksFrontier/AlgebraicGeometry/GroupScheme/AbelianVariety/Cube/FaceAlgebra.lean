@@ -46,7 +46,7 @@ theorem finite_ker_of_isBaseChange {α : M₀ →ₗ[k] N₀} {β : M₁ →ₗ[
     Module.Finite S (LinearMap.ker H) := by
   have hcomm : H ∘ₗ hα.equiv.toLinearMap = hβ.equiv.toLinearMap ∘ₗ g.baseChange S := by
     refine TensorProduct.AlgebraTensorModule.ext fun s m => ?_
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearMap.baseChange_tmul, IsBaseChange.equiv_tmul, map_smul]
     congr 1
     exact LinearMap.congr_fun hH m

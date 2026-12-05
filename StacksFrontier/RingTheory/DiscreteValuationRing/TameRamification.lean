@@ -98,7 +98,7 @@ private lemma isSeparable_and_coprime_ramificationIdx_of_isTamelyRamified
         (Ideal.Quotient.algebraOfLiesOver q p) ∧
       (ringChar (integralClosure A L ⧸ p) = 0 ∨
         Nat.Coprime (ringChar (integralClosure A L ⧸ p))
-          (Ideal.ramificationIdx' p q)) := by
+          (q.ramificationIdx (integralClosure A L))) := by
   subst p
   let p := q.comap (algebraMap (integralClosure A L) (integralClosure A M))
   let : p.IsMaximal := hp
@@ -175,10 +175,12 @@ private lemma isSeparable_and_coprime_ramificationIdx_of_isTamelyRamified
   let C := integralClosure A M
   let E := integralClosure B M
   -- On a subalgebra over a subalgebra, instance search for the scalar tower times out (in Mathlib
-  -- alone) and the one for the algebra costs about 4k heartbeats each time it is needed below:
-  -- give the algebra directly, and the scalar tower without a type ascription, so that its
-  -- actions are those of the algebras.
+  -- alone), the one for the algebra costs about 4k heartbeats each time it is needed below, and
+  -- the one for the action, which `AlgEquiv` takes, times out: give the algebra and its action
+  -- directly, and the scalar tower without a type ascription, so that its actions are those of
+  -- the algebras.
   let : Algebra B E := Subalgebra.algebra _
+  let : SMul B E := Algebra.toSMul
   have := IsScalarTower.of_algebraMap_eq (R := B) (S := E) (A := M) fun _ => rfl
   let : Module.Finite K M := Module.Finite.trans L M
   let : Algebra.IsSeparable K M := Algebra.IsSeparable.trans K L M
@@ -255,13 +257,12 @@ private lemma isSeparable_and_coprime_ramificationIdx_of_isTamelyRamified
   let hnlo : n.LiesOver (IsLocalRing.maximalIdeal R) :=
     IsLocalization.AtPrime.liesOver_map_of_liesOver p R D q
   have htn := ht n hn hnlo
-  have heq : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal R) n =
-      Ideal.ramificationIdx'
-        (q.comap (algebraMap (integralClosure A L) (integralClosure A M))) q := by
-    rw [Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal R) n
-      (IsDiscreteValuationRing.not_a_field R),
-      Ideal.ramificationIdx'_eq_ramificationIdx p q hp0]
-    exact IsLocalization.AtPrime.ramificationIdx_map_eq_ramificationIdx p R D q
+  have heq : n.ramificationIdx R = q.ramificationIdx (integralClosure A L) :=
+    IsLocalization.AtPrime.ramificationIdx_map_eq_ramificationIdx p R D q
+  -- As for the subalgebras above, the actions on the residue rings would be searched for through
+  -- the subalgebra `integralClosure A L` of `L`, which is slow: give them by their algebras.
+  let : SMul (integralClosure A L) (integralClosure A L ⧸ p) := Algebra.toSMul
+  let : SMul (integralClosure A L) (R ⧸ IsLocalRing.maximalIdeal R) := Algebra.toSMul
   let ebase := IsLocalization.AtPrime.equivQuotMaximalIdeal p R
   let etop := IsLocalization.AtPrime.equivQuotientMapOfIsMaximal p D q
   have hcomm := IsLocalization.AtPrime.algebraMap_equivQuotMaximalIdeal_symm_apply
@@ -392,7 +393,7 @@ theorem isTamelyRamified_tower
       rcases hup.2 with hzero | hcop₂
       · exact Or.inl (hchar.trans hzero)
       · right
-        rw [Ideal.ramificationIdx'_algebra_tower' (IsLocalRing.maximalIdeal A) p q]
+        rw [Ideal.ramificationIdx_tower (R := A) p q]
         exact hcop₁.mul_right (hchar ▸ hcop₂)
 
 set_option synthInstance.maxHeartbeats 100000 in
@@ -464,7 +465,7 @@ theorem isTamelyRamified_of_isTamelyRamified_tower
       (A ⧸ IsLocalRing.maximalIdeal A) (B ⧸ m) (C ⧸ n)
   · rcases hram with hchar | hcop
     · exact Or.inl hchar
-    · rw [Ideal.ramificationIdx'_algebra_tower' (IsLocalRing.maximalIdeal A) m n] at hcop
+    · rw [Ideal.ramificationIdx_tower (R := A) m n] at hcop
       exact Or.inr (Nat.coprime_mul_iff_right.mp hcop).1
 
 end IsDiscreteValuationRing

@@ -172,7 +172,8 @@ theorem exists_iso_toDerivedCategory (A : DifferentialGradedAlgebra.{t, a} R)
     (X : derivedCategory.{t, a, m} A) :
     ∃ M : DifferentialGradedModule.{t, a, m} A,
       Nonempty ((toDerivedCategory.{t, a, m} A).obj ((HomotopyCategory.quotient A).obj M) ≅ X) :=
-  ⟨X.as.obj.as, ⟨Iso.refl _⟩⟩
+  ⟨((toDerivedCategory.{t, a, m} A).objPreimage X).as,
+    ⟨(toDerivedCategory.{t, a, m} A).objObjPreimageIso X⟩⟩
 
 /-- A homomorphism of right differential graded modules which is a quasi-isomorphism on the
 underlying complexes becomes an isomorphism of the derived category. -/

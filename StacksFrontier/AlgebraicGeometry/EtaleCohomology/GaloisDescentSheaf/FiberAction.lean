@@ -252,7 +252,7 @@ theorem surjective_sepClosureFiberToGeometricPointFiber
     exact congrArg CommRingCat.Hom.hom h2.symm
   have hmem : ∀ a : E i, (Spec.preimage g).hom a ∈ GeometricPoint.separableClosure sbar := fun a =>
     algHom_mem_separableClosure
-      (AlgHom.mk (Spec.preimage g).hom (fun x => RingHom.congr_fun hphi x)) a
+      { toRingHom := (Spec.preimage g).hom, commutes' := fun x => RingHom.congr_fun hphi x } a
   let phires : E i →+* ↥(GeometricPoint.separableClosure sbar) :=
     (Spec.preimage g).hom.codRestrict _ hmem
   have hval : (algebraMap ↥(GeometricPoint.separableClosure sbar) sbar.residueField).comp

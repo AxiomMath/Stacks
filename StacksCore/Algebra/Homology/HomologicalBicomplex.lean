@@ -79,7 +79,7 @@ horizontal differential `d p (p + 1)` is `CochainComplex.ofHom` with components 
 def toHomologicalComplex₂ : HomologicalComplex₂ C (up ℤ) (up ℤ) :=
   CochainComplex.of (fun p => CochainComplex.of (A.X p) (A.d₂ p) (A.d₂_comp_d₂ p))
     (fun p => CochainComplex.ofHom (A.d₁ p) fun q => by
-      simpa [CochainComplex.of_d] using (A.comm p q).symm)
+      simpa [CochainComplex.of_d] using A.comm p q)
     fun p => by
       ext q
       simpa using A.d₁_comp_d₁ p q

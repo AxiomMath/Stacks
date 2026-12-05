@@ -308,7 +308,8 @@ private theorem underPost_isHomLift_of_right {U V : Under (p.obj x)}
     (Under.post p).IsHomLift g m := by
   refine IsHomLift.of_fac' (Under.post p) _ _ s.property t.property ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.post_map, Under.homMk_right]
+  simp only [Under.comp_right, Under.eqToHom_right s.property.symm,
+    Under.eqToHom_right t.property, Under.post_map, Under.homMk_right]
   rw [IsHomLift.fac' p g.right m.right]
 
 /-- The structure arrow of a lift lies over the arrow of its deformation situation. -/
@@ -318,7 +319,7 @@ private theorem lift_hom_isHomLift (D : AffineDeformation A B S hS toS hA)
   have hy : p.obj a.val.right = D.siteOver := congrArg Under.right a.property
   apply IsHomLift.of_fac p D.arrow a.val.hom hx hy
   have hw := Under.w (eqToHom a.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right a.property.symm] at hw
   change p.map a.val.hom ≫ eqToHom hy = eqToHom hx ≫ D.arrow at hw
   rw [hw]
   simp

@@ -126,7 +126,7 @@ theorem trace_hom_eq_of_comm {R : Type*} [CommRing R] {M N : ModuleCat.{u + 1} R
     ext v
     have hv := congrArg (fun φ => φ.hom (e'.symm v)) h
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hv
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     exact hv.trans (congrArg _ (e'.apply_symm_apply v))
   exact (LinearMap.trace_conj' _ e').symm.trans (congrArg _ hconj)
 

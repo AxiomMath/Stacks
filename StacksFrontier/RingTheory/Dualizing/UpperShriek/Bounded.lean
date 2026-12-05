@@ -275,7 +275,7 @@ private theorem exists_finite_projective_resolution_poly_of_perfect
       ∀ i, d < i → Limits.IsZero (F.complex.X i) := by
   algebraize [f]
   exact Algebra.Perfect.exists_finite_projective_resolution
-    (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective
+    { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective
 
 /-- Algebraic upper shriek along a perfect homomorphism of Noetherian rings carries cohomologically
 bounded-above complexes to cohomologically bounded-above complexes. -/

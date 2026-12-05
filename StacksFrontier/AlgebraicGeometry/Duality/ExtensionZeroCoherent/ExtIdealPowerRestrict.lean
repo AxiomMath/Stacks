@@ -259,7 +259,7 @@ public theorem over_eq_zero_of_restrictFunctor_map_eq_zero (U : X.Opens) {M N : 
   have h := overEquivRestrictIso_naturality U a
   rw [ha, Limits.comp_zero] at h
   exact (Functor.map_eq_zero_iff _).mp
-    ((Preadditive.IsIso.comp_right_eq_zero (g := (overEquivRestrictIso U N).hom) _).mp h)
+    ((Preadditive.IsIso.comp_right_eq_zero (f := (overEquivRestrictIso U N).hom) _).mp h)
 
 /-- **The injectivity assertion of the first display of [Stacks, Tag 01YB], in terms of the
 geometric restriction functor.** Let `X` be a Noetherian scheme, `I` a quasi-coherent sheaf of

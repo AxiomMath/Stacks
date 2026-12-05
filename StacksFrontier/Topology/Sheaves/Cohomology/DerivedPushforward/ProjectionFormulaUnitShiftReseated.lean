@@ -19,7 +19,7 @@ and the three statements built on it carry the hypothesis
 `CategoryTheory.NatTrans.CommShift` takes the source and target functors' commutations as
 *instance* arguments, so those two data are part of the hypothesis' statement, not of its proof.
 
-That matters because the canonical derived tensor product is made opaque with `irreducible_def`,
+That matters because the canonical derived tensor product is made opaque with `@[no_expose]`,
 so its `commShift₂` field does not unfold, and the two-variable datum that the shift
 compatibility of [Stacks, Tag 079U] actually produces is a *different* term on the same
 bifunctor: `Stacks.SheafOfModules.DerivedMonoidal.canonicalTensor_commShift₂Int`, transported
@@ -198,7 +198,7 @@ commutation of the derived tensor product of [Stacks, Tag 06YU] carrying Mathlib
 `(-1) ^ (p * q)`.  They are *not* the `commShift_right` projections of the canonical structure
 that `projectionFormulaSourceCommShift` uses: those are halves of its `commShift₂` field, which
 does not unfold, since `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct` is made
-opaque with `irreducible_def`, and the two data agree only propositionally, by
+opaque with `@[no_expose]`, and the two data agree only propositionally, by
 `Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedTensorProduct_commShift₂_eq`.  Everything
 the shift compatibility of [Stacks, Tag 079U] produces is at *this* datum, so this is the seating
 at which the four statements are usable. -/

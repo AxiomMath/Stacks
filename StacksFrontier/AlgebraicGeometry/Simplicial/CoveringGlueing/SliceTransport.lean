@@ -176,7 +176,7 @@ theorem derivedIteratedSliceTransportOverMapIso_comp {V W Z : Over X₀} (g : W 
           ((derivedOverMap.{0} X g.left).obj A) =
       (X.derivedIteratedSliceTransportOverMapIso X₀ (k ≫ g)).hom.app A ≫
         (X.derivedIteratedSliceTransport X₀ Z).map
-          ((derivedOverMapComp.{0} X (Over.comp_left _ _ _ k g).symm).hom.app A) := by
+          ((derivedOverMapComp.{0} X (Over.comp_left k g).symm).hom.app A) := by
   have hL := ((((NatTrans.IsInducedBy.whiskerLeft (X.derivedIteratedSliceTransportFactors X₀ V)
       ((X.over X₀).derivedOverMapComp_hom_isInducedBy (rfl : k ≫ g = k ≫ g))).comp
     (NatTrans.IsInducedBy.associator_inv _ _ _)).comp
@@ -187,7 +187,7 @@ theorem derivedIteratedSliceTransportOverMapIso_comp {V W Z : Over X₀} (g : W 
       (X.derivedIteratedSliceTransportOverMapIso_hom_isInducedBy X₀ k)).comp
       (NatTrans.IsInducedBy.associator_inv _ _ _))
   have hR := (X.derivedIteratedSliceTransportOverMapIso_hom_isInducedBy X₀ (k ≫ g)).comp
-    ((X.derivedOverMapComp_hom_isInducedBy (Over.comp_left _ _ _ k g).symm).whiskerRight
+    ((X.derivedOverMapComp_hom_isInducedBy (Over.comp_left k g).symm).whiskerRight
       (X.derivedIteratedSliceTransportFactors X₀ Z))
   have := NatTrans.congr_app (isInducedBy_ext_of_fixesSections hL hR ?_ ?_) A
   · simpa using this

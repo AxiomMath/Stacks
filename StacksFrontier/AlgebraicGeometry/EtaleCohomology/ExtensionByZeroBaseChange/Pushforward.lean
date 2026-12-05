@@ -68,8 +68,8 @@ at `instances`. Bridging the two spellings would mean unfolding
 -/
 
 @[expose] public noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u v w x

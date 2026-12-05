@@ -370,7 +370,6 @@ section StructureFunctors
 -- `Functor.ext` leaves `eqToHom`s between `(Φ ⋙ π₁ ⋙ p).obj x` and `p.obj x.obj`, which agree
 -- only after unfolding `CategoricalPullback.π₁` and `RelativeInertia.π`.
 set_option backward.isDefEq.respectTransparency false
-
 /-- `Φ` commutes on the nose with the structure functors to `C`. -/
 theorem toDiagonalPullback_comp_proj (F : S ⥤ S') (p : S ⥤ C) :
     toDiagonalPullback F ⋙ diagonalPullbackProj F p = RelativeInertia.π F ⋙ p := by

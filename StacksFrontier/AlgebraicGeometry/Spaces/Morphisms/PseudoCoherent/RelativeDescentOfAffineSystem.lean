@@ -165,7 +165,7 @@ theorem isSchemeLimit_ofAffineSystem (hZ : B.Contains (⊤_ Scheme.{u})) :
   have : IsDirected K (· ≤ ·) := ⟨fun x y => by
     obtain ⟨c, hxc, hyc⟩ := directed_of (· ≤ ·) x.val y.val
     exact ⟨⟨c, x.property.trans hxc⟩, hxc, hyc⟩⟩
-  let incl : K ⥤ α := (Subtype.mono_coe (fun a : α => a₀ ≤ a)).functor
+  let incl : K ⥤ α := (Subtype.val_monotone (fun a : α => a₀ ≤ a)).functor
   have : incl.Final := Functor.final_of_exists_of_isFiltered _
     (fun a => by
       obtain ⟨c, hac, hc₀⟩ := directed_of (· ≤ ·) a a₀

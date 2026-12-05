@@ -23,8 +23,6 @@ open CategoryTheory
 
 universe u
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 namespace CommAlgCat
 
 /-- Étale algebras are finitely presentable objects of `CommAlgCat R`. -/

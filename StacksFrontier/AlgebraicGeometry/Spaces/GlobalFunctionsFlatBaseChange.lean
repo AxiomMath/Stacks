@@ -350,8 +350,8 @@ def globalFunctionsEqualizerAlgEquiv (X : AlgebraicSpaces B (Spec (.of A)) hA)
       AlgHom.equalizer
         (chartSectionsRestrictionAlgHom A ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).map α))
         (chartSectionsRestrictionAlgHom A ((SmallEtale.toOver B (Spec (.of A)) hA X.obj).map β)) :=
-  AlgEquiv.ofRingEquiv
-    (f := (globalFunctionsEqualizerRingEquiv X α β hcov hsq).trans
+  AlgEquiv.ofCommutes
+    ((globalFunctionsEqualizerRingEquiv X α β hcov hsq).trans
       (eqLocusRingEquivEqualizer _ _ _ _ (fun _ => rfl) (fun _ => rfl)))
     (fun _ => Subtype.ext rfl)
 

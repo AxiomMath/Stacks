@@ -1,6 +1,8 @@
 module
 
 public import StacksFrontier.Algebra.Module.Projective.Determinant.Basic.RankStrata
+import Mathlib.LinearAlgebra.ExteriorPower.BaseChange
+import StacksFrontier.LinearAlgebra.ExteriorPower.MapEquiv
 
 /-!
 # The determinant line is invertible
@@ -95,116 +97,6 @@ private theorem module_finite_projective [Module.Finite R M] [Module.Projective 
     exact Module.Projective.of_equiv' (LinearEquiv.ofInjective F hF)
   exact ⟨hfinite, hprojective⟩
 
-private theorem exteriorAlgebra_baseChange_ιMulti {R A M : Type*} [CommRing R] [CommRing A]
-    [Algebra R A] [AddCommGroup M] [Module R M]
-    (n : ℕ) (e : ExteriorAlgebra A (A ⊗[R] M) ≃ₐ[A]
-      A ⊗[R] ExteriorAlgebra R M)
-    (he : ∀ m : M, e (ExteriorAlgebra.ι A (1 ⊗ₜ[R] m)) =
-      1 ⊗ₜ[R] (ExteriorAlgebra.ι R m)) (m : Fin n → M) :
-    e (ExteriorAlgebra.ιMulti A n (fun i => 1 ⊗ₜ[R] m i)) =
-      1 ⊗ₜ[R] (ExteriorAlgebra.ιMulti R n m) := by
-  have hl (l : List M) :
-      (l.map (fun x => (1 : A) ⊗ₜ[R] (ExteriorAlgebra.ι R x))).prod =
-        ((1 : A) ⊗ₜ[R] (l.map (ExteriorAlgebra.ι R)).prod :
-          A ⊗[R] ExteriorAlgebra R M) := by
-    induction l with
-    | nil => simp [Algebra.TensorProduct.one_def]
-    | cons x xs ih => simp [ih, Algebra.TensorProduct.tmul_mul_tmul]
-  rw [ExteriorAlgebra.ιMulti_apply, ExteriorAlgebra.ιMulti_apply, map_list_prod]
-  simpa only [List.map_ofFn, Function.comp_def, he] using hl (List.ofFn m)
-
-private theorem tensorProduct_span_one_tmul {R A M : Type*} [CommRing R] [CommRing A]
-    [Algebra R A] [AddCommGroup M] [Module R M] :
-    Submodule.span A (Set.range (TensorProduct.mk R A M 1)) = ⊤ := by
-  apply eq_top_iff.mpr
-  intro x _
-  suffices ∀ y : A ⊗[R] M,
-      y ∈ Submodule.span A (Set.range (TensorProduct.mk R A M 1)) from this x
-  intro x
-  induction x using TensorProduct.inductionOn with
-  | tmul a m =>
-      have h : (1 : A) ⊗ₜ[R] m ∈
-          Submodule.span A (Set.range (TensorProduct.mk R A M 1)) :=
-        Submodule.subset_span ⟨m, rfl⟩
-      simpa [TensorProduct.smul_tmul'] using
-        (Submodule.smul_mem (Submodule.span A _) a h)
-  | add x y hx hy => exact Submodule.add_mem _ hx hy
-
-private theorem exteriorPower_span_pure_baseChange {R A M : Type*} [CommRing R] [CommRing A]
-    [Algebra R A] [AddCommGroup M] [Module R M] (n : ℕ) :
-    Submodule.span A (Set.range (fun v : Fin n → M =>
-      ExteriorAlgebra.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] v i))) =
-        (⋀[A]^n (A ⊗[R] M)) := by
-  have hs :
-      Set.range (fun v : Fin n → M =>
-        ExteriorAlgebra.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] v i)) =
-      (ExteriorAlgebra.ιMulti A n) ''
-        {a : Fin n → A ⊗[R] M | Set.range a ⊆
-          Set.range (TensorProduct.mk R A M 1)} := by
-    ext x
-    constructor
-    · rintro ⟨v, rfl⟩
-      refine ⟨fun i => (1 : A) ⊗ₜ[R] v i, ?_, rfl⟩
-      intro y hy
-      obtain ⟨i, rfl⟩ := hy
-      exact ⟨v i, rfl⟩
-    · rintro ⟨a, ha, rfl⟩
-      classical
-      have h (i : Fin n) : ∃ m : M, (1 : A) ⊗ₜ[R] m = a i := ha ⟨i, rfl⟩
-      choose v hv using h
-      refine ⟨v, ?_⟩
-      exact congrArg (ExteriorAlgebra.ιMulti A n) (funext hv)
-  rw [hs]
-  exact exteriorPower.ιMulti_span_fixedDegree_of_span_eq_top
-    (R := A) (M := A ⊗[R] M) (n := n)
-    (tensorProduct_span_one_tmul (R := R) (A := A) (M := M))
-
-private theorem exteriorPower_baseChange_grade_map {R A M : Type*} [CommRing R] [CommRing A]
-    [Algebra R A] [AddCommGroup M] [Module R M]
-    (n : ℕ) (e : ExteriorAlgebra A (A ⊗[R] M) ≃ₐ[A]
-      A ⊗[R] ExteriorAlgebra R M)
-    (he : ∀ m : M, e (ExteriorAlgebra.ι A (1 ⊗ₜ[R] m)) =
-      1 ⊗ₜ[R] (ExteriorAlgebra.ι R m)) :
-    Submodule.map e.toLinearEquiv.toLinearMap (⋀[A]^n (A ⊗[R] M)) =
-      Submodule.baseChange A (⋀[R]^n M) := by
-  rw [← exteriorPower_span_pure_baseChange (R := R) (A := A) (M := M) n]
-  rw [Submodule.map_span]
-  rw [← ExteriorAlgebra.ιMulti_span_fixedDegree (R := R) (M := M) n,
-    Submodule.baseChange_span]
-  congr 1
-  ext x
-  constructor
-  · rintro ⟨z, ⟨v, rfl⟩, rfl⟩
-    refine ⟨ExteriorAlgebra.ιMulti R n v, ⟨v, rfl⟩, ?_⟩
-    exact (exteriorAlgebra_baseChange_ιMulti n e he v).symm
-  · rintro ⟨z, ⟨v, rfl⟩, rfl⟩
-    refine ⟨ExteriorAlgebra.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] v i), ⟨v, rfl⟩, ?_⟩
-    exact exteriorAlgebra_baseChange_ιMulti n e he v
-
-/-- Flat base change of the `n`th exterior power, obtained by restricting the
-exterior-algebra base-change equivalence to degree `n`. -/
-private noncomputable def exteriorPower_baseChangeEquiv {R A M : Type*} [CommRing R] [CommRing A]
-    [Algebra R A] [Module.Flat R A] [AddCommGroup M] [Module R M]
-    (n : ℕ) (e : ExteriorAlgebra A (A ⊗[R] M) ≃ₐ[A]
-      A ⊗[R] ExteriorAlgebra R M)
-    (he : ∀ m : M, e (ExteriorAlgebra.ι A (1 ⊗ₜ[R] m)) =
-      1 ⊗ₜ[R] (ExteriorAlgebra.ι R m)) :
-    (A ⊗[R] (⋀[R]^n M)) ≃ₗ[A] (⋀[A]^n (A ⊗[R] M)) :=
-  (Submodule.toBaseChange.toLinearEquiv A (⋀[R]^n M)).trans
-    ((e.toLinearEquiv.ofSubmodules (⋀[A]^n (A ⊗[R] M))
-      (Submodule.baseChange A (⋀[R]^n M))
-      (exteriorPower_baseChange_grade_map n e he)).symm)
-
-/-- The exterior-power functor sends a linear equivalence to a linear equivalence. -/
-private noncomputable def exteriorPower_mapEquiv {A P Q : Type*} [CommRing A]
-    [AddCommGroup P] [Module A P] [AddCommGroup Q] [Module A Q]
-    (n : ℕ) (e : P ≃ₗ[A] Q) : (⋀[A]^n P) ≃ₗ[A] (⋀[A]^n Q) := by
-  let f := exteriorPower.map n e.toLinearMap
-  have hi : Function.Injective f :=
-    exteriorPower.map_injective e.symm.toLinearMap (by ext x; simp)
-  have hs : Function.Surjective f := exteriorPower.map_surjective e.surjective
-  exact LinearEquiv.ofBijective f ⟨hi, hs⟩
-
 /-- The stalk rank of an exterior power is the binomial coefficient of the stalk rank. -/
 @[ega "IV 16.6.5" "Count clause"]
 private theorem exteriorPower_rankAtStalk {R M : Type*} [CommRing R]
@@ -215,11 +107,9 @@ private theorem exteriorPower_rankAtStalk {R M : Type*} [CommRing R]
   let A := Localization.AtPrime p.asIdeal
   let Q := LocalizedModule S M
   let W := ⋀[R]^n M
-  let e := Classical.choose (ExteriorAlgebra.exists_algEquiv_baseChange R A M)
-  have he := Classical.choose_spec (ExteriorAlgebra.exists_algEquiv_baseChange R A M)
-  let eW : A ⊗[R] W ≃ₗ[A] ⋀[A]^n (A ⊗[R] M) := exteriorPower_baseChangeEquiv n e he
+  let eW : A ⊗[R] W ≃ₗ[A] ⋀[A]^n (A ⊗[R] M) := exteriorPower.baseChangeEquiv R M A n
   let eM : A ⊗[R] M ≃ₗ[A] Q := (LocalizedModule.equivTensorProduct S M).symm
-  let eQ : (⋀[A]^n (A ⊗[R] M)) ≃ₗ[A] ⋀[A]^n Q := exteriorPower_mapEquiv n eM
+  let eQ : (⋀[A]^n (A ⊗[R] M)) ≃ₗ[A] ⋀[A]^n Q := exteriorPower.mapEquiv eM n
   let e' : LocalizedModule S W ≃ₗ[A] ⋀[A]^n Q :=
     (LocalizedModule.equivTensorProduct S W).trans (eW.trans eQ)
   let : Module.Free A Q := Module.free_of_flat_of_isLocalRing

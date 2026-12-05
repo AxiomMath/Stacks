@@ -43,8 +43,6 @@ transported along equalities of degrees by `degCast` and `degCastLin`. The duali
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace Stacks.DifferentialGradedDual
 
 universe u
@@ -415,7 +413,7 @@ noncomputable def shift (k : ℤ) : RightModule A where
         (degCastLin R (show (n + k) + m = (n + m) + k by ring)).toLinearMap).comp (M.smul (n + k) m)
   smul_assoc := by
     intro n m p x a b
-    simp only [LinearMap.llcomp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.llcomp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     apply eq_of_heq
     refine HEq.trans (degCast_heq _ _) ?_
     refine HEq.trans (degCastLin_heq R _ _) ?_
@@ -426,7 +424,7 @@ noncomputable def shift (k : ℤ) : RightModule A where
     exact smul_congr_heq M (by ring) (degCastLin_heq R _ _) b
   smul_one := by
     intro n x
-    simp only [LinearMap.llcomp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.llcomp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     apply eq_of_heq
     refine HEq.trans (degCast_heq _ _) ?_
     refine HEq.trans (degCastLin_heq R _ _) ?_
@@ -435,13 +433,13 @@ noncomputable def shift (k : ℤ) : RightModule A where
             (((-1 : ℤ) ^ k.natAbs) • M.d (n + k))
   d_comp_d := by
     intro n x
-    simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap]
     rw [family_degCastLin R M.d, degCastLin_smul, degCastLin_trans, map_zsmul, M.d_comp_d,
       smul_zero, degCastLin_zero, smul_zero]
   leibniz := by
     intro n m x a
     simp only [LinearMap.comp_apply, LinearMap.llcomp_apply, LinearMap.smul_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     rw [family_degCastLin R M.d]
     rw [degCastLin_smul]
     rw [degCastLin_trans]
@@ -491,6 +489,7 @@ noncomputable def dDownshift (n : ℤ) : M.carrier (-(n + 1)) →ₗ[R] M.carrie
 noncomputable def dDual (n : ℤ) : M.dualSpace n →ₗ[R] M.dualSpace (n + 1) :=
   ((-1 : ℤ) ^ (n + 1).natAbs) • (RDual.precompₗ (M.dDownshift n))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `(d_{M^vee} f)(x) = (-1)^{n+1} f(d_M x)`. -/
 @[simp] theorem dDual_apply (n : ℤ) (f : M.dualSpace n) (x : M.carrier (-(n + 1))) :
     (show M.carrier (-(n + 1)) →+ QZ from M.dDual n f) x

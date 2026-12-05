@@ -124,7 +124,7 @@ private lemma residueFieldEquivOfEqBot_algebraMap {A : Type*} [CommRing A] [IsDo
   change (IsLocalization.algEquiv (nonZeroDivisors A) (⊥ : Ideal A).ResidueField K).toRingEquiv
     (Ideal.ResidueField.map I ⊥ (RingEquiv.refl A) h₀ (algebraMap A I.ResidueField b)) = _
   rw [Ideal.ResidueField.map_algebraMap]
-  exact (IsLocalization.algEquiv (nonZeroDivisors A) _ K).commutes' b
+  exact (IsLocalization.algEquiv (nonZeroDivisors A) _ K).commutes b
 
 /-- A prime `p` of a Noetherian local ring with `S ⧸ p` not a field is the preimage of `⊥` under a
 local homomorphism to a discrete valuation ring whose fraction field is a prescribed finitely
@@ -144,7 +144,7 @@ private theorem exists_isDiscreteValuationRing_comap_bot_eq {S : Type u} [CommRi
   let : Algebra (S ⧸ p) F :=
     (e₀.symm.toRingHom.comp (algebraMap (S ⧸ p) p.ResidueField)).toAlgebra
   have : IsFractionRing (S ⧸ p) F :=
-    IsFractionRing.of_algEquiv (AlgEquiv.ofRingEquiv (f := e₀.symm) fun _ => rfl)
+    IsFractionRing.of_algEquiv (AlgEquiv.ofCommutes e₀.symm fun _ => rfl)
   let : Algebra (S ⧸ p) K := ((algebraMap F K).comp (algebraMap (S ⧸ p) F)).toAlgebra
   have : IsScalarTower (S ⧸ p) F K := IsScalarTower.of_algebraMap_eq' rfl
   obtain ⟨A, hDVR, hfrac, hlocal⟩ :=

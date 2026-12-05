@@ -76,7 +76,7 @@ def stalkSpecFieldAlgEquiv (y : Spec (.of Ω)) :
     letI := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
     Ω ≃ₐ[K] (Spec (.of Ω)).presheaf.stalk y :=
   letI := stalkAlgebraOver K (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) y
-  AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective
+  AlgEquiv.ofCommutes (RingEquiv.ofBijective
     ((Scheme.ΓSpecIso (.of Ω)).inv ≫ (Spec (.of Ω)).presheaf.germ ⊤ y trivial).hom
     ⟨RingHom.injective _, fieldBaseStalkAlgebraMap_surjective (Subsingleton.elim _ _)⟩)
     fun a => by
@@ -155,7 +155,7 @@ theorem isPrime_nilradical_stalk_tensorProduct {W : Scheme.{u}}
     K _).mp hgi Ω
   rw [PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical] at hirr
   let ε : W.presheaf.stalk (genericPoint W) ≃ₐ[K] W.residueField (genericPoint W) :=
-    AlgEquiv.ofRingEquiv (f := genericResidueEquiv W) fun _ => rfl
+    AlgEquiv.ofCommutes (genericResidueEquiv W) fun _ => rfl
   let ρ := (Algebra.TensorProduct.congr ε (stalkSpecFieldAlgEquiv K Ω y).symm).toRingEquiv
   have hcomap : Ideal.comap ρ.toRingHom (nilradical _) = nilradical _ := by
     ext x

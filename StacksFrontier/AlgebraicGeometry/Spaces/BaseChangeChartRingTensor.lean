@@ -486,7 +486,7 @@ def chartRingTensorAlgEquivChart [IsAffine (chartScheme V₀)] [IsAffine (chartS
   letI := baseChartAlgebra B S hS D.g V₀ V₀'
   letI := D.baseChangeChartAlgebra hg' V₀ U
   letI := D.baseChangeChartChartAlgebra hg' U
-  refine AlgEquiv.ofRingEquiv (f := (D.chartRingTensorAlgEquiv hg' V₀ V₀' U).toRingEquiv)
+  refine AlgEquiv.ofCommutes (D.chartRingTensorAlgEquiv hg' V₀ V₀' U).toRingEquiv
     fun b => ?_
   rw [Algebra.TensorProduct.algebraMap_apply]
   simp only [Algebra.algebraMap_self_apply]

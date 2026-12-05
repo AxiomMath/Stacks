@@ -352,7 +352,7 @@ private theorem liftFiber_comm (V : FGModuleCat.{u} k)
     p.map y.val.hom ≫ eqToHom (liftFiber_obj B S hS toS hk p x₀ hx V y) =
       eqToHom hx ≫ squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V) := by
   have hw := Under.w (eqToHom y.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right y.property.symm] at hw
   exact hw
 
 /-- The arrow of a lift lies over the square-zero immersion. -/
@@ -476,7 +476,8 @@ private theorem liftMor_map (V : FGModuleCat.{u} k)
     (𝟙 (Under.mk (eqToHom hx ≫
       squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)))) ψ.val
   have h2 := congrArg Under.Hom.right h
-  simp only [Under.eqToHom_right, Category.id_comp, eqToHom_trans] at h2
+  simp only [Category.id_comp, eqToHom_trans,
+    Under.eqToHom_right (y'.property.trans y.property.symm)] at h2
   exact h2
 
 include hx₀ hx in
@@ -491,11 +492,11 @@ private def toLiftMor (V : FGModuleCat.{u} k)
     toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V e he ⟶
       toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V d hd := by
   refine ⟨Under.homMk m.arrow m.triangle, ?_⟩
-  refine IsHomLift.of_fac' (Under.post p) _ _
-    (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V e he).property
-    (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V d hd).property ?_
+  have hd' := (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V d hd).property
+  have he' := (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V e he).property
+  refine IsHomLift.of_fac' (Under.post p) _ _ he' hd' ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.eqToHom_right, Category.id_comp, eqToHom_trans]
+  simp only [Category.id_comp, eqToHom_trans, Under.eqToHom_right (hd'.trans he'.symm)]
   exact deformationMorphism_map B S hS iΛ toS hk p x₀ hx₀ hx V d e hd he m hm
 
 include hx₀ hx in
@@ -1133,7 +1134,7 @@ private theorem isHomLift_right_of_underPost {U V : Under (p.obj x₀)} {a b : U
     p.IsHomLift β.right φ.right := by
   refine IsHomLift.of_fac p _ _ (congrArg Under.right ha) (congrArg Under.right hb) ?_
   have h2 := congrArg Under.Hom.right (IsHomLift.fac' (Under.post p) β φ)
-  simp only [Under.comp_right, Under.eqToHom_right] at h2
+  simp only [Under.comp_right, Under.eqToHom_right ha.symm, Under.eqToHom_right hb] at h2
   rw [show p.map φ.right = Under.Hom.right ((Under.post p).map φ) from rfl, h2]
   simp
 

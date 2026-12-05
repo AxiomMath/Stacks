@@ -101,7 +101,7 @@ private theorem exists_notMem_zeroLocus_inter_eq_closedPoint {I : Ideal A} (hI :
   obtain ⟨p₀, ⟨hp₀, hp₀I⟩, hmax⟩ := set_has_maximal_iff_noetherian.mpr
     (inferInstance : IsNoetherian A A) {J : Ideal A | J.IsPrime ∧ ¬ I ≤ J} ⟨p, hp, hpI⟩
   have hp₀' : Ideal.IsPrime p₀ := hp₀
-  obtain ⟨f, hfI, hfp₀⟩ := IsConcreteLE.not_le_iff_exists.mp hp₀I
+  obtain ⟨f, hfI, hfp₀⟩ := not_le_iff_exists_mem_notMem.mp hp₀I
   have hforall : ∀ q : Ideal A, q.IsPrime → p₀ < q → f ∈ q := by
     intro q hq hlt
     by_contra hfq

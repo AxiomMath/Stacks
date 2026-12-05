@@ -79,7 +79,7 @@ theorem exists_residueFieldAlgebra [IsHenselization R L Rh] :
   refine ⟨this, ⟨henselian (R := R) (L := L), ind_etale (L := L), RingEquiv.refl _, he⟩,
     fun hsep => ?_, he⟩
   have := IsSepClosure.sep_closed (ResidueField R) (K := L)
-  let e' : L ≃ₐ[ResidueField R] ResidueField Rh := { e with commutes' := fun _ => rfl }
+  let e' : L ≃ₐ[ResidueField R] ResidueField Rh := AlgEquiv.ofCommutes e (fun _ => rfl)
   exact ⟨IsSepClosed.of_ringEquiv e'.symm.toRingEquiv, AlgEquiv.Algebra.isSeparable e'⟩
 
 end IsLocalRing.IsHenselization

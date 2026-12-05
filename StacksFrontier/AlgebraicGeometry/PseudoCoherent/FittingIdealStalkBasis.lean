@@ -314,12 +314,12 @@ theorem nonempty_stalkCochain_iso (M : DerivedFreeModel K U) {x : X} (hx : x ∈
         ((M.model.d i (i + 1)).val.app (op U) (M.basis i k)) := by
     rw [hβ i k]
     exact Scheme.Modules.map_stalkGerm _ x U hx _
-  change Matrix.toLin' ((M.stalkFreeData hx).d i) ((β i).equivFun (β i k)) =
+  change ((M.stalkFreeData hx).d i).mulVecLin ((β i).equivFun (β i k)) =
     (β (i + 1)).equivFun
       (((Stacks.Duality.modulesStalkFunctor x).map (M.model.d i (i + 1))).hom (β i k))
-  have h4 : Matrix.toLin' ((M.stalkFreeData hx).d i) ((β i).equivFun (β i k)) =
+  have h4 : ((M.stalkFreeData hx).d i).mulVecLin ((β i).equivFun (β i k)) =
       ((M.stalkFreeData hx).d i).col k :=
-    ((Matrix.toLin'_apply _ _).trans (congrArg _ h1)).trans
+    ((Matrix.mulVecLin_apply _ _).trans (congrArg _ h1)).trans
       (Matrix.mulVec_single_one ((M.stalkFreeData hx).d i) k)
   rw [h4, h2]
   funext a

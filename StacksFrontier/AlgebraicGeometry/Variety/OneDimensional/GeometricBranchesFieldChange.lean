@@ -246,7 +246,7 @@ private noncomputable def tensorFlipOverSecondFactor
     TensorProduct k m l ≃ₐ[l] TensorProduct k l m := by
   let : Algebra l (TensorProduct k m l) := Algebra.TensorProduct.rightAlgebra
   let : Algebra l (TensorProduct k l m) := Algebra.TensorProduct.leftAlgebra
-  refine { toRingEquiv := (Algebra.TensorProduct.comm k m l).toRingEquiv, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes (Algebra.TensorProduct.comm k m l).toRingEquiv ?_
   intro a
   change (Algebra.TensorProduct.comm k m l) (1 ⊗ₜ[k] a) = a ⊗ₜ[k] 1
   rw [Algebra.TensorProduct.comm_tmul]
@@ -329,12 +329,10 @@ private theorem tensorMap_pow_mem_range
     (Algebra.TensorProduct.cancelBaseChange k L L m l).symm
   let : Algebra m D := Algebra.TensorProduct.leftAlgebra
   let : Algebra m C := Algebra.TensorProduct.rightAlgebra
-  let e₂ : D ≃ₐ[m] C := {
-    toRingEquiv := (Algebra.TensorProduct.comm L m B).toRingEquiv
-    commutes' := by
-      intro x
+  let e₂ : D ≃ₐ[m] C :=
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm L m B).toRingEquiv fun x ↦ by
       change (Algebra.TensorProduct.comm L m B) (x ⊗ₜ[L] 1) = 1 ⊗ₜ[L] x
-      rw [Algebra.TensorProduct.comm_tmul] }
+      rw [Algebra.TensorProduct.comm_tmul]
   let ι : B →ₐ[L] C := IsScalarTower.toAlgHom L B C
   have hmap :
       (Algebra.TensorProduct.map ((Algebra.ofId L m).restrictScalars k)
@@ -692,9 +690,8 @@ private theorem fiberSepDegree_eq_of_spec {X Y : Scheme.{u}} (f : X ⟶ Y)
   let := q.hom.toAlgebra
   let := i.hom.toAlgebra
   let ea : X.residueField (j p) ≃ₐ[Y.residueField y] p.asIdeal.ResidueField :=
-    { e.commRingCatIsoToRingEquiv with
-      commutes' := fun a => congrArg (fun h : Y.residueField y ⟶
-        CommRingCat.of p.asIdeal.ResidueField => h.hom a) he }
+    AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv fun a =>
+      congrArg (fun h : Y.residueField y ⟶ CommRingCat.of p.asIdeal.ResidueField => h.hom a) he
   exact Field.sepDegree_eq_of_equiv _ _ _ ea
 
 private noncomputable abbrev fiberDegreeCard {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :=

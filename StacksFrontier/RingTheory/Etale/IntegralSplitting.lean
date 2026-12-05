@@ -442,8 +442,8 @@ private noncomputable def fiber_baseChange_equiv
       p'.Fiber (R' ⊗[R] X) := by
   letI : Algebra X (R' ⊗[R] X) := Algebra.TensorProduct.rightAlgebra
   letI : Algebra.IsPushout R X R' (R' ⊗[R] X) := Algebra.IsPushout.symm inferInstance
-  exact AlgEquiv.ofRingEquiv (f :=
-    (Algebra.TensorProduct.cancelBaseChange R p.ResidueField p'.ResidueField
+  exact AlgEquiv.ofCommutes
+    ((Algebra.TensorProduct.cancelBaseChange R p.ResidueField p'.ResidueField
         p'.ResidueField X).toRingEquiv.trans
       ((Algebra.TensorProduct.comm R p'.ResidueField X).toRingEquiv.trans
         ((Algebra.IsPushout.cancelBaseChangeAlg R X R' (R' ⊗[R] X)
@@ -749,7 +749,7 @@ private lemma exists_moduleFinite_tower_residue_isPurelyInseparable
   have hC₀ : C₀.FG := fg_iSup_of_finite C hC
   let sep (q q' : p.primesOver S) : S :=
     if h : q = q' then 0 else
-      Classical.choose (IsConcreteLE.not_le_iff_exists.mp
+      Classical.choose (not_le_iff_exists_mem_notMem.mp
         (primes_over_incomparable p q q' h))
   let tSep : Finset S := (Finset.univ.product Finset.univ).image
     (fun ij : p.primesOver S × p.primesOver S => sep ij.1 ij.2)
@@ -762,7 +762,7 @@ private lemma exists_moduleFinite_tower_residue_isPurelyInseparable
   have hsep_mem (q q' : p.primesOver S) (hne : q ≠ q') :
       sep q q' ∈ (q : Ideal S) ∧ sep q q' ∉ (q' : Ideal S) := by
     simpa [sep, hne] using Classical.choose_spec
-      (IsConcreteLE.not_le_iff_exists.mp (primes_over_incomparable p q q' hne))
+      (not_le_iff_exists_mem_notMem.mp (primes_over_incomparable p q q' hne))
   have hsepD (q q' : p.primesOver S) : sep q q' ∈ D := by
     have hs : sep q q' ∈ tSep := Finset.mem_image.mpr
       ⟨(q, q'), Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩, rfl⟩
@@ -932,15 +932,8 @@ private lemma isPushout_fiberBaseChangeHom
   let : Algebra (p.Fiber X) (p₁.ResidueField ⊗[p.ResidueField] (p.Fiber X)) :=
     Algebra.TensorProduct.rightAlgebra
   let E := fiber_baseChange_equiv (X := X) p p₁
-  refine Algebra.IsPushout.of_equiv
-    (S' := p₁.ResidueField ⊗[p.ResidueField] (p.Fiber X))
-    { toFun := E
-      invFun := E.symm
-      left_inv := E.left_inv
-      right_inv := E.right_inv
-      map_mul' := E.map_mul
-      map_add' := E.map_add
-      commutes' := E.commutes } rfl
+  exact Algebra.IsPushout.of_equiv
+    (S' := p₁.ResidueField ⊗[p.ResidueField] (p.Fiber X)) E rfl
 
 /-- Base change to `p₁` commutes with an `R`-algebra map `A → B` on the fibres over `p`. -/
 private lemma fiberBaseChangeHom_comm
@@ -1222,7 +1215,7 @@ private lemma exists_etale_completeOrthogonalIdempotents_of_no_prime
     let _ : Q.IsPrime := hQ
     let _ : Q.LiesOver p₁ := ⟨hQo.symm⟩
     exact hQ.ne_top (Q.eq_top_iff_one.mpr (hno Q hQ inferInstance))
-  obtain ⟨g, hgker, hgnot⟩ := IsConcreteLE.not_le_iff_exists.mp hker_not
+  obtain ⟨g, hgker, hgnot⟩ := not_le_iff_exists_mem_notMem.mp hker_not
   let R₂ := Localization.Away g
   let _ : Algebra R R₂ := Algebra.compHom _ (algebraMap R R₁)
   let _ : SMul R R₂ := (inferInstance : Algebra R R₂).toSMul

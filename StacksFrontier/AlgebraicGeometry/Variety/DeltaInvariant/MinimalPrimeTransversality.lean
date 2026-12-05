@@ -72,11 +72,10 @@ public theorem length_quotient_sup_minimalPrimes_le_deltaInvariant
       (congrArg Subtype.val hxy)
   let ε : ∀ s : minimalPrimes A, (A ⧸ (s : Ideal A)) ≃ₐ[A]
       ↥(integralClosure (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A)))) := fun s =>
-    { __ := RingEquiv.ofBijective
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective
         (algebraMap (A ⧸ (s : Ideal A))
           ↥(integralClosure (A ⧸ (s : Ideal A)) (FractionRing (A ⧸ (s : Ideal A)))))
-        ⟨hinj s, hsurj s⟩
-      commutes' := fun _ => rfl }
+        ⟨hinj s, hsurj s⟩) fun _ => rfl
   let Φ : ∀ (s : minimalPrimes A), (s : Ideal A) ≤ (p : Ideal A) ⊔ (q : Ideal A) →
       ↥(integralClosure A (FractionRing A)) →ₐ[A]
         A ⧸ ((p : Ideal A) ⊔ (q : Ideal A)) := fun s h =>
@@ -147,7 +146,7 @@ public theorem sup_eq_maximalIdeal_of_deltaInvariant_eq_one
   set I : Ideal A := (p : Ideal A) ⊔ (q : Ideal A) with hIdef
   set M : Submodule A (A ⧸ I) := Submodule.map I.mkQ (IsLocalRing.maximalIdeal A) with hMdef
   have hMbot : M ≠ ⊥ := by
-    obtain ⟨z, hzm, hzI⟩ := IsConcreteLE.exists_of_lt hlt
+    obtain ⟨z, hzm, hzI⟩ := exists_mem_notMem_of_lt hlt
     intro hM
     have : I.mkQ z ∈ M := Submodule.mem_map_of_mem hzm
     rw [hM, Submodule.mem_bot, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at this

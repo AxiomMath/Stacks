@@ -928,15 +928,14 @@ private theorem module_fp_tensor_of_algebra_fp
       (((Algebra.TensorProduct.cancelBaseChange R Q P P T).restrictScalars R).trans
         (Algebra.TensorProduct.comm R P T))
   let e : U ≃ₐ[T] T ⊗[R] P :=
-    { eR with
-      commutes' := fun t => by
-        change eR ((1 ⊗ₜ[R] t) ⊗ₜ[Q] (1 : P)) = t ⊗ₜ[R] (1 : P)
-        change (Algebra.TensorProduct.comm R P T)
-          ((Algebra.TensorProduct.cancelBaseChange R Q P P T)
-            ((1 : P) ⊗ₜ[Q] ((1 : Q) ⊗ₜ[R] t))) = _
-        rw [Algebra.TensorProduct.cancelBaseChange_tmul]
-        change t ⊗ₜ[R] ((1 : Q) • (1 : P)) = t ⊗ₜ[R] (1 : P)
-        rw [one_smul] }
+    AlgEquiv.ofCommutes (eR : U ≃+* T ⊗[R] P) fun t => by
+      change eR ((1 ⊗ₜ[R] t) ⊗ₜ[Q] (1 : P)) = t ⊗ₜ[R] (1 : P)
+      change (Algebra.TensorProduct.comm R P T)
+        ((Algebra.TensorProduct.cancelBaseChange R Q P P T)
+          ((1 : P) ⊗ₜ[Q] ((1 : Q) ⊗ₜ[R] t))) = _
+      rw [Algebra.TensorProduct.cancelBaseChange_tmul]
+      change t ⊗ₜ[R] ((1 : Q) • (1 : P)) = t ⊗ₜ[R] (1 : P)
+      rw [one_smul]
   have : Algebra.FinitePresentation T U := Algebra.FinitePresentation.equiv e.symm
   have : Algebra.FinitePresentation T (Q ⊗[R] T) :=
     Algebra.FinitePresentation.equiv (Algebra.TensorProduct.commRight R T Q)
@@ -1032,7 +1031,7 @@ private theorem field_factor
       base.surjective_surjection
     exact Or.inl ⟨(toBase.pullbackFst surjection).liftOfSurjective hs ⟨f, hf⟩,
       RingHom.liftOfSurjective_comp _ hs _⟩
-  · obtain ⟨j, hj, hfj⟩ := IsConcreteLE.not_le_iff_exists.mp hf
+  · obtain ⟨j, hj, hfj⟩ := not_le_iff_exists_mem_notMem.mp hf
     have hj₁ : j.val.1 = 0 := hj
     have hj₂ : surjection j.val.2 = 0 :=
       j.property.symm.trans ((congrArg toBase hj₁).trans (map_zero _))
@@ -1295,10 +1294,9 @@ private theorem isPushout_ulift
     rw [Algebra.TensorProduct.down_uliftEquiv_symm_tmul, Algebra.IsPushout.equiv_tmul]
     rfl
   let ea : (ULift.{v} T ⊗[ULift.{v} R] ULift.{v} S) ≃ₐ[ULift.{v} T] ULift.{v} U :=
-    { e with
-      commutes' := fun t => by
-        change e (t ⊗ₜ[ULift.{v} R] (1 : ULift.{v} S)) = i.ulift t
-        rw [he, map_one, mul_one] }
+    AlgEquiv.ofCommutes e fun t => by
+      change e (t ⊗ₜ[ULift.{v} R] (1 : ULift.{v} S)) = i.ulift t
+      rw [he, map_one, mul_one]
   have : Algebra.IsPushout (ULift.{v} R) (ULift.{v} T) (ULift.{v} S) (ULift.{v} U) :=
     ⟨IsBaseChange.of_equiv ea.toLinearEquiv (fun s => by
       change e ((1 : ULift.{v} T) ⊗ₜ[ULift.{v} R] s) = h.ulift s

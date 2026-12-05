@@ -217,7 +217,7 @@ public theorem laumonFibreStableReductionInput_of_inputs (hA : LaumonFibrePureDe
     apply Stacks.FourierDeligne.traceChar_ne_one ψ k₀ hψ
     ext c
     have hc := congrArg (fun φ : AddChar k₀ E' => φ c) h
-    simp only [MonoidHom.compAddChar_apply, one_apply] at hc
+    simp only [MonoidHom.coe_compAddChar, one_apply] at hc
     exact (algebraMap E E').injective (hc.trans (map_one _).symm)
   have key : ∀ i, ∃ N : ℕ, ∀ n' : ℕ, N < n' → ¬ p ∣ n' →
       ∃ D : MvPolynomial (Fin 2) k₀, D ≠ 0 ∧

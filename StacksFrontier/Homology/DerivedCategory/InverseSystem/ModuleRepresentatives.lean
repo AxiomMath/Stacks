@@ -52,8 +52,6 @@ open CategoryTheory Opposite Limits Pretriangulated
 
 universe u v w
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace ModuleSystemRepresentative
 
 variable {A : ℕᵒᵖ ⥤ RingCat.{u}}
@@ -146,6 +144,7 @@ private noncomputable def prodFunctor :
     ext X x
     rfl
 
+set_option backward.isDefEq.respectTransparency false in
 private noncomputable def diagAb (M : PresheafOfModules.{v} A) :
     M.presheaf ⟶ prodAb M where
   app X := AddCommGrpCat.ofHom <| AddMonoidHom.mk'

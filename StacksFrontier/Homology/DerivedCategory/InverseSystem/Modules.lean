@@ -11,7 +11,6 @@ public import Mathlib.Order.Int.ConditionallyCompleteOrder
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Derived inverse systems of modules
 
@@ -676,7 +675,7 @@ noncomputable def pomComplexOfEvalIso (M : ∀ n, CochainComplex (ModuleCat.{max
         (ComplexShape.up ℤ)).obj (pomComplexOf A f M t) ≅ M n := by
   refine HomologicalComplex.Hom.isoOfComponents (fun i => Iso.refl _) ?_
   intro i j hij
-  simp only [Iso.refl_hom, Category.id_comp, Category.comp_id]
+  simp only [Iso.refl_hom]
   obtain rfl : i + 1 = j := hij
   simp only [Functor.mapHomologicalComplex_obj_d, PresheafOfModules.evaluation_map,
     pomComplexOf, CochainComplex.of_d]

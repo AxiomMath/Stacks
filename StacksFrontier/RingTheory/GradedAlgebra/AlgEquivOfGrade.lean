@@ -49,9 +49,8 @@ are multiplicative on homogeneous elements and send `1` to `1`. -/
 def algEquivOfGrade (e : ∀ i, 𝒜 i ≃ₗ[R] ℬ i)
     (hmul : ∀ i j (a : 𝒜 i) (b : 𝒜 j),
       (e (i + j) ⟨a * b, SetLike.GradedMul.mul_mem a.property b.property⟩ : B) = e i a * e j b)
-    (hone : (e 0 ⟨1, SetLike.GradedOne.one_mem⟩ : B) = 1) : A ≃ₐ[R] B :=
+    (_hone : (e 0 ⟨1, SetLike.GradedOne.one_mem⟩ : B) = 1) : A ≃ₐ[R] B :=
   AlgEquiv.ofLinearEquiv (linearEquivOfGrade e)
-    (by rw [linearEquivOfGrade_apply_of_mem e SetLike.GradedOne.one_mem, hone])
     (by
       intro x y
       induction x using DirectSum.Decomposition.inductionOn 𝒜 with

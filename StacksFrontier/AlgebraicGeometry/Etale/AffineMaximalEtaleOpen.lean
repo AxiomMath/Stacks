@@ -1234,7 +1234,7 @@ private theorem cohomologicalDimension_le_sub_one_maximalEtaleOpen
   · have hUI : complementZeroLocus C I = U := complementZeroLocus_vanishingIdeal_compl C U
     have hp' : p ∈ complementZeroLocus C I := by rwa [hUI]
     have hnot : ¬ I ≤ p.asIdeal := hp'
-    obtain ⟨a, ha, han⟩ := IsConcreteLE.not_le_iff_exists.mp hnot
+    obtain ⟨a, ha, han⟩ := not_le_iff_exists_mem_notMem.mp hnot
     have htop : J = ⊤ := Ideal.eq_top_of_isUnit_mem J
       (Ideal.mem_map_of_mem _ ha) (IsLocalization.map_units B (⟨a, han⟩ : p.asIdeal.primeCompl))
     have hzero : Stacks.LocalCohomology.cohomologicalDimension B J hJ ≤ 0 :=

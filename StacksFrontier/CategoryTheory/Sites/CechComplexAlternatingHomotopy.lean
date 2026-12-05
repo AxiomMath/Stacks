@@ -704,7 +704,7 @@ def cechComparisonProjection (hU : ∀ i, IsSubterminal (U i)) :
       apply AddMonoidHom.ext
       intro s
       rw [cechCochainComplex_d]
-      exact (cechComp_cechProj_comp_cechDiff P U hU p s).symm)
+      exact cechComp_cechProj_comp_cechDiff P U hU p s)
 
 /-- The components of the homotopy on the full Čech complex: `cochainHomotopy` from degree
 `j + 1` to degree `j`, and zero otherwise. -/
@@ -766,7 +766,7 @@ def cechAltInclusionHomotopyEquiv (hU : ∀ i, IsSubterminal (U i)) :
         intro s
         apply Subtype.ext
         simp only [cechCochainComplexAlt_d, cechCochainComplex_d, cechDifferentialAlt]
-        exact (cechComp_cechProj_comp_cechDiff P U hU p s).symm)
+        exact cechComp_cechProj_comp_cechDiff P U hU p s)
   homotopyHomInvId := Homotopy.ofEq (by
     apply HomologicalComplex.Hom.ext
     funext p

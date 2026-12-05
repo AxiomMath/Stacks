@@ -868,10 +868,7 @@ section ValuationRing
 
 open Polynomial ReesGrad5 ReesGrad8
 
--- The graded Rees model is built from nested subobjects of `A × B[X]`, so unification in this
--- section has to see through the coercions and recurses deeply.
 set_option backward.isDefEq.respectTransparency false
-
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
   (gens : Finset B)
 

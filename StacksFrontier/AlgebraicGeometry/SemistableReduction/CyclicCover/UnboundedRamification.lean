@@ -277,15 +277,7 @@ theorem le_finrank_of_semistable [IsAlgClosed k] [IsProper f] [Nonempty Z] (hn :
   obtain ⟨hfin, hle⟩ :=
     IsDiscreteValuationRing.residueField_finite_and_ramificationIdx_mul_residueDegree_le_finrank
       (PowerSeries k) R' (LaurentSeries k) K'
-  have hidx : (IsLocalRing.maximalIdeal R').ramificationIdx (PowerSeries k) =
-      ramificationIdx (PowerSeries k) R' := by
-    have : (IsLocalRing.maximalIdeal R').LiesOver (IsLocalRing.maximalIdeal (PowerSeries k)) :=
-      ⟨((IsLocalRing.isMaximal_iff _).mp
-        (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := PowerSeries k)
-          (IsLocalRing.maximalIdeal R'))).symm⟩
-    exact (Ideal.ramificationIdx'_eq_ramificationIdx _ _
-      (IsDiscreteValuationRing.not_a_field (PowerSeries k))).symm
-  rw [hidx, ← he'] at hle
+  rw [← ramificationIdx_def (PowerSeries k) R', ← he'] at hle
   calc n ≤ n * m := Nat.le_mul_of_pos_right n hm
     _ ≤ n * m * Module.finrank (IsLocalRing.ResidueField (PowerSeries k))
         (IsLocalRing.ResidueField R') :=

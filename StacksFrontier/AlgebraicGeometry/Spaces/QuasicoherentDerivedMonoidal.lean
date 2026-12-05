@@ -161,8 +161,8 @@ theorem quasicoherentDerivedMonoidal_leftUnitor_hom_hom
   refine (congrArg (fun g => g.hom) h).trans ?_
   simp only [reseatIso, Iso.app_inv, quasicoherentDerivedTensorIso_inv_app_app, Iso.refl_inv,
     id_tensorHom_id]
-  erw [Category.id_comp]
-  rfl
+  exact congrArg (fun g => g.hom)
+    ((Category.id_comp _ =≫ (λ_ K).hom).trans (Category.id_comp (λ_ K).hom))
 
 /-- The right unitor of `D_QCoh(𝒪_X)` is the right unitor of `smallEtaleDerivedMonoidal`. -/
 theorem quasicoherentDerivedMonoidal_rightUnitor_hom_hom
@@ -182,8 +182,8 @@ theorem quasicoherentDerivedMonoidal_rightUnitor_hom_hom
   refine (congrArg (fun g => g.hom) h).trans ?_
   simp only [reseatIso, Iso.app_inv, quasicoherentDerivedTensorIso_inv_app_app, Iso.refl_inv,
     id_tensorHom_id]
-  erw [Category.id_comp]
-  rfl
+  exact congrArg (fun g => g.hom)
+    ((Category.id_comp _ =≫ (ρ_ K).hom).trans (Category.id_comp (ρ_ K).hom))
 
 /-- **An exact pairing in `D(𝒪_X)` of objects of `D_QCoh(𝒪_X)` is one in `D_QCoh(𝒪_X)`**: the
 inclusion is fully faithful and monoidal. -/

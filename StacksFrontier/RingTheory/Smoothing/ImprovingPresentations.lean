@@ -16,6 +16,7 @@ public import StacksFrontier.RingTheory.Smooth.SymmetricAlgebra
 public import StacksFrontier.RingTheory.Smooth.Syntomic
 public import StacksFrontier.RingTheory.Smoothing.LocalizedConormalSequence
 public import StacksFrontier.RingTheory.TensorAlgebra.Localization
+import StacksFrontier.LinearAlgebra.SymmetricPower.BaseChange
 
 /-!
 # Improving a presentation
@@ -477,7 +478,7 @@ private noncomputable def symmetricAlgebra_cotangent_baseChange_equiv_of_flat
           rw [TensorProduct.tmul_add, map_add, map_add, hx, hy]
         | tmul c k =>
           ext j
-          simp only [cK, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+          simp only [cK, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
             LinearMap.baseChange_tmul, TensorProduct.piScalarRight_apply,
             TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
             TensorProduct.piScalarRightHom_tmul, Algebra.smul_def]
@@ -589,8 +590,7 @@ private lemma smooth_away_symmetricAlgebra {A M M₀ : Type*} [CommRing A] [AddC
   let : IsScalarTower A L (Localization.Away (algebraMap A (SymmetricAlgebra A M) a)) :=
     isScalarTower_away_awayMap a
   exact Algebra.Smooth.of_equiv
-    ((SymmetricAlgebra.exists_algEquiv_baseChange A L M).choose.trans
-      (localizationAwayTensorAlgEquiv a))
+    ((SymPow.symAlgBaseChangeEquiv (A := A) L M).symm.trans (localizationAwayTensorAlgEquiv a))
 
 /-- The algebra has a presentation by finitely many polynomial variables whose conormal module
 is free. -/

@@ -10,7 +10,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # The exterior algebra of a direct sum
 
@@ -436,7 +435,7 @@ theorem extPow_fwd_surjective (r s n : ℕ) :
       (fun pq => TensorProduct R (⋀[R]^pq.1 (Fin r → R)) (⋀[R]^pq.2 (Fin s → R))) y),
       hmem y⟩, ?_⟩
   rw [extPow_fwd]
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   exact blockProj_blockIncl_apply n
     (fun pq => TensorProduct R (⋀[R]^pq.1 (Fin r → R)) (⋀[R]^pq.2 (Fin s → R))) y
@@ -596,7 +595,7 @@ theorem extPow_fwd_injective (r s n : ℕ) :
   rw [injective_iff_map_eq_zero]
   intro x hx
   rw [extPow_fwd] at hx
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe] at hx
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap] at hx
   have hsupp : (Psi_full r s) (x : ExteriorAlgebra R ((Fin r → R) × (Fin s → R)))
       ∈ LinearMap.range (blockIncl (R := R) n
         (fun pq => TensorProduct R (⋀[R]^pq.1 (Fin r → R)) (⋀[R]^pq.2 (Fin s → R)))) := by
@@ -748,7 +747,7 @@ theorem extPow_fwd_embed (r s n p q : ℕ) (h : p + q = n)
           (fun pq => TensorProduct R (⋀[R]^pq.val.1 (Fin r → R)) (⋀[R]^pq.val.2 (Fin s → R)))
           ⟨(p, q), h⟩ (a ⊗ₜ[R] b) := by
   rw [extPow_fwd]
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap]
   rw [Psi_full_embed r s n p q h a b]
   exact blockProj_blockIncl_apply n _ _
 

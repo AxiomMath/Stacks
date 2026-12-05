@@ -480,8 +480,8 @@ private lemma ramificationIdx_eq_of_eisenstein_relation {A : Type u} {K : Type v
     (π : A) (hπ : Irreducible π) (n : ℕ) {q : ℕ} (hq : 2 ≤ q)
     [Fact (Irreducible (eisensteinPolyK π n q : K[X]))]
     [IsDiscreteValuationRing (integralClosure A (eisensteinExt (K := K) π n q))] :
-    Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
-      (IsLocalRing.maximalIdeal (integralClosure A (eisensteinExt (K := K) π n q))) = q ∧
+    Ideal.ramificationIdx
+        (IsLocalRing.maximalIdeal (integralClosure A (eisensteinExt (K := K) π n q))) A = q ∧
       ∃ c : integralClosure A (eisensteinExt (K := K) π n q),
         algebraMap A (integralClosure A (eisensteinExt (K := K) π n q)) π =
           (⟨AdjoinRoot.root (eisensteinPolyK π n q : K[X]),
@@ -526,23 +526,13 @@ private lemma ramificationIdx_eq_of_eisenstein_relation {A : Type u} {K : Type v
       exact ⟨↑uv⁻¹, hπeq⟩
     · rw [Ideal.span_singleton_le_span_singleton]
       exact ⟨v, hrel2⟩
-  constructor
-  · apply Ideal.ramificationIdx'_spec
-    · rw [hmapeq]
-    · rw [hmapeq]
-      rw [hirr.maximalIdeal_eq, Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-        Ideal.span_singleton_le_span_singleton]
-      intro hdvd
-      obtain ⟨c, hc⟩ := hdvd
-      have hne0 : (β ^ q : B) ≠ 0 := pow_ne_zero _ hirr.ne_zero
-      have hcancel : β * c = 1 := by
-        apply mul_left_cancel₀ hne0
-        rw [mul_one]
-        conv_rhs => rw [hc]
-        rw [pow_succ]
-        ring
-      exact hirr.not_isUnit (IsUnit.of_mul_eq_one c hcancel)
-  · exact ⟨↑uv⁻¹, hπeq⟩
+  have : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
+    ⟨(IsLocalRing.eq_maximalIdeal (Ideal.IsMaximal.under A (IsLocalRing.maximalIdeal B))).symm⟩
+  have hm0 : IsLocalRing.maximalIdeal B ≠ ⊥ := IsDiscreteValuationRing.not_a_field B
+  refine ⟨?_, ↑uv⁻¹, hπeq⟩
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal A)
+    (IsLocalRing.maximalIdeal B) (hmapeq ▸ pow_ne_zero q hm0), hmapeq,
+    multiplicity_pow_self_of_prime (Ideal.prime_of_isPrime hm0 inferInstance)]
 
 /-- The extension is totally ramified with respect to `A`. -/
 private lemma isTotallyRamified_of_eisenstein_relation {A : Type u} {K : Type v}
@@ -582,8 +572,7 @@ theorem exists_totallyRamifiedExtension_with_uniformizer_eq
       (_ : IsDiscreteValuationRing (integralClosure A L)),
       Module.finrank K L = q ∧
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
-            (IsLocalRing.maximalIdeal (integralClosure A L)) = q ∧
+        (IsLocalRing.maximalIdeal (integralClosure A L)).ramificationIdx A = q ∧
         ∃ πB b b' : integralClosure A L,
           Irreducible πB ∧
             πB ^ q = algebraMap A (integralClosure A L) π +
@@ -650,21 +639,13 @@ theorem exists_totallyRamifiedExtension_with_uniformizer_eq
         IsLocalRing.maximalIdeal B := by
       rw [hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton,
         hβirr.maximalIdeal_eq]
-    have hram : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
-        (IsLocalRing.maximalIdeal B) = 1 := by
-      apply Ideal.ramificationIdx'_spec
-      · rw [hmapeq]; simp
-      · rw [hmapeq]
-        rw [hβirr.maximalIdeal_eq, Ideal.span_singleton_pow,
-          Ideal.span_singleton_le_span_singleton]
-        intro hdvd
-        obtain ⟨c, hc⟩ := hdvd
-        have hcancel : β * c = 1 := by
-          apply mul_left_cancel₀ hβirr.ne_zero
-          rw [mul_one]
-          conv_rhs => rw [hc]
-          ring
-        exact hβirr.not_isUnit (IsUnit.of_mul_eq_one c hcancel)
+    have hram : (IsLocalRing.maximalIdeal B).ramificationIdx A = 1 := by
+      have : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
+        ⟨(IsLocalRing.eq_maximalIdeal (Ideal.IsMaximal.under A (IsLocalRing.maximalIdeal B))).symm⟩
+      have hm0 : IsLocalRing.maximalIdeal B ≠ ⊥ := IsDiscreteValuationRing.not_a_field B
+      rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal A)
+        (IsLocalRing.maximalIdeal B) (hmapeq ▸ hm0), hmapeq,
+        (Ideal.prime_of_isPrime hm0 inferInstance).irreducible.multiplicity_self]
     have : IsFractionRing B K :=
       integralClosure.isFractionRing_of_finite_extension K K
     have : Module.Finite A B := Module.Finite.equiv e.symm.toLinearEquiv

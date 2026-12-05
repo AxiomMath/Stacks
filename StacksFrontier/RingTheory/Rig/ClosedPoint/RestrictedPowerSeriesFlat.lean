@@ -207,7 +207,7 @@ public theorem flat_atPrime_restrictedPowerSeriesMap
   have hnotle : ¬ J.map (coefficientRingHom J σ) ≤ q := by
     intro hle
     exact hq.1 ((PrimeSpectrum.mem_zeroLocus _ _).2 (SetLike.coe_subset_coe.2 hle))
-  obtain ⟨g, hgJ, hgq⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨g, hgJ, hgq⟩ := not_le_iff_exists_mem_notMem.mp
     (fun hle => hnotle (Ideal.map_le_iff_le_comap.mpr hle))
   have hgnil : IsTopologicallyNilpotent g :=
     TopologicalRing.CompletionOver.isTopologicallyNilpotent_of_mem_isIdealOfDefinition

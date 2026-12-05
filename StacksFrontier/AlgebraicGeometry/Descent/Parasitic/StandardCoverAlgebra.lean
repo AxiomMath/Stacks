@@ -205,7 +205,7 @@ def piProdCurry (R : Type u) [CommRing R] {I J : Type*}
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 end AlgEquiv
 
@@ -293,23 +293,21 @@ noncomputable def standardCoverTensorPowEquiv (R : Type u) [CommRing R]
         (CommAlgCat.tensorPowObj R (CommAlgCat.of R (∀ i : Fin m, Localization.Away (f i))) (n+1))
         (fun i : Fin m => Localization.Away (f i))
       let e₂ := AlgEquiv.piCongrRight (fun i : Fin m =>
-        Algebra.TensorProduct.congr (standardCoverTensorPowEquiv R m f n)
-          (AlgEquiv.refl (R := R) (A₁ := Localization.Away (f i))))
-      let e₃ := AlgEquiv.piCongrRight (fun i : Fin m =>
-        Algebra.TensorProduct.comm R
-          (∀ t : Fin (n+1) → Fin m, Localization.Away (∏ j, f (t j))) (Localization.Away (f i)))
-      let e₄ := AlgEquiv.piCongrRight (fun i : Fin m =>
-        Algebra.TensorProduct.piRight R R (Localization.Away (f i))
-          (fun t : Fin (n+1) → Fin m => Localization.Away (∏ j, f (t j))))
-      let e₅ := AlgEquiv.piCongrRight (fun i : Fin m =>
+        (Algebra.TensorProduct.congr (standardCoverTensorPowEquiv R m f n)
+          (AlgEquiv.refl (R := R) (A₁ := Localization.Away (f i)))).trans <|
+        (Algebra.TensorProduct.comm R
+          (∀ t : Fin (n+1) → Fin m, Localization.Away (∏ j, f (t j)))
+          (Localization.Away (f i))).trans <|
+        (Algebra.TensorProduct.piRight R R (Localization.Away (f i))
+          (fun t : Fin (n+1) → Fin m => Localization.Away (∏ j, f (t j)))).trans <|
         AlgEquiv.piCongrRight (fun t : Fin (n+1) → Fin m =>
           Localization.awayTensorAwayEquiv R (f i) (∏ j, f (t j))))
-      let e₆ := AlgEquiv.piProdCurry R (fun (i : Fin m) (t : Fin (n+1) → Fin m) =>
+      let e₃ := AlgEquiv.piProdCurry R (fun (i : Fin m) (t : Fin (n+1) → Fin m) =>
         Localization.Away (f i * ∏ j, f (t j)))
-      let e₇ := AlgEquiv.piCongrLeft' R
+      let e₄ := AlgEquiv.piCongrLeft' R
         (fun p : Fin m × (Fin (n+1) → Fin m) => Localization.Away (f p.1 * ∏ j, f (p.2 j)))
         (Fin.consFunEquiv (n+1) m)
-      let e₈ : (∀ t : Fin (n+2) → Fin m,
+      let e₅ : (∀ t : Fin (n+2) → Fin m,
           Localization.Away (f ((Fin.consFunEquiv (n+1) m).symm t).1 *
             ∏ j, f (((Fin.consFunEquiv (n+1) m).symm t).2 j))) ≃ₐ[R]
           (∀ t : Fin (n+2) → Fin m, Localization.Away (∏ j, f (t j))) :=
@@ -324,7 +322,7 @@ noncomputable def standardCoverTensorPowEquiv (R : Type u) [CommRing R]
             change Localization.Away (f (t 0) * ∏ j : Fin (n+1), f (t j.succ)) ≃ₐ[R]
               Localization.Away (∏ j : Fin (n+2), f (t j))
             rw [hd])
-      exact e₁.trans (e₂.trans (e₃.trans (e₄.trans (e₅.trans (e₆.trans (e₇.trans e₈))))))
+      exact e₁.trans (e₂.trans (e₃.trans (e₄.trans e₅)))
 
 /-- In degree `d`, the Čech algebra of a standard cover is the product of the
 localizations at all `(d + 1)`-fold products of its covering elements. -/

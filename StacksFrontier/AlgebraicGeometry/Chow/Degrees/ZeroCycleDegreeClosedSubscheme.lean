@@ -108,7 +108,7 @@ theorem residueDegree_eq_finrank_residueField (k : Type u) [Field k] {Y : Scheme
   have hBase : Module.finrank k K = 1 := by
     let eBase : k ≃+* K := (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.trans
       (asIso (S.Γevaluation s)).commRingCatIsoToRingEquiv
-    let e : k ≃ₐ[k] K := AlgEquiv.ofRingEquiv (f := eBase) (fun _ ↦ rfl)
+    let e : k ≃ₐ[k] K := AlgEquiv.ofCommutes eBase (fun _ ↦ rfl)
     rw [← e.toLinearEquiv.finrank_eq, Module.finrank_self]
   have : IsScalarTower k K L :=
     IsScalarTower.of_algebraMap_eq (R := k) (S := K) (A := L) fun a ↦ by

@@ -304,7 +304,7 @@ private lemma exists_smooth_baseChange_of_affine_source_target [IsCofiltered I]
   let : Algebra R Γ(pullback (c.π.app i₀) Y.hom, ⊤) :=
     (pullback.snd (c.π.app i₀) Y.hom).appTop.hom.toAlgebra
   let eAalg : A ≃ₐ[R] Γ(pullback (c.π.app i₀) Y.hom, ⊤) :=
-    AlgEquiv.ofRingEquiv (f := baseChangeAffineAlgebraCocone_ringEquiv D c i₀ Y) fun r ↦
+    AlgEquiv.ofCommutes (baseChangeAffineAlgebraCocone_ringEquiv D c i₀ Y) fun r ↦
       RingHom.congr_fun (baseChangeAffineAlgebraCocone_algebraMap D c i₀ Y) r
   obtain ⟨j, hj⟩ := RingHom.Smooth.exists_baseChange_smooth_of_colimitPresentation pres φ hφ
     (smooth_tensorMap_ofId_iff_includeLeft.2 ((smooth_includeLeft_congr (B := B) eAalg).2
@@ -313,7 +313,7 @@ private lemma exists_smooth_baseChange_of_affine_source_target [IsCofiltered I]
   let : Algebra R Γ(pullback (D.map j'.hom) Y.hom, ⊤) :=
     (pullback.snd (D.map j'.hom) Y.hom).appTop.hom.toAlgebra
   let eAjalg : (pres.diag.obj j) ≃ₐ[R] Γ(pullback (D.map j'.hom) Y.hom, ⊤) :=
-    AlgEquiv.ofRingEquiv (f := baseChangeAffineAlgebraDiagram_ringEquiv D i₀ Y j') fun r ↦
+    AlgEquiv.ofCommutes (baseChangeAffineAlgebraDiagram_ringEquiv D i₀ Y j') fun r ↦
       RingHom.congr_fun (baseChangeAffineAlgebraDiagram_algebraMap D i₀ Y j') r
   exact ⟨j', (smooth_baseChange_iff_tensor (D.map j'.hom) X Y f rfl rfl).2
     ((smooth_includeLeft_congr (B := B) eAjalg).1 (smooth_tensorMap_ofId_iff_includeLeft.1 hj))⟩

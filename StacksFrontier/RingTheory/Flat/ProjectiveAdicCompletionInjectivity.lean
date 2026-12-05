@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import StacksFrontier.RingTheory.AdicCompletion.FiniteFreeTensor
 public import StacksFrontier.RingTheory.Flat.TensorProductFiniteness
 public import StacksFrontier.RingTheory.Flat.UniversallyInjective

@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Nilpotent.Lemmas
 public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.RingTheory.Trace.Basic
 public import StacksCore.Tactic.StacksAttribute
+import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # Weil cohomology of a smooth projective scheme of dimension zero

@@ -86,8 +86,8 @@ public theorem trdeg_spec_residueField (k R : Type u) [CommRing k] [CommRing R] 
     ((Scheme.ΓSpecIso (.of k)).inv ≫
       (Spec.map (CommRingCat.ofHom (algebraMap k R))).appTop ≫
       (Spec (.of R)).Γevaluation x).hom.toAlgebra
-  exact (AlgEquiv.trdeg_eq (AlgEquiv.ofRingEquiv
-    (f := (Scheme.Spec.residueFieldIso (.of R) x).symm.commRingCatIsoToRingEquiv)
+  exact (AlgEquiv.trdeg_eq (AlgEquiv.ofCommutes
+    (Scheme.Spec.residueFieldIso (.of R) x).symm.commRingCatIsoToRingEquiv
     fun a ↦ congr($(algebraMap_spec_residueField k R x).hom a))).symm
 
 end AlgebraicGeometry

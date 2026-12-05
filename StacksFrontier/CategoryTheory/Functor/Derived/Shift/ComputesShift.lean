@@ -57,7 +57,6 @@ section
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits
 
 universe v v' u u'

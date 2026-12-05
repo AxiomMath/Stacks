@@ -122,13 +122,7 @@ theorem quasiIso_deRhamComplexMap_of_algEquiv (e : A[X] ≃ₐ[A] B) :
   have : IsScalarTower R A[X] B := IsScalarTower.of_algebraMap_eq fun r ↦ by
     rw [IsScalarTower.algebraMap_apply R A B, IsScalarTower.algebraMap_apply R A A[X]]
     exact (e.commutes _).symm
-  let e' : A[X] ≃ₐ[R] B :=
-    { e.toRingEquiv with
-      commutes' := fun r ↦ by
-        change e (algebraMap R A[X] r) = algebraMap R B r
-        rw [IsScalarTower.algebraMap_apply R A A[X], e.commutes,
-          ← IsScalarTower.algebraMap_apply] }
-  have := isIso_deRhamComplexMap_of_algEquiv R e' rfl
+  have := isIso_deRhamComplexMap_of_algEquiv R (e.restrictScalars R) rfl
   rw [← deRhamComplexMap_comp R A A[X] B]
   change QuasiIso (incl R A ≫ deRhamComplexMap R A[X] B)
   infer_instance

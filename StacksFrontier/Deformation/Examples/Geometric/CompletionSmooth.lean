@@ -167,10 +167,10 @@ theorem hasFlatAlgebraLift_of_ringEquiv
     (h : HasFlatAlgebraLift A' A B) : HasFlatAlgebraLift A' A₂ B₂ := by
   obtain ⟨C, _, _, hflat, ⟨e⟩⟩ := h
   refine ⟨C, inferInstance, inferInstance, hflat, ⟨?_⟩⟩
-  let eA' : A ≃ₐ[A'] A₂ := AlgEquiv.ofRingEquiv heA
+  let eA' : A ≃ₐ[A'] A₂ := AlgEquiv.ofCommutes _ heA
   let t : A₂ ⊗[A'] C ≃ₐ[A'] A ⊗[A'] C :=
     Algebra.TensorProduct.congr eA'.symm (AlgEquiv.refl (R := A') (A₁ := C))
-  refine AlgEquiv.ofRingEquiv (f := (t.toRingEquiv.trans e.toRingEquiv).trans eB) fun a => ?_
+  refine AlgEquiv.ofCommutes ((t.toRingEquiv.trans e.toRingEquiv).trans eB) fun a => ?_
   have h₁ : t (algebraMap A₂ (A₂ ⊗[A'] C) a) = algebraMap A (A ⊗[A'] C) (eA'.symm a) := by
     change t (a ⊗ₜ[A'] (1 : C)) = _
     simp [t]

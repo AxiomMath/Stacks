@@ -16,7 +16,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Left exactness of the internal hom of `O_X`-modules
 
@@ -338,8 +337,6 @@ private theorem epi_over {A B : SheafOfModules.{v} (structureSheaf Rc)} (f : A �
     unfold SheafOfModules.overFunctor; infer_instance
   exact (SheafOfModules.overFunctor (structureSheaf Rc) U).map_epi f
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- Left exactness of `SheafHom` in the first argument. Given an exact sequence
 `F₂ --α--> F₁ --β--> F → 0` of `O_X`-modules (encoded as the exact `ComposableArrows`
 `F₂ → F₁ → F → 0`, whose final node forces `β` epi), and internal homs `SheafHom(F,G)`,
@@ -401,8 +398,6 @@ theorem sheafHom_leftExact_fst
       = HF₁.sectionsEquiv U.unop x₂
     rw [hmβ U.unop ((HF.sectionsEquiv U.unop).symm ψ), AddEquiv.apply_symm_apply, hψ, hφdef]
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- Left exactness of `SheafHom` in the second argument. Given an exact sequence
 `0 → G --u--> G₁ --v--> G₂` of `O_X`-modules (encoded as the exact `ComposableArrows`
 `0 → G → G₁ → G₂`, whose first node forces `u` mono), and internal homs `SheafHom(F,G)`,

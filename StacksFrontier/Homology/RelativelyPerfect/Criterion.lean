@@ -70,8 +70,8 @@ needs the termwise one. The comparison is replayed untagged: the providers that 
 target.
 
 The module structures over `R` obtained by restriction of scalars are recognized behind the
-`ModuleCat` wrapper only under a relaxed transparency during unification, so the file sets
-`backward.isDefEq.respectTransparency` to `false`, as its providers do.
+`ModuleCat` wrapper only under a relaxed transparency during unification, so the two declarations
+that need it set `backward.isDefEq.respectTransparency` to `false`, as their providers do.
 
 ## References
 
@@ -89,7 +89,6 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 set_option backward.isDefEq.respectTransparency false
-
 /-! ### Restriction of scalars and cohomological bounds -/
 
 /-- An exact additive functor commutes with the cohomology of the derived category. -/

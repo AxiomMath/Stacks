@@ -69,7 +69,7 @@ noncomputable def matrixOfHom {a b : ℕ}
 /-- The morphism `R^a → R^b` of free modules given by a `b × a` matrix. -/
 noncomputable def homOfMatrix {a b : ℕ} (A : Matrix (Fin b) (Fin a) R) :
     ModuleCat.of R (Fin a → R) ⟶ ModuleCat.of R (Fin b → R) :=
-  ModuleCat.ofHom (Matrix.toLin' A)
+  ModuleCat.ofHom A.mulVecLin
 
 /-- The matrix of the morphism given by a matrix `A` is `A`. -/
 @[simp]
@@ -114,7 +114,7 @@ noncomputable def toCochain (C : FreeData R) (hdd : ∀ i : ℤ, C.d (i + 1) * C
           (Fin.cast (congrArg C.rank (rfl : i + 1 + 1 = i + 1 + 1)).symm) id *
         (C.d i).submatrix (Fin.cast (congrArg C.rank (rfl : i + 1 = i + 1)).symm) id = 0 := by
       simpa using hdd i
-    simpa [homOfMatrix, ← Matrix.toLin'_mul, this] using congrArg Matrix.toLin' this
+    simpa [homOfMatrix, ← Matrix.mulVecLin_mul, this] using congrArg Matrix.mulVecLin this
 
 /-- The term of `toCochain` in degree `i` is `R^{rank i}`. -/
 @[simp]

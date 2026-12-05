@@ -1038,7 +1038,7 @@ public theorem exists_finiteType_approximation_univ
   let : Algebra.FiniteType Λ Abar := hAbarFinite
   let : IsLocalization Mbar A₀ := hAbarLoc
   let eAlg : (R ⧸ maximalIdeal R ^ N) ≃ₐ[Λ] (A₀ ⧸ mA₀ ^ N) :=
-    AlgEquiv.ofRingEquiv (f := eRtruncA₀) (by
+    AlgEquiv.ofCommutes eRtruncA₀ (by
       intro z
       change eRtruncA₀ (Ideal.Quotient.mk ((maximalIdeal R) ^ N) (φΛR z)) =
         Ideal.Quotient.mk (mA₀ ^ N) (φΛA₀ z)

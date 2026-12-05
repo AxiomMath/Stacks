@@ -153,7 +153,7 @@ public theorem det_of_exact {i : A →ₗ[R] E} {q : E →ₗ[R] B} (hi : Functi
     apply LinearMap.ext
     intro ⟨a, b⟩
     apply e.injective
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply, LinearEquiv.symm_symm]
     have h1 := LinearMap.congr_fun hα a
     simp only [LinearMap.comp_apply] at h1

@@ -337,12 +337,11 @@ theorem isTranscendentalSeparable_residueField_of_isClosedImmersion_of_isNode
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (π ≫ (X ↘ Spec (.of k))).appTop ≫
       Y.Γevaluation y).hom.toAlgebra
   exact Algebra.IsTranscendentalSeparable.of_algEquiv
-    { __ := RingEquiv.ofBijective (π.residueFieldMap y).hom
-        (bijective_residueFieldMap_of_isClosedImmersion π y)
-      commutes' := fun r => by
-        simp only [algX, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp, RingHom.coe_comp,
-          Function.comp_apply, Scheme.Hom.comp_appTop]
-        exact Scheme.Γevaluation_naturality_apply π y _ }
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective (π.residueFieldMap y).hom
+        (bijective_residueFieldMap_of_isClosedImmersion π y)) fun r => by
+      simp only [algX, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp, RingHom.coe_comp,
+        Function.comp_apply, Scheme.Hom.comp_appTop]
+      exact Scheme.Γevaluation_naturality_apply π y _)
 
 /-! ### The intersection as a coproduct of spectra -/
 

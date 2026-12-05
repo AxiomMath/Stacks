@@ -800,7 +800,7 @@ theorem levelsMapApp_π (n : ℕ) (x : M) :
   have : (LinearMap.quotKerEquivOfSurjective (π n) (hπ_surj n)).symm (π n x) =
       Submodule.Quotient.mk x := by
     rw [LinearEquiv.symm_apply_eq]; rfl
-  simp only [levelsMapApp, LinearMap.comp_apply, LinearEquiv.coe_coe, this,
+  simp only [levelsMapApp, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this,
     Submodule.liftQ_apply, LinearMap.comp_apply, Submodule.mkQ_apply]
 
 include hπ_tr in

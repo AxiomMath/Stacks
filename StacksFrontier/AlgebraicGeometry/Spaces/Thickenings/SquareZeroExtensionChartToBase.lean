@@ -426,7 +426,7 @@ theorem chartZariskiInclusion_comp_chartMapSh (d : ChartDiagram B S hS X.obj Y.o
     chartZariskiInclusion B S hS E d.U ≫ chartMapSh B S hS E d =
       ((BigFppfOver.toScheme B S hS).map d.g).toLRSHom.toShHom := by
   refine InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
-  ext O x
+  ext ⟨O⟩ x
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme d.V).Opens, O' = O := ⟨O, rfl⟩
   let φ := (BigFppfOver.toScheme B S hS).map d.g
   change (Scheme.restrictFunctorΓ (X := chartScheme d.U)).hom.app (op (φ ⁻¹ᵁ O))
@@ -509,7 +509,7 @@ theorem chartThickeningMap_comp_chartMapGen (d : ChartDiagram B S hS X.obj Y.obj
   apply Scheme.Hom.ext'
   apply LocallyRingedSpace.forgetToSheafedSpace.map_injective
   refine InducedCategory.hom_ext (PresheafedSpace.hext _ _ rfl (heq_of_eq ?_))
-  ext O x
+  ext ⟨O⟩ x
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme d.V).Opens, O' = O := ⟨O, rfl⟩
   let φ := (BigFppfOver.toScheme B S hS).map d.g
   have hab : (SmallEtale.toOver B S hS X.obj).map (openChartRestrict B S hS X.obj h (φ ⁻¹ᵁ O)) ≫
@@ -584,7 +584,7 @@ theorem chartMapGen_postcomp (d : ChartDiagram B S hS X.obj Y.obj f.hom)
       ((BigFppfOver.toScheme B S hS).map d.g).base ≫ (chartSchemeMap c).base := by
     rw [Functor.map_comp, Scheme.Hom.comp_base]
   refine SheafedSpace.ext _ _ hb ?_
-  ext O x
+  ext ⟨O⟩ x
   obtain ⟨O, rfl⟩ : ∃ O' : (chartScheme V₂).Opens, O' = O := ⟨O, rfl⟩
   rw [NatTrans.comp_app, Functor.whiskerRight_app, eqToHom_app]
   let i : (BigFppfOver.toScheme B S hS).map d.g ⁻¹ᵁ (chartSchemeMap c ⁻¹ᵁ O) ⟶

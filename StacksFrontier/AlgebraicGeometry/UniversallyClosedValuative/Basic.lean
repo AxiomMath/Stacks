@@ -5,6 +5,7 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import Mathlib.Tactic.TFAE
 public import StacksFrontier.AlgebraicGeometry.Limits.UniversallyClosedTest
 public import StacksFrontier.AlgebraicGeometry.Properties.DiscreteValuation

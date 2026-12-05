@@ -613,7 +613,7 @@ private lemma exists_le_comap_eq_top_of_isPushout {R S K B : CommRingCat.{u}} [I
           S B M).restrictScalars S) (associatedPrime_comap_of_scalarTower hqExt))
   obtain ⟨z, hqz, hIz⟩ := exists_closed_fiber_specialization R S N (PrimeSpectrum.comap i.hom q)
     (associatedPrime_of_linearEquiv (TensorProduct.AlgebraTensorModule.congr eM
-      (AlgEquiv.ofRingEquiv (f := eK) hK).toLinearEquiv) hqM)
+      (AlgEquiv.ofCommutes eK hK).toLinearEquiv) hqM)
   exact ⟨z, hqz, prime_spectrum_point_over_closed_point R S z hIz⟩
 
 /-- The local step of Stacks Tag 05K6.  On a scheme with affine total space over the spectrum of

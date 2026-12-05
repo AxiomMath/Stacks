@@ -347,7 +347,7 @@ public noncomputable def colMap (S : Setup C) {M N : CochainComplex.Plus C} (f :
     S.col M p ⟶ S.col N p :=
   CochainComplex.ofHom (fun q => ((S.emb q).map f).hom.f p) (fun q => by
     rw [col_d, col_d]
-    exact S.dCol_naturality f q p)
+    exact (S.dCol_naturality f q p).symm)
 
 @[simp]
 private lemma colMap_f (S : Setup C) {M N : CochainComplex.Plus C} (f : M ⟶ N) (p : ℤ) (q : ℕ) :
@@ -358,7 +358,7 @@ public noncomputable def colD (S : Setup C) (M : CochainComplex.Plus C) (p p' : 
     S.col M p ⟶ S.col M p' :=
   CochainComplex.ofHom (fun q => ((S.emb q).obj M).obj.d p p') (fun q => by
     rw [col_d, col_d]
-    exact S.dRes_comm ((S.iter q).obj M) p p')
+    exact (S.dRes_comm ((S.iter q).obj M) p p').symm)
 
 @[simp]
 private lemma colD_f (S : Setup C) (M : CochainComplex.Plus C) (p p' : ℤ) (q : ℕ) :

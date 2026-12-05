@@ -4,6 +4,7 @@ public import StacksFrontier.CategoryTheory.Abelian.DeltaFunctor.HomologicalCons
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.GroupTheory.Coset.Card
 public import Mathlib.SetTheory.Cardinal.NatCard
+import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-! # Vanishing of `Hₙ₊₁(g)` by counting, for a homological δ-functor with values in modules
 

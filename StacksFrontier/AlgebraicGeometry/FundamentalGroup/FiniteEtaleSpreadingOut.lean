@@ -240,9 +240,10 @@ private theorem exists_factorization_of_finiteType (k k' : Type u) [Field k] [Fi
     change algebraMap k k' x = c (b (algebraMap k A x))
     rw [h, A.val.commutes]
   -- The residue field of `H` is that of `R`, which is `k` by construction of `p`.
+  let eQ : A ⧸ m ≃+* R ⧸ IsLocalRing.maximalIdeal R :=
+    IsLocalization.AtPrime.equivQuotMaximalIdeal m R
   let eR : IsLocalRing.ResidueField R ≃+* k :=
-    (IsLocalization.AtPrime.equivQuotMaximalIdeal m R).symm.toRingEquiv.trans
-      (RingHom.quotientKerEquivOfSurjective hp)
+    eQ.symm.trans (RingHom.quotientKerEquivOfSurjective hp)
   let eHR : IsLocalRing.ResidueField R ≃+* IsLocalRing.ResidueField H :=
     RingEquiv.ofBijective (IsLocalRing.ResidueField.map (algebraMap R H))
       (IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := H))
@@ -256,13 +257,10 @@ private theorem exists_factorization_of_finiteType (k k' : Type u) [Field k] [Fi
     change eR (eHR.symm (eHR (IsLocalRing.residue R (algebraMap A R (algebraMap k A x))))) = x
     rw [eHR.symm_apply_apply, show
       IsLocalRing.residue R (algebraMap A R (algebraMap k A x))
-        = IsLocalization.AtPrime.equivQuotMaximalIdeal m R
-            (Ideal.Quotient.mk m (algebraMap k A x)) from
+        = eQ (Ideal.Quotient.mk m (algebraMap k A x)) from
       (IsLocalization.AtPrime.equivQuotMaximalIdeal_apply_mk m R _).symm]
-    change RingHom.quotientKerEquivOfSurjective hp
-      ((IsLocalization.AtPrime.equivQuotMaximalIdeal m R).symm
-        (IsLocalization.AtPrime.equivQuotMaximalIdeal m R _)) = x
-    rw [AlgEquiv.symm_apply_apply, RingHom.quotientKerEquivOfSurjective_apply_mk]
+    change RingHom.quotientKerEquivOfSurjective hp (eQ.symm (eQ _)) = x
+    rw [RingEquiv.symm_apply_apply, RingHom.quotientKerEquivOfSurjective_apply_mk]
     exact p.commutes x
   have hbij : Function.Bijective ((Ideal.Quotient.mk (IsLocalRing.maximalIdeal H)).comp
       (b.comp (algebraMap k A))) := by

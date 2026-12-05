@@ -99,11 +99,6 @@ variable {Λ R A₀} in
 contains `A₀` itself. -/
 instance [Fact A₀.FG] : Nonempty (FGSubalgebraAbove Λ R A₀) := ⟨⟨A₀, Fact.out, le_rfl⟩⟩
 
-variable {Λ R A₀} in
-/-- The finitely generated subalgebras above a finitely generated `A₀` form a filtered category. -/
-instance [Fact A₀.FG] : IsFiltered (FGSubalgebraAbove Λ R A₀) :=
-  isFiltered_of_directed_le_nonempty _
-
 /-- The diagram of rings of the finitely generated subalgebras above `A₀`. -/
 def fgSubalgebraAboveRingDiagram : FGSubalgebraAbove Λ R A₀ ⥤ CommRingCat.{u} where
   obj A := CommRingCat.of A.val

@@ -50,6 +50,9 @@ counit and the unit have to be compared, and that comparison is exactly the tria
   of topoi, as a morphism of sheaves of rings between the transported ring structures.
 * `Stacks.Sheaves.PushforwardEssentialImage.ringCounitInv`: its inverse, for an embedding of topoi;
   this is the ring isomorphism along which scalars are restricted below.
+* `Stacks.Sheaves.PushforwardEssentialImage.pushforwardModulesAlongObjIso`: the direct image of an
+  `R₁`-module restricted along a map `u : f_*R₂ ⟶ f_*R₁` which is the direct image of
+  `κ : R₂ ⟶ R₁` is the Stacks 03D1 direct image of its restriction of scalars along `κ`.
 * `Stacks.Sheaves.PushforwardEssentialImage.directImageModulesObjIso`: the direct image of
   `f^{-1}f_*O`-modules read as `f_*O`-modules through the unit agrees with restriction of scalars
   along `ringCounitInv` followed by the Stacks 03D1 direct image.
@@ -91,6 +94,9 @@ Three spelling points cost more than the mathematics:
 * the two scalar multiplications compared in `directImageModulesObjIso` sit on definitionally equal
   types carrying two `Module` instances, so they are compared through
   `Stacks.Sheaves.RingedToposModules.moduleSMulObj_restrictScalars` rather than by rewriting.
+  The comparison is made once, in `pushforwardModulesAlongObjIso`, for variable rings and maps:
+  on the rings `f^{-1}f_*O` and `O` the kernel unfolds both module structures, and checking
+  the identity map (and its additivity) took over a minute.
 * `asIso` and `inv` are applied with their `IsIso` instance supplied positionally (`@asIso`,
   `@inv`), because instance search does not find an `IsIso` hypothesis that was obtained from a
   `MorphismOfTopoi.IsEmbedding` by projection.
@@ -269,6 +275,78 @@ lemma ringSheafMap_ringUnit_eq (hf : f.IsEmbedding) :
 
 end RingCounit
 
+/-! ## Direct image along a map of sheaves of rings and restriction of scalars -/
+
+section AlongRestrictScalars
+
+variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
+  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+  [J.HasSheafCompose (forget RingCat.{w})] [K.HasSheafCompose (forget RingCat.{w})]
+  (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
+  {R₁ R₂ : Sheaf J RingCat.{w}} (κ : R₂ ⟶ R₁)
+  (u : pushforwardRingSheaf f R₂ ⟶ pushforwardRingSheaf f R₁)
+  (N : SheafOfModules.{w} R₁)
+
+/-- The scalar `κ(r)` pushed forward, for `κ : R₂ ⟶ R₁`. As for `pushforwardRingCounitInvApp`, the
+ascribed result type is the one in which the scalar multiplication of a direct image of
+`R₁`-modules is found by instance search. -/
+noncomputable def pushforwardRingMapApp (X : Dᵒᵖ) (r : (pushforwardRingSheaf f R₂).obj.obj X) :
+    (pushforwardRingSheaf f R₁).obj.obj X :=
+  (f.pushforward ⋙ Sheaf.sectionsFunctor K X).map ((sheafCompose J (forget RingCat.{w})).map κ) r
+
+/-- A map `u : f_*R₂ ⟶ f_*R₁` which is the direct image of `κ` on the underlying sheaves of sets
+acts on a section as `pushforwardRingMapApp`. -/
+lemma app_eq_pushforwardRingMapApp
+    (hu : (sheafCompose K (forget RingCat.{w})).map u =
+      f.pushforward.map ((sheafCompose J (forget RingCat.{w})).map κ))
+    (X : Dᵒᵖ) (r : (pushforwardRingSheaf f R₂).obj.obj X) :
+    (u.hom.app X).hom r = pushforwardRingMapApp f κ X r :=
+  congrArg (fun m ↦ (Sheaf.sectionsFunctor K X).map m r) hu
+
+omit [K.HasSheafCompose (forget RingCat.{w})] in
+/-- Scalar multiplication on the direct image of an `R₁`-module restricted along `u`: a scalar
+acts through `u`. This is restriction of scalars, so it holds by definition. -/
+lemma smul_pushforwardModulesAlong (X : Dᵒᵖ) (r : (pushforwardRingSheaf f R₂).obj.obj X)
+    (x : ((pushforwardModulesAlong f R₁ u).obj N).val.obj X) :
+    r • x = ((u.hom.app X).hom r) •
+      (show ((pushforwardModuleFunctor f R₁).obj N).val.obj X from x) := rfl
+
+omit [K.HasSheafCompose (forget RingCat.{w})] in
+/-- Scalar multiplication on the Stacks 03D1 direct image of the restriction of scalars of an
+`R₁`-module along `κ`: a scalar acts through the direct image of `κ`. -/
+lemma smul_pushforwardModuleFunctor_restrictScalars (X : Dᵒᵖ)
+    (r : (pushforwardRingSheaf f R₂).obj.obj X)
+    (x : ((pushforwardModuleFunctor f R₂).obj
+      ((SheafOfModules.restrictScalars κ).obj N)).val.obj X) :
+    r • x = (pushforwardRingMapApp f κ X r) •
+      (show ((pushforwardModuleFunctor f R₁).obj N).val.obj X from x) :=
+  moduleSMulObj_restrictScalars κ N (f.pushforward ⋙ Sheaf.sectionsFunctor K X) r x
+
+/-- **The direct image commutes with restriction of scalars.** For `κ : R₂ ⟶ R₁` and a map
+`u : f_*R₂ ⟶ f_*R₁` which is the direct image of `κ` on the underlying sheaves of sets, the direct
+image of an `R₁`-module restricted along `u` is the Stacks 03D1 direct image of its restriction of
+scalars along `κ`.
+
+The underlying sheaves of sets are definitionally equal, so the isomorphism is the identity there;
+its content is that the two scalar multiplications agree, which is the hypothesis on `u`. The rings,
+the maps and the module are variables here, so that the kernel compares the two module structures
+on them rather than on the unfolded rings of `directImageModulesObjIso`. -/
+noncomputable def pushforwardModulesAlongObjIso
+    (hu : (sheafCompose K (forget RingCat.{w})).map u =
+      f.pushforward.map ((sheafCompose J (forget RingCat.{w})).map κ)) :
+    (pushforwardModulesAlong f R₁ u).obj N ≅
+      (pushforwardModuleFunctor f R₂).obj ((SheafOfModules.restrictScalars κ).obj N) :=
+  isoOfSheafHom (R := pushforwardRingSheaf f R₂)
+      (M := (pushforwardModulesAlong f R₁ u).obj N)
+      (N := (pushforwardModuleFunctor f R₂).obj ((SheafOfModules.restrictScalars κ).obj N))
+      (𝟙 _) (IsIso.id _) (fun _ _ _ ↦ rfl) (fun X r x ↦
+    ((smul_pushforwardModulesAlong f u N X r x).trans
+        (congrArg (fun z ↦ z • (show ((pushforwardModuleFunctor f R₁).obj N).val.obj X from x))
+          (app_eq_pushforwardRingMapApp f κ u hu X r))).trans
+      (smul_pushforwardModuleFunctor_restrictScalars f κ N X r x).symm)
+
+end AlongRestrictScalars
+
 /-! ## Essential surjectivity of the direct image of modules along a closed immersion -/
 
 section EssSurj
@@ -327,23 +405,15 @@ direct image and restricting scalars along the unit gives the same sheaf of `f_*
 restricting scalars along `κ = ringCounitInv` and taking the Stacks 03D1 direct image.
 
 The underlying sheaves of sets are definitionally equal, so the isomorphism is the identity there;
-its content is that the two scalar multiplications agree, which by the two lemmas above is the
-single scalar identity `ringUnit_app_eq`, i.e. the triangle identity. -/
+its content is that the two scalar multiplications agree, which is the scalar identity
+`ringUnit_app_eq`, i.e. the triangle identity `ringSheafMap_ringUnit_eq`. It is the instance
+`pushforwardModulesAlongObjIso` of the general comparison. -/
 noncomputable def directImageModulesObjIso :
     (directImageModules f (pushforwardRingSheaf f O)).obj N ≅
       (pushforwardModuleFunctor f O).obj
         ((SheafOfModules.restrictScalars (ringCounitInv f O hf)).obj N) :=
-  isoOfSheafHom (R := pushforwardRingSheaf f O)
-      (M := (directImageModules f (pushforwardRingSheaf f O)).obj N)
-      (N := (pushforwardModuleFunctor f O).obj
-        ((SheafOfModules.restrictScalars (ringCounitInv f O hf)).obj N))
-      (𝟙 _) (IsIso.id _) (fun _ _ _ ↦ rfl) (fun X r x ↦
-    ((smul_directImageModules f O N X r x).trans
-        (congrArg (fun z ↦ z •
-            (show ((pushforwardModuleFunctor f
-              (inverseImageRingSheaf f (pushforwardRingSheaf f O))).obj N).val.obj X from x))
-          (ringUnit_app_eq f O hf X r))).trans
-      (smul_pushforwardRestrictScalars f O hf N X r x).symm)
+  pushforwardModulesAlongObjIso f (ringCounitInv f O hf) (ringUnit f (pushforwardRingSheaf f O)) N
+    (ringSheafMap_ringUnit_eq f O hf)
 
 end EssSurj
 

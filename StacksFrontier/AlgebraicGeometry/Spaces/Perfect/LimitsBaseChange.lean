@@ -55,7 +55,7 @@ instance isDirected_laterStages : IsDirected {i : I // D.base ≤ i} (· ≤ ·)
 
 /-- The inclusion of the stages at or beyond the chosen index, as a functor. -/
 abbrev laterStagesInclusion : {i : I // D.base ≤ i} ⥤ I :=
-  (Subtype.mono_coe (fun i : I => D.base ≤ i)).functor
+  (Subtype.val_monotone (fun i : I => D.base ≤ i)).functor
 
 /-- The inclusion of the later stages is cofinal. -/
 instance final_laterStagesInclusion : (laterStagesInclusion D).Final :=

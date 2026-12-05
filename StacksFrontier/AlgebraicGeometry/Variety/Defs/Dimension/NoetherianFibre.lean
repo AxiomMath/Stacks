@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Morphisms.AffineAnd
 public import Mathlib.AlgebraicGeometry.Noetherian
+import Mathlib.RingTheory.RingHom.EssFiniteType
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!

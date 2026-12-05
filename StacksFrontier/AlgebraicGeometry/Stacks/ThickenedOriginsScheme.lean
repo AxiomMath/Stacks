@@ -148,8 +148,8 @@ theorem chartHom_restrictionHom (n : ℕ) :
     isLocalization_away_X k n rfl
   have hsymm : ∀ p : Polynomial k, (awayEquiv k n).symm (awayHom k n p) =
       algebraMap (Polynomial k) (Localization.Away (X : Polynomial k)) p := fun p =>
-    (IsLocalization.algEquiv (Submonoid.powers (X : Polynomial k))
-      (Localization.Away (X : Polynomial k)) (Localization.Away (xCoord k n))).symm.commutes p
+    (RingEquiv.symm_apply_eq _).2 ((IsLocalization.algEquiv (Submonoid.powers (X : Polynomial k))
+      (Localization.Away (X : Polynomial k)) (Localization.Away (xCoord k n))).commutes p).symm
   ext1
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
   · change (awayEquiv k n).symm (algebraMap _ _ (chartHom k n (C a))) = _

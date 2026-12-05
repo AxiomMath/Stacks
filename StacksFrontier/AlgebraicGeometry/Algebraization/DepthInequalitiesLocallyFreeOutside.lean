@@ -146,8 +146,7 @@ private def localRingEquivOfLocalizationRingEquiv
     Localization.AtPrime (p.comap f) ≃+* Localization.AtPrime p := by
   let _ : Algebra A T := f.toAlgebra
   let eAlg : Localization.AtPrime q ≃ₐ[A] T :=
-    { e.symm with
-      commutes' := fun a => e.symm_apply_eq.mpr (RingHom.congr_fun hf a).symm }
+    AlgEquiv.ofCommutes e.symm fun a => e.symm_apply_eq.mpr (RingHom.congr_fun hf a).symm
   have _ : IsLocalization q.primeCompl T :=
     IsLocalization.isLocalization_of_algEquiv q.primeCompl eAlg
   have _ : IsLocalization.AtPrime (Localization.AtPrime p) (p.comap f) :=

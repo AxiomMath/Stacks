@@ -318,9 +318,9 @@ private noncomputable def baseChangeAlgEquiv [Algebra A B] [IsScalarTower R A B]
     (hT : ∀ x, algebraMap (A ⊗[R] R') (B ⊗[R] R') x =
       Algebra.TensorProduct.map φ (AlgHom.id R R') x) :
     ((A ⊗[R] R') ⊗[A] B) ≃ₐ[A ⊗[R] R'] B ⊗[R] R' :=
-  AlgEquiv.ofRingEquiv
-    (f := ((Algebra.TensorProduct.comm A (A ⊗[R] R') B).trans
-      (Algebra.TensorProduct.cancelBaseChange R A A B R')).toRingEquiv) <| by
+  AlgEquiv.ofCommutes
+    ((Algebra.TensorProduct.comm A (A ⊗[R] R') B).trans
+      (Algebra.TensorProduct.cancelBaseChange R A A B R')).toRingEquiv <| by
     intro x
     rw [hT]
     induction x with

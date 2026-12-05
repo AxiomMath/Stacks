@@ -67,9 +67,9 @@ image of `x` with any lift of `y`, which is
 exterior-algebra base-change comparison in the module,
 `ProjectiveDeterminant.map_baseChange_exteriorAlgebraBaseChange_symm_tmul`. Applied to the
 inclusion `ker f → M` the latter computes the first factor of the wedge over `A`, and to `f` itself
-it exhibits `(exteriorAlgebraBaseChange R A M).symm (1 ⊗ₜ y'')` as a lift of the chosen element
+it exhibits `ExteriorAlgebra.baseChangeEquiv R M A (1 ⊗ₜ y'')` as a lift of the chosen element
 of `det(A ⊗_R N)`; the wedge of the two is then a single pure tensor because
-`(exteriorAlgebraBaseChange R A M).symm` is an algebra map.
+`ExteriorAlgebra.baseChangeEquiv R M A` is an algebra map.
 
 The statement for a quasi-isomorphism needs no new construction, because
 `TwoTermComplex.SurjectiveQuasiIsoDeterminantData` records that the equivalence is the unique one
@@ -203,7 +203,7 @@ theorem coe_kerDeterminantBaseChangeEquiv_tmul (a : A)
         module (R := A) (M := LinearMap.ker (LinearMap.baseChange A f))) :
         ExteriorAlgebra A (LinearMap.ker (LinearMap.baseChange A f))) =
       ExteriorAlgebra.map (kerBaseChangeEquiv (A := A) f).toLinearMap
-        ((exteriorAlgebraBaseChange R A (LinearMap.ker f)).symm
+        (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker f) A
           (a ⊗ₜ[R] (x : ExteriorAlgebra R (LinearMap.ker f)))) :=
   rfl
 
@@ -215,7 +215,7 @@ theorem map_subtype_coe_kerDeterminantBaseChangeEquiv_tmul (a : A)
         ((kerDeterminantBaseChangeEquiv (A := A) f (a ⊗ₜ[R] x) :
           module (R := A) (M := LinearMap.ker (LinearMap.baseChange A f))) :
           ExteriorAlgebra A (LinearMap.ker (LinearMap.baseChange A f))) =
-      (exteriorAlgebraBaseChange R A M).symm
+      ExteriorAlgebra.baseChangeEquiv R M A
         (a ⊗ₜ[R] ExteriorAlgebra.map (LinearMap.ker f).subtype
           (x : ExteriorAlgebra R (LinearMap.ker f))) := by
   rw [coe_kerDeterminantBaseChangeEquiv_tmul, ← AlgHom.comp_apply,
@@ -242,7 +242,7 @@ theorem baseChangeEquiv_kernelDeterminantEquiv_tmul (hf : Function.Surjective f)
           baseChangeEquiv (R := R) (A := A) (M := N) (1 ⊗ₜ[R] y)) := by
   obtain ⟨z, hz⟩ := (ExteriorAlgebra.map_surjective_iff.mpr hf) (y : ExteriorAlgebra R N)
   have hlift : ExteriorAlgebra.map (LinearMap.baseChange A f)
-      ((exteriorAlgebraBaseChange R A M).symm ((1 : A) ⊗ₜ[R] z)) =
+      (ExteriorAlgebra.baseChangeEquiv R M A ((1 : A) ⊗ₜ[R] z)) =
       ((baseChangeEquiv (R := R) (A := A) (M := N) (1 ⊗ₜ[R] y) :
         module (R := A) (M := A ⊗[R] N)) : ExteriorAlgebra A (A ⊗[R] N)) := by
     rw [map_baseChange_exteriorAlgebraBaseChange_symm_tmul A f, hz, coe_baseChangeEquiv_tmul]
@@ -275,7 +275,7 @@ theorem kernelDeterminantEquiv_comp_baseChangeComparison (hf : Function.Surjecti
   | tmul a w =>
       induction w using TensorProduct.inductionOn with
       | tmul x y =>
-          simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
             TensorProduct.AlgebraTensorModule.distribBaseChange_tmul, TensorProduct.congr_tmul,
             LinearMap.baseChange_tmul] using
             (baseChangeEquiv_kernelDeterminantEquiv_tmul f hf a x y).symm
@@ -556,7 +556,7 @@ theorem determinantLineBaseChange_tmul_apply (f : K₁ →ₗ[R] K₀) (c b : A)
       ProjectiveDeterminant.baseChangeEquiv (R := R) (A := A) (M := K₀) ((c * b) ⊗ₜ[R] φ w) := by
   rw [TensorProduct.tmul_eq_smul_one_tmul c φ, map_smul, LinearMap.smul_apply,
     determinantLineBaseChange_one_tmul]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     LinearMap.baseChange_tmul]
   rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul]
 
@@ -783,7 +783,7 @@ theorem determinantEquivOfSurjectiveQuasiIso_baseChange_comp (a : Hom K L)
       (determinantLineBaseChange A L).toLinearMap ∘ₗ
         LinearMap.baseChange A D.equiv.toLinearMap := by
     refine LinearMap.ext fun t => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
       LinearEquiv.symm_apply_apply]
     rfl
   rw [DA.unique _ (baseChange_determinantDiagram R A a ha D.kernelRankZero DA.kernelRankZero

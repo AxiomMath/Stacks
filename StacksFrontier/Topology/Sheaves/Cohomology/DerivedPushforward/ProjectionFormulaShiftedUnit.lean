@@ -68,7 +68,7 @@ over; no transport of the projection-formula morphism is involved.  The shift co
 `(tensorLeft A).CommShift ℤ` the formal argument needs is the `commShift_right` projection of
 `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct` read across the first equality —
 only the existence of that datum is used, never a formula for it, which is why the fact that the
-structure is made opaque with `irreducible_def` is no obstruction here.
+structure is made opaque with `@[no_expose]` is no obstruction here.
 
 *The passage from `tensorRightOf` to `tensorRight`.*  The abstract statement is phrased with
 `Stacks.ProjectionFormula.tensorRightOf A H`, `M ↦ A (M, H)`, for the *uncurried* bifunctor; the

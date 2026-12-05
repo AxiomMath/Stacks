@@ -79,7 +79,7 @@ public theorem ker_tensorProduct_map_of_surjective (π : R →ₐ[A] C)
   have hεmk : ∀ r : R, ε (Ideal.Quotient.mk K r) = π r :=
     RingHom.quotientKerEquivOfSurjective_apply_mk hsurj
   let εA : (R ⧸ K) ≃ₐ[A] C :=
-    AlgEquiv.ofRingEquiv (f := ε) fun a => (hεmk (algebraMap A R a)).trans (π.commutes a)
+    AlgEquiv.ofCommutes ε fun a => (hεmk (algebraMap A R a)).trans (π.commutes a)
   have hinj : Function.Injective
       (Algebra.TensorProduct.map (AlgHom.id A B) (εA : (R ⧸ K) →ₐ[A] C)).toRingHom :=
     (Algebra.TensorProduct.congr AlgEquiv.refl εA).injective

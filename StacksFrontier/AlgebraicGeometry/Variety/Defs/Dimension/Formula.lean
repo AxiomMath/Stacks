@@ -149,7 +149,7 @@ theorem topologicalKrullDimAt_eq_trdeg_add_krullDim_stalk
     e₁.trans (e₂.trans e₃)
   have htr : Algebra.trdeg k (X.residueField x) =
       Algebra.trdeg k (hU.primeIdealOf y).asIdeal.ResidueField := by
-    rw [AlgEquiv.trdeg_eq (AlgEquiv.ofRingEquiv (f := e) (by
+    rw [AlgEquiv.trdeg_eq (AlgEquiv.ofCommutes e (by
       intro z
       change e (((((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom) z)) =
         (algebraMap (Γ(X, U)) (hU.primeIdealOf y).asIdeal.ResidueField)

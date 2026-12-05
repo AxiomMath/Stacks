@@ -901,8 +901,9 @@ private lemma baseChange_toKaehler_bijective_of_nonzero
       intro x
       apply eN.injective
       have hx := LinearMap.congr_fun hβ (Algebra.Extension.Cotangent.map f x)
-      dsimp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply] at hx ⊢
-      dsimp only [γ, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      dsimp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.trans_apply] at hx ⊢
+      dsimp only [γ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       rw [eN.apply_symm_apply, Algebra.Extension.CotangentSpace.map_cotangentComplex]
       exact hx.symm
     rw [hf] at h

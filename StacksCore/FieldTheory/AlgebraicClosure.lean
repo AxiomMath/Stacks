@@ -1,5 +1,6 @@
 module
 
+import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import StacksCore.FieldTheory.MvRatFunc.Algebra
 import StacksCore.RingTheory.Finiteness.Basic
 import StacksCore.Tactic.StacksAttribute

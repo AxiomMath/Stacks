@@ -45,7 +45,7 @@ source's proof: `AlgebraicGeometry.RingedSite.pushforwardKoszulDualSystemProject
 `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor`, the derived tensor product
 [Stacks, Tag 0944] is stated over, while `tensorDerivedDualSystem` is stated over
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct`; the two are independent constructions of
-derived functors of the same bifunctor, each made opaque with `irreducible_def`, whose
+derived functors of the same bifunctor, each made opaque with `@[no_expose]`, whose
 bifunctors are identified by `AlgebraicGeometry.RingedSite.derivedTensorFunctorIso`.
 
 The conclusion of

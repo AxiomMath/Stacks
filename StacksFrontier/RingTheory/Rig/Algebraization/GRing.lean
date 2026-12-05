@@ -370,11 +370,7 @@ private theorem exists_ulift_adicCompletion_algEquiv (A : Type u) (S : Type v) [
       Nonempty (AdicCompletion (I.map (algebraMap A B)) B ≃ₐ[A]
         AdicCompletion (I.map (algebraMap A S)) S) := by
   let B := ULift.{max u v} S
-  let : Algebra A B := Algebra.compHom B
-    ((ULift.ringEquiv.symm.toRingHom).comp (algebraMap A S))
-  let eB : S ≃ₐ[A] B :=
-    { toRingEquiv := ULift.ringEquiv.symm
-      commutes' := fun _ => rfl }
+  let eB : S ≃ₐ[A] B := ULift.algEquiv.symm
   let IS : Ideal S := I.map (algebraMap A S)
   let IB : Ideal B := IS.map eB.toRingHom
   have he : eB.symm.toRingHom.comp eB.toRingHom = RingHom.id _ := by

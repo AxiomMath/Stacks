@@ -521,7 +521,7 @@ theorem upperShriekFunctor_iso_derivedTensorProduct_of_lci
     let : Module p.Poly A := Module.compHom A p.toRingHom
     exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective))
+        { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective))
 
 end PolynomialPresentation
 

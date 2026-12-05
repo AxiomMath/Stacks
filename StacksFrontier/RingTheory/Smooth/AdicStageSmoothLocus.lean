@@ -201,7 +201,7 @@ theorem exists_notMem_smul_ker_lTensor_eq_zero (b : Ideal B) (q : Ideal C) [q.Is
     exact ⟨r.val, r.property, Subtype.ext hr⟩
   have hsupp : (⟨q, inferInstance⟩ : PrimeSpectrum C) ∉ Module.support C K :=
     Module.notMem_support_iff'.mpr hloc
-  rw [Module.mem_support_iff_of_finite, IsConcreteLE.not_le_iff_exists] at hsupp
+  rw [Module.mem_support_iff_of_finite, not_le_iff_exists_mem_notMem] at hsupp
   obtain ⟨s, hs, hsq⟩ := hsupp
   exact ⟨s, hsq, fun x hx => congrArg Subtype.val (Module.mem_annihilator.mp hs ⟨x, hx⟩)⟩
 
@@ -304,7 +304,7 @@ noncomputable def quotientMapAtPrimeAlgEquiv (I : Ideal B) {Q : Ideal C} [Q.IsPr
       (Localization.AtPrime Q ⧸
         (I.map (algebraMap B C)).map (algebraMap C (Localization.AtPrime Q)))
       (Localization.AtPrime (Q.map (Ideal.Quotient.mk (I.map (algebraMap B C)))))
-  refine AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hJ).trans e3.toRingEquiv) fun x => ?_
+  refine AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hJ).trans e3.toRingEquiv) fun x => ?_
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   change e3 (Ideal.quotEquivOfEq hJ (Ideal.Quotient.mk _ (algebraMap B _ x))) = _
   rw [Ideal.quotEquivOfEq_mk, IsScalarTower.algebraMap_apply B C (Localization.AtPrime Q),

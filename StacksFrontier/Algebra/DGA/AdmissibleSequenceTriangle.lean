@@ -58,7 +58,6 @@ ordinary `A`-linearity; a homotopy is a map of degree `-1`, so it satisfies
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace DifferentialGradedModule.AdmissibleTriangle
 
 universe u

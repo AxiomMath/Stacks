@@ -2,6 +2,7 @@ module
 
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.AdicCompletion.Flat

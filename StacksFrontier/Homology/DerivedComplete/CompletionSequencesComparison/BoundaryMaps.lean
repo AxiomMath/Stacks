@@ -31,7 +31,6 @@ attribute [local instance] DerivedCategory.homologyFunctor_linear
 
 universe u₁ v₁
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem completionConeBoundary_eq
     {A : Type u} [CommRing A] (f : A)
@@ -108,7 +107,7 @@ private theorem completionConeBoundary_shift
   simp only [Functor.map_comp, Category.assoc]
   rw [hC]
   erw [(homologyFunctorFactors (ModuleCat.{v} A) p).hom.naturality_assoc]
-  erw [← (HC 0).shiftMap_comp'_assoc]
+  erw [← (HC 0).shiftMap_comp'_assoc (principalCompletionShiftMap f C m)]
   rw [principalCompletionShiftMap_boundary]
   have hsmul {X Y : CochainComplex (ModuleCat.{v} A) ℤ}
       (k : X ⟶ Y⟦(1 : ℤ)⟧) :
@@ -127,7 +126,6 @@ private theorem completionConeBoundary_shift
   erw [((H 0).shiftIso m p p' hp).hom.naturality_assoc]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem completionConeBoundary_single
     {A : Type u} [CommRing A]
@@ -358,7 +356,6 @@ private def principalConeShiftIso
   (Q.mapIso (CochainComplex.mappingCone.shiftIso (f ^ (n + 1) • 𝟙 C) m)).symm ≪≫
     (Q.commShiftIso m).app (CochainComplex.mappingCone (f ^ (n + 1) • 𝟙 C))
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem principalConeShiftIso_inr
     {A : Type u} [CommRing A] (f : A)
@@ -376,7 +373,6 @@ private theorem principalConeShiftIso_inr
       (CompletionSequences.coneShiftIso_hom_inr (f ^ (n + 1) • 𝟙 C) m).symm
   rw [h, Q.commShiftIso_hom_naturality]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem completionConeProjection_shift
     {A : Type u} [CommRing A] (f : A)

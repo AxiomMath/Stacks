@@ -492,7 +492,7 @@ noncomputable def freeAlgebraSheafInverseImageAdjunction :
     freeAlgebraSheaf.{v', u', w'} K A ⋙ Under.post (X := A) f.inverseImageRing ⊣
       forgetAlgebraSheaf.{v, u, w} J (f.inverseImageRing.obj A) ⋙ f.pushforward :=
   ((freeAlgebraSheafAdjunction.{v', u', w'} K A).comp
-    (Under.postAdjunctionLeft (X := A) f.ringAdjunction)).ofNatIsoRight
+    (Under.postAdjunctionLeft (Y := A) f.ringAdjunction)).ofNatIsoRight
       (forgetAlgebraSheafPushforwardIso J K f A)
 
 /-- The unit of that composite adjunction is the unit of the free–forgetful adjunction followed
@@ -505,7 +505,7 @@ lemma freeAlgebraSheafInverseImageAdjunction_unit (X : Sheaf K (Type (max u' v' 
         f.pushforward.map ((forgetAlgebraSheafInverseImageIso J K f A).inv.app
           ((freeAlgebraSheaf.{v', u', w'} K A).obj X)) := by
   change ((freeAlgebraSheafAdjunction.{v', u', w'} K A).comp
-    (Under.postAdjunctionLeft (X := A) f.ringAdjunction)).unit.app X ≫ _ = _
+    (Under.postAdjunctionLeft (Y := A) f.ringAdjunction)).unit.app X ≫ _ = _
   rw [Adjunction.comp_unit_app]
   change (_ ≫ (sheafCompose K (forget CommRingCat)).map (f.ringAdjunction.unit.app _)) ≫ 𝟙 _ = _
   rw [MorphismOfTopoi.ringAdjunction_unit_forget, Category.comp_id]

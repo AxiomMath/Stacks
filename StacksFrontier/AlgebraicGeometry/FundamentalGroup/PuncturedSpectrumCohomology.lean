@@ -561,7 +561,7 @@ def torsionBaseChangeUnitIso (R S : Type u) [CommRing R] [CommRing S] [Algebra R
       funext r t
       exact (Algebra.smul_def r t).symm
     rw [heq]
-    simpa only [Function.comp_def, LinearEquiv.coe_coe, LinearMap.flip_apply,
+    simpa only [Function.comp_def, LinearEquiv.coe_toLinearMap, LinearMap.flip_apply,
       TensorProduct.mk_apply, TensorProduct.comm_tmul] using h'
   exact (LinearEquiv.ofBijective η.hom hbij).toModuleIso
 

@@ -113,7 +113,7 @@ private theorem map_torsion_eq (e : M ≃ₗ[R] N) :
   · rintro ⟨x, ⟨a, ha⟩, rfl⟩
     refine ⟨a, ?_⟩
     rw [Submonoid.smul_def] at ha ⊢
-    rw [LinearEquiv.coe_coe, ← map_smul, ha, map_zero]
+    rw [LinearEquiv.coe_toLinearMap, ← map_smul, ha, map_zero]
   · rintro ⟨a, ha⟩
     refine ⟨e.symm y, ⟨a, ?_⟩, by simp⟩
     rw [Submonoid.smul_def] at ha ⊢
@@ -345,7 +345,7 @@ theorem trivialityInput_id (A : Type u) [CommRing A] [IsDomain A] [IsLocalRing A
         intro y
         choose x hx using fun i => Submodule.mkQ_surjective (Ideal.span {π} ^ m) (y i)
         refine ⟨(cohomologyZeroEquivOfIsoFree A e).symm x, ?_⟩
-        simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+        simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
         exact funext hx
       rw [LinearMap.range_eq_top.2 hsurj, top_sup_eq]
 

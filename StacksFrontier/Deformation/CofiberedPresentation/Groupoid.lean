@@ -608,11 +608,6 @@ private def presentationFibreSourceIso (Q : PresentationFibreProduct p U f) :
     f.obj Q.y ≅ f.obj (U.elementsMk Q.base (presentationFibreSource p U f Q)) :=
   eqToIso (congrArg f.obj (presentationFibreSourceEq p U f Q))
 
-/-- The underlying map of the comparison isomorphism coming from an equality of elements. -/
-private lemma elements_eqToHom_val {V : C ⥤ Type*} {x y : V.Elements} (h : x = y) :
-    (eqToHom h).hom = eqToHom (congrArg Functor.Elements.obj h) :=
-  eqToHom_map (Functor.Elements.π V) h
-
 private lemma presentationFibreHom_a_val
     {Q Q' : PresentationFibreProduct p U f} (e : Q ⟶ Q') :
     e.a.hom = eqToHom Q.hx ≫ e.hbase ≫ eqToHom Q'.hx.symm := by
@@ -655,7 +650,7 @@ private lemma elementImageArrow_conj {T T' : C} (g : T ⟶ T') {x x' : U.Element
       (eqToIso (congrArg f.obj ex)).symm.hom ≫ f.map a ≫ (eqToIso (congrArg f.obj ex')).hom := by
   have key : elementArrow U g t ≫ eqToHom cast.symm = eqToHom ex.symm ≫ a ≫ eqToHom ex' := by
     apply Functor.Elements.hom_ext
-    simp [elementArrow, elements_eqToHom_val, ha]
+    simp [elementArrow, ha]
   simpa [elementImageArrow, eqToHom_map] using congrArg f.map key
 
 private lemma conjugated_square {D : Type*} [Category D]
@@ -761,7 +756,8 @@ private lemma presentationUnitObjectEq_base
     (hp : IsCofiberedInGroupoids p)
     (x : (presentationArrowFunctor p U f over hp).Elements) :
     ((eqToIso (presentationUnitObjectEq p U f over hp x)).hom).hom = 𝟙 x.obj :=
-  (elements_eqToHom_val (presentationUnitObjectEq p U f over hp x)).trans (eqToHom_refl _ _)
+  (Functor.Elements.eqToHom_hom (presentationUnitObjectEq p U f over hp x)).trans
+    (eqToHom_refl _ _)
 
 private lemma presentationTwoFibreObject_fromObject_base
     (Q : PresentationFibreProduct p U f) :

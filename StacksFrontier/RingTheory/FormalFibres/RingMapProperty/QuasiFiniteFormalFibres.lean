@@ -207,7 +207,7 @@ private lemma geometricallyRegular_comp_ringEquiv_target
   intro K _ _ _
   let _ : Algebra R S := f.toAlgebra
   let _ : Algebra R T := (e.toRingHom.comp f).toAlgebra
-  let ea : S ≃ₐ[R] T := AlgEquiv.ofRingEquiv (f := e) fun _ => rfl
+  let ea : S ≃ₐ[R] T := AlgEquiv.ofCommutes e fun _ => rfl
   let E := Algebra.TensorProduct.congr (AlgEquiv.refl : K ≃ₐ[R] K) ea
   let _ : IsRegularRing (K ⊗[R] S) := h.isRegularRing_tensorProduct K
   exact IsRegularRing.of_ringEquiv E.toRingEquiv

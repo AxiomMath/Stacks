@@ -65,7 +65,7 @@ def laurentCechComplexMul {m d e : ℤ} (f : twistChart R n m (∅ : Set (Fin (n
   CochainComplex.ofHom (fun q => ModuleCat.ofHom (laurentCechCochainMul f hde q)) fun q => by
     rw [laurentCechComplex_d, laurentCechComplex_d]
     ext c
-    exact (LinearMap.congr_fun (laurentCechDiffRestrict_laurentCechCochainMul f hde q) c).symm
+    exact LinearMap.congr_fun (laurentCechDiffRestrict_laurentCechCochainMul f hde q) c
 
 /-- The degree-`q` component of `laurentCechComplexMul`. -/
 @[simp]

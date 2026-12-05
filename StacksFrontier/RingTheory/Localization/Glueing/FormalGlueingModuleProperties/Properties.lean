@@ -176,7 +176,7 @@ private noncomputable def finiteScalarExtensionBraided
     induction y using TensorProduct.inductionOn with
     | add y y' hy hy' => simp only [TensorProduct.tmul_add, map_add, hy, hy']
     | tmul b n =>
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         AlgebraTensorModule.distribBaseChange_symm_tmul, LinearMap.baseChange_tmul,
         TensorProduct.comm_tmul, mul_comm]
 

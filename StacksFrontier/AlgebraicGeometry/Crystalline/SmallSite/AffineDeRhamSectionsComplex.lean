@@ -183,7 +183,7 @@ def affineDeRhamSectionsMap {B B' : AffineOverAffineCrystallineThickening S} (k 
       exact (extDiff_naturality B.top_le_preimage_baseOpen B.isAffineOpen_baseOpen
         B'.top_le_preimage_baseOpen B'.isAffineOpen_baseOpen
         (bijective_crysExtensionSectionsMap_affine hF B)
-        (bijective_crysExtensionSectionsMap_affine hF B') k.hom a x))
+        (bijective_crysExtensionSectionsMap_affine hF B') k.hom a x).symm)
 
 /-- The degree-`a` component of the transition map is `m ⊗ ω ↦ k^* m ⊗ k^* ω`. -/
 @[simp]

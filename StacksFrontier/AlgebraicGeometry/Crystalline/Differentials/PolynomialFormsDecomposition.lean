@@ -41,7 +41,7 @@ The names below are chosen so as not to suggest two identifications that are abs
 2. **The coefficient-side factor is the exterior power over `P` of a base change.**  Its
    identification with the base change of the exterior power over `B`, i.e. with
    `P ⊗_B Ωⁱ_{B/A,δ}`, is `polynomialCoefficientFormsBaseChangeEquiv`, which is
-   `ExteriorAlgebra.exteriorPowerBaseChange` and needs neither flatness nor a Noetherian
+   `exteriorPower.baseChangeEquiv` and needs neither flatness nor a Noetherian
    hypothesis.  It is stated separately because the two are different modules.
 
 ## Main definitions
@@ -175,16 +175,16 @@ public abbrev polynomialBidegreeForms (i j : ℕ) : Type (max uB uW) :=
 
 /-- **The coefficient factor is `P ⊗_B Ωⁱ_{B/A,δ}`.**  The exterior power may be taken over `B`
 and then base changed, instead of over `P` after base changing, by
-`ExteriorAlgebra.exteriorPowerBaseChange`, which is a base-change statement for the universal
+`exteriorPower.baseChangeEquiv`, which is a base-change statement for the universal
 property of alternating maps and needs neither flatness nor a Noetherian hypothesis. -/
 public def polynomialCoefficientFormsBaseChangeEquiv (i : ℕ) :
     setIndexedDividedPowerPolynomialAlgebra B W ⊗[B]
         dividedPowerDifferentialForms (A := A) B.dividedPowers i ≃ₗ[
       setIndexedDividedPowerPolynomialAlgebra B W]
       polynomialCoefficientForms A B W i :=
-  ExteriorAlgebra.exteriorPowerBaseChange (B : Type uB)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
-    (dividedPowerDifferentials (A := A) B.dividedPowers) i
+  exteriorPower.baseChangeEquiv (B : Type uB)
+    (dividedPowerDifferentials (A := A) B.dividedPowers)
+    (setIndexedDividedPowerPolynomialAlgebra B W) i
 
 /-- **The divided power polynomial decomposition of differential forms in degree `n`:**
 

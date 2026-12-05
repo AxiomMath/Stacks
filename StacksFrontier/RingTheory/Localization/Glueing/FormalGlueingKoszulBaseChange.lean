@@ -42,7 +42,6 @@ section
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory TensorProduct
 open scoped ChangeOfRings
 
@@ -178,8 +177,7 @@ private lemma unitComplex_quasiIso_of_support
         (C.homology i)).hom x)
   have he (x : C.homology i) : e (x ⊗ₜ[R] (1 : S)) =
       ((1 : S) ⊗ₜ[R, algebraMap R S] x) := by
-    simp only [e, LinearEquiv.trans_apply, TensorProduct.congr_tmul,
-      LinearEquiv.refl_apply]
+    simp only [e]
     rfl
   simpa only [he, ModuleCat.extendRestrictScalarsAdj_unit_app_apply] using hb
 
@@ -307,7 +305,7 @@ private lemma localizedModuleCongr_cechι
     (Cech.cechι f M h (LocalizedModule.mkLinearMap (Cech.cechSub f s) M m)) = _
   rw [Cech.cechι_mk]
   simp only [LinearMap.comp_apply, LocalizedModule.mkLinearMap_apply,
-    LinearEquiv.coe_coe, localizedModuleCongr_mk]
+    LinearEquiv.coe_toLinearMap, localizedModuleCongr_mk]
   exact (Cech.cechι_mk f N h (e m)).symm
 
 private noncomputable def cechTermCongr
@@ -338,7 +336,7 @@ private lemma cechTermCongr_comm_d
   intro s
   apply LinearMap.ext
   intro y
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Cech.cechD_lof,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Cech.cechD_lof,
     map_sum, cechTermCongr_lof]
   apply Finset.sum_congr rfl
   intro i hi

@@ -77,7 +77,7 @@ private theorem formallySmooth_residueField_genericPoint {k : Type u} [Field k] 
     (Algebra.FormallySmooth.iff_isTranscendentalSeparable k X.functionField).mpr
       ((geometricallyReduced_iff_isTranscendentalSeparable_functionField pX).mp hgeom)
   exact Algebra.FormallySmooth.of_equiv
-    (AlgEquiv.ofRingEquiv (f := genericResidueEquiv X) (fun _ => rfl))
+    (AlgEquiv.ofCommutes (genericResidueEquiv X) (fun _ => rfl))
 
 /-- **Stacks Project, Tag 0CCF.** For a geometrically reduced integral scheme of dimension `d`,
 locally of finite type over a field `k` of characteristic `p`, the residue degree of the

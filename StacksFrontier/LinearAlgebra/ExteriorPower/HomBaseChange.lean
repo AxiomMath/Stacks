@@ -46,7 +46,7 @@ applies to it.
 The first identification is the composite of three standard equivalences, in this order: the
 tensor-restriction adjunction on linear maps, `LinearMap.liftBaseChangeEquiv`, which replaces an
 `R`-linear map into `S` by an `S`-linear map out of `S ⊗_R -`; base change of an exterior power,
-`ExteriorAlgebra.exteriorPowerBaseChange`, which moves the tensor factor inside; and the
+`exteriorPower.baseChangeEquiv`, which moves the tensor factor inside; and the
 trivialisation `S ⊗_R Rⁱ ≅ Sⁱ` of `Algebra.TensorProduct.piScalarRight`, transported through
 exterior powers by `exteriorPowerCongr`. Each of the three is an equivalence with no hypothesis
 beyond `ι` being finite, so the composite needs none either — in particular `S` is an arbitrary
@@ -72,7 +72,7 @@ def homFreeBaseChangeEquiv :
     ((⋀[R]^n (ι → R)) →ₗ[R] S) ≃ₗ[S] Module.Dual S (⋀[S]^n (ι → S)) :=
   LinearMap.liftBaseChangeEquiv S ≪≫ₗ
     LinearEquiv.arrowCongr
-      (ExteriorAlgebra.exteriorPowerBaseChange R S (ι → R) n) (LinearEquiv.refl S S) ≪≫ₗ
+      (exteriorPower.baseChangeEquiv R (ι → R) S n) (LinearEquiv.refl S S) ≪≫ₗ
     LinearEquiv.arrowCongr
       (exteriorPowerCongr n (Algebra.TensorProduct.piScalarRight R S S ι).toLinearEquiv)
       (LinearEquiv.refl S S)

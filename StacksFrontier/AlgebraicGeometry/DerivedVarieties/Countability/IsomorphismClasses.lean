@@ -148,8 +148,7 @@ private noncomputable def affineChartOverIso
   let f : R →+* Γ(U, ⊤) := affineChartAlgebraMap R g
   letI : Algebra R Γ(U, ⊤) := f.toAlgebra
   letI : Algebra R P.eval.obj := algebraMap R (P.eval.obj : Type u) |>.toAlgebra
-  let eAlg : Γ(U, ⊤) ≃ₐ[R] P.eval.obj :=
-    { e with commutes' := he }
+  let eAlg : Γ(U, ⊤) ≃ₐ[R] P.eval.obj := AlgEquiv.ofCommutes e he
   haveI : IsAffine U := inferInstance
   letI : U.Over (Spec (.of R)) := ⟨g⟩
   let V : Over (Spec (.of R)) := Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R Γ(U, ⊤))))

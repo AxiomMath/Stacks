@@ -193,7 +193,8 @@ public theorem map_modelMatrix (hσ : Continuous (restrictScalarsRep b σ)) (g :
       LinearMap.toMatrix (modelBasisE b σ hσ) (modelBasisE b σ hσ) (Matrix.toLin' (σ g).val) := by
   have := isFullLattice_modelLattice b σ hσ
   ext i j
-  rw [Matrix.map_apply, LinearMap.toMatrix_apply, Matrix.toLin'_apply, modelBasisE_apply]
+  rw [Matrix.map_apply, LinearMap.toMatrix_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+    modelBasisE_apply]
   exact (repr_extendOfIsFullLattice_coe' (modelBasis b σ hσ) _ i).symm
 
 omit [FiniteDimensional ℚ_[ℓ] E] in
@@ -210,15 +211,16 @@ public def modelRep (hσ : Continuous (restrictScalarsRep b σ)) : G →* GL (Fi
         apply map_algebraMap_padicIntegerRing_injective
         change (modelMatrix b σ hσ 1).map (algebraMap 𝒪 E) = (1 : Matrix (Fin m) (Fin m) 𝒪).map
           (algebraMap 𝒪 E)
-        rw [map_modelMatrix, map_one, Units.val_one, Matrix.toLin'_one, LinearMap.toMatrix_id,
-          Matrix.map_one _ (map_zero _) (map_one _)]
+        rw [map_modelMatrix, map_one, Units.val_one, Matrix.toLin'_apply', Matrix.mulVecLin_one,
+          LinearMap.toMatrix_id, Matrix.map_one _ (map_zero _) (map_one _)]
       map_mul' := fun g h => by
         apply map_algebraMap_padicIntegerRing_injective
         change (modelMatrix b σ hσ (g * h)).map (algebraMap 𝒪 E) =
           (modelMatrix b σ hσ g * modelMatrix b σ hσ h).map (algebraMap 𝒪 E)
         rw [Matrix.map_mul, map_modelMatrix, map_modelMatrix, map_modelMatrix, map_mul,
-          Units.val_mul, Matrix.toLin'_mul, LinearMap.toMatrix_comp (modelBasisE b σ hσ)
-          (modelBasisE b σ hσ) (modelBasisE b σ hσ)] }
+          Units.val_mul, Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.toLin'_apply',
+          Matrix.mulVecLin_mul, LinearMap.toMatrix_comp (modelBasisE b σ hσ) (modelBasisE b σ hσ)
+          (modelBasisE b σ hσ)] }
 
 /-- The image over `E` of `σ'(g)` is the matrix of `σ(g)` in the basis of the model lattice. -/
 public theorem map_modelRep (hσ : Continuous (restrictScalarsRep b σ)) (g : G) :
@@ -230,7 +232,7 @@ public theorem map_modelRep (hσ : Continuous (restrictScalarsRep b σ)) (g : G)
 public theorem trace_map_modelRep_pow (hσ : Continuous (restrictScalarsRep b σ)) (g : G) (n : ℕ) :
     (((modelRep b σ hσ g).val ^ n).map (algebraMap 𝒪 E)).trace = ((σ g).val ^ n).trace := by
   rw [← Units.val_pow_eq_pow_val, ← map_pow, ← Units.val_pow_eq_pow_val, ← map_pow, map_modelRep,
-    ← LinearMap.trace_eq_matrix_trace, Matrix.trace_toLin'_eq]
+    ← LinearMap.trace_eq_matrix_trace, Matrix.toLin'_apply', Matrix.trace_mulVecLin_eq]
 
 end Model
 
@@ -327,8 +329,8 @@ public theorem modelEquiv_mulVec_rep (g : G) (w : Fin (m * d) → ℚ_[ℓ]) :
   have h2 : ∀ x, (modelBasisE b σ hσ).equivFun ((σ g).val *ᵥ x) =
       ((modelRep b σ hσ g).val.map (algebraMap 𝒪 E)) *ᵥ (modelBasisE b σ hσ).equivFun x := by
     intro x
-    rw [map_modelRep, Basis.equivFun_apply, Basis.equivFun_apply, ← Matrix.toLin'_apply,
-      LinearMap.toMatrix_mulVec_repr]
+    rw [map_modelRep, Matrix.toLin'_apply', Basis.equivFun_apply, Basis.equivFun_apply,
+      ← Matrix.mulVecLin_apply, LinearMap.toMatrix_mulVec_repr]
   change (restrictScalarsEquiv (padicIntegerRingBasisRatOf b) m).symm
       ((modelBasisE b σ hσ).equivFun (restrictScalarsEquiv b m
         ((restrictScalarsRep b σ g).val *ᵥ w))) = _
@@ -371,8 +373,8 @@ public theorem modelConjMatrix_mul_inv :
 private theorem modelConjMatrix_mul_eq_of_mulVec (A B : Matrix (Fin (m * d)) (Fin (m * d)) ℚ_[ℓ])
     (h : ∀ w, modelEquiv b σ hσ (A *ᵥ w) = B *ᵥ modelEquiv b σ hσ w) :
     modelConjMatrix b σ hσ * A = B * modelConjMatrix b σ hσ := by
-  apply Matrix.toLin'.injective
-  rw [Matrix.toLin'_mul, Matrix.toLin'_mul, Matrix.toLin'_toMatrix']
+  apply Matrix.mulVecLin_injective
+  rw [Matrix.mulVecLin_mul, Matrix.mulVecLin_mul, LinearMap.mulVecLin_toMatrix']
   exact LinearMap.ext h
 
 /-- **The model is conjugate to `Res_b σ`**: `T Res_b σ(g) = Res(σ'(g)) T`. -/

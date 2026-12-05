@@ -61,7 +61,7 @@ private theorem localizationTensorEquiv_cechι
       (isUnit_algebraMap f (M ⊗[R] N) h (LocalizedModule.mkLinearMap (cechSub f t) (M ⊗[R] N)))
     apply TensorProduct.ext'
     intro m n
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       TensorProduct.AlgebraTensorModule.rTensor_tmul, LinearMap.rTensor_tmul]
     rw [cechι_mk, localizationTensorEquiv_mk_tmul, localizationTensorEquiv_mk_tmul, cechι_mk]
   exact LinearMap.congr_fun key y
@@ -315,7 +315,8 @@ private theorem cechι_comparison_aux
   have hext : Φs.toLinearMap ∘ₗ cechι f M h = g ∘ₗ Φt.toLinearMap := by
     apply IsLocalizedModule.ext (cechSub f t) (LocalizedModule.mkLinearMap (cechSub f t) M) hunits
     refine LinearMap.ext fun m ↦ ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, cechι_mk, hΦs, hΦt]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, cechι_mk, hΦs,
+      hΦt]
     exact (LinearMap.congr_fun hg m).symm
   exact LinearMap.congr_fun hext z
 
@@ -336,7 +337,7 @@ private theorem localizedModule_map_tensor_one_comparison
     apply IsLocalizedModule.ext (cechSub f s) (LocalizedModule.mkLinearMap (cechSub f s) M)
       (IsLocalizedModule.map_units lS)
     refine LinearMap.ext fun m ↦ ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.coe_restrictScalars, hΦ]
     rw [show LocalizedModule.map (cechSub f s) ((TensorProduct.mk R M S).flip 1)
         (LocalizedModule.mkLinearMap (cechSub f s) M m) =
@@ -434,7 +435,7 @@ public theorem glueing_exact_middle_of_models
       change Ψ i (LocalizedModule.mkLinearMap _ (M ⊗[R] S) y' -
         LocalizedModule.map (cechSub f {i}) ((TensorProduct.mk R M S).flip 1)
           (x' (singletonIndex i))) = Ψ i 0
-      rw [map_sub, hΨ, hΨκ, hx', LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [map_sub, hΨ, hΨκ, hx', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply, h₁, sub_self, map_zero]
     · funext ⟨T, hT⟩
       obtain ⟨a, b, hab, rfl⟩ := exists_lt_eq_of_card_eq_two_aux hT

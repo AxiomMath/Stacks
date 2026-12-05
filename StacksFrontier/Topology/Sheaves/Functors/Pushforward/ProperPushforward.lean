@@ -179,7 +179,7 @@ theorem exists_opens_preimage_glue_of_isCompact_fibre_of_pairwiseSeparated
   obtain ⟨i, hi⟩ := Opens.mem_iSup.1 (hU₀V hxU₀)
   refine ⟨i, V i ⊓ (Opens.map g).obj U₀, ⟨hi, hxU₀⟩, homOfLE inf_le_right,
     homOfLE (le_trans inf_le_left (iVW i).le), ?_⟩
-  rw [map_op_comp_apply F.presheaf _ _ (homOfLE (le_trans inf_le_left (Opens.leSupr V i).le))]
+  rw [map_op_comp_apply F.presheaf _ _ (homOfLE (le_trans inf_le_left (Opens.leISup V i).le))]
   exact map_eq_map_of_restrict_eq F.presheaf (hs i) (homOfLE inf_le_left) _ _
 
 /-- **Gluing along the fibre of a proper map with Hausdorff source**: the case of

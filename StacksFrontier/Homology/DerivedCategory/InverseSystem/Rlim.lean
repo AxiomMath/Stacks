@@ -91,7 +91,6 @@ namespace Rlim
 universe u
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- A nonempty Mittag--Leffler tower of sets has a compatible family. Restricting to
 eventual ranges turns the transition maps into surjections, so recursive choice applies. -/
 private theorem nonempty_sections_of_mittagLeffler_tower
@@ -2115,8 +2114,6 @@ open CategoryTheory Limits DerivedCategory
 
 namespace Rlim
 
-set_option backward.isDefEq.respectTransparency.types false
-
 noncomputable local instance : HasDerivedCategory Ab.{0} := HasDerivedCategory.standard _
 
 noncomputable local instance : HasDerivedCategory Rlim.InvSystemAb :=
@@ -2358,6 +2355,7 @@ private lemma isZero_R1_cycles_of_isZero_R1_first_and_homology
     (shortExact_coimage_cokernel S.toCycles S.homologyπ S.toCycles_comp_homologyπ
       S.homologyIsCokernel) hQ hH
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **Stacks 0918.** Let
 `A⁻² ⟶ A⁻¹ ⟶ A⁰ ⟶ A¹` be an inverse system of four-term complexes of
 abelian groups. If `R¹ lim` vanishes on `A⁻²`, on `A⁻¹`, and on the inverse system of

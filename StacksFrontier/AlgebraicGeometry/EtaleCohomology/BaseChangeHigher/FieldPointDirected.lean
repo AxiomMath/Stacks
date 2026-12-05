@@ -63,7 +63,6 @@ public theorem limit_property_of_isCofiltered {B : Scheme.{u}}
     (f : c.pt ⟶ B) (fi : ∀ i, D.obj i ⟶ B)
     (hfi : ∀ {i j : I} (a : i ⟶ j), D.map a ≫ fi j = fi i)
     (hcf : ∀ i, c.π.app i ≫ fi i = f) (hP : ∀ i, P (D.obj i) (fi i)) : P c.pt f := by
-  have : Fact Cardinal.aleph0.{u}.IsRegular := ⟨Cardinal.isRegular_aleph0⟩
   have : IsCardinalFiltered Iᵒᵖ Cardinal.aleph0.{u} :=
     (isCardinalFiltered_aleph0_iff Iᵒᵖ).2 inferInstance
   obtain ⟨α, _, hα, F, _⟩ := IsCardinalFiltered.exists_cardinal_directed Iᵒᵖ Cardinal.aleph0.{u}

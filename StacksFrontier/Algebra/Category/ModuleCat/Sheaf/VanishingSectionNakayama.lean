@@ -198,15 +198,15 @@ theorem stalkMapL_tensorSheafMap_mem_maximalSmul
   let := stalkModule X (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (⟨X.presheaf, X.IsSheaf⟩ : Sheaf (JX X) CommRingCat.{u})).obj F').obj G').val x
   have key := LinearMap.congr_fun (tensorStalkIso_natural X x F G F' G' φ g) z
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_coe] at key
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap] at key
   have hmem := map_mem_smul_top_of_range_le (maximalIdeal (ringStalk X x))
     (stalkMapL X F.val F'.val φ.val x) (stalkMapL X G.val G'.val g.val x) hg
     ((tensorStalkIso X x F G) z)
   rw [key] at hmem
   have h2 := map_mem_ideal_smul_top (maximalIdeal (ringStalk X x))
     (tensorStalkIso X x F' G').symm.toLinearMap hmem
-  rwa [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at h2
+  rwa [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at h2
 
 /-- **Nakayama at one stalk.** A morphism of sheaves of modules which is surjective on the stalk
 at `x` and whose range there lies inside `𝔪_x` times the target kills that stalk, provided it is

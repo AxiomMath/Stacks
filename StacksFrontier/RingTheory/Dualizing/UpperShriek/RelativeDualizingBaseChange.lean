@@ -249,7 +249,7 @@ theorem relativeDualizingComplexBaseChange_of_perfect [Algebra.Perfect R A]
       StacksDraft.Perfect.IsPerfectModule (R := MvPolynomial (Fin p.variableCount) R) A :=
     (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+        { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
   let DP := derivedExtensionScalarsGeneral.{u, u, u}
     (algebraMap (MvPolynomial (Fin p.variableCount) R) (MvPolynomial (Fin p.variableCount) R'))
   let DA := derivedExtensionScalarsGeneral.{u, u, u}

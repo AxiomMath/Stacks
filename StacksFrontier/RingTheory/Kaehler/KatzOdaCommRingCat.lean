@@ -172,7 +172,7 @@ theorem wedgeLeftMul_tensorBaseChange_one_tmul (R A B : Type u) [CommRing R] [Co
     [CommRing B] [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] {k b : ℕ}
     (ν : ⋀[A]^k Ω[A⁄R]) (y : ⋀[B]^b Ω[B⁄R]) :
     exteriorPower.wedgeLeftMul (mapBaseChange R A B) (rfl : k + b = k + b)
-        (exteriorPower.tensorBaseChange A B (Ω[A⁄R]) k (1 ⊗ₜ ν)) y =
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ ν)) y =
       exteriorPower.wedgeMul k b (mapExteriorPower R A B k ν) y :=
   Subtype.ext (by
     rw [exteriorPower.coe_wedgeLeftMul, coe_map_tensorBaseChange_one_tmul,
@@ -194,7 +194,7 @@ theorem wedgeMul_formsMap_mem (k b : ℕ) (ν : ⋀[A]^k ↑(CommRingCat.Kaehler
   change exteriorPower.wedgeMul k b (mapExteriorPower R A B k ν) y ∈
     exteriorPower.wedgeStep (mapBaseChange R A B) k (k + b)
   have hw := exteriorPower.wedgeLeftMul_mem_wedgeStep (mapBaseChange R A B)
-    (rfl : k + b = k + b) le_rfl (exteriorPower.tensorBaseChange A B (Ω[A⁄R]) k (1 ⊗ₜ ν)) y
+    (rfl : k + b = k + b) le_rfl (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B k (1 ⊗ₜ ν)) y
   rw [← wedgeLeftMul_tensorBaseChange_one_tmul]
   exact hw
 

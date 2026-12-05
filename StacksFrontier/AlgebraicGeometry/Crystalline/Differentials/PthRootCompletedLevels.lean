@@ -388,7 +388,7 @@ theorem primeLevel_baseChangeValues (n : ℕ)
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a eta =>
     rw [Connection.baseChangeValues_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
-      Connection.baseChangeValues_tmul, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+      Connection.baseChangeValues_tmul, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap,
       oneEquiv_primeFormsMapₛₗ]
 
 /-- The level connection of `∇'` on `M'_n`. -/

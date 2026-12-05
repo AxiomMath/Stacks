@@ -429,7 +429,7 @@ private theorem exists_algEquiv_residueField_primePowerQuotient {k Λ : Type*} [
         (Ideal.Quotient.mk (Ideal.map (algebraMap Λ (Localization.AtPrime 𝔮)) (𝔮 ^ n)) y) := by
   obtain ⟨e, he⟩ := exists_residueField_quotient_equiv
     (Ideal.map (algebraMap Λ (Localization.AtPrime 𝔮)) (𝔮 ^ n))
-  refine ⟨{ e with commutes' := fun a => ?_ }, he⟩
+  refine ⟨AlgEquiv.ofCommutes e fun a => ?_, he⟩
   exact he (algebraMap k (Localization.AtPrime 𝔮) a)
 
 /-- **Clauses (2) and (3) of Stacks 07FH out of a global stage.** Given the data produced by
@@ -656,7 +656,7 @@ private theorem finite_h1Cotangent_of_algEquiv {k K K' : Type*} [Field k] [Field
   let : IsScalarTower k K K' :=
     IsScalarTower.of_algebraMap_eq' (RingHom.ext fun x => (e.commutes x).symm)
   let : IsLocalization (⊥ : Submonoid K) K := IsLocalization.self bot_le
-  let e' : K ≃ₐ[K] K' := { e.toRingEquiv with commutes' := fun _ => rfl }
+  let e' : K ≃ₐ[K] K' := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   let : IsLocalization (⊥ : Submonoid K) K' :=
     IsLocalization.isLocalization_of_algEquiv (⊥ : Submonoid K) e'
   exact Module.Finite.of_surjective

@@ -76,11 +76,10 @@ noncomputable def specSectionsAlgEquiv (R A : Type u) [CommRing R] [CommRing A] 
   have hcomp : (algebraMap R A).comp eR.toRingHom = eA.toRingHom.comp p.appTop.hom :=
     congrArg CommRingCat.Hom.hom
       (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap R A))).symm
-  { __ := eA
-    commutes' x := by
-      change eA (p.appTop.hom (eR.symm x)) = algebraMap R A x
-      have hx := congrArg (fun φ : ↑Γ(Spec (.of R), ⊤) →+* A ↦ φ (eR.symm x)) hcomp
-      simpa [RingHom.comp_apply] using hx.symm }
+  AlgEquiv.ofCommutes eA fun x ↦ by
+    change eA (p.appTop.hom (eR.symm x)) = algebraMap R A x
+    have hx := congrArg (fun φ : ↑Γ(Spec (.of R), ⊤) →+* A ↦ φ (eR.symm x)) hcomp
+    simpa [RingHom.comp_apply] using hx.symm
 
 /-- For the morphism of spectra induced by an algebra, being finite locally free of rank `d` is
 the module-level condition on that algebra. -/

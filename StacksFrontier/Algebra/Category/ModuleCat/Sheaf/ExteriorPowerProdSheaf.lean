@@ -235,7 +235,7 @@ theorem apply_of_comp_symm_eq {R : Type*} [CommRing R] {M N P : Type*} [AddCommG
     (T : M ≃ₗ[R] N) (f : M →ₗ[R] P) (g : N →ₗ[R] P)
     (h : f.comp T.symm.toLinearMap = g) (z : M) : f z = g (T z) := by
   have hz := LinearMap.congr_fun h (T z)
-  rwa [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hz
+  rwa [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hz
 
 section ULiftDirectSum
 
@@ -265,9 +265,9 @@ theorem directSumUliftComparisonInv_comp :
     (directSumUliftComparisonInv e).comp (directSumUliftComparison e) = LinearMap.id := by
   refine DirectSum.linearMap_ext _ fun i => LinearMap.ext fun t => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, directSumUliftComparison,
-    DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     directSumUliftComparisonInv, DirectSum.toModule_lof,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   rfl
 
 /-- The inverse comparison is a right inverse. -/
@@ -275,9 +275,9 @@ theorem directSumUliftComparison_comp_inv :
     (directSumUliftComparison e).comp (directSumUliftComparisonInv e) = LinearMap.id := by
   refine DirectSum.linearMap_ext _ fun k => LinearMap.ext fun t => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, directSumUliftComparisonInv,
-    DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     directSumUliftComparison, DirectSum.toModule_lof,
-    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rfl
 
 /-- The comparison on the `i`-th summand is the `i`-th member of the family. -/
@@ -285,7 +285,7 @@ theorem directSumUliftComparison_lof (i : ULift.{v} ι) (t : beta i) :
     directSumUliftComparison e (DirectSum.lof R (ULift.{v} ι) beta i t) =
       DirectSum.lof R ι gamma i.down (e i t) := by
   rw [directSumUliftComparison, DirectSum.toModule_lof, LinearMap.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
 
 /-- **The comparison is bijective.** -/
 theorem bijective_directSumUliftComparison : Function.Bijective (directSumUliftComparison e) :=
@@ -308,7 +308,8 @@ theorem bijective_of_comp_eq {R : Type*} [CommRing R] {M N P Q : Type*}
   have hfun : (f : N → P) = fun y => E.symm (g (T.symm y)) := by
     refine funext fun y => ?_
     have hy := LinearMap.congr_fun h (T.symm y)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at hy
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.apply_symm_apply] at hy
     rw [← hy, LinearEquiv.symm_apply_apply]
   rw [hfun]
   exact E.symm.bijective.comp (hg.comp T.symm.bijective)

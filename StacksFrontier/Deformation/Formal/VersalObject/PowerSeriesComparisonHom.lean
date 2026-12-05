@@ -158,7 +158,7 @@ private theorem exists_algEquiv_mvPowerSeries_of_le {R A B : CompleteLocalAlgCat
       algebraMap Λ (MvPowerSeries (Fin (m - n)) B) c := by
     intro c
     rw [← f.hom.commutes c, key, g.hom.commutes c, MvPowerSeries.algebraMap_apply]
-  exact ⟨AlgEquiv.ofRingEquiv hcomm, fun a => by rw [AlgEquiv.ofRingEquiv_apply, key]⟩
+  exact ⟨AlgEquiv.ofCommutes E₀ hcomm, fun a => by rw [AlgEquiv.ofCommutes_apply, key]⟩
 
 /-- The one-sided comparison: two formal objects pushed forward from a common formal object
 `ξ₀` along `R ⟶ R[[x₁, …, x_m]] ≅ A` and along `R ⟶ R[[x₁, …, x_n]] ≅ A'`, the second strongly

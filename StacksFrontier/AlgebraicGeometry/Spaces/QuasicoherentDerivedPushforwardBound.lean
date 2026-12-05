@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.AlgebraicGeometry.Spaces.IdealPowerSupport
 public import StacksFrontier.AlgebraicGeometry.Spaces.Limits.DescendingFiniteTypeLimitImage
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.SpecialCoverings

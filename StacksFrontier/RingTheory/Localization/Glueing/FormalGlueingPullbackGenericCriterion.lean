@@ -74,7 +74,7 @@ theorem bijective_of_isFibreProduct (N : ModuleCat.{max u v w} R)
     refine LinearMap.ext fun z => ?_
     induction z using TensorProduct.inductionOn with
     | tmul s k =>
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.baseChange_tmul]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.baseChange_tmul]
       rw [pullbackGenericMap_tmul]
       change T (s ⊗ₜ[R] k) = s • T ((1 : S) ⊗ₜ[R] k)
       rw [← LinearMap.map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]

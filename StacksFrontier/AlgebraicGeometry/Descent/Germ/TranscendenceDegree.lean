@@ -209,8 +209,7 @@ private theorem trdeg_source_open_eq_ambient
     (representativeResidueFieldMap f).toAlgebra
   let e : f.source.toScheme.residueField x ≃ₐ[Y.scheme.residueField Y.point]
       X.scheme.residueField X.point :=
-    { toRingEquiv := (openResidueFieldMapIso f.source x).symm
-      commutes' _ := rfl }
+    .ofCommutes (openResidueFieldMapIso f.source x).symm fun _ => rfl
   exact e.trdeg_eq
 
 

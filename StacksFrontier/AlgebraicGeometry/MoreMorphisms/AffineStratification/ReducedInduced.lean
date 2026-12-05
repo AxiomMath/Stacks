@@ -8,7 +8,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Limits.ReducedInducedSubscheme
 public import StacksFrontier.AlgebraicGeometry.Properties.ReducedClosedSubscheme
 public import StacksFrontier.AlgebraicGeometry.Schemes.ZariskiAndSeparation.ReducedInducedLocallyClosed
-import StacksFrontier.AlgebraicGeometry.Schemes.ZariskiAndSeparation.ReducedInducedIrreducible
+public import StacksFrontier.AlgebraicGeometry.Schemes.ZariskiAndSeparation.ReducedInducedIrreducible
 
 /-!
 # The reduced induced scheme on a locally closed subset

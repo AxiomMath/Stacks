@@ -153,7 +153,7 @@ public theorem completionMapFamily_comp {R S : Type*} [CommRing R] [CommRing S]
     (Ideal.quotientMap (J ^ m) f (idealMapPow_le I J f h m))
       (AdicCompletion.evalₐ I m x)
   rw [← AdicCompletion.factorPow_evalₐ I hmn x]
-  induction AdicCompletion.evalₐ I n x using Quotient.inductionOn' with
+  induction AdicCompletion.evalₐ I n x using Quotient.inductionOn with
   | _ r => rfl
 
 /-- The map of adic completions `Â_I → Ŝ_J` induced by a ring homomorphism `f : R →+* S`
@@ -200,7 +200,7 @@ public theorem completionMap_id {R : Type*} [CommRing R] (I : Ideal R)
   rw [completionMap_eval]
   change (Ideal.quotientMap (I ^ n) (RingHom.id R) (idealMapPow_le I I _ h n))
       (AdicCompletion.evalₐ I n x) = AdicCompletion.evalₐ I n x
-  induction AdicCompletion.evalₐ I n x using Quotient.inductionOn' with
+  induction AdicCompletion.evalₐ I n x using Quotient.inductionOn with
   | _ r => rfl
 
 /-- The map of completions induced by a composite is the composite of the induced maps. -/
@@ -229,7 +229,7 @@ public theorem completionMap_comp {R S T : Type*}
         (AdicCompletion.evalₐ I n x)) =
     (Ideal.quotientMap (K ^ n) (g.comp f) (idealMapPow_le I K (g.comp f) hgf n))
       (AdicCompletion.evalₐ I n x)
-  induction AdicCompletion.evalₐ I n x using Quotient.inductionOn' with
+  induction AdicCompletion.evalₐ I n x using Quotient.inductionOn with
   | _ r => rfl
 
 /-- The induced map of completions depends only on the underlying homomorphism, not on the
@@ -440,12 +440,10 @@ public theorem baseChangedQuotient_finiteType
   let e₀ := Algebra.TensorProduct.tensorQuotientEquiv (R := A₁)
     A₁ A₂ B.carrier I₂
   let e : D ≃ₐ[A₂] S ⧸ baseChangedIdeal (A₂ := A₂) (I₂ := I₂) B :=
-    { toRingEquiv := e₀.toRingEquiv
-      commutes' := by
-        intro a
-        change e₀ ((1 : B.carrier) ⊗ₜ[A₁] (Ideal.Quotient.mk I₂ a)) =
-          Ideal.Quotient.mk _ ((1 : B.carrier) ⊗ₜ[A₁] a)
-        simp [e₀] }
+    AlgEquiv.ofCommutes e₀.toRingEquiv fun a => by
+      change e₀ ((1 : B.carrier) ⊗ₜ[A₁] (Ideal.Quotient.mk I₂ a)) =
+        Ideal.Quotient.mk _ ((1 : B.carrier) ⊗ₜ[A₁] a)
+      simp [e₀]
   exact hD.equiv e
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in

@@ -198,7 +198,7 @@ lemma bijective_of_basis_eq {R : Type*} [CommRing R] {ι : Type*} {M N : Type*}
     (h : ∀ i, f (b i) = b' i) : Function.Bijective f := by
   have hf : f = (b.equiv b' (Equiv.refl ι)).toLinearMap :=
     b.ext fun i => by
-      simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+      simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
       exact h i
   rw [hf]
   exact (b.equiv b' (Equiv.refl ι)).bijective

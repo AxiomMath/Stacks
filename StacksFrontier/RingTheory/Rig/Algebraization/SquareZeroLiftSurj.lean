@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import StacksFrontier.RingTheory.Rig.Algebraization.SquareZeroLiftRing
 public import StacksFrontier.RingTheory.Localization.Glueing.FormalGlueingComplexH1
 

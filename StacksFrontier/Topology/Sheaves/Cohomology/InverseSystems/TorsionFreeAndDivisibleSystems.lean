@@ -23,7 +23,6 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Inverse systems of `f`-torsion and of quotients by powers of `f`
 

@@ -59,7 +59,6 @@ universe u v w
 attribute [local instance] HasDerivedCategory.standard
 
 set_option backward.isDefEq.respectTransparency false
-
 /-! ### Termwise tensoring with independent ring and module universes -/
 
 /-- The termwise tensor product complex `K ⊗ M`, with the ring universe and the module universe

@@ -203,7 +203,6 @@ private theorem finitePresentation_of_spec_retract
   let re : Retract A T := { i := sr, r := r, retract := hsr }
   have : IsFinitelyPresentable.{u} T :=
     ((CommRingCat.isFinitelyPresentable_under_tfae T).out 1 2).mp hT
-  have : Fact Cardinal.aleph0.IsRegular := Cardinal.fact_isRegular_aleph0
   exact ((CommRingCat.isFinitelyPresentable_under_tfae A).out 2 1).mp
     (re.isCardinalPresentable Cardinal.aleph0)
 

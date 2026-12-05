@@ -353,7 +353,7 @@ diagonal: each of its factors is. -/
 theorem bijective_hodgeCechKunnethMap [IsAffineHom (pullback.diagonal (terminal.from X))]
     [IsAffineHom (pullback.diagonal (terminal.from Y))] (rs : ℕ × ℕ) :
     Function.Bijective (hodgeCechKunnethMap f g CX CY rs) := by
-  simp only [hodgeCechKunnethMap, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [hodgeCechKunnethMap, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   refine (bijective_hodgeCechMap _ _ _ _
     (fun _ σ => Stacks.CechKunneth.isAffineOpen_inter_boxOpen_prodCover f g CX CY σ) _).comp
     ((LinearEquiv.bijective _).comp ((Stacks.CechKunneth.bijective_Hmap_of_bijective _ _

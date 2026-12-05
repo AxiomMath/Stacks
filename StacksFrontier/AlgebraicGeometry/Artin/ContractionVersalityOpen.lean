@@ -499,7 +499,7 @@ theorem isVersalAt_openObject_iff (x : (contractionFunctor c).Elementsᵒᵖ)
         hcU']
     exact fun l => RingHom.congr_fun h l
   let e : (U.left.residueField (j u') : Type u) ≃ₐ[Λ] (U'.left.residueField u' : Type u) :=
-    AlgEquiv.ofRingEquiv (f := (asIso (j.residueFieldMap u')).commRingCatIsoToRingEquiv) hlin
+    AlgEquiv.ofCommutes (asIso (j.residueFieldMap u')).commRingCatIsoToRingEquiv hlin
   have hespec : CommRingCat.ofHom e.toAlgHom.toRingHom = j.residueFieldMap u' := rfl
   have heq : U'.left.fromSpecResidueField u' ≫ j =
       Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫

@@ -113,7 +113,7 @@ theorem natCard_ker_eq_of_comp_eq {R : Type*} [Ring R] {A A' C C' : Type*} [AddC
   refine Nat.card_congr ((e.ofSubmodules _ _ ?_).toEquiv)
   ext a'
   have key := congrArg (fun φ ↦ φ (e.symm a')) h
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.apply_symm_apply] at key
   simp [Submodule.mem_map_equiv, key]
 
@@ -148,7 +148,7 @@ theorem natCard_ker_compactSupportRepresentationHomology_map_zero
   have h2 := congrArg (fun φ ↦ φ ((compactSupportRepresentationHomologyZeroIso B X _ Λ f j kbar
     ρ).hom.hom a)) hθ
   simp only [LinearMap.coe_comp, Function.comp_apply] at h2
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.trans_apply, Iso.toLinearEquiv_apply, compactSupportGeometricCoinvariantsEquiv,
     LinearEquiv.ofBijective_apply]
   rw [h1]

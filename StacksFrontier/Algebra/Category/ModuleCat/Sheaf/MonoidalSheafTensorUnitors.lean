@@ -327,8 +327,8 @@ theorem sheafificationIso_hom_app_comp_sheafificationCounitIso_hom :
       (counitIso R A).hom := by
   rw [Stacks.SheafOfModules.sheafificationCounitIso, Iso.app_hom, asIso_hom,
     sheafificationForgetAdjunction_counit_app, ← NatTrans.naturality_assoc,
-    Stacks.SheafOfModules.Tensor.sheafificationIso, Adjunction.leftAdjointUniq_hom_app_counit,
-    forgetCompRestrictScalarsIdIso_inv_app]
+    Stacks.SheafOfModules.Tensor.sheafificationIso_def,
+    Adjunction.leftAdjointUniq_hom_app_counit, forgetCompRestrictScalarsIdIso_inv_app]
   exact (congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans (Category.id_comp _)
 
 /-- `Stacks.SheafOfModules.tensorSheafUnitRightIso`, read through

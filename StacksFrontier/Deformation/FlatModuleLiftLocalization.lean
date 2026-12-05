@@ -954,7 +954,7 @@ theorem flat_compHom_W0 :
     @Module.Flat Base.{u} W0.{u} _ _ (Module.compHom W0.{u} bAmb.{u}) := by
   have htow : ∀ (a : Base.{u}) (x : W0.{u}), (bAmb.{u} a) • x = a • x := by
     intro a x
-    refine Quotient.inductionOn' x fun z => ?_
+    refine Quotient.inductionOn x fun z => ?_
     simp only [Submodule.Quotient.mk''_eq_mk, ← Submodule.Quotient.mk_smul]
     congr 1
     rw [smul_eq_mul]
@@ -1056,7 +1056,7 @@ theorem hasFlatModuleLift_Nzero : HasFlatModuleLift bAmb.{u} sMid.{u} Nzero.{u} 
 
 /-- On `Nshift` the element `ε` acts as `t`. -/
 theorem epsMid_smul_Nshift (y : Nshift.{u}) : epsMid.{u} • y = tMid.{u} • y := by
-  refine Quotient.inductionOn' y fun z => ?_
+  refine Quotient.inductionOn y fun z => ?_
   simp only [Submodule.Quotient.mk''_eq_mk, ← Submodule.Quotient.mk_smul]
   refine (Submodule.Quotient.eq _).mpr ?_
   have h : epsMid.{u} • z - tMid.{u} • z = (epsMid.{u} - tMid.{u}) * z := by

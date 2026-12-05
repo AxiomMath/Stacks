@@ -344,7 +344,7 @@ open MvPolynomial in
 private lemma weaklyReg_polySeq (fs : List R)
     (h2 : ∀ l' : List R, l' <+ fs → IsRegular R l') :
     IsWeaklyRegular (MvPolynomial (Fin fs.length) R) (polySeq fs) := by
-  rw [isWeaklyRegular_iff_Fin]
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
   intro i
   rw [ideal_smul_top, ofList_take_polySeq fs i]
   have hreg := smulReg_gen fs h2 (Fin.cast (polySeq_length fs) i)
@@ -477,7 +477,7 @@ private lemma smulReg_kIdeal_of_polySeq (fs : List R)
     IsSMulRegular (R ⧸ kIdeal fs.get (Finset.univ.filter (fun j => j.val < i'.val)) α)
       (fs.get i') := by
   have hw := h3.toIsWeaklyRegular
-  rw [isWeaklyRegular_iff_Fin] at hw
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin] at hw
   set k : Fin (polySeq fs).length := Fin.cast (polySeq_length fs).symm i'
   have hgk := hw k
   rw [ideal_smul_top, ofList_take_polySeq fs k] at hgk
@@ -537,7 +537,7 @@ private lemma three_to_two (fs : List R) (hfs : Ideal.span {x | x ∈ fs} ≠ �
   -- properness
   refine ⟨?_, ofList_ne_top_of_sublist hfs hsub⟩
   -- weak regularity
-  rw [isWeaklyRegular_iff_Fin]
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
   intro t
   rw [ideal_smul_top, ofList_take_eq_kIdeal fs l' φ hφ t,
     show l'[t] = fs.get (φ t) by simpa using hφ t]

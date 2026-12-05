@@ -14,8 +14,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -752,6 +750,7 @@ theorem charpoly_add_mul_eq [Fintype G] [DecidableEq G] (af b y : R)
   rw [charpolyCofactorTerm_factor af b _ hne]
   ring
 
+set_option backward.isDefEq.respectTransparency false in
 open Polynomial in
 /-- `qR` is `G`-fixed: the `G`-action permutes the indexing subsets and leaves the
 sum invariant. -/

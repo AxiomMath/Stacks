@@ -184,17 +184,17 @@ lemma isLocalization_stalk_localizationSheaf (D : PresheafLocalizationData.{u}) 
   let : Algebra (D.O.stalk x) (D.S.localizationPresheaf.stalk x) :=
     ((stalkFunctor CommRingCat x).map D.S.toLocalizationPresheaf).hom.toAlgebra
   have := localizationPresheaf_stalk_isLocalization D x
-  let f := (stalkFunctor CommRingCat x).map
-    (toSheafify (Opens.grothendieckTopology D.X) D.S.localizationPresheaf)
+  let f : D.S.localizationPresheaf.stalk x ⟶ (localizationSheaf D).presheaf.stalk x :=
+    (stalkFunctor CommRingCat x).map
+      (toSheafify (Opens.grothendieckTopology D.X) D.S.localizationPresheaf)
   have : IsIso f :=
     stalkFunctor_map_unit_toSheafify_isIso x CommRingCat D.S.localizationPresheaf
+  have hf : (stalkFunctor CommRingCat x).map D.S.toLocalizationPresheaf ≫ f =
+      toLocalizationSheafStalk D x :=
+    ((stalkFunctor CommRingCat x).map_comp _ _).symm
   let e : D.S.localizationPresheaf.stalk x ≃ₐ[D.O.stalk x]
       (localizationSheaf D).presheaf.stalk x :=
-    { (asIso f).commRingCatIsoToRingEquiv with
-      commutes' := fun r => by
-        change _ = ((stalkFunctor CommRingCat x).map (D.S.toLocalizationPresheaf ≫ _)).hom r
-        rw [Functor.map_comp]
-        rfl }
+    .ofCommutes (asIso f).commRingCatIsoToRingEquiv fun r => ConcreteCategory.congr_hom hf r
   exact IsLocalization.isLocalization_of_algEquiv (M := D.S.stalk x) e
 
 end Stacks.Presheaf.Localization

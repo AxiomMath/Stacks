@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.RingHom.Smooth
 public import StacksCore.Tactic.StacksAttribute

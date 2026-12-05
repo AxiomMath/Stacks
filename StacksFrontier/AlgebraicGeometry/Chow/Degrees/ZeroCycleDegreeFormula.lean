@@ -110,11 +110,11 @@ theorem residueDegree_eq_finrank_globalSections (k : Type u) [Field k] {Y : Sche
     let eBase : k ≃+* K :=
       (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.trans
         (asIso (S.Γevaluation y)).commRingCatIsoToRingEquiv
-    let e : k ≃ₐ[k] K := AlgEquiv.ofRingEquiv (f := eBase) (fun _ ↦ rfl)
+    let e : k ≃ₐ[k] K := AlgEquiv.ofCommutes eBase (fun _ ↦ rfl)
     rw [← e.toLinearEquiv.finrank_eq, Module.finrank_self]
   have hTarget : Module.finrank k A = Module.finrank k L := by
     let eTarget : A ≃+* L := (asIso (Y.Γevaluation η)).commRingCatIsoToRingEquiv
-    let e : A ≃ₐ[k] L := AlgEquiv.ofRingEquiv (f := eTarget) (by
+    let e : A ≃ₐ[k] L := AlgEquiv.ofCommutes eTarget (by
       intro a
       change Y.Γevaluation η (f.appTop ((Scheme.ΓSpecIso (.of k)).inv.hom a)) =
         f.residueFieldMap η (S.Γevaluation y ((Scheme.ΓSpecIso (.of k)).inv.hom a))

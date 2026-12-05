@@ -275,10 +275,7 @@ private theorem exists_pow_finrank_eq_uniformizer
     exact IsSepClosed.algebraMap_bijective _ _
   have he : IsDiscreteValuationRing.ramificationIndex R B = Module.finrank K L := by
     rw [Fin.sum_univ_one, hm0, hf1, mul_one] at hdegree
-    rw [IsDiscreteValuationRing.ramificationIndex,
-      Stacks.DiscreteValuationRing.Ramification.ramificationIdx_def,
-      Ideal.ramificationIdx'_eq_ramificationIdx _ _ (IsDiscreteValuationRing.not_a_field R)]
-    exact hdegree.symm
+    exact (IsDiscreteValuationRing.ramificationIndex_eq_ramificationIdx R B).trans hdegree.symm
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible B
   obtain ⟨hu, _, _, hpow⟩ := IsDiscreteValuationRing.ramificationIndex_characterization R B
   obtain ⟨u, hu⟩ := hpow t ht π hπ

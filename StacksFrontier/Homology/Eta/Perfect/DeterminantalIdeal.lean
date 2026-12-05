@@ -677,10 +677,8 @@ private theorem minorIdeal_mapMatrix_eq_of_linearEquiv
   have hV : V' * V = 1 := by
     simp [V, V', ← LinearMap.toMatrix'_comp]
   have hE : V * D * U = E := by
-    have hD : LinearMap.toMatrix' D.mulVecLin = D := LinearMap.toMatrix'_toLin' D
-    have hE : LinearMap.toMatrix' E.mulVecLin = E := LinearMap.toMatrix'_toLin' E
     have hc : V * D = E * U' := by
-      simpa only [LinearMap.toMatrix'_comp, hD, hE] using
+      simpa only [LinearMap.toMatrix'_comp, Matrix.toMatrix'_mulVecLin] using
         congrArg LinearMap.toMatrix' h
     rw [hc, Matrix.mul_assoc, (mul_eq_one_comm).mp hU, Matrix.mul_one]
   rw [← hE, ← mapMatrixGeneral_fin, ← mapMatrixGeneral_fin]

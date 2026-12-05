@@ -388,9 +388,9 @@ public theorem mem_collinearLocus_of_lineSubmodule_le [IsAlgClosed k] [Module.Fi
     (hle : lineSubmodule k V ((pr₁ k V).base x) ((pr₂ k V).base x) ≤
       pointSubmodule k V ((pr₃ k V).base x)) :
     x ∈ collinearLocus k V := by
-  obtain ⟨b, hb₁, hb₂⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨b, hb₁, hb₂⟩ := not_le_iff_exists_mem_notMem.mp
     (not_pointSubmodule_le k V hcl₁ hcl₂ hne)
-  obtain ⟨a, ha₂, ha₁⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨a, ha₂, ha₁⟩ := not_le_iff_exists_mem_notMem.mp
     (not_pointSubmodule_le k V hcl₂ hcl₁ hne.symm)
   obtain ⟨g₁, hg₁ne, hg₁eq⟩ := exists_eq_linearFunctionalPoint k V _ hcl₁
   obtain ⟨g₂, hg₂ne, hg₂eq⟩ := exists_eq_linearFunctionalPoint k V _ hcl₂

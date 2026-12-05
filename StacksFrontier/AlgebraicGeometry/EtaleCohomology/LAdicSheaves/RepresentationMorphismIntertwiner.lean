@@ -303,8 +303,7 @@ public theorem exists_intertwiner_stalkEquiv_stalkMap {s : GeometricPoint X.obj}
   set T' := representationLevelTrivialization B X x ρ' hρ' t
   let L : (Fin r → ℤ_[ℓ]) →ₗ[ℤ_[ℓ]] (Fin r' → ℤ_[ℓ]) :=
     T'.stalkEquiv.toLinearMap ∘ₗ LAdicSheaf.stalkMap Φ s ∘ₗ T.stalkEquiv.symm.toLinearMap
-  have hL : ∀ w, (LinearMap.toMatrix' L) *ᵥ w = L w := fun w => by
-    rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']
+  have hL : ∀ w, (LinearMap.toMatrix' L) *ᵥ w = L w := LinearMap.toMatrix'_mulVec L
   -- the level maps
   have hlev : ∀ (w : Fin r → ℤ_[ℓ]) (n : ℕ),
       (fun i => PadicInt.toZModPow (n + 1) (L w i)) =
@@ -322,11 +321,11 @@ public theorem exists_intertwiner_stalkEquiv_stalkMap {s : GeometricPoint X.obj}
     change T'.equiv n ((finiteLevelStalkMap Φ s n).hom ((T.stalkEquiv.symm w).val n)) i = _
     rw [representationLevelTrivialization_finiteLevelStalkMap_of_hom, hw]
   refine ⟨LinearMap.toMatrix' L, fun g => ?_, fun v => ?_⟩
-  · apply Matrix.toLin'.injective
+  · apply Matrix.mulVecLin_injective
     apply LinearMap.ext
     intro w
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
-      hL, hL]
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, ← Matrix.mulVec_mulVec,
+      ← Matrix.mulVec_mulVec, hL, hL]
     funext i
     apply eq_of_toZModPow_succ_eq
     intro n

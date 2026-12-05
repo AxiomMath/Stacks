@@ -11,8 +11,8 @@ public import Mathlib.AlgebraicGeometry.Sites.MorphismProperty
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Descent.LimitPresentation
 public import StacksFrontier.AlgebraicGeometry.Flatness.EtaleNeighborhood
+public import StacksFrontier.AlgebraicGeometry.Topologies.ChangeOfSites.ChosenEtaleSite
 public import StacksFrontier.AlgebraicGeometry.Topologies.Vtopology.CoveringExistence
-import StacksFrontier.AlgebraicGeometry.Topologies.ChangeOfSites.ChosenEtaleSite
 
 /-!
 # Property (B) for integral morphisms

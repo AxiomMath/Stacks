@@ -112,7 +112,7 @@ public theorem nonempty_fiberResidueFieldAlgEquiv (f : X ⟶ S) (x : X) :
         (f.fiber (f x)).Γevaluation (f.asFiber x)) = _
     rw [Iso.hom_inv_id, Category.id_comp]
     rfl
-  refine ⟨AlgEquiv.ofRingEquiv (f := fiberResidueFieldEquiv f x) fun z => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (fiberResidueFieldEquiv f x) fun z => ?_⟩
   have hh : CommRingCat.ofHom ((fiberResidueFieldEquiv f x).toRingHom.comp
       (algebraMap k ((f.fiber (f x)).residueField (f.asFiber x)))) =
       CommRingCat.ofHom (algebraMap k (X.residueField x)) := by

@@ -89,15 +89,9 @@ theorem nonempty_algEquiv_integralClosure_fractionRing_tensorProduct [IsArtinian
       ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L)) := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let e : FractionRing ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B)) ≃ₐ[O ⊗[A] B]
       ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L)) :=
-    AlgEquiv.ofRingEquiv (f := (IsLocalization.algEquiv
-      (nonZeroDivisors ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B)))
+    (IsLocalization.algEquiv (nonZeroDivisors ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B)))
       (FractionRing ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B)))
-      ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L))).toRingEquiv) fun r ↦ by
-      rw [IsScalarTower.algebraMap_apply (O ⊗[A] B) ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B))
-        (FractionRing ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B)))]
-      exact (IsLocalization.algEquiv _ _ _).commutes _ |>.trans
-        (IsScalarTower.algebraMap_apply (O ⊗[A] B) ((O ⊗[A] B) ⧸ nilradical (O ⊗[A] B))
-          ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L)) r).symm
+      ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L))).restrictScalars (O ⊗[A] B)
   have hmem (x : (F ⊗[K] L) ⧸ nilradical (F ⊗[K] L)) :
       x ∈ integralClosure (O ⊗[A] B) ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L)) ↔
       x ∈ integralClosure O ((F ⊗[K] L) ⧸ nilradical (F ⊗[K] L)) := by
@@ -110,6 +104,6 @@ theorem nonempty_algEquiv_integralClosure_fractionRing_tensorProduct [IsArtinian
       right_inv := fun _ ↦ rfl
       map_mul' := fun _ _ ↦ rfl
       map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl }⟩
+      map_smul' := fun _ _ ↦ rfl }⟩
 
 end

@@ -866,8 +866,8 @@ theorem surjective_preSubsetSectionsMapUnivLE_toSheafify (hZ : IsCompact Z)
       (congrArg _ ?_)
     refine (preAmbientSectionUnivLE_res_apply.{t} F Z (homOfLE (le_top :
       (Opens.map (Stacks.subsetInclusion X Z)).obj (V z) ≤ ⊤)) _ c).trans ?_
-    exact (preAmbientSectionUnivLE_map_apply.{t} F Z (Opens.leSupr V z) hQV
-      (fun y hy ↦ (Opens.leSupr V z).le hy) c).symm.trans
+    exact (preAmbientSectionUnivLE_map_apply.{t} F Z (Opens.leISup V z) hQV
+      (fun y hy ↦ (Opens.leISup V z).le hy) c).symm.trans
       ((congrArg (preAmbientSectionUnivLE.{t} F Z hQV) (hc z)).trans
         (preAmbientSectionUnivLE_map_apply.{t} F Z (iVM z) hQV (hQW.le.trans (hWM z)) (a z)))
 

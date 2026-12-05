@@ -492,7 +492,7 @@ public theorem exists_matlisDual_approximation_localCohomologySystem
     refine LinearMap.ext fun x => LinearMap.ext fun y => ?_
     have hcomp := D.dualEquiv_comp (n₀ + m) (n₀ + n) (Nat.add_le_add_left h n₀) x
     have hα := LinearMap.congr_fun (hαcomp m n h) y
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.lcomp_apply] at hα ⊢
     rw [hcomp, LinearMap.comp_apply, hα]
   · intro n
@@ -525,14 +525,9 @@ public theorem exists_matlisDual_approximation_localCohomologySystem
       rw [map_lcomp_ker_lcomp_eq_range_lcomp (E := E) (α n) g]
       exact (isFiniteLength_range_lcomp_iff (LinearMap.surjective_rangeRestrict _)).mpr
         (isFiniteLength_matlisDual S.A E ιE hιE (hk n hmn hkn))
-    refine IsFiniteLength.of_injective (f := ?_) hfl ?_
-    · exact
-      { toFun := fun y => ⟨D.dualEquiv (n₀ + m) y.val, hsub y.val y.property⟩
-        map_add' := fun _ _ => by ext; simp
-        map_smul' := fun _ _ => by ext; simp }
-    · intro y y' hyy
-      have := congrArg Subtype.val hyy
-      exact Subtype.ext ((D.dualEquiv (n₀ + m)).injective this)
+    refine IsFiniteLength.of_injective
+      (f := (D.dualEquiv (n₀ + m)).toLinearMap.restrict hsub) hfl fun y y' hyy => ?_
+    exact Subtype.ext ((D.dualEquiv (n₀ + m)).injective (congrArg Subtype.val hyy))
 
 end Stacks.Algebraization
 

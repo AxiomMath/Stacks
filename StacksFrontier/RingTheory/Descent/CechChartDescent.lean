@@ -127,7 +127,7 @@ theorem bijective_of_bijective_chartMap {S : Type*} [CommRing S] [Algebra A S]
     induction x using TensorProduct.inductionOn with
     | tmul s b =>
       simp only [Ψ, AlgebraTensorModule.lTensor_tmul, LinearMap.coe_comp, Function.comp_apply,
-        LinearMap.lTensor_tmul, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+        LinearMap.lTensor_tmul, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply, AlgHom.toLinearMap_apply, tripleMap_tmul, chartMap_tmul,
         map_mul]
       congr 1
@@ -140,7 +140,7 @@ theorem bijective_of_bijective_chartMap {S : Type*} [CommRing S] [Algebra A S]
     | tmul s b =>
       simp only [Ψ, AlgebraTensorModule.lTensor_tmul, TensorProduct.mk_apply,
         LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul,
-        LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, hφe, AlgHom.toLinearMap_apply,
+        LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, hφe, AlgHom.toLinearMap_apply,
         tripleMap_tmul, chartMap_tmul, map_one, one_mul, map_mul]
       rw [← AlgHom.comp_apply e₁₂ p₁, h₁₂₁₃, ← AlgHom.comp_apply e₂₃ p₂, ← h₁₃₂₃]
       rfl

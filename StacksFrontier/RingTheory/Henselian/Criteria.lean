@@ -430,7 +430,7 @@ lemma KrullDimLE0.isNilpotent_of_mem_maximalIdeal
 Put `a' = a - f.eval a * u`. Then there is `c` with `f.eval a' = (f.eval a)^2 * c`, and
 `a' - a = -(f.eval a * u)`.
 
-Write `a' = a + y` with `y = -(f.eval a * u)`. By `Polynomial.binomExpansion`,
+Write `a' = a + y` with `y = -(f.eval a * u)`. By `Polynomial.binom_expansion`,
 `f.eval (a + y) = f.eval a + f.derivative.eval a * y + k * y ^ 2` for some `k`. Using
 `f.derivative.eval a * u = 1` one gets
 `f.derivative.eval a * y = -(f.derivative.eval a * u) * f.eval a = -(f.eval a)`, so
@@ -440,7 +440,7 @@ Write `a' = a + y` with `y = -(f.eval a * u)`. By `Polynomial.binomExpansion`,
 lemma Polynomial.newton_one_step {R : Type*} [CommRing R] (f : R[X]) (a u : R)
     (hu : f.derivative.eval a * u = 1) :
     ∃ c : R, f.eval (a - f.eval a * u) = (f.eval a) ^ 2 * c := by
-  obtain ⟨k, hk⟩ := f.binomExpansion a (-(f.eval a * u))
+  obtain ⟨k, hk⟩ := f.binom_expansion a (-(f.eval a * u))
   refine ⟨k * u ^ 2, ?_⟩
   rw [show a - f.eval a * u = a + (-(f.eval a * u)) by ring, hk]
   linear_combination (-(f.eval a)) * hu

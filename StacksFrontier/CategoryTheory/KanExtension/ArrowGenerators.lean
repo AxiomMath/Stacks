@@ -41,8 +41,6 @@ universe w v u
 
 namespace CategoryTheory.ObjectProperty
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
 
 /-- The arrows of `C` whose source and target both satisfy `P`. -/

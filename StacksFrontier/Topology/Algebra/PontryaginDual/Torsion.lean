@@ -193,7 +193,7 @@ theorem charHom_apply (χ : PontryaginDual A) (a : A) : charHom χ a = χ a :=
 
 /-- Powers of characters are computed pointwise. -/
 theorem pow_apply (χ : PontryaginDual A) (n : ℕ) (a : A) : (χ ^ n) a = χ a ^ n :=
-  ContinuousMonoidHom.pow_apply (χ : A →ₜ* Circle) n a
+  _root_.pow_apply (F := A →ₜ* Circle) χ n a
 
 /-! ### Discrete torsion groups -/
 

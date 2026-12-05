@@ -488,7 +488,7 @@ public theorem localCohomologyModuleMapOfLE_injective
         (ModuleCat.mono_iff_injective e.inv).mp inferInstance
       exact hinv (@Subsingleton.elim _ hpvan (e.inv.hom a) (e.inv.hom b))
     have hlocvan := localized_localCohomology_subsingleton A K hKfg M p (i - 1) hKmapvan
-    obtain ⟨a, haJ, hap⟩ := IsConcreteLE.not_le_iff_exists.mp hJp
+    obtain ⟨a, haJ, hap⟩ := not_le_iff_exists_mem_notMem.mp hJp
     let L := K ⊔ Ideal.span {a}
     let hL : L.FG := Submodule.FG.sup hKfg (Submodule.fg_span_singleton a)
     have hKL : K ≤ L := le_sup_left

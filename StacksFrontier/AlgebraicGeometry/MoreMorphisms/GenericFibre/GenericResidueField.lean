@@ -143,8 +143,8 @@ theorem geometricallyReduced_residueField_genericPoint (k : Type u) [Field k] {Y
       (AlgebraicClosure k)).out 6 5).mp h035
   have := isIso_residue_genericPoint Y
   let e : ↥(Y.presheaf.stalk (genericPoint Y)) ≃ₐ[k] ↥(Y.residueField (genericPoint Y)) :=
-    AlgEquiv.ofRingEquiv
-      (f := (asIso (Y.residue (genericPoint Y))).commRingCatIsoToRingEquiv) fun _ ↦ rfl
+    AlgEquiv.ofCommutes
+      (asIso (Y.residue (genericPoint Y))).commRingCatIsoToRingEquiv fun _ ↦ rfl
   intro L _ _
   exact isReduced_of_ringEquiv
     (Algebra.TensorProduct.congr (AlgEquiv.refl (R := k) (A₁ := L)) e.symm).toRingEquiv
@@ -306,8 +306,8 @@ theorem genericResidueFieldIsDomainTensor : GenericResidueFieldIsDomainTensor.{u
         (genericPoint (Spec R)))]
       ↥((f.fiber (genericPoint (Spec R))).residueField
         (genericPoint (f.fiber (genericPoint (Spec R))))) :=
-    AlgEquiv.ofRingEquiv
-      (f := (asIso (genericFiberResidueFieldMap f hgen)).commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes
+      (asIso (genericFiberResidueFieldMap f hgen)).commRingCatIsoToRingEquiv
       fun r ↦ congrArg
         (fun φ : (Spec R).residueField (genericPoint (Spec R)) ⟶
           (f.fiber (genericPoint (Spec R))).residueField

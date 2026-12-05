@@ -425,8 +425,6 @@ public theorem exists_finite_subextension_defining_component
         p.base ⁻¹' (T : Set _) = (Z : Set _) := by
   classical
   obtain ⟨E, hE, hfix⟩ := exists_finite_field_stabilizing_component X f Z
-  let : Algebra E K := E.val.toAlgebra
-  have : IsScalarTower k E K := inferInstance
   have : IsSepClosure E K := isSepClosure_of_intermediateField E
   let gE := Spec.map (CommRingCat.ofHom (algebraMap k E))
   let gK := Spec.map (CommRingCat.ofHom (algebraMap k K))

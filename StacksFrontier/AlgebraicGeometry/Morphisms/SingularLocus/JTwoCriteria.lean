@@ -150,7 +150,7 @@ private lemma isJ2_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (e : A 
     (h : _root_.IsJ2 A) : _root_.IsJ2 B := by
   let : Algebra A B := e.toRingHom.toAlgebra
   have : Algebra.FiniteType A B :=
-    Algebra.FiniteType.equiv inferInstance (AlgEquiv.ofRingEquiv (R := A) (f := e) fun _ => rfl)
+    Algebra.FiniteType.equiv inferInstance (AlgEquiv.ofCommutes (R := A) e fun _ => rfl)
   intro C _ _ _
   let : Algebra A C := ((algebraMap B C).comp (algebraMap A B)).toAlgebra
   have : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq fun _ => rfl

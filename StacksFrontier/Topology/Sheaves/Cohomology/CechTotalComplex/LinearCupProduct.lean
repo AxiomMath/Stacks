@@ -337,7 +337,7 @@ theorem cechCochainsMap_add {P Q : PresheafModules.{u} C R} (f g : P ⟶ Q) (p :
 theorem cechCochainsMap_zsmul {P Q : PresheafModules.{u} C R} (f : P ⟶ Q) (p : ℕ) (z : ℤ) :
     cechCochainsMap W R (z • f) p = z • cechCochainsMap W R f p := by
   refine hom_ext W Q fun t => ?_
-  simp [cechCochainsMap_comp_π]
+  simp [cechCochainsMap_comp_π, NatTrans.app_zsmul]
 
 /-- Čech cochains commute with the differential. -/
 @[reassoc]

@@ -114,7 +114,7 @@ algebra structure on the right factor, to `B ⊗[R] A`, with the algebra structu
 factor. -/
 private noncomputable def commRight (R A B : Type u) [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] : (A ⊗[R] B) ≃ₐ[B] (B ⊗[R] A) :=
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R A B).toRingEquiv) fun b => by
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R A B).toRingEquiv fun b => by
     simp [Algebra.TensorProduct.right_algebraMap_apply,
       Algebra.TensorProduct.algebraMap_apply]
 

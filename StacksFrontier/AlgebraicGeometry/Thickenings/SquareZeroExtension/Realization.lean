@@ -464,7 +464,7 @@ private theorem affine_germ_isLocalization {X : Scheme.{u}}
     CategoryTheory.Iso.commRingCatIsoToRingEquiv (asIso (U.property.fromSpec.stalkMap y))
   let e' : X.presheaf.stalk x ≃ₐ[Γ(X, U.val)]
       (Spec Γ(X, U.val)).presheaf.stalk y :=
-    { e with commutes' := fromSpec_stalkMap_germ U y }
+    AlgEquiv.ofCommutes e (fromSpec_stalkMap_germ U y)
   exact (IsLocalization.isLocalization_iff_of_algEquiv y.asIdeal.primeCompl e').mpr
     (StructureSheaf.IsLocalization.to_stalk Γ(X, U.val) y)
 

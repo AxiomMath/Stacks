@@ -295,7 +295,7 @@ private lemma cotangentComplexEquivAway_toLinearMap :
       (localizationAway T g).toExtension.cotangentComplex := by
   refine (basisCotangentAway T g).ext fun i ↦ ?_
   obtain ⟨⟩ := i
-  rw [LinearEquiv.coe_coe, cotangentComplexEquivAway, Module.Basis.equiv_apply,
+  rw [LinearEquiv.coe_toLinearMap, cotangentComplexEquivAway, Module.Basis.equiv_apply,
     Module.Basis.unitsSMul_apply, Units.smul_def, IsUnit.unit_spec, basisCotangentAway_apply,
     cotangentComplex_cMulXSubOneCotangent]
 
@@ -390,7 +390,7 @@ private lemma shearMap_cotangentComplex (b : (localizationAway T g).toExtension.
       (cotangentSpaceCompEquiv g P
         (((localizationAway T g).comp P).toExtension.cotangentComplex
           ((cotangentCompEquiv g P).symm (LinearMap.inr T _ _ b)))).1 := by
-  simp only [shearMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [shearMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.fst_apply, cotangentComplexEquivAway_symm_cotangentComplex]
 
 /-- The `Ω_{B[x]/B} ⊗ B_g`-component of the differential of `NL(β)` is the differential of
@@ -403,7 +403,7 @@ private lemma snd_cotangentSpaceCompEquiv_cotangentComplex
         (Extension.Cotangent.map ((localizationAway T g).ofComp P).toExtensionHom z) := by
   have h := DFunLike.congr_fun (snd_comp_cotangentSpaceCompEquiv g P)
     (((localizationAway T g).comp P).toExtension.cotangentComplex z)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.snd_apply] at h
   rw [h, Extension.CotangentSpace.map_cotangentComplex]
 
@@ -488,7 +488,7 @@ private lemma cotangentSpaceCompEquivShear_comp_cotangentComplex :
           (localizationAway T g).toExtension.cotangentComplex ∘ₗ
         (cotangentCompEquiv g P).toLinearMap := by
   refine LinearMap.ext fun z ↦ ?_
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     cotangentSpaceCompEquivShear_apply, cotangentSpaceCompEquiv_cotangentComplex,
     transvection_apply, LinearMap.neg_apply, add_neg_cancel_right, LinearMap.prodMap_apply]
 
@@ -740,13 +740,13 @@ private noncomputable def ofProdOfBijective (dA : A₁ →ₗ[T] A₀) (dD : D�
       rw [sub_eq_iff_eq_add]
       refine e.injective ?_
       simp only [LinearMap.comp_apply, LinearMap.inl_apply, LinearMap.fst_apply,
-        LinearMap.snd_apply, LinearMap.inr_apply, LinearEquiv.coe_coe, map_add,
+        LinearMap.snd_apply, LinearMap.inr_apply, LinearEquiv.coe_toLinearMap, map_add,
         LinearEquiv.apply_symm_apply, hdC, hsymm, Prod.mk_add_mk, zero_add, add_zero]
     sub_comp₀' := fun x ↦ by
       rw [sub_eq_iff_eq_add]
       refine e'.injective ?_
       simp only [LinearMap.comp_apply, LinearMap.inl_apply, LinearMap.fst_apply,
-        LinearMap.snd_apply, LinearMap.inr_apply, LinearEquiv.coe_coe, map_add, hdC,
+        LinearMap.snd_apply, LinearMap.inr_apply, LinearEquiv.coe_toLinearMap, map_add, hdC,
         LinearEquiv.apply_symm_apply, map_zero, happly, Prod.mk_add_mk, zero_add,
         add_zero] }
 
@@ -942,7 +942,8 @@ public theorem exists_homotopyEquiv_liftBaseChange_of_isLocalizationAway
   have hE₁ (a : T) (m : P.toExtension.Cotangent) :
       E.f₁ (a ⊗ₜ m) = a • Extension.Cotangent.map ψ m := by
     have h := DFunLike.congr_fun he (a ⊗ₜ m)
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearMap.inl_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      LinearMap.inl_apply,
       LinearMap.liftBaseChange_tmul] at h
     change Extension.Cotangent.map _ (e.symm (a ⊗ₜ m, 0)) = _
     rw [h, map_smul]
@@ -952,7 +953,8 @@ public theorem exists_homotopyEquiv_liftBaseChange_of_isLocalizationAway
   have hE₀ (a : T) (m : P.toExtension.CotangentSpace) :
       E.f₀ (a ⊗ₜ m) = a • Extension.CotangentSpace.map ψ m := by
     have h := DFunLike.congr_fun he' (a ⊗ₜ m)
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearMap.inl_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      LinearMap.inl_apply,
       LinearMap.liftBaseChange_tmul] at h
     change Extension.CotangentSpace.map _ (e'.symm (a ⊗ₜ m, 0)) = _
     rw [h, map_smul]
@@ -1091,7 +1093,7 @@ public theorem naiveCotangentComplex_localizationAway
         algebraMap S T g • (localizationAway T g).cotangentSpaceBasis () := by
       rw [basisCotangentAway_apply]
       exact cotangentComplex_cMulXSubOneCotangent g
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, hdK, map_smul,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, hdK, map_smul,
       LinearMap.smul_apply, LinearMap.id_apply]
     simp [u, v]
   obtain ⟨e, e', hd, he, -, he', -⟩ :=
@@ -1114,7 +1116,7 @@ public theorem naiveCotangentComplex_localizationAway
   · refine LinearMap.ext fun z ↦ ?_
     have h1 := DFunLike.congr_fun hd z
     have h2 := DFunLike.congr_fun hv (e z).2
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearMap.prodMap_apply] at h1 h2 ⊢
     simp only [LinearEquiv.trans_apply, LinearEquiv.prodCongr_apply, LinearEquiv.refl_apply, h1,
       h2]
@@ -1203,7 +1205,7 @@ theorem twoTerm_homotopyEquiv_of_bijective
   let e₀ : V ≃ₗ[B] V' := LinearEquiv.ofBijective φ₀ hφ₀
   refine ⟨(e₁.symm : C' →ₗ[B] C), (e₀.symm : V' →ₗ[B] V), 0, 0, hchain, ?_, ?_, ?_, ?_, ?_⟩
   · ext x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [LinearEquiv.eq_symm_apply]
     simpa [e₁, e₀] using (LinearMap.congr_fun hchain (e₁.symm x)).symm
   · simpa [sub_eq_zero] using LinearMap.ext e₁.symm_apply_apply

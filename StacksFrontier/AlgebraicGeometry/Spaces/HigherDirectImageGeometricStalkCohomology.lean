@@ -43,8 +43,8 @@ part (2) (`AlgebraicGeometry.Space.cohomologyFlatBaseChangeEquiv`).
 
 ## Implementation notes
 
-`AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv` is irreducible, and the linear
-structure of the composite is assembled by the generic
+`AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv` is sealed with `@[no_expose]`, and
+the linear structure of the composite is assembled by the generic
 `ModuleCat.restrictScalarsSemilinearCompositeEquiv` rather than proved on the concrete terms:
 checking the semilinearity there makes the elaborator compare the ring structures on the
 functions of `Spec A` through `Scheme.ΓSpecIso`, which does not terminate in practice.
@@ -101,12 +101,24 @@ abbrev geometricBaseChangeRingHom :
     geometricBaseChange f y hY ⟶ schemeSpace (etaleLocalRingSpecObject (y := y) hY))).comp
     (Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).inv.hom
 
-/-- The functions on `Spec A` are the étale local ring `𝒪_{Y, ȳ}`. -/
-noncomputable irreducible_def etaleLocalRingSpecFunctionsEquiv :
+/-- The functions on `Spec A` are the étale local ring `𝒪_{Y, ȳ}`. Its body is not exported
+(`@[no_expose]`); `etaleLocalRingSpecFunctionsEquiv_def` is the defining equation. -/
+@[no_expose]
+noncomputable def etaleLocalRingSpecFunctionsEquiv :
     Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) ≃+*
       etaleLocalRing B S hS Y.obj y :=
   (Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).commRingCatIsoToRingEquiv.trans
     (etaleLocalRingModelEquiv Y y)
+
+/-- The defining equation of `AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv`:
+`Scheme.ΓSpecIso` followed by the identification of the model with `𝒪_{Y, ȳ}`. -/
+theorem etaleLocalRingSpecFunctionsEquiv_def :
+    etaleLocalRingSpecFunctionsEquiv y hY =
+      ((Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).commRingCatIsoToRingEquiv.trans
+          (etaleLocalRingModelEquiv Y y) :
+        Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) ≃+*
+          etaleLocalRing B S hS Y.obj y) :=
+  (rfl)
 
 /-- Under `etaleLocalRingSpecFunctionsEquiv`, the pullback of a function `a` on the chosen affine
 étale neighbourhood of `ȳ` to `Spec A` is the germ of `a` in the étale local ring `𝒪_{Y, ȳ}`. -/
@@ -188,7 +200,7 @@ def geometricStalkCohomologyLinearEquiv (hfqc : IsQuasiCompact B S hS f.hom)
     ((BigFppfOver.toScheme B S hS).map (etaleLocalRingSpecToChart (y := y) hY)).appTop.hom.toAlgebra
   let θ : Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) ≃ₐ[
       Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] etaleLocalRing B S hS Y.obj y :=
-    AlgEquiv.ofRingEquiv (f := etaleLocalRingSpecFunctionsEquiv y hY)
+    AlgEquiv.ofCommutes (etaleLocalRingSpecFunctionsEquiv y hY)
       fun a => etaleLocalRingSpecFunctionsEquiv_appTop y hY a
   let H := cohomologyRes (baseFunctionsToGlobalSections B S hS (geometricChartProjection f y)) p
     ((chartBaseChangeModulePullback B S hS f N.chart).obj F)
@@ -206,7 +218,7 @@ def geometricStalkCohomologyLinearEquiv (hfqc : IsQuasiCompact B S hS f.hom)
   ModuleCat.restrictScalarsSemilinearCompositeEquiv
     (etaleLocalRingSpecFunctionsEquiv y hY).toRingHom e₄ e₃.toAddEquiv
     (fun r x => (AlgEquiv.rTensor_smul θ r x).trans (congrArg (· • _)
-      (by simp only [θ, AlgEquiv.ofRingEquiv_apply]; rfl))) e₂ e₁
+      (by simp only [θ, AlgEquiv.ofCommutes_apply]; rfl))) e₂ e₁
 
 end AlgebraicGeometry.Space
 

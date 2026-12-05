@@ -234,7 +234,7 @@ theorem coe_twistChartEquivTwistSections_chartMul (R : Type u) [CommRing R] (n :
         LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R))
         = laurentFrac R n s (k : Fin (n + 1) → ℤ) := by
       simp only [twistSectionsBasis, Module.Basis.coe_mk]
-    simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.coe_restrictScalars, LinearMap.lsmul_apply]
     rw [coe_twistChartEquivTwistSections_laurentMul_single R n s f.property hde k.property _ hw, hb]
   exact DFunLike.congr_fun key z

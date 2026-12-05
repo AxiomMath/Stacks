@@ -129,7 +129,8 @@ lemma compactificationInterior_lift_essSurj (S : Scheme.{u}) :
   constructor
   intro Y
   rcases Y.property with ⟨X, ⟨e⟩⟩
-  exact ⟨(interiorIsomorphisms S).Q.obj X, ⟨(IsCompactifyable S).isoMk e.symm⟩⟩
+  exact ⟨(interiorIsomorphisms S).Q.obj X,
+    ⟨(compactificationInteriorFacIso S).app X ≪≫ (IsCompactifyable S).isoMk e.symm⟩⟩
 
 /-- The compactification refining a compactification by the equalizer of two parallel
 morphisms of ambient schemes out of it. -/
@@ -255,9 +256,10 @@ lemma localizedInteriorLift_faithful (S : Scheme.{u}) :
   let L := Localization.Construction.lift F (compactificationInterior_inverts S)
   refine ⟨?_⟩
   intro A B a b hab
-  rcases A with ⟨⟨A⟩⟩
-  rcases B with ⟨⟨B⟩⟩
-  change W.Q.obj A ⟶ W.Q.obj B at a b
+  obtain ⟨A, rfl⟩ : ∃ A₀, W.Q.obj A₀ = A :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply W A⟩
+  obtain ⟨B, rfl⟩ : ∃ B₀, W.Q.obj B₀ = B :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply W B⟩
   let gs : Fin 2 → (W.Q.obj A ⟶ W.Q.obj B) := fun i => if i = 0 then a else b
   obtain ⟨Z, s, hs, n, hn⟩ := Localization.exists_common_rightFraction W gs
   let φ : W.RightFraction A B := MorphismProperty.RightFraction.mk s hs (n 0)
@@ -367,9 +369,10 @@ lemma localizedInteriorLift_full (S : Scheme.{u})
   let η := compactificationInteriorFacIso S
   refine ⟨?_⟩
   intro X Y f
-  rcases X with ⟨⟨A⟩⟩
-  rcases Y with ⟨⟨B⟩⟩
-  change L.obj (W.Q.obj A) ⟶ L.obj (W.Q.obj B) at f
+  obtain ⟨A, rfl⟩ : ∃ A, W.Q.obj A = X :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply W X⟩
+  obtain ⟨B, rfl⟩ : ∃ B, W.Q.obj B = Y :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply W Y⟩
   let fbar : F.obj A ⟶ F.obj B := η.inv.app A ≫ f ≫ η.hom.app B
   let f₀ : A.obj.left ⟶ B.obj.left := fbar.hom
   obtain ⟨C, u, v, hu, hv⟩ := compactification_lift_of_interior_hom S A B f₀

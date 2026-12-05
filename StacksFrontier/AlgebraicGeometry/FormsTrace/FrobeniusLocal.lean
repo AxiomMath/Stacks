@@ -1,6 +1,5 @@
 module
 
-public import StacksFrontier.AlgebraicGeometry.Descent.AssociatedModule.BigSiteNotExact
 public import StacksFrontier.AlgebraicGeometry.FormsTrace.FrobeniusChart
 public import StacksFrontier.AlgebraicGeometry.FormsTrace.RelativeTrace
 public import StacksFrontier.AlgebraicGeometry.Pushout.FlatSectionsDescent
@@ -92,9 +91,6 @@ theorem specExpand_app_specCoord (O : (Spec (.of (UnivRing.{u} d))).Opens) (i : 
   rw [← h2, map_pow]
   rfl
 
-/-- `ℤ` lifted to any universe is a domain. -/
-alias isDomain_uLift_int := AssociatedModuleNotExact.isDomain_uliftInt
-
 /-- **The universal value of the trace on `x^{p-1} dx`.** On a nonempty framed open `O` of
 `Spec ℤ[x_1, …, x_d]` for the universal Frobenius `x_i ↦ x_i ^ p`, the trace on forms sends
 `x₁^{p-1} ⋯ x_d^{p-1} dx₁ ∧ ⋯ ∧ dx_d` to `dy₁ ∧ ⋯ ∧ dy_d`, where `y_i = x_i ^ p` are the
@@ -118,7 +114,6 @@ theorem frameTrace_specExpand (hp : p ≠ 0) {O : (Spec (.of (UnivRing.{u} d))).
   obtain ⟨b⟩ := happ
   have := Module.Finite.of_basis b
   have := Module.Free.of_basis b
-  have := isDomain_uLift_int.{u}
   -- the sections over `O` form a domain in which `p ^ d ≠ 0`
   have hne : (((p ^ d : ℕ)) : Γ(Spec (.of (UnivRing.{u} d)), O)) ≠ 0 := by
     intro h
@@ -137,7 +132,7 @@ theorem frameTrace_specExpand (hp : p ≠ 0) {O : (Spec (.of (UnivRing.{u} d))).
       ((Scheme.ΓSpecIso (.of (UnivRing.{u} d))).inv.hom.comp
         (MvPolynomial.mapEquiv (ULift.{u} (Fin d)) ULift.ringEquiv.symm).toRingHom)
   let φ : MvPolynomial (ULift.{u} (Fin d)) ℤ →ₐ[ℤ] Γ(Spec (.of (UnivRing.{u} d)), O) :=
-    ⟨φ₀, fun r => by simp⟩
+    { φ₀ with commutes' r := by simp }
   have hres : ((Spec (.of (UnivRing.{u} d))).presheaf.map (homOfLE (le_top : O ≤ ⊤)).op).hom.Etale
       := by
     have h := HasRingHomProperty.appLE (P := @Etale) (f := 𝟙 (Spec (.of (UnivRing.{u} d))))
@@ -265,7 +260,7 @@ theorem exists_basis_kaehler_of_etale_chart (hWV : W ≤ g ⁻¹ᵁ V) (hV : IsA
     rw [← this]
     simp only [ψ, θ, κ, RingHom.comp_apply, MvPolynomial.eval₂Hom_C]
   let φ : MvPolynomial n Γ(S, V) →ₐ[Γ(S, V)] Γ(T, W.ι ''ᵁ U₀) :=
-    ⟨ψ, fun r => by rw [MvPolynomial.algebraMap_eq]; exact hC r⟩
+    { ψ with commutes' r := by rw [MvPolynomial.algebraMap_eq]; exact hC r }
   obtain ⟨b, hb⟩ := exists_basis_kaehler_of_etale (Λ := Γ(S, V)) (A := Γ(T, W.ι ''ᵁ U₀)) (ι := n)
     φ hψ
   refine ⟨b, fun i => ?_⟩

@@ -40,7 +40,6 @@ variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃} [Category.{v�
 section CondThree
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- Transport `IsHomLift` along an equality of base morphisms. -/
 lemma c3_homLift_of_eq {A B : Type*} [Category A] [Category B] (r : A ⥤ B) {W V : B}
     {n m : W ⟶ V} {b₁ b₂ : A} {φ : b₁ ⟶ b₂} (h : r.IsHomLift n φ) (hnm : n = m) :
@@ -493,6 +492,7 @@ noncomputable def c3_gl (hζg : c3_Compat p q D ζ) (heq : ε ≫ h₁ = ε' ≫
     (c3_tau p q D ζ hζc h₁ hh₁ ε m hm ≫ Fiber.fiberInclusion.map (D.iso hh₁ hh₂ m m' hcomm).hom)
     (c3_tau p q D ζ hζc h₂ hh₂ ε' m' hm') inferInstance inferInstance
 
+-- for the statement of the `_assoc` lemma that `@[reassoc]` generates
 @[reassoc]
 lemma c3_gl_fac (hζg : c3_Compat p q D ζ) (heq : ε ≫ h₁ = ε' ≫ h₂) :
     Fiber.fiberInclusion.map (c3_gl p q D ζ hζc h₁ hh₁ h₂ hh₂ ε ε' m hm m' hm' hcomm hζg heq).hom ≫

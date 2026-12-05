@@ -64,7 +64,7 @@ theorem exists_iso_of_functionFieldEquiv (F : Type u) [Field F] {Y Y' : Scheme.{
   let e' : V.toScheme.functionField ≃ₐ[F] V'.toScheme.functionField := by
     let := functionFieldAlgebra F s
     let := functionFieldAlgebra F s'
-    refine AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun a => ?_
+    refine AlgEquiv.ofCommutes e.toRingEquiv fun a => ?_
     have h1 : (varietyFunctionFieldAlgebra V).algebraMap a =
         (functionFieldAlgebra F s).algebraMap a := by rw [hV]; rfl
     have h2 : (varietyFunctionFieldAlgebra V').algebraMap a =

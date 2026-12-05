@@ -34,8 +34,8 @@ noncomputable def ringEquivEnd : End X ≃+* End (F.obj X) where
 noncomputable def algEquivEnd (R : Type*) [CommSemiring R] [CategoryTheory.Linear R C]
     [CategoryTheory.Linear R D] [F.Linear R] : End X ≃ₐ[R] End (F.obj X) where
   __ := hF.ringEquivEnd X
-  commutes' r := by
+  map_smul' r f := by
     ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    simp
 
 end CategoryTheory.Functor.FullyFaithful

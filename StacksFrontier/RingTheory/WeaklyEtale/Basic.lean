@@ -4,11 +4,6 @@ public import Mathlib.RingTheory.Etale.Weakly
 
 @[expose] public section
 
--- Required by the `ULift` transport steps in `MulFlat.ulift_iff` and
--- `MulFlat.trans`: without it the rewrites there fail on the `ULift.algebra'`
--- instance, which is only reducibly equal to the one inferred.
-set_option backward.isDefEq.respectTransparency false
-
 universe u₁ u₂ u₃
 
 /-!
@@ -84,6 +79,7 @@ theorem MulFlat.ulift_iff {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] 
   exact RingHom.Flat.comp_iff_of_bijective_right (Equiv.bijective _)
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra ULift.algebra' in
+set_option backward.isDefEq.respectTransparency false in
 /-- If the multiplication maps `μ_{B/A}` and `μ_{C/B}` are both flat, then the
 multiplication map `μ_{C/A}` of the composite `A → C` is flat. -/
 theorem MulFlat.trans (A : Type u₁) (B : Type u₂) (C : Type u₃) [CommRing A] [CommRing B]

@@ -179,7 +179,7 @@ noncomputable def rebaseArtinianHomCanonical
   have hring : (f.hom.toRingHom.comp gB) = gC :=
     congrArg CommRingCat.Hom.hom hnat
   refine {
-    hom := AlgHom.mk f.hom.toRingHom (fun r => ?_)
+    hom := { f.hom.toRingHom with commutes' := fun r => ?_ }
     isLocal := f.isLocal
     residue_comm := f.residue_comm }
   change f.hom.toRingHom (gB r) = gC r
@@ -456,10 +456,11 @@ noncomputable def rebaseDeformationMorphism
     b.algebra iΛ iΛ' hiΛ' hclosed xB hxB
   have hring : m.ringHom.hom.toRingHom.comp ga = gb := by
     rwa [← hga, ← hgb]
-  let ringMap : A' →ₐ[Λ'] B' := AlgHom.mk m.ringHom.hom.toRingHom (by
-    intro r
-    change m.ringHom.hom.toRingHom (ga r) = gb r
-    exact congrArg (fun f : Λ' →+* b.algebra => f r) hring)
+  let ringMap : A' →ₐ[Λ'] B' := { m.ringHom.hom.toRingHom with
+    commutes' := by
+      intro r
+      change m.ringHom.hom.toRingHom (ga r) = gb r
+      exact congrArg (fun f : Λ' →+* b.algebra => f r) hring }
   have haDom := rebaseDeformationObject_base_dom
     iΛ iΛ' hiΛ' q x₀ hx₀ hx₀' a
   have hbDom := rebaseDeformationObject_base_dom

@@ -317,9 +317,9 @@ theorem terminalIndex_op_comp {y : 𝒴} {t : CostructuredArrow (c ⋙ F) y} (ht
   have hw : c.map β.right.unop ≫ k.hom.unop = k'.hom.unop :=
     congrArg Quiver.Hom.unop (StructuredArrow.w β)
   have h := congrArg CommaMorphism.left (ht.hom_ext
-    (CostructuredArrow.homMk (S := c ⋙ F) (f := CostructuredArrow.mk (Y := k'.right.unop)
+    (CostructuredArrow.homMk (S := c ⋙ F) (f' := CostructuredArrow.mk (Y := k'.right.unop)
         (F.map k'.hom.unop ≫ j.hom.unop))
-      (f' := CostructuredArrow.mk (Y := k.right.unop) (F.map k.hom.unop ≫ j.hom.unop))
+      (f := CostructuredArrow.mk (Y := k.right.unop) (F.map k.hom.unop ≫ j.hom.unop))
       β.right.unop (by
         change F.map (c.map β.right.unop) ≫ F.map k.hom.unop ≫ j.hom.unop =
           F.map k'.hom.unop ≫ j.hom.unop
@@ -331,8 +331,8 @@ theorem terminalIndex_mk_id {y : 𝒴} {t : CostructuredArrow (c ⋙ F) y} (ht :
     terminalIndex ht (StructuredArrow.mk (Y := op (c.obj t.left)) t.hom.op)
       (StructuredArrow.mk (𝟙 (c.op.obj (op t.left)))) = 𝟙 t.left := by
   have h := congrArg CommaMorphism.left (ht.hom_ext
-    (CostructuredArrow.homMk (S := c ⋙ F) (f := t)
-      (f' := CostructuredArrow.mk (Y := t.left) (F.map (𝟙 (c.obj t.left)) ≫ t.hom))
+    (CostructuredArrow.homMk (S := c ⋙ F) (f' := t)
+      (f := CostructuredArrow.mk (Y := t.left) (F.map (𝟙 (c.obj t.left)) ≫ t.hom))
       (𝟙 t.left) (by simp) ≫ ht.from _) (𝟙 t))
   exact (Category.id_comp _).symm.trans h
 

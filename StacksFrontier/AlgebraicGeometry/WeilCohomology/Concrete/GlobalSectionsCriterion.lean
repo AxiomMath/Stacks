@@ -203,7 +203,8 @@ theorem h0Pairing_cupTw (X : (SmoothProjectiveScheme k).FullSubcategory) (d : �
     W.h0Pairing X d hX a
         (W.cupTw X 0 (2 * d) (2 * d) (zero_add _) 0 d d (zero_add _) (W.h0TwEquiv X c) v) =
       W.h0Pairing X d hX (a * c) v := by
-  simp only [h0Pairing, LinearMap.compl₁₂_apply, LinearEquiv.coe_coe, LinearEquiv.refl_apply]
+  simp only [h0Pairing, LinearMap.compl₁₂_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.refl_apply]
   rw [pairingTw_apply, pairingTw_apply]
   congr 1
   apply (W.twCoord X _ _).injective

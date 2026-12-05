@@ -261,7 +261,8 @@ def regularEndEquiv :
 theorem regularEndEquiv_apply (a : A.A) :
     regularEndEquiv A hA a = End.of ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).map
       (regularMulLeft A (degreeZeroCocycle A hA a))) := by
-  simp only [regularEndEquiv, Equiv.trans_apply, regularMulLeft, Functor.map_comp]
+  simp only [regularEndEquiv, Equiv.trans_apply, Iso.homCongr_apply, Iso.refl_inv,
+    Category.id_comp, regularMulLeft, Functor.map_comp]
   rfl
 
 /-- **`A` is the endomorphism `R`-algebra of the regular module in `D(A, d)`**, for an algebra

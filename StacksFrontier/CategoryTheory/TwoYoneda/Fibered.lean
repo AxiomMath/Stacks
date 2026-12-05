@@ -39,11 +39,7 @@ Dictionary between the Stacks Project and Mathlib:
 
 @[expose] public section
 
--- Load-bearing: the `eqToHom` casts produced by `Functor.congr_obj`/`congr_hom` mention
--- `(Over.forget U).obj x`, which is only reducibly equal to `x.left`, and the
--- `IsHomLift`/`Fiber.homMk` API compares such casts up to definitional unfolding.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ u₁ u₂

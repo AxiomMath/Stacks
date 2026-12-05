@@ -196,7 +196,7 @@ theorem finrank_grade_projectiveLineObj_le
     (W.twCoord X (2 * ((1 : ℕ) : ℤ) - i) ((1 : ℕ) : ℤ)).toLinearMap)
     (kunnethComponentTw_diagonal_eq_sum (X := X) (d := 1) hBa i e)
   rw [map_twCoord_kunnethComponentTw, map_sum] at hsum
-  simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe] at hsum
+  simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap] at hsum
   change kunnethComponent X hBa i _ ((W.twCoord _ _ _ (diagonalClassProjectiveLine W) :
     W.H (SmoothProjectiveScheme.prod X X))) = _ at hsum
   rw [hΔ, map_add, Submodule.coe_add, twCoord_pullTw, twCoord_pullTw, coe_pullDeg, coe_pullDeg,

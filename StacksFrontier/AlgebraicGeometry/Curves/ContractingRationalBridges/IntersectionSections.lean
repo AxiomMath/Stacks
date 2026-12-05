@@ -113,8 +113,7 @@ theorem exists_fin_algEquiv_pi_of_etale
     simp only [algKA, RingHom.algebraMap_toAlgebra, RingHom.comp_apply, Pi.evalRingHom_apply,
       RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
   let eK : L ≃ₐ[K] (∀ i, A i) :=
-    { __ := e.toRingEquiv
-      commutes' := fun c => funext fun i => (hmapA i c).symm }
+    AlgEquiv.ofCommutes e.toRingEquiv fun c => funext fun i => (hmapA i c).symm
   have htower : ∀ i, IsScalarTower k K (A i) := fun i =>
     IsScalarTower.of_algebraMap_eq fun x => by
       have h1 : algebraMap k (A i) x = e (algebraMap k L x) i := by
@@ -169,7 +168,7 @@ theorem isField_and_isSeparable_or_algEquiv_prod_of_etale_of_finrank_eq_two
       { __ := Equiv.piUnique Ki
         map_mul' := fun _ _ => rfl
         map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+        map_smul' := fun _ _ => rfl }
     exact Or.inl ⟨MulEquiv.isField (Field.toIsField (Ki default)) (eK.trans eU).toMulEquiv,
       AlgEquiv.Algebra.isSeparable (eK.trans eU).symm⟩
   · have hsum2 : Module.finrank K (Ki 0) + Module.finrank K (Ki 1) = 2 :=
@@ -186,8 +185,7 @@ theorem isField_and_isSeparable_or_algEquiv_prod_of_etale_of_finrank_eq_two
     let eqi : ∀ i, Ki i ≃ₐ[K] K := fun i =>
       (AlgEquiv.ofBijective (Algebra.ofId K (Ki i)) (hbijA i)).symm
     let ePair : (∀ _ : Fin 2, K) ≃ₐ[K] K × K :=
-      { __ := RingEquiv.piFinTwo fun _ => K
-        commutes' := fun _ => rfl }
+      AlgEquiv.ofCommutes (RingEquiv.piFinTwo fun _ => K) fun _ => rfl
     exact Or.inr ⟨(eK.trans (AlgEquiv.piCongrRight eqi)).trans ePair⟩
 
 /-! ### Auxiliary facts -/
@@ -285,15 +283,14 @@ theorem isTranscendentalSeparable_residueField_intersection_bridge
       ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))).appTop ≫
         (intersectionWithComplementaryCurve C).Γevaluation w).hom.toAlgebra
   exact Algebra.IsTranscendentalSeparable.of_algEquiv
-    { __ := RingEquiv.ofBijective
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective
         ((intersectionWithComplementaryCurveIdeal C).subschemeι.residueFieldMap w).hom
         (bijective_residueFieldMap_of_isClosedImmersion
-          (intersectionWithComplementaryCurveIdeal C).subschemeι w)
-      commutes' := fun r => by
-        simp only [algX, RingHom.algebraMap_toAlgebra,
-          CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Scheme.Hom.comp_appTop]
-        exact Scheme.Γevaluation_naturality_apply
-          (intersectionWithComplementaryCurveIdeal C).subschemeι w _ }
+          (intersectionWithComplementaryCurveIdeal C).subschemeι w)) fun r => by
+      simp only [algX, RingHom.algebraMap_toAlgebra,
+        CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Scheme.Hom.comp_appTop]
+      exact Scheme.Γevaluation_naturality_apply
+        (intersectionWithComplementaryCurveIdeal C).subschemeι w _)
 
 /-- **The intersection of a rational bridge with the closure of its complement is geometrically
 reduced over the base field.** Its local ring at each point is a field, equal to its own residue

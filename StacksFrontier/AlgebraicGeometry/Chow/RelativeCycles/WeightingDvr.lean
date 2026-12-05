@@ -88,8 +88,8 @@ private theorem relativeCycleWeightDvrFinInsepDegree_eq {T U V : Scheme.{u}} (k 
     ⟨(k.residueFieldMap t).hom.injective,
       relativeCycleWeightDvrSurjective_residueFieldMap k t⟩
   let e : U.residueField (k t) ≃ₐ[V.residueField ((k ≫ π) t)] T.residueField t :=
-    { RingEquiv.ofBijective (k.residueFieldMap t).hom hbij with
-      commutes' := fun r ↦ (CommRingCat.comp_apply _ _ r).symm }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (k.residueFieldMap t).hom hbij)
+      fun r ↦ (CommRingCat.comp_apply (π.residueFieldMap (k t)) (k.residueFieldMap t) r).symm
   exact congrArg _ (Field.finInsepDegree_eq_of_equiv _ _ _ e.symm)
 
 /-- The length of the local fibre ring at a point is the length of the local ring of the

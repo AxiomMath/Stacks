@@ -229,7 +229,10 @@ theorem edsRestrictCoefficientExt_symm_naturality (f : X ⟶ Y)
       (edsRestrictCoefficientExt hsq f G E N hN i).symm e ≫
         (DerivedCategory.Q.map ((tensorPullbackComplex f G).map q))⟦i⟧' :=
   AddEquiv.symm_apply_eq_of_apply_eq (edsRestrictCoefficientExt hsq f G E N hN i)
-    (edsRestrictCoefficientExt hsq f G E N' hN' i) _ _
+    (edsRestrictCoefficientExt hsq f G E N' hN' i)
+    (· ≫ (DerivedCategory.Q.map ((tensorPullbackComplex f G).map q))⟦i⟧')
+    (· ≫ (DerivedCategory.Q.map ((tensorPullbackComplex (edsEtaleHom B S hS hsq ≫ f)
+      ((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G)).map q))⟦i⟧')
     (fun x => edsRestrictCoefficientExtHom_naturality hsq f G E q i x) e
 
 /-- **The inverse of the restriction is compatible with the boundary maps.** -/

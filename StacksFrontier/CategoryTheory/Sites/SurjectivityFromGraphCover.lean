@@ -2,6 +2,7 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
 public import Mathlib.Algebra.Category.Grp.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Surjectivity of a comparison map from a cover by graphs

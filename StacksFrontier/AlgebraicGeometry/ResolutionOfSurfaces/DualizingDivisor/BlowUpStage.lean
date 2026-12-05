@@ -103,7 +103,7 @@ theorem hasTrivialTwistedInverseImage_blowUpToBase {W : Scheme.{u}} [IsNoetheria
   obtain ⟨ψ⟩ := nonempty_iso_unit_of_pullback_iso_of_blowUp I hI hO S.A S.dimension_two e h sq L
     eL₁ eL₂
   exact ⟨φK ≪≫ (ObjectProperty.fullyFaithfulι _).preimageIso
-    ((DerivedCategory.singleFunctor _ 0).mapIso ψ)⟩
+    ((DerivedCategory.singleFunctor (blowUp I).Modules 0).mapIso ψ)⟩
 
 end AlgebraicGeometry.DualizingDivisor
 

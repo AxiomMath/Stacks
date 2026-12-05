@@ -4,6 +4,7 @@ import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.Tactic.ENatToNat
 
 import StacksFrontier.RingTheory.Etale.ResidueFieldExtension
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 public import StacksFrontier.RingTheory.Module.LocallyFree.FiniteProjective
 public import StacksFrontier.RingTheory.Smooth.JacobianCriterion
 import StacksCore.Tactic.EgaSgaAttribute

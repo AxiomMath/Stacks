@@ -51,22 +51,9 @@ open CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
-universe u v w z
+universe u v w
 
 namespace Dualizing
-
-
-private theorem subsingleton_of_faithfullyFlat_tensor_subsingleton
-    {A : Type u} {B : Type w} [CommRing A] [CommRing B]
-    [Algebra A B] [Module.FaithfullyFlat A B]
-    (M : Type z) [AddCommGroup M] [Module A M]
-    (hM : Subsingleton (TensorProduct A B M)) : Subsingleton M := by
-  let z : M →ₗ[A] M := 0
-  have hz : Function.Bijective (z.lTensor B) :=
-    ⟨fun _ _ _ => Subsingleton.elim _ _, fun _ => ⟨0, Subsingleton.elim _ _⟩⟩
-  have hz' : Function.Bijective z :=
-    (Module.FaithfullyFlat.lTensor_bijective_iff_bijective (R := A) (M := B) (f := z)).1 hz
-  exact ⟨fun x y => hz'.1 (show z x = z y by rfl)⟩
 
 
 private noncomputable def derivedExtensionScalars_homologyIso
@@ -97,7 +84,7 @@ private theorem isZero_homology_of_faithfullyFlat
       ((DerivedCategory.homologyFunctor (ModuleCat.{max v u w} A) i).obj K))) :=
     IsZero.of_iso h ((derivedExtensionScalars_homologyIso.{u, v, w} f hf.flat K i).symm)
   exact ModuleCat.isZero_iff_subsingleton.mpr
-    (subsingleton_of_faithfullyFlat_tensor_subsingleton (A := A) (B := B) _
+    ((Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right A B).mp
       (ModuleCat.isZero_iff_subsingleton.mp htensor))
 
 private theorem baseChange_isGE_reflects

@@ -159,7 +159,7 @@ theorem dvd_ramificationIdx_of_pow_eq
     (h : s ^ p = algebraMap A E π ^ d * V)
     (m : Ideal (integralClosure A E)) (hm : m.IsMaximal)
     [hOver : m.LiesOver (IsLocalRing.maximalIdeal A)] :
-    p ∣ Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m := by
+    p ∣ m.ramificationIdx A := by
   let B := integralClosure A E
   let mA := IsLocalRing.maximalIdeal A
   let : m.IsPrime := hm.isPrime
@@ -180,11 +180,10 @@ theorem dvd_ramificationIdx_of_pow_eq
   have hvπ : vA.intValuation π = WithZero.exp (-1 : ℤ) :=
     vA.intValuation_singleton hπ.ne_zero hπ.maximalIdeal_eq
   have hvπB : vB.valuation E (algebraMap A E π) =
-      WithZero.exp (-((mA.ramificationIdx' m : ℕ) : ℤ)) := by
+      WithZero.exp (-((m.ramificationIdx A : ℕ) : ℤ)) := by
     rw [IsScalarTower.algebraMap_apply A K E,
       ← IsDedekindDomain.HeightOneSpectrum.valuation_liesOver E vA vB,
-      IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, hvπ, ← WithZero.exp_nsmul,
-      Ideal.ramificationIdx'_eq_ramificationIdx mA m (IsDiscreteValuationRing.not_a_field A)]
+      IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, hvπ, ← WithZero.exp_nsmul]
     congr 1
     simp [vB]
   have hle : ∀ y : E, IsIntegral A y → vB.valuation E y ≤ 1 := by
@@ -199,7 +198,7 @@ theorem dvd_ramificationIdx_of_pow_eq
     have hne : vB.valuation E V ≠ 0 := (Valuation.ne_zero_iff _).mpr hV0
     exact le_antisymm h1 ((inv_le_one₀ (pos_iff_ne_zero.mpr hne)).mp h2)
   have hval : vB.valuation E s ^ p =
-      WithZero.exp (-(((mA.ramificationIdx' m * d : ℕ)) : ℤ)) := by
+      WithZero.exp (-(((m.ramificationIdx A * d : ℕ)) : ℤ)) := by
     rw [← map_pow, h, map_mul, map_pow, hvπB, hvV, mul_one, ← WithZero.exp_nsmul]
     congr 1
     push_cast
@@ -207,9 +206,9 @@ theorem dvd_ramificationIdx_of_pow_eq
     ring
   have hlog := congrArg WithZero.log hval
   rw [WithZero.log_pow, WithZero.log_exp] at hlog
-  have hdvd : (p : ℤ) ∣ ((mA.ramificationIdx' m * d : ℕ) : ℤ) :=
+  have hdvd : (p : ℤ) ∣ ((m.ramificationIdx A * d : ℕ) : ℤ) :=
     ⟨-(vB.valuation E s).log, by simp only [nsmul_eq_mul] at hlog; linear_combination hlog⟩
-  have hdvd' : p ∣ mA.ramificationIdx' m * d := by exact_mod_cast hdvd
+  have hdvd' : p ∣ m.ramificationIdx A * d := by exact_mod_cast hdvd
   exact hpd.dvd_of_dvd_mul_right hdvd'
 
 /-- `(ζ - 1) ^ (p - 1)` is associated to `p` for a primitive `p`-th root of unity `ζ` in a
@@ -402,16 +401,13 @@ theorem false_of_pow_eq_pow_mul (A K : Type*) [CommRing A] [IsDomain A]
     (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) m)).symm⟩
   let := hOver
   have hdvd := dvd_ramificationIdx_of_pow_eq A K K p d hpd π hπ s V hV hV' hV0 h m hm
-  have he : 0 < mA.ramificationIdx' m :=
-    Nat.pos_iff_ne_zero.mpr
-      (Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver m
-        (IsDiscreteValuationRing.not_a_field A))
-  have hle : mA.ramificationIdx' m ≤ 1 := by
+  have he : 0 < m.ramificationIdx A :=
+    Ideal.ramificationIdx_pos_of_isDedekindDomain' m (IsDiscreteValuationRing.not_a_field A)
+  have hle : m.ramificationIdx A ≤ 1 := by
     have h1 := (IsDiscreteValuationRing.ramificationIdx_and_inertiaDeg_le_finrank
       A K K m hm).1
-    rw [Module.finrank_self] at h1
-    rwa [Ideal.ramificationIdx'_eq_ramificationIdx mA m (IsDiscreteValuationRing.not_a_field A)]
-  have he1 : mA.ramificationIdx' m = 1 := by omega
+    rwa [Module.finrank_self] at h1
+  have he1 : m.ramificationIdx A = 1 := by omega
   rw [he1] at hdvd
   exact hp.one_lt.ne' (Nat.dvd_one.mp hdvd)
 

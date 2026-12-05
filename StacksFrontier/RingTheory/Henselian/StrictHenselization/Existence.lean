@@ -396,7 +396,7 @@ morphisms of pairs. -/
 private noncomputable def augPairsCocone : Cocone (pairsFunctor R L) where
   pt := CommAlgCat.of R L
   ι := { app := fun A => A.hom
-         naturality := fun A B u => by simpa using CostructuredArrow.w u }
+         naturality := fun A B u => by simp }
 
 /-- The **augmentation** `R^{sh} → L`, induced by the augmentations of the pairs. -/
 private noncomputable def aug : (augColimit R L : Type u) →ₐ[R] L :=

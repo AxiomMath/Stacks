@@ -318,7 +318,7 @@ theorem isIso_restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} �
           (Iy.map (𝟙 W)).left
         exact ht'
       have hd : (p.map delta).left = (p.map beta).left ≫ (p.map alpha).left :=
-        (congrArg Over.Hom.left (p.map_comp beta alpha)).trans (Over.comp_left _ _ _ _ _)
+        (congrArg Over.Hom.left (p.map_comp beta alpha)).trans (Over.comp_left _ _)
       have hconj : (p.map delta).left ≫ eY.hom.left = eT.hom.left :=
         (congrArg (· ≫ eY.hom.left) hd).trans (comp_comp_eq_of_conj hBeta hAlphaBase htriangle)
       have := isIso_left_hom_of_iso eY

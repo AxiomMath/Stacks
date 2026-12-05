@@ -83,7 +83,7 @@ def latticeModuleHom (ρ₁ ρ₂ : G →* GL (Fin r) ℤ_[ℓ]) (C : Matrix (Fi
         (latticeModuleEquiv ρ₂).toLinearMap.toAddMonoidHom)) fun g v => by
     apply (latticeModuleEquiv ρ₁).injective
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-      LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, Matrix.mulVecLin_apply,
+      LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, Matrix.mulVecLin_apply,
       latticeModule_of_smul, Matrix.mulVec_mulVec, hC]
 
 /-- The map `latticeModuleHom ρ₁ ρ₂ C hC` is multiplication by `C` on `ℤ_ℓ^r`. -/
@@ -217,7 +217,7 @@ def groupRingRestrictLatticeModuleEquiv (ρ : Γ →* GL (Fin r) ℤ_[ℓ]) (φ 
       apply (latticeModuleEquiv (ρ.comp φ)).injective
       rw [groupRingRestrict_of_smul]
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-        LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, AddEquiv.coe_toAddMonoidHom,
+        LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, AddEquiv.coe_toAddMonoidHom,
         AddEquiv.symm_apply_apply, latticeModule_of_smul]
       rfl)
     (groupRingLinearMap ((toGroupRingRestrict φ).toAddMonoidHom.comp
@@ -227,7 +227,7 @@ def groupRingRestrictLatticeModuleEquiv (ρ : Γ →* GL (Fin r) ℤ_[ℓ]) (φ 
       apply congrArg (toGroupRingRestrict φ)
       apply (latticeModuleEquiv ρ).injective
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-        LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, AddEquiv.coe_toAddMonoidHom,
+        LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, AddEquiv.coe_toAddMonoidHom,
         AddEquiv.symm_apply_apply, latticeModule_of_smul]
       rfl)
     (LinearMap.ext fun _ => rfl) (LinearMap.ext fun _ => rfl)

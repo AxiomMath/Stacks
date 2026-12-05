@@ -776,7 +776,6 @@ add_to_stacks 06KB "projection" CategoryTheory.Grothendieck.forget
 add_to_sga "4 I 8.3.2" "more general" CategoryTheory.Grothendieck.forget
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The canonical quotient map from the category of elements of the object
 functor to the Grothendieck construction of the evaluated groupoids. -/
 @[implicit_reducible, stacks 06KB "quotient morphism"]

@@ -115,8 +115,8 @@ public theorem exists_smooth_factorization_of_isIndSmoothAdicCompletion
       (Under.homMk (CommRingCat.ofHom ψ.toRingHom) (by ext x; exact ψ.commutes x))
   let : Algebra A E.right := E.hom.hom.toAlgebra
   refine ⟨E.right, inferInstance, inferInstance, hEsm,
-    ⟨g.right.hom, fun x => congr($(Under.w g).hom x)⟩,
-    ⟨hq.right.hom, fun x => congr($(Under.w hq).hom x)⟩, ?_⟩
+    { g.right.hom with commutes' x := congr($(Under.w g).hom x) },
+    { hq.right.hom with commutes' x := congr($(Under.w hq).hom x) }, ?_⟩
   refine AlgHom.ext fun x => ?_
   exact congr($(congrArg Under.Hom.right hgq).hom x)
 
@@ -219,12 +219,12 @@ public theorem exists_solution_of_henselianPair
   -- A section `A' → A` exists because `(A, I)` is henselian (Tag 09XI).
   have hIN : I ^ N ≤ I := Ideal.pow_le_self hN
   set ρ : A' →ₐ[A] A ⧸ I :=
-    ⟨(Ideal.Quotient.factor hIN).comp (e.symm.toRingHom.comp (Ideal.Quotient.mk J')), by
-      intro r
-      change (Ideal.Quotient.factor hIN) (e.symm (Ideal.Quotient.mk J' (algebraMap A A' r))) = _
-      rw [show Ideal.Quotient.mk J' (algebraMap A A' r) = qm (Ideal.Quotient.mk (I ^ N) r) from
-        (Ideal.quotientMap_mk).symm, ← hqme, e.symm_apply_apply, Ideal.Quotient.factor_mk]
-      rfl⟩ with hρdef
+    { (Ideal.Quotient.factor hIN).comp (e.symm.toRingHom.comp (Ideal.Quotient.mk J')) with
+      commutes' r := by
+        change (Ideal.Quotient.factor hIN) (e.symm (Ideal.Quotient.mk J' (algebraMap A A' r))) = _
+        rw [show Ideal.Quotient.mk J' (algebraMap A A' r) = qm (Ideal.Quotient.mk (I ^ N) r) from
+          (Ideal.quotientMap_mk).symm, ← hqme, e.symm_apply_apply, Ideal.Quotient.factor_mk]
+        rfl } with hρdef
   have hsec : ∀ (A'' : Type u) [CommRing A''] [Algebra A A''] [Algebra.Etale A A''],
       ∀ σ' : A'' →ₐ[A] A ⧸ I, ∃ τ : A'' →ₐ[A] A, (Ideal.Quotient.mkₐ A I).comp τ = σ' :=
     ((henselianPair_tfae.{u, u} A I).out 1 2).mp hAI

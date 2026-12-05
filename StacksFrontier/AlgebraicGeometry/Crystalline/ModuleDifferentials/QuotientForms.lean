@@ -32,7 +32,7 @@ The degree-one half is `Crystalline.differentialsQuotientEquiv` of
 `ModuleDifferentials/Functoriality.lean`, which says that `Ω_{(B ⧸ K)/A, δ̄}` is
 `Ω_{B/A, δ} ⧸ K · Ω_{B/A, δ}`; `isBaseChange_of_quotientLinearEquiv` reads such a quotient
 description as the statement that the reduction map is a base change.  The passage from degree
-one to degree `i` is `ExteriorAlgebra.exteriorPowerBaseChange`, and the cancellation of the two
+one to degree `i` is `exteriorPower.baseChangeEquiv`, and the cancellation of the two
 tensor products is `TensorProduct.AlgebraTensorModule.cancelBaseChange`.
 
 No flatness, no finiteness and no hypothesis on `i` appears.  In particular the route does not

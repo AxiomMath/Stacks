@@ -157,8 +157,6 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : Geome
   [IsNoetherian X.obj]
   (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis through the sheaf instances over `ZMod (ℓ ^ (n + 1))`-modules is deep
 /-- **The geometric Frobenius on the stalk of `ℱ_ρ` at a closed point `y` with finite residue
 field has the characteristic polynomial of `ρ(F_y)`**, where `F_y` is the geometric Frobenius
 element (the inverse of the arithmetic Frobenius element `FrobeniusData.element`) determined by
@@ -217,8 +215,6 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : Geome
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis through the sheaf instances over `ZMod (ℓ ^ (n + 1))`-modules is deep
 /-- **The geometric Frobenius `π_y^*` on the rational stalk of `ℱ_ρ` at a closed point `y` has the
 characteristic polynomial of `ρ(F_y)`**, for the geometric Frobenius elements
 `Stacks.EtaleCohomology.geometricFrobeniusFamily`. -/
@@ -229,8 +225,6 @@ public theorem charpoly_rationalStalkFrobenius_representationSheaf_eq (y : close
   have := finite_residueField f y.val y.property
   charpoly_rationalStalkFrobenius_representationSheaf B X x ρ hρ y _
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis through the sheaf instances over `ZMod (ℓ ^ (n + 1))`-modules is deep
 /-- **The geometric Frobenius on the stalk of the dual sheaf `ℱ_{ρ^∨}`**, the sheaf of the
 contragredient `ρ^∨`, has the dual characteristic polynomial of `ρ(F_y)`: its eigenvalues are the
 inverses of those of `π_y^*` on `ℱ_ρ`. -/

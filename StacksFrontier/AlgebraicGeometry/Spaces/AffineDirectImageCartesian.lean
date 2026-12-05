@@ -117,7 +117,8 @@ theorem Algebra.IsPushout.bijective_liftBaseChange_of_addEquiv
   have hfun : LinearMap.liftBaseChange Sr φ = E₂.symm.toLinearMap ∘ₗ
       LinearMap.liftBaseChange Sr φ' ∘ₗ C.toLinearMap :=
     TensorProduct.AlgebraTensorModule.ext fun s x => E₂.injective <| by
-      simp only [C, LinearMap.comp_apply, LinearMap.liftBaseChange_tmul, LinearEquiv.coe_coe,
+      simp only [C, LinearMap.comp_apply, LinearMap.liftBaseChange_tmul,
+        LinearEquiv.coe_toLinearMap,
         TensorProduct.AlgebraTensorModule.congr_tmul, LinearEquiv.apply_symm_apply, map_smul]
       change s • e₂ (φ x) = s • ψ (e₁ x)
       rw [hφ]

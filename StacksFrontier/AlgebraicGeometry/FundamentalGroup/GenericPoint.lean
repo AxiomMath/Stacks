@@ -59,7 +59,7 @@ def galoisToFundamentalGroup
     (X.fromSpecResidueField (genericPoint X))
     (algebraicClosureGeometricPoint
       (X.residueField (genericPoint X)) Ω)).comp
-    (ContinuousMonoidHom.toContinuousMonoidHom
+    (ContinuousMonoidHom.ofClass
       (galoisEquivEtaleFundamentalGroup
         (X.residueField (genericPoint X)) L Ω))
 

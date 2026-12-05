@@ -1430,8 +1430,11 @@ public theorem distinguished_extensionRestriction_triangle {X : TopCat.{u}}
       have := extensionRestriction_isRightDerivedFunctor O U
       have := extensionRestriction_isRightDerivedFunctor O V
       have := extensionRestriction_isRightDerivedFunctor O W
-      let K : CochainComplex (SheafOfModules.{u} O) ℤ := E.as.obj
-      have hE : DerivedCategory.Q.obj K = E := rfl
+      let K : CochainComplex (SheafOfModules.{u} O) ℤ :=
+        (Localization.Construction.objEquiv
+          (HomologicalComplex.quasiIso (SheafOfModules.{u} O) (ComplexShape.up ℤ))).symm E
+      have hE : DerivedCategory.Q.obj K = E :=
+        Localization.Construction.objEquiv_apply_symm_apply _ E
       clear_value K
       subst E
       let E := DerivedCategory.Q.obj K

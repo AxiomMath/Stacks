@@ -672,7 +672,7 @@ public theorem module_completion_pullback {R : Type u} [CommRing R] [IsNoetheria
     induction y using TensorProduct.inductionOn with
     | tmul s m =>
       have h1 : φ (eM (s ⊗ₜ[R] m)) = eN.symm (AdicCompletion.map J ψ (eM (s ⊗ₜ[R] m))) := rfl
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, h1, eN.apply_symm_apply, heMtmul,
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h1, eN.apply_symm_apply, heMtmul,
         map_smul, AdicCompletion.map_of, LinearMap.baseChange_tmul, heNtmul]
     | add y z hy hz =>
       simp only [map_add] at hy hz ⊢

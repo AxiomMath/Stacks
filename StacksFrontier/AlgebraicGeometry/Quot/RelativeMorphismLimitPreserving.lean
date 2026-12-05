@@ -788,7 +788,6 @@ theorem isIso_homFromBaseChangeToSectionFiber {A : BigFppfOver B S hS} (a : yone
           (pullback.congrHom hbase.symm rfl).hom ≫ P.morphism
         rw [Iso.inv_hom_id_assoc]
         congr 1
-        apply pullback.hom_ext <;> simp [pullback.congrHom_inv]
   exact NatIso.isIso_of_isIso_app _
 
 /-- **The presheaf of lifts to `Mor_Q(Z, X)` over an affine object is limit preserving**, for `z`

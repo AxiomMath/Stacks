@@ -29,7 +29,7 @@ no new point is constructed.
 ## Implementation notes
 
 A skyscraper presheaf is a pointwise product of copies of the object indexed by the fibre, so
-the skyscraper presheaf functor is the flip of `CategoryTheory.Limits.piFunctor` precomposed with
+the skyscraper presheaf functor is the flip of `CategoryTheory.Limits.piConst` precomposed with
 the opposite of the fibre functor. Restriction of presheaves along `F` precomposes the fibre
 functor with `F`, so the isomorphism of fibre functors transports to an isomorphism of
 skyscraper presheaf functors by functoriality of flipping. Since `sheafToPresheaf` is fully

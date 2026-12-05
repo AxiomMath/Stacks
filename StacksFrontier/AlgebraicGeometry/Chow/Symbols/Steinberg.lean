@@ -327,18 +327,17 @@ private noncomputable def principalQuotientEquivProd (a b : S) (h : IsCoprime a 
   let e := (Ideal.quotEquivOfEq (Ideal.span_singleton_mul_span_singleton a b).symm).trans
     (Ideal.quotientMulEquivQuotientProd (Ideal.span {a}) (Ideal.span {b})
       ((Ideal.isCoprime_span_singleton_iff a b).mpr h))
-  exact { e with
-    commutes' := fun r => by
-      apply Prod.ext <;>
-        simp [e, Ideal.quotientMulEquivQuotientProd_fst,
-          Ideal.quotientMulEquivQuotientProd_snd, ← Ideal.Quotient.mk_algebraMap] }
+  exact AlgEquiv.ofCommutes e fun r => by
+    apply Prod.ext <;>
+      simp [e, Ideal.quotientMulEquivQuotientProd_fst,
+        Ideal.quotientMulEquivQuotientProd_snd, ← Ideal.Quotient.mk_algebraMap]
 
 private theorem principalQuotientEquivProd_mk (a b : S) (h : IsCoprime a b) (x : S) :
     principalQuotientEquivProd (R := R) a b h (Ideal.Quotient.mk _ x) =
       (Ideal.Quotient.mk _ x, Ideal.Quotient.mk _ x) := by
   apply Prod.ext <;>
-    simp [principalQuotientEquivProd, Ideal.quotientMulEquivQuotientProd_fst,
-      Ideal.quotientMulEquivQuotientProd_snd]
+    simp [principalQuotientEquivProd, AlgEquiv.ofCommutes_apply,
+      Ideal.quotientMulEquivQuotientProd_fst, Ideal.quotientMulEquivQuotientProd_snd]
 
 /-- For two coprime elements the symbol is the ratio of the determinants of the two
 multiplication automorphisms on the two principal quotients. -/
@@ -377,7 +376,7 @@ private theorem algebraSymbol_of_isCoprime [IsLocalRing R]
     apply LinearMap.ext
     intro x
     dsimp only [LinearMap.comp_apply, quotientMul, LinearMap.mulLeft_apply,
-      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_coe]
+      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_toLinearMap]
     rw [he_mul, hea]
     simp only [Prod.mul_def, zero_mul]
     rfl
@@ -387,7 +386,7 @@ private theorem algebraSymbol_of_isCoprime [IsLocalRing R]
     apply LinearMap.ext
     intro x
     dsimp only [LinearMap.comp_apply, quotientMul, LinearMap.mulLeft_apply,
-      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_coe]
+      LinearMap.prodMap_apply, LinearMap.zero_apply, LinearEquiv.coe_toLinearMap]
     rw [he_mul, heb]
     simp only [Prod.mul_def]
     simp [ea, quotientMulEquiv_apply, quotientMul]
@@ -590,7 +589,7 @@ private theorem quotientKerMulEquivOfEq_intertwine (d a b x : S)
   | _ y =>
     induction y using Submodule.Quotient.induction_on with
     | _ y =>
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hf]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hf]
       change quotientKerMulEquivOfEq (R := R) d a b hab hb
         (Submodule.Quotient.mk (Ideal.Quotient.mk _ (x * y))) = _
       rw [quotientKerMulEquivOfEq_mk]

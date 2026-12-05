@@ -225,7 +225,7 @@ theorem levelLocalizationMapCompletion_mk (n : ℕ) (m : M) :
     levelLocalizationMapCompletion J hJ hJp Rq fq n (Submodule.Quotient.mk m) =
       Submodule.Quotient.mk (fq (AdicCompletion.of J M m)) := by
   rw [levelLocalizationMapCompletion, LinearMap.comp_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.coe_coe, levelCompletionEquiv_mk]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, levelCompletionEquiv_mk]
   rw [show (levelLocalizationMap (J.map (algebraMap R (AdicCompletion J R)))
       (adicPrimeOver J hJp).asIdeal.primeCompl Rq fq n).restrictScalars R
         (Submodule.Quotient.mk (AdicCompletion.of J M m)) =
@@ -308,7 +308,7 @@ theorem transitionMap_levelModuleEquiv {m n : ℕ} (hmn : m ≤ n)
       (levelLocalizationMapCompletion J hJ hJp Rq fq m) ?_
     refine LinearMap.ext fun y => ?_
     obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ y
-    simp only [LinearMap.comp_apply, levelLocalizationMap_mk, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, levelLocalizationMap_mk, LinearEquiv.coe_toLinearMap,
       LinearMap.restrictScalars_apply, transitionMap_mk_eq_mk, levelModuleEquiv_mk]
   exact LinearMap.congr_fun key x
 

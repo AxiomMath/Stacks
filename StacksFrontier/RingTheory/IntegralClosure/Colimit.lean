@@ -407,8 +407,7 @@ noncomputable def descAlg {ι : Type} [Preorder ι] [Nonempty ι] [IsDirected ι
         CommRingCat.ofHom (Subalgebra.inclusion (hK h.le)).toRingHom ≫ eqToHom (hFobj j).symm)
     (s : Cocone F) : A →ₐ[ℤ] s.pt :=
   (Subalgebra.iSupLift K hK.directed_le (legAlg K F hFobj s)
-    (legAlg_hf K hK F hFobj hFmap s) ⊤ (le_of_eq hsup.symm)).comp
-      (Subalgebra.topEquiv).symm.toAlgHom
+    (legAlg_hf K hK F hFobj hFmap s) ⊤ (le_of_eq hsup.symm)).comp Algebra.toTop
 
 /-- On an element `↑x` coming from `K i`, the descent map agrees with the leg `legAlg s i`. -/
 lemma descAlg_val {ι : Type} [Preorder ι] [Nonempty ι] [IsDirected ι (· ≤ ·)]
@@ -422,7 +421,7 @@ lemma descAlg_val {ι : Type} [Preorder ι] [Nonempty ι] [IsDirected ι (· ≤
     descAlg K hK hsup F hFobj hFmap s (x : A) = legAlg K F hFobj s i x := by
   rw [descAlg, AlgHom.comp_apply]
   have hmem : (x : A) ∈ (⊤ : Subalgebra ℤ A) := trivial
-  have heq : (Subalgebra.topEquiv).symm.toAlgHom (x : A) = ⟨(x : A), hmem⟩ := rfl
+  have heq : Algebra.toTop (x : A) = ⟨(x : A), hmem⟩ := rfl
   rw [heq]
   exact Subalgebra.iSupLift_mk (T := ⊤) (hT := le_of_eq hsup.symm) K x hmem
 

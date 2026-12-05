@@ -162,7 +162,7 @@ theorem exists_dvd_pow_of_ne_zero (hdim : ringKrullDim A ≤ 1) {π : A}
 
 /- Argument for `exists_root_sub_mem_span_singleton_pow` (Newton iteration): define `α₀ = α`
 and, using the binomial/Taylor expansion `F(x+y) = F(x) + F'(x) y + R(x,y) y²`
-(`Polynomial.binomExpansion`), take the Newton step `α_{k+1} = α_k - a * (F(α_k) / π^mm)`.
+(`Polynomial.binom_expansion`), take the Newton step `α_{k+1} = α_k - a * (F(α_k) / π^mm)`.
 CAUTION: the naive step `α_{k+1} = α_k - a * F(α_k)` does NOT contract when `mm ≥ 1` (then
 `1 - a*F'(α_k)` is a unit, so the residual gains no `π`); the correct step divides out `π^mm`
 first. This is well-defined *inside* `A`: by invariant (iii) `F(α_k) ∈ (π ^ mm)` (indeed
@@ -212,7 +212,7 @@ theorem exists_root_sub_mem_span_singleton_pow [IsAdicComplete (maximalIdeal A) 
     · rw [show x - a * g - α = (x - α) - a * g by ring]
       exact dvd_sub hxα ((pow_dvd_pow π (by omega)).trans (hg_dvd.mul_left a))
     · change π ^ (2 * mm + (L' + 1) + k + 1) ∣ F.eval (x - a * g)
-      obtain ⟨R, hR⟩ := binomExpansion F x (-(a * g))
+      obtain ⟨R, hR⟩ := Polynomial.binom_expansion F x (-(a * g))
       rw [show x - a * g = x + (-(a * g)) by ring, hR]
       have hFp : π ^ (mm + 1) ∣ ((derivative F).eval x - δ) := by
         have h2 : π ^ (mm + 1) ∣ ((derivative F).eval x - (derivative F).eval α) :=

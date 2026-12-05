@@ -65,7 +65,7 @@ public noncomputable def affineSubintegralFactorization_lift
   letI : UniversalHomeomorphism
       (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op) := hUH
   let E := relativeSeminormalization A B hdom
-  refine ⟨φ.toRingHom.codRestrict E (fun c => ?_), ?_⟩
+  refine { toRingHom := φ.toRingHom.codRestrict E (fun c => ?_), commutes' := ?_ }
   · exact map_mem_relativeSeminormalization A B hdom φ hres c
   · exact fun a => Subtype.ext (φ.commutes a)
 

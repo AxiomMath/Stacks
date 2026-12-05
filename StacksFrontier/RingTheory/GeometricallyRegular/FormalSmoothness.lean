@@ -1468,7 +1468,7 @@ private theorem isAdicallyFormallySmooth_of_formallySmooth
   apply (isFormallySmooth_iff_formallySmoothNAdic _ I rfl).mpr
   intro B _ J hJ f ψ hcomm _
   let : Algebra R B := f.toAlgebra
-  let ψₐ : A →ₐ[R] B ⧸ J := ⟨ψ, fun r => RingHom.congr_fun hcomm r⟩
+  let ψₐ : A →ₐ[R] B ⧸ J := { ψ with commutes' := fun r => RingHom.congr_fun hcomm r }
   obtain ⟨g, hg⟩ := Algebra.FormallySmooth.exists_lift J ⟨2, hJ⟩ ψₐ
   exact ⟨g.toRingHom, congrArg AlgHom.toRingHom hg, g.comp_algebraMap⟩
 
@@ -2274,8 +2274,7 @@ public theorem flat_geometricallyRegular_specialFiber_formallySmooth_tfae
       (R' := k) (maximalIdeal B) h
     let : Algebra k (B ⊗[A] k) := Algebra.TensorProduct.rightAlgebra
     let e : (B ⊗[A] k) ≃ₐ[k] Bbar :=
-      { (Algebra.TensorProduct.comm A B k).toRingEquiv with
-        commutes' := by intro r; rfl }
+      AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A B k).toRingEquiv (by intro r; rfl)
     let : Nontrivial (B ⊗[A] k) := Function.Injective.nontrivial e.symm.injective
     let : IsLocalRing (B ⊗[A] k) :=
       IsLocalRing.of_surjective' e.symm.toRingHom e.symm.surjective
@@ -3244,7 +3243,7 @@ private theorem exists_completeLocal_lift_with_local_map
   let : Algebra (ResidueField A) F :=
     Algebra.TensorProduct.leftAlgebra (R := A') (S := ResidueField A)
       (A := ResidueField A') (B := B)
-  refine ⟨{ __ := er, commutes' := ?_ }, ?_, ?_⟩
+  refine ⟨AlgEquiv.ofCommutes er ?_, ?_, ?_⟩
   · intro x
     change er (algebraMap (ResidueField A) (ResidueField A ⊗[A] C) x) =
       (ResidueField.map f x) ⊗ₜ[A'] (1 : B)
@@ -3272,8 +3271,8 @@ private theorem exists_tensorProduct_quotient_equiv
   let : Algebra A A' := f.toAlgebra
   let : Algebra A (ResidueField A') := ((residue A').comp f).toAlgebra
   let ek : ResidueField A ≃ₐ[A] ResidueField A' :=
-    { __ := RingEquiv.ofBijective (ResidueField.map f) hf
-      commutes' := ResidueField.map_residue f }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (ResidueField.map f) hf)
+      (ResidueField.map_residue f)
   let e₁ := Algebra.TensorProduct.tensorQuotientEquiv (R := A) A A' C (maximalIdeal A')
   let e₂ := Algebra.TensorProduct.congr (AlgEquiv.refl : C ≃ₐ[A] C) ek.symm
   let e₃ := Algebra.TensorProduct.comm A C (ResidueField A)
@@ -3649,9 +3648,7 @@ public theorem exists_completeLocal_formallySmooth_lift_with_baseChange
     exact hy)
   have : Module.Flat A C := flat_of_isFormallySmooth_maximalIdeal_adic a ha
   let : Algebra A' T := Algebra.TensorProduct.rightAlgebra
-  let ec : T ≃ₐ[A'] A' ⊗[A] C :=
-    { __ := (Algebra.TensorProduct.comm A C A').toRingEquiv
-      commutes' := fun _ => rfl }
+  let ec : T ≃ₐ[A'] A' ⊗[A] C := (Algebra.TensorProduct.commRight A A' C).symm
   have : Module.Flat A' T := Module.Flat.of_linearEquiv ec.toLinearEquiv
   have hflatD : Module.Flat A' D :=
     flat_adicCompletion_of_isNoetherian_local (S := T) (maximalIdeal A')

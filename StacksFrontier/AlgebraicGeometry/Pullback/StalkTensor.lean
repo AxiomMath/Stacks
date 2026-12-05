@@ -120,7 +120,7 @@ lemma isLocalization_atPrime_of_isIso_stalkClosedPointTo {P R : CommRingCat.{u}}
     simp
   let : Algebra P R := Φ.hom.toAlgebra
   let ae : ((Spec P).presheaf.stalk q : Type u) ≃ₐ[P] R :=
-    AlgEquiv.ofRingEquiv (f := (asIso ρ).commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes (asIso ρ).commRingCatIsoToRingEquiv
       (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hmap) r)
   have : q.asIdeal.IsPrime := q.isPrime
   have : IsLocalization.AtPrime ((Spec P).presheaf.stalk q) q.asIdeal :=

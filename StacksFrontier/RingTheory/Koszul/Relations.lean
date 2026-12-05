@@ -281,7 +281,7 @@ theorem span_range_eq_relSpan {g : Fin r → Fin r → (Fin r → A)} (f : Fin r
 theorem isH1Regular_iff_forall (f : Fin r → A) :
     IsH1Regular f ↔ ∀ a : Fin r → A, (∑ i, a i * f i = 0) → a ∈ relSpan f := by
   rw [isH1Regular_iff_ker_le_relSpan]
-  simp only [IsConcreteLE.le_iff, LinearMap.mem_ker, seqDual_apply]
+  simp only [IsMemLE.le_iff_mem_imp_mem, LinearMap.mem_ker, seqDual_apply]
 
 /-! ### The degree-one differential -/
 

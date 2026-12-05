@@ -340,7 +340,7 @@ theorem surjective_sectionsOfClosedMap (F : X.Sheaf (Type u)) {Z : Set X} (hZ : 
   refine GermPullback.ext fun w ↦ ?_
   obtain ⟨z', hz'⟩ := Opens.mem_iSup.1 (hZV w.val.property)
   refine Eq.trans ?_ (hsec z' w.val.val w.val.property ((iVN z').le hz')).symm
-  refine (germs_mk_germ_res F (Opens.leSupr V z') hz' s).symm.trans ?_
+  refine (germs_mk_germ_res F (Opens.leISup V z') hz' s).symm.trans ?_
   rw [hs z']
   exact germs_mk_germ_res F (iVN z') hz' (sec z')
 

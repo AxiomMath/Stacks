@@ -226,8 +226,8 @@ lemma torIndependent_pullback_of_flat
     TensorProduct.CompatibleSMul.of_algebraMap_surjective
       (R := R₁) (A := R) (M := B) (N := R₁') eR₁.surjective
   let eTB := Algebra.TensorProduct.equivOfCompatibleSMul R R₁ B B R₁'
-  let eS : R₁' ≃ₐ[R] R' := AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective
+  let eS : R₁' ≃ₐ[R] R' := AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective
       (eqToHom (congrArg S'.presheaf.stalk h'.symm)).hom
       (ConcreteCategory.bijective_of_isIso _)) (by
       intro r

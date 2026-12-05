@@ -288,6 +288,7 @@ theorem isGlobalExtendedCech_finiteTypeCech :
       (sheafifiedCechIsoExtendedAlternatingCech (X.over U) g)).symm ≪≫
     @asIso _ _ _ _ (DerivedCategory.Q.map (sheafifyOverMap (finiteTypeCechLegOver U g hg))) hiso,
     ?_⟩
+  rw [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, asIso_hom, Category.assoc]
   exact CategoryTheory.Functor.map_inv_comp_map_comp_map DerivedCategory.Q _ _ _ _ _ hc
     (sheafifiedCechIsoExtendedAlternatingCech_hom_comp_cechAugmentation (X.over U) g)
 

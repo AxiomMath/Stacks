@@ -139,8 +139,9 @@ def comparisonComplexHom07Q9 :
     (fun i ↦ AddCommGrpCat.ofHom (comparisonValues p D D' σ M N mu Om Om' psi i).toAddMonoidHom)
     (fun i ↦ by
       rw [complex_d, complex_d]
-      exact AddCommGrpCat.ext fun x ↦ differential_comparisonValues p D D' σ M N mu Om Om' psi
-        wedge wedge' deRham deRham' nabla nabla' hleib hleib' hpsi_wedge hpsi_deRham hnabla i x)
+      exact AddCommGrpCat.ext fun x ↦ (differential_comparisonValues p D D' σ M N mu Om Om'
+        psi wedge wedge' deRham deRham' nabla nabla' hleib hleib' hpsi_wedge hpsi_deRham hnabla
+        i x).symm)
 
 /-- The components of `Crystalline.CompletedDeRham.comparisonComplexHom07Q9` are the comparisons
 `Crystalline.CompletedDeRham.comparisonValues`. -/

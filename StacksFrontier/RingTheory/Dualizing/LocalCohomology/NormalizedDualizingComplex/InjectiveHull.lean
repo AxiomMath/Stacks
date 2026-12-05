@@ -570,19 +570,21 @@ private noncomputable def matlisPowerDiagramIso
   let t : F ⟶ G := NatTrans.ofSequence
     (fun n ↦ (c n).hom)
     (fun n ↦ by
-      change F.map (homOfLE (Nat.le_succ n)) =
-        G.map (homOfLE (Nat.le_succ n))
-      dsimp only [F, G]
-      simp only [Functor.comp_map]
-      congr 1
-      ext f
-      simp only [quotientPowerFiniteLengthFunctor, matlisPowerModuleFunctor,
-        Functor.ofSequence_map_homOfLE_succ]
-      change ((MonoidalClosed.pre (C := ModuleCat.{max v u} A)
-        (highUniverseQuotientPowerSucc A
-        (IsLocalRing.maximalIdeal A) (n + 1))).app E).hom f =
-        (highUniverseQuotientPowerSucc A (IsLocalRing.maximalIdeal A) (n + 1)) ≫ f
-      rfl)
+      have h : F.map (homOfLE (Nat.le_succ n)) = G.map (homOfLE (Nat.le_succ n)) := by
+        dsimp only [F, G]
+        simp only [Functor.comp_map]
+        congr 1
+        ext f
+        simp only [quotientPowerFiniteLengthFunctor, matlisPowerModuleFunctor,
+          Functor.ofSequence_map_homOfLE_succ]
+        change ((MonoidalClosed.pre (C := ModuleCat.{max v u} A)
+          (highUniverseQuotientPowerSucc A
+          (IsLocalRing.maximalIdeal A) (n + 1))).app E).hom f =
+          (highUniverseQuotientPowerSucc A (IsLocalRing.maximalIdeal A) (n + 1)) ≫ f
+        rfl
+      -- `c` has identity components; composing with them is not definitionally trivial in the
+      -- derived category, so the identity laws are applied as lemmas.
+      exact (Category.comp_id _).trans (h.trans (Category.id_comp _).symm))
   exact NatIso.ofComponents c (fun f ↦ t.naturality f)
 
 /-- Degree-zero local cohomology of a normalized dualizing complex at the closed point is an

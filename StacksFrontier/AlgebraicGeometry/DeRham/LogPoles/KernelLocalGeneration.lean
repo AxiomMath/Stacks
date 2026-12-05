@@ -474,7 +474,7 @@ private def quotientSpanGermAlgEquivStalk {W : X.Opens} (hW : W ≤ U) (y : I.su
         Ideal.span {(X.presheaf.germ W (I.subschemeι y) hy).hom (e.equationAt hW)}) ≃ₐ[
       ToType (X.presheaf.stalk (I.subschemeι y))] ToType (I.subscheme.presheaf.stalk y) :=
   letI := Stacks.GysinStalk.algebraRestriction I.subschemeι y
-  AlgEquiv.ofRingEquiv (f := Scheme.Hom.quotientSpanGermEquivStalk y W hy (e.equationAt hW)
+  AlgEquiv.ofCommutes (Scheme.Hom.quotientSpanGermEquivStalk y W hy (e.equationAt hW)
     (e.ker_stalkMap_eq_span_germ_equation hW y hy)) fun _ => rfl
 
 /-- From the stalk to a neighbourhood, in positive degree: if the germ of `κ` at `x` is

@@ -96,8 +96,8 @@ theorem funnyMapOfEquiv_naturality_of_surjectiveQuasiIso (n' n p : ℕ)
     obtain ⟨w, rfl⟩ := e'.surjective h
     induction w using Submodule.Quotient.induction_on with
     | _ x =>
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
-        Submodule.mapQ_apply, LinearEquiv.coe_coe, ← he, LinearEquiv.symm_apply_apply]
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
+        Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap, ← he, LinearEquiv.symm_apply_apply]
   rw [funnyMapOfEquiv_apply, funnyMapOfEquiv_apply,
     funnyMap_naturality_of_surjectiveQuasiIso n' n p i' π' d' dM' i π d dM hi' hexact' hπ'
       hsquare' hzero' hneg' hi hexact hπ hsquare hzero hneg κ l μ hs hq hli hπl hld hl,
@@ -116,8 +116,9 @@ theorem lTensor_map_id_eq {K T₁ T₂ D : Type*} [AddCommGroup K] [Module R K] 
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x t =>
     rw [TensorProduct.map_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
-      LinearEquiv.refl_toLinearMap, exteriorPower.map_id, LinearMap.id_apply, LinearEquiv.coe_coe,
-      LinearEquiv.coe_coe, LinearEquiv.coe_coe, h]
+      LinearEquiv.refl_toLinearMap, exteriorPower.map_id, LinearMap.id_apply,
+      LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, h]
 
 end Generic
 

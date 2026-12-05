@@ -329,7 +329,7 @@ theorem PolynomialPresentation.isIso_upperShriekTorIndependentBaseChangeLarge
   have hperfP : StacksDraft.Perfect.IsPerfectModule (R := MvPolynomial (Fin p.variableCount) R) A :=
     (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+        { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
   unfold PolynomialPresentation.upperShriekTorIndependentBaseChangeLarge
   dsimp only
   refine IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' ?_ (Iso.isIso_hom _))

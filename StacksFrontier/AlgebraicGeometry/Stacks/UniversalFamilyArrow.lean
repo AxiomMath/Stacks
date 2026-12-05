@@ -67,7 +67,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {𝒯 : BasedCategory.{v₂, u₂} (BigFppfOver B S hS)}
 
 attribute [local implicit_reducible] objUniversalFamily CategoryTheory.Over.iteratedSliceBackward
-  CategoryTheory.Over.homMk
 
 /-- The chosen strongly cartesian lift of the structure morphism of a test object out of which
 the 2-Yoneda point of an object of `𝒯` is assembled. -/

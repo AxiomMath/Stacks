@@ -79,7 +79,7 @@ the nested functors, is possible but costs about twenty times the default heartb
 going through the monoidal structure makes the comparison immediate.
 
 The tensor product sheaf is computed with `Stacks.SheafOfModules.Tensor.sheafification`, an
-`irreducible_def`, so it is not definitionally Mathlib's `PresheafOfModules.sheafification` and
+`@[no_expose]`, so it is not definitionally Mathlib's `PresheafOfModules.sheafification` and
 `sheafificationUnit` does not land in it. `tensor_over_congr` uses the unit of that sheafification
 instead, `tensorSheafificationUnit`, whose local bijectivity comes from that of Mathlib's unit
 through the isomorphism `Adjunction.leftAdjointUniq` between the two sheafifications. Restriction

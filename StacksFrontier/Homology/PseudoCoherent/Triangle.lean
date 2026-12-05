@@ -16,12 +16,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
--- The brutal-truncation helpers in `truncGEaux` below (`ιcomp_comm`, `ιcomp_isIso`) rely on
--- `simp`/instance search seeing through the `extendXIso`/`restrictionXIso` composite, which
--- needs the pre-4.x defeq transparency behaviour. The pseudo-coherence substrate itself does
--- not need this option.
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 

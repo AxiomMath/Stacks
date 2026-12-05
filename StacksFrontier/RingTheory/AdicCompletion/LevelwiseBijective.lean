@@ -14,13 +14,13 @@ commute with the base change:
 
 * `S ⧸ K ⊗ (W ⊗ X) ≃ W ⊗ (S ⧸ K ⊗ X)` is `TensorProduct.leftComm`, which turns the base change of
   `W ⊗ g` into `W ⊗` of the base change of `g`;
-* `S ⧸ K ⊗ ⋀ⁱ X ≃ ⋀ⁱ_{S ⧸ K} (S ⧸ K ⊗ X)` is `ExteriorAlgebra.exteriorPowerBaseChange`, which
+* `S ⧸ K ⊗ ⋀ⁱ X ≃ ⋀ⁱ_{S ⧸ K} (S ⧸ K ⊗ X)` is `exteriorPower.baseChangeEquiv`, which
   turns the base change of `⋀ⁱ g` into `⋀ⁱ` of the base change of `g`.
 
 Since both operations carry a linear equivalence to a linear equivalence, bijectivity modulo `K` is
 inherited by `W ⊗ g` and by `⋀ⁱ g`.  No flatness and no finiteness hypothesis appears: exterior
 powers commute with base change for an arbitrary commutative algebra
-(`ExteriorAlgebra.exteriorPowerBaseChange`), and the quotient `S ⧸ K` is one.
+(`exteriorPower.baseChangeEquiv`), and the quotient `S ⧸ K` is one.
 
 Together with `Crystalline.map_bijective_of_reduceModIdeal_eventually` this is what upgrades a
 degree-one identification of two `p`-adic systems to an identification of the terms
@@ -140,19 +140,19 @@ theorem bijective_exteriorPowerMap (i : ℕ) (e : X ≃ₗ[S] Y) :
   · rw [← exteriorPower.map_comp, h1, exteriorPower.map_id]
 
 /-- The base change of `⋀ⁱ g` is `⋀ⁱ` of the base change of `g`, read through
-`ExteriorAlgebra.exteriorPowerBaseChange`. -/
+`exteriorPower.baseChangeEquiv`. -/
 theorem exteriorPowerBaseChange_baseChange_map (K : Ideal S) (g : X →ₗ[S] Y) (i : ℕ)
     (t : (S ⧸ K) ⊗[S] (⋀[S]^i X)) :
-    ExteriorAlgebra.exteriorPowerBaseChange S (S ⧸ K) Y i
+    exteriorPower.baseChangeEquiv S Y (S ⧸ K) i
         (LinearMap.baseChange (S ⧸ K) (exteriorPower.map i g) t) =
       exteriorPower.map i (LinearMap.baseChange (S ⧸ K) g)
-        (ExteriorAlgebra.exteriorPowerBaseChange S (S ⧸ K) X i t) := by
+        (exteriorPower.baseChangeEquiv S X (S ⧸ K) i t) := by
   have key : ∀ x ∈ Submodule.span S (Set.range (exteriorPower.ιMulti S i (M := X))),
       ∀ r : S ⧸ K,
-        ExteriorAlgebra.exteriorPowerBaseChange S (S ⧸ K) Y i
+        exteriorPower.baseChangeEquiv S Y (S ⧸ K) i
             (LinearMap.baseChange (S ⧸ K) (exteriorPower.map i g) (r ⊗ₜ[S] x)) =
           exteriorPower.map i (LinearMap.baseChange (S ⧸ K) g)
-            (ExteriorAlgebra.exteriorPowerBaseChange S (S ⧸ K) X i (r ⊗ₜ[S] x)) := by
+            (exteriorPower.baseChangeEquiv S X (S ⧸ K) i (r ⊗ₜ[S] x)) := by
     intro x hx
     induction hx using Submodule.span_induction with
     | mem y hy =>
@@ -162,8 +162,8 @@ theorem exteriorPowerBaseChange_baseChange_map (K : Ideal S) (g : X →ₗ[S] Y)
           (LinearMap.baseChange (S ⧸ K) g) ∘ (fun j ↦ (1 : S ⧸ K) ⊗ₜ[S] v j) :=
         funext fun j ↦ (g.baseChange_tmul (A := S ⧸ K) 1 (v j)).symm
       rw [LinearMap.baseChange_tmul, exteriorPower.map_apply_ιMulti,
-        ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti,
-        ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, map_smul,
+        exteriorPower.baseChangeEquiv_tmul_ιMulti,
+        exteriorPower.baseChangeEquiv_tmul_ιMulti, map_smul,
         exteriorPower.map_apply_ιMulti, hfun]
     | zero =>
       intro r
@@ -189,8 +189,8 @@ theorem bijective_reduceModIdeal_exteriorPowerMap (K : Ideal S) (g : X →ₗ[S]
   let e : (S ⧸ K) ⊗[S] X ≃ₗ[S ⧸ K] (S ⧸ K) ⊗[S] Y :=
     LinearEquiv.ofBijective (LinearMap.baseChange (S ⧸ K) g) h
   exact (bijective_iff_of_comm
-    (ExteriorAlgebra.exteriorPowerBaseChange S (S ⧸ K) X i).bijective
-    (ExteriorAlgebra.exteriorPowerBaseChange S (S ⧸ K) Y i).bijective
+    (exteriorPower.baseChangeEquiv S X (S ⧸ K) i).bijective
+    (exteriorPower.baseChangeEquiv S Y (S ⧸ K) i).bijective
     (funext fun t ↦ exteriorPowerBaseChange_baseChange_map K g i t)).mpr
       (bijective_exteriorPowerMap i e)
 

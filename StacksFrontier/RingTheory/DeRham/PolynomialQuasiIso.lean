@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Homology.QuasiIso
 public import StacksFrontier.LinearAlgebra.ExteriorPower.BaseChange
 public import StacksFrontier.LinearAlgebra.ExteriorPower.Koszul
+public import StacksFrontier.LinearAlgebra.ExteriorPower.MapEquiv
 public import StacksFrontier.RingTheory.DeRham.PolynomialHomotopy
 import StacksCore.Tactic.StacksAttribute
 
@@ -35,7 +36,6 @@ to `g(0) ω`, and the homotopy sends it to `(∫ g') ω'`, where `∫` is the an
   composite `Ω^•_{A[X]/R} → Ω^•_{A/R} → Ω^•_{A[X]/R}`.
 * `PolynomialDeRham.inclHomotopyEquiv`: **the Poincaré lemma**, the homotopy equivalence
   `Ω^•_{A/R} ≃ Ω^•_{A[X]/R}`.
-* `exteriorPower.mapEquiv`: the exterior power of a linear equivalence.
 
 ## Main results
 
@@ -54,7 +54,7 @@ It is assembled from the three `A[X]`-linear halves of the decomposition — the
 `exteriorPower.contraction (PolynomialDeRham.pderivX R A)` against the `dX`-component, the
 exterior power `PolynomialDeRham.coeffProjPow` of the coefficient component, and the exterior
 power `PolynomialDeRham.mapBaseChangePow` of the base-change inclusion — conjugating
-`Polynomial.integral` by `ExteriorAlgebra.exteriorPowerBaseChange` in between.
+`Polynomial.integral` by `exteriorPower.baseChangeEquiv` in between.
 
 The properties of `PolynomialDeRham.integralPow` are proved before the local `Algebra A[X] A`
 instance of evaluation at `0` is enabled: with that instance `A[X] ⊗_A Ω[A⁄R]` carries two
@@ -164,21 +164,6 @@ theorem contraction_wedgeLeft_of_apply_eq_zero (φ : M →ₗ[R] R) (e : M) (he 
 theorem wedgeLeft_wedgeLeft (e : M) (n : ℕ) (x : ↥(⋀[R]^n M)) :
     wedgeLeft (R := R) e (n + 1) (wedgeLeft e n x) = 0 :=
   LinearMap.congr_fun (wedgeLeft_comp_wedgeLeft e n) x
-
-/-- The exterior power of a linear equivalence. -/
-def mapEquiv (e : M ≃ₗ[R] N) (n : ℕ) : ⋀[R]^n M ≃ₗ[R] ⋀[R]^n N :=
-  LinearEquiv.ofLinearMap (map n e.toLinearMap) (map n e.symm.toLinearMap)
-    (by rw [← map_comp]; simp) (by rw [← map_comp]; simp)
-
-/-- `exteriorPower.mapEquiv e n` acts as `exteriorPower.map n e`. -/
-@[simp]
-theorem mapEquiv_apply (e : M ≃ₗ[R] N) (n : ℕ) (x : ↥(⋀[R]^n M)) :
-    mapEquiv e n x = map n e.toLinearMap x := rfl
-
-/-- The inverse of `exteriorPower.mapEquiv e n` acts as `exteriorPower.map n e.symm`. -/
-@[simp]
-theorem mapEquiv_symm_apply (e : M ≃ₗ[R] N) (n : ℕ) (y : ↥(⋀[R]^n N)) :
-    (mapEquiv e n).symm y = map n e.symm.toLinearMap y := rfl
 
 end WedgeLeft
 
@@ -420,8 +405,8 @@ def deRhamProdEquiv (p : ℕ) :
       (A[X] ⊗[A] ↥(⋀[A]^(p + 1) (Ω[A⁄R]))) × (A[X] ⊗[A] ↥(⋀[A]^p (Ω[A⁄R]))) :=
   (exteriorPower.mapEquiv (kaehlerProdEquiv R A) (p + 1)).trans
     ((exteriorPower.prodRightEquiv A[X] (A[X] ⊗[A] Ω[A⁄R]) p).trans
-      ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) (p + 1)).symm.prodCongr
-        (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p).symm))
+      ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] (p + 1)).symm.prodCongr
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm))
 
 /-- In degree zero the decomposition is `Ω^0_{A[X]/R} ≅ A[X] ⊗_A Ω^0_{A/R}`: there is no
 `dX`-component. -/
@@ -429,16 +414,16 @@ def deRhamProdZeroEquiv :
     ⋀[A[X]]^0 (Ω[A[X]⁄R]) ≃ₗ[A[X]] A[X] ⊗[A] ↥(⋀[A]^0 (Ω[A⁄R])) :=
   (exteriorPower.mapEquiv (kaehlerProdEquiv R A) 0).trans
     ((exteriorPower.prodRightZeroEquiv A[X] (A[X] ⊗[A] Ω[A⁄R])).trans
-      (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) 0).symm)
+      (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] 0).symm)
 
 /-- The components of `PolynomialDeRham.deRhamProdEquiv p x` are the coefficient component of
 `x` and the coefficient component of its `dX`-contraction. -/
 @[simp]
 theorem deRhamProdEquiv_apply (p : ℕ) (x : ↥(⋀[A[X]]^(p + 1) (Ω[A[X]⁄R]))) :
     deRhamProdEquiv R A p x =
-      ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) (p + 1)).symm
+      ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] (p + 1)).symm
           (coeffProjPow R A (p + 1) x),
-        (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p).symm
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm
           (coeffProjPow R A p (exteriorPower.contraction (pderivX R A) p x))) := by
   have h1 : exteriorPower.map (p + 1) (LinearMap.fst A[X] (A[X] ⊗[A] Ω[A⁄R]) A[X])
       (exteriorPower.map (p + 1) (kaehlerProdEquiv R A).toLinearMap x) =
@@ -461,9 +446,9 @@ theorem deRhamProdEquiv_symm_apply (p : ℕ) (ζ : A[X] ⊗[A] ↥(⋀[A]^(p + 1
     (η : A[X] ⊗[A] ↥(⋀[A]^p (Ω[A⁄R]))) :
     (deRhamProdEquiv R A p).symm (ζ, η) =
       mapBaseChangePow R A (p + 1)
-          (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) (p + 1) ζ) +
+          (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] (p + 1) ζ) +
         exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p (mapBaseChangePow R A p
-          (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p η)) := by
+          (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p η)) := by
   have key (y : ↥(⋀[A[X]]^(p + 1) (A[X] ⊗[A] Ω[A⁄R])))
       (z : ↥(⋀[A[X]]^p (A[X] ⊗[A] Ω[A⁄R]))) :
       exteriorPower.map (p + 1) (kaehlerProdEquiv R A).symm.toLinearMap
@@ -526,16 +511,16 @@ theorem mapBaseChangePow_coeffProjPow_add_wedgeLeft_contraction (p : ℕ)
 theorem mapExteriorPower_eq_mapBaseChangePow (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     mapExteriorPower R A A[X] p ω =
       mapBaseChangePow R A p
-        (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p ((1 : A[X]) ⊗ₜ[A] ω)) := by
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p ((1 : A[X]) ⊗ₜ[A] ω)) := by
   refine LinearMap.congr_fun (exteriorPower.linearMap_ext
     (f := mapExteriorPower R A A[X] p)
     (g := (mapBaseChangePow R A p).restrictScalars A ∘ₗ
-      ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p).toLinearMap.restrictScalars A)
+      ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).toLinearMap.restrictScalars A)
         ∘ₗ TensorProduct.mk A A[X] (↥(⋀[A]^p (Ω[A⁄R]))) 1)
     (AlternatingMap.ext fun v ↦ ?_)) ω
   simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, TensorProduct.mk_apply,
-    mapExteriorPower_ιMulti, ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, one_smul,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply,
+    mapExteriorPower_ιMulti, exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul,
     mapBaseChangePow, exteriorPower.map_apply_ιMulti]
   congr 1
   funext i
@@ -544,7 +529,7 @@ theorem mapExteriorPower_eq_mapBaseChangePow (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A�
 /-- The base-change inclusion of `g ⊗ ω` is `g` times the pullback of `ω`. -/
 theorem mapBaseChangePow_baseChange_tmul (p : ℕ) (g : A[X]) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     mapBaseChangePow R A p
-        (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p (g ⊗ₜ[A] ω)) =
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p (g ⊗ₜ[A] ω)) =
       g • mapExteriorPower R A A[X] p ω := by
   rw [show (g ⊗ₜ[A] ω : A[X] ⊗[A] ↥(⋀[A]^p (Ω[A⁄R]))) = g • ((1 : A[X]) ⊗ₜ[A] ω) from by
       rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one],
@@ -600,8 +585,8 @@ private theorem eq_on_mapBaseChangePow_of_forall_smul {N : Type*} [AddCommGroup 
     (h : ∀ (g : A[X]) (ω : ↥(⋀[A]^p (Ω[A⁄R]))),
       F (g • mapExteriorPower R A A[X] p ω) = G (g • mapExteriorPower R A A[X] p ω))
     (ζ : A[X] ⊗[A] ↥(⋀[A]^p (Ω[A⁄R]))) :
-    F (mapBaseChangePow R A p (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p ζ)) =
-      G (mapBaseChangePow R A p (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p ζ)) := by
+    F (mapBaseChangePow R A p (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p ζ)) =
+      G (mapBaseChangePow R A p (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p ζ)) := by
   induction ζ using TensorProduct.inductionOn with
   | tmul g ω => rw [mapBaseChangePow_baseChange_tmul]; exact h g ω
   | add ζ η hζ hη => simp only [map_add, hζ, hη]
@@ -635,19 +620,18 @@ decomposition `Ω^p_{A[X]/R} ≅ (A[X] ⊗_A Ω^p_{A/R}) ⊕ (A[X] dX ⊗_A Ω^{
 `Polynomial.integral` to the polynomial factor of the first summand and kills the second. -/
 def integralPow (p : ℕ) : ⋀[A[X]]^p (Ω[A[X]⁄R]) →ₗ[R] ⋀[A[X]]^p (Ω[A[X]⁄R]) :=
   (mapBaseChangePow R A p).restrictScalars R ∘ₗ
-    ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p).toLinearMap.restrictScalars R ∘ₗ
+    ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).toLinearMap.restrictScalars R ∘ₗ
       ((LinearMap.rTensor (↥(⋀[A]^p (Ω[A⁄R]))) (integral (A := A))).restrictScalars R ∘ₗ
-        ((ExteriorAlgebra.exteriorPowerBaseChange A A[X]
-              (Ω[A⁄R]) p).symm.toLinearMap.restrictScalars R ∘ₗ
+        ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm.toLinearMap.restrictScalars R ∘ₗ
           (coeffProjPow R A p).restrictScalars R)))
 
 /-- `PolynomialDeRham.integralPow` applies `Polynomial.integral` to the polynomial factor of the
 coefficient component of a form. -/
 theorem integralPow_apply (p : ℕ) (x : ↥(⋀[A[X]]^p (Ω[A[X]⁄R]))) :
     integralPow R A p x =
-      mapBaseChangePow R A p (ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p
+      mapBaseChangePow R A p (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p
         (LinearMap.rTensor (↥(⋀[A]^p (Ω[A⁄R]))) (integral (A := A))
-          ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p).symm
+          ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm
             (coeffProjPow R A p x)))) := rfl
 
 /-- On a form pulled back from `Ω^p_{A/R}` and scaled by a polynomial, antidifferentiation acts
@@ -656,7 +640,7 @@ theorem integralPow_smul_mapExteriorPower (p : ℕ) (g : A[X]) (ω : ↥(⋀[A]^
     integralPow R A p (g • mapExteriorPower R A A[X] p ω) =
       integral g • mapExteriorPower R A A[X] p ω := by
   have hcoeff : coeffProjPow R A p (g • mapExteriorPower R A A[X] p ω) =
-      ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p (g ⊗ₜ[A] ω) := by
+      exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p (g ⊗ₜ[A] ω) := by
     rw [mapExteriorPower_eq_mapBaseChangePow, ← map_smul, coeffProjPow_mapBaseChangePow,
       ← map_smul]
     congr 1
@@ -831,7 +815,7 @@ theorem inclHomotopy_comm_zero (x : ↥(⋀[A[X]]^0 (Ω[A[X]⁄R]))) :
     (fun g ω ↦ by
       rw [LinearMap.id_apply, hFapply, inclHomotopyMap_deRhamDifferential_smul,
         mapExteriorPower_evalZero_smul, ← add_smul, sub_add_cancel])
-    ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) 0).symm (coeffProjPow R A 0 x))
+    ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] 0).symm (coeffProjPow R A 0 x))
   rwa [LinearEquiv.apply_symm_apply, mapBaseChangePow_coeffProjPow_zero, LinearMap.id_apply,
     hFapply] at h
 
@@ -866,9 +850,9 @@ theorem inclHomotopy_comm_succ (p : ℕ) (x : ↥(⋀[A[X]]^(p + 1) (Ω[A[X]⁄R
         map_smul (exteriorPower.wedgeLeft (D R A[X] (X : A[X])) p)]
       exact inclHomotopy_comm_wedgeLeft R A p g ω)
   have hsplit := mapBaseChangePow_coeffProjPow_add_wedgeLeft_contraction R A p x
-  have h1 := hbc1 ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) (p + 1)).symm
+  have h1 := hbc1 ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] (p + 1)).symm
     (coeffProjPow R A (p + 1) x))
-  have h2 := hbc2 ((ExteriorAlgebra.exteriorPowerBaseChange A A[X] (Ω[A⁄R]) p).symm
+  have h2 := hbc2 ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[X] p).symm
     (coeffProjPow R A p (exteriorPower.contraction (pderivX R A) p x)))
   rw [LinearEquiv.apply_symm_apply, LinearMap.id_apply] at h1
   rw [LinearEquiv.apply_symm_apply, mapBaseChangePow_coeffProjPow_contraction,

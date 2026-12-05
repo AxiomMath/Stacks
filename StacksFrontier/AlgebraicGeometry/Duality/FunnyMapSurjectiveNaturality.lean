@@ -79,7 +79,7 @@ theorem topWedgeProjection_eq_zero_of_card_lt_left {p n : ℕ} (r : L →ₗ[R] 
   rw [topWedgeProjection_apply_ιMulti, AlternatingMap.domCoprod_apply, _root_.sum_apply]
   apply Finset.sum_eq_zero
   intro τ _
-  induction τ using Quotient.inductionOn' with | _ σ
+  induction τ using Quotient.inductionOn with | _ σ
   rw [AlternatingMap.domCoprod.summand_mk'']
   set v : Fin p ⊕ Fin n → L := (w ∘ finSumFinEquiv) with hv
   set A : Finset (Fin p ⊕ Fin n) := S.image finSumFinEquiv.symm with hA
@@ -130,7 +130,7 @@ theorem map_topWedgeProjection_ιMulti {K₂ L₂ Z₂ : Type*} [AddCommGroup K�
     AlternatingMap.domCoprod_apply, AlternatingMap.domCoprod_apply,
     _root_.sum_apply, _root_.sum_apply, map_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
-  induction σ using Quotient.inductionOn' with
+  induction σ using Quotient.inductionOn with
   | _ σ =>
       rw [AlternatingMap.domCoprod.summand_mk'', AlternatingMap.domCoprod.summand_mk'']
       simp [MultilinearMap.domCoprod_apply, exteriorPower.map_apply_ιMulti, Function.comp_def,
@@ -152,7 +152,7 @@ private theorem insertWedge_wedgeMul_aux (p m n : ℕ) (a : Fin m → L) (η : �
         (exteriorPower.ιMulti R (m + n) (Fin.append a c)) := by
   refine Subtype.ext ?_
   simp only [insertWedge, LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.flip_apply,
-    LinearEquiv.coe_coe, exteriorPower.coe_neg_one_pow_smul, exteriorPower.coe_degCongr,
+    LinearEquiv.coe_toLinearMap, exteriorPower.coe_neg_one_pow_smul, exteriorPower.coe_degCongr,
     exteriorPower.wedgeMul_apply_coe, exteriorPower.ιMulti_apply_coe]
   rw [← ExteriorAlgebra.ιMulti_mul_ιMulti a c,
     exteriorPower.mul_comm_of_mem (ExteriorAlgebra.ιMulti_range R m ⟨a, rfl⟩)
@@ -469,7 +469,7 @@ theorem eq_of_forall_lTensor_kernelDeterminantEquiv {P N' : Type*} [AddCommGroup
     | tmul a z =>
         have hz := eq_basisTopDual_smul c LinearMap.id z
         simp only [LinearMap.id_apply] at hz
-        simp only [ω, θ, LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearEquiv.coe_coe,
+        simp only [ω, θ, LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap,
           TensorProduct.rid_tmul]
         rw [TensorProduct.smul_tmul, ← hz]
     | add W₁ W₂ h₁ h₂ => rw [map_add, TensorProduct.add_tmul, ← h₁, ← h₂]
@@ -797,7 +797,7 @@ private theorem funnyMap_naturality_of_surjectiveQuasiIso_aux (m n p : ℕ)
             X0) ∘ₗ (determinantEquivExteriorPower n hzero).symm.toLinearMap) ∘ₗ
         exteriorPower.map n μ.zero := by
     refine LinearMap.ext fun z => Subtype.ext ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.mk_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply]
     rw [coe_kernelDeterminantEquiv_tmul μ.zero hs.2 _ _ (z : ExteriorAlgebra R Mzero')]
     · rw [coe_determinantEquivExteriorPower_symm, exteriorPower.wedgeMul_apply_coe,
         exteriorPower.ιMulti_apply_coe]

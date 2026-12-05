@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 public import Mathlib.RingTheory.TotallySplit
@@ -10,7 +11,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Factoring through a smooth algebra using the singular ideal
 
@@ -336,7 +336,7 @@ theorem connectionEquiv
     rw [IsScalarTower.algebraMap_apply A Aj Qmid a, lhs, rhs]
   -- upgrade `e1` to an `A`-algebra equivalence.
   have e1' : Localization.Away bj ≃ₐ[A] Qmid :=
-    AlgEquiv.ofRingEquiv (f := e1.toRingEquiv) (by
+    AlgEquiv.ofCommutes e1.toRingEquiv (by
       intro a
       change e1 (algebraMap A (Localization.Away bj) a) = algebraMap A Qmid a
       rw [IsScalarTower.algebraMap_apply A Quof (Localization.Away bj) a]

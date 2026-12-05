@@ -82,7 +82,7 @@ private theorem flat_prod {X Y : Type u} [AddCommGroup X] [Module A X] [AddCommG
         ((TensorProduct.prodRight A A N X Y) w) := by
     have hz := LinearMap.congr_fun hsq z
     have hw := LinearMap.congr_fun hsq w
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at hz hw
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at hz hw
     rw [← hz, ← hw, hzw]
   exact Prod.ext (h1 (congrArg Prod.fst key)) (h2 (congrArg Prod.snd key))
 

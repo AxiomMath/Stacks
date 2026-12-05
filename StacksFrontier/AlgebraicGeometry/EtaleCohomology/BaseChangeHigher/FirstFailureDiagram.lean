@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.BaseChangeCondition
 public import StacksFrontier.RingTheory.IntegrallyClosed.Defs

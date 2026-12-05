@@ -20,11 +20,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
--- The mixed-universe tensor functor is built directly out of `TensorProduct`, so recognizing its
--- action on a sum of morphisms means seeing through `ModuleCat.ofHom`; this needs the pre-4.x
--- defeq transparency behaviour.
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Termwise Tor amplitude with independent ring and module universes
 
@@ -90,6 +85,7 @@ def tensorRightMixed (M : ModuleCat.{w} R) :
     ext
     simp [ModuleCat.hom_comp, LinearMap.rTensor_comp]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The functor `tensorRightMixed M`, given by `X ↦ X ⊗[R] M`, is additive. -/
 instance tensorRightMixed_additive (M : ModuleCat.{w} R) : (tensorRightMixed M).Additive where
   map_add := by
@@ -381,7 +377,7 @@ private theorem flat_prod {A B : Type*} [AddCommGroup A] [Module R A]
   intro x y hxy
   have hx := LinearMap.congr_fun hcomm x
   have hy := LinearMap.congr_fun hcomm y
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.prodMap_apply] at hx hy
   have key : (LinearMap.rTensor A α ((TensorProduct.prodRight R R N A B) x).1,
         LinearMap.rTensor B α ((TensorProduct.prodRight R R N A B) x).2)

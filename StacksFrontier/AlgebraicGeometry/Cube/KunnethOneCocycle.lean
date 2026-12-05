@@ -681,7 +681,7 @@ macro "opens_eq" : tactic => `(tactic| (
 
 /-- Prove an inclusion of finite intersections of the opens `W` and boxes pointwise. -/
 macro "opens_le" : tactic => `(tactic| (
-  rw [IsConcreteLE.le_iff]
+  rw [IsMemLE.le_iff_mem_imp_mem]
   intro p hp
   simp only [W, box, Scheme.Hom.preimage_inf, TopologicalSpace.Opens.mem_inf] at hp ⊢
   tauto))

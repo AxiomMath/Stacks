@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Mathlib.RingTheory.Localization.Free
 public import StacksFrontier.Algebra.Homology.FiniteFreeComplex
 public import StacksFrontier.Algebra.Module.Projective.Nakayama
 public import StacksFrontier.Algebra.Module.Projective.StablyFreeLift
@@ -586,20 +587,20 @@ private theorem elementaryComplex_isIso_d
   change Function.Bijective
     ((FreeComplex.elementaryComplex R (t + 1)).toComplex.d (t + 1) t).hom
   have hd : ((FreeComplex.elementaryComplex R (t + 1)).toComplex.d (t + 1) t).hom =
-      Matrix.toLin' ((FreeComplex.elementaryComplex R (t + 1)).d t) := by
+      ((FreeComplex.elementaryComplex R (t + 1)).d t).mulVecLin := by
     ext x
     exact FreeComplex.toComplex_d_succ _ _ x
   rw [hd]
   have hr₀ : FreeComplex.elemRank (t + 1) t = 1 := by simp [FreeComplex.elemRank]
   have hr₁ : FreeComplex.elemRank (t + 1) (t + 1) = 1 := by simp [FreeComplex.elemRank]
-  change Function.Bijective (Matrix.toLin'
+  change Function.Bijective (Matrix.mulVecLin
     (if t = t + 1 - 1 then
       (Matrix.of fun (_ : Fin (FreeComplex.elemRank (t + 1) t))
         (_ : Fin (FreeComplex.elemRank (t + 1) (t + 1))) => (1 : R)) else 0))
   rw [ite_eq_left (by omega), hr₀, hr₁]
   have hmat : (Matrix.of fun (_ _ : Fin 1) => (1 : R)) = 1 := by
     ext i j; fin_cases i; fin_cases j; rfl
-  rw [hmat, Matrix.toLin'_one]
+  rw [hmat, Matrix.mulVecLin_one]
   exact Function.bijective_id
 
 private theorem elementaryCochain_isZero_X

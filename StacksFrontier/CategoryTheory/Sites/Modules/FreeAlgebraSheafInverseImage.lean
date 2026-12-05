@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Category.Ring.Colimits
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.Topology.Sheaves.Functors
 public import StacksFrontier.CategoryTheory.Sites.Modules.FreeAlgebraSheafLocalIso

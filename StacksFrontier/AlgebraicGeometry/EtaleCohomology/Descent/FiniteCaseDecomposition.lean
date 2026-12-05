@@ -212,7 +212,7 @@ def piProdAlgEquiv (R : Type*) [CommSemiring R] {L K : Type*} (G : L → K → T
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-- **The ring-theoretic content of the finite case of property (B) for a single covering.** Let
 `A → B` be module-finite, let `C` be an étale `B`-algebra with `Spec C → Spec B` surjective, and
@@ -349,23 +349,6 @@ theorem exists_notMem_isLocalizationAway_mul {A' A'' T : Type*} [CommRing A'] [C
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- **`(A' ⊗[A] B)[1/a]` as a `B`-algebra.** The localisation of the base change `A' ⊗[A] B` away
-from an element `a` of `A'` is an algebra over `B` through the right tensor factor.
-
-This is the `B`-algebra structure the decomposition produced by the ring argument of the finite
-case of property (B), [Stacks, Tag 04DQ], carries: the shrinking lemmas of
-`StacksFrontier.AlgebraicGeometry.EtaleCohomology.Descent.FiniteCaseAlgebra` work inside
-`(A' ⊗[A] B)[1/a]`, while the decomposition the geometric assembly needs must be an equivalence of
-`B`-algebras. -/
-@[instance_reducible]
-noncomputable def awayTensorRightAlgebra (A A' B : Type u) [CommRing A] [CommRing A'] [CommRing B]
-    [Algebra A A'] [Algebra A B] (a : A') :
-    Algebra B (Localization.Away (algebraMap A' (A' ⊗[A] B) a)) :=
-  ((algebraMap (A' ⊗[A] B) (Localization.Away (algebraMap A' (A' ⊗[A] B) a))).comp
-    (algebraMap B (A' ⊗[A] B))).toAlgebra
-
-attribute [local instance] awayTensorRightAlgebra
-
 /-- **Inverting an element of the base commutes with base change, `B`-linearly.** For an
 `A`-algebra `A'`, an `A`-algebra `B` and `a : A'`, the ring `B ⊗[A] A'[1/a]` is `(A' ⊗[A] B)[1/a]`,
 as `B`-algebras.
@@ -380,13 +363,14 @@ that makes the pieces subordinate to the covering. -/
 noncomputable def tensorLocalizationAwayEquivLeft (A A' B : Type u) [CommRing A] [CommRing A']
     [CommRing B] [Algebra A A'] [Algebra A B] (a : A') :
     (B ⊗[A] Localization.Away a) ≃ₐ[B] Localization.Away (algebraMap A' (A' ⊗[A] B) a) :=
-  AlgEquiv.ofRingEquiv
-    (f := (Algebra.TensorProduct.commRight A B (Localization.Away a)).toRingEquiv.trans
+  AlgEquiv.ofCommutes
+    ((Algebra.TensorProduct.commRight A B (Localization.Away a)).toRingEquiv.trans
       (tensorLocalizationAwayEquiv A A' B a).toRingEquiv)
     fun x => by
       change tensorLocalizationAwayEquiv A A' B a
         (Algebra.TensorProduct.commRight A B (Localization.Away a) (x ⊗ₜ[A] 1)) = _
-      rw [Algebra.TensorProduct.commRight_tmul, tensorLocalizationAwayEquiv_one_tmul]
+      rw [Algebra.TensorProduct.commRight_tmul, tensorLocalizationAwayEquiv_one_tmul,
+        IsScalarTower.algebraMap_apply B (A' ⊗[A] B)]
       rfl
 
 end Shrink

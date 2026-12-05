@@ -50,7 +50,7 @@ re-seated braiding as the conjugate of the given one, together with the identifi
 two comparisons.
 
 That identification is where the work is.  Tag 06YU's comparison is a field of a structure
-sealed with `irreducible_def`, so it is opaque; the handle on it used here is
+sealed with `@[no_expose]`, so it is opaque; the handle on it used here is
 `Stacks.SheafOfModules.DerivedMonoidal.derivedBifunctorTensorIso_hom_app_app`, which expresses
 the comparison of bifunctors at a pair of K-flat complexes through the one-sided K-flat
 comparison of `CochainComplex.KFlatBifunctor.derivedBifunctor`.  Chasing that through the
@@ -99,7 +99,7 @@ attribute [local instance] CochainComplex.KFlatMonoidal.homotopyMonoidal
 
 /-- **The re-seating isomorphism followed by the K-flat comparison of Tag 06YU is the
 comparison of the localized structure.**  Tag 06YU's comparison is opaque, being a field of an
-`irreducible_def`; this is the identification that makes a statement about
+`@[no_expose]`; this is the identification that makes a statement about
 `CochainComplex.KFlatMonoidal.derivedTensorIso` a statement about it. -/
 theorem canonicalReseatIso_comp_canonicalComparison {K L : Complexes R}
     (hK : KFlat R K) (hL : KFlat R L) :

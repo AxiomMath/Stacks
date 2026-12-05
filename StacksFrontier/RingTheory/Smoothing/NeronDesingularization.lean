@@ -152,7 +152,7 @@ private theorem algebraMap_tensor_comm {R S A : Type*} [CommRing R] [CommRing S]
 
 /-- The image of the uniformizer is a non-zero-divisor in the localized blowup. -/
 private theorem algebraMap_mem_nonZeroDivisors_tensor
-    (S : NeronSituation) (b : S.A) (hb : b ∈ S.maximalIdealPreimage) (a : S.A) :
+    (S : NeronSituation.{u, v, w}) (b : S.A) (hb : b ∈ S.maximalIdealPreimage) (a : S.A) :
     letI A' := affineBlowup0BIP S.maximalIdealPreimage b hb
     algebraMap (Localization.Away a) (TensorProduct S.A (Localization.Away a) A')
         (algebraMap S.A (Localization.Away a) b) ∈
@@ -179,7 +179,7 @@ private theorem algebraMap_mem_nonZeroDivisors_tensor
 outside `𝔭`: if `A' = A[𝔭/π]`, then the affine blowup of `A_a` is `A'_a`. -/
 @[stacks 0BJ3 "neron_localization"]
 theorem neron_affineBlowup_localization
-    (S : NeronSituation) (π : S.R)
+    (S : NeronSituation.{u, v, w}) (π : S.R)
     (_hπ : Irreducible π)
     (a : S.A)
     (_ha : a ∉ S.maximalIdealPreimage)

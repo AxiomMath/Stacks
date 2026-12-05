@@ -167,7 +167,7 @@ private theorem awnAffineDiagramMap_coequifibered (X : Scheme.{u}) :
     rw [he, hφ]
   let : Algebra N N' :=
     ((awnAffineDiagram X).map (homOfLE (U.basicOpen_le r)).op).hom.toAlgebra
-  let eAlg : (B ⊗[A] N) ≃ₐ[N] N' := AlgEquiv.ofRingEquiv (R := N) (f := e) fun n =>
+  let eAlg : (B ⊗[A] N) ≃ₐ[N] N' := AlgEquiv.ofCommutes (R := N) e fun n =>
     congrArg (fun f : N →+* N' => f n) he'
   let : IsLocalization.Away (algebraMap A N (r : A)) (B ⊗[A] N) := by
     infer_instance

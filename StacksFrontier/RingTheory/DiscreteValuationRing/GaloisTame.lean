@@ -86,18 +86,9 @@ theorem isTamelyRamified_of_isGalois_of_isUnit_finrank
         rw [hp]
         rfl
       rw [hk, this, one_pow]
-  · have : IsDedekindDomain (integralClosure A L) :=
-      (integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia A K L).2.2.2.1
-    have : Module.IsTorsionFree A (integralClosure A L) :=
-      Module.isTorsionFree_iff_algebraMap_injective.mpr (by
-        intro x y hxy
-        apply IsFractionRing.injective A K
-        apply (algebraMap K L).injective
-        simpa [IsScalarTower.algebraMap_apply A K L] using congrArg Subtype.val hxy)
-    rcases hchar with hp | hp
+  · rcases hchar with hp | hp
     · right
-      rw [Ideal.ramificationIdx'_eq_ramificationIdx (maximalIdeal A) m
-        (IsDiscreteValuationRing.not_a_field A), he]
+      rw [he]
       exact (Nat.Prime.coprime_iff_not_dvd hp).mpr fun hd ↦ not_dvd_of_isUnit h he_dvd hd
     · exact Or.inl hp
 

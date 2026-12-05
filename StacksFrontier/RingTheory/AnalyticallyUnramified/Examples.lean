@@ -673,7 +673,8 @@ theorem exists_not_mem_adjoin (hk : ¬ FiniteDimensional (pthPowerSubfield k p) 
   have := finiteDimensional_adjoin_of_pow_mem (exists_algebraMap_eq_pow' (p := p)) S
   rw [show IntermediateField.adjoin (pthPowerSubfield k p) S = ⊤ from
     eq_top_iff.mpr fun x _ => h x] at this
-  exact hk (IntermediateField.topEquiv.toLinearEquiv.finiteDimensional)
+  exact hk (IntermediateField.topEquiv (F := pthPowerSubfield k p)
+    (E := k)).toLinearEquiv.finiteDimensional
 
 open Classical in
 variable (k p) in
@@ -925,7 +926,8 @@ theorem not_finiteDimensional_laurentSeries
   intro hfin
   have : FiniteDimensional (FractionRing (finiteCoeffSubring k p))
       (⊤ : IntermediateField (FractionRing (finiteCoeffSubring k p)) (LaurentSeries k)) :=
-    IntermediateField.topEquiv.symm.toLinearEquiv.finiteDimensional
+    (IntermediateField.topEquiv (F := FractionRing (finiteCoeffSubring k p))
+      (E := LaurentSeries k)).symm.toLinearEquiv.finiteDimensional
   refine not_forall_not_mem_adjoin_image (K := FractionRing (finiteCoeffSubring k p)) ⊤
     (fun m => (indepSeries k p m : LaurentSeries k))
     (fun _ => trivial) fun m hm => coe_indepSeries_not_mem hk m ?_

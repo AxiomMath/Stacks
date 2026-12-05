@@ -192,7 +192,7 @@ theorem ker_tensorProductMk_of_surjective {S T : Type*} [CommRing S] [CommRing T
   have hcomp : TensorProduct.mk S T Q 1 =
       (e.toLinearEquiv.rTensor Q).toLinearMap ∘ₗ TensorProduct.mk S (S ⧸ RingHom.ker f) Q 1 := by
     ext q
-    simp only [TensorProduct.mk_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+    simp only [TensorProduct.mk_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
       Function.comp_apply, LinearEquiv.rTensor_tmul, AlgEquiv.toLinearEquiv_apply, map_one]
   rw [hcomp, LinearEquiv.ker_comp, LinearMap.ker_tensorProductMk, hker]
 

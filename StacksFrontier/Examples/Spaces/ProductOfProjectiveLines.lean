@@ -169,7 +169,7 @@ unif_hint powPresheaf_obj_eq_pi (ι ι' : Type u) (P P' W W' : Scheme.{u}) where
 lemma powPresheaf_app_eq {ι : Type u} {P V : Scheme.{u}} {W : Scheme.{u}ᵒᵖ}
     (G : yoneda.obj V ⟶ powPresheaf ι P) (β : W.unop ⟶ V) :
     G.app W β = fun i ↦ β ≫ yonedaEquiv G i := by
-  simpa [yonedaEquiv_apply] using G.naturality_apply β.op (𝟙 V)
+  simpa [yonedaEquiv_apply, TypeCat.ofHom_apply] using G.naturality_apply β.op (𝟙 V)
 
 /-- A tuple of compatible families of morphisms to `P` glues whenever each single family
 does. -/

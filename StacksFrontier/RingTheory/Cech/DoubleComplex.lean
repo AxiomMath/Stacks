@@ -203,7 +203,7 @@ theorem appendModEquiv_joinParts (f : Fin r → R) (g : Fin m → R) (s : Finset
       (fun y => isUnit_algebraMap_pairMod_mem M f g
         (le_of_eq (leftPart_joinParts s t).symm) (le_of_eq (rightPart_joinParts s t).symm) y)
       (LinearMap.ext fun x => ?_)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LocalizedModule.mkLinearMap_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LocalizedModule.mkLinearMap_apply,
       appendModEquiv_mk_one, pairModEquiv_mk_one, pairModCongr_mk_mk_one]
   exact LinearMap.congr_fun key z
 
@@ -258,7 +258,7 @@ noncomputable def pairUnreindex (f : Fin r → R) (g : Fin m → R) (n : ℕ) :
         (fun u => cechMod f (cechMod g M (rightPart u.val)) (leftPart u.val)) (joinIdx n w)
         (pairModCongr M f g (leftPart_joinParts w.val.1 w.val.2).symm
           (rightPart_joinParts w.val.1 w.val.2).symm y) := by
-  rw [pairUnreindex, DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [pairUnreindex, DirectSum.toModule_lof, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
 
 /-- The two reindexings are inverse to each other, in one direction. -/
 theorem pairReindex_comp_pairUnreindex (f : Fin r → R) (g : Fin m → R) (n : ℕ) :
@@ -610,12 +610,13 @@ theorem pairTermEquiv_comp_cechD (f : Fin r → R) (g : Fin m → R) (n : ℕ) :
         (pairTermEquiv M f g n).symm.toLinearMap := by
     refine DirectSum.linearMap_ext R fun w => LinearMap.ext fun y => ?_
     have h2 := pairTermEquiv_lof_join M f g n w ((pairModEquiv M f g w.val.1 w.val.2).symm y)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, pairTermEquiv_symm_lof,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, pairTermEquiv_symm_lof,
       LinearMap.add_apply]
     rw [pairTermEquiv_cechD_lof M f g n w, h2]
   refine LinearMap.ext fun x => ?_
   have hx := LinearMap.congr_fun key (pairTermEquiv M f g n x)
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using hx
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.symm_apply_apply] using hx
 
 /-! ### The total complex -/
 
@@ -636,7 +637,7 @@ theorem pairD_comp_pairD (f : Fin r → R) (g : Fin m → R) (n : ℕ) :
   have h1 := LinearMap.congr_fun (pairTermEquiv_comp_cechD M f g (n + 1))
     (cechD (Fin.append f g) M n y)
   have h2 := LinearMap.congr_fun (cechD_comp_cechD (Fin.append f g) M n) y
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.zero_apply] at h0 h1 h2
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.zero_apply] at h0 h1 h2
   simp only [LinearMap.comp_apply, LinearMap.zero_apply, pairD]
   rw [← h0, ← h1, h2, map_zero]
 

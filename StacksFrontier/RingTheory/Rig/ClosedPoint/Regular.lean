@@ -329,7 +329,7 @@ public theorem adicCompletionAlgEquiv_comp_algebraMap :
   calc
     RestrictedPowerSeries.adicCompletionAlgEquiv I (Fin n)
           (algebraMap A (RestrictedPowerSeries I (Fin n)) a) =
-        algebraMap A _ a := (RestrictedPowerSeries.adicCompletionAlgEquiv I (Fin n)).commutes' a
+        algebraMap A _ a := (RestrictedPowerSeries.adicCompletionAlgEquiv I (Fin n)).commutes a
     _ = algebraMap (MvPolynomial (Fin n) A) _ (MvPolynomial.C a) :=
       (DFunLike.congr_fun
         (IsScalarTower.algebraMap_eq A (MvPolynomial (Fin n) A)
@@ -372,7 +372,7 @@ public theorem map_quotientEquivQuotientMvPolynomial_ideal :
       (MvPolynomial.C : (A ⧸ p) →+* MvPolynomial (Fin n) (A ⧸ p)).comp
         (Ideal.Quotient.mk p) :=
     RingHom.ext fun a =>
-      (MvPolynomial.quotientEquivQuotientMvPolynomial (σ := Fin n) p).symm.commutes' a
+      (MvPolynomial.quotientEquivQuotientMvPolynomial (σ := Fin n) p).symm.commutes a
   rw [Ideal.map_map, Ideal.map_map, Ideal.map_map]
   exact congrArg (fun f : A →+* MvPolynomial (Fin n) (A ⧸ p) => I.map f) hc.symm
 
@@ -412,14 +412,14 @@ public noncomputable def restrictedPowerSeriesBaseChangeEquiv
       RestrictedPowerSeries (I.map (Ideal.Quotient.mk p)) (Fin n) := by
   letI : Algebra (A ⧸ p) (RestrictedPowerSeries I (Fin n) ⊗[A] (A ⧸ p)) :=
     Algebra.TensorProduct.rightAlgebra
-  refine AlgEquiv.ofRingEquiv (f := (baseChangeChain I p n).toRingEquiv) fun b => ?_
+  refine AlgEquiv.ofCommutes (baseChangeChain I p n).toRingEquiv fun b => ?_
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective b
   have hAB : algebraMap (A ⧸ p) (RestrictedPowerSeries I (Fin n) ⊗[A] (A ⧸ p))
         (Ideal.Quotient.mk p a) =
       algebraMap A (RestrictedPowerSeries I (Fin n) ⊗[A] (A ⧸ p)) a :=
     Algebra.TensorProduct.includeRight.commutes a
   rw [hAB]
-  exact (baseChangeChain I p n).commutes' a
+  exact (baseChangeChain I p n).commutes a
 
 /-- At every finite level, the base-change identification reduces a series
 coefficientwise modulo `p`. The polynomial `g` is any lift of that level's
@@ -624,14 +624,12 @@ public lemma isGeometricallyRegular_fibre
     IsFractionRing.ringEquivOfRingEquiv (A := R) (K := p.ResidueField)
       (B := R) (L := E) (RingEquiv.refl R)
   let e : p.ResidueField ≃ₐ[R] E :=
-    { toRingEquiv := e0
-      commutes' := fun r => by
-        simp [e0] }
+    AlgEquiv.ofCommutes e0 fun r => by
+      simp [e0]
   let : Algebra p.ResidueField E := e.toRingHom.toAlgebra
   let : Algebra E p.ResidueField := e.symm.toRingHom.toAlgebra
   let eSep : E ≃ₐ[E] p.ResidueField :=
-    { toRingEquiv := e.symm
-      commutes' := fun r => rfl }
+    AlgEquiv.ofCommutes (e.symm : E ≃+* p.ResidueField) fun r => rfl
   let : Algebra p.ResidueField (Ideal.Fiber (⊥ : Ideal R) S) :=
     Algebra.restrictScalars p.ResidueField E (Ideal.Fiber (⊥ : Ideal R) S)
   have hscalar : IsScalarTower E p.ResidueField (Ideal.Fiber (⊥ : Ideal R) S) :=
@@ -650,10 +648,9 @@ public lemma isGeometricallyRegular_fibre
   let : CommRing T := Algebra.TensorProduct.instCommRing
   let : Algebra p.ResidueField T := Algebra.TensorProduct.rightAlgebra
   let eField : E ≃ₐ[p.ResidueField] p.ResidueField :=
-    { toRingEquiv := e.symm
-      commutes' := fun x => e.symm_apply_apply x }
+    AlgEquiv.ofCommutes (e.symm : E ≃+* p.ResidueField) fun x => e.symm_apply_apply x
   have hRPE : IsScalarTower R p.ResidueField E :=
-    IsScalarTower.of_algebraMap_eq' (by ext x; exact (e.commutes' x).symm)
+    IsScalarTower.of_algebraMap_eq' (by ext x; exact (e.commutes x).symm)
   exact isGeometricallyRegular_of_algEquiv (h := hgeom') (e :=
     ((Algebra.TensorProduct.congr eField (Algebra.TensorProduct.commRight A R Q).symm).trans
       ((Algebra.TensorProduct.cancelBaseChange A R p.ResidueField p.ResidueField Q).trans

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Localization.Free
 public import StacksFrontier.AlgebraicGeometry.Flatness.BlowUpSquare.ChartPrincipalityTransfer
 public import StacksFrontier.AlgebraicGeometry.Flatness.BlowUpSquare.AffineChartRestrict
 public import StacksFrontier.AlgebraicGeometry.Flatness.BlowUpSquare.ChartPullback

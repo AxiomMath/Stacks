@@ -37,6 +37,20 @@ variable {C₁ C₂ C₁' C₂' D D' : Type*} [Category* C₁] [Category* C₂] 
   [HasShift D' ℤ] [Preadditive D] [Preadditive D'] [∀ n : ℤ, (shiftFunctor D n).Additive]
   [∀ n : ℤ, (shiftFunctor D' n).Additive]
 
+section Int
+
+/-- `CategoryTheory.Functor.CommShift₂.commShiftObj` at the setup `CommShift₂Setup.int`, installed
+as a local instance in this section. The shift monoid of `Functor.CommShift` is an `outParam`, so a
+search for `(G.obj X₁).CommShift _` through `commShiftObj` leaves the setup of `G` undetermined;
+when `G` is a restriction `G' ⋙ (whiskeringLeft _ _ _).obj F` or `F ⋙ G'`, the instances
+`CommShift₂.precomp₂` and `precomp₁` then search `AddCommMonoid _` at an unknown monoid, a search
+that does not terminate. -/
+abbrev CommShift₂.commShiftObjInt (G : C₁ ⥤ C₂ ⥤ D) [hG : G.CommShift₂Int] (X₁ : C₁) :
+    (G.obj X₁).CommShift ℤ :=
+  hG.commShiftObj X₁
+
+attribute [local instance] CommShift₂.commShiftObjInt
+
 /-- The commutation with the shift in the second variable of a bifunctor restricted along
 `F : C₂' ⥤ C₂` in its second variable. -/
 theorem commShiftIso_precomp₂_obj_hom_app (F : C₂' ⥤ C₂) [F.CommShift ℤ] (G : C₁ ⥤ C₂ ⥤ D)
@@ -52,6 +66,8 @@ theorem commShiftIso_precomp₁_obj_hom_app (F : C₁' ⥤ C₁) [F.CommShift �
     [G.CommShift₂Int] (K : C₁') (L : C₂) (m : ℤ) :
     (((F ⋙ G).obj K).commShiftIso m).hom.app L = ((G.obj (F.obj K)).commShiftIso m).hom.app L :=
   rfl
+
+end Int
 
 /-- The commutation with the shift in the second variable of a bifunctor postcomposed with `H`. -/
 theorem commShiftIso_postcompInt_obj_hom_app (G : C₁ ⥤ C₂ ⥤ D) [G.CommShift₂Int] (H : D ⥤ D')

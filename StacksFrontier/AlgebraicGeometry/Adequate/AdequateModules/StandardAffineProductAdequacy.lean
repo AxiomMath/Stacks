@@ -206,7 +206,7 @@ public theorem bijective_pi_cechUnit {ι : Type} [Finite ι]
       ((cechUnit (Pi.evalRingHom D j)).app C).hom c) := by
   let : ∀ j, Algebra (∀ k, D k) (D j) := fun j ↦ (Pi.evalRingHom D j).toAlgebra
   let ε : (∀ k, D k) ≃ₐ[∀ k, D k] (∀ j, D j) :=
-    { RingEquiv.refl (∀ k, D k) with commutes' := fun _ ↦ rfl }
+    AlgEquiv.ofCommutes (RingEquiv.refl (∀ k, D k)) fun _ ↦ rfl
   choose e he using fun j ↦ exists_ringEquiv_cechBaseChange (A := ∀ k, D k) (A' := D j) C
     (Pi.evalRingHom D j) rfl
   have key : (fun (c : ↥C) (j : ι) ↦ ((cechUnit (Pi.evalRingHom D j)).app C).hom c) =

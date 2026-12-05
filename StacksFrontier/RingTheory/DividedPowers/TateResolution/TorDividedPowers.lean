@@ -253,24 +253,10 @@ public theorem baseChangeMap_baseChange (ψ : P →ₐ[R] T) (d : A →ₗ[R] A)
   | tmul p a => simp
   | add x y hx hy => simp [map_add, hx, hy]
 
-/-- Base change commutes with suprema of submodules. -/
-public theorem baseChange_iSup (p : ℕ → Submodule R A) :
-    (⨆ i, p i).baseChange P = ⨆ i, (p i).baseChange P := by
-  have h (i : ℕ) : (p i).baseChange P =
-      Submodule.span P (TensorProduct.mk R P A 1 '' (p i : Set A)) := by
-    rw [Submodule.baseChange_eq_span, Submodule.map_coe]
-  calc
-    (⨆ i, p i).baseChange P =
-        Submodule.span P (TensorProduct.mk R P A 1 '' ⋃ i, (p i : Set A)) := by
-          rw [Submodule.iSup_eq_span, Submodule.baseChange_span]
-    _ = ⨆ i, Submodule.span P (TensorProduct.mk R P A 1 '' (p i : Set A)) := by
-          rw [Set.image_iUnion, Submodule.span_iUnion]
-    _ = ⨆ i, (p i).baseChange P := by simp only [← h]
-
 /-- The positive even part of a base change is the base change of the positive even part. -/
 public theorem positiveEvenPart_baseChange_eq (𝒜 : ℕ → Submodule R A) :
     positiveEvenPart (fun i ↦ (𝒜 i).baseChange P) = (positiveEvenPart 𝒜).baseChange P :=
-  (baseChange_iSup (P := P) fun d ↦ 𝒜 (2 * (d + 1))).symm
+  (Submodule.baseChange_iSup P fun d ↦ 𝒜 (2 * (d + 1))).symm
 
 /-- Scalar multiplication on a base change is multiplication by a coefficient. -/
 public theorem smul_eq_tmul_one_mul (p : P) (x : P ⊗[R] A) :

@@ -135,8 +135,10 @@ public theorem liftIdToTrivial_isHomLift (A : Type u) [CommRing A] (B : BigFppfS
       hx).property (trivialDeformation
     A B S hS toS hA p x hx hp M).property ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.post_map, Under.homMk_right,
-    liftIdToTrivial_right, liftBaseInclusion_right]
+  simp only [Under.comp_right,
+    Under.eqToHom_right (liftId A B S hS toS hA p x hx).property.symm,
+    Under.eqToHom_right (trivialDeformation A B S hS toS hA p x hx hp M).property,
+    Under.post_map, Under.homMk_right, liftIdToTrivial_right, liftBaseInclusion_right]
   exact IsHomLift.fac' p (squareZeroArrow A B S hS toS hA M) (trivialDeformation A B S hS toS hA p x
     hx hp M).val.hom
 
@@ -391,8 +393,10 @@ public def underFiberTransport (p : X ⥤ C) {U V : C} {y₁ y₂ : X}
     refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _
       (underMap_mem_fiber p hy₁ hy₂ ι hι a s) (underMap_mem_fiber p hy₁ hy₂ ι hι a t) ?_
     apply Under.UnderMorphism.ext
-    simp only [Under.comp_right, Under.eqToHom_right, Under.id_right, Under.post_map,
-      Under.homMk_right, Under.map_map_right]
+    simp only [Under.comp_right,
+      Under.eqToHom_right (underMap_mem_fiber p hy₁ hy₂ ι hι a s).symm,
+      Under.eqToHom_right (underMap_mem_fiber p hy₁ hy₂ ι hι a t), Under.id_right,
+      Under.post_map, Under.homMk_right, Under.map_map_right]
     exact IsHomLift.fac' p (𝟙 V) m.val.right⟩
   map_id t := Functor.Fiber.hom_ext ((Under.map ι).map_id t.val)
   map_comp m n := Functor.Fiber.hom_ext ((Under.map ι).map_comp m.val n.val)
@@ -434,8 +438,10 @@ public theorem underMap_map_isHomLift (p : X ⥤ C) {U V W : C} {y₁ y₂ : X}
     (underMap_mem_fiber p hy₁ hy₂ ι hι a s)
     (underMap_mem_fiber p hy₁ hy₂ ι hι a' t) ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.post_map, Under.homMk_right,
-    Under.map_map_right]
+  simp only [Under.comp_right,
+    Under.eqToHom_right (underMap_mem_fiber p hy₁ hy₂ ι hι a s).symm,
+    Under.eqToHom_right (underMap_mem_fiber p hy₁ hy₂ ι hι a' t), Under.post_map,
+    Under.homMk_right, Under.map_map_right]
   exact IsHomLift.fac' p g m.right
 
 end UnderFiberTransport

@@ -66,7 +66,7 @@ theorem isAdmissibleShortExact_of_ker_eq_range (f : Hom K L) (g : Hom L N)
       ∀ x : L.M, s (g.toFun x) = x - f.toFun (r.toFun x) := by
     refine ⟨(LinearMap.ker g.toFun).liftQ (LinearMap.id - f.toFun ∘ₗ r.toFun) hsub ∘ₗ
       (g.toFun.quotKerEquivOfSurjective hg).symm.toLinearMap, fun x => ?_⟩
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
     simp only [LinearMap.sub_apply, LinearMap.id_coe, id_eq, LinearMap.comp_apply]
   have hzero (x : L.M) : g.toFun (f.toFun (r.toFun x)) = 0 := by

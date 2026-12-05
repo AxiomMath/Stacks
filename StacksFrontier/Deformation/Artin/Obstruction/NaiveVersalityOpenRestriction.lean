@@ -286,7 +286,7 @@ public theorem isVersalAt_iff_restrict (u : U'.left)
         hcU']
     exact RingHom.congr_fun h
   let e : (U.left.residueField (j.base u) : Type u) ≃ₐ[Λ] (U'.left.residueField u : Type u) :=
-    AlgEquiv.ofRingEquiv (f := (asIso (j.residueFieldMap u)).commRingCatIsoToRingEquiv) hlin
+    AlgEquiv.ofCommutes (asIso (j.residueFieldMap u)).commRingCatIsoToRingEquiv hlin
   have heq : U'.left.fromSpecResidueField u ≫ j =
       Spec.map (CommRingCat.ofHom e.toAlgHom.toRingHom) ≫
         U.left.fromSpecResidueField (j.base u) := hres.symm

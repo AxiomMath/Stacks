@@ -90,9 +90,7 @@ private lemma formallySmooth_specialFiber
   let : IsScalarTower R R₀ A₀ := .of_algebraMap_eq' (by ext r; rfl)
   let : Algebra.Smooth R₀ A₀ := h₀
   let qA := Ideal.map (algebraMap R A) I
-  let eR : A₀ ≃ₐ[R] A ⧸ qA :=
-    { toRingEquiv := e
-      commutes' := he }
+  let eR : A₀ ≃ₐ[R] A ⧸ qA := AlgEquiv.ofCommutes e he
   let B : Type _ := TensorProduct R A k
   let : Algebra k B := Algebra.TensorProduct.rightAlgebra
   let : Algebra k ((A ⧸ qA) ⊗[R] k) := Algebra.TensorProduct.rightAlgebra
@@ -111,7 +109,7 @@ private lemma formallySmooth_specialFiber
     simp [hz]
   let eQT := Algebra.TensorProduct.quotientTensorEquiv (R := R) A k A qA
   let eQTk : (A ⧸ qA) ⊗[R] k ≃ₐ[k] B ⧸ J :=
-    AlgEquiv.ofRingEquiv (R := k) (f := eQT.toRingEquiv) (by
+    AlgEquiv.ofCommutes (R := k) eQT.toRingEquiv (by
       intro x
       calc
         eQT (algebraMap k ((A ⧸ qA) ⊗[R] k) x) = eQT ((1 : A ⧸ qA) ⊗ₜ[R] x) := by

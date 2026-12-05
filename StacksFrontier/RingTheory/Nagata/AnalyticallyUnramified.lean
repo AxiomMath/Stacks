@@ -246,7 +246,6 @@ theorem isNagataRing_tfae_isAnalyticallyUnramified {R : Type u} [CommRing R] [Is
     intro H S _ _ _ _ _ _
     have : Small.{u} S := Module.Finite.small R S
     let e : ULift.{v} (Shrink.{u} S) ≃ₐ[R] S := ULift.algEquiv.trans (Shrink.algEquiv R S)
-    have : IsDomain (ULift.{v} (Shrink.{u} S)) := Function.Injective.isDomain e e.injective
     have : IsLocalRing (ULift.{v} (Shrink.{u} S)) := e.symm.toRingEquiv.isLocalRing
     have := Module.Finite.equiv e.symm.toLinearEquiv
     exact IsAnalyticallyUnramified.of_ringEquiv e.symm.toRingEquiv
@@ -256,7 +255,6 @@ theorem isNagataRing_tfae_isAnalyticallyUnramified {R : Type u} [CommRing R] [Is
     intro H
     refine isNagataRing_of_finite_local_domains fun S _ _ _ _ _ _ ↦ ?_
     let e : ULift.{w} S ≃ₐ[R] S := ULift.algEquiv
-    have : IsDomain (ULift.{w} S) := Function.Injective.isDomain e e.injective
     have : IsLocalRing (ULift.{w} S) := e.symm.toRingEquiv.isLocalRing
     have := Module.Finite.equiv e.symm.toLinearEquiv
     have : IsLocalHom (algebraMap R (ULift.{w} S)) := isLocalHom_of_finite

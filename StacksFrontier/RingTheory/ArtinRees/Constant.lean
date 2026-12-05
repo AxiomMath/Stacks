@@ -286,8 +286,7 @@ theorem artinRees_baseChange {A : Type*} (B : Type*) [CommRing A] [CommRing B]
     (hf : IsArtinReesConstant I f c) :
     IsArtinReesConstant (Ideal.map (algebraMap A B) I) (LinearMap.baseChange B f) c := by
   intro n hn
-  rw [ArtinReesBaseChange.range_baseChange, ← Ideal.map_pow,
+  rw [LinearMap.range_baseChange, ← Ideal.map_pow,
     ArtinReesBaseChange.ideal_smul_top, ← ArtinReesBaseChange.baseChange_inf,
-    ← Ideal.map_pow, ArtinReesBaseChange.ideal_smul_top,
-    ArtinReesBaseChange.map_baseChange]
-  exact ArtinReesBaseChange.baseChange_mono (hf n hn)
+    ← Ideal.map_pow, ArtinReesBaseChange.ideal_smul_top, ← Submodule.baseChange_map]
+  exact Submodule.baseChange_mono _ (hf n hn)

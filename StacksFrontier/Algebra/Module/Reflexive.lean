@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.LeftExact
 public import StacksFrontier.Algebra.Module.LocalizedEquiv
 public import StacksFrontier.RingTheory.Depth.UnqualifiedDepth
 public import StacksFrontier.RingTheory.Depth.Nakayama
@@ -331,7 +332,7 @@ private lemma exists_scalar_retract
     simp only [LinearMap.comp_apply] at ha_x hb_x ⊢
     rw [hb_x]
     rw [show e'R = e'.symm.toLinearMap ∘ₗ mM from rfl]
-    simp only [LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [← ha_x, show (IsLocalizedModule.map S mP mM) a = e'.toLinearMap from rfl]
     simp
   refine ⟨ι, ⟨Fintype.ofFinite ι⟩, a, b', c, ?_, ?_⟩
@@ -2737,7 +2738,7 @@ private theorem adjoin_polynomial_propertySkModule (k : Type u) [Field k] :
   · have hmnot : ¬ m ≤ p := by
       intro hle
       exact hpm ((adjoinMaxIdeal_isMaximal k).eq_of_le hp.ne_top hle).symm
-    obtain ⟨c, hcm, hcp⟩ := IsConcreteLE.not_le_iff_exists.mp hmnot
+    obtain ⟨c, hcm, hcp⟩ := not_le_iff_exists_mem_notMem.mp hmnot
     apply min_two_le_moduleDepth_localized_of_conductor (S := P) p c hcp
     intro t
     exact ⟨⟨(c : P) * t, mul_mem_adjoin_of_mem_adjoinMaxIdeal k ⟨c, hcm⟩ t⟩, rfl⟩

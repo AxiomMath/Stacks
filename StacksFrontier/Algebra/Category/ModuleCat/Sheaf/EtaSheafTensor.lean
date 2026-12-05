@@ -563,7 +563,7 @@ private lemma rightMultiply_eq_zero_iff (I N : SheafOfModules.{u} Oâ‚“) (i : I â
       (TensorProduct.map LinearMap.id (i.val.app U).hom) = 0
     apply TensorProduct.ext'
     intro s a
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.zero_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.zero_apply]
     convert! h U s a using 1
 
 /-- A monomorphism into an `I`-torsion-free module whose source is annihilated by the ideal is

@@ -45,8 +45,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -238,6 +236,7 @@ instance Presentation.IsFinite.map {C : Type u₁} [Category.{v₁} C] {J : Grot
     rw [Presentation.map_relations_I]
     exact (Presentation.IsFinite.isFiniteType_relations (p := P)).finite
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `Xc` covers the site and each `D i` is quasicoherent data for `M.over (Xc i)` all of
 whose presentations are finite, then the glued quasicoherent data
 `QuasicoherentData.bind M Xc hX D` on `M` consists of finite presentations. -/

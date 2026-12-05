@@ -173,7 +173,7 @@ theorem cotangentSpaceBasis_comp_cotangentComplex_comp_relationClasses :
           (Fin P.n → T)).toLinearMap ∘ₗ
       ((toAlgebraPresentation P).toGenerators.toExtension.cotangentComplex.baseChange T) ∘ₗ
         relationClassesBaseChange T P =
-      Matrix.toLin' ((jacobianMatrixFull P).map (algebraMap A T)) := by
+      ((jacobianMatrixFull P).map (algebraMap A T)).mulVecLin := by
   classical
   set Q := toAlgebraPresentation P with hQ
   set E := Q.toGenerators.toExtension with hE
@@ -197,7 +197,7 @@ theorem cotangentSpaceBasis_comp_cotangentComplex_comp_relationClasses :
   simp only [Pi.basisFun_apply]
   rw [show relationClassesBaseChange T P (Pi.single j 1) = (1 : T) ⊗ₜ[A] d j by
     simp [relationClassesBaseChange, Fintype.linearCombination_apply, Pi.single_apply, d], hcol]
-  simp [Matrix.toLin'_apply, Matrix.mulVec_single, jacobianMatrixFull]
+  simp [Matrix.mulVec_single, jacobianMatrixFull]
 
 /-- **The conormal module of a presentation after inverting an element.** If `T = A_a` is
 formally smooth over `R`, the image of the Jacobian matrix of a presentation over `T` is a
@@ -207,7 +207,7 @@ theorem exists_split_jacobian [Algebra R T] [IsScalarTower R A T] (a : A)
     ∃ e : (Fin P.n → T) ≃ₗ[T]
         (T ⊗[A] (toAlgebraPresentation P).toGenerators.toExtension.Cotangent) ×
           (T ⊗[A] Ω[A⁄R]),
-      LinearMap.range (Matrix.toLin' ((jacobianMatrixFull P).map (algebraMap A T))) =
+      LinearMap.range ((jacobianMatrixFull P).map (algebraMap A T)).mulVecLin =
         LinearMap.range (e.symm.toLinearMap ∘ₗ LinearMap.inl T
           (T ⊗[A] (toAlgebraPresentation P).toGenerators.toExtension.Cotangent)
           (T ⊗[A] Ω[A⁄R])) := by
@@ -244,7 +244,7 @@ theorem exists_split_jacobian [Algebra R T] [IsScalarTower R A T] (a : A)
     exact congrFun (congrArg (fun φ : _ →ₗ[T] _ => (φ : _ → _)) hl) x
   obtain ⟨e, he, -⟩ := (hex.splitInjectiveEquiv hgsurj) ⟨l ∘ₗ bN.equivFun.symm.toLinearMap, hl'⟩
   refine ⟨e, ?_⟩
-  rw [← he, show Matrix.toLin' ((jacobianMatrixFull P).map (algebraMap A T)) =
+  rw [← he, show ((jacobianMatrixFull P).map (algebraMap A T)).mulVecLin =
     f ∘ₗ relationClassesBaseChange T P from
       (cotangentSpaceBasis_comp_cotangentComplex_comp_relationClasses T).symm]
   exact LinearMap.range_comp_of_range_eq_top f

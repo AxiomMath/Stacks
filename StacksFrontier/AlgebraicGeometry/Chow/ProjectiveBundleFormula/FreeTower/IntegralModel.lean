@@ -50,8 +50,13 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-! ### Affine-space bundles -/
 
+-- Not an `alias` of `Stacks.Chow.isAffineSpaceBundle_affineSpaceOver`: a public `alias` needs its
+-- target in the public scope, and `Chow.AffineBundle.BaseChange` is imported privately so that it
+-- is not re-exported to the importers of this file.
 /-- The projection of affine space is an affine-space bundle. -/
-alias isAffineSpaceBundle_affineSpace := Stacks.Chow.isAffineSpaceBundle_affineSpaceOver
+theorem isAffineSpaceBundle_affineSpace (T : Scheme.{u}) (r : ℕ) :
+    IsAffineSpaceBundle (𝔸(ULift.{u} (Fin r); T) ↘ T) r :=
+  Stacks.Chow.isAffineSpaceBundle_affineSpaceOver T r
 
 /-- **A morphism isomorphic over its target to the projection of affine space is an affine-space
 bundle.** -/

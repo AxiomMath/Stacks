@@ -60,7 +60,6 @@ open CategoryTheory.Pseudofunctor Opposite
 open scoped CategoryTheory.Pseudofunctor.StrongTrans
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- Two composites out of a representable agree iff the images of the corresponding points
 agree. -/
 private theorem comp_eq_comp_iff_app_eq

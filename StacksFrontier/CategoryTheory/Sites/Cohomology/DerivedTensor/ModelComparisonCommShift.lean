@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.CategoryTheory.Shift.CommShiftTwoInv
+public import StacksFrontier.CategoryTheory.Shift.CommShiftTwoPrecompIso
 public import StacksFrontier.CategoryTheory.Shift.CommShiftTwoWhisker
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.ModelComparison
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.Monoidal.CanonicalDerivedTensorCommShiftTwo
@@ -43,8 +44,13 @@ derived bifunctor at the two models and of
 
 The structure `Stacks.DerivedTensor.RingedSite.DerivedTensorProduct` carries a `commShift₂` field,
 registered as an instance, and the canonical derived tensor product is made opaque with
-`irreducible_def`, so that field is not definitionally the transported structure
+`@[no_expose]`, so that field is not definitionally the transported structure
 `canonicalTensor_commShift₂Int`. The statements below therefore name the latter explicitly.
+
+The last statement asks for the shift structure of `(G ⋙ T ⋙ (- ⋙ G)).flip.obj L`, a search that
+reaches the commutation data of `G ⋙ T ⋙ (- ⋙ G)` with its setup undetermined, where
+`CategoryTheory.Functor.CommShift₂.precomp₁` alone does not terminate; it is stated with
+`CategoryTheory.Functor.CommShift₂.precomp₁Int` installed as a local instance.
 -/
 
 @[expose] public noncomputable section
@@ -164,6 +170,8 @@ theorem derivedTensorProductFunctorModelIso_hom_commShift₂Int :
   dsimp only [derivedTensorProductFunctorModelIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerRight_hom, Iso.symm_hom]
   infer_instance
+
+attribute [local instance] Functor.CommShift₂.precomp₁Int
 
 /-- **The comparison of the derived tensor product at the two models commutes with the shift in
 the first variable**: for every fixed second argument `L`, the transformation

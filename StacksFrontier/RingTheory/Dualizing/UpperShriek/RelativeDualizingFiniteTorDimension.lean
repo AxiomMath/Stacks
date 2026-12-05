@@ -476,7 +476,7 @@ theorem relativeDualizingComplex_hasFiniteTorDimension_of_perfect [Algebra.Perfe
   p.relativeDualizingComplex_hasFiniteTorDimension_of_isPerfectModule
     ((StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution A).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective))
+        { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective))
 
 /-- **[Stacks, Tag 0BZW] (1)(b), under the flatness hypothesis of (2).**  For a flat homomorphism
 of finite type of Noetherian rings, `ω^•_{A/R} = φ^!(R)` has finite Tor dimension as a complex of

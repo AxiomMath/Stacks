@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.CategoryTheory.Triangulated.CompactObjects
 public import StacksFrontier.AlgebraicGeometry.Spaces.CompactGeneration.AffineGenerator
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.InductionPrinciple

@@ -311,7 +311,6 @@ add_to_sga "4½ Arcata 1.6.3" "special case" TopCat.Presheaf.IsCompatible
 add_to_sga "4½ Arcata 1.6.3" "special case" TopCat.Presheaf.IsSheaf
 add_to_sga "4½ Arcata 1.6.3" "special case" TopCat.Presheaf.restrict
 add_to_sga "4½ Arcata 1.6.3" "special case" TopCat.Presheaf.restrictOpen
-add_to_sga "4½ Arcata 1.6.3" "open-set sites" TopCat.Sheaf.instAbelian
 add_to_sga "4½ Arcata 1.6.4" Opens.grothendieckTopology
 add_to_sga "4½ Arcata 1.6.4" Opens.mem_grothendieckTopology
 add_to_sga "4½ Arcata 1.6.4" "partial" TopCat.Presheaf.presieveOfCovering.mem_grothendieckTopology

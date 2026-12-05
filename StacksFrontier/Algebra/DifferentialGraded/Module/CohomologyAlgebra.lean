@@ -154,7 +154,7 @@ def gradingZeroAlgEquivCocycleZero (A : DifferentialGradedAlgebra R)
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-- The identification `A^0 = Z^0(A)` is the identity on underlying elements. -/
 @[simp] theorem gradingZeroAlgEquivCocycleZero_apply (A : DifferentialGradedAlgebra R)
@@ -317,7 +317,8 @@ theorem cohomologyZeroEquivRegularEnd_mk (a : A.Cocycle 0) :
     cohomologyZeroEquivRegularEnd A (Quotient.mk _ a) =
       End.of ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).map (regularMulLeft A a)) := by
   refine End.ext ?_
-  simp only [cohomologyZeroEquivRegularEnd, Equiv.trans_apply, regularMulLeft, Functor.map_comp]
+  simp only [cohomologyZeroEquivRegularEnd, Equiv.trans_apply, Iso.homCongr_apply, Iso.refl_inv,
+    Category.id_comp, regularMulLeft, Functor.map_comp]
   rfl
 
 /-- The map `H^0(A) → End_{D(A, d)}(A)` of

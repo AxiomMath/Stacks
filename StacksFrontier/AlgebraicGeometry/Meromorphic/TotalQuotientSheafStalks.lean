@@ -103,7 +103,6 @@ lemma stalk_totalQuotientSheaf_isFractionRing_of_weaklyAssociated
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.presheaf.toTotalQuotientPresheaf ≫
       (stalkTotalQuotientSheafIso X x).hom).hom.toAlgebra
   exact IsLocalization.isLocalization_of_algEquiv _
-    { (stalkTotalQuotientSheafIso X x).commRingCatIsoToRingEquiv with
-      commutes' := fun _ => rfl }
+    (AlgEquiv.ofCommutes (stalkTotalQuotientSheafIso X x).commRingCatIsoToRingEquiv fun _ => rfl)
 
 end AlgebraicGeometry

@@ -386,7 +386,7 @@ theorem exists_iso_sigma_genericFiber (σ : Spec (.of R) ⟶ X) (hσ : σ ≫ f 
   refine ⟨J, pullback.congrHom rfl hc ≪≫ eJ, ?_⟩
   refine (Category.assoc _ _ _).trans ?_
   rw [heJ]
-  simp only [pullback.congrHom, pullback.map, asIso_hom, pullback.lift_fst, Category.comp_id]
+  simp only [pullback.congrHom, pullback.map, pullback.lift_fst, Category.comp_id]
 
 open Stacks.FundamentalGroup in
 /-- **The generic Galois cover extends to a finite étale cover** (first paragraph of the proof of

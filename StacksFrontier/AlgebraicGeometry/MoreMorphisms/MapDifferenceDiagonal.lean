@@ -94,9 +94,10 @@ noncomputable def appTopAlgHom (q : Y ⟶ S) {a' : X' ⟶ Y} {p : X' ⟶ S} (ha'
     Γ(Y, (⊤ : Y.Opens)) →ₐ[Γ(S, (⊤ : S.Opens))] Γ(X', (⊤ : X'.Opens)) :=
   let := appTopAlgebra (𝟙 Y ≫ q)
   let := appTopAlgebra p
-  AlgHom.mk a'.appTop.hom fun r ↦ by
-    change a'.appTop.hom (q.appTop.hom r) = p.appTop.hom r
-    rw [appTop_comp_apply, ha']
+  { a'.appTop.hom with
+    commutes' r := by
+      change a'.appTop.hom (q.appTop.hom r) = p.appTop.hom r
+      rw [appTop_comp_apply, ha'] }
 
 /-- The comorphism of `(b', a') : X' ⟶ Y ×_S Y` on global sections: the `Γ(S, ⊤)`-algebra map
 `Γ(Y, ⊤) ⊗[Γ(S, ⊤)] Γ(Y, ⊤) ⟶ Γ(X', ⊤)` sending `x ⊗ₜ y` to `b'.appTop x * a'.appTop y`. -/

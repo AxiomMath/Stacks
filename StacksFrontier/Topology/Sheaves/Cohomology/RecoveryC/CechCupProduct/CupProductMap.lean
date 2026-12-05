@@ -356,7 +356,7 @@ private theorem cechCochainsMap_zsmul {F G : ZPresheaf.{u, max v w} X}
     cechCochainsMap X U (z • f) p = z • cechCochainsMap X U f p := by
   apply Pi.hom_ext (f := fun t : Fin (p + 1) → ι => G.obj (op (∏ᶜ (U ∘ t))))
   intro t
-  simp [cechCochainsMap_comp_π]
+  simp [cechCochainsMap_comp_π, NatTrans.app_zsmul]
 
 @[reassoc] private theorem cechCochainsMap_d {F G : ZPresheaf.{u, max v w} X}
     (f : F ⟶ G) (p : ℕ) :

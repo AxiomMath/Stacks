@@ -189,7 +189,7 @@ noncomputable def integralClosurePiEquiv
     right_inv := fun _ => rfl
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl
-    commutes' := fun _ => rfl }
+    map_smul' := fun _ _ => rfl }
 
 /-- An idempotent is integral over any base ring, as a root of `X² - X`. -/
 theorem IsIdempotentElem.isIntegral {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {e : A}

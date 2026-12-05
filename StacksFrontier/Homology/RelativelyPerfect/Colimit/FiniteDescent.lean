@@ -134,7 +134,7 @@ private lemma baseChange_eq_conjugate_of_rTensor_comm
   apply TensorProduct.AlgebraTensorModule.ext
   intro r x
   apply (TensorProduct.AlgebraTensorModule.cancelBaseChange A S R R N).injective
-  simp only [LinearMap.baseChange_tmul, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.baseChange_tmul, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, cancelBaseChange_tmul_eq_smul_rTensor, map_smul]
   exact congrArg (fun y ↦ r • y) (h x).symm
 

@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Category.Ring.Under.Property
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import StacksFrontier.AlgebraicGeometry.FiniteEtaleColimits.BaseChangeCoproducts
 public import StacksFrontier.AlgebraicGeometry.FiniteEtaleColimits.EqualizerBaseChange
-import StacksFrontier.AlgebraicGeometry.Groupoids.Slicing.FlatBaseChangeOnIntersection
+public import StacksFrontier.AlgebraicGeometry.Groupoids.Slicing.FlatBaseChangeOnIntersection
 
 /-!
 # Base change preserves the finite colimits of finite étale covers

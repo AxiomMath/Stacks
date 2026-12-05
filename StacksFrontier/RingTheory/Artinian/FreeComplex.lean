@@ -179,15 +179,15 @@ permutation `A`'s source is free, i.e. `B s = 0`, then the column `s` of `A` car
 otherwise the basis vector `s` would lie in `ker A` but not in `range B`. -/
 private theorem exists_eq_one_of_row_eq_zero {a b c : ℕ} [Nontrivial R]
     {A : Matrix (Fin a) (Fin b) R} {B : Matrix (Fin b) (Fin c) R} (hA : IsPartialPerm A)
-    (hex : ker A.toLin' = range B.toLin') {s : Fin b} (hs : B s = 0) : ∃ r, A r s = 1 := by
+    (hex : ker A.mulVecLin = range B.mulVecLin) {s : Fin b} (hs : B s = 0) : ∃ r, A r s = 1 := by
   by_contra hcon
-  have hmem : Pi.single s (1 : R) ∈ ker A.toLin' := by
-    simp only [mem_ker, Matrix.toLin'_apply]
+  have hmem : Pi.single s (1 : R) ∈ ker A.mulVecLin := by
+    simp only [mem_ker, Matrix.mulVecLin_apply]
     funext r
     rw [Matrix.mulVec_single]
     simp [(hA.1 r s).resolve_right fun h => hcon ⟨r, h⟩]
   obtain ⟨w, hw⟩ := hex ▸ hmem
-  rw [Matrix.toLin'_apply] at hw
+  rw [Matrix.mulVecLin_apply] at hw
   have hs1 := congrFun hw s
   rw [mulVec_apply_of_row_eq_zero hs] at hs1
   simp at hs1
@@ -224,10 +224,10 @@ matrices (`hpp`) which is exact at every degree (`hex`). Then there are multipli
 private theorem exists_normalForm [Nontrivial R] {m : ℕ → ℕ}
     (M : ∀ i, Matrix (Fin (m i)) (Fin (m (i + 1))) R) (hpp : ∀ i, IsPartialPerm (M i))
     (hcx : ∀ i, M i * M (i + 1) = 0)
-    (hex : ∀ i, ker (M i).toLin' = range (M (i + 1)).toLin') :
+    (hex : ∀ i, ker (M i).mulVecLin = range (M (i + 1)).mulVecLin) :
     ∃ (c : ℕ → ℕ) (g : ∀ i, (Fin (m i) → R) ≃ₗ[R] ((Fin (c i) → R) × (Fin (c (i + 1)) → R))),
       (∀ i, m i = 0 → c i = 0) ∧
-      ∀ i, (g i).toLinearMap ∘ₗ (M i).toLin'
+      ∀ i, (g i).toLinearMap ∘ₗ (M i).mulVecLin
           = LinearMap.inr R _ _ ∘ₗ LinearMap.fst R _ _ ∘ₗ (g (i + 1)).toLinearMap := by
   classical
   choose pivot hpivot using fun (i : ℕ) (s : {s : Fin (m (i + 1)) // M (i + 1) s = 0}) =>
@@ -258,12 +258,12 @@ private theorem exists_isPartialPerm_family [IsArtinianRing R] [IsLocalRing R]
     ∃ (M : ∀ i, Matrix (Fin (C.n i)) (Fin (C.n (i + 1))) R)
       (ψ : ∀ i, (Fin (C.n i) → R) →ₗ[R] (Fin (C.n i) → R)),
       (∀ i, IsPartialPerm (M i)) ∧ (∀ i, M i * M (i + 1) = 0) ∧
-      (∀ i, ker (M i).toLin' = range (M (i + 1)).toLin') ∧
+      (∀ i, ker (M i).mulVecLin = range (M (i + 1)).mulVecLin) ∧
       (∀ i, Function.Bijective (ψ i)) ∧
-      (∀ i, (M i).toLin' ∘ₗ ψ (i + 1) = ψ i ∘ₗ (C.φ i).toLin') := by
+      (∀ i, (M i).mulVecLin ∘ₗ ψ (i + 1) = ψ i ∘ₗ (C.φ i).mulVecLin) := by
   obtain ⟨D, iso, -, -, hDtriv⟩ :=
     exists_trivial_iso_of_exact maximalIdeal_mem_associatedPrimes C hC
-  have hbij : ∀ i, Function.Bijective (Matrix.toLin' ((iso.P i)⁻¹)) := fun i =>
+  have hbij : ∀ i, Function.Bijective ((iso.P i)⁻¹).mulVecLin := fun i =>
     (Matrix.toLinearEquiv' _ (Matrix.invertibleOfIsUnitDet _
       (Matrix.isUnit_nonsing_inv_det _ (iso.unit i)))).bijective
   have hM : ∀ i, BoundedFreeComplex.transportφ C D iso.hn i
@@ -273,11 +273,11 @@ private theorem exists_isPartialPerm_family [IsArtinianRing R] [IsLocalRing R]
       = (iso.P i)⁻¹ * C.φ i := fun i => by
     rw [hM i, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ (iso.unit (i + 1)),
       Matrix.mul_one]
-  have hkeyLin : ∀ i, (BoundedFreeComplex.transportφ C D iso.hn i).toLin'
-        ∘ₗ Matrix.toLin' ((iso.P (i + 1))⁻¹)
-      = Matrix.toLin' ((iso.P i)⁻¹) ∘ₗ (C.φ i).toLin' := fun i => by
-    rw [← Matrix.toLin'_mul, ← Matrix.toLin'_mul, hkey i]
-  refine ⟨BoundedFreeComplex.transportφ C D iso.hn, fun i => Matrix.toLin' ((iso.P i)⁻¹),
+  have hkeyLin : ∀ i, (BoundedFreeComplex.transportφ C D iso.hn i).mulVecLin
+        ∘ₗ ((iso.P (i + 1))⁻¹).mulVecLin
+      = ((iso.P i)⁻¹).mulVecLin ∘ₗ (C.φ i).mulVecLin := fun i => by
+    rw [← Matrix.mulVecLin_mul, ← Matrix.mulVecLin_mul, hkey i]
+  refine ⟨BoundedFreeComplex.transportφ C D iso.hn, fun i => ((iso.P i)⁻¹).mulVecLin,
     fun i => BoundedFreeComplex.isPartialPerm_submatrix (D.φ i) (finCongr (iso.hn i))
       (finCongr (iso.hn (i + 1))) (hDtriv i), fun i => ?_, fun i => ?_, hbij, hkeyLin⟩
   · calc BoundedFreeComplex.transportφ C D iso.hn i
@@ -302,7 +302,7 @@ private theorem exists_truncation (e : ℕ) (n : ℕ → ℕ)
     ∃ (N : ℕ → ℕ) (Θ : ∀ i, (Fin (n i) → R) →ₗ[R] (Fin (N i) → R))
       (A : ∀ i, Matrix (Fin (N i)) (Fin (N (i + 1))) R),
       (∀ i, e + 1 < i → N i = 0) ∧ (∀ i ≤ e + 1, Function.Bijective (Θ i)) ∧
-      (∀ i ≤ e, (A i).toLin' ∘ₗ Θ (i + 1) = Θ i ∘ₗ φ i) ∧ (∀ i, A i * A (i + 1) = 0) := by
+      (∀ i ≤ e, (A i).mulVecLin ∘ₗ Θ (i + 1) = Θ i ∘ₗ φ i) ∧ (∀ i, A i * A (i + 1) = 0) := by
   classical
   obtain ⟨N, hNeq, hNzero, hNle⟩ : ∃ N : ℕ → ℕ, (∀ i ≤ e + 1, N i = n i) ∧
       (∀ i, e + 1 < i → N i = 0) ∧ (∀ i, N i ≤ n i) :=
@@ -320,12 +320,12 @@ private theorem exists_truncation (e : ℕ) (n : ℕ → ℕ)
         LinearMap.funLeft_surjective_of_injective R R _ (hρbij i hi).1⟩⟩
   -- the truncated complex, as a family of matrices
   obtain ⟨A, hAsq, hAcx⟩ : ∃ A : ∀ i, Matrix (Fin (N i)) (Fin (N (i + 1))) R,
-      (∀ i ≤ e, (A i).toLin' ∘ₗ Θ (i + 1) = Θ i ∘ₗ φ i) ∧ (∀ i, A i * A (i + 1) = 0) := by
+      (∀ i ≤ e, (A i).mulVecLin ∘ₗ Θ (i + 1) = Θ i ∘ₗ φ i) ∧ (∀ i, A i * A (i + 1) = 0) := by
     refine ⟨fun i => (LinearMap.toMatrix' (φ i)).submatrix (Fin.castLE (hNle i))
         (Fin.castLE (hNle (i + 1))), fun i _ => LinearMap.ext fun v => funext fun r => ?_, ?_⟩
     · have hB : φ i v = (LinearMap.toMatrix' (φ i)).mulVec v := by
-        rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']
-      simp only [LinearMap.comp_apply, Matrix.toLin'_apply, hΘapp, hB, Matrix.mulVec,
+        rw [← Matrix.mulVecLin_apply, LinearMap.mulVecLin_toMatrix']
+      simp only [LinearMap.comp_apply, Matrix.mulVecLin_apply, hΘapp, hB, Matrix.mulVec,
         Matrix.submatrix_apply, dotProduct]
       exact Fintype.sum_bijective _ (hρbij (i + 1) (by omega)) _ _ fun _ => rfl
     · intro i
@@ -353,13 +353,13 @@ private theorem exists_partialPerm_model [IsArtinianRing R] [IsLocalRing R] (e :
     ∃ (m : ℕ → ℕ) (M : ∀ i, Matrix (Fin (m i)) (Fin (m (i + 1))) R)
       (θ : ∀ i, (Fin (n i) → R) →ₗ[R] (Fin (m i) → R)),
       (∀ i, IsPartialPerm (M i)) ∧ (∀ i, M i * M (i + 1) = 0) ∧
-      (∀ i, ker (M i).toLin' = range (M (i + 1)).toLin') ∧
+      (∀ i, ker (M i).mulVecLin = range (M (i + 1)).mulVecLin) ∧
       m (e + 2) = 0 ∧ (∀ i ≤ e + 1, Function.Bijective (θ i)) ∧
-      (∀ i ≤ e, θ i ∘ₗ φ i = (M i).toLin' ∘ₗ θ (i + 1)) := by
+      (∀ i ≤ e, θ i ∘ₗ φ i = (M i).mulVecLin ∘ₗ θ (i + 1)) := by
   obtain ⟨N, Θ, A, hNzero, hΘbij, hAsq, hAcx⟩ := exists_truncation e n φ hφ
   -- package it as a `BoundedFreeComplex` of length `e + 1`
   let C : BoundedFreeComplex R := ⟨e + 1, N, A, hNzero, hAcx⟩
-  have hCsq : ∀ i ≤ e, (C.φ i).toLin' ∘ₗ Θ (i + 1) = Θ i ∘ₗ φ i := hAsq
+  have hCsq : ∀ i ≤ e, (C.φ i).mulVecLin ∘ₗ Θ (i + 1) = Θ i ∘ₗ φ i := hAsq
   have hCex : C.Exact := by
     intro i hi
     rcases lt_trichotomy i e with h | h | h
@@ -367,12 +367,12 @@ private theorem exists_partialPerm_model [IsArtinianRing R] [IsLocalRing R] (e :
         (hΘbij (i + 2) (by omega)) (hCsq i h.le) (hCsq (i + 1) (by omega))
         (LinearMap.exact_iff.mp (hexφ i h))
     · subst h
-      have hinj : Function.Injective (C.φ i).toLin' := by
+      have hinj : Function.Injective (C.φ i).mulVecLin := by
         refine Function.Injective.of_comp_right (g := Θ (i + 1)) ?_ (hΘbij (i + 1) (by omega)).2
         rw [← LinearMap.coe_comp, hCsq i le_rfl, LinearMap.coe_comp]
         exact (hΘbij i (by omega)).1.comp htop
-      rw [LinearMap.ker_eq_bot.2 hinj,
-        BoundedFreeComplex.range_eq_bot_of_zero_source (hNzero (i + 2) (by omega)) (C.φ (i + 1))]
+      exact (LinearMap.ker_eq_bot.2 hinj).trans (BoundedFreeComplex.range_eq_bot_of_zero_source
+        (hNzero (i + 2) (by omega)) (C.φ (i + 1))).symm
     · exact ker_eq_range_of_rank_eq_zero (hNzero (i + 1) (by omega)) _ _
   obtain ⟨M, ψ, hpp, hcx, hexM, hψbij, hψsq⟩ := exists_isPartialPerm_family C hCex
   refine ⟨N, M, fun i => ψ i ∘ₗ Θ i, hpp, hcx, hexM, hNzero (e + 2) (by omega),

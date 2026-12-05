@@ -268,7 +268,7 @@ theorem mem_smul_of_proj_eq_zero (hT : T.IsAdmissible) {d : ℕ} {z : T.Lim}
     have hg1 : g 1 = Ideal.Quotient.mk I 1 := by
       change q.symm 1 = _
       rw [map_one, map_one]
-    rw [hg1, LinearEquiv.coe_coe, TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul]
+    rw [hg1, LinearEquiv.coe_toLinearMap, TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul]
   rw [h1, map_zero, eq_comm, Submodule.Quotient.mk_eq_zero] at h2
   have h5 := Submodule.mem_map_of_mem
     (f := DirectSum.lof (limit Rg : CommRingCat.{u}) ℕ (fun d => T.piece d) d) h2

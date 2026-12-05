@@ -780,8 +780,8 @@ private theorem quotientPiHom_bijective {J : Type u} (A : J → Type v)
     Function.Bijective (quotientPiHom A I) := by
   constructor
   · intro x y hxy
-    induction x using Quotient.inductionOn' with | _ x =>
-      induction y using Quotient.inductionOn' with | _ y =>
+    induction x using Quotient.inductionOn with | _ x =>
+      induction y using Quotient.inductionOn with | _ y =>
         apply Ideal.Quotient.eq.mpr
         intro j
         have := congrFun hxy j

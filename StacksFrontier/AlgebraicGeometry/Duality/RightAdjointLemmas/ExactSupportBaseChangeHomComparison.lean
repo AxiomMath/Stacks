@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Products.Bifunctor
 public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.InternalHomPullbackInvertibility
 
 /-!

@@ -156,7 +156,7 @@ theorem isLocalization_away_envelopeAlgebraMapHom (r : B) [IsLocalization.Away r
   have : Module.Flat B B' := IsLocalization.flat B' (Submonoid.powers r)
   obtain ⟨e, he⟩ := exists_envelope_tensor_equiv_of_flat D D' hf hJJ
   let e' : (D.object ⊗[B] B') ≃ₐ[D.object] D'.object :=
-    AlgEquiv.ofRingEquiv (f := e) (fun x => by
+    AlgEquiv.ofCommutes e (fun x => by
       change e (x ⊗ₜ[B] 1) = _
       rw [he, map_one, mul_one]
       rfl)

@@ -176,7 +176,7 @@ theorem restrictDerivedSheafHomIso_structureSheaf (M : DerivedCategory S.Modules
     ((derivedOverFunctorEquiv U).hom.app _) _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · exact ((RingedSite.derivedSheafHomBifunctor (ringedSite U.toScheme.sheaf)).map
       (derivedUnitRestrictHom U).op).naturality ((derivedOverFunctorEquiv U).hom.app M)
-  · exact RingedSite.derivedStructureSheafHomIso_naturality _ _
+  · exact RingedSite.derivedStructureSheafHomIso_naturality (ringedSite U.toScheme.sheaf) _
   · exact bifunctor_mapIso_symm_op_app_comp _ _ _ _ _ rfl _
   · exact (derivedSheafHomSchemeOpenIso_natural_left U _ εs.inv).symm
   · exact RingedSite.siteEquivDerivedSheafHomIsoOfIso_structureSheaf _ _

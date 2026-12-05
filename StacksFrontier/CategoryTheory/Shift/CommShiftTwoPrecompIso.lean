@@ -31,6 +31,9 @@ a middle bifunctor whose commutation datum is written in two equal ways.
   with the shifts commutes with them itself.
 * `CategoryTheory.NatTrans.CommShift₂.comp_of_eq_data`: composition of shift-compatible
   transformations of bifunctors across two equal data on the middle bifunctor.
+* `CategoryTheory.Functor.CommShift₂.precomp₁Int`: `CategoryTheory.Functor.CommShift₂.precomp₁`
+  at the setup `CategoryTheory.CommShift₂Setup.int`, for use as a local instance where a search
+  leaves the setup undetermined.
 -/
 
 @[expose] public section
@@ -250,6 +253,21 @@ theorem precomp₁₂_commShiftFlipObj {C' C D : Type*} [Category* C'] [Category
       (precomp₁ F (G ⋙ (whiskeringLeft C' C D).obj F) h).commShiftFlipObj X₂) =
       CommShift.comp F (G.flip.obj (F.obj X₂)) :=
   rfl
+
+/-- **`CategoryTheory.Functor.CommShift₂.precomp₁` at the setup
+`CategoryTheory.CommShift₂Setup.int`**, to be installed with `attribute [local instance]` where it
+is needed. The shift monoid of `CategoryTheory.Functor.CommShift` is an `outParam`, so a search for
+the shift structure of `(F ⋙ G).obj X₁` or `(F ⋙ G).flip.obj X₂` through
+`CategoryTheory.Functor.CommShift₂.commShiftObj` or `commShiftFlipObj` asks for
+`(F ⋙ G).CommShift₂ h` with the setup `h`, and its monoid, unknown. `precomp₁` then starts by
+searching `AddCommMonoid _` at an unknown monoid, a search that does not terminate. The setup of
+this specialization is not a variable, so instance search tries it before `precomp₁`, and it fixes
+the monoid to `ℤ`. -/
+noncomputable abbrev precomp₁Int {C₁ C₁' C₂ D : Type*} [Category* C₁] [Category* C₁']
+    [Category* C₂] [Category* D] [HasShift C₁ ℤ] [HasShift C₁' ℤ] [HasShift C₂ ℤ] [HasShift D ℤ]
+    [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] (F : C₁' ⥤ C₁) [F.CommShift ℤ]
+    (G : C₁ ⥤ C₂ ⥤ D) [G.CommShift₂Int] : (F ⋙ G).CommShift₂Int :=
+  inferInstance
 
 end CategoryTheory.Functor.CommShift₂
 

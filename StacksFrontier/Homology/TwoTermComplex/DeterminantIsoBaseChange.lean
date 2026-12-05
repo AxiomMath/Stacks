@@ -365,7 +365,7 @@ theorem detBaseChange_one_tmul_detIsoEquiv
   have hkey := LinearMap.congr_fun
     (presentationTransport_baseChange φ hφ (presentation R K) (presentation R K') e)
     (1 ⊗ₜ[R] x)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul] at hkey
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.baseChange_tmul] at hkey
   have hleft := (presentationTransport_comp ((presentation R K).baseChange φ)
       (presentation A (PerfectTwoTermComplex.baseChange φ K))
       (presentation A (PerfectTwoTermComplex.baseChange φ K')) (Iso.refl _)
@@ -425,7 +425,7 @@ theorem detBaseChange_detIsoEquiv (hφ : letI : Algebra R A := φ.toAlgebra; Mod
   let : Algebra R A := φ.toAlgebra
   have : Module.Flat R A := hφ
   refine LinearMap.ext fun t => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   induction t using TensorProduct.inductionOn with
   | tmul b x =>
       have hsm : (b ⊗ₜ[R] x : A ⊗[R] ((det R).obj ⟨K⟩).of.obj) = b • (1 ⊗ₜ[R] x) := by

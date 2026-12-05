@@ -181,7 +181,9 @@ def normalizationStdIso (e : 𝒦X.complex ≅ (UpperShriek.shriekOf c f hf).obj
   (comparison X).inverse.mapIso
     ((ObjectProperty.ι _).mapIso ((upperShriek (ftsHomSelf hf) (c f hf)).mapIso
         (dualizingQCohIso c 𝒦Y (isDualizing_stdComplex c hωS 𝒦Y))) ≪≫
-      (ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso e.symm))
+      (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := X.Modules)
+          (SheafOfModules.isQuasicoherent X.ringCatSheaf))).mapIso
+        ((ObjectProperty.ι _).mapIso e.symm))
 
 end Generic
 

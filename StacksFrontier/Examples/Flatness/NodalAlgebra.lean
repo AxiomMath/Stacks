@@ -197,7 +197,7 @@ private lemma coefficientQuotientMap_ker {σ R : Type*} [CommRing R]
   ext p
   change coefficientQuotientMap J p = 0 ↔ ∀ d, p.coeff d ∈ J d
   rw [DFinsupp.ext_iff]
-  simp only [coefficientQuotientMap, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [coefficientQuotientMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     DFinsupp.mapRange.linearMap_apply, DFinsupp.mapRange_apply, DFinsupp.zero_apply]
   change (∀ d, (J d).mkQ (p.coeff d) = 0) ↔ _
   exact forall_congr' fun d => Ideal.Quotient.eq_zero_iff_mem

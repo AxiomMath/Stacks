@@ -242,7 +242,7 @@ public theorem existsUnique_specializationMorphism (s : GeometricPoint S)
     infer_instance
   let e := etaleLocalRing_strictHenselization_canonical B S hS tS Tt
   let eAlg : C ≃ₐ[↑Ry] ↥(etaleLocalRing B S hS tS) :=
-    { e.val with commutes' := fun r => e.property.1 r }
+    AlgEquiv.ofCommutes e.val fun r => e.property.1 r
   let hR : ↥R →+* ↥Ry := (S.presheaf.stalkSpecializes hys).hom
   let gR : ↥R →+* C := (algebraMap (↥Ry) C).comp hR
   let : Algebra ↥R C := gR.toAlgebra

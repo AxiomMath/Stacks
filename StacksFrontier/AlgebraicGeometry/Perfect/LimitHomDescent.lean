@@ -268,7 +268,7 @@ system of schemes of the situation. -/
 theorem isHomColimit_iff : IsHomColimit E₀ K₀ ↔ D.toSchemeSystem.IsColim E₀ K₀ := Iff.rfl
 
 /-- The inclusion of the stages `i ≥ 0` into the index is final. -/
-theorem final_stages : (Subtype.mono_coe (fun i : I => D.base ≤ i)).functor.Final :=
+theorem final_stages : (Subtype.val_monotone (fun i : I => D.base ≤ i)).functor.Final :=
   (Monotone.final_functor_iff _).2 fun i => by
     obtain ⟨k, hik, hk⟩ := directed_of (· ≤ ·) i D.base
     exact ⟨⟨k, hk⟩, hik⟩
@@ -276,7 +276,7 @@ theorem final_stages : (Subtype.mono_coe (fun i : I => D.base ≤ i)).functor.Fi
 /-- The limit of the stages `i ≥ 0` is the limit of the system. -/
 def isLimitToSchemeSystem : IsLimit D.toSchemeSystem.cone :=
   have := D.final_stages
-  (Functor.Initial.isLimitWhiskerEquiv (Subtype.mono_coe (fun i : I => D.base ≤ i)).functor.op
+  (Functor.Initial.isLimitWhiskerEquiv (Subtype.val_monotone (fun i : I => D.base ≤ i)).functor.op
     D.limitCone).symm D.isLimit
 
 end AlgebraicGeometry.DescentSituation

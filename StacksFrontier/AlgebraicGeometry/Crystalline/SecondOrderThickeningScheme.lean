@@ -488,7 +488,7 @@ public theorem secondOrderThickeningHomT_ext
   refine PresheafedSpace.hext _ _ rfl (heq_of_eq ?_)
   ext W z
   exact congrArg (fun φ : T.scheme.sheaf.obj ⟶ secondOrderThickeningPresheaf T Y f =>
-    (φ.app (op W)).hom z) huv
+    (φ.app W).hom z) huv
 
 /-- **`q₀ = q₀₁ ∘ p₀` for schemes**, the first relation of [Stacks, Tag 07J3]; it holds by the
 definition of `q₀`. -/

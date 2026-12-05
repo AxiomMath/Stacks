@@ -75,7 +75,6 @@ theorem localIso_isFinitelyPresentable (A : Type u) [CommRing A] :
   let E' := E.trans (commAlgCatEquivUnder (CommRingCat.of (ULift.{v} A)))
   have hfp : ((E'.functor.obj X).hom.hom).FinitePresentation :=
     hA.comp (.of_bijective (ULift.ringEquiv : ULift.{v} A ≃+* A).bijective)
-  have := Cardinal.fact_isRegular_aleph0.{max u v}
   change IsFinitelyPresentable.{max u v} X
   rw [IsFinitelyPresentable, ← isCardinalPresentable_iff_of_isEquivalence X _ E'.functor]
   exact CommRingCat.isFinitelyPresentable_under (CommRingCat.of (ULift.{v} A)) _ hfp

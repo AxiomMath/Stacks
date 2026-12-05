@@ -112,7 +112,8 @@ theorem wedgeBasisMap_bijective (v : Module.Basis ι R M) {a b : ℕ}
   have key : wedgeBasisMap v a b =
       ((v.exteriorPower a).equiv B (Equiv.refl _)).toLinearMap := by
     refine (v.exteriorPower a).ext fun t => funext fun s => ?_
-    rw [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply, wedgeBasisMap_basis,
+    rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
+      wedgeBasisMap_basis,
       Module.Basis.unitsSMul_apply, Module.Basis.reindex_apply, Pi.smul_apply]
     have he : eI.symm t = ⟨(compl hab).symm t, default⟩ := rfl
     rw [he, Pi.basis_apply]

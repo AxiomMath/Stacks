@@ -101,8 +101,7 @@ private noncomputable def dualKernelQuotientEquiv (k : Type u) [Field k] :
     let _ := TrivSqZeroExt.algebraBase k k
     (DualNumber k ⧸ dualKernel k) ≃ₐ[DualNumber k] k :=
   letI : Algebra (DualNumber k) k := TrivSqZeroExt.algebraBase k k
-  AlgEquiv.ofRingEquiv
-    (f := RingHom.quotientKerEquivOfSurjective (dualProjection_surjective k))
+  AlgEquiv.ofCommutes (RingHom.quotientKerEquivOfSurjective (dualProjection_surjective k))
     fun x => RingHom.quotientKerEquivOfSurjective_apply_mk (dualProjection_surjective k) x
 
 /-- An element of a lift killed by the reduction map lies in the kernel ideal of the dual-number
@@ -123,7 +122,7 @@ public lemma reduction_kernel_mem {V : Type w} [AddCommGroup V] [Module k V]
     (LinearEquiv.refl (DualNumber k) X.carrier)
   have hqmk : (TensorProduct.mk (DualNumber k) (DualNumber k ⧸ dualKernel k)
       X.carrier 1) m = 0 :=
-    t.injective (by simpa [t, q, dualKernelQuotientEquiv] using hmk)
+    t.injective (by simpa [t] using hmk)
   refine (Submodule.Quotient.mk_eq_zero (dualKernel k • ⊤)).mp ?_
   simpa [TensorProduct.quotTensorEquivQuotSMul_mk_one_tmul] using
     congrArg (TensorProduct.quotTensorEquivQuotSMul (R := DualNumber k) X.carrier (dualKernel k))

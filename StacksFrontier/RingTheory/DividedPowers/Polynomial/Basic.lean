@@ -672,7 +672,7 @@ private theorem integralTensorAugmentation_ker (R : Type*) [CommRing R]
       (Algebra.TensorProduct.map
         (dividedPowerPolynomialAugmentation ℤ ι) (AlgHom.id ℤ R)).toRingHom) = _
   exact (RingHom.ker_comp_of_injective _
-    (Algebra.TensorProduct.lid ℤ R).injective).trans
+    (EquivLike.injective (Algebra.TensorProduct.lid ℤ R))).trans
       (integralTensorAugmentationMap_ker R ι)
 
 private theorem map_inf_ker_eq_mul_of_leftInverse

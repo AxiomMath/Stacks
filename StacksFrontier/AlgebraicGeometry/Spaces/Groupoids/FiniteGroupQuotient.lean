@@ -64,10 +64,10 @@ theorem property_graph (U : Over S) (P : MorphismProperty Scheme.{u}) [P.Respect
   let d : U ⟶ U ⨯ U := prod.lift (𝟙 U) (𝟙 U)
   let p : (U ⨯ U).left ≅ pullback U.hom U.hom := Over.prodLeftIsoPullback U U
   have hfst : d.left ≫ p.hom ≫ pullback.fst U.hom U.hom = 𝟙 U.left := by
-    rw [Over.prodLeftIsoPullback_hom_fst, ← Over.comp_left U (U ⨯ U) U d (prod.fst (X := U))]
+    rw [Over.prodLeftIsoPullback_hom_fst, ← Over.comp_left d (prod.fst (X := U))]
     simp [d]
   have hsnd : d.left ≫ p.hom ≫ pullback.snd U.hom U.hom = 𝟙 U.left := by
-    rw [Over.prodLeftIsoPullback_hom_snd, ← Over.comp_left U (U ⨯ U) U d (prod.snd (X := U))]
+    rw [Over.prodLeftIsoPullback_hom_snd, ← Over.comp_left d (prod.snd (X := U))]
     simp [d]
   have heqDiag : d.left ≫ p.hom = pullback.diagonal U.hom :=
     pullback.hom_ext (by simpa using hfst) (by simpa using hsnd)

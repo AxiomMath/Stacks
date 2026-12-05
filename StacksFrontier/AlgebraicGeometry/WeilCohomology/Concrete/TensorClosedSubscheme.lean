@@ -286,7 +286,7 @@ theorem tensorInt_closedSubscheme {d d' e e' : ℕ} (hX : RelativeDimension sX d
         (pullback.snd (tensorPr₂₄ sX sX' sY sY') a') qA' _
         (isCohenMacaulayLocalRing_stalk_of_smooth k qA' _)⟩
   simp only [tensorInt, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
-    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   rw [flatPullbackChow_mk_cycleAssociatedToClosedSubscheme (tensorBase sX sX' sY sY')
       (prodBase sX sY) (tensorPr₁₃ sX sX' sY sY') (tensorPr₁₃_comp_prodBase sX sX' sY sY')
       (e' + d') (relativeDimension_tensorPr₁₃ k sX sX' sY sY' hX' hY') a _

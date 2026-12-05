@@ -196,7 +196,7 @@ round, as an `R'`-algebra isomorphism.  This is the identification along which f
 finite presentation of `A'` over `R'` are obtained, and it is the same one
 [stacks 0DHW] is stated with. -/
 def baseChangeComm : (R' ⊗[R] A) ≃ₐ[R'] A ⊗[R] R' :=
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R R' A).toRingEquiv)
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R R' A).toRingEquiv
     (fun r' => by
       change (Algebra.TensorProduct.comm R R' A) (algebraMap R' (R' ⊗[R] A) r') = _
       rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self_apply,

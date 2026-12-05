@@ -59,7 +59,7 @@ theorem trace_eq_of_pairing (σ τ : G →ₗ[ZMod N] G) (c : ZMod N) (hc : IsUn
   have hconj : Φe.conj σ = Module.Dual.transpose τ := by
     refine LinearMap.ext fun f => LinearMap.ext fun b => ?_
     obtain ⟨a, rfl⟩ := hΦbij.2 f
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show Φe.symm (Φ a) = a from Φe.symm_apply_apply a]
     exact hadj a b
   rw [← LinearMap.trace_conj' σ Φe, hconj, LinearMap.trace_transpose']

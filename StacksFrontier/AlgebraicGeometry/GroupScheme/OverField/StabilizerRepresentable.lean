@@ -74,9 +74,9 @@ theorem RightStabilises.comp {h : T ⟶ G} {U : G.left.Opens} {f : Γ(G.left, U)
   refine Eq.trans ?_ (e.trans ?_)
   · exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
       ((congrArg Over.Hom.left (stabilizerBaseChange_fst φ)).symm.trans
-        (Over.comp_left _ _ _ _ _)) _ _ _ _) f
+        (Over.comp_left _ _)) _ _ _ _) f
   · exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
-      ((Over.comp_left _ _ _ _ _).symm.trans
+      ((Over.comp_left _ _).symm.trans
         (congrArg Over.Hom.left (stabilizerBaseChange_rightTranslate φ h))) _ _ _ _) f
 
 end AlgebraicGeometry

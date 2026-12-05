@@ -73,7 +73,7 @@ private noncomputable def locallyConstantAlgEquivPi
   right_inv f := rfl
   map_mul' f g := rfl
   map_add' f g := rfl
-  commutes' r := rfl
+  map_smul' r f := rfl
 
 /-- The function ring of a finite discrete space is a finite product of copies of the base ring,
 hence a local isomorphism over it. -/

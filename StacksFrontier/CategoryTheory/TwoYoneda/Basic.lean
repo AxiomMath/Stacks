@@ -90,10 +90,7 @@ morphisms: based natural transformations).
 
 @[expose] public section
 
--- Load-bearing: several steps below identify `Functor.Fiber.homMk` applications whose
--- `IsHomLift` instance arguments only agree at default transparency.
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory
 
 namespace CategoryTheory

@@ -77,7 +77,7 @@ private theorem exists_monic_mul_map_eq_of_isCoprime (h8 : Item8 R) (f : R[X]) (
     ext x
     simp
   let β : ResidueField R ≃ₐ[R] (maximalIdeal R).ResidueField :=
-    AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hkerres.symm).trans
+    AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hkerres.symm).trans
       (RingHom.quotientKerEquivOfSurjective hsurjres)) (fun _ => rfl)
   have hβ : ∀ r : R, β (residue R r) = algebraMap R (maximalIdeal R).ResidueField r := by
     intro r

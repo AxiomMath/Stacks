@@ -952,7 +952,7 @@ theorem finrank_of_secondProjection_retract {K V W : Type*} [Field K] [AddCommGr
     Module.finrank K V = 1 := by
   rw [(linearEquivOfSecondProjection (e.toLinearMap.comp i) (r.comp e.symm.toLinearMap)
     (fun x => by
-      simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+      simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
         using hir x)
     (fun z => by simpa using hri (e.symm z))).finrank_eq, Module.finrank_self]
 

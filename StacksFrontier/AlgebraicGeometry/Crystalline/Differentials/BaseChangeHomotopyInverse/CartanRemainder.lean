@@ -6,14 +6,14 @@ public import StacksFrontier.AlgebraicGeometry.Crystalline.Differentials.BaseCha
 public import StacksFrontier.RingTheory.Flat.UniversallyInjective
 
 /-!
-# Exterior powers under scalar extension, and the Cartan remainder
+# Factoring through an injection, and the Cartan remainder
 
 The first, purely algebraic, step towards the homotopy inverse up to `a` of the base change map
-of de Rham complexes (Stacks, Tag 07Q7): the identification `S ⊗_R ⋀^n W ≃ ⋀^n (S ⊗_R W)` on
-pure wedges, factoring a linear map through an injective one whose range contains its image,
-and the Cartan remainder `s - d h - h d` of a degreewise homotopy `h`, with the criterion that an
-injective chain map admits a reverse chain map as soon as the Cartan remainder factors through
-it. The remaining parts are imported by
+of de Rham complexes (Stacks, Tag 07Q7): factoring a linear map through an injective one whose
+range contains its image, and the Cartan remainder `s - d h - h d` of a degreewise homotopy `h`,
+with the criterion that an injective chain map admits a reverse chain map as soon as the Cartan
+remainder factors through it. The identification `S ⊗_R ⋀^n W ≃ ⋀^n (S ⊗_R W)` that the next
+step uses is Mathlib's `exteriorPower.baseChangeEquiv`. The remaining parts are imported by
 `StacksFrontier.AlgebraicGeometry.Crystalline.Differentials.BaseChangeHomotopyInverse`.
 -/
 
@@ -28,42 +28,6 @@ namespace Crystalline
 
 open Stacks.DeRham.DifferentialDescent
 
-
-section ExteriorScalarExtension
-
-variable (R S W : Type*) [CommRing R] [CommRing S] [Algebra R S]
-  [AddCommGroup W] [Module R W]
-
-noncomputable def exteriorScalarInclusion (n : ℕ) :
-    (⋀[R]^n W) →ₗ[R] (⋀[S]^n (S ⊗[R] W)) :=
-  exteriorPower.alternatingMapLinearEquiv
-    (({ toMultilinearMap := (exteriorPower.ιMulti S n).toMultilinearMap.restrictScalars R
-        map_eq_zero_of_eq' := fun v _i _j hv hij =>
-          (exteriorPower.ιMulti S n).map_eq_zero_of_eq v hv hij } :
-        (S ⊗[R] W) [⋀^Fin n]→ₗ[R] (⋀[S]^n (S ⊗[R] W))).compLinearMap
-      (TensorProduct.mk R S W 1))
-
-private theorem exteriorScalarInclusion_ιMulti (n : ℕ) (v : Fin n → W) :
-    exteriorScalarInclusion R S W n (exteriorPower.ιMulti R n v) =
-      exteriorPower.ιMulti S n (fun i => 1 ⊗ₜ[R] v i) := by
-  simp [exteriorScalarInclusion]
-  rfl
-
-theorem exteriorScalarInclusion_isBaseChange (n : ℕ) :
-    IsBaseChange S (exteriorScalarInclusion R S W n) :=
-  DeRhamBaseChange.isBaseChange_exteriorPower (TensorProduct.isBaseChange R W S)
-    _ (exteriorScalarInclusion_ιMulti R S W n)
-
-noncomputable def exteriorScalarEquiv (n : ℕ) :
-    S ⊗[R] (⋀[R]^n W) ≃ₗ[S] (⋀[S]^n (S ⊗[R] W)) :=
-  (exteriorScalarInclusion_isBaseChange R S W n).equiv
-
-theorem exteriorScalarEquiv_tmul_ιMulti (n : ℕ) (s : S) (v : Fin n → W) :
-    exteriorScalarEquiv R S W n (s ⊗ₜ[R] exteriorPower.ιMulti R n v) =
-      s • exteriorPower.ιMulti S n (fun i => 1 ⊗ₜ[R] v i) := by
-  simp [exteriorScalarEquiv, exteriorScalarInclusion_ιMulti]
-
-end ExteriorScalarExtension
 
 /-- Factor a linear map through an injective linear map when its image is known to lie in the
 range.  This is the bridge used below to turn the Cartan homotopy identity into a map with

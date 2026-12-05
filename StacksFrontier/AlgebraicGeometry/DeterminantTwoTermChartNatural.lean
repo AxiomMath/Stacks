@@ -153,7 +153,7 @@ theorem detBaseChangeIso_natural (φ : R →+* A)
     transSymmEqSymmTrans e₁ c' e₂ (PerfectTwoTermComplex.baseChangeIso φ c) hc.symm
   refine LinearMap.ext fun t => ?_
   have hbase := LinearMap.congr_fun (detBaseChange_detIsoEquiv φ hφ c) t
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hbase
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hbase
   change detIsoEquiv e₂.symm
       (detBaseChange φ hφ K₂ (LinearMap.baseChange A (detIsoEquiv c).toLinearMap t)) =
     detIsoEquiv c' (detIsoEquiv e₁.symm (detBaseChange φ hφ K₁ t))

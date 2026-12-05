@@ -30,9 +30,6 @@ this file therefore also imports with `import all`: that lemma cannot be made pu
 
 @[expose] public section
 
--- The endpoints of the chosen cartesian lifts compared below are spelled through
--- `Functor.pullbackFiber`, `Functor.Fiber.fiberInclusion` and `Functor.fiberFunctorOfCompEq`, so
--- the instance arguments of `IsHomLift` and `IsCartesian` are only found after unfolding those.
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 universe vb v u₀ u₁ u₂ u₃ u₄ u₅ u₆

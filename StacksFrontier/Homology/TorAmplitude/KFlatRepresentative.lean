@@ -64,12 +64,11 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R]
 
 /-! ### Termwise tensoring versus tensoring with a module in degree zero -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Termwise tensoring by `M` is naturally isomorphic to the total tensor product with `M`
 placed in cohomological degree `0`. -/
 private noncomputable def tensorSingleIso (M : ModuleCat.{u} R)

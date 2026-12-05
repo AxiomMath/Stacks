@@ -713,7 +713,6 @@ namespace Resolution
 open CochainComplex CochainComplex.HomComplex HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [Ring R] [Small.{v} R]
 
 private noncomputable abbrev regular := ModuleCat.of R (Shrink.{v} R)

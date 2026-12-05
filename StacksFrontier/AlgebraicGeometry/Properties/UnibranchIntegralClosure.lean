@@ -92,7 +92,7 @@ public theorem exists_isLocalRing_of_algEquiv_integralClosure [IsLocalRing A]
       right_inv := fun _ => Subtype.ext rfl
       map_mul' := fun _ _ => Subtype.ext rfl
       map_add' := fun _ _ => Subtype.ext rfl
-      commutes' := fun _ => Subtype.ext rfl }
+      map_smul' := fun _ _ => Subtype.ext rfl }
   let eDB : D ≃ₐ[A] B := eDC.trans eB.symm
   have hloc : IsLocalRing B := eDB.toRingEquiv.isLocalRing
   refine ⟨hloc, ?_⟩

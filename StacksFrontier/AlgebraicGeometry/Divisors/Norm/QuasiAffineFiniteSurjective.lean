@@ -100,7 +100,7 @@ theorem exists_restrict_eq_and_restrict_compl_eq_zero {Y : Scheme.{u}} (U : Y.Op
   have key : ∀ b, Y.presheaf.map (homOfLE (le_top (a := V b))).op
       (Y.presheaf.map (eqToHom hcover.symm).op t₀) = sf b := fun b => by
     rw [← ConcreteCategory.comp_apply, ← Y.presheaf.map_comp, ← op_comp,
-      Subsingleton.elim (homOfLE (le_top (a := V b)) ≫ eqToHom hcover.symm) (Opens.leSupr V b)]
+      Subsingleton.elim (homOfLE (le_top (a := V b)) ≫ eqToHom hcover.symm) (Opens.leISup V b)]
     exact ht₀ b
   exact ⟨_, key true, key false⟩
 

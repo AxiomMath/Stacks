@@ -610,7 +610,7 @@ the identification of the pulled-back dual,
 
 The derived tensor product here is `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor`,
 the one [Stacks, Tag 0944] is stated over, which is a different construction, made opaque with
-`irreducible_def`, from the `Stacks.SheafOfModules.canonicalDerivedTensorProduct` of
+`@[no_expose]`, from the `Stacks.SheafOfModules.canonicalDerivedTensorProduct` of
 `AlgebraicGeometry.RingedSite.tensorDerivedDualSystem`; their bifunctors are identified by
 `AlgebraicGeometry.RingedSite.derivedTensorFunctorIso`, but no declaration of this library
 transports this isomorphism of towers across that identification. The `hproj` hypothesis

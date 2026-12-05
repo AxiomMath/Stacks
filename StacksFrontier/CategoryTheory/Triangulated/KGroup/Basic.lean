@@ -585,8 +585,6 @@ section
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -638,6 +636,7 @@ variable
   (D'' : Type u'') [Category.{v''} D''] [Limits.HasZeroObject D''] [HasShift D'' ℤ]
     [Preadditive D''] [∀ n : ℤ, (shiftFunctor D'' n).Additive] [Pretriangulated D'']
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks Tag 0FCT (Lemma 13.28.6).**
 Let `D`, `D'`, `D''` be triangulated categories and let `F : D ⥤ (D' ⥤ D'')` be a
 (curried) bifunctor `⊗ : D × D' → D''`.  Assume that

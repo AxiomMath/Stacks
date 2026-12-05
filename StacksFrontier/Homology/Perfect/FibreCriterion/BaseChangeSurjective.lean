@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.Smooth.Local
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import StacksFrontier.Homology.Perfect.Basic
@@ -35,10 +36,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
-
--- The truncation and base-change identifications below read instances through iterated
--- `mapHomologicalComplex` and `opcycles` isomorphisms; this needs the pre-4.x defeq transparency.
-set_option backward.isDefEq.respectTransparency false
 
 namespace StacksDraft.Perfect
 
@@ -92,6 +89,7 @@ private lemma surjective_cycles_of_homology_lifts
   rw [map_add, hy', ← hdiff]
   abel
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The lifting condition of `CohomologyBaseChangeSurjective` produces a surjection from the base
 change of the cocycles onto the cocycles of the base change. -/
 private lemma surjective_baseChange_cycles_of_homology_lifts

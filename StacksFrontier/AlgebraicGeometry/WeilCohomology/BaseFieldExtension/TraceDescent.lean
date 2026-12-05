@@ -228,7 +228,7 @@ private theorem traceContract_eq_contractRight_smul (hA5 : 𝔇.KunnethAxiom)
         (Φ.tateUnit ^ (d : ℤ) •
           Φ.tensorIso X X (1 ⊗ₜ (𝔇.kunnethEquiv hA5 X X).symm (𝔇.κ _ d g))) := by
   simp only [FirstChernClassData.traceContract, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, Φ.kunnethEquiv_symm_eq hA5 hA5' X X _ _ _ hg, map_smul]
+    LinearEquiv.coe_toLinearMap, Φ.kunnethEquiv_symm_eq hA5 hA5' X X _ _ _ hg, map_smul]
 
 /-- **The linear algebra principle of (A6), descent direction.** Let `g ∈ H^*(X × X)(d)` and
 `g' ∈ (H')^*(X_{k'} × X_{k'})(d)` have the same image in `(H')^*((X × X)_{k'})`, up to the
@@ -270,7 +270,7 @@ theorem exists_traceContract_eq_one (hA5 : 𝔇.KunnethAxiom) (hA5' : 𝔇'.Kunn
   simp only [lid_rTensor_contractAux, LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hπ1,
     one_smul] at h2
   simpa only [FirstChernClassData.traceContract, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, hL] using h2
+    LinearEquiv.coe_toLinearMap, hL] using h2
 
 /-! ### (A9): a trace for `g` extends to a trace for `g'` -/
 
@@ -301,7 +301,8 @@ theorem exists_traceContract_eq_one_extend (hA5 : 𝔇.KunnethAxiom) (hA5' : �
       c⁻¹ * algebraMap F F' (𝔇.untwistTrace X d lam b) := fun b => by
     rw [FirstChernClassData.untwistTrace_comp_tateTwistCoordinates]
     simp only [ℓ', LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply,
-      LinearEquiv.coe_coe, Φ.projGrade_ρ, Φ.ρGrade_eq_gradeEquiv, LinearEquiv.symm_apply_apply,
+      LinearEquiv.coe_toLinearMap, Φ.projGrade_ρ, Φ.ρGrade_eq_gradeEquiv,
+      LinearEquiv.symm_apply_apply,
       LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.rid_tmul, smul_eq_mul,
       Algebra.smul_def, mul_one, FirstChernClassData.untwistTrace_eq, ℓ]
   refine ⟨ℓ' ∘ₗ (tateTwistCoordinates 𝔇'.coord (d : ℤ)).toLinearMap, ?_, hL⟩

@@ -439,7 +439,6 @@ public theorem exists_finite_subextension_descending_isCompact_open
       (fextPullbackCone (k := k) (K := K) X f).π.app i ≫
       pullback.snd (spectrumMap k E) f = pullback.snd (spectrumMap k K) f := by
     dsimp [fextPullbackCone, fextPullbackDiagram, fextOverCone, fextOverDiagram]
-    simp only [Over.pullback_map_left, Over.homMk_left]
     exact ⟨pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   obtain ⟨hqfst, hqsnd⟩ := hq
   have hKfst : eK.hom ≫ pullback.fst (spectrumMap k K) f =

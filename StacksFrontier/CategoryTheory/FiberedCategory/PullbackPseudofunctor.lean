@@ -35,10 +35,7 @@ with the chosen cartesian lifts.
 
 @[expose] public section
 
--- Load-bearing: the `CartStruct` projections and `fiberPullback` are compared past their
--- reducibility setting throughout. Removing this option gives 28 errors.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory.Functor.IsFibered
 
 open Opposite
@@ -229,6 +226,8 @@ open CartStruct
 
 /-! ## The pullback functor `f*` and its canonical cartesian structure -/
 
+-- The `CartStruct` projections and `fiberPullback` are compared past their reducibility setting
+-- in the declarations marked with this option.
 /-- Action of `f*` on a morphism `ψ` of `p.Fiber U`, via the universal property. -/
 noncomputable def fiberPullbackMap {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U V : 𝒮} (f : V ⟶ U)
     {a b : p.Fiber U} (ψ : a ⟶ b) :

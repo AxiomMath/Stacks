@@ -401,8 +401,8 @@ theorem isLocalization_and_finite_of_quasiFiniteAt
     · intro y z hy hz
       rw [map_add, map_add, map_add, hy, hz]
   -- Step 6: conclusion.
-  let eT : S' ≃ₐ[T] Sh := { e.toRingEquiv with commutes' := heT }
-  let eRh : S' ≃ₐ[Rh] Sh := { e.toRingEquiv with commutes' := heRh }
+  let eT : S' ≃ₐ[T] Sh := AlgEquiv.ofCommutes e.toRingEquiv heT
+  let eRh : S' ≃ₐ[Rh] Sh := AlgEquiv.ofCommutes e.toRingEquiv heRh
   exact ⟨IsLocalization.isLocalization_of_algEquiv Q.primeCompl eT,
     Module.Finite.equiv eRh.toLinearEquiv⟩
 

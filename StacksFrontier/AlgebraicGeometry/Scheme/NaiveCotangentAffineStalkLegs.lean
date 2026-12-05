@@ -600,7 +600,7 @@ def stalkAlgEquiv :
     letI := stalkAlgebra V.toScheme.toRingedSpace (alpha (V := V)) x
     (V.toScheme.presheaf.stalk x) ≃ₐ[Γ(X, V)] (X.presheaf.stalk x.val) := by
   letI := stalkAlgebra V.toScheme.toRingedSpace (alpha (V := V)) x
-  refine AlgEquiv.ofRingEquiv (f := (V.stalkIso x).commRingCatIsoToRingEquiv) ?_
+  refine AlgEquiv.ofCommutes (V.stalkIso x).commRingCatIsoToRingEquiv ?_
   intro s
   exact germ_alpha V x s
 

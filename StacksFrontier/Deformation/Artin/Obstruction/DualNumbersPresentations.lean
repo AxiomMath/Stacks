@@ -41,9 +41,9 @@ being `Deformation.surjective_mapIsomorphismClasses_of_iso`, which transports su
 
 The two `Λ`-algebra structures on the carrier are *not* the same instance:
 `RingHom.toAlgebra` defines `r • x` to be `algebraMap r * x`, whereas the structure
-`TrivSqZeroExt` carries acts componentwise. They agree on `algebraMap`, which is all an
-`AlgEquiv` asks of them, so the comparison is stated as an `AlgEquiv` over `Λ` and the
-algebra instances are the ones the two objects already carry — nothing is rebuilt.
+`TrivSqZeroExt` carries acts componentwise. They agree on `algebraMap`, which is all
+`AlgEquiv.ofCommutes` asks of them, so the comparison is stated as an `AlgEquiv` over `Λ` and
+the algebra instances are the ones the two objects already carry — nothing is rebuilt.
 
 The two right actions of `k` that the two square-zero extensions are formed with are both
 `Module.compHom` along the unopposing map, `Deformation.Artin.oppositeModule` on the site side
@@ -55,8 +55,8 @@ module component on opposite sides. Keeping `M` abstract in
 `Deformation.Artin.squareZeroArtinianObj` is what pins the site's instance; see the
 implementation note there.
 
-The underlying map is the `ULift` isomorphism on the module component, so each of the
-structure fields of the `AlgEquiv` holds by `rfl`.
+The underlying map is the `ULift` isomorphism on the module component, so each field of the
+underlying ring equivalence, and its compatibility with the structure maps, holds by `rfl`.
 -/
 
 @[expose] public noncomputable section
@@ -77,14 +77,15 @@ the one by `ModuleCat.of k k` that the Artin site forms differ only by `ULift.do
 module component. -/
 public def artinianDualNumbersAlgEquiv :
     (Deformation.artinianDualNumbers.{u, u, u} Λ k) ≃ₐ[Λ]
-      (squareZeroArtinianObj Λ k (ModuleCat.of k k)) where
-  toFun x := ⟨x.fst, x.snd.down⟩
-  invFun x := ⟨x.fst, ULift.up x.snd⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
+      (squareZeroArtinianObj Λ k (ModuleCat.of k k)) :=
+  .ofCommutes
+    { toFun x := ⟨x.fst, x.snd.down⟩
+      invFun x := ⟨x.fst, ULift.up x.snd⟩
+      left_inv _ := rfl
+      right_inv _ := rfl
+      map_mul' _ _ := rfl
+      map_add' _ _ := rfl }
+    fun _ => rfl
 
 /-- The comparison of the two presentations preserves the first coordinate, which is the
 coordinate both of them read their residue field off. -/

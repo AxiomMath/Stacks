@@ -308,7 +308,7 @@ def cmpRChainHom (A : DoubleCx R) :
     change (A.d 0 n).range.mkQ ((Dtot A n b) (0 : Fin (n + 1)))
       = A.RDiff n ((A.d 0 (n + 1)).range.mkQ (b (0 : Fin (n + 2))))
     simp only [Dtot, LinearMap.pi_apply, LinearMap.add_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearMap.proj_apply, map_add,
+      LinearEquiv.coe_toLinearMap, LinearMap.proj_apply, map_add,
       Fin.val_zero, Nat.sub_zero, pow_zero]
     have hrhs : A.RDiff n ((A.d 0 (n + 1)).range.mkQ (b (0 : Fin (n + 2))))
         = (A.d 0 n).range.mkQ (A.δ 0 n (b (0 : Fin (n + 2)))) := by

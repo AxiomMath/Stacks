@@ -91,7 +91,7 @@ universe u
 namespace Stacks.Tag0CKW
 
 attribute [local implicit_reducible] CategoryTheory.Under.lift CategoryTheory.Under.liftCone
-  CategoryTheory.Under.pushout CategoryTheory.Under.homMk
+  CategoryTheory.Under.pushout
 
 variable {X Y S T : Scheme.{u}} {f : T ⟶ S} {g : Y ⟶ X} {iX : X ⟶ S} {iY : Y ⟶ T}
   (H : IsPullback g iY iX f)

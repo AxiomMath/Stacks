@@ -179,7 +179,7 @@ theorem finite_componentFunctions_of_finite
   have : Module.Finite k
       (∀ d : ConnectedComponents (points B (Spec (.of k)) hS X),
         componentFunctions B (Spec (.of k)) hS X d) :=
-    Module.Finite.equiv fac.equivalence.toLinearEquiv
+    Module.Finite.of_surjective fac.equivalence.toAlgHom.toLinearMap fac.equivalence.surjective
   exact Module.Finite.of_surjective (LinearMap.proj c) (LinearMap.proj_surjective c)
 
 /-- **The factors of the global functions of a geometrically reduced algebraic space with finite

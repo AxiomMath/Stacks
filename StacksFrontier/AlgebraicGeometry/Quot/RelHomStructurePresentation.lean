@@ -290,7 +290,7 @@ theorem isRelativePresentation_of_exact {M : ModuleCat.{u} A} {k l : ℕ}
       rw [LinearEquiv.symm_apply_eq]
       rfl
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
-      LinearMap.toSpanSingleton_apply, one_smul, LinearEquiv.coe_coe, he,
+      LinearMap.toSpanSingleton_apply, one_smul, LinearEquiv.coe_toLinearMap, he,
       Submodule.liftQ_apply, hK]
     rw [Finset.sum_eq_single j (fun b _ hb => by simp [hb]) (by simp)]
     simp

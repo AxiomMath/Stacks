@@ -174,7 +174,7 @@ public theorem isCoatom_range_algebraMap_of_finrank_eq_two
     rw [hsurj1, finrank_top, hrank] at hspan1
     omega
   · intro P hP
-    obtain ⟨t, htP, htN⟩ := IsConcreteLE.exists_of_lt hP
+    obtain ⟨t, htP, htN⟩ := exists_mem_notMem_of_lt hP
     have hnot : π t ∉ Submodule.span (ResidueField A) {(1 : T)} := fun hc => htN (hmem t hc)
     have hlt : Submodule.span (ResidueField A) {(1 : T)} <
         Submodule.span (ResidueField A) {(1 : T), π t} := by

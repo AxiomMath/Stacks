@@ -163,7 +163,7 @@ private theorem exists_sub_mem_pow_smul_top {I : Ideal A} (hI : I.FG) (n : ℕ)
     change AdicCompletion.eval I (M →ₗ[A] N) n (c - AdicCompletion.of I (M →ₗ[A] N) f) = 0
     rw [map_sub, AdicCompletion.eval_of, ← hf, Submodule.mkQ_apply, sub_self]
   have hmem := Submodule.smul_top_le_comap_smul_top (I ^ n) e.toLinearMap hker
-  rwa [Submodule.mem_comap, LinearEquiv.coe_coe, map_sub, hc, he f] at hmem
+  rwa [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, map_sub, hc, he f] at hmem
 
 /-- Conversely, a map into `N` whose completion is `I`-adically small is itself small. -/
 private theorem mem_pow_smul_top_of_of_comp_mem {I : Ideal A} (hI : I.FG) (n : ℕ)
@@ -173,7 +173,7 @@ private theorem mem_pow_smul_top_of_of_comp_mem {I : Ideal A} (hI : I.FG) (n : �
     f ∈ I ^ n • (⊤ : Submodule A (M →ₗ[A] N)) := by
   obtain ⟨e, he⟩ := exists_homAdicCompletionEquiv (M := M) (N := N) I
   have hback := Submodule.smul_top_le_comap_smul_top (I ^ n) e.symm.toLinearMap hf
-  rw [Submodule.mem_comap, LinearEquiv.coe_coe, ← he f, LinearEquiv.symm_apply_apply,
+  rw [Submodule.mem_comap, LinearEquiv.coe_toLinearMap, ← he f, LinearEquiv.symm_apply_apply,
     AdicCompletion.pow_smul_top_eq_ker_eval hI] at hback
   change AdicCompletion.eval I (M →ₗ[A] N) n (AdicCompletion.of I (M →ₗ[A] N) f) = 0 at hback
   rw [AdicCompletion.eval_of] at hback

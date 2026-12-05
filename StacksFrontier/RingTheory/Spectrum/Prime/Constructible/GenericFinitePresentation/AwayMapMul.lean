@@ -561,7 +561,7 @@ theorem exists_finitePresentation_localizedMap_trans {A A' B : Type*}
     have := IsLocalization.ringHom_ext (Submonoid.powers f₀) key
     exact RingHom.congr_fun this x
   let eAf : BD' ≃ₐ[Localization.Away f₀] Localization.Away (algebraMap A B f₀ * G) :=
-    AlgEquiv.ofRingEquiv (f := eB.toRingEquiv) heBcomm
+    AlgEquiv.ofCommutes eB.toRingEquiv heBcomm
   exact legAll.equiv eAf
 
 /-- Strong induction on the number of generators: remove a generator, apply induction

@@ -91,13 +91,6 @@ def IsSquishingTangentVector {k : Type u} [Field k] [IsAlgClosed k]
     IsFinite f ∧
     (∃ U : X.Opens, (U : Set X) = {(θ ≫ f).base p}ᶜ ∧
       IsIso (f ∣_ U)) ∧
-    letI : Preadditive (TopCat.Sheaf AddCommGrpCat.{u} X) :=
-      inferInstanceAs (Preadditive
-        (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
-    letI : Limits.HasZeroMorphisms (TopCat.Sheaf AddCommGrpCat.{u} X) :=
-      Preadditive.preadditiveHasZeroMorphisms
-    letI : ∀ (A B : TopCat.Sheaf AddCommGrpCat.{u} X), Zero (A ⟶ B) :=
-      Limits.HasZeroMorphisms.zero
     let φ :=
       (sheafCompose (Opens.grothendieckTopology X)
         (forget₂ RingCat AddCommGrpCat)).map (Scheme.Hom.toRingCatSheafHom f)
@@ -107,7 +100,7 @@ def IsSquishingTangentVector {k : Type u} [Field k] [IsAlgClosed k]
             (Opens.grothendieckTopology X)
             (Opens.grothendieckTopology X')).obj X'.ringCatSheaf) ⟶
           skyscraperAddSheaf (k := k) X ((θ ≫ f).base p))
-      (hzero : φ ≫ ψ = (Limits.HasZeroMorphisms.zero _ _).zero),
+      (hzero : φ ≫ ψ = 0),
       (ShortComplex.mk φ ψ hzero).ShortExact ∧
         ∀ (U : X.Opens) (hx : (θ ≫ f).base p ∈ U)
           (s : Γ(X', f ⁻¹ᵁ U)),

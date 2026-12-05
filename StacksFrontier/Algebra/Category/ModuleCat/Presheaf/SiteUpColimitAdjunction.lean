@@ -137,11 +137,11 @@ lemma ι_costructuredArrowMap_mk_id {H : Type u₁} [Category.{v₁} H] (P : D�
           (CostructuredArrow.mk (Y := c.left) (𝟙 (u.op.obj c.left))))
       = colimit.ι (CostructuredArrow.proj u.op U ⋙ P) c := by
   have hw := colimit.w (CostructuredArrow.proj u.op U ⋙ P)
-    (CostructuredArrow.homMk (f' := c) (𝟙 c.left) (by simp) :
+    (CostructuredArrow.homMk (f := c) (𝟙 c.left) (by simp) :
       (CostructuredArrow.map c.hom).obj
         (CostructuredArrow.mk (Y := c.left) (𝟙 (u.op.obj c.left))) ⟶ c)
   rw [show (CostructuredArrow.proj u.op U ⋙ P).map
-      (CostructuredArrow.homMk (f' := c) (𝟙 c.left) (by simp) :
+      (CostructuredArrow.homMk (f := c) (𝟙 c.left) (by simp) :
         (CostructuredArrow.map c.hom).obj
           (CostructuredArrow.mk (Y := c.left) (𝟙 (u.op.obj c.left))) ⟶ c)
       = 𝟙 _ from P.map_id _] at hw

@@ -226,10 +226,8 @@ add_to_sga "3 X 4.3" "more general"
 add_to_sga "3 X 5.4" "more general" AlgebraicGeometry.isOpenMap_of_generalizingMap
 add_to_sga "3 X 5.8" "special case" AddMonoidAlgebra.fg_of_finiteType
 add_to_sga "3 X 5.8" "split affine case" AddMonoidAlgebra.finiteType_iff_fg
-add_to_sga "3 X 5.8" "split affine case" AddMonoidAlgebra.finiteType_iff_group_fg
 add_to_sga "3 X 5.8" "special case" MonoidAlgebra.fg_of_finiteType
 add_to_sga "3 X 5.8" "split affine case" MonoidAlgebra.finiteType_iff_fg
-add_to_sga "3 X 5.8" "split affine case" MonoidAlgebra.finiteType_iff_group_fg
 add_to_sga "3 X 5.8" "special case" MonoidAlgebra.finiteType_of_fg
 add_to_sga "3 X 5.11.0" "more general" isClosed_connectedComponent
 add_to_sga "3 X 5.12" "more general" AddCommGroup.equiv_free_prod_directSum_zmod
@@ -721,8 +719,6 @@ add_to_sga "3 XXI 2.3.5" "more general"
 add_to_sga "3 XXI 2.3.5" "more general" RootPairing.setOfPred_root_add_zsmul_mem_eq_Icc
 add_to_sga "3 XXI 2.3.5" "more general" RootPairing.setOfPred_root_sub_zsmul_mem_eq_Icc
 add_to_sga "3 XXI 2.3.5" "more general" RootPairing.setOf_root_add_zsmul_eq_Icc_of_linearIndependent
-add_to_sga "3 XXI 2.3.5" "more general" RootPairing.setOf_root_add_zsmul_mem_eq_Icc
-add_to_sga "3 XXI 2.3.5" "more general" RootPairing.setOf_root_sub_zsmul_mem_eq_Icc
 add_to_sga "3 XXI 2.3.7" "more general" RootPairing.rootFormIn_self_smul_coroot
 add_to_sga "3 XXI 3.1.2" "special case" RootPairing.Base.exists_eq_sum_and_forall_sum_mem_of_isPos
 add_to_sga "3 XXI 3.1.6" RootPairing.Base
@@ -755,7 +751,6 @@ add_to_sga "3 XXI 4.0" "partial" RootPairing.EmbeddedG2.long_eq_three_mul_short
 add_to_sga "3 XXI 4.0" "Completeness" RootPairing.EmbeddedG2.mem_allRoots
 add_to_sga "3 XXI 4.0" "G₂ row of the table" RootPairing.EmbeddedG2.pairingIn_short_long
 add_to_sga "3 XXI 4.0" "partial" RootPairing.EmbeddedG2.setOfPred_index_eq_univ
-add_to_sga "3 XXI 4.0" "partial" RootPairing.EmbeddedG2.setOf_index_eq_univ
 add_to_sga "3 XXI 4.0" "The G₂ table entry α+β" RootPairing.EmbeddedG2.shortAddLongRoot_eq
 add_to_sga "3 XXI 4.0" "partial" RootPairing.EmbeddedG2.shortAddLongRoot_shortRoot
 add_to_sga "3 XXI 4.0" "The G₂ table entry 3α+2β" RootPairing.EmbeddedG2.threeShortAddTwoLongRoot_eq
@@ -782,7 +777,7 @@ add_to_sga "3 XXI 7.3.1" "(i), (ii)" RootPairing.Base.cartanMatrix_isFiniteCarta
 add_to_sga "3 XXI 7.3.1" "(i), special case" RootPairing.Base.cartanMatrix_le_zero_of_ne
 add_to_sga "3 XXI 7.3.1" "(i), special case" RootPairing.Base.cartanMatrix_mem_of_ne
 add_to_sga "3 XXI 7.3.1" "(iii) nondegeneracy" RootPairing.Base.cartanMatrix_nondegenerate
-add_to_sga "3 XXI 7.3.1" "(iii)" RootPairing.Base.exists_cartanMatrix_mul_diagaonal_posDef
+add_to_sga "3 XXI 7.3.1" "(iii)" RootPairing.Base.exists_cartanMatrix_mul_diagonal_posDef
 add_to_sga "3 XXI 7.3.1" "more general" RootPairing.pairing_eq_zero_iff
 add_to_sga "3 XXI 7.3.1" "(v) root formula" RootPairing.reflection_apply
 add_to_sga "3 XXI 7.3.1" "(v) root formula" RootPairing.reflection_apply_root
@@ -818,7 +813,7 @@ add_to_sga "3 XXII 5.3.1" LieSubalgebra.normalizer
 add_to_sga "3 XXII 5.3.1" LieSubmodule.normalizer
 add_to_sga "3 XXII 5.3.1" Module.finrank
 add_to_sga "3 XXII 5.4.9" RootPairing.chainTopCoeff
-add_to_sga "3 XXII 5.4.9" "more general" RootPairing.setOf_root_sub_zsmul_mem_eq_Icc
+add_to_sga "3 XXII 5.4.9" "more general" RootPairing.setOfPred_root_sub_zsmul_mem_eq_Icc
 add_to_sga "3 XXII 5.7.11" "partial" RootPairing.Base.IsPos.reflectionPerm
 add_to_sga "3 XXII 5.9.5" RootPairing.Base.height
 add_to_sga "3 XXII 5.9.10" "module reduction lifting" Ideal.pi_tensorProductMk_quotient_surjective
@@ -839,7 +834,6 @@ add_to_sga "3 XXIII 3.4.1" "partial" RootPairing.EmbeddedG2.indexEquivAllRoots
 add_to_sga "3 XXIII 3.4.1" RootPairing.EmbeddedG2.longRoot
 add_to_sga "3 XXIII 3.4.1" "partial" RootPairing.EmbeddedG2.mem_allRoots
 add_to_sga "3 XXIII 3.4.1" "partial" RootPairing.EmbeddedG2.setOfPred_index_eq_univ
-add_to_sga "3 XXIII 3.4.1" "partial" RootPairing.EmbeddedG2.setOf_index_eq_univ
 add_to_sga "3 XXIII 3.4.1" "Entry α+β of R⁺" RootPairing.EmbeddedG2.shortAddLongRoot_eq
 add_to_sga "3 XXIII 3.4.1" RootPairing.EmbeddedG2.shortRoot
 add_to_sga "3 XXIII 3.4.1" "Entry 3α+β of R⁺" RootPairing.EmbeddedG2.threeShortAddLongRoot_eq
@@ -857,7 +851,6 @@ add_to_sga "3 XXIII 4.1.8" "partial" RootPairing.EmbeddedG2.allRoots_eq_map_allC
 add_to_sga "3 XXIII 4.1.8" "partial" RootPairing.EmbeddedG2.indexEquivAllRoots
 add_to_sga "3 XXIII 4.1.8" "exhaustiveness" RootPairing.EmbeddedG2.mem_allRoots
 add_to_sga "3 XXIII 4.1.8" "partial" RootPairing.EmbeddedG2.setOfPred_index_eq_univ
-add_to_sga "3 XXIII 4.1.8" "partial" RootPairing.EmbeddedG2.setOf_index_eq_univ
 add_to_sga "3 XXIII 4.1.8" "3α+β is a root" RootPairing.EmbeddedG2.threeShortAddLongRoot_eq
 add_to_sga "3 XXIII 4.1.8" "3α+2β is a root" RootPairing.EmbeddedG2.threeShortAddTwoLongRoot_eq
 add_to_sga "3 XXIII 4.1.8" "2α+β is a root" RootPairing.EmbeddedG2.twoShortAddLongRoot_eq
@@ -865,7 +858,7 @@ add_to_sga "3 XXIII 6.4" RootPairing.chainBotCoeff
 add_to_sga "3 XXIII 6.4" "special case" RootPairing.chainBotCoeff_add_chainTopCoeff_le_two
 add_to_sga "3 XXIII 6.4" RootPairing.chainTopCoeff
 add_to_sga "3 XXIII 6.4" "partial" RootPairing.root_add_nsmul_mem_range_iff_le_chainTopCoeff
-add_to_sga "3 XXIII 6.4" "partial" RootPairing.setOf_root_sub_zsmul_mem_eq_Icc
+add_to_sga "3 XXIII 6.4" "partial" RootPairing.setOfPred_root_sub_zsmul_mem_eq_Icc
 add_to_sga "3 XXIV 3.9.1" "Final clause" AlgebraicGeometry.IsFinite.eq_proper_inf_locallyQuasiFinite
 add_to_sga "3 XXIV 3.9.1" "Final clause"
   AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite

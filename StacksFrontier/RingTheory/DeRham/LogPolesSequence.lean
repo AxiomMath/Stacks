@@ -261,23 +261,23 @@ def logIncl {t : R} (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A])))
     | zero =>
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[R]^0 (Ω[R⁄A]), y = ω := ⟨ω, rfl⟩
-        change ((logComplex ht).d 0 1).hom ((logInclF ht 0).hom ω) =
-          (logInclF ht 1).hom (((deRhamComplex A R).d 0 1).hom ω)
+        change (logInclF ht 1).hom (((deRhamComplex A R).d 0 1).hom ω) =
+          ((logComplex ht).d 0 1).hom ((logInclF ht 0).hom ω)
         simp only [logComplex_d, deRhamComplex_d]
         rfl
     | succ q =>
         ext ω
         obtain ⟨ω, rfl⟩ : ∃ y : ⋀[R]^(q + 1) (Ω[R⁄A]), y = ω := ⟨ω, rfl⟩
-        change ((logComplex ht).d (q + 1) (q + 1 + 1)).hom ((logInclF ht (q + 1)).hom ω) =
-          (logInclF ht (q + 1 + 1)).hom (((deRhamComplex A R).d (q + 1) (q + 1 + 1)).hom ω)
+        change (logInclF ht (q + 1 + 1)).hom (((deRhamComplex A R).d (q + 1) (q + 1 + 1)).hom ω) =
+          ((logComplex ht).d (q + 1) (q + 1 + 1)).hom ((logInclF ht (q + 1)).hom ω)
         simp only [logComplex_d, deRhamComplex_d]
         have hpair : ((deRhamDifferential (A := A) (q + 1) ω,
               -deRhamDifferential (A := A) q (0 : ⋀[R]^q (Ω[R⁄A]))) :
             ⋀[R]^(q + 1 + 1) (Ω[R⁄A]) × ⋀[R]^(q + 1) (Ω[R⁄A])) =
             (deRhamDifferential (A := A) (q + 1) ω, 0) := by
           rw [map_zero, neg_zero]
-        exact congrArg (Submodule.Quotient.mk
-          (p := Submodule.restrictScalars A (logRel A t (q + 1)))) hpair
+        exact (congrArg (Submodule.Quotient.mk
+          (p := Submodule.restrictScalars A (logRel A t (q + 1)))) hpair).symm
 
 /-- The degree-`p` component of `logIncl` is `logInclF ht p`. -/
 @[simp]

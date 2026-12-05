@@ -150,7 +150,7 @@ noncomputable def paramExtEquiv :
   haveI := isLocalization_paramExt h f σ g
   let e := IsLocalization.algEquiv (Submonoid.powers (paramImage h f σ g)) (ParamExt h f σ g)
     (Localization.Away (paramImage h f σ g))
-  AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun c ↦ by
+  AlgEquiv.ofCommutes (e : ParamExt h f σ g ≃+* Localization.Away (paramImage h f σ g)) fun c ↦ by
     rw [paramExt_algebraMap_eq]
     change e (algebraMap _ _ _) = _
     rw [AlgEquiv.commutes]
@@ -271,7 +271,7 @@ theorem exists_presentation_of_chartBaseChange
       lciMk_apply, localizedCompleteIntersectionMap_algebraMap]
     rfl
   have he : ∀ t : T, e₀ (algebraMap T B t) = lciAwayHom _ p _ t := e₀.commutes
-  refine ⟨p, AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) fun a ↦ ?_, fun q ↦ ?_⟩
+  refine ⟨p, AlgEquiv.ofCommutes e₀.toRingEquiv fun a ↦ ?_, fun q ↦ ?_⟩
   · rw [hA]
     exact (he _).trans ((lciAwayHom _ p _).commutes a)
   · rw [hX]

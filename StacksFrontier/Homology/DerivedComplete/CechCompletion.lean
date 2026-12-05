@@ -65,9 +65,9 @@ namespace CechCompletion
 
 open MonoidalCategory
 
-set_option backward.isDefEq.respectTransparency false in
 section
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism `Č(f, M) ≅ M ⊗ Č(f, R)` of Čech complexes. -/
 private noncomputable def cechTensorIso {R : Type u} [CommRing R]
     {r : ℕ} (f : Fin r → R) (M : ModuleCat.{u} R) :
@@ -426,7 +426,6 @@ private theorem cechCompletion_isDerivedComplete
   isDerivedComplete_of_localizedHom_isZero A _ _ fun g hg ↦
     cechCompletion_localizedHom_isZero A f g hg K
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorIso_naturality_left {R : Type u} [CommRing R]
     (d : StacksDraft.DerivedHom.DerivedHomData R)
     (K K' L : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) (f : K ⟶ K') :
@@ -792,7 +791,6 @@ private theorem bijective_postcomp_homUnitOfAugmentation
     obtain ⟨a, ha⟩ := h.surjective (d.homEquiv X C E b)
     exact ⟨a, (d.homEquiv X C E).injective ((hn a).trans ha)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The completion unit induces a bijection on all tests by shifted copies of the ring. -/
 private theorem bijective_postcomp_cechCompletionUnit_single
     (A : Type u) [CommRing A] {r : ℕ} (f : Fin r → A)

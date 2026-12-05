@@ -83,8 +83,8 @@ private theorem exists_isAffineOpen_ringEquiv_localizationAway
   let : Algebra Γ(Spec (.of R), ⊤) A := S.over.appTop.hom.toAlgebra
   let : Algebra R A := (S.over.appTop.hom.comp γR.hom).toAlgebra
   let : IsScalarTower R Γ(Spec (.of R), ⊤) A := IsScalarTower.of_algebraMap_eq' rfl
-  let eBA : B ≃ₐ[R] A := AlgEquiv.ofRingEquiv
-    (f := (Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv) fun r =>
+  let eBA : B ≃ₐ[R] A := AlgEquiv.ofCommutes
+    (Scheme.ΓSpecIso (.of B)).symm.commRingCatIsoToRingEquiv fun r =>
       congrArg (fun h : CommRingCat.of R ⟶ CommRingCat.of A => h.hom r)
         (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R B)))
   let gA : A := eBA gB
@@ -146,7 +146,7 @@ public theorem unramifiedAt_of_jacobian_rank (S : FullRankJacobianSystem R n m) 
   let : Algebra R Γ(S.zeroScheme, U) :=
     ((S.over.appLE ⊤ U e).hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom).toAlgebra
   let : Algebra.Unramified R Γ(S.zeroScheme, U) :=
-    Algebra.Unramified.of_equiv (AlgEquiv.ofRingEquiv (f := φ) hφ)
+    Algebra.Unramified.of_equiv (AlgEquiv.ofCommutes φ hφ)
   let : Algebra R Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).inv.hom.toAlgebra
   let : Algebra Γ(Spec (.of R), ⊤) Γ(S.zeroScheme, U) := (S.over.appLE ⊤ U e).hom.toAlgebra
   let : IsScalarTower R Γ(Spec (.of R), ⊤) Γ(S.zeroScheme, U) :=
@@ -169,7 +169,7 @@ public theorem etaleAt_of_square_jacobian_rank (S : FullRankJacobianSystem R n m
       (Localization.Away (Ideal.Quotient.mk S.equationIdeal (jacobianDet S))) :=
     etale_localizationAway_jacobianDet S
   have : Algebra.Etale R Γ(S.zeroScheme, U) :=
-    Algebra.Etale.of_equiv (AlgEquiv.ofRingEquiv (f := φ) hφ)
+    Algebra.Etale.of_equiv (AlgEquiv.ofCommutes φ hφ)
   refine ⟨U, hU, hxU, ⊤, isAffineOpen_top _, e, ?_⟩
   refine (RingHom.Etale.respectsIso.cancel_left_isIso
     (Scheme.ΓSpecIso (.of R)).inv (S.over.appLE ⊤ U e)).mp ?_

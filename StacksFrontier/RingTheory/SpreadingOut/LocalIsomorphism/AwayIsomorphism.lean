@@ -510,7 +510,7 @@ public theorem exists_algEquiv_localizationAway_awayLift_eq {R : Type u} [CommRi
   have e2 : Localization.Away r ≃ₐ[S'] Localization.Away a :=
     IsLocalization.algEquiv (Submonoid.powers r) (Localization.Away r) (Localization.Away a)
   obtain ⟨e1R, he1R⟩ : ∃ e1R : Localization.Away a ≃ₐ[R] Localization.Away f, ∀ w, e1R w = e1 w :=
-    ⟨AlgEquiv.ofRingEquiv (f := e1.toRingEquiv) fun x => by
+    ⟨AlgEquiv.ofCommutes e1.toRingEquiv fun x => by
       change e1 (algebraMap R (Localization.Away a) x) = algebraMap R (Localization.Away f) x
       rw [IsScalarTower.algebraMap_apply R S (Localization.Away a),
         IsScalarTower.algebraMap_apply R S (Localization.Away f), e1.commutes], fun _ => rfl⟩

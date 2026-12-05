@@ -104,7 +104,7 @@ theorem not_smooth_universalFamily_restrict_universalSyntomicOpen (d : ℕ) [NeZ
     Algebra.isReduced_of_smooth R _
   rw [Stacks.FormsTrace.tableOfHom_classify] at hred
   have : _root_.IsReduced (AdjoinRoot P) :=
-    isReduced_of_injective (algEquivCarrierOfBasis b hb) (algEquivCarrierOfBasis b hb).injective
+    isReduced_of_injective (algEquivCarrierOfBasis b hb) (EquivLike.injective _)
   -- but `x` is a nonzero nilpotent element
   have hroot : AdjoinRoot.root P ^ d = 0 := by
     rw [← AdjoinRoot.mk_X, ← map_pow]

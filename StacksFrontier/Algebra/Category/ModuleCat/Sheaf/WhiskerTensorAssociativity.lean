@@ -693,8 +693,6 @@ public theorem whiskerSheafifyUnit_comp_associative_left
     ((whiskerRestriction (J' := J') O hO H).obj M)
     (whiskerTensorator (J' := J') O hO H N P).hom
 
-set_option maxHeartbeats 300000 in
--- raised limit kept as found; whether the default suffices was not measured
 /-- **The straight part of the right-hand chase**: the restricted sheafification unit of the
 triple objectwise tensor product is pushed rightwards across the restriction of the sealed
 sheafification of the unit of `M.val ⊗ N.val` whiskered by `P.val`, the tensorator at

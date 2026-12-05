@@ -191,14 +191,14 @@ lemma tmul_tmul_eq_zero_of_mem_diagShift_smul_top
       exact F.map_zero
     | add a b _ _ ha hb =>
       intro n
-      rw [add_smul, TensorProduct.add_tmul, map_add, map_add, ha n, hb n, add_zero]
+      rw [add_smul, TensorProduct.add_tmul, AddEquiv.map_add, map_add, ha n, hb n, add_zero]
     | smul c a _ ha =>
       intro n
       rw [smul_eq_mul, mul_smul, smul_comm]
       exact ha (c • n)
   refine Submodule.smul_induction_on hη (fun r hr n _ => hgen r hr n) ?_
   intro p q hp hq
-  rw [TensorProduct.add_tmul, map_add, map_add, hp, hq, add_zero]
+  rw [TensorProduct.add_tmul, AddEquiv.map_add, map_add, hp, hq, add_zero]
 
 /-- **The comparison isomorphism in one degree.** Tensoring the base-change map with `X` and `V`
 is an `A`-linear isomorphism from `X ⊗[A] ((⋀_T^j (E →₀ T)) ⊗[T] V)` onto

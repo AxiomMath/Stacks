@@ -103,7 +103,7 @@ theorem charpoly_eq_of_linearEquiv_comp {K M N : Type*} [Field K] [AddCommGroup 
   refine LinearMap.ext fun v => ?_
   rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply]
   have h' := LinearMap.congr_fun h (e.symm v)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h'
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h'
   exact h'
 
 /-- **The isomorphism form of `E`-linear proper base change at a stalk gives the characteristic

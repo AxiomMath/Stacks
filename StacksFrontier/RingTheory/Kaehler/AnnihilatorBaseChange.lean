@@ -80,7 +80,7 @@ theorem Module.annihilator_baseChange (A B M : Type*) [CommRing A] [CommRing B] 
       rintro z ⟨w, rfl⟩
       induction w using TensorProduct.inductionOn with
       | tmul b a =>
-          rw [Submodule.mem_comap, LinearEquiv.coe_coe,
+          rw [Submodule.mem_comap, LinearEquiv.coe_toLinearMap,
             TensorProduct.AlgebraTensorModule.lTensor_tmul,
             TensorProduct.AlgebraTensorModule.rid_tmul, Algebra.smul_def]
           exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (hker ▸ a.property))

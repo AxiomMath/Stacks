@@ -410,35 +410,6 @@ private abbrev spanCocone (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
     (w : i ≫ a = f ≫ b) : Cocone (spanDiagram B S hS i f) :=
   (PushoutCocone.mk a b w).whisker spanIndexEquiv.{u}.inverse
 
-/-- The image of a pushout cocone is a colimit cocone iff the pushout cocone on the images is. -/
-private noncomputable def isColimit_pushoutCocone_map_equiv.{v₂, u₂}
-    {C : Type*} {D : Type u₂} [Category.{u} C] [Category.{v₂} D] (F : C ⥤ D) {X X' Y Y' : C}
-    (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y') (w : i ≫ a = f ≫ b)
-    (w' : F.map i ≫ F.map a = F.map f ≫ F.map b) :
-    IsColimit (F.mapCocone (PushoutCocone.mk a b w)) ≃
-      IsColimit (PushoutCocone.mk (F.map a) (F.map b) w') := by
-  let c₀ : PushoutCocone i f := PushoutCocone.mk a b w
-  let cS : PushoutCocone (F.map i) (F.map f) := PushoutCocone.mk (F.map a) (F.map b) w'
-  let α := spanCompIso F i f
-  let c' := (Cocone.precompose α.inv).obj (F.mapCocone c₀)
-  have hpt : c'.pt = cS.pt := by
-    dsimp [c', c₀]
-    rfl
-  have hptHom : (eqToIso hpt).hom = 𝟙 c'.pt := by rfl
-  have hw : c' ≅ cS :=
-    Cocone.ext (c := c') (c' := cS) (eqToIso hpt) (by
-      intro j
-      rw [hptHom]
-      rcases j with _ | _ | _
-      · dsimp [c', cS, c₀, α, spanCompIso]
-        simp only [Category.id_comp]
-        exact (Category.comp_id _).trans (F.map_comp i a)
-      all_goals
-        dsimp [c', cS, c₀, α, spanCompIso]
-        simp only [Category.id_comp]
-        exact Category.comp_id (F.map _))
-  exact IsColimit.equivOfNatIsoOfIso α (F.mapCocone c₀) cS hw
-
 /-- A pushout square of the underlying schemes is a colimit of the `u`-small span diagram. -/
 private noncomputable def isColimit_mapCocone_spanCocone
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -462,7 +433,7 @@ private noncomputable def isColimit_mapCocone_spanCocone
   let c : Cocone D := c₀.whisker e.inverse
   change IsColimit (T.mapCocone c)
   have hc : IsColimit (T.mapCocone c₀) :=
-    (isColimit_pushoutCocone_map_equiv T i f a b w hPushout.w).symm hPushout.isColimit
+    (isColimitMapCoconePushoutCoconeEquiv T w).symm hPushout.isColimit
   change IsColimit (Cocone.whisker e.inverse (T.mapCocone c₀))
   exact hc.whiskerEquivalence e.symm
 
@@ -1165,10 +1136,7 @@ public theorem isPushout_algebraicSpaces_of_isThickening_of_isAffineHom
   have hColimitAS₀ : IsColimit (V.mapCocone c₀) := by
     change IsColimit (Cocone.whisker e.inverse (V.mapCocone c₀)) at hColimitAS
     exact hColimitAS.whiskerEquivalence e
-  have hColimitAS' : IsColimit (PushoutCocone.mk (V.map a) (V.map b) (by
-      simpa using congrArg V.map w)) :=
-    isColimit_pushoutCocone_map_equiv V i f a b w _ hColimitAS₀
-  exact IsPushout.of_isColimit hColimitAS'
+  exact IsPushout.of_isColimit (isColimitMapCoconePushoutCoconeEquiv V w hColimitAS₀)
 
 end Space
 

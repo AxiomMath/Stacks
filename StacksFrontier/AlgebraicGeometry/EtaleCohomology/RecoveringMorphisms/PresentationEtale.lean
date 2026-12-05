@@ -70,7 +70,7 @@ def algEquiv :
     ↥Γ((AlgebraicGeometry.SmallEtale.toScheme B S hS).obj V, ⊤) ≃ₐ[↥Γ(S, ⊤)]
       (MvPolynomial (Fin n) ↥Γ(S, ⊤) ⧸ Ideal.span (Set.range P)) :=
   letI := (AlgebraicGeometry.SmallEtale.schemeStructureHom B S hS V).appTop.hom.toAlgebra
-  AlgEquiv.ofRingEquiv (f := pres.iso.commRingCatIsoToRingEquiv) fun r => by
+  AlgEquiv.ofCommutes pres.iso.commRingCatIsoToRingEquiv fun r => by
     exact ConcreteCategory.congr_hom pres.comp_iso_hom r
 
 include pres in

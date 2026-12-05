@@ -16,7 +16,9 @@ Only transcendence of `π` is needed, and it is `transcendental_pi` (Tag 09I8).
 
 @[expose] public section
 
-open Real IntermediateField
+open scoped Real
+
+open IntermediateField
 
 namespace Stacks.Examples.Stacks09I9
 

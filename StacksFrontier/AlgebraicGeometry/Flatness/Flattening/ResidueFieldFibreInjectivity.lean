@@ -217,8 +217,8 @@ private theorem injective_rTensor_congr
       LinearMap.lTensor N e.toLinearMap ∘ₗ f.rTensor Q := by
     rw [LinearMap.rTensor_comp_lTensor, LinearMap.lTensor_comp_rTensor]
   rw [← (LinearEquiv.lTensor N e).injective.of_comp_iff (f.rTensor Q),
-    ← LinearEquiv.coe_coe, LinearEquiv.coe_lTensor, ← LinearMap.coe_comp,
-    ← hcomm, LinearMap.coe_comp, ← LinearEquiv.coe_lTensor, LinearEquiv.coe_coe,
+    ← LinearEquiv.coe_toLinearMap, LinearEquiv.coe_lTensor, ← LinearMap.coe_comp,
+    ← hcomm, LinearMap.coe_comp, ← LinearEquiv.coe_lTensor, LinearEquiv.coe_toLinearMap,
     Function.Injective.of_comp_iff' _ (LinearEquiv.lTensor M e).bijective]
 
 /-- The comparison of fibres is natural in the module. -/
@@ -850,7 +850,7 @@ private theorem rTensor_eq_zero_of_annihilated
           g.lTensor N = a.val • LinearMap.id := by
       ext n q
       simp [g, TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul]
-    simpa only [LinearMap.comp_apply, LinearMap.proj_apply, LinearEquiv.coe_coe,
+    simpa only [LinearMap.comp_apply, LinearMap.proj_apply, LinearEquiv.coe_toLinearMap,
       map_zero, Pi.zero_apply] using
       (LinearMap.congr_fun hn x).trans (hx a.val (hs ▸ Submodule.subset_span a.property))
   obtain ⟨y, rfl⟩ := (Module.Flat.lTensor_exact N
@@ -982,7 +982,7 @@ theorem universallyInjective_of_rTensor_residueField_injective_of_pureSpreadout
           rw [LocalizedModule.map_mk, LocalizedModule.map_mk]
           change LocalizedModule.mk ((u.rTensor Q') k.val) s = 0
           rw [show (u.rTensor Q') k.val = 0 from k.property, LocalizedModule.zero_mk]
-      simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, htker, map_zero, e, f]
+      simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, htker, map_zero, e, f]
         using hnat.symm
     have hezero : e (j t) = 0 := rTensor_eq_zero_of_annihilated f (I ^ n) hFG.pow
       (fun P _ _ hP => rTensor_injective_of_ideal_power_annihilated f I hkill n hP)

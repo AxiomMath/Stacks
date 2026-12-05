@@ -26,7 +26,6 @@ natural in `M`,
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace Stacks.DifferentialGradedDual
 
 universe u
@@ -141,7 +140,7 @@ theorem forwardDual_mem_cocyclesₛ (k : ℤ)
         (show (-(k + 1)) + 1 = -k by ring) (M.d (-(k + 1)) x)]
   rw [f.map_d (-(k + 1)) x]
   simp only [RightModule.shift, dualModule, LinearMap.comp_apply, LinearMap.smul_apply,
-    LinearEquiv.coe_coe,
+    LinearEquiv.coe_toLinearMap,
     ]
   have ev : ∀ {a b c : ℤ} (h : a = b) (g : DualPiece A (a + c)) (y : A.carrier (-(b + c))),
       (show A.carrier (-(b + c)) →+ QZ from
@@ -173,7 +172,7 @@ noncomputable def forwardDualHom (k : ℤ) :
     apply Subtype.ext
     apply RDual.ext
     intro x
-    simp only [forwardDual_apply, RightModuleHom.zero_toFun, RDual.zero_apply]
+    simp only [forwardDual_apply, RightModuleHom.zero_toFun]
     rfl
   map_add' f g := Subtype.ext (M.forwardDual_add k f g)
 
@@ -257,7 +256,7 @@ theorem invHom_map_d_aux (k : ℤ) (g : M.dualSpace k) (hg : g ∈ M.cocyclesₛ
   intro b
   rw [invToFun_apply]
   simp only [RightModule.shift, dualModule, LinearMap.comp_apply, LinearMap.smul_apply,
-    LinearEquiv.coe_coe,
+    LinearEquiv.coe_toLinearMap,
     ]
   rw [dualPiece_degCastLin_apply]
   set b' : A.carrier (-((n + k) + 1)) :=
@@ -348,7 +347,7 @@ theorem invHom_map_smul_aux (k : ℤ) (g : M.dualSpace k) (n m : ℤ)
   intro b
   rw [RightModule.invToFun_apply]
   simp only [RightModule.shift, LinearMap.comp_apply, LinearMap.llcomp_apply,
-    LinearEquiv.coe_coe, dualModule]
+    LinearEquiv.coe_toLinearMap, dualModule]
   rw [dualPiece_degCastLin_apply]
   rw [dualSmul_apply]
   rw [RightModule.invToFun_apply, mulMap_apply]
@@ -405,7 +404,7 @@ theorem invHom_forwardDual (k : ℤ) (f : RightModuleHom M ((dualModule A).shift
     intro p q h gg y; subst h; rfl
   rw [evS]
   simp only [RightModule.shift, LinearMap.comp_apply, LinearMap.llcomp_apply,
-    LinearEquiv.coe_coe, dualModule]
+    LinearEquiv.coe_toLinearMap, dualModule]
   rw [dualPiece_degCastLin_apply, dualSmul_apply, mulMap_apply]
   refine congrArg _ ?_
   apply eq_of_heq
@@ -505,11 +504,11 @@ theorem invHom_nullhomotopic_of_coboundary {M : RightModule A} (k : ℤ)
               (degCast (V := fun j => A.carrier (-(j + k))) (show b = a by rw [h]) y) := by
       intro a b h gg y; subst h; rfl
     simp only [RightModule.shift, LinearMap.comp_apply, LinearMap.llcomp_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     rw [ev1]
     simp only [dualModule]
     rw [dualPiece_degCastLin_apply, dualSmul_apply]
-    simp only [hH, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [hH, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [dualPiece_degCastLin_apply, RightModule.invToFun_apply, mulMap_apply]
     congr 1
     refine M.degCastLin_smul_smul_eq x a _ ?_ ?_ _ _
@@ -548,10 +547,11 @@ theorem invHom_nullhomotopic_of_coboundary {M : RightModule A} (k : ℤ)
     rw [evN (show (n + 1) - 1 = n by ring), Hap (n + 1) (M.d n x), dualPiece_degCastLin_apply,
       RightModule.invToFun_apply]
     rw [evN (show (n - 1) + 1 = n by ring)]
-    simp only [RightModule.shift, LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe]
+    simp only [RightModule.shift, LinearMap.comp_apply, LinearMap.smul_apply,
+      LinearEquiv.coe_toLinearMap]
     simp only [dualModule]
     rw [dualPiece_degCastLin_apply, AddMonoidHom.zsmul_apply, dualD_apply]
-    simp only [hH, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [hH, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [dualPiece_degCastLin_apply, RightModule.invToFun_apply]
     rw [hg0']
     have hsmulg : ∀ (w : M.carrier (-(k - 1))),

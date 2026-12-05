@@ -133,11 +133,9 @@ private def zeroFiberTensorAlgEquiv :
   letI : IsScalarTower k (Polynomial K) K := zeroFiberIsScalarTower k K rfl
   let I : Ideal (Polynomial k) := Ideal.span {(Polynomial.X : Polynomial k) - Polynomial.C 0}
   let qEquiv : (Polynomial k ⧸ I) ≃ₐ[Polynomial k] k :=
-    { __ := (Polynomial.quotientSpanXSubCAlgEquiv (0 : k)).toRingEquiv
-      commutes' := by
-        intro p
-        change Polynomial.eval 0 p = Polynomial.evalRingHom (0 : k) p
-        simp }
+    AlgEquiv.ofCommutes (Polynomial.quotientSpanXSubCAlgEquiv (0 : k)).toRingEquiv fun p => by
+      change Polynomial.eval 0 p = Polynomial.evalRingHom (0 : k) p
+      simp
   let J : Ideal (Polynomial K) := I.map (algebraMap (Polynomial k) (Polynomial K))
   let e1 : (Polynomial K ⧸ J) ≃ₐ[Polynomial K]
       Polynomial K ⊗[Polynomial k] (Polynomial k ⧸ I) :=
@@ -147,7 +145,7 @@ private def zeroFiberTensorAlgEquiv :
   let rEq : (Polynomial K ⧸ J) ≃+* K :=
     (Ideal.quotEquivOfEq hJ).trans (Polynomial.quotientSpanXSubCAlgEquiv (0 : K)).toRingEquiv
   let eQ : (Polynomial K ⧸ J) ≃ₐ[Polynomial K] K :=
-    AlgEquiv.ofRingEquiv (R := Polynomial K) (f := rEq) fun _ => rfl
+    AlgEquiv.ofCommutes (R := Polynomial K) rEq fun _ => rfl
   exact (Algebra.TensorProduct.congr
       (AlgEquiv.refl (R := Polynomial K) (A₁ := Polynomial K)) qEquiv).symm.trans
       (e1.symm.trans eQ) |>.restrictScalars k

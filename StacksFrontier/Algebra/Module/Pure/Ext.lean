@@ -618,7 +618,7 @@ public theorem homComplexOfChain_augmentation_exact
     ext x
     have hx : (ε.quotKerEquivOfSurjective hε).symm (ε x) = (LinearMap.ker ε).mkQ x :=
       (ε.quotKerEquivOfSurjective hε).symm_apply_eq.2 rfl
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hx]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hx]
     exact DFunLike.congr_fun (Submodule.liftQ_mkQ (LinearMap.ker ε) φ hle) x
   · rintro ⟨χ, rfl⟩
     change (χ.comp ε).comp d = 0

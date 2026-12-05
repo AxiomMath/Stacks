@@ -158,7 +158,6 @@ lemma faithfullyFlat_finite_coproduct (A : Type u) [CommRing A]
 lemma etale_isFinitelyPresentable (A : Type u) [CommRing A]
     (X : CommAlgCat.{u} A) (h : Algebra.Etale A X) :
     IsFinitelyPresentable.{u} X := by
-  have := Cardinal.fact_isRegular_aleph0.{u}
   have : Algebra.Etale A X := h
   rw [IsFinitelyPresentable, ← isCardinalPresentable_iff_of_isEquivalence X _
     (commAlgCatEquivUnder (CommRingCat.of A)).functor]

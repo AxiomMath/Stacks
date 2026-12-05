@@ -344,8 +344,6 @@ public def uliftBaseTensorAddEquiv (Rr : Type u) [CommRing Rr] (Aa : Type u) [Ad
   letI := iM
   letI : Module (ULift.{u} Rr) Aa := ULift.module
   letI : Module (ULift.{u} Rr) Mm := ULift.module
-  haveI : SMulCommClass Rr (ULift.{u} Rr) Aa := ⟨fun r c a => smul_comm r c.down a⟩
-  haveI : SMulCommClass (ULift.{u} Rr) Rr Aa := ⟨fun c r a => smul_comm c.down r a⟩
   haveI : TensorProduct.CompatibleSMul Rr (ULift.{u} Rr) Aa Mm :=
     ⟨fun c a m => TensorProduct.smul_tmul c.down a m⟩
   haveI : TensorProduct.CompatibleSMul (ULift.{u} Rr) Rr Aa Mm :=

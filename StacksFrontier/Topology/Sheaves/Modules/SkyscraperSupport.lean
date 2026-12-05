@@ -130,14 +130,7 @@ theorem cohomologySupportedOn_singleFunctor_skyscraperObj
     exact (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
       ((ExtensionByZeroModules.toAb O).mapIso
         ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app _))
-  · let _ : HasZeroMorphisms (TopCat.Presheaf AddCommGrpCat.{u} X) :=
-      inferInstanceAs (HasZeroMorphisms ((Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}))
-    have hpres : (ExtensionByZeroModules.toAb O).PreservesZeroMorphisms := by
-      change (_root_.SheafOfModules.forget O ⋙
-        PresheafOfModules.toPresheaf O.obj).PreservesZeroMorphisms
-      infer_instance
-    let _ := hpres
-    refine Functor.map_isZero _ (Functor.map_isZero (ExtensionByZeroModules.toAb O) ?_)
+  · refine Functor.map_isZero _ (Functor.map_isZero (ExtensionByZeroModules.toAb O) ?_)
     refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ n).mapIso
       ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _))
     refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctorFactors _ n).app _)

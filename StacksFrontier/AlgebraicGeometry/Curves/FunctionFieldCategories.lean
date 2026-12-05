@@ -182,8 +182,8 @@ noncomputable def functionFieldAlgEquivGenericResidueField (X : Variety k) :
   letI : Algebra k (X.toScheme.residueField (genericPoint X.toScheme)) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
       X.toScheme.Γevaluation (genericPoint X.toScheme)).hom.toAlgebra
-  refine AlgEquiv.ofRingEquiv (R := k)
-    (f := RingEquiv.ofBijective (X.toScheme.residue (genericPoint X.toScheme)).hom
+  refine AlgEquiv.ofCommutes (R := k)
+    (RingEquiv.ofBijective (X.toScheme.residue (genericPoint X.toScheme)).hom
       ⟨RingHom.injective (X.toScheme.residue (genericPoint X.toScheme)).hom,
         X.toScheme.residue_surjective _⟩) ?_
   intro a
@@ -590,7 +590,7 @@ noncomputable def varietyIsoOfIsIsoFunctionFieldMap {V W : Variety k}
   have hbij : Function.Bijective (Scheme.Hom.functionFieldMap g).hom :=
     ConcreteCategory.bijective_of_isIso (Scheme.Hom.functionFieldMap g)
   let e : W.toScheme.functionField ≃ₐ[k] V.toScheme.functionField :=
-    AlgEquiv.ofRingEquiv (R := k) (f := RingEquiv.ofBijective _ hbij)
+    AlgEquiv.ofCommutes (R := k) (RingEquiv.ofBijective _ hbij)
       (functionFieldMap_functionFieldAlgebraMap V W g hg)
   have α : functionFieldObject W ≅ functionFieldObject V :=
     ObjectProperty.isoMk (fun A : CommAlgCat k ↦ IsField A ∧ Algebra.EssFiniteType k A)

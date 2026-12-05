@@ -67,7 +67,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] Algebra.TensorProduct.rightAlgebra awayTensorRightAlgebra
+attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 /-- **The trimming problem that the finite case of property (B) reduces to.** Let `A'` be a ring
 with a prime `p'`, let `P` be a module-finite `A'`-algebra and `E` an étale `P`-algebra whose
@@ -178,8 +178,8 @@ theorem hasFiniteCaseDecompositionOfCover_of_idempotents
     p'.map (algebraMap A' (Localization.Away a)),
     isPrime_map_algebraMap_of_notMem a p' hap,
     liesOver_map_algebraMap_of_notMem a p p' hap, L, hLfin, F, hFring,
-    instB, instC, htow, ⟨AlgEquiv.ofRingEquiv
-      (f := (tensorLocalizationAwayEquivLeft A A' B a).toRingEquiv.trans ε.toRingEquiv)
+    instB, instC, htow, ⟨AlgEquiv.ofCommutes
+      ((tensorLocalizationAwayEquivLeft A A' B a).toRingEquiv.trans ε.toRingEquiv)
       fun x => by
         change ε (tensorLocalizationAwayEquivLeft A A' B a (algebraMap B _ x)) = _
         rw [AlgEquiv.commutes]

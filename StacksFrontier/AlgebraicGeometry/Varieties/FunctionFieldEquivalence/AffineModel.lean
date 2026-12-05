@@ -155,7 +155,7 @@ noncomputable def affineModelFunctionFieldAlgEquivOver {k : Type u} [Field k]
     change functionFieldAlgebraMap X = _
     exact affineModel_functionFieldAlgebraMap K
   have htarget : algebraMap k L = (algebraMap A L).comp (algebraMap k A) := rfl
-  refine AlgEquiv.ofRingEquiv (R := k) (f := e.toRingEquiv) fun a ↦ ?_
+  refine AlgEquiv.ofCommutes (R := k) e.toRingEquiv fun a ↦ ?_
   rw [hsource, htarget]
   simp only [RingHom.comp_apply]
   exact e.commutes (algebraMap k A a)

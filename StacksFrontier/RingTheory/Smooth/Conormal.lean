@@ -164,9 +164,7 @@ split exact sequence, adic completion, power series
 
 section AdicCompletion
 
--- the graded quotient comparison maps must unfold past the default transparency
 set_option backward.isDefEq.respectTransparency false
-
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable (σ : S →ₐ[R] R)
 
@@ -672,8 +670,6 @@ private theorem RingHom.eq_self_of_sub_mem_pow {A F' : Type*} [CommRing A] [FunL
   rw [map_mul]
   linear_combination h₁ + h₂ + h₃
 
-set_option maxHeartbeats 1600000 in
--- The quotient and lifting calculation creates a large elaboration term.
 open MvPolynomial in
 /-- For `n ≥ 2`, if the comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective then `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹`
 is injective. Formal smoothness of `S` over `R` lifts `S → S ⧸ Iⁿ ≅ P ⧸ Jⁿ` along the square-zero
@@ -1187,7 +1183,7 @@ private theorem Ideal.exists_retraction_mapCotangent_of_algHom
       Ideal.mapCotangent J I.cotangentIdeal σ hσ, LinearMap.ext fun x ↦ ?_⟩
   obtain ⟨a, rfl⟩ := I.toCotangent_surjective x
   simp only [LinearMap.coe_comp, Function.comp_apply, Ideal.mapCotangent_toCotangent,
-    Ideal.Cotangent.lift_toCotangent, LinearEquiv.coe_coe, LinearMap.id_coe, id_eq]
+    Ideal.Cotangent.lift_toCotangent, LinearEquiv.coe_toLinearMap, LinearMap.id_coe, id_eq]
   rw [LinearEquiv.symm_apply_eq]
   refine Subtype.ext ?_
   simp only [Ideal.cotangentEquivIdeal_apply, Ideal.toCotangent_to_quotient_square,

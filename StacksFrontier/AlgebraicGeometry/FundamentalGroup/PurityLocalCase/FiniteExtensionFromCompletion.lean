@@ -357,7 +357,7 @@ private theorem localized_appTop_bijective
     isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ _
   have : IsLocalization.Away r Γ(X, W) :=
     IsLocalization.isLocalization_of_algEquiv (.powers r)
-      (AlgEquiv.ofRingEquiv (f := (asIso a).commRingCatIsoToRingEquiv)
+      (AlgEquiv.ofCommutes (asIso a).commRingCatIsoToRingEquiv
         (fun x => congrArg (fun k : Γ(Y, ⊤) →+* Γ(X, W) => k x) ha))
   have : IsLocalizedModule (.powers r)
       (ql.comp (Algebra.linearMap Γ(Y, ⊤) Γ(X, ⊤))) := by

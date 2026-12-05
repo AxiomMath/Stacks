@@ -721,13 +721,7 @@ theorem isHomLift_restrictIso_hom (A : DescentPair p J) {T : Sieve A.pt} (hT : T
 
 section OfObj
 
-/- Needed throughout this section, and for the same reason as in `Sites/Descent/IsStack`, whose
-chosen-pullback API a descent datum is phrased in: the instance arguments of `IsHomLift` and
-`IsCartesian` for a composite of chosen cartesian lifts are only found after unfolding
-`CategoryTheory.Functor.pullbackFiber` and `CategoryTheory.Functor.Fiber.mk`, which the default
-transparency of instance search does not do. Nothing before this section needs it. -/
 set_option backward.isDefEq.respectTransparency false
-
 /-- An object of `𝒳`, viewed as an object of the fibre over its own image. -/
 @[reducible]
 def fiberSelf (p : 𝒳 ⥤ 𝒮) (x : 𝒳) : p.Fiber (p.obj x) := ⟨x, rfl⟩

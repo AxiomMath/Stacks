@@ -203,8 +203,9 @@ public theorem charpoly_inverseImage_conj_isIso_rationalGeometricCompactlySuppor
   rw [← e.charpoly_conj]
   congr 1
   refine LinearMap.ext fun w => ?_
-  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_coe, he, LinearEquiv.apply_symm_apply]
+  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, he, LinearEquiv.apply_symm_apply]
 
 /-- A finite-dimensional `Hⁱ_c(X_k̄, F ⊗ ℚ_ℓ)` is finite over `E` for its `E`-module structure. -/
 private theorem finite_rationalCohomologyModule {X : B.Scheme} [IsNoetherian X.obj] {O : Type}

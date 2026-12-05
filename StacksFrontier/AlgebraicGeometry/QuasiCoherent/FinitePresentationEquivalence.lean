@@ -64,7 +64,6 @@ theorem isFinitePresentation_map_equivalence_iff {X Y : Scheme.{u}}
     (G : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     SheafOfModules.IsFinitePresentation (R := Y.ringCatSheaf) (e.functor.obj G).obj ↔
       SheafOfModules.IsFinitePresentation (R := X.ringCatSheaf) G.obj := by
-  have := Cardinal.fact_isRegular_aleph0
   rw [← isFinitelyPresentable_iff_isFinitePresentation Y (e.functor.obj G),
     ← isFinitelyPresentable_iff_isFinitePresentation X G]
   exact isCardinalPresentable_iff_of_isEquivalence G _ e.functor

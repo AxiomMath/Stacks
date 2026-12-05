@@ -62,7 +62,7 @@ theorem twCoord_cupTw (X : (SmoothProjectiveScheme k).FullSubcategory) (i j n : 
     W.twCoord X n m (W.cupTw X i j n h s t m h' a b) =
       W.cup X i j n h (W.twCoord X i s a) (W.twCoord X j t b) := by
   simp only [cupTw, tateCup, tateCupWith, twCoord, LinearMap.compl₁₂_apply,
-    LinearMap.compr₂_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    LinearMap.compr₂_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
 /-- In coordinates the twisted pullback is the pullback. -/
 theorem twCoord_pullTw {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) (n m : ℤ)

@@ -80,8 +80,8 @@ private theorem trdeg_spec_residueField (k : Type u) [Field k] {X : Scheme.{u}} 
   let _ := φ.hom.toAlgebra
   let _ := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ ψ.appTop ≫
     (Spec (X.residueField x)).Γevaluation y).hom.toAlgebra
-  refine (AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective _ (bijective_specResidueField_Γevaluation x y)) ?_).trdeg_eq.symm
+  refine (AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective _ (bijective_specResidueField_Γevaluation x y)) ?_).trdeg_eq.symm
   intro a
   exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom
     (by rw [← Category.assoc, hψ, Category.assoc] :

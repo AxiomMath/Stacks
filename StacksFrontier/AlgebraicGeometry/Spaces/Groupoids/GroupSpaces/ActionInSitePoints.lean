@@ -178,7 +178,7 @@ theorem smul_objectOverStar_left :
         prod.map (𝟙 Bo) γ[F ⋙ forget GrpCat, P] :=
   (congrArg (fun z : groupOverStar 𝒞 S hS Bo F ⊗ objectOverStar 𝒞 S hS Bo P ⟶
       objectOverStar 𝒞 S hS Bo P => z.left) (smul_objectOverStar 𝒞 S hS Bo F P)).trans
-    (Over.comp_left _ _ _ _ _)
+    (Over.comp_left _ _)
 
 /-- **The transported action, read on the acted-on presheaf.** A point of the source is a pair of
 a point of `B ⨯ G` and a point of `B ⨯ X` over the same point of `B`; the action sends it to the

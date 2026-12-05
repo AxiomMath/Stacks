@@ -140,7 +140,7 @@ public lemma conormalCokernelPush_comp (c : L →ₗ[B] M) (d : M →ₗ[B] N)
     (y : extOneCokernel A B L) :
     conormalCokernelPush A B (d.comp c) y
       = conormalCokernelPush A B d (conormalCokernelPush A B c y) := by
-  induction y using Quotient.inductionOn' with
+  induction y using Quotient.inductionOn with
   | h δ => rfl
 
 /-- The map `Ext¹_B(NL_{B/A}, L) → Ext¹_B(NL_{B/A}, N)` induced by a composite `d ∘ c` of

@@ -288,7 +288,7 @@ private lemma quotientFactor_apply {A : Type u} [CommRing A]
     (hker : LinearMap.ker f ≤ LinearMap.ker g) (s : S) :
     ((LinearMap.ker f).liftQ g hker).comp
         (LinearMap.quotKerEquivOfSurjective f hf).symm.toLinearMap (f s) = g s := by
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
 
 private lemma fromPower_apply_of_source {A : Type u} [CommRing A]
@@ -400,8 +400,6 @@ private lemma transition_eqRec {A : Type u} [CommRing A]
   subst b'
   rfl
 
-set_option maxHeartbeats 1000000 in
--- Elaborating the quotient comparison and all pro-system identities needs a larger budget.
 /-- **Stacks 0G3K.** The homology of the complex of ideal powers is canonically
 pro-isomorphic to the ideal powers of the homology. -/
 @[stacks 0G3K]

@@ -170,7 +170,7 @@ public theorem Scheme.Modules.isLocalizedModule_pullbackSectionₗ {X Z : Scheme
       (e.restrictScalars Γ(X, U)).toLinearMap ∘ₗ
         TensorProduct.mk Γ(X, U) Γ(Z, V) Γ(F, U) 1 := by
     refine LinearMap.ext fun c => ?_
-    rw [LinearMap.comp_apply, TensorProduct.mk_apply, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, TensorProduct.mk_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.restrictScalars_apply, Scheme.Modules.pullbackSectionₗ_apply]
     exact (affinePullbackSectionsBaseChangeIso_one_tmul f F hU hV h c).symm
   rw [heq]
@@ -224,8 +224,8 @@ public theorem isLocalization_sections_fromSpecStalk {Y : Scheme.{u}} (y : Y) {U
   let : IsLocalization.AtPrime (Y.presheaf.stalk y) (hU.primeIdealOf ⟨y, hy⟩).asIdeal :=
     hU.isLocalization_stalk ⟨y, hy⟩
   exact (IsLocalization.isLocalization_iff_of_algEquiv _
-    (AlgEquiv.ofRingEquiv
-      (f := (Scheme.ΓSpecIso (Y.presheaf.stalk y)).symm.commRingCatIsoToRingEquiv)
+    (AlgEquiv.ofCommutes
+      (Scheme.ΓSpecIso (Y.presheaf.stalk y)).symm.commRingCatIsoToRingEquiv
       fun r => (fromSpecStalk_appLE_top_apply y hy r).symm)).mp inferInstance
 
 /-- The global sections of the pullback of `ℱ` to `Spec 𝒪_{Y,y}`, as an `𝒪_{Y,y}`-module: scalars

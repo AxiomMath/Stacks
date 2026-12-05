@@ -187,7 +187,7 @@ theorem exists_noetherianFlatModel (R A : Type u) [CommRing R] [CommRing A] [Alg
     Algebra.FiniteTypeSystem.ringToRing_isPushout R₀ A₀ i
   let : Algebra R (A₁ ⊗[R₁] R) := Algebra.TensorProduct.rightAlgebra
   let eComm : A₁ ⊗[R₁] R ≃ₐ[R] R ⊗[R₁] A₁ :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R₁ R A₁).toRingEquiv.symm)
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R₁ R A₁).toRingEquiv.symm
       (fun r => by
         apply (Algebra.TensorProduct.comm R₁ R A₁).injective
         change (Algebra.TensorProduct.comm R₁ R A₁)

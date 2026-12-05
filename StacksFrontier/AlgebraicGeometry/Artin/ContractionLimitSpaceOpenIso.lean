@@ -211,11 +211,11 @@ theorem exists_stage_existsUnique_lift_of_isLimit
   have hiO : i ∈ Os := Finset.mem_insert_self i _
   have hjO : ∀ f, (kf f).left ∈ Os := fun f =>
     Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ f))
-  let Hs : Finset (Σ' (X Y : I) (_ : X ∈ Os) (_ : Y ∈ Os), X ⟶ Y) :=
-    Finset.univ.image fun f => ⟨(kf f).left, i, hjO f, hiO, (kf f).hom⟩
+  let Hs : Finset (Σ' (X Y : I) (_ : X ∈ Os) (_ : Y ∈ Os), Y ⟶ X) :=
+    Finset.univ.image fun f => ⟨i, (kf f).left, hiO, hjO f, (kf f).hom⟩
   obtain ⟨j, Tm, hTm⟩ := IsCofiltered.inf_exists Os Hs
   have htf : ∀ f, Tm (hjO f) ≫ (kf f).hom = Tm hiO := fun f =>
-    hTm (hjO f) hiO (Finset.mem_image_of_mem _ (Finset.mem_univ f))
+    hTm hiO (hjO f) (Finset.mem_image_of_mem _ (Finset.mem_univ f))
   let F := Tm hiO
   -- unique lifts over `V_j ×_{V_i} D(f)`
   have hstage : ∀ f (W : BigFppfOver B S hS)

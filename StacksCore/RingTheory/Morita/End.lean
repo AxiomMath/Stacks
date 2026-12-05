@@ -104,7 +104,7 @@ equivalence between `D` and `Mₙ(D)`. -/
 noncomputable def Module.End.matAlgEquiv (n : ℕ) [NeZero n] (D : Type w)
     [DivisionRing D] [Algebra k D] :
     Module.End D D ≃ₐ[k] Module.End (Matrix (Fin n) (Fin n) D) (Fin n → D) :=
-  .ofRingEquiv (f := (moritaEquivalenceMatrix D k (ι := Fin n) 0).endRingEquiv (.of D D))
+  .ofCommutes ((moritaEquivalenceMatrix D k (ι := Fin n) 0).endRingEquiv (.of D D))
     fun _ ↦ LinearMap.ext <| fun _ ↦ MoritaEquivalence.endRingEquiv_apply_apply ..
 
 open IsSimpleRing
@@ -169,7 +169,8 @@ def toEndEnd (M : Type*) [AddCommGroup M] [Module A M] : A →ₗ[A] Module.End 
 @[simps]
 def toEndEndAlgHom (M : Type*) [AddCommGroup M] [Module A M] [Module k M] [IsScalarTower k A M] :
     A →ₐ[k] Module.End (Module.End A M) M where
-  __ := toEndEnd A M
+  toFun := toEndEnd A M
+  map_add' := map_add _
   map_one' := by ext; simp
   map_mul' a b := by ext; simp [mul_smul]
   map_zero' := by ext; simp

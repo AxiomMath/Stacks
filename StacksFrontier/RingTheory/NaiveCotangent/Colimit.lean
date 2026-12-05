@@ -56,13 +56,7 @@ homomorphisms `R i → R j` and `S i → S j` for `i ≤ j`, together with ring 
 
 @[expose] public section
 
--- needed file-wide: `comparisonCotangent_toColim`, `polyColim_transport`, `polyColim_surj`,
--- `polyColim_zero_exact`, `homIinf_transHom_comp`, `transHom_trans`,
--- `comparisonCotangentSpace_toColim` and `comparison_chain_map` rewrite through the colimit
--- transport maps, whose patterns match only when defeq may unfold them past the default
--- transparency
 set_option backward.isDefEq.respectTransparency false
-
 open Algebra
 
 /-- A *system of ring maps over the directed set `Λ`*: directed
@@ -400,7 +394,6 @@ noncomputable def toColimCotangentSpace (i : Λ) :
   Module.DirectLimit.of ℤ Λ (fun i => (sys.NL i).CotangentSpace)
     (fun _ _ h => sys.cotSpaceMap h) i
 
--- this proof's elaboration needs more than the default heartbeat budget
 open Classical in
 /-- **The colimit differential** `colim_λ I_λ/I_λ² → colim_λ Ω_λ ⊗ S_λ`,
 i.e. the differential of the two-term complex `colim_λ NL_{S_λ/R_λ}`.  It is the
@@ -1062,7 +1055,6 @@ theorem descend_one [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ) (a : sys.
   · rw [sys.aeval_transHom hm ã₀, hfsz]
   · rw [sys.homIinf_transHom_comp hm ã₀, hã₀]
 
--- this proof's elaboration needs more than the default heartbeat budget
 /-- Descend a whole list of colimit-kernel factor pairs to a common finite stage,
 preserving the products' total sum under the cocone map and the kernel membership
 of each factor. -/
@@ -1168,7 +1160,6 @@ theorem descend_list [IsDirected Λ (· ≤ ·)] [Nonempty Λ] (i : Λ)
             rw [sys.homIinf_transHom_comp hmt q.fst, sys.homIinf_transHom_comp hmt q.snd, ihs]
         exact htail t'
 
--- this proof's elaboration needs more than the default heartbeat budget
 /-- The genuine analytic core (polynomial-ring colimit descent): if a polynomial
 `p ∈ R_i[S_i]` has image (under the cocone map to `R_∞[S_∞]`) lying in the
 square of the colimit kernel `I = ker(R_∞[S_∞] → S_∞)`, then it already lies in the
@@ -1406,7 +1397,6 @@ private theorem cotangentSpace_map_defaultHom_basis {R S R' S' : Type*} [CommRin
     rw [Generators.self_σ]
     rfl
 
--- this proof's elaboration needs more than the default heartbeat budget
 /-- The cocone map `cotSpaceMapInf` sends the stage basis vector `e_b` (for `b : S i`) to
 the colimit basis vector `e_{toSinf i b}`. -/
 theorem cotSpaceMapInf_basis (i : Λ) (b : sys.S i) :
@@ -1430,7 +1420,6 @@ theorem comparisonCotangentSpace_toColim (i : Λ) (z : (sys.NL i).CotangentSpace
   classical
   rw [comparisonCotangentSpace, toColimCotangentSpace, Module.DirectLimit.lift_of]
 
--- this proof's elaboration needs more than the default heartbeat budget
 /-- The transition map `cotSpaceMap h` sends `e_b` (`b : S i`) to `e_{fS h b}`. -/
 theorem cotSpaceMap_basis {i j : Λ} (h : i ≤ j) (b : sys.S i) :
     sys.cotSpaceMap h ((Generators.self (sys.R i) (sys.S i)).cotangentSpaceBasis b)

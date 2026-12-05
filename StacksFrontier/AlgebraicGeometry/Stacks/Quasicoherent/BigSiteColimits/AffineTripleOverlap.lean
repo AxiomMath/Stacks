@@ -188,7 +188,7 @@ lemma ringEquivTensorProductOfIsPushout_tmul (b : B) (c : C) :
 /-- `CommRingCat.ringEquivTensorProductOfIsPushout` as an equivalence of algebras over the base of
 the pushout square. -/
 noncomputable def algEquivTensorProductOfIsPushout : B ⊗[A] C ≃ₐ[A] D :=
-  AlgEquiv.ofRingEquiv (f := ringEquivTensorProductOfIsPushout u v h) fun a => by
+  AlgEquiv.ofCommutes (ringEquivTensorProductOfIsPushout u v h) fun a => by
     rw [Algebra.TensorProduct.algebraMap_apply, ringEquivTensorProductOfIsPushout_tmul_one,
       AlgHom.commutes]
 
@@ -221,7 +221,7 @@ noncomputable def algEquivTensorAppTopOfIsPullback {X Y Z Pb : Scheme.{u}} [IsAf
     (hv : ∀ a, snd.appTop.hom (algebraMap Γ(Z, ⊤) Γ(Y, ⊤) a) = algebraMap Γ(Z, ⊤) Γ(Pb, ⊤) a) :
     Γ(X, ⊤) ⊗[Γ(Z, ⊤)] Γ(Y, ⊤) ≃ₐ[Γ(Z, ⊤)] Γ(Pb, ⊤) := by
   refine CommRingCat.algEquivTensorProductOfIsPushout
-    (AlgHom.mk fst.appTop.hom hu) (AlgHom.mk snd.appTop.hom hv) ?_
+    { fst.appTop.hom with commutes' := hu } { snd.appTop.hom with commutes' := hv } ?_
   rw [hf, hg]
   simpa using isPushout_appTop_of_isPullback h
 

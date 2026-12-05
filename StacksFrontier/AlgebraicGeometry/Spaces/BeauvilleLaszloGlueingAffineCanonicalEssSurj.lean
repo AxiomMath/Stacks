@@ -668,8 +668,8 @@ private theorem isGlueableGlobalSections_specOver {R R' : Type u} [CommRing R] [
     rw [← hαA]
     exact (congrArg (fun m : CommRingCat.of R ⟶ Γ(Spec A, ⊤) => m.hom r) hnat).symm
   exact (BeauvilleLaszlo.isGlueableFor_linearEquiv_iff
-    ({ (Scheme.ΓSpecIso A).symm.commRingCatIsoToRingEquiv with
-        commutes' := fun r => (hcomm r).symm } : ↥A ≃ₐ[R] ↥Γ(Spec A, ⊤)).toLinearEquiv f).mp h
+    (AlgEquiv.ofCommutes (Scheme.ΓSpecIso A).symm.commRingCatIsoToRingEquiv
+      fun r => (hcomm r).symm : ↥A ≃ₐ[R] ↥Γ(Spec A, ⊤)).toLinearEquiv f).mp h
 
 /-- **Essential surjectivity of the Beauville--Laszlo glueing functor on affine glueable
 algebraic spaces**, the remaining clause of Stacks 0F9Q. -/

@@ -85,9 +85,9 @@ theorem card_eq_of_mul_eq_one {S : Type*} [CommRing S] [Nontrivial S] {a b : ℕ
     (A : Matrix (Fin b) (Fin a) S) (B : Matrix (Fin a) (Fin b) S)
     (hBA : B * A = 1) (hAB : A * B = 1) : a = b := by
   have e : (Fin a → S) ≃ₗ[S] (Fin b → S) :=
-    LinearEquiv.ofLinearMap (Matrix.toLin' A) (Matrix.toLin' B)
-      (by rw [← Matrix.toLin'_mul, hAB, Matrix.toLin'_one])
-      (by rw [← Matrix.toLin'_mul, hBA, Matrix.toLin'_one])
+    LinearEquiv.ofLinearMap A.mulVecLin B.mulVecLin
+      (by rw [← Matrix.mulVecLin_mul, hAB, Matrix.mulVecLin_one])
+      (by rw [← Matrix.mulVecLin_mul, hBA, Matrix.mulVecLin_one])
   simpa using e.finrank_eq
 
 /-- Reindexing the rows and the columns of a matrix along equalities of their sizes does not

@@ -109,4 +109,4 @@ theorem RingHom.IsEssentiallySmooth.comp_ringEquiv {R S S' : Type u} [CommRing R
   have hloc' : IsLocalization M S' := (IsLocalization.isLocalization_iff_of_ringEquiv M e).mp hloc
   have he : ∀ r : R, e (algebraMap R S r) = algebraMap R S' r := fun _ => rfl
   exact ⟨⟨T, inferInstance, inferInstance, inferInstance, M, inferInstance, htow', hloc'⟩,
-    Algebra.FormallySmooth.of_equiv (AlgEquiv.ofRingEquiv he)⟩
+    Algebra.FormallySmooth.of_equiv (AlgEquiv.ofCommutes e he)⟩

@@ -1,4 +1,7 @@
 module  -- shake: keep-all
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.RingTheory.Flat.Equalizer
 
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
@@ -101,7 +104,6 @@ add_to_sga "4 XVII 0.10" AlgebraicGeometry.Scheme.overGrothendieckTopology
 add_to_sga "4 XVII 0.10" "partial" AlgebraicGeometry.Scheme.smallEtalePretopology
 add_to_sga "4 XVII 0.10" AlgebraicGeometry.Scheme.smallEtaleTopology
 add_to_sga "4 XVII 0.10" AlgebraicGeometry.Scheme.smallGrothendieckTopology
-add_to_sga "4 XVII 0.10" AlgebraicGeometry.Scheme.smallGrothendieckTopologyOfLE
 add_to_sga "4 XVII 1.1.1" CochainComplex.mappingCone
 add_to_sga "4 XVII 1.1.1" "partial" CochainComplex.mappingCone.d_fst_v
 add_to_sga "4 XVII 1.1.1" "partial" CochainComplex.mappingCone.d_fst_v'

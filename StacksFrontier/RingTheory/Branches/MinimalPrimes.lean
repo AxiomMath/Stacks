@@ -544,7 +544,7 @@ theorem isNormalRing_tensorProduct_of_isColimit_directed
     rfl
   let e : D ≃+* c.pt := RingEquiv.ofRingHom l m.toRingHom
     (congrArg AlgHom.toRingHom hlm) hml
-  let ea : D ≃ₐ[R] c.pt := { e with commutes' := la.commutes }
+  let ea : D ≃ₐ[R] c.pt := AlgEquiv.ofCommutes e la.commutes
   let G' : ι → Type _ := fun i => TensorProduct R N (G i)
   let f' : (i j : ι) → i ≤ j → G' i →ₐ[N] G' j :=
     fun i j h => Algebra.TensorProduct.map (AlgHom.id N N) (f i j h)
@@ -857,7 +857,7 @@ noncomputable def integralClosureRestrictScalarsEquiv
   right_inv _ := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-- Flat base change of normalization induces a bijection on minimal primes. -/
 theorem bijOn_minimalPrimes_integralClosure_tensorProduct

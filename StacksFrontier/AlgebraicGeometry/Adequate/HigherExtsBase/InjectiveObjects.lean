@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import Mathlib.LinearAlgebra.LeftExact
 public import StacksFrontier.Algebra.Module.Pure.Defs
 public import StacksFrontier.AlgebraicGeometry.Adequate.AdequateFunctors.Kernels
 public import StacksFrontier.AlgebraicGeometry.Adequate.HigherExtsBase.AdequateCategory

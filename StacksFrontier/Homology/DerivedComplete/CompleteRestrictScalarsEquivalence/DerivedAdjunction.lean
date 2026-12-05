@@ -41,9 +41,6 @@ universe uA uB v u w
 
 namespace CompleteRestrictScalarsEquivalence
 
-set_option backward.isDefEq.respectTransparency false
-
-
 open StacksDraft.TotalComplexQuasiIso
 open scoped ZeroObject
 
@@ -596,6 +593,7 @@ private lemma subsingleton_hom_map_directSum
 
 open scoped DirectSum
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma eq_zero_of_isIso_smul_of_isDerivedComplete
     {A : Type u} [CommRing A] (I : Ideal A)
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))]

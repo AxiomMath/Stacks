@@ -618,11 +618,10 @@ private lemma relativeWeakNormalization_isLocalization
     hab hlocdom hdom'
   let := g.toAlgebra
   let e : H ≃ₐ[C] relativeWeakNormalization A' B' :=
-    { eHD.trans eDD with
-      commutes' := fun c => by
-        apply Subtype.ext
-        change b (algebraMap B LB c.val) = (g c : B')
-        rw [AlgEquiv.commutes, hg] }
+    AlgEquiv.ofCommutes (eHD.trans eDD) fun c => by
+      apply Subtype.ext
+      change b (algebraMap B LB c.val) = (g c : B')
+      rw [AlgEquiv.commutes, hg]
   exact IsLocalization.isLocalization_of_algEquiv (S.map (algebraMap A C)) e
 
 private lemma coequifibered_weakNormalizationDiagramMap

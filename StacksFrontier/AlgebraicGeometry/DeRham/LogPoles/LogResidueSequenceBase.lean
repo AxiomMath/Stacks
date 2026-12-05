@@ -186,7 +186,7 @@ def logResidueBaseMap :
     deRhamComplexLogPoles f I hI hlog ⟶ CochainComplex.desuspend (divisorDeRhamBase f I) :=
   CochainComplex.ofHom (logResidueBaseF f hI hlog) fun n => by
     rw [CochainComplex.desuspend_d, deRhamComplexLogPoles_d]
-    exact logResidueBaseF_comm f hI hlog n
+    exact (logResidueBaseF_comm f hI hlog n).symm
 
 /-- In degree `p + 1`, the residue `logResidueBaseMap` is the image of `logResHom f I hI hlog p`
 in sheaves of `f^{-1}𝒪_S`-modules. -/

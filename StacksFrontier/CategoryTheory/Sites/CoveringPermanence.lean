@@ -6,6 +6,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicTopology.SimplicialObject.SSetHom
 public import StacksFrontier.AlgebraicTopology.SimplicialObject.Skeleton
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.Basic
+import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 
 /-!
 # Permanence of coverings, and restriction of `Hom` objects along finite inclusions

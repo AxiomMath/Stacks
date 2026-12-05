@@ -596,22 +596,6 @@ private lemma graph_ker_split
   rw [he]
   exact LinearMap.congr_fun hr (e x)
 
-private lemma baseChange_map
-    {A B X Y : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup X] [Module A X] [AddCommGroup Y] [Module A Y]
-    (p : Submodule A X) (l : X →ₗ[A] Y) :
-    Submodule.baseChange B (p.map l) = (p.baseChange B).map (l.baseChange B) := by
-  let t : p →ₗ[A] p.map l := (l.comp p.subtype).codRestrict _
-    (fun x => Submodule.mem_map_of_mem x.property)
-  have ht : Function.Surjective t := by
-    rintro ⟨y, x, hx, hxy⟩
-    exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
-  have he : (p.map l).subtype.comp t = l.comp p.subtype := rfl
-  unfold Submodule.baseChange
-  rw [← LinearMap.range_comp, ← LinearMap.baseChange_comp, ← he, LinearMap.baseChange_comp]
-  exact (LinearMap.range_comp_of_range_eq_top _
-    (LinearMap.range_eq_top.mpr (LinearMap.baseChange_surjective B ht))).symm
-
 private lemma fetaTerm_eq_map_graph
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     [AddCommGroup N] [Module A N] (f : A) (hN : IsSMulRegular N f)
@@ -637,7 +621,7 @@ private lemma ambientMap_fpowMap
   intro b m
   have ht : b ⊗ₜ[A] fpowMap f M i m = b • ((1 : B) ⊗ₜ[A] fpowMap f M i m) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap]
   rw [ht, map_smul, ← Stacks.Eta.BaseChange.etaBCPsi_eq_psiEquiv,
     Stacks.Eta.BaseChange.etaBCPsi_fpowMap, map_smul]
   change b • fLoc (algebraMap A B f) e
@@ -781,7 +765,7 @@ public theorem eta_baseChange_of_idealI_isPrincipal
       change graphMap g dB (e (e.symm x)) =
         eN ((graphMap f d).baseChange B (e.symm x)) at heq
       rw [← heq, e.apply_symm_apply, show graphMap g dB x = 0 from hx, map_zero]
-  rw [fetaTerm_eq_map_graph f hN d i, baseChange_map,
+  rw [fetaTerm_eq_map_graph f hN d i, Submodule.baseChange_map,
     ← Submodule.map_comp, LinearMap.baseChange_comp, ← LinearMap.comp_assoc,
     ambientMap_fpowMap, LinearMap.comp_assoc, ← he_fst,
     ← LinearMap.comp_assoc, Submodule.map_comp, hk',

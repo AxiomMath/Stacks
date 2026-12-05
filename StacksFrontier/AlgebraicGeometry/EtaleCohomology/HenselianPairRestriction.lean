@@ -59,7 +59,7 @@ and so are those of every statement there about abelian étale sheaves (through 
 them find the same instance, `AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology`, as do the
 other root files of the étale core that import it. A statement elaborated without it carries a
 different `HasSheafify` instance, and applying it where this one is found makes Lean compare the
-two spellings by unfolding them, `HasExt` and `Sheaf.H` being abbreviations. That instance
+two spellings by unfolding them, `Sheaf.H` being an abbreviation. That instance
 restates `Stacks.SheafOfModules.coefficientSheafification` on the small étale site with a term
 that definition values keep as it is (see the implementation notes of its file).
 

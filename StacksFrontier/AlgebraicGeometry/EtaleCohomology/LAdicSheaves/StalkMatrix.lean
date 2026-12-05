@@ -183,19 +183,19 @@ public theorem LAdicSheaf.LevelTrivialization.charpoly_stalkEnd
       Module.Free.of_equiv T.stalkEquiv.symm
     (LAdicSheaf.stalkEnd B X ℓ F a).charpoly = M.charpoly := by
   have : Module.Free ℤ_[ℓ] (LAdicSheaf.stalk B X ℓ F s) := Module.Free.of_equiv T.stalkEquiv.symm
-  have hconj : T.stalkEquiv.conj (LAdicSheaf.stalkEnd B X ℓ F a) = Matrix.toLin' M := by
+  have hconj : T.stalkEquiv.conj (LAdicSheaf.stalkEnd B X ℓ F a) = M.mulVecLin := by
     apply LinearMap.ext
     intro w
     funext i
     apply eq_of_toZModPow_succ_eq
     intro n
-    rw [LinearEquiv.conj_apply_apply, toZModPow_stalkEquiv, Matrix.toLin'_apply]
+    rw [LinearEquiv.conj_apply_apply, toZModPow_stalkEquiv, Matrix.mulVecLin_apply]
     change T.equiv n ((finiteLevelStalkEnd B X ℓ F a n).hom ((T.stalkEquiv.symm w).val n)) i = _
     rw [hM, RingHom.map_mulVec]
     congr 2
     funext j
     rw [Function.comp_apply, ← toZModPow_stalkEquiv, LinearEquiv.apply_symm_apply]
-  rw [← T.stalkEquiv.charpoly_conj, hconj, Matrix.charpoly_toLin']
+  rw [← T.stalkEquiv.charpoly_conj, hconj, Matrix.charpoly_mulVecLin]
 
 /-- **The characteristic polynomial on the rational stalk** of an endomorphism of the geometric
 point acting at every level by the reduction of `M` is that of `M`. -/

@@ -473,10 +473,9 @@ add_to_sga "7 VIII 7.3.5" Ideal.ramificationIdx
 add_to_sga "7 VIII 7.3.5" Ideal.ramificationIdx'
 add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.IsDedekindDomain.ramificationIdx'_eq_one_iff
 add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.IsDedekindDomain.ramificationIdx_eq_one_iff
-add_to_sga "7 VIII 7.3.5.3" "Étale case" Ideal.ramificationIdx'_eq_one
+add_to_sga "7 VIII 7.3.5.3" "Étale case" Ideal.ramificationIdx_eq_one
 add_to_sga "7 VIII 7.3.5.3" "special case" Ideal.ramificationIdx'_eq_one_iff
 add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.ramificationIdx'_eq_one_of_map_localization
-add_to_sga "7 VIII 7.3.5.3" "Étale case" Ideal.ramificationIdx_eq_one
 add_to_sga "7 VIII 7.3.5.3" "special case" Ideal.ramificationIdx_eq_one_iff
 add_to_sga "7 VIII 7.3.5.3" "Étale case" Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
 add_to_sga "7 VIII 7.3.5.3" "partial" Ideal.ramificationIdx_eq_one_of_map_localization

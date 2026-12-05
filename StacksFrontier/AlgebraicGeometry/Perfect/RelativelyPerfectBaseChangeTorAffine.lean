@@ -57,7 +57,7 @@ def baseChangeCommEquiv :
     letI := baseChangeAlgebra R A R'
     (R' ⊗[R] A) ≃ₐ[R'] (A ⊗[R] R') :=
   letI := baseChangeAlgebra R A R'
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R R' A).toRingEquiv)
+  AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R R' A).toRingEquiv
     (fun r' => Algebra.TensorProduct.comm_tmul (R := R) r' (1 : A))
 
 /-- `A ⊗_R R'` is flat over `R'`. -/

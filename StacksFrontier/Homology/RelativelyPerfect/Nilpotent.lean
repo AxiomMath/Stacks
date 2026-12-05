@@ -236,7 +236,7 @@ theorem isRelativelyPerfect_of_derivedExtensionScalars
     (K' : DerivedCategory (ModuleCat.{u} A')) :
     let A := A' ⊗[R'] R
     let e : (R ⊗[R'] A') ≃ₐ[R] A :=
-      AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R' R A').toRingEquiv)
+      AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R' R A').toRingEquiv
         (fun r => by
           change (Algebra.TensorProduct.comm R' R A')
             (algebraMap R (R ⊗[R'] A') r) = _

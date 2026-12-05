@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.GroupTheory.Complement
 public import StacksFrontier.AlgebraicGeometry.WeilCohomology.ClassicalCorrespondence.Theory
 
 /-!

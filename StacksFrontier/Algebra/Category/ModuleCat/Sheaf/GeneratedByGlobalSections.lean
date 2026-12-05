@@ -14,8 +14,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -143,6 +141,7 @@ presheaf-of-modules morphism. By the reflective adjunction this is iso-conjugate
 noncomputable def sheafificationForgetMap {M N : SheafOfModules.{0} O_X} (φ : M ⟶ N) :=
   (PresheafOfModules.sheafification (𝟙 O_X.obj)).map ((SheafOfModules.forget O_X).map φ)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `Epi (sheafificationForgetMap φ)` iff `Epi φ`, by conjugating with the counit iso. -/
 private theorem epi_sheafificationForgetMap_iff {M N : SheafOfModules.{0} O_X} (φ : M ⟶ N) :
     Epi (sheafificationForgetMap O_X φ) ↔ Epi φ := by

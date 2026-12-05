@@ -311,7 +311,7 @@ private lemma free_and_finrank_kaehlerDifferential_quotient_span_singleton (k R 
         (R ⧸ Ideal.span ({f} : Set R))).toLinearMap ∘ₗ
       LinearMap.baseChange (R ⧸ Ideal.span ({f} : Set R)) φ)
     (x := (1 : R ⧸ Ideal.span ({f} : Set R)) ⊗ₜ[R] D k R f)
-    (by simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    (by simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearMap.baseChange_tmul, hφ, AlgebraTensorModule.rid_tmul, one_smul])
   have e : Ω[R ⧸ Ideal.span ({f} : Set R)⁄k] ≃ₗ[R ⧸ Ideal.span ({f} : Set R)]
       ((R ⧸ Ideal.span ({f} : Set R)) ⊗[R] Ω[R⁄k]) ⧸

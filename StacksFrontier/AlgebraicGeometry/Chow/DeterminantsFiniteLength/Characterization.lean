@@ -359,7 +359,7 @@ private lemma residueTransfer_natural {R : Type u} [CommRing R] [IsLocalRing R]
   apply exteriorPower.linearMap_ext
   ext e
   simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, residueTransfer, LinearEquiv.trans_apply, ρM,
+    LinearEquiv.coe_toLinearMap, residueTransfer, LinearEquiv.trans_apply, ρM,
     LinearEquiv.apply_symm_apply]
   rw [LinearEquiv.symm_apply_eq, hD, ← hD' e]
 
@@ -392,7 +392,7 @@ private lemma residueTransfer_gamma {R : Type u} [CommRing R] [IsLocalRing R]
   intro e fbar
   choose f hf using fun a ↦ hp (fbar a)
   simp only [LinearMap.coe_comp, Function.comp_apply, TensorProduct.map_tmul,
-    LinearEquiv.coe_coe, residueTransfer, LinearEquiv.trans_apply, ρK, ρM,
+    LinearEquiv.coe_toLinearMap, residueTransfer, LinearEquiv.trans_apply, ρK, ρM,
     LinearEquiv.apply_symm_apply]
   rw [LinearEquiv.symm_apply_eq, hD e fbar f hf, ← hD' e fbar f hf]
 

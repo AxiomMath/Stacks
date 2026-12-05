@@ -95,7 +95,7 @@ theorem finrank_globalSections_vanishingIdeal_singleton {x : X} (hx : IsClosed (
   have h1 : Module.finrank k Γ(I.subscheme, ⊤) =
       Module.finrank k (I.subscheme.residueField z) := by
     let e : Γ(I.subscheme, ⊤) ≃ₐ[k] I.subscheme.residueField z :=
-      AlgEquiv.ofRingEquiv (f := (asIso (I.subscheme.Γevaluation z)).commRingCatIsoToRingEquiv)
+      AlgEquiv.ofCommutes (asIso (I.subscheme.Γevaluation z)).commRingCatIsoToRingEquiv
         fun _ => rfl
     exact e.toLinearEquiv.finrank_eq
   -- `κ(x) ≅ κ(z)` along the closed immersion, `k`-linearly
@@ -107,7 +107,7 @@ theorem finrank_globalSections_vanishingIdeal_singleton {x : X} (hx : IsClosed (
     let : Algebra k (X.residueField (ι z)) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (ι z)).hom.toAlgebra
     let e : X.residueField (ι z) ≃ₐ[k] I.subscheme.residueField z :=
-      AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (ι.residueFieldMap z).hom
+      AlgEquiv.ofCommutes (RingEquiv.ofBijective (ι.residueFieldMap z).hom
         (Stacks.Chow.bijective_residueFieldMap_of_isClosedImmersion ι z))
         fun c => by
           change (ι.residueFieldMap z).hom (X.Γevaluation (ι z)

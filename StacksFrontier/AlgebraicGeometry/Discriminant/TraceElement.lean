@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Algebra.Epi
 public import Mathlib.RingTheory.Etale.QuasiFinite
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import Mathlib.RingTheory.QuasiFinite.Basic
 public import Mathlib.RingTheory.RingHom.FiniteType
 public import Mathlib.RingTheory.Spectrum.Prime.Topology

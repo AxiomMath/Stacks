@@ -9,10 +9,6 @@ public import StacksFrontier.RingTheory.MvPowerSeries.InverseFunction
 
 @[expose] public section
 
--- Needed for `extend_partial_rsop_field`: the `A := MvPowerSeries (Fin n) K` abbreviation must
--- unfold when elaborating the `finSumFinEquiv`/`Fin.cast` reindexing of the cotangent basis.
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Cotangent spaces of power series rings and quotients by initial variables
 
@@ -782,6 +778,9 @@ theorem quotient_initial_vars {R : Type*} [CommRing R] {n r : ℕ} (hr : r ≤ n
   exact ⟨(Ideal.quotientEquivAlgOfEq R (ker_substAlgHom_initial_vars hr a ha0 haX hasub).symm).trans
     (Ideal.quotientKerAlgEquivOfRightInverse (R₁ := R) hrinv)⟩
 
+-- Needed for `extend_partial_rsop_field`: the `A := MvPowerSeries (Fin n) K` abbreviation must
+-- unfold when elaborating the `finSumFinEquiv`/`Fin.cast` reindexing of the cotangent basis.
+set_option backward.isDefEq.respectTransparency false in
 /-- Given `z_1, …, z_r` in the maximal ideal of `A = MvPowerSeries (Fin n) K` whose cotangent
 images are linearly independent, there exist `w_1, …, w_{n−r}` such that the concatenation
 `z ++ w` is a regular system of parameters of `A`. -/

@@ -364,7 +364,7 @@ theorem chowPushforwardOfIso_compositionInt (hΔ : Δ.IsoInvariant) [IsProper sY
   have h13 : pr₁₃ sX' sY' sZ' ≫ prodHom sX sZ sX' sZ' φX φZ hφX hφZ = Ψ ≫ pr₁₃ sX sY sZ := by
     ext <;> simp [Ψ]
   simp only [compositionInt, compositionCycle, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
-    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   rw [flatPullbackChow_chowPushforwardOfIso (fieldChowSituation k) (prodBase sX' sY')
       (tripleBase sX' sY' sZ') (prodBase sX sY) (tripleBase sX sY sZ) _
       (prodHom_comp_prodBase _ _ _ _ _ _ _ _) Ψ hΨ (pr₁₂ sX' sY' sZ') (pr₁₂_comp_prodBase _ _ _)

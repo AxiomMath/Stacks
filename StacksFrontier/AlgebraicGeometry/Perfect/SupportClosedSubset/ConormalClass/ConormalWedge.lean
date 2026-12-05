@@ -37,17 +37,17 @@ theorem ιMulti_sum_smul {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M
     exteriorPower.ιMulti R n (fun j => ∑ i, a j i • x i) = a.det • exteriorPower.ιMulti R n x := by
   let b := Pi.basisFun R (Fin n)
   let φ : (Fin n → R) →ₗ[R] M := Fintype.linearCombination R x
-  let g : (Fin n → R) →ₗ[R] (Fin n → R) := Matrix.toLin' a.transpose
+  let g : (Fin n → R) →ₗ[R] (Fin n → R) := a.transpose.mulVecLin
   have h2 := congrArg (exteriorPower.map n φ) (Stacks.ExteriorPower.map_ιMulti_eq_det_smul b b g)
   rw [map_smul, exteriorPower.map_apply_ιMulti, exteriorPower.map_apply_ιMulti,
-    exteriorPower.map_apply_ιMulti, LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin',
+    exteriorPower.map_apply_ιMulti, LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin,
     Matrix.det_transpose] at h2
   have hx : (⇑φ ∘ ⇑b) = x := by
     funext i
     simp [φ, b, Fintype.linearCombination_apply, Pi.single_apply]
   have hy : (⇑φ ∘ ⇑g ∘ ⇑b) = fun j => ∑ i, a j i • x i := by
     funext j
-    simp [φ, g, b, Fintype.linearCombination_apply, Matrix.toLin'_apply]
+    simp [φ, g, b, Fintype.linearCombination_apply]
   rwa [hx, hy] at h2
 
 /-- **The determinant law for ordered products of degree-one generators** in a graded algebra

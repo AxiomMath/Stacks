@@ -349,8 +349,6 @@ end TensorSymmetry
 
 section KFlatResolutions
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory.MonoidalCategory HomologicalComplex
 
 universe u v w
@@ -478,6 +476,7 @@ private lemma quasiIso_tleftCochain_map_of_kFlat
   let e := tleftCochainIsoTrightCochain (moduleTensorCommIso (R := R)) K
   exact (quasiIso_map_iff_of_iso e r).2 ((quasiIso_tright_map_iff K r).1 h)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Resolving the fixed factor gives an exact tensor functor on the derived category. -/
 private lemma exists_exact_leftDerivedTensor
     {R : Type u} [CommRing R] [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
@@ -781,8 +780,6 @@ open CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.LocalizerMorphi
 
 section
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory.MonoidalCategory HomologicalComplex
 
 universe u w
@@ -868,8 +865,6 @@ public theorem isLeftDerivedFunctor_postcomp_of_isIso_on_kFlat
   dsimp
   infer_instance
 
-set_option maxHeartbeats 800000 in
--- The single-complex comparison is checked on every antidiagonal summand.
 /-- Tensoring degreewise with a module is naturally isomorphic to tensoring with the complex
 concentrated in degree `0` and totalizing. -/
 noncomputable def tensorLeftMapComplexIso
@@ -897,8 +892,6 @@ noncomputable def tensorLeftMapComplexIso
 end
 
 section Extension
-
-set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory.MonoidalCategory HomologicalComplex
 

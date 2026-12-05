@@ -40,14 +40,12 @@ the unbounded Čech theory of Stacks 08C0 and 08C1 compares with global sections
 
 ## Implementation notes
 
-Coefficients are written out as `(Opens X)ᵒᵖ ⥤ AddCommGrpCat.{w}` rather than as
-`TopCat.Presheaf Ab.{w} X`. The two are the same type and `TopCat.Presheaf` is
-implicit-reducible, so the explicit functor category is accepted wherever the alternating
-complex of Stacks 01FH expects a presheaf; but only the functor-category spelling carries the
+Coefficients are written out as `(Opens X)ᵒᵖ ⥤ AddCommGrpCat.{w}`, of which
+`TopCat.Presheaf Ab.{w} X` is an abbreviation, so either spelling is accepted wherever the
+alternating complex of Stacks 01FH expects a presheaf, with the one functor-category
 `Preadditive` instance that a complex of presheaves and the degreewise extension of a functor
-to complexes require, and introducing a second, parallel instance on the same category would
-force every identification across it to be made by hand. This is the same convention as the
-non-alternating total Čech complex uses.
+to complexes require. This is the same convention as the non-alternating total Čech complex
+uses.
 
 The zero object of `AddCommGrpCat` used by the extension by zero is the one coming from the
 abelian structure, which is also the one used to build the non-alternating total Čech complex
@@ -137,7 +135,7 @@ noncomputable def alternatingCechMap (a : F ⟶ G) :
     apply AddMonoidHom.ext
     intro s
     apply Subtype.ext
-    exact (cochainMap_cechD U a p s.val).symm)
+    exact cochainMap_cechD U a p s.val)
 
 /-- The degree `p` component of `alternatingCechMap U a` is `alternatingCochainMap U a p`. -/
 @[simp]

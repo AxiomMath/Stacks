@@ -123,14 +123,14 @@ private lemma maximalWeaklyEtale_bot_of_fieldEquivSubalgebra
   let : Algebra.WeaklyEtale R C := hC
   have hweakC : Algebra.WeaklyEtale k C := Algebra.WeaklyEtale.trans k R C
   let Ck : Subalgebra k A := C.restrictScalars k
-  let eC : C ≃ₐ[k] Ck :=
+  let eC : C ≃ₐ[k] Ck := AlgEquiv.ofCommutes
     { toFun := fun x => ⟨x, x.property⟩
       invFun := fun x => ⟨x, x.property⟩
       left_inv _ := rfl
       right_inv _ := rfl
       map_mul' _ _ := rfl
-      map_add' _ _ := rfl
-      commutes' r := Subtype.ext (IsScalarTower.algebraMap_apply k R A r).symm }
+      map_add' _ _ := rfl }
+    fun r => Subtype.ext (IsScalarTower.algebraMap_apply k R A r).symm
   intro x hx
   change (x : A) ∈ Set.range (algebraMap R A)
   exact ⟨e ⟨x, hBmax Ck (Algebra.WeaklyEtale.of_algEquiv k hweakC eC) hx⟩, hmap _⟩

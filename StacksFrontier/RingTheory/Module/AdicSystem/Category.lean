@@ -1164,7 +1164,7 @@ theorem exists_factor_range
     ∃ t : f.range →ₗ[A] P, ∀ x, t ⟨f x, LinearMap.mem_range_self f x⟩ = g x := by
   refine ⟨(f.ker.liftQ g h).comp f.quotKerEquivRange.symm.toLinearMap, ?_⟩
   intro x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     f.quotKerEquivRange_symm_apply_image]
   rfl
 

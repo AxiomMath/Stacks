@@ -44,7 +44,7 @@ theorem HasConstituentsIn.ulift (h : HasConstituentsIn A 𝓜 M) :
     eS.toLinearMap ∘ₗ g ∘ₗ ei.toLinearMap, ?_⟩
   ext s
   have := LinearMap.congr_fun hgf (eS.symm s)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, LinearMap.id_coe, id_eq] at this ⊢
   rw [this, LinearEquiv.apply_symm_apply]
 

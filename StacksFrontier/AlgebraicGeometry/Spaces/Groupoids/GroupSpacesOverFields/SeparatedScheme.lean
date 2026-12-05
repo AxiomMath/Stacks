@@ -84,7 +84,7 @@ theorem exists_section_of_isAlgebraicResidue (Ω : Type u) [Field Ω] [Algebra K
     rw [Spec.map_comp, hψ₀]
     change (σ ≫ t) ≫ _ = _
     rw [Category.assoc, ← hst, ← Category.assoc, hσ, Category.id_comp]
-  let ψ : Ω →ₐ[K] Ω := ⟨ψ₀.hom, fun c => congrArg (fun g => g.hom c) hK'⟩
+  let ψ : Ω →ₐ[K] Ω := { ψ₀.hom with commutes' := fun c => congrArg (fun g => g.hom c) hK' }
   have : IsIso ψ₀ := (ConcreteCategory.isIso_iff_bijective ψ₀).2
     (Algebra.IsAlgebraic.algHom_bijective ψ)
   have : IsIso τ := by

@@ -331,7 +331,7 @@ theorem cechTermDirectSumEquiv_symm_lof (p : ℕ) (j : J) (y : Cech.cechTerm f (
     change cechTermDirectSumEquiv f M p (cechTermLinearMap f (DirectSum.lof R J M j) p
         (DirectSum.lof R _ (fun t => Cech.cechMod f (M j) t.val) s x)) = _
     simp only [cechTermDirectSumEquiv, cechTermLinearMap, LinearEquiv.trans_apply,
-      DirectSum.coe_congrLinearEquiv, DirectSum.lmap_lof, LinearEquiv.coe_coe,
+      DirectSum.coe_congrLinearEquiv, DirectSum.lmap_lof, LinearEquiv.coe_toLinearMap,
       LinearMap.comp_apply, localizedModuleDirectSumEquiv_localizedModuleMap_lof,
       directSumCommEquiv_lof_lof]
   exact (LinearEquiv.symm_apply_eq (cechTermDirectSumEquiv f M p)).2

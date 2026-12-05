@@ -125,8 +125,8 @@ theorem unramifiedAt_comp_of_ofList_eq_maximalIdeal_fiberStalk
     rw [Scheme.residueFieldMap_comp]
     rfl
   let E : X.residueField (ι z) ≃ₐ[S.residueField (f (ι z))] Z.residueField z :=
-    { RingEquiv.ofBijective (ι.residueFieldMap z).hom hbij with
-      commutes' := fun c => (congrArg (fun k => k c) hcomm).symm }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (ι.residueFieldMap z).hom hbij)
+      fun c => (congrArg (fun k => k c) hcomm).symm
   have hclause : Ideal.map ((ι ≫ f).stalkMap z).hom
         (maximalIdeal (S.presheaf.stalk ((ι ≫ f) z))) = maximalIdeal (Z.presheaf.stalk z) ∧
       Module.Finite (S.residueField (f (ι z))) (Z.residueField z) ∧

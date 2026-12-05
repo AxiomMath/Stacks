@@ -161,7 +161,7 @@ public theorem universalHomeomorphism_normalization (X : Scheme.{u}) [Irreducibl
       (ν.residueFieldMap y).hom.toAlgebra
     let εAlg : ((normalizationScheme X hfin).residueField y) ≃ₐ[IsLocalRing.ResidueField A]
         IsLocalRing.ResidueField S :=
-      { εRF with commutes' := fun c => RingHom.congr_fun hres' c }
+      AlgEquiv.ofCommutes εRF fun c => RingHom.congr_fun hres' c
     have hpureY : IsPurelyInseparable (IsLocalRing.ResidueField A)
         ((normalizationScheme X hfin).residueField y) :=
       εAlg.isPurelyInseparable_iff.mpr hpure

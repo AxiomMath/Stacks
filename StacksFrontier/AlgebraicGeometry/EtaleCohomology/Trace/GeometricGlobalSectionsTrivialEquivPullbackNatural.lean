@@ -95,7 +95,8 @@ theorem geometricGlobalSectionsTrivialEquivPullback_comp_naturality
       φ.hom.hom.hom.hom.hom ∘ₗ
         (geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y ρ hρ).toLinearMap :=
   LinearMap.ext fun z => by
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap]
     exact geometricGlobalSectionsTrivialEquivPullback_naturality B X f kbar Λ y φ hρ hρ' z
 
 end AlgebraicGeometry

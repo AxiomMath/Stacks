@@ -70,7 +70,7 @@ theorem isHorizontal_transport (ρ : ΩB → ΩC)
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul n η =>
     rw [hR, TensorProduct.map_tmul, TensorProduct.map_tmul, tensorMap_tmul, LinearMap.id_apply,
-      LinearMap.id_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe, hρ]
+      LinearMap.id_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, hρ]
 
 end Transport
 

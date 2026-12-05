@@ -364,7 +364,7 @@ private lemma descent_compat
     (e : TensorProduct A (AdicCompletion I A) M ≃ₗ[AdicCompletion I A] M')
     (he : φ.comp e.toLinearMap = LinearMap.baseChange (AdicCompletion I A) ψ) (m : M) :
     φ (e ((1 : AdicCompletion I A) ⊗ₜ[A] m)) = (1 : AdicCompletion I A) ⊗ₜ[A] ψ m := by
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul] using
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.baseChange_tmul] using
     LinearMap.congr_fun he ((1 : AdicCompletion I A) ⊗ₜ[A] m)
 
 /-- A descent `(M, ψ, e)` is determined by the images under `ψ` and `m ↦ e (1 ⊗ m)`. -/
@@ -440,7 +440,7 @@ public theorem AdicCompletion.descent_unique
   refine LinearEquiv.ext fun m => hinj₂ _ _ ?_ ?_
   · exact (LinearMap.congr_fun hd'.1 m).trans (hdψ m).symm
   · have h := LinearMap.congr_fun hd'.2 ((1 : S) ⊗ₜ[A] m)
-    simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_coe] at h
+    simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap] at h
     exact h.trans (hdu m).symm
 
 end

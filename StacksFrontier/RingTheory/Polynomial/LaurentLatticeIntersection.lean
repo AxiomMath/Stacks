@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Data.Fintype.Order
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Algebraic.Basic

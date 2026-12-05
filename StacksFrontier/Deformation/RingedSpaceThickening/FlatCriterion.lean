@@ -1158,7 +1158,7 @@ private theorem baseChange_idealAction_injective_iff {A B J M : Type u} [CommRin
       induction z using TensorProduct.inductionOn with
       | tmul b z =>
         simp only [LinearMap.restrictScalars_apply, LinearMap.comp_apply,
-          LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hq, LinearEquiv.coe_coe,
+          LinearMap.rTensor_tmul, TensorProduct.lid_tmul, hq, LinearEquiv.coe_toLinearMap,
           e, LinearEquiv.trans_apply, LinearEquiv.restrictScalars_apply,
           TensorProduct.comm_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
           μ, ν]
@@ -1189,7 +1189,7 @@ private theorem lid_rTensor_comp_injective_iff {B Q Q' V : Type*} [CommRing B] [
     apply TensorProduct.ext'
     intro p v
     simp [h]
-  rw [hc, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  rw [hc, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact EquivLike.injective_comp (TensorProduct.congr e (LinearEquiv.refl B V)) _
 
 /-- A base-changed ideal whose generators multiply to zero acts as zero on the base change

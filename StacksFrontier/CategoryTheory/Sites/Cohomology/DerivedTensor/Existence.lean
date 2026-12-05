@@ -35,7 +35,8 @@ Every ingredient is proved elsewhere in the `DerivedTensor` modules of this dire
 ## Main definitions
 
 * `Stacks.SheafOfModules.canonicalDerivedTensorProduct`: the one built by
-  `Stacks.SheafOfModules.derivedTensorProductOfExact`, opaque to the kernel (`irreducible_def`).
+  `Stacks.SheafOfModules.derivedTensorProductOfExact`, opaque to the kernel of every importing
+  module (`@[no_expose]`).
 * `Stacks.SheafOfModules.derivedTensorProductFunctor`: its bifunctor, for clients.
 
 ## Implementation notes
@@ -61,16 +62,18 @@ whose objects sit in `c`.  On an essentially `u`-small site, which is what a sma
 is, Mathlib's `hasSheafifyEssentiallySmallSite` and
 `GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall` supply them.
 
-**Why `canonicalDerivedTensorProduct` is an `irreducible_def`.**  The kernel ignores
+**Why `canonicalDerivedTensorProduct` is `@[no_expose]`.**  The kernel ignores
 reducibility attributes, and it compares arguments first only for applications of one constant
 with regular reducibility hints.  Derived tensor objects are reached through `abbrev`s such as
 `derivedTensorProductFunctor` and through structure projections such as `Functor.obj`, so with a
 transparent body every kernel check between two spellings of such an object evaluates the
 construction down to tensor products of modules: the kernel check of
 `Stacks.Cohomology.DerivedInternalHomPullback.tensorHomBijection_homComplexComparison` took
-45–49 s with a transparent body and 9–10 s with an opaque one.  An opaque body keeps the
-construction itself available through `canonicalDerivedTensorProduct_def`, which a
-`Classical.choice` body would not.
+45–49 s with a transparent body and 9–10 s with an opaque one.  A `@[no_expose]` body is not
+exported: every importing module, where these checks happen, sees a constant without a value,
+which the kernel compares by its arguments.  The construction itself stays available through
+the public `canonicalDerivedTensorProduct_def`, which a `Classical.choice` body would not
+allow.
 
 ## References
 
@@ -128,13 +131,22 @@ theorem exists_derivedTensorProduct :
 natural map to the ordinary total tensor product, K-flat comparisons, and exactness in both
 variables.  The objects of the site live in a universe of their own.
 
-It is the construction `Stacks.SheafOfModules.derivedTensorProductOfExact`, made opaque with
-`irreducible_def`; `canonicalDerivedTensorProduct_def` is the defining equation. -/
+It is the construction `Stacks.SheafOfModules.derivedTensorProductOfExact`, sealed with
+`@[no_expose]`: importing modules see a constant without a value;
+`canonicalDerivedTensorProduct_def` is the defining equation. -/
 @[stacks 06YU "the derived tensor product, at a site whose objects form a type in an arbitrary \
-universe while its morphisms, structure sheaf and modules lie in one universe"]
-irreducible_def canonicalDerivedTensorProduct : DerivedTensorProduct.{c, u, u, d} X :=
+universe while its morphisms, structure sheaf and modules lie in one universe", no_expose]
+def canonicalDerivedTensorProduct : DerivedTensorProduct.{c, u, u, d} X :=
   derivedTensorProductOfExact X inferInstance (fun _ ↦ inferInstance)
     (fun _ ↦ inferInstance)
+
+/-- The defining equation of `canonicalDerivedTensorProduct`: the construction
+`derivedTensorProductOfExact`, the way to it in importing modules. -/
+theorem canonicalDerivedTensorProduct_def :
+    canonicalDerivedTensorProduct.{c, u, d} X =
+      derivedTensorProductOfExact X inferInstance (fun _ ↦ inferInstance)
+        (fun _ ↦ inferInstance) :=
+  (rfl)
 
 /-- The canonical derived tensor product is the one built on
 `Stacks.SheafOfModules.derivedTensorBifunctor` with the two-variable shift coherence

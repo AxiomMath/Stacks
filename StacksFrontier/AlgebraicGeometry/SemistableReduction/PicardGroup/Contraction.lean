@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Int.CharZero
 public import StacksFrontier.AlgebraicGeometry.SemistableReduction.NumericalType.Defs
 public import StacksFrontier.AlgebraicGeometry.SemistableReduction.NumericalType.Contraction
 public import StacksFrontier.AlgebraicGeometry.SemistableReduction.PicardGroup.Defs

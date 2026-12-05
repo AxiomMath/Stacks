@@ -45,7 +45,7 @@ def picardToTorsorClasses' (X : RingedSite.{u, v, w})
       intro L N h
       obtain ⟨e⟩ := h
       exact Quotient.sound (generatorTorsor_isIsomorphic_of_iso' X
-        ((ObjectProperty.ι _).mapIso e)
+        ((ObjectProperty.ι _).mapIso e : L.obj ≅ N.obj)
         (generatorTorsor' X hX L.obj L.property)
         (generatorTorsor' X hX N.obj N.property)))
     ((Stacks.SheafOfModules.Picard.picardGroupData X.O.obj

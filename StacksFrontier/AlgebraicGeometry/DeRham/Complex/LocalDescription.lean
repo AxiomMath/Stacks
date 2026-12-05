@@ -205,14 +205,7 @@ noncomputable def cotangentDiagram [P.IsRelativeGlobalCompleteIntersection] :
   let c : B ⊗[P.toExtension.Ring]
       (P.toExtension.Ring ⊗[A] Ω[A⁄ℤ]) ≃ₗ[B] B ⊗[A] Ω[A⁄ℤ] :=
     TensorProduct.AlgebraTensorModule.cancelBaseChange A P.toExtension.Ring B B Ω[A⁄ℤ]
-  let e : P.Ring ≃ₐ[A] P.toExtension.Ring :=
-    { toFun := id
-      invFun := id
-      left_inv := fun _ ↦ rfl
-      right_inv := fun _ ↦ rfl
-      map_mul' := fun _ _ ↦ rfl
-      map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl }
+  let e : P.Ring ≃ₐ[A] P.toExtension.Ring := AlgEquiv.refl
   letI : Algebra.FormallySmooth A P.toExtension.Ring := by
     let _ : Algebra.FormallySmooth A P.Ring := inferInstance
     exact Algebra.FormallySmooth.of_equiv e

@@ -79,12 +79,11 @@ public theorem trdeg_residueField_comp_of_surjectiveOnStalks {X Y Z : Scheme.{u}
   let _ : Algebra (Y.residueField (f (i z))) (Z.residueField z) :=
     ((i ≫ f).residueFieldMap z).hom.toAlgebra
   let e : X.residueField (i z) ≃ₐ[Y.residueField (f (i z))] Z.residueField z :=
-    { RingEquiv.ofBijective (i.residueFieldMap z).hom
+    .ofCommutes (RingEquiv.ofBijective (i.residueFieldMap z).hom
         ⟨(i.residueFieldMap z).hom.injective,
-          surjective_residueFieldMap_of_surjectiveOnStalks i z⟩ with
-      commutes' := fun a ↦
-        (congrArg (fun m : CommRingCat.Hom _ _ ↦ m.hom a)
-          (Scheme.residueFieldMap_comp i f z)).symm }
+          surjective_residueFieldMap_of_surjectiveOnStalks i z⟩) fun a ↦
+      (congrArg (fun m : CommRingCat.Hom _ _ ↦ m.hom a)
+        (Scheme.residueFieldMap_comp i f z)).symm
   exact e.trdeg_eq.symm
 
 /-- The residue field of the scheme-theoretic fibre of `f` over `y` at a point `p` has the same

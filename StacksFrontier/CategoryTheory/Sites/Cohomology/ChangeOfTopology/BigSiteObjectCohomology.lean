@@ -58,7 +58,7 @@ two sides here are `Ext`-groups out of two *different* objects in *one* universe
 comparison remains an isomorphism of functors and nothing has to be phrased with `AddEquiv`.
 
 The `Ext`-universe hypotheses are named instance binders throughout:
-`CategoryTheory.Abelian.HasExt` is an abbreviation, so an instance for one universe is not
+`CategoryTheory.HasExt` is a reducible definition, so an instance for one universe is not
 reliably distinguished from an instance for another by instance search, and these declarations
 are used with two of them in scope at once.
 

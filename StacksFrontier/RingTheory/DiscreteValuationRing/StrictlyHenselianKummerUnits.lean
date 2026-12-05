@@ -205,7 +205,7 @@ theorem exists_eq_pow_mul_pow {ϖ : B} (hϖ : Irreducible ϖ) {ℓ : ℕ} (hℓ 
     Stacks.Henselian.isDiscreteValuationRing_strictlyHenselian_integralClosure B K K'
   set C := integralClosure B K'
   obtain ⟨ϖ', hϖ'⟩ := IsDiscreteValuationRing.exists_irreducible C
-  have hℓC : IsUnit (ℓ : C) := by simpa using hℓB.map (algebraMap B C)
+  have hℓC : IsUnit (ℓ : C) := by simpa only [map_natCast] using hℓB.map (algebraMap B C)
   set ι := algebraMap C K' with hιdef
   have hι : Function.Injective ι := IsFractionRing.injective C K'
   have hι0 : ∀ {c : C}, c ≠ 0 → ι c ≠ 0 := fun hc => (map_ne_zero_iff ι hι).2 hc

@@ -233,7 +233,7 @@ theorem toL_algebraMap (a : S.Λ) :
 
 /-- The identification of the residue field of `R_l` with `l`, through evaluation at `θ`. -/
 noncomputable def residueEquiv : ResidueField (ring S R) ≃ₐ[S.Λ] S.l :=
-  AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq (maximalIdeal_eq_ker S R)).trans
+  AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq (maximalIdeal_eq_ker S R)).trans
     (RingHom.quotientKerEquivOfSurjective (toL_surjective S R))) (toL_algebraMap S R)
 
 /-- Under `residueEquiv`, the residue class of `z` is the evaluation of `z` at `θ`. -/

@@ -101,9 +101,8 @@ private theorem aeval_monic_basis (R : Type) [CommRing R] [Nontrivial R]
       · change (toB (eval₂ (algebraMap R _) (AdjoinRoot.root _) X)).down = X
         rw [eval₂_X, htoRoot]
     exact DFunLike.congr_fun this p
-  let e : AdjoinRoot q ≃ₐ[R[X]] ULift.{0} R[X] :=
-    AlgEquiv.ofAlgHom toB fromB (AlgHom.ext htofrom)
-      (AdjoinRoot.algHom_ext <| by simp [htoRoot, hfromRoot])
+  let e := AlgEquiv.ofAlgHom toB fromB (AlgHom.ext htofrom)
+    (AdjoinRoot.algHom_ext <| by simp [htoRoot, hfromRoot])
   let bU := ((AdjoinRoot.powerBasis' hqmonic).basis.map e.toLinearEquiv).reindex (finCongr hqdeg)
   let : Algebra R[X] R[X] := (aeval h).toRingHom.toAlgebra
   let : Module R[X] R[X] := ((aeval h).toRingHom.toAlgebra).toModule

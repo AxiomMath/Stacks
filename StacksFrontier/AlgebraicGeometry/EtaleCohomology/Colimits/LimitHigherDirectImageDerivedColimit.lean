@@ -80,7 +80,7 @@ attribute [local instance] isDirected_Ici
 
 /-- **The inclusion of the indices `i ≥ i₀`**, on opposite categories. -/
 abbrev aboveInclusion : (Set.Ici i₀)ᵒᵖ ⥤ Iᵒᵖ :=
-  (Subtype.mono_coe (fun i => i ∈ Set.Ici i₀)).functor.op
+  (Subtype.val_monotone (fun i => i ∈ Set.Ici i₀)).functor.op
 
 /-- The inclusion of the indices `i ≥ i₀` is full. -/
 instance : (aboveInclusion i₀).Full where

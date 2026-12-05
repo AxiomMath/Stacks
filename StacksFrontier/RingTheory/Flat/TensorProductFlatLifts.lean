@@ -97,8 +97,8 @@ theorem tensorProduct_of_flat_lifts
   have : Module.Flat R₀ R' := RingHom.flat_algebraMap_iff.mp hR'
   -- the `R'`-algebra structures of the two intermediate factors
   let fA₁ : (A₀ ⊗[R₀] R') →ₐ[R'] A' :=
-    { Algebra.TensorProduct.lift fA (IsScalarTower.toAlgHom R₀ R' A')
-        (fun _ _ => Commute.all _ _) with
+    { (Algebra.TensorProduct.lift fA (IsScalarTower.toAlgHom R₀ R' A')
+        (fun _ _ => Commute.all _ _)).toRingHom with
       commutes' := fun r => by
         change Algebra.TensorProduct.lift _ _ _ ((1 : A₀) ⊗ₜ[R₀] r) = _
         rw [Algebra.TensorProduct.lift_tmul]

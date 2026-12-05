@@ -493,7 +493,7 @@ theorem coverHom_surjective : (coverHom PM).Surjective := by
     PM.isInternal.submodule_iSup_eq_top
   rw [← hsup, iSup_le_iff]
   intro n
-  rw [IsConcreteLE.le_iff]
+  rw [IsMemLE.le_iff_mem_imp_mem]
   intro m hm
   refine ⟨(DirectSum.lof R (Idx PM) (fun _ => A) ⟨n, ⟨m, hm⟩⟩ 1, 0), ?_⟩
   change coverHomX PM (DirectSum.lof R (Idx PM) (fun _ => A) ⟨n, ⟨m, hm⟩⟩ 1) + coverHomY PM 0 = m

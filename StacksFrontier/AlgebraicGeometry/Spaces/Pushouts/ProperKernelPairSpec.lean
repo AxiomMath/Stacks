@@ -22,6 +22,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ProperBaseChange
 public import StacksFrontier.AlgebraicGeometry.Spaces.PushforwardAlgebraQcqs
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.CoequalizerGlueing
 public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairReduction
+public import StacksFrontier.AlgebraicGeometry.Spaces.Pushouts.ProperKernelPairSpecDefs
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuasicoherentPushforwardExactSequence
 public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeSpecBounded
 
@@ -87,6 +88,12 @@ limit cone, `AlgebraicGeometry.Space.AlgebraSheaf.isLimitUnderlyingModuleEqualiz
 
 The size condition of the bounded relative spectrum is automatic: `𝒜` is a subalgebra of
 `g_* 𝒪_Y`, which satisfies it for every `g`.
+
+The maps `s♯, t♯` (`AlgebraicGeometry.Space.kernelPairFstMap`,
+`AlgebraicGeometry.Space.kernelPairSndMap`) are `@[no_expose]` in
+`StacksFrontier/AlgebraicGeometry/Spaces/Pushouts/ProperKernelPairSpecDefs.lean`, so that the kernel
+does not unfold the direct-image maps when it checks the statements about `𝒜` here; they are
+reached through `kernelPairFstMap_def` and `kernelPairSndMap_def`.
 
 ## References
 
@@ -390,35 +397,10 @@ section KernelPairSpec
 
 variable {B S hS} {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X)
 
-/-- The kernel pair `R = Y ×_X Y` of `g`, as an algebraic space over `X` through
-`h = s ≫ g`. -/
-abbrev kernelPairOver : Over X :=
-  Over.mk (pullback.fst g g ≫ g)
-
-/-- The first projection `s : R ⟶ Y`, as a morphism over `X`. -/
-def kernelPairFstOver : kernelPairOver g ⟶ Over.mk g :=
-  Over.homMk (pullback.fst g g)
-
-/-- The second projection `t : R ⟶ Y`, as a morphism over `X`. -/
-def kernelPairSndOver : kernelPairOver g ⟶ Over.mk g :=
-  Over.homMk (pullback.snd g g) pullback.condition.symm
-
 /-- The kernel pair `R = Y ×_X Y` with its two projections is a fibre product. -/
 theorem isPullback_kernelPairOver :
     IsPullback (kernelPairFstOver g).left (kernelPairSndOver g).left g g :=
   IsPullback.of_hasPullback g g
-
-/-- The `𝒪_X`-algebra map `s♯ : g_* 𝒪_Y ⟶ h_* 𝒪_R` induced by the first projection. It is
-an irreducible definition so that the kernel does not unfold the direct-image map when it checks
-statements about the equalizer below. -/
-irreducible_def kernelPairFstMap :
-    pushforwardAlgebra B S hS (Over.mk g) ⟶ pushforwardAlgebra B S hS (kernelPairOver g) :=
-  pushforwardAlgebraMap B S hS (kernelPairFstOver g)
-
-/-- The `𝒪_X`-algebra map `t♯ : g_* 𝒪_Y ⟶ h_* 𝒪_R` induced by the second projection. -/
-irreducible_def kernelPairSndMap :
-    pushforwardAlgebra B S hS (Over.mk g) ⟶ pushforwardAlgebra B S hS (kernelPairOver g) :=
-  pushforwardAlgebraMap B S hS (kernelPairSndOver g)
 
 /-- **The algebra `𝒜` of Stacks 0AGG**: the equalizer of the two `𝒪_X`-algebra maps
 `s♯, t♯ : g_* 𝒪_Y ⟶ h_* 𝒪_R` induced by the projections of the kernel pair. -/

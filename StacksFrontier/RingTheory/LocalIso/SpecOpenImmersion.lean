@@ -75,7 +75,7 @@ theorem isStandardOpenImmersion_of_isOpenImmersion {A C D : Type u} [CommRing A]
     rw [Spec.map_comp, Spec.map_preimage]
     exact IsOpenImmersion.isoOfRangeEq_inv_fac _ _ hr
   let i : CommRingCat.of (Localization.Away a) ≅ CommRingCat.of D := ⟨φ, ψ, h₁, h₂⟩
-  refine .of_algEquiv (AlgEquiv.ofRingEquiv (f := i.commRingCatIsoToRingEquiv) fun x ↦ ?_)
+  refine .of_algEquiv (AlgEquiv.ofCommutes i.commRingCatIsoToRingEquiv fun x ↦ ?_)
   change φ.hom (algebraMap A (Localization.Away a) x) = algebraMap A D x
   exact congrArg (fun h ↦ h.hom x) hc
 

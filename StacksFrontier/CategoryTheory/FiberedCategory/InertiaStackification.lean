@@ -95,13 +95,9 @@ variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒳 : Type u₂} [Category.{v
 
 section Helpers
 
--- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
--- semireducible, so the endpoints of the composites below agree only up to unfolding them; this is
--- the same setting the descent files reused here are elaborated in.
-set_option backward.isDefEq.respectTransparency false
-
 -- Several of the helpers below do not need every fibredness instance of the block they sit in.
 
+set_option backward.isDefEq.respectTransparency false
 namespace RelativeInertia
 
 /-! ### Strongly cartesian morphisms of the inertia
@@ -131,6 +127,9 @@ private lemma map_eq_id_of_isHomLift_id (R : 𝒞) {a : 𝒴} (φ : a ⟶ a) [p.
   obtain rfl := IsHomLift.domain_eq p (𝟙 R) φ
   exact (IsHomLift.eq_of_isHomLift p (𝟙 (p.obj a)) φ).symm
 
+-- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
+-- semireducible, so the endpoints of the composites in the declarations marked with this option
+-- agree only up to unfolding them.
 /-- A morphism of the absolute inertia whose underlying morphism of `𝒳` is strongly cartesian is
 strongly cartesian for the structure functor of the inertia: a lift through it is the same thing as
 a lift of the underlying morphism, and the induced morphism automatically commutes with the

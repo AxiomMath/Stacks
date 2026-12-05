@@ -63,7 +63,7 @@ abbrev NhdsOfImage (U : Opens X) : Type v :=
 
 /-- The inclusion of the open neighbourhoods of `f(U)` into the opens of `Y`. -/
 abbrev nhdsOfImageIncl (U : Opens X) : NhdsOfImage f U ⥤ Opens Y :=
-  (Subtype.mono_coe _).functor
+  (Subtype.val_monotone _).functor
 
 /-- An open neighbourhood `V` of `f(U)` satisfies `U ⊆ f⁻¹V`. -/
 lemma le_map_obj (U : Opens X) (V : NhdsOfImage f U) : U ≤ (Opens.map f).obj V.val :=

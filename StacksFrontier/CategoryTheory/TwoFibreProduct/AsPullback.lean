@@ -47,7 +47,6 @@ of categories. On objects it sends `(a, b, f)` to `((a, b, H f), F a, (ğŸ™, fâ
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory.Limits.CategoricalPullback
 
 variable {A : Type*} [Category A] {B : Type*} [Category B]

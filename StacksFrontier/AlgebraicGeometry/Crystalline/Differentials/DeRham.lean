@@ -859,7 +859,7 @@ private lemma complex_exists : Nonempty (DividedPowerDeRhamComplex (A := A) hJ) 
     rw [LinearMap.ker_comp, Submodule.ker_mkQ, Submodule.comap_equiv_eq_map_symm]
     simp only [dividedPowerDifferentialRelations, LinearMap.map_span, ← Set.range_comp,
       Function.comp_def, dividedPowerDifferentialRelation, map_sub, map_smul,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     congr 2
     funext z
     exact congrArg₂ (fun x y ↦ x - hJ.dpow z.2 z.1 • y)

@@ -529,7 +529,7 @@ private noncomputable def fibreProductAlgEquiv :
   letI : CommRing (AlgHom.pullback g₁.hom g₂.hom) :=
     (ArtinianLocalAlgCat.pullbackObj_of_surjective g₁ g₂ (Or.inr hs)).commRing
   letI := fibreProductAlgebra g₁ g₂ hs s
-  refine AlgEquiv.ofRingEquiv (f := ringPullbackEquivAlgPullback g₁.hom g₂.hom) ?_
+  refine AlgEquiv.ofCommutes (ringPullbackEquivAlgPullback g₁.hom g₂.hom) ?_
   intro a
   change (ringPullbackEquivAlgPullback g₁.hom g₂.hom)
     (((ringPullbackEquivAlgPullback g₁.hom g₂.hom).symm.toRingHom.comp

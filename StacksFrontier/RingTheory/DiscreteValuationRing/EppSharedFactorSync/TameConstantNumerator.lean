@@ -110,18 +110,12 @@ theorem exists_sharedExtension_factorSolutions_of_tame
     IsDiscreteValuationRing.integralClosure_isCompleteDVR R K₁ (Stacks.KummerExtension.K1 K₁ π₁ e)
   let := hR₂dvr
   let := hR₂ext
-  obtain ⟨m, hmmax, hmlo, -, hmidx⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K₁ π₁ e he
+  obtain ⟨m, hmmax, -, -, hmidx⟩ := Stacks.KummerExtension.exists_ramificationIdx_eq K₁ π₁ e he
     hπ₁
-  let : m.IsMaximal := hmmax
-  let : m.LiesOver (IsLocalRing.maximalIdeal R) := hmlo
-  have hmidx' : m.ramificationIdx R = e := by
-    rw [← Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal R) m
-      (IsDiscreteValuationRing.not_a_field R)]
-    exact hmidx
   exact factorSolutions_of_tame A B K L K₁ (Stacks.KummerExtension.K1 K₁ π₁ e) R E decomp hleft
     hright
     fun i => ⟨(htame i).1, fun q hq => by
-      rw [IsLocalRing.eq_maximalIdeal hq, ← IsLocalRing.eq_maximalIdeal hmmax, hmidx']
+      rw [IsLocalRing.eq_maximalIdeal hq, ← IsLocalRing.eq_maximalIdeal hmmax, hmidx]
       exact (htame i).2⟩
 
 end SharedTame

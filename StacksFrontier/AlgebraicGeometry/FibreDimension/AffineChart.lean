@@ -173,8 +173,6 @@ sheaf is locally principal. -/
 public theorem exists_isDominant_locallyOfFiniteType_isLocallyPrincipal :
     ∃ (X S : Scheme.{u}) (f : X ⟶ S) (_ : IsIntegral X) (_ : IsIntegral S) (_ : IsDominant f)
       (_ : LocallyOfFiniteType f) (I : X.IdealSheafData), IsLocallyPrincipal I := by
-  have hZ : IsDomain (ULift.{u} ℤ) := Equiv.isDomain Equiv.ulift
-  have : IsDomain (CommRingCat.of (ULift.{u} ℤ)) := hZ
   exact ⟨Spec (.of (ULift.{u} ℤ)), Spec (.of (ULift.{u} ℤ)), 𝟙 _, inferInstance, inferInstance,
     inferInstance, inferInstance, ⊥, isLocallyPrincipal_bot⟩
 

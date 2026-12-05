@@ -25,9 +25,10 @@ The same comparison is also given in a second form, in `namespace SymmetricAlgeb
 
 * `SymmetricAlgebra.symmetricPowerProj`: the projection `Sym_R(M) → Symⁿ_R(M)` coming from the
   graded decomposition `SymmetricAlgebra.gradedAlgebra`.
-* `SymmetricAlgebra.symmetricAlgebraBaseChange`: a base-change comparison of symmetric algebras,
-  chosen from `SymmetricAlgebra.exists_algEquiv_baseChange`, with
-  `SymmetricAlgebra.symmetricAlgebraBaseChange_ι` its value on degree-one generators.
+* `SymmetricAlgebra.symmetricAlgebraBaseChange`: the base-change comparison of symmetric algebras
+  in the direction `Sym_A(A ⊗_R M) ≃ₐ[A] A ⊗_R Sym_R(M)`, the inverse of
+  `SymPow.symAlgBaseChangeEquiv`, with `SymmetricAlgebra.symmetricAlgebraBaseChange_ι` its value
+  on degree-one generators.
 * `SymmetricAlgebra.symmetricPowerBaseChange`: the degreewise comparison
   `A ⊗_R Symⁿ_R(M) ≃ₗ[A] Symⁿ_A(A ⊗_R M)`, with
   `SymmetricAlgebra.symmetricPowerBaseChange_tmul_prod_ι` its value on products of degree-one
@@ -265,8 +266,8 @@ noncomputable def baseChangeEquiv (n : ℕ) :
   (LinearEquiv.ofBijective ((symmetricPower n A M).toBaseChange B)
       (DirectSum.toBaseChange_bijective (fun k => symmetricPower k A M) n)).trans
     ((((symmetricPower n A M).baseChange B).equivMapOfInjective
-        (symAlgBaseChangeEquiv B M).toAlgHom.toLinearMap
-        (symAlgBaseChangeEquiv B M).injective).trans
+        (symAlgBaseChangeEquiv (A := A) B M).toAlgHom.toLinearMap
+        (symAlgBaseChangeEquiv (A := A) B M).injective).trans
       (LinearEquiv.ofEq _ _ (map_symAlgBaseChangeEquiv_baseChange B M n)))
 
 /-- As an element of `Sym_B(B ⊗[A] M)`, the image of `b ⊗ x` under `SymPow.baseChangeEquiv` is
@@ -307,17 +308,17 @@ theorem symmetricPowerProj_comp_subtype (n : ℕ) :
 
 /-! ### The base change of the symmetric algebra -/
 
-/-- A base-change isomorphism for the symmetric algebra, `Sym_A(A ⊗_R M) ≃ₐ[A] A ⊗_R Sym_R(M)`,
-sending `ι (1 ⊗ m)` to `1 ⊗ ι m`. -/
+/-- The base-change isomorphism for the symmetric algebra, `Sym_A(A ⊗_R M) ≃ₐ[A] A ⊗_R Sym_R(M)`,
+sending `ι (1 ⊗ m)` to `1 ⊗ ι m`: the inverse of `SymPow.symAlgBaseChangeEquiv`. -/
 noncomputable def symmetricAlgebraBaseChange :
     SymmetricAlgebra A (A ⊗[R] M) ≃ₐ[A] A ⊗[R] SymmetricAlgebra R M :=
-  (SymmetricAlgebra.exists_algEquiv_baseChange R A M).choose
+  (SymPow.symAlgBaseChangeEquiv (A := R) A M).symm
 
 /-- The specification of `symmetricAlgebraBaseChange` on degree-one generators. -/
 theorem symmetricAlgebraBaseChange_ι (m : M) :
     symmetricAlgebraBaseChange R A M (ι A (A ⊗[R] M) (1 ⊗ₜ[R] m)) =
       1 ⊗ₜ[R] ι R M m :=
-  (SymmetricAlgebra.exists_algEquiv_baseChange R A M).choose_spec m
+  (SymPow.symAlgBaseChangeInv_ι A M (1 ⊗ₜ[R] m)).trans (LinearMap.baseChange_tmul _ _ _)
 
 /-- The inverse of `symmetricAlgebraBaseChange` sends `1 ⊗ ι m` to `ι (1 ⊗ m)`. -/
 theorem symmetricAlgebraBaseChange_symm_tmul_ι (m : M) :

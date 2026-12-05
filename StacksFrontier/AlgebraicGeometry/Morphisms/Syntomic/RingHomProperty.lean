@@ -71,7 +71,7 @@ theorem Syntomic.of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (e : R �
     e.toRingHom.Syntomic := by
   let : Algebra R S := e.toRingHom.toAlgebra
   have : Algebra.Smooth R S := Algebra.Smooth.of_equiv (R := R)
-    (show R ≃ₐ[R] S from { e with commutes' := fun _ => rfl })
+    (show R ≃ₐ[R] S from AlgEquiv.ofCommutes e (fun _ => rfl))
   exact Algebra.Smooth.syntomic R S
 
 /-- The composition of syntomic ring maps is syntomic. -/

@@ -573,11 +573,6 @@ instance finiteSubmoduleExtension_additive : (finiteSubmoduleExtension F).Additi
 
 end Additive
 
-/-- The finite stable submodules form a filtered category. -/
-instance (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) :
-    IsFiltered (FiniteStableSubmodule N) :=
-  isFiltered_of_directed_le_nonempty _
-
 section Orbits
 
 variable [CompactSpace G]

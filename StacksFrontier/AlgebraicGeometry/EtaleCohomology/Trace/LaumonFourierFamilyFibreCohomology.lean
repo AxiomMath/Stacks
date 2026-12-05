@@ -260,8 +260,9 @@ public theorem
   rw [← e.charpoly_conj]
   congr 1
   refine LinearMap.ext fun w => ?_
-  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_coe, he, LinearEquiv.apply_symm_apply]
+  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, he, LinearEquiv.apply_symm_apply]
 
 end Chains
 

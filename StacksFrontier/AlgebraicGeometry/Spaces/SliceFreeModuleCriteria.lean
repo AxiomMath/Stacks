@@ -127,7 +127,7 @@ private theorem bijective_sliceFreeComparison_app (G : Modules.{u, u} B S hS F h
       fun p => b'.repr.symm p := by
     funext p
     simpa only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-      LinearEquiv.coe_coe] using DFunLike.congr_fun hAM p
+      LinearEquiv.coe_toLinearMap] using DFunLike.congr_fun hAM p
   have hbij : Function.Bijective
       (fun p => ((sliceFreeComparison B S hS F hF G U (fun i => b i)).val.app (op V)).hom
         ((Stacks.Sites.freeSectionsMap

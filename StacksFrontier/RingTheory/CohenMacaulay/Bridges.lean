@@ -38,7 +38,7 @@ private theorem depth_le_ringKrullDim :
   obtain ⟨p, hp⟩ := associatedPrimes.nonempty R M
   refine (depth_le_krullDim_zeroLocus_of_mem_associatedPrimes p hp).trans ?_
   rw [ringKrullDim]
-  exact Order.krullDim_le_of_strictMono (fun q => q.val) (Subtype.strictMono_coe _)
+  exact Order.krullDim_le_of_strictMono (fun q => q.val) (Subtype.val_strictMono _)
 
 /-- A finite nonzero module `M` over a Noetherian local ring `R` has an `M`-regular sequence in
 the maximal ideal of length `dim R` if and only if `depth M = dim R`. -/

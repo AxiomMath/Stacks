@@ -123,7 +123,7 @@ noncomputable def chartSchemeModuleIdEtaleChartIso
       chartSchemeModule B S hS (chartSpace B S hS X A)
         ((modulePullback B S hS (chartToSpace B S hS X A)).obj F) hN
         (idEtaleChart B S hS ((SmallEtale.toOver B S hS X.obj).obj A)) :=
-  (ObjectProperty.ι _).mapIso
+  (ObjectProperty.ι (SheafOfModules.isQuasicoherent _)).mapIso
     ((representedQuasicoherentSchemeEquivalence B S hS
       ((SmallEtale.toOver B S hS X.obj).obj A)).inverse.mapIso
         ((ObjectProperty.fullyFaithfulι _).preimageIso

@@ -17,7 +17,6 @@ in the image of `Ψ` lifts locally along `Ψ`.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
@@ -75,8 +74,8 @@ theorem locallyEqual_of_pullbackLocalizationMap_map_eq
     {V : 𝒟} {a b : 𝒮} (ψ : V ⟶ u.obj (p.obj a)) (ω : V ⟶ u.obj (p.obj b))
     (n₁ n₂ : (Comma.idBaseStronglyCartesian p u).Q.obj (Comma.mk V a ψ) ⟶
       (Comma.idBaseStronglyCartesian p u).Q.obj (Comma.mk V b ω))
-    (hn₁ : (Comma.pullbackProj p u).map n₁ = 𝟙 V)
-    (hn₂ : (Comma.pullbackProj p u).map n₂ = 𝟙 V)
+    (hn₁ : (Comma.pullbackProj p u).IsHomLift (𝟙 V) n₁)
+    (hn₂ : (Comma.pullbackProj p u).IsHomLift (𝟙 V) n₂)
     (hΨn : (pullbackLocalizationMap u hGG).map n₁ = (pullbackLocalizationMap u hGG).map n₂) :
     ∃ T ∈ K V, ∀ ⦃V' : 𝒟⦄ ⦃β : V' ⟶ V⦄, T.arrows β →
       (Comma.idBaseStronglyCartesian p u).Q.map
@@ -97,7 +96,7 @@ theorem locallyEqual_of_pullbackLocalizationMap_map_eq
           ((Comma.idBaseStronglyCartesian p u).Q.map (Comma.idBaseHomTo p u α₂ ψ' ω hω₂)) := by
       rw [← e₁, ← e₂, Functor.map_comp, Functor.map_comp, hΨn]
     rw [pullbackLocalizationMap_map, pullbackLocalizationMap_map] at key
-    simpa using key
+    exact (cancel_mono _).1 ((cancel_epi _).1 key)
   rw [MorphismProperty.map_eq_iff_precomp (Comma.idBaseStronglyCartesian p' u).Q
     (Comma.idBaseStronglyCartesian p' u)] at hΦeq
   obtain ⟨Z, r, hr, hrfac⟩ := hΦeq
@@ -242,9 +241,9 @@ theorem exists_covering_lift_pullbackLocalizationMap
           (pullbackLocalizationMap u hGG).map f := by
   classical
   obtain ⟨X, rfl⟩ : ∃ X, (Comma.idBaseStronglyCartesian p u).Q.obj X = A :=
-    ⟨_, (Localization.Construction.objEquiv (Comma.idBaseStronglyCartesian p u)).apply_symm_apply A⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ A⟩
   obtain ⟨Y, rfl⟩ : ∃ Y, (Comma.idBaseStronglyCartesian p u).Q.obj Y = B :=
-    ⟨_, (Localization.Construction.objEquiv (Comma.idBaseStronglyCartesian p u)).apply_symm_apply B⟩
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ B⟩
   obtain ⟨V, a, ψ⟩ := X
   set θ' : (Comma.idBaseStronglyCartesian p' u).Q.obj
         ((commaMapOver u hGG.comp_eq).obj (Comma.mk V a ψ)) ⟶
@@ -257,15 +256,24 @@ theorem exists_covering_lift_pullbackLocalizationMap
   set e' : p'.obj z ⟶ p.obj a := p'.map ζ ≫ eqToHom (Functor.congr_obj hGG.comp_eq a) with he'
   obtain ⟨R, hR, hlift⟩ := exists_covering_lift_hom hGG J hmor (δ.inv ≫ f'.right)
   set ρ'' : V ⟶ u.obj (p.obj c₀.val) := ρ₀ ≫ eqToHom (congrArg u.obj c₀.property.symm) with hρ''
-  refine ⟨Sieve.pullback ρ'' (Sieve.functorPushforward u R),
-    mem_pullback_functorPushforward u J K hR ρ'', ?_⟩
+  -- the base of `Q(V, a, ψ)` is `V` only up to `Comma.pullbackProj_obj`
+  have hA : (Comma.pullbackProj p u).obj
+      ((Comma.idBaseStronglyCartesian p u).Q.obj (Comma.mk V a ψ)) = V :=
+    Comma.pullbackProj_obj p u _
+  refine ⟨Sieve.pullback (eqToHom hA ≫ ρ'') (Sieve.functorPushforward u R),
+    mem_pullback_functorPushforward u J K hR _, ?_⟩
   intro w ρ hρ
   set V₁ : 𝒟 := (Comma.pullbackProj p u).obj w with hV₁
-  set β : V₁ ⟶ V := (Comma.pullbackProj p u).map ρ with hβdef
+  obtain ⟨β, hβdef⟩ : ∃ β : V₁ ⟶ V, β = (Comma.pullbackProj p u).map ρ ≫ eqToHom hA := ⟨_, rfl⟩
+  have hρβ : (Sieve.pullback ρ'' (Sieve.functorPushforward u R)).arrows β := by
+    rw [Sieve.pullback_apply, hβdef, Category.assoc]
+    exact hρ
   obtain ⟨W₁, k, χ, hk, hkfac⟩ :=
-    exists_factorisation_of_mem_pullback_functorPushforward u ρ'' hρ
+    exists_factorisation_of_mem_pullback_functorPushforward u ρ'' hρβ
   have hbchsc := Comma.isStronglyCartesian_Q_baseChangeHom p u hu (Comma.mk V a ψ) β
-  have hρlift : (Comma.pullbackProj p u).IsHomLift β ρ := IsHomLift.map _ _
+  have hρlift : (Comma.pullbackProj p u).IsHomLift β ρ := by
+    rw [hβdef]
+    infer_instance
   have hone : β = 𝟙 _ ≫ β := by simp
   set ρ' := Functor.IsStronglyCartesian.map (Comma.pullbackProj p u) β
     ((Comma.idBaseStronglyCartesian p u).Q.map

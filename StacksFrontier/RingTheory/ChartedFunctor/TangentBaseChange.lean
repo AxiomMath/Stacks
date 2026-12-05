@@ -163,7 +163,7 @@ theorem Tan.bijective_linMap (hμ : Function.Bijective (conormalLinMap f hJ N g)
   let comp : Derivation.along ρ₀.hom (J.Cotangent ⊗[R] N) →ₗ[R]
       Derivation.along (ρ₀ ≫ (quotMap f hJ).hom).hom J'.Cotangent :=
     { toFun := fun d => ⟨μ.toLinearMap ∘ₗ d.val, fun y y' => by
-        simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+        simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
         rw [d.property y y', _root_.map_add, hμs, hμs]
         rfl⟩
       map_add' := fun d d' => by ext y; simp
@@ -172,7 +172,7 @@ theorem Tan.bijective_linMap (hμ : Function.Bijective (conormalLinMap f hJ N g)
     refine ⟨fun d d' hd => ?_, fun d => ?_⟩
     · exact along_eq_iff.2 fun y => μ.injective (along_eq_iff.1 hd y)
     · refine ⟨⟨μ.symm.toLinearMap ∘ₗ d.val, fun y y' => ?_⟩, ?_⟩
-      · simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+      · simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
         apply μ.injective
         rw [μ.apply_symm_apply, _root_.map_add, hμs, hμs, μ.apply_symm_apply, μ.apply_symm_apply]
         exact d.property y y'

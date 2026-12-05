@@ -260,7 +260,7 @@ theorem restrictComplexDerivedMap_Q_map (k : A ⟶ B) :
   dsimp only [restrictComplexDerivedMap, Iso.app_inv, Iso.app_hom]
   rw [Functor.mapDerivedCategoryFactors_hom_naturality, ← Category.assoc]
   simp only [Iso.inv_hom_id_app]
-  rfl
+  exact Category.id_comp _
 
 /-- The transport is compatible with composition. -/
 theorem restrictComplexDerivedMap_comp

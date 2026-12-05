@@ -46,7 +46,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Problem Description
 
@@ -464,7 +463,7 @@ Proof.
 Two `O_{X,x}`-module structures agree iff their scalar multiplications agree.
 Every `(ρ, s) ∈ O_{X,x} × F_x` lifts: `ρ = germ r` and `s = germ m` for sections
 `r, m` over a common neighbourhood `U` (filteredness of the stalk colimit,
-`TopCat.Presheaf.germ_exist`).  Germ-compatibility forces, for *either* module
+`TopCat.Presheaf.exists_germ_eq`).  Germ-compatibility forces, for *either* module
 structure, `ρ • s = germ(r • m)` — a value independent of the structure.  Hence
 the two `SMul`s agree, and `Module.ext` concludes. -/
 theorem germCompatibleModule_unique (F : SheafOfModules (structureSheafRing X)) (x : X.carrier)

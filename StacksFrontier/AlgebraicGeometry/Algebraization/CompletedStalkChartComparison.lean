@@ -249,7 +249,7 @@ theorem stalkChartLevelIso_naturality
       have hnat := congrArg (fun φ => φ.hom x)
         ((restrictedTildeSystemToStalk S y M).naturality (homOfLE h).op)
       simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at hnat ⊢
-      rw [LinearEquiv.coe_coe, stalkChartLevelIso_apply]
+      rw [LinearEquiv.coe_toLinearMap, stalkChartLevelIso_apply]
       change _ = stalkChartLevelIso S y f hf hI M Rq fq e m
         ((((restrictedTildeSystem S M ⋙ modulesStalkFunctor S.U.toScheme y ⋙
           ModuleCat.restrictScalars.{u} (baseToPointStalk S y)).map (homOfLE h).op).hom)

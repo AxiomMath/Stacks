@@ -101,15 +101,15 @@ private theorem ind_etale_iff_factorization {A B : Type u}
       (Under.homMk (CommRingCat.ofHom f.toRingHom) (by ext x; exact f.commutes x))
     let := E.hom.hom.toAlgebra
     refine ⟨E.right, inferInstance, inferInstance, RingHom.etale_algebraMap.mp het,
-      ⟨g.right.hom, fun x => congr($(Under.w g).hom x)⟩,
-      ⟨h.right.hom, fun x => congr($(Under.w h).hom x)⟩, ?_⟩
+      { g.right.hom with commutes' x := congr($(Under.w g).hom x) },
+      { h.right.hom with commutes' x := congr($(Under.w h).hom x) }, ?_⟩
     ext x
     exact congr($(congrArg Under.Hom.right he).hom x)
   · intro H C hC f
     let := C.hom.hom.toAlgebra
     let : Algebra.FinitePresentation A C.right := RingHom.finitePresentation_algebraMap.mp hC
     obtain ⟨E, _, _, het, g, h, he⟩ := H C.right
-      ⟨f.right.hom, fun x => congr($(Under.w f).hom x)⟩
+      { f.right.hom with commutes' x := congr($(Under.w f).hom x) }
     refine ⟨Under.mk (CommRingCat.ofHom (algebraMap A E)),
       Under.homMk (CommRingCat.ofHom g.toRingHom) (by ext x; exact g.commutes x),
       Under.homMk (CommRingCat.ofHom h.toRingHom) (by ext x; exact h.commutes x),
@@ -201,21 +201,17 @@ public def commAlgChangeScalarsEquivalence {A : Type u} {B : Type v}
       ((commAlgChangeScalars e.symm).obj ((commAlgChangeScalars e).obj C))
       C.commRing _ C.algebra
       (((commAlgChangeScalars e.symm).obj ((commAlgChangeScalars e).obj C)).algebra)
-      { toRingEquiv := RingEquiv.refl C
-        commutes' := by
-          intro a
-          change algebraMap A C a = algebraMap A C (e.symm (e a))
-          rw [e.symm_apply_apply] })
+      (AlgEquiv.ofCommutes (RingEquiv.refl C) fun a => by
+        change algebraMap A C a = algebraMap A C (e.symm (e a))
+        rw [e.symm_apply_apply]))
   counitIso := NatIso.ofComponents (fun C =>
     @CommAlgCat.isoMk B _
       ((commAlgChangeScalars e).obj ((commAlgChangeScalars e.symm).obj C)) C
       _ C.commRing (((commAlgChangeScalars e).obj ((commAlgChangeScalars e.symm).obj C)).algebra)
       C.algebra
-      { toRingEquiv := RingEquiv.refl C
-        commutes' := by
-          intro b
-          change algebraMap B C (e (e.symm b)) = algebraMap B C b
-          rw [e.apply_symm_apply] })
+      (AlgEquiv.ofCommutes (RingEquiv.refl C) fun b => by
+        change algebraMap B C (e (e.symm b)) = algebraMap B C b
+        rw [e.apply_symm_apply]))
 
 /-- Ind-étaleness of a fixed algebra is invariant under a ring equivalence of the base, the
 universe of the algebra being untouched. -/
@@ -234,11 +230,9 @@ private theorem ind_etale_changeScalars {A : Type u} {B : Type v} {T : Type w}
   refine (CommAlgCat.etale B).ind.prop_of_iso ?_ ht
   exact @CommAlgCat.isoMk B _ (E.functor.obj (CommAlgCat.of A T)) T
     _ _ (E.functor.obj (CommAlgCat.of A T)).algebra _
-    { toRingEquiv := RingEquiv.refl T
-      commutes' := by
-        intro b
-        change algebraMap A T (e.symm b) = algebraMap B T b
-        rw [he, e.apply_symm_apply] }
+    (AlgEquiv.ofCommutes (RingEquiv.refl T) fun b => by
+      change algebraMap A T (e.symm b) = algebraMap B T b
+      rw [he, e.apply_symm_apply])
 
 /-- **Ind-étaleness with the base and the algebra in independent universes.** For `A : Type u` and
 `B : Type v`, the `A`-algebra `B` is *ind-étale* if `ULift.{u} B` is a filtered colimit of étale

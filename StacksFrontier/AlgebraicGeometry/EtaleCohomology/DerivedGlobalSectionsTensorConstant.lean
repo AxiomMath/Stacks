@@ -279,10 +279,6 @@ section Flat
 
 variable [CompactSpace X] [QuasiSeparatedSpace X]
 
-/-- `ULift ℤ` is a domain. -/
-local instance : IsDomain (ULift.{u + 1} ℤ) :=
-  MulEquiv.isDomain ℤ (ULift.ringEquiv : ULift.{u + 1} ℤ ≃+* ℤ).toMulEquiv
-
 /-- `ULift ℤ` is a principal ideal ring. -/
 local instance : IsPrincipalIdealRing (ULift.{u + 1} ℤ) :=
   IsPrincipalIdealRing.of_surjective (ULift.ringEquiv : ULift.{u + 1} ℤ ≃+* ℤ).symm.toRingHom

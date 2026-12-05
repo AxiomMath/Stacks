@@ -224,7 +224,8 @@ of scalars along the `p`-th power endomorphism of its underlying module.** The t
 not definitionally equal, since `AlgebraicGeometry.pullback_absoluteFrobenius_eq` is. -/
 lemma ι_frobeniusPullbackIter_obj (j : ℕ) (E : X.Vect) :
     (ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) =
-      ((frobeniusExtendScalars X p hX).endoIter j).obj ((ObjectProperty.ι _).obj E) := by
+      ((frobeniusExtendScalars X p hX).endoIter j).obj
+        ((ObjectProperty.ι _).obj E : X.Modules) := by
   induction j with
   | zero => rfl
   | succ j ih =>
@@ -328,14 +329,15 @@ lemma frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom (n j : ℕ) (E : X.Vect)
     eqToHom (congrArg (frobeniusStageExtendScalars X p hX (n + j)).obj
           (ι_frobeniusPullbackIter_obj X p hX j E)) ≫
         (frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app
-          (((frobeniusExtendScalars X p hX).endoIter j).obj ((ObjectProperty.ι _).obj E)) =
+          (((frobeniusExtendScalars X p hX).endoIter j).obj
+            ((ObjectProperty.ι _).obj E : X.Modules)) =
       ((frobeniusStageFunctorIso X p hX (n + j)).inv.app
             ((frobeniusPullbackIter X p hX j).obj E)).hom ≫
         eqToHom (congrArg (frobeniusStageExtendScalars X p hX (n + j + 1)).obj
           (ι_frobeniusPullbackIter_obj X p hX (j + 1) E)) := by
   have e : (frobeniusStageExtendScalars X p hX (n + j + 1)).obj
         ((frobeniusExtendScalars X p hX).obj
-          ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E))) =
+          ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) : X.Modules)) =
       (frobeniusStageExtendScalars X p hX (n + j + 1)).obj
         ((Scheme.Modules.pullback (absoluteFrobenius X p hX)).obj
           ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E))) :=
@@ -343,12 +345,13 @@ lemma frobeniusStageFunctorIso_inv_app_hom_comp_eqToHom (n j : ℕ) (E : X.Vect)
   have h1 : ((frobeniusStageFunctorIso X p hX (n + j)).inv.app
         ((frobeniusPullbackIter X p hX j).obj E)).hom =
       (frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app
-          ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E)) ≫ eqToHom e :=
+          ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) : X.Modules) ≫
+        eqToHom e :=
     frobeniusPullbackStageIso_inv_app X p hX (n + j) _ e
   rw [h1]
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
   refine Eq.trans ?_ (congrArg (fun t ↦ (frobeniusExtendScalarsStageIso X p hX (n + j)).inv.app
-      ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E)) ≫ t)
+      ((ObjectProperty.ι _).obj ((frobeniusPullbackIter X p hX j).obj E) : X.Modules) ≫ t)
     (eqToHom_trans e _)).symm
   exact (NatTrans.app_comp_eqToHom (frobeniusExtendScalarsStageIso X p hX (n + j)).inv
     (ι_frobeniusPullbackIter_obj X p hX j E)).symm

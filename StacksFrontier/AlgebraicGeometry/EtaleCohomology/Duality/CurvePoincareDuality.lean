@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.FunLike.Fintype
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Duality.CurveExtWeilPairing
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Duality.CyclicCoverSections
 public import StacksFrontier.Algebra.Homology.DerivedCategory.Ext.WayOutPairing

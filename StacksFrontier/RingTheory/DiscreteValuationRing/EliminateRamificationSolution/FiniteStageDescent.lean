@@ -675,7 +675,7 @@ private theorem isTranscendentalSeparable_of_ringEquiv
     exact DFunLike.congr_fun he x
   have : TensorProduct.CompatibleSMul k' k k K' :=
     TensorProduct.CompatibleSMul.of_algebraMap_surjective k K' e.surjective
-  let g : K' ≃ₐ[k] K := { __ := e', commutes' := fun x => e'.apply_symm_apply _ }
+  let g : K' ≃ₐ[k] K := AlgEquiv.ofCommutes e' fun x => e'.apply_symm_apply _
   let t := (Algebra.TensorProduct.equivOfCompatibleSMul k' k k k K').symm.trans
     ((Algebra.TensorProduct.lid k K').trans g)
   exact isTranscendentalSeparable_of_injective_tensorProduct k' k K' K t.toAlgHom t.injective

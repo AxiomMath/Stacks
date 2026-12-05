@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.ENat.Monoid
 public import Mathlib.FieldTheory.FinTrdeg
 public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.F6Rank128.FiberDimension
 public import StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.Basic

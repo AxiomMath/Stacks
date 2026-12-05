@@ -23,7 +23,7 @@ arbitrary complexes, and exactness in each variable.
 * `Stacks.DerivedTensor.RingedSite.derivedTensorProductConstruction`: the construction, with
   the two-variable shift structure of the derived bifunctor.
 * `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct`: the derived tensor product,
-  the construction made opaque with `irreducible_def` (defining equation
+  the construction sealed with `@[no_expose]` (defining equation
   `canonicalDerivedTensorProduct_def`, restated as `canonicalDerivedTensorProduct_eq`).
 * `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor`: its bifunctor, for clients.
 
@@ -138,14 +138,21 @@ theorem exists_derivedTensorProduct : Nonempty (DerivedTensorProduct R) :=
 
 /-- The canonical derived tensor product of sheaves of modules on a ringed site, with its
 natural map to the ordinary total tensor product, its K-flat comparisons, and exactness in
-both variables. It is the construction `derivedTensorProductConstruction R`, made opaque with
-`irreducible_def` so that definitional unfolding does not reach the construction;
-`canonicalDerivedTensorProduct_def` is the defining equation. -/
+both variables. It is the construction `derivedTensorProductConstruction R`, sealed with
+`@[no_expose]`: importing modules see a constant without a value, so that definitional unfolding
+does not reach the construction there; `canonicalDerivedTensorProduct_def` is the defining
+equation. -/
 @[stacks 06YU "the derived tensor product",
   sga "4½ Etat_0 6.2" "X ⊗^L Y on a site",
-  sga "4 XVII 4.1.7" "(i)"]
-irreducible_def canonicalDerivedTensorProduct : DerivedTensorProduct R :=
+  sga "4 XVII 4.1.7" "(i)", no_expose]
+def canonicalDerivedTensorProduct : DerivedTensorProduct R :=
   derivedTensorProductConstruction R
+
+/-- The defining equation of `canonicalDerivedTensorProduct`: the construction
+`derivedTensorProductConstruction R`, the way to it in importing modules. -/
+theorem canonicalDerivedTensorProduct_def :
+    canonicalDerivedTensorProduct R = derivedTensorProductConstruction R :=
+  (rfl)
 
 /-- The canonical derived tensor product is the construction `derivedTensorProductConstruction`,
 with its shift structure. -/

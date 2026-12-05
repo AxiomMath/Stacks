@@ -146,7 +146,7 @@ private theorem periodicDeterminant_restrictScalars
   apply TensorProduct.ext'
   intro a b
   apply (Module.FiniteLength.determinantRestrictScalarsEquiv hκ hM).injective
-  simp only [LinearMap.comp_apply, TensorProduct.comm_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, TensorProduct.comm_tmul, LinearEquiv.coe_toLinearMap,
     LinearMap.smul_apply, map_smulₛₗ]
   rw [periodicGamma_restrictScalars, periodicGamma_restrictScalars]
   have hd := LinearMap.congr_fun (AlgebraicGeometry.periodicDeterminant_spec
@@ -156,7 +156,7 @@ private theorem periodicDeterminant_restrictScalars
           (hM.of_injective (LinearMap.range ψ).subtype_injective) a)
         (Module.FiniteLength.determinantRestrictScalarsEquiv hκ
           (hM.of_injective (LinearMap.range φ).subtype_injective) b))
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.smul_apply] at hd
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.smul_apply] at hd
   convert hd using 1
   · congr 1
   · congr 1

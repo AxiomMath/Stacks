@@ -186,7 +186,7 @@ theorem relativeFormsHomotopy_apply_symm_lof (n : ℕ)
             (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ij y)) =
       relativeFormsHomotopyPiece A B W n ij.val.1 ij.val.2 ij.property y := by
   simp only [relativeFormsHomotopy, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     lof_eq_lof]
   exact DirectSum.toModule_lof (M := fun ij : {ij : ℕ × ℕ // ij.1 + ij.2 = n + 1} ↦
     polynomialBidegreeForms A B W ij.val.1 ij.val.2) A ij y
@@ -211,7 +211,7 @@ theorem relativeFormsHomotopy_sectorGenerator (L : W →₀ ℕ) (i j : ℕ)
       ((polynomialBidegreeFormsMonomialEquiv A B W i (j + 1)).symm
         (Finsupp.single J (Finsupp.single L omega))) = _
   simp only [relativeFormsHomotopyBidegree, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     Finsupp.lsum_single]
   change (relativeSectorMap A B W (L + finsetMultiIndex J.val) i j)
       ((relativeSectorHomotopy A B W (L + finsetMultiIndex J.val) i j)

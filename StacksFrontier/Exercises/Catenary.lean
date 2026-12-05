@@ -96,7 +96,7 @@ theorem exists_series_of_height_Ici_eq {q p : α} (h : q ≤ p) {n : ℕ}
     (hn : height (⟨p, h⟩ : Set.Ici q) = n) :
     ∃ s : LTSeries α, s.head = q ∧ s.last = p ∧ s.length = n := by
   obtain ⟨t, ht, hl⟩ := exists_series_of_height_eq_coe _ hn
-  refine ⟨t.map Subtype.val (Subtype.strictMono_coe _), ?_, by simp [ht], by simp [hl]⟩
+  refine ⟨t.map Subtype.val (Subtype.val_strictMono _), ?_, by simp [ht], by simp [hl]⟩
   have h0 : t.toFun 0 = ⊥ := by
     simpa using height_eq_index_of_length_eq_height_last (p := t) (by rw [ht, hn, hl]) 0
   change ((t.toFun 0 : Set.Ici q) : α) = q
@@ -256,7 +256,7 @@ theorem isHeightCatenary_iff_isCatenary (A : Type*) [CommRing A] [IsNoetherianRi
     IsHeightCatenary A ↔ IsCatenary A := by
   have hfin : ∀ (q p : PrimeSpectrum A) (h : q ≤ p), height (⟨p, h⟩ : Set.Ici q) ≠ ⊤ := by
     intro q p h
-    have h₁ := height_le_height_apply_of_strictMono _ (Subtype.strictMono_coe _)
+    have h₁ := height_le_height_apply_of_strictMono _ (Subtype.val_strictMono _)
       ⟨p, h⟩
     have h₂ : height p ≠ ⊤ := by
       rw [← PrimeSpectrum.height_eq_orderHeight]

@@ -170,6 +170,9 @@ theorem isGorensteinFamily_curveFamilyOfSchemeMorphism_iff
       change LocallyOfFiniteType (pullback.snd (F.map g) ((F.obj U).fromSpecResidueField v))
       infer_instance
     exact LocallyOfFiniteType.isLocallyNoetherian ((F.map g).fiberToSpecResidueField v)
+  -- Spell the structure morphism as `schemeSpaceMap g`, as in the lemma applied below; otherwise
+  -- `exact` unfolds the `IsGorenstein` abbreviations down to the derived category to compare them.
+  dsimp only [IsGorensteinFamily, curveFamilyOfSchemeMorphism]
   exact isGorenstein_schemeSpaceMap_iff_of_target_eq_spec B hZ g k hU hfib
 
 end AlgebraicGeometry

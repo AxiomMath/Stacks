@@ -576,7 +576,7 @@ public noncomputable def canonicalDatum (M : ModuleCat.{max u v w} R) :
       TensorProduct.map _ _ (canonicalAlpha S f M j _)
     induction m using TensorProduct.inductionOn with
     | tmul s m => simp only [canonicalAlpha_mk, TensorProduct.map_tmul,
-        LinearMap.id_apply, LinearEquiv.coe_coe, canonicalAlphaIJ_mk]
+        LinearMap.id_apply, LinearEquiv.coe_toLinearMap, canonicalAlphaIJ_mk]
     | add x y hx hy => simp_all only [map_add]
   cocycle i j k := by
     let := localize_isLocalized_union f {k} ({j} ∪ {i}) (canonicalLocalMk f M k)
@@ -607,7 +607,7 @@ public noncomputable def canonicalDatum (M : ModuleCat.{max u v w} R) :
       simpa only [cechSub, Finset.prod_singleton] using a.property
     apply IsLocalizedModule.ext (Submonoid.powers (f i)) (canonicalLocalMk f M i) hi
     ext m
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, iterated_symm_mk,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, iterated_symm_mk,
       localizedMap_mk, canonicalAlphaIJ_mk, iterated_mk, cechModCongr_mk]
 
 /-- The map of local components induced by a linear map of original modules. -/

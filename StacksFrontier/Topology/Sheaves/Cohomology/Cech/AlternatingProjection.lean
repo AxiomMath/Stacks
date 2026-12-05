@@ -9,8 +9,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -115,6 +113,7 @@ theorem AbelianPresheaf.res_res (F : AbelianPresheaf X) {U V W : Opens X}
     F.res hUV (F.res hVW x) = F.res (hUV.trans hVW) x := by
   rw [← AddMonoidHom.comp_apply, F.res_comp]
 
+set_option backward.isDefEq.respectTransparency false in
 omit [LinearOrder I] in
 /-- Composition of two reindexing restrictions equals the single reindexing restriction
 for the composite, applied pointwise. -/

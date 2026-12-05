@@ -159,11 +159,11 @@ theorem initial_overToStructuredArrow [W.HasRightCalculusOfFractions] :
         simp only [Functor.map_comp, wA, Category.assoc]
       exact Zigzag.of_inv_hom
         (CategoryTheory.CostructuredArrow.homMk
-          (f := W.costructuredArrowMk L X d (t₁ ≫ fA) (t₁ ≫ sA) ht wT)
+          (f' := W.costructuredArrowMk L X d (t₁ ≫ fA) (t₁ ≫ sA) ht wT)
           (MorphismProperty.Over.homMk t₁ rfl)
           (CategoryTheory.StructuredArrow.hom_ext _ _ rfl))
         (CategoryTheory.CostructuredArrow.homMk
-          (f := W.costructuredArrowMk L X d (t₁ ≫ fA) (t₁ ≫ sA) ht wT)
+          (f' := W.costructuredArrowMk L X d (t₁ ≫ fA) (t₁ ≫ sA) ht wT)
           (MorphismProperty.Over.homMk t₂ hst.symm)
           (CategoryTheory.StructuredArrow.hom_ext _ _ hft.symm))
     exact @zigzag_isConnected _ _ hne hzz

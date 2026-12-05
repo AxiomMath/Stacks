@@ -660,7 +660,7 @@ theorem krullDim_zeroLocus_succ_le_of_lt
       Order.krullDim (PrimeSpectrum.zeroLocus (p : Set R)) := by
   have hsub : PrimeSpectrum.zeroLocus (q : Set R) ⊆ PrimeSpectrum.zeroLocus (p : Set R) :=
     PrimeSpectrum.zeroLocus_anti_mono hpq.le
-  have hincl : StrictMono (Set.inclusion hsub) := Subtype.strictMono_coe _
+  have hincl : StrictMono (Set.inclusion hsub) := Subtype.val_strictMono _
   have hppt : (⟨p, hp⟩ : PrimeSpectrum R) ∈ PrimeSpectrum.zeroLocus (p : Set R) := by
     rw [PrimeSpectrum.mem_zeroLocus]
   -- nonemptiness of V(q)

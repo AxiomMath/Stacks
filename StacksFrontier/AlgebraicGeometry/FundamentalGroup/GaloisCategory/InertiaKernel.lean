@@ -210,7 +210,7 @@ private theorem range_restrictScalars_eq_fixingSubgroup
     rw [← hb]
     exact τ.commutes b
   · exact fun hσ =>
-      ⟨{ σ.toRingEquiv with commutes' := fun a => hσ ⟨algebraMap E L a, ⟨a, rfl⟩⟩ }, rfl⟩
+      ⟨.ofCommutes σ.toRingEquiv fun a => hσ ⟨algebraMap E L a, ⟨a, rfl⟩⟩, rfl⟩
 
 /-- **The image of `π₁(Spec E)` in `π₁(Spec K)` is the subgroup fixing `E`**, read inside
 `Gal(K^sep/K)` through the identification of Stacks Tag 0BNE. -/

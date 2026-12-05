@@ -150,9 +150,9 @@ theorem bijective_of_lof_eq_lof_lof_of_injective {κ : Type*} [DecidableEq κ] {
   have h := bijective_of_lof_eq_lof_of_injective
     ((DirectSum.sigmaLcurryEquiv R (δ := N)).symm.toLinearMap ∘ₗ F) he g hg
     (fun c hc => hN c.1 c.2 hc) fun i x => by
-      rw [LinearMap.comp_apply, hF, LinearEquiv.coe_coe, LinearEquiv.symm_apply_eq]
+      rw [LinearMap.comp_apply, hF, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_eq]
       exact (DirectSum.sigmaCurry_of (δ := N) (e i) (g i x)).symm
-  rw [LinearMap.coe_comp, LinearEquiv.coe_coe] at h
+  rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap] at h
   exact (Function.Bijective.of_comp_iff' (DirectSum.sigmaLcurryEquiv R (δ := N)).symm.bijective
     F).1 h
 

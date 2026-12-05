@@ -78,7 +78,7 @@ private def completeLocalOverSource {R S : CompleteLocalAlgCat.{u, v, w} Λ k} (
   letI : Algebra R (ResidueField S) := ((IsLocalRing.residue S).comp f.hom.toRingHom).toAlgebra
   { carrier := S
     completeLocal := S.completeLocal
-    residueEquiv := AlgEquiv.ofRingEquiv (f := S.residueEquiv.toRingEquiv)
+    residueEquiv := AlgEquiv.ofCommutes S.residueEquiv.toRingEquiv
       (fun r => f.residue_comm r) }
 
 /-- **A power series map of complete local algebras is formally smooth.** If `f : R ⟶ S`
@@ -94,7 +94,7 @@ theorem formallySmoothNAdic_of_isPowerSeriesOver {R S : CompleteLocalAlgCat.{u, 
     R.residueEquiv.surjective.comp IsLocalRing.residue_surjective
   let : Module.Finite R k := Module.Finite.of_surjective (Algebra.linearMap R k) hsurj
   have hcl : IsClassical R k :=
-    ⟨R.completeLocal, ⟨AlgEquiv.ofRingEquiv (f := R.residueEquiv.toRingEquiv) (fun _ => rfl)⟩⟩
+    ⟨R.completeLocal, ⟨AlgEquiv.ofCommutes R.residueEquiv.toRingEquiv (fun _ => rfl)⟩⟩
   exact ((smooth_formallySmooth_flat_specialFibre_powerSeries_tfae
     (completeLocalOverSource f) hcl).out 5 2).mp hf
 

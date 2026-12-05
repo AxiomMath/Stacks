@@ -78,7 +78,7 @@ theorem pullbackFromSpecStalkDetectsStalk : PullbackFromSpecStalkDetectsStalk.{u
     (RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
       g.toLRSHom.toShHom M z)
   let e : A ≃+* B := (asIso (g.stalkMap z)).commRingCatIsoToRingEquiv
-  let eLin : B ≃ₗ[A] A := (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl).symm.toLinearEquiv
+  let eLin : B ≃ₗ[A] A := (AlgEquiv.ofCommutes e fun _ => rfl).symm.toLinearEquiv
   let eAll := ePull.toEquiv.trans
     ((TensorProduct.congr eLin (LinearEquiv.refl A Mstalk)).trans
       (TensorProduct.lid A Mstalk)).toEquiv

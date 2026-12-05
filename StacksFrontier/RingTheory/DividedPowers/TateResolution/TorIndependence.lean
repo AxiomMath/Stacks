@@ -753,7 +753,7 @@ public theorem Resolution.homologyBaseChangeMap_comp_torDirectSumEquivHomology
     rw [← Submodule.mkQ_apply, hw, LinearEquiv.apply_symm_apply]
   subst hy
   rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply]
-  rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+  rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap]
   have hT := Res.gradeHomologyEquivTor_gradeCyclesMap Res' T g hg hd haug hφ hφ' n ⟨⟨x, hx⟩, hdx⟩
   have hT' := (LinearEquiv.symm_apply_eq (gradeHomologyEquivTor Res T hφ n)).2 hT.symm
   have e1 : ((gradeHomologyEquivTotalGrade (restrictGrade R fun i => (Res'.grade i).baseChange T)
@@ -826,7 +826,7 @@ public theorem Resolution.directSumClass_lTensorAlgHom
   have h := LinearMap.congr_fun
     (Res.homologyBaseChangeMap_comp_torDirectSumEquivHomology Res' T g hg hd haug hφ hφ')
     ((torDirectSumEquivHomology Res' T hφ').symm (Submodule.Quotient.mk ⟨x, hx⟩))
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply] at h
   rw [directSumClass_apply, directSumClass_apply]
   have hmk : (Submodule.Quotient.mk ⟨lTensorAlgHom g x, hgx⟩ :

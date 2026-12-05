@@ -120,7 +120,7 @@ private theorem exists_algHom_spec_map_eq {K K' : Type u} [Field K] [Algebra k K
       CommRingCat.ofHom (algebraMap k K') := by
     apply Spec.map_injective
     rw [Spec.map_comp, Spec.map_preimage, hw]
-  exact ⟨⟨(Spec.preimage g).hom, fun x => congrArg (fun g => g.hom x) hc⟩,
+  exact ⟨{ (Spec.preimage g).hom with commutes' := fun x => congrArg (fun g => g.hom x) hc },
     (Spec.map_preimage g).symm⟩
 
 /-- Every morphism `Spec K' ⟶ Spec K` of the big fppf site of `S` is `Spec` of a `k`-algebra

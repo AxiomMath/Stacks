@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 For a predicate `p` on the index set, the coordinate subspace `{v | v i = 0 for ¬ p i}` of `Kᶥ`
 has the basis `(e_i)_{p i}`.  A matrix `M` with `M i j = 0` whenever `p j` and `¬ p i` preserves
-it, and the restriction of `M` to it has the matrix `M.toSquareBlockProp p`; so its determinant
+it, and the restriction of `M` to it has the matrix `M.toBlock p p`; so its determinant
 and characteristic polynomial are those of the diagonal block.  For a representation in block
 diagonal form along a grading, the coordinate subspaces of sets of grades are the sums of the
 corresponding constituents.
@@ -74,17 +74,17 @@ public theorem mulVec_mem_coordSubspace {M : Matrix ι ι K} (hM : ∀ i j, p j 
   · rw [hv j hj, mul_zero]
 
 /-- The restriction of `Matrix.toLin' M` to the coordinate subspace has, in the basis
-`coordSubspaceBasis p`, the matrix `M.toSquareBlockProp p`. -/
+`coordSubspaceBasis p`, the matrix `M.toBlock p p`. -/
 public theorem toMatrix_restrict_coordSubspace {M : Matrix ι ι K}
     (hM : ∀ v ∈ coordSubspace (K := K) p, Matrix.toLin' M v ∈ coordSubspace (K := K) p) :
     LinearMap.toMatrix (coordSubspaceBasis p) (coordSubspaceBasis p)
-        ((Matrix.toLin' M).restrict hM) = M.toSquareBlockProp p := by
+        ((Matrix.toLin' M).restrict hM) = M.toBlock p p := by
   ext ⟨i, hi⟩ ⟨j, hj⟩
   rw [LinearMap.toMatrix_apply]
   simp only [coordSubspaceBasis, Module.Basis.map_apply, Module.Basis.map_repr,
     LinearEquiv.trans_apply, LinearEquiv.symm_symm, Pi.basisFun_repr, Pi.basisFun_apply]
   change ((Matrix.toLin' M) _) i = _
-  rw [Matrix.toLin'_apply, Matrix.toSquareBlockProp_def, Matrix.of_apply]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.toBlock_apply]
   simp only [coordSubspaceEquiv, LinearEquiv.coe_symm_mk', Matrix.mulVec, dotProduct,
     Submodule.subtype_apply]
   rw [Finset.sum_eq_single j]
@@ -96,17 +96,17 @@ public theorem toMatrix_restrict_coordSubspace {M : Matrix ι ι K}
   · simp
 
 /-- The determinant of the restriction of `Matrix.toLin' M` to the coordinate subspace is the
-determinant of the diagonal block `M.toSquareBlockProp p`. -/
+determinant of the diagonal block `M.toBlock p p`. -/
 public theorem det_restrict_coordSubspace {M : Matrix ι ι K}
     (hM : ∀ v ∈ coordSubspace (K := K) p, Matrix.toLin' M v ∈ coordSubspace (K := K) p) :
-    LinearMap.det ((Matrix.toLin' M).restrict hM) = (M.toSquareBlockProp p).det := by
+    LinearMap.det ((Matrix.toLin' M).restrict hM) = (M.toBlock p p).det := by
   rw [← LinearMap.det_toMatrix (coordSubspaceBasis p), toMatrix_restrict_coordSubspace]
 
 /-- The characteristic polynomial of the restriction of `Matrix.toLin' M` to the coordinate
-subspace is that of the diagonal block `M.toSquareBlockProp p`. -/
+subspace is that of the diagonal block `M.toBlock p p`. -/
 public theorem charpoly_restrict_coordSubspace {M : Matrix ι ι K}
     (hM : ∀ v ∈ coordSubspace (K := K) p, Matrix.toLin' M v ∈ coordSubspace (K := K) p) :
-    LinearMap.charpoly ((Matrix.toLin' M).restrict hM) = (M.toSquareBlockProp p).charpoly := by
+    LinearMap.charpoly ((Matrix.toLin' M).restrict hM) = (M.toBlock p p).charpoly := by
   rw [← LinearMap.charpoly_toMatrix _ (coordSubspaceBasis p), toMatrix_restrict_coordSubspace]
 
 end Stacks.EtaleCohomology

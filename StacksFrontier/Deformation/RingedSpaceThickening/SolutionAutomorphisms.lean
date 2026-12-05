@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.Deformation.RingedSpaceThickening.SolutionIsomorphism
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.StalkFreeCover
 public import StacksFrontier.Topology.Sheaves.RingedSpace.ThickeningTrivialization
@@ -243,7 +244,7 @@ under `X`. -/
 theorem selfComorphism_comp : e.selfComorphism ≫ Q.i.hom.c = Q.i.hom.c := by
   have h1 := e.thickening_comm
   rw [e.hom_eq_mk] at h1
-  ext U x
+  ext ⟨U⟩ x
   have h := SheafedSpace.congr_hom_app h1 (op U)
   simp only [SheafedSpace.comp_hom_c_app, eqToHom_map] at h
   exact congrArg (fun k => (ConcreteCategory.hom k) x) h
@@ -255,7 +256,7 @@ theorem selfComorphism_baseMap :
       Q.f'.hom.c := by
   have h2 := e.base_comm
   rw [e.hom_eq_mk] at h2
-  ext W x
+  ext ⟨W⟩ x
   have h := SheafedSpace.congr_hom_app h2 (op W)
   simp only [SheafedSpace.comp_hom_c_app, eqToHom_map] at h
   exact congrArg (fun k => (ConcreteCategory.hom k) x) h
@@ -961,7 +962,7 @@ include D in
 /-- The endomorphism attached to a derivation is a morphism under `X`. -/
 theorem derivationHom_thickening_comm : Q.i ≫ Q.derivationHom D = Q.i := by
   have key : Q.derivationComorphism D ≫ Q.i.hom.c = Q.i.hom.c := by
-    ext W x
+    ext ⟨W⟩ x
     change (Q.i.hom.c.app (op W)).hom (x + Q.incl (Q.dval D x)) =
       (Q.i.hom.c.app (op W)).hom x
     rw [map_add, show (Q.i.hom.c.app (op W)).hom (Q.incl (Q.dval D x)) =
@@ -984,7 +985,7 @@ theorem derivationHom_base_comm : Q.derivationHom D ≫ Q.f' = Q.f' := by
   have key : Q.f'.hom.c ≫
       (TopCat.Presheaf.pushforward CommRingCat Q.f'.hom.base).map
         (Q.derivationComorphism D) = Q.f'.hom.c := by
-    ext W s
+    ext ⟨W⟩ s
     change ((Q.derivationComorphism D).app ((Opens.map Q.f'.hom.base).op.obj (op W))).hom
         ((Q.f'.hom.c.app (op W)).hom s) = (Q.f'.hom.c.app (op W)).hom s
     rw [Q.derivationComorphism_app, Q.dval_deformedStructureMap D (op W) s, Q.incl_zero,
@@ -1117,7 +1118,7 @@ theorem derivationSolutionHom_toDerivation (e : SolutionHom Q Q) :
     Q.derivationSolutionHom e.toDerivation = e := by
   refine SolutionHom.ext' ?_
   have hc : Q.derivationComorphism e.toDerivation = e.selfComorphism := by
-    ext W x
+    ext ⟨W⟩ x
     rw [Q.derivationComorphism_app]
     change x + Q.incl (e.toDerivation.d ((Q.i.hom.c.app (op W)).hom x)) =
       (e.selfComorphism.app (op W)).hom x

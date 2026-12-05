@@ -360,7 +360,7 @@ noncomputable def lift (hd : 0 < d) : Away 𝒜 f →+* P where
 `c n a`. By `Stacks.ProjGlobalSectionsAppTop.away_ringHom_ext` this determines it. -/
 theorem lift_mk (hd : 0 < d) (n : ℕ) (x : A) (hx : x ∈ 𝒜 (n • d)) (a : 𝒜 (n * d))
     (ha : (a : A) = x) : R.lift hd (Away.mk 𝒜 hf n x hx) = R.toFun n a :=
-  R.extend_apply_of_eq hd (by simp [smul_eq_mul, Nat.mul_comm]) ⟨x, hx⟩ a ha.symm
+  R.extend_apply_of_eq hd (by simp [Nat.mul_comm]) ⟨x, hx⟩ a ha.symm
 
 end HomogeneousRatios
 

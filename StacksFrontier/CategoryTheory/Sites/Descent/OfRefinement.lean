@@ -100,9 +100,8 @@ enough.
 
 @[expose] public section
 
-set_option backward.defeqAttrib.useBackward true
 set_option backward.isDefEq.respectTransparency false
-
+set_option backward.defeqAttrib.useBackward true
 universe w' w t t' v' v₂ v u' u₂ u
 
 namespace CategoryTheory

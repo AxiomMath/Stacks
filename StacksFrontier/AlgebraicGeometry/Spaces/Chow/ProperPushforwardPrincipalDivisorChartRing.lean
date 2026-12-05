@@ -85,7 +85,7 @@ theorem isLocalization_residueField_of_isField (T : Scheme.{u}) [IsAffine T]
   let e : T.presheaf.stalk x.val ≃+* T.residueField x.val :=
     RingEquiv.ofBijective (T.residue x.val).hom (Scheme.bijective_residue_of_isField hx)
   let e' : T.presheaf.stalk x.val ≃ₐ[Γ(T, ⊤)] T.residueField x.val :=
-    { e with commutes' := fun a => rfl }
+    AlgEquiv.ofCommutes e fun a => rfl
   exact IsLocalization.isLocalization_of_algEquiv _ e'
 
 include hintY in

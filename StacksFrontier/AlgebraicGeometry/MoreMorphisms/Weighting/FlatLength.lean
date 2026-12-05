@@ -82,8 +82,8 @@ private noncomputable def fiberResidueFieldAlgEquiv
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (f.fiberToSpecResidueField (f x)).appTop ≫
       F.Γevaluation (f.asFiber x)).hom.toAlgebra
   let _ : Algebra k (X.residueField x) := (f.residueFieldMap x).hom.toAlgebra
-  refine AlgEquiv.symm (AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
+  refine AlgEquiv.symm (AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective (f.fiberResidueFieldHom x).hom
       (f.bijective_fiberResidueFieldHom x)) ?_)
   intro a
   have h := congrArg CommRingCat.Hom.hom (f.fiberResidueFieldHom_algebraMap x)
@@ -230,7 +230,7 @@ private noncomputable def residueFieldAlgEquivOfIsoOverSpec
     rw [CommRingCat.ofHom_comp, htarget, hsource]
     change _ ≫ e.hom.residueFieldMap z = _
     exact hmap
-  exact AlgEquiv.ofRingEquiv (f := r) (by
+  exact AlgEquiv.ofCommutes r (by
     intro a
     exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom hr) a)
 
@@ -245,7 +245,7 @@ private noncomputable def specResidueFieldAlgEquiv
   let : Algebra B r.asIdeal.ResidueField := (algebraMap B r.asIdeal.ResidueField).toAlgebra
   let i := Scheme.Spec.residueFieldIso (.of B) r
   let e := i.commRingCatIsoToRingEquiv
-  apply AlgEquiv.ofRingEquiv (f := e)
+  apply AlgEquiv.ofCommutes e
   intro b
   have hsource : i.inv (algebraMap B r.asIdeal.ResidueField b) =
       ((Scheme.ΓSpecIso (.of B)).inv ≫ (Spec (.of B)).Γevaluation r) b := by

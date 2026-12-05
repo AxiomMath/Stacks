@@ -19,7 +19,6 @@ public import StacksCore.LinearAlgebra.Matrix.CommSemiring
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Termwise-surjective projective resolutions of complexes
 

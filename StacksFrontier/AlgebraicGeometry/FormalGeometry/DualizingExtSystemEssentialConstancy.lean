@@ -330,12 +330,7 @@ public theorem chartPrimeKernelCondition [IsLocalRing S.A]
   clear hBT hBs hBd hj
   cases Bs
   rename_i A bc bn bI bM ba bmod bf bT bsub bstable bs bd bdual bcd bdepth
-  cases hBA
-  cases hBc
-  cases hBI
-  cases hBM
-  cases hBadd
-  cases hBmod
+  subst hBA hBc hBI hBM hBadd hBmod
   let := isLocalRing_pointCompletion (chartIdeal S f) q hq
   have hsurj := range_le_range_pointTower_of_adicQuotient (chartIdeal S f) q (chartVertex S M f)
     _ (pointBaseIso (chartIdeal S f) q (chartVertex S M f))

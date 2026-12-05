@@ -112,7 +112,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The inclusion of the stages at or beyond the chosen one into all stages. -/
 abbrev laterIndexInclusion : D.LaterIndex ⥤ I :=
-  (Subtype.mono_coe (fun i : I => D.i₀ ≤ i)).functor
+  (Subtype.val_monotone (fun i : I => D.i₀ ≤ i)).functor
 
 /-- The stage at `i₀` itself, as a later stage. -/
 abbrev initialLaterIndex : D.LaterIndex := ⟨D.i₀, le_rfl⟩

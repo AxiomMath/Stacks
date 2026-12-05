@@ -357,7 +357,7 @@ theorem finite_homology_cone [IsNoetherianRing S] (hφ : φ₁ ∘ₗ d₀ = δ�
         (fun y => by
           rw [LinearMap.mem_ker]
           apply e₂.injective
-          simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+          simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
             LinearMap.inr_apply, Submodule.coe_subtype]
           rw [prodRight_coneD₁]
           simp [e₁, LinearMap.mem_ker.mp y.property]))
@@ -374,7 +374,7 @@ theorem finite_homology_cone [IsNoetherianRing S] (hφ : φ₁ ∘ₗ d₀ = δ�
     refine ⟨-c, e₁.injective ?_⟩
     rw [prodRight_coneD₀]
     simp only [map_neg, Submodule.subtype_apply, LinearMap.codRestrict_apply, LinearMap.coe_comp,
-      Function.comp_apply, LinearEquiv.coe_coe, LinearMap.inr_apply, map_sub,
+      Function.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.inr_apply, map_sub,
       LinearEquiv.apply_symm_apply, hc']
     ext <;> simp
   have hfgker : (⊤ ⊓ LinearMap.ker Ψ).FG :=

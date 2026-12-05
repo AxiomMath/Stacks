@@ -117,7 +117,7 @@ theorem exists_isLimit_finite_finitePresentation_fixedOnOpen
   obtain ⟨I, instI, hne, hdir, E, tA, htA, hE⟩ :=
     exists_directed_isColimit_isFinite_isIsoOver B S hS Ya hYqc hYqs A hA hint hV.2 hVqc
       (fun U hU hUV => (hfinfp U hU hUV).1) (fun U hU hUV => (hfinfp U hU hUV).2)
-  have : IsFiltered I := isFiltered_of_directed_le_nonempty I
+  have : IsFiltered I := inferInstance
   have : IsConnected I := IsFiltered.isConnected I
   obtain ⟨⟨hlim⟩, hcomp, hpb⟩ := isLimit_toRelativeSpecPointsCone_and_isPullback B S hS fa hV.2
     tA haff htA fun i => (hE i).2.2.2

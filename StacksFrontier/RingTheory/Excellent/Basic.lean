@@ -434,7 +434,6 @@ private lemma isReduced_tensor_completion_of_isNagataRing
   have h := (isNagataRing_tfae_isAnalyticallyUnramified.{u, v, u}
     (R := A)).out 1 2
   -- Lift the finite algebra to the test universe required by Tag 0BI2.
-  have : IsDomain (ULift.{u} S) := ULift.ringEquiv.toMulEquiv.isDomain S
   have : IsReduced (ULift.{u} S ⊗[A] AdicCompletion (maximalIdeal A) A) :=
     isReduced_tensor_completion_iff.mpr (h.mp hA (ULift.{u} S))
   let e := Algebra.TensorProduct.congr (ULift.algEquiv : ULift.{u} S ≃ₐ[A] S)

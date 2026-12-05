@@ -736,7 +736,7 @@ public theorem map_torDirectSumEquivHomology_range_lof (hφ : Function.Surjectiv
       totalHomologyGrade (restrictGrade R fun i => (Res.grade i).baseChange T)
         ((LinearMap.baseChange T Res.differential).restrictScalars R) n := by
   ext z
-  simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_coe]
+  simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨w, ⟨y, rfl⟩, rfl⟩
     rw [torDirectSumEquivHomology_lof]

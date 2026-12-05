@@ -76,8 +76,8 @@ theorem tmul_right_eq_smul (a : A) (r' : R') :
 /-- The diagonal of the base change is the base change of the diagonal. -/
 def diagonalBaseChangeEquiv :
     ((A ⊗[R] A) ⊗[R] R') ≃ₐ[R'] ((A ⊗[R] R') ⊗[R'] (A ⊗[R] R')) :=
-  AlgEquiv.ofRingEquiv
-    (f := (((Algebra.TensorProduct.assoc R R R A A R').toRingEquiv.trans
+  AlgEquiv.ofCommutes
+    ((((Algebra.TensorProduct.assoc R R R A A R').toRingEquiv.trans
         (Algebra.TensorProduct.comm R A (A ⊗[R] R')).toRingEquiv).trans
         (Algebra.TensorProduct.cancelBaseChange R R' R' (A ⊗[R] R') A).symm.toRingEquiv).trans
       ((Algebra.TensorProduct.congr (AlgEquiv.refl (R := R') (A₁ := A ⊗[R] R'))
@@ -92,7 +92,7 @@ def diagonalBaseChangeEquiv :
         Function.comp_apply, Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.comm_tmul,
         Algebra.TensorProduct.cancelBaseChange_symm_tmul, Algebra.TensorProduct.congr_apply,
         AlgEquiv.refl_toAlgHom, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-        AlgEquiv.coe_toAlgHom, AlgEquiv.ofRingEquiv_apply]
+        AlgEquiv.coe_toAlgHom, AlgEquiv.ofCommutes_apply]
       rw [Algebra.TensorProduct.right_algebraMap_apply,
         tmul_right_eq_smul R A R' (1 : A) r',
         TensorProduct.tmul_smul, TensorProduct.smul_tmul'])
@@ -110,7 +110,7 @@ theorem diagonalBaseChangeEquiv_tmul (a₁ a₂ : A) (r' : R') :
             ((Algebra.TensorProduct.assoc R R R A A R') ((a₁ ⊗ₜ[R] a₂) ⊗ₜ[R] r'))))) = _
   simp only [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.comm_tmul,
     Algebra.TensorProduct.cancelBaseChange_symm_tmul, Algebra.TensorProduct.congr_apply,
-    Algebra.TensorProduct.map_tmul, baseChangeComm, AlgEquiv.ofRingEquiv_apply,
+    Algebra.TensorProduct.map_tmul, baseChangeComm, AlgEquiv.ofCommutes_apply,
     AlgEquiv.coe_toRingEquiv, AlgEquiv.coe_refl, id_eq, AlgEquiv.coe_toAlgHom]
   rw [tmul_right_eq_smul R A R' a₁ r', tmul_right_eq_smul R A R' a₂ r',
     TensorProduct.tmul_smul, TensorProduct.smul_tmul']

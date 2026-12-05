@@ -243,7 +243,7 @@ private theorem supportDim_le_zero_of_subset_closedPoint {A : Type u} [CommRing 
     Order.krullDim_eq_zero_of_unique
   unfold Module.supportDim
   simpa [hsingle] using
-    Order.krullDim_le_of_strictMono (Set.inclusion hX) (Subtype.strictMono_coe _)
+    Order.krullDim_le_of_strictMono (Set.inclusion hX) (Subtype.val_strictMono _)
 
 /-- **A module supported in the closed point has support of dimension at most zero.** -/
 public alias supportDim_le_zero_of_support_subset_closedPoint :=

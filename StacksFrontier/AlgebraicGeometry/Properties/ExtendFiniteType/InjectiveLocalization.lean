@@ -102,7 +102,7 @@ public theorem surjective_of_isLocalizedModule_powers_of_injective
       rw [LinearEquiv.apply_symm_apply]
       rfl
     rw [hφdef]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, hsymm]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, hsymm]
     rfl
   obtain ⟨h, hh⟩ := Module.Injective.out (R := R) (Q := M) (LinearMap.range χ).subtype
     Subtype.val_injective φ

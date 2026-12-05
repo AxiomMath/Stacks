@@ -136,7 +136,7 @@ abbrev quasicoherentPullbackIso {V U : BigFppfOver B S hS} (g : V ⟶ U)
     quasicoherentPullbackObj B S hS g M ≅ quasicoherentPullbackObj B S hS g N :=
   ObjectProperty.isoMk _ ((Scheme.Modules.pullback
     (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
-      ((ObjectProperty.ι _).mapIso e))
+      ((ObjectProperty.ι (SheafOfModules.isQuasicoherent _)).mapIso e))
 
 /-- The restricted reading of Stacks 04W3, written out as a composite. -/
 theorem restrictForm_eq_comp {A P Q : AlgebraicSpaces B S hS}
@@ -313,8 +313,9 @@ private theorem postcomp_core {X X' : AlgebraicSpaces B S hS} (a : X' ⟶ X)
         modulePullbackRepresentedQuasicoherentIso B S hS (g ≫ κ) M₀) ≪≫
       ((ObjectProperty.ι _).mapIso ((representedQuasicoherentSchemeEquivalence B S hS
         Tw).functor.mapIso (quasicoherentPullbackCompIso B S hS g κ M₀))).symm ≪≫
-      (ObjectProperty.ι _).mapIso ((representedQuasicoherentSchemeEquivalence B S hS
-        Tw).functor.mapIso (quasicoherentPullbackIso B S hS g τ)) =
+      (ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite _)).mapIso
+        ((representedQuasicoherentSchemeEquivalence B S hS Tw).functor.mapIso
+          (quasicoherentPullbackIso B S hS g τ)) =
     (QuasiCoherentDescent.pullbackComparison B S hS tW a (tW ≫ a) rfl F).symm ≪≫
       QuasiCoherentDescent.pullbackComparison B S hS (representedSpaceMap B S hS g) tV (tW ≫ a)
         hq F ≪≫
@@ -356,9 +357,10 @@ theorem chartSquareRestrictionIso_postcomp (q : ChartSquare a) {V₀ : SmallEtal
           (chartFppfObject B S hS X' q.W)).functor.mapIso
           (quasicoherentPullbackCompIso B S hS q.g ((SmallEtale.toOver B S hS X.obj).map k)
             (𝓜.qcohObj V₀)))).symm ≪≫
-        (ObjectProperty.ι _).mapIso ((representedQuasicoherentSchemeEquivalence B S hS
-          (chartFppfObject B S hS X' q.W)).functor.mapIso
-          (quasicoherentPullbackIso B S hS q.g (𝓜.qcohTransition k))) =
+        (ObjectProperty.ι (SheafOfModules.isQuasicoherentOnSite _)).mapIso
+          ((representedQuasicoherentSchemeEquivalence B S hS
+            (chartFppfObject B S hS X' q.W)).functor.mapIso
+            (quasicoherentPullbackIso B S hS q.g (𝓜.qcohTransition k))) =
       𝓜.chartSquareRestrictionIso a q := by
   have hk : representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k) ≫
       chartToSpace B S hS X V₀ = chartToSpace B S hS X q.V :=

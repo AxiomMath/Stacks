@@ -135,10 +135,8 @@ public def SatisfiesFrobeniusTraceFormula (q : ℝ) (ι : F →+* ℂ) (H : Subg
 complex roots of its characteristic polynomial read along `ι`. -/
 public theorem map_trace_pow_eq_sum_roots (ι : F →+* ℂ) (M : Matrix (Fin m) (Fin m) F) (e : ℕ) :
     ι (M ^ e).trace = (((M.charpoly.map ι).roots).map (· ^ e)).sum := by
-  have h := map_trace_pow_eq_sum_roots_map_pow ι (Matrix.toLin' M) e
-  have hp : (Matrix.toLin' M) ^ e = Matrix.toLin' (M ^ e) :=
-    (map_pow (Matrix.toLinAlgEquiv' (R := F) (n := Fin m)) M e).symm
-  rwa [hp, Matrix.trace_toLin'_eq, Matrix.charpoly_toLin'] at h
+  have h := map_trace_pow_eq_sum_roots_map_pow ι M.mulVecLin e
+  rwa [← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq, Matrix.charpoly_mulVecLin] at h
 
 /-- If the coefficients of the characteristic polynomial of `M` are real along `ι`, then so is the
 trace of every power of `M`: it is fixed by complex conjugation. -/

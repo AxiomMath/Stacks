@@ -315,18 +315,22 @@ contradicts the fact that all of the chosen morphisms are nonzero. -/
 theorem exists_subsingleton_hom_of_isZero_homology (A : DifferentialGradedAlgebra.{u, u} R)
     (E : derivedCategory' A) [IsCompactObject.{u} E] :
     ∃ a b : ℤ, a ≤ b ∧ ∀ M : derivedCategory' A,
-      (∀ i : ℤ, a ≤ i → i ≤ b → IsZero (M.as.obj.as.toCochainComplex.homology i)) →
+      (∀ i : ℤ, a ≤ i → i ≤ b →
+        IsZero (((Localization.Construction.objEquiv _).symm M).as.toCochainComplex.homology i)) →
         Subsingleton (E ⟶ M) := by
   classical
   by_contra hcon
-  have hex (n : ℕ) : ∃ M : derivedCategory' A,
-      (∀ i : ℤ, -(n : ℤ) ≤ i → i ≤ n → IsZero (M.as.obj.as.toCochainComplex.homology i)) ∧
-      ∃ g : E ⟶ M, g ≠ 0 := by
+  have hex (n : ℕ) : ∃ N : DifferentialGradedModule.{u, u, u} A,
+      (∀ i : ℤ, -(n : ℤ) ≤ i → i ≤ n → IsZero (N.toCochainComplex.homology i)) ∧
+      ∃ g : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj N, g ≠ 0 := by
     by_contra! hn
-    exact hcon ⟨-(n : ℤ), n, by omega, fun M hM =>
-      ⟨fun p q => (hn M hM p).trans (hn M hM q).symm⟩⟩
+    refine hcon ⟨-(n : ℤ), n, by omega, fun M hM => ?_⟩
+    obtain ⟨X, rfl⟩ := (Localization.Construction.objEquiv _).surjective M
+    rw [Equiv.symm_apply_apply] at hM
+    rw [Localization.Construction.objEquiv_apply]
+    exact ⟨fun p q => (hn X.as hM p).trans (hn X.as hM q).symm⟩
   choose M hM g hg using hex
-  let f : ULift.{u} ℕ → DifferentialGradedModule.{u, u, u} A := fun i => (M i.down).as.obj.as
+  let f : ULift.{u} ℕ → DifferentialGradedModule.{u, u, u} A := fun i => M i.down
   have hcoh : ∀ n : ℤ, ∃ s : Finset (ULift.{u} ℕ),
       ∀ i ∉ s, IsZero ((f i).toCochainComplex.homology n) := by
     intro n

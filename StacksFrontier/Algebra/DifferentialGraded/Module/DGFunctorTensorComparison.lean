@@ -278,7 +278,7 @@ theorem dgFunctorTensorBilinear_apply (M : DifferentialGradedModule.{u, u, u} A)
     (x : M.grading p) :
     dgFunctorTensorBilinear Φ M (x : M.M) = (Φ.map (regularRightMul x)).val := by
   simp only [dgFunctorTensorBilinear, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, DirectSum.decomposeLinearEquiv_apply, DirectSum.decompose_coe]
+    LinearEquiv.coe_toLinearMap, DirectSum.decomposeLinearEquiv_apply, DirectSum.decompose_coe]
   rw [show DirectSum.of (fun i => M.grading i) p x = DirectSum.lof R ℤ (fun i => M.grading i) p x
     from rfl, DirectSum.toModule_lof]
   rfl

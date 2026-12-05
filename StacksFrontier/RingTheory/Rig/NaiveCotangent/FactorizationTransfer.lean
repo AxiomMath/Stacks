@@ -124,7 +124,7 @@ public theorem exists_factor_left_of_bijective_right
   have hπι : π (ι m₁) = 0 := (hrow (ι m₁)).mpr ⟨m₁, rfl⟩
   have hh : h₂ (incl (d₁ m₁)) = a • ι m₁ := by
     rw [← hsq₁, ← LinearMap.comp_apply h₂ d₂, hh₂, LinearMap.smul_apply, LinearMap.id_apply]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.smul_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.smul_apply,
     LinearMap.id_apply, map_smul]
   rw [hι', LinearMap.codRestrict_apply]
   simp only [g, LinearMap.sub_apply, LinearMap.comp_apply, hh, map_smul, hπι, smul_zero,

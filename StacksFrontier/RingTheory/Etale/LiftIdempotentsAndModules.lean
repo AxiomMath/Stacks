@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.TensorProduct.Basic
@@ -198,11 +199,10 @@ private theorem exists_isIdempotentElem_matrix_of_finiteProjective
   set e : (Fin n → S) →ₗ[S] (Fin n → S) := i ∘ₗ f with he_def
   have he_idem : e ∘ₗ e = e := by
     rw [he_def, LinearMap.comp_assoc, ← LinearMap.comp_assoc f i f, hi, LinearMap.id_comp]
-  have hsymm : Matrix.toLin' (Matrix.toLin'.symm e) = e := LinearEquiv.apply_symm_apply _ _
-  refine ⟨n, Matrix.toLin'.symm e, ?_, ?_⟩
-  · change Matrix.toLin'.symm e * Matrix.toLin'.symm e = Matrix.toLin'.symm e
-    apply Matrix.toLin'.injective
-    rw [Matrix.toLin'_mul, hsymm, he_idem]
+  have hsymm : Matrix.toLin' (LinearMap.toMatrix' e) = e := LinearMap.mulVecLin_toMatrix' e
+  refine ⟨n, LinearMap.toMatrix' e, ?_, ?_⟩
+  · change LinearMap.toMatrix' e * LinearMap.toMatrix' e = LinearMap.toMatrix' e
+    rw [← LinearMap.toMatrix'_mul, Module.End.mul_eq_comp, he_idem]
   · rw [hsymm, he_def]
     have hli : Function.LeftInverse f i := fun x => by
       simpa using LinearMap.congr_fun hi x
@@ -220,10 +220,7 @@ private theorem Module.Projective_range_toLin'_of_isIdempotentElem
     {R : Type*} [CommRing R] {n : ℕ} (e : Matrix (Fin n) (Fin n) R)
     (he : IsIdempotentElem e) :
     Module.Projective R (LinearMap.range (Matrix.toLin' e)) := by
-  have hf : IsIdempotentElem (Matrix.toLin' e) := by
-    change Matrix.toLin' e * Matrix.toLin' e = Matrix.toLin' e
-    rw [show Matrix.toLin' e * Matrix.toLin' e = Matrix.toLin' e ∘ₗ Matrix.toLin' e from rfl,
-        ← Matrix.toLin'_mul, he]
+  have hf : IsIdempotentElem (Matrix.toLin' e) := he.map Matrix.mulVecModuleEnd
   have hproj := LinearMap.IsIdempotentElem.isProj_range (Matrix.toLin' e) hf
   exact Module.Projective.of_split (LinearMap.range (Matrix.toLin' e)).subtype
     hproj.codRestrict (LinearMap.ext fun x => Subtype.ext (hproj.map_id x x.property))
@@ -265,8 +262,8 @@ private theorem quotient_range_toLin'_equiv_of_map
     rw [hred_apply, ← hpe]
     change Ideal.Quotient.mk I ((Matrix.toLin' e) v i)
       = (Matrix.toLin' (e.map (Ideal.Quotient.mk I))) (red v) i
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply,
-        Matrix.mulVec, Matrix.mulVec, dotProduct, dotProduct, map_sum]
+    rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+        Matrix.mulVecLin_apply, Matrix.mulVec, Matrix.mulVec, dotProduct, dotProduct, map_sum]
     apply Finset.sum_congr rfl
     intro j _
     rw [map_mul, Matrix.map_apply, hred_apply]
@@ -332,8 +329,8 @@ private theorem quotient_range_toLin'_equiv_of_map
     -- x is fixed by toLin' e
     have hfix : Matrix.toLin' e (x : Fin n → R) = (x : Fin n → R) := by
       obtain ⟨v, hv⟩ := x.property
-      have heq : Matrix.toLin' e (Matrix.toLin' e v) = Matrix.toLin' (e * e) v := by
-        rw [Matrix.toLin'_mul]; rfl
+      have heq : Matrix.toLin' e (Matrix.toLin' e v) = Matrix.toLin' (e * e) v :=
+        Matrix.mulVec_mulVec v e e
       rw [← hv, heq, show e * e = e from he]
     -- decompose x as a sum over the standard basis applied to toLin' e
     have hgen : ∀ j, Matrix.toLin' e (Pi.single j 1) ∈ LinearMap.range (Matrix.toLin' e) :=
@@ -504,7 +501,7 @@ private lemma matrix_map_mulVec
     Matrix.toLin' (p.map f) (fun j => f (v j)) =
       fun i => f (Matrix.toLin' p v i) := by
   ext i
-  simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, map_sum, map_mul]
+  simp [Matrix.mulVec, dotProduct, map_sum, map_mul]
 
 /-- Applying a ring map entrywise sends the range of `toLin' p` into that of `toLin' (p.map f)`. -/
 private lemma map_mem_range_toLin'
@@ -537,11 +534,11 @@ private noncomputable abbrev range_equiv_map
   · intro x y
     apply Subtype.ext
     ext i
-    simp [F]
+    exact map_add f ((x : Fin n → R) i) ((y : Fin n → R) i)
   · intro a x
     apply Subtype.ext
     ext i
-    simp [F, map_mul]
+    exact map_mul f a ((x : Fin n → R) i)
 
 /-- **Stacks 07M5.** A finite projective module over `A ⧸ I` lifts after an étale base change
 `A → A'` which induces an isomorphism `A ⧸ I ≃+* A' ⧸ I A'`. -/

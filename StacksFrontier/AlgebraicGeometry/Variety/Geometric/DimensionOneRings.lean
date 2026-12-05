@@ -448,7 +448,7 @@ private lemma exists_minimalPrime_separator
     rintro ⟨j, hj, hji⟩
     have hij : i.val.asIdeal ≤ j.val.asIdeal := i.property.2 ⟨j.property.isPrime, bot_le⟩ hji
     exact (Finset.mem_erase.mp hj).1 (Subtype.ext (PrimeSpectrum.ext (le_antisymm hji hij)))
-  obtain ⟨t, ht, hti⟩ := IsConcreteLE.not_le_iff_exists.mp hn
+  obtain ⟨t, ht, hti⟩ := not_le_iff_exists_mem_notMem.mp hn
   refine ⟨t, hti, fun j hji => ?_⟩
   have hle : s.inf (fun p : P => p.val.asIdeal) ≤ j.val.asIdeal :=
     Finset.inf_le (Finset.mem_erase.mpr ⟨hji, Finset.mem_univ j⟩)

@@ -232,7 +232,7 @@ theorem contraction_of (hM : IsPAdicallyComplete p D M) (j : C.ι) (t : M ⊗[(D
     C.contraction hM j (toCompletedTensor p (D : Type u) C.forms M t) =
       dualTensorCoordinate M (C.coordFun j) t := by
   let : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) M := hM
-  simp only [contraction, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [contraction, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.coe_restrictScalars, toCompletedTensor, AdicCompletion.map_of]
   exact AdicCompletion.ofLinearEquiv_symm_of _ _
 

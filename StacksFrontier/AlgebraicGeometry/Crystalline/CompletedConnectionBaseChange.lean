@@ -754,8 +754,8 @@ public noncomputable def baseChangeComplexHom
     (fun i ↦ by
       rw [complex_d, complex_d]
       exact AddCommGrpCat.ext fun x ↦ by
-        exact DFunLike.congr_fun (baseChangeTerm_comm p D D' M Om Om' psi wedge wedge' deRham
-          deRham' d' nabla hd'add hd'leib hpsi1 hleib hleib' hpsi_wedge hpsi_deRham i) x)
+        exact (DFunLike.congr_fun (baseChangeTerm_comm p D D' M Om Om' psi wedge wedge' deRham
+          deRham' d' nabla hd'add hd'leib hpsi1 hleib hleib' hpsi_wedge hpsi_deRham i) x).symm)
 
 end BaseChangeComplex
 

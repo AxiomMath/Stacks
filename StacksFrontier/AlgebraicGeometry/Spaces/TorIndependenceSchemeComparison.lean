@@ -138,14 +138,14 @@ theorem torIndependent_of_flat_lifts
     torIndependent_tensorProduct_of_flat R R' A B h hR'
   let gA : (A ⊗[R] R') →ₐ[R'] A' :=
     { (Algebra.TensorProduct.lift fA (IsScalarTower.toAlgHom R R' A')
-        fun _ _ => Commute.all _ _) with
+        fun _ _ => Commute.all _ _).toRingHom with
       commutes' := fun r => by
         change Algebra.TensorProduct.lift _ _ _ (1 ⊗ₜ[R] r) = _
         rw [Algebra.TensorProduct.lift_tmul]
         simp }
   let gB : (B ⊗[R] R') →ₐ[R'] B' :=
     { (Algebra.TensorProduct.lift fB (IsScalarTower.toAlgHom R R' B')
-        fun _ _ => Commute.all _ _) with
+        fun _ _ => Commute.all _ _).toRingHom with
       commutes' := fun r => by
         change Algebra.TensorProduct.lift _ _ _ (1 ⊗ₜ[R] r) = _
         rw [Algebra.TensorProduct.lift_tmul]

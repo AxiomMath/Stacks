@@ -119,7 +119,7 @@ theorem mem_smul_top_of_linearEquiv {R M N : Type*} [CommRing R] [AddCommGroup M
     [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) (J : Ideal R) {m : M}
     (h : e m ∈ J • (⊤ : Submodule R N)) : m ∈ J • (⊤ : Submodule R M) := by
   have h' := Submodule.mem_map_of_mem (f := e.symm.toLinearMap) h
-  rwa [Submodule.map_smul'', Submodule.map_top, LinearEquiv.range, LinearEquiv.coe_coe,
+  rwa [Submodule.map_smul'', Submodule.map_top, LinearEquiv.range, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply] at h'
 
 /-- If the level-`k` component of `y ∈ M^∧` is the class of `m ∈ J^j • M` with `j ≤ k`, then

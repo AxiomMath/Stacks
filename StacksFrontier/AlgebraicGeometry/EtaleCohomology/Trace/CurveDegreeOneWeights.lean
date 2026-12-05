@@ -182,7 +182,7 @@ public theorem isCharpolyNormMixedOfWeightLE_one_of_isIotaRealizable (hℓp : �
         ((ρ (geometricFrobeniusFamily f x y)).val.charpoly).map (algebraMap ℚ_[ℓ] E) := by
       rw [hYv, ← Matrix.charpoly_map, Matrix.coe_units_inv]
       exact Matrix.charpoly_units_conj' P _
-    rw [← hc, hbt.charpoly]
+    rw [← hc, hbt.charpoly_eq]
     by_cases ht : t ∈ Finset.univ.image δ
     · exact Finset.dvd_prod_of_mem _ ht
     · have : IsEmpty {i // δ i = t} := ⟨fun ⟨i, hi⟩ => ht (Finset.mem_image.2 ⟨i, by simp, hi⟩)⟩

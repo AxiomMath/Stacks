@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.Flat.Equalizer
 import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
@@ -8,43 +9,16 @@ import StacksCore.Tactic.EgaSgaAttribute
 /-!
 # Base change of submodules
 
-Lemmas about `Submodule.baseChange` along an algebra `A → B`: monotonicity, compatibility with
-`Submodule.map`, `LinearMap.range` and suprema, base change of `I • ⊤` for an ideal `I`, base
-change of multiplication by a scalar, and the fact that flat base change commutes with
-intersections of submodules.
+Lemmas about `Submodule.baseChange` along an algebra `A → B`: base change of `I • ⊤` for an
+ideal `I`, base change of multiplication by a scalar, and the fact that flat base change commutes
+with intersections of submodules. Monotonicity, compatibility with suprema, with `Submodule.map`
+and with `LinearMap.range` are Mathlib's `Submodule.baseChange_mono`, `Submodule.baseChange_iSup`,
+`Submodule.baseChange_map` and `LinearMap.range_baseChange`.
 -/
 
 open scoped TensorProduct
 
 namespace ArtinReesBaseChange
-
-/-- Base change of submodules along `A → B` is monotone. -/
-theorem baseChange_mono {A B M : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup M] [Module A M] {p q : Submodule A M} (h : p ≤ q) :
-    Submodule.baseChange B p ≤ Submodule.baseChange B q := by
-  rw [Submodule.baseChange_eq_span, Submodule.baseChange_eq_span]
-  exact Submodule.span_mono (SetLike.coe_mono (Submodule.map_mono h))
-
-/-- The image of `p.baseChange B` under `f.baseChange B` is the base change of `p.map f`. -/
-theorem map_baseChange {A B M N : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup M] [AddCommGroup N] [Module A M] [Module A N] (f : M →ₗ[A] N)
-    (p : Submodule A M) :
-    Submodule.map (LinearMap.baseChange B f) (Submodule.baseChange B p)
-      = Submodule.baseChange B (Submodule.map f p) := by
-  rw [Submodule.baseChange_eq_span, Submodule.baseChange_eq_span,
-    Submodule.map_span]
-  congr 1
-  rw [Submodule.map_coe, Submodule.map_coe, Submodule.map_coe,
-    Set.image_image, Set.image_image]
-  refine Set.image_congr fun x _ => ?_
-  simp [TensorProduct.mk_apply, LinearMap.baseChange_tmul]
-
-/-- The range of `f.baseChange B` is the base change of the range of `f`. -/
-theorem range_baseChange {A B M N : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup M] [AddCommGroup N] [Module A M] [Module A N] (f : M →ₗ[A] N) :
-    LinearMap.range (LinearMap.baseChange B f) = Submodule.baseChange B (LinearMap.range f) := by
-  rw [LinearMap.range_eq_map, LinearMap.range_eq_map, ← Submodule.baseChange_top (R := A) (A := B),
-    map_baseChange]
 
 /-- For `a ∈ J`, the multiple `a • z` of any `z : B ⊗[A] N` lies in the base change of `J • ⊤`. -/
 theorem smul_mem_baseChange {A B N : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -100,16 +74,6 @@ theorem range_subtype_baseChange {A B N : Type*} [CommRing A] [CommRing B] [Alge
     LinearMap.range (LinearMap.baseChange B p.subtype) = Submodule.baseChange B p := by
   rfl
 
-/-- Base change of submodules commutes with arbitrary suprema. No flatness is needed: both sides
-are the span over `B` of the same set of pure tensors. -/
-theorem baseChange_iSup {A B M : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup M] [Module A M] {ι : Sort*} (p : ι → Submodule A M) :
-    Submodule.baseChange B (⨆ i, p i) = ⨆ i, Submodule.baseChange B (p i) := by
-  rw [Submodule.iSup_eq_span, Submodule.baseChange_span, Set.image_iUnion,
-    Submodule.span_iUnion]
-  refine iSup_congr fun i => ?_
-  rw [← Submodule.baseChange_span, Submodule.span_eq]
-
 /-- The base change of multiplication by a scalar `a : A` is multiplication by its image in `B`. -/
 theorem baseChange_smul_id {A B M : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup M] [Module A M] (a : A) :
@@ -123,42 +87,14 @@ theorem baseChange_smul_id {A B M : Type*} [CommRing A] [CommRing B] [Algebra A 
       rw [TensorProduct.smul_tmul]
   | add x y hx hy => simp
 
-/-- Base change along a flat `A`-algebra `B` preserves exactness. -/
-private theorem baseChange_exact {A B M N P : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [Module.Flat A B] [AddCommGroup M] [AddCommGroup N] [AddCommGroup P] [Module A M]
-    [Module A N] [Module A P] {f : M →ₗ[A] N} {g : N →ₗ[A] P} (h : Function.Exact f g) :
-    Function.Exact (LinearMap.baseChange B f) (LinearMap.baseChange B g) := by
-  simpa only [LinearMap.baseChange_eq_lTensor] using Module.Flat.lTensor_exact B h
-
-/-- For a flat `A`-algebra `B`, base change commutes with intersections of submodules. -/
+/-- For a flat `A`-algebra `B`, base change commutes with intersections of submodules: write
+`p ⊓ q` as the image of `q.comap p.subtype` and use Mathlib's `Submodule.baseChange_comap`. -/
 @[ega "0 6.1.3" "special case"]
 theorem baseChange_inf {A B N : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [Module.Flat A B] [AddCommGroup N] [Module A N] (p q : Submodule A N) :
     Submodule.baseChange B (p ⊓ q)
       = Submodule.baseChange B p ⊓ Submodule.baseChange B q := by
-  refine le_antisymm (le_inf (baseChange_mono inf_le_left) (baseChange_mono inf_le_right)) ?_
-  rintro x ⟨hxp, hxq⟩
-  rw [← range_subtype_baseChange] at hxp
-  obtain ⟨y, hy⟩ := hxp
-  set g : p →ₗ[A] (N ⧸ q) := q.mkQ ∘ₗ p.subtype with hg
-  have hker : LinearMap.baseChange B g y = 0 := by
-    rw [hg, LinearMap.baseChange_comp, LinearMap.comp_apply, hy]
-    obtain ⟨z, hz⟩ : x ∈ LinearMap.range (LinearMap.baseChange B q.subtype) := by
-      rwa [range_subtype_baseChange]
-    rw [← hz]
-    exact (baseChange_exact (LinearMap.exact_subtype_mkQ q)).apply_apply_eq_zero z
-  obtain ⟨z, hz⟩ := (baseChange_exact (LinearMap.exact_subtype_ker_map g) y).mp hker
-  set h : g.ker →ₗ[A] N := p.subtype ∘ₗ g.ker.subtype with hh
-  have hxh : x = LinearMap.baseChange B h z := by
-    rw [hh, LinearMap.baseChange_comp, LinearMap.comp_apply, hz, hy]
-  have hrange : LinearMap.range h ≤ p ⊓ q := by
-    rintro w ⟨t, rfl⟩
-    have hwq : h t ∈ q := by
-      rw [← Submodule.Quotient.mk_eq_zero q]
-      exact t.property
-    exact ⟨(g.ker.subtype t).property, hwq⟩
-  refine baseChange_mono hrange ?_
-  rw [← range_baseChange, hxh]
-  exact ⟨z, rfl⟩
+  rw [← Submodule.map_comap_subtype p q, Submodule.baseChange_map, Submodule.baseChange_comap,
+    Submodule.map_comap_eq, LinearMap.range_baseChange, Submodule.range_subtype]
 
 end ArtinReesBaseChange

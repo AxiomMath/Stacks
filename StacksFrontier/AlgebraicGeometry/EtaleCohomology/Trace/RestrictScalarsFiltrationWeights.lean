@@ -39,7 +39,7 @@ public theorem charpoly_submatrix_eq_charpoly_toSquareBlock {R : Type*} [CommRin
       ((hre i).1 hi).imp fun _ => Subtype.ext⟩
   have : M.submatrix e e = reindex σ.symm σ.symm (M.toSquareBlock δ t) := by
     ext j j'
-    simp [σ, Matrix.toSquareBlock, Matrix.toSquareBlockProp, Matrix.toBlock]
+    simp [σ, Matrix.toSquareBlock, Matrix.toBlock]
     rfl
   rw [this, charpoly_reindex]
 

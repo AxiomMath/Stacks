@@ -40,8 +40,9 @@ theorem existsUnique_linearEquiv_of_universal (T : Type t) [AddCommMonoid T] [Mo
   let ψ : T →ₗ[R] ⨂[R] i, s i := (ULift.moduleEquiv (R := R)).toLinearMap ∘ₗ ψ'
   have hψx (x : Π i, s i) : ψ (g x) = tprod R x := by
     have := congrArg (fun F : (Π i, s i) →ₘₗ[R] ULift.{t} (⨂[R] i, s i) => F x) hψ'
-    simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_coe] at this
-    simp only [ψ, LinearMap.comp_apply, this, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap] at this
+    simp only [ψ, LinearMap.comp_apply, this, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.apply_symm_apply]
   have hφ : (lift g).compMultilinearMap (tprod R) = g := by
     ext x
     simp only [LinearMap.compMultilinearMap_apply, lift.tprod]
@@ -51,7 +52,7 @@ theorem existsUnique_linearEquiv_of_universal (T : Type t) [AddCommMonoid T] [Mo
     have key := (huniq ((ULift.moduleEquiv (R := R)).symm.toLinearMap ∘ₗ (lift g).comp ψ)
       ?_).trans (huniq ((ULift.moduleEquiv (R := R)).symm.toLinearMap) ?_).symm
     · ext y
-      simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.id_apply,
+      simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.id_apply,
         LinearEquiv.symm_apply_eq, LinearEquiv.apply_symm_apply] using
         congrArg (ULift.moduleEquiv (R := R)) (LinearMap.congr_fun key y)
     · ext x

@@ -187,8 +187,8 @@ theorem map_maximalIdeal_of_isSeparable
     rw [← Ideal.map_pow]
     exact Ideal.map_mk_eq_bot_of_le (I := maximalIdeal S ^ 2) (J := K) le_sup_right
   let e0 : ((S ⧸ K) ⧸ (maximalIdeal S).map qD) ≃ₐ[ResidueField R] ResidueField S := by
-    refine AlgEquiv.ofRingEquiv
-      (f := DoubleQuot.quotQuotEquivQuotOfLE (R := S) (I := K) (J := maximalIdeal S) hK_le_n)
+    refine AlgEquiv.ofCommutes
+      (DoubleQuot.quotQuotEquivQuotOfLE (R := S) (I := K) (J := maximalIdeal S) hK_le_n)
       fun x ↦ ?_
     obtain ⟨r, rfl⟩ := residue_surjective x
     rfl

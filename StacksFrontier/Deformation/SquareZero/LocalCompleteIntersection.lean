@@ -411,7 +411,7 @@ private theorem exists_functional_on_extended_ideal
     apply Subtype.ext
     simp only [LinearEquiv.ofInjective_apply, LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
     rw [hμT, mul_one]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, ← hkey,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, ← hkey,
     LinearEquiv.symm_apply_apply]
   rw [hνT, one_smul]
 
@@ -627,7 +627,7 @@ private theorem exists_extension_of_koszul
       rw [LinearEquiv.symm_apply_eq]
       apply Subtype.ext
       rfl
-    simp only [θ₁, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, h1, h2]
+    simp only [θ₁, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, h1, h2]
     rfl
   -- the solution
   refine ⟨θ₁ ∘ₗ (LinearMap.codRestrict (LinearMap.ker Λ₁) ρ₀R hρ₀mem) ∘ₗ

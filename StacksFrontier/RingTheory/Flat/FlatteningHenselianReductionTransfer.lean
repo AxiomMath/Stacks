@@ -81,14 +81,18 @@ theorem isFlatAtPrimesAbove_iff_of_flat {A : Type u} [CommRing A] [IsLocalRing A
     iff_of_plift_eq (Functor.congr_obj
       (FlatAtPointSituation.flatAtPointFunctor_baseChange.{u, v, max v w, x, v'} T₀
         (Localization.AtPrime q)) R')
-  -- Stacks 05P4 along the identity, to change the module and the `A`-algebra structure
+  -- Stacks 05P4 along the identity, to change the module and the `A`-algebra structure: the
+  -- two `A`-algebra structures on `C_q` have the same structure map
+  have hcomm : ∀ a : A, @algebraMap A (Localization.AtPrime q) _ _
+      (T₀.baseChange (Localization.AtPrime q)).algebraAB a =
+        algebraMap A (Localization.AtPrime q) a := fun a =>
+    (IsScalarTower.algebraMap_apply A (Localization.AtPrime q₀) (Localization.AtPrime q) a).symm
   let f : @AlgHom A (Localization.AtPrime q) (Localization.AtPrime q) _ _ _
       (T₀.baseChange (Localization.AtPrime q)).algebraAB inferInstance :=
-    @AlgHom.mk A (Localization.AtPrime q) (Localization.AtPrime q) _ _ _
-      (T₀.baseChange (Localization.AtPrime q)).algebraAB inferInstance
-      (RingHom.id (Localization.AtPrime q)) (fun a =>
-        (IsScalarTower.algebraMap_apply A (Localization.AtPrime q₀)
-          (Localization.AtPrime q) a).symm)
+    @AlgHom.mk A _ _ _ _ _ (T₀.baseChange (Localization.AtPrime q)).algebraAB _
+      (RingHom.id _) hcomm
+      (@map_smul_of_commutes A _ _ _ _ _ (T₀.baseChange (Localization.AtPrime q)).algebraAB _
+        (RingHom.id _) (map_mul _) hcomm)
   have hX : IsBaseChange (Localization.AtPrime q₀)
       (LocalizedModule.mkLinearMap q₀.primeCompl N₀) :=
     IsLocalizedModule.isBaseChange q₀.primeCompl (Localization.AtPrime q₀) _

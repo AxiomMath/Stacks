@@ -101,17 +101,7 @@ submodule of `⨁_{e ≥ 0} M·Xᵉ` rather than all of it.
 
 universe uR uB uM uS uN
 
--- needed file-scoped: 16 declarations here depend on defeq that ignores transparency, because
--- `reesN`/`reesNfin`/`reesB`/`reesBfin`/`reesS` are semireducible defs whose `Finsupp`/`Subtype`
--- unfoldings the `rw`/`change` steps rely on. Removing this yields errors
--- (`rewrite`/`change` pattern-not-found, unsolved goals) in `reesS_property3`,
--- `shiftEndo_pow_single`, `reesActHom_C_mul_X_pow_single`, `mem_reesB_of_single`,
--- `reesGrading_gradedSMul`, `decompSingleAux`, `reesDecomposition`, `reesSpiece_smul_single`,
--- `reesSmulHom_reesSpiece_single`, `reesComp_reesSpiece_smul`, `reesFinDecomposition`,
--- `reesS_smul_single_of_snd_eq`, `exists_single_mem_reesNfin`,
--- `reesFS_pow_smul_single`, `reesValSum_f_smul` and `exists_eq_mk_single_of_mem_degZeroPart`.
 set_option backward.isDefEq.respectTransparency false
-
 open HomogeneousLocalization LocalizedModule
 
 /-- The additive action of `ℕ` on `ℤ` given by `n +ᵥ z = ↑n + z`. -/

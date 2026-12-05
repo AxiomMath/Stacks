@@ -220,7 +220,7 @@ private theorem flat_quotient_base_change
       Algebra.TensorProduct.tmul_one_eq_one_tmul, Algebra.TensorProduct.comm_tmul]
     rfl
   have : Module.Flat r0 (TensorProduct R r0 S) := Module.Flat.baseChange R r0 S
-  exact Module.Flat.of_linearEquiv (AlgEquiv.ofRingEquiv (f := e) hscalar).toLinearEquiv
+  exact Module.Flat.of_linearEquiv (AlgEquiv.ofCommutes e hscalar).toLinearEquiv
 
 /-- Koszul `H₁`-regularity of a sequence whose quotient is flat over a local base passes to the
 closed fibre. -/
@@ -381,7 +381,7 @@ private theorem flat_doubleQuot_of_flat
   let := (Ideal.quotientMap J (algebraMap R S) (Ideal.map_le_iff_le_comap.mp hIJ)).toAlgebra
   have : Module.Flat (R ⧸ I) (S ⧸ J) := RingHom.flat_algebraMap_iff.mp hflat
   exact Module.Flat.of_linearEquiv
-    (AlgEquiv.ofRingEquiv (f := DoubleQuot.quotQuotEquivQuotOfLE hIJ) fun a => by
+    (AlgEquiv.ofCommutes (DoubleQuot.quotQuotEquivQuotOfLE hIJ) fun a => by
       obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
       rfl).toLinearEquiv
 

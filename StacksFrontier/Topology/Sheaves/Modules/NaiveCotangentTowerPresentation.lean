@@ -412,8 +412,8 @@ theorem formallySmooth_stalk_freeAlgebraSheaf (E : Functor (Opens T)ᵒᵖ (Type
         (freeAlgebraSheaf (Opens.grothendieckTopology T) R E).obj x)) := by
   let := algebraStalk (freeAlgebraSheafCoefficientMap (Opens.grothendieckTopology T) R E).hom x
   refine Algebra.FormallySmooth.of_equiv
-    (A := MvPolynomial _ (ToType (TopCat.Presheaf.stalk R.obj x))) (AlgEquiv.ofRingEquiv
-      (f := (Stacks.Sites.FreeAlgebra.freeAlgebraSheafStalkRingEquiv R E x).symm) fun r ↦ ?_)
+    (A := MvPolynomial _ (ToType (TopCat.Presheaf.stalk R.obj x))) (AlgEquiv.ofCommutes
+      (Stacks.Sites.FreeAlgebra.freeAlgebraSheafStalkRingEquiv R E x).symm fun r ↦ ?_)
   refine (Stacks.Sites.FreeAlgebra.freeAlgebraSheafStalkRingEquiv R E x).injective ?_
   rw [RingEquiv.apply_symm_apply]
   exact (Stacks.Sites.FreeAlgebra.freeAlgebraSheafStalkRingEquiv_coefficientMap R E x r).symm

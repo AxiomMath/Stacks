@@ -199,7 +199,7 @@ private theorem purelyTranscendental_of_isIso_residueFieldMap_comp {Y Y' S : Sch
   let : Algebra K L := φold.hom.toAlgebra
   let : Algebra K L' := φnew.hom.toAlgebra
   let : PurelyTranscendental K L := hPT
-  exact (AlgEquiv.ofRingEquiv (f := (asIso β).commRingCatIsoToRingEquiv)
+  exact (AlgEquiv.ofCommutes (asIso β).commRingCatIsoToRingEquiv
     (fun a => congrArg (fun q : CommRingCat.of K ⟶ CommRingCat.of L' => q.hom a)
       hpath)).purelyTranscendental
 

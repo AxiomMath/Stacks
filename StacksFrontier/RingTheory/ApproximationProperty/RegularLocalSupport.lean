@@ -125,7 +125,7 @@ private theorem ringKrullDim_quotient_succ_le {P P' : Ideal R} [P.IsPrime] (h : 
 /-- In a Noetherian local ring, a strictly larger prime has strictly smaller coheight. -/
 theorem ringKrullDim_quotient_lt_of_lt [IsLocalRing R] [IsNoetherianRing R] {P P' : Ideal R}
     [P.IsPrime] [P'.IsPrime] (h : P < P') : ringKrullDim (R ⧸ P') < ringKrullDim (R ⧸ P) := by
-  obtain ⟨x, hxP', hxP⟩ := IsConcreteLE.exists_of_lt h
+  obtain ⟨x, hxP', hxP⟩ := exists_mem_notMem_of_lt h
   have hle := ringKrullDim_quotient_succ_le h.le hxP hxP'
   have := isLocalRing_quotient (Ideal.IsPrime.ne_top (inferInstance : P'.IsPrime))
   obtain ⟨n, hn⟩ := exists_natCast_eq_ringKrullDim (R ⧸ P')

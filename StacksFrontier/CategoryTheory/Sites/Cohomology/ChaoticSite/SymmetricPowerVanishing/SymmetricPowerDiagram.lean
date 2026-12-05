@@ -638,7 +638,7 @@ lemma exteriorPower_flat (R M : Type*) [CommRing R]
   apply LinearMap.ext
   intro x
   simp only [LinearMap.comp_apply, LinearMap.id_apply,
-    LinearEquiv.coe_coe, Submodule.subtype_apply, DirectSum.decomposeLinearEquiv_apply_coe]
+    LinearEquiv.coe_toLinearMap, Submodule.subtype_apply, DirectSum.decomposeLinearEquiv_apply_coe]
   simp
 
 /-- Every symmetric power of a flat module is flat. -/

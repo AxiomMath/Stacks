@@ -368,12 +368,11 @@ theorem smoothAt_of_mem_support_complementaryCurveIdeal
       I.subscheme.Γevaluation y).hom.toAlgebra
   have hsepY : Algebra.IsTranscendentalSeparable k (I.subscheme.residueField y) :=
     Algebra.IsTranscendentalSeparable.of_algEquiv
-      { __ := RingEquiv.ofBijective (I.subschemeι.residueFieldMap y).hom
-          (bijective_residueFieldMap_of_isClosedImmersion I.subschemeι y)
-        commutes' := fun r => by
-          simp only [algX, algY, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp,
-            RingHom.coe_comp, Function.comp_apply, Scheme.Hom.comp_appTop]
-          exact Scheme.Γevaluation_naturality_apply I.subschemeι y _ }
+      (AlgEquiv.ofCommutes (RingEquiv.ofBijective (I.subschemeι.residueFieldMap y).hom
+          (bijective_residueFieldMap_of_isClosedImmersion I.subschemeι y)) fun r => by
+        simp only [algX, algY, RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp,
+          RingHom.coe_comp, Function.comp_apply, Scheme.Hom.comp_appTop]
+        exact Scheme.Γevaluation_naturality_apply I.subschemeι y _)
   exact (smoothAt_iff_isRegularLocalRing_stalk (I.subschemeι ≫ (X ↘ Spec (.of k))) y
     hsepY).mpr (IsRegularLocalRing.of_ringEquiv e)
 

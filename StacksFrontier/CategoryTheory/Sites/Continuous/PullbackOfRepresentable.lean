@@ -17,8 +17,8 @@ sheaves; with fixed concrete constructions the faithful rendering is a canonical
 -/
 
 @[expose] public section
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
 universe v u₁ u₂

@@ -154,7 +154,7 @@ theorem injective_localizedMap_iff_exists_span_eq_top
     have hrange : Set.range (fun i => e.symm (bN i)) =
         (e.symm : LocalizedModule S (Fin r → R) → LocalizedModule S M) '' Set.range bN :=
       Set.range_comp _ _
-    rw [hrange, ← LinearEquiv.coe_coe, ← Submodule.map_span, bN.span_eq, Submodule.map_top]
+    rw [hrange, ← LinearEquiv.coe_toLinearMap, ← Submodule.map_span, bN.span_eq, Submodule.map_top]
     exact e.symm.range
   · rintro ⟨g, hg⟩
     set ψ := Fintype.linearCombination (Localization S) g with hψdef

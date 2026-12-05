@@ -196,8 +196,8 @@ omit [IsTopologicalGroup G] in
 public theorem map_trivializationMatrix_mulVec (n : ℕ) (g : G) (v : (V n).obj.obj.obj.V) :
     (trivializationMatrix V T c hc g).map (PadicInt.toZModPow (n + 1)) *ᵥ c n v =
       c n (((V n).obj.obj.obj.ρ g).asHom.hom v) := by
-  rw [map_trivializationMatrix, ← Matrix.toLin'_apply, Matrix.toLin'_toMatrix',
-    trivializationLinearMap_apply, AddEquiv.symm_apply_apply]
+  rw [map_trivializationMatrix, LinearMap.toMatrix'_mulVec, trivializationLinearMap_apply,
+    AddEquiv.symm_apply_apply]
 
 /-- `g ↦ ρ(g)` as a monoid homomorphism to matrices. -/
 public def trivializationMatrixHom : G →* Matrix (Fin r) (Fin r) ℤ_[ℓ] where

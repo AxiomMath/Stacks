@@ -308,7 +308,7 @@ def subschemeStalkQuotAlgEquiv (D : W.IdealSheafData) (z : D.subscheme) :
   letI : Algebra k (D.subscheme.presheaf.stalk z) :=
     ((D.subscheme.presheaf.germ ⊤ z trivial).hom.comp
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (D.subschemeι ≫ q).appTop).hom).toAlgebra
-  AlgEquiv.ofRingEquiv (f := IdealSheafData.subschemeStalkQuotEquiv D z) fun a => by
+  AlgEquiv.ofCommutes (IdealSheafData.subschemeStalkQuotEquiv D z) fun a => by
     rw [show (algebraMap k (W.presheaf.stalk (D.subschemeι z) ⧸
         IdealSheafData.stalk D (D.subschemeι z))) a
       = Ideal.Quotient.mk _ (algebraMap k (W.presheaf.stalk (D.subschemeι z)) a) from rfl,

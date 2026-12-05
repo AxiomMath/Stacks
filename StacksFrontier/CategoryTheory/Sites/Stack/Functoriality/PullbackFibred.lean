@@ -38,7 +38,10 @@ is needed.
 
 Every element of `R` has `𝒟`-component an `eqToHom`, hence an isomorphism, so `p_pp` inverts `R`
 and `Localization.Construction.lift` produces `p_p` with `p_pp = Q ⋙ p_p` — this is Categories
-04VK of the source, and it is how `u_p 𝒮` is regarded as a category over `𝒟`.
+04VK of the source, and it is how `u_p 𝒮` is regarded as a category over `𝒟`. Mathlib keeps the
+construction opaque, so `p_p(Q(X)) = X.left` holds only propositionally (`pullbackProj_obj`); on
+morphisms the compatibility is the equality of arrows `pullbackProj_map`, or equivalently the
+statement `isHomLift_Q_map` that `Q(f)` lies over `f.left`.
 
 Fibredness is `Functor.IsFibered`, as elsewhere in the tree (Stacks 04WB). By
 `Functor.IsFibered.of_exists_isStronglyCartesian` it suffices to produce, for each object of
@@ -77,8 +80,6 @@ universes of a functor's source and target. The general helper
 -/
 
 @[expose] public section
-
-set_option backward.isDefEq.respectTransparency false
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
@@ -158,11 +159,20 @@ lemma pullbackProj_obj (X : Comma (𝟭 𝒟) (p ⋙ u)) :
     (pullbackProj p u).obj ((idBaseStronglyCartesian p u).Q.obj X) = X.left :=
   Functor.congr_obj (pullbackProj_fac p u) X
 
-/-- `p_p` sends the image of a morphism `f` of `u_pp 𝒮` in `u_p 𝒮` to `f.left`. -/
+/-- `p_p` sends the image of a morphism `f` of `u_pp 𝒮` in `u_p 𝒮` to `f.left`. The two morphisms
+have equal sources and equal targets by `pullbackProj_obj`, which are not definitionally equal
+since the localization is opaque, so this is an equality of arrows; `isHomLift_Q_map` says the
+same in the language of fibred categories. -/
 @[simp]
 lemma pullbackProj_map {X Y : Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) :
-    (pullbackProj p u).map ((idBaseStronglyCartesian p u).Q.map f) = f.left := by
-  simpa using Functor.congr_hom (pullbackProj_fac p u) f
+    Arrow.mk ((pullbackProj p u).map ((idBaseStronglyCartesian p u).Q.map f)) = Arrow.mk f.left :=
+  congrArg (fun F ↦ Arrow.mk (F.map f)) (pullbackProj_fac p u)
+
+/-- The image `Q(f)` in `u_p 𝒮` of a morphism `f` of `u_pp 𝒮` lies over `f.left`. -/
+instance isHomLift_Q_map {X Y : Comma (𝟭 𝒟) (p ⋙ u)} (f : X ⟶ Y) :
+    (pullbackProj p u).IsHomLift f.left ((idBaseStronglyCartesian p u).Q.map f) := by
+  obtain ⟨hX, hY, h⟩ := (Arrow.mk_eq_mk_iff _ _).1 (pullbackProj_map p u f)
+  exact IsHomLift.of_fac' _ _ _ hX hY h
 
 /-- The morphism `(id_U, β, id_x) : (U, φ ∘ β : V' ⟶ u(U), x) ⟶ (U, φ : V ⟶ u(U), x)` of
 `u_pp 𝒮` reindexing the `𝒟`-component of an object along `β : V' ⟶ V`. -/
@@ -182,17 +192,24 @@ lemma baseChangeHom_left (X : Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' 
 lemma baseChangeHom_right (X : Comma (𝟭 𝒟) (p ⋙ u)) {V' : 𝒟} (β : V' ⟶ X.left) :
     (baseChangeHom p u X β).right = 𝟙 X.right := rfl
 
-/-- Applying `p_p` to `Q(s) ≫ χ = Q(f)` gives `s.left ≫ p_p(χ) = f.left`. -/
+/-- Applying `p_p` to `Q(s) ≫ χ = Q(f)` gives `s.left ≫ g = f.left`, where `g` is the morphism
+of `𝒟` that `χ` lies over. -/
 private theorem left_comp_pullbackProj_map {X Y Z : Comma (𝟭 𝒟) (p ⋙ u)} {s : X ⟶ Y} {f : X ⟶ Z}
     {χ : (idBaseStronglyCartesian p u).Q.obj Y ⟶ (idBaseStronglyCartesian p u).Q.obj Z}
+    {g : Y.left ⟶ Z.left} [(pullbackProj p u).IsHomLift g χ]
     (h : (idBaseStronglyCartesian p u).Q.map s ≫ χ = (idBaseStronglyCartesian p u).Q.map f) :
-    s.left ≫ (pullbackProj p u).map χ = f.left := by
-  simpa using congrArg (pullbackProj p u).map h
+    s.left ≫ g = f.left := by
+  have : (pullbackProj p u).IsHomLift (s.left ≫ g) ((idBaseStronglyCartesian p u).Q.map f) := by
+    rw [← h]
+    infer_instance
+  exact (IsHomLift.fac (pullbackProj p u) (s.left ≫ g)
+    ((idBaseStronglyCartesian p u).Q.map f)).trans
+      (IsHomLift.fac (pullbackProj p u) f.left ((idBaseStronglyCartesian p u).Q.map f)).symm
 
 /-- Every object of `u_p 𝒮` is the image of an object of `u_pp 𝒮`. -/
 private theorem exists_Q_obj_eq (a : pullbackLocalization p u) :
     ∃ X, (idBaseStronglyCartesian p u).Q.obj X = a :=
-  ⟨_, (Localization.Construction.objEquiv (idBaseStronglyCartesian p u)).apply_symm_apply a⟩
+  ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ a⟩
 
 section
 
@@ -228,8 +245,9 @@ lemma hom_ext_of_baseChange
     (idBaseStronglyCartesian p u).Q (idBaseStronglyCartesian p u) χ₁ χ₂
   have : IsIso ((idBaseStronglyCartesian p u).Q.map σ) :=
     Localization.inverts _ (idBaseStronglyCartesian p u) _ hσ
-  have hl : h₁.left = h₂.left := by
-    rw [← left_comp_pullbackProj_map p u e₁, ← left_comp_pullbackProj_map p u e₂, hmap]
+  have hl : h₁.left = h₂.left := (Arrow.mk_inj _ _).1 <| by
+    rw [← pullbackProj_map p u h₁, ← pullbackProj_map p u h₂, ← e₁, ← e₂, Functor.map_comp,
+      Functor.map_comp, hmap]
   have hQ : (idBaseStronglyCartesian p u).Q.map (h₁ ≫ baseChangeHom p u X β) =
       (idBaseStronglyCartesian p u).Q.map (h₂ ≫ baseChangeHom p u X β) := by
     rw [Functor.map_comp, Functor.map_comp, ← e₁, ← e₂, Category.assoc, Category.assoc, hcomp]
@@ -257,18 +275,13 @@ lemma isStronglyCartesian_Q_baseChangeHom
     (pullbackProj p u).IsStronglyCartesian β
       ((idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β)) := by
   have := hasRightCalculusOfFractions_idBaseStronglyCartesian p u hu
-  have hlift : (pullbackProj p u).IsHomLift β
-      ((idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β)) :=
-    IsHomLift.of_fac' (pullbackProj p u) β _
-      (pullbackProj_obj p u (Comma.mk V' X.right (β ≫ X.hom))) (pullbackProj_obj p u X) (by simp)
-  refine { toIsHomLift := hlift, universal_property' := ?_ }
+  refine { toIsHomLift := isHomLift_Q_map p u (baseChangeHom p u X β), universal_property' := ?_ }
   intro a' g φ' hφ'
   obtain ⟨Z, rfl⟩ := exists_Q_obj_eq p u a'
-  -- `g ≫ β` is the image of `φ'` in `𝒟`.
-  have hφ'eq : g ≫ β = (pullbackProj p u).map φ' :=
-    IsHomLift.eq_of_isHomLift (pullbackProj p u)
-      (a := (idBaseStronglyCartesian p u).Q.obj Z)
-      (b := (idBaseStronglyCartesian p u).Q.obj X) (g ≫ β) φ'
+  -- `g` is, up to `pullbackProj_obj`, an arrow `g₀ : Z.left ⟶ V'`, and `φ'` lies over `g₀ ≫ β`.
+  obtain ⟨g₀, rfl⟩ : ∃ g₀ : Z.left ⟶ V', eqToHom (pullbackProj_obj p u Z) ≫ g₀ = g :=
+    ⟨eqToHom (pullbackProj_obj p u Z).symm ≫ g, by simp⟩
+  have : (pullbackProj p u).IsHomLift (g₀ ≫ β) φ' := by simpa using hφ'
   -- Write `φ'` as a right fraction.
   obtain ⟨ϕ, hϕ⟩ := Localization.exists_rightFraction
     (idBaseStronglyCartesian p u).Q (idBaseStronglyCartesian p u) φ'
@@ -277,17 +290,17 @@ lemma isStronglyCartesian_Q_baseChangeHom
     rw [hϕ]
     exact MorphismProperty.RightFraction.map_s_comp_map ϕ _ _
   obtain ⟨⟨hsl, hsleft⟩, -⟩ := ϕ.hs
-  have hstar : eqToHom hsl ≫ g ≫ β = ϕ.f.left := by
-    rw [hφ'eq, ← hsleft]
-    simpa using congrArg (pullbackProj p u).map hϕs
+  have hstar : eqToHom hsl ≫ g₀ ≫ β = ϕ.f.left := by
+    rw [← hsleft]
+    exact left_comp_pullbackProj_map p u hϕs
   -- The numerator of the lift.
   obtain ⟨χ₂, hχ₂left, hχ₂right⟩ :
       ∃ χ₂ : ϕ.X' ⟶ Comma.mk V' X.right (β ≫ X.hom),
-        χ₂.left = eqToHom hsl ≫ g ∧ χ₂.right = ϕ.f.right := by
-    have hst : (eqToHom hsl ≫ g) ≫ β = ϕ.f.left := by rw [Category.assoc]; exact hstar
-    refine ⟨⟨eqToHom hsl ≫ g, ϕ.f.right, ?_⟩, rfl, rfl⟩
-    calc (𝟭 𝒟).map (eqToHom hsl ≫ g) ≫ (Comma.mk V' X.right (β ≫ X.hom)).hom
-        = ((eqToHom hsl ≫ g) ≫ β) ≫ X.hom := by simp
+        χ₂.left = eqToHom hsl ≫ g₀ ∧ χ₂.right = ϕ.f.right := by
+    have hst : (eqToHom hsl ≫ g₀) ≫ β = ϕ.f.left := by rw [Category.assoc]; exact hstar
+    refine ⟨⟨eqToHom hsl ≫ g₀, ϕ.f.right, ?_⟩, rfl, rfl⟩
+    calc (𝟭 𝒟).map (eqToHom hsl ≫ g₀) ≫ (Comma.mk V' X.right (β ≫ X.hom)).hom
+        = ((eqToHom hsl ≫ g₀) ≫ β) ≫ X.hom := by simp
       _ = ϕ.f.left ≫ X.hom := by rw [hst]
       _ = ϕ.X'.hom ≫ (p ⋙ u).map ϕ.f.right := ϕ.f.w
   have hχ₂f₀ : χ₂ ≫ baseChangeHom p u X β = ϕ.f := by
@@ -302,21 +315,26 @@ lemma isStronglyCartesian_Q_baseChangeHom
       (MorphismProperty.RightFraction.mk ϕ.s ϕ.hs χ₂) _ (Localization.inverts _ _)⟩
   have : IsIso ((idBaseStronglyCartesian p u).Q.map ϕ.s) :=
     Localization.inverts _ (idBaseStronglyCartesian p u) _ ϕ.hs
-  have hgχ : (pullbackProj p u).map χ = g := by
-    have d := left_comp_pullbackProj_map p u hχs
-    rw [hsleft, hχ₂left] at d
-    simpa using congrArg (eqToHom hsl.symm ≫ ·) d
+  -- `χ = Q(ϕ.s)⁻¹ ≫ Q(χ₂)` lies over `(eqToHom hsl)⁻¹ ≫ χ₂.left = g₀`.
+  have hgχ : (pullbackProj p u).IsHomLift g₀ χ := by
+    have : (pullbackProj p u).IsHomLift (eqToHom hsl)
+        ((idBaseStronglyCartesian p u).Q.map ϕ.s) := by
+      rw [← hsleft]
+      infer_instance
+    have : (pullbackProj p u).IsHomLift (inv (eqToHom hsl) ≫ χ₂.left)
+        (inv ((idBaseStronglyCartesian p u).Q.map ϕ.s) ≫ (idBaseStronglyCartesian p u).Q.map χ₂) :=
+      inferInstance
+    rwa [← hχs, IsIso.inv_hom_id_assoc, hχ₂left, IsIso.inv_hom_id_assoc] at this
   have hχf : χ ≫ (idBaseStronglyCartesian p u).Q.map (baseChangeHom p u X β) = φ' := by
     rw [← cancel_epi ((idBaseStronglyCartesian p u).Q.map ϕ.s), hϕs, ← Category.assoc, hχs,
       ← Functor.map_comp, hχ₂f₀]
-  refine ⟨χ, ⟨IsHomLift.of_fac' (pullbackProj p u) g χ rfl
-      (pullbackProj_obj p u (Comma.mk V' X.right (β ≫ X.hom))) (by simp [hgχ]), hχf⟩, ?_⟩
+  refine ⟨χ, ⟨(IsHomLift.lift_eqToHom_comp_iff (pullbackProj p u) _ _ _).2 hgχ, hχf⟩, ?_⟩
   rintro y ⟨hy1, hy2⟩
-  have h1 : g = (pullbackProj p u).map y :=
-    IsHomLift.eq_of_isHomLift (pullbackProj p u)
-      (a := (idBaseStronglyCartesian p u).Q.obj Z)
-      (b := (idBaseStronglyCartesian p u).Q.obj (Comma.mk V' X.right (β ≫ X.hom))) g y
-  exact hom_ext_of_baseChange p u hu β y χ (by rw [← h1, hgχ]) (by rw [hy2, hχf])
+  have : (pullbackProj p u).IsHomLift g₀ y :=
+    (IsHomLift.lift_eqToHom_comp_iff (pullbackProj p u) _ _ _).1 hy1
+  exact hom_ext_of_baseChange p u hu β y χ
+    ((IsHomLift.fac' (pullbackProj p u) g₀ y).trans (IsHomLift.fac' (pullbackProj p u) g₀ χ).symm)
+    (by rw [hy2, hχf])
 
 /-- **`u_p 𝒮` is a fibred category over `𝒟`** (Stacks 04WG). Let `u : 𝒞 ⥤ 𝒟` be a functor, let
 `p : 𝒮 ⥤ 𝒞` be a fibred category, assume `𝒞` has nonempty finite limits and that `u` commutes
@@ -329,9 +347,10 @@ theorem isFibered_pullbackProj
     (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
       Limits.PreservesLimitsOfShape J u) :
     (pullbackProj p u).IsFibered := by
-  refine Functor.IsFibered.of_exists_isStronglyCartesian fun a V' β => ?_
+  refine Functor.IsFibered.of_exists_isStronglyCartesian fun a V' => ?_
   obtain ⟨X, rfl⟩ := exists_Q_obj_eq p u a
-  exact ⟨_, _, isStronglyCartesian_Q_baseChangeHom p u hu X β⟩
+  rw [pullbackProj_obj p u X]
+  exact fun β ↦ ⟨_, _, isStronglyCartesian_Q_baseChangeHom p u hu X β⟩
 
 end
 

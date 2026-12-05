@@ -78,9 +78,9 @@ traces. -/
 public theorem trace_pow_eq_of_matrix_charpoly_eq {L : Type*} [Field L] {n m : Type*} [Fintype n]
     [DecidableEq n] [Fintype m] [DecidableEq m] (A : Matrix n n L) (B : Matrix m m L)
     (h : A.charpoly = B.charpoly) (k : ℕ) : (A ^ k).trace = (B ^ k).trace := by
-  have h' := trace_pow_eq_of_charpoly_eq (Matrix.toLin' A) B
-    ((Matrix.charpoly_toLin' A).trans h) k
-  rwa [← Matrix.toLin'_pow, Matrix.trace_toLin'_eq] at h'
+  have h' := trace_pow_eq_of_charpoly_eq A.mulVecLin B
+    ((Matrix.charpoly_mulVecLin A).trans h) k
+  rwa [← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq] at h'
 
 /-- **The characteristic polynomial of a power is a function of the characteristic polynomial**:
 over a field `L` of characteristic zero, if `A` has characteristic polynomial `Q.map φ` for a monic
@@ -150,9 +150,10 @@ public theorem norm_eq_one_of_conj_pow {Fr : P → G} {Fr' : P' → G'} (φ : G'
     {r : ℕ} {ρ : G →* GL (Fin r) K} (h : HasDeligneConclusions Fr p ι ρ) (y' : P') (z : ℂ)
     (hz : (((ρ.comp φ (Fr' y') : GL (Fin r) K) : Matrix (Fin r) (Fin r) K).charpoly.map
       ι).IsRoot z) : ‖z‖ = 1 := by
-  rw [charpoly_comp_of_conj_pow φ π e hFr ρ y', ← Matrix.charpoly_toLin', Matrix.toLin'_pow] at hz
+  rw [charpoly_comp_of_conj_pow φ π e hFr ρ y', ← Matrix.charpoly_mulVecLin,
+    Matrix.mulVecLin_pow] at hz
   obtain ⟨w, hw, rfl⟩ := exists_isRoot_charpoly_map_pow_eq ι _ (he y') hz
-  rw [Matrix.charpoly_toLin'] at hw
+  rw [Matrix.charpoly_mulVecLin] at hw
   rw [norm_pow, h.norm_eq_one (π y') w hw, one_pow]
 
 /-- **The conclusions of Deligne's conjecture restrict along a map carrying Frobenius elements to

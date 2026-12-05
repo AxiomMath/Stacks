@@ -204,7 +204,6 @@ add_to_sga "6 0 4.4" "partial" Algebra.Extension.CotangentSpace
 add_to_sga "6 0 4.4" "partial" Algebra.Extension.cotangentComplex_mk
 add_to_sga "6 0 4.4" "Kernel J of C = A[T] → B" Algebra.Generators.ker
 add_to_sga "6 0 4.4" "partial" Algebra.instFormallySmoothMvPolynomial
-add_to_sga "6 0 4.4" "partial" Algebra.mvPolynomial
 add_to_sga "6 0 4.4" "special case" MvPolynomial
 add_to_sga "6 I 1.1.3" "partial" CategoryTheory.Functor.Additive
 add_to_sga "6 I 1.1.3" "partial" CategoryTheory.Functor.IsTriangulated
@@ -658,7 +657,7 @@ add_to_sga "6 XII 4.1" "(1)" AlgebraicGeometry.Flat.instSndScheme
 add_to_sga "6 XII 4.2" "partial" LinearMap.tensorEqLocusEquiv
 add_to_sga "6 XII 4.2" "partial" Module.Flat.eqLocus_lTensor_eq
 add_to_sga "6 XIII 1.7" Polynomial.preHilbertPoly
-add_to_sga "6 XIII 1.7" "partial" Polynomial.preHilbertPoly_eq_choose_sub_add
+add_to_sga "6 XIII 1.7" "partial" Polynomial.preHilbertPoly_eq_choose_add_sub
 add_to_sga "6 XIII 2.2" AlgebraicGeometry.IsIntegral
 add_to_sga "6 XIII 2.2" IsAlgClosed
 add_to_sga "6 XIII 6.13" "more general" Ring.choose_neg

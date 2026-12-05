@@ -280,7 +280,7 @@ theorem exists_isOpen_restrictToSubset_eq (F : X.Sheaf (Type u)) {Z : Set X} (hZ
   obtain ⟨z, hz⟩ := Set.mem_iUnion.1 (hVcover w.val.property)
   have hzVo : (w.val.val : X) ∈ Vo z := hz
   rw [restrictToSubset_val,
-    ← F.presheaf.germ_res_apply (Opens.leSupr Vo z) w.val.val hzVo g, hg z,
+    ← F.presheaf.germ_res_apply (Opens.leISup Vo z) w.val.val hzVo g, hg z,
     F.presheaf.germ_res_apply (homOfLE (hVoU z)) w.val.val hzVo (s z)]
   exact (hs z w.val.val w.val.property (hVoU z hzVo)).symm
 

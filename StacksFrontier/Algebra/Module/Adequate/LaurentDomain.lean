@@ -127,7 +127,7 @@ private lemma laurentCounit_tmul_T (B : Type ur) [CommRing B]
     (M : Type um) [AddCommGroup M] [Module B M] (k : ℤ) (m : M) :
     laurentCounit B M ((LaurentPolynomial.T k : LaurentPolynomial B) ⊗ₜ[B] m) = m := by
   simp only [laurentCounit, LinearMap.coe_comp, Finsupp.coe_lsum, Finsupp.sum, LinearMap.id_coe,
-    id_eq, LinearEquiv.coe_coe, Function.comp_apply, laurentTensorCoefficients_tmul,
+    id_eq, LinearEquiv.coe_toLinearMap, Function.comp_apply, laurentTensorCoefficients_tmul,
     LaurentPolynomial.T_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
     Finsupp.mem_support_iff, ↓reduceIte, ne_eq, ite_eq_left_iff, not_not]
   intro hm

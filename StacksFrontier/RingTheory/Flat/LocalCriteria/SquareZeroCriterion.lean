@@ -215,7 +215,7 @@ theorem rTensor_subtype_baseChange_inj
     | add a b ha hb => rw [tmul_add, map_add, map_add, ha, hb]
     | tmul a m =>
       simp only [hL, hRgt, LinearMap.coe_comp, LinearMap.restrictScalars_apply,
-        Function.comp_apply, LinearEquiv.coe_coe, cb,
+        Function.comp_apply, LinearEquiv.coe_toLinearMap, cb,
         TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
         LinearMap.rTensor_tmul, Submodule.coe_subtype, TensorProduct.lid_tmul]
       rw [TensorProduct.smul_tmul']
@@ -408,7 +408,7 @@ theorem htor_rTensor_subtype_injective
     apply TensorProduct.ext'
     intro j m
     simp only [LinearMap.coe_comp, LinearMap.restrictScalars_apply, Function.comp_apply,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     have hΘsymm : Θ.symm (j ⊗ₜ[R] m) = j ⊗ₜ[S] qN (1 ⊗ₜ[R] m) := by
       simp only [Θ, LinearEquiv.trans_symm, LinearEquiv.trans_apply, cb,
         TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,

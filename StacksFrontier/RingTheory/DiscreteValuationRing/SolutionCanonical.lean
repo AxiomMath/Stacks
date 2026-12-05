@@ -130,7 +130,7 @@ theorem eL₁_algebraMap_eq (b : B) :
 
 /-- The identification of `L₁` with the reduced compositum, as an isomorphism of `B`-algebras. -/
 noncomputable def algEquivReducedCompositum : D.L₁ ≃ₐ[B] reducedCompositum K L K₁ :=
-  AlgEquiv.ofRingEquiv (f := D.eL₁.toRingEquiv) D.eL₁_algebraMap_eq
+  AlgEquiv.ofCommutes D.eL₁.toRingEquiv D.eL₁_algebraMap_eq
 
 /-- `algEquivReducedCompositum` agrees with `eL₁` as a function. -/
 @[simp]

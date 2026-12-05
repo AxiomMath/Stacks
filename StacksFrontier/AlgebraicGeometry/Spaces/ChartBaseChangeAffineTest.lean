@@ -422,8 +422,8 @@ def chartRingTestAlgEquiv (α : V.obj.left ⟶ Y₀)
     simp only [Algebra.algebraMap_self_apply]
     rw [AlgebraicGeometry.algEquivTensorAppTopOfIsPullback_tmul hsq hf hg hu hv, map_one, mul_one]
     rfl
-  exact AlgEquiv.ofRingEquiv
-    (f := (AlgebraicGeometry.algEquivTensorAppTopOfIsPullback hsq hf hg hu hv).symm.toRingEquiv)
+  exact AlgEquiv.ofCommutes
+    (AlgebraicGeometry.algEquivTensorAppTopOfIsPullback hsq hf hg hu hv).symm.toRingEquiv
     fun b =>
       (AlgebraicGeometry.algEquivTensorAppTopOfIsPullback hsq hf hg hu hv).symm_apply_eq.2
         (key b).symm

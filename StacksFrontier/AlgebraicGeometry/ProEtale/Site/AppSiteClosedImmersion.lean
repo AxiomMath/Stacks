@@ -188,7 +188,7 @@ public noncomputable def pushoutSurjectiveAdj :
       Under.map (CommRingCat.ofHom φ) :=
   ((Under.mapPushoutAdj
       (CommRingCat.ofHom (Ideal.Quotient.mk (RingHom.ker φ)))).comp
-    (Under.mapIso (kerQuotIso φ hφ)).symm.toAdjunction).ofNatIsoRight
+    (Under.mapIso (kerQuotIso φ hφ)).toAdjunction).ofNatIsoRight
     (eqToIso (map_kerQuotIso_comp φ hφ))
 
 /-- Extension of scalars along a surjection is extension of scalars along the quotient by its

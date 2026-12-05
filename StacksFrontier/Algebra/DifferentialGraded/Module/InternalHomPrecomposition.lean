@@ -136,7 +136,7 @@ theorem precompLinearMap_apply_grading (n : ℤ) (g : HN.module.grading n) :
       (precompGraded f HN HM n g : HM.module.M) := by
   have hdec : DirectSum.decomposeLinearEquiv HN.module.grading (g : HN.module.M) =
       DirectSum.lof R ℤ (fun i => HN.module.grading i) n g := by simp
-  simp only [precompLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe, hdec,
+  simp only [precompLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hdec,
     DirectSum.toModule_lof, Submodule.coe_subtype]
 
 /-- `precompLinearMap` sends `x` to `y` as soon as the homogeneous map attached to `y` is the

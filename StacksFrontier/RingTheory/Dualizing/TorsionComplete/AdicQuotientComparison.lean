@@ -456,6 +456,8 @@ private theorem idealPowerQuotientMap_comp_map (I : Ideal R) (n : ℕ) :
   have hnat := AdicCompletionTor.singleExtendIso.inv.naturality
     (NoetherianAdicCompletion.quotientFactor hle)
   have hmkQ := NoetherianAdicCompletion.mkQ_comp_quotientFactor hle
+  -- `idealPowerQuotientMap I (n + 1)` is itself a composite: reassociate before unfolding it.
+  refine (Category.assoc _ _ _).trans ?_
   change (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).map
         (ModuleCat.ofHom (I ^ (n + 1 + 1)).mkQ) ≫
       DerivedCategory.Q.map (AdicCompletionTor.singleExtendIso.inv.app _) ≫

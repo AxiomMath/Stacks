@@ -5,7 +5,7 @@ public import StacksFrontier.AlgebraicGeometry.CoherenceCriteria.Basic
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeFiniteness
 public import StacksFrontier.Topology.Sheaves.Modules.FiniteType
 public import StacksFrontier.AlgebraicGeometry.FormalGeometry.CoherentAdicSystem.ModuleTower
-import StacksFrontier.AlgebraicGeometry.InternalHomTilde.Basic
+public import StacksFrontier.AlgebraicGeometry.InternalHomTilde.Basic
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!

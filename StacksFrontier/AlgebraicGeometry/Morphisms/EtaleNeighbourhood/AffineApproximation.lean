@@ -356,7 +356,7 @@ private lemma isStandardSyntomic_specMap_algebraMap
       eR.symm.bijective
   have hbase : Algebra.IsRelativeGlobalCompleteIntersection Γ(S₀, ⊤) T :=
     Algebra.IsRelativeGlobalCompleteIntersection.baseChange R₀ T Γ(S₀, ⊤) T
-  let eA : Γ(X₀, ⊤) ≃ₐ[Γ(S₀, ⊤)] T := AlgEquiv.ofRingEquiv (f := eT) (by
+  let eA : Γ(X₀, ⊤) ≃ₐ[Γ(S₀, ⊤)] T := AlgEquiv.ofCommutes eT (by
     intro x
     change (eT.toRingHom.comp f₀'.appTop.hom) x =
       (α₀T.hom.comp eR.toRingHom) x

@@ -176,7 +176,7 @@ private lemma torsionBy_coe_submodule (q : Submodule A M) (a : A) :
 private lemma map_torsionBy (e : M ≃ₗ[A] N) (a : A) :
     Submodule.map (e : M →ₗ[A] N) (Submodule.torsionBy A M a) = Submodule.torsionBy A N a := by
   ext y
-  simp only [Submodule.mem_map, Submodule.mem_torsionBy_iff, LinearEquiv.coe_coe]
+  simp only [Submodule.mem_map, Submodule.mem_torsionBy_iff, LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨x, hx, rfl⟩
     rw [← LinearEquiv.map_smul, hx, map_zero]
@@ -188,7 +188,7 @@ private lemma map_torsionBy (e : M ≃ₗ[A] N) (a : A) :
 private lemma map_torsion (e : M ≃ₗ[A] N) :
     Submodule.map (e : M →ₗ[A] N) (Submodule.torsion A M) = Submodule.torsion A N := by
   ext y
-  simp only [Submodule.mem_map, Submodule.mem_torsion_iff, LinearEquiv.coe_coe]
+  simp only [Submodule.mem_map, Submodule.mem_torsion_iff, LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨x, ⟨a, ha⟩, rfl⟩
     exact ⟨a, by rw [Submonoid.smul_def, ← LinearEquiv.map_smul, ← Submonoid.smul_def, ha,

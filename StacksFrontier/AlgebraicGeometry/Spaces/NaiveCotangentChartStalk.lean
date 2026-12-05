@@ -55,7 +55,7 @@ theorem ind_etale_of_ringEquiv {R B B' : Type u} [CommRing R] [CommRing B] [Comm
     letI := φ'.toAlgebra; (CommAlgCat.etale.{u} R).ind.{u} (CommAlgCat.of R B') := by
   let := φ.toAlgebra
   let := φ'.toAlgebra
-  let e' : B ≃ₐ[R] B' := { e with commutes' := he }
+  let e' : B ≃ₐ[R] B' := AlgEquiv.ofCommutes e he
   exact ((CommAlgCat.etale.{u} R).ind.{u}).prop_of_iso (CommAlgCat.isoMk e') h
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)

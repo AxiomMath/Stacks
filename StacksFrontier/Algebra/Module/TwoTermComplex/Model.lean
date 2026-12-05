@@ -74,7 +74,8 @@ theorem of_linearEquiv (h : IsComparisonSquare δ d φ₀ φ₁) {D₀ D₁ : Ty
     obtain ⟨c, rfl⟩ := e₀.surjective c
     have := h.exact (k, c)
     simp only [LinearMap.coprod_apply, LinearMap.neg_apply, LinearMap.coe_comp,
-      LinearEquiv.coe_coe, Function.comp_apply, Set.mem_range, LinearMap.prod_apply] at this ⊢
+      LinearEquiv.coe_toLinearMap, Function.comp_apply, Set.mem_range,
+      LinearMap.prod_apply] at this ⊢
     rw [← hd', ← map_neg, ← map_add, LinearEquiv.map_eq_zero_iff, this]
     simp
   · intro y
@@ -82,7 +83,7 @@ theorem of_linearEquiv (h : IsComparisonSquare δ d φ₀ φ₁) {D₀ D₁ : Ty
     obtain ⟨⟨k, c⟩, hkc⟩ := h.surjective y
     refine ⟨(k, e₀ c), ?_⟩
     simp only [LinearMap.coprod_apply, LinearMap.neg_apply, LinearMap.coe_comp,
-      LinearEquiv.coe_coe, Function.comp_apply] at hkc ⊢
+      LinearEquiv.coe_toLinearMap, Function.comp_apply] at hkc ⊢
     rw [← hd', ← map_neg, ← map_add, hkc]
 
 end IsComparisonSquare

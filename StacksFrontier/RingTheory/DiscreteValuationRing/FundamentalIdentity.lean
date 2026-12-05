@@ -41,10 +41,7 @@ theorem ramificationIdx_mul_inertiaDeg_eq_finrank [IsLocalHom (algebraMap A B)]
     [Module.Finite A B] [Module.Flat A B] :
     ramificationIdx A B * Ideal.inertiaDeg (IsLocalRing.maximalIdeal B) A =
       Module.finrank K L := by
-  rw [ramificationIdx_def,
-    Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal A)
-      (IsLocalRing.maximalIdeal B) (IsDiscreteValuationRing.not_a_field A),
-    IsFractionRing.finrank_eq A K B L]
+  rw [ramificationIdx_def, IsFractionRing.finrank_eq A K B L]
   classical
   let _ : Fintype ((IsLocalRing.maximalIdeal A).primesOver B) := Fintype.ofFinite _
   have hset := IsLocalRing.primesOver_eq B (IsDiscreteValuationRing.not_a_field A)

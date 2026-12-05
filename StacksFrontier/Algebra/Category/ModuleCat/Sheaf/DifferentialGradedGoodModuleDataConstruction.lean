@@ -95,7 +95,8 @@ noncomputable def GoodModuleData.ofLeftTensor
         Good P ∧ (cone p).complex.Acyclic) :
     GoodModuleData.{t, a, m, v, u} A (derivedCategory.{t, a, m} A) where
   localization := toDerivedCategory.{t, a, m} A
-  exists_iso_localization X := ⟨derivedCategoryModule A X, ⟨Iso.refl _⟩⟩
+  exists_iso_localization X := ⟨derivedCategoryModule A X,
+    ⟨eqToIso (toDerivedCategory_obj_quotient_obj_derivedCategoryModule A X)⟩⟩
   isIso_localization_map f hf := isIso_toDerivedCategory_map_of_acyclic_cone A f hf
   IsGood := Good
   leftTensor := leftTensor

@@ -52,7 +52,6 @@ The latter is a sheaf already in Mathlib, which is the content of tag 006X.
 -/
 
 @[expose] public section
-set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory TopologicalSpace Opposite Limits
 
@@ -73,6 +72,7 @@ noncomputable def pointwiseProductPresheaf
   map_id U := by apply Pi.hom_ext; intro y; simp
   map_comp {U V W} i j := by apply Pi.hom_ext; intro y; simp [Category.assoc]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The identification of the underlying presheaf of sets: `Π ⋙ F`, for `Π` the
 pointwise-product presheaf, is naturally isomorphic to the pointwise-product presheaf of *sets*
 `U ↦ ∏_{x ∈ U} F(A x)`, that is to `TopCat.presheafToTypes X (fun x => F.obj (A x))`, whose value

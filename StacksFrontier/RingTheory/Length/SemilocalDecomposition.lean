@@ -101,7 +101,7 @@ theorem subsingleton_localizedModule_localizedModule
     have hne : v.asIdeal ≠ w.asIdeal := fun h => hvw (MaximalSpectrum.ext h)
     have hnle : ¬ v.asIdeal ≤ w.asIdeal := fun hle =>
       hne (v.isMaximal.eq_of_le w.isMaximal.ne_top hle)
-    rw [IsConcreteLE.not_le_iff_exists] at hnle
+    rw [not_le_iff_exists_mem_notMem] at hnle
     obtain ⟨s, hsv, hsw⟩ := hnle
     exact ⟨s, hsv, hsw⟩
   rw [LocalizedModule.subsingleton_iff]
@@ -199,7 +199,7 @@ theorem nonempty_linearEquiv_pi_localizedModule :
     have hkey : g.comp F = pe.symm.toLinearMap.comp (mkPe.toLinearMap.comp mkw) := by
       refine LinearMap.ext fun m => ?_
       apply pe.injective
-      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply]
       change (g (F m)) w = _
       simp only [g, F, LinearMap.comp_apply, LinearMap.pi_apply, LinearMap.proj_apply]
@@ -213,7 +213,7 @@ theorem nonempty_linearEquiv_pi_localizedModule :
       (fun x => IsLocalizedModule.map_units (g.comp F) x)
     rw [IsLocalizedModule.map_comp]
     refine LinearMap.ext fun m => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show (IsLocalizedModule.iso P.primeCompl f).symm (f m) = LocalizedModule.mk m 1 from ?_]
     · rw [IsLocalizedModule.iso_apply_mk]
       simp

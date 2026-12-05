@@ -61,7 +61,6 @@ unproved after this file.
 
 open CategoryTheory CategoryTheory.Limits
 open Cardinal
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 universe u
 

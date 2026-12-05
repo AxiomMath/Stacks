@@ -176,10 +176,10 @@ public theorem norm_pow_le_of_isRoot_coinvariantsFrobenius_linear (ι : K →+* 
     (hinv _ _ _ (by rw [← map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, map_one])
       hzw).2
   have heig : (X (z : Matrix _ _ K)).charpoly.IsRoot (((μ⁻¹ ^ κ) ^ ℓ ^ N)⁻¹) := by
-    rw [← Matrix.charpoly_transpose, ← Matrix.charpoly_toLin',
+    rw [← Matrix.charpoly_transpose, ← Matrix.charpoly_mulVecLin,
       ← Module.End.hasEigenvalue_iff_isRoot_charpoly]
     refine Module.End.hasEigenvalue_of_hasEigenvector (x := w) ⟨?_, hw0⟩
-    rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply, Matrix.mulVec_transpose]
+    rw [Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply, Matrix.mulVec_transpose]
     exact hXz
   have hbound := norm_le_pow_of_isRoot_charpoly_kronPowMatrix ι hT hTz i _ heig
   have hval : ((μ⁻¹ ^ κ) ^ ℓ ^ N)⁻¹ = μ ^ (κ * ℓ ^ N) := by

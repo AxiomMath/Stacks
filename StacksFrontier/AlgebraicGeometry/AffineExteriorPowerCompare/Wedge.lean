@@ -80,8 +80,8 @@ theorem specTildeExteriorPowerPresheafIso_unit_ιMulti (s : Fin n → ↥M) :
   refine Eq.trans (specTildeExteriorPowerPresheafIso_unit M n _) ?_
   refine Subtype.ext ?_
   refine Eq.trans (congrArg Subtype.val
-    (ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti ↥R
-      ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) ↥M n 1 s)) ?_
+    (exteriorPower.baseChangeEquiv_tmul_ιMulti (R := ↥R)
+      (S := ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R))) 1 s)) ?_
   exact congrArg Subtype.val (one_smul
     ↥((Spec R).toRingedSpace.presheaf.obj (specGlobalOpen R)) _)
 

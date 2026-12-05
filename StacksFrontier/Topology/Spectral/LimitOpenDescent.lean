@@ -238,10 +238,10 @@ private lemma fip_for_descent
     obtain ⟨x, _, _⟩ := hcon m f2 f3
     exact ⟨F.map f1 x⟩
   let objs : Finset J := S.image (fun e ↦ e.1.1) ∪ S.image (fun e ↦ e.1.2) ∪ {i, j}
-  let H : Finset ((X : J) ×' (Y : J) ×' (_ : X ∈ objs) ×' (_ : Y ∈ objs) ×' (X ⟶ Y)) :=
-    S.attach.image (fun ⟨e, he⟩ ↦ ⟨e.1.1, e.1.2,
-      Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ he)),
+  let H : Finset ((X : J) ×' (Y : J) ×' (_ : X ∈ objs) ×' (_ : Y ∈ objs) ×' (Y ⟶ X)) :=
+    S.attach.image (fun ⟨e, he⟩ ↦ ⟨e.1.2, e.1.1,
       Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ he)),
+      Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ he)),
       e.2⟩)
   let k₀ : J := IsCofiltered.inf objs H
   have hi_mem : i ∈ objs := Finset.mem_union_right _ (Finset.mem_insert_self i {j})

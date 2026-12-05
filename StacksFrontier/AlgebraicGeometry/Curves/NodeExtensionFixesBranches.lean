@@ -208,7 +208,7 @@ theorem forall_fixes_of_extend_of_algEquivTower [IsLocalRing A] [IsScalarTower k
     (hF : ∀ a : A, F (algebraMap A S a) = algebraMap A S (D a)) :
     ∀ δ : S →ₐ[k] k, NodalVectorFields.Fixes δ F :=
   forall_fixes_of_extend_of_algEquiv htow
-    (AlgEquiv.ofRingEquiv (f := E.toRingEquiv) fun c => by
+    (AlgEquiv.ofCommutes E.toRingEquiv fun c => by
       change E (algebraMap k S c) = algebraMap k T c
       rw [htow c, E.commutes, ← IsScalarTower.algebraMap_apply k A T])
     E.commutes hpair hext huniq D F hF

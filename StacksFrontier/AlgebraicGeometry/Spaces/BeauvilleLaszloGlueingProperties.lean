@@ -6,6 +6,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.BeauvilleLaszlo.AlgebraProperties
 

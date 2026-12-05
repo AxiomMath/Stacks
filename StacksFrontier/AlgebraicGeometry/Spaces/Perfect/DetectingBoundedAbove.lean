@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.AlgebraicGeometry.Spaces.DualityRightAdjointBoundedBelow
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.CompactHomVanishing
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.AffinePerfectSectionsLocalModels

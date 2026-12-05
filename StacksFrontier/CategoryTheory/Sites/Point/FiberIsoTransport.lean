@@ -21,9 +21,6 @@ it — and then packages the two together into the form the geometry consumes.
 
 ## Main definitions
 
-* `Stacks.SitePointFiberIso.elementsEquivOfIso`: an isomorphism of functors `C ⥤ Type w`
-  induces an equivalence of their categories of elements, commuting with the projections to `C`
-  on the nose.
 * `Stacks.SitePointFiberIso.pointOfFiberIso`: a point of a site whose fibre is isomorphic to a
   given functor `G` yields a point with fibre `G`.
 * `Stacks.SitePointFiberIso.presheafFiberIsoOfFiberIso` and `sheafFiberIsoOfFiberIso`: the
@@ -77,15 +74,9 @@ Two remarks on notes elsewhere in the library.
 
 ## Implementation notes
 
-`e.hom.mapElements` is shown to be an equivalence by full faithfulness and essential
-surjectivity rather than by exhibiting an inverse: Mathlib has no `map_id`/`map_comp` for
-`NatTrans.mapElements`, so the unit and counit of a hand-built equivalence would have to be
-assembled from `eqToIso`, whereas fullness and faithfulness are immediate from the projection to
-`C` being faithful and from `e` being pointwise bijective. The three are plain `theorem`s, not
-instances, and `CategoryTheory.Functor.IsEquivalence` — being a `Prop` — is assembled from them
-inside the definition, so that **this file adds no global instance at all**.
-
-The projections commute on the nose — `NatTrans.mapElements_comp_π` is `rfl` — which is what lets
+An isomorphism `e` of fibres identifies the two categories of elements through Mathlib's
+`CategoryTheory.Functor.Elements.equivalenceOfIso e`, whose functor is `e.hom.mapElements`. The
+projections commute on the nose — `NatTrans.mapElements_comp_π` is `rfl` — which is what lets
 the colimit comparison be Mathlib's `CategoryTheory.Functor.Final.colimIso` applied to the
 opposite of the equivalence, with no transport of diagrams.
 
@@ -118,57 +109,17 @@ section Elements
 
 variable {C : Type u} [Category.{v} C] {F1 F2 : C ⥤ Type w}
 
-/-- A component of an isomorphism of `Type w`-valued functors is bijective on elements. -/
-theorem bijective_app (e : F1 ≅ F2) (X : C) :
-    Function.Bijective (ConcreteCategory.hom (e.hom.app X)) :=
-  (ConcreteCategory.isIso_iff_bijective (e.app X).hom).1 inferInstance
-
-/-- Applying a component of an isomorphism to the element is injective. -/
-theorem injective_app (e : F1 ≅ F2) (X : C) :
-    Function.Injective (ConcreteCategory.hom (e.hom.app X)) := (bijective_app e X).1
-
 /-- Transporting an element back and forth along an isomorphism returns it. -/
 theorem hom_inv_app_apply (e : F1 ≅ F2) (X : C) (y : F2.obj X) :
     e.hom.app X (e.inv.app X y) = y := by
   simp
 
-/-- The functor on categories of elements induced by an isomorphism is faithful. -/
-theorem faithful_elementsMap (e : F1 ≅ F2) :
-    e.hom.mapElements.Faithful where
-  map_injective {t1 t2} _k1 _k2 h :=
-    Functor.Elements.hom_ext (congrArg
-      (fun m : e.hom.mapElements.obj t1 ⟶ e.hom.mapElements.obj t2 => m.hom) h)
-
-/-- The functor on categories of elements induced by an isomorphism is full. -/
-theorem full_elementsMap (e : F1 ≅ F2) : e.hom.mapElements.Full where
-  map_surjective {t1 t2} g := by
-    refine ⟨Functor.Elements.homMk g.hom ?_, Functor.Elements.hom_ext rfl⟩
-    refine injective_app e t2.obj ?_
-    have hnat := ConcreteCategory.congr_hom (e.hom.naturality g.hom) t1.val
-    simp only [types_comp_apply] at hnat
-    exact hnat.trans g.map_val
-
-/-- The functor on categories of elements induced by an isomorphism is essentially
-surjective. -/
-theorem essSurj_elementsMap (e : F1 ≅ F2) :
-    e.hom.mapElements.EssSurj where
-  mem_essImage s := by
-    refine ⟨Functor.elementsMk F1 s.obj (e.inv.app s.obj s.val), ⟨eqToIso ?_⟩⟩
-    exact congrArg (fun y => Functor.elementsMk F2 s.obj y) (hom_inv_app_apply e s.obj s.val)
-
-/-- An isomorphism of `Type w`-valued functors induces an equivalence of their categories of
-elements, given on objects by transporting the element along the isomorphism. -/
-def elementsEquivOfIso (e : F1 ≅ F2) : F1.Elements ≌ F2.Elements :=
-  haveI : e.hom.mapElements.IsEquivalence :=
-    { faithful := faithful_elementsMap e
-      full := full_elementsMap e
-      essSurj := essSurj_elementsMap e }
-  e.hom.mapElements.asEquivalence
-
-/-- The equivalence of categories of elements commutes with the projections to `C` on the
-nose. -/
+/-- The equivalence `CategoryTheory.Functor.Elements.equivalenceOfIso` of categories of elements
+commutes with the projections to `C` on the nose. -/
 theorem elementsEquivOfIso_functor_comp_pi (e : F1 ≅ F2) :
-    (elementsEquivOfIso e).functor ⋙ Functor.Elements.π F2 = Functor.Elements.π F1 := rfl
+    (Functor.Elements.equivalenceOfIso e).functor ⋙ Functor.Elements.π F2 =
+      Functor.Elements.π F1 :=
+  rfl
 
 end Elements
 
@@ -182,14 +133,14 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 The three remaining fields of `CategoryTheory.GrothendieckTopology.Point` are propositions:
 cofilteredness and initial smallness of the category of elements transport along
-`Stacks.SitePointFiberIso.elementsEquivOfIso`, and joint surjectivity transports by chasing an
+`CategoryTheory.Functor.Elements.equivalenceOfIso`, and joint surjectivity transports by chasing an
 element through the isomorphism. -/
 def pointOfFiberIso (Psi : Point.{w} J) {G : C ⥤ Type w} (e : Psi.fiber ≅ G) :
     Point.{w} J where
   fiber := G
-  isCofiltered := IsCofiltered.of_equivalence (elementsEquivOfIso e)
+  isCofiltered := IsCofiltered.of_equivalence (Functor.Elements.equivalenceOfIso e)
   initiallySmall :=
-    initiallySmall_of_initial_of_initiallySmall (elementsEquivOfIso e).functor
+    initiallySmall_of_initial_of_initiallySmall (Functor.Elements.equivalenceOfIso e).functor
   jointly_surjective {Y} R hR x := by
     obtain ⟨W, f, hf, y, hy⟩ := Psi.jointly_surjective R hR (e.inv.app Y x)
     refine ⟨W, f, hf, e.hom.app W y, ?_⟩
@@ -214,7 +165,7 @@ def presheafFiberIsoOfFiberIso (Psi : Point.{w} J) {G : C ⥤ Type w} (e : Psi.f
     inferInstanceAs (HasColimitsOfShape ((pointOfFiberIso Psi e).fiber.Elements)ᵒᵖ A)
   Functor.isoWhiskerLeft
     ((Functor.whiskeringLeft (G.Elements)ᵒᵖ Cᵒᵖ A).obj (Functor.Elements.π G).op)
-    (Functor.Final.colimIso (elementsEquivOfIso e).functor.op)
+    (Functor.Final.colimIso (Functor.Elements.equivalenceOfIso e).functor.op)
 
 /-- The fibre functors on sheaves of two points with isomorphic fibres are isomorphic: the fibre
 functor on sheaves is the one on presheaves precomposed with the inclusion of sheaves. -/

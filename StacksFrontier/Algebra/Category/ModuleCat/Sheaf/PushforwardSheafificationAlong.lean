@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DenseSubsiteSheafification
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SliceSheafification
 

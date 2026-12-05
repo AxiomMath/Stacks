@@ -120,7 +120,7 @@ theorem psiEquiv_comp_baseChange_toLoc (r : A) (N : Type u) [AddCommGroup N] [Mo
         have h := Stacks.Eta.BaseChange.etaBCPsi_fpowMap (B := B) r N 0 m
         simpa only [EtaPow.fpowMap_apply, zpow_zero, one_smul] using h
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.baseChange_tmul,
-        LinearEquiv.coe_coe]
+        LinearEquiv.coe_toLinearMap]
       rw [hc, map_smul, ← Stacks.Eta.BaseChange.etaBCPsi_eq_psiEquiv, hone, hbase]
   | add z w hz hw => simp only [map_add, hz, hw]
 
@@ -365,7 +365,7 @@ private def pullbackIdealPowerStalkComparison :
           ((idealPowerStalkComparison Y I ι M (f.hom.base x) a ha).map n)).hom) =
         Submodule.baseChange (ringStalk X x)
           (EtaPow.fpowSub a ((stalkModuleFunctor Y (f.hom.base x)).obj M) n) :=
-      (ArtinReesBaseChange.range_baseChange (B := ringStalk X x)
+      (LinearMap.range_baseChange (A := ringStalk X x)
           ((idealPowerStalkComparison Y I ι M (f.hom.base x) a ha).map n).hom).trans
         (congrArg (Submodule.baseChange (ringStalk X x))
           ((idealPowerStalkComparison Y I ι M (f.hom.base x) a ha).range n))

@@ -92,7 +92,7 @@ namespace AlgebraicGeometry.Stack
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
   objUniversalFamily objUniversalArrow CategoryTheory.Over.iteratedSliceBackward
-  CategoryTheory.Over.homMk CategoryTheory.TwoFibreProductOver.structureFunctor
+  CategoryTheory.TwoFibreProductOver.structureFunctor
   absoluteHilbertProjection finiteHilbertProjection
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}

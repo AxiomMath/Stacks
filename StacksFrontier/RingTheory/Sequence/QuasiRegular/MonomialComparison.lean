@@ -73,7 +73,7 @@ theorem isMQuasiregularSeq_iff_bijective_quasiRegularCanonicalMap (f : Fin r →
           e.symm.toLinearMap.restrictScalars R := by
     refine Finsupp.lhom_ext fun d m => ?_
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-      LinearEquiv.coe_coe, Finsupp.lsum_single]
+      LinearEquiv.coe_toLinearMap, Finsupp.lsum_single]
     change phiMonoR f d m = quasiRegularCanonicalMap f (e.symm (Finsupp.single d m))
     simp only [e, TensorProduct.equivFinsuppOfBasisLeft_symm_apply, Finsupp.sum_single_index,
       TensorProduct.tmul_zero]

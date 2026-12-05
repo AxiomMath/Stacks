@@ -131,7 +131,7 @@ theorem _root_.Crystalline.isDPMorphism_cast_right {R S : Type*} [CommRing R] [C
 /-- **`P ≃ D_{P, γ}(pP)` as algebras over the base ring of the situation.** -/
 def envelopeAlgEquiv :
     T.P ≃ₐ[(T.affineSit.A : Type)] (presentationEnvelope T.affineSit T.presentation).object :=
-  AlgEquiv.ofRingEquiv (f := T.envelopeEquiv.symm) fun a ↦
+  AlgEquiv.ofCommutes T.envelopeEquiv.symm fun a ↦
     RingHom.congr_fun (presentationEnvelope T.affineSit T.presentation).algebraMap_comp a
 
 /-- `P → D_{P, γ}(pP)` is a divided power morphism for the divided powers of `pP`. -/

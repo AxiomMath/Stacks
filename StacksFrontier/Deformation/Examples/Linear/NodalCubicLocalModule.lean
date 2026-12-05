@@ -275,13 +275,13 @@ theorem localModuleToAYAway_ayAwayToLocalModule {g : PBase} (hg : g ∈ Ideal.sp
 /-- **`L_g ≅ ((A')_Y)_{π g}` as `A'`-algebras.** -/
 def localModuleAlgEquivAYAway {g : PBase} (hg : g ∈ Ideal.span {omegaP}) :
     LocalModule g ≃ₐ[ABase] AYAway g :=
-  AlgEquiv.ofRingEquiv
-    (f := { toFun := localModuleToAYAway g
-            invFun := ayAwayToLocalModule hg
-            left_inv := ayAwayToLocalModule_localModuleToAYAway hg
-            right_inv := localModuleToAYAway_ayAwayToLocalModule hg
-            map_mul' := (localModuleToAYAway g).map_mul
-            map_add' := (localModuleToAYAway g).map_add })
+  AlgEquiv.ofCommutes
+    { toFun := localModuleToAYAway g
+      invFun := ayAwayToLocalModule hg
+      left_inv := ayAwayToLocalModule_localModuleToAYAway hg
+      right_inv := localModuleToAYAway_ayAwayToLocalModule hg
+      map_mul' := (localModuleToAYAway g).map_mul
+      map_add' := (localModuleToAYAway g).map_add }
     (fun a => by
       change localModuleToAYAway g (algebraMap ABase (LocalModule g) a) = _
       rw [show algebraMap ABase (LocalModule g) a =

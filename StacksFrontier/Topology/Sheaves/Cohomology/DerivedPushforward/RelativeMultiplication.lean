@@ -6,6 +6,7 @@ public import
   StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.RelativeCupProductAssociativity
 public import
   StacksFrontier.Topology.Sheaves.Cohomology.DerivedPullback.RingedSiteDerivedAssociatorToTensor
+import Mathlib.CategoryTheory.Products.Bifunctor
 
 /-!
 # The relative multiplication on the derived direct image of an algebra

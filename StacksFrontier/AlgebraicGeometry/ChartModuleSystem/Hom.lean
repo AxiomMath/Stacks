@@ -64,7 +64,7 @@ variable {S N : ChartModuleSystem I} (f : ∀ c, S.M c →ₗ[Γ(Y, (I.V c).val)
 noncomputable def sheafHom : S.sheaf ⟶ N.sheaf :=
   S.homOfCompatible (fun c => (N.sectionsEquiv c).symm.toLinearMap ∘ₗ f c) fun c' c h x =>
     (N.sectionsEquiv c').injective (by
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.apply_symm_apply]
       rw [sectionsEquiv_restrict, LinearEquiv.apply_symm_apply, hf])
 
@@ -114,7 +114,7 @@ noncomputable def sheafIso {S N : ChartModuleSystem I} (e : ∀ c, S.M c ≃ₗ[
     S.sheaf ≅ N.sheaf where
   hom := sheafHom (fun c => (e c).toLinearMap) he
   inv := sheafHom (fun c => (e c).symm.toLinearMap) fun c' c h x => (e c').injective (by
-    simp only [LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     rw [← he, LinearEquiv.apply_symm_apply])
   hom_inv_id := by
     rw [← sheafHom_comp, ← sheafHom_id]

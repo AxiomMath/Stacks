@@ -145,7 +145,7 @@ lemma variableKoszulAugmentation_surjective
   refine ⟨(exteriorPower.zeroEquiv (MvPolynomial E A)
     (E →₀ MvPolynomial E A)).symm (MvPolynomial.C a.down), ?_⟩
   cases a
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, Algebra.linearMap_apply,
     ULift.moduleEquiv_symm_apply]
   apply ULift.ext
@@ -180,7 +180,7 @@ lemma variableKoszulAugmentation_exactAt_zero
     · intro hp
       refine ⟨z.symm p, ?_, by simp⟩
       change g (z.symm p) = 0
-      simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply, Algebra.linearMap_apply,
         ULift.moduleEquiv_symm_apply]
       apply ULift.ext

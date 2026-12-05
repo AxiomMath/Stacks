@@ -489,7 +489,7 @@ private lemma subsetFactorHom_comp {X Y : LocallyRingedSpace.{u}}
     exact (Equiv.apply_symm_apply _ _).symm
   have hc' := congrArg
     (fun q => (TopCat.Sheaf.forget CommRingCat Y.toTopCat).map q) hc
-  ext V s
+  ext ⟨V⟩ s
   have hc'' := congrArg (fun q => q.app (op V)) hc'
   have hcV := congrArg (fun q => q s) hc''
   have hmapCF : (TopCat.Sheaf.forget CommRingCat Y.toTopCat).map
@@ -596,7 +596,7 @@ private lemma isLocalization_toSpecΓ_stalk {U : Scheme.{u}} [U.IsQuasiAffine]
       U.toSpecΓ.toPshHom.stalkMap x = U.presheaf.Γgerm x
     exact LocallyRingedSpace.toStalk_stalkMap_toΓSpec U.toLocallyRingedSpace x
   let ee : ((Spec.toLocallyRingedSpace.obj (op Γ(U, ⊤))).presheaf.stalk y) ≃ₐ[Γ(U, ⊤)]
-      (U.presheaf.stalk x) := AlgEquiv.ofRingEquiv (f := e.commRingCatIsoToRingEquiv) fun r =>
+      (U.presheaf.stalk x) := AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv fun r =>
     congrArg (fun q : CommRingCat.of Γ(U, ⊤) ⟶ CommRingCat.of (U.presheaf.stalk x) => q r) hmap
   exact IsLocalization.isLocalization_of_algEquiv y.asIdeal.primeCompl ee
 

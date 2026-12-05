@@ -298,7 +298,7 @@ theorem card_eq_and_det_eq_of_linearEquiv [DecidableEq ι] [DecidableEq ι']
     Fintype.card ι = Fintype.card ι' ∧ φ.det = ψ.det := by
   obtain ⟨G, hG⟩ := exists_matrix_eq_of_linearMap hφ ((glued ψ).subtype ∘ₗ e.toLinearMap)
   obtain ⟨H, hH⟩ := exists_matrix_eq_of_linearMap hψ ((glued φ).subtype ∘ₗ e.symm.toLinearMap)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     Submodule.coe_subtype] at hG hH
   have hs0 : (X * (X - 1) : k[X]).eval 0 = 0 := eval_zero_X_mul_X_sub_one
   have hs1 : (X * (X - 1) : k[X]).eval 1 = 0 := eval_one_X_mul_X_sub_one

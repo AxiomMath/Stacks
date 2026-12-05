@@ -115,12 +115,9 @@ private lemma productRestrictionUnit_extension_bijective (n : ℕ) (A : Fin n �
   let R := ∀ i, A i
   let K := fun i => (evalAlgFunctor n A i).obj (factorAlg n A B i)
   let (i : Fin n) : Algebra R (K i) := (K i).algebra
-  let eAdd : B ≃+ (∀ i, K i) := by
-    let (i : Fin n) : Algebra R (TensorProduct R (B : Type (max u v)) (A i)) :=
-      Algebra.TensorProduct.leftAlgebra
-    let : Algebra R (∀ i, TensorProduct R (B : Type (max u v)) (A i)) :=
-      Pi.algebra (Fin n) _
-    exact (piAlgFactorAlgEquiv n A B).toAddEquiv
+  let eAdd : B ≃+ (∀ i, K i) :=
+    (piAlgFactorAlgEquiv n A B :
+      (B : Type (max u v)) ≃+* ∀ i, TensorProduct (∀ i, A i) (B : Type (max u v)) (A i)).toAddEquiv
   let L := LinearMap.pi (fun i => (factorProjection n A B i).hom.toLinearMap)
   have hL : (L : B → ∀ i, K i) = eAdd := by
     funext b i

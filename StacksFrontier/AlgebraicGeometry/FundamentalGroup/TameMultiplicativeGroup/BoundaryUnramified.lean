@@ -226,8 +226,8 @@ theorem finiteDimensional_isSeparable_of_pow {k Ω : Type*} [Field k] [Finite k]
   have hfd := IntermediateField.finiteDimensional_adjoin hint
   have hs := (IntermediateField.isSeparable_adjoin_iff_isSeparable E K'').mpr hsep
   rw [htop] at hfd hs
-  exact ⟨IntermediateField.topEquiv.toLinearEquiv.finiteDimensional,
-    Algebra.IsSeparable.of_algHom _ _ IntermediateField.topEquiv.symm.toAlgHom⟩
+  exact ⟨(IntermediateField.topEquiv (F := E) (E := K'')).toLinearEquiv.finiteDimensional,
+    AlgEquiv.Algebra.isSeparable (IntermediateField.topEquiv (F := E) (E := K''))⟩
 
 /-- An element of `F[s]` outside the prime `(s)` is nonzero in the ambient field. -/
 private theorem coe_ne_zero_of_mem_primeCompl {F K'' : Type*} [Field F] [Field K'']
@@ -400,7 +400,7 @@ theorem formallyUnramified_localAtGen {O K L : Type u} [CommRing O] [IsDomain O]
     [Algebra.IsSeparable K L] (htame : IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo O K L)
     {e : ℕ} (he0 : e ≠ 0)
     (hdiv : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
-      Ideal.ramificationIdx' (maximalIdeal O) m ∣ e)
+      m.ramificationIdx O ∣ e)
     {F K'' : Type u} [Field F] [Field K''] [Algebra F K''] {s : K''} (hs : Transcendental F s)
     [IsFractionRing (Algebra.adjoin F {s}) K''] [Algebra K K''] [Algebra O K'']
     [IsScalarTower O K K''] [FiniteDimensional K K''] [Algebra.IsSeparable K K'']
@@ -468,8 +468,6 @@ theorem isUnramifiedAt_of_formallyUnramified_localAtGen {F K'' N : Type*} [Field
     IsScalarTower.subalgebra' (R := Algebra.adjoin F {s}) (S := K'') (A := N) (localAtGen hs)
   exact isUnramifiedAt_of_isLocalization_integralClosure (Rf := localAtGen hs) _ hM P hdisj
 
-set_option maxHeartbeats 1600000 in
--- long proof through towers of intermediate fields, integral closures and localizations
 /-- **Abhyankar's lemma at a Kummer level**, in the form used for `𝐆_m`. Let `O` be a discrete
 valuation ring with uniformizer `π`, fraction field `K ⊆ Ω` and a tame field factor `L ⊆ Ω`
 whose ramification indices divide `e`, invertible in the finite field `k ⊆ O`. Let `K'' ⊆ Ω`
@@ -485,7 +483,7 @@ theorem isUnramifiedAt_of_abhyankar {k Ω : Type u} [Field k] [Finite k] [Field 
     [IsScalarTower O K L] (htame : IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo O K L)
     {π : O} (hπ : maximalIdeal O = Ideal.span {π}) {e : ℕ} (he : ((e : ℕ) : k) ≠ 0)
     (hdiv : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
-      Ideal.ramificationIdx' (maximalIdeal O) m ∣ e)
+      m.ramificationIdx O ∣ e)
     {F : IntermediateField k Ω} [FiniteDimensional k F] {K'' : IntermediateField F Ω} {s : K''}
     (hs : Transcendental F s) [IsFractionRing (Algebra.adjoin F {s}) K'']
     (hKK'' : ∀ z ∈ K, z ∈ K'') (hπs : ((algebraMap O K π : K) : Ω) = (s : Ω) ^ e)
@@ -621,7 +619,7 @@ theorem isUnramifiedAt_of_abhyankar_of_cover {k Ω : Type u} [Field k] [Finite k
       ((algebraMap O K x : K) : Ω) * aeval u r' = aeval u r)
     {e : ℕ} (he : ((e : ℕ) : k) ≠ 0)
     (hdiv : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
-      Ideal.ramificationIdx' (maximalIdeal O) m ∣ e)
+      m.ramificationIdx O ∣ e)
     {F : IntermediateField k Ω} [FiniteDimensional k F] {K'' : IntermediateField F Ω} {s : K''}
     (hs : Transcendental F s) [IsFractionRing (Algebra.adjoin F {s}) K'']
     (hse : (s : Ω) ^ e = u) {N : IntermediateField K'' Ω}
@@ -737,13 +735,13 @@ theorem exists_forall_isUnramifiedAt_of_tame (φ : Ring k →+* C) (hfin : φ.Fi
   have : Algebra.IsIntegral O (integralClosure O L) := inferInstance
   have : Fintype k := Fintype.ofFinite k
   set E₀ : ℕ := ∏ P : (maximalIdeal O).primesOver (integralClosure O L),
-    Ideal.ramificationIdx' (maximalIdeal O) P.val
+    P.val.ramificationIdx O
   have hp : (ringChar k).Prime := by
     obtain ⟨p, hchar, n, hp, -⟩ := FiniteField.card' k
     rw [ringChar.eq k p]
     exact hp
   have hcopP : ∀ P : (maximalIdeal O).primesOver (integralClosure O L),
-      (ringChar k).Coprime (Ideal.ramificationIdx' (maximalIdeal O) P.val) := by
+      (ringChar k).Coprime (P.val.ramificationIdx O) := by
     rintro ⟨P, hPp, hPl⟩
     have := hPp
     have := hPl
@@ -761,9 +759,9 @@ theorem exists_forall_isUnramifiedAt_of_tame (φ : Ring k →+* C) (hfin : φ.Fi
     rw [h0, Nat.coprime_zero_right] at this
     exact hp.one_lt.ne' this
   have hdivE₀ : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
-      Ideal.ramificationIdx' (maximalIdeal O) m ∣ E₀ := fun m hm hl ↦
+      m.ramificationIdx O ∣ E₀ := fun m hm hl ↦
     Finset.dvd_prod_of_mem (fun P : (maximalIdeal O).primesOver (integralClosure O L) ↦
-      Ideal.ramificationIdx' (maximalIdeal O) P.val) (Finset.mem_univ ⟨m, hm.isPrime, hl⟩)
+      P.val.ramificationIdx O) (Finset.mem_univ ⟨m, hm.isPrime, hl⟩)
   have hcopE₀ : (ringChar k).Coprime E₀ := Nat.Coprime.prod_right fun P _ ↦ hcopP P
   clear_value E₀
   refine ⟨E₀, hE₀, hcopE₀, ?_⟩

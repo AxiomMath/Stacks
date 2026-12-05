@@ -431,7 +431,7 @@ theorem exists_effective_of_isAffineSpace {Z : ClosedSubspaces B S hS Y.obj}
   let : Algebra A (Γ(G.obj V, ⊤) ⧸ chartIdealAt B S hS Y he Z) :=
     ((D.eV : Γ(G.obj D.V', ⊤) →+* _).comp (algebraMap A Γ(G.obj D.V', ⊤))).toAlgebra
   let eA : Γ(G.obj D.V', ⊤) ≃ₐ[A] (Γ(G.obj V, ⊤) ⧸ chartIdealAt B S hS Y he Z) :=
-    { D.eV with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes D.eV fun _ => rfl
   have hσ : ∀ y, σ (D.eV y) = D.eR ((G.map D.s'').appTop.hom y) := fun y => (D.eR_s y).symm
   have hτ : ∀ y, τ (D.eV y) = D.eR ((G.map D.t'').appTop.hom y) := fun y => (D.eR_t y).symm
   have hst : σ.comp (algebraMap A _) = τ.comp (algebraMap A _) := by

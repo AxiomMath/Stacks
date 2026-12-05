@@ -484,7 +484,7 @@ theorem symmetricAlgebraStalkEquiv_germ_homogeneousProd (x : ↥X) (n : ℕ) (U 
   simp only [symmetricAlgebraStalkEquiv, LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_apply, DirectSum.coe_congrLinearEquiv,
     ← DirectSum.lof_eq_of ↑(TopCat.Presheaf.stalk Osharp.obj x), DirectSum.lmap_lof,
-    LinearEquiv.coe_coe, SymmetricAlgebra.directSumSymmetricPowerEquiv_lof]
+    LinearEquiv.coe_toLinearMap, SymmetricAlgebra.directSumSymmetricPowerEquiv_lof]
   exact symmetricPowerStalkEquiv_germ_homogeneousProd A gen hA n x U hx s
 
 include hA in

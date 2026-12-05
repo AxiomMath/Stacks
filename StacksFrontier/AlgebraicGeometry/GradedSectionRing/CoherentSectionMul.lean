@@ -89,7 +89,6 @@ open Stacks.SheafOfModules.TensorSheafification (structureSheaf)
 attribute [local instance] monoidalCategoryPresheafOfModules symmetricCategoryPresheafOfModules
 
 attribute [local instance_reducible] TensorSheafification.structureSheaf
-  CategoryTheory.LocalizedMonoidal CategoryTheory.Localization.Monoidal.toMonoidalCategory
 
 attribute [local implicit_reducible] Tensor.ringSheaf
 

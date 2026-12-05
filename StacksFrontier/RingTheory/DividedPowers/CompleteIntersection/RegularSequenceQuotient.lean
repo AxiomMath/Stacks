@@ -418,7 +418,7 @@ theorem finiteTorDimension_quotientModule_of_flat
   obtain ⟨d, hd⟩ := exists_isZero_tor_quotient_of_isRegular (A := A) (B := B) qs hqs K hspanQ
   let eQ : (B ⧸ K) ≃+* C := DoubleQuot.quotQuotEquivQuotOfLE hIJ
   let eQAlg : (B ⧸ K) ≃ₐ[B] C :=
-    AlgEquiv.ofRingEquiv (f := eQ) (by
+    AlgEquiv.ofCommutes eQ (by
       intro b
       obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective b
       rfl)

@@ -133,7 +133,7 @@ theorem projectiveBundleAxiom (hA2' : 𝔇'.PullbackAxiom) (hA3' : 𝔇'.Project
     𝔇.ProjectiveBundleAxiom := by
   intro X E r hE
   apply 𝔇.bijective_bundleFormula_of_bijective_bundleFormulaU
-  apply bijective_of_bijective_baseChange F'
+  refine (LinearMap.baseChange_bijective_iff _ _ (A := F')).1 ?_
   set e := bundleBaseChangeIso (k' := k') X E r
   set X' := (baseChange k k').obj X
   -- the formula for `𝐏(ℰ)_{k'}`, with the carried class

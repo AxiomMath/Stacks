@@ -151,7 +151,7 @@ private theorem nonempty_quotient_algEquiv_adicCompletion
     rw [hK, Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   let eHQ : (AdicCompletion K H ⧸ J.map (algebraMap H (AdicCompletion K H))) ≃ₐ[A]
       AdicCompletion (K.map (algebraMap H (H ⧸ J))) (H ⧸ J) :=
-    AlgEquiv.ofRingEquiv (f := eHQH.toRingEquiv) fun c ↦ by
+    AlgEquiv.ofCommutes eHQH.toRingEquiv fun c ↦ by
       rw [hc]
       exact eHQH.commutes _
   exact ⟨(Ideal.quotientEquivAlg _ _ e.symm rfl).symm.trans
@@ -253,7 +253,7 @@ private theorem exists_approximated_presentation'
   obtain ⟨gen', rel', hrelZero, hgenClose, hrelClose, JH, ⟨ePQ⟩⟩ :=
     exists_approx_quotient_algEquiv_adicCompletion I IH hIRH hHP'
       (Stacks.Smoothing.isIndSmoothAdicCompletion_of_isGRing hGR IH)
-      (AlgEquiv.ofRingEquiv (f := completionEquiv) hcompletionAlgebra) gen rel hrel n0
+      (AlgEquiv.ofCommutes completionEquiv hcompletionAlgebra) gen rel hrel n0
   have : Algebra.FiniteType A R := inferInstance
   obtain ⟨C₀, hC₀ring, hC₀alg, hC₀ft, ⟨eGAS⟩⟩ :=
     exists_finiteType_adicCompletion_algEquiv_henselization_quotient.{u, u} A R I JH

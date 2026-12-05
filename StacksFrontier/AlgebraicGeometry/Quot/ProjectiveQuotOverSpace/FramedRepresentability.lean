@@ -332,23 +332,37 @@ theorem framedFreeSubobject_quotientPullback
   rw [← pullbackComp_inv_eq_pullbackCompIso g.left a''
     (((projectiveSpaceOverMap_comp n ((𝒯).map g.left) ((𝒯).map a''))).trans
       (congrArg (projectiveSpaceOverMap n) h𝒯)) h𝒯 (framedBaseReading F₀),
-    Category.assoc]
-  have hi : inv ((Scheme.Modules.pullbackComp
+    Category.assoc, ← IsIso.Iso.inv_hom ((Scheme.Modules.pullbackComp
+      (projectiveSpaceOverMap n ((𝒯).map g.left))
+      (projectiveSpaceOverMap n ((𝒯).map a''))).app (framedBaseReading F₀))]
+  -- Both sides are composites of the same three factors, with the morphisms of projective spaces
+  -- spelled `schemeHom (projectiveSiteMap B n _).left` on the left and
+  -- `projectiveSpaceOverMap n ((𝒯).map _)` on the right. The factors are identified one at a
+  -- time first: compared inside the composites, they are evaluated by the kernel, which then runs
+  -- out of heartbeats.
+  have e₁ : ((Scheme.Modules.pullbackCongr (congrArg (fun m =>
+      _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) m.left)
+        hmm.symm)).app (framedBaseReading F₀)).inv =
+      ((Scheme.Modules.pullbackCongr
+        ((projectiveSpaceOverMap_comp n ((𝒯).map g.left) ((𝒯).map a'')).trans
+          (congrArg (projectiveSpaceOverMap n) h𝒯))).app (framedBaseReading F₀)).inv :=
+    rfl
+  have e₂ : inv ((Scheme.Modules.pullbackComp
       (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
         (projectiveSiteMap B n g.left).left)
       (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
         (projectiveSiteMap B n a'').left)).hom.app (framedBaseReading F₀)) =
-      ((Scheme.Modules.pullbackComp
+      inv ((Scheme.Modules.pullbackComp (projectiveSpaceOverMap n ((𝒯).map g.left))
+        (projectiveSpaceOverMap n ((𝒯).map a''))).app (framedBaseReading F₀)).hom :=
+    rfl
+  have e₃ : (Scheme.Modules.pullback
       (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        (projectiveSiteMap B n g.left).left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        (projectiveSiteMap B n a'').left)).app (framedBaseReading F₀)).inv :=
-    IsIso.Iso.inv_hom ((Scheme.Modules.pullbackComp
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        (projectiveSiteMap B n g.left).left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        (projectiveSiteMap B n a'').left)).app (framedBaseReading F₀))
-  rw [hi]
+        (projectiveSiteMap B n g.left).left)).map
+        (cokernel.π (framedSubobject E φ F₀ hF₀ κ T'' (projectiveSiteMap B n a'') hT K).arrow) =
+      (Scheme.Modules.pullback (projectiveSpaceOverMap n ((𝒯).map g.left))).map
+        (cokernel.π (framedSubobject E φ F₀ hF₀ κ T'' (projectiveSiteMap B n a'') hT K).arrow) :=
+    rfl
+  rw [e₁, e₂, e₃]
   rfl
 
 /-- The submodule of `𝒪^{⊕ r}` corresponding to `K` does not depend on the proof that `T`

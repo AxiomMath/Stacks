@@ -175,7 +175,7 @@ private noncomputable def integralClosureEquivOfIsIntegral
   have he : (integralClosure B F).toSubring = (integralClosure D F).toSubring := by
     ext x
     exact ⟨fun hx => hx.tower_top, fun hx => isIntegral_trans (R := B) x hx⟩
-  { __ := RingEquiv.subringCongr he, commutes' _ := rfl }
+  AlgEquiv.ofCommutes (RingEquiv.subringCongr he) fun _ => rfl
 
 /-- The integral closure of a reduced Artinian algebra is the product of the integral closures of
 its residue fields. -/
@@ -423,7 +423,7 @@ private theorem tensorProduct_includeRight_essFiniteType
     (Algebra.TensorProduct.includeRight : D →ₐ[A] B ⊗[A] D).toRingHom.EssFiniteType := by
   let : Algebra D (B ⊗[A] D) := Algebra.TensorProduct.rightAlgebra
   let e : (B ⊗[A] D) ≃ₐ[D] (D ⊗[A] B) :=
-    { __ := Algebra.TensorProduct.comm A B D, commutes' _ := rfl }
+    (Algebra.TensorProduct.commRight A D B).symm
   exact RingHom.essFiniteType_algebraMap.mpr
     ((Algebra.EssFiniteType.iff_of_algEquiv e).mpr inferInstance)
 
@@ -435,7 +435,7 @@ private theorem tensorProduct_includeRight_comap_surjective
       (Algebra.TensorProduct.includeRight : D →ₐ[A] B ⊗[A] D).toRingHom) := by
   let : Algebra D (B ⊗[A] D) := Algebra.TensorProduct.rightAlgebra
   let e : (B ⊗[A] D) ≃ₐ[D] (D ⊗[A] B) :=
-    { __ := Algebra.TensorProduct.comm A B D, commutes' _ := rfl }
+    (Algebra.TensorProduct.commRight A D B).symm
   have : Module.FaithfullyFlat D (B ⊗[A] D) :=
     Module.FaithfullyFlat.of_linearEquiv D (D ⊗[A] B) e.toLinearEquiv
   exact PrimeSpectrum.comap_surjective_of_faithfullyFlat

@@ -53,7 +53,7 @@ theorem isWeaklyUnramified_of_artinSchreier_residue_not_pow
   let := hgal
   obtain ⟨hdvr, -, hind, -⟩ := hcase n a hn hpn ha hξ
   let := hdvr
-  apply isWeaklyUnramified_of_ramificationIdx'_eq_one B C L M
+  apply isWeaklyUnramified_of_ramificationIdx_eq_one B C L M
   intro m hm
   rw [IsLocalRing.eq_maximalIdeal hm]
   exact hind
@@ -190,8 +190,7 @@ private theorem isTotallyRamified_tensorProduct_of_weaklyUnramified
   let : (IsLocalRing.maximalIdeal S).LiesOver (IsLocalRing.maximalIdeal A) :=
     ⟨(IsLocalRing.maximalIdeal_comap (algebraMap A S)).symm⟩
   have hAS : ramificationIndex A S = Module.finrank K E := by
-    rw [ramificationIndex_eq_ramificationIdx A S,
-      ramificationIdx_eq_ramificationIdx'_maximalIdeal]
+    rw [ramificationIndex_eq_ramificationIdx A S]
     exact ramificationIdx_eq_finrank_of_totallyRamified A K E htot _ inferInstance inferInstance
   have hBR : ramificationIndex B R = Module.finrank L (L ⊗[K] E) := by
     have h1 := ramificationIndex_tower A B R
@@ -446,8 +445,6 @@ theorem exists_isWeakSolution_of_baseChanged_artinSchreier_residue
     (ramificationIndex_eq_ramificationIdx A₁ R).symm.trans hAR,
     (isWeaklyUnramified_iff_ramificationIdx_eq_one R Q).mp hRQ, one_mul]
 
-set_option synthInstance.maxHeartbeats 200000 in
--- The prepared tensor-base-change and Laurent-reduction assembly exceeds the default budget.
 /-- A prepared mixed Laurent presentation is solved over a prescribed orbit extension.
 
 This is the terminal mixed-coefficient arm of the degree-`p` equal-characteristic
@@ -547,7 +544,6 @@ theorem exists_isWeakSolution_of_prepared_mixed_laurent_orbitExtension
       f hfinj hfmax
   have heB : ramificationIndex B B₁ = p ^ rank := by
     rw [ramificationIndex_eq_ramificationIdx B B₁,
-      ramificationIdx_eq_ramificationIdx'_maximalIdeal,
       ramificationIdx_eq_finrank_of_totallyRamified B L L₁ htotB _
         inferInstance inferInstance, Module.finrank_baseChange, hdegree]
   have hresSurj := residueField_map_surjective_of_totallyRamified B L L₁ htotB

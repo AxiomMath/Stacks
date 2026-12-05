@@ -58,7 +58,7 @@ theorem det_one_sub_X_smul_blockMap_cyclicMatrix (d : ℕ) (g : R) :
   nontriviality Λ
   classical
   let S := PowerSeries Λ
-  let ψ : (Fin r → S) →ₗ[S] (Fin r → S) := Matrix.toLin' ((φ g).map (C (R := Λ)))
+  let ψ : (Fin r → S) →ₗ[S] (Fin r → S) := ((φ g).map (C (R := Λ))).mulVecLin
   let L : (Fin (d + 1) → Fin r → S) →ₗ[S] (Fin (d + 1) → Fin r → S) :=
     LinearMap.id - (X : S) • ProjectiveDeterminant.inducedEnd d ψ
   have hInd := ProjectiveDeterminant.det_one_sub_smul_inducedEnd (R := S) (M := Fin r → S) d ψ X
@@ -68,7 +68,7 @@ theorem det_one_sub_X_smul_blockMap_cyclicMatrix (d : ℕ) (g : R) :
     rw [ProjectiveDeterminant.det_eq_linearMap_det_of_basis (Pi.basisFun S (Fin r)),
       ← LinearMap.det_toMatrix' ]
     congr 1
-    rw [map_sub, LinearMap.toMatrix'_id, map_smul, LinearMap.toMatrix'_toLin']
+    rw [map_sub, LinearMap.toMatrix'_id, map_smul, Matrix.toMatrix'_mulVecLin]
   -- the left-hand side
   let b : Module.Basis (Fin (Fintype.card (Fin r × Fin (d + 1)))) S (Fin (d + 1) → Fin r → S) :=
     ((Pi.basisFun S (Fin r × Fin (d + 1))).map (blockEquiv S r d).symm).reindex
@@ -80,7 +80,7 @@ theorem det_one_sub_X_smul_blockMap_cyclicMatrix (d : ℕ) (g : R) :
     congr 1
     refine Matrix.ext fun p q => ?_
     rw [LinearMap.toMatrix'_apply]
-    simp only [L, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [L, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.sub_apply, LinearMap.id_apply, LinearMap.smul_apply, map_sub, map_smul,
       Pi.sub_apply, Pi.smul_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply,
       Matrix.map_apply, smul_eq_mul, LinearEquiv.apply_symm_apply, Pi.single_apply]
@@ -92,7 +92,7 @@ theorem det_one_sub_X_smul_blockMap_cyclicMatrix (d : ℕ) (g : R) :
     simp only [blockMap, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, Matrix.of_apply]
     refine Fin.cases ?_ (fun k' => ?_) k
     · rw [ProjectiveDeterminant.inducedEnd_apply_zero, cyclicMatrix_zero_apply]
-      simp only [ψ, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, blockEquiv,
+      simp only [ψ, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, blockEquiv,
         LinearEquiv.coe_symm_mk, Matrix.map_apply]
       by_cases hj : j = Fin.last d
       · subst hj

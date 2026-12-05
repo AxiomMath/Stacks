@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import StacksFrontier.AlgebraicGeometry.Chow.RelativeCycles.InvolutionQuotientFactor
 public import StacksFrontier.AlgebraicGeometry.Chow.RelativeCycles.SectionCycle
 public import StacksFrontier.AlgebraicGeometry.Chow.RelativeCycles.SymmetricSquarePlaneField

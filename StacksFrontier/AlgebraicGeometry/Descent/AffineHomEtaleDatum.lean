@@ -161,7 +161,7 @@ theorem exists_transition_of_isPushout
         = (algebraMap A T a ⊗ₜ[R] (1 : A)) * ((1 : T) ⊗ₜ[R] b) := by
       rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
     rw [hmul, map_mul, key1, key2, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  refine ⟨AlgEquiv.ofRingEquiv (f := f) ?_, hτ⟩
+  refine ⟨AlgEquiv.ofCommutes f ?_, hτ⟩
   intro r
   have h0 : (algebraMap R (T ⊗[R] A)) r = algebraMap A T (algebraMap R A r) ⊗ₜ[R] (1 : A) := by
     rw [← IsScalarTower.algebraMap_apply R A T]

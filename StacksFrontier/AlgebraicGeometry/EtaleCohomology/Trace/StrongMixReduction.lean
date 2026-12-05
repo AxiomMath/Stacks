@@ -55,30 +55,30 @@ public theorem exists_mulVec_eq_smul_pow_eq_of_pow_mulVec_eq_smul {K : Type*} [F
         rw [add_comm F j, pow_add, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul]
         exact W.smul_mem c (ih j (by omega))
   have hAW : ∀ w ∈ W, A *ᵥ w ∈ W := fun w hw => by
-    refine (Submodule.span_le (p := W.comap (Matrix.toLin' A))).2 ?_ hw
+    refine (Submodule.span_le (p := W.comap A.mulVecLin)).2 ?_ hw
     rintro _ ⟨k, rfl⟩
-    rw [SetLike.mem_coe, Submodule.mem_comap, Matrix.toLin'_apply, Matrix.mulVec_mulVec,
+    rw [SetLike.mem_coe, Submodule.mem_comap, Matrix.mulVecLin_apply, Matrix.mulVec_mulVec,
       ← pow_succ']
     exact hgen _
   -- `A ^ F` acts on `W` by `c`
   have hcW : ∀ w ∈ W, (A ^ F) *ᵥ w = c • w := fun w hw => by
-    have := LinearMap.eqOn_span (f := Matrix.toLin' (A ^ F))
+    have := LinearMap.eqOn_span (f := (A ^ F).mulVecLin)
       (g := c • LinearMap.id) (s := Set.range fun k : Fin F => (A ^ (k : ℕ)) *ᵥ ξ) ?_ hw
-    · simpa only [Matrix.toLin'_apply, LinearMap.smul_apply, LinearMap.id_apply] using this
+    · simpa only [Matrix.mulVecLin_apply, LinearMap.smul_apply, LinearMap.id_apply] using this
     rintro _ ⟨k, rfl⟩
-    simp only [Matrix.toLin'_apply, LinearMap.smul_apply, LinearMap.id_apply]
+    simp only [Matrix.mulVecLin_apply, LinearMap.smul_apply, LinearMap.id_apply]
     rw [Matrix.mulVec_mulVec, ← pow_add, add_comm, pow_add, ← Matrix.mulVec_mulVec, h,
       Matrix.mulVec_smul]
   -- an eigenvector of `A` in `W`
-  let f : Module.End K W := (Matrix.toLin' A).restrict (p := W) (q := W) fun w hw => by
-    rw [Matrix.toLin'_apply]; exact hAW w hw
+  let f : Module.End K W := A.mulVecLin.restrict (p := W) (q := W) fun w hw => by
+    rw [Matrix.mulVecLin_apply]; exact hAW w hw
   have : Nontrivial W := ⟨⟨⟨ξ, Submodule.subset_span ⟨⟨0, hF⟩, by simp⟩⟩, 0, fun h0 =>
     hξ (congrArg Subtype.val h0)⟩⟩
   obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue f
   obtain ⟨η, hη⟩ := hμ.exists_hasEigenvector
   have hfη : A *ᵥ (η : n → K) = μ • (η : n → K) := by
     have := congrArg Subtype.val hη.apply_eq_smul
-    simpa [f, Matrix.toLin'_apply] using this
+    simpa [f] using this
   have hpowη : ∀ k : ℕ, (A ^ k) *ᵥ (η : n → K) = μ ^ k • (η : n → K) := fun k => by
     induction k with
     | zero => simp
@@ -113,8 +113,8 @@ theorem tensorFinEquiv_tmul {a b : ℕ} (x : Fin a → K) (y : Fin b → K) :
 public theorem kroneckerMonoidHom_mulVec_kroneckerVec {a b : ℕ} (A : Matrix (Fin a) (Fin a) K)
     (B : Matrix (Fin b) (Fin b) K) (x : Fin a → K) (y : Fin b → K) :
     kroneckerMonoidHom (A, B) *ᵥ kroneckerVec x y = kroneckerVec (A *ᵥ x) (B *ᵥ y) := by
-  rw [← tensorFinEquiv_tmul, ← tensorFinEquiv_map, TensorProduct.map_tmul, Matrix.toLin'_apply,
-    Matrix.toLin'_apply, tensorFinEquiv_tmul]
+  rw [← tensorFinEquiv_tmul, ← tensorFinEquiv_map, TensorProduct.map_tmul, Matrix.toLin'_apply',
+    Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, tensorFinEquiv_tmul]
 
 /-- The Kronecker product of nonzero vectors is nonzero. -/
 public theorem kroneckerVec_ne_zero {a b : ℕ} {x : Fin a → K} {y : Fin b → K} (hx : x ≠ 0)

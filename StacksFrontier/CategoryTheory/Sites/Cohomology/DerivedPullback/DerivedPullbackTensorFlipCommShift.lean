@@ -49,7 +49,7 @@ attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
 /- The construction behind `Stacks.SheafOfModules.canonicalDerivedTensorProduct`, which is
-opaque (`irreducible_def`); the computations below are made with it. -/
+opaque (`@[no_expose]`); the computations below are made with it. -/
 local notation "exactTensorProduct" Z:max => derivedTensorProductOfExact Z
   (derivedTensorBifunctor_commShift₂Int Z) (derivedTensorBifunctor_isTriangulated_flipObj Z)
   (derivedTensorBifunctor_isTriangulated_obj Z)
@@ -579,7 +579,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_ofExact
 
 /-- **Stacks 07A4 commutes with the shift in the first variable**: for the canonical derived
 tensor products, `Lf^*(K ⊗^L L) ≅ Lf^*K ⊗^L Lf^*L` with `L` fixed is compatible with the shift
-in `K`.  The canonical derived tensor product is opaque (`irreducible_def`); its defining equation
+in `K`.  The canonical derived tensor product is opaque (`@[no_expose]`); its defining equation
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct_def` reduces this to
 `Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullbackTensorFlipObjIso_commShift_ofExact`. -/
 theorem derivedPullbackTensorFlipObjIso_commShift

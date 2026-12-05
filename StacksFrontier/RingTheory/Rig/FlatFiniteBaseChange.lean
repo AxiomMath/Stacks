@@ -75,8 +75,8 @@ public theorem flat_localizationAway_tensorProduct_of_flat (a : A)
       Submonoid.powers (algebraMap A (C ⊗[A] B) a) := by
     rw [Submonoid.map_powers]
     exact congrArg Submonoid.powers ((Algebra.TensorProduct.comm A B C).commutes a)
-  exact Module.Flat.of_linearEquiv (AlgEquiv.ofRingEquiv
-      (f := IsLocalization.ringEquivOfRingEquiv (Localization.Away (algebraMap A (B ⊗[A] C) a))
+  exact Module.Flat.of_linearEquiv (AlgEquiv.ofCommutes
+      (IsLocalization.ringEquivOfRingEquiv (Localization.Away (algebraMap A (B ⊗[A] C) a))
         (Localization.Away (algebraMap A (C ⊗[A] B) a))
         (Algebra.TensorProduct.comm A B C).toRingEquiv hmon) fun c => by
     rw [IsScalarTower.algebraMap_apply C (B ⊗[A] C)

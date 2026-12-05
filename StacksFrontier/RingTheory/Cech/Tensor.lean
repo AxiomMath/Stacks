@@ -72,7 +72,7 @@ theorem congrLinearEquiv_lof {R : Type*} [Semiring R] {ι : Type*} [DecidableEq 
     [(i : ι) → AddCommMonoid (P i)] [(i : ι) → Module R (P i)]
     (e : (i : ι) → N i ≃ₗ[R] P i) (i : ι) (x : N i) :
     congrLinearEquiv e (lof R ι N i x) = lof R ι P i (e i x) := by
-  simp only [coe_congrLinearEquiv, lmap_lof, LinearEquiv.coe_coe]
+  simp only [coe_congrLinearEquiv, lmap_lof, LinearEquiv.coe_toLinearMap]
 
 end DirectSum
 
@@ -154,7 +154,7 @@ theorem cechι_tensorEquiv_tmul {s t : Finset (Fin r)} (hst : s ⊆ t) (m : M)
         = LocalizedModule.mkLinearMap S M (a • m) := fun S => by
       rw [LocalizedModule.tensorEquiv_tmul, LocalizedModule.mkLinearMap_smul_mk_one,
         LocalizedModule.mkLinearMap_apply]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.mk_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply]
     rw [key₀, cechι_mk, cechι_mk, key₀]
   exact LinearMap.congr_fun key x
 
@@ -200,7 +200,7 @@ theorem termTensorEquiv_comm_d (p : ℕ) :
     (termTensorEquiv f M (p + 1)).toLinearMap.comp (cechD f M p)
       = (LinearMap.lTensor M (cechD f R p)).comp (termTensorEquiv f M p).toLinearMap := by
   refine DirectSum.linearMap_ext R fun s => LinearMap.ext fun y => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   obtain ⟨w, rfl⟩ : ∃ w, LocalizedModule.tensorEquiv M (cechSub f s.val) w = y :=
     ⟨(LocalizedModule.tensorEquiv M (cechSub f s.val)).symm y, by simp⟩
   induction w using TensorProduct.inductionOn with

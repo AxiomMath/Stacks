@@ -357,10 +357,10 @@ theorem height_comap (hmn : m ≠ n) (hmax : ∀ q : Ideal B, q.IsMaximal → q 
       PrimeSpectrum (pinch m n φ)) = Order.height (⟨Q, inferInstance⟩ : PrimeSpectrum B) := by
   let α := {p : PrimeSpectrum B // ¬ p.asIdeal.IsMaximal}
   let g : α → PrimeSpectrum (pinch m n φ) := fun p => comapPrimeSpectrum φ p.val
-  have hg : StrictMono g := strictMono_comapPrimeSpectrum.comp (Subtype.strictMono_coe _)
+  have hg : StrictMono g := strictMono_comapPrimeSpectrum.comp (Subtype.val_strictMono _)
   have h1 : Order.height (⟨⟨Q, inferInstance⟩, hQ⟩ : α) =
       Order.height (⟨Q, inferInstance⟩ : PrimeSpectrum B) := by
-    refine Order.height_eq_of_strictMono Subtype.val (Subtype.strictMono_coe _)
+    refine Order.height_eq_of_strictMono Subtype.val (Subtype.val_strictMono _)
       (fun a b hb => ?_) _
     have hb' : b.asIdeal < a.val.asIdeal := hb
     exact ⟨⟨b, fun hbm => hb'.ne (hbm.eq_of_le a.val.isPrime.ne_top hb'.le)⟩, hb, rfl⟩

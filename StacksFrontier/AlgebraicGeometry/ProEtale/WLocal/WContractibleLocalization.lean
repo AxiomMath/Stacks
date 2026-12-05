@@ -73,12 +73,8 @@ theorem isWContractible_localizationRing
   let g : A' →+* A := e₀.toRingHom
   let : Algebra A A' := f.toAlgebra
   let : Algebra A' A := g.toAlgebra
-  let e : A ≃ₐ[A] A' :=
-    { toRingEquiv := e₀.symm
-      commutes' := fun _ => rfl }
-  let e' : A' ≃ₐ[A'] A :=
-    { toRingEquiv := e₀
-      commutes' := fun _ => rfl }
+  let e : A ≃ₐ[A] A' := AlgEquiv.ofCommutes e₀.symm fun _ => rfl
+  let e' : A' ≃ₐ[A'] A := AlgEquiv.ofCommutes e₀ fun _ => rfl
   let : IsLocalization (IsUnit.submonoid A) A := IsLocalization.self le_rfl
   let : IsLocalization (IsUnit.submonoid A') A' := IsLocalization.self le_rfl
   let : IsLocalization (IsUnit.submonoid A) A' :=

@@ -198,7 +198,7 @@ lemma eq_zero_of_forall_extendScalars_residueField_map_eq_zero [IsReduced R]
       TensorProduct R K' N) = 0 :=
     tmul_one_apply_eq_zero_of_extendScalars_map_eq_zero _ f (h p) x
   have := congrArg ((TensorProduct.rid R K').toLinearMap ∘ₗ LinearMap.lTensor K' (b.coord j)) hx
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, map_zero] at this
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, map_zero] at this
   replace this : algebraMap R p.ResidueField (b.repr (f.hom x) j) * 1 = 0 := this
   rw [mul_one] at this
   rw [← Ideal.ker_algebraMap_residueField (I := p)]

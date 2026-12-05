@@ -846,7 +846,7 @@ public theorem exists_away_injective_alpha_of_flat_localizedModule
           ((D.alpha i ∘ₗ e.symm.toLinearMap).restrictScalars R)).restrictScalars R) huniv
     obtain ⟨t, htm, ht⟩ := Stacks.Flatness.exists_smul_eq_zero_of_injective_localizedModule_map
       (Submonoid.powers g) (D.alpha i ∘ₗ e.symm.toLinearMap) hinj (e x)
-      (by simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      (by simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.symm_apply_apply]; exact hx)
     refine ⟨t, htm, ?_⟩
     have h : e.symm ((algebraMap R (D.B i) t) • e x) = e.symm 0 := congrArg e.symm ht

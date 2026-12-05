@@ -1165,7 +1165,6 @@ is initial in `CommRingCat`, so `Under (CommRingCat.of (ULift ℤ))` is `CommRin
 ring of finite presentation over `ℤ` is a finitely presented algebra over `ULift ℤ`. -/
 lemma isFinitelyPresentable_of_finitePresentation (R : CommRingCat.{u})
     (h : Algebra.FinitePresentation ℤ R) : IsFinitelyPresentable.{u} R := by
-  have := Cardinal.fact_isRegular_aleph0.{u}
   have hfp : (CommRingCat.isInitial.to R).hom.FinitePresentation := by
     rw [CommRingCat.isInitial.hom_ext (CommRingCat.isInitial.to R)
       (CommRingCat.ofHom ((algebraMap ℤ R).comp ULift.ringEquiv.toRingHom)),

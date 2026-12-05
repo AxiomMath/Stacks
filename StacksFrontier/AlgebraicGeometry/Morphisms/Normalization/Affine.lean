@@ -242,7 +242,7 @@ lemma residueField_isLocalizationAtPrime
   let hres : (X.presheaf.stalk η.val.val) ≃+* (X.residueField η.val.val) :=
     (asIso (X.residue η.val.val)).commRingCatIsoToRingEquiv
   let hAlg : (X.presheaf.stalk η.val.val) ≃ₐ[Γ(X, U)] (X.residueField η.val.val) :=
-    AlgEquiv.ofRingEquiv (f := hres) fun _ ↦ rfl
+    AlgEquiv.ofCommutes hres fun _ ↦ rfl
   exact IsLocalization.isLocalization_of_algEquiv
     (hU.primeIdealOf x).asIdeal.primeCompl hAlg
 
@@ -520,7 +520,7 @@ noncomputable def genericPreimageSectionsAlgEquivFractionRing
   let eS : S ≃+* (∀ η : I, X.residueField η.val.val) :=
     genericPreimageSectionsRingEquiv X U
   let eSA : S ≃ₐ[R] (∀ η : I, X.residueField η.val.val) :=
-    AlgEquiv.ofRingEquiv (f := eS) fun r ↦ funext fun η ↦
+    AlgEquiv.ofCommutes eS fun r ↦ funext fun η ↦
       congrArg (fun k : Γ(X, U) ⟶ X.residueField η.val.val => k r)
         (genericPreimageSectionsRingEquiv_comp_app X U η)
   let eL : (∀ η : I, X.residueField η.val.val) ≃ₐ[R]
@@ -693,7 +693,7 @@ noncomputable def preimageNormalizationIsoSpecIntegralClosure
   let eS : S ≃+* FractionRing A :=
     genericPreimageSectionsRingEquivFractionRingAffine U hU e
   let eSA : S ≃ₐ[A] FractionRing A :=
-    AlgEquiv.ofRingEquiv (f := eS)
+    AlgEquiv.ofCommutes eS
       (genericPreimageSectionsRingEquivFractionRingAffine_commutes U hU e)
   let eIntegral : integralClosure R S ≃+* integralClosure A (FractionRing A) :=
     eBase.trans eSA.mapIntegralClosure.toRingEquiv
@@ -735,7 +735,7 @@ theorem preimageNormalizationIsoSpecIntegralClosure_hom_comp
   let eS : S ≃+* FractionRing A :=
     genericPreimageSectionsRingEquivFractionRingAffine U hU e
   let eSA : S ≃ₐ[A] FractionRing A :=
-    AlgEquiv.ofRingEquiv (f := eS)
+    AlgEquiv.ofCommutes eS
       (genericPreimageSectionsRingEquivFractionRingAffine_commutes U hU e)
   let eIntegral : integralClosure R S ≃+* integralClosure A (FractionRing A) :=
     eBase.trans eSA.mapIntegralClosure.toRingEquiv

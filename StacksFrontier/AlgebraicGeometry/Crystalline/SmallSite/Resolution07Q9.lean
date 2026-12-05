@@ -433,10 +433,10 @@ def liftToComplex {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
     [∀ n, Injective (K.X n)] (g : G ⟶ K.X 0) (hg : g ≫ K.d 0 1 = 0) :
     J.cocomplex ⟶ K :=
   CochainComplex.mkHom _ _ (J.liftToComplexZero K g) (J.liftToComplexOne K g hg)
-    (J.d_comp_liftToComplexOne K g hg).symm
+    (J.d_comp_liftToComplexOne K g hg)
     fun n ⟨f, f', w⟩ => ⟨(J.exact_succ n).descToInjective (f' ≫ K.d (n + 1) (n + 2))
-      (by dsimp; rw [reassoc_of% w.symm, K.d_comp_d, comp_zero]),
-      ((J.exact_succ n).comp_descToInjective _ _).symm⟩
+      (by dsimp; rw [reassoc_of% w, K.d_comp_d, comp_zero]),
+      (J.exact_succ n).comp_descToInjective _ _⟩
 
 /-- `CategoryTheory.InjectiveResolution.liftToComplex` extends `g` in degree zero. -/
 @[reassoc]

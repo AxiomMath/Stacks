@@ -380,15 +380,10 @@ private theorem finitePresentation_uLift {A : Type u} {B : Type v} [CommRing A] 
   let : Algebra A (ULift.{max u v} B) := ULift.algebra
   let : Algebra (ULift.{max u v} A) A := ULift.algebra' A A
   let : Algebra (ULift.{max u v} A) (ULift.{max u v} B) := ULift.algebra' A _
-  have heB : ∀ a : A, (ULift.ringEquiv (R := B)).symm (algebraMap A B a) =
-      algebraMap A (ULift.{max u v} B) a := fun _ => rfl
   have hAB : Algebra.FinitePresentation A (ULift.{max u v} B) :=
-    Algebra.FinitePresentation.equiv
-      (AlgEquiv.ofRingEquiv (f := (ULift.ringEquiv (R := B)).symm) heB)
+    Algebra.FinitePresentation.equiv ULift.algEquiv.symm
   have hA'A : Algebra.FinitePresentation (ULift.{max u v} A) A :=
-    Algebra.FinitePresentation.equiv
-      ({ toRingEquiv := ULift.ringEquiv (R := A), commutes' := fun _ => rfl } :
-        ULift.{max u v} A ≃ₐ[ULift.{max u v} A] A)
+    Algebra.FinitePresentation.equiv (A := ULift.{max u v} A) ULift.algEquiv
   have : IsScalarTower (ULift.{max u v} A) A (ULift.{max u v} B) :=
     IsScalarTower.of_algebraMap_eq' (by ext r; rfl)
   exact Algebra.FinitePresentation.trans (ULift.{max u v} A) A (ULift.{max u v} B)
@@ -402,7 +397,7 @@ public theorem isWContractible_of_ringEquiv {A : Type u} {A' : Type v} [CommRing
     ProetaleWContractible.IsWContractible.{v, max u v} A' := by
   let f : A →+* A' := e.symm.toRingHom
   let : Algebra A A' := f.toAlgebra
-  let ealg : A ≃ₐ[A] A' := { toRingEquiv := e.symm, commutes' := fun _ => rfl }
+  let ealg : A ≃ₐ[A] A' := AlgEquiv.ofCommutes e.symm (fun _ => rfl)
   have : IsLocalization (IsUnit.submonoid A) A := IsLocalization.self le_rfl
   have : IsLocalization (IsUnit.submonoid A) A' :=
     IsLocalization.isLocalization_of_algEquiv (IsUnit.submonoid A) ealg

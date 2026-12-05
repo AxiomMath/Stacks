@@ -78,10 +78,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-! ### Flat base change of the conormal module -/
 
-section
-
-set_option backward.isDefEq.respectTransparency.types false
-set_option backward.defeqAttrib.useBackward true
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 private lemma tensorCotangentHom_injective_of_flat_quotient
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] (I : Ideal S) [Module.Flat R (S ⧸ I)] :
@@ -124,6 +122,7 @@ private lemma tensorCotangentHom_injective_of_flat_quotient
     (I.cotangentToQuotientSquare.restrictScalars R)
     I.cotangentToQuotientSquare_injective he T
 
+set_option backward.isDefEq.respectTransparency.types false in
 private noncomputable def tensorCotangentOfFlatTarget
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
     (P : Algebra.Extension R S) (T : Type*) [CommRing T] [Algebra R T] :
@@ -141,6 +140,7 @@ private noncomputable def tensorCotangentOfFlatTarget
       (Ideal.Cotangent.equivOfEq _ _ (P.ker_baseChange T).symm).restrictScalars T ≪≫ₗ
       (P.baseChange (T := T)).cotangentEquivCotangentKer.symm.restrictScalars T
 
+set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 private lemma tensorCotangentOfFlatTarget_tmul
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
@@ -168,7 +168,7 @@ private lemma cotangent_liftBaseChange_bijective_of_flat_target
   have heq : f.restrictScalars T ∘ₗ e.symm.toLinearMap =
       (tensorCotangentOfFlatTarget P T).toLinearMap := by
     refine TensorProduct.AlgebraTensorModule.ext fun t x => ?_
-    simp only [LinearMap.coe_restrictScalars, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_restrictScalars, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       e, Algebra.IsPushout.cancelBaseChange_symm_tmul, f, LinearMap.liftBaseChange_tmul,
       tensorCotangentOfFlatTarget_tmul]
     exact IsScalarTower.algebraMap_smul (T ⊗[R] S) t _
@@ -255,15 +255,9 @@ lemma cotangent_intrinsic_baseChange_cycle_injective_of_flat
     ((congrArg Subtype.val ((Algebra.Generators.H1Cotangent.equiv G P').injective
       (hqy.trans (map_zero _).symm))).trans (map_zero f).symm)
 
-end
-
 /-! ### Two-term cochain complexes -/
 
 open scoped ChangeOfRings
-
-section
-
-set_option backward.isDefEq.respectTransparency false
 
 private lemma fromExtendScalars_one_tmul
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
@@ -274,6 +268,7 @@ private lemma fromExtendScalars_one_tmul
   change (1 : S) • g x = g x
   exact one_smul S (g x)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Two additive maps out of an extension of scalars agreeing on pure tensors are equal. -/
 private lemma extendScalars_addMonoidHom_apply_eq
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {X : ModuleCat R}
@@ -319,7 +314,7 @@ private lemma exists_map_double
       clear hij
       subst j
       simp only [φ, dite_eq_left rfl, dite_eq_right hne.symm,
-        eqToHom_refl, Category.id_comp, Category.comp_id, dite_true]
+        eqToHom_refl, Category.id_comp, Category.comp_id]
       dsimp only [K, L, Functor.mapHomologicalComplex_obj_d]
       rw [HomologicalComplex.double_d d hd hne,
         HomologicalComplex.double_d e hd hne]
@@ -587,8 +582,6 @@ private lemma exists_double_shortExact
       exact ⟨0, (map_zero _).trans hx0.symm⟩
     · exact S.exact_of_isZero_X₂ (HomologicalComplex.isZero_double_X d hd n hn' hn)
 
-end
-
 /-! ### From Tor amplitude to flatness of the conormal term -/
 
 section TorAmplitude
@@ -772,8 +765,6 @@ section Statement
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra ULift.algebra'
 
-set_option backward.isDefEq.respectTransparency false
-
 /-- Extension of scalars along `B → B'` of a lifted `B`-module `M`, as an additive equivalence
 with the base change `B' ⊗[B] M`. -/
 private def extendScalarsULiftAddEquiv.{u₁, u₂, u₃} (B : Type u₁) (B' : Type u₂) [CommRing B]
@@ -804,6 +795,7 @@ private lemma extendScalarsULiftAddEquiv_tmul.{u₁, u₂, u₃} (B : Type u₁)
         max u₁ u₂ u₃, max u₁ u₂ u₃} B B' B' M).symm (a ⊗ₜ x)).down = _
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 -- The lifted module categories over four rings in independent universes put every scalar tower
 -- and every `ULift` module structure through instance search.
 -- The chain map between the two doubles is produced from the module-level comparison, whose

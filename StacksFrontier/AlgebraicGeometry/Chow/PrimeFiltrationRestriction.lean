@@ -55,7 +55,7 @@ theorem map_submoduleOf_equivMapOfInjective (f : M →ₗ[R] N)
       (B.map f).submoduleOf (A.map f) := by
   ext z
   simp only [Submodule.mem_map, Submodule.submoduleOf, Submodule.mem_comap,
-    Submodule.subtype_apply, LinearEquiv.coe_coe]
+    Submodule.subtype_apply, LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨w, hw, rfl⟩
     rw [Submodule.coe_equivMapOfInjective_apply]

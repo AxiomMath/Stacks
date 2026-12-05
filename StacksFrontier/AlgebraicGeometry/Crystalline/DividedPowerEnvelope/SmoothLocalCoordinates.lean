@@ -63,7 +63,7 @@ private theorem exists_notMem_smul_mem_of_notMem_support_quotient {M : Type*} [A
     (h : (⟨p, inferInstance⟩ : PrimeSpectrum A) ∉ Module.support A (M ⧸ L)) :
     ∃ u ∉ p, ∀ x : M, u • x ∈ L := by
   rw [Module.mem_support_iff_of_finite] at h
-  obtain ⟨u, hu, hup⟩ := IsConcreteLE.not_le_iff_exists.mp h
+  obtain ⟨u, hu, hup⟩ := not_le_iff_exists_mem_notMem.mp h
   refine ⟨u, hup, fun x => ?_⟩
   have := Module.mem_annihilator.mp hu (Submodule.Quotient.mk x)
   rwa [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero] at this

@@ -262,11 +262,11 @@ private theorem ind_etale_of_base_equiv.{u}
     (h : (CommAlgCat.etale R).ind.{u} (CommAlgCat.of R A)) :
     (CommAlgCat.etale S).ind.{u} (CommAlgCat.of S A) := by
   let E := (commAlgCatEquivUnder (.of R)).trans
-    ((Under.mapIso e.toCommRingCatIso).trans (commAlgCatEquivUnder (.of S)).symm)
+    ((Under.mapIso e.toCommRingCatIso.symm).trans (commAlgCatEquivUnder (.of S)).symm)
   obtain ⟨J, _, _, pres, hp⟩ := h
   refine ⟨J, inferInstance, inferInstance, (pres.map E.functor).ofIso ?_, fun j => ?_⟩
   · let B : CommAlgCat S := E.functor.obj (CommAlgCat.of R A)
-    let f : B ≃ₐ[S] A := { toRingEquiv := RingEquiv.refl A, commutes' := fun s => (he s).symm }
+    let f : B ≃ₐ[S] A := AlgEquiv.ofCommutes (RingEquiv.refl A) (fun s => (he s).symm)
     exact CommAlgCat.isoMk f
   · let B := pres.diag.obj j
     let : Algebra S R := e.toRingHom.toAlgebra
@@ -735,7 +735,7 @@ public theorem isNoetherianRing_iff_henselizations_and_completion_properties.{u,
   · let C := AdicCompletion (maximalIdeal R) R
     let D := AdicCompletion (maximalIdeal Rh) Rh
     let : Algebra Rh C := (e.symm.toRingHom.comp (algebraMap Rh D)).toAlgebra
-    let E : C ≃ₐ[Rh] D := AlgEquiv.ofRingEquiv (f := e)
+    let E : C ≃ₐ[Rh] D := AlgEquiv.ofCommutes e
       (fun x => e.apply_symm_apply (algebraMap Rh D x))
     have : IsScalarTower R Rh C := IsScalarTower.of_algebraMap_eq fun r => by
       apply e.injective

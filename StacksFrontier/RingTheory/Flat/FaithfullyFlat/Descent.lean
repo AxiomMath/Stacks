@@ -10,6 +10,7 @@ import Mathlib.RingTheory.Flat.Equalizer
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.FinitePresentation
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 import StacksCore.Tactic.EgaSgaAttribute
 import StacksCore.Tactic.StacksAttribute
 
@@ -283,9 +284,8 @@ theorem countablyGenerated_of_faithfullyFlat_baseChange
   refine ⟨s, Set.countable_iUnion fun y => ((fs y).finite_toSet.image _).countable, ?_⟩
   set M' : Submodule R M := Submodule.span R s
   rw [← Submodule.range_subtype M', LinearMap.range_eq_top,
-    ← Module.FaithfullyFlat.lTensor_surjective_iff_surjective R S M'.subtype]
-  change Function.Surjective (LinearMap.baseChange S M'.subtype)
-  rw [← LinearMap.range_eq_top, eq_top_iff, ← hYspan, Submodule.span_le]
+    ← LinearMap.baseChange_surjective_iff R _ (A := S), ← LinearMap.range_eq_top, eq_top_iff,
+    ← hYspan, Submodule.span_le]
   intro y hy
   have hy' : y = ∑ p ∈ fs ⟨y, hy⟩, p.1 ⊗ₜ[R] p.2 := hfs ⟨y, hy⟩
   rw [SetLike.mem_coe, hy']

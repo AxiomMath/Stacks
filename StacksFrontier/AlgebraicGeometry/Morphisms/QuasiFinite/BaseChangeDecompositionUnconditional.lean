@@ -56,6 +56,8 @@ universe u
 
 namespace AlgebraicGeometry
 
+attribute [local instance] isZariskiLocalAtTarget_isFinite
+
 private lemma exists_thickening_finiteEtale_of_finite_family_general
     {Y X : Scheme.{u}} (f : Y ⟶ X) {n : ℕ}
     (S : Fin n → Scheme.{u}) [∀ i, IsAffine (S i)]

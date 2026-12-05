@@ -231,8 +231,8 @@ private theorem postcomp_comp
 
 
 section ChainAdjunction
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 /-- The Hom complex functor `M ↦ Hom(L, M)` on cochain complexes. -/
 noncomputable def chainHomFunctor (L : CochainComplex (ModuleCat R) ℤ) :
     CochainComplex (ModuleCat R) ℤ ⥤ CochainComplex (ModuleCat R) ℤ where

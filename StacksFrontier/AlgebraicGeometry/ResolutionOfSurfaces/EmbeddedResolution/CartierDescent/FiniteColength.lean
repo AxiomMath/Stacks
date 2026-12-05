@@ -101,7 +101,7 @@ private theorem bijective_isLocalizedModule_map {R : Type*} [CommRing R] (S : Su
     apply IsLocalizedModule.ext S f (fun x => IsLocalizedModule.map_units (g.comp F) x)
     rw [IsLocalizedModule.map_comp]
     refine LinearMap.ext fun m => ?_
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show (IsLocalizedModule.iso S f).symm (f m) = LocalizedModule.mk m 1 from ?_]
     · rw [IsLocalizedModule.iso_apply_mk]; simp
     · rw [IsLocalizedModule.iso_symm_apply' S f (f m) m 1 (by simp)]
@@ -237,7 +237,7 @@ theorem bijective_pi_localizedModule_quotient
     have hkey : g.comp F = pe.symm.toLinearMap.comp (mkPe.toLinearMap.comp mkw) := by
       refine LinearMap.ext fun m => ?_
       apply pe.injective
-      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.apply_symm_apply]
       change (g.comp F m) w = _
       simp only [hg, hF, LinearMap.comp_apply, LinearMap.pi_apply, LinearMap.proj_apply]
@@ -245,7 +245,7 @@ theorem bijective_pi_localizedModule_quotient
     rw [hkey]
     exact IsLocalizedModule.of_linearEquiv P.primeCompl (mkPe.toLinearMap.comp mkw) pe.symm
   · -- an element of `K ∖ P` annihilates everything, so both sides vanish
-    obtain ⟨s, hsK, hsP⟩ : ∃ s ∈ K, s ∉ P := IsConcreteLE.not_le_iff_exists.mp hKP
+    obtain ⟨s, hsK, hsP⟩ : ∃ s ∈ K, s ∉ P := not_le_iff_exists_mem_notMem.mp hKP
     have hq : ∀ c : B ⧸ K, s • c = 0 := fun c => smul_quotient_eq_zero K hsK c
     have hfac : ∀ p : T, Subsingleton (LocalizedModule P.primeCompl
         (LocalizedModule (p : PrimeSpectrum B).asIdeal.primeCompl (B ⧸ K))) := fun p =>

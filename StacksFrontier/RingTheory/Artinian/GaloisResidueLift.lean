@@ -191,7 +191,7 @@ theorem ker_toField : RingHom.ker (toField A K) = maximalIdeal (Lift A K) :=
 /-- **The residue field of `Lift A K` is `K`**, as a `k`-algebra: the isomorphism induced by
 `toField`. -/
 def residueFieldEquiv : ResidueField (Lift A K) ≃ₐ[ResidueField A] K :=
-  AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq (ker_toField A K).symm).trans
+  AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq (ker_toField A K).symm).trans
       (RingHom.quotientKerEquivOfSurjective (toField_surjective A K))) (by
     intro x
     obtain ⟨a, rfl⟩ := residue_surjective x

@@ -243,7 +243,7 @@ private theorem inverseTransition_rTensor_transition01
     change (inverseTransition R A D).toLinearMap.rTensor A
         (((D.transition.toLinearMap.restrictScalars R).rTensor A) (x ⊗ₜ[R] b)) = _
     rw [LinearMap.rTensor_tmul, LinearMap.rTensor_tmul, transition_restrictScalars_apply,
-      LinearEquiv.coe_coe, inverseTransition_transition]
+      LinearEquiv.coe_toLinearMap, inverseTransition_transition]
 
 /-- The two parallel arrows agree after `θ ∘ (1 ⊗ δ₀¹)`; this is the cocycle condition. -/
 theorem inverseTransition01AfterUnit_inverseTransitionUnit
@@ -399,7 +399,7 @@ theorem multiplyLastSection_inverseTransition01AfterUnit
         ((TensorProduct.assoc R A (restrictModule R A D.module) A).symm
           ((1 : A) ⊗ₜ[R] (n ⊗ₜ[R] b)))) =
       inverseTransition R A D ((1 : A) ⊗ₜ[R] restrictedScalarAction R A D.module b n)
-    rw [TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, LinearEquiv.coe_coe,
+    rw [TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, LinearEquiv.coe_toLinearMap,
       multiplyLastSection_tmul, inverseTransition_one_tmul_restrictedScalarAction]
 
 /-- **The transition of a descent datum restricts to the identity on the diagonal**: multiplying

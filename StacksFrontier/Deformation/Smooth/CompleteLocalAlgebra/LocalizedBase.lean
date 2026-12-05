@@ -237,14 +237,13 @@ private noncomputable def specialFibre_algEquiv_quotient
       (Λ ⧸ p) ⊗[Λ] R :=
     Algebra.TensorProduct.quotIdealMapEquivQuotTensor R p
   let e₂ : ((Λ ⧸ p) ⊗[Λ] R) ≃ₐ[Λ ⧸ p] Bbar :=
-    { toRingEquiv := (Algebra.TensorProduct.comm Λ (Λ ⧸ p) R).toRingEquiv
-      commutes' := by
-        intro a
-        obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
-        change (Algebra.TensorProduct.comm Λ (Λ ⧸ p) R)
-          (Ideal.Quotient.mk p r ⊗ₜ[Λ] (1 : R)) =
-          (1 : R) ⊗ₜ[Λ] Ideal.Quotient.mk p r
-        rfl }
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm Λ (Λ ⧸ p) R).toRingEquiv <| by
+      intro a
+      obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
+      change (Algebra.TensorProduct.comm Λ (Λ ⧸ p) R)
+        (Ideal.Quotient.mk p r ⊗ₜ[Λ] (1 : R)) =
+        (1 : R) ⊗ₜ[Λ] Ideal.Quotient.mk p r
+      rfl
   exact e₁.trans e₂
 
 private noncomputable def specialFibre_ringEquiv_quotient
@@ -437,19 +436,18 @@ private noncomputable def localizedSpecialFibre_ringEquiv_quotient
   let e₁ : (R ⊗[T] ResidueField T) ≃+* ResidueField T ⊗[T] R :=
     (Algebra.TensorProduct.comm T R (ResidueField T)).toRingEquiv
   let eK : ResidueField T ≃ₐ[T] (T ⧸ maximalIdeal T) :=
-    { toRingEquiv :=
-        { toFun := @Equiv.cast (ResidueField T) (T ⧸ maximalIdeal T)
-            (residueField_eq_maximalIdeal_quotient (A := T))
-          invFun := @Equiv.cast (T ⧸ maximalIdeal T) (ResidueField T)
-            (residueField_eq_maximalIdeal_quotient (A := T)).symm
-          left_inv _ := by simp
-          right_inv _ := by simp
-          map_mul' _ _ := rfl
-          map_add' _ _ := rfl }
-      commutes' := by
-        intro x
-        rw [IsLocalRing.ResidueField.algebraMap_eq]
-        rfl }
+    AlgEquiv.ofCommutes
+      { toFun := @Equiv.cast (ResidueField T) (T ⧸ maximalIdeal T)
+          (residueField_eq_maximalIdeal_quotient (A := T))
+        invFun := @Equiv.cast (T ⧸ maximalIdeal T) (ResidueField T)
+          (residueField_eq_maximalIdeal_quotient (A := T)).symm
+        left_inv _ := by simp
+        right_inv _ := by simp
+        map_mul' _ _ := rfl
+        map_add' _ _ := rfl } <| by
+      intro x
+      rw [IsLocalRing.ResidueField.algebraMap_eq]
+      rfl
   let e₂ : (ResidueField T ⊗[T] R) ≃+*
       (T ⊗[T] R) ⧸ Ideal.map (algebraMap T (T ⊗[T] R)) (maximalIdeal T) :=
     ((Algebra.TensorProduct.congr eK (AlgEquiv.refl : R ≃ₐ[T] R)).toRingEquiv).trans
@@ -487,7 +485,25 @@ private theorem localizedSpecialFibre_ideal_eq
     localizedStructureMap_comp]
 
 omit [IsNoetherianRing Λ] [Module.Finite Λ k] in
-private noncomputable def localizedSpecialFibre_algEquiv
+/-- The special fibre of the localized structure map `Λ_p → R` and the special fibre of
+`Λ → R` are the same quotient of `R`, as rings. -/
+private noncomputable def localizedSpecialFibre_ringEquiv
+    {p : Ideal Λ} [p.IsMaximal]
+    (R : CompleteLocalAlgCat.{u, v, w} Λ k)
+    (hp : p = RingHom.ker (algebraMap Λ k)) :
+    let T := Localization.AtPrime p
+    letI : Algebra T R := (localizedStructureMap R hp).toAlgebra
+    (R ⊗[T] ResidueField T) ≃+* R ⊗[Λ] (Λ ⧸ p) :=
+  (localizedSpecialFibre_ringEquiv_quotient R hp).trans
+    ((Ideal.quotientEquiv (Ideal.map (localizedStructureMap R hp)
+        (maximalIdeal (Localization.AtPrime p))) (Ideal.map (algebraMap Λ R) p)
+      (RingEquiv.refl R) (by simpa using (localizedSpecialFibre_ideal_eq R hp).symm)).trans
+      (specialFibre_ringEquiv_quotient R p).symm)
+
+omit [IsNoetherianRing Λ] [Module.Finite Λ k] in
+/-- `localizedSpecialFibre_ringEquiv` commutes with the algebra maps from `Λ / p`, which acts on
+the special fibre of `Λ_p → R` through `Λ / p ≃ κ(Λ_p)`. -/
+private theorem localizedSpecialFibre_ringEquiv_commutes
     {p : Ideal Λ} [p.IsMaximal]
     (R : CompleteLocalAlgCat.{u, v, w} Λ k)
     (hp : p = RingHom.ker (algebraMap Λ k)) :
@@ -502,18 +518,14 @@ private noncomputable def localizedSpecialFibre_algEquiv
     letI : Algebra (Λ ⧸ p) F :=
       ((algebraMap (ResidueField T) F).comp eK.toRingHom).toAlgebra
     letI : Algebra (Λ ⧸ p) Bbar := Algebra.TensorProduct.rightAlgebra
-    F ≃ₐ[Λ ⧸ p] Bbar := by
-  letI : Field (Λ ⧸ p) := Ideal.Quotient.field p
-  let T := Localization.AtPrime p
-  letI : Algebra T R := (localizedStructureMap R hp).toAlgebra
-  let F := R ⊗[T] ResidueField T
-  let Bbar := R ⊗[Λ] (Λ ⧸ p)
-  letI : Algebra (ResidueField T) F := Algebra.TensorProduct.rightAlgebra
-  let eK : (Λ ⧸ p) ≃+* ResidueField T :=
-    (IsLocalization.AtPrime.equivQuotMaximalIdeal p T).toRingEquiv
-  letI : Algebra (Λ ⧸ p) F :=
-    ((algebraMap (ResidueField T) F).comp eK.toRingHom).toAlgebra
-  letI : Algebra (Λ ⧸ p) Bbar := Algebra.TensorProduct.rightAlgebra
+    ∀ a : Λ ⧸ p, localizedSpecialFibre_ringEquiv R hp (algebraMap (Λ ⧸ p) F a) =
+      algebraMap (Λ ⧸ p) Bbar a := by
+  intro T F eK Bbar a
+  let : Field (Λ ⧸ p) := Ideal.Quotient.field p
+  let : Algebra T R := (localizedStructureMap R hp).toAlgebra
+  let : Algebra (ResidueField T) F := Algebra.TensorProduct.rightAlgebra
+  let : Algebra (Λ ⧸ p) F := ((algebraMap (ResidueField T) F).comp eK.toRingHom).toAlgebra
+  let : Algebra (Λ ⧸ p) Bbar := Algebra.TensorProduct.rightAlgebra
   let J₁ : Ideal R := Ideal.map (localizedStructureMap R hp) (maximalIdeal T)
   let J₂ : Ideal R := Ideal.map (algebraMap Λ R) p
   let e₁ := localizedSpecialFibre_ringEquiv_quotient R hp
@@ -521,9 +533,6 @@ private noncomputable def localizedSpecialFibre_algEquiv
   have hJ : J₁ = J₂ := localizedSpecialFibre_ideal_eq R hp
   let q : (R ⧸ J₁) ≃+* (R ⧸ J₂) :=
     Ideal.quotientEquiv J₁ J₂ (RingEquiv.refl R) (by simpa using hJ.symm)
-  let e : F ≃+* Bbar := e₁.trans (q.trans e₂.symm)
-  refine { toRingEquiv := e, commutes' := ?_ }
-  intro a
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
   have heKval : eK (Ideal.Quotient.mk p r) =
       Ideal.Quotient.mk (maximalIdeal T) (algebraMap Λ T r) := rfl
@@ -574,6 +583,40 @@ private noncomputable def localizedSpecialFibre_algEquiv
   change e₂.symm (q (e₁ (algebraMap (Λ ⧸ p) F (Ideal.Quotient.mk p r)))) = _
   rw [h₁, Ideal.quotientEquiv_mk]
   exact h₂
+
+omit [IsNoetherianRing Λ] [Module.Finite Λ k] in
+/-- The special fibre of the localized structure map `Λ_p → R` is the special fibre of `Λ → R`,
+as `Λ / p`-algebras. -/
+private noncomputable def localizedSpecialFibre_algEquiv
+    {p : Ideal Λ} [p.IsMaximal]
+    (R : CompleteLocalAlgCat.{u, v, w} Λ k)
+    (hp : p = RingHom.ker (algebraMap Λ k)) :
+    letI : Field (Λ ⧸ p) := Ideal.Quotient.field p
+    let T := Localization.AtPrime p
+    letI : Algebra T R := (localizedStructureMap R hp).toAlgebra
+    let F := R ⊗[T] ResidueField T
+    letI : Algebra (ResidueField T) F := Algebra.TensorProduct.rightAlgebra
+    let eK : (Λ ⧸ p) ≃+* ResidueField T :=
+      (IsLocalization.AtPrime.equivQuotMaximalIdeal p T).toRingEquiv
+    let Bbar := R ⊗[Λ] (Λ ⧸ p)
+    letI : Algebra (Λ ⧸ p) F :=
+      ((algebraMap (ResidueField T) F).comp eK.toRingHom).toAlgebra
+    letI : Algebra (Λ ⧸ p) Bbar := Algebra.TensorProduct.rightAlgebra
+    F ≃ₐ[Λ ⧸ p] Bbar :=
+  -- No `let` here: matching `localizedSpecialFibre_ringEquiv_commutes`, whose `let`s are unfolded,
+  -- against the statement's `let`s introduced as local definitions exceeds `maxRecDepth`.
+  letI : Field (Λ ⧸ p) := Ideal.Quotient.field p
+  letI : Algebra (Localization.AtPrime p) R := (localizedStructureMap R hp).toAlgebra
+  letI : Algebra (ResidueField (Localization.AtPrime p))
+      (R ⊗[Localization.AtPrime p] ResidueField (Localization.AtPrime p)) :=
+    Algebra.TensorProduct.rightAlgebra
+  letI : Algebra (Λ ⧸ p) (R ⊗[Localization.AtPrime p] ResidueField (Localization.AtPrime p)) :=
+    ((algebraMap (ResidueField (Localization.AtPrime p)) _).comp
+      ((IsLocalization.AtPrime.equivQuotMaximalIdeal p _).toRingEquiv :
+        (Λ ⧸ p) ≃+* ResidueField (Localization.AtPrime p)).toRingHom).toAlgebra
+  letI : Algebra (Λ ⧸ p) (R ⊗[Λ] (Λ ⧸ p)) := Algebra.TensorProduct.rightAlgebra
+  AlgEquiv.ofCommutes (localizedSpecialFibre_ringEquiv R hp)
+    (localizedSpecialFibre_ringEquiv_commutes R hp)
 
 omit [IsNoetherianRing Λ] [Module.Finite Λ k] in
 private theorem localizedStructureMap_isLocalHom

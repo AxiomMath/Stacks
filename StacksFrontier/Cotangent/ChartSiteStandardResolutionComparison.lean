@@ -203,9 +203,8 @@ theorem baseRingHom_comp_restrictFunctorΓ (U : X.Opens) :
 the structure map of `U ↦ L_{𝒪_X(U)/Λ}`. -/
 def openAlgEquiv (U : X.Opens) :
     (openAlgebra Λ X structureMap).obj (op U) ≃ₐ[Λ] sectionCotangentAlgebra Λ X structureMap U :=
-  { (X.restrictFunctorΓ.app (op U)).commRingCatIsoToRingEquiv with
-    commutes' := fun r =>
-      ConcreteCategory.congr_hom (baseRingHom_comp_restrictFunctorΓ Λ X structureMap U) r }
+  AlgEquiv.ofCommutes (X.restrictFunctorΓ.app (op U)).commRingCatIsoToRingEquiv fun r =>
+    ConcreteCategory.congr_hom (baseRingHom_comp_restrictFunctorΓ Λ X structureMap U) r
 
 /-- `openAlgEquiv` as an isomorphism of commutative `Λ`-algebras. -/
 def openAlgebraIso (U : X.Opens) :

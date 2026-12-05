@@ -333,7 +333,7 @@ public theorem tensorPushforwardComparison_condition
           DescentData.rightUnitBaseChange R A D
             (a ⊗ₜ[R] (m.val : restrictModule R A D.module)) := by
         simp only [DescentData.transition12AfterUnit, transition12, LinearMap.coe_comp,
-          LinearEquiv.coe_coe, Function.comp_apply, LinearMap.flip_apply, mk_apply,
+          LinearEquiv.coe_toLinearMap, Function.comp_apply, LinearMap.flip_apply, mk_apply,
           assoc_tmul, LinearMap.lTensor_tmul, LinearMap.coe_restrictScalars,
           DescentData.rightUnitBaseChange, map_tmul, LinearMap.id_coe, id_eq]
         rw [← DescentData.transitionRestrictScalars_apply R A D,

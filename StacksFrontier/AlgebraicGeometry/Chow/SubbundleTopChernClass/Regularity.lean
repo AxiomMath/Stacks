@@ -266,7 +266,7 @@ theorem basisOfExact_inl {A K M P : Type*} [CommRing A] [AddCommGroup K] [Module
     (Module.projective_lifting_property g LinearMap.id hg).choose_spec
   have h := ((hfg.splitSurjectiveEquiv hf ⟨l, hl⟩).property).1
   have h2 := LinearMap.congr_fun h (bK j)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.inl_apply] at h2
   rw [h2]
   simp [basisOfExact, Module.Basis.prod_apply, l]

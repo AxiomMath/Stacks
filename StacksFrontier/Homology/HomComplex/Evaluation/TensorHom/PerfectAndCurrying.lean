@@ -348,8 +348,6 @@ variable {R : Type u} [CommRing R]
 
 /-! #### The chain-level coherence -/
 
-set_option synthInstance.maxHeartbeats 200000 in
--- was file-wide: instance search over derived categories of complexes of modules
 private lemma uncurry_uncurry {X K L M : CochainComplex (ModuleCat R) ℤ}
     (g : X ⟶ HomComplexR R K (HomComplexR R L M)) :
     uncurry (uncurry g) =

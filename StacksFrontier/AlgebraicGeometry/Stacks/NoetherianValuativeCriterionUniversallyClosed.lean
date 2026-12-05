@@ -128,13 +128,17 @@ theorem discreteExistence_baseChange
   let φ := baseChangeFiller B S hS f g P
   obtain ⟨hcart⟩ := nonempty_isTwoCartesian_baseChange B S hS f g P hP
   intro q hqdvr
-  obtain ⟨e, ⟨d⟩⟩ := hf
+  -- The pasted square is named so that the types of `e` and `d` mention `q'` rather than its
+  -- definition. Inlined, the types of their functor fields are trees of about 3·10⁹ nodes, which
+  -- the unifier walks (in `getFunInfo`) whenever it compares them with their `q` spellings below.
+  let q' : ValuativeSquare B S hS f :=
     { q with
       x := q.x ≫ P.snd.hom
       y := q.y ≫ g.hom
       γ := (α_ q.j q.y g.hom).inv ≫ (q.γ ▷ g.hom) ≫
         (α_ q.x P.fst.hom g.hom).hom ≫ (q.x ◁ φ.hom) ≫
-        (α_ q.x P.snd.hom f.hom).inv } hqdvr
+        (α_ q.x P.snd.hom f.hom).inv }
+  obtain ⟨e, ⟨d⟩⟩ := hf q' hqdvr
   let E : q.DominatingExtension :=
     { R' := e.R', commRing := e.commRing, domain := e.domain,
       valuationRing := e.valuationRing, K' := e.K', field := e.field, algebra := e.algebra,

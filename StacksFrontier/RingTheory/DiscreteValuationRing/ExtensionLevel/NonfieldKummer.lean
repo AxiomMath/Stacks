@@ -404,27 +404,15 @@ private theorem normalization_ramificationIdx_eq_degree
   let Normalization := integralClosure Base Extension
   have : Algebra.IsIntegral Base Normalization :=
     IsIntegralClosure.isIntegral_algebra Base Extension
-  have injective : Function.Injective (algebraMap Base Normalization) := by
-    intro left right equality
-    apply IsFractionRing.injective Base Fraction
-    apply (algebraMap Fraction Extension).injective
-    simpa [IsScalarTower.algebraMap_apply Base Fraction Extension] using congrArg Subtype.val
-      equality
-  have : Module.IsTorsionFree Base Normalization :=
-    Module.isTorsionFree_iff_algebraMap_injective.mpr injective
   have contractedMaximal :
       ((IsLocalRing.maximalIdeal Normalization).comap (algebraMap Base Normalization)).IsMaximal :=
     Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := Base)
       (IsLocalRing.maximalIdeal Normalization)
   let : (IsLocalRing.maximalIdeal Normalization).LiesOver (IsLocalRing.maximalIdeal Base) :=
     ⟨(IsLocalRing.eq_maximalIdeal contractedMaximal).symm⟩
-  have nonzero : IsLocalRing.maximalIdeal Base ≠ ⊥ := IsDiscreteValuationRing.not_a_field Base
-  rw [← Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal Base)
-    (IsLocalRing.maximalIdeal Normalization) nonzero]
   exact (IsDiscreteValuationRing.ramificationIdx_eq_finrank_of_totallyRamified Base Fraction
-    Extension
-    totallyRamified (IsLocalRing.maximalIdeal Normalization) inferInstance inferInstance).trans
-      dimension
+    Extension totallyRamified (IsLocalRing.maximalIdeal Normalization) inferInstance
+    inferInstance).trans dimension
 
 private theorem ramificationIdx_eq_of_weaklyUnramified_base
     (Base : Type uBase) (Middle : Type uMiddle) (Target : Type uTarget)

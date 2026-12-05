@@ -160,7 +160,7 @@ theorem chowPushforwardOfIso_tensorInt (hΔ : Δ.IsoInvariant) {d d' e e' : ℕ}
   have hΨ : Ψ ≫ tensorBase sA sA' sB sB' = tensorBase sA₀ sA₀' sB₀ sB₀' :=
     tensorProductHom_comp_tensorBase k _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
   simp only [tensorInt, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
-    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    AddMonoidHom.coe_toIntLinearMap, LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   rw [flatPullbackChow_chowPushforwardOfIso_general (fieldChowSituation k) _ _ _ _ _
       (prodHom_comp_prodBase _ _ _ _ _ _ _ _) Ψ hΨ (tensorPr₁₃ _ _ _ _)
       (tensorPr₁₃_comp_prodBase _ _ _ _) (tensorPr₁₃ _ _ _ _)

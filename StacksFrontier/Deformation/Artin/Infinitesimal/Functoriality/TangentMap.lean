@@ -191,7 +191,7 @@ public theorem underFiber_isHomLift (p : X ⥤ C) {U V : C} {x : X} (hx : p.obj 
     p.IsHomLift a t.val.hom := by
   apply IsHomLift.of_fac p a t.val.hom hx (underFiber_right_obj p hx a t)
   have hw := Under.w (eqToHom t.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right t.property.symm] at hw
   change p.map t.val.hom ≫ eqToHom (underFiber_right_obj p hx a t) = eqToHom hx ≫ a at hw
   rw [hw]
   simp
@@ -206,8 +206,8 @@ public def underFiberHomMk (p : X ⥤ C) {U V : C} {x : X} (hx : p.obj x = U) (a
   refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _ s.property t.property ?_
   apply Under.UnderMorphism.ext
   have := hχ
-  simp only [Under.comp_right, Under.eqToHom_right, Under.id_right, Under.post_map,
-    Under.homMk_right]
+  simp only [Under.comp_right, Under.eqToHom_right s.property.symm,
+    Under.eqToHom_right t.property, Under.id_right, Under.post_map, Under.homMk_right]
   rw [IsHomLift.fac' p (𝟙 V) χ]
   simp
 
@@ -252,8 +252,10 @@ public def underFiberPost (p : X ⥤ C) (q : Y ⥤ C) (F : X ⥤ Y) (hF : F ⋙ 
       (underPost_map_mem_fiber p q F hF hx hFx a s)
       (underPost_map_mem_fiber p q F hF hx hFx a t) ?_
     apply Under.UnderMorphism.ext
-    simp only [Under.comp_right, Under.eqToHom_right, Under.id_right, Under.post_map,
-      Under.homMk_right]
+    simp only [Under.comp_right,
+      Under.eqToHom_right (underPost_map_mem_fiber p q F hF hx hFx a s).symm,
+      Under.eqToHom_right (underPost_map_mem_fiber p q F hF hx hFx a t), Under.id_right,
+      Under.post_map, Under.homMk_right]
     rw [IsHomLift.fac' q (𝟙 V) (F.map m.val.right)]
     simp⟩
   map_id t := Functor.Fiber.hom_ext ((Under.post F).map_id t.val)
@@ -291,7 +293,10 @@ public theorem underPost_map_isHomLift (p : X ⥤ C) (q : Y ⥤ C) (F : X ⥤ Y)
     (underPost_map_mem_fiber p q F hF hx hFx a s)
     (underPost_map_mem_fiber p q F hF hx hFx a' t) ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.post_map, Under.homMk_right]
+  simp only [Under.comp_right,
+    Under.eqToHom_right (underPost_map_mem_fiber p q F hF hx hFx a s).symm,
+    Under.eqToHom_right (underPost_map_mem_fiber p q F hF hx hFx a' t), Under.post_map,
+    Under.homMk_right]
   rw [IsHomLift.fac' q g (F.map m.right)]
 
 end UnderFiber

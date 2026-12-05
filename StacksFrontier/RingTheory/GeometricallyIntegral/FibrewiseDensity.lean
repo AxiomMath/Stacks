@@ -170,7 +170,7 @@ theorem injective_bigPhi_tmul_iff {A B : Type u} [CommRing A] [CommRing B] [Alge
       Function.Injective (LinearMap.lTensor C ((bigPhi (M := B) n g).restrictScalars A)) := by
   have hcoe := congrArg (fun f : (C ⊗[A] B) →ₗ[A] (Fin n → C ⊗[A] B) => ⇑f)
     (piRight_comp_lTensor_bigPhi g C)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, LinearMap.coe_restrictScalars] at hcoe
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, LinearMap.coe_restrictScalars] at hcoe
   rw [← hcoe]
   exact (TensorProduct.piRight A A C (fun _ : Fin n => B)).injective.of_comp_iff _
 

@@ -178,7 +178,7 @@ noncomputable def backwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPri
     PrimeChain R a b := by
   set e := Ideal.primeSpectrumQuotientOrderIsoZeroLocus I with he
   refine ⟨d.series.map (fun p => (e p : PrimeSpectrum R))
-    ((Subtype.strictMono_coe _).comp e.strictMono), ?_, ?_⟩
+    ((Subtype.val_strictMono _).comp e.strictMono), ?_, ?_⟩
   · rw [LTSeries.head_map, d.head_eq, OrderIso.apply_symm_apply]
   · rw [LTSeries.last_map, d.last_eq, OrderIso.apply_symm_apply]
 
@@ -739,9 +739,7 @@ theorem isUniversallyCatenary_iff_forall_max.{v} {R : Type u} [CommRing R] :
       ∀ (C : Type (max u v)) [CommRing C] [Algebra R C], Algebra.FiniteType R C →
         IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C) := by
   refine ⟨fun h C _ _ hC => h.isCatenarySpace C hC, fun h C _ _ hC => ?_⟩
-  have hcat := h (ULift.{v} C)
-    (Algebra.FiniteType.of_surjective (ULift.algEquiv (R := R)).symm.toAlgHom
-      (ULift.algEquiv (R := R)).symm.surjective)
+  have hcat := h (ULift.{v} C) (hC.equiv (ULift.algEquiv (R := R)).symm)
   exact isCatenary_of_homeomorph
     (PrimeSpectrum.homeomorphOfRingEquiv (ULift.ringEquiv : ULift.{v} C ≃+* C)) hcat
 
@@ -881,11 +879,7 @@ lemma exists_covchain_top {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocal
   have : WellFoundedGT (PrimeSpectrum A) := by
     apply WellFounded.onFun (f := PrimeSpectrum.asIdeal) (r := (· > ·))
     exact (wellFounded_gt : WellFounded (· > · : Ideal A → Ideal A → Prop))
-  have hfd : FiniteDimensionalOrder (PrimeSpectrum A) := by
-    rw [Order.finiteDimensionalOrder_iff_krullDim_ne_bot_and_top]
-    exact ⟨(Order.bot_lt_krullDim).ne', ringKrullDim_lt_top.ne⟩
-  have : WellFoundedLT (PrimeSpectrum A) :=
-    SetRel.IsWellFounded.of_finiteDimensional {(a, b) : PrimeSpectrum A × PrimeSpectrum A | a < b}
+  have := FiniteDimensionalOrder.wellFoundedLT (PrimeSpectrum A)
   have hfin : Order.coheight p < ⊤ := coheight_lt_top_of_noetherianLocal p
   set n := (Order.coheight p).toNat with hndef
   have hn : Order.coheight p = (n : ℕ∞) := by rw [hndef]; exact (ENat.natCast_toNat hfin.ne).symm

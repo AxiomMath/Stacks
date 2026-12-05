@@ -607,7 +607,7 @@ private theorem flat_quotient_smul_top_of_fiber {X Y S : Scheme.{u}} (f : X ⟶ 
       change eTen (eT.symm (ψ b • eQ m)) = _
       rw [← hcod (ψ b), eT.symm.map_smul, hTen, hscalar]
     simp only [Module.IsTorsionBySet.mk_smul, AddEquiv.trans_apply, AddEquiv.coe_mk,
-      AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+      AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
       LinearEquiv.invFun_eq_symm, Equiv.coe_fn_mk, map_smul, LinearEquiv.symm_symm,
       AddEquiv.apply_symm_apply, φQ]
     calc

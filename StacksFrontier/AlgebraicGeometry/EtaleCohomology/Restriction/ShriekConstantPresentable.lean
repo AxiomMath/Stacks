@@ -81,8 +81,7 @@ on an unexhibited structure;
 `CategoryTheory.Sheaf.exists_isFinitelyPresentable_sheafPullback_constantSheaf_bot`
 discharges the whole chain on a site that does exist.
 
-`Fact Cardinal.aleph0.IsRegular` is a local instance, as in Mathlib's file on finitely presentable
-objects, and the two coproduct instances are given the priority they have in
+The two coproduct instances are given the priority they have in
 `AlgebraicGeometry.HasFiniteShriekPresentation`'s own file so that the direct sums match.
 
 ## References
@@ -99,7 +98,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe t vA uA v u v' u' r s
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 namespace ModuleCat
 

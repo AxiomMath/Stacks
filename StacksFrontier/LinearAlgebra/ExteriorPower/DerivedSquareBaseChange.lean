@@ -82,7 +82,7 @@ square.
 
 The base change `B ⊗_A -` is `ModuleCat.extendScalars f` for a ring map `f`, and the reduction
 `- ⧸ r` is extension of scalars along `A → A ⧸ (r)`. The comparison `⋀ⁿ_B(B ⊗_A N) ≅ B ⊗_A ⋀ⁿ_A N`
-is `ExteriorAlgebra.exteriorPowerBaseChange` for the algebra structure `f.toAlgebra`, composed
+is `exteriorPower.baseChangeEquiv` for the algebra structure `f.toAlgebra`, composed
 with the identity of the underlying types, since the `B`-module structure of
 `ModuleCat.extendScalars` agrees with that of the tensor product only after unfolding.
 
@@ -113,14 +113,14 @@ variable {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
 
 /-- **Exterior powers commute with extension of scalars**, as a linear equivalence
 `B ⊗_A ⋀ⁿ_A N ≃ ⋀ⁿ_B (B ⊗_A N)` of the objects of `ModuleCat B`. This is
-`ExteriorAlgebra.exteriorPowerBaseChange` for the algebra structure `f.toAlgebra`. -/
+`exteriorPower.baseChangeEquiv` for the algebra structure `f.toAlgebra`. -/
 def extendScalarsEquiv (N : ModuleCat.{u} A) (n : ℕ) :
     (extendScalars f).obj ((functor A n).obj N) ≃ₗ[B]
       (functor B n).obj ((extendScalars f).obj N) :=
   letI := f.toAlgebra
   let e : ∀ X : ModuleCat.{u} A, (extendScalars f).obj X ≃ₗ[B] B ⊗[A] X := fun _ =>
     LinearEquiv.refl B _
-  ((e (ModuleCat.of A (⋀[A]^n N))).trans (ExteriorAlgebra.exteriorPowerBaseChange A B N n)).trans
+  ((e (ModuleCat.of A (⋀[A]^n N))).trans (_root_.exteriorPower.baseChangeEquiv A N B n)).trans
     (_root_.exteriorPower.mapEquiv (e N).symm n)
 
 /-- The equivalence `extendScalarsEquiv` carries `b ⊗ (m₁ ∧ ⋯ ∧ mₙ)` to
@@ -135,9 +135,9 @@ lemma extendScalarsEquiv_tmul_ιMulti (N : ModuleCat.{u} A) (n : ℕ) (b : B) (v
   have h : e (ModuleCat.of A (⋀[A]^n N)) (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v) =
       b ⊗ₜ[A] _root_.exteriorPower.ιMulti A n v := rfl
   change _root_.exteriorPower.mapEquiv (e N).symm n
-    (ExteriorAlgebra.exteriorPowerBaseChange A B N n (e (ModuleCat.of A (⋀[A]^n N))
+    (_root_.exteriorPower.baseChangeEquiv A N B n (e (ModuleCat.of A (⋀[A]^n N))
       (b ⊗ₜ[A, f] _root_.exteriorPower.ιMulti A n v))) = _
-  rw [h, ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, map_smul,
+  rw [h, _root_.exteriorPower.baseChangeEquiv_tmul_ιMulti, map_smul,
     _root_.exteriorPower.mapEquiv_apply, _root_.exteriorPower.map_apply_ιMulti]
   rfl
 

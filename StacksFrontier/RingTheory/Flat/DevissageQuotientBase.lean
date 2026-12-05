@@ -314,7 +314,7 @@ public theorem PurelyTranscendental.of_ringEquiv {K K' L L' : Type*} [Field K] [
   let : Algebra K L' := ((algebraMap K' L').comp psi.toRingHom).toAlgebra
   have hKL' : ∀ x : K, algebraMap K L' x = algebraMap K' L' (psi x) := fun _ => rfl
   have _ : PurelyTranscendental K L' :=
-    (AlgEquiv.ofRingEquiv (f := phi) fun x => (h x).trans (hKL' x).symm).purelyTranscendental
+    (AlgEquiv.ofCommutes phi fun x => (h x).trans (hKL' x).symm).purelyTranscendental
   PurelyTranscendental.of_ringEquiv_base psi fun x => (hKL' x).symm
 
 /-! ### The dimension of a subspace at a point -/

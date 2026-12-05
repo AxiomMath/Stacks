@@ -373,7 +373,7 @@ theorem relativeTrace_absoluteToRelative (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ
   rw [show absoluteToRelative Λ S n x = LinearMap.quotKerEquivOfSurjective
       ((absoluteToRelative Λ S n).restrictScalars R) (absoluteToRelative_surjective Λ S n)
         (Submodule.Quotient.mk x) from rfl]
-  rw [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, Submodule.liftQ_apply,
+  rw [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, Submodule.liftQ_apply,
     LinearMap.comp_apply]
 
 variable (Λ) in
@@ -440,7 +440,7 @@ def relativeTraceComplex (Θ : (n : ℕ) → ⋀[S]^n Ω[S⁄ℤ] →ₗ[R] ⋀[
     fun n => by
       ext β
       simp only [deRhamComplex_d]
-      exact (relativeTrace_deRhamDifferential Λ Θ hΘ hd n β).symm
+      exact relativeTrace_deRhamDifferential Λ Θ hΘ hd n β
 
 /-- In degree `n`, the trace map of de Rham complexes is the relative trace on `n`-forms. -/
 @[simp]

@@ -445,11 +445,22 @@ def levelTransitionTarget (n : ℕ) :
     (modulePullback B S hS (D.relativeMap (τ.baseTransition n))).mapIso
       (τ.levelModuleIso (n + 1)) ≪≫ τ.fibreIso n ≪≫ (τ.levelModuleIso n).symm
 
-/-- **The transitions of the modules at the levels**, carried from the transitions of `ξ`. -/
-irreducible_def levelTransitionIso (n : ℕ) :
+/-- **The transitions of the modules at the levels**, carried from the transitions of `ξ`. Its
+body is not exported (`@[no_expose]`); `levelTransitionIso_def` is the defining equation. -/
+@[no_expose]
+def levelTransitionIso (n : ℕ) :
     (modulePullback B (limitBase τ.ringSystem) τ.contains_limitBase (τ.levelTransition n)).obj
         (τ.levelModule (n + 1)) ≅ τ.levelModule n :=
   (τ.levelTransportFullyFaithful n).preimageIso (τ.levelTransitionTarget n)
+
+/-- The defining equation of `levelTransitionIso`: the preimage of `levelTransitionTarget` under
+the fully faithful transport. -/
+theorem levelTransitionIso_def (n : ℕ) :
+    τ.levelTransitionIso n =
+      ((τ.levelTransportFullyFaithful n).preimageIso (τ.levelTransitionTarget n) :
+        (modulePullback B (limitBase τ.ringSystem) τ.contains_limitBase (τ.levelTransition n)).obj
+            (τ.levelModule (n + 1)) ≅ τ.levelModule n) :=
+  (rfl)
 
 /-- The module at level `n` is of finite presentation. -/
 theorem isFinitePresentationOnSite_levelModule (n : ℕ) :

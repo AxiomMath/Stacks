@@ -54,8 +54,13 @@ def chartStructure : chartScheme w ⟶ S :=
 /-- The chart scheme as an `S`-scheme. -/
 abbrev chartOver : Over S := Over.mk (chartStructure w)
 
+-- Not an `alias` of `AlgebraicGeometry.Scheme.appTop_specMap_ΓSpecIso_inv_apply`: a public
+-- `alias` needs its target in the public scope, and `Artin.ContractionLimitEqualizerTorsion` is
+-- imported privately so that it is not re-exported to the importers of this file.
 /-- On global sections, `Spec.map φ` corresponds to `φ` under the isomorphisms `Γ(Spec R) ≅ R`. -/
-alias SpecMap_appTop_apply := AlgebraicGeometry.Scheme.appTop_specMap_ΓSpecIso_inv_apply
+theorem SpecMap_appTop_apply {R R' : CommRingCat.{u}} (φ : R ⟶ R') (x : R) :
+    (Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv x) = (Scheme.ΓSpecIso R').inv (φ x) :=
+  Scheme.appTop_specMap_ΓSpecIso_inv_apply φ x
 
 omit [IsAffine X.left] in
 /-- On global sections, the structure morphism of the chart scheme is the algebra map

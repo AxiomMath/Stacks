@@ -333,7 +333,7 @@ private theorem exists_fraction_for_stalk_element
     (StructureSheaf.toStalk V.A ηS).hom.toAlgebra
   let : Algebra V.A V.X.functionField := φ.toAlgebra
   let eA : V.base.functionField ≃ₐ[V.A] V.X.functionField :=
-    AlgEquiv.ofRingEquiv (f := e) (by intro a; rfl)
+    AlgEquiv.ofCommutes e (by intro a; rfl)
   have : IsFractionRing V.A V.base.functionField :=
     functionField_isFractionRing_of_affine (CommRingCat.of V.A)
   have : IsFractionRing V.A V.X.functionField := IsFractionRing.of_algEquiv eA

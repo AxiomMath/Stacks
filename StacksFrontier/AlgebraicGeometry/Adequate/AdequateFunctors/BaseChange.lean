@@ -228,7 +228,8 @@ private def linearMapKerEquivOfCommutingEquivs
     ext y
     rw [Submodule.mem_map_equiv, LinearMap.mem_ker, LinearMap.mem_ker, ← eN.map_eq_zero_iff]
     have := LinearMap.congr_fun h (eM.symm y)
-    simp only [LinearEquiv.coe_coe, LinearMap.comp_apply, LinearEquiv.apply_symm_apply] at this
+    simp only [LinearEquiv.coe_toLinearMap, LinearMap.comp_apply,
+      LinearEquiv.apply_symm_apply] at this
     rw [this]))
 
 /-- For a flat algebra `C` over `B`, cancelling the intermediate base change identifies the

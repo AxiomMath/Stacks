@@ -391,7 +391,7 @@ theorem isIso_of_bijective_functionFieldMap (V W : Variety k)
     (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [IsDominant g.left]
     (hbij : Function.Bijective (functionFieldMap g.left)) : IsIso g := by
   let φ : W.toScheme.functionField ≃ₐ[k] V.toScheme.functionField :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (functionFieldMap g.left) hbij)
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (functionFieldMap g.left) hbij)
       fun a => functionFieldMap_algebraMap V W g a
   obtain ⟨g', hiso, hdom', hff'⟩ := exists_isIso_of_algEquiv V W φ
   let : IsDominant g'.left := hdom'

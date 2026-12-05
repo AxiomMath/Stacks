@@ -151,7 +151,7 @@ theorem charpoly_eq_of_pairing (σ τ : G →ₗ[ZMod N] G) (c : ZMod N) (hc : I
   have hconj : Φe.conj σ = Module.Dual.transpose τ := by
     refine LinearMap.ext fun f => LinearMap.ext fun b => ?_
     obtain ⟨a, rfl⟩ := hΦbij.2 f
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show Φe.symm (Φ a) = a from Φe.symm_apply_apply a]
     exact hadj a b
   rw [← LinearEquiv.charpoly_conj Φe σ, hconj, ← LinearMap.charpoly_toMatrix _ b.dualBasis,

@@ -76,7 +76,7 @@ theorem isFractionRing_localizationAtX_invX :
   let e : FractionRing k'[X] ≃+* K' := RingEquiv.ofBijective (liftInvX k' k' K')
     ⟨(liftInvX k' k' K').injective, liftInvX_surjective k'⟩
   exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors (LocalizationAtX k'))
-    (AlgEquiv.ofRingEquiv (f := e) fun _ ↦ rfl)
+    (AlgEquiv.ofCommutes e fun _ ↦ rfl)
 
 /-- **`x` is not in the local ring at `∞`.** -/
 theorem algebraMap_X_notMem_range_localizationAtX_invX :

@@ -181,7 +181,7 @@ private theorem comparisonFunctor_map_isPullback
     rw [hy, hz]
     exact Prod.ext ((comparisonFunctor.{u, v, w, x} S).algebraMap_fst B a).symm
       ((comparisonFunctor.{u, v, w, x} S).algebraMap_snd B a).symm
-  let eAlg : Fcmp.obj q ≃ₐ[S.Λ] q' := AlgEquiv.ofRingEquiv (f := eRing') (by
+  let eAlg : Fcmp.obj q ≃ₐ[S.Λ] q' := AlgEquiv.ofCommutes eRing' (by
     intro a
     apply Subtype.ext
     apply Prod.ext
@@ -337,7 +337,7 @@ private noncomputable def dualNumberMapEquiv
         cases x with
         | mk a b => cases y with
           | mk c d => exact Prod.ext (σ.map_add _ _) (σ.map_add _ _) }
-  exact AlgEquiv.ofRingEquiv (f := f) (by
+  exact AlgEquiv.ofCommutes f (by
     intro a
     apply TrivSqZeroExt.ext
     · exact σ.commutes a
@@ -395,7 +395,7 @@ private theorem comparisonFunctor_map_isSquareZeroProjection
   let e₀Ring : Fcmp.obj A₀ ≃+* S.k :=
     ((comparisonFunctor.{u, v, w, x} S).pullbackEquiv A₀).trans
       (RingEquiv.ofBijective q₀ hq₀)
-  let e₀ : Fcmp.obj A₀ ≃ₐ[S.Λ] S.k := AlgEquiv.ofRingEquiv (f := e₀Ring) (by
+  let e₀ : Fcmp.obj A₀ ≃ₐ[S.Λ] S.k := AlgEquiv.ofCommutes e₀Ring (by
     intro a
     change q₀ ((comparisonFunctor.{u, v, w, x} S).pullbackEquiv A₀
       (algebraMap S.Λ (Fcmp.obj A₀) a)) = algebraMap S.Λ S.k a
@@ -489,7 +489,7 @@ private theorem comparisonFunctor_map_isSquareZeroProjection
   let _ : IsScalarTower S.Λ S.k S.l :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let eε : Fcmp.obj Aε ≃ₐ[S.Λ] TrivSqZeroExt S.k S.l :=
-    AlgEquiv.ofRingEquiv (f := eε') (by
+    AlgEquiv.ofCommutes eε' (by
       intro a
       apply TrivSqZeroExt.ext
       · exact (comparisonFunctor.{u, v, w, x} S).algebraMap_snd Aε a

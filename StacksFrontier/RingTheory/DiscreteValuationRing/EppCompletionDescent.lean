@@ -109,7 +109,7 @@ theorem nonempty_algEquiv_l₁_of_tensorProduct_algEquiv
     have h1 : algebraMap L ((L ⊗[K] K₁) ⧸ nilradical (L ⊗[K] K₁)) x =
         Ideal.Quotient.mk _ (x ⊗ₜ[K] (1 : K₁)) := rfl
     simpa [Algebra.TensorProduct.includeLeft_apply, h1] using D.eL₁_left x
-  exact ⟨(AlgEquiv.ofRingEquiv (R := L) hcomm).trans
+  exact ⟨(AlgEquiv.ofCommutes (R := L) D.eL₁.toRingEquiv hcomm).trans
     ((Ideal.quotientEquivAlgOfEq L hker).trans
       (Ideal.quotientKerAlgEquivOfSurjective e.surjective))⟩
 

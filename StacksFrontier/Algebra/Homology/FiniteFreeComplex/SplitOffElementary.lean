@@ -43,7 +43,7 @@ noncomputable def toComplex (C : FreeComplex R) :
     HomologicalComplex (ModuleCat R) (ComplexShape.down ℤ) where
   X i := ModuleCat.of R (Fin (C.n i) → R)
   d i j := if h : i = j + 1 then
-      ModuleCat.ofHom ((Matrix.toLin' (C.d j)).comp (LinearEquiv.toLinearMap
+      ModuleCat.ofHom ((C.d j).mulVecLin.comp (LinearEquiv.toLinearMap
         (LinearEquiv.funCongrLeft R R (finCongr (by rw [h]))))) else 0
   shape i j hij := by rw [dite_eq_right]; intro h; exact hij (by simp [ComplexShape.down, h])
   d_comp_d' i j k hij hjk := by
@@ -58,7 +58,7 @@ noncomputable def toComplex (C : FreeComplex R) :
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
       ModuleCat.hom_zero, LinearMap.zero_apply, finCongr_refl, hrefl,
       LinearEquiv.refl_toLinearMap, LinearMap.id_coe, id_eq]
-    rw [← LinearMap.comp_apply, ← Matrix.toLin'_mul, C.dd k, map_zero]; rfl
+    rw [← LinearMap.comp_apply, ← Matrix.mulVecLin_mul, C.dd k, Matrix.mulVecLin_zero]; rfl
 
 /-- Rank function of the elementary identity complex `T^{(i)}`: rank `1` in degrees `i` and
 `i - 1`, and `0` elsewhere. -/
@@ -86,9 +86,9 @@ a unit of `R`. -/
 def HasInvertibleCoeff (C : FreeComplex R) (i : ℤ) : Prop :=
   ∃ (k : Fin (C.n (i - 1))) (j : Fin (C.n (i - 1 + 1))), IsUnit (C.d (i - 1) k j)
 
-/-- The differential `C.toComplex.d (t+1) t`, as a linear map, is `Matrix.toLin' (C.d t)`. -/
+/-- The differential `C.toComplex.d (t+1) t`, as a linear map, is `(C.d t).mulVecLin`. -/
 lemma toComplex_d_succ (C : FreeComplex R) (t : ℤ) (x : Fin (C.n (t + 1)) → R) :
-    (C.toComplex.d (t+1) t).hom x = Matrix.toLin' (C.d t) x := by
+    (C.toComplex.d (t+1) t).hom x = (C.d t).mulVecLin x := by
   have hrefl : ∀ α : Type, LinearEquiv.funCongrLeft R R (Equiv.refl α)
       = LinearEquiv.refl R (α → R) := by intro α; ext f y; simp [LinearEquiv.funCongrLeft]
   simp only [toComplex, dite_eq_left, ModuleCat.hom_ofHom, LinearMap.comp_apply,
@@ -98,8 +98,8 @@ lemma toComplex_d_succ (C : FreeComplex R) (t : ℤ) (x : Fin (C.n (t + 1)) → 
 associated complexes. -/
 noncomputable def linIso (C D : FreeComplex R)
     (e : (t : ℤ) → (Fin (C.n t) → R) ≃ₗ[R] (Fin (D.n t) → R))
-    (hcomm : ∀ t, (Matrix.toLin' (D.d t)).comp (e (t + 1)).toLinearMap
-      = (e t).toLinearMap.comp (Matrix.toLin' (C.d t))) :
+    (hcomm : ∀ t, (D.d t).mulVecLin.comp (e (t + 1)).toLinearMap
+      = (e t).toLinearMap.comp (C.d t).mulVecLin) :
     C.toComplex ≅ D.toComplex := by
   refine HomologicalComplex.Hom.isoOfComponents
     (fun t => (LinearEquiv.toModuleIso (e t))) ?_
@@ -111,7 +111,7 @@ noncomputable def linIso (C D : FreeComplex R)
   change (D.toComplex.d (b+1) b).hom ((e (b+1)) x) = (e b) ((C.toComplex.d (b+1) b).hom x)
   rw [toComplex_d_succ D b ((e (b+1)) x), toComplex_d_succ C b x]
   have := LinearMap.congr_fun (hcomm b) x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at this
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at this
   exact this
 
 /-- The block-diagonal ("direct sum") of two free complexes: ranks add, differentials are
@@ -150,28 +150,28 @@ lemma combine_toComplex_iso_biprod {R : Type*} [CommRing R] (A B : FreeComplex R
   subst hab'
   have hmatfst : ∀ (a' b' : ℕ) (MA : Matrix (Fin a') (Fin (A.n (b+1))) R)
       (MB : Matrix (Fin b') (Fin (B.n (b+1))) R) (x : Fin (A.n (b+1) + B.n (b+1)) → R),
-      (Matrix.toLin' MA) ((splitLEquiv (A.n (b+1)) (B.n (b+1)) x)).fst
+      MA.mulVecLin ((splitLEquiv (A.n (b+1)) (B.n (b+1)) x)).fst
         = (splitLEquiv a' b'
-            ((Matrix.toLin' (Matrix.reindex finSumFinEquiv finSumFinEquiv
+            ((Matrix.mulVecLin (Matrix.reindex finSumFinEquiv finSumFinEquiv
               (Matrix.fromBlocks MA 0 0 MB))) x)).fst := by
     intro a' b' MA MB x
     funext r
     simp only [splitLEquiv, LinearEquiv.trans_apply, LinearEquiv.sumArrowLequivProdArrow_apply_fst,
-      LinearEquiv.funCongrLeft_apply, Matrix.toLin'_apply, Matrix.reindex_apply,
+      LinearEquiv.funCongrLeft_apply, Matrix.mulVecLin_apply, Matrix.reindex_apply,
       Matrix.submatrix_mulVec_equiv, LinearMap.funLeft_apply, Function.comp_apply,
       Matrix.fromBlocks_mulVec, Equiv.symm_apply_apply, Sum.elim_inl, Matrix.mulVec,
       Matrix.zero_mulVec, add_zero]
     rfl
   have hmatsnd : ∀ (a' b' : ℕ) (MA : Matrix (Fin a') (Fin (A.n (b+1))) R)
       (MB : Matrix (Fin b') (Fin (B.n (b+1))) R) (x : Fin (A.n (b+1) + B.n (b+1)) → R),
-      (Matrix.toLin' MB) ((splitLEquiv (A.n (b+1)) (B.n (b+1)) x)).snd
+      MB.mulVecLin ((splitLEquiv (A.n (b+1)) (B.n (b+1)) x)).snd
         = (splitLEquiv a' b'
-            ((Matrix.toLin' (Matrix.reindex finSumFinEquiv finSumFinEquiv
+            ((Matrix.mulVecLin (Matrix.reindex finSumFinEquiv finSumFinEquiv
               (Matrix.fromBlocks MA 0 0 MB))) x)).snd := by
     intro a' b' MA MB x
     funext r
     simp only [splitLEquiv, LinearEquiv.trans_apply, LinearEquiv.sumArrowLequivProdArrow_apply_snd,
-      LinearEquiv.funCongrLeft_apply, Matrix.toLin'_apply, Matrix.reindex_apply,
+      LinearEquiv.funCongrLeft_apply, Matrix.mulVecLin_apply, Matrix.reindex_apply,
       Matrix.submatrix_mulVec_equiv, LinearMap.funLeft_apply, Function.comp_apply,
       Matrix.fromBlocks_mulVec, Equiv.symm_apply_apply, Sum.elim_inr, Matrix.mulVec,
       Matrix.zero_mulVec, zero_add]
@@ -229,18 +229,18 @@ lemma freeComplex_changeOfBasis {R : Type*} [CommRing R] (C D : FreeComplex R)
     (fun t => ((P t).toLinearEquiv' (hP t)).trans
       (LinearEquiv.funCongrLeft R R (finCongr (hn t)))) ?_⟩
   intro t
-  have hPe : ∀ s, ((P s).toLinearEquiv' (hP s)).toLinearMap = Matrix.toLin' (P s) := fun s => rfl
+  have hPe : ∀ s, ((P s).toLinearEquiv' (hP s)).toLinearMap = (P s).mulVecLin := fun s => rfl
   have hfc : ∀ s, (LinearEquiv.funCongrLeft R R (finCongr (hn s))).toLinearMap
       = LinearMap.funLeft R R (finCongr (hn s)) := fun s => rfl
-  change (Matrix.toLin' (D.d t)).comp
+  change (D.d t).mulVecLin.comp
       (((P (t+1)).toLinearEquiv' (hP (t+1))).trans
         (LinearEquiv.funCongrLeft R R (finCongr (hn (t+1))))).toLinearMap
     = (((P t).toLinearEquiv' (hP t)).trans
-        (LinearEquiv.funCongrLeft R R (finCongr (hn t)))).toLinearMap.comp (Matrix.toLin' (C.d t))
+        (LinearEquiv.funCongrLeft R R (finCongr (hn t)))).toLinearMap.comp (C.d t).mulVecLin
   rw [LinearEquiv.coe_trans, LinearEquiv.coe_trans, hPe, hPe, hfc, hfc]
-  rw [LinearMap.comp_assoc, ← Matrix.toLin'_mul, hconj t]
+  rw [LinearMap.comp_assoc, ← Matrix.mulVecLin_mul, hconj t]
   rw [show (Fin.cast (hn (t+1)).symm) = ⇑(finCongr (hn (t+1)).symm) from rfl]
-  rw [Matrix.toLin'_mul, Matrix.toLin'_submatrix, finCongr_symm]
+  rw [Matrix.mulVecLin_mul, Matrix.mulVecLin_submatrix, finCongr_symm]
   have hcancel : (LinearMap.funLeft R R (finCongr (hn t))).comp
       (LinearMap.funLeft R R (Fin.cast (hn t).symm))
       = LinearMap.id := by

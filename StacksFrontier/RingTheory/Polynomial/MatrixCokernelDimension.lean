@@ -69,7 +69,7 @@ theorem finrank_quotient_range_mulVecLin (T : Matrix ι ι k[X]) (hT : T.det ≠
     rw [this, Matrix.det_diagonal]
   have hdetT : LinearMap.det (N.subtype ∘ₗ (e : (ι → k[X]) →ₗ[k[X]] N)) = T.det := by
     rw [show N.subtype ∘ₗ (e : (ι → k[X]) →ₗ[k[X]] N) = T.mulVecLin from
-      LinearMap.ext fun _ ↦ rfl, ← Matrix.toLin'_apply', LinearMap.det_toLin']
+      LinearMap.ext fun _ ↦ rfl, Matrix.det_mulVecLin]
   have hassoc : Associated T.det (∏ i, a i) := by
     rw [← hdetT, ← hdetf]
     exact LinearMap.associated_det_comp_equiv _ _ _

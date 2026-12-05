@@ -88,7 +88,7 @@ theorem relativeDimension_eq_of_residueFieldMap_isIso (C : ChowSituation.{u})
     rw [Scheme.residueFieldMap_comp]
     rfl
   let eA : X.residueField (f.base y) ≃ₐ[C.S.residueField (sX.base (f.base y))]
-      Y.residueField y := AlgEquiv.ofRingEquiv (f := e) he
+      Y.residueField y := AlgEquiv.ofCommutes e he
   change C.dimensionFunction (sX.base (f.base y)) +
       (Cardinal.toNat (Algebra.trdeg (C.S.residueField (sX.base (f.base y)))
         (Y.residueField y)) : ℤ) =

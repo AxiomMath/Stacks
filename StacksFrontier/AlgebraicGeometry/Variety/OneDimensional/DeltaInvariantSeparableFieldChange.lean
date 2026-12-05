@@ -417,18 +417,6 @@ private noncomputable def minimalPrimeResidueFieldProductEquivFractionRing
       localizationAtMinimalPrimeEquivResidueField A p p.property.1.1
   exact ((eFrac.trans eLoc).trans eRes).symm
 
-private noncomputable def minimalPrimeResidueFieldProductRingEquivFractionRing
-    (A : Type u) [CommRing A] [_root_.IsReduced A] [Finite (minimalPrimes A)] :
-    Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProduct A ≃+* FractionRing A :=
-  (minimalPrimeResidueFieldProductEquivFractionRing A).toRingEquiv
-
-private lemma minimalPrimeResidueFieldProductRingEquivFractionRing_commutes
-    (A : Type u) [CommRing A] [_root_.IsReduced A] [Finite (minimalPrimes A)] (a : A) :
-    minimalPrimeResidueFieldProductRingEquivFractionRing A
-      (Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProductHom A a) =
-      algebraMap A (FractionRing A) a :=
-  (minimalPrimeResidueFieldProductEquivFractionRing A).commutes a
-
 private theorem isNormalRing_of_normal_maximal_localizations
     {R : Type*} [CommRing R]
     (h : ∀ (m : Ideal R) [m.IsMaximal], IsNormalRing (Localization.AtPrime m)) :
@@ -774,8 +762,6 @@ public lemma deltaInvariant_stalk_baseChange
   let hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
   let (q : minimalPrimes (↑A)) : q.val.IsPrime := q.property.1.1
   let D := Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProduct (↑A)
-  let : Algebra (↑A) D :=
-    (Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProductHom (↑A)).toAlgebra
   let N := integralClosure (↑A) D
   let : Algebra A N := inferInstance
   obtain ⟨eChart, heChart⟩ :=
@@ -908,9 +894,7 @@ public lemma deltaInvariant_stalk_baseChange
   let : _root_.IsReduced (↑A) := hred
   let : Finite (minimalPrimes (↑A)) :=
     Stacks.StalkMinimalPrimes.Basic.finite_minimalPrimes_stalk X hX (p y)
-  let eD : D ≃ₐ[↑A] FractionRing (↑A) :=
-    AlgEquiv.ofRingEquiv (f := minimalPrimeResidueFieldProductRingEquivFractionRing (↑A))
-      (minimalPrimeResidueFieldProductRingEquivFractionRing_commutes (↑A))
+  let eD := minimalPrimeResidueFieldProductEquivFractionRing (↑A)
   let NA := integralClosure (↑A) (FractionRing (↑A))
   let eN : N ≃ₐ[↑A] NA :=
     ((integralClosure (↑A) D).equivMapOfInjective eD.toAlgHom eD.injective).trans

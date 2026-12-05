@@ -300,15 +300,16 @@ private theorem K0'Gen.shortExact_of_equivs {A B C : Type*} [AddCommGroup A] [Mo
     ⟨eB.symm.toLinearMap ∘ₗ f ∘ₗ eA.toLinearMap, eC.symm.toLinearMap ∘ₗ g ∘ₗ eB.toLinearMap, ?_,
       ?_, ?_⟩
   · intro a b hab
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hab
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hab
     exact eA.injective (hf (eB.symm.injective hab))
   · intro c
     obtain ⟨b, hb⟩ := hg (eC c)
     refine ⟨eB.symm b, ?_⟩
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, hb,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, hb,
       LinearEquiv.symm_apply_apply]
   · ext x
-    simp only [LinearMap.mem_range, LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.mem_range, LinearMap.mem_ker, LinearMap.comp_apply,
+      LinearEquiv.coe_toLinearMap]
     constructor
     · rintro ⟨a, rfl⟩
       simp only [LinearEquiv.apply_symm_apply]

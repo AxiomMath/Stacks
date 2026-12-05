@@ -163,7 +163,7 @@ theorem moduleSectionsRestrict_eq_resAway {a b : R} (hab : a ∣ b)
       (resAway (M : Type _) hab).comp (moduleSectionsBasicOpenEquiv M a).toLinearMap := by
   refine IsLocalizedModule.ext (Submonoid.powers a) (moduleSectionsMk M (basicOpen a))
     (isUnit_powers_awayLoc (M := (M : Type _)) hab) (LinearMap.ext fun m ↦ ?_)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show moduleSectionsRestrict M hle (moduleSectionsMk M (basicOpen a) m) =
       moduleSectionsMk M (basicOpen b) m from
     LinearMap.congr_fun (moduleSectionsRestrict_comp_moduleSectionsMk M hle) m]

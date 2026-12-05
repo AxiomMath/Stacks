@@ -310,7 +310,7 @@ public theorem hasQcqsModel'_of_finallySmall {I : Type v} [Preorder I] [Nonempty
     exact ⟨⟨l, hl⟩, hak.trans hkl, hbk.trans hkl⟩
   have hsm : Small.{u} {x : I // x ∈ s} := hs
   -- The inclusion, as a functor, is fully faithful, and its opposite is initial.
-  let G : {x : I // x ∈ s} ⥤ I := (Subtype.mono_coe _).functor
+  let G : {x : I // x ∈ s} ⥤ I := (Subtype.val_monotone _).functor
   have hfull : G.Full := ⟨fun h => ⟨homOfLE (leOfHom h), Subsingleton.elim _ _⟩⟩
   have hfaith : G.Faithful := ⟨fun _ => Subsingleton.elim _ _⟩
   have hinit : G.op.Initial := by

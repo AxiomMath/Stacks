@@ -41,8 +41,6 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-set_option backward.isDefEq.respectTransparency false
-
 @[expose] public section
 
 /-! ### Exchanging the two factors of a tensor product of cochain complexes -/
@@ -60,6 +58,7 @@ noncomputable def tensorSwapIso (K L : CochainComplex (ModuleCat.{u} R) ℤ) :
 
 /-! ### The projective-resolution model at a K-flat complex -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- For a K-flat complex `P`, the projective-resolution model
 `StacksDraft.TorAmplitude.FaithfullyFlat.derivedTensorHomology P M i` of `H^i(P ⊗ᴸ_R M)` is the
 degree-`i` cohomology of the termwise tensor product complex `P ⊗ M`. -/

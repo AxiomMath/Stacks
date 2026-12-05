@@ -84,8 +84,8 @@ equivalence of `ULift A`-algebras: variables go to variables and coefficients to
 def uliftMvPolynomialAlgEquiv (S : Type u) :
     uliftBase A (CommAlgCat.of A (MvPolynomial S A)) ≃ₐ[ULift.{u + 1} A]
       MvPolynomial (ULift.{u + 1} S) (ULift.{u + 1} A) :=
-  AlgEquiv.ofRingEquiv
-    (f := (ULift.ringEquiv : ULift.{u + 1} (MvPolynomial S A) ≃+* MvPolynomial S A).trans
+  AlgEquiv.ofCommutes
+    ((ULift.ringEquiv : ULift.{u + 1} (MvPolynomial S A) ≃+* MvPolynomial S A).trans
       ((MvPolynomial.renameEquiv A (Equiv.ulift.{u + 1, u} (α := S)).symm).toRingEquiv.trans
         (MvPolynomial.mapEquiv (ULift.{u + 1} S) (ULift.ringEquiv.symm : A ≃+* ULift.{u + 1} A))))
     (fun r => by

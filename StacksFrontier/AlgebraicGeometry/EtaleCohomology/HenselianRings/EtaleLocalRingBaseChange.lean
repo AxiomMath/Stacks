@@ -136,12 +136,11 @@ public def etaleResidueFieldSeparableClosureAlgEquiv :
         s.residueField) ≃ₐ[
       ResidueField ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))]
       ResidueField ↥(etaleLocalRing B S hS s) :=
-  { etaleResidueFieldSeparableClosureEquiv B S hS s with
-    commutes' := fun c => by
-      obtain ⟨r, rfl⟩ := residue_surjective
-        (R := ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))) c
-      exact (etaleResidueFieldSeparableClosureEquiv_residue B S hS s r).trans
-        (ResidueField.map_residue (algebraMap _ ↥(etaleLocalRing B S hS s)) r).symm }
+  AlgEquiv.ofCommutes (etaleResidueFieldSeparableClosureEquiv B S hS s) fun c => by
+    obtain ⟨r, rfl⟩ := residue_surjective
+      (R := ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))) c
+    exact (etaleResidueFieldSeparableClosureEquiv_residue B S hS s r).trans
+      (ResidueField.map_residue (algebraMap _ ↥(etaleLocalRing B S hS s)) r).symm
 
 /-- The residue field of the étale local ring at a geometric point is a separable closure of the
 residue field of the ordinary local ring at the image of that point. -/

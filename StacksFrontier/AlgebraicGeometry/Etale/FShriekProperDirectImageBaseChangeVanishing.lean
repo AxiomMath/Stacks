@@ -260,7 +260,7 @@ theorem isZero_rightDerived_etalePushforward_fShriekFunctor_of_field
   obtain ⟨D, c, hpt, hD, ⟨hc⟩⟩ :=
     properSupportFunctor_isColimit_openCover.{u, u + 1} B k U j hopen hcover
   let RD := (etalePushforward.{u, u + 1} B f).rightDerived q
-  have : IsFiltered ι := isFiltered_of_directed_le_nonempty ι
+  have : IsFiltered ι := inferInstance
   have : UniversallyClosed (B.inclusion.map f) := IsProper.toUniversallyClosed
   have : QuasiCompact (B.inclusion.map f) := instQuasiCompactOfUniversallyClosed _
   have : IsSeparated (B.inclusion.map f) := IsProper.toIsSeparated

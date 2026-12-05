@@ -20,8 +20,8 @@ every pro-etale covering of `T` being refined by a finite Zariski decomposition
 -/
 
 @[expose] public section
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 open CategoryTheory AlgebraicGeometry Opposite CategoryTheory.Limits
 
 namespace ProetaleWContractible
@@ -56,7 +56,7 @@ theorem hasRetraction_iff (A : Type u) (B : Type v) [CommRing A] [CommRing B] [A
     ext a
     simp
   · rintro ⟨σ, hσ⟩
-    refine ⟨⟨σ, ?_⟩⟩
+    refine ⟨{ σ with commutes' := ?_ }⟩
     intro a
     have := RingHom.congr_fun hσ a
     simpa using this

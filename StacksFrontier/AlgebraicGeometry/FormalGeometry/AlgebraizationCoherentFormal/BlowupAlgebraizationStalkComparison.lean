@@ -563,11 +563,11 @@ theorem BlowupChartPoint.affineBlowupCompletionMap_baseCompletionEquiv (c : Blow
       (Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤))) := c.baseStalkEquiv.toRingHom.toAlgebra
   let : Algebra ((situationBlowUpU S).toScheme.presheaf.stalk y')
       (Localization.AtPrime c.Q.asIdeal) := c.chartStalkEquiv.toRingHom.toAlgebra
-  change adicCompletionMap _ _ _ _ (AdicCompletion.congrAlgEquiv (AlgEquiv.ofRingEquiv
-      (R := S.U.toScheme.presheaf.stalk (blowupRestrict S y')) (f := c.baseStalkEquiv)
+  change adicCompletionMap _ _ _ _ (AdicCompletion.congrAlgEquiv (AlgEquiv.ofCommutes
+      (R := S.U.toScheme.presheaf.stalk (blowupRestrict S y')) c.baseStalkEquiv
       fun _ => rfl) c.map_stalk_idealOnOpen.symm x) =
-    AdicCompletion.congrAlgEquiv (AlgEquiv.ofRingEquiv
-      (R := (situationBlowUpU S).toScheme.presheaf.stalk y') (f := c.chartStalkEquiv)
+    AdicCompletion.congrAlgEquiv (AlgEquiv.ofCommutes
+      (R := (situationBlowUpU S).toScheme.presheaf.stalk y') c.chartStalkEquiv
       fun _ => rfl) c.map_stalk_blowupIdealU.symm _
   exact adicCompletionMap_congrAlgEquiv _ _ _ _ _ _ _ _
     (fun r => (c.chartStalkEquiv_stalkMap r).symm) x

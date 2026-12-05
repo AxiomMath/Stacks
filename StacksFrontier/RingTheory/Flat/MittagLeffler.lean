@@ -146,7 +146,7 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
   set q := residue R with hq
   set Bbar := B.map q with hBbar
   -- The reduced matrix is injective over the residue field.
-  have hker : LinearMap.ker (Matrix.toLin' Bbar) = ⊥ := by
+  have hker : LinearMap.ker Bbar.mulVecLin = ⊥ := by
     rw [LinearMap.ker_eq_bot']
     intro c hc
     choose d hd using fun i ↦ residue_surjective (R := R) (c i)
@@ -166,7 +166,7 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
         funext i
         exact (hrepr i).symm
       have hzero : Matrix.mulVec Bbar c j = 0 := by
-        rw [← Matrix.toLin'_apply, hc]; rfl
+        rw [← Matrix.mulVecLin_apply, hc]; rfl
       rw [← hBx j, RingHom.map_mulVec q B d j]
       refine .trans ?_ hzero
       rw [hBbar]
@@ -178,10 +178,10 @@ private theorem exists_comp_eq_id_of_mem_maximalIdeal_smul_top {R : Type u} [Com
     rw [← hd i]
     simpa [hrepr i] using hall i
   -- Over the residue field it therefore has a left inverse.
-  obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective (Matrix.toLin' Bbar) hker
+  obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective Bbar.mulVecLin hker
   set Abar := LinearMap.toMatrix' L with hAbar
   have hAB : Abar * Bbar = 1 := by
-    rw [hAbar, ← LinearMap.toMatrix'_toLin' Bbar, ← LinearMap.toMatrix'_comp, hL,
+    rw [hAbar, ← Matrix.toMatrix'_mulVecLin Bbar, ← LinearMap.toMatrix'_comp, hL,
       LinearMap.toMatrix'_id]
   -- Lift the left inverse entrywise.
   choose A hA using fun p : _ × _ ↦ residue_surjective (R := R) (Abar p.1 p.2)

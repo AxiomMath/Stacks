@@ -52,7 +52,7 @@ is literally `HomologicalComplex₂.TotalMap.mapBicomplex` of the presheaf-level
 `Stacks.SheafOfModules.Tensor.sheafification`, because
 `Stacks.SheafOfModules.Tensor.sheafTensor` is by definition the presheaf tensor product of the
 underlying presheaves followed by that sheafification. That sheafification is Mathlib's
-`PresheafOfModules.sheafification` sealed with `irreducible_def`, whereas
+`PresheafOfModules.sheafification` sealed with `@[no_expose]`, whereas
 `AlgebraicGeometry.RingedSite.tensorTotal` sheafifies with Mathlib's functor itself. So the
 comparison is `HomologicalComplex₂.TotalMap.totalIso` for the sealed sheafification, followed
 by the comparison of the two sheafifications that the defining equation

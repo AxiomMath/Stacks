@@ -28,27 +28,6 @@ namespace IsDiscreteValuationRing
 
 universe u v w
 
-/-- At a maximal ideal over the closed point, a finite torsion-free Dedekind algebra over a
-discrete valuation ring is unramified iff the ramification index is one and the residue field
-extension is separable. -/
-private theorem isUnramifiedAt_iff_ramificationIdx'_eq_one_and_isSeparable
-    (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    {C : Type v} [CommRing C] [IsDedekindDomain C] [Algebra A C]
-    [Module.Finite A C] [Module.IsTorsionFree A C] (n : Ideal C) [n.IsMaximal]
-    [n.LiesOver (IsLocalRing.maximalIdeal A)] :
-    Algebra.IsUnramifiedAt A n ↔
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) n = 1 ∧
-      @Algebra.IsSeparable (A ⧸ IsLocalRing.maximalIdeal A) (C ⧸ n) _ _
-        (Ideal.Quotient.algebraOfLiesOver n (IsLocalRing.maximalIdeal A)) := by
-  let p := IsLocalRing.maximalIdeal A
-  let _ := Localization.AtPrime.algebraOfLiesOver p n
-  rw [Algebra.isUnramifiedAt_iff_map_eq A p n,
-    Algebra.isSeparable_residueField_iff,
-    Ideal.IsDedekindDomain.ramificationIdx'_eq_one_iff
-      (Ideal.ne_bot_of_liesOver_of_ne_bot (IsDiscreteValuationRing.not_a_field A) n)
-      (Ideal.map_le_of_le_comap (Ideal.over_def n p).le)]
-  exact and_comm
-
 /-- **A finite separable extension is unramified with respect to a discrete valuation ring exactly
 when an integral closure of the ring in it is étale.** Here `S` is any integral closure of `A` in
 `L` in the sense of `IsIntegralClosure`, for example `integralClosure A L` itself. -/
@@ -76,7 +55,7 @@ theorem isUnramifiedWithRespectTo_iff_etale_integralClosure
     apply (algebraMap K L).injective
     simpa [IsScalarTower.algebraMap_apply A K L] using congrArg Subtype.val h
   refine ⟨fun h => ?_, fun _ m _ _ =>
-    (isUnramifiedAt_iff_ramificationIdx'_eq_one_and_isSeparable A m).mp inferInstance⟩
+    (isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable A _ m).mp inferInstance⟩
   have : Algebra.FormallyUnramified A B := by
     refine Algebra.formallyUnramified_iff_forall.mpr fun q => ?_
     obtain ⟨m, hm, hqm⟩ := Ideal.exists_le_maximal q.asIdeal q.isPrime.ne_top
@@ -86,7 +65,7 @@ theorem isUnramifiedWithRespectTo_iff_etale_integralClosure
         (IsLocalRing.eq_maximalIdeal (Ideal.IsMaximal.under A m)).symm
     exact Algebra.isOpen_unramifiedLocus.stableUnderGeneralization
       ((PrimeSpectrum.le_iff_specializes q ⟨m, hm.isPrime⟩).mp hqm)
-      ((isUnramifiedAt_iff_ramificationIdx'_eq_one_and_isSeparable A m).mpr
+      ((isUnramifiedAt_iff_ramificationIdx_eq_one_and_isSeparable A _ m).mpr
         (h m hm inferInstance))
   exact Algebra.Etale.of_formallyUnramified_of_flat
 

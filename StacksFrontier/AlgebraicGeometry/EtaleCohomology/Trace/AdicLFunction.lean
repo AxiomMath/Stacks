@@ -198,13 +198,15 @@ public theorem LAdicSheaf.conj_finiteLevelStalkEnd (F : LAdicSheaf B X ℓ)
     change T.equiv n (v.val n) i = _
     rw [← LAdicSheaf.LevelTrivialization.toZModPow_stalkEquiv T v n i]
     simp only [v, e, LinearEquiv.apply_symm_apply, Function.comp_apply]
-  rw [LinearEquiv.conj_apply_apply, ← hv, LinearEquiv.symm_apply_apply, Matrix.toLin'_apply]
+  rw [LinearEquiv.conj_apply_apply, ← hv, LinearEquiv.symm_apply_apply, Matrix.toLin'_apply',
+    Matrix.mulVecLin_apply]
   funext i
   change T.equiv n ((LAdicSheaf.stalkEnd B X ℓ F a v).val n) i = _
   rw [← LAdicSheaf.LevelTrivialization.toZModPow_stalkEquiv,
-    show e (LAdicSheaf.stalkEnd B X ℓ F a v) = Matrix.toLin' A (e v) by
-      rw [Matrix.toLin'_toMatrix', LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply],
-    Matrix.toLin'_apply, RingHom.map_mulVec]
+    show e (LAdicSheaf.stalkEnd B X ℓ F a v) = A.mulVecLin (e v) by
+      rw [LinearMap.mulVecLin_toMatrix', LinearEquiv.conj_apply_apply,
+        LinearEquiv.symm_apply_apply],
+    Matrix.mulVecLin_apply, RingHom.map_mulVec]
   congr 1
   funext j
   exact LAdicSheaf.LevelTrivialization.toZModPow_stalkEquiv T v n j
@@ -219,7 +221,8 @@ public theorem LAdicSheaf.charPowerSeries_finiteLevelStalkEnd (F : LAdicSheaf B 
         (charPowerSeries (LAdicSheaf.stalkEnd B X ℓ F a) d) := by
   rw [charPowerSeries_eq_localCharSeries_conj (LAdicSheaf.flatLevelBasis F s
       (fun n => LAdicSheaf.isPowExact_finiteLevelStalk F s n (hF n)) n).equivFun,
-    LAdicSheaf.conj_finiteLevelStalkEnd B X ℓ F hF a n, LinearMap.toMatrix'_toLin',
+    LAdicSheaf.conj_finiteLevelStalkEnd B X ℓ F hF a n, Matrix.toLin'_apply',
+    Matrix.toMatrix'_mulVecLin,
     ← map_localCharSeries_eq, ← charPowerSeries_eq_localCharSeries_conj]
 
 /-- The geometric Frobenius of Mathlib's small étale site, acting on the stalk of the level `Fₙ` at

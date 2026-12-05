@@ -257,8 +257,7 @@ theorem sheafMultiplicity_mul_sheafMultiplicity_pullback_fiberι (f : X ⟶ Y) (
   let : Algebra A B := φ.toAlgebra
   let : Algebra B D := θ.toAlgebra
   let eQAlg : (B ⧸ Q) ≃ₐ[B] D :=
-    { __ := quotientStalkEquivFiberStalk f x
-      commutes' := quotientStalkEquivFiberStalk_mk f x }
+    AlgEquiv.ofCommutes (quotientStalkEquivFiberStalk f x) (quotientStalkEquivFiberStalk_mk f x)
   have hθsurj : Function.Surjective θ := by
     intro d
     obtain ⟨q, hq⟩ := eQAlg.surjective d

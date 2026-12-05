@@ -487,9 +487,9 @@ theorem representableProperBaseChange_of_cohomologyCommutesWithBaseChange
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f) :
     RepresentableProperBaseChange T := by
   intro V W V' W' m n n' m' hsite hm sq F hF
-  have hQ₁ : n'.left ≫ m.left = (n' ≫ m).left := (Over.comp_left _ _ _ n' m).symm
+  have hQ₁ : n'.left ≫ m.left = (n' ≫ m).left := (Over.comp_left n' m).symm
   have hQ₂ : m'.left ≫ n.left = (n' ≫ m).left :=
-    (Over.comp_left _ _ _ m' n).symm.trans (congrArg (fun k : W' ⟶ V => k.left) hsite.w.symm)
+    (Over.comp_left m' n).symm.trans (congrArg (fun k : W' ⟶ V => k.left) hsite.w.symm)
   have : _root_.AlgebraicGeometry.IsProper
       ((associatedBigEtaleSite T.fppfSite).inclusion.map m.left) := hm
   obtain ⟨I, hI, ⟨e⟩⟩ := Stacks.Cohomology.UnboundedComplexes.exists_isKInjective_iso

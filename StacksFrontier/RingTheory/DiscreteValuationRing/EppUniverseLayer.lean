@@ -167,8 +167,6 @@ theorem eppTheorem_of_monomorphic
       max uA uB uK uL}) :
     Stacks.EliminateRamification.EppTheorem.{uA, uB, uK, uL} := by
   intro A B K L _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hEpp
-  let := isDomain_ulift.{uA, max uA uB uK uL} A
-  let := isDomain_ulift.{uB, max uA uB uK uL} B
   let := isDiscreteValuationRing_ulift.{uA, max uA uB uK uL} A
   let := isDiscreteValuationRing_ulift.{uB, max uA uB uK uL} B
   let := isScalarTower_ulift.{uA, uB, uL, max uA uB uK uL} A B L
@@ -202,7 +200,7 @@ theorem eppTheorem_of_monomorphic
   obtain ⟨K₁, fK₁, aKK₁, finKK₁, eKr, heKr⟩ :=
     exists_field_descent_ulift K K₁'
   let eUK₁ : ULift.{max uA uB uK uL} K₁ ≃ₐ[ULift.{max uA uB uK uL} K] K₁' :=
-    AlgEquiv.ofRingEquiv (f := eKr) (fun x => by
+    AlgEquiv.ofCommutes eKr (fun x => by
       change eKr (ULift.up (algebraMap K K₁ x.down)) = _
       rw [heKr, ULift.up_down])
   let algAK₁ : Algebra A K₁ := ((algebraMap K K₁).comp (algebraMap A K)).toAlgebra

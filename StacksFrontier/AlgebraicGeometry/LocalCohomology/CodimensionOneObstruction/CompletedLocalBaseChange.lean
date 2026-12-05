@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.RingHom.Flat
 public import StacksFrontier.AlgebraicGeometry.LocalCohomology.CodimensionOneObstruction.PuncturedSpectrumObstruction
 public import

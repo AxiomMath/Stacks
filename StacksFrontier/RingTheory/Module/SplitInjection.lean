@@ -194,7 +194,7 @@ theorem split_of_obstruction_trivial
   -- θ ∘ p₀ = δ
   have hθp₀ : θ ∘ₗ p₀ = δ := by
     ext f
-    simp only [hθdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [hθdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     have hq : (LinearMap.quotKerEquivOfSurjective p₀ hp₀).symm (p₀ f)
         = Submodule.Quotient.mk f := by
       rw [LinearEquiv.symm_apply_eq, LinearMap.quotKerEquivOfSurjective_apply_mk]
@@ -223,7 +223,7 @@ theorem split_of_obstruction_trivial
     LinearMap.codRestrict (LinearMap.range φ) e hrange, ?_⟩
   ext x
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.id_coe, id_eq,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   -- e (φ x) = φ x
   have hex : e (φ x) = φ x := by
     have hpqφx : pQ (φ x) = 0 := by
@@ -416,7 +416,7 @@ theorem exists_presentation_data
           = ⟨(α ∘ₗ d₁) x, hmem x⟩ := rfl
       have hβx : β x = (LinearEquiv.ofInjective φ hφ).symm ⟨(α ∘ₗ d₁) x, hmem x⟩ := by
         rw [hβdef]
-        simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+        simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
         rw [hcr]
         rfl
       rw [hβx]

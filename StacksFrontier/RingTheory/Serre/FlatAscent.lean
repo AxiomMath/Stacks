@@ -258,7 +258,8 @@ noncomputable def fibreAlgEquivAux₁
   letI Sp := Localization (algebraMapSubmonoid S p.primeCompl)
   (Algebra.TensorProduct.tensorQuotientEquiv S (Localization p.primeCompl) S
       (IsLocalRing.maximalIdeal (Localization p.primeCompl))).trans <|
-    { __ := Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl S).toRingEquiv (by
+    AlgEquiv.ofCommutes
+      (Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl S).toRingEquiv (by
         have hcomp : (↑(Localization.tensorLeftAlgEquiv p.primeCompl S).toRingEquiv :
               (S ⊗[R] Localization p.primeCompl) →+*
                 Localization (algebraMapSubmonoid S p.primeCompl)).comp
@@ -279,8 +280,8 @@ noncomputable def fibreAlgEquivAux₁
               (IsLocalRing.maximalIdeal (Localization p.primeCompl)) from rfl,
           Ideal.map_map, hcomp,
           ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map,
-          ← IsScalarTower.algebraMap_eq])
-      commutes' := fun r => by
+          ← IsScalarTower.algebraMap_eq]))
+      fun r => by
         change (Ideal.quotientEquiv _ _ (Localization.tensorLeftAlgEquiv p.primeCompl
             S).toRingEquiv _)
             ((algebraMap S _) r) = (algebraMap S _) r
@@ -288,7 +289,7 @@ noncomputable def fibreAlgEquivAux₁
         rw [show (algebraMap S (S ⊗[R] Localization p.primeCompl)) r
               = r ⊗ₜ[R] (1 : Localization p.primeCompl) from rfl]
         simp [Localization.tensorLeftAlgEquiv_apply_tmul_one p.primeCompl,
-          Ideal.Quotient.mk_algebraMap] }
+          Ideal.Quotient.mk_algebraMap]
 
 open scoped TensorProduct in
 open Algebra TensorProduct in

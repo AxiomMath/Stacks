@@ -1182,7 +1182,7 @@ theorem notMem_associatedPrimes_take_of_isRegular
     maximalIdeal R ∉
       associatedPrimes R (M ⧸ Ideal.ofList (xs.take j) • (⊤ : Submodule R M)) := by
   have hweak := hxsreg.toIsWeaklyRegular
-  rw [RingTheory.Sequence.isWeaklyRegular_iff_Fin] at hweak
+  rw [RingTheory.Sequence.isWeaklyRegular_iff_fin] at hweak
   have hreg := hweak ⟨j, hj⟩
   have hmem : xs[j] ∈ maximalIdeal R := hxsmem xs[j] (List.getElem_mem hj)
   exact notMem_associatedPrimes_of_isSMulRegular R _ xs[j] hmem hreg

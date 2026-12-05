@@ -66,7 +66,7 @@ private theorem tensorProduct_ringEquiv_of_bases
   let : Algebra A B := f.toAlgebra
   let : Algebra C B := (f.comp (algebraMap C A)).toAlgebra
   let : IsScalarTower C A B := IsScalarTower.of_algebraMap_eq' rfl
-  let ga : A →ₐ[C] B := ⟨g, fun c => congrArg (fun h : C →+* B => h c) hfg⟩
+  let ga : A →ₐ[C] B := { g with commutes' c := congrArg (fun h : C →+* B => h c) hfg }
   let φ : A ⊗[C] A →ₐ[A] B :=
     Algebra.TensorProduct.lift (Algebra.ofId A B) ga (fun _ _ => Commute.all _ _)
   have hφ : ∀ i, φ (Algebra.TensorProduct.basis A bA i) = bB i := by

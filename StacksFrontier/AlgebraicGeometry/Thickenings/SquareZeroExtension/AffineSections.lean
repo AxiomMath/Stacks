@@ -253,7 +253,7 @@ theorem affineModuleGermMap_isLocalized {X : Scheme.{u}} (F : X.Modules)
     exact (fromSpec_stalkMap_germ U y r).symm
   let : IsLocalization y.asIdeal.primeCompl C :=
     StructureSheaf.IsLocalization.to_stalk (R := A) y
-  let eAlg : C ≃ₐ[A] B := { eRing with commutes' := heRing }
+  let eAlg : C ≃ₐ[A] B := AlgEquiv.ofCommutes eRing heRing
   let : IsLocalization y.asIdeal.primeCompl B :=
     IsLocalization.isLocalization_of_algEquiv _ eAlg
   let : G.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j F

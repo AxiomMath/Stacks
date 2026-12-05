@@ -130,8 +130,8 @@ theorem bijective_residue_genericPoint (X : Scheme.{u}) [IsIntegral X] :
 `Spec A`, as an `A`-algebra. -/
 def functionFieldAlgEquivResidueField (A : CommRingCat.{u}) [IsDomain A] :
     (Spec A).functionField ≃ₐ[A] (Spec A).residueField (genericPoint (Spec A)) :=
-  AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective _ (bijective_residue_genericPoint (Spec A))) (fun _ => rfl)
+  AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective _ (bijective_residue_genericPoint (Spec A))) (fun _ => rfl)
 
 /-- The residue field of `Spec A` at the generic point is algebraic over `A` for `A` a domain:
 it is the fraction field of `A`. -/

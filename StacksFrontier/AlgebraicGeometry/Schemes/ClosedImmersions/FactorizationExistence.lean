@@ -265,7 +265,7 @@ private theorem factorPresheafedSpaceHom_comp [Mono j] (D : ClosedSubspaceData X
     {b : Y.toTopCat ⟶ D.space.toTopCat} (hb : b ≫ D.inclusion.base = f.base) :
     factorPresheafedSpaceHom D hf hb ≫ D.inclusion.toHom = f.toHom := by
   refine PresheafedSpace.Hom.ext _ _ hb ?_
-  ext U z
+  ext ⟨U⟩ z
   have hOpMap : (Opens.map (b ≫ D.inclusion.base)).op = (Opens.map f.base).op :=
     congrArg (fun k => (Opens.map k).op) hb
   have hOpen : (Opens.map (b ≫ D.inclusion.base)).obj U = (Opens.map f.base).obj U :=

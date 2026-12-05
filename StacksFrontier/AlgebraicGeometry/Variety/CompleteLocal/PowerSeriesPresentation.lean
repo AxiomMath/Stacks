@@ -239,12 +239,10 @@ theorem exists_powerSeries_quotient_ringEquiv_adicCompletion_of_isTranscendental
   let ρe : ResidueField R ≃+* ResidueField A :=
     RingEquiv.ofBijective ρ (AdicCompletion.residueField_map_bijective R)
   let ρa : ResidueField R ≃ₐ[k] ResidueField A :=
-    { ρe with
-      commutes' := by
-        intro a
-        change ρ (residue R (kToStalk a)) =
-          residue A (algebraMap R A (kToStalk a))
-        exact ResidueField.map_residue (algebraMap R A) (kToStalk a) }
+    AlgEquiv.ofCommutes ρe fun a ↦ by
+      change ρ (residue R (kToStalk a)) =
+        residue A (algebraMap R A (kToStalk a))
+      exact ResidueField.map_residue (algebraMap R A) (kToStalk a)
   have : Algebra.FormallySmooth k (ResidueField A) := Algebra.FormallySmooth.of_equiv ρa
   have hsepExt : Algebra.IsTranscendentalSeparable k (ResidueField A) :=
     ((Algebra.isTranscendentalSeparable_of_charZero_and_tfae k (ResidueField A)).2.out 1 6).mpr ‹_›

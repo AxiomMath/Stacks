@@ -397,7 +397,7 @@ private theorem completionFinite_isPushout
     simp [L]
   let e' : (AdicCompletion I R ⊗[R] S) ≃ₐ[AdicCompletion I R]
       AdicCompletion L S :=
-    AlgEquiv.ofRingEquiv (f := e.toRingEquiv) hleft
+    AlgEquiv.ofCommutes e.toRingEquiv hleft
   have hright : e'.toRingHom.comp
       (Algebra.TensorProduct.includeRight : S →ₐ[R]
         AdicCompletion I R ⊗[R] S).toRingHom =
@@ -545,7 +545,7 @@ private theorem completion_pushout
   let eqCompAlg :
       (AdicCompletion K Q ⧸ (LQ.map (algebraMap Q (AdicCompletion K Q)))) ≃ₐ[
         AdicCompletion K Q] AdicCompletion J P :=
-    AlgEquiv.ofRingEquiv (f := eqComp) (by
+    AlgEquiv.ofCommutes eqComp (by
       intro x
       exact (heqComp x).trans (congrArg (fun g => g x) hmap).symm)
   let eqCompAlg' : (AdicCompletion K Q ⧸ Lhat) ≃ₐ[AdicCompletion K Q]
@@ -559,9 +559,9 @@ private theorem completion_pushout
   let eTensor :
       AdicCompletion K Q ⊗[A] k ≃ₐ[AdicCompletion K Q]
         (AdicCompletion K Q ⧸ Lhat) :=
-    (AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.congr
-        (AlgEquiv.refl : AdicCompletion K Q ≃ₐ[A] AdicCompletion K Q) eBase).symm.toRingEquiv)
+    (AlgEquiv.ofCommutes
+      (Algebra.TensorProduct.congr
+        (AlgEquiv.refl : AdicCompletion K Q ≃ₐ[A] AdicCompletion K Q) eBase).symm.toRingEquiv
       (by intro x; simp)).trans
       (Algebra.TensorProduct.quotIdealMapEquivTensorQuot (AdicCompletion K Q) L).symm
   let C := AdicCompletion K Q ⧸ Lhat

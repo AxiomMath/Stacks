@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Prime
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionModules.ConstantCoefficientsCohomology
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.HenselianPairRestriction
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.FiniteLocallyConstantIsConstructible

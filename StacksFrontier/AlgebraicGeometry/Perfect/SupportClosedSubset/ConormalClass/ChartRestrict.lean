@@ -405,6 +405,7 @@ restriction of Čech cochains in positive degrees. -/
 def chartRestrict : chartSplice W f F ⟶ chartSplice V (restrictEquations hVW f) F :=
   CochainComplex.ofHom (chartRestrictF hVW f F) (by
     intro n
+    symm
     refine Scheme.Modules.hom_ext _ _ fun U => ?_
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => ?_)
     cases n with

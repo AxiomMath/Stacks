@@ -170,8 +170,9 @@ public theorem exists_algHom_of_isClosed [IsAlgClosed k] (T : Type u) [CommRing 
     intro c
     have h := congrArg (fun φ : CommRingCat.of k ⟶ CommRingCat.of k => φ.hom c) hcomp
     simpa using h
-  refine ⟨AlgHom.mk χ₀.hom hc, fun x => ?_⟩
-  have h : Spec.map (CommRingCat.ofHom (AlgHom.mk χ₀.hom hc).toRingHom) = p := by
+  refine ⟨{ toRingHom := χ₀.hom, commutes' := hc }, fun x => ?_⟩
+  have h : Spec.map (CommRingCat.ofHom
+      ({ toRingHom := χ₀.hom, commutes' := hc } : T →ₐ[k] k).toRingHom) = p := by
     rw [← Spec.map_preimage p]
     rfl
   rw [h, hp, pointOfClosedPoint_apply]
@@ -378,8 +379,9 @@ public theorem exists_transPoint [IsAlgClosed k] [Nontrivial W] {μ : Module.Dua
   have hcomm : ∀ c : k, χ (algebraMap k (transRing Λ w₀) c) = algebraMap k k c := fun c => by
     rw [IsScalarTower.algebraMap_apply k (chartRing k W w₀) (transRing Λ w₀), hχalg]
     exact χ₀.commutes c
-  refine ⟨AlgHom.mk χ hcomm, fun x => ?_⟩
-  have hcomp : Spec.map (CommRingCat.ofHom (AlgHom.mk χ hcomm : transRing Λ w₀ →ₐ[k] k).toRingHom) ≫
+  refine ⟨{ toRingHom := χ, commutes' := hcomm }, fun x => ?_⟩
+  have hcomp : Spec.map (CommRingCat.ofHom
+      ({ toRingHom := χ, commutes' := hcomm } : transRing Λ w₀ →ₐ[k] k).toRingHom) ≫
       Spec.map (CommRingCat.ofHom (algebraMap (chartRing k W w₀) (transRing Λ w₀))) =
       Spec.map (CommRingCat.ofHom χ₀.toRingHom) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]

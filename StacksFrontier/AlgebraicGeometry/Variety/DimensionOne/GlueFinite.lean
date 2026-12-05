@@ -355,8 +355,6 @@ private lemma isFractionRing_of_openImmersion_specMap
     isFractionRing_atPrime_of_eq_bot _ hbotA
   have : IsFractionRing B (Localization.AtPrime (⊥ : Ideal B)) :=
     isFractionRing_atPrime_of_eq_bot _ rfl
-  let _ : Algebra A (Localization.AtPrime (⊥ : Ideal B)) :=
-    ((algebraMap B (Localization.AtPrime (⊥ : Ideal B))).comp fRing).toAlgebra
   let gAlg : Localization.AtPrime pA.asIdeal →ₐ[A]
       Localization.AtPrime (⊥ : Ideal B) :=
     { toRingHom := g

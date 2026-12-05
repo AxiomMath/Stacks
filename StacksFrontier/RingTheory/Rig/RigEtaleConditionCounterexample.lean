@@ -178,7 +178,7 @@ theorem not_isRigEtaleArrow : ¬ RingHom.IsRigEtaleArrow (algebraMap Base Target
        let : Algebra.FiniteType (Base ⧸ baseIdeal)
          (Target ⧸ baseIdeal.map (algebraMap Base Target)) := hf
        AdicFiniteTypeAlgebra.of (I := baseIdeal) Target hc).carrier :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.refl Target) fun _ ↦ rfl
+    AlgEquiv.ofCommutes (RingEquiv.refl Target) fun _ ↦ rfl
   obtain ⟨c, -, hc⟩ := (isRigEtale_adicCompletionObj_iff baseIdeal (B := Poly)).mp
     (isRigEtale_of_algEquiv e hrig)
   let b := (KaehlerDifferential.mvPolynomialBasis Base (Fin 1)).baseChange

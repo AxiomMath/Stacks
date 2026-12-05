@@ -67,8 +67,8 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 noncomputable def baseChangeAlgEquiv :
     p'.ResidueField ⊗[p.ResidueField] (p.Fiber S) ≃ₐ[p'.ResidueField] p'.Fiber S' :=
   haveI : Algebra.IsPushout R S R' S' := Algebra.IsPushout.symm inferInstance
-  AlgEquiv.ofRingEquiv (f :=
-    (Algebra.TensorProduct.cancelBaseChange R p.ResidueField p'.ResidueField
+  AlgEquiv.ofCommutes
+    ((Algebra.TensorProduct.cancelBaseChange R p.ResidueField p'.ResidueField
         p'.ResidueField S).toRingEquiv.trans
       ((Algebra.TensorProduct.comm R p'.ResidueField S).toRingEquiv.trans
         ((Algebra.IsPushout.cancelBaseChangeAlg R S R' S' p'.ResidueField).symm.toRingEquiv.trans
@@ -101,7 +101,8 @@ theorem isScalarTower_baseChange :
     IsScalarTower p.ResidueField (p.Fiber S) (p'.Fiber S') :=
   .of_algebraMap_eq fun x ↦ by
     rw [IsScalarTower.algebraMap_apply p.ResidueField p'.ResidueField (p'.Fiber S') x]
-    change _ = baseChangeAlgEquiv R R' S S' p p' (1 ⊗ₜ[p.ResidueField] _)
+    change _ = baseChangeAlgEquiv R R' S S' p p'
+      (1 ⊗ₜ[p.ResidueField] algebraMap p.ResidueField (p.Fiber S) x)
     simp [baseChangeAlgEquiv_tmul_tmul, Algebra.TensorProduct.algebraMap_apply,
       Algebra.smul_def]
 

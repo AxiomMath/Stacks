@@ -182,7 +182,7 @@ def torsionByCongr {A B : Type u} [AddCommGroup A] [Module R A] [AddCommGroup B]
     Submodule.torsionBy R A a ≃ₗ[R] Submodule.torsionBy R B a :=
   LinearEquiv.ofEq _ _ (by
     ext x
-    simp only [Submodule.mem_comap, Submodule.mem_torsionBy_iff, LinearEquiv.coe_coe,
+    simp only [Submodule.mem_comap, Submodule.mem_torsionBy_iff, LinearEquiv.coe_toLinearMap,
       ← map_smul, e.map_eq_zero_iff]) ≪≫ₗ
     LinearEquiv.ofSubmodule' e (Submodule.torsionBy R B a)
 
@@ -198,7 +198,7 @@ def torsionByCongr' {A : Type*} {B : Type*} [AddCommGroup A] [Module R A] [AddCo
     Submodule.torsionBy R A a ≃ₗ[R] Submodule.torsionBy R B a :=
   LinearEquiv.ofEq _ _ (by
     ext x
-    simp only [Submodule.mem_comap, Submodule.mem_torsionBy_iff, LinearEquiv.coe_coe,
+    simp only [Submodule.mem_comap, Submodule.mem_torsionBy_iff, LinearEquiv.coe_toLinearMap,
       ← map_smul, e.map_eq_zero_iff]) ≪≫ₗ
     LinearEquiv.ofSubmodule' e (Submodule.torsionBy R B a)
 

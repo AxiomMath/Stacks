@@ -132,8 +132,8 @@ theorem exteriorPower_map_symm_powMapₛₗ {R₁ R₂ : Type*} [CommRing R₁] 
         ExteriorAlgebra.powMapₛₗ_ιMulti]
       congr 1
       funext i
-      rw [Function.comp_apply, Function.comp_apply, ← h, LinearEquiv.coe_coe,
-        LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply])
+      rw [Function.comp_apply, Function.comp_apply, ← h, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply])
   exact LinearMap.congr_fun H η
 
 /-! ### Semilinear maps attached to a square of rings -/
@@ -190,17 +190,11 @@ end Semilinear
 generators. -/
 theorem exteriorAlgebraBaseChange_symm_one_tmul_ιMulti (R A M : Type*) [CommRing R] [CommRing A]
     [Algebra R A] [AddCommGroup M] [Module R M] {n : ℕ} (v : Fin n → M) :
-    (ProjectiveDeterminant.exteriorAlgebraBaseChange R A M).symm
+    ExteriorAlgebra.baseChangeEquiv R M A
         (1 ⊗ₜ[R] ExteriorAlgebra.ιMulti R n v) =
-      ExteriorAlgebra.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] v i) := by
-  let F : ExteriorAlgebra R M →ₐ[R] ExteriorAlgebra A (A ⊗[R] M) :=
-    ((ProjectiveDeterminant.exteriorAlgebraBaseChange R A M).symm.toAlgHom.restrictScalars R).comp
-      Algebra.TensorProduct.includeRight
-  have hF : ∀ m, F (ExteriorAlgebra.ι R m) = ExteriorAlgebra.ι A ((1 : A) ⊗ₜ[R] m) := fun m =>
-    ProjectiveDeterminant.exteriorAlgebraBaseChange_symm_one_tmul_ι A M m
-  change F (ExteriorAlgebra.ιMulti R n v) = _
-  rw [ExteriorAlgebra.ιMulti_apply, ExteriorAlgebra.ιMulti_apply, map_list_prod, List.map_ofFn]
-  exact congrArg List.prod (congrArg List.ofFn (funext fun i => hF (v i)))
+      ExteriorAlgebra.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] v i) :=
+  ((AlgEquiv.symm_apply_eq _).mp
+    (ProjectiveDeterminant.exteriorAlgebraBaseChange_ιMulti R A M n v)).symm
 
 /-- `ιMulti` of the images of the elements `v i` under a semilinear map `f` extended to a base
 change isomorphism `e` is the image under `⋀e` of the base change of the wedge of the `v i`. -/
@@ -209,12 +203,12 @@ private theorem ιMulti_eq_map_symm_baseChange {R₁ R₂ M₁ M₂ : Type*} [Co
     (e : R₂ ⊗[R₁] M₁ ≃ₗ[R₂] M₂) (f : M₁ →ₛₗ[algebraMap R₁ R₂] M₂)
     (he : ∀ x, e (1 ⊗ₜ x) = f x) (v : Fin n → M₁) :
     ExteriorAlgebra.ιMulti R₂ n (fun i => f (v i)) = ExteriorAlgebra.map e.toLinearMap
-      ((ProjectiveDeterminant.exteriorAlgebraBaseChange R₁ R₂ M₁).symm
+      (ExteriorAlgebra.baseChangeEquiv R₁ M₁ R₂
         (1 ⊗ₜ ExteriorAlgebra.ιMulti R₁ n v)) := by
   rw [exteriorAlgebraBaseChange_symm_one_tmul_ιMulti, ExteriorAlgebra.map_apply_ιMulti]
   congr 1
   funext i
-  rw [Function.comp_apply, LinearEquiv.coe_coe, he]
+  rw [Function.comp_apply, LinearEquiv.coe_toLinearMap, he]
 
 /-- Two elements of the determinant line of a two-term complex whose degree `-1` term is free of
 rank `n` agree as soon as they agree on the top wedge of a basis. -/
@@ -228,7 +222,7 @@ theorem determinantLine_ext {R N Z : Type*} [CommRing R] [AddCommGroup N] [Modul
     (G := G ∘ₗ (determinantEquivExteriorPower n hN).symm.toLinearMap) h
   refine LinearMap.ext fun x => ?_
   have hx := LinearMap.congr_fun H (determinantEquivExteriorPower n hN x)
-  rwa [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rwa [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply] at hx
 
 section DeterminantNaturality
@@ -273,7 +267,7 @@ theorem twoTermDeterminantEquivDeterminantLine_baseChange (dM₁ : N₁ →ₗ[R
     change ExteriorAlgebra.ιMulti R₂ n bN' = ExteriorAlgebra.map en.toLinearMap _
     exact (congrArg _ (funext fun i => (hneg i).symm)).trans
       (ιMulti_eq_map_symm_baseChange en neg hen bN)
-  rw [LinearEquiv.coe_coe, LinearEquiv.coe_coe, h1,
+  rw [LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, h1,
     TwoTermComplex.determinantLineBaseChangeMap_apply_baseChangeEquiv_tmul,
     twoTermDeterminantEquivDeterminantLine_ιMulti_tmul_basisTopDual]
   apply Subtype.ext
@@ -418,7 +412,7 @@ theorem lTensor_map_eq_map_lTensor {R₁ R₂ : Type*} [CommRing R₁] [CommRing
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul x t =>
     rw [TensorProduct.map_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
-      TensorProduct.map_tmul, LinearEquiv.coe_coe, LinearEquiv.coe_coe, he]
+      TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, he]
 
 section Maps
 
@@ -688,7 +682,8 @@ theorem bijective_liftBaseChange_cotangentMap
     refine b₁.ext fun i => ?_
     have he : e (b₁ i) = cotangentBasis P' i := by
       rw [Module.Basis.equiv_apply, Equiv.refl_apply]
-    rw [LinearEquiv.coe_coe, he, Algebra.TensorProduct.basis_apply, LinearMap.liftBaseChange_tmul,
+    rw [LinearEquiv.coe_toLinearMap, he, Algebra.TensorProduct.basis_apply,
+      LinearMap.liftBaseChange_tmul,
       one_smul]
     exact cotangentMapₛₗ_cotangentBasis hrel i
   rw [this]

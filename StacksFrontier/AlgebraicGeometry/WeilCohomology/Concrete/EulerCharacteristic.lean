@@ -132,7 +132,7 @@ theorem mulMap_eq_toModule :
     | zero => simp
     | add v v' hv hv' => rw [TensorProduct.tmul_add, map_add, map_add, hv, hv']
     | @homogeneous q v =>
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           bidegreeEquiv_tmul_of_mem X u.property v.property,
         DirectSum.toModule_lof]
       rfl
@@ -143,7 +143,7 @@ open scoped Classical in
 theorem mulMap_eq_sum (x : W.H X ⊗[F] W.H X) :
     W.mulMap X x = ∑ pq ∈ (bidegreeEquiv X x).support,
       W.mulMapGrade X pq (bidegreeEquiv X x pq) := by
-  rw [mulMap_eq_toModule, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [mulMap_eq_toModule, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   conv_lhs => rw [← DirectSum.sum_support_of (bidegreeEquiv X x)]
   rw [map_sum]
   refine Finset.sum_congr rfl fun pq _ ↦ ?_
@@ -213,7 +213,7 @@ omit [CharZero F] in
 /-- The `(p, q)` coordinate of the bidegree decomposition is the bidegree component. -/
 theorem bidegreeEquiv_apply (x : W.H X ⊗[F] W.H X) (p q : ℤ) :
     bidegreeEquiv X x (p, q) = bidegreeComponent X p q x := by
-  rw [bidegreeComponent, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [bidegreeComponent, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rfl
 
 include hX hB hC in

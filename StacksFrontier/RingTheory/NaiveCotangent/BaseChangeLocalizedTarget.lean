@@ -239,7 +239,7 @@ theorem IsH₀IsoH₁Surj.baseChange [Module.Flat S T] {f : ChainMap A B} (hf : 
   · obtain ⟨v, hv⟩ := LinearMap.mem_range.mp
       ((ker_baseChange_eq_range_baseChange_subtype T B).le
         (show y ∈ LinearMap.ker (LinearMap.baseChange T B.d) from hy))
-    obtain ⟨w, rfl⟩ := surjective_baseChange T hf.1 v
+    obtain ⟨w, rfl⟩ := LinearMap.baseChange_surjective T hf.1 v
     refine ⟨LinearMap.baseChange T (H₁ A).subtype w, ?_, ?_⟩
     · exact (ker_baseChange_eq_range_baseChange_subtype T A).ge (LinearMap.mem_range.mpr ⟨w, rfl⟩)
     · exact (baseChange_f₁_baseChange_subtype T f w).trans hv
@@ -247,7 +247,7 @@ theorem IsH₀IsoH₁Surj.baseChange [Module.Flat S T] {f : ChainMap A B} (hf : 
       (LinearMap.baseChange T (LinearMap.range A.d).mkQ)
       (LinearMap.baseChange T (LinearMap.range B.d).mkQ)
       (LinearMap.baseChange T f.onH₀)
-      (surjective_baseChange T (Submodule.mkQ_surjective _))
+      (LinearMap.baseChange_surjective T (Submodule.mkQ_surjective _))
       (ker_baseChange_mkQ T A) (ker_baseChange_mkQ T B)
       (baseChange_mkQ_comp_baseChange_f₀ T f) (bijective_baseChange T hf.2)
 

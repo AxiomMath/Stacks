@@ -268,7 +268,7 @@ theorem hasConventionalNoetherianApproximation_of_isElementaryDistinguishedSquar
             (Q.inclusion.naturality (dJ.map g))).trans
           (Category.assoc _ _ _).symm)))) }
   let D : System B hZ Jᵒᵖ :=
-    { base := e' ⋙ (Subtype.mono_coe (fun i : A.I => i₀ ≤ i)).functor.op ⋙ A.diagram
+    { base := e' ⋙ (Subtype.val_monotone (fun i : A.I => i₀ ≤ i)).functor.op ⋙ A.diagram
       chart := e' ⋙ Ws
       ambient := ambient
       toBase := Functor.whiskerLeft e' ws

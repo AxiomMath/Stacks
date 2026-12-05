@@ -72,7 +72,7 @@ private noncomputable def residueFieldTensorEquiv
     Ideal.quotientEquiv _ _ (RingEquiv.refl B) (by simpa using hmax.symm)
   let e' : (B ⧸ Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A)) ≃ₐ[B]
       IsLocalRing.ResidueField B :=
-    AlgEquiv.ofRingEquiv (f := e) (by intro b; rfl)
+    AlgEquiv.ofCommutes e (by intro b; rfl)
   exact e'.symm.trans <|
     Algebra.TensorProduct.quotIdealMapEquivTensorQuot B (IsLocalRing.maximalIdeal A)
 
@@ -772,7 +772,7 @@ theorem exists_isInjectiveHull_tensorProduct
       (Semiring.toModule : Module (B ⧸ mB) (B ⧸ mB)) := by
     apply Module.ext
     funext q x
-    induction q using Quotient.inductionOn' with
+    induction q using Quotient.inductionOn with
     | h b => rfl
   have hResFinite : Module.Finite (B ⧸ mB) (IsLocalRing.ResidueField B) := by
     change @Module.Finite (B ⧸ mB) (IsLocalRing.ResidueField B) _ _

@@ -5,11 +5,7 @@ import all StacksFrontier.RingTheory.Koszul.Concatenation.KoszulRegularAppend
 
 @[expose] public section
 
--- The comparison maps below are assembled from `ModuleCat` quotients, `total` complexes and
--- `extend`/`restriction` wrappers, and the `rw`/`erw`/`change` steps that identify their
--- components unfold those wrappers through reducible-transparency defeq.
 set_option backward.isDefEq.respectTransparency false
-
 /-! # Koszul-regularity in the quotient
 
 This part of `StacksFrontier.RingTheory.Koszul.Concatenation` contains the proof of Stacks Tag 068M

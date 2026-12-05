@@ -1106,7 +1106,7 @@ private theorem generalizedInverse_congr {R E F E' F' : Type*} [CommRing R]
   refine ⟨e.symm.toLinearMap ∘ₗ a ∘ₗ f.toLinearMap, ?_⟩
   ext x
   apply f.injective
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hd,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hd,
     LinearEquiv.apply_symm_apply]
   exact LinearMap.congr_fun ha (e x)
 
@@ -1932,7 +1932,7 @@ private theorem identifiesDirectSum_ker_baseChange_iff [Module.Flat A B]
       simp only [LinearMap.baseChange_tmul, LinearEquiv.trans_apply,
         TensorProduct.prodRight_tmul, LinearEquiv.prodCongr_apply,
         LinearEquiv.baseChange_tmul, ObstructionIdeal.baseChangeProdMap, LinearMap.coe_comp,
-        Function.comp_apply, LinearEquiv.coe_coe, Submodule.subtype_apply, hv]
+        Function.comp_apply, LinearEquiv.coe_toLinearMap, Submodule.subtype_apply, hv]
   · induction z using TensorProduct.inductionOn with
     | add z w hz hw => simp only [map_add, hz, hw, Prod.fst_add, Prod.mk_add_mk, add_zero]
     | tmul d x => simp [q₁]

@@ -199,7 +199,7 @@ public theorem nonempty_algEquiv_adicCompletion_localizationAway {g : C}
       I.map (algebraMap A (Localization.Away g)) := by
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq]
   rw [← hmap]
-  refine ⟨AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _
+  refine ⟨AlgEquiv.ofCommutes (RingEquiv.ofBijective _
     (Stacks.AdicCompletion.adicCompletionMap_bijective_of_quotientMap_bijective
       (algebraMap C (Localization.Away g)) (I.map (algebraMap A C))
       (bijective_quotientMap_pow_localizationAway I hg))) fun a => ?_⟩

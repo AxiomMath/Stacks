@@ -249,7 +249,7 @@ theorem oneEquiv_deRhamDifferential_zero (ξ : ⋀[B]^0 (Ω[B⁄A])) :
     (g := (D A B).toLinearMap ∘ₗ
       (exteriorPower.zeroEquiv B (Ω[B⁄A])).toLinearMap.restrictScalars A) fun b ↦ ?_) ξ
   simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply,
-    LinearEquiv.coe_coe, deRhamDifferential_smul_ιMulti_D, map_smul,
+    LinearEquiv.coe_toLinearMap, deRhamDifferential_smul_ιMulti_D, map_smul,
     exteriorPower.zeroEquiv_ιMulti, smul_eq_mul, mul_one]
   simp
 
@@ -297,7 +297,7 @@ def deRhamComplexMap : deRhamComplex R A ⟶ deRhamComplex R B :=
     fun p ↦ by
       ext ω
       simp only [deRhamComplex_d]
-      exact (mapExteriorPower_deRhamDifferential R A B p ω).symm
+      exact mapExteriorPower_deRhamDifferential R A B p ω
 
 /-- In degree `p` the map of de Rham complexes is `KaehlerDifferential.mapExteriorPower`. -/
 @[simp]
@@ -658,7 +658,7 @@ def kerDeRhamDifferentialPolynomialZeroEquiv :
         (LinearMap.mem_ker.mp ξ.property)
       exact ⟨a, Subtype.ext (by
         simp only [LinearMap.codRestrict_apply, LinearMap.coe_comp, Function.comp_apply,
-          LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, Algebra.linearMap_apply,
+          LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, Algebra.linearMap_apply,
           Polynomial.algebraMap_eq]
         rw [← ha, LinearEquiv.symm_apply_apply])⟩⟩
 

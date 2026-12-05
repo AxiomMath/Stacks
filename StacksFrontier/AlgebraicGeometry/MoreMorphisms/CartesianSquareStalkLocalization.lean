@@ -158,7 +158,7 @@ theorem isLocalization_of_comp_ringEquiv {T S S' : Type*} [CommRing T] [CommRing
   let _ := φ.toAlgebra
   let _ := ((ρ : S →+* S').comp φ).toAlgebra
   have := hM
-  exact IsLocalization.isLocalization_of_algEquiv M (AlgEquiv.ofRingEquiv (f := ρ) fun _ => rfl)
+  exact IsLocalization.isLocalization_of_algEquiv M (AlgEquiv.ofCommutes ρ fun _ => rfl)
 
 /-- **The local ring at a point of a cartesian square is a localization of the tensor product of
 the local rings of the other three corners.**  For a cartesian square `g' ≫ f = f' ≫ g` of
@@ -240,16 +240,18 @@ noncomputable def tensorMapOfRingEquiv (eR : R ≃+* R') (eA : A ≃+* A') (eB :
   letI : Algebra R (TensorProduct R' A' B') :=
     ((algebraMap R' (TensorProduct R' A' B')).comp (eR : R →+* R')).toAlgebra
   (Algebra.TensorProduct.lift (R := R) (S := R)
-    (⟨(Algebra.TensorProduct.includeLeftRingHom (R := R') (A := A') (B := B')).comp
-        (eA : A →+* A'), fun r => by
-      change (eA (algebraMap R A r)) ⊗ₜ[R'] (1 : B') = _
-      rw [hA r]
-      rfl⟩)
-    (⟨((Algebra.TensorProduct.includeRight : B' →ₐ[R'] TensorProduct R' A' B').toRingHom).comp
-        (eB : B →+* B'), fun r => by
-      change (1 : A') ⊗ₜ[R'] (eB (algebraMap R B r)) = _
-      rw [hB r]
-      exact (Algebra.TensorProduct.includeRight (R := R') (A := A') (B := B')).commutes (eR r)⟩)
+    { (Algebra.TensorProduct.includeLeftRingHom (R := R') (A := A') (B := B')).comp
+        (eA : A →+* A') with
+      commutes' r := by
+        change (eA (algebraMap R A r)) ⊗ₜ[R'] (1 : B') = _
+        rw [hA r]
+        rfl }
+    { ((Algebra.TensorProduct.includeRight : B' →ₐ[R'] TensorProduct R' A' B').toRingHom).comp
+        (eB : B →+* B') with
+      commutes' r := by
+        change (1 : A') ⊗ₜ[R'] (eB (algebraMap R B r)) = _
+        rw [hB r]
+        exact (Algebra.TensorProduct.includeRight (R := R') (A := A') (B := B')).commutes (eR r) }
     (fun _ _ => Commute.all _ _)).toRingHom
 
 /-- The transport of a tensor product sends a pure tensor to the pure tensor of the images. -/

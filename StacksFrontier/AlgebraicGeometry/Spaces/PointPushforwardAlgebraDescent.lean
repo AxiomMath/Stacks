@@ -46,6 +46,16 @@ No naturality of `AlgebraicGeometry.Space.pushforwardAlgebraSectionsIso` in the 
 the morphism of algebra sheaves is assembled chart by chart from the gluing, and its naturality
 and its compatibility with the structure maps follow from the separatedness at each chart.
 
+**Kernel cost.**  `AlgebraicGeometry.Space.SectionsCompatible` and
+`AlgebraicGeometry.Space.AlgebraMapsCompatible` are definitions, so the proof `X.property` that
+their bodies mention through `AlgebraicGeometry.Space.AlgebraSheaf` is abstracted into an
+auxiliary theorem.  Unfolded, they differ from the same expressions written in a statement only in
+that proof, and the kernel settles the difference only after evaluating the direct-image maps
+`AlgebraicGeometry.Space.pushforwardRingMap`.  So the passage from one predicate to the other is
+proved once for an arbitrary family of maps between the direct images, where nothing is evaluated,
+and then instantiated at `AlgebraicGeometry.Space.pushforwardAlgebraMap`; in the same way the
+sections of a composite are computed for arbitrary morphisms of algebra sheaves.
+
 ## References
 
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
@@ -245,7 +255,35 @@ def AlgebraMapsCompatible : Prop :=
     (q : Over.mk z ⟶ Q j), p ≫ ι i = q ≫ ι j →
     β i ≫ pushforwardAlgebraMap B S hS p = β j ≫ pushforwardAlgebraMap B S hS q
 
+/-- `AlgebraicGeometry.Space.AlgebraMapsCompatible` for an arbitrary family `m` of morphisms
+between the direct images in place of `AlgebraicGeometry.Space.pushforwardAlgebraMap`; see the
+implementation notes. -/
+private def AlgebraMapsCompatibleWith
+    (m : ∀ {Y Z : Over X}, (Y ⟶ Z) →
+      (pushforwardAlgebra B S hS Z ⟶ pushforwardAlgebra B S hS Y)) : Prop :=
+  ∀ i j (W : BigFppfOver B S hS) (z : yonedaSpace B S hS W ⟶ X) (p : Over.mk z ⟶ Q i)
+    (q : Over.mk z ⟶ Q j), p ≫ ι i = q ≫ ι j → β i ≫ m p = β j ≫ m q
+
+/-- `AlgebraicGeometry.Space.SectionsCompatible` for the underlying morphisms of sheaves of rings
+of an arbitrary family `m` of morphisms between the direct images; see the implementation
+notes. -/
+private def SectionsCompatibleWith
+    (m : ∀ {Y Z : Over X}, (Y ⟶ Z) →
+      (pushforwardAlgebra B S hS Z ⟶ pushforwardAlgebra B S hS Y))
+    (V : SmallEtale B S hS X.obj)
+    (b : ∀ i, (pushforwardAlgebra B S hS (Q i)).right.obj.obj (op V)) : Prop :=
+  ∀ i j (W : BigFppfOver B S hS) (z : yonedaSpace B S hS W ⟶ X) (p : Over.mk z ⟶ Q i)
+    (q : Over.mk z ⟶ Q j), p ≫ ι i = q ≫ ι j →
+    (m p).right.hom.app (op V) (b i) = (m q).right.hom.app (op V) (b j)
+
 variable {β}
+
+/-- The sections of a composite of morphisms of algebra sheaves are computed by the two
+morphisms, by definition of the composite. -/
+private theorem comp_right_hom_app {C D : AlgebraSheaf.{u, u} B S hS X.obj X.property}
+    (φ : A ⟶ C) (ψ : C ⟶ D) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : A.right.obj.obj U) :
+    (φ ≫ ψ).right.hom.app U a = ψ.right.hom.app U (φ.right.hom.app U a) :=
+  rfl
 
 omit hP hQ in
 /-- The sections of a composite with a direct-image map. -/
@@ -253,9 +291,8 @@ theorem comp_pushforwardAlgebraMap_app {Q' Q'' : Over X}
     (φ : A ⟶ pushforwardAlgebra B S hS Q') (p : Q'' ⟶ Q')
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : A.right.obj.obj U) :
     (φ ≫ pushforwardAlgebraMap B S hS p).right.hom.app U a =
-      (pushforwardRingMap B S hS p).hom.app U (φ.right.hom.app U a) := by
-  simp only [AlgebraSheaf.comp_right, pushforwardAlgebraMap_right,
-    ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app, CommRingCat.comp_apply]
+      (pushforwardRingMap B S hS p).hom.app U (φ.right.hom.app U a) :=
+  comp_right_hom_app B S hS φ (pushforwardAlgebraMap B S hS p) U a
 
 /-- Equal composites with direct-image maps give equal sections after applying the maps. -/
 private theorem pushforwardRingMap_app_eq_of_comp_eq {Q₁ Q₂ Q₃ : Over X}
@@ -264,18 +301,29 @@ private theorem pushforwardRingMap_app_eq_of_comp_eq {Q₁ Q₂ Q₃ : Over X}
     (h : φ ≫ pushforwardAlgebraMap B S hS p = ψ ≫ pushforwardAlgebraMap B S hS q)
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : A.right.obj.obj U) :
     (pushforwardRingMap B S hS p).hom.app U (φ.right.hom.app U a) =
-      (pushforwardRingMap B S hS q).hom.app U (ψ.right.hom.app U a) := by
-  simpa only [comp_pushforwardAlgebraMap_app] using
-    congrArg (fun χ : A ⟶ pushforwardAlgebra B S hS Q₃ => χ.right.hom.app U a) h
+      (pushforwardRingMap B S hS q).hom.app U (ψ.right.hom.app U a) :=
+  (comp_pushforwardAlgebraMap_app B S hS φ p U a).symm.trans
+    ((congrArg (fun χ : A ⟶ pushforwardAlgebra B S hS Q₃ => χ.right.hom.app U a) h).trans
+      (comp_pushforwardAlgebraMap_app B S hS ψ q U a))
+
+/-- The general form of `AlgebraicGeometry.Space.sectionsCompatible_of_algebraMapsCompatible`,
+for an arbitrary family `m` of morphisms between the direct images. -/
+private theorem sectionsCompatibleWith_of_algebraMapsCompatibleWith
+    (m : ∀ {Y Z : Over X}, (Y ⟶ Z) →
+      (pushforwardAlgebra B S hS Z ⟶ pushforwardAlgebra B S hS Y))
+    (hβ : AlgebraMapsCompatibleWith B S hS ι β m)
+    (V : SmallEtale B S hS X.obj) (a : A.right.obj.obj (op V)) :
+    SectionsCompatibleWith B S hS ι m V (fun i => (β i).right.hom.app (op V) a) :=
+  fun i j W z p q hpq => congrArg (fun χ => χ.right.hom.app (op V) a) (hβ i j W z p q hpq)
 
 omit hP hQ in
 /-- For a compatible family of morphisms of algebra sheaves, the images of a section of `𝒜`
 under the members of the family form a compatible family of sections. -/
 theorem sectionsCompatible_of_algebraMapsCompatible (hβ : AlgebraMapsCompatible B S hS ι β)
     (V : SmallEtale B S hS X.obj) (a : A.right.obj.obj (op V)) :
-    SectionsCompatible B S hS ι V (fun i => (β i).right.hom.app (op V) a) := by
-  intro i j W z p q hpq
-  exact pushforwardRingMap_app_eq_of_comp_eq B S hS (hβ i j W z p q hpq) _ a
+    SectionsCompatible B S hS ι V (fun i => (β i).right.hom.app (op V) a) :=
+  sectionsCompatibleWith_of_algebraMapsCompatibleWith B S hS ι
+    (fun p => pushforwardAlgebraMap B S hS p) hβ V a
 
 include hcov
 
@@ -297,8 +345,9 @@ theorem pushforwardRingMap_app_descApp (hβ : AlgebraMapsCompatible B S hS ι β
 theorem descApp_eq_of_forall (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     {c c' : (pushforwardAlgebra B S hS P).right.obj.obj U}
     (h : ∀ i, (pushforwardRingMap B S hS (ι i)).hom.app U c =
-      (pushforwardRingMap B S hS (ι i)).hom.app U c') : c = c' :=
-  pushforwardRingMap_app_injective_of_covering B S hS hP hQ ι U.unop (hcov U.unop) h
+      (pushforwardRingMap B S hS (ι i)).hom.app U c') : c = c' := by
+  cases U with
+  | op V => exact pushforwardRingMap_app_injective_of_covering B S hS hP hQ ι V (hcov V) h
 
 /-- The glued section over a chart, as a ring homomorphism. -/
 def descRingHom (hβ : AlgebraMapsCompatible B S hS ι β) (U : (SmallEtale B S hS X.obj)ᵒᵖ) :

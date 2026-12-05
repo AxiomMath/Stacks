@@ -72,20 +72,19 @@ private theorem homInto_isInvertedBy {I : C} (hI : W.isLocal I) :
   rw [Functor.rightOp_map, isIso_op_iff, isIso_iff_bijective]
   exact hI w hw
 
-/-- The functor `X ↦ (X ⟶ I)` on the localized category, for `I` a `W`-local object. -/
-private noncomputable def homIntoLocalization {I : C} (hI : W.isLocal I) :
-    W.Localization ⥤ (Type v)ᵒᵖ :=
-  Localization.Construction.lift (homInto.{v} I) (homInto_isInvertedBy hI)
-
-/-- The left inverse of the localization functor on morphisms into a `W`-local object:
-evaluate the lifted functor `X ↦ (X ⟶ I)` at the identity of `I`. -/
+/-- The left inverse of the localization functor on morphisms into a `W`-local object: the
+functor `X ↦ (X ⟶ I)` inverts `W`, so it lifts along the localization functor; transport `z` by
+the lift, identify the result with a map `(I ⟶ I) → (M ⟶ I)` through `Localization.fac`, and
+evaluate it at the identity of `I`. -/
 private noncomputable def retractOfLocal {I : C} (hI : W.isLocal I) {M : C}
     (z : W.Q.obj M ⟶ W.Q.obj I) : M ⟶ I :=
-  ((homIntoLocalization.{v} hI).map z).unop (𝟙 I)
+  ((Localization.fac _ (homInto_isInvertedBy hI) W.Q).inv.app M ≫
+    (Localization.lift _ (homInto_isInvertedBy hI) W.Q).map z ≫
+    (Localization.fac _ (homInto_isInvertedBy hI) W.Q).hom.app I).unop (𝟙 I)
 
 private theorem retractOfLocal_Q_map {I : C} (hI : W.isLocal I) {M : C} (f : M ⟶ I) :
     retractOfLocal hI (W.Q.map f) = f := by
-  change ((homInto.{v} I).map f).unop (𝟙 I) = f
+  rw [retractOfLocal, ← Functor.comp_map, NatIso.naturality_1]
   simp
 
 /-- The localization functor is injective on morphisms into a `W`-local object. -/
@@ -94,46 +93,26 @@ theorem Q_map_injective_of_isLocal {I : C} (hI : W.isLocal I) (M : C) :
   (retractOfLocal_Q_map hI f).symm.trans
     ((congrArg (retractOfLocal hI) hfg).trans (retractOfLocal_Q_map hI g))
 
-/-- The morphisms of the localized category factoring, after composition with a morphism into
-a `W`-local object `I`, through a morphism of `C` into `I`. -/
-private def factorsThroughLocal (I : C) : MorphismProperty W.Localization :=
-  fun X Y h => ∀ ⦃M N : C⦄ (eM : W.Q.obj M = X) (eN : W.Q.obj N = Y) (g : N ⟶ I),
-    ∃ f : M ⟶ I, eqToHom eM ≫ h ≫ eqToHom eN.symm ≫ W.Q.map g = W.Q.map f
-
-private instance (I : C) : (factorsThroughLocal (W := W) I).IsStableUnderComposition where
-  comp_mem {_ Y _} h₁ h₂ p₁ p₂ := by
-    intro M P eM eP g
-    have eY : W.Q.obj ((objEquiv W).symm Y) = Y := (objEquiv W).right_inv Y
-    obtain ⟨f₂, hf₂⟩ := p₂ eY eP g
-    obtain ⟨f₁, hf₁⟩ := p₁ eM eY f₂
-    exact ⟨f₁, by rw [← hf₁, ← hf₂]; simp⟩
-
-private theorem factorsThroughLocal_eq_top {I : C} (hI : W.isLocal I) :
-    factorsThroughLocal (W := W) I = ⊤ := by
-  refine morphismProperty_eq_top _ ?_ ?_
-  · intro X Y f M N eM eN g
-    obtain rfl : M = X := (objEquiv W).injective eM
-    obtain rfl : N = Y := (objEquiv W).injective eN
-    exact ⟨f ≫ g, by simp⟩
-  · intro X Y w hw M N eM eN g
-    obtain rfl : M = Y := (objEquiv W).injective eM
-    obtain rfl : N = X := (objEquiv W).injective eN
-    obtain ⟨g', hg'⟩ := (hI w hw).2 g
-    refine ⟨g', ?_⟩
-    rw [show g = w ≫ g' from hg'.symm, Functor.map_comp]
-    simp only [eqToHom_refl, Category.id_comp]
-    rw [← Category.assoc, show wInv w hw ≫ W.Q.map w = 𝟙 _ from (wIso w hw).inv_hom_id,
-      Category.id_comp]
-
 /-- The localization functor is surjective on morphisms into a `W`-local object. -/
 theorem Q_map_surjective_of_isLocal {I : C} (hI : W.isLocal I) (M : C) :
     Function.Surjective (fun f : M ⟶ I => W.Q.map f) := by
-  intro h
-  have hP : factorsThroughLocal (W := W) I h := by
-    rw [factorsThroughLocal_eq_top hI]
-    exact MorphismProperty.top_apply h
-  obtain ⟨f, hf⟩ := hP rfl rfl (𝟙 I)
-  exact ⟨f, by simpa using hf.symm⟩
+  suffices ∀ ⦃Y : C⦄ (φ : W.Q.obj M ⟶ W.Q.obj Y) (g : Y ⟶ I),
+      ∃ f : M ⟶ I, φ ≫ W.Q.map g = W.Q.map f by
+    intro h
+    obtain ⟨f, hf⟩ := this h (𝟙 I)
+    exact ⟨f, by simpa using hf.symm⟩
+  intro Y φ
+  induction φ using hom_induction_fixed_source with
+  | id => exact fun g => ⟨g, Category.id_comp _⟩
+  | comp_map f φ hφ =>
+    intro g
+    obtain ⟨f', hf'⟩ := hφ (f ≫ g)
+    exact ⟨f', by rw [Category.assoc, ← Functor.map_comp, hf']⟩
+  | comp_wInv w hw φ hφ =>
+    intro g
+    obtain ⟨g', rfl⟩ := (hI w hw).2 g
+    obtain ⟨f', hf'⟩ := hφ g'
+    exact ⟨f', by simpa [wInv_eq_isoOfHom_inv] using hf'⟩
 
 /-- **Morphisms into a `W`-local object are not changed by localization**: for `I` a `W`-local
 object the localization functor is bijective from `M ⟶ I` onto `W.Q.obj M ⟶ W.Q.obj I`. -/

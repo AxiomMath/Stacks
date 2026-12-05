@@ -1044,7 +1044,7 @@ theorem tensorAlgebraStalkEquiv_germ_ιMulti (x : ↥X) (n : ℕ) (U : Opens ↥
   simp only [tensorAlgebraStalkEquiv, LinearEquiv.trans_apply,
     LinearEquiv.symm_apply_apply, DirectSum.coe_congrLinearEquiv,
     ← DirectSum.lof_eq_of ↑(TopCat.Presheaf.stalk Osharp.obj x), DirectSum.lmap_lof,
-    LinearEquiv.coe_coe, TensorAlgebra.directSumGradedPieceEquiv_lof]
+    LinearEquiv.coe_toLinearMap, TensorAlgebra.directSumGradedPieceEquiv_lof]
   exact congrArg Subtype.val (tensorPowerStalkEquiv_germ_ιMulti A gen hA n x U hx s)
 
 include hA in

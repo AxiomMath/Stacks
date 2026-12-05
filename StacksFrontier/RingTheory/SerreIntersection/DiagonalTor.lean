@@ -305,7 +305,7 @@ theorem diagRetraction_mk (b : B) : diagRetraction π (Ideal.Quotient.mk _ b) = 
 /-- The induced retraction is semilinear along `π`. -/
 theorem diagRetraction_smul (b : B) (q : Diag π) :
     diagRetraction π (b • q) = π b * diagRetraction π q := by
-  induction q using Quotient.inductionOn' with
+  induction q using Quotient.inductionOn with
   | h c => exact map_mul π b c
 
 /-- In `B ⧸ ker π`, the class of `α (π b)` is the class of `b`. -/
@@ -559,12 +559,12 @@ def piScalarRightOver (N : Type u) [AddCommGroup N] [Module R N] [Module B N]
       induction x using TensorProduct.inductionOn with
       | tmul n v =>
         ext j
-        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
           TensorProduct.piScalarRight_apply, RingHom.id_apply, TensorProduct.smul_tmul',
           TensorProduct.piScalarRightHom_tmul, Pi.smul_apply]
         rw [smul_comm]
       | add x y hx hy =>
-        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap,
           RingHom.id_apply] at hx hy ⊢
         rw [smul_add, map_add, hx, hy, map_add, smul_add] }
 

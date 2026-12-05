@@ -92,7 +92,7 @@ the two inclusions into `Y`. -/
 @[reassoc]
 lemma isoPreimageImageι_hom_ι :
     (isoPreimageImageι W).hom ≫ W.ι = (W.ι.imageι ⁻¹ᵁ W).ι ≫ W.ι.imageι :=
-  morphismRestrict_ι _ _
+  AlgebraicGeometry.morphismRestrict_ι _ _
 
 /-- For a quasi-compact open subscheme `W` of a scheme `Y`, there are a scheme `T`, a closed
 immersion `i : T ⟶ Y` and an open immersion `j : W ⟶ T` with `j ≫ i = W.ι` such that the

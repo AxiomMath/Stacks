@@ -10,7 +10,7 @@ A ringed site `(C, O)` carries two independently defined derived tensor products
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct`, stated for a bundled ringed site, and
 `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct`, stated for the structure sheaf.
 The first is the construction `derivedTensorProductOfExact` and the second the construction
-`derivedTensorProductConstruction`, both opaque to the kernel (`irreducible_def`).  They are
+`derivedTensorProductConstruction`, both opaque to the kernel (`@[no_expose]`).  They are
 different terms, so the constructions built on them cannot be composed directly: the derived
 internal hom and its tensor–internal-hom bijection use the first, while the derived
 pullback–tensor comparison, the relative Künneth morphism and the symmetric monoidal structure on

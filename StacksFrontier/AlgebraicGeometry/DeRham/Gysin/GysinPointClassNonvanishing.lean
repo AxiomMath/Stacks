@@ -134,7 +134,7 @@ private theorem smul_map_mem_ideal_smul_top {R M N : Type*} [CommRing R] [AddCom
     [Module R M] [AddCommGroup N] [Module R N] (φ : M ≃ₗ[R] N) (I : Ideal R) (r : R) {x : M}
     (hx : r • x ∈ (I • ⊤ : Submodule R M)) : r • φ x ∈ (I • ⊤ : Submodule R N) := by
   have h := Submodule.mem_map_of_mem (f := φ.toLinearMap) hx
-  rw [Submodule.map_smul'', LinearMap.map_smul, LinearEquiv.coe_coe] at h
+  rw [Submodule.map_smul'', LinearMap.map_smul, LinearEquiv.coe_toLinearMap] at h
   exact Submodule.smul_mono le_rfl le_top h
 
 /-- Relations `r • x ∈ I • ⊤` pass along an equality of degrees in a family of sheaves of modules,

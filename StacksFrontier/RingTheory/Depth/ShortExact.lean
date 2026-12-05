@@ -22,6 +22,7 @@ public import Mathlib.NumberTheory.LucasLehmer
 public import Mathlib.NumberTheory.SelbergSieve
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Depth.Rees
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import Mathlib.RingTheory.Radical.NatInt
 public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Tactic.Echelon.Zsqrtd

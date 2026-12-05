@@ -309,7 +309,7 @@ noncomputable def localizationReduction {C : Type u} [Category.{v} C]
     have h2 : sh = a'.left := by
       have hw : 𝟙 V ≫ sh = 𝟙 V ≫ a'.left := gw'
       simpa using hw
-    rw [StructuredArrow.hom_eq_iff]
+    rw [CategoryTheory.StructuredArrow.ext_iff]
     exact congrArg CategoryTheory.Sigma.SigmaHom.mk
       (Over.OverMorphism.ext (h1.symm.trans h2))
   isIso_map {V} _ := by
@@ -507,7 +507,7 @@ noncomputable def relocalizationReduction {C : Type u} [Category.{v} C]
   hom_ext := by
     intro W t s g g'
     have := isIso_eqToHom t.2.2.down
-    rw [StructuredArrow.hom_eq_iff]
+    rw [CategoryTheory.StructuredArrow.ext_iff]
     exact (relocalizationFunctor_faithful S).map_injective <|
       (cancel_epi (eqToHom t.2.2.down)).1
         ((StructuredArrow.w g).trans (StructuredArrow.w g').symm)
@@ -940,7 +940,7 @@ noncomputable def componentInclusionReduction :
     have h2 : shl = a'.left :=
       ((Category.id_comp shl).symm.trans (congrArg CommaMorphism.left gw')).trans
         (Category.id_comp a'.left)
-    rw [StructuredArrow.hom_eq_iff]
+    rw [CategoryTheory.StructuredArrow.ext_iff]
     exact congrArg CategoryTheory.Sigma.SigmaHom.mk
       (Over.OverMorphism.ext (h1.symm.trans h2))
   isIso_map {Z} _ := isIso_pulledBackRingSheaf_map_of_left_id.{x, u, v, w} X K _ rfl

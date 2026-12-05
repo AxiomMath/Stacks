@@ -226,8 +226,8 @@ sheaf of `Spec A`, as an equivalence of `A`-algebras. -/
 def specStalkAlgEquiv : (↑(specStructureStalk x) : Type u) ≃ₐ[(A : Type u)]
     ToType (TopCat.Presheaf.stalk (C := CommRingCat.{u})
       (Spec.structureSheaf (A : Type u)).obj x) :=
-  { SemilinearStalk.commStalkRingEquiv (Spec.structureSheaf (A : Type u)).obj x with
-    commutes' := fun _ => RingEquiv.apply_symm_apply _ _ }
+  AlgEquiv.ofCommutes (SemilinearStalk.commStalkRingEquiv (Spec.structureSheaf (A : Type u)).obj x)
+    fun _ => RingEquiv.apply_symm_apply _ _
 
 /-- The `RingCat`-valued stalk of the structure sheaf of `Spec A` at `x` is the localization of
 `A` at the prime `x`. This is the content of Stacks 01HV at the stalk spelling the tensor

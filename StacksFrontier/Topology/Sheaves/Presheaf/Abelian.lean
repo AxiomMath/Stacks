@@ -19,7 +19,8 @@ category of abelian groups (`Ab` is notation for `AddCommGrpCat`). Taking values
 `AddCommGrpCat` builds the group structure on each `F(U)` and the homomorphism condition on each
 restriction map into the functor, so clause (1) is that functor; natural transformations between
 such functors have group homomorphisms as components, which is clause (2); and clause (3) is
-`TopCat.instCategoryPresheaf` at this target category.
+the functor category structure `CategoryTheory.Functor.category` at this target category, which
+`TopCat.Presheaf` inherits as an abbreviation.
 -/
 
 @[expose] public section
@@ -38,6 +39,6 @@ add_to_sga "4 I 1.2" "special case" TopCat.Presheaf
 add_to_sga "4 II 6.0" "special case" TopCat.Presheaf
 add_to_sga "4½ Arcata 1.6.3" "special case" TopCat.Presheaf
 add_to_stacks 006K "morphisms of abelian presheaves are natural transformations, with group
-  homomorphisms as components; the category `PAb(X)`" TopCat.instCategoryPresheaf
-add_to_sga "3 IV 4.3.1" "special case" TopCat.instCategoryPresheaf
-add_to_sga "4 I 1.2" "special case" TopCat.instCategoryPresheaf
+  homomorphisms as components; the category `PAb(X)`" CategoryTheory.Functor.category
+add_to_sga "3 IV 4.3.1" "special case" CategoryTheory.Functor.category
+add_to_sga "4 I 1.2" "special case" CategoryTheory.Functor.category

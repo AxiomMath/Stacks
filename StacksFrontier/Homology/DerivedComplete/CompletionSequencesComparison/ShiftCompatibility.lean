@@ -144,7 +144,6 @@ namespace PrincipalCompletionDiagram
 attribute [local instance] DerivedCategory.homologyFunctor_linear
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalComplexSystemMap_isIso
     {A : Type u} [CommRing A] (f : A)
     {C D : CochainComplex (ModuleCat.{v} A) ℤ} (g : C ⟶ D) [IsIso (Q.map g)] :
@@ -202,7 +201,6 @@ theorem inv_comp_comp_eq_of_square
   simp [hv]
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalTriangles_naturality
     {A : Type u} [CommRing A]
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))] (f : A)
@@ -310,7 +308,6 @@ private def mappingCoconeShiftIso
     (CochainComplex.mappingCone d) ≪≫
       (shiftFunctor _ (-1 : ℤ)).mapIso (CochainComplex.mappingCone.shiftIso d n))
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCoconeShiftIso_hom_fst
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]

@@ -177,7 +177,7 @@ theorem isLocalization_pullbackStalkMap (x : X) :
     (@asIso _ _ _ _ (pullbackStalkComparison Λ p x) hiso).commRingCatIsoToRingEquiv
   let e' : (Spec.structureSheaf Λ).presheaf.stalk (imagePrime Λ p x) ≃ₐ[Λ]
       CategoryTheory.Sheaf.stalkRing (X := X.carrier) x (pullbackStructureSheaf Λ p) :=
-    AlgEquiv.ofRingEquiv (f := e) (fun r =>
+    AlgEquiv.ofCommutes e (fun r =>
       ConcreteCategory.congr_hom (toStalk_comp_pullbackStalkComparison Λ p x) r)
   exact IsLocalization.isLocalization_of_algEquiv (imagePrime Λ p x).asIdeal.primeCompl e'
 

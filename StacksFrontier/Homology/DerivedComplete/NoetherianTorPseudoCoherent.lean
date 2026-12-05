@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.Homology.DerivedCategory.Products
 public import StacksFrontier.Algebra.Homology.Resolution.ProjectiveResolution

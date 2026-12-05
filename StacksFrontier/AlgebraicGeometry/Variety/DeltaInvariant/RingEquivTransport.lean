@@ -61,11 +61,9 @@ def integralClosureFractionRingCongr
   letI : Algebra S (FractionRing R) :=
     ((algebraMap R (FractionRing R)).comp e.symm.toRingHom).toAlgebra
   let eKR : FractionRing R ≃ₐ[R] FractionRing S :=
-    { eK with
-      commutes' := IsFractionRing.ringEquivOfRingEquiv_algebraMap e }
+    .ofCommutes eK (IsFractionRing.ringEquivOfRingEquiv_algebraMap e)
   let eKS : FractionRing S ≃ₐ[S] FractionRing R :=
-    { eK.symm with
-      commutes' := IsFractionRing.ringEquivOfRingEquiv_algebraMap e.symm }
+    .ofCommutes eK.symm (IsFractionRing.ringEquivOfRingEquiv_algebraMap e.symm)
   have hRS : (algebraMap S (FractionRing S)).comp e.toRingHom =
       algebraMap R (FractionRing S) := rfl
   have hSR : (algebraMap R (FractionRing R)).comp e.symm.toRingHom =
@@ -114,8 +112,8 @@ theorem deltaInvariant_eq_of_ringEquiv
     rfl)
   have : IsScalarTower R S QS := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let eC : CR ≃ₐ[R] CS :=
-    { integralClosureFractionRingCongr R S e with
-      commutes' := integralClosureFractionRingCongr_algebraMap R S e }
+    .ofCommutes (integralClosureFractionRingCongr R S e)
+      (integralClosureFractionRingCongr_algebraMap R S e)
   let f : CR →ₗ[R] QS :=
     (LinearMap.range (Algebra.linearMap S CS)).mkQ.restrictScalars R |>.comp
       eC.toLinearEquiv.toLinearMap

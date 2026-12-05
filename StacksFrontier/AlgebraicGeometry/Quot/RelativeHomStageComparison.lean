@@ -256,9 +256,8 @@ theorem toposDerivedPullbackData_eqToIso_symm_trans {X Y : AlgebraicSpaces B S h
     (eqToIso (congrArg (fun m => (toposDerivedPullbackData B S hS).pull m) e)).symm ≪≫
         eqToIso (congrArg (fun m => (toposDerivedPullbackData B S hS).pull m) e') =
       smallEtaleDerivedModulePullbackCongr B S hS w := by
-  subst e
-  subst e'
-  rfl
+  subst e e'
+  exact Iso.ext (Category.id_comp _)
 
 namespace HomSituation
 

@@ -208,7 +208,8 @@ def restrictDualizingTwistIso :
       (shiftFunctor _ (n : ℤ)).mapIso
         (((Scheme.Modules.restrictFunctor
             (projectiveSpaceOverMap n j)).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-          (DerivedCategory.singleFunctor _ 0).mapIso (restrictTwistOverIso n j _)))
+          (DerivedCategory.singleFunctor (projectiveSpaceOver n V).Modules 0).mapIso
+            (restrictTwistOverIso n j _)))
 
 end Restrict
 

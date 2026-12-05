@@ -94,7 +94,7 @@ theorem polynomialCoefficientFormsBaseChangeEquiv_one_tmul_ιMulti (i : ℕ)
       exteriorPower.ιMulti (setIndexedDividedPowerPolynomialAlgebra B W) i fun k ↦
         (1 : setIndexedDividedPowerPolynomialAlgebra B W) ⊗ₜ[(B : Type uB)] a k := by
   rw [polynomialCoefficientFormsBaseChangeEquiv,
-    ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, one_smul]
+    exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul]
 
 /-- **The decomposition on a coefficient form wedged with variable differentials.**
 
@@ -149,7 +149,7 @@ theorem dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap (i j : ℕ
       (funext hb).symm
     subst ha'
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-      LinearEquiv.coe_coe, LinearMap.flip_apply, TensorProduct.mk_apply]
+      LinearEquiv.coe_toLinearMap, LinearMap.flip_apply, TensorProduct.mk_apply]
     have hw : exteriorPower.wedgeMul i j
           (coefficientFormsMap A B W i (exteriorPower.ιMulti (B : Type uB) i fun k ↦
             dividedPowerDifferential (A := A) B.dividedPowers (b k)))
@@ -194,7 +194,7 @@ theorem dividedPowerPolynomialFormsEquiv_wedgeMul_coefficientFormsMap (i j : ℕ
               Finsupp.single (v k) (1 : setIndexedDividedPowerPolynomialAlgebra B W)))
       hbc.symm
   simpa only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, LinearMap.flip_apply, TensorProduct.mk_apply] using
+    LinearEquiv.coe_toLinearMap, LinearMap.flip_apply, TensorProduct.mk_apply] using
     DFunLike.congr_fun h omega
 
 /-- **The decomposition on a sector generator.**  The generator `x^{[L]} · ψ(ω) ∧ d x_v` lands

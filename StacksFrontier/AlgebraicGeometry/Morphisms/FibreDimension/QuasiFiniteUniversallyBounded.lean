@@ -113,7 +113,7 @@ private noncomputable def appTopLinearMap {K : Type u} [Field K] {Z Z' : Scheme.
     ↑Γ(Z, ⊤) →ₗ[K] ↑Γ(Z', ⊤) := by
   let : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   let : Algebra K ↑Γ(Z', ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
-  exact (AlgHom.mk (ι.appTop.hom : _ →+* _) (appTop_algebraMap_comp p ι)).toLinearMap
+  exact AlgHom.toLinearMap { ι.appTop.hom with commutes' := appTop_algebraMap_comp p ι }
 
 /-- A morphism that is surjective on global sections does not increase the dimension of the
 global sections over a field in the base. -/

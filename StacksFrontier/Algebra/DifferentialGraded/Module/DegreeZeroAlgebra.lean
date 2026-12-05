@@ -539,7 +539,7 @@ noncomputable def degreeZeroComplexMap {M N : DifferentialGradedModule (degreeZe
       change M.grading n at x
       apply Subtype.ext
       simp only [degreeZeroComplex, CochainComplex.of_d]
-      exact (LinearMap.congr_fun f.map_d (x : M.M)).symm)
+      exact LinearMap.congr_fun f.map_d (x : M.M))
 
 /-- Differential graded modules over `S` in degree zero as cochain complexes of `A`-modules. -/
 noncomputable def degreeZeroComponentFunctor (R : Type u) [CommRing R] {S : Type u} [Ring S]

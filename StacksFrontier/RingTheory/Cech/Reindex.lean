@@ -236,7 +236,7 @@ theorem reindexLoc_naturality {S T : Finset (Fin r)} (h : S ⊆ T)
       (cechι f M h).comp (reindexLoc f M g e he S).toLinearMap := by
     refine IsLocalizedModule.ext (cechSub g (S.map e.toEmbedding))
       (LocalizedModule.mkLinearMap _ M) hu (LinearMap.ext fun m => ?_)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LocalizedModule.mkLinearMap_apply, reindexLoc_mk_one, cechι_mk_one]
   exact LinearMap.congr_fun hh x
 

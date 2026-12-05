@@ -510,7 +510,7 @@ private abbrev complex (P : X.Presheaf C) : CochainComplex C ℕ :=
 private def sortingMap (P : X.Presheaf C) : complex U P ⟶ complex U P :=
   CochainComplex.ofHom (sorting U P) (by
     intro degree
-    simpa [complex, CochainComplex.of_d] using sorting_comm U P degree)
+    simpa [complex, CochainComplex.of_d] using (sorting_comm U P degree).symm)
 
 private def sortingHomotopy (P : X.Presheaf C) :
     Homotopy (𝟙 (complex U P)) (sortingMap U P) where

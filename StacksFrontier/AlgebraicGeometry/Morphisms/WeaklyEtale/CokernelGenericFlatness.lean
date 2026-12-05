@@ -210,14 +210,14 @@ private theorem exists_finite_free_lift
     apply b.repr.injective
     have hsm := LinearMap.congr_fun hs m
     simp only [l, LinearMap.comp_apply, LinearMap.smul_apply,
-      LinearMap.restrictScalars_apply, LinearEquiv.coe_coe, Submonoid.smul_def] at hsm
+      LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap, Submonoid.smul_def] at hsm
     simp only [LinearMap.comp_apply, LinearMap.smul_apply, Submonoid.smul_def]
     change _ = (b.repr.toLinearMap.restrictScalars A) ((s : A) • φ m)
     rw [map_smul]
     change _ = (s : A) • b.repr (φ m)
     rw [← hsm]
     simp only [j, ψ', LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-      LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, Finsupp.lmapDomain_apply]
+      LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, Finsupp.lmapDomain_apply]
     change Finsupp.mapDomain Subtype.val
       (Finsupp.mapRange _ (map_zero _) (Finsupp.subtypeDomain _ (ψ m))) =
       Finsupp.mapRange _ (map_zero _) (ψ m)

@@ -151,14 +151,10 @@ private theorem exists_smooth_isLocalization_of_smooth {R T A B : Type u} [CommR
     rw [Algebra.TensorProduct.map_tmul]
     simp only [AlgHom.id_apply, map_one]
     exact (RingHom.congr_fun he a).symm
-  let eC : D ≃ₐ[C] B := { e with commutes' := fun _ => rfl }
   refine ⟨C, inferInstance, inferInstance, inferInstance, inferInstance,
-    Algebra.algebraMapSubmonoid C N, ?_, IsLocalization.isLocalization_of_algEquiv _ eC⟩
-  let eSmooth : (TensorProduct R A T) ≃ₐ[A] C :=
-    { toRingEquiv := (Algebra.TensorProduct.comm R A T).toRingEquiv
-      commutes' := fun _ => rfl }
-  exact RingHom.Smooth.respectsIso.left (algebraMap A (TensorProduct R A T))
-    eSmooth.toRingEquiv (RingHom.smooth_algebraMap.mpr (Algebra.Smooth.baseChange R T A))
+    Algebra.algebraMapSubmonoid C N, ?_,
+    (IsLocalization.isLocalization_iff_of_ringEquiv _ e.toRingEquiv).mp inferInstance⟩
+  exact Algebra.Smooth.of_equiv (Algebra.TensorProduct.commRight R A T)
 
 /-- **Stacks Project, Tag 0DQ2.** For a smooth morphism of schemes the local rings at a point and
 at its image have the same number of geometric branches, and the same number of branches as soon

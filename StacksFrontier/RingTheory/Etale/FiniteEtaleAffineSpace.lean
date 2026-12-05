@@ -117,7 +117,7 @@ theorem exists_finite_etale_mvPolynomial [PerfectField k] (d : ℕ) (hA : ringKr
   have : Algebra.FinitePresentation P B := Algebra.FinitePresentation.of_finiteType.1 inferInstance
   let eK := hx.aevalEquivField
   let : Algebra P K := (eK.toRingHom.comp (algebraMap P (FractionRing P))).toAlgebra
-  let eK' : FractionRing P ≃ₐ[P] K := AlgEquiv.ofRingEquiv (f := eK.toRingEquiv) fun _ ↦ rfl
+  let eK' : FractionRing P ≃ₐ[P] K := AlgEquiv.ofCommutes eK.toRingEquiv fun _ ↦ rfl
   have : IsFractionRing P K := IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors P) eK'
   let : Algebra P L := (aeval x).toRingHom.toAlgebra
   have : IsScalarTower P K L := IsScalarTower.of_algebraMap_eq fun p ↦

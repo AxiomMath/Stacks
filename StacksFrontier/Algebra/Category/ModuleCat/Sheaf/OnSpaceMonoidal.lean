@@ -78,7 +78,6 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 variable (X : AlgebraicGeometry.RingedSpace.{u, u})
 
 attribute [local instance_reducible] TensorSheafification.structureSheaf
-  CategoryTheory.Localization.Monoidal.toMonoidalCategory CategoryTheory.LocalizedMonoidal
 
 attribute [local implicit_reducible] TensorSheafification.sheafify _root_.SheafOfModules.forget
   _root_.PresheafOfModules.restrictScalars

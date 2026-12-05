@@ -88,7 +88,7 @@ def desuspendMap {K L : CochainComplex C ℕ} (φ : K ⟶ L) : desuspend K ⟶ d
       simp only [desuspendMapF, desuspendD]
       exact (zero_comp).trans (zero_comp).symm
     | succ p =>
-      change φ.f p ≫ (-L.d p (p + 1)) = (-K.d p (p + 1)) ≫ φ.f (p + 1)
+      change (-K.d p (p + 1)) ≫ φ.f (p + 1) = φ.f p ≫ (-L.d p (p + 1))
       rw [Preadditive.comp_neg, Preadditive.neg_comp, φ.comm]
 
 /-- The component of `φ[-1]` in degree `p + 1` is `φ^p`. -/
@@ -195,17 +195,17 @@ def desuspendLift {L : CochainComplex C₂ ℕ} {K : CochainComplex C ℕ}
     (ν : L ⟶ (F.mapHomologicalComplex (ComplexShape.up ℕ)).obj K) :
     desuspend L ⟶ (F.mapHomologicalComplex (ComplexShape.up ℕ)).obj (desuspend K) :=
   CochainComplex.ofHom (desuspendLiftF F ν) fun n => by
-    change desuspendLiftF F ν n ≫ F.map ((desuspend K).d n (n + 1)) =
-      (desuspend L).d n (n + 1) ≫ desuspendLiftF F ν (n + 1)
+    change (desuspend L).d n (n + 1) ≫ desuspendLiftF F ν (n + 1) =
+      desuspendLiftF F ν n ≫ F.map ((desuspend K).d n (n + 1))
     rw [desuspend_d, desuspend_d]
     cases n with
     | zero =>
       simp only [desuspendLiftF, desuspendD]
       exact (zero_comp).trans (zero_comp).symm
     | succ p =>
-      change ν.f p ≫ F.map (-K.d p (p + 1)) = (-L.d p (p + 1)) ≫ ν.f (p + 1)
+      change (-L.d p (p + 1)) ≫ ν.f (p + 1) = ν.f p ≫ F.map (-K.d p (p + 1))
       rw [F.map_neg, Preadditive.comp_neg, Preadditive.neg_comp]
-      exact congrArg Neg.neg (ν.comm p (p + 1))
+      exact congrArg Neg.neg (ν.comm p (p + 1)).symm
 
 /-- The component of `ν[-1]` in degree `p + 1` is `ν^p`. -/
 theorem desuspendLift_f_succ {L : CochainComplex C₂ ℕ} {K : CochainComplex C ℕ}

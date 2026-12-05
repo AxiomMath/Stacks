@@ -268,7 +268,7 @@ theorem finite_free_baseChange_matrix_commutes
   | tmul b v =>
       ext j
       simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul,
-        finite_free_baseChange_equiv, Matrix.toLin'_apply]
+        finite_free_baseChange_equiv, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
       change ((M *ᵥ v) j) • b = (M.map f *ᵥ (fun k => (v k) • b)) j
       have hv : (fun k : Fin n => (v k) • b) = b • (f ∘ v) := by
         ext k
@@ -278,7 +278,7 @@ theorem finite_free_baseChange_matrix_commutes
       simp only [Pi.smul_apply]
       rw [← RingHom.map_mulVec]
       simp [Algebra.smul_def, RingHom.algebraMap_toAlgebra, mul_comm]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 /-- Conjugate endomorphisms have linearly equivalent images. -/
 noncomputable def range_equiv_of_conjugate
@@ -318,7 +318,7 @@ noncomputable def idempotent_range_baseChange_equiv
   have hri' : (r.baseChange B).comp (i.baseChange B) = LinearMap.id := by
     rw [← LinearMap.baseChange_comp, hri, LinearMap.baseChange_id]
   have hcomm := finite_free_baseChange_matrix_commutes f n (LinearMap.toMatrix' e)
-  simp only [Matrix.toLin'_toMatrix'] at hcomm
+  rw [Matrix.toLin'_apply' (LinearMap.toMatrix' e), LinearMap.mulVecLin_toMatrix'] at hcomm
   have hcomm' : (finite_free_baseChange_equiv f n).toLinearMap.comp
       ((i.baseChange B).comp (r.baseChange B)) =
       (Matrix.toLin' ((LinearMap.toMatrix' e).map f)).comp
@@ -460,7 +460,7 @@ private theorem finite_free_map_stage_exists
     ∃ (j : I) (v : (Fin n → R.obj j) →ₗ[R.obj j] (Fin m → R.obj j)),
       (LinearMap.toMatrix' v).map (c.ι.app j).hom = LinearMap.toMatrix' u := by
   obtain ⟨j, N, hN⟩ := rectangular_matrix_stage_exists R c hc (LinearMap.toMatrix' u)
-  exact ⟨j, Matrix.toLin' N, by simpa only [LinearMap.toMatrix'_toLin'] using hN⟩
+  exact ⟨j, N.mulVecLin, by simpa only [Matrix.toMatrix'_mulVecLin] using hN⟩
 
 /-- Equality of maps between finite free modules after scalar extension is detected at a
 later ring stage through their matrices. -/
@@ -565,9 +565,9 @@ private theorem idempotent_linear_stage_exists
     rw [← LinearMap.toMatrix'_comp, he]
   obtain ⟨j, N, hN, hmap⟩ := idempotent_matrix_stage_exists R c hc
     (LinearMap.toMatrix' e) hM
-  refine ⟨j, Matrix.toLin' N, ?_, ?_⟩
-  · rw [← Matrix.toLin'_mul, hN]
-  · simpa only [LinearMap.toMatrix'_toLin'] using hmap
+  refine ⟨j, N.mulVecLin, ?_, ?_⟩
+  · rw [← Matrix.mulVecLin_mul, hN]
+  · simpa only [Matrix.toMatrix'_mulVecLin] using hmap
 
 /-- The idempotent model of a finite projective module can be chosen at a stage.
 The stage image is again finite projective. -/
@@ -609,7 +609,7 @@ private theorem finite_projective_module_descends
   let : Algebra (R.obj j) c.pt := (c.ι.app j).hom.toAlgebra
   have hbase := idempotent_range_baseChange_equiv (c.ι.app j).hom n e' he'
   have heq : Matrix.toLin' ((LinearMap.toMatrix' e').map (c.ι.app j).hom) = e := by
-    rw [hmap, Matrix.toLin'_toMatrix']
+    rw [hmap, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
   rw [heq] at hbase
   exact ⟨hmodel.trans hbase.symm⟩
 

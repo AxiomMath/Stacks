@@ -219,7 +219,7 @@ public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLoca
   let iRing : Ah ≃+* A0 := i.symm.commRingCatIsoToRingEquiv
   let : IsLocalRing A0 := iRing.isLocalRing
   let : Algebra A A0 := ((i.inv.hom).comp (algebraMap A Ah)).toAlgebra
-  let eAh0 : Ah ≃ₐ[A] A0 := AlgEquiv.ofRingEquiv (f := iRing) (fun _ => rfl)
+  let eAh0 : Ah ≃ₐ[A] A0 := AlgEquiv.ofCommutes iRing (fun _ => rfl)
   let : IsHenselization A L A0 :=
     isHenselization_of_algEquiv (A := A) (B := Ah) (C := A0) L eAh0
   let D0 := minimalPrimes.residueFieldProduct A0
@@ -247,7 +247,7 @@ public theorem normalization_baseChange_isHenselization (X : Scheme.{u}) [IsLoca
     change eN0 (eTensor (Algebra.TensorProduct.includeLeft (R := A) (S := Ah)
       (A := Ah) (B := N) b)) = _
     simpa only [hTensorLeft] using eN0.commutes (eAh0 b)
-  let eN : (Ah ⊗[A] N) ≃ₐ[Ah] N0 := AlgEquiv.ofRingEquiv (f := eA.toRingEquiv) hscalar
+  let eN : (Ah ⊗[A] N) ≃ₐ[Ah] N0 := AlgEquiv.ofCommutes eA.toRingEquiv hscalar
   let eSpec := Scheme.Spec.mapIso eN.symm.toRingEquiv.toCommRingCatIso.op
   have heSpec : eSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Ah N0)) =
       Spec.map (CommRingCat.ofHom (algebraMap Ah (Ah ⊗[A] N))) := by

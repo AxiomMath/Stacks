@@ -834,7 +834,7 @@ private lemma idealPowerMap_one_stalk_tmul
   have hid : stalkMapL X I.val I.val (SheafOfModules.Hom.val (𝟙 I)) x = LinearMap.id :=
     stalkMapL_id X I x
   rw [hid] at h'
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply, TensorProduct.map_tmul,
     LinearMap.id_apply] at h'
   convert h'.symm using 1 <;> first
@@ -1699,7 +1699,7 @@ private lemma idealPowerStalkLinearMap_succ
     idealPowerStalkLinearMap X I ι M x f hf n
       ((stalkModuleFunctor X x).map (idealPowerIncl X I ι n M) z) =
     idealPowerStalkLinearMap X I ι M x f hf (n + 1) z := by
-  dsimp only [idealPowerStalkLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  dsimp only [idealPowerStalkLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   -- In the goal the transition equivalence sits behind its linear-map coercion, which
   -- `integerLinearEquiv_succ` does not see; do that step in its own statement instead and
   -- transport it with `congrArg`.

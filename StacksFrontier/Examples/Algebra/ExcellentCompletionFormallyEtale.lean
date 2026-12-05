@@ -262,7 +262,7 @@ public theorem formallySmooth_of_indSmooth_of_formallyUnramified (A : Type u) [C
   let : Algebra A sys.Sinf := (sys.gInf.comp eA.symm.toRingHom).toAlgebra
   have : IsScalarTower A sys.Rinf sys.Sinf := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let eBAlg : sys.Sinf ≃ₐ[A] B :=
-    AlgEquiv.ofRingEquiv (f := eB) fun a => by
+    AlgEquiv.ofCommutes eB fun a => by
       change eB (sys.gInf (eA.symm a)) = q.cocone.pt.hom.hom a
       exact (hcompat _).trans (congrArg _ (eA.apply_symm_apply a))
   have : Algebra.FormallyUnramified A sys.Sinf := .of_equiv eBAlg.symm
@@ -271,7 +271,7 @@ public theorem formallySmooth_of_indSmooth_of_formallyUnramified (A : Type u) [C
     ⟨inferInstance, (Algebra.Extension.subsingleton_h1Cotangent sys.NLinf).mpr
       (cotangentComplex_NLinf_injective sys
         (underRingMapSystem_cotangentComplex_injective q.diag fun i => hstage (F.obj i)))⟩
-  let eAR : A ≃ₐ[A] sys.Rinf := AlgEquiv.ofRingEquiv (f := eA.symm) fun _ => rfl
+  let eAR : A ≃ₐ[A] sys.Rinf := AlgEquiv.ofCommutes eA.symm fun _ => rfl
   have : Algebra.FormallyEtale A sys.Rinf := .of_equiv eAR
   have : Algebra.FormallySmooth A sys.Sinf := .comp A sys.Rinf sys.Sinf
   exact Algebra.FormallySmooth.of_equiv eBAlg

@@ -130,7 +130,7 @@ theorem exists_isLocalization_away_of_isOpenImmersion {A C : Type u} [CommRing A
     RingEquiv.ofRingHom ρ.hom ρ'.hom
       (by rw [← CommRingCat.hom_comp, h₂, CommRingCat.hom_id])
       (by rw [← CommRingCat.hom_comp, h₁, CommRingCat.hom_id])
-  let eAlg : Localization.Away f ≃ₐ[A] L := AlgEquiv.ofRingEquiv (f := eRing)
+  let eAlg : Localization.Away f ≃ₐ[A] L := AlgEquiv.ofCommutes eRing
     (fun a => congrArg (fun φ => φ.hom a) hcomm)
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers f) eAlg
 

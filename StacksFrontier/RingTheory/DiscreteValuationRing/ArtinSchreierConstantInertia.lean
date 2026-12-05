@@ -970,7 +970,7 @@ theorem exists_mem_inertia_inf_fixingSubgroup_apply_eq (A K k : Type*) [CommRing
   let σK : L ≃ₐ[K] L := (ι.trans σ₀).trans ι.symm
   have hσK : ∀ w, ι (σK w) = σ₀ (ι w) := fun w => ι.apply_symm_apply _
   -- `σK` fixes `K' = K(k')`
-  let σ : Gal(L/K') := AlgEquiv.ofRingEquiv (f := σK.toRingEquiv)
+  let σ : Gal(L/K') := AlgEquiv.ofCommutes σK.toRingEquiv
     (apply_algebraMap_eq_of_adjoin_range_eq_top k hK' σK fun z =>
       ι.injective (by rw [hσK, hσ₀k]))
   have hσ : ∀ w, ι (σ w) = σ₀ (ι w) := hσK

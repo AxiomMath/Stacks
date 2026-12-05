@@ -87,9 +87,6 @@ attribute [local instance] monoidalCategoryPresheafOfModules symmetricCategoryPr
 
 attribute [local implicit_reducible] TensorSheafification.structureSheaf
 
-attribute [local instance_reducible] CategoryTheory.LocalizedMonoidal
-  CategoryTheory.Localization.Monoidal.toMonoidalCategory
-
 attribute [local implicit_reducible] MonoidalCategoryStruct.tensorObj
   ConcreteCategory.hom ConcreteCategory.ofHom HasForget₂.forget₂
   monoidalCategoryPresheafOfModules Tensor.sheafTensor

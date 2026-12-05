@@ -5,7 +5,6 @@ public import StacksFrontier.Algebra.Homology.DerivedCategory.BoundedCohomologic
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Resolutions by objects of bounded cohomological dimension: coresolutions
 

@@ -42,7 +42,7 @@ sheafification `Stacks.SheafOfModules.Tensor.sheafification`, whereas the sectio
 of this file are sheafified by Mathlib's `PresheafOfModules.sheafification`. The two meet in
 `Stacks.Sheaves.RingedToposModules.changeOfRingsCompSheafificationIso` of
 `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ChangeOfRingsLocalIso`, the comparison of two left
-adjoints of one functor, sealed with `irreducible_def` (the implementation notes there say why).
+adjoints of one functor, sealed with `@[no_expose]` (the implementation notes there say why).
 The proofs below use it only through its characterisation
 `Stacks.Sheaves.RingedToposModules.homEquiv_changeOfRingsCompSheafificationIso_hom_app_comp`
 and the transposes along the two composite adjunctions.

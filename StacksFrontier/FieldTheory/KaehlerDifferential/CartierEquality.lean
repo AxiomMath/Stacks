@@ -436,7 +436,7 @@ private theorem liftBaseChange_injective_of_subsingleton_h1Cotangent
     | add x y hx hy => simp only [map_add, tmul_add, smul_add, hx, hy]
     | tmul t w =>
       simp only [e, AlgebraTensorModule.map_tmul, Algebra.linearMap_apply, LinearMap.id_apply,
-        LinearEquiv.coe_coe, AlgebraTensorModule.cancelBaseChange_tmul, smul_tmul',
+        LinearEquiv.coe_toLinearMap, AlgebraTensorModule.cancelBaseChange_tmul, smul_tmul',
         Algebra.smul_def, algebraMap_self, RingHom.id_apply, mul_comm]
   intro x y h
   apply hbase

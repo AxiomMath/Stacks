@@ -402,6 +402,7 @@ theorem comp_singleShiftIso_f_zero
   rw [singleShiftIso_f_zero]
   exact Category.comp_id g
 
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The inclusion of the unique top-degree factor, followed by the degree-zero component of
 the comparison across the shift, is the canonical map onto the top cohomology sheaf.** -/
 theorem koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero (n : ℕ) :
@@ -607,6 +608,7 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
   rw [hS, dualSign_univ]
   rfl
 
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The dual of the Koszul augmentation with coefficients in `ℱ`, as a morphism of
 complexes.** The trivialisation of `SheafHom•(𝒪[0], ℱ[0])`, the dual of the morphism of complexes
 `K^n ⟶ Č(f) ⟶ 𝒪[0]`, the self-duality of the Koszul complex and the comparison across the shift
@@ -636,6 +638,7 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_comp
   exact congrArg (fun w => (-1 : ℤ) ^ r • w)
     (koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero X f ℱ n)
 
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The chain-level identity, pushed through `DerivedCategory.Q`. -/
 private theorem Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq
     [HasDerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]

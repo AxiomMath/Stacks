@@ -173,7 +173,8 @@ lemma pullbackSectionsMap_eq_topUnitMap {A B : Over S} (g : A ⟶ B) :
       topUnitMap g.left ((Scheme.Modules.pullbackComp g.left B.hom).hom.app F ≫
         (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F) := by
   rw [topUnitMap, pullbackSectionsMap]
-  exact congrArg _ (((Scheme.Modules.pullback A.hom).obj F).presheaf.map_id _)
+  exact (congrArg (_ ≫ ·) (((Scheme.Modules.pullback A.hom).obj F).presheaf.map_id _)).trans
+    (Category.comp_id _)
 
 /-- The base-change comparison of `Stacks.Sites.baseChangeSectionsIso` is compatible with the
 maps of the Tag 03DS presheaf: for a morphism of schemes over `X.left`, the square formed by the

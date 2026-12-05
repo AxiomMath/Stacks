@@ -95,7 +95,7 @@ namespace AlgebraicGeometry.Stack
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
   absoluteHilbertProjection finiteHilbertProjection productCoverFunctor
-  CategoryTheory.Over.iteratedSliceBackward CategoryTheory.Over.homMk
+  CategoryTheory.Over.iteratedSliceBackward
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {𝒳 𝒴 : StackInGroupoids.{w, u, v₂, u + 1, u₂} (BigFppfOver B S hS)

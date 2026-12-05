@@ -96,7 +96,7 @@ def polynomialCoefficientEquiv :
       e₀ (algebraMap (Polynomial k) (Polynomial K) p) =
         algebraMap (Polynomial k) (TensorProduct k (Polynomial k) K) p := fun p => by
     simpa [f₀, g₀, Polynomial.algebraMap_def] using AlgHom.congr_fun hbaseMap p
-  exact AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) he
+  exact AlgEquiv.ofCommutes e₀.toRingEquiv he
 
 /-- **Stacks 03FN.** For a degree two Galois extension with nonidentity automorphism `σ`,
 the ring `K ⊗[k] K` is `K × K`, the two factors being multiplication and multiplication

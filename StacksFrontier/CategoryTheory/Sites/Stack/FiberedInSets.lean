@@ -33,9 +33,11 @@ sets `p`, `p.IsStackInSets J` holds if and only if the presheaf of objects
 @[expose] public section
 
 -- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
--- semireducible, so the endpoints of the composites below agree only up to unfolding them.
-set_option backward.isDefEq.respectTransparency false
+-- semireducible, so the endpoints of the composites below agree only up to unfolding them; each
+-- declaration below that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory
 
 open Opposite

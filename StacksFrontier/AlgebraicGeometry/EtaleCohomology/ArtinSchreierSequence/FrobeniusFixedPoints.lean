@@ -113,7 +113,7 @@ private theorem frobenius_fixed_linearIndependent
       LinearIndependent (ZMod p) u) : LinearIndependent k u := by
   classical
   let : Module (ZMod p) V := Module.compHom V (ZMod.castHom (dvd_refl p) k)
-  rw [linearIndependent_iff_finset_linearIndependent]
+  rw [linearIndependent_iff_linearIndepOn_finset]
   intro s
   let : Fintype s := s.finite_toSet.fintype
   exact frobenius_fixed_linearIndependent_fintype p k V F hF (u ∘ Subtype.val)

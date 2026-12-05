@@ -205,8 +205,6 @@ universe u v
 
 open MonoidalCategory HomologicalComplex
 
-set_option backward.isDefEq.respectTransparency false
-
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
 

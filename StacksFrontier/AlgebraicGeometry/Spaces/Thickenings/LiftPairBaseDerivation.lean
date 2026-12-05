@@ -94,6 +94,14 @@ only its first two steps.  Written as a chain of `congrArg` and
 transparency, the same descent checks.  `CategoryTheory.Functor.map_id` and
 `CategoryTheory.Category.comp_id` likewise need their arguments supplied.
 
+**The two spellings in the kernel.**  The comparison of [Stacks Project, Tag 05ZM] meets the
+structure sheaf of `X'` in both spellings, `AlgebraicGeometry.Space.structureSetSheaf` and the
+sheaf of sets underlying `(smallEtaleRingedTopos B S hS X').O`.  Written as the component
+`E.hom.app _` of the comparison `E`, the kernel decides the two spellings only after evaluating
+`E`; written as `(E.app _).hom` (`CategoryTheory.Iso.app_hom`), it compares the arguments of
+`CategoryTheory.Iso.app` first and the check is immediate.  So the descent passes through
+`CategoryTheory.Iso.app` at that step.
+
 No `@[stacks]` attribute is claimed.  Hypothesis (1) of [Stacks Project, Tag 0618] is where the
 tag already sits, on
 `AlgebraicGeometry.Space.inverseImageStructureSharpOfRestrictEq_comp_structureSharp`, and what is
@@ -191,10 +199,15 @@ theorem inverseImageStructureSharp_comp_pushforwardCommRingIsoOfRestrictEq (q : 
     (forgetRing_map_structureSharpCommRing B S hS a')).trans ?_
   refine (congrArg (fun m => ((smallEtaleRingedTopos B S hS Y').forgetRing.map
         (structureSharpInverseImage B S hS q) ≫ structureSharpSet B S hS a') ≫ m)
-    (forget_pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h)).trans ?_
+    ((forget_pushforwardCommRingFunctorIsoOfRestrictEq B S hS hG a' b' h).trans
+      (Iso.app_hom _ _).symm)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (structureSharpInverseImageSet_comp_map_pushforwardIsoOfRestrictEq
-    B S hS hG a' b' h q hq).trans ?_
+  refine ((congrArg (fun m => structureSharpInverseImageSet B S hS q ≫
+      (structureSharpPush B S hS a' ≫ m))
+      (Iso.app_hom (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
+        (structureSetSheaf B S hS X'))).trans
+    (structureSharpInverseImageSet_comp_map_pushforwardIsoOfRestrictEq
+      B S hS hG a' b' h q hq)).trans ?_
   exact (congrArg (fun m => (smallEtaleRingedTopos B S hS Y').forgetRing.map
         (structureSharpInverseImage B S hS q) ≫ m)
       (forgetRing_map_structureSharpCommRing B S hS b').symm).trans

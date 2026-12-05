@@ -540,7 +540,8 @@ theorem underPost_isHomLift_of_isHomLift_right {U V : Under ((curvesProjectionOv
   refine IsHomLift.of_fac' (Under.post (curvesProjectionOver B hZ)) _ _ s.property t.property ?_
   apply Under.UnderMorphism.ext
   have := hm
-  simp only [Under.comp_right, Under.eqToHom_right, Under.post_map, Under.homMk_right]
+  simp only [Under.comp_right, Under.eqToHom_right s.property.symm,
+    Under.eqToHom_right t.property, Under.post_map, Under.homMk_right]
   rw [IsHomLift.fac' (curvesProjectionOver B hZ) g.right m.right]
 
 include hφ₁ hφ₂ hφ₁' hφ₂' in

@@ -294,7 +294,7 @@ theorem isPolynomialAlgebra_towerRightAlgebra (X : PolynomialTower A B C) :
       ← IsScalarTower.algebraMap_apply A ↑(towerLeftAlgebra X.obj)
         ↑(towerRightAlgebra X.obj) a]
   exact (MvPolynomial.sumAlgEquiv A κ ι).trans
-    ((MvPolynomial.mapAlgEquiv κ e₁).trans (AlgEquiv.ofRingEquiv (f := e₂.toRingEquiv) hA))
+    ((MvPolynomial.mapAlgEquiv κ e₁).trans (AlgEquiv.ofCommutes e₂.toRingEquiv hA))
 
 variable (A B C)
 

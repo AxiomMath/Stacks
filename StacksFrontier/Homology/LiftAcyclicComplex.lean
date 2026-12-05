@@ -53,7 +53,6 @@ descending recursion.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory
 
 namespace LiftAcyclic

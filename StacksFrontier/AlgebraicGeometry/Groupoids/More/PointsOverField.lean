@@ -84,7 +84,7 @@ private lemma nonempty_algEquiv_of_large_cardinal {k K L : Type u}
   let _ := IsAlgClosed.isAlgClosure_of_transcendence_basis _ hs
   let _ := IsAlgClosed.isAlgClosure_of_transcendence_basis _ ht
   let g := IsAlgClosure.equivOfEquiv K L f.toRingEquiv
-  refine ⟨{ g with commutes' := fun x => ?_ }⟩
+  refine ⟨AlgEquiv.ofCommutes g fun x => ?_⟩
   change IsAlgClosure.equivOfEquiv K L f.toRingEquiv (algebraMap k K x) = algebraMap k L x
   simpa only [AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply] using
     IsAlgClosure.equivOfEquiv_algebraMap K L f.toRingEquiv
@@ -121,7 +121,7 @@ private lemma exists_conjugate_embeddings {k E : Type u} [Field k] [Field E]
   let _ : Algebra k L := (e.symm.toRingHom.comp (j.comp b)).toAlgebra
   obtain ⟨f⟩ := nonempty_algEquiv_of_large_cardinal (k := k) (L := L) hbig
     (Cardinal.mk_congr e.toEquiv.symm)
-  refine ⟨K, inferInstance, inferInstance, j, f.toRingEquiv.trans e, ?_⟩
+  refine ⟨K, inferInstance, inferInstance, j, (f : K ≃+* L).trans e, ?_⟩
   ext x
   exact congrArg e (f.commutes x) |>.trans (e.apply_symm_apply _)
 

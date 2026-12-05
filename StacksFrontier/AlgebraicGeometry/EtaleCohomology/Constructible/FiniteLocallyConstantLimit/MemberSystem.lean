@@ -65,7 +65,7 @@ variable {I : Type*} [Preorder I]
 
 /-- The inclusion of the stages beyond a fixed one into a directed preorder is final. -/
 public instance final_subtype_le_functor [IsDirected I (· ≤ ·)] (i : I) :
-    (Subtype.mono_coe (fun j : I => i ≤ j)).functor.Final := by
+    (Subtype.val_monotone (fun j : I => i ≤ j)).functor.Final := by
   rw [Monotone.final_functor_iff]
   intro k
   obtain ⟨l, hil, hkl⟩ := directed_of (· ≤ ·) i k
@@ -238,7 +238,7 @@ public theorem coneStageHom_memberCone_snd (j : {j : I // i ≤ j}) :
 /-- The cone over the stages beyond `i` of the original system obtained from a cone over the
 member system by projecting to the stage components. -/
 public def memberStageCone (s : Cone (memberSystem B Dg i W ⋙ B.inclusion)) :
-    Cone ((Subtype.mono_coe (fun j : I => i ≤ j)).functor.op ⋙ Dg ⋙ B.inclusion) where
+    Cone ((Subtype.val_monotone (fun j : I => i ≤ j)).functor.op ⋙ Dg ⋙ B.inclusion) where
   pt := s.pt
   π :=
     { app j := s.π.app j ≫ B.inclusion.map (pullback.snd W.obj.hom
@@ -327,7 +327,7 @@ variable [IsDirected I (· ≤ ·)]
 /-- **The member cone is a limit cone.** The base change `W ×_{X_i} X` is the limit of the
 base changes `W ×_{X_i} X_j` over the stages beyond `i`. -/
 public def memberConeIsLimit (hc : IsLimit c) : IsLimit (memberCone B Dg c hX i W) := by
-  let ι := (Subtype.mono_coe (fun j : I => i ≤ j)).functor.op
+  let ι := (Subtype.val_monotone (fun j : I => i ≤ j)).functor.op
   have hc' : IsLimit (c.whisker ι) := (Functor.Initial.isLimitWhiskerEquiv ι c).symm hc
   have hpb := (IsPullback.of_hasPullback W.obj.hom (coneStageHom B Dg c hX i)).map B.inclusion
   have hcomm : ∀ s : Cone (memberSystem B Dg i W ⋙ B.inclusion),

@@ -17,10 +17,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
--- Needed for the graded-object defeq `(L ⊗ K).X n = tensorObj L.X K.X n`, on which the
--- `ι_tensorObjDesc` / `tensorObj_ext` rewrites and the cofan-level `rw`s below rely.
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 

@@ -198,7 +198,7 @@ public theorem exists_linearMap_invariants_of_integral
       simp only [MonoidHom.comp_apply, Subgroup.coe_subtype, matrixRepresentation_apply]
       exact hΦI h.val h.property z
   refine ⟨Φ.codRestrict _ hmem, fun z z' h => hΦinj (congrArg Subtype.val h), ?_⟩
-  exact LinearMap.ext fun z => Subtype.ext <| (hΦF z).trans (Matrix.toLin'_apply _ _).symm
+  exact LinearMap.ext fun z => Subtype.ext <| (hΦF z).trans (Matrix.mulVecLin_apply _ _).symm
 
 end Main
 

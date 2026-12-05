@@ -129,7 +129,7 @@ theorem bijective_smul_iff_of_isLocalizedModule {R₀ : Type*} [CommRing R₀] (
       rw [heR]
       exact IsLocalizedModule.linearEquiv_apply S (Algebra.linearMap R₀ A)
         (Algebra.linearMap R₀ A') r
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Algebra.linearMap_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Algebra.linearMap_apply]
     rw [hright]
     exact hleft.trans (IsScalarTower.algebraMap_smul A' r (f' s)).symm
   have h1 : Function.Bijective (⇑eM ∘ ⇑T) ↔ Function.Bijective ⇑T :=

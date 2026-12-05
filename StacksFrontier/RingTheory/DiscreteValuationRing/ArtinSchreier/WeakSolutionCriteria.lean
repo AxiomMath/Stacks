@@ -55,7 +55,7 @@ theorem isWeaklyUnramified_of_artinSchreier_parameter_integral
       hgen π hπ
   let := hfin
   let := hgal
-  apply isWeaklyUnramified_of_ramificationIdx'_eq_one B C L M
+  apply isWeaklyUnramified_of_ramificationIdx_eq_one B C L M
   intro m hm
   let := hm
   rcases hA hξ with htriv | ⟨-, hunr⟩
@@ -66,11 +66,6 @@ theorem isWeaklyUnramified_of_artinSchreier_parameter_integral
       rw [RingHom.comp_apply, IsScalarTower.algebraMap_apply B L M]
       exact e.commutes (algebraMap B L b)
     have hsurj := algebraMap_integralClosure_surjective_of_embedding e.toRingHom e.injective hcomp
-    let S := integralClosure B M
-    let : IsDedekindDomain S := integralClosure.isDedekindDomain B L M
-    let : Module.IsTorsionFree B M := Module.IsTorsionFree.trans L
-    let : Module.IsTorsionFree B S := IsIntegralClosure.isTorsionFree B M
-    rw [← ramificationIdx_eq_ramificationIdx'_maximalIdeal m]
     exact ramificationIdx_eq_one_of_surjective hsurj m
   · obtain ⟨_, he, -⟩ := hunr m hm
     exact he
@@ -118,7 +113,7 @@ private theorem ramificationIndex_eq_prime_of_artinSchreier_pole
     rw [hξ, map_add, map_mul, map_pow, inv_pow]
     field_simp [ht]
   obtain ⟨-, hind⟩ := hB n (a + π ^ n * b) hn hpn hab hξ'
-  apply ramificationIndex_eq_of_ramificationIdx'_eq B C L M p
+  apply ramificationIndex_eq_of_ramificationIdx_eq B C L M p
   intro m hm
   let := hm
   let : m.LiesOver (IsLocalRing.maximalIdeal B) :=

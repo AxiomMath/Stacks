@@ -144,14 +144,12 @@ private theorem fittingIdeal_split_quotient
             ext x
             rfl
       _ = μ.toRingHom := by rw [hproj₀, hq1]
-  let : Algebra L (L × D) := inferInstance
-  let ψA : T ≃ₐ[L] L × D := AlgEquiv.ofRingEquiv (f := ψ) (by
-    intro x
+  have hψ (x : L) : ψ (algebraMap L T x) = (x, algebraMap L D x) := by
     apply Prod.ext
     · change ((RingHom.fst L D).comp ψ.toRingHom) (algebraMap L T x) = x
       rw [hfirst]
       simp
-    · rfl)
+    · rfl
   let Q' : Ideal (L × D) := Ideal.map ψ.toRingHom Q
   let K : Ideal D := Ideal.map (RingHom.snd L D) Q'
   have hs (r : L) : s r = Ideal.Quotient.mk (Ideal.span {e}) (algebraMap L T r) := by
@@ -209,15 +207,11 @@ private theorem fittingIdeal_split_quotient
               (algebraMap L (L ⧸ Ideal.map μ.toRingHom Q) r,
                 algebraMap L (D ⧸ K) r) := by
             have hμr : μ (algebraMap L T r) = r := by simp
-            have hψr : ψ (algebraMap L T r) = (r, algebraMap L D r) := by
-              change ψA (algebraMap L T r) = (r, algebraMap L D r)
-              rw [ψA.commutes r]
-              rfl
             rw [← Ideal.Quotient.mk_algebraMap L Q r, hqTotal_mk]
             apply Prod.ext
             · rw [hμr]
               exact (Ideal.Quotient.mk_algebraMap L (Ideal.map μ.toRingHom Q) r).symm
-            · rw [hψr]
+            · rw [hψ r]
               exact (Ideal.Quotient.mk_algebraMap L K r).symm
           rw [Algebra.smul_def, map_mul]
           rw [hscalar]
@@ -281,13 +275,7 @@ theorem map_fittingIdealZero_quotient_eq_mul_of_etale_away
   let : Algebra.Etale A L := het
   let : IsLocalization.Away h L := inferInstance
   let : Algebra.Etale C (C ⊗[A] L) := Algebra.Etale.baseChange (R := A) (A := L) (B := C)
-  let ecomm : C ⊗[A] L ≃ₐ[C] T := AlgEquiv.ofRingEquiv
-    (f := (Algebra.TensorProduct.comm A C L).toRingEquiv) (by
-      intro x
-      change (Algebra.TensorProduct.comm A C L) (x ⊗ₜ[A] (1 : L)) =
-        (1 : L) ⊗ₜ[A] x
-      rw [Algebra.TensorProduct.comm_tmul])
-  let : Algebra.Etale C T := Algebra.Etale.of_equiv ecomm
+  let : Algebra.Etale C T := Algebra.Etale.of_equiv (Algebra.TensorProduct.commRight A C L)
   let hcomm : ∀ x : L, ∀ y : C,
       Commute ((AlgHom.id L L) x) ((IsScalarTower.toAlgHom A C L) y) :=
     fun x y => Commute.all _ _

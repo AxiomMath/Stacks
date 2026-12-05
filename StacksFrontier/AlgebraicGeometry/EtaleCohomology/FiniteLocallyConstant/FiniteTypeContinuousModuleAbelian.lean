@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.CategoryTheory.Preadditive.LeftExact
 public import StacksFrontier.AlgebraicGeometry.ContinuousCohomology.Basic
 public import

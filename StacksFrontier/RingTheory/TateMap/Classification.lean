@@ -78,7 +78,7 @@ theorem isLocalization_away_of_mul {Q S T : Type*} [CommRing Q] [CommRing S] [Co
     refine IsLocalization.ringHom_ext (Submonoid.powers y) (RingHom.ext fun q ↦ ?_)
     change e (algebraMap S S' (algebraMap Q S q)) = algebraMap S T (algebraMap Q S q)
     rw [← IsScalarTower.algebraMap_apply, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
-  let e' : S' ≃ₐ[S] T := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun x ↦ congr($he x)
+  let e' : S' ≃ₐ[S] T := AlgEquiv.ofCommutes e.toRingEquiv fun x ↦ congr($he x)
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap Q S w)) e'
 
 /-! ### Localized complete intersections as localizations of the quotient -/
@@ -123,7 +123,7 @@ theorem isLocalization_lciOfQuot :
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
     rfl
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers _)
-    (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) he)
+    (AlgEquiv.ofCommutes e.toRingEquiv he)
 
 variable (k g : MvPolynomial (Fin n) A) {T : Type*} [CommRing T] [Algebra A T]
   [Algebra (localizedCompleteIntersection A n h f) T]

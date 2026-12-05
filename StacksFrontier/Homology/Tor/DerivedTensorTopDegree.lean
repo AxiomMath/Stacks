@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.Nakayama
 public import StacksFrontier.Homology.Tor.DerivedTensorDegreeZero
 public import StacksFrontier.Homology.Tor.DerivedTensorProductIsLE
 public import StacksFrontier.Homology.Tor.ResidueLengthTop

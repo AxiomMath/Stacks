@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.RingTheory.DiscreteValuationRing.Abhyankar.UniformizerPowerSmoothness
+public import StacksFrontier.RingTheory.DiscreteValuationRing.EppRamificationTransport
 
 /-!
 # Abhyankar's lemma
@@ -492,8 +493,7 @@ def HasUnramifiedKummerOverfield
         Nonempty (L →ₐ[K] L') ∧
           ∀ m : Ideal (integralClosure (Stacks.KummerExtension.A1 K π e) L'), m.IsMaximal →
             ∀ _ : m.LiesOver (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π e)),
-              Ideal.ramificationIdx'
-                  (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π e)) m = 1 ∧
+              m.ramificationIdx (Stacks.KummerExtension.A1 K π e) = 1 ∧
                 @Algebra.IsSeparable
                   ((Stacks.KummerExtension.A1 K π e) ⧸
                     IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π e))
@@ -642,12 +642,12 @@ theorem unram_transport {R S M : Type*} [CommRing R] [CommRing S]
     (hσ : ∀ r, algebraMap S M (σ r) = algebraMap R M r)
     (h : ∀ m : Ideal (integralClosure R M), m.IsMaximal →
       ∀ _ : m.LiesOver (IsLocalRing.maximalIdeal R),
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal R) m = 1 ∧
+        m.ramificationIdx R = 1 ∧
           @Algebra.IsSeparable (R ⧸ IsLocalRing.maximalIdeal R) (integralClosure R M ⧸ m) _ _
             (Ideal.Quotient.algebraOfLiesOver m (IsLocalRing.maximalIdeal R))) :
     ∀ m : Ideal (integralClosure S M), m.IsMaximal →
       ∀ _ : m.LiesOver (IsLocalRing.maximalIdeal S),
-        Ideal.ramificationIdx' (IsLocalRing.maximalIdeal S) m = 1 ∧
+        m.ramificationIdx S = 1 ∧
           @Algebra.IsSeparable (S ⧸ IsLocalRing.maximalIdeal S) (integralClosure S M ⧸ m) _ _
             (Ideal.Quotient.algebraOfLiesOver m (IsLocalRing.maximalIdeal S)) := by
   have hcomp : (algebraMap S M).comp (σ : R →+* S) = (RingHom.id M).comp (algebraMap R M) := by
@@ -682,23 +682,9 @@ theorem unram_transport {R S M : Type*} [CommRing R] [CommRing S]
     ext x
     simp [Ideal.mem_comap]
   obtain ⟨hram, hsep⟩ := h m hmmax hmlies
-  have hle : ∀ (I J : Ideal (integralClosure R M)),
-      I ≤ J ↔ I.map (τ : integralClosure R M →+* integralClosure S M) ≤
-        J.map (τ : integralClosure R M →+* integralClosure S M) := by
-    intro I J
-    rw [Ideal.map_le_iff_le_comap, Ideal.map_comap_of_equiv]
-    constructor <;> intro hIJ x hx <;> simpa [Ideal.mem_comap] using hIJ hx
-  have hmapmax : ((IsLocalRing.maximalIdeal R).map (algebraMap R (integralClosure R M))).map
-      (τ : integralClosure R M →+* integralClosure S M) =
-      (IsLocalRing.maximalIdeal S).map (algebraMap S (integralClosure S M)) := by
-    rw [Ideal.map_map, hτ, ← Ideal.map_map, ← hmax]
   refine ⟨?_, ?_⟩
-  · rw [← hram]
-    unfold Ideal.ramificationIdx'
-    congr 1
-    ext n
-    simp only [Set.mem_ofPred_eq]
-    rw [hle, hmapmax, Ideal.map_pow, ← hmm']
+  · rw [hmm', ← Stacks.DiscreteValuationRing.EppLevelInduction.ramificationIdx_map σ τ
+      (fun r => (RingHom.congr_fun hτ r).symm) m, hram]
   · let : (IsLocalRing.maximalIdeal R).IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
     let : (IsLocalRing.maximalIdeal S).IsMaximal := IsLocalRing.maximalIdeal.isMaximal S
     let : Field (R ⧸ IsLocalRing.maximalIdeal R) := Ideal.Quotient.field _

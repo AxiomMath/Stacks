@@ -89,7 +89,8 @@ injective, so the condition is equivalent to surjectivity, i.e. to the
 of `R` it means that `M` is finitely generated and `span_K M = ⊤`, the linear independence
 condition of `Submodule.IsLattice` being automatic. The source's form of the definition, and its
 equivalence with Mathlib's, are `Submodule.IsBaseChangeLattice` and
-`Submodule.isBaseChangeLattice_iff_isFullLattice` in `StacksFrontier.RingTheory.Lattice.Distance`. -/
+`Submodule.isBaseChangeLattice_iff_isFullLattice` in `StacksFrontier.RingTheory.Lattice.Distance`.
+-/
 
 /-! ## Definition 3: Distance between lattices (Tag 02MG)
 
@@ -661,18 +662,6 @@ matrix generators of `GL_n(K)` (transvections and diagonal matrices), using
 required dictionary between matrices and the `K`-linear equivalences
 `Matrix.toLinearEquiv b · ·`. -/
 
-omit [IsDomain R] [IsLocalRing R] [IsNoetherianRing R] [FiniteDimensional K V] in
-/-- The standard lattice `N = span_R (range b)` of a `K`-basis `b` is a lattice:
-finitely generated (span of a finite set) with `K`-span all of `V`. -/
-theorem stdLattice_isFullLattice (b : Module.Basis (Fin (Module.finrank K V)) K V) :
-    Submodule.IsFullLattice K (Submodule.span R (Set.range b)) := by
-  refine
-    { toIsLattice := .of_fg K (Submodule.fg_span (Set.finite_range b))
-      span_eq_top := ?_ }
-  rw [eq_top_iff, ← b.span_eq, Submodule.span_le]
-  rintro _ ⟨i, rfl⟩
-  exact Submodule.subset_span (Submodule.subset_span ⟨i, rfl⟩)
-
 omit [FiniteDimensional K V] in
 /-- `det` of the `K`-linear equivalence built from a unit matrix `C` is `C.det`
 (at the level of the underlying field element). -/
@@ -683,7 +672,7 @@ theorem toLinearEquiv_det_coe {ι : Type*} [Fintype ι] [DecidableEq ι]
   congr 1
   ext i j
   rw [LinearMap.toMatrix_apply]
-  simp only [LinearEquiv.coe_coe, Matrix.toLinearEquiv_apply, Matrix.toLin_self]
+  simp only [LinearEquiv.coe_toLinearMap, Matrix.toLinearEquiv_apply, Matrix.toLin_self]
   simp [map_sum, map_smul, Finsupp.single_apply, b.repr_self, Finset.sum_ite_eq']
 
 omit [FiniteDimensional K V] in
@@ -696,7 +685,7 @@ theorem toLinearEquiv_trans {ι : Type*} [Fintype ι] [DecidableEq ι]
       = (Matrix.toLinearEquiv b D hD) ≪≫ₗ (Matrix.toLinearEquiv b C hC) := by
   apply LinearEquiv.toLinearMap_injective
   ext x
-  simp only [LinearEquiv.coe_coe, LinearEquiv.trans_apply]
+  simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply]
   rw [Matrix.toLinearEquiv_apply, Matrix.toLinearEquiv_apply, Matrix.toLinearEquiv_apply]
   rw [Matrix.toLin_mul b b b C D]; rfl
 
@@ -775,7 +764,7 @@ theorem dist_map_eq_ord_det_transvection (hdim : ringKrullDim R = 1)
   -- LHS = 0.  We build a lattice `M'` adapted to the transvection, fixed by `e_t`,
   -- then transfer via `dist_map_indep`.
   set N := Submodule.span R (Set.range (b : Fin (Module.finrank K V) → V)) with hN
-  have hNlat : Submodule.IsFullLattice K N := stdLattice_isFullLattice b
+  have hNlat : Submodule.IsFullLattice K N := .span_range_basis K b
   -- write the (arbitrary) parameter `c ∈ K` as `p / q` with `p, q ∈ R`, `q ≠ 0`.
   obtain ⟨p, q, hq, hcpq⟩ := IsFractionRing.div_surjective (A := R) c
   have hqK : algebraMap R K q ≠ 0 := by
@@ -985,7 +974,7 @@ theorem mapLattice_diag_eq (b : Module.Basis (Fin (Module.finrank K V)) K V)
   rw [← Set.range_comp]
   congr 1
   funext j
-  simp only [Function.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+  simp only [Function.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap]
   rw [Matrix.toLinearEquiv_apply, Matrix.toLin_self]
   rw [Finset.sum_eq_single j]
   · rw [Matrix.diagonal_apply_eq]
@@ -1071,7 +1060,7 @@ theorem dist_map_single (hdim : ringKrullDim R = 1)
           (Matrix.diagonal (Function.update (1 : Fin (Module.finrank K V) → K) i a)) hC)) := by
   have hNlat : Submodule.IsFullLattice K
       (Submodule.span R (Set.range (b : Fin (Module.finrank K V) → V))) :=
-    stdLattice_isFullLattice b
+    .span_range_basis K b
   set s := IsLocalization.sec (nonZeroDivisors R) a with hs
   have hspec : a * (algebraMap R K) (s.snd : R) = (algebraMap R K) s.fst :=
     IsLocalization.sec_spec (nonZeroDivisors R) a
@@ -1162,7 +1151,7 @@ theorem dist_map_eq_ord_det_diagonal (hdim : ringKrullDim R = 1)
     intro j hj
     exact hC.ne_zero (Finset.prod_eq_zero (Finset.mem_univ j) hj)
   set N := Submodule.span R (Set.range (b : Fin (Module.finrank K V) → V)) with hN
-  have hNlat : Submodule.IsFullLattice K N := stdLattice_isFullLattice b
+  have hNlat : Submodule.IsFullLattice K N := .span_range_basis K b
   have key : ∀ (s : Finset (Fin (Module.finrank K V)))
       (hCs : IsUnit (Matrix.diagonal (fun j => if j ∈ s then D j else 1)).det),
       latticeDist N (mapLattice
@@ -1189,7 +1178,7 @@ theorem dist_map_eq_ord_det_diagonal (hdim : ringKrullDim R = 1)
               = LinearEquiv.refl K V := by
           apply LinearEquiv.toLinearMap_injective
           ext x
-          simp only [LinearEquiv.coe_coe, Matrix.toLinearEquiv_apply, Matrix.toLin_one,
+          simp only [LinearEquiv.coe_toLinearMap, Matrix.toLinearEquiv_apply, Matrix.toLin_one,
               LinearMap.id_coe, id_eq, LinearEquiv.refl_apply]
         rw [hrefl, mapLattice_refl, latticeDist_self]
         have hdet1 : LinearEquiv.det (LinearEquiv.refl K V) = 1 := by simp
@@ -1262,7 +1251,7 @@ theorem dist_map_eq_ord_det_std (hdim : ringKrullDim R = 1) (φ : V ≃ₗ[K] V)
   set n := Module.finrank K V with hn
   let b : Module.Basis (Fin n) K V := Module.finBasis K V
   set N : Submodule R V := Submodule.span R (Set.range b) with hN
-  have hNlat : Submodule.IsFullLattice K N := stdLattice_isFullLattice b
+  have hNlat : Submodule.IsFullLattice K N := .span_range_basis K b
   -- Step 1: reduce to the standard lattice
   rw [dist_map_indep hdim φ M N hM hNlat]
   -- Step 2: write φ via its matrix; set A and reduce φ to `toLinearEquiv b A`
@@ -1273,7 +1262,7 @@ theorem dist_map_eq_ord_det_std (hdim : ringKrullDim R = 1) (φ : V ≃ₗ[K] V)
   have hφ : φ = Matrix.toLinearEquiv b A hAunit := by
     apply LinearEquiv.toLinearMap_injective
     ext x
-    simp only [LinearEquiv.coe_coe, Matrix.toLinearEquiv_apply]
+    simp only [LinearEquiv.coe_toLinearMap, Matrix.toLinearEquiv_apply]
     rw [hA, Matrix.toLin_toMatrix b b]
     rfl
   rw [hφ]

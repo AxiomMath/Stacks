@@ -68,7 +68,8 @@ def splitKernelRetraction : P →ₗ[R] M :=
 /-- The retraction `splitKernelRetraction` is a left inverse of `j`. -/
 theorem splitKernelRetraction_apply_j (m : M) : splitKernelRetraction hj hjβ he (j m) = m := by
   apply hj
-  simp only [splitKernelRetraction, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [splitKernelRetraction, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
+    Function.comp_apply,
     LinearEquiv.ofInjective_symm_apply]
   rw [LinearMap.codRestrict_apply]
   simp [hjβ.apply_apply_eq_zero m]

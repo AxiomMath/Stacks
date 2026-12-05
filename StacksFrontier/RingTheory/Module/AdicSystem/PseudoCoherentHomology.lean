@@ -117,7 +117,6 @@ variable {A : Type u} [CommRing A]
 open CategoryTheory.MonoidalCategory HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The inverse system of degreewise reductions of `P` modulo the positive powers of `I`. -/
 def degreewiseReductionSystem (I : Ideal A)
     (P : CochainComplex (ModuleCat.{u} A) ℤ) :

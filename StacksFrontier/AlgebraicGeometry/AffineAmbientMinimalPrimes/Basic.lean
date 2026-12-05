@@ -35,10 +35,16 @@ transports that identification.  Compatibility with the two structure maps is th
 because `X.evaluation` is the germ followed by the residue map and `algebraMap` into
 `Ideal.ResidueField p` is `algebraMap` into `Localization.AtPrime p` followed by the residue map.
 
-The reindexing of the product is `RingEquiv.piCongrRight` for the pointwise isomorphisms followed
-by `RingEquiv.piCongrLeft` for the index bijection; the latter is applied through
-`Equiv.piCongrLeft_apply_apply`, whose motive has to be supplied explicitly since the fibre
-`Ideal.ResidueField p` depends on the primality instance of `p`.
+The reindexing of the product is `AlgEquiv.piCongrRight` for the pointwise isomorphisms followed
+by `AlgEquiv.piCongrLeft` for the index bijection, whose family of fibres has to be supplied
+explicitly since the fibre `Ideal.ResidueField p` depends on the primality instance of `p`.  These
+equivalences are stated for Mathlib's `Γ(X, U)`-algebra structure on the product of the residue
+fields of the minimal primes, whose structure map is, by definition,
+`minimalPrimeResidueFieldProductHom`.  The integral closure is taken for the structure given by
+that ring map, installed as a local instance, as in
+`Stacks.NormalizationStalkAmbient.integralClosureReductionAlgEquivMinimalPrimeResidueFields`; the
+equivalence of integral closures is rebuilt from the ring equivalence and its compatibility with
+the structure maps.
 
 ## References
 
@@ -68,7 +74,7 @@ public noncomputable def IsAffineOpen.residueFieldAlgEquivIdealResidueField
       (hU.primeIdealOf ⟨η, hη⟩).asIdeal := hU.isLocalization_stalk ⟨η, hη⟩
   let e := IsLocalization.algEquiv (hU.primeIdealOf ⟨η, hη⟩).asIdeal.primeCompl
     (X.presheaf.stalk η) (Localization.AtPrime (hU.primeIdealOf ⟨η, hη⟩).asIdeal)
-  exact AlgEquiv.ofRingEquiv (f := IsLocalRing.ResidueField.mapEquiv e.toRingEquiv)
+  exact AlgEquiv.ofCommutes (IsLocalRing.ResidueField.mapEquiv e.toRingEquiv)
     (fun a => congrArg
       (IsLocalRing.residue (Localization.AtPrime (hU.primeIdealOf ⟨η, hη⟩).asIdeal))
       (e.commutes a))
@@ -84,24 +90,14 @@ public noncomputable def
       = (hU.primeIdealOf ⟨pt i, hpt i⟩).asIdeal) :
     letI (i : I) : Algebra Γ(X, U) (X.residueField (pt i)) :=
       (X.evaluation U (pt i) (hpt i)).hom.toAlgebra
-    letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-      (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
-    (∀ i, X.residueField (pt i)) ≃ₐ[Γ(X, U)] minimalPrimeResidueFieldProduct Γ(X, U) := by
+    (∀ i, X.residueField (pt i)) ≃ₐ[Γ(X, U)] minimalPrimeResidueFieldProduct Γ(X, U) :=
   letI (i : I) : Algebra Γ(X, U) (X.residueField (pt i)) :=
     (X.evaluation U (pt i) (hpt i)).hom.toAlgebra
-  letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-    (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
   letI (i : I) : ((e i : minimalPrimes Γ(X, U)) : Ideal Γ(X, U)).IsPrime := (e i).property.1.1
-  refine AlgEquiv.ofRingEquiv
-    (f := (RingEquiv.piCongrRight fun i =>
-        (hU.residueFieldAlgEquivIdealResidueField (hpt i) _ (he i)).toRingEquiv).trans
-      (RingEquiv.piCongrLeft (fun p : minimalPrimes Γ(X, U) =>
-        @Ideal.ResidueField _ _ p.val p.property.1.1) e)) (fun a => ?_)
-  funext p
-  obtain ⟨i, rfl⟩ := e.surjective p
-  exact (Equiv.piCongrLeft_apply_apply
-      (fun q : minimalPrimes Γ(X, U) => @Ideal.ResidueField _ _ q.val q.property.1.1) e _ i).trans
-    ((hU.residueFieldAlgEquivIdealResidueField (hpt i) _ (he i)).commutes a)
+  (AlgEquiv.piCongrRight fun i =>
+      hU.residueFieldAlgEquivIdealResidueField (hpt i) _ (he i)).trans
+    (AlgEquiv.piCongrLeft Γ(X, U)
+      (fun p : minimalPrimes Γ(X, U) => @Ideal.ResidueField _ _ p.val p.property.1.1) e)
 
 /-- The product of the residue fields at the generic points of `X` lying in an affine open `U` is
 the product of the residue fields of the minimal primes of `Γ(X, U)`. -/
@@ -110,8 +106,6 @@ public noncomputable def
     {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) :
     letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
       (X.evaluation U η.val.val η.property).hom.toAlgebra
-    letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
-      (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
     (∀ η : {η : genericPoints X // η.val ∈ U}, X.residueField η.val.val) ≃ₐ[Γ(X, U)]
       minimalPrimeResidueFieldProduct Γ(X, U) :=
   hU.piResidueFieldAlgEquivMinimalPrimeResidueFieldProduct
@@ -132,11 +126,14 @@ public noncomputable def normalizationSectionsRingEquivIntegralClosureMinimalPri
       integralClosure Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
   letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
+  let e := hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct
+  have he (a : Γ(X, U)) :
+      e (algebraMap Γ(X, U) _ a) = minimalPrimeResidueFieldProductHom Γ(X, U) a :=
+    e.commutes a
   letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
     (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
-  let e := hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct
   (normalizationSectionsRingEquivIntegralClosurePiResidueField hX U hU).trans
-    e.mapIntegralClosure.toRingEquiv
+    (AlgEquiv.ofCommutes (e : _ ≃+* _) he).mapIntegralClosure.toRingEquiv
 
 end AlgebraicGeometry
 

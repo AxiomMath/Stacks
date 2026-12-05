@@ -34,7 +34,6 @@ universe v₁ v₂ v₃ u₁ u₂ u₃ ua ub va vb
 
 section Prelude
 
-set_option backward.isDefEq.respectTransparency false
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃} [Category.{v₁} 𝒞] [Category.{v₂} 𝒳]
   [Category.{v₃} 𝒴]
 
@@ -191,6 +190,7 @@ noncomputable def phiFun (hF1 : IsFibredOneMorphism pA pB G) {U : 𝒞} (x y : p
   (mapPbIso hF1 x g.hom).hom ≫
     (Fiber.mapOfComp pA pB G hF1.comp_eq g.left).map m ≫ (mapPbIso hF1 y g.hom).inv
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `phiFun` commutes with the restriction maps of the two morphism presheaves. -/
 lemma phiFun_naturality (hF1 : IsFibredOneMorphism pA pB G) {U : 𝒞} (x y : pA.Fiber U)
     {g₁ g₂ : Over U} (h : g₁ ⟶ g₂) (m : pullbackFiber pA x g₂.hom ⟶ pullbackFiber pA y g₂.hom) :

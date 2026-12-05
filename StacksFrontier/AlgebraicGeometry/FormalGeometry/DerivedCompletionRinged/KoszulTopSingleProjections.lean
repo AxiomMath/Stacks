@@ -172,6 +172,7 @@ theorem isZero_homologyFunctor_koszulTopSingleSystem_Q (i : ℤ) (hi : i ≠ (r 
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (ComplexShape.up ℤ) (r : ℤ)).obj n) i hi)
 
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The comparison of the dual Koszul tower with the tower of its top cohomology sheaves is a
 pro-isomorphism on cohomology in every degree**, which is the hypothesis of [Stacks, Tag 0G3D].
 
@@ -235,6 +236,7 @@ theorem hasProInverse_homology_koszulToTopSingle
       exact ((isZero_homologyFunctor_koszulTopSingleSystem_Q X f ℱ i (by omega) j).eq_of_src
         _ _).symm
 
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **[Stacks, Tag 0G3D] on a ringed site**: the comparison of the dual Koszul tower with the
 tower of its top cohomology sheaves has eventual inverses in `D(𝒪)`, given the pro-vanishing of
 the Koszul cohomology sheaves below the top degree.
@@ -311,6 +313,7 @@ private theorem hasEventualInverses_iso_hom {C : Type*} [Category C] {F G : ℕ�
     (e : F ≅ G) : NoetherianAdicCompletion.HasEventualInverses e.hom :=
   fun n => ⟨n, le_rfl, e.inv.app (op n), by simp, by simp⟩
 
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The comparison across the shift has eventual inverses.** The two identifications of
 functors are isomorphisms, so they have eventual inverses at the same level; the comparison
 itself has them by `AlgebraicGeometry.RingedSite.hasEventualInverses_koszulToTopSingleDerived`,

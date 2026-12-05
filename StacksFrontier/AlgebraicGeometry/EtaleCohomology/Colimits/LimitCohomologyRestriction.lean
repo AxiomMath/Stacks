@@ -507,7 +507,7 @@ private theorem exists_le_restriction_eq_and_eq_zero {I : Type u} [Preorder I]
     obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) a.val b.val
     exact ⟨⟨k, a.property.trans hak⟩, hak, hbk⟩⟩
   have : Nonempty J := ⟨⊥⟩
-  let incl : J ⥤ I := (Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor
+  let incl : J ⥤ I := (Subtype.val_monotone (fun i : I => i₀ ≤ i)).functor
   have : incl.Final := by
     refine Functor.final_of_exists_of_isFiltered _ (fun a => ?_) (fun {d c} f g => ?_)
     · obtain ⟨b, hab, hb⟩ := directed_of (· ≤ ·) a i₀

@@ -262,11 +262,10 @@ morphism acts degreewise by `a_{n,*}(-)_n`, the differentials being natural in `
 def componentCechComplexFunctor :
     (S.totalRingedTopos A.O).Modules ⥤ CochainComplex A.augmentationRingedTopos.Modules ℕ where
   obj F := A.componentCechComplex F
-  map {F G} f := CochainComplex.ofHom (X := A.componentCechComplex F)
-    (Y := A.componentCechComplex G) (fun n => (A.componentPushforwardModules ⦋n⦌).map f)
+  map {F G} f := CochainComplex.ofHom (fun n => (A.componentPushforwardModules ⦋n⦌).map f)
     (fun n => by
       rw [componentCechComplex_d, componentCechComplex_d]
-      exact (A.cechDNat n).naturality f)
+      exact ((A.cechDNat n).naturality f).symm)
   map_id F := HomologicalComplex.hom_ext _ _ fun n =>
     (A.componentPushforwardModules ⦋n⦌).map_id F
   map_comp f g := HomologicalComplex.hom_ext _ _ fun n =>

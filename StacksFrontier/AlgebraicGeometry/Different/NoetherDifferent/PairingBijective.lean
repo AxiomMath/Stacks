@@ -228,7 +228,7 @@ private theorem flat_tensor_rightAlgebra (A : Type u) (B : Type v) (S : Type*)
     Module.Flat B (S ⊗[A] B) := by
   let _ : Algebra B (S ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
   let e : (S ⊗[A] B) ≃ₐ[B] B ⊗[A] S :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm A S B).toRingEquiv) (by
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A S B).toRingEquiv (by
       intro b
       simp [Algebra.TensorProduct.right_algebraMap_apply])
   exact Module.Flat.of_linearEquiv e.toLinearEquiv

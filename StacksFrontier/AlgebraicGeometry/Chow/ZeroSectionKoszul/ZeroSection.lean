@@ -300,7 +300,7 @@ theorem isStalkBasis_dualStalkEquiv_symm_coord (L : X.Modules) [L.IsFinitePresen
     · have := LinearMap.congr_fun h σ
       simpa using this
     · refine LinearMap.ext fun m => ?_
-      rw [LinearMap.smul_apply, LinearEquiv.coe_coe, smul_eq_mul]
+      rw [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, smul_eq_mul]
       conv_rhs => rw [← hσ.smul_coord m]
       rw [map_smul, smul_eq_mul, mul_comm]
   have hfun : (fun r : X.presheaf.stalk x => r • e.symm hσ.coord.toLinearMap) =

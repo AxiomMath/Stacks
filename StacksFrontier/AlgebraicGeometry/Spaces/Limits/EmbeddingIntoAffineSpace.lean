@@ -307,12 +307,9 @@ theorem presheaf_restrict (B : BigFppfSite.{u}) (S S' : Scheme.{u})
 
 /-! ### The system of finite type `ℤ`-subalgebras -/
 
-/-- Every commutative ring is an algebra over the integers of its own universe. -/
-private abbrev instAlgebraULiftInt (A : Type u) [CommRing A] : Algebra (ULift.{u} ℤ) A :=
-  RingHom.toAlgebra ((algebraMap ℤ A).comp
-    (ULift.ringEquiv.{0, u} : ULift.{u} ℤ ≃+* ℤ).toRingHom)
-
-attribute [local instance] instAlgebraULiftInt
+-- Every commutative ring is an algebra over the integers of its own universe, through Mathlib's
+-- `ULift.algebra'` (not a global instance: it makes a diamond on `ULift R`).
+attribute [local instance] ULift.algebra'
 
 /-- The finite type `ℤ`-subalgebras of `A` containing a fixed subalgebra `R₀`. -/
 private abbrev ApproxIndex (A : Type u) [CommRing A] (R₀ : Subalgebra (ULift.{u} ℤ) A) :=

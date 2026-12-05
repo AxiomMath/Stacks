@@ -408,7 +408,7 @@ public def isoFiberPrecompEquivalence (E : C₁ ⥤ C₂) [E.IsEquivalence] (K :
   let : IsIso α'.hom := α'.isIso_hom
   let : IsIso (𝟙 x) := inferInstance
   let A₀ : CostructuredArrow L x ⥤ CostructuredArrow K x :=
-    CostructuredArrow.map₂ (S := L) (T := x) (U := K) (V := x) (F := E) (G := 𝟭 _)
+    CostructuredArrow.map₂ (R := L) (L := x) (R' := K) (L' := x) (F := E) (G := 𝟭 _)
       α'.hom (𝟙 x)
   let : A₀.IsEquivalence := by
     change (CostructuredArrow.map₂ α'.hom (𝟙 x)).IsEquivalence

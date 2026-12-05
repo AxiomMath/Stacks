@@ -2,6 +2,7 @@ module
 
 import Mathlib.Algebra.Module.LocalizedModule.Exact
 
+public import Mathlib.RingTheory.Localization.Free
 public import StacksFrontier.Algebra.Homology.Resolution.Syzygies
 public import StacksFrontier.RingTheory.Flat.FlatAtPointCriteria
 public import StacksFrontier.RingTheory.Flat.LocalCriteria

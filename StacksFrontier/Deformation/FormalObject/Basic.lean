@@ -825,9 +825,9 @@ end
 section
 open CategoryTheory
 universe u v w uF vF uG vG
+
+
 set_option backward.isDefEq.respectTransparency false
-
-
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 variable {F : Type uF} [Category.{vF} F] {G : Type uG} [Category.{vG} G]
 variable {p : F ⥤ ArtinianLocalAlgCat.{u, v, w} Λ k}

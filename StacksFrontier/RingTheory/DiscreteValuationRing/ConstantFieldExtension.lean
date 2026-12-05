@@ -231,12 +231,18 @@ theorem irreducible_algebraMap_integralClosure_of_card_pow_le {k₃ : Type*} [Fi
     (faithfulSMul_iff_algebraMap_injective A _).2 (injective_algebraMap_integralClosure A K F)
   have hmB : m = IsLocalRing.maximalIdeal (integralClosure A F) := IsLocalRing.eq_maximalIdeal hm
   have hp0 : IsLocalRing.maximalIdeal A ≠ ⊥ := IsDiscreteValuationRing.not_a_field A
-  have he' : (IsLocalRing.maximalIdeal A).ramificationIdx' m = 1 := by
-    rwa [Ideal.ramificationIdx'_eq_ramificationIdx _ _ hp0]
+  have hmapne : (IsLocalRing.maximalIdeal A).map (algebraMap A (integralClosure A F)) ≠ ⊥ :=
+    Ideal.map_ne_bot_of_ne_bot hp0
+  have hmult : multiplicity m
+      ((IsLocalRing.maximalIdeal A).map (algebraMap A (integralClosure A F))) = 1 := by
+    rw [← Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity _ m hmapne, he]
   have hmap : (IsLocalRing.maximalIdeal A).map (algebraMap A (integralClosure A F)) ≤ m :=
     Ideal.map_le_iff_le_comap.2 (Ideal.over_def m (IsLocalRing.maximalIdeal A)).le
   have hnot : ¬ (IsLocalRing.maximalIdeal A).map (algebraMap A (integralClosure A F)) ≤ m ^ 2 :=
-    fun h => ((Ideal.ramificationIdx'_ne_one_iff hmap).2 h) he'
+    fun h => by
+      have h2 := (FiniteMultiplicity.of_not_isUnit (Ideal.isUnit_iff.not.mpr hm.ne_top)
+        hmapne).pow_dvd_iff_le_multiplicity.mp (Ideal.dvd_iff_le.mpr h)
+      omega
   have hmaxA := (irreducible_iff_uniformizer π).1 hπ
   set x := algebraMap A (integralClosure A F) π
   have hxm : x ∈ m :=

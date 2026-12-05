@@ -347,6 +347,10 @@ public instance smallEtalePushforward_preservesFiniteColimits_ab :
       ((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (SmallEtale.topology B X.obj X.property)
         (SmallEtale.topology B Z.obj Z.property)) := by
+  have : PreservesLimitsOfShape WalkingParallelPair
+      ((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (SmallEtale.topology B X.obj X.property)
+        (SmallEtale.topology B Z.obj Z.property)) := inferInstance
   have := Functor.preservesHomology_of_preservesEpis_and_kernels
     ((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (SmallEtale.topology B X.obj X.property)

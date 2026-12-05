@@ -131,7 +131,7 @@ theorem muH_mk (s : Finset (Fin k)) (y : PH N f S) :
   have h := cmp_apply N hN (rs f s) (isUnit_Hl f H s) (lamH N f S H e s)
     ((LocalizedModule.mkLinearMap (cechSub (gS f S) s) (PH N f S)).restrictScalars R ∘ₗ
       (cancelH N f S).toLinearMap) ((cancelH N f S).symm y)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     LinearMap.restrictScalars_apply] at h
   rw [muH, h, muH0, LinearMap.comp_apply]
   exact (theta_naturality N hN (IsScalarTower.toAlgHom R H (Hl f H s)) _ _ rfl _).symm
@@ -140,7 +140,7 @@ theorem muH_mk (s : Finset (Fin k)) (y : PH N f S) :
 theorem muH0_tmul (a : S) (n : N) (x : Sh f S) (h : H)
     (hh : Ideal.Quotient.mk _ h = e.symm (algebraMap S (Sh f S) a * x)) :
     muH0 N hN f S H e ((a ⊗ₜ n) ⊗ₜ x) = (n : R) • h := by
-  rw [muH0, LinearMap.comp_apply, LinearEquiv.coe_coe, cancelH_symm_tmul]
+  rw [muH0, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, cancelH_symm_tmul]
   exact theta_tmul N hN _ _ n h hh
 
 /-- If the localizations `H_{f_i}` are flat over `R`, then `P'_{r_s} → H_s` is injective for `s`
@@ -221,7 +221,7 @@ theorem cancelH_symm_tmul_one (z : PS N S) :
 theorem muH0_tmul_one (z : PS N S) :
     muH0 N hN f S H e (z ⊗ₜ 1) =
       theta N hN (e.symm.toAlgHom.comp (IsScalarTower.toAlgHom R S (Sh f S))) z := by
-  rw [muH0, LinearMap.comp_apply, LinearEquiv.coe_coe, cancelH_symm_tmul_one, theta_comp]
+  rw [muH0, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, cancelH_symm_tmul_one, theta_comp]
 
 /-! ### The comparison maps for the lifts `V_s` -/
 

@@ -383,8 +383,8 @@ end DerivedHomAdjunction
 
 namespace Model
 open CochainComplex HomComplex
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 variable (R : Type u) [CommRing R]
 /-- The cochain complexes used for the concrete models. -/
 abbrev Complex := CochainComplex (ModuleCat.{u} R) ℤ
@@ -727,7 +727,6 @@ namespace Construction
 open Limits
 
 set_option backward.isDefEq.respectTransparency false
-
 attribute [local instance] HasDerivedCategory.standard
 
 -- The derived category here has an independent Hom universe `w`.
@@ -1398,7 +1397,7 @@ private noncomputable def homComparison (R : Type u) [CommRing R]
   have hp : (show (X.1, X.2.obj) ⟶ (Y.1, Y.2.obj) from
       (show (X.1, X.2.obj) ⟶ (Y.1, X.2.obj) from (f.1, 𝟙 _)) ≫
       (show (Y.1, X.2.obj) ⟶ (Y.1, Y.2.obj) from (𝟙 _, f.2.hom))) =
-      (f.1, f.2.hom) := by apply Prod.ext <;> simp
+      (f.1, f.2.hom) := Prod.ext (Category.comp_id _) (Category.id_comp _)
   exact h.trans (congrArg
     (fun m : (X.1, X.2.obj) ⟶ (Y.1, Y.2.obj) =>
       (e.app X).hom ≫ DerivedCategory.Q.map ((Model.homComplexFunctor R).map m)) hp)
@@ -3067,7 +3066,6 @@ public lemma exists_kInjective_model {C : Type u} [Category.{v} C] [Abelian C]
 section Helpers
 
 set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R] [HasDerivedCategory.{v} (ModuleCat.{u} R)]
 
 variable (d : DerivedHomData R)

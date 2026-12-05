@@ -88,9 +88,9 @@ lines and the kernel is not, so the kernel redoes the whole identification with
 `StacksDraft.KFlat.modulePullback` fully unfolded.  Splitting into `rightComparisonPinnedApp_app`
 — the chain's components against `rightComparison`'s, where both sides name the same opaque
 constants in the same positions and nothing has to be unfolded — and
-`rightComparisonPinnedApp_eq_curryApp` — the two pinning isomorphisms alone, via `id_wrap` — gives
-the kernel two obligations it can discharge in place of one it cannot.  The cure is to make each
-obligation smaller, never to relax a limit: no budget would have helped, since the cost is the
+`rightComparisonPinnedApp_eq_curryApp` — the two pinning isomorphisms alone, via `id_id_wrap` —
+gives the kernel two obligations it can discharge in place of one it cannot.  The cure is to make
+each obligation smaller, never to relax a limit: no budget would have helped, since the cost is the
 unfolding and not the search.
 
 **Why `CategoryTheory.NatTrans.commShift_assocChain₄` takes `ν` and `θ` apart rather than their
@@ -152,6 +152,14 @@ theorem id_paste₄ {D : Type*} [Category D] {A B C E : D} (g : A ⟶ B) {d d' :
 /-- A morphism against itself wrapped in the identities that the components of a pinning
 isomorphism with `CategoryTheory.Iso.refl` components contribute. -/
 theorem id_wrap {D : Type*} [Category D] {A B : D} (x : A ⟶ B) : x = 𝟙 A ≫ x ≫ 𝟙 B := by
+  simp
+
+/-- `id_wrap` with the first identity a composite of two identities, as it comes out of a pinning
+isomorphism that is a composite of two isomorphisms with `CategoryTheory.Iso.refl` components.
+In a localized category such as `DerivedCategory` the elaborator does not identify `𝟙 A ≫ 𝟙 A`
+with `𝟙 A`: the composition there is not exposed. -/
+theorem id_id_wrap {D : Type*} [Category D] {A B : D} (x : A ⟶ B) :
+    x = (𝟙 A ≫ 𝟙 A) ≫ x ≫ 𝟙 B := by
   simp
 
 /-- A transformation whose conjugate by two isomorphisms is shift-compatible is shift-compatible,
@@ -335,7 +343,9 @@ theorem rightComparisonPinnedApp_app (L : CochainComplex (Modules Y) ℤ) :
 
 /-- **The chain is the second-variable component of `Functor.curry.map (rightComparison f)`,
 conjugated by the two pinning isomorphisms.**  Given `rightComparisonPinnedApp_app` what is left
-is that the two pinning isomorphisms contribute identities, which is `id_wrap`.
+is that the two pinning isomorphisms contribute identities, which is `id_id_wrap`: the source one
+is a composite of two isomorphisms with `CategoryTheory.Iso.refl` components, so its component is
+`𝟙 ≫ 𝟙`, which is not definitionally `𝟙` in the derived category.
 
 The two halves are separate declarations on purpose, and this is a split forced by cost rather than
 a stylistic one: taken as one `exact` the elaborator accepts it and then the kernel reports
@@ -352,7 +362,7 @@ theorem rightComparisonPinnedApp_eq_curryApp :
           ((curryComplexesTotalPullbackIso f).app K).inv := by
   ext L
   exact (rightComparisonPinnedApp_app f K L).trans
-    (id_wrap ((rightComparison f).app (K, L)))
+    (id_id_wrap ((rightComparison f).app (K, L)))
 
 /-- **The `commShift_app` half of `RightComparisonCommShift₂` at a fixed `K`**, granted the
 obligation the two comparisons share.  The mirror of `leftComparisonCurryApp_commShift`: the chain
@@ -471,7 +481,7 @@ theorem rightComparisonPinnedFlipApp_eq_curryFlipApp :
           ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L).inv := by
   ext K
   exact (rightComparisonPinnedFlipApp_app f L K).trans
-    (id_wrap ((rightComparison f).app (K, L)))
+    (id_id_wrap ((rightComparison f).app (K, L)))
 
 /-- **The `commShift_flipApp` half of `RightComparisonCommShift₂` at a fixed `L`**, granted the
 obligation the two comparisons share.  The mirror of `rightComparisonCurryApp_commShift`. -/

@@ -63,7 +63,7 @@ public noncomputable def genericPreimageSectionsAlgEquivPiResidueField
     (Scheme.fromGenericPointResidueFields X).app U |>.hom.toAlgebra
   letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
-  AlgEquiv.ofRingEquiv (f := genericPreimageSectionsRingEquiv X U) (fun r => by
+  AlgEquiv.ofCommutes (genericPreimageSectionsRingEquiv X U) (fun r => by
     funext η
     exact congrArg (fun k : Γ(X, U) ⟶ X.residueField η.val.val => k r)
       (genericPreimageSectionsRingEquiv_comp_app X U η))

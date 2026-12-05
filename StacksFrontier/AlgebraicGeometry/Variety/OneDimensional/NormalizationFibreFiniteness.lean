@@ -72,8 +72,8 @@ private def integralClosureMinimalPrimesAlgEquivPi (A : Type u) [CommRing A]
     ((algebraMap (A ⧸ p.val)
       (integralClosure (A ⧸ p.val) (@Ideal.ResidueField A _ p.val p.property.1.1))).comp
         (Ideal.Quotient.mk p.val)).toAlgebra
-  refine AlgEquiv.ofRingEquiv
-    (f := integralClosure_minimalPrimeResidueFieldProduct_ringEquiv_pi A) fun a => ?_
+  refine AlgEquiv.ofCommutes
+    (integralClosure_minimalPrimeResidueFieldProduct_ringEquiv_pi A) fun a => ?_
   funext p
   exact Subtype.ext (IsScalarTower.algebraMap_apply A (A ⧸ p.val) p.val.ResidueField a).symm
 

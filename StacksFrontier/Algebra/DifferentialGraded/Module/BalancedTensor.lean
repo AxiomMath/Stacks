@@ -480,7 +480,7 @@ theorem tensorDesc_comm (Q : CochainComplex (ModuleCat.{u} R) ℤ)
 noncomputable def tensorDesc (Q : CochainComplex (ModuleCat.{u} R) ℤ)
     (b : BalancedBilinear M' M Q) : tensorComplex M' M ⟶ Q :=
   CochainComplex.ofHom (fun n => ModuleCat.ofHom (tensorDegDesc M' M Q b n))
-    (tensorDesc_comm M' M Q b)
+    fun n => (tensorDesc_comm M' M Q b n).symm
 
 /-- `tensorDesc M' M Q b` sends the class of `x ⊗ y` to `b.map p q n h x y`. -/
 theorem tensorDesc_apply (Q : CochainComplex (ModuleCat.{u} R) ℤ)

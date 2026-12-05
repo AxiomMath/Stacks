@@ -286,7 +286,7 @@ theorem exists_component_algEquiv_atMaximal
           comparison element index := by
   obtain ⟨index, ringComparison, comparisonEquation⟩ :=
     exists_component_equiv_atMaximal Source Component comparison.toRingEquiv maximal
-  refine ⟨index, { ringComparison with commutes' := ?_ }, comparisonEquation⟩
+  refine ⟨index, AlgEquiv.ofCommutes ringComparison ?_, comparisonEquation⟩
   intro scalar
   change ringComparison (algebraMap Base (Localization.AtPrime maximal) scalar) = _
   rw [IsScalarTower.algebraMap_apply Base Source (Localization.AtPrime maximal),

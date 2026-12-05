@@ -74,8 +74,8 @@ public theorem representationLAdicSheafHomMatrix_comp_scalarEnd_comp
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ' hρ') (c : ℤ_[ℓ]) :
     representationLAdicSheafHomMatrix B X x hρ hρ' (θ₁ ≫ LAdicSheaf.scalarEnd G c ≫ θ₂) =
       c • representationLAdicSheafHomMatrix B X x hρ hρ' (θ₁ ≫ θ₂) := by
-  refine Matrix.toLin'.injective (LinearMap.ext fun w => ?_)
-  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.smul_mulVec]
+  refine Matrix.mulVecLin_injective (LinearMap.ext fun w => ?_)
+  rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, Matrix.smul_mulVec]
   obtain ⟨v, rfl⟩ :=
     (representationLevelTrivialization B X x ρ hρ (Iso.refl _)).stalkEquiv.surjective w
   rw [← representationLevelTrivialization_stalkEquiv_stalkMap_of_hom,

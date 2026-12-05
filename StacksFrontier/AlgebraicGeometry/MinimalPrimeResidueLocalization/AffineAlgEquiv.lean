@@ -71,8 +71,8 @@ public noncomputable def normalizationSectionsAlgEquivIntegralClosurePiResidueFi
           Scheme.fromGenericPointResidueFields X ⁻¹ᵁ U))) := by
     rw [Scheme.Hom.fromNormalization_app (Scheme.fromGenericPointResidueFields X) hU,
       Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  refine AlgEquiv.ofRingEquiv (f :=
-    ((Scheme.Hom.normalizationObjIso (Scheme.fromGenericPointResidueFields X)
+  refine AlgEquiv.ofCommutes
+    (((Scheme.Hom.normalizationObjIso (Scheme.fromGenericPointResidueFields X)
         hU).commRingCatIsoToRingEquiv).trans
       (genericPreimageSectionsAlgEquivPiResidueField U).mapIntegralClosure.toRingEquiv)
     fun a ↦ ?_
@@ -102,10 +102,14 @@ public noncomputable def
     ((Scheme.normalization X hX).app U).hom.toAlgebra
   letI (η : {η : genericPoints X // η.val ∈ U}) : Algebra Γ(X, U) (X.residueField η.val.val) :=
     (X.evaluation U η.val.val η.property).hom.toAlgebra
+  let e := hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct
+  have he (a : Γ(X, U)) :
+      e (algebraMap Γ(X, U) _ a) = minimalPrimeResidueFieldProductHom Γ(X, U) a :=
+    e.commutes a
   letI : Algebra Γ(X, U) (minimalPrimeResidueFieldProduct Γ(X, U)) :=
     (minimalPrimeResidueFieldProductHom Γ(X, U)).toAlgebra
   (normalizationSectionsAlgEquivIntegralClosurePiResidueField hX U hU).trans
-    hU.genericPointResidueFieldsAlgEquivMinimalPrimeResidueFieldProduct.mapIntegralClosure
+    (AlgEquiv.ofCommutes (e : _ ≃+* _) he).mapIntegralClosure
 
 end AlgebraicGeometry
 

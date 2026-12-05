@@ -152,7 +152,7 @@ omit [Fintype ι] in
 theorem tensorCoordinate_tmul (j : ι) (m : M) (omega : Omega) :
     tensorCoordinate b j (m ⊗ₜ[D] omega) = b.repr omega j • m := by
   rw [tensorCoordinate]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.equivFinsuppOfBasisRight_apply_tmul, Finsupp.lapply_apply,
     Finsupp.mapRange_apply]
 
@@ -238,7 +238,7 @@ def Pair.ofHorizontalEquiv (P : Pair.{u, u, uI, u} p D Omega dx d) {N : Type u}
     funext x
     obtain ⟨m, rfl⟩ := e.surjective x
     have hc := coordOp_map p b P.isPAdicallyComplete P.nabla hN nablaN e.toLinearMap he
-    simp only [Function.comp_apply, LinearEquiv.coe_coe] at hc ⊢
+    simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap] at hc ⊢
     rw [hc, hc, hc, hc]
     exact congrArg e (congrFun hP m)
   isTopologicallyQuasiNilpotent := by

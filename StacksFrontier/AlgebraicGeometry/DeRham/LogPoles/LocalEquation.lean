@@ -146,7 +146,7 @@ private def conormalFunctional {t : R} (ht : t ∈ nonZeroDivisors R)
   have hnr : (equivSpanSingleton ht hker htI).symm (r • n) =
       r * (equivSpanSingleton ht hker htI).symm n := by
     rw [map_smul]; exact Algebra.smul_def _ _
-  simp only [LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_coe, hnr,
+  simp only [LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hnr,
     Algebra.linearMap_apply, map_mul, RingHom.mem_ker.1 hr, zero_mul]
 
 /-- The functional of `Stacks.LogPoles.conormalFunctional` takes the value `1` on the class of
@@ -283,10 +283,10 @@ theorem isSMulRegular_exteriorPower_kaehlerDifferential [Module.Flat B R']
   obtain ⟨e⟩ := nonempty_kaehlerDifferentialEquivBaseChange (A := A)
     (Module.Free.chooseBasis R Ω[R⁄B])
   refine IsSMulRegular.of_injective
-    ((ExteriorAlgebra.exteriorPowerBaseChange B R
-        (Ω[B⁄A] × (Module.Free.ChooseBasisIndex R Ω[R⁄B] → B)) p).symm.toLinearMap ∘ₗ
+    ((exteriorPower.baseChangeEquiv B (Ω[B⁄A] × (Module.Free.ChooseBasisIndex R Ω[R⁄B] → B))
+        R p).symm.toLinearMap ∘ₗ
       exteriorPower.map p e.toLinearMap) ?_ ?_
-  · exact (ExteriorAlgebra.exteriorPowerBaseChange B R _ p).symm.injective.comp
+  · exact (exteriorPower.baseChangeEquiv B _ R p).symm.injective.comp
       (exteriorPower.map_injective e.symm.toLinearMap (LinearMap.ext e.symm_apply_apply))
   · exact isSMulRegular_tensorProduct (R' := R') ht hsurj hker
       ↥(⋀[B]^p (Ω[B⁄A] × (Module.Free.ChooseBasisIndex R Ω[R⁄B] → B)))

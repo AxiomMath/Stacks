@@ -138,8 +138,9 @@ def upperShriekStdIsoFNewShriek
     ((comparison X).inverse.mapIso
       ((ObjectProperty.ι _).mapIso ((upperShriek (ftsHomSelf hf) (c f hf)).mapIso
           (dualizingQCohIso c 𝒦Y hK)) ≪≫
-        (ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso
-          (upperShriekObjIso c hpe hωS hf 𝒦X 𝒦Y).symm)))
+        (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB (A := X.Modules)
+            (SheafOfModules.isQuasicoherent X.ringCatSheaf))).mapIso
+          ((ObjectProperty.ι _).mapIso (upperShriekObjIso c hpe hωS hf 𝒦X 𝒦Y).symm)))
 
 attribute [local instance] stdMonoidal stdSymmetric stdMonoidalClosed in
 /-- **[Stacks, Tag 0AUE] part (3).** For `X` of finite type over the base and `ω_X^•` normalized

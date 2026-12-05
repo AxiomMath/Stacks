@@ -218,7 +218,7 @@ theorem levelTensorEquiv_transitionMap (hI : I.FG) {m k : ℕ} (hmk : m ≤ k)
       (AdicCompletion.transitionMap I _ hmk)).toAddMonoidHom)
     (G := ((TensorProduct.map (AdicCompletion.transitionMap I N hmk) LinearMap.id).comp
       (levelTensorEquiv I k N X hI).toLinearMap).toAddMonoidHom) (fun a x ↦ by
-      simp only [LinearMap.toAddMonoidHom_coe, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.toAddMonoidHom_coe, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Function.comp_apply, transitionMap_mk_eq, levelTensorEquiv_mk_tmul_of,
         TensorProduct.map_tmul, LinearMap.id_apply])
   exact DFunLike.congr_fun this y
@@ -317,7 +317,7 @@ theorem levelOneForms_differential (n : ℕ) (m : N) (b : R) :
       (formsLevelEquiv p A R δ N 1 n (Submodule.Quotient.mk (m ⊗ₜ[R]
         AdicCompletion.of (pAdicIdeal (A := R) p) _
           (dividedPowerOneForm A δ b)))) = _
-  rw [levelTensorEquiv_mk_tmul_of, LinearMap.lTensor_tmul, LinearEquiv.coe_coe,
+  rw [levelTensorEquiv_mk_tmul_of, LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap,
     dividedPowerOneForm_apply, LinearEquiv.apply_symm_apply]
   rfl
 
@@ -448,7 +448,7 @@ theorem formsLevelEquiv_wedgeMap (q n : ℕ) (w : ⋀[R]^q (dividedPowerDifferen
   induction t using TensorProduct.inductionOn with
   | tmul a e =>
     simp only [LinearMap.lTensor_tmul, TensorProduct.map_tmul, LinearMap.id_apply,
-      LinearEquiv.coe_coe, LinearMap.flip_apply, dividedPowerWedge_apply]
+      LinearEquiv.coe_toLinearMap, LinearMap.flip_apply, dividedPowerWedge_apply]
   | add a b ha hb => simp only [map_add, ha, hb]
 
 /-- **The level `pⁿ` of the completed de Rham differential of `∇` is the extension of `∇_n` to the
@@ -494,7 +494,7 @@ theorem formsLevelEquiv_levelDifferential (q n : ℕ)
           (Submodule.Quotient.mk (m ⊗ₜ AdicCompletion.of _ _ w)) =
           Submodule.Quotient.mk m ⊗ₜ w := levelTensorEquiv_mk_tmul_of _ _ _ _ _ m w
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-        LinearEquiv.coe_coe, AddEquiv.coe_toAddMonoidHom, e1, e2, map_add,
+        LinearEquiv.coe_toLinearMap, AddEquiv.coe_toAddMonoidHom, e1, e2, map_add,
         completedDividedPowerDeRham_of, levelTensorEquiv_mk_tmul_of, formsLevelEquiv_wedgeMap]
       refine Eq.trans ?_ ((levelExtended p A R δ N nabla S n).map_tmul q
         (Submodule.Quotient.mk m) w).symm

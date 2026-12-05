@@ -25,7 +25,6 @@ For a differential graded algebra `(A, d)` over a commutative ring `R`, the dual
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace Stacks.DifferentialGradedDual
 
 universe u
@@ -140,7 +139,7 @@ noncomputable def dualD (A : DGAlgebra R) (n : ℤ) : DualPiece A n →ₗ[R] Du
     apply AddMonoidHom.ext; intro x
     simp only [RingHom.id_apply, AddMonoidHom.zsmul_apply, AddMonoidHom.coe_comp,
       LinearMap.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe, DualPiece.smul_apply,
-      LinearEquiv.coe_coe, map_smul]
+      LinearEquiv.coe_toLinearMap, map_smul]
 
 /-- `(d f)(x) = (-1)^{n+1} f(d_A x)`. -/
 @[simp] theorem dualD_apply (A : DGAlgebra R) (n : ℤ) (f : DualPiece A n) (x : A.carrier (-(n +

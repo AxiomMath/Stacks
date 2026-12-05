@@ -446,7 +446,6 @@ end Shift
 
 section TensorSingle
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 open MonoidalCategory
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -601,8 +600,6 @@ theorem single_tlmHC_comm {R : Type u} [CommRing R] (N : ModuleCat.{max u v} R)
     rfl
   · exact (single_tlmHC_zsumm N C b.val.1 b.val.2 hi).eq_of_src _ _
 
-set_option maxHeartbeats 1000000 in
--- Identifying the total-complex components unfolds the lifted tensor structure.
 /-- The total complex of `single₀ N ⊗ C` is the degreewise tensor product `N ⊗ C`: in each degree
 the antidiagonal coproduct collapses onto its single nonzero summand. -/
 private def singleTensorObjIso {R : Type u} [CommRing R] (N : ModuleCat.{max u v} R)
@@ -1093,8 +1090,8 @@ end BoundedComparison
 
 section Construction
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A]
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 /-- The bounded-above derived extension-of-scalars functor is the restriction of any left
 derived functor of degreewise extension of scalars whose counit is invertible on
 bounded-above complexes of projectives. -/

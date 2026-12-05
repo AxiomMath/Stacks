@@ -32,12 +32,12 @@ and a bijection `ker d_A ≅ ker d_B` therefore base changes to a bijection.
 ## Implementation notes
 
 `LinearMap.baseChange` and `LinearMap.lTensor` are the same function
-(`LinearMap.baseChange_eq_ltensor`) but are not the same term, and the exactness and flatness
+(`LinearMap.baseChange_eq_lTensor`) but are not the same term, and the exactness and flatness
 API of Mathlib is stated for the second while the `T`-linearity needed here is carried only by
 the first.  Every statement below is therefore phrased with `LinearMap.baseChange`, and the
 bridge between the two is crossed once and for all in `NaiveCotangent.exact_baseChange`,
-`NaiveCotangent.exact_baseChange_of_flat`, `NaiveCotangent.surjective_baseChange` and
-`NaiveCotangent.injective_baseChange_of_flat`.
+`NaiveCotangent.exact_baseChange_of_flat` and `NaiveCotangent.injective_baseChange_of_flat`;
+surjectivity is Mathlib's `LinearMap.baseChange_surjective`.
 
 The compatibility squares are stated on elements rather than as identities of composites: the
 middle term of a composite through `NaiveCotangent.H₁` is the coercion of a submodule which is
@@ -66,11 +66,6 @@ section Linear
 variable {S : Type*} [CommRing S] (T : Type*) [CommRing T] [Algebra S T]
   {M N P : Type*} [AddCommGroup M] [Module S M] [AddCommGroup N] [Module S N]
   [AddCommGroup P] [Module S P]
-
-/-- The base change of a surjective linear map is surjective. -/
-theorem surjective_baseChange {g : N →ₗ[S] P} (hg : Function.Surjective g) :
-    Function.Surjective (LinearMap.baseChange T g) :=
-  LinearMap.lTensor_surjective T hg
 
 /-- **Right exactness of the tensor product**, in the `LinearMap.baseChange` spelling: a piece
 `M → N → P` which is exact and whose right-hand map is surjective stays exact after base
@@ -239,7 +234,7 @@ theorem IsQuasiIso.baseChange [Module.Flat S T] {f : ChainMap A B} (hf : IsQuasi
       (LinearMap.baseChange T (LinearMap.range A.d).mkQ)
       (LinearMap.baseChange T (LinearMap.range B.d).mkQ)
       (LinearMap.baseChange T f.onH₀)
-      (surjective_baseChange T (Submodule.mkQ_surjective _))
+      (LinearMap.baseChange_surjective T (Submodule.mkQ_surjective _))
       (ker_baseChange_mkQ T A) (ker_baseChange_mkQ T B)
       (baseChange_mkQ_comp_baseChange_f₀ T f) (bijective_baseChange T hf.2)
 

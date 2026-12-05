@@ -709,13 +709,12 @@ omit [CharZero F] hA hB hC in
 theorem splits_globalSections_spec [Normal k L] (a : globalSections (spec k L)) :
     ((minpoly k a).map (algebraMap k L)).Splits := by
   let e : globalSections (spec k L) ≃ₐ[k] L :=
-    { (Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv with
-      commutes' := fun c ↦ by
-        change (Scheme.ΓSpecIso (.of L)).hom.hom
-          (((Scheme.ΓSpecIso (.of k)).inv ≫ (specStructure k L).appTop).hom c) = algebraMap k L c
-        rw [← CommRingCat.comp_apply, Category.assoc, Scheme.ΓSpecIso_naturality,
-          Iso.inv_hom_id_assoc]
-        rfl }
+    AlgEquiv.ofCommutes (Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv fun c ↦ by
+      change (Scheme.ΓSpecIso (.of L)).hom.hom
+        (((Scheme.ΓSpecIso (.of k)).inv ≫ (specStructure k L).appTop).hom c) = algebraMap k L c
+      rw [← CommRingCat.comp_apply, Category.assoc, Scheme.ΓSpecIso_naturality,
+        Iso.inv_hom_id_assoc]
+      rfl
   rw [← minpoly.algEquiv_eq e a]
   exact Normal.splits inferInstance (e a)
 
@@ -966,7 +965,8 @@ theorem splitH0_bijective [CharZero F] (hA : W.PoincareDuality) (hB : W.Kunneth)
         W.splitMap hX L ∘ₗ T.toLinearMap := by
       refine TensorProduct.ext' fun b a ↦ ?_
       simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, AlgHom.toLinearMap_apply,
-        splitH0_tmul, LinearEquiv.coe_coe, T, LinearEquiv.trans_apply, TensorProduct.comm_tmul,
+        splitH0_tmul, LinearEquiv.coe_toLinearMap, T, LinearEquiv.trans_apply,
+        TensorProduct.comm_tmul,
         TensorProduct.congr_tmul, splitMap_tmul]
       funext σ
       simp only [LinearMap.pi_apply, LinearMap.comp_apply, LinearMap.proj_apply,

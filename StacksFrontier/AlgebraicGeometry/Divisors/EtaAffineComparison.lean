@@ -550,7 +550,7 @@ public theorem idealPowerSectionsMap_succ (I : SheafOfModules.{u} Oₓ) (ι : I 
     idealPowerSectionsMap X I ι M V g hg n
         (((sectionsFunctor X V).map (idealPowerIncl X I ι n M)).hom z) =
       idealPowerSectionsMap X I ι M V g hg (n + 1) z := by
-  dsimp only [idealPowerSectionsMap, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  dsimp only [idealPowerSectionsMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   -- In the goal the transition equivalence sits behind its linear-map coercion, which
   -- `integerLinearEquiv_succ` does not see; that step is done in its own statement instead.
   have hinner :

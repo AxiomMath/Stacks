@@ -254,8 +254,8 @@ theorem isSheaf_sqZeroExtPresheaf {X : TopCat.{u}} {R : (Opens (X : Type u))ᵒ�
   obtain ⟨r, hr, hrU⟩ := hR.isSheafUniqueGluing U _ hcR
   obtain ⟨m, hm, hmU⟩ := hM.isSheafUniqueGluing U _ hcM
   refine ⟨sqZeroExtMk r m, fun i => sqZeroExt_ext ?_ ?_, ?_⟩
-  · exact (congrArg (R.map (Opens.leSupr U i).op) (sqZeroExtFst_mk r m)).trans (hr i)
-  · exact (congrArg (M.presheaf.map (Opens.leSupr U i).op) (sqZeroExtSnd_mk r m)).trans (hm i)
+  · exact (congrArg (R.map (Opens.leISup U i).op) (sqZeroExtFst_mk r m)).trans (hr i)
+  · exact (congrArg (M.presheaf.map (Opens.leISup U i).op) (sqZeroExtSnd_mk r m)).trans (hm i)
   · intro s hs
     refine sqZeroExt_ext ?_ ?_
     · exact (hrU _ fun i => congrArg sqZeroExtFst (hs i)).trans (sqZeroExtFst_mk r m).symm

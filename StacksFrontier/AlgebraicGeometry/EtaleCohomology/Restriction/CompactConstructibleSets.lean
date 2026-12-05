@@ -51,8 +51,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- A sheaf of sets on the small étale site of `X` presented as a coequalizer of two maps between
 finite coproducts of sheaves represented by quasi-compact quasi-separated étale objects is
 finitely presentable, provided every such object has a cofinal system of finite coverings with

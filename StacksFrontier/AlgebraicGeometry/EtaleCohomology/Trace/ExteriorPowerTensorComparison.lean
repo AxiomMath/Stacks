@@ -123,7 +123,8 @@ public theorem exteriorTensorMap_comp (A : Matrix (Fin r) (Fin r) R) :
       exteriorPower.map k (Matrix.toLin' A) ∘ₗ exteriorTensorMap R r k := by
   refine (Pi.basisFun R (Fin (r ^ k))).ext fun I => ?_
   rw [Pi.basisFun_apply, LinearMap.comp_apply, LinearMap.comp_apply, exteriorTensorMap_single,
-    exteriorPower.map_apply_ιMulti, Matrix.toLin'_apply, Matrix.mulVec_single_one]
+    exteriorPower.map_apply_ιMulti, Matrix.toLin'_apply' (kronPowMatrix A k),
+    Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
   -- the left side
   have hL : exteriorTensorMap R r k ((kronPowMatrix A k).col I) =
       ∑ J, kronPowMatrix A k J I •
@@ -135,7 +136,7 @@ public theorem exteriorTensorMap_comp (A : Matrix (Fin r) (Fin r) R) :
   have hcol : ∀ t, Matrix.toLin' A (Pi.single (tensorIndexEquiv r k I t) (1 : R)) =
       ∑ a, A a (tensorIndexEquiv r k I t) • Pi.single a (1 : R) := by
     intro t
-    rw [Matrix.toLin'_apply, Matrix.mulVec_single_one]
+    rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
     ext b
     simp [Finset.sum_apply, Pi.single_apply]
   have hfun : (⇑(Matrix.toLin' A) ∘ fun t => Pi.single (tensorIndexEquiv r k I t) (1 : R)) =
@@ -161,7 +162,7 @@ public theorem exteriorProjection_mul_kronPowMatrix (A : Matrix (Fin r) (Fin r) 
     ((Pi.basisFun R (Fin r)).exteriorPower k)) (exteriorTensorMap_comp (k := k) A)
   rw [LinearMap.toMatrix_comp _ (Pi.basisFun R (Fin (r ^ k))), LinearMap.toMatrix_comp _
     ((Pi.basisFun R (Fin r)).exteriorPower k), LinearMap.toMatrix_eq_toMatrix',
-    LinearMap.toMatrix'_toLin'] at h
+    Matrix.toLin'_apply' (kronPowMatrix A k), Matrix.toMatrix'_mulVecLin] at h
   exact h
 
 /-- **`P Q = 1`.** -/

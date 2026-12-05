@@ -14,7 +14,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Surjectivity near a point of a map onto a module of finite type
 
@@ -229,7 +228,6 @@ theorem freeUnderlyingPresheafLocallySurjective
     Presheaf.isLocallySurjective_toSheafify' (J := JV) (P := Limits.colimit Dpre)
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_of_isLocallyInjective_fac JV _ hfac
 
-set_option backward.isDefEq.respectTransparency true in
 /-- In a category of presheaves of abelian groups, the `W`-component of an element of a finite
 biproduct is the sum of the injections of its projections. -/
 theorem biproduct_decode {C : Type*} [Category C]
@@ -290,7 +288,7 @@ theorem unitHom_app_smul {F : SheafOfModules.{u} R}
       = r • ((F.val.presheaf.map (homOfLE hV'V).op) (s j)) := by
   have hval : ((SheafOfModules.forget (R.over V)).map ((F.over V).unitHomEquiv.symm (gs.s j)))
       = (F.over V).val.unitHomEquiv.symm (gs.s j) := by
-    simp only [SheafOfModules.unitHomEquiv, Equiv.symm_trans_apply]
+    simp only [SheafOfModules.unitHomEquiv]
     rfl
   rw [hval]
   have hsval : (gs.s j).val (op (Over.mk (homOfLE hV'V)))
@@ -302,8 +300,6 @@ theorem unitHom_app_smul {F : SheafOfModules.{u} R}
   simp only [PresheafOfModules.unitHomEquiv, Equiv.coe_fn_symm_mk]
   rfl
 
-set_option maxHeartbeats 4000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- The composite of the canonical map from the presheaf coproduct of unit presheaves to the free
 module with `ψ`, applied to a section `a₁` of the coproduct over the slice object of `V' ≤ V`, is
 a linear combination `∑ a_j • (s_j|_{V'})` of the generators. -/
@@ -414,8 +410,6 @@ theorem combApp_decode {F : SheafOfModules.{u} R}
         have h1 := hact j (a j)
         rwa [NatTrans.comp_app, ConcreteCategory.comp_apply] at h1
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- For generating sections `gs` of `F.over V` with finite index set and their components `s` over
 `V`, every section of `F` over an open `U ≤ V` is, near each point of `U`, an `O`-linear
 combination of the restrictions of the `s j`. -/

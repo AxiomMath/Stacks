@@ -86,7 +86,7 @@ theorem extendOfFormallyEtale_algebraMap [Algebra.FormallyEtale S T] (d : Deriva
     (s : S) : extendOfFormallyEtale R S T d (algebraMap S T s) = d s := by
   change ((LinearMap.liftBaseChange T ((linearMapEquivDerivation R S).symm d)).comp
       (tensorKaehlerEquivOfFormallyEtale R S T).symm.toLinearMap) (D R T (algebraMap S T s)) = d s
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap, LinearMap.liftBaseChange_tmul, one_smul]
   exact congrArg (fun e : Derivation R S T ↦ e s)
     ((linearMapEquivDerivation R S).apply_symm_apply d)

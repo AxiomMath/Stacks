@@ -110,11 +110,11 @@ def natCastQuotientLift (M : ModuleCat.{u + 1} Λ) (x : M) (hx : (m : Λ) • x 
     obtain ⟨c, hc⟩ := hab
     rw [← sub_eq_zero, ← sub_smul, hc, Nat.cast_comm m c, mul_smul, hx, smul_zero])
   map_add' s t := by
-    induction s using Quotient.inductionOn'
-    induction t using Quotient.inductionOn'
+    induction s using Quotient.inductionOn
+    induction t using Quotient.inductionOn
     exact add_smul _ _ x
   map_smul' r s := by
-    induction s using Quotient.inductionOn'
+    induction s using Quotient.inductionOn
     exact mul_smul _ _ x
 
 /-- The map `Λ/mΛ ⟶ M` sends the class of `a` to `a • x`. -/

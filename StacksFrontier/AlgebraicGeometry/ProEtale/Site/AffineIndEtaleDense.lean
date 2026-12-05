@@ -486,7 +486,7 @@ theorem inclusion_isCoverDense [IsAffine S.obj] :
   have hmapE : (E.map (SmallProetale.inclusion B S.obj S.property)).map
       (BigProetaleOver.forget B S.obj S.property) = F := by
     apply PreZeroHypercover.ext rfl
-    all_goals simp [E, EObj, SmallProetale.inclusion, Over.forget]
+    all_goals simp [E, EObj, SmallProetale.inclusion]
   have hE : SmallProetale.IsCovering B S.obj S.property ⟨X, E⟩ := by
     change B.covering ⟨X.obj.left,
       (E.map (SmallProetale.inclusion B S.obj S.property)).map

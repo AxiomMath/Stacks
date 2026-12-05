@@ -244,11 +244,7 @@ theorem nonempty_tensor_residue_algEquiv
   let e : p.primesOver S ≃ MaximalSpectrum C :=
     (PrimeSpectrum.primesOverOrderIsoFiber R S p).toEquiv.trans
       IsArtinianRing.primeSpectrumEquivMaximalSpectrum
-  let ec : (S ⊗[R] p.ResidueField) ≃ₐ[S] C :=
-    { (Algebra.TensorProduct.comm R S p.ResidueField).toRingEquiv with
-      commutes' := fun s => by
-        change (Algebra.TensorProduct.comm R S p.ResidueField) (s ⊗ₜ[R] 1) = 1 ⊗ₜ[R] s
-        simp }
+  let ec : (S ⊗[R] p.ResidueField) ≃ₐ[S] C := Algebra.TensorProduct.commRight R S p.ResidueField
   let ek : ∀ q : p.primesOver S,
       (C ⧸ (e q).asIdeal) ≃ₐ[S] (q : Ideal S).ResidueField := fun q => by
     have : (PrimeSpectrum.primesOverOrderIsoFiber R S p q).asIdeal.IsMaximal :=
@@ -346,7 +342,7 @@ theorem nonempty_algEquiv_tensor_pi_residueField_minimalPrimes_of_isHenselizatio
     { __ := LinearEquiv.piCurry B (fun (p : minimalPrimes A) (q : p.val.primesOver B) =>
           (q : Ideal B).ResidueField)
       map_mul' := fun _ _ => rfl
-      commutes' := fun _ => rfl }
+      map_smul' := fun _ _ => rfl }
   exact ⟨(Algebra.TensorProduct.piRight A B B (fun p : minimalPrimes A => p.val.ResidueField)).trans
     ((AlgEquiv.piCongrRight ek).trans (ec.symm.trans
       (AlgEquiv.piCongrLeft B (fun q : minimalPrimes B => q.val.ResidueField) e)))⟩

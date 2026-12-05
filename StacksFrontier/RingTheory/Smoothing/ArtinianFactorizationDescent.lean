@@ -107,7 +107,7 @@ theorem hasSmoothFactorization_of_canBeResolved [IsLocalRing Λ]
   have hprime : (IsLocalRing.maximalIdeal Λ).IsPrime :=
     (IsLocalRing.maximalIdeal.isMaximal Λ).isPrime
   rw [← hprime.radical, Ideal.radical_le_radical_iff, hprime.radical,
-    Ideal.map_le_iff_le_comap, IsConcreteLE.not_le_iff_exists] at hnot
+    Ideal.map_le_iff_le_comap, not_le_iff_exists_mem_notMem] at hnot
   obtain ⟨c, hc, hcq⟩ := hnot
   have hunit : IsUnit ((IsScalarTower.toAlgHom R B Λ) c) :=
     IsLocalRing.notMem_maximalIdeal.mp hcq

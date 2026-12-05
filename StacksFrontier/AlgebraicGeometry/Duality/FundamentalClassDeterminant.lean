@@ -178,7 +178,7 @@ noncomputable def descOfSurjective (s : A →ₗ[R] B) (hs : Function.Surjective
 theorem descOfSurjective_apply (s : A →ₗ[R] B) (hs : Function.Surjective s) (Φ : A →ₗ[R] Z)
     (h : LinearMap.ker s ≤ LinearMap.ker Φ) (a : A) :
     descOfSurjective s hs Φ h (s a) = Φ a := by
-  rw [descOfSurjective, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [descOfSurjective, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivOfSurjective_symm_apply]
   rfl
 

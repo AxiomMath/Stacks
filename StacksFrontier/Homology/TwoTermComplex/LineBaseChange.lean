@@ -49,17 +49,18 @@ variable {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R
 
 /-- The base-change comparison of exterior algebras is natural in the module. -/
 theorem exteriorAlgebraBaseChange_comp_map (f : M →ₗ[R] N) :
-    (exteriorAlgebraBaseChange R A N).toAlgHom.comp (ExteriorAlgebra.map (f.baseChange A)) =
+    (ExteriorAlgebra.baseChangeEquiv R N A).symm.toAlgHom.comp
+        (ExteriorAlgebra.map (f.baseChange A)) =
       (Algebra.TensorProduct.map (AlgHom.id A A) (ExteriorAlgebra.map f)).comp
-        (exteriorAlgebraBaseChange R A M).toAlgHom := by
+        (ExteriorAlgebra.baseChangeEquiv R M A).symm.toAlgHom := by
   apply ExteriorAlgebra.hom_ext
   apply TensorProduct.AlgebraTensorModule.ext
   intro a m
   simp only [LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply,
     AlgHom.coe_comp, AlgEquiv.coe_toAlgHom]
   rw [TensorProduct.tmul_eq_smul_one_tmul a m, map_smul, map_smul, ExteriorAlgebra.map_apply_ι,
-    LinearMap.baseChange_tmul, map_smul, exteriorAlgebraBaseChange_ι,
-    map_smul, exteriorAlgebraBaseChange_ι, map_smul, Algebra.TensorProduct.map_tmul,
+    LinearMap.baseChange_tmul, map_smul, ExteriorAlgebra.baseChangeEquiv_symm_apply,
+    map_smul, ExteriorAlgebra.baseChangeEquiv_symm_apply, map_smul, Algebra.TensorProduct.map_tmul,
     ExteriorAlgebra.map_apply_ι]
   rfl
 
@@ -75,18 +76,18 @@ theorem baseChangeEquiv_comp_baseChange_map
   apply TensorProduct.AlgebraTensorModule.ext
   intro a x
   apply Subtype.ext
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.baseChange_tmul]
   rw [coe_baseChangeEquiv_tmul]
   change _ = ExteriorAlgebra.map (f.baseChange A) (baseChangeEquiv (R := R) (A := A) (M := M)
     (a ⊗ₜ[R] x) : ExteriorAlgebra A (A ⊗[R] M))
   rw [coe_baseChangeEquiv_tmul]
-  apply (exteriorAlgebraBaseChange R A N).injective
-  rw [AlgEquiv.apply_symm_apply]
-  have := congrArg (fun φ => φ ((exteriorAlgebraBaseChange R A M).symm (a ⊗ₜ[R] (x : _))))
+  apply (ExteriorAlgebra.baseChangeEquiv R N A).symm.injective
+  rw [AlgEquiv.symm_apply_apply]
+  have := congrArg (fun φ => φ (ExteriorAlgebra.baseChangeEquiv R M A (a ⊗ₜ[R] (x : _))))
     (exteriorAlgebraBaseChange_comp_map A f)
   simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_toAlgHom,
-    AlgEquiv.apply_symm_apply, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq] at this
+    AlgEquiv.symm_apply_apply, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq] at this
   rw [this]
   rfl
 
@@ -108,14 +109,9 @@ theorem one_tmul_algebraMap (r : R) :
 /-- **Transitivity of the base change of exterior algebras.** -/
 theorem exteriorAlgebraBaseChange_trans (w : ExteriorAlgebra R M) :
     ExteriorAlgebra.map (TensorProduct.AlgebraTensorModule.cancelBaseChange R A C C M).toLinearMap
-        ((exteriorAlgebraBaseChange A C (A ⊗[R] M)).symm ((1 : C) ⊗ₜ[A]
-          (exteriorAlgebraBaseChange R A M).symm ((1 : A) ⊗ₜ[R] w))) =
-      (exteriorAlgebraBaseChange R C M).symm ((1 : C) ⊗ₜ[R] w) := by
-  have hsymm (R' A' : Type u) [CommRing R'] [CommRing A'] [Algebra R' A'] (N : Type u)
-      [AddCommGroup N] [Module R' N] (n : N) :
-      (exteriorAlgebraBaseChange R' A' N).symm ((1 : A') ⊗ₜ[R'] ExteriorAlgebra.ι R' n) =
-        ExteriorAlgebra.ι A' ((1 : A') ⊗ₜ[R'] n) := by
-    rw [AlgEquiv.symm_apply_eq, exteriorAlgebraBaseChange_ι]
+        (ExteriorAlgebra.baseChangeEquiv A (A ⊗[R] M) C ((1 : C) ⊗ₜ[A]
+          ExteriorAlgebra.baseChangeEquiv R M A ((1 : A) ⊗ₜ[R] w))) =
+      ExteriorAlgebra.baseChangeEquiv R M C ((1 : C) ⊗ₜ[R] w) := by
   have hmul (R' A' : Type u) [CommRing R'] [CommRing A'] [Algebra R' A'] (E : Type u) [Ring E]
       [Algebra R' E] (a b : E) :
       ((1 : A') ⊗ₜ[R'] (a * b) : A' ⊗[R'] E) = ((1 : A') ⊗ₜ[R'] a) * ((1 : A') ⊗ₜ[R'] b) := by
@@ -126,9 +122,11 @@ theorem exteriorAlgebraBaseChange_trans (w : ExteriorAlgebra R M) :
       AlgHom.commutes, one_tmul_algebraMap, AlgEquiv.commutes,
       ← IsScalarTower.algebraMap_apply R A C]
   | ι m =>
-    rw [hsymm, hsymm, ExteriorAlgebra.map_apply_ι, hsymm]
+    rw [ExteriorAlgebra.baseChangeEquiv_apply, ExteriorAlgebra.baseChangeEquiv_apply,
+      ExteriorAlgebra.map_apply_ι, ExteriorAlgebra.baseChangeEquiv_apply]
     congr 1
-    rw [LinearEquiv.coe_coe, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, one_smul]
+    rw [LinearEquiv.coe_toLinearMap, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
+      one_smul]
   | mul a b ha hb => rw [hmul, map_mul, hmul, map_mul, map_mul, ha, hb, hmul, map_mul]
   | add a b ha hb => rw [TensorProduct.tmul_add, map_add, TensorProduct.tmul_add, map_add,
       map_add, ha, hb, TensorProduct.tmul_add, map_add]

@@ -84,7 +84,7 @@ namespace AlgebraicGeometry.Stack
 attribute [local implicit_reducible] BasedCategory.ofFunctor absoluteHilbertTargetProduct
   absoluteHilbertTargetProductProjection finiteHilbertCategory absoluteHilbertCategory
   absoluteHilbertProjection finiteHilbertProjection productCoverFunctor productSourceFunctor
-  CategoryTheory.Over.iteratedSliceBackward CategoryTheory.Over.homMk
+  CategoryTheory.Over.iteratedSliceBackward
   forgetToProduct forgetRelativeStructure forgetTarget
   CategoryTheory.TwoFibreProductOver.lift
 

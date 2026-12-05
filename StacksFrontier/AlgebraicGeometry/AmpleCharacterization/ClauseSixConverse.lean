@@ -467,7 +467,7 @@ theorem isAmple_of_iSup_range_twistHom_ideal [CompactSpace X]
     rw [hsup] at hle
     exact hg (hle Submodule.mem_top)
   obtain ⟨n, hn, m, hnot⟩ := hex
-  obtain ⟨w, hwmem, hwP⟩ := IsConcreteLE.not_le_iff_exists.mp hnot
+  obtain ⟨w, hwmem, hwP⟩ := not_le_iff_exists_mem_notMem.mp hnot
   obtain ⟨v, rfl⟩ := hwmem
   obtain ⟨σ, hσ⟩ := exists_twistUnitHom_eq L (n : ℤ) (twistHom L J (n : ℤ) m ≫ jj)
   have hvalue : Stacks.ModuleStalk.mapFun (twistUnitHom L (n : ℤ) σ) x v ∉

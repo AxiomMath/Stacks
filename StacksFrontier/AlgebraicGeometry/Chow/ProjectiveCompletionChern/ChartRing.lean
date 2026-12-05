@@ -205,7 +205,7 @@ theorem chartRingHom_chartT :
         ((Scheme.Modules.symmetricAlgebraGen X (module 𝒞)).val.app (op V)
           ((module 𝒞).presheaf.map (homOfLE le_top).op (sectionT 𝒞))))) = _
   rw [AffinePieces.symSectionRingEquiv_of_symmetricAlgebraGen, SymPow.symAlgMap_ι,
-    LinearEquiv.coe_coe, sectionsSplit_sectionT]
+    LinearEquiv.coe_toLinearMap, sectionsSplit_sectionT]
   rfl
 
 /-- `chartRingInv` sends the adjoined generator to `T`. -/

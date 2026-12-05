@@ -171,7 +171,7 @@ def tensorAlgEquiv (T : Over S) [IsAffine T.left] :
     letI := familyAlgebra X T
     (Γ(T.left, ⊤) ⊗[Γ(S, ⊤)] Γ(X.left, ⊤)) ≃ₐ[Γ(T.left, ⊤)] Γ(ambient X T, ⊤) :=
   letI := familyAlgebra X T
-  AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (tensorHom X T) (tensorHom_bijective X T))
+  AlgEquiv.ofCommutes (RingEquiv.ofBijective (tensorHom X T) (tensorHom_bijective X T))
     fun r => by
       change tensorHom X T (algebraMap _ _ r) = _
       rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,

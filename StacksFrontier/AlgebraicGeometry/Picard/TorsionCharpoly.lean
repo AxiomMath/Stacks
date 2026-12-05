@@ -189,9 +189,9 @@ theorem levelMatrix_map_castHom (N : ℕ)
     congr 3
     funext i
     simp only [A', Matrix.mulVec, dotProduct, Matrix.map_apply, map_sum, scaleEmb_mul]
-  apply Matrix.toLin'.injective
+  apply Matrix.mulVecLin_injective
   refine LinearMap.ext fun y => ?_
-  rw [Matrix.toLin'_apply, Matrix.toLin'_apply]
+  rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply]
   have := LinearMap.toMatrix_mulVec_repr b b (levelMap u n) (Φ y)
   rwa [hrepr, hrepr, LinearEquiv.symm_apply_apply, key, LinearEquiv.symm_apply_apply] at this
 

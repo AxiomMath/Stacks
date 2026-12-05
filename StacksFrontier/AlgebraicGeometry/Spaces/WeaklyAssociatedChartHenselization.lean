@@ -141,9 +141,9 @@ theorem isSepClosure_residueField (T : HenselizationTower R ksep) :
   refine ⟨IsSepClosed.of_ringEquiv T.strictHenselizationResidueEquiv.symm, ?_⟩
   exact Algebra.IsSeparable.of_algHom _ _
     (show ResidueField T.strictHenselization ≃ₐ[ResidueField R] ksep from
-      { T.strictHenselizationResidueEquiv.symm with
-        commutes' := fun r => T.strictHenselizationResidueEquiv.symm_apply_apply
-          (algebraMap (ResidueField R) ksep r) }).toAlgHom
+      AlgEquiv.ofCommutes T.strictHenselizationResidueEquiv.symm fun r =>
+        T.strictHenselizationResidueEquiv.symm_apply_apply
+          (algebraMap (ResidueField R) ksep r)).toAlgHom
 
 /-- The strict henselization in a chosen tower is a henselization of the base with residue
 field its own residue field.  This is the shape in which Stacks 0CTU consumes it. -/
@@ -253,7 +253,7 @@ theorem isWeaklyAssociatedPoint_restrictToChart_of_isWeaklyAssociatedPrime_of_is
   let e' : (chartHenselizationTower B S hS Z.obj W).strictHenselization ≃ₐ[
       ↥((chartScheme W.chart).presheaf.stalk (chartPoint B S hS Z.obj W))]
       ↥(etaleLocalRing B S hS Z.obj xbar) :=
-    { e with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes e fun _ => rfl
   let φ := TensorProduct.congr e'.toLinearEquiv
     (LinearEquiv.refl ↥((chartScheme W.chart).presheaf.stalk (chartPoint B S hS Z.obj W))
       ↥(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})

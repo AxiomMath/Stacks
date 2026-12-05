@@ -757,7 +757,7 @@ theorem isIso_completionFunctorOfComplex_map_completionUnitOfComplex_app
         ((completionUnitOfComplex X a).app E))).trans (Category.assoc _ _ _)))
     (IsIso.comp_isIso' (Iso.isIso_hom _) (IsIso.comp_isIso' hmid (Iso.isIso_inv _)))
 
-omit [HasWeakSheafify X.J CommRingCat.{u}]
+omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **[Stacks, Tag 099F] for a finite-type sheaf of ideals, from the map `K ⟶ 𝒪` of
 [Stacks, Tag 099E].** If `a : K ⟶ 𝒪` has the property that tag asserts — on every object `U`
@@ -787,7 +787,7 @@ theorem isRightAdjoint_ι_isDerivedComplete_of_isGlobalExtendedCech
     (fun Z hZ => isIso_completionUnitOfComplex_app_of_isDerivedComplete X I ha hI Z hZ)
     (fun E => isIso_completionFunctorOfComplex_map_completionUnitOfComplex_app X I ha hI E)
 
-omit [HasWeakSheafify X.J CommRingCat.{u}]
+omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **[Stacks, Tag 099F] at the tag's own hypothesis, from [Stacks, Tag 099E].** The same
 statement with Mathlib's categorical finite-type condition, which is the tag's, in place of the
@@ -803,7 +803,7 @@ theorem isRightAdjoint_ι_isDerivedComplete_of_exists_isGlobalExtendedCech
     (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteType I.toSheafOfModules
       inferInstance)
 
-omit [HasWeakSheafify X.J CommRingCat.{u}]
+omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : X.C, HasWeakSheafify (X.J.over V) CommRingCat.{u}] in
 /-- **The reduction recovers [Stacks, Tag 099B]**, and so is not vacuous: fed the witness which
 `AlgebraicGeometry.RingedSite.exists_isGlobalExtendedCech_idealOfGlobalSections` of

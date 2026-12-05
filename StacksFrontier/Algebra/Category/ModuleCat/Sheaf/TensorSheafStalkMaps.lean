@@ -151,7 +151,7 @@ theorem congr_map_apply {R M₁ M₂ N₁ N₂ P₁ P₂ Q₁ Q₂ : Type*} [Com
   have key : (TensorProduct.congr e₁' e₂').toLinearMap ∘ₗ TensorProduct.map φ₁ φ₂ =
       TensorProduct.map ψ₁ ψ₂ ∘ₗ (TensorProduct.congr e₁ e₂).toLinearMap :=
     TensorProduct.ext' fun m₁ m₂ => by
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.map_tmul,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.map_tmul,
         TensorProduct.congr_tmul, h₁, h₂]
   exact LinearMap.congr_fun key w
 
@@ -257,8 +257,10 @@ private theorem epi_of_surjective_stalkMapL {M N : SheafOfModules.{u}
 
 /-- The tensor product of two epimorphisms of sheaves of modules is an epimorphism. -/
 theorem epi_tensorHom (f : A ⟶ A') (g : B ⟶ B') [Epi f] [Epi g] : Epi (tensorHom f g) := by
-  have hf := (SheafOfModules.SymPresentation.epi_iff_surjective_stalkMapL f).1 inferInstance
-  have hg := (SheafOfModules.SymPresentation.epi_iff_surjective_stalkMapL g).1 inferInstance
+  have hf : ∀ x : ↥X, Function.Surjective (PresheafOfModules.stalkMapL x f.val) :=
+    (SheafOfModules.SymPresentation.epi_iff_surjective_stalkMapL f).1 inferInstance
+  have hg : ∀ x : ↥X, Function.Surjective (PresheafOfModules.stalkMapL x g.val) :=
+    (SheafOfModules.SymPresentation.epi_iff_surjective_stalkMapL g).1 inferInstance
   refine epi_of_surjective_stalkMapL (tensorHom f g) fun x t => ?_
   obtain ⟨w, hw⟩ := TensorProduct.map_surjective (hf x) (hg x)
     (PresheafOfModules.tensorSheafStalkEquiv Osharp A' B' x t)

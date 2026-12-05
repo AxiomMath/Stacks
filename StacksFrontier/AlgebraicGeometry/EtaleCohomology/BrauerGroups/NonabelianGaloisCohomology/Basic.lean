@@ -305,7 +305,7 @@ private theorem tensorGaloisAut_eq_of_agree (K : Type u) [Field K]
 private def matrixGaloisAut (K : Type u) [Field K] (Ksep : Type v)
     [Field Ksep] [Algebra K Ksep] (d : ℕ) (σ : Ksep ≃ₐ[K] Ksep) :
     Matrix (Fin d) (Fin d) Ksep ≃ₐ[K] Matrix (Fin d) (Fin d) Ksep :=
-  AlgEquiv.ofRingEquiv (f := σ.toRingEquiv.mapMatrix) (by
+  AlgEquiv.ofCommutes σ.toRingEquiv.mapMatrix (by
     intro c
     simp only [RingEquiv.mapMatrix_apply, Matrix.algebraMap_eq_diagonal]
     change (Matrix.diagonal ((algebraMap K (Fin d → Ksep)) c)).map
@@ -319,7 +319,7 @@ private def matrixGaloisAut (K : Type u) [Field K] (Ksep : Type v)
     (Ksep : Type v) [Field Ksep] [Algebra K Ksep] (d : ℕ)
     (σ : Ksep ≃ₐ[K] Ksep) (M : Matrix (Fin d) (Fin d) Ksep) :
     matrixGaloisAut K Ksep d σ M = M.map σ := by
-  simp [matrixGaloisAut, AlgEquiv.ofRingEquiv_apply, RingEquiv.mapMatrix_apply]
+  simp [matrixGaloisAut, AlgEquiv.ofCommutes_apply, RingEquiv.mapMatrix_apply]
 
 private theorem matrixGaloisAut_mul (K : Type u) [Field K] (Ksep : Type v)
     [Field Ksep] [Algebra K Ksep] (d : ℕ) (σ τ : Ksep ≃ₐ[K] Ksep) :
@@ -336,7 +336,7 @@ private theorem matrixGaloisAut_symm (K : Type u) [Field K] (Ksep : Type v)
   apply AlgEquiv.ext
   intro M
   ext i j
-  simp [matrixGaloisAut, AlgEquiv.ofRingEquiv_apply, RingEquiv.mapMatrix_apply]
+  simp [matrixGaloisAut, AlgEquiv.ofCommutes_apply, RingEquiv.mapMatrix_apply]
 
 private theorem matrixGaloisAut_mul_symm (K : Type u) [Field K]
     (Ksep : Type v) [Field Ksep] [Algebra K Ksep] (d : ℕ)
@@ -438,7 +438,7 @@ private def splitTransportAlgAut (K : Type u) [Field K] (Ksep : Type v)
     (d : ℕ) (e : (Ksep ⊗[K] A) ≃ₐ[Ksep] Matrix (Fin d) (Fin d) Ksep)
     (σ : Ksep ≃ₐ[K] Ksep) :
     Matrix (Fin d) (Fin d) Ksep ≃ₐ[Ksep] Matrix (Fin d) (Fin d) Ksep :=
-  AlgEquiv.ofRingEquiv (f := (splitTransportAut K Ksep A d e σ).toRingEquiv)
+  AlgEquiv.ofCommutes (splitTransportAut K Ksep A d e σ).toRingEquiv
     (splitTransportAut_algebraMap K Ksep A d e σ)
 
 private theorem splitTransportAut_cocycle (K : Type u) [Field K]

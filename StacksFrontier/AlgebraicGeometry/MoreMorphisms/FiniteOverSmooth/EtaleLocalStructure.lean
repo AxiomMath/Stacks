@@ -233,7 +233,7 @@ theorem exists_finite_over_smooth_geometricallyIntegral_of_statement057J
     have he : ∀ c : k, algebraMap k KT c = eTop (algebraMap k K₀ c) := fun c ↦
       congrArg (fun j : CommRingCat.of k ⟶ CommRingCat.of KT ↦ j.hom c) hfield
     let : PurelyTranscendental k KT :=
-      (AlgEquiv.ofRingEquiv (f := eTop) fun z ↦ (he z).symm).purelyTranscendental
+      (AlgEquiv.ofCommutes eTop fun z ↦ (he z).symm).purelyTranscendental
     exact geometricallyConnected_of_connectedSpace_of_algebraicClosure_eq_bot gT pT
       (IsAlgClosedIn.of_purelyTranscendental k KT)
   have hGI : GeometricallyIrreducible (T.ι ≫ h.fiberToSpecResidueField a) := by

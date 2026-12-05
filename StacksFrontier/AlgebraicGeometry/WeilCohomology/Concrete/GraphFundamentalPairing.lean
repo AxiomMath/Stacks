@@ -546,7 +546,7 @@ theorem corrEquivCorrespondence_tensorCorr_graph_diagonal :
   refine (corrEquivCorrespondence_tensor k (canonicalDiagonalClassFamily k) X.obj.hom Y.obj.hom
     Y.obj.hom Y.obj.hom (canonicalDiagonalClassFamily_isoInvariant k) hX hY hY hY hXY hYY 0 0
     _ _).trans ?_
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [graphCorrespondenceSP, LinearEquiv.apply_symm_apply,
     corrEquivCorrespondence_graphCorr, corrEquivCorrespondence_correspondenceDiagonal Y hY,
     graphCorrespondence,
@@ -570,7 +570,7 @@ theorem corrEquivCorrespondence_tensorCorr_diagonal_transpose :
   refine (corrEquivCorrespondence_tensor k (canonicalDiagonalClassFamily k) X.obj.hom Y.obj.hom
     X.obj.hom X.obj.hom (canonicalDiagonalClassFamily_isoInvariant k) hX hY hX hX hXY hXX 0
     ((d : ℤ) - e) _ _).trans ?_
-  simp only [LinearEquiv.coe_coe]
+  simp only [LinearEquiv.coe_toLinearMap]
   rw [corrEquivCorrespondence_correspondenceDiagonal X hX, transposeGraphCorrespondenceSP,
     LinearEquiv.apply_symm_apply, corrEquivCorrespondence_transposeGraphCorr _ _ hX hY,
     tensorBlock_closedSubscheme k _ _ _ _ hX hY hX hX 0 ((d : ℤ) - e) _ _

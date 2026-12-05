@@ -142,7 +142,7 @@ lemma isKoszulRegular_of_isUnit_apply (f : Fin r → R) (i : Fin r)
       refine Submodule.Quotient.subsingleton_iff.mpr ?_
       rw [← Submodule.ideal_span_singleton_smul, Ideal.span_singleton_eq_top.mpr hgu,
         Submodule.top_smul]
-    rw [RingTheory.Sequence.isWeaklyRegular_iff_Fin]
+    rw [RingTheory.Sequence.isWeaklyRegular_iff_fin]
     exact fun _ a b _ => Subsingleton.elim a b
   exact (Koszul.regularity_of_generators_of_eq_span_range (Jid f) f rfl).2.2
     ⟨g, hspan, (Koszul.isKoszulRegularOn_self_iff g).mp

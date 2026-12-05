@@ -108,8 +108,8 @@ theorem finiteType_of_isPushout_specialFiber
     rw [e₁.apply_symm_apply]
   have hftP : Algebra.FiniteType (A ⧸ I) P :=
     Algebra.FiniteType.of_restrictScalars_finiteType k (A ⧸ I) P
-  refine Algebra.FiniteType.equiv hftP (AlgEquiv.ofRingEquiv
-    (f := (RingHom.quotientKerEquivOfSurjective hsurjQ).symm.trans
+  refine Algebra.FiniteType.equiv hftP (AlgEquiv.ofCommutes
+    ((RingHom.quotientKerEquivOfSurjective hsurjQ).symm.trans
       (Ideal.quotEquivOfEq hkerQ)) fun r => ?_)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective r
   have hx : (RingHom.quotientKerEquivOfSurjective hsurjQ)

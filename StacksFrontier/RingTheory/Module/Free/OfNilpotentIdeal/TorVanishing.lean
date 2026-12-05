@@ -221,7 +221,8 @@ theorem rTensor_mapRange_injective {ι : Type*} {A B : Type*}
     intro p m
     apply Finsupp.ext
     intro i
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap,
       LinearMap.rTensor_tmul, heB, heA, TensorProduct.finsuppLeft_apply_tmul,
       TensorProduct.finsuppLeft_apply_tmul]
     simp only [Finsupp.mapRange.linearMap_apply]

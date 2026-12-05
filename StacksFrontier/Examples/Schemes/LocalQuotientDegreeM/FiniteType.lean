@@ -135,7 +135,7 @@ public lemma locallyGenerated_off_line {V W : Opens (PrimeSpectrum.Top Poly)} (h
     ∃ (V' : Opens (PrimeSpectrum.Top Poly)) (hV' : V' ≤ V), q ∈ V' ∧
       ∃ c : Plane.ringCatSheaf.obj.obj (op V'),
         Fres hV' t = toSect c • Fres (hV'.trans hVW) h₀ := by
-  obtain ⟨u, hu, hu'⟩ := IsConcreteLE.not_le_iff_exists.mp hne
+  obtain ⟨u, hu, hu'⟩ := not_le_iff_exists_mem_notMem.mp hne
   exact ⟨V ⊓ basicOpen u, inf_le_left, Opens.mem_inf.mpr ⟨hq, hu'⟩, ofSect 0,
     Fres_eq_smul_of_coe _ _ t h₀ 0 fun hL => absurd hu (Opens.mem_inf.mp hL).2⟩
 

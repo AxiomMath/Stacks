@@ -307,7 +307,7 @@ theorem relativeDifferentialsMap_app_pullbackDifferentialsSectionsEquiv_symm
           (KaehlerDifferential.intEquivOfSurjective_D _ _ _ c).symm,
         absoluteDifferentialsSectionsEquiv_symm_D])
     (iA.baseChange Γ(X, U) Γ(Y, V) _ _ t)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at key
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at key
   rw [key, ← KaehlerDifferential.intEquivOfSurjective_mapBaseChange, LinearEquiv.symm_apply_apply]
 
 /-- **The canonical map `f^*Ω^q_{X/ℤ} ⟶ Ω^q_{Y/ℤ}` on an affine chart**, read through the

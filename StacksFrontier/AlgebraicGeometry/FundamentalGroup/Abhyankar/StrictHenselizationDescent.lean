@@ -75,7 +75,8 @@ def awayTensorEquiv :
   let Gφa : Tφ →ₐ[Localization.Away φ] T ⊗[R] B :=
     { Gφ with commutes' := fun r ↦ RingHom.congr_fun hGφR r }
   let Gb : B →ₐ[Localization.Away φ] T ⊗[R] B :=
-    { (Algebra.TensorProduct.includeRight : B →ₐ[R] T ⊗[R] B) with commutes' := fun _ ↦ rfl }
+    { (Algebra.TensorProduct.includeRight : B →ₐ[R] T ⊗[R] B).toRingHom with
+      commutes' := fun _ ↦ rfl }
   let G : C →ₐ[Localization.Away φ] T ⊗[R] B :=
     Algebra.TensorProduct.lift Gφa Gb (fun _ _ ↦ Commute.all _ _)
   haveI : IsScalarTower R (Localization.Away φ) (T ⊗[R] B) :=

@@ -243,7 +243,7 @@ private noncomputable def shrinkComplex {A : Type u} [CommRing A]
     have h := congrArg (fun g : P.X i ⟶ P.X k => g.hom
       (Shrink.linearEquiv A (P.X i) x)) (P.d_comp_d i j k)
     simpa only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, ModuleCat.hom_zero,
+      LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, ModuleCat.hom_zero,
       LinearMap.zero_apply, map_zero] using h
 
 /-- The universe lift of the termwise shrinking of a complex of small modules is the complex. -/

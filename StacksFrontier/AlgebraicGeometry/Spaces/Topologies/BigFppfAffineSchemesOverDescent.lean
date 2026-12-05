@@ -72,8 +72,8 @@ theorem globalFunctionsSchemeSpaceIso_naturality {V W : BigFppfOver B S hS} (g :
         (globalFunctionsMap B S hS ((schemeSpaceFunctor B S hS).map g) s)) =
     (chartPresheaf B S hS (yoneda.obj W)).map
       (CostructuredArrow.homMk (S := yoneda) (T := yoneda.obj W)
-        (f := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
-        (f' := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op
+        (f' := CostructuredArrow.mk (𝟙 (yoneda.obj V) ≫ yoneda.map g))
+        (f := CostructuredArrow.mk (𝟙 (yoneda.obj W))) g (by simp)).op
       (chartFunctionsYonedaEquiv B S hS W
         ((globalFunctionsChartEquiv B S hS ((schemeSpaceFunctor B S hS).obj W)).val s))
   exact (congrArg (chartFunctionsYonedaEquiv B S hS V)

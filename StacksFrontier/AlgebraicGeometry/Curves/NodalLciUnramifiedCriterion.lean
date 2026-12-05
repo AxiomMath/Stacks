@@ -119,7 +119,7 @@ noncomputable def subschemeResidueFieldAlgEquiv
     (f.residueFieldMap (I.subschemeι.base z)).hom.toAlgebra
   letI : Algebra (S.residueField ((I.subschemeι ≫ f).base z)) (I.subscheme.residueField z) :=
     ((I.subschemeι ≫ f).residueFieldMap z).hom.toAlgebra
-  AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _
+  AlgEquiv.ofCommutes (RingEquiv.ofBijective _
       (Scheme.Hom.bijective_residueFieldMap I.subschemeι z)) fun a => by
     change (I.subschemeι.residueFieldMap z).hom
         ((f.residueFieldMap (I.subschemeι.base z)).hom a) =

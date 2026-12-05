@@ -122,9 +122,8 @@ theorem relativeDimension_comp_closedImmersion {X Z S : Scheme.{u}} (δ : Dimens
     rw [Scheme.residueFieldMap_comp]
     rfl
   let e : X.residueField (i.base z) ≃ₐ[S.residueField (p.base (i.base z))] Z.residueField z :=
-    { __ := RingEquiv.ofBijective (i.residueFieldMap z).hom
-        (bijective_residueFieldMap_of_isClosedImmersion i z)
-      commutes' := hcm }
+    .ofCommutes (RingEquiv.ofBijective (i.residueFieldMap z).hom
+      (bijective_residueFieldMap_of_isClosedImmersion i z)) hcm
   change δ (p.base (i.base z)) +
       (Cardinal.toNat (Algebra.trdeg (S.residueField (p.base (i.base z)))
         (Z.residueField z)) : ℤ) =

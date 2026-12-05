@@ -116,8 +116,8 @@ def adicCompletionRingEquivSelf {R : Type*} [CommRing R] (I : Ideal R) [IsAdicCo
 def adicCompletionAlgEquivSelf (k : Type*) [CommRing k] {R : Type*} [CommRing R]
     [Algebra k R] (I : Ideal R) [IsAdicComplete I R] :
     AdicCompletion I R ≃ₐ[k] R :=
-  (AlgEquiv.ofRingEquiv
-    (f := RingEquiv.ofBijective (algebraMap R (AdicCompletion I R))
+  (AlgEquiv.ofCommutes
+    (RingEquiv.ofBijective (algebraMap R (AdicCompletion I R))
       (AdicCompletion.of_bijective I R))
     (fun _ => rfl)).symm
 
@@ -204,7 +204,7 @@ theorem hasMulticrossCompletion_of_ringEquiv {X : Scheme.{u}}
     (stalkCoeffHom k (X ↘ Spec (CommRingCat.of k)) x).toAlgebra
   let := isAdicComplete_stalk_of_ringEquiv x σ hA
   exact ⟨(adicCompletionAlgEquivSelf k (maximalIdeal (X.presheaf.stalk x))).trans
-    ((AlgEquiv.ofRingEquiv (f := σ) hσ).trans e)⟩
+    ((AlgEquiv.ofCommutes σ hσ).trans e)⟩
 
 /-- The content of `HasMulticrossCompletion` as a bare ring isomorphism of the local ring at `x`
 with the multicross ring, available whenever that local ring is complete. -/

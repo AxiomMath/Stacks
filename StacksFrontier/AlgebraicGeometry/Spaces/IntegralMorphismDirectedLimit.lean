@@ -104,7 +104,7 @@ def integralFiniteSystemOfIsIntegralHom (f : X ⟶ Y) (hX : IsAlgebraicSpace B S
       exists_isColimit_pushforwardAlgebra_of_isIntegralHom B S hS f hX hY hf hYqc hYqs
     let Ya : AlgebraicSpaces B S hS := ⟨Y, hY⟩
     let fa : (⟨X, hX⟩ : AlgebraicSpaces B S hS) ⟶ Ya := ObjectProperty.homMk f
-    have : IsFiltered I := isFiltered_of_directed_le_nonempty I
+    have : IsFiltered I := inferInstance
     have : IsConnected I := IsFiltered.isConnected I
     have := isIso_toRelativeSpecPoints B S hS (f := fa) (isAffineHom_of_isIntegralHom f hf)
     have hspec : ∀ i : I,

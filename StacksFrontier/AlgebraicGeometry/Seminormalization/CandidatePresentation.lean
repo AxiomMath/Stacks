@@ -178,11 +178,9 @@ theorem exists_seminormalizationIndex_algEquiv (A C : Type u) [CommRing A] [Comm
   obtain ⟨n, I, e, hI⟩ := (Algebra.FinitePresentation.iff (R := A) (A := C)).mp hfp
   let P : Algebra.FinitelyPresentedAlgebraPresentation A := ⟨n, I, hI⟩
   let eP : P.algebra ≃ₐ[A] C :=
-    { toRingEquiv := e.toRingEquiv
-      commutes' := by
-        intro a
-        change e.toRingEquiv (algebraMap A (MvPolynomial (Fin n) A ⧸ I) a) = algebraMap A C a
-        exact e.commutes a }
+    .ofCommutes e.toRingEquiv fun a ↦ by
+      change e.toRingEquiv (algebraMap A (MvPolynomial (Fin n) A ⧸ I) a) = algebraMap A C a
+      exact e.commutes a
   exact ⟨⟨⟨P, universalHomeomorphism_specMap_of_algEquiv eP.symm huh,
     isIso_residueFieldMap_specMap_of_algEquiv eP.symm hres⟩, eP⟩⟩
 

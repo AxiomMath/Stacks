@@ -54,8 +54,8 @@ private theorem picardRelationMap_eq_zero_iff (T : NumericalType)
     picardRelationMap T v = 0 ↔ ∀ j, ∑ i, T.intersection i j * v i = 0 := by
   rw [funext_iff]
   refine forall_congr' fun j => ?_
-  simpa [picardRelationMap, picardRelationMatrix, Matrix.toLin'_apply,
-    Matrix.mulVec_apply, dotProduct] using scaled_intersection_sum_eq_zero_iff T j v
+  simpa [picardRelationMap, picardRelationMatrix, Matrix.mulVec_apply, dotProduct] using
+    scaled_intersection_sum_eq_zero_iff T j v
 
 private theorem multiplicity_mem_picardRelationMap_ker (T : NumericalType) :
     (fun i => T.multiplicity i) ∈ LinearMap.ker (picardRelationMap T) := by

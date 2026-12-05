@@ -113,14 +113,14 @@ def homeoTransposeEquiv :
   toFun := homeoTranspose i hi 𝒢
   invFun := homeoUntranspose i hi 𝒢
   left_inv c := by
-    ext W x
+    ext ⟨W⟩ x
     change 𝒢.map _ (c.app _ (X'.presheaf.map _ x)) = c.app (op W) x
     rw [← ConcreteCategory.comp_apply (X'.presheaf.map _), c.naturality,
       ConcreteCategory.comp_apply]
     change 𝒢.map _ (𝒢.map _ (c.app (op W) x)) = c.app (op W) x
     rw [presheaf_map_map_apply, presheaf_map_endo]
   right_inv a := by
-    ext V x
+    ext ⟨V⟩ x
     change 𝒢.map _ (a.app _ (X'.presheaf.map _ x)) = a.app (op V) x
     rw [← ConcreteCategory.comp_apply (X'.presheaf.map _)]
     change 𝒢.map _ ((((TopCat.Presheaf.pushforward CommRingCat.{u} (thickeningHomeo i hi).inv).obj
@@ -162,7 +162,7 @@ theorem ringedSpaceHom_ext_of_app {A B : RingedSpace.{u, u}} {α β : A ⟶ B}
   change ba = bb at hb
   subst hb
   have hc : ca = cb := by
-    ext W y
+    ext ⟨W⟩ y
     refine (h W y).trans ?_
     rw [show (homOfLE (le_refl ((Opens.map ba).obj W))).op = 𝟙 _ from rfl, A.presheaf.map_id]
     rfl
@@ -780,7 +780,7 @@ theorem liftMor_comorphOf (φ : D.cube.X₂' ⟶ D.cube.X₁') (hb : φ.hom.base
 theorem comorphOf_liftMor (c : D.cube.X₁'.presheaf ⟶
       (TopCat.Presheaf.pushforward CommRingCat.{u} D.liftBase).obj D.cube.X₂'.presheaf)
     (hb : (D.liftMor c).hom.base = D.liftBase) : D.comorphOf (D.liftMor c) hb = c := by
-  ext W y
+  ext ⟨W⟩ y
   change (TopCat.Presheaf.pushforwardEq hb D.cube.X₂'.presheaf).hom.app (op W) (c.app (op W) y) =
     c.app (op W) y
   rw [TopCat.Presheaf.pushforwardEq_hom_app]

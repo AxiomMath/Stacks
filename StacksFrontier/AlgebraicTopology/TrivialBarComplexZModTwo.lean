@@ -210,7 +210,7 @@ def cosimplicialPInfty :
     (alternatingCofaceMapComplex 𝒜).obj V ⟶ (alternatingCofaceMapComplex 𝒜).obj V :=
   CochainComplex.ofHom (fun n => cosimplicialPInftyApp V n) (fun n => by
     rw [alternatingCofaceMapComplex_obj_d]
-    exact cosimplicialPInftyApp_comm V n)
+    exact (cosimplicialPInftyApp_comm V n).symm)
 
 /-- The components of the dual Dold–Kan projection. -/
 @[simp]
@@ -659,7 +659,7 @@ lemma objD_cosimplicialPInftyApp_genProj {M : 𝒜} (hM : (2 : ℤ) • 𝟙 M =
 nondegenerate simplices `(σ, …, σ)`; a morphism of complexes when `2 • 𝟙 M = 0`. -/
 def zeroDiffComplexToBar {M : 𝒜} (hM : (2 : ℤ) • 𝟙 M = 0) :
     zeroDiffComplex M ⟶ barCochainComplex M :=
-  CochainComplex.ofHom (fun n => genIncl M n) (fun i =>
+  CochainComplex.ofHom (fun n => genIncl M n) (fun i => Eq.symm <|
     (congrArg (genIncl M i ≫ ·) (alternatingCofaceMapComplex_obj_d (cochainCosimplicial M) i)).trans
       ((genIncl_objD hM i).trans zero_comp.symm))
 
@@ -668,7 +668,7 @@ projection, then evaluate at `(σ, …, σ)`; a morphism of complexes when `2 �
 def barToZeroDiffComplex {M : 𝒜} (hM : (2 : ℤ) • 𝟙 M = 0) :
     barCochainComplex M ⟶ zeroDiffComplex M :=
   CochainComplex.ofHom (fun n => cosimplicialPInftyApp (cochainCosimplicial M) n ≫ genProj M n)
-    (fun i => comp_zero.trans ((objD_cosimplicialPInftyApp_genProj hM i).symm.trans
+    (fun i => Eq.symm <| comp_zero.trans ((objD_cosimplicialPInftyApp_genProj hM i).symm.trans
       (congrArg (· ≫ (cosimplicialPInftyApp (cochainCosimplicial M) (i + 1) ≫ genProj M (i + 1)))
         (alternatingCofaceMapComplex_obj_d (cochainCosimplicial M) i).symm)))
 

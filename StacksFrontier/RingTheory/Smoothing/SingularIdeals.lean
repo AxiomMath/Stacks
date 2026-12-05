@@ -98,7 +98,7 @@ theorem exists_comp_eq_lsmul_of_eq_sum_jacobianMinor
       a = ∑ s ∈ Finset.powersetCard c (Finset.univ : Finset (Fin P.n)),
         aI s * P.lift (if h : s.card = c then P.jacobianMinor c hcm s h else 0)) :
     ∃ ψ : (Fin P.n → A) →ₗ[A] (Fin c → A),
-      ψ.comp (Matrix.toLin' (jacobianMatrix P c hcm)) =
+      ψ.comp (jacobianMatrix P c hcm).mulVecLin =
         LinearMap.lsmul A (Fin c → A) a := by
   rcases ha with ⟨aI, haI⟩
   have hmem : a ∈ maximalMinorsIdeal (jacobianMatrix P c hcm) := by
@@ -109,8 +109,8 @@ theorem exists_comp_eq_lsmul_of_eq_sum_jacobianMinor
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span
       ⟨s.orderEmbOfFin hsc, det_submatrix_orderEmbOfFin_jacobianMatrix P c hcm s hsc⟩)
   obtain ⟨B, hB⟩ := exists_matrix_of_mem_minorIdeal _ _ hmem
-  refine ⟨Matrix.toLin' B, ?_⟩
-  rw [← Matrix.toLin'_mul, hB]
+  refine ⟨B.mulVecLin, ?_⟩
+  rw [← Matrix.mulVecLin_mul, hB]
   ext x i
   simp
 
@@ -157,13 +157,13 @@ not the condition of 07ES"]
 theorem exists_pow_eq_sum_jacobianMinor_of_comp_eq_lsmul
     (P : Presentation R A) (a : A) (c : ℕ) (hcm : c ≤ P.m)
     (ψ : (Fin P.n → A) →ₗ[A] (Fin c → A))
-    (hψ : ψ.comp (Matrix.toLin' (jacobianMatrix P c hcm)) =
+    (hψ : ψ.comp (jacobianMatrix P c hcm).mulVecLin =
       LinearMap.lsmul A (Fin c → A) a) :
     ∃ aI : Finset (Fin P.n) → A,
       a ^ c = ∑ s ∈ Finset.powersetCard c (Finset.univ : Finset (Fin P.n)),
         aI s * P.lift (if h : s.card = c then P.jacobianMinor c hcm s h else 0) := by
   have hB : LinearMap.toMatrix' ψ * jacobianMatrix P c hcm = a • 1 := by
-    rw [← LinearMap.toMatrix'_toLin' (jacobianMatrix P c hcm), ← LinearMap.toMatrix'_comp, hψ]
+    rw [← Matrix.toMatrix'_mulVecLin (jacobianMatrix P c hcm), ← LinearMap.toMatrix'_comp, hψ]
     ext i j
     by_cases hij : i = j <;> simp [LinearMap.toMatrix'_apply, hij]
   exact exists_jacobianMinor_sum_of_mem_maximalMinorsIdeal P a c hcm

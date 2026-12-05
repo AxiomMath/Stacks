@@ -309,7 +309,7 @@ theorem pairingOverSpec_apply {d : ℕ} (hX : IsNonemptyEquidimensional (ofOver 
   refine congrArg (W.trace (ofOver k π hπ) d hX) ?_
   apply (W.twCoord (ofOver k π hπ) (2 * d) d).injective
   rw [twCoord_cupTw, LinearEquiv.apply_symm_apply]
-  simp only [LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
+  simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply]
   rfl
 
 /-- The Poincaré pairing is balanced over `H^0(Spec k')`: degree-zero classes are central. -/

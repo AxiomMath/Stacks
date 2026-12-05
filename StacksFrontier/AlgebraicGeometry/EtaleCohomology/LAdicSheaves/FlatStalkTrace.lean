@@ -293,11 +293,12 @@ theorem LAdicSheaf.exists_trace_rationalStalkEnd_of_flat
   refine ⟨A.trace, ?_, fun n => ?_⟩
   · change LinearMap.trace ℚ_[ℓ] _ ((LAdicSheaf.stalkEnd B X ℓ F a).baseChange ℚ_[ℓ]) = _
     rw [LinearMap.trace_baseChange, ← LinearMap.trace_conj' _ e,
-      ← Matrix.toLin'_toMatrix' (e.conj (LAdicSheaf.stalkEnd B X ℓ F a)), Matrix.trace_toLin'_eq]
+      ← LinearMap.mulVecLin_toMatrix' (e.conj (LAdicSheaf.stalkEnd B X ℓ F a)),
+      Matrix.trace_mulVecLin_eq]
     rfl
   · let b := LAdicSheaf.flatLevelBasis F s hF n
     have hconj : b.equivFun.conj (finiteLevelStalkEnd B X ℓ F a n).hom =
-        Matrix.toLin' (A.map (PadicInt.toZModPow (n + 1))) := by
+        (A.map (PadicInt.toZModPow (n + 1))).mulVecLin := by
       refine LinearMap.ext fun w => ?_
       obtain ⟨w', hw'⟩ : ∃ w' : Fin _ → ℤ_[ℓ], (fun i => PadicInt.toZModPow (n + 1) (w' i)) = w :=
         ⟨fun i => (ZMod.ringHom_surjective (PadicInt.toZModPow (n + 1)) (w i)).choose,
@@ -309,17 +310,18 @@ theorem LAdicSheaf.exists_trace_rationalStalkEnd_of_flat
         change T.equiv n (v.val n) i = _
         rw [← LAdicSheaf.LevelTrivialization.toZModPow_stalkEquiv T v n i]
         simp only [v, e, LinearEquiv.apply_symm_apply]
-      rw [LinearEquiv.conj_apply_apply, ← hv, LinearEquiv.symm_apply_apply, Matrix.toLin'_apply]
+      rw [LinearEquiv.conj_apply_apply, ← hv, LinearEquiv.symm_apply_apply, Matrix.mulVecLin_apply]
       funext i
       change T.equiv n ((LAdicSheaf.stalkEnd B X ℓ F a v).val n) i = _
       rw [← LAdicSheaf.LevelTrivialization.toZModPow_stalkEquiv,
-        show e (LAdicSheaf.stalkEnd B X ℓ F a v) = Matrix.toLin' A (e v) by
-          rw [Matrix.toLin'_toMatrix', LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply],
-        Matrix.toLin'_apply, RingHom.map_mulVec]
+        show e (LAdicSheaf.stalkEnd B X ℓ F a v) = A.mulVecLin (e v) by
+          rw [LinearMap.mulVecLin_toMatrix', LinearEquiv.conj_apply_apply,
+            LinearEquiv.symm_apply_apply],
+        Matrix.mulVecLin_apply, RingHom.map_mulVec]
       congr 1
       funext j
       exact LAdicSheaf.LevelTrivialization.toZModPow_stalkEquiv T v n j
-    rw [← LinearMap.trace_conj' _ b.equivFun, hconj, Matrix.trace_toLin'_eq]
+    rw [← LinearMap.trace_conj' _ b.equivFun, hconj, Matrix.trace_mulVecLin_eq]
     exact AddMonoidHom.map_trace (PadicInt.toZModPow (n + 1)) A
 
 /-- **The finite-level stalks of an ℓ-adic sheaf with flat levels are flat**: the stalk functor is

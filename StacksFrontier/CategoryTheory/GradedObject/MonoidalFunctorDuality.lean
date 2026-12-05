@@ -261,7 +261,8 @@ theorem isPerfPair_gradedTrace_gradedMonMul (M T : D) [MonObj M] [ExactPairing M
     have hsign : (s * q).negOnePow = 1 := Int.negOnePow_even _ (hs.mul_right q)
     have hφ : φ a = gradedMul G M T p s (-q) hpsq a e := rfl
     simp only [LinearMap.compr₂_apply, LinearMap.compl₁₂_apply, LinearEquiv.refl_apply,
-      LinearEquiv.coe_coe, hφ, gradedPairing_map, hε, G.map_comp, categoryOfGradedObjects_comp,
+      LinearEquiv.coe_toLinearMap, hφ, gradedPairing_map, hε, G.map_comp,
+      categoryOfGradedObjects_comp,
       ConcreteCategory.comp_apply, gradedTrace_apply, gradedMonMul_apply]
     rw [map_associator_gradedMul' M T M p s q (-q) (s + q) 0 hpsq rfl (neg_add_cancel q)
         (by omega),

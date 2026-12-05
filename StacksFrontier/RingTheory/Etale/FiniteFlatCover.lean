@@ -248,7 +248,7 @@ public theorem solution
     change θ.comp ((algebraMap S' B).comp (algebraMap R S')) = _
     rw [← RingHom.comp_assoc, hθdef, IsLocalization.lift_comp]
     exact (IsScalarTower.algebraMap_eq R S' q'.ResidueField).symm
-  let θₐ : B →ₐ[R] q'.ResidueField := AlgHom.mk θ fun r ↦ RingHom.congr_fun hθalg r
+  let θₐ : B →ₐ[R] q'.ResidueField := { θ with commutes' := fun r ↦ RingHom.congr_fun hθalg r }
   have hcomp : θₐ.comp φ = χ := by
     refine P.hom_ext ?_
     rw [AlgHom.comp_apply, hφx]

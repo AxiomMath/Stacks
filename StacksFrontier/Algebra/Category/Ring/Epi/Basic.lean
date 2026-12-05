@@ -253,8 +253,8 @@ private theorem ringHom_ext_of_isEpi {R S : Type*} [CommSemiring R] [Semiring S]
     [Algebra.IsEpi R S] {U : Type*} [CommSemiring U] {f g : S →+* U}
     (h : f.comp (algebraMap R S) = g.comp (algebraMap R S)) : f = g := by
   let _ : Algebra R U := (g.comp (algebraMap R S)).toAlgebra
-  let f' : S →ₐ[R] U := ⟨f, fun r ↦ (RingHom.congr_fun h r).trans rfl⟩
-  let g' : S →ₐ[R] U := ⟨g, fun _ ↦ rfl⟩
+  let f' : S →ₐ[R] U := { f with commutes' r := (RingHom.congr_fun h r).trans rfl }
+  let g' : S →ₐ[R] U := { g with commutes' _ := rfl }
   refine RingHom.ext fun s ↦ show f' s = g' s from ?_
   simpa only [Algebra.TensorProduct.lift_tmul, map_one, one_mul, mul_one] using
     (congrArg (Algebra.TensorProduct.lift f' g' fun _ _ ↦ Commute.all _ _)

@@ -56,7 +56,7 @@ public theorem piScalarRight_mulVec {A B : Type*} [CommRing A] [CommRing B] [Alg
   apply TensorProduct.AlgebraTensorModule.ext
   intro b x
   funext j
-  simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap,
     TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul,
     Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Algebra.smul_def,
     map_sum, map_mul, Finset.sum_mul, Matrix.map_apply]

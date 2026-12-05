@@ -195,7 +195,7 @@ theorem exists_genericCoord_eq [IsNormal X]
           X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes
             (Set.mem_univ Z.genericPoint)) (structStalkLinearEquiv X _ n) •
             (a • genericValue X L s) := by
-        rw [hTdef, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        rw [hTdef, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           genericStructStalkEquiv_stalkSpecializes]
         rfl
       rw [hcompat]

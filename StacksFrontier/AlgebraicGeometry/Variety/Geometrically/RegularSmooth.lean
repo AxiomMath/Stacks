@@ -113,7 +113,7 @@ private lemma formallySmooth_of_formallySmoothNAdic_of_essFiniteType
         intro z hz
         change e.symm (a z) = 0
         rw [show a z = 0 from hker (Ideal.pow_le_pow_right n.le_succ hz), map_zero]⟩
-  refine ⟨⟨g, RingHom.congr_fun hgk⟩, ?_⟩
+  refine ⟨{ g with commutes' := RingHom.congr_fun hgk }, ?_⟩
   ext z
   apply e.symm.injective
   change e.symm (φ (g z)) = e.symm (a z)
@@ -127,7 +127,7 @@ private lemma formallySmoothNAdic_of_formallySmooth
     RingHom.FormallySmoothNAdic.{u} (algebraMap k A) I := by
   intro B _ J hJ f ψ hcomm _
   let : Algebra k B := f.toAlgebra
-  let ψₐ : A →ₐ[k] B ⧸ J := ⟨ψ, RingHom.congr_fun hcomm⟩
+  let ψₐ : A →ₐ[k] B ⧸ J := { ψ with commutes' := RingHom.congr_fun hcomm }
   obtain ⟨g, hg⟩ := h.exists_lift J ⟨2, hJ⟩ ψₐ
   exact ⟨g.toRingHom, congrArg AlgHom.toRingHom hg, g.comp_algebraMap⟩
 

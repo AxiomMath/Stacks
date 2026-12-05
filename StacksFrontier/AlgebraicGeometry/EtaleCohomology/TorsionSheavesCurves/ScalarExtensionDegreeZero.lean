@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 public import Mathlib.FieldTheory.IsSepClosed
 import StacksFrontier.AlgebraicGeometry.EtaleCohomology.FlatSections
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.HenselianPairRestriction

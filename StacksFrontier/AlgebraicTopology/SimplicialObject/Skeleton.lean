@@ -7,6 +7,8 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Skeleton
 public import Mathlib.Data.Fintype.Lattice
 public import StacksFrontier.AlgebraicTopology.SimplicialObject.Coskeletal.Existence
 public import StacksFrontier.AlgebraicTopology.SimplicialObject.Split
+import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+import Mathlib.CategoryTheory.Limits.Types.Pushouts
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!

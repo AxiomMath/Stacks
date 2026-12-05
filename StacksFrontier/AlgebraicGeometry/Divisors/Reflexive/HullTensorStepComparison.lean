@@ -58,7 +58,6 @@ namespace Stacks.SheafOfModules
 attribute [local instance] monoidalCategoryPresheafOfModules symmetricCategoryPresheafOfModules
 
 attribute [local instance_reducible] TensorSheafification.structureSheaf
-  CategoryTheory.LocalizedMonoidal CategoryTheory.Localization.Monoidal.toMonoidalCategory
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (O : Cᵒᵖ ⥤ CommRingCat.{w})

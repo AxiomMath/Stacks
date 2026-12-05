@@ -119,10 +119,10 @@ theorem bijective_iff_forall_bijective_of_lof (F : DirectSum ι M →ₗ[R] Dire
     Function.Bijective F ↔ ∀ c, Function.Bijective (G c) := by
   have hF : F = DirectSum.lmap G ∘ₗ (directSumFibreEquiv (R := R) d).toLinearMap := by
     refine DirectSum.linearMap_ext R fun i => LinearMap.ext fun x => ?_
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, directSumFibreEquiv_lof,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, directSumFibreEquiv_lof,
       DirectSum.lmap_lof]
     exact hFG i x
-  rw [hF, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  rw [hF, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.Bijective.of_comp_iff _ (directSumFibreEquiv (R := R) d).bijective]
   exact ⟨fun h c => ⟨(DirectSum.lmap_injective G).1 h.1 c, (DirectSum.lmap_surjective G).1 h.2 c⟩,
     fun h => ⟨(DirectSum.lmap_injective G).2 fun c => (h c).1,
@@ -558,7 +558,7 @@ theorem bijective_hodgeKunnethMap_iff :
   let F := (hodgeBigradedEquiv P).toLinearMap ∘ₗ hodgeKunnethMap p q ∘ₗ
     (hodgeTensorBigradedEquiv X Y).symm.toLinearMap
   have hF : Function.Bijective (hodgeKunnethMap p q) ↔ Function.Bijective F := by
-    simp only [F, LinearMap.coe_comp, LinearEquiv.coe_coe]
+    simp only [F, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
     rw [Function.Bijective.of_comp_iff' (hodgeBigradedEquiv P).bijective,
       Function.Bijective.of_comp_iff _ (hodgeTensorBigradedEquiv X Y).symm.bijective]
   rw [hF]
@@ -567,7 +567,7 @@ theorem bijective_hodgeKunnethMap_iff :
   induction t using TensorProduct.inductionOn with
   | add t t' ht ht' => simp only [map_add, ht, ht']
   | tmul ξ ζ =>
-    simp only [F, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [F, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [hodgeKunnethBidegreeMap_lof_tmul, hodgeTensorBigradedEquiv_symm_lof_tmul]
     exact (congrArg (fun t => hodgeBigradedEquiv P (hodgeKunnethMap p q t))
       (congrArg₂ (TensorProduct.tmul k) (hodgeBigradedEquiv_symm_lof X ab ξ)

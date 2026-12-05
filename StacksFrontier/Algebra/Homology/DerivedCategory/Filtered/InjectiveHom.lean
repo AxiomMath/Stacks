@@ -1039,13 +1039,14 @@ precomposition with a morphism of the class is bijective on the filtered homotop
 morphisms into `I^•`, which is exactly part (1).
 
 The first is that every morphism `Q.obj M^• ⟶ Q.obj I^•` is `Q.map` of a morphism `M^• ⟶ I^•`. It
-is proved on the standard model of the localisation, the quotient of the path category of the
-quiver of `K(Fil^f(𝒜))` and the formal inverses, by induction on the length of a path: a path
-followed by a morphism `g` into `I^•` is `Q.map` of a single morphism, since an edge which is a
-morphism `u` can be absorbed into `g` as `u ≫ g`, and an edge which is the formal inverse of a
-morphism `w` of the class can be absorbed by writing `g` as `w ≫ g'`, which is what locality
-provides. It transfers to an arbitrary localisation `Q` along the canonical bijection between the
-hom sets of two localisations of the same class.
+is proved on the standard model of the localisation, whose morphisms out of `M^•` are built from
+the identity by composing with images of morphisms of `K(Fil^f(𝒜))` and with formal inverses
+(Mathlib's induction principle `Localization.Construction.hom_induction_fixed_source`): such a
+composite followed by a morphism `g` into `I^•` is `Q.map` of a single morphism, since a morphism
+`u` can be absorbed into `g` as `u ≫ g`, and the formal inverse of a morphism `w` of the class can
+be absorbed by writing `g` as `w ≫ g'`, which is what locality provides. It transfers to an
+arbitrary localisation `Q` along the canonical bijection between the hom sets of two localisations
+of the same class.
 
 The second is that `Q.map` is injective on filtered homotopy classes: the presheaf
 `X^• ↦ Hom_{K(Fil^f(𝒜))}(X^•, I^•)` of filtered homotopy classes inverts the class by part (1), so
@@ -1068,49 +1069,26 @@ variable {C : Type*} [Category C] {E : Type*} [Category E]
 
 open CategoryTheory.Localization.Construction
 
-/-- The image in `W.Localization` of a path of the quiver of `C` and the formal inverses of the
-morphisms of `W`, stated with source and target of the form `W.Q.obj _` so that it is syntactically
-well-typed without unfolding the path category. -/
-private def pathMap (W : MorphismProperty C) {a b : LocQuiver W} (p : Quiver.Path a b) :
-    W.Q.obj a.obj ⟶ W.Q.obj b.obj :=
-  (CategoryTheory.Quotient.functor (relations W)).map p
-
-private lemma pathMap_nil (W : MorphismProperty C) (a : LocQuiver W) :
-    pathMap W (Quiver.Path.nil : Quiver.Path a a) = 𝟙 _ :=
-  (CategoryTheory.Quotient.functor (relations W)).map_id _
-
-private lemma pathMap_cons (W : MorphismProperty C) {a b c : LocQuiver W} (p : Quiver.Path a b)
-    (e : b ⟶ c) : pathMap W (p.cons e) = pathMap W p ≫ pathMap W e.toPath :=
-  (CategoryTheory.Quotient.functor (relations W)).map_comp p e.toPath
-
-private lemma pathMap_inl (W : MorphismProperty C) {a b : LocQuiver W} (u : a.obj ⟶ b.obj) :
-    pathMap W (Quiver.Hom.toPath (Sum.inl u : a ⟶ b)) = W.Q.map u := rfl
-
-private lemma pathMap_inr (W : MorphismProperty C) {a b : LocQuiver W} (w : b.obj ⟶ a.obj)
-    (hw : W w) : pathMap W (Quiver.Hom.toPath (Sum.inr ⟨w, hw⟩ : a ⟶ b)) = (wIso w hw).inv := rfl
-
-/-- The induction step: a path into `b` followed by a morphism `b.obj ⟶ I` is `W.Q.map` of a
-single morphism out of the source of the path. -/
+/-- The induction step: a morphism `W.Q.obj M ⟶ W.Q.obj Y` of the constructed localisation followed
+by `W.Q.map g` for a morphism `g : Y ⟶ I` is `W.Q.map` of a single morphism `M ⟶ I`. The proof
+is an induction on the morphism, `Localization.Construction.hom_induction_fixed_source`. -/
 private lemma exists_map_eq_aux (W : MorphismProperty C) (I : C)
     (hloc : ∀ ⦃A B : C⦄ (w : A ⟶ B), W w → ∀ g : A ⟶ I,
       ∃ g' : B ⟶ I, W.Q.map (w ≫ g') = W.Q.map g)
-    {a b : LocQuiver W} (p : Quiver.Path a b) :
-    ∀ g : b.obj ⟶ I, ∃ f : a.obj ⟶ I, W.Q.map f = pathMap W p ≫ W.Q.map g := by
-  induction p with
-  | nil => exact fun g => ⟨g, by rw [pathMap_nil, Category.id_comp]⟩
-  | @cons b' c q e ih =>
-    obtain (u | ⟨w, hw⟩) := e
-    · intro g
-      obtain ⟨f, hf⟩ := ih (u ≫ g)
-      refine ⟨f, ?_⟩
-      rw [hf, pathMap_cons, pathMap_inl, W.Q.map_comp, Category.assoc]
-    · intro g
-      obtain ⟨g', hg'⟩ := hloc w hw g
-      obtain ⟨f, hf⟩ := ih g'
-      refine ⟨f, ?_⟩
-      rw [hf, pathMap_cons, pathMap_inr, ← hg', W.Q.map_comp, Category.assoc]
-      congr 1
-      rw [show W.Q.map w = (wIso w hw).hom from rfl, Iso.inv_hom_id_assoc]
+    {M Y : C} (φ : W.Q.obj M ⟶ W.Q.obj Y) :
+    ∀ g : Y ⟶ I, ∃ f : M ⟶ I, W.Q.map f = φ ≫ W.Q.map g := by
+  induction φ using hom_induction_fixed_source with
+  | id => exact fun g => ⟨g, (Category.id_comp _).symm⟩
+  | comp_map u φ ih =>
+    intro g
+    obtain ⟨f, hf⟩ := ih (u ≫ g)
+    exact ⟨f, by rw [hf, W.Q.map_comp, Category.assoc]⟩
+  | comp_wInv w hw φ ih =>
+    intro g
+    obtain ⟨g', hg'⟩ := hloc w hw g
+    obtain ⟨f, hf⟩ := ih g'
+    refine ⟨f, ?_⟩
+    rw [hf, ← hg', W.Q.map_comp, Category.assoc, ← wIso_hom w hw, Iso.inv_hom_id_assoc]
 
 /-- **Every morphism into a local object in the localisation comes from the category.** If every
 `g : A ⟶ I` factors through every `w : A ⟶ B` of `W` after applying `L`, then every morphism
@@ -1125,14 +1103,10 @@ private lemma exists_map_eq_of_local (W : MorphismProperty C) (L : C ⥤ E) [L.I
     obtain ⟨g', hg'⟩ := hloc w hw g
     refine ⟨g', ?_⟩
     rw [← Localization.homEquiv_map W L W.Q (w ≫ g'), ← Localization.homEquiv_map W L W.Q g, hg']
-  obtain ⟨p, hp⟩ : ∃ p : Quiver.Path (⟨M⟩ : LocQuiver W) ⟨I⟩,
-      pathMap W p = Localization.homEquiv W L W.Q φ :=
-    (CategoryTheory.Quotient.functor (relations W)).map_surjective _
-  obtain ⟨f, hf⟩ := exists_map_eq_aux W I hQ p (𝟙 I)
-  have key : pathMap W p ≫ W.Q.map (𝟙 I) = Localization.homEquiv W L W.Q φ := by
-    rwa [W.Q.map_id, Category.comp_id]
+  obtain ⟨f, hf⟩ := exists_map_eq_aux W I hQ (Localization.homEquiv W L W.Q φ) (𝟙 I)
+  rw [W.Q.map_id, Category.comp_id] at hf
   exact ⟨f, (Localization.homEquiv W L W.Q).injective
-    ((Localization.homEquiv_map W L W.Q f).trans (hf.trans key))⟩
+    ((Localization.homEquiv_map W L W.Q f).trans hf)⟩
 
 /-- The presheaf of classes of morphisms into `I` for a family of equivalence relations compatible
 with precomposition. -/

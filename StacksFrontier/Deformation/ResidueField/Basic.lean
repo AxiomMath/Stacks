@@ -217,14 +217,12 @@ public noncomputable def changeOfFieldsPullbackData
       exact hr⟩
   let eRing : IsLocalRing.ResidueField R ≃+* S.k := RingEquiv.ofBijective qbar
     ⟨qbar.injective, hqbar_surj⟩
-  let e : IsLocalRing.ResidueField R ≃ₐ[S.Λ] S.k :=
-    { eRing with
-      commutes' := by
-        intro a
-        change IsLocalRing.ResidueField.lift (AlgHom.pullbackSnd f g).toRingHom
-          (residue R (algebraMap S.Λ R a)) = algebraMap S.Λ S.k a
-        rw [IsLocalRing.ResidueField.lift_residue_apply]
-        exact (AlgHom.pullbackSnd f g).commutes a }
+  let e : IsLocalRing.ResidueField R ≃ₐ[S.Λ] S.k := AlgEquiv.ofCommutes eRing <| by
+    intro a
+    change IsLocalRing.ResidueField.lift (AlgHom.pullbackSnd f g).toRingHom
+      (residue R (algebraMap S.Λ R a)) = algebraMap S.Λ S.k a
+    rw [IsLocalRing.ResidueField.lift_residue_apply]
+    exact (AlgHom.pullbackSnd f g).commutes a
   have hRlen : IsFiniteLength S.Λ R := by
     let fst : R →ₐ[S.Λ] B := AlgHom.pullbackFst f g
     have hfst : Function.Injective fst := fun a b hab ↦ Subtype.ext <| Prod.ext hab <|
@@ -871,7 +869,7 @@ public noncomputable def comparisonResidueFieldEquiv
   let e : C ≃+* ULift.{max x w} S.k :=
     ((comparisonFunctor.{u, v, w, max x w} S).pullbackEquiv B).trans
       ((RingEquiv.ofBijective q hq).trans ULift.ringEquiv.{v, max x w}.symm)
-  apply AlgEquiv.ofRingEquiv (f := e)
+  apply AlgEquiv.ofCommutes e
   intro a
   apply ULift.ext
   change (ULift.ringEquiv.{v, max x w}.symm
@@ -892,7 +890,7 @@ public lemma comparisonResidueFieldEquiv_snd
     (comparisonResidueFieldEquiv S a).down =
       ((comparisonFunctor.{u, v, w, max x w} S).pullbackEquiv
         (residueFieldObject.{u, x, w} S.Λ S.l) a).val.2 := by
-  simp only [comparisonResidueFieldEquiv, AlgEquiv.ofRingEquiv_apply,
+  simp only [comparisonResidueFieldEquiv, AlgEquiv.ofCommutes_apply,
     RingEquiv.trans_apply]
   rfl
 

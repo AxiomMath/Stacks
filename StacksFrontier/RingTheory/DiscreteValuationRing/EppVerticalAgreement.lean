@@ -120,43 +120,18 @@ attribute [local instance]
 
 /-- Let `R` be a discrete valuation ring with fraction field `K₁`, let `K₂ / K₁` be finite
 separable and totally ramified with respect to `R`, and let `S` be any integral closure of `R` in
-`K₂`. Then every maximal ideal of `S` has ramification index `Module.finrank K₁ K₂` over `R`.
-
-Total ramification is stated with `Ideal.ramificationIdx'`, the multiplicity in the factorisation
-of the extended ideal; the hypothesis `IsDedekindDomain S` identifies it with
-`Ideal.ramificationIdx` (`Ideal.ramificationIdx'_eq_ramificationIdx`). -/
+`K₂`. Then every maximal ideal of `S` has ramification index `Module.finrank K₁ K₂` over `R`. -/
 theorem ramificationIdx_eq_finrank_of_totallyRamified_under
     (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K₁ : Type*) [Field K₁] [Algebra R K₁] [IsFractionRing R K₁]
     (K₂ : Type*) [Field K₂] [Algebra K₁ K₂] [FiniteDimensional K₁ K₂]
     [Algebra.IsSeparable K₁ K₂] [Algebra R K₂] [IsScalarTower R K₁ K₂]
-    (S : Type*) [CommRing S] [IsDedekindDomain S]
+    (S : Type*) [CommRing S]
     [Algebra R S] [Algebra S K₂] [IsScalarTower R S K₂] [IsIntegralClosure S R K₂]
     (htot : IsTotallyRamifiedWithRespectTo R K₁ K₂)
     (m : Ideal S) (hm : m.IsMaximal) :
-    m.ramificationIdx R = Module.finrank K₁ K₂ := by
-  classical
-  have hmP : m.IsPrime := hm.isPrime
-  have hintS : Algebra.IsIntegral R S := IsIntegralClosure.isIntegral_algebra R K₂
-  have hmaxdown : (m.under R).IsMaximal :=
-    Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := R) m
-  have hlo : m.LiesOver (IsLocalRing.maximalIdeal R) :=
-    ⟨(IsLocalRing.eq_maximalIdeal hmaxdown).symm⟩
-  have hRK₂ : Function.Injective (algebraMap R K₂) := by
-    rw [IsScalarTower.algebraMap_eq R K₁ K₂]
-    exact (algebraMap K₁ K₂).injective.comp (IsFractionRing.injective R K₁)
-  have hinjRS : Function.Injective (algebraMap R S) := by
-    intro x y hxy
-    apply hRK₂
-    rw [IsScalarTower.algebraMap_apply R S K₂, IsScalarTower.algebraMap_apply R S K₂, hxy]
-  have htf : Module.IsTorsionFree R S :=
-    Module.isTorsionFree_iff_algebraMap_injective.mpr hinjRS
-  have hmaxR : (IsLocalRing.maximalIdeal R).IsMaximal := IsLocalRing.maximalIdeal.isMaximal R
-  have hpne : IsLocalRing.maximalIdeal R ≠ ⊥ := IsDiscreteValuationRing.not_a_field R
-  rw [← Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal R) m hpne]
-  exact
-    ramificationIdx'_eq_finrank_of_totallyRamified_transport R K₁ K₂ S htot
-    m hm (IsLocalRing.maximalIdeal R) hlo
+    m.ramificationIdx R = Module.finrank K₁ K₂ :=
+  ramificationIdx_eq_finrank_of_totallyRamified_transport R K₁ K₂ S htot m hm
 
 /-- For a finite `R`-algebra `S` and a prime `q` of `S`, the ramification index of `q` over `R`
 is at most the dimension of the fibre of `S` over `q.under R`. No hypothesis that `R` or `S` is a
@@ -203,7 +178,6 @@ theorem isWeakSolution_of_totallyRamified_of_ramificationIdx_le
     [Module.Finite D₁.B₁ D₂.B₁]
     [Module.Flat D₁.B₁ D₂.B₁] [Module.Flat D₂.A₁ D₂.B₁]
     [IsDomain D₁.A₁] [IsDiscreteValuationRing D₁.A₁] [IsFractionRing D₁.A₁ K₁]
-    [IsDedekindDomain D₂.A₁]
     [Algebra K₁ K₂] [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
@@ -270,7 +244,6 @@ theorem isWeakSolution_of_totallyRamified_of_finrank_fiber_le
     [Module.Finite D₁.B₁ D₂.B₁]
     [Module.Flat D₁.B₁ D₂.B₁] [Module.Flat D₂.A₁ D₂.B₁]
     [IsDomain D₁.A₁] [IsDiscreteValuationRing D₁.A₁] [IsFractionRing D₁.A₁ K₁]
-    [IsDedekindDomain D₂.A₁]
     [Algebra K₁ K₂] [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]
@@ -307,7 +280,6 @@ theorem isWeakSolution_of_totallyRamified_of_finrank_fiber_le_minimalPrimes
     [Module.Finite D₁.B₁ D₂.B₁]
     [Module.Flat D₁.B₁ D₂.B₁] [Module.Flat D₂.A₁ D₂.B₁]
     [IsDomain D₁.A₁] [IsDiscreteValuationRing D₁.A₁] [IsFractionRing D₁.A₁ K₁]
-    [IsDedekindDomain D₂.A₁]
     [Algebra K₁ K₂] [FiniteDimensional K₁ K₂] [Algebra.IsSeparable K₁ K₂]
     [Algebra D₁.A₁ K₂] [IsScalarTower D₁.A₁ K₁ K₂] [IsScalarTower D₁.A₁ D₂.A₁ K₂]
     [IsIntegralClosure D₂.A₁ D₁.A₁ K₂]

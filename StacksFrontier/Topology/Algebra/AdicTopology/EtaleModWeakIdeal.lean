@@ -63,7 +63,7 @@ public theorem etale_of_ringEquiv_comp {R : Type u} {S : Type v} {T : Type w} [C
   let : Algebra R T := ((e : S →+* T).comp g).toAlgebra
   have : Algebra.Etale R T := h
   exact Algebra.Etale.of_equiv (R := R) (A := T) (B := S)
-    (AlgEquiv.ofRingEquiv (f := e.symm) fun x => e.symm_apply_apply (g x))
+    (AlgEquiv.ofCommutes e.symm fun x => e.symm_apply_apply (g x))
 
 variable {B : Type u} {A : Type v} [CommRing B] [CommRing A]
 

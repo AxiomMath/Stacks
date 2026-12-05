@@ -287,7 +287,6 @@ public lemma ringKrullDim_le_of_ind_etale
   obtain ⟨J, _, _, pres, hstage⟩ := hind
   let P : CommAlgCat R := CommAlgCat.of R (Polynomial R)
   let a : P ⟶ CommAlgCat.of R H := CommAlgCat.ofHom (Polynomial.aeval x)
-  let : Fact (Cardinal.aleph0.{u}).IsRegular := Cardinal.fact_isRegular_aleph0
   have : CategoryTheory.IsFinitelyPresentable.{u} P := by
     refine (CategoryTheory.isCardinalPresentable_iff_of_isEquivalence P Cardinal.aleph0
       (commAlgCatEquivUnder (CommRingCat.of R)).functor).mp ?_
@@ -621,7 +620,7 @@ private theorem henselization_completion_equiv_and_flat.{u}
     rw [IsScalarTower.algebraMap_apply R S (AdicCompletion (maximalIdeal S) S)]
     exact he x
   let E : AdicCompletion (maximalIdeal R) R ≃ₐ[R] AdicCompletion (maximalIdeal S) S :=
-    AlgEquiv.ofRingEquiv hcomm
+    AlgEquiv.ofCommutes _ hcomm
   have : Module.Flat R (AdicCompletion (maximalIdeal S) S) :=
     Module.Flat.of_linearEquiv E.symm.toLinearEquiv
   have hflat : Module.Flat S (AdicCompletion (maximalIdeal S) S) :=

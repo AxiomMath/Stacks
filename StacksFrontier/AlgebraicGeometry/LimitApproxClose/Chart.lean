@@ -61,10 +61,12 @@ another.
 
 ## Transparency gotchas
 
-* The chart isomorphism is built by `AlgEquiv.ofBijective` on `IsLocalization.Away.mapₐ`, whose
-  `IsLocalization.Away` instance is at `φ q` read through the integer-algebra form of `φ` and not
-  at `φ q` itself; the two are the same element definitionally but instance search does not see
-  that, so the instance is introduced by `inferInstanceAs` at the spelling the statement wants.
+* The chart isomorphism is the bijective away map read as an isomorphism of integer algebras by
+  `RingEquiv.toIntAlgEquiv`.  An `≃ₐ[ℤ]` records its scalar action, and the statement's
+  `Localization.Away q ≃ₐ[ℤ] Localization.Away (φ q)` carries the `ℤ`-action of the additive
+  group, which is not definitionally the action of the algebra structure of the localization;
+  an isomorphism built from an algebra map, as by `AlgEquiv.ofBijective`, carries the latter and
+  does not have the stated type.
 
 * The image is stated through `AlgebraicGeometry.Scheme.Hom.opensRange` under a `haveI`
   introducing the open-immersion instance proved just above it.  Stating it with a coercion to a
@@ -198,18 +200,17 @@ lemma basicOpen_ι_comp_SpecMap_eq (e : Localization.Away q ≃ₐ[ℤ] Localiza
 noncomputable def awayAlgEquivOfBijective
     (hbij : Function.Bijective (Localization.awayMap φ q)) :
     Localization.Away q ≃ₐ[ℤ] Localization.Away (φ q) :=
-  have : IsLocalization.Away (φ.toIntAlgHom q) (Localization.Away (φ q)) :=
-    inferInstanceAs (IsLocalization.Away (φ q) (Localization.Away (φ q)))
-  AlgEquiv.ofBijective (IsLocalization.Away.mapₐ (Localization.Away q)
-    (Localization.Away (φ q)) φ.toIntAlgHom q) hbij
+  (RingEquiv.ofBijective (Localization.awayMap φ q) hbij).toIntAlgEquiv
 
 /-- `awayAlgEquivOfBijective φ q hbij` sends the image of `b : B'` in `Localization.Away q` to
 the image of `φ b` in `Localization.Away (φ q)`. -/
 lemma awayAlgEquivOfBijective_algebraMap
     (hbij : Function.Bijective (Localization.awayMap φ q)) (b : B') :
     awayAlgEquivOfBijective φ q hbij (algebraMap B' (Localization.Away q) b) =
-      algebraMap R' (Localization.Away (φ q)) (φ b) := by
-  simp [awayAlgEquivOfBijective, IsLocalization.Away.mapₐ, IsLocalization.Away.map]
+      algebraMap R' (Localization.Away (φ q)) (φ b) :=
+  IsLocalization.map_eq (M := Submonoid.powers q) (S := Localization.Away q)
+    (T := Submonoid.powers (φ q)) (Q := Localization.Away (φ q)) (g := φ)
+    (Submonoid.powers_le.mpr (Submonoid.mem_powers (φ q))) b
 
 /-- The factorization of `basicOpen_ι_comp_SpecMap_eq` at the isomorphism of localizations given
 by bijectivity of the away map. -/

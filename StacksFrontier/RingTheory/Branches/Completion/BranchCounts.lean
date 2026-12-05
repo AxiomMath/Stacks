@@ -410,7 +410,7 @@ private theorem exists_algebra_residueField_adicCompletion
     rw [eB.symm_apply_apply]
   · let : Algebra (ResidueField B) (ResidueField A) := eB.symm.toRingHom.toAlgebra
     let eBase : ResidueField B ≃ₐ[ResidueField B] ResidueField A :=
-      { eB.symm.toRingEquiv with commutes' := fun _ => rfl }
+      AlgEquiv.ofCommutes eB.symm.toRingEquiv fun _ => rfl
     let : Algebra.IsSeparable (ResidueField B) (ResidueField A) :=
       AlgEquiv.Algebra.isSeparable eBase
     let : IsScalarTower (ResidueField B) (ResidueField A) κsep :=
@@ -536,9 +536,9 @@ theorem numberOfBranches_le_and_numberOfGeometricBranches_le_completion
   have hflatT : Module.Flat Ash (AdicCompletion (maximalIdeal A) A ⊗[Ah] Ash) := by
     let swap : (AdicCompletion (maximalIdeal A) A ⊗[Ah] Ash) ≃ₐ[Ash]
         (Ash ⊗[Ah] AdicCompletion (maximalIdeal A) A) :=
-      AlgEquiv.ofRingEquiv
-        (f := (Algebra.TensorProduct.comm Ah
-          (AdicCompletion (maximalIdeal A) A) Ash).toRingEquiv)
+      AlgEquiv.ofCommutes
+        (Algebra.TensorProduct.comm Ah
+          (AdicCompletion (maximalIdeal A) A) Ash).toRingEquiv
         (fun x => DFunLike.congr_fun
           (Algebra.TensorProduct.comm_comp_includeRight Ah
             (AdicCompletion (maximalIdeal A) A) Ash) x)

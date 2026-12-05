@@ -688,7 +688,7 @@ theorem completedFormsOfCompletionEquiv_completedFormsDifferential (x : Bh) :
       (dividedPowerOneForm A (completionDividedPowers p hJ hp)))
     fun b ↦ by
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-        LinearEquiv.coe_coe]
+        LinearEquiv.coe_toLinearMap]
       change completedFormsOfCompletionEquiv p A hJ hp 1
           (completedFormsDifferential p A hJ (AdicCompletion.of Ip B b)) = _
       rw [completedFormsOfCompletionEquiv_apply,

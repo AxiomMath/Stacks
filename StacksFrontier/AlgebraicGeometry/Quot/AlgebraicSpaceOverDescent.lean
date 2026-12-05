@@ -136,8 +136,8 @@ theorem testPoint_mk_comp {U V : BigFppfOver B S hS} (g : V ⟶ U)
     testPoint (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ h)) =
       Y.obj.map g.op (testPoint (CostructuredArrow.mk h)) :=
   (testPoint_naturality (CostructuredArrow.homMk
-    (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ h))
-    (f' := CostructuredArrow.mk h) g rfl)).symm
+    (f' := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ h))
+    (f := CostructuredArrow.mk h) g rfl)).symm
 
 /-- An element of the total presheaf, read at its own test scheme, is its second component. -/
 theorem overTotalToValue_self {U : BigFppfOver B S hS} (a : OverTotal R U) :

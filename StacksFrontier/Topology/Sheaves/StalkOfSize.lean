@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 public import Mathlib.Topology.Sheaves.Stalks
 import StacksCore.Tactic.EgaSgaAttribute
 

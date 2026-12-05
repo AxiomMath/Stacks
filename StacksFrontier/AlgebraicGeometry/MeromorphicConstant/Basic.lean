@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.Topology.Sheaves.Skyscraper
 public import StacksFrontier.AlgebraicGeometry.GenericPointProduct.Comparison
 public import StacksFrontier.Topology.Sheaves.Sheaf.Constant

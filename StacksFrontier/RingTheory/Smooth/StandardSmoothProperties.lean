@@ -79,8 +79,8 @@ theorem _root_.Algebra.IsStandardSmooth.localizationAway_of_isUnit [IsStandardSm
   let e₀ : S ≃ₐ[S] S ⊗[R] Localization.Away f := IsLocalization.atUnits S _
     fun y hy ↦ (IsUnit.mem_submonoid_iff y).mpr (hM ⟨y, hy⟩)
   let e : Localization.Away f ⊗[R] S ≃ₐ[Localization.Away f] S :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.comm R _ S).toRingEquiv.trans e₀.symm.toRingEquiv) fun a ↦ by
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm R _ S).toRingEquiv.trans e₀.symm.toRingEquiv) fun a ↦ by
       change ((e₀.symm.toRingHom.comp (Algebra.TensorProduct.comm R _ S).toRingHom).comp
         (algebraMap _ _)) a = algebraMap (Localization.Away f) S a
       congr 1

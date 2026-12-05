@@ -360,7 +360,7 @@ def functionFieldAlgEquiv :
     letI := functionFieldAlgebra k D.toSpec
     D.affineChart.FunctionField ≃ₐ[k] D.curve.functionField :=
   letI := functionFieldAlgebra k D.toSpec
-  AlgEquiv.ofRingEquiv (f := D.functionFieldRingEquiv) D.functionFieldRingEquiv_algebraMap
+  AlgEquiv.ofCommutes D.functionFieldRingEquiv D.functionFieldRingEquiv_algebraMap
 
 end Curve
 

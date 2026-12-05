@@ -597,9 +597,9 @@ theorem isIso_spacesToposBaseChangeSquare_iff (h : n' ≫ m = m' ≫ n)
         (yonedaSpaceHom m) (yonedaSpaceHom n) sq) ↔
       IsIso (smallEtaleBaseChangeNatTrans.{u} (associatedBigEtaleSite B) n'.left m'.left
         m.left n.left (congrArg (fun k : W' ⟶ V => k.left) h)) := by
-  have hQ₁ : n'.left ≫ m.left = (n' ≫ m).left := (Over.comp_left _ _ _ n' m).symm
+  have hQ₁ : n'.left ≫ m.left = (n' ≫ m).left := (Over.comp_left n' m).symm
   have hQ₂ : m'.left ≫ n.left = (n' ≫ m).left :=
-    (Over.comp_left _ _ _ m' n).symm.trans (congrArg (fun k : W' ⟶ V => k.left) h.symm)
+    (Over.comp_left m' n).symm.trans (congrArg (fun k : W' ⟶ V => k.left) h.symm)
   rw [SmallEtale.isIso_smallEtaleBaseChangeNatTrans_iff_boundedBaseChangeMate
     (associatedBigEtaleSite B) m.left n.left n'.left m'.left _ hQ₁ hQ₂]
   let adj₁ := spacesToposAdjunction B S hS (yonedaSpaceHom n')

@@ -248,7 +248,7 @@ private theorem finiteType_pi
       (fun x ↦ ⟨0, Subsingleton.elim _ _⟩)
   · intro α _ h A _ _ hA
     let e : (∀ i, A i) ≃ₐ[R] A none × (∀ i, A (some i)) :=
-      AlgEquiv.ofRingEquiv (f := RingEquiv.piOptionEquivProd) (by intro r; rfl)
+      AlgEquiv.ofCommutes RingEquiv.piOptionEquivProd (by intro r; rfl)
     let : Algebra.FiniteType R (A none) := hA none
     let : Algebra.FiniteType R (∀ i, A (some i)) := h _ (fun i ↦ hA (some i))
     exact Algebra.FiniteType.equiv inferInstance e.symm

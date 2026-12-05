@@ -69,7 +69,8 @@ theorem isQuasiIso_of_equiv {X₁ X₀ Y₁ Y₀ : Type*} [AddCommGroup X₁] [M
       rw [LinearMap.mem_ker]
       apply e₀.injective
       have := LinearMap.congr_fun h (e₁.symm v)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at this
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.apply_symm_apply] at this
       rw [← this, map_zero]
       exact v.property
   · constructor
@@ -82,7 +83,8 @@ theorem isQuasiIso_of_equiv {X₁ X₀ Y₁ Y₀ : Type*} [AddCommGroup X₁] [M
       obtain ⟨w, hw⟩ := huv'
       refine ⟨e₁.symm w, e₀.injective ?_⟩
       have := LinearMap.congr_fun h (e₁.symm w)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at this
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.apply_symm_apply] at this
       rw [← this, hw, map_sub]
     · intro v
       induction v using Submodule.Quotient.induction_on with | H v => ?_

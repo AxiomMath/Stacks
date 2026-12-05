@@ -317,7 +317,7 @@ local instance isLocalization_underlyingPrime_pointStalk :
     IsLocalization (underlyingPrime S y).asIdeal.primeCompl
       ↑(S.U.toScheme.presheaf.stalk y) := by
   refine (IsLocalization.isLocalization_iff_of_algEquiv _
-    (AlgEquiv.ofRingEquiv (f := (pointStalkRingEquiv S y).symm) ?_)).mp inferInstance
+    (AlgEquiv.ofCommutes (pointStalkRingEquiv S y).symm ?_)).mp inferInstance
   intro r
   exact (RingEquiv.symm_apply_eq _).mpr (congrArg
     (fun t : S.A →+* Localization.AtPrime (underlyingPrime S y).asIdeal => t r)

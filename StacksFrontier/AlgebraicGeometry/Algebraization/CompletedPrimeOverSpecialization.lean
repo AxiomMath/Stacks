@@ -97,11 +97,10 @@ public theorem isLocalization_atPrime_pointStalk (S : AlgebraizationSituation.{u
     rw [h]
     exact pointStalkRingEquiv_baseToPointStalk_apply S y a
   let eAlg : Localization.AtPrime q ≃ₐ[S.A] S.U.toScheme.presheaf.stalk y :=
-    { e.symm with
-      commutes' := fun a => by
-        apply e.injective
-        change e (e.symm (algebraMap S.A (Localization.AtPrime q) a)) = _
-        rw [e.apply_symm_apply, hcomp a] }
+    AlgEquiv.ofCommutes e.symm fun a => by
+      apply e.injective
+      change e (e.symm (algebraMap S.A (Localization.AtPrime q) a)) = _
+      rw [e.apply_symm_apply, hcomp a]
   exact IsLocalization.isLocalization_of_algEquiv q.primeCompl eAlg
 
 /-- The stalk is the localization of `A` at the prime under `y`, for the algebra structure

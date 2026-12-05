@@ -172,7 +172,8 @@ private theorem bijective_of_bijective_comp_baseChange {M N P : Type*} [AddCommG
     [Module F M] [AddCommGroup N] [Module F N] [AddCommGroup P] [Module F' P]
     (g : M →ₗ[F] N) (f : F' ⊗[F] N ≃ₗ[F'] P) (hb : Bijective (f.toLinearMap ∘ₗ g.baseChange F')) :
     Bijective g :=
-  bijective_of_bijective_baseChange F' g ((Bijective.of_comp_iff' f.bijective _).mp hb)
+  (LinearMap.baseChange_bijective_iff _ _ (A := F')).1
+    ((Bijective.of_comp_iff' f.bijective _).mp hb)
 
 include Φ in
 /-- **Axiom (A5) descends**: if `(H')^*` is compatible with finite products, so is `H^*`. -/
@@ -187,7 +188,7 @@ theorem kunnethAxiom (h : 𝔇'.KunnethAxiom) : 𝔇.KunnethAxiom := by
       refine LinearMap.ext fun t => t.inductionOn (fun c x => ?_)
         (fun x y hx hy => by simp only [map_add] at hx hy ⊢; rw [hx, hy])
       simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.baseChange_tmul,
-        Algebra.linearMap_apply, LinearEquiv.coe_coe,
+        Algebra.linearMap_apply, LinearEquiv.coe_toLinearMap,
         TensorProduct.AlgebraTensorModule.rid_tmul, AlgHom.toLinearMap_apply, AlgHom.commutes]
       change Φ.iso pt (c ⊗ₜ algebraMap F (𝔇.H pt) x) = algebraMap F' _ (x • c)
       rw [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul',
@@ -213,7 +214,7 @@ theorem kunnethAxiom (h : 𝔇'.KunnethAxiom) : 𝔇.KunnethAxiom := by
       | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
       | tmul a b =>
         simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.baseChange_tmul, e,
-          LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+          LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
           TensorProduct.AlgebraTensorModule.distribBaseChange_tmul, TensorProduct.congr_tmul,
           AlgEquiv.toLinearEquiv_apply, AlgHom.toLinearMap_apply]
         rw [iso_tmul, ← ρ_apply, iso_tmul, ← ρ_apply, ← ρ_apply, Φ.iso_kunnethMap,

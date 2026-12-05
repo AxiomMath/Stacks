@@ -66,7 +66,7 @@ theorem isUnit_intCast_globalSections_strictHenselization {S : Scheme.{u}} (hS :
     refine isUnit_of_map_unit (structureSheafStalkToGeometricField B S hS s) _ ?_
     rw [map_intCast, Int.cast_natCast]
     exact isUnit_natCast_of_ringChar_eq_zero_or_coprime hn h
-  simpa using hR.map (Scheme.ΓSpecIso (.of ↥(etaleLocalRing B S hS s))).inv.hom
+  simpa only [map_intCast] using hR.map (Scheme.ΓSpecIso (.of ↥(etaleLocalRing B S hS s))).inv.hom
 
 variable {B}
 

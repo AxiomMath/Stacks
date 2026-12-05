@@ -92,7 +92,7 @@ private theorem isolate_prime_in_quasiFinite_fiber {R S : Type*}
     have hnot : ¬(t : Ideal S) ≤ q := fun hle ↦
       ht (Subtype.ext (Algebra.QuasiFiniteAt.eq_of_le_of_under_eq (R := R) hle
         ((t.val.over_def p).symm.trans (q.over_def p))))
-    exact IsConcreteLE.not_le_iff_exists.mp hnot
+    exact not_le_iff_exists_mem_notMem.mp hnot
   let f (t : p.primesOver S) : S :=
     if ht : t = q₀ then 1 else Classical.choose (hsel t ht)
   let s := (Finset.univ : Finset (p.primesOver S)).erase q₀
@@ -162,7 +162,7 @@ private theorem etale_prod {A B C : Type u} [CommRing A] [CommRing B]
     | succ j => change Algebra.Etale A C; infer_instance
   let : Algebra.Etale A (∀ i, F i) := inferInstance
   let e : (∀ i, F i) ≃ₐ[A] (B × C) :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.piFinTwo F) (by intro a; apply Prod.ext <;> rfl)
+    AlgEquiv.ofCommutes (RingEquiv.piFinTwo F) (by intro a; apply Prod.ext <;> rfl)
   exact Algebra.Etale.of_equiv e
 
 /-- A pair of flat algebras whose spectra cover the base forms a faithfully flat algebra. -/

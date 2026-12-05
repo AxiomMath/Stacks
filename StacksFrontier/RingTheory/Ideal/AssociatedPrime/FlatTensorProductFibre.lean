@@ -186,7 +186,7 @@ theorem exists_smul_mem_range_quotToFibre (p : Ideal R) [p.IsPrime]
     ∃ r : R, r ∉ p ∧ ∃ x : N ⊗[R] (R ⧸ p), algebraMap R S r • z = quotToFibre N p x := by
   obtain ⟨r, hr, x, hx⟩ := exists_smul_mem_range_map (S := S) (N := N) p (fibreModuleEquiv N p z)
   refine ⟨r, hr, x, ?_⟩
-  rw [quotToFibre, LinearMap.comp_apply, ← hx, LinearEquiv.coe_coe, map_smul,
+  rw [quotToFibre, LinearMap.comp_apply, ← hx, LinearEquiv.coe_toLinearMap, map_smul,
     LinearEquiv.symm_apply_apply]
 
 omit [Module R N] [IsScalarTower R S N] in

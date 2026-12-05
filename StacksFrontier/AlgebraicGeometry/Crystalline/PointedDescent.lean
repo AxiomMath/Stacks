@@ -627,11 +627,11 @@ theorem span_range_descendedRestrictOf_eq_top (u : X ⟶ X') (f : Dt ⟶ X) (f' 
     refine Set.ext fun w ↦ ⟨?_, ?_⟩
     · rintro ⟨z, rfl⟩
       refine ⟨pointedRestriction M (pointedPush f u f' hf) (C.descendedEval f z), ⟨_, rfl⟩, ?_⟩
-      rw [LinearEquiv.coe_coe, ← C.descendedEval_descendedRestrictOf u f f' hf,
+      rw [LinearEquiv.coe_toLinearMap, ← C.descendedEval_descendedRestrictOf u f f' hf,
         LinearEquiv.symm_apply_apply]
     · rintro ⟨y, ⟨y', rfl⟩, rfl⟩
       refine ⟨(C.descendedEval f).symm y', ?_⟩
-      rw [LinearEquiv.coe_coe]
+      rw [LinearEquiv.coe_toLinearMap]
       refine (C.descendedEval f').injective ?_
       rw [C.descendedEval_descendedRestrictOf u f f' hf, LinearEquiv.apply_symm_apply,
         LinearEquiv.apply_symm_apply]
@@ -681,13 +681,13 @@ theorem existsUnique_descendedRestrictOf (u : X ⟶ X') (f : Dt ⟶ X) (f' : Dt 
   obtain ⟨c, hc, huniq⟩ := existsUnique_pointedRestriction M (pointedPush f u f' hf)
     (C.descendedUnitDatum u f f' hf s)
   refine ⟨c.comp (C.descendedEval f').toLinearMap, fun z ↦ ?_, fun c' hc' ↦ ?_⟩
-  · rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  · rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       C.descendedEval_descendedRestrictOf u f f' hf, hc (C.descendedEval f z)]
     change s ((C.descendedEval f).symm (C.descendedEval f z)) = s z
     rw [LinearEquiv.symm_apply_apply]
   · have hkey : c'.comp (C.descendedEval f').symm.toLinearMap = c := by
       refine huniq _ fun y ↦ ?_
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, descendedUnitDatum_apply,
+      rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, descendedUnitDatum_apply,
         ← hc' ((C.descendedEval f).symm y)]
       refine congrArg c' ?_
       refine (C.descendedEval f').injective ?_
@@ -695,7 +695,8 @@ theorem existsUnique_descendedRestrictOf (u : X ⟶ X') (f : Dt ⟶ X) (f' : Dt 
         LinearEquiv.apply_symm_apply]
     rw [← hkey]
     refine LinearMap.ext fun z ↦ ?_
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+      LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply]
 
 /-! ### The descended assignment as a functor -/

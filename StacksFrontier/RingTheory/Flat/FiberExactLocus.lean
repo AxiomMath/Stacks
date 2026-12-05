@@ -331,14 +331,14 @@ public lemma injective_iff_of_ladder_linearEquiv {R M M' N N' : Type*} [Semiring
   · intro hg x y hxy
     have h1 := LinearMap.congr_fun h x
     have h2 := LinearMap.congr_fun h y
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h1 h2
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2
     exact e₁.injective (hg (by rw [h1, h2, hxy]))
   · intro hf x y hxy
     obtain ⟨x, rfl⟩ := e₁.surjective x
     obtain ⟨y, rfl⟩ := e₁.surjective y
     have h1 := LinearMap.congr_fun h x
     have h2 := LinearMap.congr_fun h y
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h1 h2
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h1 h2
     rw [h1, h2] at hxy
     exact congrArg _ (hf (e₂.injective hxy))
 
@@ -536,7 +536,7 @@ public theorem baseChangeExact_localization_of_baseChangeExact_fiber {R S : Type
 standard finite free `T`-modules: the matrix of `f` with its entries carried into `T`. -/
 private noncomputable abbrev matBaseChange {S : Type*} [CommRing S] (T : Type*) [CommRing T]
     [Algebra S T] {a b : ℕ} (f : (Fin b → S) →ₗ[S] (Fin a → S)) : (Fin b → T) →ₗ[T] (Fin a → T) :=
-  Matrix.toLin' ((LinearMap.toMatrix' f).map (algebraMap S T))
+  ((LinearMap.toMatrix' f).map (algebraMap S T)).mulVecLin
 
 /-- The identification `T ⊗[S] (Fin m → S) = (Fin m → T)`. -/
 private noncomputable abbrev tensorPiEquiv (S T : Type*) [CommRing S] [CommRing T] [Algebra S T]
@@ -562,10 +562,10 @@ private lemma matBaseChange_comp_tensorPiEquiv {S : Type*} [CommRing S] (T : Typ
       rw [show (fun j' => if j = j' then (1 : S) else 0) = Pi.single j (1 : S) from by
           funext j'; simp [Pi.single_apply, eq_comm]]
       ring
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       AlgEquiv.toLinearEquiv_apply, Algebra.TensorProduct.piScalarRight_tmul_apply,
-      LinearMap.baseChange_tmul, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.map_apply,
-      hfv, Algebra.smul_def, map_sum, map_mul, Finset.sum_mul]
+      LinearMap.baseChange_tmul, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct,
+      Matrix.map_apply, hfv, Algebra.smul_def, map_sum, map_mul, Finset.sum_mul]
     exact Finset.sum_congr rfl fun j _ => by ring
 
 /-- **Exactness of the base-changed complex, in coordinates.** -/
@@ -588,7 +588,7 @@ private lemma matBaseChange_comp_eq_zero {S : Type*} [CommRing S] (T : Type*) [C
   have h1 := LinearMap.congr_fun (matBaseChange_comp_tensorPiEquiv T g) y
   have h2 :=
     LinearMap.congr_fun (matBaseChange_comp_tensorPiEquiv T f) (LinearMap.baseChange T g y)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.zero_apply] at h1 h2 ⊢
   rw [h1, h2, ← LinearMap.comp_apply, ← LinearMap.baseChange_comp, h, LinearMap.baseChange_zero,
     LinearMap.zero_apply, map_zero]
@@ -597,7 +597,7 @@ private lemma matBaseChange_comp_eq_zero {S : Type*} [CommRing S] (T : Type*) [C
 private lemma toMatrix'_matBaseChange {S : Type*} [CommRing S] (T : Type*) [CommRing T]
     [Algebra S T] {a b : ℕ} (f : (Fin b → S) →ₗ[S] (Fin a → S)) :
     LinearMap.toMatrix' (matBaseChange T f) = (LinearMap.toMatrix' f).map (algebraMap S T) :=
-  LinearMap.toMatrix'_toLin' _
+  Matrix.toMatrix'_mulVecLin _
 
 /-- The ideal of `r × r` minors of the base-changed complex is the image of the ideal of `r × r`
 minors: a minor of a matrix mapped entrywise is the image of that minor. -/
@@ -647,8 +647,7 @@ nonzero (Stacks 00MV). -/
 private lemma minorsIdeal_eq_bot_iff {S : Type*} [CommRing S] {a b : ℕ}
     (f : (Fin b → S) →ₗ[S] (Fin a → S)) (r : ℕ) :
     minorsIdeal f r = ⊥ ↔ exteriorPower.map r f = 0 := by
-  have hmv : (LinearMap.toMatrix' f).mulVecLin = f :=
-    (Matrix.toLin'_apply' (LinearMap.toMatrix' f)).symm.trans (Matrix.toLin'_toMatrix' f)
+  have hmv : (LinearMap.toMatrix' f).mulVecLin = f := LinearMap.mulVecLin_toMatrix' f
   have h := Stacks.DeterminantalRank.exteriorPower_map_ne_zero_iff_exists_minor (LinearMap.toMatrix'
     f) r
   rw [hmv] at h
@@ -1157,7 +1156,7 @@ private theorem exists_basicOpen_subset_setOf_baseChangeExact_fiber {R S : Type*
     refine LinearMap.ext fun x => ?_
     have h0 := LinearMap.congr_fun (hφ k hk) ((E (k + 1 + 1)).symm x)
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.zero_apply] at h0
-    simp only [hψdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [hψdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, LinearMap.zero_apply]
     rw [h0, map_zero]
   obtain ⟨g, hgq, hg⟩ :=

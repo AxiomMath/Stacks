@@ -356,7 +356,7 @@ public noncomputable def smallExtensionSquareZeroDualNumberEquiv
   let S := smallExtensionSquareZeroTarget f₂ hsmall
   let e := trivSqZeroExtDualNumberEquiv (smallExtension_kernel_finrank_eq_one f₂ hsmall)
   let er : S.target.carrier ≃+* DualNumber k := S.coordinateRingEquiv.trans e.toRingEquiv
-  refine AlgEquiv.ofRingEquiv (f := er) ?_
+  refine AlgEquiv.ofCommutes er ?_
   intro r
   have hcoord : S.coordinateRingEquiv (algebraMap Λ S.target.carrier r) =
       (algebraMap Λ k r, 0) := by

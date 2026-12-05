@@ -178,7 +178,7 @@ noncomputable def blockComponent {n : ℕ} (pq : {pq : ℕ × ℕ // pq.1 + pq.2
 theorem blockComponent_prodBlock_self {k m n : ℕ} (h : k + m = n)
     (t : TensorProduct B (⋀[B]^k E) (⋀[B]^m G)) :
     blockComponent (blockIndex k m n h) (prodBlock h t) = t := by
-  simp only [blockComponent, prodBlock, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [blockComponent, prodBlock, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   exact DirectSum.component.lof_self B _ _
 
@@ -187,7 +187,7 @@ theorem blockComponent_prodBlock_of_ne {k m n : ℕ} (h : k + m = n)
     {pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n}} (hpq : blockIndex k m n h ≠ pq)
     (t : TensorProduct B (⋀[B]^k E) (⋀[B]^m G)) :
     blockComponent pq (prodBlock h t) = 0 := by
-  simp only [blockComponent, prodBlock, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [blockComponent, prodBlock, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   rw [DirectSum.component.of, dite_eq_right hpq]
 

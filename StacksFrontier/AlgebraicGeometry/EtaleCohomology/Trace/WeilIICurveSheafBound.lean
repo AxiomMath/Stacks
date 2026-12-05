@@ -131,7 +131,7 @@ theorem isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobeni
     obtain ⟨y, rfl⟩ := e.toLinearEquiv.surjective x
     have := congrArg (fun g => g.hom y) hcomm
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     exact this
   have hpoly : (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p q hcard
       G i).hom.charpoly = (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f j kbar p

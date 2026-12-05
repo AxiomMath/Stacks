@@ -673,7 +673,7 @@ private theorem range_closedFibreMap_map_eq (A : Type u) [CommRing A] [IsLocalRi
   have hc := surjective_pullbackGlobalSections_closedImmersion A f P.F'
   rw [← LinearMap.range_comp]
   ext x
-  simp only [LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨s₀, rfl⟩
     obtain ⟨s, rfl⟩ := hc s₀

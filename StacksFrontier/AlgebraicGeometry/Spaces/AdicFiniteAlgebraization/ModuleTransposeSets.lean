@@ -19,8 +19,8 @@ square (`AlgebraicGeometry.Space.isPushforwardTransposeCompatible_cartesianTrans
 
 `AlgebraicGeometry.Space.modulePullback` ends in the sealed sheafification, while the transpose
 along Stacks 03CZ is computed along `Stacks.FlatChangeOfRings.extendScalarsAdjunction`, at
-Mathlib's. As in `StacksFrontier.AlgebraicGeometry.Spaces.AlgebraPullbackChartSectionTranspose`, that
-transpose is taken of the part of the identification at Mathlib's sheafification,
+Mathlib's. As in `StacksFrontier.AlgebraicGeometry.Spaces.AlgebraPullbackChartSectionTranspose`,
+that transpose is taken of the part of the identification at Mathlib's sheafification,
 `AlgebraicGeometry.Space.underlyingModuleAlgebraPullbackExtendScalarsIso`, and the comparison of
 the two sheafifications in front of it is accounted for once, by
 `AlgebraicGeometry.Space.moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv_heq_of`.

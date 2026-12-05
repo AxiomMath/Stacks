@@ -42,7 +42,7 @@ flatness half of the Cohen-Macaulayness of `pr₂ ≫ f` at `z`.
 ## Implementation notes
 
 Flatness is transported by `Module.Flat.of_linearEquiv` applied to the `R`-linear equivalence
-underlying the algebra isomorphism; the algebra isomorphism is `AlgEquiv.ofRingEquiv` fed with the
+underlying the algebra isomorphism; the algebra isomorphism is `AlgEquiv.ofCommutes` fed with the
 compatibility, which is why the compatibility is stated as an equality of ring homomorphisms
 rather than pointwise.
 
@@ -65,7 +65,7 @@ private lemma flat_of_ringEquiv_comp {R A B : Type*} [CommRing R] [CommRing A] [
     (he : (e : A →+* B).comp (algebraMap R A) = algebraMap R B) (hA : Module.Flat R A) :
     Module.Flat R B :=
   have := hA
-  Module.Flat.of_linearEquiv (AlgEquiv.ofRingEquiv (f := e)
+  Module.Flat.of_linearEquiv (AlgEquiv.ofCommutes e
     (fun x => congrArg (fun φ : R →+* B => φ x) he)).symm.toLinearEquiv
 
 /-- **An affine chart adapted to a point and to an open of the target.** Around a point of the

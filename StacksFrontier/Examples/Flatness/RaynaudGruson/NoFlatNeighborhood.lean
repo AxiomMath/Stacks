@@ -154,9 +154,8 @@ private theorem flat_at_idealQB :
   let : Module (ringA k) T := Algebra.toModule
   let e : Localization.AtPrime (idealQB k) ≃ₐ[ringB k] T :=
     IsLocalization.algEquiv (idealQB k).primeCompl (Localization.AtPrime (idealQB k)) T
-  let eA : Localization.AtPrime (idealQB k) ≃ₐ[ringA k] T :=
-    { e.toRingEquiv with
-      commutes' := fun x => e.commutes (aToB k x) }
+  let eA := AlgEquiv.ofCommutes (R := ringA k) (e : Localization.AtPrime (idealQB k) ≃+* T)
+    fun x => e.commutes (aToB k x)
   have : @Module.Flat (ringA k) T _ _ Algebra.toModule :=
     RingHom.flat_algebraMap_iff.mp (aToB_localization_flat k)
   exact Module.Flat.of_linearEquiv eA.toLinearEquiv
@@ -194,8 +193,7 @@ private theorem flat_at_localized_prime (g : ringB k)
     IsLocalization.algEquiv (idealQB k).primeCompl
       (Localization.AtPrime (idealQB k)) (Localization.AtPrime pG.asIdeal)
   let eA : Localization.AtPrime (idealQB k) ≃ₐ[ringA k] Localization.AtPrime pG.asIdeal :=
-    { eB.toRingEquiv with
-      commutes' := fun x => eB.commutes (aToB k x) }
+    AlgEquiv.ofCommutes eB.toRingEquiv fun x => eB.commutes (aToB k x)
   exact @Module.Flat.of_linearEquiv _ _ _ _ _ _ _ _ hflatQ eA.symm.toLinearEquiv
 
 /-- Every principal neighbourhood of the distinguished prime `q_B` of `B` has a prime lying

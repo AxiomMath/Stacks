@@ -74,7 +74,7 @@ variable (R) in
 /-- The identification `C ≅ B` as an isomorphism of `R`-algebras. -/
 def transportAlgEquiv : letI := transportAlgebra R e; C ≃ₐ[R] B :=
   letI := transportAlgebra R e
-  AlgEquiv.ofRingEquiv (f := e) fun _ => rfl
+  AlgEquiv.ofCommutes e fun _ => rfl
 
 /-- **The Kähler forms of `φ : Λ ⟶ B` are the Kähler forms of `C` over `R`.** -/
 def formsTransport (p : ℕ) :
@@ -112,7 +112,7 @@ theorem formsTransport_ιMulti_d (p : ℕ) (x : Fin p → B) :
   rw [exteriorPower.map_apply_ιMulti, formsₛₗ_ιMulti]
   congr 1
   funext i
-  simp only [Function.comp_apply, LinearEquiv.coe_coe, baseEquiv_D, mapₛₗ_D]
+  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, baseEquiv_D, mapₛₗ_D]
   rfl
 
 end Transport

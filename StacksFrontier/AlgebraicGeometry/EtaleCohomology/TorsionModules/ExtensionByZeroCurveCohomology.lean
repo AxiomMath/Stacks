@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Prime
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionModules.ConstructibleCurveCohomology
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.InducedCompactification
 

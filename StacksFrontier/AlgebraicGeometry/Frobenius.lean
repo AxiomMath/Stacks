@@ -302,7 +302,7 @@ characteristic `p`. It is the `f`-fold Frobenius automorphism of `K`, and it fix
 pointwise because every element of a field with `q` elements satisfies `x ^ q = x`. -/
 @[stacks 03SU, sga "7 XXI 5.0"]
 noncomputable def arithmeticFrobenius (hcard : Fintype.card k = p ^ f) : K ≃ₐ[k] K :=
-  AlgEquiv.ofRingEquiv (f := iterateFrobeniusEquiv K p f) fun x ↦ by
+  AlgEquiv.ofCommutes (iterateFrobeniusEquiv K p f) fun x ↦ by
     rw [iterateFrobeniusEquiv_def, ← hcard, ← map_pow, FiniteField.pow_card]
 
 /-- The arithmetic Frobenius raises to the power the cardinality of the base field. -/

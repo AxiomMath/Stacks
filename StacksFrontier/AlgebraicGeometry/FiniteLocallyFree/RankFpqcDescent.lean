@@ -165,7 +165,7 @@ private lemma isFiniteLocallyFreeOfRank_SpecMap_iff {R S : CommRingCat.{u}} (φ 
   have hcomp : (Scheme.ΓSpecIso R).inv ≫ (Spec.map φ).appTop ≫ (Scheme.ΓSpecIso S).hom = φ := by
     simp
   let e : ↑Γ(Spec S, ⊤) ≃ₐ[↑R] ↑S :=
-    AlgEquiv.ofRingEquiv (f := (Scheme.ΓSpecIso S).commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes (Scheme.ΓSpecIso S).commRingCatIsoToRingEquiv
       fun r ↦ congrArg (fun ψ : R ⟶ S ↦ ψ.hom r) hcomp
   rw [isFiniteLocallyFreeOfRank_iff, and_iff_right (inferInstance : IsAffineHom (Spec.map φ)),
     sheafOfModules_isFiniteLocallyFreeOfRank_iff_module (Spec.map φ) d]

@@ -103,7 +103,7 @@ theorem isFractionRing_specResidueField_genericPoint (R : CommRingCat.{u}) [IsDo
   have hcomm : ∀ r : R, ε (algebraMap R (Spec R).functionField r) =
       algebraMap R ((Spec R).residueField (genericPoint (Spec R))) r := fun r =>
     (congrArg (fun φ : R ⟶ _ => φ.hom r) (specResidueFieldAlgebra_eq R)).symm
-  exact IsLocalization.isLocalization_of_algEquiv _ (AlgEquiv.ofRingEquiv (f := ε) hcomm)
+  exact IsLocalization.isLocalization_of_algEquiv _ (AlgEquiv.ofCommutes ε hcomm)
 
 /-- `AlgebraicGeometry.isFractionRing_specResidueField_genericPoint` at a point presented as the
 generic point, which is the form its consumers meet. -/

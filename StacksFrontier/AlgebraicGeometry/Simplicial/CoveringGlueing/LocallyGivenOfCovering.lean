@@ -102,7 +102,7 @@ def indexRho {b b' : IndexCategory f} (g : b' ⟶ b) :
 theorem indexRhoBase_comp (hρ : IsCocycle f ρ) {b b' b'' : IndexCategory f} (g : b' ⟶ b)
     (k : b'' ⟶ b') :
     (indexRhoBase f E ρ (k ≫ g)).hom =
-      (derivedOverMapComp.{0} X (Over.comp_left _ _ _ k.hom g.hom).symm).hom.app
+      (derivedOverMapComp.{0} X (Over.comp_left k.hom g.hom).symm).hom.app
           ((derivedOverMap.{0} X b.a).obj (E b.i)) ≫
         (derivedOverMap.{0} X k.hom.left).map (indexRhoBase f E ρ g).hom ≫
           (indexRhoBase f E ρ k).hom := by
@@ -114,7 +114,7 @@ theorem indexRhoBase_comp (hρ : IsCocycle f ρ) {b b' b'' : IndexCategory f} (g
   have tr := overlapIso_trans f ρ hρ ((k ≫ g).hom.left ≫ b.a) (k.hom.left ≫ b'.a) b''.a
     (Index.comp_comp_w g k) (Index.comp_w k) (Index.comp_w (k ≫ g))
   have ass := X.derivedOverMapComp_assoc b.a g.hom.left k.hom.left
-    (rfl : g.hom.left ≫ b.a = g.hom.left ≫ b.a) (Over.comp_left _ _ _ k.hom g.hom).symm ha
+    (rfl : g.hom.left ≫ b.a = g.hom.left ≫ b.a) (Over.comp_left k.hom g.hom).symm ha
     (rfl : (k ≫ g).hom.left ≫ b.a = (k ≫ g).hom.left ≫ b.a) (E b.i)
   have res' : (derivedOverMap.{0} X k.hom.left).map
         (overlapIso f ρ (g.hom.left ≫ b.a) b'.a (Index.comp_w g)).hom ≫
@@ -125,7 +125,7 @@ theorem indexRhoBase_comp (hρ : IsCocycle f ρ) {b b' b'' : IndexCategory f} (g
           (Index.comp_comp_w g k)).hom := by
     rw [res]
     simp only [Iso.inv_hom_id_app_assoc]
-  have ass' : (derivedOverMapComp.{0} X (Over.comp_left _ _ _ k.hom g.hom).symm).hom.app
+  have ass' : (derivedOverMapComp.{0} X (Over.comp_left k.hom g.hom).symm).hom.app
           ((derivedOverMap.{0} X b.a).obj (E b.i)) ≫
         (derivedOverMap.{0} X k.hom.left).map
           ((derivedOverMapComp.{0} X (rfl : g.hom.left ≫ b.a = g.hom.left ≫ b.a)).inv.app

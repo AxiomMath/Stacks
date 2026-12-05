@@ -44,6 +44,17 @@ This is the equality of fractions in `R_a = Localization.Away a`, so `R[I/a]` is
 * `affineBlowup_baseChange_iso`: for a ring map `R → S`, `J = I S` and `b` the image of `a`,
   `(S ⊗[R] R[I/a]) / (S ⊗[R] R[I/a])[b^∞] ≅ S[J/b]`.
 
+## Implementation notes
+
+`Blowup I a` is a plain definition of `Quotient (BlowupRepr.setoid I a)`, which instance search
+does not unfold. The `Neg`, `Mul` and `Add` instances therefore take arguments of type
+`Blowup I a` (`Quotient.liftOn x ..`, `Quotient.liftOn₂ x y ..`) rather than being
+`Quotient.lift ..` and `Quotient.lift₂ ..`, whose arguments have type
+`Quotient (BlowupRepr.setoid I a)`: only then does instance search identify them with the
+operations `fun x y : Blowup I a => x * y` and so on of the ring structure, as it must for a
+structure that carries them as separate instances, such as an algebra isomorphism
+`Blowup I a ≃ₐ[R] B`.
+
 ## References
 
 * [Stacks Project, Tag 052R](https://stacks.math.columbia.edu/tag/052R)
@@ -463,16 +474,16 @@ instance : Zero (Blowup I a) := ⟨mk (BlowupRepr.zeroRepr I)⟩
 instance : One (Blowup I a) := ⟨mk (BlowupRepr.oneRepr I)⟩
 
 /-- Negation on `R[I/a]`, induced by negating the numerator of a representative. -/
-instance : Neg (Blowup I a) :=
-  ⟨Quotient.lift (fun p => mk (BlowupRepr.negRepr p))
-    (fun _ _ h => Quotient.sound (BlowupRepr.negRepr_rel h))⟩
+instance : Neg (Blowup I a) where
+  neg x := Quotient.liftOn x (fun p => mk (BlowupRepr.negRepr p))
+    fun _ _ h => Quotient.sound (BlowupRepr.negRepr_rel h)
 
 /-- Multiplication on `R[I/a]`, induced by `(x/aⁿ)(y/aᵐ) = (x y)/a^(n+m)`. -/
-instance : Mul (Blowup I a) :=
-  ⟨Quotient.lift₂ (fun p q => mk (BlowupRepr.mulRepr p q))
-    (fun _ _ _ _ h₁ h₂ => Quotient.sound
+instance : Mul (Blowup I a) where
+  mul x y := Quotient.liftOn₂ x y (fun p q => mk (BlowupRepr.mulRepr p q))
+    fun _ _ _ _ h₁ h₂ => Quotient.sound
       ((BlowupRepr.rel_equiv I a).trans (BlowupRepr.mulRepr_rel_left _ _ _ h₁)
-        (BlowupRepr.mulRepr_rel_right _ _ _ h₂)))⟩
+        (BlowupRepr.mulRepr_rel_right _ _ _ h₂))
 
 /-- The product of two classes is the class of the product of the representatives. -/
 @[simp] theorem mk_mul (p q : BlowupRepr I) :
@@ -489,11 +500,11 @@ instance : Mul (Blowup I a) :=
 @[simp] theorem one_def : (1 : Blowup I a) = mk (BlowupRepr.oneRepr I) := rfl
 
 /-- Addition on `R[I/a]` for `a ∈ I`, induced by `x/aⁿ + y/aᵐ = (aᵐ x + aⁿ y)/a^(n+m)`. -/
-instance [ha : Fact (a ∈ I)] : Add (Blowup I a) :=
-  ⟨Quotient.lift₂ (fun p q => mk (BlowupRepr.addRepr ha.out p q))
-    (fun _ _ _ _ h₁ h₂ => Quotient.sound
+instance [ha : Fact (a ∈ I)] : Add (Blowup I a) where
+  add x y := Quotient.liftOn₂ x y (fun p q => mk (BlowupRepr.addRepr ha.out p q))
+    fun _ _ _ _ h₁ h₂ => Quotient.sound
       ((BlowupRepr.rel_equiv I a).trans (BlowupRepr.addRepr_rel_left ha.out _ _ _ h₁)
-        (BlowupRepr.addRepr_rel_right ha.out _ _ _ h₂)))⟩
+        (BlowupRepr.addRepr_rel_right ha.out _ _ _ h₂))
 
 /-- The sum of two classes is the class of the sum of the representatives. -/
 @[simp] theorem mk_add [ha : Fact (a ∈ I)] (p q : BlowupRepr I) :

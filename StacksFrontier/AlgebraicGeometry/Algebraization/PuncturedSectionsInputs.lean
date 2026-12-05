@@ -307,7 +307,7 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
     smul_top_le_ker_of_smul_eq_zero f _ fun y => hfkill _
   have hkerEq : LinearMap.ker (E.toLinearMap ∘ₗ ρ) = LinearMap.ker ρ := by
     ext x
-    simp only [LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.map_eq_zero_iff]
   have hkerρ : LinearMap.ker ρ =
       f • (⊤ : Submodule A

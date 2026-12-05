@@ -35,8 +35,9 @@ points.
 
 ## Implementation notes
 
-`AlgebraicGeometry.schemeSpaceFunctorCompιIso` is sealed by `irreducible_def`, so a consumer
-of this interface cannot rely on the isomorphism being the identity; the definitions of
+`AlgebraicGeometry.schemeSpaceFunctorCompιIso` is sealed by `@[no_expose]`, so a consumer
+of this interface, in a module importing this one, cannot rely on the isomorphism being the
+identity; the definitions of
 `AlgebraicGeometry.schemeSpace` and `AlgebraicGeometry.schemeSpaceMap` are not sealed, since some
 consumers still use their definitional form. `AlgebraicGeometry.schemeSpace_eq`,
 `AlgebraicGeometry.schemeSpace_obj`
@@ -96,11 +97,21 @@ theorem yonedaSpace_eq_schemeSpace (U : BigFppfOver B S hS) :
 
 variable (B S hS) in
 /-- The corestricted Yoneda embedding followed by the inclusion of algebraic spaces into
-presheaves is the Yoneda embedding. Sealed: consumers use it through
+presheaves is the Yoneda embedding. Sealed (`@[no_expose]`): consumers use it through
 `AlgebraicGeometry.schemeSpaceIso` and the naturality lemmas below. -/
-irreducible_def schemeSpaceFunctorCompιIso :
+@[no_expose]
+def schemeSpaceFunctorCompιIso :
     schemeSpaceFunctor B S hS ⋙ ObjectProperty.ι _ ≅ yoneda :=
   NatIso.ofComponents (fun U => Iso.refl (yoneda.obj U)) (fun _ => rfl)
+
+variable (B S hS) in
+/-- The defining equation of `AlgebraicGeometry.schemeSpaceFunctorCompιIso`: its components are
+identities. -/
+theorem schemeSpaceFunctorCompιIso_def :
+    schemeSpaceFunctorCompιIso B S hS =
+      (NatIso.ofComponents (fun U => Iso.refl (yoneda.obj U)) (fun _ => rfl) :
+        schemeSpaceFunctor B S hS ⋙ ObjectProperty.ι _ ≅ yoneda) :=
+  (rfl)
 
 /-- The presheaf underlying the algebraic space of a scheme is the representable presheaf. -/
 def schemeSpaceIso (U : BigFppfOver B S hS) : (schemeSpace U).obj ≅ yoneda.obj U :=

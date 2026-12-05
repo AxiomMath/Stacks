@@ -233,7 +233,6 @@ end FirstPage
 section AbutmentFiltration
 
 set_option backward.isDefEq.respectTransparency false
-
 open HomologicalComplex
 open ComplexShape
 
@@ -443,7 +442,6 @@ end ImageQuotient
 section ConeComparison
 
 set_option backward.isDefEq.respectTransparency false
-
 open ComposableArrows
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
@@ -508,7 +506,6 @@ end ConeComparison
 section Convergence
 
 set_option backward.isDefEq.respectTransparency false
-
 open ComposableArrows ComplexShape
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]

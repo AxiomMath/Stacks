@@ -281,7 +281,7 @@ public def rationalLift :
 public theorem rationalLift_integralSubmoduleInclusion (v : integralSubmodule Irat) :
     rationalLift H L (integralSubmoduleInclusion Irat v) =
       ((1 : ℚ_[ℓ]) ⊗ₜ[ℤ_[ℓ], algebraMap ℤ_[ℓ] ℚ_[ℓ]] L v) := by
-  simp only [rationalLift, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [rationalLift, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     IsBaseChange.equiv_symm_apply, LinearMap.baseChange_tmul]
   rfl
 

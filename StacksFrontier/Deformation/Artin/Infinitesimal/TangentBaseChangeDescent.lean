@@ -676,7 +676,7 @@ public theorem isTangentBaseChangeIso_of_surjective_oneMorphism [Algebra A C]
     (tangentLinearMapOfOneMorphism A B S hS toS hA p q Φ hΦ x hx F F' hq M) hk hsx k'
     (tangentLinearMapOfOneMorphism C B S hS toSC hC p q Φ hΦ y hy G G' hq N) hk' hsy
     θK e.toLinearMap hθK e.bijective hθk μ (fun t => by
-      rw [LinearEquiv.coe_coe, he, tangentLinearMapOfOneMorphism_apply,
+      rw [LinearEquiv.coe_toLinearMap, he, tangentLinearMapOfOneMorphism_apply,
         tangentLinearMapOfOneMorphism_apply]
       exact tangentMapOfOneMorphism_tangentPullbackFun _ hf hp hq Φ hΦ hx hy φ hφ ψ t)
   refine ⟨LinearEquiv.ofBijective (μ.liftBaseChange C) hbij, fun t => ?_⟩

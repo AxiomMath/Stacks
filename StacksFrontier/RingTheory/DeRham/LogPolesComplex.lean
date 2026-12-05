@@ -305,23 +305,24 @@ def logComplexUnitHom {t s : R} (u : Rˣ) (hs : s = (u : R) * t)
             (deRhamDifferential (A := A) 0 ω, (0 : ⋀[R]^0 (Ω[R⁄A]))) := by
           rw [logPairUnit_apply]
           simp
-        change ((logComplex ht).d 0 1).hom ((logFormsUnitMap (A := A) u hs 0).hom ω) =
-          (logFormsUnitMap (A := A) u hs 1).hom (((logComplex hs').d 0 1).hom ω)
+        change (logFormsUnitMap (A := A) u hs 1).hom (((logComplex hs').d 0 1).hom ω) =
+          ((logComplex ht).d 0 1).hom ((logFormsUnitMap (A := A) u hs 0).hom ω)
         simp only [logComplex_d]
-        exact (congrArg (Submodule.Quotient.mk
-          (p := Submodule.restrictScalars A (logRel A t 0))) hpair).symm
+        exact congrArg (Submodule.Quotient.mk
+          (p := Submodule.restrictScalars A (logRel A t 0))) hpair
     | succ q =>
         ext z
         obtain ⟨z, rfl⟩ : ∃ y : (⋀[R]^(q + 1) (Ω[R⁄A]) × ⋀[R]^q (Ω[R⁄A])) ⧸
             Submodule.restrictScalars A (logRel A s q), y = z := ⟨z, rfl⟩
         obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-        change ((logComplex ht).d (q + 1) (q + 1 + 1)).hom
-            ((logFormsUnitMap (A := A) u hs (q + 1)).hom (Submodule.Quotient.mk x)) =
-          (logFormsUnitMap (A := A) u hs (q + 1 + 1)).hom
-            (((logComplex hs').d (q + 1) (q + 1 + 1)).hom (Submodule.Quotient.mk x))
+        change (logFormsUnitMap (A := A) u hs (q + 1 + 1)).hom
+            (((logComplex hs').d (q + 1) (q + 1 + 1)).hom (Submodule.Quotient.mk x)) =
+          ((logComplex ht).d (q + 1) (q + 1 + 1)).hom
+            ((logFormsUnitMap (A := A) u hs (q + 1)).hom (Submodule.Quotient.mk x))
         simp only [logComplex_d]
-        exact congrArg (Submodule.Quotient.mk
-          (p := Submodule.restrictScalars A (logRel A t (q + 1)))) (logPairD_logPairUnit u q x)
+        exact (congrArg (Submodule.Quotient.mk
+          (p := Submodule.restrictScalars A (logRel A t (q + 1))))
+            (logPairD_logPairUnit u q x)).symm
 
 /-- In degree `p`, the morphism of complexes `logComplexUnitHom u hs hs' ht` is the comparison
 `logFormsUnitMap u hs p`. -/

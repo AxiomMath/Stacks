@@ -371,8 +371,8 @@ private lemma comp_left_transport {P W : Over S} (q : W ⟶ P)
   (transport_precomp D q.left _ _ h _ rfl).trans
     (transport_congr D _ _ _ _
       ((Category.assoc _ _ _).symm.trans
-        (congrArg (· ≫ (descentObj D).hom) (Over.comp_left _ _ _ q a).symm))
-      (Over.comp_left _ _ _ q b).symm (Over.comp_left _ _ _ q a).symm)
+        (congrArg (· ≫ (descentObj D).hom) (Over.comp_left q a).symm))
+      (Over.comp_left q b).symm (Over.comp_left q a).symm)
 
 /-- At a point `q` of `V ×_S X`, the transition action is transport from the image in `X` of the
 first component of `q` to its second component. -/

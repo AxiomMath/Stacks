@@ -404,8 +404,6 @@ set_option maxHeartbeats 800000 in
 -- Elaborating the many nested localization and tensor-product algebra structures here is
 -- expensive.
 set_option synthInstance.maxHeartbeats 80000 in
-set_option backward.isDefEq.respectTransparency false in
--- The two canonical localizations carry the algebra structures of both field factors.
 theorem formallySmoothNAdic_tensorProduct_fieldFactor
     (A : Type u) (B : Type v) (K L K₁ E : Type*)
     [CommRing A] [CommRing B] [Field K] [Field L] [Field K₁] [Field E]
@@ -526,7 +524,7 @@ private theorem exists_integralClosure_equiv_of_isIntegral
       right_inv := fun _ ↦ rfl
       map_mul' := fun _ _ ↦ rfl
       map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl }
+      map_smul' := fun _ _ ↦ rfl }
   exact ⟨e, fun _ ↦ rfl⟩
 
 theorem ramificationIdx_maximalIdeal_localizationAtPrime

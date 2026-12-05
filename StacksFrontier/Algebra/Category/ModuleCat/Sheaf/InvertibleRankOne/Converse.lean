@@ -164,7 +164,7 @@ theorem bijective_smul_of_tmul_eq_one [Module.Invertible A M] (Θ : M ⊗[A] P �
   have hleft : Function.LeftInverse c μ := by
     intro a
     simp only [hc, hμ, LinearMap.coe_comp, Function.comp_apply, LinearMap.flip_apply,
-      TensorProduct.mk_apply, LinearMap.toSpanSingleton_apply, LinearEquiv.coe_coe]
+      TensorProduct.mk_apply, LinearMap.toSpanSingleton_apply, LinearEquiv.coe_toLinearMap]
     rw [← TensorProduct.smul_tmul', map_smul, h, smul_eq_mul, mul_one]
   have hright : Function.RightInverse c μ := Module.Invertible.rightInverse_of_leftInverse hleft
   exact ⟨hleft.injective, fun m => ⟨c m, hright m⟩⟩

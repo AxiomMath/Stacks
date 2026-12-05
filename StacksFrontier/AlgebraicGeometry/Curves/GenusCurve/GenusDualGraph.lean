@@ -525,7 +525,7 @@ theorem isTree_of_existsUnique_lt_adj {m : ℕ} (G : SimpleGraph (Fin (m + 1)))
         omega
     · intro e he
       induction e using Sym2.inductionOn with
-      | hf a b =>
+      | mk a b =>
         have hadj : G.Adj a b := by simpa using he
         rcases lt_or_gt_of_ne hadj.ne with hab | hab
         · refine ⟨⟨b, a⟩, ?_, rfl⟩

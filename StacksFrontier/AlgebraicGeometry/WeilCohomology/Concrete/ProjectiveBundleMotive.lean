@@ -105,7 +105,7 @@ theorem bijective_sum_baseChange {ι : Type*} [Fintype ι] {M : ι → Type*}
       induction x using TensorProduct.inductionOn with
       | add a b ha hb => rw [Pi.single_add, map_add, map_add, ha, hb]
       | tmul q m =>
-        rw [LinearMap.sum_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        rw [LinearMap.sum_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           TensorProduct.piRight_symm_single, LinearMap.baseChange_tmul, hTsum',
           Finset.sum_eq_single i (fun j _ hj ↦ by
             rw [LinearMap.comp_apply, LinearMap.proj_apply, Pi.single_eq_of_ne hj, map_zero])

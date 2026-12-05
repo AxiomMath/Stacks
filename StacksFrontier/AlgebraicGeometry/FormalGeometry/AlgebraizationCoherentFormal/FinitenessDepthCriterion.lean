@@ -283,7 +283,7 @@ private lemma one_le_height_map_quotient {A : Type*} [CommRing A] {p q : Ideal A
     (1 : ℕ∞) ≤ (q.map (Ideal.Quotient.mk p)).height := by
   have : IsDomain (A ⧸ p) := Ideal.Quotient.isDomain p
   rw [Order.one_le_iff_ne_zero, Ne, Ideal.height_eq_zero_iff_eq_bot]
-  obtain ⟨x, hxq, hxp⟩ := IsConcreteLE.exists_of_lt hpq
+  obtain ⟨x, hxq, hxp⟩ := exists_mem_notMem_of_lt hpq
   intro hbot
   have hx : Ideal.Quotient.mk p x ∈ q.map (Ideal.Quotient.mk p) :=
     Ideal.mem_map_of_mem _ hxq

@@ -634,7 +634,8 @@ noncomputable def globalFunctionsRestrictionAlgHom :
   letI (c : ConnectedComponents (points B (Spec (.of A)) hA X)) :
       Algebra A (componentFunctions B (Spec (.of A)) hA X c) :=
     componentFunctionsAlgebra A B hA X c
-  ⟨globalFunctionsRestriction B (Spec (.of A)) hA X, fun _ => funext fun _ => rfl⟩
+  { toRingHom := globalFunctionsRestriction B (Spec (.of A)) hA X
+    commutes' _ := funext fun _ => rfl }
 
 end ComponentsOverBase
 

@@ -725,8 +725,6 @@ private lemma exists_isPushout_localIso {J : Type u} [SmallCategory J] [IsFilter
 
 /-! ## Composition of ind-Zariski ring maps -/
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- The `R`-algebras of finite type over `R` are essentially small. -/
 @[ega "IV 18.6.1" "partial"]
 public alias CommRingCat.essentiallySmall_finiteType :=
@@ -825,8 +823,8 @@ private theorem ind_localIso_iff_factorization {A B : Type u} [CommRing A] [Comm
     let _ := E.hom.hom.toAlgebra
     refine ⟨E.right, inferInstance, inferInstance,
       Algebra.isLocalIso_iff_locally.mpr hli,
-      ⟨g.right.hom, fun x ↦ congr($(Under.w g).hom x)⟩,
-      ⟨h.right.hom, fun x ↦ congr($(Under.w h).hom x)⟩, ?_⟩
+      { g.right.hom with commutes' x := congr($(Under.w g).hom x) },
+      { h.right.hom with commutes' x := congr($(Under.w h).hom x) }, ?_⟩
     ext x
     exact congr($(congrArg Under.Hom.right he).hom x)
   · intro H C hC f
@@ -834,7 +832,7 @@ private theorem ind_localIso_iff_factorization {A B : Type u} [CommRing A] [Comm
     let _ : Algebra.FinitePresentation A C.right :=
       RingHom.finitePresentation_algebraMap.mp hC
     obtain ⟨E, _, _, hli, g, h, he⟩ := H C.right
-      ⟨f.right.hom, fun x ↦ congr($(Under.w f).hom x)⟩
+      { f.right.hom with commutes' x := congr($(Under.w f).hom x) }
     refine ⟨Under.mk (CommRingCat.ofHom (algebraMap A E)),
       Under.homMk (CommRingCat.ofHom g.toRingHom) (by ext x; exact g.commutes x),
       Under.homMk (CommRingCat.ofHom h.toRingHom) (by ext x; exact h.commutes x),
@@ -876,11 +874,9 @@ private theorem ind_localIso_changeScalars {A : Type u} {B : Type v} {T : Type w
   refine (CommAlgCat.localIso.{v, w} B).ind.prop_of_iso ?_ ht
   exact @CommAlgCat.isoMk B _ (E.functor.obj (CommAlgCat.of A T)) T
     _ _ (E.functor.obj (CommAlgCat.of A T)).algebra _
-    { toRingEquiv := RingEquiv.refl T
-      commutes' := by
-        intro b
-        change algebraMap A T (e.symm b) = algebraMap B T b
-        rw [he, e.apply_symm_apply] }
+    (AlgEquiv.ofCommutes (RingEquiv.refl T) fun b => by
+      change algebraMap A T (e.symm b) = algebraMap B T b
+      rw [he, e.apply_symm_apply])
 
 /-- Ind-Zariski-ness transports along a commuting square of ring equivalences, even when the two
 sides live in different universes: the factorization criterion is checked after shrinking the

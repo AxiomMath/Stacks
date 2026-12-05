@@ -31,7 +31,6 @@ open scoped TensorProduct
 namespace Stacks.DegreePExtensionLevel
 
 set_option backward.isDefEq.respectTransparency false
-
 private lemma adjoin_singleton_sub_div
     {K L : Type*} [Field K] [Field L] [Algebra K L]
     (y : L) (a b : K) (hb : b ≠ 0) :
@@ -466,7 +465,7 @@ private noncomputable def tensorProductMapEquiv
   letI : Algebra (L ⊗[K] E) (M ⊗[K] E) := ι.toRingHom.toAlgebra
   let e := (Algebra.TensorProduct.comm L (L ⊗[K] E) M).trans
     (Algebra.TensorProduct.cancelBaseChange K L L M E)
-  refine { __ := e.toRingEquiv, commutes' := ?_ }
+  refine AlgEquiv.ofCommutes e.toRingEquiv ?_
   intro x
   change e (algebraMap (L ⊗[K] E) ((L ⊗[K] E) ⊗[L] M) x) = ι x
   induction x using TensorProduct.inductionOn with
@@ -481,7 +480,7 @@ private lemma tensorProductMapEquiv_tmul
     [Algebra K L] [Algebra K M] [Algebra L M] [Algebra K E]
     [IsScalarTower K L M] (l : L) (a : E) (m : M) :
     tensorProductMapEquiv K L M E ((l ⊗ₜ[K] a) ⊗ₜ[L] m) = (l • m) ⊗ₜ[K] a := by
-  simp [tensorProductMapEquiv]
+  simp [tensorProductMapEquiv, AlgEquiv.ofCommutes_apply]
 
 /-- An algebra equivalence carries a generator of the whole algebra to a generator. -/
 private lemma adjoin_singleton_algEquiv_eq_top

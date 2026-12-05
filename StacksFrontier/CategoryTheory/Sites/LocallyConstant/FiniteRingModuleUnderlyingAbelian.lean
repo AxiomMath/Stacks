@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.LocallyConstantSerreClass
 public import StacksFrontier.CategoryTheory.Sites.LocallyConstant.AbelianUnderlyingSets

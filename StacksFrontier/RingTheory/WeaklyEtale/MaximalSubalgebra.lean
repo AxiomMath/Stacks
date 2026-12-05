@@ -217,8 +217,6 @@ end GreatestSubalgebra
 
 section MaximalSubalgebraFunctor
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
 private noncomputable def maxSubalgebra (K : Type u) [Field K]
@@ -490,6 +488,7 @@ private lemma reduction_iso (K : Type u) [Field K]
 variable {K : Type u} [Field K] {J : Type v} [SmallCategory J] [IsFiltered J]
   {F : J ⥤ CommAlgCat.{v} K}
 
+set_option backward.isDefEq.respectTransparency false in
 private abbrev colimitAlgebra (c : Cocone (F ⋙ forget₂ _ CommRingCat.{v}))
     (hc : IsColimit c) (j : J) : Algebra K c.pt :=
   (c.ι.app j).hom.comp (algebraMap K (F.obj j)) |>.toAlgebra' <| by

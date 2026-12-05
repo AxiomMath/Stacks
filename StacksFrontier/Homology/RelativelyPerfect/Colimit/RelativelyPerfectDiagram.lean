@@ -201,7 +201,6 @@ private theorem exists_relativelyPerfect_stage
 section StageTailHomColimit
 
 set_option backward.isDefEq.respectTransparency false
-
 private def stageTailUnderFunctor
     {R₀ : Type uR} [CommRing R₀]
     {I : Type uI} [Category.{uJ} I]
@@ -537,8 +536,6 @@ namespace Strictification
 open CategoryTheory.Bicategory
 
 set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
-
 universe uIndex vIndex uObj vHom
 
 variable {Index : Type uIndex} [Category.{vIndex} Index]
@@ -774,7 +771,7 @@ lemma canonicalTransitionIso_hom_app {source target : Index} (arrow : source ⟶
     (canonicalTransitionIso diagram arrow).hom.app object =
       eqToHom (canonicalTransitionObject diagram arrow object) := by
   simp only [canonicalStageEquivalence, canonicalInverse, inducedFunctor_obj, inducedFunctor_map,
-    InducedCategory.homMk_hom, Cat.Hom.toNatIso, Functor.comp_obj, canonicalTransitionIso,
+    Cat.Hom.toNatIso, Functor.comp_obj, canonicalTransitionIso,
     pushEvaluationIso, Iso.trans_hom, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
     NatTrans.comp_app, Functor.whiskerLeft_app, NatIso.ofComponents_hom_app, comparison,
     Quiver.Hom.id_toLoc, Cat.Hom.comp_toFunctor, Iso.app_hom, diagram.mapComp_id_left_hom_app,
@@ -808,7 +805,7 @@ lemma canonicalTransition_id (stage : Index) (object : diagram.obj ⟨stage⟩) 
   dsimp only
   rw [canonicalTransitionIso_hom_app]
   simp only [canonicalStageEquivalence, canonicalInverse, inducedFunctor_obj, inducedFunctor_map,
-    InducedCategory.homMk_hom, Functor.id_obj, eqToIso.hom, eqToHom_app, Cat.Hom.toNatIso_hom,
+    Functor.id_obj, eqToIso.hom, eqToHom_app, Cat.Hom.toNatIso_hom,
     Cat.Hom.id_toFunctor, Cat.Hom.hom_inv_id_toNatTrans_app, Category.comp_id, Functor.comp_obj,
     Quiver.Hom.id_toLoc]
   rw [induced_eqToHom]

@@ -102,7 +102,7 @@ theorem derBC_bijective {w : P →ₐ[A'] X.obj} (ℓ : P →ₐ[A'] X'.obj)
     (hℓ : e.q.hom.hom.comp ℓ = w) {w₂ : P →ₐ[A'] Y.obj} (hw : φ.bot.hom.hom.comp w = w₂) :
     Function.Bijective (derBC hB ℓ hℓ hw) := by
   unfold derBC
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   refine (LinearEquiv.bijective _).comp ((derBaseChange_bijective
     (RingHom.ker (e.q.hom.hom : X'.obj →+* X.obj)) ℓ).comp ?_)
   exact (LinearEquiv.rTensor F

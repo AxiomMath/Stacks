@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+import Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
 
 /-!
 # Tensor, symmetric and exterior algebras commute with base change
@@ -82,16 +83,13 @@ variable (R : Type*) [CommRing R] (A : Type*) [CommRing A] [Algebra R A]
     (M : Type*) [AddCommGroup M] [Module R M]
 
 /-- The exterior algebra of a base change is isomorphic to the base change of the exterior
-algebra, sending `ι (1 ⊗ₜ m)` to `1 ⊗ₜ ι m`.
+algebra, sending `ι (1 ⊗ₜ m)` to `1 ⊗ₜ ι m`: the inverse of Mathlib's
+`ExteriorAlgebra.baseChangeEquiv`.
 Taking `A = S⁻¹R` gives compatibility with localization. -/
 @[stacks 0C6F "(3)"]
 theorem ExteriorAlgebra.exists_algEquiv_baseChange :
     ∃ e : ExteriorAlgebra A (A ⊗[R] M) ≃ₐ[A] A ⊗[R] ExteriorAlgebra R M,
       ∀ m : M, e (ι A (1 ⊗ₜ[R] m)) = 1 ⊗ₜ[R] ι R m :=
-  ⟨.ofAlgHom
-      (lift A ⟨(ι R).baseChange A, (ι R).baseChange_mul_self_eq_zero (ι_sq_zero (R := R))⟩)
-      (AlgHom.liftEquiv R A _ _ (lift R ⟨(ι A).restrictScalars R ∘ₗ TensorProduct.mk R A M 1,
-        fun m => by rw [LinearMap.comp_apply, LinearMap.restrictScalars_apply, ι_sq_zero]⟩))
-      (by ext; simp) (by ext; simp), fun m => by simp⟩
+  ⟨(baseChangeEquiv R M A).symm, baseChangeEquiv_symm_apply R M A 1⟩
 
 end Ring

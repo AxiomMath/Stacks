@@ -233,7 +233,7 @@ public theorem laumonAffineLineInput_of_absIrr (h : LaumonAffineLineAbsIrrInput.
       · right
         rw [← hW', h, Submodule.map_top, LinearMap.range_eq_top.2 hf]
     · have hbt : (Y g).val.BlockTriangular δ := fun i i' hii' => hYup g i i' hii'
-      rw [charpoly_submatrix_eq_charpoly_toSquareBlock _ δ t he₀ hre, hbt.charpoly]
+      rw [charpoly_submatrix_eq_charpoly_toSquareBlock _ δ t he₀ hre, hbt.charpoly_eq]
       by_cases ht : t ∈ Finset.univ.image δ
       · exact Finset.dvd_prod_of_mem _ ht
       · have : IsEmpty {i // δ i = t} :=

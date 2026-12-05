@@ -68,6 +68,10 @@ is the identity by the triangle identity; and
 `Stacks.Sheaves.RingedToposModules.hom_ext_moduleSheafFunctor` promotes that to an equality of
 morphisms of sheaves of modules.
 
+The comparison of the two readings of the direct image is proved once for variable rings and
+maps and then instantiated: the kernel checks it by unfolding the module structures of the
+inverse images, and on the concrete rings `f⁻¹f_*O` and `O` that unfolding is past its budget.
+
 Two spellings of one object are kept apart deliberately.  The inverse image carries the unit
 `𝒜`-module to the unit `f⁻¹𝒜`-module on the nose
 (`Stacks.Sheaves.ToposPullback.pullbackModuleUnitIso` is `CategoryTheory.Iso.refl`), but the two
@@ -117,6 +121,24 @@ lemma moduleSheafFunctor_map_pullbackModuleUnitIso_symm_hom_comp
         (pullbackModuleUnitIso J f.inverseImage O').symm.hom ≫ m = m :=
   Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
+/-- The comparison behind `restrictScalarsRingCounitCompDirectImageIso`, for variable rings and
+maps: for a finite-product-preserving functor `Φ` between categories of sheaves of sets, a
+morphism `α : S' ⟶ S` of sheaves of rings on its source and morphisms `u : R ⟶ Φ_*S'` and
+`v : R ⟶ Φ_*S` with `u ≫ Φ_*α = v`, the comparison of the inverse image with restriction of
+scalars along `α`, restricted along `u`, followed by the identification of the restrictions of
+scalars along `u ≫ Φ_*α` and along `v`, is the identity on underlying sheaves of sets. -/
+private lemma moduleSheafFunctor_map_pullbackModuleFunctorRestrictScalarsIso_trans_hom_app
+    (Φ : Sheaf J (Type w) ⥤ Sheaf K (Type w')) [Limits.PreservesFiniteProducts Φ]
+    {S S' : Sheaf J RingCat.{w}} (α : S' ⟶ S) {R : Sheaf K RingCat.{w'}}
+    (u : R ⟶ pullbackRingSheaf K Φ S') {v : R ⟶ pullbackRingSheaf K Φ S}
+    (h : u ≫ pullbackRingSheafMap K Φ α = v) (M : SheafOfModules.{w} S) :
+    (Sheaf.moduleSheafFunctor R).map
+      ((Functor.isoWhiskerRight (pullbackModuleFunctorRestrictScalarsIso K Φ α).symm
+          (SheafOfModules.restrictScalars u) ≪≫
+        Functor.isoWhiskerLeft (pullbackModuleFunctor K Φ S)
+          (SheafOfModules.restrictScalarsCongr h)).hom.app M) = 𝟙 _ :=
+  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+
 variable [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 omit [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
@@ -127,7 +149,9 @@ lemma moduleSheafFunctor_map_restrictScalarsRingCounitCompDirectImageIso_hom_app
     (M : SheafOfModules.{w} O) :
     (Sheaf.moduleSheafFunctor (pushforwardRingSheaf f O)).map
         ((restrictScalarsRingCounitCompDirectImageIso f O).hom.app M) = 𝟙 _ :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  moduleSheafFunctor_map_pullbackModuleFunctorRestrictScalarsIso_trans_hom_app f.pushforward
+    (ringCounit f O) (ringUnit f (pushforwardRingSheaf f O))
+    (ringUnit_comp_pushforwardRingMap_ringCounit f O) M
 
 /-- **The left adjoint of Stacks 03D4 at the unit module**: `O ⊗_{f⁻¹𝒜} f⁻¹𝒜 ≅ O`, for
 `𝒜 = f_*O`.

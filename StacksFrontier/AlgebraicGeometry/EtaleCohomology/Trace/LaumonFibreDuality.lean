@@ -79,8 +79,10 @@ theorem charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_compactifica
   rw [← (F.rationalCompactificationLinearEquiv B ℓ f kbar i E j₁ j₂).charpoly_conj]
   congr 1
   refine LinearMap.ext fun v => ?_
-  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_coe, F.rationalCompactificationLinearEquiv_frobenius B ℓ f kbar i E p q hcard,
+  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap,
+    F.rationalCompactificationLinearEquiv_frobenius B ℓ f kbar i E p q hcard,
     LinearEquiv.apply_symm_apply]
 
 end LAdicSheaf.CoefficientSheaf

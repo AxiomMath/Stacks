@@ -232,11 +232,11 @@ public theorem topologicalKrullDim_collinearLocus_inter_le_one {w : prodTwo k V}
     have ha : ∃ a ∈ pointSubmodule k V ((pr₁ k V).base t),
         a ∉ pointSubmodule k V ((pr₂ k V).base t) := by
       rw [h1, h2]
-      exact IsConcreteLE.not_le_iff_exists.mp hnotle
+      exact not_le_iff_exists_mem_notMem.mp hnotle
     have hb : ∃ b ∈ pointSubmodule k V ((pr₂ k V).base t),
         b ∉ pointSubmodule k V ((pr₁ k V).base t) := by
       rw [h1, h2]
-      exact IsConcreteLE.not_le_iff_exists.mp hnotge
+      exact not_le_iff_exists_mem_notMem.mp hnotge
     rw [hL, mem_linearSubspace_iff, lineSubmodule, ← h1, ← h2]
     exact pointSubmodule_inf_le_pointSubmodule_of_collinear k V htc ha hb
   -- `A` is closed, hence quasi-sober, and the third projection injects it into the line

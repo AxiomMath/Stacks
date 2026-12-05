@@ -229,7 +229,7 @@ omit [Module.Finite B Q.Cotangent] [Module.Projective B Q.Cotangent]
 theorem bcSpanP_surjective : (toHom (bcSpanP (B'' := B'') Q T')).IsDegreewiseSurjective := by
   constructor
   · intro z
-    obtain ⟨w, hw⟩ := surjective_baseChange (T := B'')
+    obtain ⟨w, hw⟩ := LinearMap.baseChange_surjective B''
       (LinearMap.fst_surjective (R := B') (M := B' ⊗[B] Q.Cotangent) (M₂ := T'.X₁))
       ((TensorProduct.AlgebraTensorModule.cancelBaseChange B B' B'' B'' Q.Cotangent).symm z)
     refine ⟨w, ?_⟩
@@ -238,7 +238,7 @@ theorem bcSpanP_surjective : (toHom (bcSpanP (B'' := B'') Q T')).IsDegreewiseSur
     rw [hw]
     exact LinearEquiv.apply_symm_apply _ z
   · intro z
-    obtain ⟨w, hw⟩ := surjective_baseChange (T := B'')
+    obtain ⟨w, hw⟩ := LinearMap.baseChange_surjective B''
       (LinearMap.fst_surjective (R := B') (M := B' ⊗[B] Q.CotangentSpace) (M₂ := T'.X₁))
       ((TensorProduct.AlgebraTensorModule.cancelBaseChange B B' B'' B'' Q.CotangentSpace).symm z)
     refine ⟨w, ?_⟩
@@ -266,8 +266,8 @@ omit [Algebra B B''] [IsScalarTower B B' B''] [Module.Finite B Q.Cotangent]
 /-- The base change to `B''` of the second leg of the span of `φ'` is degreewise surjective. -/
 theorem bcSpanQ_surjective {φ' : ChainMap (nlExtensionBaseChange Q B') T'}
     (hφ' : IsQuasiIso φ') : (toHom ((spanQ φ').baseChange B'')).IsDegreewiseSurjective :=
-  ⟨surjective_baseChange B'' (spanQ_surjective hφ').1,
-    surjective_baseChange B'' (spanQ_surjective hφ').2⟩
+  ⟨LinearMap.baseChange_surjective B'' (spanQ_surjective hφ').1,
+    LinearMap.baseChange_surjective B'' (spanQ_surjective hφ').2⟩
 
 omit [Algebra B B''] [IsScalarTower B B' B''] [Module.Finite B Q.Cotangent]
   [Module.Projective B Q.Cotangent] [Module.Finite B Q.CotangentSpace]
@@ -304,8 +304,8 @@ theorem detEquiv_span_baseChange {φ' : ChainMap (nlExtensionBaseChange Q B') T'
     (toHom_isQuasiIso (isQuasiIso_spanQ hφ')) (bcSpanQ_surjective hφ')
     (toHom_isQuasiIso (bcSpanQ_isQuasiIso hφ'bc)) (Ep.symm u)
   have hpbs : ((toHom (spanP T₁ T')).baseChange B'').IsDegreewiseSurjective :=
-    ⟨surjective_baseChange B'' LinearMap.fst_surjective,
-      surjective_baseChange B'' LinearMap.fst_surjective⟩
+    ⟨LinearMap.baseChange_surjective B'' LinearMap.fst_surjective,
+      LinearMap.baseChange_surjective B'' LinearMap.fst_surjective⟩
   have hspanPbc : IsQuasiIso ((spanP T₁ T').baseChange B'') :=
     isQuasiIso_of_isHomotopyEquiv ((isHomotopyEquiv_spanP T₁ T').baseChange B'')
   have hc2p := lineBaseChange_detEquiv (S := B'') (toHom (spanP T₁ T'))

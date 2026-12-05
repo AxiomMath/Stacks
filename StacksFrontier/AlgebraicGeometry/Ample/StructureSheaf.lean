@@ -138,7 +138,7 @@ theorem mem_nonvanishingLocus_unit_iff
   refine not_congr ⟨fun h => ?_, fun h => ?_⟩
   · have h2 := map_mem_smul_top (IsLocalRing.maximalIdeal (ringStalk X x))
       (unitStalkLinearEquiv X x).symm.toLinearMap h
-    simp only [LinearEquiv.coe_coe, unitStalkLinearEquiv_symm_grpGerm] at h2
+    simp only [LinearEquiv.coe_toLinearMap, unitStalkLinearEquiv_symm_grpGerm] at h2
     exact ideal_smul_top_le _ h2
   · rw [← ringGerm_smul_unitGerm X x ⊤ (Opens.mem_top x)]
     exact Submodule.smul_mem_smul h Submodule.mem_top

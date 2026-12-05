@@ -31,7 +31,7 @@ theorem IsAlgClosedIn.of_ringEquiv_square {k K k' K' : Type u} [Field k] [Field 
     (hcompat : ∀ a, eTop (algebraMap k K a) = algebraMap k' K' (eBase a))
     (h : IsAlgClosedIn k K) : IsAlgClosedIn k' K' := by
   let : Algebra k K' := ((algebraMap k' K').comp eBase.toRingHom).toAlgebra
-  let eTopAlg : K ≃ₐ[k] K' := { eTop with commutes' := hcompat }
+  let eTopAlg : K ≃ₐ[k] K' := AlgEquiv.ofCommutes eTop hcompat
   have hcustom : IsAlgClosedIn k K' := by
     refine eq_bot_iff.2 fun x hx => ?_
     have hy : eTopAlg.symm x ∈ (⊥ : IntermediateField k K) :=

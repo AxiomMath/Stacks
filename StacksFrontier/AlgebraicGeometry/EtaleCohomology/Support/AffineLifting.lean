@@ -178,7 +178,7 @@ private theorem syntomic_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B]
   let : Algebra A B := e.toRingHom.toAlgebra
   have : Algebra.Smooth A A := by infer_instance
   have : Algebra.Smooth A B := Algebra.Smooth.of_equiv (R := A)
-    (show A ≃ₐ[A] B from { e with commutes' := fun _ => rfl })
+    (show A ≃ₐ[A] B from AlgEquiv.ofCommutes e (fun _ => rfl))
   exact Algebra.Smooth.syntomic A B
 
 private theorem syntomicRingHom_respectsIso :

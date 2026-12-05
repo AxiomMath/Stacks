@@ -280,7 +280,7 @@ variable {C' : Type u₁} [Category.{v₁} C'] {C : Type u₂} [Category.{v₂} 
   (fSharp : OD ⟶ (u.sheafPushforwardCocontinuous RingCat.{r} J K).obj OC)
   (hsq : u' ⋙ v = v' ⋙ u)
   (hfinal : ∀ V' : D',
-    (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+    (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
       (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final)
 
 include hfinal in

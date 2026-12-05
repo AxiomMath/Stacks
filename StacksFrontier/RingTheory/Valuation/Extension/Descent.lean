@@ -57,29 +57,6 @@ private theorem isDiscreteValuationRing_at_height_one
   obtain ⟨_, hdvr⟩ := ((isDiscreteValuationRing_tfae R).out 5 1).mp hnormal
   exact hdvr
 
-/-- For an extension of discrete valuation rings, the length-theoretic ramification index of the
-maximal ideal of `B` over `A` agrees with the largest power of the maximal ideal of `B` containing
-the extension of the maximal ideal of `A`. -/
-private theorem ramificationIdx_eq_ramificationIdx'
-    (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Algebra A B] [FaithfulSMul A B] [IsLocalHom (algebraMap A B)] :
-    (IsLocalRing.maximalIdeal B).ramificationIdx A =
-      Stacks.DiscreteValuationRing.Ramification.ramificationIdx A B := by
-  have : IsDedekindDomain B :=
-    ((IsDiscreteValuationRing.TFAE B (IsDiscreteValuationRing.not_isField B)).out 1 3).mp ‹_›
-  have : (IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal A) :=
-    ⟨(IsLocalRing.maximalIdeal_comap (algebraMap A B)).symm⟩
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_prime A
-  have hmap : (IsLocalRing.maximalIdeal A).map (algebraMap A B) ≠ ⊥ := by
-    intro hbot
-    have hmem : algebraMap A B π ∈ (IsLocalRing.maximalIdeal A).map (algebraMap A B) :=
-      Ideal.mem_map_of_mem _ ((IsLocalRing.mem_maximalIdeal π).mpr hπ.irreducible.not_isUnit)
-    rw [hbot, Ideal.mem_bot] at hmem
-    exact hπ.ne_zero (FaithfulSMul.algebraMap_injective A B (by simpa using hmem))
-  rw [Stacks.DiscreteValuationRing.Ramification.ramificationIdx_def]
-  exact (Ideal.ramificationIdx'_eq_ramificationIdx' _ _ hmap).symm
-
 /-- When the ramification index is one, a uniformizer of `A` maps to a unit multiple of any
 uniformizer of `B`. -/
 private theorem exists_unit_mul_uniformizer_of_ramificationIdx_eq_one
@@ -92,7 +69,7 @@ private theorem exists_unit_mul_uniformizer_of_ramificationIdx_eq_one
   have hval : IsDiscreteValuationRing.addVal B (algebraMap A B π) =
       IsDiscreteValuationRing.addVal B ρ := by
     rw [Stacks.DiscreteValuationRing.Ramification.addVal_algebraMap_eq_ramificationIdx A B π hπ,
-      ← ramificationIdx_eq_ramificationIdx' A B, he,
+      Stacks.DiscreteValuationRing.Ramification.ramificationIdx_def, he,
       IsDiscreteValuationRing.addVal_uniformizer hρ, Nat.cast_one]
   obtain ⟨u, hu⟩ := (IsDiscreteValuationRing.addVal_eq_iff_associated _ _).mp hval
   exact ⟨u⁻¹, by rw [← hu, mul_comm]; simp⟩

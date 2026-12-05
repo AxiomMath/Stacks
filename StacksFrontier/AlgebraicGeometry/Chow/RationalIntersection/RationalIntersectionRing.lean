@@ -195,10 +195,6 @@ def rationalChernCharacterAlgEquiv :
   AlgEquiv.ofLinearEquiv ((LinearEquiv.ofBijective _
       (bijective_flip_rationalChernCharacterCap hX hb)).trans
         (RationalIntersectionRing.equiv hX hb))
-    (by
-      change rationalChernCharacterCap C sX 1 (rationalFundamentalClass C sX) = _
-      rw [rationalChernCharacterCap_one, one_apply_eq_self]
-      rfl)
     (rationalChernCharacterCap_mul_apply_rationalFundamentalClass hX hb)
 
 /-- `rationalChernCharacterAlgEquiv` is `α' ↦ ch(α') ∩ [X]`. -/

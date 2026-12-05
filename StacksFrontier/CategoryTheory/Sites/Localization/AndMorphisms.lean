@@ -106,7 +106,7 @@ public abbrev twoSquare (hsq : u' ⋙ v = v' ⋙ u) : TwoSquare v' u' u v :=
 `v(ψ) : u(v'(U')) = v(u'(U')) ⟶ v(V')`, is isomorphic to the functor
 `TwoSquare.costructuredArrowRightwards` of the `2`-square at `V'`. -/
 private def map₂IsoCostructuredArrowRightwards (hsq : u' ⋙ v = v' ⋙ u) (V' : D') :
-    CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+    CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
         (eqToHom hsq.symm) (𝟙 (v.obj V')) ≅
       (twoSquare hsq).costructuredArrowRightwards V' :=
   NatIso.ofComponents
@@ -122,7 +122,7 @@ private def map₂IsoCostructuredArrowRightwards (hsq : u' ⋙ v = v' ⋙ u) (V'
 public lemma guitartExact_twoSquare_mk (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal :
       ∀ V' : D',
-        (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+        (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
             (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     (TwoSquare.mk v' u' u v (eqToHom hsq.symm)).GuitartExact :=
   (TwoSquare.guitartExact_iff_final _).mpr fun V' ↦
@@ -222,7 +222,7 @@ public theorem
     [∀ F : C'ᵒᵖ ⥤ A, u'.op.HasPointwiseRightKanExtension F] (hsq : u' ⋙ v = v' ⋙ u)
     (hfinal :
       ∀ V' : D',
-        (CostructuredArrow.map₂ (S := u') (T := V') (U := u) (V := v.obj V') (F := v') (G := v)
+        (CostructuredArrow.map₂ (R := u') (L := V') (R' := u) (L' := v.obj V') (F := v') (G := v)
             (eqToHom hsq.symm) (𝟙 (v.obj V'))).Final) :
     Nonempty
         (v'.sheafPushforwardContinuous A J' J ⋙ u'.sheafPushforwardCocontinuous A J' K' ≅
@@ -482,7 +482,7 @@ private noncomputable def sheafPushforwardSquare :
 /-- The comparison functor of the square `j ⋙ u = u' ⋙ j_V` at an object `V'` of `D/V` is
 final. -/
 private lemma final_cmp (V' : Over V) :
-    (CostructuredArrow.map₂ (S := CostructuredArrow.toOver u V) (T := V') (U := u) (V :=
+    (CostructuredArrow.map₂ (R := CostructuredArrow.toOver u V) (L := V') (R' := u) (L' :=
         (Over.forget V).obj V') (F := CostructuredArrow.proj u V) (G := Over.forget V)
         (eqToHom (square u V)) (𝟙 ((Over.forget V).obj V'))).Final :=
   have : (CostructuredArrow.costructuredArrowToOverEquivalence.functor u V').Final :=

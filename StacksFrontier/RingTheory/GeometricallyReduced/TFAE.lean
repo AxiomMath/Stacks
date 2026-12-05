@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 public import Mathlib.RingTheory.Henselian

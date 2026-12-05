@@ -178,7 +178,7 @@ public theorem normalizationResidueQuotientMap_surjective
   have hsurj : Function.Surjective f := fun x =>
     (Ideal.pi_quotient_surjective hcop x).imp fun _ hb => funext hb
   intro y
-  refine Quotient.inductionOn' y fun x => ?_
+  refine Quotient.inductionOn y fun x => ?_
   obtain ⟨b, hb⟩ := hsurj x
   refine ⟨(LinearMap.range (Algebra.linearMap A B)).mkQ b, ?_⟩
   change (LinearMap.range (f.comp (Algebra.linearMap A B))).mkQ (f b) = _

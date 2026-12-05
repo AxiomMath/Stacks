@@ -3,6 +3,7 @@ module
 public import StacksFrontier.CategoryTheory.Sites.Hypercovering.MorphismProperty
 public import StacksFrontier.AlgebraicTopology.SimplicialObject.Coskeletal
 public import Mathlib.AlgebraicTopology.CechNerve
+public import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Augmented self-product simplicial objects are hypercoverings

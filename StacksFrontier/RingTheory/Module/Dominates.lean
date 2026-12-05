@@ -581,11 +581,11 @@ theorem pushoutInl_universallyInjective_of_dominates
   obtain ⟨z, hz⟩ := (rTensor_pushoutRel_exact f g Q _).mp hu
   have hg : g.rTensor Q z = u := by
     have h1 := congrArg ((LinearMap.fst R M' N).rTensor Q) hz
-    simpa only [← LinearMap.rTensor_comp_apply, LinearMap.fst_prod, LinearMap.fst_comp_inl,
+    simpa only [← LinearMap.rTensor_comp_apply, LinearMap.fst_comp_prod, LinearMap.fst_comp_inl,
       LinearMap.rTensor_id, LinearMap.id_coe, id_eq] using h1
   have hf : f.rTensor Q z = 0 := by
     have h1 := congrArg ((LinearMap.snd R M' N).rTensor Q) hz
-    simpa only [← LinearMap.rTensor_comp_apply, LinearMap.snd_prod, LinearMap.snd_comp_inl,
+    simpa only [← LinearMap.rTensor_comp_apply, LinearMap.snd_comp_prod, LinearMap.snd_comp_inl,
       LinearMap.rTensor_zero, LinearMap.zero_apply, LinearMap.rTensor_neg,
       LinearMap.neg_apply, neg_eq_zero] using h1
   rw [← hg]
@@ -604,9 +604,9 @@ theorem dominates_of_pushoutInl_universallyInjective
   have hkey : (LinearMap.inl R M' N).rTensor Q (g.rTensor Q z) = (g.prod (-f)).rTensor Q z := by
     apply rTensor_prod_ext (R := R) (Q := Q)
     · simp only [← LinearMap.rTensor_comp_apply, ← LinearMap.comp_assoc,
-        LinearMap.fst_comp_inl, LinearMap.fst_prod, LinearMap.id_comp]
+        LinearMap.fst_comp_inl, LinearMap.fst_comp_prod, LinearMap.id_comp]
     · simp only [← LinearMap.rTensor_comp_apply, ← LinearMap.comp_assoc,
-        LinearMap.snd_comp_inl, LinearMap.snd_prod, LinearMap.zero_comp,
+        LinearMap.snd_comp_inl, LinearMap.snd_comp_prod, LinearMap.zero_comp,
         LinearMap.rTensor_zero, LinearMap.zero_apply, LinearMap.rTensor_neg,
         LinearMap.neg_apply, hz, neg_zero]
   have h0 := (rTensor_pushoutRel_exact f g Q _).mpr ⟨z, hkey.symm⟩

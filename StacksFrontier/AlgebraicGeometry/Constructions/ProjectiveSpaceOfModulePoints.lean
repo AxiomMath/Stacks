@@ -187,7 +187,8 @@ theorem exists_surjective_ker_eq_of_finrank_quotient_eq_one (K : Submodule k V)
   let e : k ≃ₗ[k] (V ⧸ K) := LinearEquiv.ofBijective _ ⟨hinj, hsurj⟩
   refine ⟨e.symm.toLinearMap ∘ₗ K.mkQ, fun c => ?_, ?_⟩
   · obtain ⟨v, hv⟩ := K.mkQ_surjective (e c)
-    exact ⟨v, by simp only [LinearMap.comp_apply, hv, LinearEquiv.coe_coe, e.symm_apply_apply]⟩
+    exact ⟨v, by simp only [LinearMap.comp_apply, hv, LinearEquiv.coe_toLinearMap,
+      e.symm_apply_apply]⟩
   · rw [LinearMap.ker_comp, LinearEquiv.ker, Submodule.comap_bot, Submodule.ker_mkQ]
 
 /-- **A subspace of `V` has one-dimensional quotient exactly when it is the kernel of a

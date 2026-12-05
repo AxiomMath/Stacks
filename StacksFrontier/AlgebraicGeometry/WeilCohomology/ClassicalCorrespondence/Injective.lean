@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.GroupTheory.Complement
 public import StacksFrontier.AlgebraicGeometry.WeilCohomology.ClassicalCorrespondence.Extension
 public import StacksFrontier.AlgebraicGeometry.WeilCohomology.ClassicalCorrespondence.Transport
 public import StacksFrontier.AlgebraicGeometry.WeilCohomology.Concrete.ProjectiveLinePointTrace

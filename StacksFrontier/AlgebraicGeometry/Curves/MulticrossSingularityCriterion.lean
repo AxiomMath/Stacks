@@ -236,7 +236,7 @@ theorem nonempty_adicCompletion_algEquiv_multicross_iff
   · rintro ⟨heq, hge2⟩
     obtain ⟨n, hcount, e, he⟩ :=
       adicCompletion_algEquiv_multicross_of_deltaInvariant_eq k A hNagata hdim hres heq
-    refine ⟨n, ?_, ⟨{ e with commutes' := fun a => ?_ }⟩⟩
+    refine ⟨n, ?_, ⟨AlgEquiv.ofCommutes e fun a => ?_⟩⟩
     · rw [hcount] at hge2
       exact_mod_cast hge2
     · rw [algebraMap_multicross_eq k n]

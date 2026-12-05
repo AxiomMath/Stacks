@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Interval.Basic
 public import Mathlib.Algebra.Polynomial.CoeffMem

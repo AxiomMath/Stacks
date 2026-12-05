@@ -231,8 +231,8 @@ theorem exists_factorization_of_comp_idealι_eq_zero
         exact congrArg (fun z => z.hom x) (η.naturality k) }
   have hc : i.hom.c ≫ c = f.hom.c := by
     ext U x
-    have he := congrArg (fun k => (k.app (op U)) ((i.hom.c.app (op U)).hom x)) hη
-    have hh := congrArg (fun k => (k.app (op U)) x) hg
+    have he := congrArg (fun k => (k.app U) ((i.hom.c.app U).hom x)) hη
+    have hh := congrArg (fun k => (k.app U) x) hg
     exact he.trans hh
   have hiso : IsIso i.hom.base := hi.1
   exact exists_factorization_of_comorphism_factorization i f c hc

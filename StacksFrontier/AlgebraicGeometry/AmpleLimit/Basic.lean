@@ -313,9 +313,9 @@ private theorem exists_hom_comp_eq {J : Type u} [Category.{u} J] [IsCofiltered J
   have hx : ∀ x, a x ∈ insert j (Finset.univ.image a) := fun x =>
     Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ x))
   obtain ⟨k, f, hk⟩ := IsCofiltered.inf_exists (insert j (Finset.univ.image a))
-    (Finset.univ.image fun x => ⟨a x, j, hx x, Finset.mem_insert_self _ _, g x⟩)
+    (Finset.univ.image fun x => ⟨j, a x, Finset.mem_insert_self _ _, hx x, g x⟩)
   exact ⟨k, fun x => f (hx x), f (Finset.mem_insert_self _ _), fun x =>
-    hk (hx x) (Finset.mem_insert_self _ _) (Finset.mem_image.mpr ⟨x, Finset.mem_univ _, rfl⟩)⟩
+    hk (Finset.mem_insert_self _ _) (hx x) (Finset.mem_image.mpr ⟨x, Finset.mem_univ _, rfl⟩)⟩
 
 include c in
 /-- **[Stacks Project, Tag 09MT], from [Stacks Project, Tag 01Z0] for the tensor powers of the

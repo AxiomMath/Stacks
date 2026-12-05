@@ -51,20 +51,16 @@ private theorem isCompleteIntersection_of_fieldEquiv
     IsScalarTower.of_algebraMap_eq fun _ => by simp [RingHom.algebraMap_toAlgebra]
   have : Algebra.EssFiniteType k R := hEss
   have hEssK : Algebra.EssFiniteType K R := Algebra.EssFiniteType.of_comp k K R
-  let eAK : A ≃ₐ[K] (R ⧸ Ideal.ofList fs) := {
-    eA.toRingEquiv with
-    commutes' := fun c => by
+  let eAK : A ≃ₐ[K] (R ⧸ Ideal.ofList fs) :=
+    AlgEquiv.ofCommutes eA.toRingEquiv fun c => by
       change eA (algebraMap k A (eK.symm c)) =
         algebraMap K (R ⧸ Ideal.ofList fs) c
       rw [eA.commutes]
       rfl
-  }
-  let eABK : A ≃ₐ[K] B := {
-    eAB with
-    commutes' := fun c => by
+  let eABK : A ≃ₐ[K] B :=
+    AlgEquiv.ofCommutes eAB fun c => by
       change eAB (algebraMap k A (eK.symm c)) = algebraMap K B c
       rw [hmap, RingEquiv.apply_symm_apply]
-  }
   exact ⟨R, instR, inferInstance, hR, hEssK, fs, hfs, ⟨eABK.symm.trans eAK⟩⟩
 
 /-- Relative global complete intersection, as a property of a ring homomorphism. -/
@@ -89,7 +85,7 @@ private lemma relativeGCIRingHom_respectsIso :
     let : Algebra R T := (e.toRingHom.comp φ).toAlgebra
     have : Algebra.IsRelativeGlobalCompleteIntersection R S :=
       (relativeGCIRingHom_iff φ).mp hφ
-    have eAlg : S ≃ₐ[R] T := { e with commutes' := fun _ => rfl }
+    have eAlg : S ≃ₐ[R] T := AlgEquiv.ofCommutes e (fun _ => rfl)
     exact (relativeGCIRingHom_iff _).mpr
       (Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv eAlg)
   · intro R S T _ _ _ φ e hφ
@@ -101,11 +97,9 @@ private lemma relativeGCIRingHom_respectsIso :
       simp [RingHom.algebraMap_toAlgebra]
     have : IsScalarTower R S T := .of_algebraMap_eq fun r => by
       simp [RingHom.algebraMap_toAlgebra]
-    let eAlg : R ≃ₐ[S] S := {
-      e with
-      commutes' := fun x => by
+    let eAlg : R ≃ₐ[S] S :=
+      AlgEquiv.ofCommutes e fun x => by
         simp [RingHom.algebraMap_toAlgebra]
-    }
     let ePush : T ⊗[S] R ≃ₐ[T] T :=
       (Algebra.TensorProduct.congr (R := S) (S := T) (A := T) (B := R) (C := T) (D := S)
         (AlgEquiv.refl (R := T) (A₁ := T)) eAlg).trans

@@ -56,7 +56,8 @@ theorem eval_perfectDerivedTrace_single {R : Type} [CommRing R] (M : ModuleCat.{
     exact ⟨inferInstance, (hfree i).2⟩
   have : ∀ i, Module.Free R (P.X i) := fun i => (hfree i).1
   rw [perfectDerivedTrace_eq_alternatingTrace R ⟨_, hK⟩ _ P hP (Iso.refl _)
-    ((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).map g) (Category.comp_id _).symm,
+    ((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).map g)
+    ((Category.id_comp _).trans (Category.comp_id _)).symm,
     Stacks.InverseSystem.alternatingTrace_eval_eq_sum_trace, finsum_eq_single _ 0 (fun i hi => by
       have := hsub i hi
       rw [show (((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).map g).f i).hom = 0 from

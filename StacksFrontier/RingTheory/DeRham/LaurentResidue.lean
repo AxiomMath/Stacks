@@ -116,16 +116,16 @@ it is the `p`-th exterior power of `KaehlerDifferential.mapBaseChange`, evaluate
 theorem mapExteriorPower_eq_map_mapBaseChange (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     mapExteriorPower R A B p ω =
       exteriorPower.map p (mapBaseChange R A B)
-        (ExteriorAlgebra.exteriorPowerBaseChange A B (Ω[A⁄R]) p ((1 : B) ⊗ₜ[A] ω)) := by
+        (exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B p ((1 : B) ⊗ₜ[A] ω)) := by
   refine LinearMap.congr_fun (exteriorPower.linearMap_ext
     (f := mapExteriorPower R A B p)
     (g := (exteriorPower.map p (mapBaseChange R A B)).restrictScalars A ∘ₗ
-      ((ExteriorAlgebra.exteriorPowerBaseChange A B (Ω[A⁄R]) p).toLinearMap.restrictScalars A)
+      ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) B p).toLinearMap.restrictScalars A)
         ∘ₗ TensorProduct.mk A B (↥(⋀[A]^p (Ω[A⁄R]))) 1)
     (AlternatingMap.ext fun v ↦ ?_)) ω
   simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, TensorProduct.mk_apply,
-    mapExteriorPower_ιMulti, ExteriorAlgebra.exteriorPowerBaseChange_tmul_ιMulti, one_smul,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, TensorProduct.mk_apply,
+    mapExteriorPower_ιMulti, exteriorPower.baseChangeEquiv_tmul_ιMulti, one_smul,
     exteriorPower.map_apply_ιMulti]
   congr 1
   funext i
@@ -582,14 +582,13 @@ form, with the constant term taken in its Laurent variable. -/
 def pullbackRetract (p : ℕ) :
     ↥(⋀[A[T;T⁻¹]]^p (Ω[A[T;T⁻¹]⁄R])) →ₗ[R] ↥(⋀[A]^p (Ω[A⁄R])) :=
   (constCoeffTensor R A p).restrictScalars R ∘ₗ
-    ((ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹]
-        (Ω[A⁄R]) p).symm.toLinearMap.restrictScalars R ∘ₗ
+    ((exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] p).symm.toLinearMap.restrictScalars R ∘ₗ
       (coeffProjPow R A p).restrictScalars R)
 
 /-- The coefficient component of a pullback is `1 ⊗ ω`. -/
 theorem coeffProjPow_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     coeffProjPow R A p (mapExteriorPower R A A[T;T⁻¹] p ω) =
-      ExteriorAlgebra.exteriorPowerBaseChange A A[T;T⁻¹] (Ω[A⁄R]) p ((1 : A[T;T⁻¹]) ⊗ₜ[A] ω) := by
+      exteriorPower.baseChangeEquiv A (Ω[A⁄R]) A[T;T⁻¹] p ((1 : A[T;T⁻¹]) ⊗ₜ[A] ω) := by
   have h : exteriorPower.map p (mapBaseChange R A A[T;T⁻¹]) = mapBaseChangePow R A p := rfl
   rw [mapExteriorPower_eq_map_mapBaseChange, h, coeffProjPow_mapBaseChangePow]
 
@@ -598,7 +597,8 @@ theorem coeffProjPow_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R])))
 theorem pullbackRetract_mapExteriorPower (p : ℕ) (ω : ↥(⋀[A]^p (Ω[A⁄R]))) :
     pullbackRetract R A p (mapExteriorPower R A A[T;T⁻¹] p ω) = ω := by
   rw [pullbackRetract]
-  simp only [LinearMap.coe_comp, comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, comp_apply, LinearMap.coe_restrictScalars,
+    LinearEquiv.coe_toLinearMap,
     coeffProjPow_mapExteriorPower, LinearEquiv.symm_apply_apply, constCoeffTensor_one_tmul]
 
 /-- A form pulled back from `Ω^{p+1}_{A/R}` has no `dlog T`-component. -/
@@ -819,7 +819,7 @@ def incl : deRhamComplex R A ⟶ deRhamComplexWeightZero R A :=
       ext ω
       simp only [deRhamComplex_d, deRhamComplexWeightZero_d]
       refine Subtype.ext ?_
-      exact (mapExteriorPower_deRhamDifferential R A A[T;T⁻¹] p ω).symm
+      exact mapExteriorPower_deRhamDifferential R A A[T;T⁻¹] p ω
 
 /-- The inclusion is the pullback of forms in every degree. -/
 @[simp]
@@ -843,11 +843,11 @@ def residueHom : deRhamComplexWeightZero R A ⟶ deRhamComplexShift R A :=
         ext x
         simp only [deRhamComplexWeightZero_d, show residueF R A 0 = 0 from rfl,
           Limits.zero_comp]
-        exact (residue_deRhamDifferential_zero R A x.property).symm
+        exact residue_deRhamDifferential_zero R A x.property
     | succ q =>
         ext x
         simp only [deRhamComplexWeightZero_d, deRhamComplexShift_d_succ]
-        exact (residue_deRhamDifferential R A q x.property).symm
+        exact residue_deRhamDifferential R A q x.property
 
 /-- The residue map of complexes is the residue in every positive degree. -/
 @[simp]

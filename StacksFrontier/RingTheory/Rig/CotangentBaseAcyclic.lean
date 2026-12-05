@@ -71,7 +71,7 @@ public theorem bijective_liftBaseChange_of_bijective {R : Type*} [CommRing R]
     refine LinearMap.ext fun c => LinearMap.ext fun m => ?_
     funext j
     simp [TensorProduct.piScalarRightHom_tmul, Algebra.smul_def, mul_comm]
-  rw [← hE, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  rw [← hE, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (TensorProduct.piScalarRight R S S (Fin n)).bijective.comp
     (LinearEquiv.baseChange R S M (Fin n → R) (LinearEquiv.ofBijective d h)).bijective
 

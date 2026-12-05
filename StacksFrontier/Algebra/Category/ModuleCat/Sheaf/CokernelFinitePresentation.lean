@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Sites.EpiMono
+import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
 public import StacksFrontier.CategoryTheory.Sites.Modules.RingedSite
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import StacksFrontier.CategoryTheory.Sites.Modules.Colimits

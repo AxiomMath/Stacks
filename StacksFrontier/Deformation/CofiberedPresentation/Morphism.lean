@@ -68,11 +68,6 @@ variable (f : U.Elements ⥤ F)
 variable (over : f ⋙ p = Functor.Elements.π U)
 variable (P : PresentationGroupoid p U f over)
 
-private lemma elements_eqToHom_val {X Y : U.Elements} (h : X = Y) :
-    (eqToHom h).hom = eqToHom (congrArg (fun z : U.Elements => z.obj) h) := by
-  cases h
-  rfl
-
 /-- If a functor sends `e.hom` to `g` and `g ≫ g' = 𝟙 _`, then it sends `e.inv` to `g'`. -/
 private lemma map_inv_eq_of_map_hom {D : Type*} [Category D] {E : Type*} [Category E]
     (G : D ⥤ E) {A B : D} (e : A ≅ B) {g : G.obj A ⟶ G.obj B} {g' : G.obj B ⟶ G.obj A}
@@ -221,7 +216,7 @@ private lemma arrowIso_naturality {T S : C} (k : T ⟶ S) (a : P.arrows.obj T)
       ← f.map_comp]
     congr 1
     apply Functor.Elements.hom_ext
-    simp only [Functor.Elements.comp_hom, elements_eqToHom_val]
+    simp only [Functor.Elements.comp_hom, Functor.Elements.eqToHom_hom]
     change k ≫ eqToHom (_ : S = S) = k
     simp
   rw [← Category.assoc, hmap P.source hs', ← Category.assoc]
@@ -254,7 +249,7 @@ private lemma fiberTransition_id (T : C) :
       U.elementsMk T (U.map (𝟙 T) x.down) by simp)]
   congr 1
   apply Functor.Elements.hom_ext
-  simp [elements_eqToHom_val]
+  simp
 
 private lemma fiberTransition_comp {T S V : C} (k : T ⟶ S) (l : S ⟶ V) :
     fiberTransition p U f over P (k ≫ l) =
@@ -275,7 +270,7 @@ private lemma fiberTransition_comp {T S V : C} (k : T ⟶ S) (l : S ⟶ V) :
   simp only [← f.map_comp]
   congr 1
   apply Functor.Elements.hom_ext
-  simp [elements_eqToHom_val]
+  simp
 
 @[implicit_reducible]
 private noncomputable def presentationFunctor :
@@ -367,7 +362,7 @@ private lemma presentationFunctor_comp_quotient :
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   congr 1
   apply Functor.Elements.hom_ext
-  simp [elements_eqToHom_val]
+  simp
 
 private lemma fiberIso_surjective (T : C)
     {x y : P.toGroupoidInFunctors.Evaluation T}

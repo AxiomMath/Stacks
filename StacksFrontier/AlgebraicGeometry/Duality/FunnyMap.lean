@@ -371,7 +371,7 @@ theorem topWedgeProjection_eq_zero_of_card_lt {p n : ℕ} (r : L →ₗ[R] K) (�
   rw [topWedgeProjection_apply_ιMulti, AlternatingMap.domCoprod_apply, _root_.sum_apply]
   apply Finset.sum_eq_zero
   intro τ _
-  induction τ using Quotient.inductionOn' with | _ σ
+  induction τ using Quotient.inductionOn with | _ σ
   set v : Fin p ⊕ Fin n → L := (w ∘ finSumFinEquiv) with hv
   set A : Finset (Fin p ⊕ Fin n) := S.image finSumFinEquiv.symm with hA
   have hAcard : A.card = S.card :=
@@ -461,7 +461,7 @@ theorem topWedgeProjection_apply_append {p n : ℕ} {i : K →ₗ[R] L} (r : L �
     intro j; simp [hv, hw]
   refine (Finset.sum_eq_single_of_mem (Quotient.mk'' 1) (Finset.mem_univ _) ?_).trans ?_
   · intro τ _ hτ
-    induction τ using Quotient.inductionOn' with | _ σ
+    induction τ using Quotient.inductionOn with | _ σ
     obtain ⟨j, a, hja⟩ : ∃ (j : Fin n) (a : Fin p), σ (Sum.inr j) = Sum.inl a := by
       by_contra hcon
       refine hτ (mk_eq_one_of_inr σ fun j => ?_)
@@ -495,7 +495,7 @@ theorem topWedgeProjection_comp_map (p n : ℕ) (r : L →ₗ[R] K) (π : L →�
   rw [AlternatingMap.domCoprod_apply, AlternatingMap.domCoprod_apply, _root_.sum_apply,
     _root_.sum_apply]
   refine Finset.sum_congr rfl fun τ _ => ?_
-  induction τ using Quotient.inductionOn' with | _ σ
+  induction τ using Quotient.inductionOn with | _ σ
   rw [AlternatingMap.domCoprod.summand_mk'', AlternatingMap.domCoprod.summand_mk'']
   simp only [smul_apply, MultilinearMap.domDomCongr_apply, MultilinearMap.domCoprod_apply,
     AlternatingMap.coe_multilinearMap, AlternatingMap.compLinearMap_apply, LinearMap.coe_comp]

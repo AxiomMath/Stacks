@@ -208,8 +208,8 @@ theorem irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_finite
       Algebra k (componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
   let e₀ : globalFunctions B (Spec (.of k)) hS X ≃ₐ[k]
       componentFunctions B (Spec (.of k)) hS X default :=
-    fac.equivalence.trans (AlgEquiv.ofRingEquiv
-      (f := RingEquiv.piUnique fun c => componentFunctions B (Spec (.of k)) hS X c)
+    fac.equivalence.trans (AlgEquiv.ofCommutes
+      (RingEquiv.piUnique fun c => componentFunctions B (Spec (.of k)) hS X c)
       (fun _ => rfl))
   have _ := fac.isArtinian default
   have _ := fac.isLocal default
@@ -220,7 +220,7 @@ theorem irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_finite
   let eA : Shrink.{u} (globalFunctions B (Spec (.of k)) hS X) ≃ₐ[k]
       globalFunctions B (Spec (.of k)) hS X :=
     Shrink.algEquiv k (globalFunctions B (Spec (.of k)) hS X)
-  have hfinS := Module.Finite.equiv (R := k) eA.symm.toLinearEquiv
+  have hfinS := Module.Finite.of_surjective eA.symm.toAlgHom.toLinearMap eA.symm.surjective
   let e' : componentFunctions B (Spec (.of k)) hS X default ≃ₐ[k]
       Shrink.{u} (globalFunctions B (Spec (.of k)) hS X) := e₀.symm.trans eA.symm
   have hntS := e'.injective.nontrivial

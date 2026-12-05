@@ -91,7 +91,7 @@ public theorem hasDualizingComplexOnAffineCover_U
     StructureSheaf.IsLocalization.to_basicOpen S.A f
   let : Algebra S.A Γ(S.U.toScheme, V) := ((e : _ →+* _).comp (algebraMap S.A Γ(S.X, W))).toAlgebra
   let eA : Γ(S.X, W) ≃ₐ[S.A] Γ(S.U.toScheme, V) :=
-    AlgEquiv.ofRingEquiv (f := e) fun _ => rfl
+    AlgEquiv.ofCommutes e fun _ => rfl
   have : IsLocalization (Submonoid.powers f) Γ(S.U.toScheme, V) :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers f) eA
   exact ⟨_, Dualizing.isDualizingComplex_localization (Submonoid.powers f) K hK⟩

@@ -107,7 +107,7 @@ theorem milnorKTwo_pureSymbol (f g : Kˣ) :
     symb.milnorKTwo (milnorKTwoPureSymbol K f g) =
       (milnorKTheoryOneAddEquiv (ResidueField A)).symm (Additive.ofMul (symb f g)) := by
   simp only [milnorKTwo, milnorKTwoPureSymbol, AddMonoidHom.coe_comp, Function.comp_apply,
-    LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+    LinearMap.toAddMonoidHom_coe, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
     AddEquiv.coe_toAddMonoidHom, Submodule.liftQ_apply, tensor_tmul]
 
 end TameSymbol

@@ -194,7 +194,7 @@ private lemma existsUnique_comp_eq {k : ℕ} {D : M →ₗ[R] P}
     have h := hα₀ m
     simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars] at h ⊢
     rw [h]
-    simp only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     exact hcomp m
   exact ⟨_, hα, fun α₁ h₁ => eq_of_comp_eq hD fun m => (h₁ m).trans (hα m).symm⟩
 
@@ -652,7 +652,7 @@ private theorem exists_extension_of_jet [Algebra.FormallyEtale S S'] {f : M →�
       refine hf.equiv.injective ?_
       rw [LinearEquiv.apply_symm_apply, hf.equiv_tmul, one_smul]
     have h3 : u' 1 = u 1 := by rw [← map_one φ]; exact hlift 1
-    simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap]
     rw [h2, opOfJet_tmul, ← Algebra.TensorProduct.one_def, hvapp, map_one, h3]
 
 omit [IsScalarTower R S M'] in

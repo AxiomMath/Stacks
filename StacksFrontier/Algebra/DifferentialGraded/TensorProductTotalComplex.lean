@@ -132,7 +132,7 @@ lemma tensorToTotLinear_totSummandMap (p q n : ℤ) (h : p + q = n)
     tensorToTotLinear A B n (totSummandMap A B p q n h t) =
       (HomologicalComplex.ιTensorObj (toCochainComplex A) (toCochainComplex B) p q n h).hom t := by
   rw [tensorToTotLinear, ← componentEquiv_lof_eq_totSummandMap]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   exact DirectSum.toModule_lof (R := R) (ι := TotIndex n) (M := TotSummand A B n) ⟨(p, q), h⟩ t
 
@@ -158,7 +158,7 @@ private lemma roundTrip_eq (n : ℤ) :
         (componentEquiv A B n).toLinearMap) =
       (componentEquiv A B n).toLinearMap := by
   refine DirectSum.linearMap_ext R fun ⟨⟨p, q⟩, h⟩ ↦ LinearMap.ext fun t ↦ ?_
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [componentEquiv_lof_eq_totSummandMap, tensorToTotLinear_totSummandMap]
   exact congrFun (congrArg (fun f : _ ⟶ _ ↦ (ModuleCat.Hom.hom f).toFun)
     (ι_totToTensor A B p q n h)) t

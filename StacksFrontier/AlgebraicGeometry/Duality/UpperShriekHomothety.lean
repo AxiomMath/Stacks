@@ -81,7 +81,7 @@ theorem isIso_derivedHomothety_upperShriekFunctor_structureModel [Perfect f.left
       (HasRingHomProperty.appLE @Perfect f.left ‹_› ⟨V, hV⟩ ⟨U, hU⟩ hUV)
     exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution _).mpr
       (Algebra.Perfect.exists_finite_projective_resolution
-        (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+        { toRingHom := p.toRingHom, commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
   obtain ⟨J, b, hJge, hJinj, ⟨eJ⟩, hJ⟩ :=
     Dualizing.upperShriekFunctor_unit_exists_quasiIso_homothety.{u, u} p
       (StacksDraft.Perfect.isPerfectModule_ulift.{u, u} Γ(X.left, U) hperf₀)

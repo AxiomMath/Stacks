@@ -88,7 +88,7 @@ def commonSubalgebra_fromF
     F.middle →ₐ[A] commonSubalgebra F G := by
   let f := IsScalarTower.toAlgHom A F.middle B
   exact f.codRestrict (commonSubalgebra F G) (fun z =>
-    (IsConcreteLE.le_iff.mp (show f.range ≤ commonSubalgebra F G from le_sup_left))
+    (IsMemLE.le_iff_mem_imp_mem.mp (show f.range ≤ commonSubalgebra F G from le_sup_left))
       (f.mem_range_self z))
 
 /-- The second intermediate algebra maps to the common subalgebra. -/
@@ -99,7 +99,7 @@ def commonSubalgebra_fromG
     G.middle →ₐ[A] commonSubalgebra F G := by
   let g := IsScalarTower.toAlgHom A G.middle B
   exact g.codRestrict (commonSubalgebra F G) (fun z =>
-    (IsConcreteLE.le_iff.mp (show g.range ≤ commonSubalgebra F G from le_sup_right))
+    (IsMemLE.le_iff_mem_imp_mem.mp (show g.range ≤ commonSubalgebra F G from le_sup_right))
       (g.mem_range_self z))
 
 /-- The map of the first intermediate algebra into the common subalgebra is compatible with

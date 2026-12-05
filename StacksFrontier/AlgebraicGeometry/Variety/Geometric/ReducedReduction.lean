@@ -2,6 +2,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
+import Mathlib.RingTheory.RingHom.EssFiniteType
 public import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 public import StacksCore.Tactic.StacksAttribute
 import StacksFrontier.AlgebraicGeometry.Morphisms.UniversalHomeomorphism.Affine.ResidueField
@@ -632,8 +633,7 @@ private theorem isGeometricallyReducedAt_of_reducedTensorProduct
     have H := Scheme.residue_residueFieldMap (q ≫ p) ξ
     rw [Scheme.residueFieldMap_comp] at H
     exact congrArg (fun h => h.hom ((StructureSheaf.toStalk K T.y).hom t)) H
-  let e : Q ≃ₐ[K] (Y.presheaf.stalk ξ) :=
-    { d.commRingCatIsoToRingEquiv with commutes' := hd }
+  let e : Q ≃ₐ[K] (Y.presheaf.stalk ξ) := AlgEquiv.ofCommutes d.commRingCatIsoToRingEquiv hd
   have : Algebra.IsGeometricallyReduced K Q := hgeo
   exact Algebra.IsGeometricallyReduced.of_injective e.symm.toAlgHom e.symm.injective
 

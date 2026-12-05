@@ -211,7 +211,7 @@ theorem bijective_liftBaseChange_of_linearEquiv (ρ : N →ₗ[R] N') (σ : P �
     (fun z => β.symm (σ.liftBaseChange S (LinearMap.lTensor S (α : N →ₗ[R] P) z)))
     (fun z w => by simp only [map_add]) (fun b m => ?_)
     (β.symm.bijective.comp (h.comp (LinearEquiv.lTensor S α).bijective))
-  simp only [LinearMap.lTensor_tmul, LinearMap.liftBaseChange_tmul, LinearEquiv.coe_coe,
+  simp only [LinearMap.lTensor_tmul, LinearMap.liftBaseChange_tmul, LinearEquiv.coe_toLinearMap,
     map_smul]
   rw [← hcomm m, β.symm_apply_apply]
 

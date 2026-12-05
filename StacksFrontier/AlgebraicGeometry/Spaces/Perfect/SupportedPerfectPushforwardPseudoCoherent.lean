@@ -104,9 +104,9 @@ theorem supportOfSheaf_relocalizeModulesEquivalence_functor_obj (F : Modules.{u,
         supportOfSheaf B T hT X ((SheafOfModules.toSheaf _).obj F) := by
   rw [supportOfSheaf_relocalize_eq_image B hT hS g hX,
     ← toSheaf_relocalizeModulesEquivalence_inverse_obj]
-  congr 1
-  exact supportOfSheaf_eq_of_isoSheaf B T hT X hX ((SheafOfModules.toSheaf _).mapIso
-    ((relocalizeModulesEquivalence B hT hS g X hX).unitIso.app F).symm)
+  exact congrArg (pointsRelocalize B T S hT hS g X '' ·) (supportOfSheaf_eq_of_isoSheaf B T hT X hX
+    ((SheafOfModules.toSheaf _).mapIso
+      ((relocalizeModulesEquivalence B hT hS g X hX).unitIso.app F).symm))
 
 end Relocalize
 

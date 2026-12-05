@@ -127,32 +127,30 @@ theorem isFlatOver_self_of_flat_diagonal
     exact IsLocalization.flat C W
   let eIso := X.presheaf.stalkCongr (.of_eq hx₂₁)
   let e : B ≃ₐ[R] A :=
-    { toRingEquiv := eIso.commRingCatIsoToRingEquiv
-      commutes' := by
-        intro r
-        change ((eIso.hom.hom.comp
-          ((f.stalkMap ((pullback.snd f f) z)).hom.comp
-            (eqToHom (congrArg Y.presheaf.stalk h)).hom)) r) =
-          (f.stalkMap ((pullback.fst f f) z)).hom r
-        have hnat := Scheme.Hom.stalkMap_congr_point f
-          ((pullback.snd f f) z) ((pullback.fst f f) z) hx₂₁
-        have hcanc :
-            eqToHom (congrArg Y.presheaf.stalk h) ≫
-              (Y.presheaf.stalkCongr (.of_eq
-                (congrArg (fun p : X => f.base p) hx₂₁))).hom = 𝟙 R :=
-          stalkCongr_eqToHom_cancel Y.presheaf h
-        have hcat :
-            eqToHom (congrArg Y.presheaf.stalk h) ≫
-              f.stalkMap ((pullback.snd f f) z) ≫ eIso.hom =
-            f.stalkMap ((pullback.fst f f) z) := by
-          refine (congrArg
-            (fun k => eqToHom (congrArg Y.presheaf.stalk h) ≫ k) hnat).trans ?_
-          refine (Category.assoc _ _ _).symm.trans ?_
-          refine (congrArg
-            (fun k => k ≫ f.stalkMap ((pullback.fst f f) z)) hcanc).trans ?_
-          exact Category.id_comp _
-        have hring := congrArg CommRingCat.Hom.hom hcat
-        exact DFunLike.congr_fun hring r }
+    AlgEquiv.ofCommutes eIso.commRingCatIsoToRingEquiv fun r => by
+      change ((eIso.hom.hom.comp
+        ((f.stalkMap ((pullback.snd f f) z)).hom.comp
+          (eqToHom (congrArg Y.presheaf.stalk h)).hom)) r) =
+        (f.stalkMap ((pullback.fst f f) z)).hom r
+      have hnat := Scheme.Hom.stalkMap_congr_point f
+        ((pullback.snd f f) z) ((pullback.fst f f) z) hx₂₁
+      have hcanc :
+          eqToHom (congrArg Y.presheaf.stalk h) ≫
+            (Y.presheaf.stalkCongr (.of_eq
+              (congrArg (fun p : X => f.base p) hx₂₁))).hom = 𝟙 R :=
+        stalkCongr_eqToHom_cancel Y.presheaf h
+      have hcat :
+          eqToHom (congrArg Y.presheaf.stalk h) ≫
+            f.stalkMap ((pullback.snd f f) z) ≫ eIso.hom =
+          f.stalkMap ((pullback.fst f f) z) := by
+        refine (congrArg
+          (fun k => eqToHom (congrArg Y.presheaf.stalk h) ≫ k) hnat).trans ?_
+        refine (Category.assoc _ _ _).symm.trans ?_
+        refine (congrArg
+          (fun k => k ≫ f.stalkMap ((pullback.fst f f) z)) hcanc).trans ?_
+        exact Category.id_comp _
+      have hring := congrArg CommRingCat.Hom.hom hcat
+      exact DFunLike.congr_fun hring r
   let eX := X.presheaf.stalkCongr (.of_eq hx₁)
   let ψ : C →+* A := ((pullback.diagonal f).stalkMap x ≫ eX.inv).hom
   have hψ : ψ.Flat := by

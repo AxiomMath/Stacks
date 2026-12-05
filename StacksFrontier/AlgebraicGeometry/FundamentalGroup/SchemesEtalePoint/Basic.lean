@@ -227,9 +227,10 @@ private theorem isOpen_galois_stabilizer_specMap
     IsOpen {σ : Gal(L/K) |
       Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g} := by
   classical
-  let α : E →ₐ[K] L := AlgHom.mk (Spec.homEquiv g).hom fun k =>
-    congrArg (fun f : CommRingCat.of K ⟶ CommRingCat.of L => f k)
-      (comp_spec_homEquiv_algebraMap K L E g hbase)
+  let α : E →ₐ[K] L :=
+    { (Spec.homEquiv g).hom with
+      commutes' := fun k => congrArg (fun f : CommRingCat.of K ⟶ CommRingCat.of L => f k)
+        (comp_spec_homEquiv_algebraMap K L E g hbase) }
   have hset : {σ : Gal(L/K) |
       Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g} =
       {σ : Gal(L/K) | σ.toAlgHom.comp α = α} := by
@@ -260,9 +261,10 @@ private noncomputable def specMapOverFieldToAlgHom
     {g : Spec (.of L) ⟶ Spec (.of E) //
       g ≫ Spec.map (CommRingCat.ofHom (algebraMap K E)) =
         Spec.map (CommRingCat.ofHom (algebraMap K L))} → (E →ₐ[K] L) := fun g => by
-  exact AlgHom.mk (Spec.homEquiv g.val).hom fun k =>
-    congrArg (fun f : CommRingCat.of K ⟶ CommRingCat.of L => f k)
-      (comp_spec_homEquiv_algebraMap K L E g.val g.property)
+  exact
+    { (Spec.homEquiv g.val).hom with
+      commutes' := fun k => congrArg (fun f : CommRingCat.of K ⟶ CommRingCat.of L => f k)
+        (comp_spec_homEquiv_algebraMap K L E g.val g.property) }
 
 /-- An algebra homomorphism, read as a map of spectra of fields over the base. -/
 private noncomputable def specMapOverFieldOfAlgHom

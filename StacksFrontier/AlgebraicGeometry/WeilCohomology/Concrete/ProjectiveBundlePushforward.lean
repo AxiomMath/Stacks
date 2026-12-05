@@ -207,7 +207,7 @@ theorem untwistTrace_bundleTraceTw :
   classical
   ext a
   simp only [untwistTrace, bundleTraceTw, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, Submodule.coe_subtype, coe_projGrade]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, Submodule.coe_subtype, coe_projGrade]
   conv_rhs => rw [← DirectSum.sum_support_decompose (𝔚.grade (bundle X E r)) a, map_sum]
   by_cases hmem : (2 * ((d + r : ℕ) : ℤ)) ∈ (DirectSum.decompose (𝔚.grade (bundle X E r)) a).support
   · rw [Finset.sum_eq_single_of_mem _ hmem]
@@ -269,7 +269,7 @@ omit [SheafOfModules.IsFiniteLocallyFreeOfRank E (r + 1)] in
 theorem untwistTrace_coe (Z : (SmoothProjectiveScheme k).FullSubcategory) (D : ℕ)
     (lam : tateTwist F 𝔚.tate (𝔚.grade Z (2 * (D : ℤ))) D →ₗ[F] F) (z : 𝔚.grade Z (2 * (D : ℤ))) :
     𝔚.untwistTrace Z D lam (z : 𝔚.H Z) = lam ((tateTwistCoordinates 𝔚.coord (D : ℤ)).symm z) := by
-  simp only [untwistTrace, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [untwistTrace, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   congr 2
   exact Subtype.ext (by rw [coe_projGrade, DirectSum.decompose_of_mem_same _ z.property])
 

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Products.Bifunctor
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TwistSectionRing
 import all StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TwistSectionRing
 import StacksCore.Tactic.EgaSgaAttribute

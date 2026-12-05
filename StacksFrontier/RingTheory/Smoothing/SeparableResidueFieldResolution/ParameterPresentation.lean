@@ -319,7 +319,7 @@ private lemma exists_parameterLocalizationEquiv
     change _ = Ideal.Quotient.mk J (MvPolynomial.map (algebraMap A Aj) (MvPolynomial.C x))
     rw [MvPolynomial.map_C]
   let eA : Localization.Away bj ≃ₐ[A] Q :=
-    AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (by
+    AlgEquiv.ofCommutes e.toRingEquiv (by
       intro x
       change e (algebraMap A (Localization.Away bj) x) = algebraMap A Q x
       rw [IsScalarTower.algebraMap_apply A B (Localization.Away bj),
@@ -397,7 +397,7 @@ private lemma formallySmooth_parameter_localization
     rw [IsScalarTower.algebraMap_apply R B L, hX]
     exact parameterLocalizationEquiv_X n a j i
   have : Algebra.FormallySmooth R T := formallySmooth_polynomial_over_parameters heX
-  let eR : L ≃ₐ[R] T := { e.toRingEquiv with commutes' := fun _ => rfl }
+  let eR : L ≃ₐ[R] T := AlgEquiv.ofCommutes e.toRingEquiv (fun _ => rfl)
   exact Algebra.FormallySmooth.of_equiv eR.symm
 
 private lemma mem_singularIdeal_of_smooth_away

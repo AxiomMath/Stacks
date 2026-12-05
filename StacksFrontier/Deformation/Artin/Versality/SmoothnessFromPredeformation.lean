@@ -515,9 +515,8 @@ private noncomputable def restrictArtinianLocalAlg
   letI : Algebra Λ k := ((algebraMap R k).comp r).toAlgebra
   letI : Algebra Λ A := ((algebraMap R A).comp r).toAlgebra
   exact { carrier := A
-          residueEquiv := {
-            __ := A.residueEquiv.toRingEquiv
-            commutes' := fun x => A.residueEquiv.commutes (r x) } }
+          residueEquiv := AlgEquiv.ofCommutes A.residueEquiv.toRingEquiv
+            fun x => A.residueEquiv.commutes (r x) }
 
 private noncomputable def restrictArtinianLocalAlgHom
     {Λ R k : Type u} [CommRing Λ] [CommRing R] [Field k] [Algebra R k]

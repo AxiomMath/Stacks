@@ -199,9 +199,6 @@ instance : IsDirectedOrder (FGSubalgebra R₀ R) where
 /-- The bottom subalgebra is finitely generated. -/
 instance : Nonempty (FGSubalgebra R₀ R) := ⟨⟨⊥, Subalgebra.fg_bot⟩⟩
 
-/-- The poset of finitely generated subalgebras is filtered. -/
-instance : IsFiltered (FGSubalgebra R₀ R) := isFiltered_of_directed_le_nonempty _
-
 /-- The diagram of finitely generated `R₀`-subalgebras of `R` and their inclusions. -/
 def fgSubalgebraDiagram : FGSubalgebra R₀ R ⥤ CommAlgCat.{u} R₀ where
   obj S := CommAlgCat.of R₀ S.val

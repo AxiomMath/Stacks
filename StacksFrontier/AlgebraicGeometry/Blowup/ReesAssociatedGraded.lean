@@ -216,9 +216,10 @@ theorem reesToGr_apply_of_mem {n : ℕ} {f : reesAlgebra I} (hf : f ∈ reesGrad
       DirectSum.of (fun k => piece (M := A) I k) n
         (mk I n ⟨(f : A[X]).coeff n, by simpa using f.property n⟩) := by
   have h : f = ((⟨f, hf⟩ : reesGrading I n) : reesAlgebra I) := rfl
-  rw [reesToGr, LinearMap.comp_apply, LinearEquiv.coe_coe, h,
+  rw [reesToGr, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h,
     DirectSum.decomposeLinearEquiv_apply_coe, DirectSum.toModule_lof]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, DirectSum.lof_eq_of, Submodule.mkQ_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, DirectSum.lof_eq_of,
+    Submodule.mkQ_apply]
   refine congrArg (DirectSum.of (fun k => piece (M := A) I k) n) ?_
   exact congrArg (mk I n) (Subtype.ext (by simp))
 

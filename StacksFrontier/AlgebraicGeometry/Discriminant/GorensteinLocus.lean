@@ -214,7 +214,7 @@ theorem isGorensteinLocalRing_fiber_iff_invertible_dualizingModule
     (IsScalarTower.toAlgHom R k T) (IsScalarTower.toAlgHom R B T)
     (fun _ _ => Commute.all _ _)
   let ψB : Fib →ₐ[B] T :=
-    { ψ with
+    { ψ.toRingHom with
       commutes' := fun b => by
         change ψ (1 ⊗ₜ[R] b) = algebraMap B T b
         rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]

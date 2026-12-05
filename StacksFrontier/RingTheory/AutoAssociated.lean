@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Mathlib.LinearAlgebra.Matrix.Dual
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.MittagLeffler.Projective
 public import StacksFrontier.LinearAlgebra.Matrix.DeterminantalRank

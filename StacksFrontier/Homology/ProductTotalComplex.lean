@@ -6,11 +6,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
--- The degree-transport maps `CplxCplx.cast` are degree casts whose `change`/`rfl`
--- steps below need to be checked at default transparency; verified load-bearing (removing it
--- breaks `smul_d_add_f_eq_zero_of_totalD_eq_zero` and `total_H0_eq_zero`).
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 

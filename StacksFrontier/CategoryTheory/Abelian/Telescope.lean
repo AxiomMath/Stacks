@@ -25,7 +25,6 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # The mapping telescope
 

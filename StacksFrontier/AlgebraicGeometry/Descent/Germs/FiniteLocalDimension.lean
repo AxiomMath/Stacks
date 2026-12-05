@@ -43,7 +43,7 @@ spectra rather than whole spaces.
 
 Primes of `S` are compared through `PrimeSpectrum.le_iff_specializes`, so that specialisation in
 the subspace topology on the support is read off from inclusion of ideals;
-`Ideal.IsIntegral.comap_lt_comap` is then exactly injectivity on specialisations. Surjectivity
+`Ideal.IsIntegral.under_lt_under` is then exactly injectivity on specialisations. Surjectivity
 onto the support downstairs is `Ideal.exists_ideal_over_prime_of_isIntegral` applied to the
 annihilator of `M`, whose contraction is the annihilator downstairs.
 

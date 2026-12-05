@@ -1080,7 +1080,7 @@ private lemma exists_pullbackTowerIso
     pullbackSymmetry_hom_comp_fst, pullbackLeftPullbackSndIso_inv_snd_snd,
     pullbackSymmetry_hom_comp_snd]
   dsimp [e₁, e₀]
-  simp only [Over.pullback_map_left, Over.mk_hom, Over.isoMk_hom_left, pullback.lift_fst]
+  simp only [Over.isoMk_hom_left, pullback.lift_fst]
   simp only [← Category.assoc, pullbackSymmetry_hom_comp_fst, pullbackLeftPullbackSndIso_hom_snd]
 
 /-- A closed subscheme of a locally Noetherian scheme is cut out by a finite type ideal. -/

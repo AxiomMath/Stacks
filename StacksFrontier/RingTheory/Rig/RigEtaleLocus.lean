@@ -493,7 +493,7 @@ public theorem exists_isEtaleOutside_localization_of_isRigEtale_adicCompletionOb
     have hJq : ¬ I.map (algebraMap A B) ≤ q.asIdeal := by
       rw [Ideal.map_le_iff_le_comap]
       exact (notMem_zeroLocus_iff I q).mp hqI
-    obtain ⟨s, hs, hsq⟩ := IsConcreteLE.not_le_iff_exists.mp
+    obtain ⟨s, hs, hsq⟩ := not_le_iff_exists_mem_notMem.mp
       (fun hle => hJq (Ideal.IsPrime.le_of_pow_le (n := c) hle))
     rw [Algebra.etaleLocus_eq_compl_support]
     exact ⟨notMem_support_of_smul_smul_eq_zero hg₂q hsq (hz₂ s hs),

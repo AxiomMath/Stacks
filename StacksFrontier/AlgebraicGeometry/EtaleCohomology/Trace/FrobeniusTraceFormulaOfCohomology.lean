@@ -39,13 +39,13 @@ public theorem isRoot_charpoly_div_of_isRoot_charpoly_smul {V : Type*} [AddCommG
     ext i j
     simp
   rw [← LinearMap.charpoly_toMatrix (c • f) b, hcM, ← Matrix.charpoly_map, hmap,
-    ← Matrix.charpoly_toLin', ← Module.End.hasEigenvalue_iff_isRoot_charpoly] at ha
-  rw [← LinearMap.charpoly_toMatrix f b, ← Matrix.charpoly_map, ← Matrix.charpoly_toLin',
+    ← Matrix.charpoly_mulVecLin, ← Module.End.hasEigenvalue_iff_isRoot_charpoly] at ha
+  rw [← LinearMap.charpoly_toMatrix f b, ← Matrix.charpoly_map, ← Matrix.charpoly_mulVecLin,
     ← Module.End.hasEigenvalue_iff_isRoot_charpoly]
   obtain ⟨v, hv⟩ := ha.exists_hasEigenvector
-  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.toLin'_apply] at hv
+  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply] at hv
   refine Module.End.hasEigenvalue_of_hasEigenvector (x := v) ?_
-  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
+  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.mulVecLin_apply]
   refine ⟨?_, hv.2⟩
   calc (M.map ι) *ᵥ v = (ι c)⁻¹ • (ι c • ((M.map ι) *ᵥ v)) := by
         rw [smul_smul, inv_mul_cancel₀ ((map_ne_zero ι).mpr hc), one_smul]

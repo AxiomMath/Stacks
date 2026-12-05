@@ -14,7 +14,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Cohomology is unchanged by pullback along a morphism to a bigger site
 

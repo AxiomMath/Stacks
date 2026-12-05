@@ -234,14 +234,14 @@ theorem prodOpenTensorIso_naturality (φ : T' ⟶ T) {U : G.left.Opens} {V : T.l
     congr 1
     · rw [AlgHom.id_apply, ← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
       exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
-        ((Over.comp_left _ _ _ _ _).symm.trans
+        ((Over.comp_left _ _).symm.trans
           (congrArg Over.Hom.left (stabilizerBaseChange_fst φ))) _ _ _ _) c
     · rw [sectionsAlgHom_apply, ← CommRingCat.comp_apply,
         Scheme.Hom.appLE_comp_appLE, ← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
       exact ConcreteCategory.congr_hom (Scheme.Hom.appLE_congr_hom
-        ((Over.comp_left _ _ _ _ _).symm.trans
+        ((Over.comp_left _ _).symm.trans
           ((congrArg Over.Hom.left (lift_snd (fst G T') (snd G T' ≫ φ))).trans
-            (Over.comp_left _ _ _ _ _))) _ _ _ _) a
+            (Over.comp_left _ _))) _ _ _ _) a
   | add x y hx hy => simp only [map_add, hx, hy]
 
 /-! ### The stabiliser condition on a product chart, through a non-zero-divisor -/
@@ -552,10 +552,10 @@ theorem isPullback_stabilizerBaseChange (φ : T' ⟶ T) :
       G.hom (φ.left ≫ T.hom) :=
     (IsPullback.of_hasPullback G.hom T'.hom).of_eq
       ((congrArg Over.Hom.left (stabilizerBaseChange_fst φ)).symm.trans
-        (Over.comp_left _ _ _ _ _)) rfl rfl (Over.w φ).symm
+        (Over.comp_left _ _)) rfl rfl (Over.w φ).symm
   refine IsPullback.of_right hA ?_ hB
-  exact (Over.comp_left _ _ _ _ _).symm.trans ((congrArg Over.Hom.left
-    (stabilizerBaseChange_snd φ)).trans (Over.comp_left _ _ _ _ _))
+  exact (Over.comp_left _ _).symm.trans ((congrArg Over.Hom.left
+    (stabilizerBaseChange_snd φ)).trans (Over.comp_left _ _))
 
 /-! ### Existence of chart data near every point -/
 

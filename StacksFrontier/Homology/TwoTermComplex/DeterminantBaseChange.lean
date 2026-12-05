@@ -554,7 +554,7 @@ theorem presentationTransport_detPresentationIso {T : Type u} [CommRing T]
       detPresentationIso M P' x := by
   change ((presentationTransport (presentation T M) P (Iso.refl M.obj)).trans
     (presentationTransport P P' (Iso.refl M.obj))) x = _
-  rw [presentationTransport_comp]
+  rw [presentationTransport_comp, Iso.refl_trans]
   rfl
 
 /-- The base change map of determinants computed on a presentation `P` of `K`. -/

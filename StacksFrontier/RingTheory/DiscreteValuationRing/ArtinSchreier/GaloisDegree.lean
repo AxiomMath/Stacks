@@ -102,19 +102,19 @@ theorem ramification_cases_of_isGalois_of_finrank_dvd_prime
     let unramified : Prop :=
       Module.finrank K L = p ∧
         ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-          Ideal.ramificationIdx' mA m = 1 ∧
+          m.ramificationIdx A = 1 ∧
             @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
               (Ideal.Quotient.algebraOfLiesOver m mA)
     let totallyRamified : Prop :=
       Stacks.KummerExtension.IsTotallyRamified A K L ∧
         ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-          Ideal.ramificationIdx' mA m = p
+          m.ramificationIdx A = p
     let residuallyInseparable : Prop :=
       ∃ hDVR : IsDiscreteValuationRing B,
         letI := hDVR
         let mB := IsLocalRing.maximalIdeal B
         ∃ _ : mB.LiesOver mA,
-          Ideal.ramificationIdx' mA mB = 1 ∧
+          mB.ramificationIdx A = 1 ∧
             letI := Ideal.Quotient.algebraOfLiesOver mB mA
             IsPurelyInseparable (A ⧸ mA) (B ⧸ mB) ∧
               Module.finrank (A ⧸ mA) (B ⧸ mB) = p
@@ -143,11 +143,8 @@ theorem ramification_cases_of_isGalois_of_finrank_dvd_prime
     exists_uniform_ramificationIdx_inertiaDeg_and_finrank_eq A K L
   change (mA.primesOver B).ncard * e * f = Module.finrank K L at hnef
   rw [hdegree] at hnef
-  have hram (m : Ideal B) (hm : m.IsMaximal) : mA.ramificationIdx' m = e := by
-    let := hm
+  have hram (m : Ideal B) (hm : m.IsMaximal) : m.ramificationIdx A = e := by
     let := hOver m hm
-    rw [Ideal.ramificationIdx'_eq_ramificationIdx mA m
-      (IsDiscreteValuationRing.not_a_field A)]
     exact (hef ⟨m, hm.isPrime, inferInstance⟩).1
   have hres (m : Ideal B) (hm : m.IsMaximal) :
       letI := hm

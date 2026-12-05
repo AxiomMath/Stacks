@@ -1003,7 +1003,7 @@ private theorem flatAlongZeroLocus_tensor_of_algEquiv
   let : Algebra T U := e.toRingHom.toAlgebra
   have : IsScalarTower A T U := IsScalarTower.of_algebraMap_eq' he.symm
   have : IsScalarTower S T U := IsScalarTower.of_algebraMap_eq' e.toAlgHom.comp_algebraMap.symm
-  let eA : T ≃ₐ[A] U := { __ := e.toRingEquiv, commutes' a := DFunLike.congr_fun he a }
+  let eA : T ≃ₐ[A] U := AlgEquiv.ofCommutes e.toRingEquiv fun a ↦ DFunLike.congr_fun he a
   have : Algebra.IsPushout A A T U := Algebra.IsPushout.of_equiv eA (by ext; rfl)
   have h' := Module.FlatAlongZeroLocus.baseChange A T A U J J
     (T ⊗[S] M) (by simp) h

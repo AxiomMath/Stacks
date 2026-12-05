@@ -46,8 +46,6 @@ calculi of fractions is again a localization, this file shows that the localizat
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace Stacks.MappingTelescope
@@ -92,6 +90,7 @@ noncomputable def coconeOfAdj {K : Type*} [Category K] {C' : Type*} [Category C'
     {Lc : (K ⥤ C') ⥤ C'} (adj : Lc ⊣ Functor.const K) (F : K ⥤ C') : Cocone F :=
   { pt := Lc.obj F, ι := adj.unit.app F }
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The cocone `coconeOfAdj adj F` is a colimit cocone. -/
 noncomputable def isColimitCoconeOfAdj {K : Type*} [Category K] {C' : Type*} [Category C']
     {Lc : (K ⥤ C') ⥤ C'} (adj : Lc ⊣ Functor.const K) (F : K ⥤ C') :
@@ -135,25 +134,34 @@ theorem pi_hasLeftCalculusOfFractions {J : Type*} {C : J → Type*} [∀ j, Cate
     exact ⟨Y', t, ht, funext hcancel⟩
 
 /-- The lift of a functor `F` inverting `W` through the localization construction agrees with
-`F` on the images of morphisms under `W.Q`. -/
+`F` on the images of morphisms under `W.Q`, up to the isomorphism
+`W.Q ⋙ Localization.Construction.lift F hF ≅ F` given by `Localization.Lifting.iso`. -/
 theorem lift_map_Q_map {C D : Type*} [Category C] [Category D] {W : MorphismProperty C}
     (F : C ⥤ D) (hF : W.IsInvertedBy F) {A B : C} (h : A ⟶ B) :
-    (Localization.Construction.lift F hF).map (W.Q.map h) = F.map h := by
-  simpa using Functor.congr_hom (Localization.Construction.fac F hF) h
+    (Localization.Construction.lift F hF).map (W.Q.map h) =
+      (Localization.Lifting.iso W.Q W F (Localization.Construction.lift F hF)).hom.app A ≫
+        F.map h ≫
+          (Localization.Lifting.iso W.Q W F (Localization.Construction.lift F hF)).inv.app B :=
+  (NatIso.naturality_2 (Localization.Lifting.iso W.Q W F (Localization.Construction.lift F hF))
+    h).symm
 
 /-- The lift of a functor `F` inverting `W` through the localization construction sends the
-image of a left fraction under `W.Q` to its image under `F`. -/
+image of a left fraction under `W.Q` to its image under `F`, up to the isomorphism
+`W.Q ⋙ Localization.Construction.lift F hF ≅ F` given by `Localization.Lifting.iso`. -/
 theorem lift_map_leftFraction_map {C D : Type*} [Category C] [Category D]
     {W : MorphismProperty C} (F : C ⥤ D) (hF : W.IsInvertedBy F) {A B : C}
     (φ : W.LeftFraction A B) (hQ : W.IsInvertedBy W.Q) :
-    (Localization.Construction.lift F hF).map (φ.map W.Q hQ) = φ.map F hF := by
-  have i1 := hF φ.s φ.hs
-  have := hQ φ.s φ.hs
-  have i2 : IsIso ((Localization.Construction.lift F hF).map (W.Q.map φ.s)) := inferInstance
-  rw [MorphismProperty.LeftFraction.map, MorphismProperty.LeftFraction.map, Functor.map_comp,
-    Functor.map_inv, lift_map_Q_map]
-  congr 1
-  exact (@IsIso.inv_eq_inv _ _ _ _ _ _ i2 i1).mpr (lift_map_Q_map F hF φ.s)
+    (Localization.Construction.lift F hF).map (φ.map W.Q hQ) =
+      (Localization.Lifting.iso W.Q W F (Localization.Construction.lift F hF)).hom.app A ≫
+        φ.map F hF ≫
+          (Localization.Lifting.iso W.Q W F (Localization.Construction.lift F hF)).inv.app B := by
+  have := hF φ.s φ.hs
+  set e := Localization.Lifting.iso W.Q W F (Localization.Construction.lift F hF)
+  rw [← cancel_mono (e.hom.app B), Category.assoc, Category.assoc, e.inv_hom_id_app,
+    Category.comp_id, ← cancel_mono (F.map φ.s), Category.assoc, Category.assoc,
+    MorphismProperty.LeftFraction.map_comp_map_s, ← e.hom.naturality]
+  simpa [← Functor.map_comp_assoc, MorphismProperty.LeftFraction.map_comp_map_s] using
+    e.hom.naturality φ.f
 
 /-- The `j`-th component of the image of a left fraction for `MorphismProperty.pi Wq` under
 `Functor.pi Lh` is the image under `Lh j` of its `j`-th component. -/
@@ -180,12 +188,15 @@ theorem functorPi_lift_full {J : Type*} {C D : J → Type*}
     (inverts : (MorphismProperty.pi Wq).IsInvertedBy (Functor.pi Lh)) :
     (Localization.Construction.lift (Functor.pi Lh) inverts).Full := by
   have := pi_hasLeftCalculusOfFractions Wq
-  have hfac := Localization.Construction.fac (Functor.pi Lh) inverts
+  let e := Localization.Lifting.iso (MorphismProperty.pi Wq).Q (MorphismProperty.pi Wq)
+    (Functor.pi Lh) (Localization.Construction.lift (Functor.pi Lh) inverts)
   refine ⟨fun {X Y} f => ?_⟩
-  obtain ⟨A, rfl⟩ := (Localization.Construction.objEquiv (MorphismProperty.pi Wq)).surjective X
-  obtain ⟨B, rfl⟩ := (Localization.Construction.objEquiv (MorphismProperty.pi Wq)).surjective Y
+  obtain ⟨A, rfl⟩ : ∃ A, (MorphismProperty.pi Wq).Q.obj A = X :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply (MorphismProperty.pi Wq) X⟩
+  obtain ⟨B, rfl⟩ : ∃ B, (MorphismProperty.pi Wq).Q.obj B = Y :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply (MorphismProperty.pi Wq) Y⟩
   set f' : (Functor.pi Lh).obj A ⟶ (Functor.pi Lh).obj B :=
-    eqToHom (Functor.congr_obj hfac A).symm ≫ f ≫ eqToHom (Functor.congr_obj hfac B) with hf'
+    e.inv.app A ≫ f ≫ e.hom.app B with hf'
   choose ψ hψ using fun j => Localization.exists_leftFraction (Lh j) (Wq j) (f' j)
   let φ : (MorphismProperty.pi Wq).LeftFraction A B :=
     MorphismProperty.LeftFraction.mk (fun j => (ψ j).f) (fun j => (ψ j).s) (fun j => (ψ j).hs)
@@ -194,7 +205,7 @@ theorem functorPi_lift_full {J : Type*} {C D : J → Type*}
     rw [leftFraction_map_pi_apply Lh Wq inverts φ j, hψ j]
   refine ⟨φ.map _ (Localization.inverts (MorphismProperty.pi Wq).Q (MorphismProperty.pi Wq)), ?_⟩
   rw [lift_map_leftFraction_map, hmaps, hf']
-  simp
+  simp [e]
 
 /-- Let each `Lh j` be a localization functor at `Wq j`, where `Wq j` admits a left calculus of
 fractions. Then the functor `(MorphismProperty.pi Wq).Localization ⥤ ∀ j, D j` induced by
@@ -207,13 +218,16 @@ theorem functorPi_lift_faithful {J : Type*} {C D : J → Type*}
     (Localization.Construction.lift (Functor.pi Lh) inverts).Faithful := by
   have := pi_hasLeftCalculusOfFractions Wq
   refine ⟨fun {X Y} f g hfg => ?_⟩
-  obtain ⟨A, rfl⟩ := (Localization.Construction.objEquiv (MorphismProperty.pi Wq)).surjective X
-  obtain ⟨B, rfl⟩ := (Localization.Construction.objEquiv (MorphismProperty.pi Wq)).surjective Y
+  obtain ⟨A, rfl⟩ : ∃ A, (MorphismProperty.pi Wq).Q.obj A = X :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply (MorphismProperty.pi Wq) X⟩
+  obtain ⟨B, rfl⟩ : ∃ B, (MorphismProperty.pi Wq).Q.obj B = Y :=
+    ⟨_, Localization.Construction.objEquiv_apply_symm_apply (MorphismProperty.pi Wq) Y⟩
   obtain ⟨φf, rfl⟩ := Localization.exists_leftFraction (MorphismProperty.pi Wq).Q
       (MorphismProperty.pi Wq) f
   obtain ⟨φg, rfl⟩ := Localization.exists_leftFraction (MorphismProperty.pi Wq).Q
       (MorphismProperty.pi Wq) g
-  rw [lift_map_leftFraction_map, lift_map_leftFraction_map] at hfg
+  rw [lift_map_leftFraction_map, lift_map_leftFraction_map, NatIso.cancel_natIso_hom_left,
+    NatIso.cancel_natIso_inv_right] at hfg
   have hrel : ∀ j, MorphismProperty.LeftFractionRel
       (MorphismProperty.LeftFraction.mk (φf.f j) (φf.s j) (φf.hs j))
       (MorphismProperty.LeftFraction.mk (φg.f j) (φg.s j) (φg.hs j)) := fun j => by

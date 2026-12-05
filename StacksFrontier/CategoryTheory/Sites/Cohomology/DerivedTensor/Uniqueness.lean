@@ -10,7 +10,7 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.Assoc
 Let `(C, O)` be a ringed site.  A derived tensor product on `D(Mod(O))` in the sense of Stacks
 06YU is a bifunctor together with its comparisons with the ordinary total tensor complex, and
 this development hands its consumers two, each a construction made opaque with
-`irreducible_def`: the one indexed by the ringed site,
+`@[no_expose]`: the one indexed by the ringed site,
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct`, and the one indexed by the structure
 sheaf, `Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct`.  A statement proved
 over one of them is unavailable over the other until they are identified.

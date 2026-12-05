@@ -6,6 +6,7 @@ public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalProperties.FinitePresentation
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.Trace.Basic
 public import StacksFrontier.RingTheory.Fitting.Basic
 import StacksCore.Tactic.EgaSgaAttribute
@@ -782,7 +783,7 @@ theorem exists_dual_baseChange_ne_zero
   have hφ : Module.Dual.baseChange K φ x = e (iK x) j := by
     simp only [Module.Dual.baseChange, LinearMap.coe_comp, Function.comp_apply,
       LinearMap.baseChangeHom_apply, LinearMap.baseChange_comp, LinearMap.compRight_apply,
-      LinearEquiv.coe_coe, TensorProduct.piRight, TensorProduct.piRightHom,
+      LinearEquiv.coe_toLinearMap, TensorProduct.piRight, TensorProduct.piRightHom,
       LinearEquiv.trans_apply, LinearEquiv.coe_ofLinearMap,
       TensorProduct.AlgebraTensorModule.lift_apply, LinearEquiv.piCongrRight_apply,
       EmbeddingLike.apply_eq_iff_eq, φ, e, iK]

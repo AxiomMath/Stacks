@@ -585,8 +585,8 @@ lemma isLocalizationAway_map_of_isLocalizationAway
     | add x y hx hy => simp only [map_add, hx, hy]
   exact (IsLocalization.isLocalization_iff_of_algEquiv
     (M := Submonoid.powers (algebraMap R' (R' ⊗[R] S) f))
-    (AlgEquiv.ofRingEquiv (f := ((Algebra.TensorProduct.comm R' (R' ⊗[R] S) R'').trans
-      (Algebra.TensorProduct.cancelBaseChange R R' R' R'' S)).toRingEquiv) key)).mp inferInstance
+    (AlgEquiv.ofCommutes ((Algebra.TensorProduct.comm R' (R' ⊗[R] S) R'').trans
+      (Algebra.TensorProduct.cancelBaseChange R R' R' R'' S)).toRingEquiv key)).mp inferInstance
 
 /-- An element `a` of `A ⊗[R] S` multiplies all of `A ⊗[R] S` into the image of `A` as soon as it
 multiplies every `1 ⊗ s` into it: the elements it does multiply into the image of `A` are closed

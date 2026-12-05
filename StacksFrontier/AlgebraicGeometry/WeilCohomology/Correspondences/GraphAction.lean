@@ -824,7 +824,7 @@ theorem pushforward_graphCorr_comp_rationalCodimensionToCodimChow [IsProper sX] 
   refine TensorProduct.AlgebraTensorModule.ext fun q α ↦ ?_
   simp only [LinearMap.coe_comp, Function.comp_apply, rationalCodimensionToCodimChow_tmul,
     LinearMap.baseChange_tmul, map_smul, AddMonoidHom.coe_toIntLinearMap,
-    pushforward_graphCorr_codimensionToCodimChow, LinearEquiv.coe_coe]
+    pushforward_graphCorr_codimensionToCodimChow, LinearEquiv.coe_toLinearMap]
 
 end GraphPushforward
 
@@ -890,7 +890,7 @@ theorem transposeGraphCorr_eq [QuasiCompact sY] {f : Y ⟶ X} (hf : f ≫ sX = s
           (graphPiece k sX sY f hf d e ≫ (pullbackSymmetry (partBase sX d) (partBase sY e)).hom)
           ((d : ℤ) - ((d : ℤ) - e))))) := by
   simp only [transposeGraphCorr, corrTranspose, LinearMap.coe_comp, Function.comp_apply,
-    component_component_graphCorr, corrCongr_lof_lof, LinearEquiv.coe_coe, graphBlock,
+    component_component_graphCorr, corrCongr_lof_lof, LinearEquiv.coe_toLinearMap, graphBlock,
     transposeEquiv_tmul, correspondenceCongr_tmul]
   congr 3
   refine eq_of_heq ((chowGroupDegreeEquiv_heq _ _ _ _).trans
@@ -934,7 +934,7 @@ theorem pullback_transposeGraphCorr [IsProper sX] [IsProper sY] {f : Y ⟶ X} (h
       (graphPieceOpen sX sY f d e).ι ≫ partBase sY e := by rw [hγfst]
   have hγB : (γ ≫ pullback.snd (partBase sY e) (partBase sX d)) ≫ partBase sX d =
       (graphPieceOpen sX sY f d e).ι ≫ partBase sY e := by
-    simpa [graphPieceι, partBase, hf, Category.assoc] using congrArg (· ≫ sX) hγsnd
+    simpa only [graphPieceι, hf, Category.assoc] using congrArg (· ≫ sX) hγsnd
   refine LinearMap.ext fun x ↦ ?_
   induction x using TensorProduct.inductionOn with
   | add x y hx hy => rw [map_add, map_add, hx, hy]

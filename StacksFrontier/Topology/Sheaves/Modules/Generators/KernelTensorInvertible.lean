@@ -336,8 +336,8 @@ private theorem ker_stalkMapL_tensorSheafMap_id
   rw [stalkMapL_id X L x] at hnat
   ext z
   have hz := LinearMap.congr_fun hnat z
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hz
-  simp only [LinearMap.mem_ker, Submodule.mem_comap, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hz
+  simp only [LinearMap.mem_ker, Submodule.mem_comap, LinearEquiv.coe_toLinearMap]
   rw [hz]
   exact (tensorStalkIso X x L L).map_eq_zero_iff.symm
 

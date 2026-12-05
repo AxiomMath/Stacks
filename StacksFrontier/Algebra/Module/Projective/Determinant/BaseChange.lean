@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
 public import StacksFrontier.Algebra.Module.Projective.Determinant.Basic
 public import StacksFrontier.Algebra.Module.Projective.Determinant.Graded
 
@@ -21,8 +22,6 @@ base-change equivalence of exterior algebras carries the degree-`n` rank-stratum
 
 ## Main definitions
 
-* `ProjectiveDeterminant.exteriorAlgebraBaseChange`: the base-change comparison of exterior
-  algebras `⋀_A(A ⊗_R M) ≃ A ⊗_R ⋀_R(M)`.
 * `ProjectiveDeterminant.baseChangeEquiv`: the comparison `A ⊗_R det(M) ≃ det(A ⊗_R M)`.
 
 ## Main results
@@ -89,41 +88,24 @@ theorem exteriorPower_span_pure_baseChange (n : ℕ) :
   exact exteriorPower.ιMulti_span_fixedDegree_of_span_eq_top
     (R := A) (M := A ⊗[R] M) (n := n) (tensorProduct_span_one_tmul R A M)
 
-/-! ### The base-change comparison of exterior algebras -/
+/-! ### The base-change comparison of exterior algebras
 
-/-- A base-change comparison for the exterior algebra, `⋀_A(A ⊗_R M) ≃ A ⊗_R ⋀_R(M)`, sending
-`ι (1 ⊗ₜ m)` to `1 ⊗ₜ ι m`. -/
-def exteriorAlgebraBaseChange :
-    ExteriorAlgebra A (A ⊗[R] M) ≃ₐ[A] A ⊗[R] ExteriorAlgebra R M :=
-  (ExteriorAlgebra.exists_algEquiv_baseChange R A M).choose
+The base-change comparison of exterior algebras `⋀_A(A ⊗_R M) ≃ A ⊗_R ⋀_R(M)`, sending
+`ι (1 ⊗ₜ m)` to `1 ⊗ₜ ι m`, is the inverse of Mathlib's `ExteriorAlgebra.baseChangeEquiv R M A`. -/
 
-/-- The specification of `ProjectiveDeterminant.exteriorAlgebraBaseChange` on degree-one
-generators. -/
-theorem exteriorAlgebraBaseChange_ι (m : M) :
-    exteriorAlgebraBaseChange R A M (ExteriorAlgebra.ι A (1 ⊗ₜ[R] m)) =
-      1 ⊗ₜ[R] ExteriorAlgebra.ι R m :=
-  (ExteriorAlgebra.exists_algEquiv_baseChange R A M).choose_spec m
-
-/-- The base-change comparison carries a wedge of pure tensors to the pure tensor of the
-wedge. -/
+/-- The inverse of the base-change comparison `ExteriorAlgebra.baseChangeEquiv` carries a wedge
+of pure tensors to the pure tensor of the wedge. -/
 theorem exteriorAlgebraBaseChange_ιMulti (n : ℕ) (m : Fin n → M) :
-    exteriorAlgebraBaseChange R A M
+    (ExteriorAlgebra.baseChangeEquiv R M A).symm
         (ExteriorAlgebra.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] m i)) =
       1 ⊗ₜ[R] ExteriorAlgebra.ιMulti R n m := by
-  have hl (l : List M) :
-      (l.map (fun x => (1 : A) ⊗ₜ[R] ExteriorAlgebra.ι R x)).prod =
-        ((1 : A) ⊗ₜ[R] (l.map (ExteriorAlgebra.ι R)).prod : A ⊗[R] ExteriorAlgebra R M) := by
-    induction l with
-    | nil => simp [Algebra.TensorProduct.one_def]
-    | cons x xs ih => simp [ih, Algebra.TensorProduct.tmul_mul_tmul]
-  rw [ExteriorAlgebra.ιMulti_apply, ExteriorAlgebra.ιMulti_apply, map_list_prod]
-  simpa only [List.map_ofFn, Function.comp_def, exteriorAlgebraBaseChange_ι]
-    using hl (List.ofFn m)
+  rw [ExteriorAlgebra.baseChangeEquiv_symm_ιMulti_tmul R M A (fun _ => 1) m,
+    Finset.prod_const_one]
 
 /-- The base-change comparison carries the degree-`n` exterior power onto the base change of
 the degree-`n` exterior power. -/
 theorem exteriorPower_baseChange_map (n : ℕ) :
-    Submodule.map (exteriorAlgebraBaseChange R A M).toLinearEquiv.toLinearMap
+    Submodule.map (ExteriorAlgebra.baseChangeEquiv R M A).symm.toLinearEquiv.toLinearMap
         (⋀[A]^n (A ⊗[R] M)) =
       Submodule.baseChange A (⋀[R]^n M) := by
   rw [← exteriorPower_span_pure_baseChange R A M n, Submodule.map_span,
@@ -173,7 +155,7 @@ theorem rankIdempotent_baseChange (n : ℕ) :
 /-- The base-change comparison carries the degree-`n` rank-stratum summand of `det(A ⊗_R M)`
 onto the base change of the degree-`n` rank-stratum summand of `det(M)`. -/
 theorem component_baseChange_map (n : ℕ) :
-    Submodule.map (exteriorAlgebraBaseChange R A M).toLinearEquiv.toLinearMap
+    Submodule.map (ExteriorAlgebra.baseChangeEquiv R M A).symm.toLinearEquiv.toLinearMap
         (component (R := A) (M := A ⊗[R] M) n) =
       Submodule.baseChange A (component (R := R) (M := M) n) := by
   unfold component
@@ -184,9 +166,9 @@ theorem component_baseChange_map (n : ℕ) :
   simp only [← Set.range_comp]
   refine congrArg _ (funext fun v => ?_)
   simp only [Function.comp_apply, LinearMap.smul_apply, LinearMap.id_apply,
-    LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply,
+    LinearEquiv.coe_toLinearMap, AlgEquiv.toLinearEquiv_apply,
     TensorProduct.mk_apply]
-  rw [map_smul (exteriorAlgebraBaseChange R A M), ← rankIdempotent_baseChange R A M,
+  rw [map_smul (ExteriorAlgebra.baseChangeEquiv R M A).symm, ← rankIdempotent_baseChange R A M,
     exteriorAlgebraBaseChange_ιMulti R A M n v, ← TensorProduct.smul_tmul]
   simp only [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   simp only [Algebra.smul_def, mul_one]
@@ -194,7 +176,7 @@ theorem component_baseChange_map (n : ℕ) :
 /-- The base-change comparison of exterior algebras carries the determinant line of `A ⊗_R M`
 onto the base change of the determinant line of `M`. -/
 theorem submodule_baseChange_map :
-    Submodule.map (exteriorAlgebraBaseChange R A M).toLinearEquiv.toLinearMap
+    Submodule.map (ExteriorAlgebra.baseChangeEquiv R M A).symm.toLinearEquiv.toLinearMap
         (submodule (R := A) (M := A ⊗[R] M)) =
       Submodule.baseChange A (submodule (R := R) (M := M)) := by
   unfold submodule
@@ -219,7 +201,7 @@ def baseChangeEquiv {R : Type u} {A : Type u} {M : Type v}
     [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup M] [Module R M]
     [Module.Finite R M] [Module.Projective R M] :
     A ⊗[R] module (R := R) (M := M) ≃ₗ[A] module (R := A) (M := A ⊗[R] M) := by
-  let E := (exteriorAlgebraBaseChange R A M).toLinearEquiv.ofSubmodules
+  let E := (ExteriorAlgebra.baseChangeEquiv R M A).symm.toLinearEquiv.ofSubmodules
     (submodule (R := A) (M := A ⊗[R] M))
     (Submodule.baseChange A (submodule (R := R) (M := M)))
     (submodule_baseChange_map R A M)
@@ -235,7 +217,7 @@ annihilator of the degree-one elements of `A ⊗_R M` onto the base change of th
 of the annihilator of the degree-one elements of `M`, both read inside the exterior algebra
 through the inclusion of the degree-`n` exterior power. -/
 theorem annihilatorPart_baseChange_map (n : ℕ) :
-    Submodule.map (exteriorAlgebraBaseChange R A M).toLinearEquiv.toLinearMap
+    Submodule.map (ExteriorAlgebra.baseChangeEquiv R M A).symm.toLinearEquiv.toLinearMap
         (Submodule.map (⋀[A]^n (A ⊗[R] M)).subtype
           ((⨅ m : A ⊗[R] M,
               LinearMap.ker (LinearMap.mulLeft A (ExteriorAlgebra.ι A m))).comap
@@ -255,7 +237,7 @@ theorem coe_baseChangeEquiv_tmul {R : Type u} {A : Type u} {M : Type v}
     (a : A) (x : module (R := R) (M := M)) :
     (baseChangeEquiv (R := R) (A := A) (M := M) (a ⊗ₜ[R] x) :
         ExteriorAlgebra A (A ⊗[R] M)) =
-      (exteriorAlgebraBaseChange R A M).symm (a ⊗ₜ[R] (x : ExteriorAlgebra R M)) := rfl
+      ExteriorAlgebra.baseChangeEquiv R M A (a ⊗ₜ[R] (x : ExteriorAlgebra R M)) := rfl
 
 end ProjectiveDeterminant
 

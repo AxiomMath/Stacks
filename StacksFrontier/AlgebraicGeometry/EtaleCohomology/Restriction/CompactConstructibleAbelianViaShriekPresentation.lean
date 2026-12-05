@@ -55,8 +55,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- **The sheaves-of-abelian-groups case of Stacks 09Z4.** Let `X` be a quasi-compact and
 quasi-separated scheme and let `F` be a constructible abelian sheaf on `X_étale`. Then morphisms
 out of `F` commute with filtered colimits of abelian sheaves:

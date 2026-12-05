@@ -433,10 +433,10 @@ theorem openImmersionComposite_heq_of_isOpenRestriction (hιj : ι ≫ j = jV)
   refine pullback.hom_ext ?_ ?_
   · simp only [Category.assoc, pullback.congrHom, pullback.map, pullback.lift_fst,
       Category.comp_id, pullbackRightPullbackFstIso_hom_fst, bivariantBaseChangeMap,
-      openRestrictionPullbackIso_hom_fst, asIso_hom]
+      openRestrictionPullbackIso_hom_fst]
   · simp only [Category.assoc, pullback.congrHom, pullback.map, pullback.lift_snd,
       Category.comp_id, pullbackRightPullbackFstIso_hom_snd, bivariantBaseChangeMap,
-      pullback.lift_snd_assoc, asIso_hom, hms]
+      pullback.lift_snd_assoc, hms]
     rw [← Category.assoc, openRestrictionPullbackIso_hom_snd]
 
 end Shrink

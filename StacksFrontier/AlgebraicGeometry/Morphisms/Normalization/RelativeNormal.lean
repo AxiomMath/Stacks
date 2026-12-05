@@ -354,7 +354,7 @@ private theorem exists_ringEquiv_pi_integralClosure {A B : Type u} [CommRing A] 
     ((Pi.evalRingHom C i).comp (e.toRingHom.comp (algebraMap A B))).toAlgebra
   exact ⟨fun i ↦ ↥(integralClosure A (C i)), fun i ↦ inferInstance,
     fun i ↦ integralClosure_isNormalDomain (hC i),
-    ⟨((AlgEquiv.ofRingEquiv (f := e) fun _ ↦ funext fun _ ↦ rfl).mapIntegralClosure.trans
+    ⟨((AlgEquiv.ofCommutes e fun _ ↦ funext fun _ ↦ rfl).mapIntegralClosure.trans
       integralClosurePiAlgEquiv).toRingEquiv⟩⟩
 
 /-- Normality transports backwards along an isomorphism of schemes. -/

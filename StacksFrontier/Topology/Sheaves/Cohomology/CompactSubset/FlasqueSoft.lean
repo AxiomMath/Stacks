@@ -121,7 +121,7 @@ theorem isSoft_pullback_of_isFlasque (F : X.Sheaf AddCommGrpCat.{u})
     (((((F.presheaf.germ_res_apply
           (homOfLE (le_top : (⨆ z : K, V z) ≤ ⊤)) (z : X) hz.1 c).symm.trans
         (congrArg (F.presheaf.germ (⨆ z : K, V z) (z : X) hz.1) hc)).trans
-      (F.presheaf.germ_res_apply (Opens.leSupr V z') (z : X) hz' b).symm).trans
+      (F.presheaf.germ_res_apply (Opens.leISup V z') (z : X) hz' b).symm).trans
       (congrArg (F.presheaf.germ (V z') (z : X) hz') (hb z'))).trans
       (F.presheaf.germ_res_apply (iVN z') (z : X) hz' (a z')))) ?_
   exact (ha z' (z : X) z.property ((iVN z').le hz')).trans

@@ -42,9 +42,7 @@ theorem iff_tensorProduct_of_faithfullyFlat [Module.FaithfullyFlat R R'] :
   obtain ⟨hproj', hH1'⟩ := (formallySmooth_iff R' (R' ⊗[R] S)).mp hS'
   refine (formallySmooth_iff R S).mpr ⟨?_, ?_⟩
   · let _ : Algebra R' (S ⊗[R] R') := TensorProduct.rightAlgebra
-    let e : S ⊗[R] R' ≃ₐ[R'] R' ⊗[R] S :=
-      .ofRingEquiv (f := TensorProduct.comm R S R') <| by simp [RingHom.algebraMap_toAlgebra]
-    have : FormallySmooth R' (S ⊗[R] R') := .of_equiv e.symm
+    have : FormallySmooth R' (S ⊗[R] R') := .of_equiv (TensorProduct.commRight R R' S)
     have : Module.Projective (S ⊗[R] R') ((S ⊗[R] R') ⊗[S] Ω[S⁄R]) :=
       .of_equiv (KaehlerDifferential.tensorKaehlerEquiv R R' S (S ⊗[R] R')).symm
     exact Module.Projective.of_projective_tensorProduct (S ⊗[R] R')

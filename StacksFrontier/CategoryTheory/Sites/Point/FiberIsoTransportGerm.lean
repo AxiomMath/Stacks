@@ -79,13 +79,13 @@ lemma presheafFiberIsoOfFiberIso_hom_toPresheafFiber (Psi : Point.{u} J) {G : C 
       (pointOfFiberIso Psi e).toPresheafFiber V (e.hom.app V t) P s := by
   let : HasColimitsOfShape (G.Elements)ᵒᵖ (Type u) :=
     inferInstanceAs (HasColimitsOfShape ((pointOfFiberIso Psi e).fiber.Elements)ᵒᵖ (Type u))
-  change (Functor.Final.colimitIso (elementsEquivOfIso e).functor.op
+  change (Functor.Final.colimitIso (Functor.Elements.equivalenceOfIso e).functor.op
       ((Functor.Elements.π G).op ⋙ P)).hom
-    (colimit.ι ((elementsEquivOfIso e).functor.op ⋙ (Functor.Elements.π G).op ⋙ P)
+    (colimit.ι ((Functor.Elements.equivalenceOfIso e).functor.op ⋙ (Functor.Elements.π G).op ⋙ P)
       (op (Psi.fiber.elementsMk V t)) s) = _
   rw [Functor.Final.colimitIso_hom]
   exact congrFun (congrArg (fun φ => (ConcreteCategory.hom φ : _ → _))
-    (colimit.ι_pre ((Functor.Elements.π G).op ⋙ P) (elementsEquivOfIso e).functor.op
+    (colimit.ι_pre ((Functor.Elements.π G).op ⋙ P) (Functor.Elements.equivalenceOfIso e).functor.op
       (op (Psi.fiber.elementsMk V t)))) s
 
 /-- **The stalk comparison of a base change, followed by the counit, on germs.** For the

@@ -158,8 +158,8 @@ theorem stalk_totalQuotientSheaf_isFractionRing_of_isLocallyNoetherian
     ((TopCat.Presheaf.stalkFunctor CommRingCat x).map X.presheaf.toTotalQuotientPresheaf ≫
       (stalkTotalQuotientSheafIso X x).hom).hom.toAlgebra
   exact IsLocalization.isLocalization_of_algEquiv _
-    { (stalkTotalQuotientSheafIso X x).commRingCatIsoToRingEquiv with
-      commutes' := fun _ => rfl }
+    (AlgEquiv.ofCommutes (stalkTotalQuotientSheafIso X x).commRingCatIsoToRingEquiv
+      fun _ => rfl)
 
 /-- Over an affine open of a locally Noetherian scheme the denominators of a section of the
 sheaf of meromorphic functions lie in no associated prime of the ring of regular functions. -/

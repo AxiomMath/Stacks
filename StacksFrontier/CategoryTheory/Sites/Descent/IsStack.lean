@@ -22,10 +22,6 @@ the same object of `𝒮`.
 
 @[expose] public section
 
--- Needed throughout: the transfer lemmas below relate `p` and `P.ι ⋙ p`, and the instance
--- arguments of `IsHomLift` and `IsCartesian` are only found after unfolding the composite.
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite
@@ -55,6 +51,7 @@ theorem isMorSheaf_restrict (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮) 
   exact fun U x y ↦ (Presheaf.isSheaf_of_iso_iff (morPresheafιIso h1 x y)).2
     (hp.isMorSheaf U (fiberι p P x) (fiberι p P y))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `P` is closed under strongly cartesian pullback and locally closed, a descent datum in the
 full subcategory cut out by `P` is effective as soon as its image in `𝒳` is. -/
 theorem SieveDescentDatum.isEffective_of_isEffective_mapι (p : 𝒳 ⥤ 𝒮) (J : GrothendieckTopology 𝒮)

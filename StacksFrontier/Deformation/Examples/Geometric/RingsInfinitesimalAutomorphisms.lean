@@ -98,11 +98,9 @@ private theorem exists_tensorRingEquivDualNumber
   let : Algebra R k := b.toRingHom.toAlgebra
   let : Algebra R P := ((algebraMap k P).comp b.toRingHom).toAlgebra
   have : IsScalarTower R k P := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let aa : M ≃ₐ[R] P :=
-    { a with
-      commutes' := fun r => by
-        change a (algebraMap R M r) = algebraMap k P (b r)
-        simpa [Algebra.smul_def] using ha r 1 }
+  let aa : M ≃ₐ[R] P := AlgEquiv.ofCommutes a fun r => by
+    change a (algebraMap R M r) = algebraMap k P (b r)
+    simpa [Algebra.smul_def] using ha r 1
   let cc : S →ₐ[R] DualNumber P :=
     { (dualNumberRingHom (algebraMap k P)).comp c.toRingHom with
       commutes' := fun r => by
@@ -193,7 +191,7 @@ private def fiberAutOfAlgEquiv {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
       (by
         ext r
         change a (algebraMap X.base X.fiber r) = _
-        exact a.commutes' r)
+        exact a.commutes r)
   let f : FlatAlgebraCategory.Hom X X :=
     { base := 𝟙 X.base
       map := CommRingCat.ofHom a.toRingEquiv.toRingHom
@@ -216,7 +214,7 @@ private def fiberAutOfAlgEquiv {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
           (by
             ext r
             change ai (algebraMap X.base X.fiber r) = _
-            exact ai.commutes' r) }
+            exact ai.commutes r) }
   have hfi : fi ≫ x.val.hom = x.val.hom :=
     FlatAlgebraCategory.Hom.ext (Category.id_comp _) (by ext y; exact hri y)
   let F : x.val ⟶ x.val := Over.homMk f hf
@@ -260,14 +258,12 @@ private def derivationFiberAut {A : ArtinianLocalAlgCat.{u, w, w} Λ k}
   let ar := (E.trans (derivationDualNumberAlgEquiv D).toRingEquiv).trans E.symm
   have har (y) : E (ar y) = derivationDualNumberAlgHom D (E y) := E.apply_symm_apply _
   let a : x.val.left.fiber ≃ₐ[x.val.left.base] x.val.left.fiber :=
-    { ar with
-      commutes' := fun s => by
-        apply E.injective
-        change E (ar (algebraMap _ _ s)) = E (algebraMap _ _ s)
-        rw [har]
-        have h := hs s 1
-        simp only [Algebra.smul_def, map_one, mul_one] at h
-        rw [h, derivationDualNumberAlgHom_scalar] }
+    AlgEquiv.ofCommutes ar fun s => by
+      apply E.injective
+      rw [har]
+      have h := hs s 1
+      simp only [Algebra.smul_def, map_one, mul_one] at h
+      rw [h, derivationDualNumberAlgHom_scalar]
   apply fiberAutOfAlgEquiv x a
   intro y
   change x.val.hom.map.hom (ar y) = x.val.hom.map.hom y

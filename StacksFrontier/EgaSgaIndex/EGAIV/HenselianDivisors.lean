@@ -221,7 +221,6 @@ add_to_ega "IV 18.5.1" Module.Dual
 add_to_ega "IV 18.5.1" Module.Dual.eval
 add_to_ega "IV 18.5.1" "special case" Module.dual_free
 add_to_ega "IV 18.5.1" "special case" MvPolynomial.rTensorAlgEquiv
-add_to_ega "IV 18.5.1" "special case" MvPolynomial.rTensorAlgHom
 add_to_ega "IV 18.5.1" "special case" MvPolynomial.scalarRTensorAlgEquiv
 add_to_ega "IV 18.5.2" "special case" MvPolynomial.eval
 add_to_ega "IV 18.5.2" "Al(X′, special case" MvPolynomial.zeroLocus
@@ -426,9 +425,9 @@ add_to_ega "IV 21.2.3" "(i), special case" FractionalIdeal.spanSingleton_inv
 add_to_ega "IV 21.2.3" "(ii), special case" Module.Flat.tensorSubmoduleAlgebraEquivMul
 add_to_ega "IV 21.2.3" "(ii), affine case" Submodule.tensorEquivMul
 add_to_ega "IV 21.2.4" "Law of composition (J1" FractionalIdeal.instMul
-add_to_ega "IV 21.2.5" "special case" FractionalIdeal.coe_ideal_span_singleton_inv_mul
-add_to_ega "IV 21.2.5" "special case" FractionalIdeal.coe_ideal_span_singleton_mul_inv
-add_to_ega "IV 21.2.5" "special case" FractionalIdeal.invertible_iff_generator_nonzero
+add_to_ega "IV 21.2.5" "special case" FractionalIdeal.coeIdeal_span_singleton_inv_mul
+add_to_ega "IV 21.2.5" "special case" FractionalIdeal.coeIdeal_span_singleton_mul_inv
+add_to_ega "IV 21.2.5" "special case" FractionalIdeal.invertible_iff_generator_ne_zero
 add_to_ega "IV 21.2.5" "special case" FractionalIdeal.invertible_of_principal
 add_to_ega "IV 21.2.5" "special case" FractionalIdeal.mul_generator_self_inv
 add_to_ega "IV 21.2.5" FractionalIdeal.spanSingleton

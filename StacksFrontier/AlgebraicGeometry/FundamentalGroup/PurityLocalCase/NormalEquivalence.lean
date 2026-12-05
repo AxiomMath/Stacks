@@ -339,7 +339,7 @@ private noncomputable def coproductSectionsAlgEquiv
     ((Scheme.ΓSpecIso (.of A)).inv ≫ (Sigma.ι Y i ≫ e.inv ≫ f).appTop).hom.toAlgebra
   let : Algebra A (∀ i, Γ(Y i, ⊤)) := inferInstance
   let eΓ := coproductSectionsRingEquiv e
-  exact AlgEquiv.ofRingEquiv (f := eΓ) fun _ => funext fun _ => rfl
+  exact AlgEquiv.ofCommutes eΓ fun _ => funext fun _ => rfl
 
 private lemma finite_sections_of_finite_components
     (A : Type u) [CommRing A] {V : Scheme.{u}} (f : V ⟶ Spec (.of A))

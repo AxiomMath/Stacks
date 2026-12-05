@@ -281,7 +281,7 @@ theorem exists_baseChangeFibreLocalizationAlgEquiv (q : MaximalSpectrum B)
           (Localization.AtPrime p.asIdeal)]
   set e₀ := IsLocalization.algEquiv 𝔭.asIdeal.primeCompl
     (Localization.AtPrime 𝔭.asIdeal) (Localization.AtPrime p.asIdeal) with he₀
-  refine ⟨AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) (fun x => ?_), fun z => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes e₀.toRingEquiv (fun x => ?_), fun z => ?_⟩
   · rw [IsScalarTower.algebraMap_apply A' (A' ⊗[A] B) (Localization.AtPrime 𝔭.asIdeal)]
     change e₀ (algebraMap (A' ⊗[A] B) (Localization.AtPrime 𝔭.asIdeal)
       (algebraMap A' (A' ⊗[A] B) x)) = _

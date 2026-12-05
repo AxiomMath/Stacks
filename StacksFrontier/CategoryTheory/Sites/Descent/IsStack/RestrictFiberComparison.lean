@@ -23,10 +23,7 @@ in the object and compatible with iterated chosen pullbacks.
 
 @[expose] public section
 
--- Needed throughout: the transfer lemmas below relate `p` and `P.ι ⋙ p`, and the instance
--- arguments of `IsHomLift` and `IsCartesian` are only found after unfolding the composite.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite

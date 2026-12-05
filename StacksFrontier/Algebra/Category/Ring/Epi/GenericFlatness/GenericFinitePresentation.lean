@@ -259,7 +259,7 @@ private theorem finitePresentation_of_isLocalization_powers {R : Type u} [CommRi
         (Localization (Algebra.algebraMapSubmonoid A (Submonoid.powers f))),
       ← IsScalarTower.algebraMap_apply R A T] at hcm
   exact Algebra.FinitePresentation.equiv
-    (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun x => RingHom.congr_fun hcomp x)
+    (AlgEquiv.ofCommutes e.toRingEquiv fun x => RingHom.congr_fun hcomp x)
 
 /-- **Equation 051U from a finitely presented approximation.** Let `R` be a domain, let `A` be an
 `R`-algebra of finite presentation with `A → S` surjective, let `M'` be a finitely presented

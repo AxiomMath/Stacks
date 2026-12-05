@@ -39,7 +39,7 @@ arguments are atomic. The term of `coefficientSheafification` at a concrete site
 `X.Etale`, its category instance, its topology and two `UnivLE` proofs as arguments, so Lean
 abstracts it into an auxiliary `_proof_i` theorem inside every definition value containing it,
 while the types of the declarations used there keep the term as it is. Where the two spellings
-meet under a projection or an abbreviation (`⟶`, `Functor.obj`, `HasExt`, `Sheaf.H`), Lean
+meet under a projection or an abbreviation (`⟶`, `Functor.obj`, `Sheaf.H`), Lean
 compares them by unfolding and evaluating the functors around them. The term of
 `hasSheafify_smallEtaleTopology X` is the constant applied to `X` and to `UnivLE.self`, which
 Lean leaves as it is when `X` is a variable, so statements and definition values about the small

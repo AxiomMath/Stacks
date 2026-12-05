@@ -141,7 +141,7 @@ public theorem exists_mvPolynomial_surjective_chartHom_algHom [LocallyOfFiniteTy
     (halg : algebraMap R Γ(X, U) = chartHom f U) :
     ∃ (d : ℕ) (ψ : MvPolynomial (Fin d) R →ₐ[R] Γ(X, U)), Function.Surjective ψ := by
   obtain ⟨d, ψ, hsurj, hcomp⟩ := exists_mvPolynomial_surjective_chartHom f hU
-  refine ⟨d, ⟨ψ, fun r => ?_⟩, hsurj⟩
+  refine ⟨d, { ψ with commutes' r := ?_ }, hsurj⟩
   rw [halg, ← hcomp]
   simp [MvPolynomial.algebraMap_eq]
 

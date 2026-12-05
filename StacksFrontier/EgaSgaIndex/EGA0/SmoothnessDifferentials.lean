@@ -16,8 +16,10 @@ import Mathlib.FieldTheory.PurelyInseparable.AdjoinPthRoots
 import Mathlib.FieldTheory.PurelyInseparable.Tower
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.Etale.Descent
 import Mathlib.RingTheory.Flat.CategoryTheory
+import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Ideal.CotangentBaseChange
 import Mathlib.RingTheory.IsAdjoinRoot
 import Mathlib.RingTheory.LaurentSeries
@@ -26,10 +28,14 @@ import Mathlib.RingTheory.LocalRing.Pullback
 import Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished
 import Mathlib.RingTheory.PowerSeries.Evaluation
 import Mathlib.RingTheory.RegularLocalRing.Defs
+import Mathlib.RingTheory.Smooth.AdicCompletion
+import Mathlib.RingTheory.Smooth.Local
+import Mathlib.RingTheory.Smooth.Pi
 import Mathlib.RingTheory.Smooth.Quotient
 import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 import Mathlib.RingTheory.TotallySplit
+import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 import Mathlib.RingTheory.Unramified.LocalStructure
 import Mathlib.Topology.Algebra.LinearMapCompletion
 import Mathlib.Topology.Algebra.Module.Complement
@@ -721,7 +727,6 @@ add_to_ega "0 22.6.7" "(i), special case" AlgebraicGeometry.Scheme.Hom.isOpen_sm
 add_to_ega "0 22.7.2.4" "partial" Ideal.mapCotangent
 add_to_ega "0 23.1.3.1" "special case" IsLocalization.AtPrime.under_maximalIdeal_pow
 add_to_ega "0 23.1.3.1" "n = 1" IsLocalization.AtPrime.under_maximalIdeal
-add_to_ega "0 23.1.3.1" "special case" IsLocalization.AtPrime.under_maximalIdeal_pow
 add_to_ega "0 23.2.5" "Noetherian clause" Algebra.EssFiniteType.isNoetherianRing
 add_to_ega "0 23.2.5" "Noetherian clause" IsNoetherianRing.of_finite
 add_to_ega "0 23.2.5" "Noetherian clause" isNoetherianRing_of_fg

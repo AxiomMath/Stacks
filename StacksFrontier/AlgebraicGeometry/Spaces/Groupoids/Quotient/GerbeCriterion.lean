@@ -58,7 +58,6 @@ universe u uP uX uY uC vP vX vY vC
 namespace AlgebraicGeometry.Stack
 
 set_option backward.isDefEq.respectTransparency false
-
 private theorem isGerbeOver_of_locallyEssentiallySurjective_precomp
     {P0 : Type uP} [Category.{vP} P0] {X0 : Type uX} [Category.{vX} X0]
     {Y0 : Type uY} [Category.{vY} Y0] {C0 : Type uC} [Category.{vC} C0]

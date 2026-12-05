@@ -241,7 +241,7 @@ private theorem isBaseChange_srcMap (hbc : IsBaseChange S bc) :
           ((srcFinsuppEquiv N (fun i => algebraMap R S (f i))).restrictScalars S).symm ?_).1
       (IsBaseChange.finsuppPow _ (isBaseChange_barMap S f bc hbc))
   refine LinearMap.ext fun y => ?_
-  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [srcMap, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.restrictScalars_symm_apply, LinearEquiv.restrictScalars_apply,
     LinearEquiv.apply_symm_apply]
 
@@ -611,7 +611,7 @@ public theorem solution {R M : Type*} [CommRing R] [IsLocalRing R] [IsNoetherian
     (mem : ∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R) (reg : IsQuasiRegular M rs) :
     IsRegular M rs := by
   rw [IsLocalRing.isRegular_iff_isWeaklyRegular_of_subset_maximalIdeal mem,
-    isWeaklyRegular_iff_Fin]
+    RingTheory.Sequence.isWeaklyRegular_iff_fin]
   intro i
   simpa using
     isSMulRegular_quotient_of_isQuasiRegular (Ideal.ofList (rs.take (i : ℕ)))

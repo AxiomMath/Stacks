@@ -2,6 +2,7 @@ module
 
 public import Mathlib.RingTheory.Finiteness.Descent
 public import Mathlib.RingTheory.Ideal.CotangentBaseChange
+public import Mathlib.RingTheory.Localization.Free
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
@@ -304,7 +305,7 @@ private theorem isMQuasiregularSeq_iff_bijective_canonicalMap
     apply Finsupp.lhom_ext
     intro d m
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-      LinearEquiv.coe_coe, Finsupp.lsum_single]
+      LinearEquiv.coe_toLinearMap, Finsupp.lsum_single]
     change phiMonoR f d m = quasiRegularCanonicalMap f (e.symm (Finsupp.single d m))
     simp only [e, TensorProduct.equivFinsuppOfBasisLeft_symm_apply, Finsupp.sum_single_index,
       TensorProduct.tmul_zero]

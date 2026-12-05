@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.FiveLemma
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.EtaleModuleRestrictScalarsCohomology
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.HenselianPairRestriction
 public import StacksFrontier.CategoryTheory.Abelian.ExtMapFunctorial

@@ -72,7 +72,7 @@ theorem isRigEtale_ringEquiv (hA : TopologicalRing.IsAdic A) (hC : TopologicalRi
   have hft := finiteTypeAdicAlgebraForEveryIdeal_ringEquiv hA hC e he he'
   obtain ⟨I, hI, -⟩ := hA.1
   let : Algebra A C := (e : A →+* C).toAlgebra
-  let eA : A ≃ₐ[A] C := { e with commutes' := fun _ ↦ rfl }
+  let eA : A ≃ₐ[A] C := AlgEquiv.ofCommutes e (fun _ ↦ rfl)
   have : Algebra.Etale A C := Algebra.Etale.of_equiv eA
   have : Algebra.FiniteType A C := Algebra.FiniteType.equiv inferInstance eA
   have : IsAdicComplete (I.map (algebraMap A C)) C := (hft I hI).2.1

@@ -525,7 +525,7 @@ theorem depth_le_supportDim [Nontrivial M] :
     rw [PrimeSpectrum.mem_zeroLocus] at hq
     rw [Module.mem_support_iff_of_finite]
     exact (annihilator_le_of_mem_associatedPrimes hp).trans hq
-  exact Order.krullDim_le_of_strictMono (Set.inclusion hsub) (Subtype.strictMono_coe _)
+  exact Order.krullDim_le_of_strictMono (Set.inclusion hsub) (Subtype.val_strictMono _)
 
 /-- **Stacks 00LK.** The depth of a finite nonzero module over a Noetherian local ring is at most
 the dimension of its support. Indeed `M` has an associated prime `p`, and

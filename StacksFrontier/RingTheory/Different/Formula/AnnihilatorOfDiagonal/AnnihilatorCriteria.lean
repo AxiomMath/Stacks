@@ -355,7 +355,7 @@ theorem annihilator_equiv_of_tensor_comparison
   have hev (b : B) (r : (P ⊗[A] B)) : ev (b ⊗ₜ[P] (r • ωR)) = b • φ r := by
     simp only [ev, LinearMap.comp_apply, LinearMap.lTensor_tmul,
       LinearMap.restrictScalars_apply, map_smul, topExteriorCoefficient_basis,
-      smul_eq_mul, mul_one, LinearEquiv.coe_coe, ωR]
+      smul_eq_mul, mul_one, LinearEquiv.coe_toLinearMap, ωR]
     exact heBase b r
   have hC (b : B) : C (b ⊗ₜ[P] ωP) = b ⊗ₜ[P] (gij.det • ωR) := by
     rw [LinearMap.lTensor_tmul, coefficientBaseChangeLinearMap_top]
@@ -400,7 +400,7 @@ theorem annihilator_equiv_of_tensor_comparison
       (LinearMap.lTensor B (topExteriorCoefficient P (n + 1)))
     have hv := congrArg evP ht'
     simpa only [evP, LinearMap.comp_apply, LinearMap.lTensor_tmul, ωP,
-      topExteriorCoefficient_basis, LinearEquiv.coe_coe, TensorProduct.rid_tmul,
+      topExteriorCoefficient_basis, LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul,
       one_smul, map_zero] using hv
   exact linearEquiv_annihilator_of_principal ψ hψ (φ gij.det) hz hspan hreg
 

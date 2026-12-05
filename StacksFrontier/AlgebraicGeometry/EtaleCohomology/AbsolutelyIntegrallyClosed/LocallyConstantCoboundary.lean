@@ -1097,9 +1097,11 @@ private lemma exists_locallyConstant_coboundary_on_basicOpen_of_isReduced
     let T := Localization.Away g
     let W := Localization.Away (f * g)
     let α : S →ₐ[R] W :=
-      ⟨IsLocalization.Away.awayToAwayRight f g, IsLocalization.Away.awayToAwayRight_eq f g⟩
+      { IsLocalization.Away.awayToAwayRight f g with
+        commutes' := IsLocalization.Away.awayToAwayRight_eq f g }
     let β : T →ₐ[R] W :=
-      ⟨IsLocalization.Away.awayToAwayLeft g f, IsLocalization.Away.awayToAwayLeft_eq g f⟩
+      { IsLocalization.Away.awayToAwayLeft g f with
+        commutes' := IsLocalization.Away.awayToAwayLeft_eq g f }
     refine exists_locallyConstant_coboundary_of_homeomorph (localizationAwayHomeomorph f S)
       (localizationAwayHomeomorph g T) (localizationAwayHomeomorph (f * g) W)
       (fun τ' ↦ exists_locallyConstant_coboundary_of_localizationAway hR f g hfg

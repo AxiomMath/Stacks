@@ -220,7 +220,7 @@ theorem not_finiteDimensional_ker_deRhamDifferential_zero (hp : p ≠ 0) :
         rw [LinearEquiv.apply_symm_apply, derivative_expand, natCast_char_polynomial_eq_zero,
           zero_mul, mul_zero])
     simpa only [map_zero, LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply,
-      LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, AlgHom.toLinearMap_apply] using h0
+      LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, AlgHom.toLinearMap_apply] using h0
   refine Module.not_finite_of_infinite_basis (Polynomial.basisMonomials k)
     (FiniteDimensional.of_injective
       (V₂ := ↥(LinearMap.ker (deRhamDifferential (A := k) (B := k[X]) 0)))
@@ -230,7 +230,7 @@ theorem not_finiteDimensional_ker_deRhamDifferential_zero (hp : p ≠ 0) :
   intro f g hfg
   have h := Subtype.ext_iff.mp hfg
   simp only [LinearMap.codRestrict_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, AlgHom.toLinearMap_apply] at h
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, AlgHom.toLinearMap_apply] at h
   exact Polynomial.expand_injective (Nat.pos_of_ne_zero hp)
     ((exteriorPower.zeroEquiv k[X] (Ω[k[X]⁄k])).symm.injective h)
 
@@ -253,7 +253,7 @@ theorem not_finiteDimensional_deRhamCohomology_one (hp : p ≠ 0) :
   rw [injective_iff_map_eq_zero]
   intro f hf
   simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, AlgHom.toLinearMap_apply, LinearMap.mulRight_apply,
+    LinearEquiv.coe_toLinearMap, AlgHom.toLinearMap_apply, LinearMap.mulRight_apply,
     Submodule.mkQ_apply] at hf
   rw [Submodule.Quotient.mk_eq_zero, LinearMap.mem_range] at hf
   obtain ⟨ξ, hξ⟩ := hf

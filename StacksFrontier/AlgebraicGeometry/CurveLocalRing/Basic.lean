@@ -5,6 +5,7 @@ public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.ClosedPoin
 public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.NonemptyOpen
 public import StacksFrontier.RingTheory.DiscreteValuationRing.TFAE
 public import StacksFrontier.RingTheory.IntegrallyClosed.Defs
+public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Properties
 import StacksCore.Tactic.EgaSgaAttribute

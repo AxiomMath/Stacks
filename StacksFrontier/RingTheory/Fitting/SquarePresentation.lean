@@ -59,7 +59,7 @@ theorem map_incr (σ : M ≃ₗ[R] M₂) (f : ℕ → R) (N i : ℕ) :
     (incr M f N i).map (σ : M →ₗ[R] M₂) = incr M₂ f N i := by
   ext y
   simp only [incr, Submodule.mem_map, LinearMap.mem_range, LinearMap.lsmul_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨x, ⟨v, rfl⟩, rfl⟩
     exact ⟨σ v, by rw [map_smul]⟩

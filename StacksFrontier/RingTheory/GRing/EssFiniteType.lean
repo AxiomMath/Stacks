@@ -538,9 +538,8 @@ private lemma isRegularRingHom_of_algEquiv
   exact isRegularRingHom_algebraMap_of_geometricallyRegular_fibers fun p =>
     @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _
     (h.2 p.asIdeal).2
-    ({ (Algebra.TensorProduct.congr
-        (AlgEquiv.refl : p.asIdeal.ResidueField ≃ₐ[R] _) e).toRingEquiv with
-      commutes' := fun a => by simp })
+    (AlgEquiv.ofCommutes (Algebra.TensorProduct.congr
+        (AlgEquiv.refl : p.asIdeal.ResidueField ≃ₐ[R] _) e).toRingEquiv fun a => by simp)
 
 private lemma isRegularRing_tensorProduct_field_of_isRegularRingHom
     {R K : Type u} {B : Type v} [CommRing R] [CommRing B] [Field K]
@@ -565,10 +564,9 @@ private lemma isRegularRingHom_uniformCompletion
     letI : WithIdeal A := ⟨maximalIdeal A⟩
     IsRegularRingHom (UniformSpace.Completion.coeRingHom : A →+* _) := by
   let : WithIdeal A := ⟨maximalIdeal A⟩
-  let : Algebra A (UniformSpace.Completion A) := UniformSpace.Completion.coeRingHom.toAlgebra
   let e : UniformSpace.Completion A ≃ₐ[A] AdicCompletion (maximalIdeal A) A :=
-    { uniformCompletionRingEquiv (maximalIdeal A) with
-      commutes' := uniformCompletionRingEquiv_coe (maximalIdeal A) }
+    AlgEquiv.ofCommutes (uniformCompletionRingEquiv (maximalIdeal A))
+      (uniformCompletionRingEquiv_coe (maximalIdeal A))
   exact isRegularRingHom_of_algEquiv e.symm h
 
 private lemma isRegularRingHom_completion_of_formallySmooth

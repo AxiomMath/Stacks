@@ -167,7 +167,7 @@ def quotientKerAlgEquiv [IsClosedImmersion j] {W : S.Opens} {U : Y.Opens}
     (halg' : ∀ t : Γ(S, W), algebraMap Γ(S, W) Γ(Z, j ⁻¹ᵁ U) t =
       ((j ≫ g).appLE W (j ⁻¹ᵁ U) (fun _ hz => hUW hz)).hom t) :
     (Γ(Y, U) ⧸ RingHom.ker (j.app U).hom) ≃ₐ[Γ(S, W)] Γ(Z, j ⁻¹ᵁ U) := by
-  refine AlgEquiv.ofRingEquiv (f := quotientDefiningIdealEquiv j hU) fun t => ?_
+  refine AlgEquiv.ofCommutes (quotientDefiningIdealEquiv j hU) fun t => ?_
   have hcomp : (j ≫ g).appLE W (j ⁻¹ᵁ U) (fun _ hz => hUW hz) =
       g.appLE W U hUW ≫ j.app U := by
     rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
@@ -287,7 +287,7 @@ theorem exists_affineOpen_isWeaklyRegular_generators_of_isRegular_fibre [IsClose
         rw [← CommRingCat.comp_apply, presheaf_map_homOfLE_comp]
       simpa only [hres] using hwr₂
   · -- a section of the defining ideal is invertible at `x`
-    obtain ⟨t, htI, htq⟩ := IsConcreteLE.not_le_iff_exists.mp hIq
+    obtain ⟨t, htI, htq⟩ := not_le_iff_exists_mem_notMem.mp hIq
     refine ⟨Y.basicOpen t, hU.basicOpen t, hmem t htq, 1, fun _ => 1, fun V' hV' => ?_, ?_⟩
     · rw [definingIdealOfHom_obj_eq_top_of_mem_ker j t htI hV',
         generatedIdealOn_one_obj_eq_top hV']

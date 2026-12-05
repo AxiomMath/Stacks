@@ -152,7 +152,7 @@ private theorem span_range_eq_top_iff_of_linearEquiv
     (e : M ≃ₗ[R] N) (p : ι → M) (q : ι → N) (hp : ∀ i, e (p i) = q i) :
     Submodule.span R (Set.range p) = ⊤ ↔ Submodule.span R (Set.range q) = ⊤ := by
   obtain rfl : q = e ∘ p := funext fun i => (hp i).symm
-  rw [Set.range_comp, ← LinearEquiv.coe_coe, ← Submodule.map_span, Submodule.map_eq_top_iff]
+  rw [Set.range_comp, ← LinearEquiv.coe_toLinearMap, ← Submodule.map_span, Submodule.map_eq_top_iff]
 
 /-- The germ of a linear combination of sections is the linear combination of the germs. -/
 private theorem germ_sum_smul

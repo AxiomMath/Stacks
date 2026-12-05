@@ -299,7 +299,7 @@ theorem exists_cover_app_eq_constantSheaf_map (M N : ModuleCat.{x} Λ)
       rw [LinearEquiv.symm_apply_eq]
       exact (LinearMap.quotKerEquivOfSurjective_apply_mk ψ₀ hψ₀ l).symm
     rw [hψ']
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, h2]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, h2]
     exact Submodule.liftQ_apply _ _ _
   refine ⟨ModuleCat.ofHom ψ', fun W p => ?_⟩
   refine app_eq_of_eq_on_constantUnit J ξ

@@ -310,7 +310,7 @@ public instance : (factorizationComparison (x := x) iΛ hiΛ).Full where
     rw [← Spec.map_comp] at hp
     have hres : (residueMap B).comp ψ.hom = residueMap A := by
       simpa using congrArg CommRingCat.Hom.hom (Spec.map_injective hp)
-    refine ⟨⟨⟨ψ.hom, DFunLike.congr_fun halg⟩,
+    refine ⟨⟨{ ψ.hom with commutes' := DFunLike.congr_fun halg },
       isLocalHom_of_comp_residueMap ψ.hom hres, DFunLike.congr_fun hres⟩, ?_⟩
     apply Quiver.Hom.unop_inj
     refine ArtinianLocalFactorization.Hom.ext ?_
@@ -368,8 +368,7 @@ public instance : (factorizationComparison (x := x) iΛ hiΛ).EssSurj where
     let A₀ : ArtinianLocalAlgCat.{u, u, u} Λ k :=
       { carrier := a.carrier
         algebra := φ.hom.toAlgebra
-        residueEquiv :=
-          { a.residueEquiv with commutes' := DFunLike.congr_fun hcomm } }
+        residueEquiv := AlgEquiv.ofCommutes a.residueEquiv (DFunLike.congr_fun hcomm) }
     have htoBase : (ArtinianLocalFactorization.ofAlg (x := x) iΛ hiΛ A₀).toBase = a.toBase :=
       hbase
     have hpoint : (ArtinianLocalFactorization.ofAlg (x := x) iΛ hiΛ A₀).point = a.point := rfl

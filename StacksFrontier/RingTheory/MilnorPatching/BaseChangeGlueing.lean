@@ -125,7 +125,7 @@ theorem isBaseChangeAlong_iff_isBaseChange (f : M →ₛₗ[φ] N) :
     fun m => liftAlong_one_tmul φ f m, fun h => ?_⟩
   have e : liftAlong φ f = h.equiv.toLinearMap := by
     refine TensorProduct.AlgebraTensorModule.ext fun s m => ?_
-    rw [liftAlong_tmul, LinearEquiv.coe_coe, IsBaseChange.equiv_tmul]
+    rw [liftAlong_tmul, LinearEquiv.coe_toLinearMap, IsBaseChange.equiv_tmul]
     rfl
   change Function.Bijective (liftAlong φ f)
   rw [e]

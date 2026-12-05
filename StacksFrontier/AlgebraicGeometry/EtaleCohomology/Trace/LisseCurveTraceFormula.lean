@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Prime
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.DescentSheafTraceDecomposition
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.FiniteLocallyConstant.MonodromyDescentIso
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.ConstructibleComplexes.EtaleModulesCtfCentralIdempotent

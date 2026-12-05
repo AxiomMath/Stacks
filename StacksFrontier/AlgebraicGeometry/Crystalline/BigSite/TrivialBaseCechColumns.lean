@@ -354,7 +354,7 @@ theorem isLocalization_ringMap {V : T.X.Opens} (hV : IsAffineOpen V) (g : Γ(T.X
       (T.X.presheaf.map (homOfLE (T.X.basicOpen_le g)).op).hom).toAlgebra
   let e : Γ(T.X, T.X.basicOpen g) ≃ₐ[Γ(T.X, V)]
       (sectionsDPRing T ((openTrivialThickening T).obj (T.X.basicOpen g)).obj : Type u) :=
-    { sectionsEquiv (T.X.basicOpen g) with commutes' := fun _ ↦ rfl }
+    AlgEquiv.ofCommutes (sectionsEquiv (T.X.basicOpen g)) fun _ ↦ rfl
   have : IsLocalization (Submonoid.powers g)
       (sectionsDPRing T ((openTrivialThickening T).obj (T.X.basicOpen g)).obj) :=
     IsLocalization.isLocalization_of_algEquiv (Submonoid.powers g) e

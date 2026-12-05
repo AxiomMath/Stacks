@@ -117,7 +117,7 @@ theorem mem_smul_top_of_algebraMap_eq_zero (h : Function.Surjective (algebraMap 
     s ∈ (RingHom.ker (algebraMap R A) • ⊤ : Submodule R S) := by
   have hpo := (Algebra.IsPushout.symm (inferInstance : Algebra.IsPushout R S A B)).out
   have h1 : (1 : A) ⊗ₜ[R] s ∈ LinearMap.ker (hpo.equiv : A ⊗[R] S →ₗ[A] B) := by
-    rwa [LinearMap.mem_ker, LinearEquiv.coe_coe, IsBaseChange.equiv_tmul, one_smul]
+    rwa [LinearMap.mem_ker, LinearEquiv.coe_toLinearMap, IsBaseChange.equiv_tmul, one_smul]
   rw [LinearEquiv.ker, Submodule.mem_bot] at h1
   have h2 : s ∈ LinearMap.ker (TensorProduct.mk R A S 1) := h1
   rwa [ker_tensorProductMk_of_surjective h] at h2

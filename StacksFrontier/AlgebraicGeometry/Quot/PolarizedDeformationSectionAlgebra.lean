@@ -280,7 +280,7 @@ theorem liftBaseMap_eq (y : LiftFiber B hS hT toS hk x₀ hx V) :
         Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k
           ((fgSiteModule B hk).obj V).obj).toRingHom) := by
   have hw := Under.w (eqToHom y.property)
-  rw [Under.eqToHom_right] at hw
+  rw [Under.eqToHom_right y.property.symm] at hw
   change (polarizedSliceProjection B hS hT).map y.val.hom ≫ eqToHom _ =
     eqToHom hx ≫ squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V) at hw
   have e1 : ∀ {W₁ W₂ : BigFppfOver B S hS} (h : W₁ = W₂),

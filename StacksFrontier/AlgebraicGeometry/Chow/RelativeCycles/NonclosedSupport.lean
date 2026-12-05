@@ -80,7 +80,6 @@ theorem exists_family_support_not_closed :
       ∃ (r : ℕ) (α : FamilyOfCycles f r), ¬ IsClosed (supportOfFamily f α) := by
   classical
   let A : Type u := ULift.{u} ℤ
-  let : IsDomain A := (ULift.ringEquiv : A ≃+* ℤ).isDomain
   let X : Scheme.{u} := Spec (.of A)
   let f : X ⟶ X := 𝟙 X
   have hfft : LocallyOfFiniteType f := inferInstanceAs (LocallyOfFiniteType (𝟙 X))

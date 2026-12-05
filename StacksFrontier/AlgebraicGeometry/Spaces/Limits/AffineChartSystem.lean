@@ -235,7 +235,7 @@ theorem stageBaseChangeCone_π_comp_fst (j : Over i₀) :
         stageBaseChangeFst B S hS i₀ D U₀ f₀ j =
       stageBaseChangeConeFst B S hS i₀ D U₀ f₀ ≫ limit.π D j.left := by
   dsimp [stageBaseChangeFst, stageBaseChangeConeFst, Over.pullback, Over.post, Cone.overPost]
-  simp only [Over.homMk_left, pullback.lift_fst]
+  simp only [pullback.lift_fst]
 
 /-- Projecting the canonical cone to a stage and then to `U₀` is its own projection to
 `U₀`. -/
@@ -244,7 +244,7 @@ theorem stageBaseChangeCone_π_comp_snd (j : Over i₀) :
         stageBaseChangeSnd B S hS i₀ D U₀ f₀ j =
       stageBaseChangeConeSnd B S hS i₀ D U₀ f₀ := by
   dsimp [stageBaseChangeSnd, stageBaseChangeConeSnd, Over.pullback, Over.post, Cone.overPost]
-  simp only [Over.homMk_left, pullback.lift_snd]
+  simp only [pullback.lift_snd]
 
 namespace AffineChartSystem
 

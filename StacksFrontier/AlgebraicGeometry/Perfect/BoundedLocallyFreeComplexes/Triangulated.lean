@@ -94,7 +94,7 @@ theorem free_empty_isZero {C : Type u} [Category.{u} C]
 private theorem coversTop_iff_forall_exists_mem {Y : Type u} [TopologicalSpace Y] {ι : Type*}
     (U : ι → Opens Y) :
     (Opens.grothendieckTopology Y).CoversTop U ↔ ∀ x, ∃ i, x ∈ U i := by
-  simp [Opens.coversTop_iff, IsOpenCover, eq_top_iff, IsConcreteLE.le_iff, Opens.mem_iSup]
+  simp [Opens.coversTop_iff, IsOpenCover, eq_top_iff, IsMemLE.le_iff_mem_imp_mem, Opens.mem_iSup]
 
 /-- **A zero module on a scheme is finite locally free.** Take the one-member covering by the
 whole space and the empty generating family: the free module on the empty type is zero, so the

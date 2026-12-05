@@ -373,7 +373,7 @@ theorem dimClosureAt_eq_trdeg_residueField_atPrime (x : X)
     IsLocalRing.ResidueField.mapEquiv (stalkRingEquivAtPrime L k g hL x)
   let eₐ : X.residueField x ≃ₐ[k] IsLocalRing.ResidueField
       (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
-    AlgEquiv.ofRingEquiv (f := e) fun c => by
+    AlgEquiv.ofCommutes e fun c => by
       rw [hk c]
       change IsLocalRing.ResidueField.map _
           (IsLocalRing.residue _ (X.presheaf.germ ⊤ x trivial (specAlgebraRingHom k g c))) = _

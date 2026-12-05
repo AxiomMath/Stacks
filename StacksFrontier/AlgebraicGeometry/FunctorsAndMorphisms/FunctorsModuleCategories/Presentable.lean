@@ -48,8 +48,6 @@ namespace ModuleCat
 /-- A finite free module over a ring is a finitely presentable object of its module category. -/
 public lemma finiteFree_isFinitelyPresentable (A : Type u) [Ring A] (n : ℕ) :
     IsFinitelyPresentable.{u} (ModuleCat.of A (Fin n → A)) := by
-  have : Fact (Cardinal.aleph0 : Cardinal.{u}).IsRegular :=
-    Cardinal.fact_isRegular_aleph0
   have : (forget (ModuleCat.{u} A)).IsCardinalAccessible
       (Cardinal.aleph0 : Cardinal.{u}) :=
     ⟨fun J _ _ => by
@@ -78,8 +76,6 @@ presentable objects is finitely presentable. -/
 public lemma finitePresentation_isFinitelyPresentable_sameUniverse
     (A : Type u) [Ring A] (M : ModuleCat.{u} A) [Module.FinitePresentation A M] :
     IsFinitelyPresentable.{u} M := by
-  have : Fact (Cardinal.aleph0 : Cardinal.{u}).IsRegular :=
-    Cardinal.fact_isRegular_aleph0
   obtain ⟨n, m, f, g, hf, hgf⟩ := Module.FinitePresentation.exists_fin' A M
   let f' : ModuleCat.of A (Fin m → A) ⟶ ModuleCat.of A (Fin n → A) :=
     ModuleCat.ofHom g
@@ -145,8 +141,6 @@ public lemma finitePresentation_isFinitelyPresentable
   have := hfp
   have : Module.FinitePresentation S (E.symm.functor.obj M) :=
     finitePresentation_of_restrictScalarsEquivalence e M
-  have : Fact (Cardinal.aleph0 : Cardinal.{max u v}).IsRegular :=
-    Cardinal.fact_isRegular_aleph0
   exact (isCardinalPresentable_iff_of_isEquivalence M Cardinal.aleph0 E.symm.functor).mp
     (finitePresentation_isFinitelyPresentable_sameUniverse S _)
 

@@ -36,8 +36,8 @@ This is the exterior counterpart of `IsLocalization.isLocalizedModule_tensorMap`
 **The target is an exterior power over `Rₛ`, not over `R`**, so `exteriorPower.map` cannot be
 used: it produces `⋀ⁿ_R(M) →ₗ[R] ⋀ⁿ_R(M')`, an exterior power over the wrong ring.  The
 comparison is therefore built directly from the universal property of the exterior power through
-`exteriorPower.alternatingMapLinearEquiv`, exactly as `ExteriorAlgebra.exteriorPowerBaseChangeMap`
-is.
+`exteriorPower.alternatingMapLinearEquiv`, exactly as the forward map of
+`exteriorPower.baseChangeEquiv` is.
 
 **No new mathematics.** `DeRhamBaseChange.isBaseChange_exteriorPower` already says that a
 degree-`n` map compatible with `exteriorPower.ιMulti` and with a base change in degree one is

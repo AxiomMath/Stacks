@@ -103,8 +103,8 @@ universe u v w
 
 namespace MilnorPatching
 open ModuleGlueing
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 private lemma exists_lift_compatibleTensorPair {R S T U : Type u} [CommRing R] [CommRing S]
     [CommRing T] [CommRing U]
     (f : R →+* S) (g : R →+* T) (h : S →+* U) (k : T →+* U)
@@ -315,8 +315,6 @@ variable {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing 
 variable {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
 variable {base : RingFibreProduct.Situation toBase surjection I}
 
-set_option maxHeartbeats 8000000 in
--- Comparing the scalar-extension functors unfolds several layers of module structures.
 /-- **Stacks Project, Tag 08KR.** If `B' → D'` is of finite presentation, the
 finitely presented quotients of a `D'`-module which are flat over `B'` correspond to
 pairs of finitely presented quotients after base change to `D` and `C'`, flat over `B`

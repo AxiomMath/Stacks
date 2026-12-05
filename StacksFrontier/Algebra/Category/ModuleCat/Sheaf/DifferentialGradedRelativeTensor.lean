@@ -543,7 +543,7 @@ noncomputable def dgTensorPreMap (h : P ⟶ P') : dgTensorPre P N ⟶ dgTensorPr
         (dgTensorPre Q N).d i (i + 1) = dgTensorDiffPre Q N i := fun Q i ↦
       CochainComplex.of_d _ _ i
     rw [e, e]
-    exact gradedTensorMapPreRight_dgTensorDiffPre N h n
+    exact (gradedTensorMapPreRight_dgTensorDiffPre N h n).symm
 
 /-- In each degree, the map of relative tensor products induced by a morphism of right
 differential graded modules is the map induced by the underlying graded morphism. -/

@@ -133,10 +133,8 @@ public lemma deltaInvariant_ge_numberOfGeometricBranches_sub_one_of_strictlyHens
         rintro r _ ⟨y, rfl⟩
         obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective r
         exact ⟨a • y, by rw [LinearMap.map_smul, hmk]⟩ }
-  have hone (m : MaximalSpectrum B) : (1 : B ⧸ m.asIdeal) ≠ 0 := by
-    let : m.asIdeal.IsMaximal := m.isMaximal
-    let : Field (B ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
-    exact one_ne_zero
+  have hone (m : MaximalSpectrum B) : (1 : B ⧸ m.asIdeal) ≠ 0 :=
+    (Ideal.Quotient.zero_ne_one_iff.2 m.isMaximal.ne_top).symm
   have hRankN : Module.rank k N ≤ 1 := by
     let y : N := ⟨g 1, ⟨1, rfl⟩⟩
     have hsurj : Function.Surjective (LinearMap.toSpanSingleton k N y) := by

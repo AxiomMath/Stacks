@@ -214,7 +214,7 @@ add_to_sga "3 V 4.1" "special case" Algebra.norm_ne_zero_iff
 add_to_sga "3 V 4.1" "special case" Algebra.norm_ne_zero_iff_of_basis
 add_to_sga "3 V 4.1" "special case" FixedPoints.subring
 add_to_sga "3 V 4.1" "more general" Ideal.IntegralClosure.comap_lt_comap
-add_to_sga "3 V 4.1" "more general" Ideal.IsIntegral.comap_lt_comap
+add_to_sga "3 V 4.1" "more general" Ideal.IsIntegral.under_lt_under
 add_to_sga "3 V 4.1" "more general" Ideal.IsIntegral.mem_minimalPrimes_map_under
 add_to_sga "3 V 4.1" "more general" Ideal.IsIntegralClosure.comap_le_comap
 add_to_sga "3 V 4.1" "special case" Ideal.sum_ramification_inertia_eq_finrank

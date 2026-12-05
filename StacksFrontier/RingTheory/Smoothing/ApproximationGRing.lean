@@ -363,12 +363,12 @@ theorem exists_algHom_approx_of_localEtaleSolution {L : Type u} [CommRing L] [Is
   have hee : ∀ z : AdicCompletion (maximalIdeal L) L,
       e z = localCompletionComparison s.prime s.comap_prime z := fun _ => rfl
   set ι : s.carrier →ₐ[L] AdicCompletion (maximalIdeal L) L :=
-    ⟨(e.symm : Completion s.prime →+* AdicCompletion (maximalIdeal L) L).comp
-      (toCompletion s.prime), by
-      intro x
-      change e.symm (toCompletion s.prime (algebraMap L s.carrier x)) = _
-      rw [← localCompletionComparison_algebraMap s.prime s.comap_prime x, ← hee,
-        e.symm_apply_apply]⟩
+    { (e.symm : Completion s.prime →+* AdicCompletion (maximalIdeal L) L).comp
+        (toCompletion s.prime) with
+      commutes' x := by
+        change e.symm (toCompletion s.prime (algebraMap L s.carrier x)) = _
+        rw [← localCompletionComparison_algebraMap s.prime s.comap_prime x, ← hee,
+          e.symm_apply_apply] }
   refine ⟨ι, fun i => ?_⟩
   -- The ideal `q^N (S_q)^∧` of the structure's congruence is `q^N L^∧` read along `e`.
   have hideal : (completionIdeal s.prime N).map
@@ -470,11 +470,11 @@ private theorem exists_localEtaleSolution_of_isIndSmoothAdicCompletion
       = qm (Ideal.Quotient.mk (maximalIdeal R ^ K) r) := fun _ => Ideal.quotientMap_mk.symm
   -- The canonical `R`-algebra maps `R' → R ⧸ 𝔪 ^ K` and `R' → R ⧸ 𝔪`.
   set Θ' : R' →ₐ[R] R ⧸ maximalIdeal R ^ K :=
-    ⟨e.symm.toRingHom.comp (Ideal.Quotient.mk J'), by
-      intro r
-      change e.symm (Ideal.Quotient.mk J' (algebraMap R R' r)) = _
-      rw [hmkJ', ← hqme, e.symm_apply_apply]
-      rfl⟩ with hΘ'def
+    { e.symm.toRingHom.comp (Ideal.Quotient.mk J') with
+      commutes' r := by
+        change e.symm (Ideal.Quotient.mk J' (algebraMap R R' r)) = _
+        rw [hmkJ', ← hqme, e.symm_apply_apply]
+        rfl } with hΘ'def
   set Θ : R' →ₐ[R] R ⧸ maximalIdeal R := (Ideal.Quotient.factorₐ R hKle).comp Θ' with hΘdef
   have hΘalg : ∀ r : R, (Θ : R' →+* R ⧸ maximalIdeal R) (algebraMap R R' r)
       = Ideal.Quotient.mk (maximalIdeal R) r := by
@@ -576,11 +576,11 @@ private theorem exists_localEtaleSolution_of_isIndSmoothAdicCompletion
     rw [← RingHom.comap_ker, IsLocalRing.ker_residue,
       IsLocalRing.maximalIdeal_comap (algebraMap R (AdicCompletion (maximalIdeal R) R))]
   set ψ' : R' →ₐ[R] ResidueField (AdicCompletion (maximalIdeal R) R) :=
-    ⟨κhat.comp (Θ : R' →+* R ⧸ maximalIdeal R), by
-      intro r
-      change κhat ((Θ : R' →+* R ⧸ maximalIdeal R) (algebraMap R R' r)) = _
-      rw [hΘalg r, hκhatmk]
-      rfl⟩ with hψ'def
+    { κhat.comp (Θ : R' →+* R ⧸ maximalIdeal R) with
+      commutes' r := by
+        change κhat ((Θ : R' →+* R ⧸ maximalIdeal R) (algebraMap R R' r)) = _
+        rw [hΘalg r, hκhatmk]
+        rfl } with hψ'def
   obtain ⟨ι, hι, -⟩ :=
     HenselianLocalRing.existsUnique_algHom_residue_of_etale
       (R := R) (A := R') (S := AdicCompletion (maximalIdeal R) R) ψ'

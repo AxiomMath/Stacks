@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
 public import StacksFrontier.RingTheory.Sequence.RegularLocus
 public import StacksFrontier.RingTheory.Syntomic.SyntomicAt
 public import StacksFrontier.RingTheory.CompleteIntersection.Relative

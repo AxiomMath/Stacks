@@ -156,7 +156,7 @@ public theorem factorₐ_comp_aevalQuotientFamily {m n : ℕ} (hmn : m ≤ n) :
   rw [← heval]
   induction AdicCompletion.evalₐ
       (I.map (MvPolynomial.C : A →+* MvPolynomial (Fin r) A)) n x using
-    Quotient.inductionOn' with
+    Quotient.inductionOn with
   | _ z => rfl
 
 /-- The `A`-algebra map `A[x₁, …, x_r]^∧ → B` substituting the family `g` for the variables. -/

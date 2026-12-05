@@ -49,7 +49,7 @@ private theorem support_subset_closedPoint_iff_supportDim_nonpos {R N : Type*} [
   refine ⟨fun h => ?_, fun h => ?_⟩
   · unfold Module.supportDim
     simpa [hdim] using
-      Order.krullDim_le_of_strictMono (Set.inclusion h) (Subtype.strictMono_coe _)
+      Order.krullDim_le_of_strictMono (Set.inclusion h) (Subtype.val_strictMono _)
   · rw [support_of_supportDim_eq_zero R N (le_antisymm h Order.krullDim_nonneg),
       PrimeSpectrum.zeroLocus_eq_singleton]
     rfl

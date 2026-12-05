@@ -68,7 +68,7 @@ variables over `P_n` because `E` has at most `μ` elements. -/
 lemma isPolynomialTowerBelow_towerCommaOfResolution (m : SimplexCategoryᵒᵖ) :
     IsPolynomialTowerBelow A B C κ μ
       (towerCommaOfResolution ε eqv (fun m => (hPκ m).isPolynomialAlgebra) m) :=
-  ⟨hPκ m, ⟨E, hμ, ⟨AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) fun _ => rfl⟩⟩,
+  ⟨hPκ m, ⟨E, hμ, ⟨AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl⟩⟩,
     (isPolynomialTower_towerCommaOfResolution ε eqv
       (fun m => (hPκ m).isPolynomialAlgebra) m).2⟩
 

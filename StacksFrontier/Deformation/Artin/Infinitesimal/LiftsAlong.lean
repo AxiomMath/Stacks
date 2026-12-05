@@ -99,7 +99,7 @@ public lemma liftAlong_morphism_isHomLift {s t : LiftAlong p x a} (m : s ⟶ t) 
     (liftAlong_base_obj p x a s) (liftAlong_base_obj p x a t)
   have hforget' : p.map m.val.right =
       (eqToHom s.property).right ≫ 𝟙 V ≫ (eqToHom t.property.symm).right := by
-    simpa [← Under.post_forget_eq_forget_comp, Functor.comp_map, Under.post]
+    simpa [← Under.post_forget_eq_forget_comp, Functor.comp_map, Under.post, -eqToHom_trans]
       using hforget
   rwa [eqToHom_right_eq s.property (liftAlong_base_obj p x a s),
     eqToHom_right_eq t.property.symm (liftAlong_base_obj p x a t).symm] at hforget'
@@ -133,7 +133,8 @@ public def liftAlongIsoMk {s t : LiftAlong p x a} (e : s.val.right ≅ t.val.rig
   apply Under.UnderMorphism.ext
   change p.map e.hom = _
   rw [IsHomLift.fac' p (𝟙 V) e.hom]
-  simp only [Under.eqToHom_right, Under.comp_right, Under.id_right]
+  simp only [Under.eqToHom_right s.property.symm, Under.eqToHom_right t.property,
+    Under.comp_right, Under.id_right]
   congr 1
 
 end

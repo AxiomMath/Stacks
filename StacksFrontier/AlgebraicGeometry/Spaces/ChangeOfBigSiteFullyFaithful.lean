@@ -108,7 +108,8 @@ def changeBigSiteSheafPullback :
   letI : (i.sheafPushforwardContinuous (Type u) J K).IsRightAdjoint :=
     inclusionOver_sheafPushforwardContinuous_isRightAdjoint B B' h S hS
   let toSheaf : AlgebraicSpaces B S hS ⥤ Sheaf J (Type u) :=
-    ObjectProperty.ιOfLE fun _ hX => hX.isSheaf
+    ObjectProperty.ιOfLE (P := fun F : (Over (base (τ := .fppf) B S hS))ᵒᵖ ⥤ Type u ↦
+      IsAlgebraicSpace B S hS F) fun _ hX => hX.isSheaf
   exact toSheaf ⋙ i.sheafPullback (Type u) J K
 
 /-- **Stacks 04W1, full faithfulness**, with no descent hypothesis. Inverse image along the

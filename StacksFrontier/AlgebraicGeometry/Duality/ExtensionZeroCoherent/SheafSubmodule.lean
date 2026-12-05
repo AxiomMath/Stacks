@@ -159,7 +159,7 @@ public lemma sheafSubmodule_eq_top_of_affine {X : Scheme.{u}} {M : X.Modules}
     have hR : R ≤ (P.toSubmodule.toSubfunctor).sieveOfSection s := by
       rintro V i ⟨A, rfl, -⟩
       change M.val.map i.op s ∈ P.toSubmodule.obj (op (A : X.Opens))
-      exact (IsConcreteLE.le_iff.mp (hP A)) (x := M.val.map i.op s) Submodule.mem_top
+      exact (IsMemLE.le_iff_mem_imp_mem.mp (hP A)) (x := M.val.map i.op s) Submodule.mem_top
     exact P.isSheaf s ((Opens.grothendieckTopology X).superset_covering
       ((Sieve.generate_le_iff R _).2 hR) hcov)
   simp [htop]

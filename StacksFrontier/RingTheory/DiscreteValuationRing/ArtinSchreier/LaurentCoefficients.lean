@@ -227,13 +227,13 @@ theorem artinSchreier_trivial_or_unramified_or_totallyRamified_of_unit_numerator
       let unramified : Prop :=
         Module.finrank K L = p ∧
           ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-            Ideal.ramificationIdx' mA m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
                 (Ideal.Quotient.algebraOfLiesOver m mA)
       let totallyRamified : Prop :=
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
           ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-            Ideal.ramificationIdx' mA m = p
+            m.ramificationIdx A = p
       trivial ∨ unramified ∨ totallyRamified := by
   have : Fact p.Prime := ⟨hp⟩
   obtain ⟨hfin, -, -, -, hpole, -⟩ :=
@@ -282,13 +282,13 @@ theorem artinSchreier_trivial_or_unramified_or_totallyRamified_of_minimal_numera
       let unramified : Prop :=
         Module.finrank K L = p ∧
           ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-            Ideal.ramificationIdx' mA m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
                 (Ideal.Quotient.algebraOfLiesOver m mA)
       let totallyRamified : Prop :=
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
           ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-            Ideal.ramificationIdx' mA m = p
+            m.ramificationIdx A = p
       trivial ∨ unramified ∨ totallyRamified := by
   have : Fact p.Prime := ⟨hp⟩
   by_cases hn0 : n = 0
@@ -348,13 +348,13 @@ theorem artinSchreier_trivial_or_unramified_or_totallyRamified_of_laurent_coeffi
       let unramified : Prop :=
         Module.finrank K L = p ∧
           ∀ m : Ideal B, m.IsMaximal → ∃ _ : m.LiesOver mA,
-            Ideal.ramificationIdx' mA m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable (A ⧸ mA) (B ⧸ m) _ _
                 (Ideal.Quotient.algebraOfLiesOver m mA)
       let totallyRamified : Prop :=
         Stacks.KummerExtension.IsTotallyRamified A K L ∧
           ∀ m : Ideal B, m.IsMaximal → m.LiesOver mA →
-            Ideal.ramificationIdx' mA m = p
+            m.ramificationIdx A = p
       trivial ∨ unramified ∨ totallyRamified := by
   classical
   have : Fact p.Prime := ⟨hp⟩

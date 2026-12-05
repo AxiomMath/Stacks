@@ -209,7 +209,7 @@ theorem isOrdinaryDoublePoint_iff_of_etale_over_field
   let _ : Algebra K B := kB.toAlgebra
   let erK : AdicCompletion (IsLocalRing.maximalIdeal A) A ≃ₐ[K]
       AdicCompletion (IsLocalRing.maximalIdeal B) B :=
-    AlgEquiv.ofRingEquiv (f := er) fun r => by
+    AlgEquiv.ofCommutes er fun r => by
       simpa only [AdicCompletion.algebraMap_apply, RingHom.algebraMap_toAlgebra] using herK r
   let _ : X.Over (Spec (.of K)) := ⟨pX⟩
   let _ : Y.Over (Spec (.of K)) := ⟨pY⟩

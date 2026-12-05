@@ -486,7 +486,7 @@ private theorem Module.isTorsionBySet_quotient_map_smul_top
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] (A : Ideal R) :
     Module.IsTorsionBySet R (M ⧸ A.map (algebraMap R S) • (⊤ : Submodule S M)) (A : Set R) := by
   intro z r
-  induction z using Quotient.inductionOn' with
+  induction z using Quotient.inductionOn with
   | _ m =>
     change (Submodule.Quotient.mk ((r : R) • m) :
       M ⧸ A.map (algebraMap R S) • (⊤ : Submodule S M)) = 0
@@ -571,7 +571,7 @@ theorem Module.flat_localizedModule_atPrime_of_flat_quotient_pow
         let Q := M ⧸ K
         let hQ : Module.IsTorsionBySet R Q ((I ^ (n + 1) : Ideal R) : Set R) := by
           intro z r
-          induction z using Quotient.inductionOn' with
+          induction z using Quotient.inductionOn with
           | _ m =>
             change (Submodule.Quotient.mk ((r : R) • m) : M ⧸ K) = 0
             exact (Submodule.Quotient.mk_eq_zero K).mpr

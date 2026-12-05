@@ -135,8 +135,8 @@ end IsUniversallyRelativeDualizing
 def baseChangeAlgEquiv {R A₂ A : Type u} [CommRing R] [CommRing A₂] [CommRing A] [Algebra R A₂]
     [Algebra R A] (R' : Type u) [CommRing R'] [Algebra R R'] (e : A₂ ≃ₐ[R] A) :
     (A₂ ⊗[R] R') ≃ₐ[R'] (A ⊗[R] R') :=
-  AlgEquiv.ofRingEquiv
-    (f := (Algebra.TensorProduct.congr e (AlgEquiv.refl : R' ≃ₐ[R] R')).toRingEquiv)
+  AlgEquiv.ofCommutes
+    (Algebra.TensorProduct.congr e (AlgEquiv.refl : R' ≃ₐ[R] R')).toRingEquiv
     (fun r' => by
       change Algebra.TensorProduct.congr e (AlgEquiv.refl : R' ≃ₐ[R] R')
         ((1 : A₂) ⊗ₜ[R] r') = (1 : A) ⊗ₜ[R] r'
@@ -198,12 +198,12 @@ def baseChangeBaseChangeAlgEquiv (R' : Type u) [CommRing R'] [Algebra R R'] :
     ((A₁ ⊗[R₁] R) ⊗[R] R') ≃ₐ[R'] (A₁ ⊗[R₁] R') :=
   letI : Algebra R₁ R' := ((algebraMap R R').comp (algebraMap R₁ R)).toAlgebra
   letI : IsScalarTower R₁ R R' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  AlgEquiv.ofRingEquiv
-    (f := ((((Algebra.TensorProduct.commRight R R' (A₁ ⊗[R₁] R)).symm.toRingEquiv.trans
+  AlgEquiv.ofCommutes
+    ((((Algebra.TensorProduct.commRight R R' (A₁ ⊗[R₁] R)).symm.toRingEquiv.trans
       (Algebra.TensorProduct.congr (AlgEquiv.refl : R' ≃ₐ[R] R')
         (Algebra.TensorProduct.commRight R₁ R A₁).symm).toRingEquiv).trans
       (Algebra.TensorProduct.cancelBaseChange R₁ R R' R' A₁).toRingEquiv).trans
-      (Algebra.TensorProduct.commRight R₁ R' A₁).toRingEquiv))
+      (Algebra.TensorProduct.commRight R₁ R' A₁).toRingEquiv)
     (fun r' => by
       change Algebra.TensorProduct.commRight R₁ R' A₁
         (Algebra.TensorProduct.cancelBaseChange R₁ R R' R' A₁

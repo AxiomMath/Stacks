@@ -339,7 +339,7 @@ lemma presentationFactor_comp {N : Type v} [AddCommGroup N] [Module A N]
     (φ : ULift.{v} (Fin n → A) →ₗ[A] N) (hφ : φ ∘ₗ presentationRel.{v} A g = 0) :
     presentationFactor A f g hfg hf φ hφ ∘ₗ presentationTop.{v} A f = φ := by
   refine LinearMap.ext fun x => ?_
-  simp only [presentationFactor, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [presentationFactor, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show (LinearMap.quotKerEquivOfSurjective _ (presentationTop_surjective A f hf)).symm
     (presentationTop.{v} A f x) = Submodule.Quotient.mk x from (LinearEquiv.symm_apply_eq _).2 rfl]
   exact Submodule.liftQ_apply _ _ _

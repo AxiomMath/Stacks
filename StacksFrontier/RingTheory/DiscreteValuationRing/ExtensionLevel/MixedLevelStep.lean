@@ -120,26 +120,10 @@ private theorem ramificationIdx_eq_one_of_map_maximalIdeal
     exact hmem hr⟩
   have : (IsLocalRing.maximalIdeal S).LiesOver (IsLocalRing.maximalIdeal R) :=
     ⟨(IsLocalRing.maximalIdeal_comap (algebraMap R S)).symm⟩
-  have : Module.IsTorsionFree R S := Module.isTorsionFree_iff_algebraMap_injective.mpr (by
-    apply (injective_iff_map_eq_zero (algebraMap R S)).mpr
-    intro r hr
-    by_contra h0
-    obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
-    obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible h0 hπ
-    have hπmap : algebraMap R S π ≠ 0 := by
-      intro hz
-      have hm0 : (IsLocalRing.maximalIdeal R).map (algebraMap R S) = ⊥ := by
-        rw [hπ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton, hz, Ideal.span_singleton_zero]
-      exact IsDiscreteValuationRing.not_a_field S (hmap.symm.trans hm0)
-    have hnonzero : algebraMap R S r ≠ 0 := by
-      rw [hu, map_mul, map_pow]
-      exact mul_ne_zero (u.isUnit.map _).ne_zero (pow_ne_zero _ hπmap)
-    exact hnonzero hr)
-  rw [← Ideal.ramificationIdx'_eq_ramificationIdx (IsLocalRing.maximalIdeal R)
-    (IsLocalRing.maximalIdeal S) (IsDiscreteValuationRing.not_a_field R), ← hmap]
-  exact Ideal.ramificationIdx'_map_self_eq_one
-    (by rw [hmap]; exact (IsLocalRing.maximalIdeal.isMaximal S).ne_top)
-    (by rw [hmap]; exact IsDiscreteValuationRing.not_a_field S)
+  have hS : IsLocalRing.maximalIdeal S ≠ ⊥ := IsDiscreteValuationRing.not_a_field S
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (IsLocalRing.maximalIdeal R)
+    (IsLocalRing.maximalIdeal S) (by rwa [hmap]), hmap]
+  exact (Ideal.prime_of_isPrime hS inferInstance).irreducible.multiplicity_self
 
 theorem exists_isWeakSolution_of_tensor_embedding
     {A B C K L M E : Type u}
@@ -225,7 +209,7 @@ theorem exists_isWeakSolution_of_tensor_embedding
   let : Algebra A₁ B₁ := f'.toAlgebra
   let : Algebra A₁ C₁ := g.toAlgebra
   let eA : (I → B₁) ≃ₐ[A₁] C₁ :=
-    { eC.toRingEquiv with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes eC.toRingEquiv fun _ => rfl
   have hweak : ∀ q : Ideal C₁, q.IsMaximal → q.ramificationIdx A₁ = 1 := by
     intro q hq
     let := hq
@@ -429,7 +413,7 @@ theorem exists_isWeakSolution_of_unramified_normalization
   have : Algebra.IsIntegral B B₁ := IsIntegralClosure.isIntegral_algebra B F
   let eR : R ≃+* integralClosure B T :=
     (Stacks.DiscreteValuationRing.AdjoinPthRoot.integralClosureEquivOfIsIntegral (R := B) (S := B₁)
-      (T := T)).toRingEquiv
+      (T := T) : integralClosure B₁ T ≃+* integralClosure B T)
   let : IsDiscreteValuationRing (integralClosure B T) :=
     IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing eR
   let : IsFractionRing (integralClosure B T) T :=

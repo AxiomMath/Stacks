@@ -279,7 +279,7 @@ theorem absGradingEquiv_symm_eq_coe :
     (absGradingEquiv M C).symm.toLinearMap =
       DirectSum.coeLinearMap (absTensorGrading M C) := by
   ext n x
-  simp only [LinearEquiv.coe_coe, LinearMap.coe_comp, Function.comp_apply]
+  simp only [LinearEquiv.coe_toLinearMap, LinearMap.coe_comp, Function.comp_apply]
   rw [DirectSum.coeLinearMap_lof]
   exact (LinearEquiv.symm_apply_eq _).mpr (absGradingEquiv_coe M C n x).symm
 

@@ -110,7 +110,7 @@ theorem periodicDeterminant_mul_eq_mul_of_symbol_smul
       (periodicDeterminant φ ψ hφψ hψφ hN : IsLocalRing.ResidueField A)) •
       periodicGamma φ ψ hψφ hN at hdet
   have hval := LinearMap.congr_fun hdet (symbol xs ⊗ₜ[IsLocalRing.ResidueField A] symbol ts)
-  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.comm_tmul] at hval
   rw [hys, hss, TensorProduct.tmul_smul, TensorProduct.tmul_smul, map_smul, map_smul,
     smul_smul, smul_smul, hval, smul_smul] at hz

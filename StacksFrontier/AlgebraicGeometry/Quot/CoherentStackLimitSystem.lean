@@ -118,11 +118,11 @@ noncomputable def schemeDiagramIso :
       P.map m ≫ Pfst k' = Pfst k ≫ (D ⋙ BigAffineFppf.toScheme B S hS).map m.left := by
     intro k k' m
     dsimp [P, Pfst, Over.pullback, Over.post]
-    simp only [Over.homMk_left, pullback.lift_fst]
+    simp only [pullback.lift_fst]
   have hPs : ∀ {k k' : Over i₀} (m : k ⟶ k'), P.map m ≫ Psnd k' = Psnd k := by
     intro k k' m
     dsimp [P, Psnd, Over.pullback, Over.post]
-    simp only [Over.homMk_left, pullback.lift_snd]
+    simp only [pullback.lift_snd]
   have hsqH : ∀ k : Over i₀, IsPullback (H.map (C.stageHom k)) (H.map (C.baseHom k))
       ((D ⋙ BigAffineFppf.toScheme B S hS).map k.hom) (H.map u₀) :=
     fun k => (C.isPullback_stageHom_baseHom k).map H

@@ -88,7 +88,7 @@ theorem Ideal.isMaximal_of_isIntegral_of_isDomain_localizationAtPrime {O : Type 
     refine le_antisymm ?_ bot_le
     rw [Ideal.map_le_iff_le_comap]
     exact h.ge
-  obtain ⟨x, hxq, hxq₀⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hle hne)
+  obtain ⟨x, hxq, hxq₀⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hle hne)
   have hcomaplt : q₀.comap (algebraMap O T) < q.comap (algebraMap O T) :=
     Ideal.under_lt_under_of_integral_mem_sdiff (I := q₀) (J := q) hle ⟨hxq, hxq₀⟩
       (Algebra.IsIntegral.isIntegral x)

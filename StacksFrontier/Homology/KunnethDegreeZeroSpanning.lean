@@ -347,7 +347,7 @@ theorem span_unitorInv_eq_top :
         ((DerivedCategory.singleFunctor (ModuleCat.{u} k) 0).obj
           (ModuleCat.of k k))).symm.toLinearMap
       (LinearEquiv.surjective _) span_unitClass_eq_top
-    rwa [LinearEquiv.coe_coe, unitClass, LinearEquiv.symm_apply_apply] at this
+    rwa [LinearEquiv.coe_toLinearMap, unitClass, LinearEquiv.symm_apply_apply] at this
   -- Postcomposing with the inverse right unitor is a surjective linear map.
   have := span_singleton_image_eq_top
     (Linear.rightComp k
@@ -481,7 +481,7 @@ theorem span_unitBox_eq_top (K L : DObj k)
   rintro x ⟨a, b, rfl⟩
   obtain ⟨u, hu⟩ := (homologyFromUnitLinearEquiv K).surjective a
   obtain ⟨v, hv⟩ := (homologyFromUnitLinearEquiv L).surjective b
-  rw [LinearEquiv.coe_coe, ← hu, ← hv, hc u v, LinearEquiv.map_smul,
+  rw [LinearEquiv.coe_toLinearMap, ← hu, ← hv, hc u v, LinearEquiv.map_smul,
     LinearEquiv.symm_apply_apply]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨u, v, rfl⟩)
 

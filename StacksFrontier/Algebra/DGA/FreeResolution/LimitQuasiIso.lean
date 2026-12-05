@@ -467,7 +467,7 @@ private noncomputable def gradedComplexMap
       apply ModuleCat.hom_ext
       ext x
       simp only [gradedComplex, CochainComplex.of_d]
-      exact Subtype.ext (hf.2 x.val).symm)
+      exact Subtype.ext (hf.2 x.val))
 
 /-- The differential of `gradedComplex A` is the differential of `A` on the underlying elements. -/
 private theorem gradedComplex_d_val

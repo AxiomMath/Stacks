@@ -45,7 +45,7 @@ theorem nsmulShortComplex_shortExact (hP : ∀ (j : ℤ) (x : P.X j), n • x = 
   have : Mono (n • 𝟙 P) := by
     refine HomologicalComplex.mono_of_mono_f _ fun j => ?_
     rw [ModuleCat.mono_iff_injective, injective_iff_map_eq_zero]
-    exact fun x hx => hP j x (by simpa using hx)
+    exact fun x hx => hP j x (by simpa [HomologicalComplex.nsmul_f_apply] using hx)
   exact { exact := ShortComplex.exact_cokernel (n • 𝟙 P) }
 
 /-- The map induced on `Hⁱ(P)` by multiplication by `n` on `P` is multiplication by `n`. -/

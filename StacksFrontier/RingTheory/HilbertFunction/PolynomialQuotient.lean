@@ -392,7 +392,7 @@ theorem exists_polynomial_choose_diff (e : ℕ) (hd : 1 ≤ d) :
   --   * `Q.eval n = B(n) - B(n-e)` for `n ≥ e` (compatibility of ℚ-subtraction).
   --   * `B` has degree `d-1` with leading coeff `1/(d-1)!`; `B.comp (X - C e)` has
   --     the same degree and leading coeff, so the `X^{d-1}` terms cancel in `Q`,
-  --     giving `Q.degree ≤ d-2 < d-1` (`Polynomial.degree_sub_lt` when degrees and
+  --     giving `Q.degree ≤ d-2 < d-1` (`Polynomial.degree_sub_lt_left` when degrees and
   --     leading coeffs agree). For `d = 1`, `B = C 1`, so `Q = 0`, `degree = ⊥`.
   set B : Polynomial ℚ :=
     Polynomial.C (((d - 1).factorial : ℚ))⁻¹ *

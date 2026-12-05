@@ -122,13 +122,13 @@ lemma ringEquivOfRingEquiv_algebraMap (a : k) :
 
 /-- Conjugation by the extension of `e`, as an isomorphism of Galois groups. -/
 def galMulEquiv : Gal(E/k) ≃* Gal(E'/k') where
-  toFun σ := AlgEquiv.ofRingEquiv (f := (ringEquivOfRingEquiv E E' e).symm.trans
+  toFun σ := AlgEquiv.ofCommutes ((ringEquivOfRingEquiv E E' e).symm.trans
       (σ.toRingEquiv.trans (ringEquivOfRingEquiv E E' e))) fun b ↦ by
     obtain ⟨a, rfl⟩ := e.surjective b
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
     rw [← ringEquivOfRingEquiv_algebraMap E E' e, RingEquiv.symm_apply_apply,
       AlgEquiv.commutes, ringEquivOfRingEquiv_algebraMap E E' e]
-  invFun τ := AlgEquiv.ofRingEquiv (f := (ringEquivOfRingEquiv E E' e).trans
+  invFun τ := AlgEquiv.ofCommutes ((ringEquivOfRingEquiv E E' e).trans
       (τ.toRingEquiv.trans (ringEquivOfRingEquiv E E' e).symm)) fun a ↦ by
     simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv]
     rw [ringEquivOfRingEquiv_algebraMap E E' e, AlgEquiv.commutes,

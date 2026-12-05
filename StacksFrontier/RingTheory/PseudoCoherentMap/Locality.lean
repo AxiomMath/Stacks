@@ -146,7 +146,7 @@ public theorem _root_.Algebra.PseudoCoherent.of_ringEquiv {R : Type u} {S : Type
     [CommRing S] (e : R ≃+* S) : @Algebra.PseudoCoherent R S _ _ e.toRingHom.toAlgebra := by
   algebraize [e.toRingHom]
   exact (Algebra.PseudoCoherent.of_flat_of_finitePresentation R R).equiv
-    (AlgEquiv.ofRingEquiv (f := e) fun _ ↦ rfl)
+    (AlgEquiv.ofCommutes e fun _ ↦ rfl)
 
 /-- `RingHom.PseudoCoherent` holds for every localization away from an element. -/
 public theorem pseudoCoherent_holdsForLocalizationAway :

@@ -41,7 +41,6 @@ open CategoryTheory CategoryTheory.Limits FormalGlueing Cech TensorProduct
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
 
@@ -187,7 +186,7 @@ private def limitDatum : ModuleGlueingDatum.{u, v, w} S f c where
     intro a
     change localizedMap f ({j} ∪ {i}) (localLimitMap S f c D k a) _ =
       localizedMap f ({j} ∪ {i}) (localLimitMap S f c D k a) _
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       iterated_naturality_apply, iterated_symm_naturality_apply,
       cechModCongr_naturality, limitAlphaIJ_localized_π]
     exact DFunLike.congr_fun ((D.obj a).cocycle i j k)
@@ -479,7 +478,7 @@ private theorem colimitAlphaIJ_mk_ι (i k : Fin r) (j : J)
       (localColimitMap S f c D i j m)) =
       localizedMap f {i} (localColimitMap S f c D k j)
         ((D.obj j).alphaIJ i k (LocalizedModule.mkLinearMap (cechSub f {k}) _ m)) := by
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, localizedMap_mk] using
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, localizedMap_mk] using
     DFunLike.congr_fun (colimitAlphaIJ_ι_linear S f c D i k j)
       (LocalizedModule.mkLinearMap (cechSub f {k}) _ m)
 
@@ -571,7 +570,7 @@ private def colimitDatum : ModuleGlueingDatum.{u, v, w} S f c where
     have h := congrArg
       (localizedMap f ({j} ∪ {i}) (localColimitMap S f c D k a))
       (cocycle_apply S f c (D.obj a) i j k x)
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       iterated_naturality_apply, iterated_symm_naturality_apply,
       cechModCongr_naturality, ← colimitAlphaIJ_localized_ι] using! h
 

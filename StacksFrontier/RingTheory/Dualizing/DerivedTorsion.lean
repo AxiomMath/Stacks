@@ -261,7 +261,8 @@ theorem bijective_derivedInclusion_map_singleFunctor
     (fun f : s.obj M ⟶ s.obj N ↦ G.mapDerivedCategory.map f)
     ((Functor.FullyFaithful.ofFullyFaithful s).homEquiv.bijective)).mp
   have h : Function.Bijective (fun g : M ⟶ N ↦
-      e.hom.app M ≫ t.map (G.map g) ≫ e.inv.app N) :=
+      (e.hom.app M ≫ t.map (G.map g) ≫ e.inv.app N :
+        G.mapDerivedCategory.obj (s.obj M) ⟶ G.mapDerivedCategory.obj (s.obj N))) :=
     ((asIso (e.hom.app M)).symm.homCongr (asIso (e.inv.app N))).bijective.comp
       ((Functor.FullyFaithful.ofFullyFaithful t).homEquiv.bijective.comp
         (ObjectProperty.fullyFaithfulι _).homEquiv.bijective)

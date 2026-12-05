@@ -10,11 +10,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
--- The comparison maps below are assembled from `ModuleCat` objects, `rTensor`s and quotient
--- wrappers, and the `change`/`rw` steps that identify their components unfold those wrappers
--- through reducible-transparency defeq.
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # H₁-regular and quasi-regular sequences
 

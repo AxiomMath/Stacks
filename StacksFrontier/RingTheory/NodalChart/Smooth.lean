@@ -125,7 +125,7 @@ public theorem nodalOneInv_nodalChartAwayMap (z : nodalChartRing R 1) :
 `x`. -/
 public def nodalChartRingOneEquiv :
     nodalChartRing R 1 ≃ₐ[R] Localization.Away (Polynomial.X : Polynomial R) :=
-  AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (nodalChartAwayMap R 1).toRingHom
+  AlgEquiv.ofCommutes (RingEquiv.ofBijective (nodalChartAwayMap R 1).toRingHom
     ⟨Function.LeftInverse.injective (nodalOneInv_nodalChartAwayMap R),
       fun w ↦ ⟨nodalOneInv R w, nodalChartAwayMap_nodalOneInv R w⟩⟩)
     (fun r ↦ by simp)

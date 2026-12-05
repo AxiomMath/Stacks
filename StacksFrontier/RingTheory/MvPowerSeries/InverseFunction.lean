@@ -10,8 +10,6 @@ public import StacksFrontier.RingTheory.RegularLocalRing.SystemOfParameters
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # A formal inverse function theorem for multivariate power series
 
@@ -329,6 +327,7 @@ private theorem degree_le_order_prod_of_constantCoeff_eq_zero {K : Type*} [CommR
   refine (Finset.sum_le_sum fun j _ => ?_).trans (MvPowerSeries.le_order_prod _ _)
   exact MvPowerSeries.le_order_pow_of_constantCoeff_eq_zero _ (ha j)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Construction core (combinatorial heart of the formal IFT).** Given that the Jacobian
 matrix `M` of `y` is invertible, there is a family `b` with zero constant coefficient and
 `subst y (b i) = X i`.

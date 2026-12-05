@@ -103,8 +103,6 @@ namespace StacksDraft.TorAmplitude
 
 universe u w
 
-set_option backward.isDefEq.respectTransparency false
-
 variable {R : Type u} [CommRing R]
 
 /-! ### Projective resolutions of bounded above complexes -/
@@ -225,6 +223,7 @@ public lemma tensorSingleInclusion_isIso (M : ModuleCat.{u} R)
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 M j hj)).eq_of_src _ _
   exact HomologicalComplex.Hom.isIso_of_components _
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Termwise tensoring by `M` is naturally isomorphic to the total tensor product with `M`
 placed in cohomological degree `0`. -/
 public noncomputable def termwiseTensorSingleIso (M : ModuleCat.{u} R) :

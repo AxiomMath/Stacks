@@ -72,7 +72,7 @@ theorem map_algebraMap_residueField_eq_bot {I p : Ideal R} [p.IsPrime] (h : I �
 /-- An ideal not contained in a prime extends to the unit ideal of the residue field there. -/
 theorem map_algebraMap_residueField_eq_top {I p : Ideal R} [p.IsPrime] (h : ¬ I ≤ p) :
     I.map (algebraMap R p.ResidueField) = ⊤ := by
-  obtain ⟨a, haI, hap⟩ := IsConcreteLE.not_le_iff_exists.mp h
+  obtain ⟨a, haI, hap⟩ := not_le_iff_exists_mem_notMem.mp h
   refine Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ haI) (isUnit_iff_ne_zero.mpr ?_)
   exact fun hh => hap (Ideal.algebraMap_residueField_eq_zero.mp hh)
 

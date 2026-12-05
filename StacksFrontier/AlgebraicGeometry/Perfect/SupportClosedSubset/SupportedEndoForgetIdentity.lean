@@ -42,7 +42,11 @@ used anywhere in this development.
 **Why `apply` and not `exact`.**  `unitIdentity_formal` is applied with `apply`, so that its
 conclusion is unified with the goal before any hypothesis is elaborated, and the five hypotheses
 are discharged as named goals.  The order matters: `hM` must come before `hnat2`, because the
-morphism `t₂` common to both is pinned down by `hM` and appears in `hnat2` only.
+morphism `t₂` common to both is pinned down by `hM` and appears in `hnat2` only.  The source
+category `B₀ = D(Ab(T))` of `P` is passed explicitly: left to unification, `P` is read off the
+codomain of `cm`, which `derivedModulePushforwardCompToSheafIso` spells as a composite out of
+`D(𝒪_T-Mod)`, and `apply` cannot recover from that choice since the constructed localization
+of the derived category is opaque (mathlib4#46117).
 
 **No `@[stacks ...]` attribute is attached to any declaration here**, and nothing here proves
 [Stacks, Tag 0G74] or [Stacks, Tag 0G85].
@@ -141,6 +145,7 @@ theorem unitIdentity_normalized
               ((_root_.SheafOfModules.toSheaf
                 (structureSheafRing X)).mapDerivedCategoryFactorsh.inv.app K) := by
   apply unitIdentity_formal
+    (B₀ := DerivedCategory (Sheaf (Opens.grothendieckTopology (TopCat.of T)) AddCommGrpCat.{u}))
   case hB =>
     exact fach_comp X T hT
       (((supportedSectionsOnClosedFunctor X T hT).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)

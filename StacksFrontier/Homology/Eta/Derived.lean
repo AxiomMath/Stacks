@@ -97,10 +97,7 @@ is not needed here and is not reproved.
 
 @[expose] public section
 
--- Elaborating the eta shift comparisons and the counterexample cone requires the
--- transparency setting under which the Section 96 proofs were written.
 set_option backward.isDefEq.respectTransparency false
-
 universe u v w
 
 /-! ## Flat resolutions of unbounded complexes
@@ -362,11 +359,11 @@ noncomputable def etaMap (f : A)
       let D := (underlyingComplex f).obj N
       let a := (underlyingComplex f).map g
       simp only [etaComplex, CochainComplex.of_d]
-      change fLoc f (D.d i (i + 1)).hom (fLoc f (a.f i).hom x.val) =
-        fLoc f (a.f (i + 1)).hom (fLoc f (C.d i (i + 1)).hom x.val)
+      change fLoc f (a.f (i + 1)).hom (fLoc f (C.d i (i + 1)).hom x.val) =
+        fLoc f (D.d i (i + 1)).hom (fLoc f (a.f i).hom x.val)
       rw [fLoc_comp_apply, fLoc_comp_apply]
       exact congrArg (fun t : C.X i →ₗ[A] D.X (i + 1) => fLoc f t x.val)
-        (congrArg ModuleCat.Hom.hom (a.comm i (i + 1))))
+        (congrArg ModuleCat.Hom.hom (a.comm i (i + 1))).symm)
 
 /-- The Berthelot--Ogus eta endofunctor on complexes of `f`-torsion-free modules. -/
 noncomputable def etaFunctor (f : A) : EtaFunctor.{u, v} f where
@@ -777,7 +774,7 @@ private theorem eta_d_isIso (f : A)
       obtain ⟨m, hm⟩ := mem_fpowSub.mp (mem_fetaTerm.mp yp).1
       have hy : fLoc f (M.d 0 1).hom.hom (toLoc f (M.X 0).obj (e.symm m)) = y.val := by
         rw [fLoc_toLoc, hd]
-        simpa only [LinearMap.smul_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+        simpa only [LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
           map_smul, zpow_one, fUnit_units_smul] using hm
       have hx : toLoc f (M.X 0).obj (e.symm m) ∈
           fetaTerm f (M.d 0 1).hom.hom 0 := by

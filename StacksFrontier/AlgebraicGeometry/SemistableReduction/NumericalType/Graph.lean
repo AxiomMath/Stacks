@@ -80,7 +80,7 @@ public lemma edgeCount_eq_card_edgeFinset (T : NumericalType) :
       exact (hij.asymm hkl).elim
   · intro e he
     induction e using Sym2.inductionOn with
-    | hf i j =>
+    | mk i j =>
       have hadj : (intersectionGraph T).Adj i j := by
         simpa [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] using he
       by_cases hij : i < j

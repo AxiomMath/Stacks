@@ -72,17 +72,18 @@ theorem shiftedPairing_precomp₁ (F : C₁' ⥤ C₁) [F.CommShift ℤ] (G : C�
     (h : n + m = 0) :
     (F ⋙ G).shiftedPairing φ n m h =
       (G.map ((F.commShiftIso n).hom.app K)).app (L⟦m⟧) ≫ G.shiftedPairing φ n m h := by
-  have e : (((F ⋙ G).flip.obj L).commShiftIso n).hom.app K =
+  have e : ((F ⋙ G.flip.obj L).commShiftIso n).hom.app K =
       (G.map ((F.commShiftIso n).hom.app K)).app L ≫
         ((G.flip.obj L).commShiftIso n).hom.app (F.obj K) :=
     Functor.commShiftIso_comp_hom_app F (G.flip.obj L) n K
-  have h₁ : (((F ⋙ G).obj (K⟦n⟧)).commShiftIso m).hom.app L ≫
+  have h₁ : ((G.obj (F.obj (K⟦n⟧))).commShiftIso m).hom.app L ≫
         ((G.map ((F.commShiftIso n).hom.app K)).app L)⟦m⟧' =
       (G.map ((F.commShiftIso n).hom.app K)).app (L⟦m⟧) ≫
         ((G.obj ((F.obj K)⟦n⟧)).commShiftIso m).hom.app L :=
     NatTrans.shift_app_comm (G.map ((F.commShiftIso n).hom.app K)) m L
-  simp only [shiftedPairing, e, Functor.map_comp, Category.assoc]
-  exact (Category.assoc _ _ _).symm.trans ((h₁ =≫ _).trans (Category.assoc _ _ _))
+  simp only [shiftedPairing]
+  rw [← reassoc_of% h₁, ← Functor.map_comp_assoc, ← e]
+  rfl
 
 /-- **The shift of a pairing along a restriction in the second variable**: for
 `F : C₂' ⥤ C₂` compatible with the shifts, the shift for the restriction of `G` along `F` in its
@@ -92,11 +93,12 @@ theorem shiftedPairing_precomp₂ (F : C₂' ⥤ C₂) [F.CommShift ℤ] (G : C�
     (h : n + m = 0) :
     (G ⋙ (whiskeringLeft C₂' C₂ D).obj F).shiftedPairing φ n m h =
       (G.obj (K⟦n⟧)).map ((F.commShiftIso m).hom.app L) ≫ G.shiftedPairing φ n m h := by
-  have e : (((G ⋙ (whiskeringLeft C₂' C₂ D).obj F).obj (K⟦n⟧)).commShiftIso m).hom.app L =
+  have e : ((F ⋙ G.obj (K⟦n⟧)).commShiftIso m).hom.app L =
       (G.obj (K⟦n⟧)).map ((F.commShiftIso m).hom.app L) ≫
         ((G.obj (K⟦n⟧)).commShiftIso m).hom.app (F.obj L) :=
     Functor.commShiftIso_comp_hom_app F (G.obj (K⟦n⟧)) m L
-  simp only [shiftedPairing, e, Category.assoc]
+  simp only [shiftedPairing]
+  rw [← reassoc_of% e]
   rfl
 
 /-- **The shift of a pairing along a postcomposition**: for `H : D ⥤ D'` additive and compatible

@@ -95,7 +95,7 @@ def doubleHomInv : TwoTermComplex.Hom C.d ((Deformation.Artin.twoTermComplex C).
   neg := (doubleNegEquiv C).symm.toLinearMap
   zero := (doubleZeroEquiv C).symm.toLinearMap
   comm := LinearMap.ext fun x => (doubleZeroEquiv C).injective (by
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.apply_symm_apply, doubleZeroEquiv_d])
 
 /-- `doubleHomInv` is bijective in degree `-1`. -/

@@ -117,7 +117,7 @@ lemma pointHomeomorph_apply (g : galoisGroup K) : pointHomeomorph g = g • unit
 
 /-- The inverse of `pointHomeomorph` is equivariant for left multiplication. -/
 lemma pointHomeomorph_symm_smul (g : galoisGroup K) (φ : GeomPt K (pointObj K)) :
-    pointHomeomorph.symm (g • φ) = g * pointHomeomorph.symm φ := by
+    (pointHomeomorph (K := K)).symm (g • φ) = g * (pointHomeomorph (K := K)).symm φ := by
   rw [Homeomorph.symm_apply_eq, pointHomeomorph_apply, mul_smul, ← pointHomeomorph_apply,
     Homeomorph.apply_symm_apply]
 
@@ -237,9 +237,6 @@ lemma TopRep_ρ_apply_inv_apply (Y : TopRep.{w} Λ (galoisGroup K)) (g : galoisG
   rw [← TopRep_ρ_mul_apply, mul_inv_cancel, map_one]
   rfl
 
-set_option maxHeartbeats 1000000 in
--- the proof unfolds sections of the sheafified pro-étale representation sheaves and checks
--- `change`/`rw` steps against them, which is slow to elaborate
 /-- **Local splitting.** Let `Y₁ ⟶ Y₂ ⟶ Y₃` be a complex of topological representations whose
 first two terms have jointly continuous actions, and suppose that a continuous function
 `s : Y₂ → Y₁` splits the first map on the kernel of the second. Then the induced complex of
@@ -259,7 +256,8 @@ theorem exact_repAbSheaf
   intro V z hz
   refine ⟨_, pullback_toFinal_mem V, fun W p hp ↦ ?_⟩
   obtain ⟨t⟩ := exists_toPoint_of_mem_pullback hp
-  let γ : GeomPt K W → galoisGroup K := fun ψ ↦ GeomPt.pointHomeomorph.symm (GeomPt.map t ψ)
+  let γ : GeomPt K W → galoisGroup K := fun ψ ↦
+    (GeomPt.pointHomeomorph (K := K)).symm (GeomPt.map t ψ)
   have hγ : ∀ (g : galoisGroup K) ψ, γ (g • ψ) = g * γ ψ := fun g ψ ↦ by
     simp only [γ, GeomPt.map_smul, GeomPt.pointHomeomorph_symm_smul]
   have hz' : ∀ φ, b.hom (z.down.val φ) = 0 := repAbSheaf_section_eq_iff.1 hz
@@ -276,8 +274,9 @@ theorem exact_repAbSheaf
         inv_mul_cancel, map_one, TopRep_ρ_mul_apply Y₁]
       rfl
     · have hγc : Continuous fun φ ↦ γ (GeomPt.map c φ) := by
-        change Continuous fun φ ↦ GeomPt.pointHomeomorph.symm (GeomPt.map t (GeomPt.map c φ))
-        exact GeomPt.pointHomeomorph.symm.continuous.comp
+        change Continuous fun φ ↦
+          (GeomPt.pointHomeomorph (K := K)).symm (GeomPt.map t (GeomPt.map c φ))
+        exact (GeomPt.pointHomeomorph (K := K)).symm.continuous.comp
           ((GeomPt.continuous_map t).comp (GeomPt.continuous_map c))
       have hzc : Continuous fun φ ↦ z.down.val (GeomPt.map p (GeomPt.map c φ)) := by
         convert z.down.property.2 A (c ≫ p) hA using 1

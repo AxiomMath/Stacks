@@ -74,7 +74,7 @@ theorem isCoordinateExpansion_transportForms {M : Type u} [AddCommGroup M] [Modu
   all_goals try rfl
   funext i
   simp only [Function.comp_apply, LinearMap.toAddMonoidHom_coe, toCompletedTensor,
-    AdicCompletion.map_of, LinearMap.lTensor_tmul, LinearEquiv.coe_coe, hdx,
+    AdicCompletion.map_of, LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap, hdx,
     Equiv.symm_apply_apply]
 
 variable {coord₂ : ι₂ → (Ω₂ →ₗ[D] D)} (hc₂ : IsCoordinateDual dx₂ coord₂)

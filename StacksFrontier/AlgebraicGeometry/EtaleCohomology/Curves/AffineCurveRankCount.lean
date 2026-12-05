@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Category.Grp.Injective
+public import Mathlib.Algebra.EuclideanDomain.Int
 public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Dimension.Free

@@ -312,17 +312,15 @@ private noncomputable def completedResidueEquiv :
   let e₀ : ResidueField (completedTensor f g) ≃+* k :=
     (Ideal.quotEquivOfEq hker.symm).trans
       (RingHom.quotientKerEquivOfSurjective (completedResidue_surjective f g))
-  exact
-    { e₀ with
-      commutes' := fun x => by
-        change ((Ideal.quotEquivOfEq hker.symm).trans
-          (RingHom.quotientKerEquivOfSurjective (completedResidue_surjective f g)))
-          (Ideal.Quotient.mk _ (algebraMap Λ (completedTensor f g) x)) = algebraMap Λ k x
-        rw [RingEquiv.trans_apply]
-        rw [Ideal.quotEquivOfEq_mk]
-        rw [RingHom.quotientKerEquivOfSurjective_apply_mk]
-        change completedResidue f g (algebraMap Λ (completedTensor f g) x) = _
-        exact (completedResidue f g).commutes x }
+  exact AlgEquiv.ofCommutes e₀ fun x => by
+    change ((Ideal.quotEquivOfEq hker.symm).trans
+      (RingHom.quotientKerEquivOfSurjective (completedResidue_surjective f g)))
+      (Ideal.Quotient.mk _ (algebraMap Λ (completedTensor f g) x)) = algebraMap Λ k x
+    rw [RingEquiv.trans_apply]
+    rw [Ideal.quotEquivOfEq_mk]
+    rw [RingHom.quotientKerEquivOfSurjective_apply_mk]
+    change completedResidue f g (algebraMap Λ (completedTensor f g) x) = _
+    exact (completedResidue f g).commutes x
 
 private noncomputable def pushoutObj : CompleteLocalAlgCat.{u, v, w} Λ k where
   carrier := completedTensor f g

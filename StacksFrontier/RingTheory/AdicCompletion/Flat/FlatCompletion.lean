@@ -147,7 +147,7 @@ private theorem uliftQuotientEquiv_transition {R : Type u} [CommRing R]
     uliftQuotientEquiv I M m
       (AdicCompletion.transitionMap (I.map (algebraMap R (ULift.{v} R))) M h x) =
     AdicCompletion.transitionMap I M h (uliftQuotientEquiv I M n x) := by
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | _ x =>
     change uliftQuotientEquiv I M m
         (AdicCompletion.transitionMap (I.map (algebraMap R (ULift.{v} R))) M h

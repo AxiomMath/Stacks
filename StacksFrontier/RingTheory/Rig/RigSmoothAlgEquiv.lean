@@ -153,7 +153,7 @@ public theorem isRigSmooth_adicFiniteTypeAlgebra_of_smoothAwayFrom_of_ringEquiv
     (hC₀ : SmoothAwayFrom A I C₀) :
     IsRigSmooth (adicFiniteTypeAlgebra φ hft I hI) := by
   let _ : Algebra A C := φ.toAlgebra
-  exact isRigSmooth_of_smoothAwayFrom_of_algEquiv hC₀ { e with commutes' := he }
+  exact isRigSmooth_of_smoothAwayFrom_of_algEquiv hC₀ (AlgEquiv.ofCommutes e he)
 
 end Arrow
 

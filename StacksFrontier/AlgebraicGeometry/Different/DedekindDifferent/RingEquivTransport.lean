@@ -187,8 +187,8 @@ theorem ofRingEquiv (setup : DedekindDifferentSetup A B) (eA : A ≃+* A') (eB :
         change _ = algebraMap (FractionRing A') (B' ⊗[A'] FractionRing A') (eK (eK.symm k))
         rw [RingEquiv.apply_symm_apply]
     let eL : (B ⊗[A] FractionRing A) ≃ₐ[FractionRing A] (B' ⊗[A'] FractionRing A') :=
-      { genericFiberEquiv eA eB h with
-        commutes' := fun k => genericFiberEquiv_includeRight eA eB h k }
+      AlgEquiv.ofCommutes (genericFiberEquiv eA eB h) fun k =>
+        genericFiberEquiv_includeRight eA eB h k
     have : Algebra.Etale (FractionRing A) (B' ⊗[A'] FractionRing A') := Algebra.Etale.of_equiv eL
     exact Algebra.Etale.comp (FractionRing A') (FractionRing A) (B' ⊗[A'] FractionRing A')
   exact
@@ -253,7 +253,7 @@ theorem trace_ofRingEquiv (setup : DedekindDifferentSetup A B) (eA : A ≃+* A')
   let : Algebra (FractionRing A) (B' ⊗[A'] FractionRing A') :=
     ((algebraMap (FractionRing A') (B' ⊗[A'] FractionRing A')).comp eK.toRingHom).toAlgebra
   let eLK : (B ⊗[A] FractionRing A) ≃ₐ[FractionRing A] (B' ⊗[A'] FractionRing A') :=
-    { eL with commutes' := fun k => genericFiberEquiv_includeRight eA eB h k }
+    AlgEquiv.ofCommutes eL fun k => genericFiberEquiv_includeRight eA eB h k
   have : Module.Finite (FractionRing A) (B' ⊗[A'] FractionRing A') :=
     Module.Finite.equiv eLK.toLinearEquiv
   have : Module.Projective (FractionRing A) (B' ⊗[A'] FractionRing A') :=

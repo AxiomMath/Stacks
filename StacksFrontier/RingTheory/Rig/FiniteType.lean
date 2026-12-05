@@ -218,7 +218,7 @@ private lemma quotientMap_finiteType_iff_of_closure_eq
     change e (q₁ (Ideal.Quotient.mk I a)) = q₂ (Ideal.Quotient.mk I a)
     simp [e, q₁, q₂, Ideal.quotientMap_mk]
   let eAlg : (B ⧸ I.map φ) ≃ₐ[A ⧸ I] (B ⧸ Ideal.closure (I.map φ)) :=
-    AlgEquiv.ofRingEquiv he
+    AlgEquiv.ofCommutes _ he
   change Algebra.FiniteType (A ⧸ I) (B ⧸ I.map φ) ↔
     Algebra.FiniteType (A ⧸ I) (B ⧸ Ideal.closure (I.map φ))
   exact ⟨fun h => h.equiv eAlg, fun h => h.equiv eAlg.symm⟩

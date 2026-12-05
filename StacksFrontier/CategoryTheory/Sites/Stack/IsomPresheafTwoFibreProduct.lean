@@ -93,9 +93,10 @@ namespace IsomPresheafTwoFibreProduct
 
 -- The projection of the 2-fibre product, the fibre of a functor and its inclusion, and the
 -- 1-morphisms `𝒞/U ⥤ 𝒮` are plain `def`s, so the objects and morphisms of the fibres of the
--- projection are only type-correct after unfolding them.
-set_option backward.isDefEq.respectTransparency false
+-- projection are only type-correct after unfolding them; each declaration below that needs this
+-- carries `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
   TwoFibreProductOver.snd Functor.ChoiceOfPullbacks.sliceFunctor
 
@@ -447,7 +448,7 @@ private def objSectInv (P : Tot p x y) : P ⟶ obj' p x y P.y (sect P) :=
 private lemma isHomLift_objSectHom (P : Tot p x y) :
     (proj p x y).IsHomLift (𝟙 P.y) (objSectHom p x y P) :=
   IsHomLift.of_fac' (proj p x y) (𝟙 P.y) _ rfl rfl (by
-    simp only [objSectHom, TwoFibreProductOver.snd_map, homMk_b, eqToHom_refl, Category.comp_id]
+    simp only [objSectHom, TwoFibreProductOver.snd_map, eqToHom_refl, Category.comp_id]
     rfl)
 
 /-- The standard object attached to the section of `Isom(x, y)` of `P` is isomorphic to `P`. -/

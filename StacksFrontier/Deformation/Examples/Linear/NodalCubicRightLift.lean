@@ -253,13 +253,13 @@ theorem nModToQLift_qLiftToNMod (y : QLift) : nModToQLift (qLiftToNMod y) = y :=
 /-- **`N' = Q' ⧸ (x − t·z)` is `(N'₁)_{α+1}`**, as `A'`-algebras: the relation `x = t·z`
 eliminates `x`. -/
 def qLiftAlgEquivNMod : QLift ≃ₐ[ABase] NMod :=
-  AlgEquiv.ofRingEquiv
-    (f := { toFun := qLiftToNMod
-            invFun := nModToQLift
-            left_inv := nModToQLift_qLiftToNMod
-            right_inv := qLiftToNMod_nModToQLift
-            map_mul' := qLiftToNMod.map_mul
-            map_add' := qLiftToNMod.map_add })
+  AlgEquiv.ofCommutes
+    { toFun := qLiftToNMod
+      invFun := nModToQLift
+      left_inv := nModToQLift_qLiftToNMod
+      right_inv := qLiftToNMod_nModToQLift
+      map_mul' := qLiftToNMod.map_mul
+      map_add' := qLiftToNMod.map_add }
     (fun a => qLiftToNMod_algebraMap_ABase a)
 
 /-- **`Module.Flat A' N'`**: the lift `N' = Q' ⧸ (x − t·z)` is flat over `A'`. -/

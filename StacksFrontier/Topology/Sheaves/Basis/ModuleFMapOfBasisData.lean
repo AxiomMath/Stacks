@@ -144,7 +144,7 @@ private lemma section_ext_of_cover (M : SheafOfModulesOnRingedSpace X)
     simp only [s', sf]
     rw [← CategoryTheory.comp_apply
           (M.toPresheaf.presheaf.map (eqToHom _))
-          (M.toPresheaf.presheaf.map (Opens.leSupr U_cover i).op),
+          (M.toPresheaf.presheaf.map (Opens.leISup U_cover i).op),
         ← M.toPresheaf.presheaf.map_comp]
     congr 1
   have ht'_gluing : TopCat.Presheaf.IsGluing M.toPresheaf.presheaf U_cover sf t' := by
@@ -152,9 +152,9 @@ private lemma section_ext_of_cover (M : SheafOfModulesOnRingedSpace X)
     simp only [t', sf]
     rw [← CategoryTheory.comp_apply
           (M.toPresheaf.presheaf.map (eqToHom _))
-          (M.toPresheaf.presheaf.map (Opens.leSupr U_cover i).op),
+          (M.toPresheaf.presheaf.map (Opens.leISup U_cover i).op),
         ← M.toPresheaf.presheaf.map_comp,
-        show eqToHom _ ≫ (Opens.leSupr U_cover i).op = (homOfLE (hle i)).op
+        show eqToHom _ ≫ (Opens.leISup U_cover i).op = (homOfLE (hle i)).op
           from Subsingleton.elim _ _]
     exact (h i).symm
   have hs't' : s' = t' := (hglued_unique s' hs'_gluing).trans (hglued_unique t' ht'_gluing).symm
@@ -413,7 +413,7 @@ private lemma restrict_constructApp_cover
       F.restrict hleT (heqT ▸ hglue.choose) = sf i from h _ heq hi
   intro T heqT hleT
   subst heqT
-  rw [F.restrict_apply, show (homOfLE hleT).op = (Opens.leSupr (coverFamily f BX BY W) i).op
+  rw [F.restrict_apply, show (homOfLE hleT).op = (Opens.leISup (coverFamily f BX BY W) i).op
     from Subsingleton.elim _ _]
   exact hglue.choose_spec.1 i
 

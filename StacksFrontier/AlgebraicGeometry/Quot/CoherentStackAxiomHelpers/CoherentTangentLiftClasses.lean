@@ -235,7 +235,7 @@ theorem _root_.CategoryTheory.Under.post_isHomLift_id_of_map_right {X C : Type*}
     (Under.post p).IsHomLift (𝟙 U) f := by
   refine IsHomLift.of_fac' _ _ _ ha hb ?_
   apply Under.UnderMorphism.ext
-  rwa [Under.comp_right, Under.comp_right, Under.eqToHom_right, Under.eqToHom_right,
+  rwa [Under.comp_right, Under.comp_right, Under.eqToHom_right ha.symm, Under.eqToHom_right hb,
     Under.id_right, Category.id_comp]
 
 /-! ### The class of a lift of `ξ` given by a morphism of `Coh_{X/Y}` -/
@@ -314,7 +314,7 @@ theorem terminalTestMap_comp_eqToHom
     (y : (Under.post (coherentCFG D).val.p).Fiber (Under.mk b)) :
     D.terminalTestMap hY x b ≫ eqToHom (fiber_T_eq hY y).symm = (fiberArrow y).base := by
   have hw := Under.w (eqToHom y.property)
-  rw [Under.eqToHom_right] at hw
+  rw [Under.eqToHom_right y.property.symm] at hw
   have hw' : (coherentCFG D).val.p.map y.val.hom ≫ eqToHom (congrArg (fun t => t.right)
       y.property) =
       b := hw

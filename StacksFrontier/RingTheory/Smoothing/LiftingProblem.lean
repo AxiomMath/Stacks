@@ -487,7 +487,7 @@ theorem exists_smooth_quotient_factorization
     Algebra.Smooth.comp (R ⧸ I) Bb (MvPolynomial Δ Bb)
   have hsm : Algebra.Smooth (R ⧸ I) (Cc ⧸ I.map (algebraMap R Cc)) := by
     refine Algebra.Smooth.of_equiv (A := MvPolynomial Δ Bb)
-      (AlgEquiv.symm { (Ideal.quotEquivOfEq hICc).trans e with commutes' := fun x => ?_ })
+      (AlgEquiv.symm (AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hICc).trans e) fun x => ?_))
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
     change (Ideal.quotEquivOfEq hICc).trans e
       (Ideal.Quotient.mk _ (algebraMap A Cc (algebraMap R A r))) = _

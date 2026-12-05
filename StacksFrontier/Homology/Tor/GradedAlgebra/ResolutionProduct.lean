@@ -198,8 +198,6 @@ theorem resolution_mul_assoc
     tensorHom_ι_apply (𝟙 P.complex) μ 0 0 0 rfl _ _, hμ, hμ]
   exact mul_assoc _ _ _
 
-set_option maxHeartbeats 2000000 in
--- Tensor products of complexes require additional reductions.
 theorem resolution_one_mul
     (B : AlgCat.{max u v, u} R)
     (P : ProjectiveResolution (ModuleCat.of R B))

@@ -96,7 +96,7 @@ variable {A : Type u} [CommRing A] {J : Type v} [Preorder J] [IsDirectedOrder J]
 /-- An element of a stage killed by its leg is killed by a transition map. -/
 private lemma exists_map_eq_zero [Nonempty J] (hc : IsColimit c) {i : J} (y : F.obj i)
     (hy : legHom c i y = 0) : ∃ (j : J) (f : i ⟶ j), (F.map f).hom y = 0 := by
-  have : IsFiltered J := isFiltered_of_directed_le_nonempty J
+  have : IsFiltered J := inferInstance
   have : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{v} A)) := by
     have : PreservesColimitsOfSize.{v, v} (forget₂ (ModuleCat.{v} A) AddCommGrpCat.{v}) :=
       ModuleCat.forget₂PreservesColimitsOfSize.{v, u, v, v} A

@@ -304,7 +304,7 @@ private theorem prodToDirectSum_symm_blockIncl (n : ℕ)
       (fun pq => TensorProduct R (symmetricPower pq.1 R M) (symmetricPower pq.2 R N)) y),
         hmem⟩ = y := by
   rw [prodToDirectSum]
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   exact LinearMap.congr_fun (blockProj_blockIncl (R := R) n
     (fun pq => TensorProduct R (symmetricPower pq.1 R M) (symmetricPower pq.2 R N))) y
@@ -447,7 +447,7 @@ theorem bijective_prodToDirectSum (n : ℕ) :
   rw [injective_iff_map_eq_zero]
   intro x hx
   rw [prodToDirectSum] at hx
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe] at hx
+  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap] at hx
   have hsupp : prodDecomposition (x : SymmetricAlgebra R (M × N)) ∈
       LinearMap.range (blockIncl (R := R) n
         (fun pq => TensorProduct R (symmetricPower pq.1 R M) (symmetricPower pq.2 R N))) := by

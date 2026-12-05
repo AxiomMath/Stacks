@@ -161,7 +161,7 @@ theorem injective_kerCotangentToTensor_of_section {R A C : Type*} [CommRing R] [
     KaehlerDifferential.split_exact_kerCotangentToTensor_mapBaseChange_of_section _ hg
   intro x y hxy
   rw [he] at hxy
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at hxy
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at hxy
   simpa using congrArg Prod.fst (e.symm.injective hxy)
 
 /-! ### Category arithmetic

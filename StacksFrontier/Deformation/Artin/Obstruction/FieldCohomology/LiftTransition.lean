@@ -39,7 +39,7 @@ public theorem isHomLift_fiberUnder_hom {C : Type*} [Category C] {D : Type*} [Ca
   have hy : q.obj t.val.right = V := congrArg Under.right t.property
   apply IsHomLift.of_fac q f t.val.hom x.property hy
   have hw := Under.w (eqToHom t.property)
-  simp only [Under.eqToHom_right] at hw
+  simp only [Under.eqToHom_right t.property.symm] at hw
   change q.map t.val.hom ≫ eqToHom hy = eqToHom x.property ≫ f at hw
   rw [hw]
   simp
@@ -123,7 +123,8 @@ public theorem eq_of_isSquareZeroLiftBaseChange {P Q : ChartedObject B S hS p c}
     (Under.isoMk ⟨ι, ι', hιι', hι'ι⟩ hunder) ?_⟩
   refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _ b₁.property b₂.property ?_
   apply Under.UnderMorphism.ext
-  simp only [Under.comp_right, Under.eqToHom_right, Under.id_right]
+  simp only [Under.comp_right, Under.eqToHom_right b₁.property.symm,
+    Under.eqToHom_right b₂.property, Under.id_right]
   exact IsHomLift.fac' p (𝟙 (Q.squareZeroBase N)) ι
 
 /-- **The transition of Stacks 07YA on lift classes is pinned down by its defining property.**

@@ -588,7 +588,7 @@ public theorem nonempty_linearEquiv_completedStalk_of_specializes
     refine IsLocalizedModule.linearMap_ext q.asIdeal.primeCompl
       (specializationLevelMap G h halg l) (localizationLevelMap G q hq (k + 1)) ?_
     refine LinearMap.ext fun z => ?_
-    simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap]
     rw [hE l z, localizationLevelMap_factorPow G q hq hmn,
       specializationLevelMap_factorPow G h halg hmn z, hE k]
   exact DFunLike.congr_fun key x

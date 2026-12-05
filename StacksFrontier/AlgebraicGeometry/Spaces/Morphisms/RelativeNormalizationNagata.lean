@@ -138,7 +138,7 @@ theorem finite_integralClosure_of_isNagataScheme
       _ = (g.app U.val).hom r := ConcreteCategory.congr_hom hcomp r
       _ = _ := rfl
   let ea : Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) ≃ₐ[Γ(V, U.val)]
-      integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val) := AlgEquiv.ofRingEquiv her
+      integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val) := AlgEquiv.ofCommutes _ her
   exact Module.Finite.equiv ea.toLinearEquiv
 
 /-- An integral morphism of affine schemes over a Nagata affine base is finite as soon as its

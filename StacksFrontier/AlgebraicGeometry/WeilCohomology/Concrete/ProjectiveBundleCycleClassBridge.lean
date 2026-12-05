@@ -268,7 +268,7 @@ theorem smoothChowEquiv_codimensionToRationalChow_equidimensionalPushforward
     smoothChowEquiv Y.obj.hom (codimensionToRationalChow k Y.obj.hom q
         (equidimensionalPushforward f d e p q h α)) =
       rationalPush f (smoothChowEquiv X.obj.hom (codimensionToRationalChow k X.obj.hom p α)) := by
-  simp only [rationalPush, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [rationalPush, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.symm_apply_apply]
   rw [codimensionToRationalChow_equidimensionalPushforward f hX.relativeDimension
     hY.relativeDimension]

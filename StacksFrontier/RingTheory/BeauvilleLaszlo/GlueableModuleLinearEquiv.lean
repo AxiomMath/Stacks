@@ -60,7 +60,7 @@ public theorem isGlueableFor_of_linearEquiv (e : M ≃ₗ[R] N) (f : R)
     obtain ⟨x₁, x₂⟩ := x
     have h₁ := hbase x₁
     have h₂ := hloc x₂
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, ht,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, ht,
       LinearEquiv.prodCongr_apply, tensorAwayDifference_apply, map_sub] at h₁ h₂ ⊢
     rw [h₁, h₂]
   refine ⟨?_, Function.Exact.of_ladder_linearEquiv_of_exact sq₁ sq₂ hexact, ?_⟩
@@ -69,14 +69,14 @@ public theorem isGlueableFor_of_linearEquiv (e : M ≃ₗ[R] N) (f : R)
     obtain ⟨b, rfl⟩ := e.surjective y
     have ha := LinearMap.congr_fun sq₁ a
     have hb := LinearMap.congr_fun sq₁ b
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at ha hb
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at ha hb
     rw [ha, hb] at hxy
     exact congrArg _ (hinj (t.injective hxy))
   · intro z
     obtain ⟨y, hy⟩ := hsurj (u.symm z)
     refine ⟨t y, ?_⟩
     have h := LinearMap.congr_fun sq₂ y
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at h
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at h
     rw [h, hy, u.apply_symm_apply]
 
 /-- Glueability for `(R → S, f)` is invariant under `R`-linear isomorphism of the module. -/

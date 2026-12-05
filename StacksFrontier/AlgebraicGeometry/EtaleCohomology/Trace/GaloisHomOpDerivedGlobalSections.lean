@@ -227,8 +227,6 @@ lemma galoisHomOpSingleExtensionByZeroOverXIso_comm (F : EtaleModules.{u, 0} Λ 
     Functor.comp_map, ← Category.assoc, ← Functor.map_comp,
     homOpSingleExtensionByZeroOverXIso_hom_comm, Functor.map_comp, Category.assoc]
 
-set_option maxHeartbeats 1000000 in
--- elaborating the componentwise isomorphism of Galois global sections and its `simp` check
 /-- **`Γ^Gal(Ȳ, ℋom^•_ℤ((i_! F)[0], M)) ≅ Γ^Gal(Y, ℋom_ℤ(F, i⁻¹ M))`**, as complexes of
 discrete Galois `Λᵐᵒᵖ`-modules. -/
 def galoisHomOpSingleExtensionByZeroOverIso (F : EtaleModules.{u, 0} Λ Y.left)

@@ -249,7 +249,7 @@ lemma etaleModuleDerivedInverseImagePlusCompIso_id_right_left {W V : Scheme.{u}}
   refine (Iso.inv_hom_id_app _ _).trans ?_
   refine Eq.trans ?_ (whisker_eq _ (Iso.inv_hom_id_app _ _)).symm
   simp only [eqToHom_app]
-  rfl
+  exact (eqToHom_refl _ _).symm.trans (Category.comp_id _).symm
 
 end Transport
 

@@ -235,7 +235,7 @@ theorem isLocalization_residueFieldProduct (u : minimalPrimes A → ι)
       by_cases h : σ i ≤ p
       · exact ⟨1, fun hone => p.ne_top_iff_one.mp (Ideal.IsPrime.ne_top ‹p.IsPrime›) hone,
           fun hc => absurd h hc⟩
-      · obtain ⟨a, ha, ha'⟩ := IsConcreteLE.not_le_iff_exists.mp h
+      · obtain ⟨a, ha, ha'⟩ := not_le_iff_exists_mem_notMem.mp h
         exact ⟨a, ha', fun _ => ha⟩
     choose t htmem htbad using key
     refine ⟨⟨algebraMap R (enumResidueFieldProduct σ) (∏ i : ι, t i),

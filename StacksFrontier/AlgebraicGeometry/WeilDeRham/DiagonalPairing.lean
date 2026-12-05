@@ -169,7 +169,7 @@ theorem trace_eq_untwistTrace (d : ℕ)
     (v : tateTwist F 𝔇.tate (𝔇.grade X (2 * (d : ℤ))) d) :
     t v = 𝔇.untwistTrace X d t
       ((tateTwistCoordinates 𝔇.coord (d : ℤ) v : 𝔇.grade X (2 * (d : ℤ))) : 𝔇.H X) := by
-  simp only [FirstChernClassData.untwistTrace, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [FirstChernClassData.untwistTrace, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     projGrade_coe, LinearEquiv.symm_apply_apply]
 
 variable {ch : ∀ X : (SmoothProjectiveScheme k).FullSubcategory,

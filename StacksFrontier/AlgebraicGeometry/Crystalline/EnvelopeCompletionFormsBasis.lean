@@ -243,8 +243,8 @@ public theorem adicCompletion_smul_self_eq_mul {R : Type*} [CommRing R] (I : Ide
   rw [AdicCompletion.smul_eval, AdicCompletion.val_mul]
   generalize r.val n = a
   generalize x.val n = c
-  induction a using Quotient.inductionOn' with | _ a
-  induction c using Quotient.inductionOn' with | _ c
+  induction a using Quotient.inductionOn with | _ a
+  induction c using Quotient.inductionOn with | _ c
   rfl
 
 /-- **The completion of `R^ι` is `(R^∧)^ι`**, for a finite `ι`, with the product carrying its
@@ -288,7 +288,7 @@ public theorem completionDifferentialsEquivPi_of_basis
   rw [completionDifferentialsEquivPi, LinearEquiv.trans_apply, AdicCompletion.congr_apply,
     AdicCompletion.map_of, adicCompletionPiSelfEquiv_of]
   funext j
-  rw [LinearEquiv.coe_coe, Module.Basis.equivFun_self]
+  rw [LinearEquiv.coe_toLinearMap, Module.Basis.equivFun_self]
   rcases eq_or_ne j i with rfl | hji
   · rw [ite_eq_left rfl, Pi.single_eq_same]
     exact (AdicCompletion.algebraMap_apply _ (1 : B)).symm.trans (map_one _)

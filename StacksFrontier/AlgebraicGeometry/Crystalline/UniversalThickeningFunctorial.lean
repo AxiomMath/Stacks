@@ -95,7 +95,7 @@ private theorem scheme_hom_ext_of_heq {X Y : Scheme.{u}} {f g : X ⟶ Y}
       (c' : Y.presheaf ⟶ b' _* X.presheaf), b = b' →
       (∀ W x, HEq ((c.app W).hom x) ((c'.app W).hom x)) → HEq c c' := by
     rintro b _ c c' rfl h
-    exact heq_of_eq (by ext W x; exact eq_of_heq (h (op W) x))
+    exact heq_of_eq (by ext W x; exact eq_of_heq (h W x))
   exact key f.c g.c hb h
 
 namespace GlobalCrystallineSituation

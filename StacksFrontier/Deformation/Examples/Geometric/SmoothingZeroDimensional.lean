@@ -77,7 +77,7 @@ private theorem nonempty_specialFibre_algEquiv
     rw [show I = Ideal.span {(PowerSeries.X : PowerSeries k)} from rfl, Ideal.map_span]
     simp
   let ek : (PowerSeries k ⧸ I) ≃ₐ[PowerSeries k] k :=
-    AlgEquiv.ofRingEquiv (f := (Ideal.quotEquivOfEq hker.symm).trans
+    AlgEquiv.ofCommutes ((Ideal.quotEquivOfEq hker.symm).trans
       (RingHom.quotientKerEquivOfSurjective PowerSeries.constantCoeff_surj))
       (fun _ => rfl)
   let e1 : (B ⧸ I.map (algebraMap (PowerSeries k) B)) ≃ₐ[PowerSeries k]
@@ -112,7 +112,7 @@ private theorem nonempty_specialFibre_algEquiv
     rw [h1, hstep]
     rfl
   exact ⟨(Ideal.quotientEquivAlgOfEq k hmap.symm).trans
-    (AlgEquiv.ofRingEquiv (f := (e1.trans e2).toRingEquiv) hcomm)⟩
+    (AlgEquiv.ofCommutes (e1.trans e2).toRingEquiv hcomm)⟩
 
 /-- A finite-dimensional local complete intersection `A` over a field `k` is the special fibre
 of a flat, finite and projective family of schemes over the formal disc whose generic fibre is

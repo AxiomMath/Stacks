@@ -90,7 +90,7 @@ Every consumer that feeds a presentation to a statement about algebra maps needs
 square, and the perfectness criteria of [stacks 068Y] for
 `Dualizing.PolynomialPresentation.isPerfectModule_of_flat`. -/
 def toAlgHom [Algebra R A] (p : PolynomialPresentation (algebraMap R A)) : p.Poly →ₐ[R] A :=
-  AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes
+  { p.toRingHom with commutes' r := congrArg (· r) p.commutes }
 
 /-- The surjection of a presentation is a finite ring homomorphism. -/
 theorem finite_toRingHom (p : PolynomialPresentation f) : p.toRingHom.Finite :=

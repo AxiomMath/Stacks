@@ -281,7 +281,9 @@ def restrictToChartSchemeAffineRelativeDualizingSheafIso :
   restrictToChartSchemeMapIso B S hS (isAlgebraicSpace_yoneda B S hS V)
       ((DerivedCategory.homologyFunctor
         (Modules.{u, u} B S hS (representedSpace V).obj (representedSpace V).property) (-1)).mapIso
-        ((ObjectProperty.ι _).mapIso (affineRelativeDualizingComplexRepresentedIso hZ φ hfp)))
+        ((ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
+          (SheafOfModules.isQuasicoherentOnSite _))).mapIso
+          (affineRelativeDualizingComplexRepresentedIso hZ φ hfp)))
       (idEtaleChart B S hS V) ≪≫
     restrictToChartSchemeHomologyRepresentedDualityEquivalenceIso V _ (-1)
 

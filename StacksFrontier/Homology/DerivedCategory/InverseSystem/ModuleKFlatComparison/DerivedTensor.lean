@@ -53,8 +53,8 @@ namespace ModuleSystemKFlatComparison
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance] systemsMonoidalStruct systemsMonoidal liftedModuleSymmetric
   systemsSymmetric systemsMonoidalPreadditive systemsHasTensor
 
@@ -359,9 +359,6 @@ private lemma tensorHomotopyCounit_isIso (A : ℕᵒᵖ ⥤ CommRingCat.{u})
   dsimp only [tensorHomotopyCounit, NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app]
   infer_instance
 
-set_option maxHeartbeats 800000 in
--- unfolding the evaluated tensor of K-flat components is expensive
--- (`whnf` times out at the default limit)
 /-- At a fixed index, a quasi-isomorphism between K-flat components remains a
 quasi-isomorphism after tensoring with any compatible complex. -/
 private lemma quasiIso_evaluation_tensor_right

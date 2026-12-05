@@ -8,7 +8,6 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace Stacks.DifferentialGraded.HomComplex
 
 /-

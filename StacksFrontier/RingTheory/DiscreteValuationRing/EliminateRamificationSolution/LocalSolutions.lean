@@ -219,8 +219,8 @@ private noncomputable def integralClosure_equivPi
     (R T : Type*) [CommRing R] [CommRing T] [Algebra R T] [IsArtinianRing T] [IsReduced T] :
     integralClosure R T ≃ₐ[R] (∀ m : MaximalSpectrum T, integralClosure R (T ⧸ m.asIdeal)) :=
   ((IsArtinianRing.equivPi T).restrictScalars R).mapIntegralClosure.trans
-    { __ := integralClosure_productEquiv R (MaximalSpectrum T) fun m => T ⧸ m.asIdeal
-      commutes' _ := rfl }
+    (AlgEquiv.ofCommutes
+      (integralClosure_productEquiv R (MaximalSpectrum T) fun m => T ⧸ m.asIdeal) fun _ => rfl)
 
 /-- The integral closure in a reduced Artinian ring, under the fraction-field condition on every
 factor, is a finite product of Dedekind domains. -/

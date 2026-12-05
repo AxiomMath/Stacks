@@ -189,10 +189,8 @@ omit [IsLocalRing A] [IsLocalRing A'] [IsLocalHom (algebraMap A A')] in
 theorem flat_includeRight [Module.Flat A A'] :
     (Algebra.TensorProduct.includeRight (R := A) (A := A') (B := B)).toRingHom.Flat := by
   let : Algebra B (A' ⊗[A] B) := Algebra.TensorProduct.rightAlgebra
-  let e : (A' ⊗[A] B) ≃ₐ[B] (B ⊗[A] A') :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm A A' B).toRingEquiv)
-      (by intro b; simp [Algebra.TensorProduct.right_algebraMap_apply])
-  have : Module.Flat B (A' ⊗[A] B) := Module.Flat.of_linearEquiv e.toLinearEquiv
+  have : Module.Flat B (A' ⊗[A] B) :=
+    Module.Flat.of_linearEquiv (Algebra.TensorProduct.commRight A B A').symm.toLinearEquiv
   exact RingHom.flat_algebraMap_iff.mpr this
 
 /-- `localMap` sends nonzerodivisors to nonzerodivisors. -/
@@ -236,8 +234,8 @@ theorem exists_baseChange_annihilated (P : TameSymbolPreparation a B)
     gcongr
   have h2 : Ideal.map (algebraMap A A') (maximalIdeal A ^ n) • (⊤ : Submodule A' (A' ⊗[A] B)) ≤
       LinearMap.range (LinearMap.baseChange A' (Algebra.linearMap A B)) := by
-    rw [ArtinReesBaseChange.ideal_smul_top, ArtinReesBaseChange.range_baseChange]
-    exact ArtinReesBaseChange.baseChange_mono hn
+    rw [ArtinReesBaseChange.ideal_smul_top, LinearMap.range_baseChange]
+    exact Submodule.baseChange_mono _ hn
   have h3 : LinearMap.range (LinearMap.baseChange A' (Algebra.linearMap A B)) ≤
       LinearMap.range (Algebra.linearMap A' (A' ⊗[A] B)) := by
     rintro _ ⟨c, rfl⟩

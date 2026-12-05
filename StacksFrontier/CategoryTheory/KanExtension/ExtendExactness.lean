@@ -94,8 +94,6 @@ end Limits
 
 namespace ObjectProperty
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (P : ObjectProperty C)
   [LocallySmall.{w} P.FullSubcategory]
   (hP : P ≤ isFinitelyPresentable.{w} C) (hgen : ∀ X : C, P.ind.{w} X)

@@ -288,7 +288,7 @@ theorem finrank_globalSections_eq_of_bijective_appTop (k : Type u) [Field k]
   let : Algebra k Γ(X', ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ p).appTop).hom.toAlgebra
   have e : Γ(X, ⊤) ≃ₐ[k] Γ(X', ⊤) :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (f.appTop).hom hbij) (by
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (f.appTop).hom hbij) (by
       intro c
       change (f.appTop).hom (((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop).hom c)
         = ((Scheme.ΓSpecIso (.of k)).inv ≫ (f ≫ p).appTop).hom c

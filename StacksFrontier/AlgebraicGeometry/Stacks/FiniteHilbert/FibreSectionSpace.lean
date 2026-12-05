@@ -557,7 +557,7 @@ section HilbertFamily
 attribute [local implicit_reducible] BasedFunctor.comp BasedFunctor.id BasedCategory.ofFunctor
   finiteHilbertCategory finiteHilbertProjection squareComparison mapRelativeFunctor mapRelative
   finiteHilbertSource finiteHilbertCover CategoryTheory.Functor.Fiber
-  CategoryTheory.Over.iteratedSliceBackward CategoryTheory.Over.homMk
+  CategoryTheory.Over.iteratedSliceBackward
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {𝒳' 𝒳 𝒴 : StackInGroupoids.{w, u, v₁, u + 1, u₁} (BigFppfOver B S hS)

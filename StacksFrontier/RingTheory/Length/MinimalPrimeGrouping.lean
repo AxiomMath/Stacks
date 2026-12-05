@@ -61,8 +61,8 @@ theorem IsRadical.isSMulRegular_quotient {I : Ideal R} (hI : I.IsRadical)
       exact hmin hq
     exact (hq.1.1.mem_or_mem (hq.1.2 hr)).resolve_left (ha.notMem_of_mem_minimalPrimes hqmin)
   intro x y hxy
-  induction x using Quotient.inductionOn' with | h x => ?_
-  induction y using Quotient.inductionOn' with | h y => ?_
+  induction x using Quotient.inductionOn with | h x => ?_
+  induction y using Quotient.inductionOn with | h y => ?_
   change Submodule.Quotient.mk (p := I) (a • x) = Submodule.Quotient.mk (p := I) (a • y) at hxy
   refine (Submodule.Quotient.eq I).2 (hmem _ ?_)
   simpa only [smul_eq_mul, mul_sub] using (Submodule.Quotient.eq I).1 hxy

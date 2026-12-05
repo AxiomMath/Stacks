@@ -180,7 +180,7 @@ theorem finite_residueField_of_quasiFinite {A C D : Type*} [CommRing A] [IsLocal
     (g : C →ₐ[A] D) (hg : Function.Surjective g) :
     Module.Finite (IsLocalRing.ResidueField A) D := by
   have eκ : (IsLocalRing.maximalIdeal A).ResidueField ≃ₐ[A] IsLocalRing.ResidueField A :=
-    (AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective
+    (AlgEquiv.ofCommutes (RingEquiv.ofBijective
       (algebraMap (A ⧸ IsLocalRing.maximalIdeal A)
         (IsLocalRing.maximalIdeal A).ResidueField)
       (Ideal.bijective_algebraMap_quotient_residueField (IsLocalRing.maximalIdeal A)))

@@ -120,7 +120,7 @@ public theorem exists_adicCompletion_mvPolynomial_quotient_equiv
       ((Ideal.quotientMapₐ (L ^ n) q (hpow n)) (AdicCompletion.evalₐ K n x)) =
       (Ideal.quotientMapₐ (L ^ m) q (hpow m)) (AdicCompletion.evalₐ K m x)
     rw [← heval]
-    induction AdicCompletion.evalₐ K n x using Quotient.inductionOn' with
+    induction AdicCompletion.evalₐ K n x using Quotient.inductionOn with
     | _ z => rfl
   let F := IsAdicComplete.liftAlgHom L fn hfn
   have hqred (z : MvPolynomial (Fin r) A) :
@@ -172,13 +172,12 @@ public theorem exists_adicCompletion_mvPolynomial_quotient_equiv
 public noncomputable def completedPolynomialPresentation
     {A : Type u} [CommRing A] (I : Ideal A) (hI : I.FG)
     (B : AdicFiniteTypeAlgebra.{u, v} A I) :
-    CompletedPolynomialPresentation I B := by
-  let h := exists_adicCompletion_mvPolynomial_quotient_equiv I hI B
-  let r := Classical.choose h
-  let hJ := Classical.choose_spec h
-  let J := Classical.choose hJ
-  let e := Classical.choose_spec hJ
-  exact ⟨r, J, Classical.choice e⟩
+    CompletedPolynomialPresentation I B :=
+  -- Choosing the whole presentation keeps the type `(P ⧸ J) ≃ₐ[A] B.carrier` inside a single
+  -- proof, which the kernel checks once, rather than in the body and in each of its nested proofs.
+  Classical.choice <| by
+    obtain ⟨r, J, ⟨e⟩⟩ := exists_adicCompletion_mvPolynomial_quotient_equiv I hI B
+    exact ⟨⟨r, J, e⟩⟩
 
 end
 

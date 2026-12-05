@@ -134,7 +134,8 @@ theorem derivedExtensionScalarsCompIso_eqToIso_comp_comparison
         (extensionScalarsComplexCompIso a b).hom.app C ≫
         eqToHom (congrArg (fun ψ => (extensionOfScalarsComplex.{u, u, u} ψ).obj C) h.symm) := by
   subst h
-  simp only [eqToIso_refl, Iso.trans_refl, eqToHom_refl]
+  simp only [eqToIso_refl, Iso.trans_refl, eqToHom_refl, extensionOfScalarsComplexGeneral,
+    Category.comp_id]
   exact derivedExtensionScalarsCompIso_hom_app_comp_comparison a b C
 
 /-- **The transported composition isomorphism, read backwards against the untransported one.**

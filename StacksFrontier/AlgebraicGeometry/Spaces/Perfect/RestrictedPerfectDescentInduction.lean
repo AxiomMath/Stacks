@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import StacksFrontier.AlgebraicGeometry.Spaces.FiniteTypeQuasicoherentSubobjectExtensionAffine
 public import StacksFrontier.AlgebraicGeometry.Spaces.IntegralSchemeCoverGlueing
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.QuasiCompact

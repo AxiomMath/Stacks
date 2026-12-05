@@ -469,7 +469,7 @@ theorem baseChangeLinearMap_bijective_of_finite_projective_target
       (baseChangeLinearMap H R₁).comp eBC :=
     linearMap_eq_of_one_tmul _ _ (fun m => by
       obtain ⟨x, rfl⟩ := eF.surjective m
-      rw [LinearMap.comp_apply, LinearMap.comp_apply, hbc x, LinearEquiv.coe_coe,
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, hbc x, LinearEquiv.coe_toLinearMap,
         h0 x])
   have heBase : Function.Bijective (e.toLinearMap.baseChange (R₁ ⊗[R] S)) :=
     (e.baseChange S (R₁ ⊗[R] S) _ _).bijective

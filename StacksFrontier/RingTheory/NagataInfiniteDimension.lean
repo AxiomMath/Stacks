@@ -305,7 +305,7 @@ theorem ringKrullDim_eq_top : ringKrullDim (NagataRing k) = ⊤ := by
     ⟨⟨Ideal.span (X '' s j), inferInstance⟩, hdisj j⟩
   have hq : StrictMono q := by
     intro j j' hjj'
-    rw [Subtype.mk_lt_mk, ← PrimeSpectrum.asIdeal_lt_asIdeal, IsConcreteLE.lt_iff_le_and_exists]
+    rw [Subtype.mk_lt_mk, ← PrimeSpectrum.asIdeal_lt_asIdeal, lt_iff_le_and_exists_mem_notMem]
     have hj : j.val < 2 ^ n := (Nat.lt_succ_iff.mp j.isLt).trans_lt n.lt_two_pow_self
     refine ⟨Ideal.span_mono (Set.image_mono fun v hv => ⟨hv.1, hv.2.trans hjj'⟩),
       X ⟨n, ⟨j.val, hj⟩⟩, ?_, ?_⟩

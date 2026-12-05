@@ -667,24 +667,24 @@ lemma closedSupport_essImage_of_terminal_stalks
       let t' : (s.op ⋙ H).obj (Opposite.op (iSup sf)) := H.map (eqToHom hSupEq).op t
       refine ⟨t', fun i => ?_, fun t'' ht''_glue => ?_⟩
       · have heq_op :
-          (eqToHom hSupEq).op ≫ (s.map (Opens.leSupr sf i)).op =
-            (Opens.leSupr (s.obj ∘ sf) i).op := by
+          (eqToHom hSupEq).op ≫ (s.map (Opens.leISup sf i)).op =
+            (Opens.leISup (s.obj ∘ sf) i).op := by
           apply Quiver.Hom.unop_inj; exact Subsingleton.elim _ _
         simp only [t', Functor.comp_map, Functor.op_map, Quiver.Hom.unop_op]
         simp only [←
-            types_comp_apply (H.map (eqToHom hSupEq).op) (H.map (s.map (Opens.leSupr sf i)).op),
+            types_comp_apply (H.map (eqToHom hSupEq).op) (H.map (s.map (Opens.leISup sf i)).op),
           ← H.map_comp, heq_op]
         exact ht_glue i
       · have ht''_X :
           Presheaf.IsGluing H (s.obj ∘ sf) sections_sf (H.map (eqToHom hSupEq.symm).op t'') := by
           intro i
           have heq_op :
-            (eqToHom hSupEq.symm).op ≫ (Opens.leSupr (s.obj ∘ sf) i).op =
-              (s.map (Opens.leSupr sf i)).op := by
+            (eqToHom hSupEq.symm).op ≫ (Opens.leISup (s.obj ∘ sf) i).op =
+              (s.map (Opens.leISup sf i)).op := by
             apply Quiver.Hom.unop_inj; exact Subsingleton.elim _ _
           simp only [←
               types_comp_apply (H.map (eqToHom hSupEq.symm).op)
-                (H.map (Opens.leSupr (s.obj ∘ sf) i).op),
+                (H.map (Opens.leISup (s.obj ∘ sf) i).op),
             ← H.map_comp, heq_op]
           exact ht''_glue i
         have heq := ht_unique (H.map (eqToHom hSupEq.symm).op t'') ht''_X

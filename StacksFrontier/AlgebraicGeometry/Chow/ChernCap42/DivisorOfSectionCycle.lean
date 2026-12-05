@@ -342,9 +342,14 @@ theorem pullbackGlobalSections_ne_zero_of_isIso [IsIntegral X] (L : X.Modules)
   change (inv f ≫ f).base (genericPoint X) = genericPoint X
   simp
 
+-- Not an `alias` of `Stacks.Chow.subschemeι_eqToHom`: a public `alias` needs its target in the
+-- public scope, and `Chow.Bivariant.Restriction` is imported privately so that it is not
+-- re-exported to the importers of this file.
 /-- The closed immersion of a closed subscheme is carried to that of an equal closed subscheme by
 the transport along the equality. -/
-alias subschemeι_eqToHom := Stacks.Chow.subschemeι_eqToHom
+theorem subschemeι_eqToHom {I J : X.IdealSheafData} (hIJ : I = J) :
+    eqToHom (congrArg Scheme.IdealSheafData.subscheme hIJ) ≫ J.subschemeι = I.subschemeι :=
+  Stacks.Chow.subschemeι_eqToHom hIJ
 
 /-- For an isomorphism `j : X' ⟶ X`, the zero scheme of `j^* s` is isomorphic over `X` to the
 zero scheme of `s`. -/

@@ -507,7 +507,7 @@ private lemma no_gap_at_every_finite_prefix
       have hmi : m ≤ i := by omega
       have hst : phi m + 1 ≤ stage i + 1 := Nat.succ_le_succ (hstage m i hmi)
       exact (antitone_nat_of_succ_le hJ.1 hst) (heJ i)
-  obtain ⟨x, hxJ, hxnot⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨x, hxJ, hxnot⟩ := not_le_iff_exists_mem_notMem.mp
     (Classical.choose_spec (hgap m)).2
   have hxK : x ∈ K := hnK
     ((antitone_nat_of_succ_le hJ.1 (hphi m)) hxJ)

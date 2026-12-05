@@ -157,7 +157,7 @@ theorem wedgePairing_bijective {a b : ℕ} (hab : a + b = n) :
   have key : wedgePairing hab =
       (((Pi.basisFun R (Fin n)).exteriorPower b).equiv B' (Equiv.refl _)).toLinearMap := by
     refine ((Pi.basisFun R (Fin n)).exteriorPower b).ext fun t => ?_
-    rw [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+    rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
     refine ((Pi.basisFun R (Fin n)).exteriorPower a).ext fun s => ?_
     rw [wedgePairing_basis, Module.Basis.unitsSMul_apply, Units.smul_def, LinearMap.smul_apply,
       Module.Basis.reindex_apply, Equiv.symm_symm, Module.Basis.dualBasis_apply_self, smul_eq_mul]

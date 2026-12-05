@@ -282,7 +282,7 @@ theorem exists_glue {k : ℤ} {ι : Type u} (V : ι → Opens (ProjectiveSpectru
     (twistSheafOfModules 𝒮 F k).isSheaf V a ha
   refine ⟨(twistSheafOfModules 𝒮 F k).val.presheaf.map (eqToHom hsup.symm).op b, fun i => ?_⟩
   have hcomp : (eqToHom hsup.symm).op ≫ (homOfLE (le_top : V i ≤ ⊤)).op =
-      (Opens.leSupr V i).op := Subsingleton.elim _ _
+      (Opens.leISup V i).op := Subsingleton.elim _ _
   change (twistSheafOfModules 𝒮 F k).val.presheaf.map (homOfLE (le_top : V i ≤ ⊤)).op
       ((twistSheafOfModules 𝒮 F k).val.presheaf.map (eqToHom hsup.symm).op b) = a i
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, hcomp]

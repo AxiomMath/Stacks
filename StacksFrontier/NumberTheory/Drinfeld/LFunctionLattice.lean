@@ -288,11 +288,11 @@ public theorem exists_conj_hasIntegralEntries [IsPrincipalIdealRing R] [Topologi
       Basis.toMatrix_mul_toMatrix_flip _ _⟩
   refine ⟨P⁻¹, fun g i j => ?_⟩
   have hconj : (P⁻¹ * ρ g * P⁻¹⁻¹).val =
-      LinearMap.toMatrix bK bK (Matrix.toLin' (ρ g).val) := by
+      LinearMap.toMatrix bK bK (ρ g).val.mulVecLin := by
     rw [inv_inv, ← basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix bK e bK e,
-      LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
+      LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin]
     rfl
-  rw [hconj, LinearMap.toMatrix_apply, Matrix.toLin'_apply, Basis.extendOfIsFullLattice_apply]
+  rw [hconj, LinearMap.toMatrix_apply, Matrix.mulVecLin_apply, Basis.extendOfIsFullLattice_apply]
   have hmem : (ρ g).val *ᵥ (b j : Fin r → K) ∈ integralStableLattice R ρ :=
     mulVec_mem_integralStableLattice R ρ g (b j).property
   have := repr_extendOfIsFullLattice_coe R b ⟨_, hmem⟩ i

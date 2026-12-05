@@ -341,12 +341,12 @@ theorem localization_morphism_has_neighborhood_representative
   refine ⟨Z, w, hw, f, Y', r, hr, f', rfl, hf_left, ?_⟩
   have hmap : g = inv (Q.map w) ≫ Q.map f := by
     simpa only [MorphismProperty.RightFraction.map] using hφ
-  have : IsIso (Q.map w) :=
-    (Localization.Construction.wIso (W := W) w hw).isIso_hom
+  have : IsIso (Q.map w) := W.Q_inverts w hw
   have hinv : inv (Q.map w) =
       (Localization.Construction.wIso (W := W) w hw).inv :=
-    (cancel_mono (Q.map w)).mp ((IsIso.inv_hom_id (Q.map w)).trans
-      (Iso.inv_hom_id (Localization.Construction.wIso (W := W) w hw)).symm)
+    IsIso.inv_eq_of_hom_inv_id <| by
+      rw [← Localization.Construction.wIso_hom (W := W) w hw]
+      exact (Localization.Construction.wIso (W := W) w hw).hom_inv_id
   rwa [hinv] at hmap
 
 /-! ### Transport of commutative squares along isomorphisms -/
@@ -517,7 +517,7 @@ lemma spread_finiteEtale_hom_from_gluingData
   obtain ⟨M, w, hw, f, _, _, _, _, _, _, hg⟩ :=
     localization_morphism_has_neighborhood_representative S U x g
   have hwg : Q.map w ≫ g = Q.map f := by
-    rw [hg]
+    rw [hg, ← Localization.Construction.wIso_hom (W := W) w hw]
     exact (Localization.Construction.wIso (W := W) w hw).hom_inv_id_assoc (Q.map f)
   let N := neighborhoodModelToAmbient S U x
   let w' := N.map w ≫ (i Y).hom

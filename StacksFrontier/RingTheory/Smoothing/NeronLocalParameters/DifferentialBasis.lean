@@ -444,8 +444,7 @@ private lemma isTranscendentalSeparable_residueField_closedFibre (S : NeronSitua
     congr 1
     change algebraMap S.R U r = algebraMap k U (algebraMap S.R k r)
     exact IsScalarTower.algebraMap_apply S.R k U r
-  let eKa : K ≃ₐ[k] IsLocalRing.ResidueField U :=
-    { __ := eK, commutes' := heK }
+  let eKa : K ≃ₐ[k] IsLocalRing.ResidueField U := AlgEquiv.ofCommutes eK heK
   exact isTranscendentalSeparable_of_injective eKa.symm.toAlgHom eKa.symm.injective
 
 /-- Minimal generators of the maximal ideal of a regular closed fibre `T ⧸ I` over a field `k`

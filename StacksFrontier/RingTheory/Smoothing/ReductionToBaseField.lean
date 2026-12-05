@@ -173,7 +173,7 @@ private theorem regularRingHom_baseChange_essFiniteType
         p'.ResidueField Λ).symm
     let e : p'.Fiber (Λ ⊗[R] R') ≃ₐ[p'.ResidueField]
         p'.ResidueField ⊗[p.ResidueField] (p.Fiber Λ) :=
-      AlgEquiv.ofRingEquiv (f := e₁.toRingEquiv.trans e₂.toRingEquiv) (fun x => by
+      AlgEquiv.ofCommutes (e₁.toRingEquiv.trans e₂.toRingEquiv) (fun x => by
         change e₂ (e₁ (algebraMap p'.ResidueField _ x)) = algebraMap p'.ResidueField _ x
         rw [show e₁ (algebraMap p'.ResidueField _ x) = algebraMap p'.ResidueField _ x by
           simp [e₁, Algebra.TensorProduct.algebraMap_apply]]
@@ -208,7 +208,7 @@ private theorem regularRingMap_residueFiber
     (regularRingHom_of_isRegularRingMap R Λ h)
   let e₀ := Algebra.TensorProduct.comm R Λ p.ResidueField
   let e : (Λ ⊗[R] p.ResidueField) ≃ₐ[p.ResidueField] (p.ResidueField ⊗[R] Λ) :=
-    AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) (by
+    AlgEquiv.ofCommutes e₀.toRingEquiv (by
       intro x
       change e₀ (1 ⊗ₜ[R] x) = x ⊗ₜ[R] 1
       exact Algebra.TensorProduct.comm_tmul R (1 : Λ) x)
@@ -372,7 +372,7 @@ private noncomputable def residueField_algEquiv_localizationAtPrime
   let e : p.ResidueField ≃ₐ[K] K :=
     (Ideal.quotientEquivAlgOfEq K (IsLocalRing.maximalIdeal_eq_bot (R := K))).trans
       (AlgEquiv.quotientBot K K)
-  exact AlgEquiv.ofRingEquiv (f := e.toRingEquiv) (by
+  exact AlgEquiv.ofCommutes e.toRingEquiv (by
     intro r
     change e (algebraMap K p.ResidueField (algebraMap R K r)) = algebraMap R K r
     exact e.commutes (algebraMap R K r))
@@ -580,17 +580,16 @@ private theorem exists_smooth_factorization_of_strictlyStandard
         simpa only [← Ideal.Quotient.algebraMap_eq] using (hquot8 r).symm
   let eΛ8R : Λ8 ≃ₐ[R] Λ8' := Ideal.quotientEquivAlgOfEq R hmapI8
   let eΛ8 : Λ8 ≃ₐ[R8] Λ8' :=
-    { toRingEquiv := eΛ8R.toRingEquiv
-      commutes' := by
-        intro x
-        obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
-        change eΛ8R (algebraMap R8 Λ8 (algebraMap R R8 r)) = algebraMap R8 Λ8' (algebraMap R R8 r)
-        calc
-          eΛ8R (algebraMap R8 Λ8 (algebraMap R R8 r)) = eΛ8R (algebraMap R Λ8 r) := by
-            rw [← IsScalarTower.algebraMap_apply R R8 Λ8 r]
-          _ = algebraMap R Λ8' r := eΛ8R.commutes r
-          _ = algebraMap R8 Λ8' (algebraMap R R8 r) :=
-            IsScalarTower.algebraMap_apply R R8 Λ8' r }
+    AlgEquiv.ofCommutes eΛ8R.toRingEquiv (by
+      intro x
+      obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
+      change eΛ8R (algebraMap R8 Λ8 (algebraMap R R8 r)) = algebraMap R8 Λ8' (algebraMap R R8 r)
+      calc
+        eΛ8R (algebraMap R8 Λ8 (algebraMap R R8 r)) = eΛ8R (algebraMap R Λ8 r) := by
+          rw [← IsScalarTower.algebraMap_apply R R8 Λ8 r]
+        _ = algebraMap R Λ8' r := eΛ8R.commutes r
+        _ = algebraMap R8 Λ8' (algebraMap R R8 r) :=
+          IsScalarTower.algebraMap_apply R R8 Λ8' r)
   let fC' : C →ₐ[R8] Λ8' := eΛ8.toAlgHom.comp fC
   have hLift := @exists_finitePresentation_lift_smoothAt R Λ C _ _ _ _ _ (π ^ 4)
   rw [← pow_mul, map_pow, ← pow_mul] at hLift

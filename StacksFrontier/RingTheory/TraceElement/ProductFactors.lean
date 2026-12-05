@@ -49,7 +49,7 @@ open scoped TensorProduct
 /-- Commutativity of a product of two algebras over a common base. -/
 def AlgEquiv.prodComm (R A B : Type*) [CommSemiring R] [Semiring A] [Semiring B]
     [Algebra R A] [Algebra R B] : (A × B) ≃ₐ[R] B × A :=
-  AlgEquiv.ofRingEquiv (f := (RingEquiv.prodComm : A × B ≃+* B × A)) (fun _ => rfl)
+  AlgEquiv.ofCommutes (RingEquiv.prodComm : A × B ≃+* B × A) (fun _ => rfl)
 
 /-- `AlgEquiv.prodComm R A B` sends `x` to `(x.2, x.1)`. -/
 @[simp]
@@ -63,13 +63,13 @@ decomposition of one factor into a two-factor decomposition of the whole product
 def prodAssocAlgEquiv (R A B C : Type*) [CommSemiring R] [Semiring A] [Semiring B]
     [Semiring C] [Algebra R A] [Algebra R B] [Algebra R C] :
     ((A × B) × C) ≃ₐ[R] A × (B × C) :=
-  AlgEquiv.ofRingEquiv (f :=
+  AlgEquiv.ofCommutes
     { toFun := fun value => (value.1.1, (value.1.2, value.2))
       invFun := fun value => ((value.1, value.2.1), value.2.2)
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
-      map_add' := fun _ _ => rfl }) (fun _ => rfl)
+      map_add' := fun _ _ => rfl } (fun _ => rfl)
 
 /-- Two additive maps out of a tensor product that agree on pure tensors are equal. -/
 private theorem tensor_apply_eq_of_tmul_eq {R M N P F G : Type*} [CommSemiring R]

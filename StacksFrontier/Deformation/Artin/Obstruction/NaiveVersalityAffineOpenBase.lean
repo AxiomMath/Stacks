@@ -49,8 +49,9 @@ uniqueness of the factorization makes it the only one.
 The `Λ`-algebra structure of a restricted object is `RingHom.toAlgebra` of the composite
 `Λ ⟶ 𝒪_{S,s} ⟶ C`. That is the mirror of `Deformation.Artin.stalkAlgebra`, and it is sound for
 the same reason: the structure is attached to a *new* object of `𝒞_Λ`, so it replaces nothing,
-and the carrier, the ring, the Artinian and local structures and the underlying equivalence of
-residue fields are reused unchanged. Everything being literally reused is what makes
+and the carrier, the ring, the Artinian and local structures and the underlying ring equivalence
+of residue fields are reused unchanged; the residue identification is rebuilt from that ring
+equivalence by `AlgEquiv.ofCommutes`. Everything else being literally reused is what makes
 `Deformation.Artin.residueMap_restrictBaseObj` hold by `rfl` and what makes
 `Deformation.Artin.schemeMap` at the two presentations of one base the same morphism: the two
 identifications are proofs of equalities between the same pair of objects, so proof irrelevance
@@ -160,20 +161,18 @@ public theorem specMap_restrictBaseAlgebra {iΛ : Spec (CommRingCat.of Λ) ⟶ S
   rw [h, Spec.map_comp, Category.assoc, hg]
 
 /-- **An object of `𝒞_{𝒪_{S,s}}` as an object of `𝒞_Λ`.** The carrier, the ring, the Artinian
-and local structures and the underlying equivalence of residue fields are reused unchanged;
-the algebra structure is restriction of scalars along `g`, whose compatibility with the residue
-identification is the hypothesis `hk` on the fixed residue field. -/
+and local structures and the underlying ring equivalence of residue fields are reused unchanged;
+the algebra structure is restriction of scalars along `g`, and the residue identification is
+rebuilt from that ring equivalence by `AlgEquiv.ofCommutes`, its compatibility with the restricted
+structure being the hypothesis `hk` on the fixed residue field. -/
 public def restrictBaseObj (C : ArtinianLocalAlgCat.{u, u, u} (S.presheaf.stalk s) k) :
     ArtinianLocalAlgCat.{u, u, u} Λ k where
   carrier := C
   algebra := restrictBaseAlgebra g C
   residueEquiv :=
     letI := restrictBaseAlgebra g C
-    { C.residueEquiv with
-      commutes' := fun l => by
-        rw [show algebraMap Λ k l = (algebraMap (S.presheaf.stalk s) k) (g l) from
-          (RingHom.congr_fun hk l).symm]
-        exact C.residueEquiv.commutes (g l) }
+    .ofCommutes C.residueEquiv.toRingEquiv fun l =>
+      (C.residueEquiv.commutes (g l)).trans (RingHom.congr_fun hk l)
 
 /-- The carrier of `Deformation.Artin.restrictBaseObj` is that of its input. -/
 public theorem restrictBaseObj_carrier

@@ -238,7 +238,7 @@ private theorem uniform_projective_differentials_eventually
 private theorem toLin'_comp_of_mul_eq {A : Type uR} [CommRing A] {n : Type uA} [Fintype n]
     [DecidableEq n] {X Y Z : Matrix n n A} (h : X * Y = Z) :
     (Matrix.toLin' X).comp (Matrix.toLin' Y) = Matrix.toLin' Z := by
-  rw [← Matrix.toLin'_mul, h]
+  simp only [← h, Matrix.toLin'_apply', Matrix.mulVecLin_mul]
 
 /-- A matrix compatible with two idempotents induces a map between their image modules. -/
 private noncomputable def idempotentDifferential
@@ -536,7 +536,7 @@ private noncomputable def projective_retract_complex_iso
   let h := projective_retract_matrices P n f g hfg
   let e (i : ℤ) : P.X i ≃ₗ[A] (Matrix.toLin' (E i)).range := by
     exact (split_range_equiv (g i) (f i) (hfg i)).trans
-      (LinearEquiv.ofEq _ _ (congrArg LinearMap.range (Matrix.toLin'_toMatrix' _).symm))
+      (LinearEquiv.ofEq _ _ (congrArg LinearMap.range (LinearMap.mulVecLin_toMatrix' _).symm))
   have he (i : ℤ) (x : P.X i) : (e i x).val = g i x := rfl
   refine HomologicalComplex.Hom.isoOfComponents
     (fun i => ((e i).trans ULift.moduleEquiv.symm).toModuleIso) ?_
@@ -551,7 +551,7 @@ private noncomputable def projective_retract_complex_iso
   rw [CochainComplex.of_d]
   change Matrix.toLin' (D i) (e i x).val = (e (i + 1) ((P.d i (i + 1)).hom x)).val
   rw [he, he]
-  simp only [D, Matrix.toLin'_toMatrix', LinearMap.comp_apply]
+  simp only [D, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix', LinearMap.comp_apply]
   rw [← LinearMap.comp_apply (f i) (g i) x, hfg]
   rfl
 
@@ -580,7 +580,7 @@ private noncomputable def idempotentMatrixRangeBaseChange
   letI : Algebra A B := f.toAlgebra
   exact (LinearEquiv.baseChange A B _ _ ULift.moduleEquiv).trans
     ((idempotent_range_baseChange_equiv f n (Matrix.toLin' E) (toLin'_comp_of_mul_eq hE)).trans
-      ((LinearEquiv.ofEq _ _ (by rw [LinearMap.toMatrix'_toLin'])).trans
+      ((LinearEquiv.ofEq _ _ (by rw [Matrix.toLin'_apply' E, Matrix.toMatrix'_mulVecLin])).trans
         ULift.moduleEquiv.symm))
 
 /-- In free coordinates the scalar-extension comparison on an idempotent image has the
@@ -596,7 +596,8 @@ private theorem idempotentMatrixRangeBaseChange_tmul
   intro b x
   change (idempotent_range_baseChange_equiv f n (Matrix.toLin' E) (toLin'_comp_of_mul_eq hE)
     ((LinearEquiv.baseChange A B _ _ ULift.moduleEquiv) (b ⊗ₜ[A] x))).val = _
-  rw [idempotent_range_baseChange_equiv_apply]
+  rw [idempotent_range_baseChange_equiv_apply, LinearEquiv.baseChange_tmul,
+    LinearMap.baseChange_tmul, Submodule.subtype_apply, ULift.moduleEquiv_apply]
   ext j
   simp [finite_free_baseChange_equiv, Algebra.smul_def, RingHom.algebraMap_toAlgebra, mul_comm]
 

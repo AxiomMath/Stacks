@@ -528,9 +528,6 @@ lemma hypercoverPresheafAbutmentIso_hom_app
         (presheafSectionsRightDerivedNatIso J G K n).hom.app F :=
   rfl
 
-set_option maxHeartbeats 1600000 in
--- elaborating `comparisonMapP_naturality` on the hypercover double complexes and the `rw`s
--- through the comparison isomorphisms
 /-- **The comparison of [Stacks, Tag 0133] forms a cocone on the hypercoverings of `G`**: the
 comparison isomorphism of `L` followed by the Čech pullback along `ψ : K ⟶ L` is the comparison
 isomorphism of `K`.

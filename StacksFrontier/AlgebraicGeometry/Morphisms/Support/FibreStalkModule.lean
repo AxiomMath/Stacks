@@ -2,11 +2,10 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.PullbackStalkColimit
+public import StacksFrontier.AlgebraicGeometry.Fibres.AssociatedPrimesCover
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Support.RelativeAssassinValuationRing
 public import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Defs
-import StacksFrontier.AlgebraicGeometry.Fibres.AssociatedPrimesCover
 import StacksCore.Tactic.EgaSgaAttribute
-import StacksFrontier.AlgebraicGeometry.Fibres.AssociatedPrimesCover
 
 /-!
 # Associated primes of a reduction, and of a module read along a surjection

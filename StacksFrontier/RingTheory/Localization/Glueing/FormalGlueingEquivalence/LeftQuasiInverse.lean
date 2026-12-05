@@ -149,7 +149,7 @@ private lemma tensorCechEquiv_map (M : ModuleCat.{w} R) (i : Fin r)
       (canonicalLocalMk f M i)
       (fun a ↦ (isLocalized_lTensor S _ (canonicalLocalMk f M i)).map_units a)
     ext m
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, localCechEquiv_mk]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, localCechEquiv_mk]
     change tensorCechEquiv f S M i
       (LocalizedModule.map _ _ (LocalizedModule.mk m 1)) = _
     rw [LocalizedModule.map_mk]
@@ -201,7 +201,7 @@ private lemma overlapCechEquiv_mk (M : ModuleCat.{w} R) (i j : Fin r)
     ((cechι f M (by simp : ({i} : Finset (Fin r)) ⊆ {i, j})).comp
       (localCechEquiv f M i).toLinearMap)
     (fun m ↦ by
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, overlapCechEquiv_mk_mk,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, overlapCechEquiv_mk_mk,
         localCechEquiv_mk, cechι_mk]) x
 
 private lemma overlapCechEquiv_alphaIJ (M : ModuleCat.{w} R) (i j : Fin r)
@@ -216,7 +216,7 @@ private lemma overlapCechEquiv_alphaIJ (M : ModuleCat.{w} R) (i j : Fin r)
     ((cechι f M (by simp : ({i} : Finset (Fin r)) ⊆ {j, i})).comp
       (localCechEquiv f M i).toLinearMap)
     (fun m ↦ by
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, canonicalAlphaIJ_mk,
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, canonicalAlphaIJ_mk,
         overlapCechEquiv_mk_mk, localCechEquiv_mk, cechι_mk]) x
 
 private lemma compatibleSections_pair (M : ModuleCat.{max u v w} R)
@@ -464,7 +464,7 @@ private noncomputable def sectionsCounit
         (IsLocalizedModule.map_units (LocalizedModule.mkLinearMap (cechSub f {i})
           (restrictFromAway f j (X.localPiece j))))
       ext x
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       rw [canonicalAlphaIJ_mk]
       rw [localizedMap_mk f {i} lj (canonicalLocalMk f M j x)]
       change X.alphaIJ i j (LocalizedModule.mkLinearMap _ _
@@ -543,7 +543,7 @@ private theorem sectionsGenericCounit_bijective_of_local
     apply (X.alpha i).injective
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
       LocalizedModule.mkLinearMap_apply, LocalizedModule.map_mk,
-      LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, e]
+      LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply, e]
     exact (sectionsCounit S f X).alpha_compatibility i m
   change Function.Bijective
     ((LocalizedModule.map (Submonoid.powers (algebraMap R S (f i)))

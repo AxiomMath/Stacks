@@ -31,7 +31,8 @@ material is being developed by mckoen in two pull requests:
   statements and proofs, on top of mathlib#42757 and mathlib#42759 (both in our pinned Mathlib,
   so their former ports in `Stacks.CategoryTheory.Subobject` are gone) and of the port of the
   `Abelian/Basic` part of #41769 in `StacksCore.CategoryTheory.Abelian.Basic`. It is used for the
-  strict morphisms of filtered objects of Stacks §12.19 (`StacksCore.CategoryTheory.Filtration.Strict`).
+  strict morphisms of filtered objects of Stacks §12.19
+  (`StacksCore.CategoryTheory.Filtration.Strict`).
 * mathlib#41424 (`feat(CategoryTheory/Abelian): subobjects in an abelian category form a
   modular lattice`, open as of 2026-09-15), which is stacked on #41769, derives from it
   `covBy_iff_cokernel_is_simple (hAB : A ≤ B) :
@@ -202,7 +203,7 @@ lemma pullback_mk_eq_kernelSubobject {A : C} (g : A ⟶ Y) [Mono g] :
 
 theorem exists_pullback_eq_self_of_epi [Epi f] (Y' : Subobject Y) :
     («exists» f).obj ((Subobject.pullback f).obj Y') = Y' :=
-  Quotient.inductionOn' Y' (fun _ ↦
+  Quotient.inductionOn Y' (fun _ ↦
     Quotient.sound ⟨asIso ((MonoOver.existsPullbackAdj f).counit.app _)⟩)
 
 theorem pullback_le_pullback_iff_of_epi (Y₁ Y₂ : Subobject Y) [Epi f] :

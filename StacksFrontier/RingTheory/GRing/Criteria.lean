@@ -179,7 +179,7 @@ private lemma geometricallyRegular_includeRight_iff
   let : Algebra k (A ⊗[R] k) :=
     (Algebra.TensorProduct.includeRight (R := R)).toRingHom.toAlgebra
   let e : A ⊗[R] k ≃ₐ[k] k ⊗[R] A :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R A k).toRingEquiv)
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm R A k).toRingEquiv
       (fun _ => rfl)
   exact ⟨fun h => @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ h e,
     fun h => @Algebra.IsGeometricallyRegular.of_algEquiv _ _ _ _ _ _ _ _ h e.symm⟩
@@ -431,7 +431,7 @@ private theorem exists_finiteFree_residueField_algEquiv
   let := hfinite
   let qS := Ideal.map φ q
   let : qS.IsPrime := hq
-  let e : qS.ResidueField ≃ₐ[R] L := AlgEquiv.ofRingEquiv (f := Φ) fun r => by
+  let e : qS.ResidueField ≃ₐ[R] L := AlgEquiv.ofCommutes Φ fun r => by
     have hh := DFunLike.congr_fun hΦ (algebraMap R q.ResidueField r)
     have hg := inducedResidueMap_algebraMap φ q qS hcomap r
     change inducedResidueMap φ q qS hcomap (algebraMap R q.ResidueField r) =
@@ -877,10 +877,9 @@ private theorem isGeometricallyRegular_formalFiber_of_finite_isPurelyInseparable
   let : Algebra K T :=
     (Algebra.TensorProduct.includeRight : K →ₐ[A] T).toRingHom.toAlgebra
   let e : T ≃ₐ[K] K ⊗[A] C :=
-    { (Algebra.TensorProduct.comm A C K).toRingEquiv with
-      commutes' := fun k => by
-        change (Algebra.TensorProduct.comm A C K) (1 ⊗ₜ[A] k) = k ⊗ₜ[A] 1
-        exact Algebra.TensorProduct.comm_tmul A 1 k }
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A C K).toRingEquiv fun k => by
+      change (Algebra.TensorProduct.comm A C K) (1 ⊗ₜ[A] k) = k ⊗ₜ[A] 1
+      exact Algebra.TensorProduct.comm_tmul A 1 k
   constructor
   apply (Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
     K T).mpr
@@ -1013,7 +1012,7 @@ private theorem intermediateField_induction_of_pth_root
       by_cases htop : F = ⊤
       · simpa [htop] using hF
       obtain ⟨x, hx⟩ : ∃ x : L, x ∉ F := by
-        simpa only [eq_top_iff, IsConcreteLE.le_iff, IntermediateField.mem_top,
+        simpa only [eq_top_iff, IsMemLE.le_iff_mem_imp_mem, IntermediateField.mem_top,
           true_implies, not_forall] using htop
       obtain ⟨m, hm⟩ := IsPurelyInseparable.pow_mem F p x
       replace hm : x ^ p ^ m ∈ F := by
@@ -1036,7 +1035,7 @@ private theorem intermediateField_induction_of_pth_root
       let E := IntermediateField.adjoin F {y}
       have hFE : Module.finrank F E ≠ 1 :=
         IntermediateField.bot_eq_top_iff_finrank_eq_one.not.mp <| by
-          simpa [E, eq_top_iff, IsConcreteLE.le_iff,
+          simpa [E, eq_top_iff, IsMemLE.le_iff_mem_imp_mem,
             IntermediateField.mem_bot, Subtype.ext_iff]
             using ⟨y, IntermediateField.subset_adjoin F {y} (by simp), hy⟩
       have hlt : Module.finrank E L < n := by
@@ -1126,7 +1125,7 @@ public theorem
   have : IsRegularRing A := IsRegularRing.of_ringEquiv e.symm.toRingEquiv
   have : IsAdicComplete (maximalIdeal R) R := isAdicComplete_maximalIdeal_mvPowerSeries k n
   let : Algebra R A := (e.symm.toRingHom.comp (algebraMap R S)).toAlgebra
-  let eR : S ≃ₐ[R] A := { e.symm.toRingEquiv with commutes' := fun _ => rfl }
+  let eR : S ≃ₐ[R] A := AlgEquiv.ofCommutes e.symm.toRingEquiv (fun _ => rfl)
   have : Algebra.FiniteType R A := Algebra.FiniteType.of_surjective eR.toAlgHom eR.surjective
   have : CharP A p := charP_of_injective_algebraMap (algebraMap k A).injective p
   have : CharP K p := IsFractionRing.charP_of_isFractionRing A p

@@ -532,7 +532,6 @@ add_to_ega "0 16.1.3" "special case" IsLocalization.AtPrime.orderIsoOfPrime
 add_to_ega "0 16.1.3" "more general" IsLocalization.orderIsoOfPrime
 add_to_ega "0 16.1.3" "dim(A) ≤ sup_m dim(A_m)" Ring.krullDimLE_of_isLocalization_maximal
 add_to_ega "0 16.1.5" "special case" Ring.DimensionLEOne.integralClosure
-add_to_ega "0 16.1.5" "special case" Ring.DimensionLEOne.isIntegralClosure
 add_to_ega "0 16.1.5" "special case" Ring.DimensionLEOne.of_isIntegral
 add_to_ega "0 16.1.7" "Supp(M) ⊆ V(Ann(M))" Module.annihilator_le_of_mem_support
 add_to_ega "0 16.1.7" "partial" Module.mem_support_iff_of_finite

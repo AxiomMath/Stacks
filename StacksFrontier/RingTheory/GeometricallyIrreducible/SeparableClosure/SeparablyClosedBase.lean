@@ -718,7 +718,7 @@ theorem irreducibleSpace_tensor_of_relSepClosed_bot
     -- inner comm as an `Ls`-algebra equiv (rightAlgebra on the left ↔ leftAlgebra on
     -- the right; the underlying `comm` is `Ls`-linear).
     have einner : (K ⊗[F] Ls) ≃ₐ[Ls] (Ls ⊗[F] K) :=
-      AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm F K Ls).toRingEquiv)
+      AlgEquiv.ofCommutes (Algebra.TensorProduct.comm F K Ls).toRingEquiv
         (by intro s; rw [hmap]; simp)
     -- chain: (K⊗[F]Ls)⊗[Ls]L ≃[Ls] L⊗[Ls](K⊗[F]Ls) ≃[Ls] L⊗[Ls](Ls⊗[F]K)
     --        ≃[Ls] L⊗[F]K ≃[F] K⊗[F]L

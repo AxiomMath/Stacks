@@ -284,7 +284,7 @@ private theorem isLocalization_of_stalkIso {A T : CommRingCat.{u}} (z : Spec A)
   have : IsLocalization (show PrimeSpectrum A from z).asIdeal.primeCompl
       (ToType ((Spec A).presheaf.stalk z)) := isLocalization_atPrime_specGermRingHom A z
   exact IsLocalization.isLocalization_of_algEquiv _
-    { e.symm.commRingCatIsoToRingEquiv with commutes' := fun _ => rfl }
+    (AlgEquiv.ofCommutes e.symm.commRingCatIsoToRingEquiv fun _ => rfl)
 
 /-- **`𝒪_X(U) → 𝒪_{X, g' x'}` is the localization at the prime of the point.** The germ map of
 `Spec 𝒪_X(U)` is such a localization, and the comparison at `U` is an isomorphism of

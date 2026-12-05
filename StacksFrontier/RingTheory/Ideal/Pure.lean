@@ -154,7 +154,7 @@ private lemma le_ker_algebraMap_of_forall_exists_eq_mul (A : Type*) [CommRing A]
 /-- If `I` is not contained in the prime `p`, then `I` generates the unit ideal in `R_p`. -/
 private lemma map_atPrime_eq_top_of_not_le {p : Ideal R} [p.IsPrime] (h : ¬ I ≤ p) :
     I.map (algebraMap R (Localization.AtPrime p)) = ⊤ := by
-  obtain ⟨x, hxI, hxp⟩ := IsConcreteLE.not_le_iff_exists.1 h
+  obtain ⟨x, hxI, hxp⟩ := not_le_iff_exists_mem_notMem.1 h
   exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hxI)
     (IsLocalization.map_units _ (⟨x, hxp⟩ : p.primeCompl))
 
@@ -963,7 +963,7 @@ theorem pure_fg_tfae (R : Type*) [CommRing R] (I : Ideal R) :
           apply TensorProduct.ext'
           intro m i
           simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lTensor_tmul,
-            Submodule.coe_subtype, LinearEquiv.coe_coe, LinearMap.zero_apply, hrid,
+            Submodule.coe_subtype, LinearEquiv.coe_toLinearMap, LinearMap.zero_apply, hrid,
             TensorProduct.rid_tmul]
           induction m using Submodule.Quotient.induction_on with
           | H r =>

@@ -976,7 +976,7 @@ theorem IsLocalRing.exists_flat_residueField_algEquiv (R : Type u) [CommRing R]
   have hAM : algebraMap R R' = φ := RingHom.algebraMap_toAlgebra φ
   have hlh : IsLocalHom (algebraMap R R') := hAM ▸ hφ
   refine ⟨R', cR', ‹Algebra R R'›, lR', hlh, ?_, by rw [hAM, hmax],
-    ⟨AlgEquiv.ofRingEquiv (f := σ) fun x => ?_⟩⟩
+    ⟨AlgEquiv.ofCommutes σ fun x => ?_⟩⟩
   · exact hflat
   · exact DFunLike.congr_fun hσ x
 

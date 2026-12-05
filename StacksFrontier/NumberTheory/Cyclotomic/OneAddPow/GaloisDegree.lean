@@ -45,7 +45,7 @@ private theorem unramified_or_trivial_of_separable_reduction
       (Module.finrank K L = p ∧
         ∀ m : Ideal (integralClosure A L), m.IsMaximal →
           ∃ _ : m.LiesOver (IsLocalRing.maximalIdeal A),
-            Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m = 1 ∧
+            m.ramificationIdx A = 1 ∧
               @Algebra.IsSeparable
                 (A ⧸ IsLocalRing.maximalIdeal A)
                 ((integralClosure A L) ⧸ m) _ _
@@ -82,13 +82,10 @@ private theorem unramified_or_trivial_of_separable_reduction
       exact hsep.of_dvd (Polynomial.map_dvd _ hdvd)
     have hunr : Algebra.IsUnramifiedAt A m :=
       IsDiscreteValuationRing.unramified_of_separable_minpoly A K L B m hm0 z hint hgen hsepmin
-    refine ⟨hOver, ?_, ?_⟩
-    · rw [Ideal.ramificationIdx'_eq_ramificationIdx mA m
-        (IsDiscreteValuationRing.not_a_field A)]
-      exact m.ramificationIdx_eq_one A
-    · let : Algebra (Localization.AtPrime mA) (Localization.AtPrime m) :=
-        Localization.AtPrime.algebraOfLiesOver mA m
-      exact (Algebra.isSeparable_residueField_iff).mp inferInstance
+    refine ⟨hOver, m.ramificationIdx_eq_one A, ?_⟩
+    let : Algebra (Localization.AtPrime mA) (Localization.AtPrime m) :=
+      Localization.AtPrime.algebraOfLiesOver mA m
+    exact (Algebra.isSeparable_residueField_iff).mp inferInstance
 
 private theorem monic_cyclotomic_quotient {A : Type*} [CommRing A] [IsDomain A] {p : ℕ}
     [Fact p.Prime] (f : CyclotomicRing p ℤ ℚ →+* A) (P : Polynomial A)

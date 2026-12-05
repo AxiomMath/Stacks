@@ -121,11 +121,7 @@ theorem exists_homotopyEquiv_mappingCone_comp
 
 universe w
 
--- The cone objects of `Stacks.MappingCone.NatIndexed.coneComplex` are
--- `ModuleCat.of R (K.X (n+1) × K.X n)`, so recognizing an element of one as a pair requires
--- unfolding `coneX` and `ModuleCat.of`; the `change` steps in the proofs below rely on that.
 set_option backward.isDefEq.respectTransparency false
-
 open scoped ExteriorAlgebra
 open Preadditive
 
@@ -211,8 +207,6 @@ private theorem coneDS_fst_formula
       ModuleCat.ofHom (LinearMap.snd R (K.X (n + 1 + 1)) (K.X (n + 1))) ≫ g.f (n + 1) := by
   apply ModuleCat.hom_ext
   ext x
-  simp only [ModuleCat.hom_comp, ModuleCat.hom_add, ModuleCat.hom_ofHom,
-    LinearMap.coe_comp, Function.comp_apply, LinearMap.add_apply]
   simp only [coneComplex, ChainComplex.of.d]
   change (coneDSlin K K g n x).1 = _
   rfl
@@ -225,8 +219,6 @@ private theorem coneDS_snd_formula
         K.d (n + 1) n) := by
   apply ModuleCat.hom_ext
   ext x
-  simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_neg,
-    LinearMap.coe_comp, Function.comp_apply, LinearMap.neg_apply]
   simp only [coneComplex, ChainComplex.of.d]
   change (coneDSlin K K g n x).2 = _
   rfl

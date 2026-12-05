@@ -327,7 +327,7 @@ lemma toPushforwardPresheafOfSets_comp_eq_iff
               (W := (Opens.map g).obj V) (V := V) (fun z ↦ z.property) s) =
           φ.app (op V) s := by
   refine ⟨by rintro rfl V s; rfl, fun h ↦ ?_⟩
-  ext V s
+  ext ⟨V⟩ s
   exact h V s
 
 /-- **`mapOut` solves the mapping-out problem**: its composite with the unit is `φ`. -/

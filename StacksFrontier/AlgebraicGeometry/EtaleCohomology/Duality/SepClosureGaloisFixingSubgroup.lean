@@ -119,7 +119,7 @@ theorem exists_sepClosureRingEquiv_eq_algebraMap {e : L} (he : e ∈ E) :
 
 /-- The `F`-automorphism of `L` induced by a `κ`-automorphism of `κ^{sep}`. -/
 def sepClosureAutToGalAux (σ : Gal(separableClosure κ Ω/κ)) : Gal(L/F) :=
-  AlgEquiv.ofRingEquiv (f := (sepClosureRingEquiv E hE).trans
+  AlgEquiv.ofCommutes ((sepClosureRingEquiv E hE).trans
       (σ.toRingEquiv.trans (sepClosureRingEquiv E hE).symm)) (fun f => by
     obtain ⟨c, hc⟩ := exists_sepClosureRingEquiv_eq_algebraMap E hE (E.algebraMap_mem f)
     change (sepClosureRingEquiv E hE).symm (σ (sepClosureRingEquiv E hE (algebraMap F L f))) = _
@@ -166,7 +166,7 @@ theorem sepClosureAutToGal_injective : Function.Injective (sepClosureAutToGal E 
 /-- The `κ`-automorphism of `κ^{sep}` induced by an element of `Gal(L/F)` fixing `E`. -/
 def sepClosureAutOfFixing (g : Gal(L/F)) (hg : ∀ e ∈ E, g e = e) :
     Gal(separableClosure κ Ω / κ) :=
-  AlgEquiv.ofRingEquiv (f := (sepClosureRingEquiv E hE).symm.trans
+  AlgEquiv.ofCommutes ((sepClosureRingEquiv E hE).symm.trans
       (g.toRingEquiv.trans (sepClosureRingEquiv E hE))) (fun c => by
     obtain ⟨e, he, hec⟩ := (hE (algebraMap κ Ω c)).1 ⟨c, rfl⟩
     have h1 : sepClosureRingEquiv E hE e = algebraMap κ (separableClosure κ Ω) c :=

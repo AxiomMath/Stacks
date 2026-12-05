@@ -56,7 +56,7 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
     (htame : IsDiscreteValuationRing.IsTamelyRamifiedWithRespectTo O K L)
     (hue : IsUnit (e : ResidueField O))
     (hdiv : ∀ m : Ideal (integralClosure O L), m.IsMaximal → m.LiesOver (maximalIdeal O) →
-      Ideal.ramificationIdx' (maximalIdeal O) m ∣ e)
+      m.ramificationIdx O ∣ e)
     (B : Type u) [CommRing B] [IsDomain B] [Algebra (Localization.Away φ) B]
     [Algebra.IsIntegral (Localization.Away φ) B] [Algebra B L] [IsFractionRing B L]
     (hBL : ∀ a : A, algebraMap B L (algebraMap _ B (algebraMap A (Localization.Away φ) a)) =

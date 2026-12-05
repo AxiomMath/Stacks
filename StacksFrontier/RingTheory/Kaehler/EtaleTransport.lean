@@ -102,7 +102,7 @@ theorem etaleTransport_D [Algebra.FormallyUnramified R₁ R₂] [Algebra.Formall
         (_root_.KaehlerDifferential.D R₂ A₂ (algebraMap A₁ A₂ y)) =
       _root_.KaehlerDifferential.D R₁ A₂ (algebraMap A₁ A₂ y) := by
     rw [LinearEquiv.symm_apply_eq, baseEquiv_D]
-  rw [etaleTransport, LinearMap.comp_apply, LinearEquiv.coe_coe, hsymm,
+  rw [etaleTransport, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hsymm,
     ← _root_.KaehlerDifferential.map_D R₁ R₁ A₁ A₂ y]
   exact (_root_.KaehlerDifferential.isBaseChange_of_formallyEtale R₁ A₁ A₂).lift_eq θ _
 

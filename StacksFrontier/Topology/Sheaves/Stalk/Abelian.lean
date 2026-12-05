@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Topology.Sheaves.Stalks
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Group.Ext
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Interval.Basic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic

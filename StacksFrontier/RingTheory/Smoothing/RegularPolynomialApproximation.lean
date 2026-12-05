@@ -212,7 +212,7 @@ theorem not_isTranscendentalSeparable_adjoin_of_not_finiteDimensional (k K : Typ
   have hfd : FiniteDimensional k (adjoin k S) :=
     IntermediateField.finiteDimensional_adjoin fun x _ => IsPurelyInseparable.isIntegral' k x
   rw [eq_top_of_isPurelyInseparable_of_isTranscendentalSeparable k K p (adjoin k S)] at hfd
-  exact hinf IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  exact hinf (IntermediateField.topEquiv (F := k) (E := K)).toLinearEquiv.finiteDimensional
 
 /-- The same obstruction for an arbitrary base that is essentially of finite type over `k`, not
 only for a localized polynomial ring: if `K/k` is purely inseparable and infinite, then `K` is

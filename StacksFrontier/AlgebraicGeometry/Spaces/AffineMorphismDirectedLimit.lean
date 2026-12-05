@@ -73,7 +73,7 @@ theorem exists_directed_limit_isFinitePresentation_of_isAffineHom
   obtain ⟨I, hI, hne, hdir, D, t, ht, hD⟩ :=
     exists_directed_isFinitePresentation_algebra_of_isQuasiCompactSpace Ya hYqc hYqs _ hA
   let _ := hI
-  have : IsFiltered I := isFiltered_of_directed_le_nonempty I
+  have : IsFiltered I := inferInstance
   have : IsConnected I := IsFiltered.isConnected I
   have := isIso_toRelativeSpecPoints B S hS (f := fa) hf
   let P : I → AffineOver B S hS Ya := fun i =>

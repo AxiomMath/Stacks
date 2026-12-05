@@ -38,11 +38,7 @@ The proofs use `CategoryTheory.Equivalence.essSurj_functor` (Stacks 02C3) and
 
 @[expose] public section
 
--- The fibre inclusion and the induced fibre functor are semireducible, so the endpoints of the
--- composites below agree only once they unfold; relaxing the transparency restriction is what lets
--- `rw`, `simp` and instance search see through them.
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -163,6 +159,9 @@ private theorem faithful_of_forall_fiber (p : S ⥤ C) (p' : S' ⥤ C) (hp : p.I
   rw [← hα₁fac, ← hα₂fac,
     map_injective_of_fiber_faithful q p' G rfl (q.obj x) (hfib (q.obj x)) α₁ α₂ hGα]
 
+-- The fibre inclusion and the induced fibre functor are semireducible, so the endpoints of the
+-- composites in the declarations marked with this option agree only once they unfold; relaxing the
+-- transparency restriction is what lets `rw`, `simp` and instance search see through them.
 /-- If `G` is full then each induced fibre functor is full: the `G`-preimage of a
 morphism of the fibre of `p'` lies over the identity of `U`, because its image under `p` is its
 image under `p'` after `G`. -/

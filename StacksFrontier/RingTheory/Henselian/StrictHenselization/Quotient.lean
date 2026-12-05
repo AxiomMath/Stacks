@@ -71,7 +71,7 @@ the statement are local by this lemma, `I` being proper because `I ≤ 𝔪`, an
 *A quotient square is a pushout square*:
 `Stacks.Henselian.isPushout_quotient_map` says that `R/I → S/IS` is the
 base change of `R → R/I` along `R → S`, i.e. `S ⊗_R R/I = S/IS`. It is deduced from
-`Ideal.qoutMapEquivTensorQout`, which is the same isomorphism of `S`-modules, by
+`Ideal.quotMapEquivTensorQuot`, which is the same isomorphism of `S`-modules, by
 `Algebra.IsPushout.symm`.
 
 ## References

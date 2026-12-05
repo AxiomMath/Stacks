@@ -328,11 +328,10 @@ theorem isLocalization_regularSections_meromorphicFunctionSheaf_obj
   let jalg : Localization (regularSections B S hS X.obj U) ≃ₐ[
       (structurePresheaf B S hS X.obj).obj (op U)]
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U)) :=
-    { j.commRingCatIsoToRingEquiv with
-      commutes' := fun r =>
-        (congrArg (fun k : (structurePresheaf B S hS X.obj).obj (op U) ⟶
-            (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U) => k.hom r)
-          (toLocalizationSheaf_app (regularSubpresheaf B S hS X) (op U))).symm }
+    AlgEquiv.ofCommutes j.commRingCatIsoToRingEquiv fun r =>
+      (congrArg (fun k : (structurePresheaf B S hS X.obj).obj (op U) ⟶
+          (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U) => k.hom r)
+        (toLocalizationSheaf_app (regularSubpresheaf B S hS X) (op U))).symm
   exact (IsLocalization.isLocalization_iff_of_algEquiv (regularSections B S hS X.obj U) jalg).mp
     inferInstance
 

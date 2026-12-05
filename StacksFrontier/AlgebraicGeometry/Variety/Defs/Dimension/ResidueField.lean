@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.NoetherianFibre
 public import StacksFrontier.RingTheory.KrullDimension.Defs
 
@@ -155,16 +156,15 @@ theorem trdeg_residueField_of_surjectiveOnStalks
     rw [← Scheme.residue_residueFieldMap i y] at h
     exact Function.Surjective.of_comp (g := (X.residue (i y)).hom) h
   let e : X.residueField (i y) ≃ₐ[k] Y.residueField y :=
-    { RingEquiv.ofBijective (i.residueFieldMap y).hom
-        ⟨(i.residueFieldMap y).hom.injective, hs⟩ with
-      commutes' := fun a ↦ by
-        have := congrArg CommRingCat.Hom.hom (comp_Γevaluation_comp_residueFieldMap i y
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
-        change (i.residueFieldMap y).hom
-          (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom a) =
-          ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom a
-        rw [Scheme.Hom.comp_appTop]
-        exact congr($this a) }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (i.residueFieldMap y).hom
+        ⟨(i.residueFieldMap y).hom.injective, hs⟩) fun a ↦ by
+      have := congrArg CommRingCat.Hom.hom (comp_Γevaluation_comp_residueFieldMap i y
+        ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
+      change (i.residueFieldMap y).hom
+        (((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (i y)).hom a) =
+        ((Scheme.ΓSpecIso (.of k)).inv ≫ (i ≫ f).appTop ≫ Y.Γevaluation y).hom a
+      rw [Scheme.Hom.comp_appTop]
+      exact congr($this a)
   exact e.trdeg_eq
 
 /-- On an affine open neighbourhood of `x`, the Krull dimension of the stalk at `x` is the

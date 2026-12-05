@@ -704,7 +704,7 @@ theorem existsUnique_ringHom_to_henselian_of_etale
     have root_unique : ∀ a₁ a₂ : Sh, pres.P.HasMap a₁ → pres.P.HasMap a₂ →
         a₂ - a₁ ∈ maximalIdeal Sh → a₁ = a₂ := by
       intro a₁ a₂ h1 h2 hcong
-      obtain ⟨k, hk⟩ := (pres.P.f.map (algebraMap R Sh)).binomExpansion a₁ (a₂ - a₁)
+      obtain ⟨k, hk⟩ := (pres.P.f.map (algebraMap R Sh)).binom_expansion a₁ (a₂ - a₁)
       have hadd : a₁ + (a₂ - a₁) = a₂ := by ring
       simp only [hadd, Polynomial.eval_map_algebraMap, Polynomial.derivative_map, h1.1, h2.1,
         zero_add] at hk

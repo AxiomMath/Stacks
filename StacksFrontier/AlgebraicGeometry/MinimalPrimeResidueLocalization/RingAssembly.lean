@@ -107,7 +107,7 @@ public noncomputable def algEquivIntegralClosureOfIsLocalization
   have hext : ψ.toAlgHom.toRingHom.comp (algebraMap Aₘ T)
       = algebraMap Aₘ ↥(integralClosure Aₘ (minimalPrimeResidueFieldProduct Aₘ)) :=
     IsLocalization.ringHom_ext M (RingHom.ext hcomm)
-  exact AlgEquiv.ofRingEquiv (f := ψ.toRingEquiv) fun b ↦ DFunLike.congr_fun hext b
+  exact AlgEquiv.ofCommutes ψ.toRingEquiv fun b ↦ DFunLike.congr_fun hext b
 
 end Stacks.MinimalPrimeResidueLocalization
 

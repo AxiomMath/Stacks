@@ -32,8 +32,8 @@ variable {K : Type*} [Field K] (ι : K →+* ℂ)
 public theorem norm_map_trace_pow_le_of_forall_isRoot {a : ℕ} (A : Matrix (Fin a) (Fin a) K)
     {R : ℝ} (hR : 0 ≤ R) (hA : ∀ z : ℂ, (A.charpoly.map ι).IsRoot z → ‖z‖ ≤ R) (n : ℕ) :
     ‖ι (A ^ n).trace‖ ≤ a * R ^ n := by
-  rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_pow, map_trace_pow_eq_sum_roots_map_pow,
-    Matrix.charpoly_toLin']
+  rw [← Matrix.trace_mulVecLin_eq, Matrix.mulVecLin_pow, map_trace_pow_eq_sum_roots_map_pow,
+    Matrix.charpoly_mulVecLin]
   refine (norm_multiset_sum_le _).trans ?_
   rw [Multiset.map_map]
   have hle : ∀ z ∈ (A.charpoly.map ι).roots, ‖(z ^ n : ℂ)‖ ≤ R ^ n := fun z hz => by
@@ -70,9 +70,9 @@ public theorem norm_le_mul_of_isRoot_charpoly_kroneckerMonoidHom {a b : ℕ}
   have hbig : (fun n : ℕ => ((M.charpoly.map ι).roots.map (· ^ n)).sum - (0 : Multiset ℂ).sum)
       =O[atTop] fun n => (R * S) ^ n := by
     refine IsBigO.of_bound ((a : ℝ) * b) (Eventually.of_forall fun n => ?_)
-    rw [Multiset.sum_zero, sub_zero, ← Matrix.charpoly_toLin', ← map_trace_pow_eq_sum_roots_map_pow,
-      ← Matrix.toLin'_pow, Matrix.trace_toLin'_eq, htr, map_mul, norm_mul, Real.norm_eq_abs,
-      abs_of_nonneg (pow_nonneg (mul_nonneg hR hS) n), mul_pow]
+    rw [Multiset.sum_zero, sub_zero, ← Matrix.charpoly_mulVecLin,
+      ← map_trace_pow_eq_sum_roots_map_pow, ← Matrix.mulVecLin_pow, Matrix.trace_mulVecLin_eq, htr,
+      map_mul, norm_mul, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg (mul_nonneg hR hS) n), mul_pow]
     calc ‖ι (A ^ n).trace‖ * ‖ι (B ^ n).trace‖ ≤ (a * R ^ n) * (b * S ^ n) :=
           mul_le_mul (norm_map_trace_pow_le_of_forall_isRoot ι A hR hA n)
             (norm_map_trace_pow_le_of_forall_isRoot ι B hS hB n) (norm_nonneg _)

@@ -9,7 +9,7 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.ToTen
 `Stacks.SheafOfModules.toTensorNatTrans` is stated for
 `Stacks.SheafOfModules.derivedTensorBifunctor`.  The canonical derived tensor product
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct` is that construction made opaque
-(`irreducible_def`), so the map is transported here along its defining equation
+(`@[no_expose]`), so the map is transported here along its defining equation
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct_def`, together with its commutation with the
 shifts and its invertibility at a K-flat complex.
 

@@ -152,12 +152,12 @@ public theorem norm_eq_of_isRoot_charpoly_pullback_frobenius
   change ((((σ (etaleFundamentalGroupMap g x₀ (geometricFrobeniusFamily f₀ x₀ y)) :
     GL (Fin m) E) : Matrix (Fin m) (Fin m) E).charpoly.map ι').IsRoot z) at hz
   rw [hh, map_mul, map_mul, map_inv, charpoly_conj_val, map_pow, Units.val_pow_eq_pow_val,
-    ← Matrix.charpoly_toLin', Matrix.toLin'_pow] at hz
+    ← Matrix.charpoly_mulVecLin, Matrix.mulVecLin_pow] at hz
   have := finite_residueField f₀ y.val y.property
   have := finite_residueField f (g.base y.val) hy
   obtain ⟨v, hv, rfl⟩ := exists_isRoot_charpoly_map_pow_eq ι' _
     (residueFieldMapDegree_ne_zero g y) hz
-  rw [Matrix.charpoly_toLin'] at hv
+  rw [Matrix.charpoly_mulVecLin] at hv
   have hvn := hpure ⟨g.base y.val, hy⟩ v hv
   have key : ∀ Q D r : ℕ, (((Q : ℕ) : ℝ) ^ (((D : ℤ) * β : ℝ) / 2)) ^ r =
       (((Q ^ (D * r) : ℕ)) : ℝ) ^ ((β : ℝ) / 2) := by

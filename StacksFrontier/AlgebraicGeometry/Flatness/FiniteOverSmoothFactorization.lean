@@ -93,7 +93,7 @@ theorem purelyTranscendental_of_ringEquiv {k k' K K' : Type*}
   let _ := h
   let _ : Algebra k K' := ((E : K →+* K').comp (algebraMap k K)).toAlgebra
   exact purelyTranscendental_of_ringEquiv_base e he
-    (AlgEquiv.purelyTranscendental (AlgEquiv.ofRingEquiv (f := E) (fun _ => rfl)))
+    (AlgEquiv.purelyTranscendental (AlgEquiv.ofCommutes E (fun _ => rfl)))
 
 /-! ### The residue field of a point of an affine scheme -/
 

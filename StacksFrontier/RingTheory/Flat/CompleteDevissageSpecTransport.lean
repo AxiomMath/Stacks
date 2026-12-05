@@ -63,7 +63,7 @@ and `Module.NonemptyCompleteDevissageAt` as wholes rather than as a family of fi
 to be reassembled by the consumer. Nothing forces that choice from the outside, but it is much
 the cheaper one here: the stage types `A i`, `B i`, `M i`, the maps `toLeft i`, `toRight i` and
 the maps `alpha i` are *literally* the old ones, because only the `R`-algebra structures change
-and `AlgHom.mk f h |>.toRingHom` is `f`. So twelve of the eighteen fields of
+and the `toRingHom` of `{ f with commutes' := h }` is `f`. So twelve of the eighteen fields of
 `Module.CompleteDevissage` and eight of the twelve of `Module.NonemptyCompleteDevissageAt` are
 discharged by `D.field`, and a field-wise formulation would have to restate each of them against
 a hypothetical reassembled structure, with the `Module.compHom` instances of `alpha` and
@@ -570,10 +570,11 @@ maps `alpha i` are literally the old ones, only the `R'`-algebra structures bein
   letI modB : ∀ i, Module (D.B i) (D.M i) :=
     fun i => Module.compHom (D.M i) (D.toLeft i).toRingHom
   let toA0' : S' →ₐ[R'] D.A 0 :=
-    AlgHom.mk (D.toA₀.toRingHom.comp eS.symm.toRingHom) (fun y => by
-      change D.toA₀ (eS.symm (algebraMap R' S' y)) = algebraMap R' (D.A 0) y
-      rw [hSinv y, hAmap]
-      exact D.toA₀.commutes _)
+    { D.toA₀.toRingHom.comp eS.symm.toRingHom with
+      commutes' := fun y => by
+        change D.toA₀ (eS.symm (algebraMap R' S' y)) = algebraMap R' (D.A 0) y
+        rw [hSinv y, hAmap]
+        exact D.toA₀.commutes _ }
   letI mod0D : Module S (D.M 0) := Module.compHom (D.M 0) D.toA₀.toRingHom
   letI mod0 : Module S' (D.M 0) := Module.compHom (D.M 0) toA0'.toRingHom
   have hmapr : ∀ {A : Type u} [CommRing A] (f : R →+* A),
@@ -593,12 +594,16 @@ maps `alpha i` are literally the old ones, only the `R'`-algebra structures bein
       addCommGroupM := D.addCommGroupM
       moduleAM := D.moduleAM
       toA₀ := toA0'
-      toLeft := fun i => AlgHom.mk (D.toLeft i).toRingHom (fun y => by
-        rw [hAmap, hBmap]
-        exact (D.toLeft i).commutes _)
-      toRight := fun i => AlgHom.mk (D.toRight i).toRingHom (fun y => by
-        rw [hAmap, hBmap]
-        exact (D.toRight i).commutes _)
+      toLeft := fun i =>
+        { (D.toLeft i).toRingHom with
+          commutes' := fun y => by
+            rw [hAmap, hBmap]
+            exact (D.toLeft i).commutes _ }
+      toRight := fun i =>
+        { (D.toRight i).toRingHom with
+          commutes' := fun y => by
+            rw [hAmap, hBmap]
+            exact (D.toRight i).commutes _ }
       multiplicity := D.multiplicity
       alpha := D.alpha
       finiteM := D.finiteM

@@ -59,7 +59,7 @@ def eulerLinearMap : T →ₗ[R] T :=
 
 /-- The Euler operator acts on `T_n` as multiplication by `n`. -/
 theorem eulerLinearMap_of_mem {n : ℕ} {a : T} (h : a ∈ gr n) : eulerLinearMap gr a = n • a := by
-  rw [eulerLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [eulerLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     DirectSum.decomposeLinearEquiv_apply, DirectSum.decompose_of_mem gr h,
     ← DirectSum.lof_eq_of R, DirectSum.toModule_lof]
   rfl
@@ -262,7 +262,7 @@ def homotopyMap (p : ℕ) : ⋀[T]^(p + 1) (Ω[T⁄R]) →ₗ[R] ⋀[T]^p (Ω[T�
 theorem homotopyMap_of_mem (p w : ℕ) {x : ⋀[T]^(p + 1) (Ω[T⁄R])}
     (hx : x ∈ gradedDifferentialFormComponent gr (p + 1) w) :
     homotopyMap gr p x = algebraMap ℚ T (w : ℚ)⁻¹ • eulerContraction gr p x := by
-  rw [homotopyMap, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [homotopyMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     formsDecomposition_symm_of_mem gr (p + 1) w hx, ← DirectSum.lof_eq_of R,
     DirectSum.toModule_lof]
   rfl

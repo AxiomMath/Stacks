@@ -282,7 +282,7 @@ theorem compositionInt_toPoint (hΔ : Δ.IsoInvariant) [IsProper sX] {a b : ℕ}
   apply eq_of_heq
   simp only [compositionInt, compositionCycle, pullbackCycle, LinearMap.compr₂_apply,
     LinearMap.compl₁₂_apply, LinearMap.compl₂_apply, AddMonoidHom.coe_toIntLinearMap,
-    LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   have hB := flatPullbackChow_heq_chowPushforwardOfIso_inv (fieldChowSituation k)
     (tripleBase sX' sX (𝟙 _)) (prodBase sX' sX) (pr₁₂ sX' sX (𝟙 _)) (pr₁₂_comp_prodBase _ _ _)
     (relativeDimension_pr₁₂ k sX' sX (𝟙 _) (relativeDimension_identity _)) ((b : ℤ) - s)
@@ -405,7 +405,7 @@ theorem compositionInt_fromPoint (hΔ : Δ.IsoInvariant) (hΔs : Δ.IsSymmetric)
   apply eq_of_heq
   simp only [compositionInt, compositionCycle, pushforwardCycle, LinearMap.compr₂_apply,
     LinearMap.compl₁₂_apply, LinearMap.compl₂_apply, AddMonoidHom.coe_toIntLinearMap,
-    LinearEquiv.coe_coe, AddEquiv.coe_toIntLinearEquiv]
+    LinearEquiv.coe_toLinearMap, AddEquiv.coe_toIntLinearEquiv]
   have hB := flatPullbackChow_heq_chowPushforwardOfIso_inv (fieldChowSituation k)
     (tripleBase (𝟙 _) sX sY) (prodBase sX sY) (pr₂₃ (𝟙 _) sX sY) (pr₂₃_comp_prodBase _ _ _)
     (relativeDimension_pr₂₃ k (𝟙 _) sX sY (relativeDimension_identity _)) ((b : ℤ) - s)

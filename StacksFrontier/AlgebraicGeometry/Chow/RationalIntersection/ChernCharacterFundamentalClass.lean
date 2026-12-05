@@ -153,13 +153,7 @@ theorem cohomologySupportedOn_of_iso_single (F : X.Modules) (T : Set X)
           ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app F)))
       rw [AddCommGrpCat.isZero_iff_subsingleton]
       exact subsingleton_of_forall_eq 0 fun a => by_contra fun ha => hy (hF ⟨a, ha⟩)
-    · let _ : HasZeroMorphisms (TopCat.Presheaf AddCommGrpCat.{u} X) :=
-        inferInstanceAs (HasZeroMorphisms ((TopologicalSpace.Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}))
-      have : (ExtensionByZeroModules.toAb X.ringCatSheaf).PreservesZeroMorphisms := by
-        change (_root_.SheafOfModules.forget X.ringCatSheaf ⋙
-          PresheafOfModules.toPresheaf X.ringCatSheaf.obj).PreservesZeroMorphisms
-        infer_instance
-      refine Functor.map_isZero _ (Functor.map_isZero (ExtensionByZeroModules.toAb _) ?_)
+    · refine Functor.map_isZero _ (Functor.map_isZero (ExtensionByZeroModules.toAb _) ?_)
       refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor _ n).mapIso
         ((DerivedCategory.singleFunctorIsoCompQ _ 0).app _))
       refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctorFactors _ n).app _)
@@ -416,10 +410,10 @@ theorem bijective_liftBaseChange_coherentChernCharacterCapFundamentalClass_iff :
     induction x using TensorProduct.inductionOn with
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul r a =>
-      rw [LinearMap.liftBaseChange_tmul, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      rw [LinearMap.liftBaseChange_tmul, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.baseChange_tmul, rationalChernCharacterCapFundamentalClass_tmul]
       rfl
-  rw [h, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  rw [h, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact Function.Bijective.of_comp_iff _ e.bijective
 
 /-- **Condition (1) of the proof of Stacks 0FEW for `α ↦ ch(α) ∩ [X]`.** Let `X` be a regular

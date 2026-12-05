@@ -185,7 +185,7 @@ def cochainMapOfGraded (l : M.M →ₗ[R] N.M)
   CochainComplex.ofHom (fun n => ModuleCat.ofHom (gradedOfLinear l hmem n)) (fun n => by
     simp only [toCochainComplex_d]
     ext x
-    exact Subtype.ext (hd (x : M.grading n).val).symm)
+    exact Subtype.ext (hd (x : M.grading n).val))
 
 /- The underlying cochain complex, its differential and the two componentwise constructions are
 made locally reducible: the comparisons below are between a construction on `M.grading n` and

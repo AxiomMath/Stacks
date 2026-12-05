@@ -135,7 +135,7 @@ def cechModuleMap (φ : I ⟶ J) : cechModuleComplex V U hU I ⟶ cechModuleComp
   CochainComplex.ofHom (cochainModuleMap V U hU φ) fun p => by
     rw [cechModuleComplex_d, cechModuleComplex_d]
     ext s
-    exact (Stacks.Cech.cochainMap_cechD (X := TopCat.of X) U (abSectionsMap φ) p s).symm
+    exact Stacks.Cech.cochainMap_cechD (X := TopCat.of X) U (abSectionsMap φ) p s
 
 /-- The degree-`p` component of `cechModuleMap`. -/
 @[simp]
@@ -158,7 +158,7 @@ def alternatingModuleMap (φ : I ⟶ J) :
     rw [alternatingModuleComplex_d, alternatingModuleComplex_d]
     ext s
     exact Subtype.ext
-      (Stacks.Cech.cochainMap_cechD (X := TopCat.of X) U (abSectionsMap φ) p s.val).symm
+      (Stacks.Cech.cochainMap_cechD (X := TopCat.of X) U (abSectionsMap φ) p s.val)
 
 /-- The inclusion of the alternating Čech complex is natural in the sheaf of modules. -/
 theorem alternatingModuleInclusion_naturality (φ : I ⟶ J) :
@@ -248,7 +248,7 @@ def orderedModuleMap (φ : I ⟶ J) :
   CochainComplex.ofHom (ordCochainModuleMap V U hU φ) fun p => by
     rw [orderedModuleComplex_d, orderedModuleComplex_d]
     ext s
-    exact funext fun i => (ordD_app U (abSectionsMap φ) p s i).symm
+    exact funext fun i => ordD_app U (abSectionsMap φ) p s i
 
 /-- The degree-`p` component of `orderedModuleMap`. -/
 @[simp]

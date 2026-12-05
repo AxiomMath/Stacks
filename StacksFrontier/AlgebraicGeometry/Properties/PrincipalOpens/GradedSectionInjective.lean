@@ -622,9 +622,9 @@ private theorem exists_global_section_of_compatible_cover
     le_antisymm (leOfHom (terminal.from (⊤ : Opens X.toRingedSpace.toPresheafedSpace))) le_top
   have htop : iSup V = ⊤_ (Opens X.toRingedSpace.toPresheafedSpace) := hsup.trans hterm
   obtain ⟨b, hb, _⟩ := TopCat.Presheaf.IsSheaf.isSheafUniqueGluing M.isSheaf V a ha
-  have hb' : ∀ i, M.val.presheaf.map (Opens.leSupr V i).op b = a i := hb
+  have hb' : ∀ i, M.val.presheaf.map (Opens.leISup V i).op b = a i := hb
   refine ⟨M.val.presheaf.map (eqToHom htop.symm).op b, fun i => ?_⟩
-  have hcomp : (eqToHom htop.symm).op ≫ (terminal.from (V i)).op = (Opens.leSupr V i).op :=
+  have hcomp : (eqToHom htop.symm).op ≫ (terminal.from (V i)).op = (Opens.leISup V i).op :=
     Subsingleton.elim _ _
   change M.val.presheaf.map (terminal.from (V i)).op
       (M.val.presheaf.map (eqToHom htop.symm).op b) = a i

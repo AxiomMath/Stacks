@@ -39,9 +39,6 @@ over `𝒮` able to compare a category over `𝒮` with a universe lift of it, w
 
 @[expose] public section
 
--- Needed for the reducibility of `BasedFunctor.comp` in the strongly-cartesian transports below.
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -122,6 +119,8 @@ theorem BasedCategory.Equivalence.isStronglyCartesian_map
     𝒴.p.IsStronglyCartesian f (e.functor.map φ) :=
   e.equiv.isStronglyCartesian_map_functor 𝒴.p e.functor.w f φ inferInstance
 
+-- Needed for the reducibility of `BasedFunctor.comp` in the strongly-cartesian transport below.
+set_option backward.isDefEq.respectTransparency false in
 /-- Fibredness transports along an equivalence over `𝒮`: if `𝒳.p` is a fibred category and
 `𝒳` is equivalent to `𝒴` over `𝒮`, then `𝒴.p` is a fibred category.
 

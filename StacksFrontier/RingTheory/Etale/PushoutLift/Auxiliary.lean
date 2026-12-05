@@ -73,7 +73,7 @@ def piBoolEquiv : (∀ b, boolFam S T b) ≃ₐ[R] S × T where
   right_inv p := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-- A product of two formally étale algebras is formally étale. -/
 theorem formallyEtale_prod [Algebra.FormallyEtale R S] [Algebra.FormallyEtale R T] :

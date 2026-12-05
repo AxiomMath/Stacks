@@ -301,7 +301,7 @@ theorem nonempty_upperShriekFunctor_obj_iso_derivedExtensionScalars_tensor_of_lc
   let : Module p.Poly B := Module.compHom B p.toRingHom
   exact (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution B).mpr
     (Algebra.Perfect.exists_finite_projective_resolution
-      (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes) p.surjective)
+      { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes } p.surjective)
 
 /-! ### The three cases -/
 

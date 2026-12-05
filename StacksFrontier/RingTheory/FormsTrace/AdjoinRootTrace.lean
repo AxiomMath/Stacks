@@ -374,7 +374,7 @@ theorem isBaseChange_of_basis (b : Module.Basis ι R M) (b' : Module.Basis ι S 
       R).comp (TensorProduct.mk R S M 1)) = g :=
     b.ext fun i => by
       simp only [LinearMap.comp_apply, TensorProduct.mk_apply, LinearMap.restrictScalars_apply,
-        LinearEquiv.coe_coe, ← Algebra.TensorProduct.basis_apply, Module.Basis.equiv_apply,
+        LinearEquiv.coe_toLinearMap, ← Algebra.TensorProduct.basis_apply, Module.Basis.equiv_apply,
         Equiv.refl_apply, hg]
   exact LinearMap.congr_fun this x
 

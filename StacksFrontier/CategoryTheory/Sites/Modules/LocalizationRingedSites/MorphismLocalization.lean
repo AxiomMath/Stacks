@@ -6,7 +6,6 @@ public import Mathlib.Combinatorics.Quiver.ReflQuiver
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-!
 # Localization of morphisms of ringed sites
 

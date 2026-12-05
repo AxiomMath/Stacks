@@ -516,7 +516,7 @@ def doubleComplexMap : W.doubleComplex ⟶ W'.doubleComplex :=
   CochainComplex.ofHom (fun a => F.columnMap a) (fun a => by
     rw [W.doubleComplex_d, W'.doubleComplex_d]
     exact NatTrans.ext (funext fun n =>
-      AddCommGrpCat.ext fun x => F.degreeDifferential_tensorApp n.len a x))
+      AddCommGrpCat.ext fun x => (F.degreeDifferential_tensorApp n.len a x).symm))
 
 /-- The exterior degree `a` of the induced morphism of double complexes is the induced morphism
 of the columns. -/

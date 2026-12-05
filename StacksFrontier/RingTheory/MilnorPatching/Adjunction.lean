@@ -48,7 +48,6 @@ namespace MilnorPatching
 open scoped TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The tensor `1 ⊗ r • l` is the tensor `f r ⊗ l`. -/
 private lemma one_tmul_smul_eq {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (r : R)
     {L : Type*} [AddCommGroup L] [Module R L] (l : L) :

@@ -776,7 +776,7 @@ private def twoQuotientMap {R : Type*} [CommRing R] (I J : Ideal R) :
 private lemma twoQuotientMap_surjective {R : Type*} [CommRing R] (I J : Ideal R) :
     Function.Surjective (twoQuotientMap I J) := by
   rintro ⟨x, y⟩
-  refine Quotient.inductionOn' x fun a => Quotient.inductionOn' y fun b => ?_
+  refine Quotient.inductionOn x fun a => Quotient.inductionOn y fun b => ?_
   exact ⟨![a, b], rfl⟩
 
 private lemma ker_twoQuotientMap {R : Type*} [CommRing R] (I J : Ideal R) :

@@ -12,6 +12,7 @@ public import Mathlib.CategoryTheory.Adjunction.Evaluation
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 public import Mathlib.CategoryTheory.Presentable.OrthogonalReflection
 public import Mathlib.CategoryTheory.Presentable.Presheaf
+public import Mathlib.CategoryTheory.Presentable.StrongGenerator
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Order.CompletePartialOrder
 import StacksCore.Tactic.EgaSgaAttribute
@@ -519,7 +520,6 @@ theorem addCommGrpCat_isCardinalLocallyPresentable_forall
 theorem addCommGrpCat_isCardinalLocallyPresentable :
     ∃ (κ : Cardinal.{u}) (_ : Fact κ.IsRegular),
       IsCardinalLocallyPresentable AddCommGrpCat.{u} κ := by
-  have : Fact (Cardinal.aleph0.{u}).IsRegular := ⟨Cardinal.isRegular_aleph0⟩
   exact ⟨Cardinal.aleph0.{u}, ⟨Cardinal.isRegular_aleph0⟩,
     addCommGrpCat_isCardinalLocallyPresentable_forall Cardinal.aleph0.{u}⟩
 
@@ -610,7 +610,6 @@ theorem exists_regular_isCardinalPresentable_endpoints
     ∃ (κ : Cardinal.{u}) (_ : Fact κ.IsRegular),
       ∀ ⦃X Y : Cᵒᵖ ⥤ AddCommGrpCat.{u}⦄ (f : X ⟶ Y), W₀ f →
         IsCardinalPresentable X κ ∧ IsCardinalPresentable Y κ := by
-  have : Fact (Cardinal.aleph0.{u}).IsRegular := ⟨Cardinal.isRegular_aleph0⟩
   have : IsCardinalLocallyPresentable AddCommGrpCat.{u} Cardinal.aleph0.{u} :=
     addCommGrpCat_isCardinalLocallyPresentable_forall Cardinal.aleph0.{u}
   have : IsCardinalLocallyPresentable (Cᵒᵖ ⥤ AddCommGrpCat.{u}) Cardinal.aleph0.{u} :=

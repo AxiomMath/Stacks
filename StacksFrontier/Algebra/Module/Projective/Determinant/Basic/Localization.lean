@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.Algebra.Module.Projective.Determinant.Basic.Det
+import Mathlib.LinearAlgebra.ExteriorAlgebra.BaseChange
 
 /-!
 # Localization of the determinant line
@@ -313,7 +314,7 @@ private lemma localExteriorMap_map
           (TensorProduct.smul_tmul (r := r) (m := (1 : A))
             (n := (1 : ExteriorAlgebra R M))).symm
       simp only [localExteriorMap, LinearMap.coe_comp, Function.comp_apply,
-        LinearEquiv.coe_coe, AlgHom.commutes, TensorProduct.mk_apply]
+        LinearEquiv.coe_toLinearMap, AlgHom.commutes, TensorProduct.mk_apply]
       rw [ht]
       change e.symm (algebraMap A (A ⊗[R] ExteriorAlgebra R M) ((algebraMap R A) r)) =
         ExteriorAlgebra.map (f.baseChange A)
@@ -338,7 +339,8 @@ public theorem det_baseChange_atPrime
   let A := Localization.AtPrime P
   let Q := A ⊗[R] M
   let : Module.Free A Q := Module.free_of_flat_of_isLocalRing
-  obtain ⟨e, he⟩ := ExteriorAlgebra.exists_algEquiv_baseChange R A M
+  let e := (ExteriorAlgebra.baseChangeEquiv R M A).symm
+  have he := ExteriorAlgebra.baseChangeEquiv_symm_apply R M A 1
   let F := localExteriorMap (R := R) (M := M) (A := A) e
   have hsub : Submodule.localized' A P.primeCompl F
       (submodule (R := R) (M := M)) = submodule (R := A) (M := Q) := by
@@ -735,11 +737,11 @@ public theorem determinant_submodule_eq_annihilator (R : Type u) (M : Type v)
   let E (P : Ideal R) [P.IsMaximal] :
       ExteriorAlgebra (A P) ((A P) ⊗[R] M) ≃ₐ[A P]
         (A P) ⊗[R] ExteriorAlgebra R M :=
-    Classical.choose (ExteriorAlgebra.exists_algEquiv_baseChange R (A P) M)
+    (ExteriorAlgebra.baseChangeEquiv R M (A P)).symm
   have hE (P : Ideal R) [P.IsMaximal] :
       ∀ m : M, E P (ExteriorAlgebra.ι (A P) (1 ⊗ₜ[R] m)) =
         1 ⊗ₜ[R] ExteriorAlgebra.ι R m :=
-    Classical.choose_spec (ExteriorAlgebra.exists_algEquiv_baseChange R (A P) M)
+    ExteriorAlgebra.baseChangeEquiv_symm_apply R M (A P) 1
   let F (P : Ideal R) [P.IsMaximal] :
       ExteriorAlgebra R M →ₗ[R] ExteriorAlgebra (A P) ((A P) ⊗[R] M) :=
     localExteriorMap (R := R) (M := M) (A := A P) (E P)

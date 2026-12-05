@@ -106,13 +106,13 @@ abbrev continuousModuleDerivedTransport :
     DerivedCategory.Plus (Stacks.Injectives.ContinuousModule.{0, u, u + 1} Λ G) ⥤
       DerivedCategory.Plus (Stacks.Injectives.ContinuousModule.{0, u, u + 1} Λ H) :=
   haveI := additive_continuousModuleRes.{0, u, u + 1} Λ
-    (ContinuousMonoidHom.toContinuousMonoidHom e)
+    (ContinuousMonoidHom.ofClass e)
   haveI := preservesFiniteLimits_continuousModuleRes.{0, u, u + 1} Λ
-    (ContinuousMonoidHom.toContinuousMonoidHom e)
+    (ContinuousMonoidHom.ofClass e)
   haveI := preservesFiniteColimits_continuousModuleRes.{0, u, u + 1} Λ
-    (ContinuousMonoidHom.toContinuousMonoidHom e)
+    (ContinuousMonoidHom.ofClass e)
   (continuousModuleRes.{0, u, u + 1} Λ
-    (ContinuousMonoidHom.toContinuousMonoidHom e)).mapDerivedCategoryPlus
+    (ContinuousMonoidHom.ofClass e)).mapDerivedCategoryPlus
 
 end TransportGeneric
 
@@ -130,7 +130,7 @@ abbrev perfectClosureDerivedTransport :
 
 /-- `Aut(k̄/k) ⟶ Aut(k̄/k')`, as a continuous homomorphism. -/
 abbrev perfectClosureAutHom : (K ≃ₐ[k] K) →ₜ* (K ≃ₐ[perfectClosure k K] K) :=
-  ContinuousMonoidHom.toContinuousMonoidHom (perfectClosureAlgEquivContinuousMulEquiv k K).symm
+  ContinuousMonoidHom.ofClass (perfectClosureAlgEquivContinuousMulEquiv k K).symm
 
 /-- **`D⁺(Λ[Aut(k̄/k')]-discrete) ⥤ D⁺(Λ[Aut(k̄/k)]-discrete)`**: restriction of the continuous
 action along `Aut(k̄/k) ≅ Aut(k̄/k')`. -/

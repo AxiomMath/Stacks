@@ -244,7 +244,7 @@ private noncomputable def rebaseBase
   let : Algebra R k :=
     (R.residueEquiv.toRingEquiv.toRingHom.comp (IsLocalRing.residue R)).toAlgebra
   refine { carrier := R, completeLocal := R.completeLocal, residueEquiv := ?_ }
-  exact AlgEquiv.ofRingEquiv (f := R.residueEquiv.toRingEquiv) (by intro x; rfl)
+  exact AlgEquiv.ofCommutes R.residueEquiv.toRingEquiv (by intro x; rfl)
 
 private noncomputable def rebaseTarget
     {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -271,7 +271,7 @@ private noncomputable def rebaseTarget
     ext r
     exact (f.residue_comm r).symm)
   let e : ResidueField S ≃ₐ[R] k :=
-    AlgEquiv.ofRingEquiv (f := S.residueEquiv.toRingEquiv) (by
+    AlgEquiv.ofCommutes S.residueEquiv.toRingEquiv (by
       intro r
       exact f.residue_comm r)
   exact { carrier := S, completeLocal := S.completeLocal, residueEquiv := e }
@@ -285,9 +285,8 @@ private noncomputable def rebasePowerSeriesResidueEquiv
   let : Algebra R k :=
     (R.residueEquiv.toRingEquiv.toRingHom.comp (IsLocalRing.residue R)).toAlgebra
   let : Algebra R (ResidueField R) := ResidueField.algebra R
-  let eR : ResidueField R ≃ₐ[R] k := {
-    toRingEquiv := R.residueEquiv.toRingEquiv
-    commutes' := by intro r; rfl }
+  let eR : ResidueField R ≃ₐ[R] k :=
+    AlgEquiv.ofCommutes R.residueEquiv.toRingEquiv (by intro r; rfl)
   let cc : MvPowerSeries (Fin n) R →ₐ[R] R := {
     toRingHom := MvPowerSeries.constantCoeff
     commutes' := by intro r; rfl }

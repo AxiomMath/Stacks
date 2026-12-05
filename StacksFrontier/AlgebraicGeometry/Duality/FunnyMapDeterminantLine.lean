@@ -228,7 +228,7 @@ theorem twoTermDeterminantEquivDeterminantLine_twoTermDeterminantElement (n : â„
       (twoTermDeterminantEquivDeterminantLine n dM hzero hneg
         (twoTermDeterminantElement R dM hneg)).comp E.symm.toLinearMap := by
     refine linearMap_top_ext b ?_
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       twoTermDeterminantElement_eq dM hneg b,
       twoTermDeterminantEquivDeterminantLine_Î¹Multi_tmul_basisTopDual]
     apply Subtype.ext
@@ -237,7 +237,7 @@ theorem twoTermDeterminantEquivDeterminantLine_twoTermDeterminantElement (n : â„
     simp [E, ExteriorAlgebra.map_apply_Î¹Multi]
   refine LinearMap.ext fun x => ?_
   have hx := LinearMap.congr_fun key (E x)
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hx
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hx
   exact hx.symm
 
 end Bridge

@@ -166,7 +166,7 @@ private theorem hasPointwiseLeftKanExtension_of_hasAllLeftKanExtensions
         let j₂ : CostructuredArrow L Y := CostructuredArrow.mk (Y := b) g
         simpa [evaluationRightAdjoint, Dgm, CostructuredArrow.proj_obj,
           CostructuredArrow.mk, CostructuredArrow.homMk, j₁, j₂, Category.assoc] using
-          s.w (CostructuredArrow.homMk (f := j₁) (f' := j₂) f (by simp [j₁, j₂])) }
+          s.w (CostructuredArrow.homMk (f := j₂) (f' := j₁) f (by simp [j₁, j₂])) }
   let β (s : Cocone Dgm) := (L.leftKanExtension F).descOfIsLeftKanExtension
     (L.leftKanExtensionUnit F) ((evaluationRightAdjoint E Y).obj s.pt) (α s)
   let d (s : Cocone Dgm) := (β s).app Y ≫

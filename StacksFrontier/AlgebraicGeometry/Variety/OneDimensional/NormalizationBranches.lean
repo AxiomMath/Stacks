@@ -61,8 +61,7 @@ private theorem Field.sepDegree_residueField_eq_of_comp_residue {A S : Type*} {K
   let : Algebra (IsLocalRing.ResidueField A) (T ⧸ m.map (σ.toRingEquiv : S →+* T)) :=
     (Ideal.quotientMap _ (algebraMap A T) hle).toAlgebra
   refine Field.sepDegree_eq_of_equiv _ _ _
-    { e.trans (Ideal.quotientEquiv m _ σ.toRingEquiv rfl) with
-      commutes' := fun c => ?_ }
+    (AlgEquiv.ofCommutes (e.trans (Ideal.quotientEquiv m _ σ.toRingEquiv rfl)) fun c => ?_)
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective c
   change Ideal.quotientEquiv m _ σ.toRingEquiv rfl (e (φ (IsLocalRing.residue A a))) =
     Ideal.quotientMap _ (algebraMap A T) hle (Ideal.Quotient.mk _ a)

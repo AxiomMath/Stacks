@@ -3,6 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import StacksFrontier.AlgebraicGeometry.AffinePushforward.Basic
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.Module
 public import StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.Sheaf

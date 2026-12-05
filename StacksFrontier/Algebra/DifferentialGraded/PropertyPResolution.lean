@@ -57,7 +57,6 @@ and the graded quotients of the property-(P) filtration live there for the same 
 -/
 
 set_option backward.isDefEq.respectTransparency false
-
 open scoped DirectSum
 
 namespace Stacks.DifferentialGraded.DGModule

@@ -170,7 +170,7 @@ theorem Module.Flat.exists_flat_models_and_eventually_flat
       rw [IsScalarTower.algebraMap_smul S, IsScalarTower.algebraMap_smul S']
     have : Algebra.IsPushout R₀ R S₀ S :=
       Algebra.IsPushout.of_equiv e (RingHom.ext fun _ => rfl)
-    let e₀ : S' ≃ₐ[S₀] S := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun _ => rfl
+    let e₀ : S' ≃ₐ[S₀] S := AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl
     have hf' : IsBaseChange S f :=
       IsBaseChange.of_algEquiv e₀.symm (fun s m => by
         change e (e.symm s) • m = s • m
@@ -199,7 +199,7 @@ theorem Module.Flat.exists_flat_models_and_eventually_flat
       rw [IsScalarTower.algebraMap_smul S, IsScalarTower.algebraMap_smul S']
     have : Algebra.IsPushout (A i) R T₀ S :=
       Algebra.IsPushout.of_equiv e (RingHom.ext fun _ => rfl)
-    let e₀ : S' ≃ₐ[T₀] S := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun _ => rfl
+    let e₀ : S' ≃ₐ[T₀] S := AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl
     have hf' : IsBaseChange S f :=
       IsBaseChange.of_algEquiv e₀.symm (fun s m => by
         change e (e.symm s) • m = s • m
@@ -349,7 +349,7 @@ theorem Module.Flat.exists_flat_models_and_eventually_flat
       have h1 := IsBaseChange.restrictScalars_of_surjective (A := B' i) (B := B i)
         (eB i).bijective.surjective _ hbij
       refine IsBaseChange.of_algEquiv
-        (AlgEquiv.ofRingEquiv (f := (eB j).toRingEquiv) (fun x => by
+        (AlgEquiv.ofCommutes (eB j).toRingEquiv (fun x => by
           change eB j (b' i j h x) = b i j h (eB i x)
           exact hb'apply i j h x))
         (fun s m => rfl) h1

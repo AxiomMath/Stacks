@@ -342,10 +342,9 @@ theorem LAdicSheaf.smoothBoundaryGaloisInput : LAdicSheaf.SmoothBoundaryGaloisIn
       ext w
       exact hτι w
     let τK : Ω ≃ₐ[K] Ω :=
-      { τ.toRingEquiv with
-        commutes' := fun c => by
-          change τ (algebraMap K Ω c) = algebraMap K Ω c
-          rw [← RingHom.congr_fun hγ c, RingHom.comp_apply, hτι] }
+      AlgEquiv.ofCommutes τ.toRingEquiv fun c => by
+        change τ (algebraMap K Ω c) = algebraMap K Ω c
+        rw [← RingHom.congr_fun hγ c, RingHom.comp_apply, hτι]
     have hspec : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τK.toRingEquiv).op).hom =
         α.hom := rfl
     have hαx : (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso τK.toRingEquiv).op).hom ≫

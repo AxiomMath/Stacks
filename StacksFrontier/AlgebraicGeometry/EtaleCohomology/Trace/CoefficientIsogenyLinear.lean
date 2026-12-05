@@ -209,8 +209,9 @@ public theorem charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_isoge
   rw [← (rationalIsogenyLinearEquiv F F' f j kbar i E φ ψ N h₁ h₂ hφ).charpoly_conj]
   congr 1
   refine LinearMap.ext fun v => ?_
-  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_coe, rationalIsogenyLinearEquiv_frobenius, LinearEquiv.apply_symm_apply]
+  rw [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap,
+    LinearEquiv.coe_toLinearMap, rationalIsogenyLinearEquiv_frobenius, LinearEquiv.apply_symm_apply]
 
 end LAdicSheaf.CoefficientSheaf
 

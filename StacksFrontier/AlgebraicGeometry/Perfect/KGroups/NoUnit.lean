@@ -596,7 +596,6 @@ theorem exists_supportedPerfect_not_exists_unit :
             r.mul (K0.cls K) (K0.cls L) = K0.cls (supportedPerfectTensorObj i K L)) →
           ¬ ∃ e, ∀ a, r.mul e a = a :=
   have := isClosedImmersion_zeroLocusImmersion (R := CommRingCat.of (ULift.{u} ℤ)) 2
-  have : IsDomain (ULift.{u} ℤ) := ULift.ringEquiv.toMulEquiv.isDomain
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   have := krullDimLE_one_uliftInt.{u}
   ⟨_, _, zeroLocusImmersion (R := CommRingCat.of (ULift.{u} ℤ)) 2, inferInstance,

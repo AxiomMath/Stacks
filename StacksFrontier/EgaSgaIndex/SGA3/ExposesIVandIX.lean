@@ -200,7 +200,7 @@ add_to_sga "3 IV 1.14" CategoryTheory.Limits.isIso_colimit_cocone_parallelPair_o
 add_to_sga "3 IV 1.14" CategoryTheory.Limits.isIso_colimit_cocone_parallelPair_of_self
 add_to_sga "3 IV 1.14" "partial" CategoryTheory.Limits.isIso_fst_of_mono
 add_to_sga "3 IV 1.14" "partial" CategoryTheory.Limits.isIso_snd_of_mono
-add_to_sga "3 IV 1.14" "more general" CategoryTheory.Limits.pullback_snd_iso_of_left_factors_mono
+add_to_sga "3 IV 1.14" "more general" CategoryTheory.Limits.pullback_fst_iso_of_left_factors_mono
 add_to_sga "3 IV 1.14" "more general" CategoryTheory.Limits.pullback_snd_iso_of_right_factors_mono
 add_to_sga "3 IV 1.14" "special case" CategoryTheory.MorphismProperty.diagonal_isomorphisms
 add_to_sga "3 IV 1.14" "more general" CategoryTheory.isIso_of_mono_of_strongEpi
@@ -735,7 +735,7 @@ add_to_sga "3 IV 6.7" "more general" CategoryTheory.Presheaf.isLocallySurjective
 add_to_sga "3 IV 6.7" "Footnote 66" CategoryTheory.Sheaf.Hom.epi_of_presheaf_epi
 add_to_sga "3 IV 6.7" "more general" CategoryTheory.Subfunctor.epi_iff_range_eq_top
 add_to_sga "3 IV 6.7" "partial" CategoryTheory.Subfunctor.range_eq_top
-add_to_sga "3 IX 2.1" "b, special case" AddMonoidAlgebra.finiteType_iff_group_fg
+add_to_sga "3 IX 2.1" "b, special case" AddMonoidAlgebra.finiteType_iff_fg
 add_to_sga "3 IX 2.1" "special case"
   Algebra.FiniteType.of_finiteType_tensorProduct_of_faithfullyFlat
 add_to_sga "3 IX 2.1" "partial"

@@ -608,7 +608,7 @@ lemma presentationCokernelExtOneEquiv_presentationExtOneClass
       Submodule.Quotient.mk f := by
   rw [presentationCokernelExtOneEquiv, presentationExtOneClass, LinearEquiv.trans_apply,
     ExtCokernelLinear.extOneTwoTermLinearEquiv_extOneClass,
-    Submodule.Quotient.equiv_apply, Submodule.mapQ_apply, LinearEquiv.coe_coe]
+    Submodule.Quotient.equiv_apply, Submodule.mapQ_apply, LinearEquiv.coe_toLinearMap]
   exact congrArg Submodule.Quotient.mk ((uliftConormalDualEquiv P).apply_symm_apply f)
 
 /-- The inverse of the comparison is the explicit class map. -/

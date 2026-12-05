@@ -128,10 +128,10 @@ theorem isOpen_setOf_isGorensteinAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
       pointsMap B S hS (yoneda.obj U) p ⁻¹'
         {x : points B S hS X | IsGorensteinAt B S hS f x} := by
     refine Set.ext fun z => ?_
-    induction z using Quot.ind with
-    | _ t =>
-      exact isGorensteinAt_chart_iff B S hS f U V p q h hp_etale hq_etale hcomm hfib t
-        (IsLocalRing.closedPoint t.carrier)
+    obtain ⟨t, rfl⟩ : ∃ t : FieldValuedPoint B S hS (yoneda.obj U), t.class B S hS _ = z :=
+      Quot.exists_rep z
+    exact isGorensteinAt_chart_iff B S hS f U V p q h hp_etale hq_etale hcomm hfib t
+      (IsLocalRing.closedPoint t.carrier)
   have himage : pointsMap B S hS (yoneda.obj U) p ''
       {z : points B S hS (yoneda.obj U) | IsGorensteinAt B S hS (yoneda.map h) z} =
       {x : points B S hS X | IsGorensteinAt B S hS f x} := by
@@ -262,8 +262,15 @@ theorem isGorensteinAt_pullback_locus {X Y Y' : AlgebraicSpaces B S hS} (f : X �
     (surjective_iff_surjective_pointsMap B S hS (pullback f.hom g.hom) hSpace U' c).mp
       hc_surjective
   refine Set.ext fun x' => ?_
-  obtain ⟨w, rfl⟩ := hcPoints x'
-  obtain ⟨t, rfl⟩ := Quot.exists_rep w
+  -- Spell the point exactly as `hpointwise` does: as `t.class`, mapped into the pullback of the
+  -- statement rather than the one in the type of `c`. Otherwise `exact` unfolds the
+  -- `IsGorensteinAt` abbreviations down to the derived category to compare the two spellings.
+  obtain ⟨t, rfl⟩ : ∃ t : FieldValuedPoint B S hS (yoneda.obj U'),
+      (pointsMap B S hS (yoneda.obj U') c (t.class B S hS (yoneda.obj U')) :
+        points B S hS (pullback f.hom g.hom)) = x' := by
+    obtain ⟨w, rfl⟩ := hcPoints x'
+    obtain ⟨t, rfl⟩ := Quot.exists_rep w
+    exact ⟨t, rfl⟩
   exact hpointwise t
 
 end AlgebraicGeometry.Space

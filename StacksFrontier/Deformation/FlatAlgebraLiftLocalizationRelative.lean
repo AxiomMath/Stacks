@@ -161,7 +161,7 @@ theorem hasFlatAlgebraLift_localization_of_hasFlatAlgebraLift
   -- `B = A ⊗_{A'} B'` is a pushout square, and so is `A ⊗_{A'} (S')⁻¹B'`
   have hpoB : Algebra.IsPushout A' B' A B := by
     refine Algebra.IsPushout.of_equiv (R := A') (R' := B') (S := A)
-      (AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun b' => (hrhoapp b').symm) ?_
+      (AlgEquiv.ofCommutes e.toRingEquiv fun b' => (hrhoapp b').symm) ?_
     exact RingHom.ext fun a => e.commutes a
   have hpo : Algebra.IsPushout B' B (Localization S') (A ⊗[A'] Localization S') :=
     ((Algebra.IsPushout.comp_iff A' B' A (S' := B) (T := Localization S')
@@ -774,7 +774,7 @@ theorem not_hasFlatAlgebraLift_of_baseChange_of_presentation_at
   have hsurjC : Function.Surjective (algebraMap (P ⊗[P'] Q') C) :=
     e.surjective.comp (surjective_tmul_one P B hsurjB (P ⊗[P'] Q'))
   have eC : (((P ⊗[P'] Q') ⊗[P] B)) ≃ₗ[P ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   obtain ⟨N', _, _, _, _, hflatN', ⟨eN⟩⟩ := hQlift
   exact hPnolift (exists_flatModuleLift_of_hasFlatAlgebraLift hsurjA hnilA hsurjP hkerP
     (himp (hasFlatAlgebraLift_of_exists_flatModuleLift hsurjQ hnilQ hsurjC eQQ heQQ
@@ -958,10 +958,10 @@ theorem hasFlatAlgebraLift_of_baseChange_of_presentation_of_sqZero
     IsScalarTower.of_algebraMap_eq hAe
   have eC : (((TensorProduct A' P' A ⊗[P'] Q') ⊗[TensorProduct A' P' A] B))
       ≃ₗ[TensorProduct A' P' A ⊗[P'] Q'] C :=
-    (AlgEquiv.ofRingEquiv (f := e) (fun _ => rfl)).toLinearEquiv
+    (AlgEquiv.ofCommutes e (fun _ => rfl)).toLinearEquiv
   obtain ⟨ePP, hePP⟩ : ∃ ePP : (A ⊗[A'] P') ≃ₐ[A] TensorProduct A' P' A,
       ∀ x : P', ePP (1 ⊗ₜ[A'] x) = algebraMap P' (TensorProduct A' P' A) x :=
-    ⟨AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm A' A P').toRingEquiv)
+    ⟨AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A' A P').toRingEquiv
       (fun a => by
         change (Algebra.TensorProduct.comm A' A P') (a ⊗ₜ[A'] (1 : P')) = (1 : P') ⊗ₜ[A'] a
         rw [Algebra.TensorProduct.comm_tmul]),

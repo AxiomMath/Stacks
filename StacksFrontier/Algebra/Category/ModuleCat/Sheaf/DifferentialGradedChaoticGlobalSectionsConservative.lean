@@ -340,9 +340,9 @@ theorem exists_isDGInjective_iso (Z : derivedCategory.{u, u, u} ℬ) :
       Nonempty (Z ≅ (toDerivedCategory.{u, u, u} ℬ).obj
         ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj I)) := by
   obtain ⟨I, s, hs, hKI, hGI⟩ := exists_quasiIso_isDGInjective (X := constRingedSite C R) ℬ
-    ((DifferentialGradedModule.HomotopyCategory.quotient ℬ).obj (derivedCategoryModule ℬ Z))
-  exact ⟨_, ⟨hGI, hKI⟩,
-    ⟨@asIso _ _ _ _ _ ((quasiIsomorphisms.{u, u, u} ℬ).Q_inverts s hs)⟩⟩
+    ((toDerivedCategory.{u, u, u} ℬ).objPreimage Z)
+  exact ⟨_, ⟨hGI, hKI⟩, ⟨((toDerivedCategory.{u, u, u} ℬ).objObjPreimageIso Z).symm ≪≫
+    @asIso _ _ _ _ _ ((quasiIsomorphisms.{u, u, u} ℬ).Q_inverts s hs)⟩⟩
 
 /-- A morphism of `D(ℬ, d)` into the image of a graded injective K-injective module, out of the
 image of a module, is the class of a homomorphism of modules (Tag 0FT8). -/

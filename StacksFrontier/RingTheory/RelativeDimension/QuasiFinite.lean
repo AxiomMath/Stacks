@@ -773,9 +773,9 @@ private theorem module_finite_residueField_fiber_descent
   have hFin_κt : Module.Finite κt F := hyfin
   -- B-algebra equiv κt ≃ₐ[B] (κ ⊗_R B): upgrade scalarRTensorAlgEquiv to B-linearity.
   let e0B : TensorProduct R B κ ≃ₐ[B] κt :=
-    { ((Algebra.TensorProduct.comm R B κ).toRingEquiv.trans
-        (MvPolynomial.scalarRTensorAlgEquiv (R := R) (σ := Fin n) (N := κ)).toRingEquiv) with
-      commutes' := fun b => by
+    AlgEquiv.ofCommutes ((Algebra.TensorProduct.comm R B κ).toRingEquiv.trans
+        (MvPolynomial.scalarRTensorAlgEquiv (R := R) (σ := Fin n) (N := κ)).toRingEquiv)
+      fun b => by
         change (((Algebra.TensorProduct.comm R B κ).toRingEquiv.trans
             (MvPolynomial.scalarRTensorAlgEquiv (R := R) (σ := Fin n)
               (N := κ)).toRingEquiv)).toRingHom.comp
@@ -808,7 +808,7 @@ private theorem module_finite_residueField_fiber_descent
             hBκt, MvPolynomial.map_monomial, map_one,
             show MvPolynomial.monomial (Finsupp.single i 1) (1:κ) = MvPolynomial.X i from rfl]
           rw [Algebra.TensorProduct.lid_tmul, one_smul]
-          rfl }
+          rfl
   -- the inner ring equiv TensorProduct B κt (Localization.Away g₁) ≃+* F.
   let e_inner : TensorProduct B κt (Localization.Away g₁) ≃+* F :=
     ((Algebra.TensorProduct.comm B κt (Localization.Away g₁)).toRingEquiv.trans

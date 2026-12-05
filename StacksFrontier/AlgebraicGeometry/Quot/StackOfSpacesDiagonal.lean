@@ -142,8 +142,7 @@ theorem RelativeMorphism.restrict_comp' (p : RelativeMorphism B S hS Z X Q z x T
       RelativeMorphism.comp (RelativeMorphism.restrict t p) (RelativeMorphism.restrict t q)
         (by simp [h]) :=
   RelativeMorphism.ext_of_base_eq rfl (by
-    simp only [RelativeMorphism.comp, RelativeMorphism.restrict_morphism, pullback.congrHom,
-      asIso_hom]
+    simp only [RelativeMorphism.comp, RelativeMorphism.restrict_morphism, pullback.congrHom]
     simp only [← Category.assoc]
     refine congrArg (fun m => m ≫ q.morphism) (pullback.hom_ext ?_ ?_)
     · simp

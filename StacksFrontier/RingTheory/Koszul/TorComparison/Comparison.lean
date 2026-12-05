@@ -70,7 +70,8 @@ def relMap (gij : Matrix (Fin n) (Fin n) R) : (Fin n → R) →ₗ[R] (Fin n →
 /-- The `j`-th coordinate of `Koszul.relMap gij v` is `∑ᵢ gᵢⱼ vᵢ`. -/
 theorem relMap_apply (gij : Matrix (Fin n) (Fin n) R) (v : Fin n → R) (j : Fin n) :
     relMap gij v j = ∑ i, gij i j * v i := by
-  simp [relMap, Matrix.toLin'_apply, Matrix.mulVec, Matrix.transpose_apply, dotProduct]
+  simp only [relMap, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct,
+    Matrix.transpose_apply]
 
 /-- A relation `fᵢ = ∑ⱼ gᵢⱼ gⱼ` is exactly a factorisation of the functional `Koszul.seqDual f`
 through `Koszul.seqDual g` along `Koszul.relMap gij`. -/

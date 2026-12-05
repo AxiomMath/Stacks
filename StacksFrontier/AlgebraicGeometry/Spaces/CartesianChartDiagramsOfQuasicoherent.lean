@@ -119,7 +119,7 @@ theorem nonempty_linearEquiv_baseChange_of_rightExact
   have hz : e.symm (LinearMap.lTensor A πU z) = Submodule.Quotient.mk z := by
     refine e.symm_apply_eq.2 ?_
     rw [he, LinearMap.quotKerEquivOfSurjective_apply_mk, hptπ]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [hz, Submodule.liftQ_apply]
   rfl
 

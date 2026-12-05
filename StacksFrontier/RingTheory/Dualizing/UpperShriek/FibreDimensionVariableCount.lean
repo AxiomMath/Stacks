@@ -74,7 +74,7 @@ theorem ringKrullDim_fiber_le_variableCount (p : PolynomialPresentation (algebra
     ringKrullDim (𝔭.Fiber A) ≤ (p.variableCount : WithBot ℕ∞) := by
   refine (ringKrullDim_le_of_surjective
     (Algebra.TensorProduct.map (AlgHom.id R 𝔭.ResidueField)
-      (AlgHom.mk p.toRingHom fun r ↦ congrArg (· r) p.commutes)).toRingHom
+      { p.toRingHom with commutes' := fun r ↦ congrArg (· r) p.commutes }).toRingHom
     (Algebra.TensorProduct.map_surjective _ _ Function.surjective_id p.surjective)).trans ?_
   rw [𝔭.ringKrullDim_fiber_mvPolynomial (Fin p.variableCount)]
   simp

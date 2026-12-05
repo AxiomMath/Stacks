@@ -117,9 +117,9 @@ public theorem mulVec_map_eq_zero_of_forall_mulVec_eq_zero {K L : Type*} [Field 
   choose ψ hψ using hrow
   let C : Matrix n n K := LinearMap.toMatrix' (LinearMap.pi ψ)
   have hBC : B = C * A := by
-    apply Matrix.toLin'.injective
+    apply Matrix.mulVecLin_injective
     refine LinearMap.ext fun y => ?_
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec,
+    rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, ← Matrix.mulVec_mulVec,
       LinearMap.toMatrix'_mulVec]
     funext i
     rw [LinearMap.pi_apply, hψ i y]
@@ -190,7 +190,8 @@ public theorem tensorFinEquiv_map (A : Matrix (Fin r) (Fin r) K) (B : Matrix (Fi
       ((Pi.basisFun K (Fin r)).tensorProduct (Pi.basisFun K (Fin s)))
       ((Pi.basisFun K (Fin r)).tensorProduct (Pi.basisFun K (Fin s))),
     TensorProduct.toMatrix_map, LinearMap.toMatrix_eq_toMatrix',
-    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin', LinearMap.toMatrix'_toLin']
+    LinearMap.toMatrix_eq_toMatrix', Matrix.toLin'_apply', Matrix.toLin'_apply',
+    Matrix.toMatrix'_mulVecLin, Matrix.toMatrix'_mulVecLin]
   exact (reindex_finProdFinEquiv_mulVec _ _).symm
 
 /-- **Tensor products of transposes of matrix endomorphisms on duals are Kronecker products of the
@@ -209,8 +210,8 @@ public theorem dualTensorFinEquiv_map (A : Matrix (Fin r) (Fin r) K)
       ((Pi.basisFun K (Fin r)).dualBasis.tensorProduct (Pi.basisFun K (Fin s)).dualBasis),
     TensorProduct.toMatrix_map, LinearMap.dualMap_def,
     LinearMap.dualMap_def, LinearMap.toMatrix_transpose, LinearMap.toMatrix_transpose,
-    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin',
-    LinearMap.toMatrix'_toLin']
+    LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix_eq_toMatrix', Matrix.toLin'_apply',
+    Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin, Matrix.toMatrix'_mulVecLin]
   exact (reindex_finProdFinEquiv_mulVec _ _).symm
 
 end Tensor

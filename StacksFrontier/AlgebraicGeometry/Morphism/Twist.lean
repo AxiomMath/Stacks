@@ -1078,7 +1078,9 @@ variable {X Y : Scheme.{u}}
 /-- The congruence isomorphism of the inverse image at a reflexive equality is the identity. By
 proof irrelevance the equality has no other proof, so a rewrite with this equation still fires at
 an occurrence whose proof term is some other expression of type `f = f`. -/
-public alias pullbackCongr_refl_eq := Stacks.AlgebraicGeometry.ModuleHomGlue.pullbackCongr_rfl
+public theorem pullbackCongr_refl_eq {f : X ⟶ Y} :
+    Scheme.Modules.pullbackCongr (rfl : f = f) = Iso.refl (Scheme.Modules.pullback f) :=
+  Stacks.AlgebraicGeometry.ModuleHomGlue.pullbackCongr_rfl
 
 /-- Undoing one congruence isomorphism and applying another is the congruence isomorphism between
 their sources. The composite equation is an argument rather than the term `a.trans b.symm`, so

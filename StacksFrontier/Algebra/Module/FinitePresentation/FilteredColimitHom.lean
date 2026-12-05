@@ -136,7 +136,7 @@ theorem FinitePresentation.exists_lift [Module.FinitePresentation R M]
   have hsymm : (LinearMap.quotKerEquivOfSurjective f hf).symm (f z) = Submodule.Quotient.mk z := by
     rw [LinearEquiv.symm_apply_eq]
     simp [LinearMap.quotKerEquivOfSurjective]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hsymm, Submodule.liftQ_apply, hψK]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hsymm, Submodule.liftQ_apply, hψK]
   rw [hcompat]
   have := LinearMap.congr_fun key z
   simpa using this

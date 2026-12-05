@@ -359,9 +359,9 @@ def BlowupChartPoint.baseCompletionEquiv :
       affineBlowupBaseCompletion (blowupCentreIdeal S) c.a c.Q.asIdeal :=
   letI : Algebra (S.U.toScheme.presheaf.stalk (blowupRestrict S y'))
       (Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤))) := c.baseStalkEquiv.toRingHom.toAlgebra
-  (AdicCompletion.congrAlgEquiv (AlgEquiv.ofRingEquiv
+  (AdicCompletion.congrAlgEquiv (AlgEquiv.ofCommutes
     (R := S.U.toScheme.presheaf.stalk (blowupRestrict S y'))
-    (f := c.baseStalkEquiv) fun _ => rfl)
+    c.baseStalkEquiv fun _ => rfl)
     c.map_stalk_idealOnOpen.symm).toRingEquiv
 
 /-- **The completed local ring of `U'` at `y'` is `(A[I/a]_Q)^∧`**, the `I`-adic completion. -/
@@ -370,9 +370,9 @@ def BlowupChartPoint.chartCompletionEquiv :
       affineBlowupChartCompletion (blowupCentreIdeal S) c.a c.Q.asIdeal :=
   letI : Algebra ((situationBlowUpU S).toScheme.presheaf.stalk y')
       (Localization.AtPrime c.Q.asIdeal) := c.chartStalkEquiv.toRingHom.toAlgebra
-  (AdicCompletion.congrAlgEquiv (AlgEquiv.ofRingEquiv
+  (AdicCompletion.congrAlgEquiv (AlgEquiv.ofCommutes
     (R := (situationBlowUpU S).toScheme.presheaf.stalk y')
-    (f := c.chartStalkEquiv) fun _ => rfl)
+    c.chartStalkEquiv fun _ => rfl)
     c.map_stalk_blowupIdealU.symm).toRingEquiv
 
 /-- `BlowupChartPoint.baseCompletionEquiv` on the image of the local ring. -/
@@ -381,9 +381,9 @@ theorem BlowupChartPoint.baseCompletionEquiv_algebraMap
     c.baseCompletionEquiv (algebraMap _ _ x) = algebraMap _ _ (c.baseStalkEquiv x) := by
   let : Algebra (S.U.toScheme.presheaf.stalk (blowupRestrict S y'))
       (Localization.AtPrime (c.Q.asIdeal.under Γ(S.X, ⊤))) := c.baseStalkEquiv.toRingHom.toAlgebra
-  exact AdicCompletion.congrAlgEquiv_of (AlgEquiv.ofRingEquiv
+  exact AdicCompletion.congrAlgEquiv_of (AlgEquiv.ofCommutes
     (R := S.U.toScheme.presheaf.stalk (blowupRestrict S y'))
-    (f := c.baseStalkEquiv) fun _ => rfl)
+    c.baseStalkEquiv fun _ => rfl)
     c.map_stalk_idealOnOpen.symm x
 
 /-- `BlowupChartPoint.chartCompletionEquiv` on the image of the local ring. -/
@@ -392,9 +392,9 @@ theorem BlowupChartPoint.chartCompletionEquiv_algebraMap
     c.chartCompletionEquiv (algebraMap _ _ x) = algebraMap _ _ (c.chartStalkEquiv x) := by
   let : Algebra ((situationBlowUpU S).toScheme.presheaf.stalk y')
       (Localization.AtPrime c.Q.asIdeal) := c.chartStalkEquiv.toRingHom.toAlgebra
-  exact AdicCompletion.congrAlgEquiv_of (AlgEquiv.ofRingEquiv
+  exact AdicCompletion.congrAlgEquiv_of (AlgEquiv.ofCommutes
     (R := (situationBlowUpU S).toScheme.presheaf.stalk y')
-    (f := c.chartStalkEquiv) fun _ => rfl)
+    c.chartStalkEquiv fun _ => rfl)
     c.map_stalk_blowupIdealU.symm x
 
 end Chart

@@ -50,11 +50,6 @@ namespace Deformation.AdZero
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {n ℓ : ℕ}
   [Fact ℓ.Prime]
 
-/-- The actions of `G` and of `𝐅_ℓ` on the lift of `ad⁰ ρ` commute. -/
-instance smulCommClass_ulift (ρ : G →* Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ)) :
-    SMulCommClass G (ZMod ℓ) (ULift.{u} (AdZero ρ)) where
-  smul_comm g a X := ULift.ext (smul_comm g a X.down)
-
 /-- **`ad⁰ ρ` as a finite `𝐅_ℓ`-module with a continuous `G`-action**, its carrier lifted to the
 universe of `G`. -/
 def finiteTypeContinuousModule (ρ : G →ₜ* Matrix.GeneralLinearGroup (Fin n) (ZMod ℓ)) :

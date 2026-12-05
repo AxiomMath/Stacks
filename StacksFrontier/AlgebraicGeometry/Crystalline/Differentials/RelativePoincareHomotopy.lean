@@ -167,7 +167,7 @@ theorem dividedPowerPolynomialForms_linearMap_ext {N : Type*} [AddCommGroup N] [
     ?_
   rintro ⟨⟨i, j⟩, hij⟩ J L omega
   obtain rfl : i + j = n := hij
-  simp only [LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap]
   have hgen : (dividedPowerPolynomialFormsEquiv A B W (i + j)).symm
       (DirectSum.lof A {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
         (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
@@ -222,7 +222,7 @@ theorem relativeFormsRetraction_decompositionGenerator_succ (i j n : ℕ)
     rw [dividedPowerPolynomialFormsEquiv_decompositionGenerator, lof_eq_lof,
       DirectSum.component.of, dite_eq_right hne]
   simp only [relativeFormsRetraction, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, hcomp, LinearEquiv.map_zero,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, hcomp, LinearEquiv.map_zero,
     LinearMap.map_zero]
 
 /-- The retraction of a generator with no variable differential reads the slot of the trivial
@@ -244,7 +244,7 @@ private theorem relativeFormsRetraction_decompositionGenerator_zero_apply (n : �
     rw [dividedPowerPolynomialFormsEquiv_decompositionGenerator, lof_eq_lof,
       DirectSum.component.lof_self]
   simp only [relativeFormsRetraction, LinearMap.coe_comp, Function.comp_apply,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, hcomp,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, hcomp,
     LinearEquiv.apply_symm_apply, Finsupp.lapply_apply]
   rw [hJ, Finsupp.single_eq_same]
 

@@ -97,10 +97,11 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 namespace CategoryTheory.Functor
 
 -- The chosen pullbacks of `CategoryTheory.Functor.IsPreFibered` and the inclusion of a fibre are
--- semireducible, so the endpoints of the composites below agree only up to unfolding them; this is
--- the same setting the descent files this proof reuses are elaborated in.
-set_option backward.isDefEq.respectTransparency false
+-- semireducible, so the endpoints of the composites below agree only up to unfolding them; each
+-- declaration below that needs this carries
+-- `set_option backward.isDefEq.respectTransparency false in`.
 
+set_option backward.isDefEq.respectTransparency false
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
   {𝒯 : Type u₃} [Category.{v₃} 𝒯]
 

@@ -45,6 +45,17 @@ namespace Stacks.EtaleCohomology.SeparableBaseChange
 -- through the category structure, or the kernel has to unfold the two paths against each other.
 attribute [-instance] CategoryTheory.catToReflQuiver
 
+/-- Invertibility of a component transfers along an equality of natural transformations.
+
+Applied to `rfl`, it lets the kernel compare two spellings of a base change map (an implicit
+object written as the apex of a cone or through `Functor.const`, a different proof of the
+square) as natural transformations, by their arguments: compared componentwise, under the
+projection `NatTrans.app`, the kernel would evaluate the derived-category composites. -/
+private theorem isIso_app_of_eq {C D : Type*} [Category* C] [Category* D] {F G : C ⥤ D}
+    {α β : F ⟶ G} (X : C) (hα : IsIso (α.app X)) (h : α = β) : IsIso (β.app X) := by
+  subst h
+  exact hα
+
 variable (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.IsSeparable k K]
 
 /-- A finitely generated subalgebra of a separable algebraic extension is étale over `k`. -/
@@ -213,9 +224,11 @@ theorem isIso_transitionMap_of_etale {I : Type u} [Preorder I] {DX DS : Iᵒᵖ 
     (γ : DX ⟶ DS) (F : EtaleSheafSystem DX Ab.{u + 1}) (q : ℕ) {i i' : Iᵒᵖ} (a : i ⟶ i')
     (sq : IsPullback (γ.app i) (DX.map a) (DS.map a) (γ.app i')) [Etale (DS.map a)]
     [IsIso (F.map a)] : IsIso (LimitHigherDirectImage.transitionMap γ q F a) := by
-  have := SmoothBaseChange.isIso_higherBaseChangeMapAb_of_etale
-    SmoothBaseChange.etaleLocalHigherBaseChange (DS.map a) (γ.app i) (DX.map a) (γ.app i') sq
-    (F.obj i') q
+  have := isIso_app_of_eq (β := higherBaseChangeMapAb (DS.map a) (γ.app i') (γ.app i) (DX.map a)
+      (LimitHigherDirectImage.transition_comm γ a) q) _
+    (SmoothBaseChange.isIso_higherBaseChangeMapAb_of_etale
+      SmoothBaseChange.etaleLocalHigherBaseChange (DS.map a) (γ.app i) (DX.map a) (γ.app i') sq
+      (F.obj i') q) rfl
   dsimp only [LimitHigherDirectImage.transitionMap]
   infer_instance
 
@@ -267,6 +280,12 @@ theorem isIso_higherBaseChangeMapAb_of_etale_system {I : Type u} [Preorder I]
         (legs (Opposite.op i₀))) _ hleg
   have hF : F.obj (Opposite.op i₀) = (smallEtalePullbackAb (ιT (Opposite.op i₀))).obj G := rfl
   rw [hF] at hb₂
+  have hb₂' : IsIso ((higherBaseChangeMapAb (X' := cS.pt) (cS.π.app (Opposite.op i₀))
+      (γ.app (Opposite.op i₀)) (LimitHigherDirectImage.limitMorphism γ cT cS hcS)
+      (cT.π.app (Opposite.op i₀))
+      (LimitHigherDirectImage.limitMorphism_comp_π γ cT cS hcS (Opposite.op i₀)) q).app
+        ((smallEtalePullbackAb (ιT (Opposite.op i₀))).obj G)) :=
+    isIso_app_of_eq _ hb₂ rfl
   have hb₁ := SmoothBaseChange.isIso_higherBaseChangeMapAb_of_etale
     SmoothBaseChange.etaleLocalHigherBaseChange (ιS (Opposite.op i₀)) (γ.app (Opposite.op i₀))
     (ιT (Opposite.op i₀)) j (sqi (Opposite.op i₀)) G q
@@ -275,7 +294,7 @@ theorem isIso_higherBaseChangeMapAb_of_etale_system {I : Type u} [Preorder I]
     (LimitHigherDirectImage.limitMorphism γ cT cS hcS) (ιS (Opposite.op i₀))
     (cS.π.app (Opposite.op i₀)) (ιT (Opposite.op i₀)) (cT.π.app (Opposite.op i₀))
     (sqi (Opposite.op i₀)).w
-    (LimitHigherDirectImage.limitMorphism_comp_π γ cT cS hcS (Opposite.op i₀)) q G hb₁ hb₂
+    (LimitHigherDirectImage.limitMorphism_comp_π γ cT cS hcS (Opposite.op i₀)) q G hb₁ hb₂'
   exact (isIso_higherBaseChangeMapAb_app_congr j _ (hfS _) (heT _) _ w q G).1 hrect
 
 end Generic
@@ -360,13 +379,14 @@ theorem isIso_higherBaseChangeMapAb (G : Sheaf (smallEtaleTopology T) Ab.{u + 1}
       pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K))) (j ≫ πX) ≫ j := by
     rw [limitMorphism_stageMap]
     exact (isPullback_baseChangeMap πX j _).w
-  exact (isIso_higherBaseChangeMapAb_app_congr_h _ j _ (limitMorphism_stageMap k K πX j) _ _ q
-    G).1 (isIso_higherBaseChangeMapAb_of_etale_system (stageMap k K πX j) (𝔏 (j ≫ πX)).isLimit
-      (𝔏 πX).isLimit j (stageSnd k K πX) (stageSnd k K (j ≫ πX))
-      (fun a => map_stageSnd k K (j ≫ πX) a) _ (cone_π_stageSnd' k K πX) _
-      (cone_π_stageSnd' k K (j ≫ πX)) (isPullback_stageMap k K πX j)
-      (fun a => isPullback_stageMap_transition k K πX j a) ⟨⊥, Subalgebra.fg_bot⟩
-      (fun i => Subtype.coe_le_coe.mp bot_le) hw G q)
+  exact isIso_app_of_eq _ ((isIso_higherBaseChangeMapAb_app_congr_h _ j _
+    (limitMorphism_stageMap k K πX j) _ _ q G).1
+      (isIso_higherBaseChangeMapAb_of_etale_system (stageMap k K πX j) (𝔏 (j ≫ πX)).isLimit
+        (𝔏 πX).isLimit j (stageSnd k K πX) (stageSnd k K (j ≫ πX))
+        (fun a => map_stageSnd k K (j ≫ πX) a) _ (cone_π_stageSnd' k K πX) _
+        (cone_π_stageSnd' k K (j ≫ πX)) (isPullback_stageMap k K πX j)
+        (fun a => isPullback_stageMap_transition k K πX j a) ⟨⊥, Subalgebra.fg_bot⟩
+        (fun i => Subtype.coe_le_coe.mp bot_le) hw G q)) rfl
 
 end Main
 

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Module.CharacterModule
+public import Mathlib.LinearAlgebra.LeftExact
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Algebra.Module.CharacterModule.Duality
 public import StacksFrontier.Algebra.Module.Pure.Defs

@@ -95,8 +95,8 @@ private theorem lTensor_baseChange_injective_iff
       Function.Injective (LinearMap.lTensor D (lTensor C P u)) := by
   rw [← coe_lTensor (A := C),
     ← EquivLike.comp_injective _ (assoc A C C D P Y),
-    ← LinearEquiv.coe_coe, ← LinearMap.coe_comp, _root_.assoc_comp_lTensor,
-    LinearMap.coe_comp, LinearEquiv.coe_coe, EquivLike.injective_comp]
+    ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, _root_.assoc_comp_lTensor,
+    LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.injective_comp]
 
 private theorem flat_baseChange_of_flat
     {A C D P : Type*} [CommRing A] [CommRing C] [CommRing D]

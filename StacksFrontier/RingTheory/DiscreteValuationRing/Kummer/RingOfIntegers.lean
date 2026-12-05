@@ -106,8 +106,7 @@ def IsTamelyRamified (A K L : Type*)
       (@Algebra.IsSeparable (A ⧸ IsLocalRing.maximalIdeal A) (integralClosure A L ⧸ m) _ _
         (Ideal.Quotient.algebraOfLiesOver m (IsLocalRing.maximalIdeal A))) ∧
       (ringChar (A ⧸ IsLocalRing.maximalIdeal A) = 0 ∨
-        Nat.Coprime (ringChar (A ⧸ IsLocalRing.maximalIdeal A))
-          (Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A) m))
+        Nat.Coprime (ringChar (A ⧸ IsLocalRing.maximalIdeal A)) (m.ramificationIdx A))
 
 /-- Let `A` be a discrete valuation ring with fraction field `K` and `L / K` a finite extension
 whose integral closure `B` of `A` is a discrete valuation ring, finite and torsion-free over `A`.
@@ -121,8 +120,7 @@ theorem isTotallyRamified_of_ramificationIdx_eq_finrank (A K L : Type*)
     [Module.Finite K L] [IsDiscreteValuationRing (integralClosure A L)]
     [IsFractionRing (integralClosure A L) L] [Module.Finite A (integralClosure A L)]
     [Module.IsTorsionFree A (integralClosure A L)] {q : ℕ} (hdegree : Module.finrank K L = q)
-    (hram : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal A)
-      (IsLocalRing.maximalIdeal (integralClosure A L)) = q) :
+    (hram : (IsLocalRing.maximalIdeal (integralClosure A L)).ramificationIdx A = q) :
     IsTotallyRamified A K L := by
   set B := integralClosure A L
   set p := IsLocalRing.maximalIdeal A
@@ -135,8 +133,7 @@ theorem isTotallyRamified_of_ramificationIdx_eq_finrank (A K L : Type*)
   rw [Fintype.sum_eq_single (Ideal.primesOver.mk p m) fun P hP ↦ absurd (Subtype.ext
       (IsLocalRing.eq_maximalIdeal (Ideal.IsPrime.isMaximal inferInstance
         (Ideal.ne_bot_of_liesOver_of_ne_bot hp P.val)))) hP,
-    ← Ideal.ramificationIdx'_eq_ramificationIdx p m hp, hram,
-    ← IsFractionRing.finrank_eq A K B L, hdegree] at hsum
+    hram, ← IsFractionRing.finrank_eq A K B L, hdegree] at hsum
   exact Nat.eq_of_mul_eq_mul_left (Module.finrank_pos.trans_eq hdegree)
     (hsum.trans (mul_one q).symm)
 

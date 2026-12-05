@@ -99,7 +99,7 @@ instance (i : Index R₀) {S : Type*} [CommRing S] [Algebra R S] :
 
 /-- The transition map `R_λ → R_μ`, an inclusion of subrings of `R`. -/
 def baseMap {i j : Index R₀} (h : i ≤ j) : Base R₀ i →ₐ[R₀] Base R₀ j :=
-  { Subalgebra.inclusion h with commutes' := fun _ => rfl }
+  { (Subalgebra.inclusion h).toRingHom with commutes' := fun _ => rfl }
 
 /-- The inclusion `R_λ → R`. -/
 def baseToRing (i : Index R₀) : Base R₀ i →ₐ[R₀] R :=

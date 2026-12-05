@@ -1096,7 +1096,7 @@ private theorem finrank_tensor_kaehler_congr
   have _ : IsScalarTower A K K' := IsScalarTower.of_algebraMap_eq fun a => (h2 a).symm
   have _ : Algebra.FormallyEtale A A' :=
     Algebra.FormallyEtale.of_equiv (R := A)
-      (AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective eA hA) fun _ => rfl)
+      (AlgEquiv.ofCommutes (RingEquiv.ofBijective eA hA) fun _ => rfl)
   let e : K' ⊗[A] Ω[A⁄R] ≃ₗ[K'] K' ⊗[A'] Ω[A'⁄R'] :=
     (TensorProduct.AlgebraTensorModule.cancelBaseChange A A' K' K' Ω[A⁄R]).symm.trans
       (((KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R A A').trans

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Products.Bifunctor
 public import StacksFrontier.CategoryTheory.Adjunction.ProjectionFormulaMap
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.AbstractKunnethMap
 

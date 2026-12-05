@@ -287,7 +287,7 @@ private theorem tensorComponentInclusion_tmul (M : DifferentialGradedModule A)
   subst k
   apply (tensorFiberEquiv M N).injective
   simp only [tensorComponentInclusion, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, DirectSum.lof_eq_of,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, DirectSum.lof_eq_of,
     tensorFiberEquiv_tmul]
 
 

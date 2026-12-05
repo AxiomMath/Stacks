@@ -91,12 +91,11 @@ public lemma standardSyntomic_of_sourceIso {X X' S : Scheme.{u}} [IsAffine X]
     rw [Scheme.Hom.comp_appTop] at h
     exact congrArg (fun k : CommRingCat.Hom _ _ => k.hom) h
   let ea : Γ(X, ⊤) ≃ₐ[Γ(S, ⊤)] Γ(X', ⊤) :=
-    { α.symm with
-      commutes' := fun r => by
-        apply α.injective
-        change α (α.symm (f.appTop.hom r)) = α (g.appTop.hom r)
-        rw [α.apply_symm_apply]
-        exact (congrArg (fun k => k r) hmap).symm }
+    AlgEquiv.ofCommutes α.symm fun r => by
+      apply α.injective
+      change α (α.symm (f.appTop.hom r)) = α (g.appTop.hom r)
+      rw [α.apply_symm_apply]
+      exact (congrArg (fun k => k r) hmap).symm
   let : Algebra.IsRelativeGlobalCompleteIntersection Γ(S, ⊤) Γ(X, ⊤) := hf
   change Algebra.IsRelativeGlobalCompleteIntersection Γ(S, ⊤) Γ(X', ⊤)
   exact Algebra.IsRelativeGlobalCompleteIntersection.of_algEquiv ea

@@ -440,7 +440,7 @@ theorem absExtForward_comp_backwardLinear (f : R →+* A) :
   refine (absExtForward_ι f N L pq.val.1 pq.val.2 n pq.property
     ((absModSummandBaseChange L N pq.val.1 pq.val.2).symm z)).trans ?_
   rw [absModSummandToGrading]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply]
   rfl
 

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import StacksFrontier.AlgebraicGeometry.Chow.RationalEquivalenceDefs
 public import StacksFrontier.AlgebraicGeometry.Chow.RelativeCycles.Restriction
 public import StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.TrdegLift
@@ -61,7 +62,7 @@ theorem residueDegree_iso {X Y : Scheme.{u}} (i : Y ⟶ X) [IsIso i] (y : Y) :
   let S := Y.residueField y
   let : Algebra R S := (i.residueFieldMap y).hom.toAlgebra
   let e : R ≃ₐ[R] S :=
-    AlgEquiv.ofRingEquiv (f := (asIso (i.residueFieldMap y)).commRingCatIsoToRingEquiv)
+    AlgEquiv.ofCommutes (asIso (i.residueFieldMap y)).commRingCatIsoToRingEquiv
       fun _ ↦ rfl
   change Module.finrank R S = 1
   rw [← e.toLinearEquiv.finrank_eq, Module.finrank_self]

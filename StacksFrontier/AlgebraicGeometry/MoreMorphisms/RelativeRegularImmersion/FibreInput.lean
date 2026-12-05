@@ -173,7 +173,7 @@ private noncomputable def algEquivResidueField {P : Type*} [CommRing P] [IsLocal
     [Algebra (ResidueField P) X] [Algebra (ResidueField P) Y]
     [IsScalarTower P (ResidueField P) X] [IsScalarTower P (ResidueField P) Y]
     (e : X ≃ₐ[P] Y) : X ≃ₐ[ResidueField P] Y :=
-  AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun c => by
+  AlgEquiv.ofCommutes e.toRingEquiv fun c => by
     obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective c
     rw [← IsLocalRing.ResidueField.algebraMap_eq,
       ← IsScalarTower.algebraMap_apply P (ResidueField P) X,

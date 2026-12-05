@@ -127,7 +127,7 @@ def koszulShiftedToTopSingleComplexMap (n : ℕ) :
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).shiftIso
       (r : ℤ) 0 (r : ℤ) (by ring)).hom.app ((koszulTopHomologySystem X f ℱ).obj (op n))
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The comparison across the shift by `r` is the class of a morphism of complexes.** The
 commutation isomorphism of `DerivedCategory.Q` with the shift, which has no formula, cancels
 against the one inside the shift isomorphism of the single functors of the derived category. -/

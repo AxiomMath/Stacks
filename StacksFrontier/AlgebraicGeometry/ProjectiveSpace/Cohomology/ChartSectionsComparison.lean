@@ -448,7 +448,7 @@ theorem coe_twistChartEquivTwistSections_inclusion (R : Type u) [CommRing R] (n 
         LocalizedModule.Away (chartDenom R n s) (MvPolynomial (Fin (n + 1)) R))
         = laurentFrac R n s (e : Fin (n + 1) → ℤ) := by
       simp only [twistSectionsBasis, Module.Basis.coe_mk]
-    simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
       chartLocalizedLinearMap, LinearMap.coe_mk, AddHom.coe_mk]
     rw [coe_twistChartEquivTwistSections_single R n d t
       (laurentMonomials_mono (Finset.coe_subset.2 hst) e.property) _ hw, hb,

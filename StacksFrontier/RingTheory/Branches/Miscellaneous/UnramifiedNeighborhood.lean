@@ -165,7 +165,7 @@ private lemma exists_notMem_annihilates_ker_localizationAtPrime
   classical
   let t := hfin.toFinset.filter (fun r => ¬ r ≤ q)
   have hex (r : {r // r ∈ t}) : ∃ a : R, a ∈ r.val ∧ a ∉ q :=
-    IsConcreteLE.not_le_iff_exists.mp (Finset.mem_filter.mp r.property).2
+    not_le_iff_exists_mem_notMem.mp (Finset.mem_filter.mp r.property).2
   choose a ha using hex
   let s := ∏ r : {r // r ∈ t}, a r
   refine ⟨s, ?_, ?_⟩

@@ -189,7 +189,7 @@ theorem IsVersalAt.exists_lift_of_isSmallExtension (U : Over S) (u₀ : U.left) 
       (ConcreteCategory.isIso_iff_bijective _).mp hresIso
     exact eSpec.bijective.comp hαbij
   let eB : K ≃ₐ[R] IsLocalRing.ResidueField B :=
-    AlgEquiv.ofRingEquiv (f := eB_ring) (by
+    AlgEquiv.ofCommutes eB_ring (by
       intro r
       rw [hAK]
       change IsLocalRing.ResidueField.mapAlgHom aAlg

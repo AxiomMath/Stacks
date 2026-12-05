@@ -303,7 +303,7 @@ theorem degOneIota_apply (g : R) {r : ℕ}
     degOneIota g f c
       = ∑ i, Finsupp.single (Finsupp.single i 1) (c i) := by
   unfold degOneIota
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.lsum_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lsum_apply]
   rw [Finsupp.sum_fintype _ _ (by intro i; simp)]
   apply Finset.sum_congr rfl
   intro i _
@@ -841,7 +841,7 @@ theorem isQuasiregularIdeal_fg {I : Ideal R} (hI : IsQuasiregularIdeal' I) : I.F
       refine ⟨g, ?_, hg⟩
       rw [hspan]
       exact Submodule.fg_span (Set.finite_range fg)
-    · rw [IsConcreteLE.not_le_iff_exists] at hIp
+    · rw [not_le_iff_exists_mem_notMem] at hIp
       obtain ⟨g, hgI, hgp⟩ := hIp
       refine ⟨g, ?_, hgp⟩
       rw [Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hgI)

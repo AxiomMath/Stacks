@@ -147,7 +147,7 @@ theorem IsRegularRingHom.comp_ringEquiv {R S T : Type*} [CommRing R] [CommRing S
   let : Algebra R S := f.toAlgebra
   let : Algebra R T := (e.toRingHom.comp f).toAlgebra
   refine ⟨RingHom.Flat.comp hf.1 (RingHom.Flat.of_bijective e.bijective), fun p _ ↦ ?_⟩
-  let ea : S ≃ₐ[R] T := AlgEquiv.ofRingEquiv (f := e) fun _ ↦ rfl
+  let ea : S ≃ₐ[R] T := AlgEquiv.ofCommutes e fun _ ↦ rfl
   let ep : p.Fiber S ≃ₐ[p.ResidueField] p.Fiber T :=
     Algebra.TensorProduct.congr (AlgEquiv.refl) ea
   have hreg : Algebra.IsGeometricallyRegular p.ResidueField (p.Fiber T) := by
@@ -531,7 +531,7 @@ private theorem isGeometricallyRegular_fiber_tensorProduct_right
       P.ResidueField C).symm
   let e : P.Fiber (C ⊗[B] D) ≃ₐ[P.ResidueField]
       P.ResidueField ⊗[q.ResidueField] q.Fiber C :=
-    AlgEquiv.ofRingEquiv (f := e₁.toRingEquiv.trans e₂.toRingEquiv) (fun x ↦ by
+    AlgEquiv.ofCommutes (e₁.toRingEquiv.trans e₂.toRingEquiv) (fun x ↦ by
       change e₂ (e₁ (algebraMap P.ResidueField _ x)) = algebraMap P.ResidueField _ x
       rw [show e₁ (algebraMap P.ResidueField _ x) =
           algebraMap P.ResidueField _ x by
@@ -741,8 +741,8 @@ public theorem isRegularRingHom_comp
   have : IsScalarTower A p.ResidueField K :=
     IsScalarTower.of_algebraMap_eq (fun _ ↦ rfl)
   let eDB : (K ⊗[p.ResidueField] p.Fiber B) ≃ₐ[B] B ⊗[A] K :=
-    AlgEquiv.ofRingEquiv
-      (f := (Algebra.TensorProduct.cancelBaseChange A p.ResidueField K K B).toRingEquiv.trans
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.cancelBaseChange A p.ResidueField K K B).toRingEquiv.trans
         (Algebra.TensorProduct.comm A K B).toRingEquiv) (fun b ↦ by
           change (Algebra.TensorProduct.comm A K B)
             ((Algebra.TensorProduct.cancelBaseChange A p.ResidueField K K B)
@@ -1372,11 +1372,11 @@ public theorem isRegularRingHom_of_ringEquiv
       IsScalarTower.of_algebraMap_eq (R := p.ResidueField) (S := q.ResidueField)
         (A := q.Fiber B) fun _ ↦ rfl
     let ek' : p.ResidueField ≃ₐ[p.ResidueField] q.ResidueField :=
-      { ek with commutes' := fun _ ↦ rfl }
+      AlgEquiv.ofCommutes ek fun _ ↦ rfl
     have hSep : Algebra.IsSeparable p.ResidueField q.ResidueField :=
       AlgEquiv.Algebra.isSeparable ek'
     let E' : p.Fiber A ≃ₐ[p.ResidueField] q.Fiber B :=
-      { E with commutes' := hE }
+      AlgEquiv.ofCommutes E hE
     have : Algebra.IsGeometricallyRegular p.ResidueField (p.Fiber A) := (h.2 p).2
     have : Algebra.IsGeometricallyRegular p.ResidueField (q.Fiber B) :=
       Algebra.IsGeometricallyRegular.of_algEquiv E'

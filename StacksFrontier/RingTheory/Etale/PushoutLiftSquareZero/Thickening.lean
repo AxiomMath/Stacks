@@ -162,13 +162,13 @@ theorem pushOf_tmul (t : T) (j : J) :
       (π t ⊗ₜ j) = t ⊗ₜ j := by
     rw [LinearEquiv.symm_apply_eq]
     rfl
-  simp only [pushOf, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, h,
+  simp only [pushOf, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, h,
     mulTensor_tmul]
 
 /-- `pushOf` composed with `π ⊗ J` is the multiplication map `T ⊗[A] J → T`. -/
 theorem pushOf_rTensor (x : T ⊗[A] J) :
     pushOf J hJ π hπ hker (π.toLinearMap.rTensor J x) = mulTensor J x := by
-  simp only [pushOf, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [pushOf, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   rw [show π.toLinearMap.rTensor J x =
       LinearEquiv.ofBijective _ (bijective_rTensor_of_ker_eq J hJ π hπ hker) x from rfl,
     LinearEquiv.symm_apply_apply]
@@ -184,7 +184,7 @@ theorem range_pushOf :
 
 /-- `pushOf` is injective when `T` is flat over `A`. -/
 theorem injective_pushOf [Module.Flat A T] : Function.Injective (pushOf J hJ π hπ hker) := by
-  simp only [pushOf, mulTensor, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [pushOf, mulTensor, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (injective_tensorMul_of_flat J T).comp
     ((TensorProduct.comm A T J).injective.comp (LinearEquiv.injective _))
 

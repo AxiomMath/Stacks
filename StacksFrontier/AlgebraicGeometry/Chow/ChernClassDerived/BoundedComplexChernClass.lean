@@ -172,7 +172,8 @@ finite locally free of rank `ρ n`, as a unit of the ring of total classes. -/
 def complexChernFactor (ρ : ℤ → ℕ)
     (hP : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n) (ρ n))
     (n : ℤ) : (TotalChowClass C sY)ˣ :=
-  let := hP n
+  -- `haveI` inlines the instance, so that unfolding `complexChernFactor` leaves no `have`.
+  haveI := hP n
   totalChernUnit C sY (P.X n) (ρ n) ^ ((n.negOnePow : ℤˣ) : ℤ)
 
 /-- A factor of rank `0` is `1`. -/

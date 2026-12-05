@@ -266,7 +266,9 @@ private lemma mapHom_bijective_of_powerTorsion
       (ιB.map : (e.functor.obj X ⟶ e.functor.obj Y) →
         (ιB.obj (e.functor.obj X) ⟶ ιB.obj (e.functor.obj Y))) :=
     Q.fullyFaithfulι.homEquiv.bijective
-  have hpre := bijective_comp_left_of_isIso (Z := D.functor.obj L) hx.inv
+  have hpre : Function.Bijective (fun g : (e.functor ⋙ ιB).obj X ⟶ D.functor.obj L =>
+      (hx.inv ≫ g : D.functor.obj (ιA.obj X) ⟶ D.functor.obj L)) :=
+    bijective_comp_left_of_isIso hx.inv
   have hLBtail : IsIso (LB.map (hy.hom ≫ D.functor.map c)) := by
     rw [Functor.map_comp]
     infer_instance
@@ -370,8 +372,8 @@ private lemma mapHom_bijective_of_powerTorsion_leftDerived
   let eModel : D.functor ≅ F := Classical.choice
     (nonempty_totalDerivedExtensionScalars_iso.{uR, uA, uM} A B F comparison hDerived)
   let XT : (Dualizing.derivedPowerTorsionProperty A I hI).FullSubcategory := ⟨T, hT⟩
-  have hD := mapHom_bijective_of_powerTorsion.{uR,uA,uM}
-    A B I hI hflat hquot XT L
+  have hD : Function.Bijective (fun f : T ⟶ L => D.functor.map f) :=
+    mapHom_bijective_of_powerTorsion.{uR,uA,uM} A B I hI hflat hquot XT L
   have hpost := bijective_comp_right_of_isIso (X := D.functor.obj T) (eModel.hom.app L)
   have hpre := bijective_comp_left_of_isIso (Z := F.obj L) (eModel.hom.app T)
   apply (Function.Bijective.of_comp_iff' hpre _).mp
@@ -448,17 +450,16 @@ theorem isIso_derivedHomBaseChangeMate_of_powerTorsion
     have hunit := hom_postcomp_unit_bijective_of_map_bijective
       a (E.inverse.obj T) L hmap
     let b := E.symm.toAdjunction
-    have hcomp : Function.Bijective
-        ((b.homEquiv T (U.obj (F.obj L))) ∘
-          (fun g : E.inverse.obj T ⟶ L => g ≫ a.unit.app L) ∘
-            (b.homEquiv T L).symm) :=
-      (b.homEquiv T _).bijective.comp
-        (hunit.comp (b.homEquiv T L).symm.bijective)
-    convert hcomp using 1
-    funext g
-    simp only [Function.comp_apply]
-    rw [b.homEquiv_naturality_right, Equiv.apply_symm_apply]
-    rfl
+    have hfun : (fun g : d.tensor.obj (X, E.functor.obj K) ⟶ E.functor.obj L =>
+        g ≫ E.functor.map (a.unit.app L)) =
+        (b.homEquiv T (U.obj (F.obj L))) ∘
+          (fun g : E.inverse.obj T ⟶ L => g ≫ a.unit.app L) ∘ (b.homEquiv T L).symm := by
+      funext g
+      simp only [Function.comp_apply]
+      rw [b.homEquiv_naturality_right, Equiv.apply_symm_apply]
+      rfl
+    rw [hfun]
+    exact (b.homEquiv T _).bijective.comp (hunit.comp (b.homEquiv T L).symm.bijective)
   have hLift : IsIso (d.hom.map
       (show (Opposite.op (E.functor.obj K), E.functor.obj L) ⟶
         (Opposite.op (E.functor.obj K), E.functor.obj (U.obj (F.obj L))) from

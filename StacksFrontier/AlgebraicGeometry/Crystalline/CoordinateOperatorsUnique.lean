@@ -147,7 +147,7 @@ noncomputable def tensorCoordinate (b : Module.Basis ι D Omega) (j : ι) :
 private theorem tensorCoordinate_tmul_basis (b : Module.Basis ι D Omega) (i j : ι) (x : M) :
     tensorCoordinate (M := M) b j (x ⊗ₜ[D] b i) = if i = j then x else 0 := by
   rw [tensorCoordinate]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.equivFinsuppOfBasisRight_apply_tmul, Module.Basis.repr_self,
     Finsupp.mapRange_single, Finsupp.lapply_apply, one_smul, Finsupp.single_apply]
 

@@ -139,10 +139,11 @@ noncomputable def gradedCoactionAlgHom (𝒜 : ℤ → σ) [GradedRing 𝒜] :
     (Algebra.TensorProduct.comm (ULift.{u} ℤ) A
       (LaurentPolynomial (ULift.{u} ℤ))).toRingEquiv.toRingHom.comp
       ((gradedActionTensorMap A).comp (gradedCoaction 𝒜))
-  AlgHom.mk φ (by
-    rintro ⟨z⟩
-    change φ (z : A) = (z : TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) A)
-    exact map_intCast φ z)
+  { φ with
+    commutes' := by
+      rintro ⟨z⟩
+      change φ (z : A) = (z : TensorProduct (ULift.{u} ℤ) (LaurentPolynomial (ULift.{u} ℤ)) A)
+      exact map_intCast φ z }
 
 /-- The coaction algebra map of a grading sends a homogeneous element `a ∈ 𝒜 n` to `Tⁿ ⊗ a`. -/
 theorem gradedCoactionAlgHom_of_mem (𝒜 : ℤ → σ) [GradedRing 𝒜] {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :

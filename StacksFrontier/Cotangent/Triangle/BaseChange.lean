@@ -130,7 +130,7 @@ private lemma isPolynomialAlgebra_of_rename {A : Type u} [CommRing A] {R : Type 
       show e (g r) = Sum.inr r from congrFun he r]
     exact MvPolynomial.sumAlgEquiv_X_inr A U R r
   let E' : MvPolynomial S A ≃ₐ[MvPolynomial R A] MvPolynomial U (MvPolynomial R A) :=
-    AlgEquiv.ofRingEquiv (f := E.toRingEquiv) (AlgHom.congr_fun hc)
+    AlgEquiv.ofCommutes E.toRingEquiv (AlgHom.congr_fun hc)
   exact ⟨U, ⟨E'.symm⟩⟩
 
 private theorem standardResolutionIterate_map_injective {A : Type u} [CommRing A]

@@ -97,14 +97,14 @@ private lemma tangentFunctor_map_pairHom_prod
       (tangentFunctor S.A S.F).map (pairHom (LinearMap.fst B N N)) _
     rw [map_add]
     repeat rw [tangentFunctor_map_pairHom_comp]
-    simp only [LinearMap.fst_prod, LinearMap.fst_comp_inl, LinearMap.fst_comp_inr,
+    simp only [LinearMap.fst_comp_prod, LinearMap.fst_comp_inl, LinearMap.fst_comp_inr,
       LinearMap.zero_comp, LinearMap.id_comp]
     exact (add_zero _).symm.trans (by congr 1; exact (h0 x).symm)
   · change (tangentFunctor S.A S.F).map (pairHom (LinearMap.snd B N N)) _ =
       (tangentFunctor S.A S.F).map (pairHom (LinearMap.snd B N N)) _
     rw [map_add]
     repeat rw [tangentFunctor_map_pairHom_comp]
-    simp only [LinearMap.snd_prod, LinearMap.snd_comp_inl, LinearMap.snd_comp_inr,
+    simp only [LinearMap.snd_comp_prod, LinearMap.snd_comp_inl, LinearMap.snd_comp_inr,
       LinearMap.zero_comp, LinearMap.id_comp]
     exact (zero_add _).symm.trans (by congr 1; exact (h0 x).symm)
 

@@ -11,8 +11,8 @@ Mathlib's sheafification of presheaves of modules, `PresheafOfModules.sheafifica
 identity of `(ringSheaf R).obj`, is a transparent definition: wherever two spellings of a
 sheafified presheaf of modules meet under projection or abbreviation heads, the elaborator and
 the kernel unfold it, down to the sheafification of the underlying presheaf of abelian groups.
-`Stacks.SheafOfModules.Tensor.sheafification R` is the same functor sealed with
-`irreducible_def`, so that it is compared by its arguments only.
+`Stacks.SheafOfModules.Tensor.sheafification R` is the same functor sealed with `@[no_expose]`:
+importing modules see a constant without a value, so that it is compared by its arguments only.
 
 The sealed functor is the last factor of the tensor product of sheaves of modules
 `Stacks.SheafOfModules.Tensor.sheafTensor` and of extension of scalars for sheaves of modules
@@ -64,7 +64,8 @@ equation brings Mathlib's transparent sheafification back. The comparison
 `CategoryTheory.Adjunction.leftAdjointUniq`, is built from `CategoryTheory.mateEquiv`, which the
 elaborator and the kernel would otherwise unfold wherever a section of a tensor sheaf is compared
 in two spellings. `sheafificationIso_eq_eqToIso` is the bridge for constructions that still carry
-`eqToIso (sheafification_def R).symm`.
+`eqToIso (sheafification_def R).symm`. Both bodies are visible in this file only: `@[no_expose]`
+hides them from the modules that import it.
 -/
 
 @[expose] public section
@@ -117,12 +118,20 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{moduleUniverse}]
 
 /-- Sheafification of presheaves of modules over `ringSheaf R`: Mathlib's
 `PresheafOfModules.sheafification` along the identity of `(ringSheaf R).obj`, the last factor of
-`sheafTensor`. It is sealed with `irreducible_def`; `sheafification_def` is the defining
-equation. -/
-noncomputable irreducible_def sheafification :
+`sheafTensor`. It is sealed with `@[no_expose]`, so that importing modules see a constant without
+a value; `sheafification_def` is the defining equation. -/
+@[no_expose]
+noncomputable def sheafification :
     PresheafOfModules.{moduleUniverse} (ringSheaf R).obj ⥤
       SheafOfModules.{moduleUniverse} (ringSheaf R) :=
   PresheafOfModules.sheafification (𝟙 (ringSheaf R).obj)
+
+/-- The defining equation of the sealed `sheafification R`: Mathlib's sheafification along the
+identity of `(ringSheaf R).obj`. -/
+theorem sheafification_def :
+    sheafification.{_, _, _, moduleUniverse} R =
+      PresheafOfModules.sheafification (𝟙 (ringSheaf R).obj) :=
+  (rfl)
 
 /-- The sheafification adjunction of `sheafification R`: Mathlib's
 `PresheafOfModules.sheafificationAdjunction` along the identity of `(ringSheaf R).obj`,
@@ -241,15 +250,35 @@ section SealedSheafification
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J CommRingCat.{w})
   [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
 
+-- The universe parameters are explicit: their order, the object universe of the site first, is the
+-- one callers instantiate (`sheafificationIso.{u + 1, u, u, u}`), whereas the file's
+-- `universe v u w z` would put the morphism universe first.
 /-- Mathlib's sheafification of presheaves of modules along the identity of `(ringSheaf R).obj` is
 the sealed `sheafification R`: the canonical isomorphism of two left adjoints of one functor.
 
-It is sealed as well, with `sheafificationIso_def`, and is used through the characterisations
-below instead of its body. -/
-noncomputable irreducible_def sheafificationIso :
-    PresheafOfModules.sheafification.{z} (𝟙 (ringSheaf R).obj) ≅ sheafification.{_, _, _, z} R :=
+It is sealed as well (`@[no_expose]`), with `sheafificationIso_def`, and is used through the
+characterisations below instead of its body. -/
+@[no_expose]
+noncomputable def sheafificationIso.{siteUniverse, morphismUniverse, coefficientUniverse,
+      moduleUniverse}
+    {C : Type siteUniverse} [Category.{morphismUniverse} C] {J : GrothendieckTopology C}
+    (R : Sheaf J CommRingCat.{coefficientUniverse})
+    [J.WEqualsLocallyBijective AddCommGrpCat.{moduleUniverse}]
+    [HasWeakSheafify J AddCommGrpCat.{moduleUniverse}] :
+    PresheafOfModules.sheafification.{moduleUniverse} (𝟙 (ringSheaf R).obj) ≅
+      sheafification.{_, _, _, moduleUniverse} R :=
   (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).leftAdjointUniq
     (sheafificationAdjunction R)
+
+/-- The defining equation of `sheafificationIso`: the comparison of the two left adjoints
+`PresheafOfModules.sheafification` and `sheafification R` of one functor. -/
+theorem sheafificationIso_def :
+    sheafificationIso.{_, _, _, z} R =
+      ((PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).leftAdjointUniq
+          (sheafificationAdjunction R) :
+        PresheafOfModules.sheafification.{z} (𝟙 (ringSheaf R).obj) ≅
+          sheafification.{_, _, _, z} R) :=
+  (rfl)
 
 /-- Read through Mathlib's sheafification adjunction, `sheafificationIso R` is the unit of
 `sheafificationAdjunction R`. -/

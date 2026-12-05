@@ -40,7 +40,7 @@ public theorem trace_eq_of_linearEquiv_comm {K V W : Type*} [Field K] [AddCommGr
   congr 1
   refine LinearMap.ext fun w => ?_
   rw [LinearEquiv.conj_apply_apply]
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] using
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] using
     LinearMap.congr_fun h (L.symm w)
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
@@ -124,7 +124,7 @@ public theorem LAdicSheaf.trace_rationalStalkMap_comp_rationalStalkEnd_eq_of_com
   have hcomm : e.toLinearMap ∘ₗ (LAdicSheaf.stalkMap ψ t ∘ₗ LAdicSheaf.stalkEnd B X ℓ F b ^ k) =
       (LAdicSheaf.stalkMap ψ s ∘ₗ LAdicSheaf.stalkEnd B X ℓ F a ^ k) ∘ₗ e.toLinearMap :=
     LinearMap.ext fun v => by
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, pow_apply_eq_iterate]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, pow_apply_eq_iterate]
       rw [LAdicSheaf.stalkPointEquiv_stalkMap B X ℓ θ ψ, hEk v]
   have hbase (u : GeometricPoint X.obj) (c : GeometricPoint.Hom u u) :
       LAdicSheaf.rationalStalkMap ψ u ∘ₗ LAdicSheaf.rationalStalkEnd B X ℓ F c ^ k =

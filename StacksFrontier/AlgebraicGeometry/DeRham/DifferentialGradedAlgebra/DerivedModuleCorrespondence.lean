@@ -3,6 +3,7 @@ module
 public import StacksFrontier.AlgebraicGeometry.DeRham.DifferentialGradedAlgebra.ClassToDerivedMorphism
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedCohomologyDerivedHom
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedQuasiIsomorphisms
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedForgetConnecting
 public import StacksFrontier.Topology.Sheaves.Cohomology.ModuleComparison.RealizationShift
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.FromTheStructureSheaf
 public import StacksFrontier.Topology.Sheaves.Cohomology.DerivedGlobalCupProduct.UnitEvaluation
@@ -110,27 +111,39 @@ noncomputable def unitComplexRingHom :
   unitAlgebraComplexHom (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)))
 
 /-- A morphism `A ⟶ M[n]` of `D(A, d)`, with its differential graded structure forgotten and
-precomposed with the unit `O ⟶ A`: a morphism `O ⟶ M[n]` of `D(O)`. -/
+precomposed with the unit `O ⟶ A`: a morphism `O ⟶ M[n]` of `D(O)`. The two ends are identified
+with the underlying complexes by `Localization.Lifting.iso`. -/
 noncomputable def forgetUnitHom (n : ℤ)
     (g : (toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj (regularModule A)) ⟶
         ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦n⟧) :
     DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.structureSheafComplex X) ⟶
       DerivedCategory.Q.obj (M.complex⟦n⟧) :=
   DerivedCategory.Q.map (unitComplexRingHom A) ≫
+    (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+      (homotopyForget A) (derivedForget A)).inv.app
+      ((HomotopyCategory.quotient A).obj (regularModule A)) ≫
     (derivedForget A).map
       (g ≫ ((toDerivedCategory.{u, u, u} A).commShiftIso n).inv.app
         ((HomotopyCategory.quotient A).obj M)) ≫
+    (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+      (homotopyForget A) (derivedForget A)).hom.app
+      (((HomotopyCategory.quotient A).obj M)⟦n⟧) ≫
     eqToHom (congrArg DerivedCategory.Q.obj (HomotopyCategory.shiftFunctor_obj_complex A n M))
 
 /-- Forgetting the action on the image in `D(A, d)` of a morphism of the homotopy category is
-forgetting it on the homotopy category. -/
+forgetting it on the homotopy category, read through the identification
+`Localization.Lifting.iso` of `toDerivedCategory A ⋙ derivedForget A` with `homotopyForget A`
+at both ends. -/
 theorem derivedForget_map_toDerivedCategory_map {N N' : DifferentialGradedModule.{u, u, u} A}
     (f : (HomotopyCategory.quotient A).obj N ⟶ (HomotopyCategory.quotient A).obj N') :
     (derivedForget A).map ((toDerivedCategory.{u, u, u} A).map f) =
-      (homotopyForget A).map f := by
-  refine (Functor.congr_hom (toDerivedCategory_comp_derivedForget A) f).trans ?_
-  change 𝟙 _ ≫ (homotopyForget A).map f ≫ 𝟙 _ = (homotopyForget A).map f
-  rw [Category.id_comp, Category.comp_id]
+      (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+          (homotopyForget A) (derivedForget A)).hom.app ((HomotopyCategory.quotient A).obj N) ≫
+        (homotopyForget A).map f ≫
+        (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+          (homotopyForget A) (derivedForget A)).inv.app ((HomotopyCategory.quotient A).obj N') :=
+  (NatIso.naturality_2 (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A)
+    (quasiIsomorphisms A) (homotopyForget A) (derivedForget A)) f).symm
 
 private theorem Q_map_eq_of_Qh_map_quotient_map {C : Type*} [Category C]
     [Abelian C] [HasDerivedCategory C] {K L : CochainComplex C ℤ} (f : K ⟶ L)
@@ -142,6 +155,24 @@ private theorem Q_map_eq_of_Qh_map_quotient_map {C : Type*} [Category C]
   have key := DerivedCategory.quotientCompQhIso_hom_naturality f
   rw [h] at key
   simpa using key.symm
+
+/-- Let `α : T ⋙ F ≅ H`, let `f : P ⟶ P'` and `g : Z ⟶ P'`, and let `β` be an isomorphism with
+`β.hom = T.map g`. If `u ≫ H.map f = y ≫ e⁻¹ ≫ H.map g` for an isomorphism `e`, then `y` is `u`
+followed by the image under `F` of `T.map f ≫ β⁻¹`, read through `α` at both ends, and by `e`. -/
+private theorem comp_inv_app_comp_map_comp_hom_app_comp_eq {C D E : Type*} [Category* C]
+    [Category* D] [Category* E] {T : C ⥤ D} {F : D ⥤ E} {H : C ⥤ E} (α : T ⋙ F ≅ H)
+    {P P' Z : C} (f : P ⟶ P') (g : Z ⟶ P') (β : T.obj Z ≅ T.obj P') (hβ : β.hom = T.map g)
+    {U V : E} (u : U ⟶ H.obj P) (e : H.obj Z ≅ V) (y : U ⟶ V)
+    (h : u ≫ H.map f = y ≫ e.inv ≫ H.map g) :
+    u ≫ α.inv.app P ≫ F.map (T.map f ≫ β.inv) ≫ α.hom.app Z ≫ e.hom = y := by
+  have : IsIso (H.map g) := by
+    rw [← NatIso.naturality_1 α g, Functor.comp_map, ← hβ]
+    infer_instance
+  rw [← cancel_mono (e.inv ≫ H.map g), ← h]
+  simp only [Category.assoc, Iso.hom_inv_id_assoc]
+  rw [← NatTrans.naturality, Functor.comp_map, ← Functor.map_comp_assoc, Category.assoc, ← hβ,
+    Iso.inv_hom_id, Category.comp_id]
+  exact whisker_eq u (NatIso.naturality_1 α f)
 
 private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n : ℤ)
     (b : shiftedModule A M n ⟶ I) (hb : QuasiIso b.toHomologicalComplex)
@@ -164,28 +195,20 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
       (((toDerivedCategory.{u, u, u} A).commShiftIso n).app
         ((HomotopyCategory.quotient A).obj M)).hom) = y
   rw [Category.id_comp]
-  have : IsIso (DerivedCategory.Q.map b.toHomologicalComplex) :=
-    (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 hb
   obtain ⟨G, rfl⟩ := (HomotopyCategory.quotient A).map_surjective v
   replace hv := (congrArg DerivedCategory.Qh.map (regularHomotopyHomAddEquiv_quotient_map
     (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))) G).symm).trans hv
-  let e := eqToHom (congrArg DerivedCategory.Q.obj
-    (HomotopyCategory.shiftFunctor_obj_complex A n M).symm)
+  have hN := HomotopyCategory.shiftFunctor_obj_complex A n M
   change DerivedCategory.Qh.map ((_root_.HomotopyCategory.quotient
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ)).map
       (unitComplexRingHom A ≫ G.toHomologicalComplex)) =
     (((DerivedCategory.quotientCompQhIso _).app
       (AlgebraicGeometry.RingedSite.structureSheafComplex X)).hom ≫
-      ((𝟙 _ ≫ y) ≫ (e ≫ DerivedCategory.Q.map b.toHomologicalComplex))) ≫
+      ((𝟙 _ ≫ y) ≫ (eqToHom (congrArg DerivedCategory.Q.obj hN.symm) ≫
+        DerivedCategory.Q.map b.toHomologicalComplex))) ≫
       ((DerivedCategory.quotientCompQhIso _).app I.complex).inv at hv
   have hQ := Q_map_eq_of_Qh_map_quotient_map _ _ hv
   rw [Category.id_comp] at hQ
-  have hhom : ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).hom =
-      DerivedCategory.Q.map b.toHomologicalComplex := by
-    rw [Functor.mapIso_hom]
-    exact derivedForget_map_toDerivedCategory_map A _
-  rw [← hhom] at hQ
-  have hQ' := (DerivedCategory.Q.map_comp _ _).symm.trans hQ
   have h1 : (((toDerivedCategory.{u, u, u} A).map ((HomotopyCategory.quotient A).map G) ≫
         (toDerivedCategoryIso b hb).inv) ≫
       (((toDerivedCategory.{u, u, u} A).commShiftIso n).app
@@ -197,16 +220,13 @@ private theorem forgetUnitHom_aux {I : DifferentialGradedModule.{u, u, u} A} (n 
     rw [Category.assoc, Iso.app_hom, Iso.hom_inv_id_app]
     exact Category.comp_id _
   unfold forgetUnitHom
-  rw [h1, Functor.map_comp, derivedForget_map_toDerivedCategory_map, homotopyForget_quotient_map A]
-  change _ ≫ (_ ≫ ((derivedForget A).mapIso (toDerivedCategoryIso (J := X.J) b hb)).inv) ≫ _ = _
-  refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (· ≫ _) (Category.assoc _ _ _).symm).trans ?_
-  refine (congrArg (fun t => (t ≫ _) ≫ _) hQ').trans ?_
-  refine (congrArg (· ≫ _) ((Category.assoc _ _ _).trans (congrArg (y ≫ ·)
-    ((Category.assoc _ _ _).trans ((congrArg (e ≫ ·) (Iso.hom_inv_id _)).trans
-      (Category.comp_id _)))))).trans ?_
-  exact (Category.assoc _ _ _).trans ((congrArg (y ≫ ·) (eqToHom_trans _ _)).trans
-    (Category.comp_id _))
+  rw [h1]
+  exact comp_inv_app_comp_map_comp_hom_app_comp_eq
+    (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+      (homotopyForget A) (derivedForget A))
+    ((HomotopyCategory.quotient A).map G) ((HomotopyCategory.quotient A).map b)
+    (toDerivedCategoryIso b hb) rfl (DerivedCategory.Q.map (unitComplexRingHom A))
+    (eqToIso (congrArg DerivedCategory.Q.obj hN)) y ((Functor.map_comp _ _ _).symm.trans hQ)
 
 private theorem Qh_map_regularHomotopyHomAddEquiv_symm
     (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
@@ -236,14 +256,20 @@ theorem forgetUnitHom_cohomologyAddEquivDerivedHom (n : ℤ) (x : cohomology M n
   exact Qh_map_regularHomotopyHomAddEquiv_symm _ _ _ _
 
 /-- Forgetting the action of `A`, on a morphism `M ⟶ M[n]` of `D(A, d)`: the morphism
-`M ⟶ M[n]` of `D(O)` between the underlying complexes. -/
+`M ⟶ M[n]` of `D(O)` between the underlying complexes. The two ends are identified with the
+underlying complexes by `Localization.Lifting.iso`. -/
 noncomputable def derivedForgetShiftedHom (n : ℤ)
     (g : (toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M) ⟶
         ((toDerivedCategory.{u, u, u} A).obj ((HomotopyCategory.quotient A).obj M))⟦n⟧) :
     DerivedCategory.Q.obj M.complex ⟶ (DerivedCategory.Q.obj M.complex)⟦n⟧ :=
-  (derivedForget A).map
+  (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+      (homotopyForget A) (derivedForget A)).inv.app ((HomotopyCategory.quotient A).obj M) ≫
+    (derivedForget A).map
       (g ≫ ((toDerivedCategory.{u, u, u} A).commShiftIso n).inv.app
         ((HomotopyCategory.quotient A).obj M)) ≫
+    (Localization.Lifting.iso (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms A)
+      (homotopyForget A) (derivedForget A)).hom.app
+      (((HomotopyCategory.quotient A).obj M)⟦n⟧) ≫
     eqToHom (congrArg DerivedCategory.Q.obj (HomotopyCategory.shiftFunctor_obj_complex A n M)) ≫
     (DerivedCategory.Q.commShiftIso n).hom.app M.complex
 
@@ -256,7 +282,8 @@ theorem unitComplexRingHom_derivedForgetShiftedHom (n : ℤ)
       forgetUnitHom A (regularModule A) n g ≫
         (DerivedCategory.Q.commShiftIso n).hom.app (regularModule A).complex := by
   unfold derivedForgetShiftedHom forgetUnitHom
-  exact ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))).symm
+  exact ((Category.assoc _ _ _).trans (whisker_eq _ ((Category.assoc _ _ _).trans
+    (whisker_eq _ ((Category.assoc _ _ _).trans (whisker_eq _ (Category.assoc _ _ _))))))).symm
 
 /-- **Forgetting the action and precomposing with the unit is a bijection** from the morphisms
 `A ⟶ M[n]` of `D(A, d)` onto the morphisms `O ⟶ M[n]` of `D(O)`: by
@@ -285,8 +312,8 @@ theorem unitComplexRingHom_derivedForgetShiftedHom_bijective (n : ℤ) :
         (regularModule A).complex) h,
       fun y => ⟨y ≫ (DerivedCategory.Q.commShiftIso n).inv.app (regularModule A).complex,
         by simp⟩⟩
-  convert h₂.comp (forgetUnitHom_bijective A (regularModule A) n) using 1
-  exact funext (unitComplexRingHom_derivedForgetShiftedHom A n)
+  simp only [unitComplexRingHom_derivedForgetShiftedHom]
+  exact h₂.comp (forgetUnitHom_bijective A (regularModule A) n)
 
 /-- The translation functors of `D(A, d)`, named so that they can be supplied for a sheaf of
 differential graded algebras whose ringed site is not found by unification. -/

@@ -111,7 +111,7 @@ The Tor amplitude of a ringed space is measured against
 while the statements of Stacks 0ATN measure finite Tor dimension against
 `Stacks.SheafOfModules.canonicalDerivedTensorProduct`, indexed by the ringed site.  The two are
 the same quantified statement over two constructions of the derived tensor product of Stacks 06YU,
-each made opaque with `irreducible_def`, and `AlgebraicGeometry.RingedSite.derivedTensorObjIso`
+each made opaque with `@[no_expose]`, and `AlgebraicGeometry.RingedSite.derivedTensorObjIso`
 identifies their bifunctors at every pair of objects, so the two notions agree term by term in the
 test module. -/
 public theorem hasTorAmplitude_ringedSite (E : DerivedCategory

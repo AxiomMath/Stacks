@@ -290,7 +290,7 @@ zero otherwise. -/
 theorem coord_trunc (k m : ℕ) (x : M.M) :
     D.coord m (D.trunc k x) = if m < k then D.coord m x else 0 := by
   have h : D.coords (D.trunc k x) = D.truncMap k (D.coords x) := by
-    simp only [trunc, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [trunc, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply]
   rw [D.coord_apply, h, D.truncMap_apply k m (D.coords x), D.coord_apply]
 

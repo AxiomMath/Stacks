@@ -129,7 +129,7 @@ private theorem exists_span_image_quotient_eq_top (𝔪 : Ideal R) [𝔪.IsMaxim
       = (fiberEquivQuotSMul 𝔪).toLinearMap '' Set.range b := by
     rw [← Set.range_comp, ← Set.range_comp]
     exact congrArg Set.range (funext fun i ↦ by
-      simp only [Function.comp_apply, ← hx i, TensorProduct.mk_apply, LinearEquiv.coe_coe,
+      simp only [Function.comp_apply, ← hx i, TensorProduct.mk_apply, LinearEquiv.coe_toLinearMap,
         fiberEquivQuotSMul_one_tmul])
   rw [himg, Submodule.span_image, ← Submodule.restrictScalars_span R 𝔪.ResidueField hsurj,
     b.span_eq, Submodule.restrictScalars_top, Submodule.map_top, LinearMap.range_eq_top]

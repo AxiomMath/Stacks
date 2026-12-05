@@ -27,7 +27,6 @@ out by `P` is a fibred category, and its presheaf `Mor(x, y)` is isomorphic to t
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory
 
 open Limits Opposite

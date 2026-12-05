@@ -140,7 +140,7 @@ private theorem functionField_algEquiv_of_birationalOver
     (((Scheme.ΓSpecIso (.of k)).inv).hom a)
   let cY (a : k) := (Spec (.of k)).Γevaluation (sY (genericPoint Y))
     (((Scheme.ΓSpecIso (.of k)).inv).hom a)
-  refine ⟨AlgEquiv.ofRingEquiv (f := eR) ?_⟩
+  refine ⟨AlgEquiv.ofCommutes eR ?_⟩
   intro a
   change eY.symm (eK (eX (algebraMap k (Stacks.Chow.rationalFunctions X) a))) =
     algebraMap k (Stacks.Chow.rationalFunctions Y) a

@@ -268,8 +268,8 @@ theorem isLocalization_restrictedCommRing [IsAffine A.obj.thickening.target.sche
         Γ(A.obj.thickening.target.scheme, ⊤)]
       ((restrictedCommRing A).obj
         (op (A.obj.thickening.target.scheme.basicOpen g)) : Type u) :=
-    { openTopResEquiv A (A.obj.thickening.target.scheme.basicOpen g) with
-      commutes' := fun _ ↦ rfl }
+    AlgEquiv.ofCommutes (openTopResEquiv A (A.obj.thickening.target.scheme.basicOpen g))
+      fun _ ↦ rfl
   have : IsLocalization (Submonoid.powers g)
       ((restrictedCommRing A).obj
         (op (A.obj.thickening.target.scheme.basicOpen g)) : Type u) :=

@@ -274,7 +274,7 @@ private theorem exists_smul_eq_zero_of_mem_ker_cotangentMap
     | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
     | tmul t x =>
       dsimp only [I] at *
-      simp only [eP, eQ, eI, g, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [eP, eQ, eI, g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.trans_apply, AlgebraTensorModule.cancelBaseChange_symm_tmul,
         LinearEquiv.baseChange_tmul, Extension.cotangentEquiv_tmul,
         one_smul, LinearMap.liftBaseChange_tmul, Extension.Cotangent.map_mk,
@@ -450,14 +450,13 @@ private theorem flat_rename_castAdd {R : Type*} [CommRing R] (r s : ℕ) :
     simp [f, e']
   let E' : MvPolynomial (Fin (r + s)) R ≃ₐ[MvPolynomial (Fin r) R]
       MvPolynomial (Fin s) (MvPolynomial (Fin r) R) :=
-    { E.toRingEquiv with
-      commutes' := fun p => by
-        change MvPolynomial.sumAlgEquiv R (Fin s) (Fin r)
-          (MvPolynomial.renameEquiv R e' (f p)) = MvPolynomial.C p
-        rw [show MvPolynomial.renameEquiv R e' (f p) =
-          MvPolynomial.rename Sum.inr p from DFunLike.congr_fun hrename p]
-        exact DFunLike.congr_fun (MvPolynomial.sumAlgEquiv_comp_rename_inr
-          R (Fin s) (Fin r)) p }
+    AlgEquiv.ofCommutes E.toRingEquiv fun p => by
+      change MvPolynomial.sumAlgEquiv R (Fin s) (Fin r)
+        (MvPolynomial.renameEquiv R e' (f p)) = MvPolynomial.C p
+      rw [show MvPolynomial.renameEquiv R e' (f p) =
+        MvPolynomial.rename Sum.inr p from DFunLike.congr_fun hrename p]
+      exact DFunLike.congr_fun (MvPolynomial.sumAlgEquiv_comp_rename_inr
+        R (Fin s) (Fin r)) p
   exact Module.Flat.of_linearEquiv E'.toLinearEquiv
 
 /-- The induced map of completions sends the canonical image of `r` to that of `f r`. -/

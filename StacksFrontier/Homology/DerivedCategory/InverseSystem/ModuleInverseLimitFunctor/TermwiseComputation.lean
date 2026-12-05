@@ -53,10 +53,6 @@ attribute [local instance] ModuleInverseLimit.moduleDiagramFunctor_additive
 
 attribute [local instance] HasDerivedCategory.standard
 
--- The prefix systems below are compared with limits and products of restricted modules, whose
--- scalar actions agree only after unfolding the module structures involved.
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory Limits ZeroObject DerivedCategory Pretriangulated
 
 noncomputable section
@@ -92,6 +88,7 @@ private theorem inverseLimitToProduct_pi (rings : ℕᵒᵖ ⥤ RingCat.{u})
   Pi.lift_comp_π (fun index : ℕ =>
     limit.π (ModuleInverseLimit.moduleDiagram rings system) (Opposite.op index)) index
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem inverseLimitToProduct_naturality (rings : ℕᵒᵖ ⥤ RingCat.{u})
     {source target : PresheafOfModules.{v} rings} (morphism : source ⟶ target) :
     ModuleInverseLimit.inverseLimitToProduct rings source ≫ ModuleInverseLimit.productMap rings

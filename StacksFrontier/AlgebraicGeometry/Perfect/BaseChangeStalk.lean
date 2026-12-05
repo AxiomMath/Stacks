@@ -308,7 +308,7 @@ public theorem pullback_stalk_isLocalization
           DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hmap) r
         let : Algebra T C := φ.toAlgebra
         let ae : ((Spec (.of T)).presheaf.stalk q : Type _) ≃ₐ[T] C :=
-          AlgEquiv.ofRingEquiv he
+          AlgEquiv.ofCommutes e he
         let p : PrimeSpectrum T := q
         have : IsLocalization.AtPrime
             ((Spec (.of T)).presheaf.stalk q) p.asIdeal := by

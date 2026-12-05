@@ -45,7 +45,7 @@ theorem linearEquiv_symm_mem_maximalIdeal (t : M.presheaf.stalk x)
     hβ.linearEquiv.symm t ∈ maximalIdeal (X.presheaf.stalk x) := by
   rw [← hβ.map_maximalIdeal, Submodule.mem_map] at ht
   obtain ⟨a, ha, rfl⟩ := ht
-  rw [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  rw [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   exact ha
 
 /-- The coefficient against a stalk basis of an element of `𝔪_x M_x`, an element of `𝔪_x`. -/

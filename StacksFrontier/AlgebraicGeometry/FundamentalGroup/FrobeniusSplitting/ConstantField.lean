@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.PNat.Prime
 public import StacksFrontier.AlgebraicGeometry.Curves.FiniteEtaleCoverConstantField
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.FieldValuedPointCount
 public import Mathlib.FieldTheory.Finite.GaloisField

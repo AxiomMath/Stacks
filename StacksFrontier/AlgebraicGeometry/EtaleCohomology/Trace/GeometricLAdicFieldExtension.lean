@@ -405,7 +405,7 @@ theorem LAdicSheaf.trace_rationalGeometricCompactlySupportedFrobenius_fieldExten
     ((LAdicSheaf.rationalFieldExtensionCohomologyIso B X ℓ f j k' kbar F i).inv.hom v)
   simp only [LinearMap.coe_comp] at hv
   rw [LinearEquiv.conj_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   have hi : (LAdicSheaf.rationalFieldExtensionCohomologyIso B X ℓ f j k' kbar F i).hom.hom
       ((LAdicSheaf.rationalFieldExtensionCohomologyIso B X ℓ f j k' kbar F i).inv.hom v) = v :=
     Iso.inv_hom_id_apply (LAdicSheaf.rationalFieldExtensionCohomologyIso B X ℓ f j k' kbar F i) v

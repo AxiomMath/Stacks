@@ -70,7 +70,7 @@ the hypothesis shape the tensor lemma wants.
 Monomorphy is then checked on the underlying presheaf and transported by sheafification, which is
 left exact.  On sections, with the instances pinned as above, the map
 `CategoryTheory.ModuleCat.extendScalars` induces *is* `LinearMap.lTensor`, so no rewriting along
-`LinearMap.baseChange_eq_ltensor` is needed.
+`LinearMap.baseChange_eq_lTensor` is needed.
 
 ## References
 

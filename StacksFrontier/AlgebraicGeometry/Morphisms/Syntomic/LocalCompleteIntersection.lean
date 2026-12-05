@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Syntomic.Defs
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.Data.List.TFAE

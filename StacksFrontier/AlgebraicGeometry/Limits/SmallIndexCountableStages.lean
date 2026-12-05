@@ -64,7 +64,7 @@ theorem _root_.Cardinal.mk_option_sigma_lt {K : Type u} [Finite K] {X : K → Ty
   refine (Cardinal.sum_le_mk_mul_iSup _).trans_lt
     (Cardinal.mul_lt_of_lt hκ.le ((Cardinal.lt_aleph0_of_finite K).trans hκ) ?_)
   rcases isEmpty_or_nonempty K with hK | hK
-  · rw [ciSup_of_empty]
+  · rw [iSup_of_empty]
     exact zero_le.trans_lt (Cardinal.aleph0_pos.trans hκ)
   · obtain ⟨k, hk⟩ := exists_eq_ciSup_of_finite (f := fun k => #(X k))
     exact hk ▸ h k

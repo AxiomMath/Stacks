@@ -61,11 +61,11 @@ def bigFppfSquare :
       constForget X ⋙ SpacesEtale.inclusion T.schemeSite S T.scheme_mem X where
   app := bigFppfSquareApp a
   naturality {_V V'} g := Over.OverMorphism.ext
-    (((Over.comp_left _ _ _ _ _).trans
+    (((Over.comp_left _ _).trans
       (congrArg (· ≫ pullback.fst V'.obj.obj.hom (a.app (op V'.degree)))
       (SimplicialOver.augmentationFunctor_map_left_overSimplicialObjectAugmentationFunctorLeft a
         ((toBigFppfTotal U).map ((pullbackFunctor a).map g))))).trans
-      ((pullback.lift_fst _ _ _).trans (Over.comp_left _ _ _ _ _).symm))
+      ((pullback.lift_fst _ _ _).trans (Over.comp_left _ _).symm))
 
 /-- **The square of sites of Stacks 0DH5**:
 `(V/X in degree n) ↦ V ×_X U_n / U_n ↦ V ×_X U_n / X` against `(V/X in degree n) ↦ V/X`,

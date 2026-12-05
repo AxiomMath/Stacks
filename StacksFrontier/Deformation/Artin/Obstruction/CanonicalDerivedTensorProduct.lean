@@ -450,12 +450,8 @@ public noncomputable def canonicalDerivedTensorProduct (A : Type u) [CommRing A]
               ((MonoidalCategory.leftUnitorNatIso
                 (CochainComplex (ModuleCat.{u} A) ℤ)).inv.app K) := by
         simp only [compareRightUnit, NatTrans.comp_app, Functor.whiskerLeft_app,
-          Functor.rightUnitor_hom_app]
-        exact congrArg
-          (fun z => (canonicalLeftUnitor (A := A)).hom.app (DerivedCategory.Q.obj K) ≫ z)
-          (Category.id_comp (DerivedCategory.Q.map
-            ((MonoidalCategory.leftUnitorNatIso
-              (CochainComplex (ModuleCat.{u} A) ℤ)).inv.app K)))
+          Functor.rightUnitor_hom_app, Functor.leftUnitor_inv_app, Functor.whiskerRight_app,
+          Functor.comp_obj, Functor.id_obj, Category.id_comp]
       have h_unitor :
           (MonoidalCategory.leftUnitorNatIso (CochainComplex (ModuleCat.{u} A) ℤ)).inv.app K ≫
             (HomologicalComplex.leftUnitor K).hom = 𝟙 _ := by

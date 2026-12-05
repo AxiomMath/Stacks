@@ -174,7 +174,7 @@ def pointsSchemeToSpec : pointsScheme k T ⟶ Spec (CommRingCat.of k) :=
 spectrum.
 
 This is Mathlib's `Pi.constRingHom`, bundled into `CommRingCat`. It had been re-derived here as
-`Pi.ringHom fun _ ↦ RingHom.id k`, the same map spelled differently, while two other places in
+`RingHom.pi fun _ ↦ RingHom.id k`, the same map spelled differently, while two other places in
 this library already wrote `CommRingCat.ofHom (Pi.constRingHom _ _)` for it
 (`StacksFrontier/Examples/QuasiCoherentPushforward/SeparatedNotQuasiCompact.lean:70` and
 `StacksFrontier/AlgebraicGeometry/Spaces/PointsAndCoverings/InfiniteProduct.lean:109`) and a third

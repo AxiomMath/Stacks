@@ -107,7 +107,6 @@ open scoped TensorProduct
 variable {R : Type uR} {R' : Type uA} [CommRing R] [CommRing R']
 
 set_option backward.isDefEq.respectTransparency false
-
 /-- The projection formula `V ⊗_{R'} (R' ⊗_R W) ≅ V ⊗_R W` for a ring homomorphism
 `φ : R →+* R'`, an `R'`-module `V` and an `R`-module `W`, read as an isomorphism of
 `R`-modules. -/
@@ -574,8 +573,6 @@ public theorem baseChange_tensor_iso_comm (φ : R →+* R')
     congr 1
     exact (projectionFormulaIso_natural_right φ (L.X q) (K.d pp (pp + 1))).symm
 
-set_option maxHeartbeats 2000000 in
--- Assembling the degreewise comparisons into a map of complexes.
 /-- The base-change comparison of total complexes: the underlying complex of `R`-modules of
 `L ⊗_{R'} (R' ⊗_R K)` is `L ⊗_R K`. -/
 public noncomputable def baseChange_tensor_iso (φ : R →+* R')
@@ -613,8 +610,6 @@ public noncomputable def baseChange_tensor_iso (φ : R →+* R')
     (fun i j hij => baseChange_tensor_iso_comm φ K L i j hij)
 
 
-set_option maxHeartbeats 2000000 in
--- Naturality is checked on the summands of the two total complexes.
 /-- The base-change comparison of total complexes is natural in the complex over `R`. -/
 public lemma baseChange_tensor_iso_naturality (φ : R →+* R')
     {K K' : CochainComplex (ModuleCat.{max v uR uA} R) ℤ}

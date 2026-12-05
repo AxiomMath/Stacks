@@ -485,7 +485,7 @@ theorem isBaseChange_pullbackSectionsₗ [F.IsQuasicoherent] {W : X.Opens}
   have h1 : k₁ (cₗ (pullbackSections g F W m)) = kc (k₂ (bₗ (aₗ m))) := by
     rw [hbnorm]
     exact hL.trans hR.symm
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, aₗ.symm_apply_apply]
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, aₗ.symm_apply_apply]
   change pullbackSections g F W m = cₗ.symm (k₁.symm (kc (k₂ (bₗ (aₗ m)))))
   rw [← h1]
   exact (Eq.trans (congrArg (fun z => cₗ.symm z)

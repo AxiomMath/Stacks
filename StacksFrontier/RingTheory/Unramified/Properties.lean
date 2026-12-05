@@ -2,6 +2,9 @@ module
 
 
 public import StacksFrontier.RingTheory.Unramified.Defs
+import Mathlib.RingTheory.Extension.Presentation.Core
+import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.Kaehler.TensorProduct

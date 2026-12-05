@@ -243,7 +243,7 @@ public theorem standardAffineDescent_of_productAdequacy {τ : CoveringTopology} 
   exact AdequateFunctor.CechExactOn.of_iso
     (ObjectProperty.isoMk (P := AdequateFunctor.algebraInSite.{u, u} ↥A
       (schemeSizeBelow B.cutoff))
-      (CommAlgCat.isoMk { toRingEquiv := RingEquiv.refl _, commutes' := fun a => rfl }))
+      (CommAlgCat.isoMk (AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl)))
     (cechExactOn_affineSectionFunctor_pi.{u, m} B F A f hA (coveringAlgebra A' g) hstd')
 
 end Stacks.Adequate

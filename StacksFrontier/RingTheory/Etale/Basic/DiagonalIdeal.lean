@@ -126,7 +126,7 @@ private lemma formallyEtale_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e
     e.toRingHom.FormallyEtale := by
   let _ : Algebra A B := e.toRingHom.toAlgebra
   exact Algebra.FormallyEtale.of_equiv (R := A) (A := A)
-    (AlgEquiv.ofRingEquiv (f := e) fun _ => by simp [RingHom.algebraMap_toAlgebra])
+    (AlgEquiv.ofCommutes e fun _ => by simp [RingHom.algebraMap_toAlgebra])
 
 /-! #### The two base changes `S ⊗[R] S → S' ⊗[R] S → S' ⊗[R] S'` -/
 
@@ -200,7 +200,7 @@ private lemma formallyEtale_qmapSwap [Algebra.FormallyEtale S S'] :
   let _ : Algebra (S ⊗[R] S') (S' ⊗[R] S') :=
     (qmapSwap (R := R) (S := S) (S' := S')).toRingHom.toAlgebra
   exact Algebra.FormallyEtale.of_equiv (R := S ⊗[R] S') (A := (S ⊗[R] S') ⊗[S] S')
-    (AlgEquiv.ofRingEquiv (f := swapEquiv) fun t => by
+    (AlgEquiv.ofCommutes swapEquiv fun t => by
       rw [RingHom.algebraMap_toAlgebra]
       exact swapEquiv_algebraMap t)
 
@@ -305,7 +305,7 @@ private lemma quotMap_qmap_bijective [Algebra.FormallyEtale S S'] (n : ℕ) :
 private noncomputable def quotEquiv [Algebra.FormallyEtale S S'] (n : ℕ) :
     ((S' ⊗[R] S) ⧸ iideal (R := R) (S := S) (S' := S') ^ n) ≃ₐ[S']
       ((S' ⊗[R] S') ⧸ KaehlerDifferential.ideal R S' ^ n) :=
-  AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective _ (quotMap_qmap_bijective n))
+  AlgEquiv.ofCommutes (RingEquiv.ofBijective _ (quotMap_qmap_bijective n))
     (quotMap_algebraMap n)
 
 private lemma quotEquiv_mk [Algebra.FormallyEtale S S'] (n : ℕ) (t : S' ⊗[R] S) :

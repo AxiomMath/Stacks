@@ -983,11 +983,10 @@ def sectionsAlgEquiv {D : Situation.{u}} {U : D.X.affineOpens} (ch : D.LaurentCh
   letI := Stacks.Smooth.algebraAppLE D.f hUV
   letI := Stacks.Smooth.algebraAppLE D.laurentToBase
     (D.laurentPreimage_le_laurentToBase_preimage hUV)
-  { ch.sectionsRingEquiv with
-    commutes' := fun r => by
-      rw [LaurentPolynomial.algebraMap_apply, RingHom.algebraMap_toAlgebra,
-        RingHom.algebraMap_toAlgebra]
-      exact ch.sectionsRingEquiv_C_appLE hUV r }
+  AlgEquiv.ofCommutes ch.sectionsRingEquiv fun r => by
+    rw [LaurentPolynomial.algebraMap_apply, RingHom.algebraMap_toAlgebra,
+      RingHom.algebraMap_toAlgebra]
+    exact ch.sectionsRingEquiv_C_appLE hUV r
 
 end Situation.LaurentChart
 

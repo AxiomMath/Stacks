@@ -261,9 +261,8 @@ theorem chartAlgebraIso_hom_comp (P : PolynomialChart Λ X structureMap) :
 `Λ`-algebra. -/
 theorem isPolynomialAlgebra_chartAlgebra (P : PolynomialChart Λ X structureMap) :
     CommAlgCat.IsPolynomialAlgebra Λ (chartAlgebra Λ X structureMap P) :=
-  ⟨P.variableIndex, ⟨{ (chartAlgebraIso Λ X structureMap P).commRingCatIsoToRingEquiv with
-    commutes' := fun r =>
-      commRingCat_apply_congr (chartAlgebraIso_hom_comp Λ X structureMap P) r }⟩⟩
+  ⟨P.variableIndex, ⟨.ofCommutes (chartAlgebraIso Λ X structureMap P).commRingCatIsoToRingEquiv
+    fun r => commRingCat_apply_congr (chartAlgebraIso_hom_comp Λ X structureMap P) r⟩⟩
 
 /-- The object of the site `C_{𝒪_X(U)/Λ}` attached to a polynomial chart on `U`. -/
 def chartObject (P : PolynomialChart Λ X structureMap) :

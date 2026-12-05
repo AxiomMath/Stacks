@@ -148,13 +148,12 @@ theorem adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
       _ = (m + 1 : ℕ∞) := encard_minimalPrimes_wedgeSubring B eRes
   refine ⟨m + 1, hcount, ?_⟩
   let eResKA : ResidueField A ≃ₐ[k] ResidueField Ahat :=
-    { eK.toRingEquiv with
-      commutes' := fun x => by
-        change eK (algebraMap k (ResidueField A) x) =
-          algebraMap k (ResidueField Ahat) x
-        rw [IsScalarTower.algebraMap_apply k A (ResidueField A) x,
-          eK.commutes,
-          ← IsScalarTower.algebraMap_apply k A (ResidueField Ahat) x] }
+    AlgEquiv.ofCommutes eK.toRingEquiv fun x => by
+      change eK (algebraMap k (ResidueField A) x) =
+        algebraMap k (ResidueField Ahat) x
+      rw [IsScalarTower.algebraMap_apply k A (ResidueField A) x,
+        eK.commutes,
+        ← IsScalarTower.algebraMap_apply k A (ResidueField Ahat) x]
   let hresHat : ResidueField Ahat ≃ₐ[k] k := eResKA.symm.trans hresA
   have hbijHat : Function.Bijective ((residue Ahat).comp (algebraMap k Ahat)) := by
     refine ⟨fun x y h => ?_, fun y => ⟨hresHat y, ?_⟩⟩

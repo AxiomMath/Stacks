@@ -132,7 +132,7 @@ theorem exists_retract_sections_of_retracts {𝒳 𝒴 : AlgebraicStacks.{u, w} 
       rfl _ hS f hqc hqs m y₀ hy₀'
   let L := i.toLinearEquiv
   exact ⟨L.symm e, ψ.comp L.toLinearMap, by
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply, he]⟩
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, he]⟩
 
 /-- **The degree-zero step of Stacks 07DC.** Let `f : 𝒳 ⟶ 𝒴 = Spec R` be a quasi-compact and
 quasi-separated `1`-morphism of algebraic stacks into an affine scheme, let `r ∈ R` be such that

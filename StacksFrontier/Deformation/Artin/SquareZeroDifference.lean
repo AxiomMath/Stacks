@@ -272,7 +272,7 @@ public theorem exists_squareZeroLiftEquivalence
   let : IsIso α.hom := α.isIso_hom
   let : IsIso (𝟙 x) := inferInstance
   let A₀ : CostructuredArrow L x ⥤ CostructuredArrow P x :=
-    CostructuredArrow.map₂ (S := L) (T := x) (U := P) (V := x)
+    CostructuredArrow.map₂ (R := L) (L := x) (R' := P) (L' := x)
       (F := E₀) (G := 𝟭 _) α.hom (𝟙 x)
   let : A₀.IsEquivalence := by
     change (CostructuredArrow.map₂ α.hom (𝟙 x)).IsEquivalence
@@ -527,7 +527,7 @@ public theorem exists_differenceTransportLiftEquivalence
   let : IsIso α.hom := α.isIso_hom
   let : IsIso (𝟙 x) := inferInstance
   let A₀ : CostructuredArrow H₁ x ⥤ CostructuredArrow H₂ x :=
-    CostructuredArrow.map₂ (S := H₁) (T := x) (U := H₂) (V := x)
+    CostructuredArrow.map₂ (R := H₁) (L := x) (R' := H₂) (L' := x)
       (F := F) (G := 𝟭 _) α.hom (𝟙 x)
   let : A₀.IsEquivalence := by
     change (CostructuredArrow.map₂ α.hom (𝟙 x)).IsEquivalence

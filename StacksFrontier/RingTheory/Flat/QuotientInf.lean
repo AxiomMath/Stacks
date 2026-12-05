@@ -60,7 +60,7 @@ lemma Module.Flat.rTensor_restrictScalars_injective {R : Type*} [CommRing R] {M 
           rw [← map_one (Ideal.Quotient.mk I), TensorProduct.quotTensorEquivQuotSMul_mk_tmul,
             one_smul]
         rw [he1]
-        simp only [G, LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_coe,
+        simp only [G, LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_toLinearMap,
           TensorProduct.lid_tmul]
         rw [← hr]
         rfl

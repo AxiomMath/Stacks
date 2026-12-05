@@ -178,8 +178,8 @@ theorem isLocalization_residueField_chartPrimeAt (Z : AlgebraicSpaces D.site D.b
     exact h0
   let e : (chartScheme V).presheaf.stalk w ≃ₐ[chartRing D.site D.base D.base_mem Z.obj Z.property V]
       (chartScheme V).residueField w :=
-    { RingEquiv.ofBijective ((chartScheme V).residue w).hom hbij with
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective ((chartScheme V).residue w).hom hbij)
+      fun _ => rfl
   exact IsLocalization.isLocalization_of_algEquiv
     (chartPrimeAt D.site D.base D.base_mem Z.property V w).primeCompl e
 
@@ -273,8 +273,7 @@ theorem length_localizedModule_chartRing_eq_functionFieldDegree_mul {f : X ⟶ Y
       (((chartScheme d.V).presheaf.germ ⊤ w trivial) ≫ (chartScheme d.V).residue w).hom.toAlgebra
     let e : (chartScheme d.V).residueField w ≃ₐ[chartRing D.site D.base D.base_mem Y hY.1 d.V]
         (fibreChartFieldPoint D d w).carrier :=
-      { RingEquiv.refl _ with
-        commutes' := fun a => (RingHom.congr_fun hψ' a).symm }
+      AlgEquiv.ofCommutes (RingEquiv.refl _) fun a => (RingHom.congr_fun hψ' a).symm
     exact IsLocalization.isLocalization_of_algEquiv
       (chartPrimeAt D.site D.base D.base_mem hY.1 d.V w).primeCompl e
   have hlen := Stacks.Length.length_localizedModule_eq_length_of_isPushout_ofHom

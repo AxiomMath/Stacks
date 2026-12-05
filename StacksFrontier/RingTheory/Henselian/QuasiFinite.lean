@@ -74,7 +74,7 @@ finite over `R`, so 04GG (10) for `R` writes `A` as a finite product of local ri
 `A → κ_S` sending the root `x` to `a₀` kills `x - a₀`, so `x - a₀` is not a unit of `A` and
 therefore is a non-unit in one of the factors `C`. That factor is both a quotient of `A` and a
 direct `S`-summand of it, hence finite and projective over `S`, and it is generated over `S` by the
-image `ξ` of `x`; expanding `0 = f(ξ)` around `a₀` with `Polynomial.binomExpansion` and using that
+image `ξ` of `x`; expanding `0 = f(ξ)` around `a₀` with `Polynomial.binom_expansion` and using that
 `f'(a₀)` is a unit puts `ξ - a₀` in `𝔪_S · C`, so `C = S + 𝔪_S · C` and `S → C` is onto by
 Nakayama. It is then injective: projectivity splits the surjection `S ↠ C`, and the resulting
 idempotent of the local ring `S` cannot be `0` because `C` is nonzero, so it is `1`. The preimage of
@@ -355,7 +355,7 @@ private lemma exists_isRoot_of_eval₂_eq_zero (S C : Type*) [CommRing S] [IsLoc
     (hz : ξ - algebraMap S C a₀ ∈ maximalIdeal C)
     (hgen : ∀ c : C, ∃ p : Polynomial S, c = p.eval₂ (algebraMap S C) ξ) :
     ∃ a : S, f.IsRoot a ∧ a - a₀ ∈ maximalIdeal S := by
-  obtain ⟨k, hk⟩ := Polynomial.binomExpansion (f.map (algebraMap S C))
+  obtain ⟨k, hk⟩ := Polynomial.binom_expansion (f.map (algebraMap S C))
     (algebraMap S C a₀) (ξ - algebraMap S C a₀)
   rw [add_sub_cancel] at hk
   have e1 : (f.map (algebraMap S C)).eval ξ = 0 := by rwa [Polynomial.eval_map]
@@ -450,7 +450,7 @@ private lemma henselianLocalRing_of_finite (R : Type u) (S : Type v)
   have hujalg : ∀ j (s : S), uj j (algebraMap S (AdjoinRoot f) s) = algebraMap S (Af j) s :=
     fun _ _ => rfl
   let E : AdjoinRoot f ≃ₐ[S] (∀ j, Af j) :=
-    AlgEquiv.ofRingEquiv (f := (e : AdjoinRoot f ≃+* ∀ j, Af j)) (fun _ => funext fun _ => rfl)
+    AlgEquiv.ofCommutes (e : AdjoinRoot f ≃+* ∀ j, Af j) (fun _ => funext fun _ => rfl)
   -- a factor in which `x - a₀` is a non-unit
   have hex : ∃ i, ¬ IsUnit (uj i (AdjoinRoot.root f - algebraMap S (AdjoinRoot f) a₀)) := by
     by_contra hcon
@@ -520,7 +520,7 @@ private lemma exists_pi_henselian_of_finite (R : Type u) [CommRing R] [Henselian
     Module.Finite.of_surjective (u i).toLinearMap (surjective_evalRingHom_comp A e i)
   exact ⟨ι, hι, A, hAring, algA,
     fun i => have := hfin i; henselianLocalRing_of_finite R (A i), hfin,
-    ⟨AlgEquiv.ofRingEquiv (f := e) fun r => funext fun i => rfl⟩⟩
+    ⟨AlgEquiv.ofCommutes e fun r => funext fun i => rfl⟩⟩
 
 /-- A localization of a finite algebra over a henselian local ring at a prime over the maximal
 ideal is a quotient of it: the algebra is a finite product of local rings by 04GG (10) and the

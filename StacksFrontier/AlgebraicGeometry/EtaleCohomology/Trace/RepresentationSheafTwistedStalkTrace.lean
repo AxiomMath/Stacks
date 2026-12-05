@@ -46,14 +46,14 @@ public theorem trace_coefficientMatrixRingHom (M : Matrix (Fin r) (Fin r) O) :
     (coefficientMatrixRingHom b r M).trace = Algebra.trace R O M.trace := by
   have : Module.Free R O := Module.Free.of_basis b
   have : Module.Finite R O := Module.Finite.of_basis b
-  have hconj : (coefficientVecEquiv b r).conj (Matrix.toLin' (coefficientMatrixRingHom b r M)) =
-      (Matrix.toLin' M).restrictScalars R := by
+  have hconj : (coefficientVecEquiv b r).conj (coefficientMatrixRingHom b r M).mulVecLin =
+      M.mulVecLin.restrictScalars R := by
     refine LinearMap.ext fun w => ?_
-    rw [LinearEquiv.conj_apply_apply, Matrix.toLin'_apply, coefficientVecEquiv_mulVec,
+    rw [LinearEquiv.conj_apply_apply, Matrix.mulVecLin_apply, coefficientVecEquiv_mulVec,
       LinearEquiv.apply_symm_apply]
     rfl
-  rw [← Matrix.trace_toLin'_eq, ← LinearMap.trace_conj' _ (coefficientVecEquiv b r), hconj,
-    trace_restrictScalars_eq_trace_trace, Matrix.trace_toLin'_eq]
+  rw [← Matrix.trace_mulVecLin_eq, ← LinearMap.trace_conj' _ (coefficientVecEquiv b r), hconj,
+    trace_restrictScalars_eq_trace_trace, Matrix.trace_mulVecLin_eq]
 
 end Algebra
 
@@ -96,32 +96,32 @@ public theorem trace_rationalStalkMap_comp_rationalStalkEnd_pow_representationLA
     rw [LinearMap.baseChange_comp, LinearMap.baseChange_pow]
     rfl
   have hE : T.stalkEquiv.conj (LAdicSheaf.stalkEnd B X ℓ
-      (representationLAdicSheaf B X x e₀ ρ hρ) a) = Matrix.toLin' M := by
+      (representationLAdicSheaf B X x e₀ ρ hρ) a) = M.mulVecLin := by
     refine LinearMap.ext fun w => ?_
-    rw [LinearEquiv.conj_apply_apply, Matrix.toLin'_apply]
+    rw [LinearEquiv.conj_apply_apply, Matrix.mulVecLin_apply]
     have h := representationLevelTrivialization_stalkEquiv_stalkEnd B X x hρ t a g hg
       (T.stalkEquiv.symm w)
     rw [LinearEquiv.apply_symm_apply] at h
     exact h
   have hM : T.stalkEquiv.conj (LAdicSheaf.stalkMap
-      (representationLAdicSheafMap B X x e₀ hρ hρ A hA) s) = Matrix.toLin' A := by
+      (representationLAdicSheafMap B X x e₀ hρ hρ A hA) s) = A.mulVecLin := by
     refine LinearMap.ext fun w => ?_
-    rw [LinearEquiv.conj_apply_apply, Matrix.toLin'_apply]
+    rw [LinearEquiv.conj_apply_apply, Matrix.mulVecLin_apply]
     have h := representationLevelTrivialization_stalkEquiv_stalkMap B X x hρ hρ t A hA
       (T.stalkEquiv.symm w)
     rw [LinearEquiv.apply_symm_apply] at h
     exact h
   have hpow : ∀ k : ℕ, T.stalkEquiv.conj (LAdicSheaf.stalkEnd B X ℓ
-      (representationLAdicSheaf B X x e₀ ρ hρ) a ^ k) = Matrix.toLin' (M ^ k) := by
+      (representationLAdicSheaf B X x e₀ ρ hρ) a ^ k) = (M ^ k).mulVecLin := by
     intro k
     induction k with
     | zero =>
-        rw [pow_zero, pow_zero, Module.End.one_eq_id, LinearEquiv.conj_id, Matrix.toLin'_one]
+        rw [pow_zero, pow_zero, Module.End.one_eq_id, LinearEquiv.conj_id, Matrix.mulVecLin_one]
     | succ k ih =>
         rw [pow_succ, pow_succ, Module.End.mul_eq_comp, LinearEquiv.conj_comp, ih, hE,
-          Matrix.toLin'_mul]
+          Matrix.mulVecLin_mul]
   rw [hbc, LinearMap.trace_baseChange, ← LinearMap.trace_conj' _ T.stalkEquiv,
-    LinearEquiv.conj_comp, hM, hpow, ← Matrix.toLin'_mul, Matrix.trace_toLin'_eq]
+    LinearEquiv.conj_comp, hM, hpow, ← Matrix.mulVecLin_mul, Matrix.trace_mulVecLin_eq]
 
 variable {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O)
   {m : ℕ} (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)

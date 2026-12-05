@@ -70,7 +70,8 @@ theorem hasEigenvalue_toLin'_transpose_iff {M : Matrix m m F} {μ : F} :
     Module.End.HasEigenvalue (Matrix.toLin' Mᵀ) μ ↔
       Module.End.HasEigenvalue (Matrix.toLin' M) μ := by
   rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Module.End.hasEigenvalue_iff_isRoot_charpoly,
-    Matrix.charpoly_toLin', Matrix.charpoly_toLin', charpoly_transpose]
+    Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.charpoly_mulVecLin,
+    Matrix.charpoly_mulVecLin, charpoly_transpose]
 
 omit [IsAlgClosed F] in
 /-- If the eigenvalues of `g` have norms in `[a, b]` with `0 < a`, then the eigenvalues of
@@ -82,7 +83,7 @@ theorem EigenNormIn.dual {g : (Matrix m m F)ˣ} {a b : ℝ} (h : EigenNormIn ι 
   obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
   have hgv : (g : Matrix m m F) *ᵥ (μ • v) = v := by
     have h1 : ((g⁻¹ : (Matrix m m F)ˣ) : Matrix m m F) *ᵥ v = μ • v := by
-      rw [← Matrix.toLin'_apply]; exact hv.apply_eq_smul
+      rw [← Matrix.mulVecLin_apply, ← Matrix.toLin'_apply']; exact hv.apply_eq_smul
     rw [← h1, Matrix.mulVec_mulVec, Units.mul_inv, Matrix.one_mulVec]
   have hμ0 : μ ≠ 0 := by
     rintro rfl
@@ -90,7 +91,7 @@ theorem EigenNormIn.dual {g : (Matrix m m F)ˣ} {a b : ℝ} (h : EigenNormIn ι 
     exact hv.2 hgv.symm
   have hev : Module.End.HasEigenvalue (Matrix.toLin' (g : Matrix m m F)) μ⁻¹ := by
     refine Module.End.hasEigenvalue_of_hasEigenvector (x := v) ⟨?_, hv.2⟩
-    rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
+    rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
     rw [Matrix.mulVec_smul] at hgv
     calc (g : Matrix m m F) *ᵥ v = μ⁻¹ • (μ • ((g : Matrix m m F) *ᵥ v)) := by
           rw [smul_smul, inv_mul_cancel₀ hμ0, one_smul]

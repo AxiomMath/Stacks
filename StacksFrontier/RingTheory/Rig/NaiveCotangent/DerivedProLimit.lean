@@ -182,7 +182,7 @@ public def isLimitOfAdicQuotientSystem {R : Type u} [CommRing R] (I : Ideal R)
     refine LinearMap.ext fun x => ?_
     have hw := congrArg (fun g : t.pt ⟶ T.obj (op m) => g.hom x) (t.w (opHomOfLE hle))
     simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at hw
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [← hw, hmap hle]
   refine
     { lift := fun t => ModuleCat.ofHom (hv.symm.toLinearMap ∘ₗ
@@ -199,7 +199,7 @@ public def isLimitOfAdicQuotientSystem {R : Type u} [CommRing R] (I : Ideal R)
       refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
       refine (e n).injective ?_
       simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply,
-        ModuleCat.hom_ofHom, LinearEquiv.coe_coe]
+        ModuleCat.hom_ofHom, LinearEquiv.coe_toLinearMap]
       rw [hleg n, hv.apply_symm_apply, ← eval_of, of_ofLinearEquiv_symm]
       rfl
     exact key j.unop
@@ -213,7 +213,8 @@ public def isLimitOfAdicQuotientSystem {R : Type u} [CommRing R] (I : Ideal R)
       simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h2
       change Submodule.mkQ _ (hv (m.hom x)) = (e n) ((t.π.app (op n)).hom x)
       rw [← h1, h2]
-    simp only [ModuleCat.hom_ofHom, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [ModuleCat.hom_ofHom, LinearMap.coe_comp, Function.comp_apply,
+      LinearEquiv.coe_toLinearMap]
     rw [← hval, ofLinearEquiv_symm_of, hv.symm_apply_apply]
 
 end AdicCompletion

@@ -362,7 +362,7 @@ theorem polyWedgeOne_apply (p : ℕ) (omega : dividedPowerPolynomialForms A B W 
     (eta : dividedPowerDifferentials (A := A) B.dividedPowers) :
     polyWedgeOne A B W p omega eta = leftWedge p (oneFormComparison A B W eta) omega := by
   simp only [polyWedgeOne, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   rw [dividedPowerWedge_apply]
   exact congrArg (fun y ↦ leftWedge p y omega) (oneEquiv_coefficientFormsMap A B W eta)
 

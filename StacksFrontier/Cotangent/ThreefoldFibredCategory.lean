@@ -272,7 +272,7 @@ theorem isPolynomialAlgebra_pullbackAlgebra :
       (N := ↑e.targetAlgebra) (σ := κ)).symm.trans
     (AlgEquiv.ofBijective (Algebra.TensorProduct.map
       (AlgHom.id ↑e.targetAlgebra ↑e.targetAlgebra) ε.toAlgHom) hf)
-  exact AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) fun r => τ.commutes r
+  exact AlgEquiv.ofCommutes τ.toRingEquiv fun r => τ.commutes r
 
 /-- `(P' → B, P' ⊗_P Q → C)` is a polynomial tower. -/
 theorem isPolynomialTower_pullbackObj : IsPolynomialTower A B C e.pullbackObj := by
@@ -625,7 +625,7 @@ theorem isPolynomialTower_secondFiberObj
     IsPolynomialTower A B C (secondFiberObj (B := B) L) := by
   refine ⟨?_, commAlgCat_self_hom_ext _ _⟩
   obtain ⟨κ, ⟨ε⟩⟩ := L.property
-  exact ⟨κ, ⟨AlgEquiv.ofRingEquiv (f := ε.toRingEquiv) fun a => ε.commutes a⟩⟩
+  exact ⟨κ, ⟨AlgEquiv.ofCommutes ε.toRingEquiv fun a => ε.commutes a⟩⟩
 
 /-- The tower `(A → B, Q → C)`, the final object of the fibre of `u₂` over `(Q → C)`. -/
 def secondFiberTower (L : PolynomialAugmentation A (towerTotalAlgebra A C)) :

@@ -382,10 +382,9 @@ private lemma isFilteredColimitOfSmooth_transport
       change (F.map f).hom a = (F.map g).hom b
       exact hk
   · let e' : (E.mapCocone c).pt ≃ₐ[S] B :=
-      { toRingEquiv := e.toRingEquiv.trans eA
-        commutes' := fun s => by
-          change eA (e (algebraMap R c.pt (eR.symm s))) = algebraMap S B s
-          rw [e.commutes, he, eR.apply_symm_apply] }
+      AlgEquiv.ofCommutes (e.toRingEquiv.trans eA) fun s => by
+        change eA (e (algebraMap R c.pt (eR.symm s))) = algebraMap S B s
+        rw [e.commutes, he, eR.apply_symm_apply]
     exact ⟨e'⟩
 
 private lemma isFilteredColimitOfSmooth_of_algEquiv

@@ -340,14 +340,14 @@ theorem flat_directLimit_of_flat
     intro a z
     induction z using Module.DirectLimit.induction_on with
     | ih i x =>
-      simp only [hgI, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [hgI, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearMap.rTensor_tmul, Submodule.coe_subtype]
       rw [TensorProduct.directLimitRight_tmul_of, Module.DirectLimit.map_apply_of,
         LinearMap.rTensor_tmul, TensorProduct.directLimitRight_symm_of_tmul]
       rfl
   rw [show ⇑(LinearMap.rTensor (Module.DirectLimit G fun i j h => f i j h)
       (Submodule.subtype I)) = _ from congrArg DFunLike.coe hfactor]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (TensorProduct.directLimitRight (fun i j h => f i j h) R).symm.injective.comp
     (hmap_inj.comp (TensorProduct.directLimitRight (fun i j h => f i j h) I).injective)
 

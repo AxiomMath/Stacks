@@ -201,30 +201,13 @@ private theorem baseChange_mapsTo
   | add x y hx hy ihx ihy => simpa using (q.baseChange R').add_mem ihx ihy
   | smul a x hx ih => simpa using (q.baseChange R').smul_mem a ih
 
-private theorem baseChange_iSup
-    {R : Type u} {R' : Type v} {A : Type w}
-    [CommRing R] [CommRing R'] [Ring A] [Algebra R R'] [Algebra R A]
-    {ι : Type*} (p : ι → Submodule R A) :
-    (⨆ i, p i).baseChange R' = ⨆ i, (p i).baseChange R' := by
-  have h (i : ι) : (p i).baseChange R' =
-      Submodule.span R' (TensorProduct.mk R R' A 1 '' (p i : Set A)) := by
-    conv_lhs => rw [← (Submodule.span_eq (R := R) (p := p i))]
-    exact Submodule.baseChange_span (R := R) (A := R') (M := A) (p i : Set A)
-  calc
-    (⨆ i, p i).baseChange R' =
-        Submodule.span R' (TensorProduct.mk R R' A 1 '' ⋃ i, (p i : Set A)) := by
-          rw [Submodule.iSup_eq_span, Submodule.baseChange_span]
-    _ = ⨆ i, Submodule.span R' (TensorProduct.mk R R' A 1 '' (p i : Set A)) := by
-      rw [Set.image_iUnion, Submodule.span_iUnion]
-    _ = ⨆ i, (p i).baseChange R' := by simp only [← h]
-
 private theorem evenPart_baseChange
     {R : Type u} {R' : Type v} {A : Type w}
     [CommRing R] [CommRing R'] [Ring A] [Algebra R R'] [Algebra R A]
     (𝒜 : ℕ → Submodule R A) :
     evenPart (fun i ↦ (𝒜 i).baseChange R') =
       (evenPart 𝒜).baseChange R' :=
-  (baseChange_iSup (R' := R') (fun d ↦ 𝒜 (2 * d))).symm
+  (Submodule.baseChange_iSup R' (fun d ↦ 𝒜 (2 * d))).symm
 
 theorem positiveEvenPart_baseChange
     {R : Type u} {R' : Type v} {A : Type w}
@@ -232,7 +215,7 @@ theorem positiveEvenPart_baseChange
     (𝒜 : ℕ → Submodule R A) :
     positiveEvenPart (fun i ↦ (𝒜 i).baseChange R') =
       (positiveEvenPart 𝒜).baseChange R' :=
-  (baseChange_iSup (R' := R') (fun d ↦ 𝒜 (2 * (d + 1)))).symm
+  (Submodule.baseChange_iSup R' (fun d ↦ 𝒜 (2 * (d + 1)))).symm
 
 private theorem graded_comm_baseChange
     {R : Type u} {R' : Type v} {A : Type w}

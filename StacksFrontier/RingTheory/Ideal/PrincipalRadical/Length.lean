@@ -275,7 +275,7 @@ private theorem diagonal_cokernel_annihilator_witness (p : {p : Ideal R // p ∈
         intro hle
         have hle' : p.val ≤ q.val := p.property.2 ⟨q.property.isPrime, bot_le⟩ hle
         exact hqp (Subtype.ext (le_antisymm hle hle'))
-      obtain ⟨y, hyq, hynp⟩ := IsConcreteLE.not_le_iff_exists.mp hnle
+      obtain ⟨y, hyq, hynp⟩ := not_le_iff_exists_mem_notMem.mp hnle
       exact ⟨y, fun _ => ⟨hyq, hynp⟩⟩
   choose y hy using hchoose
   let r : R :=

@@ -186,7 +186,7 @@ public theorem seriesMixed_pow_le_coeffIdeal (I : Ideal B) (n N : ℕ) :
     seriesMixed I n ^ N ≤ coeffIdeal I n N := by
   induction N with
   | zero =>
-      rw [IsConcreteLE.le_iff]
+      rw [IsMemLE.le_iff_mem_imp_mem]
       intro f _
       rw [mem_coeffIdeal]
       intro d

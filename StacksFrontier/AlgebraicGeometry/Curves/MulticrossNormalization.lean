@@ -413,7 +413,7 @@ theorem isCoatom_range_algebraMap_multicross :
         PowerSeries.constantCoeff (firstBranchIdem k 1) := he 0 1
     simp [firstBranchIdem] at h01
   · intro P hP
-    obtain ⟨x, hxP, hxN⟩ := IsConcreteLE.exists_of_lt hP
+    obtain ⟨x, hxP, hxN⟩ := exists_mem_notMem_of_lt hP
     rw [mem_range_algebraMap_multicross_iff, mem_multicross] at hxN
     have hc : PowerSeries.constantCoeff (x 0) - PowerSeries.constantCoeff (x 1) ≠ 0 := by
       intro h0

@@ -47,6 +47,13 @@ noncomputable instance (priority := high) lciModule {S : Type u} [CommRing S] {N
     Module S (localizedCompleteIntersection S N h f) :=
   Algebra.toModule
 
+/-- The scalar action of the coefficient ring on a localized complete intersection, coming from
+its algebra structure. -/
+noncomputable instance (priority := high) lciSMul {S : Type u} [CommRing S] {N : ℕ}
+    (h : MvPolynomial (Fin N) S) (f : Fin N → MvPolynomial (Fin N) S) :
+    SMul S (localizedCompleteIntersection S N h f) :=
+  Algebra.toSMul
+
 /-- **The global graph move** of a presentation `S[x, 1/H]/(f)`: remove the localization (a new
 variable `t` with `H t = 1`), then add graph variables `y = ψ(x, t)`. -/
 noncomputable def globalGraphEquiv {S : Type u} [CommRing S] {n m N : ℕ}
@@ -241,11 +248,11 @@ theorem paramImage_sideE_ne_zero [Nontrivial (univChart n d k)] :
       (fun i ↦ ?_)
     · exact fun q ↦ congrArg (· q) this
     · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, MvPolynomial.map_C]
+        RingEquiv.toRingHom_eq_coe, AlgEquiv.coe_toRingEquiv, MvPolynomial.map_C]
       rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes, AlgEquiv.commutes,
         MvPolynomial.algebraMap_def, hc, ← MvPolynomial.algebraMap_eq, AlgHom.commutes]
     · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-        RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, MvPolynomial.map_X]
+        RingEquiv.toRingHom_eq_coe, AlgEquiv.coe_toRingEquiv, MvPolynomial.map_X]
       rw [paramEquiv_lciMk_X]
       exact eval₂Hom_C _ _ _
   intro h0

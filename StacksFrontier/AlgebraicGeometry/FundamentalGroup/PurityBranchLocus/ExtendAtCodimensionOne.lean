@@ -119,11 +119,9 @@ theorem etale_integralClosure_of_isUnramifiedWithRespectTo
     have := hs
     apply (Algebra.isUnramifiedAt_iff_map_eq A p m).mpr
     refine ⟨inferInstance, ?_⟩
-    apply (Ideal.IsDedekindDomain.ramificationIdx'_eq_one_iff ?_ ?_).mp he
-    · intro hm0
-      have hp0 : p = ⊥ := by simpa [hm0, Ideal.under_bot] using (m.over_def p)
-      exact IsDiscreteValuationRing.not_a_field A hp0
-    · exact Ideal.map_le_of_le_comap (m.over_def p).le
+    rwa [Ideal.ramificationIdx_eq p m, ENat.toNat_eq_iff_eq_natCast, Nat.cast_one,
+      Module.length_eq_one_iff, isSimpleModule_iff_isCoatom, ← Ideal.isMaximal_def,
+      IsLocalRing.isMaximal_iff] at he
   have : Algebra.FinitePresentation A B :=
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
   exact ⟨inferInstance, Algebra.Etale.of_formallyUnramified_of_flat⟩

@@ -140,7 +140,7 @@ theorem not_isSheaf_presheafToDiscreteTypes [DiscreteTopology X] [Infinite X]
     (CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).2 (hF W)
   obtain ⟨l₀, hl₀, -⟩ := hG.isSheafUniqueGluing_types (U := U) κ fun _ _ => rfl
   let l : W ⟶ F.obj (op (iSup U)) := l₀
-  have hl : ∀ i : X, l ≫ F.map (Opens.leSupr U i).op = κ i := hl₀
+  have hl : ∀ i : X, l ≫ F.map (Opens.leISup U i).op = κ i := hl₀
   -- `l` is the identity of `∏ x, A x` read through the coordinates
   have key : ∀ (w : ↥W) (i : X), l w ⟨i, hmem i⟩ = w i := fun w i =>
     congrFun (ConcreteCategory.congr_hom (hl i) w) ⟨i, rfl⟩

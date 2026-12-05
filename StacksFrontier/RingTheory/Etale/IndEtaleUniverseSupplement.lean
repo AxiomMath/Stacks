@@ -41,8 +41,8 @@ theorem IndEtale.exists_etale_factorization {A B : Type u} [CommRing A] [CommRin
     (Under.homMk (CommRingCat.ofHom f.toRingHom) (by ext x; exact f.commutes x))
   let := E.hom.hom.toAlgebra
   refine ⟨E.right, inferInstance, inferInstance, RingHom.etale_algebraMap.mp het,
-    ⟨g.right.hom, fun x => congr($(Under.w g).hom x)⟩,
-    ⟨h.right.hom, fun x => congr($(Under.w h).hom x)⟩, ?_⟩
+    { g.right.hom with commutes' x := congr($(Under.w g).hom x) },
+    { h.right.hom with commutes' x := congr($(Under.w h).hom x) }, ?_⟩
   ext x
   exact congr($(congrArg Under.Hom.right he).hom x)
 

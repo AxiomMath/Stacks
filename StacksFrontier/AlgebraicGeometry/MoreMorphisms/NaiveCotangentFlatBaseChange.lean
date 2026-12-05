@@ -7,7 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Scheme.NaiveCotangentComplex
 public import StacksFrontier.Topology.Sheaves.Modules.NaiveCotangentExactSequence
 public import StacksFrontier.Topology.Sheaves.Modules.StalkAcyclic
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import StacksFrontier.AlgebraicGeometry.MoreMorphisms.NaiveCotangentSixTermFirstTerms
+public import StacksFrontier.AlgebraicGeometry.MoreMorphisms.NaiveCotangentSixTermFirstTerms
 
 /-!
 # The base change comparison map for the naive cotangent complex of a square of schemes

@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.TotalComplexTransport
 public import StacksFrontier.CategoryTheory.Shift.CommShiftTwoPostcomp
+public import StacksFrontier.CategoryTheory.Shift.CommShiftTwoPrecompIso
 public import Mathlib.Algebra.Homology.BifunctorShift
 
 /-!
@@ -281,6 +282,10 @@ noncomputable def mapBifunctorTotalBifunctorIso :
       rw [Functor.map_id] at h
       exact h))
 
+-- The fields below ask for the shift structures of `(Φ₁.mapHomologicalComplex _ ⋙ _).obj K` and
+-- of its `flip.obj L`, a search that leaves the setup of the bifunctor undetermined, where
+-- `CommShift₂.precomp₁` alone does not terminate.
+attribute [local instance] CommShift₂.precomp₁Int in
 /-- **The transport of a total complex is compatible with the shifts in both variables.**
 `CategoryTheory.NatTrans.CommShift₂` is exactly the pair of conditions
 `mapBifunctorTotalIso_commShift₂` (for the second variable, at each fixed complex in the first)

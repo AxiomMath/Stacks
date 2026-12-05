@@ -297,7 +297,7 @@ theorem etale_lift_along_surjection (A' : Type u) (A : Type v) (B : Type w)
   have : IsScalarTower A' (A' ⧸ I) B := .of_algebraMap_eq fun x => by
     rw [IsScalarTower.algebraMap_apply (A' ⧸ I) A B, IsScalarTower.algebraMap_apply A' A B]
     rfl
-  have : Algebra.Etale (A' ⧸ I) A := .of_equiv (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl)
+  have : Algebra.Etale (A' ⧸ I) A := .of_equiv (AlgEquiv.ofCommutes e fun _ => rfl)
   have : Algebra.Etale (A' ⧸ I) B := .comp _ A B
   obtain ⟨C, _, _, hC, ⟨ε⟩⟩ := etale_lift_of_quotient A' I B
   let ψ : C →ₐ[A'] B :=

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.Localization.Finiteness
+public import Mathlib.RingTheory.Localization.InvSubmonoid
 public import StacksFrontier.Homology.PseudoCoherent.ChangeOfRings
 public import StacksFrontier.Homology.PseudoCoherent.Local
 public import StacksFrontier.Homology.PseudoCoherent.Relative.Localization

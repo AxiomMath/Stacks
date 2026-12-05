@@ -4,9 +4,9 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.KoszulStalk
-public import StacksFrontier.Algebra.Homology.Koszul.AlternatingCechFunctor
 public import StacksFrontier.Algebra.Homology.Koszul.ContragredientComplex
 public import StacksFrontier.Topology.Sheaves.Cohomology.Cech.AlternatingCochainGroups
+public import StacksFrontier.Topology.Sheaves.Cohomology.Cech.AlternatingComplexFunctor
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.LocalCohomology.LowDegree
 
@@ -630,6 +630,7 @@ noncomputable def koszulStageMap {r : ℕ} (f : Fin r → A)
     intro t
     apply Subtype.ext
     funext i
+    symm
     change (∑ j : Fin (p + 2), (-1 : ℤ) ^ j.val •
       (associatedAbPresheaf M).map
         (homOfLE (inter_le_omit _ i j)).op

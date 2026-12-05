@@ -272,10 +272,11 @@ theorem not_formallyEtale_perfectClosure_polynomialRing [IsDomain k] :
       (TrivSqZeroExt (PerfectClosure (Polynomial k) p) (PerfectClosure (Polynomial k) p) ⧸
         TrivSqZeroExt.kerIdeal (PerfectClosure (Polynomial k) p)
           (PerfectClosure (Polynomial k) p)) :=
-    AlgHom.mk ((Ideal.Quotient.mk (TrivSqZeroExt.kerIdeal (PerfectClosure (Polynomial k) p)
-      (PerfectClosure (Polynomial k) p))).comp
-        (TrivSqZeroExt.inlHom (PerfectClosure (Polynomial k) p)
-          (PerfectClosure (Polynomial k) p))) hcomm
+    { (Ideal.Quotient.mk (TrivSqZeroExt.kerIdeal (PerfectClosure (Polynomial k) p)
+        (PerfectClosure (Polynomial k) p))).comp
+          (TrivSqZeroExt.inlHom (PerfectClosure (Polynomial k) p)
+            (PerfectClosure (Polynomial k) p)) with
+      commutes' := hcomm }
   obtain ⟨g, -⟩ := (Algebra.FormallyEtale.comp_bijective (Polynomial k)
     (PerfectClosure (Polynomial k) p)
     (TrivSqZeroExt.kerIdeal (PerfectClosure (Polynomial k) p)

@@ -52,9 +52,10 @@ is exactly the bounded-below condition that the inductive argument consumes.
 
 Two places need care, both instances of the same phenomenon: `((ChainComplex.single₀ C).obj Z).X 0`
 is equal to `Z` only by default-transparency unfolding of the `if` in
-`HomologicalComplex.single`. Mathlib covers for this with
-`set_option backward.isDefEq.respectTransparency false` on `liftFZero` and `liftFOne`; here the
-spelling is changed instead, which removes the need for it.
+`HomologicalComplex.single`. Mathlib covered for this with
+`set_option backward.isDefEq.respectTransparency false` on `liftFZero` and `liftFOne` until
+mathlib4#46367 removed it as no longer needed; here the spelling is changed instead, which removes
+the need for it.
 
 * `liftFZero'` factors `(R.π ≫ (ChainComplex.single₀ C).map f).f 0` rather than the equal
   `R.π.f 0 ≫ f`, so that the codomain of the morphism being factored is spelled

@@ -173,9 +173,7 @@ private noncomputable def liftCochainMap {C : Type*} [Category C] [Abelian C]
     (hT : ∀ n, Injective (T.X n)) (f : P ⟶ T.X 0)
     (hf : f ≫ T.d 0 1 = 0) : I.cocomplex ⟶ T :=
   CochainComplex.mkHom _ _ (liftCochainZero I hT f) (liftCochainOne I hT f hf)
-    (liftCochainOne_comm I hT f hf).symm
-    (fun n ⟨g, g', w⟩ => ⟨(liftCochainSucc I hT n g g' w.symm).1,
-      (liftCochainSucc I hT n g g' w.symm).2.symm⟩)
+    (liftCochainOne_comm I hT f hf) (fun n ⟨g, g', w⟩ => liftCochainSucc I hT n g g' w)
 
 private theorem liftCochainMap_comm {C : Type*} [Category C] [Abelian C]
     {P : C} (I : InjectiveResolution P) {T : CochainComplex C ℕ}

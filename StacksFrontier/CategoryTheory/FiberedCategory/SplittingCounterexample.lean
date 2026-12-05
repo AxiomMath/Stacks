@@ -178,8 +178,6 @@ The correct repair therefore has to constrain the lifts, not the functors; see
 `CategoryTheory.Functor.ChoiceOfPullbacks.IsSplitCleavage`.
 -/
 
-set_option backward.isDefEq.respectTransparency false
-
 namespace CategoryTheory.SplitCleavageCounterexample
 
 open Opposite Pseudofunctor Pseudofunctor.CoGrothendieck
@@ -309,6 +307,7 @@ identity. -/
 lemma baseGenHom_comp (x : Bse) : baseGenHom x x ≫ baseGenHom x x = 𝟙 x := by
   rw [SingleObj.comp_as_mul, SingleObj.id_as_one]; exact gen_mul_gen
 
+set_option backward.isDefEq.respectTransparency false in
 /-- `proj` is not split: an isomorphism over the base with `𝒮_F` would produce an endomorphism of
 order dividing two over the generator of `ℤ/2`, and `ℤ/4` has none. -/
 theorem not_isSplitFibered : ¬ proj.IsSplitFibered := by

@@ -1376,31 +1376,35 @@ private noncomputable def germLocalAmbientIso
   Functor.isoWhiskerRight (eqToIso (finitePresentationGermToGlueingData_fac S U s))
     (localComponent S U s) ≪≫ neighborhoodModelLocalAmbientIso S U s
 
+/-- The comparison on the punctured local scheme of a gluing datum `Z` mapping to the gluing datum
+of a neighbourhood model `X` is the comparison of `X`, read through that map. -/
+private lemma neighborhoodModel_overlapComparison_comp
+    (S : Scheme.{u}) (U : S.Opens) (s : S) (X : FinitePresentationNeighborhoodModel S U s)
+    {Z : glueingDataNearPoint S U s} (ε : Z ⟶ (neighborhoodModelToGlueingData S U s).obj X) :
+    (Over.pullback ((S.fromSpecStalk s) ∣_ U)).map
+        ((openComponent S U s).map ε ≫ X.openAmbientIso.hom) ≫
+      (canonicalOverlapIso S U s (Over.mk (X.hom ≫ X.neighborhood.V.ι))).hom =
+    Z.obj.hom.hom ≫ (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map
+      ((localComponent S U s).map ε ≫ X.localAmbientIso.hom) := by
+  have hw : (Over.pullback ((S.fromSpecStalk s) ∣_ U)).map ((openComponent S U s).map ε) ≫
+      X.overlapIso.hom.hom =
+    Z.obj.hom.hom ≫ (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map
+      ((localComponent S U s).map ε) :=
+    congrArg (fun k ↦ k.hom) ε.hom.w
+  refine (Functor.map_comp_assoc _ _ _ _).trans ?_
+  refine (whisker_eq _ (neighborhoodModel_overlapComparison S U s X)).trans ?_
+  refine ((reassoc_of% hw) ((Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map
+    X.localAmbientIso.hom)).trans ?_
+  exact whisker_eq _ ((Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map_comp _ _).symm
+
 private lemma germAmbientIso_overlapComparisonCompatible
     (S : Scheme.{u}) (U : S.Opens) (s : S)
     [(finitePresentationGermToGlueingData S U s).IsEquivalence] :
     overlapComparisonCompatible S U s
       (finitePresentationGermToGlueingData S U s).asEquivalence
-      (germOpenAmbientIso S U s) (germLocalAmbientIso S U s) := by
-  intro X
-  change (Over.pullback ((S.fromSpecStalk s) ∣_ U)).map
-      ((germOpenAmbientIso S U s).hom.app X) ≫
-        (canonicalOverlapIso S U s (Over.mk (X.hom ≫ X.neighborhood.V.ι))).hom =
-    X.overlapIso.hom.hom ≫
-      (Over.pullback (((S.fromSpecStalk s) ⁻¹ᵁ U).ι)).map
-        ((germLocalAmbientIso S U s).hom.app X)
-  have ha : (germOpenAmbientIso S U s).hom.app X = X.openAmbientIso.hom := by
-    have h1 : (germOpenAmbientIso S U s).hom.app X
-        = (openComponent S U s).map (𝟙 _) ≫ X.openAmbientIso.hom := rfl
-    rw [h1, CategoryTheory.Functor.map_id]
-    exact Category.id_comp _
-  have hb : (germLocalAmbientIso S U s).hom.app X = X.localAmbientIso.hom := by
-    have h1 : (germLocalAmbientIso S U s).hom.app X
-        = (localComponent S U s).map (𝟙 _) ≫ X.localAmbientIso.hom := rfl
-    rw [h1, CategoryTheory.Functor.map_id]
-    exact Category.id_comp _
-  rw [ha, hb]
-  exact neighborhoodModel_overlapComparison S U s X
+      (germOpenAmbientIso S U s) (germLocalAmbientIso S U s) := fun X ↦
+  neighborhoodModel_overlapComparison_comp S U s X
+    ((eqToIso (finitePresentationGermToGlueingData_fac S U s)).hom.app X)
 
 private lemma locallyOfFinitePresentation_isZariskiLocal :
     IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) := by
@@ -1743,8 +1747,10 @@ private theorem localizationLift_isEquivalence_of_rightFractions
   refine ⟨?_, ?_, ?_⟩
   · refine ⟨?_⟩
     intro X Y f g h
-    rcases X with ⟨⟨X⟩⟩
-    rcases Y with ⟨⟨Y⟩⟩
+    obtain ⟨X, rfl⟩ : ∃ A, W.Q.obj A = X :=
+      ⟨_, Localization.Construction.objEquiv_apply_symm_apply W X⟩
+    obtain ⟨Y, rfl⟩ : ∃ A, W.Q.obj A = Y :=
+      ⟨_, Localization.Construction.objEquiv_apply_symm_apply W Y⟩
     obtain ⟨φ, rfl⟩ := Localization.exists_rightFraction W.Q W f
     obtain ⟨ψ, rfl⟩ := Localization.exists_rightFraction W.Q W g
     apply (MorphismProperty.RightFraction.map_eq_iff W.Q W φ ψ).2
@@ -1754,8 +1760,10 @@ private theorem localizationLift_isEquivalence_of_rightFractions
     exact congrArg (fun k ↦ k ≫ η.hom.app Y) h
   · refine ⟨?_⟩
     intro X Y f
-    rcases X with ⟨⟨X⟩⟩
-    rcases Y with ⟨⟨Y⟩⟩
+    obtain ⟨X, rfl⟩ : ∃ A, W.Q.obj A = X :=
+      ⟨_, Localization.Construction.objEquiv_apply_symm_apply W X⟩
+    obtain ⟨Y, rfl⟩ : ∃ A, W.Q.obj A = Y :=
+      ⟨_, Localization.Construction.objEquiv_apply_symm_apply W Y⟩
     obtain ⟨φ, hφ⟩ := hfull X Y (η.inv.app X ≫ f ≫ η.hom.app Y)
     refine ⟨φ.map W.Q W.Q_inverts, ?_⟩
     apply (cancel_mono (η.hom.app Y)).1

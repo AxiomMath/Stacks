@@ -142,7 +142,6 @@ private noncomputable def cartesianLiftFunctor_base :
       (eqToIso (c.obj W.hom x).property).hom =
         (eqToIso (c.obj V.hom x).property).hom ≫ f.left
     dsimp [cartesianLiftFunctor]
-    simp only [Over.homMk_left]
     rw [IsHomLift.fac' s.p f.left _]
     simp
 
@@ -219,7 +218,6 @@ private noncomputable def cartesianLiftFunctor_adj :
             intro f
             apply Over.OverMorphism.ext
             dsimp
-            simp only [Over.homMk_left]
             rw [IsHomLift.fac' s.p f.left (cartesianLiftFunctor_lift s U f).left]
             simp [e, cartesianLiftFunctor_base]
           right_inv := by

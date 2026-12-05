@@ -235,7 +235,7 @@ def boundedPolynomialTowerModel (i : boundedPolynomialTowerIndex A B C κ μ) :
   property :=
     ⟨(boundedPolynomialModel A (towerBaseAlgebra A B) κ i.1).property,
       ⟨i.2.1, (Cardinal.mk_set_le i.2.1).trans_eq (Cardinal.mk_out μ),
-        ⟨AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) fun _ => rfl⟩⟩, by
+        ⟨AlgEquiv.ofCommutes (RingEquiv.refl _) fun _ => rfl⟩⟩, by
       refine CommAlgCat.hom_ext (AlgHom.ext fun p => ?_)
       change boundedPolynomialTowerModelAugmentation A B C κ μ i
           (algebraMap (MvPolynomial i.1.1 A) _ p) =
@@ -385,7 +385,7 @@ theorem isPolynomialAlgebraBelow_towerRightAlgebra (Y : BoundedPolynomialTower A
         ← IsScalarTower.algebraMap_apply A ↑(towerLeftAlgebra Y.obj)
           ↑(towerRightAlgebra Y.obj) a]
     exact (MvPolynomial.sumAlgEquiv A τ ι).trans
-      ((MvPolynomial.mapAlgEquiv τ e₁).trans (AlgEquiv.ofRingEquiv (f := e₂.toRingEquiv) hA))
+      ((MvPolynomial.mapAlgEquiv τ e₁).trans (AlgEquiv.ofCommutes e₂.toRingEquiv hA))
 
 /-- `Q ⊗_P B` is a polynomial algebra over `B` on at most `μ` variables: if `Q = P[τ]` then
 `Q ⊗_P B = B[τ]`, with the same set of variables. This is what makes `u₃` land in the restricted

@@ -263,7 +263,8 @@ noncomputable def pairLeft (η : L ⊗ N ⟶ 𝟙_ (PresheafOfModulesOfCommRing.
 theorem pairLeft_tmul (η : L ⊗ N ⟶ 𝟙_ (PresheafOfModulesOfCommRing.{w} 𝒪))
     (U : Cᵒᵖ) (m : L.obj U) (l : L.obj U) (n : N.obj U) :
     pairLeft η U m (l ⊗ₜ n) = contract η U n m • l := by
-  simp only [pairLeft, contract, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [pairLeft, contract, LinearMap.coe_comp, Function.comp_apply,
+    LinearEquiv.coe_toLinearMap,
     LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
   rfl
 

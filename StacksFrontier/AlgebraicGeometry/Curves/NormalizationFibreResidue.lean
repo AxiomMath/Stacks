@@ -90,9 +90,10 @@ public theorem exists_algHom_apply_germ_eq_zero_iff_notMem_basicOpen
         Y.presheaf.germ (ν ⁻¹ᵁ U) y hxU s := by
     intro U hxU s
     exact TopCat.Presheaf.stalkPushforward_germ_apply CommRingCat.{u} ν.base Y.presheaf U y hxU s
-  refine ⟨AlgHom.mk ((eκ : ResidueField (Y.presheaf.stalk y) →+* k).comp
-      ((residue (Y.presheaf.stalk y)).comp
-        (TopCat.Presheaf.stalkPushforward CommRingCat.{u} ν.base Y.presheaf y).hom)) ?_,
+  refine ⟨{ (eκ : ResidueField (Y.presheaf.stalk y) →+* k).comp
+        ((residue (Y.presheaf.stalk y)).comp
+          (TopCat.Presheaf.stalkPushforward CommRingCat.{u} ν.base Y.presheaf y).hom) with
+      commutes' := ?_ },
     fun U hxU s => ?_⟩
   · intro c
     change eκ (residue (Y.presheaf.stalk y)

@@ -297,7 +297,7 @@ theorem tensorEquivExtendScalars_natural (S : Type u) [CommRing S] [Algebra R S]
   refine LinearMap.ext fun x => ?_
   induction x using TensorProduct.inductionOn with
   | tmul s a =>
-      simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_coe]
+      simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap]
       change tensorRestrictScalarsEquiv S A0 (s ⊗ₜ[R] h.hom a)
         = ((ModuleCat.extendScalars (algebraMap R S)).map h).hom
             (tensorRestrictScalarsEquiv S A1 (s ⊗ₜ[R] a))

@@ -75,8 +75,7 @@ lemma isConj_diagonal_of_mul_self_eq {M : Matrix (Fin n) (Fin n) K} (hM : M * M 
     · by_cases hi : (i : ℕ) < M.rank <;> simp [hi]
     · by_cases hj : (j : ℕ) < M.rank <;> simp [hj, hij]
   have hconj := basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix E b E b M.mulVecLin
-  rw [hD, LinearMap.toMatrix_eq_toMatrix', ← Matrix.toLin'_apply', LinearMap.toMatrix'_toLin']
-    at hconj
+  rw [hD, LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin] at hconj
   refine ⟨⟨b.toMatrix E, E.toMatrix b, b.toMatrix_mul_toMatrix_flip E,
     E.toMatrix_mul_toMatrix_flip b⟩, ?_⟩
   rw [SemiconjBy, Units.val_mk]
@@ -142,7 +141,7 @@ lemma Matrix.trace_eq_rank_of_isIdempotentElem (M : Matrix (Fin n) (Fin n) K)
   have : Module.Finite K (ker M.mulVecLin) := by
     rw [hf.ker_eq_range_one_sub]
     infer_instance
-  rw [← Matrix.trace_toLin'_eq, Matrix.toLin'_apply',
-    (LinearMap.IsIdempotentElem.isProj_range _ hf).trace, Matrix.finrank_range_mulVecLin]
+  rw [← Matrix.trace_mulVecLin_eq, (LinearMap.IsIdempotentElem.isProj_range _ hf).trace,
+    Matrix.finrank_range_mulVecLin]
 
 end

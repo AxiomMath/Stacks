@@ -101,7 +101,7 @@ theorem hom_eq_zero_of_pullback_ι_map_eq_zero {M N : X.Modules} {ι : Type*}
   set f := (U i).ι with hf
   have hRestr : (Scheme.Modules.restrictFunctor f).map φ = 0 := by
     rw [← Preadditive.IsIso.comp_right_eq_zero
-        (g := (Scheme.Modules.restrictFunctorIsoPullback f).hom.app N),
+        (f := (Scheme.Modules.restrictFunctorIsoPullback f).hom.app N),
       (Scheme.Modules.restrictFunctorIsoPullback f).hom.naturality φ, hlocal i, Limits.comp_zero]
   have hV' : f ''ᵁ (f ⁻¹ᵁ V) = V := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]

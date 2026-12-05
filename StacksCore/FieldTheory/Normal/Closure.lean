@@ -207,7 +207,7 @@ theorem IsNormalClosure.finiteDimensional
     (F E N : Type*) [Field F] [Field E] [Field N] [Algebra F E] [Algebra F N]
     [IsNormalClosure F E N] [FiniteDimensional F E] : FiniteDimensional F N := by
   suffices FiniteDimensional F (⊤ : IntermediateField F N) from
-    topEquiv.toLinearEquiv.finiteDimensional
+    (topEquiv (F := F) (E := N)).toLinearEquiv.finiteDimensional
   have (f : E →ₐ[F] N) : FiniteDimensional F f.fieldRange :=
     (AlgEquiv.ofInjectiveField f).toLinearEquiv.finiteDimensional
   rw [← normalClosure_eq_top F E N, normalClosure]

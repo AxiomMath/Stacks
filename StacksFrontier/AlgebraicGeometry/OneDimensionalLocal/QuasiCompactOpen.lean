@@ -123,8 +123,8 @@ theorem exists_flat_isLocalization_of_prime {X : Scheme.{u}} [IsAffine X]
   have hlocO : IsLocalization Q.asIdeal.primeCompl (X.presheaf.stalk x.val) :=
     hx ▸ (isAffineOpen_top X).isLocalization_stalk x
   refine IsLocalization.isLocalization_of_algEquiv Q.asIdeal.primeCompl
-    (AlgEquiv.ofRingEquiv
-      (f := (Scheme.ΓSpecIso (X.presheaf.stalk x.val)).symm.commRingCatIsoToRingEquiv) ?_)
+    (AlgEquiv.ofCommutes
+      (Scheme.ΓSpecIso (X.presheaf.stalk x.val)).symm.commRingCatIsoToRingEquiv ?_)
   intro r
   rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra,
     ← germ_comp_ΓSpecIso_inv_eq_appLE x.val (le_preimage_top _ ⊤)]

@@ -234,7 +234,7 @@ theorem exists_sub_mem_map_of_cocycle [Module.FaithfullyFlat A₁ B₁] (𝔞 : 
     intro γ
     induction γ using TensorProduct.inductionOn with
     | tmul s t =>
-      simp only [ΦC, ΦD, M, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simp only [ΦC, ΦD, M, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
         tensorQuotOne_apply, TensorProduct.assoc_tmul, amitsurDiff₁_tmul,
         Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
         Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,

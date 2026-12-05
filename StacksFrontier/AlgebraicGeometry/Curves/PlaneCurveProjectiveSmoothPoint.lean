@@ -148,7 +148,7 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
       Stacks.ProjectiveChart.chartQuotientEquiv_mk]
     exact Stacks.ProjectiveChart.chartPresentation_C i j r
   let εₐ : (MvPolynomial (Fin 2) k ⧸ Ideal.span {g}) ≃ₐ[k] Γ(Z, U) :=
-    { Stacks.ProjectiveChart.chartQuotientEquiv i j F hF hideal with commutes' := hεalg }
+    AlgEquiv.ofCommutes (Stacks.ProjectiveChart.chartQuotientEquiv i j F hF hideal) hεalg
   -- the two nonvanishing hypotheses of the affine statement
   have hg0 : g ≠ 0 := dehomCoeff_ne_zero j F hF hF0
   have : Nonempty U := ⟨⟨z', hz'j⟩⟩
@@ -251,8 +251,7 @@ theorem exists_isClosed_smoothAt_isSeparable_finrank_le_totalDegree [Infinite k]
     change (hU.residueFieldEquiv z hz) (algebraMap Γ(Z, U) _ (algebraMap k Γ(Z, U) r)) = _
     rw [hU.residueFieldEquiv_algebraMap z hz]
     exact heval r
-  let Φₐ : (MvPolynomial (Fin 2) k ⧸ m) ≃ₐ[k] Z.residueField z :=
-    { Φ with commutes' := hΦ }
+  let Φₐ : (MvPolynomial (Fin 2) k ⧸ m) ≃ₐ[k] Z.residueField z := AlgEquiv.ofCommutes Φ hΦ
   have hfinκ : Module.Finite k (Z.residueField z) := Module.Finite.equiv Φₐ.toLinearEquiv
   have hsepκ : Algebra.IsSeparable k (Z.residueField z) :=
     Algebra.IsSeparable.of_equiv_equiv (RingEquiv.refl k) Φₐ.toRingEquiv

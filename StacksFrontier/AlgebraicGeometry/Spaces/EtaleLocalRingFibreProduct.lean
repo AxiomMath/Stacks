@@ -167,8 +167,7 @@ theorem weaklyEtale_of_comp_ringEquiv {A A' T T' : Type*} [CommRing A] [CommRing
     change eT (f a) = eT (f (eA (eA.symm a)))
     rw [eA.apply_symm_apply]
   have : Algebra.Etale A A' :=
-    Algebra.Etale.of_equiv (R := A) (A := A)
-      { eA.symm with commutes' := fun _ => rfl }
+    Algebra.Etale.of_equiv (R := A) (A := A) (AlgEquiv.ofCommutes eA.symm fun _ => rfl)
   have : Algebra.WeaklyEtale A T' := Algebra.WeaklyEtale.trans A A' T'
   let : Algebra A T := f.toAlgebra
   let : Algebra T' T := eT.symm.toRingHom.toAlgebra
@@ -176,8 +175,7 @@ theorem weaklyEtale_of_comp_ringEquiv {A A' T T' : Type*} [CommRing A] [CommRing
     change f a = eT.symm (eT (f a))
     rw [eT.symm_apply_apply]
   have : Algebra.Etale T' T :=
-    Algebra.Etale.of_equiv (R := T') (A := T')
-      { eT.symm with commutes' := fun _ => rfl }
+    Algebra.Etale.of_equiv (R := T') (A := T') (AlgEquiv.ofCommutes eT.symm fun _ => rfl)
   exact Algebra.WeaklyEtale.trans A T' T
 
 /-! ### Weakly étale morphisms into a fibre product -/

@@ -138,7 +138,7 @@ public theorem exists_hom_of_compatible_pow_smul (f : ι → A) (n : ℕ) (x : �
       Submodule.Quotient.mk (Finsupp.single i (1 : A)) := by
     rw [LinearEquiv.symm_apply_eq]
     exact Subtype.ext hpsingle.symm
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, hstep,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hstep,
     Submodule.liftQ_apply, hq, Finsupp.linearCombination_single, one_smul]
 
 /-- A family `x i` satisfying the cross relation `f j ^ n • x i = f i ^ n • x j` determines an

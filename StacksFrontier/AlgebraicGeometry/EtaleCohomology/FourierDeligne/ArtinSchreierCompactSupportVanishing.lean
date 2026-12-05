@@ -393,7 +393,7 @@ theorem subsingleton_compactSupportSheafCohomology_artinSchreierSheaf_etaleLevel
     simp only [A, map_mul, Units.val_mul]
     exact Matrix.map_mul
   let ρK : Multiplicative k →* Module.End Λ (ULift.{u + 1} (Fin d → Λ)) :=
-    { toFun := fun a => L.symm.toLinearMap ∘ₗ Matrix.toLin' (A a) ∘ₗ L.toLinearMap
+    { toFun := fun a => L.symm.toLinearMap ∘ₗ (A a).mulVecLin ∘ₗ L.toLinearMap
       map_one' := by
         ext v : 1
         apply ULift.ext
@@ -419,8 +419,8 @@ theorem subsingleton_compactSupportSheafCohomology_artinSchreierSheaf_etaleLevel
     simp only [h3]
     rw [← map_sum, ← map_sum, h2, map_zero, map_zero]
   have hfix : ∀ v, ∑ a : k, ρK (Multiplicative.ofAdd a) v = 0 := fun v => by
-    change ∑ a : k, L.symm (Matrix.toLin' (A (Multiplicative.ofAdd a)) (L v)) = 0
-    simp only [Matrix.toLin'_apply]
+    change ∑ a : k, L.symm ((A (Multiplicative.ofAdd a)).mulVecLin (L v)) = 0
+    simp only [Matrix.mulVecLin_apply]
     rw [← map_sum, ← Matrix.sum_mulVec, hsum, Matrix.zero_mulVec, map_zero]
   let bM : Module.Basis (ULift.{u + 1} (Fin d)) Λ (ULift.{u + 1} (Fin d → Λ)) :=
     ((Pi.basisFun Λ (Fin d)).map L.symm).reindex Equiv.ulift.symm

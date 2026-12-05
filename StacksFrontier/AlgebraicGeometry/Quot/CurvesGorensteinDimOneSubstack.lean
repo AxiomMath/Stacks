@@ -109,8 +109,12 @@ theorem isOpenCurvesLocus_isGorensteinFamily_and_over_field_iff :
         (Space.IsGorenstein B integerBase hZ
             (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim).toBase.hom ↔
           IsGorenstein ((BigFppfOver.toScheme B integerBase hZ).obj T)) :=
-  ⟨isOpenCurvesLocus_isGorensteinFamily B hZ, fun g _ hproper _ _ _ _ hdim k _ hU =>
-    isGorensteinFamily_curveFamilyOfSchemeMorphism_iff B hZ g k hU hproper hdim⟩
+  ⟨isOpenCurvesLocus_isGorensteinFamily B hZ, fun g _ hproper _ _ _ _ hdim k _ hU => by
+    have h := isGorensteinFamily_curveFamilyOfSchemeMorphism_iff B hZ g k hU hproper hdim
+    -- Both sides spell the structure morphism as `schemeSpaceMap g` after this; otherwise the
+    -- `IsGorenstein` abbreviations are unfolded down to the derived category to compare them.
+    dsimp only [IsGorensteinFamily, curveFamilyOfSchemeMorphism] at h ⊢
+    exact h⟩
 
 /-- **`Curves^{Gorenstein,1}` is open in `Curves`.** The inclusion into the category fibred in
 groupoids of families of curves of the full subcategory `Curves^{Gorenstein,1}` of the families

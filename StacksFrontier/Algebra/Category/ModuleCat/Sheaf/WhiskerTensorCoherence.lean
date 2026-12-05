@@ -393,8 +393,6 @@ public theorem whiskerTensorUnit_comp_braiding
   rw [braiding_hom_eq_sheafify_map O hO M N]
   exact whiskerSheafifyUnit_naturality O hO H (β_ M.val N.val).hom
 
-set_option maxHeartbeats 1600000 in
--- unifying the sheafified braidings over the restricted site is expensive
 omit [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat]
   [H.IsCocontinuous J' J] in
 /-- **The symmetry constraint formed on the smaller site, read on its sheafification unit**, the

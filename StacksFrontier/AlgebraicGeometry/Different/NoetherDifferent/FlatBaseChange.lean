@@ -172,7 +172,7 @@ private lemma envelopingBaseChange_flat (A : Type u) (B : Type v) (A' : Type w)
   let : Algebra R (A' ⊗[A] R) := f.toAlgebra
   let : Algebra R (R ⊗[A] A') := Algebra.TensorProduct.leftAlgebra
   let e : (A' ⊗[A] R) ≃ₐ[R] R ⊗[A] A' :=
-    AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm A A' R).toRingEquiv) (by
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm A A' R).toRingEquiv (by
       intro r
       change Algebra.TensorProduct.comm A A' R (1 ⊗ₜ[A] r) = r ⊗ₜ[A] (1 : A')
       simp [Algebra.TensorProduct.comm_tmul])

@@ -121,7 +121,7 @@ private theorem finiteType_of_isPullback
       rfl
   have he (r : R) : er (algebraMap R (↥(f.pullback g)) r) = algebraMap R P r :=
     congrArg (fun h : R →+* P => h r) (congrArg CommRingCat.Hom.hom hmaps)
-  exact (Algebra.FiniteType.pullback f g hf hBC).equiv (AlgEquiv.ofRingEquiv (f := er) he)
+  exact (Algebra.FiniteType.pullback f g hf hBC).equiv (AlgEquiv.ofCommutes er he)
 
 private theorem finiteType_of_isPullback_of_comp
     {R A B C P : Type u} [CommRing R] [CommRing A] [CommRing B] [CommRing C] [CommRing P]
@@ -141,8 +141,9 @@ private theorem finiteType_of_isPullback_of_comp
   have hgft : g.FiniteType :=
     RingHom.FiniteType.of_comp_finiteType (f := β) (by simpa only [hgβ] using hγ)
   exact RingHom.finiteType_algebraMap.mpr <| finiteType_of_isPullback
-    ⟨f, fun r ↦ DFunLike.congr_fun hfα r⟩ ⟨g, fun r ↦ DFunLike.congr_fun hgβ r⟩
-    ⟨pA, fun r ↦ DFunLike.congr_fun hpA r⟩ ⟨pB, fun r ↦ DFunLike.congr_fun hpB r⟩ hPB hf
+    { f with commutes' := DFunLike.congr_fun hfα } { g with commutes' := DFunLike.congr_fun hgβ }
+    { pA with commutes' := DFunLike.congr_fun hpA } { pB with commutes' := DFunLike.congr_fun hpB }
+    hPB hf
     (RingHom.finite_iff_isIntegral_and_finiteType.mpr ⟨hg, hgft⟩)
 
 /-- **Stacks Project, Tag 0E27.** In the standing situation of [Stacks Project, Tag 0ECI], if

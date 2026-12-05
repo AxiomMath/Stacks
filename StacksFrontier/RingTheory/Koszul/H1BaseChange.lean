@@ -9,7 +9,6 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 /-
 # Problem Description
 
@@ -255,7 +254,7 @@ theorem rTensor_subtype_injective_of_flat_quotient (J : Submodule A B)
     ext x a
     simp
   rw [key]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (TensorProduct.comm A A' B).injective.comp
     ((LinearMap.lTensor_injective_of_exact_of_flat J.mkQ J.mkQ_surjective J.subtype
       J.subtype_injective (LinearMap.exact_subtype_mkQ J) A').comp
@@ -267,7 +266,7 @@ theorem seqDual_fp_comp_piLeft (f : Fin r → B) :
         (TensorProduct.piLeft A A' fun _ : Fin r => B).toLinearMap
       = ((seqDual f).restrictScalars A).rTensor A' := by
   refine TensorProduct.ext' fun b a' => ?_
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.rTensor_tmul, LinearMap.coe_restrictScalars, seqDual_apply, TensorProduct.sum_tmul]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [TensorProduct.piLeft, Algebra.TensorProduct.tmul_mul_tmul]
@@ -305,7 +304,7 @@ theorem piLeft_rTensor_mem_ker (f : Fin r → B)
       ((LinearMap.ker (seqDual f)).restrictScalars A).subtype = 0 := by
     ext x
     simp
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.coe_restrictScalars] at h
   rw [Submodule.restrictScalars_mem, LinearMap.mem_ker, h, ← LinearMap.comp_apply,
     ← LinearMap.rTensor_comp, hzero, LinearMap.rTensor_zero, LinearMap.zero_apply]
@@ -360,7 +359,7 @@ lemma exists_cmp_eq_toH1 (f : Fin r → B)
       ∈ LinearMap.range
           (((LinearMap.ker (seqDual f)).restrictScalars A).subtype.rTensor A') := by
     rw [← ker_rTensor_seqDual_eq_range f, LinearMap.mem_ker, ← seqDual_fp_comp_piLeft,
-      LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+      LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     exact w.property
   refine ⟨((toH1 f).restrictScalars A).rTensor A' u, ?_⟩
   rw [cmp_rTensor_toH1]

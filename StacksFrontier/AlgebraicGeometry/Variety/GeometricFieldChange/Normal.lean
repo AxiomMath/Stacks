@@ -200,7 +200,7 @@ lemma geometricallyNormalAt_tfae
     obtain ⟨y, hyx, _⟩ := Scheme.Pullback.exists_preimage_pullback x z hz
     have hy : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) y = x := hyx
     obtain ⟨p, _, _, hloc, hcontract⟩ := exists_isLocalization_stalkBaseChange k K X f x y hy
-    let eAlg : A ≃ₐ[R] (R ⊗[k] K) := AlgEquiv.ofRingEquiv (f := e) heR
+    let eAlg : A ≃ₐ[R] (R ⊗[k] K) := AlgEquiv.ofCommutes e heR
     let : Algebra.IsIntegral R A := eAlg.isIntegral_iff.mpr inferInstance
     have hpmax : p.IsMaximal :=
       Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R) p

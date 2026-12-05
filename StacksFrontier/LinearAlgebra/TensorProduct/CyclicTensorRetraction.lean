@@ -61,7 +61,7 @@ theorem smulOfGenerator_smul (ξ : N) (hξ : Submodule.span A {ξ} = ⊤) (a : A
       Submodule.Quotient.mk a := by
     rw [LinearEquiv.symm_apply_eq]
     rfl
-  simp only [smulOfGenerator, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+  simp only [smulOfGenerator, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
   rw [h, Submodule.liftQ_apply]
   rfl
 

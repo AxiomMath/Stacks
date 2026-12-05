@@ -140,6 +140,17 @@ noncomputable def rigidDerivedPullbackTensorObj (E : P.HomotopyExtension)
       ((pullbackTensorFunctor P D).obj (derivedCategoryModule B X))))
     (fun _ => (derivedPullbackTensor E hE).obj X)
 
+/-- At an object of `D(ℬ, d)` representing a good right differential graded `ℬ`-module the object
+map is the image of `f^*` of that module tensored with `𝒩`. -/
+theorem rigidDerivedPullbackTensorObj_of_good_derivedCategoryModule (E : P.HomotopyExtension)
+    (hE : PullbackTensorExactnessData P D g)
+    (Good : DifferentialGradedModule.{t, a', m'} B → Prop)
+    {X : derivedCategory.{t, a', m'} B} (hX : Good (derivedCategoryModule B X)) :
+    rigidDerivedPullbackTensorObj E hE Good X =
+      (toDerivedCategory.{t, a, s} A').obj ((HomotopyCategory.quotient A').obj
+        ((pullbackTensorFunctor P D).obj (derivedCategoryModule B X))) :=
+  dite_eq_left hX
+
 /-- At the image of a good right differential graded `ℬ`-module the object map is the image of
 `f^*𝒫 ⊗_𝒜 𝒩`. -/
 theorem rigidDerivedPullbackTensorObj_of_good (E : P.HomotopyExtension)
@@ -149,8 +160,10 @@ theorem rigidDerivedPullbackTensorObj_of_good (E : P.HomotopyExtension)
     rigidDerivedPullbackTensorObj E hE Good
         ((toDerivedCategory B).obj ((HomotopyCategory.quotient B).obj Q)) =
       (toDerivedCategory.{t, a, s} A').obj
-        ((HomotopyCategory.quotient A').obj ((pullbackTensorFunctor P D).obj Q)) :=
-  dite_eq_left hQ
+        ((HomotopyCategory.quotient A').obj ((pullbackTensorFunctor P D).obj Q)) := by
+  rw [rigidDerivedPullbackTensorObj_of_good_derivedCategoryModule E hE Good
+      (by rwa [derivedCategoryModule_toDerivedCategory_obj]),
+    derivedCategoryModule_toDerivedCategory_obj]
 
 /-- Away from the good modules the object map is the value of `derivedPullbackTensor`. -/
 theorem rigidDerivedPullbackTensorObj_of_not_good (E : P.HomotopyExtension)
@@ -169,9 +182,32 @@ noncomputable def rigidDerivedPullbackTensorObjIso (E : P.HomotopyExtension)
     (X : derivedCategory.{t, a', m'} B) :
     (derivedPullbackTensor E hE).obj X ≅ rigidDerivedPullbackTensorObj E hE Good X :=
   @dite _ (Good (derivedCategoryModule B X)) (Classical.dec _)
-    (fun h => derivedPullbackTensorObjIso E hE (hGood _ h) ≪≫
-      eqToIso (rigidDerivedPullbackTensorObj_of_good E hE Good h).symm)
+    (fun h => (derivedPullbackTensor E hE).mapIso
+        (eqToIso (toDerivedCategory_obj_quotient_obj_derivedCategoryModule B X).symm) ≪≫
+      derivedPullbackTensorObjIso E hE (hGood _ h) ≪≫
+        eqToIso (rigidDerivedPullbackTensorObj_of_good_derivedCategoryModule E hE Good h).symm)
     (fun h => eqToIso (rigidDerivedPullbackTensorObj_of_not_good E hE Good h).symm)
+
+/-- The identification of `derivedPullbackTensorObjIso`, transported to an object `X` of
+`D(ℬ, d)` and to an object `Y` of `D(𝒜', d)` along equalities, only depends on the module up to
+equality. -/
+private theorem derivedPullbackTensorObjIso_transport (E : P.HomotopyExtension)
+    (hE : PullbackTensorExactnessData P D g)
+    {Q Q' : DifferentialGradedModule.{t, a', m'} B} (hQQ' : Q = Q') (hQ : g.IsGood Q)
+    (hQ' : g.IsGood Q') {X : derivedCategory.{t, a', m'} B}
+    (e : (toDerivedCategory B).obj ((HomotopyCategory.quotient B).obj Q) = X)
+    (e' : (toDerivedCategory B).obj ((HomotopyCategory.quotient B).obj Q') = X)
+    {Y : derivedCategory.{t, a, s} A'}
+    (h : (toDerivedCategory.{t, a, s} A').obj
+      ((HomotopyCategory.quotient A').obj ((pullbackTensorFunctor P D).obj Q)) = Y)
+    (h' : (toDerivedCategory.{t, a, s} A').obj
+      ((HomotopyCategory.quotient A').obj ((pullbackTensorFunctor P D).obj Q')) = Y) :
+    (derivedPullbackTensor E hE).mapIso (eqToIso e.symm) ≪≫ derivedPullbackTensorObjIso E hE hQ ≪≫
+        eqToIso h =
+      (derivedPullbackTensor E hE).mapIso (eqToIso e'.symm) ≪≫
+        derivedPullbackTensorObjIso E hE hQ' ≪≫ eqToIso h' := by
+  subst hQQ'
+  rfl
 
 /-- At the image of a good right differential graded `ℬ`-module that isomorphism is the
 counit. -/
@@ -183,8 +219,16 @@ theorem rigidDerivedPullbackTensorObjIso_of_good (E : P.HomotopyExtension)
     rigidDerivedPullbackTensorObjIso E hE Good hGood
         ((toDerivedCategory B).obj ((HomotopyCategory.quotient B).obj Q)) =
       derivedPullbackTensorObjIso E hE (hGood _ hQ) ≪≫
-        eqToIso (rigidDerivedPullbackTensorObj_of_good E hE Good hQ).symm :=
-  dite_eq_left hQ
+        eqToIso (rigidDerivedPullbackTensorObj_of_good E hE Good hQ).symm := by
+  have hc : Good (derivedCategoryModule B ((toDerivedCategory B).obj
+      ((HomotopyCategory.quotient B).obj Q))) := by
+    rwa [derivedCategoryModule_toDerivedCategory_obj]
+  refine (dite_eq_left hc).trans ((derivedPullbackTensorObjIso_transport E hE
+    (derivedCategoryModule_toDerivedCategory_obj B Q) (hGood _ hc) (hGood _ hQ)
+    (toDerivedCategory_obj_quotient_obj_derivedCategoryModule B _) rfl
+    (rigidDerivedPullbackTensorObj_of_good_derivedCategoryModule E hE Good hc).symm
+    (rigidDerivedPullbackTensorObj_of_good E hE Good hQ).symm).trans ?_)
+  simp
 
 /-- **The rigidified derived pullback-tensor functor** `D(ℬ, d) ⥤ D(𝒜', d)`: the derived
 pullback-tensor functor with its object map replaced by the isomorphic one above, so that its

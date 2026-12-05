@@ -80,7 +80,7 @@ theorem isAffineBaseChangePair_of_comp_iso (ω : DerivedCategory
   let αQ : derivedStructureSheaf B S hS Y'.obj Y'.property ≅
       derivedStructureSheaf B S hS Y'.obj Y'.property :=
     ObjectProperty.isoMk _ α
-  refine ⟨e ≪≫ (ObjectProperty.ι _).mapIso
+  refine ⟨e ≪≫ (ObjectProperty.ι (QcohDerived B S hS X')).mapIso
     ((affineBaseChangeRightAdjoint hZ sq hfp hY').mapIso αQ), ?_⟩
   have hc := congrArg InducedCategory.Hom.hom
     ((quasicoherentDerivedRightAdjointAdjunction hZ f'

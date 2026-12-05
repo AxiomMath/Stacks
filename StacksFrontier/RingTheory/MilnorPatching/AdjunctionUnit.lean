@@ -93,8 +93,8 @@ open scoped ChangeOfRings TensorProduct
 universe u
 namespace MilnorPatching
 open ModuleGlueing
-set_option backward.isDefEq.respectTransparency false
 
+set_option backward.isDefEq.respectTransparency false
 private lemma fibreToBSurj {A A' B : Type u} [CommRing A] [CommRing A'] [CommRing B]
     (toBase : B →+* A) (surjection : A' →+* A) (I : Ideal A')
     (s : RingFibreProduct.Situation toBase surjection I) :

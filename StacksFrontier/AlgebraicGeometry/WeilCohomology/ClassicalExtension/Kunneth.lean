@@ -134,7 +134,7 @@ theorem kunnethIsomorphism : T.toWeilData.KunnethIsomorphism := by
       simp [L₁, TensorProduct.piRightHom_tmul]
     refine TensorProduct.ext' fun x y ↦ funext fun E ↦ ?_
     rw [WeilData.kunnethMap_tmul, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.coe_coe, hL]
+      LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, hL]
     exact (T.kunnethMap_tmul _ _ _ _).symm
   rw [h]
   exact hL₄.comp (L₃.bijective.comp (hL₂.comp L₁.bijective))
@@ -172,7 +172,7 @@ theorem extTraceUntw_prod {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d 
   refine Finset.sum_congr rfl fun E _ ↦ ?_
   have hk := LinearMap.congr_fun (T.integration_comp_kunnethMap (isPullback_resIdx_fst_snd X Y E))
     (x (idxMap (fst X Y) E) ⊗ₜ y (idxMap (snd X Y) E))
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.lift.tmul,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.lift.tmul,
     LinearMap.compl₁₂_apply, LinearMap.mul_apply'] at hk
   rw [Pi.mul_apply, extPull_apply, extPull_apply, ← T.kunnethMap_tmul]
   exact hk

@@ -321,8 +321,9 @@ private theorem isFinEtaleUnion_adjoinRoot {R : Type*} [CommRing R]
       ← Ideal.map_map]
     exact Ideal.map_mono (((IsLocalRing.local_hom_tfae j).out 1 3).mp hjloc)
   -- the image of `AdjoinRoot q` is the required subalgebra
+  let ψₐ : AdjoinRoot q →ₐ[R] AdjoinRoot p := { ψ with commutes' := hψalg }
   obtain ⟨S', hS'range, hS'fin, hS'et, hS'loc, hS'unit⟩ :=
-    exists_subalgebra_range (AlgHom.mk ψ hψalg) hψinj (fun x hx => isUnit_of_map_unit ψ x hx)
+    exists_subalgebra_range ψₐ hψinj (fun x hx => isUnit_of_map_unit ψ x hx)
   refine ⟨S', fun z hz => ?_, hS'fin, hS'et, hS'loc, hS'unit⟩
   have hzc : (↑(rep z).coeffs : Set A) ⊆ (S : Set A) := fun x hx =>
     hSG (by
@@ -330,7 +331,7 @@ private theorem isFinEtaleUnion_adjoinRoot {R : Type*} [CommRing R]
       exact Or.inr (Finset.mem_coe.mpr (Finset.mem_biUnion.mpr
         ⟨z, Finset.mem_coe.mp hz, Finset.mem_coe.mp hx⟩)))
   obtain ⟨G, hG⟩ := (Polynomial.mem_lifts _).mp (hlift _ hzc)
-  exact hS'range ⟨AdjoinRoot.mk q G, by rw [show (AlgHom.mk ψ hψalg) (AdjoinRoot.mk q G)
+  exact hS'range ⟨AdjoinRoot.mk q G, by rw [show ψₐ (AdjoinRoot.mk q G)
     = ψ (AdjoinRoot.mk q G) from rfl, hψmk, hG, hrep]⟩
 
 /-! ### Injectivity of the transition maps -/
@@ -959,7 +960,7 @@ private theorem exists_directedUnion_finiteEtale_residueField_surjective (R : Ty
     IsScalarTower.of_algebraMap_eq fun x => by rw [hAM, hamA, hamB]; rfl
   -- `R → ULift.{v} R` is an isomorphism, hence finite étale
   let eA : R ≃ₐ[R] ULift.{v} R :=
-    AlgEquiv.ofRingEquiv (f := (e.symm : R ≃+* ULift.{v} R)) fun _ => rfl
+    AlgEquiv.ofCommutes (e.symm : R ≃+* ULift.{v} R) fun _ => rfl
   have hfinA : Module.Finite R (ULift.{v} R) := Module.Finite.equiv eA.toLinearEquiv
   have hetA : Algebra.Etale R (ULift.{v} R) := Algebra.Etale.of_equiv eA
   have hcover : IsFinEtaleUnion R g.gl.carrier :=

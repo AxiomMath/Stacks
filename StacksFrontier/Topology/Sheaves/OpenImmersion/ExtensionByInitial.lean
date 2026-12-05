@@ -391,11 +391,11 @@ noncomputable def extendByInitialAdjunction :
           right_inv := homEquivFun_homEquivInv U }
       homEquiv_naturality_left_symm := fun {F' F G} f g ↦ by
         apply NatTrans.ext; funext V
-        simp only [Equiv.coe_fn_symm_mk, TopCat.Presheaf.comp_app, homEquivInv_app,
+        simp only [Equiv.coe_fn_symm_mk, CategoryTheory.NatTrans.comp_app, homEquivInv_app,
           extendByInitialFunctor_map, mapNat_app]
         by_cases hV : V.unop ≤ U
         · rw [homEquivInvApp, homEquivInvApp, appMap, dite_eq_left hV, dite_eq_left hV,
-            dite_eq_left hV, TopCat.Presheaf.comp_app]
+            dite_eq_left hV, CategoryTheory.NatTrans.comp_app]
           simp
         · exact (isInitial_obj U F' hV).hom_ext _ _
       homEquiv_naturality_right := fun {F G G'} f g ↦ by
@@ -409,7 +409,7 @@ noncomputable def restrictExtendByInitialIso :
     extendByInitialFunctor (C := C) U ⋙ restrictToOpen U ≅ 𝟭 (Presheaf C (sp U)) :=
   NatIso.ofComponents (fun F ↦ restrictExtendIso U F) (fun {F F'} η ↦ by
     apply NatTrans.ext; funext W
-    simp only [TopCat.Presheaf.comp_app, Functor.comp_map, extendByInitialFunctor_map,
+    simp only [CategoryTheory.NatTrans.comp_app, Functor.comp_map, extendByInitialFunctor_map,
       Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app, mapNat_app, restrictExtendIso,
       NatIso.ofComponents_hom_app, eqToIso.hom, Functor.op_obj, Functor.id_map]
     rw [appMap, dite_eq_left (imF_le U W.unop)]

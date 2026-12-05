@@ -196,12 +196,10 @@ theorem coefficientElement_isUnit_in_completeLocal
     (hr : algebraMap Λ k r ≠ 0) : IsUnit (algebraMap Λ A r) := by
   have hres : residue A (algebraMap Λ A r) ≠ 0 := by
     intro hz
-    have hcomm := A.residueEquiv.commutes' r
+    have hcomm := A.residueEquiv.commutes r
     rw [IsScalarTower.algebraMap_apply Λ A (ResidueField A) r] at hcomm
     rw [IsLocalRing.ResidueField.algebraMap_eq] at hcomm
-    rw [hz] at hcomm
-    have hzero : A.residueEquiv.toFun 0 = 0 := map_zero A.residueEquiv.toAlgHom
-    rw [hzero] at hcomm
+    rw [hz, map_zero] at hcomm
     exact hr hcomm.symm
   exact (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hres
 
@@ -236,9 +234,9 @@ abbrev localizeCompleteLocalAlgCat
     rw [← IsScalarTower.algebraMap_apply Λ (Localization.Away r)
       (ResidueField A) x]
     rw [← IsScalarTower.algebraMap_apply Λ (Localization.Away r) k x]
-    exact A.residueEquiv.commutes' x
+    exact A.residueEquiv.commutes x
   let resEq : ResidueField A ≃ₐ[Localization.Away r] k :=
-    AlgEquiv.ofRingEquiv (f := A.residueEquiv.toRingEquiv)
+    AlgEquiv.ofCommutes A.residueEquiv.toRingEquiv
       (fun x => by
         have hx := RingHom.congr_fun hres x
         change A.residueEquiv
@@ -275,10 +273,7 @@ private def powerSeriesMapAlgEquiv
     exact e.apply_symm_apply _
   map_mul' f g := (PowerSeries.mapAlgHom e.toAlgHom).map_mul f g
   map_add' f g := (PowerSeries.mapAlgHom e.toAlgHom).map_add f g
-  commutes' r := by
-    rw [PowerSeries.algebraMap_apply, PowerSeries.algebraMap_apply]
-    rw [PowerSeries.mapAlgHom_apply, PowerSeries.map_C]
-    exact congrArg PowerSeries.C (e.commutes r)
+  map_smul' := map_smul (PowerSeries.mapAlgHom e.toAlgHom)
 
 /-- A power series ring is functorial in its coefficient algebra. -/
 @[sga "7 XXII 4.4"]
@@ -296,9 +291,7 @@ private def mvPowerSeriesMapAlgEquiv
     simp [MvPowerSeries.mapAlgHom_apply, MvPowerSeries.coeff_map]
   map_mul' f g := (MvPowerSeries.mapAlgHom e.toAlgHom).map_mul f g
   map_add' f g := (MvPowerSeries.mapAlgHom e.toAlgHom).map_add f g
-  commutes' r := by
-    simp [MvPowerSeries.algebraMap_apply, MvPowerSeries.mapAlgHom_apply,
-      MvPowerSeries.map_C]
+  map_smul' := map_smul (MvPowerSeries.mapAlgHom e.toAlgHom)
 
 /-- A power series ring in `n + m` variables is a power series ring in `n` variables over a
 power series ring in `m` variables. -/
@@ -311,7 +304,7 @@ private def mvPowerSeriesStackEquiv (n m : ℕ) (R : Type q) [CommSemiring R] :
           MvPowerSeries (Fin 0) (MvPowerSeries (Fin m) R) :=
         (MvPowerSeries.renameEquiv R (finCongr (by omega))).toRingEquiv.trans
           (MvPowerSeries.isEmptyEquiv (Fin 0) (MvPowerSeries (Fin m) R)).toRingEquiv.symm
-      exact AlgEquiv.ofRingEquiv (f := e) (fun r => by
+      exact AlgEquiv.ofCommutes e (fun r => by
         simp [MvPowerSeries.algebraMap_apply, e])
   | succ n ih =>
       have h : (n + 1) + m = (n + m) + 1 := by omega

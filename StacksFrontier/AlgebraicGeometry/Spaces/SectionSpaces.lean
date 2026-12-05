@@ -360,7 +360,7 @@ theorem Space.exists_surjective_etale_sectionsOver (B : BigFppfSite.{u}) (U : Sc
   let t' : pullback π τ' ⟶ B.inclusion.obj V.left := (pullback.congrHom rfl hτB).hom ≫ t
   have ht' : t' ≫ fₛ = pullback.fst π τ' := by
     rw [Category.assoc, ht]
-    simp only [pullback.congrHom, pullback.map, Category.comp_id, asIso_hom]
+    simp only [pullback.congrHom, pullback.map, Category.comp_id]
     exact pullback.lift_fst _ _ _
   let α : (T ⨯ Z).left ⟶ V.left := B.inclusion.preimage (e₀.hom ≫ t')
   have hαf : B.inclusion.map α ≫ fₛ = B.inclusion.map ((prod.snd : T ⨯ Z ⟶ Z).left) := by
@@ -431,7 +431,7 @@ theorem Space.exists_surjective_etale_section_of_isFinite (B : BigFppfSite.{u})
       (BigFppfOver.toScheme B S hS).obj V := (pullback.congrHom rfl hτ).hom ≫ t
   have ht' : t' ≫ fₛ = pullback.fst π ((BigFppfOver.toScheme B S hS).map τ) := by
     rw [Category.assoc, ht]
-    simp only [pullback.congrHom, pullback.map, Category.comp_id, asIso_hom]
+    simp only [pullback.congrHom, pullback.map, Category.comp_id]
     exact pullback.lift_fst _ _ _
   have hcomparison :
       ((PreservesPullback.iso (BigFppfOver.toScheme B S hS) τ ζ).hom ≫

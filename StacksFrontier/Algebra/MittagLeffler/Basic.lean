@@ -452,7 +452,7 @@ theorem comparisonMapQ_tmul (x : ℚ) (b : ∀ _ : ℕ, ℤ) :
     comparisonMapQ (x ⊗ₜ[ℤ] b) = fun n => (b n : ℚ) * x := by
   ext n
   simp only [comparisonMapQ, LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
   rw [comparisonMap_tmul]
   change (TensorProduct.rid ℤ ℚ) (x ⊗ₜ[ℤ] b n) = (b n : ℚ) * x
   rw [TensorProduct.rid_tmul]

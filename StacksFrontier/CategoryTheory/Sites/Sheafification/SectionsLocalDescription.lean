@@ -23,7 +23,6 @@ injective (`locallyAgreeOnOverlaps_of_matchingOnOverlaps`).
 -/
 
 @[expose] public section
-set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.GrothendieckTopology CategoryTheory.Limits Opposite
 
@@ -62,6 +61,7 @@ def IsLocalDescription {U : C} (𝒰 : J.Cover U)
   ∀ I : 𝒰.Arrow,
     (J.sheafify P).map I.f.op s = (J.toSheafify P).app (op I.Y) (s_ I)
 
+set_option backward.isDefEq.respectTransparency false in
 omit [HasPullbacks C] in
 /-- For a sheaf `F` (valued in `Type _`), a compatible family `x : Meq F S` over a
 covering sieve `S` glues to a unique section `t` of `F` whose restriction along each

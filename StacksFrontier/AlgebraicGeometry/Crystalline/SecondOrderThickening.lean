@@ -1024,12 +1024,12 @@ public theorem isSheaf_secondOrderExtPresheaf {X : TopCat.{u}}
   obtain ⟨m₂, hm₂, hm₂U⟩ := h₂.isSheafUniqueGluing U _ c₂
   obtain ⟨n, hn, hnU⟩ := hN.isSheafUniqueGluing U _ cN
   refine ⟨secondOrderExtMk a m₁ m₂ n, fun i => secondOrderExt_ext ?_ ?_ ?_ ?_, ?_⟩
-  · exact (congrArg (R.map (Opens.leSupr U i).op) (secondOrderExtFst_mk a m₁ m₂ n)).trans (ha i)
-  · exact (congrArg (M₁.presheaf.map (Opens.leSupr U i).op)
+  · exact (congrArg (R.map (Opens.leISup U i).op) (secondOrderExtFst_mk a m₁ m₂ n)).trans (ha i)
+  · exact (congrArg (M₁.presheaf.map (Opens.leISup U i).op)
       (secondOrderExtLeft_mk a m₁ m₂ n)).trans (hm₁ i)
-  · exact (congrArg (M₂.presheaf.map (Opens.leSupr U i).op)
+  · exact (congrArg (M₂.presheaf.map (Opens.leISup U i).op)
       (secondOrderExtRight_mk a m₁ m₂ n)).trans (hm₂ i)
-  · exact (congrArg (N.presheaf.map (Opens.leSupr U i).op)
+  · exact (congrArg (N.presheaf.map (Opens.leISup U i).op)
       (secondOrderExtTop_mk a m₁ m₂ n)).trans (hn i)
   · intro s hs
     refine secondOrderExt_ext ?_ ?_ ?_ ?_

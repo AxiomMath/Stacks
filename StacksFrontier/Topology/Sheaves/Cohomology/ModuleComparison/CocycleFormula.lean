@@ -1173,8 +1173,9 @@ def descOfExact (κ : Z ⟶ K.X 0) (hmono : Mono κ) (hκ : κ ≫ K.d 0 1 = 0)
       (K.d_comp_d n (n + 1) (n + 2))).Exact)
     (I : InjectiveResolution Z) : K ⟶ I.cocomplex :=
   CochainComplex.mkHom K I.cocomplex (descExactFZero κ hmono I)
-    (descExactFOne κ hmono hκ he0 I) (descExactFOne_comm κ hmono hκ he0 I)
-    fun n p => descExactFSucc hes I n p.1 p.2.1 p.2.2
+    (descExactFOne κ hmono hκ he0 I) (descExactFOne_comm κ hmono hκ he0 I).symm
+    fun n p => ⟨(descExactFSucc hes I n p.1 p.2.1 p.2.2.symm).1,
+      (descExactFSucc hes I n p.1 p.2.1 p.2.2.symm).2.symm⟩
 
 /-- `descOfExact` extends the augmentation of the target resolution. -/
 lemma comp_descOfExact_f_zero (κ : Z ⟶ K.X 0) (hmono : Mono κ) (hκ : κ ≫ K.d 0 1 = 0)

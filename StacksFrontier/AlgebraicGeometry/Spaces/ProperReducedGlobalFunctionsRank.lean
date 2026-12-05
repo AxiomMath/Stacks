@@ -83,10 +83,14 @@ theorem finrank_globalFunctions_eq_card_connectedComponents [IsAlgClosed k]
   let _ := Fintype.ofFinite (ConnectedComponents (points B (Spec (.of k)) hS X))
   let (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
       Algebra k (componentFunctions B (Spec (.of k)) hS X c) := fac.factorAlgebra c
+  let ψ : globalFunctions B (Spec (.of k)) hS X ≃ₗ[k]
+      ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
+        componentFunctions B (Spec (.of k)) hS X c :=
+    LinearEquiv.ofBijective fac.equivalence.toAlgHom.toLinearMap fac.equivalence.bijective
   have hprod : Module.Finite k
       (∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
         componentFunctions B (Spec (.of k)) hS X c) :=
-    Module.Finite.equiv fac.equivalence.toLinearEquiv
+    Module.Finite.equiv ψ
   have hfc (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
       Module.Finite k (componentFunctions B (Spec (.of k)) hS X c) :=
     Module.Finite.of_surjective (LinearMap.proj c) (LinearMap.proj_surjective c)
@@ -101,7 +105,7 @@ theorem finrank_globalFunctions_eq_card_connectedComponents [IsAlgClosed k]
     obtain ⟨e⟩ := nonempty_linearEquiv_of_isField_of_isAlgClosed k
       (isField_componentFunctions k B hS X hX hred fac c)
     exact Module.Free.of_equiv e
-  rw [fac.equivalence.toLinearEquiv.finrank_eq, Module.finrank_pi_fintype]
+  rw [ψ.finrank_eq, Module.finrank_pi_fintype]
   simp [hone, Nat.card_eq_fintype_card]
 
 end AlgebraicGeometry.Space

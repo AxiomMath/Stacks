@@ -60,7 +60,7 @@ theorem map_squareZeroLift_hom {M : SiteModule A B}
     p.map y.val.hom = eqToHom hx ≫ squareZeroArrow A B S hS toS hA M ≫
       eqToHom (squareZeroLift_right_eq A B S hS toS hA p x hx y).symm := by
   have h := Under.w (eqToHom y.property)
-  rw [Under.eqToHom_right] at h
+  rw [Under.eqToHom_right y.property.symm] at h
   change p.map y.val.hom ≫ eqToHom (squareZeroLift_right_eq A B S hS toS hA p x hx y) =
     eqToHom hx ≫ squareZeroArrow A B S hS toS hA M at h
   rw [← Category.assoc]
@@ -135,8 +135,8 @@ theorem isIsomorphic_of_isTrivialLift {M : SiteModule A B}
       (𝟙 (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M))) φ := by
     refine IsHomLift.of_fac' _ _ _ y.property y'.property ?_
     apply Under.UnderMorphism.ext
-    simp only [Under.post_map, Under.homMk_right, Under.comp_right, Under.eqToHom_right,
-      Category.id_comp, φ]
+    simp only [Under.post_map, Under.homMk_right, Under.comp_right,
+      Under.eqToHom_right y.property.symm, Under.eqToHom_right y'.property, Category.id_comp, φ]
     rw [hpe, eqToHom_trans]
   have := isIso_of_isHomLift_id_fibered _ (underPost_isFiberedInGroupoids p hp x) φ hφ
   exact ⟨Functor.Fiber.isoMk (asIso φ) hφ⟩

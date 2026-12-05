@@ -55,7 +55,7 @@ def CompletedConnection.transportForms {M : Type u} [AddCommGroup M] [Module D M
     rw [nabla.leibniz, _root_.map_add, _root_.map_smul]
     congr 1
     rw [LinearMap.restrictScalars_apply, toCompletedTensor, AdicCompletion.map_of,
-      LinearMap.lTensor_tmul, LinearEquiv.coe_coe, hd]
+      LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap, hd]
 
 /-- The value of a transported connection. -/
 theorem CompletedConnection.transportForms_apply {M : Type u} [AddCommGroup M] [Module D M]
@@ -79,7 +79,7 @@ theorem coordOp_transportForms {M : Type u} [AddCommGroup M] [Module D M]
       nabla.transportForms p e hd m := by
     rw [CompletedConnection.transportForms_apply, nabla_eq_sum_coordOp p b₁ hM nabla m,
       AdicCompletion.map_of, _root_.map_sum, ← _root_.map_sum]
-    simp only [LinearMap.lTensor_tmul, LinearEquiv.coe_coe, hb]
+    simp only [LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap, hb]
     congr 1
     exact (Fintype.sum_equiv σ _ _ fun i ↦ by rw [Equiv.symm_apply_apply]).symm
   exact h ▸ hasSum_fintype _

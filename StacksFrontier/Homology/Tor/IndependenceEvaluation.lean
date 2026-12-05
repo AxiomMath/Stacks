@@ -69,7 +69,7 @@ theorem tensorProduct_lift_congr_base {R₀ C₀ T T' C' : Type u}
     RingHom.Flat (Algebra.TensorProduct.lift
       (IsScalarTower.toAlgHom R₀ C₀ C') (IsScalarTower.toAlgHom R₀ T C')
       fun _ _ => Commute.all _ _).toRingHom := by
-  let eAlg : T ≃ₐ[R₀] T' := { e with commutes' := he }
+  let eAlg : T ≃ₐ[R₀] T' := AlgEquiv.ofCommutes e he
   let c : (C₀ ⊗[R₀] T) ≃ₐ[R₀] (C₀ ⊗[R₀] T') :=
     Algebra.TensorProduct.congr (AlgEquiv.refl : C₀ ≃ₐ[R₀] C₀) eAlg
   have hcomp : (Algebra.TensorProduct.lift (IsScalarTower.toAlgHom R₀ C₀ C')

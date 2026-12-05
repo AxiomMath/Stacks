@@ -225,7 +225,7 @@ canonical map `P' → D_{P', γ}(ker f')` (`envelopeEquiv_algebraMap`). -/
 def envelopeEquiv :
     (presentationEnvelope T.affineCrystallineSituation T.liftingPresentation).object ≃ₐ[
       (T.affineCrystallineSituation.A : Type u)] Γ(T.Y, ⊤) :=
-  AlgEquiv.ofRingEquiv (f := T.envelopeRingEquiv) fun a ↦
+  AlgEquiv.ofCommutes T.envelopeRingEquiv fun a ↦
     DividedPowerEnvelope.equivOfExtension_structureMap _ _ _ _ a
 
 /-- The isomorphism `D_{P', γ}(ker f') ≃ P'` sends the image of `x : P'` to `x`. -/

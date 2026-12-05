@@ -106,7 +106,7 @@ theorem exists_lower_bound_of_isCurve [Fintype k] (pr : ℕ) [Fact pr.Prime] [Ch
     rw [← IsScalarTower.algebraMap_apply, AlgEquiv.commutes]
   have : IsFractionRing k[X] F₀ :=
     IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors k[X])
-      { e with commutes' := fun _ => rfl }
+      (AlgEquiv.ofCommutes (e : RatFunc k ≃+* F₀) fun _ => rfl)
   let : Algebra k[X] X.functionField :=
     ((algebraMap F₀ X.functionField).comp (algebraMap k[X] F₀)).toAlgebra
   have : IsScalarTower k[X] F₀ X.functionField := IsScalarTower.of_algebraMap_eq fun _ => rfl

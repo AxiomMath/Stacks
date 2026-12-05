@@ -67,7 +67,6 @@ as a hypothesis in the `Braided` section.
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory MonoidalCategory CochainComplex CochainComplex.HomComplex HomologicalComplex
 
 universe u

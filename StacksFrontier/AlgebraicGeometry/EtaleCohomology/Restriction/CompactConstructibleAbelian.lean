@@ -69,8 +69,6 @@ universe w v u a
 
 namespace CategoryTheory
 
-attribute [local instance] Cardinal.fact_isRegular_aleph0
-
 /-- A cocone of abelian groups over a filtered diagram whose underlying cocone of sets is a
 colimit is itself a colimit. The induced map is additive because any two elements of a filtered
 colimit of sets lift to a common stage of the diagram. -/
@@ -117,8 +115,6 @@ public theorem preservesFilteredColimitsOfSize_preadditiveCoyoneda
 end CategoryTheory
 
 namespace AlgebraicGeometry
-
-attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 /-- A finite locally constant sheaf of abelian groups becomes, under the equivalence with
 `ℤ`-modules, a locally constant sheaf of finitely generated `ℤ`-modules: the same trivializing

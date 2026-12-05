@@ -539,7 +539,7 @@ private theorem pairModEquiv_cechι_eq (f : Fin r → R) (g : Fin m → R) {s s'
       (LocalizedModule.mkLinearMap (cechSub (Fin.append f g) (joinParts s t)) M)
       (fun z => isUnit_algebraMap_pairMod_mem M f g hs ht z)
       (LinearMap.ext fun y => ?_)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LocalizedModule.mkLinearMap_apply,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LocalizedModule.mkLinearMap_apply,
       cechι_mk_one, pairModEquiv_mk_one, hφ]
   exact LinearMap.congr_fun key x
 
@@ -593,7 +593,7 @@ noncomputable def appendTermEquiv (f : Fin r → R) (g : Fin m → R) (n : ℕ) 
         (fun v => cechMod f (cechMod g M (rightPart v.val)) (leftPart v.val)) u
         (appendModEquiv M f g u.val z) := by
   simp only [appendTermEquiv, DirectSum.coe_congrLinearEquiv, DirectSum.lmap_lof,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
 
 /-- The degreewise identification on the canonical generator of a summand. -/
 theorem appendTermEquiv_lof_mk_one (f : Fin r → R) (g : Fin m → R) (n : ℕ)

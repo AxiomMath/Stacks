@@ -194,7 +194,7 @@ private lemma cechRestriction_zeroIso {ι : Type u} (F : TopCat.Presheaf AddComm
     cechDegreeZeroRestriction_π F V U hU (fun _ : Fin 1 => i)
   have h2 : F.map ((Limits.Pi.π (fun _ : Fin 1 => U i) 0) ≫ homOfLE (le_iSup U i)).op ≫
         F.map ((Limits.productUniqueIso (fun _ : Fin 1 => U i)).symm.op).hom =
-      F.map (TopologicalSpace.Opens.leSupr U i).op := by
+      F.map (TopologicalSpace.Opens.leISup U i).op := by
     rw [← F.map_comp]
     congr 1
   calc (cechDegreeZeroRestriction F V U hU ≫ (cechZeroIso F U).hom) ≫
@@ -222,7 +222,7 @@ private lemma cechRestriction_zeroIso {ι : Type u} (F : TopCat.Presheaf AddComm
             F.map ((Limits.productUniqueIso (fun _ : Fin 1 => U i)).symm.op).hom) :=
         Category.assoc _ _ _
     _ = F.map (eqToHom (congrArg op hU)) ≫
-          F.map (TopologicalSpace.Opens.leSupr U i).op :=
+          F.map (TopologicalSpace.Opens.leISup U i).op :=
         congrArg (fun t => F.map (eqToHom (congrArg op hU)) ≫ t) h2
     _ = F.map (eqToHom (congrArg op hU)) ≫
           (TopCat.Presheaf.SheafConditionEqualizerProducts.res F U ≫

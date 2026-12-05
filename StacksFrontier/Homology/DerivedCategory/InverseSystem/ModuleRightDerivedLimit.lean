@@ -555,8 +555,6 @@ private lemma map_difference_comp
   rw [hn]
   simp only [← Category.assoc, ha]
 
-set_option maxHeartbeats 3000000 in
--- The homology comparison involves several product and localization isomorphisms.
 set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 0CQE.** For a complex of compatible modules over an inverse system of rings, the
 long exact cohomology sequence of its canonical derived-limit triangle breaks into short exact

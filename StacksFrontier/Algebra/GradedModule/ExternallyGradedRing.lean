@@ -186,7 +186,7 @@ theorem piDecompose_of_mem {n : ℤ} {x : ∀ c, S c} (hx : x ∈ piGrade 𝒜 n
       lof R ℤ (fun n ↦ 𝒜 c n) n ⟨x c, (mem_piGrade 𝒜).1 hx c⟩ :=
     fun c ↦ by rw [decomposeLinearEquiv_apply, lof_eq_of]; exact decompose_of_mem _ _
   simp only [piDecompose, LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.coe_proj,
-    Function.eval, LinearEquiv.coe_coe, hc, toModule_lof, ← map_sum]
+    Function.eval, LinearEquiv.coe_toLinearMap, hc, toModule_lof, ← map_sum]
   congr 1
   refine Subtype.ext ?_
   simp only [piGradeSingle, Submodule.coe_sum, LinearMap.codRestrict_apply, LinearMap.comp_apply,

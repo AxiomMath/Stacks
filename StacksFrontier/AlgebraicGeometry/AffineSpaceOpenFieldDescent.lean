@@ -24,7 +24,7 @@ identification `AlgebraicGeometry.AffineSpace.map_SpecMap` of `π` with the spec
 `MvPolynomial.map`. Write the complement of `U` as a zero locus `V(I)`; since `MvPolynomial n K`
 is a domain and `U` is nonempty, `I ≠ 0`. The ring `MvPolynomial n K` is integral over
 `MvPolynomial n k` — the instance is Mathlib's, the extension being a pushout of `K/k` — so the
-contraction `J = I ∩ MvPolynomial n k` is again nonzero (`Ideal.IsIntegral.comap_ne_bot`). Any
+contraction `J = I ∩ MvPolynomial n k` is again nonzero (`Ideal.IsIntegral.under_ne_bot`). Any
 nonzero `h ∈ J` then does: the basic open `D(h) ⊂ 𝔸^n_k` is nonempty because `MvPolynomial n k`
 is a domain, and its preimage `D(h_K)` misses `V(I)` because `h_K ∈ I`.
 

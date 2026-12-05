@@ -158,7 +158,7 @@ theorem exists_finrank_eq_disjoint_linearSubspace [IsAlgClosed k] [FiniteDimensi
     obtain ⟨u, hu, hsub⟩ : ∃ u, u ∉ W' ∧
         linearSubspace k V W' ∩ linearSubspace k V (k ∙ u) ⊆ H := by
       by_cases hvW' : v ∈ W'
-      · obtain ⟨u, -, hu⟩ := IsConcreteLE.exists_of_lt hW'top
+      · obtain ⟨u, -, hu⟩ := exists_mem_notMem_of_lt hW'top
         exact ⟨u, hu, fun q hq => linearSubspace_antitone k V
           ((Submodule.span_singleton_le_iff_mem v W').mpr hvW') hq.1⟩
       · exact ⟨v, hvW', fun q hq => hq.2⟩

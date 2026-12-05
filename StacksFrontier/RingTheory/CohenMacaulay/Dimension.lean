@@ -776,7 +776,7 @@ acts faithfully on itself, so its annihilator is `(0)`, whose zero locus is all 
 *The support of a ring as a module over itself.* `Module.support R R = Set.univ` is a lemma of the
 general theory of supports rather than anything about Cohen–Macaulayness, and it holds over every
 commutative ring; Mathlib has it only for a nonzero torsion-free module over a domain
-(`Module.support_of_noZeroSMulDivisors`), so it is proved here as `Module.support_self`, from the
+(`Module.support_of_isTorsionFree`), so it is proved here as `Module.support_self`, from the
 three facts that are there: the support of a finite module is the zero locus of its annihilator,
 an annihilator is `⊥` exactly when the action is faithful, and `V(⊥) = Spec(R)`. The zero ring is
 not an exception — there both sides are empty, `Spec` of the zero ring being empty.
@@ -945,11 +945,6 @@ Mathlib does not record; it is `ringKrullDim_quotient`
 together with `Order.coheight_eq_krullDim_Ici`, the two sets `V(𝔭)` and `Set.Ici 𝔭` being equal by
 definition).
 
-`WellFoundedLT` and `WellFoundedGT` for an order with chains of bounded length are not instances in
-Mathlib, only the `SetRel` statements `SetRel.IsWellFounded.of_finiteDimensional` and its `inv`
-form, so they are re-derived here as `wellFoundedLT_of_finiteDimensionalOrder` and
-`wellFoundedGT_of_finiteDimensionalOrder`, as in the proof of Stacks 00OS.
-
 ## References
 
 * [StacksProject 0AAF](https://stacks.math.columbia.edu/tag/0AAF)
@@ -959,20 +954,6 @@ form, so they are re-derived here as `wellFoundedLT_of_finiteDimensionalOrder` a
 namespace Stacks.CohenMacaulay.SupportDimFormula
 
 open Order
-
-section WellFounded
-
-/-- An order with chains of bounded length has no infinite descending chain. -/
-private lemma wellFoundedLT_of_finiteDimensionalOrder (α : Type*) [Preorder α]
-    [FiniteDimensionalOrder α] : WellFoundedLT α :=
-  SetRel.IsWellFounded.of_finiteDimensional {(a, b) : α × α | a < b}
-
-/-- An order with chains of bounded length has no infinite ascending chain. -/
-private lemma wellFoundedGT_of_finiteDimensionalOrder (α : Type*) [Preorder α]
-    [FiniteDimensionalOrder α] : WellFoundedGT α :=
-  SetRel.IsWellFounded.inv_of_finiteDimensional {(a, b) : α × α | a < b}
-
-end WellFounded
 
 section MaximalChains
 
@@ -1043,8 +1024,8 @@ public theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRi
     [AddCommGroup M] [Module R M] [Module.Finite R M] (hM : Module.IsMaximalCohenMacaulay R M)
     (hsupp : Module.support R M = Set.univ) (p : Ideal R) [p.IsPrime] :
     ringKrullDim R = p.height + ringKrullDim (R ⧸ p) := by
-  have := wellFoundedLT_of_finiteDimensionalOrder (PrimeSpectrum R)
-  have := wellFoundedGT_of_finiteDimensionalOrder (PrimeSpectrum R)
+  have := FiniteDimensionalOrder.wellFoundedLT (PrimeSpectrum R)
+  have := FiniteDimensionalOrder.wellFoundedGT (PrimeSpectrum R)
   set x : PrimeSpectrum R := ⟨p, ‹p.IsPrime›⟩
   obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp (Ideal.height_ne_top_of_isPrime (I := p))
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp (coheight_lt_top x).ne
@@ -1218,7 +1199,7 @@ twice.
 `Module.support_self`, from three facts of the general theory: the support of a finite module is
 the zero locus of its annihilator, an annihilator is `⊥` exactly when the action is faithful, and
 `V(⊥) = Spec(R)`. Mathlib has the conclusion only for a nonzero torsion-free module over a domain
-(`Module.support_of_noZeroSMulDivisors`), and the form used here needs neither hypothesis; the
+(`Module.support_of_isTorsionFree`), and the form used here needs neither hypothesis; the
 zero ring is not an exception, both sides being empty over it.
 
 ## References

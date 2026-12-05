@@ -294,7 +294,7 @@ lemma transition12_apply (v : A ⊗[R] B) (c : A) :
     rw [map_add, add_tmul, map_add, hv, hw, add_tmul, map_add, map_add]
   | tmul a y =>
     rw [ModuleCat.transition12, cocycle12]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, tgtEquiv_symm_tmul,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, tgtEquiv_symm_tmul,
       TensorProduct.assoc_tmul, LinearMap.lTensor_tmul, moduleTransition_restrictScalars,
       AlgEquiv.toLinearMap_apply]
     exact assoc_tgtEquiv R A B a (θ (y ⊗ₜ[R] c))
@@ -308,7 +308,7 @@ lemma transition02_apply (x : ↑(ModuleCat.restrictModule R A (ModuleCat.of A B
       (tripleEquiv R A B).symm (cocycle02 R A B θ.toLinearMap
         ((restrictEquiv R A B x ⊗ₜ[R] b) ⊗ₜ[R] c)) := by
   rw [ModuleCat.transition02, cocycle02]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.rightComm_tmul,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.rightComm_tmul,
     LinearMap.rTensor_tmul, moduleTransition_restrictScalars,
     transitionLinearEquiv_apply, srcEquiv_tmul, AlgEquiv.toLinearMap_apply]
   exact rightComm_tgtEquiv R A B (θ (restrictEquiv R A B x ⊗ₜ[R] c)) b

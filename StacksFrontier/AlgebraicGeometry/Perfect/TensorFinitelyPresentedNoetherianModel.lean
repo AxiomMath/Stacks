@@ -92,7 +92,7 @@ def baseChangeDescentSituation [IsDirected J (· ≤ ·)] (D : DescentSituation.
     (X₀ : Over (D.system.obj (op D.base))) (hX₀ : FinitePresentation X₀.hom) :
     DescentSituation.{u, u} {j : J // D.base ≤ j} :=
   haveI : Nonempty J := ⟨D.base⟩
-  haveI : IsFiltered J := isFiltered_of_directed_le_nonempty J
+  haveI : IsFiltered J := inferInstance
   haveI : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D.system.map e) := D.transition_affine
   haveI : QuasiCompact X₀.hom := hX₀.quasiCompact
   haveI : QuasiSeparated X₀.hom := hX₀.quasiSeparated
@@ -200,7 +200,7 @@ theorem exists_isProperOver_supp_baseChange (i : Jᵒᵖ) {Y : Scheme.{u}} (p : 
     ∃ (k : Jᵒᵖ) (e : k ⟶ i), IsProperOver (pullback.snd p (D.map e))
         ⟨SheafOfModules.supp ((Scheme.Modules.pullback (pullback.fst p (D.map e))).obj N),
           SheafOfModules.isClosed_supp _⟩ := by
-  have : IsFiltered J := isFiltered_of_directed_le_nonempty J
+  have : IsFiltered J := inferInstance
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
   have : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated p
   let f₀ : Over.mk p ⟶ Over.mk (𝟙 (D.obj i)) := Over.homMk p
@@ -225,7 +225,7 @@ theorem exists_isFlatOver_baseChange (i : Jᵒᵖ) {Y : Scheme.{u}} (p : Y ⟶ D
       ((Scheme.Modules.pullback (pullback.fst p (c.π.app i))).obj N)) :
     ∃ (k : Jᵒᵖ) (e : k ⟶ i), IsFlatOver (pullback.snd p (D.map e)).toLRSHom.toShHom
       ((Scheme.Modules.pullback (pullback.fst p (D.map e))).obj N) := by
-  have : IsFiltered J := isFiltered_of_directed_le_nonempty J
+  have : IsFiltered J := inferInstance
   obtain ⟨k, e, hk⟩ := @eventually_isFlatOver_modulePullback Jᵒᵖ _ _ _ D c hc _ _ _ i
     (Over.mk p) (Over.mk (𝟙 _)) ⟨inferInstanceAs (LocallyOfFinitePresentation p),
       inferInstanceAs (QuasiCompact p), inferInstanceAs (QuasiSeparated p)⟩
@@ -368,8 +368,7 @@ theorem exists_stage_perfect_finitePresentation (D : DescentSituation.{u, u} J) 
   let X₀ : Over (D.system.obj (op D.base)) := Over.mk p
   let D' := baseChangeDescentSituation D X₀ hp
   have : Nonempty J := ⟨D.base⟩
-  have : IsFiltered {j : J // D.base ≤ j} :=
-    isFiltered_of_directed_le_nonempty {j : J // D.base ≤ j}
+  have : IsFiltered {j : J // D.base ≤ j} := inferInstance
   let φ : X ≅ D'.limitCone.pt := hsq.flip.isoPullback
   -- descend `E`
   let EP := (derivedPullback φ.inv.toLRSHom.toShHom).obj E
@@ -477,7 +476,7 @@ theorem isPerfect_derivedPushforward_tensor_singleDegree_of_isAffine {X S : Sche
   obtain ⟨J, _, _, _, D₀, rfl, -, -⟩ := exists_limitNoetherianSituation_of_isAffine S
   have : ∀ {i j : Jᵒᵖ} (e : i ⟶ j), IsAffineHom (D₀.system.map e) := D₀.transition_affine
   have (j : Jᵒᵖ) : IsNoetherian (D₀.system.obj j) := D₀.noetherian j.unop
-  have : IsFiltered J := isFiltered_of_directed_le_nonempty J
+  have : IsFiltered J := inferInstance
   obtain ⟨i, Y, p, g, hp, hsq⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation D₀.system D₀.limitCone D₀.isLimit f hf
   let D : DescentSituation.{u, u} J :=

@@ -416,7 +416,8 @@ private theorem exFst_tmul (c : ExC) (v : Fin 2 → ℤ) :
     ((TensorProduct.rid ℤ ExC).toLinearMap ∘ₗ
       LinearMap.lTensor ExC (LinearMap.proj (R := ℤ) (φ := fun _ : Fin 2 => ℤ) 0))
         (c ⊗ₜ v) = v 0 • c := by
-  rw [LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearMap.proj_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearMap.lTensor_tmul, LinearMap.proj_apply,
+    LinearEquiv.coe_toLinearMap,
     TensorProduct.rid_tmul]
 
 private theorem exZ_ne_zero : exZ ≠ 0 := by

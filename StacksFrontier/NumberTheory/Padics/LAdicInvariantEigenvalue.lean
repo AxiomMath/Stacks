@@ -112,9 +112,9 @@ theorem norm_reindex_le {p : Type*} [Fintype p] (e : m ≃ p) (M : Matrix m m K)
   intro i j
   exact norm_apply_le_norm M
 
-omit [CharZero K] in
+omit [CharZero K] [DecidableEq m] in
 /-- Reindexing matrices along `e : m ≃ p` is continuous. -/
-theorem continuous_reindexAlgEquiv {p : Type*} [Fintype p] [DecidableEq p] (e : m ≃ p) :
+theorem continuous_reindexAlgEquiv {p : Type*} [Fintype p] (e : m ≃ p) :
     Continuous (Matrix.reindexAlgEquiv K K e) :=
   (Matrix.reindexAlgEquiv K K e).toLinearMap.continuous_of_finiteDimensional
 

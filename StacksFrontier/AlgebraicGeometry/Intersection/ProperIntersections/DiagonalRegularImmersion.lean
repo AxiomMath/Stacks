@@ -155,7 +155,7 @@ public theorem trdeg_residueField_of_isClosedImmersion {Y Z : Scheme.{u}}
     rw [← Scheme.residue_residueFieldMap i y] at h
     exact .of_comp (g := (Z.residue (i y)).hom) h
   let e : Z.residueField (i y) ≃ₐ[k] Y.residueField y :=
-    AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (i.residueFieldMap y).hom
+    AlgEquiv.ofCommutes (RingEquiv.ofBijective (i.residueFieldMap y).hom
       ⟨RingHom.injective _, hs⟩) (by
         intro a
         change (i.residueFieldMap y).hom

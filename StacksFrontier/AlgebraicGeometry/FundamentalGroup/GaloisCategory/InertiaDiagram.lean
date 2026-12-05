@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.TensorProduct.Pi
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.MorphismMap
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.StrictlyHenselianSplitting
 public import StacksFrontier.RingTheory.Henselian.Henselization.Defs

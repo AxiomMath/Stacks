@@ -262,7 +262,7 @@ private theorem localIso_prod_of_localIso (B C : Type u) [CommRing B] [CommRing 
     right_inv := fun _ => rfl
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl
-    commutes' := fun a => by apply Prod.ext <;> simp [S] }
+    map_smul' := fun _ _ => rfl }
   exact Algebra.IsLocalIso.of_algEquiv e
 
 private noncomputable def commAlgProductFunctor :
@@ -390,7 +390,7 @@ private theorem localIso_ind_isClosedUnderBinaryProducts :
     right_inv := fun _ => rfl
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl
-    commutes' := fun a => by apply Prod.ext <;> simp [SULift, S, B, C] }
+    map_smul' := fun _ _ => rfl }
   let ePair : CommAlgCat.of A (∀ j : ULift.{u} WalkingPair, SULift j) ≅
       CommAlgCat.of A (B × C) := CommAlgCat.isoMk eAlgULift
   let eLimit : CommAlgCat.of A (∀ j : ULift.{u} WalkingPair, SULift j) ≅ limit F :=

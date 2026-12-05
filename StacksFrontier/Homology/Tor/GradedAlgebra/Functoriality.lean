@@ -53,7 +53,6 @@ open scoped ChangeOfRings
 namespace GradedTor
 
 set_option backward.isDefEq.respectTransparency false
-
 variable (R : Type uR) (A : Type uA) [CommRing R] [CommRing A] [_root_.Algebra R A]
 
 omit [CommRing A] [_root_.Algebra R A] in

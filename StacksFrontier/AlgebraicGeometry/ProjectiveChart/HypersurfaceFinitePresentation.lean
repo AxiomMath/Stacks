@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import StacksFrontier.AlgebraicGeometry.ProjectiveChart.HypersurfaceChart
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
@@ -82,8 +83,8 @@ theorem finitePresentation_chartPresentation_comp_C :
     ((chartPresentation i j).comp MvPolynomial.C).toAlgebra
   let e : (MvPolynomial (Fin n) R ⧸ Ideal.span {dehomCoeff R j F}) ≃ₐ[R]
       Γ(Z, subschemeChart i j) :=
-    { chartQuotientEquiv i j F hF hideal with
-      commutes' := fun r => chartQuotientEquiv_mk i j F hF hideal (MvPolynomial.C r) }
+    AlgEquiv.ofCommutes (chartQuotientEquiv i j F hF hideal) fun r =>
+      chartQuotientEquiv_mk i j F hF hideal (MvPolynomial.C r)
   exact (Algebra.FinitePresentation.quotient
     (Submodule.fg_span_singleton (dehomCoeff R j F))).equiv e
 

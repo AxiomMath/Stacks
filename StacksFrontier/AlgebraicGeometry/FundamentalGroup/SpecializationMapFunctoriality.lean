@@ -268,9 +268,9 @@ private theorem exists_fiberFunctorIso_square {Y₀ Y₁ X₀ X₁ A B : Scheme.
       tB = (fiberFunctorSquareIso α₀ k₀ l β₀ e₀ y₀).symm ≪≫ fiberFunctorTransportIso l t ≪≫
         fiberFunctorSquareIso α₁ k₁ l β₁ e₁ y₁ := ⟨_, rfl⟩
   have hprop : ∀ σ, etaleFundamentalGroupMap β₁ (y₁.map k₁)
-      (((ContinuousMonoidHom.toContinuousMonoidHom
+      (((ContinuousMonoidHom.ofClass
           (etaleFundamentalGroupContinuousMulEquivOfIsEquivalence β₁ (y₁.map k₁)).symm).comp
-        ((ContinuousMonoidHom.toContinuousMonoidHom
+        ((ContinuousMonoidHom.ofClass
           (etaleFundamentalGroupContinuousMulEquiv tB)).comp
             (etaleFundamentalGroupMap β₀ (y₀.map k₀)))) σ)
       = etaleFundamentalGroupMulEquiv tB (etaleFundamentalGroupMap β₀ (y₀.map k₀) σ) := by

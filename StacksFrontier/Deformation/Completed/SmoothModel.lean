@@ -665,7 +665,7 @@ public noncomputable def smoothModelPrecompletionOfSmoothAlgebra
   let : IsScalarTower Λ S k := IsScalarTower.of_algebraMap_eq' qS.comp_algebraMap.symm
   let T := ULift.{max u w} S
   let eST : S ≃ₐ[Λ] T :=
-    AlgEquiv.ofRingEquiv (f := ULift.ringEquiv.symm) (by intro a; rfl)
+    AlgEquiv.ofCommutes ULift.ringEquiv.symm (by intro a; rfl)
   let qT : T →ₐ[Λ] k := qS.comp eST.symm.toAlgHom
   let : Algebra S T := eST.toAlgHom.toAlgebra
   let : Algebra T k := qT.toRingHom.toAlgebra
@@ -686,7 +686,7 @@ public noncomputable def smoothModelPrecompletionOfSmoothAlgebra
     refine ⟨eST s, ?_⟩
     simpa [qT] using hs
   let eSelf : S ≃ₐ[S] T :=
-    AlgEquiv.ofRingEquiv (f := eST.toRingEquiv) (by intro s; rfl)
+    AlgEquiv.ofCommutes eST.toRingEquiv (by intro s; rfl)
   let : Algebra.FormallyEtale S T := Algebra.FormallyEtale.of_equiv eSelf
   let : Algebra.FormallySmooth Λ S := hformal
   have hformalT : Algebra.FormallySmooth Λ T := Algebra.FormallySmooth.of_equiv eST
@@ -929,7 +929,7 @@ public noncomputable def smoothModelPackage :
     exact ⟨hformal, hh1, hdiff⟩
   · let T := ULift.{max u w} k
     let e : k ≃ₐ[Λ] T :=
-      AlgEquiv.ofRingEquiv (f := ULift.ringEquiv.symm) (by intro a; rfl)
+      AlgEquiv.ofCommutes ULift.ringEquiv.symm (by intro a; rfl)
     let q : T →ₐ[Λ] k := e.symm.toAlgHom
     have hq : Function.Surjective q := e.symm.surjective
     let : IsNoetherianRing T := isNoetherianRing_of_ringEquiv k e.toRingEquiv

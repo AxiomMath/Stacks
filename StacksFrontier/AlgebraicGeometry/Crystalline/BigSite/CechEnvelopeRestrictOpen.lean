@@ -190,7 +190,7 @@ def restrict : SmoothLift S j' where
 
 /-- **The map `B → B'` of `A`-algebras** from a smooth lift to its restriction. -/
 def restrictAlgHom : L.ring →ₐ[baseSectionsRing S] (L.restrict hij).ring :=
-  AlgHom.mk (algebraMap L.ring (L.liftRing i)) fun _ ↦ rfl
+  { algebraMap L.ring (L.liftRing i) with commutes' := fun _ ↦ rfl }
 
 /-- The underlying ring map of `B → B'` is the algebra map. -/
 theorem restrictAlgHom_apply (b : L.ring) :

@@ -267,7 +267,7 @@ theorem corrEquivOfIso_tensor_diagonalCorr_left (r : ℤ) (a : Corr k sA sB r) :
         (0 + r)).toLinearMap
   refine LinearMap.congr_fun (corr_linear_ext k sA sB (E ∘ₗ T)
     (corrCongr k sA sB (zero_add r).symm).toLinearMap fun d e q α ↦ ?_) a
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   exact corrEquivOfIso_tensor_diagonal_left_tmul k sA sB sP r d e q α
 
 set_option maxHeartbeats 1000000 in
@@ -293,7 +293,7 @@ theorem corrEquivOfIso_tensor_diagonalCorr_right (r : ℤ) (a : Corr k sA sB r) 
         (Limits.pullback.fst sB sP) rfl rfl (r + 0)).toLinearMap
   refine LinearMap.congr_fun (corr_linear_ext k sA sB (E ∘ₗ T)
     (corrCongr k sA sB (add_zero r).symm).toLinearMap fun d e q α ↦ ?_) a
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   exact corrEquivOfIso_tensor_diagonal_right_tmul k sA sB sP r d e q α
 
 end Unit

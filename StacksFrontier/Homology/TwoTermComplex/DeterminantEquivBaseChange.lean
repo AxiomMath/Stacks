@@ -111,15 +111,15 @@ variable {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R
 /-- The base change of exterior algebras is natural, read on pure tensors `1 ⊗ z`. -/
 theorem map_baseChange_exteriorAlgebraBaseChange_symm (f : M →ₗ[R] N) (z : ExteriorAlgebra R M) :
     ExteriorAlgebra.map (f.baseChange S)
-        ((ProjectiveDeterminant.exteriorAlgebraBaseChange R S M).symm (1 ⊗ₜ[R] z)) =
-      (ProjectiveDeterminant.exteriorAlgebraBaseChange R S N).symm
+        (ExteriorAlgebra.baseChangeEquiv R M S (1 ⊗ₜ[R] z)) =
+      ExteriorAlgebra.baseChangeEquiv R N S
         (1 ⊗ₜ[R] ExteriorAlgebra.map f z) := by
-  apply (ProjectiveDeterminant.exteriorAlgebraBaseChange R S N).injective
-  rw [AlgEquiv.apply_symm_apply]
-  have := congrArg (fun φ ↦ φ ((ProjectiveDeterminant.exteriorAlgebraBaseChange R S M).symm
+  apply (ExteriorAlgebra.baseChangeEquiv R N S).symm.injective
+  rw [AlgEquiv.symm_apply_apply]
+  have := congrArg (fun φ ↦ φ (ExteriorAlgebra.baseChangeEquiv R M S
     (1 ⊗ₜ[R] z))) (ProjectiveDeterminant.exteriorAlgebraBaseChange_comp_map S f)
   simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_toAlgHom,
-    AlgEquiv.apply_symm_apply, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq] at this
+    AlgEquiv.symm_apply_apply, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq] at this
   exact this
 
 end BaseChangeExterior
@@ -146,14 +146,14 @@ theorem kernelDeterminantEquiv_baseChange (f : M →ₗ[R] N) (hf : Function.Sur
   obtain ⟨z, hz⟩ := (ExteriorAlgebra.map_surjective_iff.mpr hf) (y : ExteriorAlgebra R N)
   apply Subtype.ext
   rw [coe_kernelDeterminantEquiv (f.baseChange S) hfS _ _
-      ((ProjectiveDeterminant.exteriorAlgebraBaseChange R S M).symm (1 ⊗ₜ[R] z)) (by
+      (ExteriorAlgebra.baseChangeEquiv R M S (1 ⊗ₜ[R] z)) (by
         rw [map_baseChange_exteriorAlgebraBaseChange_symm, hz]
         rfl),
     ProjectiveDeterminant.coe_baseChangeEquiv_tmul,
     coe_kernelDeterminantEquiv f hf x y z hz]
   change ExteriorAlgebra.map (LinearMap.ker (f.baseChange S)).subtype
       (ExteriorAlgebra.map (kerBaseChangeEquiv S f hf).toLinearMap
-        ((ProjectiveDeterminant.exteriorAlgebraBaseChange R S (LinearMap.ker f)).symm
+        (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker f) S
           (1 ⊗ₜ[R] (x : ExteriorAlgebra R (LinearMap.ker f))))) * _ = _
   rw [← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map, subtype_comp_kerBaseChangeEquiv,
     map_baseChange_exteriorAlgebraBaseChange_symm, ← map_mul,
@@ -214,10 +214,10 @@ theorem delta_kernelDifferential_baseChange (a : Hom d d') (ha : a.IsDegreewiseS
   apply Subtype.ext
   change ExteriorAlgebra.map (a.baseChange S).kernelDifferential
       (ExteriorAlgebra.map (kerBaseChangeEquiv S a.neg ha.1).toLinearMap
-        ((ProjectiveDeterminant.exteriorAlgebraBaseChange R S (LinearMap.ker a.neg)).symm
+        (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker a.neg) S
           (1 ⊗ₜ[R] (x : ExteriorAlgebra R (LinearMap.ker a.neg))))) =
     ExteriorAlgebra.map (kerBaseChangeEquiv S a.zero ha.2).toLinearMap
-      ((ProjectiveDeterminant.exteriorAlgebraBaseChange R S (LinearMap.ker a.zero)).symm
+      (ExteriorAlgebra.baseChangeEquiv R (LinearMap.ker a.zero) S
         (1 ⊗ₜ[R] ExteriorAlgebra.map a.kernelDifferential
           (x : ExteriorAlgebra R (LinearMap.ker a.neg))))
   have key : ∀ w, ExteriorAlgebra.map (a.baseChange S).kernelDifferential

@@ -230,11 +230,6 @@ theorem exists_isGalois_totallyRamified_isWeakSolution_of_constant_laurent
     A B C K L M p hp hweak π hπ n hn ξ z hz hgen (fun i => σ (coeff i)) b hexp hmin
       lift (fun i hi => hlift i hi) (root 0) hres0
 
--- The original finite-support assembly below has the same large instance graph as the extracted
--- constant-numerator endgame and likewise needs a larger synthesis budget when rebuilt from
--- source.
-set_option synthInstance.maxHeartbeats 200000 in
--- (the larger synthesis budget is explained in the comment just above)
 /-- **Epp's complete degree-`p` case in equal characteristic, on the residue hypothesis it
 actually uses.**
 
@@ -469,7 +464,6 @@ theorem exists_isGalois_totallyRamified_isWeakSolution_of_charP_of_finiteSupport
         isTotallyRamified_tensorProduct_of_weaklyUnramified A B K L K₁ hweak htot hLF f hfinj hfmax
       have heB : ramificationIndex B B₁ = p ^ R := by
         rw [ramificationIndex_eq_ramificationIdx B B₁,
-          ramificationIdx_eq_ramificationIdx'_maximalIdeal,
           ramificationIdx_eq_finrank_of_totallyRamified B L L₁ htotB _
             inferInstance inferInstance, Module.finrank_baseChange, hdegree₁]
       have hresSurj := residueField_map_surjective_of_totallyRamified B L L₁ htotB

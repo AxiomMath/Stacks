@@ -314,7 +314,7 @@ public theorem bijective_isLocalizedModule_map_of_isIPowerTorsion
     refine IsLocalizedModule.linearMap_ext T (LocalizedModule.mkLinearMap T M) lN ?_
     refine LinearMap.ext fun m => ?_
     simp only [LinearMap.comp_apply, LocalizedModule.mkLinearMap_apply,
-      LinearEquiv.coe_coe, IsLocalizedModule.iso_mk_one, IsLocalizedModule.map_apply,
+      LinearEquiv.coe_toLinearMap, IsLocalizedModule.iso_mk_one, IsLocalizedModule.map_apply,
       LinearMap.coe_restrictScalars, LocalizedModule.map_mk]
   have hmap : ∀ x : LocalizedModule T M,
       IsLocalizedModule.map T lM lN g (IsLocalizedModule.iso T lM x) =

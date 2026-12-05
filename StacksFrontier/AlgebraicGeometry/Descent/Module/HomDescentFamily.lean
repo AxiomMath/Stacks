@@ -67,7 +67,7 @@ theorem eq_zero_of_rTensor_piPairProj_eq_zero
     simp [G]
   refine G.injective (G.map_zero.symm ▸ funext fun i => funext fun j => ?_)
   have := congrArg (fun φ => φ x) (hG i j)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at this
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at this
   exact this.trans (h i j)
 
 omit [Finite ι] in

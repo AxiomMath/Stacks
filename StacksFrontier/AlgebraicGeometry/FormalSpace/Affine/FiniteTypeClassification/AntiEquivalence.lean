@@ -274,7 +274,7 @@ private noncomputable def reindexSystem
   compatible {i j} h := by
     apply RingHom.ext
     intro x
-    induction x using Quotient.inductionOn' with | h x =>
+    induction x using Quotient.inductionOn with | h x =>
     exact congrArg (fun f : A →+* P.B.obj (Opposite.op (r i)) => f x)
       (extendedTransition_rootMap P ((hr _).ge.trans <| (J'.antitone h).trans (hr _).le))
   transition_surjective {i j} h := extendedTransition_surjective P
@@ -388,7 +388,7 @@ private noncomputable def doubleReindexHom
   base i := by
     apply RingHom.ext
     intro x
-    induction x using Quotient.inductionOn' with | h x =>
+    induction x using Quotient.inductionOn with | h x =>
     have h := extendedTransition_rootMap P ((ht i).trans (hr (t i))).ge
     exact congrArg (fun f : A →+* P.B.obj (Opposite.op i) => f x) h
 
@@ -424,7 +424,7 @@ private noncomputable def doubleReindexInv
   base i := by
     apply RingHom.ext
     intro x
-    induction x using Quotient.inductionOn' with | h x =>
+    induction x using Quotient.inductionOn with | h x =>
     have h := extendedTransition_rootMap P ((ht i).trans (hr (t i))).le
     exact congrArg (fun f : A →+* P.B.obj (Opposite.op (r (t i))) => f x) h
 

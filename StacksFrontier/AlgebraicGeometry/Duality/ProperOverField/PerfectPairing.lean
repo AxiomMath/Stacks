@@ -266,7 +266,7 @@ theorem bijective_dualityCupPairing
     obtain ⟨β, rfl⟩ := Γ.surjective ξ
     ext η
     simp only [Function.comp_apply, Equiv.symm_apply_apply, LinearMap.coe_comp,
-      LinearEquiv.coe_coe]
+      LinearEquiv.coe_toLinearMap]
     exact dualityCupPairing_cupTestClassEquiv f E hE i β η
   rw [key]
   refine Function.Bijective.comp ?_ (Function.Bijective.comp ?_ Γ.symm.bijective)

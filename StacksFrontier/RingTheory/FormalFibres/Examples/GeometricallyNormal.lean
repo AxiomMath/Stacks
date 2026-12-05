@@ -339,7 +339,7 @@ private theorem isRegularRingHom_baseChange_of_essFiniteType
         p'.ResidueField Λ).symm
     let e : p'.Fiber (Λ ⊗[R] R') ≃ₐ[p'.ResidueField]
         p'.ResidueField ⊗[p.ResidueField] (p.Fiber Λ) :=
-      AlgEquiv.ofRingEquiv (f := e₁.toRingEquiv.trans e₂.toRingEquiv) (fun x => by
+      AlgEquiv.ofCommutes (e₁.toRingEquiv.trans e₂.toRingEquiv) (fun x => by
         change e₂ (e₁ (algebraMap p'.ResidueField _ x)) = algebraMap p'.ResidueField _ x
         rw [show e₁ (algebraMap p'.ResidueField _ x) =
             algebraMap p'.ResidueField _ x by

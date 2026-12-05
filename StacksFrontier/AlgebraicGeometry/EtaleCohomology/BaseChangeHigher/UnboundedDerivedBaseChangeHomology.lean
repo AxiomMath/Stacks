@@ -330,8 +330,7 @@ private theorem eq_mapDerivedNatTrans_of_app_Q {X Y : Type*} [Category* X] [Cate
     (HomologicalComplex.quasiIso X (ComplexShape.up ℤ)) fun K => ?_
   rw [h, ← cancel_mono (S.mapDerivedCategoryFactors.hom.app K),
     Stacks.DerivedFunctor.mapDerivedNatTrans_factors_app]
-  simp only [Category.assoc, Iso.inv_hom_id_app]
-  rfl
+  simp only [Category.assoc, Iso.inv_hom_id_app, Functor.comp_obj, Category.comp_id]
 
 omit [EnoughInjectives A] [EnoughInjectives B] [EnoughInjectives C] in
 /-- The identification on derived categories of two isomorphic exact functors is the

@@ -226,7 +226,7 @@ theorem flat_quotient_sq_of_rTensor_mapQ_injective
     refine LinearMap.ext fun x ↦ ?_
     obtain ⟨x, rfl⟩ := exists_mk_mk x
     apply φM.injective
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       LinearEquiv.apply_symm_apply]
     rfl
   rw [hfac, LinearMap.rTensor_comp, LinearMap.rTensor_comp, LinearMap.coe_comp,

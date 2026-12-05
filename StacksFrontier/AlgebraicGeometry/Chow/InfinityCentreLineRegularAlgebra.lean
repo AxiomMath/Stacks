@@ -386,10 +386,10 @@ theorem isWeaklyRegular_infinityChartRatio (hI : I = Ideal.span (Set.range f))
     (hreg : IsWeaklyRegular A (List.ofFn f)) :
     IsWeaklyRegular (infinityChartAlgebra I) (List.ofFn (infinityChartRatio f hf)) := by
   have hinj := injective_quasiRegularCanonicalMap_of_isWeaklyRegular f hreg
-  rw [isWeaklyRegular_iff_Fin]
+  rw [isWeaklyRegular_iff_fin]
   intro k
   have hk : (k : ℕ) < r := by simpa using k.isLt
-  rw [isWeaklyRegular_iff_Fin] at hreg
+  rw [isWeaklyRegular_iff_fin] at hreg
   have hfk := hreg ⟨k, by simpa using hk⟩
   simp only [Fin.getElem_fin, List.getElem_ofFn, Ideal.ofList_take_ofFn, Ideal.mul_top,
     isSMulRegular_quotient_iff_mem_of_smul_mem, smul_eq_mul] at hfk ⊢

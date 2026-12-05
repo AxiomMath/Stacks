@@ -189,7 +189,7 @@ theorem bridgeClosure_naturality {s t : Finset (Fin r)} (h : s ⊆ t) :
     (isUnit_algebraMap f M (h.trans le_rfl)
       (LocalizedModule.mkLinearMap (Submonoid.closure (f '' (t : Set (Fin r)))) M)) ?_
   ext m
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, cechι_mk, bridgeClosure_mk]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, cechι_mk, bridgeClosure_mk]
   rw [← LinearMap.comp_apply, IsLocalizedModule.liftOfLE_comp]
 
 /-! ### Signs -/

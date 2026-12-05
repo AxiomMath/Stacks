@@ -195,14 +195,8 @@ decomposition of [Stacks, Tag 00UL] comes with is a subtype of `Fin n` and there
 `Type 0`. This is the bookkeeping that bridges the two. -/
 def piULiftAlgEquiv (R : Type*) [CommSemiring R] {L : Type v} (G : L → Type w)
     [∀ l, Semiring (G l)] [∀ l, Algebra R (G l)] :
-    ((l : L) → G l) ≃ₐ[R] ((l : ULift.{t} L) → G l.down) where
-  toFun x l := x l.down
-  invFun y l := y (ULift.up l)
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
+    ((l : L) → G l) ≃ₐ[R] ((l : ULift.{t} L) → G l.down) :=
+  AlgEquiv.piCongrLeft' R G Equiv.ulift.symm
 
 end Subordinate
 

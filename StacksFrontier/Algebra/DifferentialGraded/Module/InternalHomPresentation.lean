@@ -99,7 +99,7 @@ theorem compareLinearMap_apply_grading (n : ℤ) (f : H.module.grading n) :
     compareLinearMap H H' (f : H.module.M) = (compareGraded H H' n f : H'.module.M) := by
   have hdec : DirectSum.decomposeLinearEquiv H.module.grading (f : H.module.M) =
       DirectSum.lof R ℤ (fun i => H.module.grading i) n f := by simp
-  simp only [compareLinearMap, LinearMap.comp_apply, LinearEquiv.coe_coe, hdec,
+  simp only [compareLinearMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hdec,
     DirectSum.toModule_lof, Submodule.coe_subtype]
 
 /-- The comparison map preserves the grading. -/

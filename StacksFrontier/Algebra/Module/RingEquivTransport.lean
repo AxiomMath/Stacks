@@ -100,7 +100,7 @@ presented by no generators and no relations. -/
 public theorem RingEquiv.finitePresentation {A : Type u} [CommRing A] {B : Type u'} [CommRing B]
     (e : A ≃+* B) : e.toRingHom.FinitePresentation := by
   let : Algebra A B := e.toRingHom.toAlgebra
-  exact Algebra.FinitePresentation.equiv ({ e with commutes' := fun _ => rfl } : A ≃ₐ[A] B)
+  exact Algebra.FinitePresentation.equiv (AlgEquiv.ofCommutes e fun _ => rfl : A ≃ₐ[A] B)
 
 /-- **Finite presentation of an algebra under an isomorphism of the data.** If `eR : R ≃+* R'`
 and `eS : S ≃+* S'` intertwine the two structure maps and `S` is a finitely presented

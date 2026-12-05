@@ -318,7 +318,7 @@ public noncomputable def residueFieldToMaximalIdealPowTorsion
         rw [← i.hom.map_smul]
         exact (congrArg i.hom <| @hK x a).trans i.hom.map_zero⟩
       map_add' := fun _ _ ↦ Subtype.ext (i.hom.map_add _ _)
-      map_smul' := fun q x ↦ Quotient.inductionOn' q fun r ↦
+      map_smul' := fun q x ↦ Quotient.inductionOn q fun r ↦
         Subtype.ext (i.hom.map_smul r x) }
 
 /-- Injectivity of the canonical residue-field map is inherited from the map into `E`. -/
@@ -432,7 +432,7 @@ public theorem maximalIdealPowTorsion_isInjectiveHull
       right_inv := fun x => Subtype.ext rfl
       map_add' := fun _ _ => Subtype.ext rfl
       map_smul' := fun q x => by
-        induction q using Quotient.inductionOn' with
+        induction q using Quotient.inductionOn with
         | h r =>
           apply Subtype.ext
           let xt : T := ⟨(x : Submodule.torsionBySet R E (RingHom.ker f)).val, by

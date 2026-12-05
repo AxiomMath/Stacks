@@ -78,7 +78,6 @@ polynomial ring on the `n²` matrix entries away from the generic determinant, w
 polynomial. -/
 theorem isDomain_generalLinearCoordinateRing (n : ℕ) :
     IsDomain (generalLinearCoordinateRing.{u} n) :=
-  let : IsDomain (ULift.{u} ℤ) := MulEquiv.isDomain ℤ (ULift.ringEquiv (R := ℤ)).toMulEquiv
   Localization.Away.isDomain (Matrix.det_mvPolynomialX_ne_zero (Fin n) (ULift.{u} ℤ))
 
 /-- **`GL_n` over the integers is irreducible.** Its coordinate ring is a domain, so the zero

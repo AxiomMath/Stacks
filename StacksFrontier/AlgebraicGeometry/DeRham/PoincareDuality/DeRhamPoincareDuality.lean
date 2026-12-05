@@ -407,7 +407,7 @@ private theorem eq_comp_deRhamCupK_zero_iff
   constructor
   · rintro rfl
     exact LinearMap.ext fun w => by
-      rw [LinearMap.comp_apply, hc, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+      rw [LinearMap.comp_apply, hc, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
       rfl
   · intro h
     refine LinearMap.ext fun η => ?_
@@ -667,14 +667,15 @@ theorem deRhamPoincareDuality_of_isAffineHom :
     refine ⟨deRhamHyperEquiv f 0 ξ, ?_, LinearMap.ext fun η => ?_⟩
     · exact (congrArg (deRhamZeroHyper f) ((deRhamHyperEquiv f 0).symm_apply_apply ξ)).trans hξ
     · have h' := LinearMap.congr_fun h (E.symm η)
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h'
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.apply_symm_apply] at h'
       rw [h']
       simp [deRhamCupBilinear, E]
   · rintro ⟨ξ, hξ, h⟩
     refine ⟨(deRhamHyperEquiv f 0).symm ξ, hξ, LinearMap.ext fun η => ?_⟩
     have h' := LinearMap.congr_fun h (E η)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at h'
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, h']
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h'
+    rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h']
     simp [deRhamCupBilinear, E]
 
 end Main

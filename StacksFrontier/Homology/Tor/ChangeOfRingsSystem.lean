@@ -290,7 +290,6 @@ open CategoryTheory.Limits
 open scoped ChangeOfRings
 
 set_option backward.isDefEq.respectTransparency false
-
 private lemma projectiveResolutions_additive (C : Type*) [Category* C] [Abelian C]
     [HasProjectiveResolutions C] : (projectiveResolutions C).Additive where
   map_add {X Y} f g := by

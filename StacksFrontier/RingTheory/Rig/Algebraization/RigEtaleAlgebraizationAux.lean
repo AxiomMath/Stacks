@@ -111,7 +111,7 @@ public theorem flat_away_of_flat_away_of_algEquiv {R : Type u} [CommRing R] {J :
   have hDH : ∀ d : D, algebraMap D H d = e (algebraMap D Dh d) := fun _ => rfl
   have : IsScalarTower R D H := IsScalarTower.of_algebraMap_eq fun r => by
     rw [hDH, ← IsScalarTower.algebraMap_apply R D Dh, e.commutes]
-  let e' : Dh ≃ₐ[D] H := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) fun _ => rfl
+  let e' : Dh ≃ₐ[D] H := AlgEquiv.ofCommutes e.toRingEquiv fun _ => rfl
   have : Module.Flat D H := Module.Flat.of_linearEquiv e'.symm.toLinearEquiv
   let L := Localization (Algebra.algebraMapSubmonoid H (Submonoid.powers (algebraMap R D x)))
   have : Module.Flat (Localization.Away (algebraMap R D x)) L := inferInstance

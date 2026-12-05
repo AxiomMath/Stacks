@@ -1,7 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Groupoids.Slicing.SliceSituation
-import StacksFrontier.AlgebraicGeometry.Flatness.FiniteNeighborhood
+public import StacksFrontier.AlgebraicGeometry.Flatness.FiniteNeighborhood
 
 /-!
 # The identity arrow as a point of a source fibre

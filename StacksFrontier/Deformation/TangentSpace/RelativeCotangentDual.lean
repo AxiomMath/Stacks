@@ -91,7 +91,7 @@ private theorem conormalToH1Cotangent_delta
   simp only [conormalToH1Cotangent, hmap, LinearMap.comp_apply,
     LinearMap.restrictScalars_apply, LinearMap.id_apply]
   unfold conormalToH1CotangentOfSurjective
-  simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap]
   apply Algebra.Generators.H1Cotangent.δ_C
 
 /-- The relative cotangent quotient `J / (I·A + J²)` of a surjection `A → K` relative to a

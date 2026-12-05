@@ -27,9 +27,11 @@ bundle.
 
 `AlgebraicGeometry.IsZariskiLocalAtTarget @QuasiCompact` is not found by instance search under
 the default `backward.isDefEq.respectTransparency`, so
-`Stacks.Chow.isZariskiLocalAtTarget_quasiCompact` is an alias of
+`Stacks.Chow.isZariskiLocalAtTarget_quasiCompact` is proved by
 `AlgebraicGeometry.GlueingNearPoint.quasiCompact_isZariskiLocal`, which supplies the affine
-property of quasi-compactness explicitly.
+property of quasi-compactness explicitly. It is not an `alias` of that lemma: a public `alias`
+needs its target in the public scope, and `GlueingNearClosedPoints.Germ` is imported privately so
+that it is not re-exported to the importers of this file.
 
 ## References
 
@@ -45,7 +47,7 @@ universe u
 namespace Stacks.Chow
 
 /-- Being quasi-compact is Zariski-local on the target. -/
-alias isZariskiLocalAtTarget_quasiCompact :=
+theorem isZariskiLocalAtTarget_quasiCompact : IsZariskiLocalAtTarget (@QuasiCompact.{u}) :=
   AlgebraicGeometry.GlueingNearPoint.quasiCompact_isZariskiLocal
 
 /-- The closures of the images of a locally finite family of subsets under a quasi-compact
